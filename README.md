@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **100 verifizierte Befunde** über alle 22 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 78 · `W1`: 19; `B1`: 84 Lean-bewiesen, `B2`: 16 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **101 verifizierte Befunde** über alle 22 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 79 · `W1`: 19; `B1`: 85 Lean-bewiesen, `B2`: 16 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-092](BEFUNDE.md#eu-bef-092) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-093](BEFUNDE.md#eu-bef-093) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -29,7 +29,7 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **100 verifizierte Be
 | Verpackungsverordnung / PPWR (EU) 2025/40 | ABl. L 2025/40 vom 22. 1. 2025 | Art. 5 Abs. 4–5 (Stoffe/PFAS), Art. 6 & Anhang II Tab. 3 (Recyclingstufen), Art. 7 (Rezyklat), Art. 10 Abs. 1, Art. 24–25 & Anhang V (Leerraum, Einwegformate), Art. 29, 32–33 (Wiederverwendung/Take-away), Art. 50 (Pfand), Art. 70 Abs. 3–4, Art. 71 |
 | Fluggastrechte-VO (EG) Nr. 261/2004 | ABl. L 46 vom 17. 2. 2004 | Art. 2–3 (Geltungsbereich, EWR/CH offen), Art. 4 (Nichtbeförderung), Art. 5 (Annullierung, DE vs. EN/FR-Sprachfassung, Abs. 2–3), Art. 6 (Verspätung, Sturgeon-Auslegung), Art. 7 (250/400/600 EUR, Kürzung), Art. 8–10 (Erstattung, Betreuung, Herabstufung), Art. 12, 14 Abs. 2, 15 |
 | Umweltinformations-RL 2003/4/EG | ABl. L 41 vom 14. 2. 2003 | Art. 2–3 (Umweltinformation, Behördenbegriff inkl. Judikative/Legislative, Direktwirkung, Fristen, Formabweichung), Art. 4–6 (Ablehnungsgründe, Emissionsklausel, Teilzugang, Gebühren, zweistufiger Rechtsschutz), Art. 12 |
-| Bahnfahrgastrechte-VO (EU) 2021/782 | ABl. L 172 vom 17. 5. 2021 | Art. 2, 6, 10, 12, 41 (Geltung, Übergangsausnahmen, Fahrradstellplätze, Durchgangsfahrkarten & 75 %-Haftung), Art. 18–19 (60/100/120 Min., 25 %/50 %-Entschädigung, Zeitfahrkarten, Abs. 10), Art. 20–26, 28, 33 (Hilfe, PRM-Schutz, Beschwerdefristen) |
+| Bahnfahrgastrechte-VO (EU) 2021/782 | ABl. L 172 vom 17. 5. 2021 | Art. 2, 3 Nr. 17, 6, 10, 12, 41 (Geltung, Verspätungsbegriff, Übergangsausnahmen, Fahrradstellplätze, Durchgangsfahrkarten & 75 %-Haftung), Art. 18–19 (60/100/120 Min., 25 %/50 %-Entschädigung, Zeitfahrkarten, Abs. 10), Art. 20–26, 28, 33 (Hilfe samt zeitlicher Auslösung Ist vs. Prognose, PRM-Schutz, Beschwerdefristen) |
 | Pauschalreiserichtlinie (EU) 2015/2302 | ABl. L 326 vom 11. 12. 2015 | Art. 2–4 (Anwendungsbereich ab 1. 7. 2018, 24h-Click-through in Minuten, ErwG 18, VRL), Art. 9–12 (Übertragung, 8-%-Preiserhöhung, 48h/144h-Rücktrittsstaffel, Widerruf), Art. 13–14, 17–19, 23 (Abhilfe, Minderung, Verjährung, Insolvenzschutz) |
 | KI-Verordnung / AI Act (EU) 2024/1689 | konsolidiert, 27. 7. 2026 (inkl. VO (EU) 2026/1744) | Art. 2, 5, 113 (Geltung KI-Systeme vs. GPAI, verbotene Praktiken, Echtzeit-Biometrie, 7 Stichtage), Art. 6, 51–55, 111 & Anhang III (Hochrisiko, GPAI 10^25 FLOPs), Art. 50, 99, 101 (Transparenz, KMU/kleine Midcaps, Sanktionen) |
 | Kraftomnibus-Fahrgastrechte-VO (EU) Nr. 181/2011 | ABl. L 55 vom 28. 2. 2011 | Art. 2–3, 8, 9–14, 19–21, 23–24, 27 (250-km-Schwelle, Gelegenheitsverkehr, Kapitel-III-Schutzumfang & PRM, > 120 Min. & 50-%-Entschädigung, 80 EUR / 2 Nächte, Beschwerdefristen in Monaten/Tagen) |
