@@ -55,3 +55,6 @@ import EuLawLean.RomII.SonstigeUndRechtswahl
 import EuLawLean.RomI.GeltungUndRechtswahl
 import EuLawLean.RomI.ObjektiveAnknuepfung
 import EuLawLean.RomI.SchutzvertraegeUndEingriff
+import EuLawLean.Verbraucherrechte.GeltungUndInformation
+import EuLawLean.Verbraucherrechte.Widerrufsrecht
+import EuLawLean.Verbraucherrechte.FolgenUndAusnahmen

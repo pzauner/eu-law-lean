@@ -1,6 +1,6 @@
 # Register juristisch-formaler Befunde & Loopholes (`eu-law-lean`)
 
-Dieses Register dokumentiert verifizierte Regelungslücken, Normkollisionen, Sprachfassungsabweichungen, Schwellensprünge und rechtlich aufgefangene Verweise über **alle 16 aktuell auf `main` formalisierten EU-Rechtsakte** (inkl. NIS-2-Verknüpfung).
+Dieses Register dokumentiert verifizierte Regelungslücken, Normkollisionen, Sprachfassungsabweichungen, Schwellensprünge und rechtlich aufgefangene Verweise über **alle 17 aktuell auf `main` formalisierten EU-Rechtsakte** (inkl. NIS-2-Verknüpfung).
 
 Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen Abnahmekriterien (`AK-1` bis `AK-6`) in [`docs/BEFUNDE_KRITERIEN.md`](docs/BEFUNDE_KRITERIEN.md). Alle Einträge werden automatisch über `python3 tools/check_befunde.py` gegen `sources/manifest.json`, `sources/extracts/`, `README.md` und die Lean-Beweise unter `EuLawLean/` geprüft.
 
@@ -9,7 +9,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 > - **Wirkung (Schweregrad):** `W4` Planwidrige kritische Lücke ohne Auffangregel, systematisch nutzbar · `W3` Planwidrige Lücke/Divergenz im angewandten Recht oder gezielt durch Adressatengestaltung ausschaltbare Schutzregel · `W2` Bewusste Regelungsentscheidung, Auslegungs-, Abwägungs-, Umsetzungs-, Sekundärrechts- oder Transparenzrisiko · `W1` Durch Auffang-/Umleitungsnorm neutralisiert oder gegenstandslos (**kein materielles Loophole**)
 > - **Nachweis:** `B1` Im Lean-Kernel bewiesen · `B2` Gegen Primärtext in `sources/extracts/` belegt (`B3`-Prüfkandidaten werden hier nicht aufgenommen)
 
-**Aktueller Stand:** 56 verifizierte Befunde (`W4`: 0 · `W3`: 3 · `W2`: 44 · `W1`: 9 | `B1`: 48 · `B2`: 8).
+**Aktueller Stand:** 63 verifizierte Befunde (`W4`: 0 · `W3`: 3 · `W2`: 49 · `W1`: 11 | `B1`: 53 · `B2`: 10).
 
 ---
 
@@ -62,17 +62,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 | [EU-BEF-043](#eu-bef-043) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 2 Abs. 2 Buchst. d | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit der 36-Fahrgast-Grenze bei Schiffen ohne Maschinenantrieb |
 | [EU-BEF-044](#eu-bef-044) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 17 Abs. 1–2 und Art. 19 Abs. 2 | `L` | `W2` | `B1` | Hafen-ohne-Terminal-Ausschluss bei Hilfeleistung und fehlender EU-Mindestsatz für Zeitfahrkarten |
 | [EU-BEF-045](#eu-bef-045) | Umweltinformations-RL (`32003L0004`) | Art. 4 Abs. 2 UAbs. 2 Satz 3 i.V.m. Art. 4 Abs. 1 und Abs. 2 Buchst. b, c, e | `L` | `W2` | `B1` | Emissionsklausel sperrt geistiges Eigentum, Rechtspflege und Abs.-1-Gründe nicht automatisch |
-| [EU-BEF-046](#eu-bef-046) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5 | `G` | `W2` | `B1` | Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit |
-| [EU-BEF-047](#eu-bef-047) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 50 Abs. 5 und Abs. 7 | `G` | `W2` | `B1` | Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote |
-| [EU-BEF-048](#eu-bef-048) | DSA (`32022R2065`) | Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1 | `K` | `W1` | `B1` | Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen |
-| [EU-BEF-049](#eu-bef-049) | DSGVO (`02016R0679-20160504`) | Art. 2 Abs. 3 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen |
-| [EU-BEF-050](#eu-bef-050) | DSGVO (`02016R0679-20160504`, `32016R0679`) | Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1 | `S` | `W1` | `B2` | Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert |
-| [EU-BEF-051](#eu-bef-051) | eIDAS-VO / NIS-2-RL (`02014R0910-20241018`, `32022L2555`) | eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42 | `V` | `W1` | `B2` | Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm |
-| [EU-BEF-052](#eu-bef-052) | Fluggastrechte-VO / Bus / Schiff / Rom I (`32004R0261`, `32010R1177`, `32011R0181`, `32015L2302`, `02008R0593-20080724`) | VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL 2015/2302 Art. 29 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen |
-| [EU-BEF-053](#eu-bef-053) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 1 Buchst. c | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet |
-| [EU-BEF-054](#eu-bef-054) | Rom-I-VO (`02008R0593-20080724`) | Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet |
-| [EU-BEF-055](#eu-bef-055) | Rom-I-VO (`02008R0593-20080724`, `32008R0593`) | Art. 28 i.V.m. Art. 29 UAbs. 2 | `S` | `W1` | `B1` | Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben |
-| [EU-BEF-056](#eu-bef-056) | Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`) | RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen |
+| [EU-BEF-046](#eu-bef-046) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 3 Abs. 1b i.V.m. Art. 8 Abs. 2 | `K` | `W2` | `B1` | Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2 |
+| [EU-BEF-047](#eu-bef-047) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 11a i.V.m. Art. 6 Abs. 1 Buchst. h, Art. 10, Art. 16a Abs. 1 Buchst. s und Art. 16b Abs. 1 | `U` | `W2` | `B1` | Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen |
+| [EU-BEF-048](#eu-bef-048) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a und m i.V.m. Art. 3 Abs. 1a | `K` | `W2` | `B1` | Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung |
+| [EU-BEF-049](#eu-bef-049) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16b Abs. 1 UAbs. 1 und UAbs. 3 i.V.m. Art. 10 Abs. 1 | `K` | `W2` | `B1` | Ewiges Widerrufsrecht ohne Belehrung (Art. 16b Abs. 1 UAbs. 3 Satz 2) und 12-Monate-plus-14-Tage-Kappung auch bei 30-Tage-Altersversorgung |
+| [EU-BEF-050](#eu-bef-050) | Verbraucherrechte-RL (`02011L0083-20260927`, `32011L0083`) | Art. 2 Nr. 1 i.V.m. ErwG 17 | `U` | `W2` | `B1` | Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend) |
+| [EU-BEF-051](#eu-bef-051) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5 | `G` | `W2` | `B1` | Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit |
+| [EU-BEF-052](#eu-bef-052) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 50 Abs. 5 und Abs. 7 | `G` | `W2` | `B1` | Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote |
+| [EU-BEF-053](#eu-bef-053) | DSA (`32022R2065`) | Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1 | `K` | `W1` | `B1` | Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen |
+| [EU-BEF-054](#eu-bef-054) | DSGVO (`02016R0679-20160504`) | Art. 2 Abs. 3 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen |
+| [EU-BEF-055](#eu-bef-055) | DSGVO (`02016R0679-20160504`, `32016R0679`) | Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1 | `S` | `W1` | `B2` | Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert |
+| [EU-BEF-056](#eu-bef-056) | eIDAS-VO / NIS-2-RL (`02014R0910-20241018`, `32022L2555`) | eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42 | `V` | `W1` | `B2` | Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm |
+| [EU-BEF-057](#eu-bef-057) | Fluggastrechte-VO / Bus / Schiff / Rom I (`32004R0261`, `32010R1177`, `32011R0181`, `32015L2302`, `02008R0593-20080724`) | VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL 2015/2302 Art. 29 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen |
+| [EU-BEF-058](#eu-bef-058) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 1 Buchst. c | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet |
+| [EU-BEF-059](#eu-bef-059) | Rom-I-VO (`02008R0593-20080724`) | Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet |
+| [EU-BEF-060](#eu-bef-060) | Rom-I-VO (`02008R0593-20080724`, `32008R0593`) | Art. 28 i.V.m. Art. 29 UAbs. 2 | `S` | `W1` | `B1` | Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben |
+| [EU-BEF-061](#eu-bef-061) | Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`) | RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen |
+| [EU-BEF-062](#eu-bef-062) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 15 Abs. 1 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet |
+| [EU-BEF-063](#eu-bef-063) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a, Abs. 3 und Art. 16b Abs. 7 Buchst. b | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“) |
 ---
 
 ## Befundkarten
@@ -511,7 +518,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `L` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/RomI/SchutzvertraegeUndEingriff.lean` (`theorem art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`), `EuLawLean/RomI/ObjektiveAnknuepfung.lean` (`theorem art5_2_befoerdererrecht_stets_waehlbar`, `theorem art5_2_personenbefoerderung_beispiele`)
 - **Externe Belege:** Übereinkommen von Montreal vom 28. 5. 1999 zur Vereinheitlichung bestimmter Vorschriften über die Beförderung im internationalen Luftverkehr, Art. 25; EU-Fahrgastrechte-Verordnungen VO (EG) Nr. 261/2004, VO (EU) Nr. 1177/2010, VO (EU) Nr. 181/2011 und VO (EU) 2021/782.
-- **Sachverhalt & Auslösefall (AK-3):** Bucht ein Verbraucher eine Pauschalreise (RL 90/314/EWG bzw. RL (EU) 2015/2302, vgl. [`EU-BEF-052`](#eu-bef-052)), genießt er bei ausgerichteter Tätigkeit vollen kollisionsrechtlichen Verbraucherschutz nach Art. 6 Abs. 1–2 einschließlich Günstigkeitsvergleich zugunsten des zwingenden Rechts seines Wohnsitzstaats. Bucht er hingegen eine einzelne grenzüberschreitende Personenbeförderung (z. B. Flug oder Bahn-Einzelfahrkarte), schließt Art. 6 Abs. 4 Buchst. b Art. 6 Abs. 1–2 vollständig aus; nach Art. 5 Abs. 2 UAbs. 2 Buchst. b darf der Beförderer stets die Rechtswahl seines eigenen gewöhnlichen Aufenthaltsstaats vereinbaren, ohne dass zugunsten des Fahrgasts ein Günstigkeitsvergleich nach Art. 6 Abs. 2 stattfindet (`art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`, `art5_2_befoerdererrecht_stets_waehlbar`).
+- **Sachverhalt & Auslösefall (AK-3):** Bucht ein Verbraucher eine Pauschalreise (RL 90/314/EWG bzw. RL (EU) 2015/2302, vgl. [`EU-BEF-057`](#eu-bef-057)), genießt er bei ausgerichteter Tätigkeit vollen kollisionsrechtlichen Verbraucherschutz nach Art. 6 Abs. 1–2 einschließlich Günstigkeitsvergleich zugunsten des zwingenden Rechts seines Wohnsitzstaats. Bucht er hingegen eine einzelne grenzüberschreitende Personenbeförderung (z. B. Flug oder Bahn-Einzelfahrkarte), schließt Art. 6 Abs. 4 Buchst. b Art. 6 Abs. 1–2 vollständig aus; nach Art. 5 Abs. 2 UAbs. 2 Buchst. b darf der Beförderer stets die Rechtswahl seines eigenen gewöhnlichen Aufenthaltsstaats vereinbaren, ohne dass zugunsten des Fahrgasts ein Günstigkeitsvergleich nach Art. 6 Abs. 2 stattfindet (`art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`, `art5_2_befoerdererrecht_stets_waehlbar`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine gezielte Ausklammerung aus dem Verbraucherstatut (`L`). Die Wirkung ist `W2`, weil der Gesetzgeber Beförderungsverträge ausweislich ErwG 32 bewusst dem abgeschlossenen Katalog des Art. 5 Abs. 2 unterstellt hat und sektorspezifisches EU- und Konventionsrecht einen materiellen Basisschutz sichert.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Differenzierung des Verordnungsgebers (ErwG 32). Wichtige Gegenregeln: (1) Der Katalog wählbarer Rechtsordnungen in Art. 5 Abs. 2 UAbs. 2 Buchst. a–e ist abschließend, sodass die Wahl eines völlig unbeteiligten Drittstaatsrechts unwirksam ist; (2) die EU-Fahrgastrechte-Verordnungen (Flug, Bahn, Bus, Schiff) sowie zwingende internationale Haftungsübereinkommen (etwa Montrealer Übereinkommen für den Luftverkehr) beanspruchen als unmittelbar geltendes Unionsrecht bzw. völkerrechtlicher Vorrang (Art. 25 Rom I) Geltung unabhängig vom Vertragsstatut; (3) im Übrigen greifen Art. 3 Abs. 3–4 (z. B. zwingendes AGB-Recht bei reinem Binnen- oder Unionsbezug) sowie Art. 9.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle` beweist am identischen Verbraucher-Sachverhalt exakt die Aufspaltung zwischen `.einzelbefoerderung` (Verweis auf Art. 5) und `.pauschalreise` (Schutz über Art. 6 Abs. 1–2).
@@ -679,7 +686,77 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `emissionsklausel_alle_acht_gruende` beweist exakt die vom Richtlinientext getroffene Unterscheidung der acht Buchstaben und trennt die zwingende Emissionssperre sauber von der einzelfallbezogenen Interessenabwägung (`.offen`).
 
 <a id="eu-bef-046"></a>
-### EU-BEF-046 — Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit
+### EU-BEF-046 — Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 3 Abs. 1b i.V.m. Art. 8 Abs. 2
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 inkl. RL (EU) 2023/2673 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/Verbraucherrechte/GeltungUndInformation.lean` (`theorem art3_1b_finanzdienstleistung_ohne_button_loesung`)
+- **Externe Belege:** Richtlinie (EU) 2023/2673 des Europäischen Parlaments und des Rates vom 22. 11. 2023, ABl. L 2023/2673 vom 28. 11. 2023 (Einfügung von Art. 3 Abs. 1b und Art. 16a–16e mit Geltungsbeginn 19. 6. 2026).
+- **Sachverhalt & Auslösefall (AK-3):** Art. 3 Abs. 1b UAbs. 1 zählt für Fernabsatzverträge über die Erbringung von Finanzdienstleistungen (ab 19. 6. 2026) die anwendbaren Vorschriften abschließend auf („gelten nur die Artikel 1 und 2, Artikel 3 Absätze 2, 5 und 6, Artikel 4, Artikel 6a, Artikel 8 Absatz 6, Artikel 11a, die Artikel 16a bis 16e“ und einzelne Schlussbestimmungen). Während aus Artikel 8 ausdrücklich nur Absatz 6 für anwendbar erklärt wird, bleibt Art. 8 Abs. 2 — die allgemeine Button-Lösung mit gesetzlicher Nichtbindung bei fehlender Beschriftung „zahlungspflichtig bestellen“ — bei Online-Finanzdienstleistungsverträgen unanwendbar (`art3_1b_finanzdienstleistung_ohne_button_loesung`).
+- **Wirkung & Begründung (AK-2):** Ursache ist eine asymmetrische sektorale Verweisliste (`K`). Die Wirkung ist `W2`, weil der Richtliniengeber bewusst ein gesondertes vorvertragliches Schutz- und Interface-Regime (Art. 16a–16e) für Finanzdienstleistungen geschaffen hat statt Art. 8 Abs. 2 UAbs. 2 zu übernehmen.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Systementscheidung der Richtlinie (EU) 2023/2673. Gegenregeln: Finanzdienstleister unterliegen den detaillierten Informationspflichten des Art. 16a, der Pflicht zu angemessenen Erläuterungen (Art. 16d) sowie dem Schutz vor irreführenden Online-Benutzeroberflächen/Dark Patterns (Art. 16e); eine zivilrechtliche Nichtbindungsfolge vergleichbar Art. 8 Abs. 2 UAbs. 2 fehlt dort aber unionsrechtlich.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `art3_1b_finanzdienstleistung_ohne_button_loesung` beweist exakt die abgeschlossene Verweisliste des Art. 3 Abs. 1b UAbs. 1 gegenüber der allgemeinen Button-Pflicht des Art. 8 Abs. 2.
+
+<a id="eu-bef-047"></a>
+### EU-BEF-047 — Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 11a i.V.m. Art. 6 Abs. 1 Buchst. h, Art. 10, Art. 16a Abs. 1 Buchst. s und Art. 16b Abs. 1
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `U` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/Verbraucherrechte/Widerrufsrecht.lean` (`theorem art11a_widerrufsfunktion_und_lesarten`, `theorem art11a_finanzdienstleistung_unabhaengig_von_lesart`)
+- **Externe Belege:** Richtlinie (EU) 2023/2673, ABl. L 2023/2673 vom 28. 11. 2023 (Einführung des Art. 11a zum 19. 6. 2026 für Online-Benutzeroberflächen).
+- **Sachverhalt & Auslösefall (AK-3):** Art. 11a verpflichtet Unternehmer bei Fernabsatzverträgen über eine Online-Benutzeroberfläche zur Bereitstellung einer leicht zugänglichen elektronischen Widerrufsfunktion. Im allgemeinen Regime verlängert Art. 10 die Widerrufsfrist jedoch ausdrücklich nur bei fehlender Information über das Widerrufsrecht „gemäß Artikel 6 Absatz 1 Buchstabe h“ — das bloße Fehlen der Widerrufsfunktion nach Art. 11a löst nach dem reinen Wortlaut keine automatische Fristhemmung aus (`art11a_widerrufsfunktion_und_lesarten`). Im Finanzdienstleistungs-Fernabsatz dagegen verpflichtet Art. 16a Abs. 1 Buchst. s ausdrücklich auch auf „Informationen über das Bestehen und die Platzierung der Widerrufsfunktion nach Artikel 11a“, sodass ein Informationsmangel hier über Art. 16b Abs. 1 UAbs. 2 Buchst. b und UAbs. 3 unmittelbar den Fristbeginn hemmt (`art11a_finanzdienstleistung_unabhaengig_von_lesart`).
+- **Wirkung & Begründung (AK-2):** Ursache ist eine ungleiche zivilrechtliche Verzahnung der neuen Widerrufsfunktion (`U`). Die Wirkung ist `W2`, weil Verstöße gegen Art. 11a jedenfalls mitgliedstaatliche Sanktionen nach Art. 24 auslösen und im allgemeinen Regime eine Einordnung als Informationsmangel nach Art. 6 Abs. 1 Buchst. h im Rahmen der Umsetzung/Auslegung möglich bleibt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Sanktionierungsstruktur der RL (EU) 2023/2673 ohne ausdrückliche Zivilrechtsfolge in Art. 10/11a für Standardverträge. Gegenregeln: (1) Bei Nichtbereitstellung der Funktion nach Art. 11a greifen behördliche/wettbewerbsrechtliche Sanktionen nach Art. 24; (2) die vorvertragliche Pflicht in Art. 6 Abs. 1 Buchst. h verlangt bei Vorliegen einer Widerrufsfunktion ebenfalls die Angabe von Bedingungen und Verfahren, sodass ein fehlender Hinweis darauf eine Fristverlängerung nach Art. 10 tragen kann (alternative Lesart in `LesartArt11aOhneFunktion`).
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell trennt sauber zwischen beiden Regimen und beweist sowohl die lesartenabhängige Behandlung im allgemeinen Fernabsatz (`art11a_widerrufsfunktion_und_lesarten`) als auch die eindeutige Kopplung bei Finanzdienstleistungen über Art. 16a Abs. 1 Buchst. s / Art. 16b Abs. 1 (`art11a_finanzdienstleistung_unabhaengig_von_lesart`).
+
+<a id="eu-bef-048"></a>
+### EU-BEF-048 — Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 16 Abs. 1 Buchst. a und m i.V.m. Art. 3 Abs. 1a
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/Verbraucherrechte/FolgenUndAusnahmen.lean` (`theorem art16_m_und_a_entgelt_vs_datenbezahlung`)
+- **Externe Belege:** RL (EU) 2019/2161 vom 27. 11. 2019, ABl. L 328 vom 18. 12. 2019, S. 7 (Einfügung von Art. 3 Abs. 1a); Gegenregel/Flankierung über DSGVO (`02016R0679-20160504`) Art. 7 Abs. 3 (jederzeitiger Widerruf der Einwilligung) und Art. 17 Abs. 1 Buchst. b (Löschungsanspruch, vgl. `EuLawLean/DSGVO/Betroffenenrechte.lean`).
+- **Sachverhalt & Auslösefall (AK-3):** Nach Art. 3 Abs. 1a gilt die Verbraucherrechte-RL für digitale Dienste und nicht auf körperlichem Datenträger gelieferte digitale Inhalte auch dann, wenn der Verbraucher statt eines Preises personenbezogene Daten bereitstellt oder sich hierzu verpflichtet. Die Schutzvoraussetzungen für den vorzeitigen Verlust des Widerrufsrechts in Art. 16 Abs. 1 Buchst. a (vorherige ausdrückliche Zustimmung, Kenntnisnahme des Verlusts bei Dienstleistungen) und Buchst. m (Zustimmung, Kenntnisnahme und Bestätigung gemäß Art. 7 Abs. 2 / Art. 8 Abs. 7 bei digitalen Inhalten) gelten jedoch ausdrücklich nur, „sofern der Vertrag den Verbraucher zur Zahlung verpflichtet“ — nicht bei bloßer Datenbezahlung (`art16_m_und_a_entgelt_vs_datenbezahlung`).
+- **Wirkung & Begründung (AK-2):** Ursache ist die Kopplung der formellen Verlustschranken an eine Geldzahlungsverpflichtung trotz Erstreckung des Anwendungsbereichs in Art. 3 Abs. 1a (`K`). Die Wirkung ist `W2`, weil diese Differenzierung von RL (EU) 2019/2161 bewusst getroffen wurde und das Datenschutzrecht die wesentliche Gegensteuerung übernimmt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Differenzierung durch RL (EU) 2019/2161 (weil bei bloßer Datenbezahlung kein Zahlungs-Wertersatz nach Art. 14 Abs. 4 droht). Als zentrale Gegenregel außerhalb der VRRL sichert die DSGVO über Art. 7 Abs. 3 den jederzeitigen kostenfreien Widerruf der datenschutzrechtlichen Einwilligung und über Art. 17 Abs. 1 Buchst. b die Löschung der bereitgestellten personenbezogenen Daten (`art17LoeschungAnspruch` in `EuLawLean/DSGVO/Betroffenenrechte.lean`); bei dennoch bestehendem VRRL-Widerruf greifen zudem die Daten-Nutzungsverbote des Art. 13 Abs. 4–8.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `art16_m_und_a_entgelt_vs_datenbezahlung` beweist unmittelbar den Gegensatz zwischen entgeltpflichtigen Verträgen (mit Einwilligungs-, Kenntnisnahme- und Bestätigungspflicht) und rein datenbezahlten Verträgen nach Art. 16 Abs. 1 Buchst. a und m; die parallele DSGVO-Gegenregel ist im DSGVO-Modul separat formalisiert.
+
+<a id="eu-bef-049"></a>
+### EU-BEF-049 — Ewiges Widerrufsrecht ohne Belehrung (Art. 16b Abs. 1 UAbs. 3 Satz 2) und 12-Monate-plus-14-Tage-Kappung auch bei 30-Tage-Altersversorgung
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 16b Abs. 1 UAbs. 1 und UAbs. 3 i.V.m. Art. 10 Abs. 1
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/Verbraucherrechte/Widerrufsrecht.lean` (`theorem art10_vs_art16b_systembruch_und_altersversorgung`, `theorem art16b_abs2c_und_abs6_grenzen`)
+- **Externe Belege:** EuGH, Urteil vom 9. 9. 2021, *Volkswagen Bank u. a.*, verb. Rs. C-33/20, C-155/20 und C-187/20, ECLI:EU:C:2021:736, sowie Urteil vom 21. 12. 2023, *BMW Bank u. a.*, verb. Rs. C-38/21, C-47/21 und C-232/21, ECLI:EU:C:2023:1010; sektorale Spezialregeln in Art. 26 RL (EU) 2023/2225, Art. 186 RL 2009/138/EG und Art. 14 RL 2014/17/EU.
+- **Sachverhalt & Auslösefall (AK-3):** Im allgemeinen Fernabsatzrecht endet das Widerrufsrecht bei unterlassener Widerrufsbelehrung nach Art. 10 Abs. 1 spätestens zwölf Monate nach Ablauf der regulären Widerrufsfrist (d. h. nach insgesamt 12 Monaten + 14 Tagen bzw. + 30 Tagen bei Haustür-/Ausflugs-Verlängerung). Für Fernabsatz-Finanzdienstleistungen bestimmt Art. 16b Abs. 1 UAbs. 3 Satz 2 dagegen bei fehlender Belehrung gemäß Art. 16a Abs. 1 Buchst. p ausdrücklich ein **unbefristetes** („ewiges“) Widerrufsrecht. Zugleich deckelt Art. 16b Abs. 1 UAbs. 3 Satz 1 die Frist bei sonstigen Informationsmängeln auf „zwölf Monate und 14 Tage nach Abschluss des Fernabsatzvertrags“, obwohl die reguläre Frist für Verträge über die Altersversorgung von Einzelpersonen nach UAbs. 1 Satz 2 „30 Kalendertage“ beträgt — ein Verstoß führt rechnerisch zu einer geringeren Gesamtdauer (12 Mon. + 14 T. statt 12 Mon. + 30 T.) (`art10_vs_art16b_systembruch_und_altersversorgung`).
+- **Wirkung & Begründung (AK-2):** Ursache ist ein doppelter Systembruch (`K`) zwischen allgemeinem Widerrufsregime (Art. 10) und dem Finanzdienstleistungs-Sonderregime des Art. 16b Abs. 1. Die Wirkung ist `W2`, weil beide Abweichungen im Text der RL (EU) 2023/2673 angelegt sind und durch Erfüllungs-, Sektor- und Missbrauchsschranken begrenzt werden.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Gestaltung in RL (EU) 2023/2673 mit drei wichtigen Gegenregeln: (1) Nach Art. 16b Abs. 2 Buchst. c gilt das Widerrufsrecht nicht bei Verträgen, die auf ausdrücklichen Wunsch des Verbrauchers von beiden Seiten bereits voll erfüllt wurden (`art16b_abs2c_und_abs6_grenzen`); (2) gemäß Art. 16b Abs. 6 haben sektorale Widerrufsvorschriften (u. a. Verbraucherkredit-, Solvency-II-Lebensversicherungs- und Wohnimmobilienkredit-RL) Vorrang; (3) der EuGH (*Volkswagen Bank*, *BMW Bank*) schränkt eine rechtsmissbräuchliche Ausübung unbefristeter Widerrufsrechte unionsrechtlich ein.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Theoreme `art10_vs_art16b_systembruch_und_altersversorgung` und `art16b_abs2c_und_abs6_grenzen` bilden alle drei Mechanismen (Unbefristetheit bei Buchst. p, 12 Mon. + 14 T. bei 30-Tage-Altersversorgung, Ausschluss nach Abs. 2 Buchst. c und Sektorvorrang nach Abs. 6) exakt ab.
+
+<a id="eu-bef-050"></a>
+### EU-BEF-050 — Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend)
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`, `32011L0083`)
+- **Normstelle:** Art. 2 Nr. 1 i.V.m. ErwG 17
+- **Fassung / Stand:** Konsolidierte Fassung 27. 9. 2026 (`02011L0083-20260927`) & Erstfassung ABl. L 304/64 (`32011L0083` für ErwG 17), Stand 10. 12. 2026
+- **Klassifizierung:** `U` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/Verbraucherrechte/GeltungUndInformation.lean` (`theorem art2_verbraucher_und_dual_use_lesarten`)
+- **Externe Belege:** EuGH, Urteil vom 20. 1. 2005, *Gruber*, Rs. C-464/01, ECLI:EU:C:2005:32 (enger Maßstab im Zuständigkeitsrecht: beruflicher Zweck muss so untergeordnet sein, dass er völlig unbedeutend ist), vs. EuGH, Urteil vom 8. 6. 2023, *YYY.*, Rs. C-570/21, ECLI:EU:C:2023:456 (weiterer Schutzmaßstab im materiellen Verbraucherrecht: gewerblicher Zweck darf im Gesamtzusammenhang nicht überwiegen, wie in ErwG 17 der RL 2011/83/EU niedergelegt).
+- **Sachverhalt & Auslösefall (AK-3):** Art. 2 Nr. 1 definiert im verfügenden Text „Verbraucher“ als natürliche Person, die „zu Zwecken handelt, die außerhalb ihrer gewerblichen, geschäftlichen, handwerklichen oder beruflichen Tätigkeit liegen“. Die Öffnung für gemischt genutzte Verträge („Dual Use“) steht ausschließlich in ErwG 17 (`32011L0083`): „ist der gewerbliche Zweck im Gesamtzusammenhang des Vertrags nicht überwiegend, so sollte diese Person auch als Verbraucher betrachtet werden.“ Zwischen der engeren Zuständigkeitslinie (*Gruber*: gewerblicher Zweck muss völlig untergeordnet/geringfügig sein) und der weiteren ErwG-17-Linie (*YYY.*) divergieren gemischte Fälle mit nicht-geringfügigem, aber unter 50 % liegendem beruflichem Zweck (`art2_verbraucher_und_dual_use_lesarten`).
+- **Wirkung & Begründung (AK-2):** Ursache ist das Fehlen einer gesetzlichen Dual-Use-Regel im verfügenden Artikeltext bei divergierenden EuGH-Linien zwischen Prozess- und Sachrecht (`U`). Die Wirkung ist `W2`, weil der EuGH die materielle ErwG-17-Linie bereits bestätigt hat, im Zusammenspiel mit dem Zuständigkeitsrecht (Brüssel Ia) aber eine Abgrenzungsspannung fortbesteht.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Im materiellen Verbraucherrecht folgt der EuGH (*YYY.*, Rs. C-570/21, unter ausdrücklicher Heranziehung von ErwG 17 der RL 2011/83/EU) dem Kriterium des nicht überwiegenden gewerblichen Zwecks; im europäischen Zivilprozessrecht (Brüssel Ia Art. 17) gilt jedoch weiterhin der strengere *Gruber*-Maßstab, sodass ein Verbraucher materiell unter der VRRL geschützt sein kann, ohne den Verbrauchergerichtsstand am Wohnsitz zu genießen.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell repräsentiert beide EuGH-Linien explizit über `LesartDualUse` (`.gruberGeringfuegig` vs. `.erwg17NichtUeberwiegend`) und trennt den exakt in diesem Korridor liegenden Fall `.gemischtGewerblichGeringfuegig` scharf von rein privaten bzw. überwiegend gewerblichen Zwecken (`art2_verbraucher_und_dual_use_lesarten`).
+
+<a id="eu-bef-051"></a>
+### EU-BEF-051 — Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit
 
 - **Rechtsakt / CELEX:** Verpackungsverordnung / PPWR (EU) 2025/40 (`32025R0040`)
 - **Normstelle:** Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5
@@ -691,8 +768,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste gesetzgeberische Gestaltung für technische Umsetzbarkeit. Gegenregel zu Art. 24 Abs. 5: Auch für ausgenommene E-Commerce-Verkaufsverpackungen bleibt die allgemeine qualitative Verpackungsminimierungspflicht des Art. 10 Abs. 1 voll anwendbar (`leerraum_fuellmaterial_und_art10`). Bei den gleitenden Stichtagen fehlen dagegen harte Rückfall-Daten bei verspätetem Sekundärrecht.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell bildet die Kopplung an den späteren Zeitpunkt und die Art.-24-Abs.-5-Ausnahme unmittelbar aus dem Amtsblatttext ab, ohne künftige Kommissionsrechtsakte vorwegzunehmen.
 
-<a id="eu-bef-047"></a>
-### EU-BEF-047 — Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote
+<a id="eu-bef-052"></a>
+### EU-BEF-052 — Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote
 
 - **Rechtsakt / CELEX:** Verpackungsverordnung / PPWR (EU) 2025/40 (`32025R0040`)
 - **Normstelle:** Art. 50 Abs. 5 und Abs. 7
@@ -704,8 +781,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste gesetzgeberische Übergangsregelung (Art. 50 Abs. 5 bis 7). Als Kontrollmechanismus prüft die Kommission nach Art. 50 Abs. 6 den Umsetzungsplan und kann binnen drei Monaten eine Überarbeitung verlangen; nach der Mitteilung gemäß Abs. 7 greift schließlich die verbindliche Einrichtungsfrist zum 1. Januar des zweiten Folgejahres.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell beweist sowohl die 80-%-Eingangsschwelle (79 vs. 80 %) aus Art. 50 Abs. 5 Buchst. a als auch die Drei-Jahres-Unter-90-%-Regel (`pfandAusnahmeErlischt`) aus Art. 50 Abs. 7 Satz 1; die anschließende Mitteilungs- und Einrichtungsfrist nach Abs. 7 Satz 2 ist im Text belegt.
 
-<a id="eu-bef-048"></a>
-### EU-BEF-048 — Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen
+<a id="eu-bef-053"></a>
+### EU-BEF-053 — Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Dienste / DSA (EU) 2022/2065 (`32022R2065`)
 - **Normstelle:** Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1
@@ -717,8 +794,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktionelles Versehen in Art. 15 Abs. 2, das durch Art. 42 Abs. 1 (lex specialis für Abschnitt 5) vollständig aufgefangen wird. Die übrigen, nicht aufgefangenen KMU-Asymmetrien des DSA sind separat in [`EU-BEF-016`](#eu-bef-016) erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell dokumentiert sowohl die Textauslassung in Art. 15 Abs. 2 als auch das zwingende Eingreifen von Art. 42 Abs. 1 (`kleine_sehr_grosse_suche_art15`) direkt aus dem Verordnungswortlaut.
 
-<a id="eu-bef-049"></a>
-### EU-BEF-049 — Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen
+<a id="eu-bef-054"></a>
+### EU-BEF-054 — Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen
 
 - **Rechtsakt / CELEX:** DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 2 Abs. 3
@@ -731,8 +808,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste sachliche Bereichsabgrenzung zwischen Mitgliedstaaten/Privatverantwortlichen (DSGVO) und Unionsorganen; Art. 2 Abs. 3 Satz 2 DSGVO sah die Anpassung im Einklang mit Art. 98 ausdrücklich vor, die durch VO (EU) 2018/1725 vollzogen wurde.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein textlicher Verweisbefund im konsolidierten Auszug (`B2`); im Lean-Modell bildet `SachlicherFallDSGVO.euOrganeUndEinrichtungen` die Bereichsabgrenzung unabhängig von der alten Verordnungsnummer präzise ab.
 
-<a id="eu-bef-050"></a>
-### EU-BEF-050 — Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert
+<a id="eu-bef-055"></a>
+### EU-BEF-055 — Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert
 
 - **Rechtsakt / CELEX:** DSGVO (`02016R0679-20160504`, `32016R0679`)
 - **Normstelle:** Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1
@@ -745,8 +822,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktionelle Übersetzungs-/Übertragungsfehler der Erstveröffentlichung ohne planwidrige Schutzlücke nach Berichtigung; Art. 83 Abs. 4 selbst bleibt zudem als Bußgeldtatbestand eigenständig unmittelbar anwendbar.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Fassungsvergleich im Primärtext (`B2`); die Lean-Formalisierung bindet gezielt an die bereinigte konsolidierte Fassung (`02016R0679-20160504`) und zitiert `32016R0679` ausschließlich für den dort entfallenen Erwägungsgrund 63.
 
-<a id="eu-bef-051"></a>
-### EU-BEF-051 — Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm
+<a id="eu-bef-056"></a>
+### EU-BEF-056 — Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm
 
 - **Rechtsakt / CELEX:** eIDAS-VO (EU) Nr. 910/2014 konsolidiert (`02014R0910-20241018`) & NIS-2-RL (EU) 2022/2555 (`32022L2555`)
 - **Normstelle:** eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42
@@ -758,8 +835,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktioneller Restverweis ohne materielle Bedeutung. Die materiellen Meldefrist-Friktionen nach Streichung von Art. 19 betreffen nicht Art. 52, sondern Art. 19a / Art. 24 Abs. 2 Buchst. fb / NIS-2 Art. 23 und sind separat in [`EU-BEF-020`](#eu-bef-020) erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein redaktioneller Befund im konsolidierten Primärtext (`B2`); Art. 52 ist im Lean-Modell bewusst nicht als aktive Pflichtnorm formalisiert.
 
-<a id="eu-bef-052"></a>
-### EU-BEF-052 — Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen
+<a id="eu-bef-057"></a>
+### EU-BEF-057 — Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen
 
 - **Rechtsakt / CELEX:** Fluggastrechte-VO (`32004R0261`), Schiffs-Fahrgastrechte-VO (`32010R1177`), Bus-Fahrgastrechte-VO (`32011R0181`), Pauschalreiserichtlinie (`32015L2302`) & Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL (EU) 2015/2302 Art. 29
@@ -772,8 +849,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Gerade die Prüfung auf gesetzliche Umleitungsnormen (`AK-2`/`AK-4`) schließt hier ein Schein-Loophole aus: Durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III bleiben sämtliche Verweise funktionsfähig (vgl. zur systematischen Abgrenzung zwischen Art. 8 Abs. 2 VO 261/2004 und der Pauschalreiserichtlinie gegen Doppelerstattung auch EuGH, *Aegean Airlines*, C-163/18). Für VO (EG) Nr. 261/2004 ist zudem die Änderung durch VO (EU) 2026/2202 ab 23. 10. 2027 im Auge zu behalten.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Beispiel verdeutlicht die Trennung von Ursache und Wirkung (`V` ≠ Loophole): Der veraltete Textverweis ist real, wird aber unionsrechtlich lückenlos aufgefangen.
 
-<a id="eu-bef-053"></a>
-### EU-BEF-053 — Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet
+<a id="eu-bef-058"></a>
+### EU-BEF-058 — Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet
 
 - **Rechtsakt / CELEX:** Pauschalreiserichtlinie (EU) 2015/2302 (`32015L2302`)
 - **Normstelle:** Art. 3 Nr. 1 Buchst. c
@@ -786,8 +863,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Die gesetzliche Umleitungsnorm in Art. 88 Satz 2 VO (EU) 2018/858 (inkl. Entsprechungstabelle in Anhang XI, siehe `Externe Belege`) neutralisiert den veralteten Verweis vollständig; Mietwagen bleiben lückenlos als Reiseleistung erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Reiner Textverweis-Befund im Primärtext (`B2`), im Lean-Modell über den abstrakten Reiseleistungstyp `autovermietung` abgebildet.
 
-<a id="eu-bef-054"></a>
-### EU-BEF-054 — Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet
+<a id="eu-bef-059"></a>
+### EU-BEF-059 — Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6
@@ -795,13 +872,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `V` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02008R0593-20080724.txt` (Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c, Art. 7 Abs. 2 und Abs. 6)
 - **Externe Belege:** Art. 310 UAbs. 2 RL 2009/138/EG (Solvency II), ABl. L 335 vom 17. 12. 2009, S. 1, ELI `http://data.europa.eu/eli/dir/2009/138/oj` (Umleitung von Verweisungen auf RL 73/239/EWG, RL 88/357/EWG und RL 2002/83/EG); Art. 94 UAbs. 2 RL 2014/65/EU (MiFID II), ABl. L 173 vom 12. 6. 2014, S. 349, ELI `http://data.europa.eu/eli/dir/2014/65/oj` (Umleitung von RL 2004/39/EG); Art. 18 Abs. 2 RL 2008/122/EG (Timesharing), ABl. L 33 vom 3. 2. 2009, S. 10, ELI `http://data.europa.eu/eli/dir/2008/122/oj` (Umleitung von RL 94/47/EG); Art. 80 VO (EU) Nr. 1215/2012 (Brüssel Ia), ABl. L 351 vom 20. 12. 2012, S. 1 (Umleitung der Erwägungsgründe auf VO (EG) Nr. 44/2001).
-- **Sachverhalt & Auslösefall (AK-3):** Die seit 2008 nicht neu konsolidierte Rom-I-VO verweist im geltenden Text auf zahlreiche inzwischen aufgehobene Unionsrechtsakte: (1) im Versicherungsrecht auf die Lebens- und Schadensversicherungsrichtlinien `2002/83/EG` (Art. 1 Abs. 2 Buchst. j, Art. 7 Abs. 6), `73/239/EWG` (Art. 7 Abs. 2) und `88/357/EWG` (Art. 7 Abs. 6); (2) bei multilateralen Finanzsystemen auf `2004/39/EG` (MiFID I, Art. 4 Abs. 1 Buchst. h); (3) bei Teilzeitnutzungsrechten auf `94/47/EG` (Art. 6 Abs. 4 Buchst. c); zudem verweisen die Erwägungsgründe 7, 17, 24 und 39 auf VO (EG) Nr. 44/2001 (Brüssel I). Der Verweis auf RL 90/314/EWG in Art. 6 Abs. 4 Buchst. b ist zusätzlich in der Sammel-Befundkarte [`EU-BEF-052`](#eu-bef-052) erfasst.
+- **Sachverhalt & Auslösefall (AK-3):** Die seit 2008 nicht neu konsolidierte Rom-I-VO verweist im geltenden Text auf zahlreiche inzwischen aufgehobene Unionsrechtsakte: (1) im Versicherungsrecht auf die Lebens- und Schadensversicherungsrichtlinien `2002/83/EG` (Art. 1 Abs. 2 Buchst. j, Art. 7 Abs. 6), `73/239/EWG` (Art. 7 Abs. 2) und `88/357/EWG` (Art. 7 Abs. 6); (2) bei multilateralen Finanzsystemen auf `2004/39/EG` (MiFID I, Art. 4 Abs. 1 Buchst. h); (3) bei Teilzeitnutzungsrechten auf `94/47/EG` (Art. 6 Abs. 4 Buchst. c); zudem verweisen die Erwägungsgründe 7, 17, 24 und 39 auf VO (EG) Nr. 44/2001 (Brüssel I). Der Verweis auf RL 90/314/EWG in Art. 6 Abs. 4 Buchst. b ist zusätzlich in der Sammel-Befundkarte [`EU-BEF-057`](#eu-bef-057) erfasst.
 - **Wirkung & Begründung (AK-2):** Ursache sind überholte Fremdverweise (`V`). Die Wirkung ist eindeutig `W1` (**ausdrücklich kein materielles Loophole**), weil sämtliche genannten Aufhebungsakte ausdrückliche gesetzliche Entsprechungs- und Umleitungsnormen enthalten.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Durch Solvency II (Art. 310 UAbs. 2), MiFID II (Art. 94 UAbs. 2), Timesharing-RL 2008/122/EG (Art. 18 Abs. 2) und Brüssel Ia (Art. 80) gelten alle Bezugnahmen kraft Unionsrechts als Bezugnahmen auf das geltende Nachfolgerecht; eine Schutz- oder Definitionslücke besteht nicht.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein textlicher Verweisbefund im Primärtext (`B2`); im Lean-Modell sind die Begriffe („Großrisiken“, „multilateralen Systemen“, „Teilzeitnutzungsrechte“) über abstrakte Tatbestandsmerkmale abgebildet, sodass Nachfolgedefinitionen nahtlos anschließen.
 
-<a id="eu-bef-055"></a>
-### EU-BEF-055 — Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben
+<a id="eu-bef-060"></a>
+### EU-BEF-060 — Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`, `32008R0593`)
 - **Normstelle:** Art. 28 i.V.m. Art. 29 UAbs. 2
@@ -814,8 +891,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Noch vor Geltungsbeginn amtlich beseitigter Redaktionsfehler (`ABl. L 309/87`); der EuGH (*Nikiforidis*, Rs. C-135/15, Tenor 1) wendet Art. 28 ausdrücklich ab dem 17. Dezember 2009 an und klärt zudem, dass frühere Arbeitsverträge erst durch eine spätere wesentliche Vertragsänderung mit Neuabschluss ab dem 17. 12. 2009 erfasst werden.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell bindet alle geltenden Prüfungen fest an `02008R0593-20080724` (`≥ 20091217`), modelliert den historischen Wortlautvergleich zu `32008R0593` separat in `art28Erstfassung` (`art28_erstfassung_vs_art29_eintagesluecke`) und deckt auch den *Nikiforidis*-Neuabschluss (`neuabschlussDurchAenderungAbStichtag`) ab.
 
-<a id="eu-bef-056"></a>
-### EU-BEF-056 — Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen
+<a id="eu-bef-061"></a>
+### EU-BEF-061 — Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen
 
 - **Rechtsakt / CELEX:** Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`)
 - **Normstelle:** RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2
@@ -826,3 +903,31 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Wirkung & Begründung (AK-2):** Ursache ist ein veralteter Richtlinienverweis (`V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil Art. 94 Abs. 2 DSGVO ausdrücklich anordnet: „Verweise auf die aufgehobene Richtlinie gelten als Verweise auf die vorliegende Verordnung.“
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Durch die gesetzliche Umleitungsregel in Art. 94 Abs. 2 DSGVO (`02016R0679-20160504`) greift nahtlos das geltende Datenschutzrecht (inkl. Art. 86 DSGVO für den Ausgleich mit dem amtlichen Zugang zu Dokumenten); ein materieller Schutzverlust tritt nicht ein.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein redaktioneller Verweisbefund im Primärtext (`B2`); im Lean-Modell wird der Ablehnungsgrund `personenbezogeneDaten` unabhängig vom Verweis auf die alte Richtlinie geprüft.
+
+<a id="eu-bef-062"></a>
+### EU-BEF-062 — Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 15 Abs. 1
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `V` | `W1` | `B2`
+- **Quellenbeleg:** `sources/extracts/02011L0083-20260927.txt` (Art. 15 Abs. 1)
+- **Externe Belege:** Art. 47 RL (EU) 2023/2225 vom 18. 10. 2023 über Verbraucherkreditverträge, ABl. L 2023/2225 vom 30. 10. 2023, ELI `http://data.europa.eu/eli/dir/2023/2225/oj` (Aufhebung der RL 2008/48/EG mit Wirkung vom 20. 11. 2026 und gesetzliche Überleitung von Bezugnahmen auf die neue Richtlinie).
+- **Sachverhalt & Auslösefall (AK-3):** Bei der automatischen Beendigung akzessorischer Verträge infolge des Widerrufs ordnet Art. 15 Abs. 1 weiterhin an: „Unbeschadet des Artikels 15 der Richtlinie 2008/48/EG des Europäischen Parlaments und des Rates vom 23. April 2008 über Verbraucherkreditverträge“. Diese Richtlinie wurde jedoch durch Art. 47 RL (EU) 2023/2225 mit Wirkung zum 20. 11. 2026 aufgehoben.
+- **Wirkung & Begründung (AK-2):** Ursache ist ein überholter Richtlinienverweis (`V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil Art. 47 RL (EU) 2023/2225 eine ausdrückliche gesetzliche Umleitungsnorm enthält.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Durch die gesetzliche Überleitungsregel in Art. 47 RL (EU) 2023/2225 gelten Bezugnahmen auf die aufgehobene Richtlinie 2008/48/EG nahtlos als Bezugnahmen auf die neue Verbraucherkreditrichtlinie (dortiger Vorbehalt für verbundene Kreditverträge).
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein redaktioneller Verweisbefund im konsolidierten Auszug (`B2`); in `Widerrufsrecht.lean` ist die akzessorische Vertragsbeendigung nach Art. 15 Abs. 1 vorbehaltlich des Verbraucherkredit-Vorrangs abgebildet.
+
+<a id="eu-bef-063"></a>
+### EU-BEF-063 — Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“)
+
+- **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
+- **Normstelle:** Art. 16 Abs. 1 Buchst. a, Abs. 3 und Art. 16b Abs. 7 Buchst. b
+- **Fassung / Stand:** Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
+- **Klassifizierung:** `S` | `W1` | `B2`
+- **Quellenbeleg:** `sources/extracts/02011L0083-20260927.txt` (Art. 16 Abs. 1 Buchst. a, Art. 16 Abs. 3 und Fußnote zu Art. 16b Abs. 7 Buchst. b)
+- **Externe Belege:** RL (EU) 2019/2161 vom 27. 11. 2019, ABl. L 328 vom 18. 12. 2019, S. 7 (Art. 4 Nr. 12); RL (EU) 2023/2673 vom 22. 11. 2023, ABl. L 2023/2673 vom 28. 11. 2023 (Fußnote *4 zu Art. 16b Abs. 7 Buchst. b); RL (EU) 2023/2225, ABl. L 2023/2225 vom 30. 10. 2023 (amtlicher deutscher Titel: „über Verbraucherkreditverträge“).
+- **Sachverhalt & Auslösefall (AK-3):** Die deutsche konsolidierte Fassung übernimmt drei offensichtliche Übersetzungs-/Übertragungsfehler aus den Änderungsrichtlinien: (1) In Art. 16 Abs. 1 Buchst. a steht „bei Dienstleistungsverträgen die Dienstleistung vollständig erbracht worden ist ab, sofern der Vertrag den Verbraucher zur Zahlung verpflichtet“ (überzähliges Wort „ab“ aus der Neufassung durch RL (EU) 2019/2161); (2) in Art. 16 Abs. 3 heißt es „Die Mitgliedstaaten können vorstehen“ statt „vorsehen“; (3) in der Fußnote zu Art. 16b Abs. 7 Buchst. b wird die inhaltlich gemeinte Verbraucherkredit-Richtlinie (EU) 2023/2225 fälschlich als Richtlinie „über Wohnimmobilienkreditverträge für Verbraucher“ bezeichnet (Copy-Paste-Fehler aus der voranstehenden RL 2014/17/EU).
+- **Wirkung & Begründung (AK-2):** Ursache sind rein redaktionelle Sprach- und Schreibversehen in der deutschen Amtsblattfassung (`S`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil alle drei Fehler durch Kontext, Richtliniennummer (RL (EU) 2023/2225) sowie die englischen/französischen Originalfassungen eindeutig ohne Auslegungszweifel erkennbar sind.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Offensichtliche Redaktionsversehen ohne abweichende materielle Rechtsfolge; bei Divergenzen zwischen Sprachfassungen ist nach ständiger EuGH-Rechtsprechung eine einheitliche Auslegung aller verbindlichen Amtssprachen anhand von Regelungszusammenhang und Zweck maßgebend.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Reiner Textbefund im Primärtext (`B2`); im Lean-Modell wird jeweils die eindeutige materielle Regelung abgebildet, während die drei Redaktionsfehler im Dateikopf und hier im Register dokumentiert sind.
