@@ -64,3 +64,6 @@ import EuLawLean.Produkthaftung.AusschlussUndFristen
 import EuLawLean.Warenkauf.GeltungUndVertragsmaessigkeit
 import EuLawLean.Warenkauf.HaftungUndBeweislast
 import EuLawLean.Warenkauf.AbhilfenUndGarantien
+import EuLawLean.DigitaleInhalte.GeltungUndBereitstellung
+import EuLawLean.DigitaleInhalte.HaftungUndAbhilfen
+import EuLawLean.DigitaleInhalte.BeendigungUndAenderung
