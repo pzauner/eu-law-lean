@@ -3,78 +3,88 @@ import EuLawLean.DSGVO.FristenUndAuskunft
 import EuLawLean.DSGVO.HaftungUndBussgeld
 
 /-!
-# ePrivacy-Richtlinie: Datensicherheit, Meldepflicht, Verkehrs-, Standort- und Verzeichnisdaten (Art. 4, 6–12 RL 2002/58/EG)
+# ePrivacy-Richtlinie: Datensicherheit, Meldepflicht, Verkehrs-, Standort- und Verzeichnisdaten (Art. 4, 6–12 RL 2002/58/EG & VO (EU) Nr. 611/2013)
 
 Fassung: Konsolidierte Fassung vom 19. 12. 2009 (`02002L0058-20091219`, Stand `002.007`) der
-Richtlinie 2002/58/EG; ergänzend Erstfassung ABl. L 201 vom 31. 7. 2002 (`32002L0058`)
-ausschließlich für Erwägungsgründe (ErwG 20, 26, 27, 33, 34, 35, 36, 37, 38).
+Richtlinie 2002/58/EG; unmittelbar geltende Durchführungsverordnung (EU) Nr. 611/2013 der
+Kommission vom 24. Juni 2013 (`32013R0611`, in Kraft seit 25. 8. 2013, ABl. L 173/2) für Art. 2
+Abs. 1–3 und Art. 4 Abs. 1–2; ergänzend Erstfassung ABl. L 201 vom 31. 7. 2002 (`32002L0058`)
+ausschließlich für Erwägungsgründe (ErwG 35, 38).
 Querverweise zur DSGVO stützen sich auf `02016R0679-20160504` (`EuLawLean.DSGVO.FristenUndAuskunft`
 und `EuLawLean.DSGVO.HaftungUndBussgeld`).
 
-Quellen- und Sprachhinweise (streng anhand `02002L0058-20091219`):
-* **Sprachfassungsabweichung (`S`) in Art. 4 Abs. 3 UAbs. 3 Satz 2:**
-  Die deutsche Fassung verlangt für die Befreiung von der Teilnehmerbenachrichtigung: „Diese
-  technischen Schutzmaßnahmen **verschlüsseln** die Daten für alle Personen, die nicht befugt sind,
-  Zugang zu den Daten zu haben.“ Die englische Fassung formuliert hingegen technologieneutral
-  „render the data **unintelligible** to any person who is not authorised to access it“ (analog zu
-  Art. 34 Abs. 3 Buchst. a DSGVO: „unzugänglich gemacht werden, etwa durch Verschlüsselung“).
-  Das Modell bildet beide Auslegungen explizit über `LesartArt4Abs3Schutzmassnahme` ab.
+Quellen- und Systemhinweise (streng anhand `02002L0058-20091219` und `32013R0611`):
+* **Verbindliche Konkretisierung von Art. 4 Abs. 3 UAbs. 3 durch VO (EU) Nr. 611/2013 (Art. 4
+  Abs. 1–2, in Kraft seit 25. 8. 2013):**
+  Zwar übersetzt die deutsche Fassung des Art. 4 Abs. 3 UAbs. 3 Satz 2 RL 2002/58/EG „render the
+  data unintelligible“ verengend mit „verschlüsseln die Daten“; seit dem 25. 8. 2013 gilt jedoch
+  unmittelbar in allen Mitgliedstaaten **Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013** („unverständlich
+  gemacht werden“). Danach sind Daten unverständlich, wenn sie entweder (a) sicher mit einem
+  Standardalgorithmus verschlüsselt sind **oder** (b) durch einen mit einer **kryptografischen
+  verschlüsselten Standard-Hash-Funktion** (keyed cryptographic hash mit geheimem Schlüssel)
+  berechneten Hash-Wert ersetzt wurden — jeweils unter der Voraussetzung, dass der Schlüssel
+  unkompromittiert und mit derzeit verfügbaren technischen Mitteln nicht ermittelbar ist. Ein
+  bloßer ungeschlüsselter oder nur gesalzener Hash ohne geheimen Schlüssel genügt Art. 4 Abs. 2
+  Buchst. b **nicht**. Eine freie Lesartwahl für einen bloßen DE-Wortlaut besteht angesichts der
+  unmittelbar verbindlichen Verordnung nicht.
 * **Strukturelle Verschärfung gegenüber DSGVO Art. 33–34 (Art. 95 DSGVO *lex specialis*):**
-  1. **Keine Risikoschwelle bei Behördenmeldung (Art. 4 Abs. 3 UAbs. 1 vs. Art. 33 Abs. 1 DSGVO):**
-     Telekommunikationsbetreiber müssen *jede* Verletzung des Schutzes personenbezogener Daten
-     unverzüglich an die nationale Behörde melden — anders als nach Art. 33 Abs. 1 DSGVO gibt es
-     keine Ausnahme für Verletzungen, die voraussichtlich nicht zu einem Risiko führen.
-  2. **Fristen-Spannung (24 h nach VO (EU) Nr. 611/2013 vs. 72 h nach Art. 33 Abs. 1 DSGVO):**
-     Art. 4 Abs. 3 nennt „unverzüglich“; die auf Art. 4 Abs. 5 gestützte Durchführungsverordnung
-     (EU) Nr. 611/2013 (externe Norm, Art. 2 Abs. 2) konkretisiert dies auf **24 Stunden**,
-     während Art. 33 Abs. 1 DSGVO **72 Stunden** vorsieht.
+  1. **Keine Risikoschwelle bei Behördenmeldung (Art. 4 Abs. 3 UAbs. 1 RL 2002/58/EG, Art. 2
+     Abs. 1 VO (EU) Nr. 611/2013 vs. Art. 33 Abs. 1 DSGVO):** Telekommunikationsbetreiber müssen
+     *alle* Verletzungen des Schutzes personenbezogener Daten unverzüglich an die nationale Behörde
+     melden — anders als nach Art. 33 Abs. 1 DSGVO gibt es keine Ausnahme für Verletzungen, die
+     voraussichtlich nicht zu einem Risiko führen.
+  2. **Fristen- und Stufenmodell (Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013 vs. Art. 33 Abs. 1 DSGVO):**
+     Art. 2 Abs. 2 VO (EU) Nr. 611/2013 verlangt die Benachrichtigung binnen **24 Stunden** nach
+     Feststellung *„soweit dies möglich ist“* (keine starre Ausschlussfrist bei objektiver
+     Unmöglichkeit) und eröffnet in **Art. 2 Abs. 3** ein zweistufiges Verfahren (Erstbenachrichtigung
+     binnen 24 h + zweite Benachrichtigung spätestens binnen **3 Tagen** bzw. bei weiterer
+     Unmöglichkeit Übermittlung der vorliegenden Angaben mit Begründung), während Art. 33 Abs. 1
+     DSGVO **72 Stunden** vorsieht.
   3. **Niedrigere Schwelle und engere Ausnahmen bei Betroffenenbenachrichtigung (Art. 4 Abs. 3
-     UAbs. 2–3 vs. Art. 34 Abs. 1 und 3 DSGVO):** Art. 4 Abs. 3 UAbs. 2 greift bereits bei
-     wahrscheinlicher Beeinträchtigung personenbezogener Daten oder der Privatsphäre (nicht erst
-     bei „hohem Risiko“), verlangt für die Ausnahme einen Nachweis „zur Zufriedenheit der
-     zuständigen Behörde“ und kennt keine Entsprechung zu Art. 34 Abs. 3 Buchst. b (nachträgliche
-     Risikobeseitigung) oder Buchst. c (unverhältnismäßiger Aufwand → öffentliche Bekanntmachung).
-* **Bußgeldkopplung (Cross-Act zu `EuLawLean.DSGVO.HaftungUndBussgeld`):**
-  Verstöße gegen Art. 33–34 DSGVO unterliegen dem einheitlichen Bußgeldrahmen der DSGVO-Stufe 1
-  (Art. 83 Abs. 4 Buchst. a: 10 Mio. EUR oder 2 % weltweiter Jahresumsatz), während Verstöße gegen
-  die spezielleren Pflichten des Art. 4 Abs. 3 ePrivacy-RL den mitgliedstaatlichen Sanktionen nach
-  Art. 15a ohne unionsrechtliche Höchstgrenze unterliegen.
+     UAbs. 2–3 RL 2002/58/EG, Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 vs. Art. 34 Abs. 1 und 3 DSGVO):**
+     Art. 4 Abs. 3 UAbs. 2 greift bereits bei wahrscheinlicher Beeinträchtigung personenbezogener
+     Daten oder der Privatsphäre (nicht erst bei „hohem Risiko“), verlangt für die Ausnahme einen
+     Nachweis „zur Zufriedenheit der zuständigen nationalen Behörde“ sowie die engen Kriterien des
+     Art. 4 Abs. 2 VO (EU) Nr. 611/2013 und kennt keine Entsprechung zu Art. 34 Abs. 3 Buchst. b
+     (nachträgliche Risikobeseitigung) oder Buchst. c (unverhältnismäßiger Aufwand mit öffentlicher
+     Bekanntmachung). Im DSGVO-Referenzmodell erfordert Art. 34 Abs. 3 Buchst. a ausdrücklich
+     geprüfte wirksame technisch-organisatorische Vorkehrungen (`Option Bool`, kein pauschaler
+     Durchwink-Automatismus).
 
 Modelliert:
-* **Art. 4 Abs. 1–5:** Sicherheitsmaßnahmen (inkl. drei zwingender Mindestziele nach Abs. 1a),
-  Unterrichtung bei besonderem Netzsicherheitsrisiko (Abs. 2), Behörden- und
-  Teilnehmerbenachrichtigung bei Datenschutzverletzungen samt Mindestinhalten, behördlicher
-  Anordnungsbefugnis, Verzeichnispflicht (Abs. 4 UAbs. 2) sowie Cross-Act-Vergleich mit Art. 33, 34
-  und Art. 83 Abs. 4 Buchst. a DSGVO.
+* **Art. 4 Abs. 1–5 RL 2002/58/EG & Art. 2 Abs. 1–3, Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013:**
+  Sicherheitsmaßnahmen (inkl. drei zwingender Mindestziele nach Abs. 1a), Unterrichtung bei
+  besonderem Netzsicherheitsrisiko (Abs. 2), Behörden- und Teilnehmerbenachrichtigung samt
+  24-h- und 3-Tage-Stufenmodell („soweit dies möglich ist“), verbindlicher Schutzmaßnahmen-Prüfung
+  nach Art. 4 Abs. 2 VO (EU) Nr. 611/2013, Mindestinhalten, behördlicher Anordnungsbefugnis,
+  Verzeichnispflicht (Abs. 4 UAbs. 2) sowie Cross-Act-Vergleich mit Art. 33, 34 und Art. 83 Abs. 4
+  Buchst. a DSGVO.
 * **Art. 6 Abs. 1–6:** Verkehrsdaten — Löschungs- und Anonymisierungspflicht nach
   Übertragungsabschluss (Abs. 1), Ausnahme für Gebührenabrechnung und Zusammenschaltung bis zum
   Fristablauf (Abs. 2), Vermarktung und Dienste mit Zusatznutzen nur mit vorheriger Information
   (Abs. 4) und jederzeit widerruflicher Einwilligung (Abs. 3), Personenkreisbeschränkung (Abs. 5)
-  und Unberührtheit von Streitbeilegungsgremien (Abs. 6).
-* **Art. 7 Abs. 1:** Unbedingtes Recht der Teilnehmer auf Rechnungen ohne Einzelgebührennachweis.
+  und Streitbeilegungsgremien unter gesetzlicher Rechtmäßigkeitsvoraussetzung (Abs. 6).
+* **Art. 7 Abs. 1–2:** Recht der Teilnehmer auf Rechnungen ohne Einzelgebührennachweis sowie
+  Vertraulichkeitsausgleich bei Einzelgebührennachweisen (Abs. 2).
 * **Art. 8 Abs. 1–6 & Art. 10:** Rufnummernanzeige des Anrufers (CLI) und Angerufenen (COLI),
-  Unterdrückungs- und Abweisungsrechte, Drittland-Richtungsasymmetrie (Abs. 5) sowie die beiden
-  Durchbrechungen nach Art. 10 Buchst. a (Fangschaltung bei böswilligen/belästigenden Anrufen) und
-  Buchst. b (Notrufdienste: Aufhebung von CLI-Unterdrückung und Standortdaten-Sperre).
+  Unterdrückungs- und Abweisungsrechte (ohne versteckten Default für `cliVorVerbindungsaufbau`),
+  Drittland-Richtungsasymmetrie (Abs. 5) sowie die beiden Durchbrechungen nach Art. 10 Buchst. a
+  (Fangschaltung bei böswilligen/belästigenden Anrufen) und Buchst. b (Notrufdienste: Aufhebung
+  von CLI-Unterdrückung und Standortdaten-Sperre unter ausdrücklichen Tatbestandsvoraussetzungen).
 * **Art. 9 Abs. 1–3:** Andere Standortdaten als Verkehrsdaten (nur anonymisiert oder mit
   informierter, jederzeit widerruflicher Einwilligung für Dienste mit Zusatznutzen; zwingende
   einfache und gebührenfreie zeitweise Untersagung pro Verbindung oder Nachricht nach Abs. 2;
   Auftrags- und Maßbeschränkung nach Abs. 3; Notrufdurchbrechung nach Art. 10 Buchst. b).
-* **Art. 11:** Einfaches und gebührenfreies Abstellen fremdveranlasster automatischer
-  Anrufweiterschaltung.
+* **Art. 11:** Anspruch des Teilnehmers auf einfaches und gebührenfreies Abstellen fremdveranlasster
+  automatischer Anrufweiterschaltung.
 * **Art. 12 Abs. 1–4:** Öffentliche Teilnehmerverzeichnisse — kostenlose Vorabinformation inkl.
   Suchfunktionen (Umkehrsuche, ErwG 38), kostenloses Bestimmungs-, Prüf-, Berichtigungs- und
   Löschungsrecht für natürliche Personen, mitgliedstaatliche Option zusätzlicher Einwilligung
   (Abs. 3) sowie Schutzasymmetrie gegenüber juristischen Personen (Abs. 4).
 
-Lesarten:
-* `LesartArt4Abs3Schutzmassnahme`: `.deWortlautVerschluesselung` (DE „verschlüsseln“) vs.
-  `.enUnverstaendlichMachen` (EN „render the data unintelligible“, wie Art. 34 Abs. 3 Buchst. a DSGVO).
-
 Nicht modelliert:
-* Einzelne technische Spezifikationen der Durchführungsverordnung (EU) Nr. 611/2013 jenseits der
-  24-Stunden-Meldefrist sowie nationale Umsetzungsvorschriften zum Ausgleich zwischen
-  Einzelgebührennachweis und Vertraulichkeit (Art. 7 Abs. 2).
+* Einzelne Inhaltsfelder der Anhänge I und II der VO (EU) Nr. 611/2013 sowie grenzübergreifende
+  Behördenunterrichtung nach Art. 2 Abs. 5 und Medien-Bekanntmachung nach Art. 3 Abs. 7 VO 611/2013.
 * Technische Durchführbarkeit bei analogen Vermittlungsstellen nach der gestrichenen Erstfassung
   des Art. 3 Abs. 2–3 (`32002L0058`; in `02002L0058-20091219` durch RL 2009/136/EG aufgehoben).
 -/
@@ -195,6 +205,13 @@ def art6_6 : Zitat := zitat "02002L0058-20091219" "Art. 6 Abs. 6"
 def art7_1 : Zitat := zitat "02002L0058-20091219" "Art. 7 Abs. 1"
   "Die Teilnehmer haben das Recht, Rechnungen ohne Einzelgebührennachweis zu erhalten."
 
+def art7_2 : Zitat := zitat "02002L0058-20091219" "Art. 7 Abs. 2"
+  "Die Mitgliedstaaten wenden innerstaatliche Vorschriften an, um das Recht der Teilnehmer, \
+  Einzelgebührennachweise zu erhalten, und das Recht anrufender Nutzer und angerufener Teilnehmer \
+  auf Vertraulichkeit miteinander in Einklang zu bringen, indem sie beispielsweise sicherstellen, \
+  dass diesen Nutzern und Teilnehmern genügend andere, den Schutz der Privatsphäre fördernde \
+  Methoden für die Kommunikation oder Zahlungen zur Verfügung stehen."
+
 def art8_1_4 : Zitat := zitat "02002L0058-20091219" "Art. 8 Abs. 1–4"
   "Wird die Anzeige der Rufnummer des Anrufers angeboten, so muss der Diensteanbieter dem \
   anrufenden Nutzer die Möglichkeit geben, die Rufnummernanzeige für jeden Anruf einzeln auf \
@@ -288,6 +305,53 @@ def erwg38_umkehrsuche : Zitat := zitat "32002L0058" "ErwG 38"
   umgekehrte Suche, mit deren Hilfe Nutzer des Verzeichnisses den Namen und die Anschrift eines \
   Teilnehmers allein aufgrund dessen Telefonnummer herausfinden können."
 
+def vo611_art2_1_3 : Zitat := zitat "32013R0611" "Art. 2 Abs. 1–3"
+  "(1) Der Betreiber benachrichtigt die zuständige nationale Behörde von allen Verletzungen des \
+  Schutzes personenbezogener Daten. (2) Der Betreiber benachrichtigt die zuständige nationale \
+  Behörde von der Verletzung des Schutzes personenbezogener Daten binnen 24 Stunden nach \
+  Feststellung der Verletzung, soweit dies möglich ist. In seiner Benachrichtigung der zuständigen \
+  nationalen Behörde macht der Betreiber die in Anhang I aufgeführten Angaben. Eine Verletzung des \
+  Schutzes personenbezogener Daten gilt als festgestellt, sobald der Betreiber vom Auftreten einer \
+  Sicherheitsverletzung, die zu einer Verletzung des Schutzes personenbezogener Daten geführt hat, \
+  hinreichende Kenntnis insoweit erlangt hat, dass er eine sinnvolle Benachrichtigung nach den \
+  Vorschriften dieser Verordnung vornehmen kann. (3) Falls nicht alle in Anhang I aufgeführten \
+  Angaben vorliegen und eine weitere Untersuchung der Verletzung des Schutzes personenbezogener \
+  Daten erforderlich ist, kann der Betreiber zunächst binnen 24 Stunden nach Feststellung der \
+  Verletzung eine Erstbenachrichtigung der zuständigen nationalen Behörde vornehmen. Diese \
+  Erstbenachrichtigung der zuständigen nationalen Behörde muss die in Anhang I Abschnitt 1 \
+  aufgeführten Angaben enthalten. Anschließend nimmt der Betreiber so bald wie möglich, spätestens \
+  aber binnen drei Tagen nach der Erstbenachrichtigung, eine zweite Benachrichtigung der \
+  zuständigen nationalen Behörde vor. Diese zweite Benachrichtigung muss die in Anhang I \
+  Abschnitt 2 aufgeführten Angaben enthalten und die bereits zuvor gemachten Angaben gegebenenfalls \
+  aktualisieren. Ist der Betreiber trotz seiner Nachforschungen nicht in der Lage, alle diese \
+  Angaben binnen drei Tagen nach der Erstbenachrichtigung zu machen, übermittelt er der zuständigen \
+  nationalen Behörde alle Angaben, die ihm innerhalb des genannten Zeitraums vorliegen, und eine \
+  Begründung für die verspätete Mitteilung der verbleibenden Angaben. Der Betreiber muss der \
+  zuständigen nationalen Behörde so bald wie möglich die verbleibenden Angaben mitteilen und die \
+  bereits zuvor gemachten Angaben aktualisieren."
+
+def vo611_art4_1_2 : Zitat := zitat "32013R0611" "Art. 4 Abs. 1–2"
+  "(1) Abweichend von Artikel 3 Absatz 1 braucht der Betreiber die betroffenen Teilnehmer oder \
+  Personen nicht von einer Verletzung des Schutzes personenbezogener Daten zu benachrichtigen, wenn \
+  er zur Zufriedenheit der zuständigen nationalen Behörde nachgewiesen hat, dass er geeignete \
+  technische Schutzmaßnahmen getroffen hat und dass diese Maßnahmen auf die von der \
+  Sicherheitsverletzung betroffenen Daten angewendet wurden. Durch diese technischen \
+  Schutzmaßnahmen müssen die Daten für alle Personen, die nicht zum Zugriff auf die Daten befugt \
+  sind, unverständlich gemacht werden. (2) Daten gelten als unverständlich, wenn a) sie auf sichere \
+  Weise mit einem Standardalgorithmus verschlüsselt worden sind, der zur Entschlüsselung verwendete \
+  Schlüssel durch keine Sicherheitsverletzung beeinträchtigt ist und der zur Entschlüsselung \
+  verwendete Schlüssel so generiert wurde, dass er von Personen, die zum Zugriff auf den Schlüssel \
+  nicht befugt sind, mit derzeit verfügbaren technischen Mitteln nicht ermittelt werden kann, oder \
+  b) sie durch ihren mit einer kryptografischen verschlüsselten Standard-Hash-Funktion berechneten \
+  Hash-Wert ersetzt worden sind, der zum Daten-Hashing verwendete Schlüssel durch keine \
+  Sicherheitsverletzung beeinträchtigt ist und der zum Daten-Hashing verwendete Schlüssel so \
+  generiert wurde, dass er von Personen, die zum Zugriff auf den Schlüssel nicht befugt sind, mit \
+  derzeit verfügbaren technischen Mitteln nicht ermittelt werden kann."
+
+def vo611_art7 : Zitat := zitat "32013R0611" "Art. 7"
+  "Diese Verordnung tritt am 25. August 2013 in Kraft. Diese Verordnung ist in allen ihren Teilen \
+  verbindlich und gilt unmittelbar in jedem Mitgliedstaat."
+
 def dsgvo_art33_1 : Zitat := zitat "02016R0679-20160504" "Art. 33 Abs. 1"
   "Im Falle einer Verletzung des Schutzes personenbezogener Daten meldet der Verantwortliche \
   unverzüglich und möglichst binnen 72 Stunden, nachdem ihm die Verletzung bekannt wurde, diese der \
@@ -355,59 +419,120 @@ def risikounterrichtungErfuelltArt4Abs2 (r : NetzsicherheitsrisikoArt4Abs2) : Er
     else if r.risikoAusserhalbAnbieterMassnahmen && !r.ueberAbhilfenUndKostenUnterrichtet then .nein
     else .ja
 
-/-- Fristgrenze der Durchführungsverordnung (EU) Nr. 611/2013 (Art. 2 Abs. 2, gestützt auf Art. 4
-    Abs. 5 ePrivacy-RL; externe Norm): 24 Stunden ab Feststellung der Verletzung. -/
+/-- Fristgrenze der Erst- bzw. Vollbenachrichtigung nach **Art. 2 Abs. 2 VO (EU) Nr. 611/2013**
+    (gestützt auf Art. 4 Abs. 5 ePrivacy-RL, in Kraft seit 25. 8. 2013): 24 Stunden ab Feststellung
+    der Verletzung, *„soweit dies möglich ist“*. -/
 def meldefristStundenVO611_2013 : Nat := 24
 
-/-- Fristgrenze des Art. 33 Abs. 1 DSGVO: 72 Stunden ab Bekanntwerden der Verletzung. -/
+/-- Fristgrenze der zweiten Benachrichtigung nach **Art. 2 Abs. 3 VO (EU) Nr. 611/2013**:
+    spätestens binnen **3 Tagen** nach der Erstbenachrichtigung (sofern weitere Untersuchung
+    erforderlich ist). -/
+def zweiteMeldefristTageVO611_2013 : Nat := 3
+
+/-- Fristgrenze des Art. 33 Abs. 1 DSGVO: 72 Stunden ab Bekanntwerden der Verletzung
+    („möglichst binnen 72 Stunden“, sonst mit Begründung). -/
 def meldefristStundenDSGVOArt33 : Nat := 72
 
-/-- Prüft die 24-Stunden-Frist der Durchführungsverordnung (EU) Nr. 611/2013 (Art. 4 Abs. 5). -/
-def innerhalb24hVO611_2013 (stundenSeitFeststellung : Nat) : Bool :=
-  stundenSeitFeststellung ≤ meldefristStundenVO611_2013
+/-- Sachverhalt zur Fristprüfung der Behördenmeldung nach **Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013**. -/
+structure MeldefristLageVO611Art2 where
+  /-- Stunden zwischen Feststellung der Verletzung (Art. 2 Abs. 2 UAbs. 3) und Erst- oder Vollmeldung. -/
+  stundenBisErstmeldung : Nat
+  /-- Art. 2 Abs. 2: War die Meldung binnen 24 Stunden möglich („soweit dies möglich ist“)? -/
+  binnen24hMoeglich : Option Bool
+  /-- Art. 2 Abs. 3: Erfolgt mangels Vorliegens aller Anhang-I-Angaben eine zweistufige Meldung
+      (Erstbenachrichtigung mit Anhang I Abschn. 1 + zweite Benachrichtigung mit Abschn. 2)? -/
+  zweistufigeMeldungArt2Abs3 : Bool
+  /-- Tage zwischen Erstbenachrichtigung und zweiter Benachrichtigung (Art. 2 Abs. 3: ≤ 3 Tage). -/
+  tageBisZweiteMeldung : Nat
+  /-- Art. 2 Abs. 3 UAbs. 2: Waren alle verbleibenden Angaben trotz Nachforschungen binnen 3 Tagen
+      möglich? -/
+  zweiteMeldungBinnen3TagenMoeglich : Option Bool
+  /-- Art. 2 Abs. 3 UAbs. 2: Wurden bei objektiver Unmöglichkeit binnen 3 Tagen sämtliche
+      vorliegenden Angaben samt Begründung für die verspätete Mitteilung übermittelt? -/
+  vorliegendeAngabenUndBegruendungUebermittelt : Bool
+deriving DecidableEq, Repr
 
-/-- Prüft die 72-Stunden-Frist des Art. 33 Abs. 1 DSGVO. -/
+/-- **Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013:** Prüft die Fristwahrung der Behördenmeldung unter
+    Berücksichtigung des Möglichkeitsvorbehalts („soweit dies möglich ist“) sowie des zweistufigen
+    Benachrichtigungsverfahrens (Erstbenachrichtigung binnen 24 h + zweite Benachrichtigung
+    spätestens binnen 3 Tagen bzw. vorliegende Angaben mit Begründung). -/
+def behoerdenMeldungFristgerechtVO611Art2 (m : MeldefristLageVO611Art2) : Ergebnis :=
+  let stufe1 : Ergebnis :=
+    if m.stundenBisErstmeldung ≤ meldefristStundenVO611_2013 then .ja
+    else
+      match m.binnen24hMoeglich with
+      | some true => .nein
+      | some false => .ja
+      | none => .offen
+  let stufe2 : Ergebnis :=
+    if !m.zweistufigeMeldungArt2Abs3 then .ja
+    else if m.tageBisZweiteMeldung ≤ zweiteMeldefristTageVO611_2013 then .ja
+    else
+      match m.zweiteMeldungBinnen3TagenMoeglich with
+      | some true => .nein
+      | some false =>
+        if m.vorliegendeAngabenUndBegruendungUebermittelt then .ja else .nein
+      | none => .offen
+  ergebnisUnd stufe1 stufe2
+
+/-- Prüft die 72-Stunden-Regelfrist des Art. 33 Abs. 1 DSGVO (unbeschadet verspäteter Meldung mit
+    Begründung nach Art. 33 Abs. 1 Satz 2 DSGVO). -/
 def innerhalb72hDSGVOArt33 (stundenSeitBekanntwerden : Nat) : Bool :=
   stundenSeitBekanntwerden ≤ meldefristStundenDSGVOArt33
 
-/-- Art. 4 Abs. 3 UAbs. 3 Satz 2 — **Sprachfassungsabweichung (`S`) DE vs. EN:**
-    * `.deWortlautVerschluesselung`: Deutsche Fassung („Diese technischen Schutzmaßnahmen
-      **verschlüsseln** die Daten …“) — eng auf Verschlüsselung im engeren Sinne beschränkt.
-    * `.enUnverstaendlichMachen`: Englische Fassung („render the data **unintelligible** …“,
-      parallel zu Art. 34 Abs. 3 Buchst. a DSGVO) — erfasst auch andere technologieneutrale
-      Maßnahmen wie kryptografisches Hashing/Salting oder Tokenisierung. -/
-inductive LesartArt4Abs3Schutzmassnahme where
-  | deWortlautVerschluesselung
-  | enUnverstaendlichMachen
-deriving DecidableEq, Repr
-
-/-- Art der angewandten technischen Schutzmaßnahme auf die von der Verletzung betroffenen Daten. -/
+/-- Art der auf die betroffenen Daten angewandten technischen Schutzmaßnahme im Maßstab des
+    unmittelbar geltenden **Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013** (in Kraft seit 25. 8. 2013):
+    * **Buchst. a (`standardVerschluesselung`):** Sichere Verschlüsselung mit Standardalgorithmus
+      + unkompromittierter, nicht ermittelbarer Entschlüsselungsschlüssel.
+    * **Buchst. b (`keyedHashMitGeheimemSchluessel`):** Ersetzung durch den mit einer
+      **kryptografischen verschlüsselten Standard-Hash-Funktion** (keyed cryptographic hash mit
+      geheimem Schlüssel) berechneten Hash-Wert + unkompromittierter, nicht ermittelbarer Schlüssel.
+    * Ein bloßer ungeschlüsselter oder lediglich gesalzener Hash **ohne geheimen Schlüssel**
+      erfüllt Art. 4 Abs. 2 Buchst. b VO (EU) Nr. 611/2013 **nicht**! -/
 inductive TechnischeSchutzmassnahmeArt where
   | keine
-  | verschluesselung
-  | sonstigeUnverstaendlichMachungOhneVerschluesselung
+  /-- Art. 4 Abs. 2 Buchst. a VO (EU) Nr. 611/2013: sichere Standard-Verschlüsselung. -/
+  | standardVerschluesselung (schluesselUnkompromittiertUndSicher : Option Bool)
+  /-- Art. 4 Abs. 2 Buchst. b VO (EU) Nr. 611/2013: keyed cryptographic hash mit geheimem Schlüssel. -/
+  | keyedHashMitGeheimemSchluessel (schluesselUnkompromittiertUndSicher : Option Bool)
+  /-- Ungeschlüsselter oder nur gesalzener Hash ohne geheimen Schlüssel: genügt Art. 4 Abs. 2
+      Buchst. b VO (EU) Nr. 611/2013 **nicht**. -/
+  | einfacherOderNurGesalzenerHashOhneGeheimschluessel
 deriving DecidableEq, Repr
 
+/-- **Art. 4 Abs. 2 VO (EU) Nr. 611/2013:** Gelten die betroffenen Daten als „unverständlich“ für
+    alle zum Zugriff nicht befugten Personen? -/
+def datenUnverstaendlichNachVO611Art4Abs2 : TechnischeSchutzmassnahmeArt → Ergebnis
+  | .keine => .nein
+  | .standardVerschluesselung s => optionBoolZuErgebnis s
+  | .keyedHashMitGeheimemSchluessel s => optionBoolZuErgebnis s
+  | .einfacherOderNurGesalzenerHashOhneGeheimschluessel => .nein
+
 /-- Sachverhalt einer Verletzung des Schutzes personenbezogener Daten zum Vergleich zwischen
-    **ePrivacy Art. 4 Abs. 3** und **DSGVO Art. 33–34**. -/
+    **ePrivacy Art. 4 Abs. 3 & VO (EU) Nr. 611/2013** und **DSGVO Art. 33–34**. -/
 structure DatenschutzverletzungLage where
   /-- Liegt eine Verletzung des Schutzes personenbezogener Daten i. S. d. Art. 2 Buchst. i
       (bzw. Art. 4 Nr. 12 DSGVO) vor? -/
   verletzungLiegtVor : Bool
   /-- Führt die Verletzung voraussichtlich zu einem Risiko für Rechte und Freiheiten (Art. 33
-      Abs. 1 DSGVO)? Für ePrivacy Art. 4 Abs. 3 UAbs. 1 unerheblich! -/
+      Abs. 1 DSGVO)? Für ePrivacy Art. 4 Abs. 3 UAbs. 1 / Art. 2 Abs. 1 VO 611/2013 unerheblich! -/
   risikoFuerRechteFreiheitenDSGVO : Option Bool
   /-- Ist anzunehmen, dass die personenbezogenen Daten oder die Privatsphäre beeinträchtigt
-      werden (Art. 4 Abs. 3 UAbs. 2 ePrivacy-RL)? -/
+      werden (Art. 4 Abs. 3 UAbs. 2 ePrivacy-RL / Art. 3 Abs. 1 VO 611/2013)? -/
   beeintraechtigungDatenOderPrivatsphaereEPrivacy : Option Bool
   /-- Hat die Verletzung voraussichtlich ein **hohes** Risiko für persönliche Rechte und Freiheiten
       zur Folge (Art. 34 Abs. 1 DSGVO)? -/
   hohesRisikoDSGVOArt34 : Option Bool
-  /-- Angewandte technische Schutzmaßnahme auf die betroffenen Daten. -/
+  /-- Angewandte technische Schutzmaßnahme auf die betroffenen Daten (Art. 4 Abs. 2 VO 611/2013). -/
   schutzmassnahme : TechnischeSchutzmassnahmeArt
-  /-- Nachweis der Schutzmaßnahme **zur Zufriedenheit der zuständigen Behörde** (Art. 4 Abs. 3
-      UAbs. 3 ePrivacy-RL — in Art. 34 Abs. 3 Buchst. a DSGVO nicht als Vorab-Hürde verlangt!). -/
+  /-- Nachweis der Schutzmaßnahme **zur Zufriedenheit der zuständigen nationalen Behörde**
+      (Art. 4 Abs. 3 UAbs. 3 ePrivacy-RL, Art. 4 Abs. 1 VO 611/2013 — in Art. 34 Abs. 3 Buchst. a
+      DSGVO nicht als behördliche Vorab-Zufriedenheit verlangt!). -/
   zurZufriedenheitBehoerdeNachgewiesen : Option Bool
+  /-- Art. 34 Abs. 3 Buchst. a DSGVO: Explizite Prüfung, ob geeignete technische und
+      organisatorische Sicherheitsvorkehrungen tatsächlich wirksam getroffen und angewandt wurden
+      (kein ungeprüftes Durchwinken beliebiger Maßnahmen!). -/
+  technischOrgMassnahmenWirksamDSGVOArt34 : Option Bool
   /-- Aufforderung durch die zuständige nationale Behörde nach Art. 4 Abs. 3 UAbs. 4. -/
   behoerdenAufforderungZurBenachrichtigung : Bool
   /-- Art. 34 Abs. 3 Buchst. b DSGVO: Nachfolgende Maßnahmen beseitigen hohes Risiko
@@ -418,9 +543,9 @@ structure DatenschutzverletzungLage where
   unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO : Bool
 deriving DecidableEq, Repr
 
-/-- **ePrivacy Art. 4 Abs. 3 UAbs. 1:** Besteht eine Pflicht zur unverzüglichen Behördenmeldung?
-    Anders als nach Art. 33 Abs. 1 DSGVO besteht **keine Risikoschwelle**: jede Verletzung des
-    Schutzes personenbezogener Daten ist meldepflichtig! -/
+/-- **ePrivacy Art. 4 Abs. 3 UAbs. 1 & Art. 2 Abs. 1 VO (EU) Nr. 611/2013:** Besteht eine Pflicht
+    zur unverzüglichen Behördenmeldung? Anders als nach Art. 33 Abs. 1 DSGVO besteht **keine
+    Risikoschwelle**: jede Verletzung des Schutzes personenbezogener Daten ist meldepflichtig! -/
 def behoerdenMeldepflichtEPrivacyArt4Abs3 (v : DatenschutzverletzungLage) : Ergebnis :=
   if v.verletzungLiegtVor then .ja else .nein
 
@@ -430,45 +555,59 @@ def behoerdenMeldepflichtDSGVOArt33 (v : DatenschutzverletzungLage) : Ergebnis :
   if !v.verletzungLiegtVor then .nein
   else optionBoolZuErgebnis v.risikoFuerRechteFreiheitenDSGVO
 
-/-- Prüft, ob die angewandte technische Schutzmaßnahme unter der gewählten Lesart des Art. 4 Abs. 3
-    UAbs. 3 Satz 2 genügt. -/
-def schutzmassnahmeAusreichendArt4Abs3 (l : LesartArt4Abs3Schutzmassnahme)
-    (m : TechnischeSchutzmassnahmeArt) : Bool :=
-  match l, m with
-  | _, .verschluesselung => true
-  | .enUnverstaendlichMachen, .sonstigeUnverstaendlichMachungOhneVerschluesselung => true
-  | _, _ => false
-
-/-- **ePrivacy Art. 4 Abs. 3 UAbs. 2–4:** Besteht eine Pflicht zur Benachrichtigung des betroffenen
-    Teilnehmers bzw. der Person?
+/-- **ePrivacy Art. 4 Abs. 3 UAbs. 2–4 i. V. m. Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013:** Besteht eine
+    Pflicht zur Benachrichtigung des betroffenen Teilnehmers bzw. der Person?
     * Bei behördlicher Aufforderung (UAbs. 4): stets `.ja` (sofern Verletzung vorliegt).
     * Ansonsten: bei wahrscheinlicher Beeinträchtigung von Daten oder Privatsphäre (UAbs. 2),
-      sofern nicht die enge Ausnahme des UAbs. 3 greift (ausreichende technische Schutzmaßnahme
-      nach gewählter Lesart **und** Nachweis zur Zufriedenheit der zuständigen Behörde). -/
-def teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3
-    (l : LesartArt4Abs3Schutzmassnahme) (v : DatenschutzverletzungLage) : Ergebnis :=
+      sofern nicht die verbindliche Ausnahme des Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 greift
+      (Standard-Verschlüsselung nach Buchst. a **oder** keyed cryptographic hash mit geheimem
+      Schlüssel nach Buchst. b bei unkompromittiertem, nicht ermittelbarem Schlüssel **und**
+      Nachweis zur Zufriedenheit der zuständigen nationalen Behörde). -/
+def teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 (v : DatenschutzverletzungLage) : Ergebnis :=
   if !v.verletzungLiegtVor then .nein
   else if v.behoerdenAufforderungZurBenachrichtigung then .ja
   else
     let befreit : Ergebnis :=
-      if !schutzmassnahmeAusreichendArt4Abs3 l v.schutzmassnahme then .nein
-      else optionBoolZuErgebnis v.zurZufriedenheitBehoerdeNachgewiesen
+      ergebnisUnd
+        (datenUnverstaendlichNachVO611Art4Abs2 v.schutzmassnahme)
+        (optionBoolZuErgebnis v.zurZufriedenheitBehoerdeNachgewiesen)
     ergebnisUnd
       (optionBoolZuErgebnis v.beeintraechtigungDatenOderPrivatsphaereEPrivacy)
       (ergebnisNicht befreit)
 
+/-- **DSGVO Art. 34 Abs. 3 Buchst. a (Referenzmodell):** Prüft ausdrücklich die tatsächliche
+    Eignung und Wirksamkeit der technischen und organisatorischen Sicherheitsvorkehrungen (inkl.
+    Schlüsselintegrität bei Verschlüsselung/Keyed-Hash); bei ungeprüfter Eignung (`none`) bleibt
+    die Befreiung ehrlich `.offen`. -/
+def ausnahmeBuchstADSGVOArt34 (v : DatenschutzverletzungLage) : Ergebnis :=
+  match v.schutzmassnahme with
+  | .keine => .nein
+  | .standardVerschluesselung s =>
+    ergebnisUnd (optionBoolZuErgebnis s)
+      (optionBoolZuErgebnis v.technischOrgMassnahmenWirksamDSGVOArt34)
+  | .keyedHashMitGeheimemSchluessel s =>
+    ergebnisUnd (optionBoolZuErgebnis s)
+      (optionBoolZuErgebnis v.technischOrgMassnahmenWirksamDSGVOArt34)
+  | .einfacherOderNurGesalzenerHashOhneGeheimschluessel =>
+    optionBoolZuErgebnis v.technischOrgMassnahmenWirksamDSGVOArt34
+
 /-- **DSGVO Art. 34 Abs. 1 und 3 (Referenzmodell):** Besteht eine Pflicht zur individuellen
     Benachrichtigung der betroffenen Person nach der DSGVO?
     * Erfordert **hohes Risiko** (Abs. 1).
-    * Entfällt bei technologieneutraler Unzugänglichmachung (Abs. 3 Buchst. a — ohne behördliche
-      Vorab-Zufriedenheit), nachfolgender Risikobeseitigung (Buchst. b) oder unverhältnismäßigem
-      Aufwand mit öffentlicher Bekanntmachung (Buchst. c). -/
+    * Entfällt nur bei tatsächlich geprüften und wirksamen technisch-organisatorischen Vorkehrungen
+      (Abs. 3 Buchst. a — ohne behördliche Vorab-Zufriedenheit, bei `none` jedoch ehrlich `.offen`),
+      nachfolgender Risikobeseitigung (Buchst. b) oder unverhältnismäßigem Aufwand mit öffentlicher
+      Bekanntmachung (Buchst. c). -/
 def betroffenenBenachrichtigungPflichtDSGVOArt34 (v : DatenschutzverletzungLage) : Ergebnis :=
   if !v.verletzungLiegtVor then .nein
-  else if v.schutzmassnahme != .keine ||
-          v.nachfolgendeRisikobeseitigungDSGVO ||
-          v.unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO then .nein
-  else optionBoolZuErgebnis v.hohesRisikoDSGVOArt34
+  else
+    let befreit : Ergebnis :=
+      if v.nachfolgendeRisikobeseitigungDSGVO ||
+         v.unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO then .ja
+      else ausnahmeBuchstADSGVOArt34 v
+    ergebnisUnd
+      (optionBoolZuErgebnis v.hohesRisikoDSGVOArt34)
+      (ergebnisNicht befreit)
 
 /-- Art. 4 Abs. 3 UAbs. 5: Mindestinhalte einer Benachrichtigung (Teilnehmer vs. Behörde). -/
 structure BenachrichtigungsInhaltArt4Abs3 where
@@ -504,7 +643,8 @@ inductive VerkehrsdatenZweckArt6 where
   | vermarktungElektronischerKommunikationsdienste
   /-- Abs. 3 Alt. 2: Bereitstellung eines Dienstes mit Zusatznutzen. -/
   | dienstMitZusatznutzen
-  /-- Abs. 6: Kenntnisnahme durch zuständiges Streitbeilegungsgremium. -/
+  /-- Abs. 6: Kenntnisnahme durch zuständiges Streitbeilegungsgremium im Einklang mit den
+      geltenden Rechtsvorschriften. -/
   | streitbeilegungsgremium
   /-- Sonstiger nicht privilegierter Zweck. -/
   | sonstigerZweck
@@ -530,6 +670,9 @@ structure VerkehrsdatenLageArt6 where
   /-- Abs. 5: Verarbeitung nur durch weisungsgebundene, für die genannten Aufgaben zuständige
       Personen? -/
   nurZustaendigeWeisungsgebundenePersonenArt6Abs5 : Bool
+  /-- Abs. 6: Erfolgt die Kenntnisnahme durch ein **zuständiges Gremium** im **Einklang mit den
+      geltenden Rechtsvorschriften** zur Streitbeilegung (bei `none` ehrlich `.offen`)? -/
+  zustaendigesGremiumUndRechtskonformArt6Abs6 : Option Bool
   /-- Besteht eine wirksame nationale Beschränkung nach Art. 15 Abs. 1? -/
   nationaleErmaechtigungArt15Abs1 : Option Bool
 deriving DecidableEq, Repr
@@ -542,7 +685,8 @@ def verkehrsdatenVerarbeitungZulaessigArt6 (v : VerkehrsdatenLageArt6) : Ergebni
     let art15 : Ergebnis := optionBoolZuErgebnis v.nationaleErmaechtigungArt15Abs1
     let regulaer : Ergebnis :=
       match v.zweck with
-      | .streitbeilegungsgremium => .ja
+      | .streitbeilegungsgremium =>
+        optionBoolZuErgebnis v.zustaendigesGremiumUndRechtskonformArt6Abs6
       | .nachrichtenuebertragung =>
         if v.uebertragungAbgeschlossen then .nein
         else if !v.nurZustaendigeWeisungsgebundenePersonenArt6Abs5 then .nein
@@ -565,9 +709,29 @@ def verkehrsdatenVerarbeitungZulaessigArt6 (v : VerkehrsdatenLageArt6) : Ergebni
 
 /-! ## Art. 7, 8, 9, 10, 11 und 12: Einzelgebührennachweis, CLI/COLI, Standortdaten, Notruf, Weiterschaltung, Verzeichnisse -/
 
-/-- Art. 7 Abs. 1: Jeder Teilnehmer hat Anspruch auf eine Rechnung ohne Einzelgebührennachweis. -/
-def anspruchRechnungOhneEinzelgebuehrennachweisArt7 (verlangtOhneEinzelnachweis : Bool) : Bool :=
-  verlangtOhneEinzelnachweis
+/-- Art. 7 Abs. 1–2: Sachverhalt zur Rechnungsstellung mit oder ohne Einzelgebührennachweis. -/
+structure EinzelgebuehrennachweisLageArt7 where
+  /-- Handelt es sich um einen **Teilnehmer** (Art. 7 Abs. 1 gilt für Teilnehmer)? -/
+  istTeilnehmer : Bool
+  /-- Hat der Teilnehmer eine Rechnung **ohne** Einzelgebührennachweis verlangt (Abs. 1)? -/
+  verlangtRechnungOhneEinzelnachweis : Bool
+  /-- Stellt der Betreiber die Rechnung tatsächlich ohne Einzelgebührennachweis aus? -/
+  rechnungOhneEinzelnachweisAusgestellt : Bool
+  /-- Abs. 2: Werden bei Ausstellung eines Einzelgebührennachweises die innerstaatlichen Regeln zum
+      Vertraulichkeitsschutz anrufender Nutzer und angerufener Teilnehmer gewahrt? -/
+  vertraulichkeitAndererNutzerGewahrtArt7Abs2 : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 7 Abs. 1–2: Entspricht die Rechnungsstellung den Vorgaben des Art. 7?
+    Verlangt ein Teilnehmer eine Rechnung ohne Einzelgebührennachweis, muss sie ohne solchen
+    ausgestellt werden (Abs. 1); wird ein Einzelgebührennachweis erteilt, ist der Ausgleich mit den
+    Vertraulichkeitsrechten anderer Nutzer und Teilnehmer nach Abs. 2 maßgeblich. -/
+def rechnungsstellungKonformArt7 (l : EinzelgebuehrennachweisLageArt7) : Ergebnis :=
+  if !l.istTeilnehmer then .offen
+  else if l.verlangtRechnungOhneEinzelnachweis then
+    if l.rechnungOhneEinzelnachweisAusgestellt then .ja else .nein
+  else if l.rechnungOhneEinzelnachweisAusgestellt then .ja
+  else optionBoolZuErgebnis l.vertraulichkeitAndererNutzerGewahrtArt7Abs2
 
 /-- Art. 8 Abs. 5: Richtungsbezug eines Anrufs im Verhältnis zu Drittländern. -/
 inductive AnrufRichtungArt8Abs5 where
@@ -593,12 +757,13 @@ deriving DecidableEq, Repr
 /-- Art. 8 Abs. 1–5 & Art. 10: Gilt das jeweilige gebührenfreie Rufnummern-Schutzrecht in der
     gegebenen Anrufrichtung (vorbehaltlich der Durchbrechungen des Art. 10)?
     Beachte die Richtungsasymmetrie des Art. 8 Abs. 5:
-    * Abs. 1 gilt auch für Anrufe **aus der Union in Drittländer** (nicht für reine Drittland-Anrufe
-      ohne EU-Anrufer).
-    * Abs. 2, 3 und 4 gelten auch für Anrufe **aus Drittländern in die Union**. -/
+    * Abs. 1 gilt auch für Anrufe **aus der Union in Drittländer**.
+    * Abs. 2, 3 und 4 gelten auch für Anrufe **aus Drittländern in die Union**.
+    * `cliVorVerbindungsaufbau` ist ein expliziter Pflichtparameter (kein versteckter Default) und
+      entscheidet bei Abs. 3 über das Abweisungsrecht. -/
 def rufnummernRechtGiltInRichtungArt8 (recht : RufnummernRechtArt8)
     (richtung : AnrufRichtungArt8Abs5) (anzeigeWirdAngeboten : Bool)
-    (cliVorVerbindungsaufbau : Bool := true) : Bool :=
+    (cliVorVerbindungsaufbau : Bool) : Bool :=
   if !anzeigeWirdAngeboten then false
   else
     let richtungGedeckt : Bool :=
@@ -612,30 +777,39 @@ def rufnummernRechtGiltInRichtungArt8 (recht : RufnummernRechtArt8)
     | .abweisungAnonymerAnrufe_Abs3 => richtungGedeckt && cliVorVerbindungsaufbau
     | _ => richtungGedeckt
 
-/-- Art. 10: Ausnahmen zur Aufhebung der CLI-Unterdrückung bzw. Standortdaten-Sperre. -/
+/-- Art. 10: Ausnahmen zur Aufhebung der CLI-Unterdrückung bzw. Standortdaten-Sperre — jeweils nur
+    unter den ausdrücklichen gesetzlichen Tatbestandsvoraussetzungen (bei `none` ehrlich `.offen`). -/
 inductive AusnahmeGrundArt10 where
   | keine
-  /-- Buchst. a: Teilnehmerantrag zur Rückverfolgung böswilliger oder belästigender Anrufe
-      (nur vorübergehende Aufhebung der CLI-Unterdrückung — KEINE Standortdaten-Durchbrechung!). -/
+  /-- Buchst. a: Teilnehmerantrag zur Rückverfolgung böswilliger oder belästigender Anrufe im
+      Rahmen transparenter Verfahren nach innerstaatlichem Recht (nur vorübergehende Aufhebung der
+      CLI-Unterdrückung — KEINE Standortdaten-Durchbrechung!). -/
   | boeswilligeOderBelaestigendeAnrufe_a
-  /-- Buchst. b: Von einem Mitgliedstaat anerkannte Notrufeinrichtungen (Polizei, Ambulanz,
-      Feuerwehr) zur Beantwortung von Notrufen (Aufhebung von CLI-Unterdrückung **und**
+      (teilnehmerAntragUndTransparentesVerfahren : Option Bool)
+  /-- Buchst. b: Anschlussbezogene Durchbrechung für von einem Mitgliedstaat **anerkannte
+      Notrufeinrichtungen** (Polizei, Ambulanz, Feuerwehr) **zum Zwecke der Beantwortung dieser
+      Notrufe** im Rahmen transparenter Verfahren (Aufhebung von CLI-Unterdrückung **und**
       Standortdaten-Sperre!). -/
   | notrufeinrichtung_b
+      (anerkannteNotrufeinrichtungAnschlussbezogenZurBeantwortung : Option Bool)
 deriving DecidableEq, Repr
 
 /-- Art. 10: Darf die Unterdrückung der Rufnummernanzeige (CLI) durchbrochen werden? -/
-def cliUnterdrueckungAufhebbarArt10 : AusnahmeGrundArt10 → Bool
-  | .keine => false
-  | .boeswilligeOderBelaestigendeAnrufe_a => true
-  | .notrufeinrichtung_b => true
+def cliUnterdrueckungAufhebbarArt10 : AusnahmeGrundArt10 → Ergebnis
+  | .keine => .nein
+  | .boeswilligeOderBelaestigendeAnrufe_a voraussetzungen =>
+    optionBoolZuErgebnis voraussetzungen
+  | .notrufeinrichtung_b voraussetzungen =>
+    optionBoolZuErgebnis voraussetzungen
 
 /-- Art. 10 Buchst. b: Dürfen Standortdaten trotz fehlender Einwilligung oder zeitweiser Untersagung
-    nach Art. 9 Abs. 2 verarbeitet werden? Nur für anerkannte Notrufeinrichtungen (Buchst. b),
-    **nicht** für bloße Fangschaltungen nach Buchst. a! -/
-def standortdatenSperreAufhebbarArt10 : AusnahmeGrundArt10 → Bool
-  | .notrufeinrichtung_b => true
-  | _ => false
+    nach Art. 9 Abs. 2 verarbeitet werden? Nur für anerkannte Notrufeinrichtungen bei erfüllten
+    gesetzlichen Voraussetzungen (Buchst. b; bei `none` ehrlich `.offen`), **nicht** für bloße
+    Fangschaltungen nach Buchst. a! -/
+def standortdatenSperreAufhebbarArt10 : AusnahmeGrundArt10 → Ergebnis
+  | .notrufeinrichtung_b voraussetzungen =>
+    optionBoolZuErgebnis voraussetzungen
+  | _ => .nein
 
 /-- Art. 9 Abs. 1–3 i. V. m. Art. 10 Buchst. b: Sachverhalt zur Verarbeitung anderer Standortdaten
     als Verkehrsdaten. -/
@@ -661,26 +835,41 @@ deriving DecidableEq, Repr
 /-- Art. 9 Abs. 1–3 i. V. m. Art. 10 Buchst. b: Ist die Verarbeitung anderer Standortdaten als
     Verkehrsdaten zulässig? -/
 def standortdatenVerarbeitungZulaessigArt9 (s : StandortdatenLageArt9) : Ergebnis :=
-  if standortdatenSperreAufhebbarArt10 s.ausnahmeArt10 then .ja
-  else
-    let art15 : Ergebnis := optionBoolZuErgebnis s.nationaleErmaechtigungArt15Abs1
-    let regulaer : Ergebnis :=
-      if !s.nurBeauftragtePersonenArt9Abs3 then .nein
-      else if s.anonymisiert then
-        optionBoolZuErgebnis s.erforderlichFuerDienstMitZusatznutzen
-      else if s.zeitweiseUntersagungArt9Abs2 || !s.vorherigeMitteilungInklDritteArt9Abs1 then .nein
-      else
-        let einw : Ergebnis :=
-          match s.einwilligung with
-          | none => .nein
-          | some e => einwilligungWirksam e
-        ergebnisUnd einw (optionBoolZuErgebnis s.erforderlichFuerDienstMitZusatznutzen)
-    ergebnisOder regulaer art15
+  let notruf : Ergebnis := standortdatenSperreAufhebbarArt10 s.ausnahmeArt10
+  let art15 : Ergebnis := optionBoolZuErgebnis s.nationaleErmaechtigungArt15Abs1
+  let regulaer : Ergebnis :=
+    if !s.nurBeauftragtePersonenArt9Abs3 then .nein
+    else if s.anonymisiert then
+      optionBoolZuErgebnis s.erforderlichFuerDienstMitZusatznutzen
+    else if s.zeitweiseUntersagungArt9Abs2 || !s.vorherigeMitteilungInklDritteArt9Abs1 then .nein
+    else
+      let einw : Ergebnis :=
+        match s.einwilligung with
+        | none => .nein
+        | some e => einwilligungWirksam e
+      ergebnisUnd einw (optionBoolZuErgebnis s.erforderlichFuerDienstMitZusatznutzen)
+  ergebnisOder notruf (ergebnisOder regulaer art15)
 
-/-- Art. 11: Hat der Teilnehmer Anspruch auf einfaches und gebührenfreies Abstellen einer von
-    einer dritten Partei veranlassten automatischen Anrufweiterschaltung? -/
-def abstellrechtAnrufweiterschaltungArt11 (vonDritterParteiVeranlasst : Bool) : Bool :=
-  vonDritterParteiVeranlasst
+/-- Art. 11: Sachverhalt zur Abstellmöglichkeit bei fremdveranlasster automatischer
+    Anrufweiterschaltung zum Endgerät des Teilnehmers. -/
+structure AnrufweiterschaltungLageArt11 where
+  /-- Betroffener ist ein Teilnehmer. -/
+  istTeilnehmer : Bool
+  /-- Wurde die automatische Anrufweiterschaltung zum Endgerät von einer dritten Partei veranlasst? -/
+  vonDritterParteiVeranlasst : Bool
+  /-- Steht dem Teilnehmer eine einfache Möglichkeit zum Abstellen zur Verfügung? -/
+  abstellenAufEinfacheWeiseMoeglich : Option Bool
+  /-- Ist das Abstellen für den Teilnehmer gebührenfrei? -/
+  abstellenGebuehrenfrei : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 11: Genügt die Bereitstellung der Abstellmöglichkeit den Vorgaben des Art. 11?
+    Bei von einer dritten Partei veranlasster automatischer Anrufweiterschaltung an einen Teilnehmer
+    muss das Abstellen **einfach** (`Option Bool`) und **gebührenfrei** (`Bool`) möglich sein. -/
+def anrufweiterschaltungKonformArt11 (a : AnrufweiterschaltungLageArt11) : Ergebnis :=
+  if !a.istTeilnehmer || !a.vonDritterParteiVeranlasst then .ja
+  else if !a.abstellenGebuehrenfrei then .nein
+  else optionBoolZuErgebnis a.abstellenAufEinfacheWeiseMoeglich
 
 /-- Art. 12 Abs. 1–4: Sachverhalt zur Aufnahme personenbezogener Daten in ein öffentliches
     Teilnehmerverzeichnis. -/
@@ -717,23 +906,50 @@ def verzeichnisAufnahmeZulaessigArt12 (v : TeilnehmerverzeichnisLageArt12) : Erg
         ergebnisUnd basis (optionBoolZuErgebnis v.zusaetzlicheEinwilligungErteilt)
       else basis
 
-/-! ## Schwellen-, Grenz-, Sprach- und Cross-Act-Sätze -/
+/-! ## Schwellen-, Grenz- und Cross-Act-Sätze -/
 
-/-- Beidseitige Fristgrenzen: **24 h** nach Durchführungs-VO (EU) Nr. 611/2013 (Art. 4 Abs. 5)
-    vs. **72 h** nach Art. 33 Abs. 1 DSGVO. -/
+/-- Beidseitige Fristgrenzen: **Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013** (24 h „soweit dies möglich
+    ist“ + zweistufige Meldung mit 3-Tage-Frist bzw. Begründung) vs. **72 h** nach Art. 33 Abs. 1
+    DSGVO. -/
 theorem meldefrist_grenzen_24h_vs_72h :
-    innerhalb24hVO611_2013 24 = true ∧
-    innerhalb24hVO611_2013 25 = false ∧
+    let basis : MeldefristLageVO611Art2 :=
+      { stundenBisErstmeldung := 24,
+        binnen24hMoeglich := some true,
+        zweistufigeMeldungArt2Abs3 := false,
+        tageBisZweiteMeldung := 0,
+        zweiteMeldungBinnen3TagenMoeglich := some true,
+        vorliegendeAngabenUndBegruendungUebermittelt := false }
+    -- Art. 2 Abs. 2 VO 611/2013: 24 h rechtzeitig (.ja); 25 h bei Möglichkeit verspätet (.nein),
+    -- bei Unmöglichkeit („soweit dies möglich ist“) kein automatischer Verstoß (.ja), bei none .offen
+    behoerdenMeldungFristgerechtVO611Art2 basis = .ja ∧
+    behoerdenMeldungFristgerechtVO611Art2 { basis with stundenBisErstmeldung := 25 } = .nein ∧
+    behoerdenMeldungFristgerechtVO611Art2
+      { basis with stundenBisErstmeldung := 25, binnen24hMoeglich := some false } = .ja ∧
+    behoerdenMeldungFristgerechtVO611Art2
+      { basis with stundenBisErstmeldung := 25, binnen24hMoeglich := none } = .offen ∧
+    -- Art. 2 Abs. 3 VO 611/2013: zweistufige Meldung binnen 3 Tagen rechtzeitig (.ja); Tag 4 bei
+    -- Möglichkeit verspätet (.nein), bei Unmöglichkeit mit vorliegenden Angaben & Begründung .ja
+    behoerdenMeldungFristgerechtVO611Art2
+      { basis with zweistufigeMeldungArt2Abs3 := true, tageBisZweiteMeldung := 3 } = .ja ∧
+    behoerdenMeldungFristgerechtVO611Art2
+      { basis with zweistufigeMeldungArt2Abs3 := true, tageBisZweiteMeldung := 4 } = .nein ∧
+    behoerdenMeldungFristgerechtVO611Art2
+      { basis with zweistufigeMeldungArt2Abs3 := true, tageBisZweiteMeldung := 4,
+                   zweiteMeldungBinnen3TagenMoeglich := some false,
+                   vorliegendeAngabenUndBegruendungUebermittelt := true } = .ja ∧
+    -- Vergleich mit DSGVO Art. 33 Abs. 1 (72 h): Stunde 25 ist bei Möglichkeit nach VO 611/2013
+    -- verspätet, nach DSGVO Art. 33 aber noch innerhalb der 72-Stunden-Regelfrist
     innerhalb72hDSGVOArt33 72 = true ∧
     innerhalb72hDSGVOArt33 73 = false ∧
-    -- Stunde 25 ist nach VO 611/2013 verspätet, nach DSGVO Art. 33 aber noch rechtzeitig
-    (innerhalb24hVO611_2013 25 = false ∧ innerhalb72hDSGVOArt33 25 = true) := by
+    (behoerdenMeldungFristgerechtVO611Art2 { basis with stundenBisErstmeldung := 25 } = .nein ∧
+      innerhalb72hDSGVOArt33 25 = true) := by
   decide
 
 /-- **Cross-Act-Satz (ePrivacy Art. 4 Abs. 3 vs. DSGVO Art. 33 Abs. 1 — Risikoschwellen-Asymmetrie):**
     Bei einer Datenschutzverletzung **ohne voraussichtliches Risiko** (`some false`) besteht nach
-    **ePrivacy Art. 4 Abs. 3 UAbs. 1** gleichwohl eine zwingende Behördenmeldepflicht (`.ja`),
-    während **DSGVO Art. 33 Abs. 1** die Meldepflicht ausschließt (`.nein`). -/
+    **ePrivacy Art. 4 Abs. 3 UAbs. 1** (und Art. 2 Abs. 1 VO (EU) Nr. 611/2013) gleichwohl eine
+    zwingende Behördenmeldepflicht (`.ja`), während **DSGVO Art. 33 Abs. 1** die Meldepflicht
+    ausschließt (`.nein`). -/
 theorem art4_3_strenger_als_dsgvo_art33_ohne_risikoschwelle :
     let keinRisikoFall : DatenschutzverletzungLage :=
       { verletzungLiegtVor := true,
@@ -742,6 +958,7 @@ theorem art4_3_strenger_als_dsgvo_art33_ohne_risikoschwelle :
         hohesRisikoDSGVOArt34 := some false,
         schutzmassnahme := .keine,
         zurZufriedenheitBehoerdeNachgewiesen := some false,
+        technischOrgMassnahmenWirksamDSGVOArt34 := some false,
         behoerdenAufforderungZurBenachrichtigung := false,
         nachfolgendeRisikobeseitigungDSGVO := false,
         unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO := false }
@@ -749,59 +966,75 @@ theorem art4_3_strenger_als_dsgvo_art33_ohne_risikoschwelle :
     behoerdenMeldepflichtDSGVOArt33 keinRisikoFall = .nein := by
   decide
 
-/-- **Sprachabweichung (`S`) in Art. 4 Abs. 3 UAbs. 3 Satz 2 (DE „verschlüsseln“ vs. EN „render
-    the data unintelligible“) & Cross-Act-Divergenz zu DSGVO Art. 34 Abs. 1 und 3:**
-    1. Bei sonstiger Unverständlichmachung ohne Verschlüsselung (z. B. kryptografischem Salted-Hash)
-       befreit der deutsche Wortlaut nicht (`.ja` = Benachrichtigungspflicht besteht fort), während
-       der englische Wortlaut befreit (`.nein`).
-    2. Bei moderater Beeinträchtigung ohne „hohes Risiko“ oder bei fehlender behördlicher
-       Vorab-Zufriedenheit bzw. bei nachträglicher Risikobeseitigung (Art. 34 Abs. 3 Buchst. b)
-       verpflichtet ePrivacy Art. 4 Abs. 3 zur Benachrichtigung (`.ja`), während DSGVO Art. 34
-       keine Benachrichtigung verlangt (`.nein`). -/
-theorem art4_3_sprachabweichung_und_dsgvo_art34_vergleich :
-    let gehashteDatenFall : DatenschutzverletzungLage :=
+/-- **Art. 4 Abs. 3 RL 2002/58/EG & Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 vs. DSGVO Art. 34:**
+    1. **Standard-Verschlüsselung (Art. 4 Abs. 2 Buchst. a VO 611/2013)** und **kryptografischer
+       Keyed-Hash mit geheimem Schlüssel (Art. 4 Abs. 2 Buchst. b VO 611/2013)** befreien bei
+       unkompromittiertem Schlüssel und Nachweis zur Zufriedenheit der Behörde von der
+       Teilnehmerbenachrichtigung (`.nein`); ein kompromittierter Schlüssel oder ein bloßer
+       ungeschlüsselter/nur gesalzener Hash ohne geheimen Schlüssel genügt **nicht** (`.ja`).
+    2. **Strengere ePrivacy-Ausnahmen als DSGVO Art. 34:** Ohne behördliche Vorab-Zufriedenheit,
+       bei moderater Beeinträchtigung ohne „hohes Risiko“ oder bei nachträglicher Risikobeseitigung
+       (Art. 34 Abs. 3 Buchst. b DSGVO) bleibt die ePrivacy-Benachrichtigungspflicht bestehen
+       (`.ja`), während DSGVO Art. 34 keine Benachrichtigung verlangt (`.nein`).
+    3. **Kein ungeprüftes Durchwinken in Art. 34 Abs. 3 Buchst. a DSGVO:** Ist die tatsächliche
+       Wirksamkeit der Schutzmaßnahmen nicht festgestellt (`none`), liefert auch DSGVO Art. 34
+       ehrlich `.offen` statt `.nein`. -/
+theorem art4_3_vo611_schutzmassnahmen_und_dsgvo_art34_vergleich :
+    let basis : DatenschutzverletzungLage :=
       { verletzungLiegtVor := true,
         risikoFuerRechteFreiheitenDSGVO := some true,
         beeintraechtigungDatenOderPrivatsphaereEPrivacy := some true,
         hohesRisikoDSGVOArt34 := some true,
-        schutzmassnahme := .sonstigeUnverstaendlichMachungOhneVerschluesselung,
+        schutzmassnahme := .keyedHashMitGeheimemSchluessel (some true),
         zurZufriedenheitBehoerdeNachgewiesen := some true,
+        technischOrgMassnahmenWirksamDSGVOArt34 := some true,
         behoerdenAufforderungZurBenachrichtigung := false,
         nachfolgendeRisikobeseitigungDSGVO := false,
         unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO := false }
     let moderatesRisikoFall : DatenschutzverletzungLage :=
-      { gehashteDatenFall with
+      { basis with
         hohesRisikoDSGVOArt34 := some false,
         schutzmassnahme := .keine }
     let nachtraeglichBeseitigtFall : DatenschutzverletzungLage :=
-      { gehashteDatenFall with
+      { basis with
         schutzmassnahme := .keine,
         nachfolgendeRisikobeseitigungDSGVO := true }
-    -- Sprachabweichung DE vs. EN bei Unverständlichmachung ohne Verschlüsselung
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .deWortlautVerschluesselung gehashteDatenFall = .ja ∧
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .enUnverstaendlichMachen gehashteDatenFall = .nein ∧
-    betroffenenBenachrichtigungPflichtDSGVOArt34 gehashteDatenFall = .nein ∧
-    -- Echte Verschlüsselung + Behördenzufriedenheit befreit in beiden Lesarten
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .deWortlautVerschluesselung
-      { gehashteDatenFall with schutzmassnahme := .verschluesselung } = .nein ∧
-    -- Aber ohne Behördenzufriedenheit bleibt ePrivacy-Pflicht bestehen, während DSGVO Art. 34 befreit!
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .deWortlautVerschluesselung
-      { gehashteDatenFall with schutzmassnahme := .verschluesselung,
-                               zurZufriedenheitBehoerdeNachgewiesen := some false } = .ja ∧
+    -- Art. 4 Abs. 2 Buchst. a & b VO 611/2013: Verschlüsselung und Keyed-Hash mit intaktem
+    -- geheimem Schlüssel + Behördenzufriedenheit befreien (.nein)
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3
+      { basis with schutzmassnahme := .standardVerschluesselung (some true) } = .nein ∧
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 basis = .nein ∧
+    -- Kompromittierter Schlüssel oder bloßer ungeschlüsselter/gesalzener Hash ohne geheimen
+    -- Schlüssel genügt Art. 4 Abs. 2 Buchst. b VO 611/2013 NICHT (.ja)
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3
+      { basis with schutzmassnahme := .keyedHashMitGeheimemSchluessel (some false) } = .ja ∧
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3
+      { basis with schutzmassnahme := .einfacherOderNurGesalzenerHashOhneGeheimschluessel } = .ja ∧
+    -- Ohne Behördenzufriedenheit bleibt ePrivacy-Pflicht bestehen (.ja), während DSGVO Art. 34 bei
+    -- nachweislich wirksamen Maßnahmen befreit (.nein)
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3
+      { basis with schutzmassnahme := .standardVerschluesselung (some true),
+                   zurZufriedenheitBehoerdeNachgewiesen := some false } = .ja ∧
     betroffenenBenachrichtigungPflichtDSGVOArt34
-      { gehashteDatenFall with schutzmassnahme := .verschluesselung,
-                               zurZufriedenheitBehoerdeNachgewiesen := some false } = .nein ∧
+      { basis with schutzmassnahme := .standardVerschluesselung (some true),
+                   zurZufriedenheitBehoerdeNachgewiesen := some false } = .nein ∧
+    -- DSGVO Art. 34 Abs. 3 Buchst. a ohne geprüfte Wirksamkeit (none) → ehrlich .offen (nicht .nein!)
+    betroffenenBenachrichtigungPflichtDSGVOArt34
+      { basis with technischOrgMassnahmenWirksamDSGVOArt34 := none } = .offen ∧
     -- Moderates Risiko (kein „hohes Risiko“) & nachträgliche Risikobeseitigung: ePrivacy .ja vs. DSGVO .nein
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .enUnverstaendlichMachen moderatesRisikoFall = .ja ∧
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 moderatesRisikoFall = .ja ∧
     betroffenenBenachrichtigungPflichtDSGVOArt34 moderatesRisikoFall = .nein ∧
-    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 .enUnverstaendlichMachen nachtraeglichBeseitigtFall = .ja ∧
+    teilnehmerBenachrichtigungPflichtEPrivacyArt4Abs3 nachtraeglichBeseitigtFall = .ja ∧
     betroffenenBenachrichtigungPflichtDSGVOArt34 nachtraeglichBeseitigtFall = .nein := by
   decide
 
-/-- Cross-Act-Brücke zu `EuLawLean.DSGVO.HaftungUndBussgeld`: Ein Verstoß gegen DSGVO Art. 33–34
-    fällt in Bußgeldstufe 1 (10 Mio. EUR / 2 % Umsatz), während ePrivacy Art. 4 Abs. 3 durch
-    nationale Sanktionen nach Art. 15a ohne unionsrechtliche Höchstgrenze geahndet wird. -/
-theorem art4_3_vs_dsgvo_art83_bussgeldstufe :
+/-- Referenzprüfung zu `EuLawLean.DSGVO.HaftungUndBussgeld` (DSGVO-Bußgeldstufe 1 nach Art. 83
+    Abs. 4 Buchst. a für Verstöße gegen Verantwortlichenpflichten wie Art. 33–34 DSGVO: Grenze bei
+    10 Mio. EUR bzw. 2 % Umsatz). Die materiellen Meldepflicht- und Schwellenunterschiede zwischen
+    ePrivacy Art. 4 Abs. 3 / VO (EU) Nr. 611/2013 und DSGVO Art. 33–34 sind in
+    `art4_3_strenger_als_dsgvo_art33_ohne_risikoschwelle` und
+    `art4_3_vo611_schutzmassnahmen_und_dsgvo_art34_vergleich` bewiesen. -/
+theorem dsgvo_art33_34_art83_bussgeldstufe_referenz :
     EuLawLean.DSGVO.VerstossKategorieArt83.pflichtenVerantwortlicherOderAuftragsverarbeiter.stufe =
       .stufe1 ∧
     EuLawLean.DSGVO.art83GeldbusseZulaessig .stufe1 true 10_000_000 500_000_000 = .offen ∧
@@ -809,7 +1042,8 @@ theorem art4_3_vs_dsgvo_art83_bussgeldstufe :
   decide
 
 /-- Art. 6: Verkehrsdaten — Löschpflicht nach Übertragung, Abrechnungsfrist-Grenze,
-    Einwilligung + Vorabinformation + Widerrufsrecht für Marketing/Zusatznutzen. -/
+    Einwilligung + Vorabinformation + Widerrufsrecht für Marketing/Zusatznutzen sowie ehrliche
+    Voraussetzungsprüfung bei Streitbeilegungsgremien (Abs. 6: `.offen` bei `none`). -/
 theorem art6_verkehrsdaten_beispiele :
     let gueltigeEinw : EinwilligungsLage :=
       { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := false,
@@ -824,6 +1058,7 @@ theorem art6_verkehrsdaten_beispiele :
         einwilligung := some gueltigeEinw,
         aufErforderlichesMassUndZeitraumBeschraenkt := some true,
         nurZustaendigeWeisungsgebundenePersonenArt6Abs5 := true,
+        zustaendigesGremiumUndRechtskonformArt6Abs6 := none,
         nationaleErmaechtigungArt15Abs1 := some false }
     -- Nach Abschluss der Übertragung: nicht mehr zulässig (.nein), außer anonymisiert (.ja)
     verkehrsdatenVerarbeitungZulaessigArt6 basis = .nein ∧
@@ -846,11 +1081,18 @@ theorem art6_verkehrsdaten_beispiele :
     -- Abs. 5: Unzuständige Person sperrt selbst bei Einwilligung (.nein)
     verkehrsdatenVerarbeitungZulaessigArt6
       { basis with zweck := .dienstMitZusatznutzen,
-                   nurZustaendigeWeisungsgebundenePersonenArt6Abs5 := false } = .nein := by
+                   nurZustaendigeWeisungsgebundenePersonenArt6Abs5 := false } = .nein ∧
+    -- Abs. 6: Streitbeilegungsgremium nicht pauschal .ja, sondern .offen bei none und .ja bei some true
+    verkehrsdatenVerarbeitungZulaessigArt6
+      { basis with zweck := .streitbeilegungsgremium } = .offen ∧
+    verkehrsdatenVerarbeitungZulaessigArt6
+      { basis with zweck := .streitbeilegungsgremium,
+                   zustaendigesGremiumUndRechtskonformArt6Abs6 := some true } = .ja := by
   decide
 
 /-- Art. 9 & Art. 10: Standortdaten-Verarbeitung, zeitweise Untersagung pro Verbindung (Abs. 2),
-    sowie Notrufdurchbrechung (Art. 10 Buchst. b) vs. bloße Fangschaltung (Art. 10 Buchst. a). -/
+    Notrufdurchbrechung unter gesetzlichen Voraussetzungen (Art. 10 Buchst. b: `.ja` bei erfüllten
+    Voraussetzungen, `.offen` bei `none`) vs. bloße Fangschaltung (Art. 10 Buchst. a). -/
 theorem art9_art10_standortdaten_und_notruf :
     let gueltigeEinw : EinwilligungsLage :=
       { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := false,
@@ -869,21 +1111,35 @@ theorem art9_art10_standortdaten_und_notruf :
     standortdatenVerarbeitungZulaessigArt9 basis = .ja ∧
     -- Zeitweise Untersagung pro Verbindung (Art. 9 Abs. 2) sperrt trotz erteilter Einwilligung → .nein
     standortdatenVerarbeitungZulaessigArt9 { basis with zeitweiseUntersagungArt9Abs2 := true } = .nein ∧
-    -- Art. 10 Buchst. b (Notruf): überwindet zeitweise Untersagung UND fehlende Einwilligung → .ja
+    -- Art. 10 Buchst. b (Notruf): bei anerkannten Notrufeinrichtungen zum Zweck der Beantwortung → .ja;
+    -- bei ungeklärten Voraussetzungen (none) ehrlich .offen!
     standortdatenVerarbeitungZulaessigArt9
       { basis with einwilligung := none, zeitweiseUntersagungArt9Abs2 := true,
-                   ausnahmeArt10 := .notrufeinrichtung_b } = .ja ∧
+                   ausnahmeArt10 := .notrufeinrichtung_b (some true) } = .ja ∧
+    standortdatenVerarbeitungZulaessigArt9
+      { basis with einwilligung := none, zeitweiseUntersagungArt9Abs2 := true,
+                   ausnahmeArt10 := .notrufeinrichtung_b none } = .offen ∧
     -- Art. 10 Buchst. a (Fangschaltung): hebt CLI-Unterdrückung auf, NICHT aber Standortdatensperre!
-    cliUnterdrueckungAufhebbarArt10 .boeswilligeOderBelaestigendeAnrufe_a = true ∧
+    cliUnterdrueckungAufhebbarArt10 (.boeswilligeOderBelaestigendeAnrufe_a (some true)) = .ja ∧
     standortdatenVerarbeitungZulaessigArt9
       { basis with einwilligung := none,
-                   ausnahmeArt10 := .boeswilligeOderBelaestigendeAnrufe_a } = .nein := by
+                   ausnahmeArt10 := .boeswilligeOderBelaestigendeAnrufe_a (some true) } = .nein := by
   decide
 
-/-- Art. 8 Abs. 5, Art. 11 und Art. 12: Richtungsasymmetrie bei Drittlandanrufen, Abstellrecht bei
-    automatischer Anrufweiterschaltung sowie Schutzasymmetrie in Teilnehmerverzeichnissen
-    (natürliche vs. juristische Personen nach Art. 12 Abs. 4). -/
+/-- Art. 7, Art. 8 Abs. 5, Art. 11 und Art. 12: Einzelgebührennachweis, Richtungsasymmetrie bei
+    Drittlandanrufen (mit explizitem `cliVorVerbindungsaufbau`), Abstellrecht bei fremdveranlasster
+    Anrufweiterschaltung sowie Schutzasymmetrie in Teilnehmerverzeichnissen (Art. 12 Abs. 4). -/
 theorem art8_art11_art12_beispiele :
+    let rechnungBasis : EinzelgebuehrennachweisLageArt7 :=
+      { istTeilnehmer := true,
+        verlangtRechnungOhneEinzelnachweis := true,
+        rechnungOhneEinzelnachweisAusgestellt := true,
+        vertraulichkeitAndererNutzerGewahrtArt7Abs2 := none }
+    let weiterschaltungBasis : AnrufweiterschaltungLageArt11 :=
+      { istTeilnehmer := true,
+        vonDritterParteiVeranlasst := true,
+        abstellenAufEinfacheWeiseMoeglich := some true,
+        abstellenGebuehrenfrei := true }
     let verzeichnisBasis : TeilnehmerverzeichnisLageArt12 :=
       { teilnehmerArt := .natuerlichePerson,
         kostenloseVorabinfoInklSuchfunktionen := true,
@@ -892,14 +1148,21 @@ theorem art8_art11_art12_beispiele :
         zweckUeberNamenssucheHinaus := true,
         mitgliedstaatVerlangtZusaetzlicheEinwilligung := true,
         zusaetzlicheEinwilligungErteilt := some false }
-    -- Art. 8 Abs. 5: Abs. 1 gilt für EU→Drittland, Abs. 2–4 für Drittland→EU
-    rufnummernRechtGiltInRichtungArt8 .unterdrueckungAnruferCLI_Abs1 .ausUnionInDrittland true = true ∧
-    rufnummernRechtGiltInRichtungArt8 .unterdrueckungAnruferCLI_Abs1 .ausDrittlandInUnion true = false ∧
+    -- Art. 7 Abs. 1–2: Verlangte Rechnung ohne Einzelnachweis (.ja/.nein) und Vertraulichkeit bei Einzelnachweis (.offen)
+    rechnungsstellungKonformArt7 rechnungBasis = .ja ∧
+    rechnungsstellungKonformArt7 { rechnungBasis with rechnungOhneEinzelnachweisAusgestellt := false } = .nein ∧
+    rechnungsstellungKonformArt7
+      { rechnungBasis with verlangtRechnungOhneEinzelnachweis := false,
+                           rechnungOhneEinzelnachweisAusgestellt := false } = .offen ∧
+    -- Art. 8 Abs. 5: Abs. 1 gilt für EU→Drittland, Abs. 2–4 für Drittland→EU (kein versteckter Default!)
+    rufnummernRechtGiltInRichtungArt8 .unterdrueckungAnruferCLI_Abs1 .ausUnionInDrittland true true = true ∧
+    rufnummernRechtGiltInRichtungArt8 .unterdrueckungAnruferCLI_Abs1 .ausDrittlandInUnion true true = false ∧
     rufnummernRechtGiltInRichtungArt8 .abweisungAnonymerAnrufe_Abs3 .ausDrittlandInUnion true true = true ∧
     rufnummernRechtGiltInRichtungArt8 .abweisungAnonymerAnrufe_Abs3 .ausDrittlandInUnion true false = false ∧
-    -- Art. 11: Abstellrecht nur bei durch Dritte veranlasster Weiterleitung
-    abstellrechtAnrufweiterschaltungArt11 true = true ∧
-    abstellrechtAnrufweiterschaltungArt11 false = false ∧
+    -- Art. 11: Einfaches und gebührenfreies Abstellen fremdveranlasster automatischer Weiterschaltung
+    anrufweiterschaltungKonformArt11 weiterschaltungBasis = .ja ∧
+    anrufweiterschaltungKonformArt11 { weiterschaltungBasis with abstellenGebuehrenfrei := false } = .nein ∧
+    anrufweiterschaltungKonformArt11 { weiterschaltungBasis with abstellenAufEinfacheWeiseMoeglich := none } = .offen ∧
     -- Art. 12 Abs. 3–4: Umkehrsuche ohne zusätzliche MS-Einwilligung → .nein; juristische Person → .offen
     verzeichnisAufnahmeZulaessigArt12 verzeichnisBasis = .nein ∧
     verzeichnisAufnahmeZulaessigArt12 { verzeichnisBasis with zusaetzlicheEinwilligungErteilt := some true } = .ja ∧

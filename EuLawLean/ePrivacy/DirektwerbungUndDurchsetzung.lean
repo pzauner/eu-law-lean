@@ -1,5 +1,6 @@
 import EuLawLean.ePrivacy.GeltungUndVertraulichkeit
 import EuLawLean.ePrivacy.DatenUndSicherheit
+import EuLawLean.ECommerce.InformationUndWerbung
 import EuLawLean.UGP.GeltungUndGeneralklausel
 import EuLawLean.UGP.IrrefuehrungUndGreenwashing
 import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
@@ -9,34 +10,48 @@ import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 
 Fassung: Konsolidierte Fassung vom 19. 12. 2009 (`02002L0058-20091219`, Stand `002.007`) der
 Richtlinie 2002/58/EG; ergänzend Erstfassung ABl. L 201 vom 31. 7. 2002 (`32002L0058`) für
-ursprüngliche Erwägungsgründe (ErwG 40, 41, 42, 43, 45, 47, 49) sowie Änderungs-RL 2009/136/EG
-(`32009L0136`, Art. 4 Abs. 1) für die Umsetzungsfrist des 25. Mai 2011. Cross-Act-Zitate stützen
-sich auf `02005L0029-20260927` (UGP-RL) und `02020L1828-20260802` (Verbandsklagen-RL).
+ursprüngliche Erwägungsgründe (ErwG 40, 42, 43, 45) sowie Änderungs-RL 2009/136/EG (`32009L0136`,
+Art. 4 Abs. 1) für die Umsetzungsfrist des 25. Mai 2011. Cross-Act-Zitate und direkte Importe
+stützen sich auf `EuLawLean.ECommerce.InformationUndWerbung` (`02000L0031-20240217`, Art. 6 und
+Art. 7 sowie UGP Anhang I Nr. 26), `EuLawLean.UGP` (`02005L0029-20260927`) und
+`EuLawLean.Verbandsklagen` (`02020L1828-20260802`).
 
 Quellen- und Systemhinweise (streng anhand der lokalen Primärtext-Extrakte):
-* **Strukturelle Asymmetrien in Art. 13:**
+* **Strukturelle Asymmetrien und Sprachdivergenz (`N1`) in Art. 13:**
   1. **Natürliche vs. juristische Personen (Art. 13 Abs. 5):** Das unionsweite Opt-in-Gebot des
      Art. 13 Abs. 1 (automatische Anrufmaschinen, Fax, elektronische Post inkl. SMS) und das
      Optionsregime des Art. 13 Abs. 3 gelten zwingend nur für Teilnehmer, die **natürliche
      Personen** sind. Für **juristische Personen** (B2B) schreibt die Richtlinie kein unionsweites
      Opt-in vor, sondern überlässt den „ausreichenden Schutz berechtigter Interessen“ dem
      nationalen Recht (einschl. mitgliedstaatlicher Opt-out-Register nach ErwG 45 i. V. m. Art. 7
-     RL 2000/31/EG, externe Norm).
-  2. **Mitgliedstaatliche Wahlfreiheit bei sonstiger Direktwerbung (Art. 13 Abs. 3):** Für
-     menschliche Werbeanrufe (Voice-Telemarketing) spaltet Art. 13 Abs. 3 den Binnenmarkt bewusst
-     in ein mitgliedstaatliches Opt-in- oder Opt-out-Regime (beide Optionen müssen gebührenfrei
-     sein).
-  3. **Absolutes Transparenzverbot (Art. 13 Abs. 4):** Verschleierung oder Verheimlichung der
-     Absenderidentität, fehlende gültige Abmeldeadresse, Verstöße gegen Art. 6 RL 2000/31/EG
-     (externe Norm) oder Weiterleitung auf gegen Art. 6 RL 2000/31/EG verstoßende Websites sind
-     **„auf jeden Fall verboten“** — selbst bei Vorliegen einer Einwilligung, eines Soft-Opt-in
-     oder im B2B-Verkehr gegenüber juristischen Personen.
-* **Cross-Act-Brücke zur UGP-RL (`EuLawLean.UGP`, Anhang I Nr. 26 & Art. 3 Abs. 4):**
-  - Anhang I Nr. 26 UGP-RL verbietet per se erst das **„hartnäckige und unerwünschte Ansprechen“**
-    über Telefon, Fax, E-Mail oder sonstige Fernabsatzmedien (und steht ausdrücklich „unbeschadet …
-    der Richtlinien 95/46/EG und 2002/58/EG“). Demgegenüber untersagt **Art. 13 Abs. 1 ePrivacy-RL**
-    bereits eine **einzelne** unerbetene Werbe-E-Mail ohne vorherige Einwilligung (ohne
-    Hartnäckigkeitsschwelle!).
+     RL 2000/31/EG).
+  2. **Mitgliedstaatliche Wahlfreiheit und Pflichtentrennung bei sonstiger Direktwerbung (Art. 13
+     Abs. 3):** Für menschliche Werbeanrufe (Voice-Telemarketing) spaltet Art. 13 Abs. 3 den
+     Binnenmarkt bewusst in ein mitgliedstaatliches Opt-in- oder Opt-out-Regime. Die
+     Gebührenfreiheit beider Optionen ist dabei eine **Umsetzungspflicht der Mitgliedstaaten**
+     (`mitgliedstaatUmsetzungKonformArt13Abs3`): Ein mitgliedstaatliches Umsetzungsdefizit (z. B.
+     gebührenpflichtige Eintragung in ein Opt-out-Register) macht den einzelnen Werbenden, der das
+     geltende nationale Opt-out-Regime beachtet, nicht automatisch rechtswidrig.
+  3. **Sprachfassungsdivergenz (`N1`) und absolutes Transparenzverbot in Art. 13 Abs. 4:**
+     DE („Versendens **elektronischer Nachrichten**“), FR (*„messages électroniques“*) und ES
+     (*„mensajes electrónicos“*) erfassen elektronische Direktwerbungsnachrichten breit — gestützt
+     durch **ErwG 43**, der ausdrücklich auch „Anrufernummern“ nennt —, während EN (*„electronic
+     mail“*), IT (*„posta elettronica“*), NL (*„elektronische post“*) und PL (*„poczty
+     elektronicznej“*) das absolute Verbot auf elektronische Post im engeren Sinne beschränken.
+     Das Modell bildet diese Divergenz explizit über `LesartArt13Abs4Medium` ab (keine
+     stillschweigende Verengung auf E-Mail!). Innerhalb seines Anwendungsbereichs ist Art. 13
+     Abs. 4 **„auf jeden Fall verboten“** — unüberwindbar durch Einwilligung, Soft-Opt-in oder
+     B2B-Status — und wird hier **unmittelbar an `EuLawLean.ECommerce.werbeTransparenzKonformArt6`**
+     (Art. 6 RL 2000/31/EG) gekoppelt!
+* **Cross-Act-Brücke zur E-Commerce-RL & UGP-RL (`EuLawLean.ECommerce`, `EuLawLean.UGP`):**
+  - Art. 13 Abs. 4 ePrivacy-RL verweist unmittelbar auf **Art. 6 RL 2000/31/EG** (sowohl für die
+    Nachricht selbst als auch für verlinkte Websites); die Prüfung erfolgt ohne Duplizierung direkt
+    über `EuLawLean.ECommerce.werbeTransparenzKonformArt6`.
+  - **Anhang I Nr. 26 UGP-RL** (direkt über `EuLawLean.ECommerce.istPerSeUnlauterUgpAnhangINr26`
+    wiederverwendet, um Duplizierung zu vermeiden) verbietet per se erst das **„hartnäckige und
+    unerwünschte Ansprechen“** (und gilt ausdrücklich „unbeschadet … der Richtlinien 95/46/EG und
+    2002/58/EG“). Demgegenüber untersagt **Art. 13 Abs. 1 ePrivacy-RL** bereits eine **einzelne**
+    unerbetene Werbe-E-Mail ohne vorherige Einwilligung (ohne Hartnäckigkeitsschwelle!).
   - Über **Art. 3 Abs. 4 UGP-RL** (EuGH *Wind Tre*, C-54/17) verdrängt Art. 13 ePrivacy-RL die
     UGP-RL nur aspektspezifisch bei unvereinbarer zwingender Pflicht ohne Spielraum, sodass
     UGP-Nr. 26 etwa bei hartnäckigem Voice-Telemarketing in einem Opt-out-Mitgliedstaat (Art. 13
@@ -53,11 +68,14 @@ Quellen- und Systemhinweise (streng anhand der lokalen Primärtext-Extrakte):
 
 Modelliert:
 * **Art. 13 Abs. 1–6:** Strenges Opt-in (Abs. 1), enges Bestandskunden-Soft-Opt-in mit allen fünf
-  kumulativen Voraussetzungen (Abs. 2), mitgliedstaatliche Opt-in- oder Opt-out-Wahl bei sonstiger
-  Direktwerbung (Abs. 3), absolutes Verschleierungs- und Adressverbot (Abs. 4), B2C- vs.
-  B2B-Asymmetrie (Abs. 5) sowie breite gerichtliche Klagebefugnis einschl. Diensteanbieter (Abs. 6).
-* **Cross-Act-Brücken:** Import und formale Kopplung an `EuLawLean.UGP` (Anhang I Nr. 26 & Art. 3
-  Abs. 4) sowie `EuLawLean.Verbandsklagen` (Anhang I Nr. `(10)` & Art. 2 Abs. 1).
+  kumulativen Voraussetzungen (Abs. 2), Trennung zwischen mitgliedstaatlicher Umsetzungspflicht
+  (Gebührenfreiheit, Abs. 3) und individueller Zulässigkeit der Werbemaßnahme, absolutes
+  Transparenzverbot mit expliziter Sprachlesart `LesartArt13Abs4Medium` (`N1`) und direkter
+  Kopplung an `EuLawLean.ECommerce.werbeTransparenzKonformArt6` (Abs. 4), B2C- vs. B2B-Asymmetrie
+  (Abs. 5) sowie breite gerichtliche Klagebefugnis einschl. Diensteanbieter (Abs. 6).
+* **Cross-Act-Brücken:** Import und formale Kopplung an `EuLawLean.ECommerce.InformationUndWerbung`
+  (Art. 6 RL 2000/31/EG & UGP Anhang I Nr. 26), `EuLawLean.UGP` (Art. 3 Abs. 4) sowie
+  `EuLawLean.Verbandsklagen` (Anhang I Nr. `(10)` & Art. 2 Abs. 1).
 * **Art. 15a Abs. 1–4:** Sanktionen (anwendbar für den gesamten Verletzungszeitraum auch nach
   nachträglicher Abstellung), Einstellungsanordnung (Abs. 2), Untersuchungsbefugnisse (Abs. 3) und
   grenzübergreifende NRA-Koordinierung (Abs. 4).
@@ -66,9 +84,12 @@ Modelliert:
 * **Umsetzungsstichtage:** Beidseitige Grenzen für Art. 17 Abs. 1 (`20031030` vs. `20031031`) sowie
   Art. 15a Abs. 1 / Art. 4 Abs. 1 RL 2009/136/EG (`20110525` vs. `20110526`).
 
+Lesarten:
+* `LesartArt13Abs4Medium` (`N1`): `.deFrEsElektronischeNachricht` (DE/FR/ES + ErwG 43
+  „Anrufernummern“) vs. `.enItNlPlElectronicMail` (EN/IT/NL/PL: Beschränkung auf elektronische Post
+  im engeren Sinne).
+
 Nicht modelliert:
-* Materielle Tatbestandsprüfung des Art. 6 und Art. 7 RL 2000/31/EG (E-Commerce-RL; hier sauber als
-  externer Parameter übergeben, da noch nicht auf `main` formalisiert).
 * Konkrete mitgliedstaatliche B2B-Opt-out-Register (Art. 13 Abs. 5, ErwG 45) sowie nationale
   Bußgeldhöhen und Strafrahmen nach Art. 15a Abs. 1.
 -/
@@ -181,6 +202,12 @@ def erwg42_sprachtelefon : Zitat := zitat "32002L0058" "ErwG 42"
   Teilnehmer oder Nutzer die Möglichkeit erhalten, zu erklären, dass sie solche Anrufe nicht \
   erhalten möchten."
 
+def erwg43_anrufernummern : Zitat := zitat "32002L0058" "ErwG 43"
+  "Zur Erleichterung der wirksamen Durchsetzung der Gemeinschaftsvorschriften für unerbetene \
+  Nachrichten zum Zweck der Direktwerbung ist es notwendig, die Verwendung falscher Identitäten \
+  oder falscher Absenderadressen oder Anrufernummern beim Versand unerbetener Nachrichten zum \
+  Zweck der Direktwerbung zu untersagen."
+
 def erwg45_optOutRegister : Zitat := zitat "32002L0058" "ErwG 45"
   "Errichten die Mitgliedstaaten ein Register der juristischen Personen - großenteils \
   gewerbetreibende Nutzer -, die derartige Nachrichten nicht erhalten möchten (\"opt-out \
@@ -189,12 +216,11 @@ def erwg45_optOutRegister : Zitat := zitat "32002L0058" "ErwG 45"
   insbesondere des elektronischen Geschäftsverkehrs, im Binnenmarkt (\"Richtlinie über den \
   elektronischen Geschäftsverkehr\")(6) in vollem Umfang."
 
-def ugp_anhangI_nr26 : Zitat := zitat "02005L0029-20260927" "Anhang I Nr. 26"
-  "Kunden werden durch hartnäckiges und unerwünschtes Ansprechen über Telefon, Fax, E-Mail oder \
-  sonstige für den Fernabsatz geeignete Medien geworben, außer in Fällen und in den Grenzen, in \
-  denen ein solches Verhalten nach den nationalen Rechtsvorschriften gerechtfertigt ist, um eine \
-  vertragliche Verpflichtung durchzusetzen. Dies gilt unbeschadet des Artikels 10 der Richtlinie \
-  97/7/EG sowie der Richtlinien 95/46/EG"
+/-- Ergänzendes Zitat zur Unbeschadet-Klausel des Anhang I Nr. 26 UGP-RL (der Tatbestandssatz 1
+    ist bereits in `EuLawLean.ECommerce.ugp_anhangI_nr26` wörtlich zitiert und formalisiert). -/
+def ugp_anhangI_nr26_unbeschadet_eprivacy : Zitat := zitat "02005L0029-20260927" "Anhang I Nr. 26 Satz 2"
+  "Dies gilt unbeschadet des Artikels 10 der Richtlinie 97/7/EG sowie der Richtlinien 95/46/EG ( \
+  12 ) und 2002/58/EG."
 
 def verbandsklagen_anhangI_nr10 : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (10)"
   "(10) Richtlinie 2002/58/EG des Europäischen Parlaments und des Rates vom 12. Juli 2002 über die \
@@ -204,18 +230,49 @@ def verbandsklagen_anhangI_nr10 : Zitat := zitat "02020L1828-20260802" "Anhang I
 
 /-! ## Art. 13: Unerbetene Nachrichten / Direktwerbung -/
 
-/-- Kommunikationskanal einer Direktwerbungsmaßnahme nach Art. 13 Abs. 1–3. -/
+/-- Kommunikationskanal einer Direktwerbungsmaßnahme nach Art. 13 Abs. 1–4. -/
 inductive KommunikationskanalArt13 where
   /-- Abs. 1: Automatische Anruf- und Kommunikationssysteme ohne menschlichen Eingriff. -/
   | automatischeAnrufmaschine
   /-- Abs. 1: Faxgerät. -/
   | faxgeraet
-  /-- Abs. 1 und Abs. 2: Elektronische Post i. S. d. Art. 2 Buchst. h (inkl. E-Mail und SMS, ErwG 40). -/
+  /-- Abs. 1 und Abs. 2: Klassische elektronische Post (E-Mail i. S. d. Art. 2 Buchst. h). -/
   | elektronischePost
+  /-- Sonstige elektronische Kurznachricht / Instant-Messenger-Nachricht (z. B. SMS / OTT-Messenger):
+      unterliegt nach ErwG 40 und Art. 2 Buchst. h für Abs. 1–2 dem Einwilligungs- bzw. Soft-Opt-in-
+      Regime elektronischer Post, divergiert jedoch bei **Art. 13 Abs. 4** (`N1`) zwischen der
+      weiten DE/FR/ES-Fassung („elektronischer Nachrichten“) und der engen EN/IT/NL/PL-Fassung
+      (*„electronic mail“* im engeren E-Mail-Sinne). -/
+  | elektronischeNachrichtOhneEMail
   /-- Abs. 3: Sonstige unerbetene Nachrichten zur Direktwerbung (insb. menschliche Werbeanrufe,
-      ErwG 42). -/
+      ErwG 42, ErwG 43 „Anrufernummern“). -/
   | sonstigeDirektwerbung
 deriving DecidableEq, Repr
+
+/-- **Sprachfassungsdivergenz (`N1`) zu Art. 13 Abs. 4 (Medium):**
+    * `.deFrEsElektronischeNachricht`: DE („Versendens **elektronischer Nachrichten**“), FR
+      (*„messages électroniques“*) und ES (*„mensajes electrónicos“*) — erfasst alle elektronischen
+      Direktwerbungsnachrichten (E-Mail, SMS/Messenger, automatische Anrufe, Fax und elektronische
+      Werbeanrufe; gestützt durch **ErwG 43**, der ausdrücklich auch „Anrufernummern“ nennt).
+    * `.enItNlPlElectronicMail`: EN (*„electronic mail“*), IT (*„posta elettronica“*), NL
+      (*„elektronische post“*) und PL (*„poczty elektronicznej“*) — beschränkt das absolute
+      Verbot des Art. 13 Abs. 4 auf klassische elektronische Post (E-Mail). -/
+inductive LesartArt13Abs4Medium where
+  | deFrEsElektronischeNachricht
+  | enItNlPlElectronicMail
+deriving DecidableEq, Repr
+
+/-- Prüft, ob das absolute Verbot des **Art. 13 Abs. 4** unter der gewählten Sprachlesart
+    (`LesartArt13Abs4Medium`) auf den jeweiligen Kommunikationskanal anwendbar ist. -/
+def art13Abs4GiltFuerKanal (lesart : LesartArt13Abs4Medium) : KommunikationskanalArt13 → Bool
+  | .elektronischePost => true
+  | .elektronischeNachrichtOhneEMail
+  | .automatischeAnrufmaschine
+  | .faxgeraet
+  | .sonstigeDirektwerbung =>
+    match lesart with
+    | .deFrEsElektronischeNachricht => true
+    | .enItNlPlElectronicMail => false
 
 /-- Mitgliedstaatliche Regelungsoption nach Art. 13 Abs. 3 für sonstige Direktwerbung (expliziter
     Parameter ohne stillschweigenden Default). -/
@@ -225,6 +282,27 @@ inductive MitgliedstaatRegimeArt13Abs3 where
   /-- Widerspruchsmodell (Opt-out). -/
   | optOut
 deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 3 (Mitgliedstaatspflicht): Prüft die unionsrechtskonforme Umsetzung des Art. 13
+    Abs. 3 durch den **Mitgliedstaat** — getrennt von der individuellen Rechtmäßigkeit eines
+    einzelnen Werbenden! Beide mitgliedstaatlichen Optionen (Opt-in und Opt-out-Register) müssen
+    für den Teilnehmer oder Nutzer zwingend **gebührenfrei** sein. -/
+structure MitgliedstaatUmsetzungLageArt13Abs3 where
+  regime : MitgliedstaatRegimeArt13Abs3
+  /-- Ist die vom Mitgliedstaat gewählte Option (insb. Eintragung in ein Opt-out-Register) für
+      den Teilnehmer oder Nutzer gebührenfrei? -/
+  optionFuerTeilnehmerGebuehrenfrei : Bool
+  /-- Hat der Mitgliedstaat geeignete Maßnahmen zur wirksamen Durchsetzung ergriffen? -/
+  geeigneteMassnahmenErgriffen : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 3: Hat der **Mitgliedstaat** seine Umsetzungspflicht (einschließlich
+    Gebührenfreiheit für Teilnehmer/Nutzer) erfüllt? Ein mitgliedstaatliches Umsetzungsdefizit
+    macht den einzelnen Werbenden, der das nationale Opt-out-Register beachtet, nicht automatisch
+    rechtswidrig (saubere Trennung zwischen MS-Umsetzungspflicht und Individualpflicht). -/
+def mitgliedstaatUmsetzungKonformArt13Abs3 (m : MitgliedstaatUmsetzungLageArt13Abs3) : Ergebnis :=
+  if !m.optionFuerTeilnehmerGebuehrenfrei then .nein
+  else optionBoolZuErgebnis m.geeigneteMassnahmenErgriffen
 
 /-- Art. 13 Abs. 2: Alle fünf kumulativen Voraussetzungen der Bestandskundenausnahme (Soft-Opt-in)
     für elektronische Post. -/
@@ -243,7 +321,7 @@ structure BestandskundenSoftOptInArt13Abs2 where
 deriving DecidableEq, Repr
 
 /-- Art. 13 Abs. 2: Sind sämtliche Voraussetzungen der Bestandskundenausnahme erfüllt?
-    (Gilt ausschließlich für `KommunikationskanalArt13.elektronischePost`, niemals für Fax oder
+    (Gilt ausschließlich für elektronische Post i. S. d. Art. 2 Buchst. h, niemals für Fax oder
     automatische Anrufmaschinen!) -/
 def softOptInErfuelltArt13Abs2 (s : BestandskundenSoftOptInArt13Abs2) : Ergebnis :=
   if !s.ablehnungBeiErhebungKlarUndGebuehrenfrei ||
@@ -254,64 +332,89 @@ def softOptInErfuelltArt13Abs2 (s : BestandskundenSoftOptInArt13Abs2) : Ergebnis
       (optionBoolZuErgebnis s.imZusammenhangMitVerkaufRechtmaessigErhalten)
       (optionBoolZuErgebnis s.eigeneAehnlicheProdukteOderDienste)
 
-/-- Art. 13 Abs. 4: Absolute Verbotsmerkmale beim Versand elektronischer Nachrichten zur Direktwerbung
-    („Auf jeden Fall verboten“ — unüberwindbar durch Einwilligung, Soft-Opt-in oder B2B-Status!). -/
+/-- Art. 13 Abs. 4: Absolute Verbotsmerkmale beim Versand elektronischer Direktwerbung („Auf jeden
+    Fall verboten“ — unüberwindbar durch Einwilligung, Soft-Opt-in oder B2B-Status!).
+    Die beiden Verweise auf **Art. 6 RL 2000/31/EG** sind unmittelbar an
+    `EuLawLean.ECommerce.werbeTransparenzKonformArt6` gekoppelt. -/
 structure AbsenderTransparenzArt13Abs4 where
   /-- Identität des Absenders, in dessen Auftrag die Nachricht übermittelt wird, wird verschleiert
       oder verheimlicht. -/
   absenderIdentitaetVerschleiertOderVerheimlicht : Bool
-  /-- Verstoß gegen Art. 6 RL 2000/31/EG (externe Norm: kommerzielle Kommunikation). -/
-  verstossGegenArt6RL2000_31 : Bool
+  /-- Direkte Cross-Act-Kopplung zu **Art. 6 RL 2000/31/EG** für die Nachricht selbst
+      (`none` = keine kommerzielle Kommunikation eines Dienstes der Informationsgesellschaft). -/
+  nachrichtArt6ECommerce : Option EuLawLean.ECommerce.WerbeTransparenzLageArt6
   /-- Keine gültige Adresse vorhanden, an die eine Einstellungsaufforderung gerichtet werden kann. -/
   keineGueltigeAbmeldeadresse : Bool
-  /-- Aufforderung zum Besuch von Websites, die gegen Art. 6 RL 2000/31/EG verstoßen. -/
-  aufforderungZuArt6WidrigerWebsite : Bool
+  /-- Direkte Cross-Act-Kopplung zu **Art. 6 RL 2000/31/EG** für eine Website, zu deren Besuch die
+      Nachricht auffordert (`none` = keine Website-Aufforderung). -/
+  verlinkteWebsiteArt6ECommerce : Option EuLawLean.ECommerce.WerbeTransparenzLageArt6
 deriving DecidableEq, Repr
 
-/-- Art. 13 Abs. 4: Greift mindestens ein absoluter Verbotstatbestand? -/
-def verstossGegenArt13Abs4 (a : AbsenderTransparenzArt13Abs4) : Bool :=
-  a.absenderIdentitaetVerschleiertOderVerheimlicht ||
-  a.verstossGegenArt6RL2000_31 ||
-  a.keineGueltigeAbmeldeadresse ||
-  a.aufforderungZuArt6WidrigerWebsite
+/-- Hilfsfunktion: Prüft über `EuLawLean.ECommerce.werbeTransparenzKonformArt6`, ob ein Verstoß
+    gegen Art. 6 RL 2000/31/EG vorliegt (`.ja` = Verstoß, `.nein` = konform/kein Art.-6-Fall,
+    `.offen` = ungeklärt). -/
+def verstossGegenArt6ECommerce (lage : Option EuLawLean.ECommerce.WerbeTransparenzLageArt6) :
+    Ergebnis :=
+  match lage with
+  | none => .nein
+  | some w => ergebnisNicht (EuLawLean.ECommerce.werbeTransparenzKonformArt6 w)
 
-/-- Art. 13 Abs. 1–5: Gesamtsachverhalt einer Direktwerbungsnachricht. -/
+/-- Art. 13 Abs. 4: Liegt ein materieller Verstoß gegen Art. 13 Abs. 4 vor (`.ja` = Verstoß,
+    `.nein` = kein Verstoß, `.offen` = Art.-6-E-Commerce-Prüfung offen)? -/
+def verstossGegenArt13Abs4 (a : AbsenderTransparenzArt13Abs4) : Ergebnis :=
+  if a.absenderIdentitaetVerschleiertOderVerheimlicht || a.keineGueltigeAbmeldeadresse then .ja
+  else
+    ergebnisOder
+      (verstossGegenArt6ECommerce a.nachrichtArt6ECommerce)
+      (verstossGegenArt6ECommerce a.verlinkteWebsiteArt6ECommerce)
+
+/-- Art. 13 Abs. 4 unter Berücksichtigung der Sprachfassungsdivergenz (`LesartArt13Abs4Medium`):
+    Greift Art. 13 Abs. 4 für den Kanal und liegt ein Verstoß vor? -/
+def verstossGegenArt13Abs4MitLesart (lesart : LesartArt13Abs4Medium)
+    (kanal : KommunikationskanalArt13) (a : AbsenderTransparenzArt13Abs4) : Ergebnis :=
+  if art13Abs4GiltFuerKanal lesart kanal then verstossGegenArt13Abs4 a else .nein
+
+/-- Art. 13 Abs. 1–5: Gesamtsachverhalt einer individuellen Direktwerbungsmaßnahme.
+    (Hinweis: Die mitgliedstaatliche Umsetzungspflicht zur Gebührenfreiheit nach Art. 13 Abs. 3
+    wird gesondert in `mitgliedstaatUmsetzungKonformArt13Abs3` geprüft.) -/
 structure DirektwerbungLageArt13 where
   kanal : KommunikationskanalArt13
   empfaengerArt : TeilnehmerArt
   /-- Vorherige Einwilligung des Teilnehmers oder Nutzers (Abs. 1 und Abs. 3 Opt-in). -/
   vorherigeEinwilligung : Option EinwilligungsLage
-  /-- Bestandskunden-Soft-Opt-in nach Abs. 2 (nur relevant für `elektronischePost`). -/
+  /-- Bestandskunden-Soft-Opt-in nach Abs. 2 (nur relevant für elektronische Post i. S. d. Art. 2
+      Buchst. h). -/
   softOptInAbs2 : Option BestandskundenSoftOptInArt13Abs2
   /-- Mitgliedstaatliche Wahl nach Abs. 3 (nur relevant für `sonstigeDirektwerbung`). -/
   msRegimeAbs3 : MitgliedstaatRegimeArt13Abs3
-  /-- Ist die gewählte Abs.-3-Option für den Teilnehmer/Nutzer gebührenfrei? -/
-  optionAbs3Gebuehrenfrei : Bool
   /-- Hat der Teilnehmer oder Nutzer im Opt-out-System erklärt, keine solchen Nachrichten erhalten
       zu wollen (Abs. 3 Alt. 2)? -/
   empfaengerHatOptOutErklaert : Bool
-  /-- Abs.-4-Transparenzprüfung (gilt für elektronische Nachrichten zur Direktwerbung). -/
+  /-- Abs.-4-Transparenzprüfung (einschl. direkter Kopplung an Art. 6 RL 2000/31/EG). -/
   transparenzAbs4 : AbsenderTransparenzArt13Abs4
 deriving DecidableEq, Repr
 
-/-- Art. 13 Abs. 1–5: Ist die Direktwerbungsnachricht nach den harmonisierten Vorgaben des Art. 13
+/-- Art. 13 Abs. 1–5: Ist die individuelle Direktwerbungsmaßnahme unter der gewählten Sprachlesart
+    zu Art. 13 Abs. 4 (`LesartArt13Abs4Medium`) nach den harmonisierten Vorgaben des Art. 13
     zulässig?
-    * Bei Verstoß gegen **Art. 13 Abs. 4** (elektronische Nachricht): stets `.nein` (unabhängig von
-      Einwilligung, Soft-Opt-in oder juristischer Person!).
-    * Bei **juristischen Personen** (Art. 13 Abs. 5): außerhalb des absoluten Abs.-4-Verbots kein
-      unionsweites Opt-in — hängt vom mitgliedstaatlichen Schutzregime ab (`.offen`).
+    * Bei Verstoß gegen **Art. 13 Abs. 4** (sofern der Kanal unter `lesart` erfasst ist): stets
+      `.nein` (unabhängig von Einwilligung, Soft-Opt-in oder juristischer Person!).
+    * Bei **juristischen Personen** (Art. 13 Abs. 5): außerhalb eines einschlägigen Abs.-4-Verbots
+      kein unionsweites Opt-in — hängt vom mitgliedstaatlichen Schutzregime ab (`.offen`).
     * Bei **natürlichen Personen**:
       - Automatische Anrufmaschinen und Fax: strenges Opt-in nach Abs. 1.
-      - Elektronische Post (inkl. SMS): Opt-in (Abs. 1) ODER kumulatives Soft-Opt-in (Abs. 2).
+      - Elektronische Post (E-Mail sowie SMS/Messenger nach ErwG 40): Opt-in (Abs. 1) ODER
+        kumulatives Soft-Opt-in (Abs. 2).
       - Sonstige Direktwerbung (z. B. menschliche Werbeanrufe): je nach `msRegimeAbs3` Opt-in oder
-        Opt-out, jeweils nur bei Gebührenfreiheit! -/
-def direktwerbungZulaessigArt13 (d : DirektwerbungLageArt13) : Ergebnis :=
-  let istElektronischeNachricht : Bool :=
-    match d.kanal with
-    | .elektronischePost => true
-    | _ => false
-  if istElektronischeNachricht && verstossGegenArt13Abs4 d.transparenzAbs4 then .nein
-  else
+        Opt-out (ein mitgliedstaatliches Gebührenfreiheitsdefizit wird getrennt in
+        `mitgliedstaatUmsetzungKonformArt13Abs3` erfasst und belastet den normtreuen Werbenden
+        nicht). -/
+def direktwerbungZulaessigArt13 (lesart : LesartArt13Abs4Medium) (d : DirektwerbungLageArt13) :
+    Ergebnis :=
+  let abs4Verstoss : Ergebnis :=
+    verstossGegenArt13Abs4MitLesart lesart d.kanal d.transparenzAbs4
+  let abs4Ok : Ergebnis := ergebnisNicht abs4Verstoss
+  let basis : Ergebnis :=
     match d.empfaengerArt with
     | .juristischePerson => .offen
     | .natuerlichePerson =>
@@ -321,18 +424,17 @@ def direktwerbungZulaessigArt13 (d : DirektwerbungLageArt13) : Ergebnis :=
         | some e => einwilligungWirksam e
       match d.kanal with
       | .automatischeAnrufmaschine | .faxgeraet => einw
-      | .elektronischePost =>
+      | .elektronischePost | .elektronischeNachrichtOhneEMail =>
         let soft : Ergebnis :=
           match d.softOptInAbs2 with
           | none => .nein
           | some s => softOptInErfuelltArt13Abs2 s
         ergebnisOder einw soft
       | .sonstigeDirektwerbung =>
-        if !d.optionAbs3Gebuehrenfrei then .nein
-        else
-          match d.msRegimeAbs3 with
-          | .optIn => einw
-          | .optOut => if d.empfaengerHatOptOutErklaert then .nein else .ja
+        match d.msRegimeAbs3 with
+        | .optIn => einw
+        | .optOut => if d.empfaengerHatOptOutErklaert then .nein else .ja
+  ergebnisUnd abs4Ok basis
 
 /-- Art. 13 Abs. 6: Gerichtliche Klagebefugnis gegen Verstöße gegen nationale Art.-13-Vorschriften.
     Erfasst jede beeinträchtigte natürliche oder juristische Person mit berechtigtem Interesse an
@@ -344,31 +446,13 @@ def klagebefugnisArt13Abs6 (durchArt13VerstossBeeintraechtigt : Option Bool)
     (optionBoolZuErgebnis durchArt13VerstossBeeintraechtigt)
     (optionBoolZuErgebnis berechtigtesInteresseAnEinstellungOderVerbot)
 
-/-! ## Cross-Act-Brücke 1: UGP-RL Anhang I Nr. 26 & Art. 3 Abs. 4 (`EuLawLean.UGP`) -/
+/-! ## Cross-Act-Brücke 1: E-Commerce-RL Art. 6 & UGP-RL Anhang I Nr. 26 / Art. 3 Abs. 4
 
-/-- Sachverhalt einer geschäftlichen Direktansprache unter **Anhang I Nr. 26 UGP-RL**
-    (`02005L0029-20260927`): „hartnäckiges und unerwünschtes Ansprechen über Telefon, Fax, E-Mail
-    oder sonstige für den Fernabsatz geeignete Medien“. -/
-structure AnhangINr26LageUGP where
-  /-- Erfolgt das Ansprechen über Telefon, Fax, E-Mail oder sonstige Fernabsatzmedien? -/
-  ueberFernabsatzmedium : Bool
-  /-- Ist das Ansprechen **hartnäckig** (wiederholt/beharrlich — zentrale Hürde gegenüber Art. 13
-      Abs. 1 ePrivacy-RL!)? -/
-  hartnaeckig : Option Bool
-  /-- Ist das Ansprechen **unerwünscht**? -/
-  unerwuenscht : Option Bool
-  /-- Ausnahme nach Nr. 26: nach nationalem Recht zur Durchsetzung einer vertraglichen
-      Verpflichtung gerechtfertigt. -/
-  gerechtfertigtZurVertragsdurchsetzung : Option Bool
-deriving DecidableEq, Repr
-
-/-- **UGP-RL Anhang I Nr. 26:** Ist das Per-se-Verbot der Schwarzen Liste erfüllt? -/
-def istVerbotenUGPAnhangINr26 (u : AnhangINr26LageUGP) : Ergebnis :=
-  if !u.ueberFernabsatzmedium then .nein
-  else
-    ergebnisUnd (optionBoolZuErgebnis u.hartnaeckig) <|
-    ergebnisUnd (optionBoolZuErgebnis u.unerwuenscht)
-      (optionBoolNichtZuErgebnis u.gerechtfertigtZurVertragsdurchsetzung)
+Hinweis zur Vermeidung von Duplizierung: Die Tatbestandsprüfung zu **Art. 6 RL 2000/31/EG**
+(`EuLawLean.ECommerce.werbeTransparenzKonformArt6`) und zu **Anhang I Nr. 26 UGP-RL**
+(`EuLawLean.ECommerce.istPerSeUnlauterUgpAnhangINr26`) wird direkt aus
+`EuLawLean.ECommerce.InformationUndWerbung` wiederverwendet und hier ohne Neudefinition mit
+Art. 13 ePrivacy-RL sowie `EuLawLean.UGP.ugpAnwendbarArt3` gekoppelt. -/
 
 /-! ## Cross-Act-Brücke 2: Verbandsklagen-RL Anhang I Nr. `(10)` (`EuLawLean.Verbandsklagen`) -/
 
@@ -465,7 +549,7 @@ def uebergangsBestandsschutzArt16 : AltverzeichnisKonstellationArt16 → Bool
   | .altEintragSprachtelefonAbs2 informiert optOut => informiert && !optOut
   | .neuaufnahmeNachInkrafttreten => false
 
-/-! ## Schwellen-, Grenz-, Asymmetrie- und Cross-Act-Sätze -/
+/-! ## Schwellen-, Grenz-, Sprachdivergenz-, Asymmetrie- und Cross-Act-Sätze -/
 
 /-- Beidseitige Umsetzungsstichtagsgrenzen: **vor dem 31. 10. 2003** (Art. 17 Abs. 1: streng `<`)
     vs. **bis zum 25. 5. 2011** (Art. 15a Abs. 1 / Art. 4 Abs. 1 RL 2009/136/EG: `≤`). -/
@@ -477,30 +561,145 @@ theorem umsetzungsstichtage_2003_und_2011_beidseitig :
   decide
 
 /-- **Struktursatz zu Art. 13 Abs. 4 („Auf jeden Fall verboten“):**
-    Verstößt eine elektronische Werbenachricht gegen Art. 13 Abs. 4 (z. B. verschleierte
-    Absenderidentität oder fehlende gültige Abmeldeadresse), ist sie **ausnahmslos verboten**
-    (`.nein`) — selbst bei gültiger Einwilligung, bei erfülltem Soft-Opt-in und sogar gegenüber
-    **juristischen Personen**! -/
-theorem art13_4_ueberschreibt_einwilligung_softoptin_und_b2b (d : DirektwerbungLageArt13)
-    (hKanal : d.kanal = .elektronischePost) (hVerstoss : verstossGegenArt13Abs4 d.transparenzAbs4 = true) :
-    direktwerbungZulaessigArt13 d = .nein := by
-  simp [direktwerbungZulaessigArt13, hKanal, hVerstoss]
+    Gilt Art. 13 Abs. 4 unter der gewählten Lesart für den Kanal und liegt ein Verstoß gegen
+    Art. 13 Abs. 4 vor (z. B. verschleierte Absenderidentität, fehlende Abmeldeadresse oder
+    Art.-6-RL-2000/31/EG-Verstoß), ist die Nachricht **ausnahmslos verboten** (`.nein`) — selbst
+    bei gültiger Einwilligung, bei erfülltem Soft-Opt-in und sogar gegenüber **juristischen
+    Personen**! -/
+theorem art13_4_ueberschreibt_einwilligung_softoptin_und_b2b
+    (lesart : LesartArt13Abs4Medium) (d : DirektwerbungLageArt13)
+    (hGilt : art13Abs4GiltFuerKanal lesart d.kanal = true)
+    (hVerstoss : verstossGegenArt13Abs4 d.transparenzAbs4 = .ja) :
+    direktwerbungZulaessigArt13 lesart d = .nein := by
+  simp [direktwerbungZulaessigArt13, verstossGegenArt13Abs4MitLesart, hGilt, hVerstoss,
+        ergebnisNicht, ergebnisUnd]
 
-/-- **Strukturelle Asymmetrien in Art. 13 (Abs. 1, 2, 3 und 5):**
+/-- **Befund `N1` (`B1`-Divergenzsatz zu Art. 13 Abs. 4 — DE/FR/ES „elektronische Nachrichten“ +
+    ErwG 43 „Anrufernummern“ vs. EN/IT/NL/PL *„electronic mail“*):**
+    Für nicht-E-Mail-basierte elektronische Direktwerbung mit verschleierter Absenderidentität
+    divergieren beide Sprachfassungen unmittelbar im Ergebnis:
+    1. **SMS- oder Messenger-Werbung ohne Einwilligung an juristische Person (B2B, Art. 13 Abs. 5):**
+       DE/FR/ES verbieten zwingend über Art. 13 Abs. 4 (`.nein`), während EN/IT/NL/PL Art. 13
+       Abs. 4 nicht anwenden (`.offen`).
+    2. **SMS- oder Messenger-Werbung ohne Einwilligung an natürliche Person (direkter Abs.-4-Tatbestand):**
+       `verstossGegenArt13Abs4MitLesart` ergibt `.ja` unter DE/FR/ES vs. `.nein` unter EN/IT/NL/PL.
+    3. **SMS- oder Messenger-Werbung mit Einwilligung (oder Soft-Opt-in) sowie menschlicher Werbeanruf
+       ohne Einwilligung im Opt-out-MS mit verschleierter Anrufernummer (ErwG 43):**
+       DE/FR/ES verbieten zwingend (`.nein`), während EN/IT/NL/PL die Maßnahme zulassen (`.ja`)! -/
+theorem art13_4_sprachdivergenz_n1_elektronische_nachricht_vs_email :
+    let verschleiertAbs4 : AbsenderTransparenzArt13Abs4 :=
+      { absenderIdentitaetVerschleiertOderVerheimlicht := true,
+        nachrichtArt6ECommerce := none,
+        keineGueltigeAbmeldeadresse := true,
+        verlinkteWebsiteArt6ECommerce := none }
+    let gueltigeEinw : EinwilligungsLage :=
+      { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := false,
+        freiwilligFuerBestimmtenFall := some true, klarUndUmfassendInformiert := some true,
+        widerrufen := false }
+    let smsB2BOhneEinw : DirektwerbungLageArt13 :=
+      { kanal := .elektronischeNachrichtOhneEMail,
+        empfaengerArt := .juristischePerson,
+        vorherigeEinwilligung := none,
+        softOptInAbs2 := none,
+        msRegimeAbs3 := .optIn,
+        empfaengerHatOptOutErklaert := false,
+        transparenzAbs4 := verschleiertAbs4 }
+    let smsB2CMitEinw : DirektwerbungLageArt13 :=
+      { smsB2BOhneEinw with
+        empfaengerArt := .natuerlichePerson,
+        vorherigeEinwilligung := some gueltigeEinw }
+    let voiceOptOutOhneEinw : DirektwerbungLageArt13 :=
+      { kanal := .sonstigeDirektwerbung,
+        empfaengerArt := .natuerlichePerson,
+        vorherigeEinwilligung := none,
+        softOptInAbs2 := none,
+        msRegimeAbs3 := .optOut,
+        empfaengerHatOptOutErklaert := false,
+        transparenzAbs4 := verschleiertAbs4 }
+    -- (1) B2B SMS/Messenger ohne Einwilligung mit Abs.-4-Verstoß: DE/FR/ES .nein vs. EN/IT/NL/PL .offen
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht smsB2BOhneEinw = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail smsB2BOhneEinw = .offen ∧
+    -- (2) Direkter Art.-13-Abs.-4-Verstoß bei SMS/Messenger ohne Einwilligung: DE/FR/ES .ja vs. EN .nein
+    verstossGegenArt13Abs4MitLesart .deFrEsElektronischeNachricht
+      .elektronischeNachrichtOhneEMail verschleiertAbs4 = .ja ∧
+    verstossGegenArt13Abs4MitLesart .enItNlPlElectronicMail
+      .elektronischeNachrichtOhneEMail verschleiertAbs4 = .nein ∧
+    -- (3) SMS/Messenger mit Einwilligung & verschleiertem Absender: DE/FR/ES .nein vs. EN .ja
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht smsB2CMitEinw = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail smsB2CMitEinw = .ja ∧
+    -- (4) Voice-Call ohne Einwilligung im Opt-out-MS mit falscher Anrufernummer (ErwG 43): .nein vs. .ja
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht voiceOptOutOhneEinw = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail voiceOptOutOhneEinw = .ja := by
+  decide
+
+/-- **Cross-Act-Satz (ePrivacy Art. 13 Abs. 4 ↔ E-Commerce-RL Art. 6,
+    `EuLawLean.ECommerce.InformationUndWerbung`):**
+    Verstößt eine Werbe-E-Mail oder eine darin verlinkte Website gegen die Transparenzpflichten
+    des **Art. 6 RL 2000/31/EG** (`EuLawLean.ECommerce.werbeTransparenzKonformArt6 = .nein`, z. B.
+    fehlende Erkennbarkeit als kommerzielle Kommunikation oder nicht identifizierbarer
+    Auftraggeber), löst dies unmittelbar das absolute Verbot des **Art. 13 Abs. 4 ePrivacy-RL**
+    aus (`.nein`), selbst bei wirksamer Einwilligung oder im B2B-Verkehr! -/
+theorem art13_4_kopplung_ecommerce_art6 :
+    let art6Konform : EuLawLean.ECommerce.WerbeTransparenzLageArt6 :=
+      { typ := .absatzOderImageFoerderung,
+        klarAlsKommerzielleKommunikationErkennbar := some true,
+        auftraggeberKlarIdentifizierbar := some true,
+        enthaeltVerkaufsfoerderung := false,
+        verkaufsfoerderungTransparenzErfuellt := none,
+        enthaeltPreisausschreibenOderGewinnspiel := false,
+        gewinnspielTransparenzErfuellt := none }
+    let art6Widrig : EuLawLean.ECommerce.WerbeTransparenzLageArt6 :=
+      { art6Konform with auftraggeberKlarIdentifizierbar := some false }
+    let gueltigeEinw : EinwilligungsLage :=
+      { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := false,
+        freiwilligFuerBestimmtenFall := some true, klarUndUmfassendInformiert := some true,
+        widerrufen := false }
+    let basisMail : DirektwerbungLageArt13 :=
+      { kanal := .elektronischePost,
+        empfaengerArt := .natuerlichePerson,
+        vorherigeEinwilligung := some gueltigeEinw,
+        softOptInAbs2 := none,
+        msRegimeAbs3 := .optIn,
+        empfaengerHatOptOutErklaert := false,
+        transparenzAbs4 :=
+          { absenderIdentitaetVerschleiertOderVerheimlicht := false,
+            nachrichtArt6ECommerce := some art6Konform,
+            keineGueltigeAbmeldeadresse := false,
+            verlinkteWebsiteArt6ECommerce := some art6Konform } }
+    -- E-Commerce Art. 6 konform → zulässig (.ja)
+    EuLawLean.ECommerce.werbeTransparenzKonformArt6 art6Konform = .ja ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht basisMail = .ja ∧
+    -- E-Commerce Art. 6 verletzt (Nachricht selbst) → Art. 13 Abs. 4 verbietet trotz Einwilligung (.nein)
+    EuLawLean.ECommerce.werbeTransparenzKonformArt6 art6Widrig = .nein ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
+      { basisMail with
+        transparenzAbs4 := { basisMail.transparenzAbs4 with nachrichtArt6ECommerce := some art6Widrig } } = .nein ∧
+    -- E-Commerce Art. 6 verletzt (verlinkte Website) → Art. 13 Abs. 4 verbietet auch im B2B (.nein)
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail
+      { basisMail with
+        empfaengerArt := .juristischePerson,
+        transparenzAbs4 := { basisMail.transparenzAbs4 with verlinkteWebsiteArt6ECommerce := some art6Widrig } } = .nein := by
+  decide
+
+/-- **Strukturelle Asymmetrien in Art. 13 (Abs. 1, 2, 3 und 5) samt Trennung von MS-Umsetzungspflicht
+    und Individualrechtmäßigkeit in Art. 13 Abs. 3:**
     1. **B2C vs. B2B (Art. 13 Abs. 5):** Dieselbe unerbetene Werbe-E-Mail ohne Einwilligung ist
        gegenüber einer **natürlichen Person** unionsrechtlich verboten (`.nein`), gegenüber einer
        **juristischen Person** jedoch unionsrechtlich `.offen` (nationaler Schutzstandard).
     2. **Soft-Opt-in (Art. 13 Abs. 2):** Gilt nur für elektronische Post (nicht für Fax oder
        Anrufmaschinen) und scheitert bereits am Fehlen **einer** der fünf kumulativen Bedingungen.
-    3. **Binnenmarktspaltung bei Voice-Telemarketing (Art. 13 Abs. 3):** Derselbe menschliche
-       Werbeanruf ohne Einwilligung und ohne Opt-out ist im Opt-in-Mitgliedstaat verboten (`.nein`),
-       im Opt-out-Mitgliedstaat hingegen zulässig (`.ja`), sofern gebührenfrei! -/
+    3. **Binnenmarktspaltung und Pflichtentrennung bei Voice-Telemarketing (Art. 13 Abs. 3):**
+       Derselbe menschliche Werbeanruf ohne Einwilligung und ohne Opt-out ist im Opt-in-MS verboten
+       (`.nein`), im Opt-out-MS hingegen zulässig (`.ja`). Versäumt der Mitgliedstaat die
+       Gebührenfreiheit des Opt-out-Registers, liegt ein **MS-Umsetzungsdefizit**
+       (`mitgliedstaatUmsetzungKonformArt13Abs3 = .nein`) vor, ohne den das nationale Register
+       beachtenden einzelnen Anrufer rechtswidrig zu machen (`direktwerbungZulaessigArt13 = .ja`). -/
 theorem art13_asymmetrien_b2b_softoptin_und_ms_wahl :
     let sauberAbs4 : AbsenderTransparenzArt13Abs4 :=
       { absenderIdentitaetVerschleiertOderVerheimlicht := false,
-        verstossGegenArt6RL2000_31 := false,
+        nachrichtArt6ECommerce := none,
         keineGueltigeAbmeldeadresse := false,
-        aufforderungZuArt6WidrigerWebsite := false }
+        verlinkteWebsiteArt6ECommerce := none }
     let vollSoftOptIn : BestandskundenSoftOptInArt13Abs2 :=
       { imZusammenhangMitVerkaufRechtmaessigErhalten := some true,
         eigeneAehnlicheProdukteOderDienste := some true,
@@ -513,56 +712,68 @@ theorem art13_asymmetrien_b2b_softoptin_und_ms_wahl :
         vorherigeEinwilligung := none,
         softOptInAbs2 := none,
         msRegimeAbs3 := .optIn,
-        optionAbs3Gebuehrenfrei := true,
         empfaengerHatOptOutErklaert := false,
         transparenzAbs4 := sauberAbs4 }
     let coldCall : DirektwerbungLageArt13 :=
       { coldMail with kanal := .sonstigeDirektwerbung }
+    let msOptOutGebuehrenpflichtig : MitgliedstaatUmsetzungLageArt13Abs3 :=
+      { regime := .optOut,
+        optionFuerTeilnehmerGebuehrenfrei := false,
+        geeigneteMassnahmenErgriffen := some true }
     -- 1. B2C vs. B2B Asymmetrie (Art. 13 Abs. 5)
-    direktwerbungZulaessigArt13 coldMail = .nein ∧
-    direktwerbungZulaessigArt13 { coldMail with empfaengerArt := .juristischePerson } = .offen ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht coldMail = .nein ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
+      { coldMail with empfaengerArt := .juristischePerson } = .offen ∧
     -- 2. Soft-Opt-in nur für elektronische Post (nicht Fax!) und alle 5 Bedingungen kumulativ
-    direktwerbungZulaessigArt13 { coldMail with softOptInAbs2 := some vollSoftOptIn } = .ja ∧
-    direktwerbungZulaessigArt13
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
+      { coldMail with softOptInAbs2 := some vollSoftOptIn } = .ja ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
       { coldMail with kanal := .faxgeraet, softOptInAbs2 := some vollSoftOptIn } = .nein ∧
-    direktwerbungZulaessigArt13
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
       { coldMail with softOptInAbs2 := some { vollSoftOptIn with ablehnungBeiJederUebertragungKlarUndGebuehrenfrei := false } } = .nein ∧
-    direktwerbungZulaessigArt13
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
       { coldMail with softOptInAbs2 := some { vollSoftOptIn with eigeneAehnlicheProdukteOderDienste := some false } } = .nein ∧
-    -- 3. Art. 13 Abs. 3: MS-Spaltung bei menschlichem Werbeanruf (Opt-in vs. Opt-out) + Gebührenfreiheit
-    direktwerbungZulaessigArt13 { coldCall with msRegimeAbs3 := .optIn } = .nein ∧
-    direktwerbungZulaessigArt13 { coldCall with msRegimeAbs3 := .optOut } = .ja ∧
-    direktwerbungZulaessigArt13 { coldCall with msRegimeAbs3 := .optOut, empfaengerHatOptOutErklaert := true } = .nein ∧
-    direktwerbungZulaessigArt13 { coldCall with msRegimeAbs3 := .optOut, optionAbs3Gebuehrenfrei := false } = .nein := by
+    -- 3. Art. 13 Abs. 3: MS-Spaltung (Opt-in vs. Opt-out) + Trennung MS-Defizit vs. Anrufer
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht { coldCall with msRegimeAbs3 := .optIn } = .nein ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht { coldCall with msRegimeAbs3 := .optOut } = .ja ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht
+      { coldCall with msRegimeAbs3 := .optOut, empfaengerHatOptOutErklaert := true } = .nein ∧
+    mitgliedstaatUmsetzungKonformArt13Abs3 msOptOutGebuehrenpflichtig = .nein ∧
+    mitgliedstaatUmsetzungKonformArt13Abs3
+      { msOptOutGebuehrenpflichtig with optionFuerTeilnehmerGebuehrenfrei := true } = .ja := by
   decide
 
-/-- **Cross-Act-Satz 1 (ePrivacy Art. 13 Abs. 1 vs. UGP-RL Anhang I Nr. 26 & Art. 3 Abs. 4):**
+/-- **Cross-Act-Satz 1 (ePrivacy Art. 13 Abs. 1 vs. UGP-RL Anhang I Nr. 26 via
+    `EuLawLean.ECommerce.istPerSeUnlauterUgpAnhangINr26` & Art. 3 Abs. 4 UGP-RL):**
     1. Eine **einzelne** (nicht hartnäckige) unerbetene Werbe-E-Mail ohne Einwilligung an einen
        Verbraucher ist nach **Art. 13 Abs. 1 ePrivacy-RL** bereits verboten (`.nein`), während
-       **Anhang I Nr. 26 UGP-RL** mangels Hartnäckigkeit nicht greift (`.nein`).
+       **Anhang I Nr. 26 UGP-RL** (wiederverwendet aus `EuLawLean.ECommerce`) mangels
+       Hartnäckigkeit nicht greift (`.nein`).
     2. Bei **hartnäckigem** unerwünschtem Ansprechen greift Anhang I Nr. 26 UGP-RL (`.ja`), wobei
        Art. 3 Abs. 4 UGP-RL (*Wind Tre* C-54/17) die UGP-RL nur verdrängt, wenn für genau diesen
        besonderen Aspekt eine unvereinbare zwingende Sektorpflicht ohne Spielraum besteht. -/
 theorem eprivacy_art13_vs_ugp_nr26_und_art3_abs4 :
     let sauberAbs4 : AbsenderTransparenzArt13Abs4 :=
       { absenderIdentitaetVerschleiertOderVerheimlicht := false,
-        verstossGegenArt6RL2000_31 := false,
+        nachrichtArt6ECommerce := none,
         keineGueltigeAbmeldeadresse := false,
-        aufforderungZuArt6WidrigerWebsite := false }
+        verlinkteWebsiteArt6ECommerce := none }
     let einzelMailEPrivacy : DirektwerbungLageArt13 :=
       { kanal := .elektronischePost,
         empfaengerArt := .natuerlichePerson,
         vorherigeEinwilligung := none,
         softOptInAbs2 := none,
         msRegimeAbs3 := .optIn,
-        optionAbs3Gebuehrenfrei := true,
         empfaengerHatOptOutErklaert := false,
         transparenzAbs4 := sauberAbs4 }
-    let einzelMailUGP : AnhangINr26LageUGP :=
-      { ueberFernabsatzmedium := true,
-        hartnaeckig := some false,
-        unerwuenscht := some true,
-        gerechtfertigtZurVertragsdurchsetzung := some false }
+    let einzelMailECommerceUGP : EuLawLean.ECommerce.UnaufgeforderteEMailLageArt7 :=
+      { empfaenger := .natuerlichePerson,
+        mitgliedstaatLaesstOhneOptInZu := false,
+        einwilligungOderBestandskundeEPrivacy := false,
+        beiEingangKlarUndUnzweideutigErkennbar := some true,
+        robinsonListenRegelmaessigKonsultiertUndBeachtet := some true,
+        hartnaeckigUndUnerwuenschtUgpNr26 := some false,
+        gerechtfertigtZurVertragsdurchsetzung := false }
     let ugpBasis : EuLawLean.UGP.AnwendungsbereichLageArt3 :=
       { beziehung := .b2c,
         produkt := .dienstleistung,
@@ -577,11 +788,12 @@ theorem eprivacy_art13_vs_ugp_nr26_und_art3_abs4 :
         betrifftNurGesundheitSicherheitArt3Abs3 := false,
         betrifftNurGerichtszustaendigkeitArt3Abs7 := false,
         betrifftNurReglementierteBerufeArt3Abs8 := false }
-    -- Einzel-E-Mail: ePrivacy verbietet (.nein), UGP Nr. 26 greift noch nicht (.nein)
-    direktwerbungZulaessigArt13 einzelMailEPrivacy = .nein ∧
-    istVerbotenUGPAnhangINr26 einzelMailUGP = .nein ∧
+    -- Einzel-E-Mail: ePrivacy verbietet (.nein), UGP Nr. 26 (über ECommerce) greift noch nicht (.nein)
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht einzelMailEPrivacy = .nein ∧
+    EuLawLean.ECommerce.istPerSeUnlauterUgpAnhangINr26 einzelMailECommerceUGP = .nein ∧
     -- Hartnäckige Ansprache: UGP Nr. 26 greift (.ja)
-    istVerbotenUGPAnhangINr26 { einzelMailUGP with hartnaeckig := some true } = .ja ∧
+    EuLawLean.ECommerce.istPerSeUnlauterUgpAnhangINr26
+      { einzelMailECommerceUGP with hartnaeckigUndUnerwuenschtUgpNr26 := some true } = .ja ∧
     -- Art. 3 Abs. 4 UGP-RL (Wind Tre): ohne unvereinbare Kollision bleibt UGP anwendbar (.ja);
     -- bei unvereinbarer zwingender Sektorpflicht ohne Spielraum verdrängt ePrivacy die UGP (.nein)
     EuLawLean.UGP.ugpAnwendbarArt3 ugpBasis = .ja ∧
@@ -615,10 +827,11 @@ theorem verbandsklagen_anhangI_nr10_eprivacy_asymmetrie :
       (some true) (some true) .vorKlageerhebungEingestellt = .ja := by
   decide
 
-/-- Art. 15a Abs. 1 Satz 2 (Sanktionierung auch nach nachträglicher Abstellung) sowie Art. 16
-    (Übergangs-Bestandsschutz für Alt-Verzeichnisse und Alt-Einträge). -/
+/-- Art. 15a Abs. 1 Satz 2 (Strukturprüfung per `rfl`, dass nachträgliches Abstellen die
+    Sanktionierbarkeit für den Verletzungszeitraum nicht ausschließt — kein eigenständiger
+    Rechtsbefund) sowie Art. 16 (Übergangs-Bestandsschutz für Alt-Verzeichnisse und Alt-Einträge). -/
 theorem art15a_sanktion_nach_abstellung_und_art16_uebergang :
-    -- Nachträgliches Abstellen sperrt Sanktion nach Art. 15a Abs. 1 Satz 2 nicht
+    -- Strukturprüfung (rfl): Nachträgliches Abstellen sperrt Sanktion nach Art. 15a Abs. 1 Satz 2 nicht
     (∀ s : SanktionsPruefungArt15a,
       sanktionZulaessigArt15a { s with verstossNachtraeglichAbgestellt := true } =
       sanktionZulaessigArt15a { s with verstossNachtraeglichAbgestellt := false }) ∧

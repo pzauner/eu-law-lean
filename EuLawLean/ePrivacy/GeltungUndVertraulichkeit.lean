@@ -33,22 +33,36 @@ Quellen- und Geltungshinweise (streng anhand `02002L0058-20091219`):
     Kommunikationsdienste (OTT-Dienste wie Messenger/Webmail)** (externe Norm, hier explizit über
     `OTTRegime` abgebildet).
   - **Art. 15 Abs. 1a** verweist im konsolidierten Normtext `02002L0058-20091219` weiterhin auf die
-    **Vorratsdatenspeicherungs-RL 2006/24/EG**, obwohl der EuGH diese in Rs. C-293/12 und C-594/12
-    (*Digital Rights Ireland*, Urteil vom 8. 4. 2014) **rückwirkend für ungültig** erklärt hat.
+    **Vorratsdatenspeicherungs-RL 2006/24/EG**, obwohl der EuGH diese in verb. Rs. C-293/12 und
+    C-594/12 (*Digital Rights Ireland*, Urteil vom 8. 4. 2014) **rückwirkend für ungültig** erklärt
+    hat. Art. 15 Abs. 1a ist damit **gegenstandslos** (er nahm ursprünglich Daten aus Art. 15 Abs. 1
+    heraus, deren Vorratsspeicherung die RL 2006/24/EG zwingend vorschrieb; nach deren
+    Nichtigerklärung entsteht aus Art. 15 Abs. 1a keine Ausschlusswirkung mehr, und es besteht
+    insoweit keine offene Lesartwahl).
+* **Art. 1 Abs. 3 vs. Art. 15 Abs. 1 (EuGH *Tele2 Sverige* C-203/15, *Privacy International*
+  C-623/17, *La Quadrature du Net* C-511/18):**
+  Unmittelbare Tätigkeiten staatlicher Stellen (Nachrichtendienste, Polizei, Strafverfolgung)
+  *ohne* Auferlegung von Verarbeitungs-, Speicherungs- oder Übermittlungspflichten an Anbieter
+  elektronischer Kommunikationsdienste fallen nach **Art. 1 Abs. 3** aus dem Anwendungsbereich
+  heraus (`.nein`). Nationale Rechtsvorschriften, die hingegen **Anbietern elektronischer
+  Kommunikationsdienste** Verarbeitungs-, Speicherungs- oder Übermittlungspflichten auferlegen
+  (auch zu Zwecken der nationalen Sicherheit oder Strafverfolgung), fallen **in** den
+  Anwendungsbereich der Richtlinie (`.ja`) und sind am Maßstab des **Art. 15 Abs. 1** zu prüfen.
 * **Endgeräteschutz jenseits personenbezogener Daten (Art. 5 Abs. 3 vs. Art. 1 Abs. 1 / Art. 3):**
   Nach gefestigter EuGH-Rechtsprechung (Rs. C-673/17 *Planet49*, Urteil vom 1. 10. 2019, Rn. 68–71)
   erfasst Art. 5 Abs. 3 jede Speicherung von oder jeden Zugriff auf Informationen im Endgerät eines
   Teilnehmers oder Nutzers — **unabhängig davon, ob es sich um personenbezogene Daten handelt**, und
-  unabhängig davon, ob der Zugreifende ein Telekommunikationsbetreiber ist. Eine **vorangekreuzte
-  Checkbox** stellt nach *Planet49* (Rn. 52–65) niemals eine wirksame Einwilligung dar.
+  unabhängig davon, ob der Zugreifende ein Telekommunikationsbetreiber i. S. d. Art. 3 ist. Eine
+  **vorangekreuzte Checkbox** stellt nach *Planet49* (Rn. 52–65) niemals eine wirksame Einwilligung
+  dar.
 
 Modelliert:
 * **Art. 1 Abs. 1–3 & Art. 3:** Sachlicher Anwendungsbereich (Verarbeitung personenbezogener Daten
   in Verbindung mit der Bereitstellung öffentlich zugänglicher elektronischer Kommunikationsdienste
   in öffentlichen Kommunikationsnetzen in der Union, einschließlich Netzen mit Datenerfassungs- und
-  Identifizierungsgeräten), explizite Bereichsausschlüsse nach Art. 1 Abs. 3 (Titel V/VI EUV,
-  öffentliche Sicherheit, Landesverteidigung, Staatssicherheit einschl. wirtschaftlichen Wohls mit
-  Staatssicherheitsbezug, staatliche Tätigkeiten im Strafrecht) sowie OTT-Erweiterung vor/ab EECC.
+  Identifizierungsgeräten), Differenzierung der Bereichsausschlüsse nach Art. 1 Abs. 3 zwischen
+  unmittelbarer Staatstätigkeit und anbieterbezogenen gesetzlichen Pflichten (*Privacy International*
+  C-623/17) sowie stichtagsgebundene OTT-Einbeziehung über `ottRegimeAmDatum` (EECC ab 21. 12. 2020).
 * **Art. 2 Einl. und Buchst. a–d, f–i:** Begriffsbestimmungen (Nutzer, Teilnehmer als natürliche
   oder juristische Person, Verkehrsdaten, Standortdaten, Nachricht mit Rundfunkausnahme und
   Rückausnahme bei Identifizierbarkeit, Dienst mit Zusatznutzen, elektronische Post, Verletzung des
@@ -61,30 +75,30 @@ Modelliert:
   rechtmäßige geschäftliche Aufzeichnung zum Transaktionsnachweis nach Abs. 2).
 * **Art. 5 Abs. 3 (Cookie- und Endgeräteregel) & EuGH *Planet49* (C-673/17):** Einwilligungsvorbehalt
   nach klaren und umfassenden Informationen, zwingende Unwirksamkeit vorangekreuzter Kästchen,
-  Personenbezugs-Unabhängigkeit (Cross-Act-Satz gegen `DSGVO.sachlichAnwendbar`) sowie genau zwei
-  enge Ausnahmen (alleiniger Zweck Nachrichtenübertragung ODER unbedingt erforderlich für einen vom
-  Teilnehmer/Nutzer ausdrücklich gewünschten Dienst der Informationsgesellschaft).
+  Personenbezugs- und Art.-3-Unabhängigkeit (Cross-Act-Sätze gegen `DSGVO.sachlichAnwendbar` und
+  `allgemeinerAnwendungsbereichArt1Art3`) sowie genau zwei enge Ausnahmen (alleiniger Zweck
+  Nachrichtenübertragung ODER unbedingt erforderlich für einen vom Teilnehmer/Nutzer ausdrücklich
+  gewünschten Dienst der Informationsgesellschaft).
 * **Art. 15 Abs. 1, 1a und 1b:** Mitgliedstaatliche Beschränkungsbefugnis (streng begrenzt auf
   Art. 5, Art. 6, Art. 8 Abs. 1–4 und Art. 9; Notwendigkeit, Angemessenheit und
-  Verhältnismäßigkeit in einer demokratischen Gesellschaft) samt zweier expliziter Lesarten zu
-  Art. 15 Abs. 1a / Vorratsdatenspeicherung (`LesartVorratsdatenspeicherungArt15`) sowie interner
-  Anfrageverfahren nach Abs. 1b.
+  Verhältnismäßigkeit in einer demokratischen Gesellschaft), Gegenstandslosigkeit des Art. 15
+  Abs. 1a nach *Digital Rights Ireland* (C-293/12), differenzierte Vorratsspeicherung für
+  Verkehrs- und Standortdaten vs. Quellen-IP-Adressen (*La Quadrature du Net* C-511/18 Rn. 155 f.,
+  *La Quadrature du Net II* C-470/21) sowie zivil- und urheberrechtliche Durchsetzung von Rechten
+  Dritter über Art. 15 Abs. 1 i. V. m. Art. 13 Abs. 1 Buchst. g RL 95/46/EG (*Promusicae* C-275/06,
+  *Mircom* C-597/19).
 * **Cross-Act-Brücke zu `EuLawLean.DSGVO` (Art. 95 DSGVO *lex specialis* & Art. 94 Abs. 2):**
   Spezialitätsvorrang besonderer ePrivacy-Pflichten mit demselben Ziel und fortgeltende parallele
-  DSGVO-Anwendung außerhalb dieser besonderen Pflichten.
+  DSGVO-Anwendung außerhalb dieser besonderen Pflichten, mit stichtagsgebundener Ableitung des
+  EECC-OTT-Regimes aus `datum`.
 * **Art. 17–20:** Inkrafttreten (`20020731`), Umsetzungsfrist („vor dem 31. Oktober 2003“),
   Aufhebung der RL 97/66/EG (`20031031`) und Kommissions-Überprüfungsfrist (`20061031`) mit
   beidseitigen Stichtagsgrenzen.
 
-Lesarten:
-* `OTTRegime`: Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste (OTT) nach
-  `.vorEECC_RL2002_21` vs. `.nachEECC_RL2018_1972` (ab 21. 12. 2020 über Art. 2 Nr. 4 i. V. m.
-  Art. 125 RL (EU) 2018/1972).
-* `LesartVorratsdatenspeicherungArt15`: Verhältnis von Art. 15 Abs. 1 und Abs. 1a nach
-  `.wortlautKonsolidiertArt15Abs1a` (verweist noch auf RL 2006/24/EG) vs.
-  `.eughNachDigitalRightsIreland` (RL 2006/24/EG rückwirkend nichtig; allgemeine und
-  unterschiedslose Vorratsspeicherung von Verkehrs- und Standortdaten grundsätzlich unzulässig,
-  EuGH *Digital Rights Ireland* C-293/12, *Tele2 Sverige* C-203/15, *La Quadrature du Net* C-511/18).
+Zeitliche Regime-Abgrenzung (stichtagsgebunden, keine freie Lesartwahl):
+* `OTTRegime` wird stets deterministisch über `ottRegimeAmDatum` aus dem Kalenderdatum abgeleitet:
+  `.vorEECC_RL2002_21` bis 20. 12. 2020 vs. `.nachEECC_RL2018_1972` ab 21. 12. 2020 (Art. 2 Nr. 4
+  i. V. m. Art. 125 RL (EU) 2018/1972).
 
 Nicht modelliert:
 * Einzelne nationale Umsetzungsgesetze (z. B. TDDDG in Deutschland, TKG 2021 in Österreich) und
@@ -392,10 +406,6 @@ def stichtagUmsetzungUndAufhebung97_66 : DatumZahl := 20031031
     (31. Oktober 2006). -/
 def stichtagUeberpruefungsberichtArt18 : DatumZahl := 20061031
 
-/-- Art. 94 Abs. 1–2 DSGVO: Aufhebung der RL 95/46/EG und Umleitung aller Verweise auf die DSGVO
-    mit Wirkung vom 25. Mai 2018 (identisch mit `EuLawLean.DSGVO.geltungsbeginnDSGVO`). -/
-def stichtagDSGVOUmleitung : DatumZahl := 20180525
-
 /-- Art. 124–125 RL (EU) 2018/1972 (EECC, externe Norm): Aufhebung der Rahmen-RL 2002/21/EG und
     Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste (OTT) ab 21. 12. 2020. -/
 def stichtagEECCUmleitung : DatumZahl := 20201221
@@ -429,11 +439,14 @@ deriving DecidableEq, Repr
     Einordnung eines Kommunikationsdienstes. -/
 inductive KommunikationsdienstArt where
   /-- Klassischer öffentlich zugänglicher elektronischer Kommunikationsdienst (Signalübertragung,
-      z. B. Internetzugang, Telefonie, SMS). -/
+      z. B. Internetzugang, Telefonie, SMS sowie VoIP-zu-PSTN-Dienste wie **SkypeOut**, die der
+      EuGH in Rs. C-142/18 *Skype Communications* bereits unter RL 2002/21/EG ausdrücklich als
+      elektronische Kommunikationsdienste **bejaht** hat). -/
   | klassischElektronischerKommunikationsdienst
-  /-- Nummernunabhängiger interpersoneller Kommunikationsdienst (OTT, z. B. Messenger/Webmail):
-      vor dem EECC (`20201221`) nicht erfasst (EuGH *SkypeOut* C-142/18 / *Gmail* C-193/18),
-      seit EECC über Art. 2 Nr. 4 i. V. m. Art. 125 RL (EU) 2018/1972 erfasst. -/
+  /-- Nummernunabhängiger interpersoneller Kommunikationsdienst (OTT ohne PSTN-Signalübertragung,
+      z. B. Webmail wie **Gmail** oder reine OTT-Messenger): vor dem EECC (`20201221`) nicht
+      erfasst (EuGH *Google/Bundesrepublik Deutschland [Gmail]*, Rs. C-193/18), seit dem EECC ab
+      `20201221` über Art. 2 Nr. 4 i. V. m. Art. 125 RL (EU) 2018/1972 erfasst. -/
   | nummernunabhaengigerOTT
   /-- Nicht öffentlicher Kommunikationsdienst (z. B. rein unternehmensinternes Intranet, ErwG 10). -/
   | nichtOeffentlicherDienst
@@ -442,9 +455,10 @@ inductive KommunikationsdienstArt where
   | reinerDienstInformationsgesellschaft
 deriving DecidableEq, Repr
 
-/-- Explizite Regimewahl für die Einbeziehung nummernunabhängiger OTT-Dienste über den Verweis in
+/-- Zeitliches Regime für die Einbeziehung nummernunabhängiger OTT-Dienste über den Verweis in
     Art. 2 Einl. auf die Rahmenrichtlinie 2002/21/EG (aufgehoben und ersetzt durch EECC
-    RL (EU) 2018/1972 zum 21. 12. 2020). -/
+    RL (EU) 2018/1972 zum 21. 12. 2020). Wird stets deterministisch aus `datum` über
+    `ottRegimeAmDatum` abgeleitet. -/
 inductive OTTRegime where
   /-- Rechtslage unter Rahmen-RL 2002/21/EG (vor 21. 12. 2020; EuGH *Gmail* C-193/18). -/
   | vorEECC_RL2002_21
@@ -452,11 +466,22 @@ inductive OTTRegime where
   | nachEECC_RL2018_1972
 deriving DecidableEq, Repr
 
-/-- Bestimmt das einschlägige OTT-Regime anhand des Kalenderdatums (Stichtag 21. 12. 2020). -/
+/-- Bestimmt das einschlägige OTT-Regime deterministisch anhand des Kalenderdatums
+    (Stichtag 21. 12. 2020, Art. 124–125 RL (EU) 2018/1972). -/
 def ottRegimeAmDatum (datum : DatumZahl) : OTTRegime :=
   if datum ≥ stichtagEECCUmleitung then .nachEECC_RL2018_1972 else .vorEECC_RL2002_21
 
-/-- Art. 1 Abs. 3: Ausschlussgründe außerhalb des sachlichen Anwendungsbereichs der ePrivacy-RL. -/
+/-- Art. 1 Abs. 3 im Lichte von EuGH *Tele2 Sverige* (C-203/15), *Privacy International*
+    (C-623/17) und *La Quadrature du Net* (C-511/18):
+    * **Unmittelbare staatliche Tätigkeiten** (Nachrichtendienste, Polizei, Strafverfolgung) *ohne*
+      Auferlegung von Verarbeitungs-, Speicherungs- oder Übermittlungspflichten an Anbieter
+      elektronischer Kommunikationsdienste fallen nach Art. 1 Abs. 3 aus dem Anwendungsbereich
+      heraus (`erlegtAnbieternVerarbeitungspflichtAuf = false` → `.nein`).
+    * **Nationale Rechtsvorschriften, die Anbietern elektronischer Kommunikationsdienste
+      Verarbeitungs-, Speicherungs- oder Übermittlungspflichten auferlegen** (selbst zu Zwecken der
+      Staatssicherheit, öffentlichen Sicherheit, Landesverteidigung oder Strafverfolgung), fallen
+      hingegen **in** den Anwendungsbereich der ePrivacy-RL (`erlegtAnbieternVerarbeitungspflichtAuf
+      = true` → kein Ausschluss nach Art. 1 Abs. 3, sondern volle Prüfung nach Art. 15 Abs. 1!). -/
 structure AusschlussArt1Abs3 where
   /-- Tätigkeit außerhalb des Anwendungsbereichs des Unionsrechts (z. B. Titel V/VI EUV). -/
   ausserhalbUnionsrecht : Bool
@@ -468,32 +493,44 @@ structure AusschlussArt1Abs3 where
   staatssicherheit : Bool
   /-- Tätigkeiten des Staates im strafrechtlichen Bereich. -/
   staatlicheStrafverfolgung : Bool
+  /-- Erlegt eine nationale Rechtsvorschrift Anbietern elektronischer Kommunikationsdienste
+      Verarbeitungs-, Speicherungs- oder Übermittlungspflichten auf (*Tele2 Sverige* C-203/15,
+      *Privacy International* C-623/17, *La Quadrature du Net* C-511/18)? -/
+  erlegtAnbieternVerarbeitungspflichtAuf : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 1 Abs. 3: Greift mindestens ein zwingender Bereichsausschluss? -/
+/-- Art. 1 Abs. 3 i. V. m. EuGH *Privacy International* (C-623/17): Greift ein Bereichsausschluss?
+    Bei `erlegtAnbieternVerarbeitungspflichtAuf = true` (und Unionsrechtsbezug) greift Art. 1
+    Abs. 3 **nicht** — die Maßnahme unterliegt vielmehr der Richtlinie und Art. 15 Abs. 1! -/
 def istAusgeschlossenArt1Abs3 (a : AusschlussArt1Abs3) : Bool :=
-  a.ausserhalbUnionsrecht || a.oeffentlicheSicherheit || a.landesverteidigung ||
-  a.staatssicherheit || a.staatlicheStrafverfolgung
+  if a.ausserhalbUnionsrecht then true
+  else if a.erlegtAnbieternVerarbeitungspflichtAuf then false
+  else
+    a.oeffentlicheSicherheit || a.landesverteidigung ||
+    a.staatssicherheit || a.staatlicheStrafverfolgung
 
 /-- Art. 1 und Art. 3: Sachverhalt zum allgemeinen Anwendungsbereich der ePrivacy-RL.
+    Das einschlägige OTT-Regime wird nicht frei gewählt, sondern über `datum` mittels
+    `ottRegimeAmDatum` erzwungen (kein unmöglicher Vor-EECC- oder Post-EECC-Widerspruch möglich).
     (Hinweis: Für den Endgeräteschutz nach Art. 5 Abs. 3 gilt nach EuGH *Planet49* C-673/17 ein
-    eigenständiger, vom Personenbezug unabhängiger Schutzbereich; siehe `pruefeEndgeraeteZugriffArt5Abs3`.) -/
+    eigenständiger, vom Personenbezug und von Art. 3 unabhängiger Schutzbereich; siehe
+    `endgeraeteZugriffZulaessigArt5Abs3`.) -/
 structure AnwendungsbereichLageArt1Art3 where
   dienstArt : KommunikationsdienstArt
-  ottRegime : OTTRegime
   /-- Öffentliches Kommunikationsnetz in der Union (einschl. Netzen mit Datenerfassungs- und
       Identifizierungsgeräten, Art. 3). -/
   oeffentlichesNetzInUnion : Bool
   /-- Verarbeitung personenbezogener Daten ODER Schutz berechtigter Interessen eines Teilnehmers,
       der juristische Person ist (Art. 1 Abs. 1–2, Art. 3). -/
   personenbezogeneDatenOderJuristischePersonTeilnehmer : Option Bool
-  /-- Ausschlussgründe nach Art. 1 Abs. 3. -/
+  /-- Ausschlussgründe nach Art. 1 Abs. 3 (inkl. Abgrenzung nach *Privacy International* C-623/17). -/
   ausschlussArt1Abs3 : AusschlussArt1Abs3
 deriving DecidableEq, Repr
 
-/-- Art. 1 Abs. 1–3 und Art. 3: Fällt der Dienst in den allgemeinen Anwendungsbereich der
-    ePrivacy-RL? -/
-def allgemeinerAnwendungsbereichArt1Art3 (a : AnwendungsbereichLageArt1Art3) : Ergebnis :=
+/-- Art. 1 Abs. 1–3 und Art. 3: Fällt der Dienst am Kalenderdatum `datum` in den allgemeinen
+    Anwendungsbereich der ePrivacy-RL? Das EECC-OTT-Regime wird verbindlich aus `datum` abgeleitet. -/
+def allgemeinerAnwendungsbereichArt1Art3 (datum : DatumZahl)
+    (a : AnwendungsbereichLageArt1Art3) : Ergebnis :=
   if istAusgeschlossenArt1Abs3 a.ausschlussArt1Abs3 then .nein
   else if !a.oeffentlichesNetzInUnion then .nein
   else
@@ -501,7 +538,7 @@ def allgemeinerAnwendungsbereichArt1Art3 (a : AnwendungsbereichLageArt1Art3) : E
       match a.dienstArt with
       | .klassischElektronischerKommunikationsdienst => true
       | .nummernunabhaengigerOTT =>
-        match a.ottRegime with
+        match ottRegimeAmDatum datum with
         | .vorEECC_RL2002_21 => false
         | .nachEECC_RL2018_1972 => true
       | .nichtOeffentlicherDienst => false
@@ -690,32 +727,63 @@ def beschraenkbarNachArt15Abs1 : EPrivacyBestimmungFuerArt15 → Bool
   | .art9Standortdaten => true
   | _ => false
 
-/-- Legitime Zwecke nach Art. 15 Abs. 1 Satz 1. -/
+/-- Legitime Zwecke nach Art. 15 Abs. 1 Satz 1 (einschließlich des Verweises auf Art. 13 Abs. 1
+    RL 95/46/EG — heute Art. 23 DSGVO —, der nach EuGH *Promusicae* C-275/06 und *Mircom* C-597/19
+    auch den Schutz der Rechte und Freiheiten anderer Personen, insbesondere die zivil- und
+    urheberrechtliche Rechtsdurchsetzung Dritter, unter verhältnismäßigen gesetzlichen Regeln
+    umfassen kann). -/
 inductive BeschraenkungsZweckArt15 where
   | nationaleSicherheit
   | landesverteidigung
   | oeffentlicheSicherheit
   | straftatenVerhuetungErmittlungVerfolgung
   | unzulaessigerGebrauchKommunikationssystem
+  /-- Sonstiger Zweck (insb. Durchsetzung zivil- oder urheberrechtlicher Ansprüche Dritter über
+      den Verweis des Art. 15 Abs. 1 auf Art. 13 Abs. 1 Buchst. g RL 95/46/EG / Art. 23 Abs. 1
+      Buchst. i DSGVO; EuGH *Promusicae* C-275/06, *Mircom* C-597/19). -/
   | sonstigerZweck
 deriving DecidableEq, Repr
 
-/-- Lesarten zum Spannungsverhältnis zwischen dem unveränderten Wortlaut des **Art. 15 Abs. 1a**
-    (Verweis auf die RL 2006/24/EG) und der gefestigten EuGH-Rechtsprechung zur
-    Vorratsdatenspeicherung (*Digital Rights Ireland* C-293/12, *Tele2 Sverige* C-203/15,
-    *La Quadrature du Net* C-511/18). -/
-inductive LesartVorratsdatenspeicherungArt15 where
-  /-- Bloßer konsolidierter Normtext (`02002L0058-20091219`): Art. 15 Abs. 1a klammert Daten im
-      Anwendungsbereich der RL 2006/24/EG noch aus Art. 15 Abs. 1 aus. -/
-  | wortlautKonsolidiertArt15Abs1a
-  /-- Geltende EuGH-Rechtslage nach Ungültigerklärung der RL 2006/24/EG (*Digital Rights Ireland*,
-      C-293/12): Art. 15 Abs. 1a läuft leer; allgemeine und unterschiedslose Vorratsspeicherung von
-      Verkehrs- und Standortdaten ist unzulässig, außer bei ernster, realer und aktueller/absehbarer
-      Bedrohung der nationalen Sicherheit (*La Quadrature du Net* C-511/18). -/
-  | eughNachDigitalRightsIreland
+/-- Geltungsstatus des **Art. 15 Abs. 1a**:
+    Die dort in Bezug genommene Vorratsdatenspeicherungs-RL 2006/24/EG wurde vom EuGH in verb. Rs.
+    C-293/12 und C-594/12 (*Digital Rights Ireland*, Urteil vom 8. 4. 2014) **ex tunc für ungültig**
+    erklärt. Art. 15 Abs. 1a nahm ursprünglich Daten aus Art. 15 Abs. 1 heraus, deren
+    Vorratsspeicherung die RL 2006/24/EG zwingend anordnete (er verbot sie nicht); nach deren
+    Nichtigerklärung ist Art. 15 Abs. 1a **gegenstandslos** und entfaltet keine Ausschlusswirkung
+    mehr. Eine offene „Lesartwahl“ existiert nicht. -/
+inductive StatusArt15Abs1a where
+  | gegenstandslosNachDigitalRightsIreland
 deriving DecidableEq, Repr
 
-/-- Art. 15 Abs. 1–1a: Sachverhalt einer mitgliedstaatlichen Beschränkungsmaßnahme. -/
+/-- Aktueller Rechtsstatus des Art. 15 Abs. 1a seit EuGH *Digital Rights Ireland* (8. 4. 2014). -/
+def statusArt15Abs1a : StatusArt15Abs1a := .gegenstandslosNachDigitalRightsIreland
+
+/-- Art. 15 Abs. 1a entfaltet nach Nichtigerklärung der RL 2006/24/EG keinerlei Ausschlusswirkung
+    gegenüber Art. 15 Abs. 1 mehr (`false`). -/
+def ausschlussWirkungArt15Abs1a : StatusArt15Abs1a → Bool
+  | .gegenstandslosNachDigitalRightsIreland => false
+
+/-- Art der in Art. 15 Abs. 1 Satz 2 geregelten Datenspeicherung im Lichte von EuGH
+    *Tele2 Sverige* (C-203/15), *La Quadrature du Net* (C-511/18) und
+    *La Quadrature du Net II* (C-470/21). -/
+inductive VorratsspeicherungsArtArt15 where
+  /-- Keine allgemeine und unterschiedslose Vorratsspeicherung (z. B. gezielte Speicherung,
+      umgehende Sicherung / Quick-Freeze oder anlassbezogener Einzelzugriff). -/
+  | keineAllgemeineVorratsspeicherung
+  /-- Allgemeine und unterschiedslose Vorratsspeicherung von **Verkehrs- und Standortdaten**:
+      nur bei ernster, realer und aktueller oder absehbarer Bedrohung der nationalen Sicherheit
+      zulässig (*La Quadrature du Net* C-511/18, Rn. 134–139). -/
+  | allgemeinVerkehrsUndStandortdaten
+  /-- Allgemeine und unterschiedslose Vorratsspeicherung von **IP-Adressen**, die der Quelle einer
+      Internetverbindung zugewiesen sind: nach *La Quadrature du Net* (C-511/18, Rn. 155–156) und
+      *La Quadrature du Net II* (C-470/21) unter strikten zeitlichen, verfahrensrechtlichen und
+      strukturellen Garantien (u. a. wirksame Trennung der Datensätze) auch zur Bekämpfung schwerer
+      Kriminalität, zur Abwehr schwerer Bedrohungen der öffentlichen Sicherheit sowie zur Bekämpfung
+      bestimmter online begangener Straftaten/Urheberrechtsverletzungen zulässig. -/
+  | allgemeinIPAdressenQuelle
+deriving DecidableEq, Repr
+
+/-- Art. 15 Abs. 1 Satz 1–2: Sachverhalt einer mitgliedstaatlichen Beschränkungsmaßnahme. -/
 structure BeschraenkungsLageArt15 where
   betroffeneBestimmung : EPrivacyBestimmungFuerArt15
   durchRechtsvorschrift : Bool
@@ -724,42 +792,70 @@ structure BeschraenkungsLageArt15 where
   notwendigAngemessenVerhaeltnismaessig : Option Bool
   /-- Wahrung der allgemeinen Grundsätze des Unionsrechts (einschl. Grundrechtecharta). -/
   wahrungGrundrechteUndUnionsgrundsaetze : Option Bool
-  /-- Handelt es sich um eine allgemeine und unterschiedslose Vorratsspeicherung von Verkehrs- oder
-      Standortdaten (ehemals von RL 2006/24/EG erfasst)? -/
-  allgemeineUnterschiedsloseVorratsspeicherung : Bool
+  /-- Differenzierung zwischen gezielter Einzel-Speicherung, allgemeiner Verkehrs- und Standortdaten-
+      Vorratsspeicherung sowie allgemeiner Quellen-IP-Adress-Vorratsspeicherung. -/
+  speicherungsArt : VorratsspeicherungsArtArt15
   /-- Ernste, reale und aktuelle oder absehbare Bedrohung der nationalen Sicherheit
-      (EuGH *La Quadrature du Net* C-511/18, eng begrenzte Ausnahme). -/
+      (EuGH *La Quadrature du Net* C-511/18, Rn. 134–139). -/
   ernsteBedrohungNationaleSicherheit : Option Bool
+  /-- Bei allgemeiner Quellen-IP-Vorratsspeicherung: Bekämpfung schwerer Kriminalität / schwerer
+      Bedrohungen der öffentlichen Sicherheit bzw. online begangener Schutzrechtsverstöße unter
+      strikten zeitlichen, verfahrensrechtlichen und strukturellen Garantien (*La Quadrature du Net*
+      C-511/18, Rn. 155–156; *La Quadrature du Net II* C-470/21). -/
+  strengeZeitlicheUndVerfahrensgarantienIP : Option Bool
+  /-- Bei `.sonstigerZweck`: Gesetzlicher verhältnismäßiger Ausgleich zum Schutz der Rechte und
+      Freiheiten anderer Personen (Art. 15 Abs. 1 i. V. m. Art. 13 Abs. 1 Buchst. g RL 95/46/EG /
+      Art. 23 Abs. 1 Buchst. i DSGVO; z. B. zivil- oder urheberrechtliche Durchsetzung Dritter nach
+      EuGH *Promusicae* C-275/06 und *Mircom* C-597/19). -/
+  schutzRechteAndererVerhaeltnismaessig : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 15 Abs. 1–1a: Prüft die Zulässigkeit einer nationalen Beschränkung unter expliziter
-    Lesartwahl (`LesartVorratsdatenspeicherungArt15`). -/
-def beschraenkungZulaessigArt15 (lesart : LesartVorratsdatenspeicherungArt15)
-    (b : BeschraenkungsLageArt15) : Ergebnis :=
+/-- Art. 15 Abs. 1 Satz 1–2 (unter Berücksichtigung der Gegenstandslosigkeit von Art. 15 Abs. 1a
+    nach *Digital Rights Ireland* sowie der differenzierten EuGH-Rechtsprechung *La Quadrature du
+    Net* C-511/18, *La Quadrature du Net II* C-470/21, *Promusicae* C-275/06 und *Mircom* C-597/19):
+    Prüft die unionsrechtliche Zulässigkeit einer nationalen Beschränkung. -/
+def beschraenkungZulaessigArt15 (b : BeschraenkungsLageArt15) : Ergebnis :=
   if !beschraenkbarNachArt15Abs1 b.betroffeneBestimmung || !b.durchRechtsvorschrift then .nein
-  else if b.zweck == .sonstigerZweck then .nein
   else
     let basis : Ergebnis :=
       ergebnisUnd
         (optionBoolZuErgebnis b.notwendigAngemessenVerhaeltnismaessig)
         (optionBoolZuErgebnis b.wahrungGrundrechteUndUnionsgrundsaetze)
-    if !b.allgemeineUnterschiedsloseVorratsspeicherung then basis
-    else
-      match lesart with
-      | .wortlautKonsolidiertArt15Abs1a =>
-        -- Art. 15 Abs. 1a schließt Art. 15 Abs. 1 für RL-2006/24/EG-Daten wörtlich aus
-        .nein
-      | .eughNachDigitalRightsIreland =>
+    let zweckZulaessig : Ergebnis :=
+      match b.zweck with
+      | .nationaleSicherheit
+      | .landesverteidigung
+      | .oeffentlicheSicherheit
+      | .straftatenVerhuetungErmittlungVerfolgung
+      | .unzulaessigerGebrauchKommunikationssystem => .ja
+      | .sonstigerZweck =>
+        optionBoolZuErgebnis b.schutzRechteAndererVerhaeltnismaessig
+    let speicherungZulaessig : Ergebnis :=
+      match b.speicherungsArt with
+      | .keineAllgemeineVorratsspeicherung => .ja
+      | .allgemeinVerkehrsUndStandortdaten =>
+        match b.zweck with
+        | .nationaleSicherheit => optionBoolZuErgebnis b.ernsteBedrohungNationaleSicherheit
+        | _ => .nein
+      | .allgemeinIPAdressenQuelle =>
         match b.zweck with
         | .nationaleSicherheit =>
-          ergebnisUnd basis (optionBoolZuErgebnis b.ernsteBedrohungNationaleSicherheit)
+          ergebnisOder
+            (optionBoolZuErgebnis b.ernsteBedrohungNationaleSicherheit)
+            (optionBoolZuErgebnis b.strengeZeitlicheUndVerfahrensgarantienIP)
+        | .straftatenVerhuetungErmittlungVerfolgung
+        | .oeffentlicheSicherheit
+        | .sonstigerZweck =>
+          optionBoolZuErgebnis b.strengeZeitlicheUndVerfahrensgarantienIP
         | _ => .nein
+    ergebnisUnd basis (ergebnisUnd zweckZulaessig speicherungZulaessig)
 
 /-! ## Cross-Act-Brücke zur DSGVO (Art. 95 DSGVO *lex specialis* & Art. 94 Abs. 2) -/
 
 /-- Art. 95 DSGVO (*lex specialis*): Sachverhalt zur Frage, ob die DSGVO einem Akteur neben der
     ePrivacy-RL zusätzliche Pflichten auferlegen darf.
-    Importiert und verknüpft direkt `EuLawLean.DSGVO.dsgvoAnwendbar`. -/
+    Importiert und verknüpft direkt `EuLawLean.DSGVO.dsgvoAnwendbar` und bindet das EECC-OTT-Regime
+    über `allgemeinerAnwendungsbereichArt1Art3 l.datum` zwingend an `datum`. -/
 structure LexSpecialisLageArt95DSGVO where
   datum : DatumZahl
   dsgvoSachlich : EuLawLean.DSGVO.SachlicherBereich
@@ -774,13 +870,14 @@ deriving DecidableEq, Repr
     Verarbeitungsvorgang?
     * Ist die DSGVO gar nicht anwendbar (`DSGVO.dsgvoAnwendbar = .nein`), greift Art. 95 mangels
       Kollision nicht (`.nein`).
-    * Fällt die Verarbeitung nicht in den allgemeinen ePrivacy-Bereich nach Art. 3 (`.nein`),
+    * Fällt die Verarbeitung am Datum `l.datum` (einschließlich stichtagsgebundener EECC-OTT-
+      Einbeziehung ab `20201221`) nicht in den allgemeinen ePrivacy-Bereich nach Art. 3 (`.nein`),
       greift die Sperre des Art. 95 DSGVO nicht (`.nein`).
     * Sind beide anwendbar und besteht eine besondere ePrivacy-Pflicht mit demselben Ziel,
       sperrt Art. 95 DSGVO zusätzliche DSGVO-Pflichten (`.ja`). -/
 def dsgvoZusatzpflichtGesperrtArt95 (l : LexSpecialisLageArt95DSGVO) : Ergebnis :=
   let dsgvoGilt := EuLawLean.DSGVO.dsgvoAnwendbar l.datum l.dsgvoSachlich l.dsgvoRaeumlich
-  let ePrivGilt := allgemeinerAnwendungsbereichArt1Art3 l.ePrivacyBereich
+  let ePrivGilt := allgemeinerAnwendungsbereichArt1Art3 l.datum l.ePrivacyBereich
   ergebnisUnd dsgvoGilt
     (ergebnisUnd ePrivGilt (optionBoolZuErgebnis l.besondereEPrivacyPflichtMitSelbemZiel))
 
@@ -819,35 +916,83 @@ theorem einwilligung_umleitung_deckt_dsgvo_geltungsbeginn (datum : DatumZahl) :
   unfold einwilligungsRegimeArt2f
   cases h : EuLawLean.DSGVO.zeitlichAnwendbar datum <;> simp
 
-/-- Art. 1 Abs. 3 & Art. 3: Nicht-Leerheit (klassischer EKD, OTT vor vs. nach EECC, nicht
-    öffentlicher Dienst, Bereichsausschluss Staatssicherheit/Strafrecht). -/
+/-- Art. 1 Abs. 3 & Art. 3: Nicht-Leerheit (klassischer EKD, OTT vor vs. nach EECC-Stichtag
+    `20201221`, nicht öffentlicher Dienst, unmittelbare staatliche Strafverfolgung, offener
+    Personenbezug). -/
 theorem art1_art3_geltungsbereich_beispiele :
     let keinAusschluss : AusschlussArt1Abs3 :=
       { ausserhalbUnionsrecht := false, oeffentlicheSicherheit := false,
         landesverteidigung := false, staatssicherheit := false,
-        staatlicheStrafverfolgung := false }
+        staatlicheStrafverfolgung := false, erlegtAnbieternVerarbeitungspflichtAuf := false }
     let basis : AnwendungsbereichLageArt1Art3 :=
       { dienstArt := .klassischElektronischerKommunikationsdienst,
-        ottRegime := .nachEECC_RL2018_1972,
         oeffentlichesNetzInUnion := true,
         personenbezogeneDatenOderJuristischePersonTeilnehmer := some true,
         ausschlussArt1Abs3 := keinAusschluss }
-    allgemeinerAnwendungsbereichArt1Art3 basis = .ja ∧
-    -- OTT vor EECC: .nein; OTT nach EECC: .ja
-    allgemeinerAnwendungsbereichArt1Art3
-      { basis with dienstArt := .nummernunabhaengigerOTT, ottRegime := .vorEECC_RL2002_21 } = .nein ∧
-    allgemeinerAnwendungsbereichArt1Art3
-      { basis with dienstArt := .nummernunabhaengigerOTT, ottRegime := .nachEECC_RL2018_1972 } = .ja ∧
+    allgemeinerAnwendungsbereichArt1Art3 20250101 basis = .ja ∧
+    -- OTT vor EECC (20. 12. 2020): .nein; OTT ab EECC (21. 12. 2020): .ja
+    allgemeinerAnwendungsbereichArt1Art3 20201220
+      { basis with dienstArt := .nummernunabhaengigerOTT } = .nein ∧
+    allgemeinerAnwendungsbereichArt1Art3 20201221
+      { basis with dienstArt := .nummernunabhaengigerOTT } = .ja ∧
     -- Nicht öffentlicher Dienst (z. B. Firmen-Intranet, ErwG 10): .nein
-    allgemeinerAnwendungsbereichArt1Art3
+    allgemeinerAnwendungsbereichArt1Art3 20250101
       { basis with dienstArt := .nichtOeffentlicherDienst } = .nein ∧
-    -- Staatliche Strafverfolgung (Art. 1 Abs. 3): stets .nein
-    allgemeinerAnwendungsbereichArt1Art3
+    -- Unmittelbare staatliche Strafverfolgung ohne Anbieterpflicht (Art. 1 Abs. 3): .nein
+    allgemeinerAnwendungsbereichArt1Art3 20250101
       { basis with ausschlussArt1Abs3 := { keinAusschluss with staatlicheStrafverfolgung := true } } = .nein ∧
     -- Offener Personenbezug / Teilnehmerbezug → .offen
-    allgemeinerAnwendungsbereichArt1Art3
+    allgemeinerAnwendungsbereichArt1Art3 20250101
       { basis with personenbezogeneDatenOderJuristischePersonTeilnehmer := none } = .offen := by
   decide
+
+/-- **Abgrenzung Art. 1 Abs. 3 vs. Art. 15 Abs. 1 (EuGH *Tele2 Sverige* C-203/15, *Privacy
+    International* C-623/17, *La Quadrature du Net* C-511/18):**
+    1. Unmittelbare Tätigkeiten staatlicher Stellen (Nachrichtendienste / Strafverfolgung) *ohne*
+       Inpflichtnahme von Kommunikationsdiensteanbietern fallen nach Art. 1 Abs. 3 aus dem
+       Anwendungsbereich der ePrivacy-RL heraus (`.nein`).
+    2. Nationale Rechtsvorschriften, die **Anbietern elektronischer Kommunikationsdienste**
+       Verarbeitungs-, Speicherungs- oder Übermittlungspflichten auferlegen, fallen selbst bei
+       Staatssicherheits- oder Strafverfolgungszweck **in** den Anwendungsbereich der Richtlinie
+       (`.ja`) und unterliegen der Rechtmäßigkeitsprüfung am Maßstab des Art. 15 Abs. 1. -/
+theorem art1_abs3_vs_art15_privacy_international :
+    let keinAusschluss : AusschlussArt1Abs3 :=
+      { ausserhalbUnionsrecht := false, oeffentlicheSicherheit := false,
+        landesverteidigung := false, staatssicherheit := false,
+        staatlicheStrafverfolgung := false, erlegtAnbieternVerarbeitungspflichtAuf := false }
+    let direktStaatssicherheit : AnwendungsbereichLageArt1Art3 :=
+      { dienstArt := .klassischElektronischerKommunikationsdienst,
+        oeffentlichesNetzInUnion := true,
+        personenbezogeneDatenOderJuristischePersonTeilnehmer := some true,
+        ausschlussArt1Abs3 :=
+          { keinAusschluss with
+            staatssicherheit := true,
+            erlegtAnbieternVerarbeitungspflichtAuf := false } }
+    let gesetzlicheAnbieterPflichtNatSich : AnwendungsbereichLageArt1Art3 :=
+      { direktStaatssicherheit with
+        ausschlussArt1Abs3 :=
+          { direktStaatssicherheit.ausschlussArt1Abs3 with
+            erlegtAnbieternVerarbeitungspflichtAuf := true } }
+    let gesetzlicheAnbieterPflichtStrafverfolgung : AnwendungsbereichLageArt1Art3 :=
+      { direktStaatssicherheit with
+        ausschlussArt1Abs3 :=
+          { keinAusschluss with
+            staatlicheStrafverfolgung := true,
+            erlegtAnbieternVerarbeitungspflichtAuf := true } }
+    -- Unmittelbare staatliche Nachrichtendienst-Tätigkeit: Art. 1 Abs. 3 schließt aus (.nein)
+    allgemeinerAnwendungsbereichArt1Art3 20250101 direktStaatssicherheit = .nein ∧
+    -- Gesetzliche Verarbeitungs-/Übermittlungspflicht für Anbieter (Staatssicherheit / Strafverfolgung):
+    -- Richtlinie ist voll anwendbar (.ja), Prüfung erfolgt am Maßstab des Art. 15 Abs. 1!
+    allgemeinerAnwendungsbereichArt1Art3 20250101 gesetzlicheAnbieterPflichtNatSich = .ja ∧
+    allgemeinerAnwendungsbereichArt1Art3 20250101 gesetzlicheAnbieterPflichtStrafverfolgung = .ja ∧
+    -- Allgemeiner Struktursatz: Anbieter-Inpflichtnahme im Unionsrechtsbereich sperrt Art. 1 Abs. 3
+    (∀ a : AusschlussArt1Abs3,
+      a.ausserhalbUnionsrecht = false →
+      a.erlegtAnbieternVerarbeitungspflichtAuf = true →
+      istAusgeschlossenArt1Abs3 a = false) := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  intro a hUnion hPflicht
+  simp [istAusgeschlossenArt1Abs3, hUnion, hPflicht]
 
 /-- **EuGH *Planet49* (Rs. C-673/17) — Vorangekreuztes Kästchen:** Eine auf einem vorangekreuzten
     Kästchen beruhende Einwilligung ist ausnahmslos unwirksam, selbst wenn alle übrigen Merkmale
@@ -857,20 +1002,81 @@ theorem planet49_vorangekreuzt_nie_wirksam (e : EinwilligungsLage)
     einwilligungWirksam e = .nein := by
   simp [einwilligungWirksam, h]
 
-/-- **EuGH *Planet49* (Rs. C-673/17) — Personenbezugs-Unabhängigkeit des Art. 5 Abs. 3:**
-    Die Zulässigkeit eines Endgerätezugriffs (Cookie/Storage) nach Art. 5 Abs. 3 hängt **nicht**
-    davon ab, ob die gespeicherten oder ausgelesenen Informationen personenbezogene Daten sind. -/
+/-- **Strukturprüfung (kein eigenständiger Rechtsbefund):** Bestätigt modellintern per `rfl`, dass
+    das Hilfsfeld `datenSindPersonenbezogen` nicht in `endgeraeteZugriffZulaessigArt5Abs3` eingeht.
+    Für den inhaltlichen Befund zur Reichweite des Art. 5 Abs. 3 jenseits von Art. 3 ePrivacy-RL
+    und Art. 2 Abs. 1 DSGVO siehe `art5_3_greift_jenseits_art3_bei_reinem_iss_ohne_personenbezug`
+    sowie `art5_3_greift_auch_ohne_dsgvo_personenbezug`. -/
 theorem planet49_art5_3_unabhaengig_von_personenbezug (l : EndgeraeteZugriffLageArt5Abs3)
     (p₁ p₂ : Option Bool) :
     endgeraeteZugriffZulaessigArt5Abs3 { l with datenSindPersonenbezogen := p₁ } =
     endgeraeteZugriffZulaessigArt5Abs3 { l with datenSindPersonenbezogen := p₂ } := by
   rfl
 
+/-- **Inhaltlicher Befund (Art. 5 Abs. 3 vs. Art. 3 ePrivacy-RL & Art. 2 Abs. 1 DSGVO; EuGH
+    *Planet49* C-673/17):**
+    1. Ein reiner Dienst der Informationsgesellschaft (z. B. Website/Webshop ohne Telekommunikations-
+       dienst) fällt für jedes Datum aus dem allgemeinen Anwendungsbereich des Art. 3 ePrivacy-RL
+       heraus (`allgemeinerAnwendungsbereichArt1Art3 = .nein`).
+    2. Verarbeitet ein solcher Dienst ausschließlich **nicht-personenbezogene** Endgerätedaten,
+       fällt der Vorgang zudem aus der DSGVO heraus (`DSGVO.sachlichAnwendbar = .nein`).
+    3. Gleichwohl greift **Art. 5 Abs. 3 ePrivacy-RL** voll durch: ohne vorherige informierte aktive
+       Einwilligung (sowohl bei `.keine` als auch bei vorangekreuztem Kästchen nach *Planet49*) ist
+       der Endgerätezugriff verboten (`.nein`), und erst bei aktiver informierter Einwilligung
+       zulässig (`.ja`). -/
+theorem art5_3_greift_jenseits_art3_bei_reinem_iss_ohne_personenbezug :
+    let keinAusschluss : AusschlussArt1Abs3 :=
+      { ausserhalbUnionsrecht := false, oeffentlicheSicherheit := false,
+        landesverteidigung := false, staatssicherheit := false,
+        staatlicheStrafverfolgung := false, erlegtAnbieternVerarbeitungspflichtAuf := false }
+    let issOhnePersonenbezug : AnwendungsbereichLageArt1Art3 :=
+      { dienstArt := .reinerDienstInformationsgesellschaft,
+        oeffentlichesNetzInUnion := true,
+        personenbezogeneDatenOderJuristischePersonTeilnehmer := some false,
+        ausschlussArt1Abs3 := keinAusschluss }
+    let dsgvoNichtPersonenbezogen : EuLawLean.DSGVO.SachlicherBereich :=
+      { personenbezogen := .nein, verarbeitungsart := .automatisiert }
+    let vorangekreuzt : EinwilligungsLage :=
+      { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := true,
+        freiwilligFuerBestimmtenFall := some true, klarUndUmfassendInformiert := some true,
+        widerrufen := false }
+    let aktiveEinw : EinwilligungsLage :=
+      { vorangekreuzt with vorangekreuztesKaestchen := false }
+    let endgeraeteZugriffBasis : EndgeraeteZugriffLageArt5Abs3 :=
+      { speicherungOderZugriffAufEndgeraet := true,
+        datenSindPersonenbezogen := some false,
+        alleinigerZweckNachrichtenuebertragung := some false,
+        unbedingtErforderlichFuerAusdruecklichGewuenschtenISS := some false,
+        klareUmfassendeInfoInklDauerUndDritte := some true,
+        einwilligungsWeg := .keine }
+    -- (1) Universell: Reiner Dienst der Informationsgesellschaft liegt stets außerhalb von Art. 3
+    (∀ (datum : DatumZahl) (a : AnwendungsbereichLageArt1Art3),
+      a.dienstArt = .reinerDienstInformationsgesellschaft →
+      allgemeinerAnwendungsbereichArt1Art3 datum a = .nein) ∧
+    -- (2) Konkreter ISS ohne Personenbezug: außerhalb Art. 3 UND außerhalb DSGVO Art. 2 Abs. 1
+    allgemeinerAnwendungsbereichArt1Art3 20250101 issOhnePersonenbezug = .nein ∧
+    EuLawLean.DSGVO.sachlichAnwendbar dsgvoNichtPersonenbezogen = .nein ∧
+    -- (3) Dennoch greift Art. 5 Abs. 3: ohne Einwilligung (.keine) und mit vorangekreuztem
+    --     Kästchen (Planet49) jeweils .nein; erst mit aktiver informierter Einwilligung .ja
+    endgeraeteZugriffZulaessigArt5Abs3 endgeraeteZugriffBasis = .nein ∧
+    endgeraeteZugriffZulaessigArt5Abs3
+      { endgeraeteZugriffBasis with einwilligungsWeg := .direkt vorangekreuzt } = .nein ∧
+    endgeraeteZugriffZulaessigArt5Abs3
+      { endgeraeteZugriffBasis with einwilligungsWeg := .direkt aktiveEinw } = .ja := by
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide⟩
+  intro datum a hIss
+  unfold allgemeinerAnwendungsbereichArt1Art3
+  by_cases h1 : istAusgeschlossenArt1Abs3 a.ausschlussArt1Abs3
+  · simp [h1]
+  · by_cases h2 : !a.oeffentlichesNetzInUnion
+    · simp [h1, h2]
+    · simp [h1, h2, hIss]
+
 /-- **Cross-Act-Satz (Art. 5 Abs. 3 ePrivacy-RL vs. Art. 2 Abs. 1 DSGVO):**
-    Ein nicht-technisches Cookie ohne Einwilligung, das ausschließlich **nicht-personenbezogene**
-    Informationen im Endgerät speichert, fällt sachlich aus der DSGVO heraus
-    (`DSGVO.sachlichAnwendbar = .nein`), ist aber nach Art. 5 Abs. 3 ePrivacy-RL gleichwohl
-    verboten (`endgeraeteZugriffZulaessigArt5Abs3 = .nein`) — ebenso bei vorangekreuztem Kästchen! -/
+    Ein nicht-technisches Cookie, das ausschließlich **nicht-personenbezogene** Informationen im
+    Endgerät speichert, fällt sachlich aus der DSGVO heraus (`DSGVO.sachlichAnwendbar = .nein`),
+    ist aber nach Art. 5 Abs. 3 ePrivacy-RL sowohl ganz **ohne Einwilligung** (`.keine`) als auch
+    bei **vorangekreuztem Kästchen** (EuGH *Planet49*, C-673/17) verboten (`.nein`). -/
 theorem art5_3_greift_auch_ohne_dsgvo_personenbezug :
     let dsgvoNichtPersonenbezogen : EuLawLean.DSGVO.SachlicherBereich :=
       { personenbezogen := .nein, verarbeitungsart := .automatisiert }
@@ -878,15 +1084,18 @@ theorem art5_3_greift_auch_ohne_dsgvo_personenbezug :
       { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := true,
         freiwilligFuerBestimmtenFall := some true, klarUndUmfassendInformiert := some true,
         widerrufen := false }
-    let trackingCookie : EndgeraeteZugriffLageArt5Abs3 :=
+    let trackingCookieOhneEinwilligung : EndgeraeteZugriffLageArt5Abs3 :=
       { speicherungOderZugriffAufEndgeraet := true,
         datenSindPersonenbezogen := some false,
         alleinigerZweckNachrichtenuebertragung := some false,
         unbedingtErforderlichFuerAusdruecklichGewuenschtenISS := some false,
         klareUmfassendeInfoInklDauerUndDritte := some true,
-        einwilligungsWeg := .direkt vorangekreuzt }
+        einwilligungsWeg := .keine }
+    let trackingCookieVorangekreuzt : EndgeraeteZugriffLageArt5Abs3 :=
+      { trackingCookieOhneEinwilligung with einwilligungsWeg := .direkt vorangekreuzt }
     EuLawLean.DSGVO.sachlichAnwendbar dsgvoNichtPersonenbezogen = .nein ∧
-    endgeraeteZugriffZulaessigArt5Abs3 trackingCookie = .nein := by
+    endgeraeteZugriffZulaessigArt5Abs3 trackingCookieOhneEinwilligung = .nein ∧
+    endgeraeteZugriffZulaessigArt5Abs3 trackingCookieVorangekreuzt = .nein := by
   decide
 
 /-- Art. 5 Abs. 3: Positiv-, Negativ- und Grenzfälle (unbedingt erforderliches Warenkorb-Cookie,
@@ -949,53 +1158,84 @@ theorem art5_1_2_vertraulichkeit_beispiele :
       { basis with geschaeftlicheNachweisaufzeichnungArt5Abs2 := none } = .offen := by
   decide
 
-/-- Art. 15 Abs. 1–1a: Abschließender Katalog der beschränkbaren Bestimmungen (Art. 4, 7, 11, 12,
-    13 sind nicht über Art. 15 Abs. 1 beschränkbar) sowie Lesartendivergenz bei allgemeiner
-    Vorratsspeicherung aus Gründen der nationalen Sicherheit (*La Quadrature du Net* C-511/18). -/
+/-- Art. 15 Abs. 1–1a: Abschließender Katalog der beschränkbaren Bestimmungen, Gegenstandslosigkeit
+    des Art. 15 Abs. 1a nach *Digital Rights Ireland* (C-293/12), differenzierte Vorratsspeicherung
+    (Verkehrs- und Standortdaten vs. Quellen-IP-Adressen nach *La Quadrature du Net* C-511/18 Rn. 155 f.
+    und *La Quadrature du Net II* C-470/21) sowie Drittrechtsdurchsetzung (*Promusicae* C-275/06,
+    *Mircom* C-597/19). -/
 theorem art15_katalog_und_vorratsdatenspeicherung :
-    let natSichVorrat : BeschraenkungsLageArt15 :=
+    let natSichVerkehrsdatenVorrat : BeschraenkungsLageArt15 :=
       { betroffeneBestimmung := .art6Verkehrsdaten,
         durchRechtsvorschrift := true,
         zweck := .nationaleSicherheit,
         notwendigAngemessenVerhaeltnismaessig := some true,
         wahrungGrundrechteUndUnionsgrundsaetze := some true,
-        allgemeineUnterschiedsloseVorratsspeicherung := true,
-        ernsteBedrohungNationaleSicherheit := some true }
-    -- Art. 13 (Direktwerbung) und Art. 4 (Sicherheit/Meldung) sind nicht nach Art. 15 beschränkbar
+        speicherungsArt := .allgemeinVerkehrsUndStandortdaten,
+        ernsteBedrohungNationaleSicherheit := some true,
+        strengeZeitlicheUndVerfahrensgarantienIP := none,
+        schutzRechteAndererVerhaeltnismaessig := none }
+    let ipVorratSchwereKriminalitaet : BeschraenkungsLageArt15 :=
+      { natSichVerkehrsdatenVorrat with
+        zweck := .straftatenVerhuetungErmittlungVerfolgung,
+        speicherungsArt := .allgemeinIPAdressenQuelle,
+        ernsteBedrohungNationaleSicherheit := some false,
+        strengeZeitlicheUndVerfahrensgarantienIP := some true }
+    let zivilrechtlicheAuskunft : BeschraenkungsLageArt15 :=
+      { natSichVerkehrsdatenVorrat with
+        zweck := .sonstigerZweck,
+        speicherungsArt := .keineAllgemeineVorratsspeicherung,
+        schutzRechteAndererVerhaeltnismaessig := none }
+    -- Art. 15 Abs. 1a ist seit Digital Rights Ireland gegenstandslos (keine Ausschlusswirkung)
+    ausschlussWirkungArt15Abs1a statusArt15Abs1a = false ∧
+    -- Abschließender Katalog des Art. 15 Abs. 1 Satz 1 (Art. 4 und Art. 13 nicht beschränkbar)
     beschraenkbarNachArt15Abs1 .art13Direktwerbung = false ∧
     beschraenkbarNachArt15Abs1 .art4SicherheitUndMeldung = false ∧
     beschraenkbarNachArt15Abs1 .art6Verkehrsdaten = true ∧
-    -- Lesartendivergenz: Bei allgemeiner Vorratsspeicherung für nationale Sicherheit sperrt der
-    -- veraltete Wortlaut des Art. 15 Abs. 1a (RL 2006/24/EG) Art. 15 Abs. 1 (.nein), während die
-    -- EuGH-Rechtslage (La Quadrature du Net) bei ernster Bedrohung der nationalen Sicherheit
-    -- eine eng begrenzte Ausnahme nach Art. 15 Abs. 1 eröffnet (.ja), für bloße Strafverfolgung
-    -- jedoch strikt sperrt (.nein)!
-    beschraenkungZulaessigArt15 .wortlautKonsolidiertArt15Abs1a natSichVorrat = .nein ∧
-    beschraenkungZulaessigArt15 .eughNachDigitalRightsIreland natSichVorrat = .ja ∧
-    beschraenkungZulaessigArt15 .eughNachDigitalRightsIreland
-      { natSichVorrat with zweck := .straftatenVerhuetungErmittlungVerfolgung } = .nein := by
+    -- Allgemeine Verkehrs-/Standortdaten-Vorratsspeicherung: nationale Sicherheit bei ernster
+    -- Bedrohung (.ja), bloße Strafverfolgung strikt verboten (.nein)
+    beschraenkungZulaessigArt15 natSichVerkehrsdatenVorrat = .ja ∧
+    beschraenkungZulaessigArt15
+      { natSichVerkehrsdatenVorrat with zweck := .straftatenVerhuetungErmittlungVerfolgung } = .nein ∧
+    -- Allgemeine Quellen-IP-Vorratsspeicherung bei schwerer Kriminalität (La Quadrature du Net
+    -- C-511/18 Rn. 155 f., C-470/21): mit strengen Garantien .ja, offen bei none, ohne Garantien .nein
+    beschraenkungZulaessigArt15 ipVorratSchwereKriminalitaet = .ja ∧
+    beschraenkungZulaessigArt15
+      { ipVorratSchwereKriminalitaet with strengeZeitlicheUndVerfahrensgarantienIP := none } = .offen ∧
+    beschraenkungZulaessigArt15
+      { ipVorratSchwereKriminalitaet with strengeZeitlicheUndVerfahrensgarantienIP := some false } = .nein ∧
+    -- Sonstiger Zweck / zivil- & urheberrechtliche Durchsetzung (Promusicae C-275/06, Mircom C-597/19):
+    -- nicht pauschal .nein, sondern .offen bei ungeklärter Verhältnismäßigkeit und .ja bei gesetzlichem
+    -- verhältnismäßigem Ausgleich!
+    beschraenkungZulaessigArt15 zivilrechtlicheAuskunft = .offen ∧
+    beschraenkungZulaessigArt15
+      { zivilrechtlicheAuskunft with schutzRechteAndererVerhaeltnismaessig := some true } = .ja ∧
+    beschraenkungZulaessigArt15
+      { zivilrechtlicheAuskunft with schutzRechteAndererVerhaeltnismaessig := some false } = .nein := by
   decide
 
-/-- **Cross-Act-Satz (Art. 95 DSGVO *lex specialis*):**
+/-- **Cross-Act-Satz (Art. 95 DSGVO *lex specialis* & stichtagsgebundene EECC-OTT-Bindung):**
     Verfolgt eine besondere Pflicht der ePrivacy-RL (z. B. Art. 4 Abs. 3 oder Art. 6) im Rahmen
     öffentlich zugänglicher elektronischer Kommunikationsdienste dasselbe Ziel wie die DSGVO,
     sperrt Art. 95 DSGVO zusätzliche DSGVO-Pflichten (`.ja`); fehlt eine solche besondere Pflicht
-    (oder liegt ein reiner Dienst der Informationsgesellschaft vor), sperrt Art. 95 nicht (`.nein`). -/
+    oder liegt ein reiner Dienst der Informationsgesellschaft vor, sperrt Art. 95 nicht (`.nein`).
+    Zudem erzwingt `datum` verbindlich das EECC-OTT-Regime: am `20190101` (vor dem 21. 12. 2020)
+    gilt für OTT-Dienste zwingend `.vorEECC_RL2002_21` (`→ .nein`), erst ab `20201221` `.ja`! -/
 theorem art95_dsgvo_lex_specialis_bruecke :
     let keinAusschluss : AusschlussArt1Abs3 :=
       { ausserhalbUnionsrecht := false, oeffentlicheSicherheit := false,
         landesverteidigung := false, staatssicherheit := false,
-        staatlicheStrafverfolgung := false }
+        staatlicheStrafverfolgung := false, erlegtAnbieternVerarbeitungspflichtAuf := false }
     let dsgvoSachl : EuLawLean.DSGVO.SachlicherBereich :=
       { personenbezogen := .ja, verarbeitungsart := .automatisiert }
     let dsgvoRaeuml : EuLawLean.DSGVO.RaeumlicherBereich :=
       { niederlassungInUnion := .ja }
     let telcoEPriv : AnwendungsbereichLageArt1Art3 :=
       { dienstArt := .klassischElektronischerKommunikationsdienst,
-        ottRegime := .nachEECC_RL2018_1972,
         oeffentlichesNetzInUnion := true,
         personenbezogeneDatenOderJuristischePersonTeilnehmer := some true,
         ausschlussArt1Abs3 := keinAusschluss }
+    let ottEPriv : AnwendungsbereichLageArt1Art3 :=
+      { telcoEPriv with dienstArt := .nummernunabhaengigerOTT }
     let basis : LexSpecialisLageArt95DSGVO :=
       { datum := 20250101,
         dsgvoSachlich := dsgvoSachl,
@@ -1011,7 +1251,12 @@ theorem art95_dsgvo_lex_specialis_bruecke :
     dsgvoZusatzpflichtGesperrtArt95
       { basis with ePrivacyBereich := { telcoEPriv with dienstArt := .reinerDienstInformationsgesellschaft } } = .nein ∧
     -- Vor DSGVO-Geltungsbeginn (24. 5. 2018) → keine DSGVO-Kollision (.nein)
-    dsgvoZusatzpflichtGesperrtArt95 { basis with datum := 20180524 } = .nein := by
+    dsgvoZusatzpflichtGesperrtArt95 { basis with datum := 20180524 } = .nein ∧
+    -- Stichtagsgebundene OTT-Bindung: am 1. 1. 2019 (vor EECC 21. 12. 2020) fällt OTT noch nicht
+    -- unter Art. 3 (ottRegimeAmDatum = .vorEECC_RL2002_21 → Art. 95 greift nicht: .nein); ab 21. 12. 2020 .ja
+    ottRegimeAmDatum 20190101 = .vorEECC_RL2002_21 ∧
+    dsgvoZusatzpflichtGesperrtArt95 { basis with datum := 20190101, ePrivacyBereich := ottEPriv } = .nein ∧
+    dsgvoZusatzpflichtGesperrtArt95 { basis with datum := 20201221, ePrivacyBereich := ottEPriv } = .ja := by
   decide
 
 end EuLawLean.ePrivacy
