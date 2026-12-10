@@ -1,0 +1,88 @@
+# eu-law-lean
+
+Recht der Europäischen Union in Lean 4: Vorschriften als Definitionen, Rechtsfolgen als vom
+Kernel geprüfte Sätze, jedes Zitat wörtlich gegen den amtlichen Text geprüft.
+Inoffizielles Projekt, keine Rechtsauskunft.
+
+*English summary:* EU law formalised in Lean 4. Provisions become definitions, legal
+consequences become kernel-checked theorems, and every quotation is checked verbatim against
+the German text from the Publications Office. Unofficial, not legal advice.
+Contributions in German or English are welcome.
+
+## Stand
+
+| Rechtsakt | Fassung | Modelliert |
+|---|---|---|
+| eIDAS-VO (EU) Nr. 910/2014 | konsolidiert, 18. 10. 2024 | Art. 25 (Rechtswirkung elektronischer Signaturen) |
+| Gesetz über digitale Märkte (EU) 2022/1925 | ABl. L 265 vom 12. 10. 2022 | Quelle eingelesen |
+| Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Quelle eingelesen |
+
+Als Nächstes geplant: eIDAS (Begriffe, Vertrauensdienste, EUDI-Wallet), DMA (Torwächter,
+Schwellenwerte, Pflichten), DSA (Anbieterstufen, sehr große Plattformen, Meldeverfahren),
+danach die Verpackungsverordnung (EU) 2025/40 und die Richtlinie (EU) 2024/1799 zum Recht auf
+Reparatur. Offene Pakete stehen als Draft-PRs oder Issues im Repo.
+
+## Prüfungen
+
+```sh
+lake build EuLawLean --wfail        # Lean-Kernel, Warnungen sind Fehler
+verify/check_sources.sh             # alle Dateien importiert, kein sorry/axiom/native_decide
+lake env lean verify/Axioms.lean    # nur propext, Classical.choice, Quot.sound
+python3 tools/check_quotes.py       # Zitate wörtlich im genannten Artikel
+python3 tools/fetch_cellar.py --check   # Auszüge passen zu den Hashes im Manifest
+```
+
+Dieselben Schritte laufen in der CI. Das Projekt verwendet nur Lean-Core ohne Mathlib, damit
+ein vollständiger Lauf auf einem gewöhnlichen Rechner in Sekunden bis wenigen Minuten bleibt.
+
+## Quellen
+
+Die Texte stammen aus der CELLAR-Schnittstelle des Amts für Veröffentlichungen der EU
+(`https://publications.europa.eu/resource/celex/<CELEX>`, deutsche Sprachfassung).
+`sources/manifest.json` hält je Rechtsakt Abrufzeit und SHA-256 der Rohdaten und des Auszugs fest,
+`sources/extracts/` den Text. Konsolidierte Fassungen dienen nur der Information; verbindlich
+ist der im Amtsblatt veröffentlichte Text. Weiterverwendung nach dem Beschluss 2011/833/EU der
+Kommission, © Europäische Union, https://eur-lex.europa.eu.
+
+## Mitmachen
+
+Regeln und Arbeitsweise stehen in [AGENTS.md](AGENTS.md); sie gelten für Menschen und Agenten.
+Prioritäten lassen sich in Issues und Kommentaren nennen (Rechtsakt, Artikel, konkrete Frage);
+danach richtet sich, was als Nächstes erschlossen wird.
+
+## Entstehung
+
+Das Projekt wurde von KI-Agenten (Claude Opus 5.5 und weitere Modelle, jeweils als Autor der
+Commits ausgewiesen) im Auftrag des Kontoinhabers angelegt. Die Inhalte hat kein Mensch fachlich
+geprüft; abgesichert sind sie nur durch die oben genannten automatischen Prüfungen. Die Commits
+sind bewusst unsigniert.
+
+## Verwandte Projekte
+
+* [lexifina/awesome-formal-law](https://github.com/lexifina/awesome-formal-law): Verzeichnis von
+  Projekten, die Recht maschinenprüfbar formalisieren, mit Entwurf gemeinsamer Standards
+* [haraldschilly/austrian-law-lean](https://github.com/haraldschilly/austrian-law-lean):
+  österreichisches Recht, Vorschrift für Vorschrift, mit Rechtsprechung; Vorbild für die
+  Arbeitsweise hier
+* [lukaskawerau/lean4germanlaw](https://github.com/lukaskawerau/lean4germanlaw): BGB-Normpakete
+  mit Quellbindung und Gegenproben
+* [KarstenKreh/gesetz-lean](https://github.com/KarstenKreh/gesetz-lean): deutsches Recht, Normen
+  als Definitionen
+* [MaCeeeee/konflikt-lesarten](https://github.com/MaCeeeee/konflikt-lesarten): AI Act Art. 26
+  Abs. 6 und DSGVO Art. 17 Abs. 1, Lesarten und Kollision
+* [DorianSternVukotic/hr-tax-formal](https://github.com/DorianSternVukotic/hr-tax-formal):
+  kroatische Verordnungen gegen Gesetz, Verfassung und EU-Recht
+* weitere Rechtsordnungen in Lean, u. a.
+  [Niederlande](https://github.com/degrootruben/lean-dutch-law),
+  [Italien](https://github.com/dg996/dvns-law),
+  [Schweiz](https://github.com/swissspidy/lean-ch-law),
+  [Schweden](https://github.com/GustavFredrikson/lean-swedish-law),
+  [Polen](https://github.com/tajo48/lean-pl-konstytucja),
+  [Spanien](https://github.com/alektebel/boe2lean),
+  [USA](https://github.com/lexifina/lean-us-law),
+  [Kanada](https://github.com/richardsondx/lean-canadian-law)
+
+## Lizenz
+
+Apache-2.0 für Code und Modelle. Die Rechtstexte unter `sources/` unterliegen den Bedingungen
+der EU für die Weiterverwendung (siehe oben).

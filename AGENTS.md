@@ -1,0 +1,56 @@
+# AGENTS.md: Arbeitsweise in `eu-law-lean`
+
+Diese Regeln gelten für Menschen und Agenten. Lies die Datei ganz, bevor du anfängst.
+
+## 1. Ziel und Priorisierung
+
+Breite vor Tiefe: Ein Paket deckt die Kernbestimmungen eines Rechtsakts oder Themas ab
+(typisch 10 bis 40 Bestimmungen), schlicht und ehrlich modelliert. Priorität haben Rechtsakte,
+mit denen Menschen und Unternehmen im Alltag zu tun haben. Derzeit in dieser Reihenfolge:
+eIDAS, DMA, DSA, Verpackungsverordnung (EU) 2025/40, Recht auf Reparatur (RL (EU) 2024/1799).
+Prioritäten aus Issues und Kommentaren von Maintainern gehen dieser Liste vor.
+
+## 2. Verbindliche Modellierungsregeln
+
+* **Fassung angeben.** Jede Datei nennt im Kopf den Rechtsakt, die Fassung (Amtsblatt oder
+  konsolidierte Fassung mit Datum) und den CELEX-Schlüssel aus `sources/manifest.json`.
+* **Wörtlich zitieren.** Jede modellierte Bestimmung bekommt ein Zitat
+  `zitat "<CELEX>" "Art. n Abs. m" "<Text>"`. `tools/check_quotes.py` muss es im genannten
+  Artikel finden. Nicht aus dem Gedächtnis zitieren, sondern aus `sources/extracts/`.
+* **Ehrliche Ergebnisse.** `Ergebnis.ja` oder `.nein` nur, wenn die modellierten Vorschriften
+  das Ergebnis bestimmen. Wertungen, unbestimmte Rechtsbegriffe, Ermessen, Tatsachen außerhalb
+  des Modells und nationales Recht führen zu `.offen` oder werden als Parameter übergeben.
+  Nichts erfinden.
+* **Lesarten statt Entscheidungen.** Ist eine Auslegung strittig und nicht durch EuGH-Rechtsprechung
+  geklärt, werden die Lesarten nebeneinander modelliert und benannt.
+* **Nicht-Leerheit.** Zu jeder Regel gehören Beispiele, die sie auslösen und die sie nicht
+  auslösen, sowie Grenzfälle an Schwellenwerten.
+* **Nie `sorry`.** Ist ein Beweis zu schwer, wähle einen schwächeren, aber wahren Satz. Kein
+  `native_decide`, keine eigenen Axiome (`verify/Axioms.lean` prüft das).
+* **Nicht modelliert** steht im Dateikopf: was ausgelassen wurde und warum.
+* Bezeichner und Dokumentation auf Deutsch, mit Umlauten und ß; englische Beiträge sind
+  willkommen, solange sie innerhalb einer Datei einheitlich bleiben.
+
+## 3. Struktur
+
+* `EuLawLean/Grundlagen/`: gemeinsame Typen (`Rechtsakt`, `Zitat`, `Ergebnis`, `Mitgliedstaat`)
+* `EuLawLean/<Rechtsakt>/<Thema>.lean`, Namensraum `EuLawLean.<Rechtsakt>`
+* Jede neue Datei wird in `EuLawLean.lean` importiert.
+* Neue Quellen: `python3 tools/fetch_cellar.py --fetch <CELEX>`; für konsolidierte Fassungen den
+  CELEX mit Datum verwenden (z. B. `02014R0910-20241018`).
+
+## 4. Rechenaufwand
+
+Das Projekt bleibt klein und schnell: nur Lean-Core, keine Mathlib, keine großen generierten
+Dateien im Repo. Während der Arbeit nur die betroffenen Module bauen
+(`lake build EuLawLean.<Rechtsakt>.<Thema>`) und `tools/check_quotes.py` laufen lassen. Die
+vollständige Suite aus dem README läuft einmal vor dem Push. Wird ein Lauf spürbar langsamer,
+ist das ein eigener Fehler und ein eigener PR.
+
+## 5. Beiträge
+
+* Arbeit an einem Paket früh als Draft-PR öffnen, damit andere sehen, was belegt ist.
+* Ein PR pro Paket oder Issue; fachliche Branchnamen (z. B. `dma-torwaechter`).
+* Vor dem Push alle Prüfungen aus dem README lokal grün.
+* Von Agenten erstellte Commits nennen das Modell als Autor und bleiben unsigniert; der
+  PR-Text sagt, dass kein Mensch den Inhalt geprüft hat.
