@@ -23,7 +23,9 @@ derselben Zahl sechs Monate später). `Lesart20.tagZaehltMit` liest Art. 20 Abs.
 der Kenntnis der erste Fristtag ist; die Frist endet dann einen Tag früher. Die Lesarten trennt nur
 der letzte Tag.
 
-Nicht modelliert: die Bearbeitungspflichten nach Art. 20 Abs. 3 bis 5 (Wertungen wie „zeitnah“,
+Nicht modelliert: der persönliche Anwendungsbereich (Online-Plattformen, die nicht nach Art. 19
+als Kleinst- oder Kleinunternehmen ausgenommen sind, wird vorausgesetzt; siehe
+`EuLawLean.DSA.Pflichten`), die Bearbeitungspflichten nach Art. 20 Abs. 3 bis 5 (Wertungen wie „zeitnah“,
 „ausreichende Gründe“), die Zertifizierung von Streitbeilegungsstellen (Art. 21 Abs. 3 bis 9),
 Gebühren und gerichtlicher Rechtsschutz.
 -/
