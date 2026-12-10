@@ -9,6 +9,15 @@ consequences become kernel-checked theorems, and every quotation is checked verb
 the German text from the Publications Office. Unofficial, not legal advice.
 Contributions in German or English are welcome.
 
+## Zentrale Befunde & Loopholes
+
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **27 verifizierte Befunde** über alle 12 Rechtsakte (`W4`: 2 · `W3`: 13 · `W2`: 8 · `W1`: 4; `B1`: 22 Lean-bewiesen, `B2`: 5 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+
+* **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W4`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Bloßer Vorab-Hinweis schließt Durchgangsfahrkarten-Haftung bei getrennten Betreibern vollständig aus.
+* **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W4`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI (im Gegensatz zur harten 2030-Frist für Behörden).
+* **[EU-BEF-009](BEFUNDE.md#eu-bef-009) (`S`/`W3`/`B1`) — Fluggastrechte-VO Art. 5 Abs. 1 c:** Amtssprachen-Divergenz DE (`≤ 240`/`120` Min.) vs. EN/FR (`< 240`/`120` Min.) entscheidet exakt an der Grenze über Art. 7.
+* **[EU-BEF-025](BEFUNDE.md#eu-bef-025) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus- und Schiff-VO sind durch Art. 29 RL (EU) 2015/2302 rechtlich aufgefangen (kein materielles Loophole).
+
 ## Stand
 
 | Rechtsakt | Fassung | Modelliert |
@@ -37,6 +46,7 @@ verify/check_sources.sh             # alle Dateien importiert, kein sorry/axiom/
 lake env lean verify/Axioms.lean    # nur propext, Classical.choice, Quot.sound
 python3 tools/check_quotes.py       # Zitate wörtlich im genannten Artikel
 python3 tools/fetch_cellar.py --check   # Auszüge passen zu den Hashes im Manifest
+python3 tools/check_befunde.py      # Befunde gegen Abnahmekriterien und Lean-Beweise
 ```
 
 Dieselben Schritte laufen in der CI. Das Projekt verwendet nur Lean-Core ohne Mathlib, damit

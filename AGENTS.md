@@ -53,7 +53,8 @@ ist das ein eigener Fehler und ein eigener PR.
 
 * Arbeit an einem Paket früh als Draft-PR öffnen, damit andere sehen, was belegt ist.
 * Ein PR pro Paket oder Issue; fachliche Branchnamen (z. B. `dma-torwaechter`).
-* Vor dem Push alle Prüfungen aus dem README lokal grün.
+* Vor dem Push alle Prüfungen aus dem README lokal grün (einschließlich `python3 tools/check_befunde.py` im Voll-Gate).
+* **Fortschreibungspflicht für Befunde:** Jedes neue Rechtsakt-Paket und jedes Cross-Model-Review prüft systematisch auf juristisch-formale Befunde und Loopholes nach den Kriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md), ergänzt verifizierte `B1`-/`B2`-Befunde in [BEFUNDE.md](BEFUNDE.md) (niemals `B3`-Prüfkandidaten oder bloße Modellierungsvereinfachungen), aktualisiert bei Bedarf die Kennzahlen und Highlights in [README.md](README.md) und weist die Konsistenz über `python3 tools/check_befunde.py` nach.
 * Von Agenten erstellte Commits weisen exakt das schreibende Modell als `--author` mit einer
   `.invalid`-Adresse nach RFC 2606 aus (z. B. `Gemini 4 Neon <gemini-4-neon@noreply.antigravity.invalid>`
   oder `Claude Opus 5.5 <claude-opus-5-5@noreply.anthropic.invalid>` — niemals Sammeladressen
