@@ -7,8 +7,14 @@ import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 # Maschinenverordnung (VO (EU) 2023/1230): Marktüberwachung, Schutzklauselverfahren, formale Nichtkonformität, Sanktionen und Cross-Act-Koordinierung (Art. 43–46, 48–50 VO (EU) 2023/1230)
 
 Rechtsakt: Verordnung (EU) 2023/1230 über Maschinen (Maschinenverordnung), konsolidierte Fassung
-vom 27. 7. 2026 (`02023R1230-20260727`; Erwägungsgründe ausschließlich aus der Amtsblatt-Erstfassung
-`32023R1230`). Ergänzend werden für die Cross-Act-Brücken wörtlich zitiert:
+vom 27. 7. 2026 (`02023R1230-20260727`, inkl. VO (EU) 2024/2748 IMERA-Notfallverfahren Kapitel IVa,
+VO (EU) 2026/1744 Digital-Omnibus zur KI — die DE-Berichtigung `32026R1744R(01)` ABl. L, 2026/90810
+betrifft nur AI Act Art. 6 Abs. 1b und ist im AI-Act-Extrakt bereits enthalten — sowie Berichtigungen
+`32023R1230R(01)` ABl. L 169/35 vom 4. 7. 2023 und `32023R1230R(03)` ABl. L, 2025/90297 vom
+1. 4. 2025; die noch nicht konsolidierte Berichtigung `32023R1230R(05)` ABl. L, 2026/90989 vom
+18. 11. 2026 zu Anhang V Teil A Nr. 1 / Teil B Nr. 1 hat keine Modellwirkung; Erwägungsgründe
+ausschließlich aus der Amtsblatt-Erstfassung `32023R1230`). Ergänzend werden für die
+Cross-Act-Brücken wörtlich zitiert:
 * GPSR (`02023R0988-20260529`) über `EuLawLean.GPSR`,
 * Verbandsklagen-RL (`02020L1828-20260802`, Anhang I Nr. `(8)` GPSR) über `EuLawLean.Verbandsklagen`.
 
@@ -17,14 +23,14 @@ Modelliert:
   - Beurteilung risikobehafteter Produkte (Schutzgüter: Gesundheit und Sicherheit von Personen,
     gegebenenfalls Haustiere und Sachen sowie, soweit anwendbar, Umwelt), Aufforderung zu
     Korrekturmaßnahmen nach Art. 16 Abs. 3 VO (EU) 2019/1020 und Unterrichtung der notifizierten
-    Stelle (Art. 43 Abs. 1);
+    Stelle (Art. 43 Abs. 1) sowie Erledigung bei fristgerechter, wirksamer Korrektur (`.erledigt`);
   - Grenzüberschreitende Mitteilungspflicht (Art. 43 Abs. 2), zwingende Rücknahme, Rückruf,
     Untersagung oder Einschränkung bei Untätigkeit oder fortbestehendem Risiko (Art. 43 Abs. 4)
     samt Ursachenangabe nach Art. 43 Abs. 5 Buchst. a–c (Anhang-III-Mangel, Normenmangel,
     Spezifikationsmangel);
-  - **3-Monats-Einwandsfrist** nach Art. 43 Abs. 7 (beidseitige Grenze `3` vs. `4` Monate):
-    Erhebt weder ein Mitgliedstaat noch die Kommission innerhalb von drei Monaten einen Einwand,
-    gilt die vorläufige nationale Maßnahme als gerechtfertigt;
+  - **3-Monats-Einwandsfrist** nach Art. 43 Abs. 7 (beidseitige Grenze `2` vs. `3` verstrichene
+    volle Monate): Erhebt weder ein Mitgliedstaat noch die Kommission innerhalb von drei Monaten
+    einen Einwand, gilt die vorläufige nationale Maßnahme als gerechtfertigt;
   - Unionsschutzklauselverfahren nach Art. 44 Abs. 1–3 bei Einwänden oder Unionsrechtsbedenken
     der Kommission (Durchführungsbeschluss: gerechtfertigt → unionsweite Beschränkungen aller
     Mitgliedstaaten; ungerechtfertigt → Aufhebungspflicht; bei Normen- oder Spezifikationsmängeln
@@ -36,8 +42,9 @@ Modelliert:
     Art. 48 Abs. 3 (Abs. 4 UAbs. 3) sowie Dringlichkeitsverfahren in äußerster Dringlichkeit
     (Abs. 4 UAbs. 4);
   - **Deutschsprachiger Fehlverweis (`S`/`V`) in Art. 45 Abs. 4 UAbs. 4**: Die deutsche Fassung
-    verweist auf „Artikel 48 Absatz 5“ (bloße Sachverständigenkonsultation ohne
-    Dringlichkeitsverfahren!), während EN („Article 48(4)“) und FR („l’article 48, paragraphe 4“) —
+    verweist auf „Artikel 48 Absatz 5“ (bloße Sachverständigenkonsultation — Verfahrensverweis ins
+    Leere, kein Verweis auf Art. 8 VO (EU) Nr. 182/2011; die sachliche Befugnis steht in Art. 45
+    Abs. 4 UAbs. 4 selbst), während EN („Article 48(4)“) und FR („l’article 48, paragraphe 4“) —
     wie auch Art. 25c Abs. 3 DE — korrekt auf **Art. 48 Abs. 4** (Art. 8 i. V. m. Art. 5
     VO (EU) Nr. 182/2011) verweisen. Modelliert über `LesartArt45Dringlichkeit`.
 * **Art. 46 (Formale Nichtkonformität):**
@@ -51,11 +58,13 @@ Modelliert:
 * **Art. 49–50 (Vertraulichkeit & Sanktionen):**
   - Vertraulichkeitsschutz (Art. 49 Abs. 1 Buchst. a–b) mit Gemeinwohlvorbehalt und gesetzlichem
     Durchbruch für Behördenaustausch, Warnungen und strafrechtliche Informationspflichten (Abs. 3);
-  - Sanktionsauftrag an die Mitgliedstaaten (Art. 50 Abs. 1: wirksam, verhältnismäßig,
-    abschreckend; **fakultative** strafrechtliche Sanktionen bei schweren Verstößen — kein
-    EU-weit harmonisierter Bußgeldrahmen wie in AI Act, CRA oder DORA; konkrete nationale
-    Sanktionshöhe daher ehrlich `.offen`!) sowie Mitteilungsfrist **`20. Oktober 2026`**
-    (Art. 50 Abs. 2, beidseitige Grenze `20261020` vs. `20261021`).
+  - Saubere Trennung von materieller Sanktionskonformität (Art. 50 Abs. 1: wirksam,
+    verhältnismäßig, abschreckend; **fakultative** strafrechtliche Sanktionen bei schweren
+    Verstößen — kein EU-weit harmonisierter Bußgeldrahmen wie in AI Act, CRA oder DORA; konkrete
+    nationale Sanktionshöhe daher ehrlich `.offen`!) und Mitteilungspflicht bis **`20. Oktober
+    2026`** (Art. 50 Abs. 2, unter ausdrücklicher Berücksichtigung von `LesartArt54Auslassungen`
+    und Prüfdatum, da Art. 50 Abs. 2 in Art. 54 Abs. 3 Buchst. b fehlt; eine verspätete Mitteilung
+    macht das materielle Sanktionsregime nach Abs. 1 nicht unionsrechtswidrig).
 * **Cross-Act-Koordinierung (`GPSR` & `Verbandsklagen-RL`):**
   - **Maschinen-VO ↔ GPSR (`EuLawLean.GPSR.kapitelAnwendbarArt2`):** Für Verbraucher-Maschinen
     (z. B. E-Bike ohne Typgenehmigung, 3D-Drucker, elektrisch betriebenes Möbel, Heimwerker-Säge)
@@ -66,8 +75,10 @@ Modelliert:
     VIII (Verbraucher-Rückrufabhilfen Art. 37) als Sicherheitsnetz eingreifen, und bei rein
     gewerblichen Industriemaschinen die GPSR vollständig ausscheidet;
   - **Maschinen-VO ↔ Verbandsklagen-RL (`EuLawLean.Verbandsklagen.vonAnhangIErfasst`):**
-    Weder die Maschinenverordnung (EU) 2023/1230 noch ihre Vorgängerin RL 2006/42/EG ist in
-    Anhang I der Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`) aufgeführt;
+    Dass weder die Maschinenverordnung (EU) 2023/1230 noch ihre Vorgängerin RL 2006/42/EG in
+    Anhang I der Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`) aufgeführt ist, ist
+    anhand des amtlichen Extrakts `sources/extracts/02020L1828-20260802.txt` textbelegt und im
+    Modell als Annahme hinterlegt (nicht direkt aus `EuLawLean.Verbandsklagen` abgeleitet, `B2`);
     EU-Verbandsklagen bei Verbraucher-Maschinen setzen daher (mangels nationaler Ausdehnung nach
     ErwG 18 Verbandsklagen-RL) einen parallelen Verstoß gegen einen Anhang-I-Rechtsakt voraus
     (insb. GPSR Nr. `(8)`, ProdHaftRL Nr. `(1)`, AI Act zweite Nr. `(68)` oder CRA Nr. `(72)`).
@@ -75,7 +86,8 @@ Modelliert:
 Lesarten:
 * `LesartArt45Dringlichkeit`: Zum deutschsprachigen Fehlverweis in Art. 45 Abs. 4 UAbs. 4
   („Artikel 48 Absatz 5“ statt „Artikel 48 Absatz 4“ in EN/FR): `.deWortlautArt48Abs5` bildet den
-  unberichtigten deutschen Wortlaut ab (keine Grundlage für sofort geltende Durchführungsrechtsakte),
+  unberichtigten deutschen Wortlaut ab (Verfahrensverweis ins Leere, kein Verweis auf Art. 8
+  VO (EU) Nr. 182/2011; die sachliche Befugnis steht in Art. 45 Abs. 4 UAbs. 4 selbst),
   `.enFrSystematischArt48Abs4` legt nach einheitlicher Unionsauslegung (EN/FR, ErwG 77, Art. 25c
   Abs. 3) Art. 48 Abs. 4 (Art. 8 i. V. m. Art. 5 VO (EU) Nr. 182/2011) zugrunde.
 
@@ -130,8 +142,9 @@ def art45_1 : Zitat := zitat "02023R1230-20260727" "Art. 45 Abs. 1"
   Art des Risikos angemessenen Frist zurückzurufen."
 
 /-- **Deutschsprachige Sprachabweichung / Fehlverweis (`S`/`V`)**: Verweist in DE auf „Artikel 48
-    Absatz 5“ (Sachverständigenkonsultation), während EN („Article 48(4)“) und FR („l’article 48,
-    paragraphe 4“) auf Art. 48 Abs. 4 (Dringlichkeitsverfahren nach Art. 8 VO 182/2011) verweisen! -/
+    Absatz 5“ (Sachverständigenkonsultation — Verfahrensverweis ins Leere, kein Verweis auf Art. 8
+    VO (EU) Nr. 182/2011; die sachliche Befugnis steht in Art. 45 Abs. 4 UAbs. 4 selbst), während
+    EN („Article 48(4)“) und FR („l’article 48, paragraphe 4“) auf Art. 48 Abs. 4 verweisen! -/
 def art45_4_uabs4_fehlverweisDE : Zitat := zitat "02023R1230-20260727" "Art. 45 Abs. 4 UAbs. 4"
   "In hinreichend begründeten Fällen äußerster Dringlichkeit im Zusammenhang mit dem Schutz der \
   Sicherheit und Gesundheit von Personen erlässt die Kommission gemäß dem in Artikel 48 Absatz 5 \
@@ -213,11 +226,16 @@ def einwandsfristArt43Abs7Monate : Nat := 3
 inductive SchutzmassnahmeStatusArt43_44 where
   /-- Kein Risiko festgestellt: kein Eingriff nach Art. 43. -/
   | keinEingriff
-  /-- Art. 43 Abs. 1 UAbs. 2: Aufforderung an den Wirtschaftsakteur zu Korrekturmaßnahmen. -/
+  /-- Art. 43 Abs. 1 UAbs. 2: Aufforderung an den Wirtschaftsakteur zu Korrekturmaßnahmen
+      (Korrektur steht noch aus oder Frist läuft noch). -/
   | korrekturAufforderungAnAkteur
+  /-- Art. 43 Abs. 1 UAbs. 2 / Abs. 4 e contrario: Der Wirtschaftsakteur hat fristgerecht wirksame
+      Korrekturmaßnahmen ergriffen und Risiko/Nichtkonformität beseitigt; das Verfahren ist erledigt. -/
+  | erledigt
   /-- Art. 43 Abs. 4: Zwingende Rücknahme, Rückruf, Untersagung oder Einschränkung (vorläufig). -/
   | vorlaeufigeNationaleMassnahme
-  /-- Art. 43 Abs. 7: Fristablauf (> 3 Monate) ohne Einwand → Maßnahme gilt als gerechtfertigt. -/
+  /-- Art. 43 Abs. 7: Fristablauf (≥ 3 verstrichene volle Monate) ohne Einwand → Maßnahme gilt als
+      gerechtfertigt. -/
   | giltAlsGerechtfertigtOhneEinwand
   /-- Art. 44 Abs. 1–2: Unionsschutzklauselverfahren der Kommission (Einwand oder Bedenken). -/
   | unionsschutzklauselPruefung
@@ -237,7 +255,7 @@ structure MarktueberwachungsLageArt43 where
       ergriffen und Risiko/Nichtkonformität beseitigt? -/
   wirksameKorrekturFristgerecht : Option Bool
   /-- Verstrichene volle Monate seit Zugang der Mitteilung nach Art. 43 Abs. 4 bei Kommission
-      und Mitgliedstaaten. -/
+      und Mitgliedstaaten (bei `≥ 3` ist die Dreimonatsfrist des Art. 43 Abs. 7 abgelaufen). -/
   monateSeitMitteilungArt43Abs4 : Nat
   /-- Wurde von einem Mitgliedstaat oder der Kommission ein Einwand erhoben oder bestehen
       Unionsrechtsbedenken der Kommission (Art. 44 Abs. 1)? -/
@@ -257,11 +275,11 @@ def bewerteMarktueberwachungArt43_45 (m : MarktueberwachungsLageArt43) :
       | some false =>
           match m.wirksameKorrekturFristgerecht with
           | none => .korrekturAufforderungAnAkteur
-          | some true => .korrekturAufforderungAnAkteur
+          | some true => .erledigt
           | some false =>
               if m.einwandOderKommissionsbedenken then
                 .unionsschutzklauselPruefung
-              else if m.monateSeitMitteilungArt43Abs4 > einwandsfristArt43Abs7Monate then
+              else if m.monateSeitMitteilungArt43Abs4 ≥ einwandsfristArt43Abs7Monate then
                 .giltAlsGerechtfertigtOhneEinwand
               else
                 .vorlaeufigeNationaleMassnahme
@@ -292,8 +310,8 @@ def folgeKommissionsbeschlussArt44
 
 /-- Sprachfassungslesart zum deutschsprachigen Fehlverweis in **Art. 45 Abs. 4 UAbs. 4**:
     * `deWortlautArt48Abs5`: Der deutsche Wortlaut verweist auf Art. 48 Abs. 5
-      (Sachverständigenkonsultation), der kein Dringlichkeitsverfahren nach Art. 8 VO 182/2011
-      enthält.
+      (Sachverständigenkonsultation) — Verfahrensverweis ins Leere, kein Verweis auf Art. 8
+      VO (EU) Nr. 182/2011 (die sachliche Befugnis steht in Art. 45 Abs. 4 UAbs. 4 selbst).
     * `enFrSystematischArt48Abs4`: Englische („Article 48(4)“) und französische („l’article 48,
       paragraphe 4“) Fassung sowie Systematik (ErwG 77, Art. 25c Abs. 3) verweisen korrekt auf
       Art. 48 Abs. 4 (Art. 8 i. V. m. Art. 5 VO (EU) Nr. 182/2011). -/
@@ -302,8 +320,9 @@ inductive LesartArt45Dringlichkeit where
   | enFrSystematischArt48Abs4
 deriving DecidableEq, Repr
 
-/-- Ermöglicht der in Art. 45 Abs. 4 UAbs. 4 in Bezug genommene Absatz des Art. 48 den Erlass
-    eines sofort geltenden Durchführungsrechtsakts nach Art. 8 VO (EU) Nr. 182/2011? -/
+/-- Verweist der in Art. 45 Abs. 4 UAbs. 4 in Bezug genommene Absatz des Art. 48 auf das
+    Dringlichkeitsverfahren nach Art. 8 VO (EU) Nr. 182/2011 (unbeschadet der in Art. 45 Abs. 4
+    UAbs. 4 selbst normierten sachlichen Erlassbefugnis)? -/
 def art45DringlichkeitsverfahrenGedeckt
     (lesart : LesartArt45Dringlichkeit)
     (aeussersteDringlichkeitGesundheitSicherheit : Option Bool) : Ergebnis :=
@@ -373,29 +392,67 @@ def offenlegungZulaessigArt49
   else
     vonOption offenlegungImOeffentlichenInteresse
 
-/-- Art. 50 Abs. 1–2: Prüft die Unionsrechtskonformität der mitgliedstaatlichen Sanktionsregelung.
+/-- Art. 50 Abs. 1–2: Sachverhalt des mitgliedstaatlichen Sanktionsregimes.
     * **Kein EU-weiter Bußgeldrahmen:** Anders als AI Act (Art. 99), CRA (Art. 64) oder DSGVO
       (Art. 83) legt Art. 50 keine unionsweiten Prozentsätze oder Euro-Obergrenzen fest.
     * **Fakultative Kriminalisierung:** Strafrechtliche Sanktionen für schwere Verstöße *können*
       vorgesehen werden („können ... vorsehen“), sind aber unionsrechtlich nicht zwingend.
-    * **Mitteilungsfrist:** `20. Oktober 2026` (`20261020`, Art. 50 Abs. 2). -/
+    * **Trennung von Abs. 1 und Abs. 2:** Eine verspätete oder unterbliebene Mitteilung an die
+      Kommission (Art. 50 Abs. 2) macht das materielle Sanktionsregime (Art. 50 Abs. 1) nicht
+      unionsrechtswidrig; zudem hängt die zeitliche Anwendbarkeit des Art. 50 Abs. 2 von
+      `LesartArt54Auslassungen` ab, da Art. 54 Abs. 3 Buchst. b nur Art. 50 Abs. 1 nennt. -/
 structure SanktionsRegimeArt50 where
   /-- Sind die nationalen Sanktionen wirksam, verhältnismäßig und abschreckend (Art. 50 Abs. 1)? -/
   wirksamVerhaeltnismaessigAbschreckend : Option Bool
   /-- Sieht der Mitgliedstaat bei schweren Verstößen strafrechtliche Sanktionen vor (fakultativ)? -/
   strafrechtBeiSchwerenVerstoessen : Bool
-  /-- Datum der Mitteilung an die Kommission (Art. 50 Abs. 2; fristgerecht bei `≤ 20261020`). -/
-  mitteilungsdatum : DatumZahl
+  /-- Datum der Mitteilung an die Kommission nach Art. 50 Abs. 2 (`none` = noch nicht mitgeteilt;
+      fristgerecht bei `some d` mit `d ≤ 20261020`). -/
+  mitteilungsdatum : Option DatumZahl
 deriving DecidableEq, Repr
 
-def sanktionsMitteilungFristgerechtArt50Abs2 (mitteilungsdatum : DatumZahl) : Bool :=
-  mitteilungsdatum ≤ stichtagSanktionen
+/-- Status der Mitteilungspflicht nach Art. 50 Abs. 2 am `pruefdatum` unter der gewählten
+    Auslegungslesart zu Art. 54 Abs. 3 (`LesartArt54Auslassungen`). -/
+inductive MitteilungsStatusArt50Abs2 where
+  /-- Art. 50 Abs. 2 ist am `pruefdatum` nach der gewählten Art.-54-Lesart noch nicht anwendbar
+      (unter `.strengerWortlautArt54` bis einschl. `19. Januar 2027`, unter
+      `.systematischTerminVorziehend` bis einschl. `19. Oktober 2026`). -/
+  | nochNichtAnwendbar
+  /-- Mitteilung bis spätestens `20. Oktober 2026` fristgerecht erfolgt. -/
+  | fristgerechtErfuellt
+  /-- Art. 50 Abs. 2 ist anwendbar, die Frist (`20. Oktober 2026`) läuft am `pruefdatum` aber
+      noch und eine Mitteilung steht noch aus. -/
+  | fristLaeuftNoch
+  /-- Art. 50 Abs. 2 ist anwendbar und die Frist (`20. Oktober 2026`) wurde versäumt. -/
+  | fristVersaeumt
+deriving DecidableEq, Repr
 
-def sanktionsRegimeUnionsrechtskonformArt50 (s : SanktionsRegimeArt50) : Ergebnis :=
-  if !sanktionsMitteilungFristgerechtArt50Abs2 s.mitteilungsdatum then
-    .nein
-  else
-    vonOption s.wirksamVerhaeltnismaessigAbschreckend
+/-- Art. 50 Abs. 1: Materielle Unionsrechtskonformität der mitgliedstaatlichen
+    Sanktionsvorschriften (unabhängig von der Mitteilungspflicht nach Abs. 2 und unabhängig von
+    der fakultativen Kriminalisierung). -/
+def sanktionsRegimeMateriellKonformArt50Abs1 (s : SanktionsRegimeArt50) : Ergebnis :=
+  vonOption s.wirksamVerhaeltnismaessigAbschreckend
+
+/-- Art. 50 Abs. 2 i. V. m. Art. 54 Abs. 2–3: Prüft die Mitteilungspflicht am `pruefdatum` unter
+    ausdrücklicher Berücksichtigung von `lesart54`. Am `21. Oktober 2026` greift Abs. 2 unter
+    `.strengerWortlautArt54` noch nicht (`.nochNichtAnwendbar`), unter
+    `.systematischTerminVorziehend` hingegen schon. -/
+def pruefeSanktionsMitteilungArt50Abs2
+    (lesart54 : LesartArt54Auslassungen)
+    (pruefdatum : DatumZahl)
+    (s : SanktionsRegimeArt50) : MitteilungsStatusArt50Abs2 :=
+  match regelungsblockAnwendbar lesart54 .deWortlautAbStichtag none pruefdatum
+      .sanktionenMitteilungArt50Abs2 with
+  | .ja =>
+      match s.mitteilungsdatum with
+      | some d =>
+          if d ≤ stichtagSanktionen then .fristgerechtErfuellt
+          else if pruefdatum ≤ stichtagSanktionen then .fristLaeuftNoch
+          else .fristVersaeumt
+      | none =>
+          if pruefdatum ≤ stichtagSanktionen then .fristLaeuftNoch
+          else .fristVersaeumt
+  | _ => .nochNichtAnwendbar
 
 /-- Konkrete Sanktionshöhe im Einzelfall nach Art. 50 Maschinen-VO: Da Art. 50 die Ausgestaltung
     vollständig dem nationalen Recht überlässt, bleibt die konkrete Sanktion unionsrechtlich
@@ -407,28 +464,41 @@ def konkreteNationaleSanktionBestimmtDurchArt50 (_ms : Mitgliedstaat) : Ergebnis
 
 /-- Bildet eine Maschine (im Anwendungsbereich der Maschinen-VO als Harmonisierungsrechtsvorschrift
     i. S. v. Art. 3 Nr. 27 GPSR via Anhang I VO 2019/1020 und Art. 51 Abs. 2 Maschinen-VO) auf einen
-    `EuLawLean.GPSR.GeltungsSachverhaltGPSR` ab. -/
+    `EuLawLean.GPSR.GeltungsSachverhaltGPSR` ab.
+    Fest gesetzt sind ausschließlich die normativen Strukturmerkmale einer Maschine im
+    Anwendungsbereich der Maschinen-VO (`istGegenstand := true`,
+    `unterliegtHarmonisierungArt3Nr27 := true`); alle fallabhängigen Sachverhaltsmerkmale
+    (`verbraucherbezug`, `aufUnionsmarktBereitgestelltOderAusgerichtet`, `ausschlussAbs2`,
+    `zustandAbs3`, `risikoDurchMaschinenVOAbgedeckt` und
+    `spezifischeBestimmungMitSelbemZielInMaschinenVO`) werden explizit parametrisiert. -/
 def maschineAlsGpsrSachverhalt
     (verbraucherbezug : EuLawLean.GPSR.VerbraucherbezugArt3Nr1)
+    (aufUnionsmarktBereitgestelltOderAusgerichtet : Option Bool)
+    (ausschlussAbs2 : EuLawLean.GPSR.AusschlussArt2Abs2)
+    (zustandAbs3 : EuLawLean.GPSR.ProduktZustandArt2Abs3)
     (risikoDurchMaschinenVOAbgedeckt : Option Bool)
     (spezifischeBestimmungMitSelbemZielInMaschinenVO : Option Bool) :
     EuLawLean.GPSR.GeltungsSachverhaltGPSR where
   istGegenstand := true
   verbraucherbezug := verbraucherbezug
-  aufUnionsmarktBereitgestelltOderAusgerichtet := some true
-  ausschlussAbs2 := .keiner
-  zustandAbs3 := .neu
+  aufUnionsmarktBereitgestelltOderAusgerichtet := aufUnionsmarktBereitgestelltOderAusgerichtet
+  ausschlussAbs2 := ausschlussAbs2
+  zustandAbs3 := zustandAbs3
   unterliegtHarmonisierungArt3Nr27 := true
   risikoDurchHarmonisierungAbgedeckt := risikoDurchMaschinenVOAbgedeckt
   spezifischeBestimmungMitSelbemZiel := spezifischeBestimmungMitSelbemZielInMaschinenVO
 
 /-- Status eines Rechtsakts im Anhang I der Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`)
-    im Vergleich zur Maschinenverordnung (EU) 2023/1230. -/
+    im Vergleich zur Maschinenverordnung (EU) 2023/1230.
+    Hinweis (`B2`): Dass weder VO (EU) 2023/1230 noch RL 2006/42/EG in Anhang I der
+    Verbandsklagen-RL stehen, ist anhand des amtlichen Extrakts
+    `sources/extracts/02020L1828-20260802.txt` textbelegt und wird hier als ausdrückliche Annahme
+    modelliert (nicht direkt aus `EuLawLean.Verbandsklagen` abgeleitet). -/
 inductive VerbandsklageWegVerbraucherMaschine where
   /-- Direkte Verbandsklage wegen eines reinen Verstoßes gegen VO (EU) 2023/1230:
-      Nach Anhang I der RL (EU) 2020/1828 (`02020L1828-20260802`) unionsrechtlich **nicht**
-      vorgesehen (weder VO (EU) 2023/1230 noch RL 2006/42/EG in Anhang I gelistet; etwaige
-      nationale Ausdehnung nach ErwG 18 bleibt `.offen`). -/
+      Textbelegte Annahme auf Basis von Anhang I RL (EU) 2020/1828 (`02020L1828-20260802`) —
+      weder VO (EU) 2023/1230 noch RL 2006/42/EG ist gelistet (etwaige nationale Ausdehnung nach
+      ErwG 18 bleibt außerhalb des Unionsrechtsmodells). -/
   | nichtDirektInAnhangI
   /-- Indirekte Verbandsklage eröffnet, weil derselbe Lebenssachverhalt zugleich einen in Anhang I
       RL (EU) 2020/1828 gelisteten Rechtsakt verletzt (z. B. GPSR Nr. `(8)`, ProdHaftRL Nr. `(1)`,
@@ -437,8 +507,12 @@ inductive VerbandsklageWegVerbraucherMaschine where
 deriving DecidableEq, Repr
 
 /-- Bestimmt für eine Verbraucher-Maschine, ob ein Verstoß am `stichtag` eine EU-Verbandsklage
-    nach RL (EU) 2020/1828 eröffnet (Verifikation gegen `EuLawLean.Verbandsklagen.vonAnhangIErfasst`
-    sowie GPSR Nr. `(8)` aus `02020L1828-20260802`). -/
+    nach RL (EU) 2020/1828 eröffnet.
+    Transparenzhinweis (`B2`): Das Fehlen der Maschinen-VO (und der RL 2006/42/EG) in Anhang I
+    RL (EU) 2020/1828 ist textbelegt (`sources/extracts/02020L1828-20260802.txt`) als Annahme
+    modelliert und nicht direkt aus `EuLawLean.Verbandsklagen` abgeleitet; über
+    `EuLawLean.Verbandsklagen.vonAnhangIErfasst` werden hingegen die flankierenden dort
+    formalisierten Anhang-I-Rechtsakte geprüft (ergänzt um die textbelegte GPSR Nr. `(8)`). -/
 def verbandsklageFuerVerbraucherMaschine
     (stichtag : DatumZahl)
     (flankierenderGpsrVerstoss : Bool)
@@ -459,21 +533,27 @@ def verbandsklageFuerVerbraucherMaschine
 
 /-! ### 4.1 Marktüberwachung (Art. 43–46) und deutschsprachiger Fehlverweis Art. 45 Abs. 4 UAbs. 4 -/
 
-/-- **Beidseitige 3-Monats-Einwandsgrenze nach Art. 43 Abs. 7** (`3` vs. `4` Monate):
-    Nach genau `3` Monaten ist die Maßnahme noch vorläufig; ab dem `4.` Monat ohne Einwand gilt sie
-    als gerechtfertigt; ein rechtzeitiger Einwand löst das Unionsschutzklauselverfahren nach Art. 44
-    aus. -/
+/-- **Beidseitige 3-Monats-Einwandsgrenze nach Art. 43 Abs. 7** (`2` vs. `3` verstrichene volle
+    Monate) sowie Erledigung nach wirksamer Korrektur (`.erledigt`):
+    Bei `2` verstrichenen vollen Monaten läuft die Dreimonatsfrist noch (vorläufige Maßnahme); mit
+    Ablauf von `3` vollen Monaten ohne Einwand gilt die Maßnahme als gerechtfertigt; ein
+    rechtzeitiger Einwand löst das Unionsschutzklauselverfahren nach Art. 44 aus; bei fristgerechter
+    wirksamer Korrektur ist das Verfahren `.erledigt`. -/
 theorem grenze_art43_abs7_dreiMonate :
-    bewerteMarktueberwachungArt43_45 ⟨some true, some false, some false, 3, false⟩ =
+    bewerteMarktueberwachungArt43_45 ⟨some true, some false, some false, 2, false⟩ =
       .vorlaeufigeNationaleMassnahme ∧
-    bewerteMarktueberwachungArt43_45 ⟨some true, some false, some false, 4, false⟩ =
+    bewerteMarktueberwachungArt43_45 ⟨some true, some false, some false, 3, false⟩ =
       .giltAlsGerechtfertigtOhneEinwand ∧
     bewerteMarktueberwachungArt43_45 ⟨some true, some false, some false, 2, true⟩ =
       .unionsschutzklauselPruefung ∧
+    bewerteMarktueberwachungArt43_45 ⟨some true, some false, some true, 0, false⟩ =
+      .erledigt ∧
+    bewerteMarktueberwachungArt43_45 ⟨some true, some false, none, 0, false⟩ =
+      .korrekturAufforderungAnAkteur ∧
     bewerteMarktueberwachungArt43_45 ⟨some true, some true, none, 0, false⟩ =
       .eingriffTrotzKonformitaetArt45 ∧
     bewerteMarktueberwachungArt43_45 ⟨none, some false, some false, 0, false⟩ = .offen :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem art44_kommissionsbeschluss_zeugen :
     folgeKommissionsbeschlussArt44 true .mangelHarmonisierteNorm =
@@ -485,10 +565,12 @@ theorem art44_kommissionsbeschluss_zeugen :
   ⟨rfl, rfl, rfl⟩
 
 /-- **Deutschsprachiger Fehlverweis (`S`/`V`) in Art. 45 Abs. 4 UAbs. 4**:
-    Nach dem deutschen Wortlaut („Artikel 48 Absatz 5“) besteht keine Rechtsgrundlage für einen
-    sofort geltenden Dringlichkeits-Durchführungsrechtsakt (`.nein`), während die englische und
-    französische Fassung („Article 48(4)“ / „article 48, paragraphe 4“) bei äußerster Dringlichkeit
-    das Dringlichkeitsverfahren des Art. 8 VO (EU) Nr. 182/2011 eröffnen (`.ja`). -/
+    Nach dem deutschen Wortlaut („Artikel 48 Absatz 5“) geht der Verfahrensverweis ins Leere —
+    es fehlt der Verweis auf Art. 8 VO (EU) Nr. 182/2011 (die sachliche Befugnis steht in Art. 45
+    Abs. 4 UAbs. 4 selbst), sodass das Dringlichkeitsverfahren über die verwiesene Norm nicht
+    gedeckt ist (`.nein`), während die englische und französische Fassung („Article 48(4)“ /
+    „article 48, paragraphe 4“) bei äußerster Dringlichkeit das Dringlichkeitsverfahren des Art. 8
+    VO (EU) Nr. 182/2011 eröffnen (`.ja`). -/
 theorem art45_abs4_fehlverweis_de_vs_enFr :
     art45DringlichkeitsverfahrenGedeckt .deWortlautArt48Abs5 (some true) = .nein ∧
     art45DringlichkeitsverfahrenGedeckt .enFrSystematischArt48Abs4 (some true) = .ja ∧
@@ -506,16 +588,36 @@ theorem art46_formaleNichtkonformitaet_zeugen :
 
 /-! ### 4.2 Sanktionen (Art. 50) & Vertraulichkeit (Art. 49) -/
 
-/-- **Beidseitige Fristgrenze für die Sanktionsmitteilung nach Art. 50 Abs. 2**
-    (`20. Oktober 2026` vs. `21. Oktober 2026`), Fakultativität des Strafrechts sowie ehrliches
-    `.offen` für nationale Sanktionshöhen. -/
+/-- **Trennung von materieller Sanktionskonformität (Art. 50 Abs. 1) und Mitteilungspflicht
+    (Art. 50 Abs. 2) samt `LesartArt54Auslassungen`:**
+    1. Eine verspätete Mitteilung (`20261021`) macht das materielle Sanktionsregime nach Abs. 1
+       **nicht** unionsrechtswidrig (`.ja`), und strafrechtliche Sanktionen bleiben fakultativ;
+    2. Am `21. Oktober 2026` greift Art. 50 Abs. 2 unter `.strengerWortlautArt54` noch nicht
+       (`.nochNichtAnwendbar`), unter `.systematischTerminVorziehend` hingegen schon
+       (`.fristgerechtErfuellt` bei `20261020`, `.fristVersaeumt` bei `20261021`);
+    3. Unter `.strengerWortlautArt54` kippt Art. 50 Abs. 2 erst an der Vollanwendungsgrenze
+       `20270119` vs. `20270120`;
+    4. Konkrete nationale Sanktionshöhen bleiben unionsrechtlich ehrlich `.offen`. -/
 theorem grenze_art50_sanktionen :
-    sanktionsRegimeUnionsrechtskonformArt50 ⟨some true, false, 20261020⟩ = .ja ∧
-    sanktionsRegimeUnionsrechtskonformArt50 ⟨some true, true, 20261020⟩ = .ja ∧
-    sanktionsRegimeUnionsrechtskonformArt50 ⟨some true, true, 20261021⟩ = .nein ∧
-    sanktionsRegimeUnionsrechtskonformArt50 ⟨none, false, 20261020⟩ = .offen ∧
+    let regimeFristgerecht : SanktionsRegimeArt50 := ⟨some true, false, some 20261020⟩
+    let regimeVerspaetet : SanktionsRegimeArt50 := ⟨some true, true, some 20261021⟩
+    sanktionsRegimeMateriellKonformArt50Abs1 regimeFristgerecht = .ja ∧
+    sanktionsRegimeMateriellKonformArt50Abs1 regimeVerspaetet = .ja ∧
+    sanktionsRegimeMateriellKonformArt50Abs1 ⟨none, false, some 20261020⟩ = .offen ∧
+    pruefeSanktionsMitteilungArt50Abs2 .systematischTerminVorziehend 20261021 regimeFristgerecht =
+      .fristgerechtErfuellt ∧
+    pruefeSanktionsMitteilungArt50Abs2 .systematischTerminVorziehend 20261021 regimeVerspaetet =
+      .fristVersaeumt ∧
+    pruefeSanktionsMitteilungArt50Abs2 .strengerWortlautArt54 20261021 regimeVerspaetet =
+      .nochNichtAnwendbar ∧
+    pruefeSanktionsMitteilungArt50Abs2 .strengerWortlautArt54 20270119 regimeVerspaetet =
+      .nochNichtAnwendbar ∧
+    pruefeSanktionsMitteilungArt50Abs2 .strengerWortlautArt54 20270120 regimeVerspaetet =
+      .fristVersaeumt ∧
+    pruefeSanktionsMitteilungArt50Abs2 .systematischTerminVorziehend 20261020 ⟨some true, false, none⟩ =
+      .fristLaeuftNoch ∧
     konkreteNationaleSanktionBestimmtDurchArt50 .DE = .offen :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem art49_vertraulichkeit_zeugen :
     offenlegungZulaessigArt49 true true (some false) = .ja ∧
@@ -527,10 +629,11 @@ theorem art49_vertraulichkeit_zeugen :
 /-! ### 4.3 Cross-Act-Beweise zu GPSR (VO 2023/988) und Verbandsklagen-RL (RL 2020/1828) -/
 
 /-- **Cross-Act-Theorem Maschinen-VO ↔ GPSR (Sicherheitsnetz für Verbraucher-Maschinen):**
-    Für eine Verbraucher-Maschine (z. B. E-Bike ohne Typgenehmigung, 3D-Drucker oder elektrisch
-    betriebenes Möbel) im Anwendungsbereich der Maschinen-VO:
-    1. GPSR Kapitel IIa (Notfallverfahren), III Abschnitt 1 (Herstellerpflichten) und V
-       (Marktüberwachung) sind durch Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR verdrängt (`.nein`);
+    Für eine neue, auf dem Unionsmarkt bereitgestellte Verbraucher-Maschine ohne GPSR-Bereichsausnahme
+    (z. B. E-Bike ohne Typgenehmigung, 3D-Drucker oder elektrisch betriebenes Möbel) im
+    Anwendungsbereich der Maschinen-VO:
+    1. GPSR Kapitel IIa (Notfallverfahren), III Abschnitt 1 (Herstellerpflichten, einschl. Art. 13)
+       und V (Marktüberwachung) sind durch Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR verdrängt (`.nein`);
     2. GPSR Kapitel II greift nur für nicht von der Maschinen-VO abgedeckte Restrisiken;
     3. GPSR Kapitel IV (Online-Marktplätze Art. 22) und Kapitel VIII (Verbraucher-Rückrufabhilfen
        Art. 37) greifen mangels entsprechender Vorschriften in der Maschinen-VO als Sicherheitsnetz
@@ -538,9 +641,11 @@ theorem art49_vertraulichkeit_zeugen :
     4. Für eine rein gewerbliche Industriemaschine greift die GPSR überhaupt nicht (`.nein`). -/
 theorem cross_act_maschinen_und_gpsr_sicherheitsnetz :
     let verbraucherMaschine :=
-      maschineAlsGpsrSachverhalt .fuerVerbraucherBestimmt (some true) (some false)
+      maschineAlsGpsrSachverhalt .fuerVerbraucherBestimmt (some true) .keiner .neu
+        (some true) (some false)
     let gewerbeMaschine :=
-      maschineAlsGpsrSachverhalt .reinGewerblichOhneVerbrauchernutzung (some true) (some false)
+      maschineAlsGpsrSachverhalt .reinGewerblichOhneVerbrauchernutzung (some true) .keiner .neu
+        (some true) (some false)
     EuLawLean.GPSR.kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelIIa verbraucherMaschine = .nein ∧
     EuLawLean.GPSR.kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelIIIAbschnitt1 verbraucherMaschine = .nein ∧
     EuLawLean.GPSR.kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelV verbraucherMaschine = .nein ∧
@@ -552,11 +657,12 @@ theorem cross_act_maschinen_und_gpsr_sicherheitsnetz :
 
 /-- **Cross-Act-Theorem Maschinen-VO ↔ Verbandsklagen-RL (`02020L1828-20260802`):**
     Ein isolierter Verstoß gegen die Maschinenverordnung (EU) 2023/1230 eröffnet unionsrechtlich
-    **keine** Verbandsklage nach RL (EU) 2020/1828 (weder VO 2023/1230 noch RL 2006/42/EG sind in
-    Anhang I gelistet); kollektiver Rechtsschutz greift erst indirekt über flankierende
-    Anhang-I-Rechtsakte wie **GPSR Nr. `(8)`**, **ProdHaftRL Nr. `(1)`** (ab `20261209`),
-    **AI Act zweite Nr. `(68)`** (ab `20260802`) oder **CRA Nr. `(72)`** (ab `20271211`, Grenze
-    `20271210` vs. `20271211`). -/
+    **keine** Verbandsklage nach RL (EU) 2020/1828 (textbelegte Annahme auf Basis von
+    `sources/extracts/02020L1828-20260802.txt`, nicht direkt aus `EuLawLean.Verbandsklagen`
+    abgeleitet, `B2`: weder VO 2023/1230 noch RL 2006/42/EG stehen in Anhang I); kollektiver
+    Rechtsschutz greift erst indirekt über flankierende Anhang-I-Rechtsakte wie **GPSR Nr. `(8)`**,
+    **ProdHaftRL Nr. `(1)`** (ab `20261209`), **AI Act zweite Nr. `(68)`** (ab `20260802`) oder
+    **CRA Nr. `(72)`** (ab `20271211`, Grenze `20271210` vs. `20271211`). -/
 theorem cross_act_maschinen_und_verbandsklagen :
     verbandsklageFuerVerbraucherMaschine 20270120 false none = .nichtDirektInAnhangI ∧
     verbandsklageFuerVerbraucherMaschine 20270120 true none = .indirektUeberFlankierendenAnhangIAkt ∧

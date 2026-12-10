@@ -11,9 +11,14 @@ import EuLawLean.Produkthaftung.HaftungUndBeweislast
 # Maschinenverordnung (VO (EU) 2023/1230): Wirtschaftsakteure, wesentliche Veränderung, Konformitätsbewertung, IMERA-Notfallverfahren und Cross-Act-Brücken (Art. 10–25e, Anhang III 1.1.9 & 1.2.1, Anhang VII)
 
 Rechtsakt: Verordnung (EU) 2023/1230 über Maschinen (Maschinenverordnung), konsolidierte Fassung
-vom 27. 7. 2026 (`02023R1230-20260727`, inkl. VO (EU) 2024/2748 IMERA-Notfallverfahren Kapitel IVa
-und VO (EU) 2026/1744 Digital-Omnibus zur KI; Erwägungsgründe ausschließlich aus der
-Amtsblatt-Erstfassung `32023R1230`). Ergänzend werden für die Cross-Act-Brücken wörtlich zitiert:
+vom 27. 7. 2026 (`02023R1230-20260727`, inkl. VO (EU) 2024/2748 IMERA-Notfallverfahren Kapitel IVa,
+VO (EU) 2026/1744 Digital-Omnibus zur KI — die DE-Berichtigung `32026R1744R(01)` ABl. L, 2026/90810
+betrifft nur AI Act Art. 6 Abs. 1b und ist im AI-Act-Extrakt bereits enthalten — sowie Berichtigungen
+`32023R1230R(01)` ABl. L 169/35 vom 4. 7. 2023 und `32023R1230R(03)` ABl. L, 2025/90297 vom
+1. 4. 2025; die noch nicht konsolidierte Berichtigung `32023R1230R(05)` ABl. L, 2026/90989 vom
+18. 11. 2026 zu Anhang V Teil A Nr. 1 / Teil B Nr. 1 hat keine Modellwirkung; Erwägungsgründe
+ausschließlich aus der Amtsblatt-Erstfassung `32023R1230`). Ergänzend werden für die
+Cross-Act-Brücken wörtlich zitiert:
 * KI-VO / AI Act (`02024R1689-20260727`, Art. 2 Abs. 2 und Anhang I Abschnitt B Nr. 21),
 * CRA (`02024R2847-20241120`) über `EuLawLean.CRA`,
 * GPSR (`02023R0988-20260529`) über `EuLawLean.GPSR`,
@@ -26,7 +31,8 @@ Modelliert:
     Jahre), Quellcode-Herausgabe an Behörden auf begründeten Antrag bei Erforderlichkeit (Abs. 3
     Satz 2), digitale Betriebsanleitung mit 10-Jahres-Online-Verfügbarkeit (Abs. 7 Buchst. c),
     kostenlose Papierfassung innerhalb **eines Monats** auf Verlangen *zum Zeitpunkt des Kaufs*
-    (Abs. 7 UAbs. 3, beidseitige Grenze `1` vs. `2` Monate), zwingende Sicherheitsinformationen in
+    (Abs. 7 UAbs. 3, beidseitige Grenze `1` vs. `2` Monate, mit sauberer Trennung zwischen laufender
+    Frist [`.offen`] und Verweigerung/Kostenpflicht [`.nein`]), zwingende Sicherheitsinformationen in
     Papierform für nichtprofessionelle Nutzer (Abs. 7 UAbs. 4) sowie 10-Jahres-Online-Verfügbarkeit
     digitaler EU-Konformitätserklärungen (Abs. 8 UAbs. 2).
   - **Hersteller unvollständiger Maschinen (Art. 11):** Anhang IV Teil B, EU-Einbauerklärung
@@ -40,7 +46,7 @@ Modelliert:
     10-Jahres-Aufbewahrung (Einführer) sowie **10-Jahres-Rückverfolgbarkeit** der Lieferkette
     für alle Wirtschaftsakteure (Art. 19 Abs. 2; Vergleich mit der 6-Jahres-Frist in GPSR
     Art. 15 Abs. 5).
-* **Art. 17–18 (Herstellerfiktion & wesentliche Veränderung) mit Vierfach-Cross-Act-Brücke:**
+* **Art. 17–18 (Herstellerfiktion & wesentliche Veränderung) mit Cross-Act-Brücke:**
   - **Art. 17** für Einführer und Händler (Eigenmarke oder *jede* konformitätsrelevante
     Veränderung — niedrigere Schwelle als Art. 3 Nr. 16 und erfasst auch unvollständige Maschinen);
   - **Art. 18** für jede sonstige natürliche oder juristische Person bei **wesentlicher
@@ -48,7 +54,10 @@ Modelliert:
     für nichtprofessionelle Nutzer im Eigengebrauch nach Art. 18 Abs. 3, aber voller Erfassung
     gewerblicher bzw. professioneller Eigengebrauchs-Umbauten!);
   - Direkte Cross-Act-Theoreme gegen `EuLawLean.CRA.herstellerfiktion`,
-    `EuLawLean.GPSR.herstellerfiktionArt13` und `EuLawLean.Produkthaftung.akteurHaftbarArt8`.
+    `EuLawLean.Produkthaftung.akteurHaftbarArt8` sowie im Kontrast zu
+    `EuLawLean.GPSR.herstellerfiktionArt13` (bei Maschinen als harmonisierten Produkten gilt
+    GPSR Art. 13 — Kapitel III Abschnitt 1 — wegen Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR gar nicht;
+    der GPSR-Konjunkt belegt ergänzend die allgemeine GPSR-Regel für nicht harmonisierte Produkte).
 * **Art. 20–25 und Anhang VII (Konformitätsvermutung, Erklärungen, CE-Kennzeichnung und
   Konformitätsbewertung):**
   - Konformitätsvermutung über harmonisierte Normen (Art. 20 Abs. 1), gemeinsame Spezifikationen
@@ -65,17 +74,18 @@ Modelliert:
   Kapitel IIa:**
   - Dreistufige Aktivierungsvoraussetzung (Art. 25a Abs. 1–3), Priorisierung (Art. 25b),
     nationale und unionsweit ausdehnbare Notfall-Abweichung von notifizierten Stellen (Art. 25c)
-    mit **fortwirkendem CE-Verbot und Ausschluss des Art. 4 (freier Verkehr)** auch nach
-    Beendigung des Notfallmodus (Art. 25a Abs. 3 UAbs. 2 i. V. m. Art. 25c Abs. 7!),
-    Notfall-Normenvermutung und Altbestandsschutz (Art. 25d Abs. 5–6) sowie struktureller
-    Cross-Act-Vergleich mit `EuLawLean.GPSR.notfallverfahrenAnwendbarArt8a`.
+    mit **gegenüber der GPSR fortwirkendem CE-Verbot und Ausschluss des Art. 4 (freier Verkehr)**
+    auch nach Beendigung des Notfallmodus (Art. 25a Abs. 3 UAbs. 2 i. V. m. Art. 25c Abs. 7;
+    inhaltsgleich auch in VO (EU) 2016/425 Art. 41a Abs. 3 UAbs. 2 i. V. m. Art. 41c Abs. 7,
+    Berichtigung ABl. L, 2025/90332), Notfall-Normenvermutung und Altbestandsschutz (Art. 25d
+    Abs. 5–6) sowie struktureller Vergleich mit `EuLawLean.GPSR.notfallverfahrenAnwendbarArt8a`.
 * **Cross-Act-Brücken zu `EuLawLean.AIAct` (VO (EU) 2026/1744) und `EuLawLean.CRA` (Anhang III
   1.1.9 & 1.2.1):**
   - Verschiebung der Maschinen-VO durch **VO (EU) 2026/1744** von AI Act Anhang I Abschnitt A in
     **Anhang I Abschnitt B Nr. 21**: Art. 6 Abs. 1 AI Act stuft ML-Sicherheitsbauteile (Anhang I
     Teil A Nr. 5–6) ab `20280802` zwar weiter als hochriskant ein, doch schließt **Art. 2 Abs. 2
     AI Act** eine doppelte AI-Act-Konformitätsbewertung aus und überführt die materiellen
-    KI-Anforderungen über Art. 8 UAbs. 3–4 Maschinen-VO in **eine einzige sektorale
+    KI-Anforderungen über Art. 8 Abs. 3–4 Maschinen-VO in **eine einzige sektorale
     Konformitätsbewertung** nach Art. 25 Maschinen-VO — unter Aufdeckung der 18-monatigen
     zeitlichen Asymmetrie (`20270120` bis `20280801`);
   - Kumulative Anwendbarkeit von Maschinen-VO (Anhang III 1.1.9 & 1.2.1 einschl. 5-Jahres-
@@ -83,13 +93,11 @@ Modelliert:
     Buchst. b) und **CRA** (mangels Bereichsausnahme für Maschinen in Art. 2 Abs. 2–4 CRA).
 
 Lesarten:
-* `LesartArt18Umfang`: Zum Pflichtenumfang bei wesentlicher Veränderung einer *einzelnen* Maschine
-  (nicht Teil einer Gesamtheit von Maschinen) nach Art. 18 Abs. 1: `.wortlautGesamteMaschine`
-  folgt dem Wortlaut des Art. 18 Abs. 1 (Begrenzung nur für eine einzelne betroffene Maschine
-  innerhalb einer *Gesamtheit von Maschinen* gemäß Risikobeurteilung; bei isolierter Einzelmaschine
-  volle Art.-10-Pflichten); `.teleologischNurModifizierterAspekt` beschränkt auch bei der
-  Einzelmaschine die erneute Konformitätsbewertung auf die von der Änderung berührten
-  Sicherheitsaspekte (analog GPSR Art. 13 Abs. 2 / Blue Guide).
+* Keine eigene Lesartenverzweigung in dieser Datei (zu den zeitlichen und sprachlichen Lesarten
+  siehe `GeltungUndHochrisiko` und `MarktueberwachungUndSanktionen`; Art. 18 Abs. 1–2 verlangt das
+  volle Verfahren nach Art. 25 für „die betroffene Maschine“ und beschränkt den Pflichtenumfang nur
+  bei einer einzelnen betroffenen Maschine innerhalb einer *Gesamtheit von Maschinen*, anders als
+  GPSR Art. 13 Abs. 2 und CRA Art. 22 Abs. 2).
 
 Nicht modelliert:
 * Einzelne Modul-Ablaufdetails (Anhänge VI–X) außerhalb der Gültigkeits- und Erneuerungsfristen
@@ -314,6 +322,23 @@ def papierAnleitungFristMonate : Nat := 1
 def aufbewahrungZehnJahreErfuellt (aufbewahrteJahre : Nat) : Bool :=
   aufbewahrteJahre ≥ mindestaufbewahrungJahre
 
+/-- Status einer Papier-Anforderung der Betriebsanleitung zum Zeitpunkt des Kaufs
+    (Art. 10 Abs. 7 UAbs. 3: kostenlose Bereitstellung innerhalb eines Monats).
+    Trennt ausdrücklich zwischen laufender Einmonatsfrist (`.fristLaeuftNoch` → `.offen`) und
+    verweigerter bzw. kostenpflichtiger Bereitstellung (`.verweigertOderKostenpflichtig` → `.nein`). -/
+inductive PapierAnforderungArt10Abs7 where
+  /-- Nutzer hat zum Zeitpunkt des Kaufs keine Papierfassung verlangt. -/
+  | nichtBeiKaufVerlangt
+  /-- Verlangt und innerhalb von `monate` Monaten kostenlos in Papierform bereitgestellt
+      (fristgerecht bei `monate ≤ 1`). -/
+  | kostenlosBereitgestellt (monate : Nat)
+  /-- Verlangt; die Einmonatsfrist läuft noch (→ ehrlich `.offen`). -/
+  | fristLaeuftNoch
+  /-- Verlangt, aber verweigert, kostenpflichtig oder Einmonatsfrist fruchtlos verstrichen
+      (→ `.nein`). -/
+  | verweigertOderKostenpflichtig
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Prüfung der Konformität einer digitalen Betriebsanleitung nach Art. 10 Abs. 7. -/
 structure DigitaleBetriebsanleitungLage where
   /-- Art. 10 Abs. 7 Buchst. a: Zugriffshinweis auf Produkt, Verpackung oder Begleitdokument. -/
@@ -326,11 +351,8 @@ structure DigitaleBetriebsanleitungLage where
   onlineJahre : Nat
   /-- Art. 10 Abs. 7 Buchst. c: Deckt die Online-Zugänglichkeit die voraussichtliche Lebensdauer ab? -/
   decktVoraussichtlicheLebensdauerAb : Option Bool
-  /-- Art. 10 Abs. 7 UAbs. 3: Hat der Nutzer *zum Zeitpunkt des Kaufs* eine Papierfassung verlangt? -/
-  papierBeiKaufVerlangt : Bool
-  /-- Falls verlangt: Kostenlose Bereitstellung in Papierform innerhalb welcher Monatszahl?
-      (`none` = noch nicht bereitgestellt oder kostenpflichtig). -/
-  papierBereitstellungMonateKostenlos : Option Nat
+  /-- Art. 10 Abs. 7 UAbs. 3: Status einer etwaigen Papier-Anforderung zum Zeitpunkt des Kaufs. -/
+  papierAnforderungBeiKauf : PapierAnforderungArt10Abs7
   /-- Art. 10 Abs. 7 UAbs. 4: Ist die Maschine für nichtprofessionelle Nutzer bestimmt oder
       vernünftigerweise vorhersehbar von ihnen verwendbar? -/
   nichtprofessionelleNutzungMoeglich : Option Bool
@@ -346,11 +368,11 @@ def digitaleBetriebsanleitungKonformArt10Abs7 (d : DigitaleBetriebsanleitungLage
     .nein
   else
     let papierKaufOk : Ergebnis :=
-      if !d.papierBeiKaufVerlangt then .ja
-      else
-        match d.papierBereitstellungMonateKostenlos with
-        | some m => vonBool (m ≤ papierAnleitungFristMonate)
-        | none => .nein
+      match d.papierAnforderungBeiKauf with
+      | .nichtBeiKaufVerlangt => .ja
+      | .kostenlosBereitgestellt m => vonBool (m ≤ papierAnleitungFristMonate)
+      | .fristLaeuftNoch => .offen
+      | .verweigertOderKostenpflichtig => .nein
     let verbraucherPapierOk : Ergebnis :=
       match d.nichtprofessionelleNutzungMoeglich with
       | some false => .ja
@@ -405,26 +427,20 @@ inductive AendernderAkteurMaschinen where
   | nichtprofessionellerNutzer
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zu Art. 18 Abs. 1 beim Pflichtenumfang für eine wesentlich veränderte
-    *Einzelmaschine* (die nicht Teil einer Gesamtheit von Maschinen ist). -/
-inductive LesartArt18Umfang where
-  /-- Wortlaut Art. 18 Abs. 1: Bei einer einzelnen Maschine volle Art.-10-Pflichten für die gesamte
-      Maschine; eine Beschränkung ist im Wortlaut nur für die betroffene Einzelmaschine innerhalb
-      einer *Gesamtheit von Maschinen* vorgesehen. -/
-  | wortlautGesamteMaschine
-  /-- Streitige teleologische Lesart (analog GPSR Art. 13 Abs. 2 / Blue Guide): Auch bei einer
-      einzelnen Maschine erneute Bewertung nur für die von der Veränderung berührten Aspekte. -/
-  | teleologischNurModifizierterAspekt
-deriving DecidableEq, Repr
-
-/-- Rechtsfolge der Herstellerfiktion nach Art. 17 oder Art. 18 Maschinenverordnung. -/
+/-- Rechtsfolge der Herstellerfiktion nach Art. 17 oder Art. 18 Maschinenverordnung.
+    Hinweis zu Art. 18 Abs. 1–2: Anders als GPSR Art. 13 Abs. 2 und CRA Art. 22 Abs. 2 kennt
+    Art. 18 Abs. 1–2 keine auf den modifizierten Teilaspekt beschränkte Teilfiktion bei einer
+    isolierten Einzelmaschine, sondern verlangt das volle Verfahren nach Art. 25 und die
+    Erklärung für „die betroffene Maschine“; eine Begrenzung greift nur innerhalb einer
+    *Gesamtheit von Maschinen* gemäß Risikobeurteilung. -/
 inductive HerstellerfiktionMaschinen where
   | keineFiktion
   /-- Art. 17: Pflichten nach Art. 11 (wenn eine unvollständige Maschine betroffen ist). -/
   | herstellerUnvollstaendigeMaschineArt11
   /-- Art. 18 Abs. 1 Alt. 2: Pflichten nach Art. 10 nur für die betroffene Einzelmaschine einer
-      Gesamtheit von Maschinen (oder unter teleologischer Lesart nur den modifizierten Aspekt). -/
-  | nurBetroffeneEinzelmaschineOderAspektArt10
+      *Gesamtheit von Maschinen*, sofern sich die wesentliche Veränderung gemäß Risikobeurteilung
+      nur auf deren Sicherheit auswirkt. -/
+  | nurBetroffeneEinzelmaschineInGesamtheitArt10
   /-- Art. 17 oder Art. 18 Abs. 1 Alt. 1: Volle Herstellerpflichten nach Art. 10 für die gesamte
       Maschine bzw. das gesamte dazugehörige Produkt. -/
   | gesamteMaschineArt10
@@ -455,8 +471,7 @@ structure VeraenderungsLageMaschinen where
 deriving DecidableEq, Repr
 
 /-- Prüft die Herstellerfiktion nach Art. 17 (Einführer/Händler) und Art. 18 (sonstige Personen). -/
-def herstellerfiktionMaschinen (lesart : LesartArt18Umfang)
-    (v : VeraenderungsLageMaschinen) : HerstellerfiktionMaschinen :=
+def herstellerfiktionMaschinen (v : VeraenderungsLageMaschinen) : HerstellerfiktionMaschinen :=
   match v.akteur with
   | .einfuehrer | .haendler =>
       if v.unterEigenerMarkeInVerkehr then
@@ -481,13 +496,11 @@ def herstellerfiktionMaschinen (lesart : LesartArt18Umfang)
         | .ja =>
             if v.teilEinerGesamtheitVonMaschinen then
               match v.auswirkungNurAufBetroffeneMaschineInGesamtheit with
-              | some true => .nurBetroffeneEinzelmaschineOderAspektArt10
+              | some true => .nurBetroffeneEinzelmaschineInGesamtheitArt10
               | some false => .gesamteMaschineArt10
               | none => .offen
             else
-              match lesart with
-              | .wortlautGesamteMaschine => .gesamteMaschineArt10
-              | .teleologischNurModifizierterAspekt => .nurBetroffeneEinzelmaschineOderAspektArt10
+              .gesamteMaschineArt10
   | .professionellerOderSonstigerDritter =>
       -- Art. 18 gilt auch bei Eigengebrauch (Inbetriebnahme) durch gewerbliche oder professionelle Nutzer!
       -- Art. 18 erfasst jedoch nach seinem Wortlaut nur Maschinen und dazugehörige Produkte,
@@ -501,13 +514,11 @@ def herstellerfiktionMaschinen (lesart : LesartArt18Umfang)
         | .ja =>
             if v.teilEinerGesamtheitVonMaschinen then
               match v.auswirkungNurAufBetroffeneMaschineInGesamtheit with
-              | some true => .nurBetroffeneEinzelmaschineOderAspektArt10
+              | some true => .nurBetroffeneEinzelmaschineInGesamtheitArt10
               | some false => .gesamteMaschineArt10
               | none => .offen
             else
-              match lesart with
-              | .wortlautGesamteMaschine => .gesamteMaschineArt10
-              | .teleologischNurModifizierterAspekt => .nurBetroffeneEinzelmaschineOderAspektArt10
+              .gesamteMaschineArt10
 
 /-! ## 3. Konformitätsvermutung, CE-Kennzeichnung & Konformitätsbewertungsverfahren (Art. 20–25, Anhang VII) -/
 
@@ -652,41 +663,52 @@ def reichweiteNotfallGenehmigungArt25c
   if kommissionsAusdehnungsaktErlassen then .gesamteUnionDurchKommissionsakt
   else .nurGenehmigenderUndAnerkennendeMS
 
-/-- Art. 25a Abs. 3 UAbs. 2 i. V. m. Art. 25c Abs. 7: Für Produkte mit Notfall-Genehmigung nach
-    Art. 25c Abs. 1 sind die CE-Kennzeichnung verboten und der freie Verkehr nach Art. 4
-    ausgeschlossen — **auch nach Auslaufen oder Deaktivierung des Notfallmodus**! -/
-def ceVerbotUndArt4AusschlussArt25cAbs7
+/-- Rechtsstatus eines Produkts unter den IMERA-Sonderregeln (Art. 25a Abs. 3 UAbs. 2,
+    Art. 25c Abs. 7, Art. 25d Abs. 5–6):
+    * Art. 25c Abs. 7 i. V. m. Art. 25a Abs. 3 UAbs. 2: Bei Notfallgenehmigung ohne notifizierte
+      Stelle sind CE-Kennzeichnung verboten und freier Verkehr nach Art. 4 ausgeschlossen — auch
+      nach Auslaufen oder Deaktivierung des Notfallmodus (gegenüber der GPSR eine fortwirkende
+      Ausschlussklausel; inhaltsgleich auch in VO (EU) 2016/425 Art. 41a Abs. 3 UAbs. 2 i. V. m.
+      Art. 41c Abs. 7, Berichtigung ABl. L, 2025/90332).
+    * Art. 25d Abs. 5–6: Nach Deaktivierung des Notfallmodus können sich Hersteller für neue
+      Produkte nicht mehr auf die Notfall-Normenvermutung berufen (Abs. 5 Satz 2); bereits während
+      des Notfallmodus in Verkehr gebrachte oder in Betrieb genommene Produkte gelten hingegen
+      weiterhin als konform, sofern kein hinreichender Grund zur Gefahrannahme besteht (Abs. 6). -/
+inductive NotfallNormStatusArt25c_25d where
+  | notfallGenehmigungOhneCEUndFreienVerkehr
+  | vermutungAktivWaehrendNotfall
+  | altproduktFortgeltung (konformitaet : Ergebnis)
+  | keineNotfallVermutungFuerNeuprodukt
+deriving DecidableEq, Repr
+
+/-- Bewertet den Rechtsstatus eines Produkts unter den IMERA-Sonderregeln der Art. 25a Abs. 3
+    UAbs. 2, Art. 25c Abs. 7 und Art. 25d Abs. 5–6. -/
+def bewerteNotfallProduktStatusArt25c_25d
     (notfallGenehmigungNachArt25cErteilt : Bool)
-    (_notfallmodusNochAktiv : Bool) : Bool :=
-  notfallGenehmigungNachArt25cErteilt
-
-/-- Art. 25d Abs. 5–6: Wirkung von Notfall-Normen oder -Spezifikationen:
-    * Nach Deaktivierung des Notfallmodus (`notfallmodusNochAktiv = false`) können Hersteller sich
-      für **neue** Produkte nicht mehr auf die Vermutung berufen (Abs. 5 Satz 2).
-    * Bereits während des Notfallmodus in Verkehr gebrachte oder in Betrieb genommene Produkte
-      gelten hingegen weiterhin als konform, sofern kein hinreichender Grund zur Gefahrannahme
-      besteht (Abs. 6). -/
-def notfallNormVermutungNeuproduktArt25dAbs5 (notfallmodusNochAktiv : Bool) : Bool :=
-  notfallmodusNochAktiv
-
-def notfallAltproduktKonformitaetArt25dAbs6
+    (notfallmodusNochAktiv : Bool)
     (waehrendNotfallInVerkehrOderInBetrieb : Bool)
-    (hinreichenderGrundFuerGefahr : Option Bool) : Ergebnis :=
-  if !waehrendNotfallInVerkehrOderInBetrieb then .nein
-  else ergebnisNicht (vonOption hinreichenderGrundFuerGefahr)
+    (hinreichenderGrundFuerGefahr : Option Bool) : NotfallNormStatusArt25c_25d :=
+  if notfallGenehmigungNachArt25cErteilt then
+    .notfallGenehmigungOhneCEUndFreienVerkehr
+  else if notfallmodusNochAktiv then
+    .vermutungAktivWaehrendNotfall
+  else if waehrendNotfallInVerkehrOderInBetrieb then
+    .altproduktFortgeltung (ergebnisNicht (vonOption hinreichenderGrundFuerGefahr))
+  else
+    .keineNotfallVermutungFuerNeuprodukt
 
 /-! ## 5. Cross-Act-Brücken: AI Act (VO (EU) 2026/1744) & CRA (Anhang III 1.1.9 & 1.2.1) -/
 
 /-- Konformitätsbewertungsarchitektur für KI-gestützte Maschinen nach der Verschiebung der
     VO (EU) 2023/1230 von AI Act Anhang I Abschnitt A in **Anhang I Abschnitt B Nr. 21** durch
-    **VO (EU) 2026/1744** (i. V. m. Art. 2 Abs. 2 AI Act und Art. 8 UAbs. 3–4 Maschinen-VO). -/
+    **VO (EU) 2026/1744** (i. V. m. Art. 2 Abs. 2 AI Act und Art. 8 Abs. 3–4 Maschinen-VO). -/
 inductive KonformitaetsArchitekturMaschinenAIAct where
   /-- Kein Hochrisiko-KI-System nach Art. 6 Abs. 1 AI Act (z. B. vor `20280802` oder mangels
       zwingender Drittprüfung nach Art. 25 Maschinen-VO). -/
   | nurMaschinenVO
   /-- Hochrisiko-KI-System nach Art. 6 Abs. 1 AI Act i. V. m. Anhang I Abschnitt B Nr. 21:
       Art. 2 Abs. 2 AI Act schließt eine zweite AI-Act-Konformitätsbewertung aus; die materiellen
-      KI-Anforderungen werden über Art. 8 UAbs. 3–4 in Anhang III integriert — **einheitliche
+      KI-Anforderungen werden über Art. 8 Abs. 3–4 in Anhang III integriert — **einheitliche
       sektorale Konformitätsbewertung** nach Art. 25 Maschinen-VO. -/
   | einheitlicheSektoraleBewertungAbschnittB
   /-- Ungeklärt. -/
@@ -694,22 +716,31 @@ inductive KonformitaetsArchitekturMaschinenAIAct where
 deriving DecidableEq, Repr
 
 /-- Bestimmt die Konformitätsbewertungsarchitektur für ein KI-System in oder als Maschine unter
-    direkter Einbindung von `EuLawLean.AIAct.hochrisikoProduktSchiene`. -/
+    direkter Einbindung von `EuLawLean.AIAct.hochrisikoProduktSchiene`.
+    Sämtliche fallabhängigen Tatbestandsmerkmale des Art. 6 Abs. 1, 1a, 1b und 1c AI Act werden
+    explizit parametrisiert (`selbstProdukt`, `alsSicherheitsbauteilBestimmt`,
+    `nurNichtSicherheitsrelevantAbs1a`, `ausfallGefaehrdetGesundheitSicherheitAbs1b`,
+    `nurAndereRisikenAbs1c`); fest aus dem Maschinen-VO-Modell abgeleitet sind ausschließlich
+    `anhangI := .abschnittB` (VO (EU) 2023/1230 steht nach VO (EU) 2026/1744 in Anhang I
+    Abschnitt B Nr. 21 AI Act) und `konformitaetsbewertungDurchDritte := drittpruefungZwingendArt25`. -/
 def maschinenAiActKoordination
     (stichtag : DatumZahl)
     (stufe : AnhangIEffektiveStufe)
     (vollstaendigNachNormenOderSpez : Bool)
-    (istSelbstProduktOderSicherheitsbauteil : Bool)
-    (ausfallGefaehrdetGesundheitSicherheit : Bool) : KonformitaetsArchitekturMaschinenAIAct :=
+    (selbstProdukt : Bool)
+    (alsSicherheitsbauteilBestimmt : Bool)
+    (nurNichtSicherheitsrelevantAbs1a : Bool)
+    (ausfallGefaehrdetGesundheitSicherheitAbs1b : Bool)
+    (nurAndereRisikenAbs1c : Bool) : KonformitaetsArchitekturMaschinenAIAct :=
   let dritt := drittpruefungZwingendArt25 stufe vollstaendigNachNormenOderSpez
   let aiFall : EuLawLean.AIAct.ProduktHochrisikoFall := {
     anhangI := .abschnittB
-    selbstProdukt := istSelbstProduktOderSicherheitsbauteil
-    alsSicherheitsbauteilBestimmt := istSelbstProduktOderSicherheitsbauteil
-    nurNichtSicherheitsrelevantAbs1a := false
-    ausfallGefaehrdetGesundheitSicherheitAbs1b := ausfallGefaehrdetGesundheitSicherheit
+    selbstProdukt := selbstProdukt
+    alsSicherheitsbauteilBestimmt := alsSicherheitsbauteilBestimmt
+    nurNichtSicherheitsrelevantAbs1a := nurNichtSicherheitsrelevantAbs1a
+    ausfallGefaehrdetGesundheitSicherheitAbs1b := ausfallGefaehrdetGesundheitSicherheitAbs1b
     konformitaetsbewertungDurchDritte := dritt
-    nurAndereRisikenAbs1c := false
+    nurAndereRisikenAbs1c := nurAndereRisikenAbs1c
   }
   match EuLawLean.AIAct.hochrisikoProduktSchiene stichtag aiFall with
   | .ja => .einheitlicheSektoraleBewertungAbschnittB
@@ -752,19 +783,24 @@ theorem grenze_zehnJahre_aufbewahrung :
     aufbewahrungZehnJahreErfuellt 10 = true := ⟨rfl, rfl⟩
 
 /-- Beidseitige Grenze für den kostenlosen Papier-Anspruch bei Kauf nach Art. 10 Abs. 7 UAbs. 3
-    (`1` Monat vs. `2` Monate) sowie zwingende Papier-Sicherheitsinfo für Verbraucher (UAbs. 4). -/
+    (`1` Monat vs. `2` Monate), Trennung laufender Frist (`.offen`) von Verweigerung/Kostenpflicht
+    (`.nein`) sowie zwingende Papier-Sicherheitsinfo für Verbraucher (UAbs. 4). -/
 theorem grenze_art10_abs7_betriebsanleitung :
     digitaleBetriebsanleitungKonformArt10Abs7
-      ⟨true, true, 10, some true, true, some 1, some true, true⟩ = .ja ∧
+      ⟨true, true, 10, some true, .kostenlosBereitgestellt 1, some true, true⟩ = .ja ∧
     digitaleBetriebsanleitungKonformArt10Abs7
-      ⟨true, true, 10, some true, true, some 2, some true, true⟩ = .nein ∧
+      ⟨true, true, 10, some true, .kostenlosBereitgestellt 2, some true, true⟩ = .nein ∧
     digitaleBetriebsanleitungKonformArt10Abs7
-      ⟨true, true, 9, some true, false, none, some false, false⟩ = .nein ∧
+      ⟨true, true, 10, some true, .fristLaeuftNoch, some true, true⟩ = .offen ∧
     digitaleBetriebsanleitungKonformArt10Abs7
-      ⟨true, true, 10, some true, false, none, some true, false⟩ = .nein ∧
+      ⟨true, true, 10, some true, .verweigertOderKostenpflichtig, some true, true⟩ = .nein ∧
     digitaleBetriebsanleitungKonformArt10Abs7
-      ⟨true, true, 10, some true, false, none, none, false⟩ = .offen :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+      ⟨true, true, 9, some true, .nichtBeiKaufVerlangt, some false, false⟩ = .nein ∧
+    digitaleBetriebsanleitungKonformArt10Abs7
+      ⟨true, true, 10, some true, .nichtBeiKaufVerlangt, some true, false⟩ = .nein ∧
+    digitaleBetriebsanleitungKonformArt10Abs7
+      ⟨true, true, 10, some true, .nichtBeiKaufVerlangt, none, false⟩ = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem art12_bevollmaechtigter_grenzen :
     anBevollmaechtigtenDelegierbarArt12 .konstruktionUndBauAnhangIII = false ∧
@@ -803,7 +839,7 @@ theorem art20_vermutung_zeugen :
     konformitaetsvermutungArt20 (.aiActNormOderSpezifikationArt40_41 true) = .keineVermutung :=
   ⟨rfl, rfl, rfl⟩
 
-/-! ### 6.3 Vierfach-Cross-Act-Beweise zur wesentlichen Veränderung (Maschinen-VO ↔ CRA ↔ GPSR ↔ ProdHaftRL) -/
+/-! ### 6.3 Cross-Act-Beweise zur wesentlichen Veränderung (Maschinen-VO ↔ ProdHaftRL ↔ CRA, Kontrast zu GPSR) -/
 
 /-- Beispiel-Lage: Gewerblicher Betrieb nimmt eine wesentliche Veränderung an seiner Maschine
     für den **Eigengebrauch** (Inbetriebnahme ohne anschließende Bereitstellung auf dem Markt) vor. -/
@@ -822,15 +858,20 @@ def beispielGewerblicherEigengebrauchUmbau : VeraenderungsLageMaschinen where
 def beispielVerbraucherEigengebrauchUmbau : VeraenderungsLageMaschinen :=
   { beispielGewerblicherEigengebrauchUmbau with akteur := .nichtprofessionellerNutzer }
 
-/-- **Vierfach-Cross-Act-Theorem 1 (Gewerblicher Eigengebrauch ohne Marktbereitstellung):**
+/-- **Cross-Act-Theorem 1 (Gewerblicher Eigengebrauch ohne Marktbereitstellung):**
     Verändert ein Unternehmen eine Maschine wesentlich für den **Eigengebrauch** (Inbetriebnahme,
     kein Inverkehrbringen/Bereitstellen auf dem Markt):
     * **Maschinen-VO Art. 18**: volle Herstellerpflichten nach Art. 10 (`.gesamteMaschineArt10`),
     * **ProdHaftRL Art. 8 Abs. 2**: zivilrechtliche Herstellerhaftung (`.ja`, da Inbetriebnahme erfasst),
-    * **GPSR Art. 13**: **keine** Herstellerfiktion (`.keineFiktion`, mangels Marktbereitstellung),
-    * **CRA Art. 22 (sonstiger Dritter)**: **keine** Herstellerfiktion (`.keineFiktion`, mangels Marktbereitstellung)! -/
+    * **CRA Art. 22 (sonstiger Dritter)**: **keine** Herstellerfiktion (`.keineFiktion`, mangels Marktbereitstellung),
+    * **GPSR Art. 13 (Kontrast für nicht harmonisierte Produkte)**: Für Maschinen als harmonisierte
+      Produkte gilt GPSR Art. 13 (Kapitel III Abschnitt 1) bereits wegen Art. 2 Abs. 1 UAbs. 3
+      Buchst. b GPSR überhaupt nicht (vgl. `cross_act_maschinen_und_gpsr_sicherheitsnetz` in
+      `MarktueberwachungUndSanktionen`); der GPSR-Konjunkt zeigt die allgemeine Regel für nicht
+      harmonisierte Produkte, bei denen GPSR Art. 13 mangels Marktbereitstellung ebenfalls
+      `.keineFiktion` ergibt. -/
 theorem vierfach_cross_act_gewerblicher_eigengebrauch :
-    herstellerfiktionMaschinen .wortlautGesamteMaschine beispielGewerblicherEigengebrauchUmbau =
+    herstellerfiktionMaschinen beispielGewerblicherEigengebrauchUmbau =
       .gesamteMaschineArt10 ∧
     EuLawLean.Produkthaftung.akteurHaftbarArt8 .wesentlichVeraendernder
       { herstellerSitzInEU := true
@@ -864,12 +905,14 @@ theorem vierfach_cross_act_gewerblicher_eigengebrauch :
       false true false true = .keineFiktion :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Cross-Act-Theorem 2 (Gleichlaufender Verbraucher-Eigengebrauchsschutz):**
-    Sowohl **Maschinen-VO Art. 18 Abs. 3** als auch **GPSR Art. 13 Abs. 3 Buchst. c** stellen
-    nichtprofessionelle Nutzer bzw. Verbraucher bei wesentlichen Änderungen für den Eigengebrauch
-    von der Herstellerfiktion frei. -/
+/-- **Cross-Act-Theorem 2 (Strukturvergleich Verbraucher-Eigengebrauchsschutz):**
+    **Maschinen-VO Art. 18 Abs. 3** stellt nichtprofessionelle Nutzer bei wesentlichen Änderungen
+    für den Eigengebrauch von der Herstellerfiktion frei; spiegelbildlich sieht **GPSR Art. 13
+    Abs. 3 Buchst. c** dieselbe Freistellung für nicht harmonisierte Verbraucherprodukte vor
+    (während GPSR Kapitel III Abschnitt 1 bei Maschinen als harmonisierten Produkten bereits nach
+    Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR unanwendbar ist). -/
 theorem cross_act_verbraucher_eigengebrauch_privileg :
-    herstellerfiktionMaschinen .wortlautGesamteMaschine beispielVerbraucherEigengebrauchUmbau =
+    herstellerfiktionMaschinen beispielVerbraucherEigengebrauchUmbau =
       .keineFiktion ∧
     EuLawLean.GPSR.herstellerfiktionArt13
       { nichtUrspruenglicherHersteller := true
@@ -890,66 +933,91 @@ theorem cross_act_verbraucher_eigengebrauch_privileg :
 theorem art17_vs_art18_schwellenasymmetrie :
     let unterhalbArt3Nr16 : WesentlicheVeraenderungLageArt3Nr16 :=
       ⟨true, true, some false, some true, some false, some false⟩
-    herstellerfiktionMaschinen .wortlautGesamteMaschine
+    herstellerfiktionMaschinen
       ⟨.haendler, false, false, some true, unterhalbArt3Nr16, false, false, none⟩ =
       .gesamteMaschineArt10 ∧
-    herstellerfiktionMaschinen .wortlautGesamteMaschine
+    herstellerfiktionMaschinen
       ⟨.professionellerOderSonstigerDritter, false, false, some true, unterhalbArt3Nr16, false, false, none⟩ =
       .keineFiktion :=
   ⟨rfl, rfl⟩
 
-/-- **Lesartendivergenz `LesartArt18Umfang`**: Bei einer isolierten Einzelmaschine verlangt der
-    Wortlaut des Art. 18 Abs. 1 volle Herstellerpflichten für die gesamte Maschine, während die
-    teleologische Lesart auf den modifizierten Aspekt beschränkt; innerhalb einer *Gesamtheit von
-    Maschinen* ermöglicht schon der Wortlaut die Begrenzung auf die betroffene Einzelmaschine. -/
-theorem art18_lesarten_und_gesamtheit :
-    herstellerfiktionMaschinen .wortlautGesamteMaschine beispielGewerblicherEigengebrauchUmbau =
+/-- **Umfang der Herstellerfiktion nach Art. 18 Abs. 1–2**: Bei einer isolierten Einzelmaschine
+    gelten die vollen Herstellerpflichten nach Art. 10 für die gesamte Maschine; innerhalb einer
+    *Gesamtheit von Maschinen* ermöglicht Art. 18 Abs. 1 die Begrenzung auf die betroffene
+    Einzelmaschine, sofern die Risikobeurteilung eine isolierte Auswirkung belegt (sonst volle
+    Pflichten bzw. `.offen`). -/
+theorem art18_einzelmaschine_und_gesamtheit :
+    herstellerfiktionMaschinen beispielGewerblicherEigengebrauchUmbau =
       .gesamteMaschineArt10 ∧
-    herstellerfiktionMaschinen .teleologischNurModifizierterAspekt beispielGewerblicherEigengebrauchUmbau =
-      .nurBetroffeneEinzelmaschineOderAspektArt10 ∧
-    herstellerfiktionMaschinen .wortlautGesamteMaschine
+    herstellerfiktionMaschinen
       { beispielGewerblicherEigengebrauchUmbau with
           teilEinerGesamtheitVonMaschinen := true
           auswirkungNurAufBetroffeneMaschineInGesamtheit := some true } =
-      .nurBetroffeneEinzelmaschineOderAspektArt10 :=
-  ⟨rfl, rfl, rfl⟩
+      .nurBetroffeneEinzelmaschineInGesamtheitArt10 ∧
+    herstellerfiktionMaschinen
+      { beispielGewerblicherEigengebrauchUmbau with
+          teilEinerGesamtheitVonMaschinen := true
+          auswirkungNurAufBetroffeneMaschineInGesamtheit := some false } =
+      .gesamteMaschineArt10 ∧
+    herstellerfiktionMaschinen
+      { beispielGewerblicherEigengebrauchUmbau with
+          teilEinerGesamtheitVonMaschinen := true
+          auswirkungNurAufBetroffeneMaschineInGesamtheit := none } =
+      .offen :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-! ### 6.4 IMERA-Notfallverfahren (Art. 25a–25e) & Vergleich mit GPSR Kapitel IIa -/
 
-/-- Strukturelle Identität der dreistufigen IMERA-Aktivierung in Maschinen-VO Art. 25a Abs. 1–3
-    und GPSR Art. 8a Abs. 1–3 — bei gleichzeitigem Alleinstellungsmerkmal der Maschinen-VO in
-    Art. 25a Abs. 3 UAbs. 2 i. V. m. Art. 25c Abs. 7 (CE-Verbot und Art.-4-Ausschluss gelten auch
-    nach Beendigung des Notfallmodus fort!). -/
-theorem imera_vergleich_maschinen_und_gpsr (a b c : Bool) :
+/-- Strukturelle Gleichheit der dreistufigen IMERA-Aktivierung in Maschinen-VO Art. 25a Abs. 1–3
+    und GPSR Art. 8a Abs. 1–3. Gegenüber der GPSR enthält die Maschinen-VO in Art. 25a Abs. 3
+    UAbs. 2 i. V. m. Art. 25c Abs. 7 eine über das Notfallende fortwirkende Ausschlussklausel
+    (CE-Verbot und Art.-4-Ausschluss); dies ist kein Alleinstellungsmerkmal im gesamten Unionsrecht
+    (vgl. inhaltsgleich VO (EU) 2016/425 Art. 41a Abs. 3 UAbs. 2 i. V. m. Art. 41c Abs. 7,
+    Berichtigung ABl. L, 2025/90332). -/
+example (a b c : Bool) :
     notfallverfahrenAnwendbarArt25a a b c =
       EuLawLean.GPSR.notfallverfahrenAnwendbarArt8a a b c := rfl
 
 theorem art25c_abs7_ueberlebt_notfallende_und_art25d_trennt_alt_neu :
-    ceVerbotUndArt4AusschlussArt25cAbs7 true false = true ∧
-    notfallNormVermutungNeuproduktArt25dAbs5 false = false ∧
-    notfallAltproduktKonformitaetArt25dAbs6 true (some false) = .ja ∧
-    notfallAltproduktKonformitaetArt25dAbs6 true (some true) = .nein ∧
-    notfallAltproduktKonformitaetArt25dAbs6 true none = .offen :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+    bewerteNotfallProduktStatusArt25c_25d true false true (some false) =
+      .notfallGenehmigungOhneCEUndFreienVerkehr ∧
+    bewerteNotfallProduktStatusArt25c_25d false true false none =
+      .vermutungAktivWaehrendNotfall ∧
+    bewerteNotfallProduktStatusArt25c_25d false false false none =
+      .keineNotfallVermutungFuerNeuprodukt ∧
+    bewerteNotfallProduktStatusArt25c_25d false false true (some false) =
+      .altproduktFortgeltung .ja ∧
+    bewerteNotfallProduktStatusArt25c_25d false false true (some true) =
+      .altproduktFortgeltung .nein ∧
+    bewerteNotfallProduktStatusArt25c_25d false false true none =
+      .altproduktFortgeltung .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ### 6.5 Cross-Act-Beweise zu AI Act (VO (EU) 2026/1744) & CRA (Anhang III 1.1.9 & 1.2.1) -/
 
 /-- **Cross-Act-Theorem Maschinen-VO ↔ AI Act (Post-Omnibus VO (EU) 2026/1744):**
-    Ein selbstentwickelndes ML-Sicherheitsbauteil (Anhang I Teil A Nr. 5) unterliegt ab dem
-    `20. Januar 2027` bereits der zwingenden Drittprüfung nach Art. 25 Abs. 2 Maschinen-VO,
-    während die Hochrisiko-Einstufung nach Art. 6 Abs. 1 AI Act i. V. m. Anhang I Abschnitt B Nr. 21
-    erst ab dem **`2. August 2028`** (`20280801` vs. `20280802`) greift — und dann dank der
-    Verschiebung in Abschnitt B (Art. 2 Abs. 2 AI Act) in **eine einzige sektorale
-    Konformitätsbewertung** nach Art. 25 Maschinen-VO mündet. -/
+    Ein selbstentwickelndes ML-Sicherheitsbauteil (Anhang I Teil A Nr. 5: `selbstProdukt = false`,
+    `alsSicherheitsbauteilBestimmt = true`, `nurNichtSicherheitsrelevantAbs1a = false`,
+    `ausfallGefaehrdetGesundheitSicherheitAbs1b = true`, `nurAndereRisikenAbs1c = false`)
+    unterliegt ab dem `20. Januar 2027` bereits der zwingenden Drittprüfung nach Art. 25 Abs. 2
+    Maschinen-VO, während die Hochrisiko-Einstufung nach Art. 6 Abs. 1 AI Act i. V. m. Anhang I
+    Abschnitt B Nr. 21 erst ab dem **`2. August 2028`** (`20280801` vs. `20280802`) greift — und
+    dann dank der Verschiebung in Abschnitt B (Art. 2 Abs. 2 AI Act) in **eine einzige sektorale
+    Konformitätsbewertung** nach Art. 25 Maschinen-VO mündet. Betrifft die Drittprüfung allein
+    andere Risiken als Gesundheit/Sicherheit (`nurAndereRisikenAbs1c = true`) oder ist keine
+    Drittprüfung erforderlich (Nicht-Anhang-I), greift Art. 6 Abs. 1 AI Act auch ab `20280802`
+    nicht. -/
 theorem cross_act_maschinen_aiAct_omnibus_grenze :
     drittpruefungZwingendArt25 .teilA true = true ∧
-    maschinenAiActKoordination 20270120 .teilA true true true = .nurMaschinenVO ∧
-    maschinenAiActKoordination 20280801 .teilA true true true = .nurMaschinenVO ∧
-    maschinenAiActKoordination 20280802 .teilA true true true =
+    maschinenAiActKoordination 20270120 .teilA true false true false true false = .nurMaschinenVO ∧
+    maschinenAiActKoordination 20280801 .teilA true false true false true false = .nurMaschinenVO ∧
+    maschinenAiActKoordination 20280802 .teilA true false true false true false =
       .einheitlicheSektoraleBewertungAbschnittB ∧
+    -- Art. 6 Abs. 1c AI Act: Drittprüfung nur wegen anderer Risiken als Gesundheit/Sicherheit
+    maschinenAiActKoordination 20280802 .teilA true false true false true true = .nurMaschinenVO ∧
     -- Nicht-Anhang-I-Maschine ohne zwingende Drittprüfung löst Art. 6 Abs. 1 AI Act auch ab 2028 nicht aus!
-    maschinenAiActKoordination 20280802 .nichtInAnhangI false true true = .nurMaschinenVO :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+    maschinenAiActKoordination 20280802 .nichtInAnhangI false false true false true false = .nurMaschinenVO :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Beidseitige Protokoll- und Aufzeichnungsfristen in Anhang III 1.2.1** (`4` vs. `5` Jahre für
     Sicherheitssoftware-Rückverfolgungsprotokolle; `0` vs. `1` Jahr für autonome Entscheidungen). -/

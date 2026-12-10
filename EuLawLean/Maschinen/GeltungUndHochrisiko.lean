@@ -10,39 +10,46 @@ Rates und der Richtlinie 73/361/EWG des Rates (Maschinenverordnung).
 
 Fassung: Konsolidierte (nicht amtliche EUR-Lex-)Fassung vom 27. 7. 2026 (`02023R1230-20260727`),
 einschließlich der Änderungen durch:
-* **VO (EU) 2024/2748** vom 9. Oktober 2024 (ABl. L 2748 vom 8. 11. 2024 — IMERA-Notfallverfahren
+* **VO (EU) 2024/2748** vom 9. Oktober 2024 (ABl. L, 2024/2748 vom 8. 11. 2024 — IMERA-Notfallverfahren
   Kapitel IVa Art. 25a–25e sowie Art. 3 Nr. 37–38),
-* **VO (EU) 2026/1744** vom 8. Juli 2026 (ABl. L 1744 vom 24. 7. 2026 — Digital-Omnibus-Verordnung
-  zur KI: Anfügung von Art. 8 UAbs. 3–4, Art. 20 Abs. 10 sowie Erweiterung des Art. 47 Abs. 2, 3, 6
+* **VO (EU) 2026/1744** vom 8. Juli 2026 (ABl. L, 2026/1744 vom 24. 7. 2026 — Digital-Omnibus-Verordnung
+  zur KI: Anfügung von Art. 8 Abs. 3–4, Art. 20 Abs. 10 sowie Erweiterung des Art. 47 Abs. 2, 3, 6
   ab 27. 7. 2026 bei gleichzeitiger Verschiebung der Maschinenverordnung von Anhang I Abschnitt A
-  in Abschnitt B Nr. 21 der KI-VO (EU) 2024/1689),
+  in Abschnitt B Nr. 21 der KI-VO (EU) 2024/1689; zur DE-Berichtigung `32026R1744R(01)`
+  ABl. L, 2026/90810 betreffend AI Act Art. 6 Abs. 1b — bereits im AI-Act-Extrakt enthalten —
+  ergeben sich keine Änderungen am Text der Maschinenverordnung),
 * sowie der Berichtigungen ABl. L 169 vom 4. 7. 2023, S. 35 (`32023R1230R(01)` — 14 Stichtags-
   korrekturen, u. a. Verschiebung der Vollanwendung und RL-2006/42/EG-Aufhebung vom `14. Januar
-  2027` auf den `20. Januar 2027` sowie Art. 54 UAbs. 3 Buchst. b vom `14. Oktober 2023` auf den
-  `20. Oktober 2026`) und ABl. L 90297 vom 1. 4. 2025 (`32023R1230R(03)` — terminologische und
+  2027` auf den `20. Januar 2027` sowie Art. 54 Abs. 3 Buchst. b vom `14. Oktober 2023` auf den
+  `20. Oktober 2026`) und ABl. L, 2025/90297 vom 1. 4. 2025 (`32023R1230R(03)` — terminologische und
   Verweiskorrekturen in der deutschen Fassung).
+* **Noch nicht in `02023R1230-20260727` konsolidierte Berichtigung:** `32023R1230R(05)`
+  (ABl. L, 2026/90989 vom 18. 11. 2026 zu Anhang V Teil A Nr. 1 und Teil B Nr. 1: „Produkt-, Typ-,
+  Modell-, Chargen- oder Seriennummer“); da Anhang V nicht modelliert ist, ohne Modellwirkung.
 
 Sämtliche operativen Artikel- und Anhangszitate stammen aus `02023R1230-20260727`; sämtliche
 Erwägungsgründe stammen ausschließlich aus der Amtsblatt-Erstfassung ABl. L 165 vom 29. 6. 2023
 (`32023R1230`).
 
 Modelliert:
-* **Art. 51–54, Art. 6 Abs. 9–10, Art. 8 UAbs. 3–4, Art. 47 Abs. 2 (Zeitliche Anwendbarkeit,
+* **Art. 51–54, Art. 6 Abs. 9–10, Art. 8 Abs. 3–4, Art. 47 Abs. 2 (Zeitliche Anwendbarkeit,
   Aufhebung und Übergangsbestimmungen):**
   - Vollständige Stichtagsstaffelung nach der berichtigten konsolidierten Fassung:
     `20230719` (Inkrafttreten, Art. 6 Abs. 7, Art. 48, Art. 52 einschl. Kapitel VI für
-    RL-2006/42/EG-Altprodukte nach Art. 52 Abs. 1 Satz 2),
+    RL-2006/42/EG-Altprodukte nach Art. 52 Abs. 1 Satz 2; zum Bruch mit Art. 47 Abs. 2 Satz 1 vs.
+    Art. 54 Abs. 3 Buchst. d siehe `stichtagInkrafttreten`),
     `20240120` (Art. 26–42 Notifizierung),
     `20240720` (Art. 6 Abs. 2–6, 8, 11, Art. 47, Art. 53 Abs. 3 sowie Frist Art. 6 Abs. 10 UAbs. 4),
     `20250720` (Datenübermittlungsfrist Art. 6 Abs. 9),
     `20260720` (Bewertungsbericht Art. 53 Abs. 3),
     `20260727` (Inkrafttreten VO (EU) 2026/1744 / Beginn der 5-Jahres-Delegation nach Art. 47
-    Abs. 2 Satz 2 für Art. 8 UAbs. 3),
+    Abs. 2 Satz 2 für Art. 8 Abs. 3),
     `20261020` (Art. 50 Abs. 1 und Mitteilungsfrist Art. 50 Abs. 2),
-    `20270120` (Vollanwendung Art. 54 UAbs. 2, Aufhebung RL 2006/42/EG Art. 51 Abs. 2,
-    Altprodukt-Stichtag Art. 52 Abs. 1 Satz 1),
+    `20270120` (Vollanwendung Art. 54 Abs. 2, Aufhebung RL 2006/42/EG Art. 51 Abs. 2,
+    Altprodukt-Stichtag Art. 52 Abs. 1 Satz 1 sowie früheste Geltung delegierter KI-Rechtsakte nach
+    Art. 8 Abs. 3–4 unter der EN/FR-Höchstfrist-Lesart),
     `20280720` (Bewertungsbericht Art. 53 Abs. 1),
-    `20280802` (Geltungsstichtag delegierter KI-Rechtsakte nach Art. 8 UAbs. 4 Satz 2).
+    `20280802` (Geltungsstichtag delegierter KI-Rechtsakte nach Art. 8 Abs. 4 Satz 2).
   - Übergangsschutz für vor dem `20. Januar 2027` RL-2006/42/EG-konform in Verkehr gebrachte
     Produkte (Art. 52 Abs. 1 Satz 1) bei gleichzeitiger Vorziehung von Kapitel VI ab `19. Juli 2023`
     (Art. 52 Abs. 1 Satz 2) sowie Fortgeltung von EG-Baumusterprüfbescheinigungen und Zulassungen
@@ -73,29 +80,32 @@ Modelliert:
   - Kriterien der Kommission für die Einstufung in Teil A vs. Teil B nach Art. 6 Abs. 7.
 
 Lesarten:
-* `LesartArt54Auslassungen`: Zu den drei in **Art. 54 UAbs. 3 Buchst. a–d** nicht genannten Normen,
+* `LesartArt54Auslassungen`: Zu den drei in **Art. 54 Abs. 3 Buchst. a–d** nicht genannten Normen,
   deren eigene Fristen vor dem `20. Januar 2027` liegen — **Art. 6 Abs. 9** (Mitgliedstaaten-Daten
   bis `20. Juli 2025`), **Art. 6 Abs. 10** (erster Kommissions-Durchführungsrechtsakt bis
   `20. Juli 2024`) und **Art. 50 Abs. 2** (Sanktionsmitteilung bis `20. Oktober 2026`):
-  `.strengerWortlautArt54` wendet Art. 54 UAbs. 2 wortgetreu an (`20. Januar 2027`, sodass die
+  `.strengerWortlautArt54` wendet Art. 54 Abs. 2 wortgetreu an (`20. Januar 2027`, sodass die
   Fristen bei formeller Anwendbarkeit bereits abgelaufen sind); `.systematischTerminVorziehend`
   zieht die Anwendbarkeit systematisch auf den jeweiligen Sachblock vor (`20. Juli 2024` für
   Art. 6 Abs. 9–10, `20. Oktober 2026` für Art. 50 Abs. 2).
-* `LesartArt8KIDatum`: Zur Sprachfassungsabweichung (`S`) in **Art. 8 UAbs. 4 Satz 2** (eingefügt
-  durch VO (EU) 2026/1744): DE lautet „Diese delegierten Rechtsakte gelten **ab dem 2. August
-  2028**“ (starrer Geltungsbeginn erst am `20280802`), während EN („shall apply **by 2 August
-  2028**“) und FR („sont applicables **le 2 août 2028 au plus tard**“) eine Höchstfrist setzen,
-  die eine frühere Anwendung (etwa ab `20. Januar 2027`) zulässt.
+* `LesartArt8KIDatum`: Zur Sprachfassungsabweichung (`S`) in **Art. 8 Abs. 4 Satz 2** (eingefügt
+  durch VO (EU) 2026/1744): DE („Diese delegierten Rechtsakte gelten **ab dem 2. August 2028**“)
+  und PL („od dnia“) setzen einen starren Geltungsbeginn erst am `20280802`, während EN („shall
+  apply **by 2 August 2028**“), FR („sont applicables **le 2 août 2028 au plus tard**“), IT, ES und
+  NL eine Höchstfrist setzen, die eine frühere Anwendung bereits erlassener delegierter Rechtsakte
+  zulässt — Erlass ab `27. 7. 2026` (Art. 47 Abs. 2 Satz 2), Geltung frühestens ab `20. 1. 2027`
+  (Art. 54 Abs. 2, da VO (EU) 2026/1744 Art. 8 nicht in Art. 54 Abs. 3 aufgenommen hat).
 
 Nicht modelliert:
 * Einzelne materiell-technische Sicherheits- und Gesundheitsschutzanforderungen des Anhangs III
   (mit Ausnahme der in `AkteureUndKonformitaet` aufgegriffenen Abschnitte 1.1.9 und 1.2.1),
-  Inhalt der technischen Unterlagen (Anhang IV), Mustererklärungen (Anhang V) und Moduldetails
-  (Anhänge VI–XI).
+  Inhalt der technischen Unterlagen (Anhang IV), Mustererklärungen (Anhang V, einschl. der noch
+  nicht konsolidierten Berichtigung `R(05)`, ABl. L, 2026/90989) und Moduldetails (Anhänge VI–XI).
 * Ausschuss- und Befugnisübertragungsdetails nach Art. 47 Abs. 3–6 und Art. 48 (mit Ausnahme des
   Dringlichkeitsverfahrens in `MarktueberwachungUndSanktionen`).
 * Materielle Risikobeurteilung und unbestimmte Rechtsbegriffe („ernstes inhärentes potenzielles
-  Risiko“, „vernünftigerweise vorhersehbare Fehlanwendung“, „speziell für Forschungszwecke“):
+  Risiko“, „vernünftigerweise vorhersehbare Fehlanwendung“, „speziell für Forschungszwecke“ sowie
+  die entsprechenden Zweck- und Sicherheitsmerkmale in Art. 2 Abs. 2 Buchst. c, f und l):
   sie werden ehrlich als `Option Bool` übergeben und liefern bei `none` `Ergebnis.offen`.
 -/
 
@@ -108,7 +118,7 @@ def maschinenVO : Rechtsakt where
   celex := "02023R1230-20260727"
   kurz := "Maschinen-VO"
   titel := "Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14. Juni 2023 über Maschinen"
-  fassung := "konsolidierte Fassung vom 27. 7. 2026 inkl. VO (EU) 2024/2748, VO (EU) 2026/1744 sowie Berichtigungen ABl. L 169/2023 und L 90297/2025 (Erwägungsgründe aus Erstfassung 32023R1230)"
+  fassung := "konsolidierte Fassung vom 27. 7. 2026 inkl. VO (EU) 2024/2748, VO (EU) 2026/1744 (DE-Berichtigung ABl. L, 2026/90810 betrifft nur AI Act Art. 6 Abs. 1b) sowie Berichtigungen ABl. L 169/35 (2023) und ABl. L, 2025/90297; Berichtigung R(05) ABl. L, 2026/90989 (Anhang V) noch nicht konsolidiert und ohne Modellwirkung (Erwägungsgründe aus Erstfassung 32023R1230)"
 
 /-- Kalenderdatum im ISO-Format `JJJJMMTT` (z. B. `20270120` = 20. Januar 2027). -/
 abbrev DatumZahl := Nat
@@ -237,7 +247,7 @@ def art6_9_und_10 : Zitat := zitat "02023R1230-20260727" "Art. 6 Abs. 9–10"
 def art6_10_frist : Zitat := zitat "02023R1230-20260727" "Art. 6 Abs. 10 UAbs. 4"
   "Der erste entsprechende Durchführungsrechtsakt wird spätestens am 20. Juli 2024 erlassen."
 
-def art8_uabs3_4 : Zitat := zitat "02023R1230-20260727" "Art. 8 UAbs. 3–4"
+def art8_abs3_4 : Zitat := zitat "02023R1230-20260727" "Art. 8 Abs. 3–4"
   "Die Kommission erlässt gemäß Artikel 47 dieser Verordnung delegierte Rechtsakte zur Änderung \
   des Anhangs III dieser Verordnung durch Hinzufügung von Sicherheits- und \
   Gesundheitsschutzanforderungen in Bezug auf künstliche Intelligenz (KI)-Systeme, die gemäß \
@@ -338,16 +348,19 @@ def erwg55_deterministischeSoftware : Zitat := zitat "32023R1230" "ErwG 55"
 /-! ## 1. Zeitliche Anwendbarkeit, Aufhebung und Übergangsrecht (Art. 51–54, Art. 6, Art. 8) -/
 
 /-- Inkrafttreten (20. Tag nach Veröffentlichung im ABl. L 165 vom 29. 6. 2023) sowie Geltungsbeginn
-    von Art. 6 Abs. 7, Art. 48, Art. 52 (einschl. Kapitel VI für RL-2006/42/EG-Produkte) und
-    5-Jahres-Delegation nach Art. 47 Abs. 2 Satz 1 (nach Berichtigung `R(01)` vom 13. 7. 2023 auf
-    19. 7. 2023 verschoben). -/
+    von Art. 6 Abs. 7, Art. 48 und Art. 52 (einschl. Kapitel VI für RL-2006/42/EG-Produkte)
+    (nach Berichtigung `R(01)` vom 13. 7. 2023 auf 19. 7. 2023 verschoben).
+    Hinweis zum zeitlichen Bruch in Art. 47: Art. 47 Abs. 2 Satz 1 normiert eine 5-Jahres-Delegation
+    ab dem `19. Juli 2023`, Art. 47 selbst gilt nach Art. 54 Abs. 3 Buchst. d jedoch erst ab dem
+    `20. Juli 2024` (die stillschweigende Verlängerung in Art. 47 Abs. 2 Satz 3 fängt den Bruch
+    praktisch auf). -/
 def stichtagInkrafttreten : DatumZahl := 20230719
 
-/-- Art. 54 UAbs. 3 Buchst. a: Geltungsbeginn für Art. 26–42 (Notifizierung von
+/-- Art. 54 Abs. 3 Buchst. a: Geltungsbeginn für Art. 26–42 (Notifizierung von
     Konformitätsbewertungsstellen; nach `R(01)` vom 14. 1. 2024 auf 20. 1. 2024). -/
 def stichtagNotifizierung : DatumZahl := 20240120
 
-/-- Art. 54 UAbs. 3 Buchst. d und Art. 6 Abs. 10 UAbs. 4: Geltungsbeginn für Art. 6 Abs. 2–6, 8, 11,
+/-- Art. 54 Abs. 3 Buchst. d und Art. 6 Abs. 10 UAbs. 4: Geltungsbeginn für Art. 6 Abs. 2–6, 8, 11,
     Art. 47 und Art. 53 Abs. 3 sowie Frist für ersten Durchführungsrechtsakt (nach `R(01)` vom
     14. 7. 2024 auf 20. 7. 2024). -/
 def stichtagDelegationUndAnhangI : DatumZahl := 20240720
@@ -360,16 +373,17 @@ def stichtagMitgliedstaatenDaten : DatumZahl := 20250720
     14. 7. 2026 auf 20. 7. 2026). -/
 def stichtagBerichtArt53Abs3 : DatumZahl := 20260720
 
-/-- Art. 47 Abs. 2 Satz 2 (eingefügt durch VO (EU) 2026/1744, ABl. L 1744 vom 24. 7. 2026):
-    Beginn der 5-Jahres-Befugnisübertragung für delegierte KI-Rechtsakte nach Art. 8 UAbs. 3. -/
+/-- Art. 47 Abs. 2 Satz 2 (eingefügt durch VO (EU) 2026/1744, ABl. L, 2026/1744 vom 24. 7. 2026):
+    Beginn der 5-Jahres-Befugnisübertragung für den *Erlass* delegierter KI-Rechtsakte nach
+    Art. 8 Abs. 3 (deren *Geltung* ist nach Art. 54 Abs. 2 frühestens ab `20270120` möglich). -/
 def stichtagOmnibusKI : DatumZahl := 20260727
 
-/-- Art. 54 UAbs. 3 Buchst. b und Art. 50 Abs. 2: Geltungsbeginn Art. 50 Abs. 1 und
-    Sanktions-Mitteilungsfrist (nach `R(01)` in Art. 54 UAbs. 3 Buchst. b von `14. Oktober 2023`
+/-- Art. 54 Abs. 3 Buchst. b und Art. 50 Abs. 2: Geltungsbeginn Art. 50 Abs. 1 und
+    Sanktions-Mitteilungsfrist (nach `R(01)` in Art. 54 Abs. 3 Buchst. b von `14. Oktober 2023`
     um über drei Jahre auf `20. Oktober 2026` berichtigt!). -/
 def stichtagSanktionen : DatumZahl := 20261020
 
-/-- Art. 54 UAbs. 2, Art. 51 Abs. 2 und Art. 52 Abs. 1 Satz 1: Allgemeine Anwendung der
+/-- Art. 54 Abs. 2, Art. 51 Abs. 2 und Art. 52 Abs. 1 Satz 1: Allgemeine Anwendung der
     Maschinenverordnung, Aufhebung der Richtlinie 2006/42/EG und Stichtag für Altprodukte
     (nach `R(01)` vom `14. Januar 2027` auf `20. Januar 2027` berichtigt). -/
 def stichtagVollanwendung : DatumZahl := 20270120
@@ -377,9 +391,9 @@ def stichtagVollanwendung : DatumZahl := 20270120
 /-- Art. 53 Abs. 1: Erster allgemeiner Bewertungs- und Überprüfungsbericht der Kommission. -/
 def stichtagBewertungsbericht : DatumZahl := 20280720
 
-/-- Art. 8 UAbs. 4 Satz 2 (eingefügt durch VO (EU) 2026/1744): Geltungsstichtag der delegierten
-    KI-Rechtsakte zur Änderung von Anhang III (`2. August 2028`; DE: „ab dem“, EN: „by“,
-    FR: „au plus tard“). -/
+/-- Art. 8 Abs. 4 Satz 2 (eingefügt durch VO (EU) 2026/1744): Geltungsstichtag der delegierten
+    KI-Rechtsakte zur Änderung von Anhang III (`2. August 2028`; DE: „ab dem“, PL: „od dnia“,
+    EN: „by“, FR: „au plus tard“). -/
 def stichtagKIDelegierteAkte : DatumZahl := 20280802
 
 /-- Regelungsblöcke für die zeitliche Anwendbarkeitsprüfung nach Art. 51–54. -/
@@ -390,24 +404,24 @@ inductive RegelungsblockZeit where
   | notifizierungArt26Bis42
   /-- Art. 6 Abs. 2–6, 8, 11, Art. 47, Art. 53 Abs. 3. -/
   | anhangIDelegationArt54d
-  /-- Art. 6 Abs. 9 (Mitgliedstaaten-Daten bis 20. 7. 2025) — fehlt in Art. 54 UAbs. 3! -/
+  /-- Art. 6 Abs. 9 (Mitgliedstaaten-Daten bis 20. 7. 2025) — fehlt in Art. 54 Abs. 3! -/
   | mitgliedstaatenDatenArt6Abs9
-  /-- Art. 6 Abs. 10 (Durchführungsrechtsakt-Vorlage bis 20. 7. 2024) — fehlt in Art. 54 UAbs. 3! -/
+  /-- Art. 6 Abs. 10 (Durchführungsrechtsakt-Vorlage bis 20. 7. 2024) — fehlt in Art. 54 Abs. 3! -/
   | datenvorlageArt6Abs10
   /-- Art. 50 Abs. 1 (Erlass von Sanktionsvorschriften). -/
   | sanktionenErlassArt50Abs1
-  /-- Art. 50 Abs. 2 (Mitteilung der Sanktionen bis 20. 10. 2026) — fehlt in Art. 54 UAbs. 3 Buchst. b! -/
+  /-- Art. 50 Abs. 2 (Mitteilung der Sanktionen bis 20. 10. 2026) — fehlt in Art. 54 Abs. 3 Buchst. b! -/
   | sanktionenMitteilungArt50Abs2
   /-- Allgemeine Anwendung der übrigen Vorschriften (insb. Kapitel I–IV, VI für neue Produkte). -/
-  | allgemeineAnwendungArt54UAbs2
-  /-- Art. 8 UAbs. 3–4 (delegierte KI-Rechtsakte zur Änderung des Anhangs III). -/
+  | allgemeineAnwendungArt54Abs2
+  /-- Art. 8 Abs. 3–4 (delegierte KI-Rechtsakte zur Änderung des Anhangs III). -/
   | kiDelegierteAkteArt8
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zu den drei in Art. 54 UAbs. 3 ausgelassenen Fristnormen
+/-- Auslegungslesart zu den drei in Art. 54 Abs. 3 ausgelassenen Fristnormen
     (Art. 6 Abs. 9, Art. 6 Abs. 10, Art. 50 Abs. 2):
-    * `strengerWortlautArt54`: Art. 54 UAbs. 3 zählt abschließend auf; die ausgelassenen Absätze
-      gelten nach der Grundregel des Art. 54 UAbs. 2 erst ab dem `20. Januar 2027` — nach Ablauf
+    * `strengerWortlautArt54`: Art. 54 Abs. 3 zählt abschließend auf; die ausgelassenen Absätze
+      gelten nach der Grundregel des Art. 54 Abs. 2 erst ab dem `20. Januar 2027` — nach Ablauf
       ihrer eigenen Fristen (`20. 7. 2024`, `20. 7. 2025`, `20. 10. 2026`).
     * `systematischTerminVorziehend`: Systematisch-teleologische Korrektur zur Wahrung des
       *effet utile* der gesetzlichen Fristen (`20. 7. 2024` für Art. 6 Abs. 9–10, `20. 10. 2026`
@@ -417,26 +431,34 @@ inductive LesartArt54Auslassungen where
   | systematischTerminVorziehend
 deriving DecidableEq, Repr
 
-/-- Sprachfassungslesart zu Art. 8 UAbs. 4 Satz 2 (eingefügt durch VO (EU) 2026/1744):
-    * `deWortlautAbStichtag`: Deutsche Fassung („gelten ab dem 2. August 2028“) sperrt eine
-      frühere Anwendbarkeit vor dem `20280802`.
+/-- Sprachfassungslesart zu Art. 8 Abs. 4 Satz 2 (eingefügt durch VO (EU) 2026/1744):
+    * `deWortlautAbStichtag`: Deutsche („gelten ab dem 2. August 2028“) und polnische („od dnia“)
+      Fassung sperren eine frühere Anwendbarkeit vor dem `20280802`.
     * `enFrWortlautSpaetestensBisStichtag`: Englische („shall apply by 2 August 2028“) und
-      französische („sont applicables le 2 août 2028 au plus tard“) Fassung setzen eine Höchstfrist,
-      sodass bereits früher erlassene delegierte Rechtsakte ab dem im delegierten Rechtsakt
-      bestimmten Zeitpunkt (frühestens ab Inkrafttreten der Befugnis `20260727`) gelten können. -/
+      französische („sont applicables le 2 août 2028 au plus tard“) Fassung (ebenso IT, ES, NL)
+      setzen eine Höchstfrist: Erlass ab `27. 7. 2026` (Art. 47 Abs. 2 Satz 2), Geltung frühestens
+      ab `20. 1. 2027` (Art. 54 Abs. 2, da Art. 8 und Anhang III trotz Omnibus-VO erst ab
+      Vollanwendung gelten). -/
 inductive LesartArt8KIDatum where
   | deWortlautAbStichtag
   | enFrWortlautSpaetestensBisStichtag
 deriving DecidableEq, Repr
 
 /-- Gilt ein Regelungsblock der Maschinenverordnung am `stichtag` (`JJJJMMTT`)?
-    Bei `kiDelegierteAkteArt8` unter `enFrWortlautSpaetestensBisStichtag` vor dem `20280802`
-    (ab `20260727`) hängt die vorzeitige Anwendbarkeit davon ab, ob die Kommission bereits einen
-    delegierten Rechtsakt mit früherem Geltungsbeginn erlassen hat (`kiAktBereitsInKraftUndAnwendbar`). -/
+    Bei `kiDelegierteAkteArt8` gilt:
+    * Vor dem `20. Januar 2027` (`stichtagVollanwendung`) sind Art. 8 und Anhang III nach Art. 54
+      Abs. 2 noch nicht anwendbar (`.nein`) — Erlass ab `27. 7. 2026` (Art. 47 Abs. 2 Satz 2),
+      Geltung frühestens ab `20. 1. 2027`.
+    * Vom `20. Januar 2027` bis `1. August 2028` sperrt `.deWortlautAbStichtag` die Geltung
+      (`.nein`), während `.enFrWortlautSpaetestensBisStichtag` auf den tatsächlichen Erlass (mit
+      Anwendungsbeginn am `stichtag`) abstellt (`erlassen`).
+    * Ab dem `2. August 2028` (`stichtagKIDelegierteAkte`) hängt die Geltung unter beiden Lesarten
+      davon ab, ob tatsächlich ein delegierter Rechtsakt nach Art. 8 Abs. 3 erlassen ist
+      (`erlassen`). -/
 def regelungsblockAnwendbar
     (lesart54 : LesartArt54Auslassungen)
     (lesart8 : LesartArt8KIDatum)
-    (kiAktBereitsInKraftUndAnwendbar : Option Bool)
+    (erlassen : Option Bool)
     (stichtag : DatumZahl)
     (block : RegelungsblockZeit) : Ergebnis :=
   match block with
@@ -452,16 +474,16 @@ def regelungsblockAnwendbar
       match lesart54 with
       | .strengerWortlautArt54 => vonBool (stichtag ≥ stichtagVollanwendung)
       | .systematischTerminVorziehend => vonBool (stichtag ≥ stichtagSanktionen)
-  | .allgemeineAnwendungArt54UAbs2 => vonBool (stichtag ≥ stichtagVollanwendung)
+  | .allgemeineAnwendungArt54Abs2 => vonBool (stichtag ≥ stichtagVollanwendung)
   | .kiDelegierteAkteArt8 =>
-      if stichtag < stichtagOmnibusKI then
+      if stichtag < stichtagVollanwendung then
         .nein
       else if stichtag ≥ stichtagKIDelegierteAkte then
-        .ja
+        vonOption erlassen
       else
         match lesart8 with
         | .deWortlautAbStichtag => .nein
-        | .enFrWortlautSpaetestensBisStichtag => vonOption kiAktBereitsInKraftUndAnwendbar
+        | .enFrWortlautSpaetestensBisStichtag => vonOption erlassen
 
 /-- Art. 51 Abs. 2: Ist die alte Maschinenrichtlinie 2006/42/EG am `stichtag` bereits aufgehoben? -/
 def rl2006_42Aufgehoben (stichtag : DatumZahl) : Bool :=
@@ -541,8 +563,10 @@ inductive AusschlussArt2Abs2 where
   | a_identischesErsatzteilOriginalhersteller
   /-- Buchst. b: Spezielle Einrichtungen für Jahrmärkte oder Vergnügungsparks. -/
   | b_jahrmarktVergnuegungspark
-  /-- Buchst. c: Kerntechnische Anlage mit Beeinträchtigung der kerntechnischen Sicherheit. -/
-  | c_kerntechnischeSicherheit
+  /-- Buchst. c: Kerntechnische Anlage — speziell für deren Verwendung konstruiert/verwendet mit
+      Beeinträchtigung der kerntechnischen Sicherheit bei Verordnungsanwendung (`none` = fachliche
+      Abgrenzung ungeklärt). -/
+  | c_kerntechnischeSicherheit (speziellUndBeeintraechtigtSicherheit : Option Bool)
   /-- Buchst. d: Waffen einschließlich Feuerwaffen. -/
   | d_waffen
   /-- Buchst. e: Luft-, Wasser- und Schienenbeförderungsmittel (Ausnahme für darauf angebrachte Maschinen!). -/
@@ -560,10 +584,12 @@ inductive AusschlussArt2Abs2 where
   | j_sportwettbewerbKraftfahrzeug
   /-- Buchst. k: Seeschiffe, bewegliche Offshore-Anlagen und darauf installierte Maschinen. -/
   | k_seeschiffOffshoreAnlage
-  /-- Buchst. l: Speziell für militärische Zwecke oder öffentliche Ordnung konstruiert/gebaut. -/
-  | l_militaerOeffentlicheOrdnung
-  /-- Buchst. m: Speziell für Forschungszwecke zur vorübergehenden Verwendung in Laboratorien. -/
-  | m_forschungLaborVoruebergehend
+  /-- Buchst. l: Speziell für militärische Zwecke oder zur Aufrechterhaltung der öffentlichen
+      Ordnung konstruiert und gebaut (`none` = unbestimmtes Zweckmerkmal ungeklärt). -/
+  | l_militaerOeffentlicheOrdnung (speziellFuerMilitaerOderOeffentlicheOrdnung : Option Bool)
+  /-- Buchst. m: Speziell für Forschungszwecke konstruiert/gebaut und zur vorübergehenden
+      Verwendung in Laboratorien bestimmt (`none` = „speziell für Forschungszwecke“ ungeklärt). -/
+  | m_forschungLaborVoruebergehend (speziellFuerForschungszweckeImLabor : Option Bool)
   /-- Buchst. n: Schachtförderanlagen. -/
   | n_schachtfoerderanlage
   /-- Buchst. o: Beförderung von Darstellern während künstlerischer Vorführungen. -/
@@ -592,20 +618,20 @@ def istAusgeschlossenArt2Abs2 : AusschlussArt2Abs2 → Ergebnis
   | .keiner => .nein
   | .a_identischesErsatzteilOriginalhersteller
   | .b_jahrmarktVergnuegungspark
-  | .c_kerntechnischeSicherheit
   | .d_waffen
   | .j_sportwettbewerbKraftfahrzeug
   | .k_seeschiffOffshoreAnlage
-  | .l_militaerOeffentlicheOrdnung
-  | .m_forschungLaborVoruebergehend
   | .n_schachtfoerderanlage
   | .o_buehnenbefoerderungDarsteller
   | .q_hochspannungsausruestung => .ja
+  | .c_kerntechnischeSicherheit speziellUndBeeintraechtigt => vonOption speziellUndBeeintraechtigt
   | .e_befoerderungLuftWasserSchiene angebracht => vonBool (!angebracht)
   | .f_luftfahrtVO2018_1139 decktAb => vonOption decktAb
   | .g_kraftfahrzeugVO2018_858 angebracht => vonBool (!angebracht)
   | .h_fahrzeugVO168_2013 angebracht => vonBool (!angebracht)
   | .i_zugmaschineVO167_2013 angebracht => vonBool (!angebracht)
+  | .l_militaerOeffentlicheOrdnung speziellMilitaer => vonOption speziellMilitaer
+  | .m_forschungLaborVoruebergehend speziellForschung => vonOption speziellForschung
   | .p_i_haushaltsgeraetLvdRed unterLvdRed istMoebel => vonBool (unterLvdRed && !istMoebel)
   | .p_ii_audioVideoLvdRed unterLvdRed => vonBool unterLvdRed
   | .p_iii_itGeraetLvdRed unterLvdRed => vonBool unterLvdRed
@@ -868,19 +894,19 @@ theorem grenze_sanktionen_ab :
 
 theorem grenze_vollanwendung_vorher :
     regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag none 20270119
-      .allgemeineAnwendungArt54UAbs2 = .nein ∧
+      .allgemeineAnwendungArt54Abs2 = .nein ∧
     rl2006_42Aufgehoben 20270119 = false := ⟨rfl, rfl⟩
 
 theorem grenze_vollanwendung_ab :
     regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag none 20270120
-      .allgemeineAnwendungArt54UAbs2 = .ja ∧
+      .allgemeineAnwendungArt54Abs2 = .ja ∧
     rl2006_42Aufgehoben 20270120 = true := ⟨rfl, rfl⟩
 
 /-- Nach Berichtigung `R(01)` gilt am ursprünglichen Erstfassungs-Stichtag `14. Januar 2027`
     noch die Richtlinie 2006/42/EG (sechstägige Verschiebung bis `20. Januar 2027`). -/
 theorem berichtigung_r01_14_januar_2027_noch_altrecht :
     regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag none 20270114
-      .allgemeineAnwendungArt54UAbs2 = .nein ∧
+      .allgemeineAnwendungArt54Abs2 = .nein ∧
     rl2006_42Aufgehoben 20270114 = false ∧
     bestandsschutzArt52Abs1 true 20270114 = true := ⟨rfl, rfl, rfl⟩
 
@@ -901,10 +927,10 @@ theorem grenze_altbescheinigung_art52Abs2 :
     altBescheinigungGueltigArt52Abs2 true 20280630 20280630 = true ∧
     altBescheinigungGueltigArt52Abs2 true 20280701 20280630 = false := ⟨rfl, rfl⟩
 
-/-- **Zeitliche Normkollision (`K`) in Art. 54 UAbs. 3**: Am Fristtag `20. Juli 2024` (Art. 6
+/-- **Zeitliche Normkollision (`K`) in Art. 54 Abs. 3**: Am Fristtag `20. Juli 2024` (Art. 6
     Abs. 10 UAbs. 4), am Fristtag `20. Juli 2025` (Art. 6 Abs. 9) und am Fristtag `20. Oktober
-    2026` (Art. 50 Abs. 2) sind die drei in Art. 54 UAbs. 3 ausgelassenen Absätze nach dem strengen
-    Wortlaut des Art. 54 UAbs. 2 noch **nicht** anwendbar (`.nein`), nach der systematischen
+    2026` (Art. 50 Abs. 2) sind die drei in Art. 54 Abs. 3 ausgelassenen Absätze nach dem strengen
+    Wortlaut des Art. 54 Abs. 2 noch **nicht** anwendbar (`.nein`), nach der systematischen
     Lesart hingegen schon (`.ja`). -/
 theorem art54_auslassungen_divergenz_an_fristtagen :
     regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag none 20240720
@@ -921,11 +947,11 @@ theorem art54_auslassungen_divergenz_an_fristtagen :
       .sanktionenMitteilungArt50Abs2 = .ja :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Sprachfassungsabweichung (`S`) in Art. 8 UAbs. 4 Satz 2** (DE „ab dem 2. August 2028“ vs.
-    EN „by 2 August 2028“ / FR „le 2 août 2028 au plus tard“): Am `1. August 2028` (`20280801`)
-    sperrt der deutsche Wortlaut einen bereits erlassenen delegierten KI-Rechtsakt (`.nein`),
-    während die englische/französische Fassung dessen Geltung zulässt (`.ja`); ab `2. August 2028`
-    stimmen beide Fassungen überein (`.ja`). -/
+/-- **Sprachfassungsabweichung (`S`) in Art. 8 Abs. 4 Satz 2** (DE „ab dem 2. August 2028“ / PL
+    „od dnia“ vs. EN „by 2 August 2028“ / FR „le 2 août 2028 au plus tard“): Am `1. August 2028`
+    (`20280801`) sperrt der deutsche Wortlaut einen bereits erlassenen delegierten KI-Rechtsakt
+    (`.nein`), während die englische/französische Fassung dessen Geltung zulässt (`.ja`); ab
+    `2. August 2028` stimmen beide Fassungen überein (`.ja` bei Erlass). -/
 theorem art8_uabs4_sprachabweichung_20280801_vs_20280802 :
     regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag (some true) 20280801
       .kiDelegierteAkteArt8 = .nein ∧
@@ -936,6 +962,29 @@ theorem art8_uabs4_sprachabweichung_20280801_vs_20280802 :
     regelungsblockAnwendbar .strengerWortlautArt54 .enFrWortlautSpaetestensBisStichtag (some true) 20280802
       .kiDelegierteAkteArt8 = .ja :=
   ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Beidseitige Untergrenze für Art. 8 Abs. 3–4 (`20270119` vs. `20270120`) und Erlassvorbehalt
+    ab `20280802`:**
+    Obwohl die Befugnis zum *Erlass* delegierter KI-Rechtsakte nach Art. 47 Abs. 2 Satz 2 bereits ab
+    `27. 7. 2026` besteht, gelten Art. 8 und Anhang III nach Art. 54 Abs. 2 frühestens ab dem
+    `20. Januar 2027` (auch unter der EN/FR-Lesart). Ab `2. August 2028` setzt die Geltung unter
+    beiden Lesarten voraus, dass tatsächlich ein delegierter Rechtsakt erlassen ist (`erlassen`). -/
+theorem grenze_art8_abs4_vollanwendung_20270119_vs_20270120 :
+    regelungsblockAnwendbar .strengerWortlautArt54 .enFrWortlautSpaetestensBisStichtag (some true) 20261101
+      .kiDelegierteAkteArt8 = .nein ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .enFrWortlautSpaetestensBisStichtag (some true) 20270119
+      .kiDelegierteAkteArt8 = .nein ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .enFrWortlautSpaetestensBisStichtag (some true) 20270120
+      .kiDelegierteAkteArt8 = .ja ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag (some true) 20270120
+      .kiDelegierteAkteArt8 = .nein ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag (some false) 20280802
+      .kiDelegierteAkteArt8 = .nein ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .enFrWortlautSpaetestensBisStichtag (some false) 20280802
+      .kiDelegierteAkteArt8 = .nein ∧
+    regelungsblockAnwendbar .strengerWortlautArt54 .deWortlautAbStichtag none 20280802
+      .kiDelegierteAkteArt8 = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ### 4.2 Anwendungsbereich, Rückausnahmen und wesentliche Veränderung (Art. 2–3, Art. 9) -/
 
@@ -985,6 +1034,27 @@ theorem art2_software_und_ehrliches_offen :
     faelltInAnwendungsbereichArt2
       ⟨.maschine .angetriebeneGesamtheit, some true, .keiner, none⟩ = .offen :=
   ⟨rfl, rfl, rfl⟩
+
+/-- Ehrliche `.offen`-Modellierung der unbestimmten Zweck- und Sicherheitsmerkmale in Art. 2
+    Abs. 2 Buchst. c (kerntechnische Sicherheit), Buchst. l (militärische Zwecke / öffentliche
+    Ordnung) und Buchst. m („speziell für Forschungszwecke“ zur vorübergehenden Verwendung in
+    Laboratorien). -/
+theorem art2_abs2_clm_ehrliches_offen :
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .c_kerntechnischeSicherheit (some true), some false⟩ = .nein ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .c_kerntechnischeSicherheit none, some false⟩ = .offen ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .l_militaerOeffentlicheOrdnung (some false), some false⟩ = .ja ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .l_militaerOeffentlicheOrdnung none, some false⟩ = .offen ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .m_forschungLaborVoruebergehend (some true), some false⟩ = .nein ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .m_forschungLaborVoruebergehend (some false), some false⟩ = .ja ∧
+    faelltInAnwendungsbereichArt2
+      ⟨.maschine .angetriebeneGesamtheit, some true, .m_forschungLaborVoruebergehend none, some false⟩ = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Wesentliche Veränderung (Art. 3 Nr. 16): Positivfall (Steuerungsanpassung erforderlich),
     Negativfall (vom Hersteller vorgesehenes Software-Update) und offener Fall. -/
