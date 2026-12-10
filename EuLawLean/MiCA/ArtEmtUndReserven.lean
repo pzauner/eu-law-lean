@@ -9,33 +9,44 @@ Rechtsakt: Verordnung (EU) 2023/1114 (MiCA), konsolidierte Fassung vom 9. 1. 202
 66, 93) sowie PSD2-Richtlinie (EU) 2015/2366 (`EuLawLean.PSD2.GeltungUndZugang`).
 
 Text-, Sprach- und Systembefunde im konsolidierten Normtext (`02023R1114-20240109`):
-* **Art. 23 Abs. 1 & Abs. 5 (Kumulatives „UND“, Hysterese-Deadlock und DE/EN vs. FR):**
-  1. In allen drei geprüften Amtssprachen verlangt Art. 23 Abs. 1 für den Emissionsstopp
-     kumulativ das Überschreiten **beider** täglichen Quartalsdurchschnittsschwellen:
+* **Art. 23 Abs. 1 & Abs. 5 (Kumulatives „UND“, Hysterese-Band und DE/EN/IT/ES/NL vs. FR):**
+  1. In allen sechs geprüften Amtssprachen (DE, EN, FR, IT, ES, NL) verlangt Art. 23 Abs. 1 für den
+     Emissionsstopp kumulativ das Überschreiten **beider** täglichen Quartalsdurchschnittsschwellen:
      DE „die geschätzte durchschnittliche Zahl **und** der geschätzte durchschnittliche aggregierte
      Wert … eine Million Transaktionen **bzw.** 200 000 000 EUR“, EN „higher than 1 million
      transactions **and** EUR 200 000 000, respectively“, FR „supérieurs, respectivement, à
-     1 million de transactions **et** à 200 000 000 EUR“. Unter wortlautnaher Lesart
-     (`LesartArt23Schwelle.wortlautKumulativUnd`) löst ein Stablecoin mit `500 000`
-     institutionellen Transaktionen zu je `1 000 EUR` (`500 000 000 EUR` Tagesvolumen!) keinen
-     Emissionsstopp aus.
-  2. An der **exakten Gleichheitskante** `(1 000 000 Transaktionen, 200 000 000 EUR)` entsteht
-     ein asymmetrischer Hysterese-Punkt: Abs. 1 („übersteigen“, `>`) greift noch nicht, aber nach
-     einem einmal ausgelösten Stopp verbietet Abs. 5 („weniger als“ / EN „lower than“ / FR
-     „inférieurs“, `<`) die Wiederaufnahme der Ausgabe.
-  3. Sprachfassungsabweichung in **Art. 23 Abs. 1 Buchst. b**: DE („unter“) und EN („below“)
-     verlangen `< 1 Mio.` / `< 200 Mio. EUR`, während FR („ne dépassent pas“) `≤` genügen lässt.
+     1 million de transactions **et** à 200 000 000 EUR“. Ein Stablecoin mit `500 000`
+     institutionellen Transaktionen zu je `1 000 EUR` (`500 000 000 EUR` Tagesvolumen) löst daher
+     keinen Emissionsstopp aus.
+  2. Zugleich entsteht kein bloßer Punkt und kein unauflösbarer Deadlock, sondern ein
+     **Hysterese-Band** (bewiesen in `theorem art23_hysterese_band`): Jeder Wert mit genau einer
+     überschrittenen Schwelle (einschließlich des Beispiels `(500 000, 500 000 000)`) oder exakt
+     erreichter Schwelle löst nach Abs. 1 (`>`) keinen Emissionsstopp aus, sperrt aber nach einem
+     einmal ausgelösten Stopp gemäß Abs. 5 (`<`, übereinstimmend in allen sechs Fassungen) die
+     Wiederaufnahme der Emission. Eine Wiederaufnahme bleibt möglich, sobald beide Werte strikt
+     unter die Schwellen fallen.
+  3. Sprachfassungsabweichung in **Art. 23 Abs. 1 Buchst. b**: DE („unter“), EN („below“), IT
+     („al di sotto“), ES („por debajo“) und NL („onder“) verlangen `< 1 Mio.` / `< 200 Mio. EUR`,
+     während FR („ne dépassent pas“) `≤` genügen lässt.
+* **Art. 143 Abs. 4–5 i. V. m. Art. 48 Abs. 1 & Art. 149 Abs. 3 (Fehlender EMT-Bestandsschutz):**
+  Ab dem `30. 6. 2024` gelten Titel III und IV gleichermaßen; während Art. 143 Abs. 4–5 vor dem
+  Stichtag tätigen ART-Emittenten Bestandsschutz bei Antrag/Mitteilung vor dem `30. 7. 2024`
+  gewährt, fehlt für EMT-Emittenten ohne KI/EMI-Zulassung jede Übergangsregelung (bewiesen in
+  `theorem art143_emt_ohne_bestandsschutz`).
 * **Art. 43 Abs. 4 (Fehlverweis in DE auf „Absatz 22“):** Die deutsche Fassung des Art. 43 Abs. 4
   verweist auf „der gemäß **Absatz 22** eingegangenen Informationen“ — Art. 43 hat jedoch nur
   11 Absätze! EN („under Article 22“), FR („au titre de l'article 22“) und Art. 56 Abs. 3 DE
   („gemäß Artikel 22“) verweisen zutreffend auf **Artikel 22**.
-* **Art. 48 Abs. 2, Art. 70 Abs. 4 & ErwG 93 vs. PSD2 (Duale Zulassungspflicht für EMT-Transfers):**
+* **Art. 48 Abs. 2, Art. 60 Abs. 4, Art. 70 Abs. 4 & ErwG 93 vs. PSD2 (Duale Zulassungspflicht für
+  EMT-Transfers — Quellen- und Textbefund `B2`):**
   Art. 48 Abs. 2 fingiert E-Geld-Token als E-Geld (und damit über Art. 4 Nr. 25 PSD2 als
   „Geldbeträge“). Zugleich unterfallen Transferdienstleistungen für EMTs der MiCA-Zulassungspflicht
-  (Art. 59 i. V. m. Art. 3 Abs. 1 Nr. 16 Buchst. j). ErwG 93 und Art. 70 Abs. 4 verlangen darüber
-  hinaus eine PSD2-Zulassung als Zahlungsdienstleister, sobald der EMT-Transfer die Merkmale eines
-  Zahlungsdienstes nach RL (EU) 2015/2366 erfüllt — während Art. 60 Abs. 4 E-Geld-Instituten das
-  MiCA-Notifizierungsprivileg **nur für selbst ausgegebene** EMTs gewährt, nicht für fremde EMTs.
+  (Art. 59 i. V. m. Art. 3 Abs. 1 Nr. 16 Buchst. j). ErwG 93 und Art. 70 Abs. 4 verweisen darüber
+  hinaus auf eine PSD2-Zulassung als Zahlungsdienstleister, sobald der EMT-Transfer die Merkmale
+  eines Zahlungsdienstes nach RL (EU) 2015/2366 erfüllt (vgl. EBA No-Action-Letter `EBA/Op/2025/08`
+  vom 10. 6. 2025 und `EBA/OP/2026/01` vom 12. 2. 2026, ausgelaufen am 2. 3. 2026) — während
+  Art. 60 Abs. 4 E-Geld-Instituten das MiCA-Notifizierungsprivileg **nur für selbst ausgegebene**
+  EMTs gewährt, nicht für fremde EMTs.
 * **Redaktionelle Amtsblatt-Versehen (DE, wirkungslos):** Art. 48 Abs. 1 („Personen, darf … wenn
   es sich bei der Person nicht um einen Emittenten solcher E-Geld-Token [fehlt: handelt] und
   sie“), Art. 49 Abs. 5 („Artikel 51 Unterabsatz 1 Absatz 1 Buchstabe d“ statt „Artikel 51
@@ -43,45 +54,42 @@ Text-, Sprach- und Systembefunde im konsolidierten Normtext (`02023R1114-2024010
   vorliegenden Artikels … gemäß Absatz 1 des vorliegenden Artikels“).
 
 Lesarten:
-* `LesartArt23Schwelle`:
-  - `wortlautKumulativUnd`: Streng am verbindlichen DE/EN/FR-Wortlaut („Zahl und Wert übersteigen
-    1 Mio. bzw. 200 Mio. EUR“ → beide Schwellen kumulativ).
-  - `schutzorientiertAlternativOder`: Schutzorientierte Gegenlesart (Überschreiten einer der beiden
-    Schwellen genügt).
 * `LesartArt23PlanZiel`:
-  - `deEnStriktUnter`: DE „unter“ / EN „below“ (`<`).
+  - `deEnStriktUnter`: DE „unter“ / EN „below“ / IT „al di sotto“ / ES „por debajo“ / NL „onder“ (`<`).
   - `frNichtUebersteigen`: FR „ne dépassent pas“ (`≤`).
-* `LesartArt43Abs1c`:
-  - `wortlautKumulativUnd`: Streng am DE/EN/FR-Wortlaut („durchschnittliche Zahl und aggregierter
-    Wert liegen über 2,5 Mio. bzw. 500 Mio. EUR“ → kumulativ).
-  - `alternativOder`: Alternative Gegenlesart.
 
 Modelliert:
 * **Art. 16 & Art. 17 (ART-Zulassung & Ausnahmen):** Zulassungspflicht, Kreditinstituts-Sonderpfad
   (Whitepaper-Genehmigung + `≥ 90` Arbeitstage Vorabbenachrichtigung), Ausnahmen nach Art. 16
   Abs. 2 (`≤ 5 000 000 EUR` 12-Monats-Durchschnitt ohne Emittenten-Netzwerk oder ausschließlich
-  qualifizierte Anleger) einschließlich der zwingenden **Whitepaper-Restpflicht** (UAbs. 2).
+  qualifizierte Anleger) einschließlich der zwingenden **Whitepaper-Restpflicht** (UAbs. 2) sowie
+  Drittanbieter-Abhängigkeit vom Emittentenstatus nach Art. 16 Abs. 1 UAbs. 2.
 * **Art. 22, Art. 23 & Art. 58 Abs. 3 (Tauschmittel-Bericht & Emissionsstopp):** Quartalsbericht ab
-  `> 100 000 000 EUR`, Emissionsstopp und 40-Arbeitstage-Plan bei `> 1 000 000` Transaktionen und
-  `> 200 000 000 EUR` (in beiden Lesarten), Wiederaufnahme nach Art. 23 Abs. 5 (`<`), Anwendung auf
-  alle ART sowie Nicht-EU-Währungs-EMT (Art. 58 Abs. 3), Befreiung für EU-Währungs-EMT.
+  `> 100 000 000 EUR`, kumulativer Emissionsstopp und 40-Arbeitstage-Plan bei `> 1 000 000`
+  Transaktionen und `> 200 000 000 EUR`, allgemeines Hysterese-Band (`art23_hysterese_band`),
+  Wiederaufnahme nach Art. 23 Abs. 5 (`<`), Sprachdivergenz in Abs. 1 Buchst. b, Anwendung auf alle
+  ART sowie Nicht-EU-Währungs-EMT (Art. 58 Abs. 3), Befreiung für EU-Währungs-EMT.
 * **Art. 35–38 & Art. 45 Abs. 5 (Reservevermögen, Verwahrung & Eigenmittel):** Rechtliche und
-  operative Trennung, 100%-Marktwertdeckung, 30%-Mindesteinlagenquote (Art. 36 Abs. 4 Buchst. d),
-  5-Arbeitstage-Verwahrfrist, Verlusthaftung mit äußerem-Ereignis-Exkulpation (Art. 37 Abs. 10),
-  Anlagebeschränkung und Risikotragung durch den Emittenten (Art. 38 Abs. 1, 4), Eigenmittel
+  operative Trennung, 100%-Marktwertdeckung, gesetzliche 30%-Mindestuntergrenze für die EBA-RTS
+  nach Art. 36 Abs. 4 Buchst. d (RTS-Mandat bestätigt durch Berichtigung `32023R1114R(03)`),
+  5-Arbeitstage-Verwahrfrist, Belastungs- und Verpfändungsverbot (Art. 37 Abs. 1 Buchst. a),
+  Verlusthaftung mit äußerem-Ereignis-Exkulpation (Art. 37 Abs. 10), Anlagebeschränkung und
+  Risikotragung durch den Emittenten (Art. 38 Abs. 1, 4), Eigenmittel
   `max(350 000 EUR, 2 % bzw. 3 % Reserve, 1/4 Gemeinkosten)`.
 * **Art. 40 & Art. 50 (Verzinsungsverbot):** Unbedingtes Zinsverbot für Emittenten und CASP für
-  ART und EMT einschließlich mittelbarer, drittgewährter oder produktverknüpfter Vorteile für die
-  Haltedauer.
+  ART und EMT einschließlich mittelbarer, dem Emittenten bzw. CASP zurechenbarer Vorteile über
+  Dritte (Abs. 3); unabhängige Dritte außerhalb von Art. 40/50 Abs. 1–2 bleiben unberührt.
 * **Art. 43 & Art. 56 (Signifikante ART & EMT):** Vollständiger 7-Kriterien-Katalog (a–g) mit
   dreiwertiger Zählung (`≥ 3` sichere → `.ja`, `< 3` mögliche → `.nein`, sonst `.offen`) und
   Berichtsperioden-Bedingung (erster Bericht oder zwei aufeinanderfolgende Berichte).
-* **Art. 48–49 & Cross-Act-Brücke zu `EuLawLean.PSD2`:** Emittentenmonopol (KI/EMI),
-  E-Geld-Fiktion (Art. 48 Abs. 2), 40-Arbeitstage-Mitteilung (Abs. 6), EMD2-Ausnahmen mit
-  Whitepaper-Restpflicht (Abs. 4–5, 7), jederzeitiges gebührenfreies Rücktauschrecht zum Nennwert
-  (Art. 49) sowie formale Analyse der dualen MiCA/PSD2-Zulassungspflicht bei EMT-Transfers.
+* **Art. 48–49 & Art. 143 Abs. 4–5 (EMT-Emittentenmonopol, Rücktausch & fehlender Bestandsschutz):**
+  Emittentenmonopol (KI/EMI), E-Geld-Fiktion (Art. 48 Abs. 2), 40-Arbeitstage-Mitteilung (Abs. 6,
+  auch bei EMD2-Ausnahme nach Art. 48 Abs. 4!), vollständige Titel-IV-Ausnahme bis auf Abs. 7 und
+  Art. 51 bei EMD2 Art. 1 Abs. 4–5 (Art. 48 Abs. 5), jederzeitiges gebührenfreies Rücktauschrecht
+  zum Nennwert (Art. 49) sowie Nachweis des fehlenden EMT-Bestandsschutzes gegenüber ART.
 
 Nicht modelliert:
+* Behördlicher Eigenmittelzuschlag von bis zu 20 % bei erhöhtem Risiko nach **Art. 35 Abs. 3**.
 * Einzelheiten der EBA-RTS zur Liquiditätsstaffelung (Delegierte VO nach Art. 36 Abs. 4) und
   Schätzmethodik für Tauschmittel-Transaktionen (Art. 22 Abs. 6).
 * Sanierungs- und Rücktauschpläne (Art. 46–47) sowie EBA-Aufsichtsgebühren und Kollegien.
@@ -100,6 +108,12 @@ def art16_1 : Zitat := zitat "02023R1114-20240109" "Art. 16 Abs. 1"
   ein anderes Unternehmen ist, die bzw. das in der Union niedergelassen ist und von der \
   zuständigen Behörde ihres bzw. seines Herkunftsmitgliedstaats gemäß Artikel 21 hierzu eine \
   Zulassung erhalten hat, oder b) ein Kreditinstitut ist, das Artikel 17 einhält."
+
+def art16_1_uabs2 : Zitat := zitat "02023R1114-20240109" "Art. 16 Abs. 1 UAbs. 2"
+  "Ungeachtet des Unterabsatzes 1 können mit schriftlicher Zustimmung des Emittenten eines \
+  vermögenswertereferenzierten Token andere Personen diesen vermögenswertereferenzierten Token \
+  öffentlich anbieten oder dessen Zulassung zum Handel beantragen. Diese Personen müssen die \
+  Artikel 27, 29 und 40 einhalten."
 
 def art16_2 : Zitat := zitat "02023R1114-20240109" "Art. 16 Abs. 2"
   "Absatz 1 findet keine Anwendung, wenn a) über einen Zeitraum von zwölf Monaten, berechnet am \
@@ -155,6 +169,13 @@ def art36_2_3 : Zitat := zitat "02023R1114-20240109" "Art. 36 Abs. 2–3"
   Vermögenswertreserve operativ von ihrem Vermögen und von der Vermögenswertreserve anderer Token \
   getrennt ist."
 
+def art36_4_einl : Zitat := zitat "02023R1114-20240109" "Art. 36 Abs. 4 UAbs. 1–2"
+  "Die EBA arbeitet in enger Zusammenarbeit mit der ESMA und der EZB Entwürfe technischer \
+  Regulierungsstandards aus, in denen die Liquiditätsanforderungen unter Berücksichtigung des \
+  Umfangs, der Komplexität und der Art der Vermögenswertreserve und des \
+  vermögenswertereferenzierten Token weiter präzisiert werden. In dem technischen \
+  Regulierungsstandard wird insbesondere Folgendes festgelegt:"
+
 def art36_4_d : Zitat := zitat "02023R1114-20240109" "Art. 36 Abs. 4 Buchst. d"
   "die Mindestbeträge in jeder referenzierten amtlichen Währung, die als Einlagen bei \
   Kreditinstituten gehalten werden sollen, die nicht unter 30 % des in den einzelnen amtlichen \
@@ -165,6 +186,13 @@ def art36_7 : Zitat := zitat "02023R1114-20240109" "Art. 36 Abs. 7"
   Vermögenswertreserve anhand von Marktpreisen. Ihr aggregierter Wert entspricht mindestens dem \
   aggregierten Wert der Ansprüche der Inhaber des im Umlauf befindlichen \
   vermögenswertereferenzierten Tokens gegen den Emittenten."
+
+def art37_1_a : Zitat := zitat "02023R1114-20240109" "Art. 37 Abs. 1 Buchst. a"
+  "Die Emittenten vermögenswertereferenzierter Token müssen Strategien und Verfahren sowie \
+  vertragliche Vereinbarungen für die Verwahrung festlegen, aufrechterhalten und umsetzen, um \
+  jederzeit sicherzustellen, dass a) das Reservevermögen weder belastet noch als „Finanzsicherheit“ \
+  im Sinne von Artikel 2 Absatz 1 Buchstabe a der Richtlinie 2002/47/EG des Europäischen \
+  Parlaments und des Rates ( 13 ) verpfändet wird;"
 
 def art37_3 : Zitat := zitat "02023R1114-20240109" "Art. 37 Abs. 3"
   "Das Reservevermögen wird bis höchstens fünf Arbeitstage nach Emission des \
@@ -246,6 +274,13 @@ def art48_1_bis_3 : Zitat := zitat "02023R1114-20240109" "Art. 48 Abs. 1–3"
   Währung eines Mitgliedstaats, wird von einem öffentlichen Angebot dieser Token in der Union \
   ausgegangen. (3) Die Titel II und III der Richtlinie 2009/110/EG gelten für E-Geld-Token, \
   sofern in dem vorliegenden Titel nichts anderes bestimmt ist."
+
+def art48_4_5 : Zitat := zitat "02023R1114-20240109" "Art. 48 Abs. 4–5"
+  "(4) Absatz 1 des vorliegenden Artikels gilt nicht für Emittenten von E-Geld-Token, die gemäß \
+  Artikel 9 Absatz 1 der Richtlinie 2009/110/EG ausgenommen sind. (5) Mit Ausnahme von Absatz 7 \
+  des vorliegenden Artikels und von Artikel 51 gilt dieser Titel nicht für Emittenten von \
+  E-Geld-Token, die gemäß Artikel 1 Absätze 4 und 5 der Richtlinie 2009/110/EG unter die \
+  Ausnahmeregelung fallen."
 
 def art48_6_7 : Zitat := zitat "02023R1114-20240109" "Art. 48 Abs. 6–7"
   "(6) Wenn Emittenten von E-Geld-Token beabsichtigen, diese E-Geld-Token öffentlich anzubieten \
@@ -341,22 +376,26 @@ structure ArtZulassungsErgebnis where
   whitepaperPflichtArt19 : Bool
 deriving DecidableEq, Repr
 
-/-- Prüft Zulassungspflicht, Zulässigkeit und Whitepaper-Restpflicht für einen ART (Art. 16–17). -/
+/-- Prüft Zulassungspflicht, Zulässigkeit und Whitepaper-Restpflicht für einen ART (Art. 16–17).
+    Für Drittanbieter nach Art. 16 Abs. 1 UAbs. 2 ist neben der schriftlichen Zustimmung des
+    Emittenten zugleich erforderlich, dass der Emittent selbst zugelassen oder nach Abs. 2
+    ausgenommen ist (`ergebnisUnd`). -/
 def pruefeArtZulassung (s : ArtZulassungsSachverhalt) : ArtZulassungsErgebnis :=
+  let ausnahme := ausnahmeArt16Abs2 s
+  let erfuelltRegulaer : Bool :=
+    if s.istKreditinstitut then
+      s.whitepaperGenehmigtArt17 &&
+      s.vorabbenachrichtigungArbeitstage ≥ artKreditinstitutVorabfristArbeitstage
+    else
+      s.hatZulassungArt21
+  let emittentZulaessig := ergebnisOder ausnahme (vonBool erfuelltRegulaer)
   if !s.istEmittent then
     { zulassungOderArt17Erforderlich := .nein
-      angebotZulaessig := vonBool s.schriftlicheZustimmungEmittent
+      angebotZulaessig := ergebnisUnd (vonBool s.schriftlicheZustimmungEmittent) emittentZulaessig
       whitepaperPflichtArt19 := false }
   else
-    let ausnahme := ausnahmeArt16Abs2 s
-    let erfuelltRegulaer : Bool :=
-      if s.istKreditinstitut then
-        s.whitepaperGenehmigtArt17 &&
-        s.vorabbenachrichtigungArbeitstage ≥ artKreditinstitutVorabfristArbeitstage
-      else
-        s.hatZulassungArt21
     { zulassungOderArt17Erforderlich := ergebnisNicht ausnahme
-      angebotZulaessig := ergebnisOder ausnahme (vonBool erfuelltRegulaer)
+      angebotZulaessig := emittentZulaessig
       whitepaperPflichtArt19 := true }
 
 /-! ## 2. Art. 22, Art. 23 & Art. 58 Abs. 3: Tauschmittel-Berichtspflicht & Emissionsstopp -/
@@ -389,17 +428,10 @@ def unterliegtArt22Und23 : StablecoinWaehrungsTyp → Bool
   | .emtNichtEuWaehrung => true
   | .emtAmtlicheEuWaehrung => false
 
-/-- Auslegungslesart zur Verknüpfung der beiden Schwellen in Art. 23 Abs. 1. -/
-inductive LesartArt23Schwelle where
-  /-- Streng nach dem übereinstimmenden DE/EN/FR-Wortlaut („Zahl und Wert übersteigen 1 Mio. bzw. 200 Mio. EUR“). -/
-  | wortlautKumulativUnd
-  /-- Schutzorientierte Gegenlesart: Überschreiten einer der beiden Schwellen löst den Stopp aus. -/
-  | schutzorientiertAlternativOder
-deriving DecidableEq, Repr
-
-/-- Auslegungslesart zur Sprachdivergenz in Art. 23 Abs. 1 Buchst. b (DE „unter“ / EN „below“ vs. FR „ne dépassent pas“). -/
+/-- Auslegungslesart zur Sprachdivergenz in Art. 23 Abs. 1 Buchst. b (DE „unter“ / EN „below“ /
+    IT „al di sotto“ / ES „por debajo“ / NL „onder“ vs. FR „ne dépassent pas“). -/
 inductive LesartArt23PlanZiel where
-  /-- DE („unter“) und EN („below“): strikt `< 1 000 000` und `< 200 000 000 EUR`. -/
+  /-- DE/EN/IT/ES/NL („unter“ / „below“): strikt `< 1 000 000` und `< 200 000 000 EUR`. -/
   | deEnStriktUnter
   /-- FR („ne dépassent pas“): `≤ 1 000 000` und `≤ 200 000 000 EUR`. -/
   | frNichtUebersteigen
@@ -409,17 +441,14 @@ deriving DecidableEq, Repr
 def gesetzlicheBerichtspflichtArt22Abs1 (typ : StablecoinWaehrungsTyp) (ausgabewertEuro : Nat) : Bool :=
   unterliegtArt22Und23 typ && ausgabewertEuro > art22BerichtsschwelleEuro
 
-/-- Löst Art. 23 Abs. 1 den sofortigen Emissionsstopp und die 40-Arbeitstage-Planpflicht aus? -/
-def emissionsstoppArt23Abs1 (lesart : LesartArt23Schwelle) (typ : StablecoinWaehrungsTyp)
+/-- Löst Art. 23 Abs. 1 den sofortigen Emissionsstopp und die 40-Arbeitstage-Planpflicht aus?
+    Alle sechs geprüften Sprachfassungen (DE, EN, FR, IT, ES, NL) verlangen kumulativ das
+    Überschreiten beider täglichen Quartalsdurchschnittsschwellen (`> 1 Mio.` UND `> 200 Mio. EUR`). -/
+def emissionsstoppArt23Abs1 (typ : StablecoinWaehrungsTyp)
     (durchschnTransaktionenProTag durchschnWertProTagEuro : Nat) : Bool :=
   unterliegtArt22Und23 typ &&
-  match lesart with
-  | .wortlautKumulativUnd =>
-      durchschnTransaktionenProTag > art23TransaktionsSchwelle &&
-      durchschnWertProTagEuro > art23WertSchwelleEuro
-  | .schutzorientiertAlternativOder =>
-      durchschnTransaktionenProTag > art23TransaktionsSchwelle ||
-      durchschnWertProTagEuro > art23WertSchwelleEuro
+  durchschnTransaktionenProTag > art23TransaktionsSchwelle &&
+  durchschnWertProTagEuro > art23WertSchwelleEuro
 
 /-- Genügt ein Zielwert dem Begrenzungsplan nach Art. 23 Abs. 1 Buchst. b (DE/EN `<` vs. FR `≤`)? -/
 def planZielErfuelltArt23Abs1b (lesart : LesartArt23PlanZiel)
@@ -446,7 +475,9 @@ def artEigenmittelFixEuro : Nat := 350_000
 /-- Höchstfrist für die Verwahrung des Reservevermögens nach Emission (Art. 37 Abs. 3): `5` Arbeitstage. -/
 def reserveVerwahrfristArbeitstage : Nat := 5
 
-/-- Mindesteinlagenquote in jeder referenzierten amtlichen Währung bei Kreditinstituten (Art. 36 Abs. 4 Buchst. d): `30 %`. -/
+/-- Gesetzliche Untergrenze für die in den EBA-RTS nach Art. 36 Abs. 4 Buchst. d festzulegende
+    Mindesteinlagenquote in jeder referenzierten amtlichen Währung bei Kreditinstituten (`30 %`;
+    RTS-Mandat bestätigt durch Berichtigung `32023R1114R(03)` zu Art. 45 Abs. 4 UAbs. 1). -/
 def reserveMindestEinlagenProzent : Nat := 30
 
 /-- Prüft die Eigenmittelanforderung für ART-Emittenten nach Art. 35 Abs. 1 (und Art. 45 Abs. 5:
@@ -468,7 +499,9 @@ structure ReserveKonformitaetsSachverhalt where
   /-- Aggregierter Marktwert der Reserve (EUR) und der Inhaberansprüche (EUR) nach Art. 36 Abs. 7. -/
   reserveMarktwertEuro : Nat
   anspruecheInhaberEuro : Nat
-  /-- Einlagen bei Kreditinstituten in referenzierter amtlicher Währung vs. dort referenzierter Betrag (Art. 36 Abs. 4 Buchst. d). -/
+  /-- Einlagen bei Kreditinstituten in referenzierter amtlicher Währung vs. dort referenzierter
+      Betrag (gesetzliche 30-%-RTS-Untergrenze nach Art. 36 Abs. 4 Buchst. d; höhere Quoten der
+      EBA-RTS bleiben vorbehalten). -/
   einlagenBeiKreditinstitutenEuro : Nat
   referenzierterWaehrungsbetragEuro : Nat
   /-- Arbeitstage zwischen Emission und Überführung in Drittverwahrung (Art. 37 Abs. 3: `≤ 5`). -/
@@ -504,39 +537,38 @@ def verwahrstellenHaftungArt37Abs10 (verlustEingetreten : Bool)
 
 /-! ## 4. Unbedingtes Verzinsungsverbot (Art. 40 für ART & Art. 50 für EMT) -/
 
-/-- Normadressat des Verzinsungsverbots nach Art. 40 Abs. 1–2 bzw. Art. 50 Abs. 1–2. -/
+/-- Normadressat bzw. Zurechnungspfad des Verzinsungsverbots nach Art. 40 / Art. 50 Abs. 1–3. -/
 inductive ZinsAdressat where
   /-- Emittent des ART (Art. 40 Abs. 1) oder EMT (Art. 50 Abs. 1). -/
   | emittent
   /-- Anbieter von Kryptowerte-Dienstleistungen / CASP im Zusammenhang mit ART oder EMT (Abs. 2). -/
   | casp
-  /-- Unbeteiligter sonstiger Dritter ohne Bezug zur Emittenten- oder CASP-Leistung. -/
-  | sonstigerDritter
+  /-- Über einen Dritten gewährter, dem Emittenten bzw. CASP zurechenbarer Vorteil (Art. 40/50 Abs. 3). -/
+  | dritterZurechenbarAnEmittentOderCasp
+  /-- Unabhängiger Dritter ohne Zurechnung zu Emittent oder CASP (von Art. 40/50 Abs. 1–2 nicht erfasst;
+      etwaige Renditen durch Nicht-CASP bleiben ein offener Prüfkandidat). -/
+  | unabhaengigerDritter
 deriving DecidableEq, Repr
 
 /-- Ausgestaltung einer Vergütung oder eines Vorteils für Token-Inhaber (Art. 40 Abs. 3 / Art. 50 Abs. 3). -/
 structure ZinsPruefungSachverhalt where
   /-- Betroffener Token (ART nach Art. 40 oder EMT nach Art. 50). -/
   istArtOderEmt : Bool
-  /-- Gewährender Akteur (oder Zurechnung nach Abs. 3 über Dritte). -/
+  /-- Gewährender Akteur bzw. Zurechnung nach Abs. 3. -/
   adressat : ZinsAdressat
-  /-- Erfolgt die Gewährung über einen Dritten oder über die Preisgestaltung anderer Produkte (Abs. 3)? -/
-  mittelbarUeberDritteOderAndereProdukte : Bool
   /-- Hängt die Vergütung, der Nettoabschlag oder der sonstige Vorteil mit der Haltedauer des Tokens zusammen? -/
   zusammenhangMitHaltedauer : Ergebnis
 deriving DecidableEq, Repr
 
 /-- Verstößt die Vergütung oder der Vorteil gegen das unbedingte Verzinsungsverbot (Art. 40 / Art. 50)?
-    Umgehungen über Dritte oder Rabatte auf andere Produkte werden durch Abs. 3 ausdrücklich erfasst! -/
+    Abs. 1–2 binden ausschließlich Emittenten und CASP; Abs. 3 erfasst auch über Dritte gewährte
+    Vorteile, soweit sie dem Emittenten bzw. CASP zuzurechnen sind. Unabhängige Dritte sind nicht erfasst. -/
 def verstossGegenVerzinsungsverbot (s : ZinsPruefungSachverhalt) : Ergebnis :=
   if !s.istArtOderEmt then .nein
   else
-    let erfassterAkteur : Bool :=
-      match s.adressat with
-      | .emittent | .casp => true
-      | .sonstigerDritter => s.mittelbarUeberDritteOderAndereProdukte
-    if !erfassterAkteur then .nein
-    else s.zusammenhangMitHaltedauer
+    match s.adressat with
+    | .emittent | .casp | .dritterZurechenbarAnEmittentOderCasp => s.zusammenhangMitHaltedauer
+    | .unabhaengigerDritter => .nein
 
 /-! ## 5. Einstufung als signifikanter ART (Art. 43) bzw. signifikanter EMT (Art. 56) -/
 
@@ -554,14 +586,6 @@ def signifSchwelleTransaktionswertProTagEuro : Nat := 500_000_000
 
 /-- Mindestanzahl erfüllter Kriterien aus den 7 Kriterien des Art. 43 Abs. 1 (Art. 43 Abs. 2 / Art. 56 Abs. 1). -/
 def signifMindestKriterien : Nat := 3
-
-/-- Auslegungslesart zu Art. 43 Abs. 1 Buchst. c („durchschnittliche Zahl und aggregierter Wert … über 2,5 Mio. bzw. 500 Mio. EUR“). -/
-inductive LesartArt43Abs1c where
-  /-- Streng nach dem übereinstimmenden DE/EN/FR-Wortlaut („und … bzw.“ → kumulativ). -/
-  | wortlautKumulativUnd
-  /-- Alternative Gegenlesart. -/
-  | alternativOder
-deriving DecidableEq, Repr
 
 /-- Aggregierte Kennzahlen eines ART oder EMT zur Prüfung der 7 Kriterien des Art. 43 Abs. 1 (i. V. m. Art. 56 Abs. 1). -/
 structure SignifikanzDatenArt43 where
@@ -587,21 +611,18 @@ structure SignifikanzDatenArt43 where
   zeitlicheBedingungErfuellt : Bool
 deriving DecidableEq, Repr
 
-/-- Wertet alle 7 Kriterien des Art. 43 Abs. 1 Buchst. a–g als Liste von `Ergebnis`-Werten aus. -/
-def bewerteSignifikanzKriterien (lesart : LesartArt43Abs1c) (d : SignifikanzDatenArt43) : List Ergebnis :=
+/-- Wertet alle 7 Kriterien des Art. 43 Abs. 1 Buchst. a–g als Liste von `Ergebnis`-Werten aus.
+    Kriterium c verlangt nach dem übereinstimmenden Wortlaut kumulativ beide Schwellen (`> 2,5 Mio.`
+    UND `> 500 Mio. EUR`). -/
+def bewerteSignifikanzKriterien (d : SignifikanzDatenArt43) : List Ergebnis :=
   let kritA : Ergebnis := vonBool (d.anzahlInhaber > signifSchwelleInhaber)
   let kritB : Ergebnis := vonBool
     (d.ausgabewertEuro > signifSchwelleWertEuro ||
      d.marktkapitalisierungEuro > signifSchwelleWertEuro ||
      d.reserveUmfangEuro > signifSchwelleWertEuro)
-  let kritC : Ergebnis := vonBool <|
-    match lesart with
-    | .wortlautKumulativUnd =>
-        d.transaktionenProTag > signifSchwelleTransaktionenProTag &&
-        d.transaktionswertProTagEuro > signifSchwelleTransaktionswertProTagEuro
-    | .alternativOder =>
-        d.transaktionenProTag > signifSchwelleTransaktionenProTag ||
-        d.transaktionswertProTagEuro > signifSchwelleTransaktionswertProTagEuro
+  let kritC : Ergebnis := vonBool
+    (d.transaktionenProTag > signifSchwelleTransaktionenProTag &&
+     d.transaktionswertProTagEuro > signifSchwelleTransaktionswertProTagEuro)
   let kritD : Ergebnis := vonBool d.istDmaTorwaechter
   let kritE : Ergebnis := vonOption d.internationaleBedeutung
   let kritF : Ergebnis := vonOption d.verflechtungFinanzsystem
@@ -619,10 +640,10 @@ def anzahlMoeglicheJa (xs : List Ergebnis) : Nat :=
 /-- Muss die EBA den ART (Art. 43 Abs. 2) bzw. EMT (Art. 56 Abs. 1) als signifikant einstufen?
     Ehrliche dreiwertige Auswertung: `≥ 3` sichere Kriterien → `.ja`, `< 3` mögliche → `.nein`,
     dazwischen (wegen unbewerteter Kriterien e/f) → `.offen`. -/
-def einstufungSignifikantArt43Oder56 (lesart : LesartArt43Abs1c) (d : SignifikanzDatenArt43) : Ergebnis :=
+def einstufungSignifikantArt43Oder56 (d : SignifikanzDatenArt43) : Ergebnis :=
   if !d.zeitlicheBedingungErfuellt then .nein
   else
-    let kriterien := bewerteSignifikanzKriterien lesart d
+    let kriterien := bewerteSignifikanzKriterien d
     if anzahlSichereJa kriterien ≥ signifMindestKriterien then .ja
     else if anzahlMoeglicheJa kriterien < signifMindestKriterien then .nein
     else .offen
@@ -655,14 +676,22 @@ structure EmtAngebotsSachverhalt where
   bezugAufEuAmtlicheWaehrung : Bool
 deriving DecidableEq, Repr
 
-/-- Ist das öffentliche Angebot des EMT nach Art. 48 zulässig, und besteht die Whitepaper-Pflicht (Art. 48 Abs. 1, 4–7)? -/
+/-- Ist das öffentliche Angebot des EMT nach Art. 48 zulässig (Art. 48 Abs. 1, 4–7)?
+    * Nach **Art. 48 Abs. 4** (EMD2 Art. 9 Abs. 1) entfällt nur Abs. 1; die 40-Arbeitstage-Mitteilung
+      nach Abs. 6 und die Whitepaper-Pflicht nach Abs. 7 bleiben bestehen!
+    * Nach **Art. 48 Abs. 5** (EMD2 Art. 1 Abs. 4–5) entfällt der gesamte Titel IV mit Ausnahme von
+      Abs. 7 und Art. 51 (Whitepaper-Pflicht). -/
 def emtAngebotZulaessigArt48 (s : EmtAngebotsSachverhalt) : Bool :=
   match s.emittentenStatus with
   | .kreditinstitut | .eGeldInstitut =>
       s.whitepaperUebermitteltUndVeroeffentlicht &&
       s.vorabmitteilungArbeitstage ≥ emtVorabmitteilungArbeitstage
-  | .emd2AusnahmeArt9Abs1 | .emd2AusnahmeArt1Abs4Oder5 =>
-      -- Art. 48 Abs. 7: Auch bei EMD2-Ausnahme bleibt die Whitepaper-Pflicht nach Art. 51 zwingend!
+  | .emd2AusnahmeArt9Abs1 =>
+      -- Art. 48 Abs. 4 schaltet nur Abs. 1 ab; Abs. 6 (40 Arbeitstage) und Abs. 7 (Whitepaper) gelten fort!
+      s.whitepaperUebermitteltUndVeroeffentlicht &&
+      s.vorabmitteilungArbeitstage ≥ emtVorabmitteilungArbeitstage
+  | .emd2AusnahmeArt1Abs4Oder5 =>
+      -- Art. 48 Abs. 5 nimmt Titel IV mit Ausnahme von Abs. 7 und Art. 51 aus.
       s.whitepaperUebermitteltUndVeroeffentlicht
   | .sonstigesUnternehmen => false
 
@@ -674,73 +703,12 @@ def ruecktauschZumNennwertGebuehrenfreiArt49 (inhaberVerlangtRuecktausch : Bool)
   else if sanierungsplanArt46Ausnahme then .offen
   else .ja
 
-/-- Cross-Act-Brücke MiCA ↔ PSD2 (`EuLawLean.PSD2.GeltungUndZugang`):
-    Rechtsstatus eines Unternehmens, das Transferdienstleistungen für E-Geld-Token (EMT) erbringt
-    (Art. 48 Abs. 2, Art. 60 Abs. 4, Art. 70 Abs. 4 und ErwG 93 MiCA i. V. m. PSD2). -/
-inductive EmtTransferAkteurStatus where
-  /-- Zugelassenes Kreditinstitut (sowohl PSD2-ZDL als auch Art.-60-Abs.-1-MiCA-Notifizierungsprivileg). -/
-  | kreditinstitut
-  /-- Zugelassenes E-Geld-Institut, das **eigene** EMTs transferiert (PSD2-ZDL + Art.-60-Abs.-4-Notifizierung). -/
-  | eGeldInstitutEigeneEmt
-  /-- Zugelassenes E-Geld-Institut, das **fremde** EMTs transferiert (PSD2-ZDL, aber Art. 60 Abs. 4 greift NICHT!). -/
-  | eGeldInstitutFremdeEmt
-  /-- Reiner MiCA-CASP (nach Art. 59 zugelassen, KEIN PSD2-Zahlungsdienstleister). -/
-  | reinerMicaCaspOhnePsd2
-  /-- Doppelzulassung: sowohl MiCA-CASP (Art. 59) als auch PSD2-Zahlungs- oder E-Geld-Institut. -/
-  | doppelzugelassenerCaspMitPsd2
-deriving DecidableEq, Repr
-
-/-- Ergebnis der kombinierten MiCA/PSD2-Zulassungsprüfung für EMT-Transferdienstleistungen. -/
-structure EmtPsd2DoppelzulassungErgebnis where
-  /-- Gelten die EMTs nach Art. 48 Abs. 2 MiCA als E-Geld (und damit als Geldbeträge i. S. d. PSD2)? -/
-  geltenAlsEGeldUndGeldbetrag : Bool
-  /-- Korrespondierende PSD2-Zahlungsdienstleister-Kategorie (`EuLawLean.PSD2`). -/
-  psd2Kategorie : Option EuLawLean.PSD2.ZahlungsdienstleisterKategorie
-  /-- Besteht eine zusätzliche Zulassungslücke unter MiCA (fehlende Art.-59-Zulassung)? -/
-  benoetigtZusaetzlicheMicaZulassung : Bool
-  /-- Besteht eine zusätzliche Zulassungslücke unter PSD2 (Art. 70 Abs. 4 + ErwG 93 MiCA), sofern
-      der EMT-Transfer die Merkmale eines PSD2-Zahlungsdienstes (z. B. Anhang I Nr. 3) erfüllt? -/
-  benoetigtZusaetzlichePsd2Zulassung : Ergebnis
-deriving DecidableEq, Repr
-
-/-- Prüft die Cross-Act-Schnittstelle MiCA Art. 48 Abs. 2 / Art. 60 Abs. 4 / Art. 70 Abs. 4 / ErwG 93
-    gegen `EuLawLean.PSD2` für die Erbringung von EMT-Transferdienstleistungen. -/
-def pruefeEmtTransferMicaPsd2 (akteur : EmtTransferAkteurStatus)
-    (erfuelltPsd2ZahlungsdienstMerkmale : Ergebnis) : EmtPsd2DoppelzulassungErgebnis :=
-  match akteur with
-  | .kreditinstitut =>
-      { geltenAlsEGeldUndGeldbetrag := true
-        psd2Kategorie := some .kreditinstitut
-        benoetigtZusaetzlicheMicaZulassung := false
-        benoetigtZusaetzlichePsd2Zulassung := .nein }
-  | .eGeldInstitutEigeneEmt =>
-      { geltenAlsEGeldUndGeldbetrag := true
-        psd2Kategorie := some .egeldInstitut
-        benoetigtZusaetzlicheMicaZulassung := false
-        benoetigtZusaetzlichePsd2Zulassung := .nein }
-  | .eGeldInstitutFremdeEmt =>
-      -- Art. 60 Abs. 4 privilegiert E-Geld-Institute NUR für „von ihm ausgegebene E-Geld-Token“!
-      { geltenAlsEGeldUndGeldbetrag := true
-        psd2Kategorie := some .egeldInstitut
-        benoetigtZusaetzlicheMicaZulassung := true
-        benoetigtZusaetzlichePsd2Zulassung := .nein }
-  | .reinerMicaCaspOhnePsd2 =>
-      -- ErwG 93 & Art. 70 Abs. 4: Bei Qualifikation als PSD2-Zahlungsdienst entsteht duale Zulassungspflicht!
-      { geltenAlsEGeldUndGeldbetrag := true
-        psd2Kategorie := none
-        benoetigtZusaetzlicheMicaZulassung := false
-        benoetigtZusaetzlichePsd2Zulassung := erfuelltPsd2ZahlungsdienstMerkmale }
-  | .doppelzugelassenerCaspMitPsd2 =>
-      { geltenAlsEGeldUndGeldbetrag := true
-        psd2Kategorie := some .zahlungsinstitut
-        benoetigtZusaetzlicheMicaZulassung := false
-        benoetigtZusaetzlichePsd2Zulassung := .nein }
-
 /-! ## 7. Formale Beweise, Grenzwerte & Cross-Act-Theoreme -/
 
-/-- Art. 16 Abs. 2 & Art. 17: Beidseitige Grenzbeweise (`5 000 000` vs. `5 000 001` EUR; `89` vs.
-    `90` Arbeitstage für Kreditinstitute) sowie Nachweis der fortbestehenden Whitepaper-Restpflicht
-    trotz greifender Ausnahme nach Art. 16 Abs. 2 UAbs. 2. -/
+/-- Art. 16 Abs. 1–2 & Art. 17: Beidseitige Grenzbeweise (`5 000 000` vs. `5 000 001` EUR; `89` vs.
+    `90` Arbeitstage für Kreditinstitute), fortbestehende Whitepaper-Restpflicht nach Art. 16 Abs. 2
+    UAbs. 2 sowie Nachweis, dass ein Drittanbieter nach Art. 16 Abs. 1 UAbs. 2 mit schriftlicher
+    Zustimmung eines nicht zugelassenen, nicht ausgenommenen Emittenten unzulässig bleibt. -/
 theorem art16_und_17_schwellen_und_whitepaper_restpflicht :
     let art5Mio : ArtZulassungsSachverhalt :=
       { istEmittent := true
@@ -756,35 +724,71 @@ theorem art16_und_17_schwellen_und_whitepaper_restpflicht :
     let ki89 := { art5Mio1 with
         istKreditinstitut := true, whitepaperGenehmigtArt17 := true, vorabbenachrichtigungArbeitstage := 89 }
     let ki90 := { ki89 with vorabbenachrichtigungArbeitstage := 90 }
+    let dritterUnzulaessigerEmittent :=
+      { art5Mio with
+        istEmittent := false
+        schriftlicheZustimmungEmittent := true
+        maxDurchschnittAusstehend12MonateEuro := 999_000_000 }
+    let dritterZugelassenerEmittent := { dritterUnzulaessigerEmittent with hatZulassungArt21 := true }
     (pruefeArtZulassung art5Mio).zulassungOderArt17Erforderlich = .nein ∧
     (pruefeArtZulassung art5Mio).whitepaperPflichtArt19 = true ∧
     (pruefeArtZulassung art5Mio1).zulassungOderArt17Erforderlich = .ja ∧
     (pruefeArtZulassung art5Mio1).angebotZulaessig = .nein ∧
     (pruefeArtZulassung ki89).angebotZulaessig = .nein ∧
     (pruefeArtZulassung ki90).angebotZulaessig = .ja ∧
+    (pruefeArtZulassung dritterUnzulaessigerEmittent).angebotZulaessig = .nein ∧
+    (pruefeArtZulassung dritterZugelassenerEmittent).angebotZulaessig = .ja ∧
     (pruefeArtZulassung { art5Mio with verbundenMitNetzwerkAusgenommener := .offen }).angebotZulaessig = .offen := by
   decide
 
-/-- Art. 23 Abs. 1 & Abs. 5 (Kumulatives „UND“, Hysterese-Deadlock & Sprachdivergenz DE/EN vs. FR):
-    1. Unter dem übereinstimmenden DE/EN/FR-Wortlaut (`wortlautKumulativUnd`) lösen `500 000`
-       Transaktionen im Gesamtwert von `500 000 000 EUR`/Tag (2,5-fache Wertschwelle!) KEINEN Stopp
-       aus, während `schutzorientiertAlternativOder` den Stopp auslöst.
-    2. Exakt am Punkt `(1 000 000, 200 000 000)` greift der Emissionsstopp des Abs. 1 NICHT (`>`),
-       zugleich verbietet Abs. 5 (`<`) nach einem Stopp die Wiederaufnahme (asymmetrischer Deadlock).
-    3. In Art. 23 Abs. 1 Buchst. b weichen DE/EN (`<`) und FR (`≤`) exakt bei `(1 000 000, 200 000 000)` ab.
+/-- Art. 23 Abs. 1 & Abs. 5 (Kumulatives „UND“, Hysterese-Band & Sprachdivergenz DE/EN/IT/ES/NL vs. FR):
+    1. Nach dem übereinstimmenden Wortlaut aller sechs geprüften Amtssprachen lösen `500 000`
+       Transaktionen im Gesamtwert von `500 000 000 EUR`/Tag (2,5-fache Wertschwelle) keinen
+       Emissionsstopp aus, sperren nach einem Stopp aber zugleich die Wiederaufnahme nach Abs. 5.
+    2. Auch auf der Gleichheitskante `(1 000 000, 200 000 000)` greift Abs. 1 (`>`) nicht, während
+       Abs. 5 (`<`) die Wiederaufnahme erst unterhalb beider Schwellen (`999 999`, `199 999 999`) erlaubt.
+    3. In Art. 23 Abs. 1 Buchst. b weichen DE/EN/IT/ES/NL (`<`) und FR (`≤`) exakt bei
+       `(1 000 000, 200 000 000)` ab.
     4. Nach Art. 58 Abs. 3 gilt Art. 23 für USD-EMT (`.emtNichtEuWaehrung`), nicht aber für EUR-EMT. -/
 theorem art23_kumulativ_hysterese_und_sprachdivergenz :
-    emissionsstoppArt23Abs1 .wortlautKumulativUnd .art 500_000 500_000_000 = false ∧
-    emissionsstoppArt23Abs1 .schutzorientiertAlternativOder .art 500_000 500_000_000 = true ∧
-    emissionsstoppArt23Abs1 .wortlautKumulativUnd .art 1_000_000 200_000_000 = false ∧
-    emissionsstoppArt23Abs1 .wortlautKumulativUnd .art 1_000_001 200_000_001 = true ∧
+    emissionsstoppArt23Abs1 .art 500_000 500_000_000 = false ∧
+    wiederaufnahmeZulaessigArt23Abs5 500_000 500_000_000 = false ∧
+    emissionsstoppArt23Abs1 .art 1_000_000 200_000_000 = false ∧
+    emissionsstoppArt23Abs1 .art 1_000_001 200_000_001 = true ∧
     wiederaufnahmeZulaessigArt23Abs5 1_000_000 200_000_000 = false ∧
     wiederaufnahmeZulaessigArt23Abs5 999_999 199_999_999 = true ∧
     planZielErfuelltArt23Abs1b .deEnStriktUnter 1_000_000 200_000_000 = false ∧
     planZielErfuelltArt23Abs1b .frNichtUebersteigen 1_000_000 200_000_000 = true ∧
-    emissionsstoppArt23Abs1 .wortlautKumulativUnd .emtNichtEuWaehrung 1_000_001 200_000_001 = true ∧
-    emissionsstoppArt23Abs1 .wortlautKumulativUnd .emtAmtlicheEuWaehrung 1_000_001 200_000_001 = false := by
+    emissionsstoppArt23Abs1 .emtNichtEuWaehrung 1_000_001 200_000_001 = true ∧
+    emissionsstoppArt23Abs1 .emtAmtlicheEuWaehrung 1_000_001 200_000_001 = false := by
   decide
+
+/-- Art. 23 Abs. 1 & Abs. 5 (Allgemeines Hysterese-Band inkl. Gegenband und Gleichheitskante):
+    Für jeden Wert mit genau einer überschrittenen Schwelle (`n > 1 Mio. ∧ v ≤ 200 Mio.` sowie das
+    Gegenband `n ≤ 1 Mio. ∧ v > 200 Mio.`) und auf der Gleichheitskante (`n = 1 Mio.` oder
+    `v = 200 Mio.` ohne Überschreitung der anderen Schwelle) gilt gleichzeitig:
+    * Art. 23 Abs. 1 löst keinen Emissionsstopp aus (`false`), und
+    * Art. 23 Abs. 5 sperrt nach einem vorausgegangenen Stopp die Wiederaufnahme (`false`).
+    Es liegt kein Deadlock vor, weil die Wiederaufnahme nach Unterschreiten beider Schwellen
+    möglich bleibt (`wiederaufnahmeZulaessigArt23Abs5 999_999 199_999_999 = true`). -/
+theorem art23_hysterese_band (typ : StablecoinWaehrungsTyp) (n v : Nat) :
+    ((n > art23TransaktionsSchwelle ∧ v ≤ art23WertSchwelleEuro) →
+      emissionsstoppArt23Abs1 typ n v = false ∧ wiederaufnahmeZulaessigArt23Abs5 n v = false) ∧
+    ((n ≤ art23TransaktionsSchwelle ∧ v > art23WertSchwelleEuro) →
+      emissionsstoppArt23Abs1 typ n v = false ∧ wiederaufnahmeZulaessigArt23Abs5 n v = false) ∧
+    ((n ≤ art23TransaktionsSchwelle ∧ v ≤ art23WertSchwelleEuro ∧
+      (n = art23TransaktionsSchwelle ∨ v = art23WertSchwelleEuro)) →
+      emissionsstoppArt23Abs1 typ n v = false ∧ wiederaufnahmeZulaessigArt23Abs5 n v = false) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨hn, hv⟩
+    simp [emissionsstoppArt23Abs1, wiederaufnahmeZulaessigArt23Abs5]
+    omega
+  · rintro ⟨hn, hv⟩
+    simp [emissionsstoppArt23Abs1, wiederaufnahmeZulaessigArt23Abs5]
+    omega
+  · rintro ⟨hn, hv, hEq⟩
+    simp [emissionsstoppArt23Abs1, wiederaufnahmeZulaessigArt23Abs5]
+    omega
 
 /-- Art. 22 Abs. 1: Beidseitiger Grenzbeweis der Berichtsschwelle (`100 000 000` vs. `100 000 001` EUR). -/
 theorem art22_abs1_berichtsschwelle_grenze :
@@ -794,17 +798,20 @@ theorem art22_abs1_berichtsschwelle_grenze :
   decide
 
 /-- Art. 35 Abs. 1 & Art. 45 Abs. 5: Eigenmittel-Grenzbeweise für reguläre (`2 %`) und signifikante
-    (`3 %`) ART-Emittenten (Kipppunkt `2 %` bei `17 500 000 EUR` Reserve, `3 %` bei `11 666 667 EUR`). -/
+    (`3 %`) ART-Emittenten (Kipppunkt `2 %` bei `17 500 000` vs. `17 500 001 EUR` Reserve,
+    Kipppunkt `3 %` bei `11 666 666` vs. `11 666 667 EUR` Reserve). -/
 theorem art35_und_45_eigenmittel_grenzen :
     artEigenmittelAusreichend false 350_000 17_500_000 1_400_000 = true ∧
     artEigenmittelAusreichend false 349_999 17_500_000 1_400_000 = false ∧
     artEigenmittelAusreichend false 350_000 17_500_001 1_400_000 = false ∧
+    artEigenmittelAusreichend true 350_000 11_666_666 1_400_000 = true ∧
+    artEigenmittelAusreichend true 350_000 11_666_667 1_400_000 = false ∧
     artEigenmittelAusreichend true 525_000 17_500_000 1_400_000 = true ∧
     artEigenmittelAusreichend true 524_999 17_500_000 1_400_000 = false := by
   decide
 
-/-- Art. 36–38: Beidseitige Reserve- und Verwahrungsgrenzen (`30 %` Mindesteinlagenquote, `5` vs.
-    `6` Arbeitstage Verwahrfrist, und `.offen` bei offener Hochliquiditätswertung). -/
+/-- Art. 36–38: Beidseitige Reserve- und Verwahrungsgrenzen (`30 %` gesetzliche RTS-Mindestquote,
+    `5` vs. `6` Arbeitstage Verwahrfrist, und `.offen` bei offener Hochliquiditätswertung). -/
 theorem art36_bis_38_reserve_grenzen :
     let ok : ReserveKonformitaetsSachverhalt :=
       { rechtlichGetrennt := true
@@ -826,14 +833,16 @@ theorem art36_bis_38_reserve_grenzen :
     verwahrstellenHaftungArt37Abs10 true .offen = .offen := by
   decide
 
-/-- Art. 40 & Art. 50: Das Verzinsungsverbot erfasst auch mittelbare, über Dritte oder die
-    Preisgestaltung anderer Produkte gewährte Haltedauer-Vorteile, nicht aber rein zeitunabhängige Vorteile. -/
+/-- Art. 40 & Art. 50: Das Verzinsungsverbot bindet Emittenten und CASP (einschließlich ihnen
+    zurechenbarer, über Dritte gewährter Haltedauer-Vorteile nach Abs. 3), nicht aber unabhängige
+    Dritte und nicht rein zeitunabhängige Vorteile. -/
 theorem art40_und_50_verzinsungsverbot_umgehung :
-    verstossGegenVerzinsungsverbot ⟨true, .emittent, false, .ja⟩ = .ja ∧
-    verstossGegenVerzinsungsverbot ⟨true, .casp, false, .ja⟩ = .ja ∧
-    verstossGegenVerzinsungsverbot ⟨true, .sonstigerDritter, true, .ja⟩ = .ja ∧
-    verstossGegenVerzinsungsverbot ⟨true, .emittent, false, .nein⟩ = .nein ∧
-    verstossGegenVerzinsungsverbot ⟨true, .casp, false, .offen⟩ = .offen := by
+    verstossGegenVerzinsungsverbot ⟨true, .emittent, .ja⟩ = .ja ∧
+    verstossGegenVerzinsungsverbot ⟨true, .casp, .ja⟩ = .ja ∧
+    verstossGegenVerzinsungsverbot ⟨true, .dritterZurechenbarAnEmittentOderCasp, .ja⟩ = .ja ∧
+    verstossGegenVerzinsungsverbot ⟨true, .unabhaengigerDritter, .ja⟩ = .nein ∧
+    verstossGegenVerzinsungsverbot ⟨true, .emittent, .nein⟩ = .nein ∧
+    verstossGegenVerzinsungsverbot ⟨true, .casp, .offen⟩ = .offen := by
   decide
 
 /-- Art. 43 & Art. 56: Signifikanz-Grenzbeweise (`≥ 3` aus 7 Kriterien, exakte Kanten bei
@@ -855,32 +864,41 @@ theorem art43_und_56_signifikanz_grenzen :
         zeitlicheBedingungErfuellt := true }
     let exaktKante := { dreiSicher with anzahlInhaber := 10_000_000 }
     let zweiSicherEineOffen := { exaktKante with internationaleBedeutung := none }
-    einstufungSignifikantArt43Oder56 .wortlautKumulativUnd dreiSicher = .ja ∧
-    einstufungSignifikantArt43Oder56 .wortlautKumulativUnd exaktKante = .nein ∧
-    einstufungSignifikantArt43Oder56 .wortlautKumulativUnd zweiSicherEineOffen = .offen ∧
-    einstufungSignifikantArt43Oder56 .wortlautKumulativUnd { dreiSicher with zeitlicheBedingungErfuellt := false } = .nein := by
+    einstufungSignifikantArt43Oder56 dreiSicher = .ja ∧
+    einstufungSignifikantArt43Oder56 exaktKante = .nein ∧
+    einstufungSignifikantArt43Oder56 zweiSicherEineOffen = .offen ∧
+    einstufungSignifikantArt43Oder56 { dreiSicher with zeitlicheBedingungErfuellt := false } = .nein := by
   decide
 
-/-- Art. 48–49 & Cross-Act-Brücke zu `EuLawLean.PSD2`:
-    1. Nur Kreditinstitute oder E-Geld-Institute (bzw. EMD2-Ausnahmen mit Whitepaper-Pflicht)
-       dürfen EMTs ausgeben (40-Arbeitstage-Kante `39` vs. `40`); Rücktausch ist jederzeit
-       gebührenfrei zum Nennwert geschuldet.
-    2. Ein reiner MiCA-CASP benötigt für EMT-Transfers eine **zusätzliche PSD2-Zulassung**, sobald
-       die Merkmale eines PSD2-Zahlungsdienstes vorliegen (ErwG 93, Art. 70 Abs. 4).
-    3. Umgekehrt benötigt ein E-Geld-Institut für den Transfer **fremder** EMTs eine zusätzliche
-       MiCA-CASP-Zulassung, da Art. 60 Abs. 4 nur **eigene** EMTs privilegiert. -/
-theorem art48_49_und_psd2_doppelzulassung :
+/-- Art. 48–49 (EMT-Emittentenmonopol, 40-Arbeitstage-Mitteilung auch bei Art. 48 Abs. 4 vs.
+    Titel-IV-Ausnahme bei Art. 48 Abs. 5, Rücktausch zum Nennwert und PSD2-E-Geld-Institut-Status). -/
+theorem art48_und_49_emt_grenzen :
     emtAngebotZulaessigArt48 ⟨.eGeldInstitut, true, 39, true⟩ = false ∧
     emtAngebotZulaessigArt48 ⟨.eGeldInstitut, true, 40, true⟩ = true ∧
     emtAngebotZulaessigArt48 ⟨.sonstigesUnternehmen, true, 40, true⟩ = false ∧
-    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt9Abs1, false, 0, true⟩ = false ∧
-    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt9Abs1, true, 0, true⟩ = true ∧
+    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt9Abs1, false, 40, true⟩ = false ∧
+    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt9Abs1, true, 0, true⟩ = false ∧
+    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt9Abs1, true, 40, true⟩ = true ∧
+    emtAngebotZulaessigArt48 ⟨.emd2AusnahmeArt1Abs4Oder5, true, 0, true⟩ = true ∧
     ruecktauschZumNennwertGebuehrenfreiArt49 true false = .ja ∧
-    (pruefeEmtTransferMicaPsd2 .reinerMicaCaspOhnePsd2 .ja).benoetigtZusaetzlichePsd2Zulassung = .ja ∧
-    (pruefeEmtTransferMicaPsd2 .reinerMicaCaspOhnePsd2 .offen).benoetigtZusaetzlichePsd2Zulassung = .offen ∧
-    (pruefeEmtTransferMicaPsd2 .eGeldInstitutEigeneEmt .ja).benoetigtZusaetzlicheMicaZulassung = false ∧
-    (pruefeEmtTransferMicaPsd2 .eGeldInstitutFremdeEmt .ja).benoetigtZusaetzlicheMicaZulassung = true ∧
     EuLawLean.PSD2.istZahlungsdienstleister .egeldInstitut = true := by
   decide
+
+/-- Art. 143 Abs. 4–5 i. V. m. Art. 48 Abs. 1 & Art. 149 Abs. 3 (Fehlender Bestandsschutz für
+    EMT-Emittenten ohne KI/EMI-Zulassung ab dem `30. 6. 2024`):
+    Beide Titel III (ART) und Titel IV (EMT) gelten ab dem `30. 6. 2024`. Während vor dem Stichtag
+    tätige ART-Emittenten bei Antragstellung vor dem `30. 7. 2024` Bestandsschutz nach Art. 143
+    Abs. 4–5 genießen (`true`), ist einem sonstigen Unternehmen ohne Kreditinstituts- oder
+    E-Geld-Instituts-Zulassung jedes öffentliche EMT-Angebot nach Art. 48 Abs. 1 unabhängig von
+    Whitepaper und Vorabmitteilung versperrt (`false`), da Art. 143 für EMT keine Übergangsfrist
+    vorsieht. -/
+theorem art143_emt_ohne_bestandsschutz (wp : Bool) (vorab : Nat) (eu : Bool) :
+    micaTitelZeitlichAnwendbar .titelIII 20240630 = true ∧
+    micaTitelZeitlichAnwendbar .titelIV 20240630 = true ∧
+    artGrandfatheringZulaessig ⟨true, some 20240729, false⟩ = true ∧
+    artGrandfatheringZulaessig ⟨true, some 20240730, false⟩ = false ∧
+    emtAngebotZulaessigArt48 ⟨.sonstigesUnternehmen, wp, vorab, eu⟩ = false := by
+  simp [micaTitelZeitlichAnwendbar, geltungsbeginnTitel, geltungsbeginnArtEmtDatum,
+    artGrandfatheringZulaessig, artGrandfatheringFristDatum, emtAngebotZulaessigArt48]
 
 end EuLawLean.MiCA

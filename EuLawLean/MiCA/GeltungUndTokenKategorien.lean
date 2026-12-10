@@ -12,25 +12,42 @@ Nr. 1095/2010 sowie der Richtlinien 2013/36/EU und (EU) 2019/1937 (MiCA), konsol
 vom 9. 1. 2024 (`02023R1114-20240109`, einschließlich der Änderung durch die ESAP-Verordnung
 (EU) 2023/2869 sowie der Berichtigungen ABl. L 2024/90275 vom 2. 5. 2024 [`32023R1114R(03)`] und
 ABl. L 2024/90658 vom 30. 10. 2024 [`32023R1114R(04)`]); ergänzend Erstfassung ABl. L 150 vom
-9. 6. 2023, S. 40 (`32023R1114`) ausschließlich für Erwägungsgründe (ErwG 10, 11, 18, 22) sowie
+9. 6. 2023, S. 40 (`32023R1114`) ausschließlich für Erwägungsgründe (ErwG 10, 11, 18, 22, 37) sowie
 Verbraucherrechte-Richtlinie 2011/83/EU (`EuLawLean.Verbraucherrechte.Widerrufsrecht`) und DSGVO
 (`EuLawLean.DSGVO.HaftungUndBussgeld`).
 
 Berichtigungsgeschichte (Erstfassung `32023R1114` vs. konsolidierte Fassung `02023R1114-20240109`):
-* `32023R1114R(03)` (ABl. L 2024/90275 vom 2. 5. 2024, DE/EN/FR): berichtigt Art. 45 Abs. 4 UAbs. 1
+* `32023R1114R(03)` (ABl. L 2024/90275 vom 2. 5. 2024, alle 24 Sprachen): berichtigt Art. 45 Abs. 4 UAbs. 1
   (Verweis „Artikel 36 Absatz 4“ statt „Artikel 36 Absatz 6“), Art. 81 Abs. 15 Buchst. a („gemäß
   Absatz 7“ statt „des Kunden gemäß Absatz 2“), Art. 92 Abs. 2 (Ergänzung der RTS-Befugnis der
   Kommission) und Art. 111 Abs. 1 UAbs. 3 (Mitteilungsfrist „30. Juni 2025“ statt „30. Juni 2024“).
-* `32023R1114R(04)` (ABl. L 2024/90658 vom 30. 10. 2024, nur DE): bereinigt einen Doppelsatz in
-  Art. 20 Abs. 3 und ersetzt „Krypto-Dienstleistung“ durchgängig durch „Kryptowerte-Dienstleistungen“.
+* `32023R1114R(04)` (ABl. L 2024/90658 vom 30. 10. 2024, 7 Sprachen: DE/HR/IT/PL/PT/SK/SL — nicht
+  in EN/FR): bereinigt einen Doppelsatz in Art. 20 Abs. 3 und ersetzt „Krypto-Dienstleistung“
+  durchgängig durch „Kryptowerte-Dienstleistungen“.
 
 Text- und Systembefunde im konsolidierten Normtext (`02023R1114-20240109`):
-* **Art. 13 Abs. 1, 3, 5 vs. Verbraucherrechte-RL (Art. 9–10 RL 2011/83/EU):** Anders als Art. 10
-  Abs. 1 RL 2011/83/EU sieht Art. 13 MiCA trotz Belehrungspflicht im Whitepaper (Abs. 3) **keine**
-  12-monatige Verlängerung der 14-tägigen Widerrufsfrist bei unterbliebener Belehrung vor. Zudem
-  schneidet **Art. 13 Abs. 5** das Widerrufsrecht mit Ablauf einer nach Art. 10 gesetzten
-  Zeichnungsfrist vollständig ab — ein Kleinanleger, der am letzten Tag der Zeichnungsfrist kauft,
-  erhält effektiv `0` statt `14` Kalendertage Bedenkzeit.
+* **Art. 13 Abs. 1, 3–5 i. V. m. Art. 10 Abs. 1 & ErwG 37 vs. Verbraucherrechte-RL (Art. 16a–16e,
+  insb. Art. 16b Abs. 1 UAbs. 3 & Abs. 6 RL 2011/83/EU i. d. F. RL (EU) 2023/2673):**
+  1. Nach ErwG 37 verdrängt das MiCA-Widerrufsrecht das Widerrufsrecht der RL 2002/65/EG (heute
+     über Art. 3 RL (EU) 2023/2673 umgeleitet auf **Art. 16a–16e VRRL**; vgl. den Sektorvorrang in
+     Art. 16b Abs. 6 VRRL). Ohne MiCA wäre das Widerrufsrecht eines über sein Widerrufsrecht
+     unbelehrten Verbrauchers nach **Art. 16b Abs. 1 UAbs. 3 Satz 2 VRRL** zeitlich **unbefristet**
+     (kein absolutes Erlöschen). Art. 13 MiCA sieht trotz Belehrungspflicht im Whitepaper (Abs. 3)
+     **keine** Fristverlängerung oder -hemmung bei unterbliebener Belehrung vor — es bleibt starr
+     bei `14` Kalendertagen.
+  2. Zudem schneidet **Art. 13 Abs. 5** das Widerrufsrecht mit Ablauf einer nach Art. 10 Abs. 1
+     gesetzten Zeichnungsfrist (ohne gesetzliche Mindestdauer) vollständig ab, und **Art. 13 Abs. 4**
+     schließt es bei bereits vor dem Kauf zum Handel zugelassenen Kryptowerten gänzlich aus. Ein
+     Kleinanleger, der am letzten Tag der Zeichnungsfrist kauft (`verbleibendeZeichnungsfristTage =
+     some 0`), kann den Widerruf nur noch **am Kauftag selbst** ausüben (`0` zusätzliche Tage nach
+     dem Kauftag).
+* **Art. 2 Abs. 1 i. V. m. Art. 5 Abs. 2 und ErwG 22 (Emittentenlose Kryptowerte, ESMA Q&A 2552):**
+  Der Ausschluss emittentenloser Kryptowerte aus den Titeln II–IV ergibt sich allein aus **ErwG 22
+  Satz 4** (ohne eigenständige rechtliche Bindungswirkung, EuGH C-162/97 *Nilsson*, Rn. 54) und
+  steht in Spannung zu **Art. 5 Abs. 2** (Whitepaper-Pflicht des Handelsplattformbetreibers bei
+  Zulassung auf eigene Initiative) sowie Art. 143 Abs. 2 Buchst. b. Die **ESMA Q&A 2552** vom
+  18. 2. 2026 (Antwort der Europäischen Kommission) folgt der ErwG-22-Lesart, sodass Art. 5 Abs. 2
+  insoweit leerläuft; modelliert über `LesartEmittentenloseToken`.
 * **Art. 4 Abs. 2 vs. Abs. 3 (Restpflichten trotz „Ausnahme“):** Art. 4 Abs. 2 (`< 150` Personen
   je Mitgliedstaat, `≤ 1 000 000 EUR` über 12 Monate, qualifizierte Anleger) befreit **nur** von
   Art. 4 Abs. 1 Buchst. b, c, d und f (Erstellung, Notifizierung und Veröffentlichung des Whitepapers sowie
@@ -44,41 +61,43 @@ Text- und Systembefunde im konsolidierten Normtext (`02023R1114-20240109`):
   geprüften Sprachfassungen (DE „nach dem 30. Dezember 2024“, EN „after 30 December 2024“, FR
   „après le 30 décembre 2024“) erfassen Marketingmitteilungen für vor dem 30. 12. 2024 zum Handel
   zugelassene Alt-Token wortlautgemäß erst ab dem 31. 12. 2024 (`> 20241230`), obwohl die
-  Verordnung nach Art. 149 Abs. 2 ab dem `30. Dezember 2024` gilt (modelliert über
-  `LesartArt143Abs2aStichtag`).
+  Verordnung nach Art. 149 Abs. 2 bereits ab dem `30. Dezember 2024` (`≥ 20241230`) gilt.
 * **Art. 143 Abs. 3–5 (Fehlendes Grandfathering für EMT-Emittenten):** Während Art. 143 Abs. 3
   Bestandsschutz für vor dem `30. 12. 2024` tätige CASP bis längstens `1. 7. 2026` und Art. 143
   Abs. 4–5 Bestandsschutz für vor dem `30. 6. 2024` tätige ART-Emittenten (Antrag/Mitteilung vor
   dem `30. 7. 2024`) vorsehen, enthält Art. 143 **keine** Übergangsregelung für vor dem
-  `30. 6. 2024` aktive Emittenten von E-Geld-Token (harter Stichtag `30. 6. 2024`).
+  `30. 6. 2024` aktive Emittenten von E-Geld-Token ohne KI/EMI-Zulassung (harter Stichtag
+  `30. 6. 2024`; formaler Beweis in `ArtEmtUndReserven.lean`, `theorem art143_emt_ohne_bestandsschutz`).
 * **Redaktionelle Amtsblatt-Versehen (DE, wirkungslos):** Art. 4 Abs. 1 („Eine Person, darf“),
   Art. 13 Abs. 1 („Kleinanleger, die … erwirbt“), Art. 149 Abs. 4 (fehlende Kommasetzung und
   gedoppeltes Verb „gelten Artikel 2 Absatz 5, … und Artikel 139 gelten ab dem 29. Juni 2023“).
 
 Lesarten:
 * `LesartNftAbgrenzung`:
-  - `strengWortlautArt2Abs3`: Wortlautnahe Anwendung des Art. 2 Abs. 3 (Einmaligkeit und fehlende
-    Fungibilität).
+  - `strengWortlautArt2Abs3`: Wortlautnahe Anwendung des Art. 2 Abs. 3 (Teilanteile gelten wegen
+    gegenseitiger Fungibilität bereits nach dem Wortlaut als nicht ausgenommen; eine bloße große
+    Serie/Sammlung bleibt ohne gesonderte Fungibilitätsprüfung außer Betracht).
   - `wirtschaftlicheBetrachtungErwg11`: Einbeziehung der wirtschaftlichen Betrachtungsweise aus
-    ErwG 11 (Teilanteile gelten nie als nicht fungibel; große Serie oder Sammlung ist
-    Fungibilitätsindikator und führt ohne geklärte Behördenwertung zu `.offen`).
-* `LesartArt143Abs2aStichtag`:
-  - `wortlautNach30Dez2024`: Streng nach dem übereinstimmenden DE/EN/FR-Wortlaut „nach dem
-    30. Dezember 2024“ (`datum > 20241230`, sodass der `30. 12. 2024` selbst ausgenommen bleibt).
-  - `teleologischAbGeltungsbeginn`: Systematische Auslegung im Einklang mit Art. 149 Abs. 2 ab
-    einschließlich `30. Dezember 2024` (`datum ≥ 20241230`).
+    ErwG 11 Satz 2 (Ausgabe in großer Serie oder Sammlung ist Fungibilitätsindikator und führt
+    ohne geklärte Behördenwertung zu `.offen`).
+* `LesartEmittentenloseToken`:
+  - `erwg22UndEsmaQa2552`: Ausschluss emittentenloser Kryptowerte aus Titel II–IV nach ErwG 22
+    Satz 4 und ESMA Q&A 2552 vom 18. 2. 2026 (Titel V und VI bleiben unberührt; Art. 5 Abs. 2
+    läuft insoweit leer).
+  - `wortlautArt5Abs2OhneErwg22`: Streng am bindenden verfügenden Normtext (Art. 2 Abs. 1,
+    Art. 5 Abs. 2; ohne bindende Einschränkung durch ErwG 22, EuGH C-162/97 *Nilsson*, Rn. 54).
 
 Modelliert:
-* **Art. 149 & Art. 143:** Gestaffelter Geltungsbeginn (`20230629` Inkrafttreten/Ermächtigungen,
-  `20240630` Titel III und IV, `20241230` Titel I, II, V, VI und VII) sowie sämtliche
-  Übergangsregelungen (Art. 143 Abs. 1–6: abgelaufene Alt-Angebote, Alt-Zulassungen bis
-  `20271231`, CASP-Grandfathering bis längstens `20260701` mit nationaler Verkürzungsoption,
-  ART-Grandfathering bei Antrag/Mitteilung vor `20240730`, fehlendes EMT-Grandfathering).
-* **Art. 1–2 & ErwG 10–11, 22:** Sachlicher und persönlicher Anwendungsbereich, alle 6
+* **Art. 149 & Art. 143 Abs. 2–5:** Gestaffelter Geltungsbeginn (`20230629` Inkrafttreten/Ermächtigungen,
+  `20240630` Titel III und IV, `20241230` Titel I, II, V, VI und VII) sowie die Übergangsregelungen
+  Art. 143 Abs. 2–5 (Alt-Zulassungen: Marketing ab `> 20241230`, Whitepaper bis `20271231`;
+  CASP-Grandfathering bis längstens `20260701` mit nationaler Verkürzungsoption; ART-Grandfathering
+  bei Antrag/Mitteilung vor `20240730`).
+* **Art. 1–2, 5 Abs. 2 & ErwG 10–11, 22:** Sachlicher und persönlicher Anwendungsbereich, alle 6
   Akteursausnahmen (Art. 2 Abs. 2 Buchst. a–f inkl. Art.-47-Rückausnahme für Insolvenzverwalter),
   alle 10 Finanzprodukt-Ausschlüsse (Art. 2 Abs. 4 Buchst. a–j inkl. MiFID-II-Finanzinstrumente und
-  EMT-Rückausnahme bei Geldbeträgen), NFT-Abgrenzung mit `LesartNftAbgrenzung` sowie
-  DeFi- und Emittentenlosigkeits-Abgrenzung nach ErwG 22.
+  EMT-Rückausnahme bei Geldbeträgen), NFT-Abgrenzung mit `LesartNftAbgrenzung` sowie DeFi- und
+  Emittentenlosigkeits-Abgrenzung mit `LesartEmittentenloseToken`.
 * **Art. 3 Abs. 1 Nr. 5–7, 9, 37:** Vollständige, paarweise disjunkte Token-Dreiteilung (EMT,
   ART, anderer Kryptowert inkl. Utility-Token) sowie Legaldefinition des Kleinanlegers (Nr. 37).
 * **Art. 4 Abs. 1–5:** Titel-II-Pflichtenkatalog, Teilausnahmen nach Abs. 2 (`< 150` Personen je
@@ -89,14 +108,19 @@ Modelliert:
 * **Art. 13 & Cross-Act-Brücke zu `EuLawLean.Verbraucherrechte.Widerrufsrecht`:** 14-tägiges
   Widerrufsrecht der Kleinanleger, Erstattungsfrist (14 Tage), Ausschluss bei vorheriger
   Handelszulassung (Abs. 4), Abschneidewirkung der Art.-10-Zeichnungsfrist (Abs. 5) sowie
-  formaler Vergleich mit Art. 9–10 RL 2011/83/EU.
+  formaler Vergleich mit **Art. 16b Abs. 1 UAbs. 3 & Abs. 6 RL 2011/83/EU** (Finanzdienstleistungen
+  im Fernabsatz nach RL (EU) 2023/2673).
 
 Nicht modelliert:
+* Art. 143 Abs. 1 (vor dem 30. 12. 2024 abgelaufene öffentliche Alt-Angebote), Art. 143 Abs. 6
+  (vereinfachtes nationales CASP-Zulassungsverfahren zwischen 30. 12. 2024 und 1. 7. 2026) und
+  Art. 143 Abs. 7 (Aufnahme der EBA-Aufsichtsaufgaben nach Art. 117 ab Geltung der delegierten
+  Rechtsakte nach Art. 43 Abs. 11).
 * Inhaltliche Mindestanforderungen an das Kryptowerte-Whitepaper (Art. 6 und Anhang I),
   Marketingmitteilungen (Art. 7), Notifizierungs- und Veröffentlichungsfristen (Art. 8–9),
   Änderungspflichten (Art. 12) und zivilrechtliche Whitepaper-Haftung (Art. 15).
 * ESMA-Leitlinien zur Finanzinstrument-Qualifikation nach Art. 2 Abs. 5 (wird als ehrlicher
-  Wertungsparameter `istFinanzinstrument : Option Bool` übergeben).
+  Wertungsparameter `finanzproduktStatus : Option FinanzproduktArt2Abs4` übergeben).
 -/
 
 namespace EuLawLean.MiCA
@@ -272,6 +296,18 @@ def art4_5 : Zitat := zitat "02023R1114-20240109" "Art. 4 Abs. 5"
   die Ausnahme, oder b) der angebotene Kryptowert ist zum Handel auf einer Handelsplattform \
   zugelassen."
 
+def art5_2 : Zitat := zitat "02023R1114-20240109" "Art. 5 Abs. 2"
+  "Wird ein Kryptowert auf Initiative des Betreibers der Handelsplattform zugelassen und wurde in \
+  den in dieser Verordnung vorgeschriebenen Fällen kein Kryptowerte-Whitepaper gemäß Artikel 9 \
+  veröffentlicht, so trägt der Betreiber der jeweiligen Handelsplattform den in Absatz 1 des \
+  vorliegenden Artikels festgelegten Anforderungen Rechnung."
+
+def art10_1 : Zitat := zitat "02023R1114-20240109" "Art. 10 Abs. 1"
+  "Anbieter von anderen Kryptowerten als vermögenswertereferenzierten Token oder E-Geld-Token, die \
+  für ihr öffentliches Angebot dieser Kryptowerte eine Frist setzen, müssen auf ihrer Website \
+  innerhalb von 20 Arbeitstagen nach Ablauf der Zeichnungsfrist das Ergebnis des öffentlichen \
+  Angebots veröffentlichen."
+
 def art13_1 : Zitat := zitat "02023R1114-20240109" "Art. 13 Abs. 1"
   "Kleinanleger, die andere Kryptowerte als vermögenswertereferenzierte Token und E-Geld-Token \
   entweder direkt von einem Anbieter oder von einem Anbieter von Kryptowerte-Dienstleistungen, \
@@ -346,6 +382,17 @@ def erwg22_ohne_emittent : Zitat := zitat "32023R1114" "ErwG 22"
   "Kryptowerte ohne identifizierbaren Emittenten sollten nicht in den Anwendungsbereich der Titel \
   II, III oder IV dieser Verordnung fallen."
 
+def erwg37_widerruf : Zitat := zitat "32023R1114" "ErwG 37"
+  "Um zu gewährleisten, dass zeitlich begrenzte öffentliche Angebote über Kryptowerte reibungslos \
+  zum Abschluss gebracht werden können, sollte das Widerrufsrecht vom Kleinanleger nach Ablauf der \
+  Zeichnungsfrist nicht mehr ausgeübt werden. Außerdem sollte kein Widerrufsrecht gelten, wenn \
+  Kryptowerte, bei denen es sich nicht um vermögenswertereferenzierte Token oder E-Geld-Token \
+  handelt, vor dem Kauf durch den Kleinanleger zum Handel zugelassen wurden, da der Preis der \
+  betreffenden Kryptowerte in diesem Falle von den Schwankungen der Märkte für Kryptowerte \
+  abhängig wäre. Hat der Kleinanleger ein Widerrufsrecht gemäß dieser Verordnung, so sollte das \
+  Widerrufsrecht gemäß der Richtlinie 2002/65/EG des Europäischen Parlaments und des Rates (16) \
+  nicht gelten."
+
 /-! ## 1. Zeitliche Geltung & Übergangsmaßnahmen (Art. 149 & Art. 143) -/
 
 /-- Inkrafttreten am 20. Tag nach Veröffentlichung im ABl. L 150 vom 9. 6. 2023 (Art. 149 Abs. 1, 4). -/
@@ -391,22 +438,12 @@ def geltungsbeginnTitel : MicaTitel → DatumZahl
 def micaTitelZeitlichAnwendbar (titel : MicaTitel) (datum : DatumZahl) : Bool :=
   datum ≥ geltungsbeginnTitel titel
 
-/-- Auslegungslesart zur 1-Tages-Wortlautlücke in Art. 143 Abs. 2 Buchst. a („nach dem 30. Dezember 2024“). -/
-inductive LesartArt143Abs2aStichtag where
-  /-- Streng nach dem übereinstimmenden DE/EN/FR-Wortlaut („nach dem 30. Dezember 2024“ → `datum > 20241230`). -/
-  | wortlautNach30Dez2024
-  /-- Systematisch-teleologisch im Einklang mit Art. 149 Abs. 2 ab dem 30. 12. 2024 (`datum ≥ 20241230`). -/
-  | teleologischAbGeltungsbeginn
-deriving DecidableEq, Repr
-
-/-- Gelten Art. 7 und 9 nach Art. 143 Abs. 2 Buchst. a für eine Marketingmitteilung zu einem vor dem
-    30. 12. 2024 zum Handel zugelassenen Titel-II-Alt-Token? -/
-def altTokenMarketingGiltArt7Und9 (lesart : LesartArt143Abs2aStichtag)
-    (zugelassenVorStichtag : Bool) (veroeffentlichungsDatum : DatumZahl) : Bool :=
-  zugelassenVorStichtag &&
-  match lesart with
-  | .wortlautNach30Dez2024 => veroeffentlichungsDatum > geltungsbeginnAllgemeinDatum
-  | .teleologischAbGeltungsbeginn => veroeffentlichungsDatum ≥ geltungsbeginnAllgemeinDatum
+/-- Gelten Art. 7 und 9 nach dem übereinstimmenden DE/EN/FR-Wortlaut des Art. 143 Abs. 2 Buchst. a
+    („nach dem 30. Dezember 2024“ / „after 30 December 2024“ / „après le 30 décembre 2024“) für eine
+    Marketingmitteilung zu einem vor dem 30. 12. 2024 zum Handel zugelassenen Titel-II-Alt-Token? -/
+def altTokenMarketingGiltArt7Und9 (zugelassenVorStichtag : Bool)
+    (veroeffentlichungsDatum : DatumZahl) : Bool :=
+  zugelassenVorStichtag && veroeffentlichungsDatum > geltungsbeginnAllgemeinDatum
 
 /-- Nationale Entscheidung nach Art. 143 Abs. 3 UAbs. 2 über die CASP-Übergangsfrist. -/
 inductive NationaleUebergangsfristArt143Abs3 where
@@ -464,10 +501,6 @@ def artGrandfatheringZulaessig (s : ArtGrandfatheringSachverhalt) : Bool :=
   match s.antragsOderMitteilungsDatum with
   | some d => d < artGrandfatheringFristDatum
   | none => false
-
-/-- Besteht nach Art. 143 eine Übergangsfrist (Grandfathering) für bereits vor dem 30. Juni 2024
-    tätige Emittenten von E-Geld-Token (EMT)? Art. 143 sieht für EMT keine Übergangsregelung vor. -/
-def emtGrandfatheringNachArt143 : Bool := false
 
 /-! ## 2. Anwendungsbereich, Ausschlüsse, NFTs & DeFi (Art. 2 & ErwG 10–11, 22) -/
 
@@ -527,11 +560,13 @@ def istNachArt2Abs4Ausgenommen : FinanzproduktArt2Abs4 → Bool
   | .geldbetrag true => false  -- Rückausnahme: „sofern diese nicht als E-Geld-Token einzustufen sind“
   | _ => true
 
-/-- Auslegungslesart zur NFT-Ausnahme (Art. 2 Abs. 3 vs. ErwG 10–11). -/
+/-- Auslegungslesart zur NFT-Ausnahme (Art. 2 Abs. 3 vs. ErwG 10–11 Satz 2). -/
 inductive LesartNftAbgrenzung where
-  /-- Eng am Wortlaut des Art. 2 Abs. 3 (Einmaligkeit und Nicht-Fungibilität als Tatbestandsmerkmal). -/
+  /-- Eng am Wortlaut des Art. 2 Abs. 3 (Teilanteile sind untereinander fungibel und damit nie
+      ausgenommen; bloße Serien- oder Sammlungsgröße löst keinen Fungibilitätsvorbehalt aus). -/
   | strengWortlautArt2Abs3
-  /-- Wirtschaftliche Betrachtungsweise nach ErwG 11 (Teilanteile nie ausgenommen; große Serie/Sammlung Indikator). -/
+  /-- Wirtschaftliche Betrachtungsweise nach ErwG 11 Satz 2 (große Serie oder Sammlung ist
+      Fungibilitätsindikator und führt ohne geklärte Wertung zu `.offen`). -/
   | wirtschaftlicheBetrachtungErwg11
 deriving DecidableEq, Repr
 
@@ -539,7 +574,7 @@ deriving DecidableEq, Repr
 structure NftSachverhalt where
   /-- Hat der Kryptowert formal eine eindeutige Kennung und ist dem Anschein nach einmalig? -/
   formalEinmaligUndNichtFungibel : Ergebnis
-  /-- Handelt es sich um Teilanteile (fraktionalisierter NFT, ErwG 11 Satz 1)? -/
+  /-- Handelt es sich um Teilanteile (fraktionalisierter NFT, untereinander fungibel, ErwG 11 Satz 1)? -/
   istTeilanteil : Bool
   /-- Wird der Token in einer großen Serie oder Sammlung ausgegeben (ErwG 11 Satz 2)? -/
   grosseSerieOderSammlung : Bool
@@ -548,13 +583,15 @@ structure NftSachverhalt where
 deriving DecidableEq, Repr
 
 /-- Greift die NFT-Ausnahme des Art. 2 Abs. 3 (`.ja` = von MiCA ausgenommen, `.nein` = nicht ausgenommen,
-    `.offen` = hängt an offener Fungibilitätswertung)? -/
+    `.offen` = hängt an offener Fungibilitätswertung)?
+    Teilanteile eines NFT sind untereinander fungibel und daher in beiden Lesarten nicht ausgenommen;
+    die Auslegungsdivergenz betrifft den Serien- und Sammlungsindikator des ErwG 11 Satz 2. -/
 def nftAusnahmeArt2Abs3 (lesart : LesartNftAbgrenzung) (s : NftSachverhalt) : Ergebnis :=
-  match lesart with
-  | .strengWortlautArt2Abs3 => s.formalEinmaligUndNichtFungibel
-  | .wirtschaftlicheBetrachtungErwg11 =>
-      if s.istTeilanteil then .nein
-      else
+  if s.istTeilanteil then .nein
+  else
+    match lesart with
+    | .strengWortlautArt2Abs3 => s.formalEinmaligUndNichtFungibel
+    | .wirtschaftlicheBetrachtungErwg11 =>
         match s.deFactoFungibelWertung with
         | some true => .nein
         | some false => s.formalEinmaligUndNichtFungibel
@@ -564,6 +601,19 @@ def nftAusnahmeArt2Abs3 (lesart : LesartNftAbgrenzung) (s : NftSachverhalt) : Er
               | .nein => .nein
               | _ => .offen
             else s.formalEinmaligUndNichtFungibel
+
+/-- Auslegungslesart zur Einbeziehung emittentenloser Kryptowerte in Titel II–IV
+    (ErwG 22 Satz 4 & ESMA Q&A 2552 vom 18. 2. 2026 vs. Wortlaut von Art. 2 Abs. 1 und Art. 5 Abs. 2). -/
+inductive LesartEmittentenloseToken where
+  /-- ErwG 22 Satz 4 i. V. m. ESMA Q&A 2552 (18. 2. 2026, Antwort der Kommission): Kryptowerte ohne
+      identifizierbaren Emittenten fallen nicht unter Titel II–IV (Art. 5 Abs. 2 läuft insoweit leer);
+      Titel V (CASP) und Titel VI (Marktmissbrauch) bleiben anwendbar. -/
+  | erwg22UndEsmaQa2552
+  /-- Bindender Wortlaut von Art. 2 Abs. 1 und Art. 5 Abs. 2 (ohne eigenständige Bindungswirkung des
+      ErwG 22, EuGH C-162/97 *Nilsson*, Rn. 54): Titel II bleibt bei Zulassung auf Initiative eines
+      Handelsplattformbetreibers anwendbar. -/
+  | wortlautArt5Abs2OhneErwg22
+deriving DecidableEq, Repr
 
 /-- Gesamtsachverhalt für den persönlichen und sachlichen Anwendungsbereich (Art. 2 & ErwG 22). -/
 structure GeltungsSachverhalt where
@@ -583,17 +633,22 @@ structure GeltungsSachverhalt where
   titel : MicaTitel
 deriving DecidableEq, Repr
 
-/-- Prüft, ob MiCA für den angegebenen Titel auf den Sachverhalt anwendbar ist (Art. 2 & ErwG 10–11, 22). -/
-def micaSachlichAnwendbar (lesartNft : LesartNftAbgrenzung) (s : GeltungsSachverhalt) : Ergebnis :=
+/-- Prüft, ob MiCA für den angegebenen Titel auf den Sachverhalt anwendbar ist (Art. 2, Art. 5 Abs. 2
+    & ErwG 10–11, 22; ESMA Q&A 2552). -/
+def micaSachlichAnwendbar (lesartNft : LesartNftAbgrenzung)
+    (lesartEmittentenlos : LesartEmittentenloseToken) (s : GeltungsSachverhalt) : Ergebnis :=
   if !s.bezugZurUnion then .nein
   else if istNachArt2Abs2Ausgenommen s.akteursAusschluss then .nein
   else
-    -- Emittentenbezogene Titel II–IV greifen ohne identifizierbaren Emittenten nicht (ErwG 22 Satz 4),
-    -- während Titel V (CASP) und Titel VI (Marktmissbrauch) unberührt bleiben.
+    -- Unter `erwg22UndEsmaQa2552` greifen Titel II–IV ohne identifizierbaren Emittenten nicht
+    -- (ErwG 22 Satz 4, ESMA Q&A 2552 vom 18. 2. 2026), während Titel V und VI unberührt bleiben.
+    -- Unter `wortlautArt5Abs2OhneErwg22` bleibt Art. 5 Abs. 2 (Titel II) auch ohne Emittenten offen.
     let emittentenSchranke : Bool :=
-      match s.titel with
-      | .titelII | .titelIII | .titelIV => s.hatIdentifizierbarenEmittenten
-      | .titelV | .titelVI | .titelVII => true
+      match lesartEmittentenlos, s.titel with
+      | .erwg22UndEsmaQa2552, .titelII
+      | .erwg22UndEsmaQa2552, .titelIII
+      | .erwg22UndEsmaQa2552, .titelIV => s.hatIdentifizierbarenEmittenten
+      | _, _ => true
     if !emittentenSchranke then .nein
     else
       let keinFinanzprodukt : Ergebnis :=
@@ -768,9 +823,15 @@ structure WiderrufsSachverhaltArt13 where
   imWhitepaperBelehrt : Bool
 deriving DecidableEq, Repr
 
-/-- Effektiv nutzbare Höchstdauer der MiCA-Widerrufsfrist in Tagen (Art. 13 Abs. 1, Abs. 5).
-    Hinweis: Eine fehlende Belehrung nach Art. 13 Abs. 3 verlängert die Frist im Unterschied zu
-    Art. 10 Abs. 1 RL 2011/83/EU (`EuLawLean.Verbraucherrechte.widerrufsfristEndeTage`) NICHT! -/
+/-- Effektiv nutzbare Höchstdauer der MiCA-Widerrufsfrist in zusätzlichen Kalendertagen nach dem
+    Kauftag (Art. 13 Abs. 1, Abs. 5).
+    * Eine fehlende Belehrung nach Art. 13 Abs. 3 verlängert die Frist — anders als bei
+      Fernabsatz-Finanzdienstleistungen nach Art. 16b Abs. 1 UAbs. 3 Satz 2 RL 2011/83/EU
+      (`EuLawLean.Verbraucherrechte.art16bWiderrufZeitlichMoeglich`: unbefristetes Widerrufsrecht
+      des Unbelehrten) — **nicht**.
+    * Bei `verbleibendeZeichnungsfristTage = some 0` (Kauf am letzten Tag einer nach Art. 10 Abs. 1
+      gesetzten Zeichnungsfrist) ergibt sich `0`, d. h. ein Widerruf ist nur noch **am Kauftag
+      selbst** (`tageSeitKaufZustimmung = 0`) möglich. -/
 def effektiveWiderrufsfristMicaTage (verbleibendeZeichnungsfristTage : Option Nat) : Nat :=
   match verbleibendeZeichnungsfristTage with
   | none => widerrufsfristMicaTage
@@ -811,13 +872,15 @@ theorem art149_staffelung_grenzen :
     micaTitelZeitlichAnwendbar .titelV 20241230 = true := by
   decide
 
-/-- Art. 143 Abs. 2 Buchst. a (1-Tages-Wortlautlücke am `30. Dezember 2024`):
-    Beide Lesarten divergieren exakt am Tag des allgemeinen Geltungsbeginns (`20241230`), stimmen
-    aber ab dem `31. Dezember 2024` (`20241231`) überein. -/
+/-- Art. 143 Abs. 2 Buchst. a i. V. m. Art. 149 Abs. 2 (eintägige Stichtagslücke am `30. Dezember 2024`):
+    Während Titel II nach Art. 149 Abs. 2 bereits ab dem `30. Dezember 2024` (`20241230`) gilt,
+    erfasst Art. 143 Abs. 2 Buchst. a nach übereinstimmendem DE/EN/FR-Wortlaut („nach dem“ /
+    „after“ / „après“) Marketingmitteilungen für vor dem Stichtag zum Handel zugelassene Alt-Token
+    erst ab dem `31. Dezember 2024` (`20241231`). -/
 theorem art143_abs2a_stichtagsluecke_20241230 :
-    altTokenMarketingGiltArt7Und9 .wortlautNach30Dez2024 true 20241230 = false ∧
-    altTokenMarketingGiltArt7Und9 .teleologischAbGeltungsbeginn true 20241230 = true ∧
-    altTokenMarketingGiltArt7Und9 .wortlautNach30Dez2024 true 20241231 = true := by
+    micaTitelZeitlichAnwendbar .titelII 20241230 = true ∧
+    altTokenMarketingGiltArt7Und9 true 20241230 = false ∧
+    altTokenMarketingGiltArt7Und9 true 20241231 = true := by
   decide
 
 /-- Art. 143 Abs. 3: Konstruktive Grenzbeweise für CASP-Grandfathering (volle Frist bis `20260701`,
@@ -831,12 +894,13 @@ theorem art143_abs3_casp_grandfathering_grenzen :
     caspGrandfatheringZulaessig ⟨true, 20250601, false, .unbekannt⟩ = .offen := by
   decide
 
-/-- Art. 143 Abs. 4–5 vs. fehlendes EMT-Grandfathering: ART-Bestandsschutz verlangt Antrag vor
-    `20240730` (`20240729` genügt, `20240730` ist verspätet); für EMT existiert kein Grandfathering. -/
-theorem art143_art_vs_emt_grandfathering :
+/-- Art. 143 Abs. 4–5: Grenzbeweise für den ART-Bestandsschutz — Antrag/Mitteilung vor
+    `20240730` (`20240729` genügt, `20240730` ist verspätet; vgl. für den fehlenden EMT-Bestandsschutz
+    `ArtEmtUndReserven.lean`, `theorem art143_emt_ohne_bestandsschutz`). -/
+theorem art143_art_grandfathering_grenzen :
     artGrandfatheringZulaessig ⟨true, some 20240729, false⟩ = true ∧
     artGrandfatheringZulaessig ⟨true, some 20240730, false⟩ = false ∧
-    emtGrandfatheringNachArt143 = false := by
+    artGrandfatheringZulaessig ⟨false, some 20240729, false⟩ = false := by
   decide
 
 /-- Art. 3 Abs. 1 Nr. 5–7: Vollständige, paarweise disjunkte Partitionierung aller Kryptowerte in
@@ -850,20 +914,26 @@ theorem art3_token_dreiteilung_eindeutig (b : WertstabilisierungsBezug) :
   | andererWertRechtOderKombination => right; left; exact ⟨rfl, rfl⟩
   | keine u => right; right; exact ⟨u, rfl, rfl⟩
 
-/-- Art. 2 Abs. 3 vs. ErwG 11: Beidseitiger Zeuge für die Auslegungsdivergenz bei fraktionalisierten
-    NFTs und großen Sammlungen (Teilanteile fallen unter `wirtschaftlicheBetrachtungErwg11` unter
-    MiCA; große Sammlungen ohne Behördenwertung sind ehrlich `.offen`). -/
+/-- Art. 2 Abs. 3 vs. ErwG 11: Teilanteile eines NFT sind untereinander fungibel und damit in
+    **beiden** Lesarten nicht von MiCA ausgenommen; die echte Auslegungsdivergenz entsteht beim
+    Serien- und Sammlungsindikator (ErwG 11 Satz 2: unter `strengWortlautArt2Abs3` noch `.ja`, unter
+    `wirtschaftlicheBetrachtungErwg11` ohne Behördenwertung ehrlich `.offen`). -/
 theorem art2_abs3_nft_lesarten_divergenz :
     ∃ nftFraktional nftSammlung : NftSachverhalt,
-      nftAusnahmeArt2Abs3 .strengWortlautArt2Abs3 nftFraktional = .ja ∧
+      nftAusnahmeArt2Abs3 .strengWortlautArt2Abs3 nftFraktional = .nein ∧
       nftAusnahmeArt2Abs3 .wirtschaftlicheBetrachtungErwg11 nftFraktional = .nein ∧
+      nftAusnahmeArt2Abs3 .strengWortlautArt2Abs3 nftSammlung = .ja ∧
       nftAusnahmeArt2Abs3 .wirtschaftlicheBetrachtungErwg11 nftSammlung = .offen := by
-  refine ⟨⟨.ja, true, false, none⟩, ⟨.ja, false, true, none⟩, ?_, ?_, ?_⟩ <;> rfl
+  refine ⟨⟨.ja, true, false, none⟩, ⟨.ja, false, true, none⟩, ?_, ?_, ?_, ?_⟩ <;> rfl
 
-/-- Art. 2 Abs. 1–4 & ErwG 22: Vollständig dezentralisiertes DeFi fällt aus dem Anwendungsbereich;
-    ein Kryptowert ohne identifizierbaren Emittenten (z. B. Bitcoin) fällt nicht unter Titel II,
-    wohl aber unter Titel V (CASP) und Titel VI (Marktmissbrauch); ungeklärte Finanzinstrument-
-    Eigenschaft führt ehrlich zu `.offen`. -/
+/-- Art. 2 Abs. 1–4, Art. 5 Abs. 2 & ErwG 22 (ESMA Q&A 2552 vom 18. 2. 2026):
+    1. Bei einem Kryptowert ohne identifizierbaren Emittenten (z. B. Bitcoin) divergieren die
+       beiden Lesarten für Titel II: unter `erwg22UndEsmaQa2552` (ErwG 22 Satz 4 / ESMA Q&A 2552)
+       fällt Titel II aus (`.nein`, sodass Art. 5 Abs. 2 insoweit leerläuft), während unter
+       `wortlautArt5Abs2OhneErwg22` der bindende Normtext Titel II anwendbar hält (`.ja`).
+    2. Titel V (CASP) und Titel VI (Marktmissbrauch) gelten in beiden Lesarten (`.ja`);
+       vollständig dezentralisiertes DeFi fällt heraus (`.nein`); ungeklärte Finanzinstrument-
+       Eigenschaft bleibt ehrlich `.offen`. -/
 theorem art2_und_erwg22_defi_und_ohne_emittent :
     let basis : GeltungsSachverhalt :=
       { bezugZurUnion := true
@@ -873,12 +943,13 @@ theorem art2_und_erwg22_defi_und_ohne_emittent :
         vollstaendigDezentralisiertOhneIntermediaer := .nein
         hatIdentifizierbarenEmittenten := false
         titel := .titelII }
-    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 basis = .nein ∧
-    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 { basis with titel := .titelV } = .ja ∧
-    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 { basis with titel := .titelVI } = .ja ∧
-    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .erwg22UndEsmaQa2552 basis = .nein ∧
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .wortlautArt5Abs2OhneErwg22 basis = .ja ∧
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .erwg22UndEsmaQa2552 { basis with titel := .titelV } = .ja ∧
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .erwg22UndEsmaQa2552 { basis with titel := .titelVI } = .ja ∧
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .erwg22UndEsmaQa2552
       { basis with titel := .titelV, vollstaendigDezentralisiertOhneIntermediaer := .ja } = .nein ∧
-    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11
+    micaSachlichAnwendbar .wirtschaftlicheBetrachtungErwg11 .erwg22UndEsmaQa2552
       { basis with titel := .titelV, finanzproduktStatus := none } = .offen := by
   decide
 
@@ -946,26 +1017,30 @@ theorem art4_abs3_daten_gegenleistung_und_abs4_sperre :
     (bestimmeTitelIIPflichten netz1Mio1).anzeigepflichtBegrenztesNetz = .ja := by
   decide
 
-/-- Art. 13 MiCA vs. Verbraucherrechte-RL (`EuLawLean.Verbraucherrechte.Widerrufsrecht`):
+/-- Art. 13 MiCA vs. Verbraucherrechte-RL Art. 16b (`EuLawLean.Verbraucherrechte.Widerrufsrecht`,
+    Finanzdienstleistungen im Fernabsatz nach RL (EU) 2023/2673, Umleitung für RL 2002/65/EG nach
+    deren Art. 3 i. V. m. ErwG 37 MiCA):
     1. Die reguläre Grundfrist stimmt überein (`14` Tage).
-    2. Bei unterbliebener Belehrung gewährt Art. 10 Abs. 1 RL 2011/83/EU eine Verlängerung auf
-       `379` Tage (`14 + 365`), während Art. 13 MiCA trotz Belehrungspflicht in Abs. 3 starr bei
-       `14` Tagen bleibt (Schutzlücke von `365` Tagen).
-    3. Läuft eine nach Art. 10 gesetzte Zeichnungsfrist am Kauftag ab (`some 0`), schneidet
-       Art. 13 Abs. 5 das Widerrufsrecht auf effektiv `0` Tage ab. -/
+    2. Ohne MiCA (`.keine`) wäre das Widerrufsrecht eines über sein Widerrufsrecht unbelehrten
+       Verbrauchers nach **Art. 16b Abs. 1 UAbs. 3 Satz 2 VRRL** zeitlich **unbefristet** (selbst
+       nach `400` Tagen noch `.ja`), während der Sektorvorrang des **Art. 16b Abs. 6 VRRL**
+       (`.vorrangSektorakt`) Art. 16b zugunsten von MiCA verdrängt (`.offen` aus Sicht der VRRL).
+       Unter Art. 13 MiCA bleibt es trotz Belehrungspflicht in Abs. 3 starr bei `14` Tagen.
+    3. Läuft eine nach Art. 10 Abs. 1 gesetzte Zeichnungsfrist am Kauftag ab (`some 0`), verkürzt
+       Art. 13 Abs. 5 die zusätzliche Frist auf `0` Tage (Widerruf nur noch am Kauftag selbst). -/
 theorem art13_cross_act_vrrl_divergenz :
     widerrufsfristMicaTage = EuLawLean.Verbraucherrechte.widerrufsfristRegulaerTage ∧
     effektiveWiderrufsfristMicaTage none = 14 ∧
-    EuLawLean.Verbraucherrechte.widerrufsfristEndeTage
-      EuLawLean.Verbraucherrechte.widerrufsfristRegulaerTage
-      EuLawLean.Verbraucherrechte.zwoelfMonateStandardTage
-      .nichtBelehrt = 379 ∧
+    EuLawLean.Verbraucherrechte.art16bWiderrufZeitlichMoeglich .keine false false true false 400 365 = .ja ∧
+    EuLawLean.Verbraucherrechte.art16bWiderrufZeitlichMoeglich .vorrangSektorakt false false true false 400 365 = .offen ∧
     effektiveWiderrufsfristMicaTage (some 0) = 0 := by
   decide
 
-/-- Art. 13 Abs. 1, 4, 5: Beidseitige Grenzbeweise für das Widerrufsrecht (Tag 14 vs. Tag 15,
-    Ausschluss bei vorheriger Handelszulassung nach Abs. 4, Ausschluss bei ART/EMT, Abschneidung
-    nach Abs. 5 und `.offen` bei ungeklärter Kleinanleger-Eigenschaft). -/
+/-- Art. 13 Abs. 1, 3, 4, 5 i. V. m. Art. 10 Abs. 1: Beidseitige Grenzbeweise für das Widerrufsrecht
+    (Tag 14 vs. Tag 15 auch ohne Belehrung, vollständiger Ausschluss bei vorheriger Handelszulassung
+    nach Abs. 4, Ausschluss bei ART/EMT, Abschneidung nach Ablauf der Zeichnungsfrist nach Abs. 5
+    einschl. Kauf am letzten Zeichnungstag — Widerruf nur am Kauftag `0`, bereits am Tag `1`
+    ausgeschlossen — sowie `.offen` bei ungeklärter Kleinanleger-Eigenschaft). -/
 theorem art13_widerrufsrecht_grenzen :
     let kauf : WiderrufsSachverhaltArt13 :=
       { tokenKategorie := .andererKryptowert false
@@ -980,6 +1055,8 @@ theorem art13_widerrufsrecht_grenzen :
     widerrufsrechtArt13Wirksam { kauf with vorKaufZumHandelZugelassen := true } = .nein ∧
     widerrufsrechtArt13Wirksam { kauf with tokenKategorie := .eGeldToken } = .nein ∧
     widerrufsrechtArt13Wirksam { kauf with verbleibendeZeichnungsfristTage := some 3, tageSeitKaufZustimmung := 4 } = .nein ∧
+    widerrufsrechtArt13Wirksam { kauf with verbleibendeZeichnungsfristTage := some 0, tageSeitKaufZustimmung := 0 } = .ja ∧
+    widerrufsrechtArt13Wirksam { kauf with verbleibendeZeichnungsfristTage := some 0, tageSeitKaufZustimmung := 1 } = .nein ∧
     widerrufsrechtArt13Wirksam { kauf with istKleinanleger := .offen } = .offen := by
   decide
 

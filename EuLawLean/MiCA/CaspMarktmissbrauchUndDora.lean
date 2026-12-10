@@ -15,52 +15,57 @@ sowie DORA (`EuLawLean.DORA.GeltungUndVerhaeltnismaessigkeit`), Verbandsklagen-R
 (`EuLawLean.DSGVO.HaftungUndBussgeld`).
 
 Text-, Sprach- und Systembefunde im konsolidierten Normtext (`02023R1114-20240109`):
-* **Art. 67 Abs. 2 (Schwere Übersetzungsabweichung in DE und FR vs. EN):**
-  Die englische Fassung erfasst neu gegründete CASP im ersten Geschäftsjahr („Crypto-asset service
-  providers that **have not been in business for one year** from the date on which they began
-  providing services“ → Tätigkeitsdauer `< 12` Monate). Sowohl die deutsche Fassung („die ab dem
+* **Art. 67 Abs. 2 (Schwere Übersetzungsabweichung in DE und FR vs. EN/ES/NL):**
+  Nach dem Grundsatz der Gleichrangigkeit aller Amtssprachen der Union (EuGH C-283/81 *CILFIT*,
+  Rn. 18; C-219/95 P *Ferriere Nord*, Rn. 15) ist keine Sprachfassung für sich maßgeblich; bei
+  Divergenzen entscheidet die systematisch-teleologische Auslegung. Systematisch erfasst Art. 67
+  Abs. 2 neu gegründete CASP im ersten Geschäftsjahr (eindeutig ES „durante un período inferior
+  a un año“, NL „nog geen jaar actief“; sinngemäß EN „have not been in business for one year“ und
+  IT → Tätigkeitsdauer `< 12` Monate). Demgegenüber verkehren die deutsche Fassung („die ab dem
   Datum, zu dem sie mit der Erbringung der Dienstleistungen begonnen haben, **ein Jahr lang nicht
-  tätig gewesen sind**“) als auch die französische Fassung („qui **sont restés sans activité
-  pendant un an** à compter de la date à laquelle ils ont commencé à fournir leurs services“)
-  verkehren dies wörtlich in eine einjährige *Untätigkeit* seit Tätigkeitsbeginn! Modelliert über
-  `LesartArt67Abs2`.
-* **Art. 68 Abs. 7–8 vs. DORA Art. 64 & Art. 2 Abs. 1 Buchst. f (Zeitversatz & sachliche Lücke):**
+  tätig gewesen sind**“) und die französische Fassung („qui **sont restés sans activité pendant un
+  an** à compter de la date à laquelle ils ont commencé à fournir leurs services“) dies wörtlich in
+  eine einjährige *Untätigkeit* seit Tätigkeitsbeginn. Modelliert über `LesartArt67Abs2`.
+* **Art. 68 Abs. 7–8 & Art. 34 Abs. 10–11 vs. DORA Art. 64 (Erledigter Verweisungsvorlauf vor dem
+  `17. Januar 2025`):**
   MiCA-Titel III/IV gelten ab `30. 6. 2024`, Titel V ab `30. 12. 2024` (Art. 149 Abs. 2–3),
   während DORA nach Art. 64 VO (EU) 2022/2554 (`EuLawLean.DORA.geltungsbeginnDatum`) erst ab dem
-  **17. Januar 2025** (`20250117`) gilt — es bestand somit eine 18-tägige zeitliche Lücke für
-  CASP (`20241230`–`20250116`) und eine über sechsmonatige Lücke für ART-Emittenten
+  **17. Januar 2025** (`20250117`) gilt — es bestand somit ein zeitlicher Verweisungsvorlauf von
+  18 Tagen für CASP (`20241230`–`20250116`) und über sechs Monaten für ART-Emittenten
   (`20240630`–`20250116`), obwohl Art. 68 Abs. 7–8 und Art. 34 Abs. 10–11 bereits auf DORA
-  verwiesen. Sachlich fallen zudem nach Art. 16 Abs. 2 ausgenommene ART-Emittenten und reine
-  Titel-II-Anbieter nicht unter Art. 2 Abs. 1 Buchst. f DORA.
+  verwiesen. Sachlich erfasst Art. 2 Abs. 1 Buchst. f DORA („… zugelassen sind, und Emittenten
+  wertreferenzierter Token“) Emittenten wertreferenzierter Token ohne Zulassungszusatz (allenfalls
+  DORA Art. 46 wirft eine Auslegungsfrage für Art.-16-Abs.-2-Ausnahmen auf); reine
+  Titel-II-Anbieter fallen hingegen nicht unter Art. 2 Abs. 1 DORA.
 * **Art. 60 Abs. 3 & Abs. 4 (Asymmetrische Lücken im Notifizierungsprivileg):**
-  Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h) können über Notifizierung sämtliche MiFID-II-
-  äquivalenten Dienste abdecken, **nicht jedoch** Transferdienstleistungen für Kryptowerte (Art. 3
-  Abs. 1 Nr. 16 Buchst. j). E-Geld-Institute (Art. 60 Abs. 4) sind nur für **selbst ausgegebene**
-  EMT privilegiert. Zudem bezeichnet Art. 59 Abs. 1 Buchst. b DE den Marktbetreiber fehlerhaft als
-  „Marktteilnehmer“ (EN „market operator“, FR „opérateur de marché“; Art. 60 Abs. 6 DE korrekt
-  „Marktbetreiber“).
+  Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h) können über Notifizierung nur diejenigen
+  Kryptowerte-Dienstleistungen abdecken, die den Wertpapierdienstleistungen und Anlagetätigkeiten
+  gleichwertig sind, **für die sie nach der Richtlinie 2014/65/EU eigens zugelassen sind**, und
+  **niemals** Transferdienstleistungen für Kryptowerte (Art. 3 Abs. 1 Nr. 16 Buchst. j; vgl. ESMA
+  Q&A 2071). E-Geld-Institute (Art. 60 Abs. 4) sind nur für **selbst ausgegebene** EMT privilegiert.
+  Zudem bezeichnet Art. 59 Abs. 1 Buchst. b DE den Marktbetreiber fehlerhaft als „Marktteilnehmer“
+  (EN „market operator“, FR „opérateur de marché“; Art. 60 Abs. 6 DE korrekt „Marktbetreiber“).
 * **Art. 61 Abs. 1 Satz 1 (DE-Syntaktische Sinnentstellung bei Reverse Solicitation):**
   Die deutsche Fassung formuliert grammatikalisch schief, der Kunde beginne „damit, eine
   Kryptowerte-Dienstleistung zu erbringen“ (EN „initiates … the provision of a crypto-asset service
   … by a third-country firm“, FR „lance … la fourniture d'un service … par une entreprise d'un pays
   tiers“). Materiell maßgeblich ist das ausschließlich eigene Betreiben des Kunden ohne jede
-  Akquise, Werbung oder Umgehungsklausel (UAbs. 2–3) und ohne Vermarktung neuer Arten (Abs. 2).
-* **Art. 86 Abs. 1 (Marktmissbrauchs-Schutzlücke für nicht zugelassene Primärangebote):**
+  Akquise, Werbung oder Umgehungsklausel (UAbs. 2–3) und ohne Vermarktung neuer Arten (Abs. 2);
+  der Vorbehalt „Unbeschadet konzerninterner Beziehungen“ in UAbs. 2 neutralisiert lediglich die
+  Akquise-Zurechnung, ersetzt aber nicht das Erfordernis des ausschließlich eigenen Betreibens.
+* **Art. 86 Abs. 1–3 i. V. m. ErwG 95 (Marktmissbrauchs-Zuschnitt auf zugelassene/beantragte Token):**
   Titel VI (Art. 86–92) erfasst ausschließlich Kryptowerte, die zum Handel auf einer
   Handelsplattform zugelassen sind oder deren Zulassung zum Handel beantragt wurde (dann auch OTC
   und weltweit nach Abs. 2–3). Öffentlich angebotene Titel-II-Token ohne Handelszulassungsantrag
-  und rein außerbörslich gehandelte Token fallen vollständig aus dem MiCA-Marktmissbrauchsregime!
-* **Art. 111 Abs. 1 UAbs. 2 vs. UAbs. 3 (Stichtagsbruch nach Berichtigung `32023R1114R(03)`) &
-  Art. 111 Abs. 3 vs. DSGVO Art. 83:**
-  Berichtigung `32023R1114R(03)` verschob die Mitteilungsfrist der Mitgliedstaaten in Art. 111
-  Abs. 1 UAbs. 3 auf den `30. Juni 2025`, beließ aber den Stichtag für das nationale
-  Strafrechts-Opt-out in UAbs. 2 beim `30. Juni 2024` (sechs Monate vor Geltungsbeginn von
-  Titel II, V und VI!). Zudem normiert Art. 111 *Mindest*-Höchstbeträge (nationale Verschärfung
-  nach Abs. 6 zulässig), während Art. 83 DSGVO unmittelbar unionsweit einheitliche Obergrenzen
-  setzt.
-* **Cross-Act-Lücke Verbandsklagen-RL (`02020L1828-20260802`):**
-  VO (EU) 2023/1114 (MiCA) ist **nicht** in Anhang I der Verbandsklagen-RL (EU) 2020/1828
-  aufgenommen worden; unionsweite Verbraucher-Verbandsklagen greifen daher nur über flankierende
+  und rein außerbörslich gehandelte Token fallen nicht unter Titel VI (vgl. ErwG 95).
+* **Art. 111 Abs. 2–6 (Mindest-Höchstbeträge im Vergleich zu Art. 83 DSGVO):**
+  Art. 111 normiert *Mindest*-Höchstbeträge (nationale Verschärfung nach Abs. 6 zulässig), während
+  Art. 83 DSGVO unmittelbar unionsweit einheitliche Obergrenzen setzt. Berichtigung
+  `32023R1114R(03)` verschob die Mitteilungsfrist in Art. 111 Abs. 1 UAbs. 3 auf den `30. Juni 2025`.
+* **Cross-Act-Befund Verbandsklagen-RL (`02020L1828-20260802`, Quellen- und Textbefund `B2`):**
+  VO (EU) 2023/1114 (MiCA) ist — anders als MiFID II (Nr. `(48)`), PSD2 (Nr. `(54)`) und die
+  Prospekt-VO (Nr. `(60)`) — **nicht** in Anhang I der Verbandsklagen-RL (EU) 2020/1828 aufgenommen
+  worden; unionsweite Verbraucher-Verbandsklagen greifen daher nur über flankierende
   Anhang-I-Rechtsakte (z. B. UGP-RL Nr. `(14)`, VRRL Nr. `(37)`, DSGVO Nr. `(56)`) oder nationale
   Ausdehnung nach ErwG 18 Verbandsklagen-RL.
 * **Redaktionelle Amtsblatt-Versehen (DE, wirkungslos):** Art. 70 Abs. 2 („Eigentumsechte“ statt
@@ -69,9 +74,10 @@ Text-, Sprach- und Systembefunde im konsolidierten Normtext (`02023R1114-2024010
 
 Lesarten:
 * `LesartArt67Abs2`:
-  - `enNeugruendungUnter1Jahr`: Maßgebliche englische (und systematische) Lesart — CASP, die seit
-    Beginn der Dienstleistungserbringung noch kein volles Jahr (`< 12` Monate) geschäftstätig sind,
-    nutzen ihre projizierten fixen Gemeinkosten für die ersten 12 Monate.
+  - `systematischNeugruendungUnter1Jahr`: Systematisch-teleologische Lesart (gestützt durch ES
+    „inferior a un año“, NL „nog geen jaar actief“ sowie EN/IT; Gleichrangigkeit der Amtssprachen
+    nach EuGH C-283/81 *CILFIT*, Rn. 18; C-219/95 P *Ferriere Nord*, Rn. 15) — CASP im ersten
+    Geschäftsjahr (`< 12` Monate) nutzen ihre projizierten fixen Gemeinkosten für die ersten 12 Monate.
   - `deFrWortlautUntaetig1Jahr`: Wörtliche DE/FR-Fassung („ein Jahr lang nicht tätig gewesen sind“ /
     „restés sans activité pendant un an“), die neu gegründete, aktiv tätige CASP im ersten Jahr
     wortlautwidrig ausschließt.
@@ -80,32 +86,34 @@ Modelliert:
 * **Art. 3 Abs. 1 Nr. 16, Art. 59 & Art. 60:** Alle 10 Kryptowerte-Dienstleistungen,
   Zulassungspflicht und Unions-Substanzanforderungen (Sitz, tatsächliche Geschäftsführung,
   mindestens ein in der Union ansässiger Geschäftsführer), Notifizierungsprivilegien aller 6
-  Finanzunternehmensgruppen (`≥ 40` Arbeitstage Vorabmitteilung) mit exaktem Dienstumfang.
+  Finanzunternehmensgruppen mit 40-Arbeitstage-Vorabmitteilungsfrist (`≥ 40`), Erlaubnisumfang
+  nach MiFID II, OGAW-RL und AIFM-RL (`erlaubnis : KryptoDienstleistung → Bool`) und Ausschluss der
+  Transferdienstleistungen (Buchst. j) für Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h).
 * **Art. 61 (Drittlandsfirmen & Reverse Solicitation):** Strenge Initiative-Prüfung,
   Akquiseverbot ungeachtet abweichender Vertragsklauseln und Disclaimer (Abs. 1 UAbs. 2–3),
   Verbot der Vermarktung neuer Arten von Kryptowerten oder Diensten (Abs. 2) sowie
-  Konzernvorbehalt.
+  Konzernvorbehalt in UAbs. 2 (neutralisiert nur die Akquise-Zurechnung, nie die Eigeninitiative).
 * **Art. 67 & Anhang IV (Aufsichtsrechtliche Eigenmittel):** Exakte 3-Klassen-Zuordnung
   (`50 000` / `125 000` / `150 000 EUR`), Maximumregel mit `1/4` der fixen Gemeinkosten ohne
   Rundungsverlust (`4 * betrag ≥ gemeinkosten`), Versicherungsalternative (Abs. 4–5: `≥ 1` Jahr
   Laufzeit, `≥ 90` Tage Kündigungsfrist) sowie `LesartArt67Abs2`.
 * **Art. 68 Abs. 7–8 & Cross-Act-Brücke zu `EuLawLean.DORA`:** Zuordnung der MiCA-Akteure zu
-  `EuLawLean.DORA.FinanzunternehmenKategorie`, Nachweis der 18-tägigen bzw. 6,5-monatigen
-  Zeitlücke vor dem `17. 1. 2025` und der sachlichen Lücke für Art.-16-Abs.-2-ART-Emittenten.
+  `EuLawLean.DORA.FinanzunternehmenKategorie` und formaler Nachweis des erledigten zeitlichen
+  Verweisungsvorlaufs vor dem `17. 1. 2025` (ART-Emittenten ab `30. 6. 2024`, CASP ab `30. 12. 2024`).
 * **Art. 70, Art. 72 & Art. 75 (Verwahrung, Trennung & Interessenkonflikte):** Kundengeldtrennung
-  bis Ende des nächsten Werktags (`≤ 1` Werktag, ohne EMT, Ausnahme für KI/PI/EMI), rechtliche,
-  operative und On-Chain-Trennung, Marktwert-Haftung mit Exkulpation bei DLT-externen Ereignissen,
-  Unterverwahrung nur bei Art.-59-CASP sowie jährliche Interessenkonflikt-Überprüfung (`≤ 12` Mon.).
+  bis Ende des nächsten Werktags (`≤ 1` Werktag, ohne EMT, Ausnahme für KI/PI/EMI nach Abs. 5),
+  rechtliche, operative und On-Chain-Trennung, Marktwert-Haftung mit Exkulpation bei DLT-externen
+  Ereignissen (Art. 75 Abs. 8 UAbs. 2), Unterverwahrung nur bei Art.-59-CASP sowie jährliche
+  Interessenkonflikt-Überprüfung (`≤ 12` Mon.) und Website-Offenlegung (Art. 72 Abs. 2, 4).
 * **Art. 86–92 (Marktmissbrauch):** Anwendungsbereich (Handelszulassung oder -antrag, OTC und
   Drittländer), Offenlegungspflicht mit 5-Jahres-Bereithaltung und kumulativen Aufschubkriterien
-  (Art. 88), Verbote von Insiderhandel (Art. 89), unrechtmäßiger Offenlegung (Art. 90) und
-  Marktmanipulation (Art. 91) sowie Verdachtsmeldepflicht (Art. 92).
-* **Art. 111 & Cross-Act-Brücken zu `EuLawLean.DSGVO` und `EuLawLean.Verbandsklagen`:**
+  (Art. 88 Abs. 1–2), Verbote von Insiderhandel (Art. 89), unrechtmäßiger Offenlegung (Art. 90)
+  und Marktmanipulation (Art. 91) sowie Verdachtsmeldepflicht (Art. 92).
+* **Art. 111 & Cross-Act-Vergleich zu `EuLawLean.DSGVO`:**
   Vollständige Mindest-Höchstbetrags-Matrix für natürliche und juristische Personen über alle
   Titel (II: `5 Mio./3 %`, III–IV: `5 Mio./12,5 %`, V: `5 Mio./5 %`, Art. 88: `2,5 Mio./2 %`,
   Art. 89–92: `15 Mio./15 %`; nat. Pers. `700 000` / `1 000 000` / `5 000 000 EUR`; `2×` bzw. `3×`
-  Gewinnabschöpfung), exakte Umsatz-Kipppunkte ohne Rundungsverlust, Vergleich mit Art. 83 DSGVO
-  sowie Anhang-I-Status in der Verbandsklagen-RL.
+  Gewinnabschöpfung), exakte Umsatz-Kipppunkte ohne Rundungsverlust und Systemvergleich mit Art. 83 DSGVO.
 
 Nicht modelliert:
 * Einzelne Zulassungsunterlagen und Verfahrensfristen der Behörden (Art. 62–63),
@@ -141,10 +149,21 @@ def art59_1_2 : Zitat := zitat "02023R1114-20240109" "Art. 59 Abs. 1–2"
   der tatsächlichen Geschäftsführung in der Union haben, und mindestens einer der Geschäftsführer \
   muss in der Union ansässig sein."
 
-def art60_1_bis_4 : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 1–4"
+def art60_1 : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 1"
   "(1) Ein Kreditinstitut darf Kryptowerte-Dienstleistungen erbringen, wenn es der zuständigen \
   Behörde seines Herkunftsmitgliedstaats spätestens 40 Arbeitstage vor der erstmaligen Erbringung \
   dieser Dienstleistungen die in Absatz 7 genannten Informationen übermittelt."
+
+def art60_3 : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 3"
+  "Eine Wertpapierfirma darf in der Union Kryptowerte-Dienstleistungen, die den \
+  Wertpapierdienstleistungen und Anlagetätigkeiten gleichwertig sind, für die sie nach der \
+  Richtlinie 2014/65/EU eigens zugelassen ist, erbringen, wenn sie der zuständigen Behörde des \
+  Herkunftsmitgliedstaats spätestens 40 Arbeitstage vor der erstmaligen Erbringung dieser \
+  Dienstleistungen die in Absatz 7 des vorliegenden Artikels angegebenen Informationen übermittelt."
+
+def art60_3_h : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 3 Buchst. h"
+  "h) gilt die Portfolioverwaltung von Kryptowerten als der in Anhang I Abschnitt A Nummer 4 der \
+  Richtlinie 2014/65/EU genannten Portfolioverwaltung gleichwertig."
 
 def art60_4_emi : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 4"
   "Ein gemäß der Richtlinie 2009/110/EG zugelassenes E-Geld-Institut darf im Hinblick auf die von \
@@ -153,6 +172,15 @@ def art60_4_emi : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 4"
   zuständigen Behörde des Herkunftsmitgliedstaats spätestens 40 Arbeitstage vor der erstmaligen \
   Erbringung dieser Dienstleistungen die in Absatz 7 des vorliegenden Artikels genannten \
   Informationen übermittelt."
+
+def art60_5 : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 5"
+  "Eine OGAW-Verwaltungsgesellschaft oder ein Verwalter alternativer Investmentfonds darf \
+  Kryptowerte-Dienstleistungen, die der individuellen Verwaltung einzelner Portfolios und den \
+  Nebendienstleistungen gleichwertig sind, für die sie bzw. er nach der Richtlinie 2009/65/EG \
+  bzw. der Richtlinie 2011/61/EU zugelassen ist, erbringen, wenn sie bzw. er der zuständigen \
+  Behörde des Herkunftsmitgliedstaats spätestens 40 Arbeitstage vor der erstmaligen Erbringung \
+  dieser Dienstleistungen die in Absatz 7 des vorliegenden Artikels genannten Informationen \
+  übermittelt."
 
 def art60_6_marktbetreiber : Zitat := zitat "02023R1114-20240109" "Art. 60 Abs. 6"
   "Ein gemäß der Richtlinie 2014/65/EU zugelassener Marktbetreiber darf eine Handelsplattform für \
@@ -217,7 +245,7 @@ def art68_7 : Zitat := zitat "02023R1114-20240109" "Art. 68 Abs. 7"
   fest, die IKT-Geschäftsfortführungspläne sowie IKT-Reaktions- und Wiederherstellungspläne gemäß \
   den Artikeln 11 und 12 der Verordnung (EU) 2022/2554 umfasst"
 
-def art70_1_bis_5 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 1–5"
+def art70_1_bis_3 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 1–3"
   "(1) Anbieter von Kryptowerte-Dienstleistungen, die Kryptowerte von Kunden oder die Mittel für \
   den Zugang zu solchen Kryptowerten halten, treffen angemessene Vorkehrungen, um insbesondere im \
   Falle der Insolvenz des Anbieters von Kryptowerte-Dienstleistungen die Eigentumsrechte der \
@@ -231,19 +259,29 @@ def art70_1_bis_5 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 1–5"
   es sich nicht um E-Geld-Token handelt, eingegangen sind, bei einem Kreditinstitut oder einer \
   Zentralbank ein."
 
-def art70_4_5 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 4–5"
+def art70_4 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 4"
   "(4) Die Anbieter von Kryptowerte-Dienstleistungen können selbst oder über einen Dritten \
   Zahlungsdienste im Zusammenhang mit den von ihnen angebotenen Kryptowerte-Dienstleistungen \
   erbringen, sofern der Anbieter von Kryptowerte-Dienstleistungen selbst oder der Dritte im \
   Einklang mit der Richtlinie (EU) 2015/2366 für die Erbringung dieser Dienstleistungen \
   zugelassen ist."
 
+def art70_5 : Zitat := zitat "02023R1114-20240109" "Art. 70 Abs. 5"
+  "(5) Die Absätze 2 und 3 gelten nicht für Anbieter von Kryptowerte-Dienstleistungen, bei denen \
+  es sich um E-Geld-Institute, Zahlungsinstitute oder Kreditinstitute handelt."
+
+def art72_2 : Zitat := zitat "02023R1114-20240109" "Art. 72 Abs. 2"
+  "(2) Die Anbieter von Kryptowerte-Dienstleistungen legen ihren Kunden und potenziellen Kunden an \
+  gut sichtbarer Stelle auf ihrer Website die allgemeine Art und die Quellen von \
+  Interessenkonflikten gemäß Absatz 1 sowie die zur Begrenzung dieser Interessenkonflikte \
+  getroffenen Vorkehrungen offen."
+
 def art72_4 : Zitat := zitat "02023R1114-20240109" "Art. 72 Abs. 4"
   "Die Anbieter von Kryptowerte-Dienstleistungen bewerten und überprüfen zumindest einmal jährlich \
   ihre Strategie für den Umgang mit Interessenkonflikten und ergreifen alle geeigneten Maßnahmen, \
   um etwaige diesbezügliche Mängel zu beheben."
 
-def art75_7_bis_9 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 7–9"
+def art75_7 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 7"
   "Sie stellen sicher, dass Kryptowerte ihrer Kunden auf dem Distributed Ledger getrennt von \
   ihren eigenen Kryptowerten geführt werden. Die verwahrten Kryptowerte werden im Einklang mit \
   dem geltenden Recht im Interesse der Kunden des Anbieters von Kryptowerte-Dienstleistungen \
@@ -254,9 +292,26 @@ def art75_7_bis_9 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 7–9"
   stellen sicher, dass die verwahrten Kryptowerte operativ vom Vermögen des Anbieters von \
   Kryptowerte-Dienstleistungen getrennt sind."
 
-def art75_8_9 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 8–9"
-  "Die Haftung der Anbieter von Kryptowerte-Dienstleistungen ist auf den Marktwert der verloren \
-  gegangenen Kryptowerte zum Zeitpunkt des Verlusts begrenzt."
+def art75_8 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 8"
+  "(8) Anbieter von Kryptowerte-Dienstleistungen, die Kryptowerte für Kunden verwahren oder \
+  verwalten, haften ihren Kunden für Verluste von Kryptowerten oder der Mittel für den Zugang zu \
+  diesen Kryptowerten, die infolge von Vorfällen erlitten werden, die diesen Anbietern von \
+  Kryptowerte-Dienstleistungen zuzuschreiben sind. Die Haftung der Anbieter von \
+  Kryptowerte-Dienstleistungen ist auf den Marktwert der verloren gegangenen Kryptowerte zum \
+  Zeitpunkt des Verlusts begrenzt. Zu den nicht dem Anbieter von Kryptowerte-Dienstleistungen \
+  zuzuschreibenden Vorfällen gehören alle Ereignisse, bei denen der Anbieter von \
+  Kryptowerte-Dienstleistungen nachweist, dass sie unabhängig von der Erbringung der betreffenden \
+  Dienstleistung oder von den Tätigkeiten des Anbieters von Kryptowerte-Dienstleistungen \
+  aufgetreten sind, etwa ein mit dem Betrieb des Distributed Ledger verbundenes Problem, über das \
+  der Anbieter von Kryptowerte-Dienstleistungen keine Kontrolle hat."
+
+def art75_9 : Zitat := zitat "02023R1114-20240109" "Art. 75 Abs. 9"
+  "(9) Wenn Anbieter von Kryptowerte-Dienstleistungen, die Kryptowerte für Kunden verwahren und \
+  verwalten, für diesen Dienst andere Anbieter von Kryptowerte-Dienstleistungen in Anspruch nehmen, \
+  dürfen sie nur Anbieter von Kryptowerte-Dienstleistungen in Anspruch nehmen, die gemäß Artikel \
+  59 zugelassen sind. Anbieter von Kryptowerte-Dienstleistungen, die Kryptowerte für Kunden \
+  verwahren und verwalten und für diesen Dienst andere Anbieter von Kryptowerte-Dienstleistungen \
+  in Anspruch nehmen, setzen ihre Kunden davon in Kenntnis."
 
 def art86_1_bis_3 : Zitat := zitat "02023R1114-20240109" "Art. 86 Abs. 1–3"
   "(1) Dieser Titel gilt für von jedweden Personen vorgenommene Handlungen im Zusammenhang mit \
@@ -272,6 +327,16 @@ def art88_1 : Zitat := zitat "02023R1114-20240109" "Art. 88 Abs. 1"
   alle Insiderinformationen, die sie veröffentlichen müssen, auf ihrer Website und halten sie \
   mindestens fünf Jahre lang bereit."
 
+def art88_2 : Zitat := zitat "02023R1114-20240109" "Art. 88 Abs. 2"
+  "(2) Emittenten, Anbieter und Personen, die die Zulassung zum Handel beantragen, können auf \
+  eigene Verantwortung die Offenlegung von Insiderinformationen im Sinne des Artikel 87 gegenüber \
+  der Öffentlichkeit aufschieben, sofern alle nachfolgenden Bedingungen erfüllt sind: a) Bei einer \
+  sofortigen Offenlegung ist davon auszugehen, dass sie die berechtigten Interessen der \
+  Emittenten, Anbieter oder Personen, die die Zulassung zum Handel beantragen, beeinträchtigt; \
+  b) der Aufschub der Offenlegung wäre nicht geeignet, die Öffentlichkeit irrezuführen; c) die \
+  Emittenten, Anbieter oder Personen, die die Zulassung zum Handel beantragen, können die \
+  Geheimhaltung dieser Informationen sicherstellen."
+
 def art89_2 : Zitat := zitat "02023R1114-20240109" "Art. 89 Abs. 2"
   "Niemand darf Insidergeschäfte tätigen oder versuchen, Insidergeschäfte zu tätigen, oder \
   Insiderinformationen über Kryptowerte nutzen, um diese Kryptowerte, direkt oder indirekt, für \
@@ -285,7 +350,7 @@ def art90_1 : Zitat := zitat "02023R1114-20240109" "Art. 90 Abs. 1"
 def art91_1 : Zitat := zitat "02023R1114-20240109" "Art. 91 Abs. 1"
   "Niemand darf Marktmanipulation betreiben oder einen entsprechenden Versuch unternehmen."
 
-def art111_1_stichtage : Zitat := zitat "02023R1114-20240109" "Art. 111 Abs. 1"
+def art111_1 : Zitat := zitat "02023R1114-20240109" "Art. 111 Abs. 1"
   "Die Mitgliedstaaten können beschließen, keine Regelungen für verwaltungsrechtliche Sanktionen \
   festzulegen, sofern die in Unterabsatz 1 Buchstaben a, b, c, d oder e genannten Verstöße zum \
   30. Juni 2024 gemäß dem nationalen Recht bereits strafrechtlichen Sanktionen unterliegen. Im \
@@ -344,6 +409,10 @@ def erwg75_reverse_solicitation : Zitat := zitat "32023R1114" "ErwG 75"
   sollten seine Dienstleistungen nicht als auf eigenes Betreiben des Kunden erbrachte \
   Kryptowerte-Dienstleistungen gelten."
 
+def erwg95_marktmissbrauch : Zitat := zitat "32023R1114" "ErwG 95"
+  "Deshalb gilt es Vorschriften festzulegen, um von Marktmissbrauch bei Kryptowerten, die zum \
+  Handel zugelassen sind, abzuschrecken."
+
 /-! ## 1. Titel V: Die 10 Kryptowerte-Dienstleistungen, Zulassung (Art. 59) & Notifizierung (Art. 60) -/
 
 /-- Die 10 Kryptowerte-Dienstleistungen nach Art. 3 Abs. 1 Nr. 16 Buchst. a–j. -/
@@ -396,29 +465,41 @@ inductive PrivilegiertesFinanzunternehmenArt60 where
   | kreditinstitut
   /-- Art. 60 Abs. 2: Zentralverwahrer / CSDR (nur Verwahrung und Verwaltung). -/
   | zentralverwahrer
-  /-- Art. 60 Abs. 3: Wertpapierfirma / MiFID II (Buchst. a–i entsprechend MiFID-II-Erlaubnis, OHNE j Transfer!). -/
+  /-- Art. 60 Abs. 3 Buchst. a–h: Wertpapierfirma / MiFID II (äquivalente Dienste im Umfang der
+      MiFID-II-Erlaubnis — entspricht Art. 3 Abs. 1 Nr. 16 Buchst. a–i, OHNE j Transfer!). -/
   | wertpapierfirma
   /-- Art. 60 Abs. 4: E-Geld-Institut / EMD2 (nur Verwahrung und Transfer, NUR für eigene EMT!). -/
   | eGeldInstitut (nurEigeneEmt : Bool)
-  /-- Art. 60 Abs. 5: OGAW-Verwaltungsgesellschaft oder AIFM (Annahme/Übermittlung nur AIFM, Beratung, Portfolioverwaltung). -/
+  /-- Art. 60 Abs. 5: OGAW-Verwaltungsgesellschaft oder AIFM (im Umfang der jeweiligen Zulassung:
+      Annahme/Übermittlung nur AIFM, Beratung, Portfolioverwaltung). -/
   | ogawOderAifm (istAifm : Bool)
   /-- Art. 60 Abs. 6: MiFID-II-Marktbetreiber (nur Betrieb einer Handelsplattform; in Art. 59 Abs. 1 b DE „Marktteilnehmer“). -/
   | marktbetreiber
 deriving DecidableEq, Repr
 
 /-- Darf das regulierte Finanzunternehmen die konkrete Kryptowerte-Dienstleistung im Wege des
-    Notifizierungsprivilegs (Art. 60) statt einer Vollzulassung nach Art. 63 erbringen? -/
+    Notifizierungsprivilegs (Art. 60) statt einer Vollzulassung nach Art. 63 erbringen?
+    * Verlangt stets die Vorabmitteilung mindestens `40` Arbeitstage vor erstmaliger Erbringung
+      (`notifizierungsFristArt60Arbeitstage`, Art. 60 Abs. 1–6).
+    * Für Wertpapierfirmen (Abs. 3) sowie OGAW-Verwaltungsgesellschaften und AIFM (Abs. 5) prüft
+      `erlaubnis : KryptoDienstleistung → Bool`, ob das Unternehmen für die äquivalente
+      Finanzdienstleistung nach MiFID II bzw. OGAW- oder AIFM-RL eigens zugelassen ist.
+    * Transferdienstleistungen (Art. 3 Abs. 1 Nr. 16 Buchst. j) sind für Wertpapierfirmen nach
+      Art. 60 Abs. 3 Buchst. a–h unabhängig von `erlaubnis` ausgeschlossen. -/
 def notifizierungArt60Abgedeckt (u : PrivilegiertesFinanzunternehmenArt60)
+    (erlaubnis : KryptoDienstleistung → Bool) (vorabmitteilungArbeitstage : Nat)
     (d : KryptoDienstleistung) : Bool :=
+  vorabmitteilungArbeitstage ≥ notifizierungsFristArt60Arbeitstage &&
   match u with
   | .kreditinstitut => true
   | .zentralverwahrer => d == .verwahrungUndVerwaltung
   | .wertpapierfirma =>
-      -- Art. 60 Abs. 3 Buchst. a–h deckt alle Dienste AUSSER j) Transferdienstleistungen ab!
-      d != .transferdienstleistung
+      -- Art. 60 Abs. 3 Buchst. a–h: nur gleichwertige Dienste mit MiFID-II-Erlaubnis, NIE j) Transfer!
+      d != .transferdienstleistung && erlaubnis d
   | .eGeldInstitut nurEigene =>
       nurEigene && (d == .verwahrungUndVerwaltung || d == .transferdienstleistung)
   | .ogawOderAifm istAifm =>
+      erlaubnis d &&
       match d with
       | .beratung | .portfolioverwaltung => true
       | .annahmeUndUebermittlung => istAifm  -- Art. 60 Abs. 5 Buchst. a verweist nur auf Art. 6 Abs. 4 b iii AIFMD!
@@ -455,15 +536,16 @@ structure ReverseSolicitationSachverhalt where
 deriving DecidableEq, Repr
 
 /-- Greift die Ausnahme von der Zulassungspflicht nach Art. 61 (Reverse Solicitation)?
-    Disclaimer-Klauseln sind nach Abs. 1 UAbs. 3 wirkungslos; die Vermarktung neuer Arten ist nach
-    Abs. 2 stets unzulässig. -/
+    * Disclaimer-Klauseln sind nach Abs. 1 UAbs. 3 wirkungslos (`vertraglicheDisclaimerKlausel`
+      hat keinen Einfluss); die Vermarktung neuer Arten ist nach Abs. 2 stets unzulässig.
+    * „Unbeschadet konzerninterner Beziehungen“ in Abs. 1 UAbs. 2 neutralisiert lediglich die
+      Akquise-Zurechnung (`.offen`), ersetzt aber niemals das Erfordernis des ausschließlich
+      eigenen Betreibens (rein konzerninterne Dienste deckt ohnehin Art. 2 Abs. 2 Buchst. a ab). -/
 def reverseSolicitationZulaessigArt61 (s : ReverseSolicitationSachverhalt) : Ergebnis :=
   if s.vermarktungNeuerArten then .nein
-  else if s.konzerninterneBeziehung then .ja
   else
-    -- Art. 61 Abs. 1 UAbs. 2–3: Jede Akquise in der Union schließt Reverse Solicitation zwingend aus,
-    -- ungeachtet etwaiger Vertragsklauseln oder Disclaimer (`vertraglicheDisclaimerKlausel` hat keinen Einfluss).
-    ergebnisUnd s.ausschliesslichEigenesBetreiben (ergebnisNicht s.akquiseOderWerbungInUnion)
+    ergebnisUnd s.ausschliesslichEigenesBetreiben
+      (if s.konzerninterneBeziehung then .offen else ergebnisNicht s.akquiseOderWerbungInUnion)
 
 /-! ## 3. Art. 67 & Anhang IV: Eigenmittelanforderungen & Sprachdivergenz Art. 67 Abs. 2 -/
 
@@ -492,12 +574,16 @@ def mindestkapitalFuerDienste (dienste : List KryptoDienstleistung) : Nat :=
   dienste.foldl (fun acc d => max acc (mindestkapitalEuro (klasseFuerDienst d))) 0
 
 /-- Auslegungslesart zur gravierenden Übersetzungsabweichung in Art. 67 Abs. 2
-    (EN „have not been in business for one year“ vs. DE „ein Jahr lang nicht tätig gewesen sind“ /
-    FR „sont restés sans activité pendant un an“). -/
+    (ES „durante un período inferior a un año“, NL „nog geen jaar actief“, EN „have not been in
+    business for one year“ vs. DE „ein Jahr lang nicht tätig gewesen sind“ / FR „sont restés sans
+    activité pendant un an“; Gleichrangigkeit aller Amtssprachen nach EuGH C-283/81 *CILFIT*,
+    Rn. 18; C-219/95 P *Ferriere Nord*, Rn. 15). -/
 inductive LesartArt67Abs2 where
-  /-- Maßgebliche englische/systematische Lesart: CASP im ersten Geschäftsjahr (`monateAktiv < 12`). -/
-  | enNeugruendungUnter1Jahr
-  /-- Wörtliche DE/FR-Fassung: CASP war ab Tätigkeitsbeginn ein ganzes Jahr lang untätig (`monateUntaetig ≥ 12`). -/
+  /-- Systematisch-teleologische Lesart (gestützt durch ES/NL/EN/IT): CASP im ersten Geschäftsjahr
+      (`monateAktiv < 12`). -/
+  | systematischNeugruendungUnter1Jahr
+  /-- Wörtliche DE/FR-Fassung: CASP war ab Tätigkeitsbeginn ein ganzes Jahr lang untätig
+      (`monateUntaetig ≥ 12`). -/
   | deFrWortlautUntaetig1Jahr
 deriving DecidableEq, Repr
 
@@ -505,7 +591,7 @@ deriving DecidableEq, Repr
 def nutztProjizierteGemeinkostenArt67Abs2 (lesart : LesartArt67Abs2)
     (monateAktivSeitBeginn monateUntaetigSeitBeginn : Nat) : Bool :=
   match lesart with
-  | .enNeugruendungUnter1Jahr => monateAktivSeitBeginn < 12
+  | .systematischNeugruendungUnter1Jahr => monateAktivSeitBeginn < 12
   | .deFrWortlautUntaetig1Jahr => monateUntaetigSeitBeginn ≥ 12
 
 /-- Prüft die aufsichtsrechtlichen Sicherheitsvorkehrungen nach Art. 67 Abs. 1 exakt ohne Rundung:
@@ -541,9 +627,12 @@ inductive MicaAkteurFuerDora where
   | emtEmittentKreditinstitut
   /-- EMT-Emittent als E-Geld-Institut → DORA Art. 2 Abs. 1 Buchst. d. -/
   | emtEmittentEGeldInstitut
-  /-- Nach Art. 16 Abs. 2 ausgenommener ART-Emittent (ohne Art.-21-Zulassung) → NICHT in DORA Art. 2 Abs. 1! -/
+  /-- Nach Art. 16 Abs. 2 von der Zulassung ausgenommener ART-Emittent: die Emittenteneigenschaft
+      bleibt bestehen, weshalb Art. 2 Abs. 1 Buchst. f DORA („… zugelassen sind, und Emittenten
+      wertreferenzierter Token“) nach seinem Wortlaut auch diesen Emittenten erfasst (allenfalls
+      DORA Art. 46 wirft eine Auslegungsfrage auf). -/
   | ausgenommenerArtEmittentArt16Abs2
-  /-- Reiner Anbieter eines Titel-II-Kryptowerts (kein CASP/ART/EMT) → NICHT in DORA Art. 2 Abs. 1! -/
+  /-- Reiner Anbieter eines Titel-II-Kryptowerts (kein CASP/ART/EMT) → nicht in DORA Art. 2 Abs. 1. -/
   | reinerTitelIIAnbieter
 deriving DecidableEq, Repr
 
@@ -553,7 +642,7 @@ def zuDoraKategorie : MicaAkteurFuerDora → Option EuLawLean.DORA.Finanzunterne
   | .zugelassenerArtEmittent => some .kryptoDienstleisterOderArtEmittent
   | .emtEmittentKreditinstitut => some .kreditinstitut
   | .emtEmittentEGeldInstitut => some .eGeldInstitut
-  | .ausgenommenerArtEmittentArt16Abs2 => none
+  | .ausgenommenerArtEmittentArt16Abs2 => some .kryptoDienstleisterOderArtEmittent
   | .reinerTitelIIAnbieter => none
 
 /-- Maßgeblicher MiCA-Titel des Akteurs für den zeitlichen Vergleich mit DORA (Art. 64 DORA: `20250117`). -/
@@ -725,43 +814,49 @@ def nationalesHoechstmassErfuelltArt111JurPerson (kat : SanktionsKategorieArt111
   1000 * nationalesMaximumEuro ≥ mindestHoechstbusseJurPersonPromille kat * umsatzEuro &&
   nationalesMaximumEuro ≥ gewinnMultiplikatorArt111 kat * erzielterGewinnEuro
 
-/-- Stichtage in Art. 111 Abs. 1 UAbs. 2 vs. UAbs. 3 (nach Berichtigung `32023R1114R(03)`):
-    Strafrechts-Opt-out-Stichtag verblieb bei `20240630`, Mitteilungsfrist verschoben auf `20250630`. -/
-def art111StrafrechtsOptOutStichtag : DatumZahl := 20240630
-def art111MitteilungsFristBerichtigt : DatumZahl := 20250630
-
-/-- Cross-Act-Status von MiCA in Anhang I der Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`):
-    MiCA ist nicht in Anhang I aufgenommen (`AnhangIStatus.nichtInAnhangI`). -/
-def micaStatusInVerbandsklagenAnhangI : EuLawLean.Verbandsklagen.AnhangIStatus :=
-  .nichtInAnhangI
-
 /-! ## 8. Formale Beweise, Grenzwerte & Cross-Act-Theoreme -/
 
-/-- Art. 60 Abs. 1–6: Asymmetrische Reichweite des Notifizierungsprivilegs —
-    Kreditinstitute decken alle 10 Dienste ab; Wertpapierfirmen decken 9 Dienste ab, **nicht** aber
-    Transferdienstleistungen; E-Geld-Institute nur Verwahrung/Transfer für **eigene** EMT;
-    AIFM (nicht OGAW) decken Annahme/Übermittlung; Marktbetreiber nur Handelsplattformen. -/
+/-- Art. 60 Abs. 1–6: Asymmetrische Reichweite des Notifizierungsprivilegs inkl. 40-Arbeitstage-Frist
+    und Erlaubnisumfang nach MiFID II, OGAW-RL und AIFM-RL:
+    1. Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h) können **niemals** Transferdienstleistungen
+       (Art. 3 Abs. 1 Nr. 16 Buchst. j) notifizieren — unabhängig von Erlaubnisumfang und Frist.
+    2. Für andere Dienste deckt das Notifizierungsprivileg einer Wertpapierfirma nur diejenigen
+       Dienste ab, für die sie nach MiFID II eigens zugelassen ist (z. B. Verwahrung `true`,
+       Handelsplattform ohne entsprechende Erlaubnis `false`), und erst ab `40` Arbeitstagen
+       Vorabmitteilung (`39` → `false`, `40` → `true`).
+    3. Kreditinstitute decken alle 10 Dienste ab; E-Geld-Institute nur Verwahrung/Transfer für
+       **eigene** EMT; AIFM (nicht OGAW) decken Annahme/Übermittlung; Marktbetreiber nur Handelsplattformen. -/
 theorem art60_notifizierungsprivileg_grenzen :
-    notifizierungArt60Abgedeckt .kreditinstitut .transferdienstleistung = true ∧
-    notifizierungArt60Abgedeckt .wertpapierfirma .verwahrungUndVerwaltung = true ∧
-    notifizierungArt60Abgedeckt .wertpapierfirma .transferdienstleistung = false ∧
-    notifizierungArt60Abgedeckt (.eGeldInstitut true) .transferdienstleistung = true ∧
-    notifizierungArt60Abgedeckt (.eGeldInstitut false) .transferdienstleistung = false ∧
-    notifizierungArt60Abgedeckt (.ogawOderAifm true) .annahmeUndUebermittlung = true ∧
-    notifizierungArt60Abgedeckt (.ogawOderAifm false) .annahmeUndUebermittlung = false ∧
-    notifizierungArt60Abgedeckt .marktbetreiber .betriebHandelsplattform = true ∧
-    notifizierungArt60Abgedeckt .marktbetreiber .verwahrungUndVerwaltung = false := by
-  decide
+    let nurVerwahrung : KryptoDienstleistung → Bool := fun d => d == .verwahrungUndVerwaltung
+    let alleErlaubt : KryptoDienstleistung → Bool := fun _ => true
+    (∀ erlaubnis tage, notifizierungArt60Abgedeckt .wertpapierfirma erlaubnis tage .transferdienstleistung = false) ∧
+    notifizierungArt60Abgedeckt .kreditinstitut alleErlaubt 40 .transferdienstleistung = true ∧
+    notifizierungArt60Abgedeckt .kreditinstitut alleErlaubt 39 .transferdienstleistung = false ∧
+    notifizierungArt60Abgedeckt .wertpapierfirma nurVerwahrung 40 .verwahrungUndVerwaltung = true ∧
+    notifizierungArt60Abgedeckt .wertpapierfirma nurVerwahrung 40 .betriebHandelsplattform = false ∧
+    notifizierungArt60Abgedeckt (.eGeldInstitut true) alleErlaubt 40 .transferdienstleistung = true ∧
+    notifizierungArt60Abgedeckt (.eGeldInstitut false) alleErlaubt 40 .transferdienstleistung = false ∧
+    notifizierungArt60Abgedeckt (.ogawOderAifm true) alleErlaubt 40 .annahmeUndUebermittlung = true ∧
+    notifizierungArt60Abgedeckt (.ogawOderAifm false) alleErlaubt 40 .annahmeUndUebermittlung = false ∧
+    notifizierungArt60Abgedeckt .marktbetreiber alleErlaubt 40 .betriebHandelsplattform = true ∧
+    notifizierungArt60Abgedeckt .marktbetreiber alleErlaubt 40 .verwahrungUndVerwaltung = false := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro erlaubnis tage
+    simp [notifizierungArt60Abgedeckt]
+  all_goals decide
 
 /-- Art. 61 Abs. 1–2 (Reverse Solicitation): Disclaimer-Klauseln können eine Akquise in der Union
     niemals heilen; die Vermarktung neuer Arten von Kryptowerten/Diensten ist stets verboten;
-    bei unklarer Eigeninitiative bleibt das Ergebnis ehrlich `.offen`. -/
+    bei unklarer Eigeninitiative bleibt das Ergebnis ehrlich `.offen`; und der Konzernvorbehalt in
+    Abs. 1 UAbs. 2 neutralisiert nur die Akquise-Zurechnung (`.offen`), ersetzt aber niemals das
+    Erfordernis des ausschließlich eigenen Betreibens (`⟨.nein, .ja, true, false, false⟩ = .nein`). -/
 theorem art61_reverse_solicitation_und_disclaimer_unwirksam :
     reverseSolicitationZulaessigArt61 ⟨.ja, .nein, false, false, false⟩ = .ja ∧
     reverseSolicitationZulaessigArt61 ⟨.ja, .ja, false, true, false⟩ = .nein ∧
     reverseSolicitationZulaessigArt61 ⟨.ja, .nein, false, false, true⟩ = .nein ∧
     reverseSolicitationZulaessigArt61 ⟨.offen, .nein, false, false, false⟩ = .offen ∧
-    reverseSolicitationZulaessigArt61 ⟨.nein, .ja, true, false, false⟩ = .ja := by
+    reverseSolicitationZulaessigArt61 ⟨.nein, .ja, true, false, false⟩ = .nein ∧
+    reverseSolicitationZulaessigArt61 ⟨.ja, .ja, true, false, false⟩ = .offen := by
   decide
 
 /-- Art. 67 Abs. 1 & Anhang IV: Beidseitige Eigenmittel-Grenzbeweise für Klasse 1 (`50 000 EUR`),
@@ -778,30 +873,38 @@ theorem art67_und_anhangIV_eigenmittel_grenzen :
     versicherungsPoliceKonformArt67Abs5 ⟨true, 12, 89, true⟩ = false := by
   decide
 
-/-- Art. 67 Abs. 2 (Schwere Übersetzungsabweichung DE/FR vs. EN):
+/-- Art. 67 Abs. 2 (Schwere Übersetzungsabweichung DE/FR vs. systematische Lesart / ES/NL/EN/IT):
     Für ein neu gegründetes, seit 6 Monaten aktiv tätiges CASP (`monateAktiv = 6`, `monateUntaetig = 0`)
-    bejaht die englische Fassung („have not been in business for one year“) die Prognoseberechnung,
-    während der wörtliche DE/FR-Text („ein Jahr lang nicht tätig gewesen sind“ / „restés sans
-    activité pendant un an“) sie verneint. -/
+    bejaht die systematische Lesart (gestützt durch ES „inferior a un año“, NL „nog geen jaar actief“,
+    EN „have not been in business for one year“; Gleichrangigkeit der Amtssprachen nach EuGH C-283/81
+    *CILFIT*, Rn. 18; C-219/95 P *Ferriere Nord*, Rn. 15) die Prognoseberechnung, während der
+    wörtliche DE/FR-Text („ein Jahr lang nicht tätig gewesen sind“ / „restés sans activité pendant
+    un an“) sie verneint. -/
 theorem art67_abs2_sprachdivergenz_neugruendung :
     ∃ monateAktiv monateUntaetig : Nat,
-      nutztProjizierteGemeinkostenArt67Abs2 .enNeugruendungUnter1Jahr monateAktiv monateUntaetig = true ∧
+      nutztProjizierteGemeinkostenArt67Abs2 .systematischNeugruendungUnter1Jahr monateAktiv monateUntaetig = true ∧
       nutztProjizierteGemeinkostenArt67Abs2 .deFrWortlautUntaetig1Jahr monateAktiv monateUntaetig = false := by
   exact ⟨6, 0, rfl, rfl⟩
 
-/-- Art. 68 Abs. 7–8 & Cross-Act-Brücke zu `EuLawLean.DORA`:
-    1. Zugelassene CASP und ART-Emittenten sind Finanzunternehmen i. S. d. Art. 2 Abs. 1 Buchst. f
-       DORA; ausgenommene Art.-16-Abs.-2-ART-Emittenten nicht.
+/-- Art. 68 Abs. 7–8, Art. 34 Abs. 10–11 & Cross-Act-Brücke zu `EuLawLean.DORA`:
+    1. Zugelassene CASP und ART-Emittenten (einschließlich nach Art. 16 Abs. 2 von der Zulassung
+       ausgenommener ART-Emittenten nach dem Wortlaut des Art. 2 Abs. 1 Buchst. f DORA) gehören zur
+       DORA-Kategorie `.kryptoDienstleisterOderArtEmittent`, reine Titel-II-Anbieter nicht (`none`).
     2. Zwischen dem `30. 12. 2024` und dem `16. 1. 2025` (18 Tage) galt Titel V MiCA bereits,
        während DORA erst ab dem `17. 1. 2025` (`EuLawLean.DORA.geltungsbeginnDatum`) anwendbar war;
-       für ART-Emittenten dauerte diese Verweislücke sogar vom `30. 6. 2024` bis `16. 1. 2025`. -/
+       für ART-Emittenten bestand dieser erledigte Verweisungsvorlauf vom `30. 6. 2024` bis zum
+       `16. 1. 2025`. -/
 theorem art68_abs7_cross_act_dora_bruecke :
     zuDoraKategorie .zugelassenerCasp = some .kryptoDienstleisterOderArtEmittent ∧
-    zuDoraKategorie .ausgenommenerArtEmittentArt16Abs2 = none ∧
+    zuDoraKategorie .zugelassenerArtEmittent = some .kryptoDienstleisterOderArtEmittent ∧
+    zuDoraKategorie .ausgenommenerArtEmittentArt16Abs2 = some .kryptoDienstleisterOderArtEmittent ∧
+    zuDoraKategorie .reinerTitelIIAnbieter = none ∧
     inMicaDoraZeitversatzLuecke .zugelassenerCasp 20241230 = true ∧
     inMicaDoraZeitversatzLuecke .zugelassenerCasp 20250116 = true ∧
     inMicaDoraZeitversatzLuecke .zugelassenerCasp 20250117 = false ∧
     inMicaDoraZeitversatzLuecke .zugelassenerArtEmittent 20240630 = true ∧
+    inMicaDoraZeitversatzLuecke .zugelassenerArtEmittent 20250116 = true ∧
+    inMicaDoraZeitversatzLuecke .zugelassenerArtEmittent 20250117 = false ∧
     EuLawLean.DORA.geltungsbeginnDatum = 20250117 := by
   decide
 
@@ -838,9 +941,8 @@ theorem art86_marktmissbrauch_primarmarkt_luecke_und_otc :
 
 /-- Art. 111 Abs. 2–5: Exakte Umsatz-Kipppunkte aller fünf Sanktionsstufen für juristische Personen
     ohne Rundungsverlust (Titel III/IV `12,5 %` kippt bei `40 Mio. EUR`, Titel V `5 %` und Art. 89–92
-    `15 %` bei `100 Mio. EUR`, Art. 88 `2 %` bei `125 Mio. EUR`, Titel II `3 %` bei `166 666 667 EUR`)
-    sowie Nachweis des Stichtagsbruchs nach Berichtigung `32023R1114R(03)` (`20240630 < 20241230 < 20250630`). -/
-theorem art111_sanktionen_kipppunkte_und_stichtagsbruch :
+    `15 %` bei `100 Mio. EUR`, Art. 88 `2 %` bei `125 Mio. EUR`, Titel II `3 %` bei `166 666 667 EUR`). -/
+theorem art111_sanktionen_kipppunkte :
     umsatzSchwelleDominiertFixbetrag .titelIII_ART 40_000_000 = false ∧
     umsatzSchwelleDominiertFixbetrag .titelIII_ART 40_000_001 = true ∧
     umsatzSchwelleDominiertFixbetrag .titelV_CASP 100_000_000 = false ∧
@@ -854,26 +956,23 @@ theorem art111_sanktionen_kipppunkte_und_stichtagsbruch :
     nationalesHoechstmassErfuelltArt111JurPerson .titelIII_ART 80_000_000 0 10_000_000 = true ∧
     nationalesHoechstmassErfuelltArt111JurPerson .titelIII_ART 80_000_000 0 9_999_999 = false ∧
     nationalesHoechstmassErfuelltArt111JurPerson .titelVI_Art89Bis92 10_000_000 10_000_000 30_000_000 = true ∧
-    nationalesHoechstmassErfuelltArt111JurPerson .titelVI_Art89Bis92 10_000_000 10_000_000 29_999_999 = false ∧
-    art111StrafrechtsOptOutStichtag < geltungsbeginnAllgemeinDatum ∧
-    geltungsbeginnAllgemeinDatum < art111MitteilungsFristBerichtigt := by
+    nationalesHoechstmassErfuelltArt111JurPerson .titelVI_Art89Bis92 10_000_000 10_000_000 29_999_999 = false := by
   decide
 
-/-- Cross-Act-Brücken zu `EuLawLean.DSGVO` und `EuLawLean.Verbandsklagen`:
-    1. Bei schweren Marktmissbrauchsverstößen (Art. 89–92) übersteigt MiCAs umsatzbezogene
-       Mindest-Höchstgrenze (`15 %`) die schwerste DSGVO-Stufe (`4 %` nach Art. 83 Abs. 5) um das
-       Dreidreiviertelfache — bei einem Unternehmen mit `1 Mrd. EUR` Umsatz verlangt MiCA
-       mindestens `150 Mio. EUR`, während DSGVO Art. 83 Abs. 5 bei `40 Mio. EUR` deckelt.
-    2. Während die DSGVO (`Nr. (56)`) und die VRRL (`Nr. (37)`) in Anhang I der Verbandsklagen-RL
-       stehen, ist MiCA nicht in Anhang I aufgenommen. -/
-theorem art111_cross_act_dsgvo_und_verbandsklagen :
+/-- Cross-Act-Vergleich zu `EuLawLean.DSGVO` und flankierenden Anhang-I-Rechtsakten der
+    Verbandsklagen-RL (`EuLawLean.Verbandsklagen`):
+    Bei schweren Marktmissbrauchsverstößen (Art. 89–92) liegt MiCAs umsatzbezogene Mindest-Höchstgrenze
+    (`15 %`) über der obersten DSGVO-Stufe (`4 %` nach Art. 83 Abs. 5) — bei `1 Mrd. EUR` Umsatz
+    verlangt MiCA mindestens `150 Mio. EUR`, während DSGVO Art. 83 Abs. 5 bei `40 Mio. EUR` deckelt.
+    Das Fehlen der MiCA in Anhang I der Verbandsklagen-RL ist als Quellenbefund (`B2`) im Dateikopf
+    dokumentiert; DSGVO (`Nr. (56)`) und VRRL (`Nr. (37)`) sind direkt in Anhang I gelistet. -/
+theorem art111_cross_act_dsgvo_vergleich :
     nationalesHoechstmassErfuelltArt111JurPerson .titelVI_Art89Bis92 1_000_000_000 0 150_000_000 = true ∧
     nationalesHoechstmassErfuelltArt111JurPerson .titelVI_Art89Bis92 1_000_000_000 0 40_000_000 = false ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 40_000_000 1_000_000_000 = true ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 40_000_001 1_000_000_000 = false ∧
     EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .dsgvo_2016_679 = .direktInAnhangI 56 ∧
-    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .verbraucherrechte_2011_83 = .direktInAnhangI 37 ∧
-    micaStatusInVerbandsklagenAnhangI = .nichtInAnhangI := by
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .verbraucherrechte_2011_83 = .direktInAnhangI 37 := by
   decide
 
 end EuLawLean.MiCA
