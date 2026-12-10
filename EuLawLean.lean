@@ -76,3 +76,6 @@ import EuLawLean.CRA.MarktueberwachungUndSanktionen
 import EuLawLean.KlauselRL.GeltungUndKontrolle
 import EuLawLean.KlauselRL.MissbraeuchlichkeitUndAnhang
 import EuLawLean.KlauselRL.UnverbindlichkeitUndSanktionen
+import EuLawLean.DORA.GeltungUndVerhaeltnismaessigkeit
+import EuLawLean.DORA.RisikoUndVorfallmeldung
+import EuLawLean.DORA.DrittparteienUndCTPP
