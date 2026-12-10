@@ -1,0 +1,26 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "EuLawLean --wfail"
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Quellen prüfen (alle Dateien importiert, kein Umgehen des Kernels)
+        run: verify/check_sources.sh
+      - name: Axiome aller Deklarationen prüfen
+        run: lake env lean verify/Axioms.lean
+      - name: Zitate wörtlich gegen die Auszüge prüfen
+        run: python3 tools/check_quotes.py
+      - name: Auszüge gegen das Quellenmanifest prüfen
+        run: python3 tools/fetch_cellar.py --check
