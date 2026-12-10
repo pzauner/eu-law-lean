@@ -109,3 +109,6 @@ import EuLawLean.GPSR.RueckrufUndRechtsbehelfe
 import EuLawLean.PSD2.GeltungUndZugang
 import EuLawLean.PSD2.AutorisierungUndHaftung
 import EuLawLean.PSD2.SicherheitUndDurchsetzung
+import EuLawLean.ePrivacy.GeltungUndVertraulichkeit
+import EuLawLean.ePrivacy.DatenUndSicherheit
+import EuLawLean.ePrivacy.DirektwerbungUndDurchsetzung
