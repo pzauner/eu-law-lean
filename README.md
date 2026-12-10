@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **158 verifizierte Befunde** über alle 31 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 121 · `W1`: 34; `B1`: 127 Lean-bewiesen, `B2`: 31 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **164 verifizierte Befunde** über alle 32 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 125 · `W1`: 36; `B1`: 131 Lean-bewiesen, `B2`: 33 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-142](BEFUNDE.md#eu-bef-142) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-146](BEFUNDE.md#eu-bef-146) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -61,6 +61,8 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **158 verifizierte Be
 | Verbandsklagen-Richtlinie (RL (EU) 2020/1828) | Konsolidierte Fassung ab 2. 8. 2026 (`02020L1828-20260802`) & Erstfassung (`32020L1828`) | Art. 1–13, 15–24 & Anhang I (qualifizierte Einrichtungen Art. 4 & 5-Jahres-Überprüfung, Unterlassung & 2-Wochen-Konsultation Art. 8, Abhilfe & Opt-in/Opt-out inkl. Drittstaat Art. 9, Drittfinanzierungskontrolle Art. 10, Vergleiche Art. 11, Kostenteilung Art. 12, Verjährungshemmung & Stichtagsspaltung Art. 16/22, Anhang-I-Zeitachse 2023–2028 & Fünfachs-Nummernkollision sowie P2B-Art.-14-Brücke) |
 
 | E-Commerce-Richtlinie (RL 2000/31/EG) | Konsolidierte Post-DSA-Fassung ab 17. 2. 2024 (`02000L0031-20240217`) & Erstfassung (`32000L0031`) | Art. 1–11, 16–22 & Anhang (Dienst der Informationsgesellschaft, Herkunftslandprinzip & 8 Anhang-Ausnahmen mit Rom-I-/Verbraucherrechte-Brücke, Abweichungsverfahren *Google Ireland* C-376/22 & C-662/22, Impressum *deutsche internet versicherung* C-298/07, Art. 7/13 ePrivacy & Verbandsklagen Anhang I Nr. (6), reine E-Mail-Ausnahme Art. 10 Abs. 4 / 11 Abs. 3, DSA-Stichtagsumschlag Art. 89 am 16./17. 2. 2024) |
+
+| NIS-2-Richtlinie (RL (EU) 2022/2555) | Konsolidierte Fassung 27. 12. 2022 inkl. Berichtigung ABl. L vom 22. 12. 2023 (`02022L2555-20221227`) & Erstfassung (`32022L2555`) | Art. 1–6, 20–21, 23, 26–28, 30–36, 41–45 & Anhänge I–II (wesentliche/wichtige Einrichtungen & Drittkategorie Domänennamen-Registrare, Art. 2 Abs. 8 Teilbefreiung & Abs. 10 Doppelbefreiung mit DORA Art. 2 Abs. 4, Governance Art. 20, 10 Mindestmaßnahmen, Meldepflichten 24h/72h/1 Monat inkl. eIDAS/CRA/DSGVO/DORA, Aufsichtsasymmetrie, 10/7 Mio. EUR bzw. 2/1,4 %-Bußen & einseitiges *Ne bis in idem* Art. 35) |
 
 Laufende Erweiterungen und Vertiefungen stehen als Draft-PRs oder Issues im Repo.
 

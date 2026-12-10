@@ -100,3 +100,6 @@ import EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich
 import EuLawLean.ECommerce.GeltungUndHerkunftsland
 import EuLawLean.ECommerce.InformationUndWerbung
 import EuLawLean.ECommerce.VertragsschlussUndDsaAbgrenzung
+import EuLawLean.NIS2.GeltungUndEinrichtungen
+import EuLawLean.NIS2.RisikoUndMeldepflichten
+import EuLawLean.NIS2.AufsichtUndSanktionen
