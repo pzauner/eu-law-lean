@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **63 verifizierte Befunde** über alle 17 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 49 · `W1`: 11; `B1`: 53 Lean-bewiesen, `B2`: 10 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **69 verifizierte Befunde** über alle 18 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 54 · `W1`: 12; `B1`: 58 Lean-bewiesen, `B2`: 11 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-057](BEFUNDE.md#eu-bef-057) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-062](BEFUNDE.md#eu-bef-062) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -39,8 +39,9 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **63 verifizierte Bef
 | Rom-II-VO (EG) Nr. 864/2007 | ABl. L 199 vom 31. 7. 2007 (`32007R0864`) | Art. 1–14, 16–18, 23–24, 26, 29–32 (Geltung, Dänemark, *Homawoo*-Stichtag, Delikt, Produkthaftung, Wettbewerb/Kartell, Umwelt, IP, Arbeitskampf, Kapitel III, Rechtswahl & Schranken, Eingriffsnormen, Renvoi, Ordre public) |
 | Rom-I-VO (EG) Nr. 593/2008 | Konsolidierte Fassung 24. 7. 2008 (`02008R0593-20080724`) u. ABl. L 177/6 (`32008R0593`) | Art. 1–9, 19–21, 28–29 (Geltung, Dänemark-Spaltung, Rechtswahl & Binnen-/Unionsfallschranke, objektive Anknüpfung & Ferienmiete, Beförderung, Verbraucher inkl. *Alpenhof*, Versicherungen & Pflichtversicherung, Arbeitsverträge, Eingriffsnormen *Nikiforidis*, gewöhnlicher Aufenthalt, Renvoi, Ordre public, Stichtagsberichtigung) |
 | Verbraucherrechte-RL 2011/83/EU | Konsolidierte Fassung 27. 9. 2026 (`02011L0083-20260927`) u. ABl. L 304/64 (`32011L0083`) | Art. 2–4, 6–11a, 13–18, 20, 22, 25 (Verbraucher & Dual-Use *Gruber*/*YYY*, Datenbezahlung, 50-EUR-Grenze, Finanzdienstleistungen & Button-Lösung, 14/30-Tage-Widerruf, Art. 11a Widerrufsfunktion, Art. 16a/16b, Rückabwicklung & Ausnahmen inkl. *slewo*, Lieferfrist, Gefahrübergang) |
+| Produkthaftungs-RL (EU) 2024/2853 | Konsolidierte Fassung 18. 11. 2024 inkl. C1 (`02024L2853-20241118`), ABl. L 2024/2853 (`32024L2853`) u. RL 85/374/EWG (`31985L0374`) | Art. 2–13, 15–18, 21–22 (Stichtag 8./9. 12. 2026 & Altprodukte bis 2036, Software/FOSS-Grenze, Sach- & Datenschäden, Fehlerhaftigkeit & Herstellerkontrolle, Haftungskaskade inkl. Drittlands-Direktversand & Plattform, Offenlegung & Beweisvermutungen, Entwicklungsrisiko & Art. 18, 3-/10-/25-Jahres-Fristen) |
 
-Als Nächstes geplant: Produkthaftungs-RL (`RL (EU) 2024/2853`). Offene Pakete stehen als Draft-PRs oder
+Als Nächstes geplant: Brüssel-Ia-VO (`VO (EU) Nr. 1215/2012`), Cyber Resilience Act (`VO (EU) 2024/2847`), Warenkauf-RL (`RL (EU) 2019/771`) und Digitale-Inhalte-RL (`RL (EU) 2019/770`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
 ## Prüfungen

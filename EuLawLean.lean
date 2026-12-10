@@ -58,3 +58,6 @@ import EuLawLean.RomI.SchutzvertraegeUndEingriff
 import EuLawLean.Verbraucherrechte.GeltungUndInformation
 import EuLawLean.Verbraucherrechte.Widerrufsrecht
 import EuLawLean.Verbraucherrechte.FolgenUndAusnahmen
+import EuLawLean.Produkthaftung.GeltungUndFehler
+import EuLawLean.Produkthaftung.HaftungUndBeweislast
+import EuLawLean.Produkthaftung.AusschlussUndFristen
