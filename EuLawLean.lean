@@ -82,3 +82,6 @@ import EuLawLean.DORA.DrittparteienUndCTPP
 import EuLawLean.Verbraucherkredit.GeltungUndAusnahmen
 import EuLawLean.Verbraucherkredit.KreditwuerdigkeitUndWerbung
 import EuLawLean.Verbraucherkredit.WiderrufUndRueckzahlung
+import EuLawLean.UGP.GeltungUndGeneralklausel
+import EuLawLean.UGP.IrrefuehrungUndGreenwashing
+import EuLawLean.UGP.RechtsbehelfeUndSanktionen
