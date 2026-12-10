@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **49 verifizierte Befunde** über alle 15 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 39 · `W1`: 7; `B1`: 42 Lean-bewiesen, `B2`: 7 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **56 verifizierte Befunde** über alle 16 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 44 · `W1`: 9; `B1`: 48 Lean-bewiesen, `B2`: 8 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-047](BEFUNDE.md#eu-bef-047) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus- und Schiff-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-052](BEFUNDE.md#eu-bef-052) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -37,8 +37,9 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **49 verifizierte Bef
 | Datenschutz-Grundverordnung (DSGVO, VO (EU) 2016/679) | Konsolidierte Fassung 4. 5. 2016 (`02016R0679-20160504`) u. ABl. L 119/1 (`32016R0679`) | Art. 2–3, 12, 15–18, 20–22, 82–83, 99 (Anwendung & Haushaltsausnahme, Fristen & Entgelt, Auskunft/Berichtigung/Löschung/Sperrung/Übertragbarkeit/Widerspruch, Art. 22 *SCHUFA*, Haftung & 10/20 Mio. EUR vs. 2/4 %-Bußgeldrahmen, Art. 83 Abs. 3 Lesarten) |
 | Data Act / Datenverordnung (VO (EU) 2023/2854) | Konsolidierte Fassung 22. 12. 2023 (`02023R2854-20231222`) u. ABl. L 2023/2854 (`32023R2854`) | Art. 1, 3–9, 12–13, 23–25, 29, 31, 34, 50 (Access by Design, B2C/B2B-Datenzugang, DMA-Torwächter-Ausschluss, KMU-Schwellen, FRAND & KMU-Kostenobergrenze, schwarze/graue Klauselliste, Cloud-Wechselfristen & Entgeltabbau) |
 | Rom-II-VO (EG) Nr. 864/2007 | ABl. L 199 vom 31. 7. 2007 (`32007R0864`) | Art. 1–14, 16–18, 23–24, 26, 29–32 (Geltung, Dänemark, *Homawoo*-Stichtag, Delikt, Produkthaftung, Wettbewerb/Kartell, Umwelt, IP, Arbeitskampf, Kapitel III, Rechtswahl & Schranken, Eingriffsnormen, Renvoi, Ordre public) |
+| Rom-I-VO (EG) Nr. 593/2008 | Konsolidierte Fassung 24. 7. 2008 (`02008R0593-20080724`) u. ABl. L 177/6 (`32008R0593`) | Art. 1–9, 19–21, 28–29 (Geltung, Dänemark-Spaltung, Rechtswahl & Binnen-/Unionsfallschranke, objektive Anknüpfung & Ferienmiete, Beförderung, Verbraucher inkl. *Alpenhof*, Versicherungen & Pflichtversicherung, Arbeitsverträge, Eingriffsnormen *Nikiforidis*, gewöhnlicher Aufenthalt, Renvoi, Ordre public, Stichtagsberichtigung) |
 
-Als Nächstes geplant: Rom-I-VO (`(EG) Nr. 593/2008`), Produkthaftungs-RL (`RL (EU) 2024/2853`) und Verbraucherrechte-RL (`2011/83/EU`). Offene Pakete stehen als Draft-PRs oder
+Als Nächstes geplant: Produkthaftungs-RL (`RL (EU) 2024/2853`) und Verbraucherrechte-RL (`2011/83/EU`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
 ## Prüfungen
