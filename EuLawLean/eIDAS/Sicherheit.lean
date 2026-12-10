@@ -177,6 +177,12 @@ theorem qualifiziert_strenger (z : Vorfallzeiten)
 example : rechtzeitig (nis2Meldepflicht true) ⟨0, 48⟩ = .nein := by decide
 example : rechtzeitig (nis2Meldepflicht false) ⟨0, 48⟩ = .offen := by decide
 
+/-- Beidseitige Grenzfälle nach NIS-2 Art. 23 Abs. 4: 24 Stunden (VDA) und 72 Stunden (sonstige). -/
+example : rechtzeitig (nis2Meldepflicht true) ⟨0, 24⟩ = .offen := by decide
+example : rechtzeitig (nis2Meldepflicht true) ⟨0, 25⟩ = .nein := by decide
+example : rechtzeitig (nis2Meldepflicht false) ⟨0, 72⟩ = .offen := by decide
+example : rechtzeitig (nis2Meldepflicht false) ⟨0, 73⟩ = .nein := by decide
+
 /-- Grenzfall: genau 24 volle Stunden nach Kenntnis. Die Höchstfrist ist nicht überschritten;
     ob unverzüglich gemeldet wurde, bleibt offen. -/
 example : rechtzeitig (eidasMeldepflicht false) ⟨5, 29⟩ = .offen := by decide

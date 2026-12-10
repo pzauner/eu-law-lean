@@ -224,6 +224,7 @@ example : pruefungUeberfaellig 23 = .nein := by decide
 example : pruefungUeberfaellig 24 = .offen := by decide
 example : pruefungUeberfaellig 25 = .ja := by decide
 example : berichtsfristAbgelaufen 2 = .nein := by decide
+example : berichtsfristAbgelaufen 3 = .offen := by decide
 example : berichtsfristAbgelaufen 4 = .ja := by decide
 
 /-! ## Art. 13: Beweislast und Haftungsbeschränkung -/
