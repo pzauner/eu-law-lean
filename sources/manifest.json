@@ -1,5 +1,14 @@
 {
   "acts": {
+    "02008R0593-20080724": {
+      "extractLines": 389,
+      "extractSha256": "ff3a6f5f326376bfc46835db92689112f03f63c1b3254226ae40de05f5c99763",
+      "fetched": "2026-12-10T16:42:34Z",
+      "language": "de",
+      "rawSha256": "f669f6ec377a27e5c7dc7cf27536f49e9fe8942fb7b0fe1d5fe83755ba299004",
+      "resolved": "http://publications.europa.eu/resource/cellar/9041fafb-9049-4aa3-aec4-57b38719bac4.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/02008R0593-20080724"
+    },
     "02014R0910-20241018": {
       "extractLines": 1746,
       "extractSha256": "d123279d371dff221daf0de8df58a652eeed516a907991ed3e44bc97c082aa12",
@@ -64,6 +73,15 @@
       "rawSha256": "99d1878cef3ff457eeebb90cf8ee0ceeecf75cc62dd257d0db21effb52ba4d0f",
       "resolved": "http://publications.europa.eu/resource/cellar/0e830168-524b-43dd-b73d-a87d367c14ad.0004.02/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32007R0864"
+    },
+    "32008R0593": {
+      "extractLines": 388,
+      "extractSha256": "d728ab22b4bb3e4b3c25928ec9648ac4fd464040d776e893ebcc4aecee93e49f",
+      "fetched": "2026-12-10T16:17:30Z",
+      "language": "de",
+      "rawSha256": "1441dc19242db936c7d5ef810e4bc1a011c0e8abf9af6f55aedfce78ef91745a",
+      "resolved": "http://publications.europa.eu/resource/cellar/3db0a06f-cae9-433d-a229-dde3e68d6dc7.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32008R0593"
     },
     "32010R1177": {
       "extractLines": 450,

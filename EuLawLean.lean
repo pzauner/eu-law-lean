@@ -52,3 +52,6 @@ import EuLawLean.DataAct.CloudWechsel
 import EuLawLean.RomII.GeltungUndDelikt
 import EuLawLean.RomII.Sonderdelikte
 import EuLawLean.RomII.SonstigeUndRechtswahl
+import EuLawLean.RomI.GeltungUndRechtswahl
+import EuLawLean.RomI.ObjektiveAnknuepfung
+import EuLawLean.RomI.SchutzvertraegeUndEingriff
