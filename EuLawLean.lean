@@ -124,3 +124,6 @@ import EuLawLean.DSM.UrhebervertragsrechtUndFristen
 import EuLawLean.MiCA.GeltungUndTokenKategorien
 import EuLawLean.MiCA.ArtEmtUndReserven
 import EuLawLean.MiCA.CaspMarktmissbrauchUndDora
+import EuLawLean.Maschinen.GeltungUndHochrisiko
+import EuLawLean.Maschinen.AkteureUndKonformitaet
+import EuLawLean.Maschinen.MarktueberwachungUndSanktionen
