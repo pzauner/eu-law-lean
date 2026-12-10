@@ -17,11 +17,13 @@ Contributions in German or English are welcome.
 | Gesetz über digitale Märkte (EU) 2022/1925 | ABl. L 265 vom 12. 10. 2022 (nicht geändert) | Art. 2 Nr. 1 und 2, Art. 3 (Schwellenwerte, Benennung, Fristen), Art. 4, Pflichtenkatalog Art. 5 bis 7 mit Einzelregeln zu Art. 5 Abs. 2 und 3, Art. 6 Abs. 3, Art. 7 Abs. 2 und 5, Art. 8 Abs. 2, Art. 17 Abs. 4, Art. 18 Abs. 3, Art. 30, 31 (Obergrenzen) |
 | Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Art. 3, 4 bis 8, 11 bis 35, 37 bis 43 (Adressaten), 52, 74, 76, 92 (Anbieterstufen, Haftung, Schwellenwert und Benennung, Kleinunternehmen, Beschwerde, Sanktionsobergrenzen) |
 | Richtlinie über gemeinsame Vorschriften zur Förderung der Reparatur von Waren (EU) 2024/1799 | ABl. L 2024/1799 vom 10. 7. 2024 | Art. 1 Abs. 2–3, Art. 4 Abs. 1–3, 5 (Formular), Art. 5 Abs. 1, 3, 6–7 & Anhang II (Reparaturpflicht), Art. 6, Art. 7 Abs. 2–3, 5, Art. 9 Abs. 3, Art. 14 Abs. 1–2, Art. 16 Nr. 2 (Art. 10 Abs. 2a, 5a RL 2019/771), Art. 22, 24 |
+| Verpackungsverordnung / PPWR (EU) 2025/40 | ABl. L 2025/40 vom 22. 1. 2025 | Art. 5 Abs. 4–5 (Stoffe/PFAS), Art. 6 & Anhang II Tab. 3 (Recyclingstufen), Art. 7 (Rezyklat), Art. 10 Abs. 1, Art. 24–25 & Anhang V (Leerraum, Einwegformate), Art. 29, 32–33 (Wiederverwendung/Take-away), Art. 50 (Pfand), Art. 70 Abs. 3–4, Art. 71 |
 
-Als Nächstes geplant: eIDAS (Begriffe, Vertrauensdienste, EUDI-Wallet), DMA (Torwächter,
-Schwellenwerte, Pflichten), DSA (Anbieterstufen, sehr große Plattformen, Meldeverfahren),
-danach die Verpackungsverordnung (EU) 2025/40 und die Richtlinie (EU) 2024/1799 zum Recht auf
-Reparatur. Offene Pakete stehen als Draft-PRs oder Issues im Repo.
+Als Nächstes geplant: Umweltinformations-RL (`RL 2003/4/EG`), Fahrgastrechte
+(`VO (EU) 2021/782`, `VO (EG) 261/2004`, `VO (EU) 181/2011`, `VO (EU) 1177/2010`),
+Pauschalreisen (`RL (EU) 2015/2302`), sowie AI Act (`VO (EU) 2024/1689`), Data Act
+(`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
+Issues im Repo.
 
 ## Prüfungen
 
