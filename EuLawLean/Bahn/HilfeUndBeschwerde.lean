@@ -15,7 +15,10 @@ Modelliert:
   Mahlzeiten und Erfrischungen in angemessenem Verhältnis zur Wartezeit (Buchst. a), Hotel- oder
   anderweitige Unterkunftsgewährung samt Transfer bei notwendiger Übernachtung mit der
   **3-Nächte-Begrenzung** ausschließlich bei Umständen nach Art. 19 Abs. 10 (Buchst. b Satz 2)
-  sowie Beförderung von einem auf der Strecke blockierten Zug (Buchst. c).
+  sowie Beförderung von einem auf der Strecke blockierten Zug (Buchst. c); ergänzend
+  ausdrückliche Lesarten-Modellierung der **zeitlichen Auslösung** (Prognose vs. tatsächlich
+  verstrichene Abfahrts- oder Ankunftsverspätung) in Art. 20 Abs. 1–2 im Kontrast zu Art. 18
+  Abs. 1 (`LesartHilfeleistungsZeitpunktArt20Abs2`, `HilfeleistungsZeitpunktFall`).
 * Art. 21 Abs. 2, Art. 22 Abs. 2, Art. 23 Abs. 1 und Art. 24 Buchst. a, c und e:
   Beförderungsanspruch für Personen mit Behinderungen und Personen mit eingeschränkter Mobilität
   (PRM) **ohne Aufpreis** (Art. 21 Abs. 2 Satz 1), eng begrenzter Ablehnungs- und Begleitvorbehalt
@@ -194,6 +197,20 @@ def art33_3 : Zitat := zitat "32021R0782" "Art. 33 Abs. 3"
   Abschluss des Verfahrens. Nur Verfahren, die ein Gerichtsverfahren umfassen, dürfen länger als \
   sechs Monate dauern."
 
+def erwg4_schwaechere_partei : Zitat := zitat "32021R0782" "ErwG 4"
+  "Insbesondere da der Fahrgast im Eisenbahnverkehr die schwächere Partei eines \
+  Beförderungsvertrags ist, sollten die Rechte der Fahrgäste im Eisenbahnverkehr geschützt werden."
+
+def erwg35_staerkung_hilfeleistungen : Zitat := zitat "32021R0782" "ErwG 35"
+  "Die Stärkung der Rechte auf Entschädigung und Hilfeleistungen bei Verspätungen, verpassten \
+  Anschlüssen oder Zugausfällen sollte auf dem Markt für Schienenpersonenverkehrsdienste zu \
+  größeren Anreizen zum Nutzen der Fahrgäste im Eisenbahnverkehr führen."
+
+def erwg40_notfallplaene_betreuung : Zitat := zitat "32021R0782" "ErwG 40"
+  "In Zusammenarbeit mit den Infrastrukturbetreibern und Bahnhofsbetreibern sollten \
+  Eisenbahnunternehmen Notfallpläne aufstellen, um die Folgen größerer Störungen so gering wie \
+  möglich zu halten, indem sie festsitzende Fahrgäste angemessen informieren und betreuen."
+
 -- Hilfeleistungen und Unterbringung (Art. 20) --
 
 /-- Art. 20 Abs. 1: Besteht die Informationspflicht über Situation und geschätzte Abfahrts- und
@@ -258,6 +275,123 @@ def weiterbefoerderungBlockierterZugArt20Abs2c (verspaetungMin : Nat) (zugausfal
   if !hilfeleistungAusgeloestArt20Abs2 verspaetungMin zugausfall || !zugAufStreckeBlockiert then
     .nein
   else match praktischDurchfuehrbar with
+    | some true => .ja
+    | some false => .nein
+    | none => .offen
+
+-- Zeitliche Auslösung der Hilfeleistungen: Prognose vs. tatsächliche Verspätung (Art. 20 Abs. 1–2) --
+
+/-- Auslegungslesarten zur zeitlichen Auslösung der Hilfeleistungspflicht nach Art. 20 Abs. 2
+    i. V. m. Art. 20 Abs. 1 VO (EU) 2021/782 („Beläuft sich die Verspätung nach Absatz 1 auf
+    60 Minuten oder mehr oder im Falle eines Zugausfalls“).
+
+    **Wortlautkontrast im Unionsrecht (offizielle EU-Rechtstexte):**
+    * Explizite Prognose-Tatbestände enthalten Art. 18 Abs. 1 VO (EU) 2021/782 („Muss entweder bei
+      der Abfahrt oder im Falle eines verpassten Anschlusses oder eines Zugausfalls
+      *vernünftigerweise davon ausgegangen werden*, dass bei Ankunft am Zielort gemäß
+      Beförderungsvertrag die Verspätung 60 Minuten oder mehr betragen wird, so bietet das
+      Eisenbahnunternehmen … dem Fahrgast *unverzüglich* an“), Art. 6 Abs. 1 VO (EG) Nr. 261/2004
+      („Ist für ein ausführendes Luftfahrtunternehmen *nach vernünftigem Ermessen absehbar*, dass
+      sich der Abflug … verzögert“) sowie Art. 17 Abs. 1 VO (EU) Nr. 1177/2010 („Muss ein Beförderer
+      *vernünftigerweise davon ausgehen*, dass die Abfahrt … annulliert wird oder sich um mehr als
+      90 Minuten … verzögert“).
+    * Demgegenüber verzichtet Art. 20 Abs. 2 VO (EU) 2021/782 — ähnlich Art. 21 VO (EU)
+      Nr. 181/2011 („bei einer Verzögerung der Abfahrt von einem Busbahnhof von mehr als
+      90 Minuten“) — auf eine ausdrückliche Prognose- oder Unverzüglichkeitsformel und knüpft an
+      „die Verspätung nach Absatz 1“ an, wobei Art. 20 Abs. 1 neben der Verspätung selbst die
+      „geschätzte Abfahrts- und Ankunftszeit“ als Informationsgegenstand nennt.
+    * **Erwägungsgründe:** Die VO (EU) 2021/782 enthält keinen speziellen Erwägungsgrund, der für
+      Art. 20 Abs. 2 eine Vorab-Prognose bereits vor der planmäßigen Abfahrt anordnet. ErwG 4
+      (Schutz der schwächeren Vertragspartei), ErwG 35 (Stärkung der Rechte auf Entschädigung und
+      Hilfeleistungen als Anreiz auf dem Markt) und ErwG 40 (Notfallpläne zur angemessenen
+      Information und Betreuung festsitzender Fahrgäste) formulieren allgemeine Schutz-, Anreiz-
+      und Betreuungsziele, treffen aber keine ausdrückliche Regelung zur Vorverlagerung des
+      Auslösezeitpunkts.
+    * **Abfahrts- und Ankunftsverspätung:** Art. 20 Abs. 1 und 2 erfassen wörtlich „eine Verspätung
+      bei der **Abfahrt** oder der **Ankunft**“. Eine Abfahrtsverspätung von ≥ 60 Minuten löst die
+      Hilfeleistungspflicht daher unabhängig davon aus, ob die Ankunftsverspätung am Zielort später
+      (z. B. durch Aufholen auf der Strecke) unter 60 Minuten bleibt — anders als die rein
+      ankunftsbezogene Entschädigung nach Art. 19 Abs. 1 und das Zielverspätungs-Wahlrecht nach
+      Art. 18 Abs. 1. -/
+inductive LesartHilfeleistungsZeitpunktArt20Abs2 where
+  /-- **Strenge Wortlautlesart:** „Beläuft sich die Verspätung nach Absatz 1 auf 60 Minuten oder
+      mehr“ knüpft an die tatsächlich verstrichene Verspätungsdauer
+      (`max abfahrtTatsaechlichMin ankunftTatsaechlichMin ≥ 60`), nicht bloß an die in Abs. 1
+      genannte „geschätzte Abfahrts- und Ankunftszeit“ (Prognose). Weder vor planmäßiger Abfahrt
+      (`tatsaechlich = 0`) noch innerhalb der ersten 59 tatsächlichen Verspätungsminuten entsteht
+      eine Bereitstellungspflicht, auch wenn z. B. 180 Minuten (3 Stunden) Verspätung prognostiziert
+      sind. -/
+  | strengTatsaechlich60Min
+  /-- **Eintritt-mit-Prognose-Lesart:** Verlangt, dass tatsächlich bereits eine Verspätung
+      eingetreten ist (`max abfahrtTatsaechlichMin ankunftTatsaechlichMin ≥ 1`), lässt dann aber bei
+      verlässlich prognostizierter Verspätung von mindestens 60 Minuten
+      (`max (max abfahrtPrognoseMin ankunftPrognoseMin) tatsaechlich ≥ 60`) die Hilfeleistungspflicht
+      ab Eintritt des Verzugs beginnen (vor planmäßiger Abfahrt `tats = 0` noch `.nein`, ab Minute
+      1 bei 60+-Prognose `.ja`). -/
+  | abEintrittBeiPrognose60Min
+  /-- **Systematisch-teleologische Prognose-Lesart (analog Art. 18 Abs. 1):** Überträgt den
+      Prognosemaßstab aus Art. 18 Abs. 1 VO (EU) 2021/782 („vernünftigerweise davon ausgegangen
+      werden“ + „unverzüglich“), Art. 6 Abs. 1 VO (EG) Nr. 261/2004 („nach vernünftigem Ermessen
+      absehbar“) und Art. 17 Abs. 1 VO (EU) Nr. 1177/2010 („vernünftigerweise davon ausgehen“) auf
+      Art. 20 Abs. 2: Löst bereits bei verlässlicher ≥ 60-Minuten-Prognose sofort aus (`prog ≥ 60`),
+      auch noch vor planmäßiger Abfahrt (`tatsaechlich = 0`). -/
+  | prognoseSofortAnalogArt18
+deriving DecidableEq, Repr
+
+/-- Sachverhaltsstruktur zur Prüfung des Auslösezeitpunkts der Hilfeleistungen nach Art. 20 Abs. 1–2
+    VO (EU) 2021/782. Alle vier Verspätungsgrößen (Prognose und tatsächliche Dauer jeweils für
+    Abfahrt und Ankunft) sind ohne versteckten Default explizit anzugeben. -/
+structure HilfeleistungsZeitpunktFall where
+  /-- Verlässlich prognostizierte Verspätung bei der Abfahrt in Minuten (Art. 20 Abs. 1:
+      „geschätzte Abfahrts- …zeit“). -/
+  abfahrtVerspaetungPrognoseMin : Nat
+  /-- Tatsächlich bereits verstrichene Verspätung bei der Abfahrt in Minuten. -/
+  abfahrtVerspaetungTatsaechlichMin : Nat
+  /-- Verlässlich prognostizierte Verspätung bei der Ankunft in Minuten (Art. 20 Abs. 1:
+      „geschätzte … Ankunftszeit“). -/
+  ankunftVerspaetungPrognoseMin : Nat
+  /-- Tatsächlich bereits verstrichene bzw. eingetretene Verspätung bei der Ankunft in Minuten. -/
+  ankunftVerspaetungTatsaechlichMin : Nat
+  /-- Liegt ein Zugausfall vor (Art. 20 Abs. 2: „oder im Falle eines Zugausfalls“)? -/
+  zugausfall : Bool := false
+  /-- Sind Mahlzeiten und Erfrischungen im Zug oder im Bahnhof verfügbar oder unter Berücksichtigung
+      von Entfernung, Lieferzeit und Kosten vernünftigerweise lieferbar (Art. 20 Abs. 2 Buchst. a)?
+      Hinweis: Welcher Umfang und welche Art „in angemessenem Verhältnis zur Wartezeit“ stehen,
+      bleibt eine gesonderte Wertungsfrage. -/
+  verfuegbarOderVernuenftigerweiseLieferbar : Option Bool := some true
+deriving DecidableEq, Repr
+
+/-- Art. 20 Abs. 1 und 2 Einleitung: Ist der Schwellenwert für unentgeltliche Hilfeleistungen
+    unter der gewählten Auslegungslesart `lesart` erreicht?
+    * Bei `f.zugausfall = true` stets `true` unter allen drei Lesarten („oder im Falle eines
+      Zugausfalls“).
+    * Andernfalls werden tatsächliche Verspätung
+      `tats := max f.abfahrtVerspaetungTatsaechlichMin f.ankunftVerspaetungTatsaechlichMin` und
+      effektive Prognose
+      `prog := max (max f.abfahrtVerspaetungPrognoseMin f.ankunftVerspaetungPrognoseMin) tats`
+      gemäß `lesart` geprüft. -/
+def hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+    (lesart : LesartHilfeleistungsZeitpunktArt20Abs2) (f : HilfeleistungsZeitpunktFall) : Bool :=
+  if f.zugausfall then true
+  else
+    let tats := max f.abfahrtVerspaetungTatsaechlichMin f.ankunftVerspaetungTatsaechlichMin
+    let prog := max (max f.abfahrtVerspaetungPrognoseMin f.ankunftVerspaetungPrognoseMin) tats
+    match lesart with
+    | .strengTatsaechlich60Min => tats ≥ 60
+    | .abEintrittBeiPrognose60Min => tats ≥ 1 && prog ≥ 60
+    | .prognoseSofortAnalogArt18 => prog ≥ 60
+
+/-- Art. 20 Abs. 2 Buchst. a i. V. m. Abs. 1: Anspruch auf kostenlose Mahlzeiten und Erfrischungen
+    unter expliziter Berücksichtigung der zeitlichen Auslöselesart `lesart`.
+    * Ist die Hilfeleistungspflicht nach `hilfeleistungAusgeloestNachZeitpunktArt20Abs2` nicht
+      ausgelöst, besteht kein Anspruch (`.nein`).
+    * Andernfalls entscheidet die Verfügbarkeit bzw. vernünftige Lieferbarkeit (`none` → `.offen`).
+    * Welcher konkrete Umfang und welche Art der Verpflegung „in angemessenem Verhältnis zur
+      Wartezeit“ stehen, bleibt eine gesonderte einzelfallbezogene Wertungsfrage. -/
+def mahlzeitenAnspruchNachZeitpunktArt20Abs2a
+    (lesart : LesartHilfeleistungsZeitpunktArt20Abs2) (f : HilfeleistungsZeitpunktFall) : Ergebnis :=
+  if !hilfeleistungAusgeloestNachZeitpunktArt20Abs2 lesart f then .nein
+  else match f.verfuegbarOderVernuenftigerweiseLieferbar with
     | some true => .ja
     | some false => .nein
     | none => .offen
@@ -570,5 +704,189 @@ theorem prm_aufpreis_nie_zulaessig (ablehnung : Bool) (erforderlich : Option Boo
     Antwort“) verläuft exakt gegenläufig zur 3-Monats-Einlegungsfrist nach Zurückweisung. -/
 theorem art33_keine_antwort_gegenrichtung (f : VerstricheneFrist) :
     art33Abs1FristGewahrt (.keineAntwort f) = !art33Abs1FristGewahrt (.zurueckgewiesen f) := rfl
+
+-- Sätze zur zeitlichen Auslösung und Prognose-Asymmetrie bei Art. 20 Abs. 1–2 --
+
+/-- Strenge Wortlautlesart (Art. 20 Abs. 2): Solange weder die tatsächliche Abfahrts- noch die
+    tatsächliche Ankunftsverspätung 60 Minuten erreicht hat (ohne Zugausfall), entsteht trotz
+    beliebig hoher Verspätungsprognose kein Mahlzeitenanspruch — also weder vor Abfahrt (`0`) noch
+    während der ersten 59 tatsächlichen Verspätungsminuten. -/
+theorem art20_2_streng_kein_anspruch_vor_60_min_tatsaechlich
+    (abfahrtProg ankunftProg abfahrtTats ankunftTats : Nat) (v : Option Bool)
+    (hAbf : abfahrtTats < 60) (hAnk : ankunftTats < 60) :
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := abfahrtProg
+        abfahrtVerspaetungTatsaechlichMin := abfahrtTats
+        ankunftVerspaetungPrognoseMin := ankunftProg
+        ankunftVerspaetungTatsaechlichMin := ankunftTats
+        zugausfall := false
+        verfuegbarOderVernuenftigerweiseLieferbar := v } = .nein := by
+  unfold mahlzeitenAnspruchNachZeitpunktArt20Abs2a hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+  have hMax : ¬ (max abfahrtTats ankunftTats ≥ 60) := by omega
+  simp [hMax]
+
+/-- Strenge Wortlautlesart (Art. 20 Abs. 2): Sobald entweder die tatsächliche Abfahrts- oder die
+    tatsächliche Ankunftsverspätung mindestens 60 Minuten beträgt und Verpflegung verfügbar oder
+    vernünftigerweise lieferbar ist, besteht der Anspruch (`.ja`). -/
+theorem art20_2_streng_ab_60_min_tatsaechlich_ja
+    (abfahrtProg ankunftProg abfahrtTats ankunftTats : Nat) (zugausfall : Bool)
+    (h : abfahrtTats ≥ 60 ∨ ankunftTats ≥ 60) :
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := abfahrtProg
+        abfahrtVerspaetungTatsaechlichMin := abfahrtTats
+        ankunftVerspaetungPrognoseMin := ankunftProg
+        ankunftVerspaetungTatsaechlichMin := ankunftTats
+        zugausfall := zugausfall
+        verfuegbarOderVernuenftigerweiseLieferbar := some true } = .ja := by
+  unfold mahlzeitenAnspruchNachZeitpunktArt20Abs2a hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+  cases zugausfall
+  · have hMax : max abfahrtTats ankunftTats ≥ 60 := by omega
+    simp [hMax]
+  · simp
+
+/-- Vor Eintritt einer tatsächlichen Verspätung (`abfahrtTats = 0`, `ankunftTats = 0`, kein
+    Zugausfall) verneinen sowohl die strenge Wortlautlesart als auch die
+    Eintritt-mit-Prognose-Lesart bei beliebig hoher Prognose den Anspruch (`.nein`), während die
+    Prognose-Lesart analog Art. 18 Abs. 1 ab einer Abfahrtsprognose von ≥ 60 Minuten und
+    Verfügbarkeit bereits `.ja` liefert. -/
+theorem art20_2_vor_eintritt_kein_anspruch_ausser_prognose_analog
+    (abfahrtProg ankunftProg : Nat) (v : Option Bool) :
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := abfahrtProg
+        abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := ankunftProg
+        ankunftVerspaetungTatsaechlichMin := 0
+        zugausfall := false
+        verfuegbarOderVernuenftigerweiseLieferbar := v } = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := abfahrtProg
+        abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := ankunftProg
+        ankunftVerspaetungTatsaechlichMin := 0
+        zugausfall := false
+        verfuegbarOderVernuenftigerweiseLieferbar := v } = .nein ∧
+    (abfahrtProg ≥ 60 →
+      mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+        { abfahrtVerspaetungPrognoseMin := abfahrtProg
+          abfahrtVerspaetungTatsaechlichMin := 0
+          ankunftVerspaetungPrognoseMin := ankunftProg
+          ankunftVerspaetungTatsaechlichMin := 0
+          zugausfall := false
+          verfuegbarOderVernuenftigerweiseLieferbar := some true } = .ja) := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold mahlzeitenAnspruchNachZeitpunktArt20Abs2a hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+    simp
+  · unfold mahlzeitenAnspruchNachZeitpunktArt20Abs2a hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+    simp
+  · intro hProg
+    unfold mahlzeitenAnspruchNachZeitpunktArt20Abs2a hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+    simp
+    omega
+
+/-- 180-Minuten-(3-Stunden-)Prognoseszenario über den Zeitverlauf `t = 0` (vor Abfahrt), `t = 1`,
+    `t = 59` und `t = 60` für alle drei Lesarten (Divergenz bis `t = 59`, Konvergenz ab `t = 60`)
+    sowie Vergleich mit `zugausfall = true` bei `t = 0` (stets `.ja` unter allen drei Lesarten). -/
+theorem art20_2_prognose_180min_zeitverlauf_und_lesarten_divergenz :
+    -- t = 0 (vor planmäßiger Abfahrt, 180 Min. prognostiziert): nur Prognose-Analogie liefert .ja
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    -- t = 1 (erste tatsächliche Verspätungsminute): abEintrittBeiPrognose60Min springt auf .ja
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 1
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 1
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 1
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    -- t = 59 (59 tatsächliche Minuten): strenge Lesart weiterhin .nein
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 59
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 59
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 59
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    -- t = 60 (60 tatsächliche Minuten): vollständige Konvergenz aller drei Lesarten auf .ja
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 60
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 60
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 60
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 } = .ja ∧
+    -- Vergleich: Zugausfall bei t = 0 löst unter allen drei Lesarten sofort .ja aus
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min
+      { abfahrtVerspaetungPrognoseMin := 0, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 0, ankunftVerspaetungTatsaechlichMin := 0
+        zugausfall := true } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min
+      { abfahrtVerspaetungPrognoseMin := 0, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 0, ankunftVerspaetungTatsaechlichMin := 0
+        zugausfall := true } = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18
+      { abfahrtVerspaetungPrognoseMin := 0, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 0, ankunftVerspaetungTatsaechlichMin := 0
+        zugausfall := true } = .ja := by
+  decide
+
+/-- Art. 20 Abs. 1–2 vs. Art. 19 Abs. 1: Bei 60 Minuten tatsächlicher Abfahrtsverspätung und nur
+    45 Minuten Ankunftsverspätung (z. B. durch Aufholen auf der Strecke) liefern alle drei Lesarten
+    des Art. 20 Abs. 2 `.ja`, während die rein ankunftsbezogene Entschädigung nach Art. 19 Abs. 1
+    bei `0 %` bleibt. -/
+theorem art20_2_abfahrt_60_genuegt_trotz_ankunft_unter_60 :
+    let fall : HilfeleistungsZeitpunktFall :=
+      { abfahrtVerspaetungPrognoseMin := 60, abfahrtVerspaetungTatsaechlichMin := 60
+        ankunftVerspaetungPrognoseMin := 45, ankunftVerspaetungTatsaechlichMin := 45 }
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min fall = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min fall = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18 fall = .ja ∧
+    entschaedigungsSatzProzent 45 = 0 := by
+  decide
+
+/-- Wortlaut-Asymmetrie zwischen Art. 18 Abs. 1 und Art. 20 Abs. 2: Bei einer 180-Minuten-Prognose
+    vor planmäßiger Abfahrt (`t = 0`) ist das unverzügliche Wahlrecht nach Art. 18 Abs. 1 bereits
+    ausgelöst (`.ja`), während Art. 20 Abs. 2 sowohl nach strenger Wortlautlesart als auch nach der
+    Eintritt-mit-Prognose-Lesart noch `.nein` ergibt. -/
+theorem art20_2_vs_art18_1_prognose_asymmetrie :
+    let fallVorAbfahrt : HilfeleistungsZeitpunktFall :=
+      { abfahrtVerspaetungPrognoseMin := 180, abfahrtVerspaetungTatsaechlichMin := 0
+        ankunftVerspaetungPrognoseMin := 180, ankunftVerspaetungTatsaechlichMin := 0 }
+    wahlrechtArt18Ausgeloest (some 180) = .ja ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .strengTatsaechlich60Min fallVorAbfahrt = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .abEintrittBeiPrognose60Min fallVorAbfahrt = .nein ∧
+    mahlzeitenAnspruchNachZeitpunktArt20Abs2a .prognoseSofortAnalogArt18 fallVorAbfahrt = .ja := by
+  decide
+
+/-- Monotonie-Kette der drei Auslegungslesarten zu Art. 20 Abs. 2: Jede Auslösung unter
+    `.strengTatsaechlich60Min` impliziert eine Auslösung unter `.abEintrittBeiPrognose60Min`, und
+    diese wiederum impliziert eine Auslösung unter `.prognoseSofortAnalogArt18`. -/
+theorem art20_2_lesarten_monotonie (f : HilfeleistungsZeitpunktFall) :
+    (hilfeleistungAusgeloestNachZeitpunktArt20Abs2 .strengTatsaechlich60Min f = true →
+      hilfeleistungAusgeloestNachZeitpunktArt20Abs2 .abEintrittBeiPrognose60Min f = true) ∧
+    (hilfeleistungAusgeloestNachZeitpunktArt20Abs2 .abEintrittBeiPrognose60Min f = true →
+      hilfeleistungAusgeloestNachZeitpunktArt20Abs2 .prognoseSofortAnalogArt18 f = true) := by
+  unfold hilfeleistungAusgeloestNachZeitpunktArt20Abs2
+  cases f.zugausfall
+  · constructor
+    · intro h
+      simp only [Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq, Bool.and_eq_true] at h ⊢
+      exact ⟨by omega, by omega⟩
+    · intro h
+      simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+      exact h.2
+  · simp
 
 end EuLawLean.Bahn
