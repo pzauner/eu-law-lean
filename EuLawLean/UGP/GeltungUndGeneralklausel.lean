@@ -18,22 +18,27 @@ Geltungshinweis:
   Öffnungsklausel Art. 3 Abs. 5–6 aus RL (EU) 2019/2161).
 * Art. 3 Abs. 9 verweist im konsolidierten Text weiterhin auf „Finanzdienstleistungen“ im Sinne
   der Richtlinie 2002/65/EG, obwohl diese durch RL (EU) 2023/2673 mit Wirkung zum 19. 6. 2026
-  aufgehoben und in die Verbraucherrechte-RL 2011/83/EU überführt wurde.
+  aufgehoben und in die Verbraucherrechte-RL 2011/83/EU überführt wurde; gemäß **Art. 3 RL (EU)
+  2023/2673** gelten Verweisungen auf die aufgehobene RL 2002/65/EG als Verweisungen auf die
+  RL 2011/83/EU (Fernabsatz von Finanzdienstleistungen).
 
 Modelliert:
-* Art. 1 und Art. 2 Buchst. a–e, h–k, m–w: Verbraucher, Gewerbetreibender, Produkt (einschließlich
-  Immobilien, digitaler Dienstleistungen und digitaler Inhalte), Geschäftspraxis (B2C), wesentliche
-  Beeinflussung, berufliche Sorgfalt, Aufforderung zum Kauf, unzulässige Beeinflussung,
+* Art. 1 und Art. 2 Buchst. a–e, h–k, m–w: Verbraucher, Gewerbetreibender, Produkt (umfasst nach
+  Art. 2 Buchst. c i. V. m. ErwG 12 RL (EU) 2024/825 sowohl **Waren als auch Dienstleistungen**,
+  einschließlich Immobilien, digitaler Dienstleistungen und digitaler Inhalte), Geschäftspraxis (B2C),
+  wesentliche Beeinflussung, berufliche Sorgfalt, Aufforderung zum Kauf, unzulässige Beeinflussung,
   geschäftliche Entscheidung, Ranking, Online-Marktplatz sowie die EmpCo-Definitionen
   Umweltaussage (Buchst. o), allgemeine Umweltaussage (Buchst. p), Nachhaltigkeitssiegel
   (Buchst. q), Zertifizierungssystem mit sämtlichen vier kumulativen Anforderungen (Buchst. r
   Ziff. i–iv), anerkannte hervorragende Umweltleistung (Buchst. s), Haltbarkeit (Buchst. t),
   Softwareaktualisierung (Buchst. u), Betriebsstoff (Buchst. v) und Funktionalität (Buchst. w).
 * Art. 3 Abs. 1–10: B2C-Anwendungsbereich vor, während und nach Abschluss eines Handelsgeschäfts
-  (Abs. 1), Unberührtheit von Vertragsrecht (Abs. 2), Gesundheit/Sicherheit (Abs. 3),
-  Gerichtszuständigkeit (Abs. 7) und reglementierten Berufen (Abs. 8), Vorrang sektorspezifischen
-  Unionsrechts im Kollisionsfall (Abs. 4), Bereichsausschluss Edelmetall-Feingehalt (Abs. 10)
-  sowie die beiden Durchbrechungen der Vollharmonisierung (Art. 4):
+  (Abs. 1), Unberührtheit des allgemeinen Vertragsrechts — unbeschadet der individuellen
+  Verbraucherrechtsbehelfe nach Art. 11a — (Abs. 2), Gesundheit/Sicherheit (Abs. 3),
+  Gerichtszuständigkeit (Abs. 7) und reglementierten Berufen (Abs. 8), **aspektspezifischer**
+  Vorrang sektorspezifischen Unionsrechts im echten Kollisionsfall ohne mitgliedstaatlichen oder
+  unternehmerischen Spielraum (Abs. 4, EuGH *Wind Tre*, C-54/17 Rn. 60–61), Bereichsausschluss
+  Edelmetall-Feingehalt (Abs. 10) sowie die beiden Durchbrechungen der Vollharmonisierung (Art. 4):
   - Art. 3 Abs. 5 i. V. m. Abs. 6: strengere nationale Vorschriften bei unerbetenen Hausbesuchen
     und organisierten Ausflügen (nur verhältnismäßig, nicht diskriminierend, gerechtfertigt +
     unverzügliche Kommissionsmitteilung nach Abs. 6);
@@ -42,8 +47,9 @@ Modelliert:
 * Art. 4: Binnenmarkt- und Vollharmonisierungsgebot.
 * Art. 5 Abs. 1–5: Verbot unlauterer Geschäftspraktiken, Verbraucherleitbild (Durchschnittsverbraucher,
   bestimmte Zielgruppe nach Abs. 2 Buchst. b, besonders schutzbedürftige Gruppe nach Abs. 3 samt
-  Vorbehalt für übliche und rechtmäßige Werbeübertreibungen nach Abs. 3 Satz 2) sowie die
-  dreistufige Prüfungsabfolge:
+  Vorbehalt für übliche und rechtmäßige Werbeübertreibungen nach Abs. 3 Satz 2 — streng beschränkt
+  auf den Maßstab besonders schutzbedürftiger Verbraucher in Abs. 3, keine allgemeine Ausnahme von
+  Art. 5 Abs. 2) sowie die dreistufige Prüfungsabfolge:
   1. Per-se-Verbot nach Anhang I (Blacklist, Art. 5 Abs. 5) ohne Einzelfall-Relevanz- und ohne
      Sorgfaltsprüfung;
   2. Sondertatbestände der Art. 6–9 (Art. 5 Abs. 4: irreführend oder aggressiv) ohne gesonderte
@@ -335,6 +341,12 @@ def ergebnisOder : Ergebnis → Ergebnis → Ergebnis
   | .nein, .nein => .nein
   | _, _ => .offen
 
+/-- Dreiwertige Negation (`Ergebnis`: `.ja ↔ .nein`, `.offen → .offen`). -/
+def ergebnisNicht : Ergebnis → Ergebnis
+  | .ja => .nein
+  | .nein => .ja
+  | .offen => .offen
+
 /-- Wandelt `Option Bool` ehrlich in `Ergebnis` um (`none` → `.offen`). -/
 def optionBoolZuErgebnis : Option Bool → Ergebnis
   | some true => .ja
@@ -522,6 +534,35 @@ def istSoftwareaktualisierungArt2u : SoftwareaktualisierungsArtArt2u → Bool
 
 /-! ## Art. 3 und Art. 4: Anwendungsbereich, Sektorvorrang und Vollharmonisierung -/
 
+/-- Art. 3 Abs. 4 (EuGH *Wind Tre*, C-54/17 und C-55/17, Rn. 60–61): Sachverhalt zur
+    aspektspezifischen Kollision mit einer sektorspezifischen Unionsvorschrift.
+    Eine Sektorvorschrift verdrängt **nicht** die gesamte UGP-RL, sondern ausschließlich
+    „für diese besonderen Aspekte“ und nur dann, wenn sie unvereinbare zwingende Verpflichtungen
+    ohne Spielraum für Mitgliedstaaten oder Gewerbetreibende auferlegt. -/
+structure SektorKollisionArt3Abs4 where
+  /-- Besteht eine andere Rechtsvorschrift der Union, die besondere Aspekte unlauterer
+      Geschäftspraktiken regelt? -/
+  sektorVorschriftBesteht : Bool
+  /-- Betrifft die konkrete Prüfung gerade diesen geregelten besonderen Aspekt
+      („für diese besonderen Aspekte“)? Andere Aspekte derselben Geschäftspraxis bleiben von der
+      UGP-RL unberührt. -/
+  pruefungBetrifftDiesenBesonderenAspekt : Bool
+  /-- Auferlegt die sektorspezifische Vorschrift unvereinbare zwingende Verpflichtungen ohne
+      Spielraum (*Wind Tre* C-54/17 Rn. 60–61)? `none` = Kollisionsprüfung offen. -/
+  unvereinbareZwingendePflichtOhneSpielraum : Option Bool := none
+deriving DecidableEq, Repr
+
+/-- Art. 3 Abs. 4: Verdrängt die sektorspezifische Unionsvorschrift die UGP-RL für den konkret
+    geprüften besonderen Aspekt?
+    * `.nein`, wenn keine Sektorvorschrift besteht, ein anderer Aspekt geprüft wird oder die
+      Sektorvorschrift keinen unvereinbaren Zwang ohne Spielraum auferlegt (`some false`).
+    * `.ja` nur bei echter Kollision genau für diesen besonderen Aspekt (`some true`).
+    * `.offen`, wenn derselbe besondere Aspekt betroffen ist, das Vorliegen einer unvereinbaren
+      zwingenden Pflicht ohne Spielraum aber offen bleibt (`none`). -/
+def sektorrechtVerdraengtUgpFuerAspektArt3Abs4 (k : SektorKollisionArt3Abs4) : Ergebnis :=
+  if !k.sektorVorschriftBesteht || !k.pruefungBetrifftDiesenBesonderenAspekt then .nein
+  else optionBoolZuErgebnis k.unvereinbareZwingendePflichtOhneSpielraum
+
 /-- Art. 3 Abs. 1–4, 7–8 und 10: Sachverhalt zum Anwendungsbereich der UGP-RL. -/
 structure AnwendungsbereichLageArt3 where
   /-- Geschäftsbeziehung (nur B2C fällt unter Art. 3 Abs. 1). -/
@@ -532,11 +573,17 @@ structure AnwendungsbereichLageArt3 where
   phase : GeschaeftsPhase
   /-- Art. 2 Buchst. d: unmittelbarer Zusammenhang mit Absatzförderung, Verkauf oder Lieferung. -/
   unmittelbarerZusammenhangMitAbsatzVerkaufLieferung : Option Bool
-  /-- Art. 3 Abs. 4: Kollision mit besonderen sektorspezifischen Unionsvorschriften über unlautere
-      Geschäftspraktiken (diese gehen vor!). -/
-  kollidierendesSektorUnionsrechtArt3Abs4 : Bool
-  /-- Art. 3 Abs. 2: betrifft ausschließlich Vertragsrecht (Wirksamkeit, Zustandekommen, Wirkungen). -/
+  /-- Art. 3 Abs. 4 (*Wind Tre* C-54/17 Rn. 60–61): aspektspezifische Kollision mit zwingendem
+      sektorspezifischem Unionsrecht ohne Spielraum. -/
+  sektorKollisionArt3Abs4 : SektorKollisionArt3Abs4
+  /-- Art. 3 Abs. 2: betrifft ausschließlich allgemeines Vertragsrecht (Wirksamkeit, Zustandekommen,
+      Wirkungen eines Vertrags). Blockiert **nicht** die individuellen Verbraucherrechtsbehelfe
+      nach Art. 11a (eingefügt durch Omnibus-RL (EU) 2019/2161). -/
   betrifftNurVertragsrechtArt3Abs2 : Bool
+  /-- Geht es um einen individuellen Verbraucherrechtsbehelf nach Art. 11a (Schadenersatz,
+      Preisminderung, Vertragsbeendigung)? Falls `true`, sperrt Art. 3 Abs. 2 die Anwendbarkeit
+      der UGP-RL nicht. -/
+  istIndividualrechtsbehelfArt11a : Bool
   /-- Art. 3 Abs. 3: betrifft ausschließlich Gesundheits- oder Sicherheitsaspekte von Produkten. -/
   betrifftNurGesundheitSicherheitArt3Abs3 : Bool
   /-- Art. 3 Abs. 7: betrifft ausschließlich Gerichtszuständigkeit. -/
@@ -546,22 +593,32 @@ structure AnwendungsbereichLageArt3 where
   betrifftNurReglementierteBerufeArt3Abs8 : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 3 Abs. 1–4, 7–8 und 10: Ist die UGP-RL auf die fragliche Praxis/Norm anwendbar? -/
+/-- Art. 3 Abs. 1–4, 7–8 und 10: Ist die UGP-RL auf die fragliche Praxis/Norm (für den konkret
+    geprüften Aspekt) anwendbar?
+    * `betrifftNurVertragsrechtArt3Abs2` sperrt die Anwendung nur außerhalb individueller
+      Verbraucherrechtsbehelfe nach Art. 11a (`!a.istIndividualrechtsbehelfArt11a`).
+    * Nach Art. 3 Abs. 4 verdrängt sektorspezifisches Unionsrecht die UGP-RL nur für den konkret
+      geregelten besonderen Aspekt und nur bei unvereinbarer zwingender Pflicht ohne Spielraum
+      (*Wind Tre* C-54/17 Rn. 60–61); bei `none` bleibt die Anwendbarkeit ehrlich `.offen`. -/
 def ugpAnwendbarArt3 (a : AnwendungsbereichLageArt3) : Ergebnis :=
   if a.beziehung != .b2c then .nein
   else if a.produkt == .edelmetallFeingehalt then .nein
-  else if a.kollidierendesSektorUnionsrechtArt3Abs4 then .nein
-  else if a.betrifftNurVertragsrechtArt3Abs2 ||
+  else if (a.betrifftNurVertragsrechtArt3Abs2 && !a.istIndividualrechtsbehelfArt11a) ||
           a.betrifftNurGesundheitSicherheitArt3Abs3 ||
           a.betrifftNurGerichtszustaendigkeitArt3Abs7 ||
           a.betrifftNurReglementierteBerufeArt3Abs8 then .nein
-  else optionBoolZuErgebnis a.unmittelbarerZusammenhangMitAbsatzVerkaufLieferung
+  else
+    ergebnisUnd
+      (optionBoolZuErgebnis a.unmittelbarerZusammenhangMitAbsatzVerkaufLieferung)
+      (ergebnisNicht (sektorrechtVerdraengtUgpFuerAspektArt3Abs4 a.sektorKollisionArt3Abs4))
 
 /-- Kategorien nationaler Vorschriften im Verhältnis zum Vollharmonisierungsgebot des Art. 4. -/
 inductive NationaleRegelungsKategorie where
   /-- Allgemeiner durch die UGP-RL vollharmonisierter Bereich (Art. 4). -/
   | allgemeinerHarmonisierterBereich
-  /-- Finanzdienstleistungen i. S. d. RL 2002/65/EG (Art. 3 Abs. 9). -/
+  /-- Finanzdienstleistungen i. S. d. RL 2002/65/EG (Art. 3 Abs. 9; seit Aufhebung der
+      RL 2002/65/EG zum 19. 6. 2026 gemäß Art. 3 RL (EU) 2023/2673 als Verweisung auf die
+      RL 2011/83/EU zu lesen). -/
   | finanzdienstleistungenArt3Abs9
   /-- Immobilien (Art. 3 Abs. 9). -/
   | immobilienArt3Abs9
@@ -636,7 +693,12 @@ inductive VerbraucherMassstabArt5 where
   | besondersSchutzbeduerftigeGruppe
 deriving DecidableEq, Repr
 
-/-- Art. 5 Abs. 2 Buchst. b und Abs. 3: Sachverhalt zur Bestimmung des Verbraucherleitbilds. -/
+/-- Art. 5 Abs. 2 Buchst. b und Abs. 3: Sachverhalt zur Bestimmung des Verbraucherleitbilds.
+    Art. 5 Abs. 3 Satz 2 („Die übliche und rechtmäßige Werbepraxis, übertriebene Behauptungen
+    oder nicht wörtlich zu nehmende Behauptungen aufzustellen, bleibt davon unberührt“) wirkt
+    systematisch streng innerhalb des Art. 5 Abs. 3: Sie verhindert die Absenkung des Maßstabs auf
+    die besonders schutzbedürftige Gruppe, begründet aber keine generelle Freistellung von der
+    Generalklausel des Art. 5 Abs. 2. -/
 structure VerbraucherLeitbildLageArt5 where
   /-- Wendet sich die Geschäftspraxis an eine bestimmte Zielgruppe von Verbrauchern? -/
   anBestimmteZielgruppeGerichtet : Bool
@@ -645,26 +707,40 @@ structure VerbraucherLeitbildLageArt5 where
   beeinflusstNurBesondersSchutzbeduerftigeGruppe : Bool
   /-- Ist diese Auswirkung für den Gewerbetreibenden vernünftigerweise vorhersehbar? -/
   fuerGewerbetreibendenVernuenftigerweiseVorhersehbar : Option Bool
+  /-- Art. 5 Abs. 3 Satz 2: Handelt es sich um die übliche und rechtmäßige Werbepraxis,
+      übertriebene oder nicht wörtlich zu nehmende Behauptungen aufzustellen? Da dieser Begriff
+      wertungsbedürftig und zirkulär („rechtmäßige Werbepraxis“) ist, wird er ehrlich als
+      `Option Bool := none` geführt. -/
+  nurUeblicheRechtmaessigeWerbeuebertreibung : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 5 Abs. 2 Buchst. b und Abs. 3: Bestimmt das maßgebliche Verbraucherleitbild.
-    Bleibt die Vorhersehbarkeit für den Gewerbetreibenden offen (`none`), bleibt auch der
-    Maßstab (Abs. 3 vs. Abs. 2 Buchst. b) offen (`none`). -/
+    * Greift Art. 5 Abs. 3 Satz 2 (`nurUeblicheRechtmaessigeWerbeuebertreibung = some true`),
+      bleibt es beim Regelmaßstab nach Art. 5 Abs. 2 Buchst. b (Durchschnittsverbraucher bzw.
+      Zielgruppendurchschnitt), ohne Verschiebung auf `.besondersSchutzbeduerftigeGruppe`.
+    * Bleibt die Vorhersehbarkeit oder die Einordnung als übliche/rechtmäßige Werbeübertreibung
+      im Anwendungsbereich des Abs. 3 offen (`none`), bleibt auch der Maßstab offen (`none`). -/
 def massgeblichesVerbraucherLeitbildArt5 (l : VerbraucherLeitbildLageArt5) :
     Option VerbraucherMassstabArt5 :=
-  if l.beeinflusstNurBesondersSchutzbeduerftigeGruppe then
-    match l.fuerGewerbetreibendenVernuenftigerweiseVorhersehbar with
-    | some true => some .besondersSchutzbeduerftigeGruppe
-    | some false =>
-      some (if l.anBestimmteZielgruppeGerichtet then .zielgruppenDurchschnitt
-            else .durchschnittsverbraucher)
-    | none => none
-  else if l.anBestimmteZielgruppeGerichtet then
-    some .zielgruppenDurchschnitt
+  let regelMassstab : VerbraucherMassstabArt5 :=
+    if l.anBestimmteZielgruppeGerichtet then .zielgruppenDurchschnitt
+    else .durchschnittsverbraucher
+  if !l.beeinflusstNurBesondersSchutzbeduerftigeGruppe then
+    some regelMassstab
+  else if l.nurUeblicheRechtmaessigeWerbeuebertreibung == some true then
+    some regelMassstab
   else
-    some .durchschnittsverbraucher
+    match l.fuerGewerbetreibendenVernuenftigerweiseVorhersehbar,
+          l.nurUeblicheRechtmaessigeWerbeuebertreibung with
+    | some true, some false => some .besondersSchutzbeduerftigeGruppe
+    | some false, _ => some regelMassstab
+    | _, _ => none
 
-/-- Art. 5 Abs. 2 und Abs. 3 Satz 2: Sachverhalt der Generalklausel. -/
+/-- Art. 5 Abs. 2: Sachverhalt der Generalklausel.
+    Art. 5 Abs. 3 Satz 2 (Werbeübertreibung) betrifft allein den Maßstab besonders
+    schutzbedürftiger Verbraucher in `VerbraucherLeitbildLageArt5` und stellt keine generelle
+    Ausnahme dar, die Art. 5 Abs. 2 bei festgestellter Sorgfaltswidrigkeit und wesentlicher
+    Beeinflussung ausschalten würde. -/
 structure GeneralklauselLageArt5Abs2 where
   /-- Art. 5 Abs. 2 Buchst. a: Widerspricht die Praxis den Erfordernissen der beruflichen
       Sorgfaltspflicht (Art. 2 Buchst. h)? -/
@@ -672,18 +748,13 @@ structure GeneralklauselLageArt5Abs2 where
   /-- Art. 5 Abs. 2 Buchst. b / Abs. 3: Beeinflusst sie das wirtschaftliche Verhalten des
       maßgeblichen Verbrauchers wesentlich oder ist sie dazu geeignet (Art. 2 Buchst. e)? -/
   wesentlicheBeeinflussungOderEignung : Option Bool
-  /-- Art. 5 Abs. 3 Satz 2: Handelt es sich lediglich um die übliche und rechtmäßige Werbepraxis
-      übertriebener oder nicht wörtlich zu nehmender Behauptungen? -/
-  nurUeblicheRechtmaessigeWerbeuebertreibung : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 5 Abs. 2 i. V. m. Abs. 3 Satz 2: Prüfung der Generalklausel. -/
+/-- Art. 5 Abs. 2: Prüfung der Generalklausel (kumulativ Buchst. a und Buchst. b). -/
 def pruefeGeneralklauselArt5Abs2 (g : GeneralklauselLageArt5Abs2) : Ergebnis :=
-  if g.nurUeblicheRechtmaessigeWerbeuebertreibung then .nein
-  else
-    ergebnisUnd
-      (optionBoolZuErgebnis g.widersprichtBeruflicherSorgfalt)
-      (optionBoolZuErgebnis g.wesentlicheBeeinflussungOderEignung)
+  ergebnisUnd
+    (optionBoolZuErgebnis g.widersprichtBeruflicherSorgfalt)
+    (optionBoolZuErgebnis g.wesentlicheBeeinflussungOderEignung)
 
 /-- Tragende Stufe innerhalb der dreistufigen Unlauterkeitsprüfung des Art. 5 Abs. 1–5. -/
 inductive UnlauterkeitsStufeArt5 where
@@ -781,18 +852,25 @@ theorem art2_r_zertifizierungssystem_iff (z : ZertifizierungssystemLageArt2r) :
     cases d <;> cases o <;>
       simp [erfuelltZertifizierungssystemArt2r, ergebnisUnd_eq_ja, optionBoolZuErgebnis_eq_ja]
 
-/-- Beidseitige Grenzen zu Art. 3 (Anwendungsbereich, Sektorvorrang, Ausnahmen) und Art. 4
-    (Vollharmonisierung vs. Art. 3 Abs. 5 und Art. 3 Abs. 9). -/
+/-- Beidseitige Grenzen zu Art. 3 (Anwendungsbereich, aspektspezifischer Sektorvorrang nach
+    *Wind Tre*, Vertragsrechtsklausel vs. Art. 11a, Ausnahmen) und Art. 4 (Vollharmonisierung vs.
+    Art. 3 Abs. 5 und Art. 3 Abs. 9). -/
 theorem art3_und_art4_anwendungsbereich_und_vollharmonisierung_grenzen :
+    let keineKollision : SektorKollisionArt3Abs4 := ⟨false, false, none⟩
     let b2cBasis : AnwendungsbereichLageArt3 :=
-      ⟨.b2c, .ware, .vorAbschluss, some true, false, false, false, false, false⟩
-    -- Art. 3 Abs. 1–10: B2C vs. B2B, Phasen, Sektorvorrang, Edelmetall-Ausschluss
+      ⟨.b2c, .ware, .vorAbschluss, some true, keineKollision, false, false, false, false, false⟩
+    -- Art. 3 Abs. 1–10: B2C vs. B2B, Phasen, aspektspezifischer Sektorvorrang (*Wind Tre*),
+    -- Vertragsrecht vs. Art. 11a, Edelmetall-Ausschluss
     ugpAnwendbarArt3 b2cBasis = .ja ∧
     ugpAnwendbarArt3 { b2cBasis with phase := .nachAbschluss } = .ja ∧
     ugpAnwendbarArt3 { b2cBasis with beziehung := .b2b } = .nein ∧
     ugpAnwendbarArt3 { b2cBasis with produkt := .edelmetallFeingehalt } = .nein ∧
-    ugpAnwendbarArt3 { b2cBasis with kollidierendesSektorUnionsrechtArt3Abs4 := true } = .nein ∧
-    ugpAnwendbarArt3 { b2cBasis with betrifftNurVertragsrechtArt3Abs2 := true } = .nein ∧
+    ugpAnwendbarArt3 { b2cBasis with sektorKollisionArt3Abs4 := ⟨true, true, some true⟩ } = .nein ∧
+    ugpAnwendbarArt3 { b2cBasis with sektorKollisionArt3Abs4 := ⟨true, false, some true⟩ } = .ja ∧
+    ugpAnwendbarArt3 { b2cBasis with sektorKollisionArt3Abs4 := ⟨true, true, some false⟩ } = .ja ∧
+    ugpAnwendbarArt3 { b2cBasis with sektorKollisionArt3Abs4 := ⟨true, true, none⟩ } = .offen ∧
+    ugpAnwendbarArt3 { b2cBasis with betrifftNurVertragsrechtArt3Abs2 := true, istIndividualrechtsbehelfArt11a := false } = .nein ∧
+    ugpAnwendbarArt3 { b2cBasis with betrifftNurVertragsrechtArt3Abs2 := true, istIndividualrechtsbehelfArt11a := true } = .ja ∧
     ugpAnwendbarArt3 { b2cBasis with unmittelbarerZusammenhangMitAbsatzVerkaufLieferung := none } = .offen ∧
     -- Art. 4 vs. Art. 3 Abs. 5 & Abs. 9
     nationaleVerschaerfungZulaessigArt4Art3 ⟨.allgemeinerHarmonisierterBereich, true, some true⟩ = .nein ∧
@@ -809,54 +887,127 @@ theorem art3_und_art4_anwendungsbereich_und_vollharmonisierung_grenzen :
     kommissionsMitteilungspflichtArt3Abs6 .immobilienArt3Abs9 = false := by
   decide
 
-/-- Universeller Satz zu Art. 3 Abs. 4: Kollidiert eine besondere sektorspezifische
-    Unionsvorschrift über unlautere Geschäftspraktiken mit der UGP-RL, geht das Sektorrecht stets
-    vor und verdrängt die Anwendung der UGP-RL (`.nein`). -/
-theorem art3_4_vorrang_sektorrecht_universell (a : AnwendungsbereichLageArt3)
-    (h : a.kollidierendesSektorUnionsrechtArt3Abs4 = true) :
-    ugpAnwendbarArt3 a = .nein := by
-  simp [ugpAnwendbarArt3, h]
+/-- Universeller Satz zu Art. 3 Abs. 4 (EuGH *Wind Tre*, C-54/17 Rn. 60–61):
+    1. Nur wenn eine sektorspezifische Unionsvorschrift denselben besonderen Aspekt regelt **und**
+       unvereinbare zwingende Verpflichtungen ohne Spielraum auferlegt (`some true`), verdrängt
+       sie die UGP-RL für diesen Aspekt (`.nein`).
+    2. Für **andere Aspekte** derselben Geschäftspraxis (`pruefungBetrifftDiesenBesonderenAspekt = false`)
+       bleibt die Anwendbarkeit der UGP-RL vollständig unberührt.
+    3. Auch für denselben Aspekt verdrängt das Sektorrecht die UGP-RL **nicht**, solange es
+       keinen unvereinbaren Zwang ohne Spielraum begründet (`some false`); ist die Unvereinbarkeit
+       ungeklärt (`none`), bleibt die Anwendbarkeit im B2C-Grundfall ehrlich `.offen`. -/
+theorem art3_4_vorrang_sektorrecht_aspektspezifisch
+    (a : AnwendungsbereichLageArt3) (zwingend : Option Bool) :
+    ugpAnwendbarArt3
+      { a with sektorKollisionArt3Abs4 := ⟨true, true, some true⟩ } = .nein ∧
+    ugpAnwendbarArt3
+      { a with sektorKollisionArt3Abs4 := ⟨true, false, zwingend⟩ } =
+    ugpAnwendbarArt3
+      { a with sektorKollisionArt3Abs4 := ⟨false, false, none⟩ } ∧
+    ugpAnwendbarArt3
+      { a with sektorKollisionArt3Abs4 := ⟨true, true, some false⟩ } =
+    ugpAnwendbarArt3
+      { a with sektorKollisionArt3Abs4 := ⟨false, false, none⟩ } ∧
+    ugpAnwendbarArt3
+      ⟨.b2c, .ware, .vorAbschluss, some true, ⟨true, true, none⟩,
+       false, false, false, false, false⟩ = .offen := by
+  refine ⟨?_, ?_, ?_, by decide⟩
+  · cases hB : a.beziehung <;> cases hP : a.produkt <;>
+    cases a.betrifftNurVertragsrechtArt3Abs2 <;> cases a.istIndividualrechtsbehelfArt11a <;>
+    cases a.betrifftNurGesundheitSicherheitArt3Abs3 <;>
+    cases a.betrifftNurGerichtszustaendigkeitArt3Abs7 <;>
+    cases a.betrifftNurReglementierteBerufeArt3Abs8 <;>
+    cases a.unmittelbarerZusammenhangMitAbsatzVerkaufLieferung with
+    | none => simp [ugpAnwendbarArt3, sektorrechtVerdraengtUgpFuerAspektArt3Abs4,
+                    optionBoolZuErgebnis, ergebnisNicht, ergebnisUnd]
+    | some b => cases b <;>
+        simp [ugpAnwendbarArt3, sektorrechtVerdraengtUgpFuerAspektArt3Abs4,
+              optionBoolZuErgebnis, ergebnisNicht, ergebnisUnd]
+  · simp [ugpAnwendbarArt3, sektorrechtVerdraengtUgpFuerAspektArt3Abs4]
+  · simp [ugpAnwendbarArt3, sektorrechtVerdraengtUgpFuerAspektArt3Abs4, optionBoolZuErgebnis]
 
-/-- Universelle Divergenz zwischen Vollharmonisierung (Art. 4) und den Öffnungsklauseln in Art. 3
-    Abs. 9 (Finanzdienstleistungen und Immobilien) sowie Art. 3 Abs. 5–6 (Hausbesuche und
-    Ausflüge): Strengere nationale Vorschriften sind im allgemeinen harmonisierten Bereich
-    ausnahmslos unzulässig (`.nein`), bei Finanzdienstleistungen und Immobilien hingegen nach
-    Art. 3 Abs. 9 ohne Kommissionsmitteilungspflicht nach Art. 3 Abs. 6 zulässig (`.ja`). -/
-theorem art4_vs_art3_9_vollharmonisierung_divergenz (v : Option Bool) :
+/-- Universelle Charakterisierung der Regime-Divergenz zwischen Vollharmonisierung (Art. 4) und
+    den mitgliedstaatlichen Öffnungsklauseln in Art. 3 Abs. 9 (Finanzdienstleistungen und
+    Immobilien) sowie Art. 3 Abs. 5–6 (unerbetene Hausbesuche und organisierte Ausflüge):
+    1. Nicht strengere nationale Regeln bleiben in **jeder** Kategorie zulässig (`.ja`).
+    2. Im vollharmonisierten Bereich sperrt Art. 4 jede Verschärfung selbst bei erwiesener
+       Verhältnismäßigkeit (`v = some true` → `.nein`), während Art. 3 Abs. 9 Verschärfungen für
+       Finanzdienstleistungen und Immobilien unabhängig vom Art.-3-Abs.-5-Prüfungsprogramm und
+       ohne Mitteilungspflicht nach Art. 3 Abs. 6 zulässt (`.ja`).
+    3. Art. 3 Abs. 5 erlaubt Verschärfungen bei Hausbesuchen und Ausflügen **genau dann** (`.ja`),
+       wenn Verhältnismäßigkeit, Nichtdiskriminierung und Verbraucherschutz-Rechtfertigung
+       feststehen (`v = some true`), und löst **genau für diese beiden Kategorien** die
+       unverzügliche Kommissionsmitteilungspflicht nach Art. 3 Abs. 6 aus. -/
+theorem art4_vs_art3_9_vollharmonisierung_divergenz
+    (k : NationaleRegelungsKategorie) (v : Option Bool) :
+    nationaleVerschaerfungZulaessigArt4Art3 ⟨k, false, v⟩ = .ja ∧
     nationaleVerschaerfungZulaessigArt4Art3 ⟨.allgemeinerHarmonisierterBereich, true, v⟩ = .nein ∧
     nationaleVerschaerfungZulaessigArt4Art3 ⟨.finanzdienstleistungenArt3Abs9, true, v⟩ = .ja ∧
     nationaleVerschaerfungZulaessigArt4Art3 ⟨.immobilienArt3Abs9, true, v⟩ = .ja ∧
-    kommissionsMitteilungspflichtArt3Abs6 .finanzdienstleistungenArt3Abs9 = false ∧
-    kommissionsMitteilungspflichtArt3Abs6 .immobilienArt3Abs9 = false ∧
-    kommissionsMitteilungspflichtArt3Abs6 .unerbeteneHausbesucheArt3Abs5 = true := by
-  simp [nationaleVerschaerfungZulaessigArt4Art3, kommissionsMitteilungspflichtArt3Abs6]
+    (nationaleVerschaerfungZulaessigArt4Art3 ⟨.unerbeteneHausbesucheArt3Abs5, true, v⟩ = .ja ↔
+      v = some true) ∧
+    (nationaleVerschaerfungZulaessigArt4Art3 ⟨.organisierteAusfluegeArt3Abs5, true, v⟩ = .ja ↔
+      v = some true) ∧
+    (kommissionsMitteilungspflichtArt3Abs6 k = true ↔
+      k = .unerbeteneHausbesucheArt3Abs5 ∨ k = .organisierteAusfluegeArt3Abs5) := by
+  refine ⟨by simp [nationaleVerschaerfungZulaessigArt4Art3],
+          by simp [nationaleVerschaerfungZulaessigArt4Art3],
+          by simp [nationaleVerschaerfungZulaessigArt4Art3],
+          by simp [nationaleVerschaerfungZulaessigArt4Art3],
+          by simp [nationaleVerschaerfungZulaessigArt4Art3, optionBoolZuErgebnis_eq_ja],
+          by simp [nationaleVerschaerfungZulaessigArt4Art3, optionBoolZuErgebnis_eq_ja],
+          ?_⟩
+  cases k <;> decide
 
 /-- Beidseitige Grenzen zu Art. 5 (Verbraucherleitbild Abs. 2 Buchst. b vs. Abs. 3,
     Werbeübertreibung Abs. 3 Satz 2 und dreistufige Prüfungsabfolge Abs. 1–5). -/
 theorem art5_dreistufige_pruefung_grenzen :
-    -- Verbraucherleitbild Art. 5 Abs. 2 Buchst. b & Abs. 3
-    massgeblichesVerbraucherLeitbildArt5 ⟨false, false, none⟩ = some .durchschnittsverbraucher ∧
-    massgeblichesVerbraucherLeitbildArt5 ⟨true, false, none⟩ = some .zielgruppenDurchschnitt ∧
-    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some true⟩ = some .besondersSchutzbeduerftigeGruppe ∧
-    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some false⟩ = some .durchschnittsverbraucher ∧
-    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, none⟩ = none ∧
-    -- Generalklausel Art. 5 Abs. 2 & Werbeübertreibung Art. 5 Abs. 3 Satz 2
-    pruefeGeneralklauselArt5Abs2 ⟨some true, some true, false⟩ = .ja ∧
-    pruefeGeneralklauselArt5Abs2 ⟨some true, some true, true⟩ = .nein ∧
-    pruefeGeneralklauselArt5Abs2 ⟨some false, some true, false⟩ = .nein ∧
-    pruefeGeneralklauselArt5Abs2 ⟨some true, some false, false⟩ = .nein ∧
-    pruefeGeneralklauselArt5Abs2 ⟨some true, none, false⟩ = .offen ∧
+    -- Verbraucherleitbild Art. 5 Abs. 2 Buchst. b & Abs. 3 (inkl. Abs. 3 Satz 2 Werbeübertreibung)
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, false, none, none⟩ = some .durchschnittsverbraucher ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨true, false, none, none⟩ = some .zielgruppenDurchschnitt ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some true, some false⟩ = some .besondersSchutzbeduerftigeGruppe ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some true, some true⟩ = some .durchschnittsverbraucher ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨true, true, some true, some true⟩ = some .zielgruppenDurchschnitt ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some true, none⟩ = none ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, some false, some false⟩ = some .durchschnittsverbraucher ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨false, true, none, some false⟩ = none ∧
+    -- Generalklausel Art. 5 Abs. 2 (kumulativ Buchst. a & b)
+    pruefeGeneralklauselArt5Abs2 ⟨some true, some true⟩ = .ja ∧
+    pruefeGeneralklauselArt5Abs2 ⟨some false, some true⟩ = .nein ∧
+    pruefeGeneralklauselArt5Abs2 ⟨some true, some false⟩ = .nein ∧
+    pruefeGeneralklauselArt5Abs2 ⟨some true, none⟩ = .offen ∧
     -- Dreistufige Hierarchie: Blacklist -> Art. 6-9 -> Generalklausel
-    bestimmeUnlauterkeitsStufeArt5 ⟨.ja, .nein, ⟨some false, some false, true⟩⟩ = .stufe1AnhangIBlacklist ∧
-    pruefeUnlauterkeitDreistufigArt5 ⟨.ja, .nein, ⟨some false, some false, true⟩⟩ = .ja ∧
-    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .ja, ⟨some false, some false, false⟩⟩ = .stufe2SondertatbestandArt6Bis9 ∧
-    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .ja, ⟨some false, some false, false⟩⟩ = .ja ∧
-    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .nein, ⟨some true, some true, false⟩⟩ = .stufe3GeneralklauselArt5Abs2 ∧
-    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .nein, ⟨some true, some true, false⟩⟩ = .ja ∧
-    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .nein, ⟨some false, some false, false⟩⟩ = .nichtUnlauter ∧
-    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .nein, ⟨some false, some false, false⟩⟩ = .nein ∧
-    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .offen, ⟨some false, some false, false⟩⟩ = .offen := by
+    bestimmeUnlauterkeitsStufeArt5 ⟨.ja, .nein, ⟨some false, some false⟩⟩ = .stufe1AnhangIBlacklist ∧
+    pruefeUnlauterkeitDreistufigArt5 ⟨.ja, .nein, ⟨some false, some false⟩⟩ = .ja ∧
+    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .ja, ⟨some false, some false⟩⟩ = .stufe2SondertatbestandArt6Bis9 ∧
+    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .ja, ⟨some false, some false⟩⟩ = .ja ∧
+    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .nein, ⟨some true, some true⟩⟩ = .stufe3GeneralklauselArt5Abs2 ∧
+    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .nein, ⟨some true, some true⟩⟩ = .ja ∧
+    bestimmeUnlauterkeitsStufeArt5 ⟨.nein, .nein, ⟨some false, some false⟩⟩ = .nichtUnlauter ∧
+    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .nein, ⟨some false, some false⟩⟩ = .nein ∧
+    pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .offen, ⟨some false, some false⟩⟩ = .offen := by
   decide
+
+/-- Universeller Satz zur systematischen Reichweite des Art. 5 Abs. 3 Satz 2 (Werbeübertreibung):
+    1. Liegt eine übliche und rechtmäßige Werbeübertreibung vor (`some true`), verhindert
+       Art. 5 Abs. 3 Satz 2 unabhängig von der Vorhersehbarkeit die Verschiebung auf den Maßstab
+       der besonders schutzbedürftigen Gruppe — es bleibt beim Durchschnitts- bzw.
+       Zielgruppenverbraucher nach Art. 5 Abs. 2 Buchst. b.
+    2. Bleibt die Wertungsfrage offen (`none`), bleibt auch der Maßstabwechsel nach Abs. 3 offen
+       (`none`).
+    3. Die Generalklausel des Art. 5 Abs. 2 selbst wird durch Art. 5 Abs. 3 Satz 2 nicht pauschal
+       ausgeschaltet: stehen Sorgfaltswidrigkeit und wesentliche Beeinflussung (am maßgeblichen
+       Leitbild) fest, greift Art. 5 Abs. 2 (`.ja`). -/
+theorem art5_3_satz2_werbeuebertreibung_nur_massstab_schutzbeduerftige
+    (zielgruppe : Bool) (vorhersehbar : Option Bool) :
+    massgeblichesVerbraucherLeitbildArt5 ⟨zielgruppe, true, vorhersehbar, some true⟩ =
+      some (if zielgruppe then .zielgruppenDurchschnitt else .durchschnittsverbraucher) ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨zielgruppe, true, some true, none⟩ = none ∧
+    massgeblichesVerbraucherLeitbildArt5 ⟨zielgruppe, true, some true, some false⟩ =
+      some .besondersSchutzbeduerftigeGruppe ∧
+    pruefeGeneralklauselArt5Abs2 ⟨some true, some true⟩ = .ja := by
+  cases zielgruppe <;> simp [massgeblichesVerbraucherLeitbildArt5, pruefeGeneralklauselArt5Abs2,
+                              optionBoolZuErgebnis, ergebnisUnd]
 
 /-- Universeller Satz zur Stufe 1 der dreistufigen Prüfung (Art. 5 Abs. 5 i. V. m. ErwG 17):
     Ist ein Tatbestand des Anhangs I (Blacklist) erfüllt, so ist die Geschäftspraxis unter allen
@@ -880,18 +1031,16 @@ theorem art5_4_sondertatbestand_ohne_berufliche_sorgfalt
     pruefeUnlauterkeitDreistufigArt5 ⟨.nein, .ja, gk⟩ = .ja := by
   simp [bestimmeUnlauterkeitsStufeArt5, pruefeUnlauterkeitDreistufigArt5]
 
-/-- Universeller Äquivalenzsatz zur Generalklausel (Art. 5 Abs. 2 i. V. m. Abs. 3 Satz 2):
-    Die Generalklausel greift genau dann (`.ja`), wenn keine bloß übliche Werbeübertreibung
-    vorliegt und kumulativ ein Verstoß gegen die berufliche Sorgfalt sowie eine wesentliche
-    Beeinflussung (oder entsprechende Eignung) festgestellt sind. -/
+/-- Universeller Äquivalenzsatz zur Generalklausel (Art. 5 Abs. 2):
+    Die Generalklausel greift genau dann (`.ja`), wenn kumulativ ein Verstoß gegen die berufliche
+    Sorgfalt (Buchst. a) sowie eine wesentliche Beeinflussung oder entsprechende Eignung (Buchst. b)
+    festgestellt sind. -/
 theorem art5_2_generalklausel_kumulativ_iff (g : GeneralklauselLageArt5Abs2) :
     pruefeGeneralklauselArt5Abs2 g = .ja ↔
-      (g.nurUeblicheRechtmaessigeWerbeuebertreibung = false ∧
-       g.widersprichtBeruflicherSorgfalt = some true ∧
+      (g.widersprichtBeruflicherSorgfalt = some true ∧
        g.wesentlicheBeeinflussungOderEignung = some true) := by
   cases g with
-  | mk sorgfalt einfluss uebertreibung =>
-    cases uebertreibung <;>
-      simp [pruefeGeneralklauselArt5Abs2, ergebnisUnd_eq_ja, optionBoolZuErgebnis_eq_ja]
+  | mk sorgfalt einfluss =>
+    simp [pruefeGeneralklauselArt5Abs2, ergebnisUnd_eq_ja, optionBoolZuErgebnis_eq_ja]
 
 end EuLawLean.UGP

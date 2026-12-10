@@ -15,15 +15,20 @@ Quellen- und Geltungshinweise (streng anhand `02005L0029-20260927`):
   (Verhaltenskodizes), **Art. 11** (gerichtliche und behördliche Durchsetzung), **Art. 11a**
   (individuelle Verbraucherrechtsbehelfe seit Omnibus-RL (EU) 2019/2161), **Art. 12** (Begründung
   von Tatsachenbehauptungen) und **Art. 13** (Sanktionen einschl. CPC-Geldbußenrahmen).
-* **Geltungs- und Übergangsdaten (ausschließlich quellenbelegt):**
+* **Geltungs- und Übergangsdaten:**
   - Ursprüngliche Umsetzungsfrist nach **Art. 19 UAbs. 1**: **12. Juni 2007**; erstmaliger
     Anwendungsbeginn nach **Art. 19 UAbs. 2**: **12. Dezember 2007** (`20071212`).
   - Mitteilungsfrist der Mitgliedstaaten für Sanktionsvorschriften nach **Art. 13 Abs. 5**
     (Omnibus-Änderung): **28. November 2021** (`20211128`).
-  - Konsolidierungs- und Anwendungsstichtag der EmpCo-Änderungen (RL (EU) 2024/825 vom
-    28. 2. 2024, ABl. L 825 vom 6. 3. 2024) im Dokumentkopf von `02005L0029-20260927`:
-    **27. September 2026** (`20260927`). Die Umsetzungsartikel der Änderungsrichtlinien
-    (RL (EU) 2019/2161 und RL (EU) 2024/825) sind nicht Teil des konsolidierten Art. 19.
+  - Anwendungsbeginn der Omnibus-Änderungen (u. a. **Art. 11a** und **Art. 13 Abs. 3–4**):
+    **28. Mai 2022** (`20220528`) gemäß externem **Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161**
+    (Umsetzungsfrist 28. 11. 2021 nach Art. 7 Abs. 1 UAbs. 1 RL (EU) 2019/2161).
+  - Anwendungsbeginn der EmpCo-Änderungen (RL (EU) 2024/825 vom 28. 2. 2024, ABl. L 825 vom
+    6. 3. 2024) und Konsolidierungsstichtag im Dokumentkopf von `02005L0029-20260927`:
+    **27. September 2026** (`20260927`) gemäß externem **Art. 4 Abs. 1 UAbs. 2 RL (EU) 2024/825**
+    (Umsetzungsfrist **27. März 2026** nach Art. 4 Abs. 1 UAbs. 1 RL (EU) 2024/825).
+    Die Umsetzungs- und Anwendungsartikel der Änderungsrichtlinien (RL (EU) 2019/2161 und
+    RL (EU) 2024/825) sind externe Normen und nicht Teil des konsolidierten Art. 19.
 
 Modelliert:
 * **Art. 10**: Freiwillige Kontrolle durch Kodex-Urheber schließt Art.-11-Verfahren niemals aus;
@@ -41,21 +46,25 @@ Modelliert:
   angemessenen und wirksamen Rechtsbehelfen einschließlich **Schadenersatz** sowie
   **gegebenenfalls Preisminderung oder Vertragsbeendigung**, bei vollständiger Überlassung der
   Anwendungsvoraussetzungen und Folgen an die Mitgliedstaaten (Abs. 1 Satz 2–3) und Unberührtheit
-  sonstiger Rechtsbehelfe (Abs. 2). Systemvergleich zu **Art. 11a VRRL 2011/83/EU** (elektronische
-  Widerrufsfunktion ohne zivilrechtliche Fristhemmung im allgemeinen Regime) und **Art. 13 Abs. 2a
-  WKRL (EU) 2019/771** (Vorab-Informationspflicht ohne eigene zivilrechtliche Sanktionsfolge)
-  sowie Spannung zur Vertragsrechts-Unberührtheitsklausel des **Art. 3 Abs. 2 UGP-RL**.
+  sonstiger Rechtsbehelfe (Abs. 2); ausdrücklich nicht durch die Vertragsrechts-Unberührtheitsklausel
+  des **Art. 3 Abs. 2 UGP-RL** gesperrt.
 * **Art. 13 Abs. 1–5**: Wirksame, verhältnismäßige und abschreckende Sanktionen (Abs. 1),
   nicht abschließender Kriterienkatalog (Abs. 2 Buchst. a–f) sowie koordinierte CPC-Geldbußen
   nach Art. 21 VO (EU) 2017/2394:
   - Höchstbetrag mindestens **4 % des Jahresumsatzes in dem (den) betreffenden Mitgliedstaat(en)**
-    (Abs. 3, exakt geprüft ohne Division als `100 * hoechstbetrag ≥ 4 * umsatz`);
+    (Abs. 3, exakt geprüft ohne Division als `100 * hoechstbetrag ≥ 4 * umsatz`, inkl.
+    Null-Umsatz-Grenzfall `some 0` ohne `max`-Untergrenze);
   - Ersatz-Höchstbetrag mindestens **2 000 000 EUR** bei nicht verfügbaren Umsatzinformationen
-    (Abs. 4) — samt Beweis der **asymmetrischen 50-Mio.-EUR-Klippe** zwischen Abs. 3 und Abs. 4;
-  - **Verfassungsrechtliche Beschränkungsoption (Abs. 3 Satz 2 Buchst. a–b)**: Mitgliedstaaten
-    dürfen CPC-Geldbußen auf Art. 6–9, Anhang I und *fortgesetzte* Praktiken nach vorheriger
-    Unlauterkeitsfeststellung beschränken, sodass **Erstverstöße gegen die Generalklausel
-    (Art. 5 Abs. 2)** bußgeldfrei bleiben können.
+    (Abs. 4) — samt exakter beidseitiger Grenzwerte rund um die kontinuierliche Äquivalenzschwelle
+    von **50 000 000 EUR** sowie universellem Satz zur Umsatz-Informations-Asymmetrie (symmetrisch
+    zu Art. 8b Abs. 4–5 Klausel-RL 93/13/EWG);
+  - **Verfassungsrechtliche Beschränkungsoption (Abs. 3 Satz 2 Buchst. a–b)**: Mitgliedstaatliche
+    *Option* (kein unionsrechtliches Verbot nationaler Geldbußen!) „aus verfassungsrechtlichen
+    Gründen“ unter dem ausdrücklichen Vorbehalt „Unbeschadet der genannten Verordnung“
+    (VO (EU) 2017/2394, insb. Art. 9 Abs. 4 Buchst. h, Abs. 5) — modelliert über
+    `VerfassungsoptionLageArt13Abs3` (`ausVerfassungsrechtlichenGruenden : Option Bool := none`,
+    `istCpcVerfahren : Bool`, `mitgliedstaatNutztVerfassungsoption : Bool`) und
+    `LesartArt13Abs3Satz2`.
 
 Lesarten:
 * `LesartArt11aVertragsbehelfe`: Zur Wendung „sowie gegebenenfalls Preisminderung oder
@@ -65,6 +74,16 @@ Lesarten:
   vorsehen); `mitgliedstaatlicheAuswahlOffen` belässt den Mitgliedstaaten auch bei der
   Bereitstellung der Vertragsbehelfe im Rahmen des Art. 11a Abs. 1 Satz 2 einen eigenen
   Gestaltungsspielraum (`.offen`).
+* `LesartArt13Abs3Satz2`: Zwei unabhängige Auslegungsdimensionen zu Art. 13 Abs. 3 Satz 2
+  („Unbeschadet der genannten Verordnung können die Mitgliedstaaten die Verhängung von Geldbußen
+  aus verfassungsrechtlichen Gründen beschränken auf …“):
+  - Dimension (a) `LesartUnbeschadetCpc`: Wahrung der CPC-Bußgeldbefugnisse nach VO (EU) 2017/2394
+    (Art. 9 Abs. 4 Buchst. h, Abs. 5) selbst bei Inanspruchnahme der Verfassungsoption
+    (`.cpcBussgeldbefugnisseBleibenUnberuehrt`) vs. Entbindung auch von der CPC-Bußgeldpflicht
+    für Generalklausel-Erstverstöße (`.verfassungsoptionEntbindetAuchImCpc`).
+  - Dimension (b) `LesartReichweiteVerfassungsoption`: Beschränkungsoption greift nur für
+    CPC-Geldbußen (`.nurCpcGeldbussen`) vs. für alle Geldbußen auch außerhalb von CPC-Verfahren
+    (`.alleGeldbussenAuchAusserhalbCpc`).
 
 Nicht modelliert:
 * Nationales Prozess-, Schadenersatz- und Verjährungsrecht (Art. 11a Abs. 1 Satz 2, ErwG 21)
@@ -339,24 +358,7 @@ def konkreterIndividualAnspruchArt11a (l : IndividualRechtsbehelfLageArt11a) : E
       if !l.vertragBesteht then .nein
       else optionBoolZuErgebnis l.nationaleVoraussetzungenErfuellt
 
-/-- Systemvergleich zwischen UGP-RL Art. 11a, VRRL Art. 11a (RL 2011/83/EU) und WKRL Art. 13
-    Abs. 2a (RL (EU) 2019/771) hinsichtlich der unionsrechtlichen Normierung individueller
-    Zivilrechtsfolgen. -/
-inductive ZivilrechtsNormierungVergleich where
-  | ugpArt11a_zugangZwingendVoraussetzungenNational
-  | vrrlArt11a_funktionDurchnormiertFristhemmungImAllgemeinenRegimeOffen
-  | wkrlArt13Abs2a_infopflichtOhneEigeneZivilrechtlicheSanktionsnorm
-deriving DecidableEq, Repr
-
-/-- Zeigt im Systemvergleich, ob die jeweilige Unionsnorm selbst eine unmittelbar abgeschlossene
-    unionsrechtliche Zivilrechtsfolge ohne nationales Umsetzungs- oder Auslegungsgefälle normiert
-    (in allen drei Vergleichsnormen `false`). -/
-def unionsrechtlichAbgeschlosseneZivilrechtsfolge : ZivilrechtsNormierungVergleich → Bool
-  | .ugpArt11a_zugangZwingendVoraussetzungenNational => false
-  | .vrrlArt11a_funktionDurchnormiertFristhemmungImAllgemeinenRegimeOffen => false
-  | .wkrlArt13Abs2a_infopflichtOhneEigeneZivilrechtlicheSanktionsnorm => false
-
-/-! ## Art. 13: Sanktionen, 4-%- und 2-Mio.-EUR-CPC-Rahmen sowie Verfassungsbeschränkung -/
+/-! ## Art. 13: Sanktionen, 4-%- und 2-Mio.-EUR-CPC-Rahmen sowie Verfassungsoption (Abs. 3 Satz 2) -/
 
 /-- Art. 13 Abs. 2 Buchst. a–f: Nicht abschließender Kriterienkatalog für die
     Sanktionsbemessung. -/
@@ -370,7 +372,7 @@ structure SanktionsKriterienArt13Abs2 where
 deriving DecidableEq, Repr
 
 /-- Art. 13 Abs. 3 Satz 2 Buchst. a–b: Einordnung der verletzten UGP-Norm für die
-    verfassungsrechtliche Bußgeldbeschränkung. -/
+    mitgliedstaatliche Beschränkungsoption. -/
 inductive VerstossKategorieArt13Abs3 where
   /-- Verstoß gegen Art. 6, 7, 8, 9 oder Anhang I (Buchst. a). -/
   | art6Bis9OderAnhangI
@@ -382,25 +384,114 @@ inductive VerstossKategorieArt13Abs3 where
   | generalklauselArt5Abs2FortgesetztNachFeststellung
 deriving DecidableEq, Repr
 
-/-- Art. 13 Abs. 3 Satz 2: Darf ein Mitgliedstaat im CPC-Verfahren für die betreffende
-    Verstoßkategorie überhaupt eine Geldbuße verhängen bzw. sperrt die verfassungsrechtliche
-    Beschränkungsoption die Geldbuße?
-    Macht ein Mitgliedstaat von der verfassungsrechtlichen Beschränkung Gebrauch, bleiben
-    Erstverstöße gegen die Generalklausel Art. 5 Abs. 2 bußgeldfrei (`.nein`). -/
-def geldbusseErfassbarUnterVerfassungsoptionArt13Abs3
-    (msNutztVerfassungsbeschraenkung : Bool)
-    (kat : VerstossKategorieArt13Abs3) : Ergebnis :=
-  if !msNutztVerfassungsbeschraenkung then .ja
-  else match kat with
-    | .art6Bis9OderAnhangI => .ja
-    | .generalklauselArt5Abs2FortgesetztNachFeststellung => .ja
-    | .generalklauselArt5Abs2Erstverstoss => .nein
+/-- Dimension (a) zu Art. 13 Abs. 3 Satz 2 („Unbeschadet der genannten Verordnung“):
+    Wirkung des Vorbehalts zugunsten der VO (EU) 2017/2394 (insb. Art. 9 Abs. 4 Buchst. h,
+    Abs. 5 und Art. 21) im koordinierten CPC-Verfahren. -/
+inductive LesartUnbeschadetCpc where
+  /-- „Unbeschadet der genannten Verordnung“ wahrt die CPC-Bußgeldbefugnisse nach VO (EU)
+      2017/2394 (Art. 9 Abs. 4 Buchst. h, Abs. 5) selbst bei Inanspruchnahme der
+      Verfassungsoption (keine Entbindung von der CPC-Bußgeldpflicht). -/
+  | cpcBussgeldbefugnisseBleibenUnberuehrt
+  /-- Die Verfassungsoption entbindet den Mitgliedstaat auch im koordinierten CPC-Verfahren nach
+      Art. 21 VO (EU) 2017/2394 von der Pflicht, Generalklausel-Erstverstöße mit Geldbußen zu
+      bewehren („unbeschadet“ wahrt lediglich die übrigen CPC-Verfahrensbefugnisse). -/
+  | verfassungsoptionEntbindetAuchImCpc
+deriving DecidableEq, Repr
+
+/-- Dimension (b) zu Art. 13 Abs. 3 Satz 2 („die Verhängung von Geldbußen“):
+    Sachliche Reichweite der mitgliedstaatlichen Verfassungsoption. -/
+inductive LesartReichweiteVerfassungsoption where
+  /-- Systematisch-enge Lesart (Stellung in Abs. 3): Option betrifft allein CPC-Geldbußen nach
+      Art. 13 Abs. 3 Satz 1. -/
+  | nurCpcGeldbussen
+  /-- Wortlaut-weite Lesart („die Verhängung von Geldbußen“ statt „solcher Geldbußen“):
+      Option betrifft sämtliche Geldbußen sowohl im CPC- als auch im Nicht-CPC-Verfahren. -/
+  | alleGeldbussenAuchAusserhalbCpc
+deriving DecidableEq, Repr
+
+/-- Kombinierte Lesart zu Art. 13 Abs. 3 Satz 2 aus beiden Auslegungsdimensionen:
+    (a) Verhältnis zu VO (EU) 2017/2394 („Unbeschadet der genannten Verordnung“) und
+    (b) sachliche Reichweite (nur CPC-Geldbußen vs. alle Geldbußen). -/
+structure LesartArt13Abs3Satz2 where
+  unbeschadetCpc : LesartUnbeschadetCpc
+  reichweite : LesartReichweiteVerfassungsoption
+deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 3 Satz 2: Sachverhalt zur mitgliedstaatlichen Verfassungsoption.
+    Wichtig: Art. 13 Abs. 3 Satz 2 ist eine bloße **Mitgliedstaatsoption** („können …
+    beschränken“), kein unionsrechtliches Verbot nationaler Geldbußen gegen
+    Generalklausel-Erstverstöße; zudem setzt sie ausdrücklich **verfassungsrechtliche Gründe**
+    voraus (`ausVerfassungsrechtlichenGruenden : Option Bool := none`). -/
+structure VerfassungsoptionLageArt13Abs3 where
+  /-- Handelt es sich um ein koordiniertes CPC-Verfahren nach Art. 21 VO (EU) 2017/2394? -/
+  istCpcVerfahren : Bool
+  /-- Betroffene Verstoßkategorie nach Art. 13 Abs. 3 Satz 2 Buchst. a–b. -/
+  verstoss : VerstossKategorieArt13Abs3
+  /-- Macht der Mitgliedstaat von der Beschränkungsoption nach Art. 13 Abs. 3 Satz 2 Gebrauch? -/
+  mitgliedstaatNutztVerfassungsoption : Bool
+  /-- Besteht tatsächlich ein verfassungsrechtlicher Grund („aus verfassungsrechtlichen Gründen“,
+      etwa straf- oder bußgeldrechtliches Bestimmtheitsgebot)? `none` = offen. -/
+  ausVerfassungsrechtlichenGruenden : Option Bool := none
+deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 3 Satz 2: Entbindet die mitgliedstaatliche Verfassungsoption den Mitgliedstaat
+    unter der gewählten `lesart` von der unionsrechtlichen Bußgeldpflicht für den jeweiligen
+    Verstoß?
+    * `.nein`, wenn der Mitgliedstaat die Option nicht nutzt, ein Verstoß gegen Buchst. a
+      (Art. 6–9/Anhang I) oder Buchst. b (fortgesetzte Praxis nach Feststellung) vorliegt,
+      verfassungsrechtliche Gründe fehlen (`some false`) oder die gewählte `lesart` das
+      Verfahren nicht erfasst.
+    * `.ja` nur bei Generalklausel-Erstverstoß mit genutzter Option, feststehenden
+      verfassungsrechtlichen Gründen (`some true`) und Erfassung unter `lesart`.
+    * `.offen`, wenn es im erfassten Fall allein an der Klärung von
+      `ausVerfassungsrechtlichenGruenden` (`none`) hängt. -/
+def verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+    (lesart : LesartArt13Abs3Satz2)
+    (v : VerfassungsoptionLageArt13Abs3) : Ergebnis :=
+  if !v.mitgliedstaatNutztVerfassungsoption then .nein
+  else match v.verstoss with
+    | .art6Bis9OderAnhangI => .nein
+    | .generalklauselArt5Abs2FortgesetztNachFeststellung => .nein
+    | .generalklauselArt5Abs2Erstverstoss =>
+      if v.istCpcVerfahren then
+        match lesart.unbeschadetCpc with
+        | .cpcBussgeldbefugnisseBleibenUnberuehrt => .nein
+        | .verfassungsoptionEntbindetAuchImCpc =>
+          optionBoolZuErgebnis v.ausVerfassungsrechtlichenGruenden
+      else
+        match lesart.reichweite with
+        | .nurCpcGeldbussen => .nein
+        | .alleGeldbussenAuchAusserhalbCpc =>
+          optionBoolZuErgebnis v.ausVerfassungsrechtlichenGruenden
+
+/-- Art. 13 Abs. 3 Satz 1 i. V. m. Satz 2: Besteht eine unionsrechtliche **Pflicht** des
+    Mitgliedstaats, für diesen Verstoß den 4-%- bzw. 2-Mio.-EUR-CPC-Bußgeldrahmen bereitzustellen?
+    * Außerhalb eines CPC-Verfahrens nach Art. 21 VO (EU) 2017/2394 besteht keine
+      Art.-13-Abs.-3/4-CPC-Rahmenpflicht (`.nein`; es gilt Art. 13 Abs. 1).
+    * Im CPC-Verfahren besteht die Rahmenpflicht (`.ja`), sofern die Verfassungsoption nicht
+      wirksam entbindet (`.nein` bei wirksamer Entbindung; `.offen` bei ungeklärten
+      verfassungsrechtlichen Gründen).
+    * Hinweis: `.nein` bedeutet allein das Fehlen einer unionsrechtlichen *Pflicht* zum
+      CPC-Bußgeldrahmen — niemals ein unionsrechtliches *Verbot* nationaler Geldbußen! -/
+def unionsrechtlicheCpcBussgeldrahmenPflichtArt13
+    (lesart : LesartArt13Abs3Satz2)
+    (v : VerfassungsoptionLageArt13Abs3) : Ergebnis :=
+  if !v.istCpcVerfahren then .nein
+  else ergebnisNicht (verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3 lesart v)
+
+/-- Fester Mindest-Höchstbetrag bei fehlenden Umsatzinformationen (Art. 13 Abs. 4): 2 000 000 EUR. -/
+def mindestHoechstbetragFestEUR : Nat := 2000000
+
+/-- Kontinuierliche Äquivalenzschwelle zwischen Art. 13 Abs. 3 (4 % des Jahresumsatzes) und
+    Art. 13 Abs. 4 (2 000 000 EUR): exakt `50 000 000 EUR` (`4 % * 50 000 000 = 2 000 000`). -/
+def umsatzAequivalenzGrenzeEUR : Nat := 50000000
 
 /-- Art. 13 Abs. 3 und 4: Mindest-Höchstbetrag für Geldbußen bei koordinierten CPC-Verstößen
     nach Art. 21 VO (EU) 2017/2394 (ohne Division in ganzen EUR):
     * Sind Umsatzinformationen verfügbar (`some umsatzEur`), muss der nationale Höchstbetrag
       mindestens `4 %` des Jahresumsatzes im bzw. in den betreffenden Mitgliedstaat(en) erreichen:
-      `100 * hoechstbetragEur ≥ 4 * umsatzEur`.
+      `100 * hoechstbetragEur ≥ 4 * umsatzEur` (beachte den Null-Umsatz-Grenzfall `some 0`, bei
+      dem mangels `max`-Untergrenze bereits `0 EUR` der 4-%-Formel genügt).
     * Sind keine Umsatzinformationen verfügbar (`none`), muss der nationale Höchstbetrag
       mindestens `2 000 000 EUR` erreichen (Art. 13 Abs. 4). -/
 def mindestHoechstbetragKonformArt13Abs3Und4
@@ -408,14 +499,12 @@ def mindestHoechstbetragKonformArt13Abs3Und4
     (nationalerHoechstbetragEur : Nat) : Bool :=
   match jahresumsatzBetroffeneMSEur with
   | some u => 100 * nationalerHoechstbetragEur ≥ 4 * u
-  | none => nationalerHoechstbetragEur ≥ 2000000
+  | none => nationalerHoechstbetragEur ≥ mindestHoechstbetragFestEUR
 
 /-- Art. 13 Abs. 1–4: Sachverhalt zur Prüfung der Richtlinienkonformität eines nationalen
-    CPC-Bußgeldrahmens und einer konkreten Geldbuße. -/
+    Bußgeldrahmens und einer konkreten Geldbuße. -/
 structure CPCSanktionsLageArt13 where
-  istCPCVerfahrenArt21VO2017_2394 : Bool
-  verstoss : VerstossKategorieArt13Abs3
-  msNutztVerfassungsbeschraenkungArt13Abs3S2 : Bool
+  optionLage : VerfassungsoptionLageArt13Abs3
   /-- Jahresumsatz in dem (den) betreffenden Mitgliedstaat(en) in EUR (`none` = nicht verfügbar). -/
   jahresumsatzBetroffeneMSEur : Option Nat
   /-- Gesetzlicher Höchstbetrag des Mitgliedstaats in EUR. -/
@@ -424,54 +513,72 @@ structure CPCSanktionsLageArt13 where
   konkreteGeldbusseEur : Nat
 deriving DecidableEq, Repr
 
-/-- Art. 13 Abs. 3 und 4: Genügt der nationale gesetzliche Höchstbetrag im CPC-Verfahren den
-    unionsrechtlichen Mindestvorgaben (4 % Umsatz bzw. 2 Mio. EUR)?
-    Außerhalb eines CPC-Verfahrens nach Art. 21 VO (EU) 2017/2394 gelten nur die allgemeinen
-    Grundsätze des Abs. 1 (wirksam, verhältnismäßig, abschreckend → `.offen`). -/
-def cpcHoechstbetragRichtlinienkonformArt13 (s : CPCSanktionsLageArt13) : Ergebnis :=
-  if !s.istCPCVerfahrenArt21VO2017_2394 then .offen
-  else if mindestHoechstbetragKonformArt13Abs3Und4
-            s.jahresumsatzBetroffeneMSEur s.nationalerHoechstbetragEur then
-    .ja
-  else
-    .nein
+/-- Art. 13 Abs. 3 und 4: Genügt der nationale gesetzliche Höchstbetrag den unionsrechtlichen
+    CPC-Mindestvorgaben (4 % Umsatz bzw. 2 Mio. EUR)?
+    * Besteht eine CPC-Rahmenpflicht (`.ja`), wird exakt gegen `mindestHoechstbetragKonformArt13Abs3Und4`
+      geprüft (`.ja` / `.nein`).
+    * Besteht mangels CPC-Verfahren oder wegen wirksamer Verfassungsoption keine CPC-Rahmenpflicht
+      (`.nein`), gelten allein die allgemeinen Grundsätze des Art. 13 Abs. 1 (wirksam,
+      verhältnismäßig, abschreckend → `.offen`).
+    * Ist das Vorliegen verfassungsrechtlicher Gründe offen (`.offen`), bleibt das Ergebnis bei
+      Unterschreitung des 4-%- bzw. 2-Mio.-Rahmens `.offen` und ist bei Einhaltung des Rahmens `.ja`. -/
+def cpcHoechstbetragRichtlinienkonformArt13
+    (lesart : LesartArt13Abs3Satz2)
+    (s : CPCSanktionsLageArt13) : Ergebnis :=
+  let rahmenKonform :=
+    mindestHoechstbetragKonformArt13Abs3Und4
+      s.jahresumsatzBetroffeneMSEur s.nationalerHoechstbetragEur
+  match unionsrechtlicheCpcBussgeldrahmenPflichtArt13 lesart s.optionLage with
+  | .ja => if rahmenKonform then .ja else .nein
+  | .nein => .offen
+  | .offen => if rahmenKonform then .ja else .offen
 
-/-- Art. 13 Abs. 1–4: Ist die konkret bemessene Geldbuße unionsrechtlich zulässig?
-    * Bei gesperrtem Generalklausel-Erstverstoß unter Verfassungsbeschränkung: `.nein`.
-    * Bei Überschreitung des nationalen Höchstbetrags: `.nein`.
-    * Innerhalb eines zulässigen Rahmens bleibt die konkrete Bemessung wegen der nicht
-      abschließenden Kriterien des Art. 13 Abs. 2 ehrlich `.offen`. -/
-def konkreteGeldbusseZulaessigArt13 (s : CPCSanktionsLageArt13) : Ergebnis :=
-  if geldbusseErfassbarUnterVerfassungsoptionArt13Abs3
-       s.msNutztVerfassungsbeschraenkungArt13Abs3S2 s.verstoss == .nein then
-    .nein
-  else if s.konkreteGeldbusseEur > s.nationalerHoechstbetragEur then
-    .nein
-  else
-    .offen
+/-- Art. 13 Abs. 1–4: Konkrete Geldbußenbemessung im Verhältnis zum nationalen Höchstbetrag.
+    * Überschreitet die konkrete Geldbuße den gesetzlichen Höchstbetrag: `.nein`.
+    * Innerhalb des gesetzlichen Rahmens bleibt die konkrete Bemessung wegen des nicht
+      abschließenden Kriterienkatalogs des Art. 13 Abs. 2 ehrlich `.offen` — unabhängig davon, ob
+      der Mitgliedstaat von der Verfassungsoption des Art. 13 Abs. 3 Satz 2 Gebrauch macht
+      (Unionsrecht verbietet nationale Geldbußen gegen Generalklausel-Erstverstöße niemals!). -/
+def konkreteGeldbusseImRahmenArt13 (s : CPCSanktionsLageArt13) : Ergebnis :=
+  if s.konkreteGeldbusseEur > s.nationalerHoechstbetragEur then .nein
+  else .offen
 
-/-! ## Zeitliche Geltung (Art. 19, Art. 13 Abs. 5 und Konsolidierungsstichtag 27. 9. 2026) -/
+/-! ## Zeitliche Geltung (Art. 19, Art. 13 Abs. 5, Omnibus 2022 und EmpCo 2026) -/
 
 /-- Datum im ganzzahligen Format `JJJJMMTT`. -/
 abbrev DatumJMD := Nat
 
 /-- Erstmaliger Anwendungsbeginn der Stammrichtlinie 2005/29/EG nach Art. 19 UAbs. 2:
-    12. Dezember 2007 (`20071212`). -/
+    12. Dezember 2007 (`20071212`; Umsetzungsfrist 12. Juni 2007 nach Art. 19 UAbs. 1). -/
 def stichtagAnwendungArt19 : DatumJMD := 20071212
 
 /-- Mitteilungsfrist der Mitgliedstaaten für Sanktionsvorschriften nach Art. 13 Abs. 5:
     28. November 2021 (`20211128`). -/
 def stichtagSanktionsMitteilungArt13Abs5 : DatumJMD := 20211128
 
-/-- Konsolidierungs- und Anwendungsstichtag der Fassung `02005L0029-20260927` (inkl. EmpCo
-    RL (EU) 2024/825) gemäß Dokumentkopf: 27. September 2026 (`20260927`). -/
+/-- Anwendungsbeginn der Omnibus-Änderungen (insb. Art. 11a und Art. 13 Abs. 3–4):
+    28. Mai 2022 (`20220528`) gemäß externem **Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161**
+    (Umsetzungsfrist 28. November 2021 nach Art. 7 Abs. 1 UAbs. 1 RL (EU) 2019/2161; nicht Teil
+    des konsolidierten Art. 19). -/
+def stichtagOmnibusAnwendung : DatumJMD := 20220528
+
+/-- Anwendungsbeginn der EmpCo-Änderungen und Konsolidierungsstichtag von `02005L0029-20260927`:
+    27. September 2026 (`20260927`) gemäß externem **Art. 4 Abs. 1 UAbs. 2 RL (EU) 2024/825**
+    (Umsetzungsfrist **27. März 2026** nach Art. 4 Abs. 1 UAbs. 1 RL (EU) 2024/825; nicht Teil
+    des konsolidierten Art. 19). -/
 def stichtagEmpCoKonsolidierung : DatumJMD := 20260927
 
 /-- Gilt die Stammrichtlinie 2005/29/EG am Stichtag gemäß Art. 19 UAbs. 2? -/
 def stammRichtlinieAnwendbarArt19 (datum : DatumJMD) : Bool :=
   datum ≥ stichtagAnwendungArt19
 
-/-- Gilt die konsolidierte Fassung vom 27. 9. 2026 (inkl. EmpCo-Änderungen RL (EU) 2024/825)? -/
+/-- Gelten die Omnibus-Änderungen (insb. Art. 11a, Art. 13 Abs. 3–4) am Stichtag gemäß externem
+    Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161? -/
+def omnibusAenderungenAnwendbar (datum : DatumJMD) : Bool :=
+  datum ≥ stichtagOmnibusAnwendung
+
+/-- Gilt die konsolidierte Fassung vom 27. 9. 2026 (inkl. EmpCo-Änderungen RL (EU) 2024/825)
+    gemäß externem Art. 4 Abs. 1 UAbs. 2 RL (EU) 2024/825? -/
 def konsolidierteFassung2026Anwendbar (datum : DatumJMD) : Bool :=
   datum ≥ stichtagEmpCoKonsolidierung
 
@@ -512,8 +619,8 @@ theorem art11_2_einstellung_ohne_schaden_und_verschulden_universell
       ⟨praxisUnlauter, angewandt, schaden2, verschulden2, interesse⟩ := by
   rfl
 
-/-- Beidseitige Grenzen zu Art. 11a (individuelle Verbraucherrechtsbehelfe) und Systemvergleich
-    zu VRRL Art. 11a sowie WKRL Art. 13 Abs. 2a. -/
+/-- Beidseitige Grenzen zu Art. 11a (individuelle Verbraucherrechtsbehelfe nach Omnibus-RL
+    (EU) 2019/2161). -/
 theorem art11a_individuelle_rechtsbehelfe_grenzen :
     -- Zugangspflicht der Mitgliedstaaten nach Art. 11a Abs. 1 Satz 1
     mitgliedstaatMussZugangVorsehenArt11a .vertragsbehelfeBeiVertragZwingendZugaenglich .schadenersatz false = .ja ∧
@@ -526,11 +633,24 @@ theorem art11a_individuelle_rechtsbehelfe_grenzen :
     konkreterIndividualAnspruchArt11a ⟨true, .schadenersatz, false, none⟩ = .offen ∧
     konkreterIndividualAnspruchArt11a ⟨false, .schadenersatz, true, some true⟩ = .nein ∧
     konkreterIndividualAnspruchArt11a ⟨true, .vertragsbeendigung, true, some true⟩ = .ja ∧
-    konkreterIndividualAnspruchArt11a ⟨true, .vertragsbeendigung, false, some true⟩ = .nein ∧
-    -- Systemvergleich: keine der drei Normen regelt eine abgeschlossene EU-Zivilrechtsfolge
-    unionsrechtlichAbgeschlosseneZivilrechtsfolge .ugpArt11a_zugangZwingendVoraussetzungenNational = false ∧
-    unionsrechtlichAbgeschlosseneZivilrechtsfolge .vrrlArt11a_funktionDurchnormiertFristhemmungImAllgemeinenRegimeOffen = false ∧
-    unionsrechtlichAbgeschlosseneZivilrechtsfolge .wkrlArt13Abs2a_infopflichtOhneEigeneZivilrechtlicheSanktionsnorm = false := by
+    konkreterIndividualAnspruchArt11a ⟨true, .vertragsbeendigung, false, some true⟩ = .nein := by
+  decide
+
+/-- Verhältnis Art. 3 Abs. 2 zu Art. 11a: Die Vertragsrechts-Unberührtheitsklausel des Art. 3
+    Abs. 2 (`betrifftNurVertragsrechtArt3Abs2 = true`) sperrt individuelle Verbraucherrechtsbehelfe
+    nach Art. 11a (Schadenersatz, Preisminderung, Vertragsbeendigung) **nicht**
+    (`istIndividualrechtsbehelfArt11a = true` → `.ja`), während rein allgemeines Vertragsrecht
+    außerhalb von Art. 11a unberührt bleibt (`.nein`). -/
+theorem art3_2_sperrt_nicht_art11a_rechtsbehelfe :
+    let keineKollision : SektorKollisionArt3Abs4 := ⟨false, false, none⟩
+    let vertragsrechtAllgemein : AnwendungsbereichLageArt3 :=
+      ⟨.b2c, .ware, .nachAbschluss, some true, keineKollision, true, false, false, false, false⟩
+    let art11aVertragsbehelf : AnwendungsbereichLageArt3 :=
+      { vertragsrechtAllgemein with istIndividualrechtsbehelfArt11a := true }
+    ugpAnwendbarArt3 vertragsrechtAllgemein = .nein ∧
+    ugpAnwendbarArt3 art11aVertragsbehelf = .ja ∧
+    mitgliedstaatMussZugangVorsehenArt11a .vertragsbehelfeBeiVertragZwingendZugaenglich .vertragsbeendigung true = .ja ∧
+    konkreterIndividualAnspruchArt11a ⟨true, .vertragsbeendigung, true, some true⟩ = .ja := by
   decide
 
 /-- Universeller Satz zu Art. 11a Abs. 1 Satz 1 vs. Satz 2: Zwar verpflichtet Art. 11a Abs. 1
@@ -545,8 +665,18 @@ theorem art11a_schadenersatz_ohne_nationale_ausgestaltung_offen
         optionBoolZuErgebnis]
 
 /-- Beidseitige Grenzen zu Art. 13 (4-%-Jahresumsatz- und 2-Mio.-EUR-Grenze bei CPC-Verstößen
-    sowie verfassungsrechtliche Beschränkung in Abs. 3 Satz 2). -/
+    sowie mitgliedstaatliche Verfassungsoption in Abs. 3 Satz 2). -/
 theorem art13_sanktionen_cpc_grenzen :
+    let lesartCpcEntbunden : LesartArt13Abs3Satz2 :=
+      ⟨.verfassungsoptionEntbindetAuchImCpc, .nurCpcGeldbussen⟩
+    let lesartCpcUnberuehrt : LesartArt13Abs3Satz2 :=
+      ⟨.cpcBussgeldbefugnisseBleibenUnberuehrt, .alleGeldbussenAuchAusserhalbCpc⟩
+    let optCpcStandard : VerfassungsoptionLageArt13Abs3 :=
+      ⟨true, .art6Bis9OderAnhangI, false, none⟩
+    let optNichtCpc : VerfassungsoptionLageArt13Abs3 :=
+      ⟨false, .art6Bis9OderAnhangI, false, none⟩
+    let optErstverstoss : VerfassungsoptionLageArt13Abs3 :=
+      ⟨true, .generalklauselArt5Abs2Erstverstoss, true, some true⟩
     -- 4-%-Schwelle bei 50 Mio. EUR Umsatz (= exakt 2 000 000 EUR)
     mindestHoechstbetragKonformArt13Abs3Und4 (some 50000000) 2000000 = true ∧
     mindestHoechstbetragKonformArt13Abs3Und4 (some 50000000) 1999999 = false ∧
@@ -554,58 +684,177 @@ theorem art13_sanktionen_cpc_grenzen :
     mindestHoechstbetragKonformArt13Abs3Und4 none 2000000 = true ∧
     mindestHoechstbetragKonformArt13Abs3Und4 none 1999999 = false ∧
     -- CPC-Verfahren vs. rein nationales Verfahren
-    cpcHoechstbetragRichtlinienkonformArt13 ⟨true, .art6Bis9OderAnhangI, false, some 100000000, 4000000, 1000000⟩ = .ja ∧
-    cpcHoechstbetragRichtlinienkonformArt13 ⟨true, .art6Bis9OderAnhangI, false, some 100000000, 3999999, 1000000⟩ = .nein ∧
-    cpcHoechstbetragRichtlinienkonformArt13 ⟨false, .art6Bis9OderAnhangI, false, some 100000000, 50000, 10000⟩ = .offen ∧
-    -- Verfassungsrechtliche Beschränkung (Art. 13 Abs. 3 Satz 2)
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 true .generalklauselArt5Abs2Erstverstoss = .nein ∧
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 true .generalklauselArt5Abs2FortgesetztNachFeststellung = .ja ∧
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 true .art6Bis9OderAnhangI = .ja ∧
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 false .generalklauselArt5Abs2Erstverstoss = .ja ∧
-    -- Konkrete Geldbuße innerhalb vs. oberhalb des Rahmens / unter Verfassungssperre
-    konkreteGeldbusseZulaessigArt13 ⟨true, .generalklauselArt5Abs2Erstverstoss, true, none, 2000000, 1⟩ = .nein ∧
-    konkreteGeldbusseZulaessigArt13 ⟨true, .art6Bis9OderAnhangI, true, none, 2000000, 2000001⟩ = .nein ∧
-    konkreteGeldbusseZulaessigArt13 ⟨true, .art6Bis9OderAnhangI, true, none, 2000000, 2000000⟩ = .offen := by
+    cpcHoechstbetragRichtlinienkonformArt13 lesartCpcEntbunden ⟨optCpcStandard, some 100000000, 4000000, 1000000⟩ = .ja ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesartCpcEntbunden ⟨optCpcStandard, some 100000000, 3999999, 1000000⟩ = .nein ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesartCpcEntbunden ⟨optNichtCpc, some 100000000, 50000, 10000⟩ = .offen ∧
+    -- Verfassungsoption entbindet unter `lesartCpcEntbunden` vom CPC-Rahmen (`.offen`), unter
+    -- `lesartCpcUnberuehrt` dagegen nicht (`.nein` bei zu niedrigem Rahmen)
+    cpcHoechstbetragRichtlinienkonformArt13 lesartCpcEntbunden ⟨optErstverstoss, none, 0, 0⟩ = .offen ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesartCpcUnberuehrt ⟨optErstverstoss, none, 0, 0⟩ = .nein ∧
+    -- Konkrete Geldbuße: EU-Recht verbietet Geldbußen bei Generalklausel-Erstverstoß nicht (`.offen`),
+    -- nur Überschreitung des gesetzlichen Höchstbetrags liefert `.nein`
+    konkreteGeldbusseImRahmenArt13 ⟨optErstverstoss, none, 2000000, 1⟩ = .offen ∧
+    konkreteGeldbusseImRahmenArt13 ⟨optCpcStandard, none, 2000000, 2000001⟩ = .nein ∧
+    konkreteGeldbusseImRahmenArt13 ⟨optCpcStandard, none, 2000000, 2000000⟩ = .offen := by
   decide
 
-/-- Universeller Satz zur verfassungsrechtlichen Bußgeldbeschränkung (Art. 13 Abs. 3 Satz 2):
-    Macht ein Mitgliedstaat von der Beschränkungsoption Gebrauch, ist selbst im koordinierten
-    CPC-Verfahren jede Geldbuße für einen Erstverstoß gegen die Generalklausel (Art. 5 Abs. 2)
-    ausgeschlossen (`.nein`), während Verstöße gegen Art. 6–9/Anhang I sowie fortgesetzte
-    Praktiken nach vorheriger Feststellung erfasst bleiben (`.ja`). -/
-theorem art13_3_verfassungsbeschraenkung_klammert_generalklausel_erstverstoss_aus
-    (umsatz : Option Nat) (hoechstbetrag betrag : Nat) :
-    konkreteGeldbusseZulaessigArt13
-      ⟨true, .generalklauselArt5Abs2Erstverstoss, true, umsatz, hoechstbetrag, betrag⟩ = .nein ∧
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 true .art6Bis9OderAnhangI = .ja ∧
-    geldbusseErfassbarUnterVerfassungsoptionArt13Abs3 true
-      .generalklauselArt5Abs2FortgesetztNachFeststellung = .ja := by
-  simp [konkreteGeldbusseZulaessigArt13, geldbusseErfassbarUnterVerfassungsoptionArt13Abs3]
+/-- Divergenz- und Struktursatz zu Art. 13 Abs. 3 Satz 2 („Unbeschadet der genannten Verordnung
+    können die Mitgliedstaaten die Verhängung von Geldbußen aus verfassungsrechtlichen Gründen
+    beschränken auf …“):
+    1. **Dimension (a) — „Unbeschadet der genannten Verordnung“ (VO (EU) 2017/2394, Art. 9 Abs. 4
+       Buchst. h, Abs. 5) im CPC-Verfahren (`istCpcVerfahren = true`)**:
+       - Unter `.cpcBussgeldbefugnisseBleibenUnberuehrt` entbindet die Option nicht von der
+         CPC-Bußgeldpflicht (`.nein`, Rahmenpflicht bleibt `.ja`).
+       - Unter `.verfassungsoptionEntbindetAuchImCpc` entbindet die Option bei feststehenden
+         verfassungsrechtlichen Gründen (`some true`) von der CPC-Bußgeldpflicht (`.ja`,
+         Rahmenpflicht entfällt → `.nein`, was eine bloße Option und kein EU-Bußgeldverbot ist).
+    2. **Dimension (b) — Reichweite (nur CPC vs. alle Geldbußen) außerhalb von CPC-Verfahren
+       (`istCpcVerfahren = false`)**:
+       - Unter `.nurCpcGeldbussen` greift die Option außerhalb von CPC-Verfahren nicht (`.nein`).
+       - Unter `.alleGeldbussenAuchAusserhalbCpc` erfasst sie auch Nicht-CPC-Geldbußen (`.ja`).
+    3. **Tatbestandsmerkmal „aus verfassungsrechtlichen Gründen“**: Fehlen verfassungsrechtliche
+       Gründe (`some false`), entbindet die Option unter **keiner** Lesart (`.nein`); bleiben sie
+       offen (`none`), bleibt die Entbindung unter den erfassenden Lesarten ehrlich `.offen`.
+    4. **Unbeschränkbarer Kern (Buchst. a und b)**: Für Verstöße gegen Art. 6–9/Anhang I sowie
+       fortgesetzte Praktiken nach vorheriger Feststellung entbindet die Option unter **keiner**
+       Lesart und unabhängig von verfassungsrechtlichen Gründen jemals (`.nein`; CPC-Pflicht `.ja`). -/
+theorem art13_3_satz2_unbeschadet_cpc_lesarten
+    (lesart : LesartArt13Abs3Satz2)
+    (verfGrund : Option Bool)
+    (istCpc : Bool) :
+    let cpcErstverstoss : VerfassungsoptionLageArt13Abs3 :=
+      ⟨true, .generalklauselArt5Abs2Erstverstoss, true, some true⟩
+    let nichtCpcErstverstoss : VerfassungsoptionLageArt13Abs3 :=
+      ⟨false, .generalklauselArt5Abs2Erstverstoss, true, some true⟩
+    -- Dimension (a): „Unbeschadet der genannten Verordnung“ im CPC-Verfahren
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      ⟨.cpcBussgeldbefugnisseBleibenUnberuehrt, lesart.reichweite⟩ cpcErstverstoss = .nein ∧
+    unionsrechtlicheCpcBussgeldrahmenPflichtArt13
+      ⟨.cpcBussgeldbefugnisseBleibenUnberuehrt, lesart.reichweite⟩ cpcErstverstoss = .ja ∧
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      ⟨.verfassungsoptionEntbindetAuchImCpc, lesart.reichweite⟩ cpcErstverstoss = .ja ∧
+    unionsrechtlicheCpcBussgeldrahmenPflichtArt13
+      ⟨.verfassungsoptionEntbindetAuchImCpc, lesart.reichweite⟩ cpcErstverstoss = .nein ∧
+    -- Dimension (b): Reichweite außerhalb von CPC-Verfahren
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      ⟨lesart.unbeschadetCpc, .nurCpcGeldbussen⟩ nichtCpcErstverstoss = .nein ∧
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      ⟨lesart.unbeschadetCpc, .alleGeldbussenAuchAusserhalbCpc⟩ nichtCpcErstverstoss = .ja ∧
+    -- „aus verfassungsrechtlichen Gründen“: some false sperrt immer; none ergibt .offen
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      lesart ⟨istCpc, .generalklauselArt5Abs2Erstverstoss, true, some false⟩ = .nein ∧
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      ⟨.verfassungsoptionEntbindetAuchImCpc, .alleGeldbussenAuchAusserhalbCpc⟩
+      ⟨istCpc, .generalklauselArt5Abs2Erstverstoss, true, none⟩ = .offen ∧
+    -- Buchst. a und b bleiben unter jeder Lesart unbeschränkbar
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      lesart ⟨istCpc, .art6Bis9OderAnhangI, true, verfGrund⟩ = .nein ∧
+    verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3
+      lesart ⟨istCpc, .generalklauselArt5Abs2FortgesetztNachFeststellung, true, verfGrund⟩ = .nein ∧
+    unionsrechtlicheCpcBussgeldrahmenPflichtArt13
+      lesart ⟨true, .art6Bis9OderAnhangI, true, verfGrund⟩ = .ja ∧
+    unionsrechtlicheCpcBussgeldrahmenPflichtArt13
+      lesart ⟨true, .generalklauselArt5Abs2FortgesetztNachFeststellung, true, verfGrund⟩ = .ja := by
+  cases lesart with
+  | mk u r =>
+    cases u <;> cases r <;> cases istCpc <;>
+      simp [verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3,
+            unionsrechtlicheCpcBussgeldrahmenPflichtArt13,
+            optionBoolZuErgebnis, ergebnisNicht]
 
-/-- Asymmetrische 50-Mio.-EUR-Klippe zwischen Art. 13 Abs. 3 (4 % des Jahresumsatzes in den
-    betroffenen Mitgliedstaaten) und Art. 13 Abs. 4 (mindestens 2 Mio. EUR bei fehlenden
-    Umsatzinformationen):
-    * Bei verfügbarem Umsatz unter 50 Mio. EUR (z. B. 10 Mio. EUR) genügt ein Höchstbetrag von
-      400 000 EUR (Abs. 3: `true`), während bei fehlenden Umsatzinformationen 2 Mio. EUR
-      erforderlich sind (Abs. 4: `false` für 400 000 EUR).
-    * Bei verfügbarem Umsatz über 50 Mio. EUR (z. B. 500 Mio. EUR) sind 20 Mio. EUR erforderlich
-      (Abs. 3: `false` für 2 Mio. EUR), während bei fehlenden Umsatzinformationen ein gesetzlicher
-      Höchstbetrag von 2 Mio. EUR bereits richtlinienkonform ist (Abs. 4: `true`)! -/
-theorem art13_3_vs_4_umsatz_klippe_bei_50mio :
-    -- Kleinumsatz 10 Mio. EUR: 400 000 EUR genügt unter Abs. 3, nicht aber unter Abs. 4
-    mindestHoechstbetragKonformArt13Abs3Und4 (some 10000000) 400000 = true ∧
-    mindestHoechstbetragKonformArt13Abs3Und4 none 400000 = false ∧
-    -- Großumsatz 500 Mio. EUR: 2 Mio. EUR genügt unter Abs. 4, verfehlt aber Abs. 3 (20 Mio. EUR)
-    mindestHoechstbetragKonformArt13Abs3Und4 (some 500000000) 2000000 = false ∧
+/-- Null-Umsatz-Grenzfall zu Art. 13 Abs. 3 vs. Abs. 4:
+    Da Art. 13 Abs. 3 keine `max(2 Mio. EUR, 4 %)`-Untergrenze kennt, genügt bei bekanntem
+    Jahresumsatz von `0 EUR` (`some 0`, z. B. Neugründung oder fehlender Umsatz im betroffenen
+    Mitgliedstaat) bereits ein Höchstbetrag von `0 EUR` der 4-%-Formel (`true` / `.ja`), während
+    bei fehlenden Umsatzinformationen (`none`) nach Art. 13 Abs. 4 mindestens `2 000 000 EUR`
+    verlangt werden (`false` / `.nein`). Korrigierend greift bei bekanntem Null-Umsatz allein das
+    allgemeine Wirksamkeits- und Abschreckungsgebot des Art. 13 Abs. 1. -/
+theorem art13_null_umsatz_grenzfall (lesart : LesartArt13Abs3Satz2) (h : Nat) :
+    let optCpc : VerfassungsoptionLageArt13Abs3 := ⟨true, .art6Bis9OderAnhangI, false, none⟩
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 0) 0 = true ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 0) h = true ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 none 0 = false ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, some 0, 0, 0⟩ = .ja ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, none, 0, 0⟩ = .nein := by
+  simp [mindestHoechstbetragKonformArt13Abs3Und4, mindestHoechstbetragFestEUR,
+        cpcHoechstbetragRichtlinienkonformArt13, unionsrechtlicheCpcBussgeldrahmenPflichtArt13,
+        verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3, ergebnisNicht]
+
+/-- Art. 13 Abs. 3 und 4: Exakte beidseitige Grenzwerte rund um die kontinuierliche
+    Äquivalenzschwelle von **50 000 000 EUR** Jahresumsatz (`4 % = 2 000 000 EUR`, kein
+    Unstetigkeitssprung bei 50 Mio. EUR — symmetrisch zu Art. 8b Abs. 4–5 Klausel-RL 93/13/EWG):
+    * Bei bekanntem Jahresumsatz `49 999 975 EUR` genügt ein Höchstbetrag von `1 999 999 EUR`
+      (`< 2 Mio. EUR`!), während bei fehlenden Umsatzinformationen `1 999 999 EUR` zu niedrig ist.
+    * Exakt bei `50 000 000 EUR` stimmen beide Grenzen bei `2 000 000 EUR` überein.
+    * Bei bekanntem Jahresumsatz `50 000 025 EUR` ist ein Höchstbetrag von `2 000 000 EUR` zu
+      niedrig (erforderlich: `2 000 001 EUR`), während bei fehlenden Umsatzinformationen
+      `2 000 000 EUR` ausreicht. -/
+theorem art13_3_und_4_grenzwerte_50mio_beidseitig :
+    let lesart : LesartArt13Abs3Satz2 := ⟨.verfassungsoptionEntbindetAuchImCpc, .nurCpcGeldbussen⟩
+    let optCpc : VerfassungsoptionLageArt13Abs3 := ⟨true, .art6Bis9OderAnhangI, false, none⟩
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 49999975) 1999999 = true ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 49999975) 1999998 = false ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 none 1999999 = false ∧
     mindestHoechstbetragKonformArt13Abs3Und4 none 2000000 = true ∧
-    mindestHoechstbetragKonformArt13Abs3Und4 (some 500000000) 20000000 = true := by
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 50000000) 1999999 = false ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 50000000) 2000000 = true ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 50000025) 2000000 = false ∧
+    mindestHoechstbetragKonformArt13Abs3Und4 (some 50000025) 2000001 = true ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, some 49999975, 1999999, 0⟩ = .ja ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, none, 1999999, 0⟩ = .nein ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, some 50000025, 2000000, 0⟩ = .nein ∧
+    cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, none, 2000000, 0⟩ = .ja := by
   decide
 
-/-- Beidseitige Stichtagsgrenzen zur zeitlichen Geltung (Art. 19 UAbs. 2: 12. 12. 2007;
-    Konsolidierungsstichtag `02005L0029-20260927`: 27. 9. 2026). -/
+/-- Universeller Satz zur Umsatz-Informations-Asymmetrie zwischen Art. 13 Abs. 3 und Abs. 4
+    (symmetrisch zu Art. 8b Abs. 4–5 Klausel-RL 93/13/EWG):
+    Anders als die `max(Festbetrag, x %)`-Regeln etwa im CRA oder der DSGVO sieht Art. 13 keine
+    kombinierte Untergrenze vor, sondern eine reine Fallunterscheidung nach Verfügbarkeit von
+    Umsatzinformationen:
+    1. Für **jeden** Jahresumsatz `u > 50 000 000 EUR` in den betreffenden Mitgliedstaaten genügt
+       ein Höchstbetrag von `2 000 000 EUR` bei fehlenden Umsatzinformationen (Abs. 4 → `true` /
+       `.ja`), unterschreitet aber den Pflichtrahmen bei bekanntem Umsatz `u` (Abs. 3 → `false` /
+       `.nein`).
+    2. Für **jeden** Jahresumsatz `u ≤ 49 999 975 EUR` genügt bei bekanntem Umsatz `u` bereits ein
+       Höchstbetrag von `1 999 999 EUR` (Abs. 3 → `true` / `.ja`), obwohl bei unbekanntem Umsatz
+       mindestens `2 000 000 EUR` verlangt werden (Abs. 4 → `false` / `.nein`). -/
+theorem art13_3_und_4_umsatz_informations_asymmetrie_universal
+    (lesart : LesartArt13Abs3Satz2) :
+    let optCpc : VerfassungsoptionLageArt13Abs3 := ⟨true, .art6Bis9OderAnhangI, false, none⟩
+    (∀ u : Nat, u > umsatzAequivalenzGrenzeEUR →
+      mindestHoechstbetragKonformArt13Abs3Und4 none mindestHoechstbetragFestEUR = true ∧
+      mindestHoechstbetragKonformArt13Abs3Und4 (some u) mindestHoechstbetragFestEUR = false ∧
+      cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, none, mindestHoechstbetragFestEUR, 0⟩ = .ja ∧
+      cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, some u, mindestHoechstbetragFestEUR, 0⟩ = .nein) ∧
+    (∀ u : Nat, u ≤ 49999975 →
+      mindestHoechstbetragKonformArt13Abs3Und4 (some u) 1999999 = true ∧
+      mindestHoechstbetragKonformArt13Abs3Und4 none 1999999 = false ∧
+      cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, some u, 1999999, 0⟩ = .ja ∧
+      cpcHoechstbetragRichtlinienkonformArt13 lesart ⟨optCpc, none, 1999999, 0⟩ = .nein) := by
+  constructor
+  · intro u hu
+    simp only [umsatzAequivalenzGrenzeEUR] at hu
+    simp [mindestHoechstbetragKonformArt13Abs3Und4, mindestHoechstbetragFestEUR,
+          cpcHoechstbetragRichtlinienkonformArt13, unionsrechtlicheCpcBussgeldrahmenPflichtArt13,
+          verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3, ergebnisNicht]
+    omega
+  · intro u hu
+    simp [mindestHoechstbetragKonformArt13Abs3Und4, mindestHoechstbetragFestEUR,
+          cpcHoechstbetragRichtlinienkonformArt13, unionsrechtlicheCpcBussgeldrahmenPflichtArt13,
+          verfassungsoptionEntbindetVonBussgeldpflichtArt13Abs3, ergebnisNicht]
+    omega
+
+/-- Beidseitige Stichtagsgrenzen zur zeitlichen Geltung:
+    * Art. 19 UAbs. 2 (Stammrichtlinie): 12. 12. 2007 (`20071212`);
+    * externer Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161 (Omnibus, Art. 11a & Art. 13 Abs. 3–4):
+      28. 5. 2022 (`20220528`);
+    * externer Art. 4 Abs. 1 UAbs. 2 RL (EU) 2024/825 (EmpCo-Konsolidierung `02005L0029-20260927`):
+      27. 9. 2026 (`20260927`). -/
 theorem zeitliche_geltung_grenzen :
     stammRichtlinieAnwendbarArt19 20071211 = false ∧
     stammRichtlinieAnwendbarArt19 20071212 = true ∧
+    omnibusAenderungenAnwendbar 20220527 = false ∧
+    omnibusAenderungenAnwendbar 20220528 = true ∧
     konsolidierteFassung2026Anwendbar 20260926 = false ∧
     konsolidierteFassung2026Anwendbar 20260927 = true := by
   decide

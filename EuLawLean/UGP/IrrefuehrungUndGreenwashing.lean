@@ -25,11 +25,25 @@ Quellen- und Redaktionshinweise (anhand `02005L0029-20260927`):
   aus, während **Anhang I Nr. 11a** (nicht offengelegte bezahlte Werbung oder Zahlungen für ein
   höheres Ranking) keine Suchmaschinenausnahme kennt.
 * **Anhang I Nr. 4c** verbietet kompensationsbasierte Klimaneutralitätsaussagen per se
-  ausschließlich für **„ein Produkt“**, nicht ausdrücklich für die gesamte Geschäftstätigkeit des
-  Gewerbetreibenden (im Kontrast zu **Anhang I Nr. 4b** und **Art. 2 Buchst. o**).
+  ausschließlich für **„ein Produkt“** (umfasst nach Art. 2 Buchst. c i. V. m. ErwG 12
+  RL (EU) 2024/825 sowohl **Waren als auch Dienstleistungen**), nicht ausdrücklich für die gesamte
+  Geschäftstätigkeit des Gewerbetreibenden (im Kontrast zu **Anhang I Nr. 4b** und **Art. 2
+  Buchst. o**); Produktkategorie- und Markenaussagen bleiben unter Nr. 4c auslegungsbedürftig
+  (`.offen`).
 * **Anhang I Nr. 23f** (geplante Obsoleszenz) knüpft das Per-se-Verbot ausdrücklich an den
-  Kenntnisvorbehalt, dass dem Gewerbetreibenden Informationen über das Haltbarkeitsmerkmal und
-  seine Auswirkungen zur Verfügung stehen.
+  **Verfügbarkeitsvorbehalt**, dass dem Gewerbetreibenden Informationen über das
+  Haltbarkeitsmerkmal und seine Auswirkungen zur Verfügung stehen — nach **ErwG 19 RL (EU)
+  2024/825** greift das Verbot bereits mit objektiver Verfügbarkeit der Information, unabhängig von
+  subjektiver Kenntnisnahme durch den Gewerbetreibenden.
+
+Lesarten:
+* `LesartAnhangINr2a`: Zur syntaktischen Mehrdeutigkeit („nicht … oder nicht …“) in **Anhang I
+  Nr. 2a** (in DE, EN und FR gleichermaßen wörtlich disjunktiv formuliert):
+  - `.erwg7Konjunktiv` (durch **ErwG 7 RL (EU) 2024/825** eindeutig bestätigt): Ein
+    Nachhaltigkeitssiegel ist verboten, wenn es **weder** auf einem Zertifizierungssystem beruht
+    **noch** von staatlichen Stellen festgesetzt wurde (`¬Zertifizierung ∧ ¬Staatlich`).
+  - `.wortlautDisjunktivOder` (bloßer syntaktischer Wortlaut `¬Zertifizierung ∨ ¬Staatlich`):
+    Bereits das Fehlen einer der beiden Grundlagen würde das Verbot auslösen.
 
 Modelliert:
 * **Art. 6 Abs. 1 und 2**: Irreführende Handlungen (falsche Angaben oder täuschende Präsentation
@@ -400,12 +414,6 @@ def zukunftsPlanVollstaendigArt6Abs2d (z : ZukunftsUmweltaussageLageArt6Abs2d) :
   ergebnisUnd (optionBoolZuErgebnis z.regelmaessigePruefungUnabhaengigerExternerSachverstaendiger)
     (optionBoolZuErgebnis z.erkenntnisseVerbrauchernZurVerfuegung)
 
-/-- Negiert ein `Ergebnis` (`.ja ↔ .nein`, `.offen → .offen`). -/
-def ergebnisNicht : Ergebnis → Ergebnis
-  | .ja => .nein
-  | .nein => .ja
-  | .offen => .offen
-
 /-- Art. 6 Abs. 2 Buchst. d (EmpCo): Ist die Umweltaussage über die künftige Umweltleistung
     irreführend? -/
 def istZukunftsUmweltaussageIrrefuehrendArt6Abs2d (z : ZukunftsUmweltaussageLageArt6Abs2d) :
@@ -438,8 +446,9 @@ def istIrrelevanterVorteilIrrefuehrendArt6Abs2e (v : IrrelevanterVorteilLageArt6
 structure AufforderungZumKaufLageArt7Abs4 where
   istAufforderungZumKauf : Bool
   /-- Ergeben sich fehlende Angaben unmittelbar aus den Umständen oder werden sie durch
-      anderweitige Maßnahmen bei Medienbeschränkungen (Abs. 3) ausgeglichen? -/
-  ausUmstaendenOderMedienausgleichGedeckt : Bool
+      anderweitige Maßnahmen bei Medienbeschränkungen (Abs. 3) ausgeglichen? Wertungsbedürftig,
+      daher ehrlich `Option Bool := none`. -/
+  ausUmstaendenOderMedienausgleichGedeckt : Option Bool := none
   infoWesentlicheMerkmale_a : Bool
   infoIdentitaetAnschrift_b : Bool
   infoGesamtpreisUndLieferkosten_c : Bool
@@ -463,9 +472,11 @@ def fehltWesentlicheInfoArt7Abs4 (a : AufforderungZumKaufLageArt7Abs4) : Bool :=
 /-- Art. 7 Abs. 1 i. V. m. Abs. 3 und Abs. 4: Prüft die irreführende Unterlassung bei einer
     Aufforderung zum Kauf. -/
 def istUnterlassungAufforderungArt7Abs4 (a : AufforderungZumKaufLageArt7Abs4) : Ergebnis :=
-  if !a.istAufforderungZumKauf || a.ausUmstaendenOderMedienausgleichGedeckt then .nein
-  else if !fehltWesentlicheInfoArt7Abs4 a then .nein
-  else optionBoolZuErgebnis a.geschaeftlicheEntscheidungBeeinflusst
+  if !a.istAufforderungZumKauf || !fehltWesentlicheInfoArt7Abs4 a then .nein
+  else
+    ergebnisUnd
+      (optionBoolNichtZuErgebnis a.ausUmstaendenOderMedienausgleichGedeckt)
+      (optionBoolZuErgebnis a.geschaeftlicheEntscheidungBeeinflusst)
 
 /-- Art. 7 Abs. 4a (Omnibus): Sachverhalt zur Ranking-Transparenz bei Online-Produktsuchen.
     Wichtige Bereichsausnahme in Satz 2: Art. 7 Abs. 4a gilt **nicht** für Anbieter von
@@ -608,18 +619,40 @@ def istAggressivePraxisArt8 (a : AggressivePraxisLageArt8) : Ergebnis :=
 
 /-! ## Anhang I: Schwarze Liste (EmpCo-Greenwashing, Obsoleszenz und Schlüsselnummern) -/
 
-/-- Bezugsgegenstand einer Umweltaussage (entscheidend für den Schutzbereichsvergleich zwischen
-    Anhang I Nr. 4b und Nr. 4c). -/
+/-- Bezugsgegenstand einer Umweltaussage nach Art. 2 Buchst. o (entscheidend für den
+    Schutzbereichsvergleich zwischen Art. 2 Buchst. o, Anhang I Nr. 4b und Nr. 4c).
+    Beachte zu `.produkt`: Nach Art. 2 Buchst. c i. V. m. ErwG 12 RL (EU) 2024/825 umfasst
+    „Produkt“ sowohl **Waren als auch Dienstleistungen** (einschließlich Immobilien, digitaler
+    Dienstleistungen und digitaler Inhalte). -/
 inductive UmweltaussageBezug where
-  /-- Aussage bezieht sich auf ein Produkt. -/
+  /-- Aussage bezieht sich auf ein Produkt (Ware oder Dienstleistung i. S. d. Art. 2 Buchst. c,
+      ErwG 12 RL (EU) 2024/825). -/
   | produkt
+  /-- Aussage bezieht sich auf eine Produktkategorie (Art. 2 Buchst. o). -/
+  | produktkategorie
+  /-- Aussage bezieht sich auf eine Marke (Art. 2 Buchst. o). -/
+  | marke
   /-- Aussage bezieht sich auf die gesamte Geschäftstätigkeit des Gewerbetreibenden
-      (Unternehmensebene). -/
+      (Unternehmensebene, Art. 2 Buchst. o / Anhang I Nr. 4b). -/
   | gesamteGeschaeftstaetigkeitGewerbetreibender
 deriving DecidableEq, Repr
 
+/-- Lesarten zur syntaktischen Mehrdeutigkeit („nicht … oder nicht …“) in Anhang I Nr. 2a
+    (DE: „nicht auf einem Zertifizierungssystem beruht oder nicht von staatlichen Stellen
+    festgesetzt wurde“; EN: „not based on a certification scheme or not established by public
+    authorities“; FR: „n'est pas fondé sur un système de certification ou qui n'a pas été mis en
+    place par des autorités publiques“).
+    * `.erwg7Konjunktiv`: Normzweckgemäße konjunktive Negation („weder zertifiziert noch
+      staatlich festgesetzt“), durch **ErwG 7 RL (EU) 2024/825** eindeutig bestätigt.
+    * `.wortlautDisjunktivOder`: Wörtliche disjunktive Negation (`¬Zertifizierung ∨ ¬Staatlich`),
+      nach der bereits das Fehlen einer der beiden Grundlagen zum Verbot führen würde. -/
+inductive LesartAnhangINr2a where
+  | erwg7Konjunktiv
+  | wortlautDisjunktivOder
+deriving DecidableEq, Repr
+
 /-- Anhang I Nr. 2a (EmpCo): Anbringen eines Nachhaltigkeitssiegels ohne Zertifizierungssystem
-    (Art. 2 Buchst. r) und ohne Festsetzung durch staatliche Stellen. -/
+    (Art. 2 Buchst. r) und/oder ohne Festsetzung durch staatliche Stellen. -/
 structure AnhangINr2aLage where
   siegel : NachhaltigkeitssiegelLageArt2q
   angebracht : Bool
@@ -627,13 +660,19 @@ structure AnhangINr2aLage where
   zertifizierungssystem : ZertifizierungssystemLageArt2r
 deriving DecidableEq, Repr
 
-/-- Anhang I Nr. 2a: Per-se-Verbot unzertifizierter Nachhaltigkeitssiegel. -/
-def pruefeAnhangINr2a (l : AnhangINr2aLage) : Ergebnis :=
-  if !l.angebracht || l.vonStaatlichenStellenFestgesetzt then .nein
+/-- Anhang I Nr. 2a: Per-se-Verbot unzertifizierter Nachhaltigkeitssiegel unter expliziter
+    Lesartwahl (`LesartAnhangINr2a`). -/
+def pruefeAnhangINr2a (lesart : LesartAnhangINr2a) (l : AnhangINr2aLage) : Ergebnis :=
+  if !l.angebracht then .nein
   else
-    ergebnisUnd
-      (istNachhaltigkeitssiegelArt2q l.siegel)
-      (ergebnisNicht (erfuelltZertifizierungssystemArt2r l.zertifizierungssystem))
+    let istSiegel := istNachhaltigkeitssiegelArt2q l.siegel
+    let nichtZert := ergebnisNicht (erfuelltZertifizierungssystemArt2r l.zertifizierungssystem)
+    let nichtStaat := if l.vonStaatlichenStellenFestgesetzt then Ergebnis.nein else Ergebnis.ja
+    let grundlageFehlt :=
+      match lesart with
+      | .erwg7Konjunktiv => ergebnisUnd nichtZert nichtStaat
+      | .wortlautDisjunktivOder => ergebnisOder nichtZert nichtStaat
+    ergebnisUnd istSiegel grundlageFehlt
 
 /-- Anhang I Nr. 4a (EmpCo): Allgemeine Umweltaussage (Art. 2 Buchst. p) ohne Nachweis einer
     anerkannten hervorragenden Umweltleistung (Art. 2 Buchst. s). -/
@@ -658,29 +697,45 @@ structure AnhangINr4bLage where
   beziehtSichTatsaechlichNurAufTeilaspektOderEinzelaktivitaet : Option Bool
 deriving DecidableEq, Repr
 
-/-- Anhang I Nr. 4b: Gilt sowohl für Produkt- als auch für Unternehmens-Umweltaussagen. -/
+/-- Anhang I Nr. 4b: Gilt unmittelbar für Produkt- (Ware oder Dienstleistung) und
+    Unternehmens-Umweltaussagen; für Produktkategorie- und Markenaussagen bleibt die unmittelbare
+    Erfassung bei Teilaspektbezug auslegungsbedürftig (`.offen`). -/
 def pruefeAnhangINr4b (l : AnhangINr4bLage) : Ergebnis :=
   if !l.trifftUmweltaussage then .nein
-  else optionBoolZuErgebnis l.beziehtSichTatsaechlichNurAufTeilaspektOderEinzelaktivitaet
+  else
+    match l.bezug with
+    | .produkt | .gesamteGeschaeftstaetigkeitGewerbetreibender =>
+      optionBoolZuErgebnis l.beziehtSichTatsaechlichNurAufTeilaspektOderEinzelaktivitaet
+    | .produktkategorie | .marke =>
+      match l.beziehtSichTatsaechlichNurAufTeilaspektOderEinzelaktivitaet with
+      | some false => .nein
+      | some true | none => .offen
 
 /-- Anhang I Nr. 4c (EmpCo): Aussage auf Grundlage der Kompensation von Treibhausgasemissionen,
-    wonach **ein Produkt** neutrale, verringerte oder positive Treibhausgas-Auswirkungen hat.
-    Beachte den engeren Wortlaut gegenüber Nr. 4b: Nr. 4c nennt nur „ein Produkt“, nicht die
-    gesamte Geschäftstätigkeit des Gewerbetreibenden! -/
+    wonach **ein Produkt** (Ware oder Dienstleistung i. S. d. Art. 2 Buchst. c, ErwG 12
+    RL (EU) 2024/825) neutrale, verringerte oder positive Treibhausgas-Auswirkungen hat.
+    Beachte den engeren Wortlaut gegenüber Nr. 4b und Art. 2 Buchst. o: Nr. 4c nennt nur „ein
+    Produkt“ (`.ja`), nicht die gesamte Geschäftstätigkeit des Gewerbetreibenden (`.nein`);
+    Aussagen über eine Produktkategorie oder Marke bleiben unter Nr. 4c auslegungsbedürftig
+    (`.offen`). -/
 structure AnhangINr4cLage where
   trifftKompensationsbasierteTHGAussage : Bool
   bezug : UmweltaussageBezug
   behauptetNeutraleVerringerteOderPositiveTHGWirkung : Bool
 deriving DecidableEq, Repr
 
-/-- Anhang I Nr. 4c: Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen für Produkte. -/
+/-- Anhang I Nr. 4c: Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen für Produkte
+    (Waren und Dienstleistungen); Produktkategorie und Marke ergeben `.offen`, Unternehmensebene
+    ergibt `.nein`. -/
 def pruefeAnhangINr4c (l : AnhangINr4cLage) : Ergebnis :=
-  if l.trifftKompensationsbasierteTHGAussage &&
-     l.behauptetNeutraleVerringerteOderPositiveTHGWirkung &&
-     l.bezug == .produkt then
-    .ja
-  else
+  if !l.trifftKompensationsbasierteTHGAussage ||
+     !l.behauptetNeutraleVerringerteOderPositiveTHGWirkung then
     .nein
+  else match l.bezug with
+    | .produkt => .ja
+    | .produktkategorie => .offen
+    | .marke => .offen
+    | .gesamteGeschaeftstaetigkeitGewerbetreibender => .nein
 
 /-- Anhang I Nr. 11a (Omnibus): Anzeige von Online-Suchergebnissen ohne eindeutige Offenlegung
     bezahlter Werbung oder spezieller Zahlungen für ein höheres Ranking.
@@ -700,15 +755,18 @@ def pruefeAnhangINr11a (l : AnhangINr11aLage) : Ergebnis :=
 
 /-- Anhang I Nr. 23f (EmpCo): Kommerzielle Kommunikation über eine Ware mit gezielt
     haltbarkeitsbegrenzendem Merkmal (geplante Obsoleszenz) — mit ausdrücklichem
-    Kenntnisvorbehalt („obwohl dem Gewerbetreibenden Informationen … zur Verfügung stehen“). -/
+    **Verfügbarkeitsvorbehalt** („obwohl dem Gewerbetreibenden Informationen … zur Verfügung
+    stehen“). Nach **ErwG 19 RL (EU) 2024/825** genügt die objektive Verfügbarkeit der
+    Informationen beim Gewerbetreibenden, unabhängig von seiner tatsächlichen subjektiven
+    Kenntnisnahme. -/
 structure AnhangINr23fLage where
   kommerzielleKommunikationUeberWare : Bool
   merkmalZurBegrenzungDerHaltbarkeitEingefuehrt : Option Bool
   informationenDemGewerbetreibendenVerfuegbar : Option Bool
 deriving DecidableEq, Repr
 
-/-- Anhang I Nr. 23f: Per-se-Verbot geplanter Obsoleszenz nur bei Verfügbarkeit der
-    Informationen beim Gewerbetreibenden. -/
+/-- Anhang I Nr. 23f: Per-se-Verbot geplanter Obsoleszenz bei Verfügbarkeit der Informationen
+    beim Gewerbetreibenden (Verfügbarkeitsvorbehalt, ErwG 19 RL (EU) 2024/825). -/
 def pruefeAnhangINr23f (l : AnhangINr23fLage) : Ergebnis :=
   if !l.kommerzielleKommunikationUeberWare then .nein
   else
@@ -788,8 +846,10 @@ structure AnhangIBlacklistGesamtLage where
 deriving DecidableEq, Repr
 
 /-- Gesamtprüfung Anhang I (Stufe 1): Greift mindestens einer der modellierten Blacklist-Tatbestände? -/
-def pruefeAnhangIBlacklistGesamt (b : AnhangIBlacklistGesamtLage) : Ergebnis :=
-  ergebnisOder (pruefeAnhangINr2a b.nr2a) <|
+def pruefeAnhangIBlacklistGesamt
+    (lesartNr2a : LesartAnhangINr2a)
+    (b : AnhangIBlacklistGesamtLage) : Ergebnis :=
+  ergebnisOder (pruefeAnhangINr2a lesartNr2a b.nr2a) <|
   ergebnisOder (pruefeAnhangINr4a b.nr4a) <|
   ergebnisOder (pruefeAnhangINr4b b.nr4b) <|
   ergebnisOder (pruefeAnhangINr4c b.nr4c) <|
@@ -801,11 +861,12 @@ def pruefeAnhangIBlacklistGesamt (b : AnhangIBlacklistGesamtLage) : Ergebnis :=
 /-- Gesamte Unlauterkeitsprüfung über alle drei Stufen des Art. 5 (Anhang I → Art. 6–9 →
     Generalklausel Art. 5 Abs. 2). -/
 def pruefeGesamteUnlauterkeitUGP
+    (lesartNr2a : LesartAnhangINr2a)
     (blacklist : AnhangIBlacklistGesamtLage)
     (art6Bis9 : Ergebnis)
     (generalklausel : GeneralklauselLageArt5Abs2) : Ergebnis :=
   pruefeUnlauterkeitDreistufigArt5
-    ⟨pruefeAnhangIBlacklistGesamt blacklist, art6Bis9, generalklausel⟩
+    ⟨pruefeAnhangIBlacklistGesamt lesartNr2a blacklist, art6Bis9, generalklausel⟩
 
 /-! ## Grenzsätze und universelle Theoreme -/
 
@@ -867,11 +928,12 @@ theorem art6_2_d_zukunftsaussage_ohne_externen_pruefer_irrefuehrend
     Umweltvergleichsdienste (Abs. 7) und verdeckter kommerzieller Zweck (Abs. 2). -/
 theorem art7_unterlassung_ranking_bewertungen_vergleich_grenzen :
     let kaufOk : AufforderungZumKaufLageArt7Abs4 :=
-      ⟨true, false, true, true, true, false, true, true, true, true, some true⟩
-    -- Art. 7 Abs. 4 (inkl. Online-Marktplatz Buchst. f)
+      ⟨true, some false, true, true, true, false, true, true, true, true, some true⟩
+    -- Art. 7 Abs. 4 (inkl. Online-Marktplatz Buchst. f und `Option Bool` für Umstände/Medienausgleich)
     istUnterlassungAufforderungArt7Abs4 kaufOk = .nein ∧
     istUnterlassungAufforderungArt7Abs4 { kaufOk with infoDrittanbieterGewerbetreibenderOderNicht_f := false } = .ja ∧
-    istUnterlassungAufforderungArt7Abs4 { kaufOk with infoDrittanbieterGewerbetreibenderOderNicht_f := false, ausUmstaendenOderMedienausgleichGedeckt := true } = .nein ∧
+    istUnterlassungAufforderungArt7Abs4 { kaufOk with infoDrittanbieterGewerbetreibenderOderNicht_f := false, ausUmstaendenOderMedienausgleichGedeckt := some true } = .nein ∧
+    istUnterlassungAufforderungArt7Abs4 { kaufOk with infoDrittanbieterGewerbetreibenderOderNicht_f := false, ausUmstaendenOderMedienausgleichGedeckt := none } = .offen ∧
     istUnterlassungAufforderungArt7Abs4 { kaufOk with infoGesamtpreisUndLieferkosten_c := false, geschaeftlicheEntscheidungBeeinflusst := none } = .offen ∧
     -- Art. 7 Abs. 4a: Ranking-Transparenz vs. P2B-Suchmaschinenausnahme
     istRankingUnterlassungArt7Abs4a ⟨true, false, some false, some true⟩ = .ja ∧
@@ -927,22 +989,26 @@ theorem anhangI_empco_und_schluesselnummern_grenzen :
     let zertUnvoll : ZertifizierungssystemLageArt2r :=
       ⟨true, true, some true, some true, some true, some false⟩
     let allgUmwelt : UmweltaussageLageArt2 := ⟨false, true, some true, false, some false⟩
-    -- Nr. 2a: Nachhaltigkeitssiegel ohne Zertifizierungssystem / staatliche Festsetzung
-    pruefeAnhangINr2a ⟨siegelFreiwillig, true, false, zertUnvoll⟩ = .ja ∧
-    pruefeAnhangINr2a ⟨siegelFreiwillig, true, false, zertVoll⟩ = .nein ∧
-    pruefeAnhangINr2a ⟨siegelFreiwillig, true, true, zertUnvoll⟩ = .nein ∧
+    -- Nr. 2a: Nachhaltigkeitssiegel unter der ErwG-7-Lesart (`.erwg7Konjunktiv`)
+    pruefeAnhangINr2a .erwg7Konjunktiv ⟨siegelFreiwillig, true, false, zertUnvoll⟩ = .ja ∧
+    pruefeAnhangINr2a .erwg7Konjunktiv ⟨siegelFreiwillig, true, false, zertVoll⟩ = .nein ∧
+    pruefeAnhangINr2a .erwg7Konjunktiv ⟨siegelFreiwillig, true, true, zertUnvoll⟩ = .nein ∧
     -- Nr. 4a: allgemeine Umweltaussage ohne anerkannte hervorragende Umweltleistung
     pruefeAnhangINr4a ⟨allgUmwelt, .eigenerOderSonstigerNachweis, some true⟩ = .ja ∧
     pruefeAnhangINr4a ⟨allgUmwelt, .euUmweltzeichenVO66_2010, some true⟩ = .nein ∧
     pruefeAnhangINr4a ⟨allgUmwelt, .euUmweltzeichenVO66_2010, some false⟩ = .ja ∧
-    -- Nr. 4b: Gesamtaussage statt Teilaspekt (Produkt UND Unternehmen)
+    -- Nr. 4b: Gesamtaussage statt Teilaspekt (Produkt, Unternehmen, Kategorie, Marke)
     pruefeAnhangINr4b ⟨true, .produkt, some true⟩ = .ja ∧
     pruefeAnhangINr4b ⟨true, .gesamteGeschaeftstaetigkeitGewerbetreibender, some true⟩ = .ja ∧
+    pruefeAnhangINr4b ⟨true, .produktkategorie, some true⟩ = .offen ∧
+    pruefeAnhangINr4b ⟨true, .marke, some true⟩ = .offen ∧
     pruefeAnhangINr4b ⟨true, .produkt, some false⟩ = .nein ∧
-    -- Nr. 4c: CO₂-Kompensations-Aussage (Produkt vs. Unternehmen)
+    -- Nr. 4c: CO₂-Kompensations-Aussage (Produkt vs. Kategorie/Marke vs. Unternehmen)
     pruefeAnhangINr4c ⟨true, .produkt, true⟩ = .ja ∧
+    pruefeAnhangINr4c ⟨true, .produktkategorie, true⟩ = .offen ∧
+    pruefeAnhangINr4c ⟨true, .marke, true⟩ = .offen ∧
     pruefeAnhangINr4c ⟨true, .gesamteGeschaeftstaetigkeitGewerbetreibender, true⟩ = .nein ∧
-    -- Nr. 23f: geplante Obsoleszenz mit Kenntnisvorbehalt
+    -- Nr. 23f: geplante Obsoleszenz mit Verfügbarkeitsvorbehalt (ErwG 19 RL (EU) 2024/825)
     pruefeAnhangINr23f ⟨true, some true, some true⟩ = .ja ∧
     pruefeAnhangINr23f ⟨true, some true, some false⟩ = .nein ∧
     pruefeAnhangINr23f ⟨true, some true, none⟩ = .offen ∧
@@ -955,40 +1021,78 @@ theorem anhangI_empco_und_schluesselnummern_grenzen :
     pruefeAnhangISchluesselnummern ⟨some false, some false, some false, some false, some false, some false, some false, some false⟩ = .nein := by
   decide
 
+/-- Divergenzsatz zur syntaktischen „nicht … oder nicht …“-Mehrdeutigkeit in Anhang I Nr. 2a:
+    Sowohl der deutsche („nicht auf einem Zertifizierungssystem beruht oder nicht von staatlichen
+    Stellen festgesetzt wurde“) als auch der englische und französische Wortlaut verknüpfen die
+    beiden Negationen mit „oder“:
+    * Bei einem ordnungsgemäß zertifizierten privaten Siegel (nicht staatlich) **und** bei einem
+      staatlich festgesetzten Siegel ohne privates Dritt-Zertifizierungssystem divergieren beide
+      Lesarten diametral: `.erwg7Konjunktiv` (bestätigt durch ErwG 7 RL (EU) 2024/825) erlaubt
+      beide (`.nein`), während `.wortlautDisjunktivOder` beide verbieten würde (`.ja`).
+    * Fehlen beide Grundlagen, verbieten beide Lesarten das Siegel (`.ja`); liegen beide vor,
+      erlauben beide Lesarten es (`.nein`). -/
+theorem anhangI_2a_oder_mehrdeutigkeit_lesarten :
+    let siegel : NachhaltigkeitssiegelLageArt2q := ⟨false, true, some true⟩
+    let zertVoll : ZertifizierungssystemLageArt2r :=
+      ⟨true, true, some true, some true, some true, some true⟩
+    let zertFehlt : ZertifizierungssystemLageArt2r :=
+      ⟨false, false, some false, some false, some false, some false⟩
+    let privatZertifiziert : AnhangINr2aLage := ⟨siegel, true, false, zertVoll⟩
+    let staatlichOhneDrittZert : AnhangINr2aLage := ⟨siegel, true, true, zertFehlt⟩
+    let keinesVonBeiden : AnhangINr2aLage := ⟨siegel, true, false, zertFehlt⟩
+    let beidesVorhanden : AnhangINr2aLage := ⟨siegel, true, true, zertVoll⟩
+    -- Divergenz bei zertifiziertem privatem Siegel
+    pruefeAnhangINr2a .erwg7Konjunktiv privatZertifiziert = .nein ∧
+    pruefeAnhangINr2a .wortlautDisjunktivOder privatZertifiziert = .ja ∧
+    -- Divergenz bei staatlich festgesetztem Siegel ohne Dritt-Zertifizierungssystem
+    pruefeAnhangINr2a .erwg7Konjunktiv staatlichOhneDrittZert = .nein ∧
+    pruefeAnhangINr2a .wortlautDisjunktivOder staatlichOhneDrittZert = .ja ∧
+    -- Übereinstimmung an den Rändern (weder/noch → .ja; beides → .nein)
+    pruefeAnhangINr2a .erwg7Konjunktiv keinesVonBeiden = .ja ∧
+    pruefeAnhangINr2a .wortlautDisjunktivOder keinesVonBeiden = .ja ∧
+    pruefeAnhangINr2a .erwg7Konjunktiv beidesVorhanden = .nein ∧
+    pruefeAnhangINr2a .wortlautDisjunktivOder beidesVorhanden = .nein := by
+  decide
+
 /-- Universeller Satz zu Anhang I Nr. 2a i. V. m. Art. 2 Buchst. q und r: Wird ein freiwilliges
     Nachhaltigkeitssiegel angebracht, das nicht von staatlichen Stellen festgesetzt wurde und bei
     dem auch nur das vierte Zertifizierungskriterium (unabhängige objektive Drittüberwachung nach
-    Art. 2 Buchst. r Ziff. iv) fehlt, ist die Praxis stets per se unlauter (`.ja`). -/
+    Art. 2 Buchst. r Ziff. iv) fehlt, ist die Praxis unter **beiden** Lesarten stets per se
+    unlauter (`.ja`). -/
 theorem anhangI_2a_ohne_zertifizierung_und_ohne_staat_stets_unlauter
-    (d o : Bool) (k1 k2 k3 : Option Bool) :
-    pruefeAnhangINr2a
+    (lesart : LesartAnhangINr2a) (d o : Bool) (k1 k2 k3 : Option Bool) :
+    pruefeAnhangINr2a lesart
       ⟨⟨false, true, some true⟩, true, false, ⟨d, o, k1, k2, k3, some false⟩⟩ = .ja := by
-  cases d <;> cases o <;>
+  cases lesart <;> cases d <;> cases o <;>
     simp [pruefeAnhangINr2a, istNachhaltigkeitssiegelArt2q, erfuelltZertifizierungssystemArt2r,
           optionBoolZuErgebnis, ergebnisUnd_nein_right, ergebnisNicht] <;>
     rfl
 
-/-- Universeller Satz zur Produkt-vs.-Unternehmens-Lücke in Anhang I Nr. 4c (EmpCo):
-    Während Anhang I Nr. 4b ausdrücklich sowohl Aussagen zum „gesamten Produkt“ als auch zur
-    „gesamten Geschäftstätigkeit des Gewerbetreibenden“ erfasst, beschränkt Anhang I Nr. 4c das
-    Per-se-Verbot treibhausgaskompensationsbasierter Umweltwirkungen dem Wortlaut nach allein auf
-    „ein Produkt“ (`.ja`), sodass eine entsprechende kompensationsbasierte Klimaneutralitätsaussage
-    auf Unternehmensebene (`gesamteGeschaeftstaetigkeitGewerbetreibender`) nicht von Nr. 4c
-    erfasst wird (`.nein`). -/
+/-- Satz zur Produkt-vs.-Unternehmens-Lücke in Anhang I Nr. 4c (EmpCo) im Vergleich zu Art. 2
+    Buchst. o und Anhang I Nr. 4b:
+    * „Produkt“ umfasst nach Art. 2 Buchst. c i. V. m. ErwG 12 RL (EU) 2024/825 sowohl Waren als
+      auch Dienstleistungen und fällt eindeutig unter Nr. 4c (`.ja`).
+    * Die gesamte Geschäftstätigkeit des Gewerbetreibenden ist von Nr. 4b erfasst (`.ja`), von
+      Nr. 4c dem engeren Wortlaut nach jedoch nicht (`.nein`).
+    * Produktkategorie- und Markenaussagen (Art. 2 Buchst. o) bleiben unter Nr. 4c auslegungs-
+      bedürftig (`.offen`). -/
 theorem anhangI_4c_produkt_vs_unternehmen_kompensationsluecke :
     pruefeAnhangINr4c ⟨true, .produkt, true⟩ = .ja ∧
+    pruefeAnhangINr4c ⟨true, .produktkategorie, true⟩ = .offen ∧
+    pruefeAnhangINr4c ⟨true, .marke, true⟩ = .offen ∧
     pruefeAnhangINr4c ⟨true, .gesamteGeschaeftstaetigkeitGewerbetreibender, true⟩ = .nein ∧
     pruefeAnhangINr4b ⟨true, .produkt, some true⟩ = .ja ∧
     pruefeAnhangINr4b ⟨true, .gesamteGeschaeftstaetigkeitGewerbetreibender, some true⟩ = .ja := by
   decide
 
-/-- Universeller Satz zum Kenntnisvorbehalt bei geplanter Obsoleszenz (Anhang I Nr. 23f):
+/-- Satz zum **Verfügbarkeitsvorbehalt** bei geplanter Obsoleszenz (Anhang I Nr. 23f, ErwG 19
+    RL (EU) 2024/825):
     Selbst wenn feststeht, dass eine Ware ein zur Begrenzung ihrer Haltbarkeit eingeführtes
     Merkmal enthält (`some true`), löst kommerzielle Kommunikation über diese Ware das
     Per-se-Verbot des Anhangs I Nr. 23f genau dann aus, wenn dem Gewerbetreibenden Informationen
-    über das Merkmal und seine Auswirkungen zur Verfügung stehen (`some true` → `.ja`,
-    `some false` → `.nein`, `none` → `.offen`). -/
-theorem anhangI_23f_obsoleszenz_kenntnisvorbehalt :
+    über das Merkmal und seine Auswirkungen objektiv zur Verfügung stehen (`some true` → `.ja`,
+    unabhängig von subjektiver Kenntnisnahme; `some false` → `.nein`; `none` → `.offen`). -/
+theorem anhangI_23f_obsoleszenz_verfuegbarkeitsvorbehalt :
     pruefeAnhangINr23f ⟨true, some true, some true⟩ = .ja ∧
     pruefeAnhangINr23f ⟨true, some true, some false⟩ = .nein ∧
     pruefeAnhangINr23f ⟨true, some true, none⟩ = .offen := by
@@ -1001,13 +1105,14 @@ theorem anhangI_23f_obsoleszenz_kenntnisvorbehalt :
     Aggressivität nach Art. 6–9 (`.nein`) noch ein Verstoß gegen die berufliche Sorgfalt noch eine
     Spürbarkeit bzw. wesentliche Beeinflussung nach Art. 5 Abs. 2 vorliegt (`some false`). -/
 theorem anhangI_blacklist_ohne_spuerbarkeitspruefung_gesamt
+    (lesartNr2a : LesartAnhangINr2a)
     (b : AnhangIBlacklistGesamtLage)
     (h4c : pruefeAnhangINr4c b.nr4c = .ja)
     (art6Bis9 : Ergebnis)
     (gk : GeneralklauselLageArt5Abs2) :
-    pruefeAnhangIBlacklistGesamt b = .ja ∧
-    pruefeGesamteUnlauterkeitUGP b art6Bis9 gk = .ja := by
-  have hBl : pruefeAnhangIBlacklistGesamt b = .ja := by
+    pruefeAnhangIBlacklistGesamt lesartNr2a b = .ja ∧
+    pruefeGesamteUnlauterkeitUGP lesartNr2a b art6Bis9 gk = .ja := by
+  have hBl : pruefeAnhangIBlacklistGesamt lesartNr2a b = .ja := by
     simp [pruefeAnhangIBlacklistGesamt, h4c, ergebnisOder_ja_left, ergebnisOder_ja_right]
   exact ⟨hBl, by simp [pruefeGesamteUnlauterkeitUGP, hBl, pruefeUnlauterkeitDreistufigArt5,
                        bestimmeUnlauterkeitsStufeArt5]⟩
