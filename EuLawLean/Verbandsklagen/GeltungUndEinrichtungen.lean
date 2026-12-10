@@ -1,5 +1,6 @@
 import EuLawLean.Grundlagen.Quelle
 import EuLawLean.Grundlagen.Ergebnis
+import EuLawLean.P2B.BeschwerdeMediationDurchsetzung
 
 /-!
 # Verbandsklagen-Richtlinie: Geltungsbereich, Anhang I, Begriffe und qualifizierte Einrichtungen (Art. 1–6 und Anhang I RL (EU) 2020/1828)
@@ -74,15 +75,20 @@ Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
     via Art. 3 RL (EU) 2023/2673 für Nr. `(11)`), Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011),
     ODR-VO als zeitlich auslaufender Referenzakt (`(44)` VO (EU) Nr. 524/2013 bis `20280919`,
     gestrichen ab `20280920`), Pauschalreise (`(53)` RL (EU) 2015/2302), DSGVO (`(56)` VO (EU)
-    2016/679), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf (`(66)` RL (EU) 2019/771),
-    DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065), Data Act (`(69)` VO (EU)
-    2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf Reparatur
-    (`(70)` RL (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab `20271211`).
+    2016/679), Geoblocking (`(63)` VO (EU) 2018/302: nur Art. 3–5 für Verbraucher, ohne Art. 6
+    und ohne B2B-Kunden), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf (`(66)` RL (EU)
+    2019/771), DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065), Data Act (`(69)`
+    VO (EU) 2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf
+    Reparatur (`(70)` RL (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab
+    `20271211`).
   - **Über Art. 2 Abs. 3 & ErwG 21 ausdrücklich unberührt (EU-IPR):** Brüssel-Ia-VO (EU) Nr.
     1215/2012 (mit Grenze nach ErwG 22 für Verwaltungsbehörden), Rom-I-VO (EG) Nr. 593/2008,
     Rom-II-VO (EG) Nr. 864/2007.
   - **Nicht in Anhang I:** eIDAS-VO (EU) Nr. 910/2014, Umweltinfo-RL 2003/4/EG, DORA VO (EU)
-    2022/2554, PPWR VO (EU) 2025/40 (sowie CRA bis `20271210` und ODR-VO ab `20280920`, jeweils
+    2022/2554, PPWR VO (EU) 2025/40, Data Governance Act VO (EU) 2022/868 (DGA) und P2B-VO (EU)
+    2019/1150 (B2B-Verordnung mit eigenständiger Verbandsklage in Art. 14 P2B-VO; Cross-Act-Brücke
+    über `EuLawLean.P2B.BeschwerdeMediationDurchsetzung` zu Art. 4 Abs. 3, Art. 5 Abs. 4 und
+    Art. 6 Abs. 3 RL (EU) 2020/1828) (sowie CRA bis `20271210` und ODR-VO ab `20280920`, jeweils
     vorbehaltlich nationaler Ausdehnung nach ErwG 18).
 
 Modelliert:
@@ -411,6 +417,13 @@ def anhangI_nr56_dsgvo : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (56)
   "Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum \
   Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten"
 
+def anhangI_nr63_geoblocking : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (63)"
+  "(63) Verordnung (EU) 2018/302 des Europäischen Parlaments und des Rates vom 28. Februar 2018 \
+  über Maßnahmen gegen ungerechtfertigtes Geoblocking und andere Formen der Diskriminierung \
+  aufgrund der Staatsangehörigkeit, des Wohnsitzes oder des Ortes der Niederlassung des Kunden \
+  innerhalb des Binnenmarkts und zur Änderung der Verordnungen (EG) Nr. 2006/2004 und (EU) \
+  2017/2394 sowie der Richtlinie 2009/22/EG (ABl. L 60 I vom 2.3.2018, S. 1): Artikel 3 bis 5."
+
 def anhangI_nr65_digitaleInhalte : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (65)"
   "Richtlinie (EU) 2019/770 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über \
   bestimmte vertragsrechtliche Aspekte der Bereitstellung digitaler Inhalte und digitaler \
@@ -505,6 +518,18 @@ def pld_art21_umleitung : Zitat := zitat "02024L2853-20241118" "Art. 21"
   weiterhin für Produkte, die vor diesem Zeitpunkt in Verkehr gebracht oder in Betrieb genommen \
   wurden. Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende \
   Richtlinie und sind nach Maßgabe der Entsprechungstabelle im Anhang zu lesen."
+
+/-- Parallelnorm zu Art. 5 Abs. 4 Satz 1–2 RL (EU) 2020/1828 in der P2B-VO: Prüfungs- und
+    Widerrufsverfahren auf Bedenken eines Mitgliedstaats oder der Kommission — ohne ein dem
+    Art. 5 Abs. 4 Satz 3 RL (EU) 2020/1828 entsprechendes Einwendungsrecht des beklagten Anbieters
+    im gerichtlichen Verfahren. -/
+def p2b_art14_8_ueberpruefung : Zitat := zitat "32019R1150" "Art. 14 Abs. 8"
+  "Äußert ein Mitgliedstaat oder die Kommission Bedenken hinsichtlich der Erfüllung der in \
+  Absatz 3 genannten Kriterien durch eine Organisation oder einen Verband oder der in Absatz 4 \
+  genannten Kriterien durch eine öffentliche Stelle, so prüft der Mitgliedstaat, der die \
+  Organisation, den Verband oder die öffentliche Stelle nach Absatz 5 benannt hat, die Bedenken \
+  und widerruft gegebenenfalls die Benennung, wenn eines oder mehrere der Kriterien nicht erfüllt \
+  sind."
 
 def erwg14_verbraucherbegriff : Zitat := zitat "32020L1828" "ErwG 14"
   "Diese Richtlinie sollte jedoch die Interessen natürlicher Personen, die durch solche Verstöße \
@@ -694,6 +719,7 @@ inductive FormalisierterRechtsakt where
   | odrVO_524_2013
   | pauschalreise_2015_2302
   | dsgvo_2016_679
+  | geoblocking_2018_302
   | digitaleInhalte_2019_770
   | warenkauf_2019_771
   | dma_2022_1925
@@ -709,6 +735,8 @@ inductive FormalisierterRechtsakt where
   | dora_2022_2554
   | cra_2024_2847
   | ppwr_2025_40
+  | dga_2022_868
+  | p2b_2019_1150
 deriving DecidableEq, Repr
 
 /-- Status eines Rechtsakts in Bezug auf Anhang I (`02020L1828-20260802` und zeitlich nachfolgende
@@ -765,6 +793,10 @@ def aenderungsBefehlNummerBerichtigt : FormalisierterRechtsakt → Option Nat
     * **PLD (RL (EU) 2024/2853):** Umleitung über Nr. `(1)` nach Art. 21 ab `20261209` (vorher in
       Verkehr gebrachte/in Betrieb genommene Produkte verbleiben unter Nr. `(1)` RL 85/374/EWG).
     * **CRA (VO (EU) 2024/2847):** Nr. `(72)` (Art. 65, Art. 67, Art. 71 Abs. 2) ab `20271211`.
+    * **Geoblocking (VO (EU) 2018/302):** Nr. `(63)` (ausdrücklich nur **Art. 3–5** zugunsten von
+      Verbrauchern; Art. 6 über passive Verkaufsbeschränkungen und B2B-Kunden sind nicht erfasst).
+    * **DGA (VO (EU) 2022/868) und P2B-VO (VO (EU) 2019/1150):** nicht in Anhang I; die P2B-VO
+      enthält als B2B-Verordnung stattdessen eine eigenständige Verbandsklage in Art. 14 P2B-VO.
     * **ODR-VO (VO (EU) Nr. 524/2013):** formell Nr. `(44)` bis `20280919`, gestrichen ab
       `20280920` (Art. 4, Art. 5 Abs. 1 UAbs. 2 RL (EU) 2025/2647). -/
 def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt → AnhangIStatus
@@ -784,6 +816,7 @@ def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt �
     if stichtag < stichtagODRStreichungAnhangI then .direktInAnhangI 44 else .nichtInAnhangI
   | .pauschalreise_2015_2302 => .direktInAnhangI 53
   | .dsgvo_2016_679 => .direktInAnhangI 56
+  | .geoblocking_2018_302 => .direktInAnhangI 63
   | .digitaleInhalte_2019_770 => .direktInAnhangI 65
   | .warenkauf_2019_771 => .direktInAnhangI 66
   | .dma_2022_1925 => .direktInAnhangI 67
@@ -802,6 +835,8 @@ def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt �
   | .cra_2024_2847 =>
     if stichtag ≥ stichtagCRAAnhangI then .direktInAnhangI 72 else .nichtInAnhangI
   | .ppwr_2025_40 => .nichtInAnhangI
+  | .dga_2022_868 => .nichtInAnhangI
+  | .p2b_2019_1150 => .nichtInAnhangI
 
 /-- Prüft, ob ein formalisierter Rechtsakt zum angegebenen `stichtag` (direkt oder über
     gesetzliche Umleitungsnorm) in den sachlichen Pflicht-Anwendungsbereich des Anhangs I
@@ -1485,5 +1520,99 @@ theorem art6Abs3_vs_art5Abs4_satzungszweckUndDivergenz (lesart : LesartArt5Abs4V
     grenzueberschreitendeKlagebefugnisAnerkanntArt6
       .eigenesPruefungsUndAussetzungsrechtDesGerichts ⟨true, some true, true⟩ = .offen := by
   cases lesart <;> decide
+
+/-! ## Wave-8-Abdeckung in Anhang I und Cross-Act-Brücke zur P2B-VO Art. 14 (`X-2`) -/
+
+/-- Anhang I (`02020L1828-20260802`) — Abdeckung der drei Wave-8-Rechtsakte:
+    * **Geoblocking-VO (EU) 2018/302:** unmittelbar in Anhang I Nr. `(63)` aufgeführt (beschränkt
+      auf Art. 3–5 zugunsten von Verbrauchern; Art. 6 über passive Verkaufsbeschränkungen und
+      B2B-Kunden bleiben außerhalb des Anhang-I-Verbraucherschutzbereichs).
+    * **Data Governance Act (EU) 2022/868:** stichtagsunabhängig **nicht** in Anhang I.
+    * **P2B-VO (EU) 2019/1150:** stichtagsunabhängig **nicht** in Anhang I (reine B2B-Verordnung
+      mit eigenständiger Verbandsklagebefugnis in Art. 14 P2B-VO). -/
+theorem anhangI_wave8_geoblocking_dga_p2b (stichtag : DatumZahl) :
+    anhangIStatusFormalisiert stichtag .geoblocking_2018_302 = .direktInAnhangI 63 ∧
+    vonAnhangIErfasst stichtag .geoblocking_2018_302 = true ∧
+    anhangIStatusFormalisiert stichtag .dga_2022_868 = .nichtInAnhangI ∧
+    vonAnhangIErfasst stichtag .dga_2022_868 = false ∧
+    anhangIStatusFormalisiert stichtag .p2b_2019_1150 = .nichtInAnhangI ∧
+    vonAnhangIErfasst stichtag .p2b_2019_1150 = false :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Cross-Act-Brücke P2B-VO Art. 14 Abs. 3 vs. Verbandsklagen-RL Art. 4 Abs. 3 (`X-2`):**
+    Die P2B-VO (EU) 2019/1150 ist nicht in Anhang I der Verbandsklagen-RL enthalten, sondern
+    errichtet für gewerbliche Nutzer und Nutzer mit Unternehmenswebsite ein eigenständiges
+    kollektives Unterlassungsklagerecht in Art. 14 P2B-VO (`EuLawLean.P2B.verbandKlagebefugtArt14`).
+    Ein unmittelbarer Strukturvergleich der Benennungs- bzw. Klagebefugniskriterien zeigt zwei
+    scharfe Schwellenunterschiede zugunsten der P2B-Verbände:
+    1. **Keine 12-Monats-Vorbestandsschwelle in Art. 14 Abs. 3 P2B-VO:** Während Art. 4 Abs. 3
+       Buchst. a RL (EU) 2020/1828 zwingend `≥ 12` Monate vorherige öffentliche Tätigkeit
+       verlangt, kennt Art. 14 Abs. 3 P2B-VO (vier kumulative Kriterien: ordnungsgemäße
+       Errichtung, dauerhaftes kollektives Vertretungsziel, keine Gewinnerzielungsabsicht,
+       Unabhängigkeit von Drittgeldgebern samt Offenlegung nach UAbs. 2) keine Mindestbestandsdauer.
+       Ein erst vor 6 Monaten (allgemein `< 12` Monaten) gegründeter Wirtschaftsverband ist daher
+       unter Art. 14 Abs. 3 P2B-VO klagebefugt (`.ja`), scheitert aber an Art. 4 Abs. 3 RL (EU)
+       2020/1828 (`.nein`).
+    2. **Kein Insolvenzfreiheitskriterium in Art. 14 Abs. 3 P2B-VO:** Während Art. 4 Abs. 3
+       Buchst. d RL (EU) 2020/1828 die Insolvenzfreiheit (`nichtInsolvent = true`) zwingend
+       fordert, sieht Art. 14 Abs. 3 P2B-VO kein entsprechendes Kriterium vor; ein Verband mit
+       eröffnetem Insolvenzverfahren scheitert an Art. 4 Abs. 3 RL (EU) 2020/1828 (`.nein`),
+       erfüllt aber unverändert die vier Kriterien des Art. 14 Abs. 3 P2B-VO (`.ja`).
+    3. **Klageziel-Kontrast:** Im Gegenzug deckt Art. 14 Abs. 1 P2B-VO ausschließlich
+       Unterlassungs- und Beendigungsklagen (`.schadensersatz` -> `.nein`), während Art. 1 Abs. 2
+       RL (EU) 2020/1828 sowohl Unterlassungs- als auch Abhilfeentscheidungen vorschreibt.
+
+    *Institutionelle Parallelen (siehe auch `p2b_art14Abs7_8_vs_verbandsklagen_art6Abs3_art5Abs4_paralleleUndAsymmetrie`):*
+    * **P2B Art. 14 Abs. 7 ↔ RL 2020/1828 Art. 6 Abs. 3:** Beide Normen ordnen die Bindungswirkung
+      des Kommissionsverzeichnisses als abstrakten Berechtigungsnachweis an, jeweils unbeschadet des
+      gerichtlichen Prüfungsrechts zum Kläger- bzw. Satzungszweck im konkreten Einzelfall.
+    * **P2B Art. 14 Abs. 8 ↔ RL 2020/1828 Art. 5 Abs. 4:** Beide Normen sehen ein Überprüfungs-
+      und Widerrufsverfahren durch den benennenden Mitgliedstaat auf Bedenken eines anderen
+      Mitgliedstaats oder der Kommission vor; **nur** Art. 5 Abs. 4 Satz 3 RL (EU) 2020/1828 räumt
+      jedoch dem beklagten Unternehmer ein ausdrückliches Einwendungsrecht im laufenden Verfahren ein. -/
+theorem p2b_art14Abs3_vs_verbandsklagen_art4Abs3_kriterienDivergenz
+    (l : P2B.LesartArt14Offenlegung) (stichtag : DatumZahl) (monate : Nat) (hJung : monate < 12) :
+    let neuGegruendeterVerbandRL : OrganisationKriterienArt4Abs3 :=
+      musterOrganisationArt4Abs3 monate
+    let insolventerVerbandRL : OrganisationKriterienArt4Abs3 :=
+      { musterOrganisationArt4Abs3 24 with nichtInsolvent := false }
+    vonAnhangIErfasst stichtag .p2b_2019_1150 = false ∧
+    P2B.verbandKlagebefugtArt14 l .beendigungOderUntersagung P2B.musterVerband = .ja ∧
+    P2B.verbandKlagebefugtArt14 l .schadensersatz P2B.musterVerband = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 neuGegruendeterVerbandRL = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 (musterOrganisationArt4Abs3 6) = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 insolventerVerbandRL = .nein := by
+  refine ⟨rfl, ?_, rfl, ?_, by decide, by decide⟩
+  · cases l <;> rfl
+  · exact (zwölfMonate_grenze_allgemein (musterOrganisationArt4Abs3 monate)).1 hJung
+
+/-- **Institutionelle Parallele & Asymmetrie (`X-2`): P2B Art. 14 Abs. 7–8 ↔ Verbandsklagen-RL
+    Art. 6 Abs. 3 & Art. 5 Abs. 4:**
+    1. **Parallele (P2B Art. 14 Abs. 7 ↔ RL 2020/1828 Art. 6 Abs. 3):** Trotz Eintragung auf der
+       Kommissionsliste (Amtsblattverzeichnis nach Art. 14 Abs. 6 P2B bzw. Verzeichnis nach Art. 5
+       Abs. 1 RL 2020/1828) bleibt das angerufene Gericht in beiden Rechtsakten befugt, die
+       Klagebefugnis mangels Einzelfall-Zweckdeckung zu verneinen (jeweils `.nein`), während bei
+       gedecktem Zweck ohne Einwendungen die Bindungswirkung greift (jeweils `.ja`).
+    2. **Asymmetrie (P2B Art. 14 Abs. 8 ↔ RL 2020/1828 Art. 5 Abs. 4 Satz 3):** Während P2B
+       Art. 14 Abs. 8 ausschließlich Bedenken von Mitgliedstaaten oder der Kommission kennt (und
+       das gerichtliche Prüfungsprogramm bei gelisteten Verbänden auf den Einzelfallzweck
+       beschränkt bleibt), eröffnet Art. 5 Abs. 4 Satz 3 RL (EU) 2020/1828 dem beklagten
+       Unternehmer ausdrücklich begründete Bedenken im Verfahren, was die Lesarten-Divergenz
+       `LesartArt5Abs4VsArt6Abs3` (`.ja` vs. `.offen`) auslöst. -/
+theorem p2b_art14Abs7_8_vs_verbandsklagen_art6Abs3_art5Abs4_paralleleUndAsymmetrie
+    (lP2B : P2B.LesartArt14Offenlegung) (lRL : LesartArt5Abs4VsArt6Abs3) :
+    let gelistetZweckOk : P2B.VerbandProfilArt14 :=
+      { P2B.musterVerband with aufAmtsblattListe := true, zweckRechtfertigtEinzelfall := some true }
+    let gelistetZweckFehlt : P2B.VerbandProfilArt14 :=
+      { P2B.musterVerband with aufAmtsblattListe := true, zweckRechtfertigtEinzelfall := some false }
+    (P2B.verbandKlagebefugtArt14 lP2B .beendigungOderUntersagung gelistetZweckOk = .ja ∧
+      grenzueberschreitendeKlagebefugnisAnerkanntArt6 lRL ⟨true, some true, false⟩ = .ja) ∧
+    (P2B.verbandKlagebefugtArt14 lP2B .beendigungOderUntersagung gelistetZweckFehlt = .nein ∧
+      grenzueberschreitendeKlagebefugnisAnerkanntArt6 lRL ⟨true, some false, false⟩ = .nein) ∧
+    (grenzueberschreitendeKlagebefugnisAnerkanntArt6
+        .nurWeiterleitungAnBenennungsstaat ⟨true, some true, true⟩ = .ja ∧
+      grenzueberschreitendeKlagebefugnisAnerkanntArt6
+        .eigenesPruefungsUndAussetzungsrechtDesGerichts ⟨true, some true, true⟩ = .offen) := by
+  cases lP2B <;> cases lRL <;> decide
 
 end EuLawLean.Verbandsklagen
