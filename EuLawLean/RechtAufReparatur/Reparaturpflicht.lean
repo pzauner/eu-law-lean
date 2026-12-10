@@ -32,8 +32,10 @@ Modelliert:
   nach Abs. 2 unbenommen).
 * Art. 16 Nr. 2, Art. 21 und Art. 22: Änderung der Richtlinie (EU) 2019/771 (einmalige
   Verlängerung des Haftungszeitraums um 12 Monate bei Nachbesserung nach Art. 10 Abs. 2a für
-  Kaufverträge ab dem 31. Juli 2026; unionsrechtliche Mindestdauer von 3 Jahren bei nationaler
-  Abweichung nach Art. 10 Abs. 5a; längere nationale Fristen nach Art. 10 Abs. 3 unberührt).
+  Kaufverträge ab dem 31. Juli 2026; nationale Abweichung nach Art. 10 Abs. 5a mit
+  Mindestdauer von 3 Jahren ausschließlich für Mitgliedstaaten ohne feste Haftungsfrist nach
+  Abs. 3 oder mit reiner Verjährungsfrist nach Abs. 5, nicht hingegen für Mitgliedstaaten mit
+  fester längerer Haftungsfrist nach Abs. 3).
 
 Nicht modelliert:
 * Art. 3 (Vollharmonisierung) sowie Durchsetzung, Verbraucherinformationen, nationale
@@ -320,6 +322,35 @@ def abweichendeKlauselVerbindlich (durchRichtlinieZugelassen zumNachteilDesVerbr
   else if zumNachteilDesVerbrauchers then .nein
   else .offen
 
+/-- Nationales Fristensystem im Sinne von Art. 10 Abs. 1–5a RL (EU) 2019/771 (i. d. F. Art. 16
+    Nr. 2 RL (EU) 2024/1799):
+    * `festeHaftungsfrist`: Mitgliedstaat legt eine feste gesetzliche Haftungsfrist fest (24 Monate
+      nach Abs. 1–2 oder eine längere feste Frist nach Abs. 3, z. B. 36 Monate). Eine Abweichung
+      nach Art. 10 Abs. 5a ist hier **unzulässig** — bei Nachbesserung greift zwingend die additive
+      12-Monats-Verlängerung nach Abs. 2a (`basisMonate + 12`, also z. B. 48 Monate bei
+      36-monatiger Basisfrist).
+    * `keineFesteHaftungsfristAbs3`: Mitgliedstaat legt *keine feste* Haftungsfrist nach Abs. 3
+      fest; eine Abweichung von Abs. 2a nach Abs. 5a ist zulässig, sofern mindestens 3 Jahre
+      (36 Monate) gewährleistet werden.
+    * `reineVerjaehrungsfristAbs5`: Mitgliedstaat sieht *lediglich eine Verjährungsfrist* nach
+      Abs. 5 vor; eine Abweichung von Abs. 2a nach Abs. 5a ist zulässig, sofern die
+      Verjährungsfrist im Falle einer Nachbesserung mindestens 3 Jahre (36 Monate) beträgt. -/
+inductive FristensystemArt10 where
+  | festeHaftungsfrist
+  | keineFesteHaftungsfristAbs3
+  | reineVerjaehrungsfristAbs5
+deriving DecidableEq, Repr
+
+/-- Art. 16 Nr. 2 Buchst. c (Art. 10 Abs. 5a RL (EU) 2019/771): Steht einem Mitgliedstaat mit dem
+    Fristensystem `system` die Abweichungsmöglichkeit von Art. 10 Abs. 2a nach Art. 10 Abs. 5a
+    überhaupt offen? Nur bei fehlender fester Haftungsfrist nach Abs. 3 oder reiner
+    Verjährungsfrist nach Abs. 5 (`true`), *nicht* bei fester Haftungsfrist (`false`). -/
+def abs5aAbweichungZulaessig (system : FristensystemArt10) : Bool :=
+  match system with
+  | .festeHaftungsfrist => false
+  | .keineFesteHaftungsfristAbs3 => true
+  | .reineVerjaehrungsfristAbs5 => true
+
 /-- Art. 16 Nr. 2 (Art. 10 Abs. 2a, 3 und 5a RL (EU) 2019/771) i. V. m. Art. 21: Unionsrechtliche
     Mindesthaftungsdauer des Verkäufers in Monaten als Vorgabe für das umzusetzende nationale Recht
     (längere nationale Fristen nach Art. 10 Abs. 3 RL (EU) 2019/771 bleiben unberührt).
@@ -329,16 +360,19 @@ def abweichendeKlauselVerbindlich (durchRichtlinieZugelassen zumNachteilDesVerbr
       Artikel 13 Absatz 2 eine Nachbesserung als Abhilfe“, während ErwG 40 auf die Wahl der
       Reparatur durch den Verbraucher abstellt („sofern der Verbraucher die Reparatur als Abhilfe
       … wählt“).
-    * Ohne Abweichung nach Abs. 5a (`weichtNachAbs5aAb = false`) verlängert sich die
-      Mindesthaftungsdauer einmalig um 12 Monate (`basisMonate + 12`).
-    * Bei zulässiger nationaler Abweichung nach Art. 10 Abs. 5a (`weichtNachAbs5aAb = true`)
+    * Bei fester Haftungsfrist (`system = .festeHaftungsfrist`, einschließlich einer festen
+      längeren Frist wie 36 Monate nach Art. 10 Abs. 3) ist eine Abweichung nach Art. 10 Abs. 5a
+      ausgeschlossen (`abs5aAbweichungZulaessig = false`): Die Mindesthaftungsdauer verlängert sich
+      unabhängig von `weichtNachAbs5aAb` zwingend einmalig additiv um 12 Monate (`basisMonate + 12`).
+    * Nur bei zulässiger nationaler Abweichung nach Art. 10 Abs. 5a
+      (`weichtNachAbs5aAb = true` und `system ∈ {.keineFesteHaftungsfristAbs3, .reineVerjaehrungsfristAbs5}`)
       verlangt die Richtlinie statt der 12-Monats-Verlängerung eine Haftungs- bzw. Verjährungsfrist
       von mindestens 3 Jahren (36 Monaten; bestehende längere Fristen bleiben unberührt). -/
-def haftungsDauerMonate (vertragsschluss : DatumZahl) (basisMonate : Nat)
-    (nachbesserungErfolgt bereitsVerlaengert weichtNachAbs5aAb : Bool) : Nat :=
+def haftungsDauerMonate (vertragsschluss : DatumZahl) (system : FristensystemArt10)
+    (basisMonate : Nat) (nachbesserungErfolgt bereitsVerlaengert weichtNachAbs5aAb : Bool) : Nat :=
   if vertragsschluss < 20260731 then basisMonate
   else if !nachbesserungErfolgt || bereitsVerlaengert then basisMonate
-  else if weichtNachAbs5aAb then Nat.max basisMonate 36
+  else if weichtNachAbs5aAb && abs5aAbweichungZulaessig system then Nat.max basisMonate 36
   else basisMonate + 12
 
 /-- Art. 16 Nr. 2 Buchst. c (Art. 10 Abs. 5a RL (EU) 2019/771): Erfüllt eine nationale Haftungs-
@@ -403,18 +437,31 @@ theorem behinderung_und_zwingender_charakter_definition :
   decide
 
 theorem haftungsverlaengerung_stichtag_und_einmaligkeit :
-    haftungsDauerMonate 20260730 24 true false false = 24 ∧
-    haftungsDauerMonate 20260731 24 true false false = 36 ∧
-    haftungsDauerMonate 20260731 36 true true false = 36 ∧
-    haftungsDauerMonate 20260731 24 false false false = 24 ∧
-    haftungsDauerMonate 20260731 24 true false true = 36 ∧
-    haftungsDauerMonate 20260731 48 true false true = 48 ∧
+    haftungsDauerMonate 20260730 .festeHaftungsfrist 24 true false false = 24 ∧
+    haftungsDauerMonate 20260731 .festeHaftungsfrist 24 true false false = 36 ∧
+    haftungsDauerMonate 20260731 .festeHaftungsfrist 36 true true false = 36 ∧
+    haftungsDauerMonate 20260731 .festeHaftungsfrist 24 false false false = 24 ∧
+    -- Feste 36-Monats-Haftungsfrist nach Art. 10 Abs. 3: Abs. 5a unanwendbar → zwingend 48 Monate!
+    haftungsDauerMonate 20260731 .festeHaftungsfrist 36 true false false = 48 ∧
+    haftungsDauerMonate 20260731 .festeHaftungsfrist 36 true false true = 48 ∧
+    -- Reine Verjährungsfrist (Abs. 5) bzw. keine feste Haftungsfrist (Abs. 3): Abs. 5a zulässig
+    haftungsDauerMonate 20260731 .reineVerjaehrungsfristAbs5 24 true false true = 36 ∧
+    haftungsDauerMonate 20260731 .reineVerjaehrungsfristAbs5 36 true false true = 36 ∧
+    haftungsDauerMonate 20260731 .reineVerjaehrungsfristAbs5 48 true false true = 48 ∧
+    haftungsDauerMonate 20260731 .keineFesteHaftungsfristAbs3 24 true false true = 36 ∧
+    abs5aAbweichungZulaessig .festeHaftungsfrist = false ∧
+    abs5aAbweichungZulaessig .keineFesteHaftungsfristAbs3 = true ∧
+    abs5aAbweichungZulaessig .reineVerjaehrungsfristAbs5 = true ∧
     abs5aMindestdauerErfuellt 35 = false ∧
     abs5aMindestdauerErfuellt 36 = true := by
   decide
 
-theorem haftungsverlaengerung_formel (b : Nat) :
-    haftungsDauerMonate 20260731 b true false false = b + 12 := by
-  simp [haftungsDauerMonate]
+/-- Universeller Satz zu Art. 10 Abs. 2a, 3 und 5a RL (EU) 2019/771: Bei fester gesetzlicher
+    Haftungsfrist (einschließlich längerer fester Fristen nach Art. 10 Abs. 3 wie 36 Monate)
+    verlängert sich die Mindesthaftungsdauer ab dem 31. Juli 2026 bei erstmaliger Nachbesserung
+    unabhängig von `weichtAb` stets additiv auf `b + 12` Monate. -/
+theorem haftungsverlaengerung_formel (b : Nat) (weichtAb : Bool) :
+    haftungsDauerMonate 20260731 .festeHaftungsfrist b true false weichtAb = b + 12 := by
+  simp [haftungsDauerMonate, abs5aAbweichungZulaessig]
 
 end EuLawLean.RechtAufReparatur

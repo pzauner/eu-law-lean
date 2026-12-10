@@ -46,9 +46,10 @@ Modelliert:
   - Abs. 4 Buchst. a–b: Haftungsbefreiung des Verkäufers bei unterlassener fristgerechter
     Update-Installation durch den Verbraucher nur bei kumulativer Information (Verfügbarkeit und
     Folgen) und mangelfreier Installationsanleitung;
-  - Abs. 5: negative Beschaffenheitsvereinbarung (Abweichung von Abs. 1 oder Abs. 3) nur bei
-    eigener Inkenntnissetzung über das konkrete Merkmal sowie ausdrücklicher und gesonderter
-    Zustimmung bei Vertragsschluss.
+  - Abs. 5: negative Beschaffenheitsvereinbarung (merkmalsbezogene Abweichung von einem konkreten
+    Merkmal des Abs. 1 oder Abs. 3) nur bei eigener Inkenntnissetzung über genau dieses bestimmte
+    Merkmal sowie ausdrücklicher und gesonderter Zustimmung bei Vertragsschluss; alle übrigen
+    Merkmale von Abs. 1 und Abs. 3 sowie Art. 6 und Art. 8 bleiben unberührt.
 * Art. 8 Buchst. a–b: Gleichstellung unsachgemäßer Montage oder Installierung mit einer
   Vertragswidrigkeit (Verkäufermontage oder mangelhafte Montage- oder Installationsanleitung des
   Verkäufers oder Drittanbieters digitaler Elemente).
@@ -59,9 +60,12 @@ Lesarten und mitgliedstaatliche Optionen:
 * `LesartRechteDritterArt9`: nationales Recht sieht bei Rechtsmängeln entweder die
   Abhilfen nach Art. 13 vor (`abhilfenArt13`) oder ordnet stattdessen Nichtigkeit bzw. Auflösung
   des Kaufvertrags an (`nichtigkeitOderAufloesungNational`).
-* `LesartStichtagR2R`: Art. 21 RL (EU) 2024/1799 („gilt nicht für Kaufverträge, die vor dem
-  31. Juli 2026 geschlossen wurden“ → ab `20260731` anwendbar) gegenüber ErwG 44 RL (EU) 2024/1799
-  („nur für Kaufverträge ..., die nach dem 31. Juli 2026 geschlossen werden“ → erst ab `20260801`).
+* `LesartStichtagR2R`: Maßgeblich und rechtlich verbindlich ist der operative Art. 21 RL (EU)
+  2024/1799 (`art21Operativ`: „gilt nicht für Kaufverträge, die vor dem 31. Juli 2026 geschlossen
+  wurden“ → ab `20260731` anwendbar); der abweichende Wortlaut in ErwG 44 RL (EU) 2024/1799
+  (`erwg44NachStichtag`: „nur für Kaufverträge ..., die nach dem 31. Juli 2026 geschlossen werden“
+  → erst ab `20260801`) ist ein **unverbindlicher Erwägungsgrund** ohne eigenen Normrang und wird
+  lediglich zur Dokumentation der redaktionellen 1-Tages-Divergenz mitgeführt.
 * Unbestimmte Rechtsbegriffe (etwa gewöhnliche Eignung, vernünftigerweise erwartbare Haltbarkeit,
   Reparierbarkeit oder Update-Dauer, angemessene Installationsfrist, Kausalität eines
   Anleitungsmangels) werden ehrlich als `Option Bool` übergeben und liefern bei `none`
@@ -324,12 +328,18 @@ deriving DecidableEq, Repr
 
 /-- Lesart zum Anwendungsstichtag der R2R-Änderungen an der RL (EU) 2019/771 (Art. 16 RL (EU)
     2024/1799):
-    * `art21Operativ`: Maßgeblichkeit des operativen Art. 21 RL (EU) 2024/1799 („gilt nicht für
-      Kaufverträge, die vor dem 31. Juli 2026 geschlossen wurden“ → gilt ab `20260731`).
-    * `erwg44NachStichtag`: Wortlaut von ErwG 44 RL (EU) 2024/1799 („nur für Kaufverträge ...,
-      die nach dem 31. Juli 2026 geschlossen werden“ → gilt erst ab `20260801`). -/
+    * `art21Operativ`: **Rechtlich verbindlicher** operativer Normtext des Art. 21 RL (EU)
+      2024/1799 („gilt nicht für Kaufverträge, die vor dem 31. Juli 2026 geschlossen wurden“ → gilt
+      ab `20260731`).
+    * `erwg44NachStichtag`: **Unverbindlicher Erwägungsgrund** — abweichender Wortlaut von ErwG 44
+      RL (EU) 2024/1799 („nur für Kaufverträge ..., die nach dem 31. Juli 2026 geschlossen werden“
+      → erst ab `20260801`). Erwägungsgründe entfalten nach ständiger EuGH-Rechtsprechung keine
+      eigenständige Bindungswirkung gegenüber dem eindeutigen verfügenden Teil (Art. 21); die
+      Variante dient ausschließlich der Dokumentation dieser redaktionellen 1-Tages-Divergenz. -/
 inductive LesartStichtagR2R where
+  /-- Verbindlicher operativer Normtext (Art. 21 RL (EU) 2024/1799). -/
   | art21Operativ
+  /-- Unverbindlicher Erwägungsgrund (ErwG 44 RL (EU) 2024/1799); nachrangig gegenüber Art. 21. -/
   | erwg44NachStichtag
 deriving DecidableEq, Repr
 
@@ -351,15 +361,15 @@ structure GeltungsLage where
   msOptionen : OptionenArt3Abs5
 deriving DecidableEq, Repr
 
-/-- Art. 2 Nr. 1–5, Art. 3 Abs. 1–5 und Art. 24 Abs. 2: Fällt der Kaufvertrag (bzw. bei Waren mit
-    digitalen Elementen auch das enthaltene oder verbundene digitale Element) in den
-    Anwendungsbereich der RL (EU) 2019/771?
+/-- Art. 2 Nr. 1–5, Art. 3 Abs. 1–5 und Art. 24 Abs. 2: Fällt der **Kaufvertrag über die Ware**
+    in den Anwendungsbereich der RL (EU) 2019/771?
     * Vor dem 1. Januar 2022 (`< 20220101`) unanwendbar (Art. 24 Abs. 2).
     * Nur B2C-Verträge (Art. 3 Abs. 1).
-    * Bei `wareMitDigitalenElementen`: Zweifelsvermutung des Art. 3 Abs. 3 Satz 3 (`none` → `.ja`,
-      unabhängig davon, ob ein Dritter bereitstellt). Bei eindeutig separatem Vertrag (`some false`)
-      unterfällt der gesonderte Vertrag über digitale Inhalte/Dienste nicht dieser Richtlinie
-      (`.nein`; der körperliche Kaufvertrag über die Ware bleibt davon unberührt).
+    * Bei `wareMitDigitalenElementen`: Der Kaufvertrag über die Ware selbst fällt stets unter die
+      RL (EU) 2019/771 (`.ja`), auch wenn der enthaltene oder verbundene digitale Inhalt/Dienst
+      eindeutig Gegenstand eines getrennten Vertrags ist (`imKaufvertragEnthalten = some false`).
+      Ob zusätzlich das *digitale Element* selbst von der RL (EU) 2019/771 (statt von RL (EU)
+      2019/770) erfasst ist, prüft gesondert `digitalesElementErfasstArt3Abs3`.
     * Bei `gebrauchteWareOeffentlicheVersteigerung`: Selbst wenn der Mitgliedstaat die Ausnahme
       nach Art. 3 Abs. 5 Buchst. a nutzt, greift der Ausschluss nach UAbs. 2 nur, wenn klare und
       umfassende Informationen leicht verfügbar gemacht wurden (`klareInfoLeichtVerfuegbar = true`). -/
@@ -369,11 +379,7 @@ def giltWarenkaufRL (lage : GeltungsLage) : Ergebnis :=
   else match lage.gegenstand with
     | .beweglicheSache _ => .ja
     | .wasserGasStrom begrenzt => if begrenzt then .ja else .nein
-    | .wareMitDigitalenElementen imKaufvertrag _ =>
-      match imKaufvertrag with
-      | some false => .nein
-      | some true => .ja
-      | none => .ja  -- Zweifelsvermutung nach Art. 3 Abs. 3 Satz 3
+    | .wareMitDigitalenElementen _ _ => .ja
     | .getrennteDigitaleInhalteOderDienste => .nein
     | .blosserKoerperlicherDatentraeger => .nein
     | .zwangsvollstreckungOderGerichtlich => .nein
@@ -385,12 +391,33 @@ def giltWarenkaufRL (lage : GeltungsLage) : Ergebnis :=
     | .lebendesTier =>
       if lage.msOptionen.schliesstLebendeTiereAus then .nein else .ja
 
+/-- Art. 3 Abs. 3 Satz 2 und 3: Erstreckt sich der Anwendungsbereich der RL (EU) 2019/771 bei
+    einer Ware mit digitalen Elementen (Art. 2 Nr. 5 Buchst. b) auch auf den enthaltenen oder
+    verbundenen digitalen Inhalt bzw. die digitale Dienstleistung?
+    * `some true`: eindeutig gemäß dem Kaufvertrag bereitgestellt → `.ja`.
+    * `none`: Zweifelsfall → gesetzliche Vermutung des Art. 3 Abs. 3 Satz 3 zugunsten des
+      Kaufvertrags (`.ja`, unabhängig davon, ob ein Dritter bereitstellt).
+    * `some false`: eindeutig getrennt vom Kaufvertrag bereitgestellt → `.nein` (der getrennte
+      Vertrag über den digitalen Inhalt/Dienst unterfällt RL (EU) 2019/770; der Kaufvertrag über
+      die Ware selbst bleibt über `giltWarenkaufRL` erfasst). -/
+def digitalesElementErfasstArt3Abs3 (lage : GeltungsLage) : Ergebnis :=
+  if lage.vertragsschluss < stichtagWarenkauf || !lage.istVerbraucher || !lage.istVerkaeufer then
+    .nein
+  else match lage.gegenstand with
+    | .wareMitDigitalenElementen imKaufvertrag _ =>
+      match imKaufvertrag with
+      | some false => .nein
+      | some true => .ja
+      | none => .ja  -- Zweifelsvermutung nach Art. 3 Abs. 3 Satz 3
+    | _ => .nein
+
 /-- Art. 3 Abs. 7 Satz 1: Ist eine nationale Regelung zulässig, die dem Verbraucher eine spezielle
     Abhilfemaßnahme („short-term right to reject“) gewährt, wenn die Vertragswidrigkeit innerhalb
     von `fristTage` Tagen nach Lieferung offenbar wird?
-    Zulässig nur, sofern `fristTage ≤ 30` (und `fristTage > 0`; bei 0 Tagen liegt kein Zeitraum vor). -/
+    Zulässig nur für einen positiven Zeitraum bis höchstens 30 Tage (`0 < fristTage ∧ fristTage ≤ 30`;
+    bei `0` Tagen liegt kein Zeitraum nach der Lieferung vor → `.nein`). -/
 def kurzfristigesAbhilferechtZulaessig (fristTage : Nat) : Ergebnis :=
-  if fristTage ≤ 30 then .ja else .nein
+  if 0 < fristTage && fristTage ≤ 30 then .ja else .nein
 
 /-! ## Art. 4: Grad der Harmonisierung -/
 
@@ -548,11 +575,39 @@ def verkaeuferHaftungsfreiWegenUpdateUnterlassung (u : UpdateUnterlassungLageArt
   | some false => .nein
   | none => .offen
 
-/-- Art. 7 Abs. 5: Wirksamkeit einer Abweichungsvereinbarung von objektiven Anforderungen
-    (Abs. 1 oder Abs. 3). -/
+/-- Bestimmtes objektives Merkmal im Sinne des Art. 7 Abs. 1 und Abs. 3, für das nach Art. 7
+    Abs. 5 gesondert eine Abweichung vereinbart werden kann („dass ein bestimmtes Merkmal der
+    Waren von den in den Absätzen 1 und 3 vorgesehenen objektiven Anforderungen an die
+    Vertragsmäßigkeit abweicht“). Eine wirksame Vereinbarung nach Art. 7 Abs. 5 befreit
+    *ausschließlich* hinsichtlich des konkret bezeichneten Merkmals; alle übrigen objektiven
+    Anforderungen (Abs. 1 und Abs. 3) sowie Art. 6 (subjektive Anforderungen) und Art. 8 (Montage)
+    bleiben vollständig verbindlich. -/
+inductive ObjektivesMerkmalArt7 where
+  /-- Art. 7 Abs. 1 Buchst. a: Eignung für gewöhnliche Verwendungszwecke. -/
+  | gewoehnlicheEignung
+  /-- Art. 7 Abs. 1 Buchst. b: Übereinstimmung mit Probe oder Muster. -/
+  | probeOderMuster
+  /-- Art. 7 Abs. 1 Buchst. c: Erwartbares Zubehör, Verpackung und Anleitungen. -/
+  | erwartbaresZubehoer
+  /-- Art. 7 Abs. 1 Buchst. d: Übliche Menge, Qualität, Haltbarkeit, Funktionalität, Kompatibilität,
+      Sicherheit. -/
+  | ueblicheQualitaetUndHaltbarkeit
+  /-- Art. 7 Abs. 1 Buchst. d (R2R): Übliche Reparierbarkeit. -/
+  | ueblicheReparierbarkeit
+  /-- Art. 7 Abs. 1 Buchst. d i. V. m. Abs. 2: Öffentliche Erklärungen in der Vertragskette. -/
+  | oeffentlicheErklaerung
+  /-- Art. 7 Abs. 3: Objektive Aktualisierungspflicht bei Waren mit digitalen Elementen. -/
+  | aktualisierungspflichtAbs3
+deriving DecidableEq, Repr
+
+/-- Art. 7 Abs. 5: Wirksamkeit einer **merkmalsbezogenen** Abweichungsvereinbarung von einem
+    bestimmten objektiven Merkmal (Abs. 1 oder Abs. 3). -/
 structure AbweichungsVereinbarungArt7Abs5 where
+  /-- Konkretes objektives Merkmal (Art. 7 Abs. 1 oder Abs. 3), auf das sich die Abweichung
+      beschränkt („ein bestimmtes Merkmal“). -/
+  merkmal : ObjektivesMerkmalArt7
   /-- Wurde der Verbraucher zum Zeitpunkt des Vertragsschlusses *eigens* darüber in Kenntnis
-      gesetzt, dass ein bestimmtes Merkmal von Abs. 1 oder Abs. 3 abweicht? -/
+      gesetzt, dass dieses bestimmte Merkmal von Abs. 1 oder Abs. 3 abweicht? -/
   eigensInKenntnisGesetztBeiVertragsschluss : Bool
   /-- Hat der Verbraucher dieser konkreten Abweichung bei Vertragsschluss *ausdrücklich*
       zugestimmt? -/
@@ -562,16 +617,22 @@ structure AbweichungsVereinbarungArt7Abs5 where
   gesondertZugestimmt : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 7 Abs. 5: Schließt die Vereinbarung eine Vertragswidrigkeit nach Art. 7 Abs. 1 oder Abs. 3
-    wirksam aus? Erfordert kumulativ eigene Inkenntnissetzung, ausdrückliche und gesonderte
-    Zustimmung bei Vertragsschluss. -/
+/-- Art. 7 Abs. 5: Erfüllt die Vereinbarung die drei kumulativen Wirksamkeitshürden (eigene
+    Inkenntnissetzung, ausdrückliche und gesonderte Zustimmung bei Vertragsschluss)? -/
 def abweichungNachArt7Abs5Wirksam (v : AbweichungsVereinbarungArt7Abs5) : Bool :=
   v.eigensInKenntnisGesetztBeiVertragsschluss &&
   v.ausdruecklichZugestimmt &&
   v.gesondertZugestimmt
 
+/-- Art. 7 Abs. 5: Liegt in `vereinbarungen` eine wirksame Abweichungsvereinbarung vor, die sich
+    gezielt auf genau das bestimmte Merkmal `m` bezieht? -/
+def merkmalNachArt7Abs5Abbedungen (vereinbarungen : List AbweichungsVereinbarungArt7Abs5)
+    (m : ObjektivesMerkmalArt7) : Bool :=
+  vereinbarungen.any (fun v => v.merkmal == m && abweichungNachArt7Abs5Wirksam v)
+
 /-- Art. 7 Abs. 1 bis 5: Gesamtlage der objektiven Vertragsmäßigkeit (einschließlich
-    R2R-Merkmal „Reparierbarkeit“ in Abs. 1 Buchst. d ab dem 31. Juli 2026). -/
+    R2R-Merkmal „Reparierbarkeit“ in Abs. 1 Buchst. d ab dem 31. Juli 2026 und strikt
+    merkmalsbezogener Abweichungsvereinbarungen nach Abs. 5). -/
 structure ObjektiveLageArt7 where
   vertragsschluss : DatumZahl
   lesartR2R : LesartStichtagR2R
@@ -585,7 +646,9 @@ structure ObjektiveLageArt7 where
       Sicherheit. -/
   ueblicheQualitaetUndHaltbarkeit : Option Bool
   /-- Abs. 1 Buchst. d (i. d. F. Art. 16 Nr. 1 RL (EU) 2024/1799): Übliche Reparierbarkeit
-      (ab 31. Juli 2026 ausdrückliches gesetzliches Kriterium). -/
+      (ab 31. Juli 2026 ausdrückliches gesetzliches Kriterium; davor im Rahmen der offenen
+      Formulierung „sonstigen Merkmale — einschließlich ...“ nicht pauschal ausgeschlossen,
+      sondern bei Fehlen `.offen`). -/
   ueblicheReparierbarkeit : Option Bool
   /-- Abs. 1 Buchst. d i. V. m. Abs. 2: Abweichung von bindenden öffentlichen Erklärungen. -/
   oeffentlicheErklaerung : OeffentlicheErklaerungLage
@@ -594,30 +657,47 @@ structure ObjektiveLageArt7 where
   aktualisierungErbracht : Option Bool
   /-- Abs. 4: Hat der Verbraucher ein bereitgestelltes Update schuldhaft nicht installiert? -/
   updateUnterlassung : Option UpdateUnterlassungLageArt7Abs4
-  /-- Abs. 5: Liegt eine wirksame gesonderte Abweichungsvereinbarung für das abweichende objektive
-      Merkmal (Abs. 1 oder Abs. 3) vor? -/
-  abweichungsVereinbarung : Option AbweichungsVereinbarungArt7Abs5
+  /-- Abs. 5: Merkmalsbezogene Abweichungsvereinbarungen; jede wirksame Vereinbarung schließt
+      eine Vertragswidrigkeit *ausschließlich* hinsichtlich ihres jeweiligen `merkmal` aus. -/
+  abweichungsVereinbarungen : List AbweichungsVereinbarungArt7Abs5
 deriving DecidableEq, Repr
 
-/-- Art. 7 Abs. 1 bis 5: Erfüllt die Ware die objektiven Anforderungen an die Vertragsmäßigkeit
-    (bzw. ist eine Abweichung wirksam nach Abs. 5 vereinbart oder nach Abs. 4 unschädlich)? -/
+/-- Art. 7 Abs. 1 bis 5: Erfüllt die Ware die objektiven Anforderungen an die Vertragsmäßigkeit?
+    * Jedes einzelne objektive Merkmal (Abs. 1 Buchst. a–d, Reparierbarkeit, öffentliche
+      Erklärungen, Aktualisierungspflicht nach Abs. 3) wird gesondert geprüft und nur dann wegen
+      Art. 7 Abs. 5 freigestellt, wenn eine wirksame Abweichungsvereinbarung *gerade für dieses
+      bestimmte Merkmal* vorliegt.
+    * Vor dem R2R-Stichtag (31. Juli 2026) führt eine fehlende übliche Reparierbarkeit
+      (`ueblicheReparierbarkeit = some false`) mangels ausdrücklicher gesetzlicher Nennung nicht
+      zwingend zu `.nein`, wegen der offenen Aufzählung „sonstigen Merkmale — einschließlich ...“
+      in Art. 7 Abs. 1 Buchst. d a. F. aber auch nicht pauschal zu `.ja`, sondern zu `.offen`
+      (sofern das Merkmal nicht wirksam nach Abs. 5 abbedungen wurde). -/
 def objektivVertragsgemaessArt7 (o : ObjektiveLageArt7) : Ergebnis :=
-  let wirksameAbweichung :=
-    match o.abweichungsVereinbarung with
-    | some v => abweichungNachArt7Abs5Wirksam v
-    | none => false
-  if wirksameAbweichung then .ja
-  else
-    let repPruef :=
-      if r2rAenderungAnwendbar o.lesartR2R o.vertragsschluss then o.ueblicheReparierbarkeit
-      else some true
-    let erklaerungOk : Option Bool :=
-      match durchOeffentlicheErklaerungGebunden o.oeffentlicheErklaerung with
+  let abbedungen := merkmalNachArt7Abs5Abbedungen o.abweichungsVereinbarungen
+  let eignungOk : Option Bool :=
+    if abbedungen .gewoehnlicheEignung then some true else o.gewoehnlicheEignung
+  let probeOk : Option Bool :=
+    if abbedungen .probeOderMuster then some true else o.probeOderMusterErfuellt
+  let zubehoerOk : Option Bool :=
+    if abbedungen .erwartbaresZubehoer then some true else o.erwartbaresZubehoerGeliefert
+  let qualitaetOk : Option Bool :=
+    if abbedungen .ueblicheQualitaetUndHaltbarkeit then some true else o.ueblicheQualitaetUndHaltbarkeit
+  let repPruef : Option Bool :=
+    if abbedungen .ueblicheReparierbarkeit then some true
+    else if r2rAenderungAnwendbar o.lesartR2R o.vertragsschluss then o.ueblicheReparierbarkeit
+    else match o.ueblicheReparierbarkeit with
+      | some true => some true
+      | some false => none
+      | none => none
+  let erklaerungOk : Option Bool :=
+    if abbedungen .oeffentlicheErklaerung then some true
+    else match durchOeffentlicheErklaerungGebunden o.oeffentlicheErklaerung with
       | .nein => some true
       | .ja => some false
       | .offen => none
-    let updateOk : Option Bool :=
-      match aktualisierungsPflichtBestehtArt7Abs3 o.digitaleBereitstellung with
+  let updateOk : Option Bool :=
+    if abbedungen .aktualisierungspflichtAbs3 then some true
+    else match aktualisierungsPflichtBestehtArt7Abs3 o.digitaleBereitstellung with
       | .nein => some true
       | .offen => if o.aktualisierungErbracht == some true then some true else none
       | .ja =>
@@ -632,13 +712,12 @@ def objektivVertragsgemaessArt7 (o : ObjektiveLageArt7) : Ergebnis :=
             | .nein => some false
             | .offen => none
         | none => none
-    let abs1 := optAnd (optAnd o.gewoehnlicheEignung o.probeOderMusterErfuellt)
-                       (optAnd o.erwartbaresZubehoerGeliefert
-                               (optAnd o.ueblicheQualitaetUndHaltbarkeit repPruef))
-    match optAnd (optAnd abs1 erklaerungOk) updateOk with
-    | some true => .ja
-    | some false => .nein
-    | none => .offen
+  let abs1 := optAnd (optAnd eignungOk probeOk)
+                     (optAnd zubehoerOk (optAnd qualitaetOk repPruef))
+  match optAnd (optAnd abs1 erklaerungOk) updateOk with
+  | some true => .ja
+  | some false => .nein
+  | none => .offen
 
 /-! ## Art. 8: Unsachgemäße Montage oder Installierung -/
 
@@ -731,7 +810,10 @@ theorem geltungsbereich_grenzen :
     giltWarenkaufRL ⟨20260731, true, true, .wasserGasStrom false, optKeine⟩ = .nein ∧
     -- Waren mit digitalen Elementen vs. getrennte digitale Inhalte & Datenträger (Art. 3 Abs. 3–4)
     giltWarenkaufRL ⟨20260731, true, true, .wareMitDigitalenElementen none true, optKeine⟩ = .ja ∧
-    giltWarenkaufRL ⟨20260731, true, true, .wareMitDigitalenElementen (some false) true, optKeine⟩ = .nein ∧
+    giltWarenkaufRL ⟨20260731, true, true, .wareMitDigitalenElementen (some false) true, optKeine⟩ = .ja ∧
+    digitalesElementErfasstArt3Abs3 ⟨20260731, true, true, .wareMitDigitalenElementen none true, optKeine⟩ = .ja ∧
+    digitalesElementErfasstArt3Abs3 ⟨20260731, true, true, .wareMitDigitalenElementen (some true) false, optKeine⟩ = .ja ∧
+    digitalesElementErfasstArt3Abs3 ⟨20260731, true, true, .wareMitDigitalenElementen (some false) true, optKeine⟩ = .nein ∧
     giltWarenkaufRL ⟨20260731, true, true, .getrennteDigitaleInhalteOderDienste, optKeine⟩ = .nein ∧
     giltWarenkaufRL ⟨20260731, true, true, .blosserKoerperlicherDatentraeger, optKeine⟩ = .nein ∧
     giltWarenkaufRL ⟨20260731, true, true, .zwangsvollstreckungOderGerichtlich, optKeine⟩ = .nein ∧
@@ -743,16 +825,23 @@ theorem geltungsbereich_grenzen :
     giltWarenkaufRL ⟨20260731, true, true, .lebendesTier, optKeine⟩ = .ja := by
   decide
 
-/-- Universeller Satz zu Art. 3 Abs. 3 Satz 3: Bei Zweifeln (`none`), ob in Waren enthaltene oder
-    verbundene digitale Inhalte/Dienstleistungen Bestandteil des Kaufvertrags sind, greift im
-    B2C-Kaufvertrag ab dem 1. Januar 2022 unabhängig von Drittanbieterstellung und
-    mitgliedstaatlichen Optionen stets die Vermutung zugunsten der Anwendbarkeit der
-    Warenkaufrichtlinie. -/
+/-- Universeller Satz zu Art. 3 Abs. 3 Satz 2 und 3:
+    1. Bei Zweifeln (`none`), ob in Waren enthaltene oder verbundene digitale Inhalte/Dienstleistungen
+       Bestandteil des Kaufvertrags sind, greift im B2C-Kaufvertrag ab dem 1. Januar 2022 unabhängig
+       von Drittanbieterstellung und mitgliedstaatlichen Optionen stets die Vermutung zugunsten der
+       Anwendbarkeit der Warenkaufrichtlinie — sowohl für den Kaufvertrag über die Ware als auch für
+       das digitale Element selbst.
+    2. Ist das digitale Element eindeutig Gegenstand eines getrennten Vertrags (`some false`), so
+       ist nur das digitale Element von der Warenkaufrichtlinie ausgeschlossen (`.nein`), während der
+       Kaufvertrag über die körperliche Ware selbst von der Warenkaufrichtlinie erfasst bleibt (`.ja`). -/
 theorem art3_3_zweifelsvermutung_universell (d : DatumZahl) (drittanbieter : Bool)
     (opt : OptionenArt3Abs5) (hd : d ≥ stichtagWarenkauf) :
-    giltWarenkaufRL ⟨d, true, true, .wareMitDigitalenElementen none drittanbieter, opt⟩ = .ja := by
+    giltWarenkaufRL ⟨d, true, true, .wareMitDigitalenElementen none drittanbieter, opt⟩ = .ja ∧
+    digitalesElementErfasstArt3Abs3 ⟨d, true, true, .wareMitDigitalenElementen none drittanbieter, opt⟩ = .ja ∧
+    giltWarenkaufRL ⟨d, true, true, .wareMitDigitalenElementen (some false) drittanbieter, opt⟩ = .ja ∧
+    digitalesElementErfasstArt3Abs3 ⟨d, true, true, .wareMitDigitalenElementen (some false) drittanbieter, opt⟩ = .nein := by
   have hlt : ¬ d < stichtagWarenkauf := Nat.not_lt.mpr hd
-  simp [giltWarenkaufRL, hlt]
+  simp [giltWarenkaufRL, digitalesElementErfasstArt3Abs3, hlt]
 
 /-- Universeller Satz zu Art. 3 Abs. 5 Buchst. a UAbs. 2: Ohne leicht verfügbare klare und
     umfassende Verbraucherinformation schließt selbst ein mitgliedstaatliches Opt-out die
@@ -763,9 +852,11 @@ theorem art3_5_versteigerung_ohne_info_immer_erfasst (d : DatumZahl) (opt : Opti
   have hlt : ¬ d < stichtagWarenkauf := Nat.not_lt.mpr hd
   simp [giltWarenkaufRL, hlt]
 
-/-- Beidseitige Grenze zu Art. 3 Abs. 7 Satz 1 (kurzfristiges Abhilferecht max. 30 Tage) und
-    Art. 4 (Vollharmonisierung). -/
+/-- Beidseitige Grenze zu Art. 3 Abs. 7 Satz 1 (kurzfristiges Abhilferecht: `1` bis `30` Tage;
+    `0` Tage und `31` Tage unzulässig) und Art. 4 (Vollharmonisierung). -/
 theorem art3_7_und_art4_grenzen :
+    kurzfristigesAbhilferechtZulaessig 0 = .nein ∧
+    kurzfristigesAbhilferechtZulaessig 1 = .ja ∧
     kurzfristigesAbhilferechtZulaessig 30 = .ja ∧
     kurzfristigesAbhilferechtZulaessig 31 = .nein ∧
     nationaleAbweichungZulaessig .durchOeffnungsklauselGedeckt = .ja ∧
@@ -774,10 +865,11 @@ theorem art3_7_und_art4_grenzen :
     nationaleAbweichungZulaessig .wenigerStrengeVorschriftOhneOeffnung = .nein := by
   decide
 
-/-- Stichtags-Divergenz zwischen Art. 21 RL (EU) 2024/1799 („vor dem 31. Juli 2026“ → `20260731`
-    bereits erfasst) und ErwG 44 RL (EU) 2024/1799 („nach dem 31. Juli 2026“ → `20260731` noch
-    ausgeschlossen): exakte 1-Tages-Kollision am 31. Juli 2026 (`20260731`), beidseitig gerahmt
-    durch `20260730` und `20260801`. -/
+/-- Redaktionelle Stichtags-Divergenz zwischen dem **verbindlichen** operativen Art. 21 RL (EU)
+    2024/1799 („vor dem 31. Juli 2026“ → `20260731` bereits erfasst) und dem **unverbindlichen**
+    ErwG 44 RL (EU) 2024/1799 („nach dem 31. Juli 2026“ → `20260731` noch ausgeschlossen):
+    exakte 1-Tages-Kollision am 31. Juli 2026 (`20260731`), beidseitig gerahmt durch `20260730`
+    und `20260801`; maßgeblich bleibt rechtlich der operative Art. 21. -/
 theorem r2r_stichtag_divergenz_20260731 :
     r2rAenderungAnwendbar .art21Operativ 20260730 = false ∧
     r2rAenderungAnwendbar .erwg44NachStichtag 20260730 = false ∧
@@ -789,7 +881,7 @@ theorem r2r_stichtag_divergenz_20260731 :
 
 /-- Beidseitige Grenzen der Aktualisierungspflicht nach Art. 7 Abs. 3 (fortlaufend mindestens
     24 Monate bzw. längere Vertragsdauer) und der Haftungsbefreiung nach Art. 7 Abs. 4 sowie der
-    gesonderten Abweichungsvereinbarung nach Art. 7 Abs. 5. -/
+    merkmalsbezogenen Abweichungsvereinbarung nach Art. 7 Abs. 5. -/
 theorem art7_updates_und_abweichung_grenzen :
     -- Fortlaufend 12 Monate Vertrag → dennoch 24 Monate gesetzliche Mindestdauer (Art. 7 Abs. 3 b)
     aktualisierungsPflichtBestehtArt7Abs3 (.fortlaufend 12 24 24) = .ja ∧
@@ -807,10 +899,10 @@ theorem art7_updates_und_abweichung_grenzen :
     verkaeuferHaftungsfreiWegenUpdateUnterlassung ⟨some true, some true, true, some false⟩ = .nein ∧
     verkaeuferHaftungsfreiWegenUpdateUnterlassung ⟨some true, some true, true, none⟩ = .offen ∧
     -- Art. 7 Abs. 5: alle drei kumulativen Hürden nötig (AGB allein / nicht gesondert → false)
-    abweichungNachArt7Abs5Wirksam ⟨true, true, true⟩ = true ∧
-    abweichungNachArt7Abs5Wirksam ⟨false, true, true⟩ = false ∧
-    abweichungNachArt7Abs5Wirksam ⟨true, false, true⟩ = false ∧
-    abweichungNachArt7Abs5Wirksam ⟨true, true, false⟩ = false := by
+    abweichungNachArt7Abs5Wirksam ⟨.aktualisierungspflichtAbs3, true, true, true⟩ = true ∧
+    abweichungNachArt7Abs5Wirksam ⟨.aktualisierungspflichtAbs3, false, true, true⟩ = false ∧
+    abweichungNachArt7Abs5Wirksam ⟨.aktualisierungspflichtAbs3, true, false, true⟩ = false ∧
+    abweichungNachArt7Abs5Wirksam ⟨.aktualisierungspflichtAbs3, true, true, false⟩ = false := by
   decide
 
 /-- Universeller Satz zu Art. 7 Abs. 3 Buchst. b: Bei fortlaufender Bereitstellung digitaler
@@ -823,16 +915,71 @@ theorem art7_3_b_mindestens_24_monate (vertragsDauer natFrist monat : Nat) (h : 
     exact Nat.le_trans h (Nat.le_trans (Nat.le_max_left 24 vertragsDauer) (Nat.le_max_left _ natFrist))
   simp [aktualisierungsPflichtBestehtArt7Abs3, hle]
 
-/-- Universeller Satz zu Art. 7 Abs. 5: Eine wirksame zweistufige Abweichungsvereinbarung
-    (eigene Inkenntnissetzung + ausdrückliche und gesonderte Zustimmung bei Vertragsschluss)
-    schließt eine objektive Vertragswidrigkeit nach Art. 7 Abs. 1 und Abs. 3 (einschließlich der
-    Aktualisierungspflicht für Waren mit digitalen Elementen!) vollständig aus. -/
-theorem art7_5_wirksame_abweichung_schliesst_abs1_und_abs3_aus (o : ObjektiveLageArt7)
-    (h : o.abweichungsVereinbarung = some ⟨true, true, true⟩) :
-    objektivVertragsgemaessArt7 o = .ja := by
-  simp [objektivVertragsgemaessArt7, h, abweichungNachArt7Abs5Wirksam]
+/-- Hilfssatz zu `optAnd`: Ein einzelnes `some false` auf der linken oder rechten Seite führt
+    stets zu `some false`. -/
+private theorem optAnd_false_left (b : Option Bool) : optAnd (some false) b = some false := by
+  cases b <;> rfl
 
-/-- Beidseitige Prüfung zu Art. 6, Art. 7 Abs. 1–2 (inkl. R2R-Reparierbarkeit ab 31. 7. 2026),
+private theorem optAnd_false_right (a : Option Bool) : optAnd a (some false) = some false := by
+  cases a with
+  | none => rfl
+  | some v => cases v <;> rfl
+
+/-- Universeller Satz zur strikten Merkmalsbezogenheit des Art. 7 Abs. 5 (Richtung 1):
+    Eine allein auf die Aktualisierungspflicht (Art. 7 Abs. 3) beschränkte wirksame
+    Abweichungsvereinbarung schließt *nicht* eine Vertragswidrigkeit wegen fehlender gewöhnlicher
+    Eignung nach Art. 7 Abs. 1 Buchst. a aus. -/
+theorem art7_5_update_abweichung_heilt_nicht_abs1 (o : ObjektiveLageArt7)
+    (hAbw : o.abweichungsVereinbarungen = [⟨.aktualisierungspflichtAbs3, true, true, true⟩])
+    (hEignung : o.gewoehnlicheEignung = some false) :
+    objektivVertragsgemaessArt7 o = .nein := by
+  simp [objektivVertragsgemaessArt7, merkmalNachArt7Abs5Abbedungen, abweichungNachArt7Abs5Wirksam,
+    hAbw, hEignung, optAnd_false_left]
+
+/-- Universeller Satz zur strikten Merkmalsbezogenheit des Art. 7 Abs. 5 (Richtung 2):
+    Eine allein auf ein Beschaffenheitsmerkmal (Art. 7 Abs. 1 Buchst. d) beschränkte wirksame
+    Abweichungsvereinbarung schließt *nicht* die Haftung wegen Verletzung der objektiven
+    Aktualisierungspflicht nach Art. 7 Abs. 3 aus. -/
+theorem art7_5_beschaffenheitsabweichung_heilt_nicht_updates_abs3 (o : ObjektiveLageArt7)
+    (hAbw : o.abweichungsVereinbarungen = [⟨.ueblicheQualitaetUndHaltbarkeit, true, true, true⟩])
+    (hPflicht : aktualisierungsPflichtBestehtArt7Abs3 o.digitaleBereitstellung = .ja)
+    (hFehlt : o.aktualisierungErbracht = some false)
+    (hKeinAbs4 : o.updateUnterlassung = none) :
+    objektivVertragsgemaessArt7 o = .nein := by
+  simp [objektivVertragsgemaessArt7, merkmalNachArt7Abs5Abbedungen, abweichungNachArt7Abs5Wirksam,
+    hAbw, hPflicht, hFehlt, hKeinAbs4, optAnd_false_right]
+
+/-- Universeller Satz zur gezielten Wirkung des Art. 7 Abs. 5 auf Art. 7 Abs. 3:
+    Sind sämtliche objektiven Anforderungen des Art. 7 Abs. 1 (einschließlich etwaiger
+    öffentlicher Erklärungen nach Abs. 2) erfüllt, so überwindet eine wirksame gesonderte
+    Abweichungsvereinbarung gerade für `.aktualisierungspflichtAbs3` jede Abweichung von der
+    objektiven Aktualisierungspflicht des Art. 7 Abs. 3. -/
+theorem art7_5_wirksame_update_abweichung_ueberwindet_abs3 (o : ObjektiveLageArt7)
+    (hAbw : merkmalNachArt7Abs5Abbedungen o.abweichungsVereinbarungen .aktualisierungspflichtAbs3 = true)
+    (hA : o.gewoehnlicheEignung = some true)
+    (hB : o.probeOderMusterErfuellt = some true)
+    (hC : o.erwartbaresZubehoerGeliefert = some true)
+    (hD : o.ueblicheQualitaetUndHaltbarkeit = some true)
+    (hRep : o.ueblicheReparierbarkeit = some true)
+    (hErkl : durchOeffentlicheErklaerungGebunden o.oeffentlicheErklaerung = .nein) :
+    objektivVertragsgemaessArt7 o = .ja := by
+  simp [objektivVertragsgemaessArt7, hAbw, hA, hB, hC, hD, hRep, hErkl, optAnd]
+
+/-- Universeller Satz zur Unberührtheit von Art. 6 (subjektive Anforderungen) und Art. 8 (Montage):
+    Keine noch so weitreichende Abweichungsvereinbarung nach Art. 7 Abs. 5 kann eine Verletzung
+    der subjektiven Anforderungen des Art. 6 oder einen Montagemangel nach Art. 8 heilen. -/
+theorem art7_5_abweichung_heilt_nicht_art6_oder_art8 (s : SubjektiveLageArt6)
+    (o : ObjektiveLageArt7) (m : MontageLageArt8) :
+    (subjektivVertragsgemaessArt6 s = .nein → wareVertragsgemaessArt5 s o m = .nein) ∧
+    (montageMangelNachArt8 m = .ja → wareVertragsgemaessArt5 s o m = .nein) := by
+  constructor
+  · intro hSub
+    simp [wareVertragsgemaessArt5, hSub]
+  · intro hMon
+    simp [wareVertragsgemaessArt5, hMon]
+
+/-- Beidseitige Prüfung zu Art. 6, Art. 7 Abs. 1–5 (inkl. R2R-Reparierbarkeit ab 31. 7. 2026 vs.
+    `.offen` vor dem 31. 7. 2026 sowie merkmalsbezogener Abweichung nach Abs. 5),
     Art. 8 (Montage/Installierung) und Art. 9 (Rechte Dritter). -/
 theorem art5_bis_9_vertragsmaessigkeit_grenzen :
     let subjOk : SubjektiveLageArt6 :=
@@ -851,24 +998,39 @@ theorem art5_bis_9_vertragsmaessigkeit_grenzen :
         digitaleBereitstellung := .keineDigitalenElemente
         aktualisierungErbracht := some true
         updateUnterlassung := none
-        abweichungsVereinbarung := none }
-    -- Ab 31. 7. 2026 führt fehlende übliche Reparierbarkeit nach Art. 7 Abs. 1 d (R2R) zu `.nein`,
-    -- bei Vertragsschluss am 30. 7. 2026 noch nicht (`.ja`)
+        abweichungsVereinbarungen := [] }
+    -- Ab 31. 7. 2026 führt fehlende übliche Reparierbarkeit nach Art. 7 Abs. 1 d (R2R) zu `.nein`;
+    -- bei Vertragsschluss am 30. 7. 2026 ist sie unter „sonstigen Merkmale — einschließlich ...“
+    -- nicht pauschal unerheblich, sondern `.offen` (bei gegebener Reparierbarkeit `.ja`)
     objektivVertragsgemaessArt7 objBasis = .nein ∧
-    objektivVertragsgemaessArt7 { objBasis with vertragsschluss := 20260730 } = .ja ∧
-    -- Wirksame Art.-7-Abs.-5-Abweichung überwindet auch fehlende Updates nach Art. 7 Abs. 3!
+    objektivVertragsgemaessArt7 { objBasis with vertragsschluss := 20260730 } = .offen ∧
+    objektivVertragsgemaessArt7 { objBasis with vertragsschluss := 20260730, ueblicheReparierbarkeit := some true } = .ja ∧
+    -- Merkmalsbezogene Art.-7-Abs.-5-Abweichung: gezielte Update-Abweichung überwindet Art. 7 Abs. 3,
+    -- aber eine Abweichung für ein anderes Merkmal heilt weder fehlende Updates noch fehlende Reparierbarkeit!
     objektivVertragsgemaessArt7
       { objBasis with
         ueblicheReparierbarkeit := some true
         digitaleBereitstellung := .fortlaufend 24 24 12
         aktualisierungErbracht := some false
-        abweichungsVereinbarung := none } = .nein ∧
+        abweichungsVereinbarungen := [] } = .nein ∧
     objektivVertragsgemaessArt7
       { objBasis with
         ueblicheReparierbarkeit := some true
         digitaleBereitstellung := .fortlaufend 24 24 12
         aktualisierungErbracht := some false
-        abweichungsVereinbarung := some ⟨true, true, true⟩ } = .ja ∧
+        abweichungsVereinbarungen := [⟨.aktualisierungspflichtAbs3, true, true, true⟩] } = .ja ∧
+    objektivVertragsgemaessArt7
+      { objBasis with
+        ueblicheReparierbarkeit := some true
+        digitaleBereitstellung := .fortlaufend 24 24 12
+        aktualisierungErbracht := some false
+        abweichungsVereinbarungen := [⟨.ueblicheQualitaetUndHaltbarkeit, true, true, true⟩] } = .nein ∧
+    objektivVertragsgemaessArt7
+      { objBasis with
+        abweichungsVereinbarungen := [⟨.aktualisierungspflichtAbs3, true, true, true⟩] } = .nein ∧
+    objektivVertragsgemaessArt7
+      { objBasis with
+        abweichungsVereinbarungen := [⟨.ueblicheReparierbarkeit, true, true, true⟩] } = .ja ∧
     -- Art. 7 Abs. 2: Öffentliche Werbung bindet Verkäufer, sofern keine Entlastung bewiesen
     durchOeffentlicheErklaerungGebunden ⟨true, some false, some false, some false⟩ = .ja ∧
     durchOeffentlicheErklaerungGebunden ⟨true, some false, some true, some false⟩ = .nein ∧

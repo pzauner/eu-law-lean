@@ -42,7 +42,7 @@ Modelliert:
   zusammen erworbene Waren bei Unzumutbarkeit des Behaltens (Abs. 2), Rückgabe auf Kosten des
   Verkäufers sowie Erstattungsfälligkeit sobald der Verkäufer die Waren erhält oder der Verbraucher
   einen Rücksendungsnachweis erbringt (Abs. 3). Anders als Art. 13 Abs. 1 RL 2011/83/EU (VRRL) und
-  Art. 18 Abs. 3 RL (EU) 2019/770 (Digitale-Inhalte-RL) normiert Art. 16 Abs. 3 RL (EU) 2019/771
+  Art. 18 Abs. 1 RL (EU) 2019/770 (Digitale-Inhalte-RL) normiert Art. 16 Abs. 3 RL (EU) 2019/771
   **keine unionsrechtliche 14-Tage-Rückerstattungsfrist**, sondern überlässt die Modalitäten der
   Rückgabe und Erstattung den Mitgliedstaaten (Art. 16 Abs. 3 UAbs. 2).
 * Art. 17 Abs. 1–4: Verbindlichkeit gewerblicher Garantien, direkter Anspruch gegen den Hersteller
@@ -404,10 +404,12 @@ def anspruchVertragsbeendigungArt13Abs4Und5 (s : SekundaerAbhilfeLageArt13Abs4) 
 
 /-! ## Art. 14: Unentgeltlichkeit, R2R-Leihware & überholte Ware, Ausbau/Wiedereinbau, Nutzungsersatz -/
 
-/-- Art. 14 Abs. 1 UAbs. 1 Buchst. a i. V. m. Art. 2 Nr. 14: Darf der Verkäufer vom Verbraucher
-    Kosten (insbesondere Versand-, Beförderungs-, Arbeits- oder Materialkosten) für Nachbesserung
-    oder Ersatzlieferung verlangen? Stets `.nein`. -/
-def kostenbeteiligungDesVerbrauchersZulaessigArt14 (hatKostenVerlangt : Bool) : Ergebnis :=
+/-- Art. 14 Abs. 1 UAbs. 1 Buchst. a i. V. m. Art. 2 Nr. 14: Entspricht die Durchführung von
+    Nachbesserung oder Ersatzlieferung dem Gebot der Unentgeltlichkeit?
+    Verlangt der Verkäufer vom Verbraucher Kosten (insbesondere Versand-, Beförderungs-, Arbeits-
+    oder Materialkosten; `hatKostenVerlangt = true`), verstößt dies gegen Art. 14 Abs. 1 Buchst. a
+    (`.nein`); bei kostenfreier Abhilfe (`false`) ist das Unentgeltlichkeitsgebot gewahrt (`.ja`). -/
+def abhilfeUnentgeltlichkeitsKonformArt14 (hatKostenVerlangt : Bool) : Ergebnis :=
   if hatKostenVerlangt then .nein else .ja
 
 /-- Art. 14 Abs. 1 UAbs. 2 (R2R): Besteht ein zwingender unionsrechtlicher Anspruch des
@@ -417,17 +419,23 @@ def kostenbeteiligungDesVerbrauchersZulaessigArt14 (hatKostenVerlangt : Bool) : 
     Verfügung, darf er hierfür jedoch kein Entgelt verlangen („unentgeltlich“). -/
 def anspruchAufLeihwareArt14Abs1Uabs2 : Ergebnis := .nein
 
-/-- Art. 14 Abs. 1 UAbs. 2 (R2R): Darf der Verkäufer für eine während der Nachbesserung als
-    Leihgabe bereitgestellte Ersatzware ein Entgelt verlangen? -/
-def entgeltFuerLeihwareZulaessigArt14 (entgeltVerlangt : Bool) : Ergebnis :=
+/-- Art. 14 Abs. 1 UAbs. 2 (R2R): Entspricht eine während der Nachbesserung als Leihgabe
+    bereitgestellte Ersatzware dem Gebot der Unentgeltlichkeit?
+    Wird ein Entgelt verlangt (`entgeltVerlangt = true`), ist dies unzulässig (`.nein`); bei
+    unentgeltlicher Leihgabe (`false`) ist Art. 14 Abs. 1 UAbs. 2 gewahrt (`.ja`). -/
+def leihwareUnentgeltlichkeitsKonformArt14 (entgeltVerlangt : Bool) : Ergebnis :=
   if entgeltVerlangt then .nein else .ja
 
 /-- Art. 14 Abs. 1 UAbs. 3 (R2R): Darf der Verkäufer zur Erfüllung seiner Ersatzlieferungspflicht
     eine überholte Ware bereitstellen?
-    Nur ab dem R2R-Stichtag und nur **auf ausdrücklichen Wunsch des Verbrauchers**! -/
+    * Vor dem R2R-Stichtag (`!r2rAenderungAnwendbar`) war die Bereitstellung einer überholten Ware
+      als Ersatzlieferung in der RL (EU) 2019/771 nicht ausdrücklich geregelt; eine einvernehmliche
+      Vereinbarung nach Kenntnisgabe des Mangels blieb nach Art. 21 Abs. 1 möglich (`.offen`).
+    * Ab dem R2R-Stichtag ist die Bereitstellung einer überholten Ersatzware ausdrücklich nur
+      **auf ausdrücklichen Wunsch des Verbrauchers** zulässig (`true` → `.ja`, `false` → `.nein`). -/
 def ueberholteErsatzwareZulaessigArt14 (lesart : LesartStichtagR2R) (vertragsschluss : DatumZahl)
     (ausdruecklicherWunschVerbraucher : Bool) : Ergebnis :=
-  if !r2rAenderungAnwendbar lesart vertragsschluss then .nein
+  if !r2rAenderungAnwendbar lesart vertragsschluss then .offen
   else if ausdruecklicherWunschVerbraucher then .ja
   else .nein
 
@@ -513,7 +521,7 @@ def gesamtBeendigungZulaessigArt16 (b : BeendigungsLageArt16) : Ergebnis :=
     ausgelöst („sobald er die Waren erhält oder der Verbraucher einen Nachweis erbringt, dass er
     die Waren zurückgesandt hat“)?
     Hinweis: Art. 16 Abs. 3 RL (EU) 2019/771 enthält — anders als Art. 13 Abs. 1 VRRL 2011/83/EU
-    (14 Tage) und Art. 18 Abs. 3 Digitale-Inhalte-RL (EU) 2019/770 (14 Tage) — **keine feste
+    (14 Tage) und Art. 18 Abs. 1 Digitale-Inhalte-RL (EU) 2019/770 (14 Tage) — **keine feste
     unionsrechtliche Erstattungsfrist in Tagen**; die Modalitäten bestimmen die Mitgliedstaaten
     (Art. 16 Abs. 3 UAbs. 2). -/
 def rueckerstattungAusgeloestArt16Abs3 (vertragWirksamBeendet warenVomVerkaeuferErhalten
@@ -527,7 +535,7 @@ def rueckerstattungAusgeloestArt16Abs3 (vertragWirksamBeendet warenVomVerkaeufer
     * Solange der Vertrag nicht wirksam beendet ist oder weder Wareneingang noch
       Rücksendungsnachweis vorliegen, ist die Erstattung noch nicht ausgelöst (`.nein`).
     * Nach Auslösung enthält Art. 16 Abs. 3 RL (EU) 2019/771 — im Gegensatz zu Art. 13 Abs. 1 VRRL
-      2011/83/EU (14 Tage) und Art. 18 Abs. 3 Digitale-Inhalte-RL (EU) 2019/770 (14 Tage) —
+      2011/83/EU (14 Tage) und Art. 18 Abs. 1 Digitale-Inhalte-RL (EU) 2019/770 (14 Tage) —
       **keine feste unionsrechtliche Tagesfrist**, sodass ohne konkretisierte nationale Frist nach
       Art. 16 Abs. 3 UAbs. 2 (`nationaleFristTage = none`) das Ergebnis ehrlich `.offen` bleibt;
       nur bei national festgelegter Tagesfrist (`some frist`) lässt sich die Überschreitung
@@ -578,10 +586,31 @@ def massgeblicheGarantieBedingungenArt17 (g : GarantieLageArt17) : MassgeblicheG
   else
     .garantieErklaerung
 
+/-- Art. 17 Abs. 1 bis Abs. 3: Differenzierte Rechtsfolgenprüfung einer gewerblichen Garantie.
+    Art. 17 Abs. 2 begründet eine eigenständige Form- und Informationspflicht (dauerhafter
+    Datenträger spätestens bei Lieferung, klare und verständliche Sprache), deren Verletzung einen
+    Pflichtverstoß (`formPflichtAbs2Erfuellt = .nein`) auslöst; Art. 17 Abs. 3 entkoppelt hiervon
+    jedoch ausdrücklich die privatrechtliche Bindungswirkung der Garantie (`garantieBindend`). -/
+structure GarantieRechtslageArt17 where
+  /-- Sind die Form- und Informationspflichten des Art. 17 Abs. 2 erfüllt? -/
+  formPflichtAbs2Erfuellt : Ergebnis
+  /-- Ist der Garantiegeber gemäß Art. 17 Abs. 1 und Abs. 3 während des Garantiezeitraums an die
+      gewerbliche Garantie gebunden? -/
+  garantieBindend : Ergebnis
+deriving DecidableEq, Repr
+
+/-- Art. 17 Abs. 1–3: Prüft gemeinsam die Einhaltung der Formpflicht (Abs. 2) und die
+    privatrechtliche Bindungswirkung der gewerblichen Garantie (Abs. 1 und Abs. 3). -/
+def pruefeGarantieArt17 (g : GarantieLageArt17) : GarantieRechtslageArt17 :=
+  let formOk : Ergebnis := if g.formAnforderungenAbs2Eingehalten then .ja else .nein
+  let bindend : Ergebnis :=
+    if g.monatDesGarantiefalls ≤ g.garantieDauerMonate then .ja else .nein
+  ⟨formOk, bindend⟩
+
 /-- Art. 17 Abs. 1 und Abs. 3: Ist der Garantiegeber während des Garantiezeitraums rechtlich an die
     gewerbliche Garantie gebunden — unabhängig von der Einhaltung der Formpflichten des Abs. 2? -/
 def garantieBindendArt17 (g : GarantieLageArt17) : Ergebnis :=
-  if g.monatDesGarantiefalls ≤ g.garantieDauerMonate then .ja else .nein
+  (pruefeGarantieArt17 g).garantieBindend
 
 /-- Art. 17 Abs. 1 UAbs. 1 Satz 2: Haftet der Hersteller dem Verbraucher *direkt* auf Nachbesserung
     oder Ersatzlieferung gemäß Art. 14?
@@ -694,18 +723,19 @@ theorem art13_5_beweislast_non_liquet_zugunsten_verbraucher (s : SekundaerAbhilf
     anspruchVertragsbeendigungArt13Abs4Und5 s = anspruchPreisminderungArt13Abs4 s := by
   simp [anspruchVertragsbeendigungArt13Abs4Und5, anspruchPreisminderungArt13Abs4, h]
 
-/-- Beidseitige Grenzen zu Art. 14 (Unentgeltlichkeit, Leihware, überholte Ersatzware nur auf
-    ausdrücklichen Wunsch ab 31. 7. 2026, Ausbau und Wiedereinbau, keine Nutzungsentschädigung),
-    Art. 15 (proportionale Preisminderung) und Art. 16 (Teilbeendigung, Fälligkeit der
-    Rückerstattung ohne 14-Tage-Frist). -/
+/-- Beidseitige Grenzen zu Art. 14 (Unentgeltlichkeit, Leihware, überholte Ersatzware vor dem
+    31. 7. 2026 `.offen` und ab dem 31. 7. 2026 nur auf ausdrücklichen Wunsch zulässig, Ausbau und
+    Wiedereinbau, keine Nutzungsentschädigung), Art. 15 (proportionale Preisminderung) und Art. 16
+    (Teilbeendigung, Fälligkeit der Rückerstattung ohne 14-Tage-Frist). -/
 theorem art14_bis_16_grenzen :
     -- Art. 14 Abs. 1 (Unentgeltlichkeit, freiwillige kostenlose Leihware, überholte Ersatzware)
-    kostenbeteiligungDesVerbrauchersZulaessigArt14 true = .nein ∧
-    kostenbeteiligungDesVerbrauchersZulaessigArt14 false = .ja ∧
+    abhilfeUnentgeltlichkeitsKonformArt14 true = .nein ∧
+    abhilfeUnentgeltlichkeitsKonformArt14 false = .ja ∧
     anspruchAufLeihwareArt14Abs1Uabs2 = .nein ∧
-    entgeltFuerLeihwareZulaessigArt14 true = .nein ∧
-    entgeltFuerLeihwareZulaessigArt14 false = .ja ∧
-    ueberholteErsatzwareZulaessigArt14 .art21Operativ 20260730 true = .nein ∧
+    leihwareUnentgeltlichkeitsKonformArt14 true = .nein ∧
+    leihwareUnentgeltlichkeitsKonformArt14 false = .ja ∧
+    ueberholteErsatzwareZulaessigArt14 .art21Operativ 20260730 true = .offen ∧
+    ueberholteErsatzwareZulaessigArt14 .art21Operativ 20260730 false = .offen ∧
     ueberholteErsatzwareZulaessigArt14 .art21Operativ 20260731 true = .ja ∧
     ueberholteErsatzwareZulaessigArt14 .art21Operativ 20260731 false = .nein ∧
     -- Art. 14 Abs. 3 (Ausbau und Wiedereinbau nur bei Montage vor Offenbarwerden)
@@ -746,7 +776,7 @@ theorem art14_4_keine_nutzungsentschaedigung_universell (monate : Nat) :
     Rückerstattungsfrist (`none`) begründet Art. 16 Abs. 3 selbst bei beliebiger Wartezeit `tage`
     nach Wareneingang oder Rücksendungsnachweis keine unionsrechtlich bezifferte Verzugsfrist
     (`.offen`) — im Unterschied zur 14-Tage-Frist in Art. 13 Abs. 1 VRRL 2011/83/EU und Art. 18
-    Abs. 3 RL (EU) 2019/770. -/
+    Abs. 1 RL (EU) 2019/770. -/
 theorem art16_3_keine_eu_tagesfrist_universell (tage : Nat) :
     erstattungsVerzugNachArt16Abs3 true true false tage none = .offen ∧
     erstattungsVerzugNachArt16Abs3 true false true tage none = .offen := by
@@ -763,8 +793,9 @@ theorem art15_minderung_extremwerte (kaufpreis sollWert : Nat) (h : sollWert > 0
   · exact ⟨h, Nat.le_refl sollWert, by simp⟩
 
 /-- Beidseitige Grenzen zu Art. 17 (gewerbliche Garantien, direkte Herstellerhaftung bei
-    Haltbarkeitsgarantie, Vorrang günstigerer Werbung, Bindung trotz Formverstoßes nach Abs. 3),
-    Art. 18 (Lieferkettenregress) und Art. 21 (zwingender Charakter vor Mangelanzeige). -/
+    Haltbarkeitsgarantie, Vorrang günstigerer Werbung, Formverstoß nach Abs. 2 bei fortdauernder
+    Bindung nach Abs. 3), Art. 18 (Lieferkettenregress) und Art. 21 (zwingender Charakter vor
+    Mangelanzeige). -/
 theorem art17_18_21_garantien_rueckgriff_zwingend :
     let garBasis : GarantieLageArt17 :=
       { garantiegeberIstHersteller := true
@@ -774,7 +805,10 @@ theorem art17_18_21_garantien_rueckgriff_zwingend :
         formAnforderungenAbs2Eingehalten := false
         werbungVorteilhafterAlsErklaerung := true
         werbungRechtzeitigBerichtigt := false }
-    -- Art. 17 Abs. 1 & 3: Bindung auch bei Formverstoß; direkte Herstellerhaftung 60 vs. 61 Monate
+    -- Art. 17 Abs. 1–3: Formverstoß wird erkannt (`formPflichtAbs2Erfuellt = .nein`), Bindung
+    -- bleibt dennoch bestehen (`.ja`); direkte Herstellerhaftung 60 vs. 61 Monate
+    pruefeGarantieArt17 garBasis = ⟨.nein, .ja⟩ ∧
+    pruefeGarantieArt17 { garBasis with formAnforderungenAbs2Eingehalten := true } = ⟨.ja, .ja⟩ ∧
     garantieBindendArt17 garBasis = .ja ∧
     garantieBindendArt17 { garBasis with monatDesGarantiefalls := 61 } = .nein ∧
     direkterHerstellerAnspruchArt14AusHaltbarkeitsgarantie garBasis = .ja ∧
@@ -797,13 +831,21 @@ theorem art17_18_21_garantien_rueckgriff_zwingend :
     klauselFuerVerbraucherBindendArt21 ⟨false, true, false⟩ = .offen := by
   decide
 
-/-- Universeller Satz zu Art. 17 Abs. 3: Die Bindungswirkung einer gewerblichen Garantie innerhalb
-    der Garantiedauer hängt niemals von der Einhaltung der Form- und Informationspflichten des
-    Art. 17 Abs. 2 ab. -/
+/-- Universeller Satz zu Art. 17 Abs. 2 und Abs. 3: Verletzt der Garantiegeber die Form- und
+    Informationspflichten des Art. 17 Abs. 2 (`formAnforderungenAbs2Eingehalten = false`), so
+    stellt `pruefeGarantieArt17` ausdrücklich den Formverstoß fest (`formPflichtAbs2Erfuellt = .nein`
+    gegenüber `.ja` bei Einhaltung), lässt aber die privatrechtliche Bindungswirkung innerhalb der
+    Garantiedauer gemäß Art. 17 Abs. 3 unberührt (`garantieBindend = .ja`, identisch zur
+    formkonformen Garantie). -/
 theorem art17_3_bindung_trotz_formverstoss (g : GarantieLageArt17)
     (h : g.monatDesGarantiefalls ≤ g.garantieDauerMonate) :
-    garantieBindendArt17 { g with formAnforderungenAbs2Eingehalten := false } = .ja := by
-  simp [garantieBindendArt17, h]
+    let gVerstoss := { g with formAnforderungenAbs2Eingehalten := false }
+    let gKonform := { g with formAnforderungenAbs2Eingehalten := true }
+    (pruefeGarantieArt17 gVerstoss).formPflichtAbs2Erfuellt = .nein ∧
+    (pruefeGarantieArt17 gKonform).formPflichtAbs2Erfuellt = .ja ∧
+    (pruefeGarantieArt17 gVerstoss).garantieBindend = .ja ∧
+    (pruefeGarantieArt17 gVerstoss).garantieBindend = (pruefeGarantieArt17 gKonform).garantieBindend := by
+  simp [pruefeGarantieArt17, h]
 
 /-- Universeller Äquivalenzsatz zu Art. 21 Abs. 1: Eine vertragliche Klausel ist genau dann nach
     Art. 21 Abs. 1 zwingend für den Verbraucher nicht bindend (`.nein`), wenn sie zum Nachteil des

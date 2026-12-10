@@ -1,4 +1,5 @@
 import EuLawLean.Warenkauf.GeltungUndVertragsmaessigkeit
+import EuLawLean.RechtAufReparatur.Reparaturpflicht
 
 /-!
 # Warenkaufrichtlinie: Verkäuferhaftung, R2R-Fristverlängerung, Beweislast und Rügeobliegenheit (Art. 10–12 RL (EU) 2019/771)
@@ -12,9 +13,10 @@ RL (EU) 2024/1799).
 Modelliert:
 * Art. 10 Abs. 1: 2-Jahres-Mindesthaftungsfrist (24 Monate ab Lieferung) für Vertragswidrigkeiten,
   die bei Lieferung bestanden haben und innerhalb von zwei Jahren offenbar werden; Geltung auch für
-  Waren mit digitalen Elementen „Unbeschadet des Artikels 7 Absatz 3“ (mit explizitem
-  Lesartenvergleich für einmalige Bereitstellung digitaler Elemente mit > 2-jähriger
-  Update-Erwartung).
+  Waren mit digitalen Elementen „Unbeschadet des Artikels 7 Absatz 3“ — zusammen mit Art. 7 Abs. 3
+  Buchst. a greift die Haftung für unterlassene Aktualisierungen bei einmaliger Bereitstellung
+  während des gesamten vernünftigerweise erwartbaren Aktualisierungszeitraums, auch über 24 Monate
+  hinaus (konsistent zu Art. 11 Abs. 2 Digitale-Inhalte-RL (EU) 2019/770).
 * Art. 10 Abs. 2: Haftung des Verkäufers bei Waren mit digitalen Elementen und fortlaufender
   Bereitstellung für jede innerhalb von 24 Monaten bzw. innerhalb des längeren vertraglichen
   Bereitstellungszeitraums eintretende oder offenbar werdende Vertragswidrigkeit des digitalen
@@ -27,24 +29,28 @@ Modelliert:
   Abgrenzung zur überholten Ersatzware (Art. 14 Abs. 1 UAbs. 3), die als Ersatzlieferung keine
   Verlängerung auslöst.
 * Art. 10 Abs. 3, 4, 5 und 5a (R2R-Änderung durch Art. 16 Nr. 2 Buchst. b und c RL (EU) 2024/1799):
-  - Abs. 3: mitgliedstaatliche Befugnis zu längeren Fristen als in Abs. 1, 2 und 2a vorgesehen;
+  - Abs. 3: mitgliedstaatliche Befugnis zu längeren Fristen als in Abs. 1, 2 **und 2a** vorgesehen;
   - Abs. 4: zusätzliche nationale Verjährungsfrist neben der Haftungsfrist (einschließlich
     Dokumentation und Lesartenmodellierung der fehlenden redaktionellen Ergänzung um „Absatz 2a“
-    in Art. 10 Abs. 4);
-  - Abs. 5: reine nationale Verjährungsfrist statt gesonderter Haftungsfrist;
+    in Art. 10 Abs. 4 gegenüber Art. 10 Abs. 3);
+  - Abs. 5: reine nationale Verjährungsfrist statt gesonderter Haftungsfrist (einschließlich der
+    entsprechenden fehlenden redaktionellen Ergänzung um „Absatz 2a“ in Art. 10 Abs. 5 Satz 2 bei
+    Verzicht auf die Abweichung nach Abs. 5a);
   - Abs. 5a: Abweichungsmöglichkeit von Abs. 2a ausschließlich für Mitgliedstaaten ohne feste
     Haftungsfrist (Abs. 3) oder mit reiner Verjährungsfrist (Abs. 5), sofern im Falle einer
     Nachbesserung mindestens drei Jahre (36 Monate) gewährleistet sind (während Mitgliedstaaten
     mit fester längerer Haftungsfrist nach Abs. 3 — z. B. 36 Monate — von Abs. 5a nicht erfasst
-    werden und die 12-Monats-Verlängerung additiv gewähren müssen).
+    werden und die 12-Monats-Verlängerung additiv gewähren müssen; formell als Brückensatz
+    abgeglichen mit `EuLawLean.RechtAufReparatur.Reparaturpflicht`).
 * Art. 10 Abs. 6: optionale mitgliedstaatliche Zulassung kürzerer vertraglicher Haftungs- oder
   Verjährungsfristen bei Gebrauchtwaren bis zu einer absoluten Untergrenze von 1 Jahr (12 Monaten).
 * Art. 11 Abs. 1–3: Beweislastumkehr zugunsten des Verbrauchers innerhalb von 1 Jahr (12 Monaten) ab
   Lieferung (Abs. 1, vorbehaltlich Gegenbeweis oder Unvereinbarkeit mit Art der Ware oder des
-  Mangels), mitgliedstaatliche Option auf 2 Jahre (24 Monate, Abs. 2) sowie Beweislast des
-  Verkäufers während des gesamten Art.-10-Abs.-2-Zeitraums bei fortlaufender Bereitstellung
-  digitaler Elemente (Abs. 3) — einschließlich des formellen Nachweises, dass die Beweislastumkehr
-  im verlängerten 3. Haftungsjahr nach Art. 10 Abs. 2a nicht greift.
+  Mangels), mitgliedstaatliche Option auf 2 Jahre (24 Monate, Abs. 2 — beide starren Fristen waren
+  nie an die Haftungsdauer gekoppelt) sowie Beweislast des Verkäufers während des gesamten
+  Art.-10-Abs.-2-Zeitraums bei fortlaufender Bereitstellung digitaler Elemente (Abs. 3) —
+  einschließlich des formellen Nachweises der fehlenden R2R-Folgeanpassung in **Art. 11 Abs. 3**
+  (Verweis nur auf Art. 10 Abs. 2, ohne Erstreckung auf das durch Art. 10 Abs. 2a verlängerte Jahr).
 * Art. 12: mitgliedstaatliche Option einer Rügeobliegenheit des Verbrauchers von mindestens zwei
   Monaten ab Feststellung der Vertragswidrigkeit.
 
@@ -52,10 +58,9 @@ Lesarten:
 * `LesartNachbesserungsAusloeserAbs2a`: objektiver Wortlaut des Art. 10 Abs. 2a („Erfolgt gemäß
   Artikel 13 Absatz 2 eine Nachbesserung als Abhilfe“) vs. ErwG 40 RL (EU) 2024/1799 („sofern der
   Verbraucher die Reparatur als Abhilfe ... wählt“).
-* `LesartUpdateHaftungEinmalig`: Tragweite des Vorbehalts „Unbeschadet des Artikels 7 Absatz 3“ in
-  Art. 10 Abs. 1 Satz 2 bei einmaliger Bereitstellung digitaler Elemente über 24 Monate hinaus.
-* `LesartVerjaehrungAbs4MitAbs2a`: fehlende Folgeanpassung in Art. 10 Abs. 4 („gemäß den Absätzen 1
-  und 2“ ohne Nennung von Abs. 2a) — wortlautstrenge vs. systematisch-erweiternde Auslegung.
+* `LesartVerjaehrungMitAbs2a`: fehlende redaktionelle Folgeanpassung in Art. 10 Abs. 4 und Art. 10
+  Abs. 5 Satz 2 („gemäß den Absätzen 1 und 2“ ohne Nennung von Abs. 2a, im Gegensatz zur
+  R2R-Erweiterung des Art. 10 Abs. 3) — wortlautstrenge vs. systematisch-erweiternde Auslegung.
 
 Nicht modelliert:
 * Nationale Hemmungs-, Ablaufhemmungs- und Unterbrechungstatbestände für Verjährungsfristen
@@ -273,65 +278,87 @@ def mindestHaftungsdauerMonate (lesartStichtag : LesartStichtagR2R)
     | .reineVerjaehrungsfristAbs5 _ true _ => Nat.max basisMonate 36
     | .reineVerjaehrungsfristAbs5 _ false _ => basisMonate + 12
 
-/-! ## Art. 10 Abs. 1 Satz 2 (einmalige digitale Elemente) und Art. 10 Abs. 4 (Verjährung neben Abs. 2a) -/
+/-! ## Art. 10 Abs. 1 Satz 2 (einmalige digitale Elemente) und Art. 10 Abs. 3–5 (Verjährung neben Abs. 2a) -/
 
-/-- Lesart zu Art. 10 Abs. 1 Satz 2 („Unbeschadet des Artikels 7 Absatz 3 gilt dieser Absatz auch
-    für Waren mit digitalen Elementen“) bei einmaliger Bereitstellung digitaler Elemente, wenn der
-    vernünftigerweise erwartbare Aktualisierungszeitraum nach Art. 7 Abs. 3 Buchst. a über die
-    2-Jahres-Frist hinausgeht:
-    * `unbeschadetErstrecktHaftung`: Art. 10 Abs. 1 Satz 2 erstreckt die Haftung für fehlende
-      Updates nach Art. 7 Abs. 3 Buchst. a auf den gesamten vernünftigerweise erwartbaren Zeitraum.
-    * `strengeZweiJahresGrenze`: Mangels einer Art. 10 Abs. 2 Satz 2 entsprechenden Regelung endet
-      die Verkäuferhaftung nach Art. 10 Abs. 1 nach 24 Monaten (zzgl. ggf. 12 Monate nach Abs. 2a). -/
-inductive LesartUpdateHaftungEinmalig where
-  | unbeschadetErstrecktHaftung
-  | strengeZweiJahresGrenze
+/-- Art. 10 Abs. 1 Satz 2 („Unbeschadet des Artikels 7 Absatz 3 gilt dieser Absatz auch für Waren
+    mit digitalen Elementen“) i. V. m. Art. 7 Abs. 3 Buchst. a: Haftet der Verkäufer für eine
+    Vertragswidrigkeit wegen ausbleibender erforderlicher Aktualisierungen bei einmaliger
+    Bereitstellung digitaler Elemente im Monat `monatSeitLieferung`?
+    Wegen des ausdrücklichen Vorbehalts „Unbeschadet des Artikels 7 Absatz 3“ greift die
+    Update-Haftung bei einmaliger Bereitstellung während des gesamten vernünftigerweise erwartbaren
+    Aktualisierungszeitraums nach Art. 7 Abs. 3 Buchst. a — auch über 24 Monate hinaus (konsistent
+    zu Art. 11 Abs. 2 Digitale-Inhalte-RL (EU) 2019/770). -/
+def haftetFuerUpdateMangelEinmalig (imErwartbarenUpdateZeitraum : Option Bool)
+    (_monatSeitLieferung : Nat) : Ergebnis :=
+  match imErwartbarenUpdateZeitraum with
+  | some true => .ja
+  | some false => .nein
+  | none => .offen
+
+/-- Normverweis-Inventar zu Art. 10 Abs. 3, Abs. 4 und Abs. 5 Satz 2 in der konsolidierten Fassung
+    `02019L0771-20260731` nach Inkrafttreten des Art. 16 Nr. 2 RL (EU) 2024/1799: Während Abs. 3
+    ausdrücklich um „und 2a“ erweitert wurde, verweisen sowohl Abs. 4 als auch Abs. 5 Satz 2
+    weiterhin nur auf „die Absätze 1 und 2“. -/
+inductive AbsatzVerweisArt10 where
+  | abs3_laengereFristen
+  | abs4_zusaetzlicheVerjaehrung
+  | abs5_satz2_reineVerjaehrung
 deriving DecidableEq, Repr
 
-/-- Haftet der Verkäufer nach Art. 10 Abs. 1 Satz 2 i. V. m. Art. 7 Abs. 3 Buchst. a für eine
-    Vertragswidrigkeit wegen ausbleibender Aktualisierungen bei einmaliger Bereitstellung digitaler
-    Elemente im Monat `monatSeitLieferung`? -/
-def haftetFuerUpdateMangelEinmalig (lesart : LesartUpdateHaftungEinmalig)
-    (haftungsDauerMonate : Nat) (imErwartbarenUpdateZeitraum : Option Bool)
-    (monatSeitLieferung : Nat) : Ergebnis :=
-  if monatSeitLieferung ≤ haftungsDauerMonate then
-    match imErwartbarenUpdateZeitraum with
-    | some true => .ja
-    | some false => .nein
-    | none => .offen
-  else match lesart with
-    | .strengeZweiJahresGrenze => .nein
-    | .unbeschadetErstrecktHaftung =>
-      match imErwartbarenUpdateZeitraum with
-      | some true => .ja
-      | some false => .nein
-      | none => .offen
+/-- Erwähnt der jeweilige Absatz des Art. 10 (Fassung `02019L0771-20260731`) die durch die R2R-RL
+    eingefügte 12-Monats-Verlängerung des Art. 10 Abs. 2a ausdrücklich im Normtext? -/
+def verweistAusdruecklichAufAbs2a (a : AbsatzVerweisArt10) : Bool :=
+  match a with
+  | .abs3_laengereFristen => true
+  | .abs4_zusaetzlicheVerjaehrung => false
+  | .abs5_satz2_reineVerjaehrung => false
 
-/-- Lesart zur fehlenden redaktionellen Folgeanpassung in Art. 10 Abs. 4 (der auch in der
-    konsolidierten Fassung `02019L0771-20260731` weiterhin nur auf „die Absätze 1 und 2“ verweist
-    und Absatz 2a — anders als Art. 10 Abs. 3 — nicht erwähnt):
-    * `wortlautNurAbs1Und2`: Art. 10 Abs. 4 sichert eine zusätzliche nationale Verjährungsfrist
-      nach seinem Wortlaut nur für Mängel ab, die innerhalb der Zeiträume der Abs. 1 und 2 offenbar
-      werden — nicht für das verlängerte 3. Jahr nach Abs. 2a.
-    * `systematischInklAbs2a`: Effektive Richtlinienauslegung (effet utile / ErwG 40 RL (EU)
-      2024/1799) erstreckt die Verjährungsabsicherung des Abs. 4 auch auf die 12-Monats-Verlängerung
-      des Abs. 2a. -/
-inductive LesartVerjaehrungAbs4MitAbs2a where
+/-- Lesart zur fehlenden redaktionellen Folgeanpassung in Art. 10 Abs. 4 und Art. 10 Abs. 5 Satz 2
+    (beide Vorschriften verweisen auch in der konsolidierten Fassung `02019L0771-20260731`
+    weiterhin nur auf „die Absätze 1 und 2“ und erwähnen Absatz 2a — anders als Art. 10 Abs. 3 —
+    nicht):
+    * `wortlautNurAbs1Und2`: Dem reinen Wortlaut von Abs. 4 bzw. Abs. 5 Satz 2 nach genügt eine
+      nationale Verjährungsfrist, wenn sie Mängel aus den Zeiträumen der Abs. 1 und 2 erfasst —
+      ohne Absicherung des durch Abs. 2a verlängerten Zeitraums.
+    * `systematischInklAbs2a`: Effektive Richtlinienauslegung (effet utile / Art. 10 Abs. 2a, 3
+      und 5a sowie ErwG 40 RL (EU) 2024/1799) erstreckt die Verjährungsabsicherung des Abs. 4 und
+      des Abs. 5 Satz 2 auch auf die 12-Monats-Verlängerung des Abs. 2a. -/
+inductive LesartVerjaehrungMitAbs2a where
   | wortlautNurAbs1Und2
   | systematischInklAbs2a
 deriving DecidableEq, Repr
 
 /-- Art. 10 Abs. 4: Verlangt das Unionsrecht, dass eine zusätzlich zur Haftungsfrist bestehende
-    nationale Verjährungsfrist von `verjaehrungsMonate` Monaten auch einen erst im Monat
-    `offenbarMonat` (innerhalb des durch Abs. 2a verlängerten Zeitraums) offenbar gewordenen
-    Mangel durchsetzbar hält? -/
-def verjaehrungsfristAbs4Ausreichend (lesart : LesartVerjaehrungAbs4MitAbs2a)
+    nationale Verjährungsfrist von `verjaehrungsMonate` Monaten auch einen innerhalb des durch
+    Abs. 2a verlängerten Zeitraums offenbar gewordenen Mangel durchsetzbar hält? -/
+def verjaehrungsfristAbs4Ausreichend (lesart : LesartVerjaehrungMitAbs2a)
     (basisHaftungMonate verlaengerteHaftungMonate verjaehrungsMonate : Nat) : Ergebnis :=
   match lesart with
   | .wortlautNurAbs1Und2 =>
     if verjaehrungsMonate ≥ basisHaftungMonate then .ja else .nein
   | .systematischInklAbs2a =>
     if verjaehrungsMonate ≥ verlaengerteHaftungMonate then .ja else .nein
+
+/-- Art. 10 Abs. 5 Satz 2 i. V. m. Abs. 5a: Genügt eine reine nationale Verjährungsfrist von
+    `verjaehrungsMonate` Monaten im Nachbesserungsfall den Vorgaben des Unionsrechts?
+    * Macht der Mitgliedstaat von der Abweichungsklausel des Art. 10 Abs. 5a Gebrauch
+      (`weichtNachAbs5aAb = true`), greift unmittelbar die klare Untergrenze des Abs. 5a
+      (`verjaehrungsMonate ≥ Nat.max basisHaftungMonate 36`), unabhängig von der Lesart des Abs. 5
+      Satz 2.
+    * Verzichtet der Mitgliedstaat auf Abs. 5a (`weichtNachAbs5aAb = false`), entsteht wegen des
+      unveränderten Verweises „gemäß den Absätzen 1 und 2“ in Art. 10 Abs. 5 Satz 2 dieselbe
+      Wortlaut- vs. Systematik-Spannung wie in Art. 10 Abs. 4 (`wortlautNurAbs1Und2` vs.
+      `systematischInklAbs2a`). -/
+def verjaehrungsfristAbs5Satz2Ausreichend (lesart : LesartVerjaehrungMitAbs2a)
+    (weichtNachAbs5aAb : Bool)
+    (basisHaftungMonate verlaengerteHaftungMonate verjaehrungsMonate : Nat) : Ergebnis :=
+  if weichtNachAbs5aAb then
+    if verjaehrungsMonate ≥ Nat.max basisHaftungMonate 36 then .ja else .nein
+  else match lesart with
+    | .wortlautNurAbs1Und2 =>
+      if verjaehrungsMonate ≥ basisHaftungMonate then .ja else .nein
+    | .systematischInklAbs2a =>
+      if verjaehrungsMonate ≥ verlaengerteHaftungMonate then .ja else .nein
 
 /-- Art. 10 Abs. 1 und 2: Besteht im Grundsatz zeitlich eine Haftung des Verkäufers für eine im
     Monat `monatSeitLieferung` offenbar gewordene Vertragswidrigkeit?
@@ -389,9 +416,12 @@ deriving DecidableEq, Repr
 /-- Art. 11 Abs. 1–3: Greift zugunsten des Verbrauchers die Beweislastumkehr (Vermutung des
     Vorliegens bei Lieferung nach Abs. 1–2 bzw. Beweislast des Verkäufers für fortdauernde
     Vertragsmäßigkeit nach Abs. 3)?
-    Wichtiger Befund zur R2R-Reform: Weder Art. 11 Abs. 1–2 (höchstens 24 Monate) noch Art. 11
-    Abs. 3 (Verweis ausschließlich auf Art. 10 Abs. 2, nicht auf Art. 10 Abs. 2a) erstrecken die
-    Beweislastumkehr auf den durch Art. 10 Abs. 2a verlängerten Zeitraum! -/
+    Wichtiger Befund zur R2R-Reform: Während die starren Vermutungsfristen des Art. 11 Abs. 1
+    (12 Monate) und Abs. 2 (24 Monate) nie an die Haftungsdauer gekoppelt waren, verweist
+    **Art. 11 Abs. 3** für fortlaufend bereitgestellte digitale Elemente ausdrücklich auf den
+    Haftungszeitraum des Art. 10 Abs. 2 — wurde durch die R2R-RL jedoch *nicht* um Art. 10 Abs. 2a
+    ergänzt, sodass die Verkäuferbeweislast nach Art. 11 Abs. 3 im durch Art. 10 Abs. 2a
+    verlängerten Zeitraum entfällt! -/
 def beweislastUmkehrGreiftArt11 (b : BeweislastLageArt11) : Ergebnis :=
   if b.istFortlaufendesDigitalesElement then
     let dauerAbs2 := Nat.max 24 b.vertraglicheBereitstellungMonate
@@ -526,23 +556,92 @@ theorem art10_2a_feste_frist_immer_additiv (h b : Nat) (la : LesartNachbesserung
       .nachbesserungVomVerbraucherGewaehlt false = b + 12 := by
   simp [mindestHaftungsdauerMonate, r2rAenderungAnwendbar, loestNachbesserungsVerlaengerungAus, hd]
 
-/-- Beidseitige Grenzen und Lesartendivergenzen zu Art. 10 Abs. 1 Satz 2 (einmalige digitale
-    Elemente > 24 Monate) sowie zur fehlenden Folgeanpassung in Art. 10 Abs. 4 (Verjährungsfrist
-    von 24 Monaten neben 36-monatiger verlängerter Haftungsfrist). -/
+/-- Rechtsaktübergreifender Brückensatz zur Konsistenz mit `EuLawLean.RechtAufReparatur.Reparaturpflicht`
+    (Art. 16 Nr. 2 RL (EU) 2024/1799 ↔ Art. 10 Abs. 2a, 3 und 5a RL (EU) 2019/771):
+    Für alle Vertragsschlussdaten `d`, Basisfristen `b`, Wiederholungszustände `bereits` und
+    Abweichungsflags `weichtAb` liefern `mindestHaftungsdauerMonate` (unter der verbindlichen
+    Art.-21- und Art.-10-Abs.-2a-Wortlautlesart) und `RechtAufReparatur.haftungsDauerMonate` in
+    allen drei mitgliedstaatlichen Fristensystemen (feste Haftungsfrist, keine feste Frist nach
+    Abs. 3, reine Verjährungsfrist nach Abs. 5) sowie ohne Nachbesserung exakt denselben Wert. -/
+theorem art10_konsistenz_mit_r2r_reparaturpflicht (d : DatumZahl) (h b garMon nachbMon : Nat)
+    (bereits weichtAb : Bool) :
+    mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+      (.festeHaftungsfrist h) b .nachbesserungVomVerbraucherGewaehlt bereits =
+      RechtAufReparatur.haftungsDauerMonate d .festeHaftungsfrist b true bereits weichtAb ∧
+    mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+      (.keineFesteFristAbs3 weichtAb garMon) b .nachbesserungVomVerbraucherGewaehlt bereits =
+      RechtAufReparatur.haftungsDauerMonate d .keineFesteHaftungsfristAbs3 b true bereits weichtAb ∧
+    mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+      (.reineVerjaehrungsfristAbs5 h weichtAb nachbMon) b .nachbesserungVomVerbraucherGewaehlt bereits =
+      RechtAufReparatur.haftungsDauerMonate d .reineVerjaehrungsfristAbs5 b true bereits weichtAb ∧
+    mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+      (.festeHaftungsfrist h) b .keine bereits =
+      RechtAufReparatur.haftungsDauerMonate d .festeHaftungsfrist b false bereits weichtAb := by
+  by_cases hlt : d < 20260731
+  · have hge : ¬ d ≥ stichtagR2RAenderung := Nat.not_le.mpr hlt
+    simp [mindestHaftungsdauerMonate, RechtAufReparatur.haftungsDauerMonate,
+      r2rAenderungAnwendbar, hlt, hge]
+  · have hge : d ≥ stichtagR2RAenderung := Nat.le_of_not_lt hlt
+    cases bereits <;> cases weichtAb <;>
+      simp [mindestHaftungsdauerMonate, RechtAufReparatur.haftungsDauerMonate,
+        RechtAufReparatur.abs5aAbweichungZulaessig, r2rAenderungAnwendbar,
+        loestNachbesserungsVerlaengerungAus, hlt, hge]
+
+/-- Universeller Satz zu Art. 10 Abs. 1 Satz 2 („Unbeschadet des Artikels 7 Absatz 3“) i. V. m.
+    Art. 7 Abs. 3 Buchst. a: Bei einmaliger Bereitstellung digitaler Elemente greift die
+    Update-Haftung während des gesamten vernünftigerweise erwartbaren Zeitraums für jeden beliebigen
+    Monat `monat` — auch über die 24-Monats-Frist des Art. 10 Abs. 1 Satz 1 hinaus. -/
+theorem art10_1_satz2_update_haftung_ueber_24_monate (monat : Nat) :
+    haftetFuerUpdateMangelEinmalig (some true) monat = .ja :=
+  rfl
+
+/-- Universeller Satz zur R2R-Folgeanpassungs-Asymmetrie zwischen Art. 10 Abs. 3 (um Abs. 2a
+    ergänzt) und Art. 10 Abs. 4 sowie Art. 10 Abs. 5 Satz 2 (weiterhin nur Verweis auf Abs. 1 und
+    Abs. 2): Liegt eine nationale Verjährungsfrist zwischen Basisfrist und verlängerter Frist
+    (`basis ≤ verjaehrung < verlaengert`), so fallen Wortlaut- und Systematiklesart sowohl in
+    Art. 10 Abs. 4 als auch in Art. 10 Abs. 5 Satz 2 (ohne Abs.-5a-Abweichung) auseinander. -/
+theorem art10_abs4_und_abs5_satz2_divergenz_zu_abs2a (basis verlaengert verjaehrung : Nat)
+    (h1 : basis ≤ verjaehrung) (h2 : verjaehrung < verlaengert) :
+    verweistAusdruecklichAufAbs2a .abs3_laengereFristen = true ∧
+    verweistAusdruecklichAufAbs2a .abs4_zusaetzlicheVerjaehrung = false ∧
+    verweistAusdruecklichAufAbs2a .abs5_satz2_reineVerjaehrung = false ∧
+    verjaehrungsfristAbs4Ausreichend .wortlautNurAbs1Und2 basis verlaengert verjaehrung = .ja ∧
+    verjaehrungsfristAbs4Ausreichend .systematischInklAbs2a basis verlaengert verjaehrung = .nein ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .wortlautNurAbs1Und2 false basis verlaengert verjaehrung = .ja ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .systematischInklAbs2a false basis verlaengert verjaehrung = .nein := by
+  have hnotge : ¬ verjaehrung ≥ verlaengert := Nat.not_le.mpr h2
+  simp [verweistAusdruecklichAufAbs2a, verjaehrungsfristAbs4Ausreichend,
+    verjaehrungsfristAbs5Satz2Ausreichend, h1, hnotge]
+
+/-- Beidseitige Grenzen zu Art. 10 Abs. 1 Satz 2 (Update-Haftung bei einmaliger Bereitstellung auch
+    über 24 Monate hinaus), zur R2R-Asymmetrie in Art. 10 Abs. 3 vs. Abs. 4 und Abs. 5 Satz 2
+    sowie zu Art. 10 Abs. 2 (fortlaufende digitale Elemente). -/
 theorem art10_abs1_updates_und_abs4_luecke :
-    -- Einmalige digitale Elemente im Monat 30 (innerhalb erwartbarer 36-Monats-Update-Dauer):
-    -- Lesartendivergenz zwischen `unbeschadetErstrecktHaftung` (`.ja`) und `strengeZweiJahresGrenze` (`.nein`)
-    haftetFuerUpdateMangelEinmalig .unbeschadetErstrecktHaftung 24 (some true) 24 = .ja ∧
-    haftetFuerUpdateMangelEinmalig .strengeZweiJahresGrenze 24 (some true) 24 = .ja ∧
-    haftetFuerUpdateMangelEinmalig .unbeschadetErstrecktHaftung 24 (some true) 25 = .ja ∧
-    haftetFuerUpdateMangelEinmalig .strengeZweiJahresGrenze 24 (some true) 25 = .nein ∧
-    haftetFuerUpdateMangelEinmalig .unbeschadetErstrecktHaftung 24 none 30 = .offen ∧
-    -- Art. 10 Abs. 4 ohne Verweis auf Abs. 2a: Eine 24-Monats-Verjährungsfrist genügt dem Wortlaut
-    -- nach (`wortlautNurAbs1Und2 = .ja`), verfehlt aber die 36-Monats-Verlängerung (`systematischInklAbs2a = .nein`)
+    -- Art. 10 Abs. 1 Satz 2 i. V. m. Art. 7 Abs. 3 Buchst. a: Update-Haftung bei einmaliger
+    -- Bereitstellung in den Monaten 24, 25 und 30 (innerhalb vs. außerhalb des erwartbaren Zeitraums)
+    haftetFuerUpdateMangelEinmalig (some true) 24 = .ja ∧
+    haftetFuerUpdateMangelEinmalig (some true) 25 = .ja ∧
+    haftetFuerUpdateMangelEinmalig (some true) 30 = .ja ∧
+    haftetFuerUpdateMangelEinmalig (some false) 30 = .nein ∧
+    haftetFuerUpdateMangelEinmalig none 30 = .offen ∧
+    -- Asymmetrie Art. 10 Abs. 3 (nennt Abs. 2a) vs. Abs. 4 und Abs. 5 Satz 2 (nur Abs. 1 und 2)
+    verweistAusdruecklichAufAbs2a .abs3_laengereFristen = true ∧
+    verweistAusdruecklichAufAbs2a .abs4_zusaetzlicheVerjaehrung = false ∧
+    verweistAusdruecklichAufAbs2a .abs5_satz2_reineVerjaehrung = false ∧
+    -- Art. 10 Abs. 4 ohne Verweis auf Abs. 2a: 24-Monats-Verjährungsfrist genügt dem Wortlaut nach
+    -- (`wortlautNurAbs1Und2 = .ja`), verfehlt aber die 36-Monats-Verlängerung (`systematischInklAbs2a = .nein`)
     verjaehrungsfristAbs4Ausreichend .wortlautNurAbs1Und2 24 36 24 = .ja ∧
     verjaehrungsfristAbs4Ausreichend .systematischInklAbs2a 24 36 24 = .nein ∧
     verjaehrungsfristAbs4Ausreichend .systematischInklAbs2a 24 36 35 = .nein ∧
     verjaehrungsfristAbs4Ausreichend .systematischInklAbs2a 24 36 36 = .ja ∧
+    -- Art. 10 Abs. 5 Satz 2 (ohne Abs.-5a-Abweichung) zeigt dieselbe Divergenz; bei Abs.-5a-Abweichung
+    -- gilt unmittelbar die 36-Monats-Untergrenze unter beiden Lesarten
+    verjaehrungsfristAbs5Satz2Ausreichend .wortlautNurAbs1Und2 false 24 36 24 = .ja ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .systematischInklAbs2a false 24 36 24 = .nein ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .wortlautNurAbs1Und2 true 24 36 35 = .nein ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .wortlautNurAbs1Und2 true 24 36 36 = .ja ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .systematischInklAbs2a true 24 36 35 = .nein ∧
+    verjaehrungsfristAbs5Satz2Ausreichend .systematischInklAbs2a true 24 36 36 = .ja ∧
     -- Art. 10 Abs. 2: Fortlaufende digitale Elemente haften auch ohne Vorliegen bei Lieferung!
     verkaeuferHaftetZeitlichArt10 true (some false) 48 36 = .ja ∧
     verkaeuferHaftetZeitlichArt10 true (some false) 48 48 = .ja ∧
@@ -553,13 +652,14 @@ theorem art10_abs1_updates_und_abs4_luecke :
   decide
 
 /-- Beidseitige Grenzen zur Beweislastumkehr (Art. 11 Abs. 1–3) und zur Rügeobliegenheit (Art. 12):
-    * Art. 11 Abs. 1: Monat `12` `.ja` vs. Monat `13` `.nein`.
-    * Art. 11 Abs. 2 (MS-Option): Monat `24` `.ja` vs. Monat `25` `.nein` — selbst bei
-      36-monatiger R2R-Verlängerung nach Art. 10 Abs. 2a endet die Beweislastumkehr spätestens
-      nach 24 Monaten!
-    * Art. 11 Abs. 3 (fortlaufende digitale Elemente, z. B. 48-Monats-Vertrag): Monat `48` `.ja`
-      vs. Monat `49` `.nein`; bei 12-Monats-Vertrag greift die 24-Monats-Mindestdauer (`24` `.ja`
-      vs. `25` `.nein`).
+    * Art. 11 Abs. 1 (starre 1-Jahres-Vermutungsfrist): Monat `12` `.ja` vs. Monat `13` `.nein`.
+    * Art. 11 Abs. 2 (starre 2-Jahres-MS-Option, nie an die Haftungsdauer gekoppelt): Monat `24`
+      `.ja` vs. Monat `25` `.nein`.
+    * Art. 11 Abs. 3 (fortlaufende digitale Elemente, verweist auf Art. 10 Abs. 2 ohne Abs. 2a):
+      - bei 48-Monats-Vertrag: Monat `48` `.ja` vs. Monat `49` `.nein` (im R2R-Verlängerungsjahr
+        49–60 greift Art. 11 Abs. 3 nicht mehr);
+      - bei 24-Monats-Vertrag (oder 12-Monats-Vertrag mit 24-Monats-Mindestdauer): Monat `24` `.ja`
+        vs. Monat `25` `.nein` (im R2R-Verlängerungsjahr 25–36 greift Art. 11 Abs. 3 nicht!).
     * Art. 12 (Rügeobliegenheit): nationale Frist `1` Monat unzulässig (`.nein`) vs. `2` Monate
       zulässig (`.ja`); Anzeige nach `2` Monaten gewahrt (`.ja`) vs. `3` Monaten verspätet (`.nein`);
       ohne nationale Rügeobliegenheit auch nach `12` Monaten gewahrt (`.ja`). -/
@@ -570,12 +670,14 @@ theorem art11_beweislast_und_art12_ruege_grenzen :
     beweislastUmkehrGreiftArt11 ⟨false, 0, .einJahrAbs1, 6, true, some false⟩ = .nein ∧
     beweislastUmkehrGreiftArt11 ⟨false, 0, .einJahrAbs1, 6, false, some true⟩ = .nein ∧
     beweislastUmkehrGreiftArt11 ⟨false, 0, .einJahrAbs1, 6, false, none⟩ = .offen ∧
-    -- Art. 11 Abs. 2 (2 Jahre MS-Option): endet bei Monat 24, greift im R2R-Jahr 3 (Monat 25) nicht!
+    -- Art. 11 Abs. 2 (starre 2-Jahres-MS-Option)
     beweislastUmkehrGreiftArt11 ⟨false, 0, .zweiJahreAbs2, 24, false, some false⟩ = .ja ∧
     beweislastUmkehrGreiftArt11 ⟨false, 0, .zweiJahreAbs2, 25, false, some false⟩ = .nein ∧
-    -- Art. 11 Abs. 3 (fortlaufende digitale Elemente)
+    -- Art. 11 Abs. 3 (fortlaufende digitale Elemente — gekoppelt nur an Art. 10 Abs. 2, ohne Abs. 2a!)
     beweislastUmkehrGreiftArt11 ⟨true, 48, .einJahrAbs1, 48, false, some false⟩ = .ja ∧
     beweislastUmkehrGreiftArt11 ⟨true, 48, .einJahrAbs1, 49, false, some false⟩ = .nein ∧
+    beweislastUmkehrGreiftArt11 ⟨true, 24, .zweiJahreAbs2, 24, false, some false⟩ = .ja ∧
+    beweislastUmkehrGreiftArt11 ⟨true, 24, .zweiJahreAbs2, 25, false, some false⟩ = .nein ∧
     beweislastUmkehrGreiftArt11 ⟨true, 12, .einJahrAbs1, 24, false, some false⟩ = .ja ∧
     beweislastUmkehrGreiftArt11 ⟨true, 12, .einJahrAbs1, 25, false, some false⟩ = .nein ∧
     -- Art. 12 (Rügeobliegenheit)
@@ -588,19 +690,33 @@ theorem art11_beweislast_und_art12_ruege_grenzen :
     ruegeObliegenheitGewahrtArt12 (.ruegefristMonate 1) 2 = .offen := by
   decide
 
-/-- Universeller Satz zum Beweislastbruch im verlängerten R2R-Haftungsjahr (Art. 10 Abs. 2a vs.
-    Art. 11 Abs. 1–2): Für physische Waren (und einmalig bereitgestellte digitale Elemente) greift
-    die Beweislastumkehr des Art. 11 ab Monat 25 (`monatOffenbar > 24`) unabhängig von der
-    mitgliedstaatlichen Option nach Art. 11 Abs. 2 niemals — auch nicht während der 12-monatigen
-    Haftungsverlängerung nach Art. 10 Abs. 2a. -/
-theorem art11_keine_beweislastumkehr_im_verlaengerten_r2r_jahr (opt : BeweislastOptionArt11)
-    (monat : Nat) (gegenteil : Bool) (unvereinbar : Option Bool) (h : monat > 24) :
-    beweislastUmkehrGreiftArt11 ⟨false, 0, opt, monat, gegenteil, unvereinbar⟩ = .nein := by
-  cases opt with
-  | einJahrAbs1 =>
-    have h12 : monat > 12 := Nat.lt_trans (by decide : 12 < 24) h
-    simp [beweislastUmkehrGreiftArt11, beweislastFristMonateArt11Abs1Und2, h12]
-  | zweiJahreAbs2 =>
-    simp [beweislastUmkehrGreiftArt11, beweislastFristMonateArt11Abs1Und2, h]
+/-- Universeller Satz zur fehlenden R2R-Folgeanpassung in **Art. 11 Abs. 3** (fortlaufende
+    Bereitstellung digitaler Elemente): Während die starren Vermutungsfristen des Art. 11 Abs. 1
+    (12 Monate) und Abs. 2 (24 Monate) nie an die Haftungsdauer gekoppelt waren, knüpft Art. 11
+    Abs. 3 die Verkäuferbeweislast ausdrücklich an den Zeitraum des Art. 10 Abs. 2
+    (`max 24 vertragsDauer`). Weil die R2R-RL Art. 11 Abs. 3 nicht um Art. 10 Abs. 2a ergänzt hat,
+    entfällt die Beweislast des Verkäufers im gesamten durch Art. 10 Abs. 2a verlängerten Jahr
+    (`max 24 vertragsDauer < monat ≤ max 24 vertragsDauer + 12`), obwohl der Verkäufer nach Art. 10
+    Abs. 2 i. V. m. Abs. 2a zeitlich weiterhin haftet! -/
+theorem art11_keine_beweislastumkehr_im_verlaengerten_r2r_jahr (vertragsDauer monat h : Nat)
+    (d : DatumZahl) (opt : BeweislastOptionArt11) (gegenteil : Bool) (unvereinbar : Option Bool)
+    (hd : d ≥ stichtagR2RAenderung)
+    (hNachAbs2 : monat > Nat.max 24 vertragsDauer)
+    (hInAbs2a : monat ≤ Nat.max 24 vertragsDauer + 12) :
+    let verlaengerteDauer :=
+      mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+        (.festeHaftungsfrist h) (Nat.max 24 vertragsDauer) .nachbesserungVomVerbraucherGewaehlt false
+    verkaeuferHaftetZeitlichArt10 true (some false) verlaengerteDauer monat = .ja ∧
+    beweislastUmkehrGreiftArt11 ⟨true, vertragsDauer, opt, monat, gegenteil, unvereinbar⟩ = .nein := by
+  have hVerl :
+      mindestHaftungsdauerMonate .art21Operativ .wortlautArt10Abs2aObjektiv d
+        (.festeHaftungsfrist h) (Nat.max 24 vertragsDauer) .nachbesserungVomVerbraucherGewaehlt false =
+        Nat.max 24 vertragsDauer + 12 := by
+    simp [mindestHaftungsdauerMonate, r2rAenderungAnwendbar, loestNachbesserungsVerlaengerungAus, hd]
+  have hNotGt : ¬ monat > Nat.max 24 vertragsDauer + 12 := Nat.not_lt.mpr hInAbs2a
+  have hNotLe : ¬ monat ≤ Nat.max 24 vertragsDauer := Nat.not_le.mpr hNachAbs2
+  constructor
+  · simp [hVerl, verkaeuferHaftetZeitlichArt10, hNotGt]
+  · simp [beweislastUmkehrGreiftArt11, hNotLe]
 
 end EuLawLean.Warenkauf
