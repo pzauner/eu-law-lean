@@ -52,5 +52,10 @@ ist das ein eigener Fehler und ein eigener PR.
 * Arbeit an einem Paket früh als Draft-PR öffnen, damit andere sehen, was belegt ist.
 * Ein PR pro Paket oder Issue; fachliche Branchnamen (z. B. `dma-torwaechter`).
 * Vor dem Push alle Prüfungen aus dem README lokal grün.
-* Von Agenten erstellte Commits nennen das Modell als Autor und bleiben unsigniert; der
-  PR-Text sagt, dass kein Mensch den Inhalt geprüft hat.
+* Von Agenten erstellte Commits weisen exakt das schreibende Modell als `--author` mit einer
+  `.invalid`-Adresse nach RFC 2606 aus (z. B. `Gemini 4 Neon <gemini-4-neon@noreply.antigravity.invalid>`
+  oder `Claude Opus 5.5 <claude-opus-5-5@noreply.anthropic.invalid>` — niemals Sammeladressen
+  wie `noreply@anthropic.com`, die auf GitHub die Modellbezeichnung verdecken).
+* Commits bleiben unsigniert (`-c commit.gpgsign=false --no-gpg-sign`), Committer ist
+  `pzauner <74716024+pzauner@users.noreply.github.com>`, ohne Modell-Trailer in der Commit-Nachricht;
+  der PR-Text weist auf die Entstehung ohne menschliche Fachprüfung sowie auf die MIT-Lizenz (Code/Modelle) hin.

@@ -30,10 +30,14 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def sections(lines: list[str], head: re.Pattern) -> dict[str, str]:
+def sections(
+    lines: list[str], head: re.Pattern, stop: re.Pattern | None = None
+) -> dict[str, str]:
     out: dict[str, list[str]] = {}
     cur = None
     for line in lines:
+        if stop is not None and stop.match(line):
+            break
         m = head.match(line)
         if m:
             cur = m.group(1)
@@ -50,7 +54,7 @@ def main() -> int:
         lines = (ROOT / "sources" / "extracts" / f"{c}.txt").read_text(encoding="utf-8").splitlines()
         docs[c] = (
             norm(" ".join(lines)),
-            sections(lines, re.compile(r"^Artikel (\d+[a-z]?)$")),
+            sections(lines, re.compile(r"^Artikel (\d+[a-z]?)$"), stop=re.compile(r"^ANHANG\b")),
             sections(lines, re.compile(r"^ANHANG ([IVXLC]+)$")),
         )
     n = bad = 0

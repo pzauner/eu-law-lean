@@ -84,5 +84,6 @@ sind bewusst unsigniert.
 
 ## Lizenz
 
-Apache-2.0 für Code und Modelle. Die Rechtstexte unter `sources/` unterliegen den Bedingungen
-der EU für die Weiterverwendung (siehe oben).
+MIT-Lizenz für Code und Formalisierungen (siehe [LICENSE](LICENSE)). Die Rechtstexte unter
+`sources/` sind amtliche EU-Texte und unterliegen dem Weiterverwendungsbeschluss 2011/833/EU
+(siehe [sources/LICENSE.md](sources/LICENSE.md)).
