@@ -3,7 +3,8 @@ import EuLawLean.DSGVO.FristenUndAuskunft
 /-!
 # DSGVO: Betroffenenrechte (Art. 16 bis 22 VO (EU) 2016/679)
 
-Fassung: Amtsblatt der Europäischen Union L 119/1 vom 4. 5. 2016 (`32016R0679`).
+Fassung: konsolidierte Fassung vom 4. 5. 2016 einschließlich Berichtigungen ABl. L 314/72 (2016),
+L 127/2 (2018), L 74/35 (2021) (`02016R0679-20160504`).
 
 Modelliert:
 * Art. 16: Recht auf unverzügliche Berichtigung unrichtiger personenbezogener Daten sowie auf
@@ -12,9 +13,10 @@ Modelliert:
   sechs Löschungsgründe (Abs. 1 Buchst. a bis f) im Verhältnis zu den fünf gesetzlichen
   Ausnahmetatbeständen (Abs. 3 Buchst. a bis e).
 * Art. 18 Abs. 1 und 2: Recht auf Einschränkung der Verarbeitung bei vier Tatbeständen (Abs. 1
-  Buchst. a bis d) sowie die Verarbeitungsbeschränkung eingeschränkter Daten (Abs. 2: Speicherung
-  zulässig; sonstige Verarbeitung nur mit Einwilligung, für Rechtsansprüche, zum Schutz der Rechte
-  anderer oder aus Gründen eines wichtigen öffentlichen Interesses).
+  Buchst. a bis d) sowie die Sperrwirkung des Abs. 2 für eingeschränkte Daten (Speicherung
+  ungesperrt; sonstige Verarbeitung nur mit Einwilligung, für Rechtsansprüche, zum Schutz der Rechte
+  anderer oder aus Gründen eines wichtigen öffentlichen Interesses; allgemeine Rechtmäßigkeit nach
+  Art. 6/9 bleibt vorausgesetzt).
 * Art. 20 Abs. 1 bis 4: Recht auf Datenübertragbarkeit (kumulativ: von der betroffenen Person
   bereitgestellte Daten, Rechtsgrundlage Einwilligung nach Art. 6 Abs. 1 Buchst. a / Art. 9 Abs. 2
   Buchst. a oder Vertrag nach Art. 6 Abs. 1 Buchst. b sowie automatisierte Verarbeitung),
@@ -27,26 +29,32 @@ Modelliert:
   Abwägungsmöglichkeit (Abs. 2 und 3) andererseits.
 * Art. 22 Abs. 1 bis 4: Grundsätzliches Verbot ausschließlich automatisierter Entscheidungen im
   Einzelfall einschließlich Profiling mit rechtlicher Wirkung oder ähnlich erheblicher
-  Beeinträchtigung (Abs. 1), Ausnahmen (Abs. 2 Buchst. a bis c), zwingende Mindestgarantien bei
-  Vertrag und ausdrücklicher Einwilligung (Abs. 3: Eingreifen einer Person, Darlegung des eigenen
-  Standpunkts, Anfechtung der Entscheidung) sowie erhöhte Schranke für besondere Kategorien nach
-  Art. 9 Abs. 1 (Abs. 4: nur bei Art. 9 Abs. 2 Buchst. a oder g und angemessenen Schutzmaßnahmen).
+  Beeinträchtigung (Abs. 1, einschließlich dreiwertiger Prüfung des Entscheidungsbegriffs nach
+  EuGH Rs. C-634/21 *SCHUFA Holding* sowie der ausschließlichen Automatisierung), Ausnahmen
+  (Abs. 2 Buchst. a bis c), zwingende Mindestgarantien bei Vertrag und ausdrücklicher Einwilligung
+  (Abs. 3: Eingreifen einer Person, Darlegung des eigenen Standpunkts, Anfechtung der Entscheidung)
+  sowie erhöhte Schranke für besondere Kategorien nach Art. 9 Abs. 1 (Abs. 4: nur bei Art. 9 Abs. 2
+  Buchst. a oder g und angemessenen Schutzmaßnahmen).
 
-Lesarten:
-* Art. 20 Abs. 4: Die modellierte Amtsblattfassung ABl. L 119/1 verweist wörtlich auf „Das Recht
-  gemäß Absatz 2“ (Direktübermittlung), während die Berichtigung ABl. L 127/2 vom 23. 5. 2018 dies
-  auf „Absatz 1“ (gesamtes Übertragbarkeitsrecht) korrigiert hat. `Lesart20Abs4.absatz1` bildet die
-  berichtigte/systematische Lesart ab, `Lesart20Abs4.wortlautAmtsblatt` den ursprünglichen
-  Amtsblattwortlaut.
+Fassungshinweis und Rechtsprechung:
+* Art. 20 Abs. 4: Das Redaktionsversehen der ursprünglichen Amtsblattfassung ABl. L 119/1 vom
+  4. 5. 2016 („Das Recht gemäß Absatz 2“) wurde durch die Berichtigung ABl. L 127/2 vom 23. 5. 2018
+  auf „Das Recht gemäß Absatz 1“ korrigiert und ist in der konsolidierten Fassung
+  `02016R0679-20160504` bereits eingearbeitet.
 * Art. 22 Abs. 1: Der EuGH hat in Rs. C-634/21 (*SCHUFA Holding*, Urteil vom 7. 12. 2023)
-  klargestellt, dass Art. 22 Abs. 1 ein grundsätzliches Verbot normiert und kein bloßes
-  Einwendungsrecht, das erst von der betroffenen Person geltend gemacht werden müsste. Das Modell
-  folgt dieser geklärten Verbotslesart.
+  klargestellt, dass Art. 22 Abs. 1 ein grundsätzliches Verbot normiert (kein bloßes
+  Einwendungsrecht) und auch die automatisierte Erstellung eines Wahrscheinlichkeitswerts
+  (Scoring) als „Entscheidung“ erfasst, sofern ein Dritter diesen maßgeblich für Begründung,
+  Durchführung oder Beendigung eines Vertragsverhältnisses heranzieht. Das Modell folgt dieser
+  Verbotslesart und bildet das Entscheidungsmerkmal (`entscheidungImSinneArt22`) ebenso wie
+  `ausschliesslichAutomatisiert` dreiwertig ab.
 
 Nicht modelliert:
 * Art. 17 Abs. 2 (Unterrichtung anderer Verantwortlicher bei öffentlich gemachten Daten),
   Art. 18 Abs. 3 (Unterrichtung vor Aufhebung der Einschränkung), Art. 19 (Mitteilungspflicht an
-  Empfänger), Art. 21 Abs. 4 bis 6 (Hinweispflicht, automatisierte Ausübung, Forschung/Statistik).
+  Empfänger), Art. 20 Abs. 3 Satz 1 (Unberührtheit des Löschungsrechts nach Art. 17 bei Ausübung
+  der Datenübertragbarkeit), Art. 21 Abs. 4 bis 6 (Hinweispflicht, automatisierte Ausübung,
+  Forschung/Statistik).
 * Mitgliedstaatliche und unionsrechtliche Beschränkungen der Betroffenenrechte nach Art. 23 sowie
   Art. 85 und 89.
 * Allgemeine Rechtmäßigkeitsprüfung der zugrunde liegenden Verarbeitung (Art. 5, 6, 7, 9); die
@@ -59,126 +67,126 @@ open EuLawLean
 
 /-! ## Zitate -/
 
-def art16 : Zitat := zitat "32016R0679" "Art. 16"
+def art16 : Zitat := zitat "02016R0679-20160504" "Art. 16"
   "Die betroffene Person hat das Recht, von dem Verantwortlichen unverzüglich die Berichtigung sie \
   betreffender unrichtiger personenbezogener Daten zu verlangen. Unter Berücksichtigung der Zwecke \
   der Verarbeitung hat die betroffene Person das Recht, die Vervollständigung unvollständiger \
   personenbezogener Daten — auch mittels einer ergänzenden Erklärung — zu verlangen."
 
-def art17_1 : Zitat := zitat "32016R0679" "Art. 17 Abs. 1"
+def art17_1 : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1"
   "Die betroffene Person hat das Recht, von dem Verantwortlichen zu verlangen, dass sie betreffende \
   personenbezogene Daten unverzüglich gelöscht werden, und der Verantwortliche ist verpflichtet, \
   personenbezogene Daten unverzüglich zu löschen, sofern einer der folgenden Gründe zutrifft:"
 
-def art17_1_a : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. a"
+def art17_1_a : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. a"
   "Die personenbezogenen Daten sind für die Zwecke, für die sie erhoben oder auf sonstige Weise \
   verarbeitet wurden, nicht mehr notwendig."
 
-def art17_1_b : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. b"
+def art17_1_b : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. b"
   "Die betroffene Person widerruft ihre Einwilligung, auf die sich die Verarbeitung gemäß Artikel 6 \
   Absatz 1 Buchstabe a oder Artikel 9 Absatz 2 Buchstabe a stützte, und es fehlt an einer \
   anderweitigen Rechtsgrundlage für die Verarbeitung."
 
-def art17_1_c : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. c"
+def art17_1_c : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. c"
   "Die betroffene Person legt gemäß Artikel 21 Absatz 1 Widerspruch gegen die Verarbeitung ein und \
   es liegen keine vorrangigen berechtigten Gründe für die Verarbeitung vor, oder die betroffene \
   Person legt gemäß Artikel 21 Absatz 2 Widerspruch gegen die Verarbeitung ein."
 
-def art17_1_d : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. d"
+def art17_1_d : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. d"
   "Die personenbezogenen Daten wurden unrechtmäßig verarbeitet."
 
-def art17_1_e : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. e"
+def art17_1_e : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. e"
   "Die Löschung der personenbezogenen Daten ist zur Erfüllung einer rechtlichen Verpflichtung nach \
   dem Unionsrecht oder dem Recht der Mitgliedstaaten erforderlich, dem der Verantwortliche \
   unterliegt."
 
-def art17_1_f : Zitat := zitat "32016R0679" "Art. 17 Abs. 1 Buchst. f"
+def art17_1_f : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 1 Buchst. f"
   "Die personenbezogenen Daten wurden in Bezug auf angebotene Dienste der Informationsgesellschaft \
   gemäß Artikel 8 Absatz 1 erhoben."
 
-def art17_3 : Zitat := zitat "32016R0679" "Art. 17 Abs. 3"
+def art17_3 : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3"
   "Die Absätze 1 und 2 gelten nicht, soweit die Verarbeitung erforderlich ist"
 
-def art17_3_a : Zitat := zitat "32016R0679" "Art. 17 Abs. 3 Buchst. a"
+def art17_3_a : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3 Buchst. a"
   "zur Ausübung des Rechts auf freie Meinungsäußerung und Information;"
 
-def art17_3_b : Zitat := zitat "32016R0679" "Art. 17 Abs. 3 Buchst. b"
+def art17_3_b : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3 Buchst. b"
   "zur Erfüllung einer rechtlichen Verpflichtung, die die Verarbeitung nach dem Recht der Union \
   oder der Mitgliedstaaten, dem der Verantwortliche unterliegt, erfordert, oder zur Wahrnehmung \
   einer Aufgabe, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt erfolgt, \
   die dem Verantwortlichen übertragen wurde;"
 
-def art17_3_c : Zitat := zitat "32016R0679" "Art. 17 Abs. 3 Buchst. c"
+def art17_3_c : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3 Buchst. c"
   "aus Gründen des öffentlichen Interesses im Bereich der öffentlichen Gesundheit gemäß Artikel 9 \
   Absatz 2 Buchstaben h und i sowie Artikel 9 Absatz 3;"
 
-def art17_3_d : Zitat := zitat "32016R0679" "Art. 17 Abs. 3 Buchst. d"
+def art17_3_d : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3 Buchst. d"
   "für im öffentlichen Interesse liegende Archivzwecke, wissenschaftliche oder historische \
   Forschungszwecke oder für statistische Zwecke gemäß Artikel 89 Absatz 1, soweit das in Absatz 1 \
   genannte Recht voraussichtlich die Verwirklichung der Ziele dieser Verarbeitung unmöglich macht \
   oder ernsthaft beeinträchtigt, oder"
 
-def art17_3_e : Zitat := zitat "32016R0679" "Art. 17 Abs. 3 Buchst. e"
+def art17_3_e : Zitat := zitat "02016R0679-20160504" "Art. 17 Abs. 3 Buchst. e"
   "zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen."
 
-def art18_1 : Zitat := zitat "32016R0679" "Art. 18 Abs. 1"
+def art18_1 : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 1"
   "Die betroffene Person hat das Recht, von dem Verantwortlichen die Einschränkung der Verarbeitung \
   zu verlangen, wenn eine der folgenden Voraussetzungen gegeben ist:"
 
-def art18_1_a : Zitat := zitat "32016R0679" "Art. 18 Abs. 1 Buchst. a"
+def art18_1_a : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 1 Buchst. a"
   "die Richtigkeit der personenbezogenen Daten von der betroffenen Person bestritten wird, und zwar \
   für eine Dauer, die es dem Verantwortlichen ermöglicht, die Richtigkeit der personenbezogenen \
   Daten zu überprüfen,"
 
-def art18_1_b : Zitat := zitat "32016R0679" "Art. 18 Abs. 1 Buchst. b"
+def art18_1_b : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 1 Buchst. b"
   "die Verarbeitung unrechtmäßig ist und die betroffene Person die Löschung der personenbezogenen \
   Daten ablehnt und stattdessen die Einschränkung der Nutzung der personenbezogenen Daten verlangt;"
 
-def art18_1_c : Zitat := zitat "32016R0679" "Art. 18 Abs. 1 Buchst. c"
+def art18_1_c : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 1 Buchst. c"
   "der Verantwortliche die personenbezogenen Daten für die Zwecke der Verarbeitung nicht länger \
   benötigt, die betroffene Person sie jedoch zur Geltendmachung, Ausübung oder Verteidigung von \
   Rechtsansprüchen benötigt, oder"
 
-def art18_1_d : Zitat := zitat "32016R0679" "Art. 18 Abs. 1 Buchst. d"
+def art18_1_d : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 1 Buchst. d"
   "die betroffene Person Widerspruch gegen die Verarbeitung gemäß Artikel 21 Absatz 1 eingelegt \
   hat, solange noch nicht feststeht, ob die berechtigten Gründe des Verantwortlichen gegenüber \
   denen der betroffenen Person überwiegen."
 
-def art18_2 : Zitat := zitat "32016R0679" "Art. 18 Abs. 2"
+def art18_2 : Zitat := zitat "02016R0679-20160504" "Art. 18 Abs. 2"
   "Wurde die Verarbeitung gemäß Absatz 1 eingeschränkt, so dürfen diese personenbezogenen Daten — \
   von ihrer Speicherung abgesehen — nur mit Einwilligung der betroffenen Person oder zur \
   Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen oder zum Schutz der Rechte einer \
   anderen natürlichen oder juristischen Person oder aus Gründen eines wichtigen öffentlichen \
   Interesses der Union oder eines Mitgliedstaats verarbeitet werden."
 
-def art20_1 : Zitat := zitat "32016R0679" "Art. 20 Abs. 1"
+def art20_1 : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 1"
   "Die betroffene Person hat das Recht, die sie betreffenden personenbezogenen Daten, die sie einem \
   Verantwortlichen bereitgestellt hat, in einem strukturierten, gängigen und maschinenlesbaren \
   Format zu erhalten, und sie hat das Recht, diese Daten einem anderen Verantwortlichen ohne \
   Behinderung durch den Verantwortlichen, dem die personenbezogenen Daten bereitgestellt wurden, zu \
   übermitteln, sofern"
 
-def art20_1_a : Zitat := zitat "32016R0679" "Art. 20 Abs. 1 Buchst. a"
+def art20_1_a : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 1 Buchst. a"
   "die Verarbeitung auf einer Einwilligung gemäß Artikel 6 Absatz 1 Buchstabe a oder Artikel 9 \
   Absatz 2 Buchstabe a oder auf einem Vertrag gemäß Artikel 6 Absatz 1 Buchstabe b beruht und"
 
-def art20_1_b : Zitat := zitat "32016R0679" "Art. 20 Abs. 1 Buchst. b"
+def art20_1_b : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 1 Buchst. b"
   "die Verarbeitung mithilfe automatisierter Verfahren erfolgt."
 
-def art20_2 : Zitat := zitat "32016R0679" "Art. 20 Abs. 2"
+def art20_2 : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 2"
   "Bei der Ausübung ihres Rechts auf Datenübertragbarkeit gemäß Absatz 1 hat die betroffene Person \
   das Recht, zu erwirken, dass die personenbezogenen Daten direkt von einem Verantwortlichen einem \
   anderen Verantwortlichen übermittelt werden, soweit dies technisch machbar ist."
 
-def art20_3 : Zitat := zitat "32016R0679" "Art. 20 Abs. 3"
+def art20_3 : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 3"
   "Dieses Recht gilt nicht für eine Verarbeitung, die für die Wahrnehmung einer Aufgabe \
   erforderlich ist, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt \
   erfolgt, die dem Verantwortlichen übertragen wurde."
 
-def art20_4 : Zitat := zitat "32016R0679" "Art. 20 Abs. 4"
-  "Das Recht gemäß Absatz 2 darf die Rechte und Freiheiten anderer Personen nicht beeinträchtigen."
+def art20_4 : Zitat := zitat "02016R0679-20160504" "Art. 20 Abs. 4"
+  "Das Recht gemäß Absatz 1 darf die Rechte und Freiheiten anderer Personen nicht beeinträchtigen."
 
-def art21_1 : Zitat := zitat "32016R0679" "Art. 21 Abs. 1"
+def art21_1 : Zitat := zitat "02016R0679-20160504" "Art. 21 Abs. 1"
   "Die betroffene Person hat das Recht, aus Gründen, die sich aus ihrer besonderen Situation \
   ergeben, jederzeit gegen die Verarbeitung sie betreffender personenbezogener Daten, die aufgrund \
   von Artikel 6 Absatz 1 Buchstaben e oder f erfolgt, Widerspruch einzulegen; dies gilt auch für ein \
@@ -188,57 +196,50 @@ def art21_1 : Zitat := zitat "32016R0679" "Art. 21 Abs. 1"
   überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von \
   Rechtsansprüchen."
 
-def art21_2 : Zitat := zitat "32016R0679" "Art. 21 Abs. 2"
+def art21_2 : Zitat := zitat "02016R0679-20160504" "Art. 21 Abs. 2"
   "Werden personenbezogene Daten verarbeitet, um Direktwerbung zu betreiben, so hat die betroffene \
   Person das Recht, jederzeit Widerspruch gegen die Verarbeitung sie betreffender personenbezogener \
   Daten zum Zwecke derartiger Werbung einzulegen; dies gilt auch für das Profiling, soweit es mit \
   solcher Direktwerbung in Verbindung steht."
 
-def art21_3 : Zitat := zitat "32016R0679" "Art. 21 Abs. 3"
+def art21_3 : Zitat := zitat "02016R0679-20160504" "Art. 21 Abs. 3"
   "Widerspricht die betroffene Person der Verarbeitung für Zwecke der Direktwerbung, so werden die \
   personenbezogenen Daten nicht mehr für diese Zwecke verarbeitet."
 
-def art22_1 : Zitat := zitat "32016R0679" "Art. 22 Abs. 1"
+def art22_1 : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 1"
   "Die betroffene Person hat das Recht, nicht einer ausschließlich auf einer automatisierten \
   Verarbeitung — einschließlich Profiling — beruhenden Entscheidung unterworfen zu werden, die ihr \
   gegenüber rechtliche Wirkung entfaltet oder sie in ähnlicher Weise erheblich beeinträchtigt."
 
-def art22_2 : Zitat := zitat "32016R0679" "Art. 22 Abs. 2"
+def art22_2 : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 2"
   "Absatz 1 gilt nicht, wenn die Entscheidung"
 
-def art22_2_a : Zitat := zitat "32016R0679" "Art. 22 Abs. 2 Buchst. a"
+def art22_2_a : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 2 Buchst. a"
   "für den Abschluss oder die Erfüllung eines Vertrags zwischen der betroffenen Person und dem \
   Verantwortlichen erforderlich ist,"
 
-def art22_2_b : Zitat := zitat "32016R0679" "Art. 22 Abs. 2 Buchst. b"
+def art22_2_b : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 2 Buchst. b"
   "aufgrund von Rechtsvorschriften der Union oder der Mitgliedstaaten, denen der Verantwortliche \
   unterliegt, zulässig ist und diese Rechtsvorschriften angemessene Maßnahmen zur Wahrung der \
   Rechte und Freiheiten sowie der berechtigten Interessen der betroffenen Person enthalten oder"
 
-def art22_2_c : Zitat := zitat "32016R0679" "Art. 22 Abs. 2 Buchst. c"
+def art22_2_c : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 2 Buchst. c"
   "mit ausdrücklicher Einwilligung der betroffenen Person erfolgt."
 
-def art22_3 : Zitat := zitat "32016R0679" "Art. 22 Abs. 3"
+def art22_3 : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 3"
   "In den in Absatz 2 Buchstaben a und c genannten Fällen trifft der Verantwortliche angemessene \
   Maßnahmen, um die Rechte und Freiheiten sowie die berechtigten Interessen der betroffenen Person \
   zu wahren, wozu mindestens das Recht auf Erwirkung des Eingreifens einer Person seitens des \
   Verantwortlichen, auf Darlegung des eigenen Standpunkts und auf Anfechtung der Entscheidung \
   gehört."
 
-def art22_4 : Zitat := zitat "32016R0679" "Art. 22 Abs. 4"
+def art22_4 : Zitat := zitat "02016R0679-20160504" "Art. 22 Abs. 4"
   "Entscheidungen nach Absatz 2 dürfen nicht auf besonderen Kategorien personenbezogener Daten nach \
   Artikel 9 Absatz 1 beruhen, sofern nicht Artikel 9 Absatz 2 Buchstabe a oder g gilt und \
   angemessene Maßnahmen zum Schutz der Rechte und Freiheiten sowie der berechtigten Interessen der \
   betroffenen Person getroffen wurden."
 
-/-! ## Hilfsverknüpfung für dreiwertige Ergebnisse -/
-
-/-- Dreiwertige Konjunktion: `.nein` dominiert, `.ja` nur wenn beide `.ja`, sonst `.offen`. -/
-def undErgebnis (a b : Ergebnis) : Ergebnis :=
-  match a, b with
-  | .nein, _ | _, .nein => .nein
-  | .ja, .ja => .ja
-  | _, _ => .offen
+/-! ## Rechtsgrundlagen -/
 
 /-- Rechtsgrundlage der Verarbeitung nach Art. 6 Abs. 1 bzw. Art. 9 Abs. 2 Buchst. a. -/
 inductive Rechtsgrundlage where
@@ -314,13 +315,14 @@ deriving DecidableEq, Repr
 structure LoeschungsfallArt17 where
   /-- Geltend gemachter Löschungsgrund nach Art. 17 Abs. 1 (`none`, wenn kein Grund vorliegt). -/
   grund : Option Loeschungsgrund
-  /-- Sind die tatbestandlichen Voraussetzungen des Grundes erfüllt? (Bei Wertungen wie „nicht
-      mehr notwendig“ im Zweifel `.offen`.) -/
-  grundErfuellt : Ergebnis := .ja
+  /-- Sind die tatbestandlichen Voraussetzungen des Grundes erfüllt? (Pflichtfeld ohne
+      stillschweigenden Default; bei Wertungen wie „nicht mehr notwendig“ im Zweifel `.offen`.) -/
+  grundErfuellt : Ergebnis
   /-- Einschlägige Ausnahme nach Art. 17 Abs. 3 (`none`, wenn keine Ausnahme in Betracht kommt). -/
   ausnahme : Option Loeschungsausnahme := none
-  /-- Ist die Verarbeitung für den genannten Ausnahmezweck „erforderlich“ (Art. 17 Abs. 3)? -/
-  ausnahmeErforderlich : Ergebnis := .nein
+  /-- Ist die Verarbeitung für den genannten Ausnahmezweck „erforderlich“ (Art. 17 Abs. 3)?
+      (Im Zweifel `.offen`, wenn eine Ausnahme benannt ist.) -/
+  ausnahmeErforderlich : Ergebnis := .offen
 deriving DecidableEq, Repr
 
 /-- Art. 17 Abs. 1 und 3: Besteht ein Löschungsanspruch nach Art. 17 (vorbehaltlich Art. 23)?
@@ -338,11 +340,7 @@ def art17LoeschungAnspruch (f : LoeschungsfallArt17) : Ergebnis :=
   let keineAusnahmeStatus : Ergebnis :=
     match f.ausnahme with
     | none => .ja
-    | some _ =>
-      match f.ausnahmeErforderlich with
-      | .ja => .nein
-      | .nein => .ja
-      | .offen => .offen
+    | some _ => nichtErgebnis f.ausnahmeErforderlich
   undErgebnis grundStatus keineAusnahmeStatus
 
 /-! ## Art. 18: Recht auf Einschränkung der Verarbeitung -/
@@ -363,33 +361,25 @@ deriving DecidableEq, Repr
 
 /-- Art. 18 Abs. 1: Besteht ein Anspruch auf Einschränkung der Verarbeitung? -/
 def art18EinschraenkungAnspruch (grund : Option Einschraenkungsgrund)
-    (voraussetzungenErfuellt : Ergebnis := .ja) : Ergebnis :=
+    (voraussetzungenErfuellt : Ergebnis) : Ergebnis :=
   match grund with
   | none => .nein
   | some _ => voraussetzungenErfuellt
 
-/-- Art. 18 Abs. 2: Ist eine bestimmte Verarbeitung bereits nach Abs. 1 eingeschränkter Daten
-    zulässig?
-    * Reine Speicherung bleibt stets zulässig (`nurSpeicherung = true` → `.ja`).
-    * Jede darüber hinausgehende Verarbeitung ist nur mit Einwilligung, für Rechtsansprüche, zum
-      Schutz der Rechte einer anderen Person oder aus Gründen eines wichtigen öffentlichen
-      Interesses zulässig. -/
-def art18Abs2VerarbeitungZulaessig (nurSpeicherung mitEinwilligung fuerRechtsansprueche
+/-- Art. 18 Abs. 2: Steht die Sperrwirkung des Art. 18 Abs. 2 einer Verarbeitung bereits nach
+    Abs. 1 eingeschränkter Daten nicht entgegen?
+    * Reine Speicherung wird durch Art. 18 Abs. 2 nicht gesperrt (`nurSpeicherung = true` → `.ja`).
+    * Jede darüber hinausgehende Verarbeitung ist nach Art. 18 Abs. 2 nur mit Einwilligung, für
+      Rechtsansprüche, zum Schutz der Rechte einer anderen Person oder aus Gründen eines wichtigen
+      öffentlichen Interesses der Union oder eines Mitgliedstaats nicht gesperrt.
+    * Hinweis: Geprüft wird ausschließlich die Sperrwirkung des Art. 18 Abs. 2; die allgemeinen
+      Rechtmäßigkeitsvoraussetzungen nach Art. 6 bzw. Art. 9 bleiben unberührt und vorausgesetzt. -/
+def art18Abs2NichtGesperrt (nurSpeicherung mitEinwilligung fuerRechtsansprueche
     schutzRechteAnderer : Bool) (wichtigesOeffentlichesInteresse : Ergebnis := .nein) : Ergebnis :=
   if nurSpeicherung || mitEinwilligung || fuerRechtsansprueche || schutzRechteAnderer then .ja
   else wichtigesOeffentlichesInteresse
 
 /-! ## Art. 20: Recht auf Datenübertragbarkeit -/
-
-/-- Lesarten zu Art. 20 Abs. 4 (Redaktionsversehen „Absatz 2“ in ABl. L 119/1 vs. Berichtigung
-    2018 auf „Absatz 1“). -/
-inductive Lesart20Abs4 where
-  /-- Berichtigte/systematische Lesart: Schranke der Rechte anderer gilt für das gesamte Recht nach
-      Art. 20 Abs. 1 (und damit auch Abs. 2). -/
-  | absatz1
-  /-- Wörtliche Amtsblattfassung L 119/1 vom 4. 5. 2016 („Das Recht gemäß Absatz 2“). -/
-  | wortlautAmtsblatt
-deriving DecidableEq, Repr
 
 /-- Sachverhalt einer Prüfung nach Art. 20 Abs. 1 bis 4. -/
 structure UebertragbarkeitFallArt20 where
@@ -415,24 +405,18 @@ def Rechtsgrundlage.uebertragbarkeitsfaehig : Rechtsgrundlage → Bool
 
 /-- Art. 20 Abs. 1, 3 und 4: Anspruch auf Erhalt der Daten in strukturiertem, gängigem und
     maschinenlesbarem Format. -/
-def art20ErhaltAnspruch (l : Lesart20Abs4) (f : UebertragbarkeitFallArt20) : Ergebnis :=
+def art20ErhaltAnspruch (f : UebertragbarkeitFallArt20) : Ergebnis :=
   if !f.vonBetroffenerBereitgestellt || !f.rechtsgrundlage.uebertragbarkeitsfaehig ||
       !f.automatisiert || f.erforderlichFuerOeffentlicheAufgabe then
     .nein
-  else match f.beeintraechtigtRechteAnderer with
-    | .nein => .ja
-    | .offen => .offen
-    | .ja =>
-      match l with
-      | .absatz1 => .nein
-      | .wortlautAmtsblatt => .offen
+  else
+    nichtErgebnis f.beeintraechtigtRechteAnderer
 
 /-- Art. 20 Abs. 2 i. V. m. Abs. 1, 3 und 4: Anspruch auf Direktübermittlung von einem
     Verantwortlichen an einen anderen Verantwortlichen (zusätzlich: technische Machbarkeit). -/
 def art20DirektuebermittlungAnspruch (f : UebertragbarkeitFallArt20)
     (technischMachbar : Ergebnis) : Ergebnis :=
-  -- Art. 20 Abs. 4 gilt in beiden Lesarten für die Direktübermittlung nach Abs. 2.
-  undErgebnis (art20ErhaltAnspruch .absatz1 f) technischMachbar
+  undErgebnis (art20ErhaltAnspruch f) technischMachbar
 
 /-! ## Art. 21: Widerspruchsrecht (Abs. 1 Abwägung vs. Abs. 2–3 absoluter Direktwerbewiderspruch) -/
 
@@ -451,19 +435,9 @@ def art21Abs1Verarbeitungsverbot (rechtsgrundlage : Rechtsgrundlage)
   if !widerspruchEingelegt then .nein
   else match rechtsgrundlage with
     | .oeffentlicheAufgabeArt6Abs1e | .berechtigtesInteresseArt6Abs1f =>
-      match besondereSituation with
-      | .nein => .nein
-      | .offen =>
-        if zwingendeSchutzwuerdigeGruendeNachgewiesen == .ja || dientRechtsanspruechen == .ja
-        then .nein
-        else .offen
-      | .ja =>
-        if zwingendeSchutzwuerdigeGruendeNachgewiesen == .ja || dientRechtsanspruechen == .ja
-        then .nein
-        else if zwingendeSchutzwuerdigeGruendeNachgewiesen == .nein &&
-            dientRechtsanspruechen == .nein
-        then .ja
-        else .offen
+      undErgebnis besondereSituation
+        (nichtErgebnis (oderErgebnis zwingendeSchutzwuerdigeGruendeNachgewiesen
+          dientRechtsanspruechen))
     | _ => .nein
 
 /-- Art. 21 Abs. 2 und 3: Löst der Widerspruch gegen Direktwerbung (einschließlich damit
@@ -526,9 +500,14 @@ def BesondereDatenArt22Abs4.zulaessig (b : BesondereDatenArt22Abs4) : Ergebnis :
 
 /-- Gesamtsachverhalt einer automatisierten Einzelentscheidung nach Art. 22 Abs. 1 bis 4. -/
 structure FallArt22 where
+  /-- Liegt eine „Entscheidung“ im Sinne des Art. 22 Abs. 1 vor (nach EuGH Rs. C-634/21
+      *SCHUFA Holding* auch die automatisierte Erstellung eines Wahrscheinlichkeitswerts [Scoring],
+      sofern ein Dritter diesen maßgeblich für Begründung, Durchführung oder Beendigung eines
+      Vertragsverhältnisses heranzieht; bei Zweifel → `.offen`)? -/
+  entscheidungImSinneArt22 : Ergebnis
   /-- Beruht die Entscheidung ausschließlich auf einer automatisierten Verarbeitung (einschl.
-      Profiling)? -/
-  ausschliesslichAutomatisiert : Bool
+      Profiling; Abgrenzung zu substanzieller menschlicher Mitwirkung → bei Zweifel `.offen`)? -/
+  ausschliesslichAutomatisiert : Ergebnis
   /-- Entfaltet die Entscheidung rechtliche Wirkung oder beeinträchtigt sie die betroffene Person
       in ähnlicher Weise erheblich? (Unbestimmter Rechtsbegriff → bei Zweifel `.offen`.) -/
   rechtlicheOderErheblicheWirkung : Ergebnis
@@ -542,26 +521,24 @@ deriving DecidableEq, Repr
 /-- Art. 22 Abs. 1 bis 4: Ist die Entscheidung im Hinblick auf Art. 22 zulässig?
     (Sonstige Rechtmäßigkeitsvoraussetzungen wie Art. 6 bleiben unberührt.) -/
 def art22EntscheidungZulaessig (f : FallArt22) : Ergebnis :=
-  if !f.ausschliesslichAutomatisiert then .ja
-  else match f.rechtlicheOderErheblicheWirkung with
-    | .nein => .ja
-    | wirkung =>
-      let ausnahmeUndGarantien : Ergebnis :=
-        match f.ausnahme with
-        | .keine => .nein
-        | .vertrag erf => undErgebnis erf f.garantienAbs3.erfuellt
-        | .rechtsvorschrift garantien => garantien
-        | .ausdruecklicheEinwilligung => f.garantienAbs3.erfuellt
-      let abs2bis4 := undErgebnis ausnahmeUndGarantien f.besondereDaten.zulaessig
-      match wirkung with
-      | .ja => abs2bis4
-      | .offen => if abs2bis4 == .ja then .ja else .offen
-      | .nein => .ja
+  let tatbestandAbs1 : Ergebnis :=
+    undErgebnis f.entscheidungImSinneArt22
+      (undErgebnis f.ausschliesslichAutomatisiert f.rechtlicheOderErheblicheWirkung)
+  let ausnahmeUndGarantien : Ergebnis :=
+    match f.ausnahme with
+    | .keine => .nein
+    | .vertrag erf => undErgebnis erf f.garantienAbs3.erfuellt
+    | .rechtsvorschrift garantien => garantien
+    | .ausdruecklicheEinwilligung => f.garantienAbs3.erfuellt
+  let abs2bis4 : Ergebnis := undErgebnis ausnahmeUndGarantien f.besondereDaten.zulaessig
+  oderErgebnis (nichtErgebnis tatbestandAbs1) abs2bis4
 
 /-! ## Schwellen-, Grenz- und Struktursätze -/
 
+-- Definitionssätze zu Art. 16 --
+
 /-- Art. 16: Berichtigung unrichtiger Daten vs. zweckabhängige Vervollständigung. -/
-theorem art16_beispiele :
+theorem art16_beispiele_definition :
     art16BerichtigungAnspruch .ja = .ja ∧
     art16BerichtigungAnspruch .nein = .nein ∧
     art16BerichtigungAnspruch .offen = .offen ∧
@@ -570,31 +547,45 @@ theorem art16_beispiele :
     art16VervollstaendigungAnspruch .ja .nein = .nein := by
   decide
 
-/-- Art. 17 Abs. 1 und 3: Löschungsgründe, Ausnahmen und offene Erforderlichkeitswertungen. -/
+/-- Art. 17 Abs. 1 und 3: Löschungsgründe, Ausnahmen, Gegenproben (`.nein`/`.offen`) und
+    konservativer Default für `ausnahmeErforderlich`. -/
 theorem art17_loeschung_und_ausnahmen :
     -- Grund ohne Ausnahme → .ja
-    art17LoeschungAnspruch { grund := some .nichtMehrNotwendig } = .ja ∧
-    art17LoeschungAnspruch { grund := some .einwilligungWiderrufenOhneAndereGrundlage } = .ja ∧
-    art17LoeschungAnspruch { grund := some .widerspruchArt21Abs2Direktwerbung } = .ja ∧
-    art17LoeschungAnspruch { grund := some .unrechtmaessigVerarbeitet } = .ja ∧
-    art17LoeschungAnspruch { grund := some .rechtlicheVerpflichtungZurLoeschung } = .ja ∧
-    art17LoeschungAnspruch { grund := some .kindDatenArt8Abs1 } = .ja ∧
-    -- Kein Grund → .nein
-    art17LoeschungAnspruch { grund := none } = .nein ∧
+    art17LoeschungAnspruch
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .ja } = .ja ∧
+    art17LoeschungAnspruch
+      { grund := some .einwilligungWiderrufenOhneAndereGrundlage, grundErfuellt := .ja } = .ja ∧
+    art17LoeschungAnspruch
+      { grund := some .widerspruchArt21Abs2Direktwerbung, grundErfuellt := .ja } = .ja ∧
+    art17LoeschungAnspruch
+      { grund := some .unrechtmaessigVerarbeitet, grundErfuellt := .ja } = .ja ∧
+    art17LoeschungAnspruch
+      { grund := some .rechtlicheVerpflichtungZurLoeschung, grundErfuellt := .ja } = .ja ∧
+    art17LoeschungAnspruch
+      { grund := some .kindDatenArt8Abs1, grundErfuellt := .ja } = .ja ∧
+    -- Gegenproben: kein Grund / Voraussetzungen nicht erfüllt / Voraussetzungen offen
+    art17LoeschungAnspruch { grund := none, grundErfuellt := .ja } = .nein ∧
+    art17LoeschungAnspruch
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .nein } = .nein ∧
+    art17LoeschungAnspruch
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .offen } = .offen ∧
     -- Jede einschlägige und erforderliche Ausnahme nach Abs. 3 sperrt die Löschung → .nein
     art17LoeschungAnspruch
-      { grund := some .nichtMehrNotwendig, ausnahme := some .meinungsUndInformationsfreiheit,
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .ja,
+        ausnahme := some .meinungsUndInformationsfreiheit,
         ausnahmeErforderlich := .ja } = .nein ∧
     art17LoeschungAnspruch
-      { grund := some .unrechtmaessigVerarbeitet, ausnahme := some .rechtsansprueche,
+      { grund := some .unrechtmaessigVerarbeitet, grundErfuellt := .ja,
+        ausnahme := some .rechtsansprueche,
         ausnahmeErforderlich := .ja } = .nein ∧
-    -- Ungeklärte Erforderlichkeit der Ausnahme → .offen
+    -- Ungeklärte Erforderlichkeit der Ausnahme (auch als konservativer Default) → .offen
     art17LoeschungAnspruch
-      { grund := some .nichtMehrNotwendig, ausnahme := some .meinungsUndInformationsfreiheit,
-        ausnahmeErforderlich := .offen } = .offen ∧
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .ja,
+        ausnahme := some .meinungsUndInformationsfreiheit } = .offen ∧
     -- Ausnahme greift, ist aber nicht erforderlich → Löschung .ja
     art17LoeschungAnspruch
-      { grund := some .nichtMehrNotwendig, ausnahme := some .rechtsansprueche,
+      { grund := some .nichtMehrNotwendig, grundErfuellt := .ja,
+        ausnahme := some .rechtsansprueche,
         ausnahmeErforderlich := .nein } = .ja := by
   decide
 
@@ -607,67 +598,79 @@ theorem art17_ausnahme_sperrt_loeschung (g : Option Loeschungsgrund) (ge : Ergeb
       .nein := by
   cases g <;> cases ge <;> rfl
 
-/-- Art. 18 Abs. 1 und 2: Einschränkungsgrund und zulässige Weiterverarbeitung (Speicherung stets
-    zulässig, sonstige Verarbeitung nur bei gesetzlicher Ausnahme). -/
+/-- Art. 18 Abs. 1 und 2: Einschränkungsgrund (inkl. Gegenproben `.nein`/`.offen`) und
+    Sperrwirkung nach Abs. 2 (Speicherung stets ungesperrt, sonstige Verarbeitung nur bei
+    gesetzlicher Ausnahme). -/
 theorem art18_einschraenkung_beispiele :
-    art18EinschraenkungAnspruch (some .richtigkeitBestritten) = .ja ∧
-    art18EinschraenkungAnspruch (some .widerspruchArt21Abs1WaehrendPruefung) = .ja ∧
-    art18EinschraenkungAnspruch none = .nein ∧
-    -- Reine Speicherung immer zulässig
-    art18Abs2VerarbeitungZulaessig true false false false .nein = .ja ∧
-    -- Ohne Ausnahme unzulässig
-    art18Abs2VerarbeitungZulaessig false false false false .nein = .nein ∧
-    -- Mit Einwilligung / Rechtsansprüchen / Schutz Rechte anderer zulässig
-    art18Abs2VerarbeitungZulaessig false true false false .nein = .ja ∧
-    art18Abs2VerarbeitungZulaessig false false true false .nein = .ja ∧
-    art18Abs2VerarbeitungZulaessig false false false true .nein = .ja ∧
+    art18EinschraenkungAnspruch (some .richtigkeitBestritten) .ja = .ja ∧
+    art18EinschraenkungAnspruch (some .widerspruchArt21Abs1WaehrendPruefung) .ja = .ja ∧
+    art18EinschraenkungAnspruch (some .richtigkeitBestritten) .nein = .nein ∧
+    art18EinschraenkungAnspruch (some .richtigkeitBestritten) .offen = .offen ∧
+    art18EinschraenkungAnspruch none .ja = .nein ∧
+    -- Reine Speicherung durch Art. 18 Abs. 2 nicht gesperrt
+    art18Abs2NichtGesperrt true false false false .nein = .ja ∧
+    -- Ohne Ausnahme gesperrt
+    art18Abs2NichtGesperrt false false false false .nein = .nein ∧
+    -- Mit Einwilligung / Rechtsansprüchen / Schutz Rechte anderer nicht gesperrt
+    art18Abs2NichtGesperrt false true false false .nein = .ja ∧
+    art18Abs2NichtGesperrt false false true false .nein = .ja ∧
+    art18Abs2NichtGesperrt false false false true .nein = .ja ∧
     -- Wichtiges öffentliches Interesse ungeklärt → .offen
-    art18Abs2VerarbeitungZulaessig false false false false .offen = .offen := by
+    art18Abs2NichtGesperrt false false false false .offen = .offen := by
   decide
 
-/-- Art. 20 Abs. 1 bis 4: Kumulative Voraussetzungen (automatisiert + Einwilligung/Vertrag) und
-    Lesarten zu Abs. 4. -/
+/-- Art. 20 Abs. 1 bis 4: Kumulative Voraussetzungen (bereitgestellt + Einwilligung/Vertrag +
+    automatisiert), Ausschluss nach Abs. 3 Satz 2 und Schranke der Rechte anderer nach Abs. 4. -/
 theorem art20_datenuebertragbarkeit_beispiele :
     let basis : UebertragbarkeitFallArt20 :=
       { vonBetroffenerBereitgestellt := true,
         rechtsgrundlage := .vertragArt6Abs1b,
         automatisiert := true }
     -- Vertrag + automatisiert + bereitgestellt → .ja
-    art20ErhaltAnspruch .absatz1 basis = .ja ∧
+    art20ErhaltAnspruch basis = .ja ∧
     -- Einwilligung (Art. 6(1)(a) und Art. 9(2)(a)) → .ja
-    art20ErhaltAnspruch .absatz1 { basis with rechtsgrundlage := .einwilligungArt6Abs1a } = .ja ∧
-    art20ErhaltAnspruch .absatz1 { basis with rechtsgrundlage := .einwilligungArt9Abs2a } = .ja ∧
+    art20ErhaltAnspruch { basis with rechtsgrundlage := .einwilligungArt6Abs1a } = .ja ∧
+    art20ErhaltAnspruch { basis with rechtsgrundlage := .einwilligungArt9Abs2a } = .ja ∧
+    -- Nicht von der betroffenen Person bereitgestellt → .nein
+    art20ErhaltAnspruch { basis with vonBetroffenerBereitgestellt := false } = .nein ∧
     -- Berechtigtes Interesse / rechtliche Verpflichtung / öffentliche Aufgabe → .nein
-    art20ErhaltAnspruch .absatz1 { basis with rechtsgrundlage := .berechtigtesInteresseArt6Abs1f } = .nein ∧
-    art20ErhaltAnspruch .absatz1 { basis with rechtsgrundlage := .rechtlicheVerpflichtungArt6Abs1c } = .nein ∧
-    art20ErhaltAnspruch .absatz1 { basis with rechtsgrundlage := .oeffentlicheAufgabeArt6Abs1e } = .nein ∧
+    art20ErhaltAnspruch { basis with rechtsgrundlage := .berechtigtesInteresseArt6Abs1f } = .nein ∧
+    art20ErhaltAnspruch { basis with rechtsgrundlage := .rechtlicheVerpflichtungArt6Abs1c } = .nein ∧
+    art20ErhaltAnspruch { basis with rechtsgrundlage := .oeffentlicheAufgabeArt6Abs1e } = .nein ∧
     -- Nicht automatisiert (Papierakte) → .nein
-    art20ErhaltAnspruch .absatz1 { basis with automatisiert := false } = .nein ∧
+    art20ErhaltAnspruch { basis with automatisiert := false } = .nein ∧
     -- Ausschluss nach Art. 20 Abs. 3 Satz 2 → .nein
-    art20ErhaltAnspruch .absatz1 { basis with erforderlichFuerOeffentlicheAufgabe := true } = .nein ∧
+    art20ErhaltAnspruch { basis with erforderlichFuerOeffentlicheAufgabe := true } = .nein ∧
     -- Direktübermittlung (Abs. 2) hängt an technischer Machbarkeit
     art20DirektuebermittlungAnspruch basis .ja = .ja ∧
     art20DirektuebermittlungAnspruch basis .nein = .nein ∧
     art20DirektuebermittlungAnspruch basis .offen = .offen ∧
-    -- Lesartenvergleich zu Art. 20 Abs. 4 bei Beeinträchtigung Rechte anderer
-    art20ErhaltAnspruch .absatz1 { basis with beeintraechtigtRechteAnderer := .ja } = .nein ∧
-    art20ErhaltAnspruch .wortlautAmtsblatt { basis with beeintraechtigtRechteAnderer := .ja } = .offen := by
+    -- Schranke der Rechte anderer (Art. 20 Abs. 4)
+    art20ErhaltAnspruch { basis with beeintraechtigtRechteAnderer := .ja } = .nein ∧
+    art20ErhaltAnspruch { basis with beeintraechtigtRechteAnderer := .offen } = .offen := by
   decide
 
 /-- Ohne automatisierte Verarbeitung besteht nach Art. 20 Abs. 1 Buchst. b nie ein Anspruch auf
     Datenübertragbarkeit. -/
-theorem art20_ohne_automatisierung_immer_nein (l : Lesart20Abs4) (f : UebertragbarkeitFallArt20)
+theorem art20_ohne_automatisierung_immer_nein (f : UebertragbarkeitFallArt20)
     (h : f.automatisiert = false) :
-    art20ErhaltAnspruch l f = .nein := by
+    art20ErhaltAnspruch f = .nein := by
   simp [art20ErhaltAnspruch, h]
 
-/-- Art. 21 Abs. 1 vs. Abs. 2–3: Abwägung bei allgemeinem Widerspruch vs. absolutes Verbot bei
-    Widerspruch gegen Direktwerbung. -/
+/-- Art. 21 Abs. 1 vs. Abs. 2–3: Abwägung bei allgemeinem Widerspruch (inkl. Gegenproben
+    `.nein`/`.offen`) vs. absolutes Verbot bei Widerspruch gegen Direktwerbung. -/
 theorem art21_allgemein_vs_direktwerbung :
     -- Art. 21 Abs. 1 bei Art. 6(1)(f): ohne überwiegende Gründe → Verarbeitungsverbot (.ja)
     art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .ja .nein .nein = .ja ∧
-    -- Bei ungeklärten „zwingenden schutzwürdigen Gründen“ → .offen
+    -- Ohne eingelegten Widerspruch → .nein
+    art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f false .ja .nein .nein = .nein ∧
+    -- Ohne Gründe aus besonderer Situation → .nein; bei ungeklärter besonderer Situation → .offen
+    art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .nein .nein .nein = .nein ∧
+    art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .offen .nein .nein = .offen ∧
+    art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .offen .ja .nein = .nein ∧
+    -- Bei ungeklärten „zwingenden schutzwürdigen Gründen“ oder ungeklärten Rechtsansprüchen → .offen
     art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .ja .offen .nein = .offen ∧
+    art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .ja .nein .offen = .offen ∧
     -- Bei nachgewiesenen überwiegenden Gründen oder Rechtsansprüchen → kein Verbot (.nein)
     art21Abs1Verarbeitungsverbot .berechtigtesInteresseArt6Abs1f true .ja .ja .nein = .nein ∧
     art21Abs1Verarbeitungsverbot .oeffentlicheAufgabeArt6Abs1e true .ja .nein .ja = .nein ∧
@@ -688,23 +691,43 @@ theorem art21_direktwerbung_absolut_gegenueber_abs1 (r : Rechtsgrundlage) (bs : 
     art21Abs1Verarbeitungsverbot r true bs .nein .ja = .nein := by
   cases r <;> cases bs <;> decide
 
-/-- Art. 22 Abs. 1 bis 4: Verbot, Ausnahmen, Mindestgarantien nach Abs. 3 und Art.-9-Sperre nach
-    Abs. 4. -/
+/-- Art. 22 Abs. 1 bis 4: Verbot, SCHUFA-Entscheidungsbegriff, dreiwertige Automatisierung,
+    Ausnahmen, Mindestgarantien nach Abs. 3 und Art.-9-Sperre nach Abs. 4. -/
 theorem art22_automatisierte_entscheidungen_beispiele :
     let volleGarantien : GarantienArt22Abs3 :=
       { eingreifenEinerPerson := true, darlegungEigenerStandpunkt := true,
         anfechtungEntscheidung := true, angemesseneMassnahmenGesamt := .ja }
     let grundfall : FallArt22 :=
-      { ausschliesslichAutomatisiert := true,
+      { entscheidungImSinneArt22 := .ja,
+        ausschliesslichAutomatisiert := .ja,
         rechtlicheOderErheblicheWirkung := .ja,
         ausnahme := .keine }
     -- Ohne Ausnahme: verboten (.nein)
     art22EntscheidungZulaessig grundfall = .nein ∧
+    -- Keine Entscheidung i. S. d. Art. 22 (z. B. Scoring ohne maßgebliche Heranziehung) → .ja
+    art22EntscheidungZulaessig { grundfall with entscheidungImSinneArt22 := .nein } = .ja ∧
+    -- Unklar, ob SCHUFA-Kriterium (maßgebliche Heranziehung) erfüllt: ohne Ausnahme .offen, mit gültiger Ausnahme .ja
+    art22EntscheidungZulaessig { grundfall with entscheidungImSinneArt22 := .offen } = .offen ∧
+    art22EntscheidungZulaessig
+      { grundfall with
+        entscheidungImSinneArt22 := .offen,
+        ausnahme := .ausdruecklicheEinwilligung,
+        garantienAbs3 := volleGarantien } = .ja ∧
     -- Nicht ausschließlich automatisiert (echte menschliche Letztentscheidung): Art. 22 greift nicht
-    art22EntscheidungZulaessig { grundfall with ausschliesslichAutomatisiert := false } = .ja ∧
-    -- Vertrag + volle Garantien → .ja; fehlendes Recht auf menschliches Eingreifen → .nein
+    art22EntscheidungZulaessig { grundfall with ausschliesslichAutomatisiert := .nein } = .ja ∧
+    -- Grenzfall menschlicher Mitwirkung (nur formales Abnicken?): ohne Ausnahme .offen
+    art22EntscheidungZulaessig { grundfall with ausschliesslichAutomatisiert := .offen } = .offen ∧
+    -- Keine rechtliche oder ähnlich erhebliche Wirkung → .ja
+    art22EntscheidungZulaessig { grundfall with rechtlicheOderErheblicheWirkung := .nein } = .ja ∧
+    -- Unklare erhebliche Beeinträchtigung ohne Ausnahme → .offen
+    art22EntscheidungZulaessig { grundfall with rechtlicheOderErheblicheWirkung := .offen } = .offen ∧
+    -- Vertrag + volle Garantien → .ja; Erforderlichkeit .nein/.offen; fehlendes menschliches Eingreifen → .nein
     art22EntscheidungZulaessig
       { grundfall with ausnahme := .vertrag .ja, garantienAbs3 := volleGarantien } = .ja ∧
+    art22EntscheidungZulaessig
+      { grundfall with ausnahme := .vertrag .nein, garantienAbs3 := volleGarantien } = .nein ∧
+    art22EntscheidungZulaessig
+      { grundfall with ausnahme := .vertrag .offen, garantienAbs3 := volleGarantien } = .offen ∧
     art22EntscheidungZulaessig
       { grundfall with
         ausnahme := .vertrag .ja,
@@ -714,16 +737,20 @@ theorem art22_automatisierte_entscheidungen_beispiele :
       { grundfall with
         ausnahme := .ausdruecklicheEinwilligung,
         garantienAbs3 := { volleGarantien with angemesseneMassnahmenGesamt := .offen } } = .offen ∧
-    -- Gesetzliche Rechtsgrundlage mit angemessenen Garantien (Abs. 2 Buchst. b) → .ja
+    -- Gesetzliche Rechtsgrundlage (Abs. 2 Buchst. b): .ja / .nein / .offen
     art22EntscheidungZulaessig
       { grundfall with ausnahme := .rechtsvorschrift .ja } = .ja ∧
+    art22EntscheidungZulaessig
+      { grundfall with ausnahme := .rechtsvorschrift .nein } = .nein ∧
+    art22EntscheidungZulaessig
+      { grundfall with ausnahme := .rechtsvorschrift .offen } = .offen ∧
     -- Art. 22 Abs. 4: Besondere Daten ohne Art. 9 Abs. 2 Buchst. a oder g → .nein
     art22EntscheidungZulaessig
       { grundfall with
         ausnahme := .vertrag .ja,
         garantienAbs3 := volleGarantien,
         besondereDaten := { beruhtAufArt9Daten := true, art9Abs2BuchstAoderG := false } } = .nein ∧
-    -- Art. 22 Abs. 4: Besondere Daten mit Art. 9 Abs. 2 Buchst. a/g und angemessenen Schutzmaßnahmen → .ja
+    -- Art. 22 Abs. 4: Besondere Daten mit Art. 9 Abs. 2 Buchst. a/g und Schutzmaßnahmen .ja / .nein / .offen
     art22EntscheidungZulaessig
       { grundfall with
         ausnahme := .ausdruecklicheEinwilligung,
@@ -731,25 +758,37 @@ theorem art22_automatisierte_entscheidungen_beispiele :
         besondereDaten :=
           { beruhtAufArt9Daten := true, art9Abs2BuchstAoderG := true,
             angemesseneSchutzmassnahmen := .ja } } = .ja ∧
-    -- Unklare erhebliche Beeinträchtigung ohne Ausnahme → .offen
     art22EntscheidungZulaessig
-      { grundfall with rechtlicheOderErheblicheWirkung := .offen } = .offen := by
+      { grundfall with
+        ausnahme := .ausdruecklicheEinwilligung,
+        garantienAbs3 := volleGarantien,
+        besondereDaten :=
+          { beruhtAufArt9Daten := true, art9Abs2BuchstAoderG := true,
+            angemesseneSchutzmassnahmen := .nein } } = .nein ∧
+    art22EntscheidungZulaessig
+      { grundfall with
+        ausnahme := .ausdruecklicheEinwilligung,
+        garantienAbs3 := volleGarantien,
+        besondereDaten :=
+          { beruhtAufArt9Daten := true, art9Abs2BuchstAoderG := true,
+            angemesseneSchutzmassnahmen := .offen } } = .offen := by
   decide
 
 /-- Fehlt das Recht auf Eingreifen einer Person nach Art. 22 Abs. 3, ist eine ausschließlich
     automatisierte Entscheidung mit rechtlicher/erheblicher Wirkung auf Vertrags- oder
     Einwilligungsbasis stets unzulässig. -/
 theorem art22_3_ohne_menschliches_eingreifen_unzul (f : FallArt22)
-    (hAuto : f.ausschliesslichAutomatisiert = true)
+    (hEnt : f.entscheidungImSinneArt22 = .ja)
+    (hAuto : f.ausschliesslichAutomatisiert = .ja)
     (hWirk : f.rechtlicheOderErheblicheWirkung = .ja)
     (hEin : f.garantienAbs3.eingreifenEinerPerson = false)
     (hAusn : f.ausnahme = .ausdruecklicheEinwilligung ∨ ∃ e, f.ausnahme = .vertrag e) :
     art22EntscheidungZulaessig f = .nein := by
   rcases hAusn with h | ⟨e, h⟩
-  · simp [art22EntscheidungZulaessig, hAuto, hWirk, h, GarantienArt22Abs3.erfuellt, hEin,
-      undErgebnis]
+  · simp [art22EntscheidungZulaessig, hEnt, hAuto, hWirk, h, GarantienArt22Abs3.erfuellt, hEin,
+      undErgebnis, oderErgebnis, nichtErgebnis]
   · cases e <;>
-      simp [art22EntscheidungZulaessig, hAuto, hWirk, h, GarantienArt22Abs3.erfuellt, hEin,
-        undErgebnis]
+      simp [art22EntscheidungZulaessig, hEnt, hAuto, hWirk, h, GarantienArt22Abs3.erfuellt, hEin,
+        undErgebnis, oderErgebnis, nichtErgebnis]
 
 end EuLawLean.DSGVO
