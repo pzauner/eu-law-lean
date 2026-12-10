@@ -88,3 +88,6 @@ import EuLawLean.UGP.RechtsbehelfeUndSanktionen
 import EuLawLean.Geoblocking.GeltungUndZugang
 import EuLawLean.Geoblocking.WarenUndDienste
 import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
+import EuLawLean.DGA.OeffentlicheDaten
+import EuLawLean.DGA.Datenvermittlung
+import EuLawLean.DGA.DatenaltruismusUndDrittlaender
