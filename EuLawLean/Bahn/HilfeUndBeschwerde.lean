@@ -9,35 +9,41 @@ import EuLawLean.Bahn.VerspaetungUndEntschaedigung
 Fassung: Amtsblatt der EU L 172 vom 17. 5. 2021, S. 1 (`32021R0782`, Neufassung).
 
 Modelliert:
-* Art. 20 Abs. 1, 2, 3 und 4: Unverzügliche Informationspflicht bei jeder Verspätung oder bei
-  Zugausfall (Abs. 1); unentgeltliche Hilfeleistungen ab 60 Minuten Verspätung oder bei Zugausfall
-  (Abs. 2), nämlich Mahlzeiten und Erfrischungen in angemessenem Verhältnis zur Wartezeit (Buchst. a),
-  Hotel- oder anderweitige Unterkunftsgewährung samt Transfer bei notwendiger Übernachtung mit der
-  **3-Nächte-Begrenzung** ausschließlich bei Umständen nach Art. 19 Abs. 10 (Buchst. b Satz 2) sowie
-  Beförderung von einem auf der Strecke blockierten Zug (Buchst. c); alternativer Verkehrsdienst bei
-  Unterbrechung (Abs. 3) und Information über die Verspätungsbestätigung (Abs. 4).
+* Art. 20 Abs. 1 und 2 (Abs. 3 und 4 nur wörtlich zitiert, ohne eigenes Entscheidungsmodell):
+  Unverzügliche Informationspflicht bei jeder Verspätung oder bei Zugausfall (Abs. 1);
+  unentgeltliche Hilfeleistungen ab 60 Minuten Verspätung oder bei Zugausfall (Abs. 2), nämlich
+  Mahlzeiten und Erfrischungen in angemessenem Verhältnis zur Wartezeit (Buchst. a), Hotel- oder
+  anderweitige Unterkunftsgewährung samt Transfer bei notwendiger Übernachtung mit der
+  **3-Nächte-Begrenzung** ausschließlich bei Umständen nach Art. 19 Abs. 10 (Buchst. b Satz 2)
+  sowie Beförderung von einem auf der Strecke blockierten Zug (Buchst. c).
 * Art. 21 Abs. 2, Art. 22 Abs. 2, Art. 23 Abs. 1 und Art. 24 Buchst. a, c und e:
   Beförderungsanspruch für Personen mit Behinderungen und Personen mit eingeschränkter Mobilität
-  (PRM) ohne Aufpreis, eng begrenzter Ablehnungs- und Begleitvorbehalt samt 5-Werktags-Frist für
-  die schriftliche Begründung (Art. 22 Abs. 2) und kostenloser Mitreise einer vorgeschriebenen
-  Begleitperson (Art. 23 Abs. 1 Buchst. b); **24-Stunden-Voranmeldefrist** (Art. 24 Buchst. a) samt
-  befristeter mitgliedstaatlicher Verlängerungsmöglichkeit auf bis zu 36 Stunden längstens bis zum
-  30. Juni 2026 (Art. 24 Buchst. a UAbs. 4), Bemühenspflicht ohne Voranmeldung (Art. 24 Buchst. c)
-  und Einfindungsfristen am Bahnhof (höchstens 60 Minuten bei Festlegung, sonst spätestens
-  30 Minuten vor Abfahrt, Art. 24 Buchst. e).
+  (PRM) **ohne Aufpreis** (Art. 21 Abs. 2 Satz 1), eng begrenzter Ablehnungs- und Begleitvorbehalt
+  (Art. 21 Abs. 2 Satz 2) samt 5-Werktags-Frist für die schriftliche Begründung ab Ablehnung oder
+  Auflage (Art. 22 Abs. 2) und kostenloser Mitreise einer vorgeschriebenen Begleitperson (Art. 23
+  Abs. 1 Buchst. b); **24-Stunden-Voranmeldefrist** (Art. 24 Buchst. a) samt befristeter
+  mitgliedstaatlicher Verlängerungsmöglichkeit auf bis zu 36 Stunden längstens bis zum 30. Juni
+  2026 (Art. 24 Buchst. a UAbs. 4), Bemühenspflicht ohne Voranmeldung (Art. 24 Buchst. c) und
+  Einfindungsfristen am Bahnhof (höchstens 60 Minuten bei Festlegung, sonst spätestens 30 Minuten
+  vor Abfahrt, Art. 24 Buchst. e).
 * Art. 28 Abs. 1 und 2: Pflicht zur Einrichtung eines Beschwerdeverfahrens für jedes
   Eisenbahnunternehmen und für Bahnhofsbetreiber mit im Jahresdurchschnitt mehr als 10 000
-  Fahrgästen pro Tag (ohne Kapitel III); **3-Monats-Einreichungsfrist** nach dem Vorfall sowie
-  **1-Monats-Antwortfrist** bzw. höchstens **3 Monate** bei begründeter Zwischenmitteilung.
-* Art. 33 Abs. 1 und 3: Nachgelagerte Beschwerde bei der nationalen Durchsetzungsstelle binnen
-  3 Monaten nach Zurückweisung oder bei Ausbleiben einer Antwort binnen 3 Monaten;
-  Eingangsbestätigung binnen 2 Wochen sowie Höchstverfahrensdauer von 3 Monaten bzw. 6 Monaten in
-  komplizierten Fällen (außer bei Gerichtsverfahren).
+  Fahrgästen pro Tag (ohne Kapitel III); exakte **3-Monats-Einreichungsfrist** nach dem Vorfall
+  (`VerstricheneFrist`) sowie **1-Monats-Antwortfrist** bzw. höchstens **3 Monate** bei binnen
+  eines Monats ergangener begründeter Zwischenmitteilung.
+* Art. 33 Abs. 1 und 3: Fristwahrung für die nachgelagerte Beschwerde bei der nationalen
+  Durchsetzungsstelle binnen 3 Monaten nach Zurückweisung oder nach Ablauf von 3 Monaten ohne
+  Antwort (unbeschadet des allgemeinen Beschwerderechts nach Abs. 2 und alternativer
+  Streitbeilegung nach RL 2013/11/EU); Eingangsbestätigung binnen 2 Wochen (14 Tagen) sowie
+  Höchstverfahrensdauer von 3 Monaten bzw. 6 Monaten in komplizierten Fällen (außer bei
+  Gerichtsverfahren).
 
 Nicht modelliert:
-* Abstimmung von Notfallplänen bei größeren Störungen (Art. 20 Abs. 6) und Einzelheiten der
-  Berücksichtigung von PRM-Bedürfnissen und Assistenzhunden (Art. 20 Abs. 2 Buchst. b Satz 3,
-  Abs. 5).
+* Eigene Entscheidungsfunktionen für alternative Verkehrsdienste bei Unterbrechung (Art. 20 Abs. 3,
+  nur wörtlich zitiert) und die Information über Verspätungsbestätigungen (Art. 20 Abs. 4, nur
+  wörtlich zitiert), Abstimmung von Notfallplänen bei größeren Störungen (Art. 20 Abs. 6) sowie
+  Einzelheiten der Berücksichtigung von PRM-Bedürfnissen und Assistenzhunden (Art. 20 Abs. 2
+  Buchst. b Satz 3, Abs. 5).
 * Inhaltliche Ausgestaltung der Zugangsregeln (Art. 21 Abs. 1), Barrierefreiheitsformate nach
   RL (EU) 2019/882 und VO (EU) Nr. 1300/2014 (Art. 22 Abs. 1 und 3), Einzelheiten der
   Bahnhofs- oder Zugbesetzung (Art. 23 Abs. 1 Buchst. d bis h), Stornierungs-Bemühenspflicht von
@@ -47,8 +53,9 @@ Nicht modelliert:
 * Veröffentlichungspflichten und Sprachvorgaben im Beschwerdeverfahren (Art. 28 Abs. 3 und 4),
   Dienstqualitätsnormen (Art. 29), Informationspflichten über Fahrgastrechte (Art. 30),
   Zuständigkeitsabgrenzung und grenzüberschreitende Zusammenarbeit nationaler Durchsetzungsstellen
-  (Art. 31, 32, Art. 33 Abs. 4 bis 6, Art. 34), Vorrang der Fristen der ADR-Richtlinie 2013/11/EU
-  bei gleichzeitiger Benennung als AS-Stelle (Art. 33 Abs. 3 Satz 6) sowie Sanktionen (Art. 35).
+  (Art. 31, 32, Art. 33 Abs. 2, 4 bis 6, Art. 34), Vorrang der Fristen der ADR-Richtlinie
+  2013/11/EU bei gleichzeitiger Benennung als AS-Stelle (Art. 33 Abs. 3 Satz 6) sowie Sanktionen
+  (Art. 35).
 -/
 
 namespace EuLawLean.Bahn
@@ -63,7 +70,7 @@ def art20_1 : Zitat := zitat "32021R0782" "Art. 20 Abs. 1"
   Abfahrts- und Ankunftszeit des Verkehrsdienstes oder Ersatzverkehrsdienstes zu unterrichten, \
   sobald diese Informationen zur Verfügung stehen."
 
-def art20_2_a : Zitat := zitat "32021R0782" "Art. 20 Abs. 2"
+def art20_2_a : Zitat := zitat "32021R0782" "Art. 20 Abs. 2 Buchst. a"
   "Beläuft sich die Verspätung nach Absatz 1 auf 60 Minuten oder mehr oder im Falle eines \
   Zugausfalls bietet das Eisenbahnunternehmen, das den verspäteten oder ausgefallenen Dienst \
   durchführt, den Fahrgästen Folgendes kostenlos an: a) Mahlzeiten und Erfrischungen in \
@@ -71,7 +78,7 @@ def art20_2_a : Zitat := zitat "32021R0782" "Art. 20 Abs. 2"
   Berücksichtigung von Kriterien wie der Entfernung vom Lieferanten, der erforderlichen Lieferzeit \
   und der Kosten vernünftigerweise lieferbar sind;"
 
-def art20_2_b : Zitat := zitat "32021R0782" "Art. 20 Abs. 2"
+def art20_2_b : Zitat := zitat "32021R0782" "Art. 20 Abs. 2 Buchst. b"
   "b) die Unterbringung in einem Hotel oder einer anderweitigen Unterkunft und die Beförderung \
   zwischen dem Bahnhof und der Unterkunft in Fällen, in denen ein Aufenthalt von einer oder \
   mehreren Nächten notwendig wird oder ein zusätzlicher Aufenthalt notwendig wird, sofern dies \
@@ -81,7 +88,7 @@ def art20_2_b : Zitat := zitat "32021R0782" "Art. 20 Abs. 2"
   Personen mit Behinderungen und Personen mit eingeschränkter Mobilität sowie die Bedürfnisse von \
   Assistenzhunden sind nach Möglichkeit zu berücksichtigen;"
 
-def art20_2_c : Zitat := zitat "32021R0782" "Art. 20 Abs. 2"
+def art20_2_c : Zitat := zitat "32021R0782" "Art. 20 Abs. 2 Buchst. c"
   "c) ist der Zug auf der Strecke blockiert, die Beförderung vom Zug zum Bahnhof, zu einem \
   alternativen Abfahrtsort oder zum Zielort des Verkehrsdienstes, sofern dies praktisch durchführbar \
   ist."
@@ -112,35 +119,35 @@ def art22_2 : Zitat := zitat "32021R0782" "Art. 22 Abs. 2"
   nach der Ablehnung einer Buchung oder der Ausstellung eines Fahrscheins oder der Auflage, von \
   einer anderen Person begleitet zu werden, schriftlich über die entsprechenden Gründe."
 
-def art23_1_b : Zitat := zitat "32021R0782" "Art. 23 Abs. 1"
+def art23_1_b : Zitat := zitat "32021R0782" "Art. 23 Abs. 1 Buchst. b"
   "Schreibt ein Eisenbahnunternehmen gemäß Artikel 21 Absatz 2 vor, dass ein Fahrgast im Zug \
   begleitet werden muss, so hat die Begleitperson Anspruch auf kostenlose Mitreise und – nach \
   Möglichkeit – einen Sitzplatz neben der Person mit Behinderung oder Person mit eingeschränkter \
   Mobilität."
 
-def art23_1_e : Zitat := zitat "32021R0782" "Art. 23 Abs. 1"
+def art23_1_e : Zitat := zitat "32021R0782" "Art. 23 Abs. 1 Buchst. e Satz 2"
   "Wurde der Hilfebedarf gemäß Artikel 24 Buchstabe a im Voraus gemeldet, so stellt der \
   Bahnhofsbetreiber oder das Eisenbahnunternehmen sicher, dass die angeforderte Hilfeleistung \
   erbracht wird."
 
-def art24_a : Zitat := zitat "32021R0782" "Art. 24"
+def art24_a : Zitat := zitat "32021R0782" "Art. 24 Buchst. a UAbs. 1"
   "Die Hilfeleistung wird unter der Voraussetzung erbracht, dass der Hilfebedarf des Fahrgasts dem \
   Eisenbahnunternehmen, dem Bahnhofsbetreiber, dem Fahrkartenverkäufer oder dem Reiseveranstalter, \
   bei dem die Fahrkarte erworben wurde, oder gegebenenfalls der zentralen Anlaufstelle gemäß \
   Buchstabe f spätestens 24 Stunden vor dem Zeitpunkt, zu dem die Hilfeleistung benötigt wird, \
   gemeldet wird."
 
-def art24_a_uebergang : Zitat := zitat "32021R0782" "Art. 24"
+def art24_a_uebergang : Zitat := zitat "32021R0782" "Art. 24 Buchst. a UAbs. 4"
   "Mitgliedstaaten können eine Verlängerung der in den Unterabsätzen 1, 2 und 3 genannten \
   24-Stunden-Frist für Meldungen auf bis zu 36 Stunden genehmigen, jedoch nicht über den 30. Juni \
   2026 hinaus."
 
-def art24_c : Zitat := zitat "32021R0782" "Art. 24"
+def art24_c : Zitat := zitat "32021R0782" "Art. 24 Buchst. c"
   "Ist keine Meldung nach Buchstabe a erfolgt, so bemühen sich das Eisenbahnunternehmen und der \
   Bahnhofsbetreiber nach besten Kräften, die Hilfeleistung so zu erbringen, dass die Person mit \
   Behinderung oder Person mit eingeschränkter Mobilität ihre Reise durchführen kann."
 
-def art24_e : Zitat := zitat "32021R0782" "Art. 24"
+def art24_e : Zitat := zitat "32021R0782" "Art. 24 Buchst. e"
   "Eine Hilfeleistung wird nur erbracht, wenn sich die Person mit Behinderung oder Person mit \
   eingeschränkter Mobilität zu dem Zeitpunkt, der von dem die Hilfeleistung erbringenden \
   Eisenbahnunternehmen oder Bahnhofsbetreiber festgelegt wurde, an dem festgelegten Ort einfindet. \
@@ -157,7 +164,7 @@ def art28_1 : Zitat := zitat "32021R0782" "Art. 28 Abs. 1"
   unter diese Verordnung fallenden Rechten und Pflichten in ihren jeweiligen Zuständigkeitsbereichen \
   ein."
 
-def art28_1_kap3 : Zitat := zitat "32021R0782" "Art. 28 Abs. 1"
+def art28_1_kap3 : Zitat := zitat "32021R0782" "Art. 28 Abs. 1 Satz 3"
   "Dieses Verfahren gilt nicht für die Zwecke des Kapitels III."
 
 def art28_2 : Zitat := zitat "32021R0782" "Art. 28 Abs. 2"
@@ -168,7 +175,9 @@ def art28_2 : Zitat := zitat "32021R0782" "Art. 28 Abs. 2"
   Beschwerde Antwort ergeht."
 
 def art33_1 : Zitat := zitat "32021R0782" "Art. 33 Abs. 1"
-  "kann der Fahrgast, nachdem er erfolglos Beschwerde nach Artikel 28 beim Eisenbahnunternehmen oder \
+  "(1) Unbeschadet der Rechte der Verbraucher, alternative Rechtsbehelfe gemäß der Richtlinie \
+  2013/11/EU des Europäischen Parlaments und des Rates (15) in Anspruch zu nehmen, kann der \
+  Fahrgast, nachdem er erfolglos Beschwerde nach Artikel 28 beim Eisenbahnunternehmen oder \
   Bahnhofsbetreiber eingereicht hat, binnen drei Monaten nach Erhalt der Information, dass die \
   ursprüngliche Beschwerde zurückgewiesen wird, Beschwerde bei der nationalen Durchsetzungsstelle \
   oder bei jeder anderen nach Absatz 2 des vorliegenden Artikels benannten Stelle einlegen. Wenn \
@@ -255,8 +264,8 @@ def weiterbefoerderungBlockierterZugArt20Abs2c (verspaetungMin : Nat) (zugausfal
 
 -- Rechte von Personen mit Behinderungen und eingeschränkter Mobilität (Art. 21 bis 24) --
 
-/-- Art. 21 Abs. 2: Darf ein Eisenbahnunternehmen, Fahrkartenverkäufer oder Reiseveranstalter eine
-    Buchung/Fahrkarte für eine PRM ablehnen oder eine Begleitperson vorschreiben?
+/-- Art. 21 Abs. 2 Satz 2: Darf ein Eisenbahnunternehmen, Fahrkartenverkäufer oder Reiseveranstalter
+    eine Buchung/Fahrkarte für eine PRM ablehnen oder eine Begleitperson vorschreiben?
     Grundsätzlich verboten (`.nein`), es sei denn, dies ist unbedingt erforderlich, um den
     nichtdiskriminierenden Zugangsregeln nach Art. 21 Abs. 1 nachzukommen (`none` → `offen`). -/
 def prmAblehnungOderBegleitauflageZulaessig (unbedingtErforderlichNachZugangsregeln : Option Bool) :
@@ -266,10 +275,24 @@ def prmAblehnungOderBegleitauflageZulaessig (unbedingtErforderlichNachZugangsreg
   | some false => .nein
   | none => .offen
 
-/-- Art. 22 Abs. 2: Wurde die auf Anfrage geschuldete schriftliche Begründung für eine Ablehnung
-    oder Begleitauflage nach Art. 21 Abs. 2 fristgerecht binnen fünf Werktagen erteilt? -/
-def prmBegruendungsfristEingehalten (werktageNachAnfrage : Nat) : Bool :=
-  werktageNachAnfrage ≤ 5
+/-- Art. 21 Abs. 2 Sätze 1 und 2: Ist die Buchungs- und Fahrkartenpraxis gegenüber einer PRM mit
+    Art. 21 Abs. 2 vereinbar?
+    * Satz 1: Buchungen und Fahrkarten werden **ohne Aufpreis** angeboten — ein erhobener Aufpreis
+      ist stets unzulässig (`.nein`).
+    * Satz 2: Erfolgt eine Ablehnung oder Begleitauflage, ist diese nur zulässig, wenn sie zur
+      Einhaltung der Zugangsregeln nach Art. 21 Abs. 1 unbedingt erforderlich ist. -/
+def prmBuchungsPraxisKonformArt21Abs2 (aufpreisErhoben : Bool)
+    (ablehnungOderBegleitauflage : Bool)
+    (unbedingtErforderlichNachZugangsregeln : Option Bool) : Ergebnis :=
+  if aufpreisErhoben then .nein
+  else if !ablehnungOderBegleitauflage then .ja
+  else prmAblehnungOderBegleitauflageZulaessig unbedingtErforderlichNachZugangsregeln
+
+/-- Art. 22 Abs. 2 Satz 1: Wurde die auf Anfrage geschuldete schriftliche Begründung für eine
+    Ablehnung einer Buchung/Fahrkartenausstellung oder eine Begleitauflage nach Art. 21 Abs. 2
+    fristgerecht innerhalb von fünf Werktagen *nach der Ablehnung oder Auflage* erteilt? -/
+def prmBegruendungsfristEingehalten (werktageNachAblehnungOderAuflage : Nat) : Bool :=
+  werktageNachAblehnungOderAuflage ≤ 5
 
 /-- Art. 23 Abs. 1 Buchst. b: Hat eine Begleitperson Anspruch auf kostenlose Mitreise, wenn das
     Eisenbahnunternehmen die Begleitung gemäß Art. 21 Abs. 2 vorgeschrieben hat? -/
@@ -277,8 +300,8 @@ def begleitpersonKostenlosArt23Abs1b (begleitungNachArt21Vorgeschrieben : Bool) 
   begleitungNachArt21Vorgeschrieben
 
 /-- Art. 24 Buchst. a UAbs. 4: Ist eine mitgliedstaatliche Genehmigung zur Verlängerung der
-    24-Stunden-Voranmeldefrist zulässig? Nur bis höchstens 36 Stunden und nicht über den
-    30. Juni 2026 hinaus. -/
+    24-Stunden-Voranmeldefrist zulässig? Nur zwischen 24 und höchstens 36 Stunden und nicht über
+    den 30. Juni 2026 hinaus (ab Geltungsbeginn 7. Juni 2023). -/
 def prmVerlaengerungBis36hZulaessig (stichtag : DatumZahl) (fristStunden : Nat) : Bool :=
   stichtag ≥ 20230607 && stichtag ≤ 20260630 && fristStunden ≥ 24 && fristStunden ≤ 36
 
@@ -339,60 +362,76 @@ def beschwerdeverfahrenPflichtArt28Abs1 (adressat : BeschwerdeAdressat)
     | .bahnhofsbetreiber tagesschnitt => tagesschnitt > 10000
 
 /-- Art. 28 Abs. 2 Satz 2: Wurde die Beschwerde beim Eisenbahnunternehmen oder Bahnhofsbetreiber
-    fristgerecht innerhalb von drei Monaten nach dem Vorfall eingereicht? -/
-def beschwerdeEinreichungFristgerechtArt28 (monateNachVorfall : Nat) : Bool :=
-  monateNachVorfall ≤ 3
+    fristgerecht innerhalb von drei Monaten nach dem Vorfall eingereicht
+    (`⟨3, 0⟩` = fristgerecht, `⟨3, 1⟩` = verspätet)? -/
+def beschwerdeEinreichungFristgerechtArt28 (fristNachVorfall : VerstricheneFrist) : Bool :=
+  innerhalbMonate fristNachVorfall 3
 
 /-- Art. 28 Abs. 2 Satz 3: Wurde die Beschwerde fristgerecht beantwortet?
     * Regelfrist: innerhalb von **1 Monat** nach Eingang mit Gründen versehene Antwort (`.ja`).
-    * Verlängerung auf höchstens **3 Monate**: nur in „begründeten Fällen“ und bei entsprechender
-      Zwischenmitteilung an den Fahrgast (`begruendeterFall = none` → `offen`).
+    * Verlängerung auf höchstens **3 Monate**: nur wenn der Adressat *innerhalb eines Monats* nach
+      Eingang der Beschwerde (`innerhalbMonate z 1`) eine Zwischenmitteilung erteilt und ein
+      „begründeter Fall“ vorliegt (`begruendeterFall = none` → `offen`).
     * Über 3 Monate hinaus stets verspätet (`.nein`). -/
-def beschwerdeAntwortFristgerechtArt28 (monateNachEingang : Nat)
-    (zwischenmitteilungErfolgt : Bool) (begruendeterFall : Option Bool) : Ergebnis :=
-  if monateNachEingang ≤ 1 then .ja
-  else if monateNachEingang > 3 || !zwischenmitteilungErfolgt then .nein
-  else match begruendeterFall with
-    | some true => .ja
-    | some false => .nein
-    | none => .offen
+def beschwerdeAntwortFristgerechtArt28 (antwortFristNachEingang : VerstricheneFrist)
+    (zwischenmitteilungFristNachEingang : Option VerstricheneFrist)
+    (begruendeterFall : Option Bool) : Ergebnis :=
+  if innerhalbMonate antwortFristNachEingang 1 then .ja
+  else if !innerhalbMonate antwortFristNachEingang 3 then .nein
+  else match zwischenmitteilungFristNachEingang with
+    | none => .nein
+    | some z =>
+      if !innerhalbMonate z 1 then .nein
+      else match begruendeterFall with
+        | some true => .ja
+        | some false => .nein
+        | none => .offen
 
-/-- Stand der ursprünglichen Beschwerde nach Art. 28 für die Zulässigkeit einer Beschwerde bei der
-    nationalen Durchsetzungsstelle nach Art. 33 Abs. 1. -/
+/-- Stand der ursprünglichen Beschwerde nach Art. 28 für die Fristprüfung der nachgelagerten
+    Beschwerde nach Art. 33 Abs. 1. -/
 inductive ErstbeschwerdeStand where
-  /-- Ursprüngliche Beschwerde wurde zurückgewiesen; `monateSeitErhaltZurueckweisung` vergangen. -/
-  | zurueckgewiesen (monateSeitErhaltZurueckweisung : Nat)
-  /-- Keine Antwort seit Einreichung der ursprünglichen Beschwerde; `monateSeitEinreichung` vergangen. -/
-  | keineAntwort (monateSeitEinreichung : Nat)
+  /-- Ursprüngliche Beschwerde wurde zurückgewiesen; `fristSeitErhaltZurueckweisung` seit Erhalt
+      der Zurückweisung verstrichen. -/
+  | zurueckgewiesen (fristSeitErhaltZurueckweisung : VerstricheneFrist)
+  /-- Keine Antwort seit Einreichung der ursprünglichen Beschwerde; `fristSeitEinreichung`
+      verstrichen. -/
+  | keineAntwort (fristSeitEinreichung : VerstricheneFrist)
 deriving DecidableEq, Repr
 
-/-- Art. 33 Abs. 1: Ist die Beschwerde bei der nationalen Durchsetzungsstelle (oder sonstigen nach
-    Abs. 2 benannten Stelle) nach erfolgloser Erstbeschwerde gemäß Art. 28 zulässig?
-    * Bei Zurückweisung: binnen **3 Monaten** nach Erhalt der Zurückweisung (`≤ 3`).
+/-- Art. 33 Abs. 1: Ist die Frist- bzw. Wartevoraussetzung für die nachgelagerte Beschwerde bei der
+    nationalen Durchsetzungsstelle (oder einer anderen nach Abs. 2 benannten Stelle) nach
+    erfolgloser Erstbeschwerde gemäß Art. 28 gewahrt?
+    * Bei Zurückweisung: Einlegung binnen **3 Monaten** nach Erhalt der Zurückweisung
+      (`innerhalbMonate frist 3`: `⟨3, 0⟩` → `true`, `⟨3, 1⟩` → `false`).
     * Bei Untätigkeit: wenn binnen **3 Monaten** nach Einreichung der Erstbeschwerde keine Antwort
-      erging (`≥ 3`). -/
-def durchsetzungsstelleBeschwerdeArt33Abs1 : ErstbeschwerdeStand → Bool
-  | .zurueckgewiesen monate => monate ≤ 3
-  | .keineAntwort monate => monate ≥ 3
+      erging — umgekehrte Ungleichungsrichtung (`!innerhalbMonate frist 3`: `⟨3, 0⟩` noch innerhalb
+      der Antwortfrist → `false`, `⟨3, 1⟩` Frist verstrichen → `true`).
+    * **Unberührte Rechte:** Das allgemeine Recht jedes Fahrgasts, Beschwerde über einen
+      mutmaßlichen Verstoß einzureichen (Art. 33 Abs. 2), sowie die Rechte der Verbraucher auf
+      alternative Streitbeilegung (ADR) gemäß RL 2013/11/EU bleiben ausdrücklich unberührt. -/
+def art33Abs1FristGewahrt : ErstbeschwerdeStand → Bool
+  | .zurueckgewiesen frist => innerhalbMonate frist 3
+  | .keineAntwort frist => !innerhalbMonate frist 3
 
 /-- Art. 33 Abs. 3 Satz 1: Erfolgte die Eingangsbestätigung der nationalen Durchsetzungsstelle
-    fristgerecht innerhalb von zwei Wochen nach Empfang? -/
-def eingangsbestaetigungFristgerechtArt33 (wochenNachEmpfang : Nat) : Bool :=
-  wochenNachEmpfang ≤ 2
+    fristgerecht innerhalb von zwei Wochen (14 Tagen) nach Empfang? -/
+def eingangsbestaetigungFristgerechtArt33 (tageNachEmpfang : Nat) : Bool :=
+  tageNachEmpfang ≤ 14
 
 /-- Art. 33 Abs. 3 Sätze 2 bis 5: Hält die nationale Durchsetzungsstelle die zulässige
     Verfahrensdauer ab Eröffnung der Beschwerdeakte ein?
-    * Regeldauer: höchstens **3 Monate**.
-    * Verlängerung auf höchstens **6 Monate**: nur in „komplizierten Fällen“ bei Unterrichtung des
-      Fahrgasts über Gründe und voraussichtliche Dauer (`komplizierterFall = none` → `offen`).
+    * Regeldauer: höchstens **3 Monate** (`innerhalbMonate frist 3`).
+    * Verlängerung auf höchstens **6 Monate** (`innerhalbMonate frist 6`): nur in „komplizierten
+      Fällen“ bei Unterrichtung des Fahrgasts über Gründe und voraussichtliche Dauer
+      (`komplizierterFall = none` → `offen`).
     * Länger als 6 Monate ist nur zulässig, wenn das Verfahren ein Gerichtsverfahren umfasst.
     * Hinweis: Ist die Stelle zugleich eine alternative Streitbeilegungsstelle nach RL 2013/11/EU,
       gehen deren Fristen vor (Art. 33 Abs. 3 Satz 6, hier nicht modelliert). -/
-def durchsetzungsstelleVerfahrensdauerArt33 (monateSeitAkteneroeffnung : Nat)
+def durchsetzungsstelleVerfahrensdauerArt33 (fristSeitAkteneroeffnung : VerstricheneFrist)
     (unterrichtungErfolgt : Bool) (komplizierterFall : Option Bool)
     (umfasstGerichtsverfahren : Bool) : Ergebnis :=
-  if monateSeitAkteneroeffnung ≤ 3 then .ja
-  else if monateSeitAkteneroeffnung ≤ 6 then
+  if innerhalbMonate fristSeitAkteneroeffnung 3 then .ja
+  else if innerhalbMonate fristSeitAkteneroeffnung 6 then
     if !unterrichtungErfolgt then .nein
     else match komplizierterFall with
       | some true => .ja
@@ -434,17 +473,23 @@ theorem art20_hilfeleistungen_und_drei_naechte_grenze :
   decide
 
 theorem prm_24h_36h_und_einfindungsfristen :
-    -- Art. 21 Abs. 2, Art. 22 Abs. 2 (5/6 Werktage), Art. 23 Abs. 1 Buchst. b
-    prmAblehnungOderBegleitauflageZulaessig (some false) = .nein ∧
-    prmAblehnungOderBegleitauflageZulaessig (some true) = .ja ∧
-    prmAblehnungOderBegleitauflageZulaessig none = .offen ∧
+    -- Art. 21 Abs. 2 Satz 1 („ohne Aufpreis“) und Satz 2
+    prmBuchungsPraxisKonformArt21Abs2 true false none = .nein ∧
+    prmBuchungsPraxisKonformArt21Abs2 false false none = .ja ∧
+    prmBuchungsPraxisKonformArt21Abs2 false true (some false) = .nein ∧
+    prmBuchungsPraxisKonformArt21Abs2 false true (some true) = .ja ∧
+    prmBuchungsPraxisKonformArt21Abs2 false true none = .offen ∧
+    -- Art. 22 Abs. 2: 5 Werktage ab Ablehnung/Auflage (5 vs. 6)
     prmBegruendungsfristEingehalten 5 = true ∧
     prmBegruendungsfristEingehalten 6 = false ∧
-    begleitpersonKostenlosArt23Abs1b true = true ∧
     -- Art. 24 Buchst. a: 24-Stunden-Regel (23 vs. 24 Stunden; 23h → Bemühenspflicht .offen)
     prmHilfeleistungGesichertArt24 20260701 none 23 none 30 = .offen ∧
     prmHilfeleistungGesichertArt24 20260701 none 24 none 30 = .ja ∧
-    -- Art. 24 Buchst. a UAbs. 4: 36-Stunden-Übergangsfrist bis 30. Juni 2026 (20260630 vs. 20260701)
+    -- Art. 24 Buchst. a UAbs. 4: beidseitige Grenzen (20230606/20230607, 23/24h, 36/37h, 20260630/20260701)
+    prmVerlaengerungBis36hZulaessig 20230606 24 = false ∧
+    prmVerlaengerungBis36hZulaessig 20230607 24 = true ∧
+    prmVerlaengerungBis36hZulaessig 20260630 23 = false ∧
+    prmVerlaengerungBis36hZulaessig 20260630 24 = true ∧
     prmVerlaengerungBis36hZulaessig 20260630 36 = true ∧
     prmVerlaengerungBis36hZulaessig 20260630 37 = false ∧
     prmVerlaengerungBis36hZulaessig 20260701 36 = false ∧
@@ -467,32 +512,45 @@ theorem art28_und_art33_beschwerdefristen :
     beschwerdeverfahrenPflichtArt28Abs1 .eisenbahnunternehmen true = false ∧
     beschwerdeverfahrenPflichtArt28Abs1 (.bahnhofsbetreiber 10000) false = false ∧
     beschwerdeverfahrenPflichtArt28Abs1 (.bahnhofsbetreiber 10001) false = true ∧
-    -- Art. 28 Abs. 2: 3-Monats-Einreichungsfrist (3 vs. 4)
-    beschwerdeEinreichungFristgerechtArt28 3 = true ∧
-    beschwerdeEinreichungFristgerechtArt28 4 = false ∧
-    -- Art. 28 Abs. 2: 1-Monats-Regelantwortfrist und max. 3 Monate bei begründetem Fall (1/2, 3/4)
-    beschwerdeAntwortFristgerechtArt28 1 false none = .ja ∧
-    beschwerdeAntwortFristgerechtArt28 2 false (some true) = .nein ∧
-    beschwerdeAntwortFristgerechtArt28 2 true (some true) = .ja ∧
-    beschwerdeAntwortFristgerechtArt28 2 true none = .offen ∧
-    beschwerdeAntwortFristgerechtArt28 3 true (some true) = .ja ∧
-    beschwerdeAntwortFristgerechtArt28 4 true (some true) = .nein ∧
-    -- Art. 33 Abs. 1: Durchsetzungsstelle binnen 3 Monaten nach Zurückweisung bzw. nach 3 Monaten Untätigkeit
-    durchsetzungsstelleBeschwerdeArt33Abs1 (.zurueckgewiesen 3) = true ∧
-    durchsetzungsstelleBeschwerdeArt33Abs1 (.zurueckgewiesen 4) = false ∧
-    durchsetzungsstelleBeschwerdeArt33Abs1 (.keineAntwort 2) = false ∧
-    durchsetzungsstelleBeschwerdeArt33Abs1 (.keineAntwort 3) = true ∧
-    -- Art. 33 Abs. 3: Eingangsbestätigung 2 Wochen (2 vs. 3) und Verfahrensdauer 3/4 sowie 6/7 Monate
-    eingangsbestaetigungFristgerechtArt33 2 = true ∧
-    eingangsbestaetigungFristgerechtArt33 3 = false ∧
-    durchsetzungsstelleVerfahrensdauerArt33 3 false none false = .ja ∧
-    durchsetzungsstelleVerfahrensdauerArt33 4 false (some true) false = .nein ∧
-    durchsetzungsstelleVerfahrensdauerArt33 4 true (some true) false = .ja ∧
-    durchsetzungsstelleVerfahrensdauerArt33 4 true none false = .offen ∧
-    durchsetzungsstelleVerfahrensdauerArt33 6 true (some true) false = .ja ∧
-    durchsetzungsstelleVerfahrensdauerArt33 7 true (some true) false = .nein ∧
-    durchsetzungsstelleVerfahrensdauerArt33 7 true (some true) true = .ja := by
+    -- Art. 28 Abs. 2: exakte 3-Monats-Einreichungsfrist (⟨3, 0⟩ vs. ⟨3, 1⟩)
+    beschwerdeEinreichungFristgerechtArt28 ⟨3, 0⟩ = true ∧
+    beschwerdeEinreichungFristgerechtArt28 ⟨3, 1⟩ = false ∧
+    -- Art. 28 Abs. 2: 1-Monats-Antwortfrist, Zwischenmitteilung binnen 1 Monat (⟨1, 0⟩ vs. ⟨1, 1⟩), max. 3 Monate (⟨3, 0⟩ vs. ⟨3, 1⟩)
+    beschwerdeAntwortFristgerechtArt28 ⟨1, 0⟩ none none = .ja ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨1, 1⟩ none (some true) = .nein ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨1, 1⟩ (some ⟨1, 0⟩) (some true) = .ja ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨1, 1⟩ (some ⟨1, 1⟩) (some true) = .nein ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨1, 1⟩ (some ⟨1, 0⟩) none = .offen ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨3, 0⟩ (some ⟨1, 0⟩) (some true) = .ja ∧
+    beschwerdeAntwortFristgerechtArt28 ⟨3, 1⟩ (some ⟨1, 0⟩) (some true) = .nein ∧
+    -- Art. 33 Abs. 1: Zurückweisung binnen 3 Monaten (⟨3, 0⟩ true / ⟨3, 1⟩ false) vs. keine Antwort (Gegenrichtung: ⟨3, 0⟩ false / ⟨3, 1⟩ true)
+    art33Abs1FristGewahrt (.zurueckgewiesen ⟨3, 0⟩) = true ∧
+    art33Abs1FristGewahrt (.zurueckgewiesen ⟨3, 1⟩) = false ∧
+    art33Abs1FristGewahrt (.keineAntwort ⟨3, 0⟩) = false ∧
+    art33Abs1FristGewahrt (.keineAntwort ⟨3, 1⟩) = true ∧
+    -- Art. 33 Abs. 3: Eingangsbestätigung 2 Wochen = 14 Tage (14 vs. 15) und Verfahrensdauer ⟨3, 0⟩/⟨3, 1⟩ sowie ⟨6, 0⟩/⟨6, 1⟩
+    eingangsbestaetigungFristgerechtArt33 14 = true ∧
+    eingangsbestaetigungFristgerechtArt33 15 = false ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨3, 0⟩ false none false = .ja ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨3, 1⟩ false (some true) false = .nein ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨3, 1⟩ true (some true) false = .ja ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨3, 1⟩ true none false = .offen ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨6, 0⟩ true (some true) false = .ja ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨6, 1⟩ true (some true) false = .nein ∧
+    durchsetzungsstelleVerfahrensdauerArt33 ⟨6, 1⟩ true (some true) true = .ja := by
   decide
+
+-- Definitionssätze zu Art. 21 Abs. 2 und Art. 23 Abs. 1 Buchst. b --
+
+theorem prm_ablehnung_und_begleitperson_definition :
+    prmAblehnungOderBegleitauflageZulaessig (some false) = .nein ∧
+    prmAblehnungOderBegleitauflageZulaessig (some true) = .ja ∧
+    prmAblehnungOderBegleitauflageZulaessig none = .offen ∧
+    begleitpersonKostenlosArt23Abs1b true = true ∧
+    begleitpersonKostenlosArt23Abs1b false = false := by
+  decide
+
+-- Allquantifizierte Struktursätze --
 
 /-- Art. 20 Abs. 2 Buchst. b i. V. m. Art. 19 Abs. 10 UAbs. 2: Bei einem Streik des eigenen
     Personals greift die 3-Nächte-Begrenzung für keine notwendige Übernachtung. -/
@@ -503,5 +561,14 @@ theorem unterbringung_ohne_drei_naechte_grenze_bei_eigenstreik (v n : Nat) (k s 
     unternehmenVonEntschaedigungBefreit
   have h1 : ¬ n = 0 := by omega
   simp [h1, hv]
+
+/-- Art. 21 Abs. 2 Satz 1: Ein Aufpreis für PRM-Buchungen oder -Fahrkarten ist stets unzulässig. -/
+theorem prm_aufpreis_nie_zulaessig (ablehnung : Bool) (erforderlich : Option Bool) :
+    prmBuchungsPraxisKonformArt21Abs2 true ablehnung erforderlich = .nein := rfl
+
+/-- Art. 33 Abs. 1: Die Fristprüfung bei ausbleibender Antwort („binnen drei Monaten keine
+    Antwort“) verläuft exakt gegenläufig zur 3-Monats-Einlegungsfrist nach Zurückweisung. -/
+theorem art33_keine_antwort_gegenrichtung (f : VerstricheneFrist) :
+    art33Abs1FristGewahrt (.keineAntwort f) = !art33Abs1FristGewahrt (.zurueckgewiesen f) := rfl
 
 end EuLawLean.Bahn

@@ -12,22 +12,25 @@ Modelliert:
   nächster Gelegenheit oder zu einem späteren Zeitpunkt) bei vernünftigerweise zu erwartender
   Zielverspätung von mindestens 60 Minuten; Verbot der Klassenherabstufung außer als einziger
   Beförderungsmöglichkeit (Abs. 2 Satz 4); **100-Minuten-Selbsthilferecht** (Abs. 3 UAbs. 2) mit
-  ausdrücklicher Lesarten-Trennung (`Lesart100Minuten`), Begrenzung auf öffentliche
-  Verkehrsdienste mit Eisenbahn, Reisebus oder Bus sowie Prüfung der unbestimmten Rechtsbegriffe
-  „notwendige, angemessene und zumutbare Kosten“ (`Ergebnis.offen`); 30-Tage-Erstattungsfrist und
-  Gutschein-Einwilligungserfordernis (Abs. 5).
+  ausdrücklicher Lesarten-Trennung (`Lesart100Minuten`), eindeutiger Begrenzung auf öffentliche
+  Verkehrsdienste mit Eisenbahn, Reisebus oder Bus (sonstige Verkehrsmittel wie Taxi nach
+  Unionsrecht `.nein`, günstigeres nationales Recht nach UAbs. 3 nicht modelliert) sowie Prüfung
+  der unbestimmten Rechtsbegriffe „notwendige, angemessene und zumutbare Kosten“
+  (`Ergebnis.offen`); 30-Tage-Erstattungsfrist und Gutschein-Einwilligungserfordernis (Abs. 5).
 * Art. 19 Abs. 1, 2, 3, 4, 7, 8, 9 und 10 (sowie ErwG 37): Mindestentschädigung von 25 % bei
   60 bis 119 Minuten und 50 % ab 120 Minuten Verspätung (ohne Erstattung nach Art. 18);
-  Zeitfahrkarten-Regime (Abs. 2: Abs. 1 gilt, wiederholte Verspätungen nach den
-  Entschädigungsbedingungen des Unternehmens → `Ergebnis.offen`); Berechnungsgrundlage bei
-  Einzelfahrkarte, Hin- und Rückfahrkarte mit und ohne ausgewiesene Teilstreckenpreise
-  (**Halbierungsregel**, Abs. 3) sowie sonstigen Mehrstreckenverträgen; Herausrechnung nachweislich
-  außerhalb der Union eingetretener Verspätungen (Abs. 4); 1-Monats-Zahlungsfrist und Geldwahlrecht
-  (Abs. 7); **4-EUR-Mindestbetrag** (höchstens 400 Cent pro Fahrkarte, Abs. 8); Ausschluss bei
-  Vorabinformation vor Kauf oder Ankunftsverspätung unter 60 Minuten nach Weiterreise (Abs. 9);
-  Befreiungstatbestände bei außergewöhnlichen Umständen, Fahrgastverschulden und Drittverhalten
-  samt ausdrücklicher Gegenausnahme für **Streiks des eigenen Personals**, andere Unternehmen auf
-  derselben Infrastruktur sowie Infrastruktur- und Bahnhofsbetreiber (Abs. 10 UAbs. 1 und 2).
+  Zeitfahrkarten-Regime (Abs. 2: ab 60 Minuten Einzelverspätung greift Abs. 1 vorrangig; unter
+  60 Minuten bei wiederholten Verspätungen Entschädigungsbedingungen des Unternehmens →
+  `Ergebnis.offen`); Berechnungsgrundlage bei Einzelfahrkarte, Hin- und Rückfahrkarte mit und ohne
+  ausgewiesene Teilstreckenpreise (**Halbierungsregel**, Abs. 3 Sätze 1 bis 3) sowie sonstigen
+  Mehrstreckenverträgen (Abs. 3 Satz 4); Herausrechnung nachweislich außerhalb der Union
+  eingetretener Verspätungen (Abs. 4); exakte 1-Monats-Zahlungsfrist (`VerstricheneFrist`) und
+  Geldwahlrecht (Abs. 7); **4-EUR-Mindestbetrag** (höchstens 400 Cent pro Fahrkarte, Abs. 8);
+  Ausschluss bei Vorabinformation vor Kauf oder Ankunftsverspätung unter 60 Minuten nach Weiterreise
+  (Abs. 9); Befreiungstatbestände bei außergewöhnlichen Umständen, Fahrgastverschulden und
+  Drittverhalten samt ausdrücklicher Gegenausnahme für **Streiks des eigenen Personals**, andere
+  Unternehmen auf derselben Infrastruktur sowie Infrastruktur- und Bahnhofsbetreiber (Abs. 10
+  UAbs. 1 und 2).
 
 Nicht modelliert:
 * Haftung für weitere Schäden nach Anhang I Titel IV Kapitel II (Art. 17 i. V. m. Art. 32 CIV) und
@@ -58,7 +61,7 @@ def art18_1 : Zitat := zitat "32021R0782" "Art. 18 Abs. 1"
   unverzüglich an, sich für eine der folgenden Möglichkeiten zu entscheiden, und trifft die dazu \
   notwendigen Vorkehrungen:"
 
-def art18_1_abc : Zitat := zitat "32021R0782" "Art. 18 Abs. 1"
+def art18_1_abc : Zitat := zitat "32021R0782" "Art. 18 Abs. 1 Buchst. a bis c"
   "a) Erstattung des vollen Fahrpreises unter den Bedingungen, zu denen er entrichtet wurde, für \
   den Teil oder die Teile der Fahrt, der bzw. die nicht durchgeführt wurde bzw. wurden, und für den \
   Teil oder die Teile, der bzw. die bereits durchgeführt wurde bzw. wurden, wenn die Fahrt nach den \
@@ -69,17 +72,17 @@ def art18_1_abc : Zitat := zitat "32021R0782" "Art. 18 Abs. 1"
   Streckenführung unter vergleichbaren Beförderungsbedingungen bis zum Zielort zu einem späteren \
   Zeitpunkt nach Wahl des Fahrgasts."
 
-def art18_2_herabstufung : Zitat := zitat "32021R0782" "Art. 18 Abs. 2"
+def art18_2_herabstufung : Zitat := zitat "32021R0782" "Art. 18 Abs. 2 Satz 4"
   "Die Fahrgäste dürfen nur dann auf Verkehrsmittel in einer niedrigeren Klasse herabgestuft \
   werden, wenn diese die einzige anderweitige Beförderungsmöglichkeit darstellen."
 
-def art18_3_uabs1 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3"
+def art18_3_uabs1 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3 UAbs. 1"
   "Unbeschadet des Absatzes 2 kann das Eisenbahnunternehmen sich auf Anfrage des Fahrgasts damit \
   einverstanden erklären, dass der Fahrgast Verträge mit anderen Anbietern von Verkehrsdiensten \
   schließt, die es ihm ermöglichen, den Zielort unter vergleichbaren Bedingungen zu erreichen; in \
   diesem Fall erstatten das Eisenbahnunternehmen dem Fahrgast die ihm entstandenen Kosten."
 
-def art18_3_uabs2 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3"
+def art18_3_uabs2 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3 UAbs. 2"
   "Wenn dem Fahrgast die verfügbaren Optionen für eine Weiterreise mit geänderter Streckenführung \
   nicht binnen 100 Minuten nach der planmäßigen Abfahrtszeit des verspäteten oder ausgefallenen \
   Verkehrsdienstes oder des verpassten Anschlusses mitgeteilt werden, ist der Fahrgast berechtigt, \
@@ -87,15 +90,15 @@ def art18_3_uabs2 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3"
   Reisebus oder dem Bus zu schließen. Das Eisenbahnunternehmen erstattet dem Fahrgast die dadurch \
   entstandenen notwendigen, angemessenen und zumutbaren Kosten."
 
-def art18_3_uabs3 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3"
+def art18_3_uabs3 : Zitat := zitat "32021R0782" "Art. 18 Abs. 3 UAbs. 3"
   "Dieser Absatz berührt nicht die nationale Rechts- und Verwaltungsvorschriften, die Fahrgästen \
   günstigere Bedingungen für die Weiterreise mit geänderter Streckenführung gewähren."
 
-def art18_5 : Zitat := zitat "32021R0782" "Art. 18 Abs. 5"
+def art18_5 : Zitat := zitat "32021R0782" "Art. 18 Abs. 5 Satz 1"
   "Die Zahlung von Erstattungen nach Absatz 1 Buchstabe a und Absatz 3 erfolgt binnen 30 Tagen nach \
   Eingang des Antrags."
 
-def art18_5_gutschein : Zitat := zitat "32021R0782" "Art. 18 Abs. 5"
+def art18_5_gutschein : Zitat := zitat "32021R0782" "Art. 18 Abs. 5 Sätze 3 und 4"
   "Die Erstattung kann in Form von Gutscheinen und/oder der Erbringung anderer Leistungen erfolgen, \
   sofern die Bedingungen dieser Gutscheine und/oder Leistungen flexibel sind, insbesondere bezüglich \
   des Gültigkeitszeitraums und des Zielorts, und der Fahrgast sich damit einverstanden erklärt, \
@@ -116,17 +119,22 @@ def art19_2 : Zitat := zitat "32021R0782" "Art. 19 Abs. 2"
   widerfahren, haben sie Anspruch auf eine angemessene Entschädigung gemäß den \
   Entschädigungsbedingungen des Eisenbahnunternehmens."
 
-def art19_2_zusammenrechnung : Zitat := zitat "32021R0782" "Art. 19 Abs. 2"
+def art19_2_zusammenrechnung : Zitat := zitat "32021R0782" "Art. 19 Abs. 2 Satz 4"
   "Treten während der Gültigkeitsdauer der Zeitfahrkarte wiederholt Verspätungen von weniger als 60 \
   Minuten auf, so können diese Verspätungen zusammengerechnet werden, und die Fahrgäste können dafür \
   gemäß den Entschädigungsbedingungen des Eisenbahnunternehmens entschädigt werden."
 
 def art19_3 : Zitat := zitat "32021R0782" "Art. 19 Abs. 3"
-  "Wurde der Beförderungsvertrag für eine Hin- und Rückfahrt abgeschlossen, so wird die \
+  "Unbeschadet des Absatzes 2 wird die Entschädigung für eine Verspätung im Verhältnis zu dem \
+  vollen Preis berechnet, den der Fahrgast für den verspäteten Verkehrsdienst tatsächlich entrichtet \
+  hat. Wurde der Beförderungsvertrag für eine Hin- und Rückfahrt abgeschlossen, so wird die \
   Entschädigung für eine entweder auf der Hin- oder auf der Rückfahrt aufgetretene Verspätung auf \
   der Grundlage des Fahrpreises berechnet, der auf der Fahrkarte für die betreffende Teilstrecke \
   angegeben ist. Wenn der Fahrpreis für die Einzelstrecken der Reise nicht angegeben ist, wird die \
-  Entschädigung dafür auf der Grundlage des halben entrichteten Fahrpreises berechnet."
+  Entschädigung dafür auf der Grundlage des halben entrichteten Fahrpreises berechnet. In gleicher \
+  Weise wird der Preis für einen verspäteten Verkehrsdienst, der im Rahmen eines sonstigen \
+  Beförderungsvertrags, der den Fahrgast berechtigt, zwei oder mehr aufeinanderfolgende \
+  Teilstrecken zu fahren, anteilig zum vollen Preis berechnet."
 
 def art19_4 : Zitat := zitat "32021R0782" "Art. 19 Abs. 4"
   "Verspätungen, für die das Eisenbahnunternehmen nachweisen kann, dass sie außerhalb der Union \
@@ -171,6 +179,11 @@ def erwg37_witterung : Zitat := zitat "32021R0782" "ErwG 37"
   Witterungsbedingungen, wie Herbststürmen oder regelmäßig auftretenden städtischen Überflutungen \
   aufgrund der Gezeiten oder der Schneeschmelze, außergewöhnliche Naturkatastrophen darstellen."
 
+def erwg37_streik_und_betreiber : Zitat := zitat "32021R0782" "ErwG 37"
+  "Streiks des Personals des Eisenbahnunternehmens sowie Handlungen oder Unterlassungen anderer \
+  Eisenbahnbetreiber, die dieselbe Infrastruktur, denselben Infrastrukturbetreiber oder dieselben \
+  Bahnhofsbetreiber nutzen, sollten sich nicht auf die Haftung für Verspätungen auswirken."
+
 -- Erstattung, Weiterreise und 100-Minuten-Selbsthilfe (Art. 18) --
 
 /-- Art. 18 Abs. 1: Löst die voraussichtliche Verspätung am Zielort das unverzügliche Wahlrecht
@@ -192,11 +205,11 @@ def herabstufungArt18Zulaessig (einzigeBefoerderungsmoeglichkeit : Bool) : Bool 
 /-- Auslegungslesart zur 100-Minuten-Grenze in Art. 18 Abs. 3 UAbs. 2 („nicht binnen 100 Minuten
     nach der planmäßigen Abfahrtszeit … mitgeteilt“). -/
 inductive Lesart100Minuten where
-  /-- Mit Erreichen von 100 vollen Minuten ohne Mitteilung ist die Frist abgelaufen
-      (`minutenOhneMitteilung ≥ 100`, Übergang 99 → 100). -/
+  /-- Eine Mitteilung ab der 100. Minute (`m ≥ 100`) oder gar keine Mitteilung (`none`) gilt als
+      nicht mehr „binnen 100 Minuten“ (Übergang `some 99` → `some 100`). -/
   | abHundertMinuten
-  /-- Erst nach Überschreiten der 100. Minute ist die Frist „binnen 100 Minuten“ versäumt
-      (`minutenOhneMitteilung > 100`, Übergang 100 → 101). -/
+  /-- Erst eine Mitteilung nach Ablauf der 100. Minute (`m > 100`) oder gar keine Mitteilung
+      (`none`) überschreitet die Frist „binnen 100 Minuten“ (Übergang `some 100` → `some 101`). -/
   | nachAblaufVonHundertMinuten
 deriving DecidableEq, Repr
 
@@ -204,48 +217,54 @@ deriving DecidableEq, Repr
 inductive AlternativVerkehrsmittel where
   /-- Öffentliche Verkehrsdienste mit Eisenbahn, Reisebus oder Bus (Art. 18 Abs. 3 UAbs. 2). -/
   | oeffentlicheEisenbahnOderBus
-  /-- Sonstige Verkehrsmittel (z. B. Taxi, Mietwagen, Flugzeug): nicht vom Selbsthilferecht nach
-      Art. 18 Abs. 3 UAbs. 2 ohne Einverständnis erfasst (günstigeres nationales Recht nach UAbs. 3
-      unberührt). -/
+  /-- Sonstige Verkehrsmittel (z. B. Taxi, Mietwagen, Flugzeug): vom unionsrechtlichen
+      Selbsthilferecht nach Art. 18 Abs. 3 UAbs. 2 ohne Einverständnis nicht erfasst (`.nein`;
+      günstigeres nationales Recht nach UAbs. 3 bleibt unberührt und ist nicht modelliert). -/
   | sonstigesVerkehrsmittel
 deriving DecidableEq, Repr
 
-/-- Art. 18 Abs. 3 UAbs. 1 bis 3: Ist der Fahrgast nach Art. 18 Abs. 3 berechtigt, selbst einen
-    Beförderungsvertrag mit einem anderen Anbieter zu schließen?
+/-- Art. 18 Abs. 3 UAbs. 1 bis 3: Ist der Fahrgast unionsrechtlich nach Art. 18 Abs. 3 berechtigt,
+    selbst einen Beförderungsvertrag mit einem anderen Anbieter zu schließen?
     * Voraussetzung ist eine Situation nach Art. 18 Abs. 1 (erwartete Zielverspätung ≥ 60 Min.).
     * Bei Einverständnis des Eisenbahnunternehmens (UAbs. 1) besteht das Recht für jedes
       vergleichbare Verkehrsmittel (`.ja`).
-    * Ohne Einverständnis greift die **100-Minuten-Regel** (UAbs. 2): Wurden binnen 100 Minuten nach
-      planmäßiger Abfahrt keine Weiterreiseoptionen mitgeteilt, darf der Fahrgast Verträge mit
-      Anbietern öffentlicher Eisenbahn-, Reisebus- oder Busdienste schließen. Bei sonstigen
-      Verkehrsmitteln (z. B. Taxi) gewährt UAbs. 2 keinen unmittelbaren Unionsanspruch, lässt aber
-      günstigeres nationales Recht unberührt (UAbs. 3 → `offen`). -/
+    * Ohne Einverständnis greift die **100-Minuten-Regel** (UAbs. 2):
+      `mitteilungNachMinuten` gibt an, nach wie vielen Minuten ab planmäßiger Abfahrtszeit die
+      Weiterreiseoptionen mitgeteilt wurden (`none` = gar keine Mitteilung binnen der
+      100-Minuten-Frist).
+    * Unionsrechtlich umfasst UAbs. 2 ausschließlich öffentliche Eisenbahn-, Reisebus- oder
+      Busdienste; für sonstige Verkehrsmittel (z. B. Taxi) besteht nach Art. 18 Abs. 3 UAbs. 2 kein
+      unionsrechtlicher Selbsthilfeanspruch (`.nein`; günstigere nationale Rechts- und
+      Verwaltungsvorschriften nach UAbs. 3 bleiben unberührt und sind hier nicht modelliert). -/
 def selbsthilfeVertragArt18Abs3 (lesart : Lesart100Minuten)
     (erwarteteZielverspaetungMin : Nat) (einverstaendnisUnternehmen : Bool)
-    (optionenFristgerechtMitgeteilt : Bool) (minutenOhneMitteilung : Nat)
+    (mitteilungNachMinuten : Option Nat)
     (verkehrsmittel : AlternativVerkehrsmittel) : Ergebnis :=
   if erwarteteZielverspaetungMin < 60 then .nein
   else if einverstaendnisUnternehmen then .ja
-  else if optionenFristgerechtMitgeteilt then .nein
   else
-    let fristAbgelaufen : Bool :=
-      match lesart with
-      | .abHundertMinuten => minutenOhneMitteilung ≥ 100
-      | .nachAblaufVonHundertMinuten => minutenOhneMitteilung > 100
-    if !fristAbgelaufen then .nein
+    let fristVersaeumt : Bool :=
+      match mitteilungNachMinuten with
+      | none => true
+      | some m =>
+        match lesart with
+        | .abHundertMinuten => m ≥ 100
+        | .nachAblaufVonHundertMinuten => m > 100
+    if !fristVersaeumt then .nein
     else match verkehrsmittel with
       | .oeffentlicheEisenbahnOderBus => .ja
-      | .sonstigesVerkehrsmittel => .offen -- Art. 18 Abs. 3 UAbs. 3: günstigeres nationales Recht
+      | .sonstigesVerkehrsmittel => .nein
 
 /-- Art. 18 Abs. 3 UAbs. 2 Satz 2: Besteht ein unionsrechtlicher Kostenerstattungsanspruch nach der
     100-Minuten-Regel? Die unbestimmten Rechtsbegriffe „notwendige, angemessene und zumutbare
-    Kosten“ werden als `Option Bool` übergeben (`none` → `offen`). -/
+    Kosten“ werden als `Option Bool` übergeben (`none` → `offen`). Günstigeres nationales Recht nach
+    UAbs. 3 (z. B. Taxikosten) bleibt unberührt und ist nicht modelliert. -/
 def selbsthilfeKostenerstattungArt18Abs3 (lesart : Lesart100Minuten)
-    (erwarteteZielverspaetungMin : Nat) (optionenFristgerechtMitgeteilt : Bool)
-    (minutenOhneMitteilung : Nat) (verkehrsmittel : AlternativVerkehrsmittel)
+    (erwarteteZielverspaetungMin : Nat) (mitteilungNachMinuten : Option Nat)
+    (verkehrsmittel : AlternativVerkehrsmittel)
     (kostenNotwendigAngemessenZumutbar : Option Bool) : Ergebnis :=
   match selbsthilfeVertragArt18Abs3 lesart erwarteteZielverspaetungMin false
-      optionenFristgerechtMitgeteilt minutenOhneMitteilung verkehrsmittel with
+      mitteilungNachMinuten verkehrsmittel with
   | .nein => .nein
   | .offen => .offen
   | .ja =>
@@ -280,13 +299,18 @@ def anrechenbareVerspaetungMinuten (gesamtVerspaetungMin nachweislichAusserhalbE
 
 /-- Struktur der Fahrkarte für die Berechnungsgrundlage der Entschädigung nach Art. 19 Abs. 3. -/
 inductive FahrkartenPreisBasis where
-  /-- Einfache Fahrt: tatsächlich entrichteter voller Preis. -/
+  /-- Einfache Fahrt (Art. 19 Abs. 3 Satz 1): tatsächlich entrichteter voller Preis. -/
   | einzelfahrt (preisCent : Cent)
-  /-- Hin- und Rückfahrt mit ausgewiesenem Preis für die verspätete Teilstrecke. -/
+  /-- Hin- und Rückfahrt mit ausgewiesenem Preis für die verspätete Teilstrecke (Art. 19 Abs. 3
+      Satz 2). -/
   | hinUndRueckMitTeilstreckenpreis (teilstreckenPreisCent : Cent)
   /-- Hin- und Rückfahrt ohne Angabe der Einzelstreckenpreise: **Halbierungsregel** (Art. 19 Abs. 3
       Satz 3). -/
   | hinUndRueckOhneEinzelpreis (gesamtpreisCent : Cent)
+  /-- Sonstiger Beförderungsvertrag für zwei oder mehr aufeinanderfolgende Teilstrecken ohne
+      ausgewiesenen Teilstreckenpreis: anteilige Berechnung zum vollen Preis (Art. 19 Abs. 3 Satz 4,
+      bei gleichmäßiger Aufteilung auf `anzahlTeilstrecken`). -/
+  | sonstigerMehrstreckenvertrag (gesamtpreisCent : Cent) (anzahlTeilstrecken : Nat)
 deriving DecidableEq, Repr
 
 /-- Art. 19 Abs. 3: Maßgebliche Berechnungsgrundlage in Cent für die Verspätungsentschädigung. -/
@@ -294,22 +318,26 @@ def berechnungsBasisCent : FahrkartenPreisBasis → Cent
   | .einzelfahrt preis => preis
   | .hinUndRueckMitTeilstreckenpreis teil => teil
   | .hinUndRueckOhneEinzelpreis gesamt => gesamt / 2
+  | .sonstigerMehrstreckenvertrag gesamt teilstrecken => gesamt / teilstrecken
 
 /-- Art. 19 Abs. 1 und 3: Berechnet die Mindestentschädigung in Cent (ganzzahlig abgerundet). -/
 def mindestEntschaedigungCent (basis : FahrkartenPreisBasis)
     (anrechenbareVerspaetungMin : Nat) : Cent :=
   (berechnungsBasisCent basis * entschaedigungsSatzProzent anrechenbareVerspaetungMin) / 100
 
-/-- Art. 19 Abs. 2: Entschädigungsprüfung bei einer Zeitfahrkarte.
-    * Bei einer einzelnen Verspätung ab 60 Minuten gilt Art. 19 Abs. 1 (Grundsatz).
-    * Bei wiederholten Verspätungen oder Zugausfällen während der Gültigkeitsdauer besteht ein
-      Anspruch auf „angemessene Entschädigung gemäß den Entschädigungsbedingungen des
-      Eisenbahnunternehmens“ — die konkrete Höhe und das optionale Zusammenrechnen von Verspätungen
-      unter 60 Minuten hängen an den nicht modellierten Unternehmensbedingungen (`offen`). -/
+/-- Art. 19 Abs. 2: Entschädigungsprüfung dem Grunde nach bei einer Zeitfahrkarte.
+    * Bei einer einzelnen Verspätung ab 60 Minuten verweist Art. 19 Abs. 2 Satz 1 direkt auf Abs. 1
+      → Entschädigungsanspruch dem Grunde nach (`.ja`), auch wenn daneben wiederholte Verspätungen
+      auftraten.
+    * Unterhalb von 60 Minuten Einzelverspätung besteht bei wiederholten Verspätungen oder
+      Zugausfällen während der Gültigkeitsdauer ein Anspruch auf „angemessene Entschädigung gemäß
+      den Entschädigungsbedingungen des Eisenbahnunternehmens“ — die konkreten Schwellen und das
+      optionale Zusammenrechnen nach Satz 4 hängen an den nicht modellierten Unternehmensbedingungen
+      (`.offen`). -/
 def zeitfahrkarteEntschaedigung (wiederholteVerspaetungenOderAusfaelle : Bool)
     (einzelVerspaetungMin : Nat) : Ergebnis :=
-  if wiederholteVerspaetungenOderAusfaelle then .offen
-  else if einzelVerspaetungMin ≥ 60 then .ja
+  if einzelVerspaetungMin ≥ 60 then .ja
+  else if wiederholteVerspaetungenOderAusfaelle then .offen
   else .nein
 
 /-- Art. 19 Abs. 8 Satz 3: Ist ein vom Eisenbahnunternehmen festgelegter Mindestbetrag für die
@@ -325,9 +353,9 @@ def auszahlungUeberMindestbetrag (entschaedigungCent festgesetzterMindestbetragC
   entschaedigungCent ≥ wirksamerMindestbetrag
 
 /-- Art. 19 Abs. 7 Satz 1: Erfolgte die Zahlung der Entschädigung innerhalb von einem Monat nach
-    Einreichung des Antrags? -/
-def entschaedigungsZahlungsfristEingehalten (monateNachAntrag : Nat) : Bool :=
-  monateNachAntrag ≤ 1
+    Einreichung des Antrags (`⟨1, 0⟩` = fristgerecht, `⟨1, 1⟩` = verspätet)? -/
+def entschaedigungsZahlungsfristEingehalten (fristNachAntrag : VerstricheneFrist) : Bool :=
+  innerhalbMonate fristNachAntrag 1
 
 /-- Art. 19 Abs. 7 Sätze 2 und 3: Darf die Entschädigung nach Art. 19 in Form von Gutscheinen
     erfolgen? Anders als bei Art. 18 Abs. 5 genügt hier Flexibilität der Gutscheinbedingungen,
@@ -367,13 +395,18 @@ inductive VerspaetungsUrsache where
 deriving DecidableEq, Repr
 
 /-- Art. 19 Abs. 10: Ist das Eisenbahnunternehmen von der Zahlung einer Entschädigung befreit?
-    * `nachweisUndSorgfaltUnvermeidbar`: Kann das Unternehmen den Kausalzusammenhang nachweisen UND
-      (bei Buchst. a und c) dass es das Ereignis und seine Folgen trotz gebotener Sorgfalt nicht
-      vermeiden bzw. abwenden konnte? Wertungs- und Beweisfragen führen bei `none` zu `offen`.
-    * **Lesart zu Art. 19 Abs. 10 UAbs. 2:** Der Wortlaut von UAbs. 2 verweist auf „die Ausnahme nach
-      Unterabsatz 1 Buchstabe c“, während ErwG 37 allgemein festhält, dass Streiks des eigenen
-      Personals sowie Handlungen anderer Infrastruktur- oder Bahnhofsbetreiber „sich nicht auf die
-      Haftung für Verspätungen auswirken“ sollten. Da diese Ursachen zudem im Eisenbahnbetrieb
+    * `nachweisKausalitaet` / `sorgfaltUndUnvermeidbarkeitNachgewiesen`: Kann das Unternehmen den
+      Kausalzusammenhang nachweisen UND (bei Buchst. a und c) dass es das Ereignis und seine Folgen
+      trotz gebotener Sorgfalt nicht vermeiden bzw. abwenden konnte? Wertungs- und Beweisfragen
+      führen bei `none` zu `offen`.
+    * **Lesart zu Art. 19 Abs. 10 UAbs. 2 i. V. m. ErwG 37:** Art. 19 Abs. 10 UAbs. 2 nimmt Streiks
+      des eigenen Personals, Handlungen oder Unterlassungen anderer Unternehmen auf derselben
+      Eisenbahninfrastruktur sowie Handlungen oder Unterlassungen der Infrastruktur- und
+      Bahnhofsbetreiber ausdrücklich von Unterabsatz 1 Buchstabe c aus. ErwG 37 Satz 6 stellt
+      ergänzend klar, dass Streiks des Personals des Eisenbahnunternehmens sowie Handlungen oder
+      Unterlassungen anderer Eisenbahnbetreiber, die dieselbe Infrastruktur, denselben
+      Infrastrukturbetreiber oder dieselben Bahnhofsbetreiber nutzen, sich nicht auf die Haftung für
+      Verspätungen auswirken sollten. Da diese Ursachen zugleich innerhalb des Eisenbahnbetriebs
       liegen, scheidet auch Buchst. a aus — das Modell verneint eine Befreiung daher eindeutig
       (`.nein`). -/
 def unternehmenVonEntschaedigungBefreit (ursache : VerspaetungsUrsache)
@@ -397,8 +430,9 @@ def unternehmenVonEntschaedigungBefreit (ursache : VerspaetungsUrsache)
     | some true, some true => .ja
     | _, _ => .offen
 
-/-- Art. 19 Abs. 1, 3, 4, 8, 9 und 10: Besteht für eine Einzelfahrkarte oder Hin- und Rückfahrkarte
-    ein auszahlbarer unionsrechtlicher Entschädigungsanspruch?
+/-- Art. 19 Abs. 1, 3, 4, 8, 9 und 10: Besteht für eine Einzelfahrkarte, Hin- und Rückfahrkarte
+    oder einen sonstigen Mehrstreckenvertrag ein auszahlbarer unionsrechtlicher
+    Entschädigungsanspruch?
     Prüft: keine Erstattung nach Art. 18 (Abs. 1), keine Information vor Kauf (Abs. 9),
     anrechenbare Zielverspätung ≥ 60 Min. nach Abzug nachweislicher Nicht-EU-Verspätung (Abs. 1,
     Abs. 4, Abs. 9), Erreichen des zulässigen Mindestbetrags (≤ 400 Cent, Abs. 8) sowie das Fehlen
@@ -429,29 +463,28 @@ theorem art18_60_und_100_minuten_grenzen :
     wahlrechtArt18Ausgeloest (some 59) = .nein ∧
     wahlrechtArt18Ausgeloest (some 60) = .ja ∧
     wahlrechtArt18Ausgeloest none = .offen ∧
-    -- Art. 18 Abs. 2: Herabstufung nur als einzige Möglichkeit
-    herabstufungArt18Zulaessig false = false ∧
-    herabstufungArt18Zulaessig true = true ∧
-    -- Art. 18 Abs. 3: 100-Minuten-Regel in beiden Lesarten (99/100 und 100/101)
-    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false false 99 .oeffentlicheEisenbahnOderBus = .nein ∧
-    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false false 100 .oeffentlicheEisenbahnOderBus = .ja ∧
-    selbsthilfeVertragArt18Abs3 .nachAblaufVonHundertMinuten 60 false false 100 .oeffentlicheEisenbahnOderBus = .nein ∧
-    selbsthilfeVertragArt18Abs3 .nachAblaufVonHundertMinuten 60 false false 101 .oeffentlicheEisenbahnOderBus = .ja ∧
-    -- Unter 60 Min. Zielverspätung kein Selbsthilferecht trotz 100 Min.
-    selbsthilfeVertragArt18Abs3 .abHundertMinuten 59 false false 120 .oeffentlicheEisenbahnOderBus = .nein ∧
-    -- Sonstiges Verkehrsmittel (z. B. Taxi) ohne Einverständnis: nationales Recht (UAbs. 3) → offen
-    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false false 100 .sonstigesVerkehrsmittel = .offen ∧
+    -- Art. 18 Abs. 3: 100-Minuten-Regel in beiden Lesarten (99/100, 100/101 und none)
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false (some 99) .oeffentlicheEisenbahnOderBus = .nein ∧
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false (some 100) .oeffentlicheEisenbahnOderBus = .ja ∧
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false none .oeffentlicheEisenbahnOderBus = .ja ∧
+    selbsthilfeVertragArt18Abs3 .nachAblaufVonHundertMinuten 60 false (some 100) .oeffentlicheEisenbahnOderBus = .nein ∧
+    selbsthilfeVertragArt18Abs3 .nachAblaufVonHundertMinuten 60 false (some 101) .oeffentlicheEisenbahnOderBus = .ja ∧
+    selbsthilfeVertragArt18Abs3 .nachAblaufVonHundertMinuten 60 false none .oeffentlicheEisenbahnOderBus = .ja ∧
+    -- Unter 60 Min. Zielverspätung kein Selbsthilferecht trotz ausbleibender Mitteilung
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 59 false none .oeffentlicheEisenbahnOderBus = .nein ∧
+    -- Sonstiges Verkehrsmittel (z. B. Taxi) ohne Einverständnis: unionsrechtlich nach UAbs. 2 .nein
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false (some 100) .sonstigesVerkehrsmittel = .nein ∧
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 false none .sonstigesVerkehrsmittel = .nein ∧
     -- Mit Einverständnis (UAbs. 1) auch für sonstiges Verkehrsmittel zulässig
-    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 true false 10 .sonstigesVerkehrsmittel = .ja ∧
-    -- Kostenerstattung hängt an „notwendig, angemessen und zumutbar“ → offen bei none
-    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 false 100 .oeffentlicheEisenbahnOderBus none = .offen ∧
-    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 false 100 .oeffentlicheEisenbahnOderBus (some true) = .ja ∧
-    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 false 100 .oeffentlicheEisenbahnOderBus (some false) = .nein ∧
-    -- Art. 18 Abs. 5: 30-Tage-Frist (30 vs. 31) und Gutschein-Einverständnis
+    selbsthilfeVertragArt18Abs3 .abHundertMinuten 60 true (some 10) .sonstigesVerkehrsmittel = .ja ∧
+    -- Kostenerstattung hängt an „notwendig, angemessen und zumutbar“ → offen bei none; Taxi .nein
+    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 (some 100) .oeffentlicheEisenbahnOderBus none = .offen ∧
+    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 (some 100) .oeffentlicheEisenbahnOderBus (some true) = .ja ∧
+    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 (some 100) .oeffentlicheEisenbahnOderBus (some false) = .nein ∧
+    selbsthilfeKostenerstattungArt18Abs3 .abHundertMinuten 60 (some 100) .sonstigesVerkehrsmittel (some true) = .nein ∧
+    -- Art. 18 Abs. 5: 30-Tage-Frist (30 vs. 31)
     erstattungsfristArt18Eingehalten 30 = true ∧
-    erstattungsfristArt18Eingehalten 31 = false ∧
-    erstattungAlsGutscheinZulaessig true true = true ∧
-    erstattungAlsGutscheinZulaessig true false = false := by
+    erstattungsfristArt18Eingehalten 31 = false := by
   decide
 
 theorem art19_stufen_halbierung_und_4eur_grenzen :
@@ -460,14 +493,17 @@ theorem art19_stufen_halbierung_und_4eur_grenzen :
     entschaedigungsSatzProzent 60 = 25 ∧
     entschaedigungsSatzProzent 119 = 25 ∧
     entschaedigungsSatzProzent 120 = 50 ∧
-    -- Art. 19 Abs. 3: Hin- und Rückfahrkarte ohne Einzelpreis → Halbierungsregel
+    -- Art. 19 Abs. 3: Einzelfahrt, Hin- und Rückfahrt (Halbierungsregel), sonstiger Mehrstreckenvertrag
     berechnungsBasisCent (.einzelfahrt 10000) = 10000 ∧
     berechnungsBasisCent (.hinUndRueckOhneEinzelpreis 10000) = 5000 ∧
     berechnungsBasisCent (.hinUndRueckMitTeilstreckenpreis 6000) = 6000 ∧
+    berechnungsBasisCent (.sonstigerMehrstreckenvertrag 12000 3) = 4000 ∧
     mindestEntschaedigungCent (.hinUndRueckOhneEinzelpreis 10000) 60 = 1250 ∧
     mindestEntschaedigungCent (.hinUndRueckOhneEinzelpreis 10000) 120 = 2500 ∧
-    -- Art. 19 Abs. 2: Zeitfahrkarte bei wiederholten Verspätungen → offen
-    zeitfahrkarteEntschaedigung true 30 = .offen ∧
+    mindestEntschaedigungCent (.sonstigerMehrstreckenvertrag 12000 3) 60 = 1000 ∧
+    -- Art. 19 Abs. 2: Zeitfahrkarte — ab 60 Min. Einzelverspätung stets .ja, darunter bei Wiederholung .offen
+    zeitfahrkarteEntschaedigung true 59 = .offen ∧
+    zeitfahrkarteEntschaedigung true 60 = .ja ∧
     zeitfahrkarteEntschaedigung false 59 = .nein ∧
     zeitfahrkarteEntschaedigung false 60 = .ja ∧
     -- Art. 19 Abs. 8: 4-EUR-Höchstschwelle (400 vs. 401 Cent) und Auszahlungsgrenze (399 vs. 400 Cent)
@@ -477,11 +513,10 @@ theorem art19_stufen_halbierung_und_4eur_grenzen :
     auszahlungUeberMindestbetrag 400 400 = true ∧
     -- Überhöhter unternehmensseitiger Mindestbetrag (500 Cent) wird bei 400 Cent gedeckelt
     auszahlungUeberMindestbetrag 400 500 = true ∧
-    -- Art. 19 Abs. 7: 1-Monats-Frist (1 vs. 2) und Geldwahlrecht
-    entschaedigungsZahlungsfristEingehalten 1 = true ∧
-    entschaedigungsZahlungsfristEingehalten 2 = false ∧
-    entschaedigungAlsGutscheinZulaessig true false = true ∧
-    entschaedigungAlsGutscheinZulaessig true true = false := by
+    -- Art. 19 Abs. 7: exakte 1-Monats-Frist (⟨1, 0⟩ vs. ⟨1, 1⟩)
+    entschaedigungsZahlungsfristEingehalten ⟨0, 30⟩ = true ∧
+    entschaedigungsZahlungsfristEingehalten ⟨1, 0⟩ = true ∧
+    entschaedigungsZahlungsfristEingehalten ⟨1, 1⟩ = false := by
   decide
 
 theorem art19_ausnahmen_streik_und_gesamtanspruch :
@@ -511,6 +546,21 @@ theorem art19_ausnahmen_streik_und_gesamtanspruch :
     entschaedigungsAnspruchArt19 (.einzelfahrt 4000) false false 100 40 400 .betriebsintern none none = .ja := by
   decide
 
+-- Definitionssätze zu Art. 18 Abs. 2, Abs. 5 und Art. 19 Abs. 7 --
+
+theorem herabstufung_und_gutschein_definition :
+    herabstufungArt18Zulaessig false = false ∧
+    herabstufungArt18Zulaessig true = true ∧
+    erstattungAlsGutscheinZulaessig true true = true ∧
+    erstattungAlsGutscheinZulaessig true false = false ∧
+    erstattungAlsGutscheinZulaessig false true = false ∧
+    entschaedigungAlsGutscheinZulaessig true false = true ∧
+    entschaedigungAlsGutscheinZulaessig true true = false ∧
+    entschaedigungAlsGutscheinZulaessig false false = false := by
+  decide
+
+-- Allquantifizierte Struktursätze --
+
 /-- Art. 19 Abs. 10 UAbs. 2: Ein Streik des eigenen Personals befreit unabhängig von Beweis- und
     Sorgfaltsvortrag niemals von der Entschädigungspflicht. -/
 theorem streik_eigenes_personal_nie_befreit (k s : Option Bool) :
@@ -522,5 +572,11 @@ theorem auszahlung_ab_400_cent_immer (e m : Cent) (h : e ≥ 400) :
     auszahlungUeberMindestbetrag e m = true := by
   simp only [auszahlungUeberMindestbetrag, decide_eq_true_eq]
   exact Nat.le_trans (Nat.min_le_right m 400) h
+
+/-- Art. 19 Abs. 3 Sätze 3 und 4: Ein sonstiger Mehrstreckenvertrag mit zwei Teilstrecken ergibt
+    dieselbe Berechnungsgrundlage wie die Halbierungsregel für Hin- und Rückfahrkarten. -/
+theorem mehrstreckenvertrag_zwei_teilstrecken_halbierung (g : Cent) :
+    berechnungsBasisCent (.sonstigerMehrstreckenvertrag g 2) =
+      berechnungsBasisCent (.hinUndRueckOhneEinzelpreis g) := rfl
 
 end EuLawLean.Bahn
