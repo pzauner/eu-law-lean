@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **137 verifizierte Befunde** über alle 28 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 106 · `W1`: 28; `B1`: 111 Lean-bewiesen, `B2`: 26 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **144 verifizierte Befunde** über alle 29 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 113 · `W1`: 28; `B1`: 118 Lean-bewiesen, `B2`: 26 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-124](BEFUNDE.md#eu-bef-124) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-131](BEFUNDE.md#eu-bef-131) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -55,6 +55,8 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **137 verifizierte Be
 | Geoblocking-Verordnung (VO (EU) 2018/302) | Erstfassung (`32018R0302`) | Art. 1–11 (Geltung inkl. Endnutzer-B2B & Art. 1 Abs. 6 Rom-I-/Brüssel-Ia-Schnittstelle, Online-Benutzeroberflächen Art. 3, Waren/elektronische Dienste/physische Dienste Art. 4 & Urheberrechtsausnahme, Zahlungs-Nichtdiskriminierung Art. 5, Passivverkaufsverbot Art. 6 & VO 330/2010 vs. VO 2022/720, Durchsetzung/B2C-Asymmetrie Art. 7–10, Stichtage Art. 11) |
 
 | Data Governance Act (VO (EU) 2022/868) | Konsolidierte Fassung 3. 6. 2022 inkl. Berichtigung L 90204 (`02022R0868-20220603`) & Erstfassung (`32022R0868`) | Art. 1–6, 9–12, 14–15, 17–22, 24, 27–28, 31, 34, 37–38 (Weiterverwendung öffentlicher Daten, Ausschließlichkeitsgrenzen Art. 4 & Altverträge, Datenvermittlungsdienste inkl. Art. 12 Buchst. a vs. ErwG 33 & Gütesiegel Art. 11 Abs. 9, Datenaltruismus, Drittlandszugriffe inkl. Art. 31 Abs. 4 DE-Negation & Brücke zu Data Act Art. 32, Sanktionslücken Kapitel II) |
+
+| P2B-Verordnung (VO (EU) 2019/1150) | Erstfassung (`32019R1150`) | Art. 1–12, 14–15, 19 (Online-Vermittlungsdienste & Suchmaschinen, AGB-Transparenz/Nichtigkeit Art. 3 inkl. 15-Tage-Kündigungsparadoxon, Einschränkung/Beendigung Art. 4 & DSA Art. 17, Ranking & Datenzugang Art. 5–10 vs. DMA/Data Act, Beschwerdesystem/Mediation Art. 11–12 & KMU-Regel, repräsentative Verbände Art. 14) |
 
 Laufende Erweiterungen und Vertiefungen stehen als Draft-PRs oder Issues im Repo.
 
