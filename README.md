@@ -19,9 +19,9 @@ Contributions in German or English are welcome.
 | Richtlinie über gemeinsame Vorschriften zur Förderung der Reparatur von Waren (EU) 2024/1799 | ABl. L 2024/1799 vom 10. 7. 2024 | Art. 1 Abs. 2–3, Art. 4 Abs. 1–3, 5 (Formular), Art. 5 Abs. 1, 3, 6–7 & Anhang II (Reparaturpflicht), Art. 6, Art. 7 Abs. 2–3, 5, Art. 9 Abs. 3, Art. 14 Abs. 1–2, Art. 16 Nr. 2 (Art. 10 Abs. 2a, 5a RL 2019/771), Art. 22, 24 |
 | Verpackungsverordnung / PPWR (EU) 2025/40 | ABl. L 2025/40 vom 22. 1. 2025 | Art. 5 Abs. 4–5 (Stoffe/PFAS), Art. 6 & Anhang II Tab. 3 (Recyclingstufen), Art. 7 (Rezyklat), Art. 10 Abs. 1, Art. 24–25 & Anhang V (Leerraum, Einwegformate), Art. 29, 32–33 (Wiederverwendung/Take-away), Art. 50 (Pfand), Art. 70 Abs. 3–4, Art. 71 |
 | Fluggastrechte-VO (EG) Nr. 261/2004 | ABl. L 46 vom 17. 2. 2004 | Art. 2–3 (Geltungsbereich, EWR/CH offen), Art. 4 (Nichtbeförderung), Art. 5 (Annullierung, DE vs. EN/FR-Sprachfassung, Abs. 2–3), Art. 6 (Verspätung, Sturgeon-Auslegung), Art. 7 (250/400/600 EUR, Kürzung), Art. 8–10 (Erstattung, Betreuung, Herabstufung), Art. 12, 14 Abs. 2, 15 |
+| Umweltinformations-RL 2003/4/EG | ABl. L 41 vom 14. 2. 2003 | Art. 2–3 (Umweltinformation, Behördenbegriff inkl. Judikative/Legislative, Direktwirkung, Fristen, Formabweichung), Art. 4–6 (Ablehnungsgründe, Emissionsklausel, Teilzugang, Gebühren, zweistufiger Rechtsschutz), Art. 12 |
 
-Als Nächstes geplant: Umweltinformations-RL (`RL 2003/4/EG`), Fahrgastrechte
-(`VO (EU) 2021/782`, `VO (EU) 181/2011`, `VO (EU) 1177/2010`),
+Als Nächstes geplant: Fahrgastrechte (`VO (EU) 2021/782`, `VO (EU) 181/2011`, `VO (EU) 1177/2010`),
 Pauschalreisen (`RL (EU) 2015/2302`), sowie AI Act (`VO (EU) 2024/1689`), Data Act
 (`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
