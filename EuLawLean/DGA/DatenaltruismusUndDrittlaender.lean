@@ -11,16 +11,22 @@ Erwägungsgründe aus Erstfassung `32022R0868`).
 Schnittstelle zum Data Act / Datenverordnung (VO (EU) 2023/2854, `02023R2854-20231222`) über
 `EuLawLean.DataAct.CloudWechsel` (einschließlich `EuLawLean.DataAct.DatenzugangUndKMU`).
 
-Sprachfassungs- und Berichtigungshinweis zu **Art. 31 Abs. 4 DGA**:
-* Im verbindlichen deutschen Text sowohl der Erstfassung `32022R0868` als auch der konsolidierten
-  Fassung `02022R0868-20220603` (die Berichtigung ABl. L 90204 vom 21. 12. 2023 korrigierte allein
-  Art. 36) lautet Art. 31 Abs. 4: *„Sind die in Absatz 2 oder 3 festgelegten Bedingungen **nicht**
-  erfüllt, so überträgt … nur die auf das Ersuchen hin zulässige Mindestmenge an Daten.“*
-* Die englische Fassung (*„If the conditions laid down in paragraph 2 or 3 **are met**“*), die
-  französische Fassung (*„Si les conditions prévues par le paragraphe 2 ou 3 **sont réunies**“*)
-  sowie die spiegelbildliche Vorschrift des **Art. 32 Abs. 4 Data Act** (*„Sind die Voraussetzungen
-  nach Absatz 2 oder Absatz 3 **erfüllt**“*) besagen das exakte logische Gegenteil. Beide Lesarten
-  werden hier nebeneinander über `LesartArt31Abs4` modelliert und im Kernel kontrastiert.
+Sprachfassungs- und Berichtigungshinweis zu **Art. 31 Abs. 3 und Abs. 4 DGA**:
+* **Art. 31 Abs. 4 (Negationsfehler im deutschen Text):** Im deutschen Text sowohl der Erstfassung
+  `32022R0868` als auch der konsolidierten Fassung `02022R0868-20220603` (die Berichtigung
+  ABl. L 90204 vom 21. 12. 2023 korrigierte allein Art. 36) lautet Art. 31 Abs. 4: *„Sind die in
+  Absatz 2 oder 3 festgelegten Bedingungen **nicht** erfüllt, so überträgt … nur die auf das
+  Ersuchen hin zulässige Mindestmenge an Daten.“* Die englische Fassung (*„If the conditions laid
+  down in paragraph 2 or 3 **are met**“*), die französische Fassung (*„Si les conditions prévues
+  par le paragraphe 2 ou 3 **sont réunies**“*) sowie **Art. 32 Abs. 4 Data Act** (*„Sind die
+  Voraussetzungen nach Absatz 2 oder Absatz 3 **erfüllt**“*) besagen das exakte Gegenteil.
+  `LesartArt31Abs4.wortlautDE` dokumentiert diesen offensichtlichen Text- oder Übersetzungsfehler als
+  nicht tragfähigen Textbefund (nach ständiger EuGH-Rechtsprechung zur einheitlichen Auslegung,
+  vgl. C-449/93 *Rockfon*, Rn. 28, unhaltbar und selbstwidersprüchlich zu Art. 31 Abs. 3 „nur dann“).
+* **Art. 31 Abs. 3 (Kollisionsschwelle DE vs. EN/FR):** Während die deutsche Fassung erst bei einer
+  sicheren Kollision greift (*„in Widerspruch … bringen würde“*), lösen die englische (*„would risk
+  putting … in conflict“*) und französische (*„risque de mettre … en conflit“*) Fassung die
+  Schutzsperre bereits bei einem **Kollisionsrisiko** aus (`LesartKollisionsschwelleArt31Abs3`).
 
 Modelliert:
 * **Art. 2 Nr. 16, Art. 16–22 und Art. 24 (Anerkannte datenaltruistische Organisationen)**:
@@ -32,8 +38,10 @@ Modelliert:
     (Buchst. d — im formal bewiesenen Kontrast zur zwingend **gesonderten juristischen Person**
     nach Art. 12 Buchst. a!) sowie Einhaltung des Regelwerks nach Art. 22 Abs. 1 (spätestens
     18 Monate nach Inkrafttreten der delegierten Rechtsakte).
-  - Eintragungsverfahren nach **Art. 19**: **12-Wochen-Eintragungsfrist** ab vollständigem Antrag
-    mit unionsweiter Geltung (Abs. 5) und **14-Tage-Änderungsmeldepflicht** (Abs. 7).
+  - Eintragungsverfahren nach **Art. 19**: **12-Wochen-Eintragungsfrist** ab Eingang des Antrags
+    auf Registrierung (nach Übermittlung aller nach Abs. 4 erforderlichen Informationen und
+    positiver Bewertung nach Art. 18) mit unionsweiter Geltung (Abs. 5) und
+    **14-Tage-Änderungsmeldepflicht** (Abs. 7).
   - Transparenz- und Berichtspflichten (**Art. 20**: Aufzeichnungen nach Abs. 1 Buchst. a–d und
     jährlicher Tätigkeitsbericht nach Abs. 2 Buchst. a–e), besondere Schutzpflichten (**Art. 21**:
     Vorabinformation, Zweckbindung, Verbot irreführender Vermarktung, Einwilligungs- und
@@ -46,18 +54,23 @@ Modelliert:
     (Abs. 2), hilfsweise strenge kumulative Drei-Stufen-Prüfung des Drittlandsrechtssystems bei
     Rechtskollision (Abs. 3 Buchst. a–c: Begründung/Verhältnismäßigkeit/Bestimmtheit, gerichtliche
     Überprüfung des Einwands, Befugnis zur Berücksichtigung der unions- oder mitgliedstaatlich
-    geschützten Interessen).
+    geschützten Interessen); klare Trennung zwischen `bedingungenArt31Abs2Oder3Erfuellt` und der
+    Zulässigkeit einer freiwilligen Übertragung ohne Rechtskollision
+    (`freiwilligeUebertragungArt31Zulaessig`).
   - Formale Modellierung und Divergenzbeweise für:
-    1. **DE-Negationsumkehr in Art. 31 Abs. 4** (`wortlautDE` vs. `systematischENFR` und Abgleich
-       mit Art. 32 Abs. 4 Data Act);
-    2. **Fehlender Behördenkonsultations- und 1-Monats-Ablehnungsmechanismus im DGA** gegenüber
-       Art. 32 Abs. 3 UAbs. 2 Data Act (inkl. Pflichtkonsultation bei nationaler Sicherheit und
-       Verteidigung im Data Act);
-    3. **Enge Vorab-Unterrichtungspflicht in Art. 31 Abs. 5 DGA**: Wortlaut erfasst nur Ersuchen
+    1. **DE-Negationsumkehr in Art. 31 Abs. 4** (`wortlautDE` als unhaltbarer Textbefund vs.
+       `systematischENFR`, Selbstwiderspruch zu Art. 31 Abs. 3 „nur dann“ und Kernabgleich mit
+       Art. 32 Abs. 4 Data Act);
+    2. **DE-vs.-EN/FR-Kollisionsschwelle in Art. 31 Abs. 3** (`enFrKollisionsrisiko` vs.
+       `deSichereKollision`);
+    3. **Fehlender Behördenkonsultations- und 1-Monats-Ablehnungsmechanismus im DGA** gegenüber
+       Art. 32 Abs. 3 UAbs. 2 Data Act (bei ausgelöstem Kollisionsrisiko, inkl. Pflichtkonsultation
+       bei nationaler Sicherheit und Verteidigung im Data Act);
+    4. **Enge Vorab-Unterrichtungspflicht in Art. 31 Abs. 5 DGA**: Wortlaut erfasst nur Ersuchen
        einer „Verwaltungsbehörde eines Drittlands“, nicht unmittelbare Gerichtsentscheidungen
        eines Drittlands (trotz Einbeziehung von Gerichten in Abs. 2 und 3), mit
        Strafverfolgungsausnahme;
-    4. **Zeitlicher Vorlauf**: Art. 31 DGA gilt bereits ab `20230924` (Art. 38 DGA), Art. 32 Data
+    5. **Zeitlicher Vorlauf**: Art. 31 DGA gilt bereits ab `20230924` (Art. 38 DGA), Art. 32 Data
        Act erst ab `20250912` (`DataAct.geltungAllgemein`).
 * **Art. 27, Art. 28, Art. 34 und Art. 38**:
   - Beschwerderecht natürlicher und juristischer Personen samt Unterrichtungs- und
@@ -66,8 +79,9 @@ Modelliert:
     19 und 24 im Behörden-Mitgliedstaat sowie Rechtsschutz bei Untätigkeit (Art. 28).
   - Sanktionsrahmen (Art. 34): Nachweis der abschließenden fünf Sanktionstatbestände in Art. 34
     Abs. 1 im Kontrast zu den nicht sanktionsbewehrten Kapitel-II-Behördenpflichten (Art. 4,
-    Art. 5 Abs. 1–10, Art. 6, Art. 9) sowie Art. 19 Abs. 7; Fehlen unionsweiter
-    Bußgeldobergrenzen (ErwG 55).
+    Art. 5 Abs. 1–10, Art. 6, Art. 9); die Änderungsmeldepflicht nach Art. 19 Abs. 7 wird hingegen
+    aufsichtsrechtlich über Bezeichnungsentzug und Registerstreichung (Art. 24 Abs. 3–5)
+    durchgesetzt; Fehlen unionsweiter Bußgeldobergrenzen (ErwG 55).
 
 Nicht modelliert:
 * Ausgestaltung nationaler Datenaltruismus-Strategien (Art. 16), Inhalt künftiger delegierter
@@ -284,8 +298,8 @@ def dataAct_art32_5 : Zitat := zitat "02023R2854-20231222" "Art. 32 Abs. 5"
 
 /-! ## Anerkannte datenaltruistische Organisationen (Art. 17–22, Art. 24) -/
 
-/-- Höchstfrist für die behördliche Eintragung ab Eingang eines vollständigen Antrags in Wochen
-    (Art. 19 Abs. 5). -/
+/-- Höchstfrist für die behördliche Eintragung in Wochen: „innerhalb von 12 Wochen nach Eingang
+    des Antrags auf Registrierung“ (Art. 19 Abs. 5). -/
 def eintragungsFristArt19Abs5Wochen : Nat := 12
 
 /-- Meldefrist für Änderungen der Eintragungsangaben in Tagen (Art. 19 Abs. 7). -/
@@ -353,8 +367,10 @@ def eintragungsfaehigArt18 (p : DatenaltruismusProfilArt18) : Ergebnis :=
   else
     optionZuErgebnis p.rechtspersoenlichkeitAllgemeinesInteresse
 
-/-- Art. 19 Abs. 5: Hat die Registrierungsbehörde die Eintragung fristgerecht innerhalb von
-    12 Wochen nach Eingang des vollständigen Antrags vorgenommen? -/
+/-- Art. 19 Abs. 5: Hat die Registrierungsbehörde — nachdem die Einrichtung alle erforderlichen
+    Informationen gemäß Abs. 4 übermittelt hat und die Behörde die Erfüllung des Art. 18
+    festgestellt hat — die Eintragung fristgerecht innerhalb von 12 Wochen nach Eingang des
+    Antrags auf Registrierung vorgenommen? -/
 def eintragungArt19Abs5Fristgerecht (antragVollstaendig anforderungenArt18Erfuellt : Bool)
     (wochenSeitAntrag : Nat) : Ergebnis :=
   if !antragVollstaendig || !anforderungenArt18Erfuellt then
@@ -434,6 +450,43 @@ inductive DrittlandsUrheber where
   | verwaltungsbehoerdeDrittland
 deriving DecidableEq, Repr
 
+/-- Grad einer drohenden Rechtskollision mit Unions- oder Mitgliedstaatsrecht bei Befolgung eines
+    Drittlands-Herausgabeverlangens (relevant für die Sprachfassungsabweichung in Art. 31 Abs. 3
+    DGA: DE „in Widerspruch … bringen würde“ vs. EN „would risk putting“ / FR „risque de mettre“). -/
+inductive KollisionsgradArt31 where
+  /-- Weder sichere Kollision noch Kollisionsrisiko gegenüber Unions- oder Mitgliedstaatsrecht. -/
+  | keineKollision
+  /-- Es besteht ein ernsthaftes Risiko eines Widerspruchs („would risk putting“ / „risque de
+      mettre“), ohne dass eine sichere Kollision feststeht. -/
+  | kollisionsrisiko
+  /-- Die Befolgung bringt den Adressaten sicher in Widerspruch zum Unions- oder
+      Mitgliedstaatsrecht („in Widerspruch … bringen würde“). -/
+  | sichereKollision
+deriving DecidableEq, Repr
+
+/-- **Lesarten zur Kollisionsschwelle in Art. 31 Abs. 3 DGA (Sprachfassungsabweichung DE vs. EN/FR):**
+    * `enFrKollisionsrisiko`: Folgt der englischen (*„would risk putting … in conflict“*) und
+      französischen (*„risque de mettre … en conflit“*) Fassung — bereits ein **Kollisionsrisiko**
+      löst die Schutzsperre und die kumulative Drei-Stufen-Prüfung des Art. 31 Abs. 3 Buchst. a–c
+      aus.
+    * `deSichereKollision`: Folgt dem engeren deutschen Wortlaut (*„in Widerspruch … bringen
+      würde“*) — erst eine **sichere Kollision** löst Abs. 3 aus; bei bloßem Kollisionsrisiko
+      greift Abs. 3 noch nicht. -/
+inductive LesartKollisionsschwelleArt31Abs3 where
+  | enFrKollisionsrisiko
+  | deSichereKollision
+deriving DecidableEq, Repr
+
+/-- Löst der `KollisionsgradArt31` unter der gewählten `LesartKollisionsschwelleArt31Abs3` die
+    Kollisionsschwelle des Art. 31 Abs. 3 aus? -/
+def kollisionsschwelleArt31Abs3Ausgeloest (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (grad : KollisionsgradArt31) : Bool :=
+  match schwelle, grad with
+  | _, .keineKollision => false
+  | _, .sichereKollision => true
+  | .enFrKollisionsrisiko, .kollisionsrisiko => true
+  | .deSichereKollision, .kollisionsrisiko => false
+
 /-- Sachverhalt eines staatlichen Drittlands-Zugangs- oder Übertragungsverlangens für in der Union
     gespeicherte nicht-personenbezogene Daten (gemeinsamer Kern von Art. 31 DGA und Art. 32
     Data Act). -/
@@ -444,10 +497,10 @@ structure DrittlandsZugangsVerlangen where
       befindlichen völkerrechtlichen Übereinkunft (z. B. Rechtshilfeabkommen) zwischen ersuchendem
       Drittland und Union oder Mitgliedstaat? -/
   voelkerrechtlicheUebereinkunftInKraft : Bool
-  /-- Art. 31 Abs. 3 DGA / Art. 32 Abs. 3 Data Act: Würde die Befolgung den Adressaten in
-      Widerspruch zum Unionsrecht oder zum nationalen Recht des betreffenden Mitgliedstaats
-      bringen? -/
-  kollisionMitUnionsOderNationalrecht : Bool
+  /-- Art. 31 Abs. 3 DGA / Art. 32 Abs. 3 Data Act: Besteht keine Kollision, ein Kollisionsrisiko
+      (EN „would risk putting“ / FR „risque de mettre“) oder eine sichere Kollision (DE „in
+      Widerspruch … bringen würde“) mit Unions- oder Mitgliedstaatsrecht? -/
+  kollisionsgrad : KollisionsgradArt31
   /-- Abs. 3 Buchst. a: Schreibt das Drittlandsrecht Begründung, Verhältnismäßigkeit und
       hinreichende Bestimmtheit vor? -/
   drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit : Option Bool
@@ -463,56 +516,92 @@ structure DrittlandsZugangsVerlangen where
   strafverfolgungGeheimhaltungErforderlich : Bool
 deriving DecidableEq, Repr
 
-/-- Gemeinsame materielle Prüfung der Zulässigkeit einer Übertragung oder Zugangsgewährung nach
-    Art. 31 Abs. 2–3 DGA (und spiegelbildlich Art. 32 Abs. 2–3 UAbs. 1 Data Act):
-    * Besteht eine in Kraft befindliche völkerrechtliche Übereinkunft (Abs. 2), ist die
-      Anerkennung/Vollstreckung zulässig (`.ja`).
-    * Besteht keine solche Übereinkunft und löst die Befolgung eine Rechtskollision aus, ist die
-      Übertragung nur zulässig, wenn alle drei Kriterien des Abs. 3 Buchst. a, b und c kumulativ
-      erfüllt sind.
-    * Besteht keine Übereinkunft und keine Kollision mit Unions- oder Mitgliedstaatsrecht, sperrt
-      Abs. 3 nicht (`.ja` bzgl. der Kollisionssperre; Anerkennung/Vollstreckung richtet sich dann
-      nach Abs. 2, bleibt also ohne Übereinkunft ausgeschlossen). -/
-def drittlandsZugangZulaessigArt31Abs2_3 (v : DrittlandsZugangsVerlangen) : Ergebnis :=
+/-- Prüft, ob die besonderen Anerkennungs-, Vollstreckungs- bzw. Übertragungsbedingungen nach
+    **Art. 31 Abs. 2 oder Abs. 3 DGA** (und spiegelbildlich der Kern von Art. 32 Abs. 2 oder
+    Abs. 3 UAbs. 1 Data Act) erfüllt sind:
+    * Besteht eine in Kraft befindliche völkerrechtliche Übereinkunft (Abs. 2), sind die
+      Bedingungen des Abs. 2 erfüllt (`.ja`).
+    * Besteht keine solche Übereinkunft und löst der Sachverhalt die Kollisionsschwelle des
+      Abs. 3 (unter `schwelle`) aus, sind die Bedingungen des Abs. 3 nur erfüllt, wenn alle drei
+      Kriterien der Buchst. a, b und c kumulativ vorliegen.
+    * Besteht **weder** eine völkerrechtliche Übereinkunft **noch** eine nach Abs. 3 ausgelöste
+      Kollision, sind die besonderen Anerkennungs- und Vollstreckungsbedingungen der Abs. 2 und 3
+      **nicht** erfüllt (`.nein`) — die Entscheidung wird nach Abs. 2 nicht anerkannt/vollstreckbar,
+      und Abs. 3 ist nicht ausgelöst. Die davon zu trennende Zulässigkeit einer freiwilligen
+      Übertragung ohne Rechtskollision prüft `freiwilligeUebertragungArt31Zulaessig`. -/
+def bedingungenArt31Abs2Oder3Erfuellt (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen) : Ergebnis :=
   if v.voelkerrechtlicheUebereinkunftInKraft then
     .ja
-  else if !v.kollisionMitUnionsOderNationalrecht then
+  else if !kollisionsschwelleArt31Abs3Ausgeloest schwelle v.kollisionsgrad then
     .nein
   else
     undErgebnis (optionZuErgebnis v.drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit)
       (undErgebnis (optionZuErgebnis v.drittlandGerichtlicheUeberpruefungEinwand)
         (optionZuErgebnis v.drittlandGerichtBefugtInteressenZuBeruecksichtigen))
 
+/-- Art. 31 Abs. 1 und 3 DGA: Prüft, ob eine (auch freiwillige) Übertragung oder Zugangsgewährung
+    nach Art. 31 zulässig ist (d. h. nicht an der Kollisionssperre des Art. 31 Abs. 1/3 scheitert):
+    * Mit völkerrechtlicher Übereinkunft (Abs. 2): zulässig (`.ja`).
+    * Ohne Übereinkunft und **ohne** ausgelöste Kollisionsschwelle nach Abs. 3: Art. 31 Abs. 1/3
+      sperrt eine freiwillige Übertragung (vorbehaltlich sonstiger vertraglicher/gesetzlicher
+      Pflichten) **nicht** (`.ja`).
+    * Ohne Übereinkunft und **mit** ausgelöster Kollisionsschwelle nach Abs. 3: „nur dann“
+      zulässig, wenn alle drei Kriterien der Buchst. a–c kumulativ erfüllt sind. -/
+def freiwilligeUebertragungArt31Zulaessig (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen) : Ergebnis :=
+  if v.voelkerrechtlicheUebereinkunftInKraft then
+    .ja
+  else if !kollisionsschwelleArt31Abs3Ausgeloest schwelle v.kollisionsgrad then
+    .ja
+  else
+    undErgebnis (optionZuErgebnis v.drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit)
+      (undErgebnis (optionZuErgebnis v.drittlandGerichtlicheUeberpruefungEinwand)
+        (optionZuErgebnis v.drittlandGerichtBefugtInteressenZuBeruecksichtigen))
+
 /-- **Lesarten zur Sprachfassungsabweichung in Art. 31 Abs. 4 DGA**:
-    * `wortlautDE`: Folgt dem wörtlichen deutschen Text (`02022R0868-20220603` und `32022R0868`):
-      *„Sind die in Absatz 2 oder 3 festgelegten Bedingungen **nicht** erfüllt, so überträgt …
-      nur die … zulässige Mindestmenge an Daten.“*
-    * `systematischENFR`: Folgt der englischen (*„are met“*) und französischen (*„sont réunies“*)
-      Fassung sowie der Systematik von Art. 31 Abs. 2–3 DGA und dem wortgleichen Art. 32 Abs. 4
-      Data Act (*„Sind die Voraussetzungen nach Absatz 2 oder Absatz 3 erfüllt“*). -/
+    * `wortlautDE`: Dokumentiert den fehlerhaften wörtlichen deutschen Text (`02022R0868-20220603`
+      und `32022R0868`: *„Sind die in Absatz 2 oder 3 festgelegten Bedingungen **nicht** erfüllt,
+      so überträgt … nur die … zulässige Mindestmenge an Daten.“*).
+      **Keine tragfähige Auslegungslesart:** Nach ständiger EuGH-Rechtsprechung zur einheitlichen
+      Auslegung unionsrechtlicher Sprachfassungen (vgl. EuGH, Rs. C-449/93, *Rockfon*, Rn. 28) darf
+      eine einzelne abweichende Sprachfassung nicht isoliert maßgeblich sein; zudem steht der
+      wörtliche deutsche Text in direktem Selbstwiderspruch zum strikten Übertragungsverbot „nur
+      dann“ des Art. 31 Abs. 3 (s. `art31_4_wortlaut_de_widerspruch_zu_abs3`). Die Variante dient
+      ausschließlich dem formalen Nachweis des Text- oder Übersetzungsfehlers.
+    * `systematischENFR`: Verbindliche unionsrechtskonforme Auslegung gemäß der englischen
+      (*„are met“*) und französischen (*„sont réunies“*) Fassung, der Systematik des Art. 31
+      Abs. 2–3 DGA sowie Art. 32 Abs. 4 Data Act (*„Sind die Voraussetzungen nach Absatz 2 oder
+      Absatz 3 erfüllt“*). -/
 inductive LesartArt31Abs4 where
   | wortlautDE
   | systematischENFR
 deriving DecidableEq, Repr
 
 /-- Art. 31 Abs. 4 DGA: Greift die Mindestmengen-Übertragungspflicht (Bereitstellung nur der
-    vertretbar zulässigen Mindestmenge an Daten) unter der gewählten Lesart? -/
-def mindestmengenUebertragungArt31Abs4 (lesart : LesartArt31Abs4)
-    (v : DrittlandsZugangsVerlangen) : Ergebnis :=
-  let bedingungen := drittlandsZugangZulaessigArt31Abs2_3 v
+    vertretbar zulässigen Mindestmenge an Daten) unter der gewählten Kollisionsschwellen- und
+    Abs.-4-Lesart? -/
+def mindestmengenUebertragungArt31Abs4 (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (lesart : LesartArt31Abs4) (v : DrittlandsZugangsVerlangen) : Ergebnis :=
+  let bedingungen := bedingungenArt31Abs2Oder3Erfuellt schwelle v
   match lesart with
   | .systematischENFR => bedingungen
   | .wortlautDE => nichtErgebnis bedingungen
 
-/-- Art. 32 Abs. 4 Data Act (`02023R2854-20231222`): Spiegelbildliche Mindestmengen-Regel für
-    Anbieter von Datenverarbeitungsdiensten (ab `DataAct.geltungAllgemein = 20250912`).
+/-- Art. 32 Abs. 4 Data Act (`02023R2854-20231222`): Kernauslöser der Mindestmengen-Regel für
+    Anbieter von Datenverarbeitungsdiensten (ab `DataAct.geltungAllgemein = 20250912`) auf Basis
+    der Voraussetzungen nach Abs. 2 oder Abs. 3 UAbs. 1.
     Der deutsche Wortlaut des Data Act sagt korrekt „Sind die Voraussetzungen nach Absatz 2 oder
-    Absatz 3 **erfüllt**“ (ohne Negationsfehler). -/
-def mindestmengenUebertragungDataActArt32Abs4 (v : DrittlandsZugangsVerlangen) : Ergebnis :=
+    Absatz 3 **erfüllt**“ (ohne Negationsfehler). Abgrenzung: Art. 32 Abs. 4 Data Act verweist
+    darüber hinaus zusätzlich auf die angemessene Auslegung durch die nach Abs. 3 UAbs. 2
+    konsultierte nationale Stelle oder Behörde sowie das dortige Ablehnungsrecht (gesondert
+    modelliert über `ablehnungsrechtNachBehoerdenkonsultationDataAct`). -/
+def mindestmengenUebertragungDataActArt32Abs4 (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen) : Ergebnis :=
   if !DataAct.dataActAllgemeinGeltend v.stichtag then
     .nein
   else
-    drittlandsZugangZulaessigArt31Abs2_3 v
+    bedingungenArt31Abs2Oder3Erfuellt schwelle v
 
 /-- Zusatzdaten für den behördlichen Konsultations- und 1-Monats-Ablehnungsmechanismus des
     Art. 32 Abs. 3 UAbs. 2 Data Act (den Art. 31 DGA NICHT kennt!). -/
@@ -532,20 +621,24 @@ deriving DecidableEq, Repr
 
 /-- Art. 32 Abs. 3 UAbs. 2 Data Act: Gewährt das Unionsrecht dem Adressaten ein ausdrückliches
     behördliches Konsultations- und Ablehnungsrecht (inkl. 1-Monats-Frist bei Schweigen der
-    Behörde)? -/
+    Behörde)? Setzt zwingend das Eingreifen von Abs. 3 voraus: keine Übereinkunft nach Abs. 2
+    **und** mindestens ein Kollisionsrisiko (`kollisionsgrad ≠ .keineKollision`). -/
 def ablehnungsrechtNachBehoerdenkonsultationDataAct (v : DrittlandsZugangsVerlangen)
     (k : BehoerdenKonsultationDataActArt32) : Bool :=
   DataAct.dataActAllgemeinGeltend v.stichtag &&
   !v.voelkerrechtlicheUebereinkunftInKraft &&
+  kollisionsschwelleArt31Abs3Ausgeloest .enFrKollisionsrisiko v.kollisionsgrad &&
   k.nationaleStelleKonsultiert &&
   (decide (k.volleMonateOhneAntwort ≥ 1) || k.stellungnahmeVerneintVoraussetzungen)
 
 /-- Art. 32 Abs. 3 UAbs. 2 Satz 3 Data Act: Besteht eine *zwingende* Pflicht zur Konsultation der
-    nationalen Behörde wegen nationaler Sicherheits- oder Verteidigungsinteressen? -/
+    nationalen Behörde wegen nationaler Sicherheits- oder Verteidigungsinteressen (innerhalb des
+    Anwendungsbereichs des Abs. 3, also ohne Übereinkunft und bei mindestens Kollisionsrisiko)? -/
 def pflichtkonsultationNationaleSicherheitDataAct (v : DrittlandsZugangsVerlangen)
     (k : BehoerdenKonsultationDataActArt32) : Bool :=
   DataAct.dataActAllgemeinGeltend v.stichtag &&
   !v.voelkerrechtlicheUebereinkunftInKraft &&
+  kollisionsschwelleArt31Abs3Ausgeloest .enFrKollisionsrisiko v.kollisionsgrad &&
   k.nationaleSicherheitOderVerteidigungBetroffen
 
 /-- Art. 31 Abs. 3 DGA enthält im Gegensatz zu Art. 32 Abs. 3 UAbs. 2 Data Act KEIN gesetzliches
@@ -632,14 +725,12 @@ inductive VerstossKategorieDGA where
   /-- Art. 9 Abs. 1: Überschreitung der 2-Monats-Entscheidungsfrist durch öffentliche Stellen
       (nicht in Art. 34 Abs. 1 aufgeführt!). -/
   | entscheidungsfristArt9
-  /-- Art. 19 Abs. 7: Verspätete 14-Tage-Änderungsmeldung einer anerkannten datenaltruistischen
-      Organisation (Art. 19 fehlt in der Aufzählung „Artikeln 18, 20, 21 und 22“ in Art. 34
-      Abs. 1!). -/
-  | aenderungsmeldungAltruismusArt19Abs7
 deriving DecidableEq, Repr
 
 /-- Art. 34 Abs. 1: Verpflichtet der DGA die Mitgliedstaaten, für diese Verstoßkategorie wirksame,
-    verhältnismäßige und abschreckende Sanktionen vorzusehen? -/
+    verhältnismäßige und abschreckende Sanktionen vorzusehen?
+    Hinweis: Verstöße gegen Art. 19 Abs. 7 (14-Tage-Änderungsmeldung) unterliegen dem
+    aufsichtsrechtlichen Bezeichnungsentzug und der Registerstreichung nach Art. 24 Abs. 3–5. -/
 def sanktionspflichtArt34Abs1 : VerstossKategorieDGA → Bool
   | .drittlandsuebertragungArt5Abs14
   | .drittlandsuebertragungArt31
@@ -649,8 +740,7 @@ def sanktionspflichtArt34Abs1 : VerstossKategorieDGA → Bool
   | .ausschliesslichkeitArt4
   | .weiterverwendungBedingungenArt5Abs1Bis10
   | .gebuehrenArt6
-  | .entscheidungsfristArt9
-  | .aenderungsmeldungAltruismusArt19Abs7 => false
+  | .entscheidungsfristArt9 => false
 
 /-- Art. 34: Legt der DGA unionsweit harmonisierte Bußgeldobergrenzen fest (im Unterschied etwa
     zu DSGVO Art. 83, DMA Art. 30 oder DSA Art. 52)? Stets `false` (vgl. ErwG 55). -/
@@ -736,45 +826,147 @@ theorem art20_21_harte_pflichten (p : PflichtenAnerkannteAltruismusOrg)
     altruismusPflichtenArt20_21Konform p = .nein := by
   rcases h with h | h | h <;> simp [altruismusPflichtenArt20_21Konform, h]
 
+/-- **Art. 31 Abs. 1–3 DGA: Trennung zwischen Anerkennungs- und Vollstreckungsbedingungen und
+    freiwilliger Übertragung ohne Rechtskollision:**
+    Besteht weder eine völkerrechtliche Übereinkunft noch eine Rechtskollision (`.keineKollision`),
+    sind die besonderen Anerkennungs- und Vollstreckungsbedingungen des Art. 31 Abs. 2–3 nicht
+    erfüllt (`.nein`), während Art. 31 Abs. 1/3 einer freiwilligen Übertragung nicht entgegensteht
+    (`.ja`). -/
+theorem art31_2_3_freiwillige_uebertragung_ohne_kollision
+    (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen)
+    (hKeineUebereinkunft : v.voelkerrechtlicheUebereinkunftInKraft = false)
+    (hKeineKollision : v.kollisionsgrad = .keineKollision) :
+    bedingungenArt31Abs2Oder3Erfuellt schwelle v = .nein ∧
+    freiwilligeUebertragungArt31Zulaessig schwelle v = .ja := by
+  simp [bedingungenArt31Abs2Oder3Erfuellt, freiwilligeUebertragungArt31Zulaessig,
+        kollisionsschwelleArt31Abs3Ausgeloest, hKeineUebereinkunft, hKeineKollision]
+
+/-- **Sprachfassungsabweichung zur Kollisionsschwelle in Art. 31 Abs. 3 DGA (DE vs. EN/FR):**
+    Bei bloßem **Kollisionsrisiko** (`.kollisionsrisiko`, ohne völkerrechtliche Übereinkunft)
+    divergieren die englische/französische Fassung (*„would risk putting“* / *„risque de mettre“*,
+    `.enFrKollisionsrisiko`) und der engere deutsche Wortlaut (*„in Widerspruch … bringen würde“*,
+    `.deSichereKollision`) in beiden Richtungen:
+    * Scheitern die Drittlandskriterien (Buchst. a–c), sperrt EN/FR die Übertragung (`.nein`),
+      während der deutsche Wortlaut Abs. 3 gar nicht erst auslöst (`.ja`).
+    * Sind die Drittlandskriterien (Buchst. a–c) erfüllt, bejaht EN/FR das Eingreifen und die
+      Erfüllung des Abs. 3 (`.ja`, samt Mindestmengen-Regel des Abs. 4), während der deutsche
+      Wortlaut Abs. 3 nicht auslöst (`.nein`). -/
+theorem art31_3_kollisionsrisiko_divergenz :
+    let vRisikoFehltC : DrittlandsZugangsVerlangen := {
+      stichtag := 20260115
+      urheber := .verwaltungsbehoerdeDrittland
+      voelkerrechtlicheUebereinkunftInKraft := false
+      kollisionsgrad := .kollisionsrisiko
+      drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit := some true
+      drittlandGerichtlicheUeberpruefungEinwand := some true
+      drittlandGerichtBefugtInteressenZuBeruecksichtigen := some false
+      strafverfolgungGeheimhaltungErforderlich := false
+    }
+    let vRisikoErfuelltABC : DrittlandsZugangsVerlangen := {
+      vRisikoFehltC with drittlandGerichtBefugtInteressenZuBeruecksichtigen := some true
+    }
+    freiwilligeUebertragungArt31Zulaessig .enFrKollisionsrisiko vRisikoFehltC = .nein ∧
+    freiwilligeUebertragungArt31Zulaessig .deSichereKollision vRisikoFehltC = .ja ∧
+    bedingungenArt31Abs2Oder3Erfuellt .enFrKollisionsrisiko vRisikoErfuelltABC = .ja ∧
+    bedingungenArt31Abs2Oder3Erfuellt .deSichereKollision vRisikoErfuelltABC = .nein := by
+  decide
+
 /-- **Sprachfassungsabweichung (Negationsumkehr) Art. 31 Abs. 4 DE vs. EN/FR:**
     * Wenn die Bedingungen nach Art. 31 Abs. 2 oder 3 **nicht** erfüllt sind (`.nein`), verbietet
-      die systematische EN/FR-Lesart jede Mindestmengen-Übertragung (`.nein`), während der
-      deutsche Wortlaut („nicht erfüllt“) paradoxerweise `.ja` auslöst.
+      die verbindliche systematische EN/FR-Lesart jede Mindestmengen-Übertragung (`.nein`), während
+      der fehlerhafte deutsche Wortlaut („nicht erfüllt“) paradoxerweise `.ja` auslöst.
     * Wenn die Bedingungen **erfüllt** sind (`.ja`), wendet EN/FR die Mindestmengen-Regel an
       (`.ja`), während der wörtliche deutsche Text sie ausschließt (`.nein`). -/
-theorem art31_4_de_vs_enfr_negationsumkehr (v : DrittlandsZugangsVerlangen) :
-    (drittlandsZugangZulaessigArt31Abs2_3 v = .nein →
-      mindestmengenUebertragungArt31Abs4 .systematischENFR v = .nein ∧
-      mindestmengenUebertragungArt31Abs4 .wortlautDE v = .ja) ∧
-    (drittlandsZugangZulaessigArt31Abs2_3 v = .ja →
-      mindestmengenUebertragungArt31Abs4 .systematischENFR v = .ja ∧
-      mindestmengenUebertragungArt31Abs4 .wortlautDE v = .nein) := by
+theorem art31_4_de_vs_enfr_negationsumkehr
+    (schwelle : LesartKollisionsschwelleArt31Abs3) (v : DrittlandsZugangsVerlangen) :
+    (bedingungenArt31Abs2Oder3Erfuellt schwelle v = .nein →
+      mindestmengenUebertragungArt31Abs4 schwelle .systematischENFR v = .nein ∧
+      mindestmengenUebertragungArt31Abs4 schwelle .wortlautDE v = .ja) ∧
+    (bedingungenArt31Abs2Oder3Erfuellt schwelle v = .ja →
+      mindestmengenUebertragungArt31Abs4 schwelle .systematischENFR v = .ja ∧
+      mindestmengenUebertragungArt31Abs4 schwelle .wortlautDE v = .nein) := by
   constructor <;> intro h <;> simp [mindestmengenUebertragungArt31Abs4, h, nichtErgebnis]
 
-/-- **Brücke zu `EuLawLean.DataAct` (Art. 31 Abs. 4 DGA vs. Art. 32 Abs. 4 Data Act):**
-    Ab dem allgemeinen Geltungsbeginn des Data Act (`20250912`) stimmt Art. 32 Abs. 4 Data Act
-    exakt mit der systematischen EN/FR-Lesart des Art. 31 Abs. 4 DGA überein — und widerspricht
-    bei geklärter Zulässigkeitslage dem wörtlichen deutschen Text des Art. 31 Abs. 4 DGA. -/
-theorem bruecke_art31_4_dga_vs_art32_4_data_act (v : DrittlandsZugangsVerlangen)
+/-- **Selbstwiderspruch des wörtlichen deutschen Textes in Art. 31 Abs. 4 zu Art. 31 Abs. 3
+    („nur dann“) — Unhaltbarkeit von `wortlautDE` (vgl. EuGH, Rs. C-449/93, *Rockfon*, Rn. 28):**
+    Besteht ohne völkerrechtliche Übereinkunft eine sichere Rechtskollision und scheitert
+    mindestens eines der kumulativen Kriterien des Art. 31 Abs. 3 Buchst. a–c, verbietet Art. 31
+    Abs. 3 („nur dann“) jede Übertragung (`.nein`), während der wörtliche deutsche Text des Art. 31
+    Abs. 4 (`wortlautDE`) dennoch eine (Mindestmengen-)Übertragung anordnet (`.ja`). Die
+    systematische EN/FR-Lesart vermeidet diesen Widerspruch (`.nein`). -/
+theorem art31_4_wortlaut_de_widerspruch_zu_abs3
+    (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen)
+    (hKeineUebereinkunft : v.voelkerrechtlicheUebereinkunftInKraft = false)
+    (hKollision : v.kollisionsgrad = .sichereKollision)
+    (hFehltKriterium :
+      v.drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit = some false ∨
+      v.drittlandGerichtlicheUeberpruefungEinwand = some false ∨
+      v.drittlandGerichtBefugtInteressenZuBeruecksichtigen = some false) :
+    freiwilligeUebertragungArt31Zulaessig schwelle v = .nein ∧
+    bedingungenArt31Abs2Oder3Erfuellt schwelle v = .nein ∧
+    mindestmengenUebertragungArt31Abs4 schwelle .systematischENFR v = .nein ∧
+    mindestmengenUebertragungArt31Abs4 schwelle .wortlautDE v = .ja := by
+  have hUndNeinR : ∀ x : Ergebnis, undErgebnis x .nein = .nein := by
+    intro x; cases x <;> rfl
+  have hUndNeinL : ∀ y : Ergebnis, undErgebnis .nein y = .nein := by
+    intro y; cases y <;> rfl
+  have hBed : bedingungenArt31Abs2Oder3Erfuellt schwelle v = .nein := by
+    unfold bedingungenArt31Abs2Oder3Erfuellt
+    rcases hFehltKriterium with h | h | h <;>
+      simp [hKeineUebereinkunft, hKollision, kollisionsschwelleArt31Abs3Ausgeloest, h,
+            optionZuErgebnis, hUndNeinR, hUndNeinL]
+  have hFrei : freiwilligeUebertragungArt31Zulaessig schwelle v = .nein := by
+    unfold freiwilligeUebertragungArt31Zulaessig
+    rcases hFehltKriterium with h | h | h <;>
+      simp [hKeineUebereinkunft, hKollision, kollisionsschwelleArt31Abs3Ausgeloest, h,
+            optionZuErgebnis, hUndNeinR, hUndNeinL]
+  refine ⟨hFrei, hBed, ?_, ?_⟩ <;> simp [mindestmengenUebertragungArt31Abs4, hBed, nichtErgebnis]
+
+/-- **Brücke zu `EuLawLean.DataAct` (Kernauslöser Art. 31 Abs. 4 DGA vs. Art. 32 Abs. 4 Data Act):**
+    Ab dem allgemeinen Geltungsbeginn des Data Act (`20250912`) stimmt der materielle Kernauslöser
+    des Art. 32 Abs. 4 Data Act (Voraussetzungen nach Abs. 2 oder Abs. 3 UAbs. 1) exakt mit der
+    systematischen EN/FR-Lesart des Art. 31 Abs. 4 DGA überein — und widerspricht bei geklärter
+    Bedingungslage dem fehlerhaften wörtlichen deutschen Text des Art. 31 Abs. 4 DGA.
+    Abgrenzung: Über diesen gemeinsamen Kern hinaus verweist Art. 32 Abs. 4 Data Act zusätzlich auf
+    die angemessene Auslegung durch die nach Art. 32 Abs. 3 UAbs. 2 konsultierte nationale Stelle
+    oder Behörde und steht im Verbund mit dem dortigen Ablehnungsrecht (s. gesondert
+    `bruecke_art31_dga_vs_art32_data_act_konsultation_und_1_monat`). -/
+theorem bruecke_art31_4_dga_vs_art32_4_data_act
+    (schwelle : LesartKollisionsschwelleArt31Abs3)
+    (v : DrittlandsZugangsVerlangen)
     (hDataActGilt : v.stichtag ≥ DataAct.geltungAllgemein) :
-    mindestmengenUebertragungDataActArt32Abs4 v =
-      mindestmengenUebertragungArt31Abs4 .systematischENFR v := by
+    mindestmengenUebertragungDataActArt32Abs4 schwelle v =
+      mindestmengenUebertragungArt31Abs4 schwelle .systematischENFR v := by
   have hG : DataAct.dataActAllgemeinGeltend v.stichtag = true := by
     unfold DataAct.dataActAllgemeinGeltend
     exact decide_eq_true hDataActGilt
   simp [mindestmengenUebertragungDataActArt32Abs4, mindestmengenUebertragungArt31Abs4, hG]
 
-/-- **Brücke zu `EuLawLean.DataAct` (Konsultations- und 1-Monats-Ablehnungsdivergenz):**
-    Während Art. 32 Abs. 3 UAbs. 2 Data Act ab `20250912` bei fehlender Übereinkunft eine
-    Behördenkonsultation (bei nationaler Sicherheit/Verteidigung sogar zwingend) und nach `≥ 1`
-    Monat ohne Antwort ein gesetzliches Ablehnungsrecht gewährt (`0` Monate → `false`, `1` Monat →
-    `true`), fehlt ein solches Verfahren in Art. 31 DGA vollständig (`false`). -/
+/-- Art. 32 Abs. 3 UAbs. 2 Data Act: Ohne Kollisionsrisiko (`kollisionsgrad = .keineKollision`)
+    greift weder das behördliche Ablehnungsrecht noch die Pflichtkonsultation nach Abs. 3 UAbs. 2. -/
+theorem data_act_art32_ablehnungsrecht_erfordert_kollisionsrisiko
+    (v : DrittlandsZugangsVerlangen) (k : BehoerdenKonsultationDataActArt32)
+    (hKeineKollision : v.kollisionsgrad = .keineKollision) :
+    ablehnungsrechtNachBehoerdenkonsultationDataAct v k = false ∧
+    pflichtkonsultationNationaleSicherheitDataAct v k = false := by
+  simp [ablehnungsrechtNachBehoerdenkonsultationDataAct,
+        pflichtkonsultationNationaleSicherheitDataAct,
+        kollisionsschwelleArt31Abs3Ausgeloest, hKeineKollision]
+
+/-- **Brücke zu `EuLawLean.DataAct` (Konsultations- und 1-Monats-Ablehnungsmechanismus):**
+    Art. 32 Abs. 3 UAbs. 2 Data Act gewährt ab `20250912` bei fehlender Übereinkunft und
+    ausgelöstem Kollisionsrisiko eine Behördenkonsultation (bei nationaler Sicherheit/Verteidigung
+    zwingend) sowie nach `≥ 1` Monat ohne Antwort ein gesetzliches Ablehnungsrecht (`0` Monate →
+    `false`, `1` Monat → `true`; ohne Kollisionsrisiko → `false`), während Art. 31 DGA kein
+    entsprechendes Konsultations- und Ablehnungsverfahren kennt. -/
 theorem bruecke_art31_dga_vs_art32_data_act_konsultation_und_1_monat :
     let v : DrittlandsZugangsVerlangen := {
       stichtag := 20260115
       urheber := .verwaltungsbehoerdeDrittland
       voelkerrechtlicheUebereinkunftInKraft := false
-      kollisionMitUnionsOderNationalrecht := true
+      kollisionsgrad := .sichereKollision
       drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit := some true
       drittlandGerichtlicheUeberpruefungEinwand := some true
       drittlandGerichtBefugtInteressenZuBeruecksichtigen := some true
@@ -782,10 +974,10 @@ theorem bruecke_art31_dga_vs_art32_data_act_konsultation_und_1_monat :
     }
     let k0 : BehoerdenKonsultationDataActArt32 := ⟨true, true, 0, false⟩
     let k1 : BehoerdenKonsultationDataActArt32 := ⟨true, true, 1, false⟩
-    dgaKenntBehoerdenkonsultationArt31 = false ∧
     pflichtkonsultationNationaleSicherheitDataAct v k0 = true ∧
     ablehnungsrechtNachBehoerdenkonsultationDataAct v k0 = false ∧
-    ablehnungsrechtNachBehoerdenkonsultationDataAct v k1 = true := by
+    ablehnungsrechtNachBehoerdenkonsultationDataAct v k1 = true ∧
+    ablehnungsrechtNachBehoerdenkonsultationDataAct { v with kollisionsgrad := .keineKollision } k1 = false := by
   decide
 
 /-- **Zeitlicher Vorlauf DGA vs. Data Act (`20230924` vs. `20250912`):**
@@ -808,7 +1000,7 @@ theorem art31_5_asymmetrie_verwaltungsbehoerde_vs_gericht :
       stichtag := 20250101
       urheber := .verwaltungsbehoerdeDrittland
       voelkerrechtlicheUebereinkunftInKraft := true
-      kollisionMitUnionsOderNationalrecht := false
+      kollisionsgrad := .keineKollision
       drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit := none
       drittlandGerichtlicheUeberpruefungEinwand := none
       drittlandGerichtBefugtInteressenZuBeruecksichtigen := none
@@ -838,8 +1030,10 @@ theorem art27_28_rechtsschutz_abstufung :
 /-- **Sanktionskatalog-Lücke Art. 34 Abs. 1:**
     Die unionsrechtliche Sanktionspflicht erfasst die fünf enumerierten Pflichten (Art. 5 Abs. 14,
     Art. 31, Art. 11, Art. 12 sowie Art. 18, 20, 21, 22), lässt aber Verstöße öffentlicher Stellen
-    gegen Kapitel II (Art. 4, Art. 5 Abs. 1–10, Art. 6, Art. 9) sowie die 14-Tage-Änderungsmeldung
-    nach Art. 19 Abs. 7 aus. -/
+    gegen Kapitel II (Art. 4, Art. 5 Abs. 1–10, Art. 6, Art. 9) aus.
+    (Verstöße anerkannter datenaltruistischer Organisationen gegen Art. 19 Abs. 7 werden hingegen
+    aufsichtsrechtlich über den Bezeichnungsentzug und die Registerstreichung nach Art. 24 Abs. 3–5
+    durchgesetzt.) -/
 theorem art34_1_sanktionskatalog_luecke :
     sanktionspflichtArt34Abs1 .drittlandsuebertragungArt5Abs14 = true ∧
     sanktionspflichtArt34Abs1 .drittlandsuebertragungArt31 = true ∧
@@ -849,19 +1043,18 @@ theorem art34_1_sanktionskatalog_luecke :
     sanktionspflichtArt34Abs1 .ausschliesslichkeitArt4 = false ∧
     sanktionspflichtArt34Abs1 .weiterverwendungBedingungenArt5Abs1Bis10 = false ∧
     sanktionspflichtArt34Abs1 .gebuehrenArt6 = false ∧
-    sanktionspflichtArt34Abs1 .entscheidungsfristArt9 = false ∧
-    sanktionspflichtArt34Abs1 .aenderungsmeldungAltruismusArt19Abs7 = false ∧
-    dgaHatUnionsweiteBussgeldobergrenze = false := by
+    sanktionspflichtArt34Abs1 .entscheidungsfristArt9 = false := by
   decide
 
 /-- Gegenprobe: Art. 17 Abs. 2 & Art. 24 Abs. 5 — nach Widerruf entfällt die Label-Berechtigung;
-    Art. 31 Abs. 3 — fehlt eines der drei Drittlandskriterien, ist der Zugang unzulässig (`.nein`). -/
+    Art. 31 Abs. 3 — fehlt eines der drei Drittlandskriterien, sind die Bedingungen des Art. 31
+    Abs. 2–3 nicht erfüllt (`.nein`). -/
 theorem gegenprobe_altruismus_und_art31_drittland :
     let vFehltC : DrittlandsZugangsVerlangen := {
       stichtag := 20260101
       urheber := .gerichtDrittland
       voelkerrechtlicheUebereinkunftInKraft := false
-      kollisionMitUnionsOderNationalrecht := true
+      kollisionsgrad := .sichereKollision
       drittlandBegruendungVerhaeltnismaessigkeitBestimmtheit := some true
       drittlandGerichtlicheUeberpruefungEinwand := some true
       drittlandGerichtBefugtInteressenZuBeruecksichtigen := some false
@@ -874,8 +1067,8 @@ theorem gegenprobe_altruismus_und_art31_drittland :
     }
     altruismusLabelZulaessigArt17Abs2 true false = true ∧
     altruismusLabelZulaessigArt17Abs2 true true = false ∧
-    drittlandsZugangZulaessigArt31Abs2_3 vFehltC = .nein ∧
-    drittlandsZugangZulaessigArt31Abs2_3 vOffenB = .offen := by
+    bedingungenArt31Abs2Oder3Erfuellt .enFrKollisionsrisiko vFehltC = .nein ∧
+    bedingungenArt31Abs2Oder3Erfuellt .enFrKollisionsrisiko vOffenB = .offen := by
   decide
 
 end EuLawLean.DGA

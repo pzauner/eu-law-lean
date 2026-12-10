@@ -48,11 +48,13 @@ Modelliert:
   - Grundsätzliches Verbot von Ausschließlichkeitsvereinbarungen (Abs. 1); enge Ausnahme im
     allgemeinen Interesse (Abs. 2–3), gedeckelt auf **höchstens 12 Monate** mit zwingend
     identischer Vertragsdauer (Abs. 4) und Internet-Veröffentlichung samt Begründung (Abs. 5).
-  - Übergangsregelung für Altvereinbarungen **vor dem 23. Juni 2022** (Abs. 6): Beendigung zum
-    Vertragsende, spätestens aber **zum 24. Dezember 2024** (30 Monate ab Inkrafttreten, ErwG 14).
-  - Formaler Nachweis der **15-Monats-Übergangslücke**: Vereinbarungen, die zwischen Inkrafttreten
-    (`20220623`) und Geltungsbeginn (`20230924`) geschlossen wurden, genießen ab dem 24. September
-    2023 keinen Bestandsschutz nach Art. 4 Abs. 6.
+  - Übergangsregelung für Altvereinbarungen **vor dem 23. Juni 2022**, welche die Bedingungen der
+    Abs. 2 und 3 **nicht** erfüllen (Abs. 6): Beendigung zum Vertragsende, spätestens aber **zum
+    24. Dezember 2024** (30 Monate ab Inkrafttreten, ErwG 14).
+  - Formaler Nachweis der **15-Monats-Übergangslücke** (Vereinbarungen zwischen `20220623` und
+    `20230924` genießen ab dem 24. September 2023 keinen Bestandsschutz nach Art. 4 Abs. 6) sowie
+    der offenen Rechtsfrage für **Altvereinbarungen vor dem 23. Juni 2022, die Abs. 2–3 erfüllen,
+    aber länger als 12 Monate laufen** (`LesartAltvertragArt4Abs2Bis3`).
 * **Art. 5 Abs. 2–8 & Art. 6 Abs. 1–5**:
   - Weiterverwendungsbedingungen (Nichtdiskriminierung, Transparenz, Verhältnismäßigkeit,
     objektive Rechtfertigung, keine Wettbewerbsbehinderung), Schutzmaßnahmen nach Abs. 3
@@ -62,10 +64,11 @@ Modelliert:
     Datenbankherstellerrecht** nach Art. 7 Abs. 1 RL 96/9/EG durch öffentliche Stellen (Abs. 7).
   - Gebührengrundsätze (Art. 6): fakultative Gebührenerhebung, strikte **Kostenobergrenze** nach
     den sechs abschließenden Kostenpositionen des Abs. 5, Diskriminierungsfreiheit bei
-    Online-Zahlung (Abs. 3) und Anreizpflicht für Forschung, KMU und Start-ups (Abs. 4).
+    Online-Zahlung (Abs. 3) sowie gesondert geprüfte strukturelle Anreizpflicht für Forschung, KMU
+    und Start-ups (Abs. 4).
 * **Art. 9 Abs. 1–2**:
   - Entscheidungsfrist von **2 Monaten** ab Antragseingang (vorbehaltlich kürzerer nationaler
-    Fristen), einmalige Verlängerung um **höchstens 30 Tage** bei außergewöhnlich umfangreichen
+    Fristen), Verlängerung um insgesamt **höchstens 30 Tage** bei außergewöhnlich umfangreichen
     und komplexen Anträgen mit Begründung und „möglichst bald“-Mitteilung — im ausdrücklichen
     Kontrast zur harten 1-Monats-Unterrichtungsfrist des `EuLawLean.DSGVO.art12FristEingehalten`.
   - Wirksamer Rechtsbehelfsanspruch direkt betroffener natürlicher und juristischer Personen im
@@ -431,8 +434,9 @@ inductive StellenTypKapitelII where
   | oeffentlicheStelle
   /-- Art. 3 Abs. 2 Buchst. a i. V. m. Art. 2 Nr. 19: Öffentliches Unternehmen (ausgenommen). -/
   | oeffentlichesUnternehmen
-  /-- Art. 3 Abs. 2 Buchst. b: Öffentlich-rechtliche Rundfunkanstalt oder Zweigstelle im
-      öffentlichen Sendeauftrag (ausgenommen). -/
+  /-- Art. 3 Abs. 2 Buchst. b: Öffentlich-rechtliche Rundfunkanstalt oder deren Zweigstelle —
+      von Kapitel II nur ausgenommen, soweit die Daten „der Wahrnehmung eines öffentlichen
+      Sendeauftrags dienen“ (`dientOeffentlichemSendeauftrag = true`). -/
   | oeffentlichRechtlicherRundfunk
   /-- Art. 3 Abs. 2 Buchst. c: Kultur- oder Bildungseinrichtung (ausgenommen). -/
   | kulturOderBildungseinrichtung
@@ -445,6 +449,10 @@ deriving DecidableEq, Repr
 structure KapitelIIAnwendungsfall where
   stichtag : DatumZahl
   stelle : StellenTypKapitelII
+  /-- Art. 3 Abs. 2 Buchst. b: Dienen die Daten (bei öffentlich-rechtlichen Rundfunkanstalten und
+      ihren Zweigstellen oder anderen Stellen und deren Zweigstellen) der Wahrnehmung eines
+      öffentlichen Sendeauftrags? Nur bei `true` greift die Bereichsausnahme des Buchst. b. -/
+  dientOeffentlichemSendeauftrag : Bool
   schutzgrund : SchutzgrundArt3Abs1
   /-- Bei `personenbezogeneDaten` (Art. 3 Abs. 1 Buchst. d): Fallen die Daten in den
       Anwendungsbereich der Open-Data-Richtlinie (EU) 2019/1024? (`some true` schließt Kapitel II
@@ -462,27 +470,36 @@ structure KapitelIIAnwendungsfall where
 deriving DecidableEq, Repr
 
 /-- Prüft, ob Kapitel II (Weiterverwendung geschützter öffentlicher Daten) auf den Sachverhalt
-    anwendbar ist (Art. 38, Art. 2 Nr. 2, Art. 3 Abs. 1 und 2). -/
+    anwendbar ist (Art. 38, Art. 2 Nr. 2, Art. 3 Abs. 1 und 2).
+    Insbesondere schließt Art. 3 Abs. 2 Buchst. b Daten öffentlich-rechtlicher Rundfunkanstalten
+    (oder anderer Stellen) nur aus, soweit sie der Wahrnehmung eines öffentlichen Sendeauftrags
+    dienen (`dientOeffentlichemSendeauftrag = true`). -/
 def kapitelIIAnwendbar (f : KapitelIIAnwendungsfall) : Ergebnis :=
   if !dgaZeitlichAnwendbar f.stichtag then
     .nein
-  else if f.stelle != .oeffentlicheStelle then
-    .nein
-  else if f.schutzSicherheitOderVerteidigung || f.austauschZwischenOeffentlichenStellenImAuftrag then
-    .nein
   else
-    let schutzPasst : Ergebnis :=
-      match f.schutzgrund with
-      | .keinSchutzgrundArt3Abs1 => .nein
-      | .geschaeftlicheGeheimhaltung
-      | .statistischeGeheimhaltung
-      | .geistigesEigentumDritter => .ja
-      | .personenbezogeneDaten =>
-        match f.inAnwendungsbereichOpenDataRL with
-        | some true => .nein
-        | some false => .ja
-        | none => .offen
-    undErgebnis schutzPasst (optionZuErgebnis f.imOeffentlichenAuftrag)
+    match f.stelle with
+    | .oeffentlichesUnternehmen
+    | .kulturOderBildungseinrichtung
+    | .privateStelle => .nein
+    | .oeffentlicheStelle | .oeffentlichRechtlicherRundfunk =>
+      if f.dientOeffentlichemSendeauftrag ||
+         f.schutzSicherheitOderVerteidigung ||
+         f.austauschZwischenOeffentlichenStellenImAuftrag then
+        .nein
+      else
+        let schutzPasst : Ergebnis :=
+          match f.schutzgrund with
+          | .keinSchutzgrundArt3Abs1 => .nein
+          | .geschaeftlicheGeheimhaltung
+          | .statistischeGeheimhaltung
+          | .geistigesEigentumDritter => .ja
+          | .personenbezogeneDaten =>
+            match f.inAnwendungsbereichOpenDataRL with
+            | some true => .nein
+            | some false => .ja
+            | none => .offen
+        undErgebnis schutzPasst (optionZuErgebnis f.imOeffentlichenAuftrag)
 
 /-! ## Verbot von Ausschließlichkeitsvereinbarungen, 12-Monats-Deckel und 30-Monats-Übergang (Art. 4) -/
 
@@ -516,16 +533,54 @@ structure AusschliesslichkeitsFall where
   imInternetVeroeffentlichtMitBegruendung : Option Bool
 deriving DecidableEq, Repr
 
+/-- Prüft die materiellen Voraussetzungen des Art. 4 Abs. 2 und Abs. 3 als `Option Bool`
+    (`some true` = beide erfüllt; `some false` = mindestens eine nicht erfüllt; `none` = offen). -/
+def bedingungenArt4Abs2Und3 (f : AusschliesslichkeitsFall) : Option Bool :=
+  match undErgebnis (optionZuErgebnis f.erforderlichAllgemeinesInteresse)
+          (optionZuErgebnis f.transparenzGleichbehandlungNichtdiskriminierung) with
+  | .ja => some true
+  | .nein => some false
+  | .offen => none
+
 /-- Art. 4 Abs. 6: Greift am `stichtag` die Übergangsfrist (30 Monate ab Inkrafttreten am
     23. Juni 2022, spätestens bis zum 24. Dezember 2024) für eine vor dem 23. Juni 2022 bestehende
     Altvereinbarung?
-    Wortlaut Art. 4 Abs. 6: „vor dem 23. Juni 2022 bereits bestanden haben“ (`abschlussdatum < 20220623`)
-    und „zum Ende des anwendbaren Vertrags, auf jeden Fall aber zum 24. Dezember 2024 beendet“
-    (`stichtag < vertragsende ∧ stichtag < 20241224`). -/
-def uebergangsfristArt4Abs6Aktiv (stichtag abschlussdatum vertragsende : DatumZahl) : Bool :=
-  decide (abschlussdatum < inkrafttretenDGA ∧
-          stichtag < vertragsende ∧
-          stichtag < endeUebergangAusschliesslichkeit)
+    Wortlaut Art. 4 Abs. 6: „die in den Absätzen 2 und 3 festgelegten Bedingungen nicht erfüllen,
+    die aber vor dem 23. Juni 2022 bereits bestanden haben, werden zum Ende des anwendbaren
+    Vertrags, auf jeden Fall aber zum 24. Dezember 2024 beendet.“
+    * Übergangsschutz (`.ja`) besteht **ausschließlich**, wenn `bedingungenAbs2Und3Erfuellt = some false`
+      und `abschlussdatum < 20220623 ∧ stichtag < vertragsende ∧ stichtag < 20241224`.
+    * Erfüllt eine Altvereinbarung die Bedingungen der Abs. 2 und 3 (`some true`), ist Art. 4 Abs. 6
+      tatbestandlich nicht einschlägig (`.nein`).
+    * Bei `none` (und im Übrigen passender Altvereinbarung vor `20241224`) bleibt das Eingreifen
+      von Art. 4 Abs. 6 ehrlich `.offen`. -/
+def uebergangsfristArt4Abs6Aktiv (stichtag abschlussdatum vertragsende : DatumZahl)
+    (bedingungenAbs2Und3Erfuellt : Option Bool) : Ergebnis :=
+  if abschlussdatum < inkrafttretenDGA ∧
+     stichtag < vertragsende ∧
+     stichtag < endeUebergangAusschliesslichkeit then
+    match bedingungenAbs2Und3Erfuellt with
+    | some false => .ja
+    | some true => .nein
+    | none => .offen
+  else
+    .nein
+
+/-- Auslegungslesart für vor dem 23. Juni 2022 bestehende Altvereinbarungen, die zwar die
+    materiellen Bedingungen des Art. 4 Abs. 2 und 3 erfüllen (`some true`), aber eine 12 Monate
+    überschreitende Dauer (Art. 4 Abs. 4) aufweisen (von Art. 4 Abs. 6 ausdrücklich nicht erfasst):
+    * `abs4KappungAbGeltungsbeginn`: Art. 4 Abs. 4 (12-Monats-Deckel) und Abs. 5 gelten ab dem
+      24. September 2023 unmittelbar für die künftigen Wirkungen laufender Altvereinbarungen —
+      ein Abs.-2/3-konformer Altvertrag mit `> 12` Monaten Dauer wird dann bereits am `20230924`
+      unzulässig (paradoxerweise strenger als ein Abs.-2/3-widriger Altvertrag unter Abs. 6).
+    * `abs6UmkehrschlussBestandsschutz`: Weil Art. 4 Abs. 6 die Beendigungspflicht ausdrücklich
+      auf Altvereinbarungen beschränkt, die Abs. 2 und 3 **nicht** erfüllen, bleiben
+      Abs.-2/3-konforme Altvereinbarungen vor dem `20220623` von Art. 4 Abs. 4 und Abs. 6 unberührt
+      und laufen bis zum regulären Vertragsende (auch über den `20241224` hinaus) weiter. -/
+inductive LesartAltvertragArt4Abs2Bis3 where
+  | abs4KappungAbGeltungsbeginn
+  | abs6UmkehrschlussBestandsschutz
+deriving DecidableEq, Repr
 
 /-- Art. 4 Abs. 2–5: Prüft, ob die enge Ausnahme vom Ausschließlichkeitsverbot erfüllt ist
     (einschließlich der harten 12-Monats-Obergrenze nach Art. 4 Abs. 4). -/
@@ -541,18 +596,31 @@ def ausnahmeArt4Abs2Bis5Erfuellt (f : AusschliesslichkeitsFall) : Ergebnis :=
     zulässig (`.ja`), verboten (`.nein`) oder wegen offener Wertungsmerkmale ungeklärt (`.offen`)?
     * Vor dem 24. September 2023 gilt Art. 4 noch nicht (`.ja` im Hinblick auf das DGA-Verbot).
     * Ohne Ausschließlichkeitswirkung greift Art. 4 Abs. 1 nicht (`.ja`).
-    * Altvereinbarungen vor dem 23. Juni 2022 genießen Übergangsschutz nach Art. 4 Abs. 6 bis zum
-      früheren von Vertragsende und 24. Dezember 2024.
+    * Altvereinbarungen vor dem 23. Juni 2022, die Abs. 2–3 **nicht** erfüllen, genießen
+      Übergangsschutz nach Art. 4 Abs. 6 bis zum früheren von Vertragsende und 24. Dezember 2024.
+    * Für Altvereinbarungen vor dem 23. Juni 2022, die Abs. 2–3 **erfüllen**, entscheidet die
+      gewählte `LesartAltvertragArt4Abs2Bis3` (unmittelbare Kappung nach Abs. 4–5 ab `20230924`
+      vs. Fortbestand bis `vertragsende`).
     * Alle übrigen Vereinbarungen (einschließlich zwischen 23. Juni 2022 und 23. September 2023
       geschlossener Vereinbarungen!) müssen ab dem 24. September 2023 die Ausnahme nach Abs. 2–5
       vollständig erfüllen. -/
-def ausschliesslichkeitArt4Zulaessig (f : AusschliesslichkeitsFall) : Ergebnis :=
+def ausschliesslichkeitArt4Zulaessig (lesart : LesartAltvertragArt4Abs2Bis3)
+    (f : AusschliesslichkeitsFall) : Ergebnis :=
   if !dgaZeitlichAnwendbar f.stichtag || !f.bewirktAusschliesslichkeit then
     .ja
-  else if uebergangsfristArt4Abs6Aktiv f.stichtag f.abschlussdatum f.vertragsende then
-    .ja
   else
-    ausnahmeArt4Abs2Bis5Erfuellt f
+    let abs23 := bedingungenArt4Abs2Und3 f
+    match uebergangsfristArt4Abs6Aktiv f.stichtag f.abschlussdatum f.vertragsende abs23 with
+    | .ja => .ja
+    | .offen => .offen
+    | .nein =>
+      if f.abschlussdatum < inkrafttretenDGA ∧ f.stichtag < f.vertragsende then
+        match lesart, abs23 with
+        | .abs6UmkehrschlussBestandsschutz, some true => .ja
+        | .abs6UmkehrschlussBestandsschutz, none => .offen
+        | _, _ => ausnahmeArt4Abs2Bis5Erfuellt f
+      else
+        ausnahmeArt4Abs2Bis5Erfuellt f
 
 /-! ## Weiterverwendungsbedingungen und Gebühren (Art. 5 und Art. 6) -/
 
@@ -654,18 +722,31 @@ structure GebuehrenPruefungArt6 where
   anreizeFuerForschungUndKmu : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 6 Abs. 1–5: Prüft die Zulässigkeit einer erhobenen Weiterverwendungsgebühr.
+/-- Art. 6 Abs. 1–3 und 5: Prüft die Zulässigkeit einer erhobenen Einzelgebühr.
     Bei Unentgeltlichkeit (`verlangteGebuehrCent = 0`) ist die Kostenobergrenze stets gewahrt;
-    bei Gebührenerhebung (`> 0`) müssen Kostenobergrenze (Abs. 5), Grundsätze (Abs. 2),
-    Online-Zahlbarkeit (Abs. 3) und Anreizmaßnahmen (Abs. 4) erfüllt sein. -/
+    bei Gebührenerhebung (`> 0`) müssen Kostenobergrenze (Abs. 5), Gebührengrundsätze (Abs. 2)
+    und diskriminierungsfreie Online-Zahlbarkeit (Abs. 3) erfüllt sein.
+    Die strukturelle Anreizpflicht nach Art. 6 Abs. 4 wird gesondert über
+    `anreizpflichtArt6Abs4Erfuellt` geprüft, damit fehlende allgemeine Anreizmaßnahmen eine im
+    Übrigen kostenorientierte Einzelgebühr nicht automatisch unwirksam machen. -/
 def gebuehrArt6Zulaessig (g : GebuehrenPruefungArt6) : Ergebnis :=
   if g.verlangteGebuehrCent == 0 then
     .ja
   else if g.verlangteGebuehrCent > g.kosten.gesamtCent || !g.onlineZahlungDiskriminierungsfrei then
     .nein
   else
-    undErgebnis (optionZuErgebnis g.grundsaetzeAbs2Erfuellt)
-      (optionZuErgebnis g.anreizeFuerForschungUndKmu)
+    optionZuErgebnis g.grundsaetzeAbs2Erfuellt
+
+/-- Art. 6 Abs. 4: Gesonderte strukturelle Pflicht öffentlicher Stellen, die Gebühren erheben,
+    (beihilferechtskonforme) Anreizmaßnahmen für die Weiterverwendung zu nichtkommerziellen
+    Zwecken wie der wissenschaftlichen Forschung sowie durch KMU und Start-ups zu ergreifen.
+    Bei unentgeltlicher Bereitstellung (`verlangteGebuehrCent = 0`) ist die Pflicht nicht
+    ausgelöst (`.ja`). -/
+def anreizpflichtArt6Abs4Erfuellt (g : GebuehrenPruefungArt6) : Ergebnis :=
+  if g.verlangteGebuehrCent == 0 then
+    .ja
+  else
+    optionZuErgebnis g.anreizeFuerForschungUndKmu
 
 /-! ## Entscheidungsfrist und Rechtsbehelf (Art. 9 Abs. 1–2) -/
 
@@ -705,11 +786,9 @@ structure FristPruefungArt9 where
   kuerzereNationaleFristGewahrt : Option Bool
   /-- Hat die Stelle die Fristverlängerung nach Art. 9 Abs. 1 UAbs. 2 in Anspruch genommen? -/
   verlaengerungBeansprucht : Bool
-  /-- Beanspruchte Verlängerungsdauer in Tagen (höchstens 30 Tage). -/
+  /-- Beanspruchte Gesamtverlängerungsdauer in Tagen (höchstens 30 Tage nach Art. 9 Abs. 1 UAbs. 2:
+      „um bis zu 30 Tage“). -/
   beanspruchteVerlaengerungTage : Nat
-  /-- Anzahl der vorgenommenen Verlängerungen (Art. 9 Abs. 1 UAbs. 2 sieht eine einmalige
-      Verlängerung um bis zu 30 Tage vor). -/
-  anzahlVerlaengerungen : Nat
   /-- Liegt ein „außergewöhnlich umfangreicher und komplexer Antrag“ vor (Art. 9 Abs. 1 UAbs. 2)? -/
   aussergewoehnlichUmfangreichUndKomplex : Option Bool
   /-- Wurden Gründe für die Verzögerung mitgeteilt? -/
@@ -719,8 +798,8 @@ structure FristPruefungArt9 where
   mitteilungMoeglichstBald : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 9 Abs. 1: Prüft die Einhaltung der Entscheidungsfrist (2 Monate + höchstens einmalige
-    Verlängerung um bis zu 30 Tage). -/
+/-- Art. 9 Abs. 1: Prüft die Einhaltung der Entscheidungsfrist (2 Monate + Verlängerung um
+    insgesamt bis zu 30 Tage bei außergewöhnlich umfangreichen und komplexen Anträgen). -/
 def entscheidungsfristArt9Eingehalten (f : FristPruefungArt9) : Ergebnis :=
   match f.kuerzereNationaleFristGewahrt with
   | some false => .nein
@@ -729,7 +808,6 @@ def entscheidungsfristArt9Eingehalten (f : FristPruefungArt9) : Ergebnis :=
       if innerhalbZweiMonate f.dauer then
         .ja
       else if !f.verlaengerungBeansprucht || !f.gruendeMitgeteilt ||
-              f.anzahlVerlaengerungen ≠ 1 ||
               f.beanspruchteVerlaengerungTage > maxVerlaengerungArt9Tage ||
               !innerhalbVerlaengerterFrist f.dauer f.beanspruchteVerlaengerungTage then
         .nein
@@ -786,10 +864,8 @@ theorem art1_3_keine_rechtsgrundlage_bei_dsgvo_anwendbarkeit
     (f : DatenschutzVerhaeltnisFall)
     (hDsgvo : DSGVO.dsgvoAnwendbar f.stichtag f.dsgvoSachlich f.dsgvoRaeumlich = .ja)
     (hKeineRg : f.eigenstaendigeDsgvoRechtsgrundlage = some false) :
-    dgaSchafftRechtsgrundlage = false ∧
     verarbeitungMitDsgvoRechtsgrundlageArt1Abs3 f = .nein := by
-  simp [dgaSchafftRechtsgrundlage, verarbeitungMitDsgvoRechtsgrundlageArt1Abs3,
-        hDsgvo, hKeineRg, optionZuErgebnis]
+  simp [verarbeitungMitDsgvoRechtsgrundlageArt1Abs3, hDsgvo, hKeineRg, optionZuErgebnis]
 
 /-- Brücke zu `EuLawLean.DSGVO` (Art. 1 Abs. 3 Satz 3): Bei jedem Normkonflikt zwischen DGA und
     anwendbarer DSGVO geht das Datenschutzrecht vor. -/
@@ -821,16 +897,41 @@ theorem art1_3_anonymisierte_daten_kein_dsgvo_hindernis
     · simp [hT]
   simp [normVorrangBeiKonfliktArt1Abs3, verarbeitungMitDsgvoRechtsgrundlageArt1Abs3, hDsgvo]
 
-/-- Art. 3 Abs. 2 Buchst. a–c: Öffentliche Unternehmen, öffentlich-rechtliche Rundfunkanstalten
-    (im öffentlichen Sendeauftrag) sowie Kultur- und Bildungseinrichtungen sind stets von
-    Kapitel II ausgenommen. -/
+/-- Art. 3 Abs. 2 Buchst. a–c: Öffentliche Unternehmen, Kultur- und Bildungseinrichtungen sowie
+    öffentlich-rechtliche Rundfunkanstalten (oder andere Stellen) **soweit die Daten der
+    Wahrnehmung eines öffentlichen Sendeauftrags dienen** sind von Kapitel II ausgenommen. -/
 theorem art3_2_ausgenommene_stellen (f : KapitelIIAnwendungsfall)
     (h : f.stelle = .oeffentlichesUnternehmen ∨
-         f.stelle = .oeffentlichRechtlicherRundfunk ∨
+         (f.stelle = .oeffentlichRechtlicherRundfunk ∧ f.dientOeffentlichemSendeauftrag = true) ∨
          f.stelle = .kulturOderBildungseinrichtung) :
     kapitelIIAnwendbar f = .nein := by
   unfold kapitelIIAnwendbar
-  rcases h with h | h | h <;> simp [h]
+  rcases h with h | ⟨hSt, hSend⟩ | h
+  · simp [h]
+  · simp [hSt, hSend]
+  · simp [h]
+
+/-- Art. 3 Abs. 2 Buchst. b: Die Rundfunk-Bereichsausnahme greift nur für Daten, die „der
+    Wahrnehmung eines öffentlichen Sendeauftrags dienen“ (`dientOeffentlichemSendeauftrag = true`);
+    Daten einer öffentlich-rechtlichen Rundfunkanstalt außerhalb des öffentlichen Sendeauftrags
+    sind nicht allein wegen der Stelleneigenschaft ausgenommen. -/
+theorem art3_2_b_rundfunk_nur_bei_sendeauftrag :
+    let rundfunkMitSendeauftrag : KapitelIIAnwendungsfall := {
+      stichtag := 20240101
+      stelle := .oeffentlichRechtlicherRundfunk
+      dientOeffentlichemSendeauftrag := true
+      schutzgrund := .geschaeftlicheGeheimhaltung
+      inAnwendungsbereichOpenDataRL := none
+      schutzSicherheitOderVerteidigung := false
+      imOeffentlichenAuftrag := some true
+      austauschZwischenOeffentlichenStellenImAuftrag := false
+    }
+    let rundfunkOhneSendeauftrag : KapitelIIAnwendungsfall := {
+      rundfunkMitSendeauftrag with dientOeffentlichemSendeauftrag := false
+    }
+    kapitelIIAnwendbar rundfunkMitSendeauftrag = .nein ∧
+    kapitelIIAnwendbar rundfunkOhneSendeauftrag = .ja := by
+  decide
 
 /-- Art. 3 Abs. 2 Buchst. d & Art. 1 Abs. 5: Daten der öffentlichen Sicherheit, Landesverteidigung
     oder nationalen Sicherheit unterfallen nicht Kapitel II. -/
@@ -838,9 +939,9 @@ theorem art3_2_d_nationale_sicherheit_ausgenommen (f : KapitelIIAnwendungsfall)
     (h : f.schutzSicherheitOderVerteidigung = true) :
     kapitelIIAnwendbar f = .nein := by
   unfold kapitelIIAnwendbar
-  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true <;>
-  by_cases h2 : (f.stelle != .oeffentlicheStelle) = true <;>
-    simp [h1, h2, h]
+  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true
+  · cases f.stelle <;> simp [h1, h]
+  · simp [h1]
 
 /-- Art. 3 Abs. 1 Buchst. d: Personenbezogene Daten, die bereits in den Anwendungsbereich der
     Open-Data-Richtlinie (EU) 2019/1024 fallen, unterfallen nicht Kapitel II DGA. -/
@@ -849,10 +950,12 @@ theorem art3_1_d_abgrenzung_open_data_rl (f : KapitelIIAnwendungsfall)
     (hOpen : f.inAnwendungsbereichOpenDataRL = some true) :
     kapitelIIAnwendbar f = .nein := by
   unfold kapitelIIAnwendbar
-  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true <;>
-  by_cases h2 : (f.stelle != .oeffentlicheStelle) = true <;>
-  by_cases h3 : (f.schutzSicherheitOderVerteidigung || f.austauschZwischenOeffentlichenStellenImAuftrag) = true <;>
-    simp [h1, h2, h3, hSchutz, hOpen, undErgebnis]
+  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true
+  · cases f.stelle <;>
+    by_cases h3 : (f.dientOeffentlichemSendeauftrag || f.schutzSicherheitOderVerteidigung ||
+        f.austauschZwischenOeffentlichenStellenImAuftrag) = true <;>
+      simp [h1, h3, hSchutz, hOpen, undErgebnis]
+  · simp [h1]
 
 /-- Art. 2 Nr. 2: Der reine Datenaustausch zwischen öffentlichen Stellen ausschließlich zur
     Erfüllung ihres öffentlichen Auftrags ist keine Weiterverwendung nach Kapitel II. -/
@@ -860,9 +963,9 @@ theorem art2_2_behoerdenaustausch_ausgenommen (f : KapitelIIAnwendungsfall)
     (h : f.austauschZwischenOeffentlichenStellenImAuftrag = true) :
     kapitelIIAnwendbar f = .nein := by
   unfold kapitelIIAnwendbar
-  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true <;>
-  by_cases h2 : (f.stelle != .oeffentlicheStelle) = true <;>
-    simp [h1, h2, h]
+  by_cases h1 : dgaZeitlichAnwendbar f.stichtag = true
+  · cases f.stelle <;> simp [h1, h]
+  · simp [h1]
 
 /-- Art. 4 Abs. 4: Beidseitiger Grenzwertbeweis zur 12-Monats-Höchstdauer (`< 12`, `= 12`, `> 12`). -/
 theorem art4_4_zwoelf_monate_grenze (f : AusschliesslichkeitsFall)
@@ -881,8 +984,8 @@ theorem art4_4_zwoelf_monate_grenze (f : AusschliesslichkeitsFall)
       unfold maxAusschliesslichkeitMonate; omega
     simp [ausnahmeArt4Abs2Bis5Erfuellt, hGt]
 
-/-- Art. 4 Abs. 4 konkret an den Eckpunkten `11`, `12` und `13` Monate. -/
-theorem art4_4_konkrete_grenzwerte :
+/-- Art. 4 Abs. 4 konkret an den Eckpunkten `11`, `12` und `13` Monate (unter beiden Altvertrags-Lesarten). -/
+theorem art4_4_konkrete_grenzwerte (lesart : LesartAltvertragArt4Abs2Bis3) :
     let basis : AusschliesslichkeitsFall := {
       stichtag := 20240115
       abschlussdatum := 20240101
@@ -894,18 +997,22 @@ theorem art4_4_konkrete_grenzwerte :
       vertragsdauerGleichRechtsdauer := true
       imInternetVeroeffentlichtMitBegruendung := some true
     }
-    ausschliesslichkeitArt4Zulaessig { basis with dauerRechtMonate := 11 } = .ja ∧
-    ausschliesslichkeitArt4Zulaessig { basis with dauerRechtMonate := 12 } = .ja ∧
-    ausschliesslichkeitArt4Zulaessig { basis with dauerRechtMonate := 13 } = .nein := by
-  decide
+    ausschliesslichkeitArt4Zulaessig lesart { basis with dauerRechtMonate := 11 } = .ja ∧
+    ausschliesslichkeitArt4Zulaessig lesart { basis with dauerRechtMonate := 12 } = .ja ∧
+    ausschliesslichkeitArt4Zulaessig lesart { basis with dauerRechtMonate := 13 } = .nein := by
+  cases lesart <;> decide
 
 /-- Art. 4 Abs. 6: Beidseitiger Grenzwertbeweis zur 30-Monats-Übergangsfrist
-    (Abschluss vor dem `20220623` und Beendigung spätestens zum `20241224`). -/
+    (Abschluss vor dem `20220623`, Nichterfüllung von Abs. 2–3 `some false` und Beendigung
+    spätestens zum `20241224`); erfüllt die Altvereinbarung Abs. 2–3 (`some true`), greift
+    Art. 4 Abs. 6 nicht (`.nein`). -/
 theorem art4_6_uebergangsfrist_grenzen :
-    uebergangsfristArt4Abs6Aktiv 20241223 20220622 20260101 = true ∧
-    uebergangsfristArt4Abs6Aktiv 20241224 20220622 20260101 = false ∧
-    uebergangsfristArt4Abs6Aktiv 20241225 20220622 20260101 = false ∧
-    uebergangsfristArt4Abs6Aktiv 20230924 20220623 20260101 = false := by
+    uebergangsfristArt4Abs6Aktiv 20241223 20220622 20260101 (some false) = .ja ∧
+    uebergangsfristArt4Abs6Aktiv 20241224 20220622 20260101 (some false) = .nein ∧
+    uebergangsfristArt4Abs6Aktiv 20241225 20220622 20260101 (some false) = .nein ∧
+    uebergangsfristArt4Abs6Aktiv 20230924 20220623 20260101 (some false) = .nein ∧
+    uebergangsfristArt4Abs6Aktiv 20241223 20220622 20260101 (some true) = .nein ∧
+    uebergangsfristArt4Abs6Aktiv 20241223 20220622 20260101 none = .offen := by
   decide
 
 /-- **Systembruch / Übergangslücke Art. 4 Abs. 6 i. V. m. Art. 38:**
@@ -913,8 +1020,10 @@ theorem art4_6_uebergangsfrist_grenzen :
     die einen Tag *vor* Inkrafttreten (`20220622`) geschlossen wurde, bleibt am Geltungsbeginn
     (`20230924`) und bis zum `20241223` zulässig. Eine inhaltsgleiche Vereinbarung, die am Tag
     des Inkrafttretens (`20220623`) oder danach vor dem Geltungsbeginn (`< 20230924`) geschlossen
-    wurde, verliert hingegen ab dem `20230924` übergangslos jede Grundlage (`.nein`). -/
-theorem art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn (d : DatumZahl)
+    wurde, verliert hingegen ab dem `20230924` unter jeder Lesart übergangslos jede Grundlage
+    (`.nein`). -/
+theorem art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn
+    (lesart : LesartAltvertragArt4Abs2Bis3) (d : DatumZahl)
     (hFenster : inkrafttretenDGA ≤ d ∧ d < geltungsbeginnDGA) :
     let altVorInkrafttreten : AusschliesslichkeitsFall := {
       stichtag := geltungsbeginnDGA
@@ -930,14 +1039,59 @@ theorem art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn (d : DatumZahl)
     let imZwischenfenster : AusschliesslichkeitsFall := {
       altVorInkrafttreten with abschlussdatum := d
     }
-    ausschliesslichkeitArt4Zulaessig altVorInkrafttreten = .ja ∧
-    ausschliesslichkeitArt4Zulaessig imZwischenfenster = .nein := by
+    ausschliesslichkeitArt4Zulaessig lesart altVorInkrafttreten = .ja ∧
+    ausschliesslichkeitArt4Zulaessig lesart imZwischenfenster = .nein := by
   have hNotLt : ¬ (d < inkrafttretenDGA) := Nat.not_lt.mpr hFenster.1
   constructor
-  · decide
+  · cases lesart <;> decide
   · simp [ausschliesslichkeitArt4Zulaessig, dgaZeitlichAnwendbar, geltungsbeginnDGA,
           uebergangsfristArt4Abs6Aktiv, hNotLt, ausnahmeArt4Abs2Bis5Erfuellt,
           maxAusschliesslichkeitMonate]
+
+/-- **Regelungslücke Art. 4 Abs. 6 für Abs.-2/3-konforme Altverträge mit > 12 Monaten Laufzeit:**
+    Art. 4 Abs. 6 erfasst tatbestandlich nur Altvereinbarungen vor dem `20220623`, die „die in den
+    Absätzen 2 und 3 festgelegten Bedingungen **nicht** erfüllen“. Für einen vor dem `20220623`
+    geschlossenen Altvertrag, der Abs. 2 und 3 **erfüllt**, aber eine 12 Monate überschreitende
+    Dauer (hier 36 Monate, Laufzeit bis `20260101`) hat, greift Art. 4 Abs. 6 nicht (`.nein`),
+    und die beiden Auslegungslesarten divergieren diametral:
+    * Unter `abs4KappungAbGeltungsbeginn` wird der Abs.-2/3-konforme Altvertrag bereits am
+      Geltungsbeginn (`20230924`) unzulässig (`.nein`), während ein inhaltsgleicher
+      Abs.-2/3-**widriger** Altvertrag über Art. 4 Abs. 6 bis `20241223` geschützt bleibt (`.ja`).
+    * Unter `abs6UmkehrschlussBestandsschutz` besteht der Abs.-2/3-konforme Altvertrag unberührt
+      fort (`.ja`) — sogar über das Abs.-6-Enddatum `20241224` hinaus (hier am `20250101`),
+      während der Abs.-2/3-widrige Altvertrag zum `20241224` zwingend endet (`.nein`). -/
+theorem art4_6_altvertrag_abs2_3_ueber_12_monate_divergenz :
+    let altAbs23AmGeltungsbeginn : AusschliesslichkeitsFall := {
+      stichtag := geltungsbeginnDGA
+      abschlussdatum := 20220622
+      vertragsende := 20260101
+      bewirktAusschliesslichkeit := true
+      erforderlichAllgemeinesInteresse := some true
+      transparenzGleichbehandlungNichtdiskriminierung := some true
+      dauerRechtMonate := 36
+      vertragsdauerGleichRechtsdauer := true
+      imInternetVeroeffentlichtMitBegruendung := some true
+    }
+    let altAbs23Nach2024 : AusschliesslichkeitsFall := {
+      altAbs23AmGeltungsbeginn with stichtag := 20250101
+    }
+    let altOhneAbs23AmGeltungsbeginn : AusschliesslichkeitsFall := {
+      altAbs23AmGeltungsbeginn with
+        erforderlichAllgemeinesInteresse := some false
+        transparenzGleichbehandlungNichtdiskriminierung := some false
+    }
+    let altOhneAbs23Nach2024 : AusschliesslichkeitsFall := {
+      altOhneAbs23AmGeltungsbeginn with stichtag := 20250101
+    }
+    uebergangsfristArt4Abs6Aktiv geltungsbeginnDGA 20220622 20260101
+      (bedingungenArt4Abs2Und3 altAbs23AmGeltungsbeginn) = .nein ∧
+    ausschliesslichkeitArt4Zulaessig .abs4KappungAbGeltungsbeginn altAbs23AmGeltungsbeginn = .nein ∧
+    ausschliesslichkeitArt4Zulaessig .abs4KappungAbGeltungsbeginn altOhneAbs23AmGeltungsbeginn = .ja ∧
+    ausschliesslichkeitArt4Zulaessig .abs6UmkehrschlussBestandsschutz altAbs23AmGeltungsbeginn = .ja ∧
+    ausschliesslichkeitArt4Zulaessig .abs4KappungAbGeltungsbeginn altAbs23Nach2024 = .nein ∧
+    ausschliesslichkeitArt4Zulaessig .abs6UmkehrschlussBestandsschutz altAbs23Nach2024 = .ja ∧
+    ausschliesslichkeitArt4Zulaessig .abs6UmkehrschlussBestandsschutz altOhneAbs23Nach2024 = .nein := by
+  decide
 
 /-- Art. 5 Abs. 5 & Abs. 7: Verstöße gegen das Re-Identifizierungsverbot oder die Berufung einer
     öffentlichen Stelle auf das Datenbankherstellerrecht nach Art. 7 Abs. 1 RL 96/9/EG machen
@@ -949,11 +1103,11 @@ theorem art5_zwingende_verbote (b : WeiterverwendungsBedingungenArt5)
   unfold weiterverwendungsBedingungenArt5Konform
   rcases h with h | h <;> simp [h]
 
-/-- Art. 6 Abs. 5: Beidseitiger Grenzwertbeweis zur Gebühren-Kostenobergrenze (`<`, `=`, `>`). -/
+/-- Art. 6 Abs. 5: Beidseitiger Grenzwertbeweis zur Gebühren-Kostenobergrenze (`<`, `=`, `>`),
+    unabhängig von der gesonderten strukturellen Anreizpflicht nach Art. 6 Abs. 4. -/
 theorem art6_5_kostenobergrenze_beidseitig (g : GebuehrenPruefungArt6)
     (hGrund : g.grundsaetzeAbs2Erfuellt = some true)
-    (hZahl : g.onlineZahlungDiskriminierungsfrei = true)
-    (hAnreiz : g.anreizeFuerForschungUndKmu = some true) :
+    (hZahl : g.onlineZahlungDiskriminierungsfrei = true) :
     (g.verlangteGebuehrCent ≤ g.kosten.gesamtCent → gebuehrArt6Zulaessig g = .ja) ∧
     (g.verlangteGebuehrCent > g.kosten.gesamtCent → gebuehrArt6Zulaessig g = .nein) := by
   constructor <;> intro h
@@ -961,10 +1115,27 @@ theorem art6_5_kostenobergrenze_beidseitig (g : GebuehrenPruefungArt6)
     by_cases h0 : g.verlangteGebuehrCent = 0
     · simp [h0]
     · have hNotGt : ¬ (g.verlangteGebuehrCent > g.kosten.gesamtCent) := by omega
-      simp [h0, hNotGt, hZahl, hGrund, hAnreiz, optionZuErgebnis, undErgebnis]
+      simp [h0, hNotGt, hZahl, hGrund, optionZuErgebnis]
   · unfold gebuehrArt6Zulaessig
     have hNe0 : g.verlangteGebuehrCent ≠ 0 := by omega
     simp [hNe0, h]
+
+/-- Art. 6 Abs. 4 vs. Abs. 1–3, 5: Fehlende allgemeine Anreizmaßnahmen für Forschung, KMU und
+    Start-ups (`anreizeFuerForschungUndKmu = some false`) verletzen die gesonderte strukturelle
+    Pflicht nach Art. 6 Abs. 4 (`.nein`), machen aber eine im Übrigen kostenorientierte
+    Einzelgebühr nicht unwirksam (`gebuehrArt6Zulaessig = .ja`). -/
+theorem art6_4_anreizpflicht_trennt_von_einzelgebuehr :
+    let g : GebuehrenPruefungArt6 := {
+      verlangteGebuehrCent := 5000
+      kosten := ⟨1000, 0, 2500, 1500, 0, 0⟩
+      grundsaetzeAbs2Erfuellt := some true
+      onlineZahlungDiskriminierungsfrei := true
+      anreizeFuerForschungUndKmu := some false
+    }
+    gebuehrArt6Zulaessig g = .ja ∧
+    anreizpflichtArt6Abs4Erfuellt g = .nein ∧
+    anreizpflichtArt6Abs4Erfuellt { g with verlangteGebuehrCent := 0 } = .ja := by
+  decide
 
 /-- Art. 6 Abs. 1 & 5 konkret: Unentgeltlichkeit (`0`), unterhalb, exakt an der Kostengrenze und
     1 Cent darüber. -/
@@ -983,15 +1154,14 @@ theorem art6_5_konkrete_grenzwerte :
     gebuehrArt6Zulaessig { basis with verlangteGebuehrCent := 5001 } = .nein := by
   decide
 
-/-- Art. 9 Abs. 1: Beidseitige Grenzwerte der 2-Monats-Regelfrist und der einmaligen
-    30-Tage-Verlängerung (`<`, `=`, `>`). -/
+/-- Art. 9 Abs. 1: Beidseitige Grenzwerte der 2-Monats-Regelfrist und der Verlängerung um
+    insgesamt bis zu 30 Tage (`<`, `=`, `>`). -/
 theorem art9_1_frist_und_verlaengerung_grenzen :
     let basisOhneVerl : FristPruefungArt9 := {
       dauer := ⟨2, 0⟩
       kuerzereNationaleFristGewahrt := some true
       verlaengerungBeansprucht := false
       beanspruchteVerlaengerungTage := 0
-      anzahlVerlaengerungen := 0
       aussergewoehnlichUmfangreichUndKomplex := none
       gruendeMitgeteilt := false
       mitteilungMoeglichstBald := none
@@ -1001,7 +1171,6 @@ theorem art9_1_frist_und_verlaengerung_grenzen :
       kuerzereNationaleFristGewahrt := some true
       verlaengerungBeansprucht := true
       beanspruchteVerlaengerungTage := 30
-      anzahlVerlaengerungen := 1
       aussergewoehnlichUmfangreichUndKomplex := some true
       gruendeMitgeteilt := true
       mitteilungMoeglichstBald := some true
@@ -1013,8 +1182,7 @@ theorem art9_1_frist_und_verlaengerung_grenzen :
     entscheidungsfristArt9Eingehalten { basisMitVerl with dauer := ⟨2, 30⟩ } = .ja ∧
     entscheidungsfristArt9Eingehalten { basisMitVerl with dauer := ⟨2, 31⟩ } = .nein ∧
     entscheidungsfristArt9Eingehalten { basisMitVerl with
-      beanspruchteVerlaengerungTage := 31, dauer := ⟨2, 30⟩ } = .nein ∧
-    entscheidungsfristArt9Eingehalten { basisMitVerl with anzahlVerlaengerungen := 2 } = .nein := by
+      beanspruchteVerlaengerungTage := 31, dauer := ⟨2, 30⟩ } = .nein := by
   decide
 
 /-- **Kontrast zu `EuLawLean.DSGVO` (Art. 9 Abs. 1 UAbs. 2 DGA vs. Art. 12 Abs. 3 Satz 3 DSGVO):**
@@ -1036,7 +1204,6 @@ theorem kontrast_art9_1_dga_vs_art12_3_dsgvo_verlaengerungsmitteilung :
       kuerzereNationaleFristGewahrt := some true
       verlaengerungBeansprucht := true
       beanspruchteVerlaengerungTage := 30
-      anzahlVerlaengerungen := 1
       aussergewoehnlichUmfangreichUndKomplex := some true
       gruendeMitgeteilt := true
       mitteilungMoeglichstBald := none
@@ -1059,6 +1226,7 @@ theorem gegenprobe_kapitelII_positiv_und_offen :
     let positiv : KapitelIIAnwendungsfall := {
       stichtag := 20240101
       stelle := .oeffentlicheStelle
+      dientOeffentlichemSendeauftrag := false
       schutzgrund := .geschaeftlicheGeheimhaltung
       inAnwendungsbereichOpenDataRL := none
       schutzSicherheitOderVerteidigung := false

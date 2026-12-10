@@ -267,9 +267,11 @@ inductive DienstEinordnungArt2Nr11 where
       Anzahl von betroffenen Personen oder Dateninhabern einerseits und Datennutzern andererseits
       herzustellen. -/
   | vermittlungsdienst (typ : VermittlungsdienstTyp)
-  /-- Art. 2 Nr. 11 Buchst. a: Mehrwert- und Aggregationsdienst (erhebliche Wertsteigerung +
-      Lizenzierung ohne Geschäftsbeziehung zwischen Dateninhabern und Datennutzern). -/
-  | mehrwertdienstOhneGeschaeftsbeziehung
+  /-- Art. 2 Nr. 11 Buchst. a & Chapeau: Mehrwert- und Aggregationsdienst (Aggregation,
+      Anreicherung oder Umwandlung von Daten mit Lizenzierung der resultierenden Daten); die
+      Einordnung richtet sich nach den gesonderten Feldern `stelltGeschaeftsbeziehungHer` und
+      `wertErheblichGesteigert`. -/
+  | mehrwertOderAggregationsdienst
   /-- Art. 2 Nr. 11 Buchst. b: Schwerpunkt Vermittlung urheberrechtlich geschützter Inhalte. -/
   | urheberrechtInhalteDienst
   /-- Art. 2 Nr. 11 Buchst. c: Ein-Dateninhaber-Dienst oder geschlossene Gruppe (einschließlich
@@ -287,10 +289,16 @@ deriving DecidableEq, Repr
 structure KapitelIIIAnwendungsfall where
   stichtag : DatumZahl
   einordnung : DienstEinordnungArt2Nr11
-  /-- Art. 2 Nr. 11 Buchst. a Wertungsprüfung bei Mehrwertdiensten: Steigert die Aggregation,
-      Anreicherung oder Umwandlung den Wert der Daten tatsächlich „erheblich“ und wird keine
-      Geschäftsbeziehung hergestellt? (Bei anderen Einordnungen unmaßgeblich.) -/
-  mehrwertErheblichOhneBeziehung : Option Bool
+  /-- Art. 2 Nr. 11 Chapeau & Buchst. a: Stellt der Mehrwert- bzw. Aggregationsdienst
+      Geschäftsbeziehungen zwischen einer unbestimmten Anzahl von Dateninhabern/betroffenen
+      Personen einerseits und Datennutzern andererseits her? (Bei anderen Einordnungen
+      unmaßgeblich.) -/
+  stelltGeschaeftsbeziehungHer : Option Bool
+  /-- Art. 2 Nr. 11 Buchst. a: Steigert die Aggregation, Anreicherung oder Umwandlung den Wert
+      der Daten erheblich? (Merkmal der ausdrücklichen Bereichsausnahme nach Buchst. a; fehlende
+      erhebliche Wertsteigerung ohne Geschäftsbeziehung macht einen Dienst wegen des Chapeaus
+      des Art. 2 Nr. 11 **nicht** zum Datenvermittlungsdienst.) -/
+  wertErheblichGesteigert : Option Bool
   /-- Art. 15: Handelt es sich um eine anerkannte datenaltruistische Organisation oder sonstige
       Einrichtung ohne Erwerbszweck, die Daten auf Grundlage des Datenaltruismus erhebt? -/
   gemeinnuetzigeDatenaltruismusEinrichtung : Bool
@@ -311,8 +319,19 @@ def kapitelIIIZeitlichAnwendbar (stichtag : DatumZahl) (bestandAm23Juni2022 : Bo
   else
     dgaZeitlichAnwendbar stichtag
 
+/-- Art. 2 Nr. 11 Buchst. a: Prüft, ob die ausdrückliche Bereichsausnahme für Mehrwert- und
+    Aggregationsdienste kumulativ erfüllt ist (keine Herstellung von Geschäftsbeziehungen **und**
+    erhebliche Wertsteigerung). -/
+def ausnahmeArt2Nr11BuchstAErfuellt (f : KapitelIIIAnwendungsfall) : Ergebnis :=
+  undErgebnis (nichtErgebnis (optionZuErgebnis f.stelltGeschaeftsbeziehungHer))
+    (optionZuErgebnis f.wertErheblichGesteigert)
+
 /-- Prüft, ob ein Dienst am `stichtag` der Anmeldepflicht und den Bedingungen des Kapitels III
-    (Art. 10–14) unterliegt (inkl. Art. 2 Nr. 11, Art. 15 und Art. 37). -/
+    (Art. 10–14) unterliegt (inkl. Art. 2 Nr. 11, Art. 15 und Art. 37).
+    Bei `mehrwertOderAggregationsdienst` verlangt bereits der Chapeau des Art. 2 Nr. 11 zwingend
+    die Herstellung von Geschäftsbeziehungen: Ohne Geschäftsbeziehung (`some false`) liegt —
+    unabhängig vom Grad der Wertsteigerung — kein Datenvermittlungsdienst vor (`.nein`); mit
+    Geschäftsbeziehung (`some true`) greift umgekehrt auch Buchst. a nicht (`.ja`). -/
 def kapitelIIIAnwendbar (f : KapitelIIIAnwendungsfall) : Ergebnis :=
   if !kapitelIIIZeitlichAnwendbar f.stichtag f.erbrachteDienstBereitsAm23Juni2022 then
     .nein
@@ -321,10 +340,10 @@ def kapitelIIIAnwendbar (f : KapitelIIIAnwendungsfall) : Ergebnis :=
   else
     match f.einordnung with
     | .vermittlungsdienst _ => .ja
-    | .mehrwertdienstOhneGeschaeftsbeziehung =>
-      match f.mehrwertErheblichOhneBeziehung with
-      | some true => .nein
-      | some false => .ja
+    | .mehrwertOderAggregationsdienst =>
+      match f.stelltGeschaeftsbeziehungHer with
+      | some false => .nein
+      | some true => .ja
       | none => .offen
     | .urheberrechtInhalteDienst
     | .geschlosseneGruppeOderEinzelinhaber
@@ -612,21 +631,51 @@ theorem art2_11_ausgenommene_dienste (f : KapitelIIIAnwendungsfall)
       !f.altruismusStelltGeschaeftsbeziehungenHer) = true <;>
   rcases h with h | h | h | h <;> simp [h1, h2, h]
 
-/-- Art. 2 Nr. 11 Buchst. a: Bei einem Mehrwertdienst ohne Geschäftsbeziehung entscheidet das
-    Wertungsmerkmal „erhebliche Wertsteigerung“ — bei `some true` ausgenommen (`.nein`), bei
-    `some false` reguliert (`.ja`), bei `none` ehrlich `.offen`. -/
+/-- Art. 2 Nr. 11 Chapeau & Buchst. a: Getrennte Prüfung von Geschäftsbeziehung und erheblicher
+    Wertsteigerung bei Mehrwert- und Aggregationsdiensten:
+    * Ohne Geschäftsbeziehung (`some false`) liegt selbst bei bloß unerheblicher Wertsteigerung
+      (`some false`) **kein** Datenvermittlungsdienst vor (`.nein`), obwohl die ausdrückliche
+      Buchst.-a-Ausnahme nicht erfüllt ist (`ausnahmeArt2Nr11BuchstAErfuellt = .nein`).
+    * Mit Geschäftsbeziehung (`some true`) greift Kapitel III (`.ja`), auch bei erheblicher
+      Wertsteigerung.
+    * Bei offener Geschäftsbeziehungsfrage (`none`) bleibt die Einordnung ehrlich `.offen`. -/
 theorem art2_11_a_mehrwertdienst_fallunterscheidung :
     let basis : KapitelIIIAnwendungsfall := {
       stichtag := 20260101
-      einordnung := .mehrwertdienstOhneGeschaeftsbeziehung
-      mehrwertErheblichOhneBeziehung := none
+      einordnung := .mehrwertOderAggregationsdienst
+      stelltGeschaeftsbeziehungHer := none
+      wertErheblichGesteigert := none
       gemeinnuetzigeDatenaltruismusEinrichtung := false
       altruismusStelltGeschaeftsbeziehungenHer := false
       erbrachteDienstBereitsAm23Juni2022 := false
     }
-    kapitelIIIAnwendbar { basis with mehrwertErheblichOhneBeziehung := some true } = .nein ∧
-    kapitelIIIAnwendbar { basis with mehrwertErheblichOhneBeziehung := some false } = .ja ∧
-    kapitelIIIAnwendbar { basis with mehrwertErheblichOhneBeziehung := none } = .offen := by
+    let ohneBeziehungErheblich := {
+      basis with
+        stelltGeschaeftsbeziehungHer := some false
+        wertErheblichGesteigert := some true
+    }
+    let ohneBeziehungUnerheblich := {
+      basis with
+        stelltGeschaeftsbeziehungHer := some false
+        wertErheblichGesteigert := some false
+    }
+    let mitBeziehungUnerheblich := {
+      basis with
+        stelltGeschaeftsbeziehungHer := some true
+        wertErheblichGesteigert := some false
+    }
+    let mitBeziehungErheblich := {
+      basis with
+        stelltGeschaeftsbeziehungHer := some true
+        wertErheblichGesteigert := some true
+    }
+    kapitelIIIAnwendbar ohneBeziehungErheblich = .nein ∧
+    ausnahmeArt2Nr11BuchstAErfuellt ohneBeziehungErheblich = .ja ∧
+    kapitelIIIAnwendbar ohneBeziehungUnerheblich = .nein ∧
+    ausnahmeArt2Nr11BuchstAErfuellt ohneBeziehungUnerheblich = .nein ∧
+    kapitelIIIAnwendbar mitBeziehungUnerheblich = .ja ∧
+    kapitelIIIAnwendbar mitBeziehungErheblich = .ja ∧
+    kapitelIIIAnwendbar { basis with wertErheblichGesteigert := some true } = .offen := by
   decide
 
 /-- Art. 15: Eine anerkannte datenaltruistische Organisation ist von Kapitel III befreit,
@@ -637,7 +686,8 @@ theorem art15_altruismus_ausnahme_und_rueckausnahme :
     let reinAltruistisch : KapitelIIIAnwendungsfall := {
       stichtag := 20260101
       einordnung := .vermittlungsdienst .dateninhaberZuDatennutzer
-      mehrwertErheblichOhneBeziehung := none
+      stelltGeschaeftsbeziehungHer := none
+      wertErheblichGesteigert := none
       gemeinnuetzigeDatenaltruismusEinrichtung := true
       altruismusStelltGeschaeftsbeziehungenHer := false
       erbrachteDienstBereitsAm23Juni2022 := false
