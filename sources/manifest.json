@@ -10,6 +10,7 @@
       "source": "https://publications.europa.eu/resource/celex/02014R0910-20241018"
     },
     "32003L0004": {
+      "accept": "text/html",
       "extractLines": 174,
       "extractSha256": "50b66387225eff04cd3c873bdc6a9eb923db91c4146336df89322cb97a2d05ac",
       "fetched": "2026-12-10T14:20:10Z",

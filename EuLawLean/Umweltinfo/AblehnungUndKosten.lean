@@ -8,26 +8,29 @@ import EuLawLean.Umweltinfo.FristenUndZugang
 
 Fassung: Amtsblatt der Europäischen Union Nr. L 041 vom 14. 2. 2003, S. 26–32 (`32003L0004`).
 
-Richtliniencharakter (Art. 4, 5 und 6 i. V. m. Art. 10 und Art. 13):
+Richtliniencharakter (Art. 4, 5 und 6 i. V. m. Art. 10 UAbs. 1, Art. 12 und Art. 13):
 Art. 4 Abs. 1 und 2 eröffnen den Mitgliedstaaten fakultative Ausnahmetatbestände („Die
 Mitgliedstaaten können vorsehen“), binden deren Anwendung aber zwingend an enge Auslegung,
 Einzelfallabwägung, die Emissionsklausel (Art. 4 Abs. 2 UAbs. 2 Satz 3), Teilzugang (Abs. 4) und
 Form- und Begründungspflichten (Abs. 5). Art. 5 begrenzt Gebühren, und Art. 6 verpflichtet die
-Mitgliedstaaten zur Einrichtung eines zweistufigen Überprüfungsverfahrens (Umsetzungsfrist:
-14. Februar 2005; abgebildet über `msSiehtAusnahmeVor` sowie `umgesetzt : Option Bool`).
+Mitgliedstaaten zur Einrichtung eines zweistufigen Überprüfungsverfahrens (Inkrafttreten:
+14. Februar 2003; Umsetzungsfrist: 14. Februar 2005; abgebildet über `msSiehtAusnahmeVor` sowie
+`richtlinienRahmenAnwendbar` mit `umgesetzt : Option Bool`).
 
 Modelliert:
 * Art. 4 Abs. 1 Buchst. a bis e und UAbs. 2: formale bzw. betriebliche Ablehnungsgründe (nicht
   vorhanden/bereitgehalten inkl. Weiterleitungs- oder Hinweispflicht, offensichtlich missbräuchlich,
   zu allgemein formuliert i. V. m. Art. 3 Abs. 3, Material in Vervollständigung bzw. nicht
   abgeschlossene Schriftstücke/Daten inkl. Benennungspflicht nach UAbs. 2, interne Mitteilungen).
-* Art. 4 Abs. 2 Buchst. a bis h und UAbs. 2 Satz 1 bis 3: sachliche Ablehnungsgründe, Gebot enger
+* Art. 4 Abs. 2 Buchst. a bis h und UAbs. 2 Satz 1 bis 3: sachliche Ablehnungsgründe (mit
+  tatbestandsspezifischer Zusatzprüfung gezielt für Buchst. a, d, f und g), Gebot enger
   Auslegung, zwingende Einzelfallabwägung zwischen öffentlichem Bekanntgabeinteresse und
   Verweigerungsinteresse (`AbwaegungsErgebnis`, bei `none` stets `offen` oder `nein`) sowie
   zwingende **Emissionsklausel** (Buchst. a, d, f, g und h sind bei Informationen über Emissionen
   in die Umwelt gesperrt; Buchst. b, c und e bleiben unberührt).
 * Art. 4 Abs. 4: Pflicht zum auszugsweisen Zugang bei Trennbarkeit (für Ausnahmen nach Abs. 1
-  Buchst. d und e sowie Abs. 2).
+  Buchst. d und e sowie Abs. 2; keine Teilzugangspflicht nach Art. 4 Abs. 4 bei Abs. 1 Buchst. a
+  bis c).
 * Art. 4 Abs. 5: Schriftform oder elektronische Form (bei schriftlichem Antrag oder Ersuchen),
   Fristbindung nach Art. 3 Abs. 2, Begründungspflicht und Rechtsbehelfsbelehrung nach Art. 6.
 * Art. 5 Abs. 1 bis 3: Gebührenfreiheit für öffentliche Verzeichnisse/Listen und Einsichtnahme vor
@@ -84,7 +87,7 @@ def art4_1_e : Zitat := zitat "32003L0004" "Art. 4 Abs. 1 Buchst. e"
   "e) Der Antrag betrifft interne Mitteilungen, wobei das öffentliche Interesse an einer \
   Bekanntgabe dieser Informationen zu berücksichtigen ist."
 
-def art4_1_uabs2 : Zitat := zitat "32003L0004" "Art. 4 Abs. 1"
+def art4_1_uabs2 : Zitat := zitat "32003L0004" "Art. 4 Abs. 1 UAbs. 2"
   "Wird die Ablehnung damit begründet, dass der Antrag Material betrifft, das gerade \
   vervollständigt wird, so benennt die Behörde die Stelle, die das Material vorbereitet, sowie den \
   voraussichtlichen Zeitpunkt der Fertigstellung."
@@ -130,7 +133,7 @@ def art4_2_h : Zitat := zitat "32003L0004" "Art. 4 Abs. 2 Buchst. h"
   "h) den Schutz der Umweltbereiche, auf die sich die Informationen beziehen, wie z. B. die \
   Aufenthaltsorte seltener Tierarten."
 
-def art4_2_uabs2 : Zitat := zitat "32003L0004" "Art. 4 Abs. 2"
+def art4_2_uabs2 : Zitat := zitat "32003L0004" "Art. 4 Abs. 2 UAbs. 2"
   "Die in den Absätzen 1 und 2 genannten Ablehnungsgründe sind eng auszulegen, wobei im \
   Einzelfall das öffentliche Interesse an der Bekanntgabe zu berücksichtigen ist. In jedem \
   Einzelfall wird das öffentliche Interesse an der Bekanntgabe gegen das Interesse an der \
@@ -222,9 +225,10 @@ structure AblehnungAbs1Kontext where
   msSiehtAusnahmeVor : Option Bool
   /-- Liegen die eng auszulegenden tatbestandlichen Voraussetzungen des Grundes vor? -/
   tatbestandErfuellt : Option Bool
-  /-- Nur bei Buchst. c: Wurde dem Antragsteller zuvor gemäß Art. 3 Abs. 3 eine fristgerechte
-      Präzisierungsaufforderung nebst Unterstützung zuteil? -/
-  praezisierungNachArt3Abs3Erfolgt : Option Bool := some true
+  /-- Nur bei Buchst. c ausgewertet: Wurde dem Antragsteller zuvor gemäß Art. 3 Abs. 3 eine
+      fristgerechte Präzisierungsaufforderung nebst Unterstützung zuteil (bei Buchst. a, b, d, e
+      ignoriert)? -/
+  praezisierungNachArt3Abs3Erfolgt : Option Bool
   /-- Ergebnis der Einzelfallabwägung nach Art. 4 Abs. 2 UAbs. 2 Satz 1–2 (relevant für Buchst. b
       bis e; bei Buchst. a entfällt eine Abwägung mangels vorhandener Information). -/
   abwaegung : Option AbwaegungsErgebnis
@@ -314,10 +318,11 @@ structure AblehnungAbs2Kontext where
   grund : AblehnungsgrundAbs2
   /-- Hat der Mitgliedstaat diesen fakultativen Ablehnungsgrund vorgesehen? -/
   msSiehtAusnahmeVor : Option Bool
-  /-- Sind etwaige tatbestandsspezifische Zusatzvoraussetzungen erfüllt (z. B. gesetzliche
-      Vertraulichkeit bei a/f, rechtlicher Schutz bei d, fehlende Zustimmung bei f/g; bei b/c/e/h
-      `some true`)? -/
-  spezifischeVoraussetzungErfuellt : Option Bool := some true
+  /-- Ausschließlich bei Buchst. a, d, f und g ausgewertet: Sind die tatbestandsspezifischen
+      Zusatzvoraussetzungen erfüllt (gesetzliche Vertraulichkeit bei a/f, rechtlicher Schutz bei d,
+      fehlende Zustimmung bei f/g sowie fehlende gesetzliche Pflicht bei g)? Bei Buchst. b, c, e
+      und h wird dieser Parameter ignoriert. -/
+  spezifischeVoraussetzungErfuellt : Option Bool
   /-- Hätte die Bekanntgabe bei enger Auslegung negative Auswirkungen auf das geschützte
       Rechtsgut? -/
   negativeAuswirkung : Option Bool
@@ -330,22 +335,34 @@ deriving DecidableEq, Repr
 
 /-- Art. 4 Abs. 2 Buchst. a bis h und UAbs. 2 Satz 1 bis 3: Darf ein Antrag auf Zugang zu
     Umweltinformationen nach Art. 4 Abs. 2 abgelehnt werden?
+    * `spezifischeVoraussetzungErfuellt` wird ausschließlich für Buchst. a, d, f und g geprüft
+      und für Buchst. b, c, e und h ignoriert.
     * Zwingende Ablehnungssperren (`nein`): Ausnahme im Mitgliedstaat nicht vorgesehen,
-      spezifische Voraussetzung oder negative Auswirkung fehlt, **Emissionsklausel** greift
-      (Buchst. a, d, f, g oder h bei Emissionsinformationen) oder das öffentliche
+      spezifische Voraussetzung (bei a/d/f/g) oder negative Auswirkung fehlt, **Emissionsklausel**
+      greift (Buchst. a, d, f, g oder h bei Emissionsinformationen) oder das öffentliche
       Bekanntgabeinteresse überwiegt.
     * Zulässig (`ja`) nur, wenn alle positiven Voraussetzungen einschließlich der
       Einzelfallabwägung zugunsten des Verweigerungsinteresses geklärt sind und (bei Buchst. a, d,
       f, g, h) feststeht, dass keine Emissionsinformationen betroffen sind.
     * Andernfalls `offen`. -/
 def ablehnungAbs2Zulaessig (k : AblehnungAbs2Kontext) : Ergebnis :=
+  let spez : Option Bool :=
+    match k.grund with
+    | .vertraulichkeitBeratungen
+    | .geschaeftsOderBetriebsgeheimnisse
+    | .personenbezogeneDaten
+    | .freiwilligUebermittelteInformationen => k.spezifischeVoraussetzungErfuellt
+    | .internationaleBeziehungenSicherheitVerteidigung
+    | .gerichtsUndUntersuchungsverfahren
+    | .geistigesEigentum
+    | .schutzVonUmweltbereichen => some true
   if k.msSiehtAusnahmeVor == some false ||
-      k.spezifischeVoraussetzungErfuellt == some false ||
+      spez == some false ||
       k.negativeAuswirkung == some false ||
       (emissionsklauselSperrt k.grund && k.betrifftEmissionenInUmwelt == some true) ||
       k.abwaegung == some .oeffentlichesInteresseUeberwiegt then .nein
   else if k.msSiehtAusnahmeVor == some true &&
-      k.spezifischeVoraussetzungErfuellt == some true &&
+      spez == some true &&
       k.negativeAuswirkung == some true &&
       (!emissionsklauselSperrt k.grund || k.betrifftEmissionenInUmwelt == some false) &&
       k.abwaegung == some .verweigerungsInteresseUeberwiegt then .ja
@@ -353,19 +370,22 @@ def ablehnungAbs2Zulaessig (k : AblehnungAbs2Kontext) : Ergebnis :=
 
 /-- Anwendungsbereich der Pflicht zum auszugsweisen Zugang nach Art. 4 Abs. 4. -/
 inductive TrennungsAnwendungsfall where
+  /-- Ausnahme nach Art. 4 Abs. 1 Buchst. a, b oder c (von Art. 4 Abs. 4 nicht erfasst). -/
+  | abs1BuchstABC
   /-- Ausnahme nach Art. 4 Abs. 1 Buchst. d oder e. -/
   | abs1BuchstDOderE
-  /-- Ausnahme nach Art. 4 Abs. 2. -/
+  /-- Ausnahme nach Art. 4 Abs. 2 (Buchst. a bis h). -/
   | abs2
-  /-- Sonstiger Ablehnungsgrund (von Art. 4 Abs. 4 nicht ausdrücklich genannt). -/
-  | andererGrund
 deriving DecidableEq, Repr
 
 /-- Art. 4 Abs. 4: Besteht eine Pflicht, die nicht von der Ausnahme erfassten Teile der
-    beantragten Umweltinformationen auszugsweise zugänglich zu machen? -/
+    beantragten Umweltinformationen auszugsweise zugänglich zu machen?
+    Nach dem Wortlaut gilt die Trennungs- und Teilzugangspflicht ausschließlich für Ausnahmen
+    nach Abs. 1 Buchst. d und e sowie Abs. 2; für Abs. 1 Buchst. a, b oder c besteht keine
+    Teilzugangspflicht nach Art. 4 Abs. 4 (`nein`). -/
 def teilzugangPflicht (fall : TrennungsAnwendungsfall) (trennbar : Option Bool) : Ergebnis :=
   match fall with
-  | .andererGrund => .offen
+  | .abs1BuchstABC => .nein
   | .abs1BuchstDOderE | .abs2 =>
     match trennbar with
     | some true => .ja
@@ -462,13 +482,13 @@ def verwaltungsueberpruefungKonform (zugaenglich zuegig : Option Bool)
   else if zugaenglich == some true && zuegig == some true then .ja
   else .offen
 
-/-- Art. 6 Abs. 1 und 2 i. V. m. Art. 10 und Art. 13: Steht dem Antragsteller der unionsrechtlich
-    vorgeschriebene zweistufige Rechtsschutz (Verwaltungsüberprüfung nach Abs. 1 NEBEN
-    gerichtlicher bzw. unabhängiger Überprüfung nach Abs. 2) zur Verfügung? -/
+/-- Art. 6 Abs. 1 und 2 i. V. m. Art. 10 UAbs. 1 und Art. 12: Steht dem Antragsteller der
+    unionsrechtlich vorgeschriebene zweistufige Rechtsschutz (Verwaltungsüberprüfung nach Abs. 1
+    NEBEN gerichtlicher bzw. unabhängiger Überprüfung nach Abs. 2) zur Verfügung? -/
 def rechtsschutzZweistufigAnspruch (datum : DatumZahl) (umgesetzt : Option Bool)
-    (lesart : UmsetzungsLesart) (stufe1Verwaltungsweg : Ergebnis)
+    (stufe1Verwaltungsweg : Ergebnis)
     (stufe2GerichtOderUnabhaengigeStelle : Bool) : Ergebnis :=
-  let rahmen := richtlinienRahmenAnwendbar datum umgesetzt lesart
+  let rahmen := richtlinienRahmenAnwendbar datum umgesetzt
   let stufe2 : Ergebnis := if stufe2GerichtOderUnabhaengigeStelle then .ja else .nein
   ergebnisUnd rahmen (ergebnisUnd stufe1Verwaltungsweg stufe2)
 
@@ -492,22 +512,33 @@ def entscheidungArt6Abs3Konform
 
 /-- Art. 4 Abs. 2 UAbs. 2 Satz 3 (Emissionsklausel): Bei jedem gesperrten Ablehnungsgrund
     (Buchst. a, d, f, g, h) ist die Ablehnung von Informationen über Emissionen in die Umwelt
-    unabhängig von nationaler Umsetzung, negativen Auswirkungen und Abwägung stets unzulässig. -/
+    unabhängig von nationaler Umsetzung, spezifischer Voraussetzung, negativen Auswirkungen und
+    Abwägung stets unzulässig. -/
 theorem emissionsklausel_sperrt_ablehnung_immer (g : AblehnungsgrundAbs2)
     (hg : emissionsklauselSperrt g = true)
     (ms spez neg : Option Bool) (abw : Option AbwaegungsErgebnis) :
     ablehnungAbs2Zulaessig ⟨g, ms, spez, neg, some true, abw⟩ = .nein := by
   simp [ablehnungAbs2Zulaessig, hg]
 
+/-- Art. 4 Abs. 2 Buchst. b, c, e und h enthalten keine tatbestandsspezifische Zusatzvoraussetzung:
+    `spezifischeVoraussetzungErfuellt` hat für diese Gründe keinen Einfluss auf die Zulässigkeit
+    der Ablehnung. -/
+theorem spezifische_voraussetzung_fuer_b_c_e_h_unerheblich (g : AblehnungsgrundAbs2)
+    (hg : g = .internationaleBeziehungenSicherheitVerteidigung ∨
+      g = .gerichtsUndUntersuchungsverfahren ∨
+      g = .geistigesEigentum ∨
+      g = .schutzVonUmweltbereichen)
+    (ms spez1 spez2 neg em : Option Bool) (abw : Option AbwaegungsErgebnis) :
+    ablehnungAbs2Zulaessig ⟨g, ms, spez1, neg, em, abw⟩ =
+    ablehnungAbs2Zulaessig ⟨g, ms, spez2, neg, em, abw⟩ := by
+  rcases hg with rfl | rfl | rfl | rfl <;> rfl
+
 /-- Art. 4 Abs. 2 UAbs. 2 Satz 1–2: Ohne geklärte Einzelfallabwägung (`abwaegung = none`) darf
     eine Ablehnung nach Art. 4 Abs. 2 niemals mit `ja` bejaht werden. -/
 theorem offene_abwaegung_nie_ja (g : AblehnungsgrundAbs2)
     (ms spez neg em : Option Bool) :
     ablehnungAbs2Zulaessig ⟨g, ms, spez, neg, em, none⟩ ≠ .ja := by
-  simp only [ablehnungAbs2Zulaessig]
-  split
-  · decide
-  · simp
+  cases g <;> simp only [ablehnungAbs2Zulaessig] <;> split <;> simp
 
 /-- Art. 4 Abs. 2 UAbs. 2 Satz 2: Überwiegt im Einzelfall das öffentliche Interesse an der
     Bekanntgabe, ist die Ablehnung nach Art. 4 Abs. 2 stets unzulässig (`nein`). -/
@@ -527,35 +558,43 @@ theorem art5_abs1_immer_gebuehrenfrei (art : ZugangsArtArt5)
 /-- Art. 6 Abs. 1 und 2: Fehlt die zweite (gerichtliche bzw. unabhängige) Überprüfungsstufe, ist
     der zweistufige Rechtsschutz nach Art. 6 unabhängig von der Verwaltungsstufe nicht gewahrt. -/
 theorem rechtsschutz_ohne_stufe2_nie_erfuellt (datum : DatumZahl) (umgesetzt : Option Bool)
-    (lesart : UmsetzungsLesart) (stufe1 : Ergebnis) :
-    rechtsschutzZweistufigAnspruch datum umgesetzt lesart stufe1 false = .nein := by
+    (stufe1 : Ergebnis) :
+    rechtsschutzZweistufigAnspruch datum umgesetzt stufe1 false = .nein := by
   unfold rechtsschutzZweistufigAnspruch
-  cases richtlinienRahmenAnwendbar datum umgesetzt lesart <;> cases stufe1 <;> rfl
+  cases richtlinienRahmenAnwendbar datum umgesetzt <;> cases stufe1 <;> rfl
 
 -- Zweiseitige Schwellen- und Grenzsätze zu Emissionsklausel, Art. 4, 5 und 6 --
 
 /-- Vollständige Abgrenzung aller acht Ablehnungsgründe nach Art. 4 Abs. 2 Buchst. a bis h unter
     der Emissionsklausel (a, d, f, g, h gesperrt vs. b, c, e weiterhin zulässig bei geklärter
-    Abwägung) sowie Abgrenzung gegenüber `betrifftEmissionenInUmwelt = some false` und `none`. -/
+    Abwägung) sowie Abgrenzung der spezifischen Zusatzvoraussetzungen (nur bei a, d, f, g geprüft;
+    bei b, c, e, h ignoriert). -/
 theorem emissionsklausel_alle_acht_gruende :
-    let pruefe (g : AblehnungsgrundAbs2) (em : Option Bool) :=
-      ablehnungAbs2Zulaessig ⟨g, some true, some true, some true, em,
+    let pruefe (g : AblehnungsgrundAbs2) (spez em : Option Bool) :=
+      ablehnungAbs2Zulaessig ⟨g, some true, spez, some true, em,
         some .verweigerungsInteresseUeberwiegt⟩
     -- Buchst. a, d, f, g, h: bei Emissionsinformationen gesperrt (.nein), ohne Emissionen (.ja),
     -- bei ungeklärter Emissionseigenschaft (.offen)
-    pruefe .vertraulichkeitBeratungen (some true) = .nein ∧
-    pruefe .geschaeftsOderBetriebsgeheimnisse (some true) = .nein ∧
-    pruefe .personenbezogeneDaten (some true) = .nein ∧
-    pruefe .freiwilligUebermittelteInformationen (some true) = .nein ∧
-    pruefe .schutzVonUmweltbereichen (some true) = .nein ∧
-    pruefe .geschaeftsOderBetriebsgeheimnisse (some false) = .ja ∧
-    pruefe .geschaeftsOderBetriebsgeheimnisse none = .offen ∧
-    -- Buchst. b, c, e: auch bei Emissionsinformationen weiterhin zulässig (.ja)
-    pruefe .internationaleBeziehungenSicherheitVerteidigung (some true) = .ja ∧
-    pruefe .gerichtsUndUntersuchungsverfahren (some true) = .ja ∧
-    pruefe .geistigesEigentum (some true) = .ja ∧
+    pruefe .vertraulichkeitBeratungen (some true) (some true) = .nein ∧
+    pruefe .geschaeftsOderBetriebsgeheimnisse (some true) (some true) = .nein ∧
+    pruefe .personenbezogeneDaten (some true) (some true) = .nein ∧
+    pruefe .freiwilligUebermittelteInformationen (some true) (some true) = .nein ∧
+    pruefe .schutzVonUmweltbereichen none (some true) = .nein ∧
+    pruefe .geschaeftsOderBetriebsgeheimnisse (some true) (some false) = .ja ∧
+    pruefe .geschaeftsOderBetriebsgeheimnisse (some true) none = .offen ∧
+    -- Spezifische Zusatzvoraussetzungen greifen bei a/d/f/g (some false → .nein, none → .offen)
+    pruefe .vertraulichkeitBeratungen (some false) (some false) = .nein ∧
+    pruefe .vertraulichkeitBeratungen none (some false) = .offen ∧
+    pruefe .geschaeftsOderBetriebsgeheimnisse (some false) (some false) = .nein ∧
+    pruefe .personenbezogeneDaten none (some false) = .offen ∧
+    pruefe .freiwilligUebermittelteInformationen (some false) (some false) = .nein ∧
+    -- Buchst. b, c, e, h: spezifische Voraussetzung wird ignoriert (auch none / some false → .ja)
+    pruefe .internationaleBeziehungenSicherheitVerteidigung none (some true) = .ja ∧
+    pruefe .gerichtsUndUntersuchungsverfahren (some false) (some true) = .ja ∧
+    pruefe .geistigesEigentum none (some true) = .ja ∧
+    pruefe .schutzVonUmweltbereichen (some false) (some false) = .ja ∧
     -- Ohne geklärte Abwägung bleibt auch Buchst. b offen
-    ablehnungAbs2Zulaessig ⟨.internationaleBeziehungenSicherheitVerteidigung, some true, some true,
+    ablehnungAbs2Zulaessig ⟨.internationaleBeziehungenSicherheitVerteidigung, some true, none,
       some true, some true, none⟩ = .offen := by
   decide
 
@@ -563,15 +602,18 @@ theorem emissionsklausel_alle_acht_gruende :
 theorem ablehnung_art4_abs1_abs4_abs5_grenzen :
     let normal : FristverlaengerungKontext := ⟨false, false, false, false, none⟩
     let komplexGueltig : FristverlaengerungKontext := ⟨true, true, true, true, some ⟨1, 0⟩⟩
-    -- Art. 4 Abs. 1 Buchst. c verlangt vorherige Präzisierung nach Art. 3 Abs. 3
+    -- Art. 4 Abs. 1 Buchst. c verlangt vorherige Präzisierung nach Art. 3 Abs. 3 (none → .offen)
     ablehnungAbs1Zulaessig ⟨.zuAllgemeinFormuliert, some true, some true, some false,
       some .verweigerungsInteresseUeberwiegt⟩ = .nein ∧
+    ablehnungAbs1Zulaessig ⟨.zuAllgemeinFormuliert, some true, some true, none,
+      some .verweigerungsInteresseUeberwiegt⟩ = .offen ∧
     ablehnungAbs1Zulaessig ⟨.zuAllgemeinFormuliert, some true, some true, some true,
       some .verweigerungsInteresseUeberwiegt⟩ = .ja ∧
-    ablehnungAbs1Zulaessig ⟨.interneMitteilungen, some true, some true, some true, none⟩ = .offen ∧
-    ablehnungAbs1Zulaessig ⟨.interneMitteilungen, some true, some true, some true,
+    -- Bei anderen Gründen (z. B. Buchst. e und a) ist praezisierungNachArt3Abs3Erfolgt unerheblich
+    ablehnungAbs1Zulaessig ⟨.interneMitteilungen, some true, some true, none, none⟩ = .offen ∧
+    ablehnungAbs1Zulaessig ⟨.interneMitteilungen, some true, some true, none,
       some .oeffentlichesInteresseUeberwiegt⟩ = .nein ∧
-    ablehnungAbs1Zulaessig ⟨.nichtVorhandenOderBereitgehalten, some true, some true, some true,
+    ablehnungAbs1Zulaessig ⟨.nichtVorhandenOderBereitgehalten, some true, some true, none,
       none⟩ = .ja ∧
     -- Art. 4 Abs. 1 Buchst. a Satz 2 & UAbs. 2
     weiterleitungsOderHinweisPflichtErfuellt true false false = false ∧
@@ -579,11 +621,12 @@ theorem ablehnung_art4_abs1_abs4_abs5_grenzen :
     weiterleitungsOderHinweisPflichtErfuellt true false true = true ∧
     benennungsPflichtAbs1UAbs2Erfuellt true true false = false ∧
     benennungsPflichtAbs1UAbs2Erfuellt true true true = true ∧
-    -- Art. 4 Abs. 4: Teilzugang
+    -- Art. 4 Abs. 4: Teilzugang (nur für Abs. 1 Buchst. d/e und Abs. 2; nicht für Abs. 1 Buchst. a–c)
     teilzugangPflicht .abs2 (some true) = .ja ∧
     teilzugangPflicht .abs1BuchstDOderE (some false) = .nein ∧
     teilzugangPflicht .abs2 none = .offen ∧
-    teilzugangPflicht .andererGrund (some true) = .offen ∧
+    teilzugangPflicht .abs1BuchstABC (some true) = .nein ∧
+    teilzugangPflicht .abs1BuchstABC none = .nein ∧
     -- Art. 4 Abs. 5: zweiseitige Fristgrenzen (1 Monat und 2 Monate) sowie Form & Belehrung
     ablehnungsMitteilungKonform ⟨⟨0, 29⟩, normal, .strengeFristbindung, true, true, true, true⟩ = true ∧
     ablehnungsMitteilungKonform ⟨⟨1, 0⟩, normal, .strengeFristbindung, true, true, true, true⟩ = true ∧
@@ -619,11 +662,10 @@ theorem rechtsschutz_art6_definition :
     verwaltungsueberpruefungKonform (some true) (some true) .hoheKosten = .nein ∧
     verwaltungsueberpruefungKonform (some true) none .keineKosten = .offen ∧
     verwaltungsueberpruefungKonform (some false) (some true) .keineKosten = .nein ∧
-    rechtsschutzZweistufigAnspruch 20050214 (some true) .nurNachNationalerUmsetzung .ja true = .ja ∧
-    rechtsschutzZweistufigAnspruch 20050213 (some false) .unbeschadetVertikalerDirektwirkung
-      .ja true = .nein ∧
-    rechtsschutzZweistufigAnspruch 20050214 (some false) .unbeschadetVertikalerDirektwirkung
-      .ja true = .offen ∧
+    rechtsschutzZweistufigAnspruch 20030213 (some true) .ja true = .nein ∧
+    rechtsschutzZweistufigAnspruch 20050214 (some true) .ja true = .ja ∧
+    rechtsschutzZweistufigAnspruch 20050213 (some false) .ja true = .nein ∧
+    rechtsschutzZweistufigAnspruch 20050214 (some false) .ja true = .offen ∧
     drittRechtsbehelfNachArt6Abs2 (some true) = .ja ∧
     drittRechtsbehelfNachArt6Abs2 (some false) = .nein ∧
     drittRechtsbehelfNachArt6Abs2 none = .offen ∧
