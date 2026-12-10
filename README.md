@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **171 verifizierte Befunde** über alle 33 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 130 · `W1`: 38; `B1`: 136 Lean-bewiesen, `B2`: 35 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **179 verifizierte Befunde** über alle 34 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 135 · `W1`: 41; `B1`: 142 Lean-bewiesen, `B2`: 37 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-151](BEFUNDE.md#eu-bef-151) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-156](BEFUNDE.md#eu-bef-156) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -55,6 +55,7 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **171 verifizierte Be
 | E-Commerce-Richtlinie (RL 2000/31/EG) | Konsolidierte Post-DSA-Fassung ab 17. 2. 2024 (`02000L0031-20240217`) & Erstfassung (`32000L0031`) | Art. 1–11, 16–22 & Anhang (Dienst der Informationsgesellschaft, Herkunftslandprinzip & 8 Anhang-Ausnahmen mit Rom-I-/Verbraucherrechte-Brücke, Abweichungsverfahren *Google Ireland* C-376/22 & C-662/22, Impressum *deutsche internet versicherung* C-298/07, Art. 7/13 ePrivacy & Verbandsklagen Anhang I Nr. (6), reine E-Mail-Ausnahme Art. 10 Abs. 4 / 11 Abs. 3, DSA-Stichtagsumschlag Art. 89 am 16./17. 2. 2024) |
 | NIS-2-Richtlinie (RL (EU) 2022/2555) | Konsolidierte Fassung 27. 12. 2022 inkl. Berichtigung ABl. L vom 22. 12. 2023 (`02022L2555-20221227`) & Erstfassung (`32022L2555`) | Art. 1–6, 20–21, 23, 26–28, 30–36, 41–45 & Anhänge I–II (wesentliche/wichtige Einrichtungen & Drittkategorie Domänennamen-Registrare, Art. 2 Abs. 8 Teilbefreiung & Abs. 10 Doppelbefreiung mit DORA Art. 2 Abs. 4, Governance Art. 20, 10 Mindestmaßnahmen, Meldepflichten 24h/72h/1 Monat inkl. eIDAS/CRA/DSGVO/DORA, Aufsichtsasymmetrie, 10/7 Mio. EUR bzw. 2/1,4 %-Bußen & einseitiges *Ne bis in idem* Art. 35) |
 | Produktsicherheitsverordnung / GPSR (VO (EU) 2023/988) | Konsolidierte Fassung 29. 5. 2026 inkl. VO (EU) 2024/2748 & Berichtigung L 2023/90192 (`02023R0988-20260529`) & Erstfassung (`32023R0988`) | Art. 1–16, 19–22, 25–26, 28, 35–39, 43–44, 49–52 (Anwendung inkl. Auslassung Kapitel XI & CRA-Art.-11-/Kapitel-IIa-Koordination, Sicherheitsgebot & Konformitätsvermutung, Notfallverfahren Art. 8a–8c, Pflichten & Aufbewahrung 5/6/10 Jahre, wesentliche Änderung Art. 13 inkl. CRA/ProdHaftRL, verantwortliche Person Art. 16/19, Online-Marktplätze Art. 22 2-/3-Tage-Fristen & DSA-Brücke, Safety-Gate-4-Tage, Rückrufabhilfen Art. 37 vs. WKRL, Haftung Art. 43 Abs. 2 & Verbandsklagen Anhang I Nr. (8)) |
+| Zweite Zahlungsdiensterichtlinie (PSD2, RL (EU) 2015/2366) | Konsolidierte Post-DORA-Fassung 17. 1. 2025 (`02015L2366-20250117`) & Erstfassung (`32015L2366`) | Art. 1–5, 18 Abs. 6, 37–38, 61–68, 69–74, 76–77, 80, 88–90, 93–103, 107–108, 115 & Anhang I (Zahlungsdienste, Handelsagent Art. 3 Buchst. b vs. ErwG 11, One-Leg Art. 2 Abs. 4 & Surcharging inkl. Geoblocking/VRRL, Open-Banking-Zugang, 13-Monats-Rügefrist Art. 71, sofortige Erstattung Art. 73 *Tukowiecka* C-70/25 & SCA-Haftung Art. 74 Abs. 2, Art. 94 vs. DSGVO, DORA-Übergang Art. 96 Abs. 7 & Abs. 1 UAbs. 2, Vollharmonisierung Art. 107 & Verbandsklagen Anhang I Nr. (54)) |
 
 Laufende Erweiterungen und Vertiefungen stehen als Draft-PRs oder Issues im Repo.
 
