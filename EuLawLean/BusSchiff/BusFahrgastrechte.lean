@@ -9,31 +9,35 @@ Unmittelbare Geltung als Verordnung ab dem 1. März 2013 (Art. 34).
 
 Modelliert:
 * Art. 34: Anwendungsbeginn am 1. März 2013 (`20130301`) und unmittelbare Geltung.
-* Art. 2 Abs. 1–3 und 8: Geltungsbereich für Linienverkehrsdienste mit Abfahrts- oder Ankunftsort
-  in einem Mitgliedstaat samt der 250-km-Wegstreckenschwelle (voller Schutz ab 250 km vs.
-  Kernrechte unter 250 km nach Abs. 2), Gelegenheitsverkehrsdienste (Abs. 3) sowie
-  Pauschalreise-Ausschluss (Abs. 8).
+* Art. 2 Abs. 1–3 und 8 (sowie Art. 3 Buchst. m–n): Geltungsbereich für Linienverkehrsdienste mit
+  Abfahrts- oder Ankunftsort in einem Mitgliedstaat samt der 250-km-Wegstreckenschwelle (voller
+  Schutz ab 250 km vs. Kernrechte unter 250 km nach Abs. 2), Gelegenheitsverkehrsdienste (Abs. 3)
+  sowie Pauschalreise-Ausschluss (Abs. 8; Hinweis: Verweise auf RL 90/314/EWG gelten nach Art. 29
+  RL (EU) 2015/2302 als Verweise auf die Pauschalreiserichtlinie (EU) 2015/2302).
 * Art. 4 Abs. 2 und Art. 6 Abs. 1–2: Diskriminierungsverbot bei Beförderungsbedingungen und
   Tarifen (unbeschadet Sozialtarife) sowie Unabdingbarkeit zugunsten der Fahrgäste (günstigere
   Bedingungen zulässig).
-* Art. 7 Abs. 2 und Art. 8: Unionsrechtliche Untergrenzen für nationale Unfall-Höchstgrenzen
+* Art. 7 Abs. 2 und Art. 8 UAbs. 2: Unionsrechtliche Untergrenzen für nationale Unfall-Höchstgrenzen
   (220 000 EUR je Fahrgast, 1 200 EUR je Gepäckstück; voller Ersatz für Rollstühle und
-  Mobilitätshilfen) sowie unmittelbare praktische Hilfe nach Unfällen (Unterbringungsdeckel
-  80 EUR/Nacht, höchstens zwei Nächte).
-* Art. 9 Abs. 1–2, Art. 10 Abs. 1, 4–5 und Art. 14 Abs. 1, 4: Beförderungsanspruch behinderter
-  Menschen und Personen mit eingeschränkter Mobilität (PRM) ohne Aufpreis, eng begrenzte
-  Ausnahmen (Sicherheit, Bauart/Infrastruktur), kostenlose Begleitperson, schriftliche Gründe
-  binnen fünf Arbeitstagen sowie Voraussetzungen der Hilfeleistung (36-Stunden-Voranmeldung;
-  Einfinden höchstens 60 Minuten bzw. mangels Vorgabe spätestens 30 Minuten vor Abfahrt;
-  Zumutbarkeitsbemühungen ohne Meldung).
+  Mobilitätshilfen) sowie Unterbringungsdeckel nach Unfällen (80 EUR/Nacht, höchstens zwei Nächte).
+* Art. 9 Abs. 1, Art. 10 Abs. 1, 5, Art. 12, Art. 13 Abs. 1–2 und Art. 14 Abs. 1, 4 (Art. 9 Abs. 2
+  und Art. 10 Abs. 4 nur zitiert): Beförderungsanspruch behinderter Menschen und Personen mit
+  eingeschränkter Mobilität (PRM) mit Schutzumfangsbindung (nicht im Gelegenheitsverkehr nach
+  Art. 2 Abs. 3; Art. 10 Abs. 5 und Art. 12–14 nur ab 250 km nach Art. 2 Abs. 1–2), eng begrenzte
+  Ausnahmen (Sicherheit, Bauart/Infrastruktur), schriftliche Gründe binnen fünf Arbeitstagen,
+  Beschränkung der Busbahnhof-Hilfeleistung auf benannte Busbahnhöfe (Art. 12, Art. 13 Abs. 1)
+  gegenüber Hilfeleistung an Bord (Art. 13 Abs. 2) sowie Voraussetzungen der Hilfeleistung
+  (36-Stunden-Voranmeldung; Einfinden höchstens 60 Minuten bzw. mangels Vorgabe spätestens
+  30 Minuten vor Abfahrt; Zumutbarkeitsbemühungen ohne Meldung).
 * Art. 19 Abs. 1, 2, 4, 5 und Art. 23 Abs. 1: Wahlrecht (Fortsetzung/Weiterreise oder
   Erstattung) bei Überbuchung, Annullierung oder Abfahrtsverspätung von mehr als 120 Minuten,
   50-%-Fahrpreisentschädigung bei unterlassenem Wahlrechtsangebot des Beförderers (Abs. 2; zwei
   Lesarten für Abfahrten von einer Bushaltestelle statt eines Busbahnhofs), einmonatige
-  Zahlungsfrist für die Entschädigung, 14-tägige Erstattungsfrist (Abs. 5) sowie Ausnahme für
-  Fahrscheine mit offenen Reisedaten (Art. 23 Abs. 1, ausgenommen Zeitfahrkarten).
-* Art. 20 Abs. 1 und 4: 30-Minuten-Informationsfrist ab Busbahnhof (sowie elektronische
-  Bereitstellung ab Bushaltestelle auf Verlangen, sofern machbar).
+  Zahlungsfrist für die Entschädigung, 14-tägige Erstattungsfrist in Geld bzw. mit Einverständnis
+  in anderer Form (Abs. 5) sowie Ausnahme für Fahrscheine mit offenen Reisedaten (Art. 23 Abs. 1,
+  ausgenommen Zeitfahrkarten).
+* Art. 20 Abs. 1 und 4: Bestehen der Informationspflicht ab Busbahnhof (sowie elektronische
+  Bereitstellung ab Bushaltestelle auf Verlangen, sofern machbar) und 30-Minuten-Informationsfrist.
 * Art. 21 und Art. 23 Abs. 1–2: Kostenlose Hilfeleistung (Verpflegung nach Buchst. a; Hotel bis
   80 EUR/Nacht und höchstens zwei Nächte nach Buchst. b) bei Fahrten über 3 Stunden (> 180 Min.)
   ab Busbahnhof bei Annullierung oder Verspätung von mehr als 90 Minuten; Befreiung allein von
@@ -48,11 +52,15 @@ Nicht modelliert:
   Kapitel III bei mindestens gleichwertigem nationalem Schutzniveau nach Art. 18 und die
   befristete Fahrerschulungsausnahme nach Art. 16 Abs. 2.
 * Zurechnung anderer ausführender Parteien (Art. 5), nationale Schadensberechnung bei Tod,
-  Körperverletzung oder Gepäckverlust (Art. 7 Abs. 1), Betriebsunfähigkeit während der Fahrt
-  (Art. 19 Abs. 3), Information über alternative Anschlüsse (Art. 20 Abs. 2), weitergehende
-  Schadensersatzansprüche nach nationalem Recht (Art. 22).
-* Zugangsbedingungen, Benennung von Busbahnhöfen, Mitteilungen an Dritte, Schulungen,
-  Entschädigung für Mobilitätshilfen nach Art. 17 sowie die Leistungslisten in Anhang I und II.
+  Körperverletzung oder Gepäckverlust (Art. 7 Abs. 1), sonstige unmittelbare Unfallhilfe (Art. 8
+  UAbs. 1), Betriebsunfähigkeit während der Fahrt (Art. 19 Abs. 3), Information über alternative
+  Anschlüsse (Art. 20 Abs. 2), weitergehende Schadensersatzansprüche nach nationalem Recht
+  (Art. 22).
+* Aufpreisverbot (Art. 9 Abs. 2, nur zitiert), Beförderungsalternative und Begleitperson
+  (Art. 10 Abs. 2–4; Abs. 4 nur zitiert), Zugangsbedingungen (Art. 11), Benennungsverfahren und
+  Kommissionsliste der Busbahnhöfe (Art. 12 Sätze 2–3), Mitteilungen an Dritte (Art. 15),
+  Schulungen (Art. 16), Entschädigung für Mobilitätshilfen nach Art. 17 sowie die Leistungslisten
+  in Anhang I und II.
 * Allgemeine Reiseinformationen, Unterrichtung über Fahrgastrechte, nationale Durchsetzungsstellen,
   Berichterstattung, Zusammenarbeit und Sanktionen (Art. 24–26, 28–33).
 -/
@@ -95,6 +103,15 @@ def art2_8 : Zitat := zitat "32011R0181" "Art. 2 Abs. 8"
   nicht für Fälle, in denen eine Pauschalreise gemäß der genannten Richtlinie aus anderen Gründen \
   als der Annullierung eines Linienverkehrsdienstes annulliert wird."
 
+def art3_m : Zitat := zitat "32011R0181" "Art. 3 Buchst. m"
+  "„Busbahnhof“ einen mit Personal besetzten Busbahnhof, an dem ein Linienverkehrsdienst auf \
+  einer bestimmten Strecke planmäßig hält, um Fahrgäste aufzunehmen oder abzusetzen, und der mit \
+  Einrichtungen wie Abfertigungsschaltern, Warteräumen oder Fahrscheinschaltern ausgestattet ist;"
+
+def art3_n : Zitat := zitat "32011R0181" "Art. 3 Buchst. n"
+  "„Bushaltestelle“ jede Stelle, die kein Busbahnhof ist und an der ein Linienverkehrsdienst auf \
+  einer bestimmten Strecke planmäßig hält, um Fahrgäste aufzunehmen oder abzusetzen;"
+
 def art4_2 : Zitat := zitat "32011R0181" "Art. 4 Abs. 2"
   "Unbeschadet der Sozialtarife werden die von Beförderern angewandten Vertragsbedingungen und \
   Tarife der Allgemeinheit ohne jegliche unmittelbare oder mittelbare Diskriminierung aufgrund \
@@ -118,7 +135,7 @@ def art7_2 : Zitat := zitat "32011R0181" "Art. 7 Abs. 2"
   Wiederbeschaffungswert oder den Reparaturkosten der verloren gegangenen oder beschädigten \
   Ausrüstung."
 
-def art8_hotel : Zitat := zitat "32011R0181" "Art. 8"
+def art8_hotel : Zitat := zitat "32011R0181" "Art. 8 UAbs. 2"
   "Der Beförderer kann die Gesamtkosten der Unterbringung je Fahrgast auf 80 EUR pro Nacht und \
   auf höchstens zwei Nächte beschränken."
 
@@ -138,6 +155,18 @@ def art10_1 : Zitat := zitat "32011R0181" "Art. 10 Abs. 1"
   Reservierung vorzunehmen, einen Fahrschein auszustellen oder auf sonstige Weise zur Verfügung zu \
   stellen oder die Person an Bord des Fahrzeugs zu nehmen,"
 
+def art10_1_a : Zitat := zitat "32011R0181" "Art. 10 Abs. 1 Buchst. a"
+  "um geltenden Sicherheitsanforderungen nachzukommen, die durch Vorschriften des \
+  internationalen Rechts, des Unionsrechts oder des nationalen Rechts festgelegt sind, oder um \
+  Gesundheits- und Sicherheitsanforderungen nachzukommen, die von den zuständigen Behörden \
+  erlassen wurden;"
+
+def art10_1_b : Zitat := zitat "32011R0181" "Art. 10 Abs. 1 Buchst. b"
+  "wenn es wegen der Bauart des Fahrzeugs oder der Infrastruktur, einschließlich der Busbahnhöfe \
+  und Bushaltestellen, physisch nicht möglich ist, den Einstieg, den Ausstieg oder die \
+  Beförderung des behinderten Menschen oder der Person mit eingeschränkter Mobilität auf sichere \
+  und operationell durchführbare Weise vorzunehmen."
+
 def art10_4 : Zitat := zitat "32011R0181" "Art. 10 Abs. 4"
   "Eine solche Begleitperson wird kostenlos befördert; sofern machbar, wird ihr ein Sitzplatz \
   neben dem behinderten Menschen oder der Person mit eingeschränkter Mobilität zugewiesen."
@@ -148,12 +177,27 @@ def art10_5 : Zitat := zitat "32011R0181" "Art. 10 Abs. 5"
   eingeschränkter Mobilität unverzüglich — und auf Verlangen schriftlich innerhalb von fünf \
   Arbeitstagen nach dem Antrag — über die entsprechenden Gründe."
 
-def art14_1_a : Zitat := zitat "32011R0181" "Art. 14 Abs. 1"
+def art12 : Zitat := zitat "32011R0181" "Art. 12"
+  "Die Mitgliedstaaten benennen die Busbahnhöfe, an denen Hilfeleistung für behinderte Menschen \
+  und Personen mit eingeschränkter Mobilität vorzusehen ist."
+
+def art13_1 : Zitat := zitat "32011R0181" "Art. 13 Abs. 1"
+  "Vorbehaltlich der Zugangsbedingungen gemäß Artikel 11 Absatz 1 bieten Beförderer und \
+  Busbahnhofbetreiber innerhalb ihres jeweiligen Zuständigkeitsbereichs behinderten Menschen und \
+  Personen mit eingeschränkter Mobilität an den von den Mitgliedstaaten benannten Busbahnhöfen \
+  kostenlos zumindest in dem in Anhang I Abschnitt a beschriebenen Umfang Hilfe an."
+
+def art13_2 : Zitat := zitat "32011R0181" "Art. 13 Abs. 2"
+  "Vorbehaltlich der Zugangsbedingungen gemäß Artikel 11 Absatz 1 bieten Beförderer behinderten \
+  Menschen und Personen mit eingeschränkter Mobilität in Kraftomnibussen kostenlos zumindest in dem \
+  in Anhang I Abschnitt b beschriebenen Umfang Hilfe an."
+
+def art14_1_a : Zitat := zitat "32011R0181" "Art. 14 Abs. 1 Buchst. a"
   "der Hilfsbedarf dem Beförderer, Busbahnhofbetreiber, Reisevermittler oder Reiseveranstalter \
   spätestens 36 Stunden vor dem Zeitpunkt, zu dem die Hilfeleistung benötigt wird, gemeldet wurde \
   und"
 
-def art14_1_b : Zitat := zitat "32011R0181" "Art. 14 Abs. 1"
+def art14_1_b : Zitat := zitat "32011R0181" "Art. 14 Abs. 1 Buchst. b"
   "sich der Betreffende an der benannten Stelle einfindet, und zwar i) zu einem im Voraus vom \
   Beförderer festgelegten Zeitpunkt, der höchstens 60 Minuten vor der veröffentlichten \
   Abfahrtszeit liegt, es sei denn, eine kürzere Frist wird zwischen dem Beförderer und dem \
@@ -174,6 +218,15 @@ def art19_1 : Zitat := zitat "32011R0181" "Art. 19 Abs. 1"
   verzögert, oder im Fall einer Überbuchung bietet er den Fahrgästen unverzüglich Folgendes zur \
   Auswahl an:"
 
+def art19_1_a : Zitat := zitat "32011R0181" "Art. 19 Abs. 1 Buchst. a"
+  "zum frühest möglichen Zeitpunkt Fortsetzung der Fahrt oder Weiterreise mit geänderter \
+  Streckenführung zum im Beförderungsvertrag festgelegten Zielort ohne Aufpreis und unter \
+  vergleichbaren Bedingungen wie im Beförderungsvertrag angegeben;"
+
+def art19_1_b : Zitat := zitat "32011R0181" "Art. 19 Abs. 1 Buchst. b"
+  "Erstattung des Fahrpreises und gegebenenfalls zum frühest möglichen Zeitpunkt kostenlose \
+  Rückfahrt mit dem Bus zum im Beförderungsvertrag festgelegten Abfahrtsort."
+
 def art19_2 : Zitat := zitat "32011R0181" "Art. 19 Abs. 2"
   "Bietet der Beförderer dem Fahrgast nicht die in Absatz 1 genannte Auswahl an, so hat der \
   Fahrgast zusätzlich zu der Erstattung des Fahrpreises nach Absatz 1 Buchstabe b einen Anspruch \
@@ -189,6 +242,10 @@ def art19_4 : Zitat := zitat "32011R0181" "Art. 19 Abs. 4"
 def art19_5 : Zitat := zitat "32011R0181" "Art. 19 Abs. 5"
   "Die in Absatz 1 Buchstabe b und Absatz 4 genannte Erstattung des Fahrpreises erfolgt binnen \
   14 Tagen, nachdem das Angebot gemacht worden oder der Erstattungsantrag eingegangen ist."
+
+def art19_5_satz4 : Zitat := zitat "32011R0181" "Art. 19 Abs. 5 Satz 4"
+  "Die Erstattung erfolgt in Geld, es sei denn, der Fahrgast ist mit einer anderen \
+  Erstattungsform einverstanden."
 
 def art20_1 : Zitat := zitat "32011R0181" "Art. 20 Abs. 1"
   "Bei Annullierung oder Verspätung der Abfahrt eines Linienverkehrsdienstes informiert der \
@@ -208,12 +265,12 @@ def art21_kopf : Zitat := zitat "32011R0181" "Art. 21"
   mehr als 90 Minuten bei Fahrten mit einer planmäßigen Dauer von über drei Stunden bietet der \
   Beförderer den Fahrgästen kostenlos Folgendes an:"
 
-def art21_a : Zitat := zitat "32011R0181" "Art. 21"
+def art21_a : Zitat := zitat "32011R0181" "Art. 21 Buchst. a"
   "Imbisse, Mahlzeiten oder Erfrischungen in angemessenem Verhältnis zur Wartezeit oder \
   Verspätung, sofern sie im Bus oder im Busbahnhof verfügbar oder in zumutbarer Weise zu \
   beschaffen sind;"
 
-def art21_b : Zitat := zitat "32011R0181" "Art. 21"
+def art21_b : Zitat := zitat "32011R0181" "Art. 21 Buchst. b"
   "ein Hotelzimmer oder eine andere Unterbringungsmöglichkeit sowie Beistand bei der Organisation \
   der Beförderung zwischen dem Busbahnhof und dem Ort der Unterbringung, sofern ein Aufenthalt \
   von einer Nacht oder mehr erforderlich ist. Der Beförderer kann die Gesamtkosten der \
@@ -251,9 +308,38 @@ def anwendungsbeginn : DatumZahl := 20130301
 /-- Wegstreckenschwelle nach Art. 2 Abs. 1–2 (250 km). -/
 def schwelleWegstreckeKm : Nat := 250
 
+/-- Verstrichene Frist in vollen Monaten zuzüglich weiterer Tage über die volle Monatszahl hinaus
+    (z. B. `⟨1, 0⟩` = genau 1 Monat, `⟨1, 1⟩` = 1 Monat und 1 Tag).
+    Vermeidet ungenaue Abrundungen auf ganze `Nat`-Monate. -/
+structure VerstricheneFrist where
+  /-- Zahl der vollständig verstrichenen Monate. -/
+  monate : Nat
+  /-- Zusätzliche Tage über die vollen Monate hinaus (`0` für die exakte Monatsgrenze). -/
+  zusaetzlicheTage : Nat
+deriving DecidableEq, Repr
+
+/-- Prüft, ob eine verstrichene Frist innerhalb von `maxMonate` Monaten liegt:
+    entweder weniger als `maxMonate` volle Monate oder genau `maxMonate` Monate ohne zusätzliche
+    Tage (`⟨maxMonate, 0⟩`). -/
+def innerhalbMonate (frist : VerstricheneFrist) (maxMonate : Nat) : Bool :=
+  frist.monate < maxMonate || (frist.monate == maxMonate && frist.zusaetzlicheTage == 0)
+
+/-- Ergebnis einer Fristprüfung, das fehlende Anwendbarkeit der Vorschrift sauber von
+    Fristwahrung und Verfristung trennt. -/
+inductive FristErgebnis where
+  /-- Die Fristvorschrift findet auf den vorliegenden Schutzumfang keine Anwendung. -/
+  | nichtAnwendbar
+  /-- Frist wurde eingehalten. -/
+  | fristgerecht
+  /-- Frist wurde überschritten (verfristet). -/
+  | verfristet
+deriving DecidableEq, Repr
+
 /-- Art des Kraftomnibusverkehrsdienstes (Art. 2 Abs. 1–3, Art. 3 Buchst. a–b). -/
 inductive DienstArt where
-  /-- Linienverkehrsdienst mit planmäßiger Wegstrecke in Kilometern. -/
+  /-- Linienverkehrsdienst mit planmäßiger Gesamtwegstrecke des Linienverkehrsdienstes in
+      Kilometern (Art. 2 Abs. 1–2: maßgeblich ist die planmäßige Wegstrecke des Dienstes,
+      nicht die individuell zurückgelegte Teilstrecke des einzelnen Fahrgasts). -/
   | linienverkehr (wegstreckeKm : Nat)
   /-- Gelegenheitsverkehrsdienst (Art. 2 Abs. 3, Art. 3 Buchst. b). -/
   | gelegenheitsverkehr
@@ -266,16 +352,20 @@ inductive Schutzumfang where
   /-- Linienverkehr ab 250 km: voller Schutz einschließlich Kapitel III und IV (Art. 2 Abs. 1). -/
   | vollstaendig
   /-- Linienverkehr unter 250 km: nur Kernrechte (Art. 4 Abs. 2, 9, 10 Abs. 1, 16 Abs. 1 b/2,
-      17 Abs. 1–2, 24–28; kein Kapitel IV, kein Art. 14). -/
+      17 Abs. 1–2, 24–28; kein Kapitel IV, kein Art. 10 Abs. 5, kein Art. 14). -/
   | kernrechteUnter250km
   /-- Gelegenheitsverkehr: ohne Art. 9–16, Art. 17 Abs. 3 und Kapitel IV–VI (Art. 2 Abs. 3). -/
   | gelegenheitsverkehr
 deriving DecidableEq, Repr
 
 /-- Art. 2 Abs. 1–3, 8 und Art. 34: Bestimmt den Schutzumfang der VO (EU) Nr. 181/2011.
+    * `dienst`: Bei `.linienverkehr wegstreckeKm` bezeichnet `wegstreckeKm` die planmäßige
+      Gesamtwegstrecke des Linienverkehrsdienstes nach Art. 2 Abs. 1–2 (nicht die ggf. kürzere
+      Teilstrecke eines einzelnen Fahrgasts).
     * `pauschalreiseAndererAnnullierungsgrund = true`: Art. 2 Abs. 8 schließt die Verordnung aus,
       wenn eine Pauschalreise aus anderen Gründen als der Annullierung eines Linienverkehrsdienstes
-      annulliert wird.
+      annulliert wird (Hinweis: der Verweis auf die Richtlinie 90/314/EWG gilt nach Art. 29
+      RL (EU) 2015/2302 als Verweis auf die Pauschalreiserichtlinie (EU) 2015/2302).
     * Befristete nationale Ausnahmen nach Art. 2 Abs. 4–5 sind nicht modelliert. -/
 def schutzumfang (stichtag : DatumZahl) (inMitgliedstaat : Bool)
     (pauschalreiseAndererAnnullierungsgrund : Bool) (dienst : DienstArt) : Schutzumfang :=
@@ -285,6 +375,22 @@ def schutzumfang (stichtag : DatumZahl) (inMitgliedstaat : Bool)
     | .linienverkehr km =>
       if km ≥ schwelleWegstreckeKm then .vollstaendig else .kernrechteUnter250km
     | .gelegenheitsverkehr => .gelegenheitsverkehr
+
+/-- Gelten Art. 9 und Art. 10 Abs. 1 (PRM-Beförderungsanspruch und -Ausnahmen) für den gegebenen
+    Schutzumfang? Nach Art. 2 Abs. 1–2 im gesamten Linienverkehr (ab und unter 250 km), nicht aber
+    im Gelegenheitsverkehr (Art. 2 Abs. 3 schließt Art. 9–16 aus). -/
+def art9Und10Abs1Anwendbar : Schutzumfang → Bool
+  | .vollstaendig | .kernrechteUnter250km => true
+  | .gelegenheitsverkehr | .nichtAnwendbar => false
+
+/-- Gilt der volle Schutz des Kapitels III (insbesondere Art. 10 Abs. 2–5 sowie Art. 11–15
+    einschließlich Art. 12–14) für den gegebenen Schutzumfang?
+    Nach Art. 2 Abs. 1–3 nur im Linienverkehr ab 250 km: Art. 2 Abs. 2 nennt unter 250 km nur
+    Art. 9, Art. 10 Abs. 1, Art. 16 Abs. 1 Buchst. b und Abs. 2 sowie Art. 17 Abs. 1–2; Art. 2
+    Abs. 3 schließt Art. 9–16 im Gelegenheitsverkehr aus. -/
+def vollesKapitelIIIAnwendbar : Schutzumfang → Bool
+  | .vollstaendig => true
+  | _ => false
 
 /-- Gilt Kapitel IV (Art. 19–23: Wahlrecht, 50-%-Entschädigung, 30-Min.-Info, Hilfeleistung)
     für den gegebenen Schutzumfang? Nach Art. 2 Abs. 1–3 nur im Linienverkehr ab 250 km. -/
@@ -327,26 +433,53 @@ def nationaleUnfallGrenzenZulaessig (hoechstgrenzeFahrgastEur hoechstgrenzeGepae
     Bool :=
   hoechstgrenzeFahrgastEur ≥ 220000 && hoechstgrenzeGepaeckEur ≥ 1200
 
-/-- Art. 9 Abs. 1 und Art. 10 Abs. 1: Darf ein Beförderer, Reisevermittler oder Reiseveranstalter
-    eine Buchung, Fahrscheinausstellung oder Beförderung aufgrund einer Behinderung oder
-    eingeschränkten Mobilität verweigern?
-    * Nur zulässig, wenn geltende Sicherheits- oder Gesundheitsanforderungen (Abs. 1 Buchst. a) oder
-      physische Unmöglichkeit wegen Fahrzeugbauart/Infrastruktur (Abs. 1 Buchst. b) nachgewiesen
-      vorliegen (`some true` → `ja`, `some false` → `nein`, `none` → `offen`). -/
-def prmBefoerderungsverweigerungZulaessig
+-- Kapitel III: Rechte behinderter Menschen und Personen mit eingeschränkter Mobilität (Art. 9–14) --
+
+/-- Art. 9 Abs. 1 und Art. 10 Abs. 1 i. V. m. Art. 2 Abs. 1–3: Darf ein Beförderer,
+    Reisevermittler oder Reiseveranstalter eine Buchung, Fahrscheinausstellung oder Beförderung
+    aufgrund einer Behinderung oder eingeschränkten Mobilität verweigern?
+    * Gilt nach Art. 2 Abs. 1–2 im Linienverkehr (ab und unter 250 km), nicht jedoch im
+      Gelegenheitsverkehr (Art. 2 Abs. 3 schließt Art. 9–16 aus) oder außerhalb des
+      Geltungsbereichs → dort keine Bindung durch Art. 9/10 (`offen`, sonstiges Recht maßgeblich).
+    * Im Anwendungsbereich nur zulässig, wenn geltende Sicherheits- oder Gesundheitsanforderungen
+      (Art. 10 Abs. 1 Buchst. a) oder physische Unmöglichkeit wegen Fahrzeugbauart/Infrastruktur
+      (Art. 10 Abs. 1 Buchst. b) nachgewiesen vorliegen (`some true` → `ja`, `some false` → `nein`,
+      `none` → `offen`). -/
+def prmBefoerderungsverweigerungZulaessig (umfang : Schutzumfang)
     (sicherheitsOderInfrastrukturAusnahme : Option Bool) : Ergebnis :=
-  match sicherheitsOderInfrastrukturAusnahme with
-  | some true => .ja
-  | some false => .nein
-  | none => .offen
+  if !art9Und10Abs1Anwendbar umfang then .offen
+  else match sicherheitsOderInfrastrukturAusnahme with
+    | some true => .ja
+    | some false => .nein
+    | none => .offen
 
-/-- Art. 10 Abs. 5: Ist die schriftliche Begründung einer Ablehnung nach Art. 10 Abs. 1
-    fristgerecht innerhalb von 5 Arbeitstagen nach dem Antrag erfolgt? -/
-def art10BegruendungFristgerecht (arbeitstageNachAntrag : Nat) : Bool :=
-  arbeitstageNachAntrag ≤ 5
+/-- Art. 10 Abs. 5 i. V. m. Art. 2 Abs. 1–3: Ist die schriftliche Begründung einer Ablehnung nach
+    Art. 10 Abs. 1 fristgerecht innerhalb von 5 Arbeitstagen nach dem Antrag erfolgt?
+    * Art. 10 Abs. 5 gilt nur bei vollem Schutz des Kapitels III (Linienverkehr ≥ 250 km):
+      Art. 2 Abs. 2 nennt unter 250 km nur Art. 10 Abs. 1, und Art. 2 Abs. 3 schließt Art. 9–16
+      im Gelegenheitsverkehr aus (→ `.nichtAnwendbar`). -/
+def art10BegruendungFristgerecht (umfang : Schutzumfang) (arbeitstageNachAntrag : Nat) :
+    FristErgebnis :=
+  if !vollesKapitelIIIAnwendbar umfang then .nichtAnwendbar
+  else if arbeitstageNachAntrag ≤ 5 then .fristgerecht
+  else .verfristet
 
-/-- Art. 14 Abs. 1 Buchst. a–b und Abs. 4: Besteht im Linienverkehr ab 250 km der volle Anspruch
-    auf Hilfeleistung für behinderte Menschen und Personen mit eingeschränkter Mobilität (PRM)?
+/-- Bereich der PRM-Hilfeleistung nach Art. 12 und Art. 13 Abs. 1–2. -/
+inductive PrmHilfeBereich where
+  /-- Hilfeleistung am Busbahnhof (Anhang I Abschnitt a): nach Art. 12 und Art. 13 Abs. 1 nur an
+      den von den Mitgliedstaaten benannten Busbahnhöfen (`benannt = true`). -/
+  | busbahnhof (benannt : Bool)
+  /-- Hilfeleistung an Bord des Kraftomnibusses (Art. 13 Abs. 2, Anhang I Abschnitt b). -/
+  | anBord
+deriving DecidableEq, Repr
+
+/-- Art. 12, Art. 13 Abs. 1–2 und Art. 14 Abs. 1, 4 (Kapitel III): Besteht im Linienverkehr ab
+    250 km (`vollesKapitelIIIAnwendbar`) der volle Anspruch auf Hilfeleistung für behinderte
+    Menschen und Personen mit eingeschränkter Mobilität (PRM)?
+    * `bereich`: Busbahnhof-Hilfeleistung (Anhang I Abschnitt a) besteht nach Art. 12 und Art. 13
+      Abs. 1 nur an einem von den Mitgliedstaaten benannten Busbahnhof (`.busbahnhof true`); an
+      nicht benannten Busbahnhöfen (`.busbahnhof false`) besteht kein Anspruch nach Art. 13 Abs. 1
+      (`.nein`). Hilfeleistung an Bord (`.anBord`) richtet sich nach Art. 13 Abs. 2.
     * `voranmeldungStunden`: Stunden zwischen Meldung des Hilfsbedarfs und Bedarfszeitpunkt
       (Art. 14 Abs. 1 Buchst. a verlangt `≥ 36` Stunden).
     * `vorgegebeneEinfindezeitMin`: `some m`, falls der Beförderer im Voraus eine Einfindezeit
@@ -357,23 +490,31 @@ def art10BegruendungFristgerecht (arbeitstageNachAntrag : Nat) : Bool :=
       der veröffentlichten Abfahrtszeit.
     * Ohne rechtzeitige Voranmeldung entsteht kein unbedingter Anspruch nach Abs. 1 (`nein`), doch
       greift nach Art. 14 Abs. 4 die Bemühenspflicht („alle zumutbaren Anstrengungen“). -/
-def prmHilfeleistungAnspruchArt14 (umfang : Schutzumfang) (voranmeldungStunden : Nat)
-    (vorgegebeneEinfindezeitMin : Option Nat) (einfindenMinutenVorAbfahrt : Nat) : Ergebnis :=
-  if !kapitelIVAnwendbar umfang then .nein
-  else if voranmeldungStunden < 36 then .nein
-  else match vorgegebeneEinfindezeitMin with
-    | some vorgabe =>
-      -- Beförderer darf höchstens 60 Minuten vor Abfahrt verlangen; wirksam gefordert wird
-      -- höchstens `min vorgabe 60`.
-      let massgeblicheFrist := Nat.min vorgabe 60
-      if einfindenMinutenVorAbfahrt ≥ massgeblicheFrist then .ja else .nein
-    | none =>
-      if einfindenMinutenVorAbfahrt ≥ 30 then .ja else .nein
+def prmHilfeleistungAnspruchArt14 (umfang : Schutzumfang) (bereich : PrmHilfeBereich)
+    (voranmeldungStunden : Nat) (vorgegebeneEinfindezeitMin : Option Nat)
+    (einfindenMinutenVorAbfahrt : Nat) : Ergebnis :=
+  if !vollesKapitelIIIAnwendbar umfang then .nein
+  else match bereich with
+    | .busbahnhof false => .nein
+    | .busbahnhof true | .anBord =>
+      if voranmeldungStunden < 36 then .nein
+      else match vorgegebeneEinfindezeitMin with
+        | some vorgabe =>
+          -- Beförderer darf höchstens 60 Minuten vor Abfahrt verlangen; wirksam gefordert wird
+          -- höchstens `min vorgabe 60`.
+          let massgeblicheFrist := Nat.min vorgabe 60
+          if einfindenMinutenVorAbfahrt ≥ massgeblicheFrist then .ja else .nein
+        | none =>
+          if einfindenMinutenVorAbfahrt ≥ 30 then .ja else .nein
 
-/-- Art. 14 Abs. 1 Buchst. b Ziff. i: Ist eine vom Beförderer vorgegebene Einfindezeit (in
-    Minuten vor veröffentlichter Abfahrt) nach dem gesetzlichen Höchstmaß von 60 Minuten zulässig? -/
-def prmVorgegebeneEinfindezeitZulaessig (vorgabeMinuten : Nat) : Bool :=
-  vorgabeMinuten ≤ 60
+/-- Art. 14 Abs. 1 Buchst. b Ziff. i (Kapitel III): Ist eine vom Beförderer vorgegebene
+    Einfindezeit (in Minuten vor veröffentlichter Abfahrt) nach dem gesetzlichen Höchstmaß von
+    60 Minuten zulässig? Außerhalb des vollen Kapitels III (Linienverkehr < 250 km,
+    Gelegenheitsverkehr) findet Art. 14 keine Anwendung (`offen`). -/
+def prmVorgegebeneEinfindezeitZulaessig (umfang : Schutzumfang) (vorgabeMinuten : Nat) :
+    Ergebnis :=
+  if !vollesKapitelIIIAnwendbar umfang then .offen
+  else if vorgabeMinuten ≤ 60 then .ja else .nein
 
 -- Kapitel IV: Annullierung, Verspätung, Überbuchung (Art. 19–23) --
 
@@ -445,31 +586,26 @@ def wahlrechtArt19 (umfang : Schutzumfang) (fahrschein : FahrscheinArt)
     * Besonderheit gegenüber Flug- und Bahnrecht: Die 50-%-Entschädigung entsteht **nicht** schon
       durch die bloße Verspätung oder Annullierung, sondern nur dann, wenn der Beförderer dem
       Fahrgast die Wahlmöglichkeit nach Art. 19 Abs. 1 **nicht anbietet** (`auswahlAngeboten = false`).
-    * Für Abfahrten von einer Bushaltestelle hängen das Ergebnis bei unterlassenem Angebot von der
-      gewählten `LesartArt19Abs2` ab. -/
+    * Bei Abfahrt von einer Bushaltestelle wird zuerst die gewählte `LesartArt19Abs2` geprüft:
+      unter `.wortlautNurBusbahnhof` scheidet Art. 19 Abs. 2 an einer Bushaltestelle stets aus
+      (`.nein`), auch bei Überbuchung. Unter `.verweisungAuchBushaltestelle` richtet sich das
+      Ergebnis nach `wahlrechtArt19` (bei Überbuchung an der Bushaltestelle daher `.offen`). -/
 def entschaedigung50ProzentArt19Abs2 (lesart : LesartArt19Abs2) (umfang : Schutzumfang)
     (fahrschein : FahrscheinArt) (ort : AbfahrtsortArt) (stoerung : Stoerungsart)
     (auswahlAngeboten : Bool) : Ergebnis :=
   if auswahlAngeboten then .nein
-  else match wahlrechtArt19 umfang fahrschein ort stoerung with
-    | .nein => .nein
-    | .offen => .offen
-    | .ja =>
-      match ort with
-      | .busbahnhof => .ja
-      | .bushaltestelle =>
-        match lesart with
-        | .wortlautNurBusbahnhof => .nein
-        | .verweisungAuchBushaltestelle => .ja
+  else match ort, lesart with
+    | .bushaltestelle, .wortlautNurBusbahnhof => .nein
+    | _, _ => wahlrechtArt19 umfang fahrschein ort stoerung
 
 /-- Art. 19 Abs. 2: Höhe der 50-%-Entschädigung in Cent (ganzzahlige Hälfte des Fahrpreises). -/
 def entschaedigung50ProzentCent (fahrpreisCent : Nat) : Nat :=
   fahrpreisCent / 2
 
 /-- Art. 19 Abs. 2 Satz 2: Wurde die 50-%-Entschädigung fristgerecht innerhalb eines Monats nach
-    Einreichung des Antrags gezahlt? -/
-def entschaedigungZahlungFristgerecht (monateNachAntrag : Nat) : Bool :=
-  monateNachAntrag ≤ 1
+    Einreichung des Antrags gezahlt (`⟨1, 0⟩` noch rechtzeitig, `⟨1, 1⟩` verfristet)? -/
+def entschaedigungZahlungFristgerecht (fristNachAntrag : VerstricheneFrist) : Bool :=
+  innerhalbMonate fristNachAntrag 1
 
 /-- Art. 19 Abs. 5: Wurde die Fahrpreiserstattung fristgerecht binnen 14 Tagen nach Angebot oder
     Eingang des Erstattungsantrags geleistet (und in Geld oder mit Einverständnis des Fahrgasts
@@ -478,12 +614,14 @@ def erstattungFristUndFormErfuellt (tageNachAngebotOderAntrag : Nat)
     (inGeld einverstaendnisAndereForm : Bool) : Bool :=
   tageNachAngebotOderAntrag ≤ 14 && (inGeld || einverstaendnisAndereForm)
 
-/-- Art. 20 Abs. 1 und 4: Ist die Informationspflicht bei Annullierung oder Abfahrtsverspätung
-    eines Linienverkehrsdienstes (≥ 250 km) spätestens 30 Minuten nach der fahrplanmäßigen
-    Abfahrtszeit eingehalten?
-    * Bei `.busbahnhof`: Pflicht besteht unbedingt (`minutenNachPlan ≤ 30`).
-    * Bei `.bushaltestelle` (Abs. 4): elektronische Information innerhalb derselben 30-Minuten-Frist
-      nur auf Verlangen mit Kontaktangaben und „sofern machbar“ (`machbar = none` → `offen`). -/
+/-- Art. 20 Abs. 1 und 4: Besteht bei Annullierung oder Abfahrtsverspätung eines
+    Linienverkehrsdienstes (≥ 250 km) eine Informationspflicht (die nach Abs. 1 so rasch wie
+    möglich, spätestens 30 Minuten nach der fahrplanmäßigen Abfahrtszeit zu erfüllen ist;
+    Fristprüfung separat in `infoFrist30MinEingehalten`)?
+    * Bei `.busbahnhof`: Informationspflicht besteht unbedingt (`.ja`).
+    * Bei `.bushaltestelle` (Abs. 4): elektronische Informationspflicht nur auf Verlangen mit
+      Kontaktangaben (`verlangenMitKontakt = true`) und „sofern machbar“ (`machbar = some true` →
+      `.ja`, `some false` → `.nein`, `none` → `.offen`). -/
 def informationspflichtArt20 (umfang : Schutzumfang) (ort : AbfahrtsortArt)
     (verlangenMitKontakt : Bool) (machbar : Option Bool) : Ergebnis :=
   if !kapitelIVAnwendbar umfang then .nein
@@ -551,16 +689,16 @@ def hotelAnspruchArt21b (umfang : Schutzumfang) (fahrschein : FahrscheinArt)
     | some false => .ja
     | none => .offen
 
-/-- Höchstbetrag der Unterbringungskosten je Fahrgast und Nacht nach Art. 21 Buchst. b (und Art. 8)
-    in Cent: 80 EUR = 8000 Cent. -/
+/-- Höchstbetrag der Unterbringungskosten je Fahrgast und Nacht nach Art. 21 Buchst. b (und Art. 8
+    UAbs. 2) in Cent: 80 EUR = 8000 Cent. -/
 def hotelDeckelProNachtCent : Nat := 8000
 
-/-- Höchstzahl erstattungsfähiger Nächte nach Art. 21 Buchst. b (und Art. 8): 2 Nächte. -/
+/-- Höchstzahl erstattungsfähiger Nächte nach Art. 21 Buchst. b (und Art. 8 UAbs. 2): 2 Nächte. -/
 def hotelMaxNaechte : Nat := 2
 
-/-- Art. 21 Buchst. b (und Art. 8): Maximal gedeckelte Gesamtkosten der Unterbringung je Fahrgast
-    in Cent (ohne Beförderungskosten zwischen Busbahnhof und Unterkunft), wenn der Beförderer von
-    der Beschränkungsmöglichkeit Gebrauch macht. -/
+/-- Art. 21 Buchst. b (und Art. 8 UAbs. 2): Maximal gedeckelte Gesamtkosten der Unterbringung je
+    Fahrgast in Cent (ohne Beförderungskosten zwischen Busbahnhof und Unterkunft), wenn der
+    Beförderer von der Beschränkungsmöglichkeit Gebrauch macht. -/
 def gedeckelteHotelKostenBusCent (kostenProNachtCent benoetigteNaechte : Nat) : Nat :=
   Nat.min kostenProNachtCent hotelDeckelProNachtCent * Nat.min benoetigteNaechte hotelMaxNaechte
 
@@ -573,22 +711,28 @@ def hotelObergrenzeBefoerdererZulaessig (grenzeProNachtCent grenzeNaechte : Nat)
 -- Beschwerdefristen (Art. 27) --
 
 /-- Art. 27 Satz 1: Fristgerechte Einreichung der Beschwerde durch den Fahrgast innerhalb von
-    3 Monaten nach tatsächlicher oder geplanter Durchführung des Linienverkehrsdienstes. -/
-def beschwerdeEinreichungFristgerecht (umfang : Schutzumfang) (monateNachDurchfuehrung : Nat) :
-    Ergebnis :=
-  if !art27Anwendbar umfang then .nein
-  else if monateNachDurchfuehrung ≤ 3 then .ja else .nein
+    3 Monaten nach tatsächlicher oder geplanter Durchführung des Linienverkehrsdienstes
+    (`⟨3, 0⟩` noch rechtzeitig, `⟨3, 1⟩` verfristet). Trennt fehlende Anwendbarkeit
+    (`.nichtAnwendbar`, z. B. Gelegenheitsverkehr) sauber von Verfristung (`.verfristet`). -/
+def beschwerdeEinreichungFristgerecht (umfang : Schutzumfang)
+    (fristNachDurchfuehrung : VerstricheneFrist) : FristErgebnis :=
+  if !art27Anwendbar umfang then .nichtAnwendbar
+  else if innerhalbMonate fristNachDurchfuehrung 3 then .fristgerecht
+  else .verfristet
 
 /-- Art. 27 Sätze 2–3: Fristgerechte Bearbeitung durch den Beförderer:
-    * Zwischenbescheid (stattgegeben / abgelehnt / noch in Bearbeitung) innerhalb 1 Monats,
-    * endgültige Beantwortung innerhalb 3 Monaten ab Eingang. -/
-def beschwerdeAntwortFristgerecht (monateBisZwischenbescheid monateBisEndantwort : Nat) : Bool :=
-  monateBisZwischenbescheid ≤ 1 && monateBisEndantwort ≤ 3
+    * Zwischenbescheid (stattgegeben / abgelehnt / noch in Bearbeitung) innerhalb 1 Monats
+      (`⟨1, 0⟩` vs. `⟨1, 1⟩`),
+    * endgültige Beantwortung innerhalb 3 Monaten ab Eingang (`⟨3, 0⟩` vs. `⟨3, 1⟩`). -/
+def beschwerdeAntwortFristgerecht
+    (fristBisZwischenbescheid fristBisEndantwort : VerstricheneFrist) : Bool :=
+  innerhalbMonate fristBisZwischenbescheid 1 && innerhalbMonate fristBisEndantwort 3
 
 -- Schwellen-, Grenz- und Struktursätze --
 
 /-- Zweiseitige Grenzen für Anwendungsbeginn (1. März 2013), 250-km-Wegstreckenschwelle,
-    Gelegenheitsverkehr und Pauschalreise-Ausschluss (Art. 2 Abs. 1–3, 8, Art. 34). -/
+    Gelegenheitsverkehr, Pauschalreise-Ausschluss und Kapitel-Zuordnung (Art. 2 Abs. 1–3, 8,
+    Art. 34). -/
 theorem schutzumfang_grenzen :
     schutzumfang 20130228 true false (.linienverkehr 250) = .nichtAnwendbar ∧
     schutzumfang 20130301 true false (.linienverkehr 250) = .vollstaendig ∧
@@ -596,6 +740,13 @@ theorem schutzumfang_grenzen :
     schutzumfang 20130301 false false (.linienverkehr 300) = .nichtAnwendbar ∧
     schutzumfang 20130301 true true (.linienverkehr 300) = .nichtAnwendbar ∧
     schutzumfang 20130301 true false .gelegenheitsverkehr = .gelegenheitsverkehr ∧
+    art9Und10Abs1Anwendbar .vollstaendig = true ∧
+    art9Und10Abs1Anwendbar .kernrechteUnter250km = true ∧
+    art9Und10Abs1Anwendbar .gelegenheitsverkehr = false ∧
+    art9Und10Abs1Anwendbar .nichtAnwendbar = false ∧
+    vollesKapitelIIIAnwendbar .vollstaendig = true ∧
+    vollesKapitelIIIAnwendbar .kernrechteUnter250km = false ∧
+    vollesKapitelIIIAnwendbar .gelegenheitsverkehr = false ∧
     kapitelIVAnwendbar .vollstaendig = true ∧
     kapitelIVAnwendbar .kernrechteUnter250km = false ∧
     kapitelIVAnwendbar .gelegenheitsverkehr = false ∧
@@ -604,8 +755,9 @@ theorem schutzumfang_grenzen :
     art27Anwendbar .gelegenheitsverkehr = false := by
   decide
 
-/-- Art. 4 Abs. 2, Art. 6, Art. 7 Abs. 2, Art. 10 Abs. 5: Unabdingbarkeit, Diskriminierungsverbot,
-    nationale Unfall-Mindestgrenzen und 5-Arbeitstage-Frist. -/
+/-- Art. 4 Abs. 2, Art. 6, Art. 7 Abs. 2, Art. 9 Abs. 1, Art. 10 Abs. 1 und 5: Unabdingbarkeit,
+    Diskriminierungsverbot, nationale Unfall-Mindestgrenzen, PRM-Verweigerungsverbot mit
+    Schutzumfangsbindung und 5-Arbeitstage-Frist (nur ab 250 km). -/
 theorem grundregeln_und_unfallgrenzen :
     abweichendeVertragsklauselZulaessig true false = .nein ∧
     abweichendeVertragsklauselZulaessig false true = .ja ∧
@@ -616,28 +768,47 @@ theorem grundregeln_und_unfallgrenzen :
     nationaleUnfallGrenzenZulaessig 219999 1200 = false ∧
     nationaleUnfallGrenzenZulaessig 220000 1199 = false ∧
     nationaleUnfallGrenzenZulaessig 220000 1200 = true ∧
-    art10BegruendungFristgerecht 5 = true ∧
-    art10BegruendungFristgerecht 6 = false := by
+    -- Art. 9 Abs. 1 & Art. 10 Abs. 1: PRM-Beförderungsverweigerung
+    prmBefoerderungsverweigerungZulaessig .vollstaendig (some true) = .ja ∧
+    prmBefoerderungsverweigerungZulaessig .vollstaendig (some false) = .nein ∧
+    prmBefoerderungsverweigerungZulaessig .vollstaendig none = .offen ∧
+    prmBefoerderungsverweigerungZulaessig .kernrechteUnter250km (some false) = .nein ∧
+    prmBefoerderungsverweigerungZulaessig .kernrechteUnter250km (some true) = .ja ∧
+    prmBefoerderungsverweigerungZulaessig .gelegenheitsverkehr (some false) = .offen ∧
+    prmBefoerderungsverweigerungZulaessig .nichtAnwendbar (some false) = .offen ∧
+    -- Art. 10 Abs. 5: 5-Arbeitstage-Frist (nur Linienverkehr ≥ 250 km)
+    art10BegruendungFristgerecht .vollstaendig 5 = .fristgerecht ∧
+    art10BegruendungFristgerecht .vollstaendig 6 = .verfristet ∧
+    art10BegruendungFristgerecht .kernrechteUnter250km 3 = .nichtAnwendbar ∧
+    art10BegruendungFristgerecht .gelegenheitsverkehr 3 = .nichtAnwendbar := by
   decide
 
-/-- Art. 14 Abs. 1: Zweiseitige Grenzen für 36-Stunden-Voranmeldung sowie 60-Minuten- und
-    30-Minuten-Einfindefrist (nur im Linienverkehr ab 250 km). -/
+/-- Art. 12, Art. 13 Abs. 1–2 und Art. 14 Abs. 1: Zweiseitige Grenzen für 36-Stunden-Voranmeldung,
+    60-Minuten- und 30-Minuten-Einfindefrist sowie benannte Busbahnhöfe vs. Hilfe an Bord (nur im
+    Linienverkehr ab 250 km). -/
 theorem prm_voranmeldung_grenzen :
-    prmHilfeleistungAnspruchArt14 .vollstaendig 35 none 30 = .nein ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 none 30 = .ja ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 none 29 = .nein ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 (some 60) 60 = .ja ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 (some 60) 59 = .nein ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 (some 45) 45 = .ja ∧
-    prmHilfeleistungAnspruchArt14 .vollstaendig 36 (some 45) 44 = .nein ∧
-    prmHilfeleistungAnspruchArt14 .kernrechteUnter250km 48 none 30 = .nein ∧
-    prmVorgegebeneEinfindezeitZulaessig 60 = true ∧
-    prmVorgegebeneEinfindezeitZulaessig 61 = false := by
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 35 none 30 = .nein ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 none 30 = .ja ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 none 29 = .nein ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 (some 60) 60 = .ja ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 (some 60) 59 = .nein ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 (some 45) 45 = .ja ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof true) 36 (some 45) 44 = .nein ∧
+    -- Nicht benannter Busbahnhof (Art. 12 / Art. 13 Abs. 1) vs. Hilfe an Bord (Art. 13 Abs. 2)
+    prmHilfeleistungAnspruchArt14 .vollstaendig (.busbahnhof false) 48 none 30 = .nein ∧
+    prmHilfeleistungAnspruchArt14 .vollstaendig .anBord 36 none 30 = .ja ∧
+    -- Schutzumfang < 250 km und Gelegenheitsverkehr ausgeschlossen
+    prmHilfeleistungAnspruchArt14 .kernrechteUnter250km (.busbahnhof true) 48 none 30 = .nein ∧
+    prmHilfeleistungAnspruchArt14 .gelegenheitsverkehr .anBord 48 none 30 = .nein ∧
+    prmVorgegebeneEinfindezeitZulaessig .vollstaendig 60 = .ja ∧
+    prmVorgegebeneEinfindezeitZulaessig .vollstaendig 61 = .nein ∧
+    prmVorgegebeneEinfindezeitZulaessig .kernrechteUnter250km 60 = .offen ∧
+    prmVorgegebeneEinfindezeitZulaessig .gelegenheitsverkehr 60 = .offen := by
   decide
 
 /-- Art. 19 Abs. 1–2, 4–5 und Art. 23 Abs. 1: Zweiseitige 120/121-Minuten-Schwelle, 50-%-Auslöser
-    nur bei unterlassenem Wahlrechtsangebot, beide Lesarten für Bushaltestellen, 14-Tage-Frist
-    und 1-Monats-Zahlungsfrist. -/
+    nur bei unterlassenem Wahlrechtsangebot, beide Lesarten für Bushaltestellen (einschließlich
+    Überbuchung), 14-Tage-Frist und exakte 1-Monats-Zahlungsfrist (`⟨1, 0⟩` vs. `⟨1, 1⟩`). -/
 theorem art19_wahlrecht_und_50prozent_grenzen :
     wahlrechtArt19 .vollstaendig .festeAbfahrtszeit .busbahnhof (.verspaetung 120) = .nein ∧
     wahlrechtArt19 .vollstaendig .festeAbfahrtszeit .busbahnhof (.verspaetung 121) = .ja ∧
@@ -655,24 +826,31 @@ theorem art19_wahlrecht_und_50prozent_grenzen :
       .busbahnhof (.verspaetung 121) false = .ja ∧
     entschaedigung50ProzentArt19Abs2 .wortlautNurBusbahnhof .vollstaendig .festeAbfahrtszeit
       .busbahnhof (.verspaetung 120) false = .nein ∧
-    -- Lesarten-Unterschied an der Bushaltestelle
+    -- Lesarten-Unterschied an der Bushaltestelle (Annullierung und Überbuchung)
     entschaedigung50ProzentArt19Abs2 .wortlautNurBusbahnhof .vollstaendig .festeAbfahrtszeit
       .bushaltestelle .annullierung false = .nein ∧
     entschaedigung50ProzentArt19Abs2 .verweisungAuchBushaltestelle .vollstaendig .festeAbfahrtszeit
       .bushaltestelle .annullierung false = .ja ∧
-    -- Betrag und Fristen
+    entschaedigung50ProzentArt19Abs2 .wortlautNurBusbahnhof .vollstaendig .festeAbfahrtszeit
+      .bushaltestelle .ueberbuchung false = .nein ∧
+    entschaedigung50ProzentArt19Abs2 .verweisungAuchBushaltestelle .vollstaendig .festeAbfahrtszeit
+      .bushaltestelle .ueberbuchung false = .offen ∧
+    -- Betrag und Fristen (exakte Monatsgrenze ⟨1, 0⟩ vs. ⟨1, 1⟩)
     entschaedigung50ProzentCent 4000 = 2000 ∧
-    entschaedigungZahlungFristgerecht 1 = true ∧
-    entschaedigungZahlungFristgerecht 2 = false ∧
+    entschaedigungZahlungFristgerecht ⟨0, 30⟩ = true ∧
+    entschaedigungZahlungFristgerecht ⟨1, 0⟩ = true ∧
+    entschaedigungZahlungFristgerecht ⟨1, 1⟩ = false ∧
     erstattungFristUndFormErfuellt 14 true false = true ∧
     erstattungFristUndFormErfuellt 15 true false = false ∧
     erstattungFristUndFormErfuellt 14 false false = false ∧
     erstattungFristUndFormErfuellt 14 false true = true := by
   decide
 
-/-- Strukturelle Eigenschaft von Art. 19 Abs. 2: Bietet der Beförderer das Wahlrecht nach Abs. 1
-    an, entsteht niemals ein Anspruch auf die 50-%-Entschädigung. -/
-theorem kein_50prozent_anspruch_bei_angebot (l : LesartArt19Abs2) (u : Schutzumfang)
+-- Definitionssätze zu Art. 19 Abs. 2 --
+
+/-- Definitionssatz zu Art. 19 Abs. 2: Bietet der Beförderer das Wahlrecht nach Abs. 1 an,
+    entsteht niemals ein Anspruch auf die 50-%-Entschädigung. -/
+theorem kein_50prozent_anspruch_bei_angebot_definition (l : LesartArt19Abs2) (u : Schutzumfang)
     (f : FahrscheinArt) (o : AbfahrtsortArt) (s : Stoerungsart) :
     entschaedigung50ProzentArt19Abs2 l u f o s true = .nein := by
   rfl
@@ -686,6 +864,7 @@ theorem art20_21_23_hilfeleistung_grenzen :
     informationspflichtArt20 .vollstaendig .busbahnhof false none = .ja ∧
     informationspflichtArt20 .vollstaendig .bushaltestelle true none = .offen ∧
     informationspflichtArt20 .vollstaendig .bushaltestelle true (some true) = .ja ∧
+    informationspflichtArt20 .vollstaendig .bushaltestelle true (some false) = .nein ∧
     informationspflichtArt20 .vollstaendig .bushaltestelle false (some true) = .nein ∧
     -- Fahrtdauer 180 vs 181 Min. und Verspätung 90 vs 91 Min.
     verpflegungsAnspruchArt21a .vollstaendig .festeAbfahrtszeit .busbahnhof 180
@@ -725,16 +904,20 @@ theorem hotelkosten_bus_hoehe_beschraenkt (kostenProNacht benoetigteNaechte : Na
   have h2 : Nat.min benoetigteNaechte 2 ≤ 2 := Nat.min_le_right _ _
   exact Nat.mul_le_mul h1 h2
 
-/-- Art. 27: Zweiseitige Grenzen für Beschwerdefristen (3 Monate Einreichung, 1 Monat
-    Zwischenbescheid, 3 Monate Endantwort — auch bei Linienverkehr unter 250 km). -/
+/-- Art. 27: Zweiseitige Grenzen für Beschwerdefristen (`⟨3, 0⟩` vs. `⟨3, 1⟩` Einreichung,
+    `⟨1, 0⟩` vs. `⟨1, 1⟩` Zwischenbescheid, `⟨3, 0⟩` vs. `⟨3, 1⟩` Endantwort — auch bei
+    Linienverkehr unter 250 km; Gelegenheitsverkehr getrennt als `.nichtAnwendbar`). -/
 theorem beschwerdefristen_bus_grenzen :
-    beschwerdeEinreichungFristgerecht .vollstaendig 3 = .ja ∧
-    beschwerdeEinreichungFristgerecht .vollstaendig 4 = .nein ∧
-    beschwerdeEinreichungFristgerecht .kernrechteUnter250km 3 = .ja ∧
-    beschwerdeEinreichungFristgerecht .gelegenheitsverkehr 1 = .nein ∧
-    beschwerdeAntwortFristgerecht 1 3 = true ∧
-    beschwerdeAntwortFristgerecht 2 3 = false ∧
-    beschwerdeAntwortFristgerecht 1 4 = false := by
+    beschwerdeEinreichungFristgerecht .vollstaendig ⟨2, 30⟩ = .fristgerecht ∧
+    beschwerdeEinreichungFristgerecht .vollstaendig ⟨3, 0⟩ = .fristgerecht ∧
+    beschwerdeEinreichungFristgerecht .vollstaendig ⟨3, 1⟩ = .verfristet ∧
+    beschwerdeEinreichungFristgerecht .kernrechteUnter250km ⟨3, 0⟩ = .fristgerecht ∧
+    beschwerdeEinreichungFristgerecht .kernrechteUnter250km ⟨3, 1⟩ = .verfristet ∧
+    beschwerdeEinreichungFristgerecht .gelegenheitsverkehr ⟨1, 0⟩ = .nichtAnwendbar ∧
+    beschwerdeEinreichungFristgerecht .nichtAnwendbar ⟨0, 5⟩ = .nichtAnwendbar ∧
+    beschwerdeAntwortFristgerecht ⟨1, 0⟩ ⟨3, 0⟩ = true ∧
+    beschwerdeAntwortFristgerecht ⟨1, 1⟩ ⟨3, 0⟩ = false ∧
+    beschwerdeAntwortFristgerecht ⟨1, 0⟩ ⟨3, 1⟩ = false := by
   decide
 
 end EuLawLean.BusSchiff.Bus
