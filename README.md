@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **101 verifizierte Befunde** über alle 22 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 79 · `W1`: 19; `B1`: 85 Lean-bewiesen, `B2`: 16 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **103 verifizierte Befunde** über alle 23 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 81 · `W1`: 19; `B1`: 87 Lean-bewiesen, `B2`: 16 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-093](BEFUNDE.md#eu-bef-093) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-095](BEFUNDE.md#eu-bef-095) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -44,6 +44,8 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **101 verifizierte Be
 | Digitale-Inhalte-RL (EU) 2019/770 | Konsolidierte Fassung 22. 5. 2019 (`02019L0770-20190522` inkl. L 305/62) & Erstfassung ABl. L 136/1 (`32019L0770` für ErwG) | Art. 1–20, 22 (Verbraucher/Dual-Use, Geld & personenbezogene Daten, FOSS, Bereichsausnahmen & Sektorvorrang Art. 3 Abs. 7, Bereitstellung, subjektive/objektive Vertragsmäßigkeit inkl. Updates & merkmalsbezogenes Opt-out Art. 8 Abs. 5, Integration, 2-Jahres-/Fortlaufend-Haftung, Beweislast, 1-Cent-Hybrid-Stufensystem, Erstattungsfrist 14 Tage Art. 18 Abs. 1, Vertragsänderung Art. 19 mit 30-Tage-Beendigung, Rückgriff, zwingender Charakter) |
 | Brüssel-Ia-VO (VO (EU) Nr. 1215/2012) | Konsolidierte Fassung 26. 2. 2015 (`02012R1215-20150226`) & Erstfassung ABl. L 351/1 (`32012R1215`) | Art. 1, 4–8, 17–26, 29–34, 36, 39, 45, 52, 63 Abs. 1, 66, 81 (Anwendung & Schiedsgerichtsbarkeit, Drittstaatsbeklagte, Gerichtsstände inkl. *Bier*/*Shevill*/*eDate*/*Bolagsupplysningen*, Verbraucher *Gruber*/*Alpenhof*, Arbeit, exakte 6-Monats-Ferienmiete & DE/EN-Divergenz, Prorogation & belehrte Einlassung Art. 26 Abs. 2, Anti-Torpedo Art. 31 Abs. 2–3, Drittstaatsverfahren, Anerkennung/Versagung ohne Art.-25/31-Kontrolle, Dänemark-Parallelabkommen) |
 | Cyber Resilience Act (VO (EU) 2024/2847) | Konsolidierte Fassung 20. 11. 2024 (`02024R2847-20241120`) & Erstfassung ABl. L 2024/2847 (`32024R2847`) | Art. 1–3, 12–16, 18–22, 24, 28, 30–32, 46, 52, 54–57, 64, 69, 71 (Anwendung & 15-Monats-Übergangslücke 2026/2027, FOSS- & Verwalterregime, JAE/Zweijahresregel KMU, Unterstützungszeitraum Art. 13 Abs. 8, Meldefristen 24h/72h, Art. 21 vs. 22, Konformitätsbewertung Anhang III/IV & Art. 12 Abs. 3, Marktüberwachung & 3-stufiger Bußgeldrahmen inkl. KMU-/Verwalterimmunität) |
+
+| Klauselrichtlinie 93/13/EWG | Konsolidierte Fassung 28. 5. 2022 (`01993L0013-20220528`) & Erstfassung ABl. L 95/29 (`31993L0013`) | Art. 1–8b, 10 & Anhang I Nr. 1–2 (Verbraucher/Dual-Use *YYY* vs. *Gruber*, dispositives Recht ErwG 13/*RWE*, Einzelaushandlung & Restvertrag, Kontrollausschluss Art. 4 Abs. 2, Unklarheitenregel, Unverbindlichkeit *Banco Español*/*Kásler*/*Bank M.*, Amtsprüfung *Pannon*, Omnibus-Sanktionen Art. 8b) |
 
 Laufende Erweiterungen und Vertiefungen stehen als Draft-PRs oder Issues im Repo.
 
