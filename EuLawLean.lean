@@ -118,3 +118,6 @@ import EuLawLean.SEPA.DurchsetzungUndSanktionen
 import EuLawLean.EAA.GeltungUndAusnahmen
 import EuLawLean.EAA.AkteureUndKonformitaet
 import EuLawLean.EAA.MarktueberwachungUndRechtsbehelfe
+import EuLawLean.DSM.GeltungUndTdmAusnahmen
+import EuLawLean.DSM.PresseverlegerUndOcssp
+import EuLawLean.DSM.UrhebervertragsrechtUndFristen

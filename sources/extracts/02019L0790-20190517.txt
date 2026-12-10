@@ -1,0 +1,285 @@
+02019L0790 — DE — 17.05.2019 — 000.002
+Dieser Text dient lediglich zu Informationszwecken und hat keine Rechtswirkung. Die EU-Organe übernehmen keine Haftung für seinen Inhalt. Verbindliche Fassungen der betreffenden Rechtsakte einschließlich ihrer Präambeln sind nur die im Amtsblatt der Europäischen Union veröffentlichten und auf EUR-Lex verfügbaren Texte. Diese amtlichen Texte sind über die Links in diesem Dokument unmittelbar zugänglich
+RICHTLINIE (EU) 2019/790 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 17. April 2019
+über das Urheberrecht und die verwandten Schutzrechte im digitalen Binnenmarkt und zur Änderung der Richtlinien 96/9/EG und 2001/29/EG
+(Text von Bedeutung für den EWR)
+(ABl. L 130 vom 17.5.2019, S. 92)
+Berichtigt durch:
+Berichtigung, ABl. L 259 vom 10.10.2019, S. 86 (2019/790)
+RICHTLINIE (EU) 2019/790 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 17. April 2019
+über das Urheberrecht und die verwandten Schutzrechte im digitalen Binnenmarkt und zur Änderung der Richtlinien 96/9/EG und 2001/29/EG
+(Text von Bedeutung für den EWR)
+TITEL I
+ALLGEMEINE BESTIMMUNGEN
+Artikel 1
+Gegenstand und Anwendungsbereich
+(1) Mit dieser Richtlinie werden Vorschriften mit dem Ziel der weiteren Harmonisierung des Unionsrechts auf dem Gebiet des Urheberrechts und der verwandten Schutzrechte im Rahmen des Binnenmarkts unter besonderer Berücksichtigung der digitalen und grenzüberschreitenden Nutzung geschützter Inhalte festgelegt. Außerdem enthält sie Vorschriften zu Ausnahmen und Beschränkungen des Urheberrechts und verwandter Schutzrechte und zur Erleichterung der Lizenzvergabe sowie Vorschriften, mit denen das Ziel verfolgt wird, das ordnungsgemäße Funktionieren des Marktes für die Verwertung von Werken und sonstigen Schutzgegenständen sicherzustellen.
+(2) Mit Ausnahme der in Artikel 24 genannten Fälle lässt diese Richtlinie die bereits bestehenden Vorschriften, die in den einschlägigen geltenden Richtlinien, insbesondere in den Richtlinien 96/9/EG, 2000/31/EG, 2001/29/EG, 2006/115/EG, 2009/24/EG, 2012/28/EU und 2014/26/EU, festgelegt sind, unberührt und beeinträchtigt sie in keiner Weise.
+Artikel 2
+Begriffsbestimmungen
+Für die Zwecke dieser Richtlinie gelten folgende Begriffsbestimmungen:
+1. „Forschungsorganisation“ bezeichnet eine Hochschule einschließlich ihrer Bibliotheken, ein Forschungsinstitut oder eine sonstige Einrichtung, deren vorrangiges Ziel die wissenschaftliche Forschung oder die Lehrtätigkeit — auch in Verbindung mit wissenschaftlicher Forschung — ist, die
+a) in ihrer Tätigkeit nicht gewinnorientiert ist oder alle Gewinne in ihre wissenschaftliche Forschung reinvestiert, oder
+b) im Rahmen eines von einem Mitgliedstaat anerkannten Auftrags im öffentlichen Interesse tätig ist,
+wobei kein Unternehmen, das einen bestimmenden Einfluss auf diese Organisation hat, bevorzugten Zugang zu den Ergebnissen der wissenschaftlichen Forschung erhält.
+2. „Text und Data Mining“ bezeichnet eine Technik für die automatisierte Analyse von Texten und Daten in digitaler Form, mit deren Hilfe Informationen unter anderem — aber nicht ausschließlich — über Muster, Trends und Korrelationen gewonnen werden können.
+3. „Einrichtung des Kulturerbes“ bezeichnet eine öffentlich zugängliche Bibliothek oder Museum, Archiv oder eine im Bereich des Film- oder Tonerbes tätige Einrichtung.
+4. „Presseveröffentlichung“ bezeichnet eine Sammlung, die hauptsächlich aus literarischen Werken journalistischer Art besteht, aber auch sonstige Werke oder sonstige Schutzgegenstände enthalten kann, und die
+a) in einer unter einem einheitlichen Titel periodisch erscheinenden oder regelmäßig aktualisierten Veröffentlichung, etwa Zeitungen oder Magazinen von allgemeinem oder besonderem Interesse, eine Einzelausgabe darstellt;
+b) dem Zweck dient, die Öffentlichkeit über Nachrichten oder andere Themen zu informieren und
+c) unabhängig vom Medium auf Initiative eines Diensteanbieters unter seiner redaktionellen Verantwortung und Aufsicht veröffentlicht wird.
+Periodika, die für wissenschaftliche oder akademische Zwecke verlegt werden, etwa Wissenschaftsjournale, sind keine Presseveröffentlichungen im Sinne dieser Richtlinie.
+5. „Dienst der Informationsgesellschaft“ bezeichnet eine Dienstleistung im Sinne des Artikels 1 Absatz 1 Buchstabe b der Richtlinie (EU) 2015/1535.
+6. „Diensteanbieter für das Teilen von Online-Inhalten“ bezeichnet den Anbieter eines Dienstes der Informationsgesellschaft, bei dem der Hauptzweck bzw. einer der Hauptzwecke darin besteht, eine große Menge an von seinen Nutzern hochgeladenen, urheberrechtlich geschützten Werken oder sonstigen Schutzgegenständen zu speichern und der Öffentlichkeit Zugang hierzu zu verschaffen, wobei dieser Anbieter diese Inhalte organisiert und zum Zwecke der Gewinnerzielung bewirbt.
+Anbieter von Diensten, etwa nicht gewinnorientierte Online-Enzyklopädien, nicht gewinnorientierte bildungsbezogene und wissenschaftliche Repositorien, Entwicklungs- und Weitergabeplattformen für quelloffene Software, Anbieter elektronischer Kommunikationsdienste im Sinne der Richtlinie (EU) 2018/1972, Online-Marktplätze, zwischen Unternehmen erbrachte Cloud-Dienste sowie Cloud-Dienste, die ihren Nutzern das Hochladen von Inhalten für den Eigengebrauch ermöglichen, sind keine Diensteanbieter für das Teilen von Online-Inhalten im Sinne dieser Richtlinie.
+TITEL II
+MAẞNAHMEN ZUR ANPASSUNG VON AUSNAHMEN UND BESCHRÄNKUNGEN AN DAS DIGITALE UND GRENZÜBERSCHREITENDE UMFELD
+Artikel 3
+Text und Data Mining zum Zwecke der wissenschaftlichen Forschung
+(1) Die Mitgliedstaaten sehen eine Ausnahme von den in Artikel 5 Buchstabe a und Artikel 7 Absatz 1 der Richtlinie 96/9/EG, Artikel 2 der Richtlinie 2001/29/EG, und Artikel 15 Absatz 1 der vorliegenden Richtlinie festgelegten Rechten für Vervielfältigungen und Entnahmen vor, die durch Forschungsorganisationen und Einrichtungen des Kulturerbes vorgenommen werden, um für Zwecke der wissenschaftlichen Forschung Text und Data Mining von Werken oder sonstigen Schutzgegenständen, zu denen sie rechtmäßig Zugang haben, durchzuführen.
+(2) Vervielfältigungen und Entnahmen von Werken oder sonstigen Schutzgegenständen, die gemäß Absatz 1 angefertigt wurden, sind mit angemessenen Sicherheitsvorkehrungen zu speichern und dürfen zum Zwecke der wissenschaftlichen Forschung, auch zur Überprüfung wissenschaftlicher Erkenntnisse, aufbewahrt werden.
+(3) Die Rechteinhaber müssen Maßnahmen durchführen können, um die Sicherheit und Integrität der Netze und Datenbanken zu wahren, in denen die Werke oder sonstigen Schutzgegenstände gespeichert sind. Diese Maßnahmen dürfen über das für die Verwirklichung dieses Ziels Notwendige nicht hinausgehen.
+(4) Die Mitgliedstaaten wirken darauf hin, dass Rechteinhaber, Forschungsorganisationen und Einrichtungen des Kulturerbes einvernehmlich bewährte Vorgehensweisen bei der die Umsetzung der in Absatz 2 genannten Verpflichtung bzw. die Durchführung der in Absatz 3 genannten Maßnahmen definieren.
+Artikel 4
+Ausnahmen und Beschränkungen für das Text und Data Mining
+(1) Für zum Zwecke des Text und Data Mining vorgenommene Vervielfältigungen und Entnahmen von rechtmäßig zugänglichen Werken und sonstigen Schutzgegenständen sehen die Mitgliedstaaten eine Ausnahme oder Beschränkung von den Rechten vor, die in Artikel 5 Buchstabe a und Artikel 7 Absatz 1 der Richtlinie 96/9/EG, Artikel 2 der Richtlinie 2001/29/EG, Artikel 4 Absatz 1 Buchstaben a und b der Richtlinie 2009/24/EG und Artikel 15 Absatz 1 der vorliegenden Richtlinie niedergelegt sind.
+(2) Vervielfältigungen und Entnahmen nach Absatz 1 dürfen so lange aufbewahrt werden, wie es für die Zwecke des Text und Data Mining notwendig ist.
+(3) Die Ausnahmen und Beschränkungen nach Absatz 1 finden Anwendung, sofern die jeweiligen Rechteinhaber die in Absatz 1 genannten Werke und sonstigen Schutzgegenstände nicht ausdrücklich in angemessener Weise, etwa mit maschinenlesbaren Mitteln im Fall von online veröffentlichten Inhalten, mit einem Nutzungsvorbehalt versehen haben.
+(4) Dieser Artikel lässt die Anwendung von Artikel 3 unberührt.
+Artikel 5
+Nutzung von Werken und sonstigen Schutzgegenständen für digitale und grenzüberschreitende Unterrichts- und Lehrtätigkeiten
+(1) Die Mitgliedstaaten sehen eine Ausnahme oder Beschränkung für die in Artikel 5 Buchstabe a, b, d und e und Artikel 7 Absatz 1 der Richtlinie 96/9/EG, Artikel 2 und 3 der Richtlinie 2001/29/EG, Artikel 4 Absatz 1 der Richtlinie 2009/24/EG und Artikel 15 Absatz 1 der vorliegenden Richtlinie festgelegten Rechte vor, damit Werke und sonstige Schutzgegenstände für den alleinigen Zweck der Veranschaulichung des Unterrichts digital und in dem Maße genutzt werden dürfen, soweit das zur Verfolgung nicht-kommerzieller Zwecke gerechtfertigt ist, sofern diese Nutzung
+a) unter der Verantwortung einer Bildungseinrichtung in ihren Räumlichkeiten oder an anderen Orten oder in einer gesicherten elektronischen Umgebung stattfindet, zu denen bzw. zu der nur die Schüler, die Studierenden und das Lehrpersonal der Bildungseinrichtung Zugang haben, und
+b) mit Quellenangaben erfolgt, indem unter anderem der Name des Urhebers angegeben wird, außer in Fällen, in denen sich das als unmöglich erweist.
+(2) Unbeschadet des Artikels 7 Absatz 1 können die Mitgliedstaaten festlegen, dass die Ausnahme oder Beschränkung nach Absatz 1 insoweit nicht oder nicht für bestimmte Nutzungen oder nicht für bestimmte Arten von Werken oder sonstigen Schutzgegenständen — etwa vor allem für den Bildungsmarkt vorgesehenes Material oder Notenblätter — gilt, als auf dem Markt geeignete und den Bedürfnissen und Besonderheiten von Bildungseinrichtungen entsprechende Lizenzen, die die in Absatz 1 des vorliegenden Artikels genannten Handlungen erlauben, leicht verfügbar sind.
+Mitgliedstaaten, die sich entscheiden, von Unterabsatz 1 des vorliegenden Absatzes Gebrauch zu machen, ergreifen die notwendigen Maßnahmen, damit die Lizenzen, die die in Absatz 1 des vorliegenden Artikels genannten Handlungen erlauben, in angemessener Weise für die Bildungseinrichtungen verfügbar und auffindbar sind.
+(3) Die Nutzung von Werken und sonstigen Schutzgegenständen über gesicherte elektronische Umgebungen für den alleinigen Zweck der Veranschaulichung des Unterrichts gemäß nationalem Recht, das auf der Grundlage dieses Artikels erlassen wurde, gilt allein als in dem Mitgliedstaat erfolgt, in dem die Bildungseinrichtung ihren Sitz hat.
+(4) Werden Werke oder sonstige Schutzgegenstände nach Absatz 1 genutzt, so können die Mitgliedstaaten hierfür einen gerechten Ausgleich für die jeweiligen Rechteinhaber vorsehen.
+Artikel 6
+Erhaltung des Kulturerbes
+Die Mitgliedstaaten sehen eine Ausnahme für die in Artikel 5 Buchstabe a und Artikel 7 Absatz 1 der Richtlinie 96/9/EG, Artikel 2 der Richtlinie 2001/29/EG, Artikel 4 Absatz 1 Buchstabe a der Richtlinie 2009/24/EG und Artikel 15 Absatz 1 der vorliegenden Richtlinie festgelegten Rechte vor, um es Einrichtungen des Kulturerbes zu gestatten, Werke und sonstige Schutzgegenstände, die sich dauerhaft in ihren Sammlungen befinden, unabhängig vom Format oder Medium für die Zwecke der Erhaltung dieser Werke oder sonstigen Schutzgegenstände in dem für diese Erhaltung notwendigen Umfang zu vervielfältigen.
+Artikel 7
+Gemeinsame Bestimmungen
+(1) Vertragsbestimmungen, die den in den Artikeln 3, 5 und 6 festgelegten Ausnahmen zuwiderlaufen, sind nicht durchsetzbar.
+(2) Artikel 5 Absatz 5 der Richtlinie 2001/29/EG findet auf die unter diesem Titel genannten Ausnahmen und Beschränkungen Anwendung. Artikel 6 Absatz 4 Unterabsatz 1, 3 und 5 der Richtlinie 2001/29/EG finden auf die Artikel 3 bis 6 der vorliegenden Richtlinie Anwendung.
+TITEL III
+MAẞNAHMEN ZUR VERBESSERUNG DER LIZENZIERUNGSPRAXIS UND ZUR GEWÄHRLEISTUNG EINES BREITEREN ZUGANGS ZU INHALTEN
+KAPITEL 1
+Vergriffene Werke und sonstige Schutzgegenstände
+Artikel 8
+Nutzung von vergriffenen Werken und sonstigen Schutzgegenständen durch Einrichtungen des Kulturerbes
+(1) Die Mitgliedstaaten legen fest, dass eine Verwertungsgesellschaft entsprechend den ihr von den Rechteinhabern erteilten Mandaten mit einer Einrichtung des Kulturerbes eine nicht ausschließliche Lizenzvereinbarung für nicht-kommerzielle Zwecke abschließen darf, die sich auf die Vervielfältigung, die Verbreitung, die öffentliche Wiedergabe oder die öffentliche Zugänglichmachung vergriffener Werke oder sonstiger Schutzgegenstände erstreckt, die sich dauerhaft in der Sammlung dieser Einrichtung befinden, unabhängig davon, ob alle Rechteinhaber, die unter die Lizenzvereinbarung fallen, der Verwertungsgesellschaft ein Mandat erteilt haben, sofern
+a) die Verwertungsgesellschaft aufgrund ihrer Mandate ausreichend repräsentativ für die Rechteinhaber der einschlägigen Art von Werken oder sonstigen Schutzgegenständen sowie für die Rechte ist, die Gegenstand der Lizenz sind und
+b) die Gleichbehandlung aller Rechteinhaber in Bezug auf die Lizenzbedingungen gewährleistet wird.
+(2) Die Mitgliedstaaten sehen eine Ausnahme oder Beschränkung für die in Artikel 5 Buchstabe a, b, d und e und Artikel 7 Absatz 1 der Richtlinie 96/9/EG, den Artikeln 2 und 3 der Richtlinie 2001/29/EG, Artikel 4 Absatz 1 der Richtlinie 2009/24/EG und Artikel 15 Absatz 1 der vorliegenden Richtlinie festgelegten Rechte zu dem Zweck vor, Einrichtungen des Kulturerbes zu gestatten, vergriffene Werke oder sonstige Schutzgegenstände, die sich dauerhaft in ihren Sammlungen befinden, für nicht-kommerzielle Zwecke zugänglich zu machen, sofern
+a) der Name des Urhebers oder eines anderen identifizierbaren Rechteinhabers angegeben wird, außer in Fällen, in denen sich das als unmöglich erweist; und
+b) die Werke oder sonstigen Schutzgegenstände auf nicht-kommerziellen Internetseiten zugänglich gemacht werden.
+(3) Die Mitgliedstaaten sehen vor, dass die in Absatz 2 vorgesehene Ausnahme oder Beschränkung nur für Arten von Werken oder sonstigen Schutzgegenständen gilt, für die keine Verwertungsgesellschaft vorhanden ist, die die Bedingungen nach Absatz 1 Buchstabe a erfüllt.
+(4) Die Mitgliedstaaten sehen vor, dass alle Rechteinhaber ihre Werke oder sonstigen Schutzgegenstände auch nach dem Abschluss einer Lizenzvereinbarung oder nach dem Beginn der jeweiligen Nutzung entweder generell oder in bestimmten Fällen jederzeit einfach und wirksam von dem Lizenzvergabeverfahren nach Absatz 1 oder von der Anwendung der in Absatz 2 vorgesehenen Ausnahme oder Beschränkung ausschließen können.
+(5) Ein Werk oder sonstiger Schutzgegenstand gilt als vergriffen, wenn nach Treu und Glauben davon ausgegangen werden kann, dass das gesamte Werk oder der gesamte sonstige Schutzgegenstand auf den üblichen Vertriebswegen für die Öffentlichkeit nicht erhältlich ist, nachdem ein vertretbarer Aufwand betrieben wurde, um festzustellen, ob es bzw. er für die Öffentlichkeit erhältlich ist.
+Die Mitgliedstaaten können besondere Anforderungen wie einen Stichtag vorsehen, um zu bestimmen, ob für ein Werk oder einen sonstigen Schutzgegenstand eine Lizenz nach Absatz 1 erteilt oder ob es bzw. er im Rahmen einer in Absatz 2 vorgesehenen Ausnahme oder Beschränkung verwendet werden kann. Diese Anforderungen dürfen weder über das Notwendige und Vertretbare hinausgehen noch die Möglichkeit ausschließen, eine Reihe von Werken oder sonstigen Schutzgegenständen insgesamt als vergriffen einzustufen, wenn nach billigem Ermessen davon auszugehen ist, dass all diese Werke oder sonstigen Schutzgegenstände vergriffen sind.
+(6) Die Mitgliedstaaten sehen vor, dass die in Absatz 1 genannten Lizenzen bei einer Verwertungsgesellschaft anzufordern sind, die in dem Mitgliedstaat repräsentativ ist, in dem die Einrichtung des Kulturerbes ihren Sitz hat.
+(7) Dieser Artikel gilt nicht für Reihen vergriffener Werke oder sonstiger Schutzgegenstände, wenn nach Prüfung mit vertretbarem Aufwand gemäß Absatz 5 nachweislich festgestellt wurde, dass derartige Reihen überwiegend aus Folgendem bestehen:
+a) aus Werken oder sonstigen Schutzgegenständen, mit Ausnahme von Kinofilmen oder sonstigen audiovisuellen Werken, die zuerst in einem Drittland veröffentlicht wurden oder, sofern sie nicht veröffentlicht wurden, zuerst in einem Drittland gesendet wurden;
+b) aus Kinofilmen oder sonstigen audiovisuellen Werken, deren Produzenten ihren Hauptsitz oder ihren gewöhnlichen Wohnsitz in einem Drittland haben; oder
+c) aus Werken oder sonstigen Schutzgegenständen von Drittstaatsangehörigen, sofern sich gemäß den Buchstaben a und b und nach vertretbarem Aufwand kein Mitgliedstaat oder Drittland bestimmen lässt;
+Abweichend von Unterabsatz 1 gilt dieser Artikel, wenn die Verwertungsgesellschaft im Sinne von Absatz 1 Buchstabe a ausreichend repräsentativ für Rechteinhaber des jeweiligen Drittlandes ist.
+Artikel 9
+Grenzüberschreitende Nutzung
+(1) Die Mitgliedstaaten stellen sicher, dass nach Artikel 8 erteilte Lizenzen die Nutzung von vergriffenen Werken oder sonstigen Schutzgegenständen durch Einrichtungen des Kulturerbes in jedem Mitgliedstaat erlauben dürfen.
+(2) Die Nutzung von Werken und sonstigen Schutzgegenständen im Rahmen einer in Artikel 8 Absatz 2 vorgesehenen Ausnahme oder Beschränkung gilt allein als in dem Mitgliedstaat erfolgt, in dem die Einrichtung des Kulturerbes ihren Sitz hat.
+Artikel 10
+Informationsmaßnahmen
+(1) Die Mitgliedstaaten stellen sicher, dass Informationen von Einrichtungen des Kulturerbes, Verwertungsgesellschaften oder einschlägigen öffentlichen Stellen zum Zwecke der Identifizierung vergriffener Werke oder sonstiger Schutzgegenstände, für die eine Lizenz nach Artikel 8 Absatz 1 erteilt wurde oder die im Rahmen einer in Artikel 8 Absatz 2 vorgesehenen Ausnahme oder Beschränkung genutzt werden, sowie Informationen über die den Rechteinhabern nach Artikel 8 Absatz 4 zur Verfügung stehenden Möglichkeiten und — sobald vorhanden und sofern relevant — Informationen über die Parteien der Lizenz, die abgedeckten Gebiete und die Nutzungen dauerhaft, einfach und tatsächlich über ein öffentliches zentrales Online-Portal zugänglich gemacht werden, und zwar mindestens sechs Monate, bevor die Werke oder sonstigen Schutzgegenstände gemäß der Lizenz oder im Rahmen der Ausnahme oder Beschränkung verbreitet, öffentlich wiedergegeben oder der Öffentlichkeit zugänglich gemacht werden.
+Das Portal wird vom Amt der Europäischen Union für geistiges Eigentum entsprechend der Verordnung (EU) Nr. 386/2012 eingerichtet und verwaltet.
+(2) Sofern es der allgemeine Informationsbedarf der Rechteinhaber erfordert, sehen die Mitgliedstaaten vor, dass zusätzliche angemessene Informationsmaßnahmen ergriffen werden, und zwar im Hinblick auf die Fähigkeit von Verwertungsgesellschaften, Lizenzen für Werke und sonstige Schutzgegenstände nach Artikel 8 zu erteilen, auf erteilte Lizenzen, auf die Nutzungen im Rahmen einer in Artikel 8 Absatz 2 vorgesehenen Ausnahme oder Beschränkung und auf die den Rechteinhabern zur Verfügung stehenden Möglichkeiten nach Artikel 8 Absatz 4.
+Die angemessenen Informationsmaßnahmen gemäß Unterabsatz 1 des vorliegenden Absatzes werden in dem Mitgliedstaat ergriffen, in dem um die Lizenz nach Artikel 8 Absatz 1 ersucht wird, oder — bei Nutzungen im Rahmen einer in Artikel 8 Absatz 2 vorgesehenen Ausnahme oder Beschränkung — in dem Mitgliedstaat, in dem die Einrichtung des Kulturerbes ihren Sitz hat. Gibt es Anzeichen, etwa den Ursprung der Werke oder sonstigen Schutzgegenstände, die darauf hindeuten, dass die Rechteinhaber in anderen Mitgliedstaaten oder Drittländern effizienter informiert werden könnten, so erstrecken sich die Informationsmaßnahmen auch auf diese Mitgliedstaaten und Drittländer.
+Artikel 11
+Dialog der Interessenträger
+Die Mitgliedstaaten konsultieren die Rechteinhaber, Verwertungsgesellschaften und Einrichtungen des Kulturerbes in den einzelnen Branchen, bevor sie besondere Anforderungen nach Artikel 8 Absatz 5 festlegen, und fördern den regelmäßigen Dialog zwischen den Interessenvertretungen der Nutzer und Rechteinhaber einschließlich der Verwertungsgesellschaften sowie anderen einschlägigen Organisationen der Interessenträger, um für die einzelnen Branchen die Bedeutung und den Nutzwert des Lizenzvergabeverfahrens nach Artikel 8 Absatz 1 zu fördern und sicherzustellen, dass die in diesem Kapitel genannten Schutzbestimmungen für die Rechteinhaber wirksam sind.
+KAPITEL 2
+Maßnahmen zur Erleichterung der kollektiven Lizenzvergabe
+Artikel 12
+Kollektive Lizenzvergabe mit erweiterter Wirkung
+(1) Die Mitgliedstaaten können vorsehen, dass — sofern es die Nutzung in ihrem Hoheitsgebiet betrifft und vorbehaltlich der in diesem Artikel genannten Schutzbestimmungen — für den Fall, dass eine Verwertungsgesellschaft, die den nationalen Vorschriften zur Umsetzung der Richtlinie 2014/26/EU unterliegt, gemäß ihren von den Rechteinhabern erteilten Mandaten eine Lizenzvereinbarung über die Nutzung von Werken oder sonstigen Schutzgegenständen abschließt:
+a) die Geltung einer solchen Vereinbarung auch auf die Rechte von Rechteinhabern ausgeweitet werden kann, die dieser Verwertungsgesellschaft weder auf der Grundlage einer Abtretungs-, Lizenz- noch einer sonstigen vertraglichen Vereinbarung zur Wahrnehmung eingeräumt wurden; oder
+b) im Hinblick auf eine solche Lizenzvereinbarung die Verwertungsgesellschaft eine gesetzliche Berechtigung hat oder die Vermutung gilt, dass sie Rechteinhaber vertritt, die der Verwertungsgesellschaft kein entsprechendes Mandat erteilt haben.
+(2) Die Mitgliedstaaten stellen sicher, dass das in Absatz 1 genannte Lizenzvergabeverfahren nur in genau bestimmten Bereichen der Nutzung Anwendung findet, in denen die Einholung der Erlaubnis der Rechteinhaber in jedem Einzelfall normalerweise beschwerlich und in einem Maße praxisfern ist, dass die erforderliche Erteilung der Lizenz aufgrund der Art der Nutzung oder des Typs der jeweiligen Werke oder sonstigen Schutzgegenstände unwahrscheinlich wird, und sie stellen sicher, dass mit diesem Lizenzvergabeverfahren die berechtigten Interessen der Rechteinhaber geschützt werden.
+(3) Für die Zwecke von Absatz 1 sehen die Mitgliedstaaten die folgenden Schutzbestimmungen vor:
+a) die Verwertungsgesellschaft ist aufgrund ihrer Mandate ausreichend repräsentativ für die Rechteinhaber der einschlägigen Art von Werken oder sonstigen Schutzgegenständen sowie für die Rechte, die Gegenstand der Lizenz für den jeweiligen Mitgliedstaat sind;
+b) die Gleichbehandlung aller Rechteinhaber, auch in Bezug auf die Lizenzbedingungen, wird gewährleistet;
+c) Rechteinhaber, die der Verwertungsgesellschaft, die die Lizenz gewährt, kein Mandat erteilt haben, können jederzeit einfach und wirksam ihre Werke und sonstigen Schutzgegenstände von dem gemäß diesem Artikel eingeführten Lizenzvergabeverfahren ausschließen; und
+d) es werden eine angemessene Zeitspanne vor Beginn der lizenzierten Nutzung der Werke oder sonstigen Schutzgegenstände angemessene Informationsmaßnahmen ergriffen, um Rechteinhaber darüber zu informieren, dass die Verwertungsgesellschaft in der Lage ist, Lizenzen für Werke und sonstige Schutzgegenstände zu erteilen, dass die Lizenzvergabe gemäß diesem Artikel erfolgt und dass den Rechteinhabern die Möglichkeiten nach Buchstabe c zur Verfügung stehen. Informationsmaßnahmen sind wirksam, ohne dass jeder Rechteinhaber einzeln informiert werden muss.
+(4) Dieser Artikel lässt die Anwendung von Verfahren für die kollektive Lizenzvergabe mit erweiterter Wirkung gemäß anderen Bestimmungen des Unionsrechts einschließlich Bestimmungen über die Zulässigkeit von Ausnahmen oder Beschränkungen unberührt.
+Dieser Artikel findet keine Anwendung auf die zwingende kollektive Rechtewahrnehmung.
+Artikel 7 der Richtlinie 2014/26/EU findet auf die in dem vorliegenden Artikel vorgesehenen Lizenzvergabeverfahren Anwendung.
+(5) Sieht ein Mitgliedstaat in seinem nationalen Recht ein Lizenzvergabeverfahren gemäß dem vorliegenden Artikel vor, so informiert dieser Mitgliedstaat die Kommission über den Geltungsbereich der entsprechenden nationalen Rechtsvorschriften, über die Zwecke und die Arten der möglicherweise nach dieser Vorschriften eingeführten Lizenzen sowie über die Kontaktangaben für Organisationen, die Lizenzen nach diesem Lizenzvergabeverfahren erteilen, und über welche Mittel und Wege Informationen über die Lizenzvergabe und die den Rechteinhabern gemäß Absatz 3 Buchstabe c zur Verfügung stehenden Möglichkeiten bezogen werden können. Diese Informationen werden von der Kommission veröffentlicht.
+(6) Auf der Grundlage der nach Absatz 5 des vorliegenden Artikels eingegangenen Informationen und der Konsultationen in dem gemäß Artikel 12 Absatz 3 der Richtlinie 2001/29/EG eingerichteten Kontaktausschuss übermittelt die Kommission dem Europäischen Parlament und dem Rat bis zum 10. April 2021 einen Bericht über die Nutzung der in Absatz 1 des vorliegenden Artikels genannten Lizenzvergabeverfahren in der Union, ihre Auswirkungen auf die Lizenzvergabe und die Rechteinhaber, einschließlich der Rechteinhaber, die keine Mitglieder der Gesellschaft, die die Lizenzen vergibt, sind oder Staatsangehörige eines anderen Mitgliedstaats sind bzw. in einem anderen Mitgliedstaat wohnhaft sind, über ihre Wirksamkeit für die Vereinfachung der Verbreitung kultureller Inhalte und über ihre Auswirkungen auf den Binnenmarkt einschließlich der grenzüberschreitenden Erbringung von Dienstleistungen und des Wettbewerbs. Diesem Bericht wird erforderlichenfalls ein Gesetzgebungsvorschlag beigefügt, auch über die grenzüberschreitenden Auswirkungen derartiger nationaler Verfahren.
+KAPITEL 3
+Zugänglichkeit und Verfügbarkeit audiovisueller Werke über Videoabrufdienste
+Artikel 13
+Verhandlungsmechanismus
+Die Mitgliedstaaten gewährleisten, dass Parteien, die mit Schwierigkeiten im Zusammenhang mit der Lizenzierung von Rechten konfrontiert sind, wenn sie den Abschluss einer Vereinbarung für die Zwecke der Zugänglichmachung audiovisueller Werke über Videoabrufdienste beabsichtigen, sich an eine unparteiische Instanz oder Mediatoren wenden können. Die von einem Mitgliedstaat zum Zwecke dieses Artikels eingerichtete oder benannte unparteiische Instanz leistet und die Mediatoren leisten den Parteien Unterstützung bei ihren Verhandlungen und hilft bzw. helfen ihnen bei der Erzielung von Vereinbarungen, was bei Bedarf auch die Übermittlung von Vorschlägen an die Parteien einschließt.
+Die Mitgliedstaaten teilen der Kommission spätestens bis zum 7. Juni 2021 den Namen der in Absatz 1 genannten Instanz bzw. die Namen der in Absatz 1 genannten Mediatoren mit. In den Fällen, in denen die Mitgliedstaaten beschlossen haben, sich auf Mediationsverfahren zu stützen, muss die Mitteilung an die Kommission mindestens die Quelle enthalten, wo einschlägige Informationen über die mit dieser Aufgabe betrauten Mediatoren zu finden sind.
+KAPITEL 4
+Gemeinfreie Werke der bildenden Kunst
+Artikel 14
+Gemeinfreie Werke der bildenden Kunst
+Die Mitgliedstaaten sehen vor, dass nach Ablauf der Dauer des Schutzes eines Werkes der bildenden Kunst Material, das im Zuge einer Handlung der Vervielfältigung dieses Werkes entstanden ist, weder urheberrechtlich noch durch verwandte Schutzrechte geschützt ist, es sei denn, dieses Material stellt eine eigene geistige Schöpfung dar.
+TITEL IV
+MAẞNAHMEN ZUR SCHAFFUNG EINES FUNKTIONSFÄHIGEN MARKTES FÜR DEN URHEBERRECHTSSCHUTZ
+KAPITEL 1
+Rechte an Veröffentlichungen
+Artikel 15
+Schutz von Presseveröffentlichungen im Hinblick auf die Online-Nutzung
+(1) Die Mitgliedstaaten legen Bestimmungen fest, mit denen Presseverlage mit Sitz in einem Mitgliedstaat die in Artikel 2 und Artikel 3 Absatz 2 der Richtlinie 2001/29/EG genannten Rechte für die Online-Nutzung ihrer Presseveröffentlichungen durch Anbieter von Diensten der Informationsgesellschaft erhalten.
+Die in Unterabsatz 1 vorgesehenen Rechte gelten nicht für die private oder nicht-kommerzielle Nutzung von Presseveröffentlichungen durch einzelne Nutzer.
+Der nach Unterabsatz 1 gewährte Schutz gilt nicht für das Setzen von Hyperlinks.
+Die in Unterabsatz 1 vorgesehenen Rechte gelten nicht für die Nutzung einzelner Wörter oder sehr kurzer Auszüge aus einer Presseveröffentlichung.
+(2) Die in Absatz 1 vorgesehenen Rechte lassen die im Unionsrecht festgelegten Rechte von Urhebern und sonstigen Rechteinhabern an den in einer Presseveröffentlichung enthaltenen Werken und sonstigen Schutzgegenständen unberührt und beeinträchtigen diese Rechte in keiner Weise. Die in Absatz 1 vorgesehenen Rechte dürfen nicht zum Nachteil dieser Urheber und sonstigen Rechteinhaber geltend gemacht werden und dürfen diesen insbesondere nicht das Recht nehmen, ihre Werke und sonstigen Schutzgegenstände unabhängig von der Presseveröffentlichung zu verwerten, in der sie enthalten sind.
+Ist ein Werk oder ein sonstiger Schutzgegenstand auf der Grundlage einer nicht ausschließlichen Lizenz in einer Presseveröffentlichung enthalten, so dürfen die in Absatz 1 vorgesehenen Rechte nicht zu dem Zweck geltend gemacht werden, die Nutzung durch andere berechtigte Nutzer zu untersagen. Die in Absatz 1 vorgesehenen Rechte dürfen nicht zu dem Zweck geltend gemacht werden, die Nutzung von Werken oder sonstigen Schutzgegenständen, deren Schutzdauer abgelaufen ist, zu untersagen.
+(3) Die Artikel 5 bis 8 der Richtlinie 2001/29/EG, die Richtlinie 2012/28/EU und die Richtlinie (EU) 2017/1564 des Europäischen Parlaments und des Rates (
+1
+) finden sinngemäß auf die in Absatz 1 des vorliegenden Artikels vorgesehenen Rechte Anwendung.
+(4) Die in Absatz 1 vorgesehenen Rechte erlöschen zwei Jahre nach der Veröffentlichung der Presseveröffentlichung. Die Berechnung dieser Zeitspanne erfolgt ab dem 1. Januar des auf den Tag der Veröffentlichung der Presseveröffentlichung folgenden Jahres.
+Absatz 1 findet keine Anwendung auf Presseveröffentlichungen, deren erstmalige Veröffentlichung vor dem 6. Juni 2019 erfolgt.
+(5) Die Mitgliedstaaten sehen vor, dass Urheber der in einer Presseveröffentlichung enthaltenen Werke einen angemessenen Anteil der Einnahmen erhalten, die die Presseverlage aus der Nutzung ihrer Presseveröffentlichungen durch Anbieter von Diensten der Informationsgesellschaft erhalten.
+Artikel 16
+Ansprüche auf einen gerechten Ausgleich
+Die Mitgliedstaaten können festlegen, dass für den Fall, dass ein Urheber einem Verleger ein Recht übertragen oder ihm eine Lizenz erteilt hat, diese Übertragung oder Lizenzierung eine hinreichende Rechtsgrundlage für den Anspruch des Verlegers auf einen Anteil am Ausgleich für die jeweilige Nutzung des Werkes im Rahmen einer Ausnahme oder Beschränkung für das übertragene oder lizenzierte Recht darstellt.
+Satz 1 lässt die in den Mitgliedstaaten derzeit und künftig geltenden Regelungen über das öffentliche Verleihrecht unberührt.
+KAPITEL 2
+Bestimmte Nutzungen geschützter Inhalte durch Online-Dienste
+Artikel 17
+Nutzung geschützter Inhalte durch Diensteanbieter für das Teilen von Online-Inhalten
+(1) Die Mitgliedstaaten sehen vor, dass ein Diensteanbieter für das Teilen von Online-Inhalten eine Handlung der öffentlichen Wiedergabe oder eine Handlung der öffentlichen Zugänglichmachung für die Zwecke dieser Richtlinie vornimmt, wenn er der Öffentlichkeit Zugang zu von seinen Nutzern hochgeladenen urheberrechtlich geschützten Werken oder sonstigen Schutzgegenständen verschafft.
+Ein Diensteanbieter für das Teilen von Online-Inhalten muss deshalb die Erlaubnis von den in Artikel 3 Absatz 1 und 2 der Richtlinie 2001/29/EG genannten Rechteinhabern einholen, etwa durch den Abschluss einer Lizenzvereinbarung, damit er Werke oder sonstige Schutzgegenstände öffentlich wiedergeben oder öffentlich zugänglich machen darf.
+(2) Die Mitgliedstaaten sehen vor, dass eine von einem Diensteanbieter für das Teilen von Online-Inhalten — zum Beispiel durch Abschluss einer Lizenzvereinbarung — eingeholte Erlaubnis auch für Handlungen gilt, die von Nutzern von Diensten ausgeführt werden und die in den Geltungsbereich des Artikels 3 der Richtlinie 2001/29/EG fallen, sofern diese Nutzer nicht auf der Grundlage einer gewerblichen Tätigkeit handeln oder mit ihrer Tätigkeit keine erheblichen Einnahmen erzielen.
+(3) Nimmt ein Diensteanbieter für das Teilen von Online-Inhalten eine Handlung der öffentlichen Wiedergabe oder der öffentlichen Zugänglichmachung unter den in diesem Artikel festgelegten Bedingungen vor, so findet die Beschränkung der Verantwortlichkeit nach Artikel 14 Absatz 1 der Richtlinie 2000/31/EG auf die in diesem Artikel beschriebenen Situationen keine Anwendung.
+Unterabsatz 1 des vorliegenden Absatzes lässt die mögliche Anwendung von Artikel 14 Absatz 1 der Richtlinie 2000/31/EG auf die Anbieter derartiger Dienste für Zwecke außerhalb des Geltungsbereichs dieser Richtlinie unberührt.
+(4) Wird die Erlaubnis nicht erteilt, so ist der Diensteanbieter für das Teilen von Online-Inhalten für nicht erlaubte Handlungen der öffentlichen Wiedergabe, einschließlich der öffentlichen Zugänglichmachung, urheberrechtlich geschützter Werke oder sonstiger Schutzgegenstände verantwortlich, es sei denn, der Anbieter dieser Dienste erbringt den Nachweis, dass er
+a) alle Anstrengungen unternommen hat, um die Erlaubnis einzuholen; und
+b) nach Maßgabe hoher branchenüblicher Standards für die berufliche Sorgfalt alle Anstrengungen unternommen hat, um sicherzustellen, dass bestimmte Werke und sonstige Schutzgegenstände, zu denen die Rechteinhaber den Anbietern dieser Dienste einschlägige und notwendige Informationen bereitgestellt haben, nicht verfügbar sind; und in jedem Fall
+c) nach Erhalt eines hinreichend begründeten Hinweises von den Rechteinhabern unverzüglich gehandelt hat, um den Zugang zu den entsprechenden Werken oder sonstigen Schutzgegenständen zu sperren bzw. die entsprechenden Werke oder sonstigen Schutzgegenstände von seinen Internetseiten zu entfernen, und alle Anstrengungen unternommen hat, um gemäß Buchstabe b das künftige Hochladen dieser Werke oder sonstigen Schutzgegenstände zu verhindern.
+(5) Bei der Feststellung, ob der Diensteanbieter den in Absatz 4 festgelegten Verpflichtungen nachgekommen ist, wird im Lichte des Grundsatzes der Verhältnismäßigkeit unter anderem Folgendes berücksichtigt:
+a) die Art, das Publikum und der Umfang der Dienste sowie die Art der von den Nutzern des Dienstes hochgeladenen Werke oder sonstigen Schutzgegenstände; und
+b) die Verfügbarkeit geeigneter und wirksamer Mittel und die Kosten, die den Anbietern dieser Dienste hierfür entstehen.
+(6) Die Mitgliedstaaten sehen vor, dass die Geltung der in Absatz 4 festgelegten Verantwortung für neue Diensteanbieter für das Teilen von Online-Inhalten, deren Dienste der Öffentlichkeit in der Union seit weniger als drei Jahren zur Verfügung stehen und deren Jahresumsatz, berechnet nach der Empfehlung der Kommission 2003/361/EG (
+2
+), 10 Mio. EUR nicht übersteigt, darauf beschränkt ist, Absatz 4 Buchstabe a einzuhalten und nach Erhalt eines hinreichend begründeten Hinweises von den Rechteinhabern unverzüglich zu handeln, um den Zugang zu den entsprechenden Werken und sonstigen Schutzgegenständen zu sperren bzw. die entsprechenden Werke und sonstigen Schutzgegenstände von ihren Internetseiten zu entfernen.
+Übersteigt — berechnet auf der Grundlage des vorausgegangenen Kalenderjahrs — die durchschnittliche monatliche Anzahl unterschiedlicher Besucher der Internetseiten derartiger Diensteanbieter 5 Mio., so müssen die Anbieter derartiger Dienste außerdem den Nachweis erbringen, dass sie alle Anstrengungen unternommen haben, um das künftige Hochladen der gemeldeten Werke und sonstigen Schutzgegenstände, zu denen die Rechteinhaber einschlägige und notwendige Informationen bereitgestellt haben, zu verhindern.
+(7) Die Zusammenarbeit zwischen den Diensteanbietern für das Teilen von Online-Inhalten und den Rechteinhabern darf nicht bewirken, dass von Nutzern hochgeladene Werke oder sonstige Schutzgegenstände, bei denen kein Verstoß gegen das Urheberrecht oder verwandte Schutzrechte vorliegt, nicht verfügbar sind, und zwar auch dann, wenn die Nutzung eines Werkes oder sonstigen Schutzgegenstandes im Rahmen einer Ausnahme oder Beschränkung erlaubt ist.
+Die Mitgliedstaaten stellen sicher, dass sich alle Nutzer, die nutzergenerierte Inhalte auf Diensten für das Teilen von Online-Inhalten hochladen oder auf Diensten für das Teilen von Online-Inhalten zugänglich machen, in jedem Mitgliedstaat auf jede der folgenden Ausnahmen oder Beschränkungen stützen können:
+a) Zitate, Kritik und Rezensionen;
+b) Nutzung zum Zwecke von Karikaturen, Parodien oder Pastiches.
+(8) Die Anwendung dieses Artikels darf nicht zu einer Pflicht zur allgemeinen Überwachung führen.
+Die Mitgliedstaaten sehen vor, dass Diensteanbieter für das Teilen von Online-Inhalten den Rechteinhabern auf deren Ersuchen angemessene Informationen über die Funktionsweise ihrer Verfahren im Hinblick auf die Zusammenarbeit nach Absatz 4 und — im Fall von Lizenzvereinbarungen zwischen den Anbietern dieser Dienste und den Rechteinhabern — Informationen über die Nutzung der unter diese Vereinbarungen fallenden Inhalte bereitstellen.
+(9) Die Mitgliedstaaten sehen vor, dass Diensteanbieter für das Teilen von Online-Inhalten den Nutzern ihrer Dienste im Fall von Streitigkeiten über die Sperrung des Zugangs zu den von diesen hochgeladenen Werken oder sonstigen Schutzgegenständen bzw. über die Entfernung der von diesen hochgeladenen Werke oder sonstigen Schutzgegenstände wirksame und zügige Beschwerde- und Rechtsbehelfsverfahren zur Verfügung stellen.
+Verlangen Rechteinhaber die Sperrung des Zugangs zu ihren Werken oder sonstigen Schutzgegenständen oder die Entfernung dieser Werke oder sonstigen Schutzgegenstände, so begründen sie ihr Ersuchen in angemessener Weise. Im Rahmen des in Unterabsatz 1 vorgesehenen Verfahrens eingereichte Beschwerden sind unverzüglich zu bearbeiten, und Entscheidungen über die Sperrung des Zugangs zu hochgeladenen Inhalten bzw. über die Entfernung hochgeladener Inhalte sind einer von Menschen durchgeführten Überprüfung zu unterziehen. Die Mitgliedstaaten gewährleisten zudem, dass zur Beilegung von Streitigkeiten außergerichtliche Rechtsbehelfsverfahren zur Verfügung stehen. Unbeschadet der Rechte der Nutzer auf wirksamen gerichtlichen Rechtsbehelf müssen derartige Verfahren die unparteiische Beilegung von Streitigkeiten ermöglichen und dürfen den Nutzern den Rechtsschutz nach nationalem Recht nicht vorenthalten. Insbesondere müssen die Mitgliedstaaten gewährleisten, dass die Nutzer Zugang zu einem Gericht oder einem anderen einschlägigen Organ der Rechtspflege haben, um die Inanspruchnahme einer Ausnahme oder Beschränkung für das Urheberrecht und verwandte Schutzrechte geltend machen zu können.
+Diese Richtlinie beeinträchtigt in keiner Weise die berechtigte Nutzung, etwa die Nutzung im Rahmen der im Unionsrecht festgelegten Ausnahmen oder Beschränkungen, und darf weder zur Identifizierung einzelner Nutzer führen noch als Rechtsgrundlage für die Verarbeitung personenbezogener Daten dienen, außer dies erfolgt im Einklang mit der Richtlinie 2002/58/EG und der Verordnung (EU) 2016/679.
+Die Diensteanbieter für das Teilen von Online-Inhalten informieren ihre Nutzer in ihren Geschäftsbedingungen, dass sie Werke und sonstige Schutzgegenstände im Rahmen der im Unionsrecht festgelegten Ausnahmen und Beschränkungen für das Urheberrecht und verwandte Schutzrechte nutzen können.
+(10) Ab dem 6. Juni 2019 veranstaltet die Kommission in Zusammenarbeit mit den Mitgliedstaaten Dialoge zwischen den Interessenträgern, in deren Rahmen bewährte Verfahren für die Zusammenarbeit zwischen den Diensteanbietern für das Teilen von Online-Inhalten und Rechteinhabern erörtert werden. Die Kommission gibt in Absprache mit den Diensteanbietern für das Teilen von Online-Inhalten, Rechteinhabern, Nutzerorganisationen und anderen einschlägigen Interessenträgern und unter Berücksichtigung der Ergebnisse der Dialoge zwischen den Interessenträgern Leitlinien zur Anwendung dieses Artikels heraus, insbesondere im Hinblick auf die Zusammenarbeit nach Absatz 4. Bei der Erörterung bewährter Verfahren wird unter anderem die notwendige Ausgewogenheit zwischen den Grundrechten und die Inanspruchnahme von Ausnahmen und Beschränkungen besonders berücksichtigt. Für die Zwecke des Dialogs zwischen den Interessenträgern haben die Nutzerorganisationen Zugang zu angemessenen, von den Diensteanbietern für das Teilen von Online-Inhalten bereitgestellten Informationen über die Funktionsweise ihrer Verfahren im Hinblick auf Absatz 4.
+KAPITEL 3
+Faire Vergütung in Verwertungsverträgen mit Urhebern und ausübenden Künstlern
+Artikel 18
+Grundsatz der angemessenen und verhältnismäßigen Vergütung
+(1) Die Mitgliedstaaten stellen sicher, dass Urheber und ausübende Künstler, die eine Lizenz- oder Übertragungsvereinbarung für ihre ausschließlichen Rechte an der Verwertung ihrer Werke oder sonstigen Schutzgegenstände abschließen, das Recht auf eine angemessene und verhältnismäßige Vergütung haben.
+(2) Bei der Umsetzung des in Absatz 1 festgelegten Grundsatzes in nationales Recht steht es den Mitgliedstaaten frei, auf verschiedene Mechanismen zurückzugreifen und sie tragen dem Grundsatz der Vertragsfreiheit und dem fairen Ausgleich der Rechte und Interessen Rechnung.
+Artikel 19
+Transparenzpflicht
+(1) Die Mitgliedstaaten stellen sicher, dass die Urheber und ausübenden Künstler regelmäßig — mindestens einmal jährlich — und unter Berücksichtigung der branchenspezifischen Besonderheiten aktuelle, einschlägige und umfassende Informationen über die Verwertung ihrer Werke und Darbietungen, vor allem über die Art der Verwertung, sämtliche erzielten Einnahmen von und die fälligen Forderungen gegenüber denjenigen, denen sie Lizenzrechte erteilt oder an die sie Rechte übertragen haben, sowie von deren Rechtsnachfolgern erhalten.
+(2) Die Mitgliedstaaten stellen sicher, dass in den Fällen, in denen für die in Absatz 1 genannten Rechte später Unterlizenzen erteilt wurden, die Urheber und ausübenden Künstler oder ihre Vertreter auf Verlangen von den Unterlizenznehmern zusätzliche Informationen erhalten, falls die erste Vertragspartei nicht über alle Informationen verfügt, die für die Zwecke von Absatz 1 notwendig wären.
+Werden diese zusätzlichen Informationen angefordert, so stellt der erste Vertragspartner der Urheber und ausübenden Künstler Informationen über die Identität der Unterlizenznehmer bereit.
+Die Mitgliedstaaten können vorsehen, dass sämtliche an Unterlizenznehmer gerichteten Verlangen gemäß Unterabsatz 1 direkt oder indirekt über den Vertragspartner des Urhebers oder ausübenden Künstlers gestellt werden.
+(3) Die in Absatz 1 genannte Pflicht muss verhältnismäßig und im Hinblick auf die Sicherstellung eines hohen Maßes an Transparenz in jeder Branche effektiv sein. Die Mitgliedstaaten können vorsehen, dass in hinreichend begründeten Fällen, in denen der Verwaltungsaufwand aufgrund der in Absatz 1 genannten Pflicht im Verhältnis zu den durch die Verwertung des Werks oder der Darbietung erzielten Einnahmen unverhältnismäßig hoch wäre, die Pflicht auf die Arten und den Umfang der Informationen beschränkt ist, deren Bereitstellung in derartigen Fällen nach billigem Ermessen erwartet werden kann.
+(4) Die Mitgliedstaaten können festlegen, dass die in Absatz 1 des vorliegenden Artikels genannte Pflicht keine Anwendung findet, wenn der Beitrag des Urhebers oder ausübenden Künstlers vor dem Hintergrund des Gesamtwerks oder der Gesamtdarbietung nicht erheblich ist, es sei denn, der Urheber oder ausübende Künstler legt dar, dass er die Informationen zur Ausübung seiner Rechte nach Artikel 20 Absatz 1 benötigt und zu diesem Zweck anfordert.
+(5) Die Mitgliedstaaten können vorsehen, dass bei Vereinbarungen, die Gegenstand von Kollektivvereinbarungen sind oder auf Kollektivvereinbarungen beruhen, die Transparenzvorschriften der einschlägigen Kollektivvereinbarung gelten, sofern diese Vorschriften die in den Absätzen 1 bis 4 vorgesehenen Kriterien erfüllen.
+(6) Ist Artikel 18 der Richtlinie 2014/26/EU anwendbar, so findet die in Absatz 1 des vorliegenden Artikels genannte Pflicht keine Anwendung auf Vereinbarungen, die von Organisationen im Sinne von Artikel 3 Buchstabe a und b jener Richtlinie oder sonstigen Einrichtungen, die den nationalen Vorschriften zur Umsetzung jener Richtlinie unterliegen, geschlossen wurden.
+Artikel 20
+Vertragsanpassungsmechanismus
+(1) Bestehen keine anwendbaren Kollektivvereinbarungen, die einen Mechanismus vorsehen, der dem in diesem Artikel festgelegten vergleichbar ist, so gewährleisten die Mitgliedstaaten, dass Urheber und ausübende Künstler oder ihre Vertreter das Recht haben, eine zusätzliche, angemessene und faire Vergütung von der Partei, mit der sie einen Vertrag über die Verwertung ihrer Rechte geschlossen haben, oder von den Rechtsnachfolgern einer solchen Partei zu verlangen, wenn sich die ursprünglich vereinbarte Vergütung im Vergleich zu sämtlichen späteren einschlägigen Einnahmen aus der Verwertung der Werke oder Darbietungen als unverhältnismäßig niedrig erweist.
+(2) Absatz 1 des vorliegenden Artikels findet keine Anwendung auf Vereinbarungen, die von Organisationen im Sinne von Artikel 3 Buchstabe a und b der Richtlinie 2014/26/EU oder sonstigen Einrichtungen, die bereits den nationalen Vorschriften zur Umsetzung jener Richtlinie unterliegen, geschlossen wurden.
+Artikel 21
+Alternative Streitbeilegungsverfahren
+Die Mitgliedstaaten tragen dafür Sorge, dass Streitigkeiten über die Transparenzpflicht nach Artikel 19 und den Vertragsanpassungsmechanismus nach Artikel 20 zum Gegenstand eines freiwilligen, alternativen Streitbeilegungsverfahrens gemacht werden können. Die Mitgliedstaaten stellen sicher, dass Vertretungsorganisationen von Urhebern und ausübenden Künstlern derartige Verfahren auf besonderen Antrag eines oder mehrerer Urheber oder ausübender Künstler einleiten können.
+Artikel 22
+Widerrufsrecht
+(1) Hat ein Urheber oder ein ausübender Künstler eine ausschließliche Lizenz für seine Rechte an einem Werk oder sonstigen Schutzgegenstand erteilt oder eine ausschließliche Übertragung seiner Rechte daran vorgenommen, so gewährleisten die Mitgliedstaaten, dass der Urheber oder ausübende Künstler diese Lizenz oder Übertragung ganz oder teilweise widerrufen kann, wenn dieses Werk oder dieser sonstige Schutzgegenstand nicht verwertet wird.
+(2) Für das in Absatz 1 vorgesehene Widerrufsverfahren können im nationalen Recht besondere Bestimmungen vorgesehen werden, mit denen Folgendem Rechnung getragen wird:
+a) den Besonderheiten der unterschiedlichen Branchen und den unterschiedlichen Arten von Werken und Darbietungen sowie
+b) der jeweiligen Bedeutung der einzelnen Beiträge und den berechtigten Interessen aller Urheber und ausübenden Künstler, die von der Anwendung des Widerrufsverfahrens durch einen einzelnen Urheber oder ausübenden Künstler betroffen sind, sofern an einem Werk oder sonstigen Schutzgegenstand mehr als ein Urheber oder ausübender Künstler beteiligt ist.
+Die Mitgliedstaaten können Werke oder sonstige Schutzgegenstände von der Anwendung des Widerrufsverfahrens ausnehmen, wenn diese Werke oder sonstigen Schutzgegenstände in der Regel Beiträge mehrerer Urheber oder ausübender Künstler enthalten.
+Die Mitgliedstaaten können vorsehen, dass die Anwendung des Widerrufsverfahrens nur innerhalb eines bestimmten Zeitraums zulässig ist, sofern das eine derartige Beschränkung aufgrund der Besonderheiten der Branche oder der Art des Werkes oder sonstigen Schutzgegenstands hinreichend gerechtfertigt ist.
+Die Mitgliedstaaten können vorsehen, dass Urheber oder ausübende Künstler die Ausschließlichkeit eines Vertrags kündigen können, anstatt die Lizensierung oder die Übertragung der Rechte zu widerrufen.
+(3) Die Mitgliedstaaten sehen vor, dass der in Absatz 1 vorgesehene Widerruf nur nach Ablauf eines angemessenen Zeitraums nach Abschluss der Lizenz- oder Übertragung der Rechte erfolgen darf. Der Urheber oder ausübende Künstler benachrichtigt die Person, der die Lizenz für die Rechte erteilt wurde bzw. der die Rechte übertragen wurden, und setzt ihr eine angemessene Frist, bis zu deren Ablauf die Verwertung der lizenzierten oder übertragenen Rechte erfolgen muss. Nach Ablauf dieser Frist kann der Urheber oder ausübende Künstler die Ausschließlichkeit des Vertrags kündigen, anstatt die Lizenz für die Rechte bzw. die Übertragung der Rechte zu widerrufen.
+(4) Absatz 1 findet keine Anwendung, wenn die nicht erfolgte Nutzung vorwiegend auf Umstände zurückzuführen ist, deren Behebung nach billigem Ermessen von dem Urheber oder ausübenden Künstler erwartet werden kann.
+(5) Die Mitgliedstaaten können vorsehen, dass Vertragsbestimmungen, die vom Widerrufsverfahren des Absatzes 1 abweichen, nur durchsetzbar sind, wenn sie auf einer Kollektivvereinbarung beruhen.
+Artikel 23
+Gemeinsame Bestimmungen
+(1) Die Mitgliedstaaten gewährleisten, dass Vertragsbestimmungen, durch die die Einhaltung der Artikel 19, 20 und 21 verhindert wird, gegenüber den Urhebern und ausübenden Künstlern nicht durchsetzbar sind.
+(2) Die Mitgliedstaaten sehen vor, dass die Artikel 18 bis 22 der vorliegenden Richtlinie keine Anwendung auf Urheber eines Computerprogramms im Sinne von Artikel 2 der Richtlinie 2009/24/EG finden.
+TITEL V
+SCHLUSSBESTIMMUNGEN
+Artikel 24
+Änderungen der Richtlinien 96/9/EG und 2001/29/EG
+(1) Die Richtlinie 96/9/EG wird wie folgt geändert:
+a) Artikel 6 Absatz 2 Buchstabe b erhält folgende Fassung:
+„b) für die Benutzung ausschließlich zur Veranschaulichung des Unterrichts oder zu Zwecken der wissenschaftlichen Forschung — stets mit Quellenangabe —, sofern das zur Verfolgung nichtkommerzieller Zwecke gerechtfertigt ist und unbeschadet der in der Richtlinie (EU) 2019/790 des Europäischen Parlaments und des Rates (
+*1
+) festgelegten Ausnahmen und Beschränkungen;
+b) Artikel 9 Buchstabe b erhält folgende Fassung:
+„b) für eine Entnahme zur Veranschaulichung des Unterrichts oder zu Zwecken der wissenschaftlichen Forschung, sofern er die Quelle angibt und soweit das durch den nichtkommerziellen Zweck gerechtfertigt ist und unbeschadet der in der Richtlinie (EU) 2019/790 festgelegten Ausnahmen und Beschränkungen;“
+(2) Die Richtlinie 2001/29/EG wird wie folgt geändert:
+a) Artikel 5 Absatz 2 Buchstabe c erhält folgende Fassung:
+„c) in Bezug auf bestimmte Vervielfältigungshandlungen von öffentlich zugänglichen Bibliotheken, Bildungseinrichtungen oder Museen oder von Archiven, die keinen unmittelbaren oder mittelbaren wirtschaftlichen oder kommerziellen Zweck verfolgen, und unbeschadet der in der Richtlinie (EU) 2019/790 des Europäischen Parlaments und des Rates (
+*2
+) festgelegten Ausnahmen und Beschränkungen;
+b) Artikel 5 Absatz 3 Buchstabe a erhält folgende Fassung:
+„a) für die Nutzung ausschließlich zur Veranschaulichung des Unterrichts oder für Zwecke der wissenschaftlichen Forschung, sofern — außer in Fällen, in denen sich das als unmöglich erweist — die Quelle, einschließlich des Namens des Urhebers, wann immer das möglich ist, angegeben wird und soweit das zur Verfolgung nicht kommerzieller Zwecke gerechtfertigt ist, und unbeschadet der in der Richtlinie (EU) 2019/790 festgelegten Ausnahmen und Beschränkungen;“
+c) In Artikel 12 Absatz 4 werden folgende Buchstaben angefügt:
+„e) Prüfung der Auswirkungen der Umsetzung der Richtlinie (EU) 2019/790 auf den Binnenmarkt und Benennung etwaiger Schwierigkeiten bei der Umsetzung;
+f) Erleichterung des Informationsaustauschs über einschlägige Entwicklungen in der Gesetzgebung und Rechtsprechung sowie über die praktische Anwendung der von den Mitgliedstaaten zur Umsetzung der Richtlinie (EU) 2019/790 ergriffenen Maßnahmen;
+g) Behandlung von sonstigen Fragen aus der Anwendung der Richtlinie (EU) 2019/790.“
+Artikel 25
+Verhältnis zu Ausnahmen und Beschränkungen gemäß anderen Richtlinien
+Die Mitgliedstaaten können für Arten oder Bereiche der Nutzung, für die die Ausnahmen oder Beschränkungen der vorliegenden Richtlinie gelten, umfassendere Bestimmungen erlassen oder aufrechterhalten, die mit den in den Richtlinien 96/9/EG und 2001/29/EG vorgesehenen Ausnahmen und Beschränkungen vereinbar sind.
+Artikel 26
+Zeitliche Anwendung
+(1) Diese Richtlinie findet auf alle Werke und sonstigen Schutzgegenstände Anwendung, die ab dem 7. Juni 2021 oder danach durch das Recht der Mitgliedstaaten auf dem Gebiet des Urheberrechts geschützt sind.
+(2) Diese Richtlinie berührt nicht Handlungen und Rechte, die vor dem 7. Juni 2021 abgeschlossen bzw. erworben wurden.
+Artikel 27
+Übergangsbestimmung
+Vereinbarungen über die Lizenzvergabe oder die Übertragung von Rechten von Urhebern und ausübenden Künstlern unterliegen ab dem 7. Juni 2022 der Transparenzpflicht nach Artikel 19.
+Artikel 28
+Schutz personenbezogener Daten
+Die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Richtlinie muss nach Maßgabe der Richtlinie 2002/58/EG und der Verordnung (EU) 2016/679 erfolgen.
+Artikel 29
+Umsetzung
+(1) Die Mitgliedstaaten setzen die Rechts- und Verwaltungsvorschriften in Kraft, die erforderlich sind, um dieser Richtlinie bis zum 7. Juni 2021 nachzukommen. Sie setzen die Kommission unverzüglich davon in Kenntnis.
+Bei Erlass dieser Vorschriften nehmen die Mitgliedstaaten in den Vorschriften selbst oder durch einen Hinweis bei der amtlichen Veröffentlichung auf die vorliegende Richtlinie Bezug. Die Mitgliedstaaten regeln die Einzelheiten dieser Bezugnahme.
+(2) Die Mitgliedstaaten teilen der Kommission den Wortlaut der wichtigsten nationalen Rechtsvorschriften mit, die sie auf dem unter diese Richtlinie fallenden Gebiet erlassen.
+Artikel 30
+Überprüfung
+(1) Frühestens am 7. Juni 2026 führt die Kommission eine Bewertung dieser Richtlinie durch und legt dem Europäischen Parlament, dem Rat und dem Europäischen Wirtschafts- und Sozialausschuss die wichtigsten Ergebnisse der Bewertung dieser Richtlinie vor.
+Die Kommission bewertet bis zum 7. Juni 2024 die Auswirkungen der besonderen Verantwortlichkeit nach Artikel 17, die nach Maßgabe von Artikel 17 Absatz 6 für Diensteanbieter für das Teilen von Online-Inhalten gilt, deren Jahresumsatz 10 Mio. EUR nicht übersteigt und deren Dienste der Öffentlichkeit in der Union seit weniger als drei Jahren zur Verfügung stehen, und ergreift anhand der Ergebnisse ihrer Bewertung erforderlichenfalls entsprechende Maßnahmen.
+(2) Die Mitgliedstaaten übermitteln der Kommission alle Angaben, die für die Ausarbeitung des in Absatz 1 genannten Berichts erforderlich sind.
+Artikel 31
+Inkrafttreten
+Diese Richtlinie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Artikel 32
+Adressaten
+Diese Richtlinie ist an die Mitgliedstaaten gerichtet.
+(
+1
+) Richtlinie (EU) 2017/1564 des Europäischen Parlaments und des Rates vom 13. September 2017 über bestimmte zulässige Formen der Nutzung bestimmter urheberrechtlich oder durch verwandte Schutzrechte geschützter Werke und sonstiger Schutzgegenstände zugunsten blinder, sehbehinderter oder anderweitig lesebehinderter Personen und zur Änderung der Richtlinie 2001/29/EG zur Harmonisierung bestimmter Aspekte des Urheberrechts und der verwandten Schutzrechte in der Informationsgesellschaft (ABl. L 242 vom 20.9.2017, S. 6).
+(
+2
+) Empfehlung der Kommission vom 6. Mai 2003 betreffend die Definition der Kleinstunternehmen sowie der kleinen und mittleren Unternehmen (ABl. L 124 vom 20.5.2003, S. 36).
+(
+*1
+) Richtlinie (EU) 2019/790 des Europäischen Parlaments und des Rates vom 17. April 2019 über das Urheberrecht und die verwandten Schutzrechte im digitalen Binnenmarkt und zur Änderung der Richtlinien 96/9/EG und 2001/29/EG (ABl. L 130 vom 17.5.2019, S. 92).“;
+(
+*2
+) Richtlinie (EU) 2019/790 des Europäischen Parlaments und des Rates vom 17. April 2019 über das Urheberrecht und die verwandten Schutzrechte im digitalen Binnenmarkt und zur Änderung der Richtlinien 96/9/EG und 2001/29/EG (ABl. L 130 vom 17.5.2019, S. 92).“;
