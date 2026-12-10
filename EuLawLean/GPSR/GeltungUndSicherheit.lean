@@ -11,14 +11,17 @@ Rechtsakt: Verordnung (EU) 2023/988 des Europäischen Parlaments und des Rates v
 Richtlinie (EU) 2020/1828 sowie zur Aufhebung der Richtlinien 2001/95/EG und 87/357/EWG
 (General Product Safety Regulation / GPSR).
 
-Fassung: Konsolidierte Fassung vom 29. 5. 2026 (`02023R0988-20260529`, geändert durch Verordnung
-(EU) 2024/2748 vom 9. Oktober 2024 — Binnenmarkt-Notfallverfahren Kapitel IIa Art. 8a–8c und
-Art. 3 Nr. 29–30 — sowie berichtigt durch Berichtigung ABl. L 90192 vom 19. 12. 2023, die u. a.
-„E-Mail-Adresse“ in Art. 9, 11, 16, 19 und 22 durch „elektronische Adresse“ [im amtlichen
-Konsolidierungstext mit Druckfehler „elekronische Adresse“] ersetzte). Sämtliche operativen
-Artikelzitate stammen aus `02023R0988-20260529`; Erwägungsgründe stammen ausschließlich aus der
-Amtsblatt-Erstfassung ABl. L 135 vom 23. 5. 2023 (`32023R0988`). Ergänzend wird Art. 11 der
-Cyberresilienz-Verordnung (`02024R2847-20241120`) für die Cross-Act-Abgrenzung zitiert.
+Fassung: Konsolidierte (nicht amtliche EUR-Lex-)Fassung vom 29. 5. 2026 (`02023R0988-20260529`,
+geändert durch Verordnung (EU) 2024/2748 vom 9. Oktober 2024, ABl. L vom 8. 11. 2024 —
+Binnenmarkt-Notfallverfahren Kapitel IIa Art. 8a–8c und Art. 3 Nr. 29–30, anwendbar ab 29. 5. 2026 —
+sowie berichtigt durch die verbindliche Amtsblatt-Berichtigung ABl. L 2023/90192 vom 19. 12. 2023,
+ELI `http://data.europa.eu/eli/reg/2023/988/corrigendum/2023-12-19/oj`, die selbst anordnete, den
+Ausdruck „E-Mail-Adresse“ [10× in `32023R0988`] durchgehend durch den im Berichtigungstext mit
+Druckfehler abgedruckten Ausdruck „elekronische Adresse“ [10× in `02023R0988-20260529`, EN
+„electronic address“] zu ersetzen). Sämtliche operativen Artikelzitate stammen aus
+`02023R0988-20260529`; Erwägungsgründe stammen ausschließlich aus der Amtsblatt-Erstfassung
+ABl. L 135 vom 23. 5. 2023 (`32023R0988`). Ergänzend wird Art. 11 der Cyberresilienz-Verordnung
+(`02024R2847-20241120`) für die Cross-Act-Abgrenzung zitiert.
 
 Modelliert:
 * **Art. 50–52 (Zeitliche Anwendbarkeit & Übergangsbestimmung):** Exakte Stichtagsgrenze am
@@ -41,8 +44,10 @@ Modelliert:
     `LesartArt2Soweit`);
   - **Cross-Act-Brücke zu `EuLawLean.CRA` (Art. 11 CRA):** Formale Abbildung der Rückausnahme des
     Art. 11 VO (EU) 2024/2847 zugunsten von Kapitel III Abschnitt 1, V, VII, IX–XI für nicht vom
-    CRA abgedeckte Risiken reiner CRA-Verbraucherprodukte — unter Aufdeckung der durch VO (EU)
-    2024/2748 entstandenen Lücke für **Kapitel IIa** (Art. 8a–8c).
+    CRA abgedeckte Risiken reiner CRA-Verbraucherprodukte — unter Aufdeckung der fehlenden
+    Aufnahme von **Kapitel IIa** (Art. 8a–8c; eingefügt durch VO (EU) 2024/2748 vom 9. 10. 2024,
+    ABl. L vom 8. 11. 2024, anwendbar ab 29. 5. 2026 — zwei Wochen *vor* Erlass des CRA am
+    23. 10. 2024, ABl. L vom 20. 11. 2024, in Art. 11 CRA jedoch ausgelassen).
 * **Art. 5–8c (Allgemeines Sicherheitsgebot, Bewertungskriterien, Konformitätsvermutung &
   Notfallverfahren):**
   - Bewertungsaspekte des Art. 6 Abs. 1 Buchst. a–h (einschließlich vernetzter/nicht eingebetteter
@@ -67,15 +72,23 @@ Modelliert:
 Lesarten:
 * `LesartArt2Soweit`: Zum wörtlichen Ausschluss von „Kapiteln IX bis XI“ in Art. 2 Abs. 1 UAbs. 3
   Buchst. b für harmonisierte Produkte (obwohl Art. 43 Haftung, Art. 44 Sanktionen und Art. 52
-  Anwendungsbeginn in Kapitel XI stehen, während Kapitel III Abschnitt 2, IV, VI und VIII für
-  harmonisierte Produkte gelten): `.strengerWortlaut` folgt dem Wortlaut des Art. 2 Abs. 1 UAbs. 3
-  Buchst. b; `.teleologischKapitelXIAnwendbar` erstreckt Kapitel XI akzessorisch auf die für
-  harmonisierte Produkte anwendbaren GPSR-Kapitel.
+  Anwendungsbeginn in Kapitel XI stehen, während Kapitel II für Restrisiken sowie Kapitel III
+  Abschnitt 2, IV, VI und VIII für harmonisierte Produkte gelten können): `.strengerWortlaut` folgt
+  dem Wortlaut des Art. 2 Abs. 1 UAbs. 3 Buchst. b; `.teleologischKapitelXIAnwendbar` erstreckt
+  Kapitel XI akzessorisch nur insoweit, wie mindestens eines der materiellen GPSR-Kapitel
+  (Kapitel II, III Abschnitt 2, IV, VI oder VIII) in der konkreten Konstellation tatsächlich greift.
 * `LesartArt51Uebergang`: Zur Reichweite des Bestandsschutzes in Art. 51 für vor dem 13. 12. 2024
-  in Verkehr gebrachte RL-2001/95/EG-konforme Altprodukte: `.nurBereitstellungGeschuetzt` schützt
-  dem Wortlaut entsprechend nur das weitere Bereitstellen auf dem Markt vor neuen
-  Inverkehrbringens- und Kennzeichnungsanforderungen; `.umfassenderBestandsschutz` erstreckt die
-  Freistellung darüber hinaus auch auf laufende GPSR-Folgepflichten.
+  in Verkehr gebrachte RL-2001/95/EG-konforme Altprodukte: `.nurBereitstellungGeschuetzt` folgt
+  dem Wortlaut von Art. 51 und ErwG 105 und schützt nur das weitere Bereitstellen auf dem Markt vor
+  neuen Inverkehrbringens- und Kennzeichnungsanforderungen; `.umfassenderBestandsschutz` bildet
+  lediglich eine schwache, im Wortlaut („Bereitstellen auf dem Markt … nicht behindern“) kaum
+  gestützte Randlesart ab, nach der Altprodukte insgesamt auch von nachgelagerten GPSR-Folgepflichten
+  freigestellt wären.
+
+Hinweis zu Abbildungsprüfungen:
+* `rfl`-Parameterunabhängigkeitslemmata (wie `art6_abs2_alternativprodukt_irrelevant`) sind
+  strukturelle Repräsentationsprüfungen der formalisierten Regel, keine eigenständigen
+  Rechtsbefunde i. S. v. `BEFUNDE.md`.
 
 Nicht modelliert:
 * Einzelne Durchführungsrechtsakte der Kommission zu spezifischen Sicherheitsanforderungen (Art. 7
@@ -96,7 +109,7 @@ def gpsrVO : Rechtsakt where
   celex := "02023R0988-20260529"
   kurz := "GPSR"
   titel := "Verordnung (EU) 2023/988 über die allgemeine Produktsicherheit"
-  fassung := "konsolidierte Fassung vom 29. 5. 2026 inkl. VO (EU) 2024/2748 (Kapitel IIa) und Berichtigung ABl. L 90192/2023 (Erwägungsgründe aus Erstfassung 32023R0988)"
+  fassung := "konsolidierte (nicht amtliche) Fassung vom 29. 5. 2026 inkl. VO (EU) 2024/2748 (Kapitel IIa) und verbindlicher Berichtigung ABl. L 2023/90192 vom 19. 12. 2023 (Erwägungsgründe aus Erstfassung 32023R0988)"
 
 /-- Kalenderdatum im ISO-Format `JJJJMMTT` (z. B. `20241213` = 13. Dezember 2024). -/
 abbrev DatumZahl := Nat
@@ -389,13 +402,15 @@ def gpsrZeitlichAnwendbar (pruefdatum : DatumZahl) : Bool :=
 
 /-- Auslegungslesart zur Reichweite der Übergangsbestimmung des Art. 51 für vor dem 13. 12. 2024
     in Verkehr gebrachte, mit RL 2001/95/EG konforme Altprodukte:
-    * `nurBereitstellungGeschuetzt`: Dem Wortlaut von Art. 51 („Bereitstellen auf dem Markt …
-      nicht behindern“) entsprechend werden lediglich das weitere Bereitstellen und die neuen
-      Inverkehrbringens- bzw. Kennzeichnungsanforderungen geschützt; nach dem 13. 12. 2024
-      ausgelöste Folgepflichten (z. B. Rückruf-Abhilfemaßnahmen nach Art. 37 oder Unfallmeldungen
-      nach Art. 20) bleiben anwendbar.
-    * `umfassenderBestandsschutz`: Weitergehende Lesart, wonach RL-2001/95/EG-konforme Altprodukte
-      insgesamt vom Übergangsschutz des Art. 51 erfasst werden. -/
+    * `nurBereitstellungGeschuetzt`: Maßgebliche, dem Wortlaut von Art. 51 („Bereitstellen auf dem
+      Markt … nicht behindern“) und ErwG 105 entsprechende Lesart — geschützt sind lediglich das
+      weitere Bereitstellen und neue Inverkehrbringens- bzw. Kennzeichnungsanforderungen; nach dem
+      13. 12. 2024 ausgelöste Folgepflichten (z. B. Rückruf-Abhilfemaßnahmen nach Art. 37 oder
+      Unfallmeldungen nach Art. 20) bleiben anwendbar.
+    * `umfassenderBestandsschutz`: Schwache, am Wortlaut („Bereitstellen auf dem Markt … nicht
+      behindern“) und Zweck des Art. 51 kaum gestützte Randlesart, die lediglich als
+      Gegenüberstellung abbildet, wie das Ergebnis ausfiele, wenn RL-2001/95/EG-konforme Altprodukte
+      insgesamt auch von nachgelagerten GPSR-Folgepflichten freigestellt würden. -/
 inductive LesartArt51Uebergang where
   | nurBereitstellungGeschuetzt
   | umfassenderBestandsschutz
@@ -515,11 +530,15 @@ deriving DecidableEq, Repr
 /-- Auslegungslesart zu Art. 2 Abs. 1 UAbs. 3 Buchst. b („soweit“ und „Kapiteln IX bis XI“):
     * `strengerWortlaut`: Wortlautgetreue Anwendung von Art. 2 Abs. 1 UAbs. 3 Buchst. b — auch
       Kapitel XI (einschließlich Art. 44 Sanktionen und Art. 43 Haftung) ist für harmonisierte
-      Produkte ausgenommen, obwohl Kapitel III Abschnitt 2, IV, VI und VIII für sie gelten.
+      Produkte ausgenommen, selbst wenn Kapitel II, Kapitel III Abschnitt 2, IV, VI oder VIII für
+      sie eingreifen.
     * `teleologischKapitelXIAnwendbar`: Systematisch-teleologische Korrektur, wonach Kapitel XI
-      (insbesondere Art. 44 Sanktionen und Art. 52 Anwendung) für harmonisierte Produkte insoweit
-      anwendbar bleibt, wie materielle GPSR-Kapitel (Kapitel II für Restrisiken, Kapitel III
-      Abschnitt 2, IV, VI oder VIII) eingreifen. -/
+      (insbesondere Art. 44 Sanktionen und Art. 52 Anwendung) für harmonisierte Produkte genau
+      insoweit anwendbar bleibt, wie in der konkreten Konstellation mindestens eines der materiellen
+      GPSR-Kapitel (Kapitel II für nicht abgedeckte Risiken oder Kapitel III Abschnitt 2, IV, VI
+      bzw. VIII mangels spezifischer Bestimmungen mit demselben Ziel) eingreift (`.ja` bei
+      Eingreifen mindestens eines dieser Kapitel, `.nein` bei vollständiger Verdrängung, `.offen`
+      bei ungeklärter Abgrenzung). -/
 inductive LesartArt2Soweit where
   | strengerWortlaut
   | teleologischKapitelXIAnwendbar
@@ -547,9 +566,9 @@ structure GeltungsSachverhaltGPSR where
       Risiko bzw. die Risikokategorie durch die spezifischen Sicherheitsanforderungen der
       Harmonisierungsrechtsvorschriften abgedeckt? (`none` = fachliche Abgrenzung offen). -/
   risikoDurchHarmonisierungAbgedeckt : Option Bool
-  /-- Für Kapitel III Abschnitt 2, IV und VIII (Art. 2 Abs. 1 UAbs. 1, ErwG 8): Bestehen im
+  /-- Für Kapitel III Abschnitt 2, IV, VI und VIII (Art. 2 Abs. 1 UAbs. 1, ErwG 8): Bestehen im
       einschlägigen Unionsrecht spezifische Bestimmungen mit demselben Ziel (z. B. eigene
-      Unfallmelde-, Marktplatz- oder Rückrufabhilferegeln)? (`none` = Abgrenzung offen). -/
+      Unfallmelde-, Marktplatz-, Schnellwarn- oder Rückrufabhilferegeln)? (`none` = Abgrenzung offen). -/
   spezifischeBestimmungMitSelbemZiel : Option Bool
 deriving DecidableEq, Repr
 
@@ -574,14 +593,16 @@ def faelltInGrundGeltungArt2 (s : GeltungsSachverhaltGPSR) : Ergebnis :=
     Bildet die „soweit“-Auffangfunktion für harmonisierte Produkte exakt ab:
     * Nicht harmonisierte Produkte: alle Kapitel anwendbar (sofern Grundgeltung `.ja`).
     * Harmonisierte Produkte (Art. 3 Nr. 27):
-      - Kapitel I und VI: stets anwendbar;
+      - Kapitel I (Allgemeine Bestimmungen/Abgrenzungsregeln): anwendbar;
       - Kapitel II: nur soweit das konkrete Risiko nicht durch die Harmonisierungsrechtsvorschriften
         abgedeckt ist (Art. 2 Abs. 1 UAbs. 3 Buchst. a);
-      - Kapitel III Abschnitt 2, IV und VIII: anwendbar, soweit im Unionsrecht keine spezifischen
+      - Kapitel III Abschnitt 2, IV, VI und VIII: anwendbar, soweit im Unionsrecht keine spezifischen
         Bestimmungen mit demselben Ziel bestehen (Art. 2 Abs. 1 UAbs. 1, ErwG 8);
       - Kapitel IIa, III Abschnitt 1, V, VII, IX und X: ausgenommen (Art. 2 Abs. 1 UAbs. 3 Buchst. b);
       - Kapitel XI: nach `lesart` entweder wörtlich ausgenommen (`strengerWortlaut`) oder
-        akzessorisch anwendbar (`teleologischKapitelXIAnwendbar`). -/
+        akzessorisch genau dann anwendbar (`teleologischKapitelXIAnwendbar`), wenn mindestens eines
+        der materiellen GPSR-Kapitel (Kapitel II, III Abschnitt 2, IV, VI oder VIII) in der
+        konkreten Konstellation eingreift (andernfalls `.nein` bzw. `.offen`). -/
 def kapitelAnwendbarArt2 (lesart : LesartArt2Soweit) (kap : GPSRKapitel)
     (s : GeltungsSachverhaltGPSR) : Ergebnis :=
   let grund := faelltInGrundGeltungArt2 s
@@ -591,16 +612,20 @@ def kapitelAnwendbarArt2 (lesart : LesartArt2Soweit) (kap : GPSRKapitel)
     .ja
   else
     match kap with
-    | .kapitelI | .kapitelVI => .ja
+    | .kapitelI => .ja
     | .kapitelII => ergebnisNicht (vonOption s.risikoDurchHarmonisierungAbgedeckt)
-    | .kapitelIIIAbschnitt2 | .kapitelIV | .kapitelVIII =>
+    | .kapitelIIIAbschnitt2 | .kapitelIV | .kapitelVI | .kapitelVIII =>
         ergebnisNicht (vonOption s.spezifischeBestimmungMitSelbemZiel)
     | .kapitelIIa | .kapitelIIIAbschnitt1 | .kapitelV | .kapitelVII | .kapitelIX | .kapitelX =>
         .nein
     | .kapitelXI =>
         match lesart with
         | .strengerWortlaut => .nein
-        | .teleologischKapitelXIAnwendbar => .ja
+        | .teleologischKapitelXIAnwendbar =>
+            -- Akzessorisch zu den materiellen GPSR-Kapiteln (II, III Abschn. 2, IV, VI, VIII)
+            ergebnisOder
+              (ergebnisNicht (vonOption s.risikoDurchHarmonisierungAbgedeckt))
+              (ergebnisNicht (vonOption s.spezifischeBestimmungMitSelbemZiel))
 
 /-- Cross-Act-Regel (Art. 11 CRA `02024R2847-20241120` i. V. m. Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR):
     Für Verbraucherprodukte mit digitalen Elementen, die in den Anwendungsbereich des CRA fallen
@@ -608,7 +633,9 @@ def kapitelAnwendbarArt2 (lesart : LesartArt2Soweit) (kap : GPSRKapitel)
     unterliegen (`weitereHarmonisierungNebenCRA = false`), hebt Art. 11 CRA für nicht vom CRA
     abgedeckte Risiken den Ausschluss des Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR für
     **Kapitel III Abschnitt 1, V, VII sowie IX bis XI** wieder auf — lässt jedoch **Kapitel IIa**
-    (durch VO (EU) 2024/2748 erst nach Erlass des CRA eingefügt) außen vor! -/
+    (Art. 8a–8c; eingefügt durch VO (EU) 2024/2748 vom 9. 10. 2024, ABl. L vom 8. 11. 2024,
+    anwendbar ab 29. 5. 2026; der zwei Wochen später am 23. 10. 2024 erlassene CRA, ABl. L vom
+    20. 11. 2024, übernahm Kapitel IIa nicht in die Aufzählung des Art. 11 CRA) außen vor! -/
 def kapitelAnwendbarMitArt11CRA (lesartGPSR : LesartArt2Soweit)
     (lesartCRA : EuLawLean.CRA.LesartFossGeschaeftstaetigkeit)
     (craSachverhalt : EuLawLean.CRA.GeltungsSachverhalt)
@@ -803,8 +830,9 @@ theorem uebergang_art51_beidseitig :
     altproduktGeschuetztArt51 .nurBereitstellungGeschuetzt 20241212 20241212 true (some true) true = .nein := by
   decide
 
-/-- Lesartendivergenz zu Art. 51 bei nachgelagerten Pflichten (nicht bloßes Bereitstellen) für ein
-    vor dem 13. 12. 2024 in Verkehr gebrachtes Altprodukt. -/
+/-- Gegenüberstellung der maßgeblichen Lesart (`nurBereitstellungGeschuetzt`) mit der schwachen,
+    textlich kaum gestützten Randlesart (`umfassenderBestandsschutz`) bei nachgelagerten Pflichten
+    (nicht bloßes Bereitstellen) für ein vor dem 13. 12. 2024 in Verkehr gebrachtes Altprodukt. -/
 theorem uebergang_art51_lesartendivergenz :
     altproduktGeschuetztArt51 .nurBereitstellungGeschuetzt 20250601 20241212 true (some true) false = .nein ∧
     altproduktGeschuetztArt51 .umfassenderBestandsschutz 20250601 20241212 true (some true) false = .ja := by
@@ -872,13 +900,26 @@ theorem harmonisierung_kapitelmatrix :
   decide
 
 /-- Befund zu Art. 2 Abs. 1 UAbs. 3 Buchst. b vs. Kapitel XI (Art. 44 Sanktionen):
-    Harmonisierte Produkte unterliegen materiell Kapitel III Abschnitt 2 (Art. 19–20), Kapitel IV
-    (Art. 22) und Kapitel VIII (Art. 35–37), werden aber vom Wortlaut des Art. 2 Abs. 1 UAbs. 3
-    Buchst. b pauschal von „den Kapiteln IX bis XI“ ausgenommen — Lesartendivergenz bei Kapitel XI! -/
+    * Greift für ein harmonisiertes Produkt mindestens ein materielles GPSR-Kapitel ein (hier
+      Kapitel II, III Abschnitt 2, IV, VI und VIII), divergieren die Lesarten bei Kapitel XI:
+      `.strengerWortlaut` schließt Kapitel XI pauschal aus (`.nein`), während
+      `.teleologischKapitelXIAnwendbar` es akzessorisch anwendet (`.ja`).
+    * Sind hingegen sämtliche materiellen GPSR-Kapitel (II, III Abschnitt 2, IV, VI, VIII) durch
+      spezifisches Unionsrecht verdrängt, liefert auch `.teleologischKapitelXIAnwendbar` `.nein`
+      (bzw. `.offen` bei ungeklärter Verdrängung) — Kapitel XI wird also nicht bedingungslos
+      angewendet. -/
 theorem kapitelXI_harmonisierte_lesartendivergenz :
     kapitelAnwendbarArt2 .strengerWortlaut .kapitelVIII beispielHarmonisiertesProduktRestrisiko = .ja ∧
     kapitelAnwendbarArt2 .strengerWortlaut .kapitelXI beispielHarmonisiertesProduktRestrisiko = .nein ∧
-    kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelXI beispielHarmonisiertesProduktRestrisiko = .ja := by
+    kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelXI beispielHarmonisiertesProduktRestrisiko = .ja ∧
+    kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelXI
+      { beispielHarmonisiertesProduktRestrisiko with
+        risikoDurchHarmonisierungAbgedeckt := some true,
+        spezifischeBestimmungMitSelbemZiel := some true } = .nein ∧
+    kapitelAnwendbarArt2 .teleologischKapitelXIAnwendbar .kapitelXI
+      { beispielHarmonisiertesProduktRestrisiko with
+        risikoDurchHarmonisierungAbgedeckt := some true,
+        spezifischeBestimmungMitSelbemZiel := none } = .offen := by
   decide
 
 /-! ### Cross-Act-Brücke GPSR ↔ CRA (Art. 11 VO (EU) 2024/2847 vs. Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR) -/
@@ -899,9 +940,11 @@ def beispielCraVerbraucherProdukt : EuLawLean.CRA.GeltungsSachverhalt where
        UAbs. 3 Buchst. b GPSR ausgeschlossen.
     2. Art. 11 CRA reaktiviert für nicht vom CRA abgedeckte Risiken reiner CRA-Produkte
        Kapitel III Abschnitt 1 (einschließlich Art. 16 verantwortliche Person), V, VII und IX–XI.
-    3. **Nachlaufende Koordinationslücke (VO (EU) 2024/2748):** Das erst zum 29. 5. 2026 in Art. 2
-       Abs. 1 UAbs. 3 Buchst. b GPSR aufgenommene **Kapitel IIa** (Notfallverfahren Art. 8a–8c)
-       wurde in Art. 11 CRA nicht nachgetragen und bleibt ausgeschlossen! -/
+    3. **Koordinationslücke bei Kapitel IIa (VO (EU) 2024/2748 vs. Art. 11 CRA):** VO (EU) 2024/2748
+       wurde bereits am 9. 10. 2024 erlassen (ABl. L vom 8. 11. 2024; Kapitel IIa anwendbar ab
+       29. 5. 2026), der CRA zwei Wochen später am 23. 10. 2024 (ABl. L vom 20. 11. 2024). Gleichwohl
+       nahm Art. 11 CRA das in Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR ausgenommene **Kapitel IIa**
+       (Notfallverfahren Art. 8a–8c) nicht in seine Rückausnahme auf, sodass es ausgeschlossen bleibt. -/
 theorem cross_act_cra_art11_reaktivierung_und_kapitelIIa_luecke :
     EuLawLean.CRA.faelltInAnwendungsbereich .erwg18Monetarisierung beispielCraVerbraucherProdukt = .ja ∧
     kapitelAnwendbarArt2 .strengerWortlaut .kapitelIIIAbschnitt1 beispielHarmonisiertesProduktRestrisiko = .nein ∧
@@ -928,8 +971,9 @@ def beispielSicheresVernetztesProdukt : SicherheitsBewertungArt6 where
   lernendeFunktionenSicher := some true
   sichereresAlternativproduktVerfuegbar := false
 
-/-- Art. 6 Abs. 2 (universell): Die Verfügbarkeit eines noch sichereren Alternativprodukts macht
-    ein Produkt niemals unsicher. -/
+/-- Strukturelle Abbildungsprüfung (kein eigenständiger Rechtsbefund i. S. v. `BEFUNDE.md`):
+    Verifiziert per `rfl`, dass das Feld `sichereresAlternativproduktVerfuegbar` in
+    `bewertungSicherArt6` entsprechend Art. 6 Abs. 2 bewusst unberücksichtigt bleibt. -/
 theorem art6_abs2_alternativprodukt_irrelevant (b : SicherheitsBewertungArt6) :
     bewertungSicherArt6 { b with sichereresAlternativproduktVerfuegbar := true } =
     bewertungSicherArt6 { b with sichereresAlternativproduktVerfuegbar := false } := by
@@ -1003,12 +1047,11 @@ def beispielDirektversandProdHaft : EuLawLean.Produkthaftung.HaftungskaskadeLage
     Im rechtswidrigen Drittlands-Direktversand ohne EU-verantwortliche Person untersagt
     **Art. 16 Abs. 1 GPSR** das Inverkehrbringen öffentlich-rechtlich (`.nein`), während innerhalb
     der zivilrechtlichen Haftungskaskade des **Art. 8 RL (EU) 2024/2853** weder der beteiligte
-    Post- oder Paketdienst noch ein nicht beteiligter Fulfilment-Dienstleister noch der neutrale
-    B2C-Online-Marktplatz (mangels Art. 6 Abs. 3 DSA) einen haftenden EU-Schuldner stellt (`.nein`). -/
+    Post- oder Paketdienst noch der neutrale B2C-Online-Marktplatz (mangels Art. 6 Abs. 3 DSA)
+    einen haftenden EU-Schuldner stellt (`.nein`). -/
 theorem cross_act_gpsr_art16_vs_produkthaftung_art8 :
     inverkehrbringenZulaessigArt16 ⟨false, false, false, false, false⟩ = .nein ∧
     EuLawLean.Produkthaftung.akteurHaftbarArt8 .postOderPaketdienst beispielDirektversandProdHaft = .nein ∧
-    EuLawLean.Produkthaftung.akteurHaftbarArt8 .fulfilmentDienstleister beispielDirektversandProdHaft = .nein ∧
     EuLawLean.Produkthaftung.akteurHaftbarArt8 .onlinePlattform beispielDirektversandProdHaft = .nein := by
   decide
 

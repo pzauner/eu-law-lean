@@ -8,8 +8,11 @@ import EuLawLean.DSA.Kleinunternehmen
 # Produktsicherheitsverordnung (GPSR): Wirtschaftsakteure, wesentliche Änderung, Fernabsatz, Unfallmeldung und Online-Marktplätze (Art. 9–15, 19–22 VO (EU) 2023/988)
 
 Rechtsakt: Verordnung (EU) 2023/988 über die allgemeine Produktsicherheit (GPSR), konsolidierte
-Fassung vom 29. 5. 2026 (`02023R0988-20260529`; Erwägungsgründe ausschließlich aus der
-Amtsblatt-Erstfassung `32023R0988`).
+(nicht amtliche EUR-Lex-)Fassung vom 29. 5. 2026 (`02023R0988-20260529`; Erwägungsgründe
+ausschließlich aus der Amtsblatt-Erstfassung `32023R0988`). Die Schreibung „elekronische Adresse“
+in den wörtlichen Zitaten zu Art. 9, 19 und 22 entstammt dem verbindlichen Amtsblatt-Berichtigungstext
+ABl. L 2023/90192 vom 19. 12. 2023 (ELI `http://data.europa.eu/eli/reg/2023/988/corrigendum/2023-12-19/oj`;
+ersetzt 10× „E-Mail-Adresse“ aus `32023R0988`, EN „electronic address“).
 
 Modelliert:
 * **Art. 3 Nr. 12–13 und Art. 9–12, 14–15 (Pflichten der Wirtschaftsakteure & Aufbewahrungsfristen):**
@@ -40,14 +43,24 @@ Modelliert:
   - Eigenmarken-Herstellerfiktion (Art. 13 Abs. 1) und physische oder digitale wesentliche Änderung
     nach den drei kumulativen Kriterien des Art. 13 Abs. 3 Buchst. a–c (einschließlich ausdrücklicher
     Ausnahme für Änderungen durch oder im Auftrag von Verbrauchern für deren Eigenbedarf) mit
-    Beschränkbarkeit auf den betroffenen Produktteil (Art. 13 Abs. 2, ErwG 35).
+    Beschränkbarkeit der Herstellerpflichten auf den betroffenen Produktteil (Art. 13 Abs. 2,
+    ErwG 35) und systematischem Marktbezug gemäß Art. 2 Abs. 1.
+  - **Sprachfassungsbefund `GP-N1` (`S | W2 | B2`, Art. 13 Abs. 2 DE vs. EN/FR & ErwG 35):**
+    Während EN Art. 13 Abs. 2 (*„…for the part of the product affected by the modification or for
+    the entire product if the substantial modification has an impact on its safety“*; FR identisch)
+    die Abgrenzung zwischen Produktteil und gesamtem Produkt syntaktisch verknüpft, verschiebt die
+    deutsche Fassung „sofern sich die wesentliche Änderung auf die Sicherheit des Produkts auswirkt“
+    in den vorangestellten Nebensatz und nennt im Nachsatz kein Kriterium zwischen Teil und
+    gesamtem Produkt; systematisch konsistent aufgelöst über ErwG 35 (maßgeblich ist die
+    Auswirkung auf das Produkt als Ganzes — dieser Auflösung folgt das Lean-Modell).
   - **Dreifach-Cross-Act-Theorem (GPSR Art. 13 ↔ CRA Art. 21–22 ↔ ProdHaftRL Art. 8 Abs. 2):**
     Beweist direkt gegen `EuLawLean.CRA.herstellerfiktion` und
-    `EuLawLean.Produkthaftung.akteurHaftbarArt8` die normativen Divergenzen bei (1) lokalisierter
-    Änderung durch Einführer oder Händler (Teilpflicht in GPSR Art. 13 Abs. 2 vs. Vollproduktpflicht
-    in CRA Art. 21), (2) Verbraucher-Eigenbedarfsänderung (Art. 13 Abs. 3 Buchst. c) und
-    (3) fehlender anschließender Bereitstellung auf dem Markt (Art. 8 Abs. 2 ProdHaftRL vs.
-    Wortlaut GPSR Art. 13 Abs. 2).
+    `EuLawLean.Produkthaftung.akteurHaftbarArt8` (1) die Divergenz bei lokalisierter Änderung durch
+    Einführer oder Händler (Herstellerpflichten nach Art. 9 nur für den betroffenen Teil in GPSR
+    Art. 13 Abs. 2 i. V. m. ErwG 35 vs. Vollproduktpflicht in CRA Art. 21), (2) die Ausnahme bei
+    Verbraucher-Eigenbedarfsänderung (Art. 13 Abs. 3 Buchst. c) und (3) den übereinstimmenden
+    Ausschluss ohne anschließende Bereitstellung auf dem Markt (Art. 2 Abs. 1 i. V. m. Art. 13
+    Abs. 2 GPSR und Art. 8 Abs. 2 ProdHaftRL).
 * **Art. 19–21 (Fernabsatzangaben, Unfallmeldung und digitale Zusatzinformationen):**
   - Pflichtangaben im Online- und Fernabsatzangebot (Art. 19 Buchst. a–d, bedingte Angabe der
     verantwortlichen Person nach Buchst. b nur bei Hersteller außerhalb der Union);
@@ -77,18 +90,21 @@ Modelliert:
     2. **DSA Art. 6, 7, 8 & Art. 16 Abs. 3:** Freiwillige Safety-Gate-Prüfungen nach Art. 22 Abs. 6
        schaden dem Hosting-Privileg nicht (`EuLawLean.DSA.art7_hosting`), spezifische
        Identitätsanordnungen nach Art. 22 Abs. 5 bleiben außerhalb verbotener allgemeiner
-       Überwachung (`EuLawLean.DSA.art8Zulaessig`), und Untätigkeit nach klarer Art.-16-Meldung
-       verletzt zugleich GPSR Art. 22 Abs. 8 und vernichtet das DSA-Art.-6-Privileg.
+       Überwachung (`EuLawLean.DSA.art8Zulaessig`), und es werden zwei eigenständige Tatbestände
+       getrennt geprüft: Überschreitung der 3-Arbeitstage-Höchstfrist des Art. 22 Abs. 8 GPSR
+       einerseits sowie fehlendes zügiges Tätigwerden nach Kenntnisnahme aus einer klaren
+       Art.-16-Meldung für den Wegfall des DSA-Art.-6-Privilegs andererseits.
 
 Lesarten:
-* `LesartArt13Bereitstellung`: Ob die Herstellerfiktion bei wesentlicher Änderung (Art. 13 Abs. 2)
-  dem Wortlaut nach ohne gesonderte Bereitstellung auf dem Markt eingreift (`strengerWortlaut`)
-  oder systematisch im Einklang mit Art. 2 Abs. 1, ErwG 35 und Art. 8 Abs. 2 ProdHaftRL eine
-  Bereitstellung auf dem Markt voraussetzt (`systematischMitBereitstellung`).
 * `LesartArt22KMU`: Zur Anwendbarkeit der ausdrücklich an DSA Art. 23, 30 und 31 anknüpfenden
   Pflichten des Art. 22 Abs. 7, 9, 10 Buchst. b und 11 auf Kleinst- und Kleinunternehmen, die nach
   Art. 19 und Art. 29 DSA von diesen DSA-Pflichten ausgenommen sind:
   `.eigenstaendigeGpsrPflichtAuchFuerKMU` vs. `.akzessorischZurDsaPflicht`.
+
+Hinweis zu Abbildungsprüfungen:
+* `rfl`-Parameterunabhängigkeitslemmata (wie `art22_abs9_keine_richtigkeitspruefpflicht`) sind
+  strukturelle Repräsentationsprüfungen der formalisierten Regel, keine eigenständigen
+  Rechtsbefunde i. S. v. `BEFUNDE.md`.
 
 Nicht modelliert:
 * Einzelne Detailmodalitäten der Datenextraktion durch Marktüberwachungsbehörden (data scraping,
@@ -344,7 +360,12 @@ def art22_9_11 : Zitat := zitat "02023R0988-20260529" "Art. 22 Abs. 9–11"
 
 def erwg35_wesentlicheAenderung : Zitat := zitat "32023R0988" "ErwG 35"
   "Diese Anforderung sollte nur für den veränderten Teil des Produkts gelten, sofern sich die \
-  Änderung nicht auf das Produkt als Ganzes auswirkt."
+  Änderung nicht auf das Produkt als Ganzes auswirkt. Um eine unnötige und unverhältnismäßige \
+  Belastung zu vermeiden, sollte die Person, die die wesentliche Änderung vornimmt, nicht \
+  verpflichtet sein, Prüfungen zu wiederholen und neue Unterlagen in Bezug auf Aspekte des Produkts \
+  zu erstellen, die von der Änderung nicht betroffen sind. Es sollte der Person, die die \
+  wesentliche Änderung vornimmt, obliegen, nachzuweisen, dass die Änderung keine Auswirkungen auf \
+  das Produkt als Ganzes hat."
 
 def erwg43_unfallKeineHaftung : Zitat := zitat "32023R0988" "ErwG 43"
   "Vorschriften über die Produkthaftung von Wirtschaftsakteuren für fehlerhafte Produkte sind in \
@@ -462,7 +483,7 @@ def haendlerDarfBereitstellenArt12
 
 /-! ## 2. Wesentliche Änderung und Herstellerfiktion (Art. 13) mit Dreifach-Cross-Act-Vergleich -/
 
-/-- Umfang der Herstellerfiktion nach Art. 13 Abs. 1 und Abs. 2 GPSR. -/
+/-- Umfang der Herstellerfiktion (Herstellerpflichten nach Art. 9) gemäß Art. 13 Abs. 1–2 GPSR. -/
 inductive HerstellerfiktionGPSR where
   | keineFiktion
   /-- Art. 13 Abs. 2 Alt. 1 (ErwG 35): Herstellerpflichten nach Art. 9 nur für den von der
@@ -471,19 +492,13 @@ inductive HerstellerfiktionGPSR where
   /-- Art. 13 Abs. 1 oder Art. 13 Abs. 2 Alt. 2: Volle Herstellerpflichten nach Art. 9 für das
       gesamte Produkt. -/
   | gesamtesProdukt
-  /-- Ungeklärt (etwa weil ein Tatbestandsmerkmal des Art. 13 Abs. 3 offen ist). -/
+  /-- Ungeklärt (etwa weil ein Tatbestandsmerkmal des Art. 13 Abs. 3 oder der Umfang nach ErwG 35
+      offen ist). -/
   | offen
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zur fehlenden Bereitstellungsklausel in Art. 13 Abs. 2 GPSR (im Vergleich zu
-    Art. 8 Abs. 2 ProdHaftRL „und es anschließend auf dem Markt bereitstellt oder in Betrieb nimmt“
-    und Art. 22 Abs. 1 CRA „und dieses Produkt auf dem Markt bereitstellt“). -/
-inductive LesartArt13Bereitstellung where
-  | strengerWortlaut
-  | systematischMitBereitstellung
-deriving DecidableEq, Repr
-
-/-- Sachverhalt zur Prüfung einer wesentlichen Änderung nach Art. 13 Abs. 2–3. -/
+/-- Sachverhalt zur Prüfung einer wesentlichen Änderung nach Art. 13 Abs. 2–3 i. V. m. Art. 2
+    Abs. 1 und ErwG 35. -/
 structure AenderungsLageArt13 where
   /-- Handelt es sich um eine andere natürliche oder juristische Person als den ursprünglichen
       Hersteller? -/
@@ -503,10 +518,10 @@ structure AenderungsLageArt13 where
   /-- Buchst. c: Wurde die Änderung von Verbrauchern selbst oder in ihrem Auftrag für ihren eigenen
       Bedarf vorgenommen? (`true` schließt Wesentlichkeit aus!) -/
   durchVerbraucherFuerEigenbedarf : Bool
-  /-- Wird das veränderte Produkt auf dem Markt bereitgestellt? -/
+  /-- Wird das veränderte Produkt auf dem Markt bereitgestellt (Art. 2 Abs. 1 GPSR)? -/
   danachAufMarktBereitgestellt : Bool
-  /-- Wirkt sich die wesentliche Änderung auf das gesamte Produkt aus (sonst nur auf den
-      betroffenen Teil, Art. 13 Abs. 2, ErwG 35)? -/
+  /-- Wirkt sich die wesentliche Änderung auf das Produkt als Ganzes aus (sonst nur auf den
+      betroffenen Teil, ErwG 35 zur Auflösung des Sprachfassungsbefunds `GP-N1` in Art. 13 Abs. 2)? -/
   auswirkungAufGesamtesProdukt : Option Bool
 deriving DecidableEq, Repr
 
@@ -521,36 +536,35 @@ def istWesentlicheAenderungArt13Abs3 (a : AenderungsLageArt13) : Ergebnis :=
       (ergebnisUnd (vonOption a.nichtInUrspruenglicherRisikobewertung)
         (vonOption a.gefahrGeaendertNeuOderRisikoErhoeht))
 
-/-- Art. 13 Abs. 1 bis 3: Prüft, ob und in welchem Umfang eine Person als Hersteller gemäß Art. 9
-    gilt. -/
-def herstellerfiktionArt13 (lesart : LesartArt13Bereitstellung)
-    (a : AenderungsLageArt13) : HerstellerfiktionGPSR :=
+/-- Art. 13 Abs. 1 bis 3 i. V. m. Art. 2 Abs. 1 und ErwG 35: Prüft, ob und in welchem Umfang eine
+    Person für die Zwecke der GPSR als Hersteller gilt und den **Herstellerpflichten nach Art. 9**
+    unterliegt (öffentlich-rechtliche Konformitätspflichten, keine zivilrechtliche Deliktshaftung).
+    * **Marktbezug (Art. 2 Abs. 1):** Ohne anschließendes Inverkehrbringen oder Bereitstellen auf
+      dem Markt greift die GPSR nach Art. 2 Abs. 1 nicht ein; eine isolierte Wortlautlesart ohne
+      Marktbezug hätte in Art. 2 Abs. 1 keine Grundlage und wird daher nicht als gleichberechtigte
+      Lesart modelliert.
+    * **Sprachfassungsbefund `GP-N1` (`S | W2 | B2`, Art. 13 Abs. 2 DE vs. EN/FR & ErwG 35):**
+      In der englischen Fassung des Art. 13 Abs. 2 heißt es *„…for the part of the product affected
+      by the modification or for the entire product if the substantial modification has an impact on
+      its safety“* (FR identisch), während die deutsche Fassung „sofern sich die wesentliche
+      Änderung auf die Sicherheit des Produkts auswirkt“ in den Vordersatz verschiebt und zwischen
+      „Teil des Produkts“ und „gesamtes Produkt“ kein Abgrenzungskriterium nennt. Die Auflösung
+      erfolgt konsistent über ErwG 35 (`auswirkungAufGesamtesProdukt`: `some false` →
+      `.nurBetroffenerTeil`, `some true` → `.gesamtesProdukt`, `none` → `.offen`). -/
+def herstellerfiktionArt13 (a : AenderungsLageArt13) : HerstellerfiktionGPSR :=
   if a.unterEigenerMarkeInVerkehr then
     .gesamtesProdukt
-  else if !a.nichtUrspruenglicherHersteller then
+  else if !a.nichtUrspruenglicherHersteller || !a.danachAufMarktBereitgestellt then
     .keineFiktion
   else
-    match lesart with
-    | .systematischMitBereitstellung =>
-        if !a.danachAufMarktBereitgestellt then .keineFiktion
-        else
-          match istWesentlicheAenderungArt13Abs3 a with
-          | .nein => .keineFiktion
-          | .offen => .offen
-          | .ja =>
-              match a.auswirkungAufGesamtesProdukt with
-              | some true => .gesamtesProdukt
-              | some false => .nurBetroffenerTeil
-              | none => .offen
-    | .strengerWortlaut =>
-        match istWesentlicheAenderungArt13Abs3 a with
-        | .nein => .keineFiktion
-        | .offen => .offen
-        | .ja =>
-            match a.auswirkungAufGesamtesProdukt with
-            | some true => .gesamtesProdukt
-            | some false => .nurBetroffenerTeil
-            | none => .offen
+    match istWesentlicheAenderungArt13Abs3 a with
+    | .nein => .keineFiktion
+    | .offen => .offen
+    | .ja =>
+        match a.auswirkungAufGesamtesProdukt with
+        | some true => .gesamtesProdukt
+        | some false => .nurBetroffenerTeil
+        | none => .offen
 
 /-! ## 3. Fernabsatzangaben (Art. 19) und Unfallmeldung (Art. 20) -/
 
@@ -812,34 +826,41 @@ def beispielAenderungOhneBereitstellungProdHaft : EuLawLean.Produkthaftung.Haftu
     aenderungAusserhalbHerstellerkontrolle := true
     nachAenderungBereitgestelltOderInBetrieb := false }
 
-/-- Dreifach-Cross-Act-Theorem zur „wesentlichen Änderung“ (GPSR Art. 13 Abs. 2–3 vs. CRA
-    Art. 21–22 vs. ProdHaftRL Art. 8 Abs. 2):
-    1. **Einführer/Händler bei lokalisierter Änderung:** Nach **GPSR Art. 13 Abs. 2** haftet der
-       Ändernde nur für den *betroffenen Teil* (`.nurBetroffenerTeil`), während derselbe Einführer
-       nach **CRA Art. 21** (`EuLawLean.CRA.herstellerfiktion`) für das *gesamte Produkt*
-       (`.gesamtesProdukt`) als Hersteller gilt!
+/-- Dreifach-Cross-Act-Theorem zur „wesentlichen Änderung“ (GPSR Art. 13 Abs. 2–3 i. V. m. Art. 2
+    Abs. 1 und ErwG 35 vs. CRA Art. 21–22 vs. ProdHaftRL Art. 8 Abs. 2):
+    1. **Einführer/Händler bei lokalisierter Änderung (und Sprachfassungsbefund `GP-N1`):** Nach
+       **GPSR Art. 13 Abs. 2** (konsistent ausgelegt mit **ErwG 35**, da DE Art. 13 Abs. 2 im
+       Unterschied zu EN/FR die Sicherheitsauswirkung in den Vordersatz verschiebt und kein
+       Abgrenzungskriterium zwischen Teil und gesamtem Produkt nennt) **unterliegt** der Ändernde
+       den **Herstellerpflichten** nach Art. 9 nur für den *betroffenen Teil* (`.nurBetroffenerTeil`),
+       erst bei Auswirkung auf das Produkt als Ganzes für das *gesamte Produkt* (`.gesamtesProdukt`,
+       bei Unklarheit `.offen`). Demgegenüber **unterliegt** derselbe Einführer nach **CRA Art. 21**
+       (`EuLawLean.CRA.herstellerfiktion`) bei wesentlicher Änderung für das *gesamte Produkt*
+       (`.gesamtesProdukt`) den Herstellerpflichten.
     2. **Verbraucher-Eigenbedarf (Art. 13 Abs. 3 Buchst. c GPSR):** Änderungen durch oder im Auftrag
        von Verbrauchern für deren Eigenbedarf begründen unter GPSR niemals eine wesentliche Änderung
        (`.keineFiktion`).
-    3. **Fehlende Bereitstellung auf dem Markt:** Nach **ProdHaftRL Art. 8 Abs. 2**
-       (`EuLawLean.Produkthaftung.akteurHaftbarArt8 .wesentlichVeraendernder`) scheitert die
-       Herstellerhaftung zwingend ohne anschließende Bereitstellung/Inbetriebnahme (`.nein`),
-       während der Wortlaut von **GPSR Art. 13 Abs. 2** (und **CRA Art. 21**) ohne ausdrückliche
-       Bereitstellungsklausel auskommt (Lesartendivergenz). -/
+    3. **Fehlende Bereitstellung auf dem Markt:** Sowohl nach **ProdHaftRL Art. 8 Abs. 2**
+       (`EuLawLean.Produkthaftung.akteurHaftbarArt8 .wesentlichVeraendernder` = `.nein`) als auch
+       nach **GPSR Art. 13 Abs. 2 i. V. m. Art. 2 Abs. 1** (`.keineFiktion`) scheidet eine
+       Herstellerstellung ohne anschließende Bereitstellung auf dem Markt aus. -/
 theorem cross_act_wesentliche_aenderung_gpsr_cra_pld :
-    herstellerfiktionArt13 .systematischMitBereitstellung beispielLokalisierteAenderung =
+    herstellerfiktionArt13 beispielLokalisierteAenderung =
       .nurBetroffenerTeil ∧
+    herstellerfiktionArt13
+      { beispielLokalisierteAenderung with auswirkungAufGesamtesProdukt := some true } =
+      .gesamtesProdukt ∧
+    herstellerfiktionArt13
+      { beispielLokalisierteAenderung with auswirkungAufGesamtesProdukt := none } =
+      .offen ∧
     EuLawLean.CRA.herstellerfiktion .systematischMitBereitstellung .einfuehrer
       false true true false = .gesamtesProdukt ∧
-    herstellerfiktionArt13 .strengerWortlaut
+    herstellerfiktionArt13
       { beispielLokalisierteAenderung with durchVerbraucherFuerEigenbedarf := true } =
       .keineFiktion ∧
     EuLawLean.Produkthaftung.akteurHaftbarArt8 .wesentlichVeraendernder
       beispielAenderungOhneBereitstellungProdHaft = .nein ∧
-    herstellerfiktionArt13 .strengerWortlaut
-      { beispielLokalisierteAenderung with danachAufMarktBereitgestellt := false } =
-      .nurBetroffenerTeil ∧
-    herstellerfiktionArt13 .systematischMitBereitstellung
+    herstellerfiktionArt13
       { beispielLokalisierteAenderung with danachAufMarktBereitgestellt := false } =
       .keineFiktion := by
   decide
@@ -869,8 +890,10 @@ theorem art22_fristueberschreitung_immer_nein (t : Nat) (u : Option Bool) :
   · intro ht; simp [anordnungFristKonformArt22Abs4, hoechstfristAnordnungArt22Abs4, ht]
   · intro ht; simp [meldungFristKonformArt22Abs8, hoechstfristMeldungArt22Abs8, ht]
 
-/-- Art. 22 Abs. 9 i. V. m. ErwG 58: Die Schnittstellenkonformität hängt nicht von einer
-    eigenständigen Richtigkeitsprüfung der Unternehmerangaben durch den Marktplatz ab. -/
+/-- Strukturelle Abbildungsprüfung (kein eigenständiger Rechtsbefund i. S. v. `BEFUNDE.md`):
+    Verifiziert per `rfl`, dass der Parameter `_inhaltlicheRichtigkeitGeprueft` in
+    `schnittstelleKonformArt22Abs9` entsprechend Art. 22 Abs. 9 i. V. m. ErwG 58 bewusst
+    unberücksichtigt bleibt. -/
 theorem art22_abs9_keine_richtigkeitspruefpflicht (a b c d e : Bool) :
     schnittstelleKonformArt22Abs9 a b c d e true =
     schnittstelleKonformArt22Abs9 a b c d e false := by
@@ -921,9 +944,13 @@ theorem cross_act_gpsr_art22_vs_dsa_kmu_asymmetrie :
     2. Allgemeine Überwachungspflichten bleiben nach Art. 8 DSA (ErwG 56 GPSR) ausgeschlossen,
        während eine auf Anordnungsangaben beschränkte Identitätsanordnung nach Art. 22 Abs. 5
        zulässig sein kann.
-    3. Untätigkeit nach einer klaren Art.-16-Meldung über ein gefährliches Produkt über Tag 3
-       hinaus verstößt zugleich gegen GPSR Art. 22 Abs. 8 (`.nein`) und entzieht dem Marktplatz
-       das DSA-Hostingprivileg nach Art. 6 Abs. 1 i. V. m. Art. 16 Abs. 3 (`EuLawLean.DSA.nachMeldung`). -/
+    3. Zwei eigenständige, getrennt zu prüfende Konjunkte nach einer Art.-16-DSA-Meldung über ein
+       gefährliches Produkt: (a) Eine Bearbeitung erst nach Ablauf von 3 Arbeitstagen verletzt
+       zwingend die starre GPSR-Höchstfrist des Art. 22 Abs. 8 (`.nein`), und (b) unabhängig davon
+       entfällt das DSA-Hostingprivileg nach Art. 6 Abs. 1 Buchst. b i. V. m. Art. 16 Abs. 3 DSA
+       (`EuLawLean.DSA.nachMeldung`), wenn der Anbieter nach der durch eine klare Meldung
+       vermittelten Kenntnis nicht zügig tätig wird (das Überschreiten von Tag 3 nach GPSR löst
+       den DSA-Privilegienverlust nicht automatisch aus). -/
 theorem cross_act_gpsr_art22_vs_dsa_haftung_und_ueberwachung
     (h : EuLawLean.DSA.Hosting) (a : EuLawLean.DSA.Anspruch) :
     EuLawLean.DSA.haftungsausschlussArt6 { h with freiwilligeUntersuchungen := true } a =

@@ -82,6 +82,12 @@ Lesarten:
   unberührt); `.wortlautUnbeschadetOhneSperre` folgt allein dem operativen Wortlaut des Art. 37
   Abs. 1.
 
+Hinweis zu Abbildungsprüfungen:
+* `rfl`-Parameterunabhängigkeitslemmata (wie `art38_vereinbarung_laesst_pflicht_unberuehrt`) und
+  zeitunabhängige Hilfsabbildungen (`rueckrufAbhilfeOhneZeitgrenzeArt37`) sind strukturelle
+  Repräsentationsprüfungen der formalisierten Regel, keine eigenständigen Rechtsbefunde i. S. v.
+  `BEFUNDE.md`.
+
 Nicht modelliert:
 * Durchführungsrechtsakt zur Rückrufanzeige-Vorlage (Art. 36 Abs. 3), delegierte Rechtsakte zum
   Betrieb des Safety Gate (Art. 26 Abs. 10) sowie konkrete nationale Bußgeldrahmen nach Art. 44.
@@ -466,11 +472,10 @@ def erstattungsAuffangAnspruchArt37Abs2Uabs3
     (reparaturOderErsatzFristgerechtUndZumutbarAbgeschlossen : Option Bool) : Ergebnis :=
   ergebnisNicht (vonOption reparaturOderErsatzFristgerechtUndZumutbarAbgeschlossen)
 
-/-- Art. 37 Abs. 1 i. V. m. ErwG 88: Besteht im Falle eines Produktsicherheitsrückrufs unabhängig
-    von der seit Kauf/Lieferung vergangenen Zeit (`monateSeitLieferung`) dem Grunde nach ein
-    Anspruch des Verbrauchers auf Rückrufabhilfe gegen den verantwortlichen Wirtschaftsakteur?
-    Gemäß ErwG 88 gibt es im Rahmen des Art. 37 **keine zeitliche Beschränkung** — auch nicht nach
-    Ablauf der 24-monatigen Gewährleistungsfrist des Art. 10 RL (EU) 2019/771. -/
+/-- Art. 37 Abs. 1 i. V. m. ErwG 88 (strukturelle Repräsentation, kein eigenständiger Rechtsbefund
+    i. S. v. `BEFUNDE.md`): Bildet die in ErwG 88 genannte Zeitunabhängigkeit der Rückrufabhilfe
+    (im Kontrast zur 24-Monats-Frist des Art. 10 RL (EU) 2019/771) durch bewusste Unabhängigkeit vom
+    Parameter `_monateSeitLieferung` ab. -/
 def rueckrufAbhilfeOhneZeitgrenzeArt37 (rueckrufBesteht : Bool)
     (_monateSeitLieferung : Nat) : Bool :=
   rueckrufBesteht
@@ -679,10 +684,11 @@ def beispielWarenkaufOhneUebergang : EuLawLean.Warenkauf.SekundaerAbhilfeLageArt
        vorliegt (`EuLawLean.Warenkauf.anspruchVertragsbeendigungArt13Abs4Und5`); unter **Art. 37
        Abs. 2 GPSR** steht dem Verbraucher die Erstattung sofort zur freien Wahl, wenn sie Teil des
        ≥ 2-Abhilfen-Angebots ist (`erstattungWertkonformArt37 = true`, `abhilfeAngebotKonformArt37 = .ja`).
-    2. **Keine zeitliche Befristung:** Unter der Warenkauf-RL (Art. 10 Abs. 1) endet die reguläre
-       Mindesthaftungsdauer nach `24` Monaten (`mindestHaftungsdauerMonate ... = 24 < 30`), während
-       der Rückrufabhilfeanspruch aus **Art. 37 GPSR i. V. m. ErwG 88** zeitlich unbefristet gilt
-       (auch im 30. oder 120. Monat nach Lieferung `true`).
+    2. **Keine zeitliche Befristung (strukturelle Gegenüberstellung):** Unter der Warenkauf-RL
+       (Art. 10 Abs. 1) endet die reguläre Mindesthaftungsdauer nach `24` Monaten
+       (`mindestHaftungsdauerMonate ... = 24 < 30`), während die strukturelle Abbildung
+       `rueckrufAbhilfeOhneZeitgrenzeArt37` (Art. 37 GPSR i. V. m. ErwG 88) bewusst zeitunabhängig
+       ist (Repräsentationsprüfung für Monat 30 und 120, kein eigenständiger `BEFUNDE.md`-Befund).
     3. **Doppelabhilfe-Lesarten (ErwG 90 vs. Wortlaut Art. 37 Abs. 1):** Divergenz bei bereits
        erhaltener Abhilfe für dasselbe Sicherheitsproblem. -/
 theorem cross_act_gpsr_art37_vs_warenkauf_art10_13 :
@@ -699,7 +705,10 @@ theorem cross_act_gpsr_art37_vs_warenkauf_art10_13 :
 
 /-! ### Art. 38, Art. 43 Abs. 2 (Umleitung Art. 21 PLD), Art. 44 & Verbandsklagen-Brücke (Art. 39, 49) -/
 
-/-- Art. 38 Abs. 2 (universell): Freiwillige Vereinbarungen lassen gesetzliche Pflichten unberührt. -/
+/-- Strukturelle Abbildungsprüfung (kein eigenständiger Rechtsbefund i. S. v. `BEFUNDE.md`):
+    Verifiziert per `rfl`, dass der Parameter `_freiwilligeVereinbarungAbgeschlossen` in
+    `gesetzlichePflichtTrotzVereinbarungArt38` entsprechend Art. 38 Abs. 2 bewusst unberücksichtigt
+    bleibt. -/
 theorem art38_vereinbarung_laesst_pflicht_unberuehrt (p : Bool) :
     gesetzlichePflichtTrotzVereinbarungArt38 p true =
     gesetzlichePflichtTrotzVereinbarungArt38 p false := by
