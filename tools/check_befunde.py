@@ -23,8 +23,9 @@ BACKTICK_RE = re.compile(r"`([^`]+)`")
 LEAN_ENTRY_RE = re.compile(r"`(EuLawLean/[^`]+\.lean)`\s*\(([^)]+)\)")
 THEOREM_REF_RE = re.compile(r"`theorem\s+([A-Za-z0-9_']+)`")
 EXTRACT_REF_RE = re.compile(r"`(sources/extracts/[^`]+\.txt)`")
-ART_REF_RE = re.compile(r"\bArt\.?\s+(\d+[a-z]?)(?:\s*[–-]\s*(\d+[a-z]?))?\b")
+ART_REF_RE = re.compile(r"\b(?:Art\.?|Artikel)\s+(\d+[a-z]?)(?:\s*[–-]\s*(\d+[a-z]?))?\b")
 QUOTE_DE_RE = re.compile(r"„([^“]+)“")
+STAND_DATE_RE = re.compile(r"\b(?:\d{1,2}\.\s*\d{1,2}\.\s*\d{4}|\d{4}-\d{2}-\d{2})\b")
 
 BEFUNDE_STAND_RE = re.compile(
     r"^\*\*Aktueller Stand:\*\*\s*(\d+)\s+verifizierte Befunde\s*"
@@ -148,13 +149,14 @@ def extract_lean_info(
     return cache[path]
 
 
-def load_extract_norm(
-    repo_root: Path, celex: str, cache: dict[str, str | None]
-) -> str | None:
+def load_extract_info(
+    repo_root: Path, celex: str, cache: dict[str, tuple[str, str] | None]
+) -> tuple[str, str] | None:
     if celex not in cache:
         path = repo_root / "sources" / "extracts" / f"{celex}.txt"
         if path.is_file():
-            cache[celex] = normalize_ws(path.read_text(encoding="utf-8"))
+            raw = path.read_text(encoding="utf-8")
+            cache[celex] = (raw, normalize_ws(raw))
         else:
             cache[celex] = None
     return cache[celex]
@@ -530,7 +532,7 @@ def check_befunde(
 
     matrix_by_id = {r["id"]: r for r in matrix_rows}
     lean_cache: dict[Path, tuple[set[str], set[str]]] = {}
-    extract_cache: dict[str, str | None] = {}
+    extract_cache: dict[str, tuple[str, str] | None] = {}
 
     # 3. Befundkarten im Detail prüfen (Metadaten, Klassifizierung, CELEX, Lean-Beweise, Extrakte, Zitate)
     for card in cards:
@@ -549,6 +551,12 @@ def check_befunde(
             if req not in fields or not str(fields[req]).strip():
                 errors.append(f"{bef_id}: Pflichtfeld '{req}' fehlt oder ist leer.")
 
+        if "Fassung / Stand" in fields and str(fields["Fassung / Stand"]).strip():
+            if not STAND_DATE_RE.search(str(fields["Fassung / Stand"])):
+                errors.append(
+                    f"{bef_id}: Feld 'Fassung / Stand' muss ein Datum im Format TT. MM. JJJJ oder YYYY-MM-DD enthalten."
+                )
+
         card_celex: set[str] = set()
         if "Rechtsakt / CELEX" in fields:
             card_celex = validate_celex_text(
@@ -561,24 +569,25 @@ def check_befunde(
                         f"{bef_id}: CELEX-Menge weicht ab (Matrix: {sorted(matrix_celex)}, Karte: {sorted(card_celex)})."
                     )
 
+        card_extract_raw: dict[str, str] = {}
         card_extract_texts: dict[str, str] = {}
         for cx in sorted(card_celex):
-            norm_txt = load_extract_norm(repo_root, cx, extract_cache)
-            if norm_txt is None:
+            ext_info = load_extract_info(repo_root, cx, extract_cache)
+            if ext_info is None:
                 errors.append(
                     f"{bef_id}: Extrakt-Datei 'sources/extracts/{cx}.txt' fehlt."
                 )
             else:
-                card_extract_texts[cx] = norm_txt
+                card_extract_raw[cx], card_extract_texts[cx] = ext_info
 
-        # Artikelnummern aus Normstelle gegen lokale Extrakte der Karte prüfen (BF-9)
-        if "Normstelle" in fields and card_extract_texts:
+        # Artikelnummern aus Normstelle als echte Artikelüberschrift gegen lokale Extrakte prüfen (BF-9 / RBF-5)
+        if "Normstelle" in fields and card_extract_raw:
             art_nums = extract_article_numbers(str(fields["Normstelle"]))
             for art_num in art_nums:
-                art_pat = re.compile(rf"\bArtikel\s+{re.escape(art_num)}\b")
-                if not any(art_pat.search(ext_txt) for ext_txt in card_extract_texts.values()):
+                art_pat = re.compile(rf"^\s*Artikel\s+{re.escape(art_num)}\s*$", flags=re.MULTILINE)
+                if not any(art_pat.search(raw_txt) for raw_txt in card_extract_raw.values()):
                     errors.append(
-                        f"{bef_id}: 'Artikel {art_num}' aus Normstelle nicht in den Extrakten der Karte ({sorted(card_extract_texts)}) gefunden."
+                        f"{bef_id}: 'Artikel {art_num}' aus Normstelle nicht als Artikelüberschrift in den Extrakten der Karte ({sorted(card_extract_raw)}) gefunden."
                     )
 
         # Wörtliche Zitate in „…“ ab 20 Zeichen (außer Externe Belege) gegen lokale Extrakte prüfen (BF-10)
