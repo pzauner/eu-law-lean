@@ -43,7 +43,7 @@ FALLBACK_ACCEPTS = (DEFAULT_ACCEPT, "text/html")
 
 BLOCK = {"p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "table", "td", "th"}
 SKIP = {"script", "style", "head"}
-MARKER = re.compile(r"[▼►◄]\s*[A-Z]\d*")
+MARKER = re.compile(r"[▼►]\s*[A-Z]\d*|◄")
 
 
 class _Text(html.parser.HTMLParser):
