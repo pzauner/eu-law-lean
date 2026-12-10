@@ -14,6 +14,11 @@ Modelliert:
 * Abs. 1: Die Rechtswirkung darf einer elektronischen Signatur nicht *allein* deshalb
   abgesprochen werden, weil sie elektronisch oder nicht qualifiziert ist.
 
+Das gemeinsame Muster der Art. 25, 35, 41, 43, 45b, 45i, 45k und 46 steht in
+`Rechtswirkung.lean`; dort binden `signatur_wie_art25_abs1` und `signatur_wie_art25_abs2` dieses
+Modell an das allgemeine. Die Einstufung einfach, fortgeschritten, qualifiziert nach Art. 3 Nr. 11,
+12 und Art. 26 steht in `Stufen.lean`.
+
 Nicht modelliert: Ob eine einfache oder fortgeschrittene Signatur im Einzelfall eine
 Formvorschrift erfüllt, regelt das nationale Recht (für Deutschland etwa § 126a BGB); das
 Modell antwortet dort `offen`. Beweiswürdigung im Einzelfall.
