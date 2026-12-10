@@ -6,32 +6,66 @@ import EuLawLean.Grundlagen.Ergebnis
 
 Fassung: Amtsblatt der EU L, 2024/1799 vom 10. 7. 2024 (`32024L1799`).
 
+Richtliniencharakter (Art. 22 und Art. 24):
+Die RL (EU) 2024/1799 ist eine an die Mitgliedstaaten gerichtete Richtlinie (Art. 24), die bis zum
+31. Juli 2026 umzusetzen und ab diesem Stichtag anzuwenden ist (Art. 22 Abs. 1). Sie begründet
+ohne nationale Umsetzung keine unmittelbare horizontale Verpflichtung zwischen Privaten. Die
+nachfolgenden Funktionen geben daher den unionsrechtlich vorgegebenen Inhalt des umzusetzenden
+nationalen Rechts wieder; bei `reparaturAnspruchArt5` wird der Umsetzungsstand zusätzlich über den
+Parameter `umgesetzt` abgebildet.
+
 Modelliert:
 * Art. 1 Abs. 2, 3, Art. 2 Nr. 9 und Anhang II: Geltungsbereich für Waren von Verbrauchern außerhalb
-  der Verkäuferhaftung sowie Begrenzung der Art. 5 und 6 auf Waren nach Anhang II (zehn Kategorien).
-* Art. 5 Abs. 1 bis 3: Reparaturpflicht des Herstellers (außer bei Unmöglichkeit) und verbindliche
-  Ersatzhaftungs-Kaskade bei Sitz außerhalb der Union (Bevollmächtigter → Importeur → Vertreiber).
-* Art. 5 Abs. 6 und 7: Behinderungsverbot (einschließlich Software- und Ersatzteilsperren, außer
-  bei legitimen objektiven Faktoren wie Schutz geistigen Eigentums → `offen`) sowie absolutes
-  Verbot der Ablehnung wegen früherer Fremdreparatur (Abs. 7).
-* Art. 14 Abs. 1 und 2: Zwingender Charakter zugunsten des Verbrauchers.
+  der Verkäuferhaftung gemäß Art. 10 RL (EU) 2019/771 sowie Begrenzung der Art. 5 und 6 auf Waren
+  nach Anhang II (zehn Kategorien im Amtsblattstand vom 10. 7. 2024).
+* Art. 5 Abs. 1 und 3: Reparaturpflicht des Herstellers auf Verlangen des Verbrauchers (außer bei
+  Unmöglichkeit) sowie die Erfüllungskaskade bei Sitz außerhalb der Union (Bevollmächtigter →
+  Importeur → Vertreiber).
+* Art. 5 Abs. 6: Verbot von Vertrags-, Hardware- oder Softwarebehinderungen (Satz 1, Ausnahme bei
+  Rechtfertigung durch legitime und objektive Faktoren) sowie gesondertes Behinderungsverbot für
+  rechtskonforme Original-, Gebraucht-, kompatible oder mittels 3D-Druck hergestellte Ersatzteile
+  bei Verwendung durch unabhängige Reparaturbetriebe (Satz 2, unbeschadet Satz 3).
+* Art. 5 Abs. 7 i. V. m. Abs. 1 Satz 2: Verbot, die Reparatur allein wegen einer früheren
+  Fremdreparatur abzulehnen (Ausnahme bei Unmöglichkeit nach Abs. 1 Satz 2).
+* Art. 14 Abs. 1 und 2: Zwingender Charakter nationaler Umsetzungsmaßnahmen zugunsten des
+  Verbrauchers (vorbehaltlich abweichender Bestimmungen der Richtlinie; günstigere Bedingungen
+  nach Abs. 2 unbenommen).
 * Art. 16 Nr. 2, Art. 21 und Art. 22: Änderung der Richtlinie (EU) 2019/771 (einmalige
-  Verlängerung des Haftungszeitraums um 12 Monate bei gewählter Nachbesserung ab Kaufverträgen vom
-  31. Juli 2026; Mindestdauer 3 Jahre nach Art. 10 Abs. 5a bei abweichenden nationalen Modellen).
+  Verlängerung des Haftungszeitraums um 12 Monate bei Nachbesserung nach Art. 10 Abs. 2a für
+  Kaufverträge ab dem 31. Juli 2026; unionsrechtliche Mindestdauer von 3 Jahren bei nationaler
+  Abweichung nach Art. 10 Abs. 5a; längere nationale Fristen nach Art. 10 Abs. 3 unberührt).
 
 Nicht modelliert:
+* Art. 3 (Vollharmonisierung) sowie Durchsetzung, Verbraucherinformationen, nationale
+  Fördermaßnahmen, Sanktionen, Verbandsklagen, CPC-Verordnung und Überprüfung (Art. 11–13, 15,
+  17–20).
 * Konkrete Lebensdauer-, Ersatzteil- und Fristvorgaben innerhalb der zehn einzelnen Rechtsakte des
-  Anhangs II (etwa Ecodesign-Verordnungen oder Batterieverordnung).
-* Angemessenheit von Preis und Reparaturfrist im Einzelfall (Art. 5 Abs. 2 Buchstabe a und b),
-  überholte Ersatzware als Angebot bei Unmöglichkeit (Abs. 2 Buchstabe d) und nationale
-  Umsetzungsdetails außerhalb des Stichtags 31. Juli 2026 (Art. 22).
+  Anhangs II sowie künftige Aktualisierungen von Anhang II durch delegierte Rechtsakte der
+  Kommission nach Art. 5 Abs. 9 (die geschlossene Aufzählung `AnhangIIWare` bildet nur den
+  Amtsblattstand vom 10. 7. 2024 ab).
+* Angemessenheit von Preis und Reparaturfrist (Art. 5 Abs. 2 Buchst. a und b), Leihware während
+  der Reparatur (Abs. 2 Buchst. c), Angebot einer überholten Ware bei Unmöglichkeit (Abs. 2
+  Buchst. d), Untervergabe von Reparaturen (Abs. 1 Satz 3 und Abs. 3 Satz 4), angemessene Preise
+  für Ersatzteile und Werkzeuge (Abs. 4), Richtpreise auf einer frei zugänglichen Website (Abs. 5)
+  und freie Wahl des Reparaturbetriebs durch den Verbraucher (Abs. 8).
+* Besondere Anforderungen der Rechtsakte nach Anhang II sowie das Unions- und nationale Recht zum
+  Schutz der Rechte des geistigen Eigentums (Art. 5 Abs. 6 Satz 3).
+* Weitere Änderungen der Richtlinie (EU) 2019/771 durch Art. 16 Nr. 1 (Art. 7 Abs. 1 Buchst. d),
+  Nr. 3 (neuer Art. 13 Abs. 2a: Informationspflicht des Verkäufers über Wahlrecht und mögliche
+  Haftungsverlängerung) und Nr. 4 (Art. 14 Abs. 1: Leihware und überholte Ersatzware).
+* Nationale Umsetzungsdetails, eigenständige nationale Ansprüche, richtlinienkonforme Auslegung,
+  vertikale Direktwirkung sowie Staatshaftung bei fehlender oder verspäteter Umsetzung.
 -/
 
 namespace EuLawLean.RechtAufReparatur
 
 open EuLawLean
 
-/-- Richtlinie (EU) 2024/1799 zur Förderung der Reparatur von Waren („Recht auf Reparatur“). -/
+/-- Datum als Ganzzahl im Format `YYYYMMDD` (z. B. `20260731` für den 31. Juli 2026). -/
+abbrev DatumZahl := Nat
+
+/-- Richtlinie (EU) 2024/1799 zur Förderung der Reparatur von Waren (gebräuchlich: Recht auf
+    Reparatur). -/
 def r2rRL : Rechtsakt where
   celex := "32024L1799"
   kurz := "R2R-RL"
@@ -72,6 +106,18 @@ def art5_6 : Zitat := zitat "32024L1799" "Art. 5 Abs. 6"
   fallen, behindern, es sei denn, dies ist durch legitime und objektive Faktoren wie den Schutz der \
   Rechte des geistigen Eigentums nach Unionsrecht und nationalem Recht gerechtfertigt."
 
+def art5_6_satz2 : Zitat := zitat "32024L1799" "Art. 5 Abs. 6"
+  "Die Hersteller behindern insbesondere die Verwendung von Originalersatzteilen, gebrauchten \
+  Ersatzteilen, kompatiblen Ersatzteilen oder Ersatzteilen, die mittels 3D-Druck hergestellt wurden, \
+  durch unabhängige Reparaturbetriebe nicht, wenn diese Ersatzteile den Anforderungen des \
+  Unionsrechts bzw. des nationalen Rechts, beispielsweise den Anforderungen an die Produktsicherheit \
+  oder in Bezug auf das geistige Eigentum, entsprechen."
+
+def art5_6_satz3 : Zitat := zitat "32024L1799" "Art. 5 Abs. 6"
+  "Dieser Absatz gilt unbeschadet der besonderen Anforderungen der in Anhang II aufgeführten \
+  Rechtsakte der Union und unbeschadet des Unionsrechts und des nationalen Rechts zum Schutz der \
+  Rechte des geistigen Eigentums."
+
 def art5_7 : Zitat := zitat "32024L1799" "Art. 5 Abs. 7"
   "Der Hersteller darf die Reparatur von Waren, die unter die in Anhang II aufgeführten Rechtsakte \
   der Union fallen, nicht allein deshalb ablehnen, weil eine frühere Reparatur von anderen \
@@ -82,40 +128,87 @@ def art14_1 : Zitat := zitat "32024L1799" "Art. 14 Abs. 1"
   Anwendung nationaler Maßnahmen zur Umsetzung dieser Richtlinie zum Nachteil des Verbrauchers \
   ausschließt, davon abweicht oder deren Wirkungen abändert, für den Verbraucher nicht verbindlich."
 
+def art14_2 : Zitat := zitat "32024L1799" "Art. 14 Abs. 2"
+  "Diese Richtlinie hindert den Reparaturbetrieb nicht daran, den Verbrauchern Vertragsbedingungen \
+  anzubieten, die über den in dieser Richtlinie vorgesehenen Schutz hinausgehen."
+
 def art16_10_2a : Zitat := zitat "32024L1799" "Art. 16"
   "Erfolgt gemäß Artikel 13 Absatz 2 eine Nachbesserung als Abhilfe, um den vertragsgemäßen Zustand \
   der Waren herzustellen, so wird der Haftungszeitraum einmal um zwölf Monate verlängert."
 
+def art16_10_3 : Zitat := zitat "32024L1799" "Art. 16"
+  "Die Mitgliedstaaten können längere Fristen beibehalten oder einführen als in den Absätzen 1, 2 \
+  und 2a vorgesehen."
+
 def art16_10_5a : Zitat := zitat "32024L1799" "Art. 16"
-  "dass die Haftung des Verkäufers oder die Verjährungsfrist für die Abhilfen im Falle einer \
-  Nachbesserung mindestens drei Jahre beträgt."
+  "Die Mitgliedstaaten, die entweder keine festen Fristen für die Haftung des Verkäufers nach \
+  Absatz 3 festlegen oder lediglich eine Verjährungsfrist für die Abhilfen nach Absatz 5 vorsehen, \
+  können von Absatz 2a unter der Voraussetzung abweichen, dass sie gewährleisten, dass die Haftung \
+  des Verkäufers oder die Verjährungsfrist für die Abhilfen im Falle einer Nachbesserung mindestens \
+  drei Jahre beträgt."
 
 def art21_stichtag : Zitat := zitat "32024L1799" "Art. 21"
   "Artikel 16 dieser Richtlinie gilt nicht für Kaufverträge, die vor dem 31. Juli 2026 geschlossen \
   wurden."
 
-def art22_umsetzung : Zitat := zitat "32024L1799" "Art. 22"
+def art22_umsetzung_frist : Zitat := zitat "32024L1799" "Art. 22 Abs. 1"
+  "Die Mitgliedstaaten setzen die erforderlichen Rechts- und Verwaltungsvorschriften in Kraft, die \
+  erforderlich sind, um dieser Richtlinie spätestens bis zum 31. Juli 2026 nachzukommen."
+
+def art22_umsetzung : Zitat := zitat "32024L1799" "Art. 22 Abs. 1"
   "Die Mitgliedstaaten wenden diese Vorschriften ab dem 31. Juli 2026 an."
 
-def anhang2_tele : Zitat := zitat "32024L1799" "Anhang II"
+def art24_adressaten : Zitat := zitat "32024L1799" "Art. 24"
+  "Diese Richtlinie ist an die Mitgliedstaaten gerichtet."
+
+def anhang2_1 : Zitat := zitat "32024L1799" "Anhang II"
+  "Haushaltswaschmaschinen und Haushaltswaschtrockner: Verordnung (EU) 2019/2023 der Kommission"
+
+def anhang2_2 : Zitat := zitat "32024L1799" "Anhang II"
+  "Haushaltsgeschirrspüler: Verordnung (EU) 2019/2022 der Kommission"
+
+def anhang2_3 : Zitat := zitat "32024L1799" "Anhang II"
+  "Kühlgeräte: Verordnung (EU) 2019/2019 der Kommission"
+
+def anhang2_4 : Zitat := zitat "32024L1799" "Anhang II"
+  "Elektronische Displays: Verordnung (EU) 2019/2021 der Kommission"
+
+def anhang2_5 : Zitat := zitat "32024L1799" "Anhang II"
+  "Schweißgeräte: Verordnung (EU) 2019/1784 der Kommission"
+
+def anhang2_6 : Zitat := zitat "32024L1799" "Anhang II"
+  "Staubsauger: Verordnung (EU) Nr. 666/2013 der Kommission"
+
+def anhang2_7 : Zitat := zitat "32024L1799" "Anhang II"
+  "Server und Datenspeicherprodukte: Verordnung (EU) 2019/424 der Kommission"
+
+def anhang2_8 : Zitat := zitat "32024L1799" "Anhang II"
   "Mobiltelefone, schnurlose Telefone und Slate-Tablets: Verordnung (EU) 2023/1670 der Kommission"
 
-/-- Warenkategorien nach Anhang II der Richtlinie (EU) 2024/1799. -/
+def anhang2_9 : Zitat := zitat "32024L1799" "Anhang II"
+  "Haushaltswäschetrockner: Verordnung (EU) 2023/2533 der Kommission"
+
+def anhang2_10 : Zitat := zitat "32024L1799" "Anhang II"
+  "Waren, die Batterien für leichte Verkehrsmittel enthalten: Verordnung (EU) 2023/1542 des \
+  Europäischen Parlaments und des Rates"
+
+/-- Warenkategorien nach Anhang II der Richtlinie (EU) 2024/1799 (Amtsblattstand vom 10. 7. 2024;
+    künftige Erweiterungen durch delegierte Rechtsakte nach Art. 5 Abs. 9 nicht modelliert). -/
 inductive AnhangIIWare where
-  | waschmaschine
-  | geschirrspueler
+  | haushaltswaschmaschineOderWaschtrockner
+  | haushaltsgeschirrspueler
   | kuehlgeraet
   | elektronischesDisplay
   | schweissgeraet
   | staubsauger
-  | serverUndSpeicher
-  | mobiltelefonOderTablet
-  | waeschetrockner
-  | leichteVerkehrsmittelBatterie
+  | serverUndDatenspeicherprodukt
+  | mobiltelefonSchnurlosesTelefonOderSlateTablet
+  | haushaltswaeschetrockner
+  | wareMitLeichtverkehrsmittelBatterie
   | nichtInAnhangII
 deriving DecidableEq, Repr
 
-/-- Akteur in der Kaskade nach Art. 5 Abs. 1 und 3. -/
+/-- Wirtschaftsakteur in der Erfüllungskaskade nach Art. 5 Abs. 1 und 3. -/
 inductive VerpflichteterAkteur where
   | hersteller
   | bevollmaechtigter
@@ -123,8 +216,13 @@ inductive VerpflichteterAkteur where
   | vertreiber
 deriving DecidableEq, Repr
 
-/-- Art. 5 Abs. 1 und 3: Wer schuldet dem Verbraucher die Reparatur? Bei Drittlandsherstellern greift
-    streng nacheinander Bevollmächtigter → Importeur → Vertreiber. -/
+/-- Art. 5 Abs. 1 und 3: Welcher in der Union niedergelassene Wirtschaftsakteur erfüllt dem
+    Verbraucher gegenüber die Reparaturverpflichtung?
+    Lesart: Nach Art. 5 Abs. 3 „erfüllt“ bei einem Drittlandshersteller nacheinander der
+    Bevollmächtigte, der Importeur oder der Vertreiber die Verpflichtung des Herstellers; primär
+    Verpflichteter nach Abs. 1 bleibt der Hersteller (die Funktion bestimmt den in der Union zur
+    Erfüllung heranzuziehenden Akteur; Untervergabe nach Abs. 1 Satz 3 und Abs. 3 Satz 4 nicht
+    modelliert). -/
 def verpflichteterAkteur (herstellerInUnion hatBevollmaechtigten hatImporteur : Bool) :
     VerpflichteterAkteur :=
   if herstellerInUnion then .hersteller
@@ -132,46 +230,122 @@ def verpflichteterAkteur (herstellerInUnion hatBevollmaechtigten hatImporteur : 
   else if hatImporteur then .importeur
   else .vertreiber
 
-/-- Art. 1 Abs. 2–3 und Art. 5 Abs. 1: Besteht ab Anwendbarkeit (31. Juli 2026) auf Verlangen des
-    Verbrauchers ein Reparaturanspruch außerhalb der Verkäuferhaftung? -/
-def reparaturAnspruchArt5 (stichtag : Nat) (istVerbraucher : Bool) (ware : AnhangIIWare)
-    (reparaturUnmoeglich imUmfangAnhangII : Bool) : Ergebnis :=
+/-- Art. 1 Abs. 2–3, Art. 5 Abs. 1, Art. 22 Abs. 1 und Art. 24: Besteht nach dem gemäß RL (EU)
+    2024/1799 umgesetzten nationalen Recht auf Verlangen des Verbrauchers ein Reparaturanspruch
+    gegen den Hersteller (bzw. den nach Art. 5 Abs. 3 zur Erfüllung heranzuziehenden Akteur)?
+    * `stichtag < 20260731`: Vor dem Anwendungsstichtag (31. Juli 2026) verlangt die Richtlinie
+      keine Anwendung (`nein`; etwaiges früheres nationales Recht nicht modelliert).
+    * `ausserhalbVerkaeuferhaftung`: Art. 1 Abs. 2 verlangt einen Mangel außerhalb der
+      Verkäuferhaftung gemäß Art. 10 RL (EU) 2019/771 (`some false` → `nein`, `none` → `offen`).
+    * `umgesetzt`: Als Richtlinie (Art. 24) wirkt Art. 5 zwischen Privaten erst über nationales
+      Umsetzungsrecht (`some true` → `ja`, `some false` → `nein` mangels unmittelbarer horizontaler
+      Richtlinienwirkung, `none` → `offen`; eigenständiges nationales Recht oder Staatshaftung
+      nicht modelliert). -/
+def reparaturAnspruchArt5 (stichtag : DatumZahl) (umgesetzt : Option Bool) (istVerbraucher : Bool)
+    (ausserhalbVerkaeuferhaftung : Option Bool) (ware : AnhangIIWare)
+    (imUmfangAnhangII reparaturUnmoeglich : Bool) : Ergebnis :=
   if stichtag < 20260731 || !istVerbraucher then .nein
   else match ware with
     | .nichtInAnhangII => .nein
     | _ =>
       if !imUmfangAnhangII || reparaturUnmoeglich then .nein
-      else .ja
+      else match ausserhalbVerkaeuferhaftung with
+        | some false => .nein
+        | none => .offen
+        | some true =>
+          match umgesetzt with
+          | some true => .ja
+          | some false => .nein
+          | none => .offen
 
-/-- Art. 5 Abs. 6: Sind Vertrags- oder Softwarebeschränkungen (etwa Teile-Pairing) zulässig?
-    Besteht eine Rechtfertigung durch legitime objektive Faktoren (z. B. geistiges Eigentum),
-    entscheidet die Einzelfallprüfung (`offen`); ohne solchen Faktor ist die Behinderung unzulässig. -/
-def reparaturBehinderungZulaessig (legitimerObjektiverFaktor : Option Bool) : Ergebnis :=
-  match legitimerObjektiverFaktor with
+/-- Art. 5 Abs. 6 Satz 1: Ist eine Vertragsklausel oder eine Hardware- bzw. Softwaretechnik, die
+    die Reparatur einer Anhang-II-Ware behindert (als im Normtext nicht genanntes Auslegungsbeispiel
+    etwa sog. Teile-Pairing), nach dem umzusetzenden Recht zulässig?
+    * `some false`: Keine Rechtfertigung durch legitime und objektive Faktoren → unzulässig (`nein`).
+    * `some true`: Rechtfertigung durch legitime und objektive Faktoren (z. B. Schutz geistigen
+      Eigentums) steht fest → nach Satz 1 zulässig (`ja`), unbeschadet der besonderen Anforderungen
+      der Rechtsakte nach Anhang II und des Rechts des geistigen Eigentums (Satz 3).
+    * `none`: Rechtfertigung im Einzelfall nicht geklärt (`offen`). -/
+def reparaturBehinderungZulaessig (durchLegitimenObjektivenFaktorGerechtfertigt : Option Bool) :
+    Ergebnis :=
+  match durchLegitimenObjektivenFaktorGerechtfertigt with
   | some false => .nein
-  | some true => .offen
+  | some true => .ja
   | none => .offen
 
-/-- Art. 5 Abs. 7: Darf der Hersteller die Reparatur ablehnen, weil bereits ein unabhängiger
-    Betrieb oder der Verbraucher selbst repariert hat (ohne dass Unmöglichkeit eingetreten ist)? -/
+/-- Art. 5 Abs. 6 Satz 2 und 3: Darf der Hersteller die Verwendung von Originalersatzteilen,
+    gebrauchten Ersatzteilen, kompatiblen Ersatzteilen oder mittels 3D-Druck hergestellten
+    Ersatzteilen durch unabhängige Reparaturbetriebe behindern?
+    * `teilRechtskonform = some true`: Die Ersatzteile entsprechen den Anforderungen des Unions-
+      und nationalen Rechts (einschließlich Produktsicherheit, geistigem Eigentum und etwaiger
+      besonderer Anforderungen nach Anhang II gemäß Satz 3) → Behinderung unzulässig (`nein`).
+    * `some false` oder `none`: Das besondere Verbot nach Satz 2 greift nicht bzw. seine
+      Voraussetzungen stehen nicht fest; die Beurteilung richtet sich nach sonstigem Unions- und
+      nationalem Recht bzw. Satz 1 (`offen`). -/
+def ersatzteilBehinderungZulaessig (teilRechtskonform : Option Bool) : Ergebnis :=
+  match teilRechtskonform with
+  | some true => .nein
+  | some false => .offen
+  | none => .offen
+
+/-- Art. 5 Abs. 1 Satz 2 und Abs. 7: Darf der Hersteller die Reparatur einer unter Anhang II
+    fallenden Ware nach dem umzusetzenden Recht ablehnen?
+    * `reparaturUnmoeglich = true`: Befreiung von der Reparaturpflicht nach Art. 5 Abs. 1 Satz 2 →
+      Ablehnung zulässig (`ja`).
+    * `reparaturUnmoeglich = false` und `nurWegenFruehererFremdreparatur = true`: Ablehnung allein
+      wegen einer früheren Reparatur durch andere Reparaturbetriebe oder andere Personen ist nach
+      Art. 5 Abs. 7 unzulässig (`nein`).
+    * `reparaturUnmoeglich = false` und `nurWegenFruehererFremdreparatur = false`: Andere
+      Ablehnungsgründe werden hier nicht entschieden (`offen`; rein wirtschaftliche Gründe tragen
+      nach ErwG 24 keine Ablehnung). -/
 def ablehnungWegenFremdreparatur (nurWegenFruehererFremdreparatur reparaturUnmoeglich : Bool) :
     Ergebnis :=
-  if nurWegenFruehererFremdreparatur && !reparaturUnmoeglich then .nein
-  else if reparaturUnmoeglich then .nein
-  else .ja
+  if reparaturUnmoeglich then .ja
+  else if nurWegenFruehererFremdreparatur then .nein
+  else .offen
 
-/-- Art. 14 Abs. 1 und 2: Ist eine vom Verbrauchervertrag abweichende Vereinbarung verbindlich? -/
-def abweichendeKlauselVerbindlich (zumNachteilDesVerbrauchers : Bool) : Ergebnis :=
-  if zumNachteilDesVerbrauchers then .nein else .ja
+/-- Art. 14 Abs. 1 und 2: Ist eine vertragliche Vereinbarung, die die Anwendung nationaler
+    Maßnahmen zur Umsetzung dieser Richtlinie ausschließt, davon abweicht oder deren Wirkungen
+    abändert, für den Verbraucher verbindlich?
+    * `durchRichtlinieZugelassen = true`: Vorbehalt „Sofern diese Richtlinie nichts anderes
+      bestimmt“ (Abs. 1) → Verbindlichkeit richtet sich nach nationalem Vertragsrecht (`offen`).
+    * `durchRichtlinieZugelassen = false` und `zumNachteilDesVerbrauchers = true`: Für den
+      Verbraucher nicht verbindlich (`nein`).
+    * `zumNachteilDesVerbrauchers = false`: Günstigere Bedingungen werden durch die Richtlinie
+      nicht gehindert (Abs. 2); ob sie wirksam vereinbart und verbindlich sind, bestimmt das
+      nationale Vertragsrecht (`offen`). -/
+def abweichendeKlauselVerbindlich (durchRichtlinieZugelassen zumNachteilDesVerbrauchers : Bool) :
+    Ergebnis :=
+  if durchRichtlinieZugelassen then .offen
+  else if zumNachteilDesVerbrauchers then .nein
+  else .offen
 
-/-- Art. 16 Nr. 2 iVm Art. 21: Gesamte Verkäufer-Haftungsdauer in Monaten (Regelfall nach
-    RL (EU) 2019/771 Art. 10: `basisMonate`, bei erstmaliger Nachbesserung einmalig + 12 Monate für
-    Kaufverträge ab dem 31. Juli 2026). -/
-def haftungsDauerMonate (kaufdatum : Nat) (basisMonate : Nat)
-    (nachbesserungGewaehlt bereisVerlaengert : Bool) : Nat :=
-  if kaufdatum < 20260731 then basisMonate
-  else if nachbesserungGewaehlt && !bereisVerlaengert then basisMonate + 12
-  else basisMonate
+/-- Art. 16 Nr. 2 (Art. 10 Abs. 2a, 3 und 5a RL (EU) 2019/771) i. V. m. Art. 21: Unionsrechtliche
+    Mindesthaftungsdauer des Verkäufers in Monaten als Vorgabe für das umzusetzende nationale Recht
+    (längere nationale Fristen nach Art. 10 Abs. 3 RL (EU) 2019/771 bleiben unberührt).
+    * Vor Vertragsschluss am 31. Juli 2026 (`vertragsschluss < 20260731`) gilt Art. 16 nicht
+      (Art. 21): es verbleibt bei `basisMonate`.
+    * Zu `nachbesserungErfolgt`: Art. 10 Abs. 2a knüpft am Wortlaut nach an „Erfolgt gemäß
+      Artikel 13 Absatz 2 eine Nachbesserung als Abhilfe“, während ErwG 40 auf die Wahl der
+      Reparatur durch den Verbraucher abstellt („sofern der Verbraucher die Reparatur als Abhilfe
+      … wählt“).
+    * Ohne Abweichung nach Abs. 5a (`weichtNachAbs5aAb = false`) verlängert sich die
+      Mindesthaftungsdauer einmalig um 12 Monate (`basisMonate + 12`).
+    * Bei zulässiger nationaler Abweichung nach Art. 10 Abs. 5a (`weichtNachAbs5aAb = true`)
+      verlangt die Richtlinie statt der 12-Monats-Verlängerung eine Haftungs- bzw. Verjährungsfrist
+      von mindestens 3 Jahren (36 Monaten; bestehende längere Fristen bleiben unberührt). -/
+def haftungsDauerMonate (vertragsschluss : DatumZahl) (basisMonate : Nat)
+    (nachbesserungErfolgt bereitsVerlaengert weichtNachAbs5aAb : Bool) : Nat :=
+  if vertragsschluss < 20260731 then basisMonate
+  else if !nachbesserungErfolgt || bereitsVerlaengert then basisMonate
+  else if weichtNachAbs5aAb then Nat.max basisMonate 36
+  else basisMonate + 12
+
+/-- Art. 16 Nr. 2 Buchst. c (Art. 10 Abs. 5a RL (EU) 2019/771): Erfüllt eine nationale Haftungs-
+    oder Verjährungsfrist (in Monaten) im Fall einer Nachbesserung die unionsrechtliche
+    Mindestdauer von drei Jahren (36 Monaten) als Voraussetzung der Abweichung von Abs. 2a? -/
+def abs5aMindestdauerErfuellt (monate : Nat) : Bool :=
+  monate ≥ 36
 
 -- Schwellen- und Grenzsätze --
 
@@ -183,26 +357,64 @@ theorem verpflichtetenkette_stufen :
   decide
 
 theorem anspruch_grenzen :
-    reparaturAnspruchArt5 20260730 true .waschmaschine false true = .nein ∧
-    reparaturAnspruchArt5 20260731 true .waschmaschine false true = .ja ∧
-    reparaturAnspruchArt5 20260731 true .waschmaschine true true = .nein ∧
-    reparaturAnspruchArt5 20260731 true .nichtInAnhangII false true = .nein ∧
-    reparaturAnspruchArt5 20260731 false .mobiltelefonOderTablet false true = .nein := by
+    reparaturAnspruchArt5 20260730 (some true) true (some true)
+      .haushaltswaschmaschineOderWaschtrockner true false = .nein ∧
+    reparaturAnspruchArt5 20260731 (some true) true (some true)
+      .haushaltswaschmaschineOderWaschtrockner true false = .ja ∧
+    reparaturAnspruchArt5 20260731 (some false) true (some true)
+      .haushaltswaschmaschineOderWaschtrockner true false = .nein ∧
+    reparaturAnspruchArt5 20260731 none true (some true)
+      .haushaltswaschmaschineOderWaschtrockner true false = .offen ∧
+    reparaturAnspruchArt5 20260731 (some true) true (some false)
+      .haushaltswaschmaschineOderWaschtrockner true false = .nein ∧
+    reparaturAnspruchArt5 20260731 (some true) true none
+      .haushaltswaschmaschineOderWaschtrockner true false = .offen ∧
+    reparaturAnspruchArt5 20260731 (some true) true (some true)
+      .haushaltswaschmaschineOderWaschtrockner false false = .nein ∧
+    reparaturAnspruchArt5 20260731 (some true) true (some true)
+      .haushaltswaschmaschineOderWaschtrockner true true = .nein ∧
+    reparaturAnspruchArt5 20260731 (some true) true (some true)
+      .nichtInAnhangII true false = .nein ∧
+    reparaturAnspruchArt5 20260731 (some true) false (some true)
+      .mobiltelefonSchnurlosesTelefonOderSlateTablet true false = .nein := by
   decide
 
-theorem fremdreparatur_nie_ablehnungsgrund :
+/-- Alle vier Fallkombinationen zu Art. 5 Abs. 1 Satz 2 und Abs. 7. -/
+theorem fremdreparatur_allein_kein_ablehnungsgrund :
     ablehnungWegenFremdreparatur true false = .nein ∧
+    ablehnungWegenFremdreparatur false true = .ja ∧
+    ablehnungWegenFremdreparatur true true = .ja ∧
+    ablehnungWegenFremdreparatur false false = .offen := by
+  decide
+
+-- Definitionssätze zu Art. 5 Abs. 6 und Art. 14 Abs. 1–2 --
+
+theorem behinderung_und_zwingender_charakter_definition :
     reparaturBehinderungZulaessig (some false) = .nein ∧
-    reparaturBehinderungZulaessig (some true) = .offen ∧
-    abweichendeKlauselVerbindlich true = .nein ∧
-    abweichendeKlauselVerbindlich false = .ja := by
+    reparaturBehinderungZulaessig (some true) = .ja ∧
+    reparaturBehinderungZulaessig none = .offen ∧
+    ersatzteilBehinderungZulaessig (some true) = .nein ∧
+    ersatzteilBehinderungZulaessig (some false) = .offen ∧
+    ersatzteilBehinderungZulaessig none = .offen ∧
+    abweichendeKlauselVerbindlich false true = .nein ∧
+    abweichendeKlauselVerbindlich false false = .offen ∧
+    abweichendeKlauselVerbindlich true true = .offen ∧
+    abweichendeKlauselVerbindlich true false = .offen := by
   decide
 
 theorem haftungsverlaengerung_stichtag_und_einmaligkeit :
-    haftungsDauerMonate 20260730 24 true false = 24 ∧
-    haftungsDauerMonate 20260731 24 true false = 36 ∧
-    haftungsDauerMonate 20260731 36 true true = 36 ∧
-    haftungsDauerMonate 20260731 24 false false = 24 := by
+    haftungsDauerMonate 20260730 24 true false false = 24 ∧
+    haftungsDauerMonate 20260731 24 true false false = 36 ∧
+    haftungsDauerMonate 20260731 36 true true false = 36 ∧
+    haftungsDauerMonate 20260731 24 false false false = 24 ∧
+    haftungsDauerMonate 20260731 24 true false true = 36 ∧
+    haftungsDauerMonate 20260731 48 true false true = 48 ∧
+    abs5aMindestdauerErfuellt 35 = false ∧
+    abs5aMindestdauerErfuellt 36 = true := by
   decide
+
+theorem haftungsverlaengerung_formel (b : Nat) :
+    haftungsDauerMonate 20260731 b true false false = b + 12 := by
+  simp [haftungsDauerMonate]
 
 end EuLawLean.RechtAufReparatur
