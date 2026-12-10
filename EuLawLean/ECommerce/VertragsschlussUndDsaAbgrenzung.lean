@@ -20,7 +20,7 @@ Fassungen und Zitierkonvention:
   und direkt mit `EuLawLean.DSA.Haftung` verknüpft.
 
 Modelliert:
-* **Art. 9 Abs. 1–3 und ErwG 34, 36–37:** Grundsatz der rechtlichen Wirksamkeit und Gültigkeit
+* **Art. 9 Abs. 1–3 und ErwG 37:** Grundsatz der rechtlichen Wirksamkeit und Gültigkeit
   elektronischer Verträge (Abs. 1; nur rechtliche, keine praktischen Hindernisse nach ErwG 37),
   die vier abschließenden mitgliedstaatlichen Ausnahmekategorien nach Abs. 2 Buchst. a–d
   (Immobilienrechte **mit Gegenausnahme für Mietrechte**, gerichtliche/behördliche/notarielle
@@ -40,7 +40,7 @@ Modelliert:
   B2B-abdingbar — samt der präzisen **Textasymmetrie des Art. 11 Abs. 3**: Bei reiner
   E-Mail- oder Individualkommunikation entfallen **nur Abs. 1 erster Gedankenstrich und Abs. 2**,
   während **Abs. 1 zweiter Gedankenstrich (Zugangsvermutung)** anwendbar bleibt!
-* **Art. 16–22 und ErwG 49, 51–52, 54:** Verhaltenskodizes (Art. 16, einschl. fortbestehendem
+* **Art. 16–22 und ErwG 54:** Verhaltenskodizes (Art. 16, einschl. fortbestehendem
   Altverweis „Artikel 5 bis 15“ in Art. 16 Abs. 1 Buchst. a), außergerichtliche Streitbeilegung
   (Art. 17), rasche und vorläufige gerichtliche Klagemöglichkeiten (Art. 18 Abs. 1; sowie
   historische Unterlassungsklagen-Ergänzung RL 98/27/EG in Art. 18 Abs. 2 im Vergleich zur
@@ -51,13 +51,15 @@ Modelliert:
   (`20020116` vs. `20020117`, striktes „vor dem 17. januar 2002“).
 * **DSA-Übergang und Streichung der Art. 12–15 (`EuLawLean.DSA.Haftung`-Brücke):**
   Stichtagsgrenze **17. 2. 2024** (`20240216` vs. `20240217` nach Art. 89 und Art. 93 Abs. 2
-  VO (EU) 2022/2065), 1:1-Umleitungstabelle nach Art. 89 Abs. 2 DSA (Art. 12 → Art. 4 DSA,
-  Art. 13 → Art. 5 DSA, Art. 14 → Art. 6 DSA, Art. 15 → Art. 8 DSA) sowie Nachweis der
-  materiellen Übergangsdivergenzen gegenüber den gestrichenen Art. 12–15 RL 2000/31/EG:
-  (a) neue verbraucherschutzrechtliche Anscheinshaftung nach Art. 6 Abs. 3 DSA, (b) neues
-  Good-Samaritan-Privileg nach Art. 7 DSA (nicht in der 1:1-Umleitung des Art. 89 Abs. 2),
-  (c) ersatzlose Streichung der allgemeinen mitgliedstaatlichen Ermächtigung des Art. 15 Abs. 2
-  RL 2000/31/EG innerhalb von Art. 8 DSA.
+  VO (EU) 2022/2065), 1:1-Umleitungstabelle nach Art. 89 Abs. 2 DSA (`umleitungArt89Abs2Dsa`:
+  Art. 12 → Art. 4 DSA, Art. 13 → Art. 5 DSA, Art. 14 → Art. 6 DSA, Art. 15 → Art. 8 DSA),
+  formaler Nachweis des konkreten Rechtsfolgenumschlags am Stichtag für die neu kodifizierte
+  verbraucherschutzrechtliche Plattform-Anscheinshaftung nach Art. 6 Abs. 3 DSA
+  (`historischesHostingPrivilegArt14Alt` vs. `DSA.haftungsausschlussArt6`) sowie Stichtags-Flag
+  (`art15Abs2ErmaechtigungBestehtFort`) für den Wegfall der allgemeinen mitgliedstaatlichen
+  Ermächtigung des Art. 15 Abs. 2 RL 2000/31/EG (Art. 8 DSA übernimmt nur Art. 15 Abs. 1;
+  selektive unionsrechtliche Einzelregeln des DSA wie Art. 10 und Art. 18 DSA werden hier nicht
+  gesondert modelliert).
 
 Lesarten (offene Auslegungsfragen im Normtext):
 * `LesartUmgehungErwg39`: Da ErwG 39 bestimmt, dass die Ausnahmen für reine E-Mail- und
@@ -65,13 +67,16 @@ Lesarten (offene Auslegungsfragen im Normtext):
   führen dürfen, im operativen Artikeltext aber kein ausdrücklicher Umgehungsvorbehalt steht,
   werden `.teleologischMitErwg39Sperre` (Umgehung versperrt die Ausnahme) und
   `.wortlautOhneUmgehungssperre` (reiner Wortlaut ohne Umgehungsprüfung) nebeneinander geführt.
-* `LesartZugangsvermutungEMail`: Wie wirkt Art. 11 Abs. 1 zweiter Gedankenstrich bei einem
-  reinen E-Mail-Vertrag, bei dem nach Art. 11 Abs. 3 keine Pflicht zur Eingangsbestätigung
-  besteht? `.giltFuerBestellungUndFreiwilligeBestaetigung` (direkter Wortlaut von Art. 11 Abs. 3:
-  Abs. 1 zweiter Gedankenstrich bleibt unberührt) vs. `.nurOhneGegenstandBeiFehlenderBestaetigung`
-  (praktische Reduktion hinsichtlich der entfallenden Pflicht-Empfangsbestätigung).
 
 Nicht modelliert:
+* **EuGH-Rechtsprechung zur „aktiven Rolle“ beim Hosting-Privileg (Art. 14 alt / Art. 6 DSA):**
+  Das vor dem 17. 2. 2024 zu Art. 14 RL 2000/31/EG entwickelte Ausschlusskriterium einer „aktiven
+  Rolle“ des Hosting-Anbieters (EuGH Rs. C-324/09 *L'Oréal/eBay*, verb. Rs. C-682/18 & C-683/18
+  *YouTube/Cyando*; vgl. auch ErwG 18 und ErwG 24 DSA) ist hier — ebenso wie in
+  `EuLawLean.DSA.Haftung` — bewusst nicht formalisiert.
+* **Eigenständige DSA-Neuregelungen außerhalb der 1:1-Umleitung:** Art. 7 DSA (Good-Samaritan-
+  Klausel, bereits in `EuLawLean.DSA.Haftung` modelliert) sowie selektive Auskunfts- und
+  Meldepflichten nach Art. 10 und Art. 18 DSA sind hier nicht gesondert nachgewiesen.
 * Nationales Vertragsabschlussrecht (Angebot, Annahme, Dissens, Anfechtung, BGB § 312i) sowie
   die kumulativen Fernabsatz-Informationspflichten und Button-Lösung der Verbraucherrechte-RL
   (RL 2011/83/EU, modelliert in `EuLawLean.Verbraucherrechte`).
@@ -369,7 +374,10 @@ def art10Abs1Und2PflichtGilt (l : LesartUmgehungErwg39)
 
 /-- Art. 10 Abs. 3 (Speicher- und Reproduzierbarkeit von Vertragsbestimmungen und AGB):
     **Weder B2B-abdingbar noch durch Art. 10 Abs. 4 bei reiner E-Mail-Kommunikation ausgeschlossen!**
-    Gilt stets (`.ja`) im Anwendungsbereich elektronischer Verträge. -/
+    Gilt stets (`.ja`) im Anwendungsbereich elektronischer Verträge.
+    Hinweis: Das zugehörige Lemma `art10_3_stets_zwingend` hält diese strukturelle Invarianz im
+    Modell fest und ergänzt den materiellen Vergleichsnachweis
+    `art10_und_art11_b2b_optout_und_reine_email_asymmetrie` (sowie `art10_eingehalten_beispiele`). -/
 def art10Abs3AgbSpeicherbarkeitGilt (_k : VertragsAbschlussKontextArt10Art11) : Ergebnis := .ja
 
 /-- Art. 11 Abs. 1 erster Gedankenstrich (unverzügliche elektronische Eingangsbestätigung) und
@@ -520,7 +528,13 @@ def umleitungArt89Abs2Dsa : GestrichenerArtikelArt12Bis15 → ZielArtikelDsaArt8
 
 /-- Historisches Hosting-Privileg nach dem **gestrichenen Art. 14 RL 2000/31/EG** (vor dem
     17. 2. 2024): kannte — anders als Art. 6 Abs. 3 DSA — keine kodifizierte
-    verbraucherschutzrechtliche Plattform-Anscheinshaftung. -/
+    verbraucherschutzrechtliche Plattform-Anscheinshaftung.
+    **Abgrenzung (bewusst nicht modelliert):** Das bereits unter Art. 14 RL 2000/31/EG geltende
+    EuGH-Ausschlusskriterium der „aktiven Rolle“ (EuGH Rs. C-324/09 *L'Oréal/eBay*, verb.
+    Rs. C-682/18 & C-683/18 *YouTube/Cyando*; vgl. auch ErwG 18 und ErwG 24 DSA) ist hier —
+    ebenso wie in `EuLawLean.DSA.Haftung` — bewusst nicht formalisiert; der Vergleich isoliert
+    damit bei einem ansonsten neutralen Hosting-Anbieter die neue Kodifizierung des Art. 6 Abs. 3
+    DSA. -/
 def historischesHostingPrivilegArt14Alt (h : DSA.Hosting) (a : DSA.Anspruch) : Ergebnis :=
   if h.nutzerUntersteht then .nein
   else
@@ -628,9 +642,10 @@ theorem art10_und_art11_b2b_optout_und_reine_email_asymmetrie :
     art10Abs1Und2PflichtGilt .wortlautOhneUmgehungssperre reineEMailB2CUmgehung = .nein := by
   decide
 
-/-- Art. 10 Abs. 3 Allgemeinsatz: Die Pflicht zur speicher- und reproduzierbaren Bereitstellung
-    der Vertragsbestimmungen und AGB gilt unabhängig von B2B-Opt-out und reiner
-    E-Mail-Kommunikation stets (`.ja`). -/
+/-- Strukturelles Invarianzlemma zu Art. 10 Abs. 3 (ergänzend zum materiellen Vergleichsnachweis
+    `art10_und_art11_b2b_optout_und_reine_email_asymmetrie` und zu `art10_eingehalten_beispiele`):
+    Die modellierte Pflicht zur speicher- und reproduzierbaren Bereitstellung der AGB hängt weder
+    von einem B2B-Opt-out noch von reiner E-Mail-Kommunikation ab und liefert stets `.ja`. -/
 theorem art10_3_stets_zwingend (k : VertragsAbschlussKontextArt10Art11) :
     art10Abs3AgbSpeicherbarkeitGilt k = .ja := rfl
 
@@ -656,9 +671,10 @@ theorem art10_eingehalten_beispiele :
       ⟨b2cReineEMail, some true, true, true, some false⟩ = .nein := by
   decide
 
-/-- Art. 11 Abs. 3 Allgemeinsatz: Die Zugangsvermutung nach Art. 11 Abs. 1 zweiter Gedankenstrich
-    ist gegenüber dem Wechsel auf reine E-Mail-Kommunikation vollständig invariant (sie hängt
-    allein von einer wirksamen B2B-Abbedingung ab). -/
+/-- Strukturelles Invarianzlemma zu Art. 11 Abs. 3 (ergänzend zum materiellen Vergleichsnachweis
+    `art10_und_art11_b2b_optout_und_reine_email_asymmetrie`): Die modellierte Zugangsvermutung nach
+    Art. 11 Abs. 1 zweiter Gedankenstrich ist gegenüber dem Wechsel auf reine E-Mail-Kommunikation
+    invariant und hängt allein von einer wirksamen B2B-Abbedingung ab. -/
 theorem art11_1_zugangsvermutung_invariant_gegenueber_reiner_email
     (k : VertragsAbschlussKontextArt10Art11) (emailFlag : Bool) :
     art11Abs1ZugangsvermutungGilt
@@ -690,11 +706,18 @@ theorem art17_bis_22_durchsetzung_und_beidseitige_fristgrenzen :
         anwendbar; die 1:1-Umleitung des Art. 89 Abs. 2 DSA lenkt Bezugnahmen (wie Art. 16
         Abs. 1 Buchst. a RL 2000/31/EG) auf Art. 4, 5, 6 und 8 DSA um.
     * **Konkreter Haftungsumschlag am Stichtag `20240216` → `20240217`:**
-      Eine ahnungslose Fernabsatz-Online-Plattform, die beim Durchschnittsverbraucher den
-      Eindruck eines eigenen Angebots erweckt (`eindruckEigenesAngebot := .ja`), war bei
-      verbraucherschutzrechtlicher Haftung unter dem gestrichenen Art. 14 RL 2000/31/EG am
-      `20240216` noch privilegiert (`.ja`), verliert das Privileg jedoch ab `20240217` über
-      **Art. 6 Abs. 3 DSA** (`EuLawLean.DSA.haftungsausschlussArt6` → `.nein`)!
+      Eine ahnungslose, im Übrigen neutrale Fernabsatz-Online-Plattform, die beim
+      Durchschnittsverbraucher den Eindruck eines eigenen Angebots erweckt
+      (`eindruckEigenesAngebot := .ja`), war bei verbraucherschutzrechtlicher Haftung unter dem
+      gestrichenen Art. 14 RL 2000/31/EG am `20240216` noch privilegiert (`.ja`), verliert das
+      Privileg jedoch ab `20240217` über **Art. 6 Abs. 3 DSA**
+      (`EuLawLean.DSA.haftungsausschlussArt6` → `.nein`).
+      **Hinweis zur aktiven Rolle:** Das schon vor dem `20240217` unter Art. 14 RL 2000/31/EG
+      geltende EuGH-Ausschlusskriterium der „aktiven Rolle“ (*L'Oréal/eBay* Rs. C-324/09,
+      *YouTube/Cyando* verb. Rs. C-682/18 & C-683/18; vgl. ErwG 18 und ErwG 24 DSA) ist hier —
+      wie in `EuLawLean.DSA.Haftung` — bewusst nicht modelliert; das Theorem setzt daher einen
+      neutralen Hosting-Dienst (`DSA.ahnungslos`) voraus und isoliert präzise die neu kodifizierte
+      Anscheinshaftung des Art. 6 Abs. 3 DSA.
     * Zudem verknüpft die Brücke direkt `DSA.haftungsausschlussArt4` und
       `DSA.haftungsausschlussArt5` für die umgeleiteten Durchleitungs- und Caching-Tatbestände. -/
 theorem dsa_art89_stichtag_20240216_vs_20240217_und_haftungsumschlag :

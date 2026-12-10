@@ -29,7 +29,7 @@ Modelliert:
   geldwertem Einsatz, einschließlich der **Gegenausnahme nach ErwG 16** für verkaufsfördernde
   Preisausschreiben und Gewinnspiele ohne eigenständigen Geldeinsatz, die Art. 6 Buchst. d
   unterfallen) sowie kulturelle und sprachliche Vielfalt (Abs. 6).
-* **Art. 2 Buchst. a–e und h sowie ErwG 17–21:** Begriff des Dienstes der Informationsgesellschaft
+* **Art. 2 Buchst. a–e und h sowie ErwG 17–19:** Begriff des Dienstes der Informationsgesellschaft
   (Verweis auf Art. 1 Nr. 2 RL 98/34/EG i. d. F. RL 98/48/EG, heute Art. 1 Abs. 1 Buchst. b
   RL (EU) 2015/1535: wirtschaftliche Tätigkeit in der Regel gegen Entgelt, Fernabsatz,
   elektronisch, auf individuellen Abruf; Abgrenzung zu Rundfunk, Offline-Tätigkeiten, rein
@@ -42,47 +42,65 @@ Modelliert:
   `LesartDualUse.erwg17NichtUeberwiegend`) sowie der **koordinierte Bereich** (Art. 2 Buchst. h
   Ziff. i und ii: Online-Aufnahme- und -Ausübungsanforderungen vs. Waren als solche,
   Warenlieferung und Offline-Dienste).
-* **Art. 3 Abs. 1–3, Anhang (8 Ausnahmebereiche) sowie ErwG 22–23, 55–57:**
+* **Art. 3 Abs. 1–3, Anhang (8 Ausnahmebereiche) sowie ErwG 23, 55–57:**
   Herkunftslandprinzip (Aufsichtspflicht des Niederlassungsstaats nach Abs. 1 und
-  Beschränkungsverbot des Bestimmungsstaats nach Abs. 2), vollständiger Katalog der acht
-  Ausnahmen im Anhang nach Art. 3 Abs. 3 (die **sowohl Abs. 1 als auch Abs. 2** ausschließen),
-  Umgehungs- und Missbrauchsvorbehalt nach ErwG 57 sowie **direkte Cross-Act-Brücke zu
-  `EuLawLean.RomI`** (Anhang Gedankenstrich 5 „Freiheit der Rechtswahl“ ↔ Art. 3 Rom-I-VO;
-  Anhang Gedankenstrich 6 „vertragliche Schuldverhältnisse in bezug auf Verbraucherverträge“ ↔
-  Art. 6 Abs. 1–2 Rom-I-VO samt Günstigkeitsvergleich).
-* **Art. 3 Abs. 4–6 sowie ErwG 24–26:** Streng kumulative materielle und verfahrensrechtliche
-  Voraussetzungen für Abweichungen des Bestimmungsmitgliedstaats (Schutzzielkatalog Buchst. a
-  Ziff. i, konkreter Dienst und Beeinträchtigung oder ernsthafte und schwerwiegende Gefahr
-  Ziff. ii, Verhältnismäßigkeit Ziff. iii; vorherige Aufforderung an den Herkunftsmitgliedstaat
-  und Unterrichtung von Kommission und Herkunftsmitgliedstaat nach Buchst. b; Privilegierung von
+  Beschränkungsverbot des Bestimmungsstaats nach Abs. 2; unmittelbar verbindliche sachrechtliche
+  Korrekturwirkung nach EuGH *eDate Advertising*, verb. Rs. C-509/09 & C-161/10 Tenor Nr. 2),
+  vollständiger Katalog der acht Ausnahmen im Anhang nach Art. 3 Abs. 3 (die **sowohl Abs. 1 als
+  auch Abs. 2** ausschließen), Umgehungs- und Missbrauchsvorbehalt nach ErwG 57 sowie **direkte
+  Cross-Act-Brücke zu `EuLawLean.RomI`** (Anhang Gedankenstrich 5 „Freiheit der Rechtswahl“ ↔
+  Art. 3 Rom-I-VO; Anhang Gedankenstrich 6 „vertragliche Schuldverhältnisse in bezug auf
+  Verbraucherverträge“ — Sprachfassungshinweis: die englische ABl.- und Konsolidierungsfassung
+  druckt wörtlich den Tippfehler `"contractual obligations concerning consumer contacts"` statt
+  `"consumer contracts"`, vgl. EN ErwG 55, DE „Verbraucherverträge“, FR „contrats conclus par les
+  consommateurs“ — ↔ Art. 6 Abs. 1–2 Rom-I-VO samt Günstigkeitsvergleich).
+* **Art. 3 Abs. 4–6:** Streng kumulative materielle und verfahrensrechtliche Voraussetzungen für
+  Abweichungen des Bestimmungsmitgliedstaats (Schutzzielkatalog Buchst. a Ziff. i, konkreter
+  Dienst und Beeinträchtigung oder ernsthafte und schwerwiegende Gefahr Ziff. ii,
+  Verhältnismäßigkeit Ziff. iii; vorherige Aufforderung an den Herkunftsmitgliedstaat und
+  Unterrichtung von Kommission und Herkunftsmitgliedstaat nach Buchst. b; Privilegierung von
   Gerichts- und strafrechtlichen Ermittlungsverfahren; Dringlichkeitsabweichung nach Abs. 5 mit
-  unverzüglicher Ex-post-Mitteilung samt Dringlichkeitsbegründung; Kommissionsprüfung und
-  Einstellungsaufforderung nach Abs. 6) einschließlich der Rechtsprechung des **EuGH (Große
-  Kammer), Rs. C-376/22 (*Google Ireland, Meta Platforms Ireland, TikTok*)** zur Unzulässigkeit
-  generell-abstrakter nationaler Plattformgesetze unter Art. 3 Abs. 4.
+  unverzüglicher Ex-post-Mitteilung samt Dringlichkeitsbegründung; nicht-konstitutive
+  Kommissionsprüfung und Einstellungsaufforderung nach Abs. 6 — „Unbeschadet der Möglichkeit des
+  Mitgliedstaates, die betreffenden Maßnahmen durchzuführen“) unter unmittelbarer Umsetzung der
+  verbindlichen Rechtsprechung des **EuGH (Große Kammer), Rs. C-376/22 (*Google Ireland, Meta
+  Platforms Ireland, TikTok*)**, bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024,
+  zur Unzulässigkeit generell-abstrakter nationaler Plattformgesetze unter Art. 3 Abs. 4.
 
 Lesarten (offene Auslegungsfragen im Normtext):
 * `LesartDualUseECommerce`: Da Art. 2 Buchst. e RL 2000/31/EG keinen Dual-Use-Erwägungsgrund wie
   ErwG 17 RL 2011/83/EU enthält, werden beide Auslegungslinien — `.gruberGeringfuegig` (EuGH
   Rs. C-464/01 *Gruber*) und `.nichtUeberwiegendAnalogErwg17` (Übertragung von ErwG 17
   RL 2011/83/EU / EuGH Rs. C-570/21 *YYY*) — nebeneinander modelliert.
-* `LesartArt3Abs2IPR`: Verhältnis von Art. 1 Abs. 4 und ErwG 23 zu Art. 3 Abs. 2:
-  `.sachrechtlichesKorrektiv` (gefestigte EuGH-Linie *eDate Advertising*, C-509/09 & C-161/10:
-  Art. 3 Abs. 2 ist keine IPR-Kollisionsnorm, begrenzt aber strengere Anforderungen des nach IPR
-  berufenen Sachrechts) vs. `.nurOeffentlichRechtlich` (enge historische Lesart ohne
-  sachrechtliche Schranke im Privatrecht).
-* `LesartArt3Abs4Massnahmentyp`: Reichweite von „im Hinblick auf einen bestimmten Dienst der
-  Informationsgesellschaft“ in Art. 3 Abs. 4: `.eughC376_22NurEinzelfall` (EuGH Große Kammer
-  Rs. C-376/22 *Google Ireland u. a.*: generell-abstrakte nationale Gesetze für eine Kategorie von
-  Diensten sind ausgeschlossen) vs. `.auchGenerellAbstrakt` (vor C-376/22 vertretene nationale
-  Position, etwa zum österreichischen KoPl-G).
 * `LesartVerbraucherVertragAnhang`: Reichweite von Anhang Gedankenstrich 6 („vertragliche
-  Schuldverhältnisse in bezug auf Verbraucherverträge“) bei vorvertraglichen Informationen über
-  wesentliche Vertragsmerkmale: `.weitMitErwg56` (ErwG 56: umfasst auch kaufentscheidende
-  vorvertragliche Informationen über wesentliche Vertragselemente) vs. `.engNurVertragspflichten`
-  (strenger Wortlaut des Anhangs, der nur vertragliche Schuldverhältnisse nennt).
+  Schuldverhältnisse in bezug auf Verbraucherverträge“; EN-Textbefund: Tippfehler
+  `"consumer contacts"` statt `"consumer contracts"`, vgl. EN ErwG 55, DE „Verbraucherverträge“,
+  FR „contrats conclus par les consommateurs“) bei vorvertraglichen Informationen über wesentliche
+  Vertragsmerkmale: `.weitMitErwg56` (ErwG 56: umfasst auch kaufentscheidende vorvertragliche
+  Informationen über wesentliche Vertragselemente) vs. `.engNurVertragspflichten` (strenger
+  Wortlaut des Anhangs, der nur vertragliche Schuldverhältnisse nennt).
+
+Hinweis zu EuGH-geklärten Fragen (keine gleichrangigen Lesarten):
+* **Art. 1 Abs. 4 / Art. 3 Abs. 2 (IPR-Verhältnis):** Durch EuGH *eDate Advertising* (verb.
+  Rs. C-509/09 & C-161/10, Tenor Nr. 2) verbindlich geklärt — Art. 3 Abs. 2 ist keine
+  IPR-Kollisionsnorm, wirkt aber unmittelbar als sachrechtliches Korrektiv (`Günstigkeitsvergleich`)
+  in `herkunftslandFreiverkehrSperrtArt3Abs2`. Die verworfene enge Lesart ohne privatrechtliche
+  Korrekturwirkung steht ausschließlich als historische Vergleichsfunktion
+  `herkunftslandFreiverkehrSperrtArt3Abs2VerworfenNurOeffentlichRechtlich`.
+* **Art. 3 Abs. 4 (Maßnahmentyp):** Durch EuGH (Große Kammer), Rs. C-376/22 (*Google Ireland, Meta
+  Platforms Ireland, TikTok*), bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024,
+  verbindlich geklärt — generell-abstrakte nationale Gesetze (wie das öKoPl-G) sind unter
+  Art. 3 Abs. 4 stets unzulässig (`pruefeAbweichungArt3Abs4`). Die verworfene weite Wortlautlesart
+  steht ausschließlich als Vergleichsfunktion
+  `pruefeAbweichungArt3Abs4VerworfenAuchGenerellAbstrakt` zur Dokumentation der Text-vs.-EuGH-
+  Transparenzspannung.
 
 Nicht modelliert:
+* **Gemischte Dienste (EuGH-Abgrenzung zur Hauptdienstleistung):** Die Einzelfallabgrenzung bei
+  gemischten Plattform- und Offline-Diensten nach EuGH Rs. C-434/15 (*Asociación Profesional Elite
+  Taxi*) und Rs. C-390/18 (*Airbnb Ireland*) — also ob ein elektronischer Vermittlungsdienst
+  integraler Bestandteil einer anderweitigen Hauptdienstleistung (z. B. im Verkehrsbereich) ist —
+  ist im ISS-Prädikat (`istDienstDerInformationsgesellschaft`) bewusst nicht formalisiert.
 * Nationales Steuer-, Kartell-, Berufs-, Glücksspiel-, Straf- und Zivilprozessrecht sowie die
   materielle Einzelprüfung von Datenschutzrecht (DSGVO / ePrivacy-RL) und Sekundärrechtsakten
   im Anhang (Urheberrecht, E-Geld-RL 2009/110/EG, OGAW-RL 2009/65/EG, Solvency II RL 2009/138/EG).
@@ -404,7 +422,11 @@ structure InformationsgesellschaftsDienstLage where
 deriving DecidableEq, Repr
 
 /-- Art. 2 Buchst. a i. V. m. ErwG 17–18: Handelt es sich um einen Dienst der
-    Informationsgesellschaft? -/
+    Informationsgesellschaft?
+    Hinweis: Die EuGH-Abgrenzung bei gemischten Diensten (Rs. C-434/15 *Asociación Profesional
+    Elite Taxi*, Rs. C-390/18 *Airbnb Ireland*: Gesamtwertung, ob der elektronische Dienst
+    integraler Bestandteil einer Offline-Hauptdienstleistung ist) ist nicht formalisiert; sie ist
+    ggf. vorgelagert bei der Einordnung von `kategorie` zu berücksichtigen. -/
 def istDienstDerInformationsgesellschaft (l : InformationsgesellschaftsDienstLage) : Ergebnis :=
   match l.kategorie with
   | .rundfunkOderFernsehen
@@ -529,13 +551,12 @@ def istAusgeschlossenArt1Abs5 : SachbereichArt1Abs5 → Ergebnis
   | .notarielleTaetigkeit verbindung => optionBoolZuErgebnis verbindung
   | .gerichtlicheVertretung => .ja
   | .gluecksspielOderGewinnspiel einsatz nurVerkaufsfoerderung =>
-    match nurVerkaufsfoerderung with
-    | some true => .nein
-    | some false => optionBoolZuErgebnis einsatz
-    | none =>
-      match einsatz with
-      | some false => .nein
-      | _ => .offen
+    match einsatz, nurVerkaufsfoerderung with
+    | some true, some true => .offen
+    | _, some true => .nein
+    | _, some false => optionBoolZuErgebnis einsatz
+    | some false, none => .nein
+    | _, none => .offen
 
 /-- Gesamte sachliche und räumliche Eröffnung des Anwendungsbereichs der RL 2000/31/EG
     (Art. 1 Abs. 1, Abs. 5, Art. 2 Buchst. a und c, ErwG 58). -/
@@ -609,7 +630,10 @@ inductive AnhangAusnahmeArt3Abs3 where
   /-- Gedankenstrich 5: Freiheit der Rechtswahl für Vertragsparteien (↔ Art. 3 Rom-I-VO). -/
   | freiheitDerRechtswahl
   /-- Gedankenstrich 6: Vertragliche Schuldverhältnisse in Bezug auf Verbraucherverträge
-      (↔ Art. 6 Rom-I-VO, ErwG 55–56). -/
+      (↔ Art. 6 Rom-I-VO, ErwG 55–56; Sprachfassungshinweis: die englische ABl.- und
+      Konsolidierungsfassung druckt wörtlich den Tippfehler `"contractual obligations concerning
+      consumer contacts"` statt `"consumer contracts"`, vgl. EN ErwG 55, DE „Verbraucherverträge“,
+      FR „contrats conclus par les consommateurs“). -/
   | verbrauchervertragSchuldverhaeltnis
   /-- Gedankenstrich 6 (Grenzfall ErwG 56): Vorvertragliche Informationen über wesentliche
       Elemente des Verbrauchervertrags mit bestimmendem Einfluss auf die Abschlussentscheidung. -/
@@ -623,7 +647,11 @@ inductive AnhangAusnahmeArt3Abs3 where
 deriving DecidableEq, Repr
 
 /-- Lesart zu Anhang Gedankenstrich 6 bei vorvertraglichen wesentlichen Informationen
-    (Spannungsfeld zwischen knappem Anhang-Wortlaut und ErwG 56). -/
+    (Spannungsfeld zwischen knappem Anhang-Wortlaut und ErwG 56).
+    Sprachfassungshinweis (Anhang Gedankenstrich 6): Die englische Amtsblatt- und
+    Konsolidierungsfassung enthält wörtlich den Tippfehler `"contractual obligations concerning
+    consumer contacts"` (statt `"consumer contracts"`, vgl. EN ErwG 55, DE „Verbraucherverträge“,
+    FR „contrats conclus par les consommateurs“). -/
 inductive LesartVerbraucherVertragAnhang where
   /-- Standardlesart nach ErwG 56: Auch vorvertragliche Informationen über wesentliche
       Vertragselemente und Verbraucherrechte fallen unter die Ausnahme. -/
@@ -648,18 +676,6 @@ def greiftAnhangAusnahmeArt3Abs3 (l : LesartVerbraucherVertragAnhang) :
     | .engNurVertragspflichten => .nein
   | .immobilienFormgueltigkeit zwingend => optionBoolZuErgebnis zwingend
   | .zulaessigkeitUnaufgeforderteEMail => .ja
-
-/-- Lesart zum Verhältnis zwischen Art. 1 Abs. 4 / ErwG 23 und Art. 3 Abs. 2 (Herkunftslandprinzip
-    vs. Internationales Privatrecht). -/
-inductive LesartArt3Abs2IPR where
-  /-- Gefestigte EuGH-Rechtsprechung (*eDate Advertising*, verb. Rs. C-509/09 und C-161/10):
-      Art. 3 Abs. 2 ist keine Kollisionsnorm, wirkt aber als sachrechtliches Korrektiv
-      (Günstigkeitsbegrenzung gegen strengere Anforderungen des nach IPR berufenen Rechts). -/
-  | sachrechtlichesKorrektiv
-  /-- Enge Lesart: Art. 3 Abs. 2 greift nicht in privatrechtliche Sachnormen ein, die über IPR
-      berufen werden. -/
-  | nurOeffentlichRechtlich
-deriving DecidableEq, Repr
 
 /-- Umgehungs- und Missbrauchslage nach ErwG 57 (*Centros*/*TV10*-Gedanke). -/
 structure UmgehungslageErwg57 where
@@ -703,28 +719,41 @@ def herkunftsstaatAufsichtspflichtArt3Abs1
     ergebnisUnd (richtlinieAnwendbar h.anwendung)
       (ergebnisNicht (greiftAnhangAusnahmeArt3Abs3 lAnhang h.anhangAusnahme))
 
-/-- Art. 3 Abs. 2 und Abs. 3: Sperrt das Herkunftslandprinzip (vorbehaltlich einer wirksamen
+/-- Art. 3 Abs. 2 und Abs. 3 (verbindliche EuGH-Linie *eDate Advertising*, verb. Rs. C-509/09
+    und C-161/10, Tenor Nr. 2): Sperrt das Herkunftslandprinzip (vorbehaltlich einer wirksamen
     Abweichung nach Art. 3 Abs. 4–5) beschränkende Vorschriften des Bestimmungsmitgliedstaats?
     * Nur bei grenzüberschreitendem Dienst aus einem *anderen* EU-Mitgliedstaat (`herkunftsMS ≠
       bestimmungsMS`).
     * Drittlandsanbieter genießen keinen Schutz nach Art. 3 Abs. 2 (ErwG 58).
     * Nicht im koordinierten Bereich oder im Anhang → `.nein`.
-    * Umgehung nach ErwG 57 hebt den Schutz auf. -/
+    * Umgehung nach ErwG 57 hebt den Schutz auf.
+    * Auch über das IPR berufene privatrechtliche Sachnormen (`istUeberIPRBerufenePrivatrechtsnorm`)
+      unterliegen nach *eDate Advertising* dem sachrechtlichen Korrektiv (Günstigkeitsvergleich:
+      keine strengeren Anforderungen als im Niederlassungsstaat), soweit keine Ausnahme im Anhang
+      greift. -/
 def herkunftslandFreiverkehrSperrtArt3Abs2
-    (lAnhang : LesartVerbraucherVertragAnhang) (lIpr : LesartArt3Abs2IPR)
-    (h : HerkunftslandLageArt3) : Ergebnis :=
+    (lAnhang : LesartVerbraucherVertragAnhang) (h : HerkunftslandLageArt3) : Ergebnis :=
   if !imKoordiniertenBereichArt2h h.anforderung then .nein
   else
     match h.anwendung.niederlassung.territorium with
     | .drittland _ => .nein
     | .mitgliedstaat herkunftsMS =>
       if herkunftsMS == h.bestimmungsMS then .nein
-      else if h.istUeberIPRBerufenePrivatrechtsnorm && lIpr == .nurOeffentlichRechtlich then .nein
       else
         ergebnisUnd (richtlinieAnwendbar h.anwendung)
           (ergebnisUnd
             (ergebnisNicht (greiftAnhangAusnahmeArt3Abs3 lAnhang h.anhangAusnahme))
             (ergebnisNicht (umgehungNachErwg57 h.umgehung)))
+
+/-- Vom EuGH (*eDate Advertising*, verb. Rs. C-509/09 und C-161/10, Tenor Nr. 2) **verworfene**
+    historische Vergleichslesart zu Art. 1 Abs. 4 / Art. 3 Abs. 2: hätte Art. 3 Abs. 2 rein auf
+    öffentlich-rechtliche Beschränkungen begrenzt und über das IPR berufene privatrechtliche
+    Sachnormen pauschal ausgenommen. Dient ausschließlich zur Dokumentation der Spannung zwischen
+    Art. 1 Abs. 4 und der verbindlichen *eDate*-Korrektur (keine gleichrangige Auslegungslesart). -/
+def herkunftslandFreiverkehrSperrtArt3Abs2VerworfenNurOeffentlichRechtlich
+    (lAnhang : LesartVerbraucherVertragAnhang) (h : HerkunftslandLageArt3) : Ergebnis :=
+  if h.istUeberIPRBerufenePrivatrechtsnorm then .nein
+  else herkunftslandFreiverkehrSperrtArt3Abs2 lAnhang h
 
 /-! ### Cross-Act-Brücke zu `EuLawLean.RomI` (Anhang Gedankenstriche 5 und 6) -/
 
@@ -762,8 +791,9 @@ inductive SchutzzielArt3Abs4 where
   | sonstigesZiel
 deriving DecidableEq, Repr
 
-/-- Art der beschränkenden nationalen Maßnahme im Hinblick auf EuGH Große Kammer,
-    Rs. C-376/22 (*Google Ireland, Meta Platforms Ireland, TikTok*). -/
+/-- Art der beschränkenden nationalen Maßnahme im Hinblick auf die verbindliche Rechtsprechung
+    des EuGH (Große Kammer, Rs. C-376/22 *Google Ireland, Meta Platforms Ireland, TikTok*,
+    bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024). -/
 inductive MassnahmentypArt3Abs4 where
   /-- Individuell-konkrete Maßnahme gegen einen bestimmten, einzeln bezeichneten Dienst der
       Informationsgesellschaft. -/
@@ -771,17 +801,6 @@ inductive MassnahmentypArt3Abs4 where
   /-- Generell-abstrakte nationale Regelung (z. B. allgemeines Plattformgesetz wie das
       österreichische KoPl-G), die eine allgemein umschriebene Kategorie von Diensten erfasst. -/
   | generellAbstraktesGesetzFuerKategorie
-deriving DecidableEq, Repr
-
-/-- Lesart zur Zulässigkeit generell-abstrakter nationaler Gesetze unter Art. 3 Abs. 4. -/
-inductive LesartArt3Abs4Massnahmentyp where
-  /-- Verbindliche EuGH-Rechtsprechung (Große Kammer, Rs. C-376/22 *Google Ireland u. a.*):
-      Art. 3 Abs. 4 deckt ausschließlich individuell-konkrete Maßnahmen gegen einen bestimmten
-      Dienst ab; generell-abstrakte Kategoriegesetze sind stets unzulässig. -/
-  | eughC376_22NurEinzelfall
-  /-- Vor C-376/22 vertretene weite nationale Lesart, die auch generell-abstrakte Gesetze für
-      Kategorien von Diensten zulassen wollte. -/
-  | auchGenerellAbstrakt
 deriving DecidableEq, Repr
 
 /-- Verfahrenskontext der Maßnahme im Hinblick auf Art. 3 Abs. 4 Buchst. b und Abs. 5. -/
@@ -826,18 +845,23 @@ structure AbweichungLageArt3Abs4 where
   /-- Abs. 5 Satz 2: Maßnahme so bald wie möglich mit Dringlichkeitsbegründung an Kommission und
       Herkunfts-MS mitgeteilt? -/
   dringlichkeitExPostMitBegruendungMitgeteilt : Option Bool
-  /-- Abs. 6: Hat die Kommission die Unvereinbarkeit mit dem Unionsrecht festgestellt und zur
-      Abstandnahme bzw. unverzüglichen Einstellung aufgefordert? -/
+  /-- Abs. 6 (nicht-konstitutive Kommissionsprüfung): Hat die Kommission die Unvereinbarkeit mit
+      dem Unionsrecht festgestellt und den Mitgliedstaat zur Abstandnahme bzw. unverzüglichen
+      Einstellung aufgefordert? Wirkt nach Art. 3 Abs. 6 („Unbeschadet der Möglichkeit des
+      Mitgliedstaates, die betreffenden Maßnahmen durchzuführen“) **nicht** als konstitutives
+      Rechtsverbot (Auslöser für ggf. nachfolgendes Vertragsverletzungsverfahren nach Art. 258
+      AEUV). -/
   kommissionStelltUnvereinbarkeitFest : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 3 Abs. 4 Buchst. a: Materielle Voraussetzungen der Abweichungsmaßnahme. -/
-def abweichungMateriellZulaessigArt3Abs4a
-    (l : LesartArt3Abs4Massnahmentyp) (a : AbweichungLageArt3Abs4) : Ergebnis :=
-  let typOk : Ergebnis := match a.massnahmentyp, l with
-    | .individuellKonkretBestimmterDienst, _ => .ja
-    | .generellAbstraktesGesetzFuerKategorie, .eughC376_22NurEinzelfall => .nein
-    | .generellAbstraktesGesetzFuerKategorie, .auchGenerellAbstrakt => .ja
+/-- Art. 3 Abs. 4 Buchst. a (verbindliche EuGH-Linie Große Kammer Rs. C-376/22 *Google Ireland,
+    Meta, TikTok*, bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024):
+    Materielle Voraussetzungen der Abweichungsmaßnahme. Generell-abstrakte nationale Gesetze für
+    Kategorien von Diensten sind stets unzulässig (`.nein`). -/
+def abweichungMateriellZulaessigArt3Abs4a (a : AbweichungLageArt3Abs4) : Ergebnis :=
+  let typOk : Ergebnis := match a.massnahmentyp with
+    | .individuellKonkretBestimmterDienst => .ja
+    | .generellAbstraktesGesetzFuerKategorie => .nein
   let zielOk : Ergebnis := match a.schutzziel with
     | .sonstigesZiel => .nein
     | _ => .ja
@@ -858,13 +882,52 @@ def abweichungVerfahrenZulaessigArt3Abs4bAbs5 (a : AbweichungLageArt3Abs4) : Erg
     ergebnisUnd (optionBoolZuErgebnis a.dringlichkeitVorliegend)
       (optionBoolZuErgebnis a.dringlichkeitExPostMitBegruendungMitgeteilt)
 
-/-- Art. 3 Abs. 4–6 gesamt: Ist die Abweichung von Art. 3 Abs. 2 zulässig (einschließlich
-    bindender Kommissionsaufforderung zur Abstandnahme/Einstellung nach Abs. 6)? -/
-def abweichungZulaessigArt3Abs4Bis6
-    (l : LesartArt3Abs4Massnahmentyp) (a : AbweichungLageArt3Abs4) : Ergebnis :=
-  ergebnisUnd (abweichungMateriellZulaessigArt3Abs4a l a)
-    (ergebnisUnd (abweichungVerfahrenZulaessigArt3Abs4bAbs5 a)
-      (optionBoolNichtZuErgebnis a.kommissionStelltUnvereinbarkeitFest))
+/-- Art. 3 Abs. 4–5 gesamt (verbindliche EuGH-Linie Große Kammer Rs. C-376/22 *Google Ireland,
+    Meta, TikTok*, bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024):
+    Bestimmt die Rechtmäßigkeit der mitgliedstaatlichen Abweichungsmaßnahme allein nach Art. 3
+    Abs. 4 und Abs. 5. Eine Kommissionsaufforderung nach Art. 3 Abs. 6 wirkt nicht konstitutiv
+    auf die Rechtmäßigkeit nach Abs. 4–5 (vgl. `bewertungUnterEinbezugArt3Abs6`). -/
+def pruefeAbweichungArt3Abs4 (a : AbweichungLageArt3Abs4) : Ergebnis :=
+  ergebnisUnd (abweichungMateriellZulaessigArt3Abs4a a)
+    (abweichungVerfahrenZulaessigArt3Abs4bAbs5 a)
+
+/-- Art. 3 Abs. 6 (nicht-konstitutive Kommissionsprüfung): Ergänzende Gesamtbewertung unter
+    Einbezug einer etwaigen Kommissionsaufforderung nach Art. 3 Abs. 6.
+    Da Art. 3 Abs. 6 ausdrücklich „Unbeschadet der Möglichkeit des Mitgliedstaates, die
+    betreffenden Maßnahmen durchzuführen“ gilt und lediglich eine Aufforderung zur Abstandnahme
+    oder Einstellung begründet (ggf. Vorstufe eines Vertragsverletzungsverfahrens nach Art. 258
+    AEUV), überschreibt eine negative Kommissionsstellungnahme (`some true`) ein nach Art. 3
+    Abs. 4–5 rechtmäßiges Ergebnis **niemals** zu `.nein`, sondern belässt die Bewertung ehrlich
+    als `.offen` (streitig / beanstandet). -/
+def bewertungUnterEinbezugArt3Abs6 (a : AbweichungLageArt3Abs4) : Ergebnis :=
+  match pruefeAbweichungArt3Abs4 a with
+  | .nein => .nein
+  | .offen => .offen
+  | .ja =>
+    match a.kommissionStelltUnvereinbarkeitFest with
+    | some false => .ja
+    | some true => .offen
+    | none => .offen
+
+/-- Vom EuGH (Große Kammer, Rs. C-376/22 *Google Ireland, Meta, TikTok*, bestätigt durch verb.
+    Rs. C-662/22 & C-667/22 vom 30. 5. 2024) **verworfene** weite Wortlautlesart zu Art. 3 Abs. 4:
+    Prüft die materiellen und verfahrensrechtlichen Voraussetzungen von Art. 3 Abs. 4–5 ohne die
+    Einzelfall-Sperre gegen generell-abstrakte Kategoriegesetze (z. B. öKoPl-G), weil der
+    Richtlinientext („im Hinblick auf einen bestimmten Dienst der Informationsgesellschaft“)
+    generell-abstrakte Maßnahmen nicht ausdrücklich benennt.
+    Dient ausschließlich dem historischen Vergleich und der Dokumentation der Text-vs.-EuGH-
+    Transparenzspannung (keine gleichrangige Auslegungslesart). -/
+def pruefeAbweichungArt3Abs4VerworfenAuchGenerellAbstrakt
+    (a : AbweichungLageArt3Abs4) : Ergebnis :=
+  let zielOk : Ergebnis := match a.schutzziel with
+    | .sonstigesZiel => .nein
+    | _ => .ja
+  let materiellOhneEinzelfallSperre : Ergebnis :=
+    ergebnisUnd zielOk
+      (ergebnisUnd (optionBoolZuErgebnis a.erforderlich)
+        (ergebnisUnd (optionBoolZuErgebnis a.beeintraechtigungOderErnsthafteGefahr)
+          (optionBoolZuErgebnis a.verhaeltnismaessig)))
+  ergebnisUnd materiellOhneEinzelfallSperre (abweichungVerfahrenZulaessigArt3Abs4bAbs5 a)
 
 /-! ## Beispiele und Beweise -/
 
@@ -962,9 +1025,11 @@ theorem art1_5_bereichsausnahmen_und_erwg16_gegenausnahme :
     istAusgeschlossenArt1Abs5 (.notarielleTaetigkeit (some false)) = .nein ∧
     istAusgeschlossenArt1Abs5 (.notarielleTaetigkeit none) = .offen ∧
     -- Glücksspiel mit geldwertem Einsatz -> ausgeschlossen; verkaufsförderndes Gewinnspiel ohne
-    -- eigenständigen Einsatz (ErwG 16) -> NICHT ausgeschlossen (fällt unter Art. 6 Buchst. d):
+    -- eigenständigen Einsatz (ErwG 16) -> NICHT ausgeschlossen (fällt unter Art. 6 Buchst. d);
+    -- widersprüchliche gleichzeitige Bejahung beider Merkmale -> ehrlich .offen:
     istAusgeschlossenArt1Abs5 (.gluecksspielOderGewinnspiel (some true) (some false)) = .ja ∧
-    istAusgeschlossenArt1Abs5 (.gluecksspielOderGewinnspiel (some true) (some true)) = .nein ∧
+    istAusgeschlossenArt1Abs5 (.gluecksspielOderGewinnspiel (some false) (some true)) = .nein ∧
+    istAusgeschlossenArt1Abs5 (.gluecksspielOderGewinnspiel (some true) (some true)) = .offen ∧
     istAusgeschlossenArt1Abs5 (.gluecksspielOderGewinnspiel (some true) none) = .offen := by
   decide
 
@@ -993,7 +1058,7 @@ theorem art2h_koordinierter_bereich_abgrenzung :
     imKoordiniertenBereichArt2h .nichtElektronischerDienst = false := by
   decide
 
-/-- Art. 3 Abs. 1–3 und Anhang:
+/-- Art. 3 Abs. 1–3, Anhang und *eDate Advertising* (verb. Rs. C-509/09 & C-161/10):
     * Im grenzüberschreitenden Regelfall (IE → DE) greifen sowohl Aufsichtspflicht (Abs. 1) als
       auch Beschränkungsverbot (Abs. 2).
     * Im reinen Inlandsfall (IE → IE) greift Abs. 1, aber nicht Abs. 2.
@@ -1001,40 +1066,48 @@ theorem art2h_koordinierter_bereich_abgrenzung :
       schließt nach Art. 3 Abs. 3 **sowohl Abs. 1 als auch Abs. 2** aus!
     * Vorvertragliche wesentliche Verbraucherinformationen trennen die Lesarten
       `.weitMitErwg56` (ausgenommen) vs. `.engNurVertragspflichten` (nicht ausgenommen).
+    * Über das IPR berufene privatrechtliche Sachnormen (außerhalb des Anhangs) werden unter der
+      verbindlichen *eDate*-Rechtsprechung erfasst (`.ja`), anders als unter der verworfenen
+      historischen Vergleichsfunktion (`...VerworfenNurOeffentlichRechtlich` → `.nein`).
     * Umgehung nach ErwG 57 durchbricht Abs. 2; offene Umgehungsabsicht führt ehrlich zu `.offen`. -/
 theorem art3_herkunftsland_anhang_und_umgehung :
     herkunftsstaatAufsichtspflichtArt3Abs1 .weitMitErwg56 beispielHerkunftslandIEDE = .ja ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
-      beispielHerkunftslandIEDE = .ja ∧
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 beispielHerkunftslandIEDE = .ja ∧
     herkunftsstaatAufsichtspflichtArt3Abs1 .weitMitErwg56
       { beispielHerkunftslandIEDE with bestimmungsMS := .IE } = .ja ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with bestimmungsMS := .IE } = .nein ∧
     -- Anhang-Ausnahme schließt Abs. 1 UND Abs. 2 aus:
     herkunftsstaatAufsichtspflichtArt3Abs1 .weitMitErwg56
       { beispielHerkunftslandIEDE with anhangAusnahme := .verbrauchervertragSchuldverhaeltnis } = .nein ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with anhangAusnahme := .verbrauchervertragSchuldverhaeltnis } = .nein ∧
     -- ErwG 56 Lesartentrennung bei vorvertraglichen wesentlichen Informationen:
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with anhangAusnahme := .verbraucherVorvertraglicheWesentlicheInfo } = .nein ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 .engNurVertragspflichten .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .engNurVertragspflichten
       { beispielHerkunftslandIEDE with anhangAusnahme := .verbraucherVorvertraglicheWesentlicheInfo } = .ja ∧
+    -- eDate Advertising (C-509/09 & C-161/10): sachrechtliches Korrektiv gilt auch für über IPR
+    -- berufene Privatrechtsnormen (im Gegensatz zur verworfenen rein öffentlich-rechtlichen Lesart):
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
+      { beispielHerkunftslandIEDE with istUeberIPRBerufenePrivatrechtsnorm := true } = .ja ∧
+    herkunftslandFreiverkehrSperrtArt3Abs2VerworfenNurOeffentlichRechtlich .weitMitErwg56
+      { beispielHerkunftslandIEDE with istUeberIPRBerufenePrivatrechtsnorm := true } = .nein ∧
     -- Umgehung nach ErwG 57 (positiv -> Sperre entfällt; offen -> ehrlich .offen):
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with umgehung := ⟨some true, some true⟩ } = .nein ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with umgehung := ⟨some true, none⟩ } = .offen := by
   decide
 
 /-- Art. 3 Abs. 3 Allgemeinsatz: Greift eine Ausnahme des Anhangs sicher (`.ja`), schließen
     sowohl Art. 3 Abs. 1 als auch Art. 3 Abs. 2 ausnahmslos `.nein` ab. -/
 theorem art3_3_anhang_schliesst_abs1_und_abs2_aus
-    (lAnhang : LesartVerbraucherVertragAnhang) (lIpr : LesartArt3Abs2IPR)
+    (lAnhang : LesartVerbraucherVertragAnhang)
     (h : HerkunftslandLageArt3)
     (hAusn : greiftAnhangAusnahmeArt3Abs3 lAnhang h.anhangAusnahme = .ja) :
     herkunftsstaatAufsichtspflichtArt3Abs1 lAnhang h = .nein ∧
-    herkunftslandFreiverkehrSperrtArt3Abs2 lAnhang lIpr h = .nein := by
+    herkunftslandFreiverkehrSperrtArt3Abs2 lAnhang h = .nein := by
   constructor
   · unfold herkunftsstaatAufsichtspflichtArt3Abs1
     by_cases hk : imKoordiniertenBereichArt2h h.anforderung = true
@@ -1048,12 +1121,9 @@ theorem art3_3_anhang_schliesst_abs1_und_abs2_aus
       | mitgliedstaat ms =>
         by_cases hEq : (ms == h.bestimmungsMS) = true
         · simp [hk, hEq]
-        · by_cases hIpr : (h.istUeberIPRBerufenePrivatrechtsnorm &&
-              (lIpr == .nurOeffentlichRechtlich)) = true
-          · simp [hk, hEq, hIpr]
-          · simp only [hk, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hEq, hIpr, hAusn,
-              ergebnisNicht, ergebnisUnd]
-            cases richtlinieAnwendbar h.anwendung <;> rfl
+        · simp only [hk, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hEq, hAusn,
+            ergebnisNicht, ergebnisUnd]
+          cases richtlinieAnwendbar h.anwendung <;> rfl
     · simp [hk]
 
 /-- Cross-Act-Brücke zu `EuLawLean.RomI` (Anhang Gedankenstriche 5 und 6, ErwG 55):
@@ -1083,70 +1153,113 @@ theorem anhang_romi_art3_und_art6_bruecke :
       gewaehltesRecht := some (.mitgliedstaat .IE)
       gewaehltesRechtMindestensEbensoGuenstig := some false
     }
-    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56 .sachrechtlichesKorrektiv
+    herkunftslandFreiverkehrSperrtArt3Abs2 .weitMitErwg56
       { beispielHerkunftslandIEDE with anhangAusnahme := .verbrauchervertragSchuldverhaeltnis } = .nein ∧
     rechtswahlUnterECommerceUndRomI rw = .bestimmt (.mitgliedstaat .IE) ∧
     verbraucherSchutzUnterECommerceUndRomI vv = (.bestimmt (.mitgliedstaat .DE), .ja) := by
   decide
 
-/-- Art. 3 Abs. 4–6 und EuGH Große Kammer Rs. C-376/22 (*Google Ireland, Meta, TikTok*):
+/-- Art. 3 Abs. 4–6 und EuGH Große Kammer Rs. C-376/22 (*Google Ireland, Meta, TikTok*,
+    bestätigt durch verb. Rs. C-662/22 & C-667/22 vom 30. 5. 2024):
     * Individuell-konkrete Maßnahme im ordnungsgemäßen Verfahren → `.ja`.
-    * **Generell-abstraktes Plattformgesetz (KoPl-G-Konstellation)**: unter der verbindlichen
-      EuGH-Linie `C-376/22` (`.eughC376_22NurEinzelfall`) stets `.nein`, selbst wenn alle
-      übrigen Voraussetzungen erfüllt sind; unter `.auchGenerellAbstrakt` hingegen `.ja`.
+    * **Generell-abstraktes Plattformgesetz (öKoPl-G-Konstellation)**: unter der verbindlichen
+      EuGH-Linie (`pruefeAbweichungArt3Abs4`) stets `.nein`, selbst wenn alle übrigen
+      Voraussetzungen erfüllt sind (während die verworfene Wortlautlesart
+      `pruefeAbweichungArt3Abs4VerworfenAuchGenerellAbstrakt` `.ja` geliefert hätte).
     * Fehlendes Vorverfahren (ohne vorherige Aufforderung oder Vorabunterrichtung) → `.nein`.
     * Gerichts- oder strafrechtliche Ermittlungsverfahren befreien von Buchst. b (`.ja`).
     * Dringlichkeitsfall nach Abs. 5: zulässig nur bei objektiver Dringlichkeit und Ex-post-
-      Mitteilung mit Dringlichkeitsbegründung (fehlt letztere → `.nein`, ungeklärt → `.offen`).
-    * Stellt die Kommission nach Abs. 6 Unvereinbarkeit fest → `.nein`. -/
+      Mitteilung mit Dringlichkeitsbegründung (fehlt letztere → `.nein`).
+    * **Art. 3 Abs. 6 nicht-konstitutiv:** Stellt die Kommission nach Abs. 6 Unvereinbarkeit fest,
+      bleibt die eigenständige Art.-3-Abs.-4–5-Prüfung `.ja`, und die ergänzende Gesamtbewertung
+      `bewertungUnterEinbezugArt3Abs6` liefert `.offen` (keine konstitutive Umwandlung in `.nein`)!
+    * Offene Verhältnismäßigkeit → ehrlich `.offen`. -/
 theorem art3_4_bis_6_abweichung_und_eugh_c376_22 :
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall beispielAbweichungZulaessig = .ja ∧
-    -- EuGH C-376/22: generell-abstraktes Plattformgesetz ausgeschlossen:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4 beispielAbweichungZulaessig = .ja ∧
+    bewertungUnterEinbezugArt3Abs6 beispielAbweichungZulaessig = .ja ∧
+    -- EuGH C-376/22 (bestätigt durch C-662/22 & C-667/22): generell-abstraktes Gesetz unzulässig:
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with
           massnahmentyp := .generellAbstraktesGesetzFuerKategorie } = .nein ∧
-    abweichungZulaessigArt3Abs4Bis6 .auchGenerellAbstrakt
+    pruefeAbweichungArt3Abs4VerworfenAuchGenerellAbstrakt
       { beispielAbweichungZulaessig with
           massnahmentyp := .generellAbstraktesGesetzFuerKategorie } = .ja ∧
     -- Fehlendes Vorverfahren nach Buchst. b -> .nein:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with herkunftsMSVorherAufgefordert := false } = .nein ∧
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with kommissionUndHerkunftsMSVorabUnterrichtet := false } = .nein ∧
     -- Gerichts-/Strafverfolgungsverfahren befreit von Buchst. b:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with
           verfahrenskontext := .gerichtsOderStrafverfolgung
           herkunftsMSVorherAufgefordert := false
           kommissionUndHerkunftsMSVorabUnterrichtet := false } = .ja ∧
     -- Dringlichkeit nach Abs. 5:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with
           verfahrenskontext := .dringlichkeitsfallArt3Abs5
           herkunftsMSVorherAufgefordert := false
           kommissionUndHerkunftsMSVorabUnterrichtet := false
           dringlichkeitVorliegend := some true
           dringlichkeitExPostMitBegruendungMitgeteilt := some true } = .ja ∧
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with
           verfahrenskontext := .dringlichkeitsfallArt3Abs5
           dringlichkeitVorliegend := some true
           dringlichkeitExPostMitBegruendungMitgeteilt := some false } = .nein ∧
-    -- Kommissions-Veto nach Abs. 6:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
-      { beispielAbweichungZulaessig with kommissionStelltUnvereinbarkeitFest := some true } = .nein ∧
+    -- Art. 3 Abs. 6 Kommissionsaufforderung ist NICHT konstitutiv (Abs. 4–5 bleibt .ja,
+    -- Gesamtbewertung mit Abs. 6 wird .offen statt .nein):
+    pruefeAbweichungArt3Abs4
+      { beispielAbweichungZulaessig with kommissionStelltUnvereinbarkeitFest := some true } = .ja ∧
+    bewertungUnterEinbezugArt3Abs6
+      { beispielAbweichungZulaessig with kommissionStelltUnvereinbarkeitFest := some true } = .offen ∧
     -- Offene Verhältnismäßigkeit -> ehrlich .offen:
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall
+    pruefeAbweichungArt3Abs4
       { beispielAbweichungZulaessig with verhaeltnismaessig := none } = .offen := by
   decide
 
+/-- Art. 3 Abs. 6 Allgemeinsatz: Die Rechtmäßigkeit nach Art. 3 Abs. 4–5 (`pruefeAbweichungArt3Abs4`)
+    ist unabhängig von einer Kommissionsstellungnahme nach Art. 3 Abs. 6, und eine negative
+    Kommissionsaufforderung (`some true`) verwandelt eine nach Art. 3 Abs. 4–5 zulässige Maßnahme
+    unter `bewertungUnterEinbezugArt3Abs6` niemals konstitutiv in `.nein` (sondern belässt `.offen`). -/
+theorem art3_6_kommission_nicht_konstitutiv (a : AbweichungLageArt3Abs4)
+    (k : Option Bool) (hOk : pruefeAbweichungArt3Abs4 a = .ja) :
+    pruefeAbweichungArt3Abs4 { a with kommissionStelltUnvereinbarkeitFest := k } = .ja ∧
+    bewertungUnterEinbezugArt3Abs6 { a with kommissionStelltUnvereinbarkeitFest := some true } = .offen := by
+  have hInv : pruefeAbweichungArt3Abs4 { a with kommissionStelltUnvereinbarkeitFest := k } =
+      pruefeAbweichungArt3Abs4 a := rfl
+  have hInvTrue : pruefeAbweichungArt3Abs4 { a with kommissionStelltUnvereinbarkeitFest := some true } =
+      pruefeAbweichungArt3Abs4 a := rfl
+  constructor
+  · rw [hInv, hOk]
+  · simp [bewertungUnterEinbezugArt3Abs6, hInvTrue, hOk]
+
 /-- EuGH C-376/22 Allgemeinsatz: Unter der verbindlichen Rechtsprechung der Großen Kammer
-    (`.eughC376_22NurEinzelfall`) ist jede generell-abstrakte nationale Regelung unabhängig von
-    Schutzziel, Verhältnismäßigkeit, Dringlichkeit oder Verfahren nach Art. 3 Abs. 4 unzulässig. -/
+    (Rs. C-376/22 *Google Ireland, Meta, TikTok*, bestätigt durch verb. Rs. C-662/22 & C-667/22
+    vom 30. 5. 2024) ist jede generell-abstrakte nationale Regelung unabhängig von Schutzziel,
+    Verhältnismäßigkeit, Dringlichkeit oder Verfahren nach Art. 3 Abs. 4 unzulässig (`.nein`). -/
 theorem art3_4_eugh_c376_22_generell_abstrakt_stets_unzulaessig
     (a : AbweichungLageArt3Abs4)
     (hGen : a.massnahmentyp = .generellAbstraktesGesetzFuerKategorie) :
-    abweichungZulaessigArt3Abs4Bis6 .eughC376_22NurEinzelfall a = .nein := by
-  simp [abweichungZulaessigArt3Abs4Bis6, abweichungMateriellZulaessigArt3Abs4a, hGen, ergebnisUnd]
+    pruefeAbweichungArt3Abs4 a = .nein ∧
+    bewertungUnterEinbezugArt3Abs6 a = .nein := by
+  have h45 : pruefeAbweichungArt3Abs4 a = .nein := by
+    simp [pruefeAbweichungArt3Abs4, abweichungMateriellZulaessigArt3Abs4a, hGen, ergebnisUnd]
+  exact ⟨h45, by simp [bewertungUnterEinbezugArt3Abs6, h45]⟩
+
+/-- Nicht-leerer Text-vs.-EuGH-Divergenznachweis zu Art. 3 Abs. 4 (Transparenzrisiko des
+    Wortlauts „im Hinblick auf einen bestimmten Dienst der Informationsgesellschaft“):
+    Für ein generell-abstraktes nationales Plattformgesetz (öKoPl-G-Konstellation), das alle
+    übrigen Voraussetzungen des Art. 3 Abs. 4 erfüllt, führt die verbindliche EuGH-Rechtsprechung
+    (Große Kammer Rs. C-376/22, bestätigt durch verb. Rs. C-662/22 & C-667/22) zu `.nein`,
+    während die verworfene weite Wortlautlesart `.ja` ergeben hätte. -/
+theorem art3_4_eugh_c376_22_text_vs_eugh_divergenz :
+    let koplGKonstellation : AbweichungLageArt3Abs4 :=
+      { beispielAbweichungZulaessig with
+          massnahmentyp := .generellAbstraktesGesetzFuerKategorie }
+    pruefeAbweichungArt3Abs4 koplGKonstellation = .nein ∧
+    pruefeAbweichungArt3Abs4VerworfenAuchGenerellAbstrakt koplGKonstellation = .ja := by
+  decide
 
 end EuLawLean.ECommerce
