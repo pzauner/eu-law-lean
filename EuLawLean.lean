@@ -85,3 +85,6 @@ import EuLawLean.Verbraucherkredit.WiderrufUndRueckzahlung
 import EuLawLean.UGP.GeltungUndGeneralklausel
 import EuLawLean.UGP.IrrefuehrungUndGreenwashing
 import EuLawLean.UGP.RechtsbehelfeUndSanktionen
+import EuLawLean.Geoblocking.GeltungUndZugang
+import EuLawLean.Geoblocking.WarenUndDienste
+import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
