@@ -5,20 +5,16 @@ import EuLawLean.CPC.GeltungUndBefugnisse
 
 Fassung: Konsolidierte Fassung vom 12. 9. 2026 (`02017R2394-20260912`) der Verordnung (EU)
 2017/2394 (CPC-VO); ergänzend Erstfassung ABl. L 345 vom 27. 12. 2017, S. 1 (`32017R2394`)
-ausschließlich für Erwägungsgründe (ErwG 22, 26, 29, 30, 31, 36, 41).
+ausschließlich für Erwägungsgründe (ErwG 22, 26, 27, 29, 30, 31, 36, 41).
 
 Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
-* **Ausschluss von Kapitel III (Art. 2 Abs. 10) vs. EBA-Beobachterrolle in Kapitel IV (Art. 23
-  Abs. 3):** Für Verstöße innerhalb der Union gegen die Wohnimmobilienkredit-RL 2014/17/EU und die
-  Zahlungskonten-RL 2014/92/EU gilt der bilaterale Amtshilfemechanismus des Kapitels III (Art. 11–14)
-  nicht; bei weitverbreiteten Verstößen nach Kapitel IV lädt der Koordinator die Europäische
-  Bankenaufsichtsbehörde (EBA) als Beobachter ein.
-* **Redaktioneller Binnenverweisfehler in Art. 35 Abs. 3 UAbs. 2 Buchst. b:** Für den Fristbeginn
-  der 5-jährigen Höchstspeicherfrist in der elektronischen Datenbank verweist Buchst. b in DE und EN
-  auf „der Koordinator den Abschluss der koordinierten Aktion nach **Artikel 22 Absatz 1** meldet“
-  (EN: „notifies the closure of the coordinated action pursuant to Article 22(1)“). Die
-  Mitteilungspflicht des Koordinators steht jedoch in **Art. 22 Abs. 2**, während Art. 22 Abs. 1 die
-  materiellen Abschlussvoraussetzungen regelt.
+* **Ausschluss von Kapitel III für Verstöße innerhalb der Union (Art. 2 Abs. 10) vs. Amtshilfe in
+  koordinierten Aktionen (Art. 19 Abs. 2) und EBA-Beobachterrolle (Art. 23 Abs. 3):** Für Verstöße
+  innerhalb der Union gegen die Wohnimmobilienkredit-RL 2014/17/EU und die Zahlungskonten-RL
+  2014/92/EU gilt der bilaterale Amtshilfemechanismus des Kapitels III (Art. 11–14) nicht; bei
+  weitverbreiteten Verstößen nach Kapitel IV erlaubt Art. 19 Abs. 2 hingegen die Nutzung des
+  Amtshilfemechanismus, und der Koordinator lädt die Europäische Bankenaufsichtsbehörde (EBA) als
+  Beobachter ein.
 * **Binnenverweis-Asymmetrie in Art. 18 Abs. 1 Buchst. b:** Als Ablehnungsgrund für die Teilnahme an
   einer koordinierten Aktion nennt Buchst. b den Beginn nationaler Durchsetzungsbefugnisse „vor der
   Abgabe einer Warnmeldung gemäß **Artikel 17 Absatz 3**“ — obwohl Art. 17 Abs. 3 ausschließlich die
@@ -30,37 +26,50 @@ Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
   Einrichtungen“; das wörtliche Zitat gibt die amtliche Fassung originalgetreu wieder.
 
 Modelliert:
-* **Kapitel III — Amtshilfe (Art. 11–14 i. V. m. Art. 2 Abs. 10):**
-  - Auskunftsersuchen (Art. 11 Abs. 1): **30-Tage-Frist** bzw. abweichend vereinbarte Frist;
-  - Durchsetzungsersuchen (Art. 12 Abs. 1–2): **6-Monats-Regelfrist** vorbehaltlich besonderer
-    Verzögerungsgründe (`.offen` bei unbestimmter Begründung) sowie Datenbank-Mitteilungspflicht;
-  - Ablehnungsgründe (Art. 14 Abs. 1–2): abschließende Kataloge einschl. **Rückausnahme bei
-    Nichterfüllung akzeptierter Unternehmerzusagen** nach Art. 14 Abs. 2 UAbs. 2 (zwingende
-    Durchsetzungspflicht!).
+* **Kapitel III — Amtshilfe (Art. 11–14 i. V. m. Art. 2 Abs. 10 und Art. 19 Abs. 2):**
+  - Auskunftsersuchen (Art. 11 Abs. 1): **30-Tage-Höchstfrist** bzw. abweichend vereinbarte Frist
+    sowie ausdrückliche Prüfung von „unverzüglich“ (`Option Bool`);
+  - Durchsetzungsersuchen (Art. 12 Abs. 1–2): **kalender- und tagesgenaue 6-Monats-Höchstfrist**
+    (`JJJJMMTT` über `addiereMonateDatum`) sowie „unverzüglich“ (`Option Bool`) vorbehaltlich
+    besonderer Verzögerungsgründe (`.offen` bei unbestimmter Begründung);
+  - Ablehnungsgründe (Art. 14 Abs. 1–2): abschließende Kataloge mit sauber getrenntem
+    Zusagen-Friststatus (`ZusagenStatusArt14Abs2BuchstE`) und zwei benannten Lesarten zur
+    Reichweite der Rückausnahme des Art. 14 Abs. 2 UAbs. 2 (`LesartArt14Abs2UAbs2`).
 * **Kapitel IV — Koordinierte Aktionen (Art. 15–25):**
   - Einvernehmlichkeitsgrundsatz (Art. 15), Einleitung und Koordinatorbenennung einschl.
     **Kommissions-Auffangkoordination** bei fehlender Einigung (Art. 17 Abs. 2 Satz 2) und
     **zwingender Kommissionskoordination** bei Unions-Dimension (Art. 17 Abs. 4) sowie
-    **1-Monats-Ermittlungsfrist** nach Kommissionsunterrichtung (Art. 17 Abs. 3);
+    **kalender- und tagesgenauer 1-Monats-Ermittlungsfrist** nach Kommissionsunterrichtung
+    (Art. 17 Abs. 3);
   - Ablehnungsgründe gegen die Teilnahme (Art. 18 Abs. 1 Buchst. a–e; Ressourcenmangel genügt
-    nach ErwG 26 niemals!), Gemeinsamer Standpunkt mit Anhörungs- und Sprachenrecht des
-    Unternehmers (Art. 19 Abs. 3–4, Art. 25), Zusagenprüfung (Art. 20 Abs. 3), Auslöser
-    koordinierter Durchsetzungsmaßnahmen und Sanktionen (Art. 21 Abs. 1 Buchst. a–e), Abschluss
-    (Art. 22) und EBA-Beobachterrolle (Art. 23 Abs. 3).
+    nach ErwG 26 niemals!), Amtshilfe in koordinierten Aktionen (Art. 19 Abs. 2), Gemeinsamer
+    Standpunkt mit Anhörungs- und Sprachenrecht des Unternehmers (Art. 19 Abs. 3–4, Art. 25),
+    Zusagenprüfung (Art. 20 Abs. 3), Regelbeispiele für koordinierte Durchsetzungsmaßnahmen
+    (Art. 21 Abs. 1 Buchst. a–e: „insbesondere angezeigt“, daher `.offen` statt `.nein` außerhalb
+    der Regelbeispiele), Abschluss (Art. 22) und EBA-Beobachterrolle (Art. 23 Abs. 3).
 * **Kapitel V–VI — Warnmeldungen, externe Warnmeldungen und 5-Jahres-Höchstspeicherfrist
-  (Art. 26–28, 33, 35 Abs. 2–3):**
+  (Art. 26–28, 33, 35 Abs. 1–3):**
   - Behörden- und Kommissionswarnmeldungen (Art. 26), Informationsaustausch über nationale
     Maßnahmen (Art. 28);
   - **Externe Warnmeldungen (Art. 27):** Mitgliedstaatliche Ermächtigung (Abs. 1 mit
     Unbestimmtheitsvorbehalt „nicht gerechtfertigt“ und Fachwissen → `.offen`),
-    Kommissionsermächtigung auf Unionsebene (Abs. 2), **ausdrückliche Unverbindlichkeit für
-    Behörden** (Abs. 3 Satz 1: keine Einleitungspflicht) und **fehlender Datenbankzugriff**
-    externer Warnstellen (Art. 35 Abs. 2 Satz 2);
+    Kommissionsermächtigung auf Unionsebene (Abs. 2, sauber getrennt nach materieller
+    Ermächtigungspflicht und Verfahrensvoraussetzung der Mitgliedstaaten-Konsultation),
+    **ausdrückliche Unverbindlichkeit für Behörden** (Abs. 3 Satz 1 im Kontrast zur
+    Ermittlungspflicht aus Art. 17 Abs. 3) sowie **Datenbankzugriff** der Behörden/Kommission vs.
+    Ausschluss externer Warnstellen (Art. 35 Abs. 1 vs. Abs. 2 Satz 2);
   - **5-Jahres-Höchstspeicherfrist in der elektronischen Datenbank (Art. 35 Abs. 3 UAbs. 2):**
-    Harte Obergrenze von 5 Jahren ab Auslöser (Buchst. a–c), sofortige Löschung bei unbegründeter
-    Warnmeldung (Abs. 3 UAbs. 1) und Erforderlichkeitsvorbehalt innerhalb der 5 Jahre (`.offen`).
+    Tagesgenaue harte Obergrenze von 5 Jahren ab dem Auslösedatum (Buchst. a–c), sofortige
+    Löschung bei unbegründeter Warnmeldung (Abs. 3 UAbs. 1) und Erforderlichkeitsvorbehalt
+    innerhalb der 5 Jahre (`.offen`).
 
 Lesarten:
+* `LesartArt14Abs2UAbs2`: Zur Reichweite der Rückausnahme des Art. 14 Abs. 2 UAbs. 2 bei
+  nicht fristgerechter Erfüllung akzeptierter Unternehmerzusagen:
+  - `.nurBuchstE`: entzieht allein den Ablehnungsgrund Buchst. e; sonstige unabhängige Gründe
+    (Buchst. a–d) bleiben unberührt;
+  - `.ganzesDurchsetzungsersuchen`: streng am Wortlaut („muss jedoch dem Durchsetzungsersuchen nach
+    Artikel 12 Folge leisten“) wird jede Ablehnung des Durchsetzungsersuchens gesperrt.
 * `LesartArt18Abs1BuchstB`: Zur Nennung allein des Art. 17 Abs. 3 in Art. 18 Abs. 1 Buchst. b bei
   einer gewöhnlichen koordinierten Aktion ohne Unions-Dimension:
   - `.wortlautNurArt17Abs3Warnmeldung`: strenge Wortlautbindung an Art. 17 Abs. 3 (vorheriger
@@ -94,8 +103,40 @@ def fristDurchsetzungsersuchenStandardMonate : Nat := 6
 def fristErmittlungUnionsDimensionMonate : Nat := 1
 
 /-- Harte Höchstspeicherfrist für Verstoßdaten in der elektronischen Datenbank nach Art. 35 Abs. 3
-    UAbs. 2: **5 Jahre** ab dem jeweiligen Auslöseereignis (Buchst. a–c). -/
+    UAbs. 2: **5 Jahre** (`60` Kalendermonate) ab dem jeweiligen Auslöseereignis (Buchst. a–c). -/
 def hoechstspeicherfristDatenbankJahre : Nat := 5
+
+/-- Schaltjahresprüfung im gregorianischen Kalender. -/
+def istSchaltjahr (jahr : Nat) : Bool :=
+  (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0
+
+/-- Anzahl der Kalendertage eines Monats (`1`–`12`) im angegebenen Jahr. -/
+def tageImMonat (jahr monat : Nat) : Nat :=
+  match monat with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if istSchaltjahr jahr then 29 else 28
+  | _ => 30
+
+/-- Kalender- und tagesgenaue Addition von `monate` Kalendermonaten auf ein Datum im Format
+    `JJJJMMTT` (entsprechend Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71: gleicher
+    Kalendertag im Zielmonat; existiert dieser Tag nicht — z. B. 31. Januar + 1 Monat —, gilt der
+    letzte Tag des Zielmonats). -/
+def addiereMonateDatum (startDatum : DatumZahl) (monate : Nat) : DatumZahl :=
+  let jahr := startDatum / 10000
+  let monat := (startDatum % 10000) / 100
+  let tag := startDatum % 100
+  let gesamtMonate0 := (monat - 1) + monate
+  let zielJahr := jahr + gesamtMonate0 / 12
+  let zielMonat := (gesamtMonate0 % 12) + 1
+  let zielTag := min tag (tageImMonat zielJahr zielMonat)
+  zielJahr * 10000 + zielMonat * 100 + zielTag
+
+/-- Exakte Addition von 5 Kalenderjahren (`60` Monaten) auf eine `JJJJMMTT`-Datumzahl
+    (einschließlich korrekter Behandlung des Schalttags 29. Februar → 28. Februar fünf Jahre
+    später). -/
+def fristendeFuenfJahreDatum (ausloeseDatum : DatumZahl) : DatumZahl :=
+  addiereMonateDatum ausloeseDatum (hoechstspeicherfristDatenbankJahre * 12)
 
 /-! ## Wörtliche Zitate (`02017R2394-20260912`, Erwägungsgründe aus `32017R2394`) -/
 
@@ -108,6 +149,18 @@ def erwg22 : Zitat := zitat "32017R2394" "ErwG 22"
 def erwg26 : Zitat := zitat "32017R2394" "ErwG 26"
   "Allerdings sollten fehlende verfügbare Ressourcen der von diesem Verstoß betroffenen zuständigen \
   Behörde nicht als berechtigter Grund für die Nichtteilnahme an einer koordinierten Aktion gelten."
+
+def erwg27 : Zitat := zitat "32017R2394" "ErwG 27"
+  "Gleichzeitig sollte die zuständige Behörde jedoch weiterhin verpflichtet sein, ihre Ermittlungs- \
+  und Durchsetzungstätigkeiten im Rahmen der koordinierten Aktion mit anderen von diesem Verstoß \
+  betroffenen zuständigen Behörden zu koordinieren, es sei denn, dass auf nationaler Ebene \
+  außerhalb des Rahmens der koordinierten Aktion erlassene Durchsetzungsmaßnahmen und \
+  Verwaltungsentscheidungen voraussichtlich für die rasche und wirksame Einstellung oder \
+  Untersagung des weitverbreiteten Verstoßes oder des weitverbreiteten Verstoßes mit \
+  Unions-Dimension sorgen werden. Dabei sollten unter Verwaltungsentscheidungen Entscheidungen \
+  verstanden werden, mit denen die Maßnahmen zur Einstellung oder Untersagung des Verstoßes \
+  umgesetzt werden. In diesen Ausnahmefällen sollten die zuständigen Behörden berechtigt sein, die \
+  Teilnahme an der koordinierten Aktion abzulehnen."
 
 def erwg29 : Zitat := zitat "32017R2394" "ErwG 29"
   "Eine koordinierte Aktion gegen einen weitverbreiteten Verstoß mit Unions-Dimension sollte stets \
@@ -174,6 +227,10 @@ def art14_2 : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2"
   "Eine ersuchte Behörde kann ein Durchsetzungsersuchen nach Artikel 12 nach einer Konsultation mit \
   der ersuchenden Behörde ablehnen, wenn eine oder mehrere der folgenden Voraussetzungen erfüllt \
   sind:"
+
+def art14_2_e : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2 Buchst. e"
+  "die ersuchte Behörde hat Zusagen des Unternehmers akzeptiert, den Verstoß innerhalb der Union \
+  innerhalb einer bestimmten Frist einzustellen, und diese Frist ist noch nicht abgelaufen."
 
 def art14_2_uabs2 : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2"
   "Die ersuchte Behörde muss jedoch dem Durchsetzungsersuchen nach Artikel 12 Folge leisten, wenn \
@@ -242,6 +299,25 @@ def art18_1 : Zitat := zitat "02017R2394-20260912" "Art. 18 Abs. 1"
   desselben Verstoßes gegen denselben Unternehmer im Mitgliedstaat der zuständigen Behörde ergangen, \
   um die rasche und wirksame Einstellung oder Untersagung des weitverbreiteten Verstoßes oder des \
   weitverbreiteten Verstoßes mit Unions-Dimension zu bewirken;"
+
+def art18_1_c_e : Zitat := zitat "02017R2394-20260912" "Art. 18 Abs. 1 Buchst. c–e"
+  "c) aus der angemessenen Ermittlung geht hervor, dass die tatsächlichen oder potenziellen \
+  Auswirkungen des mutmaßlichen weitverbreiteten Verstoßes oder weitverbreiteten Verstoßes mit \
+  Unions-Dimension im Mitgliedstaat der zuständigen Behörde vernachlässigbar sind und die \
+  zuständige Behörde daher keine Durchsetzungsmaßnahmen ergreifen muss; d) der betreffende \
+  weitverbreitete Verstoß oder der weitverbreitete Verstoß mit Unions-Dimension hat nicht im \
+  Mitgliedstaat der zuständigen Behörde stattgefunden, und daher muss die zuständige Behörde keine \
+  Durchsetzungsmaßnahmen ergreifen; e) die zuständige Behörde hat Zusagen des für den \
+  weitverbreiteten Verstoß oder den weitverbreiteten Verstoß mit Unions-Dimension verantwortlichen \
+  Unternehmers akzeptiert, den Verstoß im Mitgliedstaat der zuständigen Behörde einzustellen, und \
+  diese Zusagen wurden erfüllt, weshalb die zuständige Behörde keine Durchsetzungsmaßnahmen \
+  ergreifen muss."
+
+def art19_2 : Zitat := zitat "02017R2394-20260912" "Art. 19 Abs. 2"
+  "Der Amtshilfemechanismus nach Kapitel III darf genutzt werden, wenn er erforderlich ist, um \
+  insbesondere das notwendige Beweismaterial und andere Informationen aus anderen als den durch die \
+  koordinierte Aktion betroffenen Mitgliedstaaten zu beschaffen oder um sicherzustellen, dass der \
+  betroffene Unternehmer die Durchsetzungsmaßnahmen nicht umgeht."
 
 def art19_3_4 : Zitat := zitat "02017R2394-20260912" "Art. 19 Abs. 3 und 4"
   "Die von der koordinierten Aktion betroffenen zuständigen Behörden legen gegebenenfalls das \
@@ -355,6 +431,10 @@ def art33_1_2 : Zitat := zitat "02017R2394-20260912" "Art. 33 Abs. 1 und 2"
   natürlichen oder juristischen Person, einschließlich der Geschäftsgeheimnisse und des geistigen \
   Eigentums, erfolgen."
 
+def art35_1 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 1"
+  "Die Datenbank ist für zuständige Behörden, zentrale Verbindungsstellen und die Kommission \
+  unmittelbar zugänglich."
+
 def art35_2 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 2"
   "Informationen, die von Einrichtungen bereitgestellt werden, die nach Artikel 27 Absatz 1 oder 2 \
   eine externe Warnmeldung abgeben, werden in der elektronischen Datenbank gespeichert und \
@@ -368,16 +448,27 @@ def art35_3 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 3"
   Abschluss der koordinierten Aktion nach Artikel 22 Absatz 1 meldet; oder c) in allen anderen \
   Fällen die Informationen in die Datenbank eingegeben wurden."
 
-/-! ## Kapitel III: Amtshilfemechanismus (Art. 11–14 i. V. m. Art. 2 Abs. 10) -/
+/-! ## Kapitel III: Amtshilfemechanismus (Art. 11–14 i. V. m. Art. 2 Abs. 10 und Art. 19 Abs. 2) -/
 
-/-- **Art. 2 Abs. 10 i. V. m. Art. 3 Nr. 2:** Ist der Amtshilfemechanismus des Kapitels III für den
-    Verstoß eröffnet? Ausgeschlossen bei Verstößen gegen die Wohnimmobilienkredit-RL 2014/17/EU
-    oder die Zahlungskonten-RL 2014/92/EU (Art. 2 Abs. 10). -/
+/-- **Art. 2 Abs. 10 i. V. m. Art. 3 Nr. 2:** Ist der bilaterale Amtshilfemechanismus des
+    Kapitels III für einen **Verstoß innerhalb der Union** eröffnet? Ausgeschlossen bei Verstößen
+    innerhalb der Union gegen die Wohnimmobilienkredit-RL 2014/17/EU oder die Zahlungskonten-RL
+    2014/92/EU (Art. 2 Abs. 10). -/
 def amtshilfeKapitelIIIEroeffnet
     (v : VerstossTatbestandArt3)
     (betrifftRL2014_17OderRL2014_92 : Bool) : Ergebnis :=
   if betrifftRL2014_17OderRL2014_92 then .nein
   else istVerstossInnerhalbDerUnionArt3Nr2 v
+
+/-- **Art. 19 Abs. 2 i. V. m. Art. 2 Abs. 10:** Im Rahmen einer **koordinierten Aktion** nach
+    Kapitel IV (weitverbreiteter Verstoß oder weitverbreiteter Verstoß mit Unions-Dimension) darf
+    der Amtshilfemechanismus nach Kapitel III genutzt werden, wenn er erforderlich ist — dies gilt
+    auch für RL 2014/17/EU und RL 2014/92/EU, da Art. 2 Abs. 10 Kapitel III nur für „Verstöße
+    innerhalb der Union“ ausschließt. -/
+def amtshilfeInKoordinierterAktionArt19Abs2
+    (v : VerstossTatbestandArt3)
+    (amtshilfeErforderlich : Option Bool) : Ergebnis :=
+  ergebnisUnd (istWeitverbreiteterVerstossArt3Nr3 v) (optionBoolZuErgebnis amtshilfeErforderlich)
 
 /-- Sachverhalt zur Fristprüfung eines Auskunftsersuchens nach Art. 11 Abs. 1. -/
 structure AuskunftsersuchenFristLageArt11 where
@@ -387,20 +478,34 @@ structure AuskunftsersuchenFristLageArt11 where
   vereinbarteFristTage : Option Nat
   /-- Seit Eingang des Auskunftsersuchens vergangene Tage bis zur Auskunftserteilung. -/
   vergangeneTage : Nat
+  /-- Erfolgte die Auskunftserteilung zudem „unverzüglich“ (Art. 11 Abs. 1; unbestimmter
+      Rechtsbegriff → `none` führt innerhalb der Höchstfrist ehrlich zu `.offen`)? -/
+  unverzueglich : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 11 Abs. 1:** Wurde das Auskunftsersuchen fristgerecht (binnen 30 Tagen oder vereinbarter
-    Frist) beantwortet? -/
-def auskunftsersuchenFristgerechtArt11 (l : AuskunftsersuchenFristLageArt11) : Ergebnis :=
+/-- **Art. 11 Abs. 1 (Höchstfrist):** Wurde die 30-Tage- bzw. vereinbarte Höchstfrist für die
+    Beantwortung des Auskunftsersuchens eingehalten (unabhängig vom Gebot „unverzüglich“)? -/
+def auskunftsersuchenHoechstfristEingehaltenArt11 (l : AuskunftsersuchenFristLageArt11) : Ergebnis :=
   let grenze := l.vereinbarteFristTage.getD fristAuskunftsersuchenStandardTage
   ergebnisUnd l.amtshilfeEroeffnet (if l.vergangeneTage ≤ grenze then .ja else .nein)
 
-/-- Sachverhalt zur Fristprüfung eines Durchsetzungsersuchens nach Art. 12 Abs. 1. -/
+/-- **Art. 11 Abs. 1 (Gesamtfristprüfung einschl. „unverzüglich“):** Erfüllt die Auskunftserteilung
+    sowohl die 30-Tage- bzw. vereinbarte Höchstfrist als auch das Gebot „unverzüglich“? -/
+def auskunftsersuchenFristgerechtArt11 (l : AuskunftsersuchenFristLageArt11) : Ergebnis :=
+  ergebnisUnd
+    (auskunftsersuchenHoechstfristEingehaltenArt11 l)
+    (optionBoolZuErgebnis l.unverzueglich)
+
+/-- Sachverhalt zur tagesgenauen Fristprüfung eines Durchsetzungsersuchens nach Art. 12 Abs. 1. -/
 structure DurchsetzungsersuchenFristLageArt12 where
   amtshilfeEroeffnet : Ergebnis
-  /-- Vergangene volle Monate seit Eingang des Durchsetzungsersuchens bis zur Ergreifung der
-      Durchsetzungsmaßnahmen. -/
-  vergangeneMonate : Nat
+  /-- Eingangsdatum des Durchsetzungsersuchens (`JJJJMMTT`). -/
+  eingangsDatum : DatumZahl
+  /-- Datum der Ergreifung der Durchsetzungsmaßnahmen (`JJJJMMTT`). -/
+  massnahmeDatum : DatumZahl
+  /-- Wurden die Maßnahmen zudem „unverzüglich“ ergriffen (Art. 12 Abs. 1; unbestimmter
+      Rechtsbegriff → `none` führt innerhalb der 6-Monats-Höchstfrist ehrlich zu `.offen`)? -/
+  unverzueglich : Option Bool
   /-- Hat die ersuchte Behörde besondere Gründe für eine Verzögerung über 6 Monate hinaus
       vorgebracht? (Unbestimmter Rechtfertigungsbegriff: selbst bei `some true` bleibt die
       Angemessenheit der Verzögerung `.offen`, bei `some false` liegt eine klare Fristverletzung
@@ -408,14 +513,32 @@ structure DurchsetzungsersuchenFristLageArt12 where
   besondereGruendeFuerVerzoegerung : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 12 Abs. 1:** Wurden die Durchsetzungsmaßnahmen fristgerecht innerhalb der 6-Monats-Frist
-    ergriffen?
-    * `≤ 6` Monate → `.ja` (sofern Amtshilfe eröffnet);
-    * `> 6` Monate und `besondereGruendeFuerVerzoegerung = some false` → `.nein`;
-    * `> 6` Monate mit `some true` oder `none` → `.offen` (Prüfung der besonderen Gründe). -/
-def durchsetzungsersuchenFristgerechtArt12 (l : DurchsetzungsersuchenFristLageArt12) : Ergebnis :=
+/-- **Art. 12 Abs. 1 (Tagesgenaue 6-Monats-Höchstfrist):** Wurde die 6-Monats-Höchstfrist ab
+    `eingangsDatum` (`addiereMonateDatum eingangsDatum 6`) eingehalten?
+    * `massnahmeDatum ≤ fristende` → `.ja` (sofern Amtshilfe eröffnet);
+    * `massnahmeDatum > fristende` und `besondereGruendeFuerVerzoegerung = some false` → `.nein`;
+    * `massnahmeDatum > fristende` mit `some true` oder `none` → `.offen`. -/
+def durchsetzungsersuchenHoechstfristEingehaltenArt12
+    (l : DurchsetzungsersuchenFristLageArt12) : Ergebnis :=
+  let fristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
   let fristErgebnis : Ergebnis :=
-    if l.vergangeneMonate ≤ fristDurchsetzungsersuchenStandardMonate then .ja
+    if l.massnahmeDatum ≤ fristende then .ja
+    else match l.besondereGruendeFuerVerzoegerung with
+      | some false => .nein
+      | some true => .offen
+      | none => .offen
+  ergebnisUnd l.amtshilfeEroeffnet fristErgebnis
+
+/-- **Art. 12 Abs. 1 (Gesamtfristprüfung einschl. „unverzüglich“):**
+    * Innerhalb der tagesgenauen 6-Monats-Höchstfrist: abhängig von `unverzueglich`
+      (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`).
+    * Nach Ablauf der 6 Monate: ohne besondere Verzögerungsgründe (`some false`) zwingend `.nein`,
+      sonst `.offen` wegen Bewertung der besonderen Gründe. -/
+def durchsetzungsersuchenFristgerechtArt12 (l : DurchsetzungsersuchenFristLageArt12) : Ergebnis :=
+  let fristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
+  let fristErgebnis : Ergebnis :=
+    if l.massnahmeDatum ≤ fristende then
+      optionBoolZuErgebnis l.unverzueglich
     else match l.besondereGruendeFuerVerzoegerung with
       | some false => .nein
       | some true => .offen
@@ -446,6 +569,35 @@ def ablehnungAuskunftsersuchenZulaessigArt14Abs1
     if l.vertraulichkeitArt33Abgelehnt_b || l.justizverfahrenBereitsEingeleitet_c then .ja else .nein
   ergebnisOder grundBC grundA
 
+/-- Disjunkter Status von Unternehmerzusagen nach Art. 14 Abs. 2 UAbs. 1 Buchst. e und UAbs. 2:
+    trennt laufende Frist sauber vom Fristablauf, sodass kein widersprüchlicher Zustand („Frist
+    läuft noch“ gleichzeitig mit „Zusage nicht fristgerecht erfüllt“) auftreten kann. -/
+inductive ZusagenStatusArt14Abs2BuchstE where
+  /-- Keine einschlägigen Unternehmerzusagen akzeptiert. -/
+  | keineZusagenAkzeptiert
+  /-- Akzeptierte Zusagen mit **noch laufender Frist** (Art. 14 Abs. 2 UAbs. 1 Buchst. e). -/
+  | akzeptiertFristLaeuftNoch
+  /-- Gesetzte Frist abgelaufen, Unternehmer hat die Zusagen fristgerecht erfüllt. -/
+  | fristAbgelaufenErfuellt
+  /-- Gesetzte Frist abgelaufen, Unternehmer hat die Zusagen **nicht** fristgerecht erfüllt
+      (Auslöser der Rückausnahme des Art. 14 Abs. 2 UAbs. 2). -/
+  | fristAbgelaufenNichtErfuellt
+  /-- Gesetzte Frist abgelaufen, Erfüllung der Zusagen noch ungeklärt. -/
+  | fristAbgelaufenErfuellungUngeklaert
+deriving DecidableEq, Repr
+
+/-- Auslegungslesart zur Reichweite der Rückausnahme des **Art. 14 Abs. 2 UAbs. 2** („Die ersuchte
+    Behörde muss jedoch dem Durchsetzungsersuchen nach Artikel 12 Folge leisten, wenn der
+    Unternehmer seine Zusagen gemäß Unterabsatz 1 Buchstabe e innerhalb der Frist nicht erfüllt“):
+    * `nurBuchstE`: Die Rückausnahme entzieht allein den Ablehnungsgrund Buchst. e; sonstige
+      unabhängige Ablehnungsgründe (Buchst. a–d) bleiben unberührt.
+    * `ganzesDurchsetzungsersuchen`: Streng nach dem Wortlaut sperrt die Nichterfüllung der
+      Zusagen jede Ablehnung des Durchsetzungsersuchens nach Art. 12 insgesamt. -/
+inductive LesartArt14Abs2UAbs2 where
+  | nurBuchstE
+  | ganzesDurchsetzungsersuchen
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zu den Ablehnungsgründen für ein Durchsetzungsersuchen (Art. 14 Abs. 2). -/
 structure AblehnungDurchsetzungLageArt14Abs2 where
   /-- Vorherige Konsultation mit der ersuchenden Behörde (zwingend für alle Buchst. a–e). -/
@@ -461,18 +613,20 @@ structure AblehnungDurchsetzungLageArt14Abs2 where
   /-- Buchst. d: Ersuchende Behörde hat erforderliche Informationen nach Art. 13 Abs. 1 nicht
       vorgelegt. -/
   art13InfoUnvollstaendig_d : Option Bool
-  /-- Buchst. e: Ersuchte Behörde hat Unternehmerzusagen mit laufender Frist akzeptiert. -/
-  zusagenMitLaufenderFristAkzeptiert_e : Bool
-  /-- **Art. 14 Abs. 2 UAbs. 2 (zwingende Rückausnahme):** Hat der Unternehmer die Zusagen nach
-      Buchst. e innerhalb der gesetzten Frist nicht erfüllt? -/
-  unternehmerErfuelltZusagenNichtFristgerecht : Option Bool
+  /-- Buchst. e und UAbs. 2: Sauber getrennter Frist- und Erfüllungsstatus akzeptierter
+      Unternehmerzusagen. -/
+  zusagenStatus_e : ZusagenStatusArt14Abs2BuchstE
 deriving DecidableEq, Repr
 
-/-- **Art. 14 Abs. 2 UAbs. 1 und 2:** Darf die ersuchte Behörde das Durchsetzungsersuchen
-    ablehnen? Ohne vorherige Konsultation stets `.nein`; stützt sich die Ablehnung allein auf
-    Zusagen (Buchst. e) und erfüllt der Unternehmer diese nicht fristgerecht (`some true`), muss die
-    Behörde gemäß UAbs. 2 dem Durchsetzungsersuchen zwingend Folge leisten (Ablehnung `.nein`). -/
+/-- **Art. 14 Abs. 2 UAbs. 1 und 2:** Darf die ersuchte Behörde das Durchsetzungsersuchen unter
+    der gewählten `LesartArt14Abs2UAbs2` ablehnen?
+    * Ohne vorherige Konsultation stets `.nein`.
+    * Bei `.akzeptiertFristLaeuftNoch` greift Buchst. e (`.ja`).
+    * Bei `.fristAbgelaufenNichtErfuellt` entfällt Buchst. e; unter `.ganzesDurchsetzungsersuchen`
+      wird zudem das gesamte Durchsetzungsersuchen trotz sonstiger Gründe (Buchst. a–d) gesperrt
+      (`.nein`), während unter `.nurBuchstE` sonstige Gründe weiter greifen. -/
 def ablehnungDurchsetzungsersuchenZulaessigArt14Abs2
+    (lesart : LesartArt14Abs2UAbs2)
     (l : AblehnungDurchsetzungLageArt14Abs2) : Ergebnis :=
   if !l.konsultationErfolgt then .nein
   else
@@ -483,10 +637,21 @@ def ablehnungDurchsetzungsersuchenZulaessigArt14Abs2
       ergebnisOder
         (optionBoolZuErgebnis l.keinVerstossNachErmittlung_c)
         (optionBoolZuErgebnis l.art13InfoUnvollstaendig_d)
+    let andereGruende : Ergebnis := ergebnisOder grundAB grundCD
     let grundE : Ergebnis :=
-      if !l.zusagenMitLaufenderFristAkzeptiert_e then .nein
-      else ergebnisNicht (optionBoolZuErgebnis l.unternehmerErfuelltZusagenNichtFristgerecht)
-    ergebnisOder grundAB (ergebnisOder grundCD grundE)
+      match l.zusagenStatus_e with
+      | .akzeptiertFristLaeuftNoch => .ja
+      | _ => .nein
+    match lesart with
+    | .nurBuchstE => ergebnisOder andereGruende grundE
+    | .ganzesDurchsetzungsersuchen =>
+      match l.zusagenStatus_e with
+      | .fristAbgelaufenNichtErfuellt => .nein
+      | .fristAbgelaufenErfuellungUngeklaert =>
+        match andereGruende with
+        | .nein => .nein
+        | .ja | .offen => .offen
+      | _ => ergebnisOder andereGruende grundE
 
 /-! ## Kapitel IV: Koordinierte Aktionen und Unions-Dimension (Art. 15–25) -/
 
@@ -510,14 +675,16 @@ def koordinatorBestimmungArt17
     | some ms => .zustaendigeBehoerde ms
     | none => .kommission
 
-/-- **Art. 17 Abs. 3 Satz 4:** Fristgerechte Mitteilung der Ermittlungsergebnisse durch betroffene
-    Behörden nach Kommissionsunterrichtung über einen mutmaßlichen weitverbreiteten Verstoß mit
-    Unions-Dimension (innerhalb **1 Monats**). -/
+/-- **Art. 17 Abs. 3 Satz 4:** Kalender- und tagesgenaue Fristprüfung für die Mitteilung der
+    Ermittlungsergebnisse nach Kommissionsunterrichtung über einen mutmaßlichen weitverbreiteten
+    Verstoß mit Unions-Dimension (innerhalb **1 Kalendermonats** ab `unterrichtungsDatum` über
+    `addiereMonateDatum`). -/
 def ermittlungsergebnisFristgerechtArt17Abs3
     (verstossUnionsDimension : Ergebnis)
-    (vergangeneMonateSeitUnterrichtung : Nat) : Ergebnis :=
+    (unterrichtungsDatum mitteilungsDatum : DatumZahl) : Ergebnis :=
+  let fristende := addiereMonateDatum unterrichtungsDatum fristErmittlungUnionsDimensionMonate
   ergebnisUnd verstossUnionsDimension
-    (if vergangeneMonateSeitUnterrichtung ≤ fristErmittlungUnionsDimensionMonate then .ja else .nein)
+    (if mitteilungsDatum ≤ fristende then .ja else .nein)
 
 /-- Auslegungslesart zur Binnenverweis-Asymmetrie in **Art. 18 Abs. 1 Buchst. b** („vor der Abgabe
     einer Warnmeldung gemäß Artikel 17 Absatz 3“): Art. 17 Abs. 3 betrifft ausschließlich
@@ -560,9 +727,15 @@ structure TeilnahmeAblehnungLageArt18 where
   beruftSichAufRessourcenmangel : Bool
 deriving DecidableEq, Repr
 
+/-- **ErwG 26:** Fehlende verfügbare Ressourcen bilden niemals einen zulässigen Ablehnungsgrund
+    im abschließenden Katalog des Art. 18 Abs. 1. -/
+def ressourcenmangelBegruendetAblehnungErwG26 : Bool → Bool
+  | true => false
+  | false => false
+
 /-- **Art. 18 Abs. 1 Buchst. a–e (i. V. m. ErwG 26):** Darf eine zuständige Behörde die Teilnahme an
     der koordinierten Aktion ablehnen? Fehlende Ressourcen allein begründen niemals ein
-    Ablehnungsrecht. -/
+    Ablehnungsrecht (`ressourcenmangelBegruendetAblehnungErwG26`). -/
 def teilnahmeAblehnungZulaessigArt18
     (lesart : LesartArt18Abs1BuchstB)
     (l : TeilnahmeAblehnungLageArt18) : Ergebnis :=
@@ -573,7 +746,8 @@ def teilnahmeAblehnungZulaessigArt18
       | .systematischAuchArt16Abs1Warnmeldung => true
   let festeGruende : Bool :=
     l.justizverfahrenOderUrteil_a || b1Aktiv || l.verwaltungsentscheidungBereitsErgangen_b2 ||
-      l.verstossNichtImEigenenMS_d || l.zusagenBereitsErfuellt_e
+      l.verstossNichtImEigenenMS_d || l.zusagenBereitsErfuellt_e ||
+      ressourcenmangelBegruendetAblehnungErwG26 l.beruftSichAufRessourcenmangel
   if festeGruende then .ja
   else optionBoolZuErgebnis l.auswirkungenVernachlaessigbar_c
 
@@ -611,16 +785,25 @@ structure DurchsetzungKoordiniertLageArt21 where
   zusagenNichtFristgerechtUmgesetzt_e : Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 21 Abs. 1 Buchst. a–e:** Sind koordinierte Durchsetzungsmaßnahmen (einschl. Sanktionen
-    nach Art. 21 Abs. 1 UAbs. 1 Satz 2) angezeigt? -/
+/-- **Art. 21 Abs. 1 UAbs. 1 und UAbs. 2 Buchst. a–e:** Sind koordinierte Durchsetzungsmaßnahmen
+    (einschl. Sanktionen nach Art. 21 Abs. 1 UAbs. 1 Satz 2) angezeigt?
+    * Greift eines der nicht abschließenden **Regelbeispiele** („insbesondere angezeigt“, Buchst.
+      a–e), sind Durchsetzungsmaßnahmen angezeigt (`.ja`).
+    * Greift keines der Regelbeispiele a–e, bleibt das Ergebnis wegen der allgemeinen Pflicht aus
+      Art. 21 Abs. 1 UAbs. 1 („ergreifen … alle erforderlichen Durchsetzungsmaßnahmen“) ehrlich
+      **`.offen`** (niemals `.nein`). -/
 def durchsetzungKoordiniertAngezeigtArt21 (l : DurchsetzungKoordiniertLageArt21) : Ergebnis :=
-  if l.keineZusagenVorFristablauf_c || l.zusagenNichtFristgerechtUmgesetzt_e then .ja
-  else
-    ergebnisOder
-      (optionBoolZuErgebnis l.sofortigeMassnahmeErforderlich_a)
-      (ergebnisOder
-        (optionBoolZuErgebnis l.zusagenUngeeignetZurEinstellung_b)
-        (optionBoolZuErgebnis l.zusagenUnzureichend_d))
+  let regelbeispiel : Ergebnis :=
+    if l.keineZusagenVorFristablauf_c || l.zusagenNichtFristgerechtUmgesetzt_e then .ja
+    else
+      ergebnisOder
+        (optionBoolZuErgebnis l.sofortigeMassnahmeErforderlich_a)
+        (ergebnisOder
+          (optionBoolZuErgebnis l.zusagenUngeeignetZurEinstellung_b)
+          (optionBoolZuErgebnis l.zusagenUnzureichend_d))
+  match regelbeispiel with
+  | .ja => .ja
+  | .offen | .nein => .offen
 
 /-- **Art. 22 Abs. 1:** Voraussetzungen für den Abschluss der koordinierten Aktion (Einstellung/
     Untersagung in **allen** betroffenen Mitgliedstaaten oder Feststellung, dass kein solcher
@@ -632,11 +815,15 @@ def koordinierteAktionAbzuschliessenArt22Abs1
     (optionBoolZuErgebnis inAllenBetroffenenMSEingestelltOderUntersagt)
     (optionBoolZuErgebnis keinVerstossBegangen)
 
-/-- **Art. 23 Abs. 3:** Pflicht des Koordinators, die Europäische Bankenaufsichtsbehörde (EBA) als
-    Beobachter einzuladen, wenn eine koordinierte Aktion die in Art. 2 Abs. 10 genannten
-    Richtlinien (RL 2014/17/EU oder RL 2014/92/EU) betrifft. -/
-def ebaBeobachterEinzuladenArt23Abs3 (betrifftRL2014_17OderRL2014_92 : Bool) : Bool :=
-  betrifftRL2014_17OderRL2014_92
+/-- **Art. 23 Abs. 3 i. V. m. Art. 3 Nr. 3:** Pflicht des Koordinators, die Europäische
+    Bankenaufsichtsbehörde (EBA) als Beobachter einzuladen — erfordert kumulativ einen
+    weitverbreiteten Verstoß (oder Verstoß mit Unions-Dimension) für Kapitel IV **und** die
+    Betroffenheit der in Art. 2 Abs. 10 genannten Richtlinien (RL 2014/17/EU oder RL 2014/92/EU). -/
+def ebaBeobachterEinzuladenArt23Abs3
+    (v : VerstossTatbestandArt3)
+    (betrifftRL2014_17OderRL2014_92 : Bool) : Ergebnis :=
+  if !betrifftRL2014_17OderRL2014_92 then .nein
+  else istWeitverbreiteterVerstossArt3Nr3 v
 
 /-! ## Kapitel V–VI: Warnmeldungen, externe Warnmeldungen und 5-Jahres-Speicherfrist (Art. 26–28, 35) -/
 
@@ -662,9 +849,13 @@ structure ExterneWarnmeldungErmaechtigungLageArt27 where
   mitgliedstaatenKonsultiertArt27Abs2 : Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 27 Abs. 1 und 2:** Besteht eine Ermächtigungspflicht zur Abgabe externer Warnmeldungen?
-    Bei Unternehmerverbänden („gegebenenfalls“) sowie bei unbestimmtem Fachwissen oder offener
-    Rechtfertigungsprüfung (`none`) ehrlich `.offen`. -/
+/-- **Art. 27 Abs. 1 und 2 (Materielle Ermächtigungspflicht):** Besteht grundsätzlich eine
+    Ermächtigungspflicht zur Abgabe externer Warnmeldungen?
+    * Nationale Einrichtungen (Abs. 1): abhängig von Fachwissen und fehlender Gegenrechtfertigung
+      („nicht gerechtfertigt“); Unternehmerverbände bleiben wegen „gegebenenfalls“ ehrlich `.offen`.
+    * Unionsverbände (Abs. 2): materielle Ermächtigungspflicht der Kommission für
+      Verbraucherverbände (`.ja`) bzw. Ermessen für Unternehmerverbände (`.offen`), unabhängig von
+      der gesondert geprüften Verfahrensvoraussetzung der Mitgliedstaaten-Konsultation. -/
 def externeWarnmeldungErmaechtigungPflichtArt27
     (l : ExterneWarnmeldungErmaechtigungLageArt27) : Ergebnis :=
   match l.stelle with
@@ -680,22 +871,57 @@ def externeWarnmeldungErmaechtigungPflichtArt27
         (ergebnisNicht (optionBoolZuErgebnis l.ermaechtigungNichtGerechtfertigt)) with
     | .nein => .nein
     | _ => .offen
-  | .unionsverbandVerbraucher =>
-    if l.mitgliedstaatenKonsultiertArt27Abs2 then .ja else .nein
-  | .unionsverbandUnternehmer =>
-    -- „und gegebenenfalls Unternehmerinteressen auf Unionsebene“
-    if !l.mitgliedstaatenKonsultiertArt27Abs2 then .nein else .offen
+  | .unionsverbandVerbraucher => .ja
+  | .unionsverbandUnternehmer => .offen
 
-/-- **Art. 27 Abs. 3 Satz 1:** Zwingende Unverbindlichkeit externer Warnmeldungen — zuständige
-    Behörden sind **niemals** verpflichtet, als Antwort auf eine externe Warnmeldung ein Verfahren
-    einzuleiten oder eine Maßnahme zu ergreifen. -/
-def behoerdeVerpflichtetDurchExterneWarnmeldungArt27Abs3 (_ : ExterneWarnstelleArt27) : Ergebnis :=
-  .nein
+/-- **Art. 27 Abs. 2 (Verfahrensreife / Konsultationsvoraussetzung):** Darf die Ermächtigung
+    verfahrensrechtlich bereits erteilt werden? Bei Unionsverbänden nach Art. 27 Abs. 2 setzt die
+    Ermächtigung durch die Kommission zwingend die vorherige Konsultation mit den Mitgliedstaaten
+    voraus; ohne Konsultation ist die Ermächtigung noch nicht verfahrensreif (`.nein`), ohne dass
+    dadurch die materielle Ermächtigungspflicht nach `externeWarnmeldungErmaechtigungPflichtArt27`
+    entfiele. -/
+def externeWarnmeldungVerfahrensreifArt27
+    (l : ExterneWarnmeldungErmaechtigungLageArt27) : Ergebnis :=
+  match l.stelle with
+  | .unionsverbandVerbraucher | .unionsverbandUnternehmer =>
+    if !l.mitgliedstaatenKonsultiertArt27Abs2 then .nein
+    else externeWarnmeldungErmaechtigungPflichtArt27 l
+  | _ => externeWarnmeldungErmaechtigungPflichtArt27 l
 
-/-- **Art. 35 Abs. 2 Satz 2:** Einrichtungen, die externe Warnmeldungen abgeben, haben **keinen**
-    Zugriff auf die elektronische CPC-Datenbank. -/
-def datenbankZugriffExterneWarnstelleArt35Abs2 (_ : ExterneWarnstelleArt27) : Ergebnis :=
-  .nein
+/-- Quelle einer Warnmeldung bzw. Unterrichtung im Kontrast zwischen Art. 17 Abs. 3 (pflichtige
+    Ermittlungsauslösung durch die Kommission) und Art. 27 Abs. 3 (unverbindliche externe
+    Warnmeldung). -/
+inductive WarnmeldungsQuelleArt17Und27 where
+  | kommissionsUnterrichtungUnionsDimensionArt17Abs3
+  | externeWarnmeldungArt27 (stelle : ExterneWarnstelleArt27)
+deriving DecidableEq, Repr
+
+/-- **Art. 17 Abs. 3 Satz 3 vs. Art. 27 Abs. 3 Satz 1:** Löst die Warnmeldung bzw. Unterrichtung
+    eine Ermittlungs- oder Verfahrenseinleitungspflicht der zuständigen Behörden aus?
+    * Kommissionsunterrichtung bei Unions-Dimension (Art. 17 Abs. 3 Satz 3): `.ja` (Pflicht zu
+      geeigneten Ermittlungen).
+    * Externe Warnmeldung (Art. 27 Abs. 3 Satz 1): stets `.nein` (keine Verpflichtung der Behörden,
+      ein Verfahren einzuleiten oder eine Maßnahme zu ergreifen). -/
+def einleitungspflichtNachWarnmeldungArt17Und27 : WarnmeldungsQuelleArt17Und27 → Ergebnis
+  | .kommissionsUnterrichtungUnionsDimensionArt17Abs3 => .ja
+  | .externeWarnmeldungArt27 _ => .nein
+
+/-- Akteurskategorien im Hinblick auf den Zugriff auf die elektronische CPC-Datenbank nach
+    Art. 35 Abs. 1 Satz 3 und Abs. 2 Satz 2. -/
+inductive DatenbankAkteurArt35 where
+  | zustaendigeBehoerde
+  | zentraleVerbindungsstelle
+  | kommission
+  | externeWarnstelle (stelle : ExterneWarnstelleArt27)
+deriving DecidableEq, Repr
+
+/-- **Art. 35 Abs. 1 Satz 3 vs. Abs. 2 Satz 2:** Hat der jeweilige Akteur unmittelbaren Zugriff
+    auf die elektronische CPC-Datenbank? Behörden, zentrale Verbindungsstellen und die Kommission
+    haben unmittelbaren Zugriff (`.ja`), Einrichtungen nach Art. 27 Abs. 1–2 ausdrücklich keinen
+    (`.nein`). -/
+def datenbankZugriffZulaessigArt35 : DatenbankAkteurArt35 → Ergebnis
+  | .zustaendigeBehoerde | .zentraleVerbindungsstelle | .kommission => .ja
+  | .externeWarnstelle _ => .nein
 
 /-- **Art. 26 Abs. 1–2 und Art. 28:** Pflicht zur Warnmeldung (Art. 26) bzw. zur Mitteilung
     nationaler Durchsetzungsmaßnahmen (Art. 28) bei begründetem Verdacht grenzüberschreitender
@@ -707,38 +933,38 @@ def warnmeldungPflichtArt26
     (optionBoolZuErgebnis begruendeterVerdachtCpcVerstoss)
     (optionBoolZuErgebnis beeintraechtigungAndererMSMoeglich)
 
-/-- Auslöseereignisse für den Beginn der 5-jährigen Höchstspeicherfrist nach Art. 35 Abs. 3
-    UAbs. 2 Buchst. a–c.
-    Hinweis zu Buchst. b: Der Wortlaut zitiert „Artikel 22 Absatz 1“, meint jedoch die
-    Abschlussmeldung des Koordinators nach Art. 22 Abs. 2. -/
+/-- Auslöseereignisse (samt Auslösedatum `JJJJMMTT`) für den Beginn der 5-jährigen
+    Höchstspeicherfrist nach Art. 35 Abs. 3 UAbs. 2 Buchst. a–c.
+    Hinweis zu Buchst. b: „den Abschluss der koordinierten Aktion nach Artikel 22 Absatz 1 meldet“
+    bezieht sich korrekt auf den materiellen Abschluss nach Art. 22 Abs. 1 (in DE, EN und FR
+    übereinstimmend). -/
 inductive SpeicherfristAusloeserArt35Abs3 where
   /-- Buchst. a: Ersuchte Behörde meldet nach Art. 12 Abs. 2 die Einstellung des Verstoßes. -/
-  | einstellungMeldungArt12Abs2_a
-  /-- Buchst. b: Koordinator meldet Abschluss der koordinierten Aktion (Wortlaut: Art. 22 Abs. 1;
-      systematisch: Art. 22 Abs. 2). -/
-  | abschlussMeldungKoordinatorArt22_b
+  | einstellungMeldungArt12Abs2_a (datum : DatumZahl)
+  /-- Buchst. b: Koordinator meldet den Abschluss der koordinierten Aktion nach Art. 22 Abs. 1. -/
+  | abschlussMeldungKoordinatorArt22_b (datum : DatumZahl)
   /-- Buchst. c: In allen anderen Fällen Eingabe der Informationen in die Datenbank. -/
-  | datenbankEingabeSonstige_c
+  | datenbankEingabeSonstige_c (datum : DatumZahl)
 deriving DecidableEq, Repr
 
-/-- Exakte Addition von 5 Kalenderjahren auf eine `JJJJMMTT`-Datumzahl (`+ 50000`, gültig für alle
-    Nicht-Schalttage; für den 29. Februar gilt das Ende des Februars fünf Jahre später). -/
-def fristendeFuenfJahreDatum (ausloeseDatum : DatumZahl) : DatumZahl :=
-  ausloeseDatum + 50000
+/-- Extrahiert das Auslösedatum (`JJJJMMTT`) aus dem jeweiligen Fristauslöser nach Art. 35 Abs. 3
+    UAbs. 2 Buchst. a–c. -/
+def ausloeseDatumArt35Abs3 : SpeicherfristAusloeserArt35Abs3 → DatumZahl
+  | .einstellungMeldungArt12Abs2_a d => d
+  | .abschlussMeldungKoordinatorArt22_b d => d
+  | .datenbankEingabeSonstige_c d => d
 
 /-- Sachverhalt zur Prüfung der zulässigen Speicherdauer in der elektronischen Datenbank nach
-    Art. 35 Abs. 3 UAbs. 1 und 2. -/
+    Art. 35 Abs. 3 UAbs. 1 und 2. Die 5-Jahres-Grenze wird konsistent allein aus `ausloeser`
+    und `pruefDatum` berechnet (ohne redundantes Jahresfeld). -/
 structure DatenbankSpeicherungLageArt35Abs3 where
+  /-- Auslöseereignis nach Buchst. a, b oder c samt seinem Kalenderdatum (`JJJJMMTT`). -/
   ausloeser : SpeicherfristAusloeserArt35Abs3
   /-- Wurde die Warnmeldung als unbegründet zurückgezogen (Art. 35 Abs. 3 UAbs. 1: unverzügliche
       Löschung durch die Kommission)? -/
   warnmeldungUnbegruendetZurueckgezogen : Bool
-  /-- Tag des Auslöseereignisses (`JJJJMMTT`). -/
-  ausloeseDatum : DatumZahl
   /-- Prüfungsstichtag (`JJJJMMTT`). -/
   pruefDatum : DatumZahl
-  /-- Vergangene volle Jahre seit dem Auslöseereignis (für den direkten 5-vs.-6-Jahre-Test). -/
-  vergangeneJahre : Nat
   /-- Ist die weitere Speicherung für die Erhebungs- und Verarbeitungszwecke noch erforderlich
       (Art. 35 Abs. 3 UAbs. 2 Hs. 1)? -/
   weiterhinErforderlich : Option Bool
@@ -747,93 +973,155 @@ deriving DecidableEq, Repr
 /-- **Art. 35 Abs. 3 UAbs. 1–2:** Darf ein Verstoßdatensatz weiterhin in der elektronischen
     Datenbank gespeichert bleiben?
     * Bei Rücknahme einer unbegründeten Warnmeldung: stets `.nein`.
-    * Bei Überschreitung der harten **5-Jahres-Höchstspeicherfrist** (`vergangeneJahre > 5` oder
-      `pruefDatum > ausloeseDatum + 50000`): stets `.nein`.
+    * Bei Überschreitung der harten **5-Jahres-Höchstspeicherfrist**
+      (`pruefDatum > fristendeFuenfJahreDatum (ausloeseDatumArt35Abs3 ausloeser)`): stets `.nein`.
     * Innerhalb der 5 Jahre: abhängig von der Zweckerforderlichkeit (`weiterhinErforderlich`). -/
 def datenbankSpeicherungZulaessigArt35Abs3 (l : DatenbankSpeicherungLageArt35Abs3) : Ergebnis :=
   if l.warnmeldungUnbegruendetZurueckgezogen then .nein
-  else if l.vergangeneJahre > hoechstspeicherfristDatenbankJahre ||
-          l.pruefDatum > fristendeFuenfJahreDatum l.ausloeseDatum then .nein
+  else if l.pruefDatum > fristendeFuenfJahreDatum (ausloeseDatumArt35Abs3 l.ausloeser) then .nein
   else optionBoolZuErgebnis l.weiterhinErforderlich
 
-/-! ## Sätze, zweiseitige Fristgrenzen, Lesartendivergenz und Nicht-Leerheit -/
+/-! ## Sätze, tagesgenaue Fristgrenzen, Lesartendivergenzen und Nicht-Leerheit -/
 
-/-- **Art. 11 Abs. 1 (Zweiseitige 30-vs.-31-Tage-Grenze und abweichend vereinbarte Frist):**
-    Bei Standardfrist ist Tag `30` fristgerecht (`.ja`) und Tag `31` verfristet (`.nein`); bei
-    vereinbarter kürzerer Frist von `14` Tagen ist Tag `14` fristgerecht (`.ja`) und Tag `15`
-    verfristet (`.nein`). -/
+/-- **Art. 11 Abs. 1 (Höchstfrist 30 vs. 31 Tage, vereinbarte Frist und „unverzüglich“):**
+    * Höchstfrist: Tag `30` erfüllt die Standard-Höchstfrist (`.ja`), Tag `31` verletzt sie
+      (`.nein`); bei vereinbarter Frist von `14` Tagen entsprechend `14` → `.ja` und `15` → `.nein`.
+    * Gesamtfrist einschl. „unverzüglich“: Am 30. Tag hängt die Fristgerechtheit von
+      `unverzueglich` ab (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`). -/
 theorem art11_auskunftsfrist_30_vs_31_und_vereinbart :
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30⟩ = .ja ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 31⟩ = .nein ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, some 14, 14⟩ = .ja ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, some 14, 15⟩ = .nein := by
+    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, none, 30, none⟩ = .ja ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, none, 31, some true⟩ = .nein ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, some 14, 14, none⟩ = .ja ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, some 14, 15, some true⟩ = .nein ∧
+    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, some true⟩ = .ja ∧
+    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, some false⟩ = .nein ∧
+    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, none⟩ = .offen ∧
+    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 31, some true⟩ = .nein := by
   decide
 
-/-- **Art. 12 Abs. 1 (Zweiseitige 6-vs.-7-Monate-Grenze bei Durchsetzungsersuchen):**
-    Nach `6` Monaten ist die Maßnahme fristgerecht (`.ja`); nach `7` Monaten ohne besondere
-    Verzögerungsgründe liegt eine Fristverletzung vor (`.nein`), mit vorgebrachten oder ungeklärten
-    besonderen Gründen bleibt die Zulässigkeit ehrlich `.offen`. -/
-theorem art12_durchsetzungsfrist_6_vs_7_monate :
-    durchsetzungsersuchenFristgerechtArt12 ⟨.ja, 6, some false⟩ = .ja ∧
-    durchsetzungsersuchenFristgerechtArt12 ⟨.ja, 7, some false⟩ = .nein ∧
-    durchsetzungsersuchenFristgerechtArt12 ⟨.ja, 7, some true⟩ = .offen ∧
-    durchsetzungsersuchenFristgerechtArt12 ⟨.ja, 7, none⟩ = .offen := by
+/-- **Art. 12 Abs. 1 (Tagesgenaue 6-Monats-Höchstfrist, Monatsend-Kappung und „unverzüglich“):**
+    * Bei Eingang am `15. 1. 2026` (`20260115`) endet die 6-Monats-Frist exakt am `15. 7. 2026`
+      (`20260715`): Maßnahme am `20260715` wahrt die Höchstfrist (`.ja`), bereits einen Tag später
+      am `20260716` verletzt sie die Frist ohne besondere Gründe (`.nein`) und bleibt mit
+      vorgebrachten oder ungeklärten besonderen Gründen ehrlich `.offen`.
+    * Monatsend-Kappung (VO (EWG, Euratom) Nr. 1182/71): Eingang `31. 8. 2026` + 6 Monate endet am
+      `28. 2. 2027` (`20270228` → `.ja`, `20270301` → `.nein`).
+    * Gesamtfrist einschl. „unverzüglich“: Am `20260715` ergibt `unverzueglich = some false` `.nein`
+      und `none` ehrlich `.offen`. -/
+theorem art12_durchsetzungsfrist_tagesgenau_sechs_monate :
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260115, 20260715, none, some false⟩ = .ja ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260115, 20260716, some true, some false⟩ = .nein ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260115, 20260716, some true, some true⟩ = .offen ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260115, 20260716, some true, none⟩ = .offen ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260831, 20270228, none, some false⟩ = .ja ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260831, 20270301, some true, some false⟩ = .nein ∧
+    durchsetzungsersuchenFristgerechtArt12
+      ⟨.ja, 20260115, 20260715, some true, some false⟩ = .ja ∧
+    durchsetzungsersuchenFristgerechtArt12
+      ⟨.ja, 20260115, 20260715, some false, some false⟩ = .nein ∧
+    durchsetzungsersuchenFristgerechtArt12
+      ⟨.ja, 20260115, 20260715, none, some false⟩ = .offen := by
   decide
 
-/-- **Art. 2 Abs. 10 vs. Art. 23 Abs. 3 (RL 2014/17/EU und RL 2014/92/EU):**
-    Für Verstöße innerhalb der Union gegen Wohnimmobilienkredit- oder Zahlungskonten-RL ist
-    Kapitel III (Amtshilfe) zwingend gesperrt (`.nein`), während bei koordinierten Aktionen nach
-    Kapitel IV die EBA zwingend als Beobachter einzuladen ist (`true`). -/
-theorem art2_abs10_ausschluss_kapitel_iii_und_art23_eba
-    (v : VerstossTatbestandArt3) :
-    amtshilfeKapitelIIIEroeffnet v true = .nein ∧
-    ebaBeobachterEinzuladenArt23Abs3 true = true ∧
-    ebaBeobachterEinzuladenArt23Abs3 false = false := by
-  simp [amtshilfeKapitelIIIEroeffnet, ebaBeobachterEinzuladenArt23Abs3]
+/-- **Art. 2 Abs. 10 vs. Art. 19 Abs. 2 und Art. 23 Abs. 3 (RL 2014/17/EU und RL 2014/92/EU):**
+    * Für einen bloßen Verstoß innerhalb der Union (`1` anderer MS) gegen RL 2014/17/EU oder
+      RL 2014/92/EU sind sowohl Kapitel III (Art. 2 Abs. 10: `.nein`) als auch die EBA-Einladung
+      (mangels weitverbreitetem Verstoß: `.nein`) ausgeschlossen.
+    * Bei einem weitverbreiteten Verstoß (`2` andere MS) bleibt die bilaterale Amtshilfe nach
+      Art. 2 Abs. 10 zwar für reine Verstöße innerhalb der Union gesperrt (`.nein`), im Rahmen der
+      koordinierten Aktion nach Kapitel IV darf der Amtshilfemechanismus jedoch gemäß Art. 19 Abs. 2
+      genutzt werden (`.ja`), und die EBA ist nach Art. 23 Abs. 3 als Beobachter einzuladen (`.ja`). -/
+theorem art2_abs10_ausschluss_kapitel_iii_und_art23_eba :
+    let vUnion : VerstossTatbestandArt3 :=
+      { stichtag := 20260912
+        normImAnhangErfasst := true
+        verbraucherB2C := true
+        kollektivinteressenGeschaedigtOderDrohend := some true
+        zeitstatus := .fortdauernd
+        andereBetroffeneMSZuAnknuepfung := 1
+        anknuepfungsMSVerbraucherBetroffen := true
+        gleichzeitigeBetroffeneMS := 1
+        gemeinsameMerkmaleArt3Nr3b := some true
+        betroffeneUnionsbevoelkerung := 100000000
+        gesamtUnionsbevoelkerung := 450000000 }
+    let vWeit : VerstossTatbestandArt3 :=
+      { vUnion with andereBetroffeneMSZuAnknuepfung := 2 }
+    amtshilfeKapitelIIIEroeffnet vUnion true = .nein ∧
+    ebaBeobachterEinzuladenArt23Abs3 vUnion true = .nein ∧
+    amtshilfeKapitelIIIEroeffnet vWeit true = .nein ∧
+    amtshilfeInKoordinierterAktionArt19Abs2 vWeit (some true) = .ja ∧
+    ebaBeobachterEinzuladenArt23Abs3 vWeit true = .ja ∧
+    ebaBeobachterEinzuladenArt23Abs3 vWeit false = .nein := by
+  decide
 
-/-- **Art. 14 Abs. 2 UAbs. 2 (Rückausnahme bei nicht erfüllten Zusagen):**
-    Solange die Frist akzeptierter Unternehmerzusagen noch läuft (`some false` für Nichterfüllung),
-    darf die ersuchte Behörde das Durchsetzungsersuchen nach Konsultation ablehnen (`.ja`); erfüllt
-    der Unternehmer die Zusagen nicht fristgerecht (`some true`), erlischt das Ablehnungsrecht
-    zwingend (`.nein`). Ohne vorherige Konsultation ist jede Ablehnung nach Art. 14 Abs. 2
-    ausgeschlossen (`.nein`). -/
+/-- **Art. 14 Abs. 2 UAbs. 1 Buchst. e und UAbs. 2 (Saubere Trennung des Friststatus und
+    Lesartendivergenz `nurBuchstE` vs. `ganzesDurchsetzungsersuchen`):**
+    * Bei laufender Zusagenfrist (`.akzeptiertFristLaeuftNoch`) greift Buchst. e unter beiden
+      Lesarten (`.ja`); nach Fristablauf ohne Erfüllung (`.fristAbgelaufenNichtErfuellt`) entfällt
+      Buchst. e unter beiden Lesarten (`.nein`).
+    * Besteht daneben ein unabhängiger Ablehnungsgrund (z. B. Gerichtsverfahren nach Buchst. a),
+      divergieren die Lesarten bei `.fristAbgelaufenNichtErfuellt`: `.nurBuchstE` lässt die
+      Ablehnung weiter zu (`.ja`), während `.ganzesDurchsetzungsersuchen` sie vollständig sperrt
+      (`.nein`).
+    * Ohne vorherige Konsultation ist jede Ablehnung ausgeschlossen (`.nein`). -/
 theorem art14_abs2_zusagen_rueckausnahme_und_konsultation :
-    let lBasis : AblehnungDurchsetzungLageArt14Abs2 :=
+    let lLaufend : AblehnungDurchsetzungLageArt14Abs2 :=
       { konsultationErfolgt := true
         justizverfahrenOderEntscheidung_a := false
         nationaleDurchsetzungOderEntscheidung_b := false
         keinVerstossNachErmittlung_c := some false
         art13InfoUnvollstaendig_d := some false
-        zusagenMitLaufenderFristAkzeptiert_e := true
-        unternehmerErfuelltZusagenNichtFristgerecht := some false }
-    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 lBasis = .ja ∧
-    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2
-      { lBasis with unternehmerErfuelltZusagenNichtFristgerecht := some true } = .nein ∧
-    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2
-      { lBasis with konsultationErfolgt := false } = .nein := by
+        zusagenStatus_e := .akzeptiertFristLaeuftNoch }
+    let lNichtErfuellt : AblehnungDurchsetzungLageArt14Abs2 :=
+      { lLaufend with zusagenStatus_e := .fristAbgelaufenNichtErfuellt }
+    let lMitGrundA : AblehnungDurchsetzungLageArt14Abs2 :=
+      { lNichtErfuellt with justizverfahrenOderEntscheidung_a := true }
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .nurBuchstE lLaufend = .ja ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .ganzesDurchsetzungsersuchen lLaufend = .ja ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .nurBuchstE lNichtErfuellt = .nein ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .ganzesDurchsetzungsersuchen lNichtErfuellt = .nein ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .nurBuchstE lMitGrundA = .ja ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .ganzesDurchsetzungsersuchen lMitGrundA = .nein ∧
+    ablehnungDurchsetzungsersuchenZulaessigArt14Abs2 .nurBuchstE
+      { lLaufend with konsultationErfolgt := false } = .nein := by
   decide
 
 /-- **Art. 17 Abs. 2–4 (Koordinator-Auffangregel, zwingende Kommissionskoordination bei
-    Unions-Dimension und 1-vs.-2-Monate-Ermittlungsfrist):**
+    Unions-Dimension und tagesgenaue 1-Monats-Ermittlungsfrist):**
     * Bei Unions-Dimension koordiniert stets die Kommission (auch wenn Behörden einen MS vorschlagen).
     * Ohne Unions-Dimension fällt die Koordination bei fehlender Einigung an die Kommission.
-    * Ermittlungsergebnisse nach Art. 17 Abs. 3: `1` Monat → `.ja`, `2` Monate → `.nein`. -/
+    * Tagesgenaue 1-Monats-Frist nach Art. 17 Abs. 3:
+      - Unterrichtung `20260115`: `20260215` → `.ja`, `20260216` → `.nein`;
+      - Monatsende Nicht-Schaltjahr (`20260131`): `20260228` → `.ja`, `20260301` → `.nein`;
+      - Monatsende Schaltjahr (`20240131`): `20240229` → `.ja`, `20240301` → `.nein`. -/
 theorem art17_koordinator_und_ein_monat_grenze (ms : Mitgliedstaat) :
     koordinatorBestimmungArt17 true (some ms) = .kommission ∧
     koordinatorBestimmungArt17 false none = .kommission ∧
     koordinatorBestimmungArt17 false (some ms) = .zustaendigeBehoerde ms ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 1 = .ja ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 2 = .nein := by
-  simp [koordinatorBestimmungArt17, ermittlungsergebnisFristgerechtArt17Abs3, ergebnisUnd,
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260215 = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260216 = .nein ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260228 = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260301 = .nein ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240229 = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240301 = .nein := by
+  simp [koordinatorBestimmungArt17, ermittlungsergebnisFristgerechtArt17Abs3,
+    addiereMonateDatum, tageImMonat, istSchaltjahr, ergebnisUnd,
     fristErmittlungUnionsDimensionMonate]
 
 /-- **Art. 18 Abs. 1 Buchst. b (Lesartendivergenz bei gewöhnlichem weitverbreitetem Verstoß) und
-    ErwG 26 (Ressourcenmangel genügt niemals):**
+    ErwG 26 (Invarianz gegenüber Ressourcenmangel):**
     * Hat eine Behörde nationale Durchsetzungsbefugnisse vor einer Art.-16-Abs.-1-Warnmeldung
       (ohne Unions-Dimension und ohne ergangene Verwaltungsentscheidung) eingeleitet, scheitert die
       Teilnahmeverweigerung nach der strengen Wortlautlesart (`.nein`), während sie nach der
-      systematischen Lesart greift (`.ja`).
-    * Ein bloßer Ressourcenmangel begründet unter keiner Lesart ein Ablehnungsrecht (`.nein`). -/
+      systematischen Lesart (gestützt auf ErwG 27) greift (`.ja`).
+    * Die Berufung auf Ressourcenmangel allein begründet (als Definitions- und Invarianzregel nach
+      ErwG 26) unter keiner Lesart ein Ablehnungsrecht (`.nein`). -/
 theorem art18_lesartendivergenz_und_ressourcenmangel :
     let fallB1 : TeilnahmeAblehnungLageArt18 :=
       { istUnionsDimensionArt17Abs3 := false
@@ -854,10 +1142,20 @@ theorem art18_lesartendivergenz_und_ressourcenmangel :
     teilnahmeAblehnungZulaessigArt18 .systematischAuchArt16Abs1Warnmeldung nurRessourcen = .nein := by
   decide
 
-/-- **Art. 20 Abs. 3 und Art. 21 Abs. 1 (Zusagenprüfung und Durchsetzungsauslöser):**
-    Fristablauf ohne Zusagen (`c`) oder Nichtumsetzung akzeptierter Zusagen (`e`) löst zwingend
-    koordinierte Durchsetzungsmaßnahmen aus (`.ja`); die Verhältnismäßigkeit vorgeschlagener
-    Zusagen bleibt bei fehlender Bewertung ehrlich `.offen`. -/
+/-- **ErwG 26 (Invarianzsatz / Definitionssatz):** Die Berufung auf fehlende Ressourcen ändert das
+    Ergebnis der Ablehnungsprüfung nach Art. 18 Abs. 1 in keinem Fall. -/
+theorem art18_ressourcenmangel_invarianz
+    (lesart : LesartArt18Abs1BuchstB) (l : TeilnahmeAblehnungLageArt18) :
+    teilnahmeAblehnungZulaessigArt18 lesart { l with beruftSichAufRessourcenmangel := true } =
+    teilnahmeAblehnungZulaessigArt18 lesart { l with beruftSichAufRessourcenmangel := false } := by
+  rfl
+
+/-- **Art. 20 Abs. 3 und Art. 21 Abs. 1 (Zusagenprüfung und Regelbeispiele für koordinierte
+    Durchsetzungsmaßnahmen):**
+    Fristablauf ohne Zusagen (`c`) oder Nichtumsetzung akzeptierter Zusagen (`e`) erfüllt jeweils
+    ein **Regelbeispiel** des Art. 21 Abs. 1 UAbs. 2 („insbesondere angezeigt“) und ergibt `.ja`;
+    greift keines der Regelbeispiele a–e, bleibt die Erforderlichkeit wegen der allgemeinen
+    Durchsetzungspflicht aus Art. 21 Abs. 1 UAbs. 1 ehrlich `.offen` (niemals `.nein`). -/
 theorem art20_und_art21_zusagen_und_durchsetzung :
     zusagenAnzunehmenArt20Abs3 (some true) (some true) = .ja ∧
     zusagenAnzunehmenArt20Abs3 none (some true) = .offen ∧
@@ -867,15 +1165,29 @@ theorem art20_und_art21_zusagen_und_durchsetzung :
     durchsetzungKoordiniertAngezeigtArt21
       ⟨some false, some false, true, some false, false⟩ = .ja ∧
     durchsetzungKoordiniertAngezeigtArt21
-      ⟨some false, some false, false, some false, false⟩ = .nein := by
+      ⟨some false, some false, false, some false, false⟩ = .offen := by
   decide
 
-/-- **Art. 27 Abs. 1–3 und Art. 35 Abs. 2 (Externe Warnmeldungen — Ermessen, Unverbindlichkeit
-    und Datenbank-Ausschluss):**
-    * Verbraucherorganisationen mit Fachwissen und ohne entgegenstehende Rechtfertigung sind zu
-      ermächtigen (`.ja`), Unternehmerverbände bleiben wegen „gegebenenfalls“ ehrlich `.offen`.
-    * Keine externe Warnmeldung verpflichtet eine Behörde zum Tätigwerden (`.nein`).
-    * Keine externe Warnstelle erhält Zugriff auf die CPC-Datenbank (`.nein`). -/
+/-- **Art. 21 Abs. 1 UAbs. 1–2 (Offenheit außerhalb der Regelbeispiele):**
+    Da Buchst. a–e nur Regelbeispiele („insbesondere angezeigt“) neben der allgemeinen Pflicht aus
+    UAbs. 1 darstellen, liefert `durchsetzungKoordiniertAngezeigtArt21` niemals `.nein`. -/
+theorem art21_abs1_nie_nein (l : DurchsetzungKoordiniertLageArt21) :
+    durchsetzungKoordiniertAngezeigtArt21 l ≠ .nein := by
+  unfold durchsetzungKoordiniertAngezeigtArt21
+  dsimp only
+  split <;> simp
+
+/-- **Art. 27 Abs. 1–3 und Art. 35 Abs. 1–2 (Externe Warnmeldungen — materielle Pflicht vs.
+    Konsultations-Verfahrensreife, Kontrast der Einleitungspflicht und des Datenbankzugriffs):**
+    * Nationale Verbraucherorganisationen mit Fachwissen sind zu ermächtigen (`.ja`),
+      Unternehmerverbände bleiben wegen „gegebenenfalls“ ehrlich `.offen`.
+    * Bei Unionsverbänden (Art. 27 Abs. 2) besteht die materielle Ermächtigungspflicht für
+      Verbraucherverbände auch vor Konsultation (`.ja`), während die Verfahrensreife erst nach
+      Konsultation der Mitgliedstaaten eintritt (`.nein` → `.ja`).
+    * Kontrast Art. 17 Abs. 3 vs. Art. 27 Abs. 3: Kommissionsunterrichtung löst Ermittlungspflicht
+      aus (`.ja`), externe Warnmeldungen verpflichten Behörden niemals (`.nein`).
+    * Kontrast Art. 35 Abs. 1 vs. Abs. 2: Zuständige Behörden, zentrale Verbindungsstellen und die
+      Kommission haben unmittelbaren Datenbankzugriff (`.ja`), externe Warnstellen keinen (`.nein`). -/
 theorem art27_und_art35_externe_warnmeldungen (s : ExterneWarnstelleArt27) :
     externeWarnmeldungErmaechtigungPflichtArt27
       ⟨.verbraucherorganisationNational, some true, some false, false⟩ = .ja ∧
@@ -883,28 +1195,45 @@ theorem art27_und_art35_externe_warnmeldungen (s : ExterneWarnstelleArt27) :
       ⟨.verbraucherorganisationNational, some true, none, false⟩ = .offen ∧
     externeWarnmeldungErmaechtigungPflichtArt27
       ⟨.unternehmerverbandNational, some true, some false, false⟩ = .offen ∧
-    behoerdeVerpflichtetDurchExterneWarnmeldungArt27Abs3 s = .nein ∧
-    datenbankZugriffExterneWarnstelleArt35Abs2 s = .nein := by
+    externeWarnmeldungErmaechtigungPflichtArt27
+      ⟨.unionsverbandVerbraucher, none, none, false⟩ = .ja ∧
+    externeWarnmeldungVerfahrensreifArt27
+      ⟨.unionsverbandVerbraucher, none, none, false⟩ = .nein ∧
+    externeWarnmeldungVerfahrensreifArt27
+      ⟨.unionsverbandVerbraucher, none, none, true⟩ = .ja ∧
+    externeWarnmeldungVerfahrensreifArt27
+      ⟨.unionsverbandUnternehmer, none, none, true⟩ = .offen ∧
+    einleitungspflichtNachWarnmeldungArt17Und27 .kommissionsUnterrichtungUnionsDimensionArt17Abs3 = .ja ∧
+    einleitungspflichtNachWarnmeldungArt17Und27 (.externeWarnmeldungArt27 s) = .nein ∧
+    datenbankZugriffZulaessigArt35 .zustaendigeBehoerde = .ja ∧
+    datenbankZugriffZulaessigArt35 .kommission = .ja ∧
+    datenbankZugriffZulaessigArt35 (.externeWarnstelle s) = .nein := by
   cases s <;> decide
 
-/-- **Art. 35 Abs. 3 UAbs. 1–2 (Zweiseitige 5-Jahres-Höchstspeicherfrist — `5` vs. `6` Jahre und
-    tagesgenaue Datumsgrenze `20310912` vs. `20310913`):**
-    Für ein Auslöseereignis am `12. 9. 2026` (`20260912`) ist die Speicherung bei fortdauernder
-    Erforderlichkeit am `12. 9. 2031` (`5` Jahre) noch zulässig (`.ja`), bereits einen Tag später
-    am `13. 9. 2031` bzw. im `6.` Jahr zwingend unzulässig (`.nein`); ebenso zwingend unzulässig
-    bei Rücknahme einer unbegründeten Warnmeldung, und ehrlich `.offen` innerhalb der 5 Jahre bei
-    ungeklärter Erforderlichkeit. -/
+/-- **Art. 35 Abs. 3 UAbs. 1–2 (Tagesgenaue 5-Jahres-Höchstspeicherfrist ohne redundantes
+    Jahresfeld — einschl. Schalttags-Kappung `20240229` → `20290228`):**
+    * Für eine Abschlussmeldung am `12. 9. 2026` (`20260912`) ist die Speicherung bei fortdauernder
+      Erforderlichkeit am `12. 9. 2031` noch zulässig (`.ja`), bereits am `13. 9. 2031` zwingend
+      unzulässig (`.nein`).
+    * Für einen Schalttags-Auslöser am `29. 2. 2024` (`20240229`) endet die 5-Jahres-Frist am
+      `28. 2. 2029` (`20290228` → `.ja`, `20290301` → `.nein`).
+    * Unbegründet zurückgezogene Warnmeldungen sind sofort zu löschen (`.nein`); innerhalb der
+      5 Jahre bleibt die Zulässigkeit bei ungeklärter Erforderlichkeit ehrlich `.offen`. -/
 theorem art35_abs3_fuenf_jahre_zweiseitige_grenze :
     let basis : DatenbankSpeicherungLageArt35Abs3 :=
-      { ausloeser := .abschlussMeldungKoordinatorArt22_b
+      { ausloeser := .abschlussMeldungKoordinatorArt22_b 20260912
         warnmeldungUnbegruendetZurueckgezogen := false
-        ausloeseDatum := 20260912
         pruefDatum := 20310912
-        vergangeneJahre := 5
+        weiterhinErforderlich := some true }
+    let schalttag : DatenbankSpeicherungLageArt35Abs3 :=
+      { ausloeser := .einstellungMeldungArt12Abs2_a 20240229
+        warnmeldungUnbegruendetZurueckgezogen := false
+        pruefDatum := 20290228
         weiterhinErforderlich := some true }
     datenbankSpeicherungZulaessigArt35Abs3 basis = .ja ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with pruefDatum := 20310913 } = .nein ∧
-    datenbankSpeicherungZulaessigArt35Abs3 { basis with vergangeneJahre := 6 } = .nein ∧
+    datenbankSpeicherungZulaessigArt35Abs3 schalttag = .ja ∧
+    datenbankSpeicherungZulaessigArt35Abs3 { schalttag with pruefDatum := 20290301 } = .nein ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with warnmeldungUnbegruendetZurueckgezogen := true } = .nein ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with weiterhinErforderlich := none } = .offen := by
   decide

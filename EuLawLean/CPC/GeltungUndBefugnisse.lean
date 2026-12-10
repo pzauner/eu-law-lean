@@ -28,7 +28,7 @@ Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
   in `EuLawLean.CPC.KoordinationUndAlarme`).
 * **Veralteter Verweis in Art. 2 Abs. 5:** Art. 2 Abs. 5 lässt weiterhin die zum 25. 6. 2023 durch
   Art. 21 Verbandsklagen-RL (EU) 2020/1828 aufgehobene **Richtlinie 2009/22/EG** unberührt; über
-  die gesetzliche Umleitungsnorm des Art. 21 Abs. 2 RL (EU) 2020/1828 gilt der Verweis rechtlich
+  die gesetzliche Umleitungsnorm des Art. 21 UAbs. 2 RL (EU) 2020/1828 gilt der Verweis rechtlich
   als Verweis auf die Verbandsklagen-RL fort.
 * **Ausschluss des Amtshilfemechanismus in Art. 2 Abs. 10:** Kapitel III (bilaterale Amtshilfe
   nach Art. 11–14) gilt nicht für Verstöße innerhalb der Union gegen die Wohnimmobilienkredit-RL
@@ -50,9 +50,10 @@ Modelliert:
     Mitgliedstaaten als der Anknüpfungsmitgliedstaat; Buchst. b — derselbe Unternehmer, gleichzeitig
     in mindestens **3** Mitgliedstaaten mit gemeinsamen Merkmalen;
   - **Weitverbreiteter Verstoß mit Unions-Dimension (Art. 3 Nr. 4):** weitverbreiteter Verstoß in
-    mindestens **zwei Dritteln der Mitgliedstaaten** (`3 * betroffeneMS ≥ 2 * gesamtMS`, bei 27 MS
-    exakt `18` vs. `17`), die zusammen mindestens **zwei Drittel der Bevölkerung der Union**
-    ausmachen (`3 * betroffeneBev ≥ 2 * gesamtBev`, exakt ohne Division/Rundungsverlust).
+    mindestens **zwei Dritteln der Mitgliedstaaten** (`3 * betroffeneMS ≥ 2 * 27`, fest auf die
+    27 EU-Mitgliedstaaten bezogen und aus den Verstoßzählern abgeleitet: exakt `18` vs. `17`), die
+    zusammen mindestens **zwei Drittel der Bevölkerung der Union** ausmachen
+    (`3 * betroffeneBev ≥ 2 * gesamtBev`, exakt ohne Division/Rundungsverlust).
 * **Art. 4:** Benachrichtigungspflicht der zentralen Verbindungsstelle über nationale
   Verjährungsfristen und formale Abbildung der fehlenden Harmonisierung (nationales Verjährungsrecht
   → `.offen`, Fragmentierungsrisiko im grenzüberschreitenden Fall).
@@ -93,7 +94,7 @@ def cpcVO : Rechtsakt where
 /-- Kalenderstichtag im ganzzahligen Format `JJJJMMTT`. -/
 abbrev DatumZahl := Nat
 
-/-- Anwendungsbeginn der CPC-VO und Aufhebung der VO (EG) Nr. 2006/2004 (Art. 41, Art. 42 Abs. 2):
+/-- Anwendungsbeginn der CPC-VO und Aufhebung der VO (EG) Nr. 2006/2004 (Art. 41, Art. 42 UAbs. 2):
     17. Januar 2020. -/
 def stichtagCpcGeltung : DatumZahl := 20200117
 
@@ -286,10 +287,14 @@ def art5_2 : Zitat := zitat "02017R2394-20260912" "Art. 5 Abs. 2"
   Interesse der Verbraucher ihres eigenen Mitgliedstaats und im eigenen Interesse handelten."
 
 def art7_1 : Zitat := zitat "02017R2394-20260912" "Art. 7 Abs. 1"
-  "Die anweisende Behörde weist eine benannte Stelle nur an, wenn nach Abstimmung mit der \
-  ersuchenden Behörde oder den anderen von dem Verstoß nach dieser Verordnung betroffenen \
-  zuständigen Behörden sowohl die ersuchende Behörde als auch die ersuchte Behörde oder alle \
-  betroffenen zuständigen Behörden darin übereinstimmen, dass durch die benannte Stelle die \
+  "Eine zuständige Behörde („anweisende Behörde“) kann gegebenenfalls und in Übereinstimmung mit \
+  dem nationalen Recht eine benannte Stelle anweisen, die erforderlichen Informationen über einen \
+  Verstoß nach dieser Verordnung zu sammeln oder die erforderlichen und ihr nach nationalem Recht \
+  zur Verfügung stehenden Durchsetzungsmaßnahmen zu ergreifen, um die Einstellung oder Untersagung \
+  dieses Verstoßes zu bewirken. Die anweisende Behörde weist eine benannte Stelle nur an, wenn nach \
+  Abstimmung mit der ersuchenden Behörde oder den anderen von dem Verstoß nach dieser Verordnung \
+  betroffenen zuständigen Behörden sowohl die ersuchende Behörde als auch die ersuchte Behörde oder \
+  alle betroffenen zuständigen Behörden darin übereinstimmen, dass durch die benannte Stelle die \
   Einholung der erforderlichen Informationen oder die Einstellung oder Untersagung des Verstoßes \
   voraussichtlich in einer mindestens ebenso effizienten und wirksamen Weise bewirkt wird wie im \
   Fall eines Tätigwerdens der anweisenden Behörde."
@@ -351,6 +356,11 @@ def art9_4_c : Zitat := zitat "02017R2394-20260912" "Art. 9 Abs. 4 Buchst. c"
   gegebenenfalls zu versuchen, vom Unternehmer Zusagen zu erhalten, um den von diesem Verstoß \
   betroffenen Verbrauchern angemessene Abhilfe anzubieten;"
 
+def art9_4_d : Zitat := zitat "02017R2394-20260912" "Art. 9 Abs. 4 Buchst. d"
+  "gegebenenfalls Verbraucher, die vorbringen, infolge eines Verstoßes nach dieser Verordnung \
+  geschädigt worden zu sein, in angemessener Weise darüber zu informieren, wie sie \
+  Entschädigungsansprüche nach nationalem Recht geltend machen können;"
+
 def art9_4_e : Zitat := zitat "02017R2394-20260912" "Art. 9 Abs. 4 Buchst. e"
   "die Einstellung von Verstößen durch den Unternehmer nach dieser Verordnung schriftlich \
   anzuordnen;"
@@ -397,6 +407,11 @@ def art9_7 : Zitat := zitat "02017R2394-20260912" "Art. 9 Abs. 7"
   Offenlegung der Identität des für den Verstoß nach dieser Verordnung verantwortlichen \
   Unternehmers gehört."
 
+def art9_8 : Zitat := zitat "02017R2394-20260912" "Art. 9 Abs. 8"
+  "Die zuständigen Behörden können gegebenenfalls Verbraucherorganisationen, Unternehmerverbände, \
+  benannte Stellen oder weitere betroffene Personen zur Wirksamkeit der vorgeschlagenen Zusagen zur \
+  Einstellung des Verstoßes nach dieser Verordnung konsultieren."
+
 def art10_1 : Zitat := zitat "02017R2394-20260912" "Art. 10 Abs. 1"
   "Die Ausübung der Befugnisse nach Artikel 9 erfolgt entweder a) unmittelbar durch die zuständigen \
   Behörden in eigener Verantwortung, b) gegebenenfalls durch Befassung anderer zuständiger Behörden \
@@ -429,6 +444,18 @@ inductive VerstossZeitstatusArt2 where
   | vorAbschlussEingestellt
 deriving DecidableEq, Repr
 
+/-- **Art. 2 Abs. 1 (ErwG 5):** Jeder Zeitstatus (fortdauernd, vor Beginn oder vor Abschluss der
+    Durchsetzung eingestellt) ist vom zeitlichen Anwendungsbereich erfasst. -/
+def zeitstatusVonArt2Abs1Erfasst : VerstossZeitstatusArt2 → Bool
+  | .fortdauernd => true
+  | .vorBeginnEingestellt => true
+  | .vorAbschlussEingestellt => true
+
+/-- Aktuelle Gesamtzahl der Mitgliedstaaten der Europäischen Union (`27`) für die 2/3-Schwelle
+    des Art. 3 Nr. 4 (fest vorgegeben, damit keine inkonsistente Gesamtzahl wie „1 von 1“ gewählt
+    werden kann). -/
+def anzahlMitgliedstaatenUnion : Nat := 27
+
 /-- Sachverhalt zur Prüfung des zeitlichen und sachlichen Anwendungsbereichs sowie der
     Verstoßkategorie nach Art. 2 Abs. 1 und Art. 3 Nr. 1–5, 11–12, 14. -/
 structure VerstossTatbestandArt3 where
@@ -449,6 +476,10 @@ structure VerstossTatbestandArt3 where
       Vermögensmitgliedstaat), in denen betroffene Verbraucher ansässig sind (Art. 3 Nr. 2,
       Nr. 3 Buchst. a). -/
   andereBetroffeneMSZuAnknuepfung : Nat
+  /-- Sind neben den anderen Mitgliedstaaten auch Verbraucher im Anknüpfungsmitgliedstaat selbst
+      betroffen? Koppelt die Gesamtzahl betroffener Mitgliedstaaten für Art. 3 Nr. 4 konsistent an
+      `andereBetroffeneMSZuAnknuepfung`. -/
+  anknuepfungsMSVerbraucherBetroffen : Bool
   /-- Zahl der Mitgliedstaaten, in denen Handlungen/Unterlassungen desselben Unternehmers
       gleichzeitig stattfinden (Art. 3 Nr. 3 Buchst. b). -/
   gleichzeitigeBetroffeneMS : Nat
@@ -456,10 +487,6 @@ structure VerstossTatbestandArt3 where
       Art. 3 Nr. 3 Buchst. b auf (z. B. dieselbe unerlaubte Verhaltensweise und dieselben
       verletzten Interessen)? -/
   gemeinsameMerkmaleArt3Nr3b : Option Bool
-  /-- Gesamtzahl der betroffenen Mitgliedstaaten für die Unions-Dimension (Art. 3 Nr. 4). -/
-  gesamtzahlBetroffenerMS : Nat
-  /-- Gesamtzahl der Mitgliedstaaten der Union (aktuell 27). -/
-  gesamtzahlUnionsMS : Nat
   /-- Gesamtbevölkerung der betroffenen Mitgliedstaaten (in beliebiger einheitlicher Einheit,
       z. B. Einwohner). -/
   betroffeneUnionsbevoelkerung : Nat
@@ -467,10 +494,19 @@ structure VerstossTatbestandArt3 where
   gesamtUnionsbevoelkerung : Nat
 deriving DecidableEq, Repr
 
+/-- Konsistent aus den Zählern nach Art. 3 Nr. 3 Buchst. a und b abgeleitete Gesamtzahl
+    betroffener Mitgliedstaaten für die Unions-Dimension (Art. 3 Nr. 4): Maximum aus
+    `andereBetroffeneMSZuAnknuepfung + (1 falls Anknüpfungs-MS ebenfalls betroffen)` und
+    `gleichzeitigeBetroffeneMS`. -/
+def betroffeneMSArt3Nr4 (v : VerstossTatbestandArt3) : Nat :=
+  let ueberAnknuepfung :=
+    v.andereBetroffeneMSZuAnknuepfung + if v.anknuepfungsMSVerbraucherBetroffen then 1 else 0
+  max ueberAnknuepfung v.gleichzeitigeBetroffeneMS
+
 /-- Exakte Ganzzahl-Prüfung ohne Rundungsverlust (Art. 3 Nr. 4): mindestens zwei Drittel der
-    Mitgliedstaaten (`3 * betroffeneMS ≥ 2 * gesamtMS`, bei `27` MS exakt `≥ 18`). -/
-def erfuelltZweiDrittelMS (betroffeneMS gesamtMS : Nat) : Bool :=
-  gesamtMS > 0 && 3 * betroffeneMS ≥ 2 * gesamtMS
+    `27` Mitgliedstaaten der Union (`3 * betroffeneMS ≥ 2 * 27`, also exakt `≥ 18`). -/
+def erfuelltZweiDrittelMS (betroffeneMS : Nat) : Bool :=
+  3 * betroffeneMS ≥ 2 * anzahlMitgliedstaatenUnion
 
 /-- Exakte Ganzzahl-Prüfung ohne Rundungsverlust (Art. 3 Nr. 4): mindestens zwei Drittel der
     Bevölkerung der Union (`3 * betroffeneBev ≥ 2 * gesamtBev`). -/
@@ -478,11 +514,12 @@ def erfuelltZweiDrittelBevoelkerung (betroffeneBev gesamtBev : Nat) : Bool :=
   gesamtBev > 0 && 3 * betroffeneBev ≥ 2 * gesamtBev
 
 /-- Gemeinsame Grundvoraussetzungen eines Verstoßes nach der CPC-VO (Art. 2 Abs. 1, Art. 3 Nr. 1,
-    11–12, 14, Art. 42 Abs. 2): Stichtag ab 17. 1. 2020, Norm im Anhang, B2C-Verhältnis und
-    tatsächliche oder mögliche Schädigung kollektiver Verbraucherinteressen (unabhängig davon, ob
-    der Verstoß bereits eingestellt wurde). -/
+    11–12, 14, Art. 42 UAbs. 2): Stichtag ab 17. 1. 2020, Norm im Anhang, B2C-Verhältnis, erfasster
+    Zeitstatus (auch eingestellte Verstöße) und tatsächliche oder mögliche Schädigung kollektiver
+    Verbraucherinteressen. -/
 def grundvoraussetzungenArt2Und3 (v : VerstossTatbestandArt3) : Ergebnis :=
-  if v.stichtag < stichtagCpcGeltung || !v.normImAnhangErfasst || !v.verbraucherB2C then
+  if v.stichtag < stichtagCpcGeltung || !v.normImAnhangErfasst || !v.verbraucherB2C ||
+     !zeitstatusVonArt2Abs1Erfasst v.zeitstatus then
     .nein
   else
     optionBoolZuErgebnis v.kollektivinteressenGeschaedigtOderDrohend
@@ -515,11 +552,11 @@ def istWeitverbreiteterVerstossArt3Nr3 (v : VerstossTatbestandArt3) : Ergebnis :
   ergebnisOder (istWeitverbreitetBuchstA v) (istWeitverbreitetBuchstB v)
 
 /-- **Art. 3 Nr. 4:** Weitverbreiteter Verstoß mit Unions-Dimension — setzt einen weitverbreiteten
-    Verstoß (Art. 3 Nr. 3) sowie kumulativ mindestens **2/3 der Mitgliedstaaten** UND mindestens
-    **2/3 der Bevölkerung der Union** voraus. -/
+    Verstoß (Art. 3 Nr. 3) sowie kumulativ mindestens **2/3 der 27 Mitgliedstaaten** (abgeleitet
+    über `betroffeneMSArt3Nr4`) UND mindestens **2/3 der Bevölkerung der Union** voraus. -/
 def istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v : VerstossTatbestandArt3) : Ergebnis :=
   ergebnisUnd (istWeitverbreiteterVerstossArt3Nr3 v)
-    (if erfuelltZweiDrittelMS v.gesamtzahlBetroffenerMS v.gesamtzahlUnionsMS &&
+    (if erfuelltZweiDrittelMS (betroffeneMSArt3Nr4 v) &&
         erfuelltZweiDrittelBevoelkerung v.betroffeneUnionsbevoelkerung v.gesamtUnionsbevoelkerung
      then .ja else .nein)
 
@@ -533,24 +570,24 @@ def cpcAnwendbarArt2 (v : VerstossTatbestandArt3) : Ergebnis :=
 
 /-! ## Art. 4: Benachrichtigung über nationale Verjährungsfristen (keine Harmonisierung) -/
 
-/-- Sachverhalt zu Art. 4: Nationale Verjährung für Durchsetzungsmaßnahmen nach Art. 9 Abs. 4
-    sowie Erfüllung der mitgliedstaatlichen Mitteilungspflicht. -/
+/-- Sachverhalt zu Art. 4: Nationale Verjährungsordnung je Mitgliedstaat für Durchsetzungsmaßnahmen
+    nach Art. 9 Abs. 4 sowie Erfüllung der mitgliedstaatlichen Mitteilungspflicht. -/
 structure VerjaehrungsLageArt4 where
   /-- Mitgliedstaat, dessen Behörde Durchsetzungsmaßnahmen nach Art. 9 Abs. 4 ergreifen will. -/
   mitgliedstaat : Mitgliedstaat
-  /-- Ist die Durchsetzungsmaßnahme nach dem **nationalen Recht** dieses Mitgliedstaats bereits
-      verjährt? (Art. 4 harmonisiert keine EU-Verjährungsfrist; `none` = nationales Recht offen.) -/
-  nachNationalemRechtVerjaehrt : Option Bool
+  /-- Nationale Verjährungsprüfung je Mitgliedstaat (`some true` = nach nationalem Recht dieses
+      Mitgliedstaats bereits verjährt, `some false` = nicht verjährt, `none` = nationales Recht
+      ungeklärt). Art. 4 harmonisiert keine EU-Verjährungsfrist. -/
+  nationaleVerjaehrung : Mitgliedstaat → Option Bool
   /-- Hat die zentrale Verbindungsstelle dieses Mitgliedstaats der Kommission die geltenden
       nationalen Verjährungsfristen mitgeteilt (Art. 4 Satz 1)? -/
   kommissionBenachrichtigt : Bool
-deriving DecidableEq, Repr
 
 /-- **Art. 4:** Steht der Ergreifung einer Durchsetzungsmaßnahme nach Art. 9 Abs. 4 keine nationale
-    Verjährung entgegen? Da Art. 4 keine unionsrechtliche Verjährungsfrist normiert, hängt die
-    Antwort vollständig vom nationalen Recht des jeweiligen Mitgliedstaats ab (`.offen` bei `none`). -/
+    Verjährung entgegen? Da Art. 4 keine unionsrechtliche Verjährungsfrist normiert, wird direkt
+    die nationale Verjährungsordnung für `v.mitgliedstaat` ausgewertet (`.offen` bei `none`). -/
 def durchsetzungNichtVerjaehrtArt4 (v : VerjaehrungsLageArt4) : Ergebnis :=
-  ergebnisNicht (optionBoolZuErgebnis v.nachNationalemRechtVerjaehrt)
+  ergebnisNicht (optionBoolZuErgebnis (v.nationaleVerjaehrung v.mitgliedstaat))
 
 /-- **Art. 4 Satz 1:** Erfüllt die zentrale Verbindungsstelle ihre Benachrichtigungspflicht? -/
 def benachrichtigungspflichtArt4Erfuellt (v : VerjaehrungsLageArt4) : Ergebnis :=
@@ -608,19 +645,29 @@ inductive DurchsetzungsbefugnisArt9Abs4 where
   | sanktionenGeldbussenZwangsgelder_h
 deriving DecidableEq, Repr
 
-/-- Vier gleichwertige Ausübungswege nach Art. 10 Abs. 1 Buchst. a–d. -/
+/-- Vier gleichwertige Ausübungswege nach Art. 10 Abs. 1 Buchst. a–d. Bei Wahl des Weges über
+    eine benannte Stelle (Buchst. c) sind zwingend die Voraussetzungen des Art. 7 Abs. 1 zu
+    erfüllen. -/
 inductive AusuebungswegArt10Abs1 where
   | unmittelbarEigeneVerantwortung_a
   | befassungAndererBehoerden_b
-  | anweisungBenannterStelle_c
+  | anweisungBenannterStelle_c (anweisung : BenannteStelleAnweisungLageArt7)
   | antragAnGerichte_d
 deriving DecidableEq, Repr
+
+/-- **Art. 10 Abs. 1 i. V. m. Art. 7 Abs. 1:** Ist der gewählte Ausübungsweg zulässig? -/
+def ausuebungswegZulaessigArt10Abs1 : AusuebungswegArt10Abs1 → Ergebnis
+  | .unmittelbarEigeneVerantwortung_a => .ja
+  | .befassungAndererBehoerden_b => .ja
+  | .anweisungBenannterStelle_c anweisung => anweisungBenannterStelleZulaessigArt7 anweisung
+  | .antragAnGerichte_d => .ja
 
 /-- Gemeinsamer Schutz- und Verhältnismäßigkeitsrahmen nach Art. 10 Abs. 1–2 (ErwG 18–19, 52). -/
 structure AusuebungsRahmenArt10 where
   /-- Liegt ein von der CPC-VO erfasster Verstoß vor (`cpcAnwendbarArt2`)? -/
   cpcVerstossErfasst : Ergebnis
-  /-- Gewählter Ausübungsweg nach Art. 10 Abs. 1 Buchst. a–d. -/
+  /-- Gewählter Ausübungsweg nach Art. 10 Abs. 1 Buchst. a–d (bei Buchst. c geprüft über Art. 7
+      Abs. 1). -/
   ausuebungsweg : AusuebungswegArt10Abs1
   /-- Ist die Maßnahme verhältnismäßig, der Art und dem Gesamtschaden angemessen und mit der
       EU-Grundrechtecharta vereinbar (Art. 10 Abs. 2)? -/
@@ -630,12 +677,14 @@ structure AusuebungsRahmenArt10 where
   nationalesVerfahrensrechtEingehalten : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 10 Abs. 2:** Grundvoraussetzungen für jede Ausübung einer Befugnis nach Art. 9. -/
+/-- **Art. 10 Abs. 1–2:** Grundvoraussetzungen für jede Ausübung einer Befugnis nach Art. 9
+    (einschließlich Art.-7-Prüfung bei Wahl des Ausübungswegs Buchst. c). -/
 def ausuebungsRahmenZulaessigArt10 (r : AusuebungsRahmenArt10) : Ergebnis :=
   ergebnisUnd r.cpcVerstossErfasst
-    (ergebnisUnd
-      (optionBoolZuErgebnis r.verhaeltnismaessigUndChartaKonform)
-      (optionBoolZuErgebnis r.nationalesVerfahrensrechtEingehalten))
+    (ergebnisUnd (ausuebungswegZulaessigArt10Abs1 r.ausuebungsweg)
+      (ergebnisUnd
+        (optionBoolZuErgebnis r.verhaeltnismaessigUndChartaKonform)
+        (optionBoolZuErgebnis r.nationalesVerfahrensrechtEingehalten)))
 
 /-- **Art. 9 Abs. 3 Buchst. d:** Zulässigkeit eines Testeinkaufs (Mystery Shopping), bei Einsatz
     verdeckter Identität zusätzlich gebunden an die Erforderlichkeit (`erforderlichenfalls`). -/
@@ -720,14 +769,13 @@ private def basisVerstoss : VerstossTatbestandArt3 where
   kollektivinteressenGeschaedigtOderDrohend := some true
   zeitstatus := .fortdauernd
   andereBetroffeneMSZuAnknuepfung := 1
+  anknuepfungsMSVerbraucherBetroffen := true
   gleichzeitigeBetroffeneMS := 1
   gemeinsameMerkmaleArt3Nr3b := some true
-  gesamtzahlBetroffenerMS := 2
-  gesamtzahlUnionsMS := 27
   betroffeneUnionsbevoelkerung := 100000000
   gesamtUnionsbevoelkerung := 450000000
 
-/-- **Art. 42 Abs. 2 (Zweiseitige Stichtagsgrenze 16. vs. 17. Januar 2020):**
+/-- **Art. 42 UAbs. 2 (Zweiseitige Stichtagsgrenze 16. vs. 17. Januar 2020):**
     Am 16. 1. 2020 (`20200116`) gilt die CPC-VO noch nicht (`.nein`); am 17. 1. 2020 (`20200117`)
     ist sie anwendbar (`.ja`). -/
 theorem art42_stichtag_zweiseitig :
@@ -761,26 +809,29 @@ theorem art3_nr3_zweiseitige_grenzen_buchst_a_und_b :
           gemeinsameMerkmaleArt3Nr3b := none } = .offen := by
   decide
 
-/-- **Art. 3 Nr. 4 (Zweiseitige 2/3-Schwellen ohne Rundungsverlust — `17` vs. `18` von 27 MS und
-    exakte Bevölkerungsgrenze):**
-    Bei 27 Mitgliedstaaten und 450 000 000 Einwohnern gilt:
-    1. `17` MS genügen nicht (`.nein`), `18` MS genügen (`.ja`).
+/-- **Art. 3 Nr. 4 (Zweiseitige 2/3-Schwellen ohne Rundungsverlust — `17` vs. `18` von fest 27 MS
+    mit gekoppelten Zählern und exakter Bevölkerungsgrenze):**
+    Bei fest `27` Mitgliedstaaten (`anzahlMitgliedstaatenUnion`) und `450 000 000` Einwohnern gilt:
+    1. `17` andere MS ohne Betroffenheit im Anknüpfungs-MS (`betroffeneMSArt3Nr4 = 17`) genügen
+       nicht (`.nein`), mit Betroffenheit im Anknüpfungs-MS (`17 + 1 = 18`) hingegen schon (`.ja`).
     2. `299 999 999` Einwohner genügen nicht (`.nein`), `300 000 000` Einwohner genügen (`.ja`).
     3. Beide Schwellen sind unabhängig kumulativ: `18` kleine MS unter `2/3` Bevölkerung genügen
        ebenso wenig wie `12` bevölkerungsreiche MS über `2/3` Bevölkerung! -/
 theorem art3_nr4_unionsdimension_zweiseitige_schwellen :
-    let v : Nat → Nat → VerstossTatbestandArt3 := fun ms bev =>
+    let v : Nat → Bool → Nat → VerstossTatbestandArt3 := fun andereMS anknuepfungBetroffen bev =>
       { basisVerstoss with
-          andereBetroffeneMSZuAnknuepfung := 2
-          gesamtzahlBetroffenerMS := ms
-          gesamtzahlUnionsMS := 27
+          andereBetroffeneMSZuAnknuepfung := andereMS
+          anknuepfungsMSVerbraucherBetroffen := anknuepfungBetroffen
+          gleichzeitigeBetroffeneMS := andereMS
           betroffeneUnionsbevoelkerung := bev
           gesamtUnionsbevoelkerung := 450000000 }
-    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 17 300000000) = .nein ∧
-    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 18 300000000) = .ja ∧
-    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 18 299999999) = .nein ∧
-    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 12 360000000) = .nein ∧
-    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 18 200000000) = .nein := by
+    betroffeneMSArt3Nr4 (v 17 false 300000000) = 17 ∧
+    betroffeneMSArt3Nr4 (v 17 true 300000000) = 18 ∧
+    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 17 false 300000000) = .nein ∧
+    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 17 true 300000000) = .ja ∧
+    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 18 false 299999999) = .nein ∧
+    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 12 false 360000000) = .nein ∧
+    istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4 (v 18 false 200000000) = .nein := by
   decide
 
 /-- **Art. 3 Nr. 4 → Art. 3 Nr. 3 (Hierarchie der Verstoßkategorien):**
@@ -791,14 +842,15 @@ theorem art3_nr4_impliziert_art3_nr3 (v : VerstossTatbestandArt3) :
   unfold istWeitverbreiteterVerstossMitUnionsDimensionArt3Nr4
   cases h : istWeitverbreiteterVerstossArt3Nr3 v <;> split <;> simp [ergebnisUnd]
 
-/-- **Art. 2 Abs. 1 (Eingestellte Verstöße bleiben erfasst):**
-    Ob ein Verstoß fortdauert, vor Beginn der Durchsetzung eingestellt wurde oder vor deren
-    Abschluss eingestellt wurde, ändert an der Anwendbarkeit der CPC-VO nichts. -/
+/-- **Art. 2 Abs. 1 (Invarianzsatz / Definitionssatz — eingestellte Verstöße bleiben erfasst):**
+    `zeitstatusVonArt2Abs1Erfasst` bildet alle drei Varianten von `VerstossZeitstatusArt2`
+    identisch auf `true` ab; die Anwendbarkeit nach Art. 2 Abs. 1 ist daher invariant gegenüber
+    einer vorherigen Einstellung des Verstoßes. -/
 theorem art2_abs1_eingestellte_verstoesse_erfasst (v : VerstossTatbestandArt3)
     (z1 z2 : VerstossZeitstatusArt2) :
     cpcAnwendbarArt2 { v with zeitstatus := z1 } =
     cpcAnwendbarArt2 { v with zeitstatus := z2 } := by
-  rfl
+  cases z1 <;> cases z2 <;> rfl
 
 /-- **Art. 1, Art. 3 Nr. 11–12 (B2C-Schranke) und Art. 3 Nr. 14 (Unbestimmter Rechtsbegriff):**
     Reine B2B-Sachverhalte (`verbraucherB2C = false`) sind ausgeschlossen (`.nein`); ist die
@@ -809,16 +861,22 @@ theorem art2_b2c_schranke_und_kollektivinteresse_offen :
     cpcAnwendbarArt2 { basisVerstoss with kollektivinteressenGeschaedigtOderDrohend := none } = .offen := by
   decide
 
-/-- **Art. 4 (Fehlende Harmonisierung nationaler Verjährungsfristen):**
-    Derselbe grenzüberschreitende Verstoß kann im Mitgliedstaat `DE` noch durchsetzbar (`.ja`),
-    im Mitgliedstaat `FR` bereits verjährt (`.nein`) und bei unbekanntem nationalem Verjährungsrecht
-    ehrlich `.offen` sein. -/
+/-- **Art. 4 (Definitionssatz zur fehlenden Harmonisierung nationaler Verjährungsfristen):**
+    Bei derselben mitgliedstaatlich fragmentierten Verjährungsfunktion `nationaleFristen` ist ein
+    grenzüberschreitender Verstoß in `DE` noch durchsetzbar (`.ja`), in `FR` bereits verjährt
+    (`.nein`) und in `IT` bei unbekannter nationaler Frist ehrlich `.offen`. (Reiner
+    Definitionssatz des Modells; der fehlende Unionsstandard ist quellenbelegt über Art. 4
+    `02017R2394-20260912` — Nachweisgrad `B2`.) -/
 theorem art4_verjaehrung_fragmentierung_und_offen :
-    durchsetzungNichtVerjaehrtArt4 ⟨.DE, some false, true⟩ = .ja ∧
-    durchsetzungNichtVerjaehrtArt4 ⟨.FR, some true, true⟩ = .nein ∧
-    durchsetzungNichtVerjaehrtArt4 ⟨.IT, none, false⟩ = .offen ∧
-    benachrichtigungspflichtArt4Erfuellt ⟨.DE, some false, true⟩ = .ja ∧
-    benachrichtigungspflichtArt4Erfuellt ⟨.IT, none, false⟩ = .nein := by
+    let nationaleFristen : Mitgliedstaat → Option Bool := fun
+      | .DE => some false
+      | .FR => some true
+      | _ => none
+    durchsetzungNichtVerjaehrtArt4 ⟨.DE, nationaleFristen, true⟩ = .ja ∧
+    durchsetzungNichtVerjaehrtArt4 ⟨.FR, nationaleFristen, true⟩ = .nein ∧
+    durchsetzungNichtVerjaehrtArt4 ⟨.IT, nationaleFristen, false⟩ = .offen ∧
+    benachrichtigungspflichtArt4Erfuellt ⟨.DE, nationaleFristen, true⟩ = .ja ∧
+    benachrichtigungspflichtArt4Erfuellt ⟨.IT, nationaleFristen, false⟩ = .nein := by
   decide
 
 /-- **Art. 7 Abs. 1 und 3 (Benannte Stellen — Konsens- und Auffangregel):**
@@ -876,6 +934,21 @@ theorem art9_abs5_sanktionsbindung_an_anhang :
     sanktionsbefugnisGesamtArt9Abs5 ⟨rOk, false, none, some true⟩ = .offen := by
   decide
 
+/-- **Art. 10 Abs. 1 Buchst. c i. V. m. Art. 7 Abs. 1 (Kontrast der Ausübungswege):**
+    Übt eine Behörde eine Befugnis über die Anweisung einer benannten Stelle aus, scheitert der
+    Ausübungsrahmen ohne Behördenkonsens (`.nein`) und bleibt bei ungeklärtem Konsens `.offen`;
+    erst mit Konsens (oder bei unmittelbarer Ausübung nach Buchst. a) ist der Rahmen erfüllt (`.ja`). -/
+theorem art10_abs1_ausuebungsweg_benannte_stelle :
+    ausuebungsRahmenZulaessigArt10
+      ⟨.ja, .anweisungBenannterStelle_c ⟨true, some false, some true⟩, some true, some true⟩ = .nein ∧
+    ausuebungsRahmenZulaessigArt10
+      ⟨.ja, .anweisungBenannterStelle_c ⟨true, none, some true⟩, some true, some true⟩ = .offen ∧
+    ausuebungsRahmenZulaessigArt10
+      ⟨.ja, .anweisungBenannterStelle_c ⟨true, some true, some true⟩, some true, some true⟩ = .ja ∧
+    ausuebungsRahmenZulaessigArt10
+      ⟨.ja, .unmittelbarEigeneVerantwortung_a, some true, some true⟩ = .ja := by
+  decide
+
 /-- **Art. 10 Abs. 2 (Unverzichtbare Verhältnismäßigkeits- und Charta-Schranke):**
     Verstößt eine Maßnahme gegen die Verhältnismäßigkeit oder die Grundrechtecharta (`some false`),
     ist ihre Ausübung unabhängig vom Ausübungsweg nach Art. 10 Abs. 1 zwingend unzulässig (`.nein`). -/
@@ -884,6 +957,7 @@ theorem art10_abs2_unverhaeltnismaessig_immer_nein
     (h : r.verhaeltnismaessigUndChartaKonform = some false) :
     ausuebungsRahmenZulaessigArt10 r = .nein := by
   unfold ausuebungsRahmenZulaessigArt10
-  cases r.cpcVerstossErfasst <;> simp [ergebnisUnd, optionBoolZuErgebnis, h]
+  cases r.cpcVerstossErfasst <;> cases ausuebungswegZulaessigArt10Abs1 r.ausuebungsweg <;>
+    simp [ergebnisUnd, optionBoolZuErgebnis, h]
 
 end EuLawLean.CPC

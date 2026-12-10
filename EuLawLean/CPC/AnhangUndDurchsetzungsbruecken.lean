@@ -1,20 +1,26 @@
 import EuLawLean.CPC.KoordinationUndAlarme
 import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
+import EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich
+import EuLawLean.GPSR.RueckrufUndRechtsbehelfe
+import EuLawLean.ePrivacy.DirektwerbungUndDurchsetzung
 import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
 import EuLawLean.UGP.RechtsbehelfeUndSanktionen
 import EuLawLean.Verbraucherkredit.WiderrufUndRueckzahlung
 
 /-!
-# CPC-Verordnung: Zeitparametrisierter Anhang (Nr. 1–30) und Cross-Act-Durchsetzungsbrücken (Anhang VO (EU) 2017/2394)
+# CPC-Verordnung: Zeitparametrisierter Anhang (Auswahl) und Cross-Act-Durchsetzungsbrücken (Anhang VO (EU) 2017/2394)
 
 Fassung: Konsolidierte Fassung vom 12. 9. 2026 (`02017R2394-20260912`) des Anhangs der Verordnung
 (EU) 2017/2394 (CPC-VO) mit allen Änderungsrechtsakten (M1 Geoblocking-VO (EU) 2018/302, M2 DIRL
 (EU) 2019/770, M3 WKRL (EU) 2019/771, M4 Data Act VO (EU) 2023/2854, M5 Recht-auf-Reparatur-RL (EU)
 2024/1799 samt Berichtigung C1 ABl. L 90848 vom 7. 10. 2026 und M6 ODR-Aufhebungs-VO (EU)
-2024/3228); Cross-Act-Brücken gegen `Verbandsklagen` (`02020L1828-20260802`), `Geoblocking`
-(`32018R0302`), `UGP` (`02005L0029-20260927`) und `Verbraucherkredit` (`02023L2225-20231030`).
+2024/3228 [`32024R3228`]); Erstfassung `32017R2394` für die gestrichene Nr. 22 (ODR-VO: nur Art. 14);
+Cross-Act-Brücken gegen `Verbandsklagen` (`02020L1828-20260802`), `GPSR` (`02023R0988-20260529`),
+`ePrivacy` (`02002L0058-20091219`), `Geoblocking` (`32018R0302`), `UGP` (`02005L0029-20260927`),
+`Verbraucherkredit` (`02023L2225-20231030`), `DigitaleInhalte` (`02019L0770-20190522`) und
+`Warenkauf` (`02019L0771-20260731`).
 
-Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
+Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912` und `32024R3228`):
 * **Aufgehobene Vorgängerakte im Anhang mit gesetzlicher Umleitungsnorm:**
   - **Nr. 7 (RL 2002/65/EG, Finanzdienstleistungs-Fernabsatz):** aufgehoben zum **19. 6. 2026**
     (`20260619`) durch RL (EU) 2023/2673 mit Umleitung auf die VRRL 2011/83/EU;
@@ -22,45 +28,52 @@ Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
     (`20230607`) mit Umleitung auf VO (EU) 2021/782 nach Art. 40 UAbs. 2 VO (EU) 2021/782;
   - **Nr. 14 (RL 2008/48/EG, Verbraucherkredit):** aufgehoben zum **20. 11. 2026** (`20261120`) mit
     Umleitung auf CCD2 RL (EU) 2023/2225 nach Art. 47 UAbs. 4 RL (EU) 2023/2225.
-* **Vorzeitige Streichung von Nr. 22 (ODR-VO (EU) Nr. 524/2013) vs. Verbandsklagen Anhang I
-  Nr. `(44)`:** Art. 3 i. V. m. Art. 5 VO (EU) 2024/3228 strich Nr. 22 im CPC-Anhang bereits zum
-  Inkrafttreten am **19. 1. 2025** (`20250119`) — sechs Monate **vor** der materiellen Aufhebung der
-  ODR-VO am **20. 7. 2025** (`20250720`, Art. 1 VO (EU) 2024/3228). In Anhang I Nr. `(44)` der
-  Verbandsklagen-RL (EU) 2020/1828 bleibt die ODR-VO hingegen noch bis **19. 9. 2028** (`20280919`,
-  Streichung erst ab `20280920` durch RL (EU) 2025/2647) gelistet!
+* **Vorzeitige Streichung von Nr. 22 (ODR-VO (EU) Nr. 524/2013: nur Art. 14) vs. Verbandsklagen
+  Anhang I Nr. `(44)`:** Art. 3 i. V. m. Art. 5 VO (EU) 2024/3228 (`32024R3228`) strich Nr. 22 im
+  CPC-Anhang bereits zum Inkrafttreten am **19. 1. 2025** (`20250119`) — sechs Monate **vor** der
+  materiellen Aufhebung der ODR-VO am **20. 7. 2025** (`20250720`, Art. 1 VO (EU) 2024/3228). In
+  Anhang I Nr. `(44)` der Verbandsklagen-RL (EU) 2020/1828 bleibt die ODR-VO hingegen noch bis
+  **19. 9. 2028** (`20280919`, Streichung erst ab `20280920` durch RL (EU) 2025/2647) gelistet!
 * **Nummernkollision Nr. 29 (Data Act vs. Recht auf Reparatur) und Berichtigung C1 L 90848/2026:**
   Sowohl Art. 47 Data Act (`32023R2854`) als auch Art. 18 der Recht-auf-Reparatur-RL (`32024L1799`)
   fügten im CPC-Anhang jeweils eine **„Nr. 29.“** an. Die Berichtigung ABl. L 90848 vom 7. 10. 2026
   (`▼C1`) bereinigte die Kollision im konsolidierten Auszug `02017R2394-20260912` zu **Nr. 29**
   (Data Act) und **Nr. 30** (Recht auf Reparatur).
-* **Strukturelle Durchsetzungs-Asymmetrie (CPC-Anhang vs. Verbandsklagen Anhang I):**
-  Wesentliche moderne Verbraucher- und Digitalrechtsakte — **DSA, DMA, AI Act, DSGVO, GPSR,
-  Produkthaftung (PLD), PSD2, SEPA** (und ab `20271211` **CRA**) — unterliegen zwar kollektiven
-  Verbandsklagen nach Anhang I RL (EU) 2020/1828, sind aber **nicht** im CPC-Anhang gelistet
-  (keine grenzüberschreitende behördliche CPC-Durchsetzung!). Umgekehrt bestehen auch bei
-  gemeinsam gelisteten Akten scharfe Teilbereichs-Divergenzen (**ePrivacy**: CPC nur Art. 13,
-  RAD Art. 4–8 und 13 → Cookie-Verstöße nach Art. 5 Abs. 3 fallen aus der CPC-VO heraus;
-  **E-Commerce**: CPC voll, RAD nur Art. 5–7, 10–11; **Geoblocking**: CPC nur B2C-Verbraucher
-  [Nr. 27], RAD nur Art. 3–5 [Nr. 63]).
+* **Systemvergleich der Durchsetzungsarchitekturen (CPC-Anhang vs. Verbandsklagen Anhang I) und
+  ePrivacy-Teilbereichs-Divergenz:**
+  Moderne Digital-, Produkt- und Zahlungsverkehrsakte — **DSA, DMA, AI Act, DSGVO, GPSR, PSD2,
+  SEPA** (und ab `20271211` **CRA**) — unterliegen zwar kollektiven Verbandsklagen nach Anhang I
+  RL (EU) 2020/1828, sind aber bewusst **nicht** im CPC-Anhang gelistet, da sie über eigene
+  spezialgesetzliche Aufsichts- und Kooperationsregime verfügen (die Produkthaftungs-RL 2024/2853
+  regelt reine Zivilhaftung); dies stellt einen neutralen Systemvergleich und keinen Befund dar.
+  Demgegenüber begründet bei gemeinsam gelisteten Akten insbesondere die **ePrivacy-RL (RL
+  2002/58/EG)** eine materielle Teilbereichs-Divergenz: CPC-Anhang Nr. 6 erfasst ausschließlich
+  **Art. 13** (Direktwerbung), während Verbandsklagen Anhang I Nr. `(10)` **Art. 4–8 und Art. 13**
+  erfasst — Endgerätezugriffe / Cookies nach Art. 5 Abs. 3 fallen damit aus der CPC-Zusammenarbeit
+  heraus (vgl. außerdem **Geoblocking**: CPC Nr. 27 nur B2C-Verbraucher; **E-Commerce**: CPC Nr. 4
+  voll, RAD Nr. `(6)` nur Art. 5–7, 10–11).
 
 Modelliert:
-* Zeitparametrisierte Zuordnung aller einschlägigen bereits in `eu-law-lean` formalisierten
-  EU-Rechtsakte sowie der im CPC-Anhang genannten Schlüsselakte (`CpcReferenzAkt`,
-  `cpcAnhangStatus stichtag`).
-* **Cross-Act-Brücke 1 (CPC-Anhang ↔ Verbandsklagen Anhang I):** Maschinell bewiesene
-  Asymmetrien (DSA/DMA/AI Act/DSGVO/PLD/GPSR/PSD2/SEPA/CRA, ODR-Stichtagslücke `20250119`–`20280919`,
-  ePrivacy-Cookie-Lücke, E-Commerce-Teilbereich, CCD2/R2R/Bahn/Data-Act-Stichtagskanten).
+* Zeitparametrisierte Zuordnung einer Auswahl der in `eu-law-lean` formalisierten EU-Rechtsakte
+  sowie der im CPC-Anhang unmittelbar mit Umleitung oder Ausnahmen geführten Schlüsselakte
+  (`CpcReferenzAkt`, `cpcAnhangStatus stichtag`).
+* **Cross-Act-Brücke 1 (CPC-Anhang ↔ Verbandsklagen Anhang I):** Neutraler Systemvergleich
+  (DSA/DMA/AI Act/DSGVO/PLD/GPSR/PSD2/SEPA/CRA), ODR-Stichtagslücke `20250119`–`20280919`,
+  ePrivacy-Endgerätezugriffslücke (wiederverwendet aus `EuLawLean.ePrivacy`), Unterscheidung von
+  Art. 2 Abs. 10 und Art. 19 Abs. 2 für Nr. 23 und Nr. 24 sowie Stichtagskanten (Bahn, Data Act,
+  Finanzfernabsatz, R2R, CCD2, GPSR).
 * **Cross-Act-Brücke 2 (CPC-Anhang Nr. 27 ↔ Geoblocking Art. 3–5 & 10 Abs. 2):** Formale
   B2C-vs.-B2B-Endnutzer-Asymmetrie über `EuLawLean.Geoblocking.durchsetzungVerfuegbar`.
 * **Cross-Act-Brücke 3 (CPC Art. 9 Abs. 4 Buchst. h, Abs. 5 & Art. 21 ↔ UGP Art. 13 Abs. 3–4
-  [Omnibus] ↔ CCD2 Art. 44 Abs. 2):** Formale Dreiteilung der Art.-21-CPC-Bußgeldrahmen
-  (Omnibus 4 % / 2 Mio. EUR vs. CCD2 ohne 4-%- bzw. 2-Mio.-Untergrenze vs. Anhang-Akt ohne eigene
-  Sanktionsnorm) samt dem Omnibus-Umsatzinformations-Paradox bei `50 000 000 EUR`.
+  [Omnibus] ↔ CCD2 Art. 44 Abs. 2 ↔ DIRL Art. 21 / WKRL Art. 19):** Formale Vier-Kategorien-
+  Systematik der Art.-21-CPC-Bußgeldrahmen einschl. fehlender unionsrechtlicher CPC-Sanktionsbefugnis
+  bei DIRL und WKRL (`bruecke_sanktionsbefugnis_dirl_wkrl`) sowie Omnibus-Umsatzparadox.
 
 Nicht modelliert:
-* Einzelne sektorale Anhangeinträge außerhalb des Projektbestands (z. B. Humanarzneimittel Nr. 5,
-  Timesharing Nr. 16, AVMD-RL Nr. 17, ADR-RL Nr. 21, Portabilitäts-VO Nr. 26) als eigene
-  Konstruktoren, da diese Rechtsakte noch nicht als eigene Pakete auf `main` formalisiert sind.
+* Einzelne sektorale Anhangeinträge außerhalb des Projektbestands (z. B. Preisangaben-RL Nr. 2,
+  Humanarzneimittel Nr. 5, Timesharing Nr. 16, AVMD-RL Nr. 17, ADR-RL Nr. 21, Portabilitäts-VO
+  Nr. 26) als eigene Konstruktoren, da diese Rechtsakte noch nicht als eigene Pakete auf `main`
+  formalisiert sind.
 -/
 
 namespace EuLawLean.CPC
@@ -156,14 +169,23 @@ def anhang_nr20 : Zitat := zitat "02017R2394-20260912" "Anhang Nr. 20"
   "20. Richtlinie 2011/83/EU des Europäischen Parlaments und des Rates vom 25. Oktober 2011 über \
   die Rechte der Verbraucher"
 
+def anhang_nr22_erstfassung : Zitat := zitat "32017R2394" "Anhang Nr. 22"
+  "Verordnung (EU) Nr. 524/2013 des Europäischen Parlaments und des Rates vom 21. Mai 2013 über \
+  die Online-Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung (EG) \
+  Nr. 2006/2004 und der Richtlinie 2009/22/EG (Verordnung über Online-Streitbeilegung in \
+  Verbraucherangelegenheiten) (ABl. L 165 vom 18.6.2013, S. 1): Artikel 14."
+
 def anhang_nr23 : Zitat := zitat "02017R2394-20260912" "Anhang Nr. 23"
   "23. Richtlinie 2014/17/EU des Europäischen Parlaments und des Rates vom 4. Februar 2014 über \
-  Wohnimmobilienkreditverträge für Verbraucher"
+  Wohnimmobilienkreditverträge für Verbraucher und zur Änderung der Richtlinien 2008/48/EG und \
+  2013/36/EU und der Verordnung (EU) Nr. 1093/2010 (ABl. L 60 vom 28.2.2014, S. 34): Artikel 10, \
+  11, 13, 14, 15, 16, 17, 18, 21, 22 und 23, Kapitel 10 sowie Anhänge I und II."
 
 def anhang_nr24 : Zitat := zitat "02017R2394-20260912" "Anhang Nr. 24"
   "24. Richtlinie 2014/92/EU des Europäischen Parlaments und des Rates vom 23. Juli 2014 über die \
   Vergleichbarkeit von Zahlungskontoentgelten, den Wechsel von Zahlungskonten und den Zugang zu \
-  Zahlungskonten mit grundlegenden Funktionen"
+  Zahlungskonten mit grundlegenden Funktionen (ABl. L 257 vom 28.8.2014, S. 214): Artikel 3 bis 18 \
+  und Artikel 20 Absatz 2."
 
 def anhang_nr25 : Zitat := zitat "02017R2394-20260912" "Anhang Nr. 25"
   "25. Richtlinie (EU) 2015/2302 des Europäischen Parlaments und des Rates vom 25. November 2015 \
@@ -200,7 +222,28 @@ def r2r_art18_erstfassung_kollision : Zitat := zitat "32024L1799" "Art. 18"
   "Im Anhang der Verordnung (EU) 2017/2394 wird folgende Nummer angefügt: „29. Richtlinie (EU) \
   2024/1799"
 
-/-! ## Zeitparametrisierte Abbildung des CPC-Anhangs (Nr. 1–30) -/
+def vo2024_3228_art1 : Zitat := zitat "32024R3228" "Art. 1"
+  "Die Verordnung (EU) Nr. 524/2013 wird mit Wirkung vom 20. Juli 2025 aufgehoben."
+
+def vo2024_3228_art2_2 : Zitat := zitat "32024R3228" "Art. 2 Abs. 2"
+  "Die Einreichung von Beschwerden auf der OS-Plattform wird am 20. März 2025 eingestellt."
+
+def vo2024_3228_art3 : Zitat := zitat "32024R3228" "Art. 3"
+  "Im Anhang der Verordnung (EU) 2017/2394 wird Nummer 22 gestrichen."
+
+def vo2024_3228_art5 : Zitat := zitat "32024R3228" "Art. 5"
+  "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
+  Europäischen Union in Kraft."
+
+def dirl_art21_1 : Zitat := zitat "02019L0770-20190522" "Art. 21 Abs. 1"
+  "Die Mitgliedstaaten sorgen dafür, dass angemessene und wirksame Mittel vorhanden sind, mit denen \
+  die Einhaltung dieser Richtlinie sichergestellt wird."
+
+def wkrl_art19_1 : Zitat := zitat "02019L0771-20260731" "Art. 19 Abs. 1"
+  "Die Mitgliedstaaten sorgen dafür, dass angemessene und wirksame Mittel vorhanden sind, mit denen \
+  die Einhaltung dieser Richtlinie sichergestellt wird."
+
+/-! ## Zeitparametrisierte Abbildung des CPC-Anhangs (Auswahl) -/
 
 /-- Sämtliche im Projekt `eu-law-lean` formalisierten Verbraucher-, Digital- und Marktrechtsakte
     sowie die im CPC-Anhang unmittelbar mit Umleitung oder Ausnahmen geführten Schlüsselakte. -/
@@ -255,11 +298,15 @@ deriving DecidableEq, Repr
 inductive CpcAnhangStatus where
   /-- Vollständig unter der angegebenen Nummer im CPC-Anhang erfasst. -/
   | direktVollInAnhang (nr : Nat)
-  /-- Nur mit bestimmten Artikeln im CPC-Anhang erfasst (z. B. Nr. 6 ePrivacy: nur Art. 13). -/
+  /-- Nur mit bestimmten Artikeln im CPC-Anhang erfasst (z. B. Nr. 6 ePrivacy: nur Art. 13;
+      Nr. 22 ODR-VO vor Streichung: nur Art. 14). -/
   | direktTeilweiseInAnhang (nr : Nat)
-  /-- Im CPC-Anhang erfasst, aber unter Ausschluss von Kapitel III (Amtshilfe) nach Art. 2 Abs. 10
-      (Nr. 23 RL 2014/17/EU, Nr. 24 RL 2014/92/EU; Kapitel IV mit EBA als Beobachter anwendbar). -/
-  | direktOhneKapitelIII (nr : Nat)
+  /-- Nur mit bestimmten Artikeln im CPC-Anhang erfasst **und** unter Ausschluss von Kapitel III
+      (Amtshilfe) für „Verstöße innerhalb der Union“ nach Art. 2 Abs. 10 (Nr. 23 RL 2014/17/EU:
+      Art. 10, 11, 13–18, 21–23, Kap. 10, Anhänge I–II; Nr. 24 RL 2014/92/EU: Art. 3–18, Art. 20
+      Abs. 2; Kapitel IV mit EBA als Beobachter nach Art. 23 Abs. 3 sowie Amtshilfe in koordinierten
+      Aktionen nach Art. 19 Abs. 2 bleiben anwendbar). -/
+  | direktTeilweiseInAnhangMitArt2Abs10 (nr : Nat)
   /-- Im CPC-Anhang mit ausdrücklicher B2C-Verbraucherschranke (Nr. 27 Geoblocking: nur wenn der
       Kunde ein Verbraucher i. S. d. Art. 2 Nr. 12 VO (EU) 2018/302 ist). -/
   | direktNurB2CInAnhang (nr : Nat)
@@ -308,10 +355,10 @@ def cpcAnhangStatus (stichtag : DatumZahl) : CpcReferenzAkt → CpcAnhangStatus
   | .bus_181_2011                 => .direktVollInAnhang 19
   | .verbraucherrechte_2011_83    => .direktVollInAnhang 20
   | .odrVO_524_2013               =>
-      if stichtag < stichtagOdrStreichungCpc then .direktVollInAnhang 22
+      if stichtag < stichtagOdrStreichungCpc then .direktTeilweiseInAnhang 22
       else .gestrichenAusAnhang 22
-  | .wohnimmobilienkredit_2014_17 => .direktOhneKapitelIII 23
-  | .zahlungskonten_2014_92       => .direktOhneKapitelIII 24
+  | .wohnimmobilienkredit_2014_17 => .direktTeilweiseInAnhangMitArt2Abs10 23
+  | .zahlungskonten_2014_92       => .direktTeilweiseInAnhangMitArt2Abs10 24
   | .pauschalreise_2015_2302      => .direktVollInAnhang 25
   | .geoblocking_2018_302         => .direktNurB2CInAnhang 27
   | .digitaleInhalte_2019_770     => .direktVollInAnhang 28
@@ -349,22 +396,30 @@ def vonCpcAnhangErfasst (stichtag : DatumZahl) (a : CpcReferenzAkt) : Bool :=
   match cpcAnhangStatus stichtag a with
   | .direktVollInAnhang _
   | .direktTeilweiseInAnhang _
-  | .direktOhneKapitelIII _
+  | .direktTeilweiseInAnhangMitArt2Abs10 _
   | .direktNurB2CInAnhang _
   | .ueberUmleitungsnormInAnhang _ => true
   | .gestrichenAusAnhang _
   | .unberuehrtArt2Abs2OderAbs5
   | .nichtInAnhang => false
 
-/-- Prüft, ob für den Rechtsakt zum `stichtag` auch Kapitel III (bilaterale Amtshilfe) eröffnet
-    ist — verneint u. a. für Nr. 23 (RL 2014/17/EU) und Nr. 24 (RL 2014/92/EU) nach Art. 2 Abs. 10. -/
-def cpcKapitelIIIErlaubtFuerAkt (stichtag : DatumZahl) (a : CpcReferenzAkt) : Bool :=
+/-- **Art. 2 Abs. 10 vs. Art. 19 Abs. 2:** Prüft, ob für den Rechtsakt zum `stichtag` der
+    Amtshilfemechanismus des Kapitels III genutzt werden darf:
+    * Bei einem bloßen **Verstoß innerhalb der Union** (`imRahmenKoordinierterAktionArt19Abs2 = false`)
+      sperrt Art. 2 Abs. 10 Kapitel III für Nr. 23 (RL 2014/17/EU) und Nr. 24 (RL 2014/92/EU).
+    * Im Rahmen einer **koordinierten Aktion nach Kapitel IV**
+      (`imRahmenKoordinierterAktionArt19Abs2 = true`) erlaubt Art. 19 Abs. 2 die Nutzung von
+      Kapitel III auch für Nr. 23 und Nr. 24. -/
+def cpcKapitelIIIErlaubtFuerAkt
+    (stichtag : DatumZahl)
+    (a : CpcReferenzAkt)
+    (imRahmenKoordinierterAktionArt19Abs2 : Bool := false) : Bool :=
   match cpcAnhangStatus stichtag a with
   | .direktVollInAnhang _
   | .direktTeilweiseInAnhang _
   | .direktNurB2CInAnhang _
   | .ueberUmleitungsnormInAnhang _ => true
-  | .direktOhneKapitelIII _
+  | .direktTeilweiseInAnhangMitArt2Abs10 _ => imRahmenKoordinierterAktionArt19Abs2
   | .gestrichenAusAnhang _
   | .unberuehrtArt2Abs2OderAbs5
   | .nichtInAnhang => false
@@ -406,41 +461,37 @@ def zuVerbandsklagenAkt : CpcReferenzAkt → Option Verbandsklagen.Formalisierte
   | .p2b_2019_1150               => some .p2b_2019_1150
   | _                            => none
 
-/-- Vollständige Prüfung des Anhang-I-Status der Verbandsklagen-RL (EU) 2020/1828
-    (`02020L1828-20260802`), direkt delegierend an `Verbandsklagen.vonAnhangIErfasst` für alle dort
-    geführten Akte sowie ergänzend für die danach formalisierten Pakete (`GPSR` Nr. `(8)`,
-    `E-Commerce` Nr. `(6)`, `ePrivacy` Nr. `(10)`, `SEPA` Nr. `(41)`, `PSD2` Nr. `(54)`). -/
+/-- Stichtagsgenaue Prüfung des Anhang-I-Status der Verbandsklagen-RL (EU) 2020/1828
+    (`02020L1828-20260802`), direkt delegierend an `Verbandsklagen.vonAnhangIErfasst` sowie an die
+    Fachmodule (`GPSR.gpsrStatusInVerbandsklagenAnhangI`, ab `20241213`). Vor dem Anwendungsbeginn
+    der Verbandsklagen-RL am `25. 6. 2023` (`Verbandsklagen.stichtagAnwendungArt22Und24`) ist kein
+    Rechtsakt über Anhang I erfasst (`false`). -/
 def vonVerbandsklagenAnhangIErfasst (stichtag : DatumZahl) (a : CpcReferenzAkt) : Bool :=
-  match zuVerbandsklagenAkt a with
-  | some r => Verbandsklagen.vonAnhangIErfasst stichtag r
-  | none =>
-    match a with
-    | .ecommerce_2000_31
-    | .ePrivacy_2002_58
-    | .finanzFernabsatz_2002_65
-    | .wohnimmobilienkredit_2014_17
-    | .zahlungskonten_2014_92
-    | .gpsr_2023_988
-    | .psd2_2015_2366
-    | .sepa_260_2012 => true
-    | _ => false
+  if stichtag < Verbandsklagen.stichtagAnwendungArt22Und24 then false
+  else
+    match zuVerbandsklagenAkt a with
+    | some r => Verbandsklagen.vonAnhangIErfasst stichtag r
+    | none =>
+      match a with
+      | .gpsr_2023_988 => GPSR.gpsrStatusInVerbandsklagenAnhangI stichtag != .nichtInAnhangI
+      | .ecommerce_2000_31
+      | .ePrivacy_2002_58
+      | .finanzFernabsatz_2002_65
+      | .wohnimmobilienkredit_2014_17
+      | .zahlungskonten_2014_92
+      | .psd2_2015_2366
+      | .sepa_260_2012 => true
+      | _ => false
 
-/-- Artikelgenaue Abdeckung bei ePrivacy (RL 2002/58/EG):
-    * **Art. 5 Abs. 3 (Cookies / Endeinrichtungen):** in Verbandsklagen Anhang I Nr. `(10)`
-      („Artikel 4 bis 8 und Artikel 13“) erfasst, aber **nicht** in CPC-Anhang Nr. 6 („Artikel 13“).
-    * **Art. 13 (unerbetene Direktwerbung):** in beiden Anhängen erfasst. -/
-inductive EPrivacyNormBereich where
-  | art5Abs3CookiesEndeinrichtung
-  | art13Direktwerbung
-deriving DecidableEq, Repr
-
-def ePrivacyVonCpcErfasst : EPrivacyNormBereich → Bool
-  | .art5Abs3CookiesEndeinrichtung => false
-  | .art13Direktwerbung => true
-
-def ePrivacyVonVerbandsklagenErfasst : EPrivacyNormBereich → Bool
-  | .art5Abs3CookiesEndeinrichtung => true
-  | .art13Direktwerbung => true
+/-- **Anhang Nr. 6 CPC-VO (`02017R2394-20260912`):** Artikelgenaue Abdeckung der ePrivacy-RL
+    (RL 2002/58/EG), direkt über `EuLawLean.ePrivacy.EPrivacyArtikelFuerRAD` definiert (ohne lokale
+    Duplikation von `EuLawLean.ePrivacy.inVerbandsklagenAnhangINr10`):
+    * **Art. 13 (unerbetene Direktwerbung):** in CPC-Anhang Nr. 6 erfasst (`true`).
+    * **Art. 5 Abs. 3 (Cookies / Endeinrichtungen)** sowie Art. 4, 6–12: **nicht** in CPC-Anhang
+      Nr. 6 erfasst (`false`), obwohl Art. 4–8 in Verbandsklagen Anhang I Nr. `(10)` stehen. -/
+def ePrivacyVonCpcAnhangNr6Erfasst : ePrivacy.EPrivacyArtikelFuerRAD → Bool
+  | .art13UnerbeteneNachrichtenDirektwerbung => true
+  | _ => false
 
 /-! ## Cross-Act-Brücke 2: Geoblocking (VO (EU) 2018/302) B2C vs. B2B-Endnutzer -/
 
@@ -453,18 +504,22 @@ def cpcFuerGeoblockingKunde
     (g : Geoblocking.GeltungsAnfrage) : Ergebnis :=
   Geoblocking.durchsetzungVerfuegbar l g .cpcZusammenarbeitArt10Abs2
 
-/-! ## Cross-Act-Brücke 3: Art. 21 CPC-Sanktionen (Omnibus 4 % / 2 Mio. EUR vs. CCD2 Art. 44 Abs. 2) -/
+/-! ## Cross-Act-Brücke 3: Art. 9 Abs. 5 & Art. 21 CPC-Sanktionen (Omnibus vs. CCD2 vs. DIRL/WKRL) -/
 
 /-- Einordnung des unionsrechtlichen Bußgeldrahmens für koordinierte Durchsetzungsmaßnahmen nach
     **Art. 21 CPC-VO** je nach verletztem Anhang-Rechtsakt:
     1. **Omnibus-Mindeststandard (4 % Jahresumsatz / 2 Mio. EUR):** UGP Art. 13 Abs. 3–4,
-       Klausel-RL Art. 8b Abs. 4–5, VRRL Art. 24 Abs. 3–4, Preisangaben-RL Art. 8 Abs. 2.
+       Klausel-RL Art. 8b Abs. 4–5, VRRL Art. 24 Abs. 3–4.
     2. **CCD2-Standard (Art. 44 Abs. 2 RL (EU) 2023/2225):** Geldbußen im Verwaltungs- oder
        Gerichtsverfahren zwingend, aber **ohne** 4-%- oder 2-Mio.-EUR-Mindesthöchstgrenze!
     3. **Allgemeine Sanktionsklausel ohne Art.-21-Höchstbetrag:** Art. 9 Abs. 4 Buchst. h, Abs. 5
-       Satz 1 („wirksam, angemessen und abschreckend“ → `.offen`).
-    4. **Keine unionsrechtliche Sanktionsklausel im Anhang-Akt:** Art. 9 Abs. 5 Satz 1 = `.nein`,
-       Rückfall auf rein nationales Recht nach Art. 9 Abs. 5 Satz 2. -/
+       Satz 1 („wirksam, angemessen und abschreckend“), einschl. der Preisangaben-RL 98/6/EG
+       (Art. 8 Abs. 1–2 i. d. F. Omnibus-RL (EU) 2019/2161 enthält keine 4-%- oder 2-Mio.-EUR-Grenze),
+       Geoblocking-VO, Pauschalreise-RL, Data Act und Recht-auf-Reparatur-RL.
+    4. **Keine unionsrechtliche Sanktionsklausel im Anhang-Akt:** DIRL (EU) 2019/770 (Anhang Nr. 28,
+       Art. 21 Abs. 1 sieht nur „angemessene und wirksame Mittel“ vor) und WKRL (EU) 2019/771
+       (Anhang Nr. 3, Art. 19 Abs. 1 ebenso) — Art. 9 Abs. 5 Satz 1 = `.nein`, Rückfall auf rein
+       nationales Recht nach Art. 9 Abs. 5 Satz 2. -/
 inductive Art21SanktionsRegime where
   | omnibusVierProzentZweiMio
   | ccd2OhneMindestHoechstbetrag
@@ -481,16 +536,46 @@ def art21SanktionsRegimeFuerAkt : CpcReferenzAkt → Option Art21SanktionsRegime
   | .pauschalreise_2015_2302     => some .allgemeinOhneQuantifizierteGrenze
   | .dataAct_2023_2854           => some .allgemeinOhneQuantifizierteGrenze
   | .rechtAufReparatur_2024_1799 => some .allgemeinOhneQuantifizierteGrenze
+  | .digitaleInhalte_2019_770    => some .keineUnionsSanktionImAnhangAkt
+  | .warenkauf_2019_771          => some .keineUnionsSanktionImAnhangAkt
   | _                            => none
+
+/-- Leitet für einen katalogisierten Anhang-Rechtsakt unmittelbar ab, ob der Unionsrechtsakt selbst
+    Sanktionen i. S. d. **Art. 9 Abs. 5 Satz 1 CPC-VO** vorsieht (`some false` für DIRL/WKRL). -/
+def anhangAktSiehtUnionsSanktionVor (a : CpcReferenzAkt) : Option Bool :=
+  match art21SanktionsRegimeFuerAkt a with
+  | some .omnibusVierProzentZweiMio
+  | some .ccd2OhneMindestHoechstbetrag
+  | some .allgemeinOhneQuantifizierteGrenze => some true
+  | some .keineUnionsSanktionImAnhangAkt => some false
+  | none => none
+
+/-- **Art. 9 Abs. 4 Buchst. h i. V. m. Abs. 5 Satz 1 für einen konkreten Anhang-Rechtsakt:**
+    Koppelt die Anhang-Zugehörigkeit (`vonCpcAnhangErfasst`) und die Sanktionsklassifikation
+    (`anhangAktSiehtUnionsSanktionVor`) direkt an `unionsrechtlicheSanktionsbefugnisArt9Abs5Satz1`. -/
+def unionsrechtlicheSanktionsbefugnisFuerAnhangAkt
+    (stichtag : DatumZahl)
+    (r : AusuebungsRahmenArt10)
+    (a : CpcReferenzAkt)
+    (sanktionWirksamAngemessenAbschreckend : Option Bool) : Ergebnis :=
+  if !vonCpcAnhangErfasst stichtag a then .nein
+  else match anhangAktSiehtUnionsSanktionVor a with
+    | some hatSanktion =>
+      unionsrechtlicheSanktionsbefugnisArt9Abs5Satz1
+        ⟨r, hatSanktion, none, sanktionWirksamAngemessenAbschreckend⟩
+    | none => .offen
 
 /-! ## Maschinell bewiesene Cross-Act-Theoreme und zweiseitige Stichtagsgrenzen -/
 
-/-- **Cross-Act-Brücke 1a (Große Durchsetzungs-Asymmetrie CPC-Anhang vs. Verbandsklagen Anhang I):**
+/-- **Cross-Act-Brücke 1a (Systemvergleich der Durchsetzungsarchitekturen — CPC-Anhang vs.
+    Verbandsklagen Anhang I):**
     Am Stichtag `11. 12. 2026` (`20261211`) unterliegen **DSA, DMA, AI Act, DSGVO, Produkthaftung
-    (PLD), GPSR, PSD2 und SEPA** sämtlich dem kollektiven Verbandsklagerecht (Anhang I RL (EU)
-    2020/1828 = `true`), während für **keinen** dieser acht Rechtsakte die behördliche
-    CPC-Zusammenarbeit nach dem Anhang der VO (EU) 2017/2394 eröffnet ist (`false`)!
-    Dasselbe gilt ab dem `11. 12. 2027` (`20271211`) für den **Cyber Resilience Act (CRA)**. -/
+    (PLD), GPSR, PSD2 und SEPA** kollektiven Verbandsklagen nach Anhang I RL (EU) 2020/1828
+    (`true`), während für sie bewusst nicht die CPC-VO (`false`), sondern eigene spezialgesetzliche
+    Aufsichts- und Kooperationsregime (bzw. bei der PLD reine Zivilhaftung) greifen; dasselbe gilt
+    ab `11. 12. 2027` (`20271211`) für den **Cyber Resilience Act (CRA)**. Zudem greift der
+    GPSR-Stichtag (`13. 12. 2024`) in `vonVerbandsklagenAnhangIErfasst` tagesgenau (`20000101` und
+    `20241212` → `false`, `20241213` → `true`). -/
 theorem bruecke_cpc_vs_verbandsklagen_grosse_asymmetrie :
     let d := 20261211
     (vonVerbandsklagenAnhangIErfasst d .dsa_2022_2065 = true ∧ vonCpcAnhangErfasst d .dsa_2022_2065 = false) ∧
@@ -501,19 +586,24 @@ theorem bruecke_cpc_vs_verbandsklagen_grosse_asymmetrie :
     (vonVerbandsklagenAnhangIErfasst d .gpsr_2023_988 = true ∧ vonCpcAnhangErfasst d .gpsr_2023_988 = false) ∧
     (vonVerbandsklagenAnhangIErfasst d .psd2_2015_2366 = true ∧ vonCpcAnhangErfasst d .psd2_2015_2366 = false) ∧
     (vonVerbandsklagenAnhangIErfasst d .sepa_260_2012 = true ∧ vonCpcAnhangErfasst d .sepa_260_2012 = false) ∧
-    (vonVerbandsklagenAnhangIErfasst 20271211 .cra_2024_2847 = true ∧ vonCpcAnhangErfasst 20271211 .cra_2024_2847 = false) := by
+    (vonVerbandsklagenAnhangIErfasst 20271211 .cra_2024_2847 = true ∧ vonCpcAnhangErfasst 20271211 .cra_2024_2847 = false) ∧
+    (vonVerbandsklagenAnhangIErfasst 20000101 .gpsr_2023_988 = false ∧
+      vonVerbandsklagenAnhangIErfasst 20241212 .gpsr_2023_988 = false ∧
+      vonVerbandsklagenAnhangIErfasst 20241213 .gpsr_2023_988 = true) := by
   decide
 
 /-- **Cross-Act-Brücke 1b (ODR-VO Zeitbruch — vorzeitige Streichung im CPC-Anhang vs. Fortgeltung
     in Verbandsklagen Anhang I):**
-    * `18. 1. 2025` (`20250118`): ODR-VO noch in beiden Anhängen (`Nr. 22` und `Nr. (44)`).
-    * `19. 1. 2025` (`20250119`): Art. 3 VO (EU) 2024/3228 streicht Nr. 22 aus dem CPC-Anhang
-      — sechs Monate **vor** der materiellen Aufhebung am `20. 7. 2025` (`20250720`), während
-      Verbandsklagen Anhang I Nr. `(44)` bis `19. 9. 2028` (`20280919`) fortbesteht!
+    * `18. 1. 2025` (`20250118`): ODR-VO (nur Art. 14) noch teilweise im CPC-Anhang
+      (`.direktTeilweiseInAnhang 22`) und in Verbandsklagen Anhang I (`Nr. (44)`).
+    * `19. 1. 2025` (`20250119`): Art. 3 i. V. m. Art. 5 VO (EU) 2024/3228 streicht Nr. 22 aus dem
+      CPC-Anhang — sechs Monate **vor** der materiellen Aufhebung am `20. 7. 2025` (`20250720`,
+      Art. 1 VO (EU) 2024/3228), während Verbandsklagen Anhang I Nr. `(44)` bis `19. 9. 2028`
+      (`20280919`) fortbesteht!
     * `20. 9. 2028` (`20280920`): erst über drei Jahre später auch aus Verbandsklagen Anhang I
       gestrichen. -/
 theorem bruecke_odr_zeitbruch_cpc_vs_verbandsklagen :
-    (cpcAnhangStatus 20250118 .odrVO_524_2013 = .direktVollInAnhang 22 ∧
+    (cpcAnhangStatus 20250118 .odrVO_524_2013 = .direktTeilweiseInAnhang 22 ∧
       Verbandsklagen.anhangIStatusFormalisiert 20250118 .odrVO_524_2013 = .direktInAnhangI 44) ∧
     (cpcAnhangStatus 20250119 .odrVO_524_2013 = .gestrichenAusAnhang 22 ∧
       vonCpcAnhangErfasst 20250119 .odrVO_524_2013 = false ∧
@@ -556,20 +646,28 @@ theorem cpc_nr29_kollision_und_berichtigung_c1 :
     cpcAnhangStatus 20260912 .rechtAufReparatur_2024_1799 = .direktVollInAnhang 30 := by
   decide
 
-/-- **Teilbereichs-Divergenz ePrivacy (Cookies) und Art.-2-Abs.-10-Ausnahme (RL 2014/17 & 2014/92):**
-    * Cookie- und Endeinrichtungsverstöße (Art. 5 Abs. 3 ePrivacy) sind über Verbandsklagen Anhang I
-      Nr. `(10)` erfasst (`true`), aber **nicht** über CPC-Anhang Nr. 6 (nur Art. 13: `false`)!
-    * Wohnimmobilienkredit-RL (Nr. 23) und Zahlungskonten-RL (Nr. 24) stehen im CPC-Anhang
-      (`vonCpcAnhangErfasst = true`), sind aber nach Art. 2 Abs. 10 von Kapitel III (Amtshilfe)
-      ausgeschlossen (`cpcKapitelIIIErlaubtFuerAkt = false`). -/
+/-- **Teilbereichs-Divergenz ePrivacy (Endgerätezugriff / Cookies) sowie Art. 2 Abs. 10 vs.
+    Art. 19 Abs. 2 (RL 2014/17 & 2014/92):**
+    * Direkt gegen `EuLawLean.ePrivacy.inVerbandsklagenAnhangINr10`: Cookie- und
+      Endeinrichtungsverstöße (Art. 5 Abs. 3 ePrivacy) sind über Verbandsklagen Anhang I Nr. `(10)`
+      erfasst (`true`), aber **nicht** über CPC-Anhang Nr. 6 (nur Art. 13: `false`)!
+    * Wohnimmobilienkredit-RL (Nr. 23) und Zahlungskonten-RL (Nr. 24) stehen teilweise im CPC-Anhang
+      (`.direktTeilweiseInAnhangMitArt2Abs10`), sind nach Art. 2 Abs. 10 für bloße Verstöße
+      innerhalb der Union von Kapitel III ausgeschlossen (`false`), dürfen jedoch im Rahmen einer
+      koordinierten Aktion nach Art. 19 Abs. 2 auf Kapitel III zugreifen (`true`). -/
 theorem bruecke_eprivacy_cookies_und_art2_abs10 :
-    ePrivacyVonVerbandsklagenErfasst .art5Abs3CookiesEndeinrichtung = true ∧
-    ePrivacyVonCpcErfasst .art5Abs3CookiesEndeinrichtung = false ∧
-    ePrivacyVonCpcErfasst .art13Direktwerbung = true ∧
+    ePrivacy.inVerbandsklagenAnhangINr10 .art5VertraulichkeitUndCookies = true ∧
+    ePrivacyVonCpcAnhangNr6Erfasst .art5VertraulichkeitUndCookies = false ∧
+    ePrivacy.inVerbandsklagenAnhangINr10 .art13UnerbeteneNachrichtenDirektwerbung = true ∧
+    ePrivacyVonCpcAnhangNr6Erfasst .art13UnerbeteneNachrichtenDirektwerbung = true ∧
+    cpcAnhangStatus 20260912 .wohnimmobilienkredit_2014_17 = .direktTeilweiseInAnhangMitArt2Abs10 23 ∧
     vonCpcAnhangErfasst 20260912 .wohnimmobilienkredit_2014_17 = true ∧
-    cpcKapitelIIIErlaubtFuerAkt 20260912 .wohnimmobilienkredit_2014_17 = false ∧
+    cpcKapitelIIIErlaubtFuerAkt 20260912 .wohnimmobilienkredit_2014_17 false = false ∧
+    cpcKapitelIIIErlaubtFuerAkt 20260912 .wohnimmobilienkredit_2014_17 true = true ∧
+    cpcAnhangStatus 20260912 .zahlungskonten_2014_92 = .direktTeilweiseInAnhangMitArt2Abs10 24 ∧
     vonCpcAnhangErfasst 20260912 .zahlungskonten_2014_92 = true ∧
-    cpcKapitelIIIErlaubtFuerAkt 20260912 .zahlungskonten_2014_92 = false := by
+    cpcKapitelIIIErlaubtFuerAkt 20260912 .zahlungskonten_2014_92 false = false ∧
+    cpcKapitelIIIErlaubtFuerAkt 20260912 .zahlungskonten_2014_92 true = true := by
   decide
 
 /-- **Cross-Act-Brücke 2 (Geoblocking Art. 3–5 & 10 Abs. 2 — B2C vs. B2B-Endnutzer):**
@@ -605,16 +703,15 @@ theorem bruecke_geoblocking_b2c_vs_b2b_endnutzer
     Geoblocking.kundeTerritorialBerechtigt, Geoblocking.Staat.istEU,
     Geoblocking.istVerbraucherArt2Nr12]
 
-/-- **Cross-Act-Brücke 3a (Dreiteilung der Bußgeldrahmen bei koordinierten Art.-21-CPC-Aktionen —
-    Omnibus 4 % / 2 Mio. EUR vs. CCD2 Art. 44 Abs. 2 vs. CPC Art. 9 Abs. 5):**
-    Ein nationaler Bußgeldrahmen mit `100 000 EUR` gesetzlichem Höchstbetrag bei `10 000 000 EUR`
-    Jahresumsatz (4 % = `400 000 EUR`) für koordinierte Aktionen nach Art. 21 CPC-VO:
-    1. **UGP Art. 13 Abs. 3–4 (Omnibus):** richtlinienwidrig (`.nein`);
-    2. **VRRL Art. 24 Abs. 3–4 (Omnibus):** richtlinienwidrig (`.nein`);
-    3. **CCD2 Art. 44 Abs. 1–2:** richtlinienkonform (`.ja`), da CCD2 keine 4-%- bzw. 2-Mio.-Untergrenze
-       vorschreibt;
-    4. **Anhang-Akt ohne eigene Sanktionsnorm (CPC Art. 9 Abs. 5 Satz 1):** keine unionsrechtliche
-       Sanktionsbefugnis (`.nein`). -/
+/-- **Cross-Act-Brücke 3a (Systematik der Art.-21-CPC-Bußgeldrahmen — Omnibus UGP/VRRL vs.
+    CCD2 Art. 44 Abs. 2 vs. CPC Art. 9 Abs. 5):**
+    1. **UGP Art. 13 Abs. 3–4 (Omnibus):** Ein nationaler Höchstbetrag von `100 000 EUR` bei
+       `10 000 000 EUR` Jahresumsatz (4 % = `400 000 EUR`) ist richtlinienwidrig (`.nein`).
+    2. **VRRL Art. 24 Abs. 3–4 vs. CCD2 Art. 44 Abs. 1–2 (`ccd2Lage` ohne 4-%- oder 2-Mio.-EUR-Grenze):**
+       Ein nationaler Sanktionsrahmen mit Verwaltungs-Geldbußen ohne 4-%- oder 2-Mio.-EUR-Mindesthöchstbetrag
+       verfehlt VRRL Art. 24 Abs. 3–4 (`.nein`), genügt aber CCD2 Art. 44 Abs. 1–2 (`.ja`).
+    3. **Anhang-Akt ohne eigene Sanktionsnorm (CPC Art. 9 Abs. 5 Satz 1, etwa DIRL/WKRL):**
+       keine unionsrechtliche Sanktionsbefugnis (`.nein`). -/
 theorem bruecke_art21_sanktions_dreiteilung_omnibus_vs_ccd2 :
     let ugpLage : UGP.CPCSanktionsLageArt13 :=
       { optionLage := ⟨true, .art6Bis9OderAnhangI, false, some false⟩
@@ -638,6 +735,31 @@ theorem bruecke_art21_sanktions_dreiteilung_omnibus_vs_ccd2 :
     unionsrechtlicheSanktionsbefugnisArt9Abs5Satz1 cpcOhneSanktion = .nein ∧
     art21SanktionsRegimeFuerAkt .ugp_2005_29 = some .omnibusVierProzentZweiMio ∧
     art21SanktionsRegimeFuerAkt .verbraucherkredit_2023_2225 = some .ccd2OhneMindestHoechstbetrag := by
+  decide
+
+/-- **Cross-Act-Brücke 3c (Fehlende unionsrechtliche CPC-Sanktionsbefugnis bei DIRL und WKRL —
+    Art. 9 Abs. 4 Buchst. h, Abs. 5 CPC-VO i. V. m. Anhang Nr. 3 & Nr. 28, DIRL Art. 21 Abs. 1,
+    WKRL Art. 19 Abs. 1):**
+    Obwohl sowohl die Digitale-Inhalte-RL (EU) 2019/770 (Anhang Nr. 28) als auch die Warenkauf-RL
+    (EU) 2019/771 (Anhang Nr. 3) vollständig im CPC-Anhang gelistet sind, enthalten beide Richtlinien
+    keine unionsrechtliche Sanktionsnorm (`.keineUnionsSanktionImAnhangAkt`). Nach Art. 9 Abs. 5
+    Satz 1 CPC-VO besteht daher für beide Richtlinien **keine** unionsrechtliche CPC-Sanktionsbefugnis
+    (`.nein`), im Kontrast zu UGP-RL (Nr. 9) und VRRL (Nr. 20) (`.ja`); nach Art. 9 Abs. 5 Satz 2
+    verbleibt lediglich ein etwaiges nationales Sanktionsregime (`.ja` / `.nein` / `.offen`). -/
+theorem bruecke_sanktionsbefugnis_dirl_wkrl :
+    let rOk : AusuebungsRahmenArt10 :=
+      ⟨.ja, .unmittelbarEigeneVerantwortung_a, some true, some true⟩
+    cpcAnhangStatus 20260912 .warenkauf_2019_771 = .direktVollInAnhang 3 ∧
+    cpcAnhangStatus 20260912 .digitaleInhalte_2019_770 = .direktVollInAnhang 28 ∧
+    art21SanktionsRegimeFuerAkt .warenkauf_2019_771 = some .keineUnionsSanktionImAnhangAkt ∧
+    art21SanktionsRegimeFuerAkt .digitaleInhalte_2019_770 = some .keineUnionsSanktionImAnhangAkt ∧
+    unionsrechtlicheSanktionsbefugnisFuerAnhangAkt 20260912 rOk .warenkauf_2019_771 (some true) = .nein ∧
+    unionsrechtlicheSanktionsbefugnisFuerAnhangAkt 20260912 rOk .digitaleInhalte_2019_770 (some true) = .nein ∧
+    unionsrechtlicheSanktionsbefugnisFuerAnhangAkt 20260912 rOk .ugp_2005_29 (some true) = .ja ∧
+    unionsrechtlicheSanktionsbefugnisFuerAnhangAkt 20260912 rOk .verbraucherrechte_2011_83 (some true) = .ja ∧
+    sanktionsbefugnisGesamtArt9Abs5 ⟨rOk, false, some true, some true⟩ = .ja ∧
+    sanktionsbefugnisGesamtArt9Abs5 ⟨rOk, false, some false, some true⟩ = .nein ∧
+    sanktionsbefugnisGesamtArt9Abs5 ⟨rOk, false, none, some true⟩ = .offen := by
   decide
 
 /-- **Cross-Act-Brücke 3b (Omnibus-Umsatzinformations-Paradox bei Art. 21 CPC-VO):**
