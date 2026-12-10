@@ -94,3 +94,6 @@ import EuLawLean.DGA.DatenaltruismusUndDrittlaender
 import EuLawLean.P2B.GeltungUndAGB
 import EuLawLean.P2B.RankingUndDatenzugang
 import EuLawLean.P2B.BeschwerdeMediationDurchsetzung
+import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
+import EuLawLean.Verbandsklagen.UnterlassungUndAbhilfe
+import EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich
