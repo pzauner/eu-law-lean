@@ -61,3 +61,6 @@ import EuLawLean.Verbraucherrechte.FolgenUndAusnahmen
 import EuLawLean.Produkthaftung.GeltungUndFehler
 import EuLawLean.Produkthaftung.HaftungUndBeweislast
 import EuLawLean.Produkthaftung.AusschlussUndFristen
+import EuLawLean.Warenkauf.GeltungUndVertragsmaessigkeit
+import EuLawLean.Warenkauf.HaftungUndBeweislast
+import EuLawLean.Warenkauf.AbhilfenUndGarantien
