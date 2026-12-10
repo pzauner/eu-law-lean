@@ -18,12 +18,15 @@ Modelliert:
     Parteiantrag bei erstinstanzlicher Anhängigkeit, Zuständigkeit und Verbindungszulässigkeit).
   - Konkurrierende ausschließliche Zuständigkeiten nach Art. 31 Abs. 1 (z. B. 6-Monats-Ausnahme
     des Art. 24 Nr. 1 UAbs. 2).
-  - Anti-Torpedo-Ausnahme des Art. 31 Abs. 2 und 3 zugunsten eines nach Art. 25 ausschließlich
-    vereinbarten Gerichts: Selbst das **zuerst** angerufene, nicht vereinbarte Gericht muss das
-    Verfahren aussetzen, sobald das vereinbarte Gericht angerufen wird (vorbehaltlich rügeloser
-    Einlassung nach Art. 26 und sofern keine widersprüchlichen ausschließlichen Vereinbarungen
-    nach ErwG 22 Abs. 2 vorliegen), und sich nach positiver Zuständigkeitsfeststellung des
-    vereinbarten Gerichts für unzuständig erklären.
+  - Echt asymmetrische Anti-Torpedo-Ausnahme des Art. 31 Abs. 2 und 3 i. V. m. Art. 29 Abs. 1
+    („unbeschadet des Artikels 31 Absatz 2“) und ErwG 22 zugunsten eines nach Art. 25
+    ausschließlich vereinbarten Gerichts: Das **zuerst** angerufene, nicht vereinbarte Gericht
+    muss das Verfahren aussetzen, sobald das vereinbarte Gericht angerufen wird (vorbehaltlich
+    rügeloser Einlassung nach Art. 26 und sofern keine widersprüchlichen ausschließlichen
+    Vereinbarungen nach ErwG 22 Abs. 2 vorliegen), und sich nach positiver
+    Zuständigkeitsfeststellung des vereinbarten Gerichts für unzuständig erklären — während das
+    später angerufene, nach Art. 25 vereinbarte Gericht **nicht** aussetzt und das Verfahren
+    fortführen kann (Ausschluss wechselseitiger Aussetzung bewiesen!).
   - Schutz-Gegenausnahme des Art. 31 Abs. 4: In Streitigkeiten der Abschnitte 3, 4 oder 5 greift
     die Anti-Torpedo-Sperre nicht, wenn der Kläger die geschützte schwächere Partei ist und die
     Gerichtsstandsvereinbarung nach dem Schutzabschnitt ungültig ist.
@@ -31,11 +34,12 @@ Modelliert:
   - Enge Eingangsschranke: nur anwendbar, wenn die mitgliedstaatliche Zuständigkeit auf Art. 4, 7,
     8 oder 9 beruht (nicht bei Abschnitten 3–5, Art. 24, 25 oder 26!) und das Drittstaatsverfahren
     bei Anrufung des mitgliedstaatlichen Gerichts bereits anhängig ist.
-  - Ermessensaussetzung nach Art. 33 Abs. 1 bzw. Art. 34 Abs. 1 (Anerkennungsprognose und
-    Interesse einer geordneten Rechtspflege), Fortsetzungsgründe nach Art. 33 Abs. 2 sowie der
-    scharfe Rechtsfolgenunterschied nach Abschluss des Drittstaatsverfahrens: zwingende
-    Einstellung bei Identität (Art. 33 Abs. 3: „stellt … ein“) vs. bloße Ermessenseinstellung
-    bei bloßem Zusammenhang (Art. 34 Abs. 3: „kann … einstellen“).
+  - Ermessensaussetzung nach Art. 33 Abs. 1 bzw. Art. 34 Abs. 1 (Anerkennungsprognose,
+    Interesse einer geordneten Rechtspflege und bei Art. 34 Zusammenhang — alle ohne versteckten
+    `some true`-Default, bei Ungeklärtheit ehrlich `.offen`) sowie der scharfe
+    Rechtsfolgenunterschied nach Abschluss des Drittstaatsverfahrens: zwingende Einstellung bei
+    Identität (Art. 33 Abs. 3: „stellt … ein“) vs. bloße Ermessenseinstellung bei bloßem
+    Zusammenhang (Art. 34 Abs. 3: „kann … einstellen“).
 * Art. 36, Art. 39, Art. 45 Abs. 1 Buchst. a bis e, Abs. 2 und 3 sowie Art. 52 (Anerkennung ohne
   besonderes Verfahren, Abschaffung des Exequatur und abschließende Versagungsgründe):
   - Ipso-iure-Anerkennung (Art. 36 Abs. 1) und Vollstreckung ohne Vollstreckbarerklärung (Art. 39).
@@ -48,22 +52,31 @@ Modelliert:
     Ordre public nach Satz 2) und Verbot der *révision au fond* (Art. 52): Selbst ein Verstoß des
     Ursprungsgerichts gegen eine ausschließliche Art.-25-Prorogation oder gegen die
     Anti-Torpedo-Aussetzungspflicht des Art. 31 Abs. 2 bis 3 trägt keine Anerkennungsversagung!
-  - Explizite Lesart `LesartBelehrungsverstossArt45` für die Auswirkung einer unterlassenen
-    gerichtlichen Belehrung nach Art. 26 Abs. 2 im Rahmen von Art. 45 Abs. 1 Buchst. e Ziff. i.
-* Art. 66 und Art. 81 sowie Dänemark-Sonderstellung (ErwG 8, ErwG 41, Parallelabkommen 2005):
+  - Explizite, stets ausdrücklich zu übergebende Lesart `LesartBelehrungsverstossArt45` (ohne
+    versteckten Default!) für das Verhältnis zwischen der Belehrungspflicht des Erstgerichts nach
+    Art. 26 Abs. 2 und der Anerkennungsversagung nach Art. 45 Abs. 1 Buchst. e Ziff. i / Abs. 3.
+* Art. 66 und Art. 81 sowie Dänemark-Geltung (ErwG 8, ErwG 41, Parallelabkommen 2005):
   - Zeitliche Anwendbarkeit ab dem 10. Januar 2015 (`20150110`) allein nach dem Datum der
     Verfahrenseinleitung (bzw. Urkundenerrichtung oder Vergleichsbilligung), nicht nach dem
     Urteils- oder Vertragsdatum; Fortgeltung der VO (EG) Nr. 44/2001 für Altverfahren vor dem
     10. Januar 2015 (Art. 66 Abs. 2); vorgezogener Geltungsbeginn der Art. 75–76 am 10. Januar 2014
-    (`20140110`, Art. 81 Abs. 2).
-  - Sonderstellung Dänemarks: Gegenüberstellung von `LesartDaenemark.parallelabkommenGeltend`
-    (völkervertragliche Geltung über das Parallelabkommen EU–Dänemark 2005, Beschluss 2006/325/EG,
-    und die dänische Notifikation vom 20. 12. 2012, ABl. L 79/4) und
-    `LesartDaenemark.nurVerordnungOhneAbkommen` (isolierter ErwG 41 / Protokoll Nr. 22) im Kontrast
-    zu Rom I und Rom II.
+    (`20140110`, Art. 81 UAbs. 2).
+  - Geltung für Dänemark nach geltendem Recht: Obwohl Protokoll Nr. 22 / ErwG 41 eine unmittelbare
+    Verordnungsbindung ausschließt, gelten die Bestimmungen der VO (EU) Nr. 1215/2012 seit dem
+    10. 1. 2015 völkervertraglich über Art. 3 Abs. 2 des Parallelabkommens EU–Dänemark von 2005
+    (Beschluss 2006/325/EG) und die dänische Notifikation vom 20. 12. 2012 (ABl. L 79 vom
+    21. 3. 2013, S. 4) — im Kontrast zu Rom I und Rom II.
+
+Hinweis zu ErwG 20: ErwG 20 ist (in `SchutzUndAusschliesslich.lean`) aus der Erstfassung
+`32012R1215` wörtlich mit „materiell nichtig“ zitiert; anhand des lokalen Extrakts der
+konsolidierten Fassung `02012R1215-20150226` (die keine Erwägungsgründe enthält) lässt sich nicht
+prüfen, ob die Berichtigung ABl. L 264 vom 30. 9. 2016, S. 43 (die Art. 25 Abs. 1 Satz 1 von
+„materiell nichtig“ auf „materiell ungültig“ korrigierte) auch die Erwägungsgründe erfasste.
 
 Lesarten:
-* `LesartBelehrungsverstossArt45` zu Art. 45 Abs. 1 Buchst. e Ziff. i i. V. m. Art. 26 Abs. 2:
+* `LesartBelehrungsverstossArt45` zu Art. 45 Abs. 1 Buchst. e Ziff. i i. V. m. Art. 45 Abs. 3 und
+  Art. 26 Abs. 2 (Verbindung zur Erstgerichts-Belehrungspflicht aus `SchutzUndAusschliesslich.lean`;
+  muss an `anerkennungErteiltArt36Und45` stets explizit übergeben werden):
   - `schutzlesartVersagung`: Verletzung der zwingenden Belehrungspflicht des Art. 26 Abs. 2
     gegenüber einem geschützten Beklagten lässt die rügelose Einlassung scheitern, sodass die
     Entscheidung gegen Kap. II Abschnitte 3–5 verstößt und nach Art. 45 Abs. 1 Buchst. e Ziff. i
@@ -75,6 +88,8 @@ Lesarten:
 Nicht modelliert:
 * Autonome Bestimmung des Zeitpunkts der Gerichtsanrufung nach Art. 32 (Einreichung vs. vorherige
   Zustellung) — die zeitliche Reihenfolge der Anrufung wird als Eingabe übergeben.
+* Fortsetzungsgründe nach Aussetzung gemäß Art. 33 Abs. 2 und Art. 34 Abs. 2 sowie die
+  Antrags- und Amtswegigkeitsmodalitäten nach Art. 33 Abs. 4 und Art. 34 Abs. 4.
 * Vollstreckungsdetails (Bescheinigung nach Art. 53, Anpassung unbekannter Maßnahmen nach Art. 54,
   Übersetzungsrecht nach Art. 43 Abs. 2, Zwangsgeld nach Art. 55) sowie öffentliche Urkunden und
   gerichtliche Vergleiche im Einzelnen (Art. 58–60).
@@ -96,6 +111,10 @@ def erwg22_abs1 : Zitat := zitat "32012R1215" "ErwG 22"
   "In einem solchen Fall muss das zuerst angerufene Gericht das Verfahren aussetzen, sobald das \
   vereinbarte Gericht angerufen wurde, und zwar so lange, bis das letztere Gericht erklärt, dass \
   es gemäß der ausschließlichen Gerichtsstandsvereinbarung nicht zuständig ist."
+
+def erwg22_fortsetzung : Zitat := zitat "32012R1215" "ErwG 22"
+  "Das vereinbarte Gericht sollte das Verfahren unabhängig davon fortsetzen können, ob das nicht \
+  vereinbarte Gericht bereits entschieden hat, das Verfahren auszusetzen."
 
 def erwg22_abs2 : Zitat := zitat "32012R1215" "ErwG 22"
   "Diese Ausnahmeregelung sollte nicht für Fälle gelten, in denen die Parteien widersprüchliche \
@@ -244,7 +263,7 @@ def art66_2 : Zitat := zitat "02012R1215-20150226" "Art. 66 Abs. 2"
   Zeitpunkt gebilligte oder geschlossene gerichtliche Vergleiche, sofern sie in den \
   Anwendungsbereich der genannten Verordnung fallen."
 
-def art81 : Zitat := zitat "02012R1215-20150226" "Art. 81"
+def art81 : Zitat := zitat "02012R1215-20150226" "Art. 81 UAbs. 2"
   "Sie gilt ab dem 10. Januar 2015, mit Ausnahme der Artikel 75 und 76, die ab dem 10. Januar 2014 \
   gelten."
 
@@ -281,7 +300,12 @@ inductive ZustaendigkeitsStatus where
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung der Rechtshängigkeit zwischen zwei mitgliedstaatlichen Gerichten
-    (Art. 29 und Art. 31 Abs. 1 bis 4 — geprüft aus Sicht des `geprueftesGericht`). -/
+    (Art. 29 und Art. 31 Abs. 1 bis 4 — geprüft aus Sicht des `geprueftesGericht`).
+    Durch die beiden expliziten Rollenmerkmale `geprueftesGerichtIstVereinbart` und
+    `anderesIstAusschliesslichVereinbartArt25` (nebst `ruegeloseEinlassungImGeprueftenArt26` und
+    `ruegeloseEinlassungImAnderenArt26`) wird die echte Asymmetrie des Art. 31 Abs. 2 i. V. m.
+    Art. 29 Abs. 1 („unbeschadet des Artikels 31 Absatz 2“) und ErwG 22 abgebildet und jede
+    wechselseitige Aussetzung ausgeschlossen. -/
 structure RechtshaengigkeitFallArt29Und31 where
   /-- Mitgliedstaat des geprüften Gerichts. -/
   geprueftesGericht : Staat
@@ -294,18 +318,31 @@ structure RechtshaengigkeitFallArt29Und31 where
   /-- Art. 31 Abs. 1: Sind beide Gerichte nach der Verordnung ausschließlich zuständig
       (z. B. doppelte ausschließliche Zuständigkeit nach Art. 24 Nr. 1 UAbs. 2)? -/
   beideAusschliesslichZustaendig : Bool := false
-  /-- Art. 31 Abs. 2: Besteht eine (nicht widersprüchliche) ausschließliche
-      Gerichtsstandsvereinbarung nach Art. 25 zugunsten des `anderesGericht`? -/
+  /-- Art. 31 Abs. 2 / Art. 29 Abs. 1 / ErwG 22: Besteht eine ausschließliche
+      Gerichtsstandsvereinbarung nach Art. 25 zugunsten des **`geprueftesGericht`**?
+      (In diesem Fall setzt das vereinbarte Gericht trotz späterer Anrufung **nicht** aus,
+      sondern führt das Verfahren fort — vorbehaltlich widersprüchlicher Vereinbarungen,
+      rügeloser Einlassung im anderen Gericht nach Art. 26 oder Art. 31 Abs. 4!) -/
+  geprueftesGerichtIstVereinbart : Bool := false
+  /-- Art. 31 Abs. 2: Besteht eine ausschließliche Gerichtsstandsvereinbarung nach Art. 25
+      zugunsten des `anderesGericht`? -/
   anderesIstAusschliesslichVereinbartArt25 : Bool := false
-  /-- Art. 31 Abs. 2 („Wird ein Gericht eines Mitgliedstaats angerufen …“): Wurde das nach Art. 25
-      vereinbarte `anderesGericht` tatsächlich bereits angerufen? -/
+  /-- Art. 31 Abs. 2 („Wird ein Gericht eines Mitgliedstaats angerufen …“): Wurde das
+      `anderesGericht` tatsächlich bereits angerufen? -/
   anderesGerichtBereitsAngerufen : Bool := true
   /-- ErwG 22 Abs. 2: Bestehen widersprüchliche ausschließliche Gerichtsstandsvereinbarungen
-      zugunsten beider Gerichte? (Dann Rückfall auf die allgemeine Regel des Art. 29!) -/
+      zugunsten beider Gerichte? (Wird auch automatisch angenommen, wenn sowohl
+      `geprueftesGerichtIstVereinbart` als auch `anderesIstAusschliesslichVereinbartArt25` wahr
+      sind → Rückfall auf die allgemeine Regel des Art. 29!) -/
   widerspruechlicheAusschliesslicheVereinbarungen : Bool := false
   /-- Art. 31 Abs. 2 („unbeschadet des Artikels 26“): Hat sich der Beklagte vor dem
       `geprueftesGericht` bereits rügelos eingelassen (wirksam nach Art. 26)? -/
   ruegeloseEinlassungImGeprueftenArt26 : Bool := false
+  /-- Art. 31 Abs. 2 („unbeschadet des Artikels 26“): Hat sich der Beklagte vor dem
+      `anderesGericht` bereits rügelos eingelassen (wirksam nach Art. 26)?
+      (Dann entfällt die Anti-Torpedo-Ausnahme auch zugunsten des vereinbarten Gerichts →
+      Rückfall auf Art. 29!) -/
+  ruegeloseEinlassungImAnderenArt26 : Bool := false
   /-- Art. 31 Abs. 4: Streitigkeit nach Kap. II Abschnitte 3, 4 oder 5, in der der Kläger eine
       geschützte schwächere Partei (Versicherungsnehmer, Versicherter, Begünstigter, Geschädigter,
       Verbraucher oder Arbeitnehmer) ist UND die Prorogation nach dem Schutzabschnitt ungültig ist? -/
@@ -315,38 +352,50 @@ structure RechtshaengigkeitFallArt29Und31 where
   statusVorrangigesGericht : ZustaendigkeitsStatus := .nochUngeklaert
 deriving DecidableEq, Repr
 
-/-- Art. 29 und Art. 31 Abs. 1 bis 4: Bestimmt die zwingende verfahrensrechtliche Folge für das
-    `geprueftesGericht`.
-    * **Anti-Torpedo-Vorrang (Art. 31 Abs. 2 und 3):** Ist das `anderesGericht` nach Art. 25
-      ausschließlich vereinbart **und** bereits angerufen (ohne widersprüchliche Vereinbarungen,
-      ohne rügelose Einlassung nach Art. 26 im geprüften Gericht und ohne Schutz-Gegenausnahme
-      des Art. 31 Abs. 4), so muss selbst das **zuerst** angerufene `geprueftesGericht` zwingend
-      aussetzen (`.zwingendAussetzen`) bzw. sich nach Zuständigkeitsfeststellung des vereinbarten
-      Gerichts für unzuständig erklären (`.zwingendFuerUnzustaendigErklaeren`).
-    * **Schutz-Gegenausnahme (Art. 31 Abs. 4):** Bei ungültiger Prorogation zulasten einer
-      geschützten Klägerpartei entfällt die Anti-Torpedo-Sperre → Rückfall auf Art. 29!
-    * **Allgemeine Priorität (Art. 29 & Art. 31 Abs. 1):** Das später angerufene Gericht setzt
-      zwingend aus (bzw. erklärt sich bei feststehender Zuständigkeit oder doppelter
-      Ausschließlichkeit nach Art. 31 Abs. 1 für unzuständig), das zuerst angerufene führt fort. -/
-def pruefeRechtshaengigkeitArt29Und31 (f : RechtshaengigkeitFallArt29Und31)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : RechtshaengigkeitFolge :=
-  if !istMitgliedstaatBruesselIa dk f.geprueftesGericht ||
-     !istMitgliedstaatBruesselIa dk f.anderesGericht ||
+/-- Art. 29 und Art. 31 Abs. 1 bis 4 (echt asymmetrisch): Bestimmt die zwingende
+    verfahrensrechtliche Folge für das `geprueftesGericht`.
+    * **Anti-Torpedo-Sperre zulasten des nicht vereinbarten Gerichts (Art. 31 Abs. 2–3):** Ist das
+      `anderesGericht` ausschließlich nach Art. 25 vereinbart und bereits angerufen (ohne
+      widersprüchliche Vereinbarungen, ohne rügelose Einlassung nach Art. 26 im geprüften Gericht
+      und ohne Schutz-Gegenausnahme des Art. 31 Abs. 4), so muss selbst das **zuerst** angerufene
+      `geprueftesGericht` zwingend aussetzen (`.zwingendAussetzen`) bzw. sich nach
+      Zuständigkeitsfeststellung des vereinbarten Gerichts für unzuständig erklären
+      (`.zwingendFuerUnzustaendigErklaeren`).
+    * **Fortführungsrecht des vereinbarten Gerichts (Art. 29 Abs. 1 „unbeschadet des Artikels 31
+      Absatz 2“ i. V. m. ErwG 22):** Ist das `geprueftesGericht` selbst das nach Art. 25
+      ausschließlich vereinbarte Gericht (ohne widersprüchliche Vereinbarungen, ohne rügelose
+      Einlassung im anderen Gericht nach Art. 26 und ohne Art. 31 Abs. 4), so setzt es trotz
+      späterer Anrufung **nicht** aus, sondern führt das Verfahren fort (`.fortfuehren`).
+    * **Schutz-Gegenausnahme (Art. 31 Abs. 4) / widersprüchliche Vereinbarungen (ErwG 22 Abs. 2) /
+      Art. 26:** Rückfall auf die allgemeine Prioritätsregel des Art. 29 (bzw. Art. 31 Abs. 1). -/
+def pruefeRechtshaengigkeitArt29Und31 (f : RechtshaengigkeitFallArt29Und31) : RechtshaengigkeitFolge :=
+  if !istMitgliedstaatBruesselIa f.geprueftesGericht ||
+     !istMitgliedstaatBruesselIa f.anderesGericht ||
      f.geprueftesGericht == f.anderesGericht ||
      !f.gleicherAnspruchUndParteien ||
      !f.anderesGerichtBereitsAngerufen then
     .fortfuehren
   else
-    let antiTorpedoGreift : Bool :=
+    let widerspruechlich : Bool :=
+      f.widerspruechlicheAusschliesslicheVereinbarungen ||
+      (f.geprueftesGerichtIstVereinbart && f.anderesIstAusschliesslichVereinbartArt25)
+    let antiTorpedoFuerAnderes : Bool :=
       f.anderesIstAusschliesslichVereinbartArt25 &&
-      !f.widerspruechlicheAusschliesslicheVereinbarungen &&
+      !widerspruechlich &&
       !f.ruegeloseEinlassungImGeprueftenArt26 &&
       !f.art31Abs4SchutzAusnahme
-    if antiTorpedoGreift then
+    let antiTorpedoFuerGeprueftes : Bool :=
+      f.geprueftesGerichtIstVereinbart &&
+      !widerspruechlich &&
+      !f.ruegeloseEinlassungImAnderenArt26 &&
+      !f.art31Abs4SchutzAusnahme
+    if antiTorpedoFuerAnderes then
       match f.statusVorrangigesGericht with
       | .nochUngeklaert => .zwingendAussetzen
       | .festgestellt => .zwingendFuerUnzustaendigErklaeren
       | .abgelehnt => .fortfuehren
+    else if antiTorpedoFuerGeprueftes then
+      .fortfuehren
     else if f.geprueftesZuerstAngerufen then
       .fortfuehren
     else if f.beideAusschliesslichZustaendig then
@@ -374,10 +423,9 @@ deriving DecidableEq, Repr
 
 /-- Art. 30 Abs. 1 bis 3: Prüft, ob das später angerufene Gericht nach Ermessen aussetzen (Abs. 1)
     bzw. auf Antrag abgeben (Abs. 2) kann. -/
-def pruefeKonnexitaetArt30 (f : KonnexitaetFallArt30)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : RechtshaengigkeitFolge :=
-  if !istMitgliedstaatBruesselIa dk f.geprueftesGericht ||
-     !istMitgliedstaatBruesselIa dk f.erstesGericht ||
+def pruefeKonnexitaetArt30 (f : KonnexitaetFallArt30) : RechtshaengigkeitFolge :=
+  if !istMitgliedstaatBruesselIa f.geprueftesGericht ||
+     !istMitgliedstaatBruesselIa f.erstesGericht ||
      f.geprueftesGericht == f.erstesGericht ||
      !f.geprueftesSpaeterAngerufen then
     .fortfuehren
@@ -389,10 +437,9 @@ def pruefeKonnexitaetArt30 (f : KonnexitaetFallArt30)
 
 /-- Art. 30 Abs. 2: Sind sämtliche Voraussetzungen für eine Ermessens-Unzuständigkeitserklärung
     zugunsten des zuerst angerufenen Gerichts erfüllt? -/
-def abgabeMoeglichArt30Abs2 (f : KonnexitaetFallArt30)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if pruefeKonnexitaetArt30 f dk == .offen then .offen
-  else if pruefeKonnexitaetArt30 f dk == .ermessenAussetzenOderAbgeben &&
+def abgabeMoeglichArt30Abs2 (f : KonnexitaetFallArt30) : Ergebnis :=
+  if pruefeKonnexitaetArt30 f == .offen then .offen
+  else if pruefeKonnexitaetArt30 f == .ermessenAussetzenOderAbgeben &&
           f.parteiantragAufAbgabe &&
           f.erstesInErsterInstanz &&
           f.erstesZustaendigFuerBeide &&
@@ -439,7 +486,9 @@ inductive DrittstaatsFolge where
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung der Drittstaaten-Rechtshängigkeit nach Art. 33 (Identität) oder
-    Art. 34 (Zusammenhang). -/
+    Art. 34 (Zusammenhang). Sämtliche Prognose- und Wertungsfelder (`zusammenhangArt34`,
+    `anerkennungErwartbar`, `geordneteRechtspflegeErforderlich`) sind ohne versteckten
+    `some true`-Default modelliert (`none` → ehrlich `.offen`). -/
 structure DrittstaatsVerfahrenFall where
   forumMS : Staat
   drittstaat : Staat
@@ -448,25 +497,25 @@ structure DrittstaatsVerfahrenFall where
   drittstaatBereitsAnhaengig : Bool
   /-- `true` → Art. 33 (derselbe Anspruch, dieselben Parteien); `false` → Art. 34 (Zusammenhang). -/
   identischerAnspruchArt33 : Bool
-  /-- Nur relevant bei Art. 34 (`identischerAnspruchArt33 = false`): Zusammenhang nach Abs. 1 Buchst. a. -/
-  zusammenhangArt34 : Option Bool := some true
+  /-- Nur relevant bei Art. 34 (`identischerAnspruchArt33 = false`): Zusammenhang nach Abs. 1 Buchst. a
+      (`none` → ehrlich `.offen`). -/
+  zusammenhangArt34 : Option Bool := none
   /-- Ist das Drittstaatsverfahren bereits abgeschlossen und eine anerkennungsfähige Entscheidung
       ergangen (Art. 33 Abs. 3 bzw. Art. 34 Abs. 3)? -/
   drittstaatsEntscheidungAnerkennungsfaehigErgangen : Bool := false
   /-- Art. 33 Abs. 1 Buchst. a / Art. 34 Abs. 1 Buchst. b: Ist eine anerkennungs- und ggf.
       vollstreckbare Drittstaatsentscheidung zu erwarten? (`none` → ehrlich `.offen`). -/
-  anerkennungErwartbar : Option Bool := some true
+  anerkennungErwartbar : Option Bool := none
   /-- Art. 33 Abs. 1 Buchst. b / Art. 34 Abs. 1 Buchst. c: Ist die Aussetzung im Interesse einer
       geordneten Rechtspflege erforderlich? (`none` → ehrlich `.offen`). -/
-  geordneteRechtspflegeErforderlich : Option Bool := some true
+  geordneteRechtspflegeErforderlich : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 33 und Art. 34: Prüft Aussetzungsermessen sowie zwingende Einstellung (Art. 33 Abs. 3)
     vs. Ermessenseinstellung (Art. 34 Abs. 3) bei parallelem Drittstaatsverfahren. -/
-def pruefeDrittstaatsRechtshaengigkeit (f : DrittstaatsVerfahrenFall)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : DrittstaatsFolge :=
-  if !istMitgliedstaatBruesselIa dk f.forumMS ||
-     istMitgliedstaatBruesselIa dk f.drittstaat ||
+def pruefeDrittstaatsRechtshaengigkeit (f : DrittstaatsVerfahrenFall) : DrittstaatsFolge :=
+  if !istMitgliedstaatBruesselIa f.forumMS ||
+     istMitgliedstaatBruesselIa f.drittstaat ||
      !erfasstVonArt33Bis34 f.zustaendigkeitsgrund ||
      !f.drittstaatBereitsAnhaengig then
     .nichtAnwendbarOderFortfuehren
@@ -474,7 +523,10 @@ def pruefeDrittstaatsRechtshaengigkeit (f : DrittstaatsVerfahrenFall)
     if f.identischerAnspruchArt33 then
       .einstellungZwingend
     else
-      .einstellungErmessen
+      match f.zusammenhangArt34 with
+      | some true => .einstellungErmessen
+      | some false => .nichtAnwendbarOderFortfuehren
+      | none => .offen
   else
     let pruefeAussetzung : DrittstaatsFolge :=
       match f.anerkennungErwartbar, f.geordneteRechtspflegeErforderlich with
@@ -516,9 +568,15 @@ inductive ZustaendigkeitsVerstossUrsprung where
   | unterlasseneBelehrungArt26Abs2GeschuetzterBeklagter
 deriving DecidableEq, Repr
 
-/-- Explizite Lesart zur Frage, ob eine unterlassene gerichtliche Belehrung nach Art. 26 Abs. 2
-    gegenüber einem geschützten Beklagten zur Versagung nach Art. 45 Abs. 1 Buchst. e Ziff. i
-    führt. -/
+/-- Explizite Lesart zur umstrittenen Verbindung zwischen der gerichtlichen Belehrungspflicht im
+    Erstverfahren (Art. 26 Abs. 2, vgl. `zustaendigkeitDurchEinlassungArt26` in
+    `SchutzUndAusschliesslich.lean`) und der Anerkennungsversagung im Zweitstaat nach
+    Art. 45 Abs. 1 Buchst. e Ziff. i i. V. m. Art. 45 Abs. 3:
+    Erklärt sich das Erstgericht trotz unterlassener Belehrung eines geschützten Beklagten nach
+    Art. 26 Abs. 1 für zuständig, liegt zwar ein Verstoß gegen Art. 26 Abs. 2 vor; offen und im
+    Schrifttum umstritten bleibt jedoch, ob dies eine Anerkennungsversagung trägt, weil Art. 26
+    systematisch in Abschnitt 7 steht und Art. 45 Abs. 1 Buchst. e Ziff. i nur auf Abschnitte 3–5
+    verweist. -/
 inductive LesartBelehrungsverstossArt45 where
   /-- Teleologische Schutzlesart: Ohne die zwingende Belehrung nach Art. 26 Abs. 2 entsteht keine
       wirksame Einlassungszuständigkeit, sodass das Urteil gegen Kap. II Abschnitte 3–5 verstößt
@@ -595,6 +653,9 @@ def versagungWegenZustaendigkeitArt45 (l : LesartBelehrungsverstossArt45)
 
 /-- Art. 36 Abs. 1 und Art. 45 Abs. 1 bis 3 sowie Art. 52: Wird die in `ursprungsMS` ergangene
     Entscheidung im `ersuchterMS` anerkannt?
+    Die Lesart `l : LesartBelehrungsverstossArt45` muss ausdrücklich übergeben werden (kein
+    versteckter Default, um keine stille Anerkennungsversagung bei einem Belehrungsverstoß nach
+    Art. 26 Abs. 2 vorzugeben).
     * `.ja`: Anerkennung (ohne besonderes Verfahren nach Art. 36 Abs. 1; ebenso bei Art. 39 für die
       Vollstreckung ohne Vollstreckbarerklärung).
     * `.nein`: Anerkennung auf Antrag wegen eines Versagungsgrundes nach Art. 45 Abs. 1 zu versagen
@@ -602,11 +663,10 @@ def versagungWegenZustaendigkeitArt45 (l : LesartBelehrungsverstossArt45)
     * `.offen`: Versagungsgrund hängt an einer ungeklärten Wertung (`ordrePublic` oder
       Zustellung/Rechtsbehelf nach Buchst. b). -/
 def anerkennungErteiltArt36Und45
-    (l : LesartBelehrungsverstossArt45 := .schutzlesartVersagung)
-    (f : AnerkennungFallArt36Und45)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.ursprungsMS ||
-     !istMitgliedstaatBruesselIa dk f.ersuchterMS ||
+    (l : LesartBelehrungsverstossArt45)
+    (f : AnerkennungFallArt36Und45) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.ursprungsMS ||
+     !istMitgliedstaatBruesselIa f.ersuchterMS ||
      f.ursprungsMS == f.ersuchterMS then
     .nein
   else if !f.versagungsantragGestellt then
@@ -631,14 +691,14 @@ def anerkennungErteiltArt36Und45
     else
       .ja
 
-/-! ## Zeitliche Anwendbarkeit (Art. 66, Art. 81) und Dänemark-Sonderstellung (ErwG 8, 41) -/
+/-! ## Zeitliche Anwendbarkeit (Art. 66, Art. 81) und Dänemark-Geltung (ErwG 8, 41) -/
 
-/-- Allgemeiner Stichtag der Brüssel-Ia-Verordnung (Art. 66 Abs. 1 und Art. 81 Abs. 2):
+/-- Allgemeiner Stichtag der Brüssel-Ia-Verordnung (Art. 66 Abs. 1 und Art. 81 UAbs. 2):
     10. Januar 2015 (`20150110`). -/
 def stichtagBruesselIa : DatumZahl := 20150110
 
 /-- Vorgezogener Geltungsbeginn der Art. 75 und 76 (Mitteilungspflichten der Mitgliedstaaten)
-    nach Art. 81 Abs. 2: 10. Januar 2014 (`20140110`). -/
+    nach Art. 81 UAbs. 2: 10. Januar 2014 (`20140110`). -/
 def stichtagArt75Und76 : DatumZahl := 20140110
 
 /-- Maßgebliches zeitliches Rechtsregime nach Art. 66 Abs. 1 und Abs. 2. -/
@@ -663,14 +723,139 @@ def zeitlichesRegimeArt66 (verfahrenEingeleitetAm : DatumZahl)
   else
     .altregimeVO44_2001
 
-/-- Art. 81 Abs. 2 Halbsatz 2: Gelten die Notifizierungspflichten der Art. 75 und 76 am
+/-- Art. 81 UAbs. 2 Halbsatz 2: Gelten die Notifizierungspflichten der Art. 75 und 76 am
     `stichtag` (ab 10. Januar 2014)? -/
 def art75Und76GeltendArt81 (stichtag : DatumZahl) : Bool :=
   decide (stichtag ≥ stichtagArt75Und76)
 
 /-! ## Beweise, beidseitige Grenzen und Struktursätze -/
 
-/-- Art. 29 bis 31 (Rechtshängigkeit und Anti-Torpedo-Regel):
+/-- Art. 31 Abs. 2 i. V. m. Art. 29 Abs. 1 („unbeschadet des Artikels 31 Absatz 2“) und ErwG 22
+    (echte Asymmetrie der Anti-Torpedo-Regel — beide Seiten eines Parallelverfahrens):
+    * Wird zuerst ein **nicht** vereinbartes italienisches Gericht (IT) und danach das nach Art. 25
+      ausschließlich vereinbarte deutsche Gericht (DE) angerufen:
+      - IT (zuerst angerufen, nicht vereinbart) **muss** nach Art. 31 Abs. 2 zwingend aussetzen
+        (`.zwingendAussetzen`).
+      - DE (später angerufen, nach Art. 25 vereinbart) setzt **nicht** aus, sondern darf das
+        Verfahren fortführen (`.fortfuehren`)!
+    * **Gegenproben (Rückfall auf allgemeine Priorität des Art. 29):**
+      - Bei rügeloser Einlassung in IT (Art. 26), bei der Schutz-Gegenausnahme des Art. 31 Abs. 4
+        oder bei widersprüchlichen ausschließlichen Gerichtsstandsvereinbarungen (ErwG 22 Abs. 2)
+        kehrt sich die Asymmetrie wieder um: IT (zuerst angerufen) führt fort, DE (später
+        angerufen) setzt zwingend aus — ebenfalls ohne jede wechselseitige Aussetzung! -/
+theorem art31_2_asymmetrie_keine_wechselseitige_aussetzung :
+    let de := Staat.mitgliedstaat .DE
+    let it := Staat.mitgliedstaat .IT
+    -- Sicht IT: zuerst angerufen, aber DE ist ausschließlich nach Art. 25 vereinbart
+    let sichtIT : RechtshaengigkeitFallArt29Und31 := {
+      geprueftesGericht := it
+      anderesGericht := de
+      gleicherAnspruchUndParteien := true
+      geprueftesZuerstAngerufen := true
+      geprueftesGerichtIstVereinbart := false
+      anderesIstAusschliesslichVereinbartArt25 := true
+      anderesGerichtBereitsAngerufen := true
+      statusVorrangigesGericht := .nochUngeklaert
+    }
+    -- Spiegelbildliche Sicht DE: später angerufen, aber DE ist nach Art. 25 vereinbart
+    let sichtDE : RechtshaengigkeitFallArt29Und31 := {
+      geprueftesGericht := de
+      anderesGericht := it
+      gleicherAnspruchUndParteien := true
+      geprueftesZuerstAngerufen := false
+      geprueftesGerichtIstVereinbart := true
+      anderesIstAusschliesslichVereinbartArt25 := false
+      anderesGerichtBereitsAngerufen := true
+      statusVorrangigesGericht := .nochUngeklaert
+    }
+    -- 1. Normaler Anti-Torpedo-Fall: IT setzt zwingend aus, DE führt fort!
+    pruefeRechtshaengigkeitArt29Und31 sichtIT = .zwingendAussetzen ∧
+    pruefeRechtshaengigkeitArt29Und31 sichtDE = .fortfuehren ∧
+    -- 2. Rügelose Einlassung in IT (Art. 26): IT führt fort, DE setzt nach Art. 29 aus!
+    pruefeRechtshaengigkeitArt29Und31 { sichtIT with ruegeloseEinlassungImGeprueftenArt26 := true } =
+      .fortfuehren ∧
+    pruefeRechtshaengigkeitArt29Und31 { sichtDE with ruegeloseEinlassungImAnderenArt26 := true } =
+      .zwingendAussetzen ∧
+    -- 3. Schutz-Gegenausnahme Art. 31 Abs. 4: IT (Verbraucher/Arbeitnehmer zuerst) führt fort, DE setzt aus!
+    pruefeRechtshaengigkeitArt29Und31 { sichtIT with art31Abs4SchutzAusnahme := true } =
+      .fortfuehren ∧
+    pruefeRechtshaengigkeitArt29Und31 { sichtDE with art31Abs4SchutzAusnahme := true } =
+      .zwingendAussetzen ∧
+    -- 4. Widersprüchliche ausschließliche Vereinbarungen (beide vereinbart, ErwG 22 Abs. 2):
+    -- Rückfall auf Art. 29 → IT (zuerst) führt fort, DE (später) setzt aus!
+    pruefeRechtshaengigkeitArt29Und31 { sichtIT with geprueftesGerichtIstVereinbart := true } =
+      .fortfuehren ∧
+    pruefeRechtshaengigkeitArt29Und31
+      { sichtDE with anderesIstAusschliesslichVereinbartArt25 := true } =
+      .zwingendAussetzen := by
+  decide
+
+/-- Struktursatz zu Art. 29 Abs. 1 und Art. 31 Abs. 2 (Ausschluss wechselseitiger Aussetzung):
+    Betrachten zwei Gerichte verschiedener Mitgliedstaaten (`ms1 ≠ ms2`) dieselbe
+    Parallelverfahrenssituation (mit zueinander gespiegelter Anrufungsreihenfolge,
+    Gerichtsstandsvereinbarungs-Zuordnung und Art.-26-Einlassung), so können niemals **beide**
+    Gerichte gleichzeitig zu `.zwingendAussetzen` verpflichtet sein. -/
+theorem art29_31_nie_wechselseitige_aussetzung
+    (ms1 ms2 : Mitgliedstaat) (hNe : ms1 ≠ ms2)
+    (ms1Zuerst : Bool)
+    (beideExkl : Bool)
+    (ms1Vereinbart ms2Vereinbart : Bool)
+    (widerspruechlich : Bool)
+    (einlassungMs1 einlassungMs2 : Bool)
+    (schutzAusnahme : Bool)
+    (st1 st2 : ZustaendigkeitsStatus) :
+    let s1 := Staat.mitgliedstaat ms1
+    let s2 := Staat.mitgliedstaat ms2
+    let fallMs1 : RechtshaengigkeitFallArt29Und31 := {
+      geprueftesGericht := s1
+      anderesGericht := s2
+      gleicherAnspruchUndParteien := true
+      geprueftesZuerstAngerufen := ms1Zuerst
+      beideAusschliesslichZustaendig := beideExkl
+      geprueftesGerichtIstVereinbart := ms1Vereinbart
+      anderesIstAusschliesslichVereinbartArt25 := ms2Vereinbart
+      anderesGerichtBereitsAngerufen := true
+      widerspruechlicheAusschliesslicheVereinbarungen := widerspruechlich
+      ruegeloseEinlassungImGeprueftenArt26 := einlassungMs1
+      ruegeloseEinlassungImAnderenArt26 := einlassungMs2
+      art31Abs4SchutzAusnahme := schutzAusnahme
+      statusVorrangigesGericht := st1
+    }
+    let fallMs2 : RechtshaengigkeitFallArt29Und31 := {
+      geprueftesGericht := s2
+      anderesGericht := s1
+      gleicherAnspruchUndParteien := true
+      geprueftesZuerstAngerufen := !ms1Zuerst
+      beideAusschliesslichZustaendig := beideExkl
+      geprueftesGerichtIstVereinbart := ms2Vereinbart
+      anderesIstAusschliesslichVereinbartArt25 := ms1Vereinbart
+      anderesGerichtBereitsAngerufen := true
+      widerspruechlicheAusschliesslicheVereinbarungen := widerspruechlich
+      ruegeloseEinlassungImGeprueftenArt26 := einlassungMs2
+      ruegeloseEinlassungImAnderenArt26 := einlassungMs1
+      art31Abs4SchutzAusnahme := schutzAusnahme
+      statusVorrangigesGericht := st2
+    }
+    ¬ (pruefeRechtshaengigkeitArt29Und31 fallMs1 = .zwingendAussetzen ∧
+       pruefeRechtshaengigkeitArt29Und31 fallMs2 = .zwingendAussetzen) := by
+  have h12 : (Staat.mitgliedstaat ms1 == Staat.mitgliedstaat ms2) = false := by simp [hNe]
+  have h21 : (Staat.mitgliedstaat ms2 == Staat.mitgliedstaat ms1) = false := by simp [Ne.symm hNe]
+  simp only [pruefeRechtshaengigkeitArt29Und31, istMitgliedstaatBruesselIa, h12, h21,
+    Bool.not_true, Bool.false_or, Bool.false_eq_true, ↓reduceIte]
+  have hAndComm : (ms2Vereinbart && ms1Vereinbart) = (ms1Vereinbart && ms2Vereinbart) :=
+    Bool.and_comm ms2Vereinbart ms1Vereinbart
+  rw [hAndComm]
+  generalize hA1 : (ms2Vereinbart && !(widerspruechlich || (ms1Vereinbart && ms2Vereinbart)) &&
+    !einlassungMs1 && !schutzAusnahme) = a1
+  generalize hA2 : (ms1Vereinbart && !(widerspruechlich || (ms1Vereinbart && ms2Vereinbart)) &&
+    !einlassungMs2 && !schutzAusnahme) = a2
+  cases a1 <;> cases a2
+  · cases ms1Zuerst <;> simp
+  · simp
+  · simp
+  · cases ms1Vereinbart <;> cases ms2Vereinbart <;> simp at hA1 hA2
+
+/-- Art. 29 bis 31 (Rechtshängigkeit, Anti-Torpedo-Statusübergänge und Gegenausnahmen):
     * **Torpedo-Abwehr (Art. 31 Abs. 2–3):** Wird zuerst ein nicht vereinbartes italienisches
       Gericht (Torpedo) und danach das nach Art. 25 ausschließlich vereinbarte deutsche Gericht
       angerufen, muss das **zuerst** angerufene italienische Gericht zwingend aussetzen und sich
@@ -753,26 +938,41 @@ theorem art29_bis_31_anti_torpedo_und_gegenausnahmen :
   decide
 
 /-- Art. 33 und Art. 34 (Drittstaaten-Rechtshängigkeit):
-    * Bei Zuständigkeit nach Art. 4, 7, 8 oder 9: Aussetzungsermessen bei erfüllten Prognosen,
-      ehrlich `.offen` bei ungeklärter Anerkennungs- oder Rechtspflegeprognose.
-    * **Scharfe Eingangsschranke:** Beruht die Zuständigkeit auf Abschnitten 3–5, Art. 24, 25
-      oder 26, finden Art. 33 und Art. 34 keine Anwendung!
+    * Bei Zuständigkeit nach Art. 4, 7, 8 oder 9: Aussetzungsermessen erst bei ausdrücklich
+      festgestellten Prognosen (`some true`); fehlende Angaben (`none` — Standard ohne versteckten
+      Default!) führen ehrlich zu `.offen`.
+    * **Scharfe Eingangsschranke:** Beruht die Zuständigkeit auf Abschnitten 3–5, Art. 24, Art. 25
+      oder Art. 26, finden Art. 33 und Art. 34 keine Anwendung!
     * **Asymmetrie nach Abschluss im Drittstaat:** Art. 33 Abs. 3 gebietet zwingende Einstellung
       („stellt das Verfahren ein“), Art. 34 Abs. 3 räumt nur Ermessen ein („kann … einstellen“). -/
 theorem art33_und_art34_drittstaaten_schranken_und_asymmetrie :
     let de := Staat.mitgliedstaat .DE
     let us := Staat.drittstaat "US"
-    let basis33 : DrittstaatsVerfahrenFall := {
+    let basisOffen33 : DrittstaatsVerfahrenFall := {
       forumMS := de
       drittstaat := us
       zustaendigkeitsgrund := .art4Wohnsitz
       drittstaatBereitsAnhaengig := true
       identischerAnspruchArt33 := true
     }
-    -- Laufendes Drittstaatsverfahren bei Art. 4 → Aussetzungsermessen
+    let basis33 : DrittstaatsVerfahrenFall := {
+      basisOffen33 with
+      anerkennungErwartbar := some true
+      geordneteRechtspflegeErforderlich := some true
+    }
+    -- Ohne explizite Prognoseangaben (kein versteckter some-true-Default!): ehrlich `.offen`!
+    pruefeDrittstaatsRechtshaengigkeit basisOffen33 = .offen ∧
+    -- Laufendes Drittstaatsverfahren bei Art. 4 mit positiven Prognosen → Aussetzungsermessen
     pruefeDrittstaatsRechtshaengigkeit basis33 = .ermessenAussetzung ∧
-    -- Ungeklärte Anerkennungsprognose → ehrlich `.offen`
+    -- Ungeklärte Anerkennungs- oder Rechtspflegeprognose → ehrlich `.offen`
     pruefeDrittstaatsRechtshaengigkeit { basis33 with anerkennungErwartbar := none } = .offen ∧
+    pruefeDrittstaatsRechtshaengigkeit { basis33 with geordneteRechtspflegeErforderlich := none } =
+      .offen ∧
+    -- Art. 34 ohne festgestellten Zusammenhang → ehrlich `.offen`; mit Zusammenhang → Aussetzungsermessen
+    pruefeDrittstaatsRechtshaengigkeit { basis33 with identischerAnspruchArt33 := false } = .offen ∧
+    pruefeDrittstaatsRechtshaengigkeit
+      { basis33 with identischerAnspruchArt33 := false, zusammenhangArt34 := some true } =
+      .ermessenAussetzung ∧
     -- Nicht anwendbar, wenn Zuständigkeit auf Schutzabschnitt / Art. 24 / Art. 25 / Art. 26 beruht!
     pruefeDrittstaatsRechtshaengigkeit
       { basis33 with zustaendigkeitsgrund := .andererGrundSchutzOderArt24Bis26 } =
@@ -788,6 +988,7 @@ theorem art33_und_art34_drittstaaten_schranken_und_asymmetrie :
     pruefeDrittstaatsRechtshaengigkeit
       { basis33 with
         identischerAnspruchArt33 := false
+        zusammenhangArt34 := some true
         drittstaatsEntscheidungAnerkennungsfaehigErgangen := true } =
       .einstellungErmessen := by
   decide
@@ -796,9 +997,8 @@ theorem art33_und_art34_drittstaaten_schranken_und_asymmetrie :
     nicht auf Art. 4, 7, 8 oder 9 (sondern etwa auf Abschnitten 3–5, Art. 24, Art. 25 oder Art. 26),
     greifen Art. 33 und Art. 34 niemals ein. -/
 theorem art33_34_nicht_anwendbar_ausserhalb_art4_7_8_9 (f : DrittstaatsVerfahrenFall)
-    (hGrund : f.zustaendigkeitsgrund = .andererGrundSchutzOderArt24Bis26)
-    (dk : LesartDaenemark) :
-    pruefeDrittstaatsRechtshaengigkeit f dk = .nichtAnwendbarOderFortfuehren := by
+    (hGrund : f.zustaendigkeitsgrund = .andererGrundSchutzOderArt24Bis26) :
+    pruefeDrittstaatsRechtshaengigkeit f = .nichtAnwendbarOderFortfuehren := by
   simp [pruefeDrittstaatsRechtshaengigkeit, erfasstVonArt33Bis34, hGrund]
 
 /-- Struktursatz zu Art. 45 Abs. 3 und Art. 52 (Verbot der Nachprüfung von Zuständigkeit und
@@ -888,15 +1088,46 @@ theorem art36_und_art45_anerkennung_und_versagungsgruende :
       { basis with zustaendigkeitsVerstoss := .unterlasseneBelehrungArt26Abs2GeschuetzterBeklagter } = .ja := by
   decide
 
-/-- Art. 66 und Art. 81: Beidseitige Stichtagsgrenzen (`20150109` vs. `20150110` für Brüssel Ia
-    sowie `20140109` vs. `20140110` für Art. 75–76) und Unabhängigkeit vom Vertrags-, Delikts-
-    oder Urteilsdatum. -/
+/-- Art. 26 Abs. 2 i. V. m. Art. 45 Abs. 1 Buchst. e Ziff. i und Art. 45 Abs. 3 (`U | W2`-Divergenz):
+    * Im **Erstverfahren** (`zustaendigkeitDurchEinlassungArt26`) darf sich das Gericht ohne
+      Belehrung eines geschützten Verbrauchers/Arbeitnehmers/Versicherungsnehmers nicht nach
+      Art. 26 Abs. 1 für zuständig erklären (`.nein`).
+    * Erlässt das Erstgericht dennoch ein Sachurteil und wird die Anerkennung im Zweitstaat
+      beantragt (`anerkennungErteiltArt36Und45`), so divergieren die beiden expliziten Lesarten
+      (ohne versteckten Default!):
+      - `.schutzlesartVersagung` führt zur Versagung nach Art. 45 Abs. 1 Buchst. e Ziff. i (`.nein`).
+      - `.strengerWortlautAbschnitt7` gewährt Anerkennung, weil Art. 26 in Abschnitt 7 steht und
+        Art. 45 Abs. 3 die Nachprüfung außerhalb von Buchst. e sperrt (`.ja`). -/
+theorem art26_2_art45_1_e_belehrungsverstoss_divergenz :
+    let de := Staat.mitgliedstaat .DE
+    let fr := Staat.mitgliedstaat .FR
+    let erstverfahrenOhneBelehrung : EinlassungFallArt26 := {
+      forum := fr
+      beklagterEingelassen := true
+      nurZustaendigkeitsruege := false
+      anderesGerichtArt24Ausschliesslich := false
+      geschuetzteRolle := .verbraucher
+      belehrungErfolgt := some false
+    }
+    let anerkennungNachVerstoss : AnerkennungFallArt36Und45 := {
+      ursprungsMS := fr
+      ersuchterMS := de
+      zustaendigkeitsVerstoss := .unterlasseneBelehrungArt26Abs2GeschuetzterBeklagter
+    }
+    zustaendigkeitDurchEinlassungArt26 erstverfahrenOhneBelehrung = .nein ∧
+    anerkennungErteiltArt36Und45 .schutzlesartVersagung anerkennungNachVerstoss = .nein ∧
+    anerkennungErteiltArt36Und45 .strengerWortlautAbschnitt7 anerkennungNachVerstoss = .ja := by
+  decide
+
+/-- Art. 66 und Art. 81 UAbs. 2: Beidseitige Stichtagsgrenzen (`20150109` vs. `20150110` für
+    Brüssel Ia sowie `20140109` vs. `20140110` für Art. 75–76) und Unabhängigkeit vom Vertrags-,
+    Delikts- oder Urteilsdatum. -/
 theorem art66_und_art81_stichtagsgrenzen :
     -- Verfahrenseinleitung am 9. 1. 2015 → noch Altregime VO (EG) Nr. 44/2001 (selbst bei Urteil 2025!)
     zeitlichesRegimeArt66 20150109 20140601 20250301 = .altregimeVO44_2001 ∧
     -- Verfahrenseinleitung am 10. 1. 2015 → Brüssel Ia (selbst für Altvertrag aus 2005!)
     zeitlichesRegimeArt66 20150110 20050315 20160601 = .bruesselIaVO1215_2012 ∧
-    -- Art. 81 Abs. 2: Art. 75–76 ab 10. 1. 2014
+    -- Art. 81 UAbs. 2: Art. 75–76 ab 10. 1. 2014
     art75Und76GeltendArt81 20140109 = false ∧
     art75Und76GeltendArt81 20140110 = true := by
   decide
@@ -908,30 +1139,27 @@ theorem art66_vertrag_und_urteilsdatum_irrelevant (einleitung v1 v2 u1 u2 : Datu
     zeitlichesRegimeArt66 einleitung v1 u1 = zeitlichesRegimeArt66 einleitung v2 u2 := by
   rfl
 
-/-- Sonderstellung Dänemarks (ErwG 8, ErwG 41 und Parallelabkommen 2005 i. V. m. dänischer
-    Notifikation vom 20. 12. 2012, ABl. L 79/4):
-    * Unter der geltenden Parallelabkommens-Lesart (`.parallelabkommenGeltend`) gelten die
-      Zuständigkeits-, Rechtshängigkeits- und Anerkennungsregeln der Brüssel-Ia-VO im Verhältnis
-      zu Dänemark (im Unterschied zu Rom II und den Hauptteilen von Rom I!).
-    * Unter isolierter Betrachtung allein von Protokoll Nr. 22 / ErwG 41
-      (`.nurVerordnungOhneAbkommen`) ist Dänemark kein durch die Verordnung gebundener
-      Mitgliedstaat, sodass eine dänische Entscheidung nach der Verordnung allein nicht anerkannt
-      würde. -/
-theorem daenemark_sonderstellung_parallelabkommen_vs_protokoll22 :
+/-- Geltung der Brüssel-Ia-VO im Verhältnis zu Dänemark nach geltendem Recht (ErwG 8, ErwG 41
+    und Parallelabkommen EU–Dänemark von 2005, Beschluss 2006/325/EG, Art. 3 Abs. 2 i. V. m.
+    dänischer Notifikation vom 20. 12. 2012, ABl. L 79 vom 21. 3. 2013, S. 4):
+    Im Unterschied zu Rom II und den Hauptteilen von Rom I gilt Dänemark für Zuständigkeit und
+    Anerkennung als Anwendungsstaat des Brüssel-Ia-Regimes (Drittstaaten wie `"CH"` hingegen
+    nicht). -/
+theorem daenemark_geltung_ueber_parallelabkommen :
     let de := Staat.mitgliedstaat .DE
     let dk := Staat.mitgliedstaat .DK
+    let ch := Staat.drittstaat "CH"
     let entscheidungDK : AnerkennungFallArt36Und45 := {
       ursprungsMS := dk
       ersuchterMS := de
     }
-    istMitgliedstaatBruesselIa .parallelabkommenGeltend dk = true ∧
-    istMitgliedstaatBruesselIa .nurVerordnungOhneAbkommen dk = false ∧
-    -- Anerkennung eines dänischen Urteils in DE: mit Parallelabkommen `.ja`, ohne Abkommen `.nein`
-    anerkennungErteiltArt36Und45 .schutzlesartVersagung entscheidungDK .parallelabkommenGeltend = .ja ∧
-    anerkennungErteiltArt36Und45 .schutzlesartVersagung entscheidungDK .nurVerordnungOhneAbkommen = .nein ∧
-    -- Allgemeiner Wohnsitzgerichtsstand in DK: mit Parallelabkommen `.ja`, ohne Abkommen `.nein`
-    allgemeinerGerichtsstandArt4 dk dk dk .parallelabkommenGeltend = .ja ∧
-    allgemeinerGerichtsstandArt4 dk dk dk .nurVerordnungOhneAbkommen = .nein := by
+    istMitgliedstaatBruesselIa dk = true ∧
+    istMitgliedstaatBruesselIa ch = false ∧
+    -- Anerkennung eines dänischen Urteils in DE nach geltendem Recht (Parallelabkommen 2005 + Notifikation 2013)
+    anerkennungErteiltArt36Und45 .strengerWortlautAbschnitt7 entscheidungDK = .ja ∧
+    anerkennungErteiltArt36Und45 .schutzlesartVersagung entscheidungDK = .ja ∧
+    -- Allgemeiner Wohnsitzgerichtsstand in DK gilt unmittelbar
+    allgemeinerGerichtsstandArt4 dk dk dk = .ja := by
   decide
 
 end EuLawLean.BruesselIa

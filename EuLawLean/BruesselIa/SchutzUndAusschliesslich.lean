@@ -13,10 +13,12 @@ Modelliert:
   - Persönlicher und sachlicher Anwendungsbereich (Teilzahlungskauf, Finanzierungskredit sowie
     Ausüben oder Ausrichten gewerblicher oder beruflicher Tätigkeit nach *Pammer/Alpenhof*,
     verb. Rs. C-585/08 und C-144/09 — bloße Abrufbarkeit einer Website genügt nicht).
-  - Explizite Lesart `LesartGemischteNutzung` für Verträge mit doppeltem Zweck (Dual-Use):
-    strenge *Gruber*-Linie (EuGH Rs. C-464/01: gewerblicher Zweck muss ganz untergeordnet bzw.
-    geringfügig sein) im Kontrast zum Maßstab des ErwG 17 VRRL / EuGH *YYY* (Rs. C-570/21:
-    gewerblicher Zweck nicht überwiegend).
+  - Verträge mit doppeltem Zweck (Dual-Use): Im Rahmen von Art. 17 Brüssel-Ia-VO gilt fest die
+    **geltende EuGH-Linie** nach *Gruber* (Rs. C-464/01, ausdrücklich bestätigt durch *Schrems*,
+    Rs. C-498/16, und *Milivojević*, Rs. C-630/17: gewerblicher Zweck muss ganz untergeordnet bzw.
+    geringfügig sein). Als davon sauber getrennter **rechtsaktübergreifender Vergleichsmaßstab**
+    (`DualUseMassstab`) wird der Maßstab des ErwG 17 VRRL 2011/83/EU / EuGH *YYY* (Rs. C-570/21
+    zur Klausel-RL 93/13/EWG: gewerblicher Zweck nicht überwiegend) gegenübergestellt.
   - Ausschluss reiner Beförderungsverträge mit Gegenausnahme für Pauschalreiseverträge
     (Art. 17 Abs. 3) — bewusst ohne Ausnahme für reine Auslandsdienstleistungen (im Unterschied zu
     Art. 6 Abs. 4 Buchst. a Rom-I-VO!).
@@ -38,9 +40,11 @@ Modelliert:
     Art. 15 Nr. 3, da eine Gemeinsamer-Wohnsitz-Ausnahme bei Vertragsschluss fehlt.
 * Art. 24 Nr. 1 bis 5 (Ausschließliche Zuständigkeiten unabhängig vom Wohnsitz der Parteien):
   - Nr. 1: dingliche Rechte sowie Miete und Pacht unbeweglicher Sachen (Belegenheits-MS) nebst
-    6-Monats-Ferienwohnungs-Ausnahme (UAbs. 2: beidseitige Grenze `6` vs. `7` Monate, natürliche
-    Person als Mieter, gemeinsamer MS-Wohnsitz von Eigentümer und Mieter → doppelte Zuständigkeit
-    von Belegenheits-MS und Beklagtenwohnsitz-MS).
+    6-Monats-Ferienwohnungs-Ausnahme (UAbs. 2: exakte Kante über `MietdauerArt24` — `6` Monate `0`
+    Tage vs. `6` Monate `1` Tag, natürliche Person als Mieter, gemeinsamer MS-Wohnsitz → doppelte
+    Zuständigkeit von Belegenheits-MS und Beklagtenwohnsitz-MS) sowie expliziter Sprachfassungs-
+    Lesart `LesartVermieterArt24` (Deutsch „der Eigentümer sowie der Mieter oder Pächter“ vs.
+    Englisch „the landlord and the tenant“).
   - Nr. 2: Gesellschaften und juristische Personen (Sitz nach dem IPR des angerufenen Gerichts).
   - Nr. 3: Gültigkeit von Eintragungen in öffentliche Register.
   - Nr. 4: Eintragung und Gültigkeit von Patenten, Marken, Mustern, Modellen und ähnlichen
@@ -54,18 +58,28 @@ Modelliert:
     elektronische Übermittlung mit dauerhafter Aufzeichnung nach Abs. 2, Gepflogenheiten,
     internationaler Handelsbrauch), Schranken nach Abs. 4 (Art. 15, 19, 23 und 24) und
     Abtrennbarkeit nach Abs. 5.
-  - Art. 26 Abs. 1 und 2: rügelose Einlassung (ausgeschlossen bei bloßer Zuständigkeitsrüge oder
-    entgegenstehendem Art. 24, aber vorrangig gegenüber Art. 25) samt zwingender Belehrungspflicht
-    des Gerichts zugunsten geschützter Beklagter aus den Abschnitten 3, 4 und 5 nach Abs. 2.
+  - Art. 26 Abs. 1 und 2: rügelose Einlassung im **Erstverfahren** (ausgeschlossen bei bloßer
+    Zuständigkeitsrüge oder entgegenstehendem Art. 24, aber vorrangig gegenüber Art. 25) samt
+    zwingender Belehrungspflicht des Erstgerichts zugunsten geschützter Beklagter aus den
+    Abschnitten 3, 4 und 5 nach Abs. 2. Die (strittige) Frage der Anwendbarkeit von Art. 26 auf
+    Drittstaatsbeklagte behandelt `LesartArt26Drittstaat` in `GeltungUndGerichtsstaende.lean`;
+    die umstrittene Wirkung einer Missachtung von Art. 26 Abs. 2 auf der **Anerkennungsstufe**
+    (Art. 45 Abs. 1 Buchst. e Ziff. i vs. Art. 45 Abs. 3) modelliert explizit
+    `LesartBelehrungsverstossArt45` in `RechtshaengigkeitUndAnerkennung.lean`.
 
 Lesarten:
-* `LesartGemischteNutzung` zu Art. 17 Abs. 1 (Verträge mit doppeltem Zweck / Dual-Use):
-  - `gruberGeringfuegig` (**bisherige EuGH-Linie zu EuGVÜ/Brüssel I**, Rs. C-464/01 *Gruber*):
-    Bei gemischt privat-beruflichem Zweck besteht Verbrauchereigenschaft nur, wenn der berufliche
-    Anteil ganz untergeordnet bzw. geringfügig ist.
-  - `erwg17NichtUeberwiegend` (Maßstab des ErwG 17 Verbraucherrechte-RL 2011/83/EU und EuGH
-    Rs. C-570/21 *YYY* zur Klausel-RL 93/13/EWG): Verbrauchereigenschaft bleibt erhalten, solange
-    der berufliche Zweck im Gesamtzusammenhang nicht überwiegt.
+* `LesartVermieterArt24` zu Art. 24 Nr. 1 UAbs. 2 (Sprachfassungsdivergenz Deutsch vs. Englisch):
+  - `wortlautEigentuemer`: deutscher Wortlaut („der Eigentümer sowie der Mieter oder Pächter“ —
+    ein bloßer Untervermieter/Verwalter mit Wohnsitz im Mieterstaat genügt nicht, wenn der
+    Eigentümer anderswo wohnt).
+  - `vermieterUntervermieter_en`: englischer Wortlaut („the landlord and the tenant“ — maßgeblich
+    ist der Wohnsitz des Vermieters/Vertragspartners, auch bei Untervermietung oder Vermietung im
+    eigenen Namen durch einen Verwalter).
+
+Hinweis zu ErwG 20: `erwg20` ist aus der Erstfassung `32012R1215` wörtlich mit „materiell nichtig“
+zitiert; anhand des lokalen Extrakts der konsolidierten Fassung `02012R1215-20150226` (ohne
+Erwägungsgründe) lässt sich nicht prüfen, ob die Berichtigung ABl. L 264 vom 30. 9. 2016, S. 43
+(die Art. 25 Abs. 1 auf „materiell ungültig“ berichtigte) auch die Erwägungsgründe erfasste.
 
 Nicht modelliert:
 * Einzelne Indizienkataloge für das „Ausrichten“ im Sinne von *Pammer/Alpenhof* (z. B.
@@ -305,32 +319,51 @@ inductive NutzungsZweckArt17 where
   | reinBeruflich
 deriving DecidableEq, Repr
 
-/-- Explizite Lesarten zur Verbrauchereigenschaft bei gemischter Nutzung (Dual-Use) in
-    Art. 17 Abs. 1 Brüssel-Ia-VO im Systemvergleich zu Rom-I-VO Art. 6 und VRRL ErwG 17. -/
-inductive LesartGemischteNutzung where
-  /-- **Strenge EuGH-*Gruber*-Linie** (Rs. C-464/01 zu EuGVÜ/Brüssel I): Verbraucher ist eine
-      Person bei gemischter Nutzung nur, wenn der berufliche Zweck derart untergeordnet ist, dass
-      er im Gesamtzusammenhang eine ganz untergeordnete (geringfügige) Rolle spielt. -/
-  | gruberGeringfuegig
-  /-- Maßstab aus ErwG 17 Verbraucherrechte-RL (2011/83/EU) und EuGH *YYY* (Rs. C-570/21 zur
-      Klausel-RL 93/13/EWG): Verbrauchereigenschaft bleibt erhalten, solange der berufliche Zweck
-      im Gesamtzusammenhang nicht überwiegt. -/
-  | erwg17NichtUeberwiegend
+/-- Rechtsaktübergreifender Vergleichsmaßstab für Verträge mit doppeltem Zweck (Dual-Use):
+    Innerhalb von Art. 17 Abs. 1 Brüssel-Ia-VO gilt einheitlich die **geltende EuGH-Linie** nach
+    *Gruber* (Rs. C-464/01), ausdrücklich bestätigt durch *Schrems* (Rs. C-498/16) und
+    *Milivojević* (Rs. C-630/17). ErwG 17 Verbraucherrechte-RL (2011/83/EU) / EuGH *YYY*
+    (Rs. C-570/21 zur Klausel-RL 93/13/EWG) ist **kein** alternativer Auslegungszweig innerhalb von
+    Art. 17 Brüssel-Ia-VO, sondern ein davon getrennter **rechtsaktübergreifender
+    Vergleichsmaßstab**. -/
+inductive DualUseMassstab where
+  /-- **Geltende EuGH-Linie zu Art. 17 Brüssel-Ia-VO** (*Gruber*, Rs. C-464/01, bestätigt durch
+      *Schrems*, Rs. C-498/16, und *Milivojević*, Rs. C-630/17): Bei gemischter Nutzung besteht die
+      Verbrauchereigenschaft nur, wenn der berufliche Zweck derart untergeordnet ist, dass er im
+      Gesamtzusammenhang eine ganz untergeordnete (geringfügige) Rolle spielt. -/
+  | bruesselIaGruberGeltend
+  /-- **Rechtsaktübergreifender Vergleichsmaßstab** (ErwG 17 Verbraucherrechte-RL 2011/83/EU und
+      EuGH *YYY*, Rs. C-570/21 zur Klausel-RL 93/13/EWG — nicht auf Art. 17 Brüssel-Ia-VO
+      übertragen): Verbrauchereigenschaft bleibt erhalten, solange der berufliche Zweck im
+      Gesamtzusammenhang nicht überwiegt. -/
+  | vergleichErwg17VrrlYyy
 deriving DecidableEq, Repr
 
-/-- Art. 17 Abs. 1: Ist eine natürliche Person bei gegebenem Nutzungszweck unter der gewählten
-    Lesart Verbraucher? -/
-def istVerbraucherArt17 (l : LesartGemischteNutzung) (natuerlichePerson : Bool)
+/-- Bewertet die Verbrauchereigenschaft einer natürlichen Person bei gegebenem Nutzungszweck
+    unter einem der beiden rechtsaktübergreifenden Vergleichsmaßstäbe (`DualUseMassstab`). -/
+def istVerbraucherNachMassstab (m : DualUseMassstab) (natuerlichePerson : Bool)
     (zweck : NutzungsZweckArt17) : Bool :=
   if !natuerlichePerson then false
   else
-    match l, zweck with
+    match m, zweck with
     | _, .reinPrivat => true
     | _, .gemischtGeringfuegigBeruflich => true
-    | .gruberGeringfuegig, .gemischtNichtUeberwiegendBeruflich => false
-    | .erwg17NichtUeberwiegend, .gemischtNichtUeberwiegendBeruflich => true
+    | .bruesselIaGruberGeltend, .gemischtNichtUeberwiegendBeruflich => false
+    | .vergleichErwg17VrrlYyy, .gemischtNichtUeberwiegendBeruflich => true
     | _, .gemischtUeberwiegendBeruflich => false
     | _, .reinBeruflich => false
+
+/-- Art. 17 Abs. 1 Brüssel-Ia-VO (**geltende EuGH-Linie** nach *Gruber* / *Schrems* /
+    *Milivojević*): Ist eine natürliche Person bei gegebenem Nutzungszweck Verbraucher im Sinne
+    des Abschnitts 4? -/
+def istVerbraucherArt17 (natuerlichePerson : Bool) (zweck : NutzungsZweckArt17) : Bool :=
+  istVerbraucherNachMassstab .bruesselIaGruberGeltend natuerlichePerson zweck
+
+/-- Rechtsaktübergreifender Vergleichsmaßstab (ErwG 17 VRRL / EuGH *YYY*, Rs. C-570/21):
+    Verbrauchereigenschaft bei gemischtem, nicht überwiegend beruflichem Zweck im materiellen
+    EU-Verbraucherrecht (nicht Teil von Art. 17 Brüssel-Ia-VO). -/
+def istVerbraucherVergleichVrrlYyy (natuerlichePerson : Bool) (zweck : NutzungsZweckArt17) : Bool :=
+  istVerbraucherNachMassstab .vergleichErwg17VrrlYyy natuerlichePerson zweck
 
 /-- Bewertung der Marktausrichtung nach Art. 17 Abs. 1 Buchst. c i. V. m. EuGH *Pammer/Alpenhof*
     (verb. Rs. C-585/08 und C-144/09). -/
@@ -391,11 +424,11 @@ structure VerbraucherFallArt17Bis18 where
   hauptklageNachAbschnitt4ImForum : Bool := false
 deriving DecidableEq, Repr
 
-/-- Art. 17 Abs. 1 und 3: Fällt der Vertrag unter Abschnitt 4 (Verbrauchersachen)? -/
-def verbrauchersacheErfasstArt17 (l : LesartGemischteNutzung) (f : VerbraucherFallArt17Bis18)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istVerbraucherArt17 l f.natuerlichePerson f.nutzungszweck ||
-     !istMitgliedstaatBruesselIa dk f.verbraucherWohnsitz then
+/-- Art. 17 Abs. 1 und 3 (geltende EuGH-Linie nach *Gruber* / *Schrems* / *Milivojević*): Fällt
+    der Vertrag unter Abschnitt 4 (Verbrauchersachen)? -/
+def verbrauchersacheErfasstArt17 (f : VerbraucherFallArt17Bis18) : Ergebnis :=
+  if !istVerbraucherArt17 f.natuerlichePerson f.nutzungszweck ||
+     !istMitgliedstaatBruesselIa f.verbraucherWohnsitz then
     .nein
   else
     match f.vertragstyp with
@@ -415,22 +448,21 @@ def verbrauchersacheErfasstArt17 (l : LesartGemischteNutzung) (f : VerbraucherFa
         gemäß Art. 17 Abs. 2 (bei Drittstaats-Unternehmer und betriebsbezogener Streitigkeit).
     * Bei Klage des Unternehmers (Art. 18 Abs. 2): ausschließlich am Wohnsitz-MS des Verbrauchers.
     * Bei Widerklage (Art. 18 Abs. 3): am Gericht der nach Abschnitt 4 anhängigen Hauptklage. -/
-def gerichtsstandVerbraucherArt18 (l : LesartGemischteNutzung) (f : VerbraucherFallArt17Bis18)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum then .nein
+def gerichtsstandVerbraucherArt18 (f : VerbraucherFallArt17Bis18) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum then .nein
   else
-    match verbrauchersacheErfasstArt17 l f dk with
+    match verbrauchersacheErfasstArt17 f with
     | .nein => .nein
     | .offen => .offen
     | .ja =>
       match f.klagerichtung with
       | .verbraucherGegenUnternehmer =>
         let effektiverUnternehmerMS : Option Staat :=
-          if istMitgliedstaatBruesselIa dk f.unternehmerWohnsitz then
+          if istMitgliedstaatBruesselIa f.unternehmerWohnsitz then
             some f.unternehmerWohnsitz
           else
             match f.euNiederlassungFuerStreit with
-            | some nl => if istMitgliedstaatBruesselIa dk nl then some nl else none
+            | some nl => if istMitgliedstaatBruesselIa nl then some nl else none
             | none => none
         if f.forum == f.verbraucherWohnsitz then
           .ja
@@ -512,18 +544,17 @@ deriving DecidableEq, Repr
         oder an der einstellenden Niederlassung in einem MS (Abs. 1 Buchst. b)!
     * Arbeitgeberklage gegen Arbeitnehmer (Art. 22 Abs. 1): nur im Wohnsitz-MS des Arbeitnehmers.
     * Widerklage (Art. 22 Abs. 2): am Gericht der nach Abschnitt 5 anhängigen Hauptklage. -/
-def gerichtsstandArbeitArt20Bis22 (f : ArbeitsvertragFallArt20Bis22)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum then .nein
+def gerichtsstandArbeitArt20Bis22 (f : ArbeitsvertragFallArt20Bis22) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum then .nein
   else
     match f.klagerichtung with
     | .arbeitnehmerGegenArbeitgeber =>
       let effektiverArbeitgeberMS : Option Staat :=
-        if istMitgliedstaatBruesselIa dk f.arbeitgeberWohnsitz then
+        if istMitgliedstaatBruesselIa f.arbeitgeberWohnsitz then
           some f.arbeitgeberWohnsitz
         else
           match f.euNiederlassungFuerStreit with
-          | some nl => if istMitgliedstaatBruesselIa dk nl then some nl else none
+          | some nl => if istMitgliedstaatBruesselIa nl then some nl else none
           | none => none
       let buchstA : Bool := effektiverArbeitgeberMS == some f.forum
       let buchstB : Bool :=
@@ -532,7 +563,7 @@ def gerichtsstandArbeitArt20Bis22 (f : ArbeitsvertragFallArt20Bis22)
         | none => f.einstellendeNiederlassung == some f.forum
       if buchstA || buchstB then .ja else .nein
     | .arbeitgeberGegenArbeitnehmer =>
-      if istMitgliedstaatBruesselIa dk f.arbeitnehmerWohnsitz &&
+      if istMitgliedstaatBruesselIa f.arbeitnehmerWohnsitz &&
          f.forum == f.arbeitnehmerWohnsitz then
         .ja
       else
@@ -569,19 +600,52 @@ def prorogationZulaessigArt23 (p : ProrogationArbeitArt23) : Ergebnis :=
 
 /-! ## Ausschließliche Zuständigkeiten unabhängig vom Wohnsitz (Art. 24 Nr. 1 bis 5) -/
 
+/-- Miet- oder Pachtdauer für die 6-Monats-Grenze des Art. 24 Nr. 1 UAbs. 2
+    („höchstens sechs aufeinander folgende Monate“): Ganze aufeinanderfolgende Monate zuzüglich
+    angebrochener Zusatztage (`zusatzTage`), damit die exakte Grenze `6` Monate `0` Tage vs.
+    `6` Monate `1` Tag abgebildet wird. -/
+structure MietdauerArt24 where
+  monate : Nat
+  zusatzTage : Nat := 0
+deriving DecidableEq, Repr
+
+/-- Art. 24 Nr. 1 UAbs. 2: Liegt eine positive Mietdauer von höchstens sechs aufeinander folgenden
+    Monaten vor (exakte Kante: `⟨6, 0⟩` → `true`, `⟨6, 1⟩` → `false`, `⟨0, 0⟩` → `false`)? -/
+def hoechstensSechsMonateArt24 (d : MietdauerArt24) : Bool :=
+  decide ((d.monate > 0 ∨ d.zusatzTage > 0) ∧
+          (d.monate < 6 ∨ (d.monate = 6 ∧ d.zusatzTage = 0)))
+
+/-- Explizite Lesart zur Sprachfassungsdivergenz in Art. 24 Nr. 1 UAbs. 2 zwischen der deutschen
+    Fassung („der Eigentümer sowie der Mieter oder Pächter“, vgl. `art24_1_uabs2`) und der
+    englischen Fassung der VO (EU) Nr. 1215/2012 („the landlord and the tenant“). -/
+inductive LesartVermieterArt24 where
+  /-- Deutscher Wortlaut („der Eigentümer sowie der Mieter oder Pächter“): Maßgeblich für den
+      gemeinsamen Wohnsitz im selben Mitgliedstaat ist der Wohnsitz des **Eigentümers**; ein
+      Untervermieter oder im eigenen Namen vermietender Verwalter im Staat des Mieters genügt
+      nicht, wenn der Eigentümer in einem anderen Staat wohnt. -/
+  | wortlautEigentuemer
+  /-- Lesart nach der englischen Fassung („the landlord and the tenant“): Maßgeblich für den
+      gemeinsamen Wohnsitz ist der Wohnsitz des **Vermieters** (Vertragspartners des Mietvertrags,
+      einschließlich Untervermieter oder im eigenen Namen auftretender Verwalter), auch wenn der
+      dingliche Eigentümer anderswo wohnt. -/
+  | vermieterUntervermieter_en
+deriving DecidableEq, Repr
+
 /-- Streitgegenstand einer ausschließlichen Zuständigkeit nach Art. 24 Nr. 1 bis 5
     (gilt gemäß Art. 24 Einleitung und Art. 6 Abs. 1 unabhängig vom Wohnsitz der Parteien). -/
 inductive GegenstandArt24 where
   /-- Art. 24 Nr. 1 UAbs. 1: Dingliches Recht an einer unbeweglichen Sache im `belegenheitsMS`. -/
   | dinglichesRechtUnbeweglich (belegenheitsMS : Mitgliedstaat)
   /-- Art. 24 Nr. 1 UAbs. 1 und UAbs. 2: Miete oder Pacht einer unbeweglichen Sache im
-      `belegenheitsMS`, ggf. mit 6-Monats-Ferienwohnungs-Ausnahme (UAbs. 2). -/
+      `belegenheitsMS`, ggf. mit 6-Monats-Ferienwohnungs-Ausnahme (UAbs. 2) samt Trennung von
+      `eigentuemerWohnsitz` (DE-Wortlaut) und `vermieterWohnsitz` (EN-Wortlaut „landlord“). -/
   | mieteOderPachtUnbeweglich
       (belegenheitsMS : Mitgliedstaat)
       (voruebergehenderPrivaterGebrauch : Bool)
-      (dauerAufeinanderfolgendeMonate : Nat)
+      (dauer : MietdauerArt24)
       (mieterNatuerlichePerson : Bool)
       (eigentuemerWohnsitz : Staat)
+      (vermieterWohnsitz : Staat)
       (mieterWohnsitz : Staat)
       (beklagterWohnsitz : Staat)
   /-- Art. 24 Nr. 2: Gültigkeit, Nichtigkeit oder Auflösung einer Gesellschaft/juristischen Person
@@ -600,37 +664,44 @@ inductive GegenstandArt24 where
 deriving DecidableEq, Repr
 
 /-- Art. 24 Nr. 1 UAbs. 2: Greift die 6-Monats-Ferienwohnungs-Ausnahme zugunsten des
-    Beklagtenwohnsitz-Mitgliedstaats?
+    Beklagtenwohnsitz-Mitgliedstaats unter der gewählten `LesartVermieterArt24`?
     Kumulative Voraussetzungen:
     1. vorübergehender privater Gebrauch,
-    2. höchstens 6 aufeinander folgende Monate (`dauer ≤ 6`, und `dauer > 0`),
+    2. positive Mietdauer von höchstens 6 aufeinander folgenden Monaten (`hoechstensSechsMonateArt24`:
+       `⟨6, 0⟩` zulässig, `⟨6, 1⟩` ausgeschlossen),
     3. Mieter oder Pächter ist eine natürliche Person,
-    4. **Eigentümer** und Mieter/Pächter haben ihren Wohnsitz in demselben Brüssel-Ia-Mitgliedstaat,
+    4. Eigentümer (`.wortlautEigentuemer`, DE) bzw. Vermieter (`.vermieterUntervermieter_en`, EN)
+       und Mieter/Pächter haben ihren Wohnsitz in demselben Brüssel-Ia-Mitgliedstaat,
     5. Beklagter hat dort seinen Wohnsitz (in diesem Mitgliedstaat). -/
-def ferienwohnungAusnahmeArt24Nr1 (voruebergehendPrivat : Bool) (dauerMonate : Nat)
-    (mieterNatuerlich : Bool) (eigentuemerWohnsitz mieterWohnsitz beklagterWohnsitz : Staat)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Bool :=
+def ferienwohnungAusnahmeArt24Nr1 (l : LesartVermieterArt24)
+    (voruebergehendPrivat : Bool) (dauer : MietdauerArt24)
+    (mieterNatuerlich : Bool)
+    (eigentuemerWohnsitz vermieterWohnsitz mieterWohnsitz beklagterWohnsitz : Staat) : Bool :=
+  let relevanteGegenseiteWohnsitz : Staat :=
+    match l with
+    | .wortlautEigentuemer => eigentuemerWohnsitz
+    | .vermieterUntervermieter_en => vermieterWohnsitz
   voruebergehendPrivat &&
-  decide (dauerMonate > 0 ∧ dauerMonate ≤ 6) &&
+  hoechstensSechsMonateArt24 dauer &&
   mieterNatuerlich &&
-  istMitgliedstaatBruesselIa dk eigentuemerWohnsitz &&
-  (eigentuemerWohnsitz == mieterWohnsitz) &&
-  (beklagterWohnsitz == eigentuemerWohnsitz)
+  istMitgliedstaatBruesselIa relevanteGegenseiteWohnsitz &&
+  (relevanteGegenseiteWohnsitz == mieterWohnsitz) &&
+  (beklagterWohnsitz == relevanteGegenseiteWohnsitz)
 
 /-- Art. 24 Nr. 1 bis 5: Ist das `forum` aufgrund einer ausschließlichen Zuständigkeit nach
     Art. 24 zuständig? (Völlig unabhängig vom Wohnsitz der Parteien — außer für die zusätzliche
     Wohnsitzzuständigkeit bei der 6-Monats-Ausnahme in Nr. 1 UAbs. 2.) -/
-def ausschliesslichZustaendigArt24 (forum : Staat) (g : GegenstandArt24)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk forum then .nein
+def ausschliesslichZustaendigArt24 (l : LesartVermieterArt24) (forum : Staat)
+    (g : GegenstandArt24) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa forum then .nein
   else
     match g with
     | .dinglichesRechtUnbeweglich belMS =>
       if forum == .mitgliedstaat belMS then .ja else .nein
-    | .mieteOderPachtUnbeweglich belMS priv dauer nat eigW mieterW bekW =>
+    | .mieteOderPachtUnbeweglich belMS priv dauer nat eigW vermW mieterW bekW =>
       if forum == .mitgliedstaat belMS then
         .ja
-      else if ferienwohnungAusnahmeArt24Nr1 priv dauer nat eigW mieterW bekW dk &&
+      else if ferienwohnungAusnahmeArt24Nr1 l priv dauer nat eigW vermW mieterW bekW &&
               forum == bekW then
         .ja
       else
@@ -715,9 +786,8 @@ deriving DecidableEq, Repr
 
 /-- Art. 25 Abs. 1, 2, 4 und 5: Begründet die Gerichtsstandsvereinbarung wirksam die Zuständigkeit
     des `forum`? -/
-def gerichtsstandsvereinbarungWirksamArt25 (forum : Staat) (v : GerichtsstandsvereinbarungArt25)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk v.vereinbarterStaat ||
+def gerichtsstandsvereinbarungWirksamArt25 (forum : Staat) (v : GerichtsstandsvereinbarungArt25) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa v.vereinbarterStaat ||
      forum != v.vereinbarterStaat ||
      !formErfuelltArt25 v.form ||
      v.schranke != .keine then
@@ -744,7 +814,11 @@ inductive GeschuetzteBeklagtenRolleArt26 where
   | arbeitnehmer
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung der Zuständigkeit kraft rügeloser Einlassung nach Art. 26 Abs. 1–2. -/
+/-- Sachverhalt zur Prüfung der Zuständigkeit kraft rügeloser Einlassung nach Art. 26 Abs. 1–2
+    im **Erstverfahren** (zur strittigen Anwendbarkeit auf Drittstaatsbeklagte vgl.
+    `LesartArt26Drittstaat` in `GeltungUndGerichtsstaende.lean`; zur umstrittenen Auswirkung eines
+    Belehrungsverstoßes auf der Anerkennungsstufe vgl. `LesartBelehrungsverstossArt45` in
+    `RechtshaengigkeitUndAnerkennung.lean`). -/
 structure EinlassungFallArt26 where
   forum : Staat
   /-- Hat sich der Beklagte vor dem `forum` auf das Verfahren eingelassen? -/
@@ -765,16 +839,20 @@ structure EinlassungFallArt26 where
   belehrungErfolgt : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Art. 26 Abs. 1 und Abs. 2: Wird das `forum` durch rügelose Einlassung des Beklagten zuständig?
+/-- Art. 26 Abs. 1 und Abs. 2 (Prüfung im **Erstverfahren**): Darf sich das `forum` durch
+    rügelose Einlassung des Beklagten für zuständig erklären?
     * Nicht zuständig, wenn kein Brüssel-Ia-MS, keine Einlassung, bloße Zuständigkeitsrüge oder
       entgegenstehende ausschließliche Zuständigkeit nach Art. 24.
-    * Bei geschützten Beklagten nach Abschnitten 3, 4 oder 5 (Abs. 2): Zuständigkeit erst nach
-      erfolgter gerichtlicher Belehrung (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`).
+    * Bei geschützten Beklagten nach Abschnitten 3, 4 oder 5 (Abs. 2): Das Erstgericht hat vor der
+      Zuständigkeitserklärung die Belehrung sicherzustellen (`some true` → `.ja`, `some false` →
+      `.nein`, `none` → `.offen`). Entscheidet ein Erstgericht gleichwohl unter Verstoß gegen
+      Art. 26 Abs. 2, richtet sich die umstrittene Frage einer Anerkennungsversagung im Zweitstaat
+      nach `LesartBelehrungsverstossArt45` (Art. 45 Abs. 1 Buchst. e Ziff. i vs. Art. 45 Abs. 3)
+      in `RechtshaengigkeitUndAnerkennung.lean`.
     * Eine entgegenstehende Gerichtsstandsvereinbarung nach Art. 25 steht der Heilung durch
       rügelose Einlassung nach Art. 26 nicht entgegen. -/
-def zustaendigkeitDurchEinlassungArt26 (f : EinlassungFallArt26)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum ||
+def zustaendigkeitDurchEinlassungArt26 (f : EinlassungFallArt26) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum ||
      !f.beklagterEingelassen ||
      f.nurZustaendigkeitsruege ||
      f.anderesGerichtArt24Ausschliesslich then
@@ -790,34 +868,41 @@ def zustaendigkeitDurchEinlassungArt26 (f : EinlassungFallArt26)
 
 /-! ## Beweise, beidseitige Grenzen und Struktursätze -/
 
-/-- Art. 17 Abs. 1 (Dual-Use-*Gruber*-Divergenz): Bei gemischt privat-beruflicher Nutzung mit
-    spürbarem, aber nicht überwiegendem beruflichem Anteil divergieren die strenge EuGH-*Gruber*-Linie
-    (Rs. C-464/01: kein Verbraucher) und der Maßstab aus ErwG 17 VRRL / EuGH *YYY* (Rs. C-570/21:
-    Verbraucher), während beide bei rein privater, geringfügig beruflicher, überwiegend beruflicher
-    und rein beruflicher Nutzung übereinstimmen. -/
+/-- Art. 17 Abs. 1 (rechtsaktübergreifende Dual-Use-Divergenz zwischen Brüssel-Ia-VO und
+    VRRL/Klausel-RL): Bei gemischt privat-beruflicher Nutzung mit spürbarem, aber nicht
+    überwiegendem beruflichem Anteil verneint die **geltende EuGH-Linie zu Art. 17 Brüssel-Ia-VO**
+    (*Gruber*, Rs. C-464/01, bestätigt durch *Schrems*, Rs. C-498/16, und *Milivojević*,
+    Rs. C-630/17) die Verbrauchereigenschaft (`false`), während der **rechtsaktübergreifende
+    Vergleichsmaßstab** aus ErwG 17 VRRL 2011/83/EU / EuGH *YYY* (Rs. C-570/21 zur Klausel-RL
+    93/13/EWG) sie bejaht (`true`). Bei rein privater, geringfügig beruflicher, überwiegend
+    beruflicher und rein beruflicher Nutzung stimmen beide Maßstäbe überein. -/
 theorem art17_gruber_vs_erwg17_dual_use_divergenz :
-    istVerbraucherArt17 .gruberGeringfuegig true .reinPrivat = true ∧
-    istVerbraucherArt17 .erwg17NichtUeberwiegend true .reinPrivat = true ∧
-    istVerbraucherArt17 .gruberGeringfuegig true .gemischtGeringfuegigBeruflich = true ∧
-    istVerbraucherArt17 .erwg17NichtUeberwiegend true .gemischtGeringfuegigBeruflich = true ∧
-    -- Divergenzzone: spürbar, aber nicht überwiegend beruflich
-    istVerbraucherArt17 .gruberGeringfuegig true .gemischtNichtUeberwiegendBeruflich = false ∧
-    istVerbraucherArt17 .erwg17NichtUeberwiegend true .gemischtNichtUeberwiegendBeruflich = true ∧
-    -- Überwiegend oder rein beruflich sowie juristische Person: nach beiden Lesarten false
-    istVerbraucherArt17 .erwg17NichtUeberwiegend true .gemischtUeberwiegendBeruflich = false ∧
-    istVerbraucherArt17 .erwg17NichtUeberwiegend true .reinBeruflich = false ∧
-    istVerbraucherArt17 .erwg17NichtUeberwiegend false .reinPrivat = false := by
+    istVerbraucherArt17 true .reinPrivat = true ∧
+    istVerbraucherVergleichVrrlYyy true .reinPrivat = true ∧
+    istVerbraucherArt17 true .gemischtGeringfuegigBeruflich = true ∧
+    istVerbraucherVergleichVrrlYyy true .gemischtGeringfuegigBeruflich = true ∧
+    -- Rechtsaktübergreifende Divergenzzone: spürbar, aber nicht überwiegend beruflich
+    istVerbraucherArt17 true .gemischtNichtUeberwiegendBeruflich = false ∧
+    istVerbraucherVergleichVrrlYyy true .gemischtNichtUeberwiegendBeruflich = true ∧
+    -- Überwiegend oder rein beruflich sowie juristische Person: nach beiden Maßstäben false
+    istVerbraucherArt17 true .gemischtUeberwiegendBeruflich = false ∧
+    istVerbraucherVergleichVrrlYyy true .gemischtUeberwiegendBeruflich = false ∧
+    istVerbraucherVergleichVrrlYyy true .reinBeruflich = false ∧
+    istVerbraucherVergleichVrrlYyy false .reinPrivat = false := by
   decide
 
 /-- Art. 17 bis 19 (*Alpenhof*-Ausrichten, Drittstaats-Unternehmer über Art. 18 Abs. 1 / Art. 6
-    Abs. 1, Beförderungsausnahme vs. Pauschalreise, Dual-Use-Divergenz und Art. 19 Schranken):
+    Abs. 1, Beförderungsausnahme vs. Pauschalreise, *Gruber*-Schranke und Art. 19 Schranken):
     * Ein deutscher Verbraucher kann einen US-Unternehmer (Drittstaat, ohne EU-Niederlassung!)
       nach Art. 18 Abs. 1 in DE verklagen, wenn dieser seine Tätigkeit auf DE ausgerichtet hat.
     * Bloße Abrufbarkeit einer Website genügt nicht (*Pammer/Alpenhof*); ungeklärtes Ausrichten
       führt ehrlich zu `.offen`.
     * Reiner Beförderungsvertrag scheidet nach Art. 17 Abs. 3 aus, Pauschalreise bleibt erfasst.
     * Ein Hotelvertrag in AT (*Alpenhof*) fällt anders als in Art. 6 Abs. 4 Buchst. a Rom I in
-      den Verbrauchergerichtsstand der Brüssel-Ia-VO. -/
+      den Verbrauchergerichtsstand der Brüssel-Ia-VO.
+    * Bei spürbarer, nicht überwiegend beruflicher Mischnutzung verwehrt die geltende
+      *Gruber*/*Schrems*/*Milivojević*-Linie den Verbrauchergerichtsstand des Art. 18 (`.nein`),
+      während der Vergleichsmaßstab ErwG 17 VRRL / *YYY* Verbrauchereigenschaft bejaht. -/
 theorem art17_bis_19_verbraucher_alpenhof_drittstaat_und_prorogation :
     let de := Staat.mitgliedstaat .DE
     let atSt := Staat.mitgliedstaat .AT
@@ -832,36 +917,36 @@ theorem art17_bis_19_verbraucher_alpenhof_drittstaat_und_prorogation :
       klagerichtung := .verbraucherGegenUnternehmer
     }
     -- Drittstaats-Unternehmer (US) ohne EU-Niederlassung in DE verklagbar (Art. 18 Abs. 1)
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig basisUS = .ja ∧
+    gerichtsstandVerbraucherArt18 basisUS = .ja ∧
     -- Bloße Website-Abrufbarkeit genügt nicht; ungeklärtes Ausrichten → `.offen`
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with vertragstyp := .sonstigerVertragMitAusrichten .nurWebsiteAbrufbar } = .nein ∧
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with vertragstyp := .sonstigerVertragMitAusrichten .ungeklaert } = .offen ∧
     -- Hotel Alpenhof (AT-Unternehmer, reine Auslandsdienstleistung): in DE verklagbar!
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with unternehmerWohnsitz := atSt } = .ja ∧
     -- Unternehmerklage gegen Verbraucher: nur in DE, nicht in AT (Art. 18 Abs. 2)
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with
         unternehmerWohnsitz := atSt
         forum := atSt
         klagerichtung := .unternehmerGegenVerbraucher } = .nein ∧
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with
         unternehmerWohnsitz := atSt
         forum := de
         klagerichtung := .unternehmerGegenVerbraucher } = .ja ∧
     -- Art. 17 Abs. 3: reiner Beförderungsvertrag ausgeschlossen, Pauschalreise erfasst
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with vertragstyp := .reinerBefoerderungsvertrag } = .nein ∧
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    gerichtsstandVerbraucherArt18
       { basisUS with vertragstyp := .pauschalreise .ausgerichtetAufVerbraucherstaat } = .ja ∧
-    -- Dual-Use-Divergenz wirkt unmittelbar auf Art. 18 durch
-    gerichtsstandVerbraucherArt18 .gruberGeringfuegig
+    -- Geltende Gruber/Schrems/Milivojević-Linie sperrt Art. 18 bei nicht bloß geringfügiger Mischnutzung
+    gerichtsstandVerbraucherArt18
       { basisUS with nutzungszweck := .gemischtNichtUeberwiegendBeruflich } = .nein ∧
-    gerichtsstandVerbraucherArt18 .erwg17NichtUeberwiegend
-      { basisUS with nutzungszweck := .gemischtNichtUeberwiegendBeruflich } = .ja ∧
+    gerichtsstandVerbraucherArt18
+      { basisUS with nutzungszweck := .gemischtGeringfuegigBeruflich } = .ja ∧
     -- Art. 19 Prorogationsschranken (Nr. 1, Nr. 2, Nr. 3 inkl. nationaler Zulässigkeit)
     prorogationZulaessigArt19
       { nachEntstehungDerStreitigkeit := false, raeumtVerbraucherWeitereGerichteEin := false,
@@ -941,11 +1026,12 @@ theorem art23_gemeinsamer_wohnsitz_irrelevant (n r g1 g2 : Bool) :
     prorogationZulaessigArt23 ⟨n, r, g1⟩ = prorogationZulaessigArt23 ⟨n, r, g2⟩ := by
   rfl
 
-/-- Art. 24 Nr. 1 bis 5 (ausschließliche Zuständigkeiten und beidseitige 6-Monats-Grenze):
-    * Nr. 1 UAbs. 2 Ferienwohnung in ES (Mieter und Eigentümer in DE): bei **6 Monaten** ist
-      sowohl ES als auch DE zuständig; bei **7 Monaten** (knapp verfehlt!), bei juristischer Person
-      als Mieter oder bei abweichendem Eigentümerwohnsitz (z. B. AT) bleibt ausschließlich ES
-      zuständig!
+/-- Art. 24 Nr. 1 bis 5 (ausschließliche Zuständigkeiten und exakte 6-Monats-Grenze):
+    * Nr. 1 UAbs. 2 Ferienwohnung in ES (Eigentümer = Vermieter und Mieter in DE): bei **genau
+      6 Monaten 0 Tagen** (`⟨6, 0⟩`) ist sowohl ES als auch DE zuständig; bereits bei **6 Monaten
+      und 1 Tag** (`⟨6, 1⟩` — exakte Kante von „höchstens sechs aufeinander folgende Monate“!),
+      bei `⟨0, 0⟩`, bei juristischer Person als Mieter oder bei abweichendem Eigentümer- und
+      Vermieterwohnsitz (z. B. AT) bleibt ausschließlich ES zuständig!
     * Nr. 2 Gesellschaftssitz nach Forum-IPR (`none` → `.offen`).
     * Nr. 4 IP-Gültigkeit auch als Einrede (*GAT/LuK*) ausschließlich im Registrierungs-MS.
     * Nr. 5 Zwangsvollstreckung ausschließlich im Vollstreckungs-MS. -/
@@ -954,44 +1040,94 @@ theorem art24_ausschliesslich_und_sechs_monats_grenze :
     let es := Staat.mitgliedstaat .ES
     let atSt := Staat.mitgliedstaat .AT
     let fr := Staat.mitgliedstaat .FR
-    -- Nr. 1: Ferienwohnung in ES, Eigentümer DE, Mieter DE, Beklagter DE
-    let ferien6 : GegenstandArt24 := .mieteOderPachtUnbeweglich .ES true 6 true de de de
-    let ferien7 : GegenstandArt24 := .mieteOderPachtUnbeweglich .ES true 7 true de de de
-    -- 6 Monate: ES UND DE zuständig!
-    ausschliesslichZustaendigArt24 es ferien6 = .ja ∧
-    ausschliesslichZustaendigArt24 de ferien6 = .ja ∧
-    ausschliesslichZustaendigArt24 fr ferien6 = .nein ∧
-    -- 7 Monate (beidseitige Grenze!): nur noch ES, nicht mehr DE
-    ausschliesslichZustaendigArt24 es ferien7 = .ja ∧
-    ausschliesslichZustaendigArt24 de ferien7 = .nein ∧
+    -- Nr. 1: Ferienwohnung in ES, Eigentümer = Vermieter DE, Mieter DE, Beklagter DE
+    let ferien6m0d : GegenstandArt24 :=
+      .mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ true de de de de
+    let ferien6m1d : GegenstandArt24 :=
+      .mieteOderPachtUnbeweglich .ES true ⟨6, 1⟩ true de de de de
+    -- Genau 6 Monate 0 Tage (und 14 Tage): ES UND DE zuständig!
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer es ferien6m0d = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de ferien6m0d = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer fr ferien6m0d = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de
+      (.mieteOderPachtUnbeweglich .ES true ⟨0, 14⟩ true de de de de) = .ja ∧
+    -- Exakte Kante 6 Monate + 1 Tag (und 0 Tage): nur noch ES, nicht mehr DE!
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer es ferien6m1d = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de ferien6m1d = .nein ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en de ferien6m1d = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de
+      (.mieteOderPachtUnbeweglich .ES true ⟨0, 0⟩ true de de de de) = .nein ∧
     -- Juristische Person als Mieter (trotz ≤ 6 Monate): nur ES
-    ausschliesslichZustaendigArt24 de
-      (.mieteOderPachtUnbeweglich .ES true 6 false de de de) = .nein ∧
-    -- Eigentümer in AT (≠ Mieter DE, trotz ≤ 6 Monate): nur ES
-    ausschliesslichZustaendigArt24 de
-      (.mieteOderPachtUnbeweglich .ES true 6 true atSt de de) = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de
+      (.mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ false de de de de) = .nein ∧
+    -- Eigentümer und Vermieter in AT (≠ Mieter DE, trotz ≤ 6 Monate): nur ES
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de
+      (.mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ true atSt atSt de de) = .nein ∧
     -- Dingliches Recht: keine 6-Monats-Ausnahme
-    ausschliesslichZustaendigArt24 es (.dinglichesRechtUnbeweglich .ES) = .ja ∧
-    ausschliesslichZustaendigArt24 de (.dinglichesRechtUnbeweglich .ES) = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer es (.dinglichesRechtUnbeweglich .ES) = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.dinglichesRechtUnbeweglich .ES) = .nein ∧
     -- Nr. 2: Gesellschaftssitz nach Forum-IPR
-    ausschliesslichZustaendigArt24 de (.gesellschaftOderOrganbeschluss (some .DE)) = .ja ∧
-    ausschliesslichZustaendigArt24 fr (.gesellschaftOderOrganbeschluss (some .DE)) = .nein ∧
-    ausschliesslichZustaendigArt24 de (.gesellschaftOderOrganbeschluss none) = .offen ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.gesellschaftOderOrganbeschluss (some .DE)) = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer fr (.gesellschaftOderOrganbeschluss (some .DE)) = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.gesellschaftOderOrganbeschluss none) = .offen ∧
     -- Nr. 3, Nr. 4 (Klage UND Einrede!) und Nr. 5
-    ausschliesslichZustaendigArt24 de (.oeffentlichesRegister .DE) = .ja ∧
-    ausschliesslichZustaendigArt24 de (.registerSchutzrechtIP .DE true) = .ja ∧
-    ausschliesslichZustaendigArt24 fr (.registerSchutzrechtIP .DE true) = .nein ∧
-    ausschliesslichZustaendigArt24 fr (.zwangsvollstreckung .FR) = .ja ∧
-    ausschliesslichZustaendigArt24 de (.zwangsvollstreckung .FR) = .nein := by
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.oeffentlichesRegister .DE) = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.registerSchutzrechtIP .DE true) = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer fr (.registerSchutzrechtIP .DE true) = .nein ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer fr (.zwangsvollstreckung .FR) = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de (.zwangsvollstreckung .FR) = .nein := by
+  decide
+
+/-- Art. 24 Nr. 1 UAbs. 2 (Sprachfassungsdivergenz Deutsch vs. Englisch — „der Eigentümer sowie
+    der Mieter oder Pächter“ vs. englisch „the landlord and the tenant“):
+    * **Auslösefall:** Eine Ferienwohnung in ES wird für vorübergehenden privaten Gebrauch
+      (höchstens 6 Monate, hier `⟨2, 0⟩` und an der Kante `⟨6, 0⟩`) von einem Untervermieter bzw.
+      im eigenen Namen auftretenden Verwalter mit Wohnsitz in DE an eine natürliche Person mit
+      Wohnsitz in DE vermietet, während der dingliche **Eigentümer** seinen Wohnsitz in AT hat
+      (Beklagter in DE).
+      - Nach der deutschen Fassung (`.wortlautEigentuemer`) fehlt der gemeinsame Wohnsitz von
+        *Eigentümer* (AT) und Mieter (DE) → DE ist **nicht** zuständig (`.nein`), nur ES!
+      - Nach der englischen Fassung (`.vermieterUntervermieter_en`, „the landlord and the tenant“)
+        haben *Vermieter* (DE) und Mieter (DE) denselben Wohnsitzstaat → auch DE ist zuständig
+        (`.ja`)!
+    * **Übereinstimmung:** Wohnt der Eigentümer selbst in DE (= Vermieter), liefern beide Lesarten
+      bei `⟨6, 0⟩` übereinstimmend `.ja` und bei `⟨6, 1⟩` übereinstimmend `.nein`. -/
+theorem art24_1_uabs2_eigentuemer_vs_landlord_divergenz :
+    let de := Staat.mitgliedstaat .DE
+    let es := Staat.mitgliedstaat .ES
+    let atSt := Staat.mitgliedstaat .AT
+    -- Auslösefall: Untervermieter/Verwalter in DE, Mieter in DE, dinglicher Eigentümer in AT
+    let untervermietung2m : GegenstandArt24 :=
+      .mieteOderPachtUnbeweglich .ES true ⟨2, 0⟩ true atSt de de de
+    let untervermietung6m0d : GegenstandArt24 :=
+      .mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ true atSt de de de
+    let untervermietung6m1d : GegenstandArt24 :=
+      .mieteOderPachtUnbeweglich .ES true ⟨6, 1⟩ true atSt de de de
+    -- Belegenheitsstaat ES ist nach beiden Sprachfassungen stets zuständig
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer es untervermietung2m = .ja ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en es untervermietung2m = .ja ∧
+    -- Divergenz am Beklagtenwohnsitz DE (sowohl bei 2 Monaten als auch an der 6-Monats-Kante):
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de untervermietung2m = .nein ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en de untervermietung2m = .ja ∧
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de untervermietung6m0d = .nein ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en de untervermietung6m0d = .ja ∧
+    -- Überschreitung um 1 Tag (6 Monate + 1 Tag): beide Lesarten `.nein` für DE
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de untervermietung6m1d = .nein ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en de untervermietung6m1d = .nein ∧
+    -- Eigentümer = Vermieter in DE: beide Lesarten stimmen überein
+    ausschliesslichZustaendigArt24 .wortlautEigentuemer de
+      (.mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ true de de de de) = .ja ∧
+    ausschliesslichZustaendigArt24 .vermieterUntervermieter_en de
+      (.mieteOderPachtUnbeweglich .ES true ⟨6, 0⟩ true de de de de) = .ja := by
   decide
 
 /-- Struktursatz zu Art. 24 Nr. 4 (Kodifizierung von EuGH *GAT/LuK*, Rs. C-4/03): Ob die
     Ungültigkeit eines eingetragenen Schutzrechts als Klage oder bloß als Einrede aufgeworfen wird,
     ändert an der ausschließlichen Zuständigkeit des Registrierungs-Mitgliedstaats nichts. -/
-theorem art24_4_einrede_wie_klage_ausschliesslich (forum : Staat) (ipMS : Mitgliedstaat)
-    (dk : LesartDaenemark) :
-    ausschliesslichZustaendigArt24 forum (.registerSchutzrechtIP ipMS true) dk =
-    ausschliesslichZustaendigArt24 forum (.registerSchutzrechtIP ipMS false) dk := by
+theorem art24_4_einrede_wie_klage_ausschliesslich (l : LesartVermieterArt24) (forum : Staat)
+    (ipMS : Mitgliedstaat) :
+    ausschliesslichZustaendigArt24 l forum (.registerSchutzrechtIP ipMS true) =
+    ausschliesslichZustaendigArt24 l forum (.registerSchutzrechtIP ipMS false) := by
   rfl
 
 /-- Struktursatz zu Art. 25 Abs. 1 und Abs. 5 (Wohnsitzunabhängigkeit und Abtrennbarkeit):
@@ -1072,14 +1208,16 @@ theorem art25_und_art26_grenzen_und_belehrungspflicht :
         geschuetzteRolle := .arbeitnehmer, belehrungErfolgt := some false } = .nein := by
   decide
 
-/-- Struktursatz zu Art. 26 Abs. 2: Ohne erfolgte gerichtliche Belehrung (`some false`) kann
-    gegenüber keiner der geschützten Personengruppen der Abschnitte 3, 4 oder 5 eine Zuständigkeit
-    durch rügelose Einlassung begründet werden. -/
+/-- Struktursatz zu Art. 26 Abs. 2 (Prüfung im Erstverfahren): Ohne erfolgte gerichtliche
+    Belehrung (`some false`) darf sich das Erstgericht gegenüber keiner der geschützten
+    Personengruppen der Abschnitte 3, 4 oder 5 nach Art. 26 Abs. 1 für zuständig erklären.
+    (Zur umstrittenen Anerkennungsversagung bei gleichwohl ergangenem Urteil vgl.
+    `LesartBelehrungsverstossArt45` und `art26_2_art45_1_e_belehrungsverstoss_divergenz` in
+    `RechtshaengigkeitUndAnerkennung.lean`.) -/
 theorem art26_2_ohne_belehrung_nie_zustaendig (f : EinlassungFallArt26)
     (hGeschuetzt : f.geschuetzteRolle ≠ .keine)
-    (hKeineBelehrung : f.belehrungErfolgt = some false)
-    (dk : LesartDaenemark) :
-    zustaendigkeitDurchEinlassungArt26 f dk = .nein := by
+    (hKeineBelehrung : f.belehrungErfolgt = some false) :
+    zustaendigkeitDurchEinlassungArt26 f = .nein := by
   unfold zustaendigkeitDurchEinlassungArt26
   split
   · rfl

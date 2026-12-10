@@ -35,23 +35,23 @@ Modelliert:
   abweichender Vereinbarung oder Liefer- bzw. Erbringungsort in einem Drittstaat.
 * Art. 7 Nr. 2 und ErwG 16: besonderer Gerichtsstand der unerlaubten Handlung (Handlungs- vs.
   Erfolgsort) mit explizitem Lesartenvergleich `LesartDeliktsort` (bloßer Wortlaut vs.
-  *Bier*/*Shevill* Ubiquitäts- und Mosaikprinzip vs. *eDate*/*Bolagsupplysningen*
-  Interessenschwerpunkt und Unteilbarkeit von Berichtigungs- und Löschungsanträgen bei
-  Online-Persönlichkeitsrechtsverletzungen).
+  *Bier*/*Shevill*/*Pinckney*/*Hejduk* Ubiquitäts- und Mosaikprinzip vs. *eDate*/*Bolagsupplysningen*
+  Interessenschwerpunkt und Unteilbarkeit von Berichtigungs- und Löschungsanträgen spezifisch bei
+  Online-Persönlichkeitsrechtsverletzungen, bei fortgeltender Mosaikbeschränkung für Print- und
+  Immaterialgüterrechts-Streudelikte).
 * Art. 7 Nr. 5: Gerichtsstand der Zweigniederlassung, Agentur oder sonstigen Niederlassung für
   Streitigkeiten aus deren Betrieb.
 * Art. 8 Nr. 1: Gerichtsstand der Streitgenossenschaft (Ankerbeklagter am Forum-Wohnsitz und enge
   Beziehung zur Vermeidung widersprechender Entscheidungen).
 
+Hinweis zur Sonderstellung Dänemarks: Nach geltendem Recht gelten die Bestimmungen der
+VO (EU) Nr. 1215/2012 seit dem 10. 1. 2015 im Verhältnis zu Dänemark völkervertraglich über Art. 3
+Abs. 2 des Parallelabkommens EU–Dänemark von 2005 (Beschluss 2006/325/EG) i. V. m. der dänischen
+Notifikation vom 20. 12. 2012 (ABl. L 79 vom 21. 3. 2013, S. 4; vertieft in
+`RechtshaengigkeitUndAnerkennung.lean`). `istMitgliedstaatBruesselIa` erfasst daher alle 27
+EU-Mitgliedstaaten einschließlich `.DK`.
+
 Lesarten:
-* `LesartDaenemark` zur Sonderstellung Dänemarks (ausführlich vertieft in
-  `RechtshaengigkeitUndAnerkennung.lean`):
-  - `parallelabkommenGeltend` (**geltendes Recht** seit 10. 1. 2015 über Art. 3 Abs. 2 des
-    Parallelabkommens EU–Dänemark von 2005, Beschluss 2006/325/EG, i. V. m. dänischer Notifikation
-    vom 20. 12. 2012, ABl. L 79 vom 21. 3. 2013, S. 4): Dänemark gilt völkervertraglich als
-    Anwendungsstaat der Bestimmungen der VO (EU) Nr. 1215/2012.
-  - `nurVerordnungOhneAbkommen`: isolierte Betrachtung allein von Protokoll Nr. 22 / ErwG 41 ohne
-    das Parallelabkommen (keine unmittelbare Bindung kraft Unionsvertragsrechts).
 * `LesartSchiedsHauptsache` zu Art. 1 Abs. 2 Buchst. d i. V. m. ErwG 12 Abs. 3:
   - `erwg12HauptsacheAnerkennungsfaehig` (**herrschende Auslegung** nach ErwG 12 Abs. 3): Hat ein
     Gericht eines Mitgliedstaats eine Schiedsvereinbarung als unwirksam angesehen und anschließend
@@ -59,18 +59,29 @@ Lesarten:
     der Verordnung (unbeschadet des New Yorker Übereinkommens von 1958, Art. 73 Abs. 2).
   - `strengerWortlautAusschluss`: streng isolierte Lesart des Art. 1 Abs. 2 Buchst. d, wonach
     jeder Streit mit Schiedsbezug aus der Verordnung ausscheidet.
+* `LesartArt26Drittstaat` zu Art. 6 Abs. 1 i. V. m. Art. 26 (rügelose Einlassung eines
+  Drittstaatsbeklagten — im Schrifttum **strittig**, da Art. 6 Abs. 1 nur Art. 18 Abs. 1, Art. 21
+  Abs. 2, Art. 24 und Art. 25, nicht aber Art. 26 nennt):
+  - `wortlautArt6Abs1`: strenger Wortlaut des Art. 6 Abs. 1 (Rückgriff auf nationales Recht).
+  - `systematischWohnsitzunabhaengig`: systematisch-teleologische Erstreckung in Parallele zu
+    Art. 25 (wohnsitzunabhängige Geltung des Art. 26).
 * `LesartDeliktsort` zu Art. 7 Nr. 2 (Wortlaut vs. EuGH-Rechtsprechung):
   - `nurWortlaut`: prüft nur, ob das schädigende Ereignis eindeutig an einem einzigen Ort
     lokalisiert ist; fallen Handlungs-, Erfolgs- und Interessenschwerpunkt auseinander, bleibt die
     Auswahl im unkodifizierten Wortlaut ehrlich `.offen`.
-  - `bierUbiquitaetMosaik`: EuGH *Bier* (Rs. 21/76) und *Shevill* (Rs. C-68/93) — Handlungsort
-    für den Gesamtschaden, unmittelbarer Erfolgsort für den jeweiligen Teilschaden (Mosaik), kein
-    eigenständiger Interessenschwerpunkt.
-  - `eDateBolagsupplysningen` (**geltende EuGH-Rechtsprechung** für Online-Persönlichkeitsrechte,
-    verb. Rs. C-509/09 u. C-161/10 *eDate/Martinez* sowie Rs. C-194/16 *Bolagsupplysningen*):
-    Handlungsort und Mittelpunkt der Interessen (natürliche wie juristische Personen) für
-    Gesamtschaden sowie unteilbare Löschungs- und Berichtigungsanträge; bloßer Abrufort (Mosaik)
-    nur für lokalen Teilschaden, niemals für Gesamtschaden oder unteilbare Löschung/Berichtigung.
+  - `bierUbiquitaetMosaik`: EuGH *Bier* (Rs. 21/76), *Shevill* (Rs. C-68/93) sowie *Pinckney*
+    (Rs. C-170/12) / *Hejduk* (Rs. C-441/13) — Handlungsort für den Gesamtschaden; unmittelbarer
+    Erfolgsort bei klassischen Distanzdelikten für den vollen Schaden, bei Streudelikten (Print-
+    Ehrverletzungen, Immaterialgüterrecht sowie Online-Persönlichkeitsrechte) jedoch nur für den
+    lokalen Teilschaden (Mosaikprinzip), ohne eigenständigen Interessenschwerpunkt.
+  - `eDateBolagsupplysningen` (**geltende EuGH-Rechtsprechung**): Belässt es für klassische
+    Distanzdelikte bei *Bier* und für Print-Ehrverletzungen (*Shevill*) sowie Streudelikte im
+    Immaterialgüterrecht (*Pinckney*/*Hejduk*) bei der Mosaikbeschränkung am Erfolgsort ohne
+    Interessenschwerpunkt; erweitert jedoch spezifisch für **Online-Persönlichkeitsrechtsverletzungen**
+    (verb. Rs. C-509/09 u. C-161/10 *eDate/Martinez* sowie Rs. C-194/16 *Bolagsupplysningen*) die
+    volle Zuständigkeit auf den Mittelpunkt der Interessen (natürlicher wie juristischer Personen)
+    für Gesamtschaden sowie unteilbare Löschungs- und Berichtigungsanträge, während ein bloßer
+    Abrufort weiterhin nur den lokalen Teilschaden (Mosaik) trägt.
 
 Nicht modelliert:
 * Bestimmung des Wohnsitzes natürlicher Personen nach dem jeweiligen nationalen Recht (Art. 62)
@@ -112,26 +123,13 @@ inductive Staat where
   | drittstaat (code : String)
 deriving DecidableEq, Repr
 
-/-- Sonderstellung Dänemarks zwischen Protokoll Nr. 22 (ErwG 41) und dem Parallelabkommen
-    EU–Dänemark von 2005 (Beschluss 2006/325/EG, Art. 3 Abs. 2 i. V. m. Notifikation vom
+/-- Prüft, ob ein Staat als Mitgliedstaat im Sinne des geltenden Brüssel-Ia-Regimes gilt.
+    Nach geltendem Recht umfasst dies alle 27 EU-Mitgliedstaaten einschließlich Dänemarks
+    (völkervertragliche Geltung seit 10. 1. 2015 kraft Art. 3 Abs. 2 des Parallelabkommens
+    EU–Dänemark von 2005, Beschluss 2006/325/EG, i. V. m. der dänischen Notifikation vom
     20. 12. 2012, ABl. L 79 vom 21. 3. 2013, S. 4). -/
-inductive LesartDaenemark where
-  /-- **Geltendes Recht** ab 10. 1. 2015: Völkervertragliche Geltung der Bestimmungen der
-      VO (EU) Nr. 1215/2012 im Verhältnis zu Dänemark kraft des Parallelabkommens von 2005 und
-      der dänischen Notifikation vom 20. 12. 2012 (ABl. L 79/4). -/
-  | parallelabkommenGeltend
-  /-- Isolierte Betrachtung allein von Protokoll Nr. 22 / ErwG 41 ohne das Parallelabkommen:
-      keine unmittelbare Bindung Dänemarks durch die Verordnung selbst. -/
-  | nurVerordnungOhneAbkommen
-deriving DecidableEq, Repr
-
-/-- Prüft, ob ein Staat unter der gewählten `LesartDaenemark` als Mitgliedstaat im Sinne des
-    Brüssel-Ia-Regimes gilt. -/
-def istMitgliedstaatBruesselIa (dk : LesartDaenemark := .parallelabkommenGeltend) : Staat → Bool
-  | .mitgliedstaat m =>
-    match dk with
-    | .parallelabkommenGeltend => true
-    | .nurVerordnungOhneAbkommen => m != .DK
+def istMitgliedstaatBruesselIa : Staat → Bool
+  | .mitgliedstaat _ => true
   | .drittstaat _ => false
 
 /-! ## Wörtliche Zitate (`02012R1215-20150226` für Artikel, `32012R1215` für Erwägungsgründe) -/
@@ -368,11 +366,10 @@ def hatWohnsitzJuristischePersonArt63 (jp : JuristischePersonSitzeArt63) (staat 
 
 /-- Art. 63 Abs. 1: Hat die Gesellschaft/juristische Person zumindest an einem der drei Orte ihren
     Wohnsitz in einem Brüssel-Ia-Mitgliedstaat? -/
-def hatWohnsitzInMSJuristischePersonArt63 (jp : JuristischePersonSitzeArt63)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Bool :=
-  istMitgliedstaatBruesselIa dk jp.satzungsmaessigerSitz ||
-  istMitgliedstaatBruesselIa dk jp.hauptverwaltung ||
-  istMitgliedstaatBruesselIa dk jp.hauptniederlassung
+def hatWohnsitzInMSJuristischePersonArt63 (jp : JuristischePersonSitzeArt63) : Bool :=
+  istMitgliedstaatBruesselIa jp.satzungsmaessigerSitz ||
+  istMitgliedstaatBruesselIa jp.hauptverwaltung ||
+  istMitgliedstaatBruesselIa jp.hauptniederlassung
 
 /-- Ausdrücklich in Art. 6 Abs. 1 vorbehaltene Zuständigkeitsgründe, die unabhängig vom Wohnsitz
     des Beklagten in einem Mitgliedstaat nach der Brüssel-Ia-Verordnung gelten, sowie
@@ -394,18 +391,20 @@ inductive DrittstaatsVorbehaltArt6 where
       Art. 21 Abs. 2!). -/
   | versicherungOhneEUNiederlassung
   /-- Rügelose Einlassung eines Drittstaatsbeklagten nach Art. 26 (im Wortlaut des Art. 6 Abs. 1
-      nicht aufgeführt; herrschende Meinung wendet Art. 26 gleichwohl wohnsitzunabhängig an). -/
+      nicht aufgeführt; die wohnsitzunabhängige Anwendbarkeit von Art. 26 auf Drittstaatsbeklagte
+      ist im Schrifttum **strittig**). -/
   | ruegeloseEinlassungArt26
 deriving DecidableEq, Repr
 
-/-- Lesart zur Anwendung von Art. 26 (rügelose Einlassung) auf Beklagte ohne Wohnsitz in einem
-    Mitgliedstaat (Textlücke in Art. 6 Abs. 1 vs. herrschende systematische Auslegung). -/
+/-- Lesart zur **strittigen** Anwendung von Art. 26 (rügelose Einlassung) auf Beklagte ohne
+    Wohnsitz in einem Mitgliedstaat (Auslassung in Art. 6 Abs. 1 vs. systematisch-teleologische
+    Erstreckung). -/
 inductive LesartArt26Drittstaat where
   /-- Strenger Wortlaut des Art. 6 Abs. 1 (nennt nur Art. 18 Abs. 1, Art. 21 Abs. 2, Art. 24,
       Art. 25 — nicht Art. 26): Rückgriff auf nationales Recht. -/
   | wortlautArt6Abs1
-  /-- Herrschende systematische Lesart (in Anlehnung an Art. 25 / EuGH *Group Josi*): Art. 26
-      gilt unabhängig vom Wohnsitz des Beklagten. -/
+  /-- Strittige systematische Lesart (in Parallele zur Wohnsitzunabhängigkeit des Art. 25):
+      Art. 26 gilt unabhängig vom Wohnsitz des Beklagten. -/
   | systematischWohnsitzunabhaengig
 deriving DecidableEq, Repr
 
@@ -429,11 +428,10 @@ def zustaendigkeitsRegimeArt4Bis6
     (forum : Staat)
     (beklagterWohnsitz : Staat)
     (vorbehalt : DrittstaatsVorbehaltArt6 := .keiner)
-    (lArt26 : LesartArt26Drittstaat := .wortlautArt6Abs1)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : ZustaendigkeitsRegime :=
-  if !istMitgliedstaatBruesselIa dk forum then
+    (lArt26 : LesartArt26Drittstaat := .wortlautArt6Abs1) : ZustaendigkeitsRegime :=
+  if !istMitgliedstaatBruesselIa forum then
     .nichtAnwendbar
-  else if istMitgliedstaatBruesselIa dk beklagterWohnsitz then
+  else if istMitgliedstaatBruesselIa beklagterWohnsitz then
     .bruesselIa
   else
     match vorbehalt with
@@ -450,9 +448,8 @@ def zustaendigkeitsRegimeArt4Bis6
 /-- Art. 4 Abs. 1: Ist das Gericht im `forum` über den allgemeinen Gerichtsstand des Wohnsitzes
     zuständig? (Unabhängig von der Staatsangehörigkeit des Beklagten.) -/
 def allgemeinerGerichtsstandArt4 (forum beklagterWohnsitz : Staat)
-    (_beklagterStaatsangehoerigkeit : Staat)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk forum then .nein
+    (_beklagterStaatsangehoerigkeit : Staat) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa forum then .nein
   else if beklagterWohnsitz == forum then .ja
   else .nein
 
@@ -464,9 +461,8 @@ def allgemeinerGerichtsstandArt4 (forum beklagterWohnsitz : Staat)
       unabhängig von seiner Staatsangehörigkeit); hat der Kläger keinen Wohnsitz im Forum, richtet
       sich die Berufbarkeit nach nationalem Recht (ehrlich `.offen`). -/
 def exorbitanterGerichtsstandZulaessig (forum beklagterWohnsitz klaegerWohnsitz : Staat)
-    (vorbehalt : DrittstaatsVorbehaltArt6 := .keiner)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  match zustaendigkeitsRegimeArt4Bis6 forum beklagterWohnsitz vorbehalt .wortlautArt6Abs1 dk with
+    (vorbehalt : DrittstaatsVorbehaltArt6 := .keiner) : Ergebnis :=
+  match zustaendigkeitsRegimeArt4Bis6 forum beklagterWohnsitz vorbehalt .wortlautArt6Abs1 with
   | .bruesselIa => .nein
   | .nichtAnwendbar => .offen
   | .nationalesRechtForum =>
@@ -518,10 +514,9 @@ deriving DecidableEq, Repr
         („Ort in einem Mitgliedstaat“); über Buchst. c erfolgt der Rückfall auf Buchst. a!
     * Bei sonstigen Verträgen oder Rückfall über Buchst. c: maßgeblich ist der Erfüllungsort der
       streitigen Verpflichtung nach der *lex causae* (`none` → `.offen`). -/
-def gerichtsstandVertragArt7Nr1 (f : VertragFallArt7Nr1)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum ||
-     !istMitgliedstaatBruesselIa dk f.beklagterWohnsitz ||
+def gerichtsstandVertragArt7Nr1 (f : VertragFallArt7Nr1) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum ||
+     !istMitgliedstaatBruesselIa f.beklagterWohnsitz ||
      f.forum == f.beklagterWohnsitz then
     .nein
   else
@@ -533,20 +528,44 @@ def gerichtsstandVertragArt7Nr1 (f : VertragFallArt7Nr1)
     | .kaufBeweglicherSachen ort | .dienstleistung ort =>
       match f.abweichenderErfuellungsortVereinbart with
       | some vereinbart =>
-        if istMitgliedstaatBruesselIa dk vereinbart then
+        if istMitgliedstaatBruesselIa vereinbart then
           if vereinbart == f.forum then .ja else .nein
         else
           pruefeBuchstA
       | none =>
-        if istMitgliedstaatBruesselIa dk ort then
+        if istMitgliedstaatBruesselIa ort then
           if ort == f.forum then .ja else .nein
         else
           -- Liefer-/Erbringungsort liegt in einem Drittstaat → Buchst. b unanwendbar → Buchst. c → a
           pruefeBuchstA
     | .sonstigerVertrag => pruefeBuchstA
 
-/-- Art des Klagebegehrens bei unerlaubten Handlungen (insbesondere Online-Streudelikten)
-    für die Differenzierung zwischen *Bier*, *Shevill*, *eDate* und *Bolagsupplysningen*. -/
+/-- Fallgruppe der unerlaubten Handlung für die Abgrenzung von *Bier* (Rs. 21/76), *Shevill*
+    (Rs. C-68/93), *Pinckney*/*Hejduk* (Rs. C-170/12, C-441/13) und *eDate*/*Bolagsupplysningen*
+    (verb. Rs. C-509/09 u. C-161/10, Rs. C-194/16) im Rahmen von Art. 7 Nr. 2. -/
+inductive DeliktsKategorieArt7Nr2 where
+  /-- Klassisches Distanz- oder Platzdelikt ohne grenzüberschreitende Schadensstreuung (z. B.
+      *Bier*, Rs. 21/76): Handlungsort und unmittelbarer Erfolgsort eröffnen jeweils volle
+      Zuständigkeit. -/
+  | klassischesDistanzdelikt
+  /-- Grenzüberschreitendes Print- oder sonstiges Nicht-Online-Streudelikt, insbesondere
+      Print-Ehrverletzung (*Shevill*, Rs. C-68/93) sowie Streudelikte im Urheber- und
+      Immaterialgüterrecht (*Pinckney*, Rs. C-170/12; *Hejduk*, Rs. C-441/13):
+      Am Erfolgsort (Verbreitungs- oder Schutzlandstaat) gilt das **Mosaikprinzip** (nur lokaler
+      Teilschaden, weder Gesamtschaden noch unteilbare Beseitigung/Löschung); ein
+      Interessenschwerpunkt-Gerichtsstand besteht außerhalb von Online-Persönlichkeitsrechten nicht! -/
+  | streudeliktPrintOderIP
+  /-- Online-Persönlichkeitsrechtsverletzung (ErwG 16; *eDate Advertising/Martinez*, verb.
+      Rs. C-509/09 u. C-161/10; *Bolagsupplysningen*, Rs. C-194/16):
+      Zusätzlich zum Handlungsort eröffnet der **Mittelpunkt der Interessen** (natürlicher wie
+      juristischer Personen) die volle Zuständigkeit für Gesamtschaden sowie unteilbare
+      Löschungs- und Berichtigungsanträge; am bloßen Abrufort gilt weiterhin das Mosaikprinzip. -/
+  | onlinePersoenlichkeitsrecht
+deriving DecidableEq, Repr
+
+/-- Art des Klagebegehrens bei unerlaubten Handlungen (insbesondere Print-, IP- und
+    Online-Streudelikten) für die Differenzierung zwischen *Bier*, *Shevill*/*Pinckney*/*Hejduk*,
+    *eDate* und *Bolagsupplysningen*. -/
 inductive KlagebegehrenDelikt where
   /-- Ersatz des weltweiten bzw. unionsweiten Gesamtschadens. -/
   | gesamtschaden
@@ -566,19 +585,24 @@ inductive LesartDeliktsort where
       ist das Ergebnis bestimmt; fallen Handlungs-, Erfolgs- und Interessenschwerpunkt auseinander,
       entscheidet der bloße Wortlaut dies nicht (`.offen`). -/
   | nurWortlaut
-  /-- Klassisches Ubiquitäts- und Mosaikprinzip nach EuGH *Bier* (Rs. 21/76) und *Shevill*
-      (Rs. C-68/93): Handlungsort für Gesamtschaden (und unteilbare Anträge); unmittelbarer
-      Erfolgsort für den jeweiligen lokalen Teilschaden (bzw. bei Nicht-Streudelikt voller
-      unmittelbarer Schaden); kein unkodifizierter Interessenschwerpunkt. -/
+  /-- Klassisches Ubiquitäts- und Mosaikprinzip nach EuGH *Bier* (Rs. 21/76), *Shevill*
+      (Rs. C-68/93) und *Pinckney*/*Hejduk* (Rs. C-170/12, C-441/13): Handlungsort für
+      Gesamtschaden; unmittelbarer Erfolgsort bei klassischen Distanzdelikten für den vollen
+      Schaden, bei sämtlichen Streudelikten (Print-Ehrverletzung, Immaterialgüterrecht **und**
+      Online-Persönlichkeitsrecht) hingegen nur für den lokalen Teilschaden (Mosaik), ohne
+      eigenständigen Interessenschwerpunkt. -/
   | bierUbiquitaetMosaik
-  /-- **Geltende EuGH-Rechtsprechung** bei Online-Persönlichkeitsrechtsverletzungen nach
-      *eDate Advertising/Martinez* (verb. Rs. C-509/09 u. C-161/10) und *Bolagsupplysningen*
-      (Rs. C-194/16):
-      * Handlungsort: Gesamtschaden, Teilschaden und unteilbare Löschung/Berichtigung.
-      * Mittelpunkt der Interessen (natürlicher wie juristischer Personen): Gesamtschaden,
-        Teilschaden und unteilbare Löschung/Berichtigung.
-      * Bloßer Abruf- oder Verbreitungsort (Erfolgsort ohne Interessenschwerpunkt): nur lokaler
-        Teilschaden (Mosaik), **nicht** Gesamtschaden und **nicht** unteilbare Löschung/Berichtigung. -/
+  /-- **Geltende EuGH-Rechtsprechung** (*Bier* + *Shevill*/*Pinckney*/*Hejduk* + *eDate* /
+      *Bolagsupplysningen*):
+      * Klassisches Distanzdelikt: Handlungsort und unmittelbarer Erfolgsort für vollen Schaden.
+      * Print-Ehrverletzung und IP-Streudelikt (`.streudeliktPrintOderIP`): Handlungsort für
+        Gesamtschaden, Erfolgsort ausschließlich für lokalen Teilschaden (Mosaikprinzip — kein
+        Interessenschwerpunkt!).
+      * Online-Persönlichkeitsrechtsverletzung (`.onlinePersoenlichkeitsrecht`): Handlungsort und
+        Mittelpunkt der Interessen (natürlicher wie juristischer Personen) für Gesamtschaden,
+        Teilschaden und unteilbare Löschung/Berichtigung; bloßer Abrufort (Erfolgsort ohne
+        Interessenschwerpunkt) nur für lokalen Teilschaden (Mosaik), **nicht** für Gesamtschaden
+        oder unteilbare Löschung/Berichtigung. -/
   | eDateBolagsupplysningen
 deriving DecidableEq, Repr
 
@@ -588,17 +612,17 @@ structure DeliktFallArt7Nr2 where
   forum : Staat
   /-- Wohnsitzstaat des Beklagten (Art. 7 Einleitung: anderer MS). -/
   beklagterWohnsitz : Staat
-  /-- Staat des ursächlichen Geschehens (Handlungsort; bei Online-Veröffentlichungen regelmäßig
-      Niederlassung des Urhebers/Verlags). -/
+  /-- Staat des ursächlichen Geschehens (Handlungsort; bei Publikationen regelmäßig Niederlassung
+      des Urhebers/Verlags). -/
   handlungsort : Staat
-  /-- Staat des unmittelbaren Schadenseintritts (Erfolgsort; bloße mittelbare Vermögensfolgeschäden
-      genügen nicht). Bei Online-Streudelikten kann das Forum ein bloßer Abrufort sein. -/
+  /-- Liegt im Forum ein unmittelbarer Schadenseintritt (Erfolgsort; bei Streudelikten
+      Verbreitungs-, Schutzland- oder Abrufort)? Bloße mittelbare Vermögensfolgeschäden genügen nicht. -/
   erfolgsortImForum : Bool
-  /-- Handelt es sich um ein Online-Persönlichkeitsrechts-Streudelikt (ErwG 16, *eDate* /
-      *Bolagsupplysningen*)? -/
-  onlinePersoenlichkeitsrecht : Bool
-  /-- Mittelpunkt der Interessen des Geschädigten (natürliche oder juristische Person nach
-      *eDate* / *Bolagsupplysningen*), falls festgestellt (`none` → bei Maßgeblichkeit `.offen`). -/
+  /-- Fallgruppe der unerlaubten Handlung (klassisches Distanzdelikt vs. Print- oder IP-Streudelikt
+      vs. Online-Persönlichkeitsrechtsverletzung). -/
+  kategorie : DeliktsKategorieArt7Nr2
+  /-- Mittelpunkt der Interessen des Geschädigten (nur bei `.onlinePersoenlichkeitsrecht` nach
+      *eDate*/*Bolagsupplysningen* relevant; `none` → bei Maßgeblichkeit `.offen`). -/
   interessenschwerpunkt : Option Staat
   /-- Art des geltend gemachten Klagebegehrens. -/
   begehren : KlagebegehrenDelikt
@@ -606,58 +630,59 @@ deriving DecidableEq, Repr
 
 /-- Art. 7 Nr. 2: Begründet der besondere Gerichtsstand der unerlaubten Handlung die Zuständigkeit
     des `forum` (in einem anderen Mitgliedstaat als dem Wohnsitzstaat des Beklagten)? -/
-def gerichtsstandDeliktArt7Nr2 (l : LesartDeliktsort) (f : DeliktFallArt7Nr2)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum ||
-     !istMitgliedstaatBruesselIa dk f.beklagterWohnsitz ||
+def gerichtsstandDeliktArt7Nr2 (l : LesartDeliktsort) (f : DeliktFallArt7Nr2) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum ||
+     !istMitgliedstaatBruesselIa f.beklagterWohnsitz ||
      f.forum == f.beklagterWohnsitz then
     .nein
   else
     let istHandlungsort := f.handlungsort == f.forum
+    let mosaikAmErfolgsort : Ergebnis :=
+      if f.erfolgsortImForum then
+        match f.begehren with
+        | .teilschadenImForum => .ja
+        | .gesamtschaden | .unteilbareLoeschungBerichtigung => .nein
+      else
+        .nein
     match l with
     | .nurWortlaut =>
       -- Einziger unstreitiger Fall im bloßen Wortlaut: Forum ist zugleich Handlungs- und Erfolgsort,
-      -- oder keiner der denkbaren Anknüpfungsorte (Handlungsort, Erfolgsort, Interessenschwerpunkt).
+      -- oder keiner der denkbaren Anknüpfungsorte (Handlungsort, Erfolgsort, sowie bei
+      -- Online-Persönlichkeitsrechten Interessenschwerpunkt).
       if istHandlungsort && f.erfolgsortImForum then
         .ja
       else if !istHandlungsort && !f.erfolgsortImForum &&
-              f.interessenschwerpunkt != some f.forum then
+              (f.kategorie != .onlinePersoenlichkeitsrecht ||
+               f.interessenschwerpunkt != some f.forum) then
         .nein
       else
         .offen
     | .bierUbiquitaetMosaik =>
       if istHandlungsort then
         .ja
-      else if f.erfolgsortImForum then
-        if !f.onlinePersoenlichkeitsrecht then
-          .ja
-        else
-          match f.begehren with
-          | .teilschadenImForum => .ja
-          | .gesamtschaden | .unteilbareLoeschungBerichtigung => .nein
       else
-        .nein
+        match f.kategorie with
+        | .klassischesDistanzdelikt => if f.erfolgsortImForum then .ja else .nein
+        | .streudeliktPrintOderIP | .onlinePersoenlichkeitsrecht => mosaikAmErfolgsort
     | .eDateBolagsupplysningen =>
       if istHandlungsort then
         .ja
-      else if !f.onlinePersoenlichkeitsrecht then
-        if f.erfolgsortImForum then .ja else .nein
       else
-        match f.interessenschwerpunkt with
-        | some isp =>
-          if isp == f.forum then
-            .ja
-          else if f.erfolgsortImForum then
-            match f.begehren with
-            | .teilschadenImForum => .ja
-            | .gesamtschaden | .unteilbareLoeschungBerichtigung => .nein
-          else
-            .nein
-        | none =>
-          -- Interessenschwerpunkt ungeklärt: für lokalen Teilschaden am Erfolgsort reicht Mosaik;
-          -- für Gesamtschaden oder unteilbare Löschung/Berichtigung bleibt es ehrlich `.offen`.
-          if f.erfolgsortImForum && f.begehren == .teilschadenImForum then .ja
-          else .offen
+        match f.kategorie with
+        | .klassischesDistanzdelikt => if f.erfolgsortImForum then .ja else .nein
+        | .streudeliktPrintOderIP =>
+          -- Mosaikprinzip gilt auch unter geltender EuGH-Rechtsprechung für Print-Ehrverletzungen
+          -- (*Shevill*) und IP-Streudelikte (*Pinckney*/*Hejduk*) — kein Interessenschwerpunkt!
+          mosaikAmErfolgsort
+        | .onlinePersoenlichkeitsrecht =>
+          match f.interessenschwerpunkt with
+          | some isp =>
+            if isp == f.forum then .ja else mosaikAmErfolgsort
+          | none =>
+            -- Interessenschwerpunkt ungeklärt: für lokalen Teilschaden am Erfolgsort reicht Mosaik;
+            -- für Gesamtschaden oder unteilbare Löschung/Berichtigung bleibt es ehrlich `.offen`.
+            if f.erfolgsortImForum && f.begehren == .teilschadenImForum then .ja
+            else .offen
 
 /-- Sachverhalt zur Prüfung des Niederlassungsgerichtsstands nach Art. 7 Nr. 5. -/
 structure NiederlassungFallArt7Nr5 where
@@ -671,10 +696,9 @@ deriving DecidableEq, Repr
 
 /-- Art. 7 Nr. 5: Gerichtsstand am Ort der Zweigniederlassung, Agentur oder sonstigen
     Niederlassung für Streitigkeiten aus ihrem Betrieb. -/
-def gerichtsstandNiederlassungArt7Nr5 (f : NiederlassungFallArt7Nr5)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum ||
-     !istMitgliedstaatBruesselIa dk f.beklagterWohnsitz ||
+def gerichtsstandNiederlassungArt7Nr5 (f : NiederlassungFallArt7Nr5) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum ||
+     !istMitgliedstaatBruesselIa f.beklagterWohnsitz ||
      f.forum == f.beklagterWohnsitz ||
      f.niederlassungStaat != f.forum then
     .nein
@@ -701,10 +725,9 @@ deriving DecidableEq, Repr
 
 /-- Art. 8 Nr. 1: Besonderer Gerichtsstand der Streitgenossenschaft am Wohnsitz des
     Ankerbeklagten. -/
-def gerichtsstandStreitgenossenArt8Nr1 (f : StreitgenossenFallArt8Nr1)
-    (dk : LesartDaenemark := .parallelabkommenGeltend) : Ergebnis :=
-  if !istMitgliedstaatBruesselIa dk f.forum ||
-     !istMitgliedstaatBruesselIa dk f.mitbeklagterWohnsitz ||
+def gerichtsstandStreitgenossenArt8Nr1 (f : StreitgenossenFallArt8Nr1) : Ergebnis :=
+  if !istMitgliedstaatBruesselIa f.forum ||
+     !istMitgliedstaatBruesselIa f.mitbeklagterWohnsitz ||
      !f.zusammenVerklagt ||
      f.ankerbeklagterWohnsitz != f.forum then
     .nein
@@ -744,10 +767,9 @@ theorem art1_sachlicher_anwendungsbereich_und_schiedsgerichtsbarkeit :
 
 /-- Struktursatz zu Art. 4 Abs. 1: Die Staatsangehörigkeit des Beklagten hat für den allgemeinen
     Gerichtsstand des Wohnsitzes niemals Einfluss auf das Ergebnis. -/
-theorem art4_1_staatsangehoerigkeit_irrelevant (forum wohnsitz staatsang1 staatsang2 : Staat)
-    (dk : LesartDaenemark) :
-    allgemeinerGerichtsstandArt4 forum wohnsitz staatsang1 dk =
-    allgemeinerGerichtsstandArt4 forum wohnsitz staatsang2 dk := by
+theorem art4_1_staatsangehoerigkeit_irrelevant (forum wohnsitz staatsang1 staatsang2 : Staat) :
+    allgemeinerGerichtsstandArt4 forum wohnsitz staatsang1 =
+    allgemeinerGerichtsstandArt4 forum wohnsitz staatsang2 := by
   rfl
 
 /-- Struktursatz zu Art. 63 Abs. 1: Jede der drei alternativen Anknüpfungen (satzungsmäßiger Sitz,
@@ -840,59 +862,109 @@ theorem art7_1_erfuellungsort_grenzen_und_rueckfall :
   decide
 
 /-- Art. 7 Nr. 2 (Handlungsort vs. Erfolgsort vs. Interessenschwerpunkt — *Bier* / *Shevill* /
-    *eDate* / *Bolagsupplysningen*):
+    *Pinckney*/*Hejduk* / *eDate* / *Bolagsupplysningen*):
     * Im Handlungsort besteht nach beiden EuGH-Lesarten volle Zuständigkeit (im Gegensatz zu
       Art. 4 Abs. 1 Rom-II-VO, der den Handlungsort ausdrücklich für unerheblich erklärt).
-    * Am bloßen Online-Abrufort (Erfolgsort ≠ Handlungsort, ≠ Interessenschwerpunkt) ist nur der
-      lokale Teilschaden zulässig (Mosaik), nicht aber der Gesamtschaden oder die unteilbare
-      Löschung/Berichtigung (*Bolagsupplysningen*).
-    * Am Mittelpunkt der Interessen (≠ Handlungsort) eröffnen *eDate*/*Bolagsupplysningen* die
-      volle Zuständigkeit für Gesamtschaden und Löschung/Berichtigung, während *Bier*/*Shevill*
-      dort nur Mosaik-Teilschaden (bei Erfolgsort) bzw. `.nein` gewähren und der bloße Wortlaut
-      ehrlich `.offen` bleibt. -/
+    * Bei **Print-Ehrverletzungen (*Shevill*) und Immaterialgüterrechts-Streudelikten
+      (*Pinckney*/*Hejduk*)** gilt am Erfolgsort (≠ Handlungsort) unter **beiden**
+      EuGH-Lesarten die Mosaikbeschränkung (lokaler Teilschaden `.ja`, Gesamtschaden `.nein` —
+      selbst wenn der Interessenschwerpunkt im Forum läge, da *eDate*/*Bolagsupplysningen*
+      spezifisch für Online-Persönlichkeitsrechtsverletzungen gelten!).
+    * Bei **Online-Persönlichkeitsrechtsverletzungen** eröffnen *eDate*/*Bolagsupplysningen* am
+      Mittelpunkt der Interessen (≠ Handlungsort) die volle Zuständigkeit für Gesamtschaden und
+      unteilbare Löschung/Berichtigung, während *Bier*/*Shevill* dort nur Mosaik-Teilschaden
+      gewähren und der bloße Wortlaut ehrlich `.offen` bleibt; am bloßen Abrufort gilt weiterhin
+      strikt das Mosaikprinzip. -/
 theorem art7_2_delikt_lesarten_bier_edate_bolagsupplysningen :
     let de := Staat.mitgliedstaat .DE
     let fr := Staat.mitgliedstaat .FR
     let atSt := Staat.mitgliedstaat .AT
     let ee := Staat.mitgliedstaat .EE
-    -- Fall 1: Klassisches Distanzdelikt (Handlungsort AT, Erfolgsort FR, Beklagter DE)
+    -- Fall 1: Klassisches Distanzdelikt (*Bier*: Handlungsort AT, Erfolgsort FR, Beklagter DE)
     let klassischAt : DeliktFallArt7Nr2 := {
       forum := atSt, beklagterWohnsitz := de, handlungsort := atSt,
-      erfolgsortImForum := false, onlinePersoenlichkeitsrecht := false,
+      erfolgsortImForum := false, kategorie := .klassischesDistanzdelikt,
       interessenschwerpunkt := none, begehren := .gesamtschaden
     }
-    -- Fall 2: Online-Persönlichkeitsrechtsverletzung (Verlag/Handlungsort SE→hier FR, Beklagter DE,
-    -- Interessenschwerpunkt EE, auch abrufbar in AT)
+    -- Fall 2: Print-Ehrverletzung (*Shevill*) / IP-Streudelikt (*Pinckney*/*Hejduk*):
+    -- Verlag/Handlungsort FR, Verbreitung/Erfolgsort AT, selbst bei Lebensmittelpunkt in AT!
+    let printIpErfolgsortAt : DeliktFallArt7Nr2 := {
+      forum := atSt, beklagterWohnsitz := de, handlungsort := fr,
+      erfolgsortImForum := true, kategorie := .streudeliktPrintOderIP,
+      interessenschwerpunkt := some atSt, begehren := .teilschadenImForum
+    }
+    -- Fall 3: Online-Persönlichkeitsrechtsverletzung (*eDate*/*Bolagsupplysningen*):
+    -- Verlag/Handlungsort FR, Beklagter DE, Interessenschwerpunkt EE, auch abrufbar in AT
     let onlineIsp : DeliktFallArt7Nr2 := {
       forum := ee, beklagterWohnsitz := de, handlungsort := fr,
-      erfolgsortImForum := true, onlinePersoenlichkeitsrecht := true,
+      erfolgsortImForum := true, kategorie := .onlinePersoenlichkeitsrecht,
       interessenschwerpunkt := some ee, begehren := .unteilbareLoeschungBerichtigung
     }
     let onlineMosaikAt : DeliktFallArt7Nr2 := {
       forum := atSt, beklagterWohnsitz := de, handlungsort := fr,
-      erfolgsortImForum := true, onlinePersoenlichkeitsrecht := true,
+      erfolgsortImForum := true, kategorie := .onlinePersoenlichkeitsrecht,
       interessenschwerpunkt := some ee, begehren := .teilschadenImForum
     }
-    -- Handlungsort bei klassischem Distanzdelikt: Bier & eDate `.ja`, bloßer Wortlaut `.offen`
+    -- Klassisches Distanzdelikt (*Bier*): Handlungsort AT und Erfolgsort FR jeweils `.ja`; Wortlaut `.offen`
     gerichtsstandDeliktArt7Nr2 .bierUbiquitaetMosaik klassischAt = .ja ∧
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen klassischAt = .ja ∧
     gerichtsstandDeliktArt7Nr2 .nurWortlaut klassischAt = .offen ∧
+    gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
+      { klassischAt with forum := fr, erfolgsortImForum := true } = .ja ∧
+    -- Print-Ehrverletzung (*Shevill*) / IP-Streudelikt (*Pinckney*/*Hejduk*) am Erfolgsort AT:
+    -- Mosaik-Teilschaden `.ja`, aber Gesamtschaden `.nein` unter BEIDEN EuGH-Lesarten (kein eDate-ISP!),
+    -- während Handlungsort FR den Gesamtschaden trägt!
+    gerichtsstandDeliktArt7Nr2 .bierUbiquitaetMosaik printIpErfolgsortAt = .ja ∧
+    gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen printIpErfolgsortAt = .ja ∧
+    gerichtsstandDeliktArt7Nr2 .bierUbiquitaetMosaik
+      { printIpErfolgsortAt with begehren := .gesamtschaden } = .nein ∧
+    gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
+      { printIpErfolgsortAt with begehren := .gesamtschaden } = .nein ∧
+    gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
+      { printIpErfolgsortAt with forum := fr, begehren := .gesamtschaden } = .ja ∧
     -- Online-Löschung/Berichtigung am Interessenschwerpunkt EE: eDate/Bolagsupplysningen `.ja`,
     -- Bier/Shevill `.nein`, bloßer Wortlaut `.offen`
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen onlineIsp = .ja ∧
     gerichtsstandDeliktArt7Nr2 .bierUbiquitaetMosaik onlineIsp = .nein ∧
     gerichtsstandDeliktArt7Nr2 .nurWortlaut onlineIsp = .offen ∧
-    -- Bloßer Abrufort AT (≠ Handlungsort, ≠ Interessenschwerpunkt):
+    -- Bloßer Online-Abrufort AT (≠ Handlungsort, ≠ Interessenschwerpunkt):
     -- Mosaik-Teilschaden `.ja`, aber Gesamtschaden und unteilbare Löschung `.nein`!
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen onlineMosaikAt = .ja ∧
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
       { onlineMosaikAt with begehren := .gesamtschaden } = .nein ∧
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
       { onlineMosaikAt with begehren := .unteilbareLoeschungBerichtigung } = .nein ∧
-    -- Ungeklärter Interessenschwerpunkt bei Gesamtschaden → ehrlich `.offen`
+    -- Ungeklärter Interessenschwerpunkt bei Online-Gesamtschaden → ehrlich `.offen`
     gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen
       { onlineIsp with interessenschwerpunkt := none, begehren := .gesamtschaden } = .offen := by
   decide
+
+/-- Struktursatz zu Art. 7 Nr. 2 (*Shevill*, Rs. C-68/93; *Pinckney*, Rs. C-170/12; *Hejduk*,
+    Rs. C-441/13): Bei Print-Ehrverletzungen und Immaterialgüterrechts-Streudelikten
+    (`.streudeliktPrintOderIP`) begründet ein vom Handlungsort verschiedener Erfolgsort weder unter
+    `.bierUbiquitaetMosaik` noch unter `.eDateBolagsupplysningen` die Zuständigkeit für den
+    Gesamtschaden — selbst wenn ein `interessenschwerpunkt` im Forum übergeben wird. -/
+theorem art7_2_shevill_pinckney_mosaik_kein_gesamtschaden_am_erfolgsort
+    (forum bekl hOrt : Mitgliedstaat) (isp : Option Staat)
+    (hNeBekl : forum ≠ bekl)
+    (hNeHandlung : hOrt ≠ forum) :
+    let fall : DeliktFallArt7Nr2 := {
+      forum := .mitgliedstaat forum
+      beklagterWohnsitz := .mitgliedstaat bekl
+      handlungsort := .mitgliedstaat hOrt
+      erfolgsortImForum := true
+      kategorie := .streudeliktPrintOderIP
+      interessenschwerpunkt := isp
+      begehren := .gesamtschaden
+    }
+    gerichtsstandDeliktArt7Nr2 .bierUbiquitaetMosaik fall = .nein ∧
+    gerichtsstandDeliktArt7Nr2 .eDateBolagsupplysningen fall = .nein := by
+  have h1 : (Staat.mitgliedstaat forum == Staat.mitgliedstaat bekl) = false := by
+    simp [hNeBekl]
+  have h2 : (Staat.mitgliedstaat hOrt == Staat.mitgliedstaat forum) = false := by
+    simp [hNeHandlung]
+  constructor <;>
+    simp [gerichtsstandDeliktArt7Nr2, istMitgliedstaatBruesselIa, h1, h2]
 
 /-- Struktursatz zu Art. 7 Nr. 2 (*Bolagsupplysningen*, Rs. C-194/16): Für unteilbare
     Löschungs- oder Berichtigungsanträge im Internet begründet ein bloßer Abrufort (der weder
@@ -907,7 +979,7 @@ theorem art7_2_bolagsupplysningen_keine_loeschung_am_blossen_abrufort
       beklagterWohnsitz := .mitgliedstaat bekl
       handlungsort := .mitgliedstaat hOrt
       erfolgsortImForum := true
-      onlinePersoenlichkeitsrecht := true
+      kategorie := .onlinePersoenlichkeitsrecht
       interessenschwerpunkt := some (.mitgliedstaat isp)
       begehren := .unteilbareLoeschungBerichtigung
     } = .nein := by
