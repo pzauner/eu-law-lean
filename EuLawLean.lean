@@ -91,3 +91,6 @@ import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
 import EuLawLean.DGA.OeffentlicheDaten
 import EuLawLean.DGA.Datenvermittlung
 import EuLawLean.DGA.DatenaltruismusUndDrittlaender
+import EuLawLean.P2B.GeltungUndAGB
+import EuLawLean.P2B.RankingUndDatenzugang
+import EuLawLean.P2B.BeschwerdeMediationDurchsetzung
