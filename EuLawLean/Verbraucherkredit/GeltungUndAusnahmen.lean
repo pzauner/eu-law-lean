@@ -38,13 +38,17 @@ Modelliert:
     Wohnimmobilien-Renovierungskredite über 100 000 EUR; Abgrenzung zu Wohnimmobilienkrediten
     (Buchst. a–b, RL 2014/17/EU) sowie allen übrigen Ausnahmen (Buchst. d–g, i–k).
   - **Enge Zahlungsaufschub- / BNPL-Ausnahme in Art. 2 Abs. 2 Buchst. h (UAbs. 1 vs. UAbs. 2)**:
-    * Allgemeine Lieferanten-Zahlungsaufschübe (KMU oder stationäre Nicht-KMU): zins- und
-      gebührenfrei (außer begrenzten Verzugskosten nach nationalem Recht), **binnen 50 Tagen** nach
-      Lieferung/Erbringung, ohne Kreditangebot eines Dritten (UAbs. 1).
-    * Große Online-Anbieter (Nicht-KMU mit Dienst der Informationsgesellschaft nach RL (EU)
-      2015/1535 im Fernabsatz nach Art. 2 Nr. 7 RL 2011/83/EU): verschärft auf **binnen 14 Tagen**
-      und ausdrückliche Rückausnahme, sobald ein Dritter einen Kredit anbietet **oder einen
-      Zahlungsanspruch erwirbt** (Factoring / BNPL-Zwischenschaltung, UAbs. 2).
+    * Allgemeine Lieferanten-Zahlungsaufschübe (KMU oder rein stationäre Nicht-KMU ohne
+      ISS-Fernabsatzangebot): zins- und gebührenfrei (außer begrenzten Verzugskosten nach
+      nationalem Recht), **binnen 50 Tagen** nach Lieferung/Erbringung, ohne Kreditangebot eines
+      Dritten (UAbs. 1).
+    * Nicht-KMU-Anbieter, die Dienste der Informationsgesellschaft (RL (EU) 2015/1535) für
+      Verbraucher-Fernabsatzverträge (Art. 2 Nr. 7 RL 2011/83/EU) **überhaupt anbieten**
+      (anbieterbezogenes Kriterium in UAbs. 2 — erfasst damit auch **stationäre / In-Store-**
+      Zahlungsaufschübe von Omnichannel-Großhändlern, nicht nur den Online-Checkout!): verschärft
+      auf **binnen 14 Tagen** und ausdrückliche Rückausnahme, sobald ein Dritter einen Kredit
+      anbietet **oder einen Zahlungsanspruch erwirbt** (Factoring / BNPL-Zwischenschaltung,
+      UAbs. 2).
 * **Teilweise Anwendung und mitgliedstaatliche Öffnungsklauseln (Art. 2 Abs. 4–8)**:
   - Überschreitungen (Abs. 4: reduzierter Artikelkatalog, Art. 18 fakultativ abbedingbar),
   - Debitkarten mit Zahlungsaufschub (Abs. 5: MS-Ausnahme bei Kredit- oder Zahlungsinstitut, ≤ 40 Tage,
@@ -59,21 +63,40 @@ Modelliert:
   - Vollharmonisierung und Unabdingbarkeit einschließlich Umgehungsverbot (Art. 43 Abs. 2),
   - Umsetzungsfrist 20. November 2025 und **Geltungsbeginn / Aufhebung der RL 2008/48/EG zum
     20. November 2026** (`20261120`),
-  - Übergangsregime für am 20. 11. 2026 bestehende Altverträge (Fortgeltung der RL 2008/48/EG,
-    **aber** sofortige Geltung von Art. 23, 24, Art. 25 Abs. 1 Satz 2 und Abs. 2, Art. 28 und 39
-    für bestehende **unbefristete** Altverträge — unter Aussparung u. a. von Art. 25 Abs. 4–5,
+  - **Prüfungsreihenfolge**: Sachliche Bereichsausnahmen (Art. 2 Abs. 2 Buchst. a–k, Art. 3 Nr. 3
+    Hs. 2, Art. 2 Abs. 5–6 Totalausnahmen) werden **vor** den Übergangsregeln des Art. 2 Abs. 2
+    Buchst. l / Art. 47 geprüft — ein bestehender unbefristeter grundpfandrechtlich besicherter
+    Immobilienkredit wird niemals Art. 23, 24, 25, 28 oder 39 CCD2 unterworfen.
+  - Übergangsregime für am 20. 11. 2026 bestehende Altverträge: Fortgeltung der RL 2008/48/EG
+    **nur**, soweit der Vertrag überhaupt dem Anwendungsbereich der RL 2008/48/EG unterlag
+    (insbesondere `200 EUR ≤ Betrag ≤ 75 000 EUR` [vorbehaltlich Renovierungs-Rückausnahme],
+    nicht zins- und gebührenfrei, nicht ≤ 3 Monate mit geringen Kosten, sowie sonstige
+    2008/48-Kriterien); für sachlich erfasste bestehende **unbefristete** Altverträge gelten
+    sofort Art. 23, 24, Art. 25 Abs. 1 Satz 2 und Abs. 2, Art. 28 und 39 CCD2 (abgeleitet aus dem
+    abschließenden Normkatalog `katalogArt47UAbs3`, unter Aussparung u. a. von Art. 25 Abs. 4–5,
     Art. 31 und Art. 35!),
   - Entsprechungstabelle nach Art. 47 UAbs. 4 i. V. m. Anhang IV (Brücke u. a. für den Altverweis
     in VRRL Art. 15 Abs. 1 auf Art. 15 RL 2008/48/EG → Art. 27 RL (EU) 2023/2225).
 
 Lesarten:
+* `LesartStichtag20261120`: Stichtagsüberlappung am **20. November 2026** (`20261120`) zwischen
+  Art. 2 Abs. 2 Buchst. l / Art. 47 UAbs. 2 („Kreditverträge, die am 20. November 2026 bestehen“;
+  EN: „existing on 20 November 2026“, FR: „en cours le 20 novembre 2026“) einerseits und Art. 48
+  Abs. 1 UAbs. 2 („wenden diese Vorschriften ab dem 20. November 2026 an“) andererseits:
+  - `bestehendVorTagesbeginn`: Altverträge sind nur Verträge mit Abschluss vor Tagesbeginn des
+    20. 11. 2026 (`abschlussdatum < 20261120`); Neuabschlüsse am 20. 11. 2026 unterliegen bereits
+    voll der CCD2.
+  - `bestehendEinschliesslichStichtag`: Streng wortlautorientierte Lesart von „am 20. November 2026
+    bestehen“ (`abschlussdatum ≤ 20261120`), sodass erst ab dem 21. 11. 2026 (`20261121`) zweifelsfrei
+    Neurecht gilt.
 * `LesartForderungskaufAbs2h`: In Art. 2 Abs. 2 Buchst. h schließt **UAbs. 2 Ziff. i** (Nicht-KMU
-  im Online-Fernabsatz) den Zahlungsaufschub ausdrücklich aus, wenn „ein Dritter ein
-  Zahlungsanspruch“ erwirbt (Factoring). In **UAbs. 1 Ziff. i** (KMU oder stationäre Nicht-KMU)
-  fehlt dieser Zusatz — genannt ist nur „ohne dass ein Dritter einen Kredit anbietet“.
+  mit ISS-Fernabsatzangebot) den Zahlungsaufschub ausdrücklich aus, wenn „ein Dritter ein
+  Zahlungsanspruch“ erwirbt (Factoring). In **UAbs. 1 Ziff. i** (KMU oder rein stationäre Nicht-KMU
+  ohne ISS-Fernabsatzangebot) fehlt dieser Zusatz — genannt ist nur „ohne dass ein Dritter einen
+  Kredit anbietet“.
   - `wortlautOhneForderungskaufKlausel` folgt dem engeren Wortlaut von UAbs. 1 Ziff. i: Ein bloßer
     Forderungskauf ohne eigenes Kreditangebot des Dritten lässt die 50-Tage-Ausnahme für KMU und
-    stationäre Anbieter bestehen.
+    rein stationäre Nicht-KMU bestehen.
   - `umgehungsverbotArt43Abs2` prüft bei zwischengeschaltetem Forderungskauf eines Dritten eine
     wirtschaftliche BNPL-Umgehung nach Art. 43 Abs. 2 (Ergebnis `.offen`, da von den Umständen
     der Vertragsgestaltung abhängig).
@@ -140,6 +163,11 @@ def geltungsbeginnCCD2 : DatumZahl := 20261120
     (angehoben gegenüber 75 000 EUR in RL 2008/48/EG). -/
 def obergrenzeEur : Nat := 100000
 
+/-- Frühere Obergrenze des Gesamtkreditbetrags unter Art. 2 Abs. 2 Buchst. c RL 2008/48/EG:
+    75 000 EUR (maßgeblich für die Prüfung, ob ein Altvertrag überhaupt der RL 2008/48/EG
+    unterlag). -/
+def obergrenzeRL2008_48Eur : Nat := 75000
+
 /-- Kleinkreditschwelle in Art. 2 Abs. 8 Buchst. a (vormals Ausschlussgrenze der RL 2008/48/EG):
     unter 200 EUR. -/
 def kleinkreditSchwelleEur : Nat := 200
@@ -148,9 +176,11 @@ def kleinkreditSchwelleEur : Nat := 200
     Buchst. h UAbs. 1 Ziff. iii: 50 Tage. -/
 def zahlungsaufschubTageAllgemein : Nat := 50
 
-/-- Verschärfte Höchstfrist für Zahlungsaufschübe großer Online-Anbieter (Nicht-KMU + Dienst der
-    Informationsgesellschaft im Fernabsatz) nach Art. 2 Abs. 2 Buchst. h UAbs. 2 Ziff. ii: 14 Tage. -/
-def zahlungsaufschubTageGrossOnline : Nat := 14
+/-- Verschärfte Höchstfrist nach Art. 2 Abs. 2 Buchst. h UAbs. 2 Ziff. ii für Nicht-KMU-Anbieter,
+    die Dienste der Informationsgesellschaft für Verbraucher-Fernabsatzverträge anbieten
+    (anbieterbezogenes Kriterium — gilt auch für stationäre / In-Store-Zahlungsaufschübe von
+    Omnichannel-Nicht-KMU!): 14 Tage. -/
+def zahlungsaufschubTageNichtKmuMitIss : Nat := 14
 
 /-- Höchstfrist für die mitgliedstaatliche Ausnahme bei Debitkarten mit Zahlungsaufschub nach
     Art. 2 Abs. 5 Buchst. b: 40 Tage. -/
@@ -398,9 +428,10 @@ inductive KmuStatus where
 deriving DecidableEq, Repr
 
 /-- Lesarten zur Asymmetrie beim Forderungskauf (Factoring) zwischen Art. 2 Abs. 2 Buchst. h
-    UAbs. 1 Ziff. i (KMU / stationäre Nicht-KMU: kein Verbot des Forderungserwerbs im Wortlaut)
-    und UAbs. 2 Ziff. i (große Online-Anbieter: ausdrückliches Verbot „noch erwirbt ein Dritter
-    ein Zahlungsanspruch“). -/
+    UAbs. 1 Ziff. i (KMU oder rein stationäre Nicht-KMU ohne ISS-Fernabsatzangebot: kein Verbot des
+    Forderungserwerbs im Wortlaut) und UAbs. 2 Ziff. i (Nicht-KMU-Anbieter, die Dienste der
+    Informationsgesellschaft für Fernabsatzverträge anbieten — anbieterbezogen inkl. stationärer
+    Omnichannel-Filialen: ausdrückliches Verbot „noch erwirbt ein Dritter ein Zahlungsanspruch“). -/
 inductive LesartForderungskaufAbs2h where
   /-- Strenger Wortlaut: UAbs. 1 Ziff. i schließt nur das Kreditangebot eines Dritten aus,
       nicht den bloßen Erwerb des Zahlungsanspruchs durch einen Dritten. -/
@@ -425,9 +456,14 @@ structure ZahlungsaufschubFall where
   zahlungsfristTage : Nat
   /-- KMU-Status des Lieferanten nach Empfehlung 2003/361/EG. -/
   kmuStatus : KmuStatus
-  /-- Bietet der Lieferant Dienste der Informationsgesellschaft (RL (EU) 2015/1535) an, für die
-      Fernabsatzverträge nach Art. 2 Nr. 7 RL 2011/83/EU geschlossen werden? -/
-  dienstInformationsgesellschaftFernabsatz : Bool
+  /-- Bietet der Lieferant überhaupt Dienste der Informationsgesellschaft (Art. 1 Abs. 1 Buchst. b
+      RL (EU) 2015/1535) an, für die Verbraucher-Fernabsatzverträge (Art. 2 Nr. 7 RL 2011/83/EU)
+      geschlossen werden?
+      Achtung (anbieterbezogenes Kriterium in Art. 2 Abs. 2 Buchst. h UAbs. 2): Sobald ein
+      Nicht-KMU einen Online-Shop / ISS-Fernabsatz betreibt (`true`), greift die verschärfte
+      14-Tage- und Forderungskauf-Grenze nach dem Wortlaut von UAbs. 2 **auch für dessen stationäre
+      (In-Store-)Zahlungsaufschübe** (Omnichannel-Händler), nicht erst beim Online-Checkout! -/
+  anbieterBietetIssFernabsatzAn : Bool
 deriving DecidableEq, Repr
 
 /-- Prüft, ob ein Zahlungsaufschub nach Art. 2 Abs. 2 Buchst. h vom Anwendungsbereich der CCD2
@@ -440,27 +476,29 @@ def zahlungsaufschubAusgenommen
     .nein
   else
     let kostenOk := optionBoolZuErgebnis z.zinsUndGebuehrenfreiMitBegrenztenVerzugskosten
-    match z.kmuStatus, z.dienstInformationsgesellschaftFernabsatz with
-    -- Art. 2 Abs. 2 Buchst. h UAbs. 2: Nicht-KMU + Dienst der Informationsgesellschaft im Fernabsatz
+    match z.kmuStatus, z.anbieterBietetIssFernabsatzAn with
+    -- Art. 2 Abs. 2 Buchst. h UAbs. 2: Nicht-KMU-Anbieter mit ISS-Fernabsatzangebot (anbieterbezogen,
+    -- umfasst auch stationäre / In-Store-Zahlungsaufschübe von Omnichannel-Nicht-KMU)
     | .nichtKmu, true =>
       if z.dritterErwirbtZahlungsanspruch then
         .nein
-      else if z.zahlungsfristTage ≤ zahlungsaufschubTageGrossOnline then
+      else if z.zahlungsfristTage ≤ zahlungsaufschubTageNichtKmuMitIss then
         kostenOk
       else
         .nein
-    -- KMU-Status ungeklärt im Online-Fernabsatz: nur bei > 50 Tagen oder fehlender Kostenfreiheit
+    -- KMU-Status ungeklärt bei ISS-Fernabsatzangebot: nur bei > 50 Tagen oder fehlender Kostenfreiheit
     -- sicher erfasst; zwischen ≤ 14 und 15..50 Tagen (oder bei Forderungskauf) entscheidet der KMU-Status.
     | .offen, true =>
       if z.zahlungsfristTage > zahlungsaufschubTageAllgemein then
         .nein
       else if kostenOk == .nein then
         .nein
-      else if z.zahlungsfristTage ≤ zahlungsaufschubTageGrossOnline && !z.dritterErwirbtZahlungsanspruch then
+      else if z.zahlungsfristTage ≤ zahlungsaufschubTageNichtKmuMitIss && !z.dritterErwirbtZahlungsanspruch then
         kostenOk
       else
         .offen
-    -- Art. 2 Abs. 2 Buchst. h UAbs. 1: KMU (online oder stationär) oder stationäres Nicht-KMU
+    -- Art. 2 Abs. 2 Buchst. h UAbs. 1: KMU (online oder stationär) oder rein stationäres Nicht-KMU
+    -- ohne jegliches ISS-Fernabsatzangebot
     | _, false | .kmu, true =>
       if z.zahlungsfristTage > zahlungsaufschubTageAllgemein then
         .nein
@@ -474,7 +512,33 @@ def zahlungsaufschubAusgenommen
       else
         kostenOk
 
-/-! ## Übergangsrecht und Fortgeltung einzelner Normen für unbefristete Altverträge (Art. 2 Abs. 2 Buchst. l, Art. 47) -/
+/-! ## Übergangsrecht und Fortgeltung einzelner Normen für unbefristete Altverträge (Art. 2 Abs. 2 Buchst. l, Art. 47, Art. 48) -/
+
+/-- Lesarten zur Stichtagsüberlappung am **20. November 2026** (`20261120`):
+    Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 2 nehmen „Kreditverträge, die am 20. November 2026
+    bestehen“ (EN: „existing on 20 November 2026“, FR: „en cours le 20 novembre 2026“) aus bzw.
+    unterstellen sie der Fortgeltung der RL 2008/48/EG, während Art. 48 Abs. 1 UAbs. 2 die
+    Anwendung der CCD2 „ab dem 20. November 2026“ anordnet. -/
+inductive LesartStichtag20261120 where
+  /-- Systematisch-teleologische Lesart: „am 20. November 2026 bestehen“ erfasst nur vor Beginn
+      des 20. 11. 2026 abgeschlossene Altverträge (`abschlussdatum < 20261120`); am 20. 11. 2026
+      neu geschlossene Verträge unterliegen im Einklang mit Art. 48 Abs. 1 UAbs. 2 bereits der CCD2. -/
+  | bestehendVorTagesbeginn
+  /-- Wortlautorientierte Lesart: Auch ein am 20. 11. 2026 geschlossener Vertrag besteht „am
+      20. November 2026“ (`abschlussdatum ≤ 20261120`) und fällt in das Altvertragsregime; CCD2
+      greift unstreitig erst ab dem 21. 11. 2026 (`20261121`). -/
+  | bestehendEinschliesslichStichtag
+deriving DecidableEq, Repr
+
+/-- Entscheidet nach der gewählten Stichtagslesart, ob ein am `abschlussdatum` geschlossener
+    Vertrag als am 20. November 2026 bestehender Altvertrag (Art. 2 Abs. 2 Buchst. l, Art. 47
+    UAbs. 2–3) einzuordnen ist. -/
+def istAltvertragStichtag
+    (lesartStichtag : LesartStichtag20261120)
+    (abschlussdatum : DatumZahl) : Bool :=
+  match lesartStichtag with
+  | .bestehendVorTagesbeginn => abschlussdatum < geltungsbeginnCCD2
+  | .bestehendEinschliesslichStichtag => abschlussdatum ≤ geltungsbeginnCCD2
 
 /-- Normgruppen zur Prüfung der asymmetrischen Fortgeltung der CCD2 für am 20. 11. 2026 bestehende
     unbefristete Altverträge nach Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 3. -/
@@ -503,19 +567,22 @@ inductive AltvertragsNorm where
   | sonstigeCCD2Norm
 deriving DecidableEq, Repr
 
-/-- Gilt die jeweilige CCD2-Norm ab dem 20. 11. 2026 für einen bereits bestehenden **unbefristeten**
-    Altvertrag nach Art. 2 Abs. 2 Buchst. l Hs. 2 und Art. 47 UAbs. 3? -/
-def altvertragUnbefristetGiltCCD2Norm : AltvertragsNorm → Bool
-  | .art23_sollzinssatz => true
-  | .art24_abs1_2_kontoauszug => true
-  | .art24_abs3_4_kuendigungRatenzahlung => true
-  | .art25_abs1s2_abs2_ueberschreitungInfo => true
-  | .art25_abs4_5_kuendigungRatenzahlung => false
-  | .art28_unbefristeteKuendigung => true
-  | .art39_forderungsabtretung => true
-  | .art31_zinsobergrenzen => false
-  | .art35_nachsicht => false
-  | .sonstigeCCD2Norm => false
+/-- Abschließender Gesetzeskatalog aus dem Wortlaut von Art. 2 Abs. 2 Buchst. l Hs. 2 und Art. 47
+    UAbs. 3 („Die Artikel 23 und 24, Artikel 25 Absatz 1 Satz 2 und Absatz 2 sowie die Artikel 28
+    und 39“). -/
+def katalogArt47UAbs3 : List AltvertragsNorm :=
+  [ .art23_sollzinssatz
+  , .art24_abs1_2_kontoauszug
+  , .art24_abs3_4_kuendigungRatenzahlung
+  , .art25_abs1s2_abs2_ueberschreitungInfo
+  , .art28_unbefristeteKuendigung
+  , .art39_forderungsabtretung ]
+
+/-- Gilt die jeweilige CCD2-Norm ab dem 20. 11. 2026 für einen sachlich erfassten bestehenden
+    **unbefristeten** Altvertrag nach Art. 2 Abs. 2 Buchst. l Hs. 2 und Art. 47 UAbs. 3?
+    Direkt abgeleitet aus dem wörtlichen Normkatalog `katalogArt47UAbs3`. -/
+def altvertragUnbefristetGiltCCD2Norm (n : AltvertragsNorm) : Bool :=
+  katalogArt47UAbs3.contains n
 
 /-! ## Verweisumleitung RL 2008/48/EG → RL (EU) 2023/2225 (Art. 47 UAbs. 4, Anhang IV) -/
 
@@ -607,12 +674,26 @@ inductive AnwendungsbereichErgebnis where
   /-- Anwendung mit mitgliedstaatlicher Erleichterung nach Art. 2 Abs. 8 (nur Art. 8 Abs. 3 d–f,
       Art. 10 Abs. 5, Art. 11 Abs. 4, Art. 21 Abs. 3 abbedungen; Richtlinie gilt im Übrigen voll). -/
   | anwendbarMitErleichterungArt2Abs8
-  /-- Altvertrag vor dem 20. 11. 2026 (befristet): RL 2008/48/EG gilt bis Beendigung weiter. -/
+  /-- Befristeter Altvertrag, der dem Anwendungsbereich der RL 2008/48/EG unterlag:
+      RL 2008/48/EG gilt nach Art. 47 UAbs. 2 bis zur Beendigung weiter. -/
   | altvertragFortgeltung2008
-  /-- Unbefristeter Altvertrag vor dem 20. 11. 2026: RL 2008/48/EG gilt fort, aber Art. 23, 24,
-      Art. 25 Abs. 1 Satz 2 & Abs. 2, Art. 28 und 39 CCD2 gelten unmittelbar. -/
+  /-- Befristeter Altvertrag innerhalb des sachlichen CCD2-Bereichs, der jedoch **nicht** von
+      RL 2008/48/EG erfasst war (z. B. < 200 EUR, > 75 000 EUR ohne Renovierung, zins- und
+      gebührenfrei, ≤ 3 Monate mit geringen Kosten oder sonstige 2008/48-Ausnahme): keine
+      CCD2-Geltung und keine unionsrechtliche Fortgeltung der RL 2008/48/EG (nationales Recht). -/
+  | altvertragNationalOhneRL2008_48
+  /-- Unbefristeter Altvertrag innerhalb des sachlichen CCD2-Bereichs, der von RL 2008/48/EG
+      erfasst war: RL 2008/48/EG gilt fort, aber Art. 23, 24, Art. 25 Abs. 1 Satz 2 & Abs. 2,
+      Art. 28 und 39 CCD2 gelten unmittelbar (Art. 2 Abs. 2 Buchst. l Hs. 2, Art. 47 UAbs. 3). -/
   | altvertragUnbefristetTeilGeltungCCD2
-  /-- Vom Anwendungsbereich der RL (EU) 2023/2225 ausgenommen. -/
+  /-- Unbefristeter Altvertrag innerhalb des sachlichen CCD2-Bereichs, der **nicht** von
+      RL 2008/48/EG erfasst war: Art. 23, 24, Art. 25 Abs. 1 Satz 2 & Abs. 2, Art. 28 und 39 CCD2
+      gelten unmittelbar (Art. 2 Abs. 2 Buchst. l Hs. 2, Art. 47 UAbs. 3), im Übrigen nationales
+      Recht ohne Fortgeltung der RL 2008/48/EG. -/
+  | altvertragUnbefristetNurTeilGeltungCCD2
+  /-- Vom Anwendungsbereich der RL (EU) 2023/2225 sachlich oder persönlich ausgenommen (gilt
+      auch für Altverträge — ein bestehender grundpfandrechtlicher Immobilienkredit wird niemals
+      Art. 23, 24, 25, 28 oder 39 CCD2 unterworfen). -/
   | ausgenommen
   /-- Anwendungsbereich hängt an offenen Wertungen oder Tatsachen. -/
   | offen
@@ -644,6 +725,12 @@ structure GeltungsFall where
   binnenDreiMonatenGeringeKosten : Option Bool
   /-- Hat der Mitgliedstaat die Erleichterung nach Art. 2 Abs. 8 für diesen Vertragstyp aktiviert? -/
   msErleichterungArt2Abs8Aktiv : Bool
+  /-- Nur für Altverträge relevant: Unterlag der Vertrag (über die objektiv geprüften Schwellen
+      200..75 000 EUR, Entgeltlichkeit und Laufzeit > 3 Monate hinaus) dem Anwendungsbereich der
+      RL 2008/48/EG (z. B. `some false` bei 1-Monats-Überziehung nach Art. 2 Abs. 2 Buchst. e
+      RL 2008/48/EG oder Leasing mit bloßer Kaufoption statt Kaufpflicht nach Art. 2 Abs. 2
+      Buchst. d RL 2008/48/EG; `none` = nicht geklärt → `.offen` im Altvertragszweig)? -/
+  vorherVonRL2008_48Erfasst : Option Bool
   /-- Spezifische Vertragskategorie. -/
   vertragsArt : KreditvertragsArt
 deriving DecidableEq, Repr
@@ -655,89 +742,136 @@ def art2Abs8Tatbestand (f : GeltungsFall) : Ergebnis :=
   else
     optionBoolZuErgebnis f.binnenDreiMonatenGeringeKosten
 
-/-- Entscheidet den Anwendungsbereich der RL (EU) 2023/2225 für `f`. -/
-def pruefeAnwendungsbereich
+/-- Prüft für einen sachlich nicht nach Art. 2 Abs. 2 Buchst. a–k ausgenommenen Altvertrag, ob er
+    vor dem 20. 11. 2026 dem Anwendungsbereich der RL 2008/48/EG unterlag (nur dann greift die
+    Fortgeltung der RL 2008/48/EG nach Art. 47 UAbs. 2).
+    * `< 200 EUR` (Art. 2 Abs. 2 Buchst. c RL 2008/48/EG) → `.nein`
+    * `> 75 000 EUR` ohne Renovierungs-Rückausnahme (Art. 2 Abs. 2 Buchst. c / Abs. 2a RL 2008/48/EG) → `.nein`
+    * zins- und gebührenfrei (Art. 2 Abs. 2 Buchst. f Alt. 1 RL 2008/48/EG) → `.nein`
+    * binnen 3 Monaten bei nur geringen Kosten (Art. 2 Abs. 2 Buchst. f Alt. 2 RL 2008/48/EG) → `.nein`
+    * im Übrigen maßgeblich `f.vorherVonRL2008_48Erfasst` (und `binnenDreiMonatenGeringeKosten` bei `none`). -/
+def unterliegtRL2008_48 (f : GeltungsFall) : Ergebnis :=
+  if f.gesamtkreditbetragEur < kleinkreditSchwelleEur ||
+     (f.gesamtkreditbetragEur > obergrenzeRL2008_48Eur && !f.zweckRenovierungWohnimmobilie) ||
+     f.zinsUndGebuehrenfrei ||
+     f.binnenDreiMonatenGeringeKosten == some true then
+    .nein
+  else
+    ergebnisUnd
+      (ergebnisNicht (optionBoolZuErgebnis f.binnenDreiMonatenGeringeKosten))
+      (optionBoolZuErgebnis f.vorherVonRL2008_48Erfasst)
+
+/-- Prüft die sachlichen Bereichsausnahmen (Art. 2 Abs. 2 Buchst. a–k, Art. 3 Nr. 3 Hs. 2 sowie
+    fakultative Totalausnahmen nach Art. 2 Abs. 5 und Art. 2 Abs. 6 UAbs. 2) **vor** dem
+    zeitlichen Übergangsrecht (Art. 2 Abs. 2 Buchst. l, Art. 47).
+    * `.ja` = vom sachlichen Anwendungsbereich der CCD2 ausgenommen,
+    * `.nein` = sachlich im Anwendungsbereich der CCD2,
+    * `.offen` = sachliche Ausnahme hängt an ungeklärten Tatsachen/Wertungen. -/
+def sachlichAusgenommen
     (lesart : LesartForderungskaufAbs2h)
+    (f : GeltungsFall) : Ergebnis :=
+  -- Grundpfand- und Immobilienerwerbsausnahmen (Art. 2 Abs. 2 Buchst. a–b)
+  if f.immobilienbesichert || f.eigentumserwerbOderErhaltungImmobilie then
+    .ja
+  -- 100 000-EUR-Obergrenze mit Renovierungs-Rückausnahme (Art. 2 Abs. 2 Buchst. c & Abs. 3)
+  else if f.gesamtkreditbetragEur > obergrenzeEur && !f.zweckRenovierungWohnimmobilie then
+    .ja
+  else
+    match f.vertragsArt with
+    | .wiederkehrendeLieferungTeilzahlung => .ja
+    | .vergleichVorStelle => .ja
+    | .wertpapierfinanzierung => .ja
+    | .unentgeltlicheStundungBestandsforderung => .ja
+    | .pfandkreditHaftungBeschraenkt => .ja
+    | .gemeinwohldarlehen => .ja
+    | .arbeitnehmerkredit zinsfreiOderUnterMarkt nichtOeffentlich =>
+      if zinsfreiOderUnterMarkt && nichtOeffentlich then .ja else .nein
+    | .mietOderLeasing kaufpflichtOderOption =>
+      if kaufpflichtOderOption then .nein else .ja
+    | .zahlungsaufschub z =>
+      zahlungsaufschubAusgenommen lesart z
+    | .debitkarteZahlungsaufschub institut tage kosten msAktiv =>
+      if !msAktiv || !institut || tage > debitkarteZahlungsaufschubTage then
+        .nein
+      else
+        optionBoolZuErgebnis kosten
+    | .mitgliederOrganisation voraus _ msTotal marktanteil =>
+      if !voraus || !msTotal then
+        .nein
+      else
+        optionBoolZuErgebnis marktanteil
+    | .regelKredit | .ueberziehungsmoeglichkeit | .ueberschreitung
+    | .umschuldungZahlungsschwierigkeiten _ _ _ _ => .nein
+
+/-- Entscheidet den Anwendungsbereich der RL (EU) 2023/2225 für `f` unter expliziter Angabe beider
+    Auslegungslesarten (`lesartStichtag` für den 20. 11. 2026 und `lesartForderungskauf` für
+    Art. 2 Abs. 2 Buchst. h UAbs. 1).
+    Prüfungsreihenfolge:
+    1. Persönlicher Anwendungsbereich (Art. 3 Nr. 1–2),
+    2. Sachliche Bereichsausnahmen (Art. 2 Abs. 2 Buchst. a–k, Art. 3 Nr. 3 Hs. 2, Art. 2 Abs. 5–6),
+    3. Zeitlicher Anwendungsbereich / Übergangsrecht (Art. 2 Abs. 2 Buchst. l, Art. 47–48) —
+       erst nach Bestehen von Schritt 2, sodass sachlich ausgenommene Altverträge (wie
+       Immobilienkredite) niemals Art. 23, 24, 25, 28 oder 39 CCD2 unterworfen werden,
+    4. Teilregime und Erleichterungen für Neuverträge (Art. 2 Abs. 4, 6, 7, 8). -/
+def pruefeAnwendungsbereich
+    (lesartStichtag : LesartStichtag20261120)
+    (lesartForderungskauf : LesartForderungskaufAbs2h)
     (f : GeltungsFall) : AnwendungsbereichErgebnis :=
   -- 1. Persönlicher Anwendungsbereich (Art. 3 Nr. 1–2)
   if !f.istVerbraucher || !f.istKreditgeber then
     .ausgenommen
-  -- 2. Zeitlicher Anwendungsbereich / Übergangsrecht (Art. 2 Abs. 2 Buchst. l, Art. 47)
-  else if f.abschlussdatum < geltungsbeginnCCD2 then
-    if f.istUnbefristet then
-      .altvertragUnbefristetTeilGeltungCCD2
-    else
-      .altvertragFortgeltung2008
-  -- 3. Grundpfand- und Immobilienerwerbsausnahmen (Art. 2 Abs. 2 Buchst. a–b)
-  else if f.immobilienbesichert || f.eigentumserwerbOderErhaltungImmobilie then
-    .ausgenommen
-  -- 4. 100 000-EUR-Obergrenze mit Renovierungs-Rückausnahme (Art. 2 Abs. 2 Buchst. c & Abs. 3)
-  else if f.gesamtkreditbetragEur > obergrenzeEur && !f.zweckRenovierungWohnimmobilie then
-    .ausgenommen
-  -- 5. Vertragsspezifische Ausnahmen und Teilregime (Art. 2 Abs. 2 Buchst. d–k, Abs. 4–7, Art. 3 Nr. 3)
   else
-    let regelOderAbs8 : AnwendungsbereichErgebnis :=
-      if !f.msErleichterungArt2Abs8Aktiv then
-        .vollAnwendbar
-      else
-        match art2Abs8Tatbestand f with
-        | .ja => .anwendbarMitErleichterungArt2Abs8
-        | .nein => .vollAnwendbar
+    -- 2. Sachliche Bereichsausnahmen (Art. 2 Abs. 2 Buchst. a–k etc.) VOR dem Übergangsrecht!
+    match sachlichAusgenommen lesartForderungskauf f with
+    | .ja => .ausgenommen
+    | .offen => .offen
+    | .nein =>
+      -- 3. Zeitlicher Anwendungsbereich / Übergangsrecht (Art. 2 Abs. 2 Buchst. l, Art. 47, Art. 48)
+      if istAltvertragStichtag lesartStichtag f.abschlussdatum then
+        match unterliegtRL2008_48 f with
+        | .ja =>
+          if f.istUnbefristet then
+            .altvertragUnbefristetTeilGeltungCCD2
+          else
+            .altvertragFortgeltung2008
+        | .nein =>
+          if f.istUnbefristet then
+            .altvertragUnbefristetNurTeilGeltungCCD2
+          else
+            .altvertragNationalOhneRL2008_48
         | .offen => .offen
-    match f.vertragsArt with
-    | .wiederkehrendeLieferungTeilzahlung => .ausgenommen
-    | .vergleichVorStelle => .ausgenommen
-    | .wertpapierfinanzierung => .ausgenommen
-    | .unentgeltlicheStundungBestandsforderung => .ausgenommen
-    | .pfandkreditHaftungBeschraenkt => .ausgenommen
-    | .gemeinwohldarlehen => .ausgenommen
-    | .arbeitnehmerkredit zinsfreiOderUnterMarkt nichtOeffentlich =>
-      if zinsfreiOderUnterMarkt && nichtOeffentlich then .ausgenommen else regelOderAbs8
-    | .mietOderLeasing kaufpflichtOderOption =>
-      if kaufpflichtOderOption then regelOderAbs8 else .ausgenommen
-    | .zahlungsaufschub z =>
-      match zahlungsaufschubAusgenommen lesart z with
-      | .ja => .ausgenommen
-      | .nein => regelOderAbs8
-      | .offen => .offen
-    | .ueberschreitung => .teilAnwendungUeberschreitung
-    | .debitkarteZahlungsaufschub institut tage kosten msAktiv =>
-      if !msAktiv || !institut || tage > debitkarteZahlungsaufschubTage then
-        regelOderAbs8
       else
-        match kosten with
-        | some true => .ausgenommen
-        | some false => regelOderAbs8
-        | none => .offen
-    | .mitgliederOrganisation voraus msTeil msTotal marktanteil =>
-      if !voraus then
-        regelOderAbs8
-      else if msTotal then
-        match marktanteil with
-        | some true => .ausgenommen
-        | some false => if msTeil then .teilAnwendungArt2Abs6 else regelOderAbs8
-        | none => .offen
-      else if msTeil then
-        .teilAnwendungArt2Abs6
-      else
-        regelOderAbs8
-    | .umschuldungZahlungsschwierigkeiten nichterfuellung wendetAb nichtSchlechter msTeil =>
-      if !msTeil || !nichterfuellung then
-        regelOderAbs8
-      else
-        match ergebnisUnd (optionBoolZuErgebnis wendetAb) (optionBoolZuErgebnis nichtSchlechter) with
-        | .ja => .teilAnwendungArt2Abs7
-        | .nein => regelOderAbs8
-        | .offen => .offen
-    | .regelKredit | .ueberziehungsmoeglichkeit => regelOderAbs8
+        -- 4. Neuverträge unter CCD2: Teilregime (Abs. 4, 6, 7) und Erleichterungen (Abs. 8)
+        let regelOderAbs8 : AnwendungsbereichErgebnis :=
+          if !f.msErleichterungArt2Abs8Aktiv then
+            .vollAnwendbar
+          else
+            match art2Abs8Tatbestand f with
+            | .ja => .anwendbarMitErleichterungArt2Abs8
+            | .nein => .vollAnwendbar
+            | .offen => .offen
+        match f.vertragsArt with
+        | .ueberschreitung => .teilAnwendungUeberschreitung
+        | .mitgliederOrganisation voraus msTeil _ _ =>
+          if voraus && msTeil then .teilAnwendungArt2Abs6 else regelOderAbs8
+        | .umschuldungZahlungsschwierigkeiten nichterfuellung wendetAb nichtSchlechter msTeil =>
+          if !msTeil || !nichterfuellung then
+            regelOderAbs8
+          else
+            match ergebnisUnd (optionBoolZuErgebnis wendetAb) (optionBoolZuErgebnis nichtSchlechter) with
+            | .ja => .teilAnwendungArt2Abs7
+            | .nein => regelOderAbs8
+            | .offen => .offen
+        | _ => regelOderAbs8
 
 /-! ## Beispiele und Grenzfall-Theoreme -/
 
-/-- Basis-Verbraucherkredit ab dem 20. 11. 2026 für Grenzfalltests. -/
+/-- Basis-Verbraucherkredit ab dem 21. 11. 2026 (`20261121`, unter beiden Stichtagslesarten
+    Neurecht) für Grenzfalltests. -/
 private def basisKredit (betragEur : Nat) (art : KreditvertragsArt) : GeltungsFall where
   istVerbraucher := true
   istKreditgeber := true
-  abschlussdatum := geltungsbeginnCCD2
+  abschlussdatum := 20261121
   istUnbefristet := false
   gesamtkreditbetragEur := betragEur
   immobilienbesichert := false
@@ -746,129 +880,211 @@ private def basisKredit (betragEur : Nat) (art : KreditvertragsArt) : GeltungsFa
   zinsUndGebuehrenfrei := false
   binnenDreiMonatenGeringeKosten := some false
   msErleichterungArt2Abs8Aktiv := false
+  vorherVonRL2008_48Erfasst := some true
   vertragsArt := art
 
 /-- Exakte Obergrenze 100 000 EUR vs. 100 001 EUR (Art. 2 Abs. 2 Buchst. c) sowie
     Renovierungs-Rückausnahme nach Art. 2 Abs. 3 vs. Grundpfand-Ausschluss nach Buchst. a. -/
-theorem grenze_100000_vs_100001_eur (lesart : LesartForderungskaufAbs2h) :
-    pruefeAnwendungsbereich lesart (basisKredit 100000 .regelKredit) = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart (basisKredit 100001 .regelKredit) = .ausgenommen ∧
-    pruefeAnwendungsbereich lesart
+theorem grenze_100000_vs_100001_eur
+    (lesartStichtag : LesartStichtag20261120)
+    (lesart : LesartForderungskaufAbs2h) :
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 100000 .regelKredit) = .vollAnwendbar ∧
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 100001 .regelKredit) = .ausgenommen ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
       { basisKredit 150000 .regelKredit with zweckRenovierungWohnimmobilie := true }
       = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       { basisKredit 150000 .regelKredit with
         zweckRenovierungWohnimmobilie := true, immobilienbesichert := true }
       = .ausgenommen := by
-  cases lesart <;> decide
+  cases lesartStichtag <;> cases lesart <;> decide
 
 /-- Erstmalige Einbeziehung unter CCD2: Kleinkredite unter 200 EUR (199 EUR vs. 200 EUR),
     zins- und gebührenfreie Kredite, kurzfristige Kredite ≤ 3 Monate sowie Überziehungsmöglichkeiten
     sind stets im Anwendungsbereich; Art. 2 Abs. 8 eröffnet Mitgliedstaaten lediglich punktuelle
     Erleichterungen bei einzelnen Informationspflichten, keine Bereichsausnahme. -/
-theorem kleinkredit_unter_200_und_abs8_erleichterung (lesart : LesartForderungskaufAbs2h) :
-    pruefeAnwendungsbereich lesart (basisKredit 199 .regelKredit) = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart
+theorem kleinkredit_unter_200_und_abs8_erleichterung
+    (lesartStichtag : LesartStichtag20261120)
+    (lesart : LesartForderungskaufAbs2h) :
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 199 .regelKredit) = .vollAnwendbar ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
       { basisKredit 199 .regelKredit with msErleichterungArt2Abs8Aktiv := true }
       = .anwendbarMitErleichterungArt2Abs8 ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       { basisKredit 200 .regelKredit with msErleichterungArt2Abs8Aktiv := true }
       = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       { basisKredit 500 .regelKredit with
         zinsUndGebuehrenfrei := true, msErleichterungArt2Abs8Aktiv := true }
       = .anwendbarMitErleichterungArt2Abs8 ∧
-    pruefeAnwendungsbereich lesart (basisKredit 500 .ueberziehungsmoeglichkeit) = .vollAnwendbar := by
-  cases lesart <;> decide
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 500 .ueberziehungsmoeglichkeit) =
+      .vollAnwendbar := by
+  cases lesartStichtag <;> cases lesart <;> decide
 
-/-- Exakte BNPL- und Zahlungsaufschub-Grenzen nach Art. 2 Abs. 2 Buchst. h:
-    * Großer Online-Anbieter (Nicht-KMU + ISS-Fernabsatz): 14 Tage ausgenommen, 15 Tage erfasst.
-    * KMU (auch online) oder stationäres Nicht-KMU: 50 Tage ausgenommen, 51 Tage erfasst.
+/-- Exakte BNPL- und Zahlungsaufschub-Grenzen nach Art. 2 Abs. 2 Buchst. h (inkl. anbieterbezogenem
+    UAbs.-2-Kriterium für Omnichannel-Nicht-KMU):
+    * Nicht-KMU mit ISS-Fernabsatzangebot (UAbs. 2 — gilt anbieterbezogen auch für dessen
+      stationäre / In-Store-Zahlungsaufschübe!): 14 Tage ausgenommen, 15 Tage erfasst.
+    * KMU (auch mit Online-Shop) oder rein stationäres Nicht-KMU ohne jegliches ISS-Fernabsatzangebot
+      (UAbs. 1): 50 Tage ausgenommen, 51 Tage erfasst.
     * Rückausnahme für zwischengeschaltete dritte Kreditgeber: selbst bei 10 Tagen zinsfrei
       stets von der CCD2 erfasst (`.nein` bei `zahlungsaufschubAusgenommen`). -/
 theorem bnpl_grenzen_14_15_50_51_tage (lesart : LesartForderungskaufAbs2h) :
-    let grossOnline (tage : Nat) : ZahlungsaufschubFall :=
+    let nichtKmuMitIss (tage : Nat) : ZahlungsaufschubFall :=
       { anbieterIstLieferant := true
         dritterBietetKredit := false
         dritterErwirbtZahlungsanspruch := false
         zinsUndGebuehrenfreiMitBegrenztenVerzugskosten := some true
         zahlungsfristTage := tage
         kmuStatus := .nichtKmu
-        dienstInformationsgesellschaftFernabsatz := true }
-    let kmuOnline (tage : Nat) : ZahlungsaufschubFall :=
-      { grossOnline tage with kmuStatus := .kmu }
-    let stationaerNichtKmu (tage : Nat) : ZahlungsaufschubFall :=
-      { grossOnline tage with dienstInformationsgesellschaftFernabsatz := false }
+        anbieterBietetIssFernabsatzAn := true }
+    let kmuMitIss (tage : Nat) : ZahlungsaufschubFall :=
+      { nichtKmuMitIss tage with kmuStatus := .kmu }
+    let reinStationaerNichtKmu (tage : Nat) : ZahlungsaufschubFall :=
+      { nichtKmuMitIss tage with anbieterBietetIssFernabsatzAn := false }
     let dritterKreditgeber : ZahlungsaufschubFall :=
-      { kmuOnline 10 with dritterBietetKredit := true }
-    zahlungsaufschubAusgenommen lesart (grossOnline 14) = .ja ∧
-    zahlungsaufschubAusgenommen lesart (grossOnline 15) = .nein ∧
-    zahlungsaufschubAusgenommen lesart (kmuOnline 50) = .ja ∧
-    zahlungsaufschubAusgenommen lesart (kmuOnline 51) = .nein ∧
-    zahlungsaufschubAusgenommen lesart (stationaerNichtKmu 50) = .ja ∧
-    zahlungsaufschubAusgenommen lesart (stationaerNichtKmu 51) = .nein ∧
+      { kmuMitIss 10 with dritterBietetKredit := true }
+    zahlungsaufschubAusgenommen lesart (nichtKmuMitIss 14) = .ja ∧
+    zahlungsaufschubAusgenommen lesart (nichtKmuMitIss 15) = .nein ∧
+    zahlungsaufschubAusgenommen lesart (kmuMitIss 50) = .ja ∧
+    zahlungsaufschubAusgenommen lesart (kmuMitIss 51) = .nein ∧
+    zahlungsaufschubAusgenommen lesart (reinStationaerNichtKmu 50) = .ja ∧
+    zahlungsaufschubAusgenommen lesart (reinStationaerNichtKmu 51) = .nein ∧
     zahlungsaufschubAusgenommen lesart dritterKreditgeber = .nein := by
   cases lesart <;> decide
 
 /-- Textasymmetrie beim Forderungskauf (Factoring) in Art. 2 Abs. 2 Buchst. h UAbs. 1 vs. UAbs. 2:
-    * Bei Nicht-KMU im Online-Fernabsatz (UAbs. 2 Ziff. i) schließt der Forderungserwerb eines
-      Dritten die Ausnahme in **beiden** Lesarten zwingend aus (`.nein`, also CCD2 anwendbar).
-    * Bei KMU oder stationären Nicht-KMU (UAbs. 1 Ziff. i) fehlt die Klausel „noch erwirbt ein
-      Dritter ein Zahlungsanspruch“: nach strengem Wortlaut bleibt die 50-Tage-Ausnahme bestehen
-      (`.ja`), nach der Umgehungslesart über Art. 43 Abs. 2 bleibt das Ergebnis `.offen`. -/
+    * Bei Nicht-KMU mit ISS-Fernabsatzangebot (UAbs. 2 Ziff. i — anbieterbezogen inkl. stationärer
+      Omnichannel-Verkäufe) schließt der Forderungserwerb eines Dritten die Ausnahme in **beiden**
+      Lesarten zwingend aus (`.nein`, also CCD2 anwendbar).
+    * Bei KMU oder rein stationären Nicht-KMU ohne ISS-Fernabsatzangebot (UAbs. 1 Ziff. i) fehlt
+      die Klausel „noch erwirbt ein Dritter ein Zahlungsanspruch“: nach strengem Wortlaut bleibt
+      die 50-Tage-Ausnahme bestehen (`.ja`), nach der Umgehungslesart über Art. 43 Abs. 2 bleibt
+      das Ergebnis `.offen`. -/
 theorem bnpl_forderungskauf_asymmetrie_abs2h :
-    let factoringGrossOnline : ZahlungsaufschubFall :=
+    let factoringNichtKmuMitIss : ZahlungsaufschubFall :=
       { anbieterIstLieferant := true
         dritterBietetKredit := false
         dritterErwirbtZahlungsanspruch := true
         zinsUndGebuehrenfreiMitBegrenztenVerzugskosten := some true
         zahlungsfristTage := 14
         kmuStatus := .nichtKmu
-        dienstInformationsgesellschaftFernabsatz := true }
-    let factoringKmuOnline : ZahlungsaufschubFall :=
-      { factoringGrossOnline with kmuStatus := .kmu, zahlungsfristTage := 30 }
-    zahlungsaufschubAusgenommen .wortlautOhneForderungskaufKlausel factoringGrossOnline = .nein ∧
-    zahlungsaufschubAusgenommen .umgehungsverbotArt43Abs2 factoringGrossOnline = .nein ∧
-    zahlungsaufschubAusgenommen .wortlautOhneForderungskaufKlausel factoringKmuOnline = .ja ∧
-    zahlungsaufschubAusgenommen .umgehungsverbotArt43Abs2 factoringKmuOnline = .offen := by
+        anbieterBietetIssFernabsatzAn := true }
+    let factoringKmuMitIss : ZahlungsaufschubFall :=
+      { factoringNichtKmuMitIss with kmuStatus := .kmu, zahlungsfristTage := 30 }
+    zahlungsaufschubAusgenommen .wortlautOhneForderungskaufKlausel factoringNichtKmuMitIss = .nein ∧
+    zahlungsaufschubAusgenommen .umgehungsverbotArt43Abs2 factoringNichtKmuMitIss = .nein ∧
+    zahlungsaufschubAusgenommen .wortlautOhneForderungskaufKlausel factoringKmuMitIss = .ja ∧
+    zahlungsaufschubAusgenommen .umgehungsverbotArt43Abs2 factoringKmuMitIss = .offen := by
   decide
 
 /-- Exakte 40- vs. 41-Tage-Grenze für die mitgliedstaatliche Ausnahme bei Debitkarten mit
     Zahlungsaufschub (Art. 2 Abs. 5) sowie Teilregime für Überschreitungen (Art. 2 Abs. 4). -/
-theorem debitkarte_40_vs_41_tage_und_ueberschreitung (lesart : LesartForderungskaufAbs2h) :
-    pruefeAnwendungsbereich lesart
+theorem debitkarte_40_vs_41_tage_und_ueberschreitung
+    (lesartStichtag : LesartStichtag20261120)
+    (lesart : LesartForderungskaufAbs2h) :
+    pruefeAnwendungsbereich lesartStichtag lesart
       (basisKredit 1500 (.debitkarteZahlungsaufschub true 40 (some true) true)) = .ausgenommen ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       (basisKredit 1500 (.debitkarteZahlungsaufschub true 41 (some true) true)) = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       (basisKredit 1500 (.debitkarteZahlungsaufschub true 40 (some true) false)) = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich lesartStichtag lesart
       (basisKredit 500 .ueberschreitung) = .teilAnwendungUeberschreitung := by
-  cases lesart <;> decide
+  cases lesartStichtag <;> cases lesart <;> decide
 
-/-- Stichtag 20. November 2026 und Übergangsasymmetrie nach Art. 2 Abs. 2 Buchst. l & Art. 47:
-    * Am 19. 11. 2026 geschlossener befristeter Vertrag verbleibt vollständig unter RL 2008/48/EG.
-    * Am 19. 11. 2026 bestehender unbefristeter Vertrag unterliegt ab 20. 11. 2026 partiell CCD2:
-      Art. 24 Abs. 3–4 (30-Tage-Frist und 12-Monats-Ratenzahlung bei Überziehungsmöglichkeit) gilt,
-      Art. 25 Abs. 4–5 (entsprechende Rechte bei Überschreitung) sowie Art. 31 und 35 gelten **nicht**!
-    * Am 20. 11. 2026 geschlossener Vertrag unterliegt voll der CCD2. -/
+/-- Stichtag **20. November 2026** (`20261120`), exakte Lesartendivergenz zwischen Art. 2 Abs. 2
+    Buchst. l / Art. 47 UAbs. 2 („am 20. November 2026 bestehen“) und Art. 48 Abs. 1 UAbs. 2
+    („ab dem 20. November 2026“) sowie abgeleiteter Katalog für unbefristete Altverträge:
+    * `20261119`: in **beiden** Stichtagslesarten Altvertrag (`.altvertragFortgeltung2008` bzw.
+      `.altvertragUnbefristetTeilGeltungCCD2`).
+    * `20261120`: exakte Divergenz — `.vollAnwendbar` unter `bestehendVorTagesbeginn` vs.
+      `.altvertragFortgeltung2008` unter `bestehendEinschliesslichStichtag`!
+    * `20261121`: in **beiden** Stichtagslesarten Neurecht (`.vollAnwendbar`).
+    * Unbefristete Altverträge (aus `katalogArt47UAbs3` abgeleitet): Art. 24 Abs. 3–4 und Art. 25
+      Abs. 1 Satz 2 & Abs. 2 gelten, Art. 25 Abs. 4–5, Art. 31 und Art. 35 gelten **nicht**! -/
 theorem stichtag_20261120_und_altvertrag_asymmetrie_art47 (lesart : LesartForderungskaufAbs2h) :
-    pruefeAnwendungsbereich lesart
+    -- 19. 11. 2026: immer Altvertrag (beide Lesarten)
+    pruefeAnwendungsbereich .bestehendVorTagesbeginn lesart
       { basisKredit 5000 .regelKredit with abschlussdatum := 20261119, istUnbefristet := false }
       = .altvertragFortgeltung2008 ∧
-    pruefeAnwendungsbereich lesart
+    pruefeAnwendungsbereich .bestehendEinschliesslichStichtag lesart
+      { basisKredit 5000 .regelKredit with abschlussdatum := 20261119, istUnbefristet := false }
+      = .altvertragFortgeltung2008 ∧
+    pruefeAnwendungsbereich .bestehendVorTagesbeginn lesart
       { basisKredit 5000 .ueberziehungsmoeglichkeit with
         abschlussdatum := 20261119, istUnbefristet := true }
       = .altvertragUnbefristetTeilGeltungCCD2 ∧
-    pruefeAnwendungsbereich lesart
+    -- 20. 11. 2026: exakte Lesartendivergenz zwischen Art. 47 UAbs. 2 und Art. 48 Abs. 1 UAbs. 2
+    pruefeAnwendungsbereich .bestehendVorTagesbeginn lesart
       { basisKredit 5000 .regelKredit with abschlussdatum := 20261120, istUnbefristet := false }
       = .vollAnwendbar ∧
+    pruefeAnwendungsbereich .bestehendEinschliesslichStichtag lesart
+      { basisKredit 5000 .regelKredit with abschlussdatum := 20261120, istUnbefristet := false }
+      = .altvertragFortgeltung2008 ∧
+    -- 21. 11. 2026: immer Neurecht (beide Lesarten)
+    pruefeAnwendungsbereich .bestehendVorTagesbeginn lesart
+      { basisKredit 5000 .regelKredit with abschlussdatum := 20261121, istUnbefristet := false }
+      = .vollAnwendbar ∧
+    pruefeAnwendungsbereich .bestehendEinschliesslichStichtag lesart
+      { basisKredit 5000 .regelKredit with abschlussdatum := 20261121, istUnbefristet := false }
+      = .vollAnwendbar ∧
+    -- Abgeleiteter Katalog Art. 47 UAbs. 3
+    katalogArt47UAbs3.Nodup ∧
+    altvertragUnbefristetGiltCCD2Norm .art23_sollzinssatz = true ∧
     altvertragUnbefristetGiltCCD2Norm .art24_abs3_4_kuendigungRatenzahlung = true ∧
     altvertragUnbefristetGiltCCD2Norm .art25_abs1s2_abs2_ueberschreitungInfo = true ∧
     altvertragUnbefristetGiltCCD2Norm .art25_abs4_5_kuendigungRatenzahlung = false ∧
+    altvertragUnbefristetGiltCCD2Norm .art28_unbefristeteKuendigung = true ∧
+    altvertragUnbefristetGiltCCD2Norm .art39_forderungsabtretung = true ∧
     altvertragUnbefristetGiltCCD2Norm .art31_zinsobergrenzen = false ∧
     altvertragUnbefristetGiltCCD2Norm .art35_nachsicht = false := by
   cases lesart <;> decide
+
+/-- Vorrang sachlicher Bereichsausnahmen (Art. 2 Abs. 2 Buchst. a–k) vor dem Übergangsrecht
+    (Art. 47) sowie korrekte Abgrenzung der RL-2008/48/EG-Fortgeltung:
+    * Ein bestehender unbefristeter **grundpfandrechtlich besicherter Immobilienkredit** (Buchst. a)
+      oder ein unbefristeter Kredit > 100 000 EUR ohne Renovierungszweck (Buchst. c) ist
+      `.ausgenommen` und wird **niemals** Art. 23, 24, 25, 28 oder 39 CCD2 unterworfen.
+    * Befristete Altverträge außerhalb des Anwendungsbereichs der RL 2008/48/EG (`150 EUR < 200`,
+      `85 000 EUR > 75 000`, zins- und gebührenfrei, oder sonstige 2008/48-Ausnahme) liefern
+      `.altvertragNationalOhneRL2008_48` statt `.altvertragFortgeltung2008`; unbefristete solche
+      Altverträge liefern `.altvertragUnbefristetNurTeilGeltungCCD2`; ungeklärte 2008/48-Erfassung
+      liefert ehrlich `.offen`. -/
+theorem altvertrag_ausnahmen_vorrang_und_rl2008_48_grenzen
+    (lesartStichtag : LesartStichtag20261120)
+    (lesart : LesartForderungskaufAbs2h) :
+    -- Sachliche Ausnahmen schlagen Art. 47 UAbs. 3 auch bei unbefristeten Altverträgen!
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 50000 .regelKredit with
+        abschlussdatum := 20261119, istUnbefristet := true, immobilienbesichert := true }
+      = .ausgenommen ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 150000 .regelKredit with
+        abschlussdatum := 20261119, istUnbefristet := true }
+      = .ausgenommen ∧
+    -- Keine Fortgeltung der RL 2008/48/EG bei Altverträgen außerhalb ihres Anwendungsbereichs
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 150 .regelKredit with abschlussdatum := 20261119, istUnbefristet := false }
+      = .altvertragNationalOhneRL2008_48 ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 85000 .regelKredit with abschlussdatum := 20261119, istUnbefristet := false }
+      = .altvertragNationalOhneRL2008_48 ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 5000 .regelKredit with
+        abschlussdatum := 20261119, istUnbefristet := false, zinsUndGebuehrenfrei := true }
+      = .altvertragNationalOhneRL2008_48 ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 5000 .ueberziehungsmoeglichkeit with
+        abschlussdatum := 20261119, istUnbefristet := true,
+        vorherVonRL2008_48Erfasst := some false }
+      = .altvertragUnbefristetNurTeilGeltungCCD2 ∧
+    pruefeAnwendungsbereich lesartStichtag lesart
+      { basisKredit 5000 .regelKredit with
+        abschlussdatum := 20261119, istUnbefristet := false,
+        vorherVonRL2008_48Erfasst := none }
+      = .offen := by
+  cases lesartStichtag <;> cases lesart <;> decide
 
 /-- Brücke zu VRRL Art. 15 Abs. 1 und anderen Altverweisen auf RL 2008/48/EG:
     Art. 47 UAbs. 4 i. V. m. Anhang IV leitet Verweise auf Art. 15 RL 2008/48/EG (verbundene
@@ -882,9 +1098,13 @@ theorem verweisumleitung_vrrl_art15_auf_ccd2_art27 :
 
 /-- Miet- und Leasingverträge mit Kaufoption werden unter CCD2 erfasst; reine Miet- oder Leasingverträge
     ohne Kaufpflicht oder Kaufoption bleiben ausgenommen (Art. 2 Abs. 2 Buchst. g). -/
-theorem miet_leasing_kaufoption_art2_2_g (lesart : LesartForderungskaufAbs2h) :
-    pruefeAnwendungsbereich lesart (basisKredit 25000 (.mietOderLeasing true)) = .vollAnwendbar ∧
-    pruefeAnwendungsbereich lesart (basisKredit 25000 (.mietOderLeasing false)) = .ausgenommen := by
-  cases lesart <;> decide
+theorem miet_leasing_kaufoption_art2_2_g
+    (lesartStichtag : LesartStichtag20261120)
+    (lesart : LesartForderungskaufAbs2h) :
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 25000 (.mietOderLeasing true)) =
+      .vollAnwendbar ∧
+    pruefeAnwendungsbereich lesartStichtag lesart (basisKredit 25000 (.mietOderLeasing false)) =
+      .ausgenommen := by
+  cases lesartStichtag <;> cases lesart <;> decide
 
 end EuLawLean.Verbraucherkredit

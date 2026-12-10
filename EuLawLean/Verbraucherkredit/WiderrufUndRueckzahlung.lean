@@ -8,34 +8,53 @@ Rechtsakt: Richtlinie (EU) 2023/2225 des Europäischen Parlaments und des Rates 
 vom 30. 10. 2023 einschließlich Berichtigung ABl. L 90798 vom 22. 9. 2026 (`02023L2225-20231030`;
 Erwägungsgründe aus Erstfassung `32023L2225`).
 
-System- und Quellenhinweise (`02023L2225-20231030`):
-* **Art. 26 Abs. 2 vs. VRRL Art. 16b Abs. 1 UAbs. 3 vs. VRRL Art. 10 Abs. 1**: Art. 26 Abs. 2
-  Satz 1 begrenzt das Widerrufsrecht bei fehlenden Vertragsbedingungen oder Art.-20/21-Informationen
-  auf **12 Monate und 14 Tage** nach Vertragsschluss, nimmt aber in Satz 2 den Fall aus, dass der
-  Verbraucher nicht gemäß Art. 21 Abs. 1 UAbs. 1 Buchst. p über sein Widerrufsrecht belehrt wurde
-  („ewiges Widerrufsrecht“ — spiegelbildlich zu VRRL Art. 16b Abs. 1 UAbs. 3 Satz 2 bei
-  Fernabsatz-Finanzdienstleistungen, im scharfen Kontrast zu VRRL Art. 10 Abs. 1 bei allgemeinen
-  Fernabsatz- und Außergeschäftsraumverträgen).
-* **Art. 26 Abs. 7**: Verweist noch auf Art. 6 und 7 der RL 2002/65/EG, obwohl diese Richtlinie
-  durch RL (EU) 2023/2673 bereits mit Wirkung vom **19. Juni 2026** (fünf Monate vor dem
+System- und Quellenhinweise (`02023L2225-20231030` und `02011L0083-20260927`):
+* **Art. 26 Abs. 2 vs. RL 2008/48/EG (*Volkswagen Bank*, *BMW Bank*) vs. VRRL Art. 16b Abs. 1
+  UAbs. 3 & Abs. 2 Buchst. c**:
+  - Art. 26 Abs. 2 Satz 1 begrenzt das Widerrufsrecht bei Neuverträgen ab 20. 11. 2026 im Falle
+    fehlender Vertragsbedingungen oder Art.-20/21-Informationen hart auf **12 Monate und 14 Tage**
+    nach Vertragsschluss (anders als Art. 14 RL 2008/48/EG für Altverträge, wo nach EuGH
+    *Volkswagen Bank* C-33/20 u. a. keine Höchstfrist bestand). Satz 2 nimmt jedoch den Fall aus,
+    dass der Verbraucher nicht gemäß Art. 21 Abs. 1 UAbs. 1 Buchst. p über sein Widerrufsrecht
+    belehrt wurde (spiegelbildlich zu VRRL Art. 16b Abs. 1 UAbs. 3 Satz 2; im Gegensatz zu VRRL
+    Art. 10 Abs. 1 bei allgemeinen Fernabsatz- und AGV-Verträgen).
+  - **Vollständige beiderseitige Erfüllung (*BMW Bank* C-38/21 vs. VRRL Art. 16b Abs. 2 Buchst. c)**:
+    In EuGH *BMW Bank* (C-38/21 u. a., Urteil vom 21. 12. 2023 zu Art. 14 RL 2008/48/EG) hat der
+    Gerichtshof klargestellt, dass (1) **vor vollständiger Erfüllung** der Einwand des
+    **Rechtsmissbrauchs** bzw. der Verwirkung gegen die späte Ausübung des Widerrufsrechts
+    **ausgeschlossen** ist, (2) das Widerrufsrecht jedoch nach **vollständiger Erfüllung des
+    Kreditvertrags durch beide Parteien** nicht mehr ausgeübt werden kann. Anders als **VRRL
+    Art. 16b Abs. 2 Buchst. c** (ausdrückliche gesetzliche Ausnahme bei auf ausdrückliches
+    Verlangen des Verbrauchers beiderseits voll erfülltem Vertrag) enthält **CCD2 Art. 26** keine
+    geschriebene Erfüllungsausnahme; die Übertragbarkeit von *BMW Bank* auf CCD2 Art. 26 wird
+    daher explizit über `LesartVollstaendigeErfuellungArt26` und `vertragVollstaendigErfuellt :
+    Option Bool` abgebildet (kein unbedingtes `.ja` an Tag 2000 bei ungeklärter Erfüllung!).
+* **Veraltete Verweise auf die aufgehobene RL 2002/65/EG (Art. 10 Abs. 7, Art. 11 Abs. 6 und
+  Art. 26 Abs. 7 sowie Art. 10 Abs. 1–2, Art. 11 Abs. 1)**: Alle diese Normen der CCD2 verweisen
+  weiterhin auf die RL 2002/65/EG (Fernabsatz von Finanzdienstleistungen), obwohl diese durch
+  **Art. 3 RL (EU) 2023/2673** bereits mit Wirkung vom **19. Juni 2026** (fünf Monate vor dem
   Geltungsbeginn der CCD2 am 20. 11. 2026) aufgehoben und in Kapitel IIIa der VRRL 2011/83/EU
-  (Art. 16a–16e) überführt wurde; materiell greift der Sektorvorrang des VRRL Art. 16b Abs. 6.
-* **Art. 44 Abs. 2 (Sanktionen bei CPC-Verstößen nach Art. 21 VO (EU) 2017/2394)**: Anders als im
-  ursprünglichen Kommissionsvorschlag (COM(2021) 347 final) und anders als in der Omnibus-Richtlinie
-  (EU) 2019/2161 (z. B. VRRL Art. 24 Abs. 3–4 mit 4 % Jahresumsatz bzw. 2 Mio. EUR Mindesthöchst-
-  betrag) enthält der verabschiedete **Art. 44 Abs. 2 RL (EU) 2023/2225 keine unionsweite
-  4-%-Umsatz- oder 2-Mio.-EUR-Mindesthöchstgrenze**, sondern verlangt lediglich die Möglichkeit
-  wirksamer, verhältnismäßiger und abschreckender Geldbußen im Verwaltungs- oder Gerichtsverfahren.
+  (Art. 16a–16e) überführt wurde; Verweise gelten nach Art. 3 RL (EU) 2023/2673 als Verweise auf
+  VRRL 2011/83/EU, und für das Widerrufsrecht greift materiell der Sektorvorrang des **VRRL
+  Art. 16b Abs. 6**.
+* **Art. 44 Abs. 2 vs. VRRL Art. 24 Abs. 3–4 (Sanktionen bei CPC-Verstößen nach Art. 21 VO (EU)
+  2017/2394)**: Anders als im ursprünglichen Kommissionsvorschlag (COM(2021) 347 final) und anders
+  als in der Omnibus-Richtlinie (EU) 2019/2161 (**VRRL Art. 24 Abs. 3–4** mit 4 % Jahresumsatz bzw.
+  2 Mio. EUR Mindesthöchstbetrag) verlangt der verabschiedete **Art. 44 Abs. 2 RL (EU) 2023/2225**
+  lediglich die Möglichkeit wirksamer, verhältnismäßiger und abschreckender Geldbußen im
+  Verwaltungs- oder Gerichtsverfahren ohne unionsweite 4-%- oder 2-Mio.-EUR-Mindesthöchstgrenze.
 
 Modelliert:
 * **Art. 26 Abs. 1–3, 5–8**: 14-Kalendertage-Widerrufsrecht ohne Angabe von Gründen, Fristbeginn
   ab Vertragsschluss oder späterem Erhalt der Vertragsbedingungen und Art.-20/21-Informationen,
   Absendung wahrt Frist; harte Höchstfrist **12 Monate und 14 Tage** bei fehlenden Informationen
   mit Gegenausnahme für fehlende Widerrufsbelehrung nach Art. 21 Abs. 1 UAbs. 1 Buchst. p;
-  Verlängerung bei verbundenem Warenkauf mit längerem Rückgaberecht (> 14 Tage, Abs. 3);
-  30-Kalendertage-Rückzahlungsfrist für Kapital und vereinbarte Sollzinsen (Abs. 5);
-  automatische Lösung von Nebenleistungen (Abs. 6); Verdrängung allgemeiner Fernabsatz-
-  Finanzdienstleistungsregeln (Abs. 7) und mitgliedstaatliche Notar-Ausnahme (Abs. 8).
+  ausdrückliche Prüfung der vollständigen beiderseitigen Erfüllung (`vertragVollstaendigErfuellt`,
+  `LesartVollstaendigeErfuellungArt26`); Verlängerung bei verbundenem Warenkauf mit längerem
+  Rückgaberecht (> 14 Tage, Abs. 3); 30-Kalendertage-Rückzahlungsfrist für Kapital und vereinbarte
+  Sollzinsen (Abs. 5); automatische Lösung von Nebenleistungen (Abs. 6); Verdrängung allgemeiner
+  Fernabsatz-Finanzdienstleistungsregeln (Abs. 7 i. V. m. VRRL Art. 16b Abs. 6) und
+  mitgliedstaatliche Notar-Ausnahme (Abs. 8).
 * **Art. 27 Abs. 1–2**: Verbundene Kreditverträge — automatischer Durchgriff bei Ausübung eines
   unionsrechtlichen Widerrufsrechts für den Waren- oder Dienstleistungsvertrag (Abs. 1) sowie
   subsidiärer Einwendungsdurchgriff gegen den Kreditgeber bei Nicht-, Teil- oder Schlechterfüllung
@@ -44,24 +63,50 @@ Modelliert:
   ermäßigung einschließlich laufzeitunabhängiger Kreditgeberkosten (*Lexitor*-Kodifizierung,
   C-383/18, i. V. m. ErwG 70 zur Abgrenzung direkt an Dritte gezahlter laufzeitunabhängiger
   Steuern/Entgelte); Entschädigungs-Obergrenzen **1 %** bei Restlaufzeit > 1 Jahr vs. **0,5 %**
-  bei Restlaufzeit ≤ 1 Jahr (exakt über Kreuzmultiplikation ohne Rundungsfehler geprüft);
-  Entschädigungsausschluss (Abs. 3: Restschuldversicherung, Überziehungsmöglichkeit, kein fester
-  Sollzinssatz); mitgliedstaatliche Befreiungsschwelle **≤ 10 000 EUR binnen 12 Monaten** (Abs. 4
-  Buchst. a); Verlustnachweis-Ausnahme (Abs. 4 Buchst. b) sowie absolute Deckelung auf den
-  ersparten Zinsbetrag (Abs. 5).
+  bei Restlaufzeit ≤ 1 Jahr (exakt über Kreuzmultiplikation ohne Rundungsfehler geprüft, mit
+  parametrisierter Schaltjahr-Abhängigkeit `tageProJahr` `365` vs. `366`); Entschädigungsausschluss
+  (Abs. 3: Restschuldversicherung, Überziehungsmöglichkeit, kein fester Sollzinssatz);
+  **centgenaue** mitgliedstaatliche Befreiungsschwelle **≤ 1 000 000 Cent (10 000,00 EUR) binnen
+  12 Monaten** (Abs. 4 Buchst. a — kein Abrunden von `10 000,01 EUR` unter die Schwelle, und bei
+  unionsrechtswidrig hoher MS-Schwelle `> 10 000 EUR` bleiben Beträge `≤ 1 000 000` Cent eindeutig
+  entschädigungsfrei statt `.offen`!); Verlustnachweis-Ausnahme (Abs. 4 Buchst. b) sowie absolute
+  Deckelung auf den ersparten Zinsbetrag (Abs. 5).
 * **Art. 31 Abs. 1–4**: Pflicht der Mitgliedstaaten zur Einführung wirksamer Maßnahmen gegen
   übermäßig hohe Sollzinssätze, effektive Jahreszinssätze oder Gesamtkosten („wie etwa
   Obergrenzen“) ohne EU-weit einheitliche numerische Obergrenze, fakultative Gebührenverbote
   (Abs. 2) sowie Berichtsstichtage (2026, 2027, 2029).
 * **Art. 44 Abs. 1–3**: Wirksame, verhältnismäßige und abschreckende Sanktionen; zwingende
   Geldbußenmöglichkeit im Verwaltungs- oder Gerichtsverfahren bei CPC-Verstößen nach Art. 21
-  VO (EU) 2017/2394 (ohne 4-%- oder 2-Mio.-EUR-Mindesthöchstbetrag) sowie Veröffentlichungsvorbehalt
-  für Verwaltungssanktionen (Finanzmarktstabilität und Verhältnismäßigkeit).
+  VO (EU) 2017/2394 im direkten Strukturvergleich zu VRRL Art. 24 Abs. 3–4 (4 % / 2 Mio. EUR)
+  sowie Veröffentlichungsvorbehalt für Verwaltungssanktionen (Finanzmarktstabilität und
+  Verhältnismäßigkeit).
+
+Lesarten:
+* `LesartVollstaendigeErfuellungArt26`: Zur Auswirkung einer vollständigen beiderseitigen
+  Vertragserfüllung vor Ausübung des Widerrufsrechts nach CCD2 Art. 26 (insbesondere bei
+  fehlender Widerrufsbelehrung nach Art. 26 Abs. 2 Satz 2):
+  - `bmwBankUebertragung`: Überträgt EuGH *BMW Bank* (C-38/21 u. a. zu RL 2008/48/EG) auf CCD2
+    Art. 26 — nach vollständiger beiderseitiger Erfüllung erlischt das Widerrufsrecht (`.nein`).
+  - `wortlautOhneAusnahmeWieVrrl16b2c`: Folgt dem Wortlaut von CCD2 Art. 26, der (im Gegensatz zu
+    VRRL Art. 16b Abs. 2 Buchst. c) keine gesetzliche Erfüllungsausnahme nennt — nach
+    vollständiger Erfüllung bleibt das Ergebnis bis zu einer EuGH-Klärung für CCD2 `.offen`.
+
+Abgrenzungs- und Modellhinweise zu Art. 29:
+* **Freigrenze (Cliff) vs. Freibetrag (marginal) oberhalb von 10 000 EUR (Art. 29 Abs. 4 Buchst. a)**:
+  Der Wortlaut („wenn der Betrag der vorzeitigen Rückzahlung den im nationalen Recht vorgesehenen
+  Schwellenwert überschreitet“) erlaubt nationalen Umsetzungen, bei Überschreiten der Schwelle
+  entweder den gesamten Rückzahlungsbetrag (Freigrenze / Cliff) oder nur den die Schwelle
+  übersteigenden Teil (Freibetrag / Excess-only) als Bemessungsgrundlage heranzuziehen; das
+  Modell prüft die 1-%- bzw. 0,5-%-Grenze auf dem übergebenen `vorzeitigZurueckgezahltCent`
+  (Freigrenzen-Lesart; bei einer nationalen Freibetrags-Lesart ist der übersteigende Betrag als
+  Bemessungsgrundlage zu übergeben).
+* **Schaltjahr-Abhängigkeit (`tageProJahr`)**: Die Grenze „ein Jahr überschreitet“ in Art. 29
+  Abs. 2 UAbs. 2 (1 % vs. 0,5 %) hängt kalendarisch von Schaltjahren ab (`365` Tage im Normaljahr
+  vs. `366` Tage im Schaltjahr) und wird deshalb explizit über `tageProJahr` parametrisiert.
 
 Nicht modelliert:
-* Exakte kalendarische Fristberechnung für Schaltjahre, Monatslängen und Feiertage nach
-  VO (EWG, Euratom) Nr. 1182/71: 12 Monate und 1 Jahr werden parametrisiert (`tageProZwoelfMonate`
-  bzw. `tageProJahr`, Standardbeispiel `365` Tage).
+* Exakte kalendarische Fristberechnung für Monatslängen und Feiertage nach VO (EWG, Euratom)
+  Nr. 1182/71 (`tageProZwoelfMonate` und `tageProJahr` werden parametrisiert übergeben).
 * Historische Verkürzungsoption nach Art. 26 Abs. 4 (bestehendes nationales Recht vom 19. 11. 2023),
   nationale Ausführungsfristen (Art. 26 Abs. 9), nationale Gesamtschuldnerhaftung (Art. 27 Abs. 3)
   sowie die mathematische Effektivzinsformel (Art. 30 und Anhang III).
@@ -81,8 +126,10 @@ def widerrufsfristKalendertage : Nat := 14
 def widerrufRueckzahlungsfristTage : Nat := 30
 
 /-- Höchstzulässige mitgliedstaatliche Befreiungsschwelle für vorzeitige Rückzahlungen innerhalb
-    eines Zwölfmonatszeitraums nach Art. 29 Abs. 4 Buchst. a: 10 000 EUR. -/
-def vorzeitigeRueckzahlungSchwelleMaxEur : Nat := 10000
+    eines Zwölfmonatszeitraums nach Art. 29 Abs. 4 Buchst. a in Eurocent:
+    10 000,00 EUR = 1 000 000 Cent (centgenau, damit z. B. 10 000,01 EUR = 1 000 001 Cent
+    nicht durch Ganzzahldivision unter die Schwelle abgerundet wird!). -/
+def vorzeitigeRueckzahlungSchwelleMaxCent : Nat := 1000000
 
 /-- Berichtspflicht der Mitgliedstaaten zu Art.-31-Maßnahmen und Mitteilungsfrist zu Art. 44:
     20. November 2026. -/
@@ -94,7 +141,26 @@ def veroeffentlichungKommissionArt31 : DatumZahl := 20271120
 /-- EBA-Evaluierungsbericht nach Art. 31 Abs. 4: 20. November 2029. -/
 def berichtEbaArt31 : DatumZahl := 20291120
 
-/-! ## Wörtliche Zitate (`02023L2225-20231030` und `32023L2225` für Erwägungsgründe) -/
+/-! ## Wörtliche Zitate (`02023L2225-20231030`, `32023L2225` und `02011L0083-20260927`) -/
+
+def art10_7 : Zitat := zitat "02023L2225-20231030" "Art. 10 Abs. 7"
+  "Bei fernmündlicher Kommunikation im Sinne von Artikel 3 Absatz 3 der Richtlinie 2002/65/EG \
+  muss abweichend von Absatz 5 des vorliegenden Artikels die nach Artikel 3 Absatz 3 Buchstabe b \
+  zweiter Gedankenstrich der genannten Richtlinie zur Verfügung zu stellende Beschreibung der \
+  Hauptmerkmale der Finanzdienstleistung zumindest die in Absatz 3 des vorliegenden Artikels \
+  vorgesehenen Angaben enthalten. In diesem Fall stellt der Kreditgeber und gegebenenfalls der \
+  Kreditvermittler dem Verbraucher das Formular „Europäische Standardinformationen für \
+  Verbraucherkredite“ auf einem dauerhaften Datenträger unverzüglich nach Abschluss des \
+  Kreditvertrags zur Verfügung."
+
+def art11_6 : Zitat := zitat "02023L2225-20231030" "Art. 11 Abs. 6"
+  "Bei fernmündlicher Kommunikation im Sinne von Artikel 3 Absatz 3 der Richtlinie 2002/65/EG \
+  muss abweichend von Absatz 4 des vorliegenden Artikels die nach Artikel 3 Absatz 3 Buchstabe b \
+  zweiter Gedankenstrich der genannten Richtlinie zur Verfügung zu stellende Beschreibung der \
+  Hauptmerkmale der Finanzdienstleistung zumindest die in Absatz 2 des vorliegenden Artikels \
+  vorgesehenen Angaben enthalten. In diesem Fall stellt der Kreditgeber und gegebenenfalls der \
+  Kreditvermittler dem Verbraucher das Formular „Europäische Informationen für Verbraucherkredite“ \
+  auf einem dauerhaften Datenträger unverzüglich nach Abschluss des Kreditvertrags zur Verfügung."
 
 def art26_1 : Zitat := zitat "02023L2225-20231030" "Art. 26 Abs. 1"
   "Die Mitgliedstaaten stellen sicher, dass der Verbraucher den Kreditvertrag innerhalb einer Frist \
@@ -263,7 +329,49 @@ def erwg91_cpc_geldbusse : Zitat := zitat "32023L2225" "ErwG 91"
   Durchsetzungsmaßnahmen gemäß der Verordnung (EU) 2017/2394 des Europäischen Parlaments und des \
   Rates (19) sind, sollten Geldbußen als Sanktionselement für solche Verstöße eingeführt werden."
 
+def vrrl_art16b_2_c : Zitat := zitat "02011L0083-20260927" "Art. 16b Abs. 2 Buchst. c"
+  "Verträge, die auf ausdrückliches Verlangen des Verbrauchers von beiden Seiten bereits voll \
+  erfüllt sind, bevor der Verbraucher sein Widerrufsrecht ausübt."
+
+def vrrl_art16b_6 : Zitat := zitat "02011L0083-20260927" "Art. 16b Abs. 6"
+  "Enthält ein anderer Unionsrechtsakt, der spezifische Finanzdienstleistungen regelt, \
+  Vorschriften über das Widerrufsrecht, so gelten für diese spezifischen Finanzdienstleistungen \
+  nur die Vorschriften über das Widerrufsrecht in dem genannten Unionsrechtsakt, sofern in dem \
+  anderen Unionsrechtsakt nichts anderes bestimmt ist."
+
+def vrrl_art24_3 : Zitat := zitat "02011L0083-20260927" "Art. 24 Abs. 3"
+  "Die Mitgliedstaaten stellen sicher, dass im Rahmen der Verhängung von Sanktionen nach Artikel \
+  21 der Verordnung (EU) 2017/2394 entweder Geldbußen im Verwaltungsverfahren verhängt werden \
+  können oder gerichtliche Verfahren zur Verhängung einer Geldbuße eingeleitet werden können oder \
+  beides erfolgen kann, wobei sich der Höchstbetrag solcher Geldbußen auf mindestens 4 % des \
+  Jahresumsatzes des Unternehmers in dem (den) betreffenden Mitgliedstaat(en) beläuft."
+
+def vrrl_art24_4 : Zitat := zitat "02011L0083-20260927" "Art. 24 Abs. 4"
+  "Für den Fall, dass eine Geldbuße gemäß Absatz 3 zu verhängen ist, jedoch keine Informationen \
+  über den Jahresumsatz des Unternehmers verfügbar sind, sehen die Mitgliedstaaten die Möglichkeit \
+  der Verhängung von Geldbußen mit einem Höchstbetrag von mindestens 2 Mio. EUR vor."
+
 /-! ## Widerrufsrecht (Art. 26) -/
+
+/-- Auslegungslesarten zur Auswirkung einer **vollständigen beiderseitigen Vertragserfüllung**
+    vor Ausübung des Widerrufsrechts nach Art. 26 RL (EU) 2023/2225:
+    * Hintergrund: In EuGH *BMW Bank* (verb. Rs. C-38/21, C-47/21, C-232/21, Urteil vom
+      21. 12. 2023 zu Art. 14 RL 2008/48/EG) hat der Gerichtshof (1) **vor** vollständiger
+      Erfüllung den Einwand des **Rechtsmissbrauchs** bzw. der Verwirkung ausdrücklich
+      **ausgeschlossen**, (2) jedoch entschieden, dass das Widerrufsrecht nach **vollständiger
+      Erfüllung des Kreditvertrags durch beide Parteien** nicht mehr ausgeübt werden kann.
+    * Kontrast zu VRRL Art. 16b Abs. 2 Buchst. c: Dort ist der Ausschluss nach beiderseitiger
+      Vollerfüllung auf ausdrückliches Verlangen des Verbrauchers gesetzlich verankert — in CCD2
+      Art. 26 fehlt eine entsprechende geschriebene Ausnahme. -/
+inductive LesartVollstaendigeErfuellungArt26 where
+  /-- Überträgt die *BMW-Bank*-Rechtsprechung (C-38/21) auf CCD2 Art. 26: Nach vollständiger
+      beiderseitiger Vertragserfüllung erlischt das Widerrufsrecht (`.nein`). -/
+  | bmwBankUebertragung
+  /-- Strenger Wortlaut von CCD2 Art. 26 (keine ausdrückliche Ausnahme wie VRRL Art. 16b Abs. 2
+      Buchst. c): Bei beiderseitiger Vollerfüllung bleibt das Ergebnis bis zur Klärung durch den
+      EuGH für CCD2 `.offen`. -/
+  | wortlautOhneAusnahmeWieVrrl16b2c
+deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung des Widerrufsrechts nach Art. 26 Abs. 1–3 und 8.
     Tag 0 = Tag des Vertragsschlusses. Keine versteckten Standardwerte. -/
@@ -277,7 +385,7 @@ structure WiderrufFall where
   belehrtUeberWiderrufsrecht : Bool
   /-- Absendetag der Widerrufsmitteilung ab Vertragsschluss (Art. 26 Abs. 1 UAbs. 3). -/
   absendeTagAbVertragsschluss : Nat
-  /-- Länge von 12 Monaten in Tagen (parametrisiert, z. B. `365`). -/
+  /-- Länge von 12 Monaten in Tagen (parametrisiert, z. B. `365` im Normaljahr, `366` im Schaltjahr). -/
   tageProZwoelfMonate : Nat
   /-- Handelt es sich um einen verbundenen Warenkauf-Kreditvertrag mit einem vertraglichen
       Rückgaberecht > 14 Tage mit vollständiger Rückerstattung (Art. 26 Abs. 3)?
@@ -286,42 +394,65 @@ structure WiderrufFall where
   /-- Greift eine mitgliedstaatliche Notar-Ausnahme nach Art. 26 Abs. 8 (Notarpflicht +
       notarielle Bestätigung der Wahrung der Art. 10, 11, 20 und 21)? -/
   notarAusnahmeAbs8AktivUndBestaetigt : Bool
+  /-- Wurde der Kreditvertrag bereits vor Ausübung des Widerrufsrechts von beiden Parteien
+      vollständig erfüllt (EuGH *BMW Bank* C-38/21 vs. VRRL Art. 16b Abs. 2 Buchst. c)?
+      Kein versteckter positiver Standardwert: `none` liefert `.offen`, sofern das Widerrufsrecht
+      nicht ohnehin bereits aus Frist- oder Notargründen `.nein` ist! -/
+  vertragVollstaendigErfuellt : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Berechnet die maßgebliche Basis-Widerrufsfrist nach Art. 26 Abs. 1 und Abs. 3. -/
 def basisWiderrufsdauerArt26 (f : WiderrufFall) : Nat :=
   max widerrufsfristKalendertage f.verbundenerWarenkaufRueckgaberechtTage
 
-/-- Besteht am `absendeTagAbVertragsschluss` ein fristgerechtes Widerrufsrecht nach Art. 26 Abs. 1–3
-    und 8?
+/-- Besteht am `absendeTagAbVertragsschluss` ein fristgerechtes und nicht durch vollständige
+    Erfüllung ausgeschlossenes Widerrufsrecht nach Art. 26 Abs. 1–3 und 8?
     * Notar-Ausnahme (Abs. 8) schließt Abs. 1–6 aus (`.nein`).
     * Fehlende Widerrufsbelehrung nach Art. 21 Abs. 1 UAbs. 1 Buchst. p (Abs. 2 Satz 2): die
-      Ausschlussfrist „12 Monate und 14 Tage“ gilt **nicht** → unbefristetes Widerrufsrecht (`.ja`).
-    * Belehrt, aber übrige Art.-20/21-Informationen fehlen (Abs. 2 Satz 1): harte Ausschlussfrist
-      `tageProZwoelfMonate + 14` Tage nach Vertragsschluss.
-    * Belehrt und alle Art.-20/21-Informationen am `infoErhaltTag` erhalten: Frist läuft
-      `basisWiderrufsdauerArt26` Tage ab `infoErhaltTag` (aber gedeckelt durch Abs. 2 Satz 1,
-      falls die Nachlieferung erst nach Ablauf der 12-Monats-und-14-Tage-Frist lag, sofern kein
-      längeres Art.-26-Abs.-3-Rückgaberecht besteht). -/
-def widerrufFristgerechtArt26 (f : WiderrufFall) : Ergebnis :=
+      Ausschlussfrist „12 Monate und 14 Tage“ gilt **nicht** (im Gegensatz zu Satz 1 für sonstige
+      fehlende Art.-20/21-Informationen, und anders als unter RL 2008/48/EG / *Volkswagen Bank*
+      C-33/20, wo auch für sonstige Pflichtangaben keine Höchstfrist galt).
+    * **Vor vollständiger Erfüllung** (`vertragVollstaendigErfuellt = some false`): fristwahrende
+      Ausübung ergibt `.ja` (EuGH *BMW Bank* C-38/21 schließt den Rechtsmissbrauchseinwand vor
+      Vollerfüllung ausdrücklich aus!).
+    * **Nach vollständiger beiderseitiger Erfüllung** (`vertragVollstaendigErfuellt = some true`):
+      `.nein` unter `.bmwBankUebertragung`, `.offen` unter `.wortlautOhneAusnahmeWieVrrl16b2c`.
+    * **Bei ungeklärter Erfüllung** (`vertragVollstaendigErfuellt = none`): ehrlich `.offen`
+      (statt unbedingtem `.ja` an Tag 2000!), sofern nicht bereits Fristablauf oder Notar-Ausnahme
+      zwingend `.nein` ergeben. -/
+def widerrufFristgerechtArt26
+    (lesartErfuellung : LesartVollstaendigeErfuellungArt26)
+    (f : WiderrufFall) : Ergebnis :=
   if f.notarAusnahmeAbs8AktivUndBestaetigt then
     .nein
-  else if !f.belehrtUeberWiderrufsrecht then
-    -- Art. 26 Abs. 2 Satz 2: Ausschlussfrist greift nicht (parallel zu VRRL Art. 16b Abs. 1 UAbs. 3 S. 2)
-    .ja
   else
-    let dauer := basisWiderrufsdauerArt26 f
-    let absolutEnde := f.tageProZwoelfMonate + widerrufsfristKalendertage
-    if !f.alleArt20_21InfosErhalten then
-      if f.absendeTagAbVertragsschluss ≤ max absolutEnde dauer then .ja else .nein
-    else
-      let normalEnde := f.infoErhaltTag + dauer
-      let fristEnde :=
-        if f.verbundenerWarenkaufRueckgaberechtTage > widerrufsfristKalendertage then
-          normalEnde
+    let fristGewahrt : Bool :=
+      if !f.belehrtUeberWiderrufsrecht then
+        -- Art. 26 Abs. 2 Satz 2: Ausschlussfrist greift nicht (parallel zu VRRL Art. 16b Abs. 1 UAbs. 3 S. 2)
+        true
+      else
+        let dauer := basisWiderrufsdauerArt26 f
+        let absolutEnde := f.tageProZwoelfMonate + widerrufsfristKalendertage
+        if !f.alleArt20_21InfosErhalten then
+          f.absendeTagAbVertragsschluss ≤ max absolutEnde dauer
         else
-          min normalEnde absolutEnde
-      if f.absendeTagAbVertragsschluss ≤ fristEnde then .ja else .nein
+          let normalEnde := f.infoErhaltTag + dauer
+          let fristEnde :=
+            if f.verbundenerWarenkaufRueckgaberechtTage > widerrufsfristKalendertage then
+              normalEnde
+            else
+              min normalEnde absolutEnde
+          f.absendeTagAbVertragsschluss ≤ fristEnde
+    if !fristGewahrt then
+      .nein
+    else
+      match f.vertragVollstaendigErfuellt with
+      | some false => .ja
+      | some true =>
+        match lesartErfuellung with
+        | .bmwBankUebertragung => .nein
+        | .wortlautOhneAusnahmeWieVrrl16b2c => .offen
+      | none => .offen
 
 /-- Ist die Rückzahlung des Kapitals nebst vereinbarten Sollzinsen nach Widerruf fristgerecht
     gemäß Art. 26 Abs. 5 UAbs. 1 Buchst. b (spätestens binnen 30 Kalendertagen nach Absendung)? -/
@@ -379,16 +510,28 @@ def inErmaessigungEinbezogenArt29Abs1 : KostenkategorieLexitor → Bool
   | .direktAnDrittenGezahltLaufzeitunabhaengig => false
 
 /-- Sachverhalt einer vorzeitigen Rückzahlung zur Prüfung der Entschädigung des Kreditgebers
-    nach Art. 29 Abs. 2–5. Beträge für die Prozentprüfung in Cent, Schwellenwert in vollen EUR. -/
+    nach Art. 29 Abs. 2–5. Sämtliche Beträge (einschließlich der 10 000-EUR-Schwelle aus Abs. 4
+    Buchst. a) werden exakt in **Eurocent** abgebildet, sodass keine Abrundung von Centbeträgen
+    oberhalb von `10 000,00 EUR` (`1 000 000` Cent) unter die Schwelle auftreten kann.
+    * **Freigrenze (Cliff) vs. Freibetrag (marginal)**: Art. 29 Abs. 4 Buchst. a erlaubt
+      Entschädigungen, „wenn der Betrag der vorzeitigen Rückzahlung den im nationalen Recht
+      vorgesehenen Schwellenwert überschreitet“. Das Modell prüft die 1-%- bzw. 0,5-%-Grenze auf
+      `vorzeitigZurueckgezahltCent` (Freigrenzen-Lesart); bei einer nationalen Freibetrags-Lesart
+      (nur der `10 000 EUR` übersteigende Teil) ist der überschießende Teilbetrag als
+      `vorzeitigZurueckgezahltCent` zu übergeben.
+    * **Schaltjahr-Abhängigkeit (`tageProJahr`)**: Die Einjahresgrenze in Art. 29 Abs. 2 UAbs. 2
+      (`restlaufzeitTage > tageProJahr`: 1 % vs. 0,5 %) hängt von Schaltjahren (`365` vs. `366`
+      Tage) ab und wird ausdrücklich über `tageProJahr` parametrisiert. -/
 structure VorzeitigeRueckzahlungFall where
-  /-- Vorzeitig zurückgezahlter Kreditbetrag in Cent. -/
+  /-- Vorzeitig zurückgezahlter Kreditbetrag (Bemessungsgrundlage) in Eurocent. -/
   vorzeitigZurueckgezahltCent : Nat
-  /-- Kumulierter vorzeitig zurückgezahlter Betrag innerhalb eines Zwölfmonatszeitraums in EUR
-      (für die mitgliedstaatliche Befreiungsschwelle nach Art. 29 Abs. 4 Buchst. a). -/
-  kumuliert12MonateEur : Nat
+  /-- Kumulierter vorzeitig zurückgezahlter Betrag innerhalb eines Zwölfmonatszeitraums in
+      **Eurocent** (für die mitgliedstaatliche Befreiungsschwelle nach Art. 29 Abs. 4 Buchst. a;
+      Höchstschwelle `1 000 000` Cent = `10 000,00 EUR`). -/
+  kumuliert12MonateCent : Nat
   /-- Restlaufzeit zwischen vorzeitiger Rückzahlung und vereinbartem Vertragsende in Tagen. -/
   restlaufzeitTage : Nat
-  /-- Tage pro Jahr (parametrisiert, z. B. `365`). -/
+  /-- Tage pro Jahr (parametrisiert: `365` im Normaljahr, `366` im Schaltjahr). -/
   tageProJahr : Nat
   /-- Zinsbetrag in Cent, den der Verbraucher bis zum vereinbarten Vertragsende noch bezahlt hätte
       (absolute Deckelung nach Art. 29 Abs. 5). -/
@@ -399,9 +542,10 @@ structure VorzeitigeRueckzahlungFall where
   rueckzahlungAusVersicherung : Bool
   /-- Handelt es sich um eine Überziehungsmöglichkeit (Art. 29 Abs. 3 Buchst. b)? -/
   istUeberziehungsmoeglichkeit : Bool
-  /-- Mitgliedstaatlicher Befreiungsschwellenwert nach Art. 29 Abs. 4 Buchst. a in EUR
-      (`none` = MS hat keine Befreiungsschwelle vorgesehen; zulässig nur `≤ 10 000`). -/
-  msSchwellenwertEur : Option Nat
+  /-- Mitgliedstaatlicher Befreiungsschwellenwert nach Art. 29 Abs. 4 Buchst. a in **Eurocent**
+      (`none` = MS hat keine Befreiungsschwelle vorgesehen; unionsrechtskonform nur
+      `≤ 1 000 000` Cent = `10 000,00 EUR`). -/
+  msSchwellenwertCent : Option Nat
   /-- Hat der Mitgliedstaat die Verlustnachweis-Ausnahme nach Art. 29 Abs. 4 Buchst. b eingeführt? -/
   msHoehererVerlustErlaubt : Bool
   /-- Tatsächlich entstandener und nachgewiesener Verlust des Kreditgebers in Cent (relevant für
@@ -411,12 +555,20 @@ structure VorzeitigeRueckzahlungFall where
   angemessenUndObjektivGerechtfertigt : Option Bool
 deriving DecidableEq, Repr
 
-/-- Ist eine mitgliedstaatliche Befreiungsschwelle nach Art. 29 Abs. 4 Buchst. a zulässig (≤ 10 000 EUR)? -/
-def msSchwelleZulaessigArt29Abs4a (schwelleEur : Nat) : Bool :=
-  schwelleEur ≤ vorzeitigeRueckzahlungSchwelleMaxEur
+/-- Ist eine mitgliedstaatliche Befreiungsschwelle nach Art. 29 Abs. 4 Buchst. a (in Eurocent)
+    unionsrechtskonform (`≤ 1 000 000` Cent = `10 000,00 EUR`)? -/
+def msSchwelleZulaessigArt29Abs4a (schwelleCent : Nat) : Bool :=
+  schwelleCent ≤ vorzeitigeRueckzahlungSchwelleMaxCent
 
-/-- Prüft exakt ohne Rundungsfehler (über Kreuzmultiplikation), ob eine vom Kreditgeber geforderte
-    Entschädigung `geforderteCent` nach Art. 29 Abs. 2–5 zulässig ist. -/
+/-- Prüft exakt ohne Rundungsfehler (in Eurocent über Kreuzmultiplikation), ob eine vom Kreditgeber
+    geforderte Entschädigung `geforderteCent` nach Art. 29 Abs. 2–5 zulässig ist.
+    Besonderheit bei unionsrechtswidrig hoher nationaler Schwelle (`s > 1 000 000` Cent):
+    * Beträge `≤ 1 000 000` Cent (`10 000,00 EUR`) liegen sowohl unter der unionsrechtlichen
+      Höchstgrenze als auch unter der nationalen Schwelle und bleiben daher **eindeutig
+      entschädigungsfrei** (`.nein` bei `geforderteCent > 0`, `.ja` bei `0`), **nicht** `.offen`!
+    * Beträge `> s` überschreiten auch die überhöhte nationale Schwelle → reguläre Prüfung.
+    * Nur das Konfliktband `1 000 000 < kumuliert12MonateCent ≤ s` liefert ehrlich `.offen`
+      (Umsetzungsverstoß ohne umgekehrte horizontale Richtlinienwirkung zulasten des Verbrauchers). -/
 def entschaedigungZulaessigArt29
     (f : VorzeitigeRueckzahlungFall)
     (geforderteCent : Nat) : Ergebnis :=
@@ -430,17 +582,22 @@ def entschaedigungZulaessigArt29
   else if geforderteCent > f.ersparteZinsenCent then
     .nein
   else
-    -- Art. 29 Abs. 4 Buchst. a: MS-Befreiungsschwelle (≤ 10 000 EUR binnen 12 Monaten)
+    -- Art. 29 Abs. 4 Buchst. a: MS-Befreiungsschwelle (≤ 1 000 000 Cent = 10 000,00 EUR binnen 12 Monaten)
     let unterSchwelle : Ergebnis :=
-      match f.msSchwellenwertEur with
+      match f.msSchwellenwertCent with
       | none => .nein
       | some s =>
-        if s > vorzeitigeRueckzahlungSchwelleMaxEur then
-          .offen
-        else if f.kumuliert12MonateEur ≤ s then
+        if s ≤ vorzeitigeRueckzahlungSchwelleMaxCent then
+          if f.kumuliert12MonateCent ≤ s then .ja else .nein
+        else if f.kumuliert12MonateCent ≤ vorzeitigeRueckzahlungSchwelleMaxCent then
+          -- Bis einschließlich 10 000,00 EUR auch bei überhöhter MS-Schwelle eindeutig befreit!
           .ja
-        else
+        else if f.kumuliert12MonateCent > s then
+          -- Auch überhöhte MS-Schwelle überschritten → reguläre Entschädigungsprüfung.
           .nein
+        else
+          -- Konfliktband 10 000,01 EUR .. s: Umsetzungsverstoß ohne umgekehrte Direktwirkung → .offen.
+          .offen
     match unterSchwelle with
     | .ja => .nein
     | .offen => .offen
@@ -497,15 +654,10 @@ def zinsbegrenzungEingehaltenArt31 (z : ZinsbegrenzungFall) : Ergebnis :=
     | none => .offen
     | some cap => if z.effektiverJahreszinsBp ≤ cap then .ja else .nein
 
-/-! ## Sanktionen (Art. 44) und Kontrast zu Omnibus-CPC-Mindesthöchstgrenzen -/
+/-! ## Sanktionen (Art. 44) im Strukturvergleich zu VRRL Art. 24 Abs. 3–4 -/
 
-/-- Enthält Art. 44 Abs. 2 RL (EU) 2023/2225 eine unionsweite 4-%-Jahresumsatz- bzw.
-    2-Mio.-EUR-Mindesthöchstgrenze für CPC-Verstöße (anders als VRRL Art. 24 Abs. 3–4)?
-    Nein — diese Vorgabe aus dem Kommissionsvorschlag wurde in der verabschiedeten CCD2 gestrichen. -/
-def art44EnthaeltVierProzentUntergrenze : Bool := false
-
-/-- Sachverhalt zur Prüfung der Richtlinienkonformität nationaler Sanktionsvorschriften und einer
-    Sanktionsveröffentlichung nach Art. 44 Abs. 1–3. -/
+/-- Sachverhalt zur Prüfung der Richtlinienkonformität nationaler Sanktionsvorschriften nach
+    CCD2 Art. 44 Abs. 1–2 im direkten Strukturvergleich zu VRRL Art. 24 Abs. 3–4. -/
 structure SanktionenFallArt44 where
   /-- Sind die nationalen Sanktionen wirksam, verhältnismäßig und abschreckend (Art. 44 Abs. 1)? -/
   wirksamVerhaeltnismaessigAbschreckend : Option Bool
@@ -514,11 +666,27 @@ structure SanktionenFallArt44 where
   cpcGeldbusseVerwaltungsverfahren : Bool
   /-- Oder können hierfür gerichtliche Verfahren zur Verhängung von Geldbußen eingeleitet werden? -/
   cpcGeldbusseGerichtsverfahren : Bool
+  /-- Sieht das nationale Recht für CPC-Geldbußen eine Mindesthöchstgrenze von mindestens 4 %
+      des Jahresumsatzes (bzw. 2 Mio. EUR bei fehlenden Umsatzangaben) vor?
+      Für **VRRL Art. 24 Abs. 3–4** zwingend erforderlich, für **CCD2 Art. 44 Abs. 2** hingegen
+      **nicht** vorgeschrieben (Streichung gegenüber dem Kommissionsvorschlag COM(2021) 347)! -/
+  mindesthoechstbetragVierProzentOderZweiMioEur : Bool
 deriving DecidableEq, Repr
 
-/-- Prüft die Konformität eines nationalen Sanktionsrahmens mit Art. 44 Abs. 1–2. -/
+/-- Prüft die Konformität eines nationalen Sanktionsrahmens mit **CCD2 Art. 44 Abs. 1–2**
+    (verlangt CPC-Geldbußenmöglichkeit, aber keine 4-%- oder 2-Mio.-EUR-Mindesthöchstgrenze). -/
 def sanktionsrahmenKonformArt44 (s : SanktionenFallArt44) : Ergebnis :=
   if !s.cpcGeldbusseVerwaltungsverfahren && !s.cpcGeldbusseGerichtsverfahren then
+    .nein
+  else
+    optionBoolZuErgebnis s.wirksamVerhaeltnismaessigAbschreckend
+
+/-- Kontrastprüfung nach **VRRL Art. 24 Abs. 1, 3 und 4** (Omnibus-Standard): verlangt für
+    denselben nationalen CPC-Sanktionsrahmen zusätzlich die unionsweite Mindesthöchstgrenze von
+    4 % Jahresumsatz bzw. 2 Mio. EUR. -/
+def sanktionsrahmenKonformVrrlArt24Abs3_4 (s : SanktionenFallArt44) : Ergebnis :=
+  if (!s.cpcGeldbusseVerwaltungsverfahren && !s.cpcGeldbusseGerichtsverfahren) ||
+     !s.mindesthoechstbetragVierProzentOderZweiMioEur then
     .nein
   else
     optionBoolZuErgebnis s.wirksamVerhaeltnismaessigAbschreckend
@@ -535,7 +703,8 @@ def sanktionVeroeffentlichungZulaessigArt44Abs3
 
 /-! ## Beispiele und Grenzfall-Theoreme -/
 
-/-- Basis-Widerrufsfall (Verbraucher belehrt, Infos am Vertragsschlusstag erhalten). -/
+/-- Basis-Widerrufsfall (Verbraucher belehrt, Infos am Vertragsschlusstag erhalten, Vertrag
+    noch nicht vollständig erfüllt). -/
 private def basisWiderruf (absendeTag : Nat) : WiderrufFall where
   alleArt20_21InfosErhalten := true
   infoErhaltTag := 0
@@ -544,42 +713,64 @@ private def basisWiderruf (absendeTag : Nat) : WiderrufFall where
   tageProZwoelfMonate := 365
   verbundenerWarenkaufRueckgaberechtTage := 0
   notarAusnahmeAbs8AktivUndBestaetigt := false
+  vertragVollstaendigErfuellt := some false
 
 /-- Exakte 14- vs. 15-Tage-Widerrufsfrist (Art. 26 Abs. 1), spätere Informationserteilung,
     Verlängerung bei verbundenem Warenkauf mit 30-Tage-Rückgaberecht (Art. 26 Abs. 3) sowie
     30- vs. 31-Tage-Rückzahlungsfrist (Art. 26 Abs. 5). -/
-theorem widerruf_14_vs_15_tage_und_rueckgabe_art26 :
-    widerrufFristgerechtArt26 (basisWiderruf 14) = .ja ∧
-    widerrufFristgerechtArt26 (basisWiderruf 15) = .nein ∧
-    widerrufFristgerechtArt26 { basisWiderruf 24 with infoErhaltTag := 10 } = .ja ∧
-    widerrufFristgerechtArt26 { basisWiderruf 25 with infoErhaltTag := 10 } = .nein ∧
-    widerrufFristgerechtArt26
+theorem widerruf_14_vs_15_tage_und_rueckgabe_art26
+    (lesartErfuellung : LesartVollstaendigeErfuellungArt26) :
+    widerrufFristgerechtArt26 lesartErfuellung (basisWiderruf 14) = .ja ∧
+    widerrufFristgerechtArt26 lesartErfuellung (basisWiderruf 15) = .nein ∧
+    widerrufFristgerechtArt26 lesartErfuellung { basisWiderruf 24 with infoErhaltTag := 10 } = .ja ∧
+    widerrufFristgerechtArt26 lesartErfuellung { basisWiderruf 25 with infoErhaltTag := 10 } = .nein ∧
+    widerrufFristgerechtArt26 lesartErfuellung
       { basisWiderruf 30 with verbundenerWarenkaufRueckgaberechtTage := 30 } = .ja ∧
-    widerrufFristgerechtArt26
+    widerrufFristgerechtArt26 lesartErfuellung
       { basisWiderruf 31 with verbundenerWarenkaufRueckgaberechtTage := 30 } = .nein ∧
     widerrufRueckzahlungFristgerechtArt26Abs5 30 = true ∧
     widerrufRueckzahlungFristgerechtArt26Abs5 31 = false := by
-  decide
+  cases lesartErfuellung <;> decide
 
-/-- Exakte **12-Monate-plus-14-Tage-Ausschlussfrist** vs. **„ewiges Widerrufsrecht“** bei
-    unterlassener Widerrufsbelehrung (Art. 26 Abs. 2 Satz 1 vs. Satz 2; parallel zu VRRL
-    Art. 16b Abs. 1 UAbs. 3):
-    * Mit Widerrufsbelehrung, aber fehlenden sonstigen Art.-20/21-Informationen: Tag `379` (= 365+14)
-      noch fristgerecht (`.ja`), Tag `380` endgültig erloschen (`.nein`).
-    * Ohne Widerrufsbelehrung nach Art. 21 Abs. 1 UAbs. 1 Buchst. p: selbst an Tag `380` und
-      Tag `2000` bleibt das Widerrufsrecht offen (`.ja`). -/
+/-- Exakte **12-Monate-plus-14-Tage-Ausschlussfrist** vs. fehlende Widerrufsbelehrung (Art. 26
+    Abs. 2 Satz 1 vs. Satz 2) samt **vollständiger Erfüllung (*BMW Bank* C-38/21 vs. VRRL Art. 16b
+    Abs. 2 Buchst. c)**:
+    * Mit Widerrufsbelehrung, aber fehlenden sonstigen Art.-20/21-Informationen (harte CCD2-Grenze
+      im Kontrast zu Altverträgen unter RL 2008/48/EG / *Volkswagen Bank* C-33/20): Tag `379`
+      (= 365+14, nicht voll erfüllt) `.ja`, Tag `380` endgültig `.nein` (selbst bei ungeklärter
+      Erfüllung `none`).
+    * Ohne Widerrufsbelehrung nach Art. 21 Abs. 1 UAbs. 1 Buchst. p an Tag `2000`:
+      - Noch nicht vollständig erfüllt (`some false`): `.ja` (EuGH *BMW Bank* schließt den
+        Rechtsmissbrauchseinwand vor Vollerfüllung aus!).
+      - Vollständig erfüllt (`some true`): `.nein` unter `.bmwBankUebertragung` vs. `.offen` unter
+        `.wortlautOhneAusnahmeWieVrrl16b2c` (fehlende geschriebene Ausnahme in CCD2 Art. 26).
+      - Erfüllungsstatus ungeklärt (`none`): ehrlich `.offen` statt unbedingtem `.ja`! -/
 theorem widerruf_12m_plus_14d_hart_vs_unbelehrt_ewig :
-    widerrufFristgerechtArt26
+    widerrufFristgerechtArt26 .bmwBankUebertragung
       { basisWiderruf 379 with alleArt20_21InfosErhalten := false } = .ja ∧
-    widerrufFristgerechtArt26
-      { basisWiderruf 380 with alleArt20_21InfosErhalten := false } = .nein ∧
-    widerrufFristgerechtArt26
+    widerrufFristgerechtArt26 .bmwBankUebertragung
       { basisWiderruf 380 with
-        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false } = .ja ∧
-    widerrufFristgerechtArt26
+        alleArt20_21InfosErhalten := false, vertragVollstaendigErfuellt := none } = .nein ∧
+    -- Unbelehrt an Tag 2000, Vertrag läuft noch (some false): .ja in beiden Lesarten
+    widerrufFristgerechtArt26 .bmwBankUebertragung
       { basisWiderruf 2000 with
-        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false } = .ja ∧
-    widerrufFristgerechtArt26
+        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false,
+        vertragVollstaendigErfuellt := some false } = .ja ∧
+    -- Unbelehrt an Tag 2000, Vertrag bereits beiderseits voll erfüllt (some true): Lesartendivergenz!
+    widerrufFristgerechtArt26 .bmwBankUebertragung
+      { basisWiderruf 2000 with
+        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false,
+        vertragVollstaendigErfuellt := some true } = .nein ∧
+    widerrufFristgerechtArt26 .wortlautOhneAusnahmeWieVrrl16b2c
+      { basisWiderruf 2000 with
+        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false,
+        vertragVollstaendigErfuellt := some true } = .offen ∧
+    -- Unbelehrt an Tag 2000, Erfüllungsstatus unbekannt (none): ehrlich .offen!
+    widerrufFristgerechtArt26 .bmwBankUebertragung
+      { basisWiderruf 2000 with
+        alleArt20_21InfosErhalten := false, belehrtUeberWiderrufsrecht := false,
+        vertragVollstaendigErfuellt := none } = .offen ∧
+    widerrufFristgerechtArt26 .bmwBankUebertragung
       { basisWiderruf 5 with notarAusnahmeAbs8AktivUndBestaetigt := true } = .nein := by
   decide
 
@@ -613,33 +804,41 @@ theorem art29_lexitor_kostenkategorien :
     inErmaessigungEinbezogenArt29Abs1 .direktAnDrittenGezahltLaufzeitunabhaengig = false := by
   decide
 
-/-- Basis-Fall für vorzeitige Rückzahlung (20 000 EUR = 2 000 000 Cent, fester Sollzinssatz). -/
+/-- Basis-Fall für vorzeitige Rückzahlung (20 000,00 EUR = 2 000 000 Cent, fester Sollzinssatz). -/
 private def basisVorzeitig (restlaufzeitTage : Nat) : VorzeitigeRueckzahlungFall where
   vorzeitigZurueckgezahltCent := 2000000
-  kumuliert12MonateEur := 20000
+  kumuliert12MonateCent := 2000000
   restlaufzeitTage := restlaufzeitTage
   tageProJahr := 365
   ersparteZinsenCent := 100000
   festerSollzinssatz := true
   rueckzahlungAusVersicherung := false
   istUeberziehungsmoeglichkeit := false
-  msSchwellenwertEur := none
+  msSchwellenwertCent := none
   msHoehererVerlustErlaubt := false
   nachgewiesenerVerlustCent := none
   angemessenUndObjektivGerechtfertigt := some true
 
-/-- Exakte Entschädigungs-Obergrenzen nach Art. 29 Abs. 2, 3, 4 Buchst. b und Abs. 5:
-    * Restlaufzeit `366` Tage (> 1 Jahr): 1 % = `20 000` Cent zulässig, `20 001` Cent unzulässig.
-    * Restlaufzeit `365` Tage (≤ 1 Jahr): 0,5 % = `10 000` Cent zulässig, `10 001` Cent unzulässig.
+/-- Exakte Entschädigungs-Obergrenzen nach Art. 29 Abs. 2, 3, 4 Buchst. b und Abs. 5 einschließlich
+    **Schaltjahr-Abhängigkeit (`tageProJahr = 365` vs. `366`)**:
+    * Normaljahr (`tageProJahr = 365`): Restlaufzeit `366` Tage (> 1 Jahr) → 1 % (`20 000` Cent)
+      zulässig, `20 001` Cent unzulässig; `365` Tage (≤ 1 Jahr) → 0,5 % (`10 000` Cent) zulässig,
+      `10 001` Cent unzulässig.
+    * Schaltjahr (`tageProJahr = 366`): Restlaufzeit `366` Tage (≤ 1 Jahr!) → noch 0,5 % (`10 001`
+      Cent unzulässig); erst `367` Tage (> 1 Jahr) → 1 % (`20 000` Cent zulässig).
     * Art. 29 Abs. 5 Zinsdeckel: begrenzt die Entschädigung sogar bei nachgewiesenem höherem
       Verlust nach Art. 29 Abs. 4 Buchst. b auf `ersparteZinsenCent`.
-    * Art. 29 Abs. 3: bei variablem Sollzinssatz oder Überziehungsmöglichkeit 0 Cent zulässig,
-      1 Cent unzulässig. -/
+    * Art. 29 Abs. 3: bei variablem Sollzinssatz 0 Cent zulässig, 1 Cent unzulässig. -/
 theorem art29_entschaedigung_1_vs_05_prozent_und_zinsdeckel :
     entschaedigungZulaessigArt29 (basisVorzeitig 366) 20000 = .ja ∧
     entschaedigungZulaessigArt29 (basisVorzeitig 366) 20001 = .nein ∧
     entschaedigungZulaessigArt29 (basisVorzeitig 365) 10000 = .ja ∧
     entschaedigungZulaessigArt29 (basisVorzeitig 365) 10001 = .nein ∧
+    -- Schaltjahr-Abhängigkeit (tageProJahr = 366): 366 Tage noch 0,5 %, erst 367 Tage 1 %!
+    entschaedigungZulaessigArt29 { basisVorzeitig 366 with tageProJahr := 366 } 10000 = .ja ∧
+    entschaedigungZulaessigArt29 { basisVorzeitig 366 with tageProJahr := 366 } 10001 = .nein ∧
+    entschaedigungZulaessigArt29 { basisVorzeitig 367 with tageProJahr := 366 } 20000 = .ja ∧
+    -- Art. 29 Abs. 5 Zinsdeckel übertrumpft Abs. 4 Buchst. b
     entschaedigungZulaessigArt29
       { basisVorzeitig 366 with
         ersparteZinsenCent := 15000
@@ -656,32 +855,72 @@ theorem art29_entschaedigung_1_vs_05_prozent_und_zinsdeckel :
       { basisVorzeitig 366 with festerSollzinssatz := false } 1 = .nein := by
   decide
 
-/-- Exakte Schwellenbefreiung **10 000 EUR vs. 10 001 EUR** innerhalb eines Zwölfmonatszeitraums
-    nach Art. 29 Abs. 4 Buchst. a:
-    * MS-Schwelle `10 000` EUR zulässig, `10 001` EUR unzulässig.
-    * Bei voll ausgeschöpfter 10 000-EUR-Schwelle ist eine Rückzahlung von `10 000` EUR
-      entschädigungsfrei (1 Cent unzulässig), während bei `10 001` EUR die 1-%-Obergrenze greift. -/
-theorem art29_schwelle_10000_vs_10001_eur :
-    msSchwelleZulaessigArt29Abs4a 10000 = true ∧
-    msSchwelleZulaessigArt29Abs4a 10001 = false ∧
+/-- Centgenaue Schwellenbefreiung **1 000 000 Cent (10 000,00 EUR) vs. 1 000 001 Cent (10 000,01 EUR)**
+    binnen 12 Monaten nach Art. 29 Abs. 4 Buchst. a sowie korrekte Behandlung unionsrechtswidrig
+    hoher nationaler Schwellen (`> 10 000 EUR`):
+    * MS-Schwelle `1 000 000` Cent zulässig, `1 000 001` Cent unzulässig.
+    * Bei MS-Schwelle `1 000 000` Cent:
+      - `1 000 000` Cent (`10 000,00 EUR`): entschädigungsfrei (`0` Cent `.ja`, `1` Cent `.nein`).
+      - `1 000 001` Cent (`10 000,01 EUR`): entschädigungsfähig (1 % = `10 000` Cent `.ja`,
+        `10 001` Cent `.nein` — kein Abrunden unter die Schwelle!).
+    * Bei unionsrechtswidrig hoher MS-Schwelle `1 500 000` Cent (`15 000,00 EUR`):
+      - `≤ 1 000 000` Cent bleibt **eindeutig entschädigungsfrei** (`1` Cent `.nein`, NICHT `.offen`!).
+      - `1 000 001` Cent im Konfliktband `10 000,01 .. 15 000,00 EUR`: ehrlich `.offen`.
+      - `1 500 001` Cent oberhalb auch der nationalen Schwelle: regulär entschädigungsfähig (`.ja`). -/
+theorem art29_schwelle_1000000_vs_1000001_cent :
+    msSchwelleZulaessigArt29Abs4a 1000000 = true ∧
+    msSchwelleZulaessigArt29Abs4a 1000001 = false ∧
+    -- Exakte Cent-Grenze 1 000 000 vs. 1 000 001 bei zulässiger 10 000-EUR-Schwelle
     entschaedigungZulaessigArt29
       { basisVorzeitig 500 with
         vorzeitigZurueckgezahltCent := 1000000
-        kumuliert12MonateEur := 10000
-        msSchwellenwertEur := some 10000 } 1 = .nein ∧
+        kumuliert12MonateCent := 1000000
+        msSchwellenwertCent := some 1000000 } 0 = .ja ∧
     entschaedigungZulaessigArt29
       { basisVorzeitig 500 with
-        vorzeitigZurueckgezahltCent := 1000100
-        kumuliert12MonateEur := 10001
-        msSchwellenwertEur := some 10000 } 10001 = .ja := by
+        vorzeitigZurueckgezahltCent := 1000000
+        kumuliert12MonateCent := 1000000
+        msSchwellenwertCent := some 1000000 } 1 = .nein ∧
+    entschaedigungZulaessigArt29
+      { basisVorzeitig 500 with
+        vorzeitigZurueckgezahltCent := 1000001
+        kumuliert12MonateCent := 1000001
+        msSchwellenwertCent := some 1000000 } 10000 = .ja ∧
+    entschaedigungZulaessigArt29
+      { basisVorzeitig 500 with
+        vorzeitigZurueckgezahltCent := 1000001
+        kumuliert12MonateCent := 1000001
+        msSchwellenwertCent := some 1000000 } 10001 = .nein ∧
+    -- Unionsrechtswidrige MS-Schwelle 15 000 EUR (1 500 000 Cent): ≤ 10 000 EUR bleibt befreit (.nein)!
+    entschaedigungZulaessigArt29
+      { basisVorzeitig 500 with
+        vorzeitigZurueckgezahltCent := 1000000
+        kumuliert12MonateCent := 1000000
+        msSchwellenwertCent := some 1500000 } 1 = .nein ∧
+    entschaedigungZulaessigArt29
+      { basisVorzeitig 500 with
+        vorzeitigZurueckgezahltCent := 1000001
+        kumuliert12MonateCent := 1000001
+        msSchwellenwertCent := some 1500000 } 1 = .offen ∧
+    entschaedigungZulaessigArt29
+      { basisVorzeitig 500 with
+        vorzeitigZurueckgezahltCent := 1500001
+        kumuliert12MonateCent := 1500001
+        msSchwellenwertCent := some 1500000 } 15000 = .ja := by
   decide
 
-/-- Zinsbegrenzung (Art. 31) und Sanktionen (Art. 44):
+/-- Zinsbegrenzung (Art. 31) und Strukturvergleich **CCD2 Art. 44 Abs. 2 vs. VRRL Art. 24 Abs. 3–4**:
     * Art. 31 verpflichtet Mitgliedstaaten zu Begrenzungsmaßnahmen, legt aber keine EU-einheitliche
       Zahl fest (ohne nationale Obergrenze `.offen`; mit nationaler Obergrenze scharfe Kante).
-    * Art. 44 Abs. 2 schreibt Geldbußen bei CPC-Verstößen nach Art. 21 VO (EU) 2017/2394 vor,
-      enthält aber (anders als VRRL Art. 24 Abs. 3–4) keine 4-%-Umsatz-Untergrenze. -/
+    * Ein nationaler CPC-Sanktionsrahmen mit wirksamen Verwaltungsbußgeldern **ohne**
+      4-%- oder 2-Mio.-EUR-Mindesthöchstbetrag genügt **CCD2 Art. 44 Abs. 1–2** (`.ja`), verletzt aber
+      **VRRL Art. 24 Abs. 3–4** (`.nein`)! -/
 theorem art31_obergrenze_und_art44_sanktionen :
+    let rahmenOhneVierProzent : SanktionenFallArt44 :=
+      { wirksamVerhaeltnismaessigAbschreckend := some true
+        cpcGeldbusseVerwaltungsverfahren := true
+        cpcGeldbusseGerichtsverfahren := false
+        mindesthoechstbetragVierProzentOderZweiMioEur := false }
     zinsbegrenzungEingehaltenArt31
       { effektiverJahreszinsBp := 2500
         nationaleObergrenzeBp := none
@@ -694,15 +933,13 @@ theorem art31_obergrenze_und_art44_sanktionen :
       { effektiverJahreszinsBp := 1801
         nationaleObergrenzeBp := some 1800
         enthaeltNationalVerboteneGebuehr := false } = .nein ∧
-    art44EnthaeltVierProzentUntergrenze = false ∧
     sanktionsrahmenKonformArt44
-      { wirksamVerhaeltnismaessigAbschreckend := some true
-        cpcGeldbusseVerwaltungsverfahren := false
-        cpcGeldbusseGerichtsverfahren := false } = .nein ∧
-    sanktionsrahmenKonformArt44
-      { wirksamVerhaeltnismaessigAbschreckend := some true
-        cpcGeldbusseVerwaltungsverfahren := true
-        cpcGeldbusseGerichtsverfahren := false } = .ja ∧
+      { rahmenOhneVierProzent with cpcGeldbusseVerwaltungsverfahren := false } = .nein ∧
+    -- Echter Strukturkontrast: ohne 4-%-/2-Mio.-EUR-Untergrenze CCD2-konform (.ja), VRRL-widrig (.nein)!
+    sanktionsrahmenKonformArt44 rahmenOhneVierProzent = .ja ∧
+    sanktionsrahmenKonformVrrlArt24Abs3_4 rahmenOhneVierProzent = .nein ∧
+    sanktionsrahmenKonformVrrlArt24Abs3_4
+      { rahmenOhneVierProzent with mindesthoechstbetragVierProzentOderZweiMioEur := true } = .ja ∧
     sanktionVeroeffentlichungZulaessigArt44Abs3 (some false) (some false) = .ja ∧
     sanktionVeroeffentlichungZulaessigArt44Abs3 (some true) (some false) = .nein := by
   decide

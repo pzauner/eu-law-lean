@@ -1,4 +1,5 @@
 import EuLawLean.Verbraucherkredit.GeltungUndAusnahmen
+import EuLawLean.DSGVO.Betroffenenrechte
 
 /-!
 # Verbraucherkreditrichtlinie (CCD2): Werbung, Kopplung, Zustimmung, Kreditwürdigkeitsprüfung und Datenbanken (Art. 7–8, 13–15, 17–19 RL (EU) 2023/2225)
@@ -6,7 +7,9 @@ import EuLawLean.Verbraucherkredit.GeltungUndAusnahmen
 Rechtsakt: Richtlinie (EU) 2023/2225 des Europäischen Parlaments und des Rates vom 18. Oktober 2023
 über Verbraucherkreditverträge und zur Aufhebung der Richtlinie 2008/48/EG, konsolidierte Fassung
 vom 30. 10. 2023 einschließlich Berichtigung ABl. L 90798 vom 22. 9. 2026 (`02023L2225-20231030`;
-Erwägungsgründe aus Erstfassung `32023L2225`).
+Erwägungsgründe aus Erstfassung `32023L2225`); Schnittstellen zur DSGVO (`02016R0679-20160504`,
+über `EuLawLean.DSGVO.Betroffenenrechte`) und zum AI Act (`02024R1689-20260727`, geändert durch
+VO (EU) 2026/1744).
 
 Systematische Einordnung wichtiger Normanker in `02023L2225-20231030`:
 * Der zwingende Standardwarnhinweis „Achtung! Kreditaufnahme kostet Geld“ steht in **Art. 8 Abs. 1**
@@ -26,41 +29,54 @@ Modelliert:
   gleichwertig, Art. 8 Abs. 1); Standardinformationspflicht bei Zins- oder Kostenangaben (Art. 8
   Abs. 2); zwingend verbotene Werbeaussagen (Art. 8 Abs. 7 Buchst. a–c: Verbesserung der
   finanziellen Situation, Irrelevanz laufender Kredite, Erhöhung von Finanzmitteln / Sparersatz /
-  Lebensstandard) sowie fakultative mitgliedstaatliche Verbote (Art. 8 Abs. 8 Buchst. a–c: leicht
-  oder schnell erhältlich, Preisnachlass abhängig von Kreditaufnahme, Schonfristen von mehr als
-  3 Monaten).
+  Lebensstandard) sowie fakultative mitgliedstaatliche Verbote (Art. 8 Abs. 8 **„unter anderem“**
+  Buchst. a–c: nicht abschließende Öffnungsklausel — unmodellierte weitergehende nationale
+  Werbeverbote werden ehrlich über `sonstigesNationalesWerbeverbotArt8Abs8 : Option Bool` abgebildet
+  und liefern bei `none` niemals ungeprüft `.ja`, sondern `.offen`!).
 * **Art. 13**: Informationspflicht bei personalisierten Angeboten auf Grundlage automatisierter
   Datenverarbeitung.
 * **Art. 14 Abs. 1–5**: Grundsätzliches Verbot von Kopplungsgeschäften bei Zulässigkeit von
   Bündelungsgeschäften (Abs. 1); mitgliedstaatliche Ausnahmen für zweckgebundene Zahlungs- oder
   Sparkonten (Abs. 2 Buchst. a–d) und verhältnismäßige kreditbezogene Versicherungspolicen unter
-  Pflicht zur bedingungsneutralen Akzeptanz gleichwertiger Drittanbieter (Abs. 3) samt
-  3-Tage-Vergleichsfrist ohne Angebotsänderung (Abs. 5, abdingbar auf ausdrücklichen Wunsch des
-  Verbrauchers); **„Recht auf Vergessenwerden“ bei onkologischen Erkrankungen** (Abs. 4: Verbot
-  der Datenverwendung für kreditbezogene Versicherungen nach höchstens **15 Jahren** ab Beendigung
-  der medizinischen Behandlung, mit mitgliedstaatlicher Festlegungsspanne `≤ 15` Jahre).
+  Pflicht zur bedingungsneutralen Akzeptanz gleichwertiger Drittanbieter (Abs. 3); **getrennt
+  davon** als verfahrensrechtliche Vorfeldpflicht die 3-Tage-Vergleichsfrist ohne Angebotsänderung
+  samt Unterrichtungsgebot (Abs. 5, abdingbar auf ausdrücklichen Wunsch des Verbrauchers);
+  **„Recht auf Vergessenwerden“ bei onkologischen Erkrankungen** (Abs. 4: Verbot der
+  Datenverwendung für kreditbezogene Versicherungen nach höchstens **15 Jahren** ab Beendigung der
+  medizinischen Behandlung, mit mitgliedstaatlicher Festlegungsspanne `≤ 15` Jahre — bei
+  unionsrechtswidrig langer nationaler Frist `> 15` Jahre und `15 ≤ Jahre < msFristJahre` ehrlich
+  `.offen` mangels horizontaler Direktwirkung von Richtlinien zwischen Privaten, EuGH
+  *Faccini Dori* C-91/92).
 * **Art. 15 Abs. 1–2 und Art. 17**: Verbot angenommener Zustimmung durch voreingestellte Optionen
   einschließlich bereits angekreuzter Kästchen (Art. 15 Abs. 1), Erfordernis einer freiwilligen,
   für den konkreten Fall, in informierter Weise und unmissverständlich abgegebenen bestätigenden
   Handlung (Art. 15 Abs. 2) sowie Verbot nicht angeforderter Kredite (Art. 17).
 * **Art. 18 Abs. 1, 3, 5–11 und Art. 19 Abs. 1–2, 4–7**:
-  - Eingehende Kreditwürdigkeitsprüfung vor Vertragsschluss (Abs. 1) und vor deutlicher Erhöhung
-    des Gesamtkreditbetrags (Abs. 10), gemeinsame Rückzahlungsfähigkeit bei Mitantragstellern
-    (Abs. 5), absolutes Verbot von Daten nach Art. 9 Abs. 1 DSGVO und aus sozialen Netzwerken
-    (Art. 18 Abs. 3 Satz 3 und 5, Art. 19 Abs. 5) sowie Verbot der ausschließlichen Stützung auf
-    die Kredithistorie (Art. 18 Abs. 11 Satz 2).
-  - **Kreditverweigerungsgrundsatz (Art. 18 Abs. 6)**: Kreditgewährung nur bei positiver Prognose
-    wahrscheinlicher Erfüllung; bei negativer Prüfung zwingendes Gewährungsverbot.
+  - Saubere **Trennung** zwischen verfahrens- und datenschutzrechtlicher Ordnungsmäßigkeit der
+    Prüfung (`pruefungsverfahrenKonformArt18Abs1_3_11`: Durchführung nach Abs. 1, absolutes Verbot
+    von Art.-9-Abs.-1-DSGVO-Daten und sozialen Netzwerken nach Art. 18 Abs. 3 Satz 3/5 und Art. 19
+    Abs. 5 sowie Verbot ausschließlicher Kredithistorien-Prüfung nach Abs. 11 Satz 2) einerseits
+    und dem materiellen **Kreditverweigerungsgrundsatz (Art. 18 Abs. 6)**
+    (`kreditgewaehrungZulaessigArt18Abs6`: Kreditgewährung nur bei positiver Prognose
+    wahrscheinlicher Erfüllung) andererseits.
   - **Bestandsschutz trotz mangelhafter Prüfung (Art. 18 Abs. 7)**: Kein nachträglicher Widerruf
     und keine nachteilige Änderung durch den Kreditgeber wegen eigener Prüfungsfehler, außer bei
     nachgewiesenem wissentlichem Vorenthalten oder Fälschen von Angaben durch den Verbraucher.
-  - **Automatisierte Kreditwürdigkeitsprüfung (Art. 18 Abs. 8–9)** mit **Brücke zu DSGVO Art. 22
-    und AI Act Anhang III Nr. 5 Buchst. b**: Greift bereits dann, wenn die Prüfung eine
-    automatisierte Verarbeitung „beinhaltet“ (also auch bei **Teilautomatisierung**, anders als
-    DSGVO Art. 22 Abs. 1 „ausschließlich automatisiert“!), und gewährt Recht auf menschliches
-    Eingreifen, klare und verständliche Erläuterung (einschließlich Logik, Risiken, Bedeutung und
-    Auswirkungen), Darlegung des eigenen Standpunkts sowie Überprüfung durch den Kreditgeber
-    (sowie nach ErwG 56 Hochrisiko-KI-Einordnung nach AI Act Anhang III Nr. 5 Buchst. b).
+  - **Automatisierte Kreditwürdigkeitsprüfung (Art. 18 Abs. 8–9)** mit direkter **Wiederverwendung
+    von `EuLawLean.DSGVO.Betroffenenrechte` (`FallArt22`, `art22EntscheidungZulaessig`)** und
+    **unabhängiger AI-Act-Schnittstelle (`02024R1689-20260727`)**:
+    * CCD2 Art. 18 Abs. 8 greift bereits dann, wenn die Prüfung eine automatisierte Verarbeitung
+      „beinhaltet“ (also bei echter Teilautomatisierung ebenso wie bei unklarem bloßem „Abnicken“ /
+      Rubber-Stamping, wo das dreiwertige DSGVO-Art.-22-Modell `.offen` liefert, und beim
+      ausschließlichen Scoring nach EuGH *SCHUFA Holding* C-634/21).
+    * Die **AI-Act-Hochrisiko-Einordnung nach Anhang III Nr. 5 Buchst. b** (ausgenommen reine
+      Finanzbetrugsaufdeckung) ist **vollständig unabhängig** von der Anwendbarkeit der CCD2;
+      Kapitel III Abschnitte 1–3 gelten für Anhang-III-Systeme nach **Art. 113 Buchst. c Ziff. i**
+      (`02024R1689-20260727` idF VO (EU) 2026/1744) erst ab dem **2. Dezember 2027** (gegenüber
+      CCD2 Art. 18 Abs. 8 ab dem **20. November 2026**). Zudem tritt das Erläuterungsrecht nach
+      **Art. 86 Abs. 3 AI Act** gegenüber dem sektoralen Unionsrecht des Art. 18 Abs. 8 Buchst. a
+      CCD2 subsidiär zurück. Hinweis: ErwG 56 CCD2 verweist historisch noch auf den
+      Kommissionsvorschlag für das KI-Gesetz.
   - **Datenbanken (Art. 19 Abs. 1–2, 4–7)**: Diskriminierungsfreier grenzüberschreitender Zugang
     für beaufsichtigte DSGVO-konforme Kreditgeber, Mindestinhalt, Ablehnungsunterrichtung
     (Abs. 6) sowie 30-Tage-Informationspflicht nach Eintragung von Zahlungsrückständen (Abs. 7
@@ -95,6 +111,12 @@ def schonfristWerbungGrenzeMonate : Nat := 3
 /-- Höchstfrist für die Unterrichtung des Verbrauchers nach Eintragung von Zahlungsrückständen in
     einer Kreditdatenbank nach Art. 19 Abs. 7 Buchst. a: 30 Tage. -/
 def datenbankRueckstandInfoMaxTage : Nat := 30
+
+/-- Geltungsbeginn von Kapitel III Abschnitte 1–3 AI Act für Hochrisiko-KI-Systeme nach Art. 6
+    Abs. 2 i. V. m. Anhang III (u. a. Anhang III Nr. 5 Buchst. b: Kreditwürdigkeitsprüfung)
+    gemäß Art. 113 Buchst. c Ziff. i VO (EU) 2024/1689 idF VO (EU) 2026/1744 (`02024R1689-20260727`):
+    2. Dezember 2027 (über ein Jahr nach CCD2-Geltungsbeginn am 20. November 2026). -/
+def geltungsbeginnAiActAnhangIII : DatumZahl := 20271202
 
 /-! ## Wörtliche Zitate (`02023L2225-20231030` und `32023L2225` für Erwägungsgründe) -/
 
@@ -298,9 +320,24 @@ def erwg56_ki_hochrisiko : Zitat := zitat "32023L2225" "ErwG 56"
   Verbraucher das Recht haben, menschliches Eingreifen seitens des Kreditgebers zu erwirken, wenn \
   die Prüfung der Kreditwürdigkeit eine automatisierte Verarbeitung beinhaltet."
 
+def aiAct_art86_3 : Zitat := zitat "02024R1689-20260727" "Art. 86 Abs. 3"
+  "Dieser Artikel gilt nur insoweit, als das Recht gemäß Absatz 1 nicht anderweitig im \
+  Unionsrecht festgelegt ist."
+
+def aiAct_art113_c_i : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. c Ziff. i"
+  "Kapitel III Abschnitte 1, 2 und 3, mit Ausnahme von Artikel 6 Absatz 5, gelten ab dem: \
+  i) 2. Dezember 2027 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 2 und Anhang III als \
+  hochriskant eingestuft sind"
+
+def aiAct_anhangIII_5b : Zitat := zitat "02024R1689-20260727" "Anhang III Nr. 5 Buchst. b"
+  "KI-Systeme, die bestimmungsgemäß für die Kreditwürdigkeitsprüfung und Bonitätsbewertung \
+  natürlicher Personen verwendet werden sollen, mit Ausnahme von KI-Systemen, die zur Aufdeckung \
+  von Finanzbetrug verwendet werden;"
+
 /-! ## Werbung und Marketing (Art. 7 und Art. 8) -/
 
-/-- Sachverhalt einer Kreditwerbung zur Prüfung nach Art. 7 und Art. 8 Abs. 1, 2, 7 und 8. -/
+/-- Sachverhalt einer Kreditwerbung zur Prüfung nach Art. 7 und Art. 8 Abs. 1, 2, 7 und 8.
+    Keine versteckten Standardwerte. -/
 structure WerbungFall where
   /-- Genügt die Werbung den Geboten der Redlichkeit, Eindeutigkeit und Nicht-Irreführung (Art. 7)? -/
   redlichEindeutigNichtIrrefuehrend : Option Bool
@@ -323,13 +360,26 @@ structure WerbungFall where
   preisnachlassAbhaengigVonKredit : Bool
   /-- Länge einer beworbenen Rückzahlungs-Schonfrist in Monaten (Art. 8 Abs. 8 Buchst. c: > 3 Monate). -/
   schonfristMonate : Nat
-  /-- Hat der Mitgliedstaat die fakultativen Verbote des Art. 8 Abs. 8 (a, b, c) umgesetzt? -/
+  /-- Hat der Mitgliedstaat die ausdrücklich genannten fakultativen Verbote des Art. 8 Abs. 8
+      (Buchst. a, b, c) umgesetzt? -/
   msVerbietetLeichtSchnell : Bool
   msVerbietetPreisnachlassKopplung : Bool
   msVerbietetLangeSchonfrist : Bool
+  /-- Greift ein sonstiges, über Buchst. a–c hinausgehendes nationales Werbeverbot nach der
+      nicht abschließenden Öffnungsklausel **„unter anderem“** in Art. 8 Abs. 8?
+      * `some true`: nationales Verbot greift → `.nein`.
+      * `some false`: nationale Rechtslage geprüft, kein weiteres Werbeverbot einschlägig.
+      * `none`: weitergehende nationale Verbote unter „unter anderem“ nicht geprüft → `.offen`
+        (verhindert ein fälschlich unbedingtes `.ja` trotz offener nationaler Verbotskompetenz!). -/
+  sonstigesNationalesWerbeverbotArt8Abs8 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Prüft die Zulässigkeit einer Kreditwerbung nach Art. 7 und Art. 8 Abs. 1, 2, 7 und 8. -/
+/-- Prüft die Zulässigkeit einer Kreditwerbung nach Art. 7 und Art. 8 Abs. 1, 2, 7 und 8
+    (einschließlich der nicht abschließenden Öffnungsklausel „unter anderem“ in Art. 8 Abs. 8).
+    Liefert nur dann `.ja`, wenn sämtliche unionsrechtlichen Mindestgebote erfüllt sind **und**
+    ein weitergehendes nationales Verbot nach Art. 8 Abs. 8 („unter anderem“) ausdrücklich
+    ausgeschlossen ist (`sonstigesNationalesWerbeverbotArt8Abs8 = some false`); bei `none`
+    lautet das Ergebnis ehrlich `.offen`. -/
 def werbungZulaessigArt7_8 (w : WerbungFall) : Ergebnis :=
   -- Zwingende Verbote und Pflichthinweise nach Art. 8 Abs. 1, 2, 7
   if !w.enthaeltStandardWarnhinweis then
@@ -339,46 +389,66 @@ def werbungZulaessigArt7_8 (w : WerbungFall) : Ergebnis :=
   else if w.suggeriertFinanzverbesserung || w.behauptetDatenbankIrrelevant ||
           w.suggeriertErsatzFuerErsparnisse then
     .nein
-  -- Fakultative mitgliedstaatliche Verbote nach Art. 8 Abs. 8
+  -- Fakultative mitgliedstaatliche Verbote nach Art. 8 Abs. 8 Buchst. a–c
   else if (w.msVerbietetLeichtSchnell && w.hebtLeichtSchnellHervor) ||
           (w.msVerbietetPreisnachlassKopplung && w.preisnachlassAbhaengigVonKredit) ||
           (w.msVerbietetLangeSchonfrist && w.schonfristMonate > schonfristWerbungGrenzeMonate) then
     .nein
   else
-    optionBoolZuErgebnis w.redlichEindeutigNichtIrrefuehrend
+    -- Art. 7 (Redlichkeit/Eindeutigkeit) kombiniert mit Art. 8 Abs. 8 („unter anderem“)
+    ergebnisUnd
+      (optionBoolZuErgebnis w.redlichEindeutigNichtIrrefuehrend)
+      (ergebnisNicht (optionBoolZuErgebnis w.sonstigesNationalesWerbeverbotArt8Abs8))
 
 /-! ## Kopplungs- und Bündelungsgeschäfte sowie Krebs-„Recht auf Vergessenwerden“ (Art. 14) -/
 
-/-- Gestaltung des Angebots einer Nebenleistung zusammen mit einem Kreditvertrag nach Art. 14. -/
+/-- Materielle Gestaltung des Angebots einer Nebenleistung zusammen mit einem Kreditvertrag nach
+    Art. 14 Abs. 1–3 (strikt getrennt von der verfahrensrechtlichen 3-Tage-Vergleichsfrist des
+    Art. 14 Abs. 5!). -/
 inductive KopplungsArt where
   /-- Kreditvertrag ist separat abschließbar (Bündelungsgeschäft, Art. 3 Nr. 16, Art. 14 Abs. 1). -/
   | buendelungsgeschaeft
   /-- Verpflichtendes Zahlungs- oder Sparkonto (Art. 14 Abs. 2 Buchst. a–d). -/
   | kopplungKonto (einzigerZweckAbs2 : Bool) (msErlaubtAbs2 : Bool)
-  /-- Verpflichtende kreditbezogene Versicherungspolice (Art. 14 Abs. 3 und 5). -/
+  /-- Verpflichtende kreditbezogene Versicherungspolice (materielle Voraussetzungen nach Art. 14
+      Abs. 3: MS-Erlaubnis, Verhältnismäßigkeit, bedingungsneutrale Akzeptanz gleichwertiger
+      Drittanbieter). Die verfahrensrechtliche 3-Tage-Vergleichsfrist des Art. 14 Abs. 5 wird
+      gesondert durch `versicherungsVergleichsfristEingehaltenArt14Abs5` geprüft! -/
   | kopplungVersicherung
       (msErlaubtAbs3 : Bool)
       (verhaeltnismaessig : Option Bool)
       (akzeptiertGleichwertigenDrittanbieterOhneAenderung : Bool)
-      (vergleichsfristTage : Nat)
-      (verbraucherWuenschtAusdruecklichFrueherenAbschluss : Bool)
   /-- Sonstige Kopplung, bei der der Kreditvertrag nicht separat abschließbar ist (Art. 14 Abs. 1). -/
   | sonstigeKopplung
 deriving DecidableEq, Repr
 
-/-- Prüft die Zulässigkeit eines Bündelungs- oder Kopplungsgeschäfts nach Art. 14 Abs. 1–3 und 5. -/
+/-- Prüft die materielle Zulässigkeit eines Bündelungs- oder Kopplungsgeschäfts nach Art. 14
+    Abs. 1–3 (entkoppelt von der verfahrensrechtlichen 3-Tage-Vergleichsfrist des Art. 14 Abs. 5). -/
 def kopplungOderBuendelungZulaessigArt14 : KopplungsArt → Ergebnis
   | .buendelungsgeschaeft => .ja
   | .sonstigeKopplung => .nein
   | .kopplungKonto zweckOk msErlaubt =>
     if zweckOk && msErlaubt then .ja else .nein
-  | .kopplungVersicherung msErlaubt verhaelt drittOk fristTage frueherWunsch =>
+  | .kopplungVersicherung msErlaubt verhaelt drittOk =>
     if !msErlaubt || !drittOk then
-      .nein
-    else if fristTage < versicherungVergleichMinTage && !frueherWunsch then
       .nein
     else
       optionBoolZuErgebnis verhaelt
+
+/-- Prüft **gesondert** vom materiellen Kopplungsverbot des Art. 14 Abs. 1–3 die
+    verfahrensrechtliche 3-Tage-Vergleichsfrist vor Abschluss einer kreditbezogenen
+    Versicherungspolice nach Art. 14 Abs. 5:
+    * Der Verbraucher muss über die Vergleichsfrist unterrichtet worden sein (`ueberFristUnterrichtet`).
+    * Entweder wurden mindestens 3 Tage ohne Änderung der Angebote eingeräumt, oder der Verbraucher
+      wünscht ausdrücklich den früheren Abschluss vor Fristablauf. -/
+def versicherungsVergleichsfristEingehaltenArt14Abs5
+    (vergleichsfristTage : Nat)
+    (ueberFristUnterrichtet : Bool)
+    (angeboteUnveraendert : Bool)
+    (verbraucherWuenschtAusdruecklichFrueherenAbschluss : Bool) : Bool :=
+  ueberFristUnterrichtet &&
+  (verbraucherWuenschtAusdruecklichFrueherenAbschluss ||
+    (vergleichsfristTage ≥ versicherungVergleichMinTage && angeboteUnveraendert))
 
 /-- Sachverhalt zur Prüfung des Verbots der Verwendung von Diagnosedaten onkologischer
     Erkrankungen für kreditbezogene Versicherungen nach Art. 14 Abs. 4 („Recht auf Vergessenwerden“). -/
@@ -397,21 +467,35 @@ deriving DecidableEq, Repr
 def msKrebsFristZulaessigArt14Abs4 (msFristJahre : Nat) : Bool :=
   msFristJahre ≤ krebsVergessenMaxJahre
 
-/-- Ist die Verwendung der Diagnosedaten nach Art. 14 Abs. 4 **verboten**?
-    * `.ja`: Verwendung zwingend verboten (Frist abgelaufen — bei richtlinienkonformer Umsetzung
-      spätestens ab vollendetem 15. Jahr nach Behandlungsende, bzw. früher bei kürzerer MS-Frist).
-    * `.nein`: Art. 14 Abs. 4 verbietet die Verwendung (noch) nicht (z. B. andere Erkrankung oder
-      innerhalb einer zulässigen nationalen Frist `jahreNachBehandlungsende < msFristJahre`).
-    * `.offen`: Mitgliedstaat hat unionsrechtswidrig `msFristJahre > 15` gewählt und der
-      Verbraucher liegt bereits bei `≥ 15` Jahren (unmittelbare Richtlinienwirkung / Auslegung). -/
+/-- Ist die Verwendung der Diagnosedaten gegenüber einem privaten Versicherer nach Art. 14 Abs. 4
+    **verboten**?
+    * `.ja`: Verwendung zwingend verboten — entweder nach einer richtlinienkonformen nationalen
+      Frist (`msFristJahre ≤ 15` und `jahreNachBehandlungsende ≥ msFristJahre`) oder weil selbst
+      eine unionsrechtswidrig lange nationale Frist bereits abgelaufen ist
+      (`jahreNachBehandlungsende ≥ msFristJahre`).
+    * `.nein`: Weder nationales Recht noch die unionsrechtliche 15-Jahres-Höchstgrenze verbieten
+      die Verwendung (nicht-onkologische Erkrankung, keine kreditbezogene Versicherung oder
+      `jahreNachBehandlungsende < min msFristJahre 15`).
+    * `.offen`: Mitgliedstaat hat unionsrechtswidrig `msFristJahre > 15` festgelegt und der
+      Verbraucher liegt im Konfliktband `15 ≤ jahreNachBehandlungsende < msFristJahre`. Da eine
+      Richtlinie im Horizontalverhältnis zwischen Verbraucher und privatem Versicherer **keine
+      unmittelbare Wirkung** entfaltet (EuGH *Faccini Dori* C-91/92, *Marshall* 152/84), hängt das
+      Verbot im Einzelfall von richtlinienkonformer Auslegung des nationalen Rechts ab (sonst
+      Staatshaftung / Vertragsverletzungsverfahren) → ehrlich `.offen`! -/
 def krebsdatenVerwendungVerbotenArt14Abs4 (k : KrebsDatenVersicherungFall) : Ergebnis :=
   if !k.istOnkologischeDiagnose || !k.fuerKreditbezogeneVersicherung then
     .nein
   else if k.msFristJahre ≤ krebsVergessenMaxJahre then
     if k.jahreNachBehandlungsende ≥ k.msFristJahre then .ja else .nein
+  else if k.jahreNachBehandlungsende ≥ k.msFristJahre then
+    -- Selbst die unionsrechtswidrig lange nationale Frist ist bereits abgelaufen.
+    .ja
+  else if k.jahreNachBehandlungsende ≥ krebsVergessenMaxJahre then
+    -- Umsetzungsverstoß (msFristJahre > 15), aber keine horizontale Direktwirkung der Richtlinie
+    -- gegenüber einem privaten Versicherer → richtlinienkonforme Auslegung / Staatshaftung (.offen).
+    .offen
   else
-    -- Unionsrechtswidrige MS-Frist > 15 Jahre: ab 15 Jahren zumindest Richtlinienverstoß
-    if k.jahreNachBehandlungsende ≥ krebsVergessenMaxJahre then .ja else .offen
+    .nein
 
 /-! ## Angenommene Zustimmung und nicht angeforderte Kredite (Art. 15 und Art. 17) -/
 
@@ -441,17 +525,25 @@ def kreditNichtAngefordertVerbotenArt17
     (ausdruecklicheZustimmung : Bool) : Bool :=
   !(vorherigeAnforderung && ausdruecklicheZustimmung)
 
-/-! ## Kreditwürdigkeitsprüfung, Automatisierung und Datenbanken (Art. 18 und Art. 19) -/
+/-! ## Kreditwürdigkeitsprüfung, Automatisierung, DSGVO Art. 22 und AI Act (Art. 18 und Art. 19) -/
 
-/-- Grad der Automatisierung bei der Kreditwürdigkeitsprüfung (entscheidend für den
-    Systemkontrast zwischen CCD2 Art. 18 Abs. 8 und DSGVO Art. 22 Abs. 1). -/
+/-- Grad der Automatisierung bei der Kreditwürdigkeitsprüfung — abgebildet für den exakten
+    Systemvergleich zwischen **CCD2 Art. 18 Abs. 8** („beinhaltet“) und dem dreiwertigen
+    **DSGVO-Art.-22-Modell** aus `EuLawLean.DSGVO.Betroffenenrechte` (inkl. EuGH *SCHUFA Holding*
+    C-634/21 und `.offen` bei ungeklärtem bloßem „Abnicken“ / Rubber-Stamping). -/
 inductive Automatisierungsgrad where
   /-- Rein manuelle Prüfung ohne automatisierte Datenverarbeitung. -/
   | keineAutomatisierung
-  /-- Teilautomatisierte Prüfung (automatisierte Verarbeitung als Baustein + menschliche Prüfung). -/
-  | teilautomatisiertMitMensch
-  /-- Ausschließlich auf automatisierter Verarbeitung beruhende Entscheidung (inkl. Scoring). -/
-  | ausschliesslichAutomatisiert
+  /-- Teilautomatisierte Prüfung mit substanzieller menschlicher Letztentscheidung
+      (automatisierte Verarbeitung als Baustein, nicht „ausschließlich automatisiert“). -/
+  | teilautomatisiertMitSubstanziellerPruefung
+  /-- Teilautomatisierte Prüfung mit fraglicher menschlicher Mitwirkung (bloßes „Abnicken“ /
+      Rubber-Stamping): für DSGVO Art. 22 Abs. 1 dreiwertig `.offen`, während CCD2 Art. 18 Abs. 8
+      („beinhaltet“) bereits zweifelsfrei greift! -/
+  | teilautomatisiertUnklarObAbnicken
+  /-- Ausschließlich auf automatisierter Verarbeitung beruhende Entscheidung einschließlich
+      maßgeblichen Kreditscorings (EuGH Rs. C-634/21 *SCHUFA Holding*). -/
+  | ausschliesslichAutomatisiertOderSchufaScoring
 deriving DecidableEq, Repr
 
 /-- Sachverhalt einer Kreditwürdigkeitsprüfung nach Art. 18 Abs. 1, 3, 6, 8 und 11. -/
@@ -472,18 +564,46 @@ structure KreditwuerdigkeitFall where
   automatisierung : Automatisierungsgrad
 deriving DecidableEq, Repr
 
-/-- Darf der Kreditgeber den Kredit nach Art. 18 Abs. 1, 3, 6 und 11 gewähren?
-    * Bei unterlassener Prüfung, verbotenen Datenkategorien (Art. 9 Abs. 1 DSGVO oder soziale
-      Netzwerke), ausschließlicher Kredithistorien-Prüfung oder negativer Erfüllungsprognose
-      (Art. 18 Abs. 6) gilt der **Kreditverweigerungsgrundsatz** (`.nein`). -/
-def kreditgewaehrungZulaessigArt18 (k : KreditwuerdigkeitFall) : Ergebnis :=
-  if !k.pruefungDurchgefuehrt ||
-     k.verwendetArt9DsgvoDaten ||
-     k.verwendetSozialeNetzwerke ||
-     k.ausschliesslichKredithistorie then
+/-- Prüft **getrennt** vom materiellen Kreditverweigerungsgrundsatz des Art. 18 Abs. 6 die
+    verfahrens- und datenrechtliche Ordnungsmäßigkeit der Kreditwürdigkeitsprüfung nach
+    Art. 18 Abs. 1, Abs. 3 Satz 3 & 5, Abs. 11 Satz 2 und Art. 19 Abs. 5:
+    * Prüfung durchgeführt,
+    * keine besonderen Datenkategorien nach Art. 9 Abs. 1 DSGVO,
+    * keine Daten aus sozialen Netzwerken,
+    * nicht ausschließlich auf die Kredithistorie gestützt. -/
+def pruefungsverfahrenKonformArt18Abs1_3_11 (k : KreditwuerdigkeitFall) : Bool :=
+  k.pruefungDurchgefuehrt &&
+  !k.verwendetArt9DsgvoDaten &&
+  !k.verwendetSozialeNetzwerke &&
+  !k.ausschliesslichKredithistorie
+
+/-- Prüft den **materiellen Kreditverweigerungsgrundsatz** des Art. 18 Abs. 6 (i. V. m. Abs. 1)
+    **entkoppelt** von Verfahrens- oder Datenverarbeitungsverstößen nach Art. 18 Abs. 3/11:
+    * Ohne durchgeführte Prüfung liegt die zwingende Voraussetzung („aus der Kreditwürdigkeitsprüfung
+      hervorgeht“) nicht vor → `.nein`.
+    * Bei durchgeführter Prüfung entscheidet allein die Erfüllungsprognose (`erfuellungWahrscheinlich`):
+      Verstöße gegen Datenverbote (Art. 18 Abs. 3, Art. 19 Abs. 5) oder Art. 18 Abs. 11 sind
+      eigenständige Verfahrens- und Datenschutzverstöße (`pruefungsverfahrenKonformArt18Abs1_3_11`),
+      nicht automatisch ein materielles Kreditgewährungsverbot wegen negativer Bonität. -/
+def kreditgewaehrungZulaessigArt18Abs6 (k : KreditwuerdigkeitFall) : Ergebnis :=
+  if !k.pruefungDurchgefuehrt then
     .nein
   else
     optionBoolZuErgebnis k.erfuellungWahrscheinlich
+
+/-- Getrenntes Gesamtergebnis einer Kreditwürdigkeitsprüfung nach Art. 18 Abs. 1, 3, 6 und 11. -/
+structure KreditwuerdigkeitsPruefErgebnis where
+  /-- Verfahrens- und Datenkonformität (Art. 18 Abs. 1, 3, 11; Art. 19 Abs. 5). -/
+  verfahrenKonformArt18Abs1_3_11 : Bool
+  /-- Materielles Kreditgewährungsgebot bzw. -verbot nach Erfüllungsprognose (Art. 18 Abs. 6). -/
+  gewaehrungZulaessigArt18Abs6 : Ergebnis
+deriving DecidableEq, Repr
+
+/-- Führt beide getrennten Prüfungen des Art. 18 (Verfahrens- und Datenkonformität vs. materieller
+    Kreditverweigerungsgrundsatz) zusammen, ohne sie ineinander zu vermengen. -/
+def pruefeKreditwuerdigkeitArt18 (k : KreditwuerdigkeitFall) : KreditwuerdigkeitsPruefErgebnis where
+  verfahrenKonformArt18Abs1_3_11 := pruefungsverfahrenKonformArt18Abs1_3_11 k
+  gewaehrungZulaessigArt18Abs6 := kreditgewaehrungZulaessigArt18Abs6 k
 
 /-- Darf der Kreditgeber einen geschlossenen Kreditvertrag nachträglich mit der Begründung
     mangelhafter Kreditwürdigkeitsprüfung widerrufen oder zum Nachteil des Verbrauchers ändern
@@ -493,7 +613,9 @@ def nachtraeglicheAenderungWegenPrueffehlerZulaessigArt18Abs7
     (verbraucherWissentlichVorenthaltenOderGefaelschtNachgewiesen : Bool) : Bool :=
   verbraucherWissentlichVorenthaltenOderGefaelschtNachgewiesen
 
-/-- Rechtebündel des Verbrauchers bei automatisierter Kreditwürdigkeitsprüfung nach Art. 18 Abs. 8:
+/-- Rechtebündel des Verbrauchers nach **CCD2 Art. 18 Abs. 8** bei automatisierter
+    Kreditwürdigkeitsprüfung (rein CCD2-spezifisch; die davon unabhängige AI-Act-Einordnung wird
+    gesondert durch `pruefeAiActKreditwuerdigkeitBezug` abgebildet!):
     klare und verständliche Erläuterung (inkl. Logik, Risiken, Bedeutung, Auswirkungen), Darlegung
     des eigenen Standpunkts, Überprüfung durch eine Person aufseiten des Kreditgebers sowie
     Unterrichtung über dieses Recht. -/
@@ -502,39 +624,90 @@ structure RechteAutomatisiertePruefung where
   klareErlaeuterungLogikUndRisiken : Bool
   darlegungEigenerStandpunkt : Bool
   unterrichtungUeberRecht : Bool
-  /-- Einstufung eines zur Kreditwürdigkeitsbewertung eingesetzten KI-Systems als
-      Hochrisiko-KI-System nach AI Act Anhang III Nr. 5 Buchst. b (vgl. ErwG 56 CCD2). -/
-  kiSystemHochrisikoHinweis : Bool
 deriving DecidableEq, Repr
 
 /-- Löst der Automatisierungsgrad das Schutzregime des **Art. 18 Abs. 8 CCD2** aus?
-    Entscheidend: Art. 18 Abs. 8 spricht von „beinhaltet“ — greift also bereits bei
-    `teilautomatisiertMitMensch`! -/
+    Entscheidend: Art. 18 Abs. 8 spricht von „beinhaltet“ — greift also bereits bei jeder
+    Teilautomatisierung (sowohl bei substanzieller menschlicher Mitwirkung als auch bei fraglichem
+    „Abnicken“ und bei ausschließlicher Automatisierung / Scoring)! -/
 def loestArt18Abs8Aus : Automatisierungsgrad → Bool
   | .keineAutomatisierung => false
-  | .teilautomatisiertMitMensch => true
-  | .ausschliesslichAutomatisiert => true
+  | .teilautomatisiertMitSubstanziellerPruefung => true
+  | .teilautomatisiertUnklarObAbnicken => true
+  | .ausschliesslichAutomatisiertOderSchufaScoring => true
 
-/-- Kontrast zu **Art. 22 Abs. 1 DSGVO** („ausschließlich auf einer automatisierten Verarbeitung
-    beruhenden Entscheidung“): greift bei bloßer Teilautomatisierung mit echter menschlicher
-    Letztentscheidung noch nicht, wohl aber bei ausschließlicher Automatisierung (inkl. maßgeblichem
-    Scoring nach EuGH *SCHUFA* C-634/21). -/
-def loestDsgvoArt22Abs1Aus : Automatisierungsgrad → Bool
-  | .keineAutomatisierung => false
-  | .teilautomatisiertMitMensch => false
-  | .ausschliesslichAutomatisiert => true
-
-/-- Ermittelt die Rechte des Verbrauchers nach Art. 18 Abs. 8 CCD2 (und den AI-Act-Bezug nach
-    ErwG 56 bei KI-Einsatz). -/
+/-- Ermittelt die Rechte des Verbrauchers nach **Art. 18 Abs. 8 CCD2**. -/
 def rechteAutomatisiertePruefungArt18Abs8
-    (grad : Automatisierungsgrad)
-    (kiSystemEingesetzt : Bool) : RechteAutomatisiertePruefung :=
+    (grad : Automatisierungsgrad) : RechteAutomatisiertePruefung :=
   let aktiv := loestArt18Abs8Aus grad
   { menschlichesEingreifenUndUeberpruefung := aktiv
     klareErlaeuterungLogikUndRisiken := aktiv
     darlegungEigenerStandpunkt := aktiv
-    unterrichtungUeberRecht := aktiv
-    kiSystemHochrisikoHinweis := aktiv && kiSystemEingesetzt }
+    unterrichtungUeberRecht := aktiv }
+
+/-- Projiziert den Automatisierungsgrad einer Kreditwürdigkeitsentscheidung (Kreditgewährung oder
+    Kreditablehnung mit rechtlicher oder ähnlich erheblicher Wirkung) direkt auf das dreiwertige **DSGVO-Art.-22-Modell**
+    in `EuLawLean.DSGVO.Betroffenenrechte` (`FallArt22`, `art22EntscheidungZulaessig`), sodass
+    CCD2 Art. 18 Abs. 8 exakt gegen EuGH *SCHUFA Holding* C-634/21 und `.offen` bei bloßem
+    „Abnicken“ (Rubber-Stamping) kontrastiert wird. -/
+def zuDsgvoFallArt22
+    (grad : Automatisierungsgrad)
+    (ausnahme : EuLawLean.DSGVO.AusnahmeArt22Abs2)
+    (garantien : EuLawLean.DSGVO.GarantienArt22Abs3)
+    (besondereDaten : EuLawLean.DSGVO.BesondereDatenArt22Abs4) :
+    EuLawLean.DSGVO.FallArt22 where
+  entscheidungImSinneArt22 :=
+    match grad with
+    | .keineAutomatisierung => .nein
+    | _ => .ja
+  ausschliesslichAutomatisiert :=
+    match grad with
+    | .keineAutomatisierung | .teilautomatisiertMitSubstanziellerPruefung => .nein
+    | .teilautomatisiertUnklarObAbnicken => .offen
+    | .ausschliesslichAutomatisiertOderSchufaScoring => .ja
+  rechtlicheOderErheblicheWirkung := .ja
+  ausnahme := ausnahme
+  garantienAbs3 := garantien
+  besondereDaten := besondereDaten
+
+/-- Eigenständige **AI-Act-Einordnung** eines zur Kreditwürdigkeitsprüfung eingesetzten KI-Systems
+    nach **Anhang III Nr. 5 Buchst. b**, **Art. 86 Abs. 3** und **Art. 113 Buchst. c Ziff. i**
+    VO (EU) 2024/1689 (`02024R1689-20260727`, geändert durch VO (EU) 2026/1744) — **vollständig
+    unabhängig** von der Anwendbarkeit der CCD2 (gilt also ebenso bei Wohnimmobilienkrediten,
+    Krediten > 100 000 EUR oder Altverträgen!).
+    Hinweis: ErwG 56 CCD2 zitiert historisch noch den Kommissionsvorschlag für das KI-Gesetz;
+    maßgeblich sind die verabschiedeten Fristen und Ausnahmen in `02024R1689-20260727`. -/
+structure AiActKreditwuerdigkeitBezug where
+  /-- Fällt das KI-System tatbestandlich unter Anhang III Nr. 5 Buchst. b (Kreditwürdigkeitsprüfung
+      und Bonitätsbewertung natürlicher Personen, ausgenommen reine Finanzbetrugsaufdeckung;
+      vorbehaltlich Art. 6 Abs. 3 bei fehlendem erheblichem Risiko ohne Profiling)?
+      Unabhängig davon, ob die CCD2 anwendbar ist! -/
+  anhangIIINr5bEinschlaegig : Bool
+  /-- Gelten die Hochrisiko-Pflichten des Kapitels III Abschnitte 1–3 AI Act für Anhang-III-Systeme
+      am `stichtag` bereits (Art. 113 Buchst. c Ziff. i idF VO (EU) 2026/1744: ab **2. 12. 2027**,
+      gegenüber CCD2 Art. 18 Abs. 8 ab **20. 11. 2026**)? -/
+  kapitelIIIAnhangIIIAnwendbar : Bool
+  /-- Greift das individuelle Erläuterungsrecht nach **Art. 86 Abs. 1 AI Act** subsidiär?
+      Nach **Art. 86 Abs. 3 AI Act** gilt Art. 86 nur, soweit das Erläuterungsrecht nicht
+      anderweitig im Unionsrecht festgelegt ist — im Anwendungsbereich von CCD2 Art. 18 Abs. 8
+      Buchst. a tritt Art. 86 AI Act daher zurück (`false`), außerhalb der CCD2 greift er ab
+      Anwendbarkeit der Anhang-III-Einstufung (`true`). -/
+  art86SubsidiaerEinschlaegig : Bool
+deriving DecidableEq, Repr
+
+/-- Prüft den AI-Act-Bezug eines KI-Systems zur Kreditwürdigkeitsprüfung **entkoppelt** von der
+    CCD2-Anwendbarkeit (`ccd2Art18Abs8Gilt` steuert ausschließlich die Subsidiarität nach Art. 86
+    Abs. 3 AI Act, niemals die Einstufung nach Anhang III Nr. 5 Buchst. b!). -/
+def pruefeAiActKreditwuerdigkeitBezug
+    (stichtag : DatumZahl)
+    (kiSystemZurKreditwuerdigkeitEingesetzt : Bool)
+    (nurFinanzbetrugsaufdeckung : Bool)
+    (ccd2Art18Abs8Gilt : Bool) : AiActKreditwuerdigkeitBezug :=
+  let anhang3 := kiSystemZurKreditwuerdigkeitEingesetzt && !nurFinanzbetrugsaufdeckung
+  let kap3Aktiv := stichtag ≥ geltungsbeginnAiActAnhangIII
+  { anhangIIINr5bEinschlaegig := anhang3
+    kapitelIIIAnhangIIIAnwendbar := anhang3 && kap3Aktiv
+    art86SubsidiaerEinschlaegig := anhang3 && kap3Aktiv && !ccd2Art18Abs8Gilt }
 
 /-- Ist die Unterrichtung des Verbrauchers über die Eintragung von Zahlungsrückständen in einer
     Datenbank fristgerecht nach Art. 19 Abs. 7 Buchst. a (innerhalb von 30 Tagen)? -/
@@ -545,7 +718,8 @@ def datenbankRueckstandInfoFristgerechtArt19Abs7
 
 /-! ## Beispiele und Grenzfall-Theoreme -/
 
-/-- Basis-Werbung ohne Verstöße für Grenzfalltests. -/
+/-- Basis-Werbung ohne Verstöße (inkl. expliziter Prüfung, dass kein weiteres nationales Verbot
+    nach Art. 8 Abs. 8 „unter anderem“ greift) für Grenzfalltests. -/
 private def basisWerbung : WerbungFall where
   redlichEindeutigNichtIrrefuehrend := some true
   enthaeltStandardWarnhinweis := true
@@ -560,10 +734,12 @@ private def basisWerbung : WerbungFall where
   msVerbietetLeichtSchnell := false
   msVerbietetPreisnachlassKopplung := false
   msVerbietetLangeSchonfrist := false
+  sonstigesNationalesWerbeverbotArt8Abs8 := some false
 
 /-- Standardwarnhinweis (Art. 8 Abs. 1), zwingendes Verbot der Situationsverbesserungs-Suggestion
-    (Art. 8 Abs. 7 Buchst. a) sowie exakte 3- vs. 4-Monate-Grenze bei fakultativen Schonfrist-
-    verboten (Art. 8 Abs. 8 Buchst. c). -/
+    (Art. 8 Abs. 7 Buchst. a), exakte 3- vs. 4-Monate-Grenze bei fakultativen Schonfristverboten
+    (Art. 8 Abs. 8 Buchst. c) sowie ehrliches `.offen`/`.nein` bei der nicht abschließenden
+    Öffnungsklausel **„unter anderem“** in Art. 8 Abs. 8. -/
 theorem werbung_warnhinweis_und_schonfrist_3_vs_4_monate :
     werbungZulaessigArt7_8 basisWerbung = .ja ∧
     werbungZulaessigArt7_8 { basisWerbung with enthaeltStandardWarnhinweis := false } = .nein ∧
@@ -573,33 +749,45 @@ theorem werbung_warnhinweis_und_schonfrist_3_vs_4_monate :
     werbungZulaessigArt7_8
       { basisWerbung with msVerbietetLangeSchonfrist := true, schonfristMonate := 4 } = .nein ∧
     werbungZulaessigArt7_8
-      { basisWerbung with msVerbietetLangeSchonfrist := false, schonfristMonate := 6 } = .ja := by
+      { basisWerbung with msVerbietetLangeSchonfrist := false, schonfristMonate := 6 } = .ja ∧
+    -- Art. 8 Abs. 8 „unter anderem“: ungeprüfte weitere nationale Verbote → .offen (nie blind .ja!)
+    werbungZulaessigArt7_8
+      { basisWerbung with sonstigesNationalesWerbeverbotArt8Abs8 := none } = .offen ∧
+    werbungZulaessigArt7_8
+      { basisWerbung with sonstigesNationalesWerbeverbotArt8Abs8 := some true } = .nein := by
   decide
 
-/-- Kopplungsverbot vs. zulässige Bündelungsgeschäfte (Art. 14 Abs. 1–3) sowie exakte
-    2- vs. 3-Tage-Vergleichsfrist für kreditbezogene Versicherungsangebote (Art. 14 Abs. 5). -/
+/-- Materielles Kopplungsverbot vs. zulässige Bündelungsgeschäfte (Art. 14 Abs. 1–3) **getrennt**
+    von der verfahrensrechtlichen 2- vs. 3-Tage-Vergleichsfrist für kreditbezogene
+    Versicherungsangebote (Art. 14 Abs. 5). -/
 theorem kopplung_buendelung_und_versicherung_3_tage_art14 :
+    -- Materielles Kopplungsregime (Art. 14 Abs. 1–3)
     kopplungOderBuendelungZulaessigArt14 .buendelungsgeschaeft = .ja ∧
     kopplungOderBuendelungZulaessigArt14 .sonstigeKopplung = .nein ∧
     kopplungOderBuendelungZulaessigArt14 (.kopplungKonto true true) = .ja ∧
     kopplungOderBuendelungZulaessigArt14 (.kopplungKonto false true) = .nein ∧
-    kopplungOderBuendelungZulaessigArt14
-      (.kopplungVersicherung true (some true) true 3 false) = .ja ∧
-    kopplungOderBuendelungZulaessigArt14
-      (.kopplungVersicherung true (some true) true 2 false) = .nein ∧
-    kopplungOderBuendelungZulaessigArt14
-      (.kopplungVersicherung true (some true) true 2 true) = .ja ∧
-    kopplungOderBuendelungZulaessigArt14
-      (.kopplungVersicherung true (some true) false 5 false) = .nein := by
+    kopplungOderBuendelungZulaessigArt14 (.kopplungVersicherung true (some true) true) = .ja ∧
+    kopplungOderBuendelungZulaessigArt14 (.kopplungVersicherung true none true) = .offen ∧
+    kopplungOderBuendelungZulaessigArt14 (.kopplungVersicherung true (some true) false) = .nein ∧
+    -- Gesonderte verfahrensrechtliche 3-Tage-Vergleichsfrist (Art. 14 Abs. 5)
+    versicherungsVergleichsfristEingehaltenArt14Abs5 3 true true false = true ∧
+    versicherungsVergleichsfristEingehaltenArt14Abs5 2 true true false = false ∧
+    versicherungsVergleichsfristEingehaltenArt14Abs5 2 true true true = true ∧
+    versicherungsVergleichsfristEingehaltenArt14Abs5 3 false true false = false ∧
+    versicherungsVergleichsfristEingehaltenArt14Abs5 3 true false false = false := by
   decide
 
 /-- Exakte 15-Jahres-Grenze des „Rechts auf Vergessenwerden“ bei onkologischen Erkrankungen
-    (Art. 14 Abs. 4) sowie Systemkontrast zur Kreditwürdigkeitsprüfung (Art. 18 Abs. 3 Satz 3):
+    (Art. 14 Abs. 4) einschließlich fehlender horizontaler Direktwirkung bei unionsrechtswidriger
+    nationaler Frist `> 15` Jahre sowie Systemkontrast zur Kreditwürdigkeitsprüfung (Art. 18 Abs. 3):
     * Zulässige MS-Frist: 15 Jahre zulässig, 16 Jahre unzulässig.
-    * Bei 15-Jahres-Frist: nach 14 Jahren noch nicht durch Art. 14 Abs. 4 verboten, ab 15 Jahren
-      zwingend verboten; bei kürzerer MS-Frist (z. B. 5 Jahre) bereits ab Jahr 5 verboten.
-    * Andere (nicht-onkologische) Erkrankungen werden von Art. 14 Abs. 4 nicht erfasst — während
-      Art. 18 Abs. 3 Satz 3 für die Kreditwürdigkeitsprüfung selbst **alle** Art.-9-Gesundheitsdaten
+    * Bei 15-Jahres-Frist: nach 14 Jahren `.nein`, ab 15 Jahren zwingend verboten (`.ja`);
+      bei kürzerer MS-Frist (z. B. 5 Jahre) bereits ab Jahr 5 `.ja`.
+    * Bei unionsrechtswidriger MS-Frist `20` Jahre: nach 14 Jahren `.nein`, nach 15 und 19 Jahren
+      ehrlich **`.offen`** (Umsetzungsverstoß ohne horizontale Richtlinienwirkung gegen einen
+      privaten Versicherer, EuGH *Faccini Dori*), ab 20 Jahren `.ja` (selbst nationale Frist abgelaufen).
+    * Nicht-onkologische Erkrankungen fallen nicht unter Art. 14 Abs. 4 (`.nein`) — während
+      Art. 18 Abs. 3 Satz 3 für die Kreditwürdigkeitsprüfung **alle** Art.-9-Gesundheitsdaten
       bereits ab Jahr 0 verbietet! -/
 theorem krebs_vergessen_grenze_15_jahre_und_systemkontrast :
     msKrebsFristZulaessigArt14Abs4 15 = true ∧
@@ -619,6 +807,27 @@ theorem krebs_vergessen_grenze_15_jahre_und_systemkontrast :
         fuerKreditbezogeneVersicherung := true
         msFristJahre := 5
         jahreNachBehandlungsende := 5 } = .ja ∧
+    -- Unionsrechtswidrige MS-Frist > 15 Jahre (20 Jahre): keine horizontale Direktwirkung!
+    krebsdatenVerwendungVerbotenArt14Abs4
+      { istOnkologischeDiagnose := true
+        fuerKreditbezogeneVersicherung := true
+        msFristJahre := 20
+        jahreNachBehandlungsende := 14 } = .nein ∧
+    krebsdatenVerwendungVerbotenArt14Abs4
+      { istOnkologischeDiagnose := true
+        fuerKreditbezogeneVersicherung := true
+        msFristJahre := 20
+        jahreNachBehandlungsende := 15 } = .offen ∧
+    krebsdatenVerwendungVerbotenArt14Abs4
+      { istOnkologischeDiagnose := true
+        fuerKreditbezogeneVersicherung := true
+        msFristJahre := 20
+        jahreNachBehandlungsende := 19 } = .offen ∧
+    krebsdatenVerwendungVerbotenArt14Abs4
+      { istOnkologischeDiagnose := true
+        fuerKreditbezogeneVersicherung := true
+        msFristJahre := 20
+        jahreNachBehandlungsende := 20 } = .ja ∧
     krebsdatenVerwendungVerbotenArt14Abs4
       { istOnkologischeDiagnose := false
         fuerKreditbezogeneVersicherung := true
@@ -645,8 +854,14 @@ theorem art15_vorausgewaehltes_kaestchen_und_art17 :
     kreditNichtAngefordertVerbotenArt17 true true = false := by
   decide
 
-/-- Kreditverweigerungsgrundsatz (Art. 18 Abs. 6), Verbot von Art.-9-DSGVO-Daten und sozialen
-    Netzwerken (Art. 18 Abs. 3) sowie Verbot ausschließlicher Kredithistorien-Prüfung (Abs. 11). -/
+/-- Entkopplung zwischen **Verfahrens- und Datenverboten** (Art. 18 Abs. 1, 3, 11; Art. 19 Abs. 5)
+    und dem **materiellen Kreditverweigerungsgrundsatz** (Art. 18 Abs. 6):
+    * Negative Erfüllungsprognose oder unterlassene Prüfung sperrt die Kreditgewährung nach
+      Art. 18 Abs. 6 (`.nein`), offene Prognose liefert `.offen`.
+    * Ein Verstoß gegen Art. 18 Abs. 3 (Art.-9-DSGVO-Daten oder soziale Netzwerke) oder
+      Art. 18 Abs. 11 (ausschließlich Kredithistorie) macht das **Verfahren** rechtswidrig
+      (`verfahrenKonformArt18Abs1_3_11 = false`), ohne es mit dem materiellen Verbot fehlender
+      Bonität (Art. 18 Abs. 6) zu vermengen! -/
 theorem art18_kreditverweigerung_und_datenverbote :
     let sauberPositiv : KreditwuerdigkeitFall :=
       { pruefungDurchgefuehrt := true
@@ -654,33 +869,109 @@ theorem art18_kreditverweigerung_und_datenverbote :
         verwendetSozialeNetzwerke := false
         ausschliesslichKredithistorie := false
         erfuellungWahrscheinlich := some true
-        automatisierung := .teilautomatisiertMitMensch }
-    kreditgewaehrungZulaessigArt18 sauberPositiv = .ja ∧
-    kreditgewaehrungZulaessigArt18
-      { sauberPositiv with erfuellungWahrscheinlich := some false } = .nein ∧
-    kreditgewaehrungZulaessigArt18
-      { sauberPositiv with verwendetArt9DsgvoDaten := true } = .nein ∧
-    kreditgewaehrungZulaessigArt18
-      { sauberPositiv with verwendetSozialeNetzwerke := true } = .nein ∧
-    kreditgewaehrungZulaessigArt18
-      { sauberPositiv with ausschliesslichKredithistorie := true } = .nein ∧
-    kreditgewaehrungZulaessigArt18
-      { sauberPositiv with erfuellungWahrscheinlich := none } = .offen := by
+        automatisierung := .teilautomatisiertMitSubstanziellerPruefung }
+    pruefeKreditwuerdigkeitArt18 sauberPositiv =
+      { verfahrenKonformArt18Abs1_3_11 := true, gewaehrungZulaessigArt18Abs6 := .ja } ∧
+    -- Materieller Kreditverweigerungsgrundsatz (Art. 18 Abs. 6)
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with erfuellungWahrscheinlich := some false } =
+      { verfahrenKonformArt18Abs1_3_11 := true, gewaehrungZulaessigArt18Abs6 := .nein } ∧
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with erfuellungWahrscheinlich := none } =
+      { verfahrenKonformArt18Abs1_3_11 := true, gewaehrungZulaessigArt18Abs6 := .offen } ∧
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with pruefungDurchgefuehrt := false } =
+      { verfahrenKonformArt18Abs1_3_11 := false, gewaehrungZulaessigArt18Abs6 := .nein } ∧
+    -- Verfahrens-/Datenverstöße (Art. 18 Abs. 3 & 11) getrennt von Art. 18 Abs. 6
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with verwendetArt9DsgvoDaten := true } =
+      { verfahrenKonformArt18Abs1_3_11 := false, gewaehrungZulaessigArt18Abs6 := .ja } ∧
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with verwendetSozialeNetzwerke := true } =
+      { verfahrenKonformArt18Abs1_3_11 := false, gewaehrungZulaessigArt18Abs6 := .ja } ∧
+    pruefeKreditwuerdigkeitArt18 { sauberPositiv with ausschliesslichKredithistorie := true } =
+      { verfahrenKonformArt18Abs1_3_11 := false, gewaehrungZulaessigArt18Abs6 := .ja } := by
   decide
 
-/-- Systemvergleich **CCD2 Art. 18 Abs. 8 vs. DSGVO Art. 22 Abs. 1** (samt AI-Act-Brücke nach
-    ErwG 56 / Anhang III Nr. 5 Buchst. b):
-    Bei **teilautomatisierter** Kreditwürdigkeitsprüfung greift DSGVO Art. 22 Abs. 1 noch **nicht**
-    (`false`), während CCD2 Art. 18 Abs. 8 **bereits voll eingreift** (`true`: Erläuterung von Logik
-    und Risiken, Standpunkt, menschliche Überprüfung und Unterrichtung). -/
+/-- Systemvergleich **CCD2 Art. 18 Abs. 8 vs. DSGVO Art. 22** (direkte Wiederverwendung von
+    `EuLawLean.DSGVO.Betroffenenrechte.art22EntscheidungZulaessig`, inkl. *SCHUFA* und
+    Rubber-Stamping):
+    * Bei **substanzieller Teilautomatisierung**: DSGVO Art. 22 verbietet die Entscheidung ohne
+      Ausnahme nicht (`.ja`), CCD2 Art. 18 Abs. 8 greift jedoch **bereits voll** (`true`).
+    * Bei **fraglichem bloßem „Abnicken“** (Rubber-Stamping): DSGVO Art. 22 liefert ohne Ausnahme
+      ehrlich **`.offen`**, während CCD2 Art. 18 Abs. 8 („beinhaltet“) bereits **zweifelsfrei**
+      greift (`true`).
+    * Bei **ausschließlicher Automatisierung / maßgeblichem SCHUFA-Scoring**: DSGVO Art. 22
+      verbietet die Entscheidung ohne Ausnahme (`.nein`) und erlaubt sie erst mit Ausnahme +
+      Abs.-3-Garantien (`.ja`), während CCD2 Art. 18 Abs. 8 zusätzlich Erläuterung von Logik,
+      Risiken, Bedeutung und Auswirkungen gewährt.
+    * Bei **rein manueller Prüfung**: weder Art. 18 Abs. 8 CCD2 noch das Verbot des Art. 22 DSGVO
+      greifen. -/
 theorem art18_abs8_vs_dsgvo_art22_teilautomatisierung :
-    loestDsgvoArt22Abs1Aus .teilautomatisiertMitMensch = false ∧
-    loestArt18Abs8Aus .teilautomatisiertMitMensch = true ∧
-    (rechteAutomatisiertePruefungArt18Abs8 .teilautomatisiertMitMensch true).menschlichesEingreifenUndUeberpruefung = true ∧
-    (rechteAutomatisiertePruefungArt18Abs8 .teilautomatisiertMitMensch true).klareErlaeuterungLogikUndRisiken = true ∧
-    (rechteAutomatisiertePruefungArt18Abs8 .teilautomatisiertMitMensch true).kiSystemHochrisikoHinweis = true ∧
-    loestDsgvoArt22Abs1Aus .ausschliesslichAutomatisiert = true ∧
-    loestArt18Abs8Aus .keineAutomatisierung = false := by
+    let keineGarantien : EuLawLean.DSGVO.GarantienArt22Abs3 :=
+      { eingreifenEinerPerson := false
+        darlegungEigenerStandpunkt := false
+        anfechtungEntscheidung := false }
+    let volleGarantien : EuLawLean.DSGVO.GarantienArt22Abs3 :=
+      { eingreifenEinerPerson := true
+        darlegungEigenerStandpunkt := true
+        anfechtungEntscheidung := true
+        angemesseneMassnahmenGesamt := .ja }
+    let ohneArt9 : EuLawLean.DSGVO.BesondereDatenArt22Abs4 := {}
+    -- Substanziell teilautomatisiert: DSGVO Art. 22 sperrt nicht (.ja), CCD2 Art. 18 Abs. 8 greift!
+    EuLawLean.DSGVO.art22EntscheidungZulaessig
+      (zuDsgvoFallArt22 .teilautomatisiertMitSubstanziellerPruefung .keine keineGarantien ohneArt9) = .ja ∧
+    loestArt18Abs8Aus .teilautomatisiertMitSubstanziellerPruefung = true ∧
+    (rechteAutomatisiertePruefungArt18Abs8 .teilautomatisiertMitSubstanziellerPruefung).menschlichesEingreifenUndUeberpruefung = true ∧
+    (rechteAutomatisiertePruefungArt18Abs8 .teilautomatisiertMitSubstanziellerPruefung).klareErlaeuterungLogikUndRisiken = true ∧
+    -- Fragliches „Abnicken“ (Rubber-Stamping): DSGVO Art. 22 ehrlich .offen, CCD2 Art. 18 Abs. 8 sicher true!
+    EuLawLean.DSGVO.art22EntscheidungZulaessig
+      (zuDsgvoFallArt22 .teilautomatisiertUnklarObAbnicken .keine keineGarantien ohneArt9) = .offen ∧
+    loestArt18Abs8Aus .teilautomatisiertUnklarObAbnicken = true ∧
+    -- Ausschließliche Automatisierung / SCHUFA-Scoring: ohne Ausnahme .nein, mit Vertrag+Garantien .ja
+    EuLawLean.DSGVO.art22EntscheidungZulaessig
+      (zuDsgvoFallArt22 .ausschliesslichAutomatisiertOderSchufaScoring .keine keineGarantien ohneArt9) = .nein ∧
+    EuLawLean.DSGVO.art22EntscheidungZulaessig
+      (zuDsgvoFallArt22 .ausschliesslichAutomatisiertOderSchufaScoring (.vertrag .ja) volleGarantien ohneArt9) = .ja ∧
+    -- Rein manuell: weder Art. 18 Abs. 8 noch Art.-22-Verbot greifen
+    loestArt18Abs8Aus .keineAutomatisierung = false ∧
+    EuLawLean.DSGVO.art22EntscheidungZulaessig
+      (zuDsgvoFallArt22 .keineAutomatisierung .keine keineGarantien ohneArt9) = .ja := by
+  decide
+
+/-- Eigenständige **AI-Act-Schnittstelle** (Anhang III Nr. 5 Buchst. b, Art. 86 Abs. 3, Art. 113
+    Buchst. c Ziff. i idF VO (EU) 2026/1744):
+    * **Unabhängigkeit von der CCD2**: Auch außerhalb des CCD2-Anwendungsbereichs (`ccd2Art18Abs8Gilt = false`,
+      z. B. Wohnimmobilienkredit oder Kredit > 100 000 EUR) ist ein KI-Kreditwürdigkeitssystem
+      nach Anhang III Nr. 5 Buchst. b einschlägig!
+    * **Zeitliche Staffelung**: Zwischen CCD2-Geltungsbeginn (`20261120`) und `20271201` gilt
+      Kapitel III für Anhang-III-Systeme noch **nicht**; erst ab **2. 12. 2027** (`20271202`)
+      greifen Kapitel III Abschnitte 1–3!
+    * **Subsidiarität des Art. 86 Abs. 3 AI Act**: Im CCD2-Anwendungsbereich tritt Art. 86 AI Act
+      gegenüber Art. 18 Abs. 8 Buchst. a CCD2 zurück (`false`); außerhalb der CCD2 greift er ab
+      2. 12. 2027 (`true`).
+    * **Ausnahme Finanzbetrugsaufdeckung**: Reine Betrugsaufdeckungs-KI fällt nicht unter
+      Anhang III Nr. 5 Buchst. b. -/
+theorem ai_act_hochrisiko_unabhaengig_und_stichtag_20271202 :
+    -- Außerhalb CCD2 am 20. 11. 2026: Anhang III Nr. 5b trotzdem einschlägig, Kapitel III noch inaktiv
+    pruefeAiActKreditwuerdigkeitBezug 20261120 true false false =
+      { anhangIIINr5bEinschlaegig := true
+        kapitelIIIAnhangIIIAnwendbar := false
+        art86SubsidiaerEinschlaegig := false } ∧
+    -- Exakte Stichtagskante 1. 12. 2027 vs. 2. 12. 2027 (Art. 113 Buchst. c Ziff. i)
+    pruefeAiActKreditwuerdigkeitBezug 20271201 true false false =
+      { anhangIIINr5bEinschlaegig := true
+        kapitelIIIAnhangIIIAnwendbar := false
+        art86SubsidiaerEinschlaegig := false } ∧
+    pruefeAiActKreditwuerdigkeitBezug 20271202 true false false =
+      { anhangIIINr5bEinschlaegig := true
+        kapitelIIIAnhangIIIAnwendbar := true
+        art86SubsidiaerEinschlaegig := true } ∧
+    -- Art. 86 Abs. 3 Subsidiarität: im CCD2-Bereich verdrängt Art. 18 Abs. 8 Buchst. a CCD2 Art. 86 AI Act!
+    pruefeAiActKreditwuerdigkeitBezug 20271202 true false true =
+      { anhangIIINr5bEinschlaegig := true
+        kapitelIIIAnhangIIIAnwendbar := true
+        art86SubsidiaerEinschlaegig := false } ∧
+    -- Reine Finanzbetrugsaufdeckung: Ausnahme in Anhang III Nr. 5 Buchst. b
+    pruefeAiActKreditwuerdigkeitBezug 20271202 true true false =
+      { anhangIIINr5bEinschlaegig := false
+        kapitelIIIAnhangIIIAnwendbar := false
+        art86SubsidiaerEinschlaegig := false } := by
   decide
 
 /-- Bestandsschutz nach Art. 18 Abs. 7 (kein Widerruf wegen mangelhafter Prüfung außer bei
