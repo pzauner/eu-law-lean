@@ -37,7 +37,9 @@ Prioritäten aus Issues und Kommentaren von Maintainern gehen dieser Liste vor.
 * `EuLawLean/<Rechtsakt>/<Thema>.lean`, Namensraum `EuLawLean.<Rechtsakt>`
 * Jede neue Datei wird in `EuLawLean.lean` importiert.
 * Neue Quellen: `python3 tools/fetch_cellar.py --fetch <CELEX>`; für konsolidierte Fassungen den
-  CELEX mit Datum verwenden (z. B. `02014R0910-20241018`).
+  CELEX mit Datum verwenden (z. B. `02014R0910-20241018`). Ältere Rechtsakte (etwa vor
+  2005) ohne XHTML-Manifestation fallen bei HTTP 404/406 automatisch auf `Accept: text/html`
+  zurück; dies wird als `"accept": "text/html"` in `sources/manifest.json` vermerkt.
 
 ## 4. Rechenaufwand
 
