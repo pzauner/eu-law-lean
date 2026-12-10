@@ -7,3 +7,9 @@ import EuLawLean.eIDAS.Rechtswirkung
 import EuLawLean.eIDAS.Vertrauensdienste
 import EuLawLean.eIDAS.Sicherheit
 import EuLawLean.eIDAS.Brieftasche
+import EuLawLean.DMA.Grundbegriffe
+import EuLawLean.DMA.Schwellenwerte
+import EuLawLean.DMA.Benennung
+import EuLawLean.DMA.Pflichten
+import EuLawLean.DMA.Einzelpflichten
+import EuLawLean.DMA.Sanktionen
