@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft BEFUNDE.md gegen docs/BEFUNDE_KRITERIEN.md, sources/manifest.json und EuLawLean/."""
+"""Prüft BEFUNDE.md gegen docs/BEFUNDE_KRITERIEN.md, README.md, sources/ und EuLawLean/."""
 
 from __future__ import annotations
 
@@ -16,22 +16,68 @@ VALID_NACHWEIS = {"B1", "B2"}
 ID_RE = re.compile(r"^EU-BEF-(\d{3})$")
 LINK_ID_RE = re.compile(r"^\[(EU-BEF-\d{3})\]\(#(eu-bef-\d{3})\)$")
 CARD_HEADING_RE = re.compile(r"^###\s+(EU-BEF-\d{3})\s+—\s+(.+?)\s*$")
-FIELD_RE = re.compile(r"^-\s+\*\*(.+?):\*\*\s*(.+?)\s*$")
+ANCHOR_RE = re.compile(r'^<a\s+id="eu-bef-\d{3}"\s*></a>$')
+FIELD_RE = re.compile(r"^-\s+\*\*(.+?):\*\*\s*(.*?)\s*$")
 KLASS_RE = re.compile(r"^`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`$")
 BACKTICK_RE = re.compile(r"`([^`]+)`")
 LEAN_ENTRY_RE = re.compile(r"`(EuLawLean/[^`]+\.lean)`\s*\(([^)]+)\)")
 THEOREM_REF_RE = re.compile(r"`theorem\s+([A-Za-z0-9_']+)`")
 EXTRACT_REF_RE = re.compile(r"`(sources/extracts/[^`]+\.txt)`")
+ART_REF_RE = re.compile(r"\bArt\.?\s+(\d+[a-z]?)(?:\s*[–-]\s*(\d+[a-z]?))?\b")
+QUOTE_DE_RE = re.compile(r"„([^“]+)“")
+
+BEFUNDE_STAND_RE = re.compile(
+    r"^\*\*Aktueller Stand:\*\*\s*(\d+)\s+verifizierte Befunde\s*"
+    r"\(`W4`:\s*(\d+)\s*·\s*`W3`:\s*(\d+)\s*·\s*`W2`:\s*(\d+)\s*·\s*`W1`:\s*(\d+)\s*\|\s*"
+    r"`B1`:\s*(\d+)\s*·\s*`B2`:\s*(\d+)\)\.",
+    flags=re.MULTILINE,
+)
+
+README_STAND_RE = re.compile(
+    r"\*\*(\d+)\s+verifizierte Befunde\*\*"
+    r".*?\(`W4`:\s*(\d+)\s*·\s*`W3`:\s*(\d+)\s*·\s*`W2`:\s*(\d+)\s*·\s*`W1`:\s*(\d+);\s*"
+    r"`B1`:\s*(\d+)[^,]*,\s*`B2`:\s*(\d+)[^)]*\)",
+    flags=re.DOTALL,
+)
+
+README_HIGHLIGHT_LINK_RE = re.compile(r"\[(EU-BEF-\d{3})\]\(BEFUNDE\.md#(eu-bef-\d{3})\)")
+README_HIGHLIGHT_TRIPLE_RE = re.compile(
+    r"\[(EU-BEF-\d{3})\]\(BEFUNDE\.md#(eu-bef-\d{3})\)\s*\(`([^`]+)`/`([^`]+)`/`([^`]+)`\)"
+)
 
 REQUIRED_BASE_FIELDS = (
     "Rechtsakt / CELEX",
     "Normstelle",
+    "Fassung / Stand",
     "Klassifizierung",
     "Sachverhalt & Auslösefall (AK-3)",
     "Wirkung & Begründung (AK-2)",
     "Gegenregel- & EuGH-Prüfung (AK-4)",
     "Abgrenzung Modell vs. Unionsrecht (AK-5)",
 )
+
+KNOWN_FIELDS = set(REQUIRED_BASE_FIELDS) | {
+    "Lean-Beweise",
+    "Quellenbeleg",
+    "Externe Belege",
+}
+
+
+def normalize_ws(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def natural_sort_key(text: str) -> tuple[tuple[int, int | str], ...]:
+    parts = re.split(r"(\d+)", text.lower())
+    key: list[tuple[int, int | str]] = []
+    for part in parts:
+        if not part:
+            continue
+        if part.isdigit():
+            key.append((0, int(part)))
+        else:
+            key.append((1, part))
+    return tuple(key)
 
 
 def strip_lean_comments(text: str) -> str:
@@ -83,19 +129,52 @@ def strip_lean_comments(text: str) -> str:
     return "".join(out)
 
 
-def extract_lean_theorems(path: Path, cache: dict[Path, set[str]]) -> set[str]:
+def extract_lean_info(
+    path: Path, cache: dict[Path, tuple[set[str], set[str]]]
+) -> tuple[set[str], set[str]]:
+    """Liefert `(theoreme, zitat_celex)` einer Lean-Datei (kommentarbereinigt)."""
     if path not in cache:
         raw = path.read_text(encoding="utf-8")
         cleaned = strip_lean_comments(raw)
         theorems = set(
             re.findall(
-                r"^\s*(?:(?:private|protected|noncomputable)\s+)*theorem\s+([A-Za-z0-9_'.]+)\b",
+                r"^\s*(?:(?:@\[[^\]]*\]|private|protected|noncomputable)\s+)*theorem\s+([A-Za-z0-9_'.]+)\b",
                 cleaned,
                 flags=re.MULTILINE,
             )
         )
-        cache[path] = theorems
+        zitat_celex = set(re.findall(r'\bzitat\s+"([^"]+)"', cleaned))
+        cache[path] = (theorems, zitat_celex)
     return cache[path]
+
+
+def load_extract_norm(
+    repo_root: Path, celex: str, cache: dict[str, str | None]
+) -> str | None:
+    if celex not in cache:
+        path = repo_root / "sources" / "extracts" / f"{celex}.txt"
+        if path.is_file():
+            cache[celex] = normalize_ws(path.read_text(encoding="utf-8"))
+        else:
+            cache[celex] = None
+    return cache[celex]
+
+
+def extract_article_numbers(normstelle: str) -> list[str]:
+    found: list[str] = []
+    seen: set[str] = set()
+    for start, end in ART_REF_RE.findall(normstelle):
+        items: list[str] = [start]
+        if end:
+            if start.isdigit() and end.isdigit() and int(end) > int(start) and int(end) - int(start) <= 30:
+                items = [str(n) for n in range(int(start), int(end) + 1)]
+            else:
+                items = [start, end]
+        for item in items:
+            if item not in seen:
+                seen.add(item)
+                found.append(item)
+    return found
 
 
 def strip_backticks(value: str) -> str:
@@ -163,13 +242,15 @@ def parse_matrix(section: str, errors: list[str]) -> list[dict[str, str]]:
 def parse_cards(section: str, errors: list[str]) -> list[dict[str, object]]:
     cards: list[dict[str, object]] = []
     current: dict[str, object] | None = None
+    current_field: str | None = None
 
-    for line in section.splitlines():
-        if line.startswith("### "):
-            match = CARD_HEADING_RE.match(line)
+    for raw_line in section.splitlines():
+        if raw_line.startswith("### "):
+            match = CARD_HEADING_RE.match(raw_line)
             if not match:
-                errors.append(f"Ungültige Befundkarten-Überschrift: '{line.strip()}'")
+                errors.append(f"Ungültige Befundkarten-Überschrift: '{raw_line.strip()}'")
                 current = None
+                current_field = None
                 continue
             current = {
                 "id": match.group(1),
@@ -177,20 +258,56 @@ def parse_cards(section: str, errors: list[str]) -> list[dict[str, object]]:
                 "fields": {},
             }
             cards.append(current)
+            current_field = None
             continue
 
         if current is None:
             continue
 
-        field_match = FIELD_RE.match(line)
+        stripped = raw_line.strip()
+        if not stripped or stripped == "---" or ANCHOR_RE.match(stripped):
+            current_field = None
+            continue
+
+        field_match = FIELD_RE.match(raw_line)
         if field_match:
             key = field_match.group(1).strip()
             val = field_match.group(2).strip()
             fields = current["fields"]
             assert isinstance(fields, dict)
+            if key not in KNOWN_FIELDS:
+                errors.append(
+                    f"{current['id']}: unbekanntes Metadatenfeld '{key}'."
+                )
+                if "EuLawLean/" in raw_line or "sources/extracts/" in raw_line:
+                    errors.append(
+                        f"{current['id']}: Referenz auf 'EuLawLean/' oder 'sources/extracts/' außerhalb anerkannter Felder: '{stripped}'."
+                    )
+                current_field = None
+                continue
             if key in fields:
                 errors.append(f"{current['id']}: doppeltes Metadatenfeld '{key}'.")
             fields[key] = val
+            current_field = key
+            continue
+
+        is_indented = raw_line.startswith(("  ", "\t"))
+        is_plain_continuation = (
+            current_field is not None
+            and not raw_line.startswith(("-", "*", ">", "#"))
+        )
+        if current_field is not None and (is_indented or is_plain_continuation):
+            fields = current["fields"]
+            assert isinstance(fields, dict)
+            prev = str(fields[current_field])
+            fields[current_field] = f"{prev} {stripped}".strip()
+            continue
+
+        current_field = None
+        if "EuLawLean/" in raw_line or "sources/extracts/" in raw_line:
+            errors.append(
+                f"{current['id']}: Referenz auf 'EuLawLean/' oder 'sources/extracts/' außerhalb anerkannter Felder: '{stripped}'."
+            )
 
     return cards
 
@@ -233,7 +350,84 @@ def validate_celex_text(
     return found
 
 
-def check_befunde(repo_root: Path, befunde_path: Path) -> int:
+def check_counts_match(
+    source_label: str,
+    reported: tuple[int, int, int, int, int, int, int],
+    expected: tuple[int, int, int, int, int, int, int],
+    errors: list[str],
+) -> None:
+    labels = ("Gesamt", "W4", "W3", "W2", "W1", "B1", "B2")
+    diffs = [
+        f"{lbl}: angegeben {rep}, tatsächlich {exp}"
+        for lbl, rep, exp in zip(labels, reported, expected)
+        if rep != exp
+    ]
+    if diffs:
+        errors.append(
+            f"{source_label}: Kennzahlen weichen von der Übersichtsmatrix ab ({'; '.join(diffs)})."
+        )
+
+
+def check_readme_sync(
+    readme_path: Path,
+    matrix_by_id: dict[str, dict[str, str]],
+    expected_counts: tuple[int, int, int, int, int, int, int],
+    errors: list[str],
+) -> None:
+    if not readme_path.is_file():
+        errors.append(f"README.md nicht gefunden: '{readme_path}'.")
+        return
+
+    readme_text = readme_path.read_text(encoding="utf-8")
+    section = extract_section(readme_text, "Zentrale Befunde & Loopholes")
+    if section is None:
+        errors.append("README.md: Abschnitt '## Zentrale Befunde & Loopholes' fehlt.")
+        return
+
+    stand_match = README_STAND_RE.search(section)
+    if not stand_match:
+        errors.append(
+            "README.md: Kennzahlenzeile in '## Zentrale Befunde & Loopholes' fehlt oder entspricht nicht dem Format."
+        )
+    else:
+        reported = tuple(int(g) for g in stand_match.groups())
+        assert len(reported) == 7
+        check_counts_match("README.md", reported, expected_counts, errors)
+
+    all_links = README_HIGHLIGHT_LINK_RE.findall(section)
+    triple_links = README_HIGHLIGHT_TRIPLE_RE.findall(section)
+    if not all_links:
+        errors.append("README.md: keine verlinkten Highlight-Befunde in '## Zentrale Befunde & Loopholes' gefunden.")
+        return
+
+    if len(all_links) != len(triple_links):
+        errors.append(
+            "README.md: jeder Highlight-Link `[EU-BEF-NNN](BEFUNDE.md#eu-bef-nnn)` muss direkt das Klassifizierungstripel `` (`Typ`/`Wirkung`/`Nachweis`) `` tragen."
+        )
+
+    for bef_id, anchor in all_links:
+        if anchor != bef_id.lower():
+            errors.append(f"README.md: Highlight-Anker '#{anchor}' passt nicht zu ID '{bef_id}'.")
+        if bef_id not in matrix_by_id:
+            errors.append(f"README.md: Highlight-Befund '{bef_id}' existiert nicht in BEFUNDE.md.")
+
+    for bef_id, anchor, r_typ, r_wirkung, r_nachweis in triple_links:
+        if anchor != bef_id.lower():
+            continue
+        row = matrix_by_id.get(bef_id)
+        if row is None:
+            continue
+        expected_triple = (row["typ"], row["wirkung"], row["nachweis"])
+        if (r_typ, r_wirkung, r_nachweis) != expected_triple:
+            errors.append(
+                f"README.md: Highlight '{bef_id}' hat Klassifizierung `{r_typ}`/`{r_wirkung}`/`{r_nachweis}`, "
+                f"in BEFUNDE.md gilt jedoch `{expected_triple[0]}`/`{expected_triple[1]}`/`{expected_triple[2]}`."
+            )
+
+
+def check_befunde(
+    repo_root: Path, befunde_path: Path, readme_path: Path | None = None
+) -> int:
     errors: list[str] = []
 
     manifest_path = repo_root / "sources" / "manifest.json"
@@ -267,9 +461,11 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
     if not matrix_rows:
         errors.append("Keine Einträge in der Übersichtsmatrix gefunden.")
 
-    # 1. ID-Format, Eindeutigkeit, strenge Fortlaufendheit und Wirkungssortierung prüfen
+    # 1. ID-Format, Eindeutigkeit, strenge Fortlaufendheit und Sortierung (Wirkung + Rechtsakt/Normstelle) prüfen
     seen_matrix_ids: set[str] = set()
     prev_wirkung_rank = 5
+    prev_celex_lower = ""
+    prev_norm_key: tuple[tuple[int, int | str], ...] = ()
     for idx, row in enumerate(matrix_rows, start=1):
         bef_id = row["id"]
         expected_id = f"EU-BEF-{idx:03d}"
@@ -292,11 +488,26 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
         )
         if row["wirkung"] in WIRKUNG_ORDER:
             rank = WIRKUNG_ORDER[row["wirkung"]]
+            celex_lower = row["celex_cell"].lower()
+            norm_key = natural_sort_key(row["normstelle"])
             if rank > prev_wirkung_rank:
                 errors.append(
                     f"Übersichtsmatrix {bef_id}: Sortierung verletzt ({row['wirkung']} nach niedrigerer Wirkungsstufe)."
                 )
+            elif rank == prev_wirkung_rank:
+                if celex_lower < prev_celex_lower:
+                    errors.append(
+                        f"Übersichtsmatrix {bef_id}: alphabetische Sortierung innerhalb {row['wirkung']} verletzt "
+                        f"('{row['celex_cell']}' vor vorherigem Eintrag)."
+                    )
+                elif celex_lower == prev_celex_lower and norm_key < prev_norm_key:
+                    errors.append(
+                        f"Übersichtsmatrix {bef_id}: Normstellen-Sortierung innerhalb '{row['celex_cell']}' verletzt "
+                        f"('{row['normstelle']}')."
+                    )
             prev_wirkung_rank = rank
+            prev_celex_lower = celex_lower
+            prev_norm_key = norm_key
 
         validate_celex_text(
             f"Übersichtsmatrix {bef_id}", row["celex_cell"], known_celex, errors
@@ -318,9 +529,10 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
             errors.append("Reihenfolge der IDs in Übersichtsmatrix und Befundkarten stimmt nicht überein.")
 
     matrix_by_id = {r["id"]: r for r in matrix_rows}
-    theorem_cache: dict[Path, set[str]] = {}
+    lean_cache: dict[Path, tuple[set[str], set[str]]] = {}
+    extract_cache: dict[str, str | None] = {}
 
-    # 3. Befundkarten im Detail prüfen (Metadaten, Klassifizierung, CELEX, Lean-Beweise / Extrakte)
+    # 3. Befundkarten im Detail prüfen (Metadaten, Klassifizierung, CELEX, Lean-Beweise, Extrakte, Zitate)
     for card in cards:
         bef_id = str(card["id"])
         kurztitel = str(card["kurztitel"])
@@ -337,6 +549,7 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
             if req not in fields or not str(fields[req]).strip():
                 errors.append(f"{bef_id}: Pflichtfeld '{req}' fehlt oder ist leer.")
 
+        card_celex: set[str] = set()
         if "Rechtsakt / CELEX" in fields:
             card_celex = validate_celex_text(
                 f"Befundkarte {bef_id}", str(fields["Rechtsakt / CELEX"]), known_celex, errors
@@ -347,6 +560,40 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
                     errors.append(
                         f"{bef_id}: CELEX-Menge weicht ab (Matrix: {sorted(matrix_celex)}, Karte: {sorted(card_celex)})."
                     )
+
+        card_extract_texts: dict[str, str] = {}
+        for cx in sorted(card_celex):
+            norm_txt = load_extract_norm(repo_root, cx, extract_cache)
+            if norm_txt is None:
+                errors.append(
+                    f"{bef_id}: Extrakt-Datei 'sources/extracts/{cx}.txt' fehlt."
+                )
+            else:
+                card_extract_texts[cx] = norm_txt
+
+        # Artikelnummern aus Normstelle gegen lokale Extrakte der Karte prüfen (BF-9)
+        if "Normstelle" in fields and card_extract_texts:
+            art_nums = extract_article_numbers(str(fields["Normstelle"]))
+            for art_num in art_nums:
+                art_pat = re.compile(rf"\bArtikel\s+{re.escape(art_num)}\b")
+                if not any(art_pat.search(ext_txt) for ext_txt in card_extract_texts.values()):
+                    errors.append(
+                        f"{bef_id}: 'Artikel {art_num}' aus Normstelle nicht in den Extrakten der Karte ({sorted(card_extract_texts)}) gefunden."
+                    )
+
+        # Wörtliche Zitate in „…“ ab 20 Zeichen (außer Externe Belege) gegen lokale Extrakte prüfen (BF-10)
+        if card_extract_texts:
+            for field_name, field_val in fields.items():
+                if field_name == "Externe Belege":
+                    continue
+                for raw_quote in QUOTE_DE_RE.findall(str(field_val)):
+                    norm_quote = normalize_ws(raw_quote)
+                    if len(norm_quote) < 20:
+                        continue
+                    if not any(norm_quote in ext_txt for ext_txt in card_extract_texts.values()):
+                        errors.append(
+                            f"{bef_id}: Zitat in '{field_name}' nicht wörtlich in lokalen Extrakten ({sorted(card_extract_texts)}) gefunden: „{norm_quote}“."
+                        )
 
         card_nachweis = None
         if "Klassifizierung" in fields:
@@ -396,7 +643,12 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
                             f"{bef_id}: keine `theorem <Name>`-Angabe für '{rel_path}' gefunden."
                         )
                         continue
-                    declared = extract_lean_theorems(full_path, theorem_cache)
+                    declared, lean_celex = extract_lean_info(full_path, lean_cache)
+                    if card_celex and not (lean_celex & card_celex):
+                        errors.append(
+                            f"{bef_id}: Lean-Datei '{rel_path}' enthält kein `zitat \"<CELEX>\"` "
+                            f"für die CELEX-Menge der Karte ({sorted(card_celex)}; gefunden: {sorted(lean_celex)})."
+                        )
                     for thm in thm_names:
                         if thm not in declared:
                             errors.append(
@@ -413,10 +665,42 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
                         f"{bef_id}: B2-Feld 'Quellenbeleg' muss mindestens eine Datei `sources/extracts/<CELEX>.txt` nennen."
                     )
                 for rel_path in extract_refs:
-                    if not (repo_root / rel_path).is_file():
+                    ext_path = repo_root / rel_path
+                    if not ext_path.is_file():
                         errors.append(
                             f"{bef_id}: referenzierte Extrakt-Datei fehlt: '{rel_path}'."
                         )
+                    ext_celex = Path(rel_path).stem
+                    if card_celex and ext_celex not in card_celex:
+                        errors.append(
+                            f"{bef_id}: B2-Quellenbeleg '{rel_path}' (CELEX '{ext_celex}') ist nicht in der CELEX-Menge der Karte ({sorted(card_celex)}) enthalten."
+                        )
+
+    # 4. Kennzahlen-Synchronisation in BEFUNDE.md und README.md prüfen (BF-7)
+    counts_w = {w: sum(1 for r in matrix_rows if r["wirkung"] == w) for w in ("W4", "W3", "W2", "W1")}
+    counts_b = {b: sum(1 for r in matrix_rows if r["nachweis"] == b) for b in ("B1", "B2")}
+    expected_counts = (
+        len(matrix_rows),
+        counts_w["W4"],
+        counts_w["W3"],
+        counts_w["W2"],
+        counts_w["W1"],
+        counts_b["B1"],
+        counts_b["B2"],
+    )
+
+    stand_match = BEFUNDE_STAND_RE.search(text)
+    if not stand_match:
+        errors.append(
+            "BEFUNDE.md: Zeile '**Aktueller Stand:** ...' fehlt oder entspricht nicht dem Format."
+        )
+    else:
+        reported_bef = tuple(int(g) for g in stand_match.groups())
+        assert len(reported_bef) == 7
+        check_counts_match("BEFUNDE.md", reported_bef, expected_counts, errors)
+
+    effective_readme = readme_path if readme_path is not None else repo_root / "README.md"
+    check_readme_sync(effective_readme, matrix_by_id, expected_counts, errors)
 
     if errors:
         for err in errors:
@@ -424,8 +708,6 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
         print(f"Prüfung fehlgeschlagen: {len(errors)} Fehler.", file=sys.stderr)
         return 1
 
-    counts_w = {w: sum(1 for r in matrix_rows if r["wirkung"] == w) for w in ("W4", "W3", "W2", "W1")}
-    counts_b = {b: sum(1 for r in matrix_rows if r["nachweis"] == b) for b in ("B1", "B2")}
     print(
         f"{len(matrix_rows)} Befunde geprüft "
         f"(W4: {counts_w['W4']}, W3: {counts_w['W3']}, W2: {counts_w['W2']}, W1: {counts_w['W1']}; "
@@ -437,7 +719,8 @@ def check_befunde(repo_root: Path, befunde_path: Path) -> int:
 def main(argv: list[str]) -> int:
     repo_root = Path(__file__).resolve().parent.parent
     befunde_path = Path(argv[1]).resolve() if len(argv) > 1 else repo_root / "BEFUNDE.md"
-    return check_befunde(repo_root, befunde_path)
+    readme_path = Path(argv[2]).resolve() if len(argv) > 2 else None
+    return check_befunde(repo_root, befunde_path, readme_path)
 
 
 if __name__ == "__main__":

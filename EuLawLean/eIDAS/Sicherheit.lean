@@ -154,10 +154,15 @@ theorem rechtzeitig_nie_ja (p : Meldepflicht) (z : Vorfallzeiten) : rechtzeitig 
   split <;> decide
 
 /-- Kern des Unterschieds: Erfährt ein Anbieter erst 30 Stunden nach dem Vorfall davon und meldet
-    zwei Stunden später, ist das für einen qualifizierten Anbieter verspätet (Frist ab Vorfall),
-    für einen nichtqualifizierten nicht feststellbar verspätet (Frist ab Kenntnis). -/
-example : rechtzeitig (eidasMeldepflicht true) ⟨30, 32⟩ = .nein := by decide
-example : rechtzeitig (eidasMeldepflicht false) ⟨30, 32⟩ = .offen := by decide
+    zwei Stunden später, ist das für einen qualifizierten Anbieter nach eIDAS Art. 24 Abs. 2
+    Buchst. fb verspätet (Frist ab Vorfall), für einen nichtqualifizierten nach Art. 19a Abs. 1
+    Buchst. b sowie unter NIS-2 Art. 23 Abs. 4 UAbs. 2 hingegen nicht feststellbar verspätet
+    (Frist ab Kenntnis). -/
+theorem spaltung_meldeuhr_vorfall_vs_kenntnis :
+    rechtzeitig (eidasMeldepflicht true) ⟨30, 32⟩ = .nein ∧
+    rechtzeitig (eidasMeldepflicht false) ⟨30, 32⟩ = .offen ∧
+    rechtzeitig (nis2Meldepflicht true) ⟨30, 32⟩ = .offen := by
+  decide
 
 /-- Für qualifizierte Anbieter ist die Frist nach Art. 24 Abs. 2 Buchst. fb nie länger als die
     nach Art. 19a Abs. 1 Buchst. b: Ist die Meldung nach Art. 19a verspätet, dann auch nach
