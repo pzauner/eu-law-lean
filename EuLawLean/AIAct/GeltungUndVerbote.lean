@@ -12,46 +12,59 @@ Modelliert:
 * **Art. 113**: Gestaffelter Geltungsbeginn in der konsolidierten Fassung vom 27. 7. 2026:
   2. Februar 2025 (Kapitel I und II ohne Art. 5 Abs. 1 UAbs. 1 Buchst. ba, bb und Abs. 1a, 1b),
   2. August 2025 (Kapitel III Abschnitt 4, Kapitel V, VII, XII ohne Art. 101 sowie Art. 78),
-  27. Juli 2026 (Art. 102 bis 110), 2. August 2026 (allgemeiner Geltungsbeginn, insb. Art. 50
-  und Art. 101), 2. Dezember 2026 (Art. 5 Buchst. ba, bb und Abs. 1a, 1b), 2. Dezember 2027
-  (Hochrisiko-KI nach Art. 6 Abs. 2 und Anhang III), 2. August 2028 (Hochrisiko-KI nach Art. 6
-  Abs. 1 und Anhang I).
-* **Art. 2 Abs. 1, 3, 4, 6, 8, 10, 12**: Territorialer und persönlicher Anwendungsbereich
-  (Anbieter, Betreiber, Drittlands-Ausgabenverwendung in der Union, Einführer/Händler,
-  Produkthersteller, Bevollmächtigte, betroffene Personen) sowie Ausschlüsse (Militär,
-  Verteidigung, nationale Sicherheit; Drittlands-Strafverfolgung mit Grundrechtsgarantien;
-  alleinige wissenschaftliche Forschung und Entwicklung; vor-marktliche Forschung/Tests außer
-  Tests unter Realbedingungen; ausschließlich persönliche, nicht berufliche Betreiber-Nutzung;
-  freie und quelloffene Lizenzen mit Rückausnahme für Hochrisiko-KI, Art. 5 und Art. 50).
+  27. Juli 2026 (Art. 102 bis 110), 2. August 2026 (allgemeiner Geltungsbeginn, insb. Art. 49,
+  Art. 50 und Art. 101), 2. Dezember 2026 (Art. 5 Buchst. ba, bb und Abs. 1a, 1b),
+  2. Dezember 2027 (Hochrisiko-KI nach Art. 6 Abs. 2 und Anhang III), 2. August 2028
+  (Hochrisiko-KI nach Art. 6 Abs. 1 und Anhang I).
+* **Art. 2 Abs. 1, Abs. 3 UAbs. 2, Abs. 4, 6, 8, 10 und 12**: Territorialer und persönlicher
+  Anwendungsbereich (Anbieter, Betreiber, Drittlands-Ausgabenverwendung in der Union,
+  Einführer/Händler, Produkthersteller, Bevollmächtigte, betroffene Personen), differenziert
+  nach Regelungsgegenstand (`kiSystem` vs. `gpaiModell`), sowie Ausschlüsse:
+  Militär/Verteidigung/nationale Sicherheit (Abs. 3 UAbs. 2, nur für KI-Systeme);
+  Drittlands-Strafverfolgung mit Grundrechtsgarantien (Abs. 4, nur für KI-Systeme);
+  alleinige wissenschaftliche Forschung und Entwicklung (Abs. 6, für KI-Systeme und KI-Modelle);
+  vor-marktliche Forschung/Tests außer Tests unter Realbedingungen (Abs. 8, für KI-Systeme und
+  KI-Modelle); ausschließlich persönliche, nicht berufliche Betreiber-Nutzung (Abs. 10, nur für
+  Pflichten von Betreibern von KI-Systemen); freie und quelloffene Lizenzen mit Rückausnahme für
+  Hochrisiko-KI, Art. 5 und Art. 50 (Abs. 12, nur für KI-Systeme — Open-Source-GPAI-Modelle
+  bleiben im Anwendungsbereich und unterliegen den Sonderregeln der Art. 53 Abs. 2, Art. 54 Abs. 6).
 * **Art. 5 Abs. 1 Buchst. a, b, ba, bb, c, d, e, f, g, h sowie Abs. 1a, 1b, 2 bis 5**:
   Alle verbotenen KI-Praktiken einschließlich der durch VO (EU) 2026/1744 eingefügten Verbote
   nicht einvernehmlicher intimer Inhalte (Buchst. ba) und CSAM-Materialien (Buchst. bb) samt
   deren Eingrenzungen in Abs. 1a und 1b, der Bereichsausnahmen (z. B. medizinische oder
   Sicherheitsgründe bei Buchst. f; Unterstützung menschlicher Bewertung auf objektiven Tatsachen
-  bei Buchst. d; rechtmäßig erworbene Datensätze/Strafverfolgung bei Buchst. g) und der engen
-  Ausnahmen zur biometrischen Echtzeit-Fernidentifizierung (Buchst. h mit 4-Jahres-Strafmaßgrenze
-  und Abs. 2 bis 5 einschließlich 24-Stunden-Eilantragsfrist).
-
-Lesarten:
-* `LesartArt2Abs10` zu Art. 2 Abs. 10 (persönliche, nicht berufliche Nutzung):
-  `nurBetreiberpflichten` folgt dem Wortlaut („gilt nicht für die Pflichten von Betreibern, die
-  natürliche Personen sind …“) und nimmt ausschließlich Betreiberpflichten aus; `vollAusschluss`
-  bildet die vereinzelt erwogene weite Lesart ab, die bei ausschließlich privater Nutzung
-  auch andere Rollen (etwa private Eigenentwicklung) vollständig ausnimmt.
+  bei Buchst. d; Kennzeichnung oder Filterung rechtmäßig erworbener biometrischer Datensätze
+  sowie Kategorisierung biometrischer Daten im Bereich der Strafverfolgung bei Buchst. g) und
+  der engen Ausnahmen zur biometrischen Echtzeit-Fernidentifizierung in öffentlich zugänglichen
+  Räumen zu Strafverfolgungszwecken (Buchst. h mit 4-Jahres-Strafmaßgrenze, Abs. 2 UAbs. 1
+  Identitätsbestätigung der speziell betroffenen Person, Abs. 2 UAbs. 2 mit übergangsrechtlicher
+  Offenheit vor Geltungsbeginn von Art. 49 am 2. 8. 2026 und Art. 27 am 2. 12. 2027, Abs. 3
+  einschließlich unverzüglicher 24-Stunden-Eilantragsfrist, Abs. 5 nationale Ermächtigung sowie
+  eigenständiges Prädikat für nachgelagerte Mitteilungs- und Verfahrenspflichten nach Abs. 4
+  und Abs. 3 UAbs. 2 Satz 3).
 
 Nicht modelliert:
-* Übergangsbestimmungen für bereits in Verkehr gebrachte KI-Systeme und GPAI-Modelle (Art. 111)
-  sowie Sonderregeln für Groß-IT-Systeme in Anhang X (Art. 111 Abs. 1).
+* Übergangsbestimmungen für Groß-IT-Systeme in Anhang X (Art. 111 Abs. 1) und für bereits in
+  Verkehr gebrachte Hochrisiko-KI-Systeme (Art. 111 Abs. 2); die Übergangsregeln des Art. 111
+  Abs. 3 (GPAI) und Abs. 4 (Art. 50 Abs. 2) sind in `HochrisikoUndGPAI` bzw.
+  `TransparenzUndSanktionen` modelliert.
 * Art. 2 Abs. 2 und Abs. 13 (Teilgeltung bzw. künftige delegierte Rechtsakte zur Begrenzung
-  von Pflichten für Anhang-I-Produkte), Art. 2 Abs. 5, 7, 9, 11 (Verhältnis zu DSA, DSGVO,
-  Verbraucherschutz und Arbeitsrecht).
-* Detaillierte nationale Ermächtigungs-, Verfahrens- und Berichtspflichten zu Art. 5 Abs. 5
-  bis 7 sowie die vollständige Subsumtion von Straftaten unter Anhang II oder RL 2011/93/EU
-  (diese werden als Eingabeparameter übergeben).
+  von Pflichten für Anhang-I-Produkte), Art. 2 Abs. 3 UAbs. 1 (allgemeine Unionsrechts- und
+  nationale Sicherheitszuständigkeit) und Art. 2 Abs. 3 UAbs. 3 (nicht in der Union in Verkehr
+  gebrachte/in Betrieb genommene KI-Systeme, deren Ausgaben in der Union ausschließlich für
+  militärische Zwecke, Verteidigungszwecke oder Zwecke der nationalen Sicherheit verwendet
+  werden), sowie Art. 2 Abs. 5, 7, 9, 11 (Verhältnis zu DSA, DSGVO, Verbraucherschutz und
+  Arbeitsrecht).
+* Die einzelnen Abwägungsgesichtspunkte des Art. 5 Abs. 2 UAbs. 1 Buchst. a und b (Art der
+  Situation, Folgen für Rechte und Freiheiten aller betroffenen Personen) werden nicht getrennt
+  aufgeschlüsselt, sondern in den Wertungsparameter `unbedingtErforderlichUndVerhaeltnismaessig`
+  aufgenommen; ebenso nicht modelliert sind detaillierte nationale Ermächtigungs-, Verfahrens-
+  und Berichtspflichten (Art. 5 Abs. 5 bis 7) sowie die Subsumtion von Straftaten unter
+  Anhang II oder RL 2011/93/EU (diese werden als Eingabeparameter übergeben).
 * Tatbestandliche Wertungen unbestimmter Rechtsbegriffe („wesentlich“, „erheblicher Schaden“,
-  „ungerechtfertigt oder unverhältnismäßig“, „unbedingt erforderlich“, „zumutbare und
-  angemessene technische Sicherheitsmaßnahmen“); diese werden als `Ergebnis` übergeben und
-  führen bei `.offen` zu einem offenen Gesamtergebnis.
+  „ungerechtfertigt oder unverhältnismäßig“, „unbedingt erforderlich“, „unverzüglich“,
+  „zumutbare und angemessene technische Sicherheitsmaßnahmen“); diese werden als `Ergebnis`
+  übergeben und führen bei `.offen` zu einem offenen Gesamtergebnis.
 -/
 
 namespace EuLawLean.AIAct
@@ -107,7 +120,20 @@ def art2_1_c : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 1 Buchst. c"
   einem Drittland befinden, wenn die vom KI-System hervorgebrachte Ausgabe in der Union verwendet \
   wird;"
 
-def art2_3 : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 3"
+def art2_1_d : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 1 Buchst. d"
+  "Einführer und Händler von KI-Systemen;"
+
+def art2_1_e : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 1 Buchst. e"
+  "Produkthersteller, die KI-Systeme zusammen mit ihrem Produkt unter ihrem eigenen Namen oder ihrer \
+  Handelsmarke in Verkehr bringen oder in Betrieb nehmen;"
+
+def art2_1_f : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 1 Buchst. f"
+  "Bevollmächtigte von Anbietern, die nicht in der Union niedergelassen sind;"
+
+def art2_1_g : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 1 Buchst. g"
+  "betroffene Personen, die sich in der Union befinden."
+
+def art2_3 : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 3 UAbs. 2"
   "Diese Verordnung gilt nicht für KI-Systeme, wenn und soweit sie ausschließlich für militärische \
   Zwecke, Verteidigungszwecke oder Zwecke der nationalen Sicherheit in Verkehr gebracht, in \
   Betrieb genommen oder, mit oder ohne Änderungen, verwendet werden, unabhängig von der Art der \
@@ -142,27 +168,30 @@ def art2_12 : Zitat := zitat "02024R1689-20260727" "Art. 2 Abs. 12"
   bereitgestellt werden, es sei denn, sie werden als Hochrisiko-KI-Systeme oder als ein KI-System, \
   das unter Artikel 5 oder 50 fällt, in Verkehr gebracht oder in Betrieb genommen."
 
-def art113_allgemein : Zitat := zitat "02024R1689-20260727" "Art. 113"
+def art113_allgemein : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 2"
   "Sie gilt ab dem 2. August 2026."
 
-def art113_a : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. a"
+def art113_a : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. a"
   "Die Kapitel I und II gelten ab dem 2. Februar 2025, mit Ausnahme von Artikel 5 Absatz 1 \
   Unterabsatz 1 Buchstaben ba und bb und Artikel 5 Absätze 1a und 1b, die ab dem 2. Dezember 2026 \
   gelten;"
 
-def art113_b : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. b"
+def art113_b : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. b"
   "Kapitel III Abschnitt 4, Kapitel V, Kapitel VII und Kapitel XII sowie Artikel 78 gelten ab dem \
   2. August 2025, mit Ausnahme des Artikels 101;"
 
-def art113_c_i : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. c"
+def art113_c_einleitung : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. c"
+  "Kapitel III Abschnitte 1, 2 und 3, mit Ausnahme von Artikel 6 Absatz 5, gelten ab dem:"
+
+def art113_c_i : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. c Ziff. i"
   "2. Dezember 2027 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 2 und Anhang III als \
   hochriskant eingestuft sind, und"
 
-def art113_c_ii : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. c"
+def art113_c_ii : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. c Ziff. ii"
   "2. August 2028 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 1 und Anhang I als \
   hochriskant eingestuft sind;"
 
-def art113_d : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. d"
+def art113_d : Zitat := zitat "02024R1689-20260727" "Art. 113 Abs. 3 Buchst. d"
   "Die Artikel 102 bis 110 gelten ab dem 27. Juli 2026."
 
 def art5_1_a : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. a"
@@ -198,12 +227,25 @@ def art5_1_bb : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. bb"
   oder manipuliert, es sei denn, nach nationalem Recht gilt das „unrechtmäßige“ Verhalten als \
   gerechtfertigt;"
 
-def art5_1a_a : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a"
+def art5_1a_a : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a Buchst. a"
   "Das Inverkehrbringen oder die Inbetriebnahme eines KI-Systems, das Material oder Darbietungen \
   im Sinne von Absatz 1 Unterabsatz 1 Buchstaben ba oder bb generiert oder manipuliert, ist nur \
   verboten, wenn"
 
-def art5_1a_b : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a"
+def art5_1a_a_i : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a Buchst. a Ziff. i"
+  "die Erzeugung oder Manipulation die Zweckbestimmung des KI-Systems sind oder"
+
+def art5_1a_a_ii : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a Buchst. a Ziff. ii"
+  "aufgrund der Gestaltung, des Trainings, der Architektur, der Fähigkeiten oder der nutzerseitigen \
+  Funktionen des Systems diese Erzeugung oder Manipulation ein nach vernünftigem Ermessen \
+  absehbares und reproduzierbares Ergebnis ist, ohne dass erhebliche technische Änderungen \
+  erforderlich sind, und das System nicht über zumutbare und angemessene technische \
+  Sicherheitsmaßnahmen und andere Schutzvorkehrungen verfügt, um diese Erzeugung oder Manipulation \
+  unter Berücksichtigung einer nach vernünftigem Ermessen absehbaren missbräuchlichen Nutzung \
+  zuverlässig zu verhindern und eine beobachtete oder gemeldete missbräuchliche Nutzung zu \
+  korrigieren."
+
+def art5_1a_b : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1a Buchst. b"
   "Die Verwendung eines KI-Systems, mit dem Material oder Darbietungen im Sinne von Absatz 1 \
   Unterabsatz 1 Buchstaben ba und bb erzeugt oder manipuliert werden, ist nur verboten, wenn der \
   Betreiber das System zum Zwecke der Erzeugung oder der Manipulation solchen Materials oder \
@@ -221,6 +263,16 @@ def art5_1_c : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. c"
   der Grundlage ihres sozialen Verhaltens oder bekannter, abgeleiteter oder vorhergesagter \
   persönlicher Eigenschaften oder Persönlichkeitsmerkmale, wobei die soziale Bewertung zu einem \
   oder beiden der folgenden Ergebnisse führt:"
+
+def art5_1_c_i : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. c Ziff. i"
+  "Schlechterstellung oder Benachteiligung bestimmter natürlicher Personen oder Gruppen von \
+  Personen in sozialen Zusammenhängen, die in keinem Zusammenhang zu den Umständen stehen, unter \
+  denen die Daten ursprünglich erzeugt oder erhoben wurden;"
+
+def art5_1_c_ii : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. c Ziff. ii"
+  "Schlechterstellung oder Benachteiligung bestimmter natürlicher Personen oder Gruppen von \
+  Personen in einer Weise, die im Hinblick auf ihr soziales Verhalten oder dessen Tragweite \
+  ungerechtfertigt oder unverhältnismäßig ist;"
 
 def art5_1_d : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. d"
   "das Inverkehrbringen, die Inbetriebnahme für diesen spezifischen Zweck oder die Verwendung \
@@ -258,14 +310,33 @@ def art5_1_h : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. h"
   Räumen zu Strafverfolgungszwecken, außer wenn und insoweit dies im Hinblick auf eines der \
   folgenden Ziele unbedingt erforderlich ist:"
 
-def art5_1_h_iii : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. h"
+def art5_1_h_i : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. h Ziff. i"
+  "gezielte Suche nach bestimmten Opfern von Entführung, Menschenhandel oder sexueller Ausbeutung \
+  sowie die Suche nach vermissten Personen;"
+
+def art5_1_h_ii : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. h Ziff. ii"
+  "Abwenden einer konkreten, erheblichen und unmittelbaren Gefahr für das Leben oder die \
+  körperliche Unversehrtheit natürlicher Personen oder einer tatsächlichen und bestehenden oder \
+  tatsächlichen und vorhersehbaren Gefahr eines Terroranschlags;"
+
+def art5_1_h_iii : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 Buchst. h Ziff. iii"
   "Aufspüren oder Identifizieren einer Person, die der Begehung einer Straftat verdächtigt wird, \
   zum Zwecke der Durchführung von strafrechtlichen Ermittlungen oder von Strafverfahren oder der \
   Vollstreckung einer Strafe für die in Anhang II aufgeführten Straftaten, die in dem betreffenden \
   Mitgliedstaat nach dessen Recht mit einer Freiheitsstrafe oder einer freiheitsentziehenden \
   Maßregel der Sicherung im Höchstmaß von mindestens vier Jahren bedroht ist."
 
-def art5_2 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 2"
+def art5_1_uabs2 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 1 UAbs. 2"
+  "Unterabsatz 1 Buchstabe h gilt unbeschadet des Artikels 9 der Verordnung (EU) 2016/679 für die \
+  Verarbeitung biometrischer Daten zu anderen Zwecken als der Strafverfolgung."
+
+def art5_2_uabs1 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 2 UAbs. 1"
+  "Die Verwendung biometrischer Echtzeit-Fernidentifizierungssysteme in öffentlich zugänglichen \
+  Räumen zu Strafverfolgungszwecken im Hinblick auf die in Absatz 1 Unterabsatz 1 Buchstabe h \
+  genannten Ziele darf für die in jenem Buchstaben genannten Zwecke nur zur Bestätigung der \
+  Identität der speziell betroffenen Person erfolgen, wobei folgende Elemente berücksichtigt werden:"
+
+def art5_2 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 2 UAbs. 2 Satz 2–3"
   "Die Verwendung biometrischer Echtzeit-Fernidentifizierungssysteme in öffentlich zugänglichen \
   Räumen ist nur dann zu gestatten, wenn die Strafverfolgungsbehörde eine Folgenabschätzung im \
   Hinblick auf die Grundrechte gemäß Artikel 27 abgeschlossen und das System gemäß Artikel 49 in \
@@ -273,18 +344,37 @@ def art5_2 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 2"
   der Verwendung solcher Systeme zunächst ohne Registrierung in der EU-Datenbank begonnen werden, \
   sofern diese Registrierung unverzüglich erfolgt."
 
-def art5_3 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 3"
+def art5_3_uabs1_satz1 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 3 UAbs. 1 Satz 1"
+  "Für die Zwecke des Absatz 1 Unterabsatz 1 Buchstabe h und des Absatzes 2 ist für jede \
+  Verwendung eines biometrischen Echtzeit-Fernidentifizierungssystems in öffentlich zugänglichen \
+  Räumen zu Strafverfolgungszwecken eine vorherige Genehmigung erforderlich, die von einer \
+  Justizbehörde oder einer unabhängigen Verwaltungsbehörde des Mitgliedstaats, in dem die \
+  Verwendung erfolgen soll, auf begründeten Antrag und gemäß den in Absatz 5 genannten \
+  detaillierten nationalen Rechtsvorschriften erteilt wird, wobei deren Entscheidung bindend ist."
+
+def art5_3 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 3 UAbs. 1 Satz 2–3"
   "In hinreichend begründeten dringenden Fällen kann jedoch mit der Verwendung eines solchen \
   Systems zunächst ohne Genehmigung begonnen werden, sofern eine solche Genehmigung unverzüglich, \
   spätestens jedoch innerhalb von 24 Stunden beantragt wird. Wird eine solche Genehmigung \
   abgelehnt, so wird die Verwendung mit sofortiger Wirkung eingestellt und werden alle Daten sowie \
   die Ergebnisse und Ausgaben dieser Verwendung unverzüglich verworfen und gelöscht."
 
-def art5_4 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 4"
+def art5_3_uabs2_satz3 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 3 UAbs. 2 Satz 3"
+  "Eine Entscheidung, aus der sich eine nachteilige Rechtsfolge für eine Person ergibt, darf nicht \
+  ausschließlich auf der Grundlage der Ausgabe des biometrischen \
+  Echtzeit-Fernidentifizierungssystems getroffen werden."
+
+def art5_4 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 4 Satz 1"
   "Unbeschadet des Absatzes 3 wird jede Verwendung eines biometrischen \
   Echtzeit-Fernidentifizierungssystems in öffentlich zugänglichen Räumen zu Strafverfolgungszwecken \
   der zuständigen Marktüberwachungsbehörde und der nationalen Datenschutzbehörde gemäß den in \
   Absatz 5 genannten nationalen Vorschriften mitgeteilt."
+
+def art5_5_satz1 : Zitat := zitat "02024R1689-20260727" "Art. 5 Abs. 5 Satz 1"
+  "Ein Mitgliedstaat kann die Möglichkeit einer vollständigen oder teilweisen Ermächtigung zur \
+  Verwendung biometrischer Echtzeit-Fernidentifizierungssysteme in öffentlich zugänglichen Räumen \
+  zu Strafverfolgungszwecken innerhalb der in Absatz 1 Unterabsatz 1 Buchstabe h sowie Absätze 2 \
+  und 3 aufgeführten Grenzen und unter den dort genannten Bedingungen vorsehen."
 
 /-! ## Art. 113: Gestaffelter Geltungsbeginn -/
 
@@ -296,7 +386,7 @@ inductive Regelungsbereich where
   | gpaiUndSanktionenOhneArt101
   /-- Art. 102 bis 110 (Änderung sektorspezifischer Rechtsakte): 27. 7. 2026. -/
   | art102Bis110
-  /-- Allgemeiner Geltungsbeginn (u. a. Art. 50 Transparenz und Art. 101 GPAI-Geldbußen): 2. 8. 2026. -/
+  /-- Allgemeiner Geltungsbeginn (u. a. Art. 49 EU-Datenbank, Art. 50 Transparenz, Art. 101): 2. 8. 2026. -/
   | allgemeinUndArt50UndArt101
   /-- Art. 5 Abs. 1 UAbs. 1 Buchst. ba, bb sowie Abs. 1a, 1b (VO (EU) 2026/1744): 2. 12. 2026. -/
   | art5IntimeInhalteUndCsam
@@ -321,6 +411,15 @@ def bereichAnwendbar (stichtag : DatumZahl) (b : Regelungsbereich) : Bool :=
   stichtag ≥ geltungsbeginn b
 
 /-! ## Art. 2: Territorialer und persönlicher Anwendungsbereich -/
+
+/-- Regelungsgegenstand im Anwendungsbereich nach Art. 2:
+    Art. 2 Abs. 3 UAbs. 2, Abs. 4, Abs. 10 und Abs. 12 gelten nach dem Wortlaut nur für
+    KI-Systeme, nicht für KI-Modelle mit allgemeinem Verwendungszweck (GPAI-Modelle);
+    Art. 2 Abs. 6 und Abs. 8 erfassen dagegen KI-Systeme und KI-Modelle. -/
+inductive Gegenstand where
+  | kiSystem
+  | gpaiModell
+deriving DecidableEq, Repr
 
 /-- Anknüpfungspunkte des räumlichen und persönlichen Anwendungsbereichs nach Art. 2 Abs. 1. -/
 inductive Akteursrolle where
@@ -351,36 +450,35 @@ def Akteursrolle.istBetreiberrolle : Akteursrolle → Bool
   | .drittlandAusgabeInUnion true => true
   | _ => false
 
-/-- Lesart zu Art. 2 Abs. 10 (ausschließlich persönliche, nicht berufliche Tätigkeit). -/
-inductive LesartArt2Abs10 where
-  /-- Wortlaut: nimmt ausschließlich Pflichten von Betreibern (natürlichen Personen) aus. -/
-  | nurBetreiberpflichten
-  /-- Weite Lesart: schließt die Anwendung auch über reine Betreiberpflichten hinaus aus. -/
-  | vollAusschluss
-deriving DecidableEq, Repr
-
 /-- Sachverhalt für die Prüfung des Anwendungsbereichs nach Art. 2 Abs. 1, 3, 4, 6, 8, 10 und 12. -/
 structure Geltungsfall where
   rolle : Akteursrolle
-  /-- Abs. 3: Ausschließlich militärische Zwecke, Verteidigungszwecke oder nationale Sicherheit. -/
+  /-- Regelungsgegenstand (KI-System oder GPAI-Modell). Art. 2 Abs. 3 UAbs. 2, Abs. 4, Abs. 10
+      und Abs. 12 erfassen nach ihrem Wortlaut nur KI-Systeme; für Open-Source-GPAI-Modelle gelten
+      statt Art. 2 Abs. 12 die Sonderregeln der Art. 53 Abs. 2 und Art. 54 Abs. 6. -/
+  gegenstand : Gegenstand := .kiSystem
+  /-- Abs. 3 UAbs. 2 (nur für KI-Systeme): Ausschließlich militärische Zwecke, Verteidigungszwecke
+      oder nationale Sicherheit. -/
   ausschliesslichMilitaerOderNatSicherheit : Bool := false
-  /-- Abs. 4: Drittlandsbehörde oder internationale Organisation in der Strafverfolgungs- oder
-      Justizzusammenarbeit mit der Union/Mitgliedstaaten. -/
+  /-- Abs. 4 (nur für KI-Systeme): Drittlandsbehörde oder internationale Organisation in der
+      Strafverfolgungs- oder Justizzusammenarbeit mit der Union/Mitgliedstaaten. -/
   drittlandStrafverfolgungZusammenarbeit : Bool := false
   /-- Abs. 4: Bietet das Drittland bzw. die internationale Organisation angemessene
       Grundrechtsgarantien? `none`, wenn ungeklärt. -/
   drittlandAngemesseneGarantien : Option Bool := none
-  /-- Abs. 6: Eigens für den alleinigen Zweck wissenschaftlicher Forschung und Entwicklung
-      entwickelt und in Betrieb genommen. -/
+  /-- Abs. 6 (KI-Systeme und KI-Modelle): Eigens für den alleinigen Zweck wissenschaftlicher
+      Forschung und Entwicklung entwickelt und in Betrieb genommen. -/
   alleinWissenschaftlicheForschung : Bool := false
-  /-- Abs. 8: Forschungs-, Test- und Entwicklungstätigkeit vor Inverkehrbringen/Inbetriebnahme. -/
+  /-- Abs. 8 (KI-Systeme und KI-Modelle): Forschungs-, Test- und Entwicklungstätigkeit vor
+      Inverkehrbringen/Inbetriebnahme. -/
   vorMarktForschungOderTest : Bool := false
   /-- Abs. 8 Satz 3: Handelt es sich um Tests unter Realbedingungen (nicht ausgeschlossen)? -/
   testUnterRealbedingungen : Bool := false
-  /-- Abs. 10: Natürliche Person handelt im Rahmen einer ausschließlich persönlichen und nicht
-      beruflichen Tätigkeit. -/
+  /-- Abs. 10 (nur Pflichten von Betreibern von KI-Systemen): Natürliche Person handelt im Rahmen
+      einer ausschließlich persönlichen und nicht beruflichen Tätigkeit. Betroffene Personen in der
+      Union (Abs. 1 Buchst. g) und andere Rollen werden hiervon nicht ausgenommen. -/
   persoenlichNichtBeruflich : Bool := false
-  /-- Abs. 12: Bereitstellung unter freien und quelloffenen Lizenzen. -/
+  /-- Abs. 12 (nur für KI-Systeme): Bereitstellung unter freien und quelloffenen Lizenzen. -/
   freieQuelloffeneLizenz : Bool := false
   /-- Abs. 12 Rückausnahme: Als Hochrisiko-KI-System in Verkehr gebracht oder in Betrieb genommen. -/
   istHochrisiko : Bool := false
@@ -390,17 +488,18 @@ structure Geltungsfall where
   faelltUnterArt50 : Bool := false
 deriving Repr
 
-/-- Art. 2 Abs. 1, 3, 4, 6, 8, 10 und 12: Fällt der Sachverhalt in den Anwendungsbereich der KI-VO? -/
-def imAnwendungsbereich (l : LesartArt2Abs10) (f : Geltungsfall) : Ergebnis :=
+/-- Art. 2 Abs. 1, Abs. 3 UAbs. 2, Abs. 4, 6, 8, 10 und 12: Fällt der Sachverhalt in den
+    Anwendungsbereich der KI-VO? -/
+def imAnwendungsbereich (f : Geltungsfall) : Ergebnis :=
   if f.rolle == .keinUnionsbezug then .nein
-  else if f.ausschliesslichMilitaerOderNatSicherheit then .nein
+  else if f.gegenstand == .kiSystem && f.ausschliesslichMilitaerOderNatSicherheit then .nein
   else if f.alleinWissenschaftlicheForschung then .nein
   else if f.vorMarktForschungOderTest && !f.testUnterRealbedingungen then .nein
-  else if f.persoenlichNichtBeruflich &&
-      (l == .vollAusschluss || f.rolle.istBetreiberrolle) then .nein
-  else if f.freieQuelloffeneLizenz &&
+  else if f.gegenstand == .kiSystem && f.persoenlichNichtBeruflich && f.rolle.istBetreiberrolle then
+    .nein
+  else if f.gegenstand == .kiSystem && f.freieQuelloffeneLizenz &&
       !(f.istHochrisiko || f.faelltUnterArt5 || f.faelltUnterArt50) then .nein
-  else if f.drittlandStrafverfolgungZusammenarbeit then
+  else if f.gegenstand == .kiSystem && f.drittlandStrafverfolgungZusammenarbeit then
     match f.drittlandAngemesseneGarantien with
     | some true => .nein
     | some false => .ja
@@ -421,7 +520,8 @@ inductive HandlungsformArt5Abs1a where
   | verwendung (zuDiesemZweck : Bool)
 deriving Repr
 
-/-- Ziel der biometrischen Echtzeit-Fernidentifizierung zu Strafverfolgungszwecken nach Art. 5 Abs. 1 Buchst. h. -/
+/-- Ziel der biometrischen Echtzeit-Fernidentifizierung in öffentlich zugänglichen Räumen zu
+    Strafverfolgungszwecken nach Art. 5 Abs. 1 Buchst. h. -/
 inductive EchtzeitBiometrieZiel where
   /-- Keines der drei abschließend genannten Ziele. -/
   | keines
@@ -436,58 +536,112 @@ inductive EchtzeitBiometrieZiel where
   | straftatAnhangII (inAnhangII : Bool) (hoechststrafeJahre : Nat)
 deriving DecidableEq, Repr
 
-/-- Sachverhalt für die enge Ausnahme nach Art. 5 Abs. 1 Buchst. h und Abs. 2 bis 5. -/
+/-- Sachverhalt für die enge Ausnahme nach Art. 5 Abs. 1 Buchst. h und Abs. 2 bis 5.
+    Hinweis zum Anwendungsbereich des Art. 5 Abs. 1 Buchst. h: Das Verbot und diese Ausnahme
+    erfassen ausschließlich die Verwendung biometrischer Echtzeit-Fernidentifizierungssysteme
+    **in öffentlich zugänglichen Räumen zu Strafverfolgungszwecken** (Art. 5 Abs. 1 UAbs. 2 lässt
+    Art. 9 DSGVO für andere Zwecke als die Strafverfolgung unberührt). -/
 structure EchtzeitBiometrieFall where
   ziel : EchtzeitBiometrieZiel
-  /-- Buchst. h & Abs. 2 & Abs. 3 UAbs. 2: Unbedingt erforderlich und verhältnismäßig
-      (unbestimmter Rechtsbegriff). -/
+  /-- Abs. 2 UAbs. 1: Die Verwendung erfolgt nur zur Bestätigung der Identität der speziell
+      betroffenen Person. -/
+  nurBestaetigungIdentitaetBetroffenerPerson : Bool
+  /-- Buchst. h, Abs. 2 UAbs. 1 Buchst. a–b & Abs. 3 UAbs. 2: Unbedingt erforderlich und
+      verhältnismäßig (unbestimmter Rechtsbegriff). -/
   unbedingtErforderlichUndVerhaeltnismaessig : Ergebnis
   /-- Abs. 5: Der Mitgliedstaat hat die Verwendung im nationalen Recht ermächtigt. -/
   nationaleErmaechtigung : Bool
-  /-- Abs. 2 UAbs. 2: Grundrechte-Folgenabschätzung nach Art. 27 abgeschlossen. -/
+  /-- Abs. 2 UAbs. 2 Satz 2: Grundrechte-Folgenabschätzung nach Art. 27 abgeschlossen.
+      Hinweis (Art. 113): Art. 27 gilt für Anhang-III-Systeme erst ab dem 2. 12. 2027. -/
   grundrechteFolgenabschaetzungArt27 : Bool
-  /-- Abs. 2 UAbs. 2: Registrierung in der EU-Datenbank nach Art. 49 erfolgt. -/
+  /-- Abs. 2 UAbs. 2 Satz 2: Vorherige Registrierung in der EU-Datenbank nach Art. 49 erfolgt.
+      Hinweis (Art. 113): Art. 49 gilt erst ab dem 2. 8. 2026. -/
   registrierungEuDatenbank : Bool
-  /-- Abs. 3: Vorherige Genehmigung einer Justiz- oder unabhängigen Verwaltungsbehörde liegt vor. -/
+  /-- Abs. 2 UAbs. 2 Satz 3: Bei dringendem Fall ohne vorherige Registrierung — wurde die
+      Registrierung in der EU-Datenbank unverzüglich nachgeholt (`some true`), unterblieben/verspätet
+      (`some false`) oder ist dies ungeklärt (`none`)? -/
+  registrierungNachgeholt : Option Bool := none
+  /-- Abs. 3 UAbs. 1 Satz 1: Vorherige Genehmigung einer Justiz- oder unabhängigen
+      Verwaltungsbehörde liegt vor. -/
   vorherigeGenehmigung : Bool
-  /-- Abs. 2 UAbs. 2 & Abs. 3: Hinreichend begründeter dringender Fall. -/
+  /-- Abs. 2 UAbs. 2 Satz 3 & Abs. 3 UAbs. 1 Satz 2: Hinreichend begründeter dringender Fall. -/
   dringenderFall : Bool := false
-  /-- Abs. 3 Satz 2: Bei dringendem Fall ohne vorherige Genehmigung — binnen wie vieler Stunden
-      wurde die Genehmigung beantragt (Höchstfrist: 24 Stunden)? -/
-  eilantragStunden : Nat := 0
-  /-- Abs. 3 Satz 3: Wurde die nachträgliche Genehmigung abgelehnt? -/
+  /-- Abs. 3 UAbs. 1 Satz 2: Bei dringendem Fall ohne vorherige Genehmigung — binnen wie vieler
+      Stunden wurde die Genehmigung beantragt (Höchstfrist: 24 Stunden; `none` = nicht beantragt)? -/
+  eilantragStunden : Option Nat := none
+  /-- Abs. 3 UAbs. 1 Satz 2: Erfolgte der Eilantrag zudem „unverzüglich“ (unbestimmter
+      Rechtsbegriff neben der 24-Stunden-Höchstgrenze)? -/
+  antragUnverzueglich : Ergebnis := .offen
+  /-- Abs. 3 UAbs. 1 Satz 3: Wurde die (nachträgliche) Genehmigung abgelehnt? -/
   genehmigungAbgelehnt : Bool := false
-  /-- Abs. 4: Mitteilung an Marktüberwachungs- und Datenschutzbehörde erfolgt. -/
+  /-- Abs. 4 (nachgelagerte Mitteilungspflicht, siehe `echtzeitBiometrieNachgelagertePflichtenErfuellt`):
+      Mitteilung an Marktüberwachungs- und Datenschutzbehörde erfolgt. -/
   mitteilungAnBehoerden : Bool
-  /-- Abs. 3 UAbs. 2 Satz 3: Eine nachteilige Rechtsfolge darf nicht ausschließlich auf der Ausgabe
-      des Systems beruhen. -/
+  /-- Abs. 3 UAbs. 2 Satz 3 (nachgelagerte Verfahrenspflicht, siehe
+      `echtzeitBiometrieNachgelagertePflichtenErfuellt`): Beruht eine Entscheidung mit nachteiliger
+      Rechtsfolge ausschließlich auf der Systemausgabe? -/
   ausschliesslichAufAusgabeGestuetzteNachteiligeEntscheidung : Bool := false
 deriving Repr
 
-/-- Prüfung der kumulativen Ausnahmevoraussetzungen nach Art. 5 Abs. 1 Buchst. h und Abs. 2 bis 5.
-    Gibt `.ja` zurück, wenn die Ausnahme eingreift (Einsatz zulässig), `.nein`, wenn das Verbot
-    greift, und `.offen`, wenn die Erforderlichkeit/Verhältnismäßigkeit offen ist. -/
-def echtzeitBiometrieAusnahmeErfuellt (f : EchtzeitBiometrieFall) : Ergebnis :=
+/-- Prüfung der kumulativen Ausnahmevoraussetzungen nach Art. 5 Abs. 1 Buchst. h, Abs. 2, Abs. 3
+    UAbs. 1 und Abs. 5 am angegebenen `stichtag`.
+    * Gibt `.ja` zurück, wenn die Ausnahme eingreift (Einsatz nach Art. 5 zulässig), `.nein`, wenn
+      das Verbot greift, und `.offen`, wenn eine Wertung (Erforderlichkeit/Verhältnismäßigkeit,
+      Unverzüglichkeit) oder eine zeitliche Übergangsfrage offen ist.
+    * **Zeitliche Übergangsfrage zu Art. 5 Abs. 2 UAbs. 2**: Art. 5 gilt ab dem 2. 2. 2025,
+      während Art. 49 (EU-Datenbank) nach Art. 113 Abs. 2 erst ab dem 2. 8. 2026 und Art. 27
+      (Grundrechte-Folgenabschätzung) nach Art. 113 Abs. 3 Buchst. c Ziff. i erst ab dem
+      2. 12. 2027 gelten. Fehlt vor dem jeweiligen Geltungsbeginn der Verweisnorm die dort
+      genannte Voraussetzung (bei Erfüllung aller sonstigen zwingenden Voraussetzungen), liefert
+      die Funktion ehrlich `.offen` statt eines vorzeitigen Verbots.
+    * Nachgelagerte Pflichten nach Abs. 4 und Abs. 3 UAbs. 2 Satz 3 werden getrennt in
+      `echtzeitBiometrieNachgelagertePflichtenErfuellt` geprüft; ihre Verletzung macht den Einsatz
+      nicht rückwirkend zur verbotenen Praktik nach Art. 5 Abs. 1 Buchst. h. -/
+def echtzeitBiometrieAusnahmeErfuellt (stichtag : DatumZahl) (f : EchtzeitBiometrieFall) : Ergebnis :=
   let zielOk : Bool :=
     match f.ziel with
     | .keines => false
     | .opfersucheOderVermisste => true
     | .gefahrLebenOderTerror => true
     | .straftatAnhangII inAnhangII jahre => inAnhangII && decide (jahre ≥ 4)
-  let registrierungOk : Bool := f.registrierungEuDatenbank || f.dringenderFall
-  let genehmigungOk : Bool :=
-    if f.vorherigeGenehmigung then !f.genehmigungAbgelehnt
-    else f.dringenderFall && decide (f.eilantragStunden ≤ 24) && !f.genehmigungAbgelehnt
-  let formaleVoraussetzungen : Bool :=
-    zielOk &&
-    f.nationaleErmaechtigung &&
-    f.grundrechteFolgenabschaetzungArt27 &&
-    registrierungOk &&
-    genehmigungOk &&
-    f.mitteilungAnBehoerden &&
-    !f.ausschliesslichAufAusgabeGestuetzteNachteiligeEntscheidung
-  if !formaleVoraussetzungen then .nein
-  else f.unbedingtErforderlichUndVerhaeltnismaessig
+  let art27Ok : Ergebnis :=
+    if f.grundrechteFolgenabschaetzungArt27 then .ja
+    else if bereichAnwendbar stichtag .hochrisikoAnhangIII then .nein
+    else .offen
+  let registrierungOk : Ergebnis :=
+    if f.registrierungEuDatenbank then .ja
+    else if f.dringenderFall then
+      match f.registrierungNachgeholt with
+      | some true => .ja
+      | some false =>
+        if bereichAnwendbar stichtag .allgemeinUndArt50UndArt101 then .nein else .offen
+      | none => .offen
+    else if bereichAnwendbar stichtag .allgemeinUndArt50UndArt101 then .nein
+    else .offen
+  let genehmigungOk : Ergebnis :=
+    if f.genehmigungAbgelehnt then .nein
+    else if f.vorherigeGenehmigung then .ja
+    else if !f.dringenderFall then .nein
+    else
+      match f.eilantragStunden with
+      | none => .nein
+      | some std =>
+        if decide (std ≤ 24) then f.antragUnverzueglich
+        else .nein
+  if !(zielOk && f.nurBestaetigungIdentitaetBetroffenerPerson && f.nationaleErmaechtigung) then
+    .nein
+  else
+    ergebnisUnd art27Ok
+      (ergebnisUnd registrierungOk
+        (ergebnisUnd genehmigungOk f.unbedingtErforderlichUndVerhaeltnismaessig))
+
+/-- Nachgelagerte Mitteilungs- und Verfahrenspflichten bei biometrischer Echtzeit-Fernidentifizierung
+    nach Art. 5 Abs. 4 (Mitteilung an Marktüberwachungs- und Datenschutzbehörde) und Art. 5 Abs. 3
+    UAbs. 2 Satz 3 (Verbot einer ausschließlich auf die Systemausgabe gestützten nachteiligen
+    Entscheidung). Ein Verstoß gegen diese Pflichten ist eigenständig rechtswidrig, macht den
+    Einsatz aber nicht rückwirkend zu einer verbotenen Praktik nach Art. 5 Abs. 1 Buchst. h. -/
+def echtzeitBiometrieNachgelagertePflichtenErfuellt (f : EchtzeitBiometrieFall) : Bool :=
+  f.mitteilungAnBehoerden && !f.ausschliesslichAufAusgabeGestuetzteNachteiligeEntscheidung
 
 /-- Eingrenzung nach Art. 5 Abs. 1a für Buchst. ba und bb: Ist die jeweilige Handlungsform vom
     Verbot erfasst? -/
@@ -537,29 +691,33 @@ inductive PraktikArt5 where
   | emotionserkennungArbeitBildung
       (amArbeitsplatzOderBildung : Bool)
       (medizinischeOderSicherheitsgruende : Bool)
-  /-- Buchst. g: Biometrische Kategorisierung zur Ableitung sensibler Merkmale, außer rechtmäßige
-      Kennzeichnung oder Filterung von Datensätzen oder Strafverfolgung. -/
+  /-- Buchst. g: Biometrische Kategorisierung zur Ableitung sensibler Merkmale. Die enge Ausnahme
+      erfasst nach dem Wortlaut ausschließlich die Kennzeichnung oder Filterung rechtmäßig
+      erworbener biometrischer Datensätze (z. B. Bilder) oder die Kategorisierung biometrischer
+      Daten im Bereich der Strafverfolgung — keine pauschale Strafverfolgungsausnahme. -/
   | biometrischeKategorisierungSensibel
       (sensiblesMerkmalAbgeleitet : Bool)
-      (rechtmaessigeFilterungOderStrafverfolgung : Bool)
-  /-- Buchst. h i. V. m. Abs. 2 bis 5: Biometrische Echtzeit-Fernidentifizierung in öffentlich
-      zugänglichen Räumen zu Strafverfolgungszwecken. -/
+      (filterungRechtmaessigerBiomDatensaetzeOderKategorisierungStrafverfolgung : Bool)
+  /-- Buchst. h i. V. m. Abs. 2 bis 5: Verwendung biometrischer Echtzeit-Fernidentifizierungssysteme
+      ausschließlich in öffentlich zugänglichen Räumen zu Strafverfolgungszwecken (für andere
+      Zwecke bleibt Art. 9 DSGVO nach Art. 5 Abs. 1 UAbs. 2 unberührt). -/
   | echtzeitFernidentifizierung (fall : EchtzeitBiometrieFall)
 deriving Repr
 
-/-- Welcher Geltungsbeginn aus Art. 113 Buchst. a gilt für die jeweilige Praktik nach Art. 5? -/
+/-- Welcher Geltungsbeginn aus Art. 113 Abs. 3 Buchst. a gilt für die jeweilige Praktik nach Art. 5? -/
 def praktikRegelungsbereich : PraktikArt5 → Regelungsbereich
   | .intimeInhalteOhneEinwilligung _ _ _ => .art5IntimeInhalteUndCsam
   | .csamMaterial _ _ => .art5IntimeInhalteUndCsam
   | _ => .kapitelIundII
 
-/-- Art. 5 Abs. 1 bis 5 i. V. m. Art. 113 Buchst. a: Ist die beschriebene KI-Praktik am
+/-- Art. 5 Abs. 1 bis 5 i. V. m. Art. 113 Abs. 3 Buchst. a: Ist die beschriebene KI-Praktik am
     `stichtag` nach Art. 5 verboten?
     * `.ja`: Verbot nach Art. 5 greift.
     * `.nein`: Art. 5 verbietet diese Praktik am `stichtag` nicht (unbeschadet anderer
       Unionsrechtsvorschriften nach Art. 5 Abs. 8, etwa DSGVO).
-    * `.offen`: Das Ergebnis hängt an einer nicht entschiedenen tatbestandlichen Wertung oder
-      nationalem Recht. -/
+    * `.offen`: Das Ergebnis hängt an einer nicht entschiedenen tatbestandlichen Wertung,
+      nationalem Recht oder (bei Buchst. h) dem noch nicht eingetretenen Geltungsbeginn der
+      Verweisnormen Art. 27 bzw. Art. 49. -/
 def nachArt5Verboten (stichtag : DatumZahl) (p : PraktikArt5) : Ergebnis :=
   if !bereichAnwendbar stichtag (praktikRegelungsbereich p) then .nein
   else
@@ -593,7 +751,7 @@ def nachArt5Verboten (stichtag : DatumZahl) (p : PraktikArt5) : Ergebnis :=
     | .biometrischeKategorisierungSensibel sensibel ausnahme =>
       vonBool (sensibel && !ausnahme)
     | .echtzeitFernidentifizierung fall =>
-      ergebnisNicht (echtzeitBiometrieAusnahmeErfuellt fall)
+      ergebnisNicht (echtzeitBiometrieAusnahmeErfuellt stichtag fall)
 
 /-! ## Schwellen-, Grenz- und Struktursätze -/
 
@@ -615,64 +773,100 @@ theorem art113_stichtage_beidseitig :
     bereichAnwendbar 20280802 .hochrisikoAnhangI = true := by
   decide
 
-/-- Art. 2 Abs. 1, 3, 4, 6, 8, 10 und 12: Grundfälle, Ausnahmen, Rückausnahmen und Lesart-Divergenz. -/
+/-- Art. 2 Abs. 1, Abs. 3 UAbs. 2, Abs. 4, 6, 8, 10 und 12: Grundfälle, Gegenbeispiele,
+    KI-System- vs. GPAI-Differenzierung, Ausnahmen und Rückausnahmen. -/
 theorem art2_anwendungsbereich_beispiele :
+    -- Kein Unionsbezug: außerhalb des Anwendungsbereichs (Abs. 1)
+    imAnwendungsbereich { rolle := .keinUnionsbezug } = .nein ∧
     -- Drittlandsanbieter mit Ausgabe in der Union fällt in den Anwendungsbereich (Abs. 1 Buchst. c)
-    imAnwendungsbereich .nurBetreiberpflichten
-      { rolle := .drittlandAusgabeInUnion false } = .ja ∧
-    -- Militär / nationale Sicherheit ausgeschlossen (Abs. 3)
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich { rolle := .drittlandAusgabeInUnion false } = .ja ∧
+    -- Militär / nationale Sicherheit (Abs. 3 UAbs. 2): KI-System ausgeschlossen, GPAI-Modell nicht
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, ausschliesslichMilitaerOderNatSicherheit := true } = .nein ∧
-    -- Wissenschaftliche F&E ausgeschlossen (Abs. 6)
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
+      { rolle := .anbieterInUnion, gegenstand := .gpaiModell,
+        ausschliesslichMilitaerOderNatSicherheit := true } = .ja ∧
+    -- Wissenschaftliche F&E (Abs. 6): KI-System und GPAI-Modell ausgeschlossen
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, alleinWissenschaftlicheForschung := true } = .nein ∧
+    imAnwendungsbereich
+      { rolle := .anbieterInUnion, gegenstand := .gpaiModell,
+        alleinWissenschaftlicheForschung := true } = .nein ∧
     -- Vor-marktliche Tests ausgeschlossen, außer Tests unter Realbedingungen (Abs. 8)
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, vorMarktForschungOderTest := true,
         testUnterRealbedingungen := false } = .nein ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, vorMarktForschungOderTest := true,
         testUnterRealbedingungen := true } = .ja ∧
-    -- Drittlands-Strafverfolgung: bei ungeklärten Garantien `.offen` (Abs. 4)
-    imAnwendungsbereich .nurBetreiberpflichten
+    -- Drittlands-Strafverfolgung (Abs. 4): Garantien `none` → `.offen`, `some true` → `.nein`,
+    -- `some false` → `.ja`; GPAI-Modell nicht von Abs. 4 ausgenommen
+    imAnwendungsbereich
       { rolle := .drittlandAusgabeInUnion true,
         drittlandStrafverfolgungZusammenarbeit := true,
         drittlandAngemesseneGarantien := none } = .offen ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .drittlandAusgabeInUnion true,
         drittlandStrafverfolgungZusammenarbeit := true,
         drittlandAngemesseneGarantien := some true } = .nein ∧
-    -- Persönliche, nicht berufliche Nutzung: Betreiber ausgenommen (Abs. 10), Lesart-Divergenz bei Anbieter
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
+      { rolle := .drittlandAusgabeInUnion true,
+        drittlandStrafverfolgungZusammenarbeit := true,
+        drittlandAngemesseneGarantien := some false } = .ja ∧
+    imAnwendungsbereich
+      { rolle := .drittlandAusgabeInUnion true, gegenstand := .gpaiModell,
+        drittlandStrafverfolgungZusammenarbeit := true,
+        drittlandAngemesseneGarantien := some true } = .ja ∧
+    -- Persönliche, nicht berufliche Nutzung (Abs. 10): nur Betreiberpflichten ausgenommen,
+    -- weder Anbieter noch betroffene Personen in der Union
+    imAnwendungsbereich
       { rolle := .betreiberInUnion, persoenlichNichtBeruflich := true } = .nein ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, persoenlichNichtBeruflich := true } = .ja ∧
-    imAnwendungsbereich .vollAusschluss
-      { rolle := .anbieterInUnion, persoenlichNichtBeruflich := true } = .nein ∧
-    -- Open-Source-Ausnahme (Abs. 12): ausgenommen, außer bei Hochrisiko, Art. 5 oder Art. 50
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
+      { rolle := .betroffenePersonInUnion, persoenlichNichtBeruflich := true } = .ja ∧
+    -- Open-Source-Ausnahme (Abs. 12): gilt nur für KI-Systeme (mit Rückausnahmen Hochrisiko,
+    -- Art. 5, Art. 50); GPAI mit Open-Source-Lizenz bleibt im Anwendungsbereich (`.ja`)
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, freieQuelloffeneLizenz := true } = .nein ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
+      { rolle := .anbieterInUnion, gegenstand := .gpaiModell,
+        freieQuelloffeneLizenz := true } = .ja ∧
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, freieQuelloffeneLizenz := true, istHochrisiko := true } = .ja ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, freieQuelloffeneLizenz := true, faelltUnterArt5 := true } = .ja ∧
-    imAnwendungsbereich .nurBetreiberpflichten
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, freieQuelloffeneLizenz := true, faelltUnterArt50 := true } = .ja := by
   decide
 
-/-- Struktursatz zu Art. 2 Abs. 12: Freie und quelloffene Lizenzen befreien nicht von Art. 5,
+-- Definitionssätze zu Art. 2 Abs. 12 --
+
+/-- Art. 2 Abs. 12: Freie und quelloffene Lizenzen befreien ein KI-System nicht von Art. 5,
     Hochrisiko-Anforderungen oder Art. 50, wenn kein anderer Ausschlussgrund vorliegt. -/
-theorem art2_12_opensource_befreit_nicht_bei_art5_hochrisiko_art50
-    (l : LesartArt2Abs10) (hr a5 a50 : Bool) (h : hr = true ∨ a5 = true ∨ a50 = true) :
-    imAnwendungsbereich l
+theorem art2_12_opensource_befreit_nicht_bei_art5_hochrisiko_art50_definition
+    (hr a5 a50 : Bool) (h : hr = true ∨ a5 = true ∨ a50 = true) :
+    imAnwendungsbereich
       { rolle := .anbieterInUnion, freieQuelloffeneLizenz := true,
         istHochrisiko := hr, faelltUnterArt5 := a5, faelltUnterArt50 := a50 } = .ja := by
-  rcases h with rfl | rfl | rfl <;> cases l <;> simp [imAnwendungsbereich]
+  rcases h with rfl | rfl | rfl <;> simp [imAnwendungsbereich]
+
+/-- Art. 2 Abs. 12: Die Open-Source-Ausnahme des Art. 2 Abs. 12 gilt nur für KI-Systeme;
+    Open-Source-GPAI-Modelle bleiben im Anwendungsbereich (Ausnahmen dort nur nach
+    Art. 53 Abs. 2 / Art. 54 Abs. 6). -/
+theorem art2_12_opensource_schliesst_gpai_nicht_aus_definition (hr a5 a50 : Bool) :
+    imAnwendungsbereich
+      { rolle := .anbieterInUnion, gegenstand := .gpaiModell,
+        freieQuelloffeneLizenz := true,
+        istHochrisiko := hr, faelltUnterArt5 := a5, faelltUnterArt50 := a50 } = .ja := by
+  simp [imAnwendungsbereich]
 
 /-- Referenzfall für eine zulässige Ausnahme bei biometrischer Echtzeit-Fernidentifizierung
+    in öffentlich zugänglichen Räumen zu Strafverfolgungszwecken
     (Art. 5 Abs. 1 Buchst. h Ziff. iii, Abs. 2 bis 5). -/
 def echtzeitZulaessigFall : EchtzeitBiometrieFall where
   ziel := .straftatAnhangII true 4
+  nurBestaetigungIdentitaetBetroffenerPerson := true
   unbedingtErforderlichUndVerhaeltnismaessig := .ja
   nationaleErmaechtigung := true
   grundrechteFolgenabschaetzungArt27 := true
@@ -680,7 +874,7 @@ def echtzeitZulaessigFall : EchtzeitBiometrieFall where
   vorherigeGenehmigung := true
   mitteilungAnBehoerden := true
 
-/-- Art. 5: Grenzwerte, Bereichsausnahmen, neue Verbote ab 2. 12. 2026 und `.offen`-Wertungen. -/
+/-- Art. 5: Grenzwerte, Bereichsausnahmen, neue Verbote ab 2. 12. 2026, Gegenbeispiele und `.offen`-Wertungen. -/
 theorem art5_verbote_grenzfaelle :
     -- Buchst. a: Stichtag 2. 2. 2025 beidseitig und offene Schadenswertung
     nachArt5Verboten 20250201 (.manipulation true .ja .ja) = .nein ∧
@@ -689,24 +883,38 @@ theorem art5_verbote_grenzfaelle :
     -- Buchst. b: Vulnerabilität
     nachArt5Verboten 20250202 (.vulnerabilitaet true .ja .ja) = .ja ∧
     nachArt5Verboten 20250202 (.vulnerabilitaet true .nein .ja) = .nein ∧
-    -- Buchst. ba & Abs. 1a, 1b: Stichtag 2. 12. 2026 beidseitig und Ausnahmen
+    -- Buchst. ba & Abs. 1a, 1b: Stichtag 2. 12. 2026 beidseitig, Einwilligung, Abs. 1b und Abs. 1a-Gegenbeispiele
     nachArt5Verboten 20261201
       (.intimeInhalteOhneEinwilligung false false (.verwendung true)) = .nein ∧
     nachArt5Verboten 20261202
       (.intimeInhalteOhneEinwilligung false false (.verwendung true)) = .ja ∧
     nachArt5Verboten 20261202
+      (.intimeInhalteOhneEinwilligung false false (.verwendung false)) = .nein ∧
+    nachArt5Verboten 20261202
       (.intimeInhalteOhneEinwilligung true false (.verwendung true)) = .nein ∧
     nachArt5Verboten 20261202
       (.intimeInhalteOhneEinwilligung false true (.verwendung true)) = .nein ∧
     nachArt5Verboten 20261202
+      (.intimeInhalteOhneEinwilligung false false (.inverkehrOderInbetrieb true .nein .ja)) = .ja ∧
+    nachArt5Verboten 20261202
+      (.intimeInhalteOhneEinwilligung false false (.inverkehrOderInbetrieb false .ja .ja)) = .nein ∧
+    nachArt5Verboten 20261202
+      (.intimeInhalteOhneEinwilligung false false (.inverkehrOderInbetrieb false .ja .nein)) = .ja ∧
+    nachArt5Verboten 20261202
+      (.intimeInhalteOhneEinwilligung false false (.inverkehrOderInbetrieb false .nein .nein)) = .nein ∧
+    nachArt5Verboten 20261202
       (.intimeInhalteOhneEinwilligung false false (.inverkehrOderInbetrieb false .ja .offen)) = .offen ∧
-    -- Buchst. bb: CSAM mit nationaler Rechtfertigung `.offen` / `.nein` / `.ja`
+    -- Buchst. bb: CSAM vor Stichtag 2. 12. 2026 und ab Stichtag mit nationaler Rechtfertigung `.offen` / `.nein` / `.ja`
+    nachArt5Verboten 20261201
+      (.csamMaterial (some false) (.verwendung true)) = .nein ∧
     nachArt5Verboten 20261202
       (.csamMaterial (some false) (.verwendung true)) = .ja ∧
     nachArt5Verboten 20261202
       (.csamMaterial (some true) (.verwendung true)) = .nein ∧
     nachArt5Verboten 20261202
       (.csamMaterial none (.verwendung true)) = .offen ∧
+    nachArt5Verboten 20261202
+      (.csamMaterial none (.verwendung false)) = .nein ∧
     -- Buchst. c: Social Scoring (kontextfremd reicht auch bei offener Verhältnismäßigkeit)
     nachArt5Verboten 20250202 (.socialScoring true true .offen) = .ja ∧
     nachArt5Verboten 20250202 (.socialScoring true false .offen) = .offen ∧
@@ -720,36 +928,101 @@ theorem art5_verbote_grenzfaelle :
     -- Buchst. f: Emotionserkennung Arbeitsplatz/Bildung, Ausnahme Medizin/Sicherheit
     nachArt5Verboten 20250202 (.emotionserkennungArbeitBildung true false) = .ja ∧
     nachArt5Verboten 20250202 (.emotionserkennungArbeitBildung true true) = .nein ∧
-    -- Buchst. g: Biometrische Kategorisierung sensibler Merkmale mit Ausnahme
+    -- Buchst. g: Biometrische Kategorisierung sensibler Merkmale mit enger Datensatz-/Strafverfolgungsausnahme
     nachArt5Verboten 20250202 (.biometrischeKategorisierungSensibel true false) = .ja ∧
     nachArt5Verboten 20250202 (.biometrischeKategorisierungSensibel true true) = .nein := by
   decide
 
-/-- Art. 5 Abs. 1 Buchst. h und Abs. 2 bis 5: 4-Jahres-Grenze (Ziff. iii), 24-Stunden-Eilfrist
-    (Abs. 3) sowie zwingende Schutzvorkehrungen. -/
+/-- Art. 5 Abs. 1 Buchst. h und Abs. 2 bis 5: 4-Jahres-Grenze (Ziff. iii), Anhang-II-Erfordernis,
+    unverzügliche 24-Stunden-Eilfrist (Abs. 3), nachgeholte EU-Registrierung (Abs. 2 UAbs. 2),
+    Übergangsgrenzen zu Art. 49 (2. 8. 2026) und Art. 27 (2. 12. 2027) sowie Trennung von
+    nachgelagerten Pflichten (Abs. 4, Abs. 3 UAbs. 2 Satz 3). -/
 theorem art5_echtzeit_biometrie_grenzen :
     -- Alle Voraussetzungen erfüllt (4 Jahre Höchststrafe): nicht verboten
-    nachArt5Verboten 20250202 (.echtzeitFernidentifizierung echtzeitZulaessigFall) = .nein ∧
-    -- 3 Jahre Höchststrafe (< 4): verboten
-    nachArt5Verboten 20250202
+    nachArt5Verboten 20271202 (.echtzeitFernidentifizierung echtzeitZulaessigFall) = .nein ∧
+    -- 3 Jahre Höchststrafe (< 4) oder Straftat nicht in Anhang II: verboten
+    nachArt5Verboten 20271202
       (.echtzeitFernidentifizierung { echtzeitZulaessigFall with ziel := .straftatAnhangII true 3 }) = .ja ∧
-    -- Eilfall ohne vorherige Genehmigung: Antrag nach 24 h zulässig, nach 25 h verboten
-    nachArt5Verboten 20250202
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with ziel := .straftatAnhangII false 10 }) = .ja ∧
+    -- Abs. 2 UAbs. 1: Nicht nur Bestätigung der Identität der speziell betroffenen Person → verboten
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with nurBestaetigungIdentitaetBetroffenerPerson := false }) = .ja ∧
+    -- Eilfall ohne vorherige Genehmigung (Abs. 3):
+    -- `none` (nicht beantragt) → verboten; 24 h + unverzüglich `.ja` → zulässig;
+    -- 24 h + unverzüglich `.offen` → `.offen`; 24 h + unverzüglich `.nein` → verboten; 25 h → verboten
+    nachArt5Verboten 20271202
       (.echtzeitFernidentifizierung
         { echtzeitZulaessigFall with
-          vorherigeGenehmigung := false, dringenderFall := true, eilantragStunden := 24 }) = .nein ∧
-    nachArt5Verboten 20250202
+          vorherigeGenehmigung := false, dringenderFall := true, eilantragStunden := none }) = .ja ∧
+    nachArt5Verboten 20271202
       (.echtzeitFernidentifizierung
         { echtzeitZulaessigFall with
-          vorherigeGenehmigung := false, dringenderFall := true, eilantragStunden := 25 }) = .ja ∧
+          vorherigeGenehmigung := false, dringenderFall := true,
+          eilantragStunden := some 24, antragUnverzueglich := .ja }) = .nein ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          vorherigeGenehmigung := false, dringenderFall := true,
+          eilantragStunden := some 24, antragUnverzueglich := .offen }) = .offen ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          vorherigeGenehmigung := false, dringenderFall := true,
+          eilantragStunden := some 24, antragUnverzueglich := .nein }) = .ja ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          vorherigeGenehmigung := false, dringenderFall := true,
+          eilantragStunden := some 25, antragUnverzueglich := .ja }) = .ja ∧
+    -- Abgelehnte Genehmigung (Abs. 3 UAbs. 1 Satz 3): verboten
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with genehmigungAbgelehnt := true }) = .ja ∧
+    -- Dringender Fall ohne vorherige Registrierung (Abs. 2 UAbs. 2 Satz 3): nachgeholt vs. nicht nachgeholt vs. ungeklärt
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          registrierungEuDatenbank := false, dringenderFall := true,
+          registrierungNachgeholt := some true }) = .nein ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          registrierungEuDatenbank := false, dringenderFall := true,
+          registrierungNachgeholt := some false }) = .ja ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with
+          registrierungEuDatenbank := false, dringenderFall := true,
+          registrierungNachgeholt := none }) = .offen ∧
+    -- Zeitliche Übergangsfrage Art. 5 Abs. 2 UAbs. 2:
+    -- Fehlende EU-Registrierung (Art. 49 gilt ab 2. 8. 2026): vorher `.offen`, ab 2. 8. 2026 `.ja`
+    nachArt5Verboten 20260801
+      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with registrierungEuDatenbank := false }) = .offen ∧
+    nachArt5Verboten 20260802
+      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with registrierungEuDatenbank := false }) = .ja ∧
+    -- Fehlende Folgenabschätzung (Art. 27 gilt ab 2. 12. 2027): vorher `.offen`, ab 2. 12. 2027 `.ja`
+    nachArt5Verboten 20271201
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with grundrechteFolgenabschaetzungArt27 := false }) = .offen ∧
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung
+        { echtzeitZulaessigFall with grundrechteFolgenabschaetzungArt27 := false }) = .ja ∧
     -- Fehlende nationale Ermächtigung (Abs. 5): verboten
-    nachArt5Verboten 20250202
+    nachArt5Verboten 20271202
       (.echtzeitFernidentifizierung { echtzeitZulaessigFall with nationaleErmaechtigung := false }) = .ja ∧
-    -- Fehlende Mitteilung an Behörden (Abs. 4): verboten
-    nachArt5Verboten 20250202
-      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with mitteilungAnBehoerden := false }) = .ja ∧
+    -- Nachgelagerte Pflichten (Abs. 4 und Abs. 3 UAbs. 2 Satz 3): Verletzung macht den Einsatz
+    -- nicht rückwirkend zu einer verbotenen Praktik nach Abs. 1 Buchst. h, verletzt aber das
+    -- eigenständige Pflichtenprädikat
+    nachArt5Verboten 20271202
+      (.echtzeitFernidentifizierung { echtzeitZulaessigFall with mitteilungAnBehoerden := false }) = .nein ∧
+    echtzeitBiometrieNachgelagertePflichtenErfuellt echtzeitZulaessigFall = true ∧
+    echtzeitBiometrieNachgelagertePflichtenErfuellt
+      { echtzeitZulaessigFall with mitteilungAnBehoerden := false } = false ∧
+    echtzeitBiometrieNachgelagertePflichtenErfuellt
+      { echtzeitZulaessigFall with ausschliesslichAufAusgabeGestuetzteNachteiligeEntscheidung := true } = false ∧
     -- Offene Erforderlichkeit/Verhältnismäßigkeit: `.offen`
-    nachArt5Verboten 20250202
+    nachArt5Verboten 20271202
       (.echtzeitFernidentifizierung
         { echtzeitZulaessigFall with unbedingtErforderlichUndVerhaeltnismaessig := .offen }) = .offen := by
   decide
