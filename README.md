@@ -23,9 +23,10 @@ Contributions in German or English are welcome.
 | Bahnfahrgastrechte-VO (EU) 2021/782 | ABl. L 172 vom 17. 5. 2021 | Art. 2, 6, 10, 12, 41 (Geltung, Übergangsausnahmen, Fahrradstellplätze, Durchgangsfahrkarten & 75 %-Haftung), Art. 18–19 (60/100/120 Min., 25 %/50 %-Entschädigung, Zeitfahrkarten, Abs. 10), Art. 20–26, 28, 33 (Hilfe, PRM-Schutz, Beschwerdefristen) |
 | Pauschalreiserichtlinie (EU) 2015/2302 | ABl. L 326 vom 11. 12. 2015 | Art. 2–4 (Anwendungsbereich ab 1. 7. 2018, 24h-Click-through in Minuten, ErwG 18, VRL), Art. 9–12 (Übertragung, 8-%-Preiserhöhung, 48h/144h-Rücktrittsstaffel, Widerruf), Art. 13–14, 17–19, 23 (Abhilfe, Minderung, Verjährung, Insolvenzschutz) |
 | KI-Verordnung / AI Act (EU) 2024/1689 | konsolidiert, 27. 7. 2026 (inkl. VO (EU) 2026/1744) | Art. 2, 5, 113 (Geltung KI-Systeme vs. GPAI, verbotene Praktiken, Echtzeit-Biometrie, 7 Stichtage), Art. 6, 51–55, 111 & Anhang III (Hochrisiko, GPAI 10^25 FLOPs), Art. 50, 99, 101 (Transparenz, KMU/kleine Midcaps, Sanktionen) |
+| Kraftomnibus-Fahrgastrechte-VO (EU) Nr. 181/2011 | ABl. L 55 vom 28. 2. 2011 | Art. 2–3, 8, 9–14, 19–21, 23–24, 27 (250-km-Schwelle, Gelegenheitsverkehr, Kapitel-III-Schutzumfang & PRM, > 120 Min. & 50-%-Entschädigung, 80 EUR / 2 Nächte, Beschwerdefristen in Monaten/Tagen) |
+| See- und Binnenschiffs-Fahrgastrechte-VO (EU) Nr. 1177/2010 | ABl. L 334 vom 17. 12. 2010 | Art. 2–3, 11, 16–20, 24 (Ausschlüsse & Freizeitfahrten, Hafen vs. Hafenterminal, > 90 Min., 80 EUR / 3 Nächte, 25 % / 50 %-Staffel, Zeitfahrkarten, 6-EUR-Mindestbetrag, Wetterausnahme, Beschwerdefristen) |
 
-Als Nächstes geplant: Fahrgastrechte (`VO (EU) 181/2011`, `VO (EU) 1177/2010`), sowie Data Act
-(`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
+Als Nächstes geplant: Data Act (`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
 ## Prüfungen

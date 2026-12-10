@@ -41,3 +41,5 @@ import EuLawLean.Pauschalreise.GewaehrleistungUndInsolvenz
 import EuLawLean.AIAct.GeltungUndVerbote
 import EuLawLean.AIAct.HochrisikoUndGPAI
 import EuLawLean.AIAct.TransparenzUndSanktionen
+import EuLawLean.BusSchiff.BusFahrgastrechte
+import EuLawLean.BusSchiff.SchiffFahrgastrechte
