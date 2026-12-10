@@ -9,6 +9,15 @@ consequences become kernel-checked theorems, and every quotation is checked verb
 the German text from the Publications Office. Unofficial, not legal advice.
 Contributions in German or English are welcome.
 
+## Zentrale Befunde & Loopholes
+
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **37 verifizierte Befunde** über alle 12 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 29 · `W1`: 5; `B1`: 32 Lean-bewiesen, `B2`: 5 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+
+* **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
+* **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
+* **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
+* **[EU-BEF-035](BEFUNDE.md#eu-bef-035) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus- und Schiff-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+
 ## Stand
 
 | Rechtsakt | Fassung | Modelliert |
@@ -37,6 +46,7 @@ verify/check_sources.sh             # alle Dateien importiert, kein sorry/axiom/
 lake env lean verify/Axioms.lean    # nur propext, Classical.choice, Quot.sound
 python3 tools/check_quotes.py       # Zitate wörtlich im genannten Artikel
 python3 tools/fetch_cellar.py --check   # Auszüge passen zu den Hashes im Manifest
+python3 tools/check_befunde.py      # Befunde gegen Abnahmekriterien und Lean-Beweise
 ```
 
 Dieselben Schritte laufen in der CI. Das Projekt verwendet nur Lean-Core ohne Mathlib, damit
