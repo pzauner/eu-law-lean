@@ -103,3 +103,6 @@ import EuLawLean.ECommerce.VertragsschlussUndDsaAbgrenzung
 import EuLawLean.NIS2.GeltungUndEinrichtungen
 import EuLawLean.NIS2.RisikoUndMeldepflichten
 import EuLawLean.NIS2.AufsichtUndSanktionen
+import EuLawLean.GPSR.GeltungUndSicherheit
+import EuLawLean.GPSR.AkteureUndMarktplaetze
+import EuLawLean.GPSR.RueckrufUndRechtsbehelfe
