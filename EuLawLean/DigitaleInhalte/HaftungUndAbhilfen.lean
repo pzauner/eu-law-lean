@@ -5,7 +5,9 @@ import EuLawLean.DigitaleInhalte.GeltungUndBereitstellung
 
 Fassung: Konsolidierte Fassung vom 22. 5. 2019 (`02019L0770-20190522`, einschließlich der
 Berichtigung ABl. L 305 vom 26. 11. 2019, S. 62) der Richtlinie (EU) 2019/770; ergänzend
-Erstfassung (`32019L0770`) für Erwägungsgründe (ErwG 56, 57, 60, 67).
+Erstfassung (`32019L0770`) für Erwägungsgründe (ErwG 59, 60, 67 — keiner dieser Erwägungsgründe
+ist durch Berichtigung ABl. L 305/62 verfälscht; zu den berichtigten Erwägungsgründen s. Modulkopf
+`GeltungUndBereitstellung`).
 
 Modelliert:
 * Art. 11: Haftung des Unternehmers für unterbliebene Bereitstellung (Abs. 1), Haftung bei
@@ -14,12 +16,12 @@ Modelliert:
   Art. 8 Abs. 2 Buchst. b) und Verjährungsfrist-Untergrenze (Abs. 2) sowie Haftung über den
   gesamten Bereitstellungszeitraum bei fortlaufender Bereitstellung (Abs. 3).
 * Art. 12: Beweislast für Bereitstellung stets beim Unternehmer (Abs. 1), 1-Jahres-Beweislastumkehr
-  (`≤ 12` Monate) bei einmaliger Bereitstellung (Abs. 2) gegenüber Beweislastumkehr über den
-  gesamten Bereitstellungszeitraum bei fortlaufender Bereitstellung (Abs. 3), Ausschluss der
-  Beweislastumkehr bei nachgewiesener Inkompatibilität der digitalen Umgebung des Verbrauchers samt
-  vorvertraglicher Informationspflicht (Abs. 4) sowie Rückverlagerung der Beweislast bei
-  verweigerter minimal-invasiver Mitwirkung des Verbrauchers samt vorvertraglicher Information
-  (Abs. 5).
+  (`≤ 12` Monate) für den Zustand bei Bereitstellung bei einmaliger Bereitstellung (Abs. 2)
+  gegenüber Beweislastumkehr über den gesamten Bereitstellungszeitraum bei fortlaufender
+  Bereitstellung (Abs. 3), Ausschluss der Beweislastumkehr (nur Abs. 2 und 3!) bei nachgewiesener
+  Inkompatibilität der digitalen Umgebung des Verbrauchers samt vorvertraglicher
+  Informationspflicht (Abs. 4) sowie Rückverlagerung der Beweislast bei verweigerter
+  minimal-invasiver Mitwirkung des Verbrauchers samt vorvertraglicher Information (Abs. 5).
 * Art. 13: Abhilfen bei unterbliebener Bereitstellung — gestufte Aufforderung und unverzügliche
   bzw. ausdrücklich vereinbarte Nachfrist (Abs. 1), sofortiges Beendigungsrecht ohne vorherige
   Aufforderung in allen Konstellationen des Abs. 2 Buchst. a (Verweigerungserklärung oder
@@ -32,20 +34,23 @@ Modelliert:
   Kosten (Abs. 1–3), Übergang zu Minderung oder Beendigung in den fünf Fällen des Abs. 4
   Buchst. a–e, anteilmäßige Preisminderung ausschließlich bei Bereitstellung gegen Zahlung eines
   Preises (Abs. 4–5 — strikter Ausschluss bei reiner Daten-Gegenleistung!), sowie Beendigung des
-  Vertrags nach Abs. 6: Geringfügigkeitssperre mit Unternehmer-Beweislast ausschließlich bei
-  Preiszahlung, dagegen Beendigung auch bei geringfügiger Vertragswidrigkeit ohne
-  Geringfügigkeitssperre bei reiner Daten-Gegenleistung!
+  Vertrags nach Abs. 6: Geringfügigkeitssperre mit Unternehmer-Beweislast bei Preiszahlung
+  (einschließlich hybrider Preis-Daten-Verträge gemäß Art. 14 Abs. 6 Satz 1 i. V. m. ErwG 67
+  Satz 4 „sofern alle anderen Bedingungen erfüllt sind“ — 0-vs.-1-Cent-Kante!), dagegen Beendigung
+  auch bei geringfügiger Vertragswidrigkeit ohne Geringfügigkeitssperre bei reiner
+  Daten-Gegenleistung!
 
 Lesarten:
 * `LesartUpdateBeweislast`: Spannung zwischen Art. 11 Abs. 2 („unbeschadet des Artikels 8 Absatz 2
-  Buchstabe b“) und Art. 12 Abs. 2 (1-Jahres-Beweislastumkehr starr „nach Bereitstellung“ ohne
-  entsprechenden Update-Vorbehalt) bei nach Ablauf eines Jahres fehlenden Sicherheitsupdates.
+  Buchstabe b“) und Art. 12 Abs. 2 (Beweislastumkehr nur für den Zustand *bei Bereitstellung*
+  innerhalb von 12 Monaten, ohne Regelung für spätere Aktualisierungspflichtverletzungen):
+  `wortlautAbBereitstellung` (`.offen` für spätere Updates wegen Tatbestandsgrenze des Art. 12
+  Abs. 2), `teleologischFuerUpdatezeitraum` (Erstreckung des Art. 12 Abs. 2 unter den Ausnahmen der
+  Abs. 4–5) vs. `unternehmerUpdatePflichtAnalogArt12Abs1` (Erfüllungsbeweislast des Unternehmers
+  analog Art. 12 Abs. 1 / Beweisnähe nach ErwG 59 ohne Abs.-4/5-Ausschluss).
 * `LesartMitwirkungInfo`: Abweichung zwischen Art. 12 Abs. 5 Wortlaut (vorvertragliche Information
   nur über „diese Pflicht“ zur Zusammenarbeit) und ErwG 60 (Unterrichtung auch „über diese Folge
   mangelnder Zusammenarbeit“, also die Rückverlagerung der Beweislast).
-* `LesartHybridGeringfuegigkeit`: Behandlung hybrider Preis-Daten-Verträge (kleiner Nominalpreis
-  zuzüglich umfassender Datenverarbeitung) unter Art. 14 Abs. 6 (`wortlautArt14Abs6SperreGreift`
-  vs. `schutzzweckOhneSperreBeiGeringemNebenpreis`).
 
 Nicht modelliert:
 * Nationale Verjährungsfristen im Einzelnen (Art. 11 Abs. 2 UAbs. 3, Abs. 3 UAbs. 2 — geprüft wird
@@ -191,6 +196,13 @@ def art14_6 : Zitat := zitat "02019L0770-20190522" "Art. 14 Abs. 6"
   Vertragswidrigkeit nicht geringfügig ist. Der Unternehmer trägt die Beweislast dafür, dass die \
   Vertragswidrigkeit geringfügig ist."
 
+def erwg59_beweisnaehe : Zitat := zitat "32019L0770" "ErwG 59"
+  "Aufgrund des besonderen und äußerst komplexen Charakters digitaler Inhalte und digitaler \
+  Dienstleistungen und des Umstands, dass der Unternehmer über bessere Fachkenntnisse verfügt und \
+  Zugang zu Know-how, technischen Informationen und Unterstützung durch Hochtechnologie hat, kann \
+  der Unternehmer wahrscheinlich besser als der Verbraucher beurteilen, warum digitale Inhalte oder \
+  digitale Dienstleistungen nicht bereitgestellt werden oder vertragswidrig sind."
+
 def erwg60_mitwirkung_folgen : Zitat := zitat "32019L0770" "ErwG 60"
   "Arbeitet der Verbraucher jedoch nicht mit dem Unternehmer zusammen und wurde er über diese Folge \
   mangelnder Zusammenarbeit unterrichtet, sollte nicht nur die Beweislast für die \
@@ -205,7 +217,10 @@ def erwg67_daten_geringfuegig : Zitat := zitat "32019L0770" "ErwG 67"
 def erwg67_hybrid : Zitat := zitat "32019L0770" "ErwG 67"
   "In Fällen, in denen der Verbraucher sowohl einen Preis zahlt als auch personenbezogene Daten \
   bereitstellt, sollte der Verbraucher im Fall einer Vertragswidrigkeit Anspruch auf alle zur \
-  Verfügung stehenden Abhilfen haben."
+  Verfügung stehenden Abhilfen haben. Insbesondere sollte der Verbraucher, sofern alle anderen \
+  Bedingungen erfüllt sind, Anspruch auf Herstellung des vertragsgemäßen Zustands der digitalen \
+  Inhalte oder digitalen Dienstleistungen, eine Minderung des für die digitalen Inhalte oder \
+  digitalen Dienstleistungen gezahlten Preises oder die Beendigung des Vertrags haben."
 
 /-! ## 1. Haftung des Unternehmers (Art. 11) -/
 
@@ -234,7 +249,10 @@ deriving DecidableEq, Repr
 /-- Sachverhalt für die zeitliche Haftungsprüfung nach Art. 11 Abs. 2 und Abs. 3. -/
 structure HaftungsPruefungArt11 where
   bereitstellungsart : Bereitstellungsart
-  /-- Monat nach Bereitstellung, in dem die Vertragswidrigkeit eintritt bzw. offenbar wird. -/
+  /-- Maßgeblicher Monat nach Bereitstellung: Bei einmaliger Bereitstellung (Art. 11 Abs. 2) der
+      Monat des Offenbarwerdens; bei fortlaufender Bereitstellung (Art. 11 Abs. 3: „eintritt oder
+      offenbar wird“) bildet der einzelne Monatsparameter das Minimum beider Zeitpunkte
+      (`min(Monat des Eintritts, Monat des Offenbarwerdens)`) ab. -/
   monatDesOffenbarwerdens : Nat
   /-- Nur relevant bei einmaliger Bereitstellung: Bestand die Vertragswidrigkeit (oder ihre Anlage)
       zum Zeitpunkt der Bereitstellung (`some true`/`some false`/`none`)? -/
@@ -249,9 +267,10 @@ structure HaftungsPruefungArt11 where
 deriving DecidableEq, Repr
 
 /-- Art. 11 Abs. 2 und Abs. 3: Haftet der Unternehmer zeitlich für die Vertragswidrigkeit?
-    * Bei fortlaufender Bereitstellung (Art. 11 Abs. 3): Haftung während des gesamten
-      Vertragszeitraums (`none` = unbefristet → stets `.ja`; `some dauer` → `.ja` genau dann, wenn
-      `monatDesOffenbarwerdens ≤ dauer`). Keine 2-Jahres-Begrenzung!
+    * Bei fortlaufender Bereitstellung (Art. 11 Abs. 3, „eintritt oder offenbar wird“): Haftung
+      während des gesamten Vertragszeitraums (`none` = unbefristet → stets `.ja`; `some dauer` →
+      `.ja` genau dann, wenn `monatDesOffenbarwerdens ≤ dauer`, wobei `monatDesOffenbarwerdens` das
+      Minimum aus Eintritts- und Offenbarwerdensmonat abbildet). Keine 2-Jahres-Begrenzung!
     * Bei einmaliger Bereitstellung oder Reihe einzelner Bereitstellungen (Art. 11 Abs. 2):
       - Bei Verletzung der Aktualisierungspflicht im vernünftigerweise erwartbaren Zeitraum
         (Art. 8 Abs. 2 Buchst. b) greift der Vorbehalt „unbeschadet des Artikels 8 Absatz 2
@@ -303,16 +322,40 @@ inductive BeweislastTraeger where
   | offen
 deriving DecidableEq, Repr
 
+/-- Beweisgegenstand im Rahmen des Art. 12:
+    * `bereitstellungNachArt5`: Frage, ob die digitalen Inhalte oder Dienstleistungen überhaupt im
+      Einklang mit Art. 5 bereitgestellt wurden (Art. 12 Abs. 1 — Ausnahmen der Abs. 4–5 gelten
+      hier ausdrücklich NICHT!).
+    * `vertragsmaessigkeitNachArt6Bis9`: Frage, ob die bereitgestellten digitalen Inhalte oder
+      Dienstleistungen vertragsgemäß waren (Art. 12 Abs. 2–5). -/
+inductive BeweisgegenstandArt12 where
+  | bereitstellungNachArt5
+  | vertragsmaessigkeitNachArt6Bis9
+deriving DecidableEq, Repr
+
 /-- Lesarten zur Beweislast bei Verletzung der Aktualisierungspflicht nach Art. 8 Abs. 2 Buchst. b
-    (einmalige Bereitstellung), wenn der Mangel erst nach Ablauf des 1. Jahres offenbar wird:
-    * `wortlautAbBereitstellung`: Art. 12 Abs. 2 knüpft ohne Update-Vorbehalt an ein Jahr „nach
-      Bereitstellung“ an → nach Monat 12 trägt der Verbraucher die Beweislast.
-    * `teleologischFuerUpdatezeitraum`: Erstreckt die Beweislastumkehr entsprechend Art. 11 Abs. 2
-      („unbeschadet des Artikels 8 Absatz 2 Buchstabe b“) auf den gesamten erwartbaren
-      Aktualisierungszeitraum → Unternehmer trägt die Beweislast. -/
+    (einmalige Bereitstellung oder Reihe einzelner Bereitstellungen):
+    **Wesentliche Tatbestandstrennung:** Art. 12 Abs. 2 betrifft nach seinem Wortlaut ausschließlich
+    die Beweislast dafür, dass die digitalen Inhalte oder Dienstleistungen *zum Zeitpunkt der
+    Bereitstellung* vertragsgemäß waren (innerhalb eines Jahres ab Bereitstellung). Für spätere
+    Aktualisierungspflichtverletzungen nach Art. 8 Abs. 2 Buchst. b enthält Art. 12 Abs. 2 keine
+    ausdrückliche Regelung. Daraus ergeben sich drei Lesarten:
+    * `wortlautAbBereitstellung`: Strikte Trennung nach dem Wortlaut des Art. 12 Abs. 2 — da
+      Abs. 2 nur den Zustand *bei Bereitstellung* regelt, bleibt die Beweislast für spätere
+      Update-Pflichtverletzungen unionsrechtlich `.offen`.
+    * `teleologischFuerUpdatezeitraum`: Erstreckt die Beweislastumkehr des Art. 12 Abs. 2
+      entsprechend dem Vorbehalt in Art. 11 Abs. 2 („unbeschadet des Artikels 8 Absatz 2
+      Buchstabe b“) auf den gesamten erwartbaren Aktualisierungszeitraum → Unternehmer trägt die
+      Beweislast, allerdings vorbehaltlich der für Abs. 2 geltenden Ausnahmen in Art. 12 Abs. 4–5.
+    * `unternehmerUpdatePflichtAnalogArt12Abs1`: Unternehmer trägt die Beweislast für die Erfüllung
+      der Aktualisierungspflicht (Bereitstellung und Information über erforderliche Updates) analog
+      Art. 12 Abs. 1 und nach dem Beweisnähe-Gedanken des ErwG 59 → `.unternehmer` unabhängig von
+      der 1-Jahres-Frist des Art. 12 Abs. 2 und ohne die ausdrücklich auf „Absätze 2 und 3“
+      beschränkten Ausnahmen der Art. 12 Abs. 4–5. -/
 inductive LesartUpdateBeweislast where
   | wortlautAbBereitstellung
   | teleologischFuerUpdatezeitraum
+  | unternehmerUpdatePflichtAnalogArt12Abs1
 deriving DecidableEq, Repr
 
 /-- Lesarten zur vorvertraglichen Informationspflicht bei Art. 12 Abs. 5 (Mitwirkungspflicht des
@@ -326,12 +369,18 @@ inductive LesartMitwirkungInfo where
   | erwg60Folgenhinweis
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Bestimmung der Beweislast nach Art. 12 Abs. 2–5. -/
+/-- Sachverhalt zur Bestimmung der Beweislast nach Art. 12 Abs. 1–5. -/
 structure BeweislastPruefungArt12 where
   bereitstellungsart : Bereitstellungsart
+  /-- Maßgeblicher Monat nach Bereitstellung: Bei einmaliger Bereitstellung (Art. 12 Abs. 2) der
+      Monat des Offenbarwerdens; bei fortlaufender Bereitstellung (Art. 12 Abs. 3) bildet der
+      einzelne Monatsparameter das Minimum aus Eintritt und Offenbarwerden ab (wobei der Wortlaut
+      des Art. 12 Abs. 3 enger als Art. 11 Abs. 3 „eintritt oder offenbar wird“ auf das
+      „Offenbarwerden“ während des Bereitstellungszeitraums abstellt). -/
   monatDesOffenbarwerdens : Nat
   /-- Betrifft die gerügte Vertragswidrigkeit eine Verletzung der Aktualisierungspflicht nach
-      Art. 8 Abs. 2 Buchst. b innerhalb des erwartbaren Update-Zeitraums? -/
+      Art. 8 Abs. 2 Buchst. b innerhalb des erwartbaren Update-Zeitraums (d. h. keine Frage des
+      Zustands *bei Bereitstellung* nach Art. 12 Abs. 2, sondern der späteren Update-Erfüllung)? -/
   istUpdateMangelArt8Abs2b : Bool
   /-- Art. 12 Abs. 4: Hat der Unternehmer nachgewiesen, dass die digitale Umgebung des Verbrauchers
       mit den technischen Anforderungen nicht kompatibel ist? -/
@@ -352,31 +401,11 @@ structure BeweislastPruefungArt12 where
   vorvertraglichUeberBeweislastfolgeInformiert : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 12 Abs. 1: Die Beweislast für die ordnungsgemäße Bereitstellung gemäß Art. 5 trägt stets
-    der Unternehmer — unabhängig von den Ausnahmen in Abs. 4 und Abs. 5! -/
-def beweislastBereitstellungArt12Abs1 (_p : BeweislastPruefungArt12) : BeweislastTraeger :=
-  .unternehmer
-
-/-- Prüft, ob die zeitliche Grundvoraussetzung der Beweislastumkehr nach Art. 12 Abs. 2 oder Abs. 3
-    erfüllt ist. -/
-def imBeweislastumkehrZeitraum (lu : LesartUpdateBeweislast) (p : BeweislastPruefungArt12) : Bool :=
-  match p.bereitstellungsart with
-  | .fortlaufend none => true
-  | .fortlaufend (some dauerMonate) => p.monatDesOffenbarwerdens ≤ dauerMonate
-  | .einmalig | .reiheEinzelner =>
-    if p.monatDesOffenbarwerdens ≤ beweislastUmkehrMonateEinmalig then
-      true
-    else
-      match lu with
-      | .wortlautAbBereitstellung => false
-      | .teleologischFuerUpdatezeitraum => p.istUpdateMangelArt8Abs2b
-
-/-- Art. 12 Abs. 2–5: Wer trägt die Beweislast für die Vertragsmäßigkeit bzw. Vertragswidrigkeit? -/
-def beweislastVertragsmaessigkeitArt12 (lu : LesartUpdateBeweislast) (lm : LesartMitwirkungInfo)
+/-- Prüft die Ausnahmen des Art. 12 Abs. 4 (Inkompatibilität) und Abs. 5 (verweigerte Mitwirkung)
+    auf eine grundsätzlich greifende Beweislastumkehr nach Art. 12 Abs. 2 oder Abs. 3. -/
+def beweislastUnterAusnahmenArt12Abs4Und5 (lm : LesartMitwirkungInfo)
     (p : BeweislastPruefungArt12) : BeweislastTraeger :=
-  if !imBeweislastumkehrZeitraum lu p then
-    .verbraucher
-  else if p.umgebungInkompatibelNachgewiesen && p.vorvertraglichUeberTechnikInformiert then
+  if p.umgebungInkompatibelNachgewiesen && p.vorvertraglichUeberTechnikInformiert then
     -- Art. 12 Abs. 4: Abs. 2 und 3 finden keine Anwendung
     .verbraucher
   else if p.verbraucherVerweigertMitwirkung then
@@ -395,6 +424,48 @@ def beweislastVertragsmaessigkeitArt12 (lu : LesartUpdateBeweislast) (lm : Lesar
       | none => .offen
   else
     .unternehmer
+
+/-- Art. 12 Abs. 2–5: Wer trägt die Beweislast für die Vertragsmäßigkeit bzw. Vertragswidrigkeit?
+    * Fortlaufende Bereitstellung (Art. 12 Abs. 3): Beweislastumkehr während des gesamten
+      Vertragszeitraums (vorbehaltlich Abs. 4 und 5).
+    * Einmalige Bereitstellung / Reihe einzelner Bereitstellungen:
+      - Normaler Bereitstellungsmangel (`istUpdateMangelArt8Abs2b = false`): Art. 12 Abs. 2 gilt
+        für den Zustand *bei Bereitstellung* innerhalb von 12 Monaten (`≤ 12` → Unternehmer
+        vorbehaltlich Abs. 4–5; `> 12` → Verbraucher).
+      - Spätere Aktualisierungspflichtverletzung nach Art. 8 Abs. 2 Buchst. b
+        (`istUpdateMangelArt8Abs2b = true`): Art. 12 Abs. 2 betrifft nur den Zustand bei
+        Bereitstellung und lässt spätere Updates offen → Dreiteilung über `LesartUpdateBeweislast`! -/
+def beweislastVertragsmaessigkeitArt12 (lu : LesartUpdateBeweislast) (lm : LesartMitwirkungInfo)
+    (p : BeweislastPruefungArt12) : BeweislastTraeger :=
+  match p.bereitstellungsart with
+  | .fortlaufend none =>
+    beweislastUnterAusnahmenArt12Abs4Und5 lm p
+  | .fortlaufend (some dauerMonate) =>
+    if p.monatDesOffenbarwerdens ≤ dauerMonate then
+      beweislastUnterAusnahmenArt12Abs4Und5 lm p
+    else
+      .verbraucher
+  | .einmalig | .reiheEinzelner =>
+    if p.istUpdateMangelArt8Abs2b then
+      -- Art. 12 Abs. 2 betrifft nur den Zustand *bei Bereitstellung*, nicht spätere Updates!
+      match lu with
+      | .wortlautAbBereitstellung => .offen
+      | .teleologischFuerUpdatezeitraum => beweislastUnterAusnahmenArt12Abs4Und5 lm p
+      | .unternehmerUpdatePflichtAnalogArt12Abs1 => .unternehmer
+    else if p.monatDesOffenbarwerdens ≤ beweislastUmkehrMonateEinmalig then
+      beweislastUnterAusnahmenArt12Abs4Und5 lm p
+    else
+      .verbraucher
+
+/-- Einheitlicher Art.-12-Entscheider (Abs. 1–5): Trennt ausdrücklich zwischen dem
+    Bereitstellungsbeweis nach Art. 12 Abs. 1 (stets Unternehmer — Ausnahmen der Abs. 4 und 5
+    gelten ausdrücklich nur für Abs. 2 und 3!) und dem Vertragsmäßigkeitsbeweis nach Art. 12
+    Abs. 2–5. -/
+def beweislastArt12 (gegenstand : BeweisgegenstandArt12) (lu : LesartUpdateBeweislast)
+    (lm : LesartMitwirkungInfo) (p : BeweislastPruefungArt12) : BeweislastTraeger :=
+  match gegenstand with
+  | .bereitstellungNachArt5 => .unternehmer
+  | .vertragsmaessigkeitNachArt6Bis9 => beweislastVertragsmaessigkeitArt12 lu lm p
 
 /-! ## 3. Abhilfen bei nicht erfolgter Bereitstellung (Art. 13) -/
 
@@ -525,39 +596,26 @@ def preisminderungsBetragCent (preisCent wertVertragsgemaess wertVermindert : Na
   else
     (preisCent * (wertVertragsgemaess - wertVermindert)) / wertVertragsgemaess
 
-/-- Lesarten zur Geringfügigkeitssperre des Art. 14 Abs. 6 bei hybriden Preis-Daten-Verträgen
-    (z. B. geringer Nominalpreis zuzüglich umfangreicher personenbezogener Datenverarbeitung):
-    * `wortlautArt14Abs6SperreGreift`: Stellt wörtlich darauf ab, dass die digitalen Inhalte oder
-      Dienstleistungen „gegen Zahlung eines Preises bereitgestellt“ wurden (`hybridPreisUndDaten`
-      mit `c > 0` → Geringfügigkeitssperre greift bereits ab 1 Cent!).
-    * `schutzzweckOhneSperreBeiDatenbezahlung`: Entfaltet die Sperre nur bei reiner Preiszahlung
-      und lässt die Beendigung bei hybriden Verträgen im Zweifel offen (`.offen`), solange unklar
-      ist, ob die bloße Preisminderung eine adäquate Abhilfe für die fortdauernde Datenverarbeitung
-      darstellt. -/
-inductive LesartHybridGeringfuegigkeit where
-  | wortlautArt14Abs6SperreGreift
-  | schutzzweckOffenBeiHybrid
-deriving DecidableEq, Repr
-
-/-- Art. 14 Abs. 4 und Abs. 6: Hat der Verbraucher Anspruch auf Beendigung des Vertrags wegen
-    Vertragswidrigkeit?
+/-- Art. 14 Abs. 4 und Abs. 6 i. V. m. ErwG 67 Satz 1–4: Hat der Verbraucher Anspruch auf
+    Beendigung des Vertrags wegen Vertragswidrigkeit?
     * Voraussetzung ist stets ein Übergangsgrund nach Art. 14 Abs. 4.
     * Bei **reiner Daten-Gegenleistung** (kein Preis): KEINE Geringfügigkeitssperre → `.ja` auch
-      bei nachweislich geringfügiger Vertragswidrigkeit!
-    * Bei **reiner Preiszahlung** (Geld oder digitale Wertdarstellung): Geringfügigkeitssperre
-      greift — nur bei nachweislich geringfügigem Mangel (`some true`) entfällt das Beendigungsrecht
-      (`.nein`); bei ungeklärter Geringfügigkeit (`none`) greift die Unternehmer-Beweislast aus
-      Art. 14 Abs. 6 Satz 2 → `.ja`!
-    * Bei **hybriden Preis-Daten-Verträgen**: Lesartendivergenz über `LesartHybridGeringfuegigkeit`. -/
-def anspruchBeendigungArt14Abs6 (lh : LesartHybridGeringfuegigkeit) (f : AbhilfeFallArt14) :
-    Ergebnis :=
+      bei nachweislich geringfügiger Vertragswidrigkeit (Art. 14 Abs. 6 Umkehrschluss, ErwG 67
+      Satz 2).
+    * Bei **Preiszahlung** (Geld, digitale Wertdarstellung oder hybrider Preis-Daten-Vertrag mit
+      `c > 0`): Geringfügigkeitssperre greift nach Art. 14 Abs. 6 Satz 1 i. V. m. ErwG 67 Satz 4
+      („sofern alle anderen Bedingungen erfüllt sind“) ausdrücklich auch für Hybridverträge — nur
+      bei nachweislich geringfügigem Mangel (`some true`) entfällt das Beendigungsrecht (`.nein`);
+      bei ungeklärter Geringfügigkeit (`none`) greift die Unternehmer-Beweislast aus Art. 14 Abs. 6
+      Satz 2 → `.ja`! -/
+def anspruchBeendigungArt14Abs6 (f : AbhilfeFallArt14) : Ergebnis :=
   match uebergangZuStufe2Art14Abs4 f with
   | .nein => .nein
   | .offen => .offen
   | .ja =>
     match f.gegenleistung with
     | .personenbezogeneDaten _ =>
-      -- Art. 14 Abs. 6 Umkehrschluss & ErwG 67: keine Geringfügigkeitssperre!
+      -- Art. 14 Abs. 6 Umkehrschluss & ErwG 67 Satz 2: keine Geringfügigkeitssperre!
       .ja
     | .geldpreis c | .digitaleWertdarstellung c =>
       if c == 0 then
@@ -570,12 +628,10 @@ def anspruchBeendigungArt14Abs6 (lh : LesartHybridGeringfuegigkeit) (f : Abhilfe
       if c == 0 then
         .ja
       else
+        -- Art. 14 Abs. 6 Satz 1 i. V. m. ErwG 67 Satz 4 („sofern alle anderen Bedingungen erfüllt sind“)
         match f.mangelGeringfuegigVomUnternehmerBewiesen with
+        | some true => .nein
         | some false | none => .ja
-        | some true =>
-          match lh with
-          | .wortlautArt14Abs6SperreGreift => .nein
-          | .schutzzweckOffenBeiHybrid => .offen
     | .reineWerbungOderMetadaten | .keine => .nein
 
 /-! ## 5. Beweise, beidseitige Grenzen und universelle Struktursätze -/
@@ -605,25 +661,39 @@ theorem art11_haftung_grenzen_einmalig_vs_fortlaufend :
     unternehmerHaftetArt11 ⟨.fortlaufend none, 120, none, false, .begrenzt 24⟩ = .ja := by
   decide
 
-/-- Art. 12: Beidseitige 1-Jahres-Grenze (`12` vs. `13` Monate) bei einmaliger Bereitstellung,
-    fortlaufende Beweislastumkehr über den gesamten Zeitraum, Ausnahmen der Abs. 4 und 5 jeweils
-    nur mit vorvertraglicher Information, Lesartendivergenz bei späten Updates (Art. 8 Abs. 2
-    Buchst. b) und ErwG-60-Folgenhinweis. -/
+/-- Art. 12: Beidseitige 1-Jahres-Grenze (`12` vs. `13` Monate) für den Zustand bei Bereitstellung
+    (Art. 12 Abs. 2), fortlaufende Beweislastumkehr über den gesamten Zeitraum (Art. 12 Abs. 3),
+    Ausnahmen der Abs. 4 und 5 jeweils nur mit vorvertraglicher Information, dreistufige
+    Lesartendivergenz bei späten Updates (Art. 8 Abs. 2 Buchst. b vs. Art. 12 Abs. 2 / Abs. 1 /
+    ErwG 59) einschließlich Trennung gegenüber Art. 12 Abs. 4 sowie ErwG-60-Folgenhinweis. -/
 theorem art12_beweislast_grenzen_und_ausnahmen :
     let einmalig (m : Nat) (upd : Bool) : BeweislastPruefungArt12 :=
       ⟨.einmalig, m, upd, false, false, false, some true, false, false⟩
     let fortl36 (m : Nat) : BeweislastPruefungArt12 :=
       ⟨.fortlaufend (some 36), m, false, false, false, false, some true, false, false⟩
-    -- Beidseitige 1-Jahres-Grenze bei einmaliger Bereitstellung (`12` vs. `13` Monate)
+    -- Beidseitige 1-Jahres-Grenze bei einmaliger Bereitstellung für Zustand *bei Bereitstellung* (`12` vs. `13` Monate)
     beweislastVertragsmaessigkeitArt12 .wortlautAbBereitstellung .wortlautArt12Abs5Pflicht
       (einmalig 12 false) = .unternehmer ∧
     beweislastVertragsmaessigkeitArt12 .wortlautAbBereitstellung .wortlautArt12Abs5Pflicht
       (einmalig 13 false) = .verbraucher ∧
-    -- Lesartendivergenz bei fehlendem Sicherheitsupdate im Monat 18 (Art. 8 Abs. 2 Buchst. b)
+    beweislastVertragsmaessigkeitArt12 .unternehmerUpdatePflichtAnalogArt12Abs1 .wortlautArt12Abs5Pflicht
+      (einmalig 13 false) = .verbraucher ∧
+    -- Dreistufige Lesartendivergenz bei fehlendem Sicherheitsupdate im Monat 18 (Art. 8 Abs. 2 Buchst. b):
+    -- 1. Wortlaut Art. 12 Abs. 2 (betrifft nur Zustand *bei Bereitstellung*) → offen!
     beweislastVertragsmaessigkeitArt12 .wortlautAbBereitstellung .wortlautArt12Abs5Pflicht
-      (einmalig 18 true) = .verbraucher ∧
+      (einmalig 18 true) = .offen ∧
+    -- 2. Teleologische Erstreckung des Art. 12 Abs. 2 → Unternehmer (aber mit Abs.-4-Ausschluss!)
     beweislastVertragsmaessigkeitArt12 .teleologischFuerUpdatezeitraum .wortlautArt12Abs5Pflicht
       (einmalig 18 true) = .unternehmer ∧
+    beweislastVertragsmaessigkeitArt12 .teleologischFuerUpdatezeitraum .wortlautArt12Abs5Pflicht
+      { einmalig 18 true with umgebungInkompatibelNachgewiesen := true, vorvertraglichUeberTechnikInformiert := true } =
+      .verbraucher ∧
+    -- 3. Erfüllungsbeweislast analog Art. 12 Abs. 1 / Beweisnähe nach ErwG 59 → Unternehmer (auch bei Abs. 4!)
+    beweislastVertragsmaessigkeitArt12 .unternehmerUpdatePflichtAnalogArt12Abs1 .wortlautArt12Abs5Pflicht
+      (einmalig 18 true) = .unternehmer ∧
+    beweislastVertragsmaessigkeitArt12 .unternehmerUpdatePflichtAnalogArt12Abs1 .wortlautArt12Abs5Pflicht
+      { einmalig 18 true with umgebungInkompatibelNachgewiesen := true, vorvertraglichUeberTechnikInformiert := true } =
+      .unternehmer ∧
     -- Fortlaufende Bereitstellung (36 Monate): Beweislastumkehr im Monat 36, Ende im Monat 37
     beweislastVertragsmaessigkeitArt12 .wortlautAbBereitstellung .wortlautArt12Abs5Pflicht
       (fortl36 36) = .unternehmer ∧
@@ -657,11 +727,31 @@ theorem art12_beweislast_grenzen_und_ausnahmen :
         vorvertraglichUeberBeweislastfolgeInformiert := false } = .unternehmer := by
   decide
 
-/-- Universeller Satz zu Art. 12 Abs. 1: Die Beweislast dafür, dass überhaupt im Einklang mit Art. 5
-    bereitgestellt wurde, bleibt stets beim Unternehmer — selbst wenn die digitale Umgebung des
-    Verbrauchers inkompatibel ist (Abs. 4) oder der Verbraucher nicht mitwirkt (Abs. 5). -/
-theorem art12_1_bereitstellungsbeweis_immer_unternehmer (p : BeweislastPruefungArt12) :
-    beweislastBereitstellungArt12Abs1 p = .unternehmer := rfl
+/-- Universeller Struktursatz zu Art. 12 Abs. 1 vs. Art. 12 Abs. 2–4:
+    Selbst wenn der Unternehmer nach Art. 12 Abs. 4 nachweist, dass die digitale Umgebung des
+    Verbrauchers inkompatibel ist und er darüber vorvertraglich informiert hat — sodass bei einem
+    normalen Vertragsmäßigkeitsstreit (`istUpdateMangelArt8Abs2b = false`) der einheitliche
+    Art.-12-Entscheider `beweislastArt12` die Beweislast für `.vertragsmaessigkeitNachArt6Bis9` auf
+    den `.verbraucher` verlagert —, bleibt die Beweislast für die ordnungsgemäße Bereitstellung
+    (`.bereitstellungNachArt5`, Art. 12 Abs. 1) stets beim `.unternehmer`! -/
+theorem art12_1_bereitstellungsbeweis_immer_unternehmer
+    (lu : LesartUpdateBeweislast) (lm : LesartMitwirkungInfo) (p : BeweislastPruefungArt12)
+    (hKeinUpd : p.istUpdateMangelArt8Abs2b = false)
+    (hInkomp : p.umgebungInkompatibelNachgewiesen = true)
+    (hInfo : p.vorvertraglichUeberTechnikInformiert = true) :
+    beweislastArt12 .bereitstellungNachArt5 lu lm p = .unternehmer ∧
+    beweislastArt12 .vertragsmaessigkeitNachArt6Bis9 lu lm p = .verbraucher := by
+  refine ⟨rfl, ?_⟩
+  unfold beweislastArt12 beweislastVertragsmaessigkeitArt12 beweislastUnterAusnahmenArt12Abs4Und5
+  cases p.bereitstellungsart with
+  | fortlaufend d =>
+    cases d with
+    | none => simp [hInkomp, hInfo]
+    | some m =>
+      by_cases hle : p.monatDesOffenbarwerdens ≤ m <;> simp [hle, hInkomp, hInfo]
+  | einmalig | reiheEinzelner =>
+    by_cases hle : p.monatDesOffenbarwerdens ≤ beweislastUmkehrMonateEinmalig <;>
+      simp [hKeinUpd, hle, hInkomp, hInfo]
 
 /-- Art. 13 Abs. 1–2 i. V. m. Art. 3 Abs. 3: Gestuftes Beendigungsrecht nach Aufforderung und
     sofortiges Beendigungsrecht in allen Fallgruppen des Art. 13 Abs. 2 Buchst. a und b sowie
@@ -693,19 +783,36 @@ theorem art14_5_keine_preisminderung_bei_reiner_datenbezahlung
     anspruchPreisminderungArt14Abs5 f = .nein := by
   simp [anspruchPreisminderungArt14Abs5, hg, gegenZahlungEinesPreises]
 
-/-- Universeller Satz zu Art. 14 Abs. 6 (Umkehrschluss & ErwG 67): Bei reiner Bereitstellung
+/-- Universeller Satz zu Art. 14 Abs. 6 (Umkehrschluss & ErwG 67 Satz 2): Bei reiner Bereitstellung
     personenbezogener Daten (ohne Preis) berechtigt jeder Übergangsgrund nach Art. 14 Abs. 4
     unabhängig von der Geringfügigkeit der Vertragswidrigkeit zur Vertragsbeendigung — selbst wenn
     der Unternehmer die Geringfügigkeit beweist! -/
 theorem art14_6_beendigung_trotz_geringfuegigkeit_bei_reiner_datenbezahlung
-    (lh : LesartHybridGeringfuegigkeit) (z : Datenverarbeitungszweck) (f : AbhilfeFallArt14)
+    (z : Datenverarbeitungszweck) (f : AbhilfeFallArt14)
     (hg : f.gegenleistung = .personenbezogeneDaten z)
     (hu : uebergangZuStufe2Art14Abs4 f = .ja) :
-    anspruchBeendigungArt14Abs6 lh f = .ja := by
+    anspruchBeendigungArt14Abs6 f = .ja := by
   simp [anspruchBeendigungArt14Abs6, hu, hg]
 
+/-- Universeller Satz zu Art. 14 Abs. 6 Satz 1 i. V. m. ErwG 67 Satz 4 (Hybridverträge):
+    Bei jedem hybriden Preis-Daten-Vertrag mit positivem Preis (`c > 0`, bereits ab 1 Cent!) greift
+    bei nachweislich geringfügiger Vertragswidrigkeit (`some true`) die Geringfügigkeitssperre
+    eindeutig (`.nein`), während bei `c = 0` keine Sperre greift (`.ja`). -/
+theorem art14_6_hybrid_geringfuegigkeitssperre_ab_1_cent
+    (c : Nat) (hc : c > 0) (z : Datenverarbeitungszweck) (f : AbhilfeFallArt14)
+    (hg : f.gegenleistung = .hybridPreisUndDaten c z)
+    (hu : uebergangZuStufe2Art14Abs4 f = .ja)
+    (hm : f.mangelGeringfuegigVomUnternehmerBewiesen = some true) :
+    anspruchBeendigungArt14Abs6 f = .nein := by
+  have hc0 : (c == 0) = false := by
+    cases c with
+    | zero => omega
+    | succ _ => rfl
+  simp [anspruchBeendigungArt14Abs6, hu, hg, hc0, hm]
+
 /-- Art. 14: Stufensystem, Preisminderung, Geringfügigkeitssperre mit Unternehmer-Beweislast bei
-    Preiszahlung vs. Entfall der Sperre bei reiner Datenbezahlung sowie Hybrid-Paradoxon ab 1 Cent! -/
+    Preiszahlung vs. Entfall der Sperre bei reiner Datenbezahlung sowie Hybrid-Kante (0 Cent vs.
+    1 Cent) nach Art. 14 Abs. 6 Satz 1 i. V. m. ErwG 67 Satz 4. -/
 theorem art14_stufensystem_daten_und_hybrid_asymmetrie :
     let fall (g : Gegenleistung) (geringf : Option Bool) : AbhilfeFallArt14 :=
       ⟨g, false, some false, some true, false, some false, some false, geringf⟩
@@ -714,26 +821,24 @@ theorem art14_stufensystem_daten_und_hybrid_asymmetrie :
     -- Vorrang Stufe 1: ohne Übergangsgrund nur Herstellung, keine Minderung/Beendigung
     anspruchHerstellungArt14Abs2 erstStufe1 = .ja ∧
     anspruchPreisminderungArt14Abs5 erstStufe1 = .nein ∧
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift erstStufe1 = .nein ∧
+    anspruchBeendigungArt14Abs6 erstStufe1 = .nein ∧
     -- Nach Scheitern Stufe 1 bei Geldpreis:
     -- 1. Nachweislich geringfügig → Preisminderung ja, Beendigung NEIN!
     anspruchPreisminderungArt14Abs5 (fall (.geldpreis 1000) (some true)) = .ja ∧
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift (fall (.geldpreis 1000) (some true)) = .nein ∧
+    anspruchBeendigungArt14Abs6 (fall (.geldpreis 1000) (some true)) = .nein ∧
     -- 2. Geringfügigkeit ungeklärt (`none`) → Beweislast beim Unternehmer (Art. 14 Abs. 6 Satz 2) → Beendigung JA!
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift (fall (.geldpreis 1000) none) = .ja ∧
+    anspruchBeendigungArt14Abs6 (fall (.geldpreis 1000) none) = .ja ∧
     -- Nach Scheitern Stufe 1 bei reiner Daten-Gegenleistung (auch bei geringfügigem Mangel!):
     -- Preisminderung NEIN, aber Beendigung JA!
     anspruchPreisminderungArt14Abs5 (fall (.personenbezogeneDaten .auchSonstigeZwecke) (some true)) = .nein ∧
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift
+    anspruchBeendigungArt14Abs6
       (fall (.personenbezogeneDaten .auchSonstigeZwecke) (some true)) = .ja ∧
-    -- Hybrid-Kante (0 Cent vs. 1 Cent zuzüglich Daten-Profiling):
-    -- Bei 1 Cent greift nach Wortlaut Art. 14 Abs. 6 die Geringfügigkeitssperre, nach Schutzzweck bleibt es offen!
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift
+    -- Hybrid-Kante (0 Cent vs. 1 Cent zuzüglich Daten-Profiling) nach Art. 14 Abs. 6 S. 1 i. V. m. ErwG 67 S. 4:
+    -- Bei 0 Cent keine Sperre (.ja), bereits ab 1 Cent greift die Geringfügigkeitssperre (.nein)!
+    anspruchBeendigungArt14Abs6
       (fall (.hybridPreisUndDaten 0 .auchSonstigeZwecke) (some true)) = .ja ∧
-    anspruchBeendigungArt14Abs6 .wortlautArt14Abs6SperreGreift
+    anspruchBeendigungArt14Abs6
       (fall (.hybridPreisUndDaten 1 .auchSonstigeZwecke) (some true)) = .nein ∧
-    anspruchBeendigungArt14Abs6 .schutzzweckOffenBeiHybrid
-      (fall (.hybridPreisUndDaten 1 .auchSonstigeZwecke) (some true)) = .offen ∧
     -- Proportionalformel der Preisminderung (Art. 14 Abs. 5): 2000 Cent Preis, Wert 100 → 75 ⇒ 500 Cent Minderung
     preisminderungsBetragCent 2000 100 75 = 500 ∧
     preisminderungsBetragCent 2000 100 100 = 0 := by

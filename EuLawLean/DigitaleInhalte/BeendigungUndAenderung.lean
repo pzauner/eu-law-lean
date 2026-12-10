@@ -5,8 +5,10 @@ import EuLawLean.DigitaleInhalte.HaftungUndAbhilfen
 # Digitale-Inhalte-Richtlinie: Beendigung, Rückabwicklung, Änderung, Rückgriff und zwingender Charakter (Art. 15–20, 22 RL (EU) 2019/770)
 
 Fassung: Konsolidierte Fassung vom 22. 5. 2019 (`02019L0770-20190522`, einschließlich der
-Berichtigung ABl. L 305 vom 26. 11. 2019, S. 62) der Richtlinie (EU) 2019/770; ergänzend
-Erstfassung (`32019L0770`) für Erwägungsgründe (ErwG 71, 75, 78).
+Berichtigung ABl. L 305 vom 26. 11. 2019, S. 62 — durchgängig „kostenfrei“ → „unentgeltlich“ in
+Art. 16 Abs. 4 und Art. 19 Abs. 2) der Richtlinie (EU) 2019/770; ergänzend Erstfassung
+(`32019L0770`) für Erwägungsgründe (ErwG 78 — nicht durch Berichtigung ABl. L 305/62 verfälscht;
+zu den berichtigten Erwägungsgründen s. Modulkopf `GeltungUndBereitstellung`).
 
 Modelliert:
 * Art. 15: Ausübung des Beendigungsrechts durch empfangsbedürftige Erklärung des Verbrauchers.
@@ -14,7 +16,7 @@ Modelliert:
   anteilige Erstattung für den mangelhaften Zeitraum zuzüglich im Voraus gezahlter Restlaufzeit
   bei fortlaufender Bereitstellung (Abs. 1), DSGVO-Bindung für personenbezogene Daten (Abs. 2),
   Nutzungsverbot für nicht personenbezogene Nutzerinhalte samt aller vier Ausnahmen Buchst. a–d
-  (Abs. 3), kostenfreie maschinenlesbare Herausgabepflicht unter Ausschluss **nur** von Buchst. a,
+  (Abs. 3), unentgeltliche maschinenlesbare Herausgabepflicht unter Ausschluss **nur** von Buchst. a,
   b oder c — nicht Buchst. d! (Abs. 4), sowie technisches Sperrrecht „unbeschadet des Absatzes 4“
   (Abs. 5).
 * Art. 17: Pflichten des Verbrauchers bei Beendigung — Unterlassung weiterer Nutzung und
@@ -27,10 +29,10 @@ Modelliert:
 * Art. 19: Einseitige Änderung digitaler Inhalte oder Dienstleistungen über das zur Erhaltung der
   Vertragsmäßigkeit (Art. 7, 8) erforderliche Maß hinaus — Beschränkung auf fortlaufende
   Bereitstellung, Ausschluss bei EECC-Paketverträgen nach Art. 3 Abs. 6 UAbs. 2, kumulative
-  Voraussetzungen des Abs. 1 Buchst. a–d, kostenfreies Beendigungsrecht innerhalb von 30 Tagen
+  Voraussetzungen des Abs. 1 Buchst. a–d, unentgeltliches Beendigungsrecht innerhalb von 30 Tagen
   ab dem späteren Zeitpunkt von Informationseingang oder Änderungsdurchführung (`≤ 30` vs. `> 30`
   Tage, Abs. 2–3) mit Verweis auf Art. 15–18 sowie Ausschluss des Beendigungsrechts bei
-  kostenfreier vertragsgemäßer Beibehaltungsmöglichkeit (Abs. 4).
+  vertragsgemäßer Beibehaltungsmöglichkeit ohne zusätzliche Kosten (Abs. 4).
 * Art. 20: Rückgriffsanspruch des Unternehmers in der gewerblichen Vertragskette mit
   Ausgestaltung nach nationalem Recht (samt FOSS-Grenze nach ErwG 78).
 * Art. 22: Einseitig zwingender Charakter — Unverbindlichkeit nachteiliger Klauseln vor Anzeige
@@ -259,7 +261,7 @@ def nutzungsverbotFuerUnternehmerArt16Abs3 (i : NichtDsgvoInhaltArt16) : Bool :=
     i.aggregiertNichtZumutbarDisaggregierbar ||
     i.gemeinsamErzeugtUndVonAnderenWeiterNutzbar)
 
-/-- Art. 16 Abs. 4: Hat der Verbraucher auf sein Ersuchen Anspruch auf kostenfreie, ungehinderte
+/-- Art. 16 Abs. 4: Hat der Verbraucher auf sein Ersuchen Anspruch auf unentgeltliche, ungehinderte
     Herausgabe (Wiedererlangung) in einem allgemein gebräuchlichen maschinenlesbaren Format?
     **Wesentliche Asymmetrie zu Abs. 3:** Ausgenommen sind **nur** die Fälle des Abs. 3 Buchst. a,
     b oder c — **nicht** Buchst. d (gemeinsam erzeugte Inhalte)! -/
@@ -293,11 +295,19 @@ def ruecksendepflichtDatentraegerArt17Abs2 (koerperlicherDatentraeger : Bool)
     (aufforderungErfolgt : Bool) (tageSeitKenntnisnahme : Nat) : Bool :=
   koerperlicherDatentraeger && aufforderungErfolgt && tageSeitKenntnisnahme ≤ frist14Tage
 
-/-- Art. 17 Abs. 3: Besteht eine Zahlungspflicht des Verbrauchers für die Nutzung vor Beendigung in
-    einem Zeitraum, in dem die digitalen Inhalte/Dienstleistungen nicht vertragsgemäß waren?
-    Unionsrechtlich stets `false`! -/
-def zahlungspflichtFuerMangelhaftenZeitraumArt17Abs3 (_nutzungStattgefunden : Bool) : Bool :=
-  false
+/-- Art. 17 Abs. 3 i. V. m. Art. 16 Abs. 1: Besteht eine Zahlungspflicht des Verbrauchers für die
+    Nutzung digitaler Inhalte oder Dienstleistungen vor Beendigung des Vertrags?
+    * Bei einmaliger Bereitstellung oder Reihe einzelner Bereitstellungen (Art. 16 Abs. 1 Satz 1):
+      voller Erstattungsanspruch, keine Zahlungspflicht für vorherige Nutzung (`false`).
+    * Bei fortlaufender Bereitstellung (Art. 16 Abs. 1 Satz 2 i. V. m. Art. 17 Abs. 3):
+      Zahlungspflicht besteht nur für tatsächlich genutzte Zeiträume, in denen die digitalen
+      Inhalte oder Dienstleistungen **vertragsgemäß** waren; für mangelhafte Zeiträume vor
+      Beendigung besteht nach Art. 17 Abs. 3 **niemals** eine Zahlungspflicht (`false`). -/
+def nutzungszahlungspflichtVorBeendigungArt17Abs3 (b : Bereitstellungsart)
+    (nutzungStattgefunden : Bool) (zeitraumVertragsgemaess : Bool) : Bool :=
+  match b with
+  | .einmalig | .reiheEinzelner => false
+  | .fortlaufend _ => nutzungStattgefunden && zeitraumVertragsgemaess
 
 /-- Prüfpunkte für eine ordnungsgemäße Erstattung nach Art. 18 Abs. 1–3. -/
 structure ErstattungsPruefungArt18 where
@@ -332,12 +342,19 @@ def erstattungOrdnungsgemaessArt18 (e : ErstattungsPruefungArt18) : Ergebnis :=
 
 /-- Ist Art. 19 auf den vorliegenden Geltungsmodus anwendbar?
     Nach Art. 3 Abs. 6 UAbs. 2 gilt Art. 19 **nicht** für EECC-Paketverträge mit Internetzugangs-
-    oder nummerngebundenen interpersonellen Kommunikationsdiensten! -/
+    oder nummerngebundenen interpersonellen Kommunikationsdiensten! Bei einer punktuellen Kollision
+    mit sektoralem Unionsrecht (Art. 3 Abs. 7) bleibt Art. 19 nach Maßgabe des Basis-Umfangs
+    anwendbar, sofern nicht Art. 19 selbst die kollidierende Bestimmung ist. -/
 def art19AnwendbarAufModus : GeltungsModus → Bool
-  | .voll | .ohneArt5Und13KoerperlicherDatentraeger => true
-  | .ohneArt19EeecPaket | .ohneArt5Und13Und19 | .ausgeschlossen | .offenNationalesRecht => false
+  | .voll | .ohneArt5Und13KoerperlicherDatentraeger
+  | .mitSektorVorrangFuerKollidierendeBestimmung .voll
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt5Und13KoerperlicherDatentraeger => true
+  | .ohneArt19EeecPaket | .ohneArt5Und13Und19
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt19EeecPaket
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt5Und13Und19
+  | .ausgeschlossen | .offenNationalesRecht => false
 
-/-- Frist für das kostenfreie Beendigungsrecht nach Art. 19 Abs. 2: 30 Tage. -/
+/-- Frist für das unentgeltliche Beendigungsrecht nach Art. 19 Abs. 2: 30 Tage. -/
 def aenderungsBeendigungsFristTage : Nat := 30
 
 /-- Lesarten zur Beweislast für die bloße Geringfügigkeit der Beeinträchtigung in Art. 19 Abs. 2
@@ -373,8 +390,8 @@ structure AenderungsPruefungArt19 where
   /-- Art. 19 Abs. 1 Buchst. d: In Fällen des Abs. 2 rechtzeitige Vorab-Unterrichtung auf einem
       dauerhaften Datenträger über Merkmale, Zeitpunkt sowie Beendigungs- oder Beibehaltungsrecht. -/
   vorabAufDauerhaftemDatentraegerInformiert : Option Bool
-  /-- Art. 19 Abs. 4: Unternehmer ermöglicht kostenfreie unveränderte Beibehaltung. -/
-  unveraenderteBeibehaltungKostenfreiMoeglich : Bool
+  /-- Art. 19 Abs. 4: Unternehmer ermöglicht unveränderte Beibehaltung ohne zusätzliche Kosten. -/
+  unveraenderteBeibehaltungOhneZusatzkostenMoeglich : Bool
   /-- Art. 19 Abs. 4: Bleibt die Vertragsmäßigkeit der unveränderten Version gewahrt? -/
   vertragsmaessigkeitBeiBeibehaltungGewahrt : Option Bool
   /-- Tag des Eingangs der Information nach Abs. 1 Buchst. d (Kalendertag-Index). -/
@@ -415,8 +432,10 @@ def aenderungZulaessigArt19Abs1 (lb : LesartArt19Beweislast) (a : AenderungsPrue
     -- Erhaltungsänderungen nach Art. 7/8 fallen nicht unter das Verbot des Art. 19 Abs. 1
     .ja
   else if !istFortlaufend a.bereitstellungsart then
-    -- Art. 19 Abs. 1 gilt nur für über einen Zeitraum bereitzustellende Inhalte/Dienste
-    .nein
+    -- Art. 19 Abs. 1 regelt ausschließlich fortlaufende Bereitstellungen über einen Zeitraum;
+    -- für einmalige Bereitstellungen / Reihen einzelner Bereitstellungen bleibt die Zulässigkeit
+    -- außerhalb von Art. 19 unionsrechtlich offen (allgemeines Vertragsrecht / Art. 7–8).
+    .offen
   else if !a.keineZusaetzlichenKosten then
     .nein
   else
@@ -437,12 +456,12 @@ def aenderungZulaessigArt19Abs1 (lb : LesartArt19Beweislast) (a : AenderungsPrue
         | some false | none => .offen
     | _, _ => .offen
 
-/-- Art. 19 Abs. 2 und Abs. 4 i. V. m. Art. 3 Abs. 6 UAbs. 2: Hat der Verbraucher ein kostenfreies
+/-- Art. 19 Abs. 2 und Abs. 4 i. V. m. Art. 3 Abs. 6 UAbs. 2: Hat der Verbraucher ein unentgeltliches
     Beendigungsrecht wegen der einseitigen Änderung?
     * Nicht anwendbar bei EECC-Paketen (Art. 3 Abs. 6 UAbs. 2 → `.offen`, EECC gilt) oder bei
-      bloßen Erhaltungsupdates (`.nein`).
-    * Ausgeschlossen nach Art. 19 Abs. 4, wenn unveränderte Beibehaltung kostenfrei UND
-      vertragsgemäß möglich ist (`.nein`).
+      bloßen Erhaltungsupdates bzw. nicht fortlaufender Bereitstellung (`.nein`).
+    * Ausgeschlossen nach Art. 19 Abs. 4, wenn unveränderte Beibehaltung ohne zusätzliche Kosten UND
+      bei gewahrter Vertragsmäßigkeit möglich ist (`.nein`).
     * Erfordert mehr als geringfügige Beeinträchtigung sowie Einhaltung der 30-Tage-Frist ab dem
       späteren Zeitpunkt von Informationseingang oder Änderungsdurchführung (`≤ max + 30`).
     * Beachte: Anders als Art. 14 Abs. 6 gilt die Geringfügigkeitssperre in Art. 19 Abs. 2
@@ -461,7 +480,7 @@ def beendigungsrechtAenderungArt19Abs2 (lb : LesartArt19Beweislast) (a : Aenderu
     | .nein => .nein
     | .offen => .offen
     | .ja =>
-      if a.unveraenderteBeibehaltungKostenfreiMoeglich then
+      if a.unveraenderteBeibehaltungOhneZusatzkostenMoeglich then
         match a.vertragsmaessigkeitBeiBeibehaltungGewahrt with
         | some true => .nein
         | some false => .ja
@@ -585,8 +604,10 @@ theorem art15_17_18_fristen_14_tage_und_nutzungsgebuehr :
     -- Art. 17 Abs. 2: Beidseitige 14-Tage-Grenze für Rückforderungsaufforderung (`14` vs. `15`)
     ruecksendepflichtDatentraegerArt17Abs2 true true 14 = true ∧
     ruecksendepflichtDatentraegerArt17Abs2 true true 15 = false ∧
-    -- Art. 17 Abs. 3: Keine Zahlungspflicht für Nutzung in mangelhaftem Zeitraum
-    zahlungspflichtFuerMangelhaftenZeitraumArt17Abs3 true = false ∧
+    -- Art. 17 Abs. 3: Keine Zahlungspflicht für Nutzung in mangelhaftem Zeitraum (vs. vertragsgemäß fortlaufend)
+    nutzungszahlungspflichtVorBeendigungArt17Abs3 (.fortlaufend (some 12)) true false = false ∧
+    nutzungszahlungspflichtVorBeendigungArt17Abs3 (.fortlaufend (some 12)) true true = true ∧
+    nutzungszahlungspflichtVorBeendigungArt17Abs3 .einmalig true true = false ∧
     -- Art. 18 Abs. 1: Beidseitige 14-Tage-Grenze für Erstattung (`14` vs. `15` Tage)
     erstattungOrdnungsgemaessArt18 ⟨14, some true, true, false, false⟩ = .ja ∧
     erstattungOrdnungsgemaessArt18 ⟨15, some true, true, false, false⟩ = .nein ∧
@@ -596,16 +617,38 @@ theorem art15_17_18_fristen_14_tage_und_nutzungsgebuehr :
     erstattungOrdnungsgemaessArt18 ⟨5, some true, true, false, true⟩ = .nein := by
   decide
 
-/-- Universeller Satz zu Art. 17 Abs. 3: Der Verbraucher schuldet für die Nutzung in einem
-    vertragswidrigen Zeitraum vor Beendigung niemals eine Vergütung. -/
-theorem art17_3_niemals_nutzungsgebuehr_fuer_mangelhaften_zeitraum (genutzt : Bool) :
-    zahlungspflichtFuerMangelhaftenZeitraumArt17Abs3 genutzt = false := rfl
+/-- Universeller Struktursatz zu Art. 17 Abs. 3 i. V. m. Art. 16 Abs. 1:
+    1. Für die Nutzung in einem nicht vertragsgemäßen Zeitraum vor Beendigung (`false`) besteht
+       unter **jeder** Bereitstellungsart und unabhängig von tatsächlicher Nutzung niemals eine
+       Zahlungspflicht (`false`).
+    2. Im Kontrast dazu besteht bei fortlaufender Bereitstellung für einen tatsächlich genutzten
+       *vertragsgemäßen* Zeitraum (`true`) eine Zahlungspflicht (`true`, Art. 16 Abs. 1 Satz 2).
+    3. Vollständige Erstattungskonsistenz mit `erstattungsbetragArt16Abs1Cent`: War der gesamte
+       genutzte Zeitraum vor Beendigung mangelhaft (`tage > 0`, `voraus ≤ preis`), ist der volle
+       gezahlte Gesamtpreis (`preis`) zurückzuerstatten — der Unternehmer darf keinerlei
+       Nutzungsentgelt einbehalten. -/
+theorem art17_3_niemals_nutzungsgebuehr_fuer_mangelhaften_zeitraum
+    (b : Bereitstellungsart) (genutzt : Bool) (laufzeit : Option Nat)
+    (preis tage voraus : Nat) (hTage : tage > 0) (hVoraus : voraus ≤ preis) :
+    nutzungszahlungspflichtVorBeendigungArt17Abs3 b genutzt false = false ∧
+    nutzungszahlungspflichtVorBeendigungArt17Abs3 (.fortlaufend laufzeit) true true = true ∧
+    erstattungsbetragArt16Abs1Cent (.fortlaufend laufzeit) preis tage tage voraus = preis := by
+  refine ⟨?_, rfl, ?_⟩
+  · cases b <;> simp [nutzungszahlungspflichtVorBeendigungArt17Abs3]
+  · have hTage0 : (tage == 0) = false := by
+      cases tage with
+      | zero => omega
+      | succ _ => rfl
+    simp only [erstattungsbetragArt16Abs1Cent, hTage0, Bool.false_eq_true, ↓reduceIte,
+      Nat.min_self, Nat.mul_div_cancel _ hTage]
+    omega
 
 /-- Art. 19 i. V. m. Art. 3 Abs. 6 UAbs. 2: Kumulative Zulässigkeitsvoraussetzungen (Abs. 1 a–d),
     beidseitige 30-Tage-Grenze ab dem späteren Zeitpunkt von Informationseingang und
     Änderungsdurchführung (`40` vs. `41` bei Info Tag 5, Änderung Tag 10), Ausschluss bei
-    kostenfreier vertragsgemäßer Beibehaltung (Abs. 4), Lesartendivergenz zur Beweislast der
-    Geringfügigkeit sowie Unanwendbarkeit bei EECC-Paketverträgen. -/
+    vertragsgemäßer Beibehaltung ohne zusätzliche Kosten (Abs. 4), Lesartendivergenz zur Beweislast
+    der Geringfügigkeit, Offenheit bei einmaliger Bereitstellung (Art. 19 regelt nur fortlaufende
+    Bereitstellung) sowie Unanwendbarkeit bei EECC-Paketverträgen. -/
 theorem art19_aenderung_30_tage_und_beibehaltung :
     let basis : AenderungsPruefungArt19 := {
       modus := .voll
@@ -617,7 +660,7 @@ theorem art19_aenderung_30_tage_und_beibehaltung :
       beeintraechtigungZugangOderNutzung := true
       beeintraechtigungNurGeringfuegig := some false
       vorabAufDauerhaftemDatentraegerInformiert := some true
-      unveraenderteBeibehaltungKostenfreiMoeglich := false
+      unveraenderteBeibehaltungOhneZusatzkostenMoeglich := false
       vertragsmaessigkeitBeiBeibehaltungGewahrt := some true
       tagEingangInformation := 5
       tagDurchfuehrungAenderung := 10
@@ -625,6 +668,11 @@ theorem art19_aenderung_30_tage_und_beibehaltung :
     }
     -- Alle 4 Voraussetzungen Abs. 1 a–d erfüllt → Änderung zulässig
     aenderungZulaessigArt19Abs1 .wortlautOhneBeweislastregelOffen basis = .ja ∧
+    -- Einmalige Bereitstellung fällt nicht unter Art. 19 → Zulässigkeit .offen, kein Art.-19-Abs.-2-Beendigungsrecht
+    aenderungZulaessigArt19Abs1 .wortlautOhneBeweislastregelOffen
+      { basis with bereitstellungsart := .einmalig } = .offen ∧
+    beendigungsrechtAenderungArt19Abs2 .wortlautOhneBeweislastregelOffen
+      { basis with bereitstellungsart := .einmalig } = .nein ∧
     -- Fehlt Buchst. b (Zusatzkosten) oder Buchst. d (kein dauerhafter Datenträger) → unzulässig!
     aenderungZulaessigArt19Abs1 .wortlautOhneBeweislastregelOffen
       { basis with keineZusaetzlichenKosten := false } = .nein ∧
@@ -641,12 +689,12 @@ theorem art19_aenderung_30_tage_und_beibehaltung :
       { basis with tagEingangInformation := 12, tagDurchfuehrungAenderung := 5, tagBeendigungserklaerung := 42 } = .ja ∧
     beendigungsrechtAenderungArt19Abs2 .wortlautOhneBeweislastregelOffen
       { basis with tagEingangInformation := 12, tagDurchfuehrungAenderung := 5, tagBeendigungserklaerung := 43 } = .nein ∧
-    -- Art. 19 Abs. 4: Kostenfreie unveränderte Beibehaltung bei gewahrter Vertragsmäßigkeit schließt Beendigung aus,
+    -- Art. 19 Abs. 4: Unveränderte Beibehaltung ohne zusätzliche Kosten bei gewahrter Vertragsmäßigkeit schließt Beendigung aus,
     -- fällt aber weg, wenn die unveränderte Version nicht mehr vertragsgemäß ist!
     beendigungsrechtAenderungArt19Abs2 .wortlautOhneBeweislastregelOffen
-      { basis with unveraenderteBeibehaltungKostenfreiMoeglich := true, vertragsmaessigkeitBeiBeibehaltungGewahrt := some true } = .nein ∧
+      { basis with unveraenderteBeibehaltungOhneZusatzkostenMoeglich := true, vertragsmaessigkeitBeiBeibehaltungGewahrt := some true } = .nein ∧
     beendigungsrechtAenderungArt19Abs2 .wortlautOhneBeweislastregelOffen
-      { basis with unveraenderteBeibehaltungKostenfreiMoeglich := true, vertragsmaessigkeitBeiBeibehaltungGewahrt := some false } = .ja ∧
+      { basis with unveraenderteBeibehaltungOhneZusatzkostenMoeglich := true, vertragsmaessigkeitBeiBeibehaltungGewahrt := some false } = .ja ∧
     -- Lesartendivergenz bei ungeklärter Geringfügigkeit (Art. 19 Abs. 2 ohne ausdrückliche Beweislastregel!)
     beendigungsrechtAenderungArt19Abs2 .wortlautOhneBeweislastregelOffen
       { basis with beeintraechtigungNurGeringfuegig := none } = .offen ∧

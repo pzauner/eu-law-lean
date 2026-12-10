@@ -8,14 +8,22 @@ Fassung: Konsolidierte Fassung vom 22. 5. 2019 (`02019L0770-20190522`, einschlie
 Berichtigung ABl. L 305 vom 26. 11. 2019, S. 62) der Richtlinie (EU) 2019/770 des Europäischen
 Parlaments und des Rates vom 20. Mai 2019 über bestimmte vertragsrechtliche Aspekte der
 Bereitstellung digitaler Inhalte und digitaler Dienstleistungen; ergänzend Erstfassung ABl. L 136
-vom 22. 5. 2019 (`32019L0770`) ausschließlich für Erwägungsgründe (ErwG 17, 25, 32, 40, 41, 47, 49).
+vom 22. 5. 2019 (`32019L0770`) ausschließlich für Erwägungsgründe (ErwG 17, 25, 40, 41, 47, 49).
+
+Hinweis zur Berichtigung ABl. L 305 vom 26. 11. 2019, S. 62: Die Berichtigung betrifft neben dem
+verfügenden Teil (insb. durchgängig „kostenfrei“ → „unentgeltlich“ in Art. 14 Abs. 3, Art. 16
+Abs. 4 und Art. 19 Abs. 2) auch die Erwägungsgründe 6, 8, 12, 21, 32, 33, 41, 48, 53, 54, 62, 65
+und 83, die in EUR-Lex-Konsolidierungen nicht geführt werden. Keiner der in diesem Paket wörtlich
+aus `32019L0770` zitierten Erwägungsgründe (ErwG 17, 25, 40, zitierter Abschnitt aus ErwG 41,
+ErwG 47, 49, 59, 60, 67, 78) ist von dieser Berichtigung verfälscht; insbesondere wird der
+berichtigte ErwG 32 bewusst nicht aus `32019L0770` zitiert.
 
 Modelliert:
 * Art. 1, Art. 2 Nr. 1–9 und 13 sowie Art. 4: Gegenstand, Begriffe (digitale Inhalte, digitale
   Dienstleistungen, Waren mit digitalen Elementen, Integration, Unternehmer, Verbraucher, Preis
   inkl. digitaler Darstellung eines Werts, personenbezogene Daten, digitale Umgebung, dauerhafter
   Datenträger) sowie Vollharmonisierung (Art. 4).
-* Art. 3 Abs. 1–10:
+* Art. 3 Abs. 1–8:
   - Gegenleistung durch Geldpreis, digitale Wertdarstellung (Art. 2 Nr. 7, Art. 3 Abs. 1 UAbs. 1)
     oder personenbezogene Daten (Art. 3 Abs. 1 UAbs. 2) einschließlich beider Rückausnahmen
     (ausschließliche Verarbeitung zur Bereitstellung im Einklang mit der Richtlinie bzw. zur
@@ -32,9 +40,9 @@ Modelliert:
   - Bündel- oder Paketverträge (Art. 3 Abs. 6): Geltung nur für digitale Elemente, Ausschluss von
     Art. 19 bei EECC-Paketen mit Internetzugangs- oder nummerngebundenen Kommunikationsdiensten
     (UAbs. 2) sowie nationales Recht für die Auswirkungen auf übrige Paketelemente (UAbs. 3).
-  - Sektorspezifischer Unionsrechtsvorrang (Art. 3 Abs. 7), Vorrang des Datenschutzrechts / der
-    DSGVO und ePrivacy-RL (Art. 3 Abs. 8, ErwG 40) sowie Unberührtheit von Urheberrecht (Abs. 9)
-    und allgemeinem nationalem Vertrags- und Schadensersatzrecht (Abs. 10).
+  - Sektorspezifischer Unionsrechtsvorrang (Art. 3 Abs. 7: Verdrängung nur der konkret
+    kollidierenden Bestimmung bei fortbestehender Anwendbarkeit der übrigen RL-Bestimmungen) und
+    Vorrang des Datenschutzrechts / der DSGVO und ePrivacy-RL (Art. 3 Abs. 8, ErwG 40).
 * Art. 5: Bereitstellungspflicht (unverzüglich nach Vertragsschluss mangels anderer Vereinbarung,
   Erfüllungsbegriff nach Abs. 2 Buchst. a und b unter Berücksichtigung der nicht vom Verbraucher
   bestimmten unternehmerkontrollierten Einrichtung nach ErwG 41; Nichtanwendbarkeit auf reine
@@ -43,10 +51,10 @@ Modelliert:
   Anforderungen (Art. 8 Abs. 1 Buchst. a–d inkl. der drei Exkulpationsgründe i–iii bei öffentlichen
   Erklärungen), Aktualisierungspflicht inkl. Sicherheitsaktualisierungen (Art. 8 Abs. 2 Buchst. a–b)
   und Haftungsausschluss bei Nichtinstallation (Art. 8 Abs. 3), durchgehende Vertragsmäßigkeit bei
-  fortlaufender Bereitstellung (Art. 8 Abs. 4), ausdrückliche und gesonderte Abweichungsvereinbarung
-  zu Abs. 1 und Abs. 2 (Art. 8 Abs. 5), neueste Version (Art. 8 Abs. 6), unsachgemäße Integration
-  (Art. 9 Buchst. a–b) sowie Rechtsmängel / Rechte Dritter mit Öffnungsklausel zugunsten nationaler
-  Nichtigkeit oder Aufhebung (Art. 10).
+  fortlaufender Bereitstellung (Art. 8 Abs. 4), strikt merkmalsbezogene ausdrückliche und gesonderte
+  Abweichungsvereinbarung für bestimmte Merkmale nach Abs. 1 oder Abs. 2 (Art. 8 Abs. 5), neueste
+  Version (Art. 8 Abs. 6), unsachgemäße Integration (Art. 9 Buchst. a–b) sowie Rechtsmängel / Rechte
+  Dritter mit Öffnungsklausel zugunsten nationaler Nichtigkeit oder Aufhebung (Art. 10).
 * Dokumentierter redaktioneller Textbefund: In Art. 24 Abs. 2 fehlt in der deutschen Amtsblatt- und
   Konsolidierungsfassung (`02019L0770-20190522`) die Jahreszahl „2022“ („ab dem 1. Januar erfolgt“).
 
@@ -64,11 +72,12 @@ Lesarten:
   Interoperabilität verarbeitet werden (`wortlautGetrennt` vs. `systematischKombiniert`).
 
 Nicht modelliert:
-* Nationale Vorschriften über Zustandekommen, Wirksamkeit, Nichtigkeit, Anfechtung und
-  Schadensersatz (Art. 3 Abs. 10), vertragsrechtliche Folgen eines DSGVO-Einwilligungswiderrufs
-  (ErwG 40) sowie die Einzelfallabwägung unbestimmter Begriffe („vernünftigerweise erwarten“,
-  „unverzüglich“, „angemessene Frist“), die ehrlich als `Option Bool` / `Ergebnis.offen` abgebildet
-  werden.
+* Unions- und nationales Urheberrecht und verwandte Schutzrechte (Art. 3 Abs. 9), nationale
+  Vorschriften über Zustandekommen, Wirksamkeit, Nichtigkeit, Anfechtung und Schadensersatz
+  (Art. 3 Abs. 10, wörtlich als Grenzbestimmung zitiert), vertragsrechtliche Folgen eines
+  DSGVO-Einwilligungswiderrufs (ErwG 40) sowie die Einzelfallabwägung unbestimmter Begriffe
+  („vernünftigerweise erwarten“, „unverzüglich“, „angemessene Frist“), die ehrlich als `Option Bool`
+  / `Ergebnis.offen` abgebildet werden.
 * Sekundärrechtliche Abgrenzungsdetails anderer Unionsrechtsakte (Art. 3 Abs. 7, z. B. EECC,
   Medizinprodukte-VO, Open-Data-RL).
 -/
@@ -297,6 +306,10 @@ def art8_1_b : Zitat := zitat "02019L0770-20190522" "Art. 8 Abs. 1 Buchst. b"
   oder einer vergleichbaren Weise wie jener, in der sie abgegeben wurde, berichtigt worden ist, \
   oder iii) die Entscheidung, die digitalen Inhalte oder digitalen Dienstleistungen zu erwerben, \
   nicht durch die öffentliche Erklärung beeinflusst worden sein konnte;"
+
+def art8_1_c : Zitat := zitat "02019L0770-20190522" "Art. 8 Abs. 1 Buchst. c"
+  "soweit zutreffend mit dem Zubehör und den Anleitungen, deren Erhalt der Verbraucher \
+  vernünftigerweise erwarten kann, bereitgestellt werden und"
 
 def art8_1_d : Zitat := zitat "02019L0770-20190522" "Art. 8 Abs. 1 Buchst. d"
   "der durch den Unternehmer vor Vertragsschluss zur Verfügung gestellten Testversion oder \
@@ -644,9 +657,26 @@ structure GeltungsKontext where
   /-- Art. 3 Abs. 2: nach Spezifikationen des Verbrauchers entwickelt (berührt Anwendbarkeit
       positiv — kein Ausschlussgrund). -/
   nachVerbraucherSpezifikation : Bool := false
-  /-- Art. 3 Abs. 7: kollidierende Bestimmung eines vorrangigen sektorspezifischen
-      Unionsrechtsakts. -/
-  vorrangigerSektorUnionsrechtsaktKollidiert : Bool := false
+  /-- Art. 3 Abs. 7: Kollidiert eine konkrete Bestimmung dieser Richtlinie mit einer Bestimmung
+      eines anderen sektorspezifischen Unionsrechtsakts? Bewusst ohne Default-Wert, damit die
+      Kollisionsprüfung nicht stillschweigend übergangen wird. -/
+  vorrangigerSektorUnionsrechtsaktKollidiert : Bool
+deriving DecidableEq, Repr
+
+/-- Basis-Anwendungsbereich der Richtlinie (EU) 2019/770 nach Art. 3 Abs. 1–6 (sofern die
+    Richtlinie dem Grunde nach eröffnet ist). -/
+inductive BasisGeltungsUmfang where
+  /-- Voller Geltungsbereich der Richtlinie (Art. 5–22). -/
+  | voll
+  /-- Körperlicher Datenträger nach Art. 3 Abs. 3: Richtlinie gilt mit Ausnahme von Art. 5 und
+      Art. 13 (dort gilt Art. 18 VRRL 2011/83/EU). -/
+  | ohneArt5Und13KoerperlicherDatentraeger
+  /-- EECC-Paketvertrag nach Art. 3 Abs. 6 UAbs. 2: Richtlinie gilt für die digitalen Elemente mit
+      Ausnahme von Art. 19 (Änderungsregime richtet sich nach EECC). -/
+  | ohneArt19EeecPaket
+  /-- Kombination aus körperlichem Datenträger (Art. 3 Abs. 3) und EECC-Paket (Art. 3 Abs. 6
+      UAbs. 2): weder Art. 5/13 noch Art. 19 anwendbar. -/
+  | ohneArt5Und13Und19
 deriving DecidableEq, Repr
 
 /-- Geltungsmodus der Richtlinie (EU) 2019/770 für die digitalen Elemente eines B2C-Vertrags. -/
@@ -662,11 +692,26 @@ inductive GeltungsModus where
   /-- Kombination aus körperlichem Datenträger (Art. 3 Abs. 3) und EECC-Paket (Art. 3 Abs. 6
       UAbs. 2): weder Art. 5/13 noch Art. 19 anwendbar. -/
   | ohneArt5Und13Und19
+  /-- Art. 3 Abs. 7: Eine konkrete Bestimmung der Richtlinie kollidiert mit einer Bestimmung eines
+      sektorspezifischen Unionsrechtsakts. Verdrängt wird **nur** diese konkret kollidierende
+      Bestimmung; die übrigen Bestimmungen der Richtlinie bleiben nach Maßgabe von `basis`
+      anwendbar (kein Gesamtausschluss der Richtlinie!). -/
+  | mitSektorVorrangFuerKollidierendeBestimmung (basis : BasisGeltungsUmfang)
   /-- Vom Anwendungsbereich der Richtlinie ausgenommen. -/
   | ausgeschlossen
   /-- Anwendungsbereich hängt von nationalem Vertragsrecht / nationaler Ausdehnung ab (ErwG 25). -/
   | offenNationalesRecht
 deriving DecidableEq, Repr
+
+/-- Ist die Richtlinie (EU) 2019/770 dem Grunde nach anwendbar (einschließlich Teilverdrängung
+    einzelner kollidierender Bestimmungen nach Art. 3 Abs. 7)? -/
+def istRichtlinieGrundsaetzlichAnwendbar : GeltungsModus → Bool
+  | .voll
+  | .ohneArt5Und13KoerperlicherDatentraeger
+  | .ohneArt19EeecPaket
+  | .ohneArt5Und13Und19
+  | .mitSektorVorrangFuerKollidierendeBestimmung _ => true
+  | .ausgeschlossen | .offenNationalesRecht => false
 
 /-- Prüft isoliert die Gegenleistungsvoraussetzung nach Art. 3 Abs. 1 UAbs. 1 und 2
     (einschließlich ErwG 25 für reine Werbung/Metadaten). -/
@@ -710,34 +755,41 @@ def fossAusgenommen (lf : LesartFossDatenKombination) (g : Gegenleistung) : Bool
     | .keine => true
     | _ => false
 
+/-- Prüft isoliert die Bereichsausnahmen nach Art. 3 Abs. 5 Buchst. a–h (einschließlich
+    OTT-Rückausnahme und FOSS-Regelung). -/
+def sachbereichAusgeschlossen (lf : LesartFossDatenKombination) (b : Sachbereich)
+    (g : Gegenleistung) : Bool :=
+  match b with
+  | .allgemein | .ottNummernunabhaengigerKommunikationsdienst => false
+  | .freieUndQuelloffeneSoftware => fossAusgenommen lf g
+  | .nichtDigitaleDienstleistung | .telekomElektronischerKommunikationsdienst
+  | .gesundheitsdienstleistung | .gluecksspielMitGeldwertemEinsatz
+  | .finanzdienstleistung | .oeffentlicheDarbietungOhneSignaluebermittlung
+  | .oeffentlicheStellenPSI => true
+
 /-- Ermittelt den Geltungsmodus der Richtlinie (EU) 2019/770 nach Art. 3 Abs. 1–7 für die
-    digitalen Elemente eines B2C-Vertrags. -/
+    digitalen Elemente eines B2C-Vertrags.
+    Hinweis zu Art. 3 Abs. 7: Eine Kollision mit einer Bestimmung eines sektorspezifischen
+    Unionsrechtsakts schließt **nicht** die gesamte Richtlinie aus, sondern verdrängt nur die
+    konkret kollidierende Bestimmung (`.mitSektorVorrangFuerKollidierendeBestimmung basis`), während
+    die übrigen Bestimmungen der Richtlinie nach Maßgabe des Basis-Anwendungsbereichs anwendbar
+    bleiben. -/
 def geltungsModus (lm : LesartMetadatenWerbung) (lf : LesartFossDatenKombination)
     (k : GeltungsKontext) : GeltungsModus :=
-  if k.vorrangigerSektorUnionsrechtsaktKollidiert then
+  -- Art. 3 Abs. 4: Waren mit digitalen Elementen (inkl. Zweifelsvermutung in Satz 2!)
+  match k.gegenstand with
+  | .wareMitDigitalenElementen (some true) | .wareMitDigitalenElementen none =>
     .ausgeschlossen
-  else
-    -- Art. 3 Abs. 4: Waren mit digitalen Elementen (inkl. Zweifelsvermutung in Satz 2!)
-    match k.gegenstand with
-    | .wareMitDigitalenElementen (some true) | .wareMitDigitalenElementen none =>
+  | _ =>
+    -- Art. 3 Abs. 5 Buchst. a bis h
+    if sachbereichAusgeschlossen lf k.bereich k.gegenleistung then
       .ausgeschlossen
-    | _ =>
-      -- Art. 3 Abs. 5 Buchst. a bis h
-      let bereichAusgeschlossen :=
-        match k.bereich with
-        | .allgemein | .ottNummernunabhaengigerKommunikationsdienst => false
-        | .freieUndQuelloffeneSoftware => fossAusgenommen lf k.gegenleistung
-        | .nichtDigitaleDienstleistung | .telekomElektronischerKommunikationsdienst
-        | .gesundheitsdienstleistung | .gluecksspielMitGeldwertemEinsatz
-        | .finanzdienstleistung | .oeffentlicheDarbietungOhneSignaluebermittlung
-        | .oeffentlicheStellenPSI => true
-      if bereichAusgeschlossen then
-        .ausgeschlossen
-      else
-        match gegenleistungErfasst lm k.gegenleistung with
-        | .nein => .ausgeschlossen
-        | .offen => .offenNationalesRecht
-        | .ja =>
+    else
+      match gegenleistungErfasst lm k.gegenleistung with
+      | .nein => .ausgeschlossen
+      | .offen => .offenNationalesRecht
+      | .ja =>
+        let basis : BasisGeltungsUmfang :=
           match k.gegenstand, k.paket with
           | .koerperlicherDatentraegerAusschliesslich, .paketMitEeecInternetzugangOderNummerngebunden =>
             .ohneArt5Und13Und19
@@ -746,6 +798,32 @@ def geltungsModus (lm : LesartMetadatenWerbung) (lf : LesartFossDatenKombination
           | _, .paketMitEeecInternetzugangOderNummerngebunden =>
             .ohneArt19EeecPaket
           | _, _ => .voll
+        if k.vorrangigerSektorUnionsrechtsaktKollidiert then
+          .mitSektorVorrangFuerKollidierendeBestimmung basis
+        else
+          match basis with
+          | .voll => .voll
+          | .ohneArt5Und13KoerperlicherDatentraeger => .ohneArt5Und13KoerperlicherDatentraeger
+          | .ohneArt19EeecPaket => .ohneArt19EeecPaket
+          | .ohneArt5Und13Und19 => .ohneArt5Und13Und19
+
+/-- Art. 3 Abs. 7: Normvorrang bei Kollision einer *konkreten* Bestimmung der RL (EU) 2019/770 mit
+    einer Bestimmung eines anderen sektorspezifischen Unionsrechtsakts. -/
+inductive SektorNormVorrangArt3Abs7 where
+  /-- Nur die konkret kollidierende Richtlinienbestimmung wird verdrängt; die übrigen Bestimmungen
+      der RL (EU) 2019/770 bleiben anwendbar. -/
+  | sektorBestimmungVorrangigUebrigeRLBleibtAnwendbar
+  /-- Für diese konkrete Bestimmung besteht keine Kollision → Richtlinienbestimmung anwendbar. -/
+  | digitaleInhalteRLBestimmungAnwendbar
+deriving DecidableEq, Repr
+
+/-- Art. 3 Abs. 7: Entscheidet für eine einzelne Bestimmung der RL (EU) 2019/770, ob sie durch eine
+    kollidierende Bestimmung eines anderen sektorspezifischen Unionsrechtsakts verdrängt wird. -/
+def normVorrangArt3Abs7 (konkreteBestimmungKollidiert : Bool) : SektorNormVorrangArt3Abs7 :=
+  if konkreteBestimmungKollidiert then
+    .sektorBestimmungVorrangigUebrigeRLBleibtAnwendbar
+  else
+    .digitaleInhalteRLBestimmungAnwendbar
 
 /-- Art. 3 Abs. 6 UAbs. 3: Auswirkung der Beendigung eines digitalen Paketelements auf die übrigen
     Elemente eines Paketvertrags richtet sich (unbeschadet Art. 107 Abs. 2 EECC) nach nationalem
@@ -779,10 +857,16 @@ def vertragsfolgenDsgvoEinwilligungswiderruf : Ergebnis := .offen
 
 /-- Gilt Art. 5 (und Art. 13) für den vorliegenden Geltungsmodus?
     Nach Art. 3 Abs. 3 gelten Art. 5 und Art. 13 NICHT für körperliche Datenträger, die
-    ausschließlich als Träger digitaler Inhalte dienen. -/
+    ausschließlich als Träger digitaler Inhalte dienen. Bei einer punktuellen Kollision mit
+    sektoralem Unionsrecht (Art. 3 Abs. 7) bleiben nicht kollidierende Bestimmungen — hier Art. 5
+    und Art. 13 nach Maßgabe des Basis-Anwendungsbereichs — anwendbar. -/
 def art5Und13Anwendbar : GeltungsModus → Bool
-  | .voll | .ohneArt19EeecPaket => true
+  | .voll | .ohneArt19EeecPaket
+  | .mitSektorVorrangFuerKollidierendeBestimmung .voll
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt19EeecPaket => true
   | .ohneArt5Und13KoerperlicherDatentraeger | .ohneArt5Und13Und19
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt5Und13KoerperlicherDatentraeger
+  | .mitSektorVorrangFuerKollidierendeBestimmung .ohneArt5Und13Und19
   | .ausgeschlossen | .offenNationalesRecht => false
 
 /-- Empfänger bzw. Empfangseinrichtung für die Bereitstellung nach Art. 5 Abs. 2 i. V. m. ErwG 41. -/
@@ -886,26 +970,60 @@ def oeffentlicheErklaerungVerletzt (e : OeffentlicheErklaerungExkulpation) : Boo
   e.abweichungVonOeffentlicherErklaerung &&
     !(e.kannteUndKonnteNichtKennen || e.rechtzeitigBerichtigt || e.keineEinflussmoeglichkeit)
 
-/-- Gesonderte Abweichungsvereinbarung von objektiven Anforderungen (Art. 8 Abs. 1 oder Abs. 2)
-    nach Art. 8 Abs. 5 i. V. m. ErwG 49. -/
+/-- Einzelnes objektives Merkmal im Sinne von Art. 8 Abs. 1 und Abs. 2, von dem nach Art. 8 Abs. 5
+    nur strikt *merkmalsbezogen* („ein bestimmtes Merkmal“) durch ausdrückliche und gesonderte
+    Vereinbarung abgewichen werden kann. -/
+inductive ObjektivesMerkmalArt8 where
+  /-- Art. 8 Abs. 1 Buchst. a: Eignung für gewöhnliche Verwendungszwecke. -/
+  | gewoehnlicheEignung
+  /-- Art. 8 Abs. 1 Buchst. b Satz 1: Übliche Quantität, Eigenschaften und Leistungsmerkmale. -/
+  | ueblicheMerkmale
+  /-- Art. 8 Abs. 1 Buchst. b Satz 2: Öffentliche Erklärungen (Werbung/Etikett). -/
+  | oeffentlicheErklaerung
+  /-- Art. 8 Abs. 1 Buchst. c: Übliches Zubehör und Anleitungen. -/
+  | ueblichesZubehoer
+  /-- Art. 8 Abs. 1 Buchst. d: Übereinstimmung mit Testversion oder Voranzeige. -/
+  | testversionOderVoranzeige
+  /-- Art. 8 Abs. 2: Allgemeine Erhaltungsaktualisierungen. -/
+  | funktionsAktualisierungen
+  /-- Art. 8 Abs. 2: Sicherheitsaktualisierungen. -/
+  | sicherheitsAktualisierungen
+deriving DecidableEq, Repr
+
+/-- Merkmalsbezogene Abweichungsvereinbarung von objektiven Anforderungen (Art. 8 Abs. 1 oder
+    Abs. 2) nach Art. 8 Abs. 5 i. V. m. ErwG 49: Erfasst stets nur das ausdrücklich benannte
+    *bestimmte Merkmal* (`merkmal`), niemals pauschal alle übrigen Merkmale des Art. 8 Abs. 1–2. -/
 structure AbweichungsVereinbarungArt8Abs5 where
+  /-- Das bestimmte objektive Merkmal (Art. 8 Abs. 1 oder Abs. 2), von dem abgewichen wird. -/
+  merkmal : ObjektivesMerkmalArt8
   /-- Verbraucher wurde bei Vertragsschluss eigens über die spezifische Abweichung informiert. -/
   eigensInformiert : Bool
   /-- Verbraucher hat die Abweichung bei Vertragsschluss ausdrücklich und gesondert akzeptiert. -/
   ausdruecklichUndGesondertAkzeptiert : Bool
 deriving DecidableEq, Repr
 
-/-- Ist eine Abweichungsvereinbarung nach Art. 8 Abs. 5 wirksam? -/
+/-- Ist eine einzelne Abweichungsvereinbarung nach Art. 8 Abs. 5 formell wirksam? -/
 def abweichungArt8Abs5Wirksam (a : AbweichungsVereinbarungArt8Abs5) : Bool :=
   a.eigensInformiert && a.ausdruecklichUndGesondertAkzeptiert
 
+/-- Wurde genau das bestimmte objektive Merkmal `m` durch eine der Abweichungsvereinbarungen
+    wirksam nach Art. 8 Abs. 5 abbedungen? -/
+def merkmalWirksamAbbedungen (abweichungen : List AbweichungsVereinbarungArt8Abs5)
+    (m : ObjektivesMerkmalArt8) : Bool :=
+  abweichungen.any fun a => a.merkmal == m && abweichungArt8Abs5Wirksam a
+
 /-- Prüfung der Aktualisierungspflicht (Art. 8 Abs. 2) und des Haftungsausschlusses bei
-    Nichtinstallation durch den Verbraucher (Art. 8 Abs. 3). -/
+    Nichtinstallation durch den Verbraucher (Art. 8 Abs. 3).
+    Unterscheidet Allgemeine Erhaltungsaktualisierungen und Sicherheitsaktualisierungen, damit eine
+    Abweichungsvereinbarung nach Art. 8 Abs. 5 strikt merkmalsbezogen greifen kann. -/
 structure AktualisierungsLage where
-  /-- Wurde eine nach Art. 8 Abs. 2 erforderliche Aktualisierung (inkl. Sicherheitsupdate) innerhalb
-      des maßgeblichen Zeitraums (Buchst. a Vertragszeitraum bzw. Buchst. b vernünftigerweise
+  /-- Art. 8 Abs. 2: Wurden erforderliche allgemeine Erhaltungsaktualisierungen innerhalb des
+      maßgeblichen Zeitraums (Buchst. a Vertragszeitraum bzw. Buchst. b vernünftigerweise
       erwartbarer Zeitraum) bereitgestellt und der Verbraucher darüber informiert? -/
-  erforderlicheUpdatesBereitgestelltUndInformiert : Option Bool
+  funktionsUpdatesBereitgestelltUndInformiert : Option Bool
+  /-- Art. 8 Abs. 2: Wurden erforderliche Sicherheitsaktualisierungen innerhalb des maßgeblichen
+      Zeitraums bereitgestellt und der Verbraucher darüber informiert? -/
+  sicherheitsUpdatesBereitgestelltUndInformiert : Option Bool
   /-- Beruht die geltend gemachte Vertragswidrigkeit allein darauf, dass der Verbraucher eine
       ordnungsgemäß bereitgestellte Aktualisierung nicht innerhalb angemessener Frist installiert
       hat (Art. 8 Abs. 3)? -/
@@ -914,26 +1032,34 @@ structure AktualisierungsLage where
   ueberVerfuegbarkeitUndFolgenInformiert : Bool
   /-- Art. 8 Abs. 3 Buchst. b: Keine mangelhafte Installationsanleitung des Unternehmers. -/
   installationsanleitungMangelfrei : Bool
-  /-- Wurde die Aktualisierungspflicht (Art. 8 Abs. 2) durch eine wirksame gesonderte
-      Abweichungsvereinbarung nach Art. 8 Abs. 5 abbedungen? -/
-  abweichungArt8Abs5 : AbweichungsVereinbarungArt8Abs5
 deriving DecidableEq, Repr
 
 /-- Art. 8 Abs. 2, 3 und 5: Liegt eine dem Unternehmer zurechenbare Verletzung der
-    Aktualisierungspflicht vor (`Ergebnis.ja` = Pflichtverletzung / Vertragswidrigkeit)? -/
-def aktualisierungspflichtVerletzt (u : AktualisierungsLage) : Ergebnis :=
-  if abweichungArt8Abs5Wirksam u.abweichungArt8Abs5 then
-    -- Art. 8 Abs. 5 erfasst ausdrücklich Abs. 1 UND Abs. 2!
-    .nein
-  else if u.mangelAlleinWegenNichtinstallationDurchVerbraucher &&
+    Aktualisierungspflicht vor (`Ergebnis.ja` = Pflichtverletzung / Vertragswidrigkeit)?
+    Eine wirksame Abweichungsvereinbarung nach Art. 8 Abs. 5 entlastet jeweils **nur** das konkret
+    abbedungene Aktualisierungsmerkmal (z. B. nur Sicherheits- oder nur Funktionsaktualisierungen),
+    während nicht abbedungene Aktualisierungspflichten voll verbindlich bleiben. -/
+def aktualisierungspflichtVerletzt (abweichungen : List AbweichungsVereinbarungArt8Abs5)
+    (u : AktualisierungsLage) : Ergebnis :=
+  if u.mangelAlleinWegenNichtinstallationDurchVerbraucher &&
       u.ueberVerfuegbarkeitUndFolgenInformiert && u.installationsanleitungMangelfrei then
     -- Art. 8 Abs. 3: Haftungsausschluss des Unternehmers
     .nein
   else
-    match u.erforderlicheUpdatesBereitgestelltUndInformiert with
-    | some true => .nein
-    | some false => .ja
-    | none => .offen
+    let funktionOk : Option Bool :=
+      if merkmalWirksamAbbedungen abweichungen .funktionsAktualisierungen then
+        some true
+      else
+        u.funktionsUpdatesBereitgestelltUndInformiert
+    let sicherheitOk : Option Bool :=
+      if merkmalWirksamAbbedungen abweichungen .sicherheitsAktualisierungen then
+        some true
+      else
+        u.sicherheitsUpdatesBereitgestelltUndInformiert
+    match funktionOk, sicherheitOk with
+    | some false, _ | _, some false => .ja
+    | some true, some true => .nein
+    | _, _ => .offen
 
 /-- Prüfpunkte der objektiven Anforderungen an die Vertragsmäßigkeit nach Art. 8 Abs. 1–6. -/
 structure ObjektiveAnforderungen where
@@ -948,8 +1074,9 @@ structure ObjektiveAnforderungen where
   ueblichesZubehoerErfuellt : Option Bool
   /-- Art. 8 Abs. 1 Buchst. d: Übereinstimmung mit vorvertraglicher Testversion/Voranzeige. -/
   testversionOderVoranzeigeErfuellt : Option Bool
-  /-- Art. 8 Abs. 5: Gesonderte Abweichungsvereinbarung für die gerügten Merkmale nach Abs. 1. -/
-  abweichungAbs1 : AbweichungsVereinbarungArt8Abs5
+  /-- Art. 8 Abs. 5: Merkmalsbezogene Abweichungsvereinbarungen für bestimmte einzelne Merkmale
+      aus Art. 8 Abs. 1 oder Abs. 2. -/
+  abweichungenArt8Abs5 : List AbweichungsVereinbarungArt8Abs5
   /-- Art. 8 Abs. 2, 3, 5: Aktualisierungspflicht inkl. Sicherheitsupdates. -/
   aktualisierung : AktualisierungsLage
   /-- Art. 8 Abs. 6: Neueste bei Vertragsschluss verfügbare Version bereitgestellt (oder einfach
@@ -957,15 +1084,37 @@ structure ObjektiveAnforderungen where
   neuesteVersionOderAndersVereinbart : Bool
 deriving DecidableEq, Repr
 
-/-- Prüft isoliert Art. 8 Abs. 1 (unter Berücksichtigung von Art. 8 Abs. 5). -/
+/-- Prüft isoliert Art. 8 Abs. 1 unter strikt merkmalsbezogener Berücksichtigung von Art. 8 Abs. 5:
+    Jedes einzelne Merkmal (Buchst. a, b übliche Merkmale, b öffentliche Erklärungen, c, d) ist nur
+    dann entlastet, wenn genau dieses Merkmal wirksam nach Art. 8 Abs. 5 abbedungen wurde. -/
 def objektivAbs1Erfuellt (o : ObjektiveAnforderungen) : Ergebnis :=
-  if abweichungArt8Abs5Wirksam o.abweichungAbs1 then
-    .ja
-  else if oeffentlicheErklaerungVerletzt o.oeffentlicheErklaerung then
+  let werbungVerletzt :=
+    !merkmalWirksamAbbedungen o.abweichungenArt8Abs5 .oeffentlicheErklaerung &&
+      oeffentlicheErklaerungVerletzt o.oeffentlicheErklaerung
+  if werbungVerletzt then
     .nein
   else
-    match o.gewoehnlicheEignungErfuellt, o.ueblicheMerkmaleErfuellt,
-        o.ueblichesZubehoerErfuellt, o.testversionOderVoranzeigeErfuellt with
+    let gewoehnlichOk :=
+      if merkmalWirksamAbbedungen o.abweichungenArt8Abs5 .gewoehnlicheEignung then
+        some true
+      else
+        o.gewoehnlicheEignungErfuellt
+    let ueblichOk :=
+      if merkmalWirksamAbbedungen o.abweichungenArt8Abs5 .ueblicheMerkmale then
+        some true
+      else
+        o.ueblicheMerkmaleErfuellt
+    let zubehoerOk :=
+      if merkmalWirksamAbbedungen o.abweichungenArt8Abs5 .ueblichesZubehoer then
+        some true
+      else
+        o.ueblichesZubehoerErfuellt
+    let testversionOk :=
+      if merkmalWirksamAbbedungen o.abweichungenArt8Abs5 .testversionOderVoranzeige then
+        some true
+      else
+        o.testversionOderVoranzeigeErfuellt
+    match gewoehnlichOk, ueblichOk, zubehoerOk, testversionOk with
     | some false, _, _, _ | _, some false, _, _ | _, _, some false, _ | _, _, _, some false => .nein
     | some true, some true, some true, some true => .ja
     | _, _, _, _ => .offen
@@ -975,7 +1124,8 @@ def objektivVertragsgemaess (o : ObjektiveAnforderungen) : Ergebnis :=
   if !o.neuesteVersionOderAndersVereinbart then
     .nein
   else
-    match objektivAbs1Erfuellt o, aktualisierungspflichtVerletzt o.aktualisierung with
+    match objektivAbs1Erfuellt o,
+        aktualisierungspflichtVerletzt o.abweichungenArt8Abs5 o.aktualisierung with
     | .nein, _ | _, .ja => .nein
     | .ja, .nein => .ja
     | _, _ => .offen
@@ -1150,8 +1300,48 @@ theorem art3_5_alle_acht_bereichsausnahmen_und_foss :
 theorem art3_4_zweifelsvermutung_schliesst_rl_immer_aus
     (lm : LesartMetadatenWerbung) (lf : LesartFossDatenKombination)
     (b : Sachbereich) (g : Gegenleistung) (p : PaketTyp) (spez koll : Bool) :
-    geltungsModus lm lf ⟨.wareMitDigitalenElementen none, b, g, p, spez, koll⟩ = .ausgeschlossen := by
-  cases koll <;> rfl
+    geltungsModus lm lf ⟨.wareMitDigitalenElementen none, b, g, p, spez, koll⟩ = .ausgeschlossen := rfl
+
+/-- Universeller Satz zu Art. 3 Abs. 7: Kollidiert eine Bestimmung der RL (EU) 2019/770 mit einer
+    Bestimmung eines sektorspezifischen Unionsrechtsakts, so wird die Richtlinie **nicht** insgesamt
+    ausgeschlossen, sondern nur die konkret kollidierende Bestimmung verdrängt, während die übrigen
+    Bestimmungen der Richtlinie im Basis-Anwendungsbereich anwendbar bleiben. -/
+theorem art3_7_sektorvorrang_verdraengt_nur_kollidierende_bestimmung
+    (lm : LesartMetadatenWerbung) (lf : LesartFossDatenKombination) (k : GeltungsKontext)
+    (hVoll : geltungsModus lm lf { k with vorrangigerSektorUnionsrechtsaktKollidiert := false } = .voll) :
+    geltungsModus lm lf { k with vorrangigerSektorUnionsrechtsaktKollidiert := true } =
+      .mitSektorVorrangFuerKollidierendeBestimmung .voll ∧
+    istRichtlinieGrundsaetzlichAnwendbar
+      (geltungsModus lm lf { k with vorrangigerSektorUnionsrechtsaktKollidiert := true }) = true ∧
+    art5Und13Anwendbar
+      (geltungsModus lm lf { k with vorrangigerSektorUnionsrechtsaktKollidiert := true }) = true ∧
+    normVorrangArt3Abs7 true = .sektorBestimmungVorrangigUebrigeRLBleibtAnwendbar ∧
+    normVorrangArt3Abs7 false = .digitaleInhalteRLBestimmungAnwendbar := by
+  have h1 :
+      geltungsModus lm lf { k with vorrangigerSektorUnionsrechtsaktKollidiert := true } =
+        .mitSektorVorrangFuerKollidierendeBestimmung .voll := by
+    unfold geltungsModus at hVoll ⊢
+    dsimp only at hVoll ⊢
+    cases hg : k.gegenstand with
+    | wareMitDigitalenElementen b =>
+      cases b with
+      | none => simp [hg] at hVoll
+      | some v =>
+        cases v with
+        | true => simp [hg] at hVoll
+        | false =>
+          cases hb : sachbereichAusgeschlossen lf k.bereich k.gegenleistung <;>
+            cases hge : gegenleistungErfasst lm k.gegenleistung <;>
+            cases hp : k.paket <;>
+            simp [hg, hb, hge, hp] at hVoll ⊢
+    | digitaleInhalte | digitaleDienstleistung | koerperlicherDatentraegerAusschliesslich =>
+      cases hb : sachbereichAusgeschlossen lf k.bereich k.gegenleistung <;>
+        cases hge : gegenleistungErfasst lm k.gegenleistung <;>
+        cases hp : k.paket <;>
+        simp [hg, hb, hge, hp] at hVoll ⊢
+  refine ⟨h1, ?_, ?_, rfl, rfl⟩
+  · rw [h1]; rfl
+  · rw [h1]; rfl
 
 /-- Universeller Satz zu Art. 3 Abs. 8: Bei jedem Widerspruch zwischen RL (EU) 2019/770 und
     Unionsdatenschutzrecht (DSGVO / RL 2002/58/EG) hat das Datenschutzrecht Vorrang; und ohne
@@ -1184,30 +1374,48 @@ theorem art5_bereitstellung_beispiele :
   decide
 
 /-- Art. 6–10: Subjektive/objektive Vertragsmäßigkeit, Exkulpation bei Werbung (Art. 8 Abs. 1
-    Buchst. b), Aktualisierungspflicht inkl. Haftungsausschluss (Art. 8 Abs. 2–3), gesonderte
-    Abweichung auch für Sicherheitsupdates (Art. 8 Abs. 5), unsachgemäße Integration (Art. 9) und
-    Rechte Dritter (Art. 10). -/
+    Buchst. b), Aktualisierungspflicht inkl. Haftungsausschluss (Art. 8 Abs. 2–3), strikt
+    merkmalsbezogene gesonderte Abweichung nach Art. 8 Abs. 5 (auch für Sicherheitsupdates, jedoch
+    ohne Entlastung nicht abbedungener Merkmale), unsachgemäße Integration (Art. 9) und Rechte
+    Dritter (Art. 10). -/
 theorem art6_bis_10_vertragsmaessigkeit_und_abweichung :
     let subjOk : SubjektiveAnforderungen := ⟨some true, some true, some true, some true⟩
     let subjDefekt : SubjektiveAnforderungen := ⟨some false, some true, some true, some true⟩
-    let keineAbw : AbweichungsVereinbarungArt8Abs5 := ⟨false, false⟩
-    let nurInfo : AbweichungsVereinbarungArt8Abs5 := ⟨true, false⟩
-    let wirksameAbw : AbweichungsVereinbarungArt8Abs5 := ⟨true, true⟩
+    let nurInfoSicherheit : AbweichungsVereinbarungArt8Abs5 := ⟨.sicherheitsAktualisierungen, true, false⟩
+    let abwSicherheit : List AbweichungsVereinbarungArt8Abs5 := [⟨.sicherheitsAktualisierungen, true, true⟩]
+    let abwTestversion : List AbweichungsVereinbarungArt8Abs5 := [⟨.testversionOderVoranzeige, true, true⟩]
     let werbungVerletzt : OeffentlicheErklaerungExkulpation := ⟨true, false, false, false⟩
     let werbungBerichtigt : OeffentlicheErklaerungExkulpation := ⟨true, false, true, false⟩
-    let updateFehlt : AktualisierungsLage := ⟨some false, false, false, true, keineAbw⟩
-    let updateAbbedungen : AktualisierungsLage := ⟨some false, false, false, true, wirksameAbw⟩
-    let updateNichtInstalliertMitInfo : AktualisierungsLage := ⟨some true, true, true, true, keineAbw⟩
-    let updateNichtInstalliertOhneInfo : AktualisierungsLage := ⟨some false, true, false, true, keineAbw⟩
-    let updateOk : AktualisierungsLage := ⟨some true, false, true, true, keineAbw⟩
+    let sicherheitsUpdateFehlt : AktualisierungsLage := ⟨some true, some false, false, false, true⟩
+    let beideUpdatesFehlen : AktualisierungsLage := ⟨some false, some false, false, false, true⟩
+    let updateNichtInstalliertMitInfo : AktualisierungsLage := ⟨some true, some true, true, true, true⟩
+    let updateNichtInstalliertOhneInfo : AktualisierungsLage := ⟨some true, some false, true, false, true⟩
+    let updateOk : AktualisierungsLage := ⟨some true, some true, false, true, true⟩
     let objOk : ObjektiveAnforderungen :=
-      ⟨some true, some true, ⟨false, false, false, false⟩, some true, some true, keineAbw, updateOk, true⟩
+      ⟨some true, some true, ⟨false, false, false, false⟩, some true, some true, [], updateOk, true⟩
     let objMitWerbeMangel : ObjektiveAnforderungen :=
       { objOk with oeffentlicheErklaerung := werbungVerletzt }
     let objWerbungBerichtigt : ObjektiveAnforderungen :=
       { objOk with oeffentlicheErklaerung := werbungBerichtigt }
-    let objUpdateFehlt : ObjektiveAnforderungen := { objOk with aktualisierung := updateFehlt }
-    let objUpdateAbbedungen : ObjektiveAnforderungen := { objOk with aktualisierung := updateAbbedungen }
+    let objSicherheitsUpdateFehlt : ObjektiveAnforderungen :=
+      { objOk with aktualisierung := sicherheitsUpdateFehlt }
+    let objSicherheitsUpdateAbbedungen : ObjektiveAnforderungen :=
+      { objOk with
+        abweichungenArt8Abs5 := abwSicherheit
+        aktualisierung := sicherheitsUpdateFehlt }
+    let objBeideUpdatesFehlenNurSicherheitAbbedungen : ObjektiveAnforderungen :=
+      { objOk with
+        abweichungenArt8Abs5 := abwSicherheit
+        aktualisierung := beideUpdatesFehlen }
+    let objTestversionAbbedungenAberGewoehnlichDefekt : ObjektiveAnforderungen :=
+      { objOk with
+        gewoehnlicheEignungErfuellt := some false
+        testversionOderVoranzeigeErfuellt := some false
+        abweichungenArt8Abs5 := abwTestversion }
+    let objTestversionAbbedungenUndSonstOk : ObjektiveAnforderungen :=
+      { objOk with
+        testversionOderVoranzeigeErfuellt := some false
+        abweichungenArt8Abs5 := abwTestversion }
     let objAlteVersion : ObjektiveAnforderungen := { objOk with neuesteVersionOderAndersVereinbart := false }
     let intOk : IntegrationsLage := ⟨false, false, false⟩
     let intAnleitungMangel : IntegrationsLage := ⟨true, false, true⟩
@@ -1219,16 +1427,23 @@ theorem art6_bis_10_vertragsmaessigkeit_und_abweichung :
     -- Werbung nicht exkulpiert vs. vor Vertragsschluss berichtigt (Art. 8 Abs. 1 Buchst. b Ziff. ii)
     liegtVertragswidrigkeitVor subjOk objMitWerbeMangel intOk = .ja ∧
     liegtVertragswidrigkeitVor subjOk objWerbungBerichtigt intOk = .nein ∧
-    -- Fehlende Aktualisierung vs. wirksam nach Art. 8 Abs. 5 abbedungene Aktualisierungspflicht!
-    aktualisierungspflichtVerletzt updateFehlt = .ja ∧
-    aktualisierungspflichtVerletzt updateAbbedungen = .nein ∧
-    liegtVertragswidrigkeitVor subjOk objUpdateFehlt intOk = .ja ∧
-    liegtVertragswidrigkeitVor subjOk objUpdateAbbedungen intOk = .nein ∧
+    -- Merkmalsbezogene Abweichung bei Updates: Sicherheitsupdates abbedungen entlastet NUR diese,
+    -- nicht jedoch fehlende Funktionsupdates!
+    aktualisierungspflichtVerletzt [] sicherheitsUpdateFehlt = .ja ∧
+    aktualisierungspflichtVerletzt abwSicherheit sicherheitsUpdateFehlt = .nein ∧
+    aktualisierungspflichtVerletzt abwSicherheit beideUpdatesFehlen = .ja ∧
+    liegtVertragswidrigkeitVor subjOk objSicherheitsUpdateFehlt intOk = .ja ∧
+    liegtVertragswidrigkeitVor subjOk objSicherheitsUpdateAbbedungen intOk = .nein ∧
+    liegtVertragswidrigkeitVor subjOk objBeideUpdatesFehlenNurSicherheitAbbedungen intOk = .ja ∧
+    -- Merkmalsbezogene Abweichung bei Art. 8 Abs. 1: Abbedingung der Testversion entlastet NUR
+    -- Buchst. d, NICHT Buchst. a (`gewoehnlicheEignung`)!
+    liegtVertragswidrigkeitVor subjOk objTestversionAbbedungenUndSonstOk intOk = .nein ∧
+    liegtVertragswidrigkeitVor subjOk objTestversionAbbedungenAberGewoehnlichDefekt intOk = .ja ∧
     -- Bloße Information ohne ausdrückliche gesonderte Zustimmung reicht für Art. 8 Abs. 5 NICHT
-    abweichungArt8Abs5Wirksam nurInfo = false ∧
+    abweichungArt8Abs5Wirksam nurInfoSicherheit = false ∧
     -- Nichtinstallation durch Verbraucher: mit Folgeninfo haftungsfrei (Abs. 3), ohne Info nicht
-    aktualisierungspflichtVerletzt updateNichtInstalliertMitInfo = .nein ∧
-    aktualisierungspflichtVerletzt updateNichtInstalliertOhneInfo = .ja ∧
+    aktualisierungspflichtVerletzt [] updateNichtInstalliertMitInfo = .nein ∧
+    aktualisierungspflichtVerletzt [] updateNichtInstalliertOhneInfo = .ja ∧
     -- Art. 8 Abs. 6: veraltete Version ohne abweichende Vereinbarung → vertragswidrig
     liegtVertragswidrigkeitVor subjOk objAlteVersion intOk = .ja ∧
     -- Art. 9: fehlerhafte Anleitung führt zu Vertragswidrigkeit, eigener Fehler des Verbrauchers nicht
@@ -1241,21 +1456,66 @@ theorem art6_bis_10_vertragsmaessigkeit_und_abweichung :
     rechtsmangelArt10 true none = .offenNationaleRechtslage := by
   decide
 
-/-- Universeller Satz zu Art. 8 Abs. 5: Eine wirksame gesonderte Abweichungsvereinbarung
-    (`eigensInformiert = true ∧ ausdruecklichUndGesondertAkzeptiert = true`) schließt die
-    Verletzung der Aktualisierungspflicht nach Art. 8 Abs. 2 (einschließlich Sicherheitsupdates)
-    unabhängig von der tatsächlichen Bereitstellung von Updates aus — nicht jedoch eine
-    Vertragswidrigkeit wegen Verletzung subjektiver Anforderungen (Art. 7) oder unsachgemäßer
-    Integration (Art. 9). -/
+/-- Universeller Satz zu Art. 8 Abs. 5 (strikt merkmalsbezogene Wirkung und Grenzen gegenüber
+    nicht abbedungenen Art.-8-Merkmalen, Art. 7 und Art. 9):
+    1. Eine wirksame gesonderte Abweichungsvereinbarung für **Sicherheitsaktualisierungen**
+       (`⟨.sicherheitsAktualisierungen, true, true⟩`) entlastet von fehlenden Sicherheitsupdates
+       (sofern allgemeine Funktionsaktualisierungen ordnungsgemäß sind).
+    2. Dieselbe Abweichungsvereinbarung entlastet **nicht** von einem anderen, nicht abbedungenen
+       Art.-8-Abs.-2-Merkmal (fehlende Funktionsaktualisierungen) und **nicht** von einem nicht
+       abbedungenen Art.-8-Abs.-1-Merkmal (hier `gewoehnlicheEignungErfuellt = some false`).
+    3. Eine Vertragswidrigkeit wegen Verletzung subjektiver Anforderungen (**Art. 7**) bleibt trotz
+       beliebiger Art.-8-Abs.-5-Abweichungsvereinbarungen stets eine Vertragswidrigkeit (`.ja`).
+    4. Eine Vertragswidrigkeit wegen unsachgemäßer Integration (**Art. 9**) bleibt trotz beliebiger
+       Art.-8-Abs.-5-Abweichungsvereinbarungen stets eine Vertragswidrigkeit (`.ja`). -/
 theorem art8_5_abweichung_erfasst_updates_aber_nicht_art7_oder_art9
-    (u : AktualisierungsLage) (s : SubjektiveAnforderungen) (o : ObjektiveAnforderungen)
-    (i : IntegrationsLage)
-    (hu : u.abweichungArt8Abs5 = ⟨true, true⟩)
-    (hi : integrationsVertragswidrigkeit i = true) :
-    aktualisierungspflichtVerletzt u = .nein ∧
-    liegtVertragswidrigkeitVor s o i = .ja := by
-  constructor
-  · simp [aktualisierungspflichtVerletzt, abweichungArt8Abs5Wirksam, hu]
-  · simp [liegtVertragswidrigkeitVor, hi]
+    (uSich uFunkt : AktualisierungsLage)
+    (sAny sDefekt : SubjektiveAnforderungen)
+    (oAny oGewoehnlichDefekt : ObjektiveAnforderungen)
+    (iAny iDefekt : IntegrationsLage)
+    (hSichFunktOk : uSich.funktionsUpdatesBereitgestelltUndInformiert = some true)
+    (hFunktFehlt : uFunkt.funktionsUpdatesBereitgestelltUndInformiert = some false)
+    (hFunktKeinAbs3 : uFunkt.mangelAlleinWegenNichtinstallationDurchVerbraucher = false)
+    (hGewDefekt : oGewoehnlichDefekt.gewoehnlicheEignungErfuellt = some false)
+    (hGewNurSichAbw : oGewoehnlichDefekt.abweichungenArt8Abs5 = [⟨.sicherheitsAktualisierungen, true, true⟩])
+    (hArt7 : subjektivVertragsgemaess sDefekt = .nein)
+    (hArt9 : integrationsVertragswidrigkeit iDefekt = true) :
+    -- (1) Abbedungenes Update-Merkmal (Sicherheitsupdates) ist entlastet
+    aktualisierungspflichtVerletzt [⟨.sicherheitsAktualisierungen, true, true⟩] uSich = .nein ∧
+    -- (2a) Nicht abbedungenes Update-Merkmal (Funktionsupdates) bleibt Pflichtverletzung
+    aktualisierungspflichtVerletzt [⟨.sicherheitsAktualisierungen, true, true⟩] uFunkt = .ja ∧
+    -- (2b) Nicht abbedungenes Art.-8-Abs.-1-Merkmal (gewöhnliche Eignung) bleibt Vertragswidrigkeit
+    liegtVertragswidrigkeitVor sAny oGewoehnlichDefekt iAny = .ja ∧
+    -- (3) Verletzung subjektiver Anforderungen (Art. 7) bleibt stets Vertragswidrigkeit
+    liegtVertragswidrigkeitVor sDefekt oAny iAny = .ja ∧
+    -- (4) Verletzung durch unsachgemäße Integration (Art. 9) bleibt stets Vertragswidrigkeit
+    liegtVertragswidrigkeitVor sAny oAny iDefekt = .ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold aktualisierungspflichtVerletzt
+    split
+    · rfl
+    · simp [merkmalWirksamAbbedungen, abweichungArt8Abs5Wirksam, hSichFunktOk]
+  · simp [aktualisierungspflichtVerletzt, merkmalWirksamAbbedungen, abweichungArt8Abs5Wirksam,
+      hFunktKeinAbs3, hFunktFehlt]
+  · have hObj1 : objektivAbs1Erfuellt oGewoehnlichDefekt = .nein := by
+      simp only [objektivAbs1Erfuellt, hGewNurSichAbw, merkmalWirksamAbbedungen,
+        abweichungArt8Abs5Wirksam, List.any_cons, List.any_nil, hGewDefekt]
+      by_cases hW : oeffentlicheErklaerungVerletzt oGewoehnlichDefekt.oeffentlicheErklaerung = true
+      · simp [hW]
+      · simp [hW]
+    have hObj : objektivVertragsgemaess oGewoehnlichDefekt = .nein := by
+      unfold objektivVertragsgemaess
+      split
+      · rfl
+      · simp [hObj1]
+    unfold liegtVertragswidrigkeitVor
+    split
+    · rfl
+    · cases subjektivVertragsgemaess sAny <;> simp [hObj]
+  · unfold liegtVertragswidrigkeitVor
+    split
+    · rfl
+    · simp [hArt7]
+  · simp [liegtVertragswidrigkeitVor, hArt9]
 
 end EuLawLean.DigitaleInhalte
