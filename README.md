@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **37 verifizierte Befunde** über alle 12 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 29 · `W1`: 5; `B1`: 32 Lean-bewiesen, `B2`: 5 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **40 verifizierte Befunde** über alle 13 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 30 · `W1`: 7; `B1`: 33 Lean-bewiesen, `B2`: 7 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-035](BEFUNDE.md#eu-bef-035) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus- und Schiff-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-038](BEFUNDE.md#eu-bef-038) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus- und Schiff-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -34,8 +34,9 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **37 verifizierte Bef
 | KI-Verordnung / AI Act (EU) 2024/1689 | konsolidiert, 27. 7. 2026 (inkl. VO (EU) 2026/1744) | Art. 2, 5, 113 (Geltung KI-Systeme vs. GPAI, verbotene Praktiken, Echtzeit-Biometrie, 7 Stichtage), Art. 6, 51–55, 111 & Anhang III (Hochrisiko, GPAI 10^25 FLOPs), Art. 50, 99, 101 (Transparenz, KMU/kleine Midcaps, Sanktionen) |
 | Kraftomnibus-Fahrgastrechte-VO (EU) Nr. 181/2011 | ABl. L 55 vom 28. 2. 2011 | Art. 2–3, 8, 9–14, 19–21, 23–24, 27 (250-km-Schwelle, Gelegenheitsverkehr, Kapitel-III-Schutzumfang & PRM, > 120 Min. & 50-%-Entschädigung, 80 EUR / 2 Nächte, Beschwerdefristen in Monaten/Tagen) |
 | See- und Binnenschiffs-Fahrgastrechte-VO (EU) Nr. 1177/2010 | ABl. L 334 vom 17. 12. 2010 | Art. 2–3, 11, 16–20, 24 (Ausschlüsse & Freizeitfahrten, Hafen vs. Hafenterminal, > 90 Min., 80 EUR / 3 Nächte, 25 % / 50 %-Staffel, Zeitfahrkarten, 6-EUR-Mindestbetrag, Wetterausnahme, Beschwerdefristen) |
+| Datenschutz-Grundverordnung (DSGVO, VO (EU) 2016/679) | Konsolidierte Fassung 4. 5. 2016 (`02016R0679-20160504`) u. ABl. L 119/1 (`32016R0679`) | Art. 2–3, 12, 15–18, 20–22, 82–83, 99 (Anwendung & Haushaltsausnahme, Fristen & Entgelt, Auskunft/Berichtigung/Löschung/Sperrung/Übertragbarkeit/Widerspruch, Art. 22 *SCHUFA*, Haftung & 10/20 Mio. EUR vs. 2/4 %-Bußgeldrahmen, Art. 83 Abs. 3 Lesarten) |
 
-Als Nächstes geplant: Data Act (`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
+Als Nächstes geplant: Data Act (`VO (EU) 2023/2854`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
 ## Prüfungen
