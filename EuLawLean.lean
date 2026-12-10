@@ -106,3 +106,6 @@ import EuLawLean.NIS2.AufsichtUndSanktionen
 import EuLawLean.GPSR.GeltungUndSicherheit
 import EuLawLean.GPSR.AkteureUndMarktplaetze
 import EuLawLean.GPSR.RueckrufUndRechtsbehelfe
+import EuLawLean.PSD2.GeltungUndZugang
+import EuLawLean.PSD2.AutorisierungUndHaftung
+import EuLawLean.PSD2.SicherheitUndDurchsetzung
