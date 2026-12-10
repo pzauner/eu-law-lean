@@ -22,8 +22,9 @@ Contributions in German or English are welcome.
 | Umweltinformations-RL 2003/4/EG | ABl. L 41 vom 14. 2. 2003 | Art. 2–3 (Umweltinformation, Behördenbegriff inkl. Judikative/Legislative, Direktwirkung, Fristen, Formabweichung), Art. 4–6 (Ablehnungsgründe, Emissionsklausel, Teilzugang, Gebühren, zweistufiger Rechtsschutz), Art. 12 |
 | Bahnfahrgastrechte-VO (EU) 2021/782 | ABl. L 172 vom 17. 5. 2021 | Art. 2, 6, 10, 12, 41 (Geltung, Übergangsausnahmen, Fahrradstellplätze, Durchgangsfahrkarten & 75 %-Haftung), Art. 18–19 (60/100/120 Min., 25 %/50 %-Entschädigung, Zeitfahrkarten, Abs. 10), Art. 20–26, 28, 33 (Hilfe, PRM-Schutz, Beschwerdefristen) |
 | Pauschalreiserichtlinie (EU) 2015/2302 | ABl. L 326 vom 11. 12. 2015 | Art. 2–4 (Anwendungsbereich ab 1. 7. 2018, 24h-Click-through in Minuten, ErwG 18, VRL), Art. 9–12 (Übertragung, 8-%-Preiserhöhung, 48h/144h-Rücktrittsstaffel, Widerruf), Art. 13–14, 17–19, 23 (Abhilfe, Minderung, Verjährung, Insolvenzschutz) |
+| KI-Verordnung / AI Act (EU) 2024/1689 | konsolidiert, 27. 7. 2026 (inkl. VO (EU) 2026/1744) | Art. 2, 5, 113 (Geltung KI-Systeme vs. GPAI, verbotene Praktiken, Echtzeit-Biometrie, 7 Stichtage), Art. 6, 51–55, 111 & Anhang III (Hochrisiko, GPAI 10^25 FLOPs), Art. 50, 99, 101 (Transparenz, KMU/kleine Midcaps, Sanktionen) |
 
-Als Nächstes geplant: Fahrgastrechte (`VO (EU) 181/2011`, `VO (EU) 1177/2010`), sowie AI Act (`VO (EU) 2024/1689`), Data Act
+Als Nächstes geplant: Fahrgastrechte (`VO (EU) 181/2011`, `VO (EU) 1177/2010`), sowie Data Act
 (`VO (EU) 2023/2854`) und DSGVO (`VO (EU) 2016/679`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
