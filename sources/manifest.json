@@ -1,5 +1,14 @@
 {
   "acts": {
+    "02008R0593-20080724": {
+      "extractLines": 389,
+      "extractSha256": "ff3a6f5f326376bfc46835db92689112f03f63c1b3254226ae40de05f5c99763",
+      "fetched": "2026-12-10T16:42:34Z",
+      "language": "de",
+      "rawSha256": "f669f6ec377a27e5c7dc7cf27536f49e9fe8942fb7b0fe1d5fe83755ba299004",
+      "resolved": "http://publications.europa.eu/resource/cellar/9041fafb-9049-4aa3-aec4-57b38719bac4.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/02008R0593-20080724"
+    },
     "02014R0910-20241018": {
       "extractLines": 1746,
       "extractSha256": "d123279d371dff221daf0de8df58a652eeed516a907991ed3e44bc97c082aa12",
