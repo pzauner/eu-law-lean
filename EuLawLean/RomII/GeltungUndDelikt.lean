@@ -32,21 +32,30 @@ Modelliert:
   sowie beruflich tätiger natürlicher Personen (Hauptniederlassung).
 
 Lesarten:
-* `LesartZeitlicheGeltung` zu Art. 31 vs. Art. 32:
-  - `LesartZeitlicheGeltung.wortlautArt31NachInkrafttreten`: folgt dem isolierten Wortlaut des
-    Art. 31 („schadensbegründende Ereignisse …, die nach ihrem Inkrafttreten eintreten“ — mangels
-    ausdrücklicher Inkrafttretensklausel nach Art. 254 Abs. 1 EGV am 20. August 2007,
-    `20070820`, vgl. auch die Vierjahresfrist „20. August 2011“ in Art. 30 Abs. 1) in Verbindung
-    mit dem Anwendungsbeginn ab dem 11. Januar 2009 (`20090111`) in Art. 32.
-  - `LesartZeitlicheGeltung.eughHomawoo`: folgt der gefestigten Auslegung des EuGH im Urteil
-    *Homawoo* (Rs. C-412/10, 17. November 2011), wonach Art. 31 und Art. 32 gemeinsam dahin
-    auszulegen sind, dass die Verordnung erst für schadensbegründende Ereignisse ab dem
-    11. Januar 2009 (`20090111`) gilt.
+* `LesartZeitlicheGeltung` zu Art. 31 vs. Art. 32 (Textbruch zwischen Inkrafttreten und
+  Geltungsbeginn):
+  - `LesartZeitlicheGeltung.eughHomawoo`: **geltendes Unionsrecht** nach dem Urteil des EuGH
+    *Homawoo* (Rs. C-412/10, 17. November 2011, Tenor), wonach Art. 31 und Art. 32 gemeinsam
+    dahin auszulegen sind, dass die Verordnung ausschließlich für schadensbegründende Ereignisse
+    ab dem 11. Januar 2009 (`≥ 20090111`) gilt und Klage- sowie Entscheidungsdatum unerheblich
+    sind (daher ohne Entscheidungsdatums-Parameter modelliert).
+  - `LesartZeitlicheGeltung.wortlautArt31Verworfen`: vom EuGH in *Homawoo* (Rs. C-412/10)
+    **ausdrücklich verworfene** historische Wortlautlesart (keine gleichrangige Auslegungsoption,
+    sondern dokumentierter Befund des Gesetzeswortlauts): folgt dem isolierten Wortlaut des
+    Art. 31 („schadensbegründende Ereignisse …, die nach ihrem Inkrafttreten eintreten“ —
+    Inkrafttreten am 20. August 2007 um 0:00 Uhr, `≥ 20070820`, nach Art. 254 Abs. 1 EGV i. V. m.
+    Art. 4 Abs. 2 VO (EWG, Euratom) Nr. 1182/71, bestätigt durch die Vierjahresfrist
+    „20. August 2011“ in Art. 30 Abs. 1) in Verbindung mit dem Anwendungsbeginn ab dem
+    11. Januar 2009 (`20090111`) in Art. 32.
 
 Nicht modelliert:
 * Autonome Abgrenzung zwischen vertraglichen (Rom I) und außervertraglichen Schuldverhältnissen
   sowie Qualifikation als Zivil- und Handelssache im Grenzbereich zu „acta iure imperii“
   (werden als Eingabeparameter übergeben).
+* Streudelikte (mehrere unmittelbare Erfolgsorte in verschiedenen Staaten mit Mosaikaufteilung)
+  sowie die Abgrenzung unmittelbarer Schäden von indirekten Schadensfolgen nach Art. 4 Abs. 1
+  (vgl. EuGH *Lazar*, Rs. C-350/14, Urteil vom 10. 12. 2015: Schäden von Angehörigen als mittelbar
+  Geschädigten sind indirekte Schadensfolgen i. S. d. Art. 4 Abs. 1).
 * Gewöhnlicher Aufenthalt von Privatpersonen außerhalb beruflicher Tätigkeit (Art. 23 regelt
   nur juristische Personen und beruflich tätige natürliche Personen).
 * Besondere Kollisionsnormen in anderen Unionsrechtsakten (Art. 27) und vorrangige bestehende
@@ -221,6 +230,10 @@ def istRomIIMitgliedstaat : Staat → Bool
 inductive Rechtsbestimmung where
   /-- Die modellierten Vorschriften bezeichnen eindeutig das Sachrecht dieses Staates. -/
   | recht (staat : Staat)
+  /-- Ein gemeinschaftsweit einheitlicher Unionsrechtsakt (z. B. UMV, GGV) regelt die Frage
+      selbst unmittelbar; ein kollisionsrechtlicher Rückgriff auf nationales Sachrecht nach
+      Art. 8 Abs. 2 findet nicht statt. -/
+  | unionsrechtsaktUnmittelbar
   /-- Die Rom-II-Verordnung (oder die geprüfte Norm) ist nicht anwendbar. -/
   | nichtAnwendbar
   /-- Das Ergebnis hängt an einer nicht entschiedenen Wertung (z. B. „offensichtlich engere
@@ -233,6 +246,7 @@ deriving DecidableEq, Repr
 def Rechtsbestimmung.istRechtVon (r : Rechtsbestimmung) (s : Staat) : Ergebnis :=
   match r with
   | .recht t => if t == s then .ja else .nein
+  | .unionsrechtsaktUnmittelbar => .nein
   | .nichtAnwendbar => .nein
   | .offen => .offen
 
@@ -254,8 +268,8 @@ def wendeAusweichklauselAn (basisStaat : Staat)
 
 /-- Inkrafttreten der Verordnung (EG) Nr. 864/2007 mangels eigener Inkrafttretensklausel am
     20. Tag nach Veröffentlichung im Amtsblatt L 199 vom 31. Juli 2007 (Art. 254 Abs. 1 EGV):
-    20. August 2007 (`20070820`), bestätigt durch die Vierjahresfrist „20. August 2011“ in
-    Art. 30 Abs. 1. -/
+    20. August 2007 um 0:00 Uhr (`20070820`, Art. 4 Abs. 2 VO (EWG, Euratom) Nr. 1182/71),
+    bestätigt durch die Vierjahresfrist „20. August 2011“ in Art. 30 Abs. 1. -/
 def inkrafttretenRomII : DatumZahl := 20070820
 
 /-- Geltungsbeginn des Art. 29 (Übermittlung des Verzeichnisses bestehender Übereinkommen):
@@ -266,29 +280,40 @@ def geltungArt29 : DatumZahl := 20080711
     Art. 32). -/
 def geltungsbeginnRomII : DatumZahl := 20090111
 
-/-- Lesarten zum bekannten Text- und Auslegungsbruch zwischen Art. 31 („nach ihrem Inkrafttreten“)
-    und Art. 32 („gilt ab dem 11. Januar 2009“). -/
+/-- Gegenüberstellung des geltenden Unionsrechts nach EuGH *Homawoo* (Rs. C-412/10) mit der vom
+    EuGH ausdrücklich **verworfenen** historischen Wortlautlesart von Art. 31 (Textbruch zwischen
+    Art. 31 „nach ihrem Inkrafttreten“ und Art. 32 „gilt ab dem 11. Januar 2009“). -/
 inductive LesartZeitlicheGeltung where
-  /-- Wortlautlesart von Art. 31 i. V. m. Art. 32: erfasst schadensbegründende Ereignisse nach
-      Inkrafttreten (`> 20070820`), sobald die Verordnung vor Gericht gilt (`≥ 20090111`). -/
-  | wortlautArt31NachInkrafttreten
-  /-- EuGH *Homawoo* (Rs. C-412/10, Urteil vom 17. 11. 2011): Art. 31 und Art. 32 sind zusammen
-      dahin auszulegen, dass Rom II nur auf schadensbegründende Ereignisse ab dem 11. Januar 2009
-      (`≥ 20090111`) anwendbar ist. -/
+  /-- **Geltendes Recht** nach EuGH *Homawoo* (Rs. C-412/10, Urteil vom 17. 11. 2011, Tenor):
+      Art. 31 und Art. 32 sind zusammen dahin auszulegen, dass Rom II ausschließlich auf
+      schadensbegründende Ereignisse ab dem 11. Januar 2009 (`≥ 20090111`) anwendbar ist;
+      Klage- und Entscheidungsdatum sind unerheblich (kein Entscheidungsdatum-Parameter). -/
   | eughHomawoo
+  /-- Historische, vom EuGH in *Homawoo* (Rs. C-412/10) **ausdrücklich verworfene**
+      Wortlautlesart von Art. 31 i. V. m. Art. 32 (keine gleichrangige Auslegungsoption, sondern
+      historischer Textvergleich): erfasst schadensbegründende Ereignisse ab dem Inkrafttreten am
+      20. August 2007 um 0:00 Uhr (`≥ 20070820`, Art. 4 Abs. 2 VO (EWG, Euratom) Nr. 1182/71),
+      sofern das angerufene Gericht ab dem 11. Januar 2009 (`entscheidungsDatum ≥ 20090111`)
+      entscheidet. -/
+  | wortlautArt31Verworfen (entscheidungsDatum : DatumZahl)
 deriving DecidableEq, Repr
 
 /-- Art. 31 und Art. 32: Ist die Rom-II-Verordnung zeitlich auf ein schadensbegründendes Ereignis
-    am `ereignisDatum` bei gerichtlicher Entscheidung am `entscheidungsDatum` anwendbar? -/
-def zeitlichAnwendbar (l : LesartZeitlicheGeltung)
-    (ereignisDatum entscheidungsDatum : DatumZahl) : Ergebnis :=
-  if entscheidungsDatum < geltungsbeginnRomII then .nein
-  else
-    match l with
-    | .wortlautArt31NachInkrafttreten =>
-      if ereignisDatum > inkrafttretenRomII then .ja else .nein
-    | .eughHomawoo =>
-      if ereignisDatum ≥ geltungsbeginnRomII then .ja else .nein
+    am `ereignisDatum` anwendbar?
+    * Im maßgeblichen *Homawoo*-Zweig (`.eughHomawoo`, geltendes Recht) sind Klage- und
+      Entscheidungsdatum nach dem Tenor von EuGH C-412/10 unerheblich; entscheidend ist allein
+      `ereignisDatum ≥ 20090111`.
+    * Im historischen Vergleichszweig (`.wortlautArt31Verworfen entscheidungsDatum`, durch EuGH
+      C-412/10 verworfen) gilt das Wortlautfenster ab dem Inkrafttreten um 0:00 Uhr
+      (`ereignisDatum ≥ 20070820`, Art. 4 Abs. 2 VO (EWG, Euratom) Nr. 1182/71) bei
+      Gerichtsentscheidung ab dem 11. Januar 2009 (`entscheidungsDatum ≥ 20090111`). -/
+def zeitlichAnwendbar (l : LesartZeitlicheGeltung) (ereignisDatum : DatumZahl) : Ergebnis :=
+  match l with
+  | .eughHomawoo =>
+    if ereignisDatum ≥ geltungsbeginnRomII then .ja else .nein
+  | .wortlautArt31Verworfen entscheidungsDatum =>
+    if entscheidungsDatum < geltungsbeginnRomII then .nein
+    else if ereignisDatum ≥ inkrafttretenRomII then .ja else .nein
 
 /-- Art. 32 Halbsatz 2: Gilt die Übermittlungspflicht des Art. 29 am `stichtag`? -/
 def art29ZeitlichAnwendbar (stichtag : DatumZahl) : Bool :=
@@ -318,14 +343,15 @@ inductive BereichsausnahmeArt1Abs2 where
 deriving DecidableEq, Repr
 
 /-- Sachverhaltsangaben zur Prüfung des Anwendungsbereichs nach Art. 1, Art. 2 Abs. 2,
-    Art. 31 und Art. 32. -/
+    Art. 31 und Art. 32.
+    Nach EuGH *Homawoo* (Rs. C-412/10 Tenor) sind Klage- und Entscheidungsdatum für die zeitliche
+    Anwendbarkeit unerheblich; für den historischen Vergleich mit der verworfenen Wortlautlesart
+    wird das Entscheidungsdatum ggf. über `.wortlautArt31Verworfen` übergeben. -/
 structure AnwendungsbereichFall where
   /-- Mitgliedstaat des angerufenen Gerichts (Art. 1 Abs. 4: Dänemark ausgenommen). -/
   forum : Mitgliedstaat
   /-- Datum des schadensbegründenden Ereignisses (Art. 31 / Art. 32). -/
   ereignisDatum : DatumZahl
-  /-- Datum der gerichtlichen Anwendung / Entscheidung (Art. 32). -/
-  entscheidungsDatum : DatumZahl
   /-- Außervertragliches Schuldverhältnis (oder dessen wahrscheinliches Entstehen nach
       Art. 2 Abs. 2). -/
   ausservertraglich : Bool
@@ -348,7 +374,7 @@ def romIIAnwendbar (l : LesartZeitlicheGeltung) (f : AnwendungsbereichFall) : Er
   else if !f.ausservertraglich || !f.zivilOderHandelssache || !f.auslandsbezug then .nein
   else if f.ausnahme != .keine then .nein
   else if f.nurBeweisOderVerfahren then .nein
-  else zeitlichAnwendbar l f.ereignisDatum f.entscheidungsDatum
+  else zeitlichAnwendbar l f.ereignisDatum
 
 /-! ## Gewöhnlicher Aufenthalt (Art. 23) -/
 
@@ -382,7 +408,8 @@ structure DeliktFall where
   /-- Staat, in dem der unmittelbare Schaden eintritt (Erfolgsort / *lex loci damni*,
       Art. 4 Abs. 1, ErwG 17). -/
   erfolgsort : Staat
-  /-- Staat etwaiger indirekter Schadensfolgen (nach Art. 4 Abs. 1 irrelevant). -/
+  /-- Staat etwaiger indirekter Schadensfolgen (nach Art. 4 Abs. 1 irrelevant; dazu gehören nach
+      EuGH *Lazar*, Rs. C-350/14, auch Schäden mittelbar geschädigter Angehöriger). -/
   indirekterFolgeort : Option Staat
   /-- Gewöhnlicher Aufenthalt der Person, deren Haftung geltend gemacht wird, zum Zeitpunkt
       des Schadenseintritts (Art. 4 Abs. 2). -/
@@ -439,36 +466,43 @@ theorem art1_2_g_persoenlichkeitsrechte_immer_ausgeschlossen (l : LesartZeitlich
   simp [h]
 
 /-- Art. 31 vs. Art. 32 (*Homawoo*-Bruch): Für jedes schadensbegründende Ereignis im
-    Übergangsfenster nach Inkrafttreten (`20070820 < ereignisDatum < 20090111`, z. B. der
-    tatsächliche *Homawoo*-Unfall am 29. August 2007) bei gerichtlicher Entscheidung ab dem
-    11. Januar 2009 widersprechen sich die Wortlautlesart von Art. 31 (`.ja`) und die
-    EuGH-Auslegung *Homawoo* (`.nein`). -/
+    Übergangsfenster ab Inkrafttreten um 0:00 Uhr (`20070820 ≤ ereignisDatum < 20090111`, Art. 4
+    Abs. 2 VO (EWG, Euratom) Nr. 1182/71, u. a. der tatsächliche *Homawoo*-Unfall am
+    29. August 2007) bei gerichtlicher Entscheidung ab dem 11. Januar 2009 divergieren die vom EuGH
+    in C-412/10 verworfene Wortlautlesart von Art. 31 (`.ja`) und das geltende Unionsrecht nach
+    EuGH *Homawoo* (`.nein`). -/
 theorem art31_32_homawoo_divergenz (ereignisDatum entscheidungsDatum : DatumZahl)
-    (hNachInkraft : ereignisDatum > inkrafttretenRomII)
+    (hAbInkraft : ereignisDatum ≥ inkrafttretenRomII)
     (hVorGeltung : ereignisDatum < geltungsbeginnRomII)
     (hEntsch : entscheidungsDatum ≥ geltungsbeginnRomII) :
-    zeitlichAnwendbar .wortlautArt31NachInkrafttreten ereignisDatum entscheidungsDatum = .ja ∧
-    zeitlichAnwendbar .eughHomawoo ereignisDatum entscheidungsDatum = .nein := by
+    zeitlichAnwendbar (.wortlautArt31Verworfen entscheidungsDatum) ereignisDatum = .ja ∧
+    zeitlichAnwendbar .eughHomawoo ereignisDatum = .nein := by
   have hNotLt : ¬ (entscheidungsDatum < geltungsbeginnRomII) := Nat.not_lt.mpr hEntsch
   have hNotGe : ¬ (ereignisDatum ≥ geltungsbeginnRomII) := Nat.not_le.mpr hVorGeltung
-  simp [zeitlichAnwendbar, hNotLt, hNachInkraft, hNotGe]
+  simp [zeitlichAnwendbar, hNotLt, hAbInkraft, hNotGe]
 
-/-- Beidseitige Stichtagsgrenzen für Art. 31 und Art. 32 (inkl. *Homawoo*-Datum `20070829` und
-    Art. 29 ab `20080711`). -/
+/-- Beidseitige Stichtagsgrenzen für Art. 31 und Art. 32: `20070819` vs. `20070820` (Inkrafttreten
+    um 0:00 Uhr nach Art. 4 Abs. 2 VO (EWG, Euratom) Nr. 1182/71), *Homawoo*-Unfalldatum
+    `20070829`, `20090110` vs. `20090111` (Geltungsbeginn) sowie Art. 29 ab `20080711`.
+    Im maßgeblichen *Homawoo*-Zweig existiert kein Entscheidungsdatum-Parameter (EuGH C-412/10
+    Tenor). -/
 theorem art31_32_stichtagsgrenzen_beispiele :
-    -- Am Tag des Inkrafttretens (20. 8. 2007) noch nicht „nach ihrem Inkrafttreten“
-    zeitlichAnwendbar .wortlautArt31NachInkrafttreten 20070820 20090111 = .nein ∧
-    -- Einen Tag danach (21. 8. 2007): Wortlaut `.ja`, Homawoo `.nein`
-    zeitlichAnwendbar .wortlautArt31NachInkrafttreten 20070821 20090111 = .ja ∧
-    zeitlichAnwendbar .eughHomawoo 20070821 20090111 = .nein ∧
-    -- Konkreter Homawoo-Fall (Unfall 29. 8. 2007, Verfahren ab 2009)
-    zeitlichAnwendbar .wortlautArt31NachInkrafttreten 20070829 20100115 = .ja ∧
-    zeitlichAnwendbar .eughHomawoo 20070829 20100115 = .nein ∧
+    -- Letzter Tag vor Inkrafttreten (19. 8. 2007): auch unter der verworfenen Wortlautlesart `.nein`
+    zeitlichAnwendbar (.wortlautArt31Verworfen 20090111) 20070819 = .nein ∧
+    -- Tag des Inkrafttretens ab 0:00 Uhr (20. 8. 2007, VO 1182/71 Art. 4 Abs. 2):
+    -- verworfener Wortlaut `.ja`, geltendes Recht (Homawoo) `.nein`
+    zeitlichAnwendbar (.wortlautArt31Verworfen 20090111) 20070820 = .ja ∧
+    zeitlichAnwendbar .eughHomawoo 20070820 = .nein ∧
+    -- Konkreter Homawoo-Fall (Unfall 29. 8. 2007, Entscheidung ab 2009)
+    zeitlichAnwendbar (.wortlautArt31Verworfen 20100115) 20070829 = .ja ∧
+    zeitlichAnwendbar .eughHomawoo 20070829 = .nein ∧
     -- Letzter Tag vor Geltungsbeginn (10. 1. 2009) vs. Geltungsbeginn (11. 1. 2009)
-    zeitlichAnwendbar .eughHomawoo 20090110 20090111 = .nein ∧
-    zeitlichAnwendbar .eughHomawoo 20090111 20090111 = .ja ∧
-    -- Entscheidung vor dem 11. 1. 2009 unter beiden Lesarten `.nein`
-    zeitlichAnwendbar .wortlautArt31NachInkrafttreten 20080601 20090110 = .nein ∧
+    zeitlichAnwendbar (.wortlautArt31Verworfen 20090111) 20090110 = .ja ∧
+    zeitlichAnwendbar .eughHomawoo 20090110 = .nein ∧
+    zeitlichAnwendbar .eughHomawoo 20090111 = .ja ∧
+    -- Entscheidung vor dem 11. 1. 2009: nur im verworfenen historischen Vergleich relevant (`.nein`);
+    -- im geltenden Homawoo-Zweig ist das Entscheidungsdatum nach EuGH C-412/10 Tenor unerheblich
+    zeitlichAnwendbar (.wortlautArt31Verworfen 20090110) 20080601 = .nein ∧
     -- Art. 29 ab dem 11. 7. 2008
     art29ZeitlichAnwendbar 20080710 = false ∧
     art29ZeitlichAnwendbar 20080711 = true := by
@@ -514,7 +548,6 @@ theorem art3_universelle_anwendung_beispiele :
     let geltungDE : AnwendungsbereichFall := {
       forum := .DE
       ereignisDatum := 20240501
-      entscheidungsDatum := 20250201
       ausservertraglich := true
       zivilOderHandelssache := true
       auslandsbezug := true

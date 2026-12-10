@@ -17,32 +17,40 @@ Modelliert:
 * Art. 12 (Verschulden bei Vertragsverhandlungen / *culpa in contrahendo*): primär
   (hypothetisches) Vertragsstatut unabhängig vom Zustandekommen des Vertrags (Abs. 1 — ohne
   Ausweichklausel), subsidiär (Abs. 2) Erfolgsort (Buchst. a), gemeinsamer gewöhnlicher
-  Aufenthalt (Buchst. b) und Ausweichklausel (Buchst. c).
+  Aufenthalt (Buchst. b) und Ausweichklausel (Buchst. c); nach ErwG 30 unterliegen
+  Personenschäden während Vertragsverhandlungen jedoch Art. 4, nicht Art. 12.
 * Art. 13: Vorrang des Art. 8 (Schutzlandprinzip und Unabdingbarkeit) auch für Kapitel III
   bei Verletzung von Rechten des geistigen Eigentums.
 * Art. 14 (Freie Rechtswahl): Grundsatz der nachträglichen Rechtswahl (Abs. 1 Buchst. a),
   vorherige Rechtswahl ausschließlich unter kommerziell tätigen Parteien durch frei
   ausgehandelte Vereinbarung (Abs. 1 Buchst. b), Ausdrücklichkeit bzw. hinreichende Sicherheit
-  und Unberührtheit von Rechten Dritter (Abs. 1 UAbs. 2), Binnenfall-Schranke (Abs. 2),
-  Unionsrechts-Schranke (Abs. 3, einschließlich der Wechselwirkung mit dem Dänemark-Ausschluss
-  aus Art. 1 Abs. 4) sowie Rechtswahlsperren nach Art. 6 Abs. 4 (Wettbewerb) und Art. 8 Abs. 3
-  (geistiges Eigentum).
+  und Unberührtheit von Rechten Dritter (Abs. 1 UAbs. 2), Binnenfall-Schranke (Abs. 2) und
+  Unionsrechts-Schranke (Abs. 3) jeweils einheitlich aus `sachverhaltsStaaten : List Staat` mit
+  Rückgabetyp `Ergebnis` (konsistent mit Rom I, ohne widersprüchliche Doppeleingabe; einschl.
+  der Wechselwirkung mit dem Dänemark-Ausschluss aus Art. 1 Abs. 4) sowie Rechtswahlsperren nach
+  Art. 6 Abs. 4 (Wettbewerb) und Art. 8 Abs. 3 (geistiges Eigentum).
 * Art. 16 (Eingriffsnormen): ausschließlich Forum-Eingriffsnormen (*lex fori*) — im Gegensatz zu
-  Art. 9 Abs. 3 Rom I (VO (EG) Nr. 593/2008) keine Öffnung für drittstaatliche Eingriffsnormen.
+  Art. 9 Abs. 3 Rom I (VO (EG) Nr. 593/2008) keine Öffnung für drittstaatliche Eingriffsnormen;
+  enge Auslegung nach EuGH *Da Silva Martins* (Rs. C-149/18: Verjährungsfrist für den
+  Direktanspruch nach Art. 18 ist keine Eingriffsnorm); vor einem dänischen Gericht (`.DK`)
+  nach Art. 1 Abs. 4 stets `.nein`.
 * Art. 17 (Sicherheits- und Verhaltensregeln): faktische Berücksichtigung am Ort und Zeitpunkt
   des haftungsbegründenden Ereignisses, soweit angemessen (`Option Bool` → `.offen`).
 * Art. 18 (Direktklage gegen den Versicherer des Haftenden): alternative Anknüpfung an das
   Deliktsstatut oder das Versicherungsvertragsstatut (*in favorem laesi*).
 * Art. 24 (Ausschluss der Rück- und Weiterverweisung / *Renvoi*): zwingende Sachnormverweisung.
 * Art. 26 (Öffentliche Ordnung / *ordre public*): Versagung nur bei offensichtlicher
-  Unvereinbarkeit mit dem *ordre public* des Forumstaats (`Option Bool` → `.offen`).
+  Unvereinbarkeit mit dem *ordre public* des Forumstaats (`Option Bool` → `.offen`); vor einem
+  dänischen Gericht (`.DK`) nach Art. 1 Abs. 4 stets `.nein`.
 
 Lesarten:
 * Für Art. 14 im Bereich des Art. 6 Abs. 2 (bilaterales unlauteres Wettbewerbsverhalten) wird
-  `LesartArt6Abs4BeiAbs2` aus `Sonderdelikte.lean` fortgeführt.
+  `LesartArt6Abs4BeiAbs2` (über `art6Abs4Sperrt` aus `Sonderdelikte.lean`) fortgeführt.
 * Für die Unionsrechts-Schranke des Art. 14 Abs. 3 bildet das Modell unmittelbar die
-  Legaldefinition des Art. 1 Abs. 4 („Mitgliedstaat“ ohne Dänemark) ab, wodurch die
-  Textspannung bei Sachverhalten mit Dänemark-Bezug sichtbar wird.
+  Legaldefinition des Art. 1 Abs. 4 („Mitgliedstaat“ ohne Dänemark — anders als Art. 1 Abs. 4
+  Satz 2 Rom I ohne Ausnahme für die Unionsrechts-Schranke) ab, wodurch die gegenläufigen
+  Textspannungen bei Dänemark-Bezug sichtbar werden (`[DE, DK]` mit Wahl `CH` → `.nein`,
+  `[DE, FR]` mit Wahl `DK` → `.ja`).
 
 Nicht modelliert:
 * Bestimmung des hypothetischen Vertragsstatuts nach Rom I (VO (EG) Nr. 593/2008) in Art. 12
@@ -61,6 +69,12 @@ namespace EuLawLean.RomII
 open EuLawLean
 
 /-! ## Wörtliche Zitate (`32007R0864`) -/
+
+def erwg30 : Zitat := zitat "32007R0864" "ErwG 30"
+  "Artikel 12 gilt nur für außervertragliche Schuldverhältnisse, die in unmittelbarem \
+  Zusammenhang mit den Verhandlungen vor Abschluss eines Vertrags stehen. So sollten in den \
+  Fällen, in denen einer Person während der Vertragsverhandlungen ein Personenschaden zugefügt \
+  wird, Artikel 4 oder andere einschlägige Bestimmungen dieser Verordnung zur Anwendung gelangen."
 
 def art10_1 : Zitat := zitat "32007R0864" "Art. 10 Abs. 1"
   "Knüpft ein außervertragliches Schuldverhältnis aus ungerechtfertigter Bereicherung, \
@@ -136,7 +150,7 @@ def art14_1_b : Zitat := zitat "32007R0864" "Art. 14 Abs. 1 Buchst. b"
   "wenn alle Parteien einer kommerziellen Tätigkeit nachgehen, auch durch eine vor Eintritt des \
   schadensbegründenden Ereignisses frei ausgehandelte Vereinbarung."
 
-def art14_1_uabs2 : Zitat := zitat "32007R0864" "Art. 14 Abs. 1"
+def art14_1_uabs2 : Zitat := zitat "32007R0864" "Art. 14 Abs. 1 UAbs. 2"
   "Die Rechtswahl muss ausdrücklich erfolgen oder sich mit hinreichender Sicherheit aus den \
   Umständen des Falles ergeben und lässt Rechte Dritter unberührt."
 
@@ -232,7 +246,11 @@ def art11GeschaeftsfuehrungRecht (f : AkzessorikFall) : Rechtsbestimmung :=
   bestimmeKapitelIIIAkzessorisch f
 
 /-- Sachverhalt zur Bestimmung des Statuts für Verschulden bei Vertragsverhandlungen
-    (*culpa in contrahendo*, Art. 12 i. V. m. Art. 13). -/
+    (*culpa in contrahendo*, Art. 12 i. V. m. Art. 13).
+    Beachte ErwG 30: Art. 12 gilt nur für außervertragliche Schuldverhältnisse in unmittelbarem
+    Zusammenhang mit den Verhandlungen vor Vertragsschluss; Personenschäden, die während
+    Vertragsverhandlungen zugefügt werden, unterliegen Art. 4 (oder anderen einschlägigen
+    Bestimmungen), nicht Art. 12. -/
 structure CicFall where
   /-- Betrifft der Anspruch eine Verletzung geistigen Eigentums (Art. 13 → Art. 8)? -/
   ipVerletzung : Option GeistigesEigentumFall
@@ -255,7 +273,9 @@ structure CicFall where
 deriving DecidableEq, Repr
 
 /-- Art. 12 i. V. m. Art. 13: Bestimmt das auf Verschulden bei Vertragsverhandlungen anzuwendende
-    Sachrecht. -/
+    Sachrecht (nur für Ansprüche in unmittelbarem Zusammenhang mit Vertragsverhandlungen;
+    Personenschäden während Vertragsverhandlungen fallen nach ErwG 30 unter Art. 4, nicht unter
+    Art. 12). -/
 def art12CicRecht (c : CicFall) : Rechtsbestimmung :=
   match c.ipVerletzung with
   | some ip => art8GeistigesEigentumRecht ip
@@ -312,12 +332,11 @@ structure RechtswahlFall where
   /-- Erfolgte die Rechtswahl ausdrücklich oder ergibt sie sich mit hinreichender Sicherheit aus
       den Umständen des Falles (Art. 14 Abs. 1 UAbs. 2)? (`none` → `.offen`). -/
   ausdruecklichOderHinreichendSicher : Option Bool
-  /-- Art. 14 Abs. 2: Liegen alle Elemente des Sachverhalts zum Ereigniszeitpunkt in genau einem
-      bestimmten Staat? -/
-  alleElementeInEinzelstaat : Option Staat
-  /-- Art. 14 Abs. 3: Liste der Staaten, in denen zum Ereigniszeitpunkt Elemente des Sachverhalts
-      belegen sind (für die Prüfung, ob alle Elemente in einem oder mehreren Rom-II-Mitgliedstaaten
-      im Sinne des Art. 1 Abs. 4 liegen). -/
+  /-- Art. 14 Abs. 2 und Abs. 3: Liste der Staaten, in denen zum Zeitpunkt des Eintritts des
+      schadensbegründenden Ereignisses Elemente des Sachverhalts belegen sind. Sowohl die
+      Binnenfall-Voraussetzung des Art. 14 Abs. 2 (alle Elemente in einem einzigen Staat) als auch
+      die Unionsrechts-Schranke des Art. 14 Abs. 3 (alle Elemente in einem oder mehreren
+      Rom-II-Mitgliedstaaten i. S. d. Art. 1 Abs. 4) werden einheitlich hieraus abgeleitet. -/
   sachverhaltsStaaten : List Staat
 deriving DecidableEq, Repr
 
@@ -328,12 +347,9 @@ def art14RechtswahlWirksam (l : LesartArt6Abs4BeiAbs2) (r : RechtswahlFall) : Er
   let gesperrt : Bool :=
     match r.sachbereich with
     | .allgemeinZulaessig => false
-    | .wettbewerbArt6MarktOderKartell => true
+    | .wettbewerbArt6MarktOderKartell => art6Abs4Sperrt l .unlautererWettbewerbMarkt == .ja
     | .geistigesEigentumArt8 => true
-    | .wettbewerbArt6Bilateral =>
-      match l with
-      | .wortlautGesamterArt6 => true
-      | .teleologischAusnahmeAbs2 => false
+    | .wettbewerbArt6Bilateral => art6Abs4Sperrt l .unlautererWettbewerbBilateral == .ja
   if gesperrt then .nein
   else
     match r.zeitpunkt with
@@ -350,19 +366,52 @@ def art14RechtswahlWirksam (l : LesartArt6Abs4BeiAbs2) (r : RechtswahlFall) : Er
         | some true, some true => .ja
         | _, _ => .offen
 
-/-- Art. 14 Abs. 2 (Binnenfall-Schranke): Bleiben die intern zwingenden Bestimmungen eines
-    anderen Staates `s` trotz wirksamer Rechtswahl unberührt? -/
-def art14_2_binnenfallZwingendesRechtBleibtUnberuehrt (r : RechtswahlFall) (s : Staat) : Bool :=
-  r.alleElementeInEinzelstaat == some s && s != r.gewaehltesRecht
+/-- Leitet aus der Liste `staaten` der Staaten, in denen zum Ereigniszeitpunkt Elemente des
+    Sachverhalts belegen sind, ab, ob alle Elemente in genau einem einzigen Staat liegen. -/
+def einzigerSachverhaltsStaat : List Staat → Option Staat
+  | [] => none
+  | s :: rest => if rest.all (· == s) then some s else none
 
-/-- Art. 14 Abs. 3 i. V. m. Art. 1 Abs. 4 (Unionsrechts-Schranke): Bleiben die zwingenden
-    Bestimmungen des Unionsrechts trotz Wahl eines Drittstaatsrechts unberührt?
-    Beachte Art. 1 Abs. 4: Dänemark (`Mitgliedstaat.DK`) gilt im Sinne der Verordnung nicht als
-    „Mitgliedstaat“ (`istRomIIMitgliedstaat (.mitgliedstaat .DK) = false`). -/
-def art14_3_unionsrechtZwingendBleibtUnberuehrt (r : RechtswahlFall) : Bool :=
-  !r.sachverhaltsStaaten.isEmpty &&
-  r.sachverhaltsStaaten.all istRomIIMitgliedstaat &&
-  !istRomIIMitgliedstaat r.gewaehltesRecht
+/-- Art. 14 Abs. 2 (Binnenfall-Schranke, konsistent mit Rom I über `List Staat` → `Ergebnis`):
+    Bleiben die intern zwingenden Bestimmungen des einzigen betroffenen Staates trotz Rechtswahl
+    unberührt?
+    * Bei leerer Staatenliste (`[]`): ehrlich `.offen` (Sachverhaltsbelegenheit fehlt).
+    * Liegen alle Sachverhaltselemente in genau einem Staat `s ≠ r.gewaehltesRecht`: `.ja`.
+    * Bei mehreren verschiedenen Staaten oder Wahl des Rechts desselben Staates `s`: `.nein`. -/
+def art14_2_binnenfallSchranke (r : RechtswahlFall) : Ergebnis :=
+  if r.sachverhaltsStaaten.isEmpty then .offen
+  else
+    match einzigerSachverhaltsStaat r.sachverhaltsStaaten with
+    | some s => if s != r.gewaehltesRecht then .ja else .nein
+    | none => .nein
+
+/-- Art. 14 Abs. 2 (staatsbezogene Binnenfall-Schranke): Bleiben gerade die intern zwingenden
+    Bestimmungen des Staates `s` trotz Rechtswahl unberührt? Abgeleitet aus
+    `r.sachverhaltsStaaten`. -/
+def art14_2_binnenfallZwingendesRechtBleibtUnberuehrt (r : RechtswahlFall) (s : Staat) :
+    Ergebnis :=
+  if r.sachverhaltsStaaten.isEmpty then .offen
+  else
+    match einzigerSachverhaltsStaat r.sachverhaltsStaaten with
+    | some t => if t == s && s != r.gewaehltesRecht then .ja else .nein
+    | none => .nein
+
+/-- Art. 14 Abs. 3 i. V. m. Art. 1 Abs. 4 (Unionsrechts-Schranke, `List Staat` → `Ergebnis`):
+    Bleiben die zwingenden Bestimmungen des Unionsrechts trotz Wahl eines Nicht-Mitgliedstaatsrechts
+    unberührt?
+    * Bei leerer Staatenliste (`[]`): ehrlich `.offen` (Sachverhaltsbelegenheit fehlt).
+    * Beachte Art. 1 Abs. 4: Anders als Art. 1 Abs. 4 Satz 2 Rom I enthält Rom II keine Ausnahme
+      für die Unionsrechts-Schranke. Dänemark (`Mitgliedstaat.DK`) gilt im Sinne der Verordnung
+      nicht als „Mitgliedstaat“ (`istRomIIMitgliedstaat (.mitgliedstaat .DK) = false`), sodass
+      `[DE, DK]` mit gewähltem `CH` unter wörtlichem Art. 1 Abs. 4 `.nein` liefert, während
+      `[DE, FR]` mit gewähltem `DK` `.ja` liefert. -/
+def art14_3_unionsrechtZwingendBleibtUnberuehrt (r : RechtswahlFall) : Ergebnis :=
+  if r.sachverhaltsStaaten.isEmpty then .offen
+  else if r.sachverhaltsStaaten.all istRomIIMitgliedstaat &&
+          !istRomIIMitgliedstaat r.gewaehltesRecht then
+    .ja
+  else
+    .nein
 
 /-- Art. 14 Abs. 1 UAbs. 2: Eine Rechtswahl berührt Rechte Dritter niemals (`.nein` auf die Frage,
     ob Rechte Dritter durch die Rechtswahl beeinträchtigt werden dürfen). -/
@@ -372,9 +421,15 @@ def art14RechtswahlBeeintraechtigtRechteDritter (_r : RechtswahlFall) : Ergebnis
 
 /-- Art. 16 (Eingriffsnormen): Kann eine zwingende Eingriffsnorm des Staates `normStaat` über
     Art. 16 vor einem Gericht im Mitgliedstaat `forum` angewandt werden?
-    Art. 16 erfasst *ausschließlich* Eingriffsnormen des Forumstaats (*lex fori*); anders als
-    Art. 9 Abs. 3 Rom I gibt es keinen Durchgriff für Eingriffsnormen eines Drittstaats oder
-    eines anderen Mitgliedstaats. -/
+    * Vor einem dänischen Gericht (`.DK`) stets `.nein`, da Rom II in Dänemark nach Art. 1 Abs. 4
+      nicht anwendbar ist.
+    * Art. 16 erfasst *ausschließlich* Eingriffsnormen des Forumstaats (*lex fori*); anders als
+      Art. 9 Abs. 3 Rom I gibt es keinen Durchgriff für Eingriffsnormen eines Drittstaats oder
+      eines anderen Mitgliedstaats.
+    * Nach EuGH *Da Silva Martins* (Rs. C-149/18, Urteil vom 31. 1. 2019) ist Art. 16 als
+      Ausnahmebestimmung eng auszulegen; eine nationale Verjährungsfrist für den Direktanspruch
+      gegen den Versicherer nach Art. 18 stellt keine Eingriffsnorm i. S. d. Art. 16 dar (sie
+      unterliegt grundsätzlich dem nach Art. 15 Buchst. h anwendbaren Recht). -/
 def art16EingriffsnormAnwendbar (forum : Mitgliedstaat) (normStaat : Staat)
     (istZwingendeEingriffsnorm : Option Bool) : Ergebnis :=
   if !istRomIIMitgliedstaat (.mitgliedstaat forum) then .nein
@@ -414,7 +469,9 @@ def art24Sachnormverweisung (berufenesRecht : Rechtsbestimmung)
   berufenesRecht
 
 /-- Art. 26 (Öffentliche Ordnung / *ordre public*): Darf die Anwendung einer Vorschrift des nach
-    Rom II bezeichneten Rechts vor einem Gericht im Mitgliedstaat `forum` versagt werden? -/
+    Rom II bezeichneten Rechts vor einem Gericht im Mitgliedstaat `forum` versagt werden?
+    Vor einem dänischen Gericht (`.DK`) stets `.nein`, da Rom II in Dänemark nach Art. 1 Abs. 4
+    nicht anwendbar ist. -/
 def art26OrdrePublicVersagungZulaessig (forum : Mitgliedstaat)
     (offensichtlichUnvereinbarMitOrdrePublic : Option Bool) : Ergebnis :=
   if !istRomIIMitgliedstaat (.mitgliedstaat forum) then .nein
@@ -506,7 +563,7 @@ theorem art14_rechtswahlsperren_wettbewerb_und_ip (l : LesartArt6Abs4BeiAbs2)
     (r : RechtswahlFall) :
     art14RechtswahlWirksam l { r with sachbereich := .wettbewerbArt6MarktOderKartell } = .nein ∧
     art14RechtswahlWirksam l { r with sachbereich := .geistigesEigentumArt8 } = .nein := by
-  simp [art14RechtswahlWirksam]
+  simp [art14RechtswahlWirksam, art6Abs4Sperrt]
 
 /-- Art. 14 Abs. 1 Buchst. b: Eine vorherige Rechtswahl ist ausgeschlossen, sobald mindestens
     eine Partei nicht kommerziell tätig ist (Verbraucherschutz) oder die Vereinbarung nicht frei
@@ -519,53 +576,134 @@ theorem art14_1_b_vorherige_rechtswahl_unwirksam_ohne_kommerz_oder_aushandeln
       { r with zeitpunkt := .vorherig, freiAusgehandelt := some false } = .nein := by
   constructor
   · unfold art14RechtswahlWirksam
-    cases r.sachbereich <;> cases l <;> simp
+    cases r.sachbereich <;> cases l <;> simp [art6Abs4Sperrt]
   · unfold art14RechtswahlWirksam
-    cases r.sachbereich <;> cases l <;> cases r.alleKommerziellTaetig <;> simp
+    cases r.sachbereich <;> cases l <;> cases r.alleKommerziellTaetig <;> simp [art6Abs4Sperrt]
 
-/-- Art. 14 Abs. 1–3 i. V. m. Art. 1 Abs. 4: Beispiele zur nachträglichen und vorherigen
-    Rechtswahl, Binnenfall-Schranke (Abs. 2), Unionsrechts-Schranke (Abs. 3) sowie zur
-    Textspannung bei Dänemark-Bezug (Art. 1 Abs. 4 schließt DK als „Mitgliedstaat“ aus). -/
+/-- Art. 14 Abs. 2 (Binnenfall-Schranke aus `sachverhaltsStaaten`): Liegen alle Elemente in einem
+    einzigen Staat `s`, greift Abs. 2 genau dann (`.ja`), wenn ein anderes Recht als `s` gewählt
+    wurde; bei zwei verschiedenen Staaten (`s₁ ≠ s₂`) greift Abs. 2 nicht (`.nein`); bei leerer
+    Liste (`[]`) antwortet das Modell ehrlich `.offen`. -/
+theorem art14_2_binnenfall_aus_sachverhaltsstaaten (r : RechtswahlFall) (s s₁ s₂ : Staat) :
+    (s ≠ r.gewaehltesRecht →
+      art14_2_binnenfallSchranke { r with sachverhaltsStaaten := [s] } = .ja ∧
+      art14_2_binnenfallZwingendesRechtBleibtUnberuehrt { r with sachverhaltsStaaten := [s] } s = .ja) ∧
+    art14_2_binnenfallSchranke { r with gewaehltesRecht := s, sachverhaltsStaaten := [s] } = .nein ∧
+    (s₁ ≠ s₂ →
+      art14_2_binnenfallSchranke { r with sachverhaltsStaaten := [s₁, s₂] } = .nein) ∧
+    art14_2_binnenfallSchranke { r with sachverhaltsStaaten := [] } = .offen := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hNe
+    have hBne : (s != r.gewaehltesRecht) = true := bne_iff_ne.mpr hNe
+    simp [art14_2_binnenfallSchranke, art14_2_binnenfallZwingendesRechtBleibtUnberuehrt,
+          einzigerSachverhaltsStaat, hBne]
+  · simp [art14_2_binnenfallSchranke, einzigerSachverhaltsStaat]
+  · intro hNe
+    have hBeq : (s₂ == s₁) = false := beq_false_of_ne hNe.symm
+    simp [art14_2_binnenfallSchranke, einzigerSachverhaltsStaat, hBeq]
+  · simp [art14_2_binnenfallSchranke]
+
+/-- Art. 14 Abs. 2 und Abs. 3 i. V. m. Art. 1 Abs. 4 (Dänemark-Proben):
+    * `[DE, DK]` mit gewähltem `CH`: Binnenfall `.nein`, Unionsrechts-Schranke unter wörtlichem
+      Art. 1 Abs. 4 `.nein` (da Dänemark nicht als „Mitgliedstaat“ i. S. d. VO gilt).
+    * `[DE, FR]` mit gewähltem `CH`: Binnenfall `.nein`, Unionsrechts-Schranke `.ja`.
+    * `[DE, FR]` mit gewähltem `DK`: Binnenfall `.nein`, Unionsrechts-Schranke unter wörtlichem
+      Art. 1 Abs. 4 `.ja` (da Dänemark als Nicht-Mitgliedstaat wie ein Drittstaat behandelt wird!).
+    * `[DE, FR]` mit gewähltem `AT`: Unionsrechts-Schranke `.nein`. -/
+theorem art14_daenemark_art1_abs4_proben :
+    let basis : RechtswahlFall := {
+      sachbereich := .allgemeinZulaessig
+      zeitpunkt := .nachtraeglich
+      gewaehltesRecht := .drittstaat "CH"
+      alleKommerziellTaetig := true
+      freiAusgehandelt := some true
+      ausdruecklichOderHinreichendSicher := some true
+      sachverhaltsStaaten := [.mitgliedstaat .DE, .mitgliedstaat .DK]
+    }
+    let fallDeFrCh : RechtswahlFall := {
+      basis with sachverhaltsStaaten := [.mitgliedstaat .DE, .mitgliedstaat .FR]
+    }
+    let fallDeFrDk : RechtswahlFall := {
+      fallDeFrCh with gewaehltesRecht := .mitgliedstaat .DK
+    }
+    let fallDeFrAt : RechtswahlFall := {
+      fallDeFrCh with gewaehltesRecht := .mitgliedstaat .AT
+    }
+    let fallDeAlleinCh : RechtswahlFall := {
+      basis with sachverhaltsStaaten := [.mitgliedstaat .DE]
+    }
+    let fallLeer : RechtswahlFall := {
+      basis with sachverhaltsStaaten := []
+    }
+    -- [DE, DK] mit gewähltem CH: kein Binnenfall; Art. 14 Abs. 3 unter Art. 1 Abs. 4 -> .nein
+    art14_2_binnenfallSchranke basis = .nein ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt basis = .nein ∧
+    -- [DE, FR] mit gewähltem CH: kein Binnenfall; Art. 14 Abs. 3 -> .ja
+    art14_2_binnenfallSchranke fallDeFrCh = .nein ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt fallDeFrCh = .ja ∧
+    -- [DE, FR] mit gewähltem DK: kein Binnenfall; Art. 14 Abs. 3 unter Art. 1 Abs. 4 -> .ja
+    art14_2_binnenfallSchranke fallDeFrDk = .nein ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt fallDeFrDk = .ja ∧
+    -- [DE, FR] mit gewähltem AT (Rom-II-MS): Art. 14 Abs. 3 -> .nein
+    art14_3_unionsrechtZwingendBleibtUnberuehrt fallDeFrAt = .nein ∧
+    -- Reiner Binnenfall [DE] mit gewähltem CH: sowohl Abs. 2 als auch Abs. 3 -> .ja
+    art14_2_binnenfallSchranke fallDeAlleinCh = .ja ∧
+    art14_2_binnenfallZwingendesRechtBleibtUnberuehrt fallDeAlleinCh (.mitgliedstaat .DE) = .ja ∧
+    art14_2_binnenfallZwingendesRechtBleibtUnberuehrt fallDeAlleinCh (.mitgliedstaat .FR) = .nein ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt fallDeAlleinCh = .ja ∧
+    -- Fehlende Staatenliste -> ehrlich .offen
+    art14_2_binnenfallSchranke fallLeer = .offen ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt fallLeer = .offen := by
+  decide
+
+/-- Art. 14 Abs. 1–3: Beispiele zur nachträglichen und vorherigen Rechtswahl (inkl. Art. 6 Abs. 2
+    unter teleologischer Lesart mit eigenständiger Art.-14-Prüfung) sowie Binnenfall- und
+    Unionsrechts-Schranken. -/
 theorem art14_rechtswahl_und_schranken_beispiele :
-    let verbraucherNachtraeglich : RechtswahlFall := {
+    let verbraucherNachtraeglichBinnenfallDE : RechtswahlFall := {
       sachbereich := .allgemeinZulaessig
       zeitpunkt := .nachtraeglich
       gewaehltesRecht := .drittstaat "CH"
       alleKommerziellTaetig := false
       freiAusgehandelt := some false
       ausdruecklichOderHinreichendSicher := some true
-      alleElementeInEinzelstaat := some (.mitgliedstaat .DE)
-      sachverhaltsStaaten := [.mitgliedstaat .DE, .mitgliedstaat .AT]
+      sachverhaltsStaaten := [.mitgliedstaat .DE]
     }
-    let b2bVorherig : RechtswahlFall := {
-      verbraucherNachtraeglich with
+    let b2bVorherigDeAt : RechtswahlFall := {
+      verbraucherNachtraeglichBinnenfallDE with
       zeitpunkt := .vorherig
       alleKommerziellTaetig := true
       freiAusgehandelt := some true
-    }
-    let mitDaenemarkBezug : RechtswahlFall := {
-      verbraucherNachtraeglich with
-      sachverhaltsStaaten := [.mitgliedstaat .DE, .mitgliedstaat .DK]
+      sachverhaltsStaaten := [.mitgliedstaat .DE, .mitgliedstaat .AT]
     }
     -- Nachträgliche Rechtswahl auch für Verbraucher wirksam (Abs. 1 Buchst. a)
-    art14RechtswahlWirksam .wortlautGesamterArt6 verbraucherNachtraeglich = .ja ∧
+    art14RechtswahlWirksam .wortlautGesamterArt6 verbraucherNachtraeglichBinnenfallDE = .ja ∧
     -- Vorherige Rechtswahl für Verbraucher unwirksam (Abs. 1 Buchst. b)
     art14RechtswahlWirksam .wortlautGesamterArt6
-      { verbraucherNachtraeglich with zeitpunkt := .vorherig } = .nein ∧
+      { verbraucherNachtraeglichBinnenfallDE with zeitpunkt := .vorherig } = .nein ∧
     -- Vorherige frei ausgehandelte B2B-Rechtswahl wirksam
-    art14RechtswahlWirksam .wortlautGesamterArt6 b2bVorherig = .ja ∧
+    art14RechtswahlWirksam .wortlautGesamterArt6 b2bVorherigDeAt = .ja ∧
     -- Ungeklärt, ob frei ausgehandelt -> .offen
     art14RechtswahlWirksam .wortlautGesamterArt6
-      { b2bVorherig with freiAusgehandelt := none } = .offen ∧
+      { b2bVorherigDeAt with freiAusgehandelt := none } = .offen ∧
+    -- Art. 6 Abs. 2 teleologisch: Art. 6 Abs. 4 sperrt nicht, aber Verbraucher ex ante scheitert an Art. 14!
+    art14RechtswahlWirksam .teleologischAusnahmeAbs2
+      { verbraucherNachtraeglichBinnenfallDE with
+        sachbereich := .wettbewerbArt6Bilateral
+        zeitpunkt := .vorherig } = .nein ∧
+    art14RechtswahlWirksam .teleologischAusnahmeAbs2
+      { b2bVorherigDeAt with sachbereich := .wettbewerbArt6Bilateral } = .ja ∧
+    art14RechtswahlWirksam .wortlautGesamterArt6
+      { b2bVorherigDeAt with sachbereich := .wettbewerbArt6Bilateral } = .nein ∧
     -- Art. 14 Abs. 2: zwingendes DE-Recht bleibt bei reinem DE-Binnenfall trotz CH-Wahl unberührt
+    art14_2_binnenfallSchranke verbraucherNachtraeglichBinnenfallDE = .ja ∧
     art14_2_binnenfallZwingendesRechtBleibtUnberuehrt
-      verbraucherNachtraeglich (.mitgliedstaat .DE) = true ∧
-    -- Art. 14 Abs. 3: zwingendes Unionsrecht bleibt bei DE/AT-Fall und CH-Wahl unberührt
-    art14_3_unionsrechtZwingendBleibtUnberuehrt verbraucherNachtraeglich = true ∧
-    -- Art. 14 Abs. 3 i. V. m. Art. 1 Abs. 4: bei DE/DK-Fall ist DK kein „Mitgliedstaat“ i. S. d. VO!
-    art14_3_unionsrechtZwingendBleibtUnberuehrt mitDaenemarkBezug = false ∧
+      verbraucherNachtraeglichBinnenfallDE (.mitgliedstaat .DE) = .ja ∧
+    -- Art. 14 Abs. 2/3 bei [DE, AT] mit Wahl CH: kein Binnenfall (.nein), Unionsrecht unberührt (.ja)
+    art14_2_binnenfallSchranke b2bVorherigDeAt = .nein ∧
+    art14_3_unionsrechtZwingendBleibtUnberuehrt b2bVorherigDeAt = .ja ∧
     -- Rechte Dritter bleiben stets unberührt
-    art14RechtswahlBeeintraechtigtRechteDritter b2bVorherig = .nein := by
+    art14RechtswahlBeeintraechtigtRechteDritter b2bVorherigDeAt = .nein := by
   decide
 
 /-- Art. 16 (Eingriffsnormen — kein Drittstaats-Durchgriff): Im Gegensatz zu Art. 9 Abs. 3
@@ -579,6 +717,13 @@ theorem art16_keine_drittstaats_eingriffsnormen (forum : Mitgliedstaat) (normSta
   by_cases hdk : (!istRomIIMitgliedstaat (.mitgliedstaat forum)) = true
   · simp [hdk]
   · simp [hdk, hNe]
+
+/-- Art. 16 i. V. m. Art. 1 Abs. 4: Vor einem dänischen Gericht (`.DK`) ist Rom II nicht
+    anwendbar, sodass `art16EingriffsnormAnwendbar` unabhängig von Normstaat und Wertung stets
+    `.nein` liefert. -/
+theorem art16_daenemark_forum_immer_nein (normStaat : Staat) (z : Option Bool) :
+    art16EingriffsnormAnwendbar .DK normStaat z = .nein := by
+  simp [art16EingriffsnormAnwendbar, istRomIIMitgliedstaat]
 
 /-- Art. 16: Positiv- und Gegenbeispiele für Forum-Eingriffsnormen vs. ausländische
     Eingriffsnormen und Dänemark-Forum. -/
@@ -623,6 +768,12 @@ theorem art18_direktklage_alternativ_beispiele :
 theorem art24_renvoi_ausgeschlossen (r : Rechtsbestimmung) (weiter : Option Staat) :
     art24Sachnormverweisung r weiter = r := by
   rfl
+
+/-- Art. 26 i. V. m. Art. 1 Abs. 4: Vor einem dänischen Gericht (`.DK`) ist Rom II nicht
+    anwendbar, sodass `art26OrdrePublicVersagungZulaessig` stets `.nein` liefert. -/
+theorem art26_daenemark_forum_immer_nein (u : Option Bool) :
+    art26OrdrePublicVersagungZulaessig .DK u = .nein := by
+  simp [art26OrdrePublicVersagungZulaessig, istRomIIMitgliedstaat]
 
 /-- Art. 26 (Öffentliche Ordnung / *ordre public*): Die Anwendung ausländischen Rechts darf nur
     bei offensichtlicher Unvereinbarkeit mit dem *ordre public* des Forumstaats versagt werden. -/

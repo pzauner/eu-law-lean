@@ -15,20 +15,23 @@ Modelliert:
   Vorhersehbarkeit des Inverkehrbringens führt zum gewöhnlichen Aufenthalt des Haftpflichtigen;
   ungeklärte Vorhersehbarkeit liefert ehrlich `.offen`), Ausweichklausel (Abs. 2 über
   `Option Bool`) sowie die gesetzlich ungeregelte Restkonstellation bei dreifach fehlendem
-  Inverkehrbringen (ehrlich `.offen`).
+  Inverkehrbringen (ehrlich `.offen`, da die Literatur zwischen Rückgriff auf Art. 4 nach h. M.
+  wegen „Soweit … nichts anderes vorgesehen“ und einer Analogie zu Art. 5 Abs. 1 UAbs. 2
+  schwankt).
 * Art. 6 (Unlauterer Wettbewerb und Wettbewerbsbeschränkungen): Marktortprinzip bei unlauterem
   Wettbewerb (Abs. 1), Verweis auf Art. 4 bei ausschließlich bilateraler Beeinträchtigung eines
   bestimmten Wettbewerbers (Abs. 2), kartellrechtliches Marktortprinzip (Abs. 3 Buchst. a),
   Klägereinheitswahlrecht zugunsten der *lex fori* bei Mehrmarktauswirkung einschließlich
   Wohnsitzgerichtsstand, Unmittelbarkeits- und Wesentlichkeitserfordernis und Mehrbeklagten-Schranke
-  (Abs. 3 Buchst. b) sowie Rechtswahlsperre nach Art. 6 Abs. 4 (mit Lesarten zur Reichweite
-  bei Art. 6 Abs. 2).
+  (Abs. 3 Buchst. b) sowie Rechtswahlsperre nach Art. 6 Abs. 4 (`art6Abs4Sperrt`, mit Lesarten
+  zur Reichweite bei Art. 6 Abs. 2).
 * Art. 7 (Umweltschädigung): Erfolgsort nach Art. 4 Abs. 1 (ohne Art. 4 Abs. 2 und ohne
   Art. 4 Abs. 3) mit einseitigem Wahlrecht des Geschädigten zugunsten des Handlungsorts
   (Günstigkeitsprinzip, ErwG 25).
 * Art. 8 (Verletzung von Rechten des geistigen Eigentums): Schutzlandprinzip (*lex loci
-  protectionis*, Abs. 1), Verletzungsort für nicht im einschlägigen Gemeinschaftsrechtsakt
-  geregelte Fragen bei gemeinschaftsweit einheitlichen Schutzrechten (Abs. 2) sowie
+  protectionis*, Abs. 1), bei gemeinschaftsweit einheitlichen Schutzrechten unmittelbare Geltung
+  des Unionsrechtsakts (`.unionsrechtsaktUnmittelbar`) bzw. Verletzungsort für dort nicht
+  geregelte Fragen (Abs. 2; vgl. EuGH *Nintendo/BigBen*, verb. Rs. C-24/16, C-25/16) sowie
   Rechtswahlsperre nach Art. 8 Abs. 3.
 * Art. 9 (Arbeitskampfmaßnahmen): Vorrang des gemeinsamen gewöhnlichen Aufenthalts nach
   Art. 4 Abs. 2, im Übrigen Ort der bevorstehenden oder durchgeführten Arbeitskampfmaßnahme
@@ -39,14 +42,15 @@ Lesarten:
   des Art. 6 Abs. 2 (ausschließlich bilaterale Wettbewerberbeeinträchtigung):
   - `LesartArt6Abs4BeiAbs2.wortlautGesamterArt6`: folgt dem Wortlaut des Art. 6 Abs. 4 („Von
     dem nach diesem Artikel anzuwendenden Recht kann nicht durch eine Vereinbarung gemäß
-    Artikel 14 abgewichen werden“) und schließt Art. 14 auch im Fall des Art. 6 Abs. 2 aus.
+    Artikel 14 abgewichen werden“) und sperrt Art. 14 auch im Fall des Art. 6 Abs. 2.
   - `LesartArt6Abs4BeiAbs2.teleologischAusnahmeAbs2`: beschränkt die Rechtswahlsperre auf die
-    markt- und allgemeinheitsschützenden Fälle (Abs. 1 und Abs. 3) und lässt Art. 14 im rein
-    bilateralen Verweisungsfall des Art. 6 Abs. 2 (Verweis auf Art. 4) zu.
+    markt- und allgemeinheitsschützenden Fälle (Abs. 1 und Abs. 3), sodass Art. 6 Abs. 4 im rein
+    bilateralen Verweisungsfall des Art. 6 Abs. 2 (Verweis auf Art. 4) nicht sperrt (die
+    Voraussetzungen des Art. 14 sind dann gesondert zu prüfen).
 
 Nicht modelliert:
-* Vorrang des Haager Produkthaftungsübereinkommens 1973 in einzelnen Mitgliedstaaten nach
-  Art. 28 Abs. 1.
+* Vorrang des Haager Produkthaftungsübereinkommens vom 2. Oktober 1973 nach Art. 28 Abs. 1 in
+  den Vertragsstaaten (u. a. FR, NL, ES, LU, FI, SI, HR).
 * Materielle Definitionen von „Produkt“, „Inverkehrbringen“, „Umweltschaden“ (ErwG 24),
   „unlauteres Wettbewerbsverhalten“, „unmittelbare und wesentliche Marktbeeinträchtigung“ sowie
   „Arbeitskampfmaßnahme“ (ErwG 27–28).
@@ -183,7 +187,10 @@ deriving DecidableEq, Repr
 
 /-- Art. 5 Abs. 1 Buchst. a–c: Dreistufige Anknüpfungskaskade ohne Art. 4 Abs. 2 und ohne
     Vorhersehbarkeits-Vorbehalt. Liefert `none`, wenn das Produkt in keinem der drei Staaten
-    in Verkehr gebracht wurde (gesetzlich ungeregelte Restkonstellation). -/
+    in Verkehr gebracht wurde (gesetzlich ungeregelte Restkonstellation; die Literatur diskutiert
+    einerseits nach h. M. einen Rückgriff auf Art. 4 wegen „Soweit in dieser Verordnung nichts
+    anderes vorgesehen ist“ in Art. 4 Abs. 1, andererseits eine Analogie zu Art. 5 Abs. 1 UAbs. 2
+    zugunsten des gewöhnlichen Aufenthalts des Haftpflichtigen). -/
 def art5Kaskade (p : ProdukthaftungFall) : Option Staat :=
   if p.inVerkehrBeiGeschaedigtem then some p.aufenthaltGeschaedigter
   else if p.inVerkehrAmErwerbsort then some p.erwerbsort
@@ -205,7 +212,15 @@ def art5Abs1Staat (p : ProdukthaftungFall) : Option Staat :=
       | some false => some p.aufenthaltHaftpflichtiger
       | none => none
 
-/-- Art. 5 Abs. 1 und 2: Bestimmt das auf einen Produkthaftungsfall anzuwendende Sachrecht. -/
+/-- Art. 5 Abs. 1 und 2: Bestimmt das auf einen Produkthaftungsfall anzuwendende Sachrecht.
+    * Bei dreifachem Scheitern des Inverkehrbringens (Buchst. a–c alle `false` ohne gemeinsamen
+      Aufenthalt nach Art. 4 Abs. 2) antwortet das Modell ehrlich mit `.offen`, da die Verordnung
+      keine ausdrückliche Auffangnorm enthält und die Literatur zwischen Rückgriff auf Art. 4
+      (h. M. wegen „Soweit … nichts anderes vorgesehen“ in Art. 4 Abs. 1) und Analogie zu
+      Art. 5 Abs. 1 UAbs. 2 (gewöhnlicher Aufenthalt des Haftpflichtigen) geteilt ist.
+    * **Hinweis zu Art. 28 Abs. 1**: In Mitgliedstaaten, die Vertragsstaaten des Haager
+      Produkthaftungsübereinkommens vom 2. Oktober 1973 sind (u. a. FR, NL, ES, LU, FI, SI, HR),
+      geht dieses Übereinkommen dem Art. 5 Rom II vor. -/
 def art5ProdukthaftungRecht (p : ProdukthaftungFall) : Rechtsbestimmung :=
   match art5Abs1Staat p with
   | none => .offen
@@ -235,15 +250,21 @@ inductive LesartArt6Abs4BeiAbs2 where
   | teleologischAusnahmeAbs2
 deriving DecidableEq, Repr
 
-/-- Art. 6 Abs. 4: Ist eine Rechtswahl nach Art. 14 für die gegebene Fallgruppe des Art. 6
-    zulässig? (Für Abs. 1 und Abs. 3 unter beiden Lesarten stets `.nein`.) -/
-def art6RechtswahlZulaessig (l : LesartArt6Abs4BeiAbs2) : Art6Fallgruppe → Ergebnis
-  | .unlautererWettbewerbMarkt => .nein
-  | .wettbewerbsbeschraenkung => .nein
+/-- Art. 6 Abs. 4: Sperrt die Rechtswahlsperre des Art. 6 Abs. 4 eine Rechtswahl nach Art. 14
+    für die gegebene Fallgruppe des Art. 6?
+    * `.ja`: Art. 6 Abs. 4 sperrt jede Rechtswahl absolut (für Abs. 1 und Abs. 3 unter beiden
+      Lesarten stets `.ja`, für Abs. 2 unter der Wortlautlesart ebenfalls `.ja`).
+    * `.nein`: Art. 6 Abs. 4 sperrt im teleologischen Zweig bei Art. 6 Abs. 2 *nicht*; dies
+      bedeutet nicht, dass die Rechtswahl bereits wirksam wäre — die Voraussetzungen des Art. 14
+      (Zeitpunkt, Kommerzialität, freies Aushandeln, Ausdrücklichkeit) sind gesondert zu prüfen
+      (vgl. `art14RechtswahlWirksam` in `SonstigeUndRechtswahl.lean`). -/
+def art6Abs4Sperrt (l : LesartArt6Abs4BeiAbs2) : Art6Fallgruppe → Ergebnis
+  | .unlautererWettbewerbMarkt => .ja
+  | .wettbewerbsbeschraenkung => .ja
   | .unlautererWettbewerbBilateral =>
     match l with
-    | .wortlautGesamterArt6 => .nein
-    | .teleologischAusnahmeAbs2 => .ja
+    | .wortlautGesamterArt6 => .ja
+    | .teleologischAusnahmeAbs2 => .nein
 
 /-- Sachverhalt zur Prüfung des kartellrechtlichen Klägereinheitswahlrechts nach
     Art. 6 Abs. 3 Buchst. b. -/
@@ -347,18 +368,27 @@ inductive GeistigesEigentumFall where
   /-- Art. 8 Abs. 1: nationales oder sonstiges nicht gemeinschaftsweit einheitliches Schutzrecht;
       maßgeblich ist das Schutzland (*lex loci protectionis*). -/
   | schutzland (schutzlandStaat : Staat)
-  /-- Art. 8 Abs. 2: gemeinschaftsweit einheitliches Schutzrecht (z. B. Unionsmarke);
-      `durchUnionsrechtsaktGeregelt = true` bedeutet Vorrang des einschlägigen EU-Rechtsakts
-      (hier als `.offen` markiert, da nicht nationales Kollisionsstatut), `false` führt zum
-      Recht des Staates, in dem die Verletzung begangen wurde (`verletzungsort`). -/
+  /-- Art. 8 Abs. 2: gemeinschaftsweit einheitliches Schutzrecht (z. B. Unionsmarke,
+      Gemeinschaftsgeschmacksmuster);
+      * `durchUnionsrechtsaktGeregelt = true`: die Frage ist im einschlägigen Unionsrechtsakt
+        selbst geregelt, sodass dieser unmittelbar gilt (`.unionsrechtsaktUnmittelbar`, kein
+        Rückgriff auf nationales Recht nach Art. 8 Abs. 2).
+      * `durchUnionsrechtsaktGeregelt = false`: für dort nicht geregelte Fragen gilt das Recht
+        des Staates, in dem die Verletzung begangen wurde (`verletzungsort`). Nach EuGH
+        *Nintendo/BigBen* (verb. Rs. C-24/16 und C-25/16, Urteil vom 27. 9. 2017) ist
+        `verletzungsort` der Ort der ursprünglichen Verletzungshandlung aufgrund einer
+        Gesamtwürdigung des Verhaltens des jeweiligen Beklagten — es gilt ein einheitliches
+        Recht je Beklagtem, keine Mosaikbetrachtung. -/
   | einheitlichesUnionsrecht (durchUnionsrechtsaktGeregelt : Bool) (verletzungsort : Staat)
 deriving DecidableEq, Repr
 
 /-- Art. 8 Abs. 1 und 2: Bestimmt das auf die Verletzung von Rechten des geistigen Eigentums
-    anzuwendende Recht. -/
+    anzuwendende Recht. Für vom einheitlichen Unionsrechtsakt selbst geregelte Fragen liefert
+    die Funktion `.unionsrechtsaktUnmittelbar` (unmittelbare Geltung des Unionsrechtsakts ohne
+    Art.-8-Abs.-2-Rückgriff auf nationales Recht). -/
 def art8GeistigesEigentumRecht : GeistigesEigentumFall → Rechtsbestimmung
   | .schutzland s => .recht s
-  | .einheitlichesUnionsrecht true _ => .offen
+  | .einheitlichesUnionsrecht true _ => .unionsrechtsaktUnmittelbar
   | .einheitlichesUnionsrecht false verletzungsort => .recht verletzungsort
 
 /-- Art. 8 Abs. 3: Eine Abweichung vom nach Art. 8 anzuwendenden Recht durch eine Vereinbarung
@@ -415,8 +445,11 @@ theorem art5_1_unvorhersehbares_inverkehrbringen_aufenthalt_haftpflichtiger
 
 /-- Art. 5 Abs. 1 (Restlücke der Kaskade): Wurde das Produkt in keinem der drei in Buchst. a–c
     genannten Staaten in Verkehr gebracht und besteht kein gemeinsamer gewöhnlicher Aufenthalt,
-    enthält Art. 5 Abs. 1 keine ausdrückliche Auffanganknüpfung; das Modell antwortet ehrlich
-    mit `.offen`. -/
+    enthält Art. 5 Abs. 1 keine ausdrückliche Auffanganknüpfung (die Literatur vertritt teils den
+    Rückgriff auf Art. 4 nach h. M. wegen „Soweit … nichts anderes vorgesehen“ in Art. 4 Abs. 1,
+    teils eine Analogie zu Art. 5 Abs. 1 UAbs. 2); das Modell antwortet daher ehrlich mit `.offen`.
+    Vorrangig bleibt nach Art. 28 Abs. 1 ggf. das Haager Produkthaftungsübereinkommen 1973 (u. a.
+    in FR, NL, ES, LU, FI, SI, HR). -/
 theorem art5_1_kaskade_dreifach_negativ_offen (p : ProdukthaftungFall)
     (hNichtGem : p.aufenthaltHaftpflichtiger ≠ p.aufenthaltGeschaedigter)
     (ha : p.inVerkehrBeiGeschaedigtem = false)
@@ -473,13 +506,14 @@ theorem art5_produkthaftung_beispiele :
   decide
 
 /-- Art. 6 Abs. 4: Für marktbezogenen unlauteren Wettbewerb (Abs. 1) und Wettbewerbsbeschränkungen
-    (Abs. 3) ist eine Rechtswahl nach Art. 14 unter jeder Lesart ausgeschlossen; im bilateralen
-    Verweisungsfall des Art. 6 Abs. 2 divergieren Wortlaut- und teleologische Lesart. -/
+    (Abs. 3) sperrt Art. 6 Abs. 4 jede Rechtswahl nach Art. 14 unter beiden Lesarten (`.ja`);
+    im bilateralen Verweisungsfall des Art. 6 Abs. 2 divergieren Wortlautlesart (`.ja`) und
+    teleologische Lesart (`.nein`, sodass Art. 14 gesondert zu prüfen ist). -/
 theorem art6_4_rechtswahlsperre_und_abs2_divergenz (l : LesartArt6Abs4BeiAbs2) :
-    art6RechtswahlZulaessig l .unlautererWettbewerbMarkt = .nein ∧
-    art6RechtswahlZulaessig l .wettbewerbsbeschraenkung = .nein ∧
-    art6RechtswahlZulaessig .wortlautGesamterArt6 .unlautererWettbewerbBilateral = .nein ∧
-    art6RechtswahlZulaessig .teleologischAusnahmeAbs2 .unlautererWettbewerbBilateral = .ja := by
+    art6Abs4Sperrt l .unlautererWettbewerbMarkt = .ja ∧
+    art6Abs4Sperrt l .wettbewerbsbeschraenkung = .ja ∧
+    art6Abs4Sperrt .wortlautGesamterArt6 .unlautererWettbewerbBilateral = .ja ∧
+    art6Abs4Sperrt .teleologischAusnahmeAbs2 .unlautererWettbewerbBilateral = .nein := by
   cases l <;> decide
 
 /-- Art. 6 Abs. 3 Buchst. b (Mehrbeklagten-Schranke): Klagt der Geschädigte gegen mehrere
@@ -558,14 +592,16 @@ theorem art7_einseitiges_wahlrecht_und_kein_art4_abs2 (u : UmweltFall) (c : Staa
   simp [art7UmweltRecht]
 
 /-- Art. 8 Abs. 1–3: Schutzlandprinzip, Verletzungsort bei nicht geregelten Fragen einheitlicher
-    Unionsschutzrechte sowie absolute Unabdingbarkeit nach Abs. 3. -/
+    Unionsschutzrechte (*Nintendo/BigBen*, C-24/16, C-25/16), unmittelbare Geltung des
+    Unionsrechtsakts bei dort geregelten Fragen (`.unionsrechtsaktUnmittelbar`) sowie absolute
+    Unabdingbarkeit nach Abs. 3. -/
 theorem art8_geistiges_eigentum_beispiele :
     art8GeistigesEigentumRecht (.schutzland (.mitgliedstaat .DE)) = .recht (.mitgliedstaat .DE) ∧
     art8GeistigesEigentumRecht (.schutzland (.drittstaat "JP")) = .recht (.drittstaat "JP") ∧
     art8GeistigesEigentumRecht
       (.einheitlichesUnionsrecht false (.mitgliedstaat .ES)) = .recht (.mitgliedstaat .ES) ∧
     art8GeistigesEigentumRecht
-      (.einheitlichesUnionsrecht true (.mitgliedstaat .ES)) = .offen ∧
+      (.einheitlichesUnionsrecht true (.mitgliedstaat .ES)) = .unionsrechtsaktUnmittelbar ∧
     art8RechtswahlZulaessig = .nein := by
   decide
 
