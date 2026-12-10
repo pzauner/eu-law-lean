@@ -15,7 +15,7 @@ Contributions in German or English are welcome.
 |---|---|---|
 | eIDAS-VO (EU) Nr. 910/2014 | konsolidiert, 18. 10. 2024 | Art. 3 (Auswahl), 5a bis 5f (EUDI-Wallet, Auswahl), 13, 19a, 20, 21, 24 Abs. 2 Buchst. fa und fb, 25, 26, 35, 36, 41 bis 44, 45b, 45i, 45k, 46; dazu NIS-2-RL (EU) 2022/2555 Art. 3, 21, 23, 42 (Streichung von Art. 19) |
 | Gesetz über digitale Märkte (EU) 2022/1925 | ABl. L 265 vom 12. 10. 2022 (nicht geändert) | Art. 2 Nr. 1 und 2, Art. 3 (Schwellenwerte, Benennung, Fristen), Art. 4, Pflichtenkatalog Art. 5 bis 7 mit Einzelregeln zu Art. 5 Abs. 2 und 3, Art. 6 Abs. 3, Art. 7 Abs. 2 und 5, Art. 8 Abs. 2, Art. 17 Abs. 4, Art. 18 Abs. 3, Art. 30, 31 (Obergrenzen) |
-| Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Quelle eingelesen |
+| Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Art. 3, 4 bis 8, 11 bis 35, 37 bis 43 (Adressaten), 52, 74, 76, 92 (Anbieterstufen, Haftung, Schwellenwert und Benennung, Kleinunternehmen, Beschwerde, Sanktionsobergrenzen) |
 
 Als Nächstes geplant: eIDAS (Begriffe, Vertrauensdienste, EUDI-Wallet), DMA (Torwächter,
 Schwellenwerte, Pflichten), DSA (Anbieterstufen, sehr große Plattformen, Meldeverfahren),
