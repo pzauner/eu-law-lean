@@ -30,13 +30,17 @@ Fassungen und Zitierkonvention:
     (`02024R1689-20260727`; ErwG 106 KI-VO als externer Primärbeleg zur extraterritorialen Wirkung).
 
 Zentrale Text- und Systembefunde in diesem Modul:
-* **Art. 1 Abs. 2 vs. Art. 17 Abs. 3 (Unberührtheitsklausel vs. Ausschluss des Art. 14 RL 2000/31/EG):**
+* **Art. 1 Abs. 2 vs. Art. 17 Abs. 3 i. V. m. ErwG 65 (Unberührtheitsklausel vs. Ausschluss des
+  Art. 14 RL 2000/31/EG):**
   Art. 1 Abs. 2 erklärt, dass die Richtlinie „[m]it Ausnahme der in Artikel 24 genannten Fälle“ die
   bestehenden Richtlinien — ausdrücklich einschließlich der **Richtlinie 2000/31/EG** — „unberührt“
   lässt und „in keiner Weise“ beeinträchtigt. Art. 24 ändert jedoch allein RL 96/9/EG und
-  RL 2001/29/EG, während **Art. 17 Abs. 3 UAbs. 1** das Hosting-Privileg des Art. 14 Abs. 1
-  RL 2000/31/EG (ab 17. 2. 2024 umgeleitet auf Art. 6 Abs. 1 DSA nach Art. 89 Abs. 2 VO (EU)
-  2022/2065) für OCSSP-Wiedergabehandlungen ausdrücklich ausschließt (`LesartArt1Abs2VsArt17Abs3`).
+  RL 2001/29/EG, während **Art. 17 Abs. 3 UAbs. 1** (bestätigt durch **ErwG 65**) das
+  Hosting-Privileg des Art. 14 Abs. 1 RL 2000/31/EG (ab 17. 2. 2024 umgeleitet auf Art. 6 Abs. 1
+  DSA nach Art. 89 Abs. 2 VO (EU) 2022/2065) für OCSSP-Wiedergabehandlungen ausdrücklich
+  ausschließt. Materielle Auslegung ist durch Art. 17 Abs. 3 und ErwG 65 geklärt (*lex specialis*);
+  `LesartArt1Abs2VsArt17Abs3.wortlautArt1Abs2NurArt24` dient allein als verworfener
+  Wortlaut-Gegenstand zur formalen Textbefund-Dokumentation.
 * **Art. 3 Abs. 1 vs. Art. 4 Abs. 1 (Computerprogramm-Asymmetrie im TDM-Recht):**
   Art. 4 Abs. 1 (allgemeines TDM mit Opt-out-Vorbehalt) erfasst ausdrücklich auch
   **Art. 4 Abs. 1 Buchst. a und b RL 2009/24/EG** (Computerprogramme). In **Art. 3 Abs. 1**
@@ -44,32 +48,61 @@ Zentrale Text- und Systembefunde in diesem Modul:
   Forschungsorganisationen können sich beim TDM an Computerprogrammen daher nicht auf das
   opt-out-feste Art.-3-Privileg stützen, sondern fallen auf Art. 4 (mit Opt-out und ohne
   Art.-7-Abs.-1-Schutz) zurück.
+* **Art. 4 Abs. 3 i. V. m. ErwG 18 (Sprachfassungsabweichung zur Maschinenlesbarkeit online):**
+  22 von 24 amtlichen Sprachfassungen von **ErwG 18** machen maschinenlesbare Mittel bei online
+  öffentlich zugänglichen Inhalten zur *einzig* angemessenen Form eines TDM-Vorbehalts (etwa **EN**
+  „should **only** be considered appropriate“, **FR** „ne … que“, **IT** „solo“, **NL** „enkel“,
+  **PL** „wyłącznie“); allein **DE** und **LT** lassen das einschränkende „nur“ weg. Zudem nennt
+  ErwG 18 ausdrücklich „Geschäftsbedingungen einer Website oder eines Dienstes“, sodass die
+  Einordnung eines bloßen Fließtext-Vorbehalts in Website-AGB umstritten ist (LG Hamburg vs. OLG
+  Hamburg, Urt. v. 10. 12. 2025, 5 U 104/24 [*LAION*]; Revision BGH I ZR 281/25 anhängig).
 * **Art. 4 Abs. 3 DSM-RL ↔ Art. 53 Abs. 1 Buchst. c KI-VO (AI Act) & ErwG 106 KI-VO:**
   Während das Urheberrecht (Art. 4 Abs. 3 DSM-RL) dem Territorialitätsprinzip unterliegt, verlangt
   Art. 53 Abs. 1 Buchst. c KI-VO von allen Anbietern von GPAI-Modellen (auch Open-Source-Modellen
   ohne systemisches Risiko, vgl. Art. 53 Abs. 2 KI-VO) ab 2. 8. 2025 (bzw. 2. 8. 2027 für Altmodelle
   nach Art. 111 Abs. 3 KI-VO) eine Strategie zur Einhaltung von Art.-4-Abs.-3-Vorbehalten — nach
   ErwG 106 KI-VO unabhängig vom Trainingsort (`LesartAiActTrainingAusserhalbEu`).
-* **Art. 7 Abs. 1 Unabdingbarkeitsgrenze:** Vertragsbestimmungen, die den Ausnahmen der Art. 3, 5
-  und 6 zuwiderlaufen, sind nicht durchsetzbar — **Art. 4** fehlt folgerichtig wegen des
-  Rechtevorbehalts in Art. 4 Abs. 3, und bei **Art. 5** greift die mitgliedstaatliche
-  Lizenzvorrang-Option nach Art. 5 Abs. 2 („Unbeschadet des Artikels 7 Absatz 1“).
+* **Art. 7 Abs. 1 Unabdingbarkeitsgrenze und Art. 5 Abs. 2:** Vertragsbestimmungen, die den
+  Ausnahmen der Art. 3, 5 und 6 zuwiderlaufen, sind zwingend nicht durchsetzbar (`.nein`).
+  **Art. 4** fehlt in Art. 7 Abs. 1 (folgerichtig wegen Art. 4 Abs. 3; ErwG 18 nennt Verträge als
+  Form des Vorbehalts), weshalb das Unionsrecht zur vertraglichen Durchsetzbarkeit schweigt
+  (`.offen`). In **Art. 5 Abs. 2** bewahrt die Formel „Unbeschadet des Artikels 7 Absatz 1“ gerade
+  die Unabdingbarkeit im verbleibenden Anwendungsbereich des Art. 5 Abs. 1 (`.nein`); soweit ein
+  Mitgliedstaat den Lizenzvorrang nach Art. 5 Abs. 2 aktiviert und geeignete Lizenzen leicht
+  verfügbar sind, greift Art. 5 Abs. 1 nicht ein, und die vertragliche Durchsetzbarkeit richtet sich
+  nach nationalem Recht (`.offen`).
 
-Lesarten:
-* `LesartArt1Abs2VsArt17Abs3`:
-  - `lexSpecialisArt17Abs3VerdrangtArt14`: Systematische Lesart — Art. 17 Abs. 3 verdrängt als
-    *lex specialis* Art. 14 Abs. 1 RL 2000/31/EG (heute Art. 6 Abs. 1 DSA), obwohl Art. 1 Abs. 2
-    nur Art. 24 als Ausnahme nennt.
-  - `wortlautArt1Abs2NurArt24`: Strenger Wortlaut des Art. 1 Abs. 2 — deckt den internen
-    Textwiderspruch zu Art. 17 Abs. 3 auf.
+Rechtsprechungsstand & Prüftermine:
+* **OLG Hamburg, Urt. v. 10. 12. 2025, 5 U 104/24 (*LAION*):** Ein TDM-Nutzungsvorbehalt in bloßer
+  natürlicher Sprache genügte bei online veröffentlichten Inhalten nicht den Anforderungen an
+  Maschinenlesbarkeit nach Art. 4 Abs. 3 / § 44b Abs. 3 UrhG.
+* **`Prüftermin` zu Art. 4 Abs. 3 (BGH I ZR 281/25 & EuGH Rs. C-250/25 *Like Company*):**
+  Die Revision gegen OLG Hamburg 5 U 104/24 ist beim BGH unter **I ZR 281/25** anhängig (mündliche
+  Verhandlung am 3. 9. 2026; EuGH-Vorlage möglich). Beim EuGH ist zudem **Rs. C-250/25 (*Like
+  Company*)** anhängig (Schlussanträge vom 3. 11. 2026 ordnen LLM-Training im Regelfall als TDM nach
+  Art. 4 ein). Nach Entscheidung von BGH/EuGH sind `LesartOnlineOptOutArt4Abs3` und die Bewertung
+  von Website-AGB erneut zu prüfen.
+
+Lesarten (und Textbefund-Kontrast):
+* `LesartArt1Abs2VsArt17Abs3` *(Textbefund-Kontrast, keine offene Auslegungslesart)*:
+  - `lexSpecialisArt17Abs3VerdrangtArt14`: **Verbindliche systematische Auslegung** (Art. 17 Abs. 3
+    UAbs. 1 i. V. m. ErwG 65) — Art. 17 Abs. 3 verdrängt als *lex specialis* Art. 14 Abs. 1
+    RL 2000/31/EG (heute Art. 6 Abs. 1 DSA), obwohl Art. 1 Abs. 2 nur Art. 24 als Ausnahme nennt.
+  - `wortlautArt1Abs2NurArt24`: **Durch Art. 17 Abs. 3 UAbs. 1 und ErwG 65 verworfener isolierter
+    Wortlaut-Gegenstand** des Art. 1 Abs. 2 — dient allein der formalen Textbefund-Dokumentation
+    (analog `KlauselRL.LesartBindendeVorschriften.nurZwingendWortlaut`), nicht als offene
+    gleichrangige Auslegungslesart.
 * `LesartOnlineOptOutArt4Abs3`:
-  - `erwg18MaschinenlesbarErforderlich`: Nach ErwG 18 Satz 6 („sollte es als angemessen erachtet
-    werden, einen Rechtsvorbehalt mit maschinenlesbaren Mitteln auszusprechen“) ist bei online
-    öffentlich zugänglichen Inhalten ein nicht-maschinenlesbarer Vorbehalt (z. B. bloßer Fließtext
-    ohne maschinenlesbare Auszeichnung) nicht angemessen.
-  - `wortlautEtwaMaschinenlesbarOffen`: Streng am Wortlaut „etwa mit maschinenlesbaren Mitteln“
-    orientierte Lesart — auch ein anderweitig ausdrücklich erklärter Online-Vorbehalt kann je nach
-    Einzelfall angemessen sein (führt bei bloßem Fließtext zu `.offen`).
+  - `erwg18MaschinenlesbarErforderlich`: Gestützt auf die **22 übrigen amtlichen Sprachfassungen**
+    des ErwG 18 (EN „should **only** be considered appropriate“, FR „ne … que“, IT „solo“,
+    NL „enkel“, PL „wyłącznie“ — gegenüber dem Fehlen von „nur“ in DE und LT) sowie OLG Hamburg
+    5 U 104/24 (*LAION*) ist bei online öffentlich zugänglichen Inhalten ein nicht-maschinenlesbarer
+    Vorbehalt nicht angemessen.
+  - `wortlautEtwaMaschinenlesbarOffen`: Am offenen Wortlaut des Art. 4 Abs. 3 („etwa mit
+    maschinenlesbaren Mitteln“) sowie an der ausdrücklichen Nennung von „Geschäftsbedingungen einer
+    Website“ in ErwG 18 orientierte Gegenposition — ob ein ausdrücklicher Fließtext-Vorbehalt
+    (insbesondere in Website-AGB) angemessen ist, bleibt streitig und einzelfallabhängig (`.offen`;
+    vgl. LG/OLG Hamburg, BGH I ZR 281/25 anhängig).
 * `LesartAiActTrainingAusserhalbEu`:
   - `erwg106ExtraterritorialeCompliancePflicht`: Bei Inverkehrbringen des GPAI-Modells in der Union
     bindet Art. 53 Abs. 1 Buchst. c KI-VO i. V. m. ErwG 106 KI-VO auch Trainingshandlungen außerhalb
@@ -405,6 +438,13 @@ def erwg62_ocssp_zweck : Zitat := zitat "32019L0790" "ErwG 62"
   gelten, deren Hauptzweck es ist, sich an Urheberrechtsverletzungen zu beteiligen oder sie zu \
   erleichtern."
 
+def erwg65_art14_keine_anwendung : Zitat := zitat "32019L0790" "ErwG 65"
+  "Ist ein Diensteanbieter für das Teilen von Online-Inhalten für Handlungen der öffentlichen \
+  Wiedergabe oder der öffentlichen Zugänglichmachung unter den in der vorliegenden Richtlinie \
+  festgelegten Bedingungen verantwortlich, so sollte Artikel 14 Absatz 1 der Richtlinie 2000/31/EG \
+  auf die Verantwortlichkeit gemäß der Bestimmung der vorliegenden Richtlinie über die Nutzung \
+  geschützter Inhalte durch Diensteanbieter für das Teilen von Online-Inhalten keine Anwendung finden."
+
 def aiAct_art53_1_c : Zitat := zitat "02024R1689-20260727" "Art. 53 Abs. 1 Buchst. c"
   "bringen eine Strategie zur Einhaltung des Urheberrechts der Union und damit zusammenhängender \
   Rechte und insbesondere zur Ermittlung und Einhaltung eines gemäß Artikel 4 Absatz 3 der \
@@ -431,15 +471,19 @@ inductive BestehendeRichtlinieArt1Abs2 where
   | verwertungsgesellschaftenRL_2014_26
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zum Spannungsverhältnis zwischen Art. 1 Abs. 2 (Unberührtheit der
-    RL 2000/31/EG „[m]it Ausnahme der in Artikel 24 genannten Fälle“) und Art. 17 Abs. 3 UAbs. 1
-    (Ausschluss des Art. 14 Abs. 1 RL 2000/31/EG für OCSSP). -/
+/-- Textbefund-Kontrast (keine offene Auslegungslesart) zum redaktionellen Widerspruch zwischen
+    Art. 1 Abs. 2 (Unberührtheit der RL 2000/31/EG „[m]it Ausnahme der in Artikel 24 genannten
+    Fälle“) und Art. 17 Abs. 3 UAbs. 1 i. V. m. ErwG 65 (Ausschluss des Art. 14 Abs. 1
+    RL 2000/31/EG für OCSSP). -/
 inductive LesartArt1Abs2VsArt17Abs3 where
-  /-- Systematische *lex-specialis*-Lesart: Art. 17 Abs. 3 verdrängt Art. 14 Abs. 1 RL 2000/31/EG
-      (ab 17. 2. 2024 Art. 6 Abs. 1 DSA) im Anwendungsbereich des Art. 17. -/
+  /-- Verbindliche systematische *lex-specialis*-Auslegung (Art. 17 Abs. 3 UAbs. 1 i. V. m.
+      ErwG 65): Art. 17 Abs. 3 verdrängt Art. 14 Abs. 1 RL 2000/31/EG (ab 17. 2. 2024 Art. 6 Abs. 1
+      DSA) im Anwendungsbereich des Art. 17. -/
   | lexSpecialisArt17Abs3VerdrangtArt14
-  /-- Isolierte Wortlautlesart des Art. 1 Abs. 2: nur Art. 24 (RL 96/9/EG und RL 2001/29/EG)
-      wird als Ausnahme von der Unberührtheit genannt. -/
+  /-- Durch Art. 17 Abs. 3 UAbs. 1 und ErwG 65 verworfener isolierter Wortlaut-Gegenstand des
+      Art. 1 Abs. 2 (nur Art. 24 — also RL 96/9/EG und RL 2001/29/EG — wird als Ausnahme von der
+      Unberührtheit genannt): keine gleichrangige Auslegungslesart, sondern rein dokumentarischer
+      Kontrast für den redaktionellen Textbefund (analog `KlauselRL.LesartBindendeVorschriften`). -/
   | wortlautArt1Abs2NurArt24
 deriving DecidableEq, Repr
 
@@ -713,7 +757,9 @@ inductive OptOutLageArt4Abs3 where
   /-- Online veröffentlichter Inhalt mit maschinenlesbarem Vorbehalt (z. B. robots.txt / TDMRep / Metadaten). -/
   | onlineMaschinenlesbar
   /-- Online veröffentlichter Inhalt mit ausdrücklichem, aber nicht maschinenlesbarem Vorbehalt
-      (z. B. bloßer Fließtext in Website-AGB ohne maschinenlesbare Auszeichnung). -/
+      in natürlicher Sprache (streitiger Grenzfall, insbesondere bei bloßem Fließtext in
+      Website-AGB: ErwG 18 nennt „Geschäftsbedingungen einer Website“ ausdrücklich, vgl.
+      LG Hamburg vs. OLG Hamburg 5 U 104/24 [*LAION*]; BGH I ZR 281/25 anhängig). -/
   | onlineNurFliesstextNichtMaschinenlesbar
   /-- Nicht online veröffentlichter Inhalt mit angemessenem ausdrücklichem Vorbehalt
       (z. B. Vertrag oder einseitige Erklärung, ErwG 18). -/
@@ -723,14 +769,17 @@ inductive OptOutLageArt4Abs3 where
 deriving DecidableEq, Repr
 
 /-- Auslegungslesart zur Maschinenlesbarkeit bei online veröffentlichten Inhalten (Art. 4 Abs. 3
-    vs. ErwG 18). -/
+    vs. ErwG 18 in den 22 übrigen Amtssprachen gegenüber DE/LT). -/
 inductive LesartOnlineOptOutArt4Abs3 where
-  /-- Nach ErwG 18 Satz 6 („sollte es als angemessen erachtet werden, einen Rechtsvorbehalt mit
-      maschinenlesbaren Mitteln auszusprechen“) reicht bloßer nicht-maschinenlesbarer Fließtext
-      online nicht aus. -/
+  /-- Gestützt auf die 22 übrigen Sprachfassungen des ErwG 18 (EN „should **only** be considered
+      appropriate“, FR „ne … que“, IT „solo“, NL „enkel“, PL „wyłącznie“ — gegenüber dem Fehlen
+      von „nur“ in DE und LT) sowie OLG Hamburg, Urt. v. 10. 12. 2025, 5 U 104/24 (*LAION*):
+      ein nicht maschinenlesbarer Vorbehalt in natürlicher Sprache reicht online nicht aus. -/
   | erwg18MaschinenlesbarErforderlich
-  /-- Streng am Wortlaut „etwa mit maschinenlesbaren Mitteln“ orientierte Lesart: nicht
-      maschinenlesbarer Online-Fließtext bleibt wertungsbedürftig (`.offen`). -/
+  /-- Am offenen Wortlaut des Art. 4 Abs. 3 („etwa mit maschinenlesbaren Mitteln“) sowie an der
+      ausdrücklichen Nennung von „Geschäftsbedingungen einer Website“ in ErwG 18 orientierte
+      Lesart: ein nicht maschinenlesbarer Online-Fließtextvorbehalt bleibt streitig und
+      einzelfallabhängig (`.offen`; vgl. LG/OLG Hamburg, BGH I ZR 281/25 anhängig). -/
   | wortlautEtwaMaschinenlesbarOffen
 deriving DecidableEq, Repr
 
@@ -909,18 +958,28 @@ inductive AusnahmeTitelII where
 deriving DecidableEq, Repr
 
 /-- Art. 7 Abs. 1 (i. V. m. Art. 5 Abs. 2): Ist eine der Ausnahme zuwiderlaufende
-    Vertragsbestimmung durchsetzbar?
-    * Für Art. 3 und Art. 6: zwingend `.nein` (nicht durchsetzbar).
-    * Für Art. 5: `.nein`, soweit nicht im Anwendungsbereich eines nationalen Lizenzvorrangs nach
-      Art. 5 Abs. 2 (`lizenzvorrangGreiftArt5Abs2`).
-    * Für Art. 4: `.ja` — Art. 7 Abs. 1 erfasst Art. 4 gerade NICHT! -/
+    Vertragsbestimmung unionsrechtlich durchsetzbar?
+    * Für **Art. 3** und **Art. 6**: zwingend `.nein` (nicht durchsetzbar nach Art. 7 Abs. 1).
+    * Für **Art. 5**: Art. 5 Abs. 2 („Unbeschadet des Artikels 7 Absatz 1“) bewahrt Art. 7 Abs. 1
+      gerade im Anwendungsbereich der Ausnahme — greift kein nationaler Lizenzvorrang (`.nein`),
+      bleibt jede zuwiderlaufende Vertragsklausel zwingend nicht durchsetzbar (`.nein`). Soweit
+      dagegen ein nationaler Lizenzvorrang nach Art. 5 Abs. 2 eingreift (`.ja`) oder ungeklärt ist
+      (`.offen`), tritt die Ausnahme des Art. 5 Abs. 1 zurück und die vertragliche Durchsetzbarkeit
+      richtet sich nach nationalem Recht (`.offen`).
+    * Für **Art. 4**: `.offen` — Art. 7 Abs. 1 erfasst Art. 4 nicht (folgerichtig wegen Art. 4
+      Abs. 3; ErwG 18 nennt Verträge als Form des Vorbehalts); das Unionsrecht ordnet weder
+      Unwirksamkeit noch zwingende Durchsetzbarkeit an, sodass nationales Vertragsrecht maßgeblich
+      bleibt. -/
 def entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 (a : AusnahmeTitelII)
     (lizenzvorrangGreiftArt5Abs2 : Ergebnis) : Ergebnis :=
   match a with
   | .art3ForschungsTdm => .nein
   | .art6KulturerbeErhaltung => .nein
-  | .art5Unterricht => lizenzvorrangGreiftArt5Abs2
-  | .art4AllgemeinesTdm => .ja
+  | .art5Unterricht =>
+    match lizenzvorrangGreiftArt5Abs2 with
+    | .nein => .nein
+    | .ja | .offen => .offen
+  | .art4AllgemeinesTdm => .offen
 
 /-! ## Art. 26, Art. 27, Art. 29, Art. 30, Art. 31: Zeitliche Geltung und Stichtage -/
 
@@ -964,10 +1023,12 @@ def gesamtbewertungZulaessigArt30 (stichtag : DatumZahl) : Bool :=
 
 /-! ## Beweise, konstruktive Zeugen, Grenzfälle und Cross-Act-Theoreme -/
 
-/-- **Art. 1 Abs. 2 vs. Art. 17 Abs. 3 (Textwiderspruch zur E-Commerce-RL 2000/31/EG):**
-    Die beiden Lesarten divergieren exakt bei der RL 2000/31/EG im OCSSP-Kontext des Art. 17,
-    während für RL 96/9/EG und RL 2001/29/EG (geändert durch Art. 24) sowie für die übrigen
-    Richtlinien (etwa RL 2009/24/EG) beide Lesarten übereinstimmen. -/
+/-- **Art. 1 Abs. 2 vs. Art. 17 Abs. 3 i. V. m. ErwG 65 (Textbefund zur E-Commerce-RL 2000/31/EG):**
+    Die verbindliche systematische Auslegung (`.lexSpecialisArt17Abs3VerdrangtArt14`, bestätigt durch
+    ErwG 65) und der verworfene isolierte Wortlaut-Gegenstand des Art. 1 Abs. 2
+    (`.wortlautArt1Abs2NurArt24`) divergieren exakt bei der RL 2000/31/EG im OCSSP-Kontext des
+    Art. 17, während für RL 96/9/EG und RL 2001/29/EG (geändert durch Art. 24) sowie für die
+    übrigen Richtlinien (etwa RL 2009/24/EG) beide Seiten übereinstimmen. -/
 theorem art1_2_vs_art17_3_lesart_divergenz :
     bleibtUnberuehrtArt1Abs2 .wortlautArt1Abs2NurArt24 .ecommerceRL_2000_31 true = .ja ∧
     bleibtUnberuehrtArt1Abs2 .lexSpecialisArt17Abs3VerdrangtArt14 .ecommerceRL_2000_31 true = .nein ∧
@@ -1010,12 +1071,14 @@ theorem art2_4_presseveroeffentlichung_zeugen :
   decide
 
 /-- **Art. 2 Nr. 5–6 (Cross-Act-Brücke zu `EuLawLean.ECommerce` und `EuLawLean.DSA`):**
-    1. Ein kommerzielles Videoportal ist sowohl Dienst der Informationsgesellschaft (E-Commerce),
-       Online-Plattform (DSA Art. 3 Buchst. i) als auch OCSSP (DSM Art. 2 Nr. 6).
-    2. **Formale Begriffsdivergenz DSM vs. DSA:** Ein Online-Marktplatz, eine
-       Open-Source-Software-Plattform und eine nicht gewinnorientierte Online-Enzyklopädie
-       erfüllen den DSA-Online-Plattform-Begriff (`DSA.istOnlinePlattform = .ja`), sind aber
-       durch Art. 2 Nr. 6 UAbs. 2 DSM-RL zwingend vom OCSSP-Begriff ausgenommen (`.nein`)!
+    1. Ein kommerzielles Videoportal ist Dienst der Informationsgesellschaft (E-Commerce) und OCSSP
+       (DSM Art. 2 Nr. 6); als DSA-Referenzbeleg wird für `DSA.sozialesNetzwerk`
+       `DSA.istOnlinePlattform = .ja` nachgewiesen.
+    2. Die ausdrückliche Negativliste des Art. 2 Nr. 6 UAbs. 2 DSM-RL (Online-Marktplatz,
+       Open-Source-Software-Plattform, nicht gewinnorientierte Online-Enzyklopädie) schließt die
+       OCSSP-Eigenschaft zwingend aus (`.nein`), selbst wenn alle positiven OCSSP-Merkmale des
+       Art. 2 Nr. 6 UAbs. 1 erfüllt sind (bewusste bereichsspezifische Abgrenzung gegenüber dem
+       allgemeinen Hosting- und Plattformbegriff des DSA).
     3. Bei ungeklärter „großer Menge“ liefert Art. 2 Nr. 6 ehrlich `.offen`. -/
 theorem art2_5_6_cross_act_ecommerce_und_dsa_divergenz :
     let onlineDienst : ECommerce.InformationsgesellschaftsDienstLage :=
@@ -1085,10 +1148,14 @@ theorem art3_vs_art4_software_vs_infosoc_forschungs_tdm :
       forschungSoftware allgemeinSoftwareMitOptOut = .nein := by
   decide
 
-/-- **Art. 4 Abs. 3 Lesart-Divergenz zur Maschinenlesbarkeit bei Online-Inhalten (Fließtext-AGB):**
-    Bei einem online veröffentlichten Werk mit bloßem nicht-maschinenlesbarem Textvorbehalt
-    lässt die ErwG-18-Lesart das TDM nach Art. 4 zu (`.ja`), während die reine Wortlautlesart
-    („etwa mit maschinenlesbaren Mitteln“) die Angemessenheit offen hält (`.offen`). -/
+/-- **Art. 4 Abs. 3 Lesart-Divergenz zur Maschinenlesbarkeit bei Online-Inhalten (streitiger
+    Fließtext-Fall, vgl. ErwG 18 in 22 Amtssprachen vs. DE/LT & OLG Hamburg 5 U 104/24):**
+    Bei einem online veröffentlichten Werk mit bloßem nicht-maschinenlesbarem Vorbehalt in
+    natürlicher Sprache (streitiger Grenzfall bei Website-AGB; BGH I ZR 281/25 anhängig) lässt die
+    an den 22 Mehrheitsfassungen von ErwG 18 („only“ / „ne … que“ / „solo“ / „enkel“ / „wyłącznie“)
+    und OLG Hamburg 5 U 104/24 ausgerichtete Lesart das TDM nach Art. 4 zu (`.ja`), während die am
+    offenen Art.-4-Abs.-3-Wortlaut („etwa mit maschinenlesbaren Mitteln“) und der Nennung von
+    Website-AGB in ErwG 18 orientierte Lesart die Angemessenheit offen hält (`.offen`). -/
 theorem art4_3_online_optout_lesart_divergenz :
     let fallFliesstext : TdmArt4Lage :=
       ⟨.infosocVervielfaeltigung_2001_29_2, ⟨.ja, .ja⟩, .ja,
@@ -1138,8 +1205,10 @@ theorem cross_act_art4_3_dsm_vs_ai_act_art53_1_c :
       Lizenzvorrang sperrt nur bei tatsächlich leicht verfügbaren Lizenzen.
     * Art. 6: Erhaltungskopie für dauerhafte Sammlung eines Museums greift (`.ja`), private
       nicht-öffentliche Sammlung scheitert (`.nein`).
-    * Art. 7 Abs. 1: Vertragsbestimmungen gegen Art. 3 und Art. 6 sind nie durchsetzbar (`.nein`),
-      Vertragsbestimmungen gegen Art. 4 dagegen schon (`.ja`)! -/
+    * Art. 7 Abs. 1: Vertragsbestimmungen gegen Art. 3, Art. 5 (soweit kein nationaler
+      Lizenzvorrang nach Art. 5 Abs. 2 greift) und Art. 6 sind zwingend nicht durchsetzbar
+      (`.nein`); im Bereich eines nationalen Lizenzvorrangs nach Art. 5 Abs. 2 sowie für Art. 4
+      schweigt das Unionsrecht zur vertraglichen Durchsetzbarkeit (`.offen`). -/
 theorem art5_art6_art7_beispiele_und_unabdingbarkeit :
     let kursInLernplattform : UnterrichtsNutzungArt5Lage := {
       betroffenesRecht := .infosocOeffentlicheWiedergabe_2001_29_3
@@ -1171,8 +1240,8 @@ theorem art5_art6_art7_beispiele_und_unabdingbarkeit :
     entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art3ForschungsTdm .nein = .nein ∧
     entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art6KulturerbeErhaltung .nein = .nein ∧
     entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art5Unterricht .nein = .nein ∧
-    entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art5Unterricht .ja = .ja ∧
-    entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art4AllgemeinesTdm .nein = .ja := by
+    entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art5Unterricht .ja = .offen ∧
+    entgegenstehendeVertragsklauselDurchsetzbarArt7Abs1 .art4AllgemeinesTdm .nein = .offen := by
   decide
 
 /-- **Art. 26, Art. 27, Art. 29 und Art. 30: Beidseitige Stichtagsgrenzen.**

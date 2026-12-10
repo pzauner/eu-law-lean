@@ -22,62 +22,76 @@ Fassungen und Zitierkonvention:
 Zentrale Text-, Sprach- und Systembefunde in diesem Modul:
 * **Sprachfassungsabweichung (`S` & `G`) in Art. 17 Abs. 6 UAbs. 1 und Art. 30 Abs. 1 UAbs. 2
   (10-Mio.-EUR-Umsatzschwelle für neue OCSSP):**
-  - Die **deutsche Fassung** (`02019L0790-20190517`) setzt in Art. 17 Abs. 6 UAbs. 1 und Art. 30
-    Abs. 1 UAbs. 2 die Grenze inklusiv bei **„10 Mio. EUR nicht übersteigt“** (`≤ 10_000_000` EUR),
-    spricht in ihrem eigenen **ErwG 66** (`32019L0790`) jedoch von **„weniger als 10 Mio. EUR“**!
-  - Die übrigen verbindlichen Sprachfassungen (**EN** „below EUR 10 million“ / „less than EUR 10
-    million“, **FR** „inférieur à 10 millions d'euros“, **IT** „inferiore a 10 milioni di EUR“,
-    **NL** „minder dan 10 miljoen EUR“) normieren durchgängig eine strikte Grenze (`< 10_000_000`
-    EUR). Bei exakt `10_000_000` EUR Jahresumsatz divergieren DE-Operativtext und EN/FR/ErwG 66
-    (`LesartUmsatzschwelleArt17Abs6`)!
-* **Kalenderjahres-Schutzfristensprung (`G`) in Art. 15 Abs. 4 UAbs. 1 (364-Tage-Cliff):**
-  Weil die zweijährige Schutzdauer ab dem **1. Januar des auf die Veröffentlichung folgenden
-  Jahres** läuft, genießt eine am `31. 12. 2021` veröffentlichte Presseveröffentlichung Schutz bis
-  `31. 12. 2023` (2 Jahre + 1 Tag), eine einen Tag später am `1. 1. 2022` erschienene hingegen bis
-  `31. 12. 2024` (3 volle Jahre — 364 Tage längerer Schutz!).
+  - **21 von 24 amtlichen Sprachfassungen** (EN „below EUR 10 million“ / „less than EUR 10
+    million“, FR „inférieur à 10 millions d'euros“, IT „inferiore a 10 milioni di EUR“, NL „minder
+    dan 10 miljoen EUR“ sowie ES, PT, BG, CS, DA, EL, ET, FI, GA, HR, HU, LT, LV, MT, RO, SL, SV)
+    normieren durchgängig eine strikte Grenze (`< 10_000_000` EUR) in Art. 17 Abs. 6 UAbs. 1,
+    Art. 30 Abs. 1 UAbs. 2 und ErwG 66.
+  - **DE und PL** sind im operativen Text durchgängig inklusiv (`≤ 10_000_000` EUR): DE nennt in
+    Art. 17 Abs. 6 UAbs. 1 und Art. 30 Abs. 1 UAbs. 2 „10 Mio. EUR nicht übersteigt“, spricht in
+    seinem eigenen **ErwG 66** (`32019L0790`) jedoch von „weniger als 10 Mio. EUR“ (`<`); PL ist
+    durchgängig inklusiv („nie przekracza“ / „nie przekraczają“ auch in ErwG 66).
+  - **SK** ist uneinheitlich: in Art. 17 Abs. 6 UAbs. 1 und ErwG 66 strikt `<` („nižší ako“), in
+    Art. 30 Abs. 1 UAbs. 2 dagegen inklusiv `≤` („nepresahuje“).
+  - **KMU-Empfehlung 2003/361/EG (AK-4):** Die in Art. 17 Abs. 6 UAbs. 1 ausdrücklich in Bezug
+    genommene Empfehlung 2003/361/EG der Kommission definiert das kleine Unternehmen in Anhang
+    Art. 2 Abs. 2 selbst inklusiv (EN „does not exceed EUR 10 million“, DE „10 Mio. EUR nicht
+    übersteigt“). DE und PL folgen damit dem Wortlaut der KMU-Empfehlung, weichen aber von der
+    21-Sprachen-Mehrheit und (in DE) vom eigenen ErwG 66 ab (`LesartUmsatzschwelleArt17Abs6`).
+* **Kalenderjahres-Schutzfrist in Art. 15 Abs. 4 UAbs. 1 (365-Tage-Differenz wegen Schaltjahr 2024):**
+  Weil die zweijährige Schutzdauer nach urheberrechtlicher Standard-Berechnungstechnik (analog
+  Art. 8 RL 2006/116/EG) ab dem **1. Januar des auf die Veröffentlichung folgenden Jahres** läuft,
+  dauert der Schutz bei Veröffentlichung am `31. 12. 2021` bis `31. 12. 2023` (**731 Tage** = 2 Jahre
+  + 1 Tag), bei Veröffentlichung am `1. 1. 2022` bis `31. 12. 2024` (**1096 Tage** inkl. Schaltjahr
+  2024) — eine Differenz von exakt **365 Tagen**. Für Nutzungen im Umsetzungsfenster vor dem
+  `7. 6. 2021` koordiniert das Modell Art. 15 Abs. 4 mit Art. 26 Abs. 1–2 und Art. 29 Abs. 1
+  (`.offen`, nie fälschlich `.ja`).
 * **Sprach- und Textdetails in Art. 15 und Art. 17:**
   - In DE lautet Art. 15 Abs. 1 UAbs. 4 „sehr kurze **Auszüge**“, ErwG 58 dagegen „sehr kurze
     **Abschnitte**“ (EN einheitlich „very short extracts“, FR einheitlich „très courts extraits“).
   - In Art. 17 Abs. 3 UAbs. 1 verweist DE auf „den in **diesem Artikel** festgelegten Bedingungen“,
-    während EN („laid down in **this Directive**“) und FR („fixées par **la présente directive**“)
-    auf die gesamte Richtlinie verweisen (ohne materielle Abweichung).
+    während EN („laid down in **this Directive**“), FR („fixées par **la présente directive**“) und
+    IT auf die gesamte Richtlinie verweisen (ohne materielle Abweichung).
   - Art. 17 Abs. 3 zitiert weiterhin den zum 17. 2. 2024 durch Art. 89 Abs. 1 DSA gestrichenen
     **Art. 14 Abs. 1 RL 2000/31/EG** — rechtlich aufgefangen durch Art. 89 Abs. 2 DSA (Umleitung
     auf Art. 6 Abs. 1 DSA) und Art. 2 Abs. 4 Buchst. b DSA (Unberührtheit der RL (EU) 2019/790).
-* **Normspannung Art. 17 Abs. 4 Buchst. b–c vs. Art. 17 Abs. 7–8 & EuGH *Polen / Parlament und Rat*
-  (Rs. C-401/19, Urt. v. 26. 4. 2022):**
-  Der EuGH hat Art. 17 Abs. 4 Buchst. b und c a. E. nur unter streng grundrechtskonformer
-  Auslegung (Art. 11 Charta) für gültig erklärt: Ein automatisches Vorab-Filtersystem, das
-  rechtmäßige Nutzungen (insbesondere Zitat, Kritik, Rezension, Karikatur, Parodie, Pastiche nach
-  Art. 17 Abs. 7) nicht zuverlässig von rechtswidrigen Inhalten unterscheiden kann, darf nicht zur
-  Blockierung eingesetzt werden (`LesartFilterSpannungArt17`).
+
+Rechtsprechungsstand & Prüftermine:
+* **EuGH, Urt. v. 26. 4. 2022, Rs. C-401/19 (*Polen / Parlament und Rat*):** Der EuGH hat Art. 17
+  Abs. 4 Buchst. b und c a. E. unter streng grundrechtskonformer Begrenzung durch Art. 17 Abs. 7–8
+  und Art. 11 Charta für gültig erklärt: Ein automatisches Vorab-Filtersystem, das rechtmäßige
+  Nutzungen (insbesondere Zitat, Kritik, Rezension, Karikatur, Parodie, Pastiche nach Art. 17
+  Abs. 7) nicht zuverlässig von rechtswidrigen Inhalten unterscheiden kann, darf nicht zur
+  Ex-ante-Sperrung eingesetzt werden (geklärt, daher unmittelbar als geltendes Recht ohne
+  gegenläufige Lesart modelliert).
+* **EuGH, Urt. v. 12. 5. 2026 (Große Kammer), Rs. C-797/23 (*Meta / AGCOM*):** Art. 15 gewährt
+  Presseverlagen ein Ausschließlichkeitsrecht mit weitem mitgliedstaatlichem Umsetzungsspielraum.
+* **`Prüftermin` zu Art. 15 (EuGH Rs. C-250/25 *Like Company*):** Anhängig; die Schlussanträge vom
+  3. 11. 2026 ordnen RAG-Nutzungen von Presseveröffentlichungen als Online-Nutzung nach Art. 15
+  Abs. 1 ein (und das LLM-Training im Regelfall als TDM). Nach dem Urteil des EuGH ist die
+  Abgrenzung zu KI- und RAG-Nutzungen in Art. 15 erneut zu prüfen.
 
 Lesarten:
 * `LesartSehrKurzeAuszuegeArt15`:
   - `teleologischErwg58Wirksamkeit`: Ein kurzer Auszug fällt unter den Ausschluss des Art. 15
     Abs. 1 UAbs. 4, solange er die Wirksamkeit des Verlegerrechts / die Investitionsamortisation
     (ErwG 58) nicht beeinträchtigt (im Zweifel `.offen`).
-  - `engNurEinzelneWoerterUndMinischnipsel`: Enge Auslegung — nur einzelne Wörter oder eindeutig
-    unwesentliche Minischnipsel sind ausgeschlossen; jeder darüber hinausgehende Textauszug löst
-    Art. 15 Abs. 1 aus.
+  - `engWirksamkeitsSchutz`: Enge Auslegung — nur bloße einzelne Wörter sind sicher ausgenommen;
+    auch wenn eine Beeinträchtigung der Wirksamkeit nach ErwG 58 verneint wird, bleibt die
+    Abgrenzung eines über einzelne Wörter hinausgehenden Auszugs offen (`.offen`).
 * `LesartUmsatzschwelleArt17Abs6`:
-  - `deWortlautNichtUebersteigt`: Deutscher Operativwortlaut (`≤ 10_000_000` EUR).
-  - `enFrUnter10Mio`: EN/FR/IT/NL-Operativwortlaut und DE-ErwG 66 (`< 10_000_000` EUR).
-* `LesartFilterSpannungArt17`:
-  - `eughC401_19Grundrechtskonform`: Grundrechtskonforme Auslegung nach EuGH Rs. C-401/19 —
-    Art. 17 Abs. 7 und Abs. 8 begrenzen Art. 17 Abs. 4 Buchst. b und c; ein ungenauer Filter darf
-    rechtmäßige Inhalte (z. B. Parodie/Zitat) nicht ex ante sperren, und das Unterlassen einer
-    überblockierenden Filterung begründet keine Haftung nach Abs. 4.
-  - `striktWortlautVorabFilter`: Isolierte Wortlautlesart des Art. 17 Abs. 4 Buchst. b ohne
-    Vorrang-Korrektur durch Art. 17 Abs. 7 — macht die echte Normkollision formal sichtbar.
+  - `deWortlautNichtUebersteigt`: Inklusiver Operativwortlaut in **DE und PL** (sowie SK in Art. 30
+    Abs. 1; vgl. KMU-Empfehlung 2003/361/EG Anhang Art. 2 Abs. 2): `≤ 10_000_000` EUR.
+  - `enFrUnter10Mio`: Strikter Operativwortlaut in **21 von 24 Amtssprachen** (u. a. EN, FR, IT,
+    NL; sowie SK in Art. 17 Abs. 6) und DE-ErwG 66: `< 10_000_000` EUR.
 
 Modelliert:
 * **Art. 15 Abs. 1–5:** Presseverleger-Leistungsschutzrecht (Sitz in Mitgliedstaat, Online-Nutzung
   durch Dienst der Informationsgesellschaft, Ausschlüsse für private/nicht-kommerzielle
   Einzelnutzung, Hyperlinks, reine Fakten und einzelne Wörter / sehr kurze Auszüge mit `Lesart`,
   Nicht-Beeinträchtigungsregeln gegenüber Urhebern, Drittlizenznehmern und Gemeinfreiheit nach
-  Abs. 2, 2-Jahres-Frist ab 1. Januar des Folgejahres + Stichtag 6. 6. 2019 nach Abs. 4,
-  angemessene Urheberbeteiligung nach Abs. 5).
+  Abs. 2, 2-Jahres-Frist ab 1. Januar des Folgejahres + Stichtag 6. 6. 2019 nach Abs. 4 in
+  Koordination mit Art. 26 Abs. 1–2 und Art. 29 Abs. 1, angemessene Urheberbeteiligung nach Abs. 5).
 * **Art. 17 Abs. 1–2:** Öffentliche Wiedergabe durch OCSSP und Erlaubniserstreckung auf
   nicht-gewerbliche oder nicht-erhebliche Einnahmen erzielende Nutzerhandlungen (exaktes „oder“).
 * **Art. 17 Abs. 3:** Ausschluss des Art. 14 Abs. 1 RL 2000/31/EG / Art. 6 Abs. 1 DSA im
@@ -87,10 +101,10 @@ Modelliert:
   Berücksichtigung von Verhältnismäßigkeit (Abs. 5), ErwG 62 (Piraterie-Ausschluss) und ErwG 66
   (Bereitstellung einschlägiger Informationen durch Rechteinhaber).
 * **Art. 17 Abs. 6:** Startup-Sonderregime (`< 3` Jahre / `< 36` Monate, `10 Mio. EUR` mit
-  DE-vs.-EN/FR-`Lesart`, Zusatzpflicht Notice-and-Staydown ab `> 5 Mio.` monatlichen Besuchern
-  ohne proaktive Abs.-4-Buchst.-b-Pflicht, Umgehungssperre nach ErwG 67).
+  DE/PL-vs.-21-Sprachen-`Lesart`, Zusatzpflicht Notice-and-Staydown ab `> 5 Mio.` monatlichen
+  Besuchern ohne proaktive Abs.-4-Buchst.-b-Pflicht, Umgehungssperre nach ErwG 67).
 * **Art. 17 Abs. 7–8:** Zwingende Nutzer-Schranken (Zitat, Kritik, Rezension, Karikatur, Parodie,
-  Pastiche), Verbot allgemeiner Überwachungspflichten und EuGH-C-401/19-Filterspannung.
+  Pastiche), Verbot allgemeiner Überwachungspflichten und grundrechtskonforme EuGH-C-401/19-Filtergrenze.
 * **Art. 17 Abs. 9:** Beschwerde- und Rechtsbehelfsverfahren mit menschlicher Überprüfung,
   außergerichtlicher Beilegung, Gerichtszugang, Datenschutzbindung und AGB-Informationspflicht.
 
@@ -336,14 +350,25 @@ def jahrAusDatum (d : DatumZahl) : Nat := d / 10000
 def schutzEndeDatumArt15Abs4 (veroeffentlichungsJahr : Nat) : DatumZahl :=
   (veroeffentlichungsJahr + 2) * 10000 + 1231
 
-/-- Art. 15 Abs. 4: Ist die Presseveröffentlichung am `nutzungsDatum` zeitlich geschützt?
-    * Erstmalige Veröffentlichung `< 20190606` → `false` (Rückwirkungsausnahme UAbs. 2).
-    * Nutzung vor erstmaliger Veröffentlichung → `false`.
-    * Sonst geschützt, solange `nutzungsDatum ≤ schutzEndeDatumArt15Abs4 (jahrAusDatum erstVeroeffentlichung)`. -/
-def zeitlichGeschuetztArt15Abs4 (erstVeroeffentlichung : DatumZahl) (nutzungsDatum : DatumZahl) : Bool :=
-  erstVeroeffentlichung ≥ stichtagArt15Abs4Rueckwirkung &&
-  nutzungsDatum ≥ erstVeroeffentlichung &&
-  nutzungsDatum ≤ schutzEndeDatumArt15Abs4 (jahrAusDatum erstVeroeffentlichung)
+/-- Art. 15 Abs. 4 i. V. m. Art. 26 Abs. 1–2 und Art. 29 Abs. 1: Ist die Presseveröffentlichung
+    am `nutzungsDatum` zeitlich geschützt?
+    * Erstmalige Veröffentlichung `< 20190606` → `.nein` (Rückwirkungsausnahme Art. 15 Abs. 4 UAbs. 2).
+    * Nutzung vor erstmaliger Veröffentlichung oder nach Ablauf des 31. 12. des übernächsten
+      Kalenderjahres → `.nein`.
+    * Nutzung im Umsetzungsfenster vor dem `7. 6. 2021` (`nutzungsDatum < stichtagUmsetzungArt29`):
+      Nach Art. 26 Abs. 2 bleiben Handlungen vor dem `7. 6. 2021` unionsrechtlich unberührt
+      (`zeitlichAnwendbarArt26 .ja nutzungsDatum = .nein`); ob ein Mitgliedstaat die Richtlinie
+      bereits vorzeitig national umgesetzt hat (Art. 29 Abs. 1), hängt vom nationalen Recht ab →
+      `.offen` (niemals fälschlich `.ja`).
+    * Nutzung ab dem `7. 6. 2021` innerhalb der 2-Jahres-Frist → Koordination mit
+      `zeitlichAnwendbarArt26 .ja nutzungsDatum` (`.ja`). -/
+def zeitlichGeschuetztArt15Abs4 (erstVeroeffentlichung : DatumZahl)
+    (nutzungsDatum : DatumZahl) : Ergebnis :=
+  if erstVeroeffentlichung < stichtagArt15Abs4Rueckwirkung then .nein
+  else if nutzungsDatum < erstVeroeffentlichung then .nein
+  else if nutzungsDatum > schutzEndeDatumArt15Abs4 (jahrAusDatum erstVeroeffentlichung) then .nein
+  else if nutzungsDatum < stichtagUmsetzungArt29 then .offen
+  else zeitlichAnwendbarArt26 .ja nutzungsDatum
 
 /-- Sachverhalt für die Prüfung des Presseverleger-Leistungsschutzrechts nach Art. 15 Abs. 1 & 4. -/
 structure PresseNutzungArt15Lage where
@@ -369,12 +394,11 @@ structure PresseNutzungArt15Lage where
   schrankeNachArt15Abs3Greift : Ergebnis
 deriving Repr
 
-/-- Art. 15 Abs. 1, 3 und 4: Greift das Presseverleger-Leistungsschutzrecht für die konkrete
-    Online-Nutzung? -/
+/-- Art. 15 Abs. 1, 3 und 4 i. V. m. Art. 26 Abs. 1–2 und Art. 29 Abs. 1: Greift das
+    Presseverleger-Leistungsschutzrecht für die konkrete Online-Nutzung? -/
 def presseverlegerRechtGreiftArt15 (lesart : LesartSehrKurzeAuszuegeArt15)
     (l : PresseNutzungArt15Lage) : Ergebnis :=
   if !l.verlagMitSitzInMitgliedstaat then .nein
-  else if !zeitlichGeschuetztArt15Abs4 l.erstVeroeffentlichungDatum l.nutzungsDatum then .nein
   else
     let nutzungsArtErfasst : Ergebnis :=
       match l.nutzungsArt with
@@ -389,6 +413,7 @@ def presseverlegerRechtGreiftArt15 (lesart : LesartSehrKurzeAuszuegeArt15)
           | .nein => .offen
           | .offen => .offen
     ergebnisAlle [
+      zeitlichGeschuetztArt15Abs4 l.erstVeroeffentlichungDatum l.nutzungsDatum,
       istPresseveroeffentlichungArt2Nr4 l.presseveroeffentlichung,
       l.onlineNutzungDurchIssAnbieter,
       ergebnisNicht l.privateOderNichtKommerzielleEinzelnutzung,
@@ -458,12 +483,17 @@ def hostingPrivilegFuerOcsspArt17Abs3 (datum : DatumZahl) (imAnwendungsbereichAr
 /-! ### Art. 17 Abs. 4–6: Regelregime, Verhältnismäßigkeit und Startup-Sonderregime -/
 
 /-- Auslegungslesart zur 10-Mio.-EUR-Jahresumsatzschwelle des Art. 17 Abs. 6 UAbs. 1 (und Art. 30
-    Abs. 1 UAbs. 2) — echte Sprachfassungsabweichung DE vs. EN/FR/IT/NL und DE-ErwG 66! -/
+    Abs. 1 UAbs. 2) — Sprachfassungsabweichung: 21 von 24 Amtssprachen sind durchgängig strikt `<`
+    (SK in Art. 17 Abs. 6 `<`, in Art. 30 Abs. 1 `≤`), während DE und PL durchgängig inklusiv `≤`
+    formulieren (in DE im Widerspruch zum eigenen ErwG 66 „weniger als 10 Mio. EUR“, aber im
+    Einklang mit Anhang Art. 2 Abs. 2 der KMU-Empfehlung 2003/361/EG „does not exceed EUR 10 million“). -/
 inductive LesartUmsatzschwelleArt17Abs6 where
-  /-- Deutscher Operativwortlaut (Art. 17 Abs. 6 UAbs. 1 & Art. 30 Abs. 1 UAbs. 2):
-      „10 Mio. EUR nicht übersteigt“ (`≤ 10_000_000` EUR). -/
+  /-- Inklusiver Operativwortlaut in DE („10 Mio. EUR nicht übersteigt“) und PL („nie przekracza“;
+      sowie SK in Art. 30 Abs. 1; entspricht KMU-Empfehlung 2003/361/EG Anhang Art. 2 Abs. 2):
+      `≤ 10_000_000` EUR. -/
   | deWortlautNichtUebersteigt
-  /-- EN („below EUR 10 million“), FR („inférieur à 10 millions d'euros“), IT/NL sowie DE-ErwG 66
+  /-- Strikter Operativwortlaut in 21 von 24 Amtssprachen (u. a. EN „below EUR 10 million“, FR
+      „inférieur à 10 millions d'euros“, IT, NL; sowie SK in Art. 17 Abs. 6) und DE-ErwG 66
       („weniger als 10 Mio. EUR“): strikt `< 10_000_000` EUR. -/
   | enFrUnter10Mio
 deriving DecidableEq, Repr
@@ -608,40 +638,24 @@ def istRechtmaessigerUploadArt17Abs7 : NutzerUploadStatusArt17Abs7 → Ergebnis
   | .rechtswidrigerUpload => .nein
   | .ungeklaert => .offen
 
-/-- Lesart zur Grundrechts- und Filterspannung zwischen Art. 17 Abs. 4 Buchst. b/c und Art. 17
-    Abs. 7–8 (EuGH Rs. C-401/19, *Polen / Parlament und Rat*, Urt. v. 26. 4. 2022). -/
-inductive LesartFilterSpannungArt17 where
-  /-- Grundrechtskonforme Auslegung nach EuGH Rs. C-401/19 (Rn. 85–90): Ein automatisches
-      Vorab-Filtersystem, das rechtmäßige von rechtswidrigen Inhalten nicht zuverlässig trennen
-      kann, darf nicht zur Ex-ante-Sperrung eingesetzt werden; Art. 17 Abs. 7 & Art. 11 Charta
-      begrenzen die Vorab-Filterpflicht des Art. 17 Abs. 4 Buchst. b zwingend. -/
-  | eughC401_19Grundrechtskonform
-  /-- Isolierte Wortlautlesart des Art. 17 Abs. 4 Buchst. b ohne Vorrangbegrenzung durch Art. 17
-      Abs. 7 (verlangt Ex-ante-Sperrung auch bei ungenauem Filter → Kollision mit Art. 17 Abs. 7). -/
-  | striktWortlautVorabFilter
-deriving DecidableEq, Repr
-
-/-- Art. 17 Abs. 4 Buchst. b vs. Art. 17 Abs. 7–8: Ist eine automatisierte Ex-ante-Filterung /
-    Vorab-Sperrung eines hochgeladenen Inhalts zulässig bzw. unionsrechtlich geschuldet?
-    * Ein allgemeines Überwachungssystem (Art. 17 Abs. 8) ist unter beiden Lesarten unzulässig (`.nein`).
-    * Unter `.eughC401_19Grundrechtskonform` darf ein Filter, der rechtmäßige Nutzungen (z. B.
-      Parodie/Zitat) nicht zuverlässig von Rechtsverletzungen trennen kann (`filterTrenntZuverlaessig = .nein`),
-      **nicht** ex ante sperren (`.nein`), und ein als rechtmäßig erkannter Upload darf nie gesperrt werden. -/
-def automatischeExAnteSperrungZulaessigArt17 (lesart : LesartFilterSpannungArt17)
+/-- Art. 17 Abs. 4 Buchst. b i. V. m. Art. 17 Abs. 7–8 und EuGH Rs. C-401/19 (*Polen / Parlament
+    und Rat*, Urt. v. 26. 4. 2022, Rn. 85–90): Ist eine automatisierte Ex-ante-Sperrung eines
+    hochgeladenen Inhalts unionsrechtlich zulässig?
+    * Ein allgemeines Überwachungssystem (Art. 17 Abs. 8) ist stets unzulässig (`.nein`).
+    * Nach geklärter EuGH-Rechtsprechung (Rs. C-401/19) begrenzen Art. 17 Abs. 7 und Art. 11 Charta
+      die Vorab-Filterpflicht des Art. 17 Abs. 4 Buchst. b zwingend: Ein Filter, der rechtmäßige
+      Nutzungen (z. B. Parodie/Zitat) nicht zuverlässig von Rechtsverletzungen trennen kann
+      (`filterTrenntZuverlaessig = .nein`), darf **nicht** ex ante sperren (`.nein`), und ein als
+      rechtmäßig erkannter Upload darf nie gesperrt werden. -/
+def automatischeExAnteSperrungZulaessigArt17
     (allgemeineUeberwachung : Ergebnis)
     (filterTrenntZuverlaessig : Ergebnis)
     (uploadStatus : NutzerUploadStatusArt17Abs7) : Ergebnis :=
-  let keineAllgUeberwachung := ergebnisNicht allgemeineUeberwachung
-  match lesart with
-  | .eughC401_19Grundrechtskonform =>
-    ergebnisAlle [
-      keineAllgUeberwachung,
-      filterTrenntZuverlaessig,
-      ergebnisNicht (istRechtmaessigerUploadArt17Abs7 uploadStatus)
-    ]
-  | .striktWortlautVorabFilter =>
-    -- Isolierte Betrachtung von Abs. 4 Buchst. b ohne Rücksicht auf Filter-Trennschärfe und Abs. 7:
-    keineAllgUeberwachung
+  ergebnisAlle [
+    ergebnisNicht allgemeineUeberwachung,
+    filterTrenntZuverlaessig,
+    ergebnisNicht (istRechtmaessigerUploadArt17Abs7 uploadStatus)
+  ]
 
 /-! ### Art. 17 Abs. 9: Beschwerde- und Rechtsbehelfsverfahren mit menschlicher Überprüfung -/
 
@@ -678,27 +692,34 @@ def beschwerdeverfahrenKonformArt17Abs9 (l : BeschwerdeverfahrenArt17Abs9Lage) :
 
 /-! ## Beweise, konstruktive Zeugen, Schwellensprünge und Cross-Act-Theoreme -/
 
-/-- **Art. 15 Abs. 4 (364-Tage-Kalenderjahres-Cliff & Stichtag 6. 6. 2019):**
-    * **Stichtagsgrenze 6. 6. 2019 beidseitig:** Veröffentlichung am `20190605` → `false`,
-      Veröffentlichung am `20190606` → `true` (geschützt bis `20211231`).
-    * **364-Tage-Schutzfristensprung zwischen Nachbartagen:**
-      - Am `31. 12. 2021` veröffentlicht: Schutz endet am `31. 12. 2023` (`20240101` → `false`).
+/-- **Art. 15 Abs. 4 i. V. m. Art. 26 Abs. 1–2 und Art. 29 Abs. 1 (Stichtag 6. 6. 2019,
+    Umsetzungsfenster vor 7. 6. 2021 & 365-Tage-Kalenderjahresdifferenz wegen Schaltjahr 2024):**
+    * **Stichtagsgrenze 6. 6. 2019 beidseitig:** Veröffentlichung am `20190605` → `.nein` auch ab
+      `20210607`; Veröffentlichung am `20190606` → im Umsetzungsfenster vor `7. 6. 2021` (z. B.
+      `20200101`, `20210606`) `.offen` (koordiniert mit `zeitlichAnwendbarArt26 .ja 20200101 = .nein`),
+      ab `20210607` bis `20211231` geschützt (`.ja`), ab `20220101` abgelaufen (`.nein`).
+    * **365-Tage-Differenz zwischen Nachbartagen (inkl. Schaltjahr 2024):**
+      - Am `31. 12. 2021` veröffentlicht: Schutz endet am `31. 12. 2023` (**731 Tage**; `20240101` → `.nein`).
       - Einen Tag später am `1. 1. 2022` veröffentlicht: Schutz läuft bis `31. 12. 2024`
-        (`20240101` → `true`, `20241231` → `true`, `20250101` → `false`) — exakt 364 Tage längerer Schutz! -/
-theorem art15_4_stichtag_20190606_und_364_tage_jahreswechsel_cliff :
-    -- Rückwirkungsstichtag 6. 6. 2019 beidseitig:
-    zeitlichGeschuetztArt15Abs4 20190605 20200101 = false ∧
-    zeitlichGeschuetztArt15Abs4 20190606 20200101 = true ∧
-    zeitlichGeschuetztArt15Abs4 20190606 20211231 = true ∧
-    zeitlichGeschuetztArt15Abs4 20190606 20220101 = false ∧
-    -- 364-Tage-Cliff zwischen 31. 12. 2021 und 1. 1. 2022:
+        (**1096 Tage** inkl. Schaltjahr 2024; `20240101` → `.ja`, `20241231` → `.ja`,
+        `20250101` → `.nein`) — exakt **365 Tage** längerer Schutz (`1096 - 731 = 365`). -/
+theorem art15_4_stichtag_20190606_und_365_tage_jahreswechsel_cliff :
+    -- Rückwirkungsstichtag 6. 6. 2019 & Koordination mit Art. 26 Abs. 2 / Art. 29 (7. 6. 2021):
+    zeitlichGeschuetztArt15Abs4 20190605 20210607 = .nein ∧
+    zeitlichGeschuetztArt15Abs4 20190606 20200101 = .offen ∧
+    zeitlichAnwendbarArt26 .ja 20200101 = .nein ∧
+    zeitlichGeschuetztArt15Abs4 20190606 20210606 = .offen ∧
+    zeitlichGeschuetztArt15Abs4 20190606 20210607 = .ja ∧
+    zeitlichGeschuetztArt15Abs4 20190606 20211231 = .ja ∧
+    zeitlichGeschuetztArt15Abs4 20190606 20220101 = .nein ∧
+    -- 365-Tage-Differenz (731 vs. 1096 Tage wegen Schaltjahr 2024) zwischen 31. 12. 2021 und 1. 1. 2022:
     schutzEndeDatumArt15Abs4 2021 = 20231231 ∧
     schutzEndeDatumArt15Abs4 2022 = 20241231 ∧
-    zeitlichGeschuetztArt15Abs4 20211231 20231231 = true ∧
-    zeitlichGeschuetztArt15Abs4 20211231 20240101 = false ∧
-    zeitlichGeschuetztArt15Abs4 20220101 20240101 = true ∧
-    zeitlichGeschuetztArt15Abs4 20220101 20241231 = true ∧
-    zeitlichGeschuetztArt15Abs4 20220101 20250101 = false := by
+    zeitlichGeschuetztArt15Abs4 20211231 20231231 = .ja ∧
+    zeitlichGeschuetztArt15Abs4 20211231 20240101 = .nein ∧
+    zeitlichGeschuetztArt15Abs4 20220101 20240101 = .ja ∧
+    zeitlichGeschuetztArt15Abs4 20220101 20241231 = .ja ∧
+    zeitlichGeschuetztArt15Abs4 20220101 20250101 = .nein := by
   decide
 
 /-- **Art. 15 Abs. 1, 2 und 5 (Schutzumfang, Ausschlüsse, Lesart „sehr kurze Auszüge“ und
@@ -742,6 +763,11 @@ theorem art15_schutzumfang_ausschluesse_und_lesart_sehr_kurze_auszuege :
     -- Bei ungeklärter Wirksamkeitsbeeinträchtigung liefern beide Lesarten ehrlich .offen:
     presseverlegerRechtGreiftArt15 .teleologischErwg58Wirksamkeit
       { basis with nutzungsArt := .sehrKurzerAuszug, beeintraechtigtWirksamkeitErwg58 := .offen } = .offen ∧
+    -- Nutzung im Umsetzungsfenster vor 7. 6. 2021 liefert ehrlich .offen (nie .ja):
+    presseverlegerRechtGreiftArt15 .teleologischErwg58Wirksamkeit
+      { basis with erstVeroeffentlichungDatum := 20190606, nutzungsDatum := 20200101 } = .offen ∧
+    presseverlegerRechtGreiftArt15 .teleologischErwg58Wirksamkeit
+      { basis with erstVeroeffentlichungDatum := 20190605, nutzungsDatum := 20210607 } = .nein ∧
     -- Art. 15 Abs. 2 & Abs. 5:
     geltendmachungZulaessigArt15Abs2 .unberechtigterIssAnbieter = true ∧
     geltendmachungZulaessigArt15Abs2 .urheberOderRechteinhaberDesWerks = false ∧
@@ -791,10 +817,12 @@ theorem art17_3_uabs2_ab_20240217_identisch_mit_dsa_art6 (d : DatumZahl) (hd : 2
     an der exakten 10-Mio.-EUR-Grenze + beidseitige Grenzen für 3 Jahre (`35`/`36` Monate) und
     5 Mio. monatliche Besucher (`5_000_000`/`5_000_001`):**
     * **Exakte Divergenz bei `jahresumsatzEur = 10_000_000` EUR** (konstruktiver Zeuge!):
-      - Deutscher Operativtext („10 Mio. EUR nicht übersteigt“, `.deWortlautNichtUebersteigt`):
-        Startup-Sonderregime greift (`.ja`), sodass ein OCSSP ohne proaktives Abs.-4-Buchst.-b-Filter
-        und ohne Staydown haftungsfrei bleibt (`.ja`)!
-      - EN („below EUR 10 million“), FR („inférieur à 10 millions d'euros“), IT, NL und DE-ErwG 66
+      - Inklusiver Operativtext in **DE und PL** („10 Mio. EUR nicht übersteigt“ / „nie przekracza“,
+        `.deWortlautNichtUebersteigt`; im Einklang mit Anhang Art. 2 Abs. 2 der KMU-Empfehlung
+        2003/361/EG „does not exceed EUR 10 million“): Startup-Sonderregime greift (`.ja`), sodass
+        ein OCSSP ohne proaktives Abs.-4-Buchst.-b-Filter und ohne Staydown haftungsfrei bleibt (`.ja`).
+      - Strikter Operativtext in **21 von 24 Amtssprachen** (u. a. EN „below EUR 10 million“, FR
+        „inférieur à 10 millions d'euros“, IT, NL; sowie SK in Art. 17 Abs. 6) und DE-ErwG 66
         („weniger als 10 Mio. EUR“, `.enFrUnter10Mio`): Sonderregime greift NICHT (`.nein`),
         sodass derselbe OCSSP nach dem vollen Regelregime des Art. 17 Abs. 4 haftet (`.nein`)!
     * **Beidseitige Altersgrenze (`35` vs. `36` Monate)** und **beidseitige Besuchergrenze
@@ -837,8 +865,9 @@ theorem art17_6_sprachabweichung_10_mio_eur_und_beidseitige_grenzen :
   decide
 
 /-- **Konstruktiver Existenzzeuge für die Art.-17-Abs.-6-Sprachabweichung:** Es existiert ein
-    OCSSP-Sachverhalt, bei dem dieselben Fakten unter dem deutschen Operativtext zur
-    Haftungsfreistellung (`.ja`) und unter dem EN/FR-Operativtext zur Haftung (`.nein`) führen. -/
+    OCSSP-Sachverhalt, bei dem dieselben Fakten unter dem inklusiven DE- und PL-Operativtext zur
+    Haftungsfreistellung (`.ja`) und unter dem strikten Operativtext der 21 übrigen Amtssprachen
+    (einschl. EN/FR und DE-ErwG 66) zur Haftung (`.nein`) führen. -/
 theorem art17_6_sprachabweichung_existenzzeuge :
     ∃ l : OcsspHaftungsLageArt17,
       haftungsfreistellungArt17Abs4Bis6 .deWortlautNichtUebersteigt l = .ja ∧
@@ -854,27 +883,25 @@ theorem art17_6_sprachabweichung_existenzzeuge :
 
 /-- **Art. 17 Abs. 7–9 (EuGH Rs. C-401/19 *Polen / Parlament und Rat*, Verbot allgemeiner
     Überwachung und Beschwerdeverfahren mit menschlicher Überprüfung):**
-    * **Filterspannung:** Bei einer Parodie (Art. 17 Abs. 7 Buchst. b) und einem automatisierten
-      Filter, der Parodien nicht zuverlässig erkennen kann (`filterTrenntZuverlaessig = .nein`),
-      untersagt die grundrechtskonforme EuGH-C-401/19-Lesart jede Ex-ante-Sperrung (`.nein`),
-      während die isolierte Wortlautlesart des Art. 17 Abs. 4 Buchst. b eine Sperrung bejahte (`.ja`).
-    * Bei allgemeiner Überwachungspflicht (Art. 17 Abs. 8) sperren BEIDE Lesarten (`.nein`).
+    * **Grundrechtliche Filtergrenze (EuGH C-401/19):** Ein automatisches Vorab-Filtersystem darf
+      eine Parodie (Art. 17 Abs. 7 Buchst. b) niemals ex ante sperren (`.nein`), und ein
+      unzuverlässig trennender Filter darf selbst bei rechtswidrigen Uploads nicht ex ante
+      sperren (`.nein`). Erst ein zuverlässig trennender Filter ohne allgemeine Überwachung darf
+      einen eindeutig rechtswidrigen Upload sperren (`.ja`); bei offener Trennschärfe → `.offen`.
     * **Art. 17 Abs. 9:** Fehlt die menschliche Überprüfung (`menschlicheUeberpruefung = .nein`),
       ist das Beschwerdeverfahren unionsrechtswidrig (`.nein`). -/
-theorem art17_7_8_9_eugh_c401_19_filterspannung_und_menschliche_ueberpruefung :
-    -- Parodie mit ungenauem Filter: Lesart-Divergenz (EuGH C-401/19 vs. isolierter Abs. 4 Buchst. b):
-    automatischeExAnteSperrungZulaessigArt17 .eughC401_19Grundrechtskonform
-      .nein .nein .karikaturParodiePastiche = .nein ∧
-    automatischeExAnteSperrungZulaessigArt17 .striktWortlautVorabFilter
-      .nein .nein .karikaturParodiePastiche = .ja ∧
-    -- Eindeutig rechtswidriger Upload mit zuverlässig trennendem Filter (keine allg. Überwachung):
-    automatischeExAnteSperrungZulaessigArt17 .eughC401_19Grundrechtskonform
-      .nein .ja .rechtswidrigerUpload = .ja ∧
-    -- Allgemeine Überwachungspflicht ist nach Art. 17 Abs. 8 unter BEIDEN Lesarten verboten:
-    automatischeExAnteSperrungZulaessigArt17 .eughC401_19Grundrechtskonform
-      .ja .ja .rechtswidrigerUpload = .nein ∧
-    automatischeExAnteSperrungZulaessigArt17 .striktWortlautVorabFilter
-      .ja .ja .rechtswidrigerUpload = .nein ∧
+theorem art17_7_8_9_eugh_c401_19_filtergrenze_und_menschliche_ueberpruefung :
+    -- Parodie (Art. 17 Abs. 7 Buchst. b) darf niemals ex ante gesperrt werden:
+    automatischeExAnteSperrungZulaessigArt17 .nein .nein .karikaturParodiePastiche = .nein ∧
+    automatischeExAnteSperrungZulaessigArt17 .nein .ja .karikaturParodiePastiche = .nein ∧
+    -- Unzuverlässiger Filter darf nach EuGH C-401/19 auch rechtswidrige Uploads nicht ex ante sperren:
+    automatischeExAnteSperrungZulaessigArt17 .nein .nein .rechtswidrigerUpload = .nein ∧
+    -- Zuverlässig trennender Filter (keine allg. Überwachung) bei eindeutig rechtswidrigem Upload:
+    automatischeExAnteSperrungZulaessigArt17 .nein .ja .rechtswidrigerUpload = .ja ∧
+    -- Ungeklärte Trennschärfe bei rechtswidrigem Upload → ehrlich .offen:
+    automatischeExAnteSperrungZulaessigArt17 .nein .offen .rechtswidrigerUpload = .offen ∧
+    -- Allgemeine Überwachungspflicht ist nach Art. 17 Abs. 8 stets verboten:
+    automatischeExAnteSperrungZulaessigArt17 .ja .ja .rechtswidrigerUpload = .nein ∧
     -- Art. 17 Abs. 9 Beschwerdeverfahren mit menschlicher Überprüfung:
     beschwerdeverfahrenKonformArt17Abs9 ⟨.ja, .ja, .ja, .ja, .ja, .ja, .ja⟩ = .ja ∧
     beschwerdeverfahrenKonformArt17Abs9 ⟨.ja, .ja, .ja, .nein, .ja, .ja, .ja⟩ = .nein ∧
@@ -882,11 +909,11 @@ theorem art17_7_8_9_eugh_c401_19_filterspannung_und_menschliche_ueberpruefung :
   decide
 
 /-- **Allgemeinsatz zu Art. 17 Abs. 8:** Führt eine automatisierte Ex-ante-Sperrung zu einer
-    allgemeinen Überwachungspflicht (`allgemeineUeberwachung = .ja`), ist sie unter BEIDEN
-    Filter-Lesarten und unabhängig von Trennschärfe und Upload-Status zwingend unzulässig (`.nein`). -/
-theorem art17_8_allgemeine_ueberwachung_stets_verboten (lesart : LesartFilterSpannungArt17)
+    allgemeinen Überwachungspflicht (`allgemeineUeberwachung = .ja`), ist sie unabhängig von
+    Trennschärfe und Upload-Status zwingend unzulässig (`.nein`). -/
+theorem art17_8_allgemeine_ueberwachung_stets_verboten
     (trenn : Ergebnis) (status : NutzerUploadStatusArt17Abs7) :
-    automatischeExAnteSperrungZulaessigArt17 lesart .ja trenn status = .nein := by
-  cases lesart <;> simp [automatischeExAnteSperrungZulaessigArt17, ergebnisNicht, ergebnisAlle, ergebnisUnd]
+    automatischeExAnteSperrungZulaessigArt17 .ja trenn status = .nein := by
+  simp [automatischeExAnteSperrungZulaessigArt17, ergebnisNicht, ergebnisAlle, ergebnisUnd]
 
 end EuLawLean.DSM

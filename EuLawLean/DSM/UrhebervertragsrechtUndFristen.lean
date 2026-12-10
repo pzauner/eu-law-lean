@@ -1,6 +1,5 @@
 import EuLawLean.DSM.GeltungUndTdmAusnahmen
 import EuLawLean.RomI.GeltungUndRechtswahl
-import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 
 /-!
 # DSM-Urheberrechtsrichtlinie: Vergriffene Werke, Gemeinfreiheit bildender Kunst und Urhebervertragsrecht (Art. 8–11, 14, 18–23, 26–27 RL (EU) 2019/790)
@@ -11,60 +10,47 @@ Rechtsakt: Richtlinie (EU) 2019/790 des Europäischen Parlaments und des Rates v
 Fassungen und Zitierkonvention:
 * **Alle operativen Artikel der RL (EU) 2019/790** (Art. 8–11, 14, 18–23, 26–27) werden streng
   nach der konsolidierten Fassung vom **17. 5. 2019** (`02019L0790-20190517`) zitiert.
-* **Erwägungsgründe (`ErwG 35, 53, 72, 73, 74, 78, 79, 80, 81`)** werden ausschließlich nach der
+* **Erwägungsgründe (`ErwG 53, 72, 73, 77, 79, 81`)** werden ausschließlich nach der
   Amtsblatt-Erstfassung ABl. L 130 vom 17. 5. 2019, S. 92 (`32019L0790`) zitiert.
-* **Cross-Act-Brücken:**
+* **Cross-Act-Brücke & Quellenabgrenzung:**
   - `EuLawLean.RomI.GeltungUndRechtswahl` (`RomI.unionsfallSchrankeArt3Abs4`) für die von
     **ErwG 81 DSM-RL** ausdrücklich in Bezug genommene Durchsetzung der zwingenden Vorschriften der
     Art. 19, 20 und 21 gegenüber der Wahl eines Drittstaatsrechts im reinen Unionsfall (Art. 3
     Abs. 4 VO (EG) Nr. 593/2008).
-  - `EuLawLean.Verbandsklagen.GeltungUndEinrichtungen` für die Abgrenzung der kollektiven
-    Einleitungsbefugnis von Vertretungsorganisationen nach **Art. 21 Satz 2 DSM-RL** von den
-    Verbraucher-Verbandsklagen nach RL (EU) 2020/1828 (in deren Anhang I RL (EU) 2019/790 nicht
-    enthalten ist).
+  - **Quellentext-Abgrenzung zur Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`, B2-Beleg):**
+    RL (EU) 2019/790 ist in Anhang I der konsolidierten Verbandsklagen-RL (`02020L1828-20260802`)
+    nicht aufgeführt (und Urheber/ausübende Künstler handeln regelmäßig nicht als Verbraucher
+    i. S. d. Art. 3 Nr. 1 RL (EU) 2020/1828). Stattdessen schafft Art. 21 Satz 2 DSM-RL eine
+    eigenständige, auf Art. 19 und 20 beschränkte ADR-Einleitungsbefugnis für Vertretungsorganisationen.
 
 Zentrale Text- und Systembefunde in diesem Modul:
-* **Art. 23 Abs. 1 Unabdingbarkeits-Asymmetrie (Art. 18 und Art. 22 fehlen!):**
+* **Art. 23 Abs. 1 Unabdingbarkeits-Asymmetrie und Rom-I-Brücke (Art. 18 und Art. 22 fehlen!):**
   Art. 23 Abs. 1 erklärt entgegenstehende Vertragsbestimmungen zwingend nur für **Art. 19, 20 und
   21** für nicht durchsetzbar — **Art. 18** (angemessene und verhältnismäßige Vergütung) und
   **Art. 22** (Widerrufsrecht bei Nichtauswertung) sind nicht erfasst! Bei Art. 22 besteht gemäß
   **Art. 22 Abs. 5** lediglich eine *fakultative* mitgliedstaatliche Option, Abweichungen auf
-  Kollektivvereinbarungen zu beschränken; ohne nationale Option bleibt Art. 22 abdingbar. Diese
-  Asymmetrie schlägt über **ErwG 81** unmittelbar auf **Art. 3 Abs. 4 Rom-I-VO** durch: Bei
-  Wahl eines Drittstaatsrechts im reinen Unionsfall sind Art. 19–21 geschützt, Art. 18 (und Art. 22
-  ohne nationale Opt-in-Regelung) dagegen nicht.
-* **Art. 23 Abs. 2 Computerprogramm-Urheber-Vollausschluss:**
-  Urheber eines Computerprogramms i. S. d. Art. 2 RL 2009/24/EG sind pauschal von **sämtlichen**
-  Rechten des Kapitels 3 (Art. 18–22: Vergütung, Transparenz, Bestsellerklausel, ADR, Widerruf)
-  ausgeschlossen — selbst bei wirtschaftlich extrem erfolgreichen Software-Lizenzen.
+  Kollektivvereinbarungen zu beschränken; ohne nationale Option bleibt Art. 22 abdingbar (`.nein`).
+  Über **ErwG 81** i. V. m. **Art. 3 Abs. 4 Rom-I-VO** sind bei Wahl eines Drittstaatsrechts im
+  reinen Unionsfall **Art. 19–21** zwingend geschützt (`.ja`), **Art. 22** ohne nationale Option
+  ungeschützt (`.nein`), während die Unabdingbarkeit von **Art. 18** und damit dessen Schutz nach
+  Art. 3 Abs. 4 Rom-I-VO (sowie ggf. über nationale Eingriffsnormen nach Art. 9 Rom-I-VO) offen
+  bleibt (`.offen`: Art. 23 Abs. 1 und ErwG 81 sprechen *a contrario* dagegen, Art. 18 Abs. 1 als
+  Recht dafür).
+* **Art. 23 Abs. 2 Computerprogramm-Urheber-Vollausschluss (unionsrechtliche Mindestrechte):**
+  Urheber eines Computerprogramms i. S. d. Art. 2 RL 2009/24/EG sind von sämtlichen
+  **unionsrechtlichen Mindestrechten** des Kapitels 3 (Art. 18–22: Vergütung, Transparenz,
+  Bestsellerklausel, ADR, Widerruf) ausgeschlossen — selbst bei wirtschaftlich extrem erfolgreichen
+  Software-Lizenzen. Weitergehendes nationales Recht bleibt davon unberührt: So schließt etwa
+  **§ 69a Abs. 5 UrhG** im deutschen Recht die §§ 32 und 32a UrhG für Computerprogramme gerade
+  nicht aus.
 * **Art. 21 Satz 1 Streitgegenstands-Begrenzung:**
   Das freiwillige alternative Streitbeilegungsverfahren und das Einleitungsrecht von
   Vertretungsorganisationen nach Art. 21 erstrecken sich nur auf Streitigkeiten über **Art. 19**
-  (Transparenz) und **Art. 20** (Vertragsanpassung) — **nicht** auf Art. 18 oder Art. 22!
-* **Art. 26 Abs. 2 vs. Art. 27 (Altverträge & 1-Jahres-Lücke bei Art. 19):**
-  Art. 26 Abs. 2 lässt vor dem `7. 6. 2021` abgeschlossene Handlungen und erworbene Rechte
-  unberührt, während Art. 27 Lizenz- und Übertragungsvereinbarungen ab dem `7. 6. 2022` der
-  Transparenzpflicht des Art. 19 unterstellt (`LesartAltvertraegeArt26VsArt27` + 1-Jahres-Übergang
-  vom `7. 6. 2021` bis `6. 6. 2022`).
+  (Transparenz) und **Art. 20** (Vertragsanpassung) — **nicht** auf Art. 18 oder Art. 22.
 * **Art. 14 Reproduktionsschutzschranke nur für Werke der bildenden Kunst:**
   Art. 14 schließt nach Ablauf der Schutzdauer Urheber- und verwandte Schutzrechte (wie den
   nationalen Lichtbildschutz) für originalgetreue Reproduktionen zwingend aus, beschränkt sich
   jedoch auf **Werke der bildenden Kunst** (nicht z. B. gemeinfreie Text- oder Musikwerke).
-
-Lesarten:
-* `LesartPauschalverguetungArt18`:
-  - `erwg73PauschaleNurAusnahme`: Nach ErwG 73 Satz 2 („sollte jedoch nicht die Regel sein“) ist
-    eine Pauschalvergütung nur in begründeten branchenspezifischen Sonderfällen verhältnismäßig;
-    als Regelfall genügt sie Art. 18 Abs. 1 nicht.
-  - `wortlautArt18OhnePauschalverbot`: Streng am operativen Wortlaut des Art. 18 Abs. 1–2
-    (Vertragsfreiheit, freie Methodenwahl) orientierte Lesart — Pauschalen sind nicht kategorisch
-    ausgeschlossen, sondern wertungsbedürftig (`.offen`).
-* `LesartAltvertraegeArt26VsArt27`:
-  - `art27SpezialregelAb20220607FuerAltvertraege`: Herrschende systematische Lesart — Art. 27 ist
-    Übergangs-Spezialregel zu Art. 26 Abs. 2 und unterwirft ab dem `7. 6. 2022` auch vor dem
-    `7. 6. 2021` geschlossene Verträge der Transparenzpflicht des Art. 19 für laufende Verwertung.
-  - `art26Abs2AltvertragsVorbehalt`: Isolierte Wortlautlesart des Art. 26 Abs. 2 — nimmt vor dem
-    `7. 6. 2021` abgeschlossene Altverträge generell aus (deckt den Normkonflikt zu Art. 27 auf).
 
 Modelliert:
 * **Art. 14:** Gemeinfreie Werke der bildenden Kunst (Reproduktionsschutzschranke gegen neue
@@ -74,29 +60,33 @@ Modelliert:
   jederzeitiger Opt-out der Rechteinhaber nach Abs. 4, Drittlands-Ausschluss mit Gegenausnahme
   nach Abs. 7, grenzüberschreitende Lizenz und Ursprungslandfiktion nach Art. 9, 6-Monats-Vorlauf
   im EUIPO-Online-Portal nach Art. 10 Abs. 1).
-* **Art. 18:** Grundsatz der angemessenen und verhältnismäßigen Vergütung samt ErwG-73-Lesart
-  zur Pauschalvergütung und Endnutzer-Abgrenzung nach ErwG 72.
-* **Art. 19 und Art. 27:** Jährliche Transparenzpflicht (beidseitige 12-Monats-Grenze),
-  Unterlizenznehmer-Auskunftskette (Abs. 2), Verhältnismäßigkeitsbegrenzung (Abs. 3),
-  Geringfügigkeitsausnahme mit zwingender Art.-20-Gegenausnahme (Abs. 4), Kollektivvereinbarungen
-  (Abs. 5), VG-RL-Ausschluss (Abs. 6) und Übergangsstichtag `7. 6. 2022` (Art. 27).
+* **Art. 18:** Grundsatz der angemessenen und verhältnismäßigen Vergütung (mit Differenzierung
+  zwischen Beteiligungsvergütung, Sonderfall-Pauschale und Regelfall-Pauschale nach Art. 18 Abs. 2
+  i. V. m. ErwG 73 als mitgliedstaatlicher Ausgestaltungsfrage → `.offen` bei wertmäßig angemessener
+  Regelfall-Pauschale) und Endnutzer-Abgrenzung nach ErwG 72.
+* **Art. 19 und Art. 27 (i. V. m. ErwG 77):** Jährliche Transparenzpflicht (beidseitige
+  12-Monats-Grenze), Unterlizenznehmer-Auskunftskette (Abs. 2), Verhältnismäßigkeitsbegrenzung
+  (Abs. 3), Geringfügigkeitsausnahme mit zwingender Art.-20-Gegenausnahme (Abs. 4),
+  Kollektivvereinbarungs-Vorrang (Abs. 5), VG-RL-Ausschluss (Abs. 6) und 1-Jahres-Übergangsfrist
+  bis zum Stichtag `7. 6. 2022` (Art. 27 i. V. m. ErwG 77 für bestehende und neue Verträge).
 * **Art. 20:** Vertragsanpassungsmechanismus („Bestsellerklausel“) mit Kollektivvereinbarungs-
   und VG-RL-Abgrenzung.
 * **Art. 21:** Freiwilliges alternatives Streitbeilegungsverfahren (nur für Art. 19 und 20),
   Einleitungsbefugnis von Vertretungsorganisationen auf Antrag, unberührter Gerichtszugang und
-  Cross-Act-Abgrenzung zu `EuLawLean.Verbandsklagen`.
+  Quellentext-Abgrenzung zu Anhang I der Verbandsklagen-RL (`02020L1828-20260802`).
 * **Art. 22:** Widerrufsrecht bei Nichtauswertung ausschließlicher Rechte (angemessener Zeitraum,
   Nachfrist, Kündigung der Ausschließlichkeit als Alternative, Urheber-Zurechnungsausschluss Abs. 4,
   fakultative nationale Grenzen für Gemeinschaftswerke und Zeiträume sowie Abs. 5 Opt-in).
 * **Art. 23 Abs. 1–2 und ErwG 81 ↔ Rom-I-VO Art. 3 Abs. 4:** Unabdingbarkeits-Asymmetrie
-  (Art. 19–21 vs. Art. 18 und Art. 22), Computerprogramm-Urheber-Vollausschluss und direkte
-  Cross-Act-Verknüpfung mit `EuLawLean.RomI.unionsfallSchrankeArt3Abs4`.
+  (Art. 19–21 `.ja` vs. Art. 22 ohne Opt-in `.nein` vs. Art. 18 `.offen`), Computerprogramm-Urheber-
+  Vollausschluss bei den unionsrechtlichen Mindestrechten und direkte Cross-Act-Verknüpfung mit
+  `EuLawLean.RomI.unionsfallSchrankeArt3Abs4`.
 
 Nicht modelliert:
 * Kollektive Lizenzvergabe mit erweiterter Wirkung außerhalb vergriffener Werke (Art. 12) sowie
   Verhandlungsmechanismus für audiovisuelle Werke auf Videoabrufdiensten (Art. 13).
-* Einzelne nationale Umsetzungen (z. B. §§ 32, 32a, 32d, 41 UrhG) und konkrete Bemessung
-  unbestimmter Wertungen („angemessen und verhältnismäßig“, „unverhältnismäßig niedrig“,
+* Einzelne nationale Umsetzungen (z. B. §§ 32, 32a, 32d, 41, 69a Abs. 5 UrhG) und konkrete
+  Bemessung unbestimmter Wertungen („angemessen und verhältnismäßig“, „unverhältnismäßig niedrig“,
   „angemessener Zeitraum“, „nicht erheblich“): diese gehen ausnahmslos als `Ergebnis` ein.
 -/
 
@@ -272,6 +262,10 @@ def erwg73_pauschalzahlung : Zitat := zitat "32019L0790" "ErwG 73"
   Besonderheiten jeder Branche Sonderfälle zu bestimmen, in denen eine Pauschalzahlung geleistet \
   werden kann."
 
+def erwg77_uebergangsfrist : Zitat := zitat "32019L0790" "ErwG 77"
+  "Für die Anpassung der geltenden Praxis in der Berichterstattung an die Transparenzpflicht sollte \
+  eine Übergangsfrist vorgesehen werden."
+
 def erwg79_gerichtszugang : Zitat := zitat "32019L0790" "ErwG 79"
   "Dieses alternative Streitbeilegungsverfahren sollte nicht das Recht der Streitparteien berühren, \
   ihre Rechte gerichtlich geltend zu machen und durchzusetzen."
@@ -395,17 +389,6 @@ inductive VerguetungsFormArt18 where
   | pauschaleAlsRegelfall
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zur Zulässigkeit einer Pauschalvergütung nach Art. 18 i. V. m. ErwG 73. -/
-inductive LesartPauschalverguetungArt18 where
-  /-- ErwG-73-Lesart: Pauschalzahlungen sind zwar möglich, dürfen aber „nicht die Regel sein“ —
-      als Regelfall verstoßen sie gegen den Verhältnismäßigkeitsgrundsatz des Art. 18 Abs. 1. -/
-  | erwg73PauschaleNurAusnahme
-  /-- Streng am operativen Text des Art. 18 Abs. 1–2 orientierte Lesart (Vertragsfreiheit,
-      freie Wahl nationaler Mechanismen): Pauschalvergütungen sind nicht pauschal unzulässig,
-      sondern im Einzelfall zu werten (`.offen`). -/
-  | wortlautArt18OhnePauschalverbot
-deriving DecidableEq, Repr
-
 /-- Sachverhalt zur Prüfung nach Art. 18 (angemessene und verhältnismäßige Vergütung). -/
 structure VerguetungsLageArt18 where
   /-- Art. 23 Abs. 2: Handelt es sich um den Urheber eines Computerprogramms (RL 2009/24/EG)? -/
@@ -420,40 +403,32 @@ structure VerguetungsLageArt18 where
   wertmaessigAngemessen : Ergebnis
 deriving Repr
 
-/-- Art. 18 Abs. 1–2 i. V. m. Art. 23 Abs. 2: Besteht dem Grunde nach ein Anspruch aus Art. 18? -/
+/-- Art. 18 Abs. 1–2 i. V. m. Art. 23 Abs. 2: Besteht dem Grunde nach ein unionsrechtlicher
+    Anspruch aus Art. 18? -/
 def anspruchAusArt18Besteht (l : VerguetungsLageArt18) : Bool :=
   !l.istComputerprogrammUrheber &&
   l.ausschliesslicheRechteVerwertung &&
   !l.vertragspartnerNurEndnutzerErwg72
 
 /-- Art. 18 Abs. 1–2 i. V. m. ErwG 73: Genügt die vereinbarte Vergütung dem Grundsatz der
-    angemessenen und verhältnismäßigen Vergütung? -/
-def verguetungKonformArt18 (lesart : LesartPauschalverguetungArt18)
-    (l : VerguetungsLageArt18) : Ergebnis :=
+    angemessenen und verhältnismäßigen Vergütung?
+    * Bei laufender Beteiligungsvergütung oder Pauschale in einem branchenspezifischen Sonderfall
+      entscheidet `wertmaessigAngemessen`.
+    * Bei einer Pauschale als Regelfall verdrängt ErwG 73 (der sich an die Mitgliedstaaten richtet)
+      nicht den operativen Normtext des Art. 18 Abs. 1–2: Ist die Pauschale wertmäßig unangemessen,
+      gilt `.nein`; ist sie wertmäßig angemessen (oder ungeklärt), hängt die Zulässigkeit als
+      Regelfall von der nationalen Umsetzung nach Art. 18 Abs. 2 ab → ehrlich `.offen`. -/
+def verguetungKonformArt18 (l : VerguetungsLageArt18) : Ergebnis :=
   if !anspruchAusArt18Besteht l then .offen
   else
     match l.verguetungsForm with
     | .laufendBeteiligend | .pauschaleInBranchenSonderfall => l.wertmaessigAngemessen
     | .pauschaleAlsRegelfall =>
-      match lesart with
-      | .erwg73PauschaleNurAusnahme => .nein
-      | .wortlautArt18OhnePauschalverbot =>
-        match l.wertmaessigAngemessen with
-        | .nein => .nein
-        | _ => .offen
+      match l.wertmaessigAngemessen with
+      | .nein => .nein
+      | _ => .offen
 
-/-! ### Art. 19 (Transparenzpflicht) und Art. 27 vs. Art. 26 Abs. 2 (Altverträge) -/
-
-/-- Auslegungslesart zum Verhältnis zwischen Art. 26 Abs. 2 (Bestandsschutz vor `7. 6. 2021`) und
-    Art. 27 (Anwendung der Transparenzpflicht des Art. 19 ab `7. 6. 2022`). -/
-inductive LesartAltvertraegeArt26VsArt27 where
-  /-- Systematische Spezialregel-Lesart: Art. 27 unterwirft ab dem `7. 6. 2022` auch vor dem
-      `7. 6. 2021` geschlossene Altverträge für laufende Verwertungen der Transparenzpflicht. -/
-  | art27SpezialregelAb20220607FuerAltvertraege
-  /-- Isolierte Wortlautlesart des Art. 26 Abs. 2: Vor dem `7. 6. 2021` abgeschlossene Verträge
-      bleiben generell unberührt (macht den Textkonflikt mit Art. 27 formal sichtbar). -/
-  | art26Abs2AltvertragsVorbehalt
-deriving DecidableEq, Repr
+/-! ### Art. 19 (Transparenzpflicht) und Art. 27 i. V. m. ErwG 77 (Übergangsfrist bis 7. 6. 2022) -/
 
 /-- Sachverhalt zur jährlichen Transparenzpflicht nach Art. 19 i. V. m. Art. 23 Abs. 2 & Art. 27. -/
 structure TransparenzLageArt19 where
@@ -477,14 +452,18 @@ structure TransparenzLageArt19 where
   /-- Art. 19 Abs. 3: Greift eine mitgliedstaatliche Verhältnismäßigkeitsbegrenzung wegen
       unverhältnismäßigen Verwaltungsaufwands? -/
   aufwandUnverhaeltnismaessigAbs3 : Ergebnis
-  /-- Art. 19 Abs. 5: Geltung einer Kollektivvereinbarung, die die Kriterien der Abs. 1–4 erfüllt? -/
+  /-- Art. 19 Abs. 5: Hat der Mitgliedstaat vorgesehen, dass die Transparenzvorschriften einer
+      einschlägigen Kollektivvereinbarung gelten, die die Kriterien der Abs. 1–4 erfüllt? -/
   kollektivvereinbarungKonformAbs5 : Bool
 deriving Repr
 
 /-- Umfang der geschuldeten Transparenzauskunft nach Art. 19. -/
 inductive TransparenzUmfangArt19 where
-  /-- Volle jährliche Auskunft nach Art. 19 Abs. 1 (oder gleichwertige Kollektivvereinbarung Abs. 5). -/
+  /-- Volle jährliche Auskunft nach Art. 19 Abs. 1. -/
   | volleAuskunft
+  /-- Auskunft nach den Transparenzvorschriften der einschlägigen Kollektivvereinbarung gemäß
+      Art. 19 Abs. 5 (sofern diese die Kriterien der Abs. 1–4 erfüllen). -/
+  | auskunftNachKollektivvereinbarungAbs5
   /-- Nach Art. 19 Abs. 3 auf das nach billigem Ermessen erwartbare Maß reduzierte Auskunft. -/
   | beschraenkteAuskunftAbs3
   /-- Keine Transparenzpflicht nach Art. 19 (z. B. vor 7. 6. 2022, Computerprogramm, VG-RL Abs. 6,
@@ -494,16 +473,17 @@ inductive TransparenzUmfangArt19 where
   | offen
 deriving DecidableEq, Repr
 
-/-- Art. 19 Abs. 1, 3–6 i. V. m. Art. 23 Abs. 2, Art. 26 Abs. 2 & Art. 27: Besteht eine fällige
-    Transparenzpflicht und in welchem Umfang? -/
-def transparenzPflichtArt19 (lesartAlt : LesartAltvertraegeArt26VsArt27)
-    (l : TransparenzLageArt19) : TransparenzUmfangArt19 :=
+/-- Art. 19 Abs. 1, 3–6 i. V. m. Art. 23 Abs. 2 & Art. 27 (i. V. m. ErwG 77): Besteht eine fällige
+    Transparenzpflicht und in welchem Umfang?
+    Gemäß Art. 27 i. V. m. ErwG 77 unterliegen Lizenz- und Übertragungsvereinbarungen (einschließlich
+    bestehender Verträge für laufende Berichterstattung) nach Ablauf der einjährigen Übergangsfrist
+    einheitlich ab dem `7. 6. 2022` der Transparenzpflicht des Art. 19. -/
+def transparenzPflichtArt19 (l : TransparenzLageArt19) : TransparenzUmfangArt19 :=
   if l.istComputerprogrammUrheber then .keinePflicht
   else if l.vgRlArt18AnwendbarAbs6 then .keinePflicht
   else if !art19TransparenzZeitlichAnwendbarArt27 l.stichtag then .keinePflicht
-  else if l.vertragsschlussDatum < stichtagUmsetzungArt29 &&
-          lesartAlt = .art26Abs2AltvertragsVorbehalt then .keinePflicht
   else if l.monateSeitLetzterAuskunft < 12 then .keinePflicht
+  else if l.kollektivvereinbarungKonformAbs5 then .auskunftNachKollektivvereinbarungAbs5
   else
     -- Art. 19 Abs. 4: Geringfügigkeitsausnahme mit zwingender Art.-20-Gegenausnahme!
     let ausgenommenWegenGeringfuegigkeit : Ergebnis :=
@@ -559,8 +539,13 @@ deriving DecidableEq, Repr
 /-- Art. 21 Satz 1–2 i. V. m. Art. 23 Abs. 2: Ist das freiwillige alternative
     Streitbeilegungsverfahren (einschl. Einleitung durch Vertretungsorganisationen auf besonderen
     Antrag nach Satz 2) für die jeweilige Norm eröffnet?
-    **Wesentliche Normgrenze:** Art. 21 erfasst ausschließlich **Art. 19** und **Art. 20** —
-    NICHT Art. 18 (Vergütungsgrundsatz) und NICHT Art. 22 (Widerrufsrecht)! -/
+    * **Normgrenze:** Art. 21 erfasst ausschließlich **Art. 19** und **Art. 20** — NICHT Art. 18
+      (Vergütungsgrundsatz) und NICHT Art. 22 (Widerrufsrecht).
+    * **Quellentext-Abgrenzung (B2-Beleg `02020L1828-20260802`):** RL (EU) 2019/790 ist in Anhang I
+      der Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`) nicht gelistet (und Urheber bzw.
+      ausübende Künstler handeln regelmäßig nicht als Verbraucher i. S. d. Art. 3 Nr. 1
+      RL (EU) 2020/1828). Art. 21 Satz 2 DSM-RL schafft stattdessen eine eigenständige, auf Art. 19
+      und 20 beschränkte ADR-Einleitungsbefugnis für Vertretungsorganisationen. -/
 def adrVerfahrenEroeffnetArt21 (istComputerprogrammUrheber : Bool)
     (streitgegenstand : Kapitel3Recht) (antragDurchUrheberOderAufAntragDurchVerband : Bool) : Bool :=
   !istComputerprogrammUrheber &&
@@ -568,14 +553,6 @@ def adrVerfahrenEroeffnetArt21 (istComputerprogrammUrheber : Bool)
   match streitgegenstand with
   | .art19Transparenzpflicht | .art20Vertragsanpassung => true
   | _ => false
-
-/-- **Cross-Act-Brücke zu `EuLawLean.Verbandsklagen`:**
-    Prüft, ob die Durchsetzung von Kapitel-3-Rechten über eine Verbraucher-Verbandsklage nach
-    Anhang I der RL (EU) 2020/1828 eröffnet ist (`false` — RL (EU) 2019/790 ist nicht in Anhang I
-    RL (EU) 2020/1828 gelistet; Urheber und ausübende Künstler handeln zudem regelmäßig nicht als
-    Verbraucher i. S. d. Art. 3 Nr. 1 RL (EU) 2020/1828). Stattdessen schafft Art. 21 Satz 2 DSM-RL
-    eine eigenständige, auf Art. 19–20 beschränkte ADR-Einleitungsbefugnis für Vertretungsorganisationen. -/
-def dsmInAnhangIVerbandsklagenRL : Bool := false
 
 /-! ### Art. 22: Widerrufsrecht bei Nichtauswertung -/
 
@@ -631,30 +608,46 @@ def widerrufZulaessigArt22 (l : WiderrufLageArt22) : Ergebnis :=
 
 /-! ### Art. 23 Abs. 1 Unabdingbarkeits-Asymmetrie & Cross-Act-Brücke zu Rom-I-VO Art. 3 Abs. 4 -/
 
-/-- Art. 23 Abs. 1 (und Art. 22 Abs. 5): Ist eine entgegenstehende individuelle
-    Vertragsbestimmung (außerhalb einer Kollektivvereinbarung) unionsrechtlich zwingend
-    **nicht durchsetzbar** (`.ja` = zwingend geschützt / Klausel unwirksam, `.nein` = unionsrechtlich
-    nicht gegen vertragliche Abbedingung gesperrt, `.offen` = hängt an nationaler Art.-22-Abs.-5-Option)?
-    * **Art. 19, 20, 21:** zwingend `.ja` (Art. 23 Abs. 1).
-    * **Art. 18:** `.nein` — fehlt in Art. 23 Abs. 1!
-    * **Art. 22:** hängt an der fakultativen Mitgliedstaatsoption des Art. 22 Abs. 5! -/
+/-- Wird die jeweilige Norm des Kapitels 3 von **Art. 23 Abs. 1** (und **ErwG 81**) ausdrücklich
+    als unabdingbar genannt? Nur Art. 19, 20 und 21 — Art. 18 und Art. 22 fehlen im Katalog. -/
+def vonArt23Abs1AusdruecklichErfasst : Kapitel3Recht → Bool
+  | .art19Transparenzpflicht
+  | .art20Vertragsanpassung
+  | .art21AlternativeStreitbeilegung => true
+  | .art18AngemesseneVerguetung
+  | .art22Widerrufsrecht => false
+
+/-- Art. 23 Abs. 1 (i. V. m. Art. 18 Abs. 1, Art. 22 Abs. 5 und ErwG 81): Ist eine entgegenstehende
+    individuelle Vertragsbestimmung (außerhalb einer Kollektivvereinbarung) unionsrechtlich
+    **nicht durchsetzbar** (`.ja` = zwingend geschützt / Klausel unwirksam, `.nein` = abdingbar,
+    `.offen` = unionsrechtlich offen bzw. nationalrechtlich abhängig)?
+    * **Art. 19, 20, 21:** zwingend `.ja` (ausdrücklich in Art. 23 Abs. 1 und ErwG 81 genannt).
+    * **Art. 18:** `.offen` — Art. 23 Abs. 1 und ErwG 81 nennen Art. 18 nicht (*a contrario* gegen
+      Unabdingbarkeit), während die Ausgestaltung als subjektives Recht in Art. 18 Abs. 1 (sowie
+      ggf. nationale Eingriffsnormen) für Unabdingbarkeit spricht.
+    * **Art. 22:** hängt an der fakultativen Mitgliedstaatsoption des Art. 22 Abs. 5 (`.nein` ohne
+      nationale Option, `.ja` mit Option, `.offen` wenn nationalrechtlich ungeklärt). -/
 def klauselUnwirksamArt23Abs1 (recht : Kapitel3Recht)
     (msOptInArt22Abs5 : Ergebnis) : Ergebnis :=
   match recht with
   | .art19Transparenzpflicht
   | .art20Vertragsanpassung
   | .art21AlternativeStreitbeilegung => .ja
-  | .art18AngemesseneVerguetung => .nein
+  | .art18AngemesseneVerguetung => .offen
   | .art22Widerrufsrecht => msOptInArt22Abs5
 
 /-- **Cross-Act-Brücke Art. 23 Abs. 1 & ErwG 81 DSM-RL ↔ `EuLawLean.RomI.unionsfallSchrankeArt3Abs4`:**
     Bleibt das jeweilige Kapitel-3-Recht im reinen Unionssachverhalt trotz Wahl eines
     Drittstaatsrechts nach Art. 3 Abs. 4 Rom-I-VO unberührt?
     * Verknüpft die unionsrechtliche Unabdingbarkeit (`klauselUnwirksamArt23Abs1`) unmittelbar mit
-      `RomI.unionsfallSchrankeArt3Abs4 gewaehlt sachverhaltsStaaten`!
-    * Zeigt formal, dass die Lücke in Art. 23 Abs. 1 (Fehlen von Art. 18 und fakultativer
-      Charakter von Art. 22 Abs. 5) unmittelbar auch den kollisionsrechtlichen Schutz gegen
-      Drittstaatsrechtswahl nach Art. 3 Abs. 4 Rom-I-VO begrenzt! -/
+      `RomI.unionsfallSchrankeArt3Abs4 gewaehltesRecht sachverhaltsStaaten`.
+    * **Art. 19, 20, 21** sind über Art. 23 Abs. 1 & ErwG 81 eindeutig geschützt (`.ja`).
+    * **Art. 22** ist mangels nationaler Option nach Art. 22 Abs. 5 abdingbar und damit ungeschützt
+      (`.nein`), bei Ausübung der Option dagegen geschützt (`.ja`).
+    * **Art. 18** bleibt unter Art. 3 Abs. 4 Rom-I-VO (und ggf. Art. 9 Rom-I-VO für nationale
+      Eingriffsnormen) offen (`.offen`), weil Art. 3 Abs. 4 jede unabdingbare Unionsvorschrift
+      erfasst, Art. 23 Abs. 1 und ErwG 81 jedoch Art. 18 aussparen, während Art. 18 Abs. 1 ein
+      Recht auf angemessene Vergütung garantiert. -/
 def gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI (recht : Kapitel3Recht)
     (msOptInArt22Abs5 : Ergebnis)
     (gewaehltesRecht : RomI.Staat) (sachverhaltsStaaten : List RomI.Staat) : Ergebnis :=
@@ -720,30 +713,36 @@ theorem art8_bis_10_vergriffene_werke_grenzen_und_subsidiaritaet :
       .erweiterteKollektiveLizenzArt8Abs1 := by
   decide
 
-/-- **Art. 18 (Pauschalvergütungs-Lesart nach ErwG 73) & Art. 23 Abs. 2 (Software-Ausschluss):**
-    Bei einer Pauschalvergütung als Regelfall verneint die ErwG-73-Lesart die Konformität (`.nein`),
-    während die isolierte Wortlautlesart sie offen hält (`.offen`). Für Urheber von
-    Computerprogrammen greift Art. 18 gar nicht (`anspruchAusArt18Besteht = false`). -/
-theorem art18_pauschalverguetung_lesart_und_software_ausschluss :
-    let pauschaleRegelfall : VerguetungsLageArt18 :=
+/-- **Art. 18 (Pauschalvergütung nach Art. 18 Abs. 1–2 i. V. m. ErwG 73) & Art. 23 Abs. 2
+    (Software-Ausschluss):**
+    Bei einer Pauschalvergütung als Regelfall verdrängt ErwG 73 den Normtext nicht: Ist die
+    Pauschale wertmäßig angemessen, bleibt die Konformität nationalrechtlich `.offen`; ist sie
+    wertmäßig unangemessen, gilt `.nein`. Im branchenspezifischen Sonderfall gilt bei angemessener
+    Höhe `.ja`. Für Urheber von Computerprogrammen greift der unionsrechtliche Anspruch aus Art. 18
+    gar nicht (`anspruchAusArt18Besteht = false`). -/
+theorem art18_pauschalverguetung_und_software_ausschluss :
+    let pauschaleRegelfallAngemessen : VerguetungsLageArt18 :=
       ⟨false, true, false, .pauschaleAlsRegelfall, .ja⟩
+    let pauschaleRegelfallUnangemessen : VerguetungsLageArt18 :=
+      ⟨false, true, false, .pauschaleAlsRegelfall, .nein⟩
     let sonderfallPauschale : VerguetungsLageArt18 :=
       ⟨false, true, false, .pauschaleInBranchenSonderfall, .ja⟩
     let softwareUrheber : VerguetungsLageArt18 :=
       ⟨true, true, false, .laufendBeteiligend, .ja⟩
-    verguetungKonformArt18 .erwg73PauschaleNurAusnahme pauschaleRegelfall = .nein ∧
-    verguetungKonformArt18 .wortlautArt18OhnePauschalverbot pauschaleRegelfall = .offen ∧
-    verguetungKonformArt18 .erwg73PauschaleNurAusnahme sonderfallPauschale = .ja ∧
+    verguetungKonformArt18 pauschaleRegelfallAngemessen = .offen ∧
+    verguetungKonformArt18 pauschaleRegelfallUnangemessen = .nein ∧
+    verguetungKonformArt18 sonderfallPauschale = .ja ∧
     anspruchAusArt18Besteht softwareUrheber = false := by
   decide
 
-/-- **Art. 19 & Art. 27 (Transparenzpflicht: 12-Monats-Grenze, Stichtag `7. 6. 2022`,
-    Altvertrags-Lesart, Geringfügigkeits-Gegenausnahme für Art. 20 & Unterlizenzkette):**
+/-- **Art. 19 & Art. 27 i. V. m. ErwG 77 (Transparenzpflicht: 12-Monats-Grenze, Stichtag
+    `7. 6. 2022` auch für Altverträge, Kollektivvereinbarung Abs. 5, Geringfügigkeits-Gegenausnahme
+    für Art. 20 & Unterlizenzkette):**
     * **Beidseitige 12-Monats-Grenze (Abs. 1):** `11` Monate → `.keinePflicht` vs. `12` Monate → `.volleAuskunft`.
-    * **Beidseitige Art.-27-Grenze:** `20220606` → `.keinePflicht` vs. `20220607` → `.volleAuskunft`.
-    * **Altvertrags-Spannung Art. 26 Abs. 2 vs. Art. 27:** Ein Vertrag vom `1. 1. 2020` löst am
-      `7. 6. 2022` unter `.art27SpezialregelAb20220607FuerAltvertraege` `.volleAuskunft` aus,
-      unter `.art26Abs2AltvertragsVorbehalt` hingegen `.keinePflicht`!
+    * **Beidseitige Art.-27-Grenze (auch für Altvertrag vom `1. 1. 2020`, vgl. ErwG 77):**
+      `20220606` → `.keinePflicht` vs. `20220607` → `.volleAuskunft`.
+    * **Art. 19 Abs. 5 (Kollektivvereinbarung):** Erfüllt eine einschlägige Kollektivvereinbarung
+      die Kriterien der Abs. 1–4, gelten deren Transparenzvorschriften (`.auskunftNachKollektivvereinbarungAbs5`).
     * **Art. 19 Abs. 4 Gegenausnahme:** Selbst bei nicht erheblichem Beitrag lebt die Auskunftspflicht
       wieder auf (`.volleAuskunft`), wenn der Urheber die Daten zur Geltendmachung von Art. 20 benötigt! -/
 theorem art19_und_art27_transparenz_grenzen_und_gegenausnahmen :
@@ -760,35 +759,35 @@ theorem art19_und_art27_transparenz_grenzen_und_gegenausnahmen :
       kollektivvereinbarungKonformAbs5 := false
     }
     -- Beidseitige 12-Monats-Grenze (Abs. 1) und Art.-27-Stichtagsgrenze (20220606 vs. 20220607):
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
-      { basis with monateSeitLetzterAuskunft := 11 } = .keinePflicht ∧
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege basis = .volleAuskunft ∧
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
-      { basis with stichtag := 20220606 } = .keinePflicht ∧
-    -- Altvertrags-Lesart-Divergenz (Vertragsschluss 1. 1. 2020, Stichtag 7. 6. 2022):
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
-      { basis with vertragsschlussDatum := 20200101 } = .volleAuskunft ∧
-    transparenzPflichtArt19 .art26Abs2AltvertragsVorbehalt
-      { basis with vertragsschlussDatum := 20200101 } = .keinePflicht ∧
+    transparenzPflichtArt19 { basis with monateSeitLetzterAuskunft := 11 } = .keinePflicht ∧
+    transparenzPflichtArt19 basis = .volleAuskunft ∧
+    transparenzPflichtArt19 { basis with stichtag := 20220606 } = .keinePflicht ∧
+    -- Altvertrag (1. 1. 2020) unterliegt nach Art. 27 i. V. m. ErwG 77 ab 7. 6. 2022 der Pflicht:
+    transparenzPflichtArt19 { basis with vertragsschlussDatum := 20200101, stichtag := 20220606 } =
+      .keinePflicht ∧
+    transparenzPflichtArt19 { basis with vertragsschlussDatum := 20200101 } = .volleAuskunft ∧
+    -- Art. 19 Abs. 5 Kollektivvereinbarung:
+    transparenzPflichtArt19 { basis with kollektivvereinbarungKonformAbs5 := true } =
+      .auskunftNachKollektivvereinbarungAbs5 ∧
     -- Art. 19 Abs. 4 Geringfügigkeitsausnahme + Art.-20-Gegenausnahme:
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
+    transparenzPflichtArt19
       { basis with beitragNichtErheblich := .ja, benoetigtFuerArt20Anpassung := .nein } = .keinePflicht ∧
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
+    transparenzPflichtArt19
       { basis with beitragNichtErheblich := .ja, benoetigtFuerArt20Anpassung := .ja } = .volleAuskunft ∧
     -- Art. 19 Abs. 3 Verhältnismäßigkeitsreduktion & Art. 19 Abs. 2 Unterlizenzkette:
-    transparenzPflichtArt19 .art27SpezialregelAb20220607FuerAltvertraege
+    transparenzPflichtArt19
       { basis with aufwandUnverhaeltnismaessigAbs3 := .ja } = .beschraenkteAuskunftAbs3 ∧
     unterlizenzAuskunftAnspruchArt19Abs2 false true .nein = .ja ∧
     unterlizenzAuskunftAnspruchArt19Abs2 true true .nein = .nein := by
   decide
 
-/-- **Art. 20 (Bestsellerklausel), Art. 21 (ADR & Verbands-Einleitungsbefugnis vs. Verbandsklagen-RL)
+/-- **Art. 20 (Bestsellerklausel), Art. 21 (ADR & Verbands-Einleitungsbefugnis)
     und Art. 22 (Widerrufsrecht bei Nichtauswertung):**
     * Art. 20 greift bei unverhältnismäßig niedriger Vergütung ohne vergleichbare Kollektivvereinbarung,
       aber NICHT für Computerprogramm-Urheber (Art. 23 Abs. 2) oder VG-Verträge (Art. 20 Abs. 2).
     * Art. 21 ADR (einschl. Einleitung durch Vertretungsorganisationen) gilt nur für Art. 19 und
-      Art. 20 — NICHT für Art. 18 oder Art. 22; zugleich unterfällt die DSM-RL nicht Anhang I
-      der Verbandsklagen-RL (EU) 2020/1828 (`dsmInAnhangIVerbandsklagenRL = false`).
+      Art. 20 — NICHT für Art. 18 oder Art. 22 (zur Nichtaufnahme der DSM-RL in Anhang I der
+      Verbandsklagen-RL vgl. den B2-Quellenbeleg `02020L1828-20260802` im Dateikopf).
     * Art. 22 Widerruf greift bei Nichtauswertung ausschließlicher Rechte nach Nachfrist, scheitert
       aber bei vertraglicher Abbedingung, wenn der Mitgliedstaat Art. 22 Abs. 5 nicht aktiviert hat! -/
 theorem art20_art21_art22_bestseller_adr_und_widerruf :
@@ -810,13 +809,12 @@ theorem art20_art21_art22_bestseller_adr_und_widerruf :
     vertragsanpassungAnspruchArt20 ⟨false, true, .nein, .ja⟩ = .nein ∧
     vertragsanpassungAnspruchArt20 ⟨false, false, .ja, .ja⟩ = .nein ∧
     vertragsanpassungAnspruchArt20 ⟨false, false, .nein, .offen⟩ = .offen ∧
-    -- Art. 21 ADR-Gegenstandsasymmetrie & Verbandsklagen-Abgrenzung:
+    -- Art. 21 ADR-Gegenstandsasymmetrie:
     adrVerfahrenEroeffnetArt21 false .art19Transparenzpflicht true = true ∧
     adrVerfahrenEroeffnetArt21 false .art20Vertragsanpassung true = true ∧
     adrVerfahrenEroeffnetArt21 false .art18AngemesseneVerguetung true = false ∧
     adrVerfahrenEroeffnetArt21 false .art22Widerrufsrecht true = false ∧
     adrVerfahrenEroeffnetArt21 true .art20Vertragsanpassung true = false ∧
-    dsmInAnhangIVerbandsklagenRL = false ∧
     -- Art. 22 Widerrufsrecht + Art. 22 Abs. 5 Abdingbarkeits-Schalter:
     widerrufZulaessigArt22 widerrufBasis = .ja ∧
     widerrufZulaessigArt22 { widerrufBasis with ausschliesslicheRechteeinraeumung := false } = .nein ∧
@@ -834,54 +832,69 @@ theorem art20_art21_art22_bestseller_adr_und_widerruf :
 
 /-- **Art. 23 Abs. 1 Unabdingbarkeits-Asymmetrie & Cross-Act-Brücke zu `EuLawLean.RomI.unionsfallSchrankeArt3Abs4` (ErwG 81 DSM-RL):**
     Bei einem reinen Unionssachverhalt (`DE`/`FR`) mit Wahl US-amerikanischen Rechts (`.drittstaat "US"`):
-    * **Art. 19, 20 und 21** sind über Art. 23 Abs. 1 DSM-RL i. V. m. Art. 3 Abs. 4 Rom-I-VO zwingend
-      gegen Abbedingung und Drittstaatsrechtswahl geschützt (`.ja`).
-    * **Art. 18 (angemessene Vergütung)** fehlt in Art. 23 Abs. 1 → kein unionsrechtlicher
-      Unabdingbarkeitsschutz über Art. 23 Abs. 1 & Art. 3 Abs. 4 Rom-I-VO (`.nein`)!
-    * **Art. 22 (Widerrufsrecht)** ist nur geschützt, wenn der Mitgliedstaat die fakultative Option
-      des Art. 22 Abs. 5 ausgeübt hat (`.nein` ohne Option vs. `.ja` mit Option vs. `.offen`)! -/
+    * **Art. 19, 20 und 21** sind ausdrücklich in Art. 23 Abs. 1 und ErwG 81 genannt und über
+      Art. 3 Abs. 4 Rom-I-VO zwingend gegen Drittstaatsrechtswahl geschützt (`.ja`).
+    * **Art. 18 (angemessene Vergütung)** fehlt im Katalog des Art. 23 Abs. 1 (`false`); ob Art. 18
+      dennoch als unabdingbare Unionsvorschrift unter Art. 3 Abs. 4 Rom-I-VO (oder national über
+      Art. 9 Rom-I-VO) greift, ist offen (`.offen`).
+    * **Art. 22 (Widerrufsrecht)** fehlt ebenfalls in Art. 23 Abs. 1 und ist nur geschützt, wenn der
+      Mitgliedstaat die fakultative Option des Art. 22 Abs. 5 ausgeübt hat (`.nein` ohne Option vs.
+      `.ja` mit Option vs. `.offen`). -/
 theorem art23_1_unabdingbarkeits_asymmetrie_und_romI_art3_4_bruecke :
     let euStaaten : List RomI.Staat := [.mitgliedstaat .DE, .mitgliedstaat .FR]
     let usRecht : RomI.Staat := .drittstaat "US"
     -- Direkte Verknüpfung mit EuLawLean.RomI:
     RomI.unionsfallSchrankeArt3Abs4 usRecht euStaaten = .ja ∧
+    -- Ausdrücklicher Katalog des Art. 23 Abs. 1 (Art. 19–21 vs. Art. 18 & 22):
+    vonArt23Abs1AusdruecklichErfasst .art19Transparenzpflicht = true ∧
+    vonArt23Abs1AusdruecklichErfasst .art20Vertragsanpassung = true ∧
+    vonArt23Abs1AusdruecklichErfasst .art21AlternativeStreitbeilegung = true ∧
+    vonArt23Abs1AusdruecklichErfasst .art18AngemesseneVerguetung = false ∧
+    vonArt23Abs1AusdruecklichErfasst .art22Widerrufsrecht = false ∧
     -- Art. 19, 20, 21: zwingend geschützt gegen Drittstaatsrechtswahl:
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art19Transparenzpflicht .nein usRecht euStaaten = .ja ∧
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art20Vertragsanpassung .nein usRecht euStaaten = .ja ∧
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art21AlternativeStreitbeilegung .nein usRecht euStaaten = .ja ∧
-    -- Art. 18: fehlt in Art. 23 Abs. 1 -> kein Schutz über Art. 23 Abs. 1 + Art. 3 Abs. 4 Rom I!
-    gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art18AngemesseneVerguetung .ja usRecht euStaaten = .nein ∧
+    -- Art. 18: fehlt in Art. 23 Abs. 1 / ErwG 81 -> Schutz über Art. 3 Abs. 4 Rom I (bzw. Art. 9 Rom I) offen:
+    gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art18AngemesseneVerguetung .ja usRecht euStaaten = .offen ∧
     -- Art. 22: hängt an der fakultativen Mitgliedstaatsoption Art. 22 Abs. 5!
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art22Widerrufsrecht .nein usRecht euStaaten = .nein ∧
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art22Widerrufsrecht .ja usRecht euStaaten = .ja ∧
     gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI .art22Widerrufsrecht .offen usRecht euStaaten = .offen := by
   decide
 
-/-- **Konstruktiver Existenzzeuge für die Art.-23-Abs.-1-Unabdingbarkeitslücke:**
-    Es existieren zwei zentrale Rechte des Kapitels 3 (`.art20Vertragsanpassung` vs.
-    `.art18AngemesseneVerguetung`), von denen im identischen reinen Unionssachverhalt mit
-    US-Rechtswahl das eine zwingend geschützt (`.ja`) und das andere ungeschützt (`.nein`) ist. -/
+/-- **Konstruktiver Existenzzeuge für die Art.-23-Abs.-1-Unabdingbarkeits-Asymmetrie:**
+    Im identischen reinen Unionssachverhalt (`DE`) mit US-Rechtswahl existieren drei Rechte des
+    Kapitels 3 mit gegensätzlichem kollisionsrechtlichem Schutzstatus unter Art. 23 Abs. 1,
+    Art. 22 Abs. 5, ErwG 81 und Art. 3 Abs. 4 Rom-I-VO:
+    * `.art19Transparenzpflicht`: zwingend geschützt (`.ja`),
+    * `.art22Widerrufsrecht` (ohne nationale Option Art. 22 Abs. 5): abdingbar / ungeschützt (`.nein`),
+    * `.art18AngemesseneVerguetung`: wegen fehlender Nennung in Art. 23 Abs. 1 / ErwG 81 offen (`.offen`). -/
 theorem art23_1_asymmetrie_existenzzeuge :
-    ∃ rGeschuetzt rUngeschuetzt : Kapitel3Recht,
+    ∃ rGeschuetzt rUngeschuetzt rOffen : Kapitel3Recht,
       gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI rGeschuetzt .nein
         (.drittstaat "US") [.mitgliedstaat .DE] = .ja ∧
       gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI rUngeschuetzt .nein
-        (.drittstaat "US") [.mitgliedstaat .DE] = .nein :=
-  ⟨.art20Vertragsanpassung, .art18AngemesseneVerguetung, rfl, rfl⟩
+        (.drittstaat "US") [.mitgliedstaat .DE] = .nein ∧
+      gegenDrittstaatsRechtswahlGeschuetztArt23UndRomI rOffen .nein
+        (.drittstaat "US") [.mitgliedstaat .DE] = .offen :=
+  ⟨.art19Transparenzpflicht, .art22Widerrufsrecht, .art18AngemesseneVerguetung, rfl, rfl, rfl⟩
 
-/-- **Allgemeinsatz zu Art. 23 Abs. 2 (Computerprogramm-Urheber-Vollausschluss):**
+/-- **Allgemeinsatz zu Art. 23 Abs. 2 (Ausschluss der unionsrechtlichen Mindestrechte für
+    Computerprogramm-Urheber):**
     Für jeden Urheber eines Computerprogramms i. S. d. Art. 2 RL 2009/24/EG entfallen sämtliche
-    Rechte aus den Art. 18, 19, 20, 21 und 22 gleichzeitig und ausnahmslos — unabhängig von
-    Vertragshöhe, Einnahmen, Nichtauswertung oder Stichtag. -/
+    **unionsrechtlichen Mindestrechte** aus den Art. 18, 19, 20, 21 und 22 DSM-RL gleichzeitig und
+    ausnahmslos — unabhängig von Vertragshöhe, Einnahmen, Nichtauswertung oder Stichtag.
+    Weitergehendes nationales Recht bleibt hiervon unberührt (so schließt etwa **§ 69a Abs. 5 UrhG**
+    im deutschen Recht die §§ 32 und 32a UrhG für Computerprogramme gerade nicht aus). -/
 theorem art23_2_software_urheber_vollstaendig_ausgeschlossen
-    (lesartAlt : LesartAltvertraegeArt26VsArt27)
     (l18 : VerguetungsLageArt18) (h18 : l18.istComputerprogrammUrheber = true)
     (l19 : TransparenzLageArt19) (h19 : l19.istComputerprogrammUrheber = true)
     (l20 : VertragsanpassungLageArt20) (h20 : l20.istComputerprogrammUrheber = true)
     (r21 : Kapitel3Recht) (antrag : Bool)
     (l22 : WiderrufLageArt22) (h22 : l22.istComputerprogrammUrheber = true) :
     anspruchAusArt18Besteht l18 = false ∧
-    transparenzPflichtArt19 lesartAlt l19 = .keinePflicht ∧
+    transparenzPflichtArt19 l19 = .keinePflicht ∧
     vertragsanpassungAnspruchArt20 l20 = .nein ∧
     adrVerfahrenEroeffnetArt21 true r21 antrag = false ∧
     widerrufZulaessigArt22 l22 = .nein := by
