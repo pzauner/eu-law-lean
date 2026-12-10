@@ -696,7 +696,11 @@ structure AusfuehrungsFehlerAnfrageArt88_90 where
       gesetzliche Verpflichtungen des ZDL vor? -/
   hoehereGewaltOderRechtspflichtArt93 : Option Bool
   /-- Art. 88 Abs. 1, 2, 5: War der vom Nutzer angegebene Kundenidentifikator (z. B. IBAN)
-      fehlerhaft? (Weitergehende Angaben wie Empfängername ändern daran nach Art. 88 Abs. 5 nichts!) -/
+      fehlerhaft? (Weitergehende Angaben wie Empfängername ändern daran nach Art. 88 Abs. 5
+      isoliert betrachtet nichts; ab dem 9. 10. 2025 [Euro-MS] bzw. 9. 7. 2027 [Nicht-Euro-MS]
+      geht jedoch für Euro-Überweisungen im SEPA-Anwendungsbereich die spezielle
+      VoP-Erstattungspflicht nach Art. 5c Abs. 8 VO (EU) Nr. 260/2012 vor — vgl.
+      `EuLawLean.SEPA.psd2_art88_vs_sepa_vop_erstattung_art5cAbs8`.) -/
   kundenidentifikatorFehlerhaft : Bool
   /-- Art. 89 Abs. 1 / Art. 90: Wurde der Zahlungsauftrag über einen PISP ausgelöst? -/
   ueberPispAusgeloest : Bool
