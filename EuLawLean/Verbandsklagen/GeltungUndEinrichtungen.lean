@@ -20,72 +20,104 @@ Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
   Recht-auf-Reparatur-RL (EU) 2024/1799 (Anhang I Nr. (70), anwendbar ab 31. 7. 2026) und der
   KI-Verordnung / AI Act (EU) 2024/1689 (Anhang I zweite Nr. (68), anwendbar ab 2. 8. 2026 gemäß
   Art. 110 i. V. m. Art. 113 VO (EU) 2024/1689).
-* **Doppelnummerierung `(68)` in Anhang I:** Durch Art. 110 VO (EU) 2024/1689 wurde die KI-VO als
-  Nummer `(68)` in Anhang I eingefügt, obwohl das Gesetz über digitale Dienste (DSA, VO (EU)
-  2022/2065) bereits als Nummer `(68)` geführt wird (gefolgt von Nr. `(69)` Data Act und Nr. `(70)`
-  Recht auf Reparatur). Beide Rechtsakte sind in `02020L1828-20260802` unter der Nummer `(68)`
-  enthalten.
-* **Redaktioneller Fehlverweis in Art. 2 Abs. 2:** Art. 2 Abs. 2 spricht von „Verstöße gemäß
-  Artikel 1“, obwohl der Verstoßtatbestand in **Art. 2 Abs. 1** (und nicht in Art. 1) geregelt
-  ist; alle übrigen Artikel der Richtlinie (z. B. Art. 6 Abs. 2, Art. 8 Abs. 1/3/4, Art. 9 Abs. 8,
-  Art. 16 Abs. 1, Art. 22 Abs. 3) verweisen zutreffend auf „Artikel 2 Absatz 1“.
-* **Aufgehobene Vorgängerakte in Anhang I & gesetzliche Umleitungsnormen:** Anhang I listet in der
-  konsolidierten Fassung `02020L1828-20260802` weiterhin mehrere bereits aufgehobene oder im Jahr
-  2026 auslaufende Vorgänger-Rechtsakte (u. a. Nr. `(1)` RL 85/374/EWG statt RL (EU) 2024/2853 ab
-  9. 12. 2026; Nr. `(5)` RL 1999/44/EG neben Nr. `(66)` RL (EU) 2019/771; Nr. `(11)` RL 2002/65/EG
-  aufgehoben zum 19. 6. 2026 durch RL (EU) 2023/2673 mit Umleitung auf RL 2011/83/EU; Nr. `(18)`
-  VO (EG) Nr. 1371/2007 aufgehoben zum 7. 6. 2023 mit Umleitung nach Art. 39 VO (EU) 2021/782;
-  Nr. `(19)` RL 2008/48/EG aufgehoben zum 20. 11. 2026 mit Umleitung nach Art. 47 RL (EU) 2023/2225;
-  Nr. `(44)` VO (EU) Nr. 524/2013 ODR-VO aufgehoben zum 20. 7. 2025 durch VO (EU) 2024/3228).
-* **Brücke zu bereits formalisierten Rechtsakten in `eu-law-lean`:**
-  - **In Anhang I direkt oder über gesetzliche Umleitungsnorm erfasst (18 Rechtsakte):**
-    Produkthaftung (`(1)` RL 85/374/EWG -> RL (EU) 2024/2853 via Art. 21), Klausel-RL (`(2)` RL
-    93/13/EWG), Fluggastrechte (`(13)` VO (EG) Nr. 261/2004), UGP-RL (`(14)` RL 2005/29/EG),
-    Bahnfahrgastrechte (`(18)` VO (EG) Nr. 1371/2007 -> VO (EU) 2021/782 via Art. 39),
-    Verbraucherkredit (`(19)` RL 2008/48/EG -> CCD2 RL (EU) 2023/2225 via Art. 47),
-    Schifffahrgastrechte (`(35)` VO (EU) Nr. 1177/2010), Verbraucherrechte (`(37)` RL 2011/83/EU,
-    inkl. Fernabsatz von Finanzdienstleistungen via Art. 3 RL (EU) 2023/2673 für Nr. `(11)`),
-    Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011), Pauschalreise (`(53)` RL (EU) 2015/2302),
-    DSGVO (`(56)` VO (EU) 2016/679), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf
-    (`(66)` RL (EU) 2019/771), DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065),
-    Data Act (`(69)` VO (EU) 2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689),
-    Recht auf Reparatur (`(70)` RL (EU) 2024/1799).
+* **Doppelnummerierung und Serienkollision ab Nr. `(68)` in Anhang I:** Die Nummernkollision
+  geht nicht allein auf Art. 110 VO (EU) 2024/1689 (AI Act) zurück, sondern auf fünf
+  aufeinanderfolgende Änderungsrechtsakte, die jeweils am Ende von Anhang I anfügten:
+  - DSA Art. 90 (`32022R2065`): `(68)`
+  - Data Act Art. 48 (`02023R2854-20231222` / `32023R2854`): `68.`
+  - AI Act Art. 110 (`02024R1689-20260727`): `68.`
+  - Recht-auf-Reparatur-RL Art. 17 (`32024L1799`): `69.`
+  - Cyber Resilience Act Art. 67: Erstfassung `(69)` (`32024R2847`), berichtigt auf `(72)` in
+    `02024R2847-20241120` (Geltungsbeginn 11. 12. 2027 gemäß Art. 71 Abs. 2 CRA).
+  Die Konsolidierung des Amts für Veröffentlichungen (`02020L1828-20260802`) wies dem Data Act
+  die Nr. `(69)` und der Recht-auf-Reparatur-RL die Nr. `(70)` zu, beließ jedoch sowohl den DSA
+  als auch den AI Act unter der Nr. `(68)`.
+* **Deutschsprachige Sprachabweichung (`S`) in Art. 2 Abs. 2:** Die deutsche Fassung des Art. 2
+  Abs. 2 weicht doppelt von den übrigen Sprachfassungen ab: Sie spricht erstens von „Verstöße
+  gemäß Artikel 1“ statt „Absatz 1“ (EN: „infringements referred to in paragraph 1“; FR:
+  „infractions visées au paragraphe 1“; alle übrigen Artikel der deutschen Fassung verweisen
+  zutreffend auf „Artikel 2 Absatz 1“) und verengt zweitens auf „die in Anhang I in Bezug
+  genommenen Vorschriften des Unionsrechts oder des nationalen Rechts“, während EN („rules under
+  Union or national law“) und FR („règles du droit de l’Union ou du droit national“) sämtliche
+  unions- und mitgliedstaatlichen vertraglichen und außervertraglichen Abhilfen unberührt lassen.
+* **Aufgehobene Vorgängerakte in Anhang I, gesetzliche Umleitungsnormen & Stichtagsstaffelung:**
+  Anhang I listet in der konsolidierten Fassung `02020L1828-20260802` weiterhin mehrere bereits
+  aufgehobene oder zeitversetzt auslaufende Rechtsakte, weshalb `anhangIStatusFormalisiert`
+  zeitlich nach `(stichtag : DatumZahl)` parametrisiert ist:
+  - Nr. `(18)` VO (EG) Nr. 1371/2007 aufgehoben zum 7. 6. 2023 mit Umleitung auf VO (EU) 2021/782
+    nach **Art. 40 UAbs. 2 VO (EU) 2021/782** (Art. 39 betrifft die Berichterstattung);
+  - Nr. `(11)` RL 2002/65/EG aufgehoben zum 19. 6. 2026 durch RL (EU) 2023/2673 mit Umleitung auf
+    RL 2011/83/EU; Nr. `(5)` RL 1999/44/EG steht neben Nr. `(66)` RL (EU) 2019/771;
+  - AI Act (VO (EU) 2024/1689) steht ab **2. 8. 2026** (`20260802`) in Anhang I (zweite Nr. `(68)`),
+    während die Hochrisiko-Pflichten des Kapitels III Abschnitte 1–3 gemäß Art. 113 Buchst. c
+    (i. d. F. VO (EU) 2026/1744) erst ab **2. 12. 2027** (Anhang III) bzw. **2. 8. 2028**
+    (Art. 6 Abs. 1 / Anhang I) gelten;
+  - Nr. `(19)` RL 2008/48/EG aufgehoben zum **20. 11. 2026** (`20261120`) mit Umleitung auf CCD2
+    RL (EU) 2023/2225 nach **Art. 47 UAbs. 4 RL (EU) 2023/2225** (Altverträge bleiben gemäß
+    Art. 47 UAbs. 2 unter RL 2008/48/EG);
+  - Nr. `(1)` RL 85/374/EWG aufgehoben zum **9. 12. 2026** (`20261209`) mit Umleitung auf PLD
+    RL (EU) 2024/2853 nach **Art. 21 RL (EU) 2024/2853** (vor dem 9. 12. 2026 in Verkehr gebrachte
+    oder in Betrieb genommene Produkte bleiben unter Nr. `(1)` RL 85/374/EWG);
+  - Cyber Resilience Act VO (EU) 2024/2847 tritt gemäß Art. 65, Art. 67 und Art. 71 Abs. 2 CRA ab
+    **11. 12. 2027** (`20271211`) als Nr. `(72)` in Anhang I ein;
+  - Nr. `(44)` VO (EU) Nr. 524/2013 (ODR-VO, materiell zum 20. 7. 2025 durch VO (EU) 2024/3228
+    aufgehoben) wird erst mit Wirkung ab **20. 9. 2028** (`20280920`) durch Art. 4 i. V. m. Art. 5
+    Abs. 1 UAbs. 2 RL (EU) 2025/2647 aus Anhang I gestrichen.
+* **Brücke zu bereits formalisierten Rechtsakten in `eu-law-lean` (zeitlich parametrisiert):**
+  - **In Anhang I direkt oder zeitgestaffelt über Umleitungsnorm / Nachtrag erfasst:**
+    Produkthaftung (`(1)` RL 85/374/EWG -> RL (EU) 2024/2853 via Art. 21 ab `20261209`), Klausel-RL
+    (`(2)` RL 93/13/EWG), Fluggastrechte (`(13)` VO (EG) Nr. 261/2004), UGP-RL (`(14)` RL
+    2005/29/EG), Bahnfahrgastrechte (`(18)` VO (EG) Nr. 1371/2007 -> VO (EU) 2021/782 via
+    **Art. 40 UAbs. 2** ab `20230607`), Verbraucherkredit (`(19)` RL 2008/48/EG -> CCD2 RL (EU)
+    2023/2225 via Art. 47 UAbs. 4 ab `20261120`), Schifffahrgastrechte (`(35)` VO (EU) Nr.
+    1177/2010), Verbraucherrechte (`(37)` RL 2011/83/EU, inkl. Fernabsatz von Finanzdienstleistungen
+    via Art. 3 RL (EU) 2023/2673 für Nr. `(11)`), Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011),
+    ODR-VO als zeitlich auslaufender Referenzakt (`(44)` VO (EU) Nr. 524/2013 bis `20280919`,
+    gestrichen ab `20280920`), Pauschalreise (`(53)` RL (EU) 2015/2302), DSGVO (`(56)` VO (EU)
+    2016/679), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf (`(66)` RL (EU) 2019/771),
+    DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065), Data Act (`(69)` VO (EU)
+    2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf Reparatur
+    (`(70)` RL (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab `20271211`).
   - **Über Art. 2 Abs. 3 & ErwG 21 ausdrücklich unberührt (EU-IPR):** Brüssel-Ia-VO (EU) Nr.
     1215/2012 (mit Grenze nach ErwG 22 für Verwaltungsbehörden), Rom-I-VO (EG) Nr. 593/2008,
     Rom-II-VO (EG) Nr. 864/2007.
-  - **Nicht in Anhang I (Stand 2. 8. 2026):** eIDAS-VO (EU) Nr. 910/2014, Umweltinfo-RL
-    2003/4/EG, DORA VO (EU) 2022/2554, Cyber Resilience Act VO (EU) 2024/2847, PPWR VO (EU)
-    2025/40 (vorbehaltlich nationaler Ausdehnung nach ErwG 18).
+  - **Nicht in Anhang I:** eIDAS-VO (EU) Nr. 910/2014, Umweltinfo-RL 2003/4/EG, DORA VO (EU)
+    2022/2554, PPWR VO (EU) 2025/40 (sowie CRA bis `20271210` und ODR-VO ab `20280920`, jeweils
+    vorbehaltlich nationaler Ausdehnung nach ErwG 18).
 
 Modelliert:
-* **Art. 1 Abs. 1–3:** Mindeststandard (mindestens ein Verbandsklageverfahren für sowohl
+* **Art. 1 Abs. 2–3:** Mindeststandard (mindestens ein Verbandsklageverfahren für sowohl
   Unterlassungs- als auch Abhilfeentscheidungen), Verschlechterungsverbot (Abs. 2 Satz 3) und
-  freie Wahl der Verfahrensmittel durch qualifizierte Einrichtungen (Abs. 3).
-* **Art. 2 Abs. 1–3 & Anhang I:** Sachlicher Anwendungsbereich (Verstoß durch Unternehmer gegen
-  Anhang-I-Rechtsakte einschl. nationaler Umsetzung, Beeinträchtigung oder drohende Beeinträchtigung
-  der Kollektivinteressen der Verbraucher, innerstaatlich und grenzüberschreitend, einschließlich
-  bereits vor Klageerhebung oder vor Verfahrensabschluss eingestellter Verstöße), Unberührtheit
-  der Anhang-I-Rechtsakte, vertraglicher/außervertraglicher Abhilfen und des EU-IPR (Brüssel Ia,
-  Rom I, Rom II) sowie Abbildung der in `eu-law-lean` formalisierten Rechtsakte gegen Anhang I
-  (einschl. der 2026er Nachträge und der Doppelnummerierung `(68)`).
-* **Art. 3 Nr. 1–10:** Begriffsbestimmungen (Verbraucher, Unternehmer unabhängig von privater
-  oder öffentlicher Natur, Kollektivinteressen, qualifizierte Einrichtung, Verbandsklage,
-  Abgrenzung innerstaatliche vs. grenzüberschreitende Verbandsklage allein anhand des
-  Verhältnisses von Benennungsmitgliedstaat und Klagemitgliedstaat nach Nr. 6–7 und ErwG 23,
-  Praktik, rechtskräftige Entscheidung, Abhilfeentscheidung).
-* **Art. 4 Abs. 1–7:** Qualifizierte Einrichtungen — zwingende sechs kumulative Kriterien des
+  freie Wahl der Verfahrensmittel durch qualifizierte Einrichtungen (Abs. 3). (Art. 1 Abs. 1 ist
+  als Zweckbestimmung wörtlich zitiert.)
+* **Art. 2 Abs. 1, Abs. 3 & Anhang I:** Sachlicher Anwendungsbereich (Verstoß durch Unternehmer
+  gegen Anhang-I-Rechtsakte einschl. nationaler Umsetzung, Beeinträchtigung oder drohende
+  Beeinträchtigung der Kollektivinteressen der Verbraucher, innerstaatlich und grenzüberschreitend,
+  einschließlich bereits vor Klageerhebung oder vor Verfahrensabschluss eingestellter Verstöße),
+  Brüssel-Ia-Anwendbarkeit nach Forum (Abs. 3, ErwG 21–22) sowie zeitlich nach `DatumZahl`
+  parametrisierte Abbildung der in `eu-law-lean` formalisierten Rechtsakte (inkl. ODR-VO Nr. `(44)`
+  und Änderungsbefehls-Kollisionen) gegen Anhang I. (Art. 2 Abs. 2 ist mit Hinweis auf die
+  deutschsprachige Sprachabweichung `S` wörtlich zitiert.)
+* **Art. 3 Nr. 1–2, 6–7, 10:** Begriffsbestimmungen für Verbraucher (Nr. 1), Unternehmer
+  unabhängig von privater oder öffentlicher Natur (Nr. 2), Abgrenzung innerstaatliche vs.
+  grenzüberschreitende Verbandsklage allein anhand des Verhältnisses von Benennungsmitgliedstaat
+  und Klagemitgliedstaat (Nr. 6–7, ErwG 23) sowie nicht abschließender Katalog der Abhilfeformen
+  (Nr. 10, mit `.sonstigeNachUnionsOderNationalemRecht` wegen EN „such as“ / FR „tels que“).
+  (Art. 3 Nr. 3–5, 8–9 sind wörtlich zitiert.)
+* **Art. 4 Abs. 3–7:** Qualifizierte Einrichtungen — zwingende sechs kumulative Kriterien des
   Art. 4 Abs. 3 Buchst. a–f für grenzüberschreitende Verbandsklagen (mit exakter
   12-Monats-Vorbestandsschwelle in Buchst. a, Gemeinnützigkeit in Buchst. c, Insolvenzfreiheit in
   Buchst. d, Unabhängigkeit und Konfliktvermeidungsverfahren in Buchst. e, Website-Transparenz in
   Buchst. f), mitgliedstaatliche Kriterien für innerstaatliche Einrichtungen (Abs. 4–5),
   Ad-hoc-Benennung ausschließlich für eine bestimmte innerstaatliche Verbandsklage (Abs. 6,
   ErwG 28) sowie öffentliche Stellen „ungeachtet der Absätze 3 und 4“ einschl. Fortgeltung nach
-  RL 2009/22/EG (Abs. 7).
-* **Art. 5 Abs. 1–5:** Mitteilung des Verzeichnisses bis 26. 12. 2023 (Abs. 1), periodische
-  Überprüfung mindestens alle fünf Jahre (Abs. 3, exakte 5-Jahres-Grenze) mit zwingendem
-  Statusverlust bei Wegfall auch nur eines Kriteriums aus Art. 4 Abs. 3, anlassbezogene
-  Überprüfung auf Bedenken von Mitgliedstaat/Kommission sowie Geltendmachung begründeter Bedenken
-  durch den beklagten Unternehmer im Verfahren (Abs. 4–5).
+  RL 2009/22/EG (Abs. 7). (Art. 4 Abs. 1–2 sind wörtlich zitiert.)
+* **Art. 5 Abs. 1, 3 und 4 Satz 3:** Mitteilung des Verzeichnisses bis 26. 12. 2023 (Abs. 1),
+  tagesgenaue periodische Überprüfungsfrist von mindestens fünf Kalenderjahren (Abs. 3) mit
+  zwingendem Statusverlust bei Wegfall auch nur eines Kriteriums aus Art. 4 Abs. 3 sowie
+  Geltendmachung begründeter Bedenken durch den beklagten Unternehmer im Verfahren (Abs. 4 Satz 3).
+  (Art. 5 Abs. 4 Satz 1–2 ist wörtlich zitiert; Art. 5 Abs. 2 und Abs. 5 sind nicht separat
+  modelliert.)
 * **Art. 6 Abs. 1–3:** Grenzüberschreitende Klagebefugnis vorab benannter Einrichtungen (Abs. 1),
   gemeinsame Klage mehrerer Einrichtungen aus verschiedenen Mitgliedstaaten (Abs. 2) sowie
   gegenseitige Anerkennung über das Verzeichnis nach Art. 5 Abs. 1 unbeschadet des gerichtlichen
@@ -161,6 +193,12 @@ def art2_1 : Zitat := zitat "02020L1828-20260802" "Art. 2 Abs. 1"
   auch dann, wenn diese Verstöße vor Erhebung der Verbandsklage oder vor Abschluss der \
   Verbandsklage eingestellt wurden."
 
+/-- Art. 2 Abs. 2 — **deutschsprachige Sprachabweichung (`S`):** Der deutsche Text nennt „die in
+    Anhang I in Bezug genommenen Vorschriften … für Verstöße gemäß Artikel 1“, während EN
+    („rules under Union or national law providing for contractual and non-contractual remedies
+    available to consumers for the infringements referred to in paragraph 1“) und FR („règles du
+    droit de l’Union ou du droit national … pour les infractions visées au paragraphe 1“) ohne
+    Anhang-I-Verengung auf **Absatz 1** verweisen. -/
 def art2_2 : Zitat := zitat "02020L1828-20260802" "Art. 2 Abs. 2"
   "Diese Richtlinie berührt nicht die in Anhang I in Bezug genommenen Vorschriften des \
   Unionsrechts oder des nationalen Rechts, mit denen den Verbrauchern für Verstöße gemäß \
@@ -216,6 +254,9 @@ def art3_9 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 9"
   eines Mitgliedstaats, gegen die ein ordentlicher Rechtsbehelf nicht oder nicht mehr eingelegt \
   werden kann."
 
+/-- Art. 3 Nr. 10 — **DE vs. EN/FR:** Die deutsche Formulierung „Abhilfe in Form von“ liest sich
+    abschließender als EN („remedies such as“) und FR („mesures de réparation tels que“), die die
+    sechs genannten Formen ausdrücklich als nicht abschließende Beispiele ausweisen. -/
 def art3_10 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 10"
   "„Abhilfeentscheidung“ eine Entscheidung, durch die ein Unternehmer verpflichtet wird, den \
   betroffenen Verbrauchern je nach Fall und soweit dies im Unionsrecht oder im nationalen Recht \
@@ -356,6 +397,12 @@ def anhangI_nr38_bus : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (38)"
   "Verordnung (EU) Nr. 181/2011 des Europäischen Parlaments und des Rates vom 16. Februar 2011 \
   über die Fahrgastrechte im Kraftomnibusverkehr"
 
+def anhangI_nr44_odr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (44)"
+  "(44) Verordnung (EU) Nr. 524/2013 des Europäischen Parlaments und des Rates vom 21. Mai 2013 \
+  über die Online-Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung \
+  (EG) Nr. 2006/2004 und der Richtlinie 2009/22/EG (Verordnung über Online-Streitbeilegung in \
+  Verbraucherangelegenheiten) (ABl. L 165 vom 18.6.2013, S. 1): Artikel 14."
+
 def anhangI_nr53_pauschalreise : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (53)"
   "Richtlinie (EU) 2015/2302 des Europäischen Parlaments und des Rates vom 25. November 2015 über \
   Pauschalreisen und verbundene Reiseleistungen"
@@ -394,6 +441,70 @@ def anhangI_nr68_doppelt_aiAct : Zitat := zitat "02020L1828-20260802" "Anhang I 
 def anhangI_nr70_r2r : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (70)"
   "(70) Richtlinie (EU) 2024/1799 des Europäischen Parlaments und des Rates vom 13. Juni 2024 über \
   gemeinsame Vorschriften zur Förderung der Reparatur von Waren"
+
+/-! ### Wörtliche Änderungsbefehle zu Anhang I und Umleitungsnormen aus Drittakten -/
+
+def dsa_art90_aenderung_anhangI : Zitat := zitat "32022R2065" "Art. 90"
+  "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „(68) Verordnung \
+  (EU) 2022/2065 des Europäischen Parlaments und des Rates vom 19. Oktober 2022 über einen \
+  Binnenmarkt für digitale Dienste (Gesetz über digitale Dienste) und zur Änderung der Richtlinie \
+  2000/31/EG (Gesetz über digitale Dienste) (ABl. L 277 vom 27.10.2022, S. 1.“"
+
+def dataAct_art48_aenderung_anhangI : Zitat := zitat "02023R2854-20231222" "Art. 48"
+  "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „68. Verordnung \
+  (EU) 2023/2854 des Rates und des Europäischen Parlaments vom 13. Dezember 2023 über harmonisierte \
+  Vorschriften für einen fairen Datenzugang und eine faire Datennutzung sowie zur Änderung der \
+  Verordnung (EU) 2017/2394 und der Richtlinie (EU) 2020/1828 (Datenverordnung) (ABl. L, \
+  2023/2854, 22.12.2023, ELI: http://data.europa.eu/eli/reg/2023/2854/oj).“"
+
+def aiAct_art110_aenderung_anhangI : Zitat := zitat "02024R1689-20260727" "Art. 110"
+  "In Anhang I der Richtlinie (EU) 2020/1828 des Europäischen Parlaments und des Rates ( 3 ) wird \
+  die folgende Nummer angefügt: „68. Verordnung (EU) 2024/1689 des Europäischen Parlaments und \
+  des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz"
+
+def aiAct_art113_hochrisiko_stichtage : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. c"
+  "c) Kapitel III Abschnitte 1, 2 und 3, mit Ausnahme von Artikel 6 Absatz 5, gelten ab dem: \
+  i) 2. Dezember 2027 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 2 und Anhang III als \
+  hochriskant eingestuft sind, und ii) 2. August 2028 in Bezug auf KI-Systeme, die gemäß \
+  Artikel 6 Absatz 1 und Anhang I als hochriskant eingestuft sind;"
+
+def r2r_art17_aenderung_anhangI : Zitat := zitat "32024L1799" "Art. 17"
+  "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „69. Richtlinie \
+  (EU) 2024/1799 des Europäischen Parlaments und des Rates vom 13. Juni 2024 über gemeinsame \
+  Vorschriften zur Förderung der Reparatur von Waren und zur Änderung der Verordnung (EU) \
+  2017/2394 und der Richtlinien (EU) 2019/771 und (EU) 2020/1828 (ABl. L, 2024/1799, 10.7.2024, \
+  ELI: http://data.europa.eu/eli/dir/2024/1799/oj).“"
+
+def cra_art67_erstfassung_anhangI : Zitat := zitat "32024R2847" "Art. 67"
+  "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „(69) Verordnung \
+  (EU) 2024/2847 des Europäischen Parlaments und des Rates (*2)."
+
+def cra_art67_konsolidiert_anhangI : Zitat := zitat "02024R2847-20241120" "Art. 67"
+  "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „(72) Verordnung \
+  (EU) 2024/2847 des Europäischen Parlaments und des Rates ( *2 )."
+
+def cra_art71_geltungsbeginn : Zitat := zitat "02024R2847-20241120" "Art. 71 Abs. 2"
+  "Diese Verordnung gilt ab dem 11. Dezember 2027."
+
+def bahn_art40_umleitung : Zitat := zitat "32021R0782" "Art. 40"
+  "Die Verordnung (EG) Nr. 1371/2007 wird mit Wirkung vom 7. Juni 2023 aufgehoben. Bezugnahmen \
+  auf die aufgehobene Verordnung gelten als Bezugnahmen auf die vorliegende Verordnung und sind \
+  nach Maßgabe der Entsprechungstabelle in Anhang IV zu lesen."
+
+def ccd2_art47_umleitung : Zitat := zitat "02023L2225-20231030" "Art. 47"
+  "Die Richtlinie 2008/48/EG wird mit Wirkung vom 20. November 2026 aufgehoben. Ungeachtet des \
+  Unterabsatzes 1 gilt für Kreditverträge, die am 20. November 2026 bestehen, bis zu deren \
+  Beendigung weiter die Richtlinie 2008/48/EG."
+
+def ccd2_art47_bezugnahmen : Zitat := zitat "02023L2225-20231030" "Art. 47 UAbs. 4"
+  "Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende \
+  Richtlinie und sind nach Maßgabe der Entsprechungstabelle in Anhang IV zu lesen."
+
+def pld_art21_umleitung : Zitat := zitat "02024L2853-20241118" "Art. 21"
+  "Die Richtlinie 85/374/EWG wird mit Wirkung vom 9. Dezember 2026 aufgehoben. Sie gilt jedoch \
+  weiterhin für Produkte, die vor diesem Zeitpunkt in Verkehr gebracht oder in Betrieb genommen \
+  wurden. Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende \
+  Richtlinie und sind nach Maßgabe der Entsprechungstabelle im Anhang zu lesen."
 
 def erwg14_verbraucherbegriff : Zitat := zitat "32020L1828" "ErwG 14"
   "Diese Richtlinie sollte jedoch die Interessen natürlicher Personen, die durch solche Verstöße \
@@ -486,7 +597,51 @@ theorem optionBoolZuErgebnis_eq_ja (o : Option Bool) :
   | none => decide
   | some b => cases b <;> decide
 
-/-! ## Art. 1 und Art. 2: Mindeststandard, Anwendungsbereich und Anhang I (inkl. 2026er Stand) -/
+/-! ## Art. 1 und Art. 2: Mindeststandard, Anwendungsbereich und Anhang I (zeitlich parametrisiert) -/
+
+/-- Kalenderdatum im ISO-Format `YYYYMMDD` (z. B. `20260802` = 2. August 2026). -/
+abbrev DatumZahl := Nat
+
+/-- Art. 40 VO (EU) 2021/782: Aufhebung der VO (EG) Nr. 1371/2007 und Umleitung der Bezugnahme in
+    Anhang I Nr. `(18)` auf VO (EU) 2021/782 ab 7. Juni 2023. -/
+def stichtagBahnUmleitung : DatumZahl := 20230607
+
+/-- Art. 17 RL (EU) 2024/1799: Geltungsbeginn der Recht-auf-Reparatur-RL in Anhang I Nr. `(70)` ab
+    31. Juli 2026. -/
+def stichtagR2RAnhangI : DatumZahl := 20260731
+
+/-- Art. 110 & Art. 113 VO (EU) 2024/1689: Konsolidierungsstichtag `02020L1828-20260802` und
+    Eintritt des AI Act in Anhang I (zweite Nr. `(68)`) ab 2. August 2026.
+    Hinweis: Die Hochrisiko-Pflichten (Kapitel III Abschnitte 1–3) gelten gemäß Art. 113 Buchst. c
+    (i. d. F. VO (EU) 2026/1744) erst ab `20271202` (Anhang III) bzw. `20280802` (Anhang I). -/
+def stichtagAIActAnhangI : DatumZahl := 20260802
+
+/-- Art. 47 UAbs. 1 & 4 RL (EU) 2023/2225 (CCD2): Aufhebung der RL 2008/48/EG und Umleitung der
+    Bezugnahme in Anhang I Nr. `(19)` auf CCD2 ab 20. November 2026 (für bestehende Altverträge
+    gilt gemäß Art. 47 UAbs. 2 RL 2008/48/EG weiter). -/
+def stichtagCCD2Umleitung : DatumZahl := 20261120
+
+/-- Art. 21 RL (EU) 2024/2853 (PLD): Aufhebung der RL 85/374/EWG und Umleitung der Bezugnahme in
+    Anhang I Nr. `(1)` auf RL (EU) 2024/2853 ab 9. Dezember 2026 (zuvor in Verkehr gebrachte oder
+    in Betrieb genommene Produkte verbleiben unter Nr. `(1)` RL 85/374/EWG). -/
+def stichtagPLDUmleitung : DatumZahl := 20261209
+
+/-- Art. 113 Buchst. c Ziff. i VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744): Geltungsbeginn der
+    Hochrisiko-Pflichten für Anhang-III-KI-Systeme am 2. Dezember 2027. -/
+def stichtagAIActHochrisikoAnhangIII : DatumZahl := 20271202
+
+/-- Art. 65, Art. 67 und Art. 71 Abs. 2 VO (EU) 2024/2847 (CRA): Eintritt des Cyber Resilience Act
+    als Nr. `(72)` in Anhang I ab 11. Dezember 2027. -/
+def stichtagCRAAnhangI : DatumZahl := 20271211
+
+/-- Art. 113 Buchst. c Ziff. ii VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744): Geltungsbeginn der
+    Hochrisiko-Pflichten für Produkt-KI-Systeme nach Art. 6 Abs. 1 / Anhang I am 2. August 2028. -/
+def stichtagAIActHochrisikoAnhangI : DatumZahl := 20280802
+
+/-- Art. 4 i. V. m. Art. 5 Abs. 1 UAbs. 2 RL (EU) 2025/2647: Formelle Streichung der ODR-VO
+    (VO (EU) Nr. 524/2013, Nr. `(44)`) aus Anhang I ab 20. September 2028 (nachdem die ODR-VO
+    materiell bereits zum 20. Juli 2025 durch VO (EU) 2024/3228 aufgehoben wurde). -/
+def stichtagODRStreichungAnhangI : DatumZahl := 20280920
 
 /-- Art. 1 Abs. 2: Prüfung, ob die nationale Umsetzung das unionsrechtliche Mindestniveau wahrt.
     Erforderlich sind mindestens ein richtlinienkonformes Verfahren für sowohl Unterlassungs- als
@@ -523,8 +678,9 @@ def verfahrensmittelWahlZulaessigArt1Abs3
   | .parallelesNationalesVerfahren =>
     if parallelesNationalesVerfahrenBesteht then .ja else .nein
 
-/-- Einordnung der in `eu-law-lean` formalisierten EU-Rechtsakte im Verhältnis zu Anhang I der
-    Verbandsklagen-RL (`02020L1828-20260802`) und Art. 2 Abs. 3. -/
+/-- Einordnung der in `eu-law-lean` formalisierten EU-Rechtsakte (sowie der zeitlich auslaufenden
+    ODR-VO Nr. `(44)` als Anhang-I-Referenzakt) im Verhältnis zu Anhang I der Verbandsklagen-RL
+    (`02020L1828-20260802`) und Art. 2 Abs. 3. -/
 inductive FormalisierterRechtsakt where
   | produkthaftung2024_2853
   | klauselRL_93_13
@@ -535,6 +691,7 @@ inductive FormalisierterRechtsakt where
   | schiff_1177_2010
   | verbraucherrechte_2011_83
   | bus_181_2011
+  | odrVO_524_2013
   | pauschalreise_2015_2302
   | dsgvo_2016_679
   | digitaleInhalte_2019_770
@@ -554,58 +711,103 @@ inductive FormalisierterRechtsakt where
   | ppwr_2025_40
 deriving DecidableEq, Repr
 
-/-- Status eines Rechtsakts in Bezug auf Anhang I (`02020L1828-20260802`) und Art. 2 Abs. 3. -/
+/-- Status eines Rechtsakts in Bezug auf Anhang I (`02020L1828-20260802` und zeitlich nachfolgende
+    Änderungs- bzw. Umleitungsstichtage) sowie Art. 2 Abs. 3. -/
 inductive AnhangIStatus where
-  /-- Unmittelbar unter der angegebenen Nummer in Anhang I (`02020L1828-20260802`) aufgeführt. -/
+  /-- Unmittelbar unter der angegebenen Nummer in Anhang I aufgeführt. -/
   | direktInAnhangI (nummer : Nat)
-  /-- Vorgänger-Rechtsakt steht noch im Wortlaut von Anhang I; der Nachfolgeakt wird über dessen
-      gesetzliche Umleitungsnorm erfasst (z. B. Art. 39 VO (EU) 2021/782, Art. 47 RL (EU) 2023/2225,
-      Art. 21 RL (EU) 2024/2853). -/
+  /-- Vorgänger-Rechtsakt steht noch im Wortlaut von Anhang I; der Nachfolgeakt wird ab seinem
+      Aufhebungs- und Umleitungsstichtag über die gesetzliche Umleitungsnorm erfasst (Art. 40
+      UAbs. 2 VO (EU) 2021/782, Art. 47 UAbs. 4 RL (EU) 2023/2225, Art. 21 RL (EU) 2024/2853). -/
   | ueberUmleitungsnormInAnhangI (vorgaengerNummer : Nat)
   /-- Kein materieller Anhang-I-Rechtsakt, aber als EU-IPR-Instrument gemäß Art. 2 Abs. 3 und
       ErwG 21 ausdrücklich unberührt und auf Verbandsklagen anwendbar. -/
   | unberuehrtesEuIprArt2Abs3
-  /-- Nicht in Anhang I (Stand `02020L1828-20260802`); unionsrechtlich nicht vom Pflichtbereich
-      der Richtlinie erfasst (nationale Ausdehnung nach ErwG 18 bleibt möglich). -/
+  /-- Zum maßgeblichen `stichtag` nicht in Anhang I erfasst (entweder überhaupt nicht gelistet,
+      noch nicht wirksam umgeleitet/aufgenommen oder bereits aus Anhang I gestrichen; nationale
+      Ausdehnung nach ErwG 18 bleibt möglich). -/
   | nichtInAnhangI
 deriving DecidableEq, Repr
 
-/-- Ordnet jedem in `eu-law-lean` formalisierten Rechtsakt seinen exakten Anhang-I-Status im Stand
-    `02020L1828-20260802` zu.
-    Besonderheit: Sowohl `dsa_2022_2065` als auch `aiAct_2024_1689` tragen im amtlichen Text von
-    `02020L1828-20260802` die Ziffer `(68)` (Doppelnummerierung durch Art. 110 VO (EU) 2024/1689). -/
-def anhangIStatusFormalisiert : FormalisierterRechtsakt → AnhangIStatus
-  | .produkthaftung2024_2853    => .ueberUmleitungsnormInAnhangI 1
-  | .klauselRL_93_13            => .direktInAnhangI 2
-  | .fluggastrechte_261_2004    => .direktInAnhangI 13
-  | .ugp_2005_29                => .direktInAnhangI 14
-  | .bahn_2021_782              => .ueberUmleitungsnormInAnhangI 18
-  | .verbraucherkredit_2023_2225 => .ueberUmleitungsnormInAnhangI 19
-  | .schiff_1177_2010           => .direktInAnhangI 35
-  | .verbraucherrechte_2011_83  => .direktInAnhangI 37
-  | .bus_181_2011               => .direktInAnhangI 38
-  | .pauschalreise_2015_2302    => .direktInAnhangI 53
-  | .dsgvo_2016_679             => .direktInAnhangI 56
-  | .digitaleInhalte_2019_770   => .direktInAnhangI 65
-  | .warenkauf_2019_771         => .direktInAnhangI 66
-  | .dma_2022_1925              => .direktInAnhangI 67
-  | .dsa_2022_2065              => .direktInAnhangI 68
-  | .dataAct_2023_2854          => .direktInAnhangI 69
-  | .aiAct_2024_1689            => .direktInAnhangI 68
-  | .rechtAufReparatur_2024_1799 => .direktInAnhangI 70
-  | .bruesselIa_1215_2012       => .unberuehrtesEuIprArt2Abs3
-  | .romI_593_2008              => .unberuehrtesEuIprArt2Abs3
-  | .romII_864_2007             => .unberuehrtesEuIprArt2Abs3
-  | .eidas_910_2014             => .nichtInAnhangI
-  | .umweltinfo_2003_4          => .nichtInAnhangI
-  | .dora_2022_2554             => .nichtInAnhangI
-  | .cra_2024_2847              => .nichtInAnhangI
-  | .ppwr_2025_40               => .nichtInAnhangI
+/-- Gesetzliche Nummer, die die jeweiligen Änderungsrechtsakte in ihrer **Erstfassung** am Ende
+    von Anhang I der RL (EU) 2020/1828 anzufügen anordneten:
+    * DMA Art. 52: `(67)`
+    * DSA Art. 90 (`32022R2065`): `(68)`
+    * Data Act Art. 48 (`32023R2854` / `02023R2854-20231222`): `68.`
+    * AI Act Art. 110 (`02024R1689-20260727`): `68.`
+    * Recht auf Reparatur Art. 17 (`32024L1799`): `69.`
+    * CRA Art. 67 Erstfassung (`32024R2847`): `(69)` (später berichtigt auf `(72)` in
+      `02024R2847-20241120`). -/
+def aenderungsBefehlNummerErstfassung : FormalisierterRechtsakt → Option Nat
+  | .dma_2022_1925               => some 67
+  | .dsa_2022_2065               => some 68
+  | .dataAct_2023_2854           => some 68
+  | .aiAct_2024_1689             => some 68
+  | .rechtAufReparatur_2024_1799 => some 69
+  | .cra_2024_2847               => some 69
+  | _                            => none
 
-/-- Prüft, ob ein formalisierter Rechtsakt (direkt oder über gesetzliche Umleitungsnorm) in den
-    sachlichen Pflicht-Anwendungsbereich des Anhangs I (Art. 2 Abs. 1) fällt. -/
-def vonAnhangIErfasst (r : FormalisierterRechtsakt) : Bool :=
-  match anhangIStatusFormalisiert r with
+/-- Berichtigte Änderungsbefehlsnummer für die ab `(67)` angefügten Rechtsakte (CRA Art. 67
+    berichtigt von `(69)` in `32024R2847` auf `(72)` in `02024R2847-20241120`). -/
+def aenderungsBefehlNummerBerichtigt : FormalisierterRechtsakt → Option Nat
+  | .cra_2024_2847 => some 72
+  | r              => aenderungsBefehlNummerErstfassung r
+
+/-- Ordnet jedem Rechtsakt seinen zeitlich exakten Anhang-I-Status zum `stichtag : DatumZahl`
+    (`YYYYMMDD`) zu:
+    * **Bahn (VO (EU) 2021/782):** Umleitung über Nr. `(18)` nach **Art. 40 UAbs. 2** ab `20230607`.
+    * **Recht auf Reparatur (RL (EU) 2024/1799):** Nr. `(70)` (vom Amt für Veröffentlichungen aus
+      `69.` hochgezählt) ab `20260731`.
+    * **AI Act (VO (EU) 2024/1689):** zweite Nr. `(68)` ab `20260802` (unbeschadet des späteren
+      Geltungsbeginns der Hochrisiko-Pflichten nach Art. 113 Buchst. c ab `20271202` / `20280802`).
+    * **CCD2 (RL (EU) 2023/2225):** Umleitung über Nr. `(19)` nach Art. 47 UAbs. 4 ab `20261120`
+      (Altverträge verbleiben gemäß Art. 47 UAbs. 2 unter RL 2008/48/EG).
+    * **PLD (RL (EU) 2024/2853):** Umleitung über Nr. `(1)` nach Art. 21 ab `20261209` (vorher in
+      Verkehr gebrachte/in Betrieb genommene Produkte verbleiben unter Nr. `(1)` RL 85/374/EWG).
+    * **CRA (VO (EU) 2024/2847):** Nr. `(72)` (Art. 65, Art. 67, Art. 71 Abs. 2) ab `20271211`.
+    * **ODR-VO (VO (EU) Nr. 524/2013):** formell Nr. `(44)` bis `20280919`, gestrichen ab
+      `20280920` (Art. 4, Art. 5 Abs. 1 UAbs. 2 RL (EU) 2025/2647). -/
+def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt → AnhangIStatus
+  | .produkthaftung2024_2853 =>
+    if stichtag ≥ stichtagPLDUmleitung then .ueberUmleitungsnormInAnhangI 1 else .nichtInAnhangI
+  | .klauselRL_93_13 => .direktInAnhangI 2
+  | .fluggastrechte_261_2004 => .direktInAnhangI 13
+  | .ugp_2005_29 => .direktInAnhangI 14
+  | .bahn_2021_782 =>
+    if stichtag ≥ stichtagBahnUmleitung then .ueberUmleitungsnormInAnhangI 18 else .nichtInAnhangI
+  | .verbraucherkredit_2023_2225 =>
+    if stichtag ≥ stichtagCCD2Umleitung then .ueberUmleitungsnormInAnhangI 19 else .nichtInAnhangI
+  | .schiff_1177_2010 => .direktInAnhangI 35
+  | .verbraucherrechte_2011_83 => .direktInAnhangI 37
+  | .bus_181_2011 => .direktInAnhangI 38
+  | .odrVO_524_2013 =>
+    if stichtag < stichtagODRStreichungAnhangI then .direktInAnhangI 44 else .nichtInAnhangI
+  | .pauschalreise_2015_2302 => .direktInAnhangI 53
+  | .dsgvo_2016_679 => .direktInAnhangI 56
+  | .digitaleInhalte_2019_770 => .direktInAnhangI 65
+  | .warenkauf_2019_771 => .direktInAnhangI 66
+  | .dma_2022_1925 => .direktInAnhangI 67
+  | .dsa_2022_2065 => .direktInAnhangI 68
+  | .dataAct_2023_2854 => .direktInAnhangI 69
+  | .aiAct_2024_1689 =>
+    if stichtag ≥ stichtagAIActAnhangI then .direktInAnhangI 68 else .nichtInAnhangI
+  | .rechtAufReparatur_2024_1799 =>
+    if stichtag ≥ stichtagR2RAnhangI then .direktInAnhangI 70 else .nichtInAnhangI
+  | .bruesselIa_1215_2012 => .unberuehrtesEuIprArt2Abs3
+  | .romI_593_2008 => .unberuehrtesEuIprArt2Abs3
+  | .romII_864_2007 => .unberuehrtesEuIprArt2Abs3
+  | .eidas_910_2014 => .nichtInAnhangI
+  | .umweltinfo_2003_4 => .nichtInAnhangI
+  | .dora_2022_2554 => .nichtInAnhangI
+  | .cra_2024_2847 =>
+    if stichtag ≥ stichtagCRAAnhangI then .direktInAnhangI 72 else .nichtInAnhangI
+  | .ppwr_2025_40 => .nichtInAnhangI
+
+/-- Prüft, ob ein formalisierter Rechtsakt zum angegebenen `stichtag` (direkt oder über
+    gesetzliche Umleitungsnorm) in den sachlichen Pflicht-Anwendungsbereich des Anhangs I
+    (Art. 2 Abs. 1) fällt. -/
+def vonAnhangIErfasst (stichtag : DatumZahl) (r : FormalisierterRechtsakt) : Bool :=
+  match anhangIStatusFormalisiert stichtag r with
   | .direktInAnhangI _ => true
   | .ueberUmleitungsnormInAnhangI _ => true
   | .unberuehrtesEuIprArt2Abs3 => false
@@ -723,7 +925,11 @@ deriving DecidableEq, Repr
 def bestimmeVerbandsklageArt (k : VerbandsklageKonstellationArt3) : VerbandsklageArt :=
   if k.benennungsStaat == k.gerichtsStaat then .innerstaatlich else .grenzueberschreitend
 
-/-- Art. 3 Nr. 10 & Art. 9 Abs. 1: Die sechs ausdrücklich genannten Abhilfeformen. -/
+/-- Art. 3 Nr. 10 & Art. 9 Abs. 1: Die sechs ausdrücklich genannten Abhilfeformen sowie sonstige
+    im Unions- oder nationalen Recht vorgesehene Abhilfen.
+    Sprachvergleich: Während DE („Abhilfe in Form von“) geschlossen klingt, stellen EN („remedies
+    such as“) und FR („mesures de réparation tels que“) klar, dass der Katalog nicht abschließend
+    ist. -/
 inductive AbhilfeForm where
   | schadenersatz
   | reparatur
@@ -731,6 +937,8 @@ inductive AbhilfeForm where
   | preisminderung
   | vertragsaufloesung
   | erstattungGezahlterPreis
+  /-- Nicht abschließende Auffangkategorie entsprechend EN („such as“) / FR („tels que“). -/
+  | sonstigeNachUnionsOderNationalemRecht
 deriving DecidableEq, Repr
 
 /-! ## Art. 4: Qualifizierte Einrichtungen (6 zwingende Kriterien, Innerstaatlich, Ad-hoc, Öffentliche Stellen) -/
@@ -824,16 +1032,23 @@ def benennungBefugtFuerKlageArt (b : BenennungsTypArt4) (klageArt : Verbandsklag
 
 /-- Art. 5 Abs. 1: Frist zur Erstübermittlung des Verzeichnisses vorab benannter
     grenzüberschreitender Einrichtungen an die Kommission (`20231226` = 26. Dezember 2023). -/
-def fristVerzeichnisMitteilungArt5Abs1 : Nat := 20231226
+def fristVerzeichnisMitteilungArt5Abs1 : DatumZahl := 20231226
 
-/-- Art. 5 Abs. 3: Maximaler Abstand in Jahren zwischen periodischen Überprüfungen der
-    Kriterien des Art. 4 Abs. 3 (`5` Jahre). -/
-def ueberpruefungsIntervallJahreArt5Abs3 : Nat := 5
+/-- Art. 5 Abs. 3: Maximaler Abstand von fünf Kalenderjahren in `DatumZahl`-Einheiten
+    (`50000` im Format `YYYYMMDD`). -/
+def ueberpruefungsIntervallDatumZahlArt5Abs3 : Nat := 50000
 
-/-- Art. 5 Abs. 3: Ist eine periodische Überprüfung der qualifizierten Einrichtung überfällig
-    (Intervall `> 5` Jahre überschritten)? -/
-def ueberpruefungUeberfaelligArt5Abs3 (jahreSeitLetzterPruefung : Nat) : Bool :=
-  jahreSeitLetzterPruefung > ueberpruefungsIntervallJahreArt5Abs3
+/-- Art. 5 Abs. 3: Tagesgenaues Fristende (`letztePruefung + 5 Kalenderjahre`) für die nächste
+    periodische Überprüfung nach Art. 5 Abs. 3.
+    Bei Schalttag `YYYY0229` liegt `YYYY+5_0229` exakt zwischen `28. 2.` und `1. 3.`. -/
+def fristEndeUeberpruefungArt5Abs3 (letztePruefung : DatumZahl) : DatumZahl :=
+  letztePruefung + ueberpruefungsIntervallDatumZahlArt5Abs3
+
+/-- Art. 5 Abs. 3: Ist eine periodische Überprüfung der qualifizierten Einrichtung am
+    `stichtag` (`YYYYMMDD`) überfällig (mehr als exakt 5 Kalenderjahre seit `letztePruefung`)?
+    Vermeidet Abrundungsfehler ganzer Jahre (z. B. sind 5 Jahre und 11 Monate klar überfällig!). -/
+def ueberpruefungUeberfaelligArt5Abs3 (letztePruefung stichtag : DatumZahl) : Bool :=
+  stichtag > fristEndeUeberpruefungArt5Abs3 letztePruefung
 
 /-- Lesart zur Anwendung von Art. 5 Abs. 3 auf öffentliche Stellen (Art. 4 Abs. 7). -/
 inductive LesartOeffentlicheStelleArt5Abs3 where
@@ -922,45 +1137,161 @@ def gemeinsameGrenzueberschreitendeKlageZulaessigArt6Abs2
 
 /-! ## Beweise, beidseitige Grenzwerte, Erschöpfungs- und Divergenzsätze -/
 
-/-- Anhang I (`02020L1828-20260802`): Doppelnummerierung `(68)` — sowohl das Gesetz über digitale
-    Dienste (DSA, VO (EU) 2022/2065) als auch die KI-Verordnung (AI Act, VO (EU) 2024/1689)
-    tragen im amtlichen Text die Ziffer `(68)`. -/
-theorem anhangI_doppelnummer68_dsa_und_aiAct :
-    anhangIStatusFormalisiert .dsa_2022_2065 = .direktInAnhangI 68 ∧
-    anhangIStatusFormalisiert .aiAct_2024_1689 = .direktInAnhangI 68 := by
-  decide
+/-- Anhang I (`02020L1828-20260802` und Änderungsakte): Serienkollision ab Nr. `(68)` und
+    Nicht-Injektivität der konsolidierten Nummerierung.
+    1. In den gesetzlichen Änderungsbefehlen der Erstfassungen ordneten drei Rechtsakte
+       (DSA Art. 90, Data Act Art. 48, AI Act Art. 110) jeweils Nr. `68` und zwei Rechtsakte
+       (Recht auf Reparatur Art. 17, CRA Art. 67 Erstfassung) jeweils Nr. `69` an; erst die
+       CRA-Berichtigung (`02024R2847-20241120`) verschob den CRA auf `(72)`.
+    2. In der Konsolidierung des Amts für Veröffentlichungen (`02020L1828-20260802`) erhielten der
+       Data Act Nr. `(69)` und Recht auf Reparatur Nr. `(70)`, doch DSA und AI Act kollidieren
+       für jeden Stichtag ab `20260802` weiterhin auf `.direktInAnhangI 68` — die amtliche
+       Nummerierung ist damit nachweislich nicht injektiv. -/
+theorem anhangI_doppelnummer68_dsa_und_aiAct (stichtag : DatumZahl)
+    (hAb20260802 : stichtag ≥ stichtagAIActAnhangI) :
+    (aenderungsBefehlNummerErstfassung .dsa_2022_2065 = some 68 ∧
+      aenderungsBefehlNummerErstfassung .dataAct_2023_2854 = some 68 ∧
+      aenderungsBefehlNummerErstfassung .aiAct_2024_1689 = some 68) ∧
+    (aenderungsBefehlNummerErstfassung .rechtAufReparatur_2024_1799 = some 69 ∧
+      aenderungsBefehlNummerErstfassung .cra_2024_2847 = some 69 ∧
+      aenderungsBefehlNummerBerichtigt .cra_2024_2847 = some 72) ∧
+    (∃ r1 r2 : FormalisierterRechtsakt, r1 ≠ r2 ∧
+      anhangIStatusFormalisiert stichtag r1 = .direktInAnhangI 68 ∧
+      anhangIStatusFormalisiert stichtag r2 = .direktInAnhangI 68) ∧
+    anhangIStatusFormalisiert stichtag .dataAct_2023_2854 = .direktInAnhangI 69 ∧
+    anhangIStatusFormalisiert stichtag .rechtAufReparatur_2024_1799 = .direktInAnhangI 70 := by
+  have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
+  refine ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩,
+    ⟨.dsa_2022_2065, .aiAct_2024_1689, by decide, rfl, ?_⟩, rfl, ?_⟩
+  · unfold anhangIStatusFormalisiert; simp [hAb20260802]
+  · unfold anhangIStatusFormalisiert; simp [hR2R]
 
-/-- Anhang I (`02020L1828-20260802`): Die 2026 wirksam gewordenen Nachträge (AI Act ab 2. 8. 2026
-    und Recht auf Reparatur ab 31. 7. 2026) sowie DMA, DSA und Data Act sind sämtlich vom
+/-- Anhang I (`02020L1828-20260802`): Ab dem Konsolidierungsstichtag `20260802` sind DMA, DSA,
+    Data Act, AI Act (ab 2. 8. 2026) und Recht auf Reparatur (ab 31. 7. 2026) sämtlich vom
     Pflicht-Anwendungsbereich erfasst. -/
-theorem anhangI_digitalUndReparatur2026_erfasst :
-    vonAnhangIErfasst .dma_2022_1925 = true ∧
-    vonAnhangIErfasst .dsa_2022_2065 = true ∧
-    vonAnhangIErfasst .dataAct_2023_2854 = true ∧
-    vonAnhangIErfasst .aiAct_2024_1689 = true ∧
-    vonAnhangIErfasst .rechtAufReparatur_2024_1799 = true := by
-  decide
+theorem anhangI_digitalUndReparatur2026_erfasst (stichtag : DatumZahl)
+    (hAb20260802 : stichtag ≥ stichtagAIActAnhangI) :
+    vonAnhangIErfasst stichtag .dma_2022_1925 = true ∧
+    vonAnhangIErfasst stichtag .dsa_2022_2065 = true ∧
+    vonAnhangIErfasst stichtag .dataAct_2023_2854 = true ∧
+    vonAnhangIErfasst stichtag .aiAct_2024_1689 = true ∧
+    vonAnhangIErfasst stichtag .rechtAufReparatur_2024_1799 = true := by
+  have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
+  unfold vonAnhangIErfasst anhangIStatusFormalisiert
+  simp [hAb20260802, hR2R]
 
-/-- Anhang I (`02020L1828-20260802`): Produkthaftung (RL 2024/2853), Bahn (VO 2021/782) und
-    Verbraucherkredit (CCD2 RL 2023/2225) sind im konsolidierten Anhang-I-Wortlaut noch über ihre
-    Vorgängerakte `(1)`, `(18)` und `(19)` (samt gesetzlicher Umleitungsnorm) verankert. -/
+/-- Anhang I — zeitliche Staffelung der drei gesetzlichen Vorgänger-Umleitungen:
+    * Bahn (VO (EU) 2021/782, **Art. 40 UAbs. 2**, Nr. `(18)`): bereits ab `20230607` aktiv
+      (also am Konsolidierungsstichtag `20260802`).
+    * Verbraucherkredit CCD2 (RL (EU) 2023/2225, Art. 47 UAbs. 4, Nr. `(19)`): erst ab `20261120`.
+    * Produkthaftung PLD (RL (EU) 2024/2853, Art. 21, Nr. `(1)`): erst ab `20261209`. -/
 theorem anhangI_vorgaengerUmleitung_dreiRechtsakte :
-    anhangIStatusFormalisiert .produkthaftung2024_2853 = .ueberUmleitungsnormInAnhangI 1 ∧
-    anhangIStatusFormalisiert .bahn_2021_782 = .ueberUmleitungsnormInAnhangI 18 ∧
-    anhangIStatusFormalisiert .verbraucherkredit_2023_2225 = .ueberUmleitungsnormInAnhangI 19 := by
+    anhangIStatusFormalisiert 20260802 .bahn_2021_782 = .ueberUmleitungsnormInAnhangI 18 ∧
+    anhangIStatusFormalisiert 20260802 .verbraucherkredit_2023_2225 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20260802 .produkthaftung2024_2853 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20261209 .bahn_2021_782 = .ueberUmleitungsnormInAnhangI 18 ∧
+    anhangIStatusFormalisiert 20261209 .verbraucherkredit_2023_2225 = .ueberUmleitungsnormInAnhangI 19 ∧
+    anhangIStatusFormalisiert 20261209 .produkthaftung2024_2853 = .ueberUmleitungsnormInAnhangI 1 := by
   decide
 
-/-- Anhang I (`02020L1828-20260802`): eIDAS, Umweltinfo, DORA, CRA und PPWR sind nicht in Anhang I
-    aufgeführt; Brüssel Ia, Rom I und Rom II bleiben als EU-IPR über Art. 2 Abs. 3 unberührt. -/
-theorem anhangI_ausgeschlosseneUndIprRechtsakte :
-    vonAnhangIErfasst .eidas_910_2014 = false ∧
-    vonAnhangIErfasst .dora_2022_2554 = false ∧
-    vonAnhangIErfasst .cra_2024_2847 = false ∧
-    vonAnhangIErfasst .ppwr_2025_40 = false ∧
-    anhangIStatusFormalisiert .bruesselIa_1215_2012 = .unberuehrtesEuIprArt2Abs3 ∧
-    anhangIStatusFormalisiert .romI_593_2008 = .unberuehrtesEuIprArt2Abs3 ∧
-    anhangIStatusFormalisiert .romII_864_2007 = .unberuehrtesEuIprArt2Abs3 := by
+/-- Art. 47 UAbs. 1 & 4 RL (EU) 2023/2225 (CCD2): Exakter beidseitiger Stichtagsübergang am
+    **20. November 2026** (`20261119` vs. `20261120`) für die Umleitung von Anhang I Nr. `(19)`
+    (Altverträge verbleiben nach Art. 47 UAbs. 2 unter RL 2008/48/EG). -/
+theorem anhangI_ccd2_grenze_20261120 (stichtag : DatumZahl) :
+    (stichtag < 20261120 →
+      anhangIStatusFormalisiert stichtag .verbraucherkredit_2023_2225 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20261120 →
+      anhangIStatusFormalisiert stichtag .verbraucherkredit_2023_2225 = .ueberUmleitungsnormInAnhangI 19) ∧
+    anhangIStatusFormalisiert 20261119 .verbraucherkredit_2023_2225 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20261120 .verbraucherkredit_2023_2225 = .ueberUmleitungsnormInAnhangI 19 := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro hlt
+    unfold anhangIStatusFormalisiert stichtagCCD2Umleitung
+    simp [Nat.not_le.mpr hlt]
+  · intro hge
+    unfold anhangIStatusFormalisiert stichtagCCD2Umleitung
+    simp [hge]
+
+/-- Art. 21 RL (EU) 2024/2853 (PLD): Exakter beidseitiger Stichtagsübergang am
+    **9. Dezember 2026** (`20261208` vs. `20261209`) für die Umleitung von Anhang I Nr. `(1)`
+    (vor dem 9. 12. 2026 in Verkehr gebrachte/in Betrieb genommene Produkte bleiben unter
+    Nr. `(1)` RL 85/374/EWG). -/
+theorem anhangI_pld_grenze_20261209 (stichtag : DatumZahl) :
+    (stichtag < 20261209 →
+      anhangIStatusFormalisiert stichtag .produkthaftung2024_2853 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20261209 →
+      anhangIStatusFormalisiert stichtag .produkthaftung2024_2853 = .ueberUmleitungsnormInAnhangI 1) ∧
+    anhangIStatusFormalisiert 20261208 .produkthaftung2024_2853 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20261209 .produkthaftung2024_2853 = .ueberUmleitungsnormInAnhangI 1 := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro hlt
+    unfold anhangIStatusFormalisiert stichtagPLDUmleitung
+    simp [Nat.not_le.mpr hlt]
+  · intro hge
+    unfold anhangIStatusFormalisiert stichtagPLDUmleitung
+    simp [hge]
+
+/-- Art. 65, Art. 67 und Art. 71 Abs. 2 VO (EU) 2024/2847 (CRA): Exakter beidseitiger
+    Stichtagsübergang am **11. Dezember 2027** (`20271210` vs. `20271211`) für den Eintritt des
+    Cyber Resilience Act als Nr. `(72)` in Anhang I. -/
+theorem anhangI_cra_grenze_20271211 (stichtag : DatumZahl) :
+    (stichtag < 20271211 →
+      anhangIStatusFormalisiert stichtag .cra_2024_2847 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20271211 →
+      anhangIStatusFormalisiert stichtag .cra_2024_2847 = .direktInAnhangI 72) ∧
+    anhangIStatusFormalisiert 20271210 .cra_2024_2847 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20271211 .cra_2024_2847 = .direktInAnhangI 72 := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro hlt
+    unfold anhangIStatusFormalisiert stichtagCRAAnhangI
+    simp [Nat.not_le.mpr hlt]
+  · intro hge
+    unfold anhangIStatusFormalisiert stichtagCRAAnhangI
+    simp [hge]
+
+/-- Art. 4 i. V. m. Art. 5 Abs. 1 UAbs. 2 RL (EU) 2025/2647: Exakter beidseitiger
+    Stichtagsübergang am **20. September 2028** (`20280919` vs. `20280920`) für die formelle
+    Streichung der ODR-VO (Nr. `(44)`, materiell bereits zum 20. 7. 2025 durch VO (EU) 2024/3228
+    aufgehoben) aus Anhang I. -/
+theorem anhangI_odr_streichung_grenze_20280920 (stichtag : DatumZahl) :
+    (stichtag < 20280920 →
+      anhangIStatusFormalisiert stichtag .odrVO_524_2013 = .direktInAnhangI 44) ∧
+    (stichtag ≥ 20280920 →
+      anhangIStatusFormalisiert stichtag .odrVO_524_2013 = .nichtInAnhangI) ∧
+    anhangIStatusFormalisiert 20280919 .odrVO_524_2013 = .direktInAnhangI 44 ∧
+    anhangIStatusFormalisiert 20280920 .odrVO_524_2013 = .nichtInAnhangI := by
+  refine ⟨?_, ?_, by decide, by decide⟩
+  · intro hlt
+    unfold anhangIStatusFormalisiert stichtagODRStreichungAnhangI
+    simp [hlt]
+  · intro hge
+    unfold anhangIStatusFormalisiert stichtagODRStreichungAnhangI
+    simp [Nat.not_lt.mpr hge]
+
+/-- Art. 110 & Art. 113 VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744): Der AI Act tritt bereits
+    ab **2. August 2026** (`20260802`) in Anhang I ein, während seine Hochrisiko-Pflichten nach
+    Art. 113 Buchst. c erst ab `20271202` (Anhang III) bzw. `20280802` (Art. 6 Abs. 1 / Anhang I)
+    gelten. -/
+theorem anhangI_aiAct_grenze_20260802_und_hochrisikoStaffelung :
+    anhangIStatusFormalisiert 20260801 .aiAct_2024_1689 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20260802 .aiAct_2024_1689 = .direktInAnhangI 68 ∧
+    stichtagAIActAnhangI < stichtagAIActHochrisikoAnhangIII ∧
+    stichtagAIActHochrisikoAnhangIII < stichtagAIActHochrisikoAnhangI := by
   decide
+
+/-- Anhang I: eIDAS, Umweltinfo, DORA und PPWR sind stichtagsunabhängig nicht in Anhang I
+    aufgeführt; der CRA ist am Konsolidierungsstichtag `20260802` noch nicht erfasst; Brüssel Ia,
+    Rom I und Rom II bleiben als EU-IPR über Art. 2 Abs. 3 stets unberührt. -/
+theorem anhangI_ausgeschlosseneUndIprRechtsakte (stichtag : DatumZahl) :
+    vonAnhangIErfasst stichtag .eidas_910_2014 = false ∧
+    vonAnhangIErfasst stichtag .umweltinfo_2003_4 = false ∧
+    vonAnhangIErfasst stichtag .dora_2022_2554 = false ∧
+    vonAnhangIErfasst stichtag .ppwr_2025_40 = false ∧
+    vonAnhangIErfasst 20260802 .cra_2024_2847 = false ∧
+    anhangIStatusFormalisiert stichtag .bruesselIa_1215_2012 = .unberuehrtesEuIprArt2Abs3 ∧
+    anhangIStatusFormalisiert stichtag .romI_593_2008 = .unberuehrtesEuIprArt2Abs3 ∧
+    anhangIStatusFormalisiert stichtag .romII_864_2007 = .unberuehrtesEuIprArt2Abs3 := by
+  exact ⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl, rfl⟩
 
 /-- Art. 2 Abs. 1 Satz 3: Die Eröffnung des Anwendungsbereichs hängt **nicht** vom Zeitstatus des
     Verstoßes ab — insbesondere fallen auch vor Klageerhebung oder vor Verfahrensabschluss
@@ -1073,16 +1404,20 @@ theorem adHoc_nieGrenzueberschreitend (nat : Option Bool) (erlaubt : Bool) :
     benennungBefugtFuerKlageArt (.adHocInnerstaatlich nat erlaubt) .grenzueberschreitend = .nein := by
   rfl
 
-/-- **Zentrales Interaktions- und Divergenztheorem (Art. 3 Nr. 6–7 i. V. m. Art. 4 Abs. 3, 4 und 6
+/-- **Interaktions- und Abgrenzungstheorem (Art. 3 Nr. 6–7 i. V. m. Art. 4 Abs. 3, 4 und 6
     sowie ErwG 23 und 28):**
-    Eine **ad hoc** für eine innerstaatliche Klage benannte Organisation (die die strengen
-    Art.-4-Abs.-3-Kriterien — wie 12 Monate Vorbestand — nicht erfüllt) ist nach Art. 3 Nr. 6 und
-    ErwG 23 gleichwohl befugt, in ihrem Benennungsmitgliedstaat (`DE`) gegen einen Unternehmer mit
-    Sitz in einem **anderen** Mitgliedstaat (`IE`) unter Einbeziehung von Verbrauchern aus mehreren
-    Mitgliedstaaten zu klagen, weil die Klage allein aufgrund `benennungsStaat = gerichtsStaat` als
-    **innerstaatliche Verbandsklage** zählt! Dieselbe Organisation scheitert hingegen sofort, wenn
-    sie in `IE` klagt (`grenzueberschreitend`). -/
-theorem adHoc_innerstaatlichGegenAuslaendischenUnternehmer_umgehtArt4Abs3 :
+    Bewusste Anwendungsbereichsregel des Richtliniengebers (ErwG 23, ErwG 28): Eine nach
+    nationalem Recht **ad hoc** für eine innerstaatliche Klage benannte Organisation (die nicht
+    den einheitlichen Art.-4-Abs.-3-Kriterien für grenzüberschreitende Einrichtungen unterliegt)
+    ist befugt, in ihrem Benennungsmitgliedstaat (`DE`) auch gegen einen Unternehmer mit Sitz in
+    einem anderen Mitgliedstaat (`IE`) und unter Beteiligung von Verbrauchern aus mehreren
+    Mitgliedstaaten zu klagen, weil die Klage aufgrund `benennungsStaat = gerichtsStaat` als
+    **innerstaatliche Verbandsklage** gilt. Dieselbe Organisation ist dagegen bei einer Klage vor
+    Gerichten in `IE` (`grenzueberschreitend`) ausgeschlossen.
+    Hinweis: Die internationale Zuständigkeit nach der Brüssel-Ia-VO (Art. 2 Abs. 3, ErwG 21) und
+    das zwingende ausdrückliche Opt-in für außerhalb des Gerichtsmitgliedstaats ansässige
+    Verbraucher (Art. 9 Abs. 3) bleiben unberührt. -/
+theorem adHoc_innerstaatlichGegenAuslaendischenUnternehmer_ohneArt4Abs3Kriterien :
     let klageInDE : VerbandsklageKonstellationArt3 :=
       { benennungsStaat := .DE
         gerichtsStaat := .DE
@@ -1098,18 +1433,29 @@ theorem adHoc_innerstaatlichGegenAuslaendischenUnternehmer_umgehtArt4Abs3 :
     benennungBefugtFuerKlageArt adHocEinrichtung (bestimmeVerbandsklageArt klageInIE) = .nein := by
   decide
 
-/-- Art. 5 Abs. 3: Beidseitiger allgemeiner Grenzwertsatz zur 5-Jahres-Überprüfungsfrist. -/
-theorem fuenfJahre_ueberpruefung_grenze (j : Nat) :
-    (j ≤ 5 → ueberpruefungUeberfaelligArt5Abs3 j = false) ∧
-    (j > 5 → ueberpruefungUeberfaelligArt5Abs3 j = true) := by
-  unfold ueberpruefungUeberfaelligArt5Abs3 ueberpruefungsIntervallJahreArt5Abs3
-  constructor <;> intro h <;> simp [show ¬ (j > 5) ↔ j ≤ 5 by omega, h]
+/-- Art. 5 Abs. 3: Tagesgenauer beidseitiger allgemeiner Grenzwertsatz zur 5-Jahres-Frist
+    (`letztePruefung + 50000` im Format `YYYYMMDD`). -/
+theorem fuenfJahre_ueberpruefung_grenze (letztePruefung stichtag : DatumZahl) :
+    (stichtag ≤ letztePruefung + 50000 →
+      ueberpruefungUeberfaelligArt5Abs3 letztePruefung stichtag = false) ∧
+    (stichtag > letztePruefung + 50000 →
+      ueberpruefungUeberfaelligArt5Abs3 letztePruefung stichtag = true) := by
+  unfold ueberpruefungUeberfaelligArt5Abs3 fristEndeUeberpruefungArt5Abs3
+    ueberpruefungsIntervallDatumZahlArt5Abs3
+  constructor
+  · intro hle
+    simp [Nat.not_lt.mpr hle]
+  · intro hgt
+    simp [hgt]
 
-/-- Art. 5 Abs. 3: Konkrete beidseitige Grenzwerte `4`, `5` (noch fristgerecht) und `6` (überfällig). -/
+/-- Art. 5 Abs. 3: Tagesgenaue beidseitige Grenzwerte ab Erstübermittlung `20231226` —
+    `20281225` (noch fristgerecht), `20281226` (exakt 5 Jahre, noch fristgerecht),
+    `20281227` (5 Jahre + 1 Tag, überfällig) sowie `20291126` (5 Jahre 11 Monate, klar überfällig). -/
 theorem fuenfJahre_beidseitigeGrenzwerte :
-    ueberpruefungUeberfaelligArt5Abs3 4 = false ∧
-    ueberpruefungUeberfaelligArt5Abs3 5 = false ∧
-    ueberpruefungUeberfaelligArt5Abs3 6 = true := by
+    ueberpruefungUeberfaelligArt5Abs3 20231226 20281225 = false ∧
+    ueberpruefungUeberfaelligArt5Abs3 20231226 20281226 = false ∧
+    ueberpruefungUeberfaelligArt5Abs3 20231226 20281227 = true ∧
+    ueberpruefungUeberfaelligArt5Abs3 20231226 20291126 = true := by
   decide
 
 /-- Art. 5 Abs. 3 Satz 2 vs. Art. 4 Abs. 7: Lesarten-Divergenz für öffentliche Stellen, die nicht

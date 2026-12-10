@@ -9,39 +9,49 @@ Erstfassung ABl. L 409 vom 4. 12. 2020 (`32020L1828`) ausschließlich für Erwä
 (ErwG 10, 12, 33, 36, 40, 41, 42, 43, 45, 46, 50, 64, 67, 68, 69).
 
 Modelliert:
-* **Art. 7 Abs. 1–7:** Mindestrechte auf Klage auf Unterlassungs- und Abhilfeentscheidungen
-  (Abs. 4), optionale Bündelung in einer einzigen Verbandsklage bzw. Entscheidung (Abs. 5),
-  alleinige Parteistellung der qualifizierten Einrichtung bei Nutzenanspruch der betroffenen
-  Verbraucher (Abs. 6, ErwG 36) sowie frühe Abweisung offensichtlich unbegründeter Klagen (Abs. 7)
-  und Verbot diskriminierender Zulässigkeitsanforderungen bei grenzüberschreitenden Klagen
-  (Abs. 3, ErwG 12).
+* **Art. 7 Abs. 4–5:** Mindestrechte auf Klage auf Unterlassungs- und Abhilfeentscheidungen
+  (Abs. 4) sowie optionale Bündelung in einer einzigen Verbandsklage bzw. Entscheidung (Abs. 5).
 * **Art. 8 Abs. 1–4:** Einstweilige Verfügungen (Abs. 1 Buchst. a) und endgültige
-  Unterlassungsentscheidungen (Abs. 1 Buchst. b), optionale Feststellungs- und
-  Veröffentlichungsanordnungen nur bei endgültigen Entscheidungen (Abs. 2), zwingende
-  Unabhängigkeit von individueller Verbraucher-Willensäußerung, tatsächlichem Verlust oder Schaden
-  einzelner Verbraucher (Abs. 3 Buchst. a) sowie Vorsatz oder Fahrlässigkeit des Unternehmers
-  (Abs. 3 Buchst. b) und mitgliedstaatliche Option einer vorherigen Konsultationspflicht mit
-  harter **2-Wochen-Frist (14 Tage)** ab Zugang des Konsultationsersuchens — tatbestandlich
+  Unterlassungsentscheidungen (Abs. 1 Buchst. b), Feststellungs- und Veröffentlichungsanordnungen
+  als nationale Option bei endgültigen Entscheidungen (Abs. 2; bei einstweiligen Verfügungen
+  wegen Art. 1 Abs. 2 Satz 1 unionsrechtlich `.offen`, kein Verbot), zwingende Unabhängigkeit von
+  individueller Verbraucher-Willensäußerung, tatsächlichem Verlust oder Schaden einzelner
+  Verbraucher (Abs. 3 Buchst. a) sowie Vorsatz oder Fahrlässigkeit des Unternehmers (Abs. 3
+  Buchst. b) und mitgliedstaatliche Option einer vorherigen Konsultationspflicht mit harter
+  **2-Wochen-Frist (14 Tage)** ab Zugang des Konsultationsersuchens — tatbestandlich
   **beschränkt auf endgültige Unterlassungsentscheidungen nach Abs. 1 Buchst. b**, nicht auf
   einstweilige Verfügungen nach Abs. 1 Buchst. a (Abs. 4).
-* **Art. 9 Abs. 1–9 & ErwG 10, 42:** Abhilfeentscheidungen in den sechs genannten Formen
-  (soweit im Unions- oder nationalen Recht materiell vorgesehen, Abs. 1), Wahlrecht der
-  Mitgliedstaaten zwischen Opt-in, Opt-out und Kombination für im Gerichtsmitgliedstaat
-  ansässige Verbraucher (Abs. 2), **zwingendes ausdrückliches Opt-in** ungeachtet Abs. 2 für
-  Verbraucher ohne gewöhnlichen Aufenthaltsort im Mitgliedstaat des angerufenen Gerichts oder der
-  Verwaltungsbehörde — entkoppelt von der Klageart nach Art. 3 Nr. 6–7 (Abs. 3), Sperrwirkung
-  gegen parallele Verbandsklagen und Einzelklagen sowie **Verbot der Doppelentschädigung** aus
-  demselben Klagegrund gegen denselben Unternehmer (Abs. 4, mit Rückzugsvorbehalt nach ErwG 46),
-  Gruppenfestlegung ohne Einzelnennung (Abs. 5), Durchsetzung ohne gesonderte Einzelklage (Abs. 6),
-  kein vorgeschaltetes gesondertes Verstoßfeststellungsverfahren (Abs. 8), Unberührtheit sonstiger
-  nicht gegenständlicher Abhilfen (Abs. 9) sowie **Ausschluss von Strafschadenersatz** nach
+* **Art. 9 Abs. 1–4, 8 & ErwG 10, 42, 46:** Abhilfeentscheidungen in den sechs beispielhaft
+  genannten sowie sonstigen nach Unions- oder nationalem Recht vorgesehenen Formen (Abs. 1;
+  DE „in Form von“ enger als EN „such as“ / FR „tels que“), Wahlrecht der Mitgliedstaaten zwischen
+  Opt-in, Opt-out und Kombination für im Gerichtsmitgliedstaat ansässige Verbraucher (Abs. 2),
+  **zwingendes ausdrückliches Opt-in** ungeachtet Abs. 2 für Verbraucher ohne gewöhnlichen
+  Aufenthaltsort im Mitgliedstaat des angerufenen Gerichts oder der Verwaltungsbehörde —
+  einschließlich Drittstaatsverbrauchern (`Option Mitgliedstaat := none`) und entkoppelt von der
+  Klageart nach Art. 3 Nr. 6–7 (Abs. 3), Sperrwirkung gegen parallele Verbandsklagen und
+  Einzelklagen sowie **Verbot der Doppelentschädigung** aus demselben Klagegrund gegen denselben
+  Unternehmer (Abs. 4, mit Rückzugsvorbehalt nach ErwG 46), kein vorgeschaltetes gesondertes
+  Verstoßfeststellungsverfahren (Abs. 8) sowie **Ausschluss von Strafschadenersatz** nach
   ErwG 10 und 42 (mit ausdrücklicher Abbildung der Operativtext-vs.-Erwägungsgrund-Spannung).
-* **Art. 15, 17, 18, 19:** Beweiswirkung rechtskräftiger Verstoßentscheidungen in Folgeklagen
-  (Art. 15), Verfahrensbeschleunigung und summarisches Verfahren bei einstweiligen Verfügungen
-  (Art. 17), wechselseitige Anordnung der Beweisoffenlegung (Art. 18) sowie Sanktionen einschl.
-  Geldbußen nach Art. 19 — tatbestandlich beschränkt auf Unterlassungsentscheidungen (Art. 8
-  Abs. 1 und Abs. 2 Buchst. b), Unternehmer-Informationspflichten (Art. 13 Abs. 3) und
-  Beweisoffenlegung (Art. 18), ohne Erfassung von Abhilfeentscheidungen nach Art. 9.
+* **Art. 15 & Art. 19:** Beweiswirkung rechtskräftiger Verstoßentscheidungen in Folgeklagen
+  (Art. 15) sowie Sanktionen einschl. Geldbußen nach Art. 19 — tatbestandlich beschränkt auf
+  Unterlassungsentscheidungen (Art. 8 Abs. 1 und Abs. 2 Buchst. b), Unternehmer-Informationspflichten
+  (Art. 13 Abs. 3) und Beweisoffenlegung (Art. 18), ohne Erfassung von Abhilfeentscheidungen nach
+  Art. 9.
+
+Nur wörtlich zitiert (nicht eigenständig modelliert):
+* **Art. 7 Abs. 1–3, 6–7 & ErwG 12, 36:** Klageerhebung durch benannte Einrichtungen (Abs. 1),
+  hinreichende Angaben zu betroffenen Verbrauchern (Abs. 2), Zulässigkeitsprüfung durch Gerichte
+  oder Verwaltungsbehörden gemäß Richtlinie und nationalem Recht (Abs. 3; das
+  Nichtdiskriminierungsprinzip für grenzüberschreitende Zulässigkeitsvoraussetzungen ergibt sich
+  aus ErwG 12), alleinige Parteistellung der qualifizierten Einrichtung bei Nutzenanspruch der
+  betroffenen Verbraucher (Abs. 6, ErwG 36) sowie frühe Abweisung offensichtlich unbegründeter
+  Klagen (Abs. 7).
+* **Art. 9 Abs. 5–7, 9:** Gruppenfestlegung ohne Einzelnennung (Abs. 5), Durchsetzung ohne
+  gesonderte Einzelklage (Abs. 6), Inanspruchnahmefristen und nicht abgerufene Abhilfebeträge
+  (Abs. 7) sowie Unberührtheit weiterer nicht gegenständlicher Abhilfen (Abs. 9).
+* **Art. 17 & Art. 18:** Verfahrensbeschleunigung und summarisches Verfahren bei einstweiligen
+  Verfügungen (Art. 17) sowie wechselseitige Anordnung der Beweisoffenlegung (Art. 18).
 
 Lesarten:
 * `LesartStrafschadenersatzArt9`: Der Ausschluss von Strafschadenersatz findet sich wörtlich
@@ -117,6 +127,10 @@ def art8_4 : Zitat := zitat "02020L1828-20260802" "Art. 8 Abs. 4"
   so kann die qualifizierte Einrichtung unmittelbar eine Verbandsklage auf eine \
   Unterlassungsentscheidung erheben."
 
+/-- Art. 9 Abs. 1–2 — **DE vs. EN/FR:** Wie in Art. 3 Nr. 10 formuliert die deutsche Fassung
+    „Abhilfe in Form von“ enger als EN („remedies such as“) und FR („mesures de réparation tels
+    que“); der Katalog der sechs Abhilfeformen ist daher nicht abschließend (vgl.
+    `AbhilfeForm.sonstigeNachUnionsOderNationalemRecht`). -/
 def art9_1_2 : Zitat := zitat "02020L1828-20260802" "Art. 9 Abs. 1–2"
   "Durch eine Abhilfeentscheidung wird der Unternehmer verpflichtet, den betroffenen Verbrauchern, \
   je nach Fall und soweit dies im Unionsrecht oder im nationalen Recht vorgesehen ist, Abhilfe in \
@@ -323,14 +337,21 @@ def konsultationsVoraussetzungErfuelltArt8Abs4 (u : UnterlassungsLageArt8) : Erg
 def unterlassungsEntscheidungZulaessigArt8 (u : UnterlassungsLageArt8) : Ergebnis :=
   ergebnisUnd (konsultationsVoraussetzungErfuelltArt8Abs4 u) u.verstossArt2Abs1
 
-/-- Art. 8 Abs. 2: Nebenanordnungen (Feststellung des Verstoßes Buchst. a; Veröffentlichung oder
-    berichtigende Erklärung Buchst. b) sind unionsrechtlich ausschließlich als nationale Option für
-    **endgültige** Unterlassungsentscheidungen nach Abs. 1 Buchst. b vorgesehen. -/
+/-- Art. 8 Abs. 2 i. V. m. Art. 1 Abs. 2 Satz 1: Sind Nebenanordnungen (Feststellung des Verstoßes
+    Buchst. a; Veröffentlichung oder berichtigende Erklärung Buchst. b) unionsrechtlich ausdrücklich
+    gedeckt?
+    * Ohne nationale Rechtsgrundlage -> `.nein` („Sofern dies im nationalen Recht vorgesehen ist“).
+    * Bei **endgültigen** Unterlassungsentscheidungen (Abs. 1 Buchst. b) mit nationaler Grundlage
+      -> `.ja` (ausdrücklich durch Art. 8 Abs. 2 vorgesehen).
+    * Bei **einstweiligen Verfügungen** (Abs. 1 Buchst. a) mit nationaler Grundlage -> `.offen`
+      (Art. 8 Abs. 2 regelt Nebenanordnungen nur für Abs. 1 Buchst. b, **verbietet** jedoch
+      weitergehende nationale einstweilige Verfahrensmittel gemäß Art. 1 Abs. 2 Satz 1 nicht!). -/
 def nebenanordnungZulaessigArt8Abs2
     (art : UnterlassungsArtArt8) (imNationalenRechtVorgesehen : Bool) : Ergebnis :=
-  match art with
-  | .einstweiligeVerfuegung => .nein
-  | .endgueltigeEntscheidung => if imNationalenRechtVorgesehen then .ja else .nein
+  if !imNationalenRechtVorgesehen then .nein
+  else match art with
+    | .endgueltigeEntscheidung => .ja
+    | .einstweiligeVerfuegung => .offen
 
 /-! ## Art. 9: Abhilfeentscheidungen, Opt-in/Opt-out, Doppelentschädigung und Strafschadenersatz -/
 
@@ -362,8 +383,10 @@ structure VerbraucherBindungLageArt9 where
   kombinationNutztOptOutFuerFallgruppe : Option Bool
   /-- Mitgliedstaat des angerufenen Gerichts oder der angerufenen Verwaltungsbehörde. -/
   gerichtsStaat : Mitgliedstaat
-  /-- Mitgliedstaat des gewöhnlichen Aufenthaltsorts des einzelnen Verbrauchers. -/
-  verbraucherAufenthaltsStaat : Mitgliedstaat
+  /-- Gewöhnlicher Aufenthaltsort des einzelnen Verbrauchers: `some ms` für einen
+      EU-Mitgliedstaat `ms`, `none` für einen Drittstaat außerhalb der EU (löst ebenfalls
+      zwingendes Opt-in nach Art. 9 Abs. 3 aus!). -/
+  verbraucherAufenthaltsStaat : Option Mitgliedstaat
   /-- Art der Verbandsklage nach Art. 3 Nr. 6–7 (für Art. 9 Abs. 3 bewusst NICHT maßgeblich!). -/
   verbandsklageArt : VerbandsklageArt
   /-- Willensäußerung des einzelnen Verbrauchers innerhalb der Frist. -/
@@ -376,18 +399,20 @@ deriving DecidableEq, Repr
     * **Ausdrücklicher Beitritt (`ausdruecklichBeigetreten`)** -> stets `.ja`.
     * **Stillschweigende Passivität (`stillschweigendPassiv`)**:
       - Hat der Verbraucher seinen gewöhnlichen Aufenthaltsort **nicht** im Gerichtsmitgliedstaat
-        (`verbraucherAufenthaltsStaat ≠ gerichtsStaat`), greift zwingend **Art. 9 Abs. 3**:
-        ungeachtet des nationalen Mechanismus (selbst bei `.optOut`!) -> stets `.nein`!
-      - Hat der Verbraucher seinen gewöhnlichen Aufenthaltsort **im** Gerichtsmitgliedstaat,
-        entscheidet der nationale Mechanismus nach **Art. 9 Abs. 2**: `.optIn` -> `.nein`,
-        `.optOut` -> `.ja`, `.kombinationOptInUndOptOut` -> `optionBoolZuErgebnis`. -/
+        (`verbraucherAufenthaltsStaat ≠ some gerichtsStaat` — d. h. anderer EU-Mitgliedstaat oder
+        Drittstaat `none`), greift zwingend **Art. 9 Abs. 3**: ungeachtet des nationalen
+        Mechanismus (selbst bei `.optOut`!) -> stets `.nein`!
+      - Hat der Verbraucher seinen gewöhnlichen Aufenthaltsort **im** Gerichtsmitgliedstaat
+        (`verbraucherAufenthaltsStaat = some gerichtsStaat`), entscheidet der nationale Mechanismus
+        nach **Art. 9 Abs. 2**: `.optIn` -> `.nein`, `.optOut` -> `.ja`,
+        `.kombinationOptInUndOptOut` -> `optionBoolZuErgebnis`. -/
 def verbraucherGebundenArt9 (l : VerbraucherBindungLageArt9) : Ergebnis :=
   match l.willensaeusserung with
   | .ausdruecklichBeigetreten => .ja
   | .ausdruecklichAusgetreten => .nein
   | .stillschweigendPassiv =>
-    if l.verbraucherAufenthaltsStaat != l.gerichtsStaat then
-      -- Art. 9 Abs. 3: Zwingendes ausdrückliches Opt-in für auswärtige Verbraucher!
+    if l.verbraucherAufenthaltsStaat != some l.gerichtsStaat then
+      -- Art. 9 Abs. 3: Zwingendes ausdrückliches Opt-in für auswärtige und Drittstaatsverbraucher!
       .nein
     else
       match l.mechanismus with
@@ -602,15 +627,28 @@ theorem art8Abs4_beendigungNachKonsultation_fuehrtZuOffen :
         verstossDurchUnternehmerBeendet := true } = .offen := by
   decide
 
-/-- **Zentrales Theorem zu Art. 9 Abs. 3 (zwingendes Opt-in für auswärtige Verbraucher):**
+/-- Art. 8 Abs. 2 i. V. m. Art. 1 Abs. 2 Satz 1: Bei endgültigen Unterlassungsentscheidungen mit
+    nationaler Grundlage sind Nebenanordnungen ausdrücklich zulässig (`.ja`), bei einstweiligen
+    Verfügungen mit nationaler Grundlage unionsrechtlich `.offen` (kein Verbot weitergehender
+    nationaler Verfahrensmittel nach Art. 1 Abs. 2 Satz 1), ohne nationale Grundlage stets `.nein`. -/
+theorem art8Abs2_nebenanordnung_endgueltigVsEinstweilig :
+    nebenanordnungZulaessigArt8Abs2 .endgueltigeEntscheidung true = .ja ∧
+    nebenanordnungZulaessigArt8Abs2 .endgueltigeEntscheidung false = .nein ∧
+    nebenanordnungZulaessigArt8Abs2 .einstweiligeVerfuegung true = .offen ∧
+    nebenanordnungZulaessigArt8Abs2 .einstweiligeVerfuegung false = .nein := by
+  decide
+
+/-- **Zentrales Theorem zu Art. 9 Abs. 3 (zwingendes Opt-in für auswärtige und
+    Drittstaatsverbraucher):**
     Hat ein Verbraucher seinen gewöhnlichen Aufenthaltsort **nicht** im Mitgliedstaat des
-    angerufenen Gerichts oder der Verwaltungsbehörde (`verbraucherAufenthaltsStaat ≠ gerichtsStaat`),
-    so bindet stillschweigende Passivität ihn **niemals** — selbst dann nicht, wenn der
-    Gerichtsmitgliedstaat nach Art. 9 Abs. 2 ein reines Opt-out-System gewählt hat und es sich
-    um eine innerstaatliche Verbandsklage handelt! -/
+    angerufenen Gerichts oder der Verwaltungsbehörde
+    (`verbraucherAufenthaltsStaat ≠ some gerichtsStaat` — gleich ob in einem anderen
+    EU-Mitgliedstaat oder in einem Drittstaat `none`), so bindet stillschweigende Passivität ihn
+    **niemals** — selbst dann nicht, wenn der Gerichtsmitgliedstaat nach Art. 9 Abs. 2 ein reines
+    Opt-out-System gewählt hat und es sich um eine innerstaatliche Verbandsklage handelt! -/
 theorem art9Abs3_stillschweigendBindetNieAuswaertigeVerbraucher
     (l : VerbraucherBindungLageArt9)
-    (hAuswaertig : l.verbraucherAufenthaltsStaat ≠ l.gerichtsStaat)
+    (hAuswaertig : l.verbraucherAufenthaltsStaat ≠ some l.gerichtsStaat)
     (hPassiv : l.willensaeusserung = .stillschweigendPassiv) :
     verbraucherGebundenArt9 l = .nein := by
   unfold verbraucherGebundenArt9
@@ -618,7 +656,7 @@ theorem art9Abs3_stillschweigendBindetNieAuswaertigeVerbraucher
 
 /-- Art. 9 Abs. 2 vs. Abs. 3: Vollständige Entkopplung der Wohnsitz-Opt-in-Pflicht (Art. 9 Abs. 3)
     von der Klageart (Art. 3 Nr. 6–7): Die Bindung hängt ausschließlich vom Verhältnis zwischen
-    `verbraucherAufenthaltsStaat` und `gerichtsStaat` ab, nicht von `verbandsklageArt`. -/
+    `verbraucherAufenthaltsStaat` und `some gerichtsStaat` ab, nicht von `verbandsklageArt`. -/
 theorem art9_bindung_unabhaengig_von_verbandsklageArt
     (l : VerbraucherBindungLageArt9) (k1 k2 : VerbandsklageArt) :
     verbraucherGebundenArt9 { l with verbandsklageArt := k1 } =
@@ -626,38 +664,46 @@ theorem art9_bindung_unabhaengig_von_verbandsklageArt
   rfl
 
 /-- Art. 9 Abs. 2 vs. Abs. 3: Konkrete Divergenz im Opt-out-Gerichtsstaat (`NL`):
-    Ein in `NL` ansässiger passiver Verbraucher ist gebunden (`.ja`), ein in `DE` ansässiger
-    passiver Verbraucher hingegen nicht (`.nein`), sondern erst bei ausdrücklichem Opt-in (`.ja`). -/
+    Ein in `NL` ansässiger passiver Verbraucher ist gebunden (`.ja`), ein in `DE` oder in einem
+    Drittstaat (`none`) ansässiger passiver Verbraucher hingegen nicht (`.nein`), sondern erst bei
+    ausdrücklichem Opt-in (`.ja`). -/
 theorem art9Abs2_vs_abs3_optOutDivergenzInlandVsAusland :
     let nlVerbraucherPassiv : VerbraucherBindungLageArt9 :=
       { mechanismus := .optOut
         kombinationNutztOptOutFuerFallgruppe := none
         gerichtsStaat := .NL
-        verbraucherAufenthaltsStaat := .NL
+        verbraucherAufenthaltsStaat := some .NL
         verbandsklageArt := .innerstaatlich
         willensaeusserung := .stillschweigendPassiv }
     let deVerbraucherPassiv : VerbraucherBindungLageArt9 :=
-      { nlVerbraucherPassiv with verbraucherAufenthaltsStaat := .DE }
+      { nlVerbraucherPassiv with verbraucherAufenthaltsStaat := some .DE }
     let deVerbraucherOptIn : VerbraucherBindungLageArt9 :=
       { deVerbraucherPassiv with willensaeusserung := .ausdruecklichBeigetreten }
+    let drittstaatVerbraucherPassiv : VerbraucherBindungLageArt9 :=
+      { nlVerbraucherPassiv with verbraucherAufenthaltsStaat := none }
+    let drittstaatVerbraucherOptIn : VerbraucherBindungLageArt9 :=
+      { drittstaatVerbraucherPassiv with willensaeusserung := .ausdruecklichBeigetreten }
     verbraucherGebundenArt9 nlVerbraucherPassiv = .ja ∧
     verbraucherGebundenArt9 deVerbraucherPassiv = .nein ∧
-    verbraucherGebundenArt9 deVerbraucherOptIn = .ja := by
+    verbraucherGebundenArt9 deVerbraucherOptIn = .ja ∧
+    verbraucherGebundenArt9 drittstaatVerbraucherPassiv = .nein ∧
+    verbraucherGebundenArt9 drittstaatVerbraucherOptIn = .ja := by
   decide
 
 /-- Art. 9 Abs. 2–3: Erschöpfungssatz für alle Kombinationen von Willensäußerung, Mechanismus und
-    Ansässigkeit: Ein ausdrücklicher Austritt führt immer zu `.nein`, ein ausdrücklicher Beitritt
-    immer zu `.ja`, und eine stillschweigende Bindung (`.ja`) ist **ausschließlich** bei
-    Ansässigkeit im Gerichtsmitgliedstaat möglich. -/
+    Ansässigkeit (einschl. Drittstaatsverbrauchern `none`): Ein ausdrücklicher Austritt führt immer
+    zu `.nein`, ein ausdrücklicher Beitritt immer zu `.ja`, und eine stillschweigende Bindung
+    (`.ja`) ist **ausschließlich** bei Ansässigkeit im Gerichtsmitgliedstaat
+    (`verbraucherAufenthaltsStaat = some gerichtsStaat`) möglich. -/
 theorem art9_bindung_erschoepfend (l : VerbraucherBindungLageArt9) :
     verbraucherGebundenArt9 { l with willensaeusserung := .ausdruecklichBeigetreten } = .ja ∧
     verbraucherGebundenArt9 { l with willensaeusserung := .ausdruecklichAusgetreten } = .nein ∧
     (l.willensaeusserung = .stillschweigendPassiv →
       verbraucherGebundenArt9 l = .ja →
-      l.verbraucherAufenthaltsStaat = l.gerichtsStaat) := by
+      l.verbraucherAufenthaltsStaat = some l.gerichtsStaat) := by
   refine ⟨rfl, rfl, ?_⟩
   intro hPassiv hJa
-  by_cases hEq : l.verbraucherAufenthaltsStaat = l.gerichtsStaat
+  by_cases hEq : l.verbraucherAufenthaltsStaat = some l.gerichtsStaat
   · exact hEq
   · have hNein := art9Abs3_stillschweigendBindetNieAuswaertigeVerbraucher l hEq hPassiv
     rw [hNein] at hJa
@@ -696,17 +742,21 @@ theorem art9Abs8_keinVorherigesFeststellungsverfahren
 
 /-- Art. 9 Abs. 1 vs. ErwG 10/42: Lesarten-Divergenz beim Strafschadenersatz (`.nein` nach
     ErwG 10/42 vs. `.offen` nach bloßem Operativtext) bei vollständiger Übereinstimmung für
-    kompensatorischen Schadenersatz. -/
+    kompensatorischen Schadenersatz sowie sonstige im Unions- oder nationalen Recht vorgesehene
+    Abhilfen (EN „such as“ / FR „tels que“). -/
 theorem art9_strafschadenersatz_lesartenDivergenz :
     let kompensatorisch : AbhilfeBegehrenLageArt9 :=
       { abhilfeForm := .schadenersatz
         materiellesRechtSiehtAbhilfeVor := some true
         begehrtStrafschadenersatz := false
         vorherigeGesonderteVerstossfeststellungVorhanden := false }
+    let sonstigeAbhilfe : AbhilfeBegehrenLageArt9 :=
+      { kompensatorisch with abhilfeForm := .sonstigeNachUnionsOderNationalemRecht }
     let strafschaden : AbhilfeBegehrenLageArt9 :=
       { kompensatorisch with begehrtStrafschadenersatz := true }
     abhilfeBegehrenStatthaftArt9 .unionsrechtlichAusgeschlossenGemaessErwG10Und42 kompensatorisch = .ja ∧
     abhilfeBegehrenStatthaftArt9 .keinOperativesVerbotImArtikeltext kompensatorisch = .ja ∧
+    abhilfeBegehrenStatthaftArt9 .unionsrechtlichAusgeschlossenGemaessErwG10Und42 sonstigeAbhilfe = .ja ∧
     abhilfeBegehrenStatthaftArt9 .unionsrechtlichAusgeschlossenGemaessErwG10Und42 strafschaden = .nein ∧
     abhilfeBegehrenStatthaftArt9 .keinOperativesVerbotImArtikeltext strafschaden = .offen := by
   decide

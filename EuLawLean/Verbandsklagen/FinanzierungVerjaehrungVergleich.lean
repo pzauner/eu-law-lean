@@ -14,35 +14,52 @@ Modelliert:
   Recht zulässig ist (Abs. 1); Vermeidung von Interessenkonflikten, Schutz der
   Entscheidungsunabhängigkeit einschließlich Vergleichen (Abs. 2 Buchst. a), **absolutes
   Wettbewerber- und Abhängigkeitsverbot** gegenüber dem Beklagten (Abs. 2 Buchst. b),
-  Offenlegung einer Finanzierungsübersicht bei begründeten Zweifeln (Abs. 3) sowie gerichtliche
-  oder behördliche Abhilfebefugnisse bis zum Entzug der Klagebefugnis — wobei der Entzug der
-  Klagebefugnis **niemals** die Rechte der betroffenen Verbraucher berührt (Abs. 4 Satz 2).
-* **Art. 11 Abs. 1–5:** Abhilfevergleiche — gemeinschaftlicher Vorschlag oder gerichtliche
-  Aufforderung (Abs. 1), zwingende Kontrolle auf Widerspruch zu zwingendem nationalem Recht und
-  auf Nichtvollstreckbarkeit sowie **mitgliedstaatliche Option** zur Ablehnung wegen Unfairness
-  (Abs. 2 Satz 3), zwingende Verfahrensfortsetzung bei Nichtbestätigung (Abs. 3), Bindungswirkung
-  für Einrichtung, Unternehmer und betroffene Verbraucher mit **mitgliedstaatlicher Option** für
-  ein individuelles Annahme- oder Ablehnungsrecht / Vergleichs-Opt-out (Abs. 4 Satz 2) sowie
-  Unberührtheit weiterer nicht gegenständlicher Abhilfen (Abs. 5).
-* **Art. 12 Abs. 1–3:** Kostenverteilung bei Verbandsklagen auf Abhilfeentscheidungen —
-  Verliererprinzip nach Maßgabe nationaler Bedingungen und Ausnahmen (Abs. 1), grundsätzlicher
-  **Verbraucherschutz vor Verfahrenskosten** (Abs. 2) mit enger Ausnahme ausschließlich für
-  Verfahrenskosten, die durch Vorsatz oder Fahrlässigkeit des einzelnen Verbrauchers verursacht
-  wurden (Abs. 3).
+  Offenlegung einer Finanzierungsübersicht bei begründeten Zweifeln (Abs. 3; bei reinen
+  Unterlassungsklagen konsistent mit Abs. 1 unionsrechtlich `.offen`) sowie gerichtliche oder
+  behördliche Abhilfebefugnisse bis zum Entzug der Klagebefugnis — wobei der Entzug der
+  Klagebefugnis **niemals** die Rechte der betroffenen Verbraucher berührt (Abs. 4 Satz 2);
+  kombiniertes Schutzmodell unter ausdrücklicher Berücksichtigung öffentlicher Stellen nach
+  Art. 4 Abs. 7.
+* **Art. 11 Abs. 2–4:** Abhilfevergleiche — zwingende Kontrolle auf Widerspruch zu zwingendem
+  nationalem Recht und auf Nichtvollstreckbarkeit sowie **mitgliedstaatliche Option** zur
+  Ablehnung wegen Unfairness (Abs. 2 Satz 3), zwingende Verfahrensfortsetzung bei
+  Nichtbestätigung (Abs. 3) und Bindungswirkung für Einrichtung, Unternehmer und betroffene
+  Verbraucher mit **mitgliedstaatlicher Option** für ein individuelles Annahme- oder
+  Ablehnungsrecht / Vergleichs-Opt-out (Abs. 4 Satz 2).
+* **Art. 12 Abs. 2–3:** Grundsätzlicher **Verbraucherschutz vor Verfahrenskosten** bei
+  Abhilfeklagen (Abs. 2) mit enger **Kann-Ausnahme** („kann in Ausnahmefällen … verurteilt
+  werden“) ausschließlich für Verfahrenskosten, die durch Vorsatz oder Fahrlässigkeit des
+  einzelnen Verbrauchers verursacht wurden (Abs. 3; ohne festgestellte Ausübung des
+  Ausnahmeermessens ehrlich `.offen`).
 * **Art. 16 Abs. 1–2:** Hemmung oder Unterbrechung von Verjährungsfristen für die betroffenen
   Verbraucher sowohl durch anhängige **Unterlassungsklagen** nach Art. 8 (Abs. 1, auch ohne
   individuelle Willensäußerung) als auch durch anhängige **Abhilfeklagen** nach Art. 9 Abs. 1
   (Abs. 2).
-* **Art. 20 Abs. 1–4:** Unterstützung qualifizierter Einrichtungen gegen abschreckende
-  Verfahrenskosten (Abs. 1–2, ohne Finanzierungspflicht der Mitgliedstaaten nach ErwG 70) sowie
-  mitgliedstaatliche Option einer **moderaten Beitrittsgebühr** bei Abhilfeklagen (Abs. 3) —
-  samt Abgrenzung zum Verfahrenskostenschutz des Art. 12 Abs. 2.
+* **Art. 20 Abs. 3:** Mitgliedstaatliche Option einer **moderaten Beitrittsgebühr** bei
+  Abhilfeklagen — samt Abgrenzung zum Verfahrenskostenschutz des Art. 12 Abs. 2.
 * **Art. 21, Art. 22, Art. 23 & Art. 24:** Aufhebung der RL 2009/22/EG zum **25. Juni 2023**
   (Art. 21), Umsetzungsfrist **25. Dezember 2022** und Anwendungsstichtag **25. Juni 2023**
-  (Art. 24 Abs. 1), Übergangsregeln nach Klageerhebungsdatum (Art. 22 Abs. 1–2) und davon
-  abweichende Übergangsregel nach **Verstoßdatum** für die Verjährungshemmung nach Art. 16
-  (Art. 22 Abs. 3) sowie Berichtspflichten (26. 6. 2027) und Bewertung (frühestens 26. 6. 2028,
-  Art. 23).
+  (Art. 24 Abs. 1), Übergangsregeln nach Klageerhebungsdatum (Art. 22 Abs. 1–2), davon
+  abweichende Übergangsregel nach **Verstoßzeitraum** (`verstossBeginn` / `verstossEnde` mit
+  ausdrücklicher Dauerverstoß-Lesart) für die Verjährungshemmung nach Art. 16 (Art. 22 Abs. 3)
+  sowie Stichtage für Mitgliedstaatenberichte (26. 6. 2027, Art. 23 Abs. 2), allgemeine Bewertung
+  (**frühestens** 26. 6. 2028, Art. 23 Abs. 1) und Bericht zum Europäischen Bürgerbeauftragten
+  (**bis zum** 26. 6. 2028, Art. 23 Abs. 3).
+
+Nur wörtlich zitiert (nicht eigenständig modelliert):
+* **Art. 11 Abs. 1 & 5:** Vergleichsinitiative (gemeinschaftlicher Vorschlag / gerichtliche
+  Aufforderung, Abs. 1) und Unberührtheit weiterer nicht gegenständlicher Abhilfen (Abs. 5).
+* **Art. 12 Abs. 1:** Verliererprinzip zwischen den Verfahrensparteien nach Maßgabe nationaler
+  Bedingungen und Ausnahmen.
+* **Art. 20 Abs. 1–2 & 4 (samt ErwG 70):** Mitgliedstaatliche Unterstützungsmaßnahmen gegen
+  abschreckende Verfahrenskosten (ohne Finanzierungspflicht nach ErwG 70) sowie Förderung der
+  Zusammenarbeit qualifizierter Einrichtungen.
+
+Lesarten:
+* `LesartDauerverstossArt22Abs3`: Auslegungsdimension für stichtagsübergreifende Dauerverstöße
+  (`verstossBeginn < 20230625` und `verstossEnde ≥ 20230625`) im Verhältnis von Art. 22 Abs. 3
+  Satz 1 („erfolgt sind“) zu ErwG 66 („entstanden sind“): `.abschnittAbStichtagErfasst` vs.
+  `.einheitlicherErstbeginnErwG66`.
 
 Nicht modelliert:
 * Einzelheiten nationaler Verjährungsfristen (Dauer, Neubeginn vs. Ablaufhemmung nach
@@ -169,10 +186,18 @@ def art22_1_3 : Zitat := zitat "02020L1828-20260802" "Art. 22 Abs. 1–3"
   Verjährungsfristen für Abhilfeansprüche aufgrund von in Artikel 2 Absatz 1 genannten Verstößen, \
   die vor diesem Zeitpunkt erfolgt sind, nicht ausgeschlossen werden."
 
-def art23_1_3 : Zitat := zitat "02020L1828-20260802" "Art. 23 Abs. 1–3"
+def art23_1 : Zitat := zitat "02020L1828-20260802" "Art. 23 Abs. 1"
   "Frühestens am 26. Juni 2028 nimmt die Kommission eine Bewertung dieser Richtlinie vor und \
   legt dem Europäischen Parlament, dem Rat und dem Europäischen Wirtschafts- und Sozialausschuss \
   einen Bericht mit den wichtigsten Ergebnissen vor."
+
+def art23_3_buergerbeauftragter : Zitat := zitat "02020L1828-20260802" "Art. 23 Abs. 3"
+  "Bis zum 26. Juni 2028 bewertet die Kommission, ob grenzüberschreitende Verbandsklagen am besten \
+  auf Unionsebene behandelt werden können, indem das Amt eines Europäischen Bürgerbeauftragten für \
+  Verbandsklagen auf Unterlassungsentscheidungen und Abhilfeentscheidungen geschaffen wird, und \
+  legt dem Europäischen Parlament, dem Rat und dem Europäischen Wirtschafts- und Sozialausschuss \
+  einen Bericht über ihre wichtigsten Ergebnisse vor, dem gegebenenfalls ein Gesetzgebungsvorschlag \
+  beigefügt ist."
 
 def art24_1 : Zitat := zitat "02020L1828-20260802" "Art. 24 Abs. 1"
   "Die Mitgliedstaaten erlassen und veröffentlichen bis zum 25. Dezember 2022 die erforderlichen \
@@ -256,12 +281,15 @@ def drittfinanzierungZulaessigArt10 (d : DrittfinanzierungLageArt10) : Ergebnis 
       (optionBoolNichtZuErgebnis d.ungebuehrlicheBeeinflussungDurchDritten)
       (optionBoolNichtZuErgebnis d.sonstigerInteressenkonfliktOderFokusverlust)
 
-/-- Art. 10 Abs. 3: Ist das Gericht oder die Verwaltungsbehörde berechtigt, die Einhaltung von
-    Art. 10 Abs. 1–2 unter Offenlegung der Finanzierungsübersicht zu prüfen? -/
+/-- Art. 10 Abs. 3: Ist das Gericht oder die Verwaltungsbehörde gemäß Art. 10 Abs. 3 berechtigt,
+    die Einhaltung von Art. 10 Abs. 1–2 unter Offenlegung der Finanzierungsübersicht zu prüfen?
+    Bei reinen Unterlassungsklagen ist Art. 10 Abs. 3 nicht anwendbar (weder unionsrechtlich
+    geboten noch verboten — konsistent mit `drittfinanzierungZulaessigArt10` daher `.offen`,
+    vorbehaltlich nationalen Rechts oder Art. 4 Abs. 3 Buchst. e). -/
 def pruefungFinanzierungsuebersichtZulaessigArt10Abs3
     (massnahme : VerbandsklageMassnahmeArt7)
     (begruendeteZweifelAnEinhaltung : Bool) : Ergebnis :=
-  if !art10AnwendbarAufMassnahme massnahme then .nein
+  if !art10AnwendbarAufMassnahme massnahme then .offen
   else if begruendeteZweifelAnEinhaltung then .ja else .nein
 
 /-- Art. 10 Abs. 4: Gerichtliche oder behördliche Maßnahme bei Prüfung der Drittfinanzierung. -/
@@ -288,22 +316,27 @@ def materielleVerbraucherrechteFortbestandArt10Abs4
     (_klagebefugnisEntzogen : Bool) : Ergebnis :=
   optionBoolZuErgebnis materiellesRechtBesteht
 
-/-- Kombiniertes Schutzmodell (Art. 4 Abs. 3 Buchst. e + Art. 10): Greift für eine gegebene
-    Verbandsklage mindestens eine zwingende unionsrechtliche Unabhängigkeits- bzw.
+/-- Kombiniertes Schutzmodell (Art. 4 Abs. 3 Buchst. e + Art. 4 Abs. 7 + Art. 10): Greift für eine
+    gegebene Verbandsklage mindestens eine zwingende unionsrechtliche Unabhängigkeits- bzw.
     Drittfinanzierungskontrolle?
-    * Bei grenzüberschreitenden Verbandsklagen greift Art. 4 Abs. 3 Buchst. e (außer für
-      öffentliche Stellen nach Art. 4 Abs. 7).
     * Bei Abhilfeklagen (auch innerstaatlich) greift Art. 10.
-    * Bei rein **innerstaatlichen Unterlassungsklagen** ohne Art.-4-Abs.-5-Übertragung greift
-      **keine** der beiden zwingenden unionsrechtlichen Kontrollen! -/
+    * Bei privaten Einrichtungen (`istOeffentlicheStelleArt4Abs7 = false`) greift zusätzlich
+      Art. 4 Abs. 3 Buchst. e für grenzüberschreitende Klagen sowie bei nationaler Übertragung
+      nach Art. 4 Abs. 5.
+    * Öffentliche Stellen nach Art. 4 Abs. 7 werden „ungeachtet der Absätze 3 und 4“ benannt,
+      unterliegen also **nicht** Art. 4 Abs. 3 Buchst. e (bei reinen Unterlassungsklagen daher
+      `false`).
+    * Bei rein **innerstaatlichen Unterlassungsklagen** privater Einrichtungen ohne
+      Art.-4-Abs.-5-Übertragung greift **keine** der beiden zwingenden unionsrechtlichen
+      Kontrollen! -/
 def zwingendeUnionsrechtlicheFinanzierungskontrolleGreift
     (klageArt : VerbandsklageArt)
     (massnahme : VerbandsklageMassnahmeArt7)
+    (istOeffentlicheStelleArt4Abs7 : Bool)
     (mitgliedstaatWendetArt4Abs3InnerstaatlichAn : Bool) : Bool :=
-  match klageArt with
-  | .grenzueberschreitend => true
-  | .innerstaatlich =>
-    art10AnwendbarAufMassnahme massnahme || mitgliedstaatWendetArt4Abs3InnerstaatlichAn
+  art10AnwendbarAufMassnahme massnahme ||
+    (!istOeffentlicheStelleArt4Abs7 &&
+      (klageArt == .grenzueberschreitend || mitgliedstaatWendetArt4Abs3InnerstaatlichAn))
 
 /-! ## Art. 11: Abhilfevergleiche, gerichtliche Prüfung und Vergleichs-Opt-out -/
 
@@ -398,15 +431,25 @@ structure VerbraucherKostenLageArt12 where
   /-- Handelt es sich um Verfahrenskosten, die durch Vorsatz oder Fahrlässigkeit dieses einzelnen
       Verbrauchers verursacht wurden (Ausnahmefall nach Art. 12 Abs. 3)? -/
   kostenDurchVorsatzOderFahrlaessigkeitVerursacht : Option Bool
+  /-- Sieht das nationale Recht die Ausnahmeverurteilung nach Art. 12 Abs. 3 vor und übt das
+      Gericht sein Ausnahmeermessen („kann in Ausnahmefällen … verurteilt werden“) positiv aus? -/
+  gerichtlicheAusnahmeverurteilungNachArt12Abs3 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 12 Abs. 2–3: Kann der einzelne betroffene Verbraucher zur Tragung von Verfahrenskosten
-    der Verbandsklage auf Abhilfeentscheidungen verurteilt werden?
+/-- Art. 12 Abs. 2–3: Trägt der einzelne betroffene Verbraucher Verfahrenskosten der Verbandsklage
+    auf Abhilfeentscheidungen?
     * Ohne Vorsatz oder Fahrlässigkeit des einzelnen Verbrauchers (`some false`) -> zwingend
-      `.nein` (selbst wenn die qualifizierte Einrichtung vollständig unterliegt!).
-    * Bei nachgewiesenem Vorsatz oder Fahrlässigkeit (`some true`) -> `.ja` (im Ausnahmefall). -/
+      `.nein` (Art. 12 Abs. 2, selbst bei vollständigem Unterliegen der qualifizierten Einrichtung
+      und unabhängig vom Ermessensfeld).
+    * Bei nachgewiesenem Vorsatz oder Fahrlässigkeit (`some true`) folgt wegen des Kann-Wortlauts
+      („kann in Ausnahmefällen … verurteilt werden“) **keine** automatische Kostentragungspflicht:
+      - bei offenem nationalen/gerichtlichen Ermessen (`none`) -> `.offen`;
+      - bei ausgeübter Ausnahmeverurteilung (`some true`) -> `.ja`;
+      - bei Verzicht / fehlender nationaler Umsetzung (`some false`) -> `.nein`. -/
 def verbraucherTraegtVerfahrenskostenArt12 (k : VerbraucherKostenLageArt12) : Ergebnis :=
-  optionBoolZuErgebnis k.kostenDurchVorsatzOderFahrlaessigkeitVerursacht
+  ergebnisUnd
+    (optionBoolZuErgebnis k.kostenDurchVorsatzOderFahrlaessigkeitVerursacht)
+    (optionBoolZuErgebnis k.gerichtlicheAusnahmeverurteilungNachArt12Abs3)
 
 /-- Art. 20 Abs. 3 vs. Art. 12 Abs. 2: Zulässigkeit einer moderaten Beitrittsgebühr der
     qualifizierten Einrichtung für die Beteiligung an einer Abhilfeklage. -/
@@ -431,19 +474,24 @@ def beitrittsgebuehrZulaessigArt20Abs3 (g : BeitrittsgebuehrLageArt20Abs3) : Erg
 /-! ## Art. 16, Art. 21, Art. 22, Art. 23 und Art. 24: Verjährung und Stichtage (25. 6. 2023) -/
 
 /-- Art. 24 Abs. 1 UAbs. 1: Umsetzungsfrist der Mitgliedstaaten (`20221225` = 25. Dezember 2022). -/
-def stichtagUmsetzungArt24 : Nat := 20221225
+def stichtagUmsetzungArt24 : DatumZahl := 20221225
 
 /-- Art. 21, Art. 22 Abs. 1–3 & Art. 24 Abs. 1 UAbs. 2: Anwendungsstichtag der Richtlinie und
     Aufhebungsdatum der RL 2009/22/EG (`20230625` = 25. Juni 2023). -/
-def stichtagAnwendungArt22Und24 : Nat := 20230625
+def stichtagAnwendungArt22Und24 : DatumZahl := 20230625
 
 /-- Art. 23 Abs. 2: Erstmalige Datenübermittlungspflicht der Mitgliedstaaten (`20270626` =
     26. Juni 2027). -/
-def stichtagErstberichtMitgliedstaatenArt23Abs2 : Nat := 20270626
+def stichtagErstberichtMitgliedstaatenArt23Abs2 : DatumZahl := 20270626
 
-/-- Art. 23 Abs. 1 & 3: Frühester Zeitpunkt für die Kommissionsbewertung und Bericht zum
-    Europäischen Bürgerbeauftragten (`20280626` = 26. Juni 2028). -/
-def stichtagBewertungKommissionArt23 : Nat := 20280626
+/-- Art. 23 Abs. 1: **Frühester** Zeitpunkt („Frühestens am 26. Juni 2028“) für die allgemeine
+    Kommissionsbewertung der Richtlinie (`20280626` — Untergrenze, `stichtag ≥ 20280626`). -/
+def fruehestensBewertungKommissionArt23Abs1 : DatumZahl := 20280626
+
+/-- Art. 23 Abs. 3: **Spätester** Zeitpunkt („Bis zum 26. Juni 2028“) für den Kommissionsbericht
+    zur Schaffung eines Europäischen Bürgerbeauftragten für Verbandsklagen (`20280626` —
+    Obergrenze, `stichtag ≤ 20280626`). -/
+def spaetestensBerichtBuergerbeauftragterArt23Abs3 : DatumZahl := 20280626
 
 /-- Art. 21 & Art. 22 Abs. 1–2: Anwendbares Unionsrechtsregime nach Klageerhebungsdatum. -/
 inductive AnwendbaresVerbandsklagenRegime where
@@ -455,14 +503,30 @@ deriving DecidableEq, Repr
 
 /-- Art. 22 Abs. 1–2: Bestimmt das anwendbare Richtlinienregime nach dem Datum der
     Klageerhebung (Format `YYYYMMDD`). -/
-def bestimmeRegimeArt22 (klageErhebungsDatum : Nat) : AnwendbaresVerbandsklagenRegime :=
+def bestimmeRegimeArt22 (klageErhebungsDatum : DatumZahl) : AnwendbaresVerbandsklagenRegime :=
   if klageErhebungsDatum ≥ stichtagAnwendungArt22Und24 then
     .neuesRegimeRL2020_1828
   else
     .altesRegimeRL2009_22
 
+/-- Art. 22 Abs. 3 Satz 1 & ErwG 66: Auslegungslesart für stichtagsübergreifende Dauerverstöße
+    (Beginn vor dem 25. 6. 2023, Fortdauer am oder nach dem 25. 6. 2023). -/
+inductive LesartDauerverstossArt22Abs3 where
+  /-- Zeitabschnittsweise Lesart (Art. 22 Abs. 3 Satz 1 „erfolgt sind“): Bei einem vor dem
+      25. 6. 2023 begonnenen und darüber hinaus fortdauernden Dauerverstoß greift Art. 16 für den
+      ab dem 25. 6. 2023 fortdauernden Verstoßteil (`.ja`); nur der Vor-Stichtags-Teil bleibt auf
+      Satz 2 verwiesen. -/
+  | abschnittAbStichtagErfasst
+  /-- Strenge Erstbeginn-Lesart (ErwG 66 „entstanden sind“): Ein einheitlicher Dauerverstoß mit
+      Beginn vor dem 25. 6. 2023 gilt insgesamt als vor dem Stichtag entstanden, sodass Art. 16
+      nicht greift (`.nein`, vorbehaltlich nationaler Altregeln nach Satz 2). -/
+  | einheitlicherErstbeginnErwG66
+deriving DecidableEq, Repr
+
 /-- Art. 16 Abs. 1–2 i. V. m. Art. 22 Abs. 1 und Abs. 3: Sachverhalt zur Hemmung oder
-    Unterbrechung der Verjährungsfristen durch eine anhängige Verbandsklage. -/
+    Unterbrechung der Verjährungsfristen durch eine anhängige Verbandsklage.
+    Unterscheidet punktuelle Einzelverstöße (`verstossBeginn = verstossEnde`) von
+    fortdauernden / stichtagsübergreifenden Dauerverstößen (`verstossBeginn < verstossEnde`). -/
 structure VerjaehrungsHemmungLageArt16Und22 where
   /-- Art der anhängigen Verbandsklage (sowohl Unterlassung nach Abs. 1 als auch Abhilfe nach
       Abs. 2 lösen Art. 16 aus!). -/
@@ -470,12 +534,15 @@ structure VerjaehrungsHemmungLageArt16Und22 where
   /-- Ist die Verbandsklage tatsächlich anhängig und betrifft sie den betroffenen Verbraucher? -/
   klageAnhaengigUndVerbraucherBetroffen : Bool
   /-- Datum der Klageerhebung (`YYYYMMDD`, maßgeblich für Art. 22 Abs. 1–2). -/
-  klageErhebungsDatum : Nat
-  /-- Datum des mutmaßlichen Verstoßes gegen Anhang I (`YYYYMMDD`, maßgeblich für Art. 22 Abs. 3
-      Satz 1!). -/
-  verstossDatum : Nat
+  klageErhebungsDatum : DatumZahl
+  /-- Beginn des mutmaßlichen Verstoßes gegen Anhang I (`YYYYMMDD`; bei Einzelverstoß gleich
+      `verstossEnde`). -/
+  verstossBeginn : DatumZahl
+  /-- Ende bzw. Fortdauerstand des mutmaßlichen Verstoßes gegen Anhang I (`YYYYMMDD`; bei
+      Einzelverstoß gleich `verstossBeginn`). -/
+  verstossEnde : DatumZahl
   /-- Gab es bereits vor dem 25. 6. 2023 eine nationale Vorschrift zur Hemmung oder Unterbrechung
-      der Verjährung für solche Altverstöße (Art. 22 Abs. 3 Satz 2)? -/
+      der Verjährung für Altverstöße (Art. 22 Abs. 3 Satz 2)? -/
   nationaleAltRegelVor25Juni2023Besteht : Bool
 deriving DecidableEq, Repr
 
@@ -485,22 +552,36 @@ deriving DecidableEq, Repr
     * Voraussetzung 1: Anhängige Verbandsklage (Unterlassung oder Abhilfe) für betroffenen
       Verbraucher.
     * Voraussetzung 2: Klageerhebung ab 25. 6. 2023 (Art. 22 Abs. 1).
-    * Voraussetzung 3 (**harte zeitliche Schranke Art. 22 Abs. 3 Satz 1**): Verstoß erfolgte
-      **am 25. 6. 2023 oder danach** (`verstossDatum ≥ 20230625`). Bei Altverstößen vor dem
-      25. 6. 2023 greift die Art.-16-Umsetzungsnorm kraft Art. 22 Abs. 3 Satz 1 **nicht**
-      (auch wenn die Verbandsklage selbst nach Art. 22 Abs. 1 unter RL (EU) 2020/1828 fällt!). -/
-def verjaehrungGehemmtDurchArt16Umsetzung (v : VerjaehrungsHemmungLageArt16Und22) : Ergebnis :=
+    * Voraussetzung 3 (Art. 22 Abs. 3 Satz 1):
+      - Vollständig vor dem 25. 6. 2023 abgeschlossener Verstoß (`verstossEnde < 20230625`,
+        einschl. punktueller Altverstöße) -> `.nein`.
+      - Vollständig ab dem 25. 6. 2023 erfolgter Verstoß (`verstossBeginn ≥ 20230625`) -> `.ja`.
+      - Stichtagsübergreifender Dauerverstoß (`verstossBeginn < 20230625 ∧ verstossEnde ≥ 20230625`)
+        -> abhängig von `lesart` (`.abschnittAbStichtagErfasst` erfasst den post-`20230625`-Teil
+        mit `.ja`, `.einheitlicherErstbeginnErwG66` verneint mit `.nein`).
+      - Inkonsistentes Intervall (`verstossEnde < verstossBeginn`) -> `.offen`. -/
+def verjaehrungGehemmtDurchArt16Umsetzung
+    (lesart : LesartDauerverstossArt22Abs3)
+    (v : VerjaehrungsHemmungLageArt16Und22) : Ergebnis :=
   if !v.klageAnhaengigUndVerbraucherBetroffen then .nein
   else if v.klageErhebungsDatum < stichtagAnwendungArt22Und24 then .nein
-  else if v.verstossDatum < stichtagAnwendungArt22Und24 then .nein
-  else .ja
+  else if v.verstossEnde < v.verstossBeginn then .offen
+  else if v.verstossEnde < stichtagAnwendungArt22Und24 then .nein
+  else if v.verstossBeginn ≥ stichtagAnwendungArt22Und24 then .ja
+  else
+    match lesart with
+    | .abschnittAbStichtagErfasst => .ja
+    | .einheitlicherErstbeginnErwG66 => .nein
 
 /-- Art. 16 i. V. m. Art. 22 Abs. 3 Satz 1–2: Gesamtergebnis zur Verjährungshemmung einschließlich
     fortbestehender nationaler Alt-Vorschriften vor dem 25. 6. 2023 (Art. 22 Abs. 3 Satz 2). -/
-def verjaehrungGehemmtGesamtArt16Und22Abs3 (v : VerjaehrungsHemmungLageArt16Und22) : Ergebnis :=
+def verjaehrungGehemmtGesamtArt16Und22Abs3
+    (lesart : LesartDauerverstossArt22Abs3)
+    (v : VerjaehrungsHemmungLageArt16Und22) : Ergebnis :=
   if !v.klageAnhaengigUndVerbraucherBetroffen then .nein
-  else if verjaehrungGehemmtDurchArt16Umsetzung v = .ja then .ja
-  else if v.verstossDatum < stichtagAnwendungArt22Und24 &&
+  else if v.verstossEnde < v.verstossBeginn then .offen
+  else if verjaehrungGehemmtDurchArt16Umsetzung lesart v = .ja then .ja
+  else if v.verstossBeginn < stichtagAnwendungArt22Und24 &&
           v.nationaleAltRegelVor25Juni2023Besteht then .ja
   else .nein
 
@@ -524,17 +605,33 @@ theorem art10Abs2b_wettbewerberUndAbhaengigkeit_absolutVerboten :
     drittfinanzierungZulaessigArt10 { basis with ungebuehrlicheBeeinflussungDurchDritten := some true } = .nein := by
   decide
 
-/-- **Zentrales Lücken- und Interaktionstheorem (Art. 10 vs. Art. 4 Abs. 3 Buchst. e & Abs. 4–5):**
+/-- Art. 10 Abs. 1 & 3: Konsistenz bei reinen Unterlassungsklagen — sowohl die materielle
+    Drittfinanzierungsprüfung (Abs. 1) als auch die Offenlegung der Finanzierungsübersicht (Abs. 3)
+    sind für reine Unterlassungsklagen unionsrechtlich nicht geregelt (`.offen`), während bei
+    Abhilfeklagen begründete Zweifel die Prüfung auslösen (`.ja`). -/
+theorem art10Abs3_unterlassung_offen_konsistentMitArt10Abs1 :
+    pruefungFinanzierungsuebersichtZulaessigArt10Abs3 .unterlassung true = .offen ∧
+    pruefungFinanzierungsuebersichtZulaessigArt10Abs3 .unterlassung false = .offen ∧
+    pruefungFinanzierungsuebersichtZulaessigArt10Abs3 .abhilfe true = .ja ∧
+    pruefungFinanzierungsuebersichtZulaessigArt10Abs3 .abhilfe false = .nein := by
+  decide
+
+/-- **Zentrales Lücken- und Interaktionstheorem (Art. 10 vs. Art. 4 Abs. 3 Buchst. e, Abs. 4–5 &
+    Abs. 7):**
     Art. 10 gilt ausschließlich für **Abhilfeklagen** (`abhilfe`, `unterlassungUndAbhilfeKombiniert`),
-    nicht für reine **Unterlassungsklagen** (`unterlassung`). Folglich greift bei einer rein
-    **innerstaatlichen Unterlassungsklage** in einem Mitgliedstaat, der die Option des Art. 4
-    Abs. 5 (Übertragung von Art. 4 Abs. 3 auf innerstaatliche Einrichtungen) nicht ausübt,
-    **keine** zwingende unionsrechtliche Drittfinanzierungskontrolle! -/
+    nicht für reine **Unterlassungsklagen** (`unterlassung`). Folglich greift
+    1. bei einer rein **innerstaatlichen Unterlassungsklage** einer privaten Einrichtung ohne
+       Art.-4-Abs.-5-Übertragung **keine** zwingende unionsrechtliche Drittfinanzierungskontrolle;
+    2. bei einer **öffentlichen Stelle** nach Art. 4 Abs. 7 („ungeachtet der Absätze 3 und 4“)
+       greift Art. 4 Abs. 3 Buchst. e auch bei grenzüberschreitenden Unterlassungsklagen nicht
+       (`false`), wohl aber Art. 10 bei Abhilfeklagen (`true`). -/
 theorem art10_lueckeBeiInnerstaatlicherUnterlassungsklage :
-    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .unterlassung false = false ∧
-    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .abhilfe false = true ∧
-    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .grenzueberschreitend .unterlassung false = true ∧
-    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .unterlassung true = true := by
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .unterlassung false false = false ∧
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .abhilfe false false = true ∧
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .grenzueberschreitend .unterlassung false false = true ∧
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .innerstaatlich .unterlassung false true = true ∧
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .grenzueberschreitend .unterlassung true false = false ∧
+    zwingendeUnionsrechtlicheFinanzierungskontrolleGreift .grenzueberschreitend .abhilfe true false = true := by
   decide
 
 /-- Art. 10 Abs. 4 Satz 1–2: Unzulässige Drittfinanzierung (z. B. Wettbewerberfinanzierung)
@@ -570,7 +667,7 @@ theorem art11_optOutBindungAnUnfairenVergleich_ohneOptionen :
       { mechanismus := .optOut
         kombinationNutztOptOutFuerFallgruppe := none
         gerichtsStaat := .NL
-        verbraucherAufenthaltsStaat := .NL
+        verbraucherAufenthaltsStaat := some .NL
         verbandsklageArt := .innerstaatlich
         willensaeusserung := .stillschweigendPassiv }
     let unfairerVergleichOhneOption : VergleichPruefungLageArt11 :=
@@ -610,31 +707,35 @@ theorem art11Abs2_zwingendeAblehnung_fuehrtZuFortsetzung (opt : Bool) :
     der Verbraucher keine Verfahrenskosten, solange kein Vorsatz oder keine Fahrlässigkeit seinerseits
     vorliegt. -/
 theorem art12Abs2_kostenschutz_unabhaengig_von_prozessausgang
-    (a1 a2 : ProzessAusgangArt12) (vf : Option Bool) :
-    verbraucherTraegtVerfahrenskostenArt12 ⟨a1, vf⟩ =
-    verbraucherTraegtVerfahrenskostenArt12 ⟨a2, vf⟩ := by
+    (a1 a2 : ProzessAusgangArt12) (vf ermessen : Option Bool) :
+    verbraucherTraegtVerfahrenskostenArt12 ⟨a1, vf, ermessen⟩ =
+    verbraucherTraegtVerfahrenskostenArt12 ⟨a2, vf, ermessen⟩ := by
   rfl
 
-/-- Art. 12 Abs. 2–3 & Art. 20 Abs. 3: Interaktion zwischen Verfahrenskostenfreiheit und
-    moderater Beitrittsgebühr — ein schuldlos beteiligter Verbraucher trägt zwar niemals
-    **Verfahrenskosten** (Art. 12 Abs. 2), kann aber bei entsprechender nationaler Regelung eine
-    moderate **Beitrittsgebühr** (Art. 20 Abs. 3) schulden. -/
+/-- Art. 12 Abs. 2–3 & Art. 20 Abs. 3: Interaktion zwischen Verfahrenskostenfreiheit, Kann-Ausnahme
+    bei Verbraucherverschulden („kann in Ausnahmefällen … verurteilt werden“) und moderater
+    Beitrittsgebühr:
+    * Schuldloser Verbraucher -> stets `.nein` (selbst bei Unterliegen und `ermessen := some true`).
+    * Verschulden ohne geklärte Ausnahmeverurteilung (`none`) -> `.offen` (keine Automatik!).
+    * Verschulden mit gerichtlicher Ausnahmeverurteilung (`some true`) -> `.ja`.
+    * Moderate Beitrittsgebühr nach Art. 20 Abs. 3 ist nur bei Abhilfeklagen zulässig. -/
 theorem art12Abs2_vs_art20Abs3_verfahrenskostenFreiAberBeitrittsgebuehrMoeglich :
-    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some false⟩ = .nein ∧
-    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some true⟩ = .ja ∧
+    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some false, some true⟩ = .nein ∧
+    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some true, none⟩ = .offen ∧
+    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some true, some true⟩ = .ja ∧
+    verbraucherTraegtVerfahrenskostenArt12 ⟨.unternehmerObsiegt, some true, some false⟩ = .nein ∧
     beitrittsgebuehrZulaessigArt20Abs3 ⟨.abhilfe, true, true, some true⟩ = .ja ∧
     beitrittsgebuehrZulaessigArt20Abs3 ⟨.unterlassung, true, true, some true⟩ = .nein := by
   decide
 
 /-- Art. 22 Abs. 1–2: Beidseitiger allgemeiner Stichtagssatz zum 25. Juni 2023 (`20230625`). -/
-theorem art22_stichtag_allgemein (datum : Nat) :
+theorem art22_stichtag_allgemein (datum : DatumZahl) :
     (datum < 20230625 → bestimmeRegimeArt22 datum = .altesRegimeRL2009_22) ∧
     (datum ≥ 20230625 → bestimmeRegimeArt22 datum = .neuesRegimeRL2020_1828) := by
   unfold bestimmeRegimeArt22 stichtagAnwendungArt22Und24
   constructor
   · intro hlt
-    have hnot : ¬ (datum ≥ 20230625) := by omega
-    simp [hnot]
+    simp [Nat.not_le.mpr hlt]
   · intro hge
     simp [hge]
 
@@ -648,69 +749,102 @@ theorem art22_stichtag_beidseitigeGrenzwerte :
 
 /-- Art. 16 Abs. 1–2: Sowohl eine anhängige Unterlassungsklage (Abs. 1) als auch eine anhängige
     Abhilfeklage (Abs. 2) hemmen bzw. unterbrechen die Verjährung bei Verstößen ab dem
-    25. Juni 2023. -/
-theorem art16_unterlassungUndAbhilfe_hemmenBeideAbStichtag :
-    verjaehrungGehemmtDurchArt16Umsetzung ⟨.unterlassung, true, 20230625, 20230625, false⟩ = .ja ∧
-    verjaehrungGehemmtDurchArt16Umsetzung ⟨.abhilfe, true, 20230625, 20230625, false⟩ = .ja ∧
-    verjaehrungGehemmtDurchArt16Umsetzung ⟨.unterlassungUndAbhilfeKombiniert, true, 20230625, 20230625, false⟩ = .ja := by
-  decide
+    25. Juni 2023 (unter beiden Dauerverstoß-Lesarten). -/
+theorem art16_unterlassungUndAbhilfe_hemmenBeideAbStichtag
+    (lesart : LesartDauerverstossArt22Abs3) :
+    verjaehrungGehemmtDurchArt16Umsetzung lesart
+      ⟨.unterlassung, true, 20230625, 20230625, 20230625, false⟩ = .ja ∧
+    verjaehrungGehemmtDurchArt16Umsetzung lesart
+      ⟨.abhilfe, true, 20230625, 20230625, 20230625, false⟩ = .ja ∧
+    verjaehrungGehemmtDurchArt16Umsetzung lesart
+      ⟨.unterlassungUndAbhilfeKombiniert, true, 20230625, 20230625, 20230625, false⟩ = .ja := by
+  cases lesart <;> decide
 
 /-- **Zentrales zeitliches Spaltungstheorem (Art. 22 Abs. 1 vs. Art. 22 Abs. 3 Satz 1–2 i. V. m.
     Art. 2 Abs. 1 Satz 3 und Art. 16):**
     Wird am **25. Juni 2023** (`20230625`) eine Verbandsklage wegen eines einen Tag zuvor — am
-    **24. Juni 2023** (`20230624`) — erfolgten Verstoßes erhoben:
+    **24. Juni 2023** (`20230624`) — punktuell erfolgten und abgeschlossenen Verstoßes erhoben:
     1. Für die Verbandsklage selbst gilt gemäß **Art. 22 Abs. 1** bereits das **neue Regime der
        RL (EU) 2020/1828** (einschließlich Abhilfeklagen, auch für eingestellte Verstöße nach
        Art. 2 Abs. 1 Satz 3).
     2. Die unionsrechtliche **Verjährungshemmung nach Art. 16** greift jedoch gemäß **Art. 22
        Abs. 3 Satz 1** („lediglich auf Abhilfeansprüche aufgrund von Verstößen …, die am 25. Juni
-       2023 oder danach erfolgt sind“) **nicht** (`.nein`)!
+       2023 oder danach erfolgt sind“) unter **beiden** Lesarten **nicht** (`.nein`)!
     3. Nur wenn bereits vor dem 25. 6. 2023 eine nationale Hemmungs- oder Unterbrechungsregel
        bestand (Art. 22 Abs. 3 Satz 2), bleibt die Verjährung gehemmt (`.ja`).
     4. Bereits einen Tag später beim Verstoßdatum (`20230625`) greift Art. 16 unmittelbar (`.ja`). -/
-theorem uebergangsSpaltung_art22Abs1_vs_abs3 :
+theorem uebergangsSpaltung_art22Abs1_vs_abs3 (lesart : LesartDauerverstossArt22Abs3) :
     let altverstossOhneAltregel : VerjaehrungsHemmungLageArt16Und22 :=
       { massnahme := .unterlassung
         klageAnhaengigUndVerbraucherBetroffen := true
         klageErhebungsDatum := 20230625
-        verstossDatum := 20230624
+        verstossBeginn := 20230624
+        verstossEnde := 20230624
         nationaleAltRegelVor25Juni2023Besteht := false }
     let altverstossMitAltregel : VerjaehrungsHemmungLageArt16Und22 :=
       { altverstossOhneAltregel with nationaleAltRegelVor25Juni2023Besteht := true }
     let neuverstoss : VerjaehrungsHemmungLageArt16Und22 :=
-      { altverstossOhneAltregel with verstossDatum := 20230625 }
+      { altverstossOhneAltregel with verstossBeginn := 20230625, verstossEnde := 20230625 }
     bestimmeRegimeArt22 altverstossOhneAltregel.klageErhebungsDatum = .neuesRegimeRL2020_1828 ∧
-    verjaehrungGehemmtDurchArt16Umsetzung altverstossOhneAltregel = .nein ∧
-    verjaehrungGehemmtGesamtArt16Und22Abs3 altverstossOhneAltregel = .nein ∧
-    verjaehrungGehemmtGesamtArt16Und22Abs3 altverstossMitAltregel = .ja ∧
-    verjaehrungGehemmtDurchArt16Umsetzung neuverstoss = .ja := by
+    verjaehrungGehemmtDurchArt16Umsetzung lesart altverstossOhneAltregel = .nein ∧
+    verjaehrungGehemmtGesamtArt16Und22Abs3 lesart altverstossOhneAltregel = .nein ∧
+    verjaehrungGehemmtGesamtArt16Und22Abs3 lesart altverstossMitAltregel = .ja ∧
+    verjaehrungGehemmtDurchArt16Umsetzung lesart neuverstoss = .ja := by
+  cases lesart <;> decide
+
+/-- Art. 22 Abs. 3 & ErwG 66 — **Dauerverstoß-Divergenzsatz:**
+    Bei einem vor dem Stichtag begonnenen und darüber hinaus fortdauernden Dauerverstoß (z. B.
+    Beginn `20230101`, Fortdauer bis `20240630`) greift Art. 16 nach der zeitabschnittsweisen
+    Lesart (`.abschnittAbStichtagErfasst`) für den ab dem 25. 6. 2023 fortdauernden Teil (`.ja` —
+    kein pauschales `.nein`!), während die strenge Erstbeginn-Lesart (`.einheitlicherErstbeginnErwG66`)
+    Art. 16 verneint (`.nein`) und auf nationale Altregeln nach Satz 2 verweist. -/
+theorem art22Abs3_dauerverstoss_lesartenDivergenz :
+    let dauerverstoss : VerjaehrungsHemmungLageArt16Und22 :=
+      { massnahme := .abhilfe
+        klageAnhaengigUndVerbraucherBetroffen := true
+        klageErhebungsDatum := 20240701
+        verstossBeginn := 20230101
+        verstossEnde := 20240630
+        nationaleAltRegelVor25Juni2023Besteht := false }
+    let dauerverstossMitAltregel : VerjaehrungsHemmungLageArt16Und22 :=
+      { dauerverstoss with nationaleAltRegelVor25Juni2023Besteht := true }
+    verjaehrungGehemmtDurchArt16Umsetzung .abschnittAbStichtagErfasst dauerverstoss = .ja ∧
+    verjaehrungGehemmtDurchArt16Umsetzung .einheitlicherErstbeginnErwG66 dauerverstoss = .nein ∧
+    verjaehrungGehemmtGesamtArt16Und22Abs3 .einheitlicherErstbeginnErwG66 dauerverstossMitAltregel = .ja := by
   decide
 
-/-- Art. 22 Abs. 3: Allgemeiner beidseitiger Grenzwertsatz zum Verstoßdatum `20230625` bei einer ab
-    dem 25. 6. 2023 anhängigen Verbandsklage. -/
+/-- Art. 22 Abs. 3: Allgemeiner beidseitiger Grenzwertsatz für punktuelle Einzelverstöße
+    (`verstossBeginn = verstossEnde = verstossDatum`) am Stichtag `20230625` bei einer ab dem
+    25. 6. 2023 anhängigen Verbandsklage (invariant über beide Dauerverstoß-Lesarten). -/
 theorem art22Abs3_verstossDatum_grenzeAllgemein
-    (m : VerbandsklageMassnahmeArt7) (klageDatum verstossDatum : Nat)
+    (lesart : LesartDauerverstossArt22Abs3)
+    (m : VerbandsklageMassnahmeArt7) (klageDatum verstossDatum : DatumZahl)
     (hKlage : klageDatum ≥ 20230625) :
     (verstossDatum < 20230625 →
-      verjaehrungGehemmtDurchArt16Umsetzung ⟨m, true, klageDatum, verstossDatum, false⟩ = .nein) ∧
+      verjaehrungGehemmtDurchArt16Umsetzung lesart
+        ⟨m, true, klageDatum, verstossDatum, verstossDatum, false⟩ = .nein) ∧
     (verstossDatum ≥ 20230625 →
-      verjaehrungGehemmtDurchArt16Umsetzung ⟨m, true, klageDatum, verstossDatum, false⟩ = .ja) := by
+      verjaehrungGehemmtDurchArt16Umsetzung lesart
+        ⟨m, true, klageDatum, verstossDatum, verstossDatum, false⟩ = .ja) := by
   unfold verjaehrungGehemmtDurchArt16Umsetzung stichtagAnwendungArt22Und24
-  have hnotK : ¬ (klageDatum < 20230625) := by omega
+  have hnotK : ¬ (klageDatum < 20230625) := Nat.not_lt.mpr hKlage
+  have hnotSelf : ¬ (verstossDatum < verstossDatum) := Nat.lt_irrefl verstossDatum
   constructor
   · intro hlt
-    simp [hnotK, hlt]
+    simp [hnotK, hnotSelf, hlt]
   · intro hge
-    have hnotV : ¬ (verstossDatum < 20230625) := by omega
-    simp [hnotK, hnotV]
+    have hnotV : ¬ (verstossDatum < 20230625) := Nat.not_lt.mpr hge
+    simp [hnotK, hnotSelf, hnotV, hge]
 
 /-- Chronologische Ordnung der gesetzlichen Stichtage in Art. 24, Art. 22, Art. 5 Abs. 1 und
-    Art. 23. -/
+    Art. 23 (einschließlich der Trennung zwischen Art. 23 Abs. 1 „Frühestens am 26. Juni 2028“
+    und Art. 23 Abs. 3 „Bis zum 26. Juni 2028“). -/
 theorem stichtage_chronologischeOrdnung :
     stichtagUmsetzungArt24 < stichtagAnwendungArt22Und24 ∧
     stichtagAnwendungArt22Und24 < fristVerzeichnisMitteilungArt5Abs1 ∧
     fristVerzeichnisMitteilungArt5Abs1 < stichtagErstberichtMitgliedstaatenArt23Abs2 ∧
-    stichtagErstberichtMitgliedstaatenArt23Abs2 < stichtagBewertungKommissionArt23 := by
+    stichtagErstberichtMitgliedstaatenArt23Abs2 < fruehestensBewertungKommissionArt23Abs1 ∧
+    fruehestensBewertungKommissionArt23Abs1 = spaetestensBerichtBuergerbeauftragterArt23Abs3 := by
   decide
 
 end EuLawLean.Verbandsklagen
