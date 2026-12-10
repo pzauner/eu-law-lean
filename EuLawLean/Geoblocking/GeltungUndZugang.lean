@@ -32,8 +32,12 @@ Modelliert:
   - Kundenbegriff (B2C-Verbraucher mit EU-Staatsangehörigkeit oder EU-Wohnsitz — einschließlich
     EU-Bürgern mit Drittstaatswohnsitz und Drittstaatsangehörigen mit EU-Wohnsitz! — sowie in der
     EU niedergelassene B2B-Unternehmen, jeweils bei Erwerb innerhalb der Union und ausschließlich
-    zur Endnutzung), Warenbegriff (Ausschluss von Zwangsvollstreckungsverkäufen nach Nr. 15) sowie
-    Online-Benutzeroberfläche (Nr. 16) und Anbieterbegriff (Nr. 18).
+    zur Endnutzung; saubere Trennung zwischen dem verbraucherbezogenen Dual-Purpose-Maßstab nach
+    Art. 2 Nr. 12 / EuGH *Gruber* Rs. C-464/01 und der unternehmensbezogenen B2B-Eigenbedarfsregel
+    des ErwG 16), Warenbegriff (Ausschluss von Zwangsvollstreckungsverkäufen nach Nr. 15 spezifisch
+    für den Warenkauf nach Art. 4 Abs. 1 Buchst. a in `WarenUndDienste.lean`, nicht als globale
+    Bereichsausnahme der Verordnung) sowie Online-Benutzeroberfläche (Nr. 16) und Anbieterbegriff
+    (Nr. 18).
 * Art. 3 Abs. 1 bis 3 und ErwG 18 bis 21:
   - Verbot der Sperrung oder Beschränkung des Zugangs zu Online-Benutzeroberflächen (Abs. 1),
   - Weiterleitungsverbot bei abweichendem Zuschnitt ohne ausdrückliche Zustimmung sowie Pflicht zur
@@ -45,15 +49,16 @@ Modelliert:
 
 Lesarten:
 * `LesartB2BDualPurpose` zum Erfordernis „ausschließlich zur Endnutzung“ in Art. 2 Nr. 13 i. V. m.
-  ErwG 16 bei B2B-Käufen mit gemischtem Zweck (überwiegend Eigenbedarf, geringfügiger
-  Weiterverkauf/Untervergabe):
+  ErwG 16 **ausschließlich** bei B2B-Käufen von **Unternehmen** mit gemischtem Zweck (überwiegend
+  Eigenbedarf, geringfügiger Weiterverkauf/Untervergabe; Verbraucher unterliegen nicht dem
+  B2B-Eigenbedarfsmaßstab des ErwG 16, sondern Art. 2 Nr. 12 / EuGH *Gruber*, Rs. C-464/01):
   - `wortlautAusschliesslich`: strenger Wortlaut („ausschließlich zur Endnutzung“) — jede
-    nicht-endnutzende Mitverwendung schließt den Kundenstatus nach Art. 2 Nr. 13 aus (`.nein`).
+    nicht-endnutzende Mitverwendung schließt den B2B-Kundenstatus nach Art. 2 Nr. 13 aus (`.nein`).
   - `erwg16EigenbedarfPruefung`: funktionale Prüfung anhand der größenabhängigen Eigenbedarfsgrenze
     nach ErwG 16 Satz 5 („wobei der Größe dieser Unternehmen gebührend Rechnung zu tragen ist, um
     feststellen zu können, ob der Kauf nur für die Endnutzung bestimmt ist“) — bei gemischt
-    überwiegend eigenbedarfsbezogenem Erwerb ist der Schutz nicht schematisch ausgeschlossen,
-    sondern bedarf einer Einzelfallprüfung (`.offen`).
+    überwiegend eigenbedarfsbezogenem Erwerb eines Unternehmens ist der Schutz nicht schematisch
+    ausgeschlossen, sondern bedarf einer Einzelfallprüfung (`.offen`).
 
 Nicht modelliert:
 * Einzelfallkriterien der Unionsrechtskonformität nationaler Sperr- oder Verbotsnormen (Art. 3
@@ -61,8 +66,9 @@ Nicht modelliert:
   Sprache): diese Wertungen werden explizit als Parameter (`Option Bool` bzw. `Bool`) übergeben.
 * Einzelne Voraussetzungen der fortwirkenden Geltung einer einmal erteilten Weiterleitungszustimmung
   im Nutzerkonto und ihres jederzeitigen Widerrufs (ErwG 20).
-* Einzelfallprüfung nach Art. 20 Abs. 2 RL 2006/123/EG außerhalb der spezielleren Verbote dieser
-  Verordnung (Art. 1 Abs. 7).
+* Einzelfallkriterien der objektiven Rechtfertigung nach Art. 20 Abs. 2 RL 2006/123/EG außerhalb
+  der spezielleren Verbote dieser Verordnung (Art. 1 Abs. 7 — als ehrliche `.offen`-Auffangprüfung
+  über `auffangpruefungArt1Abs7DienstleistungsRL` abgebildet).
 -/
 
 namespace EuLawLean.Geoblocking
@@ -275,17 +281,31 @@ def art11_1 : Zitat := zitat "32018R0302" "Art. 11 Abs. 1"
   "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
   Europäischen Union in Kraft. Sie gilt ab dem 3. Dezember 2018."
 
-/-! ## Sachlicher Anwendungsbereich und Bereichsausnahmen (Art. 1 Abs. 2–5, Art. 2 Nr. 15) -/
+/-- Dreiwertige Konjunktion (`Kleene-UND`) innerhalb des Geoblocking-Pakets:
+    Ist eine Voraussetzung definitiv verneint (`.nein`), lautet das Gesamtergebnis stets `.nein` —
+    auch wenn die andere Voraussetzung `.offen` ist. -/
+def ergebnisUnd : Ergebnis → Ergebnis → Ergebnis
+  | .nein, _ => .nein
+  | _, .nein => .nein
+  | .ja, .ja => .ja
+  | _, _ => .offen
+
+/-! ## Sachlicher Anwendungsbereich und Bereichsausnahmen (Art. 1 Abs. 2–5, Art. 1 Abs. 7) -/
 
 /-- Tätigkeitskategorie zur Prüfung der Bereichsausnahmen nach Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2
-    RL 2006/123/EG sowie Art. 1 Abs. 4 und Art. 2 Nr. 15. -/
+    RL 2006/123/EG.
+    Beachte: Der Ausschluss von Zwangsvollstreckungsverkäufen nach Art. 2 Nr. 15 betrifft
+    ausschließlich den **Warenbegriff** (relevant für Art. 4 Abs. 1 Buchst. a in
+    `WarenUndDienste.lean`) und stellt keine globale Bereichsausnahme für die gesamte Verordnung
+    dar. -/
 inductive Taetigkeitsart where
   /-- Regulärer Warenverkauf oder Dienstleistung innerhalb des Anwendungsbereichs der Verordnung. -/
   | allgemeineWareOderDienstleistung
   /-- Nicht-audiovisuelle elektronisch erbrachte Dienstleistung mit Hauptmerkmal Bereitstellung des
       Zugangs zu/Nutzung von urheberrechtlich geschützten Werken (z. B. E-Books, Musik-Streaming,
       Online-Spiele): nach ErwG 8 vom Anwendungsbereich der VO erfasst (Art. 3 und Art. 5 gelten!),
-      aber besonders ausgenommen von Art. 4 Abs. 1 Buchst. b! -/
+      aber besonders ausgenommen von Art. 4 Abs. 1 Buchst. b (unbeschadet der Auffangprüfung
+      objektiver Rechtfertigung nach Art. 20 Abs. 2 RL 2006/123/EG über Art. 1 Abs. 7). -/
   | nichtAudiovisuellerElektronischerDienstUrheberrecht
   /-- Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2 Buchst. a RL 2006/123/EG: nicht-wirtschaftliche
       Dienstleistungen von allgemeinem Interesse. -/
@@ -324,13 +344,10 @@ inductive Taetigkeitsart where
   /-- Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2 Buchst. l RL 2006/123/EG: Tätigkeiten von Notaren und
       Gerichtsvollziehern. -/
   | notarOderGerichtsvollzieher
-  /-- Art. 2 Nr. 15: Verkauf von Gegenständen aufgrund von Zwangsvollstreckungsmaßnahmen oder
-      anderen gerichtlichen Maßnahmen (keine „Waren“ i. S. d. Verordnung). -/
-  | zwangsvollstreckungsware
 deriving DecidableEq, Repr
 
-/-- Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2 RL 2006/123/EG sowie Art. 2 Nr. 15: Ist die Tätigkeit
-    sachlich vom Anwendungsbereich der Geoblocking-VO ausgeschlossen? -/
+/-- Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2 RL 2006/123/EG: Ist die Tätigkeit sachlich vom
+    Anwendungsbereich der Geoblocking-VO ausgeschlossen? -/
 def taetigkeitAusgeschlossen : Taetigkeitsart → Bool
   | .allgemeineWareOderDienstleistung => false
   | .nichtAudiovisuellerElektronischerDienstUrheberrecht => false
@@ -349,34 +366,48 @@ inductive KundenKategorie where
 deriving DecidableEq, Repr
 
 /-- Verwendungszweck des Erwerbs zur Prüfung des Merkmals „ausschließlich zur Endnutzung“
-    (Art. 2 Nr. 13 i. V. m. ErwG 16). -/
+    (Art. 2 Nr. 13 i. V. m. ErwG 16 für B2B-Unternehmen) sowie der verbraucherbezogenen
+    Dual-Purpose-Abgrenzung (Art. 2 Nr. 12 i. V. m. EuGH *Gruber*, Rs. C-464/01, für natürliche
+    Personen). -/
 inductive VerwendungszweckKunde where
-  /-- Ausschließliche Endnutzung (kein Weiterverkauf, keine Umwandlung/Verarbeitung/Vermietung/
-      Subunternehmerweitergabe). -/
+  /-- Ausschließliche Endnutzung (bei Verbrauchern rein privat; bei Unternehmen reiner Eigenbedarf
+      ohne Weiterverkauf, Umwandlung, Verarbeitung, Vermietung oder Subunternehmerweitergabe). -/
   | ausschliesslichEndnutzung
-  /-- Gemischter B2B-Erwerb (Dual-Purpose) mit überwiegendem Eigenbedarf und geringfügiger
-      Weiterverwendung/Untervergabe (Auslegungszone zwischen strengem Wortlaut Art. 2 Nr. 13 und
-      Eigenbedarfsprüfung nach ErwG 16 Satz 5). -/
+  /-- Natürliche Person mit überwiegend privatem Zweck und nur völlig untergeordnetem bzw.
+      geringfügigem beruflichem Nebenzweck ohne Weitervertrieb (Art. 2 Nr. 12, EuGH *Gruber*,
+      Rs. C-464/01, Rn. 39–46: Verbrauchereigenschaft und Endnutzung bleiben gewahrt). -/
+  | gemischtPrivatMitGanzUntergeordnetemBerufszweck
+  /-- Gemischter Erwerb mit überwiegendem Eigenbedarf bzw. überwiegender Endnutzung und spürbarer,
+      aber nicht überwiegender beruflicher oder nicht-endnutzender Mitverwendung:
+      * Bei **Unternehmen** (B2B): Auslegungszone zwischen strengem Wortlaut (Art. 2 Nr. 13) und
+        größenabhängiger Eigenbedarfsprüfung (ErwG 16 Satz 5) über `LesartB2BDualPurpose`.
+      * Bei **Verbrauchern** (natürliche Personen): **nicht** dem B2B-Eigenbedarfsmaßstab des
+        ErwG 16 unterworfen, sondern der verbraucherbezogenen Dual-Purpose-Prüfung nach Art. 2
+        Nr. 12 (EuGH *Gruber*, Rs. C-464/01 — Einzelfallabgrenzung, ob der berufliche Zweck
+        völlig untergeordnet ist → `.offen`, unabhängig von `LesartB2BDualPurpose`). -/
   | gemischtUeberwiegendEndnutzung
-  /-- Gemischter B2B-Erwerb mit gleichwertigem oder überwiegendem Weitervertriebs- oder
-      Verarbeitungszweck. -/
+  /-- Gemischter Erwerb mit gleichwertigem oder überwiegendem Weitervertriebs-, Verarbeitungs-
+      oder Berufszweck. -/
   | gemischtUeberwiegendWeitervertrieb
   /-- Weiterverkauf, Umwandlung, Verarbeitung, Vermietung oder Weitergabe an Subunternehmer
-      (ausdrücklich ausgeschlossen nach ErwG 16). -/
+      (ausdrücklich ausgeschlossen nach Art. 2 Nr. 13 i. V. m. ErwG 16). -/
   | weiterverkaufOderVerarbeitung
   /-- Verwendungszweck ist tatsächlich ungeklärt (`→ .offen`). -/
   | ungeklaert
 deriving DecidableEq, Repr
 
-/-- Explizite Lesarten zum Erfordernis „ausschließlich zur Endnutzung“ in Art. 2 Nr. 13 bei
-    gemischtem B2B-Erwerb (Dual-Purpose). -/
+/-- Explizite Lesarten zum Erfordernis „ausschließlich zur Endnutzung“ in Art. 2 Nr. 13 i. V. m.
+    ErwG 16 **ausschließlich** für gemischten B2B-Erwerb durch **Unternehmen** (Dual-Purpose).
+    Natürliche Personen als Verbraucher unterliegen dem eigenständigen Maßstab des Art. 2 Nr. 12
+    (EuGH *Gruber*, Rs. C-464/01) und werden von dieser B2B-Lesart nicht berührt. -/
 inductive LesartB2BDualPurpose where
   /-- Strenge Wortlautlesart (Art. 2 Nr. 13 „ausschließlich zur Endnutzung“): jede nicht auf
-      Endnutzung gerichtete Mitverwendung schließt die Kundeneigenschaft aus. -/
+      Endnutzung gerichtete Mitverwendung schließt die B2B-Kundeneigenschaft aus. -/
   | wortlautAusschliesslich
   /-- Funktionale Eigenbedarfslesart nach ErwG 16 Satz 5 (größenabhängige Bewertung des
-      Eigenbedarfs): bei überwiegendem Eigenbedarf mit geringfügiger Nebenverwendung ist die
-      Abgrenzung eine Einzelfallwertung (`.offen`) statt eines pauschalen Ausschlusses. -/
+      Eigenbedarfs von Unternehmen): bei überwiegendem Eigenbedarf mit geringfügiger
+      Nebenverwendung ist die Abgrenzung eine Einzelfallwertung (`.offen`) statt eines pauschalen
+      Ausschlusses. -/
   | erwg16EigenbedarfPruefung
 deriving DecidableEq, Repr
 
@@ -396,7 +427,12 @@ def kundeTerritorialBerechtigt : KundenKategorie → Bool
   | .verbraucher staatsang wohnsitz => staatsang.istEU || wohnsitz.istEU
   | .unternehmen niederlassung => niederlassung.istEU
 
-/-- Art. 2 Nr. 13 i. V. m. ErwG 16: Ist der Nachfrager ein geschützter „Kunde“? -/
+/-- Art. 2 Nr. 12 und Nr. 13 i. V. m. ErwG 16: Ist der Nachfrager ein geschützter „Kunde“?
+    Trennt sauber zwischen:
+    * dem **Verbraucher-Dual-Purpose-Zweig** (Art. 2 Nr. 12, EuGH *Gruber*, Rs. C-464/01 — unabhängig
+      von `LesartB2BDualPurpose`) und
+    * der **B2B-Eigenbedarfsprüfung** für Unternehmen nach Art. 2 Nr. 13 i. V. m. ErwG 16 Satz 5
+      (gesteuert durch `l : LesartB2BDualPurpose`). -/
 def istKundeArt2Nr13 (l : LesartB2BDualPurpose) (kat : KundenKategorie)
     (erwerbInnerhalbDerUnion : Bool) (zweck : VerwendungszweckKunde) : Ergebnis :=
   if !kundeTerritorialBerechtigt kat || !erwerbInnerhalbDerUnion then
@@ -407,13 +443,20 @@ def istKundeArt2Nr13 (l : LesartB2BDualPurpose) (kat : KundenKategorie)
     | _, .weiterverkaufOderVerarbeitung => .nein
     | _, .gemischtUeberwiegendWeitervertrieb => .nein
     | _, .ungeklaert => .offen
+    | .verbraucher _ _, .gemischtPrivatMitGanzUntergeordnetemBerufszweck =>
+      -- Art. 2 Nr. 12 i. V. m. EuGH Gruber (Rs. C-464/01, Rn. 39–46): völlig untergeordneter
+      -- beruflicher Nebenzweck ohne Weitervertrieb lässt die Verbrauchereigenschaft unberührt.
+      .ja
     | .verbraucher _ _, .gemischtUeberwiegendEndnutzung =>
-      -- Bei natürlichen Personen mit nicht-endnutzender Mitverwendung greift dieselbe
-      -- Endnutzungsgrenze des Art. 2 Nr. 13.
-      match l with
-      | .wortlautAusschliesslich => .nein
-      | .erwg16EigenbedarfPruefung => .offen
+      -- Natürliche Person mit spürbarer beruflicher oder nicht-endnutzender Mitverwendung:
+      -- unterliegt Art. 2 Nr. 12 / EuGH Gruber (C-464/01), NICHT der B2B-Regel des ErwG 16!
+      .offen
+    | .unternehmen _, .gemischtPrivatMitGanzUntergeordnetemBerufszweck =>
+      -- Unternehmen handeln ohne Privatsphäre; ohne Weitervertrieb/Verarbeitung liegt reine
+      -- betriebliche Endnutzung vor.
+      .ja
     | .unternehmen _, .gemischtUeberwiegendEndnutzung =>
+      -- B2B-Eigenbedarfsregel nach Art. 2 Nr. 13 i. V. m. ErwG 16 Satz 5.
       match l with
       | .wortlautAusschliesslich => .nein
       | .erwg16EigenbedarfPruefung => .offen
@@ -421,7 +464,8 @@ def istKundeArt2Nr13 (l : LesartB2BDualPurpose) (kat : KundenKategorie)
 /-- Vollständige Eingaben zur Prüfung des sachlichen, räumlichen, persönlichen und zeitlichen
     Anwendungsbereichs der Geoblocking-VO (Art. 1, Art. 2 Nr. 13, Art. 11 Abs. 1, ErwG 17). -/
 structure GeltungsAnfrage where
-  /-- Tätigkeitsart zur Prüfung der Bereichsausnahmen (Art. 1 Abs. 3, Art. 2 Nr. 15). -/
+  /-- Tätigkeitsart zur Prüfung der Bereichsausnahmen (Art. 1 Abs. 3 i. V. m. Art. 2 Abs. 2
+      RL 2006/123/EG). -/
   taetigkeit : Taetigkeitsart
   /-- Kundenkategorie (Verbraucher oder Unternehmen) samt territorialer Anknüpfung. -/
   kundenKategorie : KundenKategorie
@@ -441,8 +485,10 @@ structure GeltungsAnfrage where
 deriving DecidableEq, Repr
 
 /-- Prüft, ob die Geoblocking-VO auf den Sachverhalt anwendbar ist (Art. 1 Abs. 2–3, Art. 2
-    Nr. 13 & 15, Art. 11 Abs. 1 Satz 2, ErwG 17).
-    Beachte: `g.anbieterSitz` schließt Drittlandsanbieter ausdrücklich nicht aus (ErwG 17). -/
+    Nr. 12–13, Art. 11 Abs. 1 Satz 2, ErwG 17).
+    Beachte: `g.anbieterSitz` schließt Drittlandsanbieter ausdrücklich nicht aus (ErwG 17); der
+    Warenbegriff-Ausschluss für Zwangsvollstreckungsverkäufe (Art. 2 Nr. 15) greift gezielt in
+    Art. 4 Abs. 1 Buchst. a (`WarenUndDienste.lean`). -/
 def verordnungAnwendbar (l : LesartB2BDualPurpose) (g : GeltungsAnfrage) : Ergebnis :=
   if g.stichtag < stichtagGeltungArt11Abs1 then
     .nein
@@ -452,6 +498,25 @@ def verordnungAnwendbar (l : LesartB2BDualPurpose) (g : GeltungsAnfrage) : Ergeb
     .nein
   else
     istKundeArt2Nr13 l g.kundenKategorie g.erwerbInnerhalbDerUnion g.verwendungszweck
+
+/-- Art. 1 Abs. 7 i. V. m. Art. 20 Abs. 2 RL 2006/123/EG (Auffangprüfung außerhalb der spezielleren
+    Verbote der Art. 3 bis 5):
+    Greift im Anwendungsbereich der Dienstleistungs-RL (nicht nach Art. 2 Abs. 2 RL 2006/123/EG
+    ausgeschlossen, kein rein inländischer Sachverhalt) kein spezielleres Verbot der Geoblocking-VO
+    (z. B. Ausnahme nach Art. 4 Abs. 1 Buchst. b bei nicht-audiovisuellen elektronischen
+    Urheberrechtsdiensten wie E-Books), bedeutet dies **keine** unbedingte Verweigerungsfreiheit:
+    Vielmehr bleibt Art. 20 Abs. 2 RL 2006/123/EG als Auffangnorm anwendbar, wonach eine
+    Ungleichbehandlung einer unmittelbaren Rechtfertigung durch objektive Kriterien bedarf (im
+    Geoblocking-Modell ehrlich `.offen`). -/
+def auffangpruefungArt1Abs7DienstleistungsRL
+    (g : GeltungsAnfrage) (spezielleresGeoblockingVerbot : Ergebnis) : Ergebnis :=
+  if g.reinInlaendischerSachverhalt || taetigkeitAusgeschlossen g.taetigkeit then
+    .nein
+  else
+    match spezielleresGeoblockingVerbot with
+    | .ja => .nein
+    | .nein => .offen
+    | .offen => .offen
 
 /-- ErwG 10 (Bündelangebote aus erfassten und ausgeschlossenen Leistungen): Erfüllt ein Anbieter,
     der ein gemischtes Bündel (mindestens eine erfasste und mindestens eine nach Art. 1 Abs. 3
@@ -506,22 +571,17 @@ deriving DecidableEq, Repr
     Weiterleitung ohne Zustimmung oder Verlust der leichten Zugänglichkeit der Ausgangsversion)
     gegen Art. 3 Abs. 1 oder Abs. 2?
     * Außerhalb des Anwendungsbereichs der Verordnung: `.nein`.
-    * Ist die Anwendbarkeit offen (z. B. Dual-Purpose ungeklärt): `.offen`.
+    * Ist die Anwendbarkeit offen (z. B. Dual-Purpose ungeklärt), werden definitive Ausschlüsse bzw.
+      eindeutig rechtmäßiges Verhalten (kein Hindernis, kein Herkunftsbezug, zustimmungsgedeckte
+      Weiterleitung bei weiterhin leicht zugänglicher Ausgangsversion, gesetzliche Erforderlichkeit
+      nach Abs. 3) dennoch vorrangig mit `.nein` entschieden; nur sonst bleibt es bei `.offen`.
     * Bei Art. 3 Abs. 3 (`erforderlichZurErfuellungRechtlicherAnforderung = some true`) gelten die
       Verbote der Abs. 1 und 2 nicht (`.nein` — eine etwaige Verletzung der Erläuterungspflicht
       prüft separat `erlaeuterungspflichtVerletztArt3Abs3`).
     * Ist die Erforderlichkeit nach Abs. 3 ungeklärt (`none`), liefert die Prüfung bei ansonsten
       verbotsauslösendem Tatbestand ehrlich `.offen`. -/
 def zugangsmassnahmeVerbotenArt3 (l : LesartB2BDualPurpose) (a : OnlineZugangAnfrage) : Ergebnis :=
-  match verordnungAnwendbar l a.geltung with
-  | .nein => .nein
-  | .offen =>
-    if !a.grundIstKundenherkunft then .nein
-    else
-      match a.massnahme with
-      | .keinHindernis => .nein
-      | _ => .offen
-  | .ja =>
+  let materiell : Ergebnis :=
     if !a.grundIstKundenherkunft then
       .nein
     else
@@ -539,23 +599,24 @@ def zugangsmassnahmeVerbotenArt3 (l : LesartB2BDualPurpose) (a : OnlineZugangAnf
         | some true => .nein
         | some false => .ja
         | none => .offen
+  ergebnisUnd (verordnungAnwendbar l a.geltung) materiell
 
 /-- Art. 3 Abs. 3 UAbs. 1 Satz 2 und UAbs. 2: Verstößt der Anbieter gegen seine zwingende
     Begründungs- und Sprachpflicht, wenn er sich auf die gesetzliche Ausnahme des Art. 3 Abs. 3
-    beruft (Sperrung, Beschränkung oder zustimmungslose Weiterleitung)? -/
+    beruft (Sperrung, Beschränkung oder verbotsauslösende Weiterleitung)?
+    Auch bei `.offen`-Geltung werden definitive Ausschlüsse (kein Ausnahmefall, keine gesetzliche
+    Erforderlichkeit oder bereits erteilte klare Erläuterung) vorrangig mit `.nein` bewertet. -/
 def erlaeuterungspflichtVerletztArt3Abs3 (l : LesartB2BDualPurpose) (a : OnlineZugangAnfrage) :
     Ergebnis :=
-  match verordnungAnwendbar l a.geltung with
-  | .nein => .nein
-  | .offen => .offen
-  | .ja =>
+  let materiell : Ergebnis :=
     let ausnahmefall : Bool :=
       a.grundIstKundenherkunft &&
       match a.massnahme with
       | .keinHindernis => false
       | .sperrungOderBeschraenkung => true
       | .weiterleitung =>
-        a.abweichendeVersionLayoutSpracheOderZuschnitt && !a.ausdruecklicheZustimmungKunde
+        a.abweichendeVersionLayoutSpracheOderZuschnitt &&
+        (!a.ausdruecklicheZustimmungKunde || !a.urspruenglicheVersionWeiterhinLeichtZugaenglich)
     if !ausnahmefall then
       .nein
     else
@@ -564,6 +625,7 @@ def erlaeuterungspflichtVerletztArt3Abs3 (l : LesartB2BDualPurpose) (a : OnlineZ
         if a.klareErlaeuterungInUrspruenglicherSprache then .nein else .ja
       | some false => .nein
       | none => .offen
+  ergebnisUnd (verordnungAnwendbar l a.geltung) materiell
 
 /-! ## Rechtsaktübergreifende Brücke zu Rom I und Brüssel Ia (Art. 1 Abs. 6) -/
 
@@ -588,11 +650,12 @@ structure GeoblockingKonformitaetsIndizien where
   sonstigesAusrichtenAufVerbraucherstaat : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 1 Abs. 6 Satz 2–4: Liegt unter Beachtung der Safe-Harbor-Regel des Art. 1 Abs. 6 ein
-    „Ausrichten“ auf den Mitgliedstaat des Verbrauchers im Sinne von Art. 6 Abs. 1 Buchst. b
-    Rom-I-VO und Art. 17 Abs. 1 Buchst. c Brüssel-Ia-VO vor?
-    Die vier Geoblocking-Einhaltungshandlungen bleiben zwingend außer Betracht; entscheidend ist
-    allein `sonstigesAusrichtenAufVerbraucherstaat`. -/
+/-- Art. 1 Abs. 6 Satz 2–4 (**definitionale Projektion** des gesetzlichen Safe Harbor):
+    Liegt unter Beachtung des Art. 1 Abs. 6 ein „Ausrichten“ auf den Mitgliedstaat des Verbrauchers
+    im Sinne von Art. 6 Abs. 1 Buchst. b Rom-I-VO und Art. 17 Abs. 1 Buchst. c Brüssel-Ia-VO vor?
+    Diese Funktion kodiert strukturell die gesetzliche Ausblendungsregel des Art. 1 Abs. 6 Satz 2–4,
+    indem die vier Geoblocking-Einhaltungshandlungen unberücksichtigt bleiben und allein
+    `sonstigesAusrichtenAufVerbraucherstaat` weitergegeben wird. -/
 def ausrichtenNachArt1Abs6 (ind : GeoblockingKonformitaetsIndizien) : Option Bool :=
   ind.sonstigesAusrichtenAufVerbraucherstaat
 
@@ -699,8 +762,9 @@ theorem vor_stichtag_nicht_anwendbar (l : LesartB2BDualPurpose) (g : GeltungsAnf
     verordnungAnwendbar l g = .nein := by
   simp [verordnungAnwendbar, h]
 
-/-- ErwG 17: Der Sitz des Anbieters (auch in einem Drittstaat) ändert die Anwendbarkeit der
-    Geoblocking-VO nicht. -/
+/-- ErwG 17 (**strukturelle Invarianzeigenschaft** von `verordnungAnwendbar`): Der Sitz des
+    Anbieters (auch in einem Drittstaat) ändert die Anwendbarkeit der Geoblocking-VO im Modell
+    nicht. -/
 theorem drittstaatsanbieter_gleichgestellt (l : LesartB2BDualPurpose) (g : GeltungsAnfrage)
     (sitzNeu : Staat) :
     verordnungAnwendbar l { g with anbieterSitz := sitzNeu } = verordnungAnwendbar l g := by
@@ -726,12 +790,30 @@ theorem drittstaatsangehoeriger_mit_eu_wohnsitz_vs_drittstaatsunternehmen
   simp [istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU]
 
 /-- Art. 2 Nr. 13 i. V. m. ErwG 16 (Lesartendivergenz B2B Dual-Purpose): Bei gemischtem
-    B2B-Erwerb mit überwiegendem Eigenbedarf und geringfügiger Nebenverwendung divergieren strenge
-    Wortlautlesart (`.nein`) und funktionale Eigenbedarfsprüfung (`.offen`). -/
+    B2B-Erwerb eines **Unternehmens** mit überwiegendem Eigenbedarf und geringfügiger
+    Nebenverwendung divergieren strenge Wortlautlesart (`.nein`) und funktionale
+    Eigenbedarfsprüfung (`.offen`). -/
 theorem divergenz_b2b_dual_purpose (m : Mitgliedstaat) :
     istKundeArt2Nr13 .wortlautAusschliesslich (.unternehmen (.mitgliedstaat m)) true
       .gemischtUeberwiegendEndnutzung = .nein ∧
     istKundeArt2Nr13 .erwg16EigenbedarfPruefung (.unternehmen (.mitgliedstaat m)) true
+      .gemischtUeberwiegendEndnutzung = .offen := by
+  simp [istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU]
+
+/-- Art. 2 Nr. 12 i. V. m. EuGH *Gruber* (Rs. C-464/01) vs. ErwG 16 (Trennung Verbraucher- und
+    B2B-Dual-Purpose): Natürliche Personen als Verbraucher unterliegen **nicht** der
+    B2B-Eigenbedarfslesart (`LesartB2BDualPurpose`) des ErwG 16 — bei völlig untergeordnetem
+    beruflichem Nebenzweck bleiben sie geschützte Kunden (`.ja`), bei spürbarer nicht-privater
+    Mitverwendung bleibt die *Gruber*-Abgrenzung unabhängig von `LesartB2BDualPurpose` `.offen`. -/
+theorem verbraucher_dual_purpose_unabhaengig_von_erwg16_b2b_lesart
+    (m : Mitgliedstaat) (l1 l2 : LesartB2BDualPurpose) :
+    istKundeArt2Nr13 l1 (.verbraucher (.mitgliedstaat m) (.mitgliedstaat m)) true
+      .gemischtPrivatMitGanzUntergeordnetemBerufszweck = .ja ∧
+    istKundeArt2Nr13 l1 (.verbraucher (.mitgliedstaat m) (.mitgliedstaat m)) true
+      .gemischtUeberwiegendEndnutzung =
+    istKundeArt2Nr13 l2 (.verbraucher (.mitgliedstaat m) (.mitgliedstaat m)) true
+      .gemischtUeberwiegendEndnutzung ∧
+    istKundeArt2Nr13 l1 (.verbraucher (.mitgliedstaat m) (.mitgliedstaat m)) true
       .gemischtUeberwiegendEndnutzung = .offen := by
   simp [istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU]
 
@@ -760,7 +842,7 @@ theorem art3_sperrung_nicht_audiovisuell_urheberrecht_vs_audiovisuell
         klareErlaeuterungInUrspruenglicherSprache := false }
     zugangsmassnahmeVerbotenArt3 l (anfrage .nichtAudiovisuellerElektronischerDienstUrheberrecht) = .ja ∧
     zugangsmassnahmeVerbotenArt3 l (anfrage .audiovisuellerDienst) = .nein := by
-  simp [zugangsmassnahmeVerbotenArt3, verordnungAnwendbar, stichtagGeltungArt11Abs1,
+  simp [zugangsmassnahmeVerbotenArt3, ergebnisUnd, verordnungAnwendbar, stichtagGeltungArt11Abs1,
     taetigkeitAusgeschlossen, istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU]
 
 /-- Art. 3 Abs. 2 UAbs. 2: Selbst bei ausdrücklicher Zustimmung zur Weiterleitung bleibt die
@@ -782,7 +864,7 @@ theorem art3_abs2_zustimmung_erfordert_leichte_zugaenglichkeit
       { aMit with urspruenglicheVersionWeiterhinLeichtZugaenglich := false }
     zugangsmassnahmeVerbotenArt3 l aMit = .nein ∧
     zugangsmassnahmeVerbotenArt3 l aOhne = .ja := by
-  simp [zugangsmassnahmeVerbotenArt3, hGelt]
+  simp [zugangsmassnahmeVerbotenArt3, ergebnisUnd, hGelt]
 
 /-- Art. 3 Abs. 3: Rechtfertigt eine unionsrechtskonforme gesetzliche Anforderung die Sperrung,
     ist die Sperrung selbst zulässig (`.nein`), aber das Fehlen einer klaren Erläuterung in der
@@ -805,7 +887,37 @@ theorem art3_abs3_sperrung_zulaessig_aber_erlaeuterungspflicht_verletzt
     zugangsmassnahmeVerbotenArt3 l aOhneErlaeuterung = .nein ∧
     erlaeuterungspflichtVerletztArt3Abs3 l aOhneErlaeuterung = .ja ∧
     erlaeuterungspflichtVerletztArt3Abs3 l aMitErlaeuterung = .nein := by
-  simp [zugangsmassnahmeVerbotenArt3, erlaeuterungspflichtVerletztArt3Abs3, hGelt]
+  simp [zugangsmassnahmeVerbotenArt3, erlaeuterungspflichtVerletztArt3Abs3, ergebnisUnd, hGelt]
+
+/-- Art. 3 Abs. 2–3 bei `.offen`-Anwendbarkeit: Selbst wenn die Verordnungsgeltung ungeklärt
+    (`.offen`) ist, liefern eindeutig rechtmäßige oder nach Abs. 3 gerechtfertigte Maßnahmen
+    (zustimmungsgedeckte Weiterleitung bei leicht zugänglicher Ausgangsversion, gesetzlich
+    erforderliche Sperrung, ordnungsgemäße Erläuterung) vorrangig `.nein` statt `.offen`. -/
+theorem art3_offen_geltung_definitive_ausschluesse_bleiben_nein
+    (l : LesartB2BDualPurpose) (g : GeltungsAnfrage)
+    (hOffen : verordnungAnwendbar l g = .offen) :
+    let weiterleitungErlaubt : OnlineZugangAnfrage :=
+      { geltung := g
+        massnahme := .weiterleitung
+        grundIstKundenherkunft := true
+        abweichendeVersionLayoutSpracheOderZuschnitt := true
+        ausdruecklicheZustimmungKunde := true
+        urspruenglicheVersionWeiterhinLeichtZugaenglich := true
+        erforderlichZurErfuellungRechtlicherAnforderung := some false
+        klareErlaeuterungInUrspruenglicherSprache := false }
+    let sperrungGesetzlichMitErlaeuterung : OnlineZugangAnfrage :=
+      { geltung := g
+        massnahme := .sperrungOderBeschraenkung
+        grundIstKundenherkunft := true
+        abweichendeVersionLayoutSpracheOderZuschnitt := false
+        ausdruecklicheZustimmungKunde := false
+        urspruenglicheVersionWeiterhinLeichtZugaenglich := false
+        erforderlichZurErfuellungRechtlicherAnforderung := some true
+        klareErlaeuterungInUrspruenglicherSprache := true }
+    zugangsmassnahmeVerbotenArt3 l weiterleitungErlaubt = .nein ∧
+    zugangsmassnahmeVerbotenArt3 l sperrungGesetzlichMitErlaeuterung = .nein ∧
+    erlaeuterungspflichtVerletztArt3Abs3 l sperrungGesetzlichMitErlaeuterung = .nein := by
+  simp [zugangsmassnahmeVerbotenArt3, erlaeuterungspflichtVerletztArt3Abs3, ergebnisUnd, hOffen]
 
 /-- **Rechtsakt-Brücke Art. 1 Abs. 6 → Rom-I-VO (Art. 6 Abs. 1 Buchst. b):**
     Für beliebige Kombinationen der vier Geoblocking-Einhaltungshandlungen (`b1 b2 b3 b4`) gilt:
@@ -813,7 +925,10 @@ theorem art3_abs3_sperrung_zulaessig_aber_erlaeuterungspflicht_verletzt
     sonstiges Ausrichten vor (`sonstigesAusrichtenAufVerbraucherstaat = some false`), begründet die
     Einhaltung der Geoblocking-VO allein keinen Schutzbereich nach Art. 6 Rom-I-VO — sowohl
     `romISchutzbereichUnterArt1Abs6` liefert `.nein` als auch
-    `EuLawLean.RomI.verbraucherObjektivesRechtArt6` liefert `.nichtAnwendbar`. -/
+    `EuLawLean.RomI.verbraucherObjektivesRechtArt6` liefert `.nichtAnwendbar`.
+    Methodischer Hinweis: Die Unabhängigkeit von `b1..b4` folgt strukturell/definitional aus der
+    Safe-Harbor-Projektion `ausrichtenNachArt1Abs6`; die Rechtsfolge `.nichtAnwendbar` ergibt sich
+    materiell aus `EuLawLean.RomI.verbraucherObjektivesRechtArt6` und `art6SchutzbereichErfuellt`. -/
 theorem art1_abs6_geoblocking_einhaltung_begruendet_kein_ausrichten_romI
     (verbraucherAufenthalt : Mitgliedstaat)
     (vertragInTaetigkeitsbereich : Bool)
@@ -837,7 +952,10 @@ theorem art1_abs6_geoblocking_einhaltung_begruendet_kein_ausrichten_romI
     Für beliebige Kombinationen der vier Geoblocking-Einhaltungshandlungen (`b1 b2 b3 b4`) gilt:
     Ohne Ausübung im Verbraucherstaat und ohne eigenständiges Ausrichten (`some false`) wird durch
     die bloße Einhaltung der Geoblocking-VO weder eine Verbrauchersache nach Art. 17 Brüssel-Ia-VO
-    noch ein Verbrauchergerichtsstand nach Art. 18 Brüssel-Ia-VO begründet. -/
+    noch ein Verbrauchergerichtsstand nach Art. 18 Brüssel-Ia-VO begründet.
+    Methodischer Hinweis: Die Invarianz gegenüber `b1..b4` folgt strukturell/definitional aus
+    `ausrichtenNachArt1Abs6`; die Verneinung von Art. 17 und Art. 18 folgt materiell aus der
+    Brüssel-Ia-Modellierung (`verbrauchersacheErfasstArt17`, `gerichtsstandVerbraucherArt18`). -/
 theorem art1_abs6_geoblocking_einhaltung_begruendet_kein_ausrichten_bruesselIa
     (forum verbraucherWohnsitz : Mitgliedstaat)
     (unternehmerWohnsitz : Staat)
@@ -865,7 +983,10 @@ theorem art1_abs6_geoblocking_einhaltung_begruendet_kein_ausrichten_bruesselIa
     Richtet ein Anbieter seine Tätigkeit eigenständig auf den Verbraucher-Mitgliedstaat aus
     (`sonstigesAusrichtenAufVerbraucherstaat = some true`), greifen sowohl Art. 6 Rom-I-VO (für
     einen allgemeinen Warenkauf) als auch der Verbrauchergerichtsstand am Verbraucherwohnsitz nach
-    Art. 17 Abs. 1 Buchst. c i. V. m. Art. 18 Abs. 1 Brüssel-Ia-VO uneingeschränkt! -/
+    Art. 17 Abs. 1 Buchst. c i. V. m. Art. 18 Abs. 1 Brüssel-Ia-VO uneingeschränkt!
+    Methodischer Hinweis: Während die Weitergabe von `some true` über `ausrichtenNachArt1Abs6`
+    strukturell ist, ergeben sich die Bejahungen `.ja` materiell aus den Tatbeständen der Rom-I-
+    und Brüssel-Ia-Module. -/
 theorem art1_abs6_eigenstaendiges_ausrichten_laesst_romI_und_bruesselIa_unberuehrt
     (verbraucherMS : Mitgliedstaat) (anbieterStaat : Staat) :
     let ind : GeoblockingKonformitaetsIndizien :=

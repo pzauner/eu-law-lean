@@ -18,10 +18,13 @@ Modelliert:
     gezahlt wird.
   - **Abs. 2:** Objektiv gerechtfertigtes Zurückbehaltungsrecht an Waren oder Dienstleistungen bis
     zum Erhalt der Bestätigung, dass der Zahlungsvorgang ordnungsgemäß eingeleitet wurde.
-  - **Abs. 3:** Zulässigkeit von Entgelten (Surcharging) nur für nicht durch Kapitel II der
-    VO (EU) 2015/751 regulierte Karten oder außerhalb der SEPA-VO (EU) Nr. 260/2012 liegende
-    Zahlungsdienste, vorbehaltlich eines nationalen Verbots nach Art. 62 Abs. 5 RL (EU) 2015/2366
-    und streng gedeckelt auf die unmittelbaren Kosten des Anbieters (exakte Cent-Kante).
+  - **Abs. 3:** Das grundsätzliche Surcharging-Verbot für durch Kapitel II der VO (EU) 2015/751
+    regulierte Karten sowie für Zahlungsdienste im Anwendungsbereich der SEPA-VO (EU) Nr. 260/2012
+    folgt aus **Art. 62 Abs. 4 PSD2 (RL (EU) 2015/2366)**; Art. 5 Abs. 3 Geoblocking-VO stellt klar,
+    dass Art. 5 Abs. 1 keine darüber hinausgehenden Beschränkungen für nicht regulierte Karten oder
+    außerhalb der SEPA-VO liegende Zahlungsdienste begründet — vorbehaltlich nationaler Verbote
+    oder Einschränkungen nach **Art. 62 Abs. 5 PSD2** und der Deckelung auf die unmittelbaren
+    Kosten des Anbieters (exakte Cent-Kante, Art. 5 Abs. 3 Satz 2).
 * Art. 6 Abs. 1 und 2, Art. 11 Abs. 1 und 2 sowie ErwG 34 (Vereinbarungen über den passiven
   Verkauf und zeitliche Geltung):
   - **Art. 6 Abs. 1:** Unberührtheit von Vereinbarungen über Beschränkungen des aktiven Verkaufs
@@ -30,10 +33,10 @@ Modelliert:
   - **Art. 6 Abs. 2:** Automatische Nichtigkeit von Vertragsbestimmungen, die Anbietern
     Verpflichtungen im Zusammenhang mit passiven Verkaufsgeschäften auferlegen, die gegen die
     Verbote der Art. 3, 4 oder 5 verstoßen.
-  - **Art. 11 Abs. 1 und 2:** Allgemeiner Geltungsbeginn ab 3. Dezember 2018 (`20181203`);
-    Übergangsfrist für vor dem 2. März 2018 (`20180302`) geschlossene, Art. 101 AEUV und
-    gleichwertigem nationalen Wettbewerbsrecht entsprechende Altverträge erst ab dem 23. März 2020
-    (`20200323`).
+  - **Art. 11 Abs. 1 und 2:** Allgemeiner Geltungsbeginn ab 3. Dezember 2018 (`20181203`; exakte
+    zweiseitige Untergrenze `20181202` vs. `20181203`); Übergangsfrist für vor dem 2. März 2018
+    (`20180302`) geschlossene, Art. 101 AEUV und gleichwertigem nationalen Wettbewerbsrecht
+    entsprechende Altverträge erst ab dem 23. März 2020 (`20200323`).
   - **Veralteter Verweis auf VO (EU) Nr. 330/2010:** Explizite Modellierung des Auslaufens der
     Vertikal-GVO (EU) Nr. 330/2010 am 31. Mai 2022 und ihrer Ablösung durch VO (EU) 2022/720 ab
     1. Juni 2022 (ohne gesetzliche Verweisumleitungsnorm!) anhand von `LesartPassivverkaufVerweis`.
@@ -42,7 +45,10 @@ Modelliert:
     (Art. 7) für alle geschützten Kunden (B2C und B2B-Endnutzer),
   - Praktische Unterstützungsstellen (Art. 8), grenzüberschreitende behördliche Durchsetzung nach
     CPC-VO (EU) 2017/2394 (Art. 10 Abs. 2) sowie kollektiver Rechtsschutz (Art. 10 Abs. 3 i. V. m.
-    RL 2009/22/EG, aufgehoben und fortgeführt in Anhang I Nr. 60 Verbandsklagen-RL (EU) 2020/1828)
+    RL 2009/22/EG, aufgehoben und fortgeführt in **Anhang I Nr. 63** Verbandsklagen-RL (EU)
+    2020/1828 — dort spezifisch für „Artikel 3 bis 5“; beachte: Art. 10 Abs. 3 selbst enthält im
+    Gegensatz zu Art. 10 Abs. 1 und 2 keine ausdrückliche Verbraucherbeschränkung im Wortlaut,
+    sondern diese folgt aus dem Anwendungsbereich der RL 2009/22/EG bzw. RL (EU) 2020/1828)
     hingegen ausschließlich für **Verbraucher** (Art. 2 Nr. 12) — formale Darstellung der
     Durchsetzungsasymmetrie zwischen B2C und B2B-Endnutzern.
 
@@ -50,14 +56,21 @@ Lesarten:
 * `LesartPassivverkaufVerweis` zum statischen Verweis des Art. 6 Abs. 1 und 2 auf „im Sinne der
   Verordnung (EU) Nr. 330/2010“ nach deren Auslaufen zum 31. Mai 2022 und Ablösung durch die
   Vertikal-GVO (EU) 2022/720 (ohne gesetzliche Verweisumleitungsnorm):
-  - `statischVo330_2010`: historisch-statischer Maßstab der VO (EU) Nr. 330/2010 i. V. m. den
-    Vertikal-Leitlinien 2010/C 130/01 (Rn. 51–53), wonach das bloße Bereitstellen abweichender
-    Sprachoptionen auf einer Website als passiver Verkauf eingeordnet wurde.
+  - `statischVo330_2010`: historisch-statischer Verweismaßstab (keine „Wortlautlesart“ des
+    Verordnungstexts selbst, da die VO (EU) Nr. 330/2010 die Begriffe „aktiver/passiver Verkauf“
+    nicht selbst definierte, sondern diese im Soft Law der Vertikal-Leitlinien 2010/C 130/01,
+    **Rn. 51** [Definitionen] und **Rn. 52** [Sprachoptionen auf einer Website], standen): Verkäufe
+    über eine Website mit fremder Sprachoption oder ccTLD an gebietsfremde Kunden galten als
+    **passiver** Verkauf, sodass vertragliche Absatz- oder Zugangsbeschränkungen bei Verstoß gegen
+    Art. 3–5 nach Art. 6 Abs. 2 automatisch nichtig sind.
   - `dynamischVo2022_720`: dynamisch-teleologische Auslegung anhand von Art. 1 Abs. 1 Buchst. l
-    und m der VO (EU) 2022/720, wonach das Betreiben einer länderspezifischen Top-Level-Domain oder
-    das Anbieten von Sprachoptionen, die im Gebiet des Händlers nicht allgemein verwendet werden,
-    ausdrücklich als **aktiver** Verkauf gilt — sodass entsprechende Vertriebsbeschränkungen nicht
-    der automatischen Nichtigkeit nach Art. 6 Abs. 2 unterfallen.
+    und m der VO (EU) 2022/720 i. V. m. den Vertikal-Leitlinien 2022 (ABl. C 248 vom 30. 6. 2022),
+    **Rn. 206 lit. a/b (Fn. 125/126)** und **Rn. 222** (die Art. 6 Abs. 2 VO (EU) 2018/302
+    ausdrücklich in die Systematik der VO (EU) 2022/720 einbinden): Das Betreiben einer
+    länderspezifischen Top-Level-Domain oder das Anbieten einer im Gebiet des Händlers nicht
+    allgemein verwendeten Sprachoption gilt ausdrücklich als **aktiver** Verkauf — sodass
+    vertragliche Beschränkungen solcher Verkäufe an gebietsfremde Kunden nicht der automatischen
+    Nichtigkeit nach Art. 6 Abs. 2 unterfallen (Art. 6 Abs. 1, vorbehaltlich Art. 101 AEUV).
 
 Nicht modelliert:
 * Materielle kartellrechtliche Freistellungsprüfung nach Art. 101 Abs. 1 und 3 AEUV bzw. VO (EU)
@@ -231,19 +244,14 @@ structure ZahlungsAnfrageArt5 where
 deriving DecidableEq, Repr
 
 /-- Art. 5 Abs. 1: Ist die Anwendung unterschiedlicher Bedingungen für den Zahlungsvorgang
-    verboten? -/
+    verboten?
+    Auch bei `.offen`-Anwendbarkeit der Verordnung werden definitive Ausschlüsse (einschließlich
+    fehlender PSD2-Authentifizierung `authentifizierungPsd2Erfuellt = some false`, nicht
+    akzeptierter Währung/Marke/Kategorie oder fehlenden Unionsbezugs) vorrangig mit `.nein`
+    entschieden. -/
 def zahlungsdiskriminierungVerbotenArt5Abs1 (l : LesartB2BDualPurpose) (a : ZahlungsAnfrageArt5) :
     Ergebnis :=
-  match verordnungAnwendbar l a.geltung with
-  | .nein => .nein
-  | .offen =>
-    if !a.unterschiedlicheZahlungsbedingungen || !istVerbotenerZahlungsgrundArt5 a.grund ||
-       !a.akzeptierteMethodeMarkeUndKategorie || !a.akzeptierteWaehrung ||
-       a.zahlungsart == .sonstigeNichtErfasst then
-      .nein
-    else
-      .offen
-  | .ja =>
+  let materiell : Ergebnis :=
     if !a.unterschiedlicheZahlungsbedingungen || !istVerbotenerZahlungsgrundArt5 a.grund ||
        !a.akzeptierteMethodeMarkeUndKategorie || !a.akzeptierteWaehrung ||
        a.zahlungsart == .sonstigeNichtErfasst then
@@ -253,6 +261,7 @@ def zahlungsdiskriminierungVerbotenArt5Abs1 (l : LesartB2BDualPurpose) (a : Zahl
       | some true => .ja
       | some false => .nein
       | none => .offen
+  ergebnisUnd (verordnungAnwendbar l a.geltung) materiell
 
 /-- Eingaben zur Prüfung des Zurückbehaltungsrechts nach Art. 5 Abs. 2. -/
 structure ZurueckbehaltungAnfrageArt5Abs2 where
@@ -276,13 +285,21 @@ def zurueckbehaltungZulaessigArt5Abs2 (z : ZurueckbehaltungAnfrageArt5Abs2) : Er
     | some false => .nein
     | none => .offen
 
-/-- Eingaben zur Prüfung eines Zahlungsentgelts (Surcharging) nach Art. 5 Abs. 3. -/
+/-- Eingaben zur Prüfung eines Zahlungsentgelts (Surcharging) im Zusammenspiel von
+    **Art. 62 Abs. 4–5 PSD2 (RL (EU) 2015/2366)** und **Art. 5 Abs. 3 Geoblocking-VO**.
+    Rechtsgrundlage des grundsätzlichen Surcharging-Verbots für nach Kapitel II VO (EU) 2015/751
+    regulierte Karten sowie für SEPA-Zahlungsdienste (VO (EU) Nr. 260/2012) ist **Art. 62 Abs. 4
+    PSD2**; Art. 5 Abs. 3 Geoblocking-VO verbietet selbst keine weitergehende Entgelterhebung für
+    nicht regulierte Instrumente, sondern deckelt diese auf die unmittelbaren Kosten und lässt
+    strengere mitgliedstaatliche Verbote nach Art. 62 Abs. 5 PSD2 unberührt. -/
 structure ZahlungsEntgeltAnfrageArt5Abs3 where
   /-- Handelt es sich um eine Karte, deren Interbankenentgelte NICHT durch Kapitel II VO (EU)
-      2015/751 reguliert werden (z. B. Firmenkarte, Drei-Parteien-System)? -/
+      2015/751 reguliert werden (z. B. Firmenkarte, Drei-Parteien-System)? Bei regulierten Karten
+      greift das Surcharging-Verbot nach Art. 62 Abs. 4 PSD2. -/
   karteAusserhalbInterbankenDeckel2015_751 : Bool
   /-- Handelt es sich um einen Zahlungsdienst, auf den die SEPA-VO (EU) Nr. 260/2012 nicht
-      anwendbar ist? -/
+      anwendbar ist? Für SEPA-Zahlungsdienste greift das Surcharging-Verbot nach Art. 62 Abs. 4
+      PSD2. -/
   zahlungsdienstAusserhalbSepa260_2012 : Bool
   /-- Hat der Mitgliedstaat, dem die Tätigkeit des Anbieters unterliegt, ein Verbot oder eine
       Einschränkung des Rechts zur Erhebung von Zahlungsentgelten nach Art. 62 Abs. 5 PSD2
@@ -295,9 +312,10 @@ structure ZahlungsEntgeltAnfrageArt5Abs3 where
   unmittelbareKostenCent : Nat
 deriving DecidableEq, Repr
 
-/-- Art. 5 Abs. 3: Ist die Erhebung des Entgelts für die Nutzung des Zahlungsinstruments nach
-    Art. 5 Abs. 3 zulässig (`.ja` = zulässig, `.nein` = unzulässig, `.offen` = nationales Recht
-    nach Art. 62 Abs. 5 PSD2 ungeklärt)? -/
+/-- Art. 5 Abs. 3 Geoblocking-VO i. V. m. Art. 62 Abs. 4–5 PSD2 (RL (EU) 2015/2366): Ist die
+    Erhebung des Entgelts für die Nutzung des Zahlungsinstruments zulässig (`.ja` = zulässig,
+    `.nein` = unzulässig nach Art. 62 Abs. 4/5 PSD2 bzw. Überschreitung der unmittelbaren Kosten
+    nach Art. 5 Abs. 3 Satz 2, `.offen` = nationales Recht nach Art. 62 Abs. 5 PSD2 ungeklärt)? -/
 def zahlungsEntgeltZulaessigArt5Abs3 (e : ZahlungsEntgeltAnfrageArt5Abs3) : Ergebnis :=
   if !(e.karteAusserhalbInterbankenDeckel2015_751 || e.zahlungsdienstAusserhalbSepa260_2012) then
     .nein
@@ -316,11 +334,16 @@ inductive VerkaufsBeschraenkungsArt where
   /-- Klassische Beschränkung des passiven Verkaufs (Verbot, auf unaufgeforderte Anfragen
       individueller Kunden aus einem anderen Gebiet einzugehen). -/
   | klassischerPassivverkauf
-  /-- Vertragliche Beschränkung einer fremden Sprachoption auf einer Website oder einer
-      länderspezifischen Top-Level-Domain (Divergenzfall zwischen ausgelaufener VO (EU)
-      Nr. 330/2010 i. V. m. Vertikal-Leitlinien 2010 Rn. 53 und Art. 1 Abs. 1 Buchst. l der
-      Nachfolge-VO (EU) 2022/720!). -/
-  | onlineSprachoptionOderLaenderTLD
+  /-- Vertragliche Beschränkung von Verkäufen an gebietsfremde Kunden über eine Website mit
+      fremder Sprachoption oder länderspezifischer Top-Level-Domain (z. B. vertragliche Pflicht,
+      gebietsfremde Kunden auf einer fremdsprachigen/ccTLD-Website zu sperren, umzuleiten oder
+      ihre Bestellungen abzulehnen — was im Unterschied zum bloßen Verbot, überhaupt eine fremde
+      Sprachoption vorzuhalten, kohärent gegen Art. 3–5 verstoßen kann!).
+      Divergenzfall zwischen historisch-statischem Verweis auf VO (EU) Nr. 330/2010 i. V. m.
+      Vertikal-Leitlinien 2010 (2010/C 130/01, Rn. 51–52) und dynamischer Einbindung über Art. 1
+      Abs. 1 Buchst. l VO (EU) 2022/720 i. V. m. Vertikal-Leitlinien 2022 (ABl. C 248, Rn. 206
+      lit. a/b [Fn. 125/126] und Rn. 222). -/
+  | verkaufUeberFremdsprachigeWebsiteOderLaenderTLD
   /-- Klassische Beschränkung des aktiven Verkaufs (gezielte Kundenansprache oder gezielte
       Werbung in einem zugewiesenen Exklusivgebiet). -/
   | klassischerAktivverkauf
@@ -332,14 +355,18 @@ deriving DecidableEq, Repr
     Verordnung (EU) Nr. 330/2010“ nach deren Auslaufen zum 31. Mai 2022 und Ablösung durch
     VO (EU) 2022/720 (ohne gesetzliche Umleitungsnorm). -/
 inductive LesartPassivverkaufVerweis where
-  /-- Historisch-statische Wortlautlesart (VO (EU) Nr. 330/2010 i. V. m. Vertikal-Leitlinien
-      2010/C 130/01 Rn. 53): Das Bereitstellen von Sprachoptionen auf einer Website gilt als
-      passiver Verkauf. -/
+  /-- Historisch-statische Verweislesart (VO (EU) Nr. 330/2010 i. V. m. dem Soft Law der
+      Vertikal-Leitlinien 2010/C 130/01, **Rn. 51** [Definitionen aktiver/passiver Verkauf; im
+      Verordnungstext der VO 330/2010 selbst nicht kodifiziert] und **Rn. 52** [Sprachoptionen auf
+      einer Website begründen für sich genommen keinen aktiven Verkauf]): Verkäufe über eine
+      Website mit fremder Sprachoption oder ccTLD gelten als **passiver** Verkauf. -/
   | statischVo330_2010
   /-- Dynamisch-teleologische Lesart anhand der geltenden Vertikal-GVO (EU) 2022/720 (Art. 1
-      Abs. 1 Buchst. l und m): Eine länderspezifische Top-Level-Domain oder eine im
-      Niederlassungsgebiet nicht allgemein gebräuchliche Sprachoption gilt als **aktiver**
-      Verkauf. -/
+      Abs. 1 Buchst. l und m) i. V. m. den Vertikal-Leitlinien 2022 (ABl. C 248 vom 30. 6. 2022),
+      **Rn. 206 lit. a/b (Fn. 125/126)** und **Rn. 222** (welche Art. 6 Abs. 2 VO (EU) 2018/302
+      ausdrücklich in das Regime der VO (EU) 2022/720 integrieren): Eine länderspezifische
+      Top-Level-Domain oder eine im Niederlassungsgebiet nicht allgemein gebräuchliche
+      Sprachoption gilt als **aktiver** Verkauf. -/
   | dynamischVo2022_720
 deriving DecidableEq, Repr
 
@@ -351,7 +378,7 @@ def istPassivverkaufsBeschraenkung (l : LesartPassivverkaufVerweis)
   | .klassischerPassivverkauf => .ja
   | .klassischerAktivverkauf => .nein
   | .abgrenzungUngeklaert => .offen
-  | .onlineSprachoptionOderLaenderTLD =>
+  | .verkaufUeberFremdsprachigeWebsiteOderLaenderTLD =>
     match l with
     | .statischVo330_2010 => .ja
     | .dynamischVo2022_720 => .nein
@@ -359,7 +386,8 @@ def istPassivverkaufsBeschraenkung (l : LesartPassivverkaufVerweis)
 /-- Vollständige Eingaben zur Prüfung der automatischen Nichtigkeit nach Art. 6 Abs. 1–2 und der
     zeitlichen Übergangsregelung nach Art. 11 Abs. 1–2. -/
 structure PassivverkaufVereinbarungAnfrage where
-  /-- Art der vertraglichen Beschränkung (passiv, aktiv oder Online-Sprachoption/ccTLD). -/
+  /-- Art der vertraglichen Beschränkung (passiv, aktiv oder Verkauf über fremdsprachige Website
+      bzw. ccTLD an gebietsfremde Kunden). -/
   beschraenkungsArt : VerkaufsBeschraenkungsArt
   /-- Verpflichtet die Klausel den Anbieter zu einem Verhalten, das gegen eines der Verbote der
       Art. 3, 4 oder 5 verstößt? `none` → `.offen`. -/
@@ -403,20 +431,15 @@ def art6ZeitlichAnwendbar (vertragsabschlussDatum pruefDatum : DatumZahl)
       `.ja` (automatisch nichtig). -/
 def klauselAutomatischNichtigArt6 (l : LesartPassivverkaufVerweis)
     (a : PassivverkaufVereinbarungAnfrage) : Ergebnis :=
-  match art6ZeitlichAnwendbar a.vertragsabschlussDatum a.pruefDatum
-      a.entsprichtArt101UndNationalemWettbewerbsrecht with
-  | .nein => .nein
-  | .offen =>
-    match istPassivverkaufsBeschraenkung l a.beschraenkungsArt, a.verstoesstGegenArt3Bis5 with
-    | .nein, _ => .nein
-    | _, some false => .nein
-    | _, _ => .offen
-  | .ja =>
-    match istPassivverkaufsBeschraenkung l a.beschraenkungsArt, a.verstoesstGegenArt3Bis5 with
-    | .ja, some true => .ja
-    | .nein, _ => .nein
-    | _, some false => .nein
-    | _, _ => .offen
+  let verstossErgebnis : Ergebnis :=
+    match a.verstoesstGegenArt3Bis5 with
+    | some true => .ja
+    | some false => .nein
+    | none => .offen
+  ergebnisUnd
+    (art6ZeitlichAnwendbar a.vertragsabschlussDatum a.pruefDatum
+      a.entsprichtArt101UndNationalemWettbewerbsrecht)
+    (ergebnisUnd (istPassivverkaufsBeschraenkung l a.beschraenkungsArt) verstossErgebnis)
 
 /-! ## Durchsetzung, Unterstützungsstellen und B2C-vs.-B2B-Asymmetrie (Art. 7, Art. 8, Art. 10) -/
 
@@ -431,8 +454,12 @@ inductive DurchsetzungsMechanismus where
   /-- Art. 10 Abs. 2: Grenzüberschreitende behördliche Zusammenarbeit nach CPC-VO (EU) 2017/2394
       (ausdrücklich nur für Verbraucher nach Art. 2 Nr. 12!). -/
   | cpcZusammenarbeitArt10Abs2
-  /-- Art. 10 Abs. 3: Kollektiver Unterlassungsschutz nach RL 2009/22/EG (fortgeführt in Anhang I
-      Nr. 60 Verbandsklagen-RL (EU) 2020/1828 — nur zum Schutz von Verbraucherinteressen!). -/
+  /-- Art. 10 Abs. 3: Kollektiver Unterlassungsschutz nach RL 2009/22/EG (aufgehoben und
+      fortgeführt in **Anhang I Nr. 63** der Verbandsklagen-RL (EU) 2020/1828 — dort spezifisch für
+      **„Artikel 3 bis 5“** der VO (EU) 2018/302). Beachte: Art. 10 Abs. 3 selbst enthält im
+      Gegensatz zu Art. 10 Abs. 1 und 2 keine ausdrückliche Verbraucherbeschränkung im Wortlaut;
+      die Beschränkung auf Verbraucherinteressen ergibt sich aus dem Anwendungsbereich der
+      RL 2009/22/EG bzw. RL (EU) 2020/1828. -/
   | kollektiverVerbraucherschutzArt10Abs3
 deriving DecidableEq, Repr
 
@@ -440,22 +467,14 @@ deriving DecidableEq, Repr
     Durchsetzungs- oder Unterstützungsmechanismus nach Art. 7, 8 oder 10 offensteht. -/
 def durchsetzungVerfuegbar (l : LesartB2BDualPurpose) (g : GeltungsAnfrage)
     (mech : DurchsetzungsMechanismus) : Ergebnis :=
-  match verordnungAnwendbar l g with
-  | .nein => .nein
-  | .offen =>
-    match mech with
-    | .nationaleDurchsetzungArt7 => .offen
-    | .praktischeUnterstuetzungArt8
-    | .cpcZusammenarbeitArt10Abs2
-    | .kollektiverVerbraucherschutzArt10Abs3 =>
-      if istVerbraucherArt2Nr12 g.kundenKategorie then .offen else .nein
-  | .ja =>
+  let berechtigt : Ergebnis :=
     match mech with
     | .nationaleDurchsetzungArt7 => .ja
     | .praktischeUnterstuetzungArt8
     | .cpcZusammenarbeitArt10Abs2
     | .kollektiverVerbraucherschutzArt10Abs3 =>
       if istVerbraucherArt2Nr12 g.kundenKategorie then .ja else .nein
+  ergebnisUnd (verordnungAnwendbar l g) berechtigt
 
 /-! ## Sätze, Grenzkanten, Lesartendivergenzen und Nicht-Leerheit -/
 
@@ -485,26 +504,74 @@ theorem art5_abs1_eu_vs_drittstaat_ausstellungsort
       { euKarte with grund := .ausstellungsortZahlungsinstrument (.drittstaat drittstaat) }
     zahlungsdiskriminierungVerbotenArt5Abs1 l euKarte = .ja ∧
     zahlungsdiskriminierungVerbotenArt5Abs1 l drittstaatsKarte = .nein := by
-  simp [zahlungsdiskriminierungVerbotenArt5Abs1, verordnungAnwendbar, stichtagGeltungArt11Abs1,
-    taetigkeitAusgeschlossen, istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU,
-    istVerbotenerZahlungsgrundArt5]
+  simp [zahlungsdiskriminierungVerbotenArt5Abs1, ergebnisUnd, verordnungAnwendbar,
+    stichtagGeltungArt11Abs1, taetigkeitAusgeschlossen, istKundeArt2Nr13,
+    kundeTerritorialBerechtigt, Staat.istEU, istVerbotenerZahlungsgrundArt5]
 
 /-- Art. 5 Abs. 1 Buchst. a–c: Fehlt eine der drei kumulativen Voraussetzungen (andere
     Marke/Kategorie, fehlende PSD2-Authentifizierung oder nicht akzeptierte Währung), greift das
-    Zahlungsdiskriminierungsverbot des Art. 5 Abs. 1 nicht. -/
+    Zahlungsdiskriminierungsverbot des Art. 5 Abs. 1 nicht — auch dann nicht, wenn die
+    Anwendbarkeit der Verordnung im Übrigen `.offen` wäre. -/
 theorem art5_abs1_kumulative_voraussetzungen
     (l : LesartB2BDualPurpose) (a : ZahlungsAnfrageArt5) :
     (a.akzeptierteMethodeMarkeUndKategorie = false →
       zahlungsdiskriminierungVerbotenArt5Abs1 l a = .nein) ∧
+    (a.authentifizierungPsd2Erfuellt = some false →
+      zahlungsdiskriminierungVerbotenArt5Abs1 l a = .nein) ∧
     (a.akzeptierteWaehrung = false →
       zahlungsdiskriminierungVerbotenArt5Abs1 l a = .nein) := by
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · intro h
     unfold zahlungsdiskriminierungVerbotenArt5Abs1
-    cases verordnungAnwendbar l a.geltung <;> simp [h]
+    cases verordnungAnwendbar l a.geltung <;> simp [ergebnisUnd, h]
   · intro h
     unfold zahlungsdiskriminierungVerbotenArt5Abs1
-    cases verordnungAnwendbar l a.geltung <;> simp [h]
+    by_cases hVor : (!a.unterschiedlicheZahlungsbedingungen ||
+        !istVerbotenerZahlungsgrundArt5 a.grund ||
+        !a.akzeptierteMethodeMarkeUndKategorie || !a.akzeptierteWaehrung ||
+        a.zahlungsart == .sonstigeNichtErfasst) = true
+    · cases verordnungAnwendbar l a.geltung <;> simp [ergebnisUnd, hVor]
+    · cases verordnungAnwendbar l a.geltung <;> simp [ergebnisUnd, hVor, h]
+  · intro h
+    unfold zahlungsdiskriminierungVerbotenArt5Abs1
+    cases verordnungAnwendbar l a.geltung <;> simp [ergebnisUnd, h]
+
+/-- Art. 5 Abs. 1 bei nicht-audiovisuellen elektronischen Urheberrechtsdiensten (z. B. E-Books):
+    Obwohl Art. 4 Abs. 1 Buchst. b solche Dienste vom AGB-Zugangsverbot ausnimmt, gilt das
+    Zahlungsdiskriminierungsverbot des **Art. 5 Abs. 1** uneingeschränkt fort (`.ja`)! -/
+theorem art5_gilt_auch_fuer_urheberrecht_elektronisch
+    (lB2B : LesartB2BDualPurpose) (lUrh : LesartHauptmerkmalUrheberrecht)
+    (mKunde mKonto : Mitgliedstaat) :
+    let g : GeltungsAnfrage :=
+      { taetigkeit := .nichtAudiovisuellerElektronischerDienstUrheberrecht
+        kundenKategorie := .verbraucher (.mitgliedstaat mKunde) (.mitgliedstaat mKunde)
+        erwerbInnerhalbDerUnion := true
+        verwendungszweck := .ausschliesslichEndnutzung
+        anbieterSitz := .mitgliedstaat .DE
+        reinInlaendischerSachverhalt := false
+        stichtag := 20260501 }
+    let kaufArt4 : WarenUndDiensteAnfrage :=
+      { geltung := g
+        fallgruppe := .elektronischeDienstleistung .eindeutigesHauptmerkmal false
+        allgemeineGeschaeftsbedingungen := true
+        unterschiedlicheBedingungenAngewendet := true
+        grundIstKundenherkunft := true
+        gesetzlichesVerkaufsverbot := some false
+        verpflichtendeBuchpreisbindung := some false }
+    let zahlungArt5 : ZahlungsAnfrageArt5 :=
+      { geltung := g
+        zahlungsart := .lastschrift
+        akzeptierteMethodeMarkeUndKategorie := true
+        authentifizierungPsd2Erfuellt := some true
+        akzeptierteWaehrung := true
+        unterschiedlicheZahlungsbedingungen := true
+        grund := .standortZahlungskonto (.mitgliedstaat mKonto) }
+    ungleichbehandlungVerbotenArt4 lB2B lUrh kaufArt4 = .nein ∧
+    zahlungsdiskriminierungVerbotenArt5Abs1 lB2B zahlungArt5 = .ja := by
+  simp [ungleichbehandlungVerbotenArt4, zahlungsdiskriminierungVerbotenArt5Abs1, ergebnisUnd,
+    verordnungAnwendbar, stichtagGeltungArt11Abs1, taetigkeitAusgeschlossen, istKundeArt2Nr13,
+    kundeTerritorialBerechtigt, Staat.istEU, fallgruppeErfasstArt4Abs1,
+    istUrheberrechtHauptmerkmalArt4Abs1b, istVerbotenerZahlungsgrundArt5]
 
 /-- Art. 5 Abs. 2: Nach Eingang der Bestätigung der ordnungsgemäßen Zahlungseinleitung endet das
     Zurückbehaltungsrecht zwingend — selbst wenn zuvor objektive Gründe vorlagen. -/
@@ -515,9 +582,12 @@ theorem art5_abs2_zurueckbehaltung_endet_mit_bestaetigung (obj : Option Bool) :
       { objektiveGruendeGerechtfertigt := some true, zahlungsEinleitungBestaetigt := false } = .ja := by
   simp [zurueckbehaltungZulaessigArt5Abs2]
 
-/-- Art. 5 Abs. 3 Satz 2 (Exakte Cent-Kante beim Surcharging): Ein Entgelt in Höhe der
-    unmittelbaren Kosten (`k`) ist bei fehlendem nationalen Verbot für eine Firmenkarte zulässig
-    (`.ja`), bereits `k + 1` Cent hingegen unzulässig (`.nein`)! -/
+/-- Art. 5 Abs. 3 Satz 2 i. V. m. Art. 62 Abs. 4–5 PSD2 (Exakte Cent-Kante beim Surcharging):
+    Für eine nicht durch Kapitel II VO (EU) 2015/751 regulierte Karte (z. B. Firmenkarte) ist ein
+    Entgelt in Höhe der unmittelbaren Kosten (`k`) bei fehlendem nationalem Verbot nach Art. 62
+    Abs. 5 PSD2 zulässig (`.ja`), bereits `k + 1` Cent hingegen unzulässig (`.nein`); für eine
+    durch Kapitel II VO (EU) 2015/751 regulierte Karte im SEPA-Raum greift bereits das
+    Surcharging-Verbot des Art. 62 Abs. 4 PSD2 (`.nein`). -/
 theorem art5_abs3_surcharging_exakte_kostenkante (k : Nat) :
     let basis : Nat → ZahlungsEntgeltAnfrageArt5Abs3 := fun e =>
       { karteAusserhalbInterbankenDeckel2015_751 := true
@@ -525,20 +595,26 @@ theorem art5_abs3_surcharging_exakte_kostenkante (k : Nat) :
         mitgliedstaatlichesSurchargingVerbotArt62Abs5 := some false
         entgeltCent := e
         unmittelbareKostenCent := k }
+    let regulierteKarte : ZahlungsEntgeltAnfrageArt5Abs3 :=
+      { basis k with karteAusserhalbInterbankenDeckel2015_751 := false }
     zahlungsEntgeltZulaessigArt5Abs3 (basis k) = .ja ∧
-    zahlungsEntgeltZulaessigArt5Abs3 (basis (k + 1)) = .nein := by
+    zahlungsEntgeltZulaessigArt5Abs3 (basis (k + 1)) = .nein ∧
+    zahlungsEntgeltZulaessigArt5Abs3 regulierteKarte = .nein := by
   simp [zahlungsEntgeltZulaessigArt5Abs3]
 
 /-- **Verweis-Divergenz Art. 6 Abs. 1–2 (ausgelaufene VO (EU) Nr. 330/2010 vs. geltende
     VO (EU) 2022/720):**
-    Verpflichtet ein Vertriebsvertrag einen Händler, keine fremde Sprachoption oder
-    länderspezifische Top-Level-Domain anzubieten (und verstößt dies gegen Art. 3–5), ist die
-    Klausel unter dem historischen Wortlautverweis auf VO (EU) Nr. 330/2010 automatisch nichtig
-    (`.ja`), unter dynamischer Auslegung nach Art. 1 Abs. 1 Buchst. l VO (EU) 2022/720 hingegen
-    eine zulässige Aktivverkaufsbeschränkung (`.nein`)! -/
+    Verpflichtet ein Vertriebsvertrag einen Händler, Verkäufe an gebietsfremde Kunden über eine
+    Website mit fremder Sprachoption oder länderspezifischer Top-Level-Domain zu unterbinden
+    (z. B. Zugangs- oder Bestellsperre entgegen Art. 3–5), ist die Klausel unter dem
+    historisch-statischen Verweis auf VO (EU) Nr. 330/2010 i. V. m. den Vertikal-Leitlinien 2010
+    (2010/C 130/01, Rn. 51–52) automatisch nichtig (`.ja`), unter dynamischer Auslegung anhand von
+    Art. 1 Abs. 1 Buchst. l VO (EU) 2022/720 i. V. m. den Vertikal-Leitlinien 2022 (ABl. C 248,
+    Rn. 206 lit. a/b [Fn. 125/126] und Rn. 222) hingegen eine von Art. 6 Abs. 1 unberührte
+    Aktivverkaufsbeschränkung (`.nein`, vorbehaltlich Art. 101 AEUV)! -/
 theorem divergenz_art6_verweis_vo330_vs_vo2022_720 :
     let v : PassivverkaufVereinbarungAnfrage :=
-      { beschraenkungsArt := .onlineSprachoptionOderLaenderTLD
+      { beschraenkungsArt := .verkaufUeberFremdsprachigeWebsiteOderLaenderTLD
         verstoesstGegenArt3Bis5 := some true
         vertragsabschlussDatum := 20230115
         entsprichtArt101UndNationalemWettbewerbsrecht := some true
@@ -546,6 +622,35 @@ theorem divergenz_art6_verweis_vo330_vs_vo2022_720 :
     klauselAutomatischNichtigArt6 .statischVo330_2010 v = .ja ∧
     klauselAutomatischNichtigArt6 .dynamischVo2022_720 v = .nein := by
   decide
+
+/-- Art. 11 Abs. 1 Satz 2 (Exakte zweiseitige Untergrenze des allgemeinen Geltungsbeginns):
+    Am 2. Dezember 2018 (`20181202`) sind weder die Verordnung insgesamt (`verordnungAnwendbar`)
+    noch Art. 6 Abs. 2 für Neuverträge (`klauselAutomatischNichtigArt6`) anwendbar (`.nein`);
+    ab dem 3. Dezember 2018 (`20181203`) greifen beide unmittelbar (`.ja`). -/
+theorem art11_abs1_geltungsbeginn_stichtagskante
+    (lB2B : LesartB2BDualPurpose) (lPassiv : LesartPassivverkaufVerweis) (mKunde : Mitgliedstaat) :
+    let geltung : DatumZahl → GeltungsAnfrage := fun d =>
+      { taetigkeit := .allgemeineWareOderDienstleistung
+        kundenKategorie := .verbraucher (.mitgliedstaat mKunde) (.mitgliedstaat mKunde)
+        erwerbInnerhalbDerUnion := true
+        verwendungszweck := .ausschliesslichEndnutzung
+        anbieterSitz := .mitgliedstaat .DE
+        reinInlaendischerSachverhalt := false
+        stichtag := d }
+    let neuvertrag : DatumZahl → PassivverkaufVereinbarungAnfrage := fun d =>
+      { beschraenkungsArt := .klassischerPassivverkauf
+        verstoesstGegenArt3Bis5 := some true
+        vertragsabschlussDatum := 20180601
+        entsprichtArt101UndNationalemWettbewerbsrecht := some true
+        pruefDatum := d }
+    verordnungAnwendbar lB2B (geltung 20181202) = .nein ∧
+    verordnungAnwendbar lB2B (geltung 20181203) = .ja ∧
+    klauselAutomatischNichtigArt6 lPassiv (neuvertrag 20181202) = .nein ∧
+    klauselAutomatischNichtigArt6 lPassiv (neuvertrag 20181203) = .ja := by
+  simp [verordnungAnwendbar, klauselAutomatischNichtigArt6, art6ZeitlichAnwendbar,
+    istPassivverkaufsBeschraenkung, ergebnisUnd, stichtagGeltungArt11Abs1,
+    stichtagAltvertragArt11Abs2, stichtagArt6AltvertragGeltung, taetigkeitAusgeschlossen,
+    istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU]
 
 /-- Art. 6 Abs. 2 i. V. m. Art. 11 Abs. 1–2 (Exakte Stichtags-Kanten für Altverträge):
     1. Ein am 1. März 2018 (`20180301`) geschlossener, Art.-101-konformer Altvertrag ist am
@@ -577,8 +682,9 @@ theorem art11_abs2_altvertrag_stichtagskanten (l : LesartPassivverkaufVerweis) :
     klauselAutomatischNichtigArt6 l (altVor2Maerz 20200323) = .ja ∧
     klauselAutomatischNichtigArt6 l neuAm2Maerz = .ja ∧
     klauselAutomatischNichtigArt6 l altKartellwidrig = .ja := by
-  simp [klauselAutomatischNichtigArt6, art6ZeitlichAnwendbar, istPassivverkaufsBeschraenkung,
-    stichtagGeltungArt11Abs1, stichtagAltvertragArt11Abs2, stichtagArt6AltvertragGeltung]
+  simp [klauselAutomatischNichtigArt6, ergebnisUnd, art6ZeitlichAnwendbar,
+    istPassivverkaufsBeschraenkung, stichtagGeltungArt11Abs1, stichtagAltvertragArt11Abs2,
+    stichtagArt6AltvertragGeltung]
 
 /-- Art. 6 Abs. 1: Aktivverkaufsbeschränkungen sowie Passivverkaufsbeschränkungen außerhalb der
     Verbote der Art. 3–5 (z. B. vertragliche Verkaufsbeschränkung bei E-Books nach Art. 4 Abs. 1
@@ -595,21 +701,22 @@ theorem art6_abs1_aktivverkauf_und_ausserhalb_art3_bis_5_unberuehrt
     unfold klauselAutomatischNichtigArt6
     cases art6ZeitlichAnwendbar v.vertragsabschlussDatum v.pruefDatum
         v.entsprichtArt101UndNationalemWettbewerbsrecht <;>
-    simp [h, istPassivverkaufsBeschraenkung]
+    simp [ergebnisUnd, h, istPassivverkaufsBeschraenkung]
   · intro h
     unfold klauselAutomatischNichtigArt6
     cases art6ZeitlichAnwendbar v.vertragsabschlussDatum v.pruefDatum
         v.entsprichtArt101UndNationalemWettbewerbsrecht <;>
     cases istPassivverkaufsBeschraenkung l v.beschraenkungsArt <;>
-    simp [h]
+    simp [ergebnisUnd, h]
 
 /-- **Durchsetzungsasymmetrie B2C vs. B2B-Endnutzer (Art. 7 vs. Art. 8 & Art. 10 Abs. 2–3):**
     Ein in einem Mitgliedstaat niedergelassenes Unternehmen, das Waren ausschließlich zur Endnutzung
     erwirbt (Art. 2 Nr. 13), ist zwar materiell geschützt und genießt nationale Durchsetzung nach
     Art. 7 (`.ja`), ist aber von praktischer Unterstützung nach Art. 8 (`.nein`), dem
     grenzüberschreitenden CPC-Netzwerk nach Art. 10 Abs. 2 (`.nein`) und dem kollektiven
-    Verbraucherschutz nach Art. 10 Abs. 3 (`.nein`) ausgeschlossen — während ein Verbraucher alle
-    vier Mechanismen erhält (`.ja`)! -/
+    Verbraucherschutz nach Art. 10 Abs. 3 (`.nein`; Verbraucherbeschränkung über RL 2009/22/EG bzw.
+    Anhang I Nr. 63 RL (EU) 2020/1828 für Art. 3 bis 5) ausgeschlossen — während ein Verbraucher
+    alle vier Mechanismen erhält (`.ja`)! -/
 theorem durchsetzungs_asymmetrie_b2c_vs_b2b
     (l : LesartB2BDualPurpose) (mKunde : Mitgliedstaat) :
     let gB2C : GeltungsAnfrage :=
@@ -630,7 +737,7 @@ theorem durchsetzungs_asymmetrie_b2c_vs_b2b
     durchsetzungVerfuegbar l gB2B .praktischeUnterstuetzungArt8 = .nein ∧
     durchsetzungVerfuegbar l gB2B .cpcZusammenarbeitArt10Abs2 = .nein ∧
     durchsetzungVerfuegbar l gB2B .kollektiverVerbraucherschutzArt10Abs3 = .nein := by
-  simp [durchsetzungVerfuegbar, verordnungAnwendbar, stichtagGeltungArt11Abs1,
+  simp [durchsetzungVerfuegbar, ergebnisUnd, verordnungAnwendbar, stichtagGeltungArt11Abs1,
     taetigkeitAusgeschlossen, istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU,
     istVerbraucherArt2Nr12]
 

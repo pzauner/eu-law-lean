@@ -13,10 +13,12 @@ Modelliert:
     Geschäftsbedingungen für den Zugang“ von im Einzelfall ausgehandelten Individualvereinbarungen
     (letztere unterfallen nicht Art. 4 Abs. 1).
 * Art. 4 Abs. 1 Buchst. a bis c und ErwG 22–25, 28 („Shop-like-a-local“-Fallgruppen):
-  - **Buchst. a (Waren):** Lieferung an einen Ort in einem Mitgliedstaat, in den der Anbieter in
-    seinen AGB Lieferung anbietet, oder Abholung an einem vereinbarten Ort in einem Mitgliedstaat,
-    für den der Anbieter in seinen AGB eine Abholmöglichkeit anbietet — ohne Pflicht zur
-    grenzüberschreitenden Lieferung außerhalb des Liefergebiets.
+  - **Buchst. a (Waren i. S. d. Art. 2 Nr. 15):** Lieferung an einen Ort in einem Mitgliedstaat, in
+    den der Anbieter in seinen AGB Lieferung anbietet, oder Abholung an einem vereinbarten Ort in
+    einem Mitgliedstaat, für den der Anbieter in seinen AGB eine Abholmöglichkeit anbietet — ohne
+    Pflicht zur grenzüberschreitenden Lieferung außerhalb des Liefergebiets; Zwangsvollstreckungs-
+    und gerichtliche Verkäufe sind gezielt vom Warenbegriff (Art. 2 Nr. 15) und damit von Buchst. a
+    ausgenommen (nicht global von Art. 3 oder Art. 5).
   - **Buchst. b (Elektronisch erbrachte Dienstleistungen):** Cloud-Dienste, Webhosting,
     Data-Warehousing usw., mit der zentralen Ausnahme für Dienste, deren **Hauptmerkmal** die
     Bereitstellung des Zugangs zu urheberrechtlich geschützten Werken oder sonstigen
@@ -42,11 +44,14 @@ Modelliert:
   - Ausnahme bei gesetzlichen Verkaufsverboten im Unionsrecht oder unionsrechtskonformen
     mitgliedstaatlichen Recht (UAbs. 1) sowie Sonderregelung für gesetzlich verpflichtende
     Buchpreisbindung (UAbs. 2).
-* System-Wechselwirkung mit Art. 3 Abs. 1 (`GeltungUndZugang.lean`):
+* System-Wechselwirkung mit Art. 3 Abs. 1, Art. 5 und Art. 1 Abs. 7 (`GeltungUndZugang.lean`,
+  `ZahlungUndPassivverkauf.lean`):
   - Beweis der gespaltenen Rechtslage bei nicht-audiovisuellen urheberrechtlichen
     Elektronikdiensten (z. B. E-Books, Online-Spiele): Zugangssperrung zur Website ist nach Art. 3
-    Abs. 1 verboten, Verweigerung des Erwerbs oder abweichende AGB sind jedoch nach Art. 4 Abs. 1
-    Buchst. b zulässig!
+    Abs. 1 verboten, während das spezielle AGB-Verbot des Art. 4 Abs. 1 Buchst. b nicht greift —
+    **ohne** dass daraus eine unbedingte Verweigerungsfreiheit folgte: Art. 5 (Nichtdiskriminierung
+    bei Zahlungsvorgängen) gilt fort, und über Art. 1 Abs. 7 bleibt Art. 20 Abs. 2 RL 2006/123/EG
+    als Auffangmaßstab anwendbar (objektive Rechtfertigung erforderlich → `.offen`).
 
 Lesarten:
 * `LesartHauptmerkmalUrheberrecht` zum gesetzlich nicht definierten Begriff „Hauptmerkmal“ in
@@ -221,16 +226,21 @@ def istUrheberrechtHauptmerkmalArt4Abs1b (l : LesartHauptmerkmalUrheberrecht)
 /-- Die drei „Shop-like-a-local“-Fallgruppen des Art. 4 Abs. 1 Buchst. a bis c (sowie nicht
     erfasste Konstellationen). -/
 inductive LeistungsFallgruppeArt4 where
-  /-- Art. 4 Abs. 1 Buchst. a (Warenkauf):
+  /-- Art. 4 Abs. 1 Buchst. a (Warenkauf i. S. d. Art. 2 Nr. 15):
       * `lieferortInAngebotenemLieferMS`: Ware wird an einen Ort in einem Mitgliedstaat geliefert,
         in den der Anbieter in seinen AGB Lieferung anbietet;
       * `abholungAnVereinbartemOrtInAngebotenemMS`: Ware wird an einem zwischen Anbieter und Kunde
         vereinbarten Ort in einem Mitgliedstaat abgeholt, für den die AGB Abholung vorsehen;
-      * `istBuchverkauf`: relevant für die Buchpreisbindungsausnahme in Art. 4 Abs. 5 UAbs. 2. -/
+      * `istBuchverkauf`: relevant für die Buchpreisbindungsausnahme in Art. 4 Abs. 5 UAbs. 2;
+      * `istZwangsvollstreckungsware`: Art. 2 Nr. 15 — Gegenstände, die aufgrund von
+        Zwangsvollstreckungsmaßnahmen oder anderen gerichtlichen Maßnahmen verkauft werden, sind
+        keine „Waren“ i. S. d. Art. 4 Abs. 1 Buchst. a (während Art. 3 und Art. 5 davon nicht global
+        ausgenommen sind). -/
   | warenkauf
       (lieferortInAngebotenemLieferMS : Bool)
       (abholungAnVereinbartemOrtInAngebotenemMS : Bool)
       (istBuchverkauf : Bool)
+      (istZwangsvollstreckungsware : Bool)
   /-- Art. 4 Abs. 1 Buchst. b (Elektronisch erbrachte Dienstleistung nach Art. 2 Nr. 1):
       * `urheberrechtsAnteil`: Prüfung der Urheberrechtsausnahme;
       * `anbieterMwstKleinunternehmerBefreit`: Art. 4 Abs. 4 (Titel XII Kapitel 1 RL 2006/112/EG). -/
@@ -275,13 +285,14 @@ structure WarenUndDiensteAnfrage where
 deriving DecidableEq, Repr
 
 /-- Prüft, ob die spezifischen Voraussetzungen einer der drei Fallgruppen des Art. 4 Abs. 1
-    Buchst. a bis c (einschließlich der MwSt-Ausnahme des Art. 4 Abs. 4 für Buchst. b) erfüllt
-    sind. -/
+    Buchst. a bis c (einschließlich Art. 2 Nr. 15 für Buchst. a sowie der MwSt-Ausnahme des
+    Art. 4 Abs. 4 für Buchst. b) erfüllt sind. -/
 def fallgruppeErfasstArt4Abs1 (lUrh : LesartHauptmerkmalUrheberrecht)
     (fg : LeistungsFallgruppeArt4) : Ergebnis :=
   match fg with
-  | .warenkauf lieferung abholung _ =>
-    if lieferung || abholung then .ja else .nein
+  | .warenkauf lieferung abholung _ istZwangsvollstreckung =>
+    if istZwangsvollstreckung then .nein
+    else if lieferung || abholung then .ja else .nein
   | .elektronischeDienstleistung anteil mwstBefreit =>
     if mwstBefreit then
       .nein
@@ -294,61 +305,57 @@ def fallgruppeErfasstArt4Abs1 (lUrh : LesartHauptmerkmalUrheberrecht)
     if imMS && taetig then .ja else .nein
 
 /-- Art. 4 Abs. 1, 4 und 5: Verstößt die Anwendung unterschiedlicher allgemeiner
-    Geschäftsbedingungen für den Zugang gegen das Diskriminierungsverbot des Art. 4 Abs. 1? -/
+    Geschäftsbedingungen für den Zugang gegen das Diskriminierungsverbot des Art. 4 Abs. 1?
+    Auch bei `.offen`-Anwendbarkeit der Verordnung werden definitive Ausschlüsse (Individual-AGB,
+    nicht erfasste Fallgruppe, gesetzliches Verkaufsverbot nach Abs. 5 UAbs. 1 oder verpflichtende
+    Buchpreisbindung nach Abs. 5 UAbs. 2) vorrangig mit `.nein` entschieden. -/
 def ungleichbehandlungVerbotenArt4 (lB2B : LesartB2BDualPurpose)
     (lUrh : LesartHauptmerkmalUrheberrecht) (a : WarenUndDiensteAnfrage) : Ergebnis :=
-  match verordnungAnwendbar lB2B a.geltung with
-  | .nein => .nein
-  | .offen =>
+  let materiell : Ergebnis :=
     if !a.allgemeineGeschaeftsbedingungen || !a.unterschiedlicheBedingungenAngewendet ||
        !a.grundIstKundenherkunft then
       .nein
     else
-      match fallgruppeErfasstArt4Abs1 lUrh a.fallgruppe with
-      | .nein => .nein
-      | _ => .offen
-  | .ja =>
-    if !a.allgemeineGeschaeftsbedingungen || !a.unterschiedlicheBedingungenAngewendet ||
-       !a.grundIstKundenherkunft then
-      .nein
-    else
-      match fallgruppeErfasstArt4Abs1 lUrh a.fallgruppe with
-      | .nein => .nein
-      | .offen =>
+      let verbotErgebnis : Ergebnis :=
         match a.gesetzlichesVerkaufsverbot with
         | some true => .nein
-        | _ => .offen
-      | .ja =>
-        match a.gesetzlichesVerkaufsverbot with
-        | some true => .nein
+        | some false => .ja
         | none => .offen
-        | some false =>
-          match a.fallgruppe with
-          | .warenkauf _ _ true =>
-            match a.verpflichtendeBuchpreisbindung with
-            | some true => .nein
-            | some false => .ja
-            | none => .offen
-          | _ => .ja
+      let buchpreisAusnahme : Ergebnis :=
+        match a.fallgruppe with
+        | .warenkauf _ _ true false =>
+          match a.verpflichtendeBuchpreisbindung with
+          | some true => .nein
+          | some false => .ja
+          | none => .offen
+        | _ => .ja
+      ergebnisUnd (fallgruppeErfasstArt4Abs1 lUrh a.fallgruppe)
+        (ergebnisUnd verbotErgebnis buchpreisAusnahme)
+  ergebnisUnd (verordnungAnwendbar lB2B a.geltung) materiell
 
 /-! ## Freiheit differenzierter Angebote und fehlende Compliance-Pflicht im Kundenstaat (Art. 4 Abs. 2–3) -/
 
-/-- Art. 4 Abs. 2 i. V. m. ErwG 27: Darf ein Anbieter auf zwei verschiedenen Verkaufsstellen bzw.
-    länderspezifischen Websites unterschiedliche Nettoverkaufspreise (`preisA` vs. `preisB` in Cent)
-    anbieten?
+/-- Art. 4 Abs. 2 i. V. m. ErwG 27 (**definitionales/strukturelles Modell-Prädikat**):
+    Darf ein Anbieter auf zwei verschiedenen Verkaufsstellen bzw. länderspezifischen Websites
+    unterschiedliche Nettoverkaufspreise (`preisA` vs. `preisB` in Cent) anbieten?
     Ja, auch wenn `preisA ≠ preisB`, **sofern** beide Angebote Kunden aus allen Mitgliedstaaten in
-    nichtdiskriminierender Weise offenstehen (`beideAngeboteDiskriminierungsfreiZugaenglich = true`)! -/
+    nichtdiskriminierender Weise offenstehen (`beideAngeboteDiskriminierungsfreiZugaenglich = true`).
+    Methodischer Hinweis: Die Funktion kodiert definitional die gesetzliche Prämisse fehlender
+    Preisgleichheitspflicht; die materielle Prüfung des diskriminierungsfreien Zugangs selbst
+    erfolgt über `zugangsmassnahmeVerbotenArt3`, `ungleichbehandlungVerbotenArt4` und
+    `zahlungsdiskriminierungVerbotenArt5Abs1`. -/
 def preisDifferenzierungZulaessigArt4Abs2 (_preisACent _preisBCent : Nat)
     (beideAngeboteDiskriminierungsfreiZugaenglich : Bool) : Bool :=
   beideAngeboteDiskriminierungsfreiZugaenglich
 
-/-- Art. 4 Abs. 3 i. V. m. ErwG 29: Ergibt sich allein aus der Einhaltung des Verbots nach Art. 4
-    Abs. 1 eine Pflicht des Anbieters, außervertragliche gesetzliche Anforderungen des
-    Mitgliedstaats des Kunden (z. B. Kennzeichnung, branchenspezifische Normen) zu erfüllen oder
-    den Kunden darüber zu informieren?
+/-- Art. 4 Abs. 3 i. V. m. ErwG 29 (**definitionale Safe-Harbor-Projektion**):
+    Ergibt sich allein aus der Einhaltung des Verbots nach Art. 4 Abs. 1 eine Pflicht des Anbieters,
+    außervertragliche gesetzliche Anforderungen des **Mitgliedstaats des Kunden** (z. B.
+    Kennzeichnung, branchenspezifische Normen im Kundenstaat) zu erfüllen oder den Kunden darüber
+    zu informieren?
     Nur dann (`.ja`), wenn eine eigenständige Rechtsgrundlage außerhalb der bloßen Einhaltung von
     Art. 4 Abs. 1 eingreift (`eigenstaendigeRechtsgrundlageAusserhalbArt4`). -/
-def ausserdeutscheCompliancePflichtDurchArt4Abs1
+def kundenstaatCompliancePflichtDurchArt4Abs1
     (_einhaltungArt4Abs1 : Bool)
     (eigenstaendigeRechtsgrundlageAusserhalbArt4 : Option Bool) : Ergebnis :=
   match eigenstaendigeRechtsgrundlageAusserhalbArt4 with
@@ -366,7 +373,7 @@ theorem individualvereinbarung_nicht_von_art4_erfasst
     (hInd : a.allgemeineGeschaeftsbedingungen = false) :
     ungleichbehandlungVerbotenArt4 lB2B lUrh a = .nein := by
   unfold ungleichbehandlungVerbotenArt4
-  cases verordnungAnwendbar lB2B a.geltung <;> simp [hInd]
+  cases verordnungAnwendbar lB2B a.geltung <;> simp [ergebnisUnd, hInd]
 
 /-- Art. 4 Abs. 1 Buchst. a i. V. m. ErwG 23 & 28: Keine grenzüberschreitende Lieferpflicht!
     Wünscht der Kunde Lieferung in einen Mitgliedstaat, in den der Anbieter nicht liefert, und
@@ -375,10 +382,50 @@ theorem individualvereinbarung_nicht_von_art4_erfasst
     hingegen schon (`.ja`). -/
 theorem art4_abs1a_keine_lieferpflicht_aber_shop_like_a_local
     (lUrh : LesartHauptmerkmalUrheberrecht) (istBuch : Bool) :
-    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf false false istBuch) = .nein ∧
-    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf true false istBuch) = .ja ∧
-    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf false true istBuch) = .ja := by
+    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf false false istBuch false) = .nein ∧
+    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf true false istBuch false) = .ja ∧
+    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf false true istBuch false) = .ja := by
   simp [fallgruppeErfasstArt4Abs1]
+
+/-- Art. 2 Nr. 15 (Warenbegriff — Zwangsvollstreckungsverkäufe nur aus Art. 4 Abs. 1 Buchst. a
+    ausgeschlossen, nicht global aus der Verordnung):
+    Werden Gegenstände aufgrund von Zwangsvollstreckungsmaßnahmen verkauft, greift das spezielle
+    Warenkauf-Verbot nach Art. 4 Abs. 1 Buchst. a nicht (`.nein`), während die Verordnung als
+    solche (`verordnungAnwendbar`) und damit insbesondere Art. 3 (Online-Zugang) nicht global
+    durch Art. 2 Nr. 15 ausgeschlossen sind (`.ja`). -/
+theorem art2_nr15_zwangsvollstreckungsware_nur_art4_abs1a_ausgeschlossen
+    (lB2B : LesartB2BDualPurpose) (lUrh : LesartHauptmerkmalUrheberrecht) (mKunde : Mitgliedstaat) :
+    let g : GeltungsAnfrage :=
+      { taetigkeit := .allgemeineWareOderDienstleistung
+        kundenKategorie := .verbraucher (.mitgliedstaat mKunde) (.mitgliedstaat mKunde)
+        erwerbInnerhalbDerUnion := true
+        verwendungszweck := .ausschliesslichEndnutzung
+        anbieterSitz := .mitgliedstaat .DE
+        reinInlaendischerSachverhalt := false
+        stichtag := 20260501 }
+    let zugang : OnlineZugangAnfrage :=
+      { geltung := g
+        massnahme := .sperrungOderBeschraenkung
+        grundIstKundenherkunft := true
+        abweichendeVersionLayoutSpracheOderZuschnitt := false
+        ausdruecklicheZustimmungKunde := false
+        urspruenglicheVersionWeiterhinLeichtZugaenglich := false
+        erforderlichZurErfuellungRechtlicherAnforderung := some false
+        klareErlaeuterungInUrspruenglicherSprache := false }
+    let zwangskauf : WarenUndDiensteAnfrage :=
+      { geltung := g
+        fallgruppe := .warenkauf true false false true
+        allgemeineGeschaeftsbedingungen := true
+        unterschiedlicheBedingungenAngewendet := true
+        grundIstKundenherkunft := true
+        gesetzlichesVerkaufsverbot := some false
+        verpflichtendeBuchpreisbindung := some false }
+    verordnungAnwendbar lB2B g = .ja ∧
+    zugangsmassnahmeVerbotenArt3 lB2B zugang = .ja ∧
+    ungleichbehandlungVerbotenArt4 lB2B lUrh zwangskauf = .nein := by
+  simp [verordnungAnwendbar, zugangsmassnahmeVerbotenArt3, ungleichbehandlungVerbotenArt4,
+    ergebnisUnd, stichtagGeltungArt11Abs1, taetigkeitAusgeschlossen, istKundeArt2Nr13,
+    kundeTerritorialBerechtigt, Staat.istEU, fallgruppeErfasstArt4Abs1]
 
 /-- Art. 4 Abs. 1 Buchst. b (Lesartendivergenz „Hauptmerkmal“): Bei einem gemischten
     nicht-audiovisuellen elektronischen Dienst (wesentlicher urheberrechtlicher Inhaltsbestandteil,
@@ -400,15 +447,19 @@ theorem art4_abs4_mwst_befreiung_nur_fuer_buchst_b
     (lUrh : LesartHauptmerkmalUrheberrecht) :
     fallgruppeErfasstArt4Abs1 lUrh (.elektronischeDienstleistung .keineUrheberrechtsinhalte true) = .nein ∧
     fallgruppeErfasstArt4Abs1 lUrh (.elektronischeDienstleistung .keineUrheberrechtsinhalte false) = .ja ∧
-    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf true false false) = .ja ∧
+    fallgruppeErfasstArt4Abs1 lUrh (.warenkauf true false false false) = .ja ∧
     fallgruppeErfasstArt4Abs1 lUrh (.physischeDienstleistung true true) = .ja := by
   simp [fallgruppeErfasstArt4Abs1, istUrheberrechtHauptmerkmalArt4Abs1b]
 
-/-- **System-Spaltung Art. 3 Abs. 1 vs. Art. 4 Abs. 1 Buchst. b bei nicht-audiovisuellen
-    Urheberrechtsdiensten (z. B. E-Book-Shop oder Online-Spiele-Store):**
+/-- **System-Spaltung Art. 3 Abs. 1 vs. Art. 4 Abs. 1 Buchst. b vs. Art. 1 Abs. 7 bei
+    nicht-audiovisuellen Urheberrechtsdiensten (z. B. E-Book-Shop oder Online-Spiele-Store):**
     Der Anbieter darf den Zugang eines Kunden aus einem anderen Mitgliedstaat zu seiner Website
-    nach **Art. 3 Abs. 1 nicht sperren** (`.ja`), darf ihm aber beim Kauf nach **Art. 4 Abs. 1
-    Buchst. b** den Zugang zum E-Book verweigern oder abweichende AGB anwenden (`.nein`)! -/
+    nach **Art. 3 Abs. 1 nicht sperren** (`.ja`), während das spezielle AGB-Verbot des **Art. 4
+    Abs. 1 Buchst. b** für den urheberrechtlich geprägten elektronischen Dienst nicht greift
+    (`.nein`). Dies begründet **keine** unbedingte Verweigerungsfreiheit: Art. 5
+    (Zahlungsdiskriminierungsverbot, vgl. `ZahlungUndPassivverkauf.lean`) gilt fort, und über
+    **Art. 1 Abs. 7** bleibt **Art. 20 Abs. 2 RL 2006/123/EG** als Auffangmaßstab anwendbar
+    (objektive Rechtfertigung erforderlich → `.offen`). -/
 theorem spaltung_art3_vs_art4_urheberrecht_elektronisch
     (lB2B : LesartB2BDualPurpose) (lUrh : LesartHauptmerkmalUrheberrecht)
     (mKunde : Mitgliedstaat) (sitzAnbieter : Staat) :
@@ -438,25 +489,30 @@ theorem spaltung_art3_vs_art4_urheberrecht_elektronisch
         gesetzlichesVerkaufsverbot := some false
         verpflichtendeBuchpreisbindung := some false }
     zugangsmassnahmeVerbotenArt3 lB2B zugang = .ja ∧
-    ungleichbehandlungVerbotenArt4 lB2B lUrh kauf = .nein := by
-  simp [zugangsmassnahmeVerbotenArt3, ungleichbehandlungVerbotenArt4, verordnungAnwendbar,
+    ungleichbehandlungVerbotenArt4 lB2B lUrh kauf = .nein ∧
+    auffangpruefungArt1Abs7DienstleistungsRL g (ungleichbehandlungVerbotenArt4 lB2B lUrh kauf) = .offen := by
+  simp [zugangsmassnahmeVerbotenArt3, ungleichbehandlungVerbotenArt4,
+    auffangpruefungArt1Abs7DienstleistungsRL, ergebnisUnd, verordnungAnwendbar,
     stichtagGeltungArt11Abs1, taetigkeitAusgeschlossen, istKundeArt2Nr13,
     kundeTerritorialBerechtigt, Staat.istEU, fallgruppeErfasstArt4Abs1,
     istUrheberrechtHauptmerkmalArt4Abs1b]
 
-/-- Art. 4 Abs. 2: Unterschiedliche Nettoverkaufspreise auf länderspezifischen Websites (z. B.
-    100,00 EUR auf `.de` vs. 129,00 EUR auf `.fr`) sind zulässig, solange beide Angebote jedem
-    EU-Kunden diskriminierungsfrei offenstehen; ohne diskriminierungsfreien Zugang unzulässig. -/
+/-- Art. 4 Abs. 2 (**definitional-strukturelles Modell-Lemma**): Unterschiedliche
+    Nettoverkaufspreise auf länderspezifischen Websites (z. B. 100,00 EUR auf `.de` vs. 129,00 EUR
+    auf `.fr`) schließen die Zulässigkeit nach `preisDifferenzierungZulaessigArt4Abs2` nicht aus,
+    solange beide Angebote jedem EU-Kunden diskriminierungsfrei offenstehen; ohne
+    diskriminierungsfreien Zugang ist die Differenzierung unzulässig. -/
 theorem art4_abs2_preisdifferenzierung_ohne_preisgleichheitspflicht
     (preisA preisB : Nat) :
     preisDifferenzierungZulaessigArt4Abs2 preisA preisB true = true ∧
     preisDifferenzierungZulaessigArt4Abs2 preisA preisB false = false := by
   simp [preisDifferenzierungZulaessigArt4Abs2]
 
-/-- Art. 4 Abs. 3: Die bloße Einhaltung des Verbots aus Art. 4 Abs. 1 löst ohne eigenständige
-    Rechtsgrundlage niemals eine Compliance- oder Informationspflicht im Kundenstaat aus. -/
+/-- Art. 4 Abs. 3 (**definitional-strukturelles Modell-Lemma**): Die bloße Einhaltung des Verbots
+    aus Art. 4 Abs. 1 löst ohne eigenständige Rechtsgrundlage niemals eine Compliance- oder
+    Informationspflicht im Mitgliedstaat des Kunden aus. -/
 theorem art4_abs3_keine_compliance_pflicht_allein_durch_art4 (einhaltung : Bool) :
-    ausserdeutscheCompliancePflichtDurchArt4Abs1 einhaltung (some false) = .nein := by
+    kundenstaatCompliancePflichtDurchArt4Abs1 einhaltung (some false) = .nein := by
   rfl
 
 /-- Art. 4 Abs. 5 UAbs. 2 (Buchpreisbindung): Nur eine gesetzliche *Verpflichtung* aus
@@ -475,7 +531,7 @@ theorem art4_abs5_buchpreisbindung_nur_bei_gesetzlicher_verpflichtung
         stichtag := 20260501 }
     let buchOhnePflicht : WarenUndDiensteAnfrage :=
       { geltung := g
-        fallgruppe := .warenkauf true false true
+        fallgruppe := .warenkauf true false true false
         allgemeineGeschaeftsbedingungen := true
         unterschiedlicheBedingungenAngewendet := true
         grundIstKundenherkunft := true
@@ -485,9 +541,35 @@ theorem art4_abs5_buchpreisbindung_nur_bei_gesetzlicher_verpflichtung
       { buchOhnePflicht with verpflichtendeBuchpreisbindung := some true }
     ungleichbehandlungVerbotenArt4 lB2B lUrh buchOhnePflicht = .ja ∧
     ungleichbehandlungVerbotenArt4 lB2B lUrh buchMitPflicht = .nein := by
-  simp [ungleichbehandlungVerbotenArt4, verordnungAnwendbar, stichtagGeltungArt11Abs1,
+  simp [ungleichbehandlungVerbotenArt4, ergebnisUnd, verordnungAnwendbar, stichtagGeltungArt11Abs1,
     taetigkeitAusgeschlossen, istKundeArt2Nr13, kundeTerritorialBerechtigt, Staat.istEU,
     fallgruppeErfasstArt4Abs1]
+
+/-- Art. 4 Abs. 5 bei `.offen`-Anwendbarkeit: Selbst wenn die Verordnungsgeltung ungeklärt
+    (`.offen`) ist, führen ein gesetzliches Verkaufsverbot (Abs. 5 UAbs. 1) oder eine
+    verpflichtende Buchpreisbindung (Abs. 5 UAbs. 2) vorrangig zu `.nein` statt `.offen`. -/
+theorem art4_offen_geltung_definitive_ausschluesse_bleiben_nein
+    (lB2B : LesartB2BDualPurpose) (lUrh : LesartHauptmerkmalUrheberrecht)
+    (g : GeltungsAnfrage) (hOffen : verordnungAnwendbar lB2B g = .offen) :
+    let verkaufsverbot : WarenUndDiensteAnfrage :=
+      { geltung := g
+        fallgruppe := .warenkauf true false false false
+        allgemeineGeschaeftsbedingungen := true
+        unterschiedlicheBedingungenAngewendet := true
+        grundIstKundenherkunft := true
+        gesetzlichesVerkaufsverbot := some true
+        verpflichtendeBuchpreisbindung := some false }
+    let buchpreisbindung : WarenUndDiensteAnfrage :=
+      { geltung := g
+        fallgruppe := .warenkauf true false true false
+        allgemeineGeschaeftsbedingungen := true
+        unterschiedlicheBedingungenAngewendet := true
+        grundIstKundenherkunft := true
+        gesetzlichesVerkaufsverbot := none
+        verpflichtendeBuchpreisbindung := some true }
+    ungleichbehandlungVerbotenArt4 lB2B lUrh verkaufsverbot = .nein ∧
+    ungleichbehandlungVerbotenArt4 lB2B lUrh buchpreisbindung = .nein := by
+  simp [ungleichbehandlungVerbotenArt4, ergebnisUnd, fallgruppeErfasstArt4Abs1, hOffen]
 
 /-- Nicht-Leerheit: Physische Dienstleistung nach Art. 4 Abs. 1 Buchst. c (Freizeitpark in FR
     verlangt Aufpreis von belgischem Kunden) ist verboten (`.ja`); Dienstleistung an einem
