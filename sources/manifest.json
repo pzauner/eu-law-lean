@@ -35,6 +35,15 @@
       "rawSha256": "6df8ce92d6f6ce95ad7f8fa6705644d02c53336866dea61501369cb53f156bc4",
       "resolved": "http://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32022R2065"
+    },
+    "32024L1799": {
+      "extractLines": 462,
+      "extractSha256": "18c3f5d9be55f3da9bd0c32925c2659436d1255bd34c3fe28eb6457e19e83206",
+      "fetched": "2026-12-10T13:07:25Z",
+      "language": "de",
+      "rawSha256": "6a5bf4cc01a20c0d50910a7e3523084d45403e2d8d2aa9b9bef41ed7ba67c557",
+      "resolved": "http://publications.europa.eu/resource/cellar/c106003f-3e56-11ef-ab8f-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32024L1799"
     }
   }
 }

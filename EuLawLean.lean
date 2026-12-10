@@ -21,3 +21,5 @@ import EuLawLean.DSA.Kleinunternehmen
 import EuLawLean.DSA.Pflichten
 import EuLawLean.DSA.Beschwerde
 import EuLawLean.DSA.Sanktionen
+import EuLawLean.RechtAufReparatur.Reparaturpflicht
+import EuLawLean.RechtAufReparatur.FormularUndPlattform
