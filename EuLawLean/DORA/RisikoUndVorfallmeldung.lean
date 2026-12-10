@@ -16,16 +16,19 @@ Berichtigungsgeschichte (Erstfassung `32022R2554` vs. konsolidierte Fassung `020
   Kommunikationsstrategie dargelegt wird.“
 
 Modelliert:
-* **Art. 5 und Art. 6**: Governance-Pflichten und Letztverantwortung des Leitungsorgans (Art. 5
-  Abs. 2), aktive Fortbildungspflicht (Art. 5 Abs. 4), Überwachungsfunktion für IKT-Drittparteien
-  (Art. 5 Abs. 3 — befreit für Kleinstunternehmen und Art.-16-Institute), unabhängige
-  Kontrollfunktion nach dem Drei-Verteidigungslinien-Modell (Art. 6 Abs. 4 — befreit für
-  Kleinstunternehmen und Art.-16-Institute), interne IKT-Revision (Art. 6 Abs. 6 — befreit für
+* **Art. 5 und Art. 6 sowie Art. 16 Abs. 2**: Governance-Pflichten und Letztverantwortung des
+  Leitungsorgans (Art. 5 Abs. 2), aktive Fortbildungspflicht (Art. 5 Abs. 4), Überwachungsfunktion
+  für IKT-Drittparteien (Art. 5 Abs. 3 — befreit für Kleinstunternehmen und Art.-16-Institute),
+  unabhängige Kontrollfunktion nach dem Drei-Verteidigungslinien-Modell (Art. 6 Abs. 4 — befreit
+  für Kleinstunternehmen und Art.-16-Institute), interne IKT-Revision (Art. 6 Abs. 6 — befreit für
   Kleinstunternehmen und Art.-16-Institute), **Überprüfungszyklus des IKT-Risikomanagementrahmens**
-  (Art. 6 Abs. 5: mindestens einmal jährlich für reguläre Finanzunternehmen vs. „regelmäßig“ für
-  Kleinstunternehmen und Art.-16-Institute, jeweils zwingend anlassbezogen bei schwerwiegendem
-  IKT-Vorfall) sowie Auslagerung der Konformitätsüberprüfung bei voller Eigenverantwortung
-  (Art. 6 Abs. 10).
+  in präziser Trennung zwischen **Art. 6 Abs. 5** (Vollrahmen: mindestens einmal jährlich bzw. bei
+  Kleinstunternehmen „regelmäßig“, jeweils zuzüglich der eigenständigen Auslöser schwerwiegender
+  IKT-Vorfall **und** aufsichtsrechtliche Anweisungen oder Test- und Audit-Feststellungen) und **Art. 16
+  Abs. 2** (vereinfachter Rahmen: „regelmäßig“ und bei schwerwiegendem IKT-Vorfall — wobei
+  „entsprechend den aufsichtsrechtlichen Anweisungen“ eine *Modalität* der Überprüfung ist, kein
+  eigenständiger dritter Auslöser) sowie Auslagerung der Konformitätsüberprüfung bei voller
+  Eigenverantwortung (Art. 6 Abs. 10).
 * **Art. 17 und Art. 18**: Pflicht zur Erfassung aller IKT-bezogenen Vorfälle und erheblichen
   Cyberbedrohungen (Art. 17 Abs. 2), alle **6 gesetzlichen Klassifizierungskriterien** des Art. 18
   Abs. 1 Buchst. a–f einschließlich der geografischen Schwelle „mehr als zwei Mitgliedstaaten“
@@ -56,9 +59,14 @@ Modelliert:
 
 Nicht modelliert:
 * Quantitative Schwellenwerte und genaue Stunden- und Tagesfristen aus den nachgelagerten RTS/ITS der
-  Kommission (Delegierte VO (EU) 2024/1772 und (EU) 2025/301 nach Art. 18 Abs. 3 und Art. 20): Sie
-  werden als explizite `Option`-Parameter übergeben, damit das Modell ehrlich zwischen Level-1-Norm
-  und Sekundärrecht trennt.
+  Kommission (Delegierte VO (EU) 2024/1772 und **Delegierte VO (EU) 2025/301** nach Art. 18 Abs. 3
+  und Art. 20): Sie werden als explizite `Option`-Parameter übergeben, damit das Modell ehrlich
+  zwischen Level-1-Norm und Sekundärrecht trennt. Externer Sekundärrechts-Hinweis (ohne
+  Primärrechts-Zitat): Die RTS **(EU) 2025/301** legen für die Erstmeldung ein doppeltes
+  Fristmodell von **4 Stunden ab Klassifizierung** als schwerwiegender Vorfall, spätestens jedoch
+  **24 Stunden ab Kenntnisnahme** fest (sowie 72 Stunden für die Zwischenmeldung und 1 Monat für
+  die Abschlussmeldung) — im Kontrast zu den festen Primärrechtsfristen in NIS-2 Art. 23 Abs. 4
+  (24h/72h ab Kenntnisnahme) und DSGVO Art. 33 Abs. 1 (72h ab Kenntnisnahme).
 * Detailpflichten der Art. 7–14 (IKT-Systeme, Identifizierung, Schutz, Erkennung,
   Geschäftsfortführung, Backup, Lernen/Weiterentwicklung, Kommunikationspläne) sowie
   behördeninterne Weiterleitungs- und Bewertungsketten in Art. 19 Abs. 6–8.
@@ -198,7 +206,7 @@ def art20_a_kohaerenz : Zitat := zitat "02022R2554-20221227" "Art. 20 Buchst. a"
   zutreffend — eine Begründung vor, wenn sie von den im Rahmen jener Richtlinie verfolgten \
   Ansätzen abweichen;"
 
-def art21_1_3 : Zitat := zitat "02022R2554-20221227" "Art. 21 Abs. 1, 3"
+def art21_1_satz1 : Zitat := zitat "02022R2554-20221227" "Art. 21 Abs. 1 Satz 1"
   "Die ESA erstellen über den Gemeinsamen Ausschuss und in Abstimmung mit der EZB und der ENISA \
   einen gemeinsamen Bericht, in dem sie die Durchführbarkeit einer weiteren Zentralisierung der \
   Meldung von Vorfällen durch die Einrichtung einer einheitlichen EU-Plattform für die Meldung \
@@ -245,7 +253,7 @@ def dsgvo_art33_1 : Zitat := zitat "02016R0679-20160504" "Art. 33 Abs. 1"
   personenbezogener Daten voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten \
   natürlicher Personen führt."
 
-def nis2_art23_4_a_b : Zitat := zitat "32022L2555" "Art. 23 Abs. 4 Buchst. a–b"
+def nis2_art23_4_a : Zitat := zitat "32022L2555" "Art. 23 Abs. 4 Buchst. a"
   "unverzüglich, in jedem Fall aber innerhalb von 24 Stunden nach Kenntnisnahme des erheblichen \
   Sicherheitsvorfalls, eine Frühwarnung"
 
@@ -254,67 +262,91 @@ def nis2_art23_4_a_b : Zitat := zitat "32022L2555" "Art. 23 Abs. 4 Buchst. a–b
 /-- Prüft, ob das Finanzunternehmen eine eigene Überwachungsfunktion für IKT-Drittparteien
     (Art. 5 Abs. 3), eine unabhängige Kontrollfunktion (Art. 6 Abs. 4) und eine interne
     IKT-Revision (Art. 6 Abs. 6) einrichten muss.
-    * Nur bei regulärem Vollrahmen (`vollrahmenArt5Bis15`) zwingend `.ja`.
-    * Bei Kleinstunternehmen (`vollrahmenMitKleinstprivilegien`) und vereinfachtem Rahmen
-      (`vereinfachterRahmenArt16`) ausdrücklich `.nein`! -/
-def benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 : RisikomanagementRegime → Ergebnis
-  | .vollrahmenArt5Bis15 => .ja
-  | .vollrahmenMitKleinstprivilegien => .nein
-  | .vereinfachterRahmenArt16 => .nein
-  | .nichtAnwendbar => .nein
-  | .offen => .offen
+    * Erforderlich nur, wenn Kapitel II gilt UND weder der vereinfachte Rahmen (Art. 16 Abs. 1
+      UAbs. 1) noch die Kleinstunternehmenseigenschaft (Art. 3 Nr. 60) vorliegt.
+    * Trifft mindestens eine der beiden Befreiungen zu, gilt eindeutig `.nein`. -/
+def benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6
+    (e : RisikomanagementEinordnung) : Ergebnis :=
+  ergebnisUnd e.kapitelIIAnwendbar
+    (ergebnisUnd (ergebnisNicht e.vereinfachterRahmenArt16)
+      (ergebnisNicht e.istKleinstunternehmen))
 
 /-- Sachverhalt zur Prüfung des Überprüfungszyklus des IKT-Risikomanagementrahmens
-    (Art. 6 Abs. 5 und Art. 16 Abs. 2). -/
+    (Art. 6 Abs. 5 für den Vollrahmen und Art. 16 Abs. 2 für den vereinfachten Rahmen). -/
 structure UeberpruefungsSachverhalt where
-  regime : RisikomanagementRegime
+  einordnung : RisikomanagementEinordnung
   /-- Verstrichene Zeit seit der letzten dokumentierten Überprüfung des Rahmens. -/
   fristSeitLetzterUeberpruefung : VerstricheneFrist
-  /-- Ist seit der letzten Überprüfung ein schwerwiegender IKT-bezogener Vorfall aufgetreten? -/
+  /-- Art. 6 Abs. 5 und Art. 16 Abs. 2: Ist seit der letzten Überprüfung ein schwerwiegender
+      IKT-bezogener Vorfall aufgetreten? -/
   schwerwiegenderVorfallAufgetreten : Option Bool
-  /-- Liegt eine aufsichtsrechtliche Anweisung oder Feststellung aus Tests bzw. Audits vor? -/
-  aufsichtlicheAnweisungOderTestfeststellung : Option Bool
-  /-- Ist eine noch nicht erfolgte Überprüfung bereits dokumentiert und nachgeholt worden? -/
+  /-- Art. 6 Abs. 5 (nur Vollrahmen): Liegt eine aufsichtsrechtliche Anweisung oder eine
+      Feststellung aus einschlägigen Tests bzw. Auditverfahren als eigenständiger Anlass vor? -/
+  aufsichtlicheAnweisungOderTestfeststellungArt6Abs5 : Option Bool
+  /-- Ist eine anlassbezogene Überprüfung bereits dokumentiert und durchgeführt worden? -/
   anlassbezogeneUeberpruefungDurchgefuehrt : Option Bool
+  /-- Art. 16 Abs. 2 (Modalität des vereinfachten Rahmens): Entspricht die Dokumentation und
+      Überprüfung etwaigen aufsichtsrechtlichen Anweisungen („entsprechend den aufsichtsrechtlichen
+      Anweisungen“)? -/
+  entsprichtAufsichtlichenAnweisungenArt16Abs2 : Option Bool
 deriving DecidableEq, Repr
 
 /-- Prüft, ob die Überprüfungspflicht des IKT-Risikomanagementrahmens (Art. 6 Abs. 5 bzw. Art. 16
     Abs. 2) aktuell eingehalten ist.
-    * Reguläre Finanzunternehmen (`vollrahmenArt5Bis15`): harte Obergrenze von **12 Monaten**
-      („mindestens einmal jährlich“), zusätzlich anlassbezogene Pflicht bei schwerwiegendem Vorfall
-      oder aufsichtlicher Anweisung bzw. Testfeststellung.
-    * Kleinstunternehmen (`vollrahmenMitKleinstprivilegien`) und Art.-16-Institute
-      (`vereinfachterRahmenArt16`): keine starre Jahresgrenze („regelmäßig“ → `.offen` ohne
-      Anlass), aber ebenfalls zwingende anlassbezogene Überprüfung bei schwerwiegendem Vorfall! -/
+    * **Vollrahmen (Art. 6 Abs. 5)**:
+      - Reguläre Finanzunternehmen (`istKleinstunternehmen = .nein`): harte Obergrenze von **12 Monaten**
+        („mindestens einmal jährlich“), zusätzlich eigenständige anlassbezogene Pflicht bei
+        schwerwiegendem Vorfall **oder** nach aufsichtsrechtlichen Anweisungen bzw. Test- oder Audit-Feststellungen.
+      - Kleinstunternehmen (`istKleinstunternehmen = .ja`): keine starre Jahresgrenze („regelmäßig“
+        → `.offen` ohne verletzten Anlass), aber dieselben anlassbezogenen Pflichten nach Art. 6 Abs. 5.
+    * **Vereinfachter Rahmen (Art. 16 Abs. 2)**:
+      - Überprüfung „regelmäßig“ und bei Auftreten schwerwiegender IKT-bezogener Vorfälle
+        **entsprechend den aufsichtsrechtlichen Anweisungen**: Letzteres ist eine *Modalität*
+        (Maßgabe für die Art und Weise der Dokumentation/Überprüfung), **kein** eigenständiger
+        dritter Auslöser neben der regelmäßigen und der vorfallbezogenen Überprüfung! -/
 def ueberpruefungIktRahmenEingehalten (u : UeberpruefungsSachverhalt) : Ergebnis :=
-  let anlassVorhanden :=
-    ergebnisOder (vonOption u.schwerwiegenderVorfallAufgetreten)
-      (vonOption u.aufsichtlicheAnweisungOderTestfeststellung)
-  let anlassErfuellt : Ergebnis :=
-    match anlassVorhanden with
+  let anlassErfuelltFuer (anlass : Ergebnis) : Ergebnis :=
+    match anlass with
     | .nein => .ja
     | .ja => vonOption u.anlassbezogeneUeberpruefungDurchgefuehrt
     | .offen =>
       match u.anlassbezogeneUeberpruefungDurchgefuehrt with
       | some true => .ja
       | _ => .offen
-  match u.regime with
-  | .nichtAnwendbar => .ja
+  match u.einordnung.kapitelIIAnwendbar with
+  | .nein => .ja
   | .offen => .offen
-  | .vollrahmenArt5Bis15 =>
-    let jahresFristOk := vonBool (innerhalbMonate u.fristSeitLetzterUeberpruefung 12)
-    ergebnisUnd jahresFristOk anlassErfuellt
-  | .vollrahmenMitKleinstprivilegien | .vereinfachterRahmenArt16 =>
-    -- „regelmäßig“ ist unbestimmt: keine Verletzung allein durch > 12 Monate, aber bei
-    -- fehlender anlassbezogener Überprüfung eindeutig `.nein`, sonst ehrlich `.offen`.
-    match anlassErfuellt with
-    | .nein => .nein
-    | _ => .offen
-
-/-- Prüft, ob bei Auslagerung der Konformitätsüberprüfung (Art. 6 Abs. 10) das Finanzunternehmen
-    weiterhin uneingeschränkt verantwortlich bleibt. -/
-def eigenverantwortungBeiAuslagerungArt6Abs10 (_ausgelagertAnExternenOderGruppe : Bool) : Bool :=
-  true
+  | .ja =>
+    match u.einordnung.vereinfachterRahmenArt16 with
+    | .ja =>
+      -- Art. 16 Abs. 2: Auslöser sind nur regelmäßige Überprüfung (unbestimmt) und schwerwiegender
+      -- Vorfall; „entsprechend den aufsichtsrechtlichen Anweisungen“ wirkt als Modalität.
+      let vorfallOk := anlassErfuelltFuer (vonOption u.schwerwiegenderVorfallAufgetreten)
+      let modalitaetOk := vonOption u.entsprichtAufsichtlichenAnweisungenArt16Abs2
+      match ergebnisUnd vorfallOk modalitaetOk with
+      | .nein => .nein
+      | _ => .offen
+    | .nein =>
+      -- Art. 6 Abs. 5: Schwerwiegender Vorfall ODER aufsichtsrechtliche Anweisung/Test-/Audit-Feststellung
+      -- als eigenständige Auslöser.
+      let anlassArt6 :=
+        ergebnisOder (vonOption u.schwerwiegenderVorfallAufgetreten)
+          (vonOption u.aufsichtlicheAnweisungOderTestfeststellungArt6Abs5)
+      let anlassArt6Ok := anlassErfuelltFuer anlassArt6
+      match u.einordnung.istKleinstunternehmen with
+      | .nein =>
+        let jahresFristOk := vonBool (innerhalbMonate u.fristSeitLetzterUeberpruefung 12)
+        ergebnisUnd jahresFristOk anlassArt6Ok
+      | .ja | .offen =>
+        match anlassArt6Ok with
+        | .nein => .nein
+        | _ => .offen
+    | .offen =>
+      -- Ungeklärt, ob Art. 6 Abs. 5 oder Art. 16 Abs. 2 gilt: Ein schwerwiegender Vorfall ohne
+      -- nachgeholte Überprüfung verletzt beide Normen (`.nein`), sonst ehrlich `.offen`.
+      match anlassErfuelltFuer (vonOption u.schwerwiegenderVorfallAufgetreten) with
+      | .nein => .nein
+      | _ => .offen
 
 /-! ## Klassifizierung von IKT-Vorfällen und Cyberbedrohungen (Art. 17–18, Art. 23) -/
 
@@ -494,7 +526,11 @@ def meldeStufeAusgeloestArt19Abs4 (m : MeldeStufenSachverhalt) : Ergebnis :=
 
 /-- Prüft die Fristeinhaltung einer Meldestufe nach Art. 19 Abs. 4 i. V. m. Art. 20 Buchst. a Ziff. ii.
     Da DORA im Primärrecht keine festen Stundenwerte festlegt, liefert `rtsFristStunden = none`
-    ehrlich `.offen`. -/
+    ehrlich `.offen`.
+    Externer Sekundärrechts-Hinweis: Die Delegierte VO (EU) 2025/301 (RTS zu Art. 20 Buchst. a
+    Ziff. ii) sieht für die Erstmeldung 4 Stunden ab Klassifizierung, spätestens jedoch 24 Stunden
+    ab Kenntnisnahme vor (sowie 72 Stunden für die Zwischenmeldung und 1 Monat für die
+    Abschlussmeldung). -/
 def meldeFristEingehaltenArt19Abs4 (m : MeldeStufenSachverhalt) : Ergebnis :=
   match m.rtsFristStunden with
   | none => .offen
@@ -529,18 +565,16 @@ def bestimmeMeldeEmpfaengerArt19 (v : VorfallSachverhalt) : MeldeEmpfaengerArt19
   | some true, some true => .ezbWeiterleitungUndDoppelmeldungNis2
   | _, _ => .offen
 
-/-- Zulässigkeit der Auslagerung von Meldepflichten an einen Drittdienstleister nach Art. 19 Abs. 5. -/
+/-- Zulässigkeit der Auslagerung von Meldepflichten an einen Drittdienstleister nach Art. 19 Abs. 5.
+    Hinweis zu Art. 19 Abs. 5 Satz 2 und Art. 22 Abs. 1 Satz 2 (Zitate `art19_5`, `art22_1_satz2`):
+    Unabhängig von einer Auslagerung oder aufsichtlichen Rückmeldung bleibt das Finanzunternehmen in
+    vollem Umfang für die Erfüllung der Meldepflichten verantwortlich (s. Invarianzsatz
+    `auslagerung_aendert_meldepflicht_nicht`). -/
 def meldeAuslagerungZulaessigArt19Abs5 (v : VorfallSachverhalt) : Ergebnis :=
   if v.meldepflichtAusgelagert then
     vonOption v.auslagerungSektorrechtlichZulaessig
   else
     .ja
-
-/-- Volle Eigenverantwortung des Finanzunternehmens trotz Auslagerung der Meldepflicht (Art. 19
-    Abs. 5 Satz 2) und trotz aufsichtlicher Rückmeldung (Art. 22 Abs. 1 Satz 2). -/
-def eigenverantwortungMeldungBleibtBeimFinanzunternehmen
-    (_ausgelagert : Bool) (_aufsichtlicheRueckmeldungErhalten : Bool) : Bool :=
-  true
 
 /-! ## Parallele Meldepflicht nach DSGVO Art. 33, EU-Plattform Art. 21 und Informationsaustausch Art. 45 -/
 
@@ -580,28 +614,60 @@ def informationsaustauschVollKonformArt45 (s : InformationsaustauschSachverhaltA
 /-! ## Grenzfälle, Beispiele und strukturelle Sätze -/
 
 theorem kleinstunternehmen_und_art16_ohne_strukturfunktionen_art5_6 :
-    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 .vollrahmenArt5Bis15 = .ja ∧
-    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 .vollrahmenMitKleinstprivilegien = .nein ∧
-    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 .vereinfachterRahmenArt16 = .nein :=
-  ⟨rfl, rfl, rfl⟩
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
+    let art16Gross : RisikomanagementEinordnung := ⟨.ja, .ja, .nein⟩
+    let art16UndKleinst : RisikomanagementEinordnung := ⟨.ja, .ja, .ja⟩
+    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 voll = .ja ∧
+    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 kleinst = .nein ∧
+    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 art16Gross = .nein ∧
+    benoetigtStrukturfunktionenArt5Abs3UndArt6Abs4_6 art16UndKleinst = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Überprüfungszyklus Art. 6 Abs. 5: Reguläres Finanzunternehmen überschreitet mit `(12, 1)` die
     Jahresfrist (`nein`), mit `(12, 0)` eingehalten (`ja`); Kleinstunternehmen bleibt bei `(15, 0)`
     ohne Anlass wegen „regelmäßig“ ehrlich `.offen`, verletzt aber bei schwerwiegendem Vorfall ohne
     anlassbezogene Überprüfung eindeutig die Pflicht (`.nein`). -/
 theorem ueberpruefungszyklus_art6_abs5_grenzen :
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
     let regOk : UeberpruefungsSachverhalt :=
-      ⟨.vollrahmenArt5Bis15, ⟨12, 0⟩, some false, some false, some false⟩
+      ⟨voll, ⟨12, 0⟩, some false, some false, some false, none⟩
     let regVerspaetet : UeberpruefungsSachverhalt :=
-      ⟨.vollrahmenArt5Bis15, ⟨12, 1⟩, some false, some false, some false⟩
+      ⟨voll, ⟨12, 1⟩, some false, some false, some false, none⟩
     let kleinstOhneAnlass : UeberpruefungsSachverhalt :=
-      ⟨.vollrahmenMitKleinstprivilegien, ⟨15, 0⟩, some false, some false, some false⟩
+      ⟨kleinst, ⟨15, 0⟩, some false, some false, some false, none⟩
     let kleinstNachVorfallOhnePruefung : UeberpruefungsSachverhalt :=
-      ⟨.vollrahmenMitKleinstprivilegien, ⟨3, 0⟩, some true, some false, some false⟩
+      ⟨kleinst, ⟨3, 0⟩, some true, some false, some false, none⟩
     ueberpruefungIktRahmenEingehalten regOk = .ja ∧
     ueberpruefungIktRahmenEingehalten regVerspaetet = .nein ∧
     ueberpruefungIktRahmenEingehalten kleinstOhneAnlass = .offen ∧
     ueberpruefungIktRahmenEingehalten kleinstNachVorfallOhnePruefung = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Abgrenzung Art. 6 Abs. 5 vs. Art. 16 Abs. 2 („entsprechend den aufsichtsrechtlichen Anweisungen“):
+    * Im Vollrahmen (Art. 6 Abs. 5) bildet eine aufsichtsrechtliche Anweisung oder
+      Test- oder Audit-Feststellung einen eigenständigen Überprüfungsanlass (ohne Durchführung → `.nein`).
+    * Im vereinfachten Rahmen (Art. 16 Abs. 2) wirkt „entsprechend den aufsichtsrechtlichen
+      Anweisungen“ als *Modalität* der regelmäßigen bzw. vorfallbezogenen Überprüfung: Ein Verstoß
+      gegen diese Modalität (`entsprichtAufsichtlichenAnweisungenArt16Abs2 = some false`) führt zu
+      `.nein`, während ein bloßes Art.-6-Abs.-5-Anlassmerkmal ohne Vorfall und bei gewahrter
+      Modalität keinen eigenständigen Verstoß nach Art. 16 Abs. 2 begründet (`.offen`). -/
+theorem art16_abs2_aufsichtsanweisung_modalitaet_kein_trigger :
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let art16 : RisikomanagementEinordnung := ⟨.ja, .ja, .nein⟩
+    let vollNurTestfeststellung : UeberpruefungsSachverhalt :=
+      ⟨voll, ⟨6, 0⟩, some false, some true, some false, some true⟩
+    let art16NurTestfeststellungModalitaetOk : UeberpruefungsSachverhalt :=
+      ⟨art16, ⟨6, 0⟩, some false, some true, some false, some true⟩
+    let art16ModalitaetVerletzt : UeberpruefungsSachverhalt :=
+      ⟨art16, ⟨6, 0⟩, some false, some false, some false, some false⟩
+    let art16NachVorfallOhnePruefung : UeberpruefungsSachverhalt :=
+      ⟨art16, ⟨6, 0⟩, some true, some false, some false, some true⟩
+    ueberpruefungIktRahmenEingehalten vollNurTestfeststellung = .nein ∧
+    ueberpruefungIktRahmenEingehalten art16NurTestfeststellungModalitaetOk = .offen ∧
+    ueberpruefungIktRahmenEingehalten art16ModalitaetVerletzt = .nein ∧
+    ueberpruefungIktRahmenEingehalten art16NachVorfallOhnePruefung = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Geografische Schwelle Art. 18 Abs. 1 Buchst. c: genau 2 Mitgliedstaaten genügen nicht (`false`),
@@ -667,11 +733,24 @@ theorem level1_art19_abs4_ohne_rts_frist_stets_offen
     meldeFristEingehaltenArt19Abs4 m = .offen := by
   simp [meldeFristEingehaltenArt19Abs4, h]
 
-/-- Auslagerung der Meldepflicht nach Art. 19 Abs. 5 entlässt das Finanzunternehmen niemals aus
-    seiner vollen Eigenverantwortung. -/
-theorem melde_auslagerung_aendert_eigenverantwortung_nicht
-    (ausgelagert rueckmeldung : Bool) :
-    eigenverantwortungMeldungBleibtBeimFinanzunternehmen ausgelagert rueckmeldung = true := rfl
+/-- Invarianz der Meldepflicht bei Auslagerung (Art. 19 Abs. 1 und Abs. 5): Ob ein Finanzunternehmen
+    seine Meldeprozesse an einen Drittdienstleister auslagert oder selbst ausführt, verändert weder
+    das Bestehen seiner zwingenden Meldepflicht (Art. 19 Abs. 1) noch seine Kundeninformationspflicht
+    (Art. 19 Abs. 3); zugleich bleibt die Auslagerung selbst nur bei sektorrechtlicher Zulässigkeit
+    statthaft (Art. 19 Abs. 5 Satz 1). -/
+theorem auslagerung_aendert_meldepflicht_nicht (v : VorfallSachverhalt) :
+    meldepflichtZwingendArt19Abs1 { v with meldepflichtAusgelagert := true } =
+      meldepflichtZwingendArt19Abs1 { v with meldepflichtAusgelagert := false } ∧
+    kundenInformationspflichtArt19Abs3 { v with meldepflichtAusgelagert := true } =
+      kundenInformationspflichtArt19Abs3 { v with meldepflichtAusgelagert := false } ∧
+    meldeAuslagerungZulaessigArt19Abs5
+      { v with meldepflichtAusgelagert := true, auslagerungSektorrechtlichZulaessig := some false } =
+      .nein := by
+  refine ⟨?_, ?_, rfl⟩
+  · cases v.ereignisArt <;> simp [meldepflichtZwingendArt19Abs1,
+      istSchwerwiegenderMeldepflichtigerVorfall]
+  · cases v.ereignisArt <;> simp [kundenInformationspflichtArt19Abs3,
+      istSchwerwiegenderMeldepflichtigerVorfall]
 
 /-- Art. 23 erstreckt Kapitel III auf nicht-IKT-bezogene zahlungsbezogene Vorfälle ausschließlich
     für Art.-2-Abs.-1-Buchst.-a–d-Institute (z. B. Zahlungsinstitut `.ja`, Wertpapierfirma `.nein`). -/

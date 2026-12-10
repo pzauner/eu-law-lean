@@ -11,10 +11,11 @@ Modelliert:
 * **Art. 24–27 (Testen der digitalen operationalen Resilienz)**:
   - Basistests (Art. 24–25): umfassendes Testprogramm und mindestens **jährliche** Prüfung aller
     IKT-Systeme zur Unterstützung kritischer oder wichtiger Funktionen (Art. 24 Abs. 6) für alle
-    Finanzunternehmen **außer Kleinstunternehmen**; für Kleinstunternehmen stattdessen
-    risikobasiert-strategische Tests ohne Jahreszwang (Art. 25 Abs. 3); zusätzliche
-    Schwachstellenbewertung vor Einsatz oder Wiedereinsatz für Zentralverwahrer und zentrale
-    Gegenparteien (Art. 25 Abs. 2).
+    Finanzunternehmen **außer Kleinstunternehmen** (entkoppelt von Art. 16: ein Art.-16-Institut,
+    das *zugleich* Kleinstunternehmen ist, behält die Befreiung von Art. 24 Abs. 1, 3–6 und fällt
+    unter Art. 25 Abs. 3!); für Kleinstunternehmen stattdessen risikobasiert-strategische Tests
+    ohne Jahreszwang (Art. 25 Abs. 3); zusätzliche Schwachstellenbewertung vor Einsatz oder
+    Wiedereinsatz für Zentralverwahrer und zentrale Gegenparteien (Art. 25 Abs. 2).
   - Bedrohungsorientierte Penetrationstests **TLPT** (Art. 26–27): gesetzlicher Ausschluss sowohl
     für **Kleinstunternehmen** als auch für **Art.-16-Abs.-1-UAbs.-1-Institute** (Art. 26 Abs. 1
     Satz 1); Pflicht nur für behördlich ermittelte Finanzunternehmen im Regelturnus von **mindestens
@@ -22,21 +23,29 @@ Modelliert:
     (ausschließlich externe Prüfer für bedeutende Kreditinstitute nach SSM; interne Prüfer sonst
     nur unter den drei kumulativen Voraussetzungen des Art. 27 Abs. 2 und mit externem Prüfer
     mindestens bei jedem dritten Test); gebündelte TLPT (Art. 26 Abs. 4) unter Beibehaltung der
-    vollen Eigenverantwortung (Art. 26 Abs. 3, Abs. 7 UAbs. 2); redaktioneller Fehlverweis in
-    Art. 26 Abs. 11 Buchst. a (`Absatz 8 Unterabsatz 2` statt `Unterabsatz 3`).
+    vollen Eigenverantwortung (Art. 26 Abs. 3, Abs. 7 UAbs. 2). Redaktioneller Hinweis zu **Art. 26
+    Abs. 11 Buchst. a**: Gemeinsamer Redaktionsfehler in **DE und EN** (`Absatz 8 Unterabsatz 2` /
+    *paragraph 8, second subparagraph* statt `Unterabsatz 3`, da Unterabsatz 2 allein die externe
+    Prüferpflicht bedeutender Kreditinstitute regelt und die Ermittlungskriterien in Unterabsatz 3
+    stehen; in der Praxis über die Delegierte Verordnung (EU) 2025/1190 auf Unterabsatz 3 aufgelöst).
 * **Art. 28–30 (IKT-Drittparteienrisiko und zwingende Vertragsbestandteile)**:
   - Unabdingbare volle Eigenverantwortung des Finanzunternehmens trotz Auslagerung (Art. 28 Abs. 1
     Buchst. a); Befreiung von der IKT-Drittparteienstrategie (Art. 28 Abs. 2) für Art.-16-Institute
-    und Kleinstunternehmen; Informationsregister für alle Finanzunternehmen mit Trennung kritischer
-    oder wichtiger Funktionen und jährlichem Behördenbericht (Art. 28 Abs. 3); redaktionelle
-    ITS-vs.-RTS-Unstimmigkeit in Art. 28 Abs. 9 UAbs. 1 Satz 2; vier zwingende Kündigungsrechte
-    (Art. 28 Abs. 7 Buchst. a–d); Ausstiegsstrategien ausschließlich bei kritischen oder wichtigen
-    Funktionen (Art. 28 Abs. 8).
+    und Kleinstunternehmen (rein deutscher Übersetzungsfehler „Finanzinstitute“ in Art. 28 Abs. 2
+    Satz 1 statt Legaldefinition „Finanzunternehmen“; englische Fassung korrekt „*Financial
+    entities*“); Informationsregister für alle Finanzunternehmen mit Trennung kritischer oder
+    wichtiger Funktionen und jährlichem Behördenbericht (Art. 28 Abs. 3); rein deutscher
+    Übersetzungsfehler in **Art. 28 Abs. 9 UAbs. 1 Satz 2** („Entwürfe technischer
+    Regulierungsstandards“ nach „Durchführungsstandards“ in Satz 1; englische Fassung durchgängig
+    „*draft implementing technical standards*“, erlassen als Durchführungsverordnung (EU) 2024/2956);
+    vier zwingende Kündigungsrechte (Art. 28 Abs. 7 Buchst. a–d); Ausstiegsstrategien ausschließlich
+    bei kritischen oder wichtigen Funktionen (Art. 28 Abs. 8).
   - Zwingende Vertragsbestandteile: **9 Basiselemente nach Art. 30 Abs. 2 Buchst. a–i** für alle
     IKT-Dienstleistungsverträge gegenüber **6 verschärften Pflichten nach Art. 30 Abs. 3 Buchst.
     a–f** bei Unterstützung kritischer oder wichtiger Funktionen, einschließlich des
     **Kleinstunternehmens-Privilegs in Art. 30 Abs. 3 UAbs. 2** zur Übertragung der Audit- und
-    Inspektionsrechte auf einen vom Drittdienstleister benannten unabhängigen Dritten.
+    Inspektionsrechte auf einen vom Drittdienstleister benannten unabhängigen Dritten (entkoppelt
+    von Art. 16: gilt auch für Art.-16-Institute, die zugleich Kleinstunternehmen sind).
 * **Art. 31–33, 35 und 42 (Kritische IKT-Drittdienstleister — CTPP — und Überwachungsrahmen)**:
   - Einstufung durch die ESA anhand der 4 Kriterien des Art. 31 Abs. 2 erst nach Erlass des
     delegierten Rechtsakts der Kommission (Art. 31 Abs. 6–7); die **4 gesetzlichen Ausnahmen des
@@ -48,27 +57,28 @@ Modelliert:
   - **Durchsetzungsasymmetrie und Zwangsgelddeckel (Art. 35 Abs. 1, 6–11 vs. Art. 42)**: Das
     tägliche Zwangsgeld der federführenden ESA (**bis zu 1 % des durchschnittlichen weltweiten
     Tagesumsatzes im Vorjahr**, für **höchstens 6 Monate**, erst nach mindestens **30
-    Kalendertagen** ab Mitteilung und vorheriger Anhörung — rechnerisch begrenzt auf maximal ca.
-    `0,504 %` des weltweiten Jahresumsatzes!) ist **ausschließlich** für Befugnisse nach Art. 35
-    Abs. 1 **Buchst. a, b oder c** (Auskunft, Untersuchung, Inspektion, Abhilfebericht) zulässig,
-    **nicht** für inhaltliche Empfehlungen nach **Buchst. d**! Dort greifen lediglich öffentliche
-    Bekanntmachung (Art. 42 Abs. 2) und als letztes Mittel die indirekte behördliche Anordnung an
-    die **Finanzunternehmen**, die CTPP-Verträge auszusetzen oder zu kündigen (Art. 42 Abs. 4, 6).
-* **Art. 50–52 und 54 (Verwaltungsrechtliche Sanktionen, Abhilfemaßnahmen und Strafrechtsvorbehalt)**:
-  - Mindestkatalog der Befugnisse nach Art. 50 Abs. 4 Buchst. a–e und Organverantwortlichkeit nach
-    nationalem Recht (Art. 50 Abs. 5); **völliges Fehlen harmonisierter EU-Bußgeldobergrenzen**
-    (weder Euro-Betrag noch Umsatzprozentsatz) für Finanzunternehmen in Art. 50–51 — markanter
-    Kontrast zu DSGVO Art. 83, AI Act Art. 99, CRA Art. 64 und DORA Art. 35 Abs. 8;
-    **mitgliedstaatlicher Strafrechts-Opt-out nach Art. 52 Abs. 1**, wonach Mitgliedstaaten auf
-    verwaltungsrechtliche Sanktionen und Abhilfemaßnahmen vollständig verzichten können; sowie die
-    **5-Jahres-Höchstdauer** für öffentliche Bekanntmachungen nach Art. 54 Abs. 6.
-
-Lesarten:
-* `LesartArt26Abs11Verweis` zum redaktionellen Fehlverweis in Art. 26 Abs. 11 Buchst. a
-  („die für die Zwecke der Anwendung von Absatz 8 Unterabsatz 2 herangezogenen Kriterien“ —
-  Unterabsatz 2 regelt allein die externe Prüferpflicht bedeutender Kreditinstitute; die
-  Ermittlungskriterien stehen in Unterabsatz 3): `wortlautUabs2Fehlverweis` vs.
-  `korrigiertAufUabs3Kriterien`.
+    Kalendertagen** ab Mitteilung und vorheriger Anhörung — rechnerisch bei regulärem
+    365-Tage-Geschäftsjahr und `≤ 184` Kalendertagen begrenzt auf höchstens `184/36500 ≈ 0,504 %`
+    des weltweiten Jahresumsatzes, bei inklusiver Tageszählung `185` Tage entsprechend `185/36500`)
+    ist **ausschließlich** für Befugnisse nach Art. 35 Abs. 1 **Buchst. a, b oder c** (Auskunft,
+    Untersuchung, Inspektion, Abhilfebericht) zulässig, **nicht** für inhaltliche Empfehlungen nach
+    **Buchst. d**! Dort greifen lediglich öffentliche Bekanntmachung (Art. 42 Abs. 2) und als
+    letztes Mittel die indirekte behördliche Anordnung an die **Finanzunternehmen**, die
+    CTPP-Verträge auszusetzen oder zu kündigen (Art. 42 Abs. 4, 6).
+* **Art. 50–52 und 54 (Verwaltungsrechtliche Sanktionen, Abhilfemaßnahmen und Verhältnis zum Strafrecht)**:
+  - **Art. 50 Abs. 3** verpflichtet die Mitgliedstaaten zwingend, wirksame, verhältnismäßige und
+    abschreckende verwaltungsrechtliche Sanktionen und Abhilfemaßnahmen für Verstöße festzulegen;
+    Mindestkatalog der Befugnisse nach Art. 50 Abs. 4 Buchst. a–e und Organverantwortlichkeit nach
+    nationalem Recht (Art. 50 Abs. 5). Anders als DSGVO Art. 83, AI Act Art. 99, CRA Art. 64 und
+    DORA Art. 35 Abs. 8 enthält DORA in Art. 50–51 keine harmonisierten Euro- oder
+    Umsatz-Bußgeldobergrenzen für Finanzunternehmen (ergänzend zu beachten: die DORA-Begleit-
+    **Richtlinie (EU) 2022/2556** zur Anpassung sektoraler Finanzmarktrichtlinien).
+  - **Art. 52 Abs. 1** ist **kein** genereller „Opt-out“ aus der Sanktionierung: Er erlaubt den
+    Mitgliedstaaten lediglich, für solche **einzelnen Verstöße**, die nach nationalem Recht
+    **strafrechtlichen Sanktionen unterliegen**, keine zusätzlichen verwaltungsrechtlichen
+    Sanktionen oder Abhilfemaßnahmen festzulegen (Vermeidung von Doppelbestrafung, keine
+    Sanktionslücke).
+  - **5-Jahres-Höchstdauer** für öffentliche Bekanntmachungen nach Art. 54 Abs. 6.
 
 Nicht modelliert:
 * Quantitative Schwellenwerte des delegierten Rechtsakts der Kommission nach Art. 31 Abs. 6
@@ -352,19 +362,33 @@ inductive TestRegimeKapitelIV where
   | offen
 deriving DecidableEq, Repr
 
-/-- Bestimmt das anwendbare Testregime nach Art. 24–26. -/
-def bestimmeTestRegime (regime : RisikomanagementRegime)
+/-- Bestimmt das anwendbare Testregime nach Art. 24–26 unter entkoppelter Prüfung von
+    `istKleinstunternehmen` (Art. 3 Nr. 60) und `vereinfachterRahmenArt16` (Art. 16 Abs. 1 UAbs. 1).
+    * Ein **Kleinstunternehmen** ist nach Art. 24 Abs. 1, 3–6, Art. 25 Abs. 3 und Art. 26 Abs. 1
+      stets vom umfassenden Testprogramm, von der jährlichen Testpflicht und von TLPT befreit —
+      **auch dann**, wenn es zugleich unter Art. 16 Abs. 1 UAbs. 1 fällt (z. B. kleine EbAV mit
+      50 Versorgungsanwärtern und `< 10` Beschäftigten, `≤ 2 Mio. EUR`).
+    * Ein **Art.-16-Institut**, das **kein** Kleinstunternehmen ist, unterliegt den Basistests nach
+      Art. 24–25 (inkl. jährlicher Pflicht nach Art. 24 Abs. 6), ist aber nach Art. 26 Abs. 1 Satz 1
+      gesetzlich von TLPT befreit. -/
+def bestimmeTestRegime (e : RisikomanagementEinordnung)
     (behoerdlichFuerTlptErmittelt : Option Bool) : TestRegimeKapitelIV :=
-  match regime with
-  | .nichtAnwendbar => .nichtAnwendbar
+  match e.kapitelIIAnwendbar with
+  | .nein => .nichtAnwendbar
   | .offen => .offen
-  | .vollrahmenMitKleinstprivilegien => .kleinstunternehmenRisikobasiertArt25Abs3
-  | .vereinfachterRahmenArt16 => .basisTestsOhneTlptPflicht
-  | .vollrahmenArt5Bis15 =>
-    match behoerdlichFuerTlptErmittelt with
-    | some true => .basisTestsUndTlptPflichtArt26
-    | some false => .basisTestsNichtFuerTlptErmittelt
-    | none => .offen
+  | .ja =>
+    match e.istKleinstunternehmen with
+    | .ja => .kleinstunternehmenRisikobasiertArt25Abs3
+    | .offen => .offen
+    | .nein =>
+      match e.vereinfachterRahmenArt16 with
+      | .ja => .basisTestsOhneTlptPflicht
+      | .offen => .offen
+      | .nein =>
+        match behoerdlichFuerTlptErmittelt with
+        | some true => .basisTestsUndTlptPflichtArt26
+        | some false => .basisTestsNichtFuerTlptErmittelt
+        | none => .offen
 
 /-- Prüft die zusätzliche Schwachstellenbewertung vor Einsatz oder Wiedereinsatz nach Art. 25 Abs. 2
     (gilt ausschließlich für Zentralverwahrer und zentrale Gegenparteien). -/
@@ -373,20 +397,24 @@ def pflichtVorEinsatzSchwachstellenbewertungArt25Abs2 : FinanzunternehmenKategor
   | _ => false
 
 /-- Prüft die jährliche Basistestpflicht für kritische oder wichtige Funktionen nach Art. 24 Abs. 6
-    (mindestens alle 12 Monate für alle Finanzunternehmen außer Kleinstunternehmen). -/
-def jahresBasisTestEingehaltenArt24Abs6 (regime : RisikomanagementRegime)
+    (mindestens alle 12 Monate für alle Finanzunternehmen, die **keine Kleinstunternehmen** sind —
+    unabhängig von Art. 16!). Ein Art.-16-Institut, das zugleich Kleinstunternehmen ist, bleibt von
+    der starren 12-Monats-Grenze des Art. 24 Abs. 6 befreit (Art. 25 Abs. 3 → ehrlich `.offen`). -/
+def jahresBasisTestEingehaltenArt24Abs6 (e : RisikomanagementEinordnung)
     (fristSeitLetztemTest : VerstricheneFrist) : Ergebnis :=
-  match regime with
-  | .nichtAnwendbar => .ja
+  match e.kapitelIIAnwendbar with
+  | .nein => .ja
   | .offen => .offen
-  | .vollrahmenMitKleinstprivilegien => .offen -- Art. 25 Abs. 3 risikobasiert ohne starre 12-Monats-Grenze
-  | .vereinfachterRahmenArt16 | .vollrahmenArt5Bis15 =>
-    vonBool (innerhalbMonate fristSeitLetztemTest 12)
+  | .ja =>
+    match e.istKleinstunternehmen with
+    | .ja => .offen -- Art. 25 Abs. 3 risikobasiert ohne starre 12-Monats-Grenze (auch für Art.-16-Kleinstunternehmen!)
+    | .offen => .offen
+    | .nein => vonBool (innerhalbMonate fristSeitLetztemTest 12)
 
 /-- Sachverhalt zur Prüfung eines bedrohungsorientierten Penetrationstests (TLPT) nach Art. 26–27. -/
 structure TlptPruefSachverhalt where
   kategorie : FinanzunternehmenKategorie
-  regime : RisikomanagementRegime
+  einordnung : RisikomanagementEinordnung
   behoerdlichFuerTlptErmittelt : Option Bool
   /-- Verstrichene Zeit seit dem letzten TLPT (Regelfrist: 36 Monate = 3 Jahre nach Art. 26 Abs. 1). -/
   fristSeitLetztemTlpt : VerstricheneFrist
@@ -430,7 +458,7 @@ def tlptTesterZulaessigArt26Abs8UndArt27 (t : TlptPruefSachverhalt) : Ergebnis :
 /-- Prüft die Einhaltung des TLPT-Turnus nach Art. 26 Abs. 1 (Standard: 36 Monate, behördlich
     anpassbar; für Kleinstunternehmen und Art.-16-Institute besteht keine TLPT-Pflicht). -/
 def tlptTurnusEingehaltenArt26Abs1 (t : TlptPruefSachverhalt) : Ergebnis :=
-  match bestimmeTestRegime t.regime t.behoerdlichFuerTlptErmittelt with
+  match bestimmeTestRegime t.einordnung t.behoerdlichFuerTlptErmittelt with
   | .nichtAnwendbar | .kleinstunternehmenRisikobasiertArt25Abs3
   | .basisTestsOhneTlptPflicht | .basisTestsNichtFuerTlptErmittelt => .ja
   | .offen => .offen
@@ -438,34 +466,19 @@ def tlptTurnusEingehaltenArt26Abs1 (t : TlptPruefSachverhalt) : Ergebnis :=
     let zielMonate := t.behoerdlichAngepassteMonate.getD 36
     vonBool (innerhalbMonate t.fristSeitLetztemTlpt zielMonate)
 
-/-- Lesarten zum redaktionellen Fehlverweis in Art. 26 Abs. 11 Buchst. a
-    („Absatz 8 Unterabsatz 2“ statt „Absatz 8 Unterabsatz 3“). -/
-inductive LesartArt26Abs11Verweis where
-  /-- Wortlaut: Unterabsatz 2 enthält keine Ermittlungskriterien, sondern die SSM-Prüferpflicht. -/
-  | wortlautUabs2Fehlverweis
-  /-- Systematische Korrektur auf Absatz 8 Unterabsatz 3 (Buchst. a–c). -/
-  | korrigiertAufUabs3Kriterien
-deriving DecidableEq, Repr
-
-def art26Abs11BuchstAVerweisTreffend : LesartArt26Abs11Verweis → Ergebnis
-  | .wortlautUabs2Fehlverweis => .nein
-  | .korrigiertAufUabs3Kriterien => .ja
-
 /-! ## IKT-Drittparteienrisiko und zwingende Vertragsbestandteile (Art. 28–30) -/
 
-/-- Volle Eigenverantwortung des Finanzunternehmens bei IKT-Auslagerungen (Art. 28 Abs. 1 Buchst. a)
-    und bei Einbindung von IKT-Drittdienstleistern in (gebündelte) TLPT (Art. 26 Abs. 3, Abs. 7 UAbs. 2). -/
-def eigenverantwortungBeiDrittparteienArt28Abs1a (_vertraglichAusgelagert : Bool) : Bool :=
-  true
-
 /-- Pflicht zur Erstellung einer Strategie für das IKT-Drittparteienrisiko nach Art. 28 Abs. 2:
-    befreit für Art.-16-Institute und Kleinstunternehmen! -/
-def benoetigtDrittparteienStrategieArt28Abs2 : RisikomanagementRegime → Ergebnis
-  | .vollrahmenArt5Bis15 => .ja
-  | .vollrahmenMitKleinstprivilegien => .nein
-  | .vereinfachterRahmenArt16 => .nein
-  | .nichtAnwendbar => .nein
-  | .offen => .offen
+    befreit für Art.-16-Institute UND für Kleinstunternehmen (unabhängig davon, ob beide
+    Privilegierungen kumulativ zusammentreffen).
+    Sprachfassungs-Hinweis: Die deutsche Fassung des Art. 28 Abs. 2 Satz 1 (Zitat `art28_2_satz1`)
+    verwendet fälschlich den engeren Ausdruck „Finanzinstitute“ statt der Legaldefinition
+    „Finanzunternehmen“ (Art. 2 Abs. 2); die englische Fassung lautet korrekt „*Financial
+    entities*“ (rein deutscher Übersetzungsfehler). -/
+def benoetigtDrittparteienStrategieArt28Abs2 (e : RisikomanagementEinordnung) : Ergebnis :=
+  ergebnisUnd e.kapitelIIAnwendbar
+    (ergebnisUnd (ergebnisNicht e.vereinfachterRahmenArt16)
+      (ergebnisNicht e.istKleinstunternehmen))
 
 /-- Die 4 zwingenden vertraglichen Kündigungsgründe nach Art. 28 Abs. 7 Buchst. a–d. -/
 inductive KuendigungsgrundArt28Abs7 where
@@ -513,39 +526,46 @@ structure VertragsKlauselnKritischArt30Abs3 where
   d_tlptMitwirkungspflicht : Bool
   e_uneingeschraenkteZugangsInspektionsUndAuditrechte : Bool
   /-- Art. 30 Abs. 3 UAbs. 2: Alternative Übertragung der Auditrechte auf einen vom
-      IKT-Drittdienstleister benannten unabhängigen Dritten (NUR für Kleinstunternehmen zulässig!). -/
+      IKT-Drittdienstleister benannten unabhängigen Dritten (NUR für Kleinstunternehmen zulässig —
+      gilt entkoppelt auch für Art.-16-Institute, die zugleich Kleinstunternehmen sind!). -/
   e_alt_kleinstunternehmenAuditDelegationAnUnabhaengigenDritten : Bool
   f_ausstiegsstrategieUndVerbindlicherUebergangszeitraum : Bool
 deriving DecidableEq, Repr
 
 /-- Prüft die Vollständigkeit der verschärften Vertragsklauseln nach Art. 30 Abs. 3 unter
-    Berücksichtigung des Kleinstunternehmens-Privilegs in Abs. 3 UAbs. 2. -/
-def kritischeKlauselnVollstaendigArt30Abs3 (istKleinst : Bool)
-    (k : VertragsKlauselnKritischArt30Abs3) : Bool :=
-  let eOk :=
-    k.e_uneingeschraenkteZugangsInspektionsUndAuditrechte ||
-    (istKleinst && k.e_alt_kleinstunternehmenAuditDelegationAnUnabhaengigenDritten)
-  k.a_praeziseQuantitativeQualitativeLeistungsziele &&
-  k.b_kuendigungsfristenUndBerichtspflichtenWesentlicheEntwicklungen &&
-  k.c_notfallplaeneTestsUndIktSicherheitsrichtlinien &&
-  k.d_tlptMitwirkungspflicht &&
-  eOk &&
-  k.f_ausstiegsstrategieUndVerbindlicherUebergangszeitraum
+    Berücksichtigung des Kleinstunternehmens-Privilegs in Abs. 3 UAbs. 2 (entkoppelt von Art. 16:
+    maßgeblich ist allein `istKleinst : Ergebnis`). -/
+def kritischeKlauselnVollstaendigArt30Abs3 (istKleinst : Ergebnis)
+    (k : VertragsKlauselnKritischArt30Abs3) : Ergebnis :=
+  let eOk : Ergebnis :=
+    if k.e_uneingeschraenkteZugangsInspektionsUndAuditrechte then
+      .ja
+    else if k.e_alt_kleinstunternehmenAuditDelegationAnUnabhaengigenDritten then
+      istKleinst
+    else
+      .nein
+  let uebrigeOk : Bool :=
+    k.a_praeziseQuantitativeQualitativeLeistungsziele &&
+    k.b_kuendigungsfristenUndBerichtspflichtenWesentlicheEntwicklungen &&
+    k.c_notfallplaeneTestsUndIktSicherheitsrichtlinien &&
+    k.d_tlptMitwirkungspflicht &&
+    k.f_ausstiegsstrategieUndVerbindlicherUebergangszeitraum
+  ergebnisUnd (vonBool uebrigeOk) eOk
 
 /-- Gesamtprüfung der Vertragskonformität nach Art. 30 Abs. 2 und Abs. 3 sowie der
-    Ausstiegsstrategie nach Art. 28 Abs. 8. -/
+    Ausstiegsstrategie nach Art. 28 Abs. 8 anhand der entkoppelten `RisikomanagementEinordnung`. -/
 def iktVertragKonformArt30 (unterstuetztKritischeOderWichtigeFunktion : Bool)
-    (istKleinstunternehmen : Bool)
+    (e : RisikomanagementEinordnung)
     (basis : VertragsKlauselnBasisArt30Abs2)
     (kritisch : VertragsKlauselnKritischArt30Abs3)
-    (ausstiegsstrategieVorhandenArt28Abs8 : Bool) : Bool :=
+    (ausstiegsstrategieVorhandenArt28Abs8 : Bool) : Ergebnis :=
   if !basisKlauselnVollstaendigArt30Abs2 basis then
-    false
+    .nein
   else if unterstuetztKritischeOderWichtigeFunktion then
-    kritischeKlauselnVollstaendigArt30Abs3 istKleinstunternehmen kritisch &&
-    ausstiegsstrategieVorhandenArt28Abs8
+    ergebnisUnd (kritischeKlauselnVollstaendigArt30Abs3 e.istKleinstunternehmen kritisch)
+      (vonBool ausstiegsstrategieVorhandenArt28Abs8)
   else
-    true
+    .ja
 
 /-! ## Kritische IKT-Drittdienstleister (CTPP): Einstufung, Ausnahmen, Zwangsgeld und Art. 42 (Art. 31–33, 35, 42) -/
 
@@ -677,7 +697,7 @@ def indirekteKuendigungsanordnungZulaessigArt42Abs6
       (ergebnisUnd (vonOption geeigneteVertragsvereinbarungFehlt)
         (vonOption alsLetztesMittelVerhaeltnismaessig))
 
-/-! ## Verwaltungsrechtliche Sanktionen, Abhilfemaßnahmen und Strafrechts-Opt-out (Art. 50–52, 54) -/
+/-! ## Verwaltungsrechtliche Sanktionen, Abhilfemaßnahmen und Verhältnis zum Strafrecht (Art. 50–52, 54) -/
 
 /-- Die 5 unionsrechtlichen Mindestbefugnisse nach Art. 50 Abs. 4 Buchst. a–e. -/
 inductive MindestSanktionArt50Abs4 where
@@ -688,32 +708,44 @@ inductive MindestSanktionArt50Abs4 where
   | oeffentlicheBekanntmachungMitIdentitaet -- Buchst. e
 deriving DecidableEq, Repr
 
-/-- Markanter Strukturvergleich: Anders als DSGVO Art. 83, AI Act Art. 99, CRA Art. 64 und DORA
-    Art. 35 Abs. 8 (CTPP-Zwangsgeld) legt DORA in Art. 50–51 für Finanzunternehmen weder einen
-    harmonisierten Umsatzprozentsatz noch eine harmonisierte Euro-Bußgeldobergrenze fest. -/
-def harmonisierteEuBussgeldObergrenzeProzentArt50 : Option Nat := none
-def harmonisierteEuBussgeldObergrenzeEuroArt50 : Option Nat := none
-
-/-- Ergebnis der Sanktionsprüfung gegen ein Finanzunternehmen nach Art. 50 und Art. 52 Abs. 1. -/
+/-- Ergebnis der Sanktionsprüfung gegen ein Finanzunternehmen nach Art. 50 Abs. 3 und Art. 52 Abs. 1.
+    * **Art. 50 Abs. 3** verpflichtet die Mitgliedstaaten zwingend, wirksame, verhältnismäßige und
+      abschreckende verwaltungsrechtliche Sanktionen und Abhilfemaßnahmen festzulegen (ohne
+      harmonisierte EU-Euro- oder Umsatz-Obergrenzen in Art. 50–51; ergänzend flankiert durch die
+      DORA-Begleitrichtlinie **(EU) 2022/2556**).
+    * **Art. 52 Abs. 1** ist KEIN pauschaler Ausstieg aus der Sanktionierung, sondern erlaubt den
+      Verzicht auf zusätzliche verwaltungsrechtliche Sanktionen/Abhilfemaßnahmen **ausschließlich**
+      für solche konkreten Verstöße, die nach nationalem Recht bereits **strafrechtlichen Sanktionen**
+      unterliegen. -/
 inductive SanktionsRegimeFinanzunternehmen where
-  /-- Mitgliedstaat hat nach Art. 52 Abs. 1 beschlossen, wegen nationaler Strafvorschriften keine
-      verwaltungsrechtlichen Sanktionen oder Abhilfemaßnahmen festzulegen. -/
-  | strafrechtsOptOutArt52Abs1
-  /-- Verwaltungsrechtliche Sanktionen und Abhilfemaßnahmen gelten nach nationalem Umsetzungsrecht
-      (Mindestkatalog Art. 50 Abs. 4; konkrete Geldstrafenhöhe ist unionsrechtlich nicht harmonisiert). -/
-  | verwaltungssanktionenNachNationalemRechtOhneEuDeckel
-  /-- Nationale Entscheidung nach Art. 52 Abs. 1 unbekannt. -/
+  /-- Art. 52 Abs. 1: Für einen konkret national **strafbewehrten** Verstoß hat der Mitgliedstaat
+      beschlossen, keine zusätzlichen verwaltungsrechtlichen Sanktionen/Abhilfemaßnahmen festzulegen
+      (strafrechtliche Sanktionierung greift stattdessen; keine Sanktionsfreiheit). -/
+  | strafrechtlicheSanktionenStattVerwaltungssanktionenArt52Abs1
+  /-- Art. 50 Abs. 3–4: Zwingende Pflicht zu wirksamen, verhältnismäßigen und abschreckenden
+      verwaltungsrechtlichen Sanktionen und Abhilfemaßnahmen nach nationalem Umsetzungsrecht
+      (Mindestkatalog Art. 50 Abs. 4; konkrete Geldbußenhöhe unionsrechtlich nicht harmonisiert). -/
+  | verwaltungssanktionenPflichtArt50Abs3
+  /-- Nationale Strafbewehrung oder Ausübung der Art.-52-Abs.-1-Option unbekannt. -/
   | offen
 deriving DecidableEq, Repr
 
-/-- Bestimmt das anwendbare Sanktionsregime für ein Finanzunternehmen nach Art. 50 und Art. 52 Abs. 1. -/
+/-- Bestimmt das anwendbare Sanktionsregime für einen konkreten Verstoß eines Finanzunternehmens
+    nach Art. 50 Abs. 3 und Art. 52 Abs. 1.
+    * Unterliegt der Verstoß keinem nationalen Strafrecht (`verstossNationalStrafbewehrt = some false`),
+      so gelten zwingend verwaltungsrechtliche Sanktionen nach Art. 50 Abs. 3 — Art. 52 Abs. 1 ist
+      nicht einschlägig!
+    * Nur wenn der Verstoß national strafbewehrt ist (`some true`) UND der Mitgliedstaat von
+      Art. 52 Abs. 1 Gebrauch macht (`some true`), entfallen die verwaltungsrechtlichen Vorschriften
+      zugunsten der strafrechtlichen Sanktionen. -/
 def bestimmeSanktionsRegimeFinanzunternehmen
     (verstossNationalStrafbewehrt : Option Bool)
-    (mitgliedstaatNutztArt52Abs1OptOut : Option Bool) : SanktionsRegimeFinanzunternehmen :=
-  match verstossNationalStrafbewehrt, mitgliedstaatNutztArt52Abs1OptOut with
-  | some true, some true => .strafrechtsOptOutArt52Abs1
-  | some false, _ => .verwaltungssanktionenNachNationalemRechtOhneEuDeckel
-  | _, some false => .verwaltungssanktionenNachNationalemRechtOhneEuDeckel
+    (mitgliedstaatVerzichtetAufVerwaltungssanktionArt52Abs1 : Option Bool) :
+    SanktionsRegimeFinanzunternehmen :=
+  match verstossNationalStrafbewehrt, mitgliedstaatVerzichtetAufVerwaltungssanktionArt52Abs1 with
+  | some true, some true => .strafrechtlicheSanktionenStattVerwaltungssanktionenArt52Abs1
+  | some false, _ => .verwaltungssanktionenPflichtArt50Abs3
+  | _, some false => .verwaltungssanktionenPflichtArt50Abs3
   | _, _ => .offen
 
 /-- Prüft die 5-Jahres-Höchstdauer (60 Monate) für die Veröffentlichung verwaltungsrechtlicher
@@ -726,19 +758,58 @@ def veroeffentlichungsDauerZulaessigArt54Abs6 (dauer : VerstricheneFrist) : Bool
 /-- Gesetzlicher TLPT-Ausschluss nach Art. 26 Abs. 1 Satz 1: Weder Kleinstunternehmen noch
     Art.-16-Institute dürfen zu TLPT verpflichtet werden, selbst wenn die Behörde sie ermitteln wollte. -/
 theorem tlpt_ausschluss_fuer_kleinst_und_art16 :
-    bestimmeTestRegime .vollrahmenMitKleinstprivilegien (some true) =
-      .kleinstunternehmenRisikobasiertArt25Abs3 ∧
-    bestimmeTestRegime .vereinfachterRahmenArt16 (some true) =
-      .basisTestsOhneTlptPflicht ∧
-    bestimmeTestRegime .vollrahmenArt5Bis15 (some true) =
-      .basisTestsUndTlptPflichtArt26 := ⟨rfl, rfl, rfl⟩
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
+    let art16Gross : RisikomanagementEinordnung := ⟨.ja, .ja, .nein⟩
+    let art16UndKleinst : RisikomanagementEinordnung := ⟨.ja, .ja, .ja⟩
+    bestimmeTestRegime kleinst (some true) = .kleinstunternehmenRisikobasiertArt25Abs3 ∧
+    bestimmeTestRegime art16Gross (some true) = .basisTestsOhneTlptPflicht ∧
+    bestimmeTestRegime art16UndKleinst (some true) = .kleinstunternehmenRisikobasiertArt25Abs3 ∧
+    bestimmeTestRegime voll (some true) = .basisTestsUndTlptPflichtArt26 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Entkopplung von Art. 16 und Kleinstunternehmens-Privilegien (Gegenbeispiel gegen eine
+    künstliche Exklusiv-Alternative):
+    Eine kleine EbAV mit `50` Versorgungsanwärtern, die zugleich Kleinstunternehmen nach Art. 3
+    Nr. 60 ist (`5` Beschäftigte, `1 Mio. EUR` Umsatz/Bilanzsumme), unterliegt dem vereinfachten
+    Rahmen des Art. 16 **und** behält sämtliche Kleinstunternehmens-Privilegien:
+    1. Befreiung von Art. 24 Abs. 1, 3–6 und Art. 26 (risikobasierte Tests nach Art. 25 Abs. 3),
+    2. keine starre 12-Monats-Grenze nach Art. 24 Abs. 6 (`⟨18, 0⟩` bleibt ehrlich `.offen`),
+    3. Befreiung von der Drittparteienstrategie nach Art. 28 Abs. 2 (`.nein`),
+    4. Erhalt des Audit-Delegationsprivilegs nach Art. 30 Abs. 3 UAbs. 2 (`.ja`).
+    Im direkten Kontrast dazu unterliegt eine kleine EbAV mit `50` Versorgungsanwärtern, die
+    **kein** Kleinstunternehmen ist (`20` Beschäftigte, `5 Mio. EUR`), der jährlichen Basistestpflicht
+    des Art. 24 Abs. 6 (`⟨18, 0⟩ = .nein`) und darf die Audit-Delegation nach Art. 30 Abs. 3 UAbs. 2
+    nicht nutzen (`.nein`). -/
+theorem ebav_50_als_kleinstunternehmen_behaelt_kleinstprivilegien :
+    let eKleinst :=
+      bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
+        (beispielEbav 50 ⟨5, 1000000, 1000000⟩) keineArt16Voraussetzungen
+    let eNichtKleinst :=
+      bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
+        (beispielEbav 50 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen
+    let basisOk : VertragsKlauselnBasisArt30Abs2 :=
+      ⟨true, true, true, true, true, true, true, true, true⟩
+    let kritischMitDelegation : VertragsKlauselnKritischArt30Abs3 :=
+      ⟨true, true, true, true, false, true, true⟩
+    eKleinst.vereinfachterRahmenArt16 = .ja ∧
+    eKleinst.istKleinstunternehmen = .ja ∧
+    bestimmeTestRegime eKleinst (some true) = .kleinstunternehmenRisikobasiertArt25Abs3 ∧
+    jahresBasisTestEingehaltenArt24Abs6 eKleinst ⟨18, 0⟩ = .offen ∧
+    benoetigtDrittparteienStrategieArt28Abs2 eKleinst = .nein ∧
+    iktVertragKonformArt30 true eKleinst basisOk kritischMitDelegation true = .ja ∧
+    jahresBasisTestEingehaltenArt24Abs6 eNichtKleinst ⟨18, 0⟩ = .nein ∧
+    iktVertragKonformArt30 true eNichtKleinst basisOk kritischMitDelegation true = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Basistests nach Art. 24 Abs. 6: `(12, 0)` Monate eingehalten, `(12, 1)` verspätet; bei
     Kleinstunternehmen bleibt Art. 25 Abs. 3 ohne Jahreszwang ehrlich `.offen`. -/
 theorem basis_tests_art24_abs6_grenzen :
-    jahresBasisTestEingehaltenArt24Abs6 .vollrahmenArt5Bis15 ⟨12, 0⟩ = .ja ∧
-    jahresBasisTestEingehaltenArt24Abs6 .vollrahmenArt5Bis15 ⟨12, 1⟩ = .nein ∧
-    jahresBasisTestEingehaltenArt24Abs6 .vollrahmenMitKleinstprivilegien ⟨18, 0⟩ = .offen :=
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
+    jahresBasisTestEingehaltenArt24Abs6 voll ⟨12, 0⟩ = .ja ∧
+    jahresBasisTestEingehaltenArt24Abs6 voll ⟨12, 1⟩ = .nein ∧
+    jahresBasisTestEingehaltenArt24Abs6 kleinst ⟨18, 0⟩ = .offen :=
   ⟨rfl, rfl, rfl⟩
 
 /-- TLPT-Turnus (Art. 26 Abs. 1) und Prüferregeln (Art. 26 Abs. 8, Art. 27 Abs. 2):
@@ -748,7 +819,7 @@ theorem basis_tests_art24_abs6_grenzen :
 theorem tlpt_turnus_und_prueferregeln_grenzen :
     let basisTlpt : TlptPruefSachverhalt := {
       kategorie := .wertpapierfirma
-      regime := .vollrahmenArt5Bis15
+      einordnung := ⟨.ja, .nein, .nein⟩
       behoerdlichFuerTlptErmittelt := some true
       fristSeitLetztemTlpt := ⟨36, 0⟩
       behoerdlichAngepassteMonate := none
@@ -768,27 +839,24 @@ theorem tlpt_turnus_und_prueferregeln_grenzen :
       { basisTlpt with kategorie := .kreditinstitut, bedeutendesKreditinstitutSsm := some true } = .nein :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Redaktioneller Fehlverweis in Art. 26 Abs. 11 Buchst. a trennt die beiden Lesarten. -/
-theorem art26_abs11_verweis_lesarten_divergieren :
-    art26Abs11BuchstAVerweisTreffend .wortlautUabs2Fehlverweis = .nein ∧
-    art26Abs11BuchstAVerweisTreffend .korrigiertAufUabs3Kriterien = .ja := ⟨rfl, rfl⟩
-
 /-- Zweistufiges Vertragsregime des Art. 30 Abs. 2 vs. Abs. 3 und Kleinstunternehmens-Privileg
     (Art. 30 Abs. 3 UAbs. 2):
     * Nicht-kritischer Vertrag braucht nur die 9 Basisklauseln (Abs. 2);
     * Kritischer Vertrag verlangt zusätzlich die 6 verschärften Klauseln (Abs. 3) + Ausstiegsstrategie;
     * Audit-Delegation an unabhängigen Dritten des Anbieters heilt Buchst. e NUR für Kleinstunternehmen! -/
 theorem art30_vertragsklauseln_stufung_und_kleinstprivileg :
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
     let basisOk : VertragsKlauselnBasisArt30Abs2 :=
       ⟨true, true, true, true, true, true, true, true, true⟩
     let kritischLeer : VertragsKlauselnKritischArt30Abs3 :=
       ⟨false, false, false, false, false, false, false⟩
     let kritischMitDelegation : VertragsKlauselnKritischArt30Abs3 :=
       ⟨true, true, true, true, false, true, true⟩
-    iktVertragKonformArt30 false false basisOk kritischLeer false = true ∧
-    iktVertragKonformArt30 true false basisOk kritischLeer true = false ∧
-    iktVertragKonformArt30 true true basisOk kritischMitDelegation true = true ∧
-    iktVertragKonformArt30 true false basisOk kritischMitDelegation true = false :=
+    iktVertragKonformArt30 false voll basisOk kritischLeer false = .ja ∧
+    iktVertragKonformArt30 true voll basisOk kritischLeer true = .nein ∧
+    iktVertragKonformArt30 true kleinst basisOk kritischMitDelegation true = .ja ∧
+    iktVertragKonformArt30 true voll basisOk kritischMitDelegation true = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Art. 31 Abs. 8 Ziff. i–iv schließt vier Anbietergruppen kategorisch von der CTPP-Einstufung aus,
@@ -828,11 +896,18 @@ theorem ctpp_zwangsgeld_grenzen_art35_abs6_bis_8 :
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Rechnerischer Jahresumsatz-Deckel des CTPP-Zwangsgelds (Art. 35 Abs. 7–8):
-    Bei maximal `1 %` des durchschnittlichen weltweiten Tagesumsatzes (`365 * tagesumsatz ≤ jahresumsatz`)
-    über höchstens 6 Kalendermonate (`tage ≤ 184`) bleibt das gesamte kumulierte Zwangsgeld
-    `tage * tagesZwangsgeld` stets strikt unter `184 / 36500` (≈ `0,504 %`) des weltweiten
-    Jahresumsatzes! -/
-theorem ctpp_zwangsgeld_6_monate_unter_halben_prozent_jahresumsatz
+    Bei maximal `1 %` des durchschnittlichen weltweiten Tagesumsatzes (`100 * tagesZwangsgeld ≤
+    tagesumsatz`) über höchstens 6 Kalendermonate (`tage ≤ 184`) und regulärem 365-Tage-Vorjahr
+    (`365 * tagesumsatz ≤ jahresumsatz`) beträgt das kumulierte Zwangsgeld `tage * tagesZwangsgeld`
+    exakt höchstens **`184 / 36500`** (`≈ 0,504 %`) des weltweiten Jahresumsatzes.
+    Annahmen:
+    1. **Tageszählung (`tage ≤ 184`)**: Sechs aufeinanderfolgende Kalendermonate umfassen höchstens
+       `184` Kalendertage (z. B. Juli–Dezember); bei inklusiver Zählung von Anfangs- und Endtag
+       (`185` Tage) ergäbe sich entsprechend `185 / 36500` (`≈ 0,507 %`).
+    2. **Vorjahreslänge (`365 * tagesumsatz ≤ jahresumsatz`)**: Setzt ein reguläres
+       365-Tage-Geschäftsjahr voraus; bei einem **Rumpfgeschäftsjahr** (`< 365` Tage) liegt der
+       durchschnittliche Tagesumsatz über `jahresumsatz / 365`. -/
+theorem ctpp_zwangsgeld_6_monate_hoechstens_184_36500_jahresumsatz
     (tagesZwangsgeld tagesumsatz jahresumsatz tage : Nat)
     (h1pct : 100 * tagesZwangsgeld ≤ tagesumsatz)
     (htage : tage ≤ 184)
@@ -845,16 +920,25 @@ theorem ctpp_zwangsgeld_6_monate_unter_halben_prozent_jahresumsatz
     rw [Nat.mul_left_comm]
   omega
 
-/-- Markanter Sanktionskontrast: Für Finanzunternehmen enthält DORA (Art. 50–51) keinerlei
-    harmonisierte EU-Bußgeldobergrenze und erlaubt in Art. 52 Abs. 1 den vollständigen nationalen
-    Strafrechts-Opt-out weg von verwaltungsrechtlichen Sanktionen. -/
-theorem art50_52_kein_eu_bussgelddeckel_und_strafrechts_opt_out :
-    harmonisierteEuBussgeldObergrenzeProzentArt50 = none ∧
-    harmonisierteEuBussgeldObergrenzeEuroArt50 = none ∧
+/-- Zusammenspiel von Art. 50 Abs. 3 und Art. 52 Abs. 1 (keine Sanktionslücke):
+    * Ist ein Verstoß nach nationalem Recht **nicht** strafbewehrt (`some false`), so sind
+      verwaltungsrechtliche Sanktionen nach Art. 50 Abs. 3 für **jede** nationale Option nach
+      Art. 52 Abs. 1 zwingend vorgeschrieben (Art. 52 Abs. 1 erlaubt keinen pauschalen Ausstieg).
+    * Nur wenn derselbe Verstoß national strafbewehrt ist (`some true`) **und** der Mitgliedstaat
+      von Art. 52 Abs. 1 Gebrauch macht (`some true`), treten die strafrechtlichen Sanktionen an
+      die Stelle verwaltungsrechtlicher Sanktionen; verzichtet der Mitgliedstaat nicht (`some false`),
+      bleibt es ebenfalls bei Art. 50 Abs. 3. -/
+theorem art50_abs3_und_art52_abs1_keine_sanktionsluecke :
+    (∀ optOut : Option Bool,
+      bestimmeSanktionsRegimeFinanzunternehmen (some false) optOut =
+        .verwaltungssanktionenPflichtArt50Abs3) ∧
+    bestimmeSanktionsRegimeFinanzunternehmen (some true) (some false) =
+      .verwaltungssanktionenPflichtArt50Abs3 ∧
     bestimmeSanktionsRegimeFinanzunternehmen (some true) (some true) =
-      .strafrechtsOptOutArt52Abs1 ∧
-    bestimmeSanktionsRegimeFinanzunternehmen (some false) none =
-      .verwaltungssanktionenNachNationalemRechtOhneEuDeckel := ⟨rfl, rfl, rfl, rfl⟩
+      .strafrechtlicheSanktionenStattVerwaltungssanktionenArt52Abs1 := by
+  refine ⟨?_, rfl, rfl⟩
+  intro optOut
+  cases optOut <;> rfl
 
 /-- Indirekte Durchsetzung nach Art. 42 Abs. 4 und 6 erfordert abgelaufene 60-Tage-Vorankündigung
     und Verhältnismäßigkeit als letztes Mittel. -/
@@ -878,11 +962,18 @@ theorem art31_abs7_sperre_und_abs11_sechs_monate :
     freiwilligerCtppAntragFristgerechtArt31Abs11 ⟨6, 0⟩ = true ∧
     freiwilligerCtppAntragFristgerechtArt31Abs11 ⟨6, 1⟩ = false := ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Art. 28 Abs. 2 befreit Kleinstunternehmen und Art.-16-Institute von der Pflicht zur Erstellung
-    einer gesonderten Strategie für das IKT-Drittparteienrisiko. -/
+/-- Art. 28 Abs. 2 befreit Kleinstunternehmen und Art.-16-Institute (sowohl einzeln als auch bei
+    kumulativem Zusammentreffen) von der Pflicht zur Erstellung einer gesonderten Strategie für das
+    IKT-Drittparteienrisiko. -/
 theorem art28_abs2_strategie_befreiung :
-    benoetigtDrittparteienStrategieArt28Abs2 .vollrahmenArt5Bis15 = .ja ∧
-    benoetigtDrittparteienStrategieArt28Abs2 .vollrahmenMitKleinstprivilegien = .nein ∧
-    benoetigtDrittparteienStrategieArt28Abs2 .vereinfachterRahmenArt16 = .nein := ⟨rfl, rfl, rfl⟩
+    let voll : RisikomanagementEinordnung := ⟨.ja, .nein, .nein⟩
+    let kleinst : RisikomanagementEinordnung := ⟨.ja, .nein, .ja⟩
+    let art16Gross : RisikomanagementEinordnung := ⟨.ja, .ja, .nein⟩
+    let art16UndKleinst : RisikomanagementEinordnung := ⟨.ja, .ja, .ja⟩
+    benoetigtDrittparteienStrategieArt28Abs2 voll = .ja ∧
+    benoetigtDrittparteienStrategieArt28Abs2 kleinst = .nein ∧
+    benoetigtDrittparteienStrategieArt28Abs2 art16Gross = .nein ∧
+    benoetigtDrittparteienStrategieArt28Abs2 art16UndKleinst = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 end EuLawLean.DORA

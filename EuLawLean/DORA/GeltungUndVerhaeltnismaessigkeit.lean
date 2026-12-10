@@ -28,41 +28,63 @@ Modelliert:
   sowie **IKT-Drittdienstleistern** (Art. 2 Abs. 1 Buchst. u); gesetzliche Bereichsausnahmen in
   Art. 2 Abs. 3 Buchst. a–f (kleine AIFM nach Art. 3 Abs. 2 RL 2011/61/EU, kleine Versicherungs-
   und Rückversicherungsunternehmen nach Art. 4 RL 2009/138/EG, Einrichtungen der betrieblichen
-  Altersversorgung mit **weniger als 15** Versorgungsanwärtern, MiFID-II-ausgenommene Personen nach
-  Art. 2–3 RL 2014/65/EU, Versicherungsvermittler als KMU sowie Postgiroämter nach Art. 2 Abs. 5
+  Altersversorgung — **DE** „weniger als 15“ vs. **EN** „not more than 15 members“, **FR** „ne
+  comptent pas plus de quinze“ und **ErwG 39** „nicht mehr als 15“ Versorgungsanwärter —,
+  MiFID-II-ausgenommene Personen nach Art. 2–3 RL 2014/65/EU ausschließlich im Bereich der
+  Wertpapierfirmen, Versicherungsvermittler als KMU sowie Postgiroämter nach Art. 2 Abs. 5
   Nr. 3 RL 2013/36/EU); **fakultative nationale Ausnahme** nach Art. 2 Abs. 4 für Stellen i. S. d.
   Art. 2 Abs. 5 Nr. 4–23 RL 2013/36/EU sowie Vorbehalt grundlegender Staatsfunktionen nach Art. 1
   Abs. 3.
-* **Art. 3 Nr. 53, 60, 63, 64**: Schwellenwerte für **kleine EbAV** (`< 100` Versorgungsanwärter vs.
-  ErwG 42 „nicht mehr als 100“) sowie die drei DORA-eigenen Größenklassen **Kleinstunternehmen**
-  (`< 10` Beschäftigte und Umsatz bzw. Bilanzsumme `≤ 2 Mio. EUR`, unter zwingendem Ausschluss von
-  Handelsplätzen, zentralen Gegenparteien, Transaktionsregistern und Zentralverwahrern!),
-  **Kleinunternehmen** (`10 ≤ Beschäftigte < 50` und `2 Mio. EUR < Umsatz bzw. Bilanzsumme ≤ 10 Mio. EUR`)
+* **Art. 3 Nr. 53, 60, 63, 64**: Schwellenwerte für **kleine EbAV** (`< 100` Versorgungsanwärter
+  übereinstimmend in DE, EN und FR in Art. 3 Nr. 53 entsprechend Art. 5 RL (EU) 2016/2341 vs.
+  nachrangiger ErwG-42-Ungenauigkeit „nicht mehr als 100“) sowie die drei DORA-eigenen
+  Größenklassen **Kleinstunternehmen** (`< 10` Beschäftigte und Umsatz bzw. Bilanzsumme `≤ 2 Mio. EUR`,
+  unter zwingendem Ausschluss von Handelsplätzen, zentralen Gegenparteien, Transaktionsregistern
+  und Zentralverwahrern), **Kleinunternehmen** (`10 ≤ Beschäftigte < 50` und `2 Mio. EUR < Umsatz bzw. Bilanzsumme ≤ 10 Mio. EUR`)
   und **mittleres Unternehmen** (kein Kleinunternehmen, `< 250` Beschäftigte und Umsatz `≤ 50 Mio. EUR`
-  und/oder Bilanzsumme `≤ 43 Mio. EUR`) einschließlich des Schwellen-Sprungs für Unternehmen zwischen
-  Nr. 60 und Nr. 63 sowie für Kleinst-Marktinfrastrukturen.
+  und/oder Bilanzsumme `≤ 43 Mio. EUR`). Hinweis zur operativen Reichweite: „Kleinunternehmen“
+  (Nr. 63) und „mittleres Unternehmen“ (Nr. 64) wirken im operativen Text ausschließlich in
+  **Art. 2 Abs. 3 Buchst. e** (KMU-Ausnahme für Versicherungsvermittler), wo Nr. 64 jede mögliche
+  Regelungslücke schließt; für die vier von Nr. 60 ausgeschlossenen Marktinfrastrukturen entsteht
+  aus dem Wortlaut von Nr. 64 daher keine materielle Rechtsfolge.
 * **Art. 1 Abs. 2 DORA i. V. m. Art. 4 Abs. 1–2 NIS-2-RL (EU) 2022/2555 und Art. 32 Abs. 8 DORA**:
   *Lex-specialis*-Vorrang von DORA gegenüber NIS-2 für unter DORA fallende Finanzunternehmen,
   Fortgeltung der NIS-2-RL nach Art. 4 Abs. 1 Satz 2 NIS-2 für nach Art. 2 Abs. 3 oder Abs. 4 DORA
-  ausgenommene Stellen sowie **kumulative Parallelaufsicht** (DORA und NIS-2 nebeneinander) für
-  kritische IKT-Drittdienstleister (CTPP) nach Art. 32 Abs. 8 DORA und ErwG 20.
-* **Art. 4 und Art. 16**: Verhältnismäßigkeitsgrundsatz und **vereinfachter
-  IKT-Risikomanagementrahmen** (Art. 16 Abs. 1 UAbs. 1: Befreiung von Art. 5–15 für genau fünf
-  Kategorien — kleine/nicht verflochtene Wertpapierfirmen, PSD2-ausgenommene Zahlungsinstitute,
-  CRD-Art.-2-Abs.-5-Nr.-4–23-Institute ohne nationales Art.-2-Abs.-4-Opt-out, EMD2-ausgenommene
-  E-Geld-Institute und kleine EbAV `< 100`), in präziser Abgrenzung zu **Kleinstunternehmen** nach
-  Art. 3 Nr. 60, die **nicht** unter Art. 16 Abs. 1 UAbs. 1 fallen, sondern dem Vollrahmen Art. 5–15
-  mit punktuellen gesetzlichen Erleichterungen unterliegen.
+  ausgenommene Stellen (z. B. Postgiroamt nach Art. 2 Abs. 3 Buchst. f oder national nach Art. 2
+  Abs. 4 ausgenommenes CRD-Institut) sowie **kumulative Parallelaufsicht** (DORA und NIS-2
+  nebeneinander) nach Art. 32 Abs. 8 DORA und ErwG 20 **ausschließlich** für als kritisch
+  eingestufte IKT-Drittdienstleister (**CTPP**), nicht für sonstige IKT-Drittdienstleister.
+* **Art. 4 und Art. 16 (entkoppelt von Art. 3 Nr. 60)**: Verhältnismäßigkeitsgrundsatz und
+  **vereinfachter IKT-Risikomanagementrahmen** (Art. 16 Abs. 1 UAbs. 1: Befreiung von Art. 5–15
+  für genau fünf Kategorien — kleine/nicht verflochtene Wertpapierfirmen, PSD2-ausgenommene
+  Zahlungsinstitute, CRD-Art.-2-Abs.-5-Nr.-4–23-Institute ohne nationales Art.-2-Abs.-4-Opt-out,
+  EMD2-ausgenommene E-Geld-Institute und kleine EbAV `< 100`), in präziser, **entkoppelter**
+  Abgrenzung zu **Kleinstunternehmen** nach Art. 3 Nr. 60: Beide Statusmerkmale werden unabhängig
+  voneinander in `RisikomanagementEinordnung` geführt, sodass (a) Kleinstunternehmen nicht unter
+  Art. 16 Abs. 1 UAbs. 1 fallen, sofern sie nicht einer der fünf Kategorien angehören, und (b) ein
+  Art.-16-Institut, das *zugleich* Kleinstunternehmen ist (z. B. kleine EbAV mit 50 Anwärtern,
+  `< 10` Beschäftigten und `≤ 2 Mio. EUR`), sowohl den vereinfachten Rahmen des Art. 16 als auch
+  sämtliche Kleinstunternehmens-Privilegien (Art. 24 Abs. 1, 3–6, Art. 25 Abs. 3, Art. 26 Abs. 1,
+  Art. 28 Abs. 2, Art. 30 Abs. 3 UAbs. 2) behält.
+  Redaktioneller Hinweis zu **Art. 16 Abs. 3 Buchst. a**: Rein deutscher Übersetzungsfehler
+  („in Absatz 1 Unterabsatz 1 Buchstabe a“ — Unterabsatz 1 hat keine Buchstaben), während die
+  englische Fassung korrekt auf „*second subparagraph*“ (Unterabsatz 2) verweist; praktisch durch
+  die Delegierte Verordnung (EU) 2024/1774 (RTS zum vereinfachten IKT-Risikomanagementrahmen)
+  aufgelöst.
 
 Lesarten:
+* `LesartEbavSchwelle15` zur echten mehrsprachigen Sprachfassungsdivergenz im verbindlichen Text
+  des **Art. 2 Abs. 3 Buchst. c** bei exakt `15` Versorgungsanwärtern: `wortlautDeWenigerAls15`
+  wendet die deutsche Fassung („weniger als 15“ → `< 15`, bei `15` gilt DORA) an;
+  `enFrUndErwg39NichtMehrAls15` folgt der englischen („not more than 15 members“) und französischen
+  („ne comptent pas plus de quinze“) Fassung des Art. 2 Abs. 3 Buchst. c sowie dem deutschen
+  ErwG 39 („nicht mehr als 15“ → `≤ 15`, bei `15` noch ausgenommen).
 * `LesartEbavSchwelle100` zum Grenzwert von exakt `100` Versorgungsanwärtern bei kleinen EbAV:
-  `wortlautArt3Nr53Streng` wendet den verbindlichen Art. 3 Nr. 53 wortgetreu an („weniger als 100“ →
-  `100` fällt ins Vollregime Art. 5–15); `erwg42NichtMehrAls100` folgt der Formulierung des ErwG 42
-  („nicht mehr als 100“ → `100` noch unter Art. 16).
-* `LesartArt16Abs3Verweis` zum redaktionellen Fehlverweis in Art. 16 Abs. 3 Buchst. a
-  („in Absatz 1 Unterabsatz 1 Buchstabe a“ — Unterabsatz 1 hat keine Buchstaben):
-  `wortlautUabs1Leer` konstatiert den leerlaufenden Verweis; `korrigiertUabs2BuchstA` liest ihn
-  systematisch als Verweis auf Art. 16 Abs. 1 Unterabsatz 2 Buchstabe a (wie in Buchst. b–d).
+  `wortlautArt3Nr53Streng` gibt den verbindlichen Artikeltext des Art. 3 Nr. 53 wieder, in dem DE
+  („weniger als 100“), EN („fewer than 100“) und FR („moins de 100“) übereinstimmend `< 100`
+  verlangen (entsprechend Art. 5 RL (EU) 2016/2341); `erwg42NichtMehrAls100` dokumentiert demgegenüber
+  die dem verbindlichen Artikeltext strikt nachrangige Ungenauigkeit in ErwG 42 („nicht mehr als 100“;
+  keine gleichrangige Sprachfassungsdivergenz).
 
 Nicht modelliert:
 * Sektorspezifische Zulassungs- und Ausnahmevoraussetzungen der in Art. 2 und Art. 3 verwiesenen
@@ -191,7 +213,7 @@ def art3_nr1 : Zitat := zitat "02022R2554-20221227" "Art. 3 Nr. 1"
   Finanzunternehmen genutzt werden und die kontinuierliche Erbringung von Finanzdienstleistungen \
   und deren Qualität, einschließlich bei Störungen, unterstützen;"
 
-def art3_nr19_23 : Zitat := zitat "02022R2554-20221227" "Art. 3 Nr. 19–23"
+def art3_nr19 : Zitat := zitat "02022R2554-20221227" "Art. 3 Nr. 19"
   "„IKT-Drittdienstleister“ ein Unternehmen, das IKT-Dienstleistungen bereitstellt;"
 
 def art3_nr21 : Zitat := zitat "02022R2554-20221227" "Art. 3 Nr. 21"
@@ -230,7 +252,7 @@ def art3_nr64 : Zitat := zitat "02022R2554-20221227" "Art. 3 Nr. 64"
   250 Personen beschäftigt und dessen Jahresumsatz 50 Mio. EUR und/oder dessen Jahresbilanzsumme \
   43 Mio. EUR nicht überschreitet;"
 
-def art4_1_2 : Zitat := zitat "02022R2554-20221227" "Art. 4 Abs. 1–2"
+def art4_1 : Zitat := zitat "02022R2554-20221227" "Art. 4 Abs. 1"
   "Die Finanzunternehmen wenden die in Kapitel II festgelegten Vorschriften im Einklang mit dem \
   Grundsatz der Verhältnismäßigkeit an, wobei ihrer Größe und ihrem Gesamtrisikoprofil sowie der \
   Art, dem Umfang und der Komplexität ihrer Dienstleistungen, Tätigkeiten und Geschäfte Rechnung zu \
@@ -266,6 +288,10 @@ def erwg20_cloud_kumulativ : Zitat := zitat "32022R2554" "ErwG 20"
   „Überwachungsrahmen“) gilt für alle kritischen IKT-Drittdienstleister, einschließlich Anbietern \
   von Cloud-Computing-Diensten, die Finanzunternehmen IKT-Dienstleistungen bereitstellen, und sollte \
   als Ergänzung zu der Beaufsichtigung gemäß der Richtlinie (EU) 2022/2555 betrachtet werden."
+
+def erwg39_ebav_15 : Zitat := zitat "32022R2554" "ErwG 39"
+  "Einrichtungen der betrieblichen Altersversorgung, die Altersversorgungssysteme mit insgesamt \
+  nicht mehr als 15 Versorgungsanwärtern betreiben."
 
 def erwg42_ebav_100 : Zitat := zitat "32022R2554" "ErwG 42"
   "kleine Einrichtungen der betrieblichen Altersversorgung, die unter den in Artikel 5 der \
@@ -414,8 +440,16 @@ def istKleinstunternehmenArt3Nr60 (kat : FinanzunternehmenKategorie)
 
 /-- Art. 3 Nr. 63: Kleinunternehmen (`10 ≤ Personen < 50`, Umsatz bzw. Bilanzsumme
     `> 2 Mio. EUR` und `≤ 10 Mio. EUR`).
-    Hinweis: Anders als Empfehlung 2003/361/EG enthält Nr. 63 ausdrückliche *Untergrenzen*
-    (`10 oder mehr` und `2 Mio. EUR überschreitet`). -/
+    Hinweise:
+    * Anders als Empfehlung 2003/361/EG enthält Nr. 63 ausdrückliche *Untergrenzen*
+      (`10 oder mehr` und `2 Mio. EUR überschreitet`).
+    * Zuordnungsentscheidung für „Jahresumsatz bzw. -bilanzsumme“: Das Modell prüft, ob mindestens
+      eine der beiden Kenngrößen (Jahresumsatz ODER Jahresbilanzsumme) für sich genommen im Korridor
+      `(2 Mio. EUR, 10 Mio. EUR]` liegt (ohne Untergrenze der einen mit Obergrenze der anderen
+      Kenngröße zu mischen).
+    * Operative Reichweite: „Kleinunternehmen“ (Nr. 63) und „mittleres Unternehmen“ (Nr. 64) wirken
+      im operativen Teil der DORA ausschließlich in **Art. 2 Abs. 3 Buchst. e** (KMU-Ausnahme für
+      Versicherungsvermittler). -/
 def istKleinunternehmenArt3Nr63 (d : UnternehmensgroesseDaten) : Bool :=
   10 ≤ d.beschaeftigte && d.beschaeftigte < 50 &&
   ((2000000 < d.jahresumsatzEuro && d.jahresumsatzEuro ≤ 10000000) ||
@@ -423,22 +457,42 @@ def istKleinunternehmenArt3Nr63 (d : UnternehmensgroesseDaten) : Bool :=
 
 /-- Art. 3 Nr. 64: Mittleres Unternehmen (kein Kleinunternehmen, `< 250` Personen,
     Jahresumsatz `≤ 50 Mio. EUR` und/oder Jahresbilanzsumme `≤ 43 Mio. EUR`).
-    Achtung: Da Nr. 64 ausdrücklich nur „kein Kleinunternehmen“ (nicht aber „kein Kleinstunternehmen“)
-    ausschließt, erfasst der bloße Wortlaut von Nr. 64 auch Kleinstunternehmen sowie Unternehmen im
-    Zwischenbereich zwischen Nr. 60 und Nr. 63 und Kleinst-Marktinfrastrukturen. -/
+    Hinweise:
+    * Da Nr. 64 ausdrücklich nur „kein Kleinunternehmen“ (nicht aber „kein Kleinstunternehmen“)
+      ausschließt, erfasst der bloße Wortlaut von Nr. 64 auch Kleinstunternehmen sowie Unternehmen im
+      Zwischenbereich zwischen Nr. 60 und Nr. 63 und Kleinst-Marktinfrastrukturen.
+    * Weil Nr. 63 und Nr. 64 im operativen Text ausschließlich in **Art. 2 Abs. 3 Buchst. e**
+      (Versicherungsvermittler) eingesetzt werden, schließt Nr. 64 dort jede mögliche Regelungslücke;
+      für die vier von Nr. 60 ausgeschlossenen Marktinfrastrukturen entsteht aus Nr. 64 **keine
+      materielle Rechtsfolge**. -/
 def istMittleresUnternehmenArt3Nr64Wortlaut (d : UnternehmensgroesseDaten) : Bool :=
   !istKleinunternehmenArt3Nr63 d &&
   d.beschaeftigte < 250 &&
   (d.jahresumsatzEuro ≤ 50000000 || d.jahresbilanzsummeEuro ≤ 43000000)
 
 /-- Prüft, ob ein Finanzunternehmen nach Art. 3 Nr. 60, 63 oder 64 ein KMU ist
-    (relevant für Art. 2 Abs. 3 Buchst. e bei Versicherungsvermittlern). -/
+    (relevant ausschließlich für Art. 2 Abs. 3 Buchst. e bei Versicherungsvermittlern). -/
 def istKmuArt3 (kat : FinanzunternehmenKategorie) (d : UnternehmensgroesseDaten) : Bool :=
   istKleinstunternehmenArt3Nr60 kat d ||
   istKleinunternehmenArt3Nr63 d ||
   istMittleresUnternehmenArt3Nr64Wortlaut d
 
 /-! ## Gesetzliche und fakultative Ausnahmen (Art. 2 Abs. 3–4, Art. 1 Abs. 3) -/
+
+/-- Lesarten zur echten Sprachfassungsdivergenz in **Art. 2 Abs. 3 Buchst. c** bei exakt `15`
+    Versorgungsanwärtern einer EbAV:
+    * Die deutsche Fassung lautet „mit insgesamt **weniger als 15** Versorgungsanwärtern“ (`< 15`).
+    * Die englische („*not more than 15 members*“) und französische („*ne comptent pas plus de
+      quinze*“) Fassung des Art. 2 Abs. 3 Buchst. c sowie der deutsche **ErwG 39** („insgesamt
+      **nicht mehr als 15** Versorgungsanwärtern“) nehmen dagegen auch exakt `15` Versorgungsanwärter
+      aus (`≤ 15`). -/
+inductive LesartEbavSchwelle15 where
+  /-- Deutscher Wortlaut des Art. 2 Abs. 3 Buchst. c: strikt `< 15` (exakt `15` fällt unter DORA). -/
+  | wortlautDeWenigerAls15
+  /-- Englische/französische Fassung des Art. 2 Abs. 3 Buchst. c sowie ErwG 39: `≤ 15`
+      (exakt `15` noch von DORA ausgenommen). -/
+  | enFrUndErwg39NichtMehrAls15
+deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung des zeitlichen und persönlichen Geltungsbereichs der DORA.
     Alle sachverhaltsabhängigen Merkmale werden ausdrücklich als `Option` übergeben (keine
@@ -453,7 +507,8 @@ structure GeltungsSachverhalt where
   kleinesVersicherungsunternehmenArt4SolvII : Option Bool
   /-- Art. 2 Abs. 3 Buchst. c und Art. 3 Nr. 53: Gesamtzahl der Versorgungsanwärter einer EbAV. -/
   ebavVersorgungsanwaerter : Option Nat
-  /-- Art. 2 Abs. 3 Buchst. d: Gemäß Art. 2 und 3 RL 2014/65/EU (MiFID II) ausgenommene Person. -/
+  /-- Art. 2 Abs. 3 Buchst. d: Gemäß Art. 2 und 3 RL 2014/65/EU (MiFID II) ausgenommene Person
+      (nur relevant im Rahmen von `.wertpapierfirma`). -/
   mifidAusnahmeArt2Oder3 : Option Bool
   /-- Art. 2 Abs. 3 Buchst. f: Postgiroamt i. S. d. Art. 2 Abs. 5 Nr. 3 RL 2013/36/EU. -/
   postgiroamtArt2Abs5Nr3Crd : Option Bool
@@ -466,35 +521,33 @@ structure GeltungsSachverhalt where
   betrifftGrundlegendeStaatsfunktionArt1Abs3 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Prüft die gesetzliche Bereichsausnahme nach Art. 2 Abs. 3 Buchst. a–f für ein Finanzunternehmen.
-    Liefert `.ja`, wenn eine Ausnahme greift, `.nein`, wenn keine Ausnahme greift, und `.offen`,
-    wenn die maßgebliche Tatsache nicht geklärt ist. -/
-def ausnahmeArt2Abs3 (kat : FinanzunternehmenKategorie) (s : GeltungsSachverhalt) : Ergebnis :=
-  let katAusnahme : Ergebnis :=
-    match kat with
-    | .aifVerwalter => vonOption s.kleinerAifVerwalterArt3Abs2Aifmd
-    | .versicherungsUnternehmen => vonOption s.kleinesVersicherungsunternehmenArt4SolvII
-    | .ebav =>
-      match s.ebavVersorgungsanwaerter with
-      | some n => vonBool (n < 15)
-      | none => .offen
-    | .wertpapierfirma => vonOption s.mifidAusnahmeArt2Oder3
-    | .versicherungsvermittler =>
-      match s.groesse with
-      | some d => vonBool (istKmuArt3 kat d)
-      | none => .offen
-    | .kreditinstitut => vonOption s.postgiroamtArt2Abs5Nr3Crd
-    | _ => .nein
-  -- Art. 2 Abs. 3 Buchst. d (MiFID-Ausnahme) und Buchst. f (Postgiroämter) können im
-  -- Zweifel auch neben anderen Kategorien relevant sein; für klar unbetroffene Kategorien
-  -- reicht der kategoriebezogene Prüfpfad zuzüglich expliziter MiFID-Ausnahme.
+/-- Prüft die gesetzliche Bereichsausnahme nach Art. 2 Abs. 3 Buchst. a–f für ein Finanzunternehmen
+    unter expliziter Wahl der Sprachfassungs-Lesart `lesart15` für Buchst. c.
+    * Jede sektorale Bereichsausnahme greift ausschließlich für die ihr zugeordnete Kategorie.
+    * Insbesondere ist **Art. 2 Abs. 3 Buchst. d** (MiFID-II-Ausnahme nach Art. 2–3 RL 2014/65/EU)
+      strikt auf `.wertpapierfirma` beschränkt, damit z. B. Versicherungsunternehmen oder
+      Kreditinstitute (die sektoral von MiFID II ausgenommen sind, aber eigenständig unter Art. 2
+      Abs. 1 Buchst. a bzw. n DORA fallen) niemals fälschlich über Buchst. d ausgenommen oder
+      `.offen` werden. -/
+def ausnahmeArt2Abs3 (lesart15 : LesartEbavSchwelle15)
+    (kat : FinanzunternehmenKategorie) (s : GeltungsSachverhalt) : Ergebnis :=
   match kat with
-  | .wertpapierfirma => katAusnahme
-  | _ =>
-    match s.mifidAusnahmeArt2Oder3 with
-    | some true => .ja
-    | some false => katAusnahme
-    | none => ergebnisOder katAusnahme .offen
+  | .aifVerwalter => vonOption s.kleinerAifVerwalterArt3Abs2Aifmd
+  | .versicherungsUnternehmen => vonOption s.kleinesVersicherungsunternehmenArt4SolvII
+  | .ebav =>
+    match s.ebavVersorgungsanwaerter with
+    | some n =>
+      match lesart15 with
+      | .wortlautDeWenigerAls15 => vonBool (n < 15)
+      | .enFrUndErwg39NichtMehrAls15 => vonBool (n ≤ 15)
+    | none => .offen
+  | .wertpapierfirma => vonOption s.mifidAusnahmeArt2Oder3
+  | .versicherungsvermittler =>
+    match s.groesse with
+    | some d => vonBool (istKmuArt3 kat d)
+    | none => .offen
+  | .kreditinstitut => vonOption s.postgiroamtArt2Abs5Nr3Crd
+  | _ => .nein
 
 /-- Prüft die fakultative nationale Ausnahme nach Art. 2 Abs. 4 für Stellen i. S. d. Art. 2 Abs. 5
     Nr. 4–23 RL 2013/36/EU. -/
@@ -507,12 +560,13 @@ def ausnahmeArt2Abs4 (s : GeltungsSachverhalt) : Ergebnis :=
     | some false => .nein
     | _ => .offen
 
-/-- Gesamtprüfung, ob DORA nach Art. 1, 2 und 64 anwendbar ist.
+/-- Gesamtprüfung, ob DORA nach Art. 1, 2 und 64 anwendbar ist (unter expliziter Lesart
+    `lesart15` für Art. 2 Abs. 3 Buchst. c, ohne versteckten Standardwert).
     * Vor dem `17. 1. 2025` stets `.nein` (Art. 64).
     * Für `sonstigesUnternehmen` stets `.nein` (Art. 2 Abs. 1).
     * Berührt der Fall eine grundlegende Staatsfunktion nach Art. 1 Abs. 3, bleibt das Ergebnis
       ehrlich `.offen`. -/
-def doraAnwendbar (s : GeltungsSachverhalt) : Ergebnis :=
+def doraAnwendbar (lesart15 : LesartEbavSchwelle15) (s : GeltungsSachverhalt) : Ergebnis :=
   if !doraZeitlichAnwendbar s.datum then
     .nein
   else
@@ -524,7 +578,7 @@ def doraAnwendbar (s : GeltungsSachverhalt) : Ergebnis :=
       | some false => .ja
       | none => .offen
     | .finanzunternehmen kat =>
-      let aus3 := ausnahmeArt2Abs3 kat s
+      let aus3 := ausnahmeArt2Abs3 lesart15 kat s
       let aus4 := ausnahmeArt2Abs4 s
       let ausgenommen := ergebnisOder aus3 aus4
       match ausgenommen with
@@ -547,12 +601,18 @@ inductive Nis2VerhaeltnisErgebnis where
       Ausnahme nach Art. 2 Abs. 3 oder nationaler Ausnahme nach Art. 2 Abs. 4), sodass NIS-2
       weiterhin anwendbar bleibt. -/
   | nis2GiltWeiterWegenDoraAusnahme
-  /-- Art. 32 Abs. 8 DORA i. V. m. ErwG 20: Für (kritische) IKT-Drittdienstleister gilt DORA
-      unbeschadet der NIS-2-RL (kumulative Parallelaufsicht). -/
-  | kumulativDoraUndNis2
-  /-- DORA gilt, aber das Unternehmen fällt nicht als wesentliche/wichtige Einrichtung unter NIS-2. -/
+  /-- Art. 32 Abs. 8 DORA i. V. m. ErwG 20: Für als **kritisch eingestufte** IKT-Drittdienstleister
+      (**CTPP**) gilt der DORA-Überwachungsrahmen (Kapitel V Abschnitt II) unbeschadet der NIS-2-RL
+      (kumulative Parallelaufsicht). -/
+  | kumulativDoraCtppUndNis2
+  /-- Nicht als CTPP eingestufter IKT-Drittdienstleister unterliegt keiner direkten DORA-Überwachung
+      nach Kapitel V Abschnitt II (sondern ggf. allein der NIS-2-Aufsicht; mittelbare vertragliche
+      Pflichten über die Finanzunternehmen nach Art. 28–30 bleiben unberührt). -/
+  | nurNis2KeineDirekteDoraCtppAufsicht
+  /-- DORA gilt (als Finanzunternehmen oder eingestufter CTPP), aber das Unternehmen fällt nicht
+      als wesentliche/wichtige Einrichtung unter NIS-2. -/
   | nurDoraKeinNis2
-  /-- Weder DORA noch NIS-2 sind anwendbar. -/
+  /-- Weder DORA (Finanzunternehmen bzw. direkte CTPP-Aufsicht) noch NIS-2 sind anwendbar. -/
   | keinesVonBeiden
   /-- Sachverhalt oder Vorfrage offen. -/
   | offen
@@ -561,38 +621,52 @@ deriving DecidableEq, Repr
 /-- Bestimmt das Verhältnis zwischen DORA und NIS-2-RL (EU) 2022/2555.
     * Finanzunternehmen unter DORA + NIS-2 → *lex specialis* (Art. 1 Abs. 2 DORA / Art. 4 Abs. 1 NIS-2).
     * Von DORA ausgenommene Stellen (Art. 2 Abs. 3/4) + NIS-2 → NIS-2 gilt weiter (Art. 4 Abs. 1 Satz 2 NIS-2).
-    * IKT-Drittdienstleister unter DORA + NIS-2 → kumulative Geltung beider Rechtsakte (Art. 32 Abs. 8 DORA). -/
-def verhaeltnisZuNis2 (s : GeltungsSachverhalt)
+    * Als **kritisch eingestufte** IKT-Drittdienstleister (**CTPP**) + NIS-2 → kumulative
+      Parallelaufsicht beider Rechtsakte (Art. 32 Abs. 8 DORA, ErwG 20).
+    * **Nicht** als CTPP eingestufte IKT-Drittdienstleister + NIS-2 → keine direkte DORA-CTPP-Aufsicht,
+      sondern allein NIS-2-Aufsicht (vertragliche Anforderungen der Finanzunternehmen nach Art. 28–30
+      bleiben unberührt). -/
+def verhaeltnisZuNis2 (lesart15 : LesartEbavSchwelle15) (s : GeltungsSachverhalt)
+    (istEingestufterCtpp : Option Bool)
     (wesentlichOderWichtigNis2 : Option Bool) : Nis2VerhaeltnisErgebnis :=
-  match doraAnwendbar s, wesentlichOderWichtigNis2 with
-  | .ja, some true =>
+  match doraAnwendbar lesart15 s with
+  | .ja =>
     match s.kategorie with
-    | .finanzunternehmen _ => .doraLexSpecialisVerdraengtNis2
-    | .iktDrittdienstleister => .kumulativDoraUndNis2
+    | .finanzunternehmen _ =>
+      match wesentlichOderWichtigNis2 with
+      | some true => .doraLexSpecialisVerdraengtNis2
+      | some false => .nurDoraKeinNis2
+      | none => .offen
+    | .iktDrittdienstleister =>
+      match istEingestufterCtpp, wesentlichOderWichtigNis2 with
+      | some true, some true => .kumulativDoraCtppUndNis2
+      | some true, some false => .nurDoraKeinNis2
+      | some false, some true => .nurNis2KeineDirekteDoraCtppAufsicht
+      | some false, some false => .keinesVonBeiden
+      | _, _ => .offen
     | .sonstigesUnternehmen => .offen
-  | .ja, some false => .nurDoraKeinNis2
-  | .nein, some true => .nis2GiltWeiterWegenDoraAusnahme
-  | .nein, some false => .keinesVonBeiden
-  | _, _ => .offen
+  | .nein =>
+    match wesentlichOderWichtigNis2 with
+    | some true => .nis2GiltWeiterWegenDoraAusnahme
+    | some false => .keinesVonBeiden
+    | none => .offen
+  | .offen => .offen
 
-/-! ## Verhältnismäßigkeit und vereinfachter IKT-Risikomanagementrahmen (Art. 4, Art. 16) -/
+/-! ## Verhältnismäßigkeit, Art. 16 und Kleinstunternehmen (entkoppelt: Art. 3 Nr. 53, 60; Art. 4, 16) -/
 
-/-- Lesarten zum Grenzwert von exakt 100 Versorgungsanwärtern bei kleinen EbAV:
-    Art. 3 Nr. 53 verlangt „weniger als 100“, ErwG 42 spricht von „nicht mehr als 100“. -/
+/-- Lesarten zum Grenzwert von exakt `100` Versorgungsanwärtern bei kleinen EbAV:
+    * Im verbindlichen **Art. 3 Nr. 53** stimmen **DE** („weniger als 100“), **EN** („*fewer than
+      100*“) und **FR** („*moins de 100*“) sämtlich auf strikt `< 100` überein (in Einklang mit
+      Art. 5 RL (EU) 2016/2341 / EbAV-II).
+    * **ErwG 42** spricht demgegenüber von „nicht mehr als 100“ (`≤ 100`). Es handelt sich hierbei
+      um eine bloße, dem verbindlichen Artikeltext **strikt nachrangige** Erwägungsgrund-Ungenauigkeit
+      (keine gleichrangige Sprachfassungsdivergenz im Artikeltext wie bei Art. 2 Abs. 3 Buchst. c!). -/
 inductive LesartEbavSchwelle100 where
-  /-- Verbindlicher Wortlaut Art. 3 Nr. 53: strikt `< 100`. -/
+  /-- Verbindlicher, in DE/EN/FR übereinstimmender Wortlaut Art. 3 Nr. 53: strikt `< 100`. -/
   | wortlautArt3Nr53Streng
-  /-- Formulierung ErwG 42: `≤ 100`. -/
+  /-- Strikter nachrangiger Erwägungsgrund-Wortlaut ErwG 42 (`≤ 100`; keine gleichrangige Lesart
+      neben dem verbindlichen Artikeltext). -/
   | erwg42NichtMehrAls100
-deriving DecidableEq, Repr
-
-/-- Lesarten zum redaktionellen Fehlverweis in Art. 16 Abs. 3 Buchst. a
-    („Absatz 1 Unterabsatz 1 Buchstabe a“ statt „Absatz 1 Unterabsatz 2 Buchstabe a“). -/
-inductive LesartArt16Abs3Verweis where
-  /-- Strenger Wortlaut: Unterabsatz 1 enthält keinen Buchstaben a (Verweis läuft leer). -/
-  | wortlautUabs1Leer
-  /-- Systematische Berichtigung: Verweis zielt wie Buchst. b–d auf Unterabsatz 2 Buchstabe a. -/
-  | korrigiertUabs2BuchstA
 deriving DecidableEq, Repr
 
 /-- Prüft die Eigenschaft „kleine Einrichtung der betrieblichen Altersversorgung“ nach Art. 3 Nr. 53
@@ -612,24 +686,37 @@ structure Art16Voraussetzungen where
   emd2AusgenommenesEGeldInstitut : Option Bool
 deriving DecidableEq, Repr
 
-/-- Welches IKT-Risikomanagementregime des Kapitels II gilt für das Unternehmen? -/
-inductive RisikomanagementRegime where
-  /-- Kapitel II gilt nicht (DORA nicht anwendbar oder es handelt sich um einen IKT-Drittdienstleister). -/
-  | nichtAnwendbar
-  /-- Art. 16 Abs. 1 UAbs. 1: Art. 5–15 gelten nicht; es gilt der vereinfachte Rahmen nach Art. 16. -/
-  | vereinfachterRahmenArt16
-  /-- Art. 5–15 gelten grundsätzlich (Kleinstunternehmen sind NICHT in Art. 16 Abs. 1 UAbs. 1
-      aufgeführt!), jedoch mit den punktuellen gesetzlichen Erleichterungen für Kleinstunternehmen
-      (Art. 5 Abs. 3, Art. 6 Abs. 4–6, Art. 24, Art. 25 Abs. 3, Art. 26 Abs. 1, Art. 28 Abs. 2, Art. 30 Abs. 3 UAbs. 2). -/
-  | vollrahmenMitKleinstprivilegien
-  /-- Regulärer Vollrahmen nach Art. 5–15 (unter dem Verhältnismäßigkeitsgrundsatz des Art. 4). -/
-  | vollrahmenArt5Bis15
-  /-- Sachverhalt nicht vollständig geklärt. -/
-  | offen
+/-- Prüft unabhängig von Art. 16, ob ein Finanzunternehmen ein Kleinstunternehmen nach Art. 3 Nr. 60
+    ist. Für die vier ausgeschlossenen Marktinfrastrukturen (Handelsplatz, CCP, Transaktionsregister,
+    Zentralverwahrer) steht `.nein` bereits unabhängig von den Größenangaben fest. -/
+def istKleinstunternehmenStatus (kat : FinanzunternehmenKategorie)
+    (groesse : Option UnternehmensgroesseDaten) : Ergebnis :=
+  if istMarktinfrastrukturAusschlussKleinst kat then
+    .nein
+  else
+    match groesse with
+    | some d => vonBool (istKleinstunternehmenArt3Nr60 kat d)
+    | none => .offen
+
+/-- Entkoppelte Einordnung eines Unternehmens nach Kapitel II, Art. 16 Abs. 1 UAbs. 1 und
+    Art. 3 Nr. 60.
+    Beide Privilegierungsmerkmale (`vereinfachterRahmenArt16` und `istKleinstunternehmen`) sind
+    rechtlich unabhängig voneinander und können **kumulativ** vorliegen (z. B. eine kleine EbAV mit
+    50 Versorgungsanwärtern, `< 10` Beschäftigten und `≤ 2 Mio. EUR` Umsatz/Bilanzsumme): Ein solches
+    Institut genießt den vereinfachten Rahmen nach Art. 16 **und** behält sämtliche
+    Kleinstunternehmens-Privilegien (Art. 24 Abs. 1, 3–6, Art. 25 Abs. 3, Art. 26 Abs. 1, Art. 28
+    Abs. 2, Art. 30 Abs. 3 UAbs. 2). -/
+structure RisikomanagementEinordnung where
+  /-- Gilt Kapitel II (DORA anwendbar und Finanzunternehmen i. S. d. Art. 2 Abs. 2)? -/
+  kapitelIIAnwendbar : Ergebnis
+  /-- Art. 16 Abs. 1 UAbs. 1: Gilt der vereinfachte Rahmen (Befreiung von Art. 5–15)? -/
+  vereinfachterRahmenArt16 : Ergebnis
+  /-- Art. 3 Nr. 60: Liegt ein Kleinstunternehmen vor (unter Ausschluss der vier Marktinfrastrukturen)? -/
+  istKleinstunternehmen : Ergebnis
 deriving DecidableEq, Repr
 
 /-- Prüft, ob eine der fünf abschließenden Fallgruppen des Art. 16 Abs. 1 UAbs. 1 vorliegt. -/
-def unterfaelltArt16Abs1Uabs1 (lesart : LesartEbavSchwelle100)
+def unterfaelltArt16Abs1Uabs1 (lesart100 : LesartEbavSchwelle100)
     (kat : FinanzunternehmenKategorie) (s : GeltungsSachverhalt)
     (v : Art16Voraussetzungen) : Ergebnis :=
   let crdOhneOptOut : Ergebnis :=
@@ -645,39 +732,40 @@ def unterfaelltArt16Abs1Uabs1 (lesart : LesartEbavSchwelle100)
   | .ebav =>
     let ebavKlein : Ergebnis :=
       match s.ebavVersorgungsanwaerter with
-      | some n => vonBool (istKleineEbav lesart n)
+      | some n => vonBool (istKleineEbav lesart100 n)
       | none => .offen
     ergebnisOder ebavKlein crdOhneOptOut
   | _ => crdOhneOptOut
 
-/-- Bestimmt das anwendbare IKT-Risikomanagementregime (Kapitel II) unter klarer Trennung von
-    Art. 16 Abs. 1 UAbs. 1 und den punktuellen Kleinstunternehmens-Erleichterungen nach Art. 3 Nr. 60. -/
-def bestimmeRisikomanagementRegime (lesart : LesartEbavSchwelle100)
-    (s : GeltungsSachverhalt) (v : Art16Voraussetzungen) : RisikomanagementRegime :=
-  match doraAnwendbar s with
-  | .nein => .nichtAnwendbar
-  | .offen => .offen
+/-- Bestimmt die entkoppelte Einordnung nach Kapitel II, Art. 16 Abs. 1 UAbs. 1 und Art. 3 Nr. 60
+    unter expliziter Angabe beider EbAV-Schwellen-Lesarten (`lesart15` und `lesart100`).
+    Kleinstunternehmen sind NICHT automatisch in Art. 16 Abs. 1 UAbs. 1 enthalten, und umgekehrt
+    verliert ein Art.-16-Institut durch Art. 16 niemals seinen Kleinstunternehmensstatus. -/
+def bestimmeRisikomanagementEinordnung
+    (lesart15 : LesartEbavSchwelle15) (lesart100 : LesartEbavSchwelle100)
+    (s : GeltungsSachverhalt) (v : Art16Voraussetzungen) : RisikomanagementEinordnung :=
+  match doraAnwendbar lesart15 s with
+  | .nein =>
+    { kapitelIIAnwendbar := .nein
+      vereinfachterRahmenArt16 := .nein
+      istKleinstunternehmen := .nein }
+  | .offen =>
+    { kapitelIIAnwendbar := .offen
+      vereinfachterRahmenArt16 := .offen
+      istKleinstunternehmen :=
+        match s.kategorie with
+        | .finanzunternehmen kat => istKleinstunternehmenStatus kat s.groesse
+        | _ => .nein }
   | .ja =>
     match s.kategorie with
-    | .iktDrittdienstleister | .sonstigesUnternehmen => .nichtAnwendbar
+    | .iktDrittdienstleister | .sonstigesUnternehmen =>
+      { kapitelIIAnwendbar := .nein
+        vereinfachterRahmenArt16 := .nein
+        istKleinstunternehmen := .nein }
     | .finanzunternehmen kat =>
-      match unterfaelltArt16Abs1Uabs1 lesart kat s v with
-      | .ja => .vereinfachterRahmenArt16
-      | .offen => .offen
-      | .nein =>
-        match s.groesse with
-        | some d =>
-          if istKleinstunternehmenArt3Nr60 kat d then
-            .vollrahmenMitKleinstprivilegien
-          else
-            .vollrahmenArt5Bis15
-        | none => .offen
-
-/-- Prüft die Durchführbarkeit des RTS-Auftrags nach Art. 16 Abs. 3 Buchst. a je nach Lesart des
-    redaktionellen Fehlverweises („Absatz 1 Unterabsatz 1 Buchstabe a“). -/
-def art16Abs3BuchstAVerweisWirksam : LesartArt16Abs3Verweis → Ergebnis
-  | .wortlautUabs1Leer => .nein
-  | .korrigiertUabs2BuchstA => .ja
+      { kapitelIIAnwendbar := .ja
+        vereinfachterRahmenArt16 := unterfaelltArt16Abs1Uabs1 lesart100 kat s v
+        istKleinstunternehmen := istKleinstunternehmenStatus kat s.groesse }
 
 /-! ## Grenzfälle, Beispiele und strukturelle Sätze -/
 
@@ -728,48 +816,100 @@ theorem art64_monoton (d1 d2 : DatumZahl) (h : d1 ≤ d2)
   simp [doraZeitlichAnwendbar, geltungsbeginnDatum] at h1 ⊢
   exact Nat.le_trans h1 h
 
-theorem kreditinstitut_ab_stichtag_erfasst :
-    doraAnwendbar (beispielKreditinstitut 20250117 none) = .ja := rfl
+theorem kreditinstitut_ab_stichtag_erfasst (l : LesartEbavSchwelle15) :
+    doraAnwendbar l (beispielKreditinstitut 20250117 none) = .ja := by
+  cases l <;> rfl
 
-theorem kreditinstitut_einen_tag_vorher_nicht_erfasst :
-    doraAnwendbar (beispielKreditinstitut 20250116 none) = .nein := rfl
+theorem kreditinstitut_einen_tag_vorher_nicht_erfasst (l : LesartEbavSchwelle15) :
+    doraAnwendbar l (beispielKreditinstitut 20250116 none) = .nein := by
+  cases l <;> rfl
 
 theorem ikt_drittdienstleister_kein_finanzunternehmen :
     istFinanzunternehmen .iktDrittdienstleister = false := rfl
 
-theorem ebav_14_anwaerter_ausgenommen_art2_3_c :
-    doraAnwendbar (beispielEbav 14 ⟨20, 5000000, 5000000⟩) = .nein := rfl
+/-- Sprachfassungsdivergenz bei Art. 2 Abs. 3 Buchst. c (EbAV-Schwelle 15):
+    * `14` Versorgungsanwärter sind unter BEIDEN Lesarten ausgenommen (`.nein`).
+    * `16` Versorgungsanwärter sind unter BEIDEN Lesarten erfasst (`.ja`).
+    * Bei exakt `15` Versorgungsanwärtern führt der deutsche Wortlaut („weniger als 15“, `< 15`)
+      zur DORA-Anwendung (`.ja`), während EN („not more than 15 members“), FR („ne comptent pas
+      plus de quinze“) und ErwG 39 („nicht mehr als 15“, `≤ 15`) die EbAV noch ausnehmen (`.nein`). -/
+theorem ebav_15_sprachfassungsdivergenz_art2_3_c :
+    (∀ l : LesartEbavSchwelle15,
+      doraAnwendbar l (beispielEbav 14 ⟨20, 5000000, 5000000⟩) = .nein) ∧
+    (∀ l : LesartEbavSchwelle15,
+      doraAnwendbar l (beispielEbav 16 ⟨20, 5000000, 5000000⟩) = .ja) ∧
+    doraAnwendbar .wortlautDeWenigerAls15 (beispielEbav 15 ⟨20, 5000000, 5000000⟩) = .ja ∧
+    doraAnwendbar .enFrUndErwg39NichtMehrAls15 (beispielEbav 15 ⟨20, 5000000, 5000000⟩) = .nein := by
+  refine ⟨?_, ?_, rfl, rfl⟩
+  · intro l; cases l <;> rfl
+  · intro l; cases l <;> rfl
 
-theorem ebav_15_anwaerter_erfasst_art2_3_c :
-    doraAnwendbar (beispielEbav 15 ⟨20, 5000000, 5000000⟩) = .ja := rfl
-
-/-- Dreifach-Stufung bei EbAV: `< 15` ausgenommen (Art. 2 Abs. 3 Buchst. c), `15..99` vereinfachter
+/-- Dreifach-Stufung bei EbAV: `< 15` ausgenommen (Art. 2 Abs. 3 Buchst. c), `15/16..99` vereinfachter
     Rahmen (Art. 16 i. V. m. Art. 3 Nr. 53), `≥ 100` Vollrahmen (Art. 5–15). -/
 theorem ebav_99_vereinfachter_rahmen_art16 :
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+    bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       (beispielEbav 99 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen =
-      .vereinfachterRahmenArt16 := rfl
+      { kapitelIIAnwendbar := .ja
+        vereinfachterRahmenArt16 := .ja
+        istKleinstunternehmen := .nein } := rfl
 
 theorem ebav_100_vollrahmen_nach_art3_nr53 :
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+    bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       (beispielEbav 100 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen =
-      .vollrahmenArt5Bis15 := rfl
+      { kapitelIIAnwendbar := .ja
+        vereinfachterRahmenArt16 := .nein
+        istKleinstunternehmen := .nein } := rfl
 
-/-- Grenzwert-Divergenz zwischen Art. 3 Nr. 53 („weniger als 100“) und ErwG 42 („nicht mehr als 100“)
-    bei exakt 100 Versorgungsanwärtern. -/
+/-- Gegenüberstellung von verbindlichem Art. 3 Nr. 53 (DE, EN und FR stimmen überein auf `< 100`,
+    entsprechend Art. 5 RL (EU) 2016/2341) und nachrangiger ErwG-42-Ungenauigkeit („nicht mehr als
+    100“) bei exakt `100` Versorgungsanwärtern: `erwg42NichtMehrAls100` ist dem verbindlichen
+    Artikeltext strikt nachrangig (keine gleichrangige Sprachfassungsdivergenz). -/
 theorem ebav_100_divergenz_art3_nr53_vs_erwg42 :
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
-      (beispielEbav 100 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen ≠
-    bestimmeRisikomanagementRegime .erwg42NichtMehrAls100
-      (beispielEbav 100 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen := by
-  decide
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
+      (beispielEbav 100 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen).vereinfachterRahmenArt16 = .nein ∧
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .erwg42NichtMehrAls100
+      (beispielEbav 100 ⟨20, 5000000, 5000000⟩) keineArt16Voraussetzungen).vereinfachterRahmenArt16 = .ja :=
+  ⟨rfl, rfl⟩
 
 /-- Kleinstunternehmen (Art. 3 Nr. 60) unterliegen NICHT dem vereinfachten Rahmen des Art. 16 Abs. 1
     UAbs. 1, sondern dem Vollrahmen Art. 5–15 mit punktuellen gesetzlichen Erleichterungen. -/
 theorem kleinst_kreditinstitut_nicht_in_art16_sondern_vollrahmen_mit_privilegien :
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+    bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       (beispielKreditinstitut 20250117 (some ⟨9, 2000000, 2000000⟩))
-      keineArt16Voraussetzungen = .vollrahmenMitKleinstprivilegien := rfl
+      keineArt16Voraussetzungen =
+      { kapitelIIAnwendbar := .ja
+        vereinfachterRahmenArt16 := .nein
+        istKleinstunternehmen := .ja } := rfl
+
+/-- Entkopplung Art. 16 & Kleinstunternehmen: Eine kleine EbAV (50 Versorgungsanwärter), die
+    zugleich Kleinstunternehmen nach Art. 3 Nr. 60 ist (`< 10` Beschäftigte und `≤ 2 Mio. EUR`),
+    erfüllt BEIDE Privilegierungsmerkmale kumulativ (`vereinfachterRahmenArt16 = .ja` UND
+    `istKleinstunternehmen = .ja`). -/
+theorem ebav_50_als_kleinstunternehmen_kumulative_einordnung :
+    bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
+      (beispielEbav 50 ⟨5, 1000000, 1000000⟩) keineArt16Voraussetzungen =
+      { kapitelIIAnwendbar := .ja
+        vereinfachterRahmenArt16 := .ja
+        istKleinstunternehmen := .ja } := rfl
+
+/-- Art. 2 Abs. 3 Buchst. d (MiFID-II-Ausnahme) ist strikt auf Wertpapierfirmen beschränkt:
+    Versicherungsunternehmen und Kreditinstitute bleiben auch dann unter DORA (`.ja`), wenn
+    `mifidAusnahmeArt2Oder3` `some true` oder `none` ist, während eine nach Art. 2–3 MiFID II
+    ausgenommene Wertpapierfirma ausgenommen ist (`.nein`). -/
+theorem mifid_ausnahme_art2_3_d_nur_fuer_wertpapierfirmen :
+    let basis := beispielKreditinstitut geltungsbeginnDatum none
+    let versicherung : GeltungsSachverhalt := {
+      basis with kategorie := .finanzunternehmen .versicherungsUnternehmen
+    }
+    let wertpapier : GeltungsSachverhalt := {
+      basis with kategorie := .finanzunternehmen .wertpapierfirma
+    }
+    doraAnwendbar .wortlautDeWenigerAls15 { versicherung with mifidAusnahmeArt2Oder3 := some true } = .ja ∧
+    doraAnwendbar .wortlautDeWenigerAls15 { versicherung with mifidAusnahmeArt2Oder3 := none } = .ja ∧
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with mifidAusnahmeArt2Oder3 := some true } = .ja ∧
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with mifidAusnahmeArt2Oder3 := none } = .ja ∧
+    doraAnwendbar .wortlautDeWenigerAls15 { wertpapier with mifidAusnahmeArt2Oder3 := some true } = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Grenze Kleinstunternehmen: 9 Beschäftigte und 2 Mio. EUR = Kleinstunternehmen;
     10 Beschäftigte oder 2 000 001 EUR (bei beiden Finanzgrößen) = kein Kleinstunternehmen. -/
@@ -781,21 +921,25 @@ theorem kleinstunternehmen_grenze_umsatz_bilanz_2mio :
     istKleinstunternehmenArt3Nr60 .kreditinstitut ⟨9, 2000000, 3000000⟩ = true ∧
     istKleinstunternehmenArt3Nr60 .kreditinstitut ⟨9, 2000001, 2000001⟩ = false := ⟨rfl, rfl⟩
 
-/-- Marktinfrastruktur-Paradoxon aus Art. 3 Nr. 60, 63 und 64: Ein Handelsplatz (oder CCP,
+/-- Wortlaut-Auffälligkeit bei Art. 3 Nr. 60, 63 und 64: Ein Handelsplatz (oder CCP,
     Transaktionsregister, Zentralverwahrer) mit 5 Beschäftigten und 1 Mio. EUR Umsatz/Bilanzsumme
     ist nach Nr. 60 KEIN Kleinstunternehmen, verfehlt wegen `< 10` und `≤ 2 Mio. EUR` die
-    Untergrenzen des Kleinunternehmens (Nr. 63) und gilt nach dem Wortlaut der Nr. 64
-    („kein Kleinunternehmen“, `< 250`, `≤ 50/43 Mio. EUR`) als mittleres Unternehmen. -/
+    Untergrenzen des Kleinunternehmens (Nr. 63) und fällt nach dem Wortlaut der Nr. 64
+    („kein Kleinunternehmen“, `< 250`, `≤ 50/43 Mio. EUR`) unter „mittleres Unternehmen“.
+    Operative Folge: Da Nr. 63 und Nr. 64 im operativen Text ausschließlich in Art. 2 Abs. 3
+    Buchst. e (Versicherungsvermittler) wirken, hat dies für Marktinfrastrukturen **keine
+    materielle Rechtsfolge**. -/
 theorem marktinfrastruktur_kleinst_paradoxon_art3_nr60_63_64 :
     let d : UnternehmensgroesseDaten := ⟨5, 1000000, 1000000⟩
     istKleinstunternehmenArt3Nr60 .handelsplatz d = false ∧
     istKleinunternehmenArt3Nr63 d = false ∧
     istMittleresUnternehmenArt3Nr64Wortlaut d = true := ⟨rfl, rfl, rfl⟩
 
-/-- Schwellenlücke zwischen Art. 3 Nr. 60 und Nr. 63 für jedes Finanzunternehmen: Ein Unternehmen mit
-    15 Beschäftigten und 1,5 Mio. EUR Umsatz/Bilanzsumme überspringt wegen der Untergrenze
-    „2 Mio. EUR überschreitet“ in Nr. 63 die Stufe Kleinunternehmen und fällt unmittelbar unter die
-    Wortlautdefinition „mittleres Unternehmen“ des Art. 3 Nr. 64. -/
+/-- Schwellenlücke zwischen Art. 3 Nr. 60 und Nr. 63: Ein Unternehmen mit 15 Beschäftigten und
+    1,5 Mio. EUR Umsatz/Bilanzsumme überspringt wegen der Untergrenze „2 Mio. EUR überschreitet“ in
+    Nr. 63 die Stufe Kleinunternehmen und wird unmittelbar von Nr. 64 aufgefangen (relevant
+    ausschließlich für die KMU-Ausnahme des Art. 2 Abs. 3 Buchst. e bei Versicherungsvermittlern,
+    wo Nr. 64 jede Regelungslücke schließt). -/
 theorem kmu_zwischenbereich_ueberspringt_kleinunternehmen_art3_nr63_64 :
     let d : UnternehmensgroesseDaten := ⟨15, 1500000, 1500000⟩
     istKleinstunternehmenArt3Nr60 .kreditinstitut d = false ∧
@@ -818,8 +962,9 @@ theorem versicherungsvermittler_kmu_ausgenommen_gross_erfasst :
       mitgliedstaatNutztArt2Abs4Ausnahme := some false
       betrifftGrundlegendeStaatsfunktionArt1Abs3 := some false
     }
-    doraAnwendbar basis = .nein ∧
-    doraAnwendbar { basis with groesse := some ⟨250, 50000000, 43000000⟩ } = .ja := ⟨rfl, rfl⟩
+    doraAnwendbar .wortlautDeWenigerAls15 basis = .nein ∧
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with groesse := some ⟨250, 50000000, 43000000⟩ } = .ja :=
+  ⟨rfl, rfl⟩
 
 /-- Fakultative nationale Ausnahme Art. 2 Abs. 4 vs. Art. 16 Abs. 1 UAbs. 1:
     Nutzt der Mitgliedstaat das Opt-out für ein CRD-Art.-2-Abs.-5-Nr.-4–23-Institut, gilt DORA nicht;
@@ -839,24 +984,31 @@ theorem art2_abs4_opt_out_dreiteilung :
       mitgliedstaatNutztArt2Abs4Ausnahme := optOut
       betrifftGrundlegendeStaatsfunktionArt1Abs3 := some false
     }
-    doraAnwendbar (crdInstitut (some true)) = .nein ∧
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
-      (crdInstitut (some false)) keineArt16Voraussetzungen = .vereinfachterRahmenArt16 ∧
-    doraAnwendbar (crdInstitut none) = .offen := ⟨rfl, rfl, rfl⟩
+    doraAnwendbar .wortlautDeWenigerAls15 (crdInstitut (some true)) = .nein ∧
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
+      (crdInstitut (some false)) keineArt16Voraussetzungen).vereinfachterRahmenArt16 = .ja ∧
+    doraAnwendbar .wortlautDeWenigerAls15 (crdInstitut none) = .offen := ⟨rfl, rfl, rfl⟩
 
 /-- Lex-specialis-Spaltung zu NIS-2 (Art. 1 Abs. 2 DORA i. V. m. Art. 4 Abs. 1 NIS-2 und Art. 32 Abs. 8 DORA):
-    1. Erfasstes Finanzunternehmen → DORA verdrängt NIS-2 als lex specialis.
-    2. Nach Art. 2 Abs. 3 oder Abs. 4 ausgenommenes Finanzunternehmen → NIS-2 gilt weiter!
-    3. IKT-Drittdienstleister (z. B. Cloud-Anbieter / CTPP) → kumulative Parallelaufsicht unter DORA und NIS-2! -/
+    1. Erfasstes Finanzunternehmen (Kreditinstitut) → DORA verdrängt NIS-2 als lex specialis.
+    2. Nach Art. 2 Abs. 3 Buchst. f ausgenommenes Postgiroamt, das unter NIS-2 fällt → NIS-2 gilt weiter!
+    3. Als kritisch eingestufter IKT-Drittdienstleister (**CTPP**) unter NIS-2 → kumulative
+       Parallelaufsicht unter DORA (Kapitel V Abschnitt II) und NIS-2 nach Art. 32 Abs. 8!
+    4. **Nicht** als CTPP eingestufter IKT-Drittdienstleister unter NIS-2 → keine direkte
+       DORA-CTPP-Aufsicht, sondern allein NIS-2-Aufsicht! -/
 theorem nis2_lex_specialis_spaltung_und_ctpp_kumulation :
     let bank := beispielKreditinstitut geltungsbeginnDatum (some ⟨500, 100000000, 500000000⟩)
-    let ausgenommeneEbav := beispielEbav 14 ⟨20, 5000000, 5000000⟩
-    let cloudAnbieter : GeltungsSachverhalt := {
+    let postgiroamt : GeltungsSachverhalt := {
+      bank with postgiroamtArt2Abs5Nr3Crd := some true
+    }
+    let iktAnbieter : GeltungsSachverhalt := {
       bank with kategorie := .iktDrittdienstleister
     }
-    verhaeltnisZuNis2 bank (some true) = .doraLexSpecialisVerdraengtNis2 ∧
-    verhaeltnisZuNis2 ausgenommeneEbav (some true) = .nis2GiltWeiterWegenDoraAusnahme ∧
-    verhaeltnisZuNis2 cloudAnbieter (some true) = .kumulativDoraUndNis2 := ⟨rfl, rfl, rfl⟩
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 bank none (some true) = .doraLexSpecialisVerdraengtNis2 ∧
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 postgiroamt none (some true) = .nis2GiltWeiterWegenDoraAusnahme ∧
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 iktAnbieter (some true) (some true) = .kumulativDoraCtppUndNis2 ∧
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 iktAnbieter (some false) (some true) =
+      .nurNis2KeineDirekteDoraCtppAufsicht := ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Auch ein nationales Opt-out nach Art. 2 Abs. 4 DORA entlässt eine unter NIS-2 fallende Stelle
     nicht aus der Cybersicherheitsaufsicht: Über Art. 4 Abs. 1 Satz 2 NIS-2 greift NIS-2 wieder ein. -/
@@ -866,32 +1018,29 @@ theorem art2_abs4_opt_out_rueckfall_in_nis2 :
       crdArt2Abs5Nr4Bis23Stelle := some true
       mitgliedstaatNutztArt2Abs4Ausnahme := some true
     }
-    verhaeltnisZuNis2 crdOptOut (some true) = .nis2GiltWeiterWegenDoraAusnahme := rfl
-
-/-- Redaktioneller Fehlverweis in Art. 16 Abs. 3 Buchst. a trennt die beiden Lesarten. -/
-theorem art16_abs3_verweis_lesarten_divergieren :
-    art16Abs3BuchstAVerweisWirksam .wortlautUabs1Leer = .nein ∧
-    art16Abs3BuchstAVerweisWirksam .korrigiertUabs2BuchstA = .ja := ⟨rfl, rfl⟩
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 crdOptOut none (some true) =
+      .nis2GiltWeiterWegenDoraAusnahme := rfl
 
 /-- Grundlegende Staatsfunktionen nach Art. 1 Abs. 3 halten die DORA-Anwendung stets ehrlich `.offen`. -/
 theorem art1_abs3_staatsfunktion_offen :
     let bank := beispielKreditinstitut geltungsbeginnDatum none
-    doraAnwendbar { bank with betrifftGrundlegendeStaatsfunktionArt1Abs3 := some true } = .offen := rfl
+    doraAnwendbar .wortlautDeWenigerAls15
+      { bank with betrifftGrundlegendeStaatsfunktionArt1Abs3 := some true } = .offen := rfl
 
 /-- Sämtliche gesetzlichen Bereichsausnahmen des Art. 2 Abs. 3 Buchst. a, b, d und f führen zu `.nein`
-    (Buchst. c EbAV `< 15` und Buchst. e Versicherungsvermittler KMU sind bereits oben bewiesen). -/
+    (Buchst. c EbAV und Buchst. e Versicherungsvermittler KMU sind bereits oben bewiesen). -/
 theorem art2_abs3_weitere_ausnahmen_a_b_d_f :
     let basis := beispielKreditinstitut geltungsbeginnDatum none
-    doraAnwendbar { basis with
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with
       kategorie := .finanzunternehmen .aifVerwalter
       kleinerAifVerwalterArt3Abs2Aifmd := some true } = .nein ∧
-    doraAnwendbar { basis with
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with
       kategorie := .finanzunternehmen .versicherungsUnternehmen
       kleinesVersicherungsunternehmenArt4SolvII := some true } = .nein ∧
-    doraAnwendbar { basis with
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with
       kategorie := .finanzunternehmen .wertpapierfirma
       mifidAusnahmeArt2Oder3 := some true } = .nein ∧
-    doraAnwendbar { basis with postgiroamtArt2Abs5Nr3Crd := some true } = .nein :=
+    doraAnwendbar .wortlautDeWenigerAls15 { basis with postgiroamtArt2Abs5Nr3Crd := some true } = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Alle übrigen Fallgruppen des vereinfachten Rahmens nach Art. 16 Abs. 1 UAbs. 1
@@ -899,17 +1048,17 @@ theorem art2_abs3_weitere_ausnahmen_a_b_d_f :
     EMD2-ausgenommenes E-Geld-Institut). -/
 theorem art16_abs1_uabs1_sektorale_fallgruppen :
     let basis := beispielKreditinstitut geltungsbeginnDatum (some ⟨30, 5000000, 5000000⟩)
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       { basis with kategorie := .finanzunternehmen .wertpapierfirma }
-      { keineArt16Voraussetzungen with kleineNichtVerflochteneWertpapierfirma := some true } =
-      .vereinfachterRahmenArt16 ∧
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+      { keineArt16Voraussetzungen with kleineNichtVerflochteneWertpapierfirma := some true }).vereinfachterRahmenArt16 =
+      .ja ∧
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       { basis with kategorie := .finanzunternehmen .zahlungsinstitut }
-      { keineArt16Voraussetzungen with psd2AusgenommenesZahlungsinstitut := some true } =
-      .vereinfachterRahmenArt16 ∧
-    bestimmeRisikomanagementRegime .wortlautArt3Nr53Streng
+      { keineArt16Voraussetzungen with psd2AusgenommenesZahlungsinstitut := some true }).vereinfachterRahmenArt16 =
+      .ja ∧
+    (bestimmeRisikomanagementEinordnung .wortlautDeWenigerAls15 .wortlautArt3Nr53Streng
       { basis with kategorie := .finanzunternehmen .eGeldInstitut }
-      { keineArt16Voraussetzungen with emd2AusgenommenesEGeldInstitut := some true } =
-      .vereinfachterRahmenArt16 := ⟨rfl, rfl, rfl⟩
+      { keineArt16Voraussetzungen with emd2AusgenommenesEGeldInstitut := some true }).vereinfachterRahmenArt16 =
+      .ja := ⟨rfl, rfl, rfl⟩
 
 end EuLawLean.DORA
