@@ -130,3 +130,6 @@ import EuLawLean.Maschinen.MarktueberwachungUndSanktionen
 import EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken
 import EuLawLean.Geschaeftsgeheimnisse.VerfahrenUndAbhilfen
 import EuLawLean.Geschaeftsgeheimnisse.DatenrechtBruecken
+import EuLawLean.CPC.GeltungUndBefugnisse
+import EuLawLean.CPC.KoordinationUndAlarme
+import EuLawLean.CPC.AnhangUndDurchsetzungsbruecken
