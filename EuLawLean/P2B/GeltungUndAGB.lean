@@ -1,13 +1,16 @@
 import EuLawLean.Grundlagen.Quelle
 import EuLawLean.Grundlagen.Ergebnis
+import EuLawLean.DSA.Pflichten
 
 /-!
 # P2B-VO: Geltungsbereich, Begriffe, AGB und Kontobeschränkungen (Art. 1–4 VO (EU) 2019/1150)
 
 Rechtsakt: Verordnung (EU) 2019/1150 des Europäischen Parlaments und des Rates vom 20. Juni 2019
 zur Förderung von Fairness und Transparenz für gewerbliche Nutzer von Online-Vermittlungsdiensten
-(P2B-VO), Amtsblattfassung ABl. L 186 vom 11. 7. 2019, S. 57–79 (CELEX `32019R1150`; keine
-Änderungs- oder konsolidierte Fassung vorhanden).
+(P2B-VO), Amtsblattfassung ABl. L 186 vom 11. 7. 2019, S. 57–79 (CELEX `32019R1150`; in CELLAR
+existieren die Basiskonsolidierung `02019R1150-20190711` sowie zwei nicht-deutsche Berichtigungen
+R(01) ET und R(02) DA; der deutsche Normtext ist unverändert und wortgleich zur Amtsblattfassung
+`32019R1150`).
 
 Modelliert:
 * **Art. 1 Abs. 1–5 und Art. 2 Nr. 1–13**: Sachlicher und räumlicher Anwendungsbereich für
@@ -17,21 +20,24 @@ Modelliert:
   Angebot von Waren/Dienstleistungen an in der EU befindliche Verbraucher nach dem
   *Pammer/Alpenhof*-Ausrichtungskriterium aus ErwG 9, ohne Erfordernis eines Wohnsitzes oder einer
   Staatsangehörigkeit des Verbrauchers in der EU). Bereichsausnahmen nach Art. 1 Abs. 3
-  (Online-Zahlungsdienste, Online-Werbeinstrumente und Online-Werbebörsen) sowie Ausschluss reiner
-  P2P- und B2B-Dienste (ErwG 11). Definition der Online-Vermittlungsdienste (Art. 2 Nr. 2 Buchst.
-  a–c, abschlussortunabhängig nach Buchst. b und ErwG 10) und der einseitig festgelegten AGB
-  (Art. 2 Nr. 10, Gesamtbewertung trotz einzelner Verhandlungen).
+  (Online-Zahlungsdienste, Online-Werbeinstrumente und Online-Werbebörsen; das Nichtgreifen der
+  Ausnahme ersetzt nicht die positive Prüfung von Art. 2 Nr. 2 bzw. Art. 2 Nr. 5) sowie Ausschluss
+  reiner P2P- und B2B-Dienste (ErwG 11). Definition der Online-Vermittlungsdienste (Art. 2 Nr. 2
+  Buchst. a–c, abschlussortunabhängig nach Buchst. b und ErwG 10) und der einseitig festgelegten
+  AGB (Art. 2 Nr. 10, Gesamtbewertung trotz einzelner Verhandlungen).
 * **Art. 3 Abs. 1–5**: Kumulative AGB-Anforderungen (Abs. 1 Buchst. a–e), Änderungsverfahren mit
   Unterrichtung auf dauerhaftem Datenträger und angemessener, verhältnismäßiger Vorlauffrist von
   **mindestens 15 Tagen** bzw. längerer Frist bei notwendigen technischen oder geschäftlichen
   Anpassungen (Abs. 2 UAbs. 1–2), Kündigungsrecht vor Fristablauf (Abs. 2 UAbs. 3) samt
-  textlichem Fristenparadoxon bei verlängerten Änderungsfristen `> 15` Tage, Fristverzicht durch
-  schriftliche Erklärung, eindeutige bestätigende Handlung oder Neueinstellen von Waren/Diensten
-  einschließlich der Rückausnahme bei erheblichen Anpassungen (Abs. 2 UAbs. 4–5),
-  **Nichtigkeitsfolge** (*erga omnes* und *ex tunc*, ErwG 20) bei Verstößen gegen Abs. 1 oder
-  Abs. 2 (Abs. 3), Fristausnahmen bei gesetzlicher/behördlicher Pflicht oder unmittelbarer Gefahr
-  — die jedoch nur die Frist nach Abs. 2 UAbs. 2, nicht die Mitteilungspflicht auf dauerhaftem
-  Datenträger nach Abs. 2 UAbs. 1 entfallen lassen (Abs. 4) — sowie Erkennbarkeit der
+  textlichem Fristenparadoxon bei verlängerten Änderungsfristen `> 16` Tage (und Umkehrbeweis für
+  `≤ 16` Tage), Fristverzicht durch schriftliche Erklärung, eindeutige bestätigende Handlung oder
+  Neueinstellen von Waren/Diensten einschließlich der Rückausnahme bei erheblichen Anpassungen
+  (Abs. 2 UAbs. 4–5), **Nichtigkeitsfolge** (*erga omnes* und *ex tunc*, ErwG 20) bei Verstößen
+  gegen Abs. 1 oder Abs. 2 (Abs. 3) — samt substantieller Abgrenzung gegenüber Art. 5–7, Art. 8
+  Buchst. b–c, Art. 9 und Art. 10, für die Art. 3 Abs. 3 keine unmittelbare unionsrechtliche
+  Nichtigkeit anordnet —, Fristausnahmen bei gesetzlicher/behördlicher Pflicht oder unmittelbarer
+  Gefahr — die jedoch nur die Frist nach Abs. 2 UAbs. 2, nicht die Mitteilungspflicht auf
+  dauerhaftem Datenträger nach Abs. 2 UAbs. 1 entfallen lassen (Abs. 4) — sowie Erkennbarkeit der
   Unternehmensidentität (Abs. 5).
 * **Art. 4 Abs. 1–5**: Einschränkung und Aussetzung in Bezug auf einzelne Waren/Dienstleistungen
   (Begründung auf dauerhaftem Datenträger vor oder gleichzeitig mit Wirksamwerden, Abs. 1),
@@ -40,13 +46,17 @@ Modelliert:
   Wiedereinsetzung inkl. Datenzugang bei Aufhebung (Abs. 3), Ausnahmen von der 30-Tage-Frist mit
   unverzüglicher Begründungspflicht (Abs. 4 Buchst. a–c und UAbs. 2) sowie Begründungsinhalt und
   vollständiger Wegfall der Begründungspflicht bei gesetzlichem/behördlichem Offenlegungsverbot
-  oder nachgewiesenem wiederholtem AGB-Verstoß mit vollständiger Beendigung (Abs. 5).
+  oder nachgewiesenem wiederholtem AGB-Verstoß mit vollständiger Beendigung (Abs. 5), einschließlich
+  Cross-Act-Prüfung zu **Art. 17 Abs. 1–2 DSA** (Inhaltsbezug, Ausnahme für irreführende,
+  umfangreiche kommerzielle Inhalte nach Art. 17 Abs. 2 UAbs. 2, Konkurrenzverhältnis nach
+  Art. 2 Abs. 4 Buchst. e / ErwG 10 / Art. 30 Abs. 4 DSA).
 
 Lesarten (offene Auslegungsfragen im Normtext):
 * `LesartArt1Abs3`: Bezieht sich der Relativsatz in Art. 1 Abs. 3 („die nicht bereitgestellt werden,
   um die Anbahnung direkter Transaktionen zu vermitteln, und bei denen kein Vertragsverhältnis mit
-  Verbrauchern besteht“) nur auf Werbeinstrumente und Werbebörsen (so ErwG 11: Zahlungsdienste
-  sind stets ausgeschlossen) oder nach dem bloßen Satzbau auch auf Online-Zahlungsdienste?
+  Verbrauchern besteht“) nur auf Werbeinstrumente und Werbebörsen (so ErwG 11 und EN *„or to …“*:
+  Zahlungsdienste sind stets ausgeschlossen) oder nach dem isolierten deutschen Satzbau (schwaches
+  syntaktisches Artefakt) auch auf Online-Zahlungsdienste?
 * `LesartVerzichtGeschaeftlich`: Gilt die Rückausnahme gegen den automatischen Fristverzicht beim
   Einstellen neuer Waren/Dienstleistungen in Art. 3 Abs. 2 UAbs. 5 bei Fristen `> 15` Tage nur für
   „erhebliche technische Anpassungen“ (Wortlaut UAbs. 5) oder entsprechend ErwG 19 und Abs. 2
@@ -54,6 +64,10 @@ Lesarten (offene Auslegungsfragen im Normtext):
 * `LesartArt4Vollaussetzung`: Wie wird eine vorübergehende *vollständige Aussetzung* des gesamten
   Kontos behandelt, die vom Wortlaut weder in Art. 4 Abs. 1 („einzelne … Waren oder
   Dienstleistungen“) noch in Art. 4 Abs. 2 („vollständig zu beenden“) ausdrücklich genannt ist?
+* `LesartVerhaeltnisP2bDsa`: Wie verhält sich die Begründungsausnahme bei wiederholtem AGB-Verstoß
+  mit vollständiger Beendigung nach Art. 4 Abs. 5 UAbs. 2 P2B-VO zur Begründungspflicht nach
+  Art. 17 Abs. 1–2 DSA im Lichte von Art. 2 Abs. 4 Buchst. e, ErwG 10 und Art. 30 Abs. 4 DSA
+  (`.kumulativ` vs. `.p2bLexSpecialis`)?
 
 Nicht modelliert:
 * Nationales Zivil- und Vertragsrecht (Art. 1 Abs. 4) sowie das parallele Wettbewerbs-, Datenschutz-,
@@ -62,10 +76,8 @@ Nicht modelliert:
   „angemessen und verhältnismäßig“, „offenkundig ausgerichtet“, „Gesamtbewertung“ der Einseitigkeit
   nach Art. 2 Nr. 10, „zwingender Grund“ nach nationalem Recht): diese werden über `Option Bool`
   ehrlich als `.offen` geführt.
-* Cross-act-Vergleich zu Art. 17 DSA (Begründungspflicht ohne Ausnahme für wiederholte Verstöße):
-  als struktureller Hinweis bei Art. 4 dokumentiert; die vertieften Vergleiche zu DMA, Data Act und
-  DSA stehen in `EuLawLean.P2B.RankingUndDatenzugang` und
-  `EuLawLean.P2B.BeschwerdeMediationDurchsetzung`.
+* Die vertieften Cross-Act-Vergleiche zu DMA, Data Act und DSA (KMU-Schwellen / Art. 19 DSA) stehen
+  in `EuLawLean.P2B.RankingUndDatenzugang` und `EuLawLean.P2B.BeschwerdeMediationDurchsetzung`.
 -/
 
 namespace EuLawLean.P2B
@@ -326,6 +338,40 @@ def art4_5_2 : Zitat := zitat "32019R1150" "Art. 4 Abs. 5 UAbs. 2"
   allgemeinen Geschäftsbedingungen verstoßen hat, was zur vollständigen Beendigung der betreffenden \
   Online-Vermittlungsdienste geführt hat."
 
+/-! ### Wörtliche Querverweis-Zitate aus dem DSA (`32022R2065`) für Art. 4 P2B × Art. 17 DSA -/
+
+def dsa_art2_4 : Zitat := zitat "32022R2065" "Art. 2 Abs. 4 Buchst. e"
+  "Diese Verordnung lässt die Vorschriften anderer Rechtsakte der Union unberührt, die andere \
+  Aspekte der Erbringung von Vermittlungsdiensten im Binnenmarkt regeln oder diese Verordnung \
+  präzisieren und ergänzen, insbesondere folgende:"
+
+def dsa_art2_4_e : Zitat := zitat "32022R2065" "Art. 2 Abs. 4 Buchst. e"
+  "e) die Verordnung (EU) 2019/1150,"
+
+def dsa_erwg10 : Zitat := zitat "32022R2065" "ErwG 10"
+  "Soweit mit diesen Unionsrechtsakten allerdings dieselben Ziele wie mit dieser Verordnung \
+  verfolgt werden, sollten die Vorschriften dieser Verordnung für Fragen gelten, die von den \
+  genannten anderen Rechtsakten nicht oder nicht vollständig behandelt werden, und Fragen, bei \
+  denen diese anderen Rechtsakte den Mitgliedstaaten die Möglichkeit lassen, bestimmte Maßnahmen \
+  auf nationaler Ebene zu ergreifen."
+
+def dsa_art17_1 : Zitat := zitat "32022R2065" "Art. 17 Abs. 1"
+  "Die Hostingdiensteanbieter legen allen betroffenen Nutzern eine klare und spezifische Begründung \
+  für alle folgenden Beschränkungen vor, die mit der Begründung verhängt werden, dass es sich bei \
+  den vom Nutzer bereitgestellten Informationen um rechtswidrige Inhalte handelt oder diese nicht \
+  mit ihren Nutzungsbedingungen vereinbar sind:"
+
+def dsa_art17_2_uabs2 : Zitat := zitat "32022R2065" "Art. 17 Abs. 2 UAbs. 2"
+  "Absatz 1 findet keine Anwendung, wenn es sich um einen irreführenden, umfangreichen \
+  kommerziellen Inhalt handelt."
+
+def dsa_art30_4 : Zitat := zitat "32022R2065" "Art. 30 Abs. 4"
+  "Unbeschadet des Artikels 4 der Verordnung (EU) 2019/1150 hat ein Unternehmen, wenn ihm ein \
+  Anbieter einer Online-Plattform, die Verbrauchern den Abschluss von Fernabsatzverträgen mit \
+  Unternehmern ermöglicht, die Nutzung seines Dienstes gemäß Absatz 1 verweigert oder die \
+  Bereitstellung seines Dienstes gemäß Absatz 3 des vorliegenden Artikels aussetzt, das Recht, eine \
+  Beschwerde gemäß den Artikeln 20 und 21 der vorliegenden Verordnung einzureichen."
+
 /-! ## Hilfsoperationen für dreiwertige Prüfung -/
 
 /-- Konjunktion zweier `Option Bool`-Wertungen als `Ergebnis`: `some false` schlägt `none`,
@@ -341,6 +387,23 @@ def optionZuErgebnis : Option Bool → Ergebnis
   | some true => .ja
   | some false => .nein
   | none => .offen
+
+/-- Dreiwertige Konjunktion zweier `Ergebnis`-Werte: `.nein` schlägt `.offen`, erst zwei `.ja`
+    ergeben `.ja`. -/
+def konjErgebnis (a b : Ergebnis) : Ergebnis :=
+  match a, b with
+  | .nein, _ | _, .nein => .nein
+  | .ja, .ja => .ja
+  | _, _ => .offen
+
+theorem konjErgebnis_nein_right (a : Ergebnis) : konjErgebnis a .nein = .nein := by
+  cases a <;> rfl
+
+theorem konjErgebnis_offen_left_ne_ja (b : Ergebnis) : konjErgebnis .offen b ≠ .ja := by
+  cases b <;> decide
+
+theorem konjErgebnis_nein_left (b : Ergebnis) : konjErgebnis .nein b = .nein := by
+  cases b <;> rfl
 
 /-! ## Art. 1–2: Anwendungsbereich, Online-Vermittlungsdienste und AGB-Begriff -/
 
@@ -410,12 +473,19 @@ deriving DecidableEq, Repr
 
 /-- Lesarten zur Reichweite des Relativsatzes in Art. 1 Abs. 3. -/
 inductive LesartArt1Abs3 where
-  /-- ErwG 11: Online-Zahlungsdienste sind stets ausgeschlossen; der Relativsatz gilt für
-      Werbeinstrumente und Werbebörsen. -/
+  /-- ErwG 11 und englische Sprachfassung (*„shall not apply to online payment services or to
+      online advertising tools or online advertising exchanges, which are not provided …“*):
+      Online-Zahlungsdienste sind stets ausgeschlossen; der Relativsatz gilt ausschließlich für
+      Online-Werbeinstrumente und Online-Werbebörsen. -/
   | zahlungsdienstAbsolutAusgenommen
-  /-- Enger Satzbau von Art. 1 Abs. 3: Der Relativsatz „die nicht bereitgestellt werden, um die
-      Anbahnung direkter Transaktionen zu vermitteln, und bei denen kein Vertragsverhältnis mit
-      Verbrauchern besteht“ schränkt auch die Ausnahme für Online-Zahlungsdienste ein. -/
+  /-- **Schwaches deutsches Satzbau-Artefakt** (nur aus der isolierten deutschen Kommasetzung in
+      Art. 1 Abs. 3 ableitbar; widerlegt sowohl durch ErwG 11 Satz 4–5 als auch durch die englische
+      Sprachfassung mit wiederholtem *„or to …“*): Der Relativsatz „die nicht bereitgestellt werden,
+      um die Anbahnung direkter Transaktionen zu vermitteln, und bei denen kein Vertragsverhältnis
+      mit Verbrauchern besteht“ würde danach auch die Ausnahme für Online-Zahlungsdienste
+      einschränken — wobei das bloße Nichtgreifen der Ausnahme auch unter dieser Lesart niemals
+      automatisch `.ja` begründet, sondern eine positive Prüfung von Art. 2 Nr. 2 bzw. Art. 2 Nr. 5
+      erfordert. -/
   | relativsatzFuerAlleDrei
 deriving DecidableEq, Repr
 
@@ -438,6 +508,13 @@ structure Geltungsfall where
   vermitteltAnbahnung : Bool
   /-- Für Art. 1 Abs. 3: Besteht ein Vertragsverhältnis mit Verbrauchern? -/
   vertragsverhaeltnisMitVerbrauchern : Bool
+  /-- Positive Prüfung der kumulativen Merkmale eines Online-Vermittlungsdienstes nach Art. 2 Nr. 2
+      für Grenzfälle (Zahlungsdienste, Werbeinstrumente, Werbebörsen), die nicht bereits nach
+      Art. 1 Abs. 3 ausgeschlossen sind (`none` = noch nicht geprüft → ehrlich `.offen`). -/
+  art2Nr2Merkmale : Option VermittlungsdienstMerkmale
+  /-- Positive Prüfung, ob ein Grenzfall-Dienst die Begriffsmerkmale einer Online-Suchmaschine
+      nach Art. 2 Nr. 5 erfüllt (`none` = noch nicht geprüft). -/
+  erfuelltArt2Nr5Suchmaschine : Option Bool
 deriving DecidableEq, Repr
 
 /-- Prüft die Bereichsausnahme des Art. 1 Abs. 3: `true` bedeutet, der Dienst ist ausgenommen. -/
@@ -451,18 +528,44 @@ def ausgenommenNachArt1Abs3 (l : LesartArt1Abs3) (f : Geltungsfall) : Bool :=
   | .onlineWerbeinstrument | .onlineWerbebörse => relativsatzErfuellt
   | _ => false
 
-/-- Prüft die Anwendbarkeit der P2B-VO nach Art. 1 Abs. 2 und 3 (ohne zeitlichen Stichtag,
-    siehe Art. 19 in `BeschwerdeMediationDurchsetzung.lean`). -/
+/-- Prüft für nicht nach Art. 1 Abs. 3 ausgeschlossene Grenzfälle (Online-Zahlungsdienste,
+    Online-Werbeinstrumente, Online-Werbebörsen), ob positiv die Tatbestandsmerkmale des Art. 2
+    Nr. 2 (`istOnlineVermittlungsdienst`) oder des Art. 2 Nr. 5 (`erfuelltArt2Nr5Suchmaschine`)
+    erfüllt sind. Ohne verifizierte Art.-2-Merkmale ergibt sich ehrlich `.offen` (niemals
+    automatisch `.ja`). -/
+def qualifiziertAlsP2BDienst (m : Option VermittlungsdienstMerkmale)
+    (suchmaschine : Option Bool) : Ergebnis :=
+  let ovd : Ergebnis :=
+    match m with
+    | some vm => istOnlineVermittlungsdienst vm
+    | none => .offen
+  let sm : Ergebnis := optionZuErgebnis suchmaschine
+  match ovd, sm with
+  | .ja, _ | _, .ja => .ja
+  | .nein, .nein => .nein
+  | _, _ => .offen
+
+/-- Prüft die Anwendbarkeit der P2B-VO nach Art. 1 Abs. 2 und 3 sowie Art. 2 Nr. 2 / Nr. 5
+    (ohne zeitlichen Stichtag, siehe Art. 19 in `BeschwerdeMediationDurchsetzung.lean`).
+    Wichtig: Für Online-Zahlungsdienste, Online-Werbeinstrumente und Online-Werbebörsen, die nicht
+    bereits nach Art. 1 Abs. 3 ausgeschlossen sind, folgt die Anwendbarkeit NICHT automatisch aus
+    dem Nichtgreifen der Ausnahme, sondern erst aus dem positiven Nachweis von Art. 2 Nr. 2
+    (`istOnlineVermittlungsdienst`) oder Art. 2 Nr. 5. -/
 def p2bAnwendbar (l : LesartArt1Abs3) (f : Geltungsfall) : Ergebnis :=
   if ausgenommenNachArt1Abs3 l f then
     .nein
   else
     match f.dienstTyp with
     | .p2pOhneGewerbliche | .reinerB2BDienst | .sonstigerDienst => .nein
-    | .onlineVermittlungsdienst | .onlineSuchmaschine
-    | .onlineZahlungsdienst | .onlineWerbeinstrument | .onlineWerbebörse =>
+    | .onlineVermittlungsdienst | .onlineSuchmaschine =>
         if !f.nutzerInEU then .nein
         else optionZuErgebnis f.ausrichtungAufVerbraucherInEU
+    | .onlineZahlungsdienst | .onlineWerbeinstrument | .onlineWerbebörse =>
+        if !f.nutzerInEU then .nein
+        else
+          konjErgebnis
+            (qualifiziertAlsP2BDienst f.art2Nr2Merkmale f.erfuelltArt2Nr5Suchmaschine)
+            (optionZuErgebnis f.ausrichtungAufVerbraucherInEU)
 
 /-- Art. 1 Abs. 2: Der Niederlassungsort des Plattform- oder Suchmaschinenanbieters ist unerheblich
     (Marktortprinzip). -/
@@ -487,7 +590,7 @@ theorem p2b_verbraucher_wohnsitz_irrelevant (l : LesartArt1Abs3) (f : Geltungsfa
 theorem p2b_ohne_eu_nutzer_nein (l : LesartArt1Abs3) (f : Geltungsfall)
     (h : f.nutzerInEU = false) : p2bAnwendbar l f = .nein := by
   cases f with
-  | mk dt an rw nu au vw va vv =>
+  | mk dt an rw nu au vw va vv m sm =>
     simp only at h
     subst h
     cases l <;> cases dt <;> simp [p2bAnwendbar, ausgenommenNachArt1Abs3]
@@ -497,15 +600,16 @@ theorem p2b_ohne_eu_nutzer_nein (l : LesartArt1Abs3) (f : Geltungsfall)
 theorem p2b_ohne_eu_verbraucher_nein (l : LesartArt1Abs3) (f : Geltungsfall)
     (h : f.ausrichtungAufVerbraucherInEU = some false) : p2bAnwendbar l f = .nein := by
   cases f with
-  | mk dt an rw nu au vw va vv =>
+  | mk dt an rw nu au vw va vv m sm =>
     simp only at h
     subst h
     cases l <;> cases dt <;> cases nu <;> cases va <;> cases vv <;>
-      simp [p2bAnwendbar, ausgenommenNachArt1Abs3, optionZuErgebnis]
+      simp [p2bAnwendbar, ausgenommenNachArt1Abs3, optionZuErgebnis, konjErgebnis_nein_right]
 
 /-- Ist die Ausrichtung auf EU-Verbraucher (ErwG 9 / *Pammer-Alpenhof*) ungeklärt, bleibt die
     Anwendbarkeit ehrlich `.offen`. -/
-theorem p2b_ausrichtung_unklar_offen (l : LesartArt1Abs3) (an rw vw va vv : Bool) :
+theorem p2b_ausrichtung_unklar_offen (l : LesartArt1Abs3) (an rw vw va vv : Bool)
+    (m : Option VermittlungsdienstMerkmale) (sm : Option Bool) :
     p2bAnwendbar l
       { dienstTyp := .onlineVermittlungsdienst
         anbieterNiederlassungInEU := an
@@ -514,7 +618,9 @@ theorem p2b_ausrichtung_unklar_offen (l : LesartArt1Abs3) (an rw vw va vv : Bool
         ausrichtungAufVerbraucherInEU := none
         verbraucherWohnsitzInEU := vw
         vermitteltAnbahnung := va
-        vertragsverhaeltnisMitVerbrauchern := vv } = .offen := by
+        vertragsverhaeltnisMitVerbrauchern := vv
+        art2Nr2Merkmale := m
+        erfuelltArt2Nr5Suchmaschine := sm } = .offen := by
   cases l <;> rfl
 
 /-- Standard-Anwendungsfall: US-Plattform mit US-Rechtswahl, EU-Händler, Ausrichtung auf
@@ -528,12 +634,15 @@ theorem p2b_drittlands_plattform_erfasst (l : LesartArt1Abs3) :
         ausrichtungAufVerbraucherInEU := some true
         verbraucherWohnsitzInEU := false
         vermitteltAnbahnung := true
-        vertragsverhaeltnisMitVerbrauchern := true } = .ja := by
+        vertragsverhaeltnisMitVerbrauchern := true
+        art2Nr2Merkmale := none
+        erfuelltArt2Nr5Suchmaschine := none } = .ja := by
   cases l <;> rfl
 
 /-- Art. 1 Abs. 3: Online-Werbeinstrumente und -Werbebörsen ohne Transaktionsanbahnung und ohne
     Verbrauchervertrag sind unter beiden Lesarten ausgeschlossen. -/
-theorem p2b_werbeboerse_ausgenommen (l : LesartArt1Abs3) (an rw nu vw : Bool) (au : Option Bool) :
+theorem p2b_werbeboerse_ausgenommen (l : LesartArt1Abs3) (an rw nu vw : Bool) (au : Option Bool)
+    (m : Option VermittlungsdienstMerkmale) (sm : Option Bool) :
     p2bAnwendbar l
       { dienstTyp := .onlineWerbebörse
         anbieterNiederlassungInEU := an
@@ -542,7 +651,9 @@ theorem p2b_werbeboerse_ausgenommen (l : LesartArt1Abs3) (an rw nu vw : Bool) (a
         ausrichtungAufVerbraucherInEU := au
         verbraucherWohnsitzInEU := vw
         vermitteltAnbahnung := false
-        vertragsverhaeltnisMitVerbrauchern := false } = .nein := by
+        vertragsverhaeltnisMitVerbrauchern := false
+        art2Nr2Merkmale := m
+        erfuelltArt2Nr5Suchmaschine := sm } = .nein := by
   cases l <;> rfl
 
 /-- ErwG 11: Reine P2P- und reine B2B-Vermittlungsdienste fallen nicht unter die P2B-VO. -/
@@ -551,10 +662,64 @@ theorem p2b_p2p_und_b2b_nein (l : LesartArt1Abs3) (f : Geltungsfall)
     p2bAnwendbar l f = .nein := by
   rcases h with h | h <;> simp [p2bAnwendbar, ausgenommenNachArt1Abs3, h]
 
-/-- Lesarten-Divergenz zu Art. 1 Abs. 3: Bei einem Online-Zahlungsdienst, der (etwa als
-    Checkout-Wallet) zugleich Transaktionen anbahnt oder ein Verbrauchervertragsverhältnis
-    unterhält, schließen ErwG 11 (`zahlungsdienstAbsolutAusgenommen`) und der Satzbau des
-    Art. 1 Abs. 3 (`relativsatzFuerAlleDrei`) einander gegensätzlich aus. -/
+/-- Art. 1 Abs. 3 i. V. m. Art. 2 Nr. 2 / Nr. 5: Fällt ein Zahlungsdienst (z. B. Checkout-Wallet),
+    ein Online-Werbeinstrument oder eine Online-Werbebörse nicht unter die Bereichsausnahme des
+    Art. 1 Abs. 3, darf die Anwendbarkeit ohne verifizierte Art.-2-Nr.-2- oder Art.-2-Nr.-5-Merkmale
+    NIEMALS `.ja` lauten (sie bleibt `.offen` oder `.nein`). -/
+theorem p2b_grenzfall_dienst_ohne_art2_pruefung_niemals_ja (l : LesartArt1Abs3) (f : Geltungsfall)
+    (htyp : f.dienstTyp = .onlineZahlungsdienst ∨ f.dienstTyp = .onlineWerbeinstrument ∨
+      f.dienstTyp = .onlineWerbebörse)
+    (hm : f.art2Nr2Merkmale = none) (hsm : f.erfuelltArt2Nr5Suchmaschine ≠ some true) :
+    p2bAnwendbar l f ≠ .ja := by
+  cases f with
+  | mk dt an rw nu au vw va vv m sm =>
+    simp only at htyp hm hsm
+    subst hm
+    have hq : qualifiziertAlsP2BDienst none sm = .offen := by
+      cases sm with
+      | none => rfl
+      | some b =>
+        cases b
+        · rfl
+        · exact absurd rfl hsm
+    rcases htyp with rfl | rfl | rfl <;>
+      cases l <;> cases nu <;> cases va <;> cases vv <;>
+      simp [p2bAnwendbar, ausgenommenNachArt1Abs3, hq, konjErgebnis_offen_left_ne_ja]
+
+/-- Konkretes Checkout-Wallet-Beispiel ohne verifizierte Art.-2-Nr.-2-Merkmale: unter ErwG 11
+    (`.zahlungsdienstAbsolutAusgenommen`) `.nein`, unter dem deutschen Satzbau-Artefakt
+    (`.relativsatzFuerAlleDrei`) ehrlich `.offen` — niemals automatisch `.ja`. Fehlt hingegen ein
+    Art.-2-Nr.-2-Merkmal (z. B. kein Vertrag mit gewerblichem Nutzer), ergibt sich unter beiden
+    Lesarten `.nein`. -/
+theorem p2b_checkout_wallet_ohne_art2_verifizierung_offen_oder_nein :
+    let walletUngeprueft : Geltungsfall :=
+      { dienstTyp := .onlineZahlungsdienst
+        anbieterNiederlassungInEU := true
+        drittlandsRechtswahl := false
+        nutzerInEU := true
+        ausrichtungAufVerbraucherInEU := some true
+        verbraucherWohnsitzInEU := true
+        vermitteltAnbahnung := true
+        vertragsverhaeltnisMitVerbrauchern := true
+        art2Nr2Merkmale := none
+        erfuelltArt2Nr5Suchmaschine := some false }
+    let walletOhneHaendlervertrag : Geltungsfall :=
+      { walletUngeprueft with
+        art2Nr2Merkmale := some
+          { istInformationsgesellschaftsdienst := some true
+            vermitteltAnbahnungDirekterTransaktionen := some true
+            vertragsverhaeltnisMitGewerblichemNutzer := some false
+            abschlussOrt := .onlineAufPlattform } }
+    p2bAnwendbar .zahlungsdienstAbsolutAusgenommen walletUngeprueft = .nein ∧
+    p2bAnwendbar .relativsatzFuerAlleDrei walletUngeprueft = .offen ∧
+    p2bAnwendbar .relativsatzFuerAlleDrei walletOhneHaendlervertrag = .nein :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- Lesarten-Divergenz zu Art. 1 Abs. 3 (ErwG 11 / EN *„or to …“* vs. deutsches Satzbau-Artefakt):
+    Erst wenn ein Online-Zahlungsdienst (etwa als Checkout-Wallet) *zusätzlich* alle positiven
+    Tatbestandsmerkmale des Art. 2 Nr. 2 (`istOnlineVermittlungsdienst = .ja`) erfüllt, liefert das
+    schwache Satzbau-Artefakt `.relativsatzFuerAlleDrei` `.ja`, während ErwG 11
+    (`.zahlungsdienstAbsolutAusgenommen`) beim absoluten Ausschluss (`.nein`) bleibt. -/
 theorem lesart_art1_abs3_divergenz_zahlungsdienst :
     let fall : Geltungsfall :=
       { dienstTyp := .onlineZahlungsdienst
@@ -564,7 +729,13 @@ theorem lesart_art1_abs3_divergenz_zahlungsdienst :
         ausrichtungAufVerbraucherInEU := some true
         verbraucherWohnsitzInEU := true
         vermitteltAnbahnung := true
-        vertragsverhaeltnisMitVerbrauchern := true }
+        vertragsverhaeltnisMitVerbrauchern := true
+        art2Nr2Merkmale := some
+          { istInformationsgesellschaftsdienst := some true
+            vermitteltAnbahnungDirekterTransaktionen := some true
+            vertragsverhaeltnisMitGewerblichemNutzer := some true
+            abschlussOrt := .onlineAufPlattform }
+        erfuelltArt2Nr5Suchmaschine := some false }
     p2bAnwendbar .zahlungsdienstAbsolutAusgenommen fall = .nein ∧
     p2bAnwendbar .relativsatzFuerAlleDrei fall = .ja :=
   ⟨rfl, rfl⟩
@@ -886,8 +1057,8 @@ def kuendigungWirkungsFristAbMitteilung (vertraglichKuerzer : Option Nat) : Nat 
   | none => 15
 
 /-- Befund Art. 3 Abs. 2 UAbs. 3 Satz 1 vs. Satz 2: Bei jeder verlängerten Änderungsfrist
-    `frist > 15` (nach UAbs. 2 Satz 3) existiert ein Kündigungstag `t`, der nach UAbs. 3 Satz 1
-    rechtzeitig vor Fristablauf liegt (`t < frist`), aber bereits strikt nach Ablauf der in
+    `frist > 16` (nach UAbs. 2 Satz 3) existiert ein ganzer Kündigungstag `t`, der nach UAbs. 3
+    Satz 1 rechtzeitig vor Fristablauf liegt (`t < frist`), aber bereits strikt nach Ablauf der in
     UAbs. 3 Satz 2 genannten 15-Tage-Wirkungsfrist ab Eingang der Mitteilung (`15 < t`). -/
 theorem art3_abs2_kuendigungs_paradoxon (frist : Nat) (h : 16 < frist)
     (vk : Option Nat) :
@@ -899,6 +1070,132 @@ theorem art3_abs2_kuendigungs_paradoxon (frist : Nat) (h : 16 < frist)
   · cases vk with
     | none => simp [kuendigungWirkungsFristAbMitteilung]
     | some k => simp [kuendigungWirkungsFristAbMitteilung]; omega
+
+/-- Umkehrung zu `art3_abs2_kuendigungs_paradoxon` (Grenze `frist ≤ 16` bei regulärer
+    15-Tage-Wirkungsfrist `vk = none`): Bei einer Änderungsfrist von höchstens 16 vollen Tagen
+    (insbesondere bei der Regel-Mindestfrist von 15 Tagen) existiert kein ganzer Kündigungstag `t`,
+    der zugleich rechtzeitig (`t < frist`) und strikt nach Ablauf der gesetzlichen 15-Tage-Frist
+    (`15 < t`) liegt. -/
+theorem art3_abs2_kein_kuendigungs_paradoxon_bis_16 (frist : Nat) (h : frist ≤ 16) :
+    ¬ ∃ t : Nat,
+      kuendigungRechtzeitigArt3 t frist = true ∧
+      kuendigungWirkungsFristAbMitteilung none < t := by
+  rintro ⟨t, ht1, ht2⟩
+  simp only [kuendigungRechtzeitigArt3, decide_eq_true_eq,
+    kuendigungWirkungsFristAbMitteilung] at ht1 ht2
+  omega
+
+/-- Exakte zweiseitige Charakterisierung des Kündigungs-Paradoxons bei regulärer 15-Tage-Frist
+    (`vk = none`): Ein Paradoxon-Tag (`15 < t < frist`) existiert genau dann, wenn `16 < frist`. -/
+theorem art3_abs2_kuendigungs_paradoxon_iff (frist : Nat) :
+    (∃ t : Nat,
+      kuendigungRechtzeitigArt3 t frist = true ∧
+      kuendigungWirkungsFristAbMitteilung none < t) ↔ 16 < frist := by
+  constructor
+  · rintro ⟨t, ht1, ht2⟩
+    simp only [kuendigungRechtzeitigArt3, decide_eq_true_eq,
+      kuendigungWirkungsFristAbMitteilung] at ht1 ht2
+    omega
+  · intro h
+    exact art3_abs2_kuendigungs_paradoxon frist h none
+
+/-! ### Substantielle Reichweite der Nichtigkeitsfolge nach Art. 3 Abs. 3 vs. Art. 5–10 (`PB-BEF-2`) -/
+
+/-- Gesamtprüfung der AGB-Pflichten eines Online-Vermittlungsdienstes zur Bestimmung, ob die
+    unmittelbare unionsrechtliche Nichtigkeitsfolge des Art. 3 Abs. 3 (*erga omnes* und *ex tunc*,
+    ErwG 20) eingreift.
+    - `art3Abs1`: tatsächlicher Sachverhalt nach Art. 3 Abs. 1 Buchst. a–e;
+    - `art3Abs2`: tatsächlicher Änderungssachverhalt nach Art. 3 Abs. 2 und 4;
+    - `art5RankingErfuellt`, `art6NebenwarenErfuellt`, `art7DifferenzierungErfuellt`,
+      `art8BuchstB_CErfuellt`, `art9DatenzugangErfuellt`, `art10MeistbeguenstigungErfuellt`:
+      Einhaltung der weiteren AGB-Inhaltspflichten der P2B-VO, auf die Art. 3 Abs. 3 nach seinem
+      Wortlaut nicht verweist. -/
+structure AgbGesamtpruefungArt3Abs3 where
+  art3Abs1 : AgbAnforderungenArt3Abs1
+  art3Abs2 : AgbAenderungFall
+  art5RankingErfuellt : Bool
+  art6NebenwarenErfuellt : Bool
+  art7DifferenzierungErfuellt : Bool
+  art8BuchstB_CErfuellt : Bool
+  art9DatenzugangErfuellt : Bool
+  art10MeistbeguenstigungErfuellt : Bool
+deriving DecidableEq, Repr
+
+/-- Tritt die unmittelbare unionsrechtliche Nichtigkeitsfolge des Art. 3 Abs. 3 ein?
+    Sie wird ausschließlich durch Verstöße gegen Art. 3 Abs. 1 (`nichtigWegenArt3Abs1`) oder
+    Art. 3 Abs. 2 (`aenderungNichtigArt3Abs3`) ausgelöst — nicht jedoch durch bloße Verstöße gegen
+    die AGB-Inhaltspflichten der Art. 5–7, Art. 8 Buchst. b–c, Art. 9 oder Art. 10 (deren
+    Durchsetzung stattdessen über Art. 14/15 und ggf. nationales Zivilrecht erfolgt; rückwirkende
+    Änderungen nach Art. 8 Buchst. a verletzen typischerweise zugleich Art. 3 Abs. 2). -/
+def nichtigkeitNachArt3Abs3Gesamt (l : LesartVerzichtGeschaeftlich)
+    (g : AgbGesamtpruefungArt3Abs3) : Ergebnis :=
+  match nichtigWegenArt3Abs1 g.art3Abs1, aenderungNichtigArt3Abs3 l g.art3Abs2 with
+  | .ja, _ | _, .ja => .ja
+  | .nein, .nein => .nein
+  | _, _ => .offen
+
+/-- Universelle Invarianz zu Art. 3 Abs. 3: Das Erfüllen oder Verletzen der AGB-Pflichten aus
+    Art. 5, 6, 7, 8 Buchst. b–c, 9 und 10 verändert das Eingreifen der unionsrechtlichen
+    Nichtigkeitsfolge des Art. 3 Abs. 3 für keinen einzigen AGB-Sachverhalt. -/
+theorem art3_abs3_nichtigkeit_invariant_gegen_art5_bis_10 (l : LesartVerzichtGeschaeftlich)
+    (g : AgbGesamtpruefungArt3Abs3) (b5 b6 b7 b8 b9 b10 : Bool) :
+    nichtigkeitNachArt3Abs3Gesamt l
+      { g with
+        art5RankingErfuellt := b5
+        art6NebenwarenErfuellt := b6
+        art7DifferenzierungErfuellt := b7
+        art8BuchstB_CErfuellt := b8
+        art9DatenzugangErfuellt := b9
+        art10MeistbeguenstigungErfuellt := b10 } =
+    nichtigkeitNachArt3Abs3Gesamt l g := rfl
+
+/-- Substantieller Kontrast zu `PB-BEF-2` (Art. 3 Abs. 3 vs. Art. 5–7, 8 Buchst. b–c, 9 und 10):
+    1. Genügen die AGB sowohl Art. 3 Abs. 1 als auch Art. 3 Abs. 2 (15-Tage-Frist auf dauerhaftem
+       Datenträger), verletzen aber sämtliche sechs weiteren AGB-Pflichten (Art. 5–7, 8 Buchst. b–c,
+       9, 10), löst Art. 3 Abs. 3 KEINE unionsrechtliche Nichtigkeit aus (`.nein`).
+    2. Fehlt hingegen eine einzige Pflichtangabe aus Art. 3 Abs. 1 (z. B. Buchst. e: geistiges
+       Eigentum) trotz vollständiger Erfüllung der Art. 5–10, tritt Nichtigkeit ein (`.ja`).
+    3. Wird eine AGB-Änderung nach 14 Tagen statt 15 Tagen umgesetzt (Verstoß gegen Art. 3 Abs. 2)
+       trotz vollständiger Erfüllung von Art. 3 Abs. 1 und Art. 5–10, tritt ebenfalls Nichtigkeit
+       ein (`.ja`). -/
+theorem art3_abs3_nichtigkeit_kontrast_art3_vs_art5_bis_10 (l : LesartVerzichtGeschaeftlich) :
+    let art3Abs1Ok : AgbAnforderungenArt3Abs1 :=
+      { klarUndVerstaendlich := some true
+        jederzeitLeichtVerfuegbar := some true
+        gruendeAussetzungBeendigungEinschraenkung := true
+        infoZusaetzlicheVertriebskanaele := true
+        infoGeistigesEigentum := true }
+    let verstossNurArt5Bis10 : AgbGesamtpruefungArt3Abs3 :=
+      { art3Abs1 := art3Abs1Ok
+        art3Abs2 := standardAenderung 15 .keiner
+        art5RankingErfuellt := false
+        art6NebenwarenErfuellt := false
+        art7DifferenzierungErfuellt := false
+        art8BuchstB_CErfuellt := false
+        art9DatenzugangErfuellt := false
+        art10MeistbeguenstigungErfuellt := false }
+    let verstossArt3Abs1 : AgbGesamtpruefungArt3Abs3 :=
+      { art3Abs1 := { art3Abs1Ok with infoGeistigesEigentum := false }
+        art3Abs2 := standardAenderung 15 .keiner
+        art5RankingErfuellt := true
+        art6NebenwarenErfuellt := true
+        art7DifferenzierungErfuellt := true
+        art8BuchstB_CErfuellt := true
+        art9DatenzugangErfuellt := true
+        art10MeistbeguenstigungErfuellt := true }
+    let verstossArt3Abs2 : AgbGesamtpruefungArt3Abs3 :=
+      { art3Abs1 := art3Abs1Ok
+        art3Abs2 := standardAenderung 14 .keiner
+        art5RankingErfuellt := true
+        art6NebenwarenErfuellt := true
+        art7DifferenzierungErfuellt := true
+        art8BuchstB_CErfuellt := true
+        art9DatenzugangErfuellt := true
+        art10MeistbeguenstigungErfuellt := true }
+    nichtigkeitNachArt3Abs3Gesamt l verstossNurArt5Bis10 = .nein ∧
+    nichtigkeitNachArt3Abs3Gesamt l verstossArt3Abs1 = .ja ∧
+    nichtigkeitNachArt3Abs3Gesamt l verstossArt3Abs2 = .ja := by
+  cases l <;> exact ⟨rfl, rfl, rfl⟩
 
 /-! ## Art. 4: Einschränkung, Aussetzung und Beendigung -/
 
@@ -1080,11 +1377,13 @@ theorem art4_abs4_b_unverzuegliche_begruendung_pflicht (l : LesartArt4Vollausset
     massnahmeKonformArt4 l mitBegruendung = .ja :=
   ⟨rfl, rfl⟩
 
-/-- Befund Art. 4 Abs. 4 Buchst. c i. V. m. Abs. 5 UAbs. 2: Bei nachgewiesenem wiederholtem
-    AGB-Verstoß mit vollständiger Beendigung entfallen sowohl die 30-Tage-Frist ALS AUCH die
-    Begründungspflicht vollständig — im scharfen Kontrast zu Art. 17 Abs. 1 DSA, der für
-    Hostingdienste/Online-Plattformen bei AGB-bedingten Beendigungen keine entsprechende
-    Begründungsausnahme für wiederholte Verstöße kennt. -/
+/-- Befund Art. 4 Abs. 4 Buchst. c i. V. m. Abs. 5 UAbs. 2 P2B-VO: Bei nachgewiesenem wiederholtem
+    AGB-Verstoß mit vollständiger Beendigung entfallen nach der P2B-VO sowohl die 30-Tage-Frist ALS
+    AUCH die Begründungspflicht vollständig. Zum differenzierten Verhältnis gegenüber Art. 17 Abs. 1–2
+    DSA (Inhaltsbezug auf bereitgestellte Informationen, Ausnahme nach Art. 17 Abs. 2 UAbs. 2 für
+    irreführende, umfangreiche kommerzielle Inhalte sowie Konkurrenzfrage nach Art. 2 Abs. 4 Buchst. e,
+    ErwG 10 und Art. 30 Abs. 4 DSA) siehe `LesartVerhaeltnisP2bDsa` und
+    `art4_p2b_vs_art17_dsa_lesarten_divergenz` unten. -/
 theorem art4_wiederholter_verstoss_weder_frist_noch_begruendung (l : LesartArt4Vollaussetzung) :
     let fall : MassnahmeFallArt4 :=
       { massnahme := .vollstaendigeBeendigung
@@ -1099,6 +1398,156 @@ theorem art4_wiederholter_verstoss_weder_frist_noch_begruendung (l : LesartArt4V
     begruendungspflichtBestehtArt4 fall = false ∧
     massnahmeKonformArt4 l fall = .ja :=
   ⟨rfl, rfl, rfl⟩
+
+/-! ### Cross-Act-Vergleich: Art. 4 Abs. 5 UAbs. 2 P2B-VO vs. Art. 17 Abs. 1–2 DSA -/
+
+/-- Auslöser einer Beschränkung oder Beendigung im Hinblick auf den sachlichen Anwendungsbereich von
+    Art. 17 Abs. 1 DSA.
+    Wichtig: Art. 17 Abs. 1 DSA gilt ausschließlich für Beschränkungen, die damit begründet werden,
+    dass es sich bei den *vom Nutzer bereitgestellten Informationen* um rechtswidrige Inhalte
+    handelt oder diese nicht mit den Nutzungsbedingungen vereinbar sind — NICHT für sonstige
+    vertragliche, logistische oder rein geschäftliche Beendigungsgründe ohne Informationsbezug. -/
+inductive BegruendungsausloeserDsaArt17 where
+  /-- Rechtswidrige vom Nutzer bereitgestellte Informationen (Art. 17 Abs. 1 Alt. 1 DSA). -/
+  | rechtswidrigeBereitgestellteInfo
+  /-- Mit den Nutzungsbedingungen unvereinbare vom Nutzer bereitgestellte Informationen
+      (Art. 17 Abs. 1 Alt. 2 DSA). -/
+  | agbWidrigeBereitgestellteInfo
+  /-- Sonstiger Vertrags- oder Geschäftsgrund ohne Bezug zu bereitgestellten Informationen
+      (außerhalb von Art. 17 Abs. 1 DSA, wohl aber von Art. 4 P2B-VO erfasst). -/
+  | sonstigerGrundOhneInhaltsbezug
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung einer Begründungspflicht nach Art. 17 Abs. 1–2 DSA
+    (rückgebunden an `DSA.gilt` für `DSA.Pflicht.begruendung`). -/
+structure BegruendungFallDsaArt17 where
+  /-- DSA-Anbieterprofil (Art. 17 DSA gilt für alle Hostingdiensteanbieter inkl. Online-Plattformen
+      und Marktplätzen, ohne KMU-Ausnahme). -/
+  anbieter : DSA.Anbieter
+  /-- Auslöser der Beschränkung nach Art. 17 Abs. 1 DSA. -/
+  ausloeser : BegruendungsausloeserDsaArt17
+  /-- Art. 17 Abs. 2 UAbs. 1 Satz 1 DSA: Sind dem Anbieter die einschlägigen elektronischen
+      Kontaktangaben des Nutzers bekannt? -/
+  kontaktangabenBekannt : Bool
+  /-- Art. 17 Abs. 2 UAbs. 2 DSA: Handelt es sich um einen „irreführenden, umfangreichen
+      kommerziellen Inhalt“ (z. B. massenhaften betrügerischen kommerziellen Spam)? -/
+  irrefuehrenderUmfangreicherKommerziellerInhalt : Bool
+deriving Repr
+
+/-- Prüft, ob nach Art. 17 Abs. 1–2 DSA eine Begründungspflicht besteht (unter direktem Aufruf von
+    `DSA.gilt l15 f.anbieter .begruendung`). -/
+def begruendungspflichtDsaArt17 (l15 : DSA.Lesart15) (f : BegruendungFallDsaArt17) : Bool :=
+  match DSA.gilt l15 f.anbieter .begruendung with
+  | .ja =>
+      f.kontaktangabenBekannt &&
+      !f.irrefuehrenderUmfangreicherKommerziellerInhalt &&
+      match f.ausloeser with
+      | .rechtswidrigeBereitgestellteInfo | .agbWidrigeBereitgestellteInfo => true
+      | .sonstigerGrundOhneInhaltsbezug => false
+  | .nein | .offen => false
+
+/-- Auslegungslesarten zum Konkurrenzverhältnis zwischen Art. 4 Abs. 5 UAbs. 2 P2B-VO und
+    Art. 17 Abs. 1–2 DSA im Lichte von Art. 2 Abs. 4 Buchst. e DSA („lässt … die Verordnung (EU)
+    2019/1150 unberührt“), ErwG 10 DSA (Lückenschließung bei identischen Zielen) und Art. 30 Abs. 4
+    DSA („Unbeschadet des Artikels 4 der Verordnung (EU) 2019/1150“). -/
+inductive LesartVerhaeltnisP2bDsa where
+  /-- Kumulative Anwendung: Art. 2 Abs. 4 Buchst. e DSA lässt Schutzvorschriften der P2B-VO
+      unberührt, ohne die eigenständige Hosting-Begründungspflicht des Art. 17 Abs. 1 DSA für
+      inhaltsbezogene Beschränkungen auszuschalten; bei wiederholtem AGB-Verstoß wegen
+      bereitgestellter Informationen bleibt daher Art. 17 Abs. 1 DSA anwendbar (vorbehaltlich
+      Art. 17 Abs. 2 UAbs. 2). -/
+  | kumulativ
+  /-- P2B als *lex specialis* für B2B-Beendigungen: Soweit Art. 4 Abs. 4 Buchst. c i. V. m.
+      Abs. 5 UAbs. 2 P2B-VO das Entfallen der Begründungspflicht bei nachgewiesenem wiederholtem
+      AGB-Verstoß mit vollständiger Beendigung speziell für gewerbliche Nutzer regelt (Art. 2
+      Abs. 4 Buchst. e i. V. m. ErwG 10 Satz 6 DSA e contrario), verdrängt diese Sonderregel
+      Art. 17 Abs. 1 DSA. -/
+  | p2bLexSpecialis
+deriving DecidableEq, Repr
+
+/-- Gesamtprüfung, ob bei gleichzeitig anwendbarer P2B-VO (Art. 4) und DSA (Art. 17) eine
+    unionsrechtliche Begründungspflicht besteht. -/
+def begruendungspflichtP2bUndDsa (lVerh : LesartVerhaeltnisP2bDsa) (l15 : DSA.Lesart15)
+    (p2b : MassnahmeFallArt4) (dsa : BegruendungFallDsaArt17) : Bool :=
+  let pflichtP2b := begruendungspflichtBestehtArt4 p2b
+  let pflichtDsa := begruendungspflichtDsaArt17 l15 dsa
+  match lVerh with
+  | .kumulativ => pflichtP2b || pflichtDsa
+  | .p2bLexSpecialis =>
+      if p2b.massnahme == .vollstaendigeBeendigung &&
+         p2b.ausnahmeAbs4 == .wiederholterAgbVerstoss &&
+         !p2b.gesetzlichesOffenlegungsverbot then
+        false
+      else
+        pflichtP2b || pflichtDsa
+
+/-- Lesarten-Divergenz Art. 4 Abs. 5 UAbs. 2 P2B-VO × Art. 17 Abs. 1–2 DSA:
+    Beendet ein Online-Marktplatz (`DSA.marktplatz`) die Dienste für einen gewerblichen Nutzer
+    vollständig wegen nachgewiesener wiederholter AGB-Verstöße in bereitgestellten Angebotstexten
+    (kein irreführender, umfangreicher kommerzieller Inhalt i. S. d. Art. 17 Abs. 2 UAbs. 2 DSA,
+    elektronische Kontaktangaben bekannt), so entfällt die Begründungspflicht nach Art. 4 Abs. 5
+    UAbs. 2 P2B (`false`), während Art. 17 Abs. 1 DSA tatbestandlich greift (`true`).
+    Je nach Auslegung von Art. 2 Abs. 4 Buchst. e / ErwG 10 / Art. 30 Abs. 4 DSA divergieren die
+    Lesarten: `.kumulativ` bejaht die Begründungspflicht (`true`), `.p2bLexSpecialis` verneint sie
+    (`false`). -/
+theorem art4_p2b_vs_art17_dsa_lesarten_divergenz (l15 : DSA.Lesart15) :
+    let p2bFall : MassnahmeFallArt4 :=
+      { massnahme := .vollstaendigeBeendigung
+        dauerhafterDatentraeger := false
+        begruendungInhaltVollstaendig := false
+        vorOderBeiWirksamwerden := false
+        vorlaufTage := 0
+        unverzueglichBereitgestellt := false
+        ausnahmeAbs4 := .wiederholterAgbVerstoss
+        gesetzlichesOffenlegungsverbot := false }
+    let dsaFall : BegruendungFallDsaArt17 :=
+      { anbieter := DSA.marktplatz
+        ausloeser := .agbWidrigeBereitgestellteInfo
+        kontaktangabenBekannt := true
+        irrefuehrenderUmfangreicherKommerziellerInhalt := false }
+    begruendungspflichtBestehtArt4 p2bFall = false ∧
+    begruendungspflichtDsaArt17 l15 dsaFall = true ∧
+    begruendungspflichtP2bUndDsa .kumulativ l15 p2bFall dsaFall = true ∧
+    begruendungspflichtP2bUndDsa .p2bLexSpecialis l15 p2bFall dsaFall = false := by
+  cases l15 <;> exact ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Art. 17 Abs. 2 UAbs. 2 DSA: Handelt es sich um einen „irreführenden, umfangreichen
+    kommerziellen Inhalt“, entfällt auch die DSA-Begründungspflicht — beide Konkurrenzlesarten
+    kommen dann bei wiederholtem AGB-Verstoß übereinstimmend zu `false`. -/
+theorem art17_dsa_ausnahme_irrefuehrender_kommerzieller_inhalt
+    (lVerh : LesartVerhaeltnisP2bDsa) (l15 : DSA.Lesart15) :
+    let p2bFall : MassnahmeFallArt4 :=
+      { massnahme := .vollstaendigeBeendigung
+        dauerhafterDatentraeger := false
+        begruendungInhaltVollstaendig := false
+        vorOderBeiWirksamwerden := false
+        vorlaufTage := 0
+        unverzueglichBereitgestellt := false
+        ausnahmeAbs4 := .wiederholterAgbVerstoss
+        gesetzlichesOffenlegungsverbot := false }
+    let dsaFall : BegruendungFallDsaArt17 :=
+      { anbieter := DSA.marktplatz
+        ausloeser := .agbWidrigeBereitgestellteInfo
+        kontaktangabenBekannt := true
+        irrefuehrenderUmfangreicherKommerziellerInhalt := true }
+    begruendungspflichtDsaArt17 l15 dsaFall = false ∧
+    begruendungspflichtP2bUndDsa lVerh l15 p2bFall dsaFall = false := by
+  cases lVerh <;> cases l15 <;> exact ⟨rfl, rfl⟩
+
+/-- Abgrenzung des sachlichen Anwendungsbereichs von Art. 17 Abs. 1 DSA gegenüber Art. 4 P2B-VO:
+    Beruht eine Beendigung nicht auf bereitgestellten Informationen (z. B. reine Lieferperformance-
+    oder Abrechnungsverstöße, `.sonstigerGrundOhneInhaltsbezug`), greift Art. 17 Abs. 1 DSA nicht
+    (`false`), während Art. 4 P2B-VO bei einer regulären Beendigung weiterhin eine Begründung
+    verlangt (`true`). -/
+theorem art17_dsa_nur_bereitgestellte_informationen (l15 : DSA.Lesart15) :
+    let dsaOhneInhaltsbezug : BegruendungFallDsaArt17 :=
+      { anbieter := DSA.marktplatz
+        ausloeser := .sonstigerGrundOhneInhaltsbezug
+        kontaktangabenBekannt := true
+        irrefuehrenderUmfangreicherKommerziellerInhalt := false }
+    begruendungspflichtBestehtArt4 (standardBeendigung 30) = true ∧
+    begruendungspflichtDsaArt17 l15 dsaOhneInhaltsbezug = false := by
+  cases l15 <;> exact ⟨rfl, rfl⟩
 
 /-- Lesarten-Divergenz zur vorübergehenden vollständigen Kontoaussetzung (ohne 30-Tage-Vorlauf,
     mit sofortiger Begründung): `wortlautLuecke` liefert `.offen`, `analogAbs1` `.ja`,

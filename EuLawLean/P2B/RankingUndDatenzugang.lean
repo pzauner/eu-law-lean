@@ -32,37 +32,46 @@ Modelliert:
   Ob und den Bedingungen eigener Nebenangebote des gewerblichen Nutzers — ohne materielles Recht
   auf eigene Nebenangebote.
 * **Art. 7 Abs. 1–3 (Differenzierte Behandlung / Self-Preferencing)**: Transparenz- und
-  Erläuterungspflicht (einschließlich der vier Regelbereiche in Abs. 3 Buchst. a–d: Datenzugang,
-  Ranking/Einstellungen, Entgelte, verbundene Dienste/Funktionen/Schnittstellen) für
-  Online-Vermittlungsdienste (in den AGB, Abs. 1) und Online-Suchmaschinen (Abs. 2 — ohne
-  ausdrückliche Ortsangabe im Normtext). **Cross-act-Brücke zu DMA Art. 6 Abs. 5**
-  (`EuLawLean.DMA.Pflicht.keineSelbstbevorzugung`): Art. 7 P2B verbietet Self-Preferencing nicht,
-  sondern verlangt bloße Offenlegung; für DMA-Torwächter hingegen ist bevorzugendes Ranking trotz
-  vollständiger P2B-Transparenz verboten.
+  Erläuterungspflicht (einschließlich der Regelbereiche in Abs. 3 Buchst. a–d: Datenzugang,
+  Ranking/Indexierung/Auffinden vs. andere Einstellungen, Entgelte, verbundene
+  Dienste/Funktionen/Schnittstellen) für Online-Vermittlungsdienste (in den AGB, Abs. 1) und
+  Online-Suchmaschinen (Abs. 2 — ohne ausdrückliche Ortsangabe im Normtext). **Kontrast zu DMA
+  Art. 6 Abs. 5** (textueller Katalogverweis `EuLawLean.DMA.Pflicht.keineSelbstbevorzugung`,
+  Nachweisstufe `B2` auf DMA-Seite, da `EuLawLean.DMA.Einzelpflichten` Art. 6 Abs. 5 nicht als
+  eigene Regelfunktion modelliert): Art. 7 P2B verbietet Self-Preferencing nicht, sondern verlangt
+  bloße Offenlegung; für DMA-Torwächter untersagt Art. 6 Abs. 5 DMA materiell die
+  Selbstbevorzugung strikt beim **Ranking sowie der damit verbundenen Indexierung und dem
+  Auffinden (Crawling)** — nicht hingegen pauschal bei „anderen Einstellungen“ i. S. d. Art. 7
+  Abs. 3 Buchst. b Alt. 2 P2B.
 * **Art. 8 Buchst. a–c (Besondere Vertragsbestimmungen)**:
   - Buchst. a: Rückwirkungsverbot für AGB-Änderungen (Ausnahmen: gesetzliche/behördliche Pflicht
     oder Vorteil für gewerbliche Nutzer);
   - Buchst. b: Informationen über Beendigungsbedingungen in den AGB (mit Lesart zum Verhältnis zu
-    ErwG 32 „verhältnismäßig und ohne unangemessene Schwierigkeiten“ vs. materieller Kündigungspflicht
-    erst in Art. 6 Abs. 13 DMA, `EuLawLean.DMA.Pflicht.kuendigung`);
+    ErwG 32 „verhältnismäßig und ohne unangemessene Schwierigkeiten“; materielles
+    Verhältnismäßigkeitsgebot erst für Torwächter in Art. 6 Abs. 13 DMA — textueller
+    Katalogkontrast `EuLawLean.DMA.Pflicht.kuendigung`, `B2` auf DMA-Seite);
   - Buchst. c: Beschreibung des technischen und vertraglichen Zugangs, den der *Anbieter* nach
     Vertragsablauf zu bereitgestellten oder generierten Informationen behält.
   - Systematische Abgrenzung zu Art. 3 Abs. 3: Art. 3 Abs. 3 ordnet unmittelbare Unions-Nichtigkeit
-    nur bei Verstößen gegen Art. 3 Abs. 1–2 an, nicht pauschal bei Verstößen gegen Art. 5–10.
+    nur bei Verstößen gegen Art. 3 Abs. 1–2 an, nicht bei Verstößen gegen Art. 5–7, Art. 8
+    Buchst. b–c, Art. 9 oder Art. 10 (substantiell verbunden mit `nichtigkeitNachArt3Abs3Gesamt`
+    und den konkreten Prüfungsfunktionen für Art. 5–10).
 * **Art. 9 Abs. 1–3 (Datenzugang)**: Rein transparenzbezogene Pflicht zur Erläuterung von
   vorhandenem *oder fehlendem* Datenzugang in den AGB (Abs. 2 Buchst. a–d: Anbieterzugang,
   Nutzerzugang zu eigenen/transaktionsbezogenen Daten, Nutzerzugang zu aggregierten Daten,
   Drittweitergabe samt Zweck und Ablehnungsmöglichkeiten bei Nichterforderlichkeit; Unberührtheit
-  von DSGVO, RL (EU) 2016/680 und RL 2002/58/EG). **ErwG 35 + Cross-act-Brücke zu DMA Art. 6
-  Abs. 10 (`EuLawLean.DMA.Pflicht.datenzugangGewerblich`) und Data Act Art. 4
-  (`EuLawLean.DataAct.indirekterZugangAnspruch`)**: Art. 9 P2B begründet *keinen* materiellen
-  Datenzugangs- oder Portabilitätsanspruch.
+  von DSGVO, RL (EU) 2016/680 und RL 2002/58/EG). **ErwG 35 + formale Cross-Act-Brücke zu Data Act
+  Art. 4 (`EuLawLean.DataAct.indirekterZugangAnspruch` auf gemeinsamem Sachverhalt eines mit einem
+  vernetzten Produkt interagierenden Sprachassistenten, Art. 1 Abs. 4 Data Act × ErwG 11 P2B-VO)**
+  sowie textueller Katalogkontrast zu DMA Art. 6 Abs. 10 (`EuLawLean.DMA.Pflicht.datenzugangGewerblich`,
+  `B2` auf DMA-Seite): Art. 9 P2B begründet *keinen* materiellen Datenzugangs- oder
+  Portabilitätsanspruch.
 * **Art. 10 Abs. 1–2 (Meistbegünstigungsklauseln / Preisparität)**: Transparenz- und
   Begründungspflicht in den AGB sowie öffentliche leichte Verfügbarkeit bei Beschränkungen
   abweichender Bedingungen über andere Vertriebskanäle; Unberührtheit sonstiger Verbote (Abs. 2).
-  **Cross-act-Brücke zu DMA Art. 5 Abs. 3 (`EuLawLean.DMA.art5_3_verboten`)**: Enge und weite
-  Online-Paritätsklauseln sind unter Art. 10 P2B bei Begründung zulässig, für DMA-Torwächter
-  hingegen strikt verboten.
+  **Formale Cross-Act-Brücke zu DMA Art. 5 Abs. 3 (`EuLawLean.DMA.art5_3_verboten`, `B1`)**: Enge
+  und weite Online-Paritätsklauseln sind unter Art. 10 P2B bei Begründung zulässig, für
+  DMA-Torwächter hingegen strikt verboten.
 
 Lesarten:
 * `LesartArt8BuchstB`: Beschränkt sich Art. 8 Buchst. b auf eine reine Informationspflicht über
@@ -388,15 +397,22 @@ theorem art6_fehlende_angabe_verstoss :
         angabeEigeneNebenwarenInAGB := false
         nutzerDarfEigeneAnbieten := false } = false := rfl
 
-/-! ## Art. 7: Differenzierte Behandlung (Self-Preferencing) und Cross-Act-Brücke zu DMA Art. 6 Abs. 5 -/
+/-! ## Art. 7: Differenzierte Behandlung (Self-Preferencing) und Abgrenzung zu DMA Art. 6 Abs. 5 -/
 
-/-- Die vier in Art. 7 Abs. 3 Buchst. a–d ausdrücklich benannten Bereiche differenzierter
-    Behandlung. -/
+/-- Die in Art. 7 Abs. 3 Buchst. a–d ausdrücklich benannten Bereiche differenzierter Behandlung,
+    wobei Buchst. b („Ranking oder andere Einstellungen“) präzise in
+    `rankingIndexierungAuffinden` (sachlicher Anwendungsbereich auch von Art. 6 Abs. 5 DMA) und
+    `andereEinstellungen` (nur Art. 7 Abs. 3 Buchst. b P2B, nicht pauschal Art. 6 Abs. 5 DMA)
+    getrennt wird. -/
 inductive Differenzierungsbereich where
   /-- Buchst. a: Zugang zu personenbezogenen oder sonstigen Daten. -/
   | datenzugang
-  /-- Buchst. b: Ranking oder andere Einstellungen mit Einfluss auf Verbraucherzugang. -/
-  | rankingUndEinstellungen
+  /-- Buchst. b Alt. 1: Ranking sowie damit verbundene Indexierung und Auffinden (Crawling);
+      nur dieser Bereich fällt unter das materielle Verbot des Art. 6 Abs. 5 DMA. -/
+  | rankingIndexierungAuffinden
+  /-- Buchst. b Alt. 2: andere Einstellungen mit Einfluss auf den Verbraucherzugang außerhalb von
+      Ranking, Indexierung und Auffinden (von Art. 6 Abs. 5 DMA nicht pauschal erfasst). -/
+  | andereEinstellungen
   /-- Buchst. c: direkte oder indirekte Entgelte für die Dienstenutzung. -/
   | entgelte
   /-- Buchst. d: Zugang zu unmittelbar zusammenhängenden/ergänzenden Diensten, Funktionen oder
@@ -405,7 +421,8 @@ inductive Differenzierungsbereich where
 deriving DecidableEq, Repr
 
 def Differenzierungsbereich.alle : List Differenzierungsbereich :=
-  [.datenzugang, .rankingUndEinstellungen, .entgelte, .schnittstellenUndNebendienste]
+  [.datenzugang, .rankingIndexierungAuffinden, .andereEinstellungen, .entgelte,
+   .schnittstellenUndNebendienste]
 
 theorem differenzierungsbereich_vollstaendig (b : Differenzierungsbereich) :
     b ∈ Differenzierungsbereich.alle := by
@@ -454,7 +471,7 @@ theorem art7_asymmetrie_vermittlung_vs_suchmaschine :
     let vermittlung : DifferenzierungFall :=
       { adressat := .onlineVermittlungsdienst
         differenzierteBehandlungAktiv := true
-        bereich := .rankingUndEinstellungen
+        bereich := .rankingIndexierungAuffinden
         erlaeuterungVorhanden := true
         wichtigsteErwaegungenAngegeben := false
         konkreteAngabenAbs3 := some true }
@@ -464,38 +481,56 @@ theorem art7_asymmetrie_vermittlung_vs_suchmaschine :
     differenzierungKonformArt7 suchmaschine = .ja :=
   ⟨rfl, rfl⟩
 
-/-- **Cross-Act-Brücke P2B Art. 7 vs. DMA Art. 6 Abs. 5 (`EuLawLean.DMA.Pflicht.keineSelbstbevorzugung`):**
-    Prüft die Zulässigkeit einer Selbstbevorzugung beim Ranking im Zusammenspiel von P2B-VO und DMA.
+/-- **Zusammenspiel P2B Art. 7 und Art. 6 Abs. 5 DMA (lokale Modellierung des Art.-6-Abs.-5-Verbots;
+    DMA-Seite im Bestand `EuLawLean.DMA.Pflichten` nur als Katalogeintrag
+    `DMA.Pflicht.keineSelbstbevorzugung` dokumentiert, daher DMA-Kontrast textuell `B2`):**
     - Für einen Nicht-Torwächter erlaubt Art. 7 P2B Self-Preferencing, sobald es transparent
       erläutert ist (vorbehaltlich Art. 102 AEUV).
-    - Für einen benannten DMA-Torwächter (zentraler Plattformdienst im Benennungsbeschluss) verbietet
-      Art. 6 Abs. 5 DMA (`DMA.Pflicht.keineSelbstbevorzugung`) jede Selbstbevorzugung beim Ranking
-      materiell — auch bei vollständiger P2B-Transparenz! -/
+    - Für einen benannten DMA-Torwächter verbietet Art. 6 Abs. 5 DMA die Selbstbevorzugung
+      materiell **ausschließlich** beim Ranking sowie bei der damit verbundenen Indexierung und dem
+      damit verbundenen Auffinden (`.rankingIndexierungAuffinden`) — NICHT pauschal bei „anderen
+      Einstellungen“ (`.andereEinstellungen`) i. S. d. Art. 7 Abs. 3 Buchst. b Alt. 2 P2B
+      (für diese können gesondert andere DMA-Pflichten wie Art. 6 Abs. 3/4/6/7 einschlägig sein,
+      nicht aber Art. 6 Abs. 5). -/
 def selbstbevorzugungRankingZulaessig (istDMATorwaechter : Bool)
     (f : DifferenzierungFall) : Ergebnis :=
   if istDMATorwaechter && f.differenzierteBehandlungAktiv &&
-     f.bereich == .rankingUndEinstellungen then
+     f.bereich == .rankingIndexierungAuffinden then
     .nein
   else
     differenzierungKonformArt7 f
 
-/-- Kernel-geprüftes Cross-Act-Divergenztheorem: Transparente Selbstbevorzugung beim Ranking
-    erfüllt Art. 7 P2B (`.ja`), verstößt aber für einen DMA-Torwächter gegen Art. 6 Abs. 5 DMA
-    (`DMA.Pflicht.keineSelbstbevorzugung`, Artikel 6 Absatz 5). -/
+/-- P2B-Transparenz vs. lokales Art.-6-Abs.-5-DMA-Modell (P2B-Seite formal `B1`; DMA-Normtext
+    Art. 6 Abs. 5 über Katalogzitat `DMA.Pflicht.keineSelbstbevorzugung.zitat` textuell `B2`):
+    1. Transparente Selbstbevorzugung beim Ranking/Indexierung/Auffinden erfüllt Art. 7 P2B
+       (`.ja`), wird aber für einen DMA-Torwächter unter Art. 6 Abs. 5 DMA untersagt (`.nein`).
+    2. „Andere Einstellungen“ (Art. 7 Abs. 3 Buchst. b Alt. 2 P2B) fallen NICHT unter das
+       Ranking-Verbot des Art. 6 Abs. 5 DMA und bleiben daher in dieser Prüfung bei voller
+       P2B-Transparenz zulässig (`.ja`). -/
 theorem p2b_art7_vs_dma_art6_abs5_divergenz :
-    let fall : DifferenzierungFall :=
+    let rankingFall : DifferenzierungFall :=
       { adressat := .onlineVermittlungsdienst
         differenzierteBehandlungAktiv := true
-        bereich := .rankingUndEinstellungen
+        bereich := .rankingIndexierungAuffinden
         erlaeuterungVorhanden := true
         wichtigsteErwaegungenAngegeben := true
         konkreteAngabenAbs3 := some true }
-    differenzierungKonformArt7 fall = .ja ∧
-    selbstbevorzugungRankingZulaessig false fall = .ja ∧
-    selbstbevorzugungRankingZulaessig true fall = .nein ∧
-    DMA.Pflicht.keineSelbstbevorzugung.artikel = 6 ∧
-    DMA.Pflicht.keineSelbstbevorzugung.absatz = 5 :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+    let einstellungsFall : DifferenzierungFall :=
+      { rankingFall with bereich := .andereEinstellungen }
+    differenzierungKonformArt7 rankingFall = .ja ∧
+    selbstbevorzugungRankingZulaessig false rankingFall = .ja ∧
+    selbstbevorzugungRankingZulaessig true rankingFall = .nein ∧
+    selbstbevorzugungRankingZulaessig true einstellungsFall = .ja :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Abgrenzung des sachlichen Geltungsbereichs von Art. 6 Abs. 5 DMA: Für jeden Sachverhalt im
+    Bereich `.andereEinstellungen` (Art. 7 Abs. 3 Buchst. b Alt. 2 P2B) ändert die
+    Torwächter-Eigenschaft das Ergebnis von `selbstbevorzugungRankingZulaessig` nicht —
+    Art. 6 Abs. 5 DMA verbietet nur Ranking, Indexierung und Auffinden. -/
+theorem dma_art6_abs5_erfasst_nicht_andere_einstellungen (f : DifferenzierungFall)
+    (h : f.bereich = .andereEinstellungen) :
+    selbstbevorzugungRankingZulaessig true f = differenzierungKonformArt7 f := by
+  simp [selbstbevorzugungRankingZulaessig, h]
 
 /-! ## Art. 8: Besondere Vertragsbestimmungen -/
 
@@ -562,10 +597,13 @@ theorem art8_a_rueckwirkung_und_ausnahme (l : LesartArt8BuchstB) :
       { basis with rueckwirkungAusnahme := .gesetzlichOderBehoerdlich } = .ja := by
   cases l <;> exact ⟨rfl, rfl, rfl⟩
 
-/-- Lesarten-Divergenz Art. 8 Buchst. b vs. ErwG 32 (und Vergleich zu `DMA.Pflicht.kuendigung`,
-    Art. 6 Abs. 13 DMA): Offengelegte, aber unverhältnismäßige Kündigungsbedingungen erfüllen den
-    Wortlaut von Art. 8 Buchst. b (`.ja`), verstoßen aber gegen die ErwG-32-Lesart (`.nein`). -/
-theorem art8_b_lesarten_divergenz_und_dma_bruecke :
+/-- Lesarten-Divergenz Art. 8 Buchst. b vs. ErwG 32 (P2B-Seite formal `B1`; der ergänzende
+    Vergleich zu Art. 6 Abs. 13 DMA — materielles Verhältnismäßigkeitsgebot für Torwächter,
+    Katalogzitat `DMA.Pflicht.kuendigung.zitat` — ist mangels materieller DMA-Regelfunktion in
+    `EuLawLean.DMA` ein textueller Kontrast der Nachweisstufe `B2`):
+    Offengelegte, aber unverhältnismäßige Kündigungsbedingungen erfüllen den Wortlaut von Art. 8
+    Buchst. b (`.ja`), verstoßen aber gegen die ErwG-32-Lesart (`.nein`). -/
+theorem art8_b_lesarten_divergenz :
     let fall : BesondereKlauselnFall :=
       { rueckwirkendeAenderung := false
         rueckwirkungAusnahme := .keine
@@ -573,10 +611,8 @@ theorem art8_b_lesarten_divergenz_und_dma_bruecke :
         beendigungVerhaeltnismaessig := some false
         infoAnbieterDatenzugangNachEndeInAGB := true }
     besondereKlauselnKonformArt8 .wortlautNurInformation fall = .ja ∧
-    besondereKlauselnKonformArt8 .erwg32Verhaeltnismaessig fall = .nein ∧
-    DMA.Pflicht.kuendigung.artikel = 6 ∧
-    DMA.Pflicht.kuendigung.absatz = 13 :=
-  ⟨rfl, rfl, rfl, rfl⟩
+    besondereKlauselnKonformArt8 .erwg32Verhaeltnismaessig fall = .nein :=
+  ⟨rfl, rfl⟩
 
 /-! ## Art. 9: Datenzugangs-Transparenz ohne materiellen Anspruch & Cross-Act-Brücke zu DMA/Data Act -/
 
@@ -638,45 +674,99 @@ theorem art9_abs2_d_nicht_erforderliche_drittweitergabe :
     datenzugangTransparenzKonformArt9 { basis with zweckUndAblehnungErlaeutert := true } = true :=
   ⟨rfl, rfl⟩
 
-/-- **Cross-Act-Brücke P2B Art. 9 vs. DMA Art. 6 Abs. 10 & Data Act Art. 4:**
-    Ein Anbieter, der seinen gewerblichen Nutzern *keinerlei* Datenzugang gewährt, erfüllt Art. 9
-    P2B vollständig, sobald er dieses Fehlen in den AGB offenlegt — während DMA Art. 6 Abs. 10
-    (`DMA.Pflicht.datenzugangGewerblich`) für Torwächter-Plattformen und Data Act Art. 4 Abs. 1
-    (`DataAct.indirekterZugangAnspruch`) für vernetzte Produkte und verbundene Dienste echte
-    materielle Datenzugangsansprüche gewähren. -/
-theorem p2b_art9_vs_dma_und_dataact_datenzugang
-    (lDA : DataAct.LesartArt7Abs1Uabs2) :
-    let p2bOhneZugang : DatenzugangAGBFall :=
-      { anbieterZugangErlaeutert := true
-        nutzerZugangEigeneDatenErlaeutert := true
-        nutzerZugangAggregierteDatenErlaeutert := true
-        drittweitergabeVorhanden := false
-        drittweitergabeFuerFunktionErforderlich := false
-        drittweitergabeObErlaeutert := true
-        zweckUndAblehnungErlaeutert := false
-        tatsaechlicherDatenzugangGewaehrt := false }
-    let dataActAnfrage : DataAct.IndirekterZugangAnfrage :=
+/-- Gemeinsamer Sachverhalt an der Schnittstelle von P2B-VO (ErwG 11: Online-Vermittlungsdienst
+    über Sprachassistenztechnologie) und Data Act (Art. 1 Abs. 4: virtueller Assistent, der mit
+    einem vernetzten Produkt interagiert): derselbe Anbieter vermittelt für einen in der Union
+    ansässigen gewerblichen Nutzer Transaktionen an EU-Verbraucher und interagiert zugleich mit
+    einem auf dem Unionsmarkt in Verkehr gebrachten vernetzten Produkt, ohne dem Nutzer direkten
+    oder vertraglichen Datenzugang zu gewähren. -/
+structure GeteilterSprachassistentFall where
+  stichtag : DatumZahl
+  nutzerInEU : Bool
+  aufUnionsmarktInVerkehrGebracht : Bool
+  tatsaechlicherDatenzugangGewaehrt : Bool
+  fehlenderZugangInAGBTransparent : Bool
+  datenOhneWeiteresVerfuegbar : Option Bool
+deriving DecidableEq, Repr
+
+/-- Projektion des gemeinsamen Sachverhalts auf den P2B-Anwendungsbereich (Art. 1 Abs. 2). -/
+def GeteilterSprachassistentFall.zuP2BGeltung (s : GeteilterSprachassistentFall) : Geltungsfall where
+  dienstTyp := .onlineVermittlungsdienst
+  anbieterNiederlassungInEU := true
+  drittlandsRechtswahl := false
+  nutzerInEU := s.nutzerInEU
+  ausrichtungAufVerbraucherInEU := some true
+  verbraucherWohnsitzInEU := true
+  vermitteltAnbahnung := true
+  vertragsverhaeltnisMitVerbrauchern := true
+  art2Nr2Merkmale := none
+  erfuelltArt2Nr5Suchmaschine := none
+
+/-- Projektion des gemeinsamen Sachverhalts auf die AGB-Datenzugangstransparenz nach Art. 9 P2B. -/
+def GeteilterSprachassistentFall.zuP2BArt9 (s : GeteilterSprachassistentFall) :
+    DatenzugangAGBFall where
+  anbieterZugangErlaeutert := s.fehlenderZugangInAGBTransparent
+  nutzerZugangEigeneDatenErlaeutert := s.fehlenderZugangInAGBTransparent
+  nutzerZugangAggregierteDatenErlaeutert := s.fehlenderZugangInAGBTransparent
+  drittweitergabeVorhanden := false
+  drittweitergabeFuerFunktionErforderlich := false
+  drittweitergabeObErlaeutert := s.fehlenderZugangInAGBTransparent
+  zweckUndAblehnungErlaeutert := false
+  tatsaechlicherDatenzugangGewaehrt := s.tatsaechlicherDatenzugangGewaehrt
+
+/-- Projektion desselben Sachverhalts auf den indirekten Datenzugangsanspruch nach Art. 4 Abs. 1
+    Data Act (großes Unternehmen, kein direkter Zugang, Daten ohne Weiteres verfügbar). -/
+def GeteilterSprachassistentFall.zuDataActAnfrage (s : GeteilterSprachassistentFall) :
+    DataAct.IndirekterZugangAnfrage where
+  stichtag := s.stichtag
+  imAnwendungsbereich :=
+    DataAct.kapitelIIAnwendbar .virtuellerAssistentMitInteraktion
+      s.aufUnionsmarktInVerkehrGebracht s.nutzerInEU
+  kmu :=
+    { groesse := .gross
+      hatVerbundOberhalbSchwelle := false
+      alsUnterauftragnehmerBeauftragt := false
+      istVernetztesProdukt := false
+      monateAlsMittleres := none
+      monateSeitInverkehrbringen := none }
+  direkterZugangMoeglich := s.tatsaechlicherDatenzugangGewaehrt
+  ohneWeiteresVerfuegbar := s.datenOhneWeiteresVerfuegbar
+  sicherheitsbeschraenkungVereinbart := false
+  sicherheitsRisikoErheblich := some false
+  geheimnisLage := .nichtBetroffen
+  personenbezogenFremdePerson := false
+  dsgvoRechtsgrundlage := none
+
+/-- **Formale Cross-Act-Brücke P2B Art. 9 vs. Data Act Art. 4 Abs. 1 (gemeinsamer Sachverhalt,
+    beiderseits `B1`):**
+    Auf demselben Sachverhalt eines mit einem vernetzten Produkt interagierenden
+    Sprachassistenten-Vermittlungsdienstes (ErwG 11 P2B × Art. 1 Abs. 4 Data Act), der dem
+    gewerblichen Nutzer *keinen* Datenzugang gewährt (`tatsaechlicherDatenzugangGewaehrt := false`),
+    dieses Fehlen aber in den AGB offenlegt:
+    - Beide Verordnungen sind sachlich/räumlich anwendbar (`p2bAnwendbar = .ja` und
+      `DataAct.kapitelIIAnwendbar = true`).
+    - Art. 9 P2B ist vollständig erfüllt (`datenzugangTransparenzKonformArt9 = true`).
+    - Art. 4 Abs. 1 Data Act gewährt hingegen einen echten materiellen Datenzugangsanspruch
+      (`DataAct.indirekterZugangAnspruch = .ja`).
+    *(Hinweis zu DMA Art. 6 Abs. 10: Für benannte Torwächter gewährt Art. 6 Abs. 10 DMA — im
+    Bestand `EuLawLean.DMA.Pflichten` nur textuell im Katalog unter
+    `DMA.Pflicht.datenzugangGewerblich` erfasst, Nachweisstufe `B2` auf DMA-Seite — ebenfalls einen
+    materiellen Echtzeit-Datenzugangsanspruch für gewerbliche Nutzer.)* -/
+theorem p2b_art9_vs_dataact_art4_geteilter_sachverhalt
+    (lP2B : LesartArt1Abs3) (lDA : DataAct.LesartArt7Abs1Uabs2) :
+    let fall : GeteilterSprachassistentFall :=
       { stichtag := 20260101
-        imAnwendungsbereich := true
-        kmu :=
-          { groesse := .gross
-            hatVerbundOberhalbSchwelle := false
-            alsUnterauftragnehmerBeauftragt := false
-            istVernetztesProdukt := false
-            monateAlsMittleres := none
-            monateSeitInverkehrbringen := none }
-        direkterZugangMoeglich := false
-        ohneWeiteresVerfuegbar := some true
-        sicherheitsbeschraenkungVereinbart := false
-        sicherheitsRisikoErheblich := some false
-        geheimnisLage := .nichtBetroffen
-        personenbezogenFremdePerson := false
-        dsgvoRechtsgrundlage := none }
-    datenzugangTransparenzKonformArt9 p2bOhneZugang = true ∧
-    DMA.Pflicht.datenzugangGewerblich.artikel = 6 ∧
-    DMA.Pflicht.datenzugangGewerblich.absatz = 10 ∧
-    DataAct.indirekterZugangAnspruch lDA dataActAnfrage = .ja := by
-  cases lDA <;> exact ⟨rfl, rfl, rfl, rfl⟩
+        nutzerInEU := true
+        aufUnionsmarktInVerkehrGebracht := true
+        tatsaechlicherDatenzugangGewaehrt := false
+        fehlenderZugangInAGBTransparent := true
+        datenOhneWeiteresVerfuegbar := some true }
+    p2bAnwendbar lP2B fall.zuP2BGeltung = .ja ∧
+    DataAct.kapitelIIAnwendbar .virtuellerAssistentMitInteraktion
+      fall.aufUnionsmarktInVerkehrGebracht fall.nutzerInEU = true ∧
+    datenzugangTransparenzKonformArt9 fall.zuP2BArt9 = true ∧
+    DataAct.indirekterZugangAnspruch lDA fall.zuDataActAnfrage = .ja := by
+  cases lP2B <;> cases lDA <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-! ## Art. 10: Meistbegünstigungsklauseln (MFN / Preisparität) und Cross-Act-Brücke zu DMA Art. 5 Abs. 3 -/
 
@@ -754,5 +844,79 @@ def unmittelbareArt3Abs3Nichtigkeit : AgbPflichtNorm → Bool
 theorem art3_abs3_nichtigkeit_nur_fuer_art3 (n : AgbPflichtNorm) :
     unmittelbareArt3Abs3Nichtigkeit n = true ↔ (n = .art3Abs1 ∨ n = .art3Abs2) := by
   cases n <;> simp [unmittelbareArt3Abs3Nichtigkeit]
+
+/-- **Substantieller Modulübergreifender Kontrast zu `PB-BEF-2` (Art. 3 Abs. 3 vs. Art. 5–10):**
+    Verbindet die konkreten Prüfungsfunktionen für Art. 5 (`rankingKonformVermittlung`), Art. 6
+    (`nebenwarenKonformArt6`), Art. 7 (`differenzierungKonformArt7`), Art. 8 Buchst. b–c
+    (`besondereKlauselnKonformArt8`), Art. 9 (`datenzugangTransparenzKonformArt9`) und Art. 10
+    (`meistbeguenstigungKonformArt10`) unmittelbar mit `nichtigkeitNachArt3Abs3Gesamt` aus
+    `GeltungUndAGB.lean`: Selbst wenn ein Anbieter gegen *sämtliche* sechs AGB-Pflichten aus
+    Art. 5–7, Art. 8 Buchst. b–c, Art. 9 und Art. 10 verstößt, greift die unionsrechtliche
+    Nichtigkeitsfolge des Art. 3 Abs. 3 nicht (`.nein`), solange Art. 3 Abs. 1 und 2 eingehalten
+    sind. -/
+theorem art3_abs3_keine_nichtigkeit_bei_art5_bis_10_verstoessen
+    (lVerz : LesartVerzichtGeschaeftlich) (lArt8 : LesartArt8BuchstB) :
+    let f5 : RankingVermittlungFall :=
+      { hauptparameterInAGB := false
+        gruendeRelativeGewichtungInAGB := false
+        entgeltlicheBeeinflussungMoeglich := false
+        entgeltUndAuswirkungErlaeutert := false
+        angemessenesVerstaendnisAbs5 := some false
+        algorithmenOffengelegt := false
+        manipulationsOderGeheimnisInfoZurueckgehalten := true }
+    let f6 : NebenwarenFall :=
+      { nebenwarenAngeboten := true
+        beschreibungArtInAGB := false
+        angabeEigeneNebenwarenInAGB := false
+        nutzerDarfEigeneAnbieten := false }
+    let f7 : DifferenzierungFall :=
+      { adressat := .onlineVermittlungsdienst
+        differenzierteBehandlungAktiv := true
+        bereich := .rankingIndexierungAuffinden
+        erlaeuterungVorhanden := false
+        wichtigsteErwaegungenAngegeben := false
+        konkreteAngabenAbs3 := some false }
+    let f8 : BesondereKlauselnFall :=
+      { rueckwirkendeAenderung := false
+        rueckwirkungAusnahme := .keine
+        infoBeendigungInAGB := false
+        beendigungVerhaeltnismaessig := some false
+        infoAnbieterDatenzugangNachEndeInAGB := false }
+    let f9 : DatenzugangAGBFall :=
+      { anbieterZugangErlaeutert := false
+        nutzerZugangEigeneDatenErlaeutert := false
+        nutzerZugangAggregierteDatenErlaeutert := false
+        drittweitergabeVorhanden := false
+        drittweitergabeFuerFunktionErforderlich := false
+        drittweitergabeObErlaeutert := false
+        zweckUndAblehnungErlaeutert := false
+        tatsaechlicherDatenzugangGewaehrt := false }
+    let f10 : MeistbeguenstigungFall :=
+      { beschraenktAndereKanaele := true
+        betroffeneKanaele := [.eigenerOnlineVertrieb]
+        wichtigsteGruendeInAGB := false
+        oeffentlichLeichtVerfuegbar := false }
+    let gesamt : AgbGesamtpruefungArt3Abs3 :=
+      { art3Abs1 :=
+          { klarUndVerstaendlich := some true
+            jederzeitLeichtVerfuegbar := some true
+            gruendeAussetzungBeendigungEinschraenkung := true
+            infoZusaetzlicheVertriebskanaele := true
+            infoGeistigesEigentum := true }
+        art3Abs2 := standardAenderung 15 .keiner
+        art5RankingErfuellt := rankingKonformVermittlung f5 == .ja
+        art6NebenwarenErfuellt := nebenwarenKonformArt6 f6
+        art7DifferenzierungErfuellt := differenzierungKonformArt7 f7 == .ja
+        art8BuchstB_CErfuellt := besondereKlauselnKonformArt8 lArt8 f8 == .ja
+        art9DatenzugangErfuellt := datenzugangTransparenzKonformArt9 f9
+        art10MeistbeguenstigungErfuellt := meistbeguenstigungKonformArt10 f10 }
+    rankingKonformVermittlung f5 = .nein ∧
+    nebenwarenKonformArt6 f6 = false ∧
+    differenzierungKonformArt7 f7 = .nein ∧
+    besondereKlauselnKonformArt8 lArt8 f8 = .nein ∧
+    datenzugangTransparenzKonformArt9 f9 = false ∧
+    meistbeguenstigungKonformArt10 f10 = false ∧
+    nichtigkeitNachArt3Abs3Gesamt lVerz gesamt = .nein := by
+  cases lVerz <;> cases lArt8 <;> exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end EuLawLean.P2B

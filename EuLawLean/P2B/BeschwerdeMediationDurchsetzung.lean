@@ -13,8 +13,10 @@ Modelliert:
 * **KMU-Schwellenwert für kleine Unternehmen nach Anhang der Empfehlung 2003/361/EG (Art. 11 Abs. 5,
   Art. 12 Abs. 7)**: `< 50` Beschäftigte (JAE) UND (`Jahresumsatz ≤ 10 Mio. EUR` ODER
   `Jahresbilanzsumme ≤ 10 Mio. EUR`), einschließlich Konsolidierung (Partner- und verbundene
-  Unternehmen, ErwG 38 und 41) und Zweijahresregel nach Art. 4 Abs. 2 des Anhangs. Beidseitige
-  Grenzwertbeweise an `49` / `50` / `51` Beschäftigten sowie `10_000_000` / `10_000_001` EUR.
+  Unternehmen, ErwG 38 und 41) und Zweijahresregel nach Art. 4 Abs. 2 des Anhangs (einmaliges
+  Über- oder Unterschreiten erhält den `vorjahresStatus`; nur bei fehlender Vorjahresangabe bleibt
+  der Status `.offen`). Beidseitige Grenzwertbeweise an `49` / `50` / `51` Beschäftigten sowie
+  `10_000_000` / `10_000_001` EUR.
   **Cross-Act-Brücke zu DSA Art. 19 (`EuLawLean.DSA.abschnitt3Ausgenommen`)**: Im Gegensatz zu
   Art. 19 Abs. 2 DSA (keine Ausnahme für sehr große Online-Plattformen) und Art. 19 Abs. 1 UAbs. 2
   DSA (12-Monats-Übergangsfrist) kennt die P2B-VO weder eine VLOP-Rückausnahme noch eine
@@ -24,19 +26,20 @@ Modelliert:
   zugänglichen, kostenfreien internen Systems (Auslagerung mit voller Befugnis zulässig, ErwG 39)
   für alle drei Beschwerdegegenstände (Abs. 1 Buchst. a–c), Verfahrens- und Unterrichtungspflichten
   (Abs. 2), AGB-Information (Abs. 3), jährliche Überprüfung und Veröffentlichung der vier
-  Wirksamkeitskennzahlen (Abs. 4, Grenzwertbeweise `11` / `12` / `13` Monate) sowie vollständige
-  Befreiung kleiner Unternehmen (Abs. 5) — einschließlich der Wechselwirkung mit Art. 4 Abs. 3
-  Satz 1 (Leerlauf der internen Klärungsmöglichkeit bei KMU-Plattformen).
+  Wirksamkeitskennzahlen (Abs. 4, monats- und tagesgenaue Grenze `⟨11, 30⟩` / `⟨12, 0⟩` vs.
+  `⟨12, 1⟩` / `⟨13, 0⟩`) sowie vollständige Befreiung kleiner Unternehmen (Abs. 5) — einschließlich
+  der offenen Wechselwirkung mit Art. 4 Abs. 3 Satz 1 (`LesartArt4Abs3BeiKmu`: Art. 11 Abs. 5 nimmt
+  Art. 4 Abs. 3 nicht ausdrücklich aus).
 * **Art. 12 Abs. 1–7 (Mediation)**: Benennung von **zwei oder mehr** Mediatoren (`≥ 2`) in den AGB
   mit beidseitigen Grenzwertbeweisen (`0`, `1`, `2`, `3` und allgemeiner Grenze `n < 2` vs.
   `2 ≤ n`), Drittlandsmediatoren-Schranke (Abs. 1 UAbs. 2), sechs kumulative Mediatorkriterien
   (Abs. 2 Buchst. a–f), Treu-und-Glauben-Pflicht bei freiwilligem Verfahren (Abs. 3, samt Lesart
   zu den nur in ErwG 42 genannten Missbrauchsausnahmen), angemessener Kostenanteil des Anbieters
   (Abs. 4), jederzeit unberührter gerichtlicher Rechtsschutz (Abs. 5), Auskunftspflicht auf
-  Ersuchen (Abs. 6) sowie die **textliche Asymmetrie der KMU-Ausnahme in Art. 12 Abs. 7 gegenüber
-  Art. 11 Abs. 5**: Art. 12 Abs. 7 nimmt dem Wortlaut nach nur „die in Absatz 1 genannte
-  Verpflichtung“ (Benennung in den AGB) aus, nicht jedoch die Absätze 3–6 (Treu und Glauben,
-  Kostenanteil, Auskunftspflicht) bei tatsächlich eingeleiteter Mediation.
+  Ersuchen vor oder während einer Mediation (Abs. 6, getrennt in `auskunftsersuchenGestellt` und
+  `auskunftErteilt : Option Bool`) sowie die **textliche Asymmetrie der KMU-Ausnahme in Art. 12
+  Abs. 7 gegenüber Art. 11 Abs. 5** (`LesartArt12Abs7Kmu`: enger Wortlaut „Die in Absatz 1 genannte
+  Verpflichtung“ vs. systematisch-akzessorische Auslegung von „gemäß diesem Artikel“ in Abs. 3).
 * **Art. 14 Abs. 1, 3–7 und 9 (Verbandsklagebefugnis und öffentliche Stellen)**: Unterlassungs- und
   Beendigungsklage gegen Online-Vermittlungsdienste und Online-Suchmaschinen, vier kumulative
   Kriterien für Verbände (Abs. 3 Buchst. a–d) plus Offenlegung von Mitgliedern und
@@ -51,6 +54,11 @@ Modelliert:
   Grenzwertbeweise `20200711` / `20200712` / `20200713`, ohne Übergangsvorschrift für Altverträge).
 
 Lesarten:
+* `LesartArt4Abs3BeiKmu`: Bleibt bei kleinen Online-Vermittlungsdiensten (befreit nach Art. 11
+  Abs. 5) eine formfreie Klärungsmöglichkeit nach Art. 4 Abs. 3 Satz 1 geschuldet (da Art. 11 Abs. 5
+  Art. 4 Abs. 3 nicht ausdrücklich ausnimmt) oder entfällt sie akzessorisch mangels Art.-11-System?
+* `LesartArt12Abs7Kmu`: Befreit Art. 12 Abs. 7 kleine Unternehmen streng nach dem Wortlaut nur von
+  Abs. 1 (AGB-Benennung) oder systematisch wegen „gemäß diesem Artikel“ (Abs. 3) auch von Abs. 3–6?
 * `LesartArt12Missbrauch`: Erlauben frühere Bösgläubigkeit oder mehrfach gescheiterte
   Mediationsversuche dem Anbieter eine Ablehnung der Einlassung nach Treu und Glauben (so ErwG 42),
   obwohl Art. 12 Abs. 3 selbst keine solche Ausnahme kodifiziert?
@@ -250,7 +258,8 @@ def erfuelltKleinunternehmenSchwelle (beschaeftigte jahresumsatzEuro jahresbilan
     (jahresumsatzEuro ≤ 10_000_000 || jahresbilanzsummeEuro ≤ 10_000_000)
 
 /-- Vollständige Kennzahlen eines Anbieters zur Bestimmung des KMU-Status nach Anhang der Empfehlung
-    2003/361/EG (inkl. Konsolidierung verbundener Unternehmen und Zweijahresregel). -/
+    2003/361/EG (inkl. Konsolidierung verbundener Unternehmen und Zweijahresregel nach Art. 4
+    Abs. 2 des Anhangs). -/
 structure KmuKennzahlen where
   /-- Konsolidierte Mitarbeiterzahl in Jahresarbeitseinheiten (JAE). -/
   beschaeftigte : Nat
@@ -261,16 +270,26 @@ structure KmuKennzahlen where
   /-- Wurden Partner- und verbundene Unternehmen nach Art. 3 Anhang Empfehlung 2003/361/EG
       konsolidiert (ErwG 38, 41)? -/
   verbundKonsolidiert : Bool
-  /-- Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG: Falls die Schwelle erst in einem einzelnen
-      Geschäftsjahr über- oder unterschritten wurde, greift die Zweijahresregel; `some true`
-      bedeutet, dass die Kennzahlen stabil (mind. zwei aufeinanderfolgende Geschäftsjahre bzw.
-      Neugründung) maßgeblich sind. -/
+  /-- Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG: Sind die aktuellen Schwellenwerte in zwei
+      aufeinanderfolgenden Geschäftsjahren (bzw. bei Neugründung) bestätigt (`some true`), handelt
+      es sich um eine bloß einmalige Schwellenüberschreitung oder -unterschreitung in einem
+      einzelnen Geschäftsjahr (`some false`) oder ist die Zweijahresstabilität ungeklärt (`none`)? -/
   schwellenStatusStabil : Option Bool
+  /-- Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG: Qualifizierte sich das Unternehmen im
+      vorangegangenen Geschäftsjahr als kleines Unternehmen (einschließlich Kleinstunternehmen)?
+      Bei einmaliger Schwellenänderung (`schwellenStatusStabil = some false`) bleibt dieser
+      Vorjahresstatus erhalten (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`). -/
+  vorjahresStatus : Option Bool
 deriving DecidableEq, Repr
 
 /-- Bestimmt, ob der Anbieter als kleines Unternehmen im Sinne des Anhangs zur Empfehlung 2003/361/EG
-    gilt (Art. 11 Abs. 5, Art. 12 Abs. 7 P2B-VO). Fehlt die Verbundkonsolidierung oder ist die
-    Zweijahresregel ungeklärt, lautet das Ergebnis ehrlich `.offen`. -/
+    gilt (Art. 11 Abs. 5, Art. 12 Abs. 7 P2B-VO).
+    - Fehlt die Verbundkonsolidierung (`verbundKonsolidiert = false`) oder ist die
+      Zweijahresstabilität ungeklärt (`schwellenStatusStabil = none`), lautet das Ergebnis `.offen`.
+    - Bei stabilen Kennzahlen (`some true`) entscheiden die aktuellen Schwellenwerte.
+    - Bei bloß einmaliger Über- oder Unterschreitung (`some false`, Art. 4 Abs. 2 des Anhangs)
+      bleibt der Vorjahresstatus erhalten (`optionZuErgebnis k.vorjahresStatus`; nur bei
+      `vorjahresStatus = none` bleibt das Ergebnis `.offen`). -/
 def istKleinesUnternehmenP2B (k : KmuKennzahlen) : Ergebnis :=
   if !k.verbundKonsolidiert then
     .offen
@@ -279,10 +298,10 @@ def istKleinesUnternehmenP2B (k : KmuKennzahlen) : Ergebnis :=
     | some true =>
         if erfuelltKleinunternehmenSchwelle k.beschaeftigte k.jahresumsatzEuro
              k.jahresbilanzsummeEuro then .ja else .nein
-    | some false => .offen
+    | some false => optionZuErgebnis k.vorjahresStatus
     | none => .offen
 
-/-! ### Beidseitige Grenzwertbeweise zu den KMU-Schwellen (`< 50`, `≤ 10 Mio. EUR`) -/
+/-! ### Beidseitige Grenzwertbeweise zu den KMU-Schwellen (`< 50`, `≤ 10 Mio. EUR`) und Zweijahresregel -/
 
 /-- Beschäftigtengrenze: 49 Beschäftigte erfüllt (bei Umsatz ≤ 10 Mio. EUR), 50 und 51 nicht —
     selbst bei 0 EUR Umsatz und 0 EUR Bilanzsumme! -/
@@ -307,6 +326,52 @@ theorem kmu_schwelle_iff (b u bil : Nat) :
       b < 50 ∧ (u ≤ 10_000_000 ∨ bil ≤ 10_000_000) := by
   simp [erfuelltKleinunternehmenSchwelle]
 
+/-- Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG (Zweijahresregel — konkrete Grenzfälle):
+    1. Ein bisheriges Kleinunternehmen (`vorjahresStatus = some true`), das die Schwellen erst in
+       einem einzelnen Geschäftsjahr überschreitet (55 Beschäftigte, 12 Mio. EUR Umsatz/Bilanz,
+       `schwellenStatusStabil = some false`), behält seinen Kleinunternehmensstatus (`.ja`)!
+    2. Umgekehrt erwirbt ein bisheriges Nicht-Kleinunternehmen (`vorjahresStatus = some false`) bei
+       einmaligem Unterschreiten (40 Beschäftigte, 8 Mio. EUR Umsatz) den Status noch nicht (`.nein`).
+    3. Nur wenn der Vorjahresstatus unbekannt ist (`vorjahresStatus = none`), bleibt das Ergebnis
+       ehrlich `.offen`. -/
+theorem kmu_zweijahresregel_erhaelt_vorjahresstatus :
+    let einmaligUeber : KmuKennzahlen :=
+      { beschaeftigte := 55
+        jahresumsatzEuro := 12_000_000
+        jahresbilanzsummeEuro := 12_000_000
+        verbundKonsolidiert := true
+        schwellenStatusStabil := some false
+        vorjahresStatus := some true }
+    let einmaligUnter : KmuKennzahlen :=
+      { beschaeftigte := 40
+        jahresumsatzEuro := 8_000_000
+        jahresbilanzsummeEuro := 7_000_000
+        verbundKonsolidiert := true
+        schwellenStatusStabil := some false
+        vorjahresStatus := some false }
+    let vorjahrUnbekannt : KmuKennzahlen :=
+      { einmaligUeber with vorjahresStatus := none }
+    erfuelltKleinunternehmenSchwelle 55 12_000_000 12_000_000 = false ∧
+    istKleinesUnternehmenP2B einmaligUeber = .ja ∧
+    erfuelltKleinunternehmenSchwelle 40 8_000_000 7_000_000 = true ∧
+    istKleinesUnternehmenP2B einmaligUnter = .nein ∧
+    istKleinesUnternehmenP2B vorjahrUnbekannt = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Allgemeine Fassung der Zweijahresregel (Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG):
+    Bei konsolidierten Zahlen und bloß einmaliger Schwellenänderung (`schwellenStatusStabil =
+    some false`) hängt `istKleinesUnternehmenP2B` unabhängig von den aktuellen Jahresschwellen
+    ausschließlich vom Vorjahresstatus ab. -/
+theorem kmu_einmaliges_ueberschreiten_erhaelt_vorjahresstatus (b u bil : Nat)
+    (v : Option Bool) :
+    istKleinesUnternehmenP2B
+      { beschaeftigte := b
+        jahresumsatzEuro := u
+        jahresbilanzsummeEuro := bil
+        verbundKonsolidiert := true
+        schwellenStatusStabil := some false
+        vorjahresStatus := v } = optionZuErgebnis v := rfl
+
 /-- **Cross-Act-Brücke P2B Art. 11 Abs. 5 vs. DSA Art. 19 (`EuLawLean.DSA.abschnitt3Ausgenommen`):**
     Ein sehr großes Online-Plattformunternehmen (VLOP i. S. d. Art. 33 DSA), das unter 50
     Beschäftigte und ≤ 10 Mio. EUR Umsatz/Bilanzsumme hat, bleibt nach **Art. 19 Abs. 2 DSA**
@@ -319,7 +384,8 @@ theorem p2b_kmu_vs_dsa_art19_vlop_divergenz :
         jahresumsatzEuro := 8_000_000
         jahresbilanzsummeEuro := 5_000_000
         verbundKonsolidiert := true
-        schwellenStatusStabil := some true }
+        schwellenStatusStabil := some true
+        vorjahresStatus := some true }
     istKleinesUnternehmenP2B kleineVlop = .ja ∧
     DSA.abschnitt3Ausgenommen .kleinOderKleinst .sehrGrossePlattform = false ∧
     DSA.abschnitt3Ausgenommen .kleinOderKleinst .plattform = true :=
@@ -345,6 +411,23 @@ def beschwerdefaehigArt11 : BeschwerdegegenstandArt11 → Bool
   | .p2bVerstoss | .technischesProblem | .anbieterMassnahmeOderVerhalten => true
   | .ohneDienstBezug => false
 
+/-- Verstrichene Zeitspanne seit der letzten Überprüfung in vollen Monaten und überschießenden
+    Tagen (für die Jahresfrist „mindestens einmal jährlich“ in Art. 11 Abs. 4 Satz 2). -/
+structure ZeitraumMonateTage where
+  volleMonate : Nat
+  zusaetzlicheTage : Nat
+deriving DecidableEq, Repr
+
+/-- Liegt die verstrichene Zeitspanne noch innerhalb eines Jahres (höchstens 12 Monate und 0
+    überschießende Tage)? Bereits 12 Monate und 1 Tag überschreiten die Jahresfrist! -/
+def innerhalbEinesJahres (z : ZeitraumMonateTage) : Bool :=
+  z.volleMonate < 12 || (z.volleMonate == 12 && z.zusaetzlicheTage == 0)
+
+theorem innerhalbEinesJahres_iff (z : ZeitraumMonateTage) :
+    innerhalbEinesJahres z = true ↔
+      z.volleMonate < 12 ∨ (z.volleMonate = 12 ∧ z.zusaetzlicheTage = 0) := by
+  simp [innerhalbEinesJahres]
+
 /-- Sachverhalt zur Prüfung der Einhaltung von Art. 11 Abs. 1–5. -/
 structure BeschwerdesystemFall where
   adressat : P2BAdressat
@@ -364,8 +447,9 @@ structure BeschwerdesystemFall where
   /-- Abs. 4: öffentlich leicht verfügbare Informationen mit allen vier Pflichtkennzahlen
       (Anzahl, Arten, durchschnittlicher Zeitbedarf, aggregierte Ergebnisse). -/
   berichtMitVierKennzahlenOeffentlich : Bool
-  /-- Abs. 4 Satz 2: volle Monate seit der letzten Überprüfung (mindestens einmal jährlich: `≤ 12`). -/
-  monateSeitLetzterUeberpruefung : Nat
+  /-- Abs. 4 Satz 2: verstrichene Zeit seit der letzten Überprüfung in Monaten und Tagen
+      (mindestens einmal jährlich: höchstens `⟨12, 0⟩`). -/
+  zeitSeitLetzterUeberpruefung : ZeitraumMonateTage
 deriving DecidableEq, Repr
 
 /-- Besteht für den Anbieter eine Pflicht zur Einrichtung eines internen Beschwerdemanagementsystems
@@ -392,7 +476,7 @@ def beschwerdesystemKonformArt11 (f : BeschwerdesystemFall) : Ergebnis :=
          !f.leichtZugaenglichKostenfreiAlleGegenstaende ||
          !f.infoInAGB ||
          !f.berichtMitVierKennzahlenOeffentlich ||
-         12 < f.monateSeitLetzterUeberpruefung then
+         !innerhalbEinesJahres f.zeitSeitLetzterUeberpruefung then
         .nein
       else
         optionZuErgebnis f.verfahrensQualitaetAbs1_2
@@ -408,16 +492,18 @@ theorem art11_auslagerung_zulaessig (f : BeschwerdesystemFall) (ext : Bool) :
 theorem art11_suchmaschine_nicht_verpflichtet (k : KmuKennzahlen) :
     beschwerdesystemPflichtArt11 .onlineSuchmaschine k = .nein := rfl
 
-/-- Beidseitige Grenzwertbeweise zur jährlichen Überprüfungspflicht (Art. 11 Abs. 4 Satz 2):
-    11 und 12 Monate konform, 13 Monate Verstoß! -/
+/-- Beidseitige Grenzwertbeweise zur jährlichen Überprüfungspflicht (Art. 11 Abs. 4 Satz 2) mit
+    Monats- und Tagespräzision: `11 Monate + 30 Tage` und exakt `12 Monate + 0 Tage` sind konform,
+    bereits `12 Monate + 1 Tag` (sowie `13 Monate + 0 Tage`) verstoßen gegen die Jahresfrist! -/
 theorem art11_abs4_jaehrliche_ueberpruefung_grenze :
     let gross : KmuKennzahlen :=
       { beschaeftigte := 120
         jahresumsatzEuro := 25_000_000
         jahresbilanzsummeEuro := 18_000_000
         verbundKonsolidiert := true
-        schwellenStatusStabil := some true }
-    let basis (m : Nat) : BeschwerdesystemFall :=
+        schwellenStatusStabil := some true
+        vorjahresStatus := some false }
+    let basis (z : ZeitraumMonateTage) : BeschwerdesystemFall :=
       { adressat := .onlineVermittlungsdienst
         kmuStatus := gross
         systemEingerichtet := true
@@ -426,26 +512,74 @@ theorem art11_abs4_jaehrliche_ueberpruefung_grenze :
         verfahrensQualitaetAbs1_2 := some true
         infoInAGB := true
         berichtMitVierKennzahlenOeffentlich := true
-        monateSeitLetzterUeberpruefung := m }
-    beschwerdesystemKonformArt11 (basis 11) = .ja ∧
-    beschwerdesystemKonformArt11 (basis 12) = .ja ∧
-    beschwerdesystemKonformArt11 (basis 13) = .nein :=
-  ⟨rfl, rfl, rfl⟩
+        zeitSeitLetzterUeberpruefung := z }
+    beschwerdesystemKonformArt11 (basis ⟨11, 30⟩) = .ja ∧
+    beschwerdesystemKonformArt11 (basis ⟨12, 0⟩) = .ja ∧
+    beschwerdesystemKonformArt11 (basis ⟨12, 1⟩) = .nein ∧
+    beschwerdesystemKonformArt11 (basis ⟨13, 0⟩) = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Wechselwirkung Art. 4 Abs. 3 Satz 1 × Art. 11 Abs. 5: Bei einem kleinen Online-Vermittlungsdienst
-    entfällt die Pflicht zur Einrichtung eines internen Beschwerdemanagementsystems nach Art. 11
-    Abs. 5, sodass die in Art. 4 Abs. 3 Satz 1 vorgesehene Klärungsmöglichkeit „im Rahmen des
-    internen Beschwerdemanagementverfahrens gemäß Artikel 11“ mangels Pflichtsystems leerläuft. -/
-theorem art4_abs3_leerlaufen_bei_kmu_plattform :
+/-- Auslegungslesarten zur Wechselwirkung zwischen Art. 4 Abs. 3 Satz 1 (Klärungsmöglichkeit „im
+    Rahmen des internen Beschwerdemanagementverfahrens gemäß Artikel 11“) und Art. 11 Abs. 5
+    (Befreiung kleiner Unternehmen von „den Bestimmungen dieses Artikels“ — Art. 4 Abs. 3 wird in
+    Art. 11 Abs. 5 NICHT ausdrücklich ausgenommen!). -/
+inductive LesartArt4Abs3BeiKmu where
+  /-- Schutzorientiert-wortlautnahe Lesart zu Art. 11 Abs. 5: Art. 11 Abs. 5 befreit kleine
+      Unternehmen ausschließlich von den formalen System-, Berichts- und AGB-Pflichten des Art. 11,
+      nicht aber von Art. 4 Abs. 3; eine einfache/formfreie Möglichkeit zur Klärung der Tatsachen
+      und Umstände (samt Wiedereinsetzung nach Abs. 3 Satz 2) bleibt geschuldet. -/
+  | formfreieKlaerungBleibtGeschuldet
+  /-- Systematisch-akzessorische Lesart: Weil Art. 4 Abs. 3 Satz 1 auf das Beschwerdemanagement
+      „gemäß Artikel 11“ verweist und kleine Unternehmen nach Art. 11 Abs. 5 kein Art.-11-System
+      einrichten müssen, entfällt die Klärungspflicht nach Art. 4 Abs. 3 Satz 1 mangels
+      Art.-11-System. -/
+  | pflichtEntfaelltMangelsArt11System
+deriving DecidableEq, Repr
+
+/-- Besteht bei einer Einschränkung, Aussetzung oder Beendigung (Art. 4) für einen Anbieter von
+    Online-Vermittlungsdiensten eine Klärungspflicht nach Art. 4 Abs. 3 Satz 1?
+    - Nicht-kleine Unternehmen (`istKleinesUnternehmenP2B = .nein`): stets `.ja` (im Art.-11-System).
+    - Kleine Unternehmen (`istKleinesUnternehmenP2B = .ja`): divergiert nach `LesartArt4Abs3BeiKmu`.
+    - Ungeklärter KMU-Status (`.offen`): `.ja` unter `.formfreieKlaerungBleibtGeschuldet`,
+      `.offen` unter `.pflichtEntfaelltMangelsArt11System`. -/
+def klaerungspflichtArt4Abs3 (l : LesartArt4Abs3BeiKmu) (k : KmuKennzahlen) : Ergebnis :=
+  match istKleinesUnternehmenP2B k with
+  | .nein => .ja
+  | .ja =>
+      match l with
+      | .formfreieKlaerungBleibtGeschuldet => .ja
+      | .pflichtEntfaelltMangelsArt11System => .nein
+  | .offen =>
+      match l with
+      | .formfreieKlaerungBleibtGeschuldet => .ja
+      | .pflichtEntfaelltMangelsArt11System => .offen
+
+/-- Lesarten-Divergenz Art. 4 Abs. 3 Satz 1 × Art. 11 Abs. 5 bei einer KMU-Plattform:
+    Während Art. 11 Abs. 5 kleine Unternehmen eindeutig vom internen Beschwerdemanagementsystem
+    befreit (`beschwerdesystemPflichtArt11 = .nein`), nimmt Art. 11 Abs. 5 Art. 4 Abs. 3 nicht
+    ausdrücklich aus. Am KMU-Fall divergieren beide Lesarten unmittelbar:
+    - `.formfreieKlaerungBleibtGeschuldet` → `.ja`
+    - `.pflichtEntfaelltMangelsArt11System` → `.nein` -/
+theorem art4_abs3_bei_kmu_lesarten_divergenz :
     let klein : KmuKennzahlen :=
       { beschaeftigte := 25
         jahresumsatzEuro := 4_000_000
         jahresbilanzsummeEuro := 3_000_000
         verbundKonsolidiert := true
-        schwellenStatusStabil := some true }
+        schwellenStatusStabil := some true
+        vorjahresStatus := some true }
     istKleinesUnternehmenP2B klein = .ja ∧
-    beschwerdesystemPflichtArt11 .onlineVermittlungsdienst klein = .nein :=
-  ⟨rfl, rfl⟩
+    beschwerdesystemPflichtArt11 .onlineVermittlungsdienst klein = .nein ∧
+    klaerungspflichtArt4Abs3 .formfreieKlaerungBleibtGeschuldet klein = .ja ∧
+    klaerungspflichtArt4Abs3 .pflichtEntfaelltMangelsArt11System klein = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Für nicht-kleine Online-Vermittlungsdienste bejahen beide Lesarten zu Art. 4 Abs. 3 Satz 1 die
+    Klärungspflicht übereinstimmend. -/
+theorem art4_abs3_nicht_kmu_beide_lesarten_ja (l : LesartArt4Abs3BeiKmu) (k : KmuKennzahlen)
+    (h : istKleinesUnternehmenP2B k = .nein) :
+    klaerungspflichtArt4Abs3 l k = .ja := by
+  simp [klaerungspflichtArt4Abs3, h]
 
 /-! ## Art. 12: Mediation (mindestens 2 Mediatoren, 6 Kriterien und KMU-Asymmetrie Art. 12 Abs. 7) -/
 
@@ -507,6 +641,21 @@ inductive LesartArt12Missbrauch where
   | erwg42MissbrauchsAusnahme
 deriving DecidableEq, Repr
 
+/-- Auslegungslesarten zur Reichweite der KMU-Ausnahme in Art. 12 Abs. 7 („Die in Absatz 1 genannte
+    Verpflichtung gilt nicht für … kleine Unternehmen“) im Zusammenspiel mit Art. 12 Abs. 3
+    („gemäß diesem Artikel“), Abs. 4 (Kostenanteil) und Abs. 6 (Auskunftspflicht). -/
+inductive LesartArt12Abs7Kmu where
+  /-- Enger Wortlaut von Art. 12 Abs. 7: Befreit kleine Unternehmen ausschließlich von der
+      AGB-Benennungspflicht nach Abs. 1; bei tatsächlich eingeleiteter Mediation oder gestelltem
+      Auskunftsersuchen gelten Abs. 3, 4 und 6 fort. -/
+  | wortlautNurAbs1
+  /-- Systematisch-akzessorische Lesart zu „gemäß diesem Artikel“ (Abs. 3) / „der Mediation“
+      (Abs. 4, 6): Mangels Benennungspflicht nach Abs. 1 findet eine freiwillige Mediation kleiner
+      Unternehmen nicht „gemäß Artikel 12“ statt, sodass auch Abs. 3, 4 und 6 entfallen
+      (Parallele zu Art. 11 Abs. 5). -/
+  | systematischGesamterArt12Ausgenommen
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Prüfung von Art. 12 Abs. 1, 3, 4, 6 und 7. -/
 structure MediationFallArt12 where
   adressat : P2BAdressat
@@ -523,8 +672,12 @@ structure MediationFallArt12 where
   /-- Abs. 4: Trägt der Anbieter einen angemessenen Anteil an den Gesamtkosten (ausgehend vom
       Vorschlag des Mediators)? -/
   angemessenerKostenanteil : Option Bool
-  /-- Abs. 6: Wurden auf Ersuchen Informationen über Funktionieren und Wirksamkeit bereitgestellt? -/
-  auskunftAufErsuchenErteilt : Bool
+  /-- Abs. 6: Hat ein gewerblicher Nutzer vor oder während einer Mediation ein Auskunftsersuchen
+      über Funktionieren und Wirksamkeit der Mediation gestellt? -/
+  auskunftsersuchenGestellt : Bool
+  /-- Abs. 6: Falls ein Ersuchen gestellt wurde — wurden die Informationen bereitgestellt
+      (`some true`), verweigert (`some false`) oder ist die Vollständigkeit ungeklärt (`none`)? -/
+  auskunftErteilt : Option Bool
 deriving DecidableEq, Repr
 
 /-- Pflicht zur Benennung von mindestens zwei Mediatoren in den AGB (Art. 12 Abs. 1 i. V. m.
@@ -539,20 +692,47 @@ def benennungKonformArt12Abs1 (f : MediationFallArt12) : Ergebnis :=
   | .offen => .offen
   | .ja => if 2 ≤ f.anzahlBenannteMediatoren then .ja else .nein
 
+/-- Prüft isoliert die Auskunftspflicht nach Art. 12 Abs. 6 („Auf Ersuchen … vor oder während einer
+    Mediation“): Ohne Ersuchen besteht keine Pflicht (`.ja`, unabhängig von `auskunftErteilt`);
+    wurde ein Ersuchen gestellt, entscheidet `optionZuErgebnis auskunftErteilt`. -/
+def auskunftKonformArt12Abs6 (ersuchenGestellt : Bool) (auskunftErteilt : Option Bool) : Ergebnis :=
+  if !ersuchenGestellt then .ja
+  else optionZuErgebnis auskunftErteilt
+
 /-- Prüft die Verfahrens-, Kosten- und Auskunftspflichten nach Art. 12 Abs. 3, 4 und 6 bei einer
-    tatsächlich eingeleiteten oder ersuchten Mediation.
-    Wichtige textliche Besonderheit: **Art. 12 Abs. 7** nimmt nach seinem Wortlaut ausdrücklich nur
-    „Die in Absatz 1 genannte Verpflichtung“ aus — nicht aber die Absätze 3, 4 und 6! -/
-def durchfuehrungKonformArt12Abs3_6 (l : LesartArt12Missbrauch) (f : MediationFallArt12) :
-    Ergebnis :=
-  if f.adressat == .onlineSuchmaschine || !f.mediationAktivOderErsucht then
+    tatsächlich eingeleiteten/ersuchten Mediation oder einem (auch vorab gestellten)
+    Auskunftsersuchen nach Abs. 6.
+    Wichtige textliche Besonderheit (`LesartArt12Abs7Kmu`): **Art. 12 Abs. 7** nimmt nach seinem
+    Wortlaut ausdrücklich nur „Die in Absatz 1 genannte Verpflichtung“ aus (`.wortlautNurAbs1`),
+    während eine systematische Auslegung von „gemäß diesem Artikel“ in Abs. 3 kleine Unternehmen
+    auch von Abs. 3–6 freistellt (`.systematischGesamterArt12Ausgenommen`). -/
+def durchfuehrungKonformArt12Abs3_6 (lKmu : LesartArt12Abs7Kmu) (lMiss : LesartArt12Missbrauch)
+    (f : MediationFallArt12) : Ergebnis :=
+  if f.adressat == .onlineSuchmaschine ||
+     (!f.mediationAktivOderErsucht && !f.auskunftsersuchenGestellt) then
     .ja
-  else if l == .erwg42MissbrauchsAusnahme && f.fruehererMissbrauchOderMehrfachGescheitert then
-    .ja
-  else if !f.auskunftAufErsuchenErteilt then
-    .nein
   else
-    optionZuErgebnis (konjOption f.beteiligungTreuUndGlauben f.angemessenerKostenanteil)
+    let auskunftOk : Ergebnis :=
+      auskunftKonformArt12Abs6 f.auskunftsersuchenGestellt f.auskunftErteilt
+    let verfahrenOk : Ergebnis :=
+      if !f.mediationAktivOderErsucht then
+        .ja
+      else if lMiss == .erwg42MissbrauchsAusnahme &&
+              f.fruehererMissbrauchOderMehrfachGescheitert then
+        .ja
+      else
+        optionZuErgebnis (konjOption f.beteiligungTreuUndGlauben f.angemessenerKostenanteil)
+    let kernErgebnis : Ergebnis := konjErgebnis verfahrenOk auskunftOk
+    match lKmu with
+    | .wortlautNurAbs1 => kernErgebnis
+    | .systematischGesamterArt12Ausgenommen =>
+        if kernErgebnis == .ja then
+          .ja
+        else
+          match istKleinesUnternehmenP2B f.kmuStatus with
+          | .ja => .ja
+          | .nein => kernErgebnis
+          | .offen => .offen
 
 /-! ### Beidseitige Grenzwertbeweise zu `≥ 2` Mediatoren und KMU-Asymmetrie (Art. 12) -/
 
@@ -564,13 +744,15 @@ def standardMediationBenennung (n : Nat) : MediationFallArt12 where
       jahresumsatzEuro := 15_000_000
       jahresbilanzsummeEuro := 12_000_000
       verbundKonsolidiert := true
-      schwellenStatusStabil := some true }
+      schwellenStatusStabil := some true
+      vorjahresStatus := some false }
   anzahlBenannteMediatoren := n
   mediationAktivOderErsucht := false
   fruehererMissbrauchOderMehrfachGescheitert := false
   beteiligungTreuUndGlauben := some true
   angemessenerKostenanteil := some true
-  auskunftAufErsuchenErteilt := true
+  auskunftsersuchenGestellt := false
+  auskunftErteilt := none
 
 /-- Beidseitige Grenzwertbeweise zu Art. 12 Abs. 1: `0` und `1` Mediator verstoßen, `2` und `3`
     Mediatoren erfüllen die gesetzliche Mindestzahl. -/
@@ -594,14 +776,17 @@ theorem art12_abs1_mindestens_zwei_allgemein (n : Nat) :
     simp [benennungKonformArt12Abs1, benennungspflichtArt12Abs1, beschwerdesystemPflichtArt11,
       istKleinesUnternehmenP2B, erfuelltKleinunternehmenSchwelle, standardMediationBenennung, h]
 
-/-- **Befund zur textlichen Asymmetrie Art. 12 Abs. 7 vs. Art. 11 Abs. 5:**
+/-- **Befund zur textlichen Asymmetrie Art. 12 Abs. 7 vs. Art. 11 Abs. 5 samt Lesarten-Divergenz
+    zu „gemäß diesem Artikel“ (Art. 12 Abs. 3):**
     Ein kleines Unternehmen (20 Beschäftigte, 3 Mio. EUR Umsatz) ist nach Art. 11 Abs. 5 vom
     *gesamten* Art. 11 und nach Art. 12 Abs. 7 von der Benennungspflicht nach Art. 12 *Abs. 1*
     befreit (`benennungKonformArt12Abs1 = .ja` selbst bei 0 benannten Mediatoren). Lässt es sich
-    aber auf eine Mediation ein und verweigert dann den angemessenen Kostenanteil (Abs. 4) oder die
-    Auskunft (Abs. 6), greift die enge KMU-Ausnahme des Art. 12 Abs. 7 („Die in Absatz 1 genannte
-    Verpflichtung“) dem Wortlaut nach nicht (`durchfuehrungKonformArt12Abs3_6 = .nein`)! -/
-theorem art12_abs7_vs_art11_abs5_kmu_asymmetrie (l : LesartArt12Missbrauch) :
+    aber auf eine Mediation ein und verweigert den angemessenen Kostenanteil (Abs. 4), divergieren
+    die Lesarten zu Art. 12 Abs. 7 × Abs. 3:
+    - Enger Wortlaut (`.wortlautNurAbs1`): `.nein` (Abs. 7 nimmt nur Abs. 1 aus!);
+    - Systematisch (`.systematischGesamterArt12Ausgenommen`): `.ja` (keine Mediation „gemäß diesem
+      Artikel“). -/
+theorem art12_abs7_vs_art11_abs5_kmu_asymmetrie (lMiss : LesartArt12Missbrauch) :
     let kleinMediation : MediationFallArt12 :=
       { adressat := .onlineVermittlungsdienst
         kmuStatus :=
@@ -609,31 +794,55 @@ theorem art12_abs7_vs_art11_abs5_kmu_asymmetrie (l : LesartArt12Missbrauch) :
             jahresumsatzEuro := 3_000_000
             jahresbilanzsummeEuro := 2_000_000
             verbundKonsolidiert := true
-            schwellenStatusStabil := some true }
+            schwellenStatusStabil := some true
+            vorjahresStatus := some true }
         anzahlBenannteMediatoren := 0
         mediationAktivOderErsucht := true
         fruehererMissbrauchOderMehrfachGescheitert := false
         beteiligungTreuUndGlauben := some true
         angemessenerKostenanteil := some false
-        auskunftAufErsuchenErteilt := true }
+        auskunftsersuchenGestellt := false
+        auskunftErteilt := none }
     beschwerdesystemPflichtArt11 .onlineVermittlungsdienst kleinMediation.kmuStatus = .nein ∧
     benennungKonformArt12Abs1 kleinMediation = .ja ∧
-    durchfuehrungKonformArt12Abs3_6 l kleinMediation = .nein := by
-  cases l <;> exact ⟨rfl, rfl, rfl⟩
+    durchfuehrungKonformArt12Abs3_6 .wortlautNurAbs1 lMiss kleinMediation = .nein ∧
+    durchfuehrungKonformArt12Abs3_6 .systematischGesamterArt12Ausgenommen lMiss kleinMediation =
+      .ja := by
+  cases lMiss <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Lesarten-Divergenz zu Art. 12 Abs. 3 vs. ErwG 42 bei früherem Missbrauch / mehrfach gescheiterter
-    Mediation. -/
-theorem art12_missbrauch_lesarten_divergenz :
+    Mediation (für ein nicht-kleines Unternehmen unter beiden KMU-Lesarten identisch). -/
+theorem art12_missbrauch_lesarten_divergenz (lKmu : LesartArt12Abs7Kmu) :
     let fall : MediationFallArt12 :=
       { standardMediationBenennung 2 with
         mediationAktivOderErsucht := true
         fruehererMissbrauchOderMehrfachGescheitert := true
         beteiligungTreuUndGlauben := some false
         angemessenerKostenanteil := some true
-        auskunftAufErsuchenErteilt := true }
-    durchfuehrungKonformArt12Abs3_6 .wortlautOhneAusnahme fall = .nein ∧
-    durchfuehrungKonformArt12Abs3_6 .erwg42MissbrauchsAusnahme fall = .ja :=
-  ⟨rfl, rfl⟩
+        auskunftsersuchenGestellt := false
+        auskunftErteilt := none }
+    durchfuehrungKonformArt12Abs3_6 lKmu .wortlautOhneAusnahme fall = .nein ∧
+    durchfuehrungKonformArt12Abs3_6 lKmu .erwg42MissbrauchsAusnahme fall = .ja := by
+  cases lKmu <;> exact ⟨rfl, rfl⟩
+
+/-- Art. 12 Abs. 6 (saubere Trennung von „kein Ersuchen gestellt“ vs. „Ersuchen beantwortet /
+    verweigert / ungeklärt“, auch bereits *vor* Beginn einer Mediation):
+    1. Kein Ersuchen gestellt (`false`, `none`): konform (`.ja`);
+    2. Ersuchen gestellt und beantwortet (`true`, `some true`): konform (`.ja`);
+    3. Ersuchen vor Mediation gestellt und verweigert (`true`, `some false`): Verstoß (`.nein`);
+    4. Ersuchen gestellt, Vollständigkeit ungeklärt (`true`, `none`): ehrlich `.offen`. -/
+theorem art12_abs6_ersuchen_und_auskunft_getrennt
+    (lKmu : LesartArt12Abs7Kmu) (lMiss : LesartArt12Missbrauch) :
+    let basis := standardMediationBenennung 2
+    durchfuehrungKonformArt12Abs3_6 lKmu lMiss
+      { basis with auskunftsersuchenGestellt := false, auskunftErteilt := none } = .ja ∧
+    durchfuehrungKonformArt12Abs3_6 lKmu lMiss
+      { basis with auskunftsersuchenGestellt := true, auskunftErteilt := some true } = .ja ∧
+    durchfuehrungKonformArt12Abs3_6 lKmu lMiss
+      { basis with auskunftsersuchenGestellt := true, auskunftErteilt := some false } = .nein ∧
+    durchfuehrungKonformArt12Abs3_6 lKmu lMiss
+      { basis with auskunftsersuchenGestellt := true, auskunftErteilt := none } = .offen := by
+  cases lKmu <;> cases lMiss <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Zeitpunkt in Bezug auf ein Mediationsverfahren (Art. 12 Abs. 5). -/
 inductive MediationsPhase where
