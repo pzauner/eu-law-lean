@@ -49,8 +49,9 @@ Modelliert:
   Anhang I (Abs. 1), Anhang-V-Informationen in AGB oder ähnlichem Dokument in schriftlicher und
   mündlicher Form sowie barrierefrei, Aufbewahrung für die **gesamte Angebotsdauer** (Abs. 2),
   Verfahren für fortlaufende Konformität (Abs. 3), Korrekturmaßnahmen und unverzügliche
-  Behördenmeldung (Abs. 4) sowie Auskunft und Kooperation (Abs. 5) — jeweils unter Vorbehalt der
-  Kleinstunternehmen-Befreiung nach Art. 4 Abs. 5!
+  Behördenmeldung (Abs. 4) sowie Auskunft und Kooperation (Abs. 5) — jeweils unter expliziter
+  Trennung zwischen **Befreiung nach Art. 4 Abs. 5** (`.befreitNachArt4Abs5`) und materieller
+  Konformität nach Art. 13 (`.konformNachArt13` / `.nichtKonformNachArt13` / `.offen`).
 * **Art. 15 Abs. 1–4 (Konformitätsvermutung):** Veröffentlichte harmonisierte Normen (Abs. 1)
   sowie Durchführungsrechtsakte mit technischen Spezifikationen bei kumulativer Erfüllung von
   Abs. 3 Buchst. a und b Ziff. i oder ii (Abs. 3–4), jeweils im Umfang der Abdeckung (Teil- vs.
@@ -63,6 +64,14 @@ Modelliert:
   (Art. 18 Abs. 1).
 
 Nicht modelliert:
+* Verfahrens- und Befristungsvoraussetzungen für delegierte Rechtsakte der Kommission nach
+  **Art. 12 Abs. 3** i. V. m. **Art. 26 Abs. 2** (Befugnisübertragung für einen Zeitraum von fünf
+  Jahren ab 27. Juni 2019 mit stillschweigender Verlängerung sowie materielle Prüfung, ob der
+  geänderte Zeitraum von mehr als fünf Jahren im Verhältnis zur wirtschaftlichen Nutzungsdauer des
+  betreffenden Produkts steht; ebenso Art. 14 Abs. 7 für delegierte Rechtsakte zur Präzisierung der
+  Anhang-VI-Kriterien bei unverhältnismäßiger Belastung). In `lieferkettenAuskunftspflichtAktivArt12`
+  wird ein bereits wirksam erlassener verlängerter Zeitraum (`> 5` Jahre) als externer Parameter
+  `Option Nat` übergeben.
 * Einzelheiten des Normungsauftragsverfahrens nach VO (EU) Nr. 1025/2012 (Art. 15 Abs. 2) und des
   Prüfverfahrens nach Art. 27 Abs. 2 i. V. m. VO (EU) Nr. 182/2011.
 * Graphische Proportionen der CE-Kennzeichnung nach Anhang II VO (EG) Nr. 765/2008 und nationale
@@ -468,8 +477,12 @@ def giltAlsHerstellerArt11 (l : HerstellerfiktionLageArt11) : Ergebnis :=
 /-- Art. 12 Abs. 1–3: Besteht am `pruefdatum` die Pflicht der Produkt-Wirtschaftsakteure (Art. 7–10),
     den Marktüberwachungsbehörden auf Verlangen Bezugs- und Abgabe-Wirtschaftsakteure zu nennen?
     * Regelfrist nach Abs. 2: **5 Jahre** (`50000` im `YYYYMMDD`-Format) ab Bezug bzw. Lieferung.
-    * Delegierter Rechtsakt nach Abs. 3: darf den Zeitraum für bestimmte Produkte nur auf **mehr als
-      fünf Jahre** verlängern (`delegierterZeitraumJahre > 5` → `jahre * 10000`). -/
+    * Delegierter Rechtsakt nach Abs. 3: setzt einen wirksam gemäß Art. 26 (5-Jahres-Übertragungszeitraum
+      ab 27. 6. 2019 mit stillschweigender Verlängerung) erlassenen delegierten Rechtsakt voraus und
+      darf den Zeitraum für bestimmte Produkte nur auf **mehr als fünf Jahre** verlängern
+      (`delegierterZeitraumJahre > 5` → `jahre * 10000`; die materielle Verhältnismäßigkeit zur
+      wirtschaftlichen Nutzungsdauer des Produkts wird nicht intern geprüft, Werte `≤ 5` verkürzen
+      die gesetzliche Regelfrist des Abs. 2 nicht). -/
 def lieferkettenAuskunftspflichtAktivArt12
     (bezugsOderLieferdatum pruefdatum : DatumZahl)
     (delegierterZeitraumJahre : Option Nat) : Bool :=
@@ -493,36 +506,61 @@ structure DienstleistungserbringerLageArt13 where
   fortlaufendeKonformitaetsVerfahrenVorhanden : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 13 Abs. 1–3 i. V. m. Art. 4 Abs. 5 und Anhang V:
-    * Ist der Dienstleistungserbringer ein Kleinstunternehmen (Art. 4 Abs. 5), ist er von sämtlichen
-      Art.-13-Pflichten freigestellt (`.ja` i. S. v. unionsrechtlich nicht pflichtwidrig; eigene
-      Prüfung `art13Pflichtig` verneint die Pflichtbindung).
-    * Andernfalls sind Gestaltung nach Anhang I, Anhang-V-Informationen in AGB/ähnlichem Dokument
-      in schriftlicher und mündlicher sowie barrierefreier Form (aufbewahrt solange die
-      Dienstleistung angeboten wird) und fortlaufende Konformitätsverfahren kumulativ erforderlich. -/
-def art13Pflichtig (u : UnternehmensKennzahlen) : Bool :=
-  !istKleinstunternehmenArt3Nr23 u
+/-- Ergebnis der Prüfung eines Dienstleistungserbringers nach Art. 13 i. V. m. Art. 4 Abs. 5 und
+    Anhang V.
+    Trennt ausdrücklich zwischen der **Befreiung als Kleinstunternehmen nach Art. 4 Abs. 5** und der
+    materiellen **Konformität nach Art. 13**, sodass befreite Kleinstunternehmen nicht irreführend
+    als „konform nach Art. 13“ ausgewiesen werden. -/
+inductive DienstleistungserbringerStatusArt13 where
+  /-- Nach Art. 4 Abs. 5 vollständig von Art. 4 Abs. 3 und allen damit zusammenhängenden Pflichten
+      (einschl. Art. 13 und Anhang V) befreites Kleinstunternehmen. -/
+  | befreitNachArt4Abs5
+  /-- Pflichtiger Dienstleistungserbringer erfüllt alle geprüften Anforderungen des Art. 13 und
+      Anhangs V. -/
+  | konformNachArt13
+  /-- Pflichtiger Dienstleistungserbringer verletzt Art. 13 oder Anhang V. -/
+  | nichtKonformNachArt13
+  /-- Pflichtiger Dienstleistungserbringer, aber Tatsachen- oder Wertungsfragen ungeklärt (`none`). -/
+  | offen
+deriving DecidableEq, Repr
+
+/-- Art. 13 i. V. m. Art. 4 Abs. 5: Unterliegt der Dienstleistungserbringer überhaupt den Pflichten
+    des Art. 13? Kleinstunternehmen (nach gewählter `LesartKleinstunternehmenArt3Nr23`) sind nach
+    Art. 4 Abs. 5 vollständig ausgenommen (`false`). -/
+def art13Pflichtig (lesartKleinst : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) : Bool :=
+  !istKleinstunternehmenArt3Nr23 lesartKleinst u
 
 /-- Art. 13 Abs. 2 Satz 3: Besteht die Aufbewahrungspflicht für die Anhang-V-Informationen?
     Im Unterschied zur starren 5-Jahres-Frist bei Produkten (Art. 7 Abs. 3) gilt sie exakt
     „so lange …, wie die Dienstleistung angeboten wird“ (vorbehaltlich Art. 4 Abs. 5). -/
-def aufbewahrungAnhangVInfosErforderlichArt13Abs2 (u : UnternehmensKennzahlen)
+def aufbewahrungAnhangVInfosErforderlichArt13Abs2
+    (lesartKleinst : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen)
     (dienstleistungWirdAngeboten : Bool) : Bool :=
-  art13Pflichtig u && dienstleistungWirdAngeboten
+  art13Pflichtig lesartKleinst u && dienstleistungWirdAngeboten
 
-/-- Art. 13 Abs. 1–3 i. V. m. Anhang V: Erfüllt ein pflichtiger Dienstleistungserbringer die
-    Anforderungen der Richtlinie? Für nach Art. 4 Abs. 5 befreite Kleinstunternehmen besteht keine
-    Bindung (`.ja`). -/
-def dienstleistungserbringerKonformArt13 (d : DienstleistungserbringerLageArt13) : Ergebnis :=
-  if !art13Pflichtig d.unternehmen then
-    .ja
+/-- Art. 13 Abs. 1–3 i. V. m. Art. 4 Abs. 5 und Anhang V: Bestimmt den Status eines
+    Dienstleistungserbringers:
+    * Kleinstunternehmen nach Art. 4 Abs. 5 → `.befreitNachArt4Abs5` (keine Bindung an Art. 13).
+    * Pflichtiger Dienstleistungserbringer → `.konformNachArt13`, `.nichtKonformNachArt13` oder
+      `.offen` je nach Erfüllung von Anhang I, Anhang-V-Informationen (schriftlich, mündlich,
+      barrierefrei) und fortlaufenden Konformitätsverfahren. -/
+def dienstleistungserbringerKonformArt13
+    (lesartKleinst : LesartKleinstunternehmenArt3Nr23)
+    (d : DienstleistungserbringerLageArt13) : DienstleistungserbringerStatusArt13 :=
+  if !art13Pflichtig lesartKleinst d.unternehmen then
+    .befreitNachArt4Abs5
   else if !d.anhangVInfosInAgbOderAehnlichemDokument ||
           !d.schriftlichUndMuendlichBereitgestellt then
-    .nein
+    .nichtKonformNachArt13
   else
-    ergebnisUnd (vonOption d.gemaessAnhangIGestaltetUndErbracht) <|
-    ergebnisUnd (vonOption d.barrierefreiesFormatBereitgestellt)
-      (vonOption d.fortlaufendeKonformitaetsVerfahrenVorhanden)
+    match ergebnisUnd (vonOption d.gemaessAnhangIGestaltetUndErbracht)
+            (ergebnisUnd (vonOption d.barrierefreiesFormatBereitgestellt)
+              (vonOption d.fortlaufendeKonformitaetsVerfahrenVorhanden)) with
+    | .ja => .konformNachArt13
+    | .nein => .nichtKonformNachArt13
+    | .offen => .offen
 
 /-! ## 4. Konformitätsvermutung (Art. 15) -/
 
@@ -696,23 +734,45 @@ theorem fuenfJahre_aufbewahrung_und_lieferkette_grenzen (start pruef : DatumZahl
     have hnot : ¬ (pruef ≤ start + 50000) := Nat.not_le.mpr hgt
     simp [hnot]
 
-/-- Art. 13 & Anhang V i. V. m. Art. 4 Abs. 5: Ein Kleinstunternehmen-Dienstleistungserbringer
-    unterliegt nicht Art. 13 und nicht der Aufbewahrungspflicht des Art. 13 Abs. 2; für größere
-    Dienstleistungserbringer gilt die Aufbewahrungspflicht genau solange, wie die Dienstleistung
-    angeboten wird. -/
-theorem art13_kleinstunternehmen_und_angebotsdauer (u : UnternehmensKennzahlen) :
-    (istKleinstunternehmenArt3Nr23 u = true →
-      art13Pflichtig u = false ∧
-      aufbewahrungAnhangVInfosErforderlichArt13Abs2 u true = false) ∧
-    (istKleinstunternehmenArt3Nr23 u = false →
-      aufbewahrungAnhangVInfosErforderlichArt13Abs2 u true = true ∧
-      aufbewahrungAnhangVInfosErforderlichArt13Abs2 u false = false) := by
-  constructor
+/-- Art. 13 & Anhang V i. V. m. Art. 4 Abs. 5 und ErwG 53:
+    * Ein Kleinstunternehmen-Dienstleistungserbringer unterliegt nicht Art. 13 und nicht der
+      Aufbewahrungspflicht des Art. 13 Abs. 2; `dienstleistungserbringerKonformArt13` weist es
+      ausdrücklich als `.befreitNachArt4Abs5` (nicht als `.konformNachArt13`) aus.
+    * Für größere Dienstleistungserbringer gilt die Aufbewahrungspflicht genau solange, wie die
+      Dienstleistung angeboten wird, und eine Verletzung der Anhang-V-Pflichten führt zu
+      `.nichtKonformNachArt13`.
+    * Bei einer Konzern-Tochtergesellschaft (8 Beschäftigte, 1,9 Mio. EUR Umsatz, Konzernverbund
+      500 Beschäftigte) divergiert der Status zwischen `.befreitNachArt4Abs5` (Wortlaut) und
+      `.nichtKonformNachArt13` (ErwG 53). -/
+theorem art13_kleinstunternehmen_und_angebotsdauer
+    (lesart : LesartKleinstunternehmenArt3Nr23) (u : UnternehmensKennzahlen) :
+    let lageUnkonform (x : UnternehmensKennzahlen) : DienstleistungserbringerLageArt13 :=
+      ⟨x, true, some false, false, false, some false, some false⟩
+    let lageKonform (x : UnternehmensKennzahlen) : DienstleistungserbringerLageArt13 :=
+      ⟨x, true, some true, true, true, some true, some true⟩
+    let konzernTochter : UnternehmensKennzahlen :=
+      ⟨8, 1900000, 1500000, some ⟨500, 120000000, 80000000⟩⟩
+    (istKleinstunternehmenArt3Nr23 lesart u = true →
+      art13Pflichtig lesart u = false ∧
+      aufbewahrungAnhangVInfosErforderlichArt13Abs2 lesart u true = false ∧
+      dienstleistungserbringerKonformArt13 lesart (lageUnkonform u) = .befreitNachArt4Abs5) ∧
+    (istKleinstunternehmenArt3Nr23 lesart u = false →
+      aufbewahrungAnhangVInfosErforderlichArt13Abs2 lesart u true = true ∧
+      aufbewahrungAnhangVInfosErforderlichArt13Abs2 lesart u false = false ∧
+      dienstleistungserbringerKonformArt13 lesart (lageKonform u) = .konformNachArt13 ∧
+      dienstleistungserbringerKonformArt13 lesart (lageUnkonform u) = .nichtKonformNachArt13) ∧
+    dienstleistungserbringerKonformArt13 .wortlautArt3Nr23EigeneKennzahlen
+      (lageUnkonform konzernTochter) = .befreitNachArt4Abs5 ∧
+    dienstleistungserbringerKonformArt13 .erwg53Empfehlung2003_361Zurechnung
+      (lageUnkonform konzernTochter) = .nichtKonformNachArt13 := by
+  refine ⟨?_, ?_, by decide, by decide⟩
   · intro hkl
-    unfold aufbewahrungAnhangVInfosErforderlichArt13Abs2 art13Pflichtig
+    unfold aufbewahrungAnhangVInfosErforderlichArt13Abs2 dienstleistungserbringerKonformArt13
+      art13Pflichtig
     simp [hkl]
   · intro hnkl
-    unfold aufbewahrungAnhangVInfosErforderlichArt13Abs2 art13Pflichtig
+    unfold aufbewahrungAnhangVInfosErforderlichArt13Abs2 dienstleistungserbringerKonformArt13
+      art13Pflichtig vonOption ergebnisUnd
     simp [hnkl]
 
 /-- Art. 15 Abs. 1, 3 und 4: Konformitätsvermutung nur bei ABl.-Veröffentlichung bzw. gültigem

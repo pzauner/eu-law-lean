@@ -8,7 +8,7 @@ Rechtsakt: Richtlinie (EU) 2019/882 des Europäischen Parlaments und des Rates v
 über die Barrierefreiheitsanforderungen für Produkte und Dienstleistungen (Barrierefreiheitsrichtlinie
 / European Accessibility Act — EAA), Amtsblatt der EU L 151 vom 7. 6. 2019, S. 70 (`32019L0882`).
 
-Quellen- und Berichtigungshinweis (CELLAR-Prüfung):
+Quellen-, Berichtigungs- und Verweisungshinweise (CELLAR-Prüfung):
 * Die Richtlinie (EU) 2019/882 ist in ihren operativen Artikeln und Anhängen unnovelliert.
 * Eine konsolidierte Fassung `02019L0882-20190607` existiert auf CELLAR ausschließlich für die
   Sprachfassungen `EST`, `FIN`, `FRA` und `HRV` (infolge der fremdsprachigen Berichtigungen
@@ -18,6 +18,26 @@ Quellen- und Berichtigungshinweis (CELLAR-Prüfung):
   Richtlinie ~~(EU) 2016/2102~~ Bedeutung.“ → „… Diese Grundsätze haben auch für die vorliegende
   Richtlinie Bedeutung.“). Alle Zitate dieses Pakets stützen sich daher einheitlich auf den
   amtlichen deutschen Extrakt `sources/extracts/32019L0882.txt`.
+* **Französische Berichtigung `32019L0882R(04)` (ABl. L 2026/90897 vom 19. 10. 2026):** Die
+  französische Erstfassung enthielt drei inhaltlich erhebliche Sprachfehler, die erst durch R(04)
+  berichtigt wurden (die deutsche Fassung war jeweils von Beginn an korrekt):
+  1. Auslassung des Seeverkehrs (*par mer*) in **Art. 2 Abs. 2 Buchst. c**, **Art. 3 Nr. 34** und
+     **Anhang I Abschnitt IV Buchst. c** (die FR-Erstfassung nannte nur Binnenschifffahrt statt
+     See- und Binnenschiffsverkehr; DE: „Schiffsverkehr“);
+  2. Bezeichnung der Notruf-112-Pflicht (u. a. **Art. 2 Abs. 3**, **Art. 4 Abs. 8**) als
+     *réception* (Entgegennahme) statt *réponse* (Beantwortung; DE: „Beantwortung“);
+  3. **Art. 23 Abs. 2** sprach von *formats appropriés* (geeignete Formate) statt *formats
+     accessibles* (barrierefreie Formate; DE: „in barrierefreien Formaten“).
+* **Statischer Verweis auf die aufgehobene Bahn-VO (EG) Nr. 1371/2007 (Art. 3 Nr. 33 und Art. 5):**
+  Art. 3 Nr. 33 („im Sinne von Artikel 2 Absatz 1 der Verordnung (EG) Nr. 1371/2007 mit Ausnahme der
+  in Artikel 2 Absatz 2 der genannten Verordnung genannten Dienstleistungen“) sowie Art. 5 verweisen
+  im unnovellierten EAA-Text noch statisch auf die mit Wirkung vom 7. Juni 2023 durch Art. 40
+  **VO (EU) 2021/782** aufgehobene VO (EG) Nr. 1371/2007. Über Art. 40 Abs. 2 VO (EU) 2021/782
+  gelten Bezugnahmen auf die aufgehobene Verordnung als Bezugnahmen auf VO (EU) 2021/782 nach
+  Maßgabe der Entsprechungstabelle in Anhang IV — **Anhang IV der VO (EU) 2021/782 ordnet jedoch
+  dem alten Art. 2 Abs. 2 VO (EG) Nr. 1371/2007 keine Entsprechung (`—`) zu** (während alt
+  Art. 2 Abs. 1 auf neu Art. 2 Abs. 1 verweist). Die Bahn-Brücke in
+  `EuLawLean.EAA.MarktueberwachungUndRechtsbehelfe` nutzt VO (EU) 2021/782 über diese Umleitung.
 
 Modelliert:
 * **Art. 2 Abs. 1–4, Art. 3 Nr. 23–24, 28–36, 38–44:** Produktkatalog (Abs. 1 Buchst. a–e inkl.
@@ -67,7 +87,17 @@ Lesarten:
   UAbs. 1 (identisch in DE, EN „before that date“ und FR „avant cette date“): grammatisch steht im
   Satz allein das Enddatum **28. Juni 2030** (`.grammatischVor20300628`), während ErwG 101 sowie
   Art. 32 Abs. 1 UAbs. 2 und Abs. 2 klar den Geltungsbeginn **28. Juni 2025** meinen
-  (`.systematischVor20250628Erwg101`).
+  (`.systematischVor20250628Erwg101`; inkl. Inverkehrbringen vor dem 28. 6. 2025 und Wegfall des
+  Übergangsschutzes bei vorzeitiger Ersetzung nach ErwG 101).
+* `LesartNahverkehrVsECommerce`: Konkurrenz zwischen der Nahverkehrsausnahme in Art. 2 Abs. 2
+  Buchst. c (Stadt-, Vorort- und Regionalverkehrsdienste: nur Elemente unter Ziff. v) und
+  Art. 2 Abs. 2 Buchst. f i. V. m. Art. 3 Nr. 30 (Dienstleistungen im elektronischen Geschäftsverkehr
+  / Online-Ticketverkauf gemäß **ErwG 35** und **ErwG 43**): `.spezialitaetArt2Abs2c` vs.
+  `.kumulativECommerceErwg35_43`.
+* `LesartKleinstunternehmenArt3Nr23`: Berechnung der Kleinstunternehmen- und KMU-Schwellen in
+  Art. 3 Nr. 23–24 vs. **ErwG 53** (Empfehlung 2003/361/EG samt Umgehungsrechtsprechung /
+  Zurechnung verbundener und Partnerunternehmen nach EuGH *HaTeFo*, C-110/13):
+  `.wortlautArt3Nr23EigeneKennzahlen` vs. `.erwg53Empfehlung2003_361Zurechnung`.
 
 Nicht modelliert:
 * Einzelne technische Prüfdetails der Barrierefreiheitsanforderungen in Anhang I Abschnitte I–VII,
@@ -227,6 +257,10 @@ def art3_29_30 : Zitat := zitat "32019L0882" "Art. 3 Nr. 29–30"
   individuelle Anfrage eines Verbrauchers im Hinblick auf den Abschluss eines Verbrauchervertrags \
   erbracht werden;"
 
+/-- Art. 3 Nr. 31–34. Hinweis zu Nr. 33 (und Art. 5): Der unnovellierte EAA-Wortlaut verweist
+    statisch auf die mit Wirkung vom 7. 6. 2023 durch Art. 40 VO (EU) 2021/782 aufgehobene
+    VO (EG) Nr. 1371/2007; Anhang IV VO (EU) 2021/782 ordnet deren altem Art. 2 Abs. 2 keine
+    Entsprechung (`—`) zu. -/
 def art3_31_34 : Zitat := zitat "32019L0882" "Art. 3 Nr. 31–34"
   "„Personenbeförderungsdienste im Luftverkehr“ gewerbliche Passagierflugdienste gemäß Artikel 2 \
   Buchstabe l der Verordnung (EG) Nr. 1107/2006, wenn von einem Flughafen, der im Hoheitsgebiet \
@@ -392,7 +426,7 @@ def anhangII_kopf : Zitat := zitat "32019L0882" "Anhang II"
   "INDIKATIVE UNVERBINDLICHE BEISPIELE MÖGLICHER LÖSUNGEN, DIE ZUR ERFÜLLUNG DER \
   BARRIEREFREIHEITSANFORDERUNGEN IN ANHANG I BEITRAGEN"
 
-def anhangVI_kriterien : Zitat := zitat "32019L0882" "Anhang VI Nr. 1–3"
+def anhangVI_kriterien : Zitat := zitat "32019L0882" "Anhang VI Nr. 1"
   "Verhältnis der mit der Einhaltung der Barrierefreiheitsanforderungen verbundenen Nettokosten zu \
   den Gesamtkosten (Betriebs- und Investitionsausgaben) der Herstellung, des Vertriebs oder der \
   Einfuhr des Produkts bzw. der Erbringung der Dienstleistung für die Wirtschaftsakteure."
@@ -405,10 +439,36 @@ def anhangVI_nr2_3 : Zitat := zitat "32019L0882" "Anhang VI Nr. 2–3"
   Einhaltung der Barrierefreiheitsanforderungen verbundenen Nettokosten zum Nettoumsatz des \
   Wirtschaftsakteurs."
 
+def erwg35_nahverkehr_ecommerce : Zitat := zitat "32019L0882" "ErwG 35"
+  "Da die vorliegende Richtlinie die überwiegende Mehrheit der privaten Erbringer von \
+  Verkehrsdiensten verpflichten wird, ihre Websites für den Online-Ticketverkauf barrierefrei zu \
+  gestalten, ist es nicht notwendig, weitere Anforderungen für die Websites von Erbringern von \
+  Stadt- und Vorortverkehrsdiensten sowie Regionalverkehrsdiensten in die vorliegende Richtlinie \
+  aufzunehmen."
+
+def erwg43_ecommerce_ueberlagerung : Zitat := zitat "32019L0882" "ErwG 43"
+  "Die Barrierefreiheitsanforderungen an Dienstleistungen im elektronischen Geschäftsverkehr nach \
+  dieser Richtlinie sollten für den Online-Verkauf von jeglichen Produkten oder Dienstleistungen \
+  gelten und sollten daher auch für den Verkauf eines Produkts oder einer Dienstleistung gelten, \
+  die für sich genommen unter diese Richtlinie fällt."
+
 /-- ErwG 47 Satz 2 im Amtsblatt `32019L0882` (erst durch Berichtigung `32019L0882R(01)`, ABl. L 212
     vom 13. 8. 2019, S. 73, bereinigt: Streichung des redaktionellen Zusatzes „(EU) 2016/2102“). -/
 def erwg47_berichtigung : Zitat := zitat "32019L0882" "ErwG 47 Satz 2"
   "Diese Grundsätze haben auch für die vorliegende Richtlinie (EU) 2016/2102 Bedeutung."
+
+def erwg53_kleinstunternehmen_umgehung : Zitat := zitat "32019L0882" "ErwG 53"
+  "Damit Kleinstunternehmen und KMU diese Richtlinie in Anspruch nehmen können, müssen sie die \
+  Anforderungen der Empfehlung der Kommission 2003/361/EG (17) und der einschlägigen \
+  Rechtsprechung, die darauf ausgerichtet ist, eine Umgehung der Bestimmungen der Empfehlung zu \
+  unterbinden, wirklich erfüllen."
+
+def erwg66_teilbefreiung : Zitat := zitat "32019L0882" "ErwG 66"
+  "Der Wirtschaftsakteur sollte unter diese Richtlinie fallende Dienstleistungen oder Produkte \
+  aber insoweit durch Anwendung dieser Anforderungen möglichst barrierefrei gestalten, als dadurch \
+  keine unverhältnismäßige Belastung entsteht. Diese Barrierefreiheitsanforderungen, die aus Sicht \
+  des Wirtschaftsakteurs keine unverhältnismäßige Belastung darstellen, sollten uneingeschränkt \
+  zur Anwendung kommen."
 
 def erwg66_keineBerechtigtenGruende : Zitat := zitat "32019L0882" "ErwG 66"
   "Bei der Beurteilung, inwieweit Barrierefreiheitsanforderungen nicht erfüllt werden können, weil \
@@ -427,7 +487,10 @@ def erwg101_uebergang : Zitat := zitat "32019L0882" "ErwG 101"
   Richtlinie, während dessen Produkte zur Erbringung einer Dienstleistung, die vor diesem Zeitpunkt \
   in Verkehr gebracht worden sind, nicht die Barrierefreiheitsanforderungen dieser Richtlinie \
   erfüllen müssen, es sei denn, sie werden von den Dienstleistungserbringern während dieses \
-  Übergangszeitraums ersetzt."
+  Übergangszeitraums ersetzt. In Anbetracht der Kosten und der langen Lebensdauer von \
+  Selbstbedienungsterminals sollte verfügt werden, dass diese Terminals, wenn sie für die Erbringung \
+  von Dienstleistungen genutzt werden, bis zum Ende ihrer Lebensdauer weiterverwendet werden \
+  dürfen, solange sie in diesem Zeitraum nicht ersetzt werden, aber nicht länger als 20 Jahre."
 
 /-! ## 1. Stichtage und Übergangsfristen (Art. 2 Abs. 1–2, Art. 31–32, Art. 34) -/
 
@@ -489,22 +552,38 @@ inductive LesartArt32Abs1VorDiesemDatum where
   | grammatischVor20300628
 deriving DecidableEq, Repr
 
-/-- Art. 32 Abs. 1 UAbs. 1: Darf ein Dienstleistungserbringer ein Produkt am `pruefdatum` im Rahmen
-    der Übergangsregelung (bis 28. Juni 2030) weiter zur Erbringung ähnlicher Dienstleistungen
-    einsetzen? -/
+/-- Art. 32 Abs. 1 UAbs. 1 i. V. m. ErwG 101 Satz 1: Darf ein Dienstleistungserbringer ein Produkt
+    am `pruefdatum` im Rahmen der fünfjährigen Übergangsregelung (bis 28. Juni 2030) weiter zur
+    Erbringung ähnlicher Dienstleistungen einsetzen?
+    Bedingungen nach Art. 32 Abs. 1 UAbs. 1 und **ErwG 101 Satz 1**:
+    * Einsatz für ähnliche Dienstleistungen bis spätestens `20300628` (`pruefdatum ≤ 20300628`);
+    * **Wegfall bei vorzeitiger Ersetzung** (`waehrendUebergangErsetzt = true` → `false`,
+      ErwG 101: „es sei denn, sie werden von den Dienstleistungserbringern während dieses
+      Übergangszeitraums ersetzt“);
+    * unter `.systematischVor20250628Erwg101`: das Produkt muss **vor dem 28. Juni 2025 in Verkehr
+      gebracht** (`inverkehrbringenProdukt < 20250628`, ErwG 101 Satz 1) **und** bereits vor dem
+      28. Juni 2025 rechtmäßig eingesetzt worden sein (`erstmaligerRechtmaessigerEinsatz < 20250628`);
+    * unter `.grammatischVor20300628`: der bloße Satzwortlaut von Art. 32 Abs. 1 UAbs. 1 knüpft
+      nur an den Einsatz vor dem 28. Juni 2030 an (`erstmaligerRechtmaessigerEinsatz < 20300628`). -/
 def produktUebergangFuerDienstleistungArt32Abs1
     (lesart : LesartArt32Abs1VorDiesemDatum)
+    (inverkehrbringenProdukt : DatumZahl)
     (erstmaligerRechtmaessigerEinsatz : DatumZahl)
     (aehnlicheDienstleistung : Bool)
+    (waehrendUebergangErsetzt : Bool)
     (pruefdatum : DatumZahl) : Bool :=
-  if !aehnlicheDienstleistung || pruefdatum > stichtagUebergangEnde then
-    false
-  else if pruefdatum < erstmaligerRechtmaessigerEinsatz then
+  if !aehnlicheDienstleistung || waehrendUebergangErsetzt ||
+     pruefdatum > stichtagUebergangEnde ||
+     inverkehrbringenProdukt > erstmaligerRechtmaessigerEinsatz ||
+     pruefdatum < erstmaligerRechtmaessigerEinsatz then
     false
   else
     match lesart with
-    | .systematischVor20250628Erwg101 => erstmaligerRechtmaessigerEinsatz < stichtagGeltung
-    | .grammatischVor20300628 => erstmaligerRechtmaessigerEinsatz < stichtagUebergangEnde
+    | .systematischVor20250628Erwg101 =>
+      inverkehrbringenProdukt < stichtagGeltung &&
+      erstmaligerRechtmaessigerEinsatz < stichtagGeltung
+    | .grammatischVor20300628 =>
+      erstmaligerRechtmaessigerEinsatz < stichtagUebergangEnde
 
 /-- Art. 32 Abs. 1 UAbs. 2: Darf ein Dienstleistungsvertrag am `pruefdatum` noch unverändert
     fortbestehen, ohne an die EAA-Barrierefreiheitsanforderungen angepasst zu werden?
@@ -520,18 +599,23 @@ def altvertragBestandsschutzArt32Abs1
   pruefdatum ≤ vertragsablauf &&
   pruefdatum ≤ stichtagGeltung + intervallFuenfJahre
 
-/-- Art. 32 Abs. 2: Sachverhalt zur optionalen 20-Jahres-Übergangsregelung für
-    Selbstbedienungsterminals, die vor dem 28. Juni 2025 rechtmäßig eingesetzt wurden. -/
+/-- Art. 32 Abs. 2 i. V. m. ErwG 101 Satz 2: Sachverhalt zur optionalen 20-Jahres-Übergangsregelung
+    für Selbstbedienungsterminals, die vor dem 28. Juni 2025 rechtmäßig eingesetzt wurden. -/
 structure SelbstbedienungsterminalUebergangArt32Abs2 where
   /-- Hat der Mitgliedstaat von der Option des Art. 32 Abs. 2 Gebrauch gemacht? -/
   mitgliedstaatNutztOption : Bool
-  /-- Datum der Ingebrauchnahme des Selbstbedienungsterminals (`YYYYMMDD`). -/
+  /-- Datum der erstmaligen Ingebrauchnahme des Selbstbedienungsterminals (`YYYYMMDD`; muss nach
+      Art. 32 Abs. 2 i. V. m. ErwG 101 Satz 2 vor dem 28. Juni 2025 liegen). -/
   ingebrauchnahme : DatumZahl
   /-- Wurde das Terminal bereits vor dem 28. Juni 2025 rechtmäßig zur Dienstleistungserbringung
       eingesetzt? -/
   rechtmaessigVorStichtagEingesetzt : Bool
   /-- Wird das Terminal weiterhin zur Erbringung vergleichbarer Dienstleistungen eingesetzt? -/
   vergleichbareDienstleistung : Bool
+  /-- Wurde das Terminal während des Übergangszeitraums vorzeitig ersetzt (ErwG 101 Satz 2:
+      „solange sie in diesem Zeitraum nicht ersetzt werden“)? Bei `true` entfällt der
+      Übergangsschutz. -/
+  waehrendUebergangErsetzt : Bool := false
   /-- Ist die wirtschaftliche Nutzungsdauer des Terminals am `pruefdatum` noch nicht abgelaufen?
       Wertungs- und Tatsachenfrage (`none` → `.offen`). -/
   innerhalbWirtschaftlicherNutzungsdauer : Option Bool
@@ -539,14 +623,17 @@ structure SelbstbedienungsterminalUebergangArt32Abs2 where
   pruefdatum : DatumZahl
 deriving DecidableEq, Repr
 
-/-- Art. 32 Abs. 2: Darf ein vor dem 28. Juni 2025 rechtmäßig eingesetztes Selbstbedienungsterminal
-    am `pruefdatum` noch ohne EAA-Konformität weiterbetrieben werden?
-    Obergrenze ist das frühere Ende von wirtschaftlicher Nutzungsdauer und 20 Jahren nach
+/-- Art. 32 Abs. 2 i. V. m. ErwG 101 Satz 2: Darf ein vor dem 28. Juni 2025 rechtmäßig eingesetztes
+    Selbstbedienungsterminal am `pruefdatum` noch ohne EAA-Konformität weiterbetrieben werden?
+    Voraussetzungen: nationale Option, erstmaliger rechtmäßiger Einsatz vor dem 28. Juni 2025,
+    vergleichbare Dienstleistung, **keine vorzeitige Ersetzung** (ErwG 101 Satz 2) sowie
+    Obergrenze des früheren Endes von wirtschaftlicher Nutzungsdauer und 20 Jahren nach
     Ingebrauchnahme (`pruefdatum ≤ ingebrauchnahme + 200000`). -/
 def selbstbedienungsterminalUebergangZulaessigArt32Abs2
     (s : SelbstbedienungsterminalUebergangArt32Abs2) : Ergebnis :=
   if !s.mitgliedstaatNutztOption || !s.rechtmaessigVorStichtagEingesetzt ||
-     !(s.ingebrauchnahme < stichtagGeltung) || !s.vergleichbareDienstleistung then
+     !(s.ingebrauchnahme < stichtagGeltung) || !s.vergleichbareDienstleistung ||
+     s.waehrendUebergangErsetzt then
     .nein
   else if s.pruefdatum < s.ingebrauchnahme then
     .nein
@@ -659,20 +746,58 @@ def verkehrstraegerFaelltUnterNahverkehrsdefinitionArt3Nr35_36 : Verkehrstraeger
   | .bus | .schiene | .uBahnStrassenbahnTrolleybus => true
   | .luft | .schiff => false
 
-/-- Die fünf Elemente von Personenverkehrsdiensten in Art. 2 Abs. 2 Buchst. c Ziff. i–v. -/
+/-- Die fünf Elemente von Personenverkehrsdiensten in Art. 2 Abs. 2 Buchst. c Ziff. i–v.
+    Für Websites (Ziff. i), mobile Dienste/Apps (Ziff. ii) und elektronische Tickets/Ticketdienste
+    (Ziff. iii) erfasst `mitOnlineVertragsschluss`, ob über den jeweiligen Kanal ein Online-Verkauf /
+    Verbraucher-Vertragsschluss im Sinne des Art. 3 Nr. 30 (Dienstleistung im elektronischen
+    Geschäftsverkehr, vgl. ErwG 35 und ErwG 43) stattfindet. -/
 inductive VerkehrsdienstElementArt2Abs2c where
-  /-- Ziff. i: Websites. -/
-  | website
-  /-- Ziff. ii: auf Mobilgeräten angebotene Dienstleistungen einschl. mobiler Anwendungen. -/
-  | mobilDienstOderApp
-  /-- Ziff. iii: elektronische Tickets und elektronische Ticketdienste. -/
-  | elektronischesTicketOderTicketdienst
+  /-- Ziff. i: Websites (`mitOnlineVertragsschluss = true` bei Online-Ticket-Shop nach Art. 3 Nr. 30,
+      `false` bei reiner Fahrplan- oder Informationswebsite). -/
+  | website (mitOnlineVertragsschluss : Bool)
+  /-- Ziff. ii: auf Mobilgeräten angebotene Dienstleistungen einschl. mobiler Anwendungen
+      (`mitOnlineVertragsschluss = true` bei Ticket-Shop-App nach Art. 3 Nr. 30). -/
+  | mobilDienstOderApp (mitOnlineVertragsschluss : Bool)
+  /-- Ziff. iii: elektronische Tickets und elektronische Ticketdienste
+      (`mitOnlineVertragsschluss = true` bei elektronischem Ticketverkauf auf individuelle
+      Verbraucheranfrage nach Art. 3 Nr. 30). -/
+  | elektronischesTicketOderTicketdienst (mitOnlineVertragsschluss : Bool)
   /-- Ziff. iv: Verkehrsdienstinformationen inkl. Reiseinformationen in Echtzeit (bei
       Informationsbildschirmen beschränkt auf interaktive Bildschirme im Hoheitsgebiet der Union). -/
   | verkehrsInfo (istNichtInteraktiverBildschirm : Bool) (imUnionsgebiet : Bool)
   /-- Ziff. v: interaktive Selbstbedienungsterminals im Hoheitsgebiet der Union (mit Ausnahme
       fest in Fahrzeuge/Luftfahrzeuge/Schiffe/Schienenfahrzeuge eingebauter Terminals). -/
   | interaktivesSelbstbedienungsterminal (imUnionsgebiet : Bool) (festInFahrzeugEingebaut : Bool)
+deriving DecidableEq, Repr
+
+/-- Erfüllt das Element eines Personenverkehrsdienstes zugleich die Tatbestandsmerkmale einer
+    Dienstleistung im elektronischen Geschäftsverkehr nach Art. 2 Abs. 2 Buchst. f i. V. m.
+    Art. 3 Nr. 30 (Ferndienstleistung über Website oder Mobilgerät im Hinblick auf den Abschluss
+    eines Verbrauchervertrags, vgl. ErwG 35 und ErwG 43)? -/
+def elementIstECommerceArt3Nr30 : VerkehrsdienstElementArt2Abs2c → Bool
+  | .website mitVertragsschluss => mitVertragsschluss
+  | .mobilDienstOderApp mitVertragsschluss => mitVertragsschluss
+  | .elektronischesTicketOderTicketdienst mitVertragsschluss => mitVertragsschluss
+  | .verkehrsInfo _ _ => false
+  | .interaktivesSelbstbedienungsterminal _ _ => false
+
+/-- Auslegungslesart zur Normkonkurrenz zwischen der Nahverkehrsausnahme in Art. 2 Abs. 2 Buchst. c
+    (Stadt-, Vorort- und Regionalverkehrsdienste: nur Elemente unter Ziff. v) und Art. 2 Abs. 2
+    Buchst. f i. V. m. Art. 3 Nr. 30 (Dienstleistungen im elektronischen Geschäftsverkehr /
+    Online-Ticketverkauf gemäß ErwG 35 und ErwG 43). -/
+inductive LesartNahverkehrVsECommerce where
+  /-- **Spezialitätslesart (Art. 2 Abs. 2 Buchst. c als lex specialis):** Die ausdrückliche
+      Beschränkung von Stadt-, Vorort- und Regionalverkehrsdiensten auf Ziff. v (Art. 2 Abs. 2
+      Buchst. c) und die Befreiung von Anhang I Abschnitt III (Art. 4 Abs. 3 UAbs. 1) sperren
+      auch Online-Ticket-Websites und Ticket-Shop-Apps im Nahverkehr. -/
+  | spezialitaetArt2Abs2c
+  /-- **Kumulative E-Commerce-Überlagerung (ErwG 35 & ErwG 43 i. V. m. Art. 2 Abs. 2 Buchst. f):**
+      Bietet ein Stadt-, Vorort- oder Regionalverkehrsunternehmen eine Website, mobile App oder
+      einen elektronischen Ticketdienst mit Verbraucher-Vertragsschlussfunktion (Online-Ticketverkauf)
+      nach Art. 3 Nr. 30 an, greift neben Art. 2 Abs. 2 Buchst. c eigenständig Art. 2 Abs. 2
+      Buchst. f samt Anhang I Abschnitten III und IV (Buchst. g); nur reine
+      Informations-Websites/Apps ohne Online-Vertragsschluss bleiben ausgenommen. -/
+  | kumulativECommerceErwg35_43
 deriving DecidableEq, Repr
 
 /-- Dienstleistungskategorien nach Art. 2 Abs. 2 (für Verbraucher erbracht). -/
@@ -700,14 +825,19 @@ deriving DecidableEq, Repr
 
 /-- Fällt eine Dienstleistung sachlich unter den Katalog des Art. 2 Abs. 2?
     * Bei `personenbefoerderung`: Stadt-, Vorort- und Regionalverkehr (nur bei den Verkehrsträgern
-      des Art. 3 Nr. 35–36) erfasst ausschließlich Ziff. v (`interaktivesSelbstbedienungsterminal`
-      im Unionsgebiet, nicht fest im Fahrzeug eingebaut).
+      des Art. 3 Nr. 35–36) erfasst nach Art. 2 Abs. 2 Buchst. c unmittelbar nur Ziff. v
+      (`interaktivesSelbstbedienungsterminal` im Unionsgebiet, nicht fest im Fahrzeug eingebaut).
+      Bei Online-Ticketverkauf (Website/App/Ticketdienst mit Vertragsschluss nach Art. 3 Nr. 30)
+      entscheidet `lesart` (`LesartNahverkehrVsECommerce`) über die kumulative Überlagerung durch
+      Art. 2 Abs. 2 Buchst. f gemäß ErwG 35 und ErwG 43!
     * Bei Ziff. iv sind nicht-interaktive Informationsbildschirme sowie Bildschirme außerhalb des
       Unionsgebiets ausgenommen.
-    * Bei `uBahnStrassenbahnTrolleybus` ohne Stadt-, Vorort- oder Regionalcharakter: im Grundsatz sind in
-      Art. 2 Abs. 2 Buchst. c nur Luft-, Bus-, Schienen- und Schiffsverkehr genannt; im
-      Stadt-, Vorort- und Regionalverkehr greift über Art. 3 Nr. 35–36 Ziff. v. -/
-def dienstleistungSachlichErfasstArt2Abs2 : DienstleistungsKategorieArt2Abs2 → Bool
+    * Bei `uBahnStrassenbahnTrolleybus` ohne Stadt-, Vorort- oder Regionalcharakter: im Grundsatz
+      sind in Art. 2 Abs. 2 Buchst. c nur Luft-, Bus-, Schienen- und Schiffsverkehr genannt; im
+      Stadt-, Vorort- und Regionalverkehr greift über Art. 3 Nr. 35–36 Ziff. v (und unter
+      `.kumulativECommerceErwg35_43` ggf. Buchst. f für Ticket-Shops). -/
+def dienstleistungSachlichErfasstArt2Abs2
+    (lesart : LesartNahverkehrVsECommerce) : DienstleistungsKategorieArt2Abs2 → Bool
   | .elektronischeKommunikation nurM2m => !nurM2m
   | .zugangAudiovisuelleMediendienste => true
   | .personenbefoerderung traeger istNahverkehr element =>
@@ -716,13 +846,16 @@ def dienstleistungSachlichErfasstArt2Abs2 : DienstleistungsKategorieArt2Abs2 →
     if nahverkehrsRegime then
       match element with
       | .interaktivesSelbstbedienungsterminal inEu eingebaut => inEu && !eingebaut
-      | _ => false
+      | _ =>
+        match lesart with
+        | .spezialitaetArt2Abs2c => false
+        | .kumulativECommerceErwg35_43 => elementIstECommerceArt3Nr30 element
     else
       match traeger with
       | .uBahnStrassenbahnTrolleybus => false
       | _ =>
         match element with
-        | .website | .mobilDienstOderApp | .elektronischesTicketOderTicketdienst => true
+        | .website _ | .mobilDienstOderApp _ | .elektronischesTicketOderTicketdienst _ => true
         | .verkehrsInfo nichtInteraktiv inEu => !nichtInteraktiv && inEu
         | .interaktivesSelbstbedienungsterminal inEu eingebaut => inEu && !eingebaut
   | .bankdienstleistungVerbraucher => true
@@ -783,8 +916,8 @@ def websiteInhaltAusgenommenArt2Abs4 : WebsiteOderAppInhaltArt2Abs4 → Ergebnis
 
 /-! ## 3. Unternehmensgrößen, Kleinstunternehmen-Befreiung und Anhang-I-Anforderungen (Art. 3 Nr. 23–24, Art. 4) -/
 
-/-- Kennzahlen eines Unternehmens für Art. 3 Nr. 23 und Nr. 24 (in vollen Euro). -/
-structure UnternehmensKennzahlen where
+/-- Einfache Unternehmenskennzahlen (Beschäftigte, Jahresumsatz und Jahresbilanzsumme in vollen Euro). -/
+structure EinzelKennzahlen where
   /-- Anzahl der beschäftigten Personen. -/
   beschaeftigte : Nat
   /-- Jahresumsatz in Euro. -/
@@ -792,6 +925,56 @@ structure UnternehmensKennzahlen where
   /-- Jahresbilanzsumme in Euro. -/
   jahresbilanzsummeEur : Nat
 deriving DecidableEq, Repr
+
+/-- Kennzahlen eines Unternehmens für Art. 3 Nr. 23 und Nr. 24 (in vollen Euro), einschließlich
+    optionaler Konzern- oder Verbundkennzahlen nach Empfehlung 2003/361/EG (Zurechnung verbundener und
+    Partnerunternehmen sowie Umgehungsrechtsprechung wie EuGH *HaTeFo*, C-110/13, gem. ErwG 53).
+    Bei `zugerechneteGesamtKennzahlen = none` liegt ein eigenständiges Unternehmen vor. -/
+structure UnternehmensKennzahlen where
+  /-- Eigene Anzahl der beschäftigten Personen der Rechtseinheit. -/
+  beschaeftigte : Nat
+  /-- Eigener Jahresumsatz der Rechtseinheit in Euro. -/
+  jahresumsatzEur : Nat
+  /-- Eigene Jahresbilanzsumme der Rechtseinheit in Euro. -/
+  jahresbilanzsummeEur : Nat
+  /-- Optionale Gesamtkennzahlen nach Zurechnung verbundener und Partnerunternehmen gemäß
+      Empfehlung 2003/361/EG und Umgehungsrechtsprechung (EuGH C-110/13 *HaTeFo*, ErwG 53). -/
+  zugerechneteGesamtKennzahlen : Option EinzelKennzahlen := none
+deriving DecidableEq, Repr
+
+/-- Auslegungslesart zur Berechnung der Unternehmensgrößen-Schwellen (Art. 3 Nr. 23–24 vs. ErwG 53):
+    * Der operative Wortlaut des Art. 3 Nr. 23–24 enthält keinen ausdrücklichen Verweis auf die
+      KMU-Empfehlung 2003/361/EG und nennt allein die Schwellenwerte „des Unternehmens“.
+    * **ErwG 53** verlangt demgegenüber ausdrücklich, dass Kleinstunternehmen und KMU „die
+      Anforderungen der Empfehlung der Kommission 2003/361/EG und der einschlägigen Rechtsprechung,
+      die darauf ausgerichtet ist, eine Umgehung der Bestimmungen der Empfehlung zu unterbinden,
+      wirklich erfüllen“ (insbesondere Zurechnung verbundener und Partnerunternehmen sowie
+      EuGH C-110/13 *HaTeFo*). -/
+inductive LesartKleinstunternehmenArt3Nr23 where
+  /-- Reiner Art.-3-Nr.-23-Wortlaut: maßgeblich sind allein die eigenen Kennzahlen der
+      Rechtseinheit (ohne Zurechnung verbundener oder Partnerunternehmen). -/
+  | wortlautArt3Nr23EigeneKennzahlen
+  /-- Systematisch-teleologische Lesart nach **ErwG 53**: Zurechnung verbundener und
+      Partnerunternehmen nach Empfehlung 2003/361/EG samt Umgehungsrechtsprechung
+      (EuGH C-110/13 *HaTeFo*). -/
+  | erwg53Empfehlung2003_361Zurechnung
+deriving DecidableEq, Repr
+
+/-- Bestimmt die nach der gewählten `LesartKleinstunternehmenArt3Nr23` maßgeblichen Kennzahlen.
+    Bei Zurechnung nach ErwG 53 können Verbundkennzahlen die eigenen Kennzahlen nie unterschreiten
+    (`max`). -/
+def massgeblicheKennzahlenArt3 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) : EinzelKennzahlen :=
+  match lesart with
+  | .wortlautArt3Nr23EigeneKennzahlen =>
+    ⟨u.beschaeftigte, u.jahresumsatzEur, u.jahresbilanzsummeEur⟩
+  | .erwg53Empfehlung2003_361Zurechnung =>
+    match u.zugerechneteGesamtKennzahlen with
+    | none => ⟨u.beschaeftigte, u.jahresumsatzEur, u.jahresbilanzsummeEur⟩
+    | some v =>
+      ⟨max u.beschaeftigte v.beschaeftigte,
+       max u.jahresumsatzEur v.jahresumsatzEur,
+       max u.jahresbilanzsummeEur v.jahresbilanzsummeEur⟩
 
 /-- Beschäftigtenschwelle für Kleinstunternehmen (Art. 3 Nr. 23): `< 10` Personen. -/
 def schwelleKleinstBeschaeftigte : Nat := 10
@@ -820,21 +1003,27 @@ inductive UnternehmensgroesseEAA where
   | grossunternehmen
 deriving DecidableEq, Repr
 
-/-- Art. 3 Nr. 23: Ist das Unternehmen ein Kleinstunternehmen? -/
-def istKleinstunternehmenArt3Nr23 (u : UnternehmensKennzahlen) : Bool :=
-  u.beschaeftigte < schwelleKleinstBeschaeftigte &&
-  (u.jahresumsatzEur ≤ schwelleKleinstEur || u.jahresbilanzsummeEur ≤ schwelleKleinstEur)
+/-- Art. 3 Nr. 23 (i. V. m. ErwG 53): Ist das Unternehmen ein Kleinstunternehmen? -/
+def istKleinstunternehmenArt3Nr23 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) : Bool :=
+  let k := massgeblicheKennzahlenArt3 lesart u
+  k.beschaeftigte < schwelleKleinstBeschaeftigte &&
+  (k.jahresumsatzEur ≤ schwelleKleinstEur || k.jahresbilanzsummeEur ≤ schwelleKleinstEur)
 
-/-- Art. 3 Nr. 24: Ist das Unternehmen ein KMU (mit Ausnahme von Kleinstunternehmen)? -/
-def istKmuOhneKleinstArt3Nr24 (u : UnternehmensKennzahlen) : Bool :=
-  !istKleinstunternehmenArt3Nr23 u &&
-  u.beschaeftigte < schwelleKmuBeschaeftigte &&
-  (u.jahresumsatzEur ≤ schwelleKmuUmsatzEur || u.jahresbilanzsummeEur ≤ schwelleKmuBilanzEur)
+/-- Art. 3 Nr. 24 (i. V. m. ErwG 53): Ist das Unternehmen ein KMU (mit Ausnahme von
+    Kleinstunternehmen)? -/
+def istKmuOhneKleinstArt3Nr24 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) : Bool :=
+  let k := massgeblicheKennzahlenArt3 lesart u
+  !istKleinstunternehmenArt3Nr23 lesart u &&
+  k.beschaeftigte < schwelleKmuBeschaeftigte &&
+  (k.jahresumsatzEur ≤ schwelleKmuUmsatzEur || k.jahresbilanzsummeEur ≤ schwelleKmuBilanzEur)
 
-/-- Bestimmt die eindeutige Unternehmensgrößenklasse nach Art. 3 Nr. 23–24. -/
-def unternehmensgroesseArt3 (u : UnternehmensKennzahlen) : UnternehmensgroesseEAA :=
-  if istKleinstunternehmenArt3Nr23 u then .kleinstunternehmen
-  else if istKmuOhneKleinstArt3Nr24 u then .kmuOhneKleinstunternehmen
+/-- Bestimmt die eindeutige Unternehmensgrößenklasse nach Art. 3 Nr. 23–24 (i. V. m. ErwG 53). -/
+def unternehmensgroesseArt3 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) : UnternehmensgroesseEAA :=
+  if istKleinstunternehmenArt3Nr23 lesart u then .kleinstunternehmen
+  else if istKmuOhneKleinstArt3Nr24 lesart u then .kmuOhneKleinstunternehmen
   else .grossunternehmen
 
 /-- Tätigkeitsart des Wirtschaftsakteurs im Hinblick auf die asymmetrische Befreiung nach
@@ -851,10 +1040,11 @@ deriving DecidableEq, Repr
     **Zentrale Asymmetrie der Richtlinie:** Die Vollbefreiung des Art. 4 Abs. 5 gilt ausschließlich
     für Kleinstunternehmen, die **Dienstleistungen** anbieten — **nicht** für Kleinstunternehmen,
     die mit **Produkten** befasst sind (ErwG 70 vs. ErwG 71). -/
-def befreitAlsKleinstunternehmenArt4Abs5 (bereich : TaetigkeitsbereichAkteur)
+def befreitAlsKleinstunternehmenArt4Abs5 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (bereich : TaetigkeitsbereichAkteur)
     (u : UnternehmensKennzahlen) : Bool :=
   match bereich with
-  | .dienstleistung => istKleinstunternehmenArt3Nr23 u
+  | .dienstleistung => istKleinstunternehmenArt3Nr23 lesart u
   | .produkt => false
 
 /-- Übersicht der für ein Produkt bzw. eine Dienstleistung einschlägigen verbindlichen Abschnitte
@@ -879,32 +1069,53 @@ def anhangIPflichtFuerProduktArt4Abs2 (k : ProduktKategorieArt2Abs1) : AnhangIPf
 
 /-- Art. 4 Abs. 3 und Abs. 5: Verpflichtende Abschnitte des Anhangs I für eine sachlich erfasste
     Dienstleistung.
-    * Kleinstunternehmen (Art. 4 Abs. 5): vollständig befreit (alle Felder `false`).
-    * Stadt-, Vorort- und Regionalverkehrsdienste (Art. 4 Abs. 3 UAbs. 1): von Abschnitt III
-      ausgenommen; es gilt allein Abschnitt IV (Buchst. d: Selbstbedienungsterminals).
+    * Kleinstunternehmen (Art. 4 Abs. 5, nach gewählter `lesartKleinst`): vollständig befreit
+      (alle Felder `false`).
+    * Stadt-, Vorort- und Regionalverkehrsdienste (Art. 4 Abs. 3 UAbs. 1): für
+      Selbstbedienungsterminals (Ziff. v) entfällt Abschnitt III, es gilt allein Abschnitt IV
+      Buchst. d. Greift hingegen unter `lesartNah = .kumulativECommerceErwg35_43` für einen
+      Online-Ticket-Shop eigenständig Art. 2 Abs. 2 Buchst. f (elektronischer Geschäftsverkehr,
+      ErwG 35 & 43), gelten sowohl Abschnitt III als auch Abschnitt IV (Buchst. g)!
     * Alle übrigen erfassten Dienstleistungen (Nicht-Kleinstunternehmen): Abschnitt III und IV. -/
-def anhangIPflichtFuerDienstleistungArt4Abs3 (k : DienstleistungsKategorieArt2Abs2)
+def anhangIPflichtFuerDienstleistungArt4Abs3
+    (lesartNah : LesartNahverkehrVsECommerce)
+    (lesartKleinst : LesartKleinstunternehmenArt3Nr23)
+    (k : DienstleistungsKategorieArt2Abs2)
     (u : UnternehmensKennzahlen) : AnhangIPflichtAbschnitte :=
-  if !dienstleistungSachlichErfasstArt2Abs2 k || istKleinstunternehmenArt3Nr23 u then
+  if !dienstleistungSachlichErfasstArt2Abs2 lesartNah k ||
+     istKleinstunternehmenArt3Nr23 lesartKleinst u then
     ⟨false, false, false, false, false⟩
   else if istNahverkehrsdienstArt3Nr35_36 k then
-    ⟨false, false, false, true, false⟩
+    match k with
+    | .personenbefoerderung _ _ el =>
+      if lesartNah == .kumulativECommerceErwg35_43 && elementIstECommerceArt3Nr30 el then
+        ⟨false, false, true, true, false⟩
+      else
+        ⟨false, false, false, true, false⟩
+    | _ => ⟨false, false, false, true, false⟩
   else
     ⟨false, false, true, true, false⟩
 
 /-! ## 4. Grundlegende Veränderung und unverhältnismäßige Belastung (Art. 14 & Anhang VI) -/
 
-/-- Sachverhalt zur Prüfung einer Ausnahme nach Art. 14 Abs. 1–8 i. V. m. Anhang VI. -/
+/-- Sachverhalt zur **anforderungsbezogenen** Prüfung einer Ausnahme nach Art. 14 Abs. 1–8
+    i. V. m. Anhang VI.
+    Wichtig (Art. 14 Abs. 1 „nur insoweit“, ErwG 66 & 69, Art. 16 Abs. 1 Satz 2): Die Beurteilung
+    bezieht sich stets auf eine **konkrete einzelne Barrierefreiheitsanforderung** (bzw. ein
+    konkret abgrenzbares Anforderungsbündel) — niemals pauschal als Alles-oder-nichts-Befreiung
+    für das gesamte Produkt oder die gesamte Dienstleistung! -/
 structure AusnahmeLageArt14 where
   /-- Produktakteur oder Dienstleistungserbringer. -/
   bereich : TaetigkeitsbereichAkteur
-  /-- Unternehmenskennzahlen (Art. 3 Nr. 23–24). -/
+  /-- Unternehmenskennzahlen (Art. 3 Nr. 23–24 i. V. m. ErwG 53). -/
   unternehmen : UnternehmensKennzahlen
-  /-- Art. 14 Abs. 1 Buchst. a: Würde die Einhaltung eine wesentliche Änderung erfordern, die zu
-      einer grundlegenden Veränderung der Wesensmerkmale des Produkts/der Dienstleistung führt? -/
+  /-- Art. 14 Abs. 1 Buchst. a: Würde die Einhaltung **dieser konkreten Anforderung** eine
+      wesentliche Änderung erfordern, die zu einer grundlegenden Veränderung der Wesensmerkmale
+      des Produkts/der Dienstleistung führt? -/
   grundlegendeVeraenderung : Option Bool
   /-- Art. 14 Abs. 1 Buchst. b i. V. m. Anhang VI (und ErwG 66: keine bloße mangelnde Priorität,
-      Zeit oder Kenntnis): Führt die Einhaltung zu einer unverhältnismäßigen Belastung? -/
+      Zeit oder Kenntnis): Führt die Einhaltung **dieser konkreten Anforderung** zu einer
+      unverhältnismäßigen Belastung? -/
   unverhaeltnismaessigeBelastungAnhangVI : Option Bool
   /-- Art. 14 Abs. 6: Hat der Wirtschaftsakteur zu Zwecken der Verbesserung der Barrierefreiheit
       nichteigene (öffentliche oder private) Mittel erhalten? -/
@@ -912,27 +1123,52 @@ structure AusnahmeLageArt14 where
 deriving DecidableEq, Repr
 
 /-- Art. 14 Abs. 1 Buchst. a: Ist die Berufung auf eine grundlegende Veränderung der Wesensmerkmale
-    begründet? (Wird durch Fremdmittel nach Art. 14 Abs. 6 **nicht** ausgeschlossen!) -/
+    für die konkret geprüfte Anforderung begründet? (Wird durch Fremdmittel nach Art. 14 Abs. 6
+    **nicht** ausgeschlossen!) -/
 def ausnahmeGrundlegendeVeraenderungArt14Abs1a (l : AusnahmeLageArt14) : Ergebnis :=
   vonOption l.grundlegendeVeraenderung
 
 /-- Art. 14 Abs. 1 Buchst. b i. V. m. Abs. 6: Ist die Berufung auf eine unverhältnismäßige
-    Belastung zulässig und begründet?
+    Belastung für die konkret geprüfte Anforderung zulässig und begründet?
     Bei Erhalt nichteigener öffentlicher oder privater Mittel zur Verbesserung der Barrierefreiheit
     ist die Berufung auf Abs. 1 Buchst. b zwingend ausgeschlossen (`.nein`, Art. 14 Abs. 6). -/
 def ausnahmeUnverhaeltnismaessigeBelastungArt14Abs1b (l : AusnahmeLageArt14) : Ergebnis :=
   if l.erhaeltFremdmittelFuerBarrierefreiheit then .nein
   else vonOption l.unverhaeltnismaessigeBelastungAnhangVI
 
-/-- Art. 14 Abs. 1 und Abs. 6 (i. V. m. Art. 4 Abs. 5): Greift für den Wirtschaftsakteur eine
-    Befreiung nach Art. 14 Abs. 1 (grundlegende Veränderung **oder** zulässige unverhältnismäßige
-    Belastung)?
-    Hinweis: Kleinstunternehmen-Dienstleistungserbringer sind bereits vollständig nach Art. 4 Abs. 5
-    ausgenommen und bedürfen keiner Art.-14-Beurteilung (ErwG 70). -/
+/-- Art. 14 Abs. 1 und Abs. 6 („nur insoweit“): Greift für die **konkret geprüfte
+    Barrierefreiheitsanforderung** eine Ausnahme nach Art. 14 Abs. 1 (grundlegende Veränderung
+    **oder** zulässige unverhältnismäßige Belastung)?
+    * **Teilbefreiung statt Gesamtbefreiung:** Alle übrigen Barrierefreiheitsanforderungen des
+      Anhangs I, die weder eine grundlegende Veränderung noch eine unverhältnismäßige Belastung
+      bewirken, bleiben uneingeschränkt anwendbar (ErwG 66 & 69; Ausweisung der konkret betroffenen
+      Anforderungen in der EU-Konformitätserklärung nach Art. 16 Abs. 1 Satz 2).
+    * Kleinstunternehmen-Dienstleistungserbringer sind bereits vollständig nach Art. 4 Abs. 5
+      ausgenommen und bedürfen keiner Art.-14-Beurteilung (ErwG 70). -/
 def ausnahmeNachArt14Abs1Begruendet (l : AusnahmeLageArt14) : Ergebnis :=
   ergebnisOder
     (ausnahmeGrundlegendeVeraenderungArt14Abs1a l)
     (ausnahmeUnverhaeltnismaessigeBelastungArt14Abs1b l)
+
+/-- Anforderungsbezogene Rechtsfolge des Art. 14 Abs. 1 („nur insoweit“, ErwG 66 & 69):
+    trennt ausdrücklich zwischen der **Teilbefreiung nur für die betroffene Anforderung** (bei
+    Fortgeltung aller übrigen Anhang-I-Anforderungen) und der vollen Bindung. -/
+inductive Art14TeilbefreiungErgebnis where
+  /-- Die konkret geprüfte Barrierefreiheitsanforderung entfällt nach Art. 14 Abs. 1; alle übrigen
+      Barrierefreiheitsanforderungen gelten uneingeschränkt fort (ErwG 66). -/
+  | teilbefreiungNurFuerDieseAnforderung
+  /-- Keine Ausnahme nach Art. 14 Abs. 1: auch diese Anforderung gilt uneingeschränkt. -/
+  | volleBindungAuchFuerDieseAnforderung
+  /-- Tatsachen- oder Wertungsgrundlage ungeklärt (`none`). -/
+  | offen
+deriving DecidableEq, Repr
+
+/-- Art. 14 Abs. 1 („nur insoweit“): Bestimmt die anforderungsbezogene Teilbefreiungswirkung. -/
+def art14AnforderungsbezogeneWirkung (l : AusnahmeLageArt14) : Art14TeilbefreiungErgebnis :=
+  match ausnahmeNachArt14Abs1Begruendet l with
+  | .ja => .teilbefreiungNurFuerDieseAnforderung
+  | .nein => .volleBindungAuchFuerDieseAnforderung
+  | .offen => .offen
 
 /-- Art. 14 Abs. 3–4: Besteht eine Pflicht zur **Dokumentation** der Beurteilung nach Art. 14 Abs. 2?
     * Dienstleistungs-Kleinstunternehmen: vollständig von Art. 4 Abs. 3 und allen damit
@@ -941,18 +1177,20 @@ def ausnahmeNachArt14Abs1Begruendet (l : AusnahmeLageArt14) : Ergebnis :=
       ausgenommen (Art. 14 Abs. 4 Satz 1 → `false`), müssen aber auf Behördenverlangen die
       maßgeblichen Fakten übermitteln (Art. 14 Abs. 4 Satz 2)!
     * Alle übrigen Wirtschaftsakteure: dokumentationspflichtig (`true`). -/
-def dokumentationspflichtArt14Abs3_4 (bereich : TaetigkeitsbereichAkteur)
+def dokumentationspflichtArt14Abs3_4 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (bereich : TaetigkeitsbereichAkteur)
     (u : UnternehmensKennzahlen) : Bool :=
   match bereich with
-  | .dienstleistung => !istKleinstunternehmenArt3Nr23 u
-  | .produkt => !istKleinstunternehmenArt3Nr23 u
+  | .dienstleistung => !istKleinstunternehmenArt3Nr23 lesart u
+  | .produkt => !istKleinstunternehmenArt3Nr23 lesart u
 
 /-- Art. 14 Abs. 4 Satz 2: Besteht auf Verlangen der Marktüberwachungsbehörde die Pflicht eines
     produktbezogenen Kleinstunternehmens, das sich auf Art. 14 Abs. 1 beruft, die maßgeblichen
     Fakten zu übermitteln? -/
-def faktenUebermittlungAufVerlangenArt14Abs4 (bereich : TaetigkeitsbereichAkteur)
+def faktenUebermittlungAufVerlangenArt14Abs4 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (bereich : TaetigkeitsbereichAkteur)
     (u : UnternehmensKennzahlen) (beruftSichAufArt14Abs1 : Bool) : Bool :=
-  bereich == .produkt && istKleinstunternehmenArt3Nr23 u && beruftSichAufArt14Abs1
+  bereich == .produkt && istKleinstunternehmenArt3Nr23 lesart u && beruftSichAufArt14Abs1
 
 /-- Art. 14 Abs. 3 Satz 2: Liegt das `pruefdatum` noch innerhalb der **5-Jahres-Aufbewahrungsfrist**
     ab der letzten Bereitstellung des Produkts auf dem Markt bzw. der letzten Erbringung der
@@ -970,13 +1208,14 @@ def aufbewahrungspflichtArt14Abs3Aktiv (letzteBereitstellungOderErbringung pruef
       zuständigen Behörde oder (c) Ablauf von mehr als fünf Kalenderjahren seit der letzten
       Beurteilung (`pruefdatum > letzteBeurteilung + 50000`). -/
 def neubewertungErforderlichArt14Abs5
+    (lesart : LesartKleinstunternehmenArt3Nr23)
     (bereich : TaetigkeitsbereichAkteur)
     (u : UnternehmensKennzahlen)
     (berufungAufAbs1b : Bool)
     (dienstleistungVeraendert : Bool)
     (behoerdeFordertAuf : Bool)
     (letzteBeurteilung pruefdatum : DatumZahl) : Bool :=
-  if bereich != .dienstleistung || istKleinstunternehmenArt3Nr23 u || !berufungAufAbs1b then
+  if bereich != .dienstleistung || istKleinstunternehmenArt3Nr23 lesart u || !berufungAufAbs1b then
     false
   else
     dienstleistungVeraendert || behoerdeFordertAuf ||
@@ -986,9 +1225,10 @@ def neubewertungErforderlichArt14Abs5
     Dienstleistungs-Konformitätsbehörde unterrichten, wenn er sich auf Art. 14 Abs. 1 beruft?
     Unterabsatz 2 nimmt **sämtliche Kleinstunternehmen** (sowohl für Produkte als auch für
     Dienstleistungen) ausdrücklich von dieser Anzeigepflicht aus! -/
-def anzeigepflichtBehoerdeArt14Abs8 (u : UnternehmensKennzahlen) (beruftSichAufArt14Abs1 : Bool) :
+def anzeigepflichtBehoerdeArt14Abs8 (lesart : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen) (beruftSichAufArt14Abs1 : Bool) :
     Bool :=
-  beruftSichAufArt14Abs1 && !istKleinstunternehmenArt3Nr23 u
+  beruftSichAufArt14Abs1 && !istKleinstunternehmenArt3Nr23 lesart u
 
 /-! ## Beweise, beidseitige Grenzwerte, Asymmetrien und Lesarten-Divergenzen -/
 
@@ -1019,19 +1259,28 @@ theorem stichtag20250628_grenzen_und_divergenz (datum : DatumZahl) :
     have hge : datum ≥ 20250628 := Nat.le_of_lt hgt
     simp [hgt, hge]
 
-/-- Art. 32 Abs. 1 UAbs. 1 („vor diesem Datum“): Beweis der Lesarten-Divergenz für Produkte, die
-    erst zwischen dem 28. Juni 2025 und dem 27. Juni 2030 erstmals eingesetzt wurden (hier am
-    `20260115`, geprüft am `20280101`): systematisch nach ErwG 101 kein Übergangsschutz (`false`),
-    nach dem bloßen grammatischen Satzbezug auf „28. Juni 2030“ hingegen `true`! -/
+/-- Art. 32 Abs. 1 UAbs. 1 („vor diesem Datum“) i. V. m. ErwG 101 Satz 1:
+    * Produkte, die vor dem 28. Juni 2025 in Verkehr gebracht und rechtmäßig eingesetzt wurden und
+      nicht ersetzt werden, genießen Übergangsschutz bis exakt `20300628` (nicht `20300629`).
+    * Bei vorzeitiger Ersetzung während des Übergangszeitraums entfällt der Übergangsschutz sofort
+      (`false`, ErwG 101 Satz 1).
+    * **Lesarten-Divergenz:** Produkte, die erst zwischen dem 28. Juni 2025 und dem 27. Juni 2030
+      in Verkehr gebracht und erstmals eingesetzt wurden (hier am `20260115`, geprüft am `20280101`),
+      erhalten systematisch nach ErwG 101 keinen Übergangsschutz (`false`), nach dem bloßen
+      grammatischen Satzbezug auf „28. Juni 2030“ hingegen `true`! -/
 theorem art32Abs1_vorDiesemDatum_divergenz :
     produktUebergangFuerDienstleistungArt32Abs1 .systematischVor20250628Erwg101
-      20250627 true 20300628 = true ∧
+      20240501 20250627 true false 20300628 = true ∧
     produktUebergangFuerDienstleistungArt32Abs1 .systematischVor20250628Erwg101
-      20250627 true 20300629 = false ∧
+      20240501 20250627 true false 20300629 = false ∧
     produktUebergangFuerDienstleistungArt32Abs1 .systematischVor20250628Erwg101
-      20260115 true 20280101 = false ∧
+      20240501 20250627 true true 20280101 = false ∧
+    produktUebergangFuerDienstleistungArt32Abs1 .systematischVor20250628Erwg101
+      20250701 20250701 true false 20280101 = false ∧
+    produktUebergangFuerDienstleistungArt32Abs1 .systematischVor20250628Erwg101
+      20260115 20260115 true false 20280101 = false ∧
     produktUebergangFuerDienstleistungArt32Abs1 .grammatischVor20300628
-      20260115 true 20280101 = true := by
+      20260115 20260115 true false 20280101 = true := by
   decide
 
 /-- Art. 32 Abs. 1 UAbs. 2: Beidseitige Grenzen für unveränderte Altverträge (Vertragsschluss
@@ -1054,19 +1303,21 @@ theorem altvertrag_beidseitige_grenzen (pruefdatum : DatumZahl) :
     simp [Nat.reduceAdd, h2]
 
 /-- Muster-Sachverhalt für die 20-Jahres-Übergangsprüfung eines Selbstbedienungsterminals
-    (Ingebrauchnahme 1. Juni 2020, Art. 32 Abs. 2). -/
-def musterTerminalUebergangArt32Abs2 (p : DatumZahl) (nutz : Option Bool) :
+    (Ingebrauchnahme 1. Juni 2020, Art. 32 Abs. 2 i. V. m. ErwG 101 Satz 2). -/
+def musterTerminalUebergangArt32Abs2 (p : DatumZahl) (nutz : Option Bool)
+    (ersetzt : Bool := false) :
     SelbstbedienungsterminalUebergangArt32Abs2 where
   mitgliedstaatNutztOption := true
   ingebrauchnahme := 20200601
   rechtmaessigVorStichtagEingesetzt := true
   vergleichbareDienstleistung := true
+  waehrendUebergangErsetzt := ersetzt
   innerhalbWirtschaftlicherNutzungsdauer := nutz
   pruefdatum := p
 
-/-- Art. 32 Abs. 2: Beidseitiger Grenzwertsatz zur 20-Jahres-Höchstgrenze für
-    Selbstbedienungsterminals sowie ehrliche Offenheit bei ungeklärter wirtschaftlicher
-    Nutzungsdauer (`none` → `.offen`). -/
+/-- Art. 32 Abs. 2 i. V. m. ErwG 101 Satz 2: Beidseitiger Grenzwertsatz zur 20-Jahres-Höchstgrenze
+    für Selbstbedienungsterminals, Wegfall des Übergangsschutzes bei vorzeitiger Ersetzung sowie
+    ehrliche Offenheit bei ungeklärter wirtschaftlicher Nutzungsdauer (`none` → `.offen`). -/
 theorem selbstbedienungsterminal_20Jahre_grenzen (pruefdatum : DatumZahl) :
     (20200601 ≤ pruefdatum → pruefdatum ≤ 20400601 →
       selbstbedienungsterminalUebergangZulaessigArt32Abs2
@@ -1079,16 +1330,18 @@ theorem selbstbedienungsterminal_20Jahre_grenzen (pruefdatum : DatumZahl) :
     selbstbedienungsterminalUebergangZulaessigArt32Abs2
       (musterTerminalUebergangArt32Abs2 20400602 (some true)) = .nein ∧
     selbstbedienungsterminalUebergangZulaessigArt32Abs2
+      (musterTerminalUebergangArt32Abs2 20300101 (some true) true) = .nein ∧
+    selbstbedienungsterminalUebergangZulaessigArt32Abs2
       (musterTerminalUebergangArt32Abs2 20350101 none) = .offen ∧
     selbstbedienungsterminalUebergangZulaessigArt32Abs2
       (musterTerminalUebergangArt32Abs2 20350101 (some false)) = .nein := by
-  refine ⟨?_, ?_, by decide, by decide, by decide, by decide⟩
+  refine ⟨?_, ?_, by decide, by decide, by decide, by decide, by decide⟩
   · intro hge hle
     unfold selbstbedienungsterminalUebergangZulaessigArt32Abs2 musterTerminalUebergangArt32Abs2
       stichtagGeltung intervallZwanzigJahre vonOption
     have h1 : ¬ (pruefdatum < 20200601) := Nat.not_lt.mpr hge
     have h2 : ¬ (pruefdatum > 20400601) := Nat.not_lt.mpr hle
-    simp only [Bool.not_true, Bool.false_or]
+    simp only [Bool.not_true, Bool.false_or, Bool.or_false]
     have h3 : (20200601 : Nat) < 20250628 := by decide
     have hsum : (20200601 : Nat) + 200000 = 20400601 := by decide
     rw [hsum]
@@ -1123,43 +1376,90 @@ theorem notrufe112_stichtag_grenzen (pruefdatum : DatumZahl) (aufschub : Option 
     have h1 : ¬ (pruefdatum < 20250628) := Nat.not_lt.mpr (Nat.le_trans (by decide) hge)
     simp [h1, hge]
 
-/-- Art. 3 Nr. 23–24: Exakte beidseitige Schwellenwerte für Kleinstunternehmen (`9` vs. `10`
-    Beschäftigte, `2 000 000` vs. `2 000 001` EUR) und KMU (`249` vs. `250` Beschäftigte,
-    `50 Mio.` Umsatz / `43 Mio.` Bilanzsumme) sowie Disjunktheit beider Klassen. -/
-theorem unternehmensgroesse_schwellen_und_disjunktheit (u : UnternehmensKennzahlen) :
-    (istKleinstunternehmenArt3Nr23 u = true → istKmuOhneKleinstArt3Nr24 u = false) ∧
-    unternehmensgroesseArt3 ⟨9, 2000000, 5000000⟩ = .kleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨9, 5000000, 2000000⟩ = .kleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨9, 2000001, 2000001⟩ = .kmuOhneKleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨10, 100000, 100000⟩ = .kmuOhneKleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨249, 50000000, 99000000⟩ = .kmuOhneKleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨249, 99000000, 43000000⟩ = .kmuOhneKleinstunternehmen ∧
-    unternehmensgroesseArt3 ⟨249, 50000001, 43000001⟩ = .grossunternehmen ∧
-    unternehmensgroesseArt3 ⟨250, 1000000, 1000000⟩ = .grossunternehmen := by
-  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
-  intro hkl
-  unfold istKmuOhneKleinstArt3Nr24
-  simp [hkl]
+/-- Art. 3 Nr. 23–24: Exakte beidseitige Schwellenwerte für eigenständige Kleinstunternehmen
+    (`9` vs. `10` Beschäftigte, `2 000 000` vs. `2 000 001` EUR) und KMU (`249` vs. `250`
+    Beschäftigte, `50 Mio.` Umsatz / `43 Mio.` Bilanzsumme) sowie Disjunktheit beider Klassen
+    unter jeder `LesartKleinstunternehmenArt3Nr23`. -/
+theorem unternehmensgroesse_schwellen_und_disjunktheit
+    (lesart : LesartKleinstunternehmenArt3Nr23) (u : UnternehmensKennzahlen) :
+    (istKleinstunternehmenArt3Nr23 lesart u = true → istKmuOhneKleinstArt3Nr24 lesart u = false) ∧
+    unternehmensgroesseArt3 lesart ⟨9, 2000000, 5000000, none⟩ = .kleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨9, 5000000, 2000000, none⟩ = .kleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨9, 2000001, 2000001, none⟩ = .kmuOhneKleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨10, 100000, 100000, none⟩ = .kmuOhneKleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨249, 50000000, 99000000, none⟩ = .kmuOhneKleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨249, 99000000, 43000000, none⟩ = .kmuOhneKleinstunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨249, 50000001, 43000001, none⟩ = .grossunternehmen ∧
+    unternehmensgroesseArt3 lesart ⟨250, 1000000, 1000000, none⟩ = .grossunternehmen := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro hkl
+    unfold istKmuOhneKleinstArt3Nr24
+    simp [hkl]
+  all_goals cases lesart <;> decide
+
+/-- **Lesarten-Divergenz zu Art. 3 Nr. 23 vs. ErwG 53 (Empfehlung 2003/361/EG & EuGH C-110/13
+    *HaTeFo* — Auslösefall für Karte `907`):**
+    Betreibt ein Konzern seinen Online-Shop über eine rechtlich selbständige Tochtergesellschaft
+    mit **8 Beschäftigten**, **1,9 Mio. EUR Jahresumsatz** und **1,5 Mio. EUR Bilanzsumme**
+    (Konzernverbund: 500 Beschäftigte, 120 Mio. EUR Umsatz, 80 Mio. EUR Bilanzsumme), so divergieren
+    die beiden Lesarten:
+    1. Nach dem reinen Wortlaut des Art. 3 Nr. 23 (`.wortlautArt3Nr23EigeneKennzahlen`) gälte die
+       Tochtergesellschaft als Kleinstunternehmen (`true`) und wäre nach Art. 4 Abs. 5 vollständig
+       von den Barrierefreiheitsanforderungen für ihren Online-Shop befreit.
+    2. Nach **ErwG 53** (`.erwg53Empfehlung2003_361Zurechnung` — Zurechnung verbundener und
+       Partnerunternehmen nach Empfehlung 2003/361/EG samt Umgehungsrechtsprechung *HaTeFo*) ist
+       sie Großunternehmen (`false`), nicht nach Art. 4 Abs. 5 befreit und voll an Anhang I
+       Abschnitte III und IV gebunden!
+    3. Bei einem tatsächlich eigenständigen Kleinstunternehmen (`zugerechneteGesamtKennzahlen =
+       none`) stimmen beide Lesarten überein. -/
+theorem kleinstunternehmen_konzernTochter_erwg53_divergenz :
+    let konzernOnlineShopTochter : UnternehmensKennzahlen :=
+      ⟨8, 1900000, 1500000, some ⟨500, 120000000, 80000000⟩⟩
+    let eigenstaendigerShop : UnternehmensKennzahlen :=
+      ⟨8, 1900000, 1500000, none⟩
+    istKleinstunternehmenArt3Nr23 .wortlautArt3Nr23EigeneKennzahlen konzernOnlineShopTochter = true ∧
+    istKleinstunternehmenArt3Nr23 .erwg53Empfehlung2003_361Zurechnung konzernOnlineShopTochter = false ∧
+    unternehmensgroesseArt3 .wortlautArt3Nr23EigeneKennzahlen konzernOnlineShopTochter =
+      .kleinstunternehmen ∧
+    unternehmensgroesseArt3 .erwg53Empfehlung2003_361Zurechnung konzernOnlineShopTochter =
+      .grossunternehmen ∧
+    befreitAlsKleinstunternehmenArt4Abs5 .wortlautArt3Nr23EigeneKennzahlen .dienstleistung
+      konzernOnlineShopTochter = true ∧
+    befreitAlsKleinstunternehmenArt4Abs5 .erwg53Empfehlung2003_361Zurechnung .dienstleistung
+      konzernOnlineShopTochter = false ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .wortlautArt3Nr23EigeneKennzahlen .elektronischerGeschaeftsverkehr konzernOnlineShopTochter =
+      ⟨false, false, false, false, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung .elektronischerGeschaeftsverkehr konzernOnlineShopTochter =
+      ⟨false, false, true, true, false⟩ ∧
+    istKleinstunternehmenArt3Nr23 .wortlautArt3Nr23EigeneKennzahlen eigenstaendigerShop = true ∧
+    istKleinstunternehmenArt3Nr23 .erwg53Empfehlung2003_361Zurechnung eigenstaendigerShop = true := by
+  decide
 
 /-- **Zentrale Asymmetrie der Kleinstunternehmen-Regelung (Art. 4 Abs. 5 vs. Art. 14 Abs. 4 & 8):**
-    Für jedes Kleinstunternehmen (`istKleinstunternehmenArt3Nr23 u = true`) gilt:
+    Für jedes Kleinstunternehmen (`istKleinstunternehmenArt3Nr23 lesart u = true`) gilt:
     1. Als **Dienstleistungserbringer**: vollständig befreit nach Art. 4 Abs. 5 (keine
        Anhang-I-Pflichten nach Art. 4 Abs. 3).
     2. Als **Produktakteur**: **nicht** nach Art. 4 Abs. 5 befreit (volle Anhang-I-Pflichten für
        erfasste Produkte), jedoch von der Dokumentationspflicht (Art. 14 Abs. 4 Satz 1) und der
        Behördenanzeige (Art. 14 Abs. 8 UAbs. 2) ausgenommen — bei fortbestehender Pflicht zur
        Faktenübermittlung auf Behördenverlangen nach Art. 14 Abs. 4 Satz 2! -/
-theorem kleinstunternehmen_asymmetrie_dienstleistung_vs_produkt (u : UnternehmensKennzahlen)
-    (hKleinst : istKleinstunternehmenArt3Nr23 u = true) :
-    befreitAlsKleinstunternehmenArt4Abs5 .dienstleistung u = true ∧
-    befreitAlsKleinstunternehmenArt4Abs5 .produkt u = false ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3 .elektronischerGeschaeftsverkehr u =
+theorem kleinstunternehmen_asymmetrie_dienstleistung_vs_produkt
+    (lesartNah : LesartNahverkehrVsECommerce)
+    (lesartKleinst : LesartKleinstunternehmenArt3Nr23)
+    (u : UnternehmensKennzahlen)
+    (hKleinst : istKleinstunternehmenArt3Nr23 lesartKleinst u = true) :
+    befreitAlsKleinstunternehmenArt4Abs5 lesartKleinst .dienstleistung u = true ∧
+    befreitAlsKleinstunternehmenArt4Abs5 lesartKleinst .produkt u = false ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 lesartNah lesartKleinst
+      .elektronischerGeschaeftsverkehr u =
       ⟨false, false, false, false, false⟩ ∧
     anhangIPflichtFuerProduktArt4Abs2 .universalrechnerHardware =
       ⟨true, true, false, false, false⟩ ∧
-    dokumentationspflichtArt14Abs3_4 .produkt u = false ∧
-    anzeigepflichtBehoerdeArt14Abs8 u true = false ∧
-    faktenUebermittlungAufVerlangenArt14Abs4 .produkt u true = true := by
+    dokumentationspflichtArt14Abs3_4 lesartKleinst .produkt u = false ∧
+    anzeigepflichtBehoerdeArt14Abs8 lesartKleinst u true = false ∧
+    faktenUebermittlungAufVerlangenArt14Abs4 lesartKleinst .produkt u true = true := by
   unfold befreitAlsKleinstunternehmenArt4Abs5 anhangIPflichtFuerDienstleistungArt4Abs3
     anhangIPflichtFuerProduktArt4Abs2 dokumentationspflichtArt14Abs3_4
     anzeigepflichtBehoerdeArt14Abs8 faktenUebermittlungAufVerlangenArt14Abs4
@@ -1167,10 +1467,13 @@ theorem kleinstunternehmen_asymmetrie_dienstleistung_vs_produkt (u : Unternehmen
     dienstleistungSachlichErfasstArt2Abs2]
 
 /-- Art. 4 Abs. 2 UAbs. 2 & Art. 4 Abs. 3 UAbs. 1: Anhang-I-Abschnittszuordnung —
-    Selbstbedienungsterminals sind von Abschnitt II befreit; Stadt-, Vorort- und Regionalverkehrsdienste
-    (Bus/Schiene) sind von Abschnitt III befreit und unterliegen allein Abschnitt IV Buchst. d. -/
+    Selbstbedienungsterminals sind von Abschnitt II befreit; im Stadt-, Vorort- und Regionalverkehr
+    (Bus/Schiene) unterliegen Selbstbedienungsterminals (Ziff. v) allein Abschnitt IV Buchst. d und
+    reine Informations-Websites ohne Online-Vertragsschluss sind ausgenommen, während Websites mit
+    Online-Ticketverkauf unter `.kumulativECommerceErwg35_43` (ErwG 35 & 43) den E-Commerce-Pflichten
+    (Abschnitte III und IV) unterfallen. -/
 theorem anhangI_zuordnung_beispiele :
-    let gross : UnternehmensKennzahlen := ⟨300, 60000000, 60000000⟩
+    let gross : UnternehmensKennzahlen := ⟨300, 60000000, 60000000, none⟩
     anhangIPflichtFuerProduktArt4Abs2 .universalrechnerHardware =
       ⟨true, true, false, false, false⟩ ∧
     anhangIPflichtFuerProduktArt4Abs2 .zahlungsterminalPhysisch =
@@ -1179,19 +1482,76 @@ theorem anhangI_zuordnung_beispiele :
       ⟨false, false, false, false, false⟩ ∧
     anhangIPflichtFuerProduktArt4Abs2 (.interaktivesInfoTerminal true true) =
       ⟨false, false, false, false, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3 (.elektronischeKommunikation true) gross =
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung (.elektronischeKommunikation true) gross =
       ⟨false, false, false, false, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3 (.elektronischeKommunikation false) gross =
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung (.elektronischeKommunikation false) gross =
       ⟨false, false, true, true, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung
       (.personenbefoerderung .bus true (.interaktivesSelbstbedienungsterminal true false)) gross =
       ⟨false, false, false, true, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3
-      (.personenbefoerderung .bus true .website) gross =
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .bus true (.website false)) gross =
       ⟨false, false, false, false, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3
-      (.personenbefoerderung .schiff true .website) gross =
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .bus true (.website true)) gross =
+      ⟨false, false, true, true, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .spezialitaetArt2Abs2c
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .bus true (.website true)) gross =
+      ⟨false, false, false, false, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .spezialitaetArt2Abs2c
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .schiff true (.website false)) gross =
       ⟨false, false, true, true, false⟩ := by
+  decide
+
+/-- **Lesarten-Divergenz zwischen Art. 2 Abs. 2 Buchst. c (Nahverkehrsausnahme) und Art. 2 Abs. 2
+    Buchst. f i. V. m. ErwG 35 & ErwG 43 (Online-Ticketverkauf / E-Commerce — Auslösefall für
+    Karte `914`):**
+    Betreibt ein privates Regionalbusunternehmen mit **300 Beschäftigten** (Großunternehmen, keine
+    öffentliche Stelle i. S. d. RL (EU) 2016/2102) eine **Ticket-Shop-App** (oder
+    Online-Ticket-Website) mit Verbraucher-Vertragsschlussfunktion nach Art. 3 Nr. 30, so
+    divergieren die beiden Lesarten:
+    1. Nach der **Spezialitätslesart** (`.spezialitaetArt2Abs2c`: Art. 2 Abs. 2 Buchst. c nimmt
+       Stadt-, Vorort- und Regionalverkehr pauschal bis auf Ziff. v aus) bleibt die Ticket-Shop-App
+       nicht erfasst (`false`) und löst keine Anhang-I-Pflichten aus.
+    2. Nach der **kumulativen E-Commerce-Überlagerung** (`.kumulativECommerceErwg35_43` gemäß
+       ErwG 35 & ErwG 43) greift für die Ticket-Shop-App eigenständig Art. 2 Abs. 2 Buchst. f
+       (`true`) mit vollen Pflichten nach Anhang I Abschnitten III und IV!
+    3. Reine Fahrplan- oder Informations-Apps ohne Online-Vertragsschluss (`.mobilDienstOderApp false`)
+       bleiben hingegen unter **beiden** Lesarten ausgenommen (`false`), während ein
+       Selbstbedienungsterminal (Ziff. v) unter beiden Lesarten allein Abschnitt IV Buchst. d
+       unterfällt und ein Kleinstunternehmen-Regionalbusbetrieb nach Art. 4 Abs. 5 stets befreit ist. -/
+theorem nahverkehr_ticketShop_ecommerce_divergenz :
+    let regionalBusPriv300 : UnternehmensKennzahlen := ⟨300, 60000000, 45000000, none⟩
+    let regionalBusKleinst : UnternehmensKennzahlen := ⟨8, 1500000, 1200000, none⟩
+    let ticketShopApp := DienstleistungsKategorieArt2Abs2.personenbefoerderung
+      .bus true (.mobilDienstOderApp true)
+    let reineInfoApp := DienstleistungsKategorieArt2Abs2.personenbefoerderung
+      .bus true (.mobilDienstOderApp false)
+    let fahrkartenAutomat := DienstleistungsKategorieArt2Abs2.personenbefoerderung
+      .bus true (.interaktivesSelbstbedienungsterminal true false)
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c ticketShopApp = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43 ticketShopApp = true ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .spezialitaetArt2Abs2c
+      .erwg53Empfehlung2003_361Zurechnung ticketShopApp regionalBusPriv300 =
+      ⟨false, false, false, false, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung ticketShopApp regionalBusPriv300 =
+      ⟨false, false, true, true, false⟩ ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c reineInfoApp = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43 reineInfoApp = false ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung fahrkartenAutomat regionalBusPriv300 =
+      ⟨false, false, false, true, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung ticketShopApp regionalBusKleinst =
+      ⟨false, false, false, false, false⟩ := by
   decide
 
 /-- Art. 2 Abs. 4 Buchst. a–e: Beidseitige Grenzen und ehrliche Dreiwertigkeit bei Website- und
@@ -1211,6 +1571,22 @@ theorem website_ausnahmen_art2Abs4_grenzen :
     websiteInhaltAusgenommenArt2Abs4 (.drittinhalt (some false) none (some false)) = .offen ∧
     websiteInhaltAusgenommenArt2Abs4 (.archivInhalt false) = .ja ∧
     websiteInhaltAusgenommenArt2Abs4 (.archivInhalt true) = .nein := by
+  decide
+
+/-- **Art. 14 Abs. 1 („nur insoweit“ — anforderungsbezogene Teilbefreiung, ErwG 66 & 69):**
+    Beweist, dass Art. 14 Abs. 1 stets nur diejenige konkrete Barrierefreiheitsanforderung betrifft,
+    deren Einhaltung eine grundlegende Veränderung oder unverhältnismäßige Belastung auslöst
+    (`.teilbefreiungNurFuerDieseAnforderung`), während jede andere Anforderung desselben Produkts
+    oder derselben Dienstleistung ohne diese Voraussetzungen uneingeschränkt verbindlich bleibt
+    (`.volleBindungAuchFuerDieseAnforderung`). -/
+theorem art14Abs1_anforderungsbezogene_teilbefreiung :
+    let u : UnternehmensKennzahlen := ⟨120, 20000000, 15000000, none⟩
+    let anforderungA : AusnahmeLageArt14 := ⟨.dienstleistung, u, some false, some true, false⟩
+    let anforderungB : AusnahmeLageArt14 := ⟨.dienstleistung, u, some false, some false, false⟩
+    let anforderungC : AusnahmeLageArt14 := ⟨.dienstleistung, u, some false, none, false⟩
+    art14AnforderungsbezogeneWirkung anforderungA = .teilbefreiungNurFuerDieseAnforderung ∧
+    art14AnforderungsbezogeneWirkung anforderungB = .volleBindungAuchFuerDieseAnforderung ∧
+    art14AnforderungsbezogeneWirkung anforderungC = .offen := by
   decide
 
 /-- **Art. 14 Abs. 6 (Drittmittel-Ausschluss):** Nichteigene (öffentliche oder private) Mittel zur
@@ -1241,18 +1617,18 @@ theorem art14Abs6_fremdmittel_sperrt_nur_abs1b (l : AusnahmeLageArt14)
 /-- Art. 14 Abs. 3 & Abs. 5: Beidseitige 5-Jahres-Grenzwerte für Aufbewahrung (Abs. 3) und
     Neubewertung (Abs. 5) sowie die Asymmetrie, dass Abs. 5 nur für Dienstleistungserbringer gilt. -/
 theorem art14_fuenfJahre_grenzen_und_dienstleistungsAsymmetrie
-    (letzte pruef : DatumZahl) :
-    let gross : UnternehmensKennzahlen := ⟨100, 10000000, 10000000⟩
+    (lesart : LesartKleinstunternehmenArt3Nr23) (letzte pruef : DatumZahl) :
+    let gross : UnternehmensKennzahlen := ⟨100, 10000000, 10000000, none⟩
     (letzte ≤ pruef → pruef ≤ letzte + 50000 →
       aufbewahrungspflichtArt14Abs3Aktiv letzte pruef = true) ∧
     (pruef > letzte + 50000 →
       aufbewahrungspflichtArt14Abs3Aktiv letzte pruef = false) ∧
     (pruef ≤ letzte + 50000 →
-      neubewertungErforderlichArt14Abs5 .dienstleistung gross true false false letzte pruef = false) ∧
+      neubewertungErforderlichArt14Abs5 lesart .dienstleistung gross true false false letzte pruef = false) ∧
     (pruef > letzte + 50000 →
-      neubewertungErforderlichArt14Abs5 .dienstleistung gross true false false letzte pruef = true) ∧
-    neubewertungErforderlichArt14Abs5 .produkt gross true true true 20250701 20350101 = false := by
-  refine ⟨?_, ?_, ?_, ?_, by decide⟩
+      neubewertungErforderlichArt14Abs5 lesart .dienstleistung gross true false false letzte pruef = true) ∧
+    neubewertungErforderlichArt14Abs5 lesart .produkt gross true true true 20250701 20350101 = false := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hge hle
     unfold aufbewahrungspflichtArt14Abs3Aktiv intervallFuenfJahre
     simp [hge, hle]
@@ -1261,13 +1637,16 @@ theorem art14_fuenfJahre_grenzen_und_dienstleistungsAsymmetrie
     have hnot : ¬ (pruef ≤ letzte + 50000) := Nat.not_le.mpr hgt
     simp [hnot]
   · intro hle
-    unfold neubewertungErforderlichArt14Abs5 istKleinstunternehmenArt3Nr23
-      schwelleKleinstBeschaeftigte intervallFuenfJahre
-    have hnot : ¬ (pruef > letzte + 50000) := Nat.not_lt.mpr hle
-    simp [hnot]
+    cases lesart <;> (
+      unfold neubewertungErforderlichArt14Abs5 istKleinstunternehmenArt3Nr23
+        massgeblicheKennzahlenArt3 schwelleKleinstBeschaeftigte intervallFuenfJahre
+      have hnot : ¬ (pruef > letzte + 50000) := Nat.not_lt.mpr hle
+      simp [hnot])
   · intro hgt
-    unfold neubewertungErforderlichArt14Abs5 istKleinstunternehmenArt3Nr23
-      schwelleKleinstBeschaeftigte intervallFuenfJahre
-    simp [hgt]
+    cases lesart <;> (
+      unfold neubewertungErforderlichArt14Abs5 istKleinstunternehmenArt3Nr23
+        massgeblicheKennzahlenArt3 schwelleKleinstBeschaeftigte intervallFuenfJahre
+      simp [hgt])
+  · cases lesart <;> decide
 
 end EuLawLean.EAA

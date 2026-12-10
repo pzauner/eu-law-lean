@@ -25,6 +25,13 @@ Verweisungshinweise:
   aufgehoben und über Art. 39 Abs. 2 VO (EU) 2019/1020 auf die Marktüberwachungsverordnung
   (EU) 2019/1020 umgeleitet (Art. 30 VO (EG) Nr. 765/2008 zur CE-Kennzeichnung in EAA Art. 17 gilt
   hingegen fort).
+* **Statischer Bahn-Verweis auf aufgehobene VO (EG) Nr. 1371/2007 (Art. 3 Nr. 33 und Art. 5):**
+  Art. 3 Nr. 33 und Art. 5 EAA verweisen noch statisch auf die mit Wirkung vom 7. Juni 2023 durch
+  Art. 40 **VO (EU) 2021/782** aufgehobene VO (EG) Nr. 1371/2007. Die Bahn-Brücke nutzt VO (EU)
+  2021/782 über deren Umleitung in Art. 40 Abs. 2 („nach Maßgabe der Entsprechungstabelle in
+  Anhang IV“), weist jedoch ausdrücklich darauf hin, dass **Anhang IV der VO (EU) 2021/782 dem
+  alten Art. 2 Abs. 2 VO (EG) Nr. 1371/2007 keine Entsprechung (`—`) zuordnet** (alt Art. 2 Abs. 1
+  → neu Art. 2 Abs. 1; die Ausnahmeverweisung in EAA Art. 3 Nr. 33 läuft in Anhang IV ins Leere).
 * **Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`):** Entgegen verbreiteter Annahme ist
   RL (EU) 2019/882 **nicht** in Anhang I der Verbandsklagen-RL (EU) 2020/1828 enthalten — Anhang I
   Nr. `(66)` ist vielmehr die Warenkauf-RL (EU) 2019/771. Eine kollektive Rechtsdurchsetzung
@@ -62,9 +69,11 @@ Modelliert:
      Verstöße gegen gelistete Fahrgastrechte- und Verbraucherrechtsakte).
   2. `EuLawLean.Bahn`, `EuLawLean.BusSchiff.Bus`, `EuLawLean.BusSchiff.Schiff` und
      `EuLawLean.Flug`: Geltungsbereichs- und Verweisungsbrücken nach EAA Art. 2 Abs. 2 Buchst. c,
-     Art. 3 Nr. 31–36 und Art. 5 (inkl. gegenseitiger Verweisung EAA ↔ VO (EU) 2021/782,
-     Bus-Gelegenheitsverkehrs-Ausschluss, Nichtverengung des Schiffsverkehrs durch Art. 3 Nr. 35–36
-     sowie räumlicher Divergenz zwischen VO (EG) Nr. 261/2004 und EAA Art. 3 Nr. 31).
+     Art. 3 Nr. 31–36 und Art. 5 (inkl. Umleitung auf VO (EU) 2021/782 mit Hinweis auf die fehlende
+     Anhang-IV-Entsprechung zu alt Art. 2 Abs. 2 VO 1371/2007, Nahverkehr-vs.-E-Commerce-Abgrenzung
+     bei Bahn und Bus, Bus-Gelegenheitsverkehrs-Ausschluss, Nichtverengung des Schiffsverkehrs durch
+     Art. 3 Nr. 35–36 sowie Auslegungsdivergenz bei Drittlandsabflügen in EAA Art. 3 Nr. 31 vs.
+     ErwG 37 und VO (EG) Nr. 261/2004).
 
 Lesarten:
 * `LesartArt29Abs2bOhneBeschwerdefuehrer`: Ob EAA Art. 29 Abs. 2 Buchst. b i. V. m. Abs. 1 eine
@@ -72,6 +81,13 @@ Lesarten:
   verlangt (`.strengerWortlautEinverstaendnisNoetig`: `.nein` als unionsrechtliche Mindestpflicht)
   oder eine entsprechende Befugnis nationalem Ermessen nach Art. 29 Abs. 1 überlässt
   (`.nationalesErmessenArt29Abs1`: `.offen`).
+* `LesartLuftverkehrArt3Nr31`: Räumlicher Anwendungsbereich von Art. 3 Nr. 31 EAA bei Flügen aus
+  einem Drittland zu einem EU-Flughafen durch ein Drittstaats-Luftfahrtunternehmen (z. B.
+  Istanbul–Frankfurt): weite Wortlautlesart der Ankunftsklausel in Halbsatz 1
+  (`.weiteAnkunftsklauselWortlaut`, die Halbsatz 2 leerlaufen ließe) vs. systematische Einschränkung
+  nach **ErwG 37** und dem Vorbild des Art. 1 Abs. 3 VO (EG) Nr. 1107/2006
+  (`.systematischErwg37UndVO1107`, wonach Drittlandsabflüge nur bei Luftfahrtunternehmen der Union
+  erfasst sind — im Gleichlauf mit VO (EG) Nr. 261/2004 Art. 3 Abs. 1 Buchst. b).
 
 Nicht modelliert:
 * Verfahrensdetails der Befugnisübertragung (Art. 26), des Ausschussverfahrens (Art. 27) und der
@@ -213,6 +229,14 @@ def art30_1_5 : Zitat := zitat "32019L0882" "Art. 30 Abs. 1–5"
   Dieser Artikel findet keine Anwendung auf Vergabeverfahren, die der Richtlinie 2014/24/EU oder \
   der Richtlinie 2014/25/EU unterliegen."
 
+def erwg37_luftverkehr : Zitat := zitat "32019L0882" "ErwG 37"
+  "Im Fall des Luftverkehrs sollten Luftfahrtunternehmen in der Union hingegen sicherstellen, dass \
+  die geltenden Anforderungen dieser Richtlinie auch bei Flügen erfüllt sind, die von einem \
+  Flughafen in einem Drittland abgehen und einen Flughafen im Hoheitsgebiet eines Mitgliedstaats zum \
+  Ziel haben. Zudem sollten sämtliche Luftfahrtunternehmen — auch die nicht in der Union \
+  zugelassenen Unternehmen —sicherstellen, dass die geltenden Anforderungen dieser Richtlinie in \
+  Fällen erfüllt sind, in denen die Flüge vom Unionsgebiet in ein Drittland führen."
+
 /-- Cross-Act-Zitat aus VO (EU) 2021/782 (`32021R0782`): ErwG 31 verknüpft Bahnfahrgastrechte
     ausdrücklich mit RL (EU) 2019/882 ab 28. Juni 2025 samt Art. 32 und Art. 2 Abs. 2 Buchst. c. -/
 def bahn_erwg31_eaa : Zitat := zitat "32021R0782" "ErwG 31"
@@ -230,6 +254,14 @@ def bahn_art22_1_eaa : Zitat := zitat "32021R0782" "Art. 22 Abs. 1"
   eingeschränkter Mobilität – auch in barrierefreien Formaten gemäß den Bestimmungen der \
   Verordnungen (EU) Nr. 454/2011 und (EU) Nr. 1300/2014 und der Richtlinie (EU) 2019/882 – über \
   die Zugänglichkeit des Bahnhofs und der zugehörigen Einrichtungen"
+
+/-- Cross-Act-Zitat aus VO (EU) 2021/782 (`32021R0782`): Art. 40 hebt VO (EG) Nr. 1371/2007 zum
+    7. Juni 2023 auf und leitet Bezugnahmen nach Maßgabe von Anhang IV (Entsprechungstabelle) um,
+    wobei Anhang IV dem alten Art. 2 Abs. 2 VO (EG) Nr. 1371/2007 keine Entsprechung (`—`) zuordnet. -/
+def bahn_art40_umleitung : Zitat := zitat "32021R0782" "Art. 40"
+  "Die Verordnung (EG) Nr. 1371/2007 wird mit Wirkung vom 7. Juni 2023 aufgehoben. Bezugnahmen auf \
+  die aufgehobene Verordnung gelten als Bezugnahmen auf die vorliegende Verordnung und sind nach \
+  Maßgabe der Entsprechungstabelle in Anhang IV zu lesen."
 
 /-! ## 1. Marktüberwachung bei Produkten, Schutzklauselverfahren und formale Nichtkonformität (Art. 19–22) -/
 
@@ -478,16 +510,22 @@ def sanktionenAnwendbarUndKonformArt30
 /-- **Cross-Act-Brücke 1 (EAA Art. 29 vs. Verbandsklagen-RL (EU) 2020/1828):**
     Prüfung direkt gegen `EuLawLean.Verbandsklagen`:
     1. Anhang I Nr. `(66)` der RL (EU) 2020/1828 (`02020L1828-20260802`) ist **nicht** die EAA
-       RL (EU) 2019/882, sondern die **Warenkauf-RL (EU) 2019/771** (`.direktInAnhangI 66`).
-    2. Da RL (EU) 2019/882 in Anhang I der RL (EU) 2020/1828 fehlt (`normInAnhangI := false`),
-       eröffnet ein isolierter EAA-Verstoß den unionsrechtlichen Pflicht-Anwendungsbereich der
-       Verbandsklagen-RL **nicht** (`anwendungsbereichEroeffnetArt2 = .nein`), selbst wenn ein
-       Mitgliedstaat sein nationales Recht nach ErwG 18 freiwillig ausdehnt.
+       RL (EU) 2019/882, sondern die **Warenkauf-RL (EU) 2019/771** (`.direktInAnhangI 66` —
+       innerhalb Leans aus `EuLawLean.Verbandsklagen` bewiesen).
+    2. **Offenlegung zur Eingabe `normInAnhangI := false`:** Dass RL (EU) 2019/882 in Anhang I der
+       RL (EU) 2020/1828 vollständig fehlt, wird hier als **empirische Eingabe** aus dem Abgleich
+       gegen den konsolidierten Primärtext `sources/extracts/02020L1828-20260802.txt` übergeben
+       und **nicht** innerhalb Leans aus `EuLawLean.Verbandsklagen` abgeleitet (da der dortige
+       Typ `FormalisierterRechtsakt` keinen vollständigen Anhang-I-Negativkatalog enthält). Auf
+       dieser Grundlage eröffnet ein isolierter EAA-Verstoß den unionsrechtlichen
+       Pflicht-Anwendungsbereich der Verbandsklagen-RL **nicht**
+       (`anwendungsbereichEroeffnetArt2 = .nein`), selbst wenn ein Mitgliedstaat sein nationales
+       Recht nach ErwG 18 freiwillig ausdehnt.
     3. Kollektive Rechtsdurchsetzung isolierter EAA-Verstöße stützt sich unionsrechtlich daher
        allein auf EAA Art. 29 Abs. 2 Buchst. b (die das Einverständnis des Beschwerdeführers
        voraussetzt!) — anders als bei parallelen Verstößen gegen in Anhang I gelistete Rechtsakte
        (z. B. Warenkauf Nr. `(66)`, Bahn-VO Nr. `(18)` ab `20230607`, Bus-VO Nr. `(38)`,
-       Schiff-VO Nr. `(35)`, Flug-VO Nr. `(13)`). -/
+       Schiff-VO Nr. `(35)`, Flug-VO Nr. `(13)` — innerhalb Leans bewiesen). -/
 theorem bruecke_eaa_art29_vs_verbandsklagen_anhangI (stichtag : DatumZahl)
     (hAb20230607 : stichtag ≥ 20230607) :
     EuLawLean.Verbandsklagen.anhangIStatusFormalisiert stichtag .warenkauf_2019_771 =
@@ -512,37 +550,61 @@ theorem bruecke_eaa_art29_vs_verbandsklagen_anhangI (stichtag : DatumZahl)
     EuLawLean.Verbandsklagen.stichtagBahnUmleitung
   simp [hAb20230607]
 
-/-- **Cross-Act-Brücke 2a (EAA Art. 2 Abs. 2 Buchst. c, Art. 3 Nr. 33, Art. 4 Abs. 3 vs.
+/-- **Cross-Act-Brücke 2a (EAA Art. 2 Abs. 2 Buchst. c & f, Art. 3 Nr. 33, Art. 4 Abs. 3, Art. 5 vs.
     Bahnfahrgastrechte VO (EU) 2021/782):**
-    Spannungsverhältnis im **Stadt-, Vorort- und Regionalbahnverkehr**:
-    * Unter **VO (EU) 2021/782** (`EuLawLean.Bahn.voAnwendbar`) gehört Art. 22 (PRM-Informationen
-      „auch in barrierefreien Formaten gemäß den Bestimmungen … der Richtlinie (EU) 2019/882“) zum
-      **unabdingbaren Kernbestand** nach Art. 2 Abs. 8 UAbs. 1 — gilt also auch im Stadt-, Vorort-
-      und Regionalverkehr zwingend (`.ja`), selbst bei umfassender nationaler Ausnahmeerklärung!
-    * Unter der **EAA** selbst (Art. 2 Abs. 2 Buchst. c, Art. 4 Abs. 3 UAbs. 1, ausdrücklich in
-      ErwG 31 Satz 3 VO (EU) 2021/782 bestätigt) ist derselbe Stadt-, Vorort- und Regionalverkehr
-      jedoch für Websites und Echtzeit-Reiseinformationen **ausgenommen** und allein auf
-      interaktive Selbstbedienungsterminals (Ziff. v, Anhang I Abschnitt IV Buchst. d) beschränkt! -/
+    * **Verweisungs- und Umleitungshinweis (Aufhebung VO (EG) Nr. 1371/2007):** EAA Art. 3 Nr. 33
+      und Art. 5 verweisen im unnovellierten Richtlinientext weiterhin statisch auf die zum
+      7. Juni 2023 aufgehobene **VO (EG) Nr. 1371/2007**. Diese Brücke nutzt **VO (EU) 2021/782**
+      über deren Umleitungsklausel in Art. 40 Abs. 2; dabei ist zu beachten, dass **Anhang IV
+      (Entsprechungstabelle) der VO (EU) 2021/782 dem alten Art. 2 Abs. 2 VO (EG) Nr. 1371/2007
+      keine Entsprechung (`—`) zuordnet** (nur alt Art. 2 Abs. 1 → neu Art. 2 Abs. 1).
+    * **Spannungsverhältnis im Stadt-, Vorort- und Regionalbahnverkehr:**
+      1. Unter **VO (EU) 2021/782** (`EuLawLean.Bahn.voAnwendbar`) gehört Art. 22 (PRM-Informationen
+         „auch in barrierefreien Formaten gemäß den Bestimmungen … der Richtlinie (EU) 2019/882“)
+         zum **unabdingbaren Kernbestand** nach Art. 2 Abs. 8 UAbs. 1 — gilt also auch im Stadt-,
+         Vorort- und Regionalverkehr zwingend (`.ja`), selbst bei umfassender nationaler
+         Ausnahmeerklärung!
+      2. Unter der **EAA** selbst (Art. 2 Abs. 2 Buchst. c, Art. 4 Abs. 3 UAbs. 1, vgl. ErwG 31
+         Satz 3 VO (EU) 2021/782) sind **reine Informations-Websites** (`.website false`) im
+         Stadt-, Vorort- und Regionalbahnverkehr unter **beiden** Lesarten ausgenommen (`false`),
+         während interaktive Selbstbedienungsterminals (Ziff. v) allein Anhang I Abschnitt IV
+         Buchst. d unterfallen — und bei einer **Online-Ticket-Website** (`.website true`) die
+         Lesarten-Divergenz zwischen `.spezialitaetArt2Abs2c` (`false`) und
+         `.kumulativECommerceErwg35_43` (`true`, Art. 2 Abs. 2 Buchst. f i. V. m. ErwG 35 & 43,
+         Abschnitte III und IV) greift! -/
 theorem bruecke_eaa_vs_bahn_nahverkehr_kernbestand (stichtag : DatumZahl)
     (hAb20250628 : stichtag ≥ stichtagGeltung) :
-    let gross : UnternehmensKennzahlen := ⟨500, 100000000, 100000000⟩
+    let gross : UnternehmensKennzahlen := ⟨500, 100000000, 100000000, none⟩
     EuLawLean.Bahn.voAnwendbar stichtag true .stadtOderVorortverkehr
       .kernbestandArt2Abs8UAbs1 (some true) (some false) none = .ja ∧
     EuLawLean.Bahn.voAnwendbar stichtag true .regionalverkehr
       .kernbestandArt2Abs8UAbs1 (some true) (some false) none = .ja ∧
-    dienstleistungSachlichErfasstArt2Abs2 (.personenbefoerderung .schiene true .website) = false ∧
-    dienstleistungSachlichErfasstArt2Abs2
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
+      (.personenbefoerderung .schiene true (.website false)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43
+      (.personenbefoerderung .schiene true (.website false)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
+      (.personenbefoerderung .schiene true (.website true)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43
+      (.personenbefoerderung .schiene true (.website true)) = true ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
       (.personenbefoerderung .schiene true (.interaktivesSelbstbedienungsterminal true false)) = true ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung
       (.personenbefoerderung .schiene true (.interaktivesSelbstbedienungsterminal true false)) gross =
       ⟨false, false, false, true, false⟩ ∧
-    anhangIPflichtFuerDienstleistungArt4Abs3
-      (.personenbefoerderung .schiene false .website) gross =
+    anhangIPflichtFuerDienstleistungArt4Abs3 .kumulativECommerceErwg35_43
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .schiene true (.website true)) gross =
+      ⟨false, false, true, true, false⟩ ∧
+    anhangIPflichtFuerDienstleistungArt4Abs3 .spezialitaetArt2Abs2c
+      .erwg53Empfehlung2003_361Zurechnung
+      (.personenbefoerderung .schiene false (.website false)) gross =
       ⟨false, false, true, true, false⟩ := by
   have hBahn : stichtag ≥ 20230607 :=
     Nat.le_trans (show (20230607 : Nat) ≤ 20250628 by decide) hAb20250628
   have hNotLt : ¬ (stichtag < 20230607) := Nat.not_lt.mpr hBahn
-  refine ⟨?_, ?_, by decide, by decide, by decide, by decide⟩
+  refine ⟨?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
   · unfold EuLawLean.Bahn.voAnwendbar; simp [hNotLt]
   · unfold EuLawLean.Bahn.voAnwendbar; simp [hNotLt]
 
@@ -555,12 +617,16 @@ def busSchutzumfangErfasstNachEAAArt3Nr32 : EuLawLean.BusSchiff.Bus.Schutzumfang
   | .vollstaendig | .kernrechteUnter250km => true
   | .gelegenheitsverkehr | .nichtAnwendbar => false
 
-/-- **Cross-Act-Brücke 2b (EAA Art. 3 Nr. 32 vs. Bus-Fahrgastrechte-VO (EU) Nr. 181/2011):**
+/-- **Cross-Act-Brücke 2b (EAA Art. 3 Nr. 32 & Art. 2 Abs. 2 Buchst. c/f vs. Bus-Fahrgastrechte-VO
+    (EU) Nr. 181/2011):**
     Beweist mittels `EuLawLean.BusSchiff.Bus.schutzumfang`, dass Linienbusverkehr sowohl ab 250 km
     als auch unter 250 km unter EAA Art. 3 Nr. 32 fällt, **Gelegenheitsverkehr** (Art. 2 Abs. 3
-    VO (EU) Nr. 181/2011) jedoch ausgeschlossen bleibt — während ein Stadt- oder Regionalbus
-    unter 250 km trotz Erfassung durch Art. 3 Nr. 32 wegen Art. 2 Abs. 2 Buchst. c und Art. 3
-    Nr. 35–36 auf Selbstbedienungsterminals (Ziff. v) beschränkt wird. -/
+    VO (EU) Nr. 181/2011) jedoch ausgeschlossen bleibt — während bei einem Stadt- oder Regionalbus
+    unter 250 km reine Informations-Websites (`.website false`) unter beiden Lesarten ausgenommen
+    sind, Selbstbedienungsterminals (Ziff. v) stets erfasst bleiben und Online-Ticket-Shops
+    (`.website true` / `.mobilDienstOderApp true`) zwischen `.spezialitaetArt2Abs2c` (`false`) und
+    `.kumulativECommerceErwg35_43` (`true`, Art. 2 Abs. 2 Buchst. f i. V. m. ErwG 35 & 43)
+    divergieren. -/
 theorem bruecke_eaa_vs_bus_linien_vs_gelegenheitsverkehr :
     let uFern := EuLawLean.BusSchiff.Bus.schutzumfang 20250701 true false (.linienverkehr 300)
     let uKurz := EuLawLean.BusSchiff.Bus.schutzumfang 20250701 true false (.linienverkehr 80)
@@ -568,9 +634,17 @@ theorem bruecke_eaa_vs_bus_linien_vs_gelegenheitsverkehr :
     busSchutzumfangErfasstNachEAAArt3Nr32 uFern = true ∧
     busSchutzumfangErfasstNachEAAArt3Nr32 uKurz = true ∧
     busSchutzumfangErfasstNachEAAArt3Nr32 uGel = false ∧
-    dienstleistungSachlichErfasstArt2Abs2 (.personenbefoerderung .bus false .website) = true ∧
-    dienstleistungSachlichErfasstArt2Abs2 (.personenbefoerderung .bus true .website) = false ∧
-    dienstleistungSachlichErfasstArt2Abs2
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
+      (.personenbefoerderung .bus false (.website false)) = true ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
+      (.personenbefoerderung .bus true (.website false)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43
+      (.personenbefoerderung .bus true (.website false)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
+      (.personenbefoerderung .bus true (.website true)) = false ∧
+    dienstleistungSachlichErfasstArt2Abs2 .kumulativECommerceErwg35_43
+      (.personenbefoerderung .bus true (.website true)) = true ∧
+    dienstleistungSachlichErfasstArt2Abs2 .spezialitaetArt2Abs2c
       (.personenbefoerderung .bus true (.interaktivesSelbstbedienungsterminal true false)) = true := by
   decide
 
@@ -589,9 +663,9 @@ def schiffSchutzumfangErfasstNachEAAArt3Nr34 : EuLawLean.BusSchiff.Schiff.Schutz
     2. **Systembruch gegenüber Bus und Bahn (Art. 3 Nr. 35–36):** Da die Nahverkehrsdefinitionen
        des Art. 3 Nr. 35–36 abschließend nur „Eisenbahn, Bus, U-Bahn, Straßenbahn und Trolleybus“
        nennen, greift die Stadt-, Vorort- und Regionalverkehrs-Ausnahme **nicht** für
-       Personenfähren im Stadt- oder Regionalverkehr — deren Websites, Apps und elektronische
-       Tickets bleiben voll von der EAA erfasst! -/
-theorem bruecke_eaa_vs_schiff_keine_nahverkehrsausnahme :
+       Personenfähren im Stadt- oder Regionalverkehr — selbst reine Informations-Websites und
+       elektronische Tickets bleiben unabhängig von der E-Commerce-Lesart voll von der EAA erfasst! -/
+theorem bruecke_eaa_vs_schiff_keine_nahverkehrsausnahme (lesart : LesartNahverkehrVsECommerce) :
     let faehreGross : EuLawLean.BusSchiff.Schiff.SchiffMerkmale :=
       ⟨120, 6, 2000, false, false⟩
     let kleinboot : EuLawLean.BusSchiff.Schiff.SchiffMerkmale :=
@@ -603,30 +677,67 @@ theorem bruecke_eaa_vs_schiff_keine_nahverkehrsausnahme :
     schiffSchutzumfangErfasstNachEAAArt3Nr34 uFaehre = .ja ∧
     schiffSchutzumfangErfasstNachEAAArt3Nr34 uKlein = .nein ∧
     verkehrstraegerFaelltUnterNahverkehrsdefinitionArt3Nr35_36 .schiff = false ∧
-    dienstleistungSachlichErfasstArt2Abs2 (.personenbefoerderung .schiff true .website) = true ∧
-    dienstleistungSachlichErfasstArt2Abs2
-      (.personenbefoerderung .schiff true .elektronischesTicketOderTicketdienst) = true := by
-  decide
+    dienstleistungSachlichErfasstArt2Abs2 lesart
+      (.personenbefoerderung .schiff true (.website false)) = true ∧
+    dienstleistungSachlichErfasstArt2Abs2 lesart
+      (.personenbefoerderung .schiff true (.elektronischesTicketOderTicketdienst false)) = true := by
+  cases lesart <;> decide
 
-/-- Art. 3 Nr. 31 EAA: Räumliche Erfassung von Personenbeförderungsdiensten im Luftverkehr
-    (Anknüpfung an VO (EG) Nr. 1107/2006: Abflug, Ankunft oder Transit an einem EU-Flughafen;
-    einschl. Drittstaat → EU durch ein Luftfahrtunternehmen der Union). -/
+/-- Auslegungslesart zum räumlichen Anwendungsbereich von **Art. 3 Nr. 31 EAA** im Luftverkehr:
+    * Halbsatz 1 nennt pauschal Flüge, bei denen von einem EU-Flughafen „abgeflogen, auf einem
+      solchen angekommen oder ein solcher im Transit benutzt wird“ (angelehnt an Art. 1 Abs. 2
+      VO (EG) Nr. 1107/2006 für flughafenseitige Hilfen).
+    * Halbsatz 2 ergänzt „einschließlich Flüge ab einem in einem Drittland gelegenen Flughafen zu
+      einem im Hoheitsgebiet eines Mitgliedstaats gelegenen Flughafen, wenn diese Dienste von einem
+      Luftfahrtunternehmen der Union betrieben werden“ (angelehnt an Art. 1 Abs. 3 VO (EG)
+      Nr. 1107/2006 und **ErwG 37** Satz 3–4).
+    * Beide Halbsätze stehen bei Drittlandsabflügen zu einem EU-Flughafen durch ein
+      **Drittstaats-Luftfahrtunternehmen** (z. B. Istanbul–Frankfurt) in einem offenen
+      Auslegungsspannungsverhältnis! -/
+inductive LesartLuftverkehrArt3Nr31 where
+  /-- **Weite Wortlautlesart (Ankunftsklausel in Halbsatz 1):** Jeder Flug mit Ankunft auf einem
+      EU-Flughafen fällt bereits unter Halbsatz 1 (`.ja`), auch wenn er von einem
+      Drittstaats-Luftfahrtunternehmen betrieben wird; Halbsatz 2 („einschließlich …
+      Luftfahrtunternehmen der Union“) läuft damit bei Drittlandsabflügen leer. -/
+  | weiteAnkunftsklauselWortlaut
+  /-- **Systematische Lesart nach ErwG 37 und Art. 1 Abs. 3 VO (EG) Nr. 1107/2006:** Abflüge aus
+      einem Drittland zu einem EU-Flughafen fallen für den Luftverkehrsdienst nur dann unter die
+      EAA, wenn ein **Luftfahrtunternehmen der Union** den Dienst betreibt (`.gemeinschaft` → `.ja`,
+      `.ewrOderSchweiz` → `.offen`, `.drittstaat` → `.nein`, vorbehaltlich rein im Unionsgebiet
+      erbrachter Einzelelemente nach ErwG 37 Satz 2). Dadurch bleibt Halbsatz 2 („einschließlich“)
+      bei widerspruchsfreien Eingaben konstitutiv und erreichbar! -/
+  | systematischErwg37UndVO1107
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 31 EAA (i. V. m. ErwG 37 und VO (EG) Nr. 1107/2006): Räumliche Erfassung von
+    Personenbeförderungsdiensten im Luftverkehr.
+    * Abflug im Unionsgebiet (`.abflugInMitgliedstaat`): unter **beiden** Lesarten für sämtliche
+      Luftfahrtunternehmen (auch Drittstaats-Carrier) erfasst (`.ja`, ErwG 37 Satz 4).
+    * Abflug in EWR/Schweiz (`.abflugEwrOderSchweiz`): `.offen` (gesonderte Abkommen).
+    * Abflug im Drittland mit Ziel EU-Flughafen (`.drittstaatZuMitgliedstaat`):
+      - unter `.weiteAnkunftsklauselWortlaut`: stets `.ja` (Halbsatz 1);
+      - unter `.systematischErwg37UndVO1107`: erfasst nur bei Luftfahrtunternehmen der Union
+        (`.gemeinschaft` → `.ja`, `.ewrOderSchweiz` → `.offen`, `.drittstaat` → `.nein`).
+    * Drittland → Drittland (`.drittstaatZuDrittstaat`): erfasst genau bei **Transit** über einen
+      EU-Flughafen (`euFlughafenImTransitGenutzt = true` → `.ja`, sonst `.nein`). -/
 def luftverkehrRaeumlichErfasstEAAArt3Nr31
+    (lesart : LesartLuftverkehrArt3Nr31)
     (strecke : EuLawLean.Flug.Streckenart)
     (unternehmen : EuLawLean.Flug.LuftfahrtunternehmenHerkunft)
-    (euFlughafenBeiAnkunftOderTransitGenutzt : Bool) : Ergebnis :=
+    (euFlughafenImTransitGenutzt : Bool) : Ergebnis :=
   match strecke with
   | .abflugInMitgliedstaat => .ja
   | .abflugEwrOderSchweiz => .offen
   | .drittstaatZuMitgliedstaat =>
-    if euFlughafenBeiAnkunftOderTransitGenutzt then .ja
-    else
+    match lesart with
+    | .weiteAnkunftsklauselWortlaut => .ja
+    | .systematischErwg37UndVO1107 =>
       match unternehmen with
       | .gemeinschaft => .ja
       | .ewrOderSchweiz => .offen
       | .drittstaat => .nein
   | .drittstaatZuDrittstaat =>
-    if euFlughafenBeiAnkunftOderTransitGenutzt then .ja else .nein
+    if euFlughafenImTransitGenutzt then .ja else .nein
 
 /-- Art. 5 EAA: Konformitätsvermutung und Kumulationsregel im Verhältnis zu den
     Personenbeförderungs-Verordnungen (VO 261/2004, VO 1107/2006, VO 1371/2007 → VO 2021/782,
@@ -646,21 +757,68 @@ def verkehrsdienstKonformArt5
       (vonOption erfuelltZusaetzlicheEaaAnforderungen)
 
 /-- **Cross-Act-Brücke 2d (EAA Art. 3 Nr. 31 & Art. 5 vs. Fluggastrechte-VO (EG) Nr. 261/2004):**
-    1. Bei einem Flug aus einem Drittstaat zu einem EU-Flughafen durch ein
-       **Drittstaats-Luftfahrtunternehmen** greift `EuLawLean.Flug.territorialAnwendbar` **nicht**
-       (`.nein`), während EAA Art. 3 Nr. 31 wegen der Ankunft auf einem im Unionsgebiet gelegenen
-       Flughafen (VO (EG) Nr. 1107/2006) die im Unionsgebiet erbrachten Elemente sehr wohl erfasst
-       (`.ja`, vgl. auch ErwG 37)!
-    2. Nach EAA Art. 5 Satz 2 reicht die Erfüllung der bestehenden Fahrgastrechte-Verordnungen
+    1. **Keine pauschale räumliche Abweichung bei Drittlandsabflügen:** Unter der systematischen
+       ErwG-37- und VO-1107/2006-Lesart (`.systematischErwg37UndVO1107`) verläuft EAA Art. 3 Nr. 31
+       bei Abflügen aus einem Drittland zu einem EU-Flughafen **im Gleichlauf** mit Art. 3 Abs. 1
+       Buchst. b VO (EG) Nr. 261/2004: Luftfahrtunternehmen der Union sind erfasst (`.ja` —
+       Halbsatz 2 ist erreichbar und nicht vakuumhaft!), Drittstaats-Luftfahrtunternehmen hingegen
+       nicht (`.nein`). Eine Abweichung entsteht allein unter der weiten Wortlautlesart der
+       Ankunftsklausel (`.weiteAnkunftsklauselWortlaut` → `.ja`) sowie bei EU-Transit auf einer
+       Drittland–Drittland-Strecke (`.drittstaatZuDrittstaat` mit `euFlughafenImTransitGenutzt =
+       true`).
+    2. Bei Abflügen von einem EU-Flughafen erfassen sowohl VO (EG) Nr. 261/2004 als auch EAA
+       Art. 3 Nr. 31 unter beiden Lesarten auch Drittstaats-Luftfahrtunternehmen (`.ja`).
+    3. Nach EAA Art. 5 Satz 2 reicht die Erfüllung der bestehenden Fahrgastrechte-Verordnungen
        allein nicht aus, wenn die EAA weitergehende Barrierefreiheitsanforderungen stellt. -/
 theorem bruecke_eaa_vs_flug_territorial_und_art5 :
     EuLawLean.Flug.territorialAnwendbar .drittstaatZuMitgliedstaat .drittstaat (some false) = .nein ∧
-    luftverkehrRaeumlichErfasstEAAArt3Nr31 .drittstaatZuMitgliedstaat .drittstaat true = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .drittstaatZuMitgliedstaat .drittstaat false = .nein ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .weiteAnkunftsklauselWortlaut
+      .drittstaatZuMitgliedstaat .drittstaat false = .ja ∧
+    EuLawLean.Flug.territorialAnwendbar .drittstaatZuMitgliedstaat .gemeinschaft (some false) = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .drittstaatZuMitgliedstaat .gemeinschaft false = .ja ∧
     EuLawLean.Flug.territorialAnwendbar .abflugInMitgliedstaat .drittstaat none = .ja ∧
-    luftverkehrRaeumlichErfasstEAAArt3Nr31 .abflugInMitgliedstaat .drittstaat false = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .abflugInMitgliedstaat .drittstaat false = .ja ∧
+    EuLawLean.Flug.territorialAnwendbar .drittstaatZuDrittstaat .drittstaat none = .nein ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .drittstaatZuDrittstaat .drittstaat true = .ja ∧
     verkehrsdienstKonformArt5 (some true) false none = .ja ∧
     verkehrsdienstKonformArt5 (some true) true (some false) = .nein ∧
     verkehrsdienstKonformArt5 (some true) true none = .offen := by
+  decide
+
+/-- **Lesarten-Divergenz zu EAA Art. 3 Nr. 31 vs. ErwG 37 am konkreten Beispiel Istanbul–Frankfurt
+    (Auslösefall für Karte `915`):**
+    Fliegt ein **Drittstaats-Luftfahrtunternehmen** auf der Strecke **Istanbul → Frankfurt**
+    (`.drittstaatZuMitgliedstaat`, `.drittstaat`, kein EU-Transit), so divergieren die beiden
+    Lesarten von Art. 3 Nr. 31 unmittelbar:
+    1. Nach der **weiten Wortlautlesart der Ankunftsklausel** (`.weiteAnkunftsklauselWortlaut`,
+       Halbsatz 1 „auf einem solchen angekommen“) ist der Flug erfasst (`.ja`), womit Halbsatz 2
+       („einschließlich … Luftfahrtunternehmen der Union“) redundant wird.
+    2. Nach der **systematischen ErwG-37- und VO-1107/2006-Lesart** (`.systematischErwg37UndVO1107`)
+       ist der Flug **nicht** erfasst (`.nein`), genau wie unter VO (EG) Nr. 261/2004 — während
+       derselbe Flug Istanbul → Frankfurt bei einem **Luftfahrtunternehmen der Union**
+       (`.gemeinschaft`) unter **beiden** Lesarten erfasst ist (`.ja`), sodass Halbsatz 2
+       („einschließlich“) bei widerspruchsfreier Eingabe echt trägt!
+    3. Auf dem Rückflug **Frankfurt → Istanbul** (`.abflugInMitgliedstaat`) ist dasselbe
+       Drittstaats-Luftfahrtunternehmen unter **beiden** Lesarten erfasst (`.ja`). -/
+theorem art3Nr31_luftverkehr_istanbul_frankfurt_divergenz :
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .weiteAnkunftsklauselWortlaut
+      .drittstaatZuMitgliedstaat .drittstaat false = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .drittstaatZuMitgliedstaat .drittstaat false = .nein ∧
+    EuLawLean.Flug.territorialAnwendbar .drittstaatZuMitgliedstaat .drittstaat (some false) = .nein ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .weiteAnkunftsklauselWortlaut
+      .drittstaatZuMitgliedstaat .gemeinschaft false = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .drittstaatZuMitgliedstaat .gemeinschaft false = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .weiteAnkunftsklauselWortlaut
+      .abflugInMitgliedstaat .drittstaat false = .ja ∧
+    luftverkehrRaeumlichErfasstEAAArt3Nr31 .systematischErwg37UndVO1107
+      .abflugInMitgliedstaat .drittstaat false = .ja := by
   decide
 
 /-! ## 4. Beweise zu Marktüberwachung, Schutzklausel, formaler Nichtkonformität, Art. 29 und Art. 30 -/
