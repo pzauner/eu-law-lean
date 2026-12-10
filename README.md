@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **74 verifizierte Befunde** über alle 19 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 58 · `W1`: 13; `B1`: 63 Lean-bewiesen, `B2`: 11 quellentextbelegt), klassifiziert nach den Abnahmekriterien in [docs/BEFUNDE_KRITERIEN.md](docs/BEFUNDE_KRITERIEN.md):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **83 verifizierte Befunde** über alle 20 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 65 · `W1`: 15; `B1`: 70 Lean-bewiesen, `B2`: 13 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-066](BEFUNDE.md#eu-bef-066) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-075](BEFUNDE.md#eu-bef-075) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -41,8 +41,9 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **74 verifizierte Bef
 | Verbraucherrechte-RL 2011/83/EU | Konsolidierte Fassung 27. 9. 2026 (`02011L0083-20260927`) u. ABl. L 304/64 (`32011L0083`) | Art. 2–4, 6–11a, 13–18, 20, 22, 25 (Verbraucher & Dual-Use *Gruber*/*YYY*, Datenbezahlung, 50-EUR-Grenze, Finanzdienstleistungen & Button-Lösung, 14/30-Tage-Widerruf, Art. 11a Widerrufsfunktion, Art. 16a/16b, Rückabwicklung & Ausnahmen inkl. *slewo*, Lieferfrist, Gefahrübergang) |
 | Produkthaftungs-RL (EU) 2024/2853 | Konsolidierte Fassung 18. 11. 2024 inkl. C1 (`02024L2853-20241118`), ABl. L 2024/2853 (`32024L2853`) u. RL 85/374/EWG (`31985L0374`) | Art. 2–13, 15–18, 21–22 (Stichtag 8./9. 12. 2026 & Altprodukte bis 2036, Software/FOSS-Grenze, Sach- & Datenschäden, Fehlerhaftigkeit & Herstellerkontrolle, Haftungskaskade inkl. Drittlands-Direktversand & Plattform, Offenlegung & Beweisvermutungen, Entwicklungsrisiko & Art. 18, 3-/10-/25-Jahres-Fristen) |
 | Warenkaufrichtlinie (EU) 2019/771 | Konsolidierte Fassung ab 31. 7. 2026 (`02019L0771-20260731` inkl. R2R-RL (EU) 2024/1799) | Art. 1–18, 21, 24 (Anwendungsbereich, Waren mit digitalen Elementen, subjektive/objektive Vertragsmäßigkeit inkl. Reparierbarkeit & Aktualisierungspflicht, merkmalsbezogenes Art.-7-Abs.-5-Opt-out, 2-Jahres-Haftung & +12 Monate R2R-Verlängerung nach Art. 10 Abs. 2a/5a, Beweislastumkehr, Rügefrist, Abhilfehierarchie & Vorabinfo Art. 13 Abs. 2a, überholte Ersatzware, Preisminderung & Vertragsbeendigung, Haltbarkeitsgarantie, Rückgriff) |
+| Digitale-Inhalte-RL (EU) 2019/770 | Konsolidierte Fassung 22. 5. 2019 (`02019L0770-20190522` inkl. L 305/62) & Erstfassung ABl. L 136/1 (`32019L0770` für ErwG) | Art. 1–20, 22 (Verbraucher/Dual-Use, Geld & personenbezogene Daten, FOSS, Bereichsausnahmen & Sektorvorrang Art. 3 Abs. 7, Bereitstellung, subjektive/objektive Vertragsmäßigkeit inkl. Updates & merkmalsbezogenes Opt-out Art. 8 Abs. 5, Integration, 2-Jahres-/Fortlaufend-Haftung, Beweislast, 1-Cent-Hybrid-Stufensystem, Erstattungsfrist 14 Tage Art. 18 Abs. 1, Vertragsänderung Art. 19 mit 30-Tage-Beendigung, Rückgriff, zwingender Charakter) |
 
-Als Nächstes geplant: Brüssel-Ia-VO (`VO (EU) Nr. 1215/2012`), Cyber Resilience Act (`VO (EU) 2024/2847`), Warenkauf-RL (`RL (EU) 2019/771`) und Digitale-Inhalte-RL (`RL (EU) 2019/770`). Offene Pakete stehen als Draft-PRs oder
+Als Nächstes geplant: Brüssel-Ia-VO (`VO (EU) Nr. 1215/2012`) und Cyber Resilience Act (`VO (EU) 2024/2847`). Offene Pakete stehen als Draft-PRs oder
 Issues im Repo.
 
 ## Prüfungen
