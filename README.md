@@ -15,7 +15,7 @@ Contributions in German or English are welcome.
 |---|---|---|
 | eIDAS-VO (EU) Nr. 910/2014 | konsolidiert, 18. 10. 2024 | Art. 25 (Rechtswirkung elektronischer Signaturen) |
 | Gesetz über digitale Märkte (EU) 2022/1925 | ABl. L 265 vom 12. 10. 2022 | Quelle eingelesen |
-| Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Quelle eingelesen |
+| Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Art. 3, 4 bis 8, 11 bis 35, 37 bis 43 (Adressaten), 52, 74, 76, 92 (Anbieterstufen, Haftung, Schwellenwert und Benennung, Kleinunternehmen, Beschwerde, Sanktionsobergrenzen) |
 
 Als Nächstes geplant: eIDAS (Begriffe, Vertrauensdienste, EUDI-Wallet), DMA (Torwächter,
 Schwellenwerte, Pflichten), DSA (Anbieterstufen, sehr große Plattformen, Meldeverfahren),
