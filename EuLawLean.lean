@@ -43,3 +43,6 @@ import EuLawLean.AIAct.HochrisikoUndGPAI
 import EuLawLean.AIAct.TransparenzUndSanktionen
 import EuLawLean.BusSchiff.BusFahrgastrechte
 import EuLawLean.BusSchiff.SchiffFahrgastrechte
+import EuLawLean.DSGVO.FristenUndAuskunft
+import EuLawLean.DSGVO.Betroffenenrechte
+import EuLawLean.DSGVO.HaftungUndBussgeld
