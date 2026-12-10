@@ -38,3 +38,6 @@ import EuLawLean.Bahn.HilfeUndBeschwerde
 import EuLawLean.Pauschalreise.BegriffeUndGeltung
 import EuLawLean.Pauschalreise.PreisUndRuecktritt
 import EuLawLean.Pauschalreise.GewaehrleistungUndInsolvenz
+import EuLawLean.AIAct.GeltungUndVerbote
+import EuLawLean.AIAct.HochrisikoUndGPAI
+import EuLawLean.AIAct.TransparenzUndSanktionen
