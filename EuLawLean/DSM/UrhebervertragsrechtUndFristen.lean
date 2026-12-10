@@ -17,7 +17,7 @@ Fassungen und Zitierkonvention:
     **ErwG 81 DSM-RL** ausdrücklich in Bezug genommene Durchsetzung der zwingenden Vorschriften der
     Art. 19, 20 und 21 gegenüber der Wahl eines Drittstaatsrechts im reinen Unionsfall (Art. 3
     Abs. 4 VO (EG) Nr. 593/2008).
-  - **Quellentext-Abgrenzung zur Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`, B2-Beleg):**
+  - **Quellentext-Abgrenzung zur Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`):**
     RL (EU) 2019/790 ist in Anhang I der konsolidierten Verbandsklagen-RL (`02020L1828-20260802`)
     nicht aufgeführt (und Urheber/ausübende Künstler handeln regelmäßig nicht als Verbraucher
     i. S. d. Art. 3 Nr. 1 RL (EU) 2020/1828). Stattdessen schafft Art. 21 Satz 2 DSM-RL eine

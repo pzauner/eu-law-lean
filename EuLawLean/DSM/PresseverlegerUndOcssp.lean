@@ -49,9 +49,10 @@ Zentrale Text-, Sprach- und Systembefunde in diesem Modul:
 * **Sprach- und Textdetails in Art. 15 und Art. 17:**
   - In DE lautet Art. 15 Abs. 1 UAbs. 4 „sehr kurze **Auszüge**“, ErwG 58 dagegen „sehr kurze
     **Abschnitte**“ (EN einheitlich „very short extracts“, FR einheitlich „très courts extraits“).
-  - In Art. 17 Abs. 3 UAbs. 1 verweist DE auf „den in **diesem Artikel** festgelegten Bedingungen“,
-    während EN („laid down in **this Directive**“), FR („fixées par **la présente directive**“) und
-    IT auf die gesamte Richtlinie verweisen (ohne materielle Abweichung).
+  - In Art. 17 Abs. 3 UAbs. 1 verweisen DE, DA und FI auf „den in **diesem Artikel** festgelegten
+    Bedingungen“, während die übrigen 21 Sprachfassungen (u. a. EN „laid down in **this Directive**“,
+    FR „fixées par **la présente directive**“, IT) sowie DE-ErwG 65 auf die gesamte Richtlinie
+    verweisen (ohne materielle Abweichung).
   - Art. 17 Abs. 3 zitiert weiterhin den zum 17. 2. 2024 durch Art. 89 Abs. 1 DSA gestrichenen
     **Art. 14 Abs. 1 RL 2000/31/EG** — rechtlich aufgefangen durch Art. 89 Abs. 2 DSA (Umleitung
     auf Art. 6 Abs. 1 DSA) und Art. 2 Abs. 4 Buchst. b DSA (Unberührtheit der RL (EU) 2019/790).
@@ -68,7 +69,8 @@ Rechtsprechungsstand & Prüftermine:
   Presseverlagen ein Ausschließlichkeitsrecht mit weitem mitgliedstaatlichem Umsetzungsspielraum.
 * **`Prüftermin` zu Art. 15 (EuGH Rs. C-250/25 *Like Company*):** Anhängig; die Schlussanträge vom
   3. 11. 2026 ordnen RAG-Nutzungen von Presseveröffentlichungen als Online-Nutzung nach Art. 15
-  Abs. 1 ein (und das LLM-Training im Regelfall als TDM). Nach dem Urteil des EuGH ist die
+  Abs. 1 ein (empfehlen jedoch, die Fragen zum LLM-Training als unzulässig zu behandeln, und ordnen
+  das Training nur hilfsweise grundsätzlich Art. 4 zu). Nach dem Urteil des EuGH ist die
   Abgrenzung zu KI- und RAG-Nutzungen in Art. 15 erneut zu prüfen.
 
 Lesarten:
@@ -335,7 +337,7 @@ inductive LesartSehrKurzeAuszuegeArt15 where
   | teleologischErwg58Wirksamkeit
   /-- Enge Wortlaut- und Investitionsschutzlesart: Bei einem über bloße einzelne Wörter
       hinausgehenden Textauszug greift der Schutz, sofern nicht eindeutig ein harmloser
-      Minischnipsel vorliegt (`wirksamkeitNichtBeeintraechtigt = .ja` reicht nicht aus, wenn
+      Minischnipsel vorliegt (`beeintraechtigtWirksamkeitErwg58 = .nein` reicht nicht aus, wenn
       der Auszug eigenständigen Informationswert hat). -/
   | engWirksamkeitsSchutz
 deriving DecidableEq, Repr
@@ -866,8 +868,8 @@ theorem art17_6_sprachabweichung_10_mio_eur_und_beidseitige_grenzen :
 
 /-- **Konstruktiver Existenzzeuge für die Art.-17-Abs.-6-Sprachabweichung:** Es existiert ein
     OCSSP-Sachverhalt, bei dem dieselben Fakten unter dem inklusiven DE- und PL-Operativtext zur
-    Haftungsfreistellung (`.ja`) und unter dem strikten Operativtext der 21 übrigen Amtssprachen
-    (einschl. EN/FR und DE-ErwG 66) zur Haftung (`.nein`) führen. -/
+    Haftungsfreistellung (`.ja`) und unter dem strikten Operativtext der 22 übrigen Amtssprachen
+    (einschl. EN/FR/SK und DE-ErwG 66) zur Haftung (`.nein`) führen. -/
 theorem art17_6_sprachabweichung_existenzzeuge :
     ∃ l : OcsspHaftungsLageArt17,
       haftungsfreistellungArt17Abs4Bis6 .deWortlautNichtUebersteigt l = .ja ∧

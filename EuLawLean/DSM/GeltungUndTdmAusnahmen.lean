@@ -79,8 +79,9 @@ Rechtsprechungsstand & Prüftermine:
 * **`Prüftermin` zu Art. 4 Abs. 3 (BGH I ZR 281/25 & EuGH Rs. C-250/25 *Like Company*):**
   Die Revision gegen OLG Hamburg 5 U 104/24 ist beim BGH unter **I ZR 281/25** anhängig (mündliche
   Verhandlung am 3. 9. 2026; EuGH-Vorlage möglich). Beim EuGH ist zudem **Rs. C-250/25 (*Like
-  Company*)** anhängig (Schlussanträge vom 3. 11. 2026 ordnen LLM-Training im Regelfall als TDM nach
-  Art. 4 ein). Nach Entscheidung von BGH/EuGH sind `LesartOnlineOptOutArt4Abs3` und die Bewertung
+  Company*)** anhängig (die Schlussanträge vom 3. 11. 2026 empfehlen, die Vorlagefragen zum
+  LLM-Training als unzulässig zu behandeln, und ordnen das Training nur hilfsweise grundsätzlich
+  Art. 4 zu). Nach Entscheidung von BGH/EuGH sind `LesartOnlineOptOutArt4Abs3` und die Bewertung
   von Website-AGB erneut zu prüfen.
 
 Lesarten (und Textbefund-Kontrast):
@@ -1097,7 +1098,7 @@ theorem art2_5_6_cross_act_ecommerce_und_dsa_divergenz :
     istDienstDerInformationsgesellschaftArt2Nr5 onlineDienst = .ja ∧
     DSA.istOnlinePlattform DSA.sozialesNetzwerk = .ja ∧
     istOcsspArt2Nr6 videoPlattformOcssp = .ja ∧
-    -- DSA-Online-Plattform, aber KEIN OCSSP nach DSM Art. 2 Nr. 6 UAbs. 2:
+    -- Kein OCSSP nach DSM Art. 2 Nr. 6 UAbs. 2 (Negativliste: Marktplatz, FOSS, Enzyklopädie):
     istOcsspArt2Nr6 marktplatzOcssp = .nein ∧
     istOcsspArt2Nr6 fossPlattformOcssp = .nein ∧
     istOcsspArt2Nr6 enzyklopaedieOcssp = .nein ∧
