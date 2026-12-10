@@ -5,8 +5,9 @@ import EuLawLean.Grundlagen.Ergebnis
 # Fluggastrechte: Anwendungsbereich, Begriffe und Entfernungskategorien (VO (EG) Nr. 261/2004)
 
 Fassung: Amtsblatt der EU Nr. L 046 vom 17. 2. 2004, S. 1–8 (`32004R0261`, in Kraft seit
-17. Februar 2005 gemäß Art. 19; die erst ab Oktober 2027 geltende Änderungsfassung ist nicht
-Gegenstand dieses Pakets).
+17. Februar 2005 gemäß Art. 19; CELLAR-Abruf über `Accept: text/html`; Auszug aus der
+HTML-Manifestation; diese gibt ü an vier Stellen als ue wieder (amtliches PDF: ›Erfüllt‹);
+Zitate folgen dem Auszug).
 
 Modelliert:
 * Art. 1 Abs. 1: Mindestrechte bei Nichtbeförderung gegen den Willen, Annullierung und Verspätung.
@@ -15,23 +16,28 @@ Modelliert:
 * Art. 3 Abs. 1 Buchst. a und b: Räumlicher Anwendungsbereich (Abflug in einem Mitgliedstaat sowie
   Abflug aus einem Drittstaat zu einem Flughafen in einem Mitgliedstaat bei einem
   Luftfahrtunternehmen der Gemeinschaft, sofern keine Gegen- oder Ausgleichs- und
-  Unterstützungsleistungen im Drittstaat gewährt wurden).
+  Unterstützungsleistungen im Drittstaat gewährt wurden; Abflüge aus EWR-Staaten und der Schweiz
+  sowie EWR- oder Schweizer Luftfahrtunternehmen bleiben wegen der gesonderten völkerrechtlichen
+  Abkommen ehrlich `offen`).
 * Art. 3 Abs. 2 Buchst. a und b: Bestätigte Buchung und rechtzeitige Abfertigung (vorgegebene
   schriftlich mitgeteilte Zeit oder mangels Angabe spätestens 45 Minuten vor der veröffentlichten
   Abflugzeit; Ausnahme bei Annullierung nach Art. 5; Verlegung auf einen anderen Flug).
 * Art. 3 Abs. 3: Ausschluss kostenloser oder nicht öffentlich verfügbarer reduzierter Tarife mit
   Rückausnahme für Kundenbindungs- und andere Werbeprogramme.
 * Art. 3 Abs. 4: Beschränkung auf Motorluftfahrzeuge mit festen Tragflächen.
-* Art. 3 Abs. 5 und 6: Verpflichtung des ausführenden Luftfahrtunternehmens und Ausschluss bei
-  Annullierung einer Pauschalreise aus anderen Gründen als der Flugannullierung.
+* Art. 3 Abs. 6 Satz 2: Ausschluss bei Annullierung einer Pauschalreise aus anderen Gründen als der
+  Flugannullierung (Art. 3 Abs. 5 und Art. 3 Abs. 6 Satz 1 zitiert, ohne eigene Logik).
 * Art. 6 Abs. 1, Art. 7 Abs. 1, 2 und 4: Gemeinsame Entfernungskategorien nach der Methode der
   Großkreisentfernung (≤ 1500 km; innergemeinschaftlich > 1500 km bzw. sonstig > 1500 km bis
   3500 km; sonstig > 3500 km).
-* Art. 19: Inkrafttreten am 17. Februar 2005 und unmittelbare Geltung als Verordnung.
+* Art. 19 Satz 1: Inkrafttreten am 17. Februar 2005 (Art. 19 Satz 2 zur unmittelbaren Geltung
+  zitiert, ohne eigene Logik).
 
 Nicht modelliert:
 * Art. 1 Abs. 2 und 3 (Sonderregelung und Aussetzung für den Flughafen Gibraltar) sowie die
-  Ausdehnung auf EWR-Staaten und die Schweiz über völkerrechtliche Abkommen.
+  Einzelheiten der Ausdehnung auf EWR-Staaten (Norwegen, Island, Liechtenstein) und die Schweiz
+  über das EWR-Abkommen bzw. das Luftverkehrsabkommen EU–Schweiz (führen in `territorialAnwendbar`
+  ehrlich zu `Ergebnis.offen`).
 * Tatsächliche Berechnung der Großkreisentfernung nach geographischen Koordinaten (die
   Großkreisentfernung in Kilometern wird als Parameter übergeben) sowie Sonderfragen bei
   zusammengesetzten Anschlussflügen nach Art. 2 Buchst. h und Art. 7 Abs. 1 Satz 2.
@@ -158,14 +164,32 @@ def entfernungskategorie (grosskreisKm : Nat) (innergemeinschaftlich : Bool) :
 
 /-- Geographische Lage von Abflug- und Zielflughafen nach Art. 3 Abs. 1. -/
 inductive Streckenart where
-  /-- Abflug auf einem Flughafen im Gebiet eines Mitgliedstaats, das dem Vertrag unterliegt
+  /-- Abflug auf einem Flughafen im Gebiet eines EU-Mitgliedstaats, das dem Vertrag unterliegt
       (Art. 3 Abs. 1 Buchst. a). -/
   | abflugInMitgliedstaat
-  /-- Abflug in einem Drittstaat zu einem Flughafen im Gebiet eines Mitgliedstaats
-      (Art. 3 Abs. 1 Buchst. b). -/
+  /-- Abflug in einem EWR-Staat (Norwegen, Island, Liechtenstein) oder der Schweiz
+      (völkerrechtliche Ausdehnung über EWR- oder Schweiz-Abkommen hier nicht modelliert → `offen`). -/
+  | abflugEwrOderSchweiz
+  /-- Abflug in einem echten Drittstaat (außerhalb EU/EWR/Schweiz) zu einem Flughafen im Gebiet
+      eines EU-Mitgliedstaats (Art. 3 Abs. 1 Buchst. b). -/
   | drittstaatZuMitgliedstaat
-  /-- Abflug und Ziel liegen beide in Drittstaaten (nicht von Art. 3 Abs. 1 erfasst). -/
+  /-- Abflug und Ziel liegen beide in echten Drittstaaten außerhalb EU/EWR/Schweiz
+      (nicht von Art. 3 Abs. 1 erfasst). -/
   | drittstaatZuDrittstaat
+deriving DecidableEq, Repr
+
+/-- Herkunft der Betriebsgenehmigung des ausführenden Luftfahrtunternehmens im Hinblick auf
+    Art. 2 Buchst. c und Art. 3 Abs. 1 Buchst. b. -/
+inductive LuftfahrtunternehmenHerkunft where
+  /-- Luftfahrtunternehmen der Gemeinschaft mit Betriebsgenehmigung eines EU-Mitgliedstaats
+      (Art. 2 Buchst. c). -/
+  | gemeinschaft
+  /-- Luftfahrtunternehmen mit Betriebsgenehmigung eines EWR-Staats (Norwegen, Island,
+      Liechtenstein) oder der Schweiz (Ausdehnung über EWR- oder Schweiz-Abkommen nicht modelliert
+      → `offen`). -/
+  | ewrOderSchweiz
+  /-- Luftfahrtunternehmen eines echten Drittstaats außerhalb EU/EWR/Schweiz. -/
+  | drittstaat
 deriving DecidableEq, Repr
 
 /-- Erfüllung der Abfertigungsbedingung nach Art. 3 Abs. 2 Buchst. a. -/
@@ -196,8 +220,9 @@ structure Anwendungsfall where
   datum : DatumZahl
   /-- Geographische Streckenart nach Art. 3 Abs. 1. -/
   strecke : Streckenart
-  /-- Ausführendes Luftfahrtunternehmen ist Luftfahrtunternehmen der Gemeinschaft (Art. 2 Buchst. c). -/
-  gemeinschaftsLuftfahrtunternehmen : Bool
+  /-- Herkunft der Betriebsgenehmigung des ausführenden Luftfahrtunternehmens
+      (EU-Mitgliedstaat nach Art. 2 Buchst. c, EWR/Schweiz oder echter Drittstaat). -/
+  unternehmen : LuftfahrtunternehmenHerkunft
   /-- Bei Drittstaatsabflug (Art. 3 Abs. 1 Buchst. b): Hat der Fluggast im Drittstaat Gegen- oder
       Ausgleichs- und Unterstützungsleistungen erhalten? (`none`, wenn ungeklärt). -/
   drittstaatsLeistungenErhalten : Option Bool
@@ -207,7 +232,8 @@ structure Anwendungsfall where
   istAnnullierung : Bool
   /-- Angaben zur Abfertigung (Art. 3 Abs. 2 Buchst. a). -/
   abfertigung : Abfertigung
-  /-- Verlegung von einem gebuchten auf einen anderen Flug (Art. 3 Abs. 2 Buchst. b). -/
+  /-- Verlegung von einem ursprünglichen Flug, für den eine bestätigte Buchung bestand, auf einen
+      anderen Flug (Art. 3 Abs. 2 Buchst. b). -/
   aufAnderenFlugVerlegt : Bool
   /-- Tarifart des Flugscheins (Art. 3 Abs. 3). -/
   tarif : Tarifart
@@ -222,28 +248,41 @@ def zeitlichAnwendbar (datum : DatumZahl) : Bool :=
   datum ≥ 20050217
 
 /-- Art. 3 Abs. 1: Räumlicher Anwendungsbereich.
-    * Abflug in einem Mitgliedstaat (Buchst. a): gilt unabhängig von der Herkunft des
+    * Abflug in einem EU-Mitgliedstaat (Buchst. a): gilt unabhängig von der Herkunft des
       Luftfahrtunternehmens (`ja`).
-    * Abflug im Drittstaat zu einem Flughafen in einem Mitgliedstaat (Buchst. b): gilt nur bei
-      einem Luftfahrtunternehmen der Gemeinschaft und nur, wenn im Drittstaat keine Gegen- oder
-      Ausgleichs- und Unterstützungsleistungen erhalten wurden (`some false` → `ja`,
-      `some true` → `nein`, `none` → `offen`).
-    * Drittstaat zu Drittstaat: nicht erfasst (`nein`). -/
-def territorialAnwendbar (strecke : Streckenart) (gemeinschaftsLuftfahrtunternehmen : Bool)
+    * Abflug in einem EWR-Staat (Norwegen, Island, Liechtenstein) oder der Schweiz: völkerrechtliche
+      Ausdehnung (EWR-Abkommen bzw. Luftverkehrsabkommen EU–Schweiz) nicht modelliert (`offen`).
+    * Abflug in einem echten Drittstaat (außerhalb EU/EWR/Schweiz) zu einem Flughafen in einem
+      EU-Mitgliedstaat (Buchst. b):
+      - bei einem Luftfahrtunternehmen der Gemeinschaft: gilt, wenn im Drittstaat keine Gegen- oder
+        Ausgleichs- und Unterstützungsleistungen erhalten wurden (`some false` → `ja`,
+        `some true` → `nein`, `none` → `offen`);
+      - bei einem EWR- oder Schweizer Luftfahrtunternehmen: `offen`;
+      - bei einem echten Drittstaatsunternehmen: nicht erfasst (`nein`).
+    * Echter Drittstaat (außerhalb EU/EWR/Schweiz) zu echtem Drittstaat: nicht erfasst (`nein`). -/
+def territorialAnwendbar (strecke : Streckenart) (unternehmen : LuftfahrtunternehmenHerkunft)
     (drittstaatsLeistungenErhalten : Option Bool) : Ergebnis :=
   match strecke with
   | .abflugInMitgliedstaat => .ja
+  | .abflugEwrOderSchweiz => .offen
   | .drittstaatZuDrittstaat => .nein
   | .drittstaatZuMitgliedstaat =>
-    if !gemeinschaftsLuftfahrtunternehmen then .nein
-    else match drittstaatsLeistungenErhalten with
+    match unternehmen with
+    | .drittstaat => .nein
+    | .ewrOderSchweiz => .offen
+    | .gemeinschaft =>
+      match drittstaatsLeistungenErhalten with
       | some true => .nein
       | some false => .ja
       | none => .offen
 
 /-- Art. 3 Abs. 2 Buchst. a und b: Bedingung der bestätigten Buchung und rechtzeitigen Abfertigung
     (spätestens 45 Minuten vor der veröffentlichten Abflugzeit, falls keine Zeit angegeben wurde;
-    ausgenommen Annullierung nach Art. 5; alternativ Verlegung auf einen anderen Flug). -/
+    ausgenommen Annullierung nach Art. 5; alternativ Verlegung auf einen anderen Flug).
+    Hinweis zu `aufAnderenFlugVerlegt` (Art. 3 Abs. 2 Buchst. b): Eine Verlegung setzt nach dem
+    Normtext eine bestätigte Buchung für den ursprünglichen Flug voraus, von dem der Fluggast
+    verlegt wurde; `bestaetigteBuchung` bezieht sich demgegenüber auf den betreffenden Flug nach
+    Buchst. a. -/
 def buchungUndAbfertigungErfuellt (bestaetigteBuchung istAnnullierung aufAnderenFlugVerlegt : Bool)
     (abfertigung : Abfertigung) : Bool :=
   if aufAnderenFlugVerlegt then true
@@ -270,7 +309,7 @@ def imAnwendungsbereich (f : Anwendungsfall) : Ergebnis :=
   else if !tarifErfasst f.tarif then .nein
   else if !buchungUndAbfertigungErfuellt f.bestaetigteBuchung f.istAnnullierung
       f.aufAnderenFlugVerlegt f.abfertigung then .nein
-  else territorialAnwendbar f.strecke f.gemeinschaftsLuftfahrtunternehmen
+  else territorialAnwendbar f.strecke f.unternehmen
       f.drittstaatsLeistungenErhalten
 
 -- Beispiele und Grenzfälle --
@@ -279,7 +318,7 @@ def imAnwendungsbereich (f : Anwendungsfall) : Ergebnis :=
 def beispielEuAbflug : Anwendungsfall where
   datum := 20250615
   strecke := .abflugInMitgliedstaat
-  gemeinschaftsLuftfahrtunternehmen := false
+  unternehmen := .drittstaat
   drittstaatsLeistungenErhalten := none
   bestaetigteBuchung := true
   istAnnullierung := false
@@ -320,14 +359,21 @@ theorem checkin_45_minuten_grenzen :
     buchungUndAbfertigungErfuellt false false true .angegebeneZeitVersaeumt = true := by
   decide
 
-theorem territorial_alle_faelle :
-    territorialAnwendbar .abflugInMitgliedstaat false none = .ja ∧
-    territorialAnwendbar .drittstaatZuMitgliedstaat true (some false) = .ja ∧
-    territorialAnwendbar .drittstaatZuMitgliedstaat true (some true) = .nein ∧
-    territorialAnwendbar .drittstaatZuMitgliedstaat true none = .offen ∧
-    territorialAnwendbar .drittstaatZuMitgliedstaat false (some false) = .nein ∧
-    territorialAnwendbar .drittstaatZuDrittstaat true (some false) = .nein := by
+-- Definitionssätze zu Art. 3 Abs. 1 --
+
+theorem territorial_alle_faelle_definition :
+    territorialAnwendbar .abflugInMitgliedstaat .drittstaat none = .ja ∧
+    territorialAnwendbar .abflugEwrOderSchweiz .drittstaat none = .offen ∧
+    territorialAnwendbar .abflugEwrOderSchweiz .ewrOderSchweiz none = .offen ∧
+    territorialAnwendbar .drittstaatZuMitgliedstaat .gemeinschaft (some false) = .ja ∧
+    territorialAnwendbar .drittstaatZuMitgliedstaat .gemeinschaft (some true) = .nein ∧
+    territorialAnwendbar .drittstaatZuMitgliedstaat .gemeinschaft none = .offen ∧
+    territorialAnwendbar .drittstaatZuMitgliedstaat .ewrOderSchweiz (some false) = .offen ∧
+    territorialAnwendbar .drittstaatZuMitgliedstaat .drittstaat (some false) = .nein ∧
+    territorialAnwendbar .drittstaatZuDrittstaat .gemeinschaft (some false) = .nein := by
   decide
+
+-- Gesamtprüfung und Struktursätze --
 
 theorem anwendungsbereich_beispiele_und_ausschluesse :
     imAnwendungsbereich beispielEuAbflug = .ja ∧
@@ -341,23 +387,31 @@ theorem anwendungsbereich_beispiele_und_ausschluesse :
     imAnwendungsbereich { beispielEuAbflug with
       pauschalreiseAnderweitigAnnulliert := true } = .nein ∧
     imAnwendungsbereich { beispielEuAbflug with
+      strecke := .abflugEwrOderSchweiz } = .offen ∧
+    imAnwendungsbereich { beispielEuAbflug with
       strecke := .drittstaatZuMitgliedstaat,
-      gemeinschaftsLuftfahrtunternehmen := true,
+      unternehmen := .gemeinschaft,
       drittstaatsLeistungenErhalten := some false } = .ja ∧
     imAnwendungsbereich { beispielEuAbflug with
       strecke := .drittstaatZuMitgliedstaat,
-      gemeinschaftsLuftfahrtunternehmen := true,
+      unternehmen := .gemeinschaft,
       drittstaatsLeistungenErhalten := some true } = .nein ∧
     imAnwendungsbereich { beispielEuAbflug with
       strecke := .drittstaatZuMitgliedstaat,
-      gemeinschaftsLuftfahrtunternehmen := true,
+      unternehmen := .gemeinschaft,
       drittstaatsLeistungenErhalten := none } = .offen ∧
     imAnwendungsbereich { beispielEuAbflug with
       strecke := .drittstaatZuMitgliedstaat,
-      gemeinschaftsLuftfahrtunternehmen := false,
+      unternehmen := .ewrOderSchweiz,
+      drittstaatsLeistungenErhalten := some false } = .offen ∧
+    imAnwendungsbereich { beispielEuAbflug with
+      strecke := .drittstaatZuMitgliedstaat,
+      unternehmen := .drittstaat,
       drittstaatsLeistungenErhalten := some false } = .nein := by
   decide
 
+/-- Reine Drittstaatsflüge zwischen echten Drittstaaten (außerhalb EU, EWR und Schweiz) sind
+    unabhängig von den übrigen Merkmalen nicht von Art. 3 Abs. 1 erfasst. -/
 theorem drittstaat_zu_drittstaat_nie_erfasst (f : Anwendungsfall)
     (h : f.strecke = .drittstaatZuDrittstaat) :
     imAnwendungsbereich f = .nein := by

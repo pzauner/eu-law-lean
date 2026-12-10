@@ -44,7 +44,7 @@ namespace EuLawLean.Flug
 
 open EuLawLean
 
-def art7_1 : Zitat := zitat "32004R0261" "Art. 7 Abs. 1"
+def art7_1 : Zitat := zitat "32004R0261" "Art. 7 Abs. 1 Satz 1"
   "Wird auf diesen Artikel Bezug genommen, so erhalten die Fluggäste Ausgleichszahlungen in \
   folgender Höhe: a) 250 EUR bei allen Flügen über eine Entfernung von 1500 km oder weniger, \
   b) 400 EUR bei allen innergemeinschaftlichen Flügen über eine Entfernung von mehr als 1500 km \
@@ -218,7 +218,9 @@ def erstattungFristgerecht (tage : Nat) : Bool :=
 
 /-- Art. 8 Abs. 2: Besteht der Erstattungsanspruch nach Art. 8 Abs. 1 Buchst. a bei einer
     Pauschalreise? Er entfällt, sofern sich ein Erstattungsanspruch aus der Pauschalreiserichtlinie
-    ergibt (`some true` → `nein`, `some false` → `ja`, `none` → `offen`). -/
+    ergibt (`some true` → `nein`, `some false` → `ja`, `none` → `offen`).
+    Hinweis: Gemäß Art. 29 UAbs. 2 der Richtlinie (EU) 2015/2302 gelten Verweise auf die
+    aufgehobene Richtlinie 90/314/EWG als Verweise auf die Richtlinie (EU) 2015/2302. -/
 def erstattungPauschalreiseArt8_2 (erstattungAusPauschalreiseRL : Option Bool) : Ergebnis :=
   match erstattungAusPauschalreiseRL with
   | some true => .nein
@@ -282,17 +284,23 @@ def herabstufungErstattungCent (flugscheinpreisCent grosskreisKm : Nat)
 
 -- Art. 12 und Art. 15: Weiter gehender Schadensersatz und Unabdingbarkeit --
 
-/-- Art. 12 Abs. 1 und 2: Schließt die Verordnung einen weiter gehenden Schadensersatzanspruch aus?
-    * Ohne freiwilligen Verzicht (Abs. 1): Die Verordnung lässt weiter gehenden Schadensersatz
-      unberührt (Anrechnung der Ausgleichsleistung möglich); sein Bestehen richtet sich nach
-      sonstigem Recht (`offen`).
-    * Bei freiwilligem Verzicht nach Art. 4 Abs. 1 (Abs. 2): Abs. 1 gilt nicht, jedoch unbeschadet
-      des einzelstaatlichen Rechts (`offen`). -/
-def weitergehenderSchadensersatzArt12 (_freiwilligerVerzicht : Bool) : Ergebnis := .offen
+/-- Art. 12 Abs. 1 Satz 1 und Abs. 2: Schließt die Verordnung einen weiter gehenden
+    Schadensersatzanspruch aus?
+    * Ohne freiwilligen Verzicht (`false`, Art. 12 Abs. 1 Satz 1): Nein (`nein`) — die Verordnung
+      gilt unbeschadet eines weiter gehenden Schadensersatzanspruchs (ob ein solcher nach
+      sonstigem Recht besteht, regelt die Verordnung nicht).
+    * Bei freiwilligem Verzicht nach Art. 4 Abs. 1 (`true`, Art. 12 Abs. 2): Abs. 1 gilt nicht,
+      unbeschadet des einzelstaatlichen Rechts (`offen`). -/
+def weitergehenderSchadensersatzArt12 (freiwilligerVerzicht : Bool) : Ergebnis :=
+  if freiwilligerVerzicht then .offen else .nein
 
-/-- Art. 12 Abs. 1 Satz 2: Darf die nach der Verordnung gewährte Ausgleichsleistung auf einen
-    weiter gehenden Schadensersatzanspruch angerechnet werden? -/
-def anrechnungAufSchadensersatzZulaessigArt12_1 : Bool := true
+/-- Art. 12 Abs. 1 Satz 2 i. V. m. Abs. 2: Darf die nach der Verordnung gewährte
+    Ausgleichsleistung auf einen weiter gehenden Schadensersatzanspruch angerechnet werden?
+    * Ohne freiwilligen Verzicht (`false`, Art. 12 Abs. 1 Satz 2): Ja (`ja`).
+    * Bei freiwilligem Verzicht nach Art. 4 Abs. 1 (`true`, Art. 12 Abs. 2): Abs. 1 gilt nicht;
+      die Anrechenbarkeit richtet sich nach dem einzelstaatlichen Recht (`offen`). -/
+def anrechnungAufSchadensersatzZulaessigArt12_1 (freiwilligerVerzicht : Bool) : Ergebnis :=
+  if freiwilligerVerzicht then .offen else .ja
 
 /-- Art. 15 Abs. 1: Ist eine Bestimmung im Beförderungsvertrag zulässig, die Verpflichtungen
     gegenüber Fluggästen nach der Verordnung einschränkt oder ausschließt?
@@ -303,12 +311,19 @@ def vertragsklauselZulaessigArt15_1 (schraenktEinOderSchliesstAus : Bool) : Erge
   if schraenktEinOderSchliesstAus then .nein else .offen
 
 /-- Art. 15 Abs. 2: Bleibt der Fluggast berechtigt, eine zusätzliche Ausgleichsleistung gerichtlich
-    oder bei zuständigen Stellen geltend zu machen, wenn er aufgrund einer abweichenden/restriktiven
-    Klausel oder wegen fehlender ordnungsgemäßer Unterrichtung einer geringeren Ausgleichsleistung
-    zugestimmt hat? -/
+    oder bei zuständigen Stellen geltend zu machen, wenn eine abweichende/restriktive Bestimmung
+    angewandt oder er nicht ordnungsgemäß unterrichtet wurde, er einer geringeren Ausgleichsleistung
+    zugestimmt hat und dies aus diesem Grund (`kausal`) geschah?
+    * Alle drei Voraussetzungen einschließlich Kausalität (`some true`) erfüllt → `ja`.
+    * Fehlt eine Voraussetzung oder ist die Kausalität („aus diesem Grund“) verneint bzw. ungeklärt
+      (`some false` / `none`), greift Art. 15 Abs. 2 nicht unmittelbar (`offen`). -/
 def nachforderungZulaessigArt15_2 (restriktiveKlauselOderFehlendeUnterrichtung
-    geringererLeistungZugestimmt : Bool) : Ergebnis :=
-  if restriktiveKlauselOderFehlendeUnterrichtung && geringererLeistungZugestimmt then .ja
+    geringererLeistungZugestimmt : Bool) (kausal : Option Bool) : Ergebnis :=
+  if restriktiveKlauselOderFehlendeUnterrichtung && geringererLeistungZugestimmt then
+    match kausal with
+    | some true => .ja
+    | some false => .offen
+    | none => .offen
   else .offen
 
 -- Schwellen-, Grenz- und Struktursätze --
@@ -341,7 +356,29 @@ theorem kuerzung_ist_exakte_haelfte (k : Entfernungskategorie) (m : Nat)
   cases k <;> simp [ausgleichNachKuerzungEuro, kuerzungArt7_2Zulaessig,
     kuerzungsSchwelleMin, ausgleichBasisEuro] at h ⊢ <;> simp [h]
 
-theorem art7_3_zahlungsarten :
+theorem art8_und_art10_erstattungsfrist_grenzen :
+    erstattungFristgerecht 7 = true ∧
+    erstattungFristgerecht 8 = false := by
+  decide
+
+theorem art10_herabstufung_grenzen :
+    hoeherstufungAufschlagZulaessigArt10_1 = .nein ∧
+    herabstufungProzentArt10_2 1499 false false = 30 ∧
+    herabstufungProzentArt10_2 1500 false false = 30 ∧
+    herabstufungProzentArt10_2 1501 false false = 50 ∧
+    herabstufungProzentArt10_2 3500 false false = 50 ∧
+    herabstufungProzentArt10_2 3501 false false = 75 ∧
+    herabstufungProzentArt10_2 1501 true false = 50 ∧
+    herabstufungProzentArt10_2 3501 true false = 50 ∧
+    herabstufungProzentArt10_2 7000 true true = 75 ∧
+    herabstufungErstattungCent 100000 1500 false false = 30000 ∧
+    herabstufungErstattungCent 100000 2000 true false = 50000 ∧
+    herabstufungErstattungCent 100000 7000 true true = 75000 := by
+  decide
+
+-- Definitionssätze zu Art. 7 Abs. 3, Art. 8 Abs. 2–3, Art. 9, Art. 12 und Art. 15 --
+
+theorem art7_3_zahlungsarten_definition :
     zahlungsartZulaessigArt7_3 .barzahlung false = true ∧
     zahlungsartZulaessigArt7_3 .ueberweisung false = true ∧
     zahlungsartZulaessigArt7_3 .scheck false = true ∧
@@ -349,9 +386,7 @@ theorem art7_3_zahlungsarten :
     zahlungsartZulaessigArt7_3 .reisegutscheinOderDienstleistung true = true := by
   decide
 
-theorem art8_und_art9_grenzen :
-    erstattungFristgerecht 7 = true ∧
-    erstattungFristgerecht 8 = false ∧
+theorem art8_und_art9_folgen_definition :
     erstattungPauschalreiseArt8_2 (some true) = .nein ∧
     erstattungPauschalreiseArt8_2 (some false) = .ja ∧
     erstattungPauschalreiseArt8_2 none = .offen ∧
@@ -363,29 +398,18 @@ theorem art8_und_art9_grenzen :
     (betreuungsUmfangArt9 false true).hotelUndTransfer = true := by
   decide
 
-theorem art10_herabstufung_grenzen :
-    hoeherstufungAufschlagZulaessigArt10_1 = .nein ∧
-    herabstufungProzentArt10_2 1499 false false = 30 ∧
-    herabstufungProzentArt10_2 1500 false false = 30 ∧
-    herabstufungProzentArt10_2 1501 false false = 50 ∧
-    herabstufungProzentArt10_2 3500 false false = 50 ∧
-    herabstufungProzentArt10_2 3501 false false = 75 ∧
-    herabstufungProzentArt10_2 3501 true false = 50 ∧
-    herabstufungProzentArt10_2 7000 true true = 75 ∧
-    herabstufungErstattungCent 100000 1500 false false = 30000 ∧
-    herabstufungErstattungCent 100000 2000 true false = 50000 ∧
-    herabstufungErstattungCent 100000 7000 true true = 75000 := by
-  decide
-
-theorem art12_und_art15_unabdingbarkeit :
-    weitergehenderSchadensersatzArt12 false = .offen ∧
+theorem art12_und_art15_unabdingbarkeit_definition :
+    weitergehenderSchadensersatzArt12 false = .nein ∧
     weitergehenderSchadensersatzArt12 true = .offen ∧
-    anrechnungAufSchadensersatzZulaessigArt12_1 = true ∧
+    anrechnungAufSchadensersatzZulaessigArt12_1 false = .ja ∧
+    anrechnungAufSchadensersatzZulaessigArt12_1 true = .offen ∧
     vertragsklauselZulaessigArt15_1 true = .nein ∧
     vertragsklauselZulaessigArt15_1 false = .offen ∧
-    nachforderungZulaessigArt15_2 true true = .ja ∧
-    nachforderungZulaessigArt15_2 false true = .offen ∧
-    nachforderungZulaessigArt15_2 true false = .offen := by
+    nachforderungZulaessigArt15_2 true true (some true) = .ja ∧
+    nachforderungZulaessigArt15_2 true true (some false) = .offen ∧
+    nachforderungZulaessigArt15_2 true true none = .offen ∧
+    nachforderungZulaessigArt15_2 false true (some true) = .offen ∧
+    nachforderungZulaessigArt15_2 true false (some true) = .offen := by
   decide
 
 end EuLawLean.Flug
