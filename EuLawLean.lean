@@ -1,3 +1,6 @@
 import EuLawLean.Grundlagen.Quelle
 import EuLawLean.Grundlagen.Ergebnis
 import EuLawLean.eIDAS.Signaturwirkung
+import EuLawLean.PPWR.RecyclingUndStoffe
+import EuLawLean.PPWR.LeerraumUndFormate
+import EuLawLean.PPWR.WiederverwendungUndPfand
