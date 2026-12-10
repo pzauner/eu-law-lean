@@ -79,3 +79,6 @@ import EuLawLean.KlauselRL.UnverbindlichkeitUndSanktionen
 import EuLawLean.DORA.GeltungUndVerhaeltnismaessigkeit
 import EuLawLean.DORA.RisikoUndVorfallmeldung
 import EuLawLean.DORA.DrittparteienUndCTPP
+import EuLawLean.Verbraucherkredit.GeltungUndAusnahmen
+import EuLawLean.Verbraucherkredit.KreditwuerdigkeitUndWerbung
+import EuLawLean.Verbraucherkredit.WiderrufUndRueckzahlung
