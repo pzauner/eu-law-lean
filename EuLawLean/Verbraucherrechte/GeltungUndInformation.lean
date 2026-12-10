@@ -48,17 +48,27 @@ Modelliert:
   Zusatzentgelte (Art. 22) mit Erstattungsanspruch.
 
 Lesarten:
-* `LesartDualUse` zu Verträgen mit doppeltem Zweck (Art. 2 Nr. 1 vs. ErwG 17):
-  `LesartDualUse.wortlautStreng` folgt strikt dem Wortlaut des Art. 2 Nr. 1 („außerhalb ihrer
-  gewerblichen … Tätigkeit“), während `LesartDualUse.erwg17NichtUeberwiegend` ErwG 17 und der
-  EuGH-Linie (C-570/21) entsprechend die Verbrauchereigenschaft bejaht, wenn der gewerbliche Zweck
-  im Gesamtzusammenhang nicht überwiegt.
+* `LesartDualUse` zu Verträgen mit doppeltem Zweck (Dual-Use — Art. 2 Nr. 1 vs. ErwG 17):
+  `LesartDualUse.gruberGeringfuegig` bildet die strenge EuGH-Linie aus Rs. C-464/01 (*Gruber*,
+  zum EuGVÜ / heute Brüssel-Ia-VO (EU) Nr. 1215/2012 Art. 17) ab, wonach eine natürliche Person
+  bei gemischtem Zweck nur dann Verbraucher ist, wenn der gewerbliche Anteil ganz untergeordnet
+  bzw. geringfügig ist; `LesartDualUse.erwg17NichtUeberwiegend` bildet ErwG 17 der
+  Verbraucherrechte-RL und die EuGH-Linie aus Rs. C-570/21 (*YYY*) ab, wonach die
+  Verbrauchereigenschaft bereits erhalten bleibt, wenn der gewerbliche Zweck im Gesamtzusammenhang
+  nicht überwiegt.
 * `LesartBagatellStueckelung` zur 50-EUR-Grenze des Art. 3 Abs. 4 im Verhältnis zu ErwG 28:
   `LesartBagatellStueckelung.einzelvertrag` prüft allein die Gegenleistung des einzelnen Vertrags
   nach dem Wortlaut des Art. 3 Abs. 4; `LesartBagatellStueckelung.gesamtbetragErwg28` addiert
   gemäß ErwG 28 die Gesamtkosten gleichzeitig geschlossener, sachlich zusammenhängender Verträge.
 
 Nicht modelliert:
+* Art. 3 Abs. 1b UAbs. 2 bis 4 (auf eine erstmalige Finanzdienstleistungsvereinbarung folgende
+  aufeinanderfolgende/getrennte Vorgänge derselben Art sowie die Ein-Jahres-Zäsur bei Vorgängen
+  ohne erstmalige Rahmenvereinbarung).
+* Zeitlich gestaffelte Stückelungen zur Umgehung der 50-EUR-Bagatellgrenze (Art. 3 Abs. 4):
+  ErwG 28 erfasst ausdrücklich nur *gleichzeitig* geschlossene, sachlich zusammenhängende
+  Verträge; zeitlich gestaffelte Umgehungen richten sich nach allgemeinem nationalem Vertrags-
+  und Umgehungsrecht (Art. 3 Abs. 5).
 * Einzelkatalog der allgemeinen vorvertraglichen Informationspflichten nach Art. 5 (stationär),
   Art. 6 Abs. 1 Buchst. a bis v (Fernabsatz/AGV), Art. 6a (Online-Marktplätze), Art. 16a
   (Finanzdienstleistungen) sowie der harmonisierten Mitteilung/Kennzeichnung nach Art. 22a.
@@ -131,6 +141,12 @@ def art2_8_a : Zitat := zitat "02011L0083-20260927" "Art. 2 Nr. 8 Buchst. a"
   "der bei gleichzeitiger körperlicher Anwesenheit des Unternehmers und des Verbrauchers an einem \
   Ort geschlossen wird, der kein Geschäftsraum des Unternehmers ist;"
 
+def art2_8_c : Zitat := zitat "02011L0083-20260927" "Art. 2 Nr. 8 Buchst. c"
+  "der in den Geschäftsräumen des Unternehmers oder durch Fernkommunikationsmittel geschlossen \
+  wird, unmittelbar nachdem der Verbraucher an einem anderen Ort als den Geschäftsräumen des \
+  Unternehmers bei gleichzeitiger körperlicher Anwesenheit des Unternehmers und des Verbrauchers \
+  persönlich und individuell angesprochen wurde; oder"
+
 def art2_8_d : Zitat := zitat "02011L0083-20260927" "Art. 2 Nr. 8 Buchst. d"
   "der auf einem Ausflug geschlossen wird, der von dem Unternehmer in der Absicht oder mit dem \
   Ergebnis organisiert wurde, dass er für den Verkauf von Waren oder die Erbringung von \
@@ -165,7 +181,7 @@ def art3_1a : Zitat := zitat "02011L0083-20260927" "Art. 3 Abs. 1a"
   von vom Unternehmer einzuhaltenden rechtlichen Anforderungen verarbeitet werden, und der \
   Unternehmer diese Daten zu keinen anderen Zwecken verarbeitet."
 
-def art3_1b : Zitat := zitat "02011L0083-20260927" "Art. 3 Abs. 1b"
+def art3_1b : Zitat := zitat "02011L0083-20260927" "Art. 3 Abs. 1b UAbs. 1"
   "Für Fernabsatzverträge über die Erbringung von Finanzdienstleistungen, die zwischen einem \
   Unternehmer und einem Verbraucher geschlossen werden, gelten nur die Artikel 1 und 2, Artikel 3 \
   Absätze 2, 5 und 6, Artikel 4, Artikel 6a, Artikel 8 Absatz 6, Artikel 11a, die Artikel 16a bis \
@@ -241,7 +257,7 @@ def art18_1 : Zitat := zitat "02011L0083-20260927" "Art. 18 Abs. 1"
   Waren oder die Kontrolle über die Waren dem Verbraucher unverzüglich, jedoch nicht später als \
   dreißig Tage nach Vertragsabschluss, überträgt."
 
-def art18_2 : Zitat := zitat "02011L0083-20260927" "Art. 18 Abs. 2"
+def art18_2 : Zitat := zitat "02011L0083-20260927" "Art. 18 Abs. 2 UAbs. 1"
   "Ist der Unternehmer seiner Pflicht zur Lieferung der Waren zu dem mit dem Verbraucher \
   vereinbarten Zeitpunkt oder innerhalb der in Absatz 1 genannten Frist nicht nachgekommen, so \
   fordert ihn der Verbraucher auf, die Lieferung innerhalb einer den Umständen angemessenen \
@@ -284,22 +300,34 @@ inductive Rechtsform where
   | juristischePersonOeffentlich
 deriving DecidableEq, Repr
 
-/-- Zweckrichtung des Handelns einer natürlichen Person bei Vertragsschluss (inkl. Dual-Use nach
-    ErwG 17). -/
+/-- Zweckrichtung des Handelns einer natürlichen Person bei Vertragsschluss (inkl.
+    Dual-Use-Abstufung nach EuGH Rs. C-464/01 *Gruber* vs. ErwG 17 / EuGH Rs. C-570/21 *YYY*). -/
 inductive Handlungszweck where
+  /-- Ausschließlich privater Zweck (Art. 2 Nr. 1). -/
   | reinPrivat
+  /-- Gemischter Zweck mit ganz untergeordnetem bzw. geringfügigem gewerblichem Anteil
+      (nach beiden EuGH-Linien *Gruber* und *YYY* noch Verbraucher). -/
+  | gemischtGewerblichGeringfuegig
+  /-- Gemischter Zweck mit nicht mehr geringfügigem, aber im Gesamtzusammenhang nicht
+      überwiegendem gewerblichem Anteil (Trennfall zwischen *Gruber* und ErwG 17 / *YYY*). -/
   | gemischtGewerblichNichtUeberwiegend
+  /-- Gemischter Zweck mit überwiegendem gewerblichem Anteil (kein Verbraucher). -/
   | gemischtGewerblichUeberwiegend
+  /-- Gemischter Zweck mit sachverhaltlich ungeklärtem gewerblichem Anteil/Schwerpunkt. -/
   | gemischtSchwerpunktUnklar
+  /-- Ausschließlich gewerblicher, geschäftlicher, handwerklicher oder beruflicher Zweck. -/
   | reinGewerblich
 deriving DecidableEq, Repr
 
 /-- Lesarten zur Einordnung von Verträgen mit doppeltem Zweck (Dual-Use):
-    * `wortlautStreng`: strenger Wortlaut des Art. 2 Nr. 1 („Zwecke, die außerhalb … liegen“).
-    * `erwg17NichtUeberwiegend`: ErwG 17 und EuGH-Linie (C-570/21) — Verbrauchereigenschaft bleibt
-      erhalten, sofern der gewerbliche Zweck im Gesamtzusammenhang nicht überwiegt. -/
+    * `gruberGeringfuegig`: strenge EuGH-Linie aus Rs. C-464/01 *Gruber* (zum EuGVÜ / heute
+      Brüssel-Ia-VO (EU) Nr. 1215/2012 Art. 17) — Verbrauchereigenschaft nur bei ganz
+      untergeordnetem, völlig geringfügigem gewerblichem Anteil.
+    * `erwg17NichtUeberwiegend`: ErwG 17 der Verbraucherrechte-RL und EuGH Rs. C-570/21 *YYY*
+      — Verbrauchereigenschaft bereits dann, wenn der gewerbliche Zweck im Gesamtzusammenhang
+      nicht überwiegt. -/
 inductive LesartDualUse where
-  | wortlautStreng
+  | gruberGeringfuegig
   | erwg17NichtUeberwiegend
 deriving DecidableEq, Repr
 
@@ -310,16 +338,14 @@ def istVerbraucher (l : LesartDualUse) (rf : Rechtsform) (zweck : Handlungszweck
   | .natuerlichePerson =>
     match zweck with
     | .reinPrivat => .ja
-    | .reinGewerblich => .nein
-    | .gemischtGewerblichUeberwiegend => .nein
+    | .gemischtGewerblichGeringfuegig => .ja
     | .gemischtGewerblichNichtUeberwiegend =>
       match l with
-      | .wortlautStreng => .nein
+      | .gruberGeringfuegig => .nein
       | .erwg17NichtUeberwiegend => .ja
-    | .gemischtSchwerpunktUnklar =>
-      match l with
-      | .wortlautStreng => .nein
-      | .erwg17NichtUeberwiegend => .offen
+    | .gemischtGewerblichUeberwiegend => .nein
+    | .gemischtSchwerpunktUnklar => .offen
+    | .reinGewerblich => .nein
 
 /-- Art. 2 Nr. 2: Ist die Partei Unternehmer (unabhängig von privater oder öffentlicher Rechtsform,
     selbst oder über eine in ihrem Namen oder Auftrag handelnde Person)? -/
@@ -354,37 +380,63 @@ deriving DecidableEq, Repr
     Buchst. a bis d) einschließlich der für Art. 9 Abs. 1a und Art. 16 Abs. 2 relevanten
     Konstellationen (unerbetener Hausbesuch / organisierter Ausflug). -/
 inductive AgvVariante where
+  /-- Art. 2 Nr. 8 Buchst. a: Vertragsschluss außerhalb von Geschäftsräumen. -/
   | abschlussAusserhalb (unerbetenerHausbesuch : Bool)
+  /-- Art. 2 Nr. 8 Buchst. b: Angebot des Verbrauchers außerhalb von Geschäftsräumen. -/
   | angebotAusserhalb (unerbetenerHausbesuch : Bool)
-  | unmittelbarerAnschlussNachAnsprache
+  /-- Art. 2 Nr. 8 Buchst. c: Vertragsschluss im Geschäftsraum oder per Fernkommunikation
+      unmittelbar nach persönlicher und individueller Ansprache außerhalb von Geschäftsräumen.
+      `anspracheBeiUnerbetenemHausbesuch` bildet ab, ob die vorangehende Ansprache im Rahmen eines
+      unerbetenen Besuchs in der Wohnung des Verbrauchers stattfand (`none` → `.offen`). -/
+  | unmittelbarerAnschlussNachAnsprache (anspracheBeiUnerbetenemHausbesuch : Option Bool)
+  /-- Art. 2 Nr. 8 Buchst. d: Vertragsschluss auf einem vom Unternehmer organisierten Ausflug. -/
   | organisierterAusflug
+deriving DecidableEq, Repr
+
+/-- Kanal eines Fernabsatzvertrags (Art. 2 Nr. 7 i. V. m. Art. 8 Abs. 2 und Art. 11a).
+    Der explizite Summentyp schließt die unmögliche Kombination „nicht elektronisch, aber
+    Online-Benutzeroberfläche“ strukturell aus (Invariante `online → elektronisch`). -/
+inductive FernabsatzKanal where
+  /-- Nicht-elektronischer Fernabsatz (z. B. Telefon, Briefpost, Katalog). -/
+  | nichtElektronisch
+  /-- Elektronischer Fernabsatz ohne Online-Benutzeroberfläche (z. B. E-Mail): Art. 8 Abs. 2
+      gilt, Art. 11a gilt nicht. -/
+  | elektronischOhneOnlineOberflaeche
+  /-- Elektronischer Fernabsatz über eine Online-Benutzeroberfläche (Website/App): sowohl
+      Art. 8 Abs. 2 als auch Art. 11a gelten. -/
+  | onlineBenutzeroberflaeche
 deriving DecidableEq, Repr
 
 /-- Vertriebsweg des Vertrags (Art. 2 Nr. 7, 8 und 9). -/
 inductive Vertriebsweg where
   | geschaeftsraum
-  | fernabsatz (elektronisch : Bool) (onlineBenutzeroberflaeche : Bool)
+  | fernabsatz (kanal : FernabsatzKanal)
   | ausserhalbGeschaeftsraeume (variante : AgvVariante)
 deriving DecidableEq, Repr
 
 /-- Liegt ein Fernabsatzvertrag oder ein außerhalb von Geschäftsräumen geschlossener Vertrag vor? -/
 def istFernabsatzOderAGV : Vertriebsweg → Bool
   | .geschaeftsraum => false
-  | .fernabsatz _ _ => true
+  | .fernabsatz _ => true
   | .ausserhalbGeschaeftsraeume _ => true
 
 /-- Liegt ein Fernabsatzvertrag vor? -/
 def istFernabsatz : Vertriebsweg → Bool
-  | .fernabsatz _ _ => true
+  | .fernabsatz _ => true
   | _ => false
 
 /-- Liegt ein Vertrag im Zusammenhang mit einem unerbetenen Besuch in der Wohnung des Verbrauchers
-    oder einem vom Unternehmer organisierten Ausflug vor (Art. 9 Abs. 1a, Art. 16 Abs. 2)? -/
-def istUnerbetenerBesuchOderAusflug : Vertriebsweg → Bool
-  | .ausserhalbGeschaeftsraeume (.abschlussAusserhalb true) => true
-  | .ausserhalbGeschaeftsraeume (.angebotAusserhalb true) => true
-  | .ausserhalbGeschaeftsraeume .organisierterAusflug => true
-  | _ => false
+    oder einem vom Unternehmer organisierten Ausflug vor (Art. 9 Abs. 1a, Art. 16 Abs. 2)?
+    Erfasst neben Art. 2 Nr. 8 Buchst. a, b und d auch Buchst. c (Vertragsschluss unmittelbar nach
+    persönlicher Ansprache außerhalb von Geschäftsräumen): beruht die Ansprache auf einem
+    unerbetenen Wohnungsbesuch → `.ja`, andernfalls → `.nein`, bei ungeklärter Ansprache → `.offen`. -/
+def istUnerbetenerBesuchOderAusflug : Vertriebsweg → Ergebnis
+  | .ausserhalbGeschaeftsraeume (.abschlussAusserhalb true) => .ja
+  | .ausserhalbGeschaeftsraeume (.angebotAusserhalb true) => .ja
+  | .ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache (some true)) => .ja
+  | .ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache none) => .offen
+  | .ausserhalbGeschaeftsraeume .organisierterAusflug => .ja
+  | _ => .nein
 
 /-- Gegenleistung des Verbrauchers nach Art. 3 Abs. 1 (Geldpreis) und Art. 3 Abs. 1a
     (Bereitstellung personenbezogener Daten bei digitalen Inhalten oder digitalen Diensten). -/
@@ -400,7 +452,7 @@ inductive Gegenleistung where
 deriving DecidableEq, Repr
 
 /-- Verpflichtet der Vertrag den Verbraucher zur Zahlung eines Preises (relevant u. a. für Art. 8
-    Abs. 2, Art. 7 Abs. 3, Art. 8 Abs. 8, Art. 16 Buchst. a und Buchst. m)? -/
+    Abs. 2, Art. 7 Abs. 3, Art. 8 Abs. 8, Art. 16 Abs. 1 Buchst. a und Buchst. m)? -/
 def verpflichtetZurZahlung : Gegenleistung → Bool
   | .geldpreis c => c > 0
   | .personenbezogeneDaten _ => false
@@ -454,7 +506,13 @@ inductive GeltungsModus where
   | ausgeschlossen
 deriving DecidableEq, Repr
 
-/-- Ermittelt den Geltungsmodus nach Art. 3 Abs. 1, 1a, 1b und 3 für einen B2C-Vertrag. -/
+/-- Ermittelt den Geltungsmodus nach Art. 3 Abs. 1, 1a, 1b und 3 für einen B2C-Vertrag.
+    Hinweis zu Art. 3 Abs. 3 Buchst. g (Pauschalreisen): Die Teil-Rückausnahme (Art. 6 Abs. 7,
+    Art. 8 Abs. 2 und 6, Art. 19, 21 und 22) gilt nach dem Wortlaut für „Reisende“ im Sinne des
+    Art. 3 Nr. 6 der Pauschalreiserichtlinie (EU) 2015/2302 — erfasst also über den
+    Verbraucherbegriff des Art. 2 Nr. 1 hinaus auch Geschäftsreisende ohne allgemeinen
+    Geschäftsreise-Rahmenvertrag (vgl. Art. 2 Abs. 2 Buchst. c RL (EU) 2015/2302). `geltungsModus`
+    prüft hier ausschließlich den B2C-Rahmen der Verbraucherrechte-RL. -/
 def geltungsModus (bereich : Sachbereich) (art : Vertragsart) (weg : Vertriebsweg)
     (g : Gegenleistung) : GeltungsModus :=
   if !gegenleistungErfasst art g then
@@ -498,9 +556,11 @@ deriving DecidableEq, Repr
 /-- Art. 3 Abs. 4 i. V. m. ErwG 28: Greift die mitgliedstaatliche Bagatellausnahme für einen
     außerhalb von Geschäftsräumen geschlossenen Vertrag?
     * Bei Fernabsatz- und Geschäftsraumverträgen stets `.nein`.
-    * Bei einer maßgeblichen Gegenleistung `> 5000` Cent (> 50 EUR) unionsrechtlich stets `.nein`.
-    * Bei `≤ 5000` Cent richtet sich die Ausnahme nach der mitgliedstaatlichen Umsetzung
-      (`.offen` bei `.unbekannt` oder bei unionsrechtswidriger Schwelle `> 5000`). -/
+    * Bei einer maßgeblichen Gegenleistung `> 5000` Cent (> 50 EUR) unionsrechtlich stets `.nein`
+      (Art. 3 Abs. 4 i. V. m. Art. 4 kappt auch eine unionsrechtswidrig höhere nationale Schwelle).
+    * Bei `≤ 5000` Cent richtet sich die Ausnahme nach der mitgliedstaatlichen Umsetzung; eine
+      nationale Schwelle `s > 5000` Cent deckt Verträge bis 50 EUR weiterhin wirksam ab
+      (`Nat.min s bagatellObergrenzeCent = 5000`), während `.unbekannt` `.offen` liefert. -/
 def art3Abs4BagatellAusnahme (l : LesartBagatellStueckelung) (weg : Vertriebsweg)
     (opt : MitgliedstaatBagatellOption) (einzelBetragCent zusammenhaengendGesamtCent : Nat) :
     Ergebnis :=
@@ -516,11 +576,9 @@ def art3Abs4BagatellAusnahme (l : LesartBagatellStueckelung) (weg : Vertriebsweg
       match opt with
       | .keineAusnahme => .nein
       | .ausnahmeMitSchwelle s =>
-        if s > bagatellObergrenzeCent then .offen
-        else if massgeblicherBetrag ≤ s then .ja
-        else .nein
+        if massgeblicherBetrag ≤ Nat.min s bagatellObergrenzeCent then .ja else .nein
       | .unbekannt => .offen
-  | .geschaeftsraum | .fernabsatz _ _ => .nein
+  | .geschaeftsraum | .fernabsatz _ => .nein
 
 /-! ## Formale Pflichten im elektronischen Geschäftsverkehr: Button-Lösung (Art. 8 Abs. 2) -/
 
@@ -537,7 +595,8 @@ def art8Abs2Anwendbar (modus : GeltungsModus) (weg : Vertriebsweg) (g : Gegenlei
     | .sonderregimeFinanzFernabsatz | .ausgeschlossen => false
   let elektronischerFernabsatz :=
     match weg with
-    | .fernabsatz true _ => true
+    | .fernabsatz .elektronischOhneOnlineOberflaeche
+    | .fernabsatz .onlineBenutzeroberflaeche => true
     | _ => false
   modusErfasst && elektronischerFernabsatz && verpflichtetZurZahlung g
 
@@ -643,12 +702,9 @@ def ruecktrittWegenLieferverzug (modus : GeltungsModus) (art : Vertragsart)
   else if f.nachfristGesetztUndFruchtlosAbgelaufen then
     match f.nachfristAngemessen with
     | some true => .ja
-    | some false =>
-      match f.lieferterminNachUmstaendenWesentlich with
-      | none => .offen
-      | some false => .nein
-      | some true => .ja
-    | none => .offen
+    -- Bei unangemessener (z. B. zu kurzer), fruchtlos abgelaufener Nachfrist bleibt offen, ob
+    -- inzwischen bereits eine objektiv angemessene Zusatzfrist abgelaufen ist.
+    | some false | none => .offen
   else
     match f.lieferterminNachUmstaendenWesentlich with
     | none => .offen
@@ -707,20 +763,36 @@ def zusatzentgeltErstattungsanspruch (modus : GeltungsModus) (ueberHauptleistung
 
 /-! ## Beweise, Grenzfälle und Struktursätze -/
 
-/-- Art. 2 Nr. 1 i. V. m. ErwG 17: Verbraucher- und Unternehmerbegriff einschließlich
-    Lesartendivergenz bei Dual-Use-Verträgen mit nicht überwiegendem gewerblichem Zweck. -/
+/-- Art. 2 Nr. 1 i. V. m. ErwG 17 (sowie Art. 2 Nr. 2 und Art. 2 Nr. 8 Buchst. c):
+    Verbraucher- und Unternehmerbegriff einschließlich beidseitiger Dual-Use-Grenzprüfung zwischen
+    EuGH Rs. C-464/01 (*Gruber*, zum EuGVÜ / heute Brüssel-Ia-VO Art. 17) und ErwG 17 / EuGH
+    Rs. C-570/21 (*YYY*). -/
 theorem art2_verbraucher_und_dual_use_lesarten :
     -- Reine Privatperson vs. juristische Person
     istVerbraucher .erwg17NichtUeberwiegend .natuerlichePerson .reinPrivat = .ja ∧
+    istVerbraucher .gruberGeringfuegig .natuerlichePerson .reinPrivat = .ja ∧
     istVerbraucher .erwg17NichtUeberwiegend .juristischePersonPrivat .reinPrivat = .nein ∧
     istVerbraucher .erwg17NichtUeberwiegend .juristischePersonOeffentlich .reinPrivat = .nein ∧
-    -- Dual-Use mit nicht überwiegendem gewerblichem Zweck: Lesartendivergenz (Art. 2 Nr. 1 vs. ErwG 17)
-    istVerbraucher .wortlautStreng .natuerlichePerson .gemischtGewerblichNichtUeberwiegend = .nein ∧
+    -- Beidseitiger Dual-Use-Grenzvergleich (*Gruber* vs. ErwG 17 / *YYY*):
+    -- 1. Ganz untergeordneter/geringfügiger gewerblicher Anteil → unter BEIDEN Linien Verbraucher
+    istVerbraucher .gruberGeringfuegig .natuerlichePerson .gemischtGewerblichGeringfuegig = .ja ∧
+    istVerbraucher .erwg17NichtUeberwiegend .natuerlichePerson .gemischtGewerblichGeringfuegig = .ja ∧
+    -- 2. Nicht mehr geringfügiger, aber nicht überwiegender gewerblicher Zweck → Trennfall!
+    istVerbraucher .gruberGeringfuegig .natuerlichePerson .gemischtGewerblichNichtUeberwiegend = .nein ∧
     istVerbraucher .erwg17NichtUeberwiegend .natuerlichePerson .gemischtGewerblichNichtUeberwiegend = .ja ∧
-    -- Überwiegender gewerblicher Zweck → unter beiden Lesarten kein Verbraucher
+    -- 3. Überwiegender gewerblicher Zweck → unter BEIDEN Linien kein Verbraucher
+    istVerbraucher .gruberGeringfuegig .natuerlichePerson .gemischtGewerblichUeberwiegend = .nein ∧
     istVerbraucher .erwg17NichtUeberwiegend .natuerlichePerson .gemischtGewerblichUeberwiegend = .nein ∧
-    -- Unklarer Schwerpunkt unter ErwG-17-Lesart ehrlich offen
+    -- 4. Unklarer Schwerpunkt → unter beiden Linien ehrlich offen
+    istVerbraucher .gruberGeringfuegig .natuerlichePerson .gemischtSchwerpunktUnklar = .offen ∧
     istVerbraucher .erwg17NichtUeberwiegend .natuerlichePerson .gemischtSchwerpunktUnklar = .offen ∧
+    -- Art. 2 Nr. 8 Buchst. c: unmittelbarer Anschluss nach Ansprache (Hausbesuch vs. Straße vs. offen)
+    istUnerbetenerBesuchOderAusflug
+      (.ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache (some true))) = .ja ∧
+    istUnerbetenerBesuchOderAusflug
+      (.ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache (some false))) = .nein ∧
+    istUnerbetenerBesuchOderAusflug
+      (.ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache none)) = .offen ∧
     -- Unternehmer kann auch eine juristische Person des öffentlichen Rechts sein (Art. 2 Nr. 2)
     istUnternehmer .juristischePersonOeffentlich (some true) = .ja ∧
     istUnternehmer .natuerlichePerson (some false) = .nein ∧
@@ -731,7 +803,7 @@ theorem art2_verbraucher_und_dual_use_lesarten :
     Bereichsausnahmen und Teil-Rückausnahmen (Pauschalreisen, Personenbeförderung,
     Fernabsatz-Finanzdienstleistungen). -/
 theorem art3_geltung_und_bereichsausnahmen :
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     -- Geldpreis und Datenbezahlung (Art. 3 Abs. 1 und Abs. 1a)
     geltungsModus .allgemein .kaufvertrag web (.geldpreis 2500) = .voll ∧
     geltungsModus .allgemein .digitaleInhalteNichtKoerperlich web (.personenbezogeneDaten false) = .voll ∧
@@ -754,16 +826,22 @@ theorem art3_geltung_und_bereichsausnahmen :
 
 /-- Art. 3 Abs. 4 i. V. m. ErwG 28: Beidseitige Grenzfälle der 50-EUR-Bagatellgrenze
     (`5000` vs. `5001` Cent), mitgliedstaatliche Absenkung (40 EUR: `4000` vs. `4001` Cent),
-    Unanwendbarkeit im Fernabsatz sowie Lesartendivergenz bei Stückelung (2 × 30 EUR). -/
+    Kappung einer überhöhten nationalen Schwelle (`8000` Cent deckt 30 EUR und 50 EUR ab, nicht
+    aber `5001` Cent), Unanwendbarkeit im Fernabsatz sowie Lesartendivergenz bei Stückelung
+    (2 × 30 EUR). -/
 theorem art3_4_bagatellgrenze_und_stueckelung :
     let agv := Vertriebsweg.ausserhalbGeschaeftsraeume (.abschlussAusserhalb false)
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     -- Beidseitiger Schwellensprung an der 50-EUR-Obergrenze (`5000` vs. `5001` Cent)
     art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 5000) 5000 5000 = .ja ∧
     art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 5000) 5001 5001 = .nein ∧
     -- Mitgliedstaatliche Absenkung auf 40 EUR (`4000` vs. `4001` Cent)
     art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 4000) 4000 4000 = .ja ∧
     art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 4000) 4001 4001 = .nein ∧
+    -- Überhöhte nationale Schwelle (z. B. 80 EUR): 30 EUR und 50 EUR bleiben gedeckt (.ja), > 50 EUR gekappt (.nein)
+    art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 8000) 3000 3000 = .ja ∧
+    art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 8000) 5000 5000 = .ja ∧
+    art3Abs4BagatellAusnahme .einzelvertrag agv (.ausnahmeMitSchwelle 8000) 5001 5001 = .nein ∧
     -- Mitgliedstaat ohne Ausnahme → auch 10 EUR geschützt
     art3Abs4BagatellAusnahme .einzelvertrag agv .keineAusnahme 1000 1000 = .nein ∧
     -- Unbekannte MS-Umsetzung: ≤ 50 EUR offen, > 50 EUR unionsrechtlich zwingend geschützt
@@ -787,11 +865,14 @@ theorem art3_1b_finanzdienstleistung_ohne_button_loesung
   simp [art8Abs2Anwendbar, art8Abs2VerbraucherNichtGebunden]
 
 /-- Art. 8 Abs. 2: Button-Lösung bei Kaufverträgen, Pauschalreisen und Personenbeförderung;
-    Rechtsfolge der Nichtbindung bei fehlender oder unklarer Beschriftung; Spaltung zwischen
-    UAbs. 1 (hervorgehobene Vorab-Hinweise) und UAbs. 2 Satz 3 (Nichtbindung); Unanwendbarkeit bei
-    rein datenbezahlten Verträgen (Art. 3 Abs. 1a). -/
+    Unterscheidung elektronischer Fernabsatz (Website/E-Mail) vs. Telefon; Rechtsfolge der
+    Nichtbindung bei fehlender oder unklarer Beschriftung; Spaltung zwischen UAbs. 1
+    (hervorgehobene Vorab-Hinweise) und UAbs. 2 Satz 3 (Nichtbindung); Unanwendbarkeit bei rein
+    datenbezahlten Verträgen (Art. 3 Abs. 1a). -/
 theorem art8_2_button_loesung_und_uabs_spaltung :
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
+    let email := Vertriebsweg.fernabsatz .elektronischOhneOnlineOberflaeche
+    let telefon := Vertriebsweg.fernabsatz .nichtElektronisch
     let preis := Gegenleistung.geldpreis 4990
     let konform : ButtonLoesungPruefung := ⟨some true, true, true, some true⟩
     let falscherButton : ButtonLoesungPruefung := ⟨some true, true, true, some false⟩
@@ -800,6 +881,9 @@ theorem art8_2_button_loesung_und_uabs_spaltung :
     -- Konformer Button → keine Nichtbindung, Art. 8 Abs. 2 vollständig eingehalten
     art8Abs2VerbraucherNichtGebunden .voll web preis konform = .nein ∧
     art8Abs2VollstaendigEingehalten konform = .ja ∧
+    -- Elektronischer Fernabsatz ohne Online-Oberfläche (E-Mail) erfasst, Telefon nicht
+    art8Abs2Anwendbar .voll email preis = true ∧
+    art8Abs2Anwendbar .voll telefon preis = false ∧
     -- Verstoß gegen UAbs. 2 (falscher Button, z. B. „Weiter“ / „Anmelden“) → zwingend nicht gebunden
     art8Abs2VerbraucherNichtGebunden .voll web preis falscherButton = .ja ∧
     -- Auch bei Pauschalreisen (Buchst. g) und Personenbeförderung (Buchst. k) greift die Nichtbindung
@@ -817,21 +901,26 @@ theorem art8_2_button_loesung_und_uabs_spaltung :
   decide
 
 /-- Art. 18 i. V. m. Art. 17 Abs. 1: Beidseitige 30-Tage-Grenze (`30` vs. `31` Tage),
-    Nachfrist-Erfordernis, Sofortrücktritt bei Lieferverweigerung oder wesentlichem Termin sowie
-    Nichtanwendbarkeit auf nicht-körperliche digitale Inhalte. -/
+    Nachfrist-Erfordernis (inkl. `.offen` bei unangemessener, abgelaufener Nachfrist),
+    Sofortrücktritt bei Lieferverweigerung oder wesentlichem Termin sowie Nichtanwendbarkeit auf
+    nicht-körperliche digitale Inhalte. -/
 theorem art18_lieferfrist_und_ruecktritt :
     let tag30 : LieferverzugFall := ⟨none, 30, false, some false, false, false, none⟩
     let tag31OhneNachfrist : LieferverzugFall := ⟨none, 31, false, some false, false, false, none⟩
     let tag31MitNachfrist : LieferverzugFall := ⟨none, 31, false, some false, false, true, some true⟩
+    let tag31UnangemesseneNachfrist : LieferverzugFall :=
+      ⟨none, 31, false, some false, false, true, some false⟩
     let tag31Verweigert : LieferverzugFall := ⟨none, 31, true, some false, false, false, none⟩
     let tag31Fixtermin : LieferverzugFall := ⟨none, 31, false, some false, true, false, none⟩
     -- 30 vs. 31 Tage Standardfrist
     lieferungRechtzeitig none 30 = true ∧
     lieferungRechtzeitig none 31 = false ∧
     ruecktrittWegenLieferverzug .voll .kaufvertrag tag30 = .nein ∧
-    -- Nach Verzug: ohne Nachfrist kein Rücktritt, mit angemessener fruchtloser Nachfrist ja
+    -- Nach Verzug: ohne Nachfrist kein Rücktritt, mit angemessener fruchtloser Nachfrist ja,
+    -- bei unangemessener abgelaufener Nachfrist offen (ob angemessene Zusatzfrist abgelaufen ist)
     ruecktrittWegenLieferverzug .voll .kaufvertrag tag31OhneNachfrist = .nein ∧
     ruecktrittWegenLieferverzug .voll .kaufvertrag tag31MitNachfrist = .ja ∧
+    ruecktrittWegenLieferverzug .voll .kaufvertrag tag31UnangemesseneNachfrist = .offen ∧
     -- Sofortrücktritt nach Abs. 2 UAbs. 2 (Lieferverweigerung / vorab mitgeteilter Fixtermin)
     ruecktrittWegenLieferverzug .voll .kaufvertrag tag31Verweigert = .ja ∧
     ruecktrittWegenLieferverzug .voll .kaufvertrag tag31Fixtermin = .ja ∧

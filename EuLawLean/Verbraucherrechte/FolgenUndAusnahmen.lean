@@ -7,6 +7,16 @@ Fassung: Konsolidierte Fassung vom 27. 9. 2026 (`02011L0083-20260927`, einschlie
 2019/2161, RL (EU) 2023/2673 und RL (EU) 2024/825) der Richtlinie 2011/83/EU über die Rechte
 der Verbraucher.
 
+Redaktions- und Verweishinweise (`02011L0083-20260927`):
+* Art. 15 Abs. 1 verweist noch auf Art. 15 der Verbraucherkredit-RL 2008/48/EG; diese wird gemäß
+  Art. 47 RL (EU) 2023/2225 mit Wirkung vom 20. 11. 2026 aufgehoben und umgeleitet (Verweise gelten
+  als Verweise auf RL (EU) 2023/2225).
+* Bestätigte Redaktionsfehler aus RL (EU) 2019/2161 im deutschen Amtsblatt (fortgeführt in
+  `02011L0083-20260927`): Art. 16 Abs. 1 Buchst. a („vollständig erbracht worden ist ab, sofern“
+  statt „ist, aber, sofern“) sowie Art. 16 Abs. 3 („Die Mitgliedstaaten können vorstehen“ statt
+  „vorsehen“). Die wörtlichen Zitate unten geben den amtlichen Konsolidierungstext originalgetreu
+  wieder.
+
 Modelliert:
 * Art. 12 und Art. 15 Abs. 1: Beendigung der Erfüllungs- und Abschlusspflichten sowie
   automatische, kostenfreie Beendigung akzessorischer Verträge bei Ausübung des Widerrufsrechts.
@@ -27,16 +37,17 @@ Modelliert:
   (Abs. 4 Buchst. a und b, Abs. 5).
 * Art. 16 Abs. 1 Buchst. a bis m sowie Abs. 2 und 3: vollständiger Katalog aller 13
   Ausnahmetatbestände (insbesondere vollständig erbrachte Dienstleistungen Buchst. a,
-  Maßanfertigung Buchst. c, schnell verderbliche Waren Buchst. d, entsiegelte Hygiene- und
-  Audio-, Video- sowie Softwarewaren Buchst. e und i, alkoholische Getränke nach > 30 Tagen
-  Buchst. g, dringende Reparaturen mit Gegenausnahme für Zusatzleistungen Buchst. h,
-  Zeitungen mit Gegenausnahme für Abonnements Buchst. j, Freizeit- und Beherbergungsleistungen
-  mit spezifischem Termin Buchst. l sowie nicht-körperliche digitale Inhalte Buchst. m samt
-  kumulativer dreistufiger Zustimmungs-, Kenntnisnahme- und Bestätigungspflicht bei
-  Entgeltlichkeit — im Kontrast zum unmittelbaren Rechtsverlust bei datenbezahlten Verträgen
-  nach Art. 3 Abs. 1a!), zuzüglich der mitgliedstaatlichen Öffnungsklauseln nach Abs. 2
-  (unerbetene Besuche und Ausflüge für Buchst. a, b, c, e) und Abs. 3 (angeforderte
-  Reparaturbesuche).
+  Maßanfertigung Buchst. c — vgl. EuGH Rs. C-529/19 *Möbel Kraft*, schnell verderbliche Waren
+  Buchst. d, versiegelte Gesundheits- und Hygienewaren Buchst. e einschl. des gesetzlichen
+  Merkmals `nichtZurRueckgabeGeeignet : Option Bool` nach EuGH Rs. C-681/17 *slewo*, entsiegelte
+  Audio-, Video- und Softwarewaren Buchst. i, alkoholische Getränke nach > 30 Tagen Buchst. g,
+  dringende Reparaturen mit Gegenausnahme für Zusatzleistungen Buchst. h, Zeitungen mit
+  Gegenausnahme für Abonnements Buchst. j, Freizeit- und Beherbergungsleistungen mit spezifischem
+  Termin Buchst. l sowie nicht-körperliche digitale Inhalte Buchst. m samt kumulativer dreistufiger
+  Zustimmungs-, Kenntnisnahme- und Bestätigungspflicht bei Entgeltlichkeit — im Kontrast zum
+  unmittelbaren Rechtsverlust bei datenbezahlten Verträgen nach Art. 3 Abs. 1a!), zuzüglich der
+  mitgliedstaatlichen Öffnungsklauseln nach Abs. 2 (unerbetene Besuche und Ausflüge für Buchst. a,
+  b, c, e) und Abs. 3 (angeforderte Reparaturbesuche).
 * Art. 25: Unabdingbarkeit der Richtlinie bei Anwendbarkeit des Rechts eines Mitgliedstaats
   (Unwirksamkeit von Verzichten und unmittelbar oder mittelbar einschränkenden Vertragsklauseln).
 
@@ -46,9 +57,11 @@ Nicht modelliert:
   (Art. 15 Abs. 2) sowie Rückabwicklung im Sonderregime für Fernabsatz-Finanzdienstleistungen
   (Art. 16c, 30-Kalendertage-Frist).
 * Ausnahmen vom Nutzungsverbot für nicht-personenbezogene Inhalte im Einzelnen (Art. 13 Abs. 5
-  Buchst. a bis d) und DSGVO-Folgepflichten (Art. 13 Abs. 4).
+  Buchst. a bis d) und DSGVO-Folgepflichten (Art. 13 Abs. 4; zum datenschutzrechtlichen
+  Löschungsanspruch bei Einwilligungswiderruf vgl. `EuLawLean/DSGVO/Betroffenenrechte.lean`).
 * Unbestimmte Rechtsbegriffe („zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise
-  nicht notwendiger Umgang“) werden über `Option Bool` ehrlich als `.offen` ausgewiesen.
+  nicht notwendiger Umgang“; „aus Gründen des Gesundheitsschutzes oder aus Hygienegründen nicht
+  zur Rückgabe geeignet“) werden über `Option Bool` ehrlich als `.offen` ausgewiesen.
 -/
 
 namespace EuLawLean.Verbraucherrechte
@@ -102,7 +115,7 @@ def art13_6 : Zitat := zitat "02011L0083-20260927" "Art. 13 Abs. 6"
   welche vom Verbraucher bei der Nutzung der vom Unternehmer bereitgestellten digitalen Inhalte \
   oder digitalen Dienstleistungen bereitgestellt oder erstellt wurden."
 
-def art14_1 : Zitat := zitat "02011L0083-20260927" "Art. 14 Abs. 1"
+def art14_1 : Zitat := zitat "02011L0083-20260927" "Art. 14 Abs. 1 UAbs. 1"
   "Der Verbraucher hat die Waren unverzüglich und in jedem Fall spätestens nach 14 Tagen ab dem \
   Tag, an dem er dem Unternehmer gemäß Artikel 11 seinen Entschluss mitgeteilt hat, den Vertrag \
   zu widerrufen, an den Unternehmer oder eine von diesem zur Entgegennahme der Waren ermächtigte \
@@ -163,32 +176,32 @@ def art15_1 : Zitat := zitat "02011L0083-20260927" "Art. 15 Abs. 1"
   entstehen dürfen, außer solchen, die gemäß Artikel 13 Absatz 2 und Artikel 14 dieser Richtlinie \
   vorgesehen sind."
 
-def art16_a : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. a"
+def art16_a : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. a"
   "bei Dienstleistungsverträgen die Dienstleistung vollständig erbracht worden ist ab, sofern der \
   Vertrag den Verbraucher zur Zahlung verpflichtet, nur wenn der Unternehmer die Erbringung mit \
   der vorherigen ausdrücklichen Zustimmung und Bestätigung des Verbrauchers, dass er zur Kenntnis \
   genommen hat, dass er sein Widerrufsrecht mit vollständiger Vertragserfüllung durch den \
   Unternehmer verliert, begonnen hatte;"
 
-def art16_c : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. c"
+def art16_c : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. c"
   "Waren geliefert werden, die nach Kundenspezifikation angefertigt werden oder eindeutig auf die \
   persönlichen Bedürfnisse zugeschnitten sind;"
 
-def art16_d : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. d"
+def art16_d : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. d"
   "Waren geliefert werden, die schnell verderben können oder deren Verfallsdatum schnell \
   überschritten würde;"
 
-def art16_e : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. e"
+def art16_e : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. e"
   "versiegelte Waren geliefert werden, die aus Gründen des Gesundheitsschutzes oder aus \
   Hygienegründen nicht zur Rückgabe geeignet sind und deren Versiegelung nach der Lieferung \
   entfernt wurde;"
 
-def art16_g : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. g"
+def art16_g : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. g"
   "alkoholische Getränke geliefert werden, deren Preis beim Abschluss des Kaufvertrags vereinbart \
   wurde, deren Lieferung aber erst nach 30 Tagen erfolgen kann und deren aktueller Wert von \
   Schwankungen auf dem Markt abhängt, auf die der Unternehmer keinen Einfluss hat;"
 
-def art16_h : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. h"
+def art16_h : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. h"
   "es sich um Verträge handelt, bei denen der Verbraucher den Unternehmer ausdrücklich zu einem \
   Besuch aufgefordert hat, um dringende Reparatur- oder Instandhaltungsarbeiten vorzunehmen; \
   erbringt der Unternehmer bei einem solchen Besuch weitere Dienstleistungen, die der Verbraucher \
@@ -196,21 +209,21 @@ def art16_h : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. h"
   Reparatur nicht unbedingt als Ersatzteile benötigt werden, so steht dem Verbraucher in Bezug \
   auf diese zusätzlichen Dienstleistungen oder Waren ein Widerrufsrecht zu;"
 
-def art16_i : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. i"
+def art16_i : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. i"
   "Ton- oder Videoaufnahmen oder Computersoftware in einer versiegelten Packung geliefert wurden \
   und die Versiegelung nach der Lieferung entfernt wurde;"
 
-def art16_j : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. j"
+def art16_j : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. j"
   "Zeitungen, Zeitschriften oder Illustrierte geliefert werden, mit Ausnahme von \
   Abonnement-Verträgen über die Lieferung solcher Publikationen;"
 
-def art16_l : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. l"
+def art16_l : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. l"
   "Dienstleistungen in den Bereichen Beherbergung zu anderen Zwecken als zu Wohnzwecken, \
   Beförderung von Waren, Mietwagen, Lieferung von Speisen und Getränken sowie Dienstleistungen im \
   Zusammenhang mit Freizeitbetätigungen erbracht werden und der Vertrag für die Erbringung einen \
   spezifischen Termin oder Zeitraum vorsieht;"
 
-def art16_m : Zitat := zitat "02011L0083-20260927" "Art. 16 Buchst. m"
+def art16_m : Zitat := zitat "02011L0083-20260927" "Art. 16 Abs. 1 Buchst. m"
   "bei Verträgen über die Bereitstellung digitaler Inhalte, die nicht auf einem körperlichen \
   Datenträger geliefert werden, die Vertragserfüllung begonnen hat, und, sofern der Vertrag den \
   Verbraucher zur Zahlung verpflichtet, wenn i) der Verbraucher dem Beginn der Vertragserfüllung \
@@ -349,7 +362,7 @@ def dienstleistungsWertersatzGeschuldet (f : DienstleistungsWertersatzFall) : Er
     match f.weg with
     | .ausserhalbGeschaeftsraeume _ =>
       if f.verlangenAufDauerhaftemDatentraeger then .ja else .nein
-    | .fernabsatz _ _ => .ja
+    | .fernabsatz _ => .ja
     | .geschaeftsraum => .offen
 
 /-- Art. 14 Abs. 4 Buchst. b: Schuldet der Verbraucher Wertersatz für vor dem Widerruf
@@ -364,7 +377,7 @@ def wertersatzDigitaleInhalteGeschuldet (ausdruecklicheZustimmung kenntnisnahmeV
   else
     .ja
 
-/-! ## Ausnahmen vom Widerrufsrecht (Art. 16 Buchst. a bis m, Abs. 2 und Abs. 3) -/
+/-! ## Ausnahmen vom Widerrufsrecht (Art. 16 Abs. 1 Buchst. a bis m, Abs. 2 und Abs. 3) -/
 
 /-- Alle 13 Ausnahmetatbestände des Art. 16 Abs. 1 Buchst. a bis m einschließlich ihrer
     Gegenausnahmen und Schutzvoraussetzungen. -/
@@ -381,12 +394,18 @@ inductive Art16AusnahmeTatbestand where
       (ausdruecklichAngeforderterReparaturbesuch : Bool)
   /-- Buchst. b: Preis hängt von nicht beeinflussbaren Finanzmarktschwankungen ab. -/
   | b_finanzmarktschwankungen
-  /-- Buchst. c: Maßanfertigung nach Kundenspezifikation oder persönlicher Zuschnitt. -/
+  /-- Buchst. c: Maßanfertigung nach Kundenspezifikation oder persönlicher Zuschnitt (gilt nach
+      EuGH Rs. C-529/19 *Möbel Kraft* auch dann, wenn der Unternehmer mit der Herstellung noch
+      nicht begonnen hat). -/
   | c_massanfertigung
   /-- Buchst. d: Schnell verderbliche Waren oder kurzes Verfallsdatum. -/
   | d_schnellVerderblich
-  /-- Buchst. e: Versiegelte Gesundheits- oder Hygienewaren (`entsiegelt = true` löst Ausnahme aus). -/
-  | e_hygieneWaren (versiegelungEntfernt : Bool)
+  /-- Buchst. e: Versiegelte Waren, die aus Gründen des Gesundheitsschutzes oder aus Hygienegründen
+      nicht zur Rückgabe geeignet sind (`nichtZurRueckgabeGeeignet : Option Bool`, vgl. EuGH
+      Rs. C-681/17 *slewo*: eine Matratze mit entfernter Schutzfolie bleibt nach Reinigung
+      rückgabefähig → `some false` → kein Ausschluss!) und deren Versiegelung nach der Lieferung
+      entfernt wurde (`versiegelungEntfernt = true`). -/
+  | e_hygieneWaren (nichtZurRueckgabeGeeignet : Option Bool) (versiegelungEntfernt : Bool)
   /-- Buchst. f: Nach Lieferung untrennbar mit anderen Gütern vermischte Waren. -/
   | f_untrennbarVermischt
   /-- Buchst. g: Alkoholische Getränke mit Preisvereinbarung bei Vertragsschluss, Lieferung erst
@@ -430,26 +449,31 @@ deriving DecidableEq, Repr
     Hausbesuch oder organisierten Ausflug die Ausnahme wieder aufhebt. -/
 private def pruefeAbs2Abweichung (weg : Vertriebsweg) (opt : MitgliedstaatArt16Optionen) :
     Ergebnis :=
-  if istUnerbetenerBesuchOderAusflug weg then
+  match istUnerbetenerBesuchOderAusflug weg with
+  | .ja =>
     match opt.abweichungAbs2FuerABCE with
     | some true => .nein   -- Mitgliedstaat weicht von Ausnahme ab → Widerrufsrecht besteht!
     | some false => .ja    -- Keine Abweichung → Ausnahme greift.
     | none => .offen       -- Nationale Umsetzung unbekannt.
-  else
-    .ja
+  | .nein => .ja
+  | .offen =>
+    match opt.abweichungAbs2FuerABCE with
+    | some false => .ja    -- Keine MS-Abweichung → Ausnahme greift unabhängig vom Besuch.
+    | some true | none => .offen
 
 /-- Art. 16 Abs. 1 Buchst. a bis m, Abs. 2 und Abs. 3: Ist das Widerrufsrecht ausgeschlossen?
     * `.ja`: Widerrufsrecht nach Art. 16 ausgeschlossen.
     * `.nein`: Ausnahme greift nicht (Widerrufsrecht bleibt erhalten).
     * `.offen`: Ergebnis hängt von nicht übergebener mitgliedstaatlicher Option nach Abs. 2 oder
-      Abs. 3 ab. -/
+      Abs. 3, ungeklärter Ansprache nach Art. 2 Nr. 8 Buchst. c oder ungeklärter Rückgabeeignung
+      nach Buchst. e ab. -/
 def widerrufsrechtAusgeschlossenArt16 (weg : Vertriebsweg) (opt : MitgliedstaatArt16Optionen)
     (t : Art16AusnahmeTatbestand) : Ergebnis :=
   match t with
   | .keiner => .nein
   | .a_dienstleistungVollstaendig zahlung zustimmung kenntnis reparaturbesuch =>
     if !zahlung then
-      -- Art. 16 Buchst. a: „sofern der Vertrag den Verbraucher zur Zahlung verpflichtet“
+      -- Art. 16 Abs. 1 Buchst. a: „sofern der Vertrag den Verbraucher zur Zahlung verpflichtet“
       pruefeAbs2Abweichung weg opt
     else if !zustimmung then
       .nein
@@ -466,8 +490,17 @@ def widerrufsrechtAusgeschlossenArt16 (weg : Vertriebsweg) (opt : MitgliedstaatA
   | .b_finanzmarktschwankungen => pruefeAbs2Abweichung weg opt
   | .c_massanfertigung => pruefeAbs2Abweichung weg opt
   | .d_schnellVerderblich => .ja
-  | .e_hygieneWaren entsiegelt =>
-    if entsiegelt then pruefeAbs2Abweichung weg opt else .nein
+  | .e_hygieneWaren nichtGeeignet entsiegelt =>
+    if !entsiegelt then
+      .nein
+    else
+      match nichtGeeignet with
+      | some false => .nein
+      | none =>
+        match pruefeAbs2Abweichung weg opt with
+        | .nein => .nein
+        | _ => .offen
+      | some true => pruefeAbs2Abweichung weg opt
   | .f_untrennbarVermischt => .ja
   | .g_alkoholischeGetraenke liefertage schwankungen =>
     if liefertage > 30 && schwankungen then .ja else .nein
@@ -484,8 +517,9 @@ def widerrufsrechtAusgeschlossenArt16 (weg : Vertriebsweg) (opt : MitgliedstaatA
     if !begonnen then
       .nein
     else if !zahlung then
-      -- Art. 16 Buchst. m: „und, sofern der Vertrag den Verbraucher zur Zahlung verpflichtet, wenn
-      -- i) ... ii) ... iii) ...“ — bei datenbezahlten Verträgen (Art. 3 Abs. 1a) greifen (i)–(iii) nicht!
+      -- Art. 16 Abs. 1 Buchst. m: „und, sofern der Vertrag den Verbraucher zur Zahlung verpflichtet,
+      -- wenn i) ... ii) ... iii) ...“ — bei datenbezahlten Verträgen (Art. 3 Abs. 1a) greifen
+      -- (i)–(iii) nicht!
       .ja
     else if zustimmung && kenntnis && bestaetigung then
       .ja
@@ -534,7 +568,7 @@ theorem art13_rueckzahlung_und_zurueckbehaltung :
     Wertverlust-Haftung sowie Wertersatz bei Dienstleistungen (einschl. AGV-Datenträgerpflicht
     nach Art. 7 Abs. 3) und digitalen Inhalten. -/
 theorem art14_ruecksendung_und_wertersatz :
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     let agv := Vertriebsweg.ausserhalbGeschaeftsraeume (.abschlussAusserhalb false)
     -- Rücksendefrist 14 vs. 15 Tage; entbehrlich bei Selbstabholung
     ruecksendungRechtzeitig 14 false = true ∧
@@ -585,14 +619,16 @@ theorem art14_4_a_kein_wertersatz_ohne_belehrung_oder_verlangen (f : Dienstleist
     Buchst. h Zusatzleistungen, Buchst. j Abonnements, Buchst. e und i versiegelt vs. entsiegelt,
     Buchst. l mit vs. ohne Termin). -/
 theorem art16_ausnahmen_und_gegenausnahmen :
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     let stdOpt : MitgliedstaatArt16Optionen := ⟨some false, some false⟩
     widerrufsrechtAusgeschlossenArt16 web stdOpt .keiner = .nein ∧
     widerrufsrechtAusgeschlossenArt16 web stdOpt .c_massanfertigung = .ja ∧
     widerrufsrechtAusgeschlossenArt16 web stdOpt .d_schnellVerderblich = .ja ∧
     -- Versiegelte Hygiene- und Audio-/Software-Waren (Buchst. e und i)
-    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren false) = .nein ∧
-    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren true) = .ja ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren (some true) false) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren (some true) true) = .ja ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren (some false) true) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren none true) = .offen ∧
     widerrufsrechtAusgeschlossenArt16 web stdOpt (.i_tonVideoSoftware false) = .nein ∧
     widerrufsrechtAusgeschlossenArt16 web stdOpt (.i_tonVideoSoftware true) = .ja ∧
     -- Alkoholische Getränke (Buchst. g): erst nach > 30 Tagen (`30` vs. `31`)
@@ -610,14 +646,35 @@ theorem art16_ausnahmen_und_gegenausnahmen :
     widerrufsrechtAusgeschlossenArt16 web stdOpt .k_oeffentlicheVersteigerung = .ja := by
   decide
 
-/-- Art. 16 Buchst. m und Buchst. a i. V. m. Art. 3 Abs. 1a: Kumulative dreistufige
+/-- Art. 16 Abs. 1 Buchst. e i. V. m. EuGH Rs. C-681/17 (*slewo*): Das bloße Entfernen einer
+    Schutzfolie bzw. Versiegelung genügt für den Ausschluss des Widerrufsrechts nicht — die Ware
+    muss zusätzlich aus Gründen des Gesundheitsschutzes oder aus Hygienegründen nicht zur Rückgabe
+    geeignet sein. Ist sie nach Reinigung/Desinfektion rückgabefähig (z. B. Matratze mit entfernter
+    Schutzfolie wie in *slewo*, `nichtZurRueckgabeGeeignet = some false`), greift Buchst. e
+    universell nicht (`.nein`); bei ungeklärter Rückgabeeignung bleibt das Ergebnis `.offen`. -/
+theorem art16_1_e_hygiene_slewo_c681_17 (weg : Vertriebsweg) (opt : MitgliedstaatArt16Optionen)
+    (entsiegelt : Bool) :
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
+    let stdOpt : MitgliedstaatArt16Optionen := ⟨some false, some false⟩
+    widerrufsrechtAusgeschlossenArt16 weg opt (.e_hygieneWaren (some false) entsiegelt) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren (some false) true) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren none true) = .offen ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren none false) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 web stdOpt (.e_hygieneWaren (some true) true) = .ja := by
+  cases entsiegelt <;> simp [widerrufsrechtAusgeschlossenArt16, pruefeAbs2Abweichung,
+    istUnerbetenerBesuchOderAusflug]
+
+/-- Art. 16 Abs. 1 Buchst. m und Buchst. a i. V. m. Art. 3 Abs. 1a: Kumulative dreistufige
     Schutzprüfung bei entgeltlichen nicht-körperlichen digitalen Inhalten — und scharfe
     Schutz-Asymmetrie bei datenbezahlten Verträgen (Art. 3 Abs. 1a, ohne Zahlungspflicht), bei
     denen das Widerrufsrecht nach dem Wortlaut sofort mit Erfüllungsbeginn (Buchst. m) bzw.
     vollständiger Erbringung (Buchst. a) auch **ohne** Zustimmung, Kenntnisnahme und Bestätigung
-    erlischt! -/
+    erlischt! (Datenschutzrechtliche Rechte nach der DSGVO — insbesondere Einwilligungswiderruf
+    und Löschungsanspruch nach Art. 17 Abs. 1 Buchst. b DSGVO, vgl.
+    `EuLawLean/DSGVO/Betroffenenrechte.lean` — bleiben unberührt, ersetzen aber nicht das
+    vertragliche Widerrufsrecht nach Art. 9–15 VRR.) -/
 theorem art16_m_und_a_entgelt_vs_datenbezahlung :
-    let web := Vertriebsweg.fernabsatz true true
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     let stdOpt : MitgliedstaatArt16Optionen := ⟨some false, some false⟩
     -- Entgeltliche digitale Inhalte (Buchst. m): alle 3 Voraussetzungen kumulativ erforderlich
     widerrufsrechtAusgeschlossenArt16 web stdOpt
@@ -644,18 +701,25 @@ theorem art16_m_und_a_entgelt_vs_datenbezahlung :
   decide
 
 /-- Art. 16 Abs. 2 und Abs. 3: Mitgliedstaatliche Öffnungsklauseln bei unerbetenen Hausbesuchen
-    und Ausflügen (Abweichung von Buchst. a, b, c, e — nicht aber von d oder m!) sowie bei
-    ausdrücklich angeforderten Reparaturbesuchen (Abs. 3). -/
+    (inkl. Art. 2 Nr. 8 Buchst. c) und Ausflügen (Abweichung von Buchst. a, b, c, e — nicht aber
+    von d oder m!) sowie bei ausdrücklich angeforderten Reparaturbesuchen (Abs. 3). -/
 theorem art16_abs2_und_abs3_mitgliedstaatliche_optionen :
     let hausbesuch := Vertriebsweg.ausserhalbGeschaeftsraeume (.abschlussAusserhalb true)
-    let web := Vertriebsweg.fernabsatz true true
+    let anspracheOffen :=
+      Vertriebsweg.ausserhalbGeschaeftsraeume (.unmittelbarerAnschlussNachAnsprache none)
+    let web := Vertriebsweg.fernabsatz .onlineBenutzeroberflaeche
     let optAbweichung : MitgliedstaatArt16Optionen := ⟨some true, some false⟩
+    let optKeineAbweichung : MitgliedstaatArt16Optionen := ⟨some false, some false⟩
     let optUnbekannt : MitgliedstaatArt16Optionen := ⟨none, none⟩
     let optReparatur : MitgliedstaatArt16Optionen := ⟨some false, some true⟩
     -- Art. 16 Abs. 2: MS schützt bei unerbetenem Hausbesuch auch bei Maßanfertigung (c) und Hygiene (e)
     widerrufsrechtAusgeschlossenArt16 hausbesuch optAbweichung .c_massanfertigung = .nein ∧
-    widerrufsrechtAusgeschlossenArt16 hausbesuch optAbweichung (.e_hygieneWaren true) = .nein ∧
+    widerrufsrechtAusgeschlossenArt16 hausbesuch optAbweichung
+      (.e_hygieneWaren (some true) true) = .nein ∧
     widerrufsrechtAusgeschlossenArt16 hausbesuch optUnbekannt .c_massanfertigung = .offen ∧
+    -- Art. 2 Nr. 8 Buchst. c mit ungeklärtem Hausbesuchszusammenhang: bei MS-Abweichung offen, ohne Abweichung .ja
+    widerrufsrechtAusgeschlossenArt16 anspracheOffen optAbweichung .c_massanfertigung = .offen ∧
+    widerrufsrechtAusgeschlossenArt16 anspracheOffen optKeineAbweichung .c_massanfertigung = .ja ∧
     -- Aber Abs. 2 umfasst Buchst. d (verderblich) und m (digitale Inhalte) NICHT!
     widerrufsrechtAusgeschlossenArt16 hausbesuch optAbweichung .d_schnellVerderblich = .ja ∧
     widerrufsrechtAusgeschlossenArt16 hausbesuch optAbweichung
