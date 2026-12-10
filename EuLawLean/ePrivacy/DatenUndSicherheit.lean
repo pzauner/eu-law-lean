@@ -36,20 +36,26 @@ Quellen- und Systemhinweise (streng anhand `02002L0058-20091219` und `32013R0611
   2. **Fristen- und Stufenmodell (Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013 vs. Art. 33 Abs. 1 DSGVO):**
      Art. 2 Abs. 2 VO (EU) Nr. 611/2013 verlangt die Benachrichtigung binnen **24 Stunden** nach
      Feststellung *„soweit dies möglich ist“* (keine starre Ausschlussfrist bei objektiver
-     Unmöglichkeit) und eröffnet in **Art. 2 Abs. 3** ein zweistufiges Verfahren (Erstbenachrichtigung
-     binnen 24 h + zweite Benachrichtigung spätestens binnen **3 Tagen** bzw. bei weiterer
-     Unmöglichkeit Übermittlung der vorliegenden Angaben mit Begründung), während Art. 33 Abs. 1
-     DSGVO **72 Stunden** vorsieht.
+     Unmöglichkeit, jedoch unter Fortgeltung des Unverzüglichkeitsgebots aus Art. 4 Abs. 3 UAbs. 1
+     RL 2002/58/EG bzw. der schnellstmöglichen Nachholung → `.offen`) und eröffnet in **Art. 2
+     Abs. 3** ein zweistufiges Verfahren (Erstbenachrichtigung binnen 24 h + zweite Benachrichtigung
+     spätestens binnen **3 Tagen** bzw. bei weiterer Unmöglichkeit Übermittlung der vorliegenden
+     Angaben mit Begründung), während Art. 33 Abs. 1 DSGVO **72 Stunden** vorsieht.
   3. **Niedrigere Schwelle und engere Ausnahmen bei Betroffenenbenachrichtigung (Art. 4 Abs. 3
      UAbs. 2–3 RL 2002/58/EG, Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 vs. Art. 34 Abs. 1 und 3 DSGVO):**
      Art. 4 Abs. 3 UAbs. 2 greift bereits bei wahrscheinlicher Beeinträchtigung personenbezogener
      Daten oder der Privatsphäre (nicht erst bei „hohem Risiko“), verlangt für die Ausnahme einen
      Nachweis „zur Zufriedenheit der zuständigen nationalen Behörde“ sowie die engen Kriterien des
      Art. 4 Abs. 2 VO (EU) Nr. 611/2013 und kennt keine Entsprechung zu Art. 34 Abs. 3 Buchst. b
-     (nachträgliche Risikobeseitigung) oder Buchst. c (unverhältnismäßiger Aufwand mit öffentlicher
-     Bekanntmachung). Im DSGVO-Referenzmodell erfordert Art. 34 Abs. 3 Buchst. a ausdrücklich
-     geprüfte wirksame technisch-organisatorische Vorkehrungen (`Option Bool`, kein pauschaler
-     Durchwink-Automatismus).
+     DSGVO (nachträgliche Risikobeseitigung) sowie keine endgültige Befreiung nach Art. 34 Abs. 3
+     Buchst. c DSGVO (unverhältnismäßiger Aufwand mit öffentlicher Bekanntmachung): **Art. 3
+     Abs. 7 VO (EU) Nr. 611/2013** gestattet bei trotz aller zumutbaren Anstrengungen nicht
+     ermittelbaren Personen lediglich eine **übergangsweise** Bekanntmachung in großen Medien bei
+     fortbestehender Ermittlungs- und Einzelbenachrichtigungspflicht, und **Art. 3 Abs. 5 VO (EU)
+     Nr. 611/2013** erlaubt unter außergewöhnlichen Umständen nur einen **Aufschub** mit Zustimmung
+     der zuständigen Behörde. Im DSGVO-Referenzmodell erfordert Art. 34 Abs. 3 Buchst. a
+     ausdrücklich geprüfte wirksame technisch-organisatorische Vorkehrungen (`Option Bool`, kein
+     pauschaler Durchwink-Automatismus).
 
 Modelliert:
 * **Art. 4 Abs. 1–5 RL 2002/58/EG & Art. 2 Abs. 1–3, Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013:**
@@ -83,8 +89,10 @@ Modelliert:
   (Abs. 3) sowie Schutzasymmetrie gegenüber juristischen Personen (Abs. 4).
 
 Nicht modelliert:
-* Einzelne Inhaltsfelder der Anhänge I und II der VO (EU) Nr. 611/2013 sowie grenzübergreifende
-  Behördenunterrichtung nach Art. 2 Abs. 5 und Medien-Bekanntmachung nach Art. 3 Abs. 7 VO 611/2013.
+* Einzelne Inhaltsfelder der Anhänge I und II der VO (EU) Nr. 611/2013, die grenzübergreifende
+  Behördenunterrichtung nach Art. 2 Abs. 5, der behördlich genehmigte Benachrichtigungsaufschub
+  nach Art. 3 Abs. 5 sowie die übergangsweise Medien-Bekanntmachung nach Art. 3 Abs. 7 VO (EU)
+  Nr. 611/2013.
 * Technische Durchführbarkeit bei analogen Vermittlungsstellen nach der gestrichenen Erstfassung
   des Art. 3 Abs. 2–3 (`32002L0058`; in `02002L0058-20091219` durch RL 2009/136/EG aufgehoben).
 -/
@@ -455,14 +463,19 @@ deriving DecidableEq, Repr
 /-- **Art. 2 Abs. 2–3 VO (EU) Nr. 611/2013:** Prüft die Fristwahrung der Behördenmeldung unter
     Berücksichtigung des Möglichkeitsvorbehalts („soweit dies möglich ist“) sowie des zweistufigen
     Benachrichtigungsverfahrens (Erstbenachrichtigung binnen 24 h + zweite Benachrichtigung
-    spätestens binnen 3 Tagen bzw. vorliegende Angaben mit Begründung). -/
+    spätestens binnen 3 Tagen bzw. vorliegende Angaben mit Begründung).
+    Ist eine Meldung binnen 24 Stunden objektiv nicht möglich (`binnen24hMoeglich = some false`),
+    liegt zwar kein automatischer Fristverstoß (`.nein`) vor, die Rechtzeitigkeit bleibt aber wegen
+    des fortgeltenden Unverzüglichkeitsgebots (Art. 4 Abs. 3 UAbs. 1 RL 2002/58/EG) bzw. der
+    Pflicht zur schnellstmöglichen Nachholung offen (`.offen`), statt beliebige Verspätungen
+    bedingungslos als `.ja` freizugeben. -/
 def behoerdenMeldungFristgerechtVO611Art2 (m : MeldefristLageVO611Art2) : Ergebnis :=
   let stufe1 : Ergebnis :=
     if m.stundenBisErstmeldung ≤ meldefristStundenVO611_2013 then .ja
     else
       match m.binnen24hMoeglich with
       | some true => .nein
-      | some false => .ja
+      | some false => .offen
       | none => .offen
   let stufe2 : Ergebnis :=
     if !m.zweistufigeMeldungArt2Abs3 then .ja
@@ -539,7 +552,11 @@ structure DatenschutzverletzungLage where
       (keine Entsprechung in ePrivacy Art. 4 Abs. 3!). -/
   nachfolgendeRisikobeseitigungDSGVO : Bool
   /-- Art. 34 Abs. 3 Buchst. c DSGVO: Unverhältnismäßiger Aufwand mit öffentlicher Bekanntmachung
-      (keine Entsprechung in ePrivacy Art. 4 Abs. 3!). -/
+      (im ePrivacy-Regime keine endgültige Befreiung von der Einzelbenachrichtigung: Art. 3 Abs. 7
+      VO (EU) Nr. 611/2013 erlaubt bei trotz aller zumutbaren Anstrengungen nicht ermittelbaren
+      Personen lediglich eine übergangsweise Medien-Bekanntmachung bei fortbestehender Ermittlungs-
+      und Nachbenachrichtigungspflicht; Art. 3 Abs. 5 VO 611/2013 nur einen behördlich genehmigten
+      Aufschub). -/
   unverhaeltnismaessigerAufwandMitBekanntmachungDSGVO : Bool
 deriving DecidableEq, Repr
 
@@ -919,12 +936,13 @@ theorem meldefrist_grenzen_24h_vs_72h :
         tageBisZweiteMeldung := 0,
         zweiteMeldungBinnen3TagenMoeglich := some true,
         vorliegendeAngabenUndBegruendungUebermittelt := false }
-    -- Art. 2 Abs. 2 VO 611/2013: 24 h rechtzeitig (.ja); 25 h bei Möglichkeit verspätet (.nein),
-    -- bei Unmöglichkeit („soweit dies möglich ist“) kein automatischer Verstoß (.ja), bei none .offen
+    -- Art. 2 Abs. 2 VO 611/2013: 24 h rechtzeitig (.ja); 25 h bei Möglichkeit verspätet (.nein);
+    -- bei Unmöglichkeit („soweit dies möglich ist“) kein automatischer Verstoß, wegen fortgeltendem
+    -- Unverzüglichkeitsgebot (Art. 4 Abs. 3 UAbs. 1) jedoch offen (.offen), ebenso bei none
     behoerdenMeldungFristgerechtVO611Art2 basis = .ja ∧
     behoerdenMeldungFristgerechtVO611Art2 { basis with stundenBisErstmeldung := 25 } = .nein ∧
     behoerdenMeldungFristgerechtVO611Art2
-      { basis with stundenBisErstmeldung := 25, binnen24hMoeglich := some false } = .ja ∧
+      { basis with stundenBisErstmeldung := 25, binnen24hMoeglich := some false } = .offen ∧
     behoerdenMeldungFristgerechtVO611Art2
       { basis with stundenBisErstmeldung := 25, binnen24hMoeglich := none } = .offen ∧
     -- Art. 2 Abs. 3 VO 611/2013: zweistufige Meldung binnen 3 Tagen rechtzeitig (.ja); Tag 4 bei

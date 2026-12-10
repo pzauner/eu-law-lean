@@ -483,7 +483,11 @@ def ottRegimeAmDatum (datum : DatumZahl) : OTTRegime :=
       hingegen **in** den Anwendungsbereich der ePrivacy-RL (`erlegtAnbieternVerarbeitungspflichtAuf
       = true` → kein Ausschluss nach Art. 1 Abs. 3, sondern volle Prüfung nach Art. 15 Abs. 1!). -/
 structure AusschlussArt1Abs3 where
-  /-- Tätigkeit außerhalb des Anwendungsbereichs des Unionsrechts (z. B. Titel V/VI EUV). -/
+  /-- Tätigkeit außerhalb des Anwendungsbereichs des Unionsrechts (z. B. Titel V/VI EUV).
+      Wichtiger Hinweis nach EuGH *Privacy International* (Rs. C-623/17): Ein Staatssicherheitszweck
+      allein rechtfertigt noch keine Einordnung `ausserhalbUnionsrecht = true`, insbesondere nicht,
+      wenn Anbietern elektronischer Kommunikationsdienste gesetzliche Verarbeitungs- oder
+      Übermittlungspflichten auferlegt werden. -/
   ausserhalbUnionsrecht : Bool
   /-- Öffentliche Sicherheit. -/
   oeffentlicheSicherheit : Bool
@@ -501,7 +505,9 @@ deriving DecidableEq, Repr
 
 /-- Art. 1 Abs. 3 i. V. m. EuGH *Privacy International* (C-623/17): Greift ein Bereichsausschluss?
     Bei `erlegtAnbieternVerarbeitungspflichtAuf = true` (und Unionsrechtsbezug) greift Art. 1
-    Abs. 3 **nicht** — die Maßnahme unterliegt vielmehr der Richtlinie und Art. 15 Abs. 1! -/
+    Abs. 3 **nicht** — die Maßnahme unterliegt vielmehr der Richtlinie und Art. 15 Abs. 1!
+    Nach *Privacy International* (Rs. C-623/17) rechtfertigt ein bloßer Staatssicherheitszweck
+    allein noch keine Einordnung als `ausserhalbUnionsrecht = true`. -/
 def istAusgeschlossenArt1Abs3 (a : AusschlussArt1Abs3) : Bool :=
   if a.ausserhalbUnionsrecht then true
   else if a.erlegtAnbieternVerarbeitungspflichtAuf then false
@@ -528,7 +534,10 @@ structure AnwendungsbereichLageArt1Art3 where
 deriving DecidableEq, Repr
 
 /-- Art. 1 Abs. 1–3 und Art. 3: Fällt der Dienst am Kalenderdatum `datum` in den allgemeinen
-    Anwendungsbereich der ePrivacy-RL? Das EECC-OTT-Regime wird verbindlich aus `datum` abgeleitet. -/
+    Anwendungsbereich der ePrivacy-RL? Das EECC-OTT-Regime wird verbindlich aus `datum` abgeleitet.
+    Beachte zu `a.ausschlussArt1Abs3.ausserhalbUnionsrecht`: Nach EuGH *Privacy International*
+    (Rs. C-623/17) rechtfertigt ein Staatssicherheitszweck allein noch keine Einordnung als
+    `ausserhalbUnionsrecht = true`. -/
 def allgemeinerAnwendungsbereichArt1Art3 (datum : DatumZahl)
     (a : AnwendungsbereichLageArt1Art3) : Ergebnis :=
   if istAusgeschlossenArt1Abs3 a.ausschlussArt1Abs3 then .nein
@@ -777,9 +786,12 @@ inductive VorratsspeicherungsArtArt15 where
   /-- Allgemeine und unterschiedslose Vorratsspeicherung von **IP-Adressen**, die der Quelle einer
       Internetverbindung zugewiesen sind: nach *La Quadrature du Net* (C-511/18, Rn. 155–156) und
       *La Quadrature du Net II* (C-470/21) unter strikten zeitlichen, verfahrensrechtlichen und
-      strukturellen Garantien (u. a. wirksame Trennung der Datensätze) auch zur Bekämpfung schwerer
-      Kriminalität, zur Abwehr schwerer Bedrohungen der öffentlichen Sicherheit sowie zur Bekämpfung
-      bestimmter online begangener Straftaten/Urheberrechtsverletzungen zulässig. -/
+      strukturellen Garantien (u. a. wirksame Trennung der Datensätze) für nationale Sicherheit,
+      schwere Kriminalität, schwere Bedrohungen der öffentlichen Sicherheit und bestimmte online
+      begangene Straftaten zulässig; für eine allgemeine Quell-IP-Speicherung allein zu rein
+      zivilrechtlicher Drittrechtsdurchsetzung (`.sonstigerZweck`) bleibt die Zulässigkeit offen
+      (`.offen`), da *Promusicae* (C-275/06) und *Mircom* (C-597/19) die Herausgabe bereits
+      rechtmäßig gespeicherter Daten betreffen. -/
   | allgemeinIPAdressenQuelle
 deriving DecidableEq, Repr
 
@@ -844,9 +856,12 @@ def beschraenkungZulaessigArt15 (b : BeschraenkungsLageArt15) : Ergebnis :=
             (optionBoolZuErgebnis b.ernsteBedrohungNationaleSicherheit)
             (optionBoolZuErgebnis b.strengeZeitlicheUndVerfahrensgarantienIP)
         | .straftatenVerhuetungErmittlungVerfolgung
-        | .oeffentlicheSicherheit
-        | .sonstigerZweck =>
+        | .oeffentlicheSicherheit =>
           optionBoolZuErgebnis b.strengeZeitlicheUndVerfahrensgarantienIP
+        | .sonstigerZweck =>
+          match b.strengeZeitlicheUndVerfahrensgarantienIP with
+          | some false => .nein
+          | _ => .offen
         | _ => .nein
     ergebnisUnd basis (ergebnisUnd zweckZulaessig speicherungZulaessig)
 
@@ -1204,13 +1219,26 @@ theorem art15_katalog_und_vorratsdatenspeicherung :
     beschraenkungZulaessigArt15
       { ipVorratSchwereKriminalitaet with strengeZeitlicheUndVerfahrensgarantienIP := some false } = .nein ∧
     -- Sonstiger Zweck / zivil- & urheberrechtliche Durchsetzung (Promusicae C-275/06, Mircom C-597/19):
-    -- nicht pauschal .nein, sondern .offen bei ungeklärter Verhältnismäßigkeit und .ja bei gesetzlichem
-    -- verhältnismäßigem Ausgleich!
+    -- bei Herausgabe ohne allgemeine Vorratsspeicherung .offen bei ungeklärter Verhältnismäßigkeit,
+    -- .ja bei gesetzlichem verhältnismäßigem Ausgleich und .nein bei fehlender Verhältnismäßigkeit;
+    -- eine allgemeine Quell-IP-Vorratsspeicherung allein zu zivilrechtlichem Drittzweck bleibt
+    -- hingegen selbst bei erfüllten IP-Garantien .offen (La Quadrature du Net I/II billigte
+    -- allgemeine Quell-IP-Speicherung nur für nationale Sicherheit, schwere Kriminalität und Straftaten)
     beschraenkungZulaessigArt15 zivilrechtlicheAuskunft = .offen ∧
     beschraenkungZulaessigArt15
       { zivilrechtlicheAuskunft with schutzRechteAndererVerhaeltnismaessig := some true } = .ja ∧
     beschraenkungZulaessigArt15
-      { zivilrechtlicheAuskunft with schutzRechteAndererVerhaeltnismaessig := some false } = .nein := by
+      { zivilrechtlicheAuskunft with schutzRechteAndererVerhaeltnismaessig := some false } = .nein ∧
+    beschraenkungZulaessigArt15
+      { zivilrechtlicheAuskunft with
+        speicherungsArt := .allgemeinIPAdressenQuelle,
+        strengeZeitlicheUndVerfahrensgarantienIP := some true,
+        schutzRechteAndererVerhaeltnismaessig := some true } = .offen ∧
+    beschraenkungZulaessigArt15
+      { zivilrechtlicheAuskunft with
+        speicherungsArt := .allgemeinIPAdressenQuelle,
+        strengeZeitlicheUndVerfahrensgarantienIP := some false,
+        schutzRechteAndererVerhaeltnismaessig := some true } = .nein := by
   decide
 
 /-- **Cross-Act-Satz (Art. 95 DSGVO *lex specialis* & stichtagsgebundene EECC-OTT-Bindung):**

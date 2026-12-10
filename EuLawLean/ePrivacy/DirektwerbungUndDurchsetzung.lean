@@ -33,16 +33,23 @@ Quellen- und Systemhinweise (streng anhand der lokalen Primärtext-Extrakte):
      gebührenpflichtige Eintragung in ein Opt-out-Register) macht den einzelnen Werbenden, der das
      geltende nationale Opt-out-Regime beachtet, nicht automatisch rechtswidrig.
   3. **Sprachfassungsdivergenz (`N1`) und absolutes Transparenzverbot in Art. 13 Abs. 4:**
-     DE („Versendens **elektronischer Nachrichten**“), FR (*„messages électroniques“*) und ES
-     (*„mensajes electrónicos“*) erfassen elektronische Direktwerbungsnachrichten breit — gestützt
-     durch **ErwG 43**, der ausdrücklich auch „Anrufernummern“ nennt —, während EN (*„electronic
-     mail“*), IT (*„posta elettronica“*), NL (*„elektronische post“*) und PL (*„poczty
-     elektronicznej“*) das absolute Verbot auf elektronische Post im engeren Sinne beschränken.
-     Das Modell bildet diese Divergenz explizit über `LesartArt13Abs4Medium` ab (keine
-     stillschweigende Verengung auf E-Mail!). Innerhalb seines Anwendungsbereichs ist Art. 13
-     Abs. 4 **„auf jeden Fall verboten“** — unüberwindbar durch Einwilligung, Soft-Opt-in oder
-     B2B-Status — und wird hier **unmittelbar an `EuLawLean.ECommerce.werbeTransparenzKonformArt6`**
-     (Art. 6 RL 2000/31/EG) gekoppelt!
+     EN (*„electronic mail“*), IT (*„posta elettronica“*), NL (*„e-mail“*) und PL (*„poczty
+     elektronicznej“*) verwenden den in **Art. 2 Buchst. h** legaldefinierten Begriff der
+     elektronischen Post (jede über ein öffentliches Kommunikationsnetz verschickte Text-, Sprach-,
+     Ton- oder Bildnachricht, die im Netz oder im Endgerät des Empfängers gespeichert werden kann;
+     **ErwG 40** bestätigt ausdrücklich *„elektronische Post, einschließlich SMS“*). SMS, MMS,
+     Messenger- und Sprachboxnachrichten fallen daher in **allen** Sprachfassungen unter Art. 13
+     Abs. 4 (ebenso wie unter Abs. 1–2). Die echte Sprachdivergenz (`N1`) betrifft hingegen
+     **nicht speicherbare Echtzeit-Kommunikation** — insbesondere **menschliche Live-Anrufe und
+     Automatenanrufe mit verschleierter Anrufernummer** (sowie Fax): DE („Versendens
+     **elektronischer Nachrichten**“), FR (*„messages électroniques“*) und ES (*„mensajes
+     electrónicos“*) — gestützt durch **ErwG 43**, der ausdrücklich auch „Anrufernummern“ nennt —
+     erfassen auch diese Echtzeit-Anrufe unter Art. 13 Abs. 4, während EN/IT/NL/PL das absolute
+     Verbot auf speicherbare elektronische Post i. S. d. Art. 2 Buchst. h beschränken.
+     Das Modell bildet diese Divergenz explizit über `LesartArt13Abs4Medium` ab. Innerhalb seines
+     Anwendungsbereichs ist Art. 13 Abs. 4 **„auf jeden Fall verboten“** — unüberwindbar durch
+     Einwilligung, Soft-Opt-in oder B2B-Status — und wird hier **unmittelbar an
+     `EuLawLean.ECommerce.werbeTransparenzKonformArt6`** (Art. 6 RL 2000/31/EG) gekoppelt!
 * **Cross-Act-Brücke zur E-Commerce-RL & UGP-RL (`EuLawLean.ECommerce`, `EuLawLean.UGP`):**
   - Art. 13 Abs. 4 ePrivacy-RL verweist unmittelbar auf **Art. 6 RL 2000/31/EG** (sowohl für die
     Nachricht selbst als auch für verlinkte Websites); die Prüfung erfolgt ohne Duplizierung direkt
@@ -86,8 +93,12 @@ Modelliert:
 
 Lesarten:
 * `LesartArt13Abs4Medium` (`N1`): `.deFrEsElektronischeNachricht` (DE/FR/ES + ErwG 43
-  „Anrufernummern“) vs. `.enItNlPlElectronicMail` (EN/IT/NL/PL: Beschränkung auf elektronische Post
-  im engeren Sinne).
+  „Anrufernummern“: erfasst neben elektronischer Post i. S. d. Art. 2 Buchst. h auch nicht
+  speicherbare Echtzeit-Anrufe — menschliche Live-Anrufe und Automatenanrufe — sowie Fax) vs.
+  `.enItNlPlElectronicMail` (EN *„electronic mail“*, IT *„posta elettronica“*, NL *„e-mail“*,
+  PL *„poczty elektronicznej“*: Beschränkung auf speicherbare elektronische Post i. S. d. Art. 2
+  Buchst. h inkl. E-Mail, SMS, MMS, Messenger und Sprachbox — ohne nicht speicherbare
+  Echtzeit-Anrufe und Fax).
 
 Nicht modelliert:
 * Konkrete mitgliedstaatliche B2B-Opt-out-Register (Art. 13 Abs. 5, ErwG 45) sowie nationale
@@ -232,41 +243,50 @@ def verbandsklagen_anhangI_nr10 : Zitat := zitat "02020L1828-20260802" "Anhang I
 
 /-- Kommunikationskanal einer Direktwerbungsmaßnahme nach Art. 13 Abs. 1–4. -/
 inductive KommunikationskanalArt13 where
-  /-- Abs. 1: Automatische Anruf- und Kommunikationssysteme ohne menschlichen Eingriff. -/
+  /-- Abs. 1: Automatische Anruf- und Kommunikationssysteme ohne menschlichen Eingriff (nicht
+      speicherbare Echtzeit-Automatenanrufe; unterliegt bei Art. 13 Abs. 4 der Sprachdivergenz `N1`). -/
   | automatischeAnrufmaschine
-  /-- Abs. 1: Faxgerät. -/
+  /-- Abs. 1: Faxgerät (unterliegt bei Art. 13 Abs. 4 der Sprachdivergenz `N1`). -/
   | faxgeraet
-  /-- Abs. 1 und Abs. 2: Klassische elektronische Post (E-Mail i. S. d. Art. 2 Buchst. h). -/
+  /-- Abs. 1, 2 und 4: Klassische E-Mail als elektronische Post i. S. d. Art. 2 Buchst. h
+      (unterliegt in **allen** Sprachfassungen Art. 13 Abs. 4). -/
   | elektronischePost
-  /-- Sonstige elektronische Kurznachricht / Instant-Messenger-Nachricht (z. B. SMS / OTT-Messenger):
-      unterliegt nach ErwG 40 und Art. 2 Buchst. h für Abs. 1–2 dem Einwilligungs- bzw. Soft-Opt-in-
-      Regime elektronischer Post, divergiert jedoch bei **Art. 13 Abs. 4** (`N1`) zwischen der
-      weiten DE/FR/ES-Fassung („elektronischer Nachrichten“) und der engen EN/IT/NL/PL-Fassung
-      (*„electronic mail“* im engeren E-Mail-Sinne). -/
-  | elektronischeNachrichtOhneEMail
-  /-- Abs. 3: Sonstige unerbetene Nachrichten zur Direktwerbung (insb. menschliche Werbeanrufe,
-      ErwG 42, ErwG 43 „Anrufernummern“). -/
+  /-- Abs. 1, 2 und 4: Speicherbare Kurznachrichten, MMS, Messenger- und Sprachboxnachrichten —
+      fallen als Text-, Sprach-, Ton- oder Bildnachrichten nach **Art. 2 Buchst. h** und **ErwG 40**
+      (*„e-mails, including SMS messages“*) in **allen** Sprachfassungen unter „elektronische Post“
+      (*„electronic mail“*) und damit einheitlich sowohl unter Abs. 1–2 als auch unter **Art. 13
+      Abs. 4**! -/
+  | smsMmsMessenger
+  /-- Abs. 3: Nicht speicherbare sonstige Echtzeit-Direktwerbung, insbesondere menschliche
+      Live-Werbeanrufe (ErwG 42, ErwG 43 „Anrufernummern“; unterliegt bei Art. 13 Abs. 4 der
+      Sprachdivergenz `N1`). -/
   | sonstigeDirektwerbung
 deriving DecidableEq, Repr
 
 /-- **Sprachfassungsdivergenz (`N1`) zu Art. 13 Abs. 4 (Medium):**
     * `.deFrEsElektronischeNachricht`: DE („Versendens **elektronischer Nachrichten**“), FR
-      (*„messages électroniques“*) und ES (*„mensajes electrónicos“*) — erfasst alle elektronischen
-      Direktwerbungsnachrichten (E-Mail, SMS/Messenger, automatische Anrufe, Fax und elektronische
-      Werbeanrufe; gestützt durch **ErwG 43**, der ausdrücklich auch „Anrufernummern“ nennt).
+      (*„messages électroniques“*) und ES (*„mensajes electrónicos“*) — erfasst neben elektronischer
+      Post i. S. d. Art. 2 Buchst. h (E-Mail, SMS, MMS, Messenger, Sprachbox) auch **nicht
+      speicherbare Echtzeit-Kommunikation**, insbesondere menschliche Live-Anrufe und
+      Automatenanrufe mit verschleierter Anrufernummer (gestützt durch **ErwG 43**, der ausdrücklich
+      „Anrufernummern“ nennt) sowie Fax.
     * `.enItNlPlElectronicMail`: EN (*„electronic mail“*), IT (*„posta elettronica“*), NL
-      (*„elektronische post“*) und PL (*„poczty elektronicznej“*) — beschränkt das absolute
-      Verbot des Art. 13 Abs. 4 auf klassische elektronische Post (E-Mail). -/
+      (*„e-mail“*) und PL (*„poczty elektronicznej“*) — beschränkt das absolute Verbot des Art. 13
+      Abs. 4 auf den legaldefinierten Begriff der elektronischen Post nach **Art. 2 Buchst. h**
+      (E-Mail sowie SMS, MMS, Messenger und Sprachbox nach ErwG 40), klammert aber nicht
+      speicherbare Echtzeit-Anrufe (menschliche Live-Anrufe und Automatenanrufe) sowie Fax aus. -/
 inductive LesartArt13Abs4Medium where
   | deFrEsElektronischeNachricht
   | enItNlPlElectronicMail
 deriving DecidableEq, Repr
 
 /-- Prüft, ob das absolute Verbot des **Art. 13 Abs. 4** unter der gewählten Sprachlesart
-    (`LesartArt13Abs4Medium`) auf den jeweiligen Kommunikationskanal anwendbar ist. -/
+    (`LesartArt13Abs4Medium`) auf den jeweiligen Kommunikationskanal anwendbar ist.
+    Speicherbare elektronische Post i. S. d. Art. 2 Buchst. h (E-Mail sowie SMS, MMS, Messenger und
+    Sprachbox gem. ErwG 40) ist in **beiden** Lesarten erfasst; die Sprachdivergenz (`N1`) greift
+    bei nicht speicherbaren Echtzeit-Anrufen (Live- und Automatenanrufe) sowie Fax. -/
 def art13Abs4GiltFuerKanal (lesart : LesartArt13Abs4Medium) : KommunikationskanalArt13 → Bool
-  | .elektronischePost => true
-  | .elektronischeNachrichtOhneEMail
+  | .elektronischePost | .smsMmsMessenger => true
   | .automatischeAnrufmaschine
   | .faxgeraet
   | .sonstigeDirektwerbung =>
@@ -424,7 +444,7 @@ def direktwerbungZulaessigArt13 (lesart : LesartArt13Abs4Medium) (d : Direktwerb
         | some e => einwilligungWirksam e
       match d.kanal with
       | .automatischeAnrufmaschine | .faxgeraet => einw
-      | .elektronischePost | .elektronischeNachrichtOhneEMail =>
+      | .elektronischePost | .smsMmsMessenger =>
         let soft : Ergebnis :=
           match d.softOptInAbs2 with
           | none => .nein
@@ -575,17 +595,25 @@ theorem art13_4_ueberschreibt_einwilligung_softoptin_und_b2b
         ergebnisNicht, ergebnisUnd]
 
 /-- **Befund `N1` (`B1`-Divergenzsatz zu Art. 13 Abs. 4 — DE/FR/ES „elektronische Nachrichten“ +
-    ErwG 43 „Anrufernummern“ vs. EN/IT/NL/PL *„electronic mail“*):**
-    Für nicht-E-Mail-basierte elektronische Direktwerbung mit verschleierter Absenderidentität
-    divergieren beide Sprachfassungen unmittelbar im Ergebnis:
-    1. **SMS- oder Messenger-Werbung ohne Einwilligung an juristische Person (B2B, Art. 13 Abs. 5):**
-       DE/FR/ES verbieten zwingend über Art. 13 Abs. 4 (`.nein`), während EN/IT/NL/PL Art. 13
-       Abs. 4 nicht anwenden (`.offen`).
-    2. **SMS- oder Messenger-Werbung ohne Einwilligung an natürliche Person (direkter Abs.-4-Tatbestand):**
-       `verstossGegenArt13Abs4MitLesart` ergibt `.ja` unter DE/FR/ES vs. `.nein` unter EN/IT/NL/PL.
-    3. **SMS- oder Messenger-Werbung mit Einwilligung (oder Soft-Opt-in) sowie menschlicher Werbeanruf
-       ohne Einwilligung im Opt-out-MS mit verschleierter Anrufernummer (ErwG 43):**
-       DE/FR/ES verbieten zwingend (`.nein`), während EN/IT/NL/PL die Maßnahme zulassen (`.ja`)! -/
+    ErwG 43 „Anrufernummern“ vs. EN/IT/NL/PL *„electronic mail“* / *„e-mail“*):**
+    Während speicherbare elektronische Post i. S. d. Art. 2 Buchst. h (E-Mail sowie SMS, MMS,
+    Messenger und Sprachbox nach ErwG 40) in **allen** Sprachfassungen unter Art. 13 Abs. 4 fällt,
+    divergieren beide Sprachfassungen bei **nicht speicherbaren Echtzeit-Anrufen** (menschliche
+    Live-Anrufe und Automatenanrufe mit verschleierter Anrufernummer nach ErwG 43) unmittelbar im
+    Ergebnis:
+    1. **Menschlicher Live-Werbeanruf ohne Einwilligung im Opt-out-MS mit verschleierter
+       Anrufernummer:** DE/FR/ES verbieten zwingend über Art. 13 Abs. 4 (`.nein`), während
+       EN/IT/NL/PL Art. 13 Abs. 4 nicht anwenden und den Anruf zulassen (`.ja`).
+    2. **Menschlicher Live-Werbeanruf an juristische Person (B2B, Art. 13 Abs. 5) mit verschleierter
+       Anrufernummer:** DE/FR/ES `.nein` vs. EN/IT/NL/PL `.offen`.
+    3. **Automatenanruf (automatische Anrufmaschine) mit vorheriger Einwilligung bzw. im B2B-Verkehr
+       mit verschleierter Anrufernummer:** DE/FR/ES `.nein` vs. EN/IT/NL/PL `.ja` (B2C mit
+       Einwilligung) bzw. `.offen` (B2B).
+    4. **Direkter Art.-13-Abs.-4-Tatbestand (`verstossGegenArt13Abs4MitLesart`) bei Live- und
+       Automatenanrufen:** `.ja` unter DE/FR/ES vs. `.nein` unter EN/IT/NL/PL.
+    5. **Konsistenzkontrolle für SMS mit Bestandskundenregel (Art. 13 Abs. 2) und verschleiertem
+       Absender:** Da SMS nach Art. 2 Buchst. h und ErwG 40 in allen Sprachfassungen „electronic
+       mail“ sind, liefern **beide** Lesarten einheitlich `.nein`! -/
 theorem art13_4_sprachdivergenz_n1_elektronische_nachricht_vs_email :
     let verschleiertAbs4 : AbsenderTransparenzArt13Abs4 :=
       { absenderIdentitaetVerschleiertOderVerheimlicht := true,
@@ -596,18 +624,12 @@ theorem art13_4_sprachdivergenz_n1_elektronische_nachricht_vs_email :
       { aktiveBestaetigendeHandlung := true, vorangekreuztesKaestchen := false,
         freiwilligFuerBestimmtenFall := some true, klarUndUmfassendInformiert := some true,
         widerrufen := false }
-    let smsB2BOhneEinw : DirektwerbungLageArt13 :=
-      { kanal := .elektronischeNachrichtOhneEMail,
-        empfaengerArt := .juristischePerson,
-        vorherigeEinwilligung := none,
-        softOptInAbs2 := none,
-        msRegimeAbs3 := .optIn,
-        empfaengerHatOptOutErklaert := false,
-        transparenzAbs4 := verschleiertAbs4 }
-    let smsB2CMitEinw : DirektwerbungLageArt13 :=
-      { smsB2BOhneEinw with
-        empfaengerArt := .natuerlichePerson,
-        vorherigeEinwilligung := some gueltigeEinw }
+    let vollSoftOptIn : BestandskundenSoftOptInArt13Abs2 :=
+      { imZusammenhangMitVerkaufRechtmaessigErhalten := some true,
+        eigeneAehnlicheProdukteOderDienste := some true,
+        ablehnungBeiErhebungKlarUndGebuehrenfrei := true,
+        ablehnungBeiJederUebertragungKlarUndGebuehrenfrei := true,
+        kundeHatNichtAbgelehnt := true }
     let voiceOptOutOhneEinw : DirektwerbungLageArt13 :=
       { kanal := .sonstigeDirektwerbung,
         empfaengerArt := .natuerlichePerson,
@@ -616,20 +638,52 @@ theorem art13_4_sprachdivergenz_n1_elektronische_nachricht_vs_email :
         msRegimeAbs3 := .optOut,
         empfaengerHatOptOutErklaert := false,
         transparenzAbs4 := verschleiertAbs4 }
-    -- (1) B2B SMS/Messenger ohne Einwilligung mit Abs.-4-Verstoß: DE/FR/ES .nein vs. EN/IT/NL/PL .offen
-    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht smsB2BOhneEinw = .nein ∧
-    direktwerbungZulaessigArt13 .enItNlPlElectronicMail smsB2BOhneEinw = .offen ∧
-    -- (2) Direkter Art.-13-Abs.-4-Verstoß bei SMS/Messenger ohne Einwilligung: DE/FR/ES .ja vs. EN .nein
-    verstossGegenArt13Abs4MitLesart .deFrEsElektronischeNachricht
-      .elektronischeNachrichtOhneEMail verschleiertAbs4 = .ja ∧
-    verstossGegenArt13Abs4MitLesart .enItNlPlElectronicMail
-      .elektronischeNachrichtOhneEMail verschleiertAbs4 = .nein ∧
-    -- (3) SMS/Messenger mit Einwilligung & verschleiertem Absender: DE/FR/ES .nein vs. EN .ja
-    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht smsB2CMitEinw = .nein ∧
-    direktwerbungZulaessigArt13 .enItNlPlElectronicMail smsB2CMitEinw = .ja ∧
-    -- (4) Voice-Call ohne Einwilligung im Opt-out-MS mit falscher Anrufernummer (ErwG 43): .nein vs. .ja
+    let voiceB2B : DirektwerbungLageArt13 :=
+      { voiceOptOutOhneEinw with empfaengerArt := .juristischePerson }
+    let automatenAnrufB2CMitEinw : DirektwerbungLageArt13 :=
+      { kanal := .automatischeAnrufmaschine,
+        empfaengerArt := .natuerlichePerson,
+        vorherigeEinwilligung := some gueltigeEinw,
+        softOptInAbs2 := none,
+        msRegimeAbs3 := .optIn,
+        empfaengerHatOptOutErklaert := false,
+        transparenzAbs4 := verschleiertAbs4 }
+    let automatenAnrufB2B : DirektwerbungLageArt13 :=
+      { automatenAnrufB2CMitEinw with
+        empfaengerArt := .juristischePerson,
+        vorherigeEinwilligung := none }
+    let smsSoftOptInVerschleiert : DirektwerbungLageArt13 :=
+      { kanal := .smsMmsMessenger,
+        empfaengerArt := .natuerlichePerson,
+        vorherigeEinwilligung := none,
+        softOptInAbs2 := some vollSoftOptIn,
+        msRegimeAbs3 := .optIn,
+        empfaengerHatOptOutErklaert := false,
+        transparenzAbs4 := verschleiertAbs4 }
+    -- (1) Menschlicher Live-Werbeanruf ohne Einwilligung im Opt-out-MS mit verschleierter Anrufernummer: DE/FR/ES .nein vs. EN/IT/NL/PL .ja
     direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht voiceOptOutOhneEinw = .nein ∧
-    direktwerbungZulaessigArt13 .enItNlPlElectronicMail voiceOptOutOhneEinw = .ja := by
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail voiceOptOutOhneEinw = .ja ∧
+    -- (2) Menschlicher Live-Werbeanruf im B2B mit verschleierter Anrufernummer: DE/FR/ES .nein vs. EN/IT/NL/PL .offen
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht voiceB2B = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail voiceB2B = .offen ∧
+    -- (3) Automatenanruf mit Einwilligung (B2C) bzw. im B2B mit verschleierter Anrufernummer: DE/FR/ES .nein vs. EN/IT/NL/PL .ja / .offen
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht automatenAnrufB2CMitEinw = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail automatenAnrufB2CMitEinw = .ja ∧
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht automatenAnrufB2B = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail automatenAnrufB2B = .offen ∧
+    -- (4) Direkter Art.-13-Abs.-4-Verstoß bei Live- und Automatenanrufen: DE/FR/ES .ja vs. EN/IT/NL/PL .nein
+    verstossGegenArt13Abs4MitLesart .deFrEsElektronischeNachricht
+      .sonstigeDirektwerbung verschleiertAbs4 = .ja ∧
+    verstossGegenArt13Abs4MitLesart .enItNlPlElectronicMail
+      .sonstigeDirektwerbung verschleiertAbs4 = .nein ∧
+    verstossGegenArt13Abs4MitLesart .deFrEsElektronischeNachricht
+      .automatischeAnrufmaschine verschleiertAbs4 = .ja ∧
+    verstossGegenArt13Abs4MitLesart .enItNlPlElectronicMail
+      .automatischeAnrufmaschine verschleiertAbs4 = .nein ∧
+    -- (5) Konsistenz (Art. 2 Buchst. h + ErwG 40): SMS mit Bestandskundenregel (Abs. 2) und
+    --     verschleiertem Absender ergibt in BEIDEN Sprachlesarten .nein!
+    direktwerbungZulaessigArt13 .deFrEsElektronischeNachricht smsSoftOptInVerschleiert = .nein ∧
+    direktwerbungZulaessigArt13 .enItNlPlElectronicMail smsSoftOptInVerschleiert = .nein := by
   decide
 
 /-- **Cross-Act-Satz (ePrivacy Art. 13 Abs. 4 ↔ E-Commerce-RL Art. 6,
