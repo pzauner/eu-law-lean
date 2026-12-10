@@ -322,6 +322,10 @@ theorem gruppentext_zwei_jahre_und_ein_tag :
     interoperabilitaetFaellig .sofort 0 .textGruppe ⟨24, 1⟩ = true := rfl
 theorem videoanruf_nach_drei_jahren :
     interoperabilitaetFaellig .sofort 0 .videoanrufEinzeln ⟨36, 0⟩ = false := rfl
+theorem videoanruf_vier_jahre_genau :
+    interoperabilitaetFaellig .sofort 0 .videoanrufEinzeln ⟨48, 0⟩ = false := rfl
+theorem videoanruf_vier_jahre_ein_tag :
+    interoperabilitaetFaellig .sofort 0 .videoanrufEinzeln ⟨48, 1⟩ = true := rfl
 theorem videoanruf_nach_vier_jahren_und_einem_monat :
     interoperabilitaetFaellig .sofort 0 .videoanrufEinzeln ⟨49, 0⟩ = true := rfl
 

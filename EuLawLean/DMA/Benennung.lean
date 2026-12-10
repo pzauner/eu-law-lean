@@ -282,6 +282,8 @@ def jaehrlicheUeberpruefungInFrist (v : Verstrichen) : Bool := v.innerhalb 12
 
 theorem ueberpruefung_drei_jahre_genau : ueberpruefungInFrist ⟨36, 0⟩ = true := rfl
 theorem ueberpruefung_drei_jahre_ein_tag : ueberpruefungInFrist ⟨36, 1⟩ = false := rfl
+theorem jaehrlich_genau_zwoelf_monate : jaehrlicheUeberpruefungInFrist ⟨12, 0⟩ = true := rfl
+theorem jaehrlich_zwoelf_monate_ein_tag : jaehrlicheUeberpruefungInFrist ⟨12, 1⟩ = false := rfl
 theorem jaehrlich_dreizehn_monate : jaehrlicheUeberpruefungInFrist ⟨13, 0⟩ = false := rfl
 
 /-- Die jährliche Frist ist strenger als die dreijährige. -/

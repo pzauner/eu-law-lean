@@ -317,6 +317,7 @@ def pflichtenZuErfuellen (aufgefuehrt : Bool) (seitAufuehrung : Verstrichen) : B
   aufgefuehrt && erfuellungsfristAbgelaufen seitAufuehrung
 
 theorem nicht_aufgefuehrt (v : Verstrichen) : pflichtenZuErfuellen false v = false := rfl
+theorem aufgefuehrt_sechs_monate_ein_tag : pflichtenZuErfuellen true ⟨6, 1⟩ = true := rfl
 theorem aufgefuehrt_nach_sieben_monaten : pflichtenZuErfuellen true ⟨7, 0⟩ = true := rfl
 theorem aufgefuehrt_genau_sechs_monate : pflichtenZuErfuellen true ⟨6, 0⟩ = false := rfl
 
