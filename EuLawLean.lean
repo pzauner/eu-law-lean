@@ -46,3 +46,6 @@ import EuLawLean.BusSchiff.SchiffFahrgastrechte
 import EuLawLean.DSGVO.FristenUndAuskunft
 import EuLawLean.DSGVO.Betroffenenrechte
 import EuLawLean.DSGVO.HaftungUndBussgeld
+import EuLawLean.DataAct.DatenzugangUndKMU
+import EuLawLean.DataAct.B2BUndKlauseln
+import EuLawLean.DataAct.CloudWechsel
