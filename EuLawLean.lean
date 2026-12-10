@@ -115,3 +115,6 @@ import EuLawLean.ePrivacy.DirektwerbungUndDurchsetzung
 import EuLawLean.SEPA.GeltungUndIbanDiskriminierung
 import EuLawLean.SEPA.EchtzeitueberweisungenUndVoP
 import EuLawLean.SEPA.DurchsetzungUndSanktionen
+import EuLawLean.EAA.GeltungUndAusnahmen
+import EuLawLean.EAA.AkteureUndKonformitaet
+import EuLawLean.EAA.MarktueberwachungUndRechtsbehelfe
