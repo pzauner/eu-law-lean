@@ -18,12 +18,14 @@ Modelliert:
     grenzüberschreitende Aufsichtskooperation (Hinweis: Verweis auf Art. 24 RL 2007/64/EG ist
     über Art. 114 Abs. 2 RL (EU) 2015/2366 aufgefangen — `V | W1`).
 * **Art. 11 (Sanktionen — inkl. Abs. 1a, 1b, 1c, 1d und Abs. 2):**
-  - **Abs. 1 und 1a (Stichtags-Sanktionslücke):** Während die materiellen Pflichten nach Art. 5a
-    (Entgegennahme Euro-MS), Art. 5b (Entgeltgleichheit Euro-MS) und Art. 5d (Sanktionsscreening)
-    bereits am **9. Januar 2025** (`20250109`) griffen, lief die mitgliedstaatliche Frist zur
-    Festlegung der Sanktionsregeln für Art. 5a–5d („Abweichend von Absatz 1“) erst bis zum
-    **9. April 2025** (`20250409`) — formaler Beweis des 3-monatigen Übergangsfensters
-    `20250109 ≤ d < 20250409`!
+  - **Abs. 1 und 1a (historischer Umsetzungs-Zeitversatz):** Während die materiellen Pflichten nach
+    Art. 5a (Entgegennahme Euro-MS), Art. 5b (Entgeltgleichheit Euro-MS) und Art. 5d
+    (Sanktionsscreening) bereits am **9. Januar 2025** (`20250109`) griffen, lief die
+    mitgliedstaatliche Frist zur Festlegung der Sanktionsregeln für Art. 5a–5d („Abweichend von
+    Absatz 1“) erst bis zum **9. April 2025** (`20250409`) — formal charakterisiert als
+    historisches dreimonatiges Zeitversatzfenster `20250109 ≤ d < 20250409` (keine echte
+    Durchsetzungslücke angesichts der allgemeinen Behördenbefugnisse nach Art. 10 Abs. 4 und des
+    inzwischen abgelaufenen Zeitfensters).
   - **Abs. 1b (Harmonisiertes Sanktionsminimum für Verstöße gegen Art. 5d):**
     - Juristische Personen (`Buchst. a` + `UAbs. 2`): maximale Geldbußen von **mindestens 10 %**
       des jährlichen Gesamtnettoumsatzes im vorangegangenen Geschäftsjahr (bei Tochterunternehmen:
@@ -45,9 +47,11 @@ Modelliert:
   - Pflicht zur Einrichtung angemessener und wirksamer ADR-Verfahren (Abs. 1), jedoch
     mitgliedstaatliche Beschränkungsoption nach **Art. 12 Abs. 3** auf nur Verbraucher oder nur
     Verbraucher und Kleinstunternehmen (`nationalesRechtUngeklaert → .offen`).
-  - Formale Gegenüberstellung mit **Anhang I Nr. (41) RL (EU) 2020/1828**: Die gesamte SEPA-VO
-    (ohne Artikelbeschränkung!) ist über Verbandsklagen (Unterlassung und Abhilfe) durchsetzbar —
-    jedoch ausschließlich zugunsten von **Verbrauchern**, während Unternehmen (einschließlich
+  - Formale Verknüpfung mit `EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2` und
+    `stichtagAnwendungArt22Und24` auf Grundlage von **Anhang I Nr. (41) RL (EU) 2020/1828**
+    (unter ausdrücklich offengelegter Behandlung des statischen ABl.-2012-Verweises als dynamischen
+    Verweis einschließlich Art. 5a–5d): Verbandsklagen (Unterlassung und Abhilfe) stehen
+    ausschließlich zum Schutz von **Verbrauchern** offen, während Unternehmen (einschließlich
     Kleinstunternehmen) weder Zugang zu Verbandsklagen noch unionsrechtlich zwingend Zugang zu
     ADR nach Art. 12 Abs. 3 haben.
 * **Art. 13–14 (Delegierte Rechtsakte) und Art. 15 (Überprüfung und jährliche Meldungen):**
@@ -180,18 +184,49 @@ def stichtagSanktionenAllgemeinArt11Abs1 : DatumZahl := 20130201
 def stichtagSanktionenEchtzeitArt11Abs1a : DatumZahl := 20250409
 def stichtagWechselkursArt11Abs1b : DatumZahl := 20240408
 
-/-- Dreimonatige Sanktionsumsetzungs-Lücke zwischen materiellem Geltungsbeginn der Art. 5a
-    (Entgegennahme Euro-MS), Art. 5b (Entgeltgleichheit Euro-MS) und Art. 5d (Sanktionsscreening)
-    am **9. Januar 2025** (`20250109`) einerseits und der mitgliedstaatlichen Sanktionsfrist des
-    **Art. 11 Abs. 1a** am **9. April 2025** (`20250409`) andererseits. -/
-theorem sanktionsluecke_art11Abs1a_zeitfenster (d : DatumZahl)
-    (h1 : 20250109 ≤ d) (h2 : d < 20250409) :
-    pflichtArt5aZeitlichAktiv .euroMitgliedstaat .kreditinstitutOderSonstigerZdl .entgegennahme d = true ∧
-    stichtagPflichtArt5b .euroMitgliedstaat ≤ d ∧
-    stichtagArt5dEinheitlich ≤ d ∧
-    d < stichtagSanktionenEchtzeitArt11Abs1a := by
-  refine ⟨?_, h1, h1, h2⟩
-  simp [pflichtArt5aZeitlichAktiv, stichtagPflichtArt5a, stichtagArt5aEuroEntgegennahme, h1]
+/-- Prüft, ob am Datum `d` die mitgliedstaatliche Umsetzungsfrist nach Art. 11 Abs. 1a zur
+    Festlegung der Sanktionsregeln für Art. 5a–5d (`9. April 2025`) bereits abgelaufen ist.
+    Unberührt bleiben die allgemeinen Überwachungs- und Sicherstellungsbefugnisse der zuständigen
+    Behörden nach Art. 10 Abs. 4 sowie etwaige bereits vor dem 9. April 2025 erlassene nationale
+    Sanktionsvorschriften. -/
+def sanktionsUmsetzungsfristArt11Abs1aAbgelaufen (d : DatumZahl) : Bool :=
+  d ≥ stichtagSanktionenEchtzeitArt11Abs1a
+
+/-- Historisches dreimonatiges Umsetzungs-Zeitversatzfenster (9. 1. 2025 bis 8. 4. 2025) zwischen
+    dem materiellen Geltungsbeginn der ersten Stufe (Art. 5a Entgegennahme Euro-MS, Art. 5b
+    Entgeltgleichheit Euro-MS, Art. 5d Bestandskundenscreening ab `20250109`) und der
+    mitgliedstaatlichen Frist zur Festlegung der Sanktionsregeln nach **Art. 11 Abs. 1a**
+    (`20250409`).
+    Dies stellt keine echte Durchsetzungslücke dar, da die allgemeinen Aufsichts- und
+    Sicherstellungsbefugnisse der zuständigen Behörden nach Art. 10 Abs. 4 fortgalten und das
+    Zeitfenster inzwischen abgelaufen ist; der Satz charakterisiert exakt über `↔` die
+    Datumswerte `d`, an denen die materiellen Pflichten der ersten Stufe bereits konkret greifen,
+    während die mitgliedstaatliche Art.-11-Abs.-1a-Frist noch nicht abgelaufen war. -/
+theorem art11Abs1a_zeitversatz_sanktionsumsetzung (d : DatumZahl) :
+    (pflichtArt5aZeitlichAktiv .euroMitgliedstaat .kreditinstitutOderSonstigerZdl .entgegennahme d = true ∧
+     entgeltVerstossArt5bAbs1
+       { gebiet := .euroMitgliedstaat
+       , datum := d
+       , entgeltEchtzeitCent := 50
+       , entgeltStandardCent := 0
+       , entsprechendeArt := some true } = .ja ∧
+     bestandskundenScreeningKonformArt5dAbs1 true d 0 (some true) = .nein ∧
+     sanktionsUmsetzungsfristArt11Abs1aAbgelaufen d = false) ↔
+      20250109 ≤ d ∧ d < 20250409 := by
+  unfold pflichtArt5aZeitlichAktiv stichtagPflichtArt5a stichtagArt5aEuroEntgegennahme
+    entgeltVerstossArt5bAbs1 stichtagPflichtArt5b stichtagArt5bEuro
+    bestandskundenScreeningKonformArt5dAbs1 stichtagArt5dEinheitlich
+    sanktionsUmsetzungsfristArt11Abs1aAbgelaufen stichtagSanktionenEchtzeitArt11Abs1a
+    optionBoolZuErgebnis
+  constructor
+  · rintro ⟨h5a, _, _, h11⟩
+    simp only [decide_eq_true_eq] at h5a
+    simp only [decide_eq_false_iff_not, Nat.not_le] at h11
+    exact ⟨h5a, h11⟩
+  · rintro ⟨h1, h2⟩
+    have hNotLt : ¬ (d < 20250109) := Nat.not_lt.mpr h1
+    have hNotGe : ¬ (20250409 ≤ d) := Nat.not_le.mpr h2
+    simp [h1, hNotLt, hNotGe]
 
 /-- Gesetzliche Untergrenze für den Bußgeld-Höchstbetrag gegen natürliche Personen bei Verstößen
     gegen Art. 5d nach Art. 11 Abs. 1b Buchst. b: **5 000 000 EUR**. -/
@@ -241,12 +276,9 @@ theorem bussgeldrahmen_natuerlich_5mio_iff (b : Nat) :
       500000000 ≤ b := by
   simp [nationalerBussgeldrahmenKonformArt11Abs1b, mindestHoechstbusseNatuerlichEurArt11Abs1b]
 
-/-- Beidseitige Grenzen und Konzernumsatz-Durchgriff nach Art. 11 Abs. 1b:
-    - Natürliche Person: `4 999 999,99 EUR` genügt nicht, `5 000 000,00 EUR` genügt.
-    - Tochterunternehmen mit `10 Mio. EUR` Einzelumsatz und `1 Mrd. EUR` Konzernumsatz des
-      obersten Mutterunternehmens: `10 Mio. EUR` Höchstbuße (100 % des Einzelumsatzes, aber nur
-      1 % des Konzernumsatzes!) genügt **nicht**; erst `100 Mio. EUR` (10 % des Konzernumsatzes)
-      genügt! -/
+/-- Struktureller Kantencheck zu Art. 11 Abs. 1b (natürliche Person `4 999 999,99` vs.
+    `5 000 000,00 EUR` sowie Konzernumsatz-Durchgriff bei einem Tochterunternehmen mit
+    `10 Mio. EUR` Einzelumsatz und `1 Mrd. EUR` Konzernumsatz des obersten Mutterunternehmens). -/
 theorem bussgeldrahmen_art11Abs1b_beidseitige_beispiele :
     nationalerBussgeldrahmenKonformArt11Abs1b .natuerlichePerson 499999999 = false ∧
     nationalerBussgeldrahmenKonformArt11Abs1b .natuerlichePerson 500000000 = true ∧
@@ -285,6 +317,7 @@ def sanktionsAusschlussWartungArt11Abs1c (ursache : UrsacheNichterreichbarkeitAr
     | .geplanteSystemNichtverfuegbarkeit => .ja
     | .ungeplanteStoerungOderSonstiges => .nein
 
+/-- Struktureller Tabellencheck zu Art. 11 Abs. 1c (Wartungs-Ausnahme mit Vorabinformation). -/
 theorem wartungsAusschluss_art11Abs1c_faelle :
     sanktionsAusschlussWartungArt11Abs1c (.geplanteWartung (some true)) true = .ja ∧
     sanktionsAusschlussWartungArt11Abs1c (.geplanteWartung (some true)) false = .nein ∧
@@ -298,6 +331,7 @@ theorem wartungsAusschluss_art11Abs1c_faelle :
 def sanktionArt11Abs1ZulaessigGegenNutzer (nutzer : NutzerStatus) : Bool :=
   nutzer != .verbraucher
 
+/-- Struktureller Tabellencheck zu Art. 11 Abs. 2 (Verbraucher-Sanktionsausschluss). -/
 theorem verbraucher_keine_sanktion_art11Abs2 :
     sanktionArt11Abs1ZulaessigGegenNutzer .verbraucher = false ∧
     sanktionArt11Abs1ZulaessigGegenNutzer .kleinstunternehmen = true ∧
@@ -341,7 +375,8 @@ def adrZugangArt12 (msOption : AdrUmfangMitgliedstaatArt12Abs3) (nutzer : Nutzer
 theorem adr_verbraucher_immer_zugang_art12 (opt : AdrUmfangMitgliedstaatArt12Abs3) :
     adrZugangArt12 opt .verbraucher = .ja := rfl
 
-/-- Unternehmen (inkl. Kleinstunternehmen) hängen vom nationalen Recht nach Art. 12 Abs. 3 ab. -/
+/-- Struktureller Tabellencheck zu Art. 12 Abs. 3 (Unternehmen und Kleinstunternehmen hängen vom
+    nationalen Umsetzungsrecht ab). -/
 theorem adr_unternehmen_abhaengig_von_art12Abs3 :
     adrZugangArt12 .nurVerbraucher .kleinstunternehmen = .nein ∧
     adrZugangArt12 .nurVerbraucherUndKleinstunternehmen .kleinstunternehmen = .ja ∧
@@ -350,26 +385,42 @@ theorem adr_unternehmen_abhaengig_von_art12Abs3 :
   decide
 
 /-- Cross-Act-Brücke zu `EuLawLean.Verbandsklagen` (`Anhang I Nr. (41) RL (EU) 2020/1828`):
-    Ist bei einem Verstoß eines Unternehmers/ZDL gegen die SEPA-VO (gesamt — ohne
-    Artikelbeschränkung!) eine Verbandsklage (Unterlassung und/oder Abhilfe) nach RL (EU)
-    2020/1828 statthaft?
-    Verknüpft den SEPA-`NutzerStatus` mit `EuLawLean.Verbandsklagen.VerbandsklageAnwendungsbereich`
-    (Verbandsklagen stehen ausschließlich zum Schutz von **Kollektivinteressen der Verbraucher**
-    offen; zeitlicher Geltungsbeginn ab 25. Juni 2023 gemäß Art. 24 Abs. 1 RL (EU) 2020/1828). -/
+    Prüft über die echte Bezugnahme auf `EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2`
+    (mit `EuLawLean.Verbandsklagen.AnwendungsbereichLageArt2`) und den zeitlichen Geltungsbeginn
+    `EuLawLean.Verbandsklagen.stichtagAnwendungArt22Und24` (`25. Juni 2023`, Art. 24 Abs. 1), ob
+    bei einem Verstoß eines Unternehmers/ZDL gegen die SEPA-VO eine Verbandsklage (Unterlassung
+    und/oder Abhilfe) nach RL (EU) 2020/1828 eröffnet ist.
+    * **Verbraucherbeschränkung:** Gemäß Art. 2 Abs. 1 und ErwG 14 RL (EU) 2020/1828 sind
+      Verbandsklagen ausschließlich zum Schutz der **Kollektivinteressen der Verbraucher** eröffnet
+      (nicht zugunsten von Kleinstunternehmen oder sonstigen Unternehmen).
+    * **Offengelegte Auslegungsannahme (statischer vs. dynamischer Verweis):** Anhang I Nr. (41)
+      RL (EU) 2020/1828 verweist seinem Wortlaut nach statisch auf die Erstfassungs-Fundstelle
+      `ABl. L 94 vom 30.3.2012, S. 22` der VO (EU) Nr. 260/2012. Diese Modellierung behandelt
+      Anhang I Nr. (41) ausdrücklich als **dynamischen Verweis** auf die geltende konsolidierte
+      SEPA-VO einschließlich der durch VO (EU) 2024/886 eingefügten Art. 5a–5d (`normInAnhangI := true`). -/
 def verbandsklageFuerSepaVerstossZulaessig (datum : DatumZahl) (nutzer : NutzerStatus)
-    (kollektivInteressenBeeintraechtigt : Option Bool) : Ergebnis :=
+    (kollektivInteressenBeeintraechtigt : Option Bool)
+    (zeitstatus : EuLawLean.Verbandsklagen.VerstossZeitstatus := .fortdauernd) : Ergebnis :=
   if datum < EuLawLean.Verbandsklagen.stichtagAnwendungArt22Und24 then
     .nein
   else
-    match nutzer with
-    | .verbraucher => optionBoolZuErgebnis kollektivInteressenBeeintraechtigt
-    | .kleinstunternehmen | .sonstigesUnternehmenOderBehoerde => .nein
+    let verbraucherBetroffen : Option Bool :=
+      match nutzer with
+      | .verbraucher => kollektivInteressenBeeintraechtigt
+      | .kleinstunternehmen | .sonstigesUnternehmenOderBehoerde => some false
+    EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2
+      { verstossDurchUnternehmer := some true
+      , normInAnhangI := true
+      , kollektivinteressenVerbraucherBetroffenOderBedroht := verbraucherBetroffen
+      , zeitstatus := zeitstatus
+      , nationaleAusdehnungErwG18 := false }
 
 /-- Durchsetzungsasymmetrie zwischen Verbrauchern und Unternehmen (inkl. Kleinstunternehmen)
-    im Zusammenspiel von Art. 12 Abs. 3 SEPA-VO und Anhang I Nr. (41) RL (EU) 2020/1828:
-    Verbraucher genießen sowohl zwingenden ADR-Zugang als auch kollektiven Rechtsschutz über
-    Verbandsklagen (für die gesamte SEPA-VO, inkl. Art. 5a–5d und Art. 9), während Unternehmen
-    beide Rechtsbehelfe verlieren können. -/
+    im Zusammenspiel von Art. 12 Abs. 3 SEPA-VO und Anhang I Nr. (41) RL (EU) 2020/1828 (unter der
+    offengelegten dynamischen Auslegung von Anhang I Nr. (41) inkl. Art. 5a–5d):
+    Verbraucher genießen ab dem 25. 6. 2023 sowohl zwingenden ADR-Zugang als auch kollektiven
+    Rechtsschutz über `EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2`, während
+    Unternehmen beide Rechtsbehelfe verlieren können. -/
 theorem durchsetzungsasymmetrie_verbraucher_vs_unternehmen (d : DatumZahl)
     (hd : EuLawLean.Verbandsklagen.stichtagAnwendungArt22Und24 ≤ d) :
     (adrZugangArt12 .nurVerbraucher .verbraucher = .ja ∧
@@ -377,7 +428,10 @@ theorem durchsetzungsasymmetrie_verbraucher_vs_unternehmen (d : DatumZahl)
     (adrZugangArt12 .nurVerbraucher .kleinstunternehmen = .nein ∧
      verbandsklageFuerSepaVerstossZulaessig d .kleinstunternehmen (some true) = .nein) := by
   have hlt : ¬ (d < EuLawLean.Verbandsklagen.stichtagAnwendungArt22Und24) := Nat.not_lt.mpr hd
-  simp [adrZugangArt12, verbandsklageFuerSepaVerstossZulaessig, hlt, optionBoolZuErgebnis]
+  simp [adrZugangArt12, verbandsklageFuerSepaVerstossZulaessig, hlt,
+        EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2,
+        EuLawLean.Verbandsklagen.ergebnisUnd,
+        EuLawLean.Verbandsklagen.optionBoolZuErgebnis]
 
 /-! ## Art. 13–14 (Delegierte Rechtsakte) und Art. 15 (Überprüfung und Meldungen) -/
 
@@ -402,6 +456,7 @@ def delegierterRechtsaktKannInKraftTretenArt14Abs5
       else einwandsfristMonateArt14Abs5
     monateSeitUebermittlung ≥ frist
 
+/-- Struktureller Kantencheck zu Art. 14 Abs. 5 (`2`/`3` bzw. `5`/`6` Monate, Einwand, Verzicht). -/
 theorem delegierterRechtsakt_einwandsfrist_kanten :
     delegierterRechtsaktKannInKraftTretenArt14Abs5 false false 2 false = false ∧
     delegierterRechtsaktKannInKraftTretenArt14Abs5 false false 3 false = true ∧
@@ -420,7 +475,7 @@ def stichtagBerichtHindernisseArt15Abs6 : DatumZahl := 20270409
 def stichtagBerichtEntgelteUndArt5dArt15Abs2 : DatumZahl := 20281009
 def referenzdatumEntgeltentwicklungArt15Abs2_3 : DatumZahl := 20221026
 
-/-- Strukturelle Überprüfung der zeitlichen Reihenfolge der Überprüfungs- und Meldestichtage
+/-- Struktureller Tabellencheck der zeitlichen Reihenfolge der Überprüfungs- und Meldestichtage
     in Art. 15 Abs. 2–6. -/
 theorem art15_melde_und_berichtskaskade_geordnet :
     referenzdatumEntgeltentwicklungArt15Abs2_3 < stichtagEbaMeldeboegenEntwurfArt15Abs5 ∧
