@@ -1,0 +1,1143 @@
+import EuLawLean.Grundlagen.Quelle
+import EuLawLean.Grundlagen.Ergebnis
+
+/-!
+# Verbandsklagen-Richtlinie: Geltungsbereich, Anhang I, Begriffe und qualifizierte Einrichtungen (Art. 1–6 und Anhang I RL (EU) 2020/1828)
+
+Fassung: Konsolidierte Fassung vom 2. 8. 2026 (`02020L1828-20260802`, einschließlich der
+Änderungen durch DMA-VO (EU) 2022/1925, DSA-VO (EU) 2022/2065, Produktsicherheits-VO (EU)
+2023/988, Data Act VO (EU) 2023/2854, Ökodesign-VO (EU) 2024/1781, Recht-auf-Reparatur-RL (EU)
+2024/1799 und KI-VO / AI Act VO (EU) 2024/1689 sowie der Berichtigungen L 90493/2024, L 90790/2024
+und L 90789/2024) der Richtlinie (EU) 2020/1828 des Europäischen Parlaments und des Rates vom
+25. November 2020 über Verbandsklagen zum Schutz der Kollektivinteressen der Verbraucher und zur
+Aufhebung der Richtlinie 2009/22/EG; ergänzend Erstfassung ABl. L 409 vom 4. 12. 2020, S. 1
+(`32020L1828`) ausschließlich für Erwägungsgründe (ErwG 10, 14, 15, 21, 22, 23, 25, 26, 28, 29,
+30, 32).
+
+Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
+* **Konsolidierungsstichtag 2. 8. 2026:** Die konsolidierte Fassung `02020L1828-20260802` umfasst
+  die 2026 wirksam gewordenen Nachträge zu Anhang I, insbesondere die Aufnahme der
+  Recht-auf-Reparatur-RL (EU) 2024/1799 (Anhang I Nr. (70), anwendbar ab 31. 7. 2026) und der
+  KI-Verordnung / AI Act (EU) 2024/1689 (Anhang I zweite Nr. (68), anwendbar ab 2. 8. 2026 gemäß
+  Art. 110 i. V. m. Art. 113 VO (EU) 2024/1689).
+* **Doppelnummerierung `(68)` in Anhang I:** Durch Art. 110 VO (EU) 2024/1689 wurde die KI-VO als
+  Nummer `(68)` in Anhang I eingefügt, obwohl das Gesetz über digitale Dienste (DSA, VO (EU)
+  2022/2065) bereits als Nummer `(68)` geführt wird (gefolgt von Nr. `(69)` Data Act und Nr. `(70)`
+  Recht auf Reparatur). Beide Rechtsakte sind in `02020L1828-20260802` unter der Nummer `(68)`
+  enthalten.
+* **Redaktioneller Fehlverweis in Art. 2 Abs. 2:** Art. 2 Abs. 2 spricht von „Verstöße gemäß
+  Artikel 1“, obwohl der Verstoßtatbestand in **Art. 2 Abs. 1** (und nicht in Art. 1) geregelt
+  ist; alle übrigen Artikel der Richtlinie (z. B. Art. 6 Abs. 2, Art. 8 Abs. 1/3/4, Art. 9 Abs. 8,
+  Art. 16 Abs. 1, Art. 22 Abs. 3) verweisen zutreffend auf „Artikel 2 Absatz 1“.
+* **Aufgehobene Vorgängerakte in Anhang I & gesetzliche Umleitungsnormen:** Anhang I listet in der
+  konsolidierten Fassung `02020L1828-20260802` weiterhin mehrere bereits aufgehobene oder im Jahr
+  2026 auslaufende Vorgänger-Rechtsakte (u. a. Nr. `(1)` RL 85/374/EWG statt RL (EU) 2024/2853 ab
+  9. 12. 2026; Nr. `(5)` RL 1999/44/EG neben Nr. `(66)` RL (EU) 2019/771; Nr. `(11)` RL 2002/65/EG
+  aufgehoben zum 19. 6. 2026 durch RL (EU) 2023/2673 mit Umleitung auf RL 2011/83/EU; Nr. `(18)`
+  VO (EG) Nr. 1371/2007 aufgehoben zum 7. 6. 2023 mit Umleitung nach Art. 39 VO (EU) 2021/782;
+  Nr. `(19)` RL 2008/48/EG aufgehoben zum 20. 11. 2026 mit Umleitung nach Art. 47 RL (EU) 2023/2225;
+  Nr. `(44)` VO (EU) Nr. 524/2013 ODR-VO aufgehoben zum 20. 7. 2025 durch VO (EU) 2024/3228).
+* **Brücke zu bereits formalisierten Rechtsakten in `eu-law-lean`:**
+  - **In Anhang I direkt oder über gesetzliche Umleitungsnorm erfasst (18 Rechtsakte):**
+    Produkthaftung (`(1)` RL 85/374/EWG -> RL (EU) 2024/2853 via Art. 21), Klausel-RL (`(2)` RL
+    93/13/EWG), Fluggastrechte (`(13)` VO (EG) Nr. 261/2004), UGP-RL (`(14)` RL 2005/29/EG),
+    Bahnfahrgastrechte (`(18)` VO (EG) Nr. 1371/2007 -> VO (EU) 2021/782 via Art. 39),
+    Verbraucherkredit (`(19)` RL 2008/48/EG -> CCD2 RL (EU) 2023/2225 via Art. 47),
+    Schifffahrgastrechte (`(35)` VO (EU) Nr. 1177/2010), Verbraucherrechte (`(37)` RL 2011/83/EU,
+    inkl. Fernabsatz von Finanzdienstleistungen via Art. 3 RL (EU) 2023/2673 für Nr. `(11)`),
+    Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011), Pauschalreise (`(53)` RL (EU) 2015/2302),
+    DSGVO (`(56)` VO (EU) 2016/679), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf
+    (`(66)` RL (EU) 2019/771), DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065),
+    Data Act (`(69)` VO (EU) 2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689),
+    Recht auf Reparatur (`(70)` RL (EU) 2024/1799).
+  - **Über Art. 2 Abs. 3 & ErwG 21 ausdrücklich unberührt (EU-IPR):** Brüssel-Ia-VO (EU) Nr.
+    1215/2012 (mit Grenze nach ErwG 22 für Verwaltungsbehörden), Rom-I-VO (EG) Nr. 593/2008,
+    Rom-II-VO (EG) Nr. 864/2007.
+  - **Nicht in Anhang I (Stand 2. 8. 2026):** eIDAS-VO (EU) Nr. 910/2014, Umweltinfo-RL
+    2003/4/EG, DORA VO (EU) 2022/2554, Cyber Resilience Act VO (EU) 2024/2847, PPWR VO (EU)
+    2025/40 (vorbehaltlich nationaler Ausdehnung nach ErwG 18).
+
+Modelliert:
+* **Art. 1 Abs. 1–3:** Mindeststandard (mindestens ein Verbandsklageverfahren für sowohl
+  Unterlassungs- als auch Abhilfeentscheidungen), Verschlechterungsverbot (Abs. 2 Satz 3) und
+  freie Wahl der Verfahrensmittel durch qualifizierte Einrichtungen (Abs. 3).
+* **Art. 2 Abs. 1–3 & Anhang I:** Sachlicher Anwendungsbereich (Verstoß durch Unternehmer gegen
+  Anhang-I-Rechtsakte einschl. nationaler Umsetzung, Beeinträchtigung oder drohende Beeinträchtigung
+  der Kollektivinteressen der Verbraucher, innerstaatlich und grenzüberschreitend, einschließlich
+  bereits vor Klageerhebung oder vor Verfahrensabschluss eingestellter Verstöße), Unberührtheit
+  der Anhang-I-Rechtsakte, vertraglicher/außervertraglicher Abhilfen und des EU-IPR (Brüssel Ia,
+  Rom I, Rom II) sowie Abbildung der in `eu-law-lean` formalisierten Rechtsakte gegen Anhang I
+  (einschl. der 2026er Nachträge und der Doppelnummerierung `(68)`).
+* **Art. 3 Nr. 1–10:** Begriffsbestimmungen (Verbraucher, Unternehmer unabhängig von privater
+  oder öffentlicher Natur, Kollektivinteressen, qualifizierte Einrichtung, Verbandsklage,
+  Abgrenzung innerstaatliche vs. grenzüberschreitende Verbandsklage allein anhand des
+  Verhältnisses von Benennungsmitgliedstaat und Klagemitgliedstaat nach Nr. 6–7 und ErwG 23,
+  Praktik, rechtskräftige Entscheidung, Abhilfeentscheidung).
+* **Art. 4 Abs. 1–7:** Qualifizierte Einrichtungen — zwingende sechs kumulative Kriterien des
+  Art. 4 Abs. 3 Buchst. a–f für grenzüberschreitende Verbandsklagen (mit exakter
+  12-Monats-Vorbestandsschwelle in Buchst. a, Gemeinnützigkeit in Buchst. c, Insolvenzfreiheit in
+  Buchst. d, Unabhängigkeit und Konfliktvermeidungsverfahren in Buchst. e, Website-Transparenz in
+  Buchst. f), mitgliedstaatliche Kriterien für innerstaatliche Einrichtungen (Abs. 4–5),
+  Ad-hoc-Benennung ausschließlich für eine bestimmte innerstaatliche Verbandsklage (Abs. 6,
+  ErwG 28) sowie öffentliche Stellen „ungeachtet der Absätze 3 und 4“ einschl. Fortgeltung nach
+  RL 2009/22/EG (Abs. 7).
+* **Art. 5 Abs. 1–5:** Mitteilung des Verzeichnisses bis 26. 12. 2023 (Abs. 1), periodische
+  Überprüfung mindestens alle fünf Jahre (Abs. 3, exakte 5-Jahres-Grenze) mit zwingendem
+  Statusverlust bei Wegfall auch nur eines Kriteriums aus Art. 4 Abs. 3, anlassbezogene
+  Überprüfung auf Bedenken von Mitgliedstaat/Kommission sowie Geltendmachung begründeter Bedenken
+  durch den beklagten Unternehmer im Verfahren (Abs. 4–5).
+* **Art. 6 Abs. 1–3:** Grenzüberschreitende Klagebefugnis vorab benannter Einrichtungen (Abs. 1),
+  gemeinsame Klage mehrerer Einrichtungen aus verschiedenen Mitgliedstaaten (Abs. 2) sowie
+  gegenseitige Anerkennung über das Verzeichnis nach Art. 5 Abs. 1 unbeschadet des gerichtlichen
+  oder behördlichen Prüfungsrechts zum Satzungszweck im konkreten Fall (Abs. 3).
+
+Lesarten:
+* `LesartArt5Abs4VsArt6Abs3`: Genuin offene Auslegungsfrage zum Spannungsverhältnis zwischen
+  Art. 6 Abs. 3 (Bindung an das Kommissionsverzeichnis, ausdrückliches Prüfungsrecht des
+  angerufenen Gerichts/der Behörde nur zum Satzungszweck) und Art. 5 Abs. 4 Satz 3 (Möglichkeit des
+  beklagten Unternehmers, beim angerufenen Gericht begründete Bedenken gegen die Einhaltung der
+  übrigen Art.-4-Abs.-3-Kriterien geltend zu machen): `.nurWeiterleitungAnBenennungsstaat` vs.
+  `.eigenesPruefungsUndAussetzungsrechtDesGerichts`.
+* `LesartOeffentlicheStelleArt5Abs3`: Zur Anwendung der 5-Jahres-Überprüfung an Art. 4 Abs. 3
+  (Art. 5 Abs. 3) auf öffentliche Stellen, die „ungeachtet der Absätze 3 und 4“ nach Art. 4
+  Abs. 7 benannt wurden: `.freigestelltVonArt4Abs3Kriterien` vs. `.wortlautBindungAuchAnArt5Abs3`.
+
+Nicht modelliert:
+* Vollständige Einzelauslistung aller 71 Einträge des Anhangs I jenseits der 2026er Nachträge und
+  der Bezüge zu den bereits im Projekt formalisierten EU-Rechtsakten.
+* Spezifische nationale Gründungs-, Gesellschafts- oder Verwaltungsverfahrensvorschriften der
+  einzelnen Mitgliedstaaten (Art. 4 Abs. 4, ErwG 12).
+* Unterlassungs- und Abhilfemaßnahmen (Art. 7–9) sowie Finanzierung, Vergleich, Kosten,
+  Verjährung und Übergangsrecht (Art. 10–12, 16, 20–24): diese folgen in
+  `EuLawLean.Verbandsklagen.UnterlassungUndAbhilfe` und
+  `EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich`.
+-/
+
+namespace EuLawLean.Verbandsklagen
+
+open EuLawLean
+
+/-- Richtlinie (EU) 2020/1828 über Verbandsklagen zum Schutz der Kollektivinteressen der
+    Verbraucher in der konsolidierten Fassung vom 2. 8. 2026. -/
+def verbandsklagenRL : Rechtsakt where
+  celex := "02020L1828-20260802"
+  kurz := "Verbandsklagen-RL"
+  titel := "Richtlinie (EU) 2020/1828 über Verbandsklagen zum Schutz der Kollektivinteressen der Verbraucher"
+  fassung := "Konsolidierte Fassung vom 2. 8. 2026 inkl. DMA, DSA, GPSR, Data Act, ESPR, Recht auf Reparatur und KI-VO; Erwägungsgründe aus Erstfassung 32020L1828"
+
+/-! ## Wörtliche Zitate (`02020L1828-20260802`, Erwägungsgründe aus `32020L1828`) -/
+
+def art1_1 : Zitat := zitat "02020L1828-20260802" "Art. 1 Abs. 1"
+  "Diese Richtlinie enthält Vorschriften zur Sicherstellung des Bestehens eines Verfahrens für \
+  Verbandsklagen zum Schutz der Kollektivinteressen der Verbraucher in allen Mitgliedstaaten bei \
+  gleichzeitiger Festlegung angemessener Schutzmaßnahmen zur Verhinderung von Klagemissbrauch. \
+  Zweck dieser Richtlinie ist es, durch Angleichung bestimmter Aspekte der Rechts- und \
+  Verwaltungsvorschriften der Mitgliedstaaten mit Bezug auf Verbandsklagen ein hohes \
+  Verbraucherschutzniveau zu erreichen und damit zum ordnungsgemäßen Funktionieren des \
+  Binnenmarkts beizutragen. Hierzu soll diese Richtlinie auch den Zugang der Verbraucher zur \
+  Justiz verbessern."
+
+def art1_2 : Zitat := zitat "02020L1828-20260802" "Art. 1 Abs. 2"
+  "Diese Richtlinie hindert die Mitgliedstaaten nicht daran, auf nationaler Ebene \
+  verfahrensrechtliche Mittel zum Schutz der Kollektivinteressen der Verbraucher zu erlassen oder \
+  beizubehalten. Die Mitgliedstaaten stellen jedoch sicher, dass mindestens ein Verfahren zur \
+  Erhebung von Verbandsklagen, das es qualifizierten Einrichtungen ermöglicht, Verbandsklagen zur \
+  Erwirkung sowohl von Unterlassungsentscheidungen als auch von Abhilfeentscheidungen zu erheben, \
+  den Anforderungen dieser Richtlinie entspricht. Die Umsetzung dieser Richtlinie darf nicht als \
+  Rechtfertigung dafür dienen, das Verbraucherschutzniveau in den Bereichen zu senken, die von \
+  den in Anhang I aufgeführten Rechtsakten abgedeckt werden."
+
+def art1_3 : Zitat := zitat "02020L1828-20260802" "Art. 1 Abs. 3"
+  "Die qualifizierten Einrichtungen können die ihnen zum Schutz der Kollektivinteressen der \
+  Verbraucher nach Unionsrecht oder nach nationalem Recht zur Verfügung stehenden \
+  Verfahrensmittel frei wählen."
+
+def art2_1 : Zitat := zitat "02020L1828-20260802" "Art. 2 Abs. 1"
+  "Diese Richtlinie findet Anwendung auf Verbandsklagen gegen Verstöße durch Unternehmer gegen \
+  die in Anhang I enthaltenen Vorschriften des Unionsrechts einschließlich ihrer Umsetzung in \
+  nationales Recht, welche die Kollektivinteressen der Verbraucher beeinträchtigen oder zu \
+  beinträchtigen drohen. Diese Richtlinie berührt nicht die in Anhang I aufgeführten Vorschriften \
+  des Unionsrechts. Sie gilt für innerstaatliche und grenzüberschreitende Verstöße, und zwar \
+  auch dann, wenn diese Verstöße vor Erhebung der Verbandsklage oder vor Abschluss der \
+  Verbandsklage eingestellt wurden."
+
+def art2_2 : Zitat := zitat "02020L1828-20260802" "Art. 2 Abs. 2"
+  "Diese Richtlinie berührt nicht die in Anhang I in Bezug genommenen Vorschriften des \
+  Unionsrechts oder des nationalen Rechts, mit denen den Verbrauchern für Verstöße gemäß \
+  Artikel 1 vertragliche und außervertragliche Abhilfe zur Verfügung gestellt wird."
+
+def art2_3 : Zitat := zitat "02020L1828-20260802" "Art. 2 Abs. 3"
+  "Diese Richtlinie berührt nicht die Unionsvorschriften im Bereich des Internationalen \
+  Privatrechts, insbesondere nicht die Vorschriften über die Zuständigkeit der Gerichte sowie \
+  über die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen und die \
+  Vorschriften über das auf vertragliche und außervertragliche Schuldverhältnisse anzuwendende \
+  Recht."
+
+def art3_1 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 1"
+  "„Verbraucher“ jede natürliche Person, die zu Zwecken handelt, die außerhalb ihrer \
+  gewerblichen, geschäftlichen, handwerklichen oder beruflichen Tätigkeit liegen;"
+
+def art3_2 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 2"
+  "„Unternehmer“ jede natürliche oder juristische Person, unabhängig davon, ob letztere privater \
+  oder öffentlicher Natur ist, die selbst oder durch eine andere Person, die in ihrem Namen oder \
+  Auftrag handelt, zu Zwecken tätig wird, die ihrer gewerblichen, geschäftlichen, handwerklichen \
+  oder beruflichen Tätigkeit zugerechnet werden können;"
+
+def art3_3 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 3"
+  "„Kollektivinteressen der Verbraucher“ das allgemeine Interesse der Verbraucher und, \
+  insbesondere im Hinblick auf Abhilfeentscheidungen, die Interessen einer Gruppe von \
+  Verbrauchern;"
+
+def art3_4 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 4"
+  "„qualifizierte Einrichtung“ jede Organisation oder öffentliche Stelle, welche die \
+  Verbraucherinteressen vertritt und die von einem Mitgliedstaat als für die Erhebung von \
+  Verbandsklagen gemäß dieser Richtlinie qualifiziert benannt wurde;"
+
+def art3_5 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 5"
+  "„Verbandsklage“ eine Klage zum Schutz der Kollektivinteressen der Verbraucher, die von einer \
+  qualifizierten Einrichtung als antragstellender Verfahrenspartei im Interesse von Verbrauchern \
+  erhoben wird, um eine Unterlassungsentscheidung oder eine Abhilfeentscheidung oder beides zu \
+  erwirken;"
+
+def art3_6 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 6"
+  "„innerstaatliche Verbandsklage“ eine Verbandsklage, die von einer qualifizierten Einrichtung \
+  in dem Mitgliedstaat erhoben wird, in dem die qualifizierte Einrichtung benannt wurde;"
+
+def art3_7 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 7"
+  "„grenzüberschreitende Verbandsklage“ eine Verbandsklage, die von einer qualifizierten \
+  Einrichtung in einem anderen Mitgliedstaat als dem erhoben wird, in dem die qualifizierte \
+  Einrichtung benannt wurde;"
+
+def art3_8 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 8"
+  "„Praktik“ jede Handlung oder Unterlassung eines Unternehmers;"
+
+def art3_9 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 9"
+  "„rechtskräftige Entscheidung“ eine Entscheidung eines Gerichts oder einer Verwaltungsbehörde \
+  eines Mitgliedstaats, gegen die ein ordentlicher Rechtsbehelf nicht oder nicht mehr eingelegt \
+  werden kann."
+
+def art3_10 : Zitat := zitat "02020L1828-20260802" "Art. 3 Nr. 10"
+  "„Abhilfeentscheidung“ eine Entscheidung, durch die ein Unternehmer verpflichtet wird, den \
+  betroffenen Verbrauchern je nach Fall und soweit dies im Unionsrecht oder im nationalen Recht \
+  vorgesehen ist, Abhilfe in Form von Schadenersatz, Reparatur, Ersatzleistung, Preisminderung, \
+  Vertragsauflösung oder Erstattung des gezahlten Preises zu leisten."
+
+def art4_1_2 : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 1–2"
+  "Die Mitgliedstaaten stellen sicher, dass die in dieser Richtlinie vorgesehenen Verbandsklagen \
+  von hierzu von den Mitgliedstaaten benannten qualifizierten Einrichtungen erhoben werden \
+  können. (2) Die Mitgliedstaaten stellen sicher, dass Organisationen, insbesondere \
+  Verbraucherorganisationen einschließlich solcher, die Mitglieder aus mehr als einem \
+  Mitgliedstaat repräsentieren, als für die Erhebung innerstaatlicher Verbandsklagen, für die \
+  Erhebung grenzüberschreitender Verbandsklagen oder für die Erhebung beider Arten von \
+  Verbandsklagen qualifizierte Einrichtung benannt werden können."
+
+def art4_3_einleitung_a_c : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 3 Buchst. a–c"
+  "Die Mitgliedstaaten benennen eine unter Absatz 2 fallende Organisation auf deren \
+  Benennungsantrag hin als für die Erhebung grenzüberschreitender Verbandsklagen qualifizierte \
+  Einrichtung, wenn diese Einrichtung sämtliche nachstehenden Kriterien einhält: a) sie ist eine \
+  nach dem nationalen Recht des benennenden Mitgliedstaats gegründete juristische Person, die vor \
+  ihrem Benennungsantrag nachweislich zwölf Monate zum Schutz von Verbraucherinteressen \
+  öffentlich tätig gewesen ist; b) aus ihrem Satzungszweck ergibt sich, dass sie ein legitimes \
+  Interesse am Schutz der Verbraucherinteressen gemäß den in Anhang I bestimmten \
+  Rechtsvorschriften der Union hat; c) sie verfolgt keinen Erwerbszweck;"
+
+def art4_3_d_f : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 3 Buchst. d–f"
+  "d) über sie ist kein ein Insolvenzverfahren eröffnet und sie ist nicht für insolvent erklärt \
+  worden; e) sie ist unabhängig und steht — Verbraucher ausgenommen — nicht unter dem Einfluss \
+  von Personen, insbesondere Unternehmern, die ein wirtschaftliches Interesse an der Erhebung \
+  einer Verbandsklage haben, einschließlich im Falle einer Finanzierung durch Dritte, und sie \
+  verfügt zu diesem Zweck über Verfahren, die eine solche Einflussnahme sowie Interessenkonflikte \
+  zwischen ihr, ihren Finanzierern und Verbraucherinteressen verhindern; f) sie macht auf geeignete \
+  Weise — insbesondere auf ihrer Website — in klarer und verständlicher Sprache Angaben \
+  öffentlich zugänglich, die die Einhaltung der Kriterien der Buchstaben a bis e durch die \
+  Einrichtung belegen, sowie Angaben zu den Quellen ihrer Finanzierung im Allgemeinen, ihrer \
+  Organisations-, Management- und Mitgliederstruktur, ihres Satzungszwecks und ihren Tätigkeiten."
+
+def art4_4_5 : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 4–5"
+  "Die Mitgliedstaaten stellen sicher, dass die Kriterien, die sie für die Benennung einer \
+  Organisation als qualifizierte Einrichtung für die Zwecke der Erhebung innerstaatlicher \
+  Verbandsklagen heranziehen, mit den Zielen dieser Richtlinie im Einklang stehen, um ein \
+  wirksames und effizientes Funktionieren dieser Verbandsklagen zu gewährleisten. (5) Die \
+  Mitgliedstaaten können beschließen, dass die Kriterien nach Absatz 3 auch für die Benennung \
+  qualifizierter Einrichtungen für die Erhebung innerstaatlicher Verbandsklagen gelten."
+
+def art4_6 : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 6"
+  "Die Mitgliedstaaten können eine Organisation als qualifizierte Einrichtung auf deren Antrag \
+  hin ad hoc für die Erhebung einer bestimmten innerstaatlichen Verbandsklage benennen, wenn \
+  diese Organisation die im nationalen Recht vorgesehenen Kriterien für die Benennung als \
+  qualifizierte Einrichtung einhält."
+
+def art4_7 : Zitat := zitat "02020L1828-20260802" "Art. 4 Abs. 7"
+  "Ungeachtet der Absätze 3 und 4 können die Mitgliedstaaten öffentliche Stellen als für die \
+  Erhebung von Verbandsklagen qualifizierte Einrichtungen benennen. Die Mitgliedstaaten können \
+  bestimmen, dass öffentliche Stellen, die bereits als qualifizierte Einrichtungen im Sinne des \
+  Artikels 3 der Richtlinie 2009/22/EG benannt wurden, weiterhin als qualifizierte Einrichtungen \
+  im Sinne der vorliegenden Richtlinie benannt bleiben."
+
+def art5_1 : Zitat := zitat "02020L1828-20260802" "Art. 5 Abs. 1"
+  "Jeder Mitgliedstaat übermittelt der Kommission bis zum 26. Dezember 2023 ein Verzeichnis der \
+  vorab für die Erhebung grenzüberschreitender Verbandsklagen benannten qualifizierten \
+  Einrichtungen, einschließlich des jeweiligen Namens und Satzungszwecks. Jeder Mitgliedstaat \
+  teilt der Kommission alle Änderungen an diesem Verzeichnis mit. Die Mitgliedstaaten machen \
+  dieses Verzeichnis öffentlich zugänglich."
+
+def art5_3 : Zitat := zitat "02020L1828-20260802" "Art. 5 Abs. 3"
+  "Die Mitgliedstaaten überprüfen mindestens alle fünf Jahre, ob die qualifizierten Einrichtungen \
+  die in Artikel 4 Absatz 3 aufgeführten Kriterien nach wie vor einhalten. Die Mitgliedstaaten \
+  stellen sicher, dass eine qualifizierte Einrichtung ihren Status verliert, wenn sie eines oder \
+  mehrere dieser Kriterien nicht mehr einhält."
+
+def art5_4 : Zitat := zitat "02020L1828-20260802" "Art. 5 Abs. 4"
+  "Erhebt ein Mitgliedstaat oder die Kommission Bedenken, ob eine qualifizierte Einrichtung die \
+  in Artikel 4 Absatz 3 aufgeführten Kriterien einhält‚ so führt der Mitgliedstaat, der diese \
+  qualifizierte Einrichtung benannt hat, auf diese Bedenken hin eine Überprüfung durch. \
+  Gegebenenfalls hebt der Mitgliedstaat die Benennung dieser qualifizierten Einrichtung auf, wenn \
+  diese eines oder mehrere dieser Kriterien nicht mehr einhält. Der beklagte Unternehmer hat die \
+  Möglichkeit, im Rahmen einer Verbandsklage beim Gericht oder der Verwaltungsbehörde begründete \
+  Bedenken hinsichtlich der Einhaltung der in Artikel 4 Absatz 3 aufgeführten Kriterien durch eine \
+  qualifizierte Einrichtung geltend zu machen."
+
+def art6_1_3 : Zitat := zitat "02020L1828-20260802" "Art. 6 Abs. 1–3"
+  "Die Mitgliedstaaten stellen sicher, dass qualifizierte Einrichtungen, die in einem anderen \
+  Mitgliedstaat für die Zwecke grenzüberschreitender Verbandsklagen vorab benannt wurden, vor \
+  ihren Gerichten oder Verwaltungsbehörden diese Verbandsklagen erheben können. (2) Die \
+  Mitgliedstaaten stellen sicher, dass in Fällen, in denen der mutmaßliche Verstoß gegen \
+  Unionsrecht gemäß Artikel 2 Absatz 1 Verbraucher aus verschiedenen Mitgliedstaaten \
+  beeinträchtigt oder zu beeinträchtigen droht, eine Verbandsklage vor dem Gericht oder der \
+  Verwaltungsbehörde eines Mitgliedstaats durch mehrere qualifizierte Einrichtungen aus \
+  verschiedenen Mitgliedstaaten zum Schutz der Kollektivinteressen von Verbrauchern aus \
+  verschiedenen Mitgliedstaaten erhoben werden kann. (3) Die Gerichte und Verwaltungsbehörden \
+  akzeptieren das Verzeichnis gemäß Artikel 5 Absatz 1 als Nachweis der Befugnis einer \
+  qualifizierten Einrichtung, grenzüberschreitende Verbandsklagen zu erheben, unbeschadet des \
+  Rechts des angerufenen Gerichts oder der angerufenen Verwaltungsbehörde, zu prüfen, ob der \
+  Satzungszweck der qualifizierten Einrichtung deren Klage in einem konkreten Fall rechtfertigt."
+
+def anhangI_nr1_produkthaftung : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (1)"
+  "Richtlinie 85/374/EWG des Rates vom 25. Juli 1985 zur Angleichung der Rechts- und \
+  Verwaltungsvorschriften der Mitgliedstaaten über die Haftung für fehlerhafte Produkte"
+
+def anhangI_nr2_klauselRL : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (2)"
+  "Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in \
+  Verbraucherverträgen"
+
+def anhangI_nr8_gpsr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (8)"
+  "Verordnung (EU) 2023/988 des Europäischen Parlaments und des Rates vom 10. Mai 2023 über die \
+  allgemeine Produktsicherheit"
+
+def anhangI_nr13_flug : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (13)"
+  "Verordnung (EG) Nr. 261/2004 des Europäischen Parlaments und des Rates vom 11. Februar 2004 \
+  über eine gemeinsame Regelung für Ausgleichs- und Unterstützungsleistungen für Fluggäste"
+
+def anhangI_nr14_ugp : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (14)"
+  "Richtlinie 2005/29/EG des Europäischen Parlaments und des Rates vom 11. Mai 2005 über unlautere \
+  Geschäftspraktiken im binnenmarktinternen Geschäftsverkehr zwischen Unternehmen und Verbrauchern"
+
+def anhangI_nr18_bahnAlt : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (18)"
+  "Verordnung (EG) Nr. 1371/2007 des Europäischen Parlaments und des Rates vom 23. Oktober 2007 \
+  über die Rechte und Pflichten der Fahrgäste im Eisenbahnverkehr"
+
+def anhangI_nr19_kreditAlt : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (19)"
+  "Richtlinie 2008/48/EG des Europäischen Parlaments und des Rates vom 23. April 2008 über \
+  Verbraucherkreditverträge"
+
+def anhangI_nr27_espr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (27)"
+  "Verordnung (EU) 2024/1781 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur \
+  Schaffung eines Rahmens für die Festlegung von Ökodesign-Anforderungen für nachhaltige Produkte"
+
+def anhangI_nr35_schiff : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (35)"
+  "Verordnung (EU) Nr. 1177/2010 des Europäischen Parlaments und des Rates vom 24. November 2010 \
+  über die Fahrgastrechte im See- und Binnenschiffsverkehr"
+
+def anhangI_nr37_verbraucherrechte : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (37)"
+  "Richtlinie 2011/83/EU des Europäischen Parlaments und des Rates vom 25. Oktober 2011 über die \
+  Rechte der Verbraucher"
+
+def anhangI_nr38_bus : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (38)"
+  "Verordnung (EU) Nr. 181/2011 des Europäischen Parlaments und des Rates vom 16. Februar 2011 \
+  über die Fahrgastrechte im Kraftomnibusverkehr"
+
+def anhangI_nr53_pauschalreise : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (53)"
+  "Richtlinie (EU) 2015/2302 des Europäischen Parlaments und des Rates vom 25. November 2015 über \
+  Pauschalreisen und verbundene Reiseleistungen"
+
+def anhangI_nr56_dsgvo : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (56)"
+  "Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum \
+  Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten"
+
+def anhangI_nr65_digitaleInhalte : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (65)"
+  "Richtlinie (EU) 2019/770 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über \
+  bestimmte vertragsrechtliche Aspekte der Bereitstellung digitaler Inhalte und digitaler \
+  Dienstleistungen"
+
+def anhangI_nr66_warenkauf : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (66)"
+  "Richtlinie (EU) 2019/771 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über \
+  bestimmte vertragsrechtliche Aspekte des Warenkaufs"
+
+def anhangI_nr67_dma : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (67)"
+  "Verordnung (EU) 2022/1925 des Europäischen Parlaments und des Rates vom 14. September 2022 über \
+  bestreitbare und faire Märkte im digitalen Sektor und zur Änderung der Richtlinien (EU) \
+  2019/1937 und (EU) 2020/1828 (Gesetz über digitale Märkte)"
+
+def anhangI_nr68_dsa : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (68) [DSA]"
+  "(68) Verordnung (EU) 2022/2065 des Europäischen Parlaments und des Rates vom 19. Oktober 2022 \
+  über einen Binnenmarkt für digitale Dienste (Gesetz über digitale Dienste)"
+
+def anhangI_nr69_dataAct : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (69)"
+  "(69) Verordnung (EU) 2023/2854 des Rates und des Europäischen Parlaments vom 13. Dezember 2023 \
+  über harmonisierte Vorschriften für einen fairen Datenzugang und eine faire Datennutzung sowie \
+  zur Änderung der Verordnung (EU) 2017/2394 und der Richtlinie (EU) 2020/1828 (Datenverordnung)"
+
+def anhangI_nr68_doppelt_aiAct : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (68) [AI Act, Doppelnummerierung]"
+  "(68) Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur \
+  Festlegung harmonisierter Vorschriften für künstliche Intelligenz"
+
+def anhangI_nr70_r2r : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (70)"
+  "(70) Richtlinie (EU) 2024/1799 des Europäischen Parlaments und des Rates vom 13. Juni 2024 über \
+  gemeinsame Vorschriften zur Förderung der Reparatur von Waren"
+
+def erwg14_verbraucherbegriff : Zitat := zitat "32020L1828" "ErwG 14"
+  "Diese Richtlinie sollte jedoch die Interessen natürlicher Personen, die durch solche Verstöße \
+  Schaden erlitten haben oder denen dies droht, nur dann schützen, wenn diese Personen \
+  Verbraucher gemäß dieser Richtlinie sind. Verstöße, die natürliche Personen, die gemäß dieser \
+  Richtlinie als Unternehmer anzusehen sind, schädigen, sollten nicht unter diese Richtlinie \
+  fallen."
+
+def erwg15_unberuehrt : Zitat := zitat "32020L1828" "ErwG 15"
+  "Diese Richtlinie sollte die in Anhang I genannten Rechtsakte unberührt lassen; daher sollten \
+  durch sie weder die in diesen Rechtsakten festgelegten Begriffsbestimmungen geändert oder \
+  erweitert noch ein etwa darin enthaltenes Durchsetzungsverfahren ersetzt werden."
+
+def erwg21_ipr : Zitat := zitat "32020L1828" "ErwG 21"
+  "Insbesondere sollten die Verordnung (EG) Nr. 864/2007 (6), die Verordnung (EG) Nr. 593/2008 (7) \
+  und die Verordnung (EU) Nr. 1215/2012 (8) des Europäischen Parlaments und des Rates für die \
+  durch die vorliegende Richtlinie vorgeschriebenen Verbandsklageverfahren gelten."
+
+def erwg22_bruesselIaBehoerden : Zitat := zitat "32020L1828" "ErwG 22"
+  "Es ist darauf hinzuweisen, dass die Verordnung (EU) Nr. 1215/2012 weder die Zuständigkeit von \
+  Verwaltungsbehörden noch die Anerkennung oder Vollstreckung von Entscheidungen dieser Behörden \
+  abdeckt. Diese Fragen sollten in den Regelungsbereich des nationalen Rechts fallen."
+
+def erwg23_innerstaatlichVsGrenzueberschreitend : Zitat := zitat "32020L1828" "ErwG 23"
+  "Erhebt eine qualifizierte Einrichtung eine Verbandsklage in dem Mitgliedstaat, in dem sie \
+  benannt wurde, so sollte diese Verbandsklage als innerstaatliche Verbandsklage angesehen werden, \
+  auch wenn diese Verbandsklage gegen einen Unternehmer mit Wohnsitz in einem anderen \
+  Mitgliedstaat gerichtet ist und auch wenn im Rahmen der Verbandsklage Verbraucher aus mehreren \
+  Mitgliedstaaten repräsentiert werden. Maßgeblicher Anknüpfungspunkt zur Bestimmung der Art der \
+  Verbandsklage, die erhoben wird, sollte der Mitgliedstaat sein in dem die Verbandsklage erhoben \
+  wird. Daher sollte es nicht möglich sein, dass eine innerstaatliche Verbandsklage im Laufe des \
+  Verfahrens in eine grenzüberschreitende Verbandsklage umgewandelt wird und umgekehrt."
+
+def erwg28_adhocVerbotGrenzueberschreitend : Zitat := zitat "32020L1828" "ErwG 28"
+  "Für die Zwecke grenzüberschreitender Verbandsklagen sind jedoch gemeinsame Schutzmaßnahmen \
+  erforderlich. Deshalb sollten ad hoc benannte qualifizierte Einrichtungen nicht befugt sein, \
+  grenzüberschreitende Verbandsklagen zu erheben."
+
+def erwg32_gegenseitigeAnerkennung : Zitat := zitat "32020L1828" "ErwG 32"
+  "Die Aufnahme in diese Liste sollte als Nachweis der Klagebefugnis der die Verbandsklage \
+  erhebenden qualifizierten Einrichtungen dienen. Das Recht des Gerichts oder der \
+  Verwaltungsbehörde, zu prüfen, ob der Satzungszweck der qualifizierten Einrichtung in einem \
+  konkreten Fall eine Klageerhebung zulässt, sollte davon unberührt bleiben."
+
+/-! ## Hilfsoperationen für ehrliche dreiwertige Logik -/
+
+/-- Dreiwertige Konjunktion (`Ergebnis`): `.nein` dominiert, nur zwei `.ja` ergeben `.ja`. -/
+def ergebnisUnd : Ergebnis → Ergebnis → Ergebnis
+  | .nein, _ => .nein
+  | _, .nein => .nein
+  | .ja, .ja => .ja
+  | _, _ => .offen
+
+/-- Dreiwertige Disjunktion (`Ergebnis`): `.ja` dominiert, nur zwei `.nein` ergeben `.nein`. -/
+def ergebnisOder : Ergebnis → Ergebnis → Ergebnis
+  | .ja, _ => .ja
+  | _, .ja => .ja
+  | .nein, .nein => .nein
+  | _, _ => .offen
+
+/-- Dreiwertige Negation (`Ergebnis`). -/
+def ergebnisNicht : Ergebnis → Ergebnis
+  | .ja => .nein
+  | .nein => .ja
+  | .offen => .offen
+
+/-- Ehrliche Konvertierung `Option Bool → Ergebnis` (`none` → `.offen`). -/
+def optionBoolZuErgebnis : Option Bool → Ergebnis
+  | some true => .ja
+  | some false => .nein
+  | none => .offen
+
+/-- Dreiwertige Negation von `Option Bool` nach `Ergebnis`. -/
+def optionBoolNichtZuErgebnis : Option Bool → Ergebnis
+  | some true => .nein
+  | some false => .ja
+  | none => .offen
+
+theorem ergebnisUnd_eq_ja (a b : Ergebnis) :
+    ergebnisUnd a b = .ja ↔ a = .ja ∧ b = .ja := by
+  cases a <;> cases b <;> decide
+
+theorem ergebnisOder_eq_ja (a b : Ergebnis) :
+    ergebnisOder a b = .ja ↔ a = .ja ∨ b = .ja := by
+  cases a <;> cases b <;> decide
+
+theorem optionBoolZuErgebnis_eq_ja (o : Option Bool) :
+    optionBoolZuErgebnis o = .ja ↔ o = some true := by
+  cases o with
+  | none => decide
+  | some b => cases b <;> decide
+
+/-! ## Art. 1 und Art. 2: Mindeststandard, Anwendungsbereich und Anhang I (inkl. 2026er Stand) -/
+
+/-- Art. 1 Abs. 2: Prüfung, ob die nationale Umsetzung das unionsrechtliche Mindestniveau wahrt.
+    Erforderlich sind mindestens ein richtlinienkonformes Verfahren für sowohl Unterlassungs- als
+    auch Abhilfeentscheidungen sowie die Beachtung des Verschlechterungsverbots (Abs. 2 Satz 3). -/
+structure NationalesMindestverfahrenArt1Abs2 where
+  mindestensEinVerfahrenFuerUnterlassung : Bool
+  mindestensEinVerfahrenFuerAbhilfe : Bool
+  entsprichtAnforderungenRichtlinie : Option Bool
+  senktVerbraucherschutzniveauInAnhangI : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 1 Abs. 2: Genügt die nationale Verfahrensordnung den Mindestanforderungen? -/
+def nationalesVerfahrenKonformArt1Abs2 (n : NationalesMindestverfahrenArt1Abs2) : Ergebnis :=
+  if !n.mindestensEinVerfahrenFuerUnterlassung || !n.mindestensEinVerfahrenFuerAbhilfe then .nein
+  else
+    ergebnisUnd
+      (optionBoolZuErgebnis n.entsprichtAnforderungenRichtlinie)
+      (optionBoolNichtZuErgebnis n.senktVerbraucherschutzniveauInAnhangI)
+
+/-- Art. 1 Abs. 3: Qualifizierte Einrichtungen können zwischen unionsrechtlichen und nationalen
+    Verfahrensmitteln zum Schutz der Kollektivinteressen der Verbraucher frei wählen. -/
+inductive VerfahrensmittelWahlArt1Abs3 where
+  | richtlinienVerbandsklage
+  | parallelesNationalesVerfahren
+deriving DecidableEq, Repr
+
+/-- Art. 1 Abs. 3: Darf ein Mitgliedstaat eine qualifizierte Einrichtung zwingen, statt der
+    gewählten zulässigen Verfahrensart eine andere zu wählen? -/
+def verfahrensmittelWahlZulaessigArt1Abs3
+    (wahl : VerfahrensmittelWahlArt1Abs3)
+    (parallelesNationalesVerfahrenBesteht : Bool) : Ergebnis :=
+  match wahl with
+  | .richtlinienVerbandsklage => .ja
+  | .parallelesNationalesVerfahren =>
+    if parallelesNationalesVerfahrenBesteht then .ja else .nein
+
+/-- Einordnung der in `eu-law-lean` formalisierten EU-Rechtsakte im Verhältnis zu Anhang I der
+    Verbandsklagen-RL (`02020L1828-20260802`) und Art. 2 Abs. 3. -/
+inductive FormalisierterRechtsakt where
+  | produkthaftung2024_2853
+  | klauselRL_93_13
+  | fluggastrechte_261_2004
+  | ugp_2005_29
+  | bahn_2021_782
+  | verbraucherkredit_2023_2225
+  | schiff_1177_2010
+  | verbraucherrechte_2011_83
+  | bus_181_2011
+  | pauschalreise_2015_2302
+  | dsgvo_2016_679
+  | digitaleInhalte_2019_770
+  | warenkauf_2019_771
+  | dma_2022_1925
+  | dsa_2022_2065
+  | dataAct_2023_2854
+  | aiAct_2024_1689
+  | rechtAufReparatur_2024_1799
+  | bruesselIa_1215_2012
+  | romI_593_2008
+  | romII_864_2007
+  | eidas_910_2014
+  | umweltinfo_2003_4
+  | dora_2022_2554
+  | cra_2024_2847
+  | ppwr_2025_40
+deriving DecidableEq, Repr
+
+/-- Status eines Rechtsakts in Bezug auf Anhang I (`02020L1828-20260802`) und Art. 2 Abs. 3. -/
+inductive AnhangIStatus where
+  /-- Unmittelbar unter der angegebenen Nummer in Anhang I (`02020L1828-20260802`) aufgeführt. -/
+  | direktInAnhangI (nummer : Nat)
+  /-- Vorgänger-Rechtsakt steht noch im Wortlaut von Anhang I; der Nachfolgeakt wird über dessen
+      gesetzliche Umleitungsnorm erfasst (z. B. Art. 39 VO (EU) 2021/782, Art. 47 RL (EU) 2023/2225,
+      Art. 21 RL (EU) 2024/2853). -/
+  | ueberUmleitungsnormInAnhangI (vorgaengerNummer : Nat)
+  /-- Kein materieller Anhang-I-Rechtsakt, aber als EU-IPR-Instrument gemäß Art. 2 Abs. 3 und
+      ErwG 21 ausdrücklich unberührt und auf Verbandsklagen anwendbar. -/
+  | unberuehrtesEuIprArt2Abs3
+  /-- Nicht in Anhang I (Stand `02020L1828-20260802`); unionsrechtlich nicht vom Pflichtbereich
+      der Richtlinie erfasst (nationale Ausdehnung nach ErwG 18 bleibt möglich). -/
+  | nichtInAnhangI
+deriving DecidableEq, Repr
+
+/-- Ordnet jedem in `eu-law-lean` formalisierten Rechtsakt seinen exakten Anhang-I-Status im Stand
+    `02020L1828-20260802` zu.
+    Besonderheit: Sowohl `dsa_2022_2065` als auch `aiAct_2024_1689` tragen im amtlichen Text von
+    `02020L1828-20260802` die Ziffer `(68)` (Doppelnummerierung durch Art. 110 VO (EU) 2024/1689). -/
+def anhangIStatusFormalisiert : FormalisierterRechtsakt → AnhangIStatus
+  | .produkthaftung2024_2853    => .ueberUmleitungsnormInAnhangI 1
+  | .klauselRL_93_13            => .direktInAnhangI 2
+  | .fluggastrechte_261_2004    => .direktInAnhangI 13
+  | .ugp_2005_29                => .direktInAnhangI 14
+  | .bahn_2021_782              => .ueberUmleitungsnormInAnhangI 18
+  | .verbraucherkredit_2023_2225 => .ueberUmleitungsnormInAnhangI 19
+  | .schiff_1177_2010           => .direktInAnhangI 35
+  | .verbraucherrechte_2011_83  => .direktInAnhangI 37
+  | .bus_181_2011               => .direktInAnhangI 38
+  | .pauschalreise_2015_2302    => .direktInAnhangI 53
+  | .dsgvo_2016_679             => .direktInAnhangI 56
+  | .digitaleInhalte_2019_770   => .direktInAnhangI 65
+  | .warenkauf_2019_771         => .direktInAnhangI 66
+  | .dma_2022_1925              => .direktInAnhangI 67
+  | .dsa_2022_2065              => .direktInAnhangI 68
+  | .dataAct_2023_2854          => .direktInAnhangI 69
+  | .aiAct_2024_1689            => .direktInAnhangI 68
+  | .rechtAufReparatur_2024_1799 => .direktInAnhangI 70
+  | .bruesselIa_1215_2012       => .unberuehrtesEuIprArt2Abs3
+  | .romI_593_2008              => .unberuehrtesEuIprArt2Abs3
+  | .romII_864_2007             => .unberuehrtesEuIprArt2Abs3
+  | .eidas_910_2014             => .nichtInAnhangI
+  | .umweltinfo_2003_4          => .nichtInAnhangI
+  | .dora_2022_2554             => .nichtInAnhangI
+  | .cra_2024_2847              => .nichtInAnhangI
+  | .ppwr_2025_40               => .nichtInAnhangI
+
+/-- Prüft, ob ein formalisierter Rechtsakt (direkt oder über gesetzliche Umleitungsnorm) in den
+    sachlichen Pflicht-Anwendungsbereich des Anhangs I (Art. 2 Abs. 1) fällt. -/
+def vonAnhangIErfasst (r : FormalisierterRechtsakt) : Bool :=
+  match anhangIStatusFormalisiert r with
+  | .direktInAnhangI _ => true
+  | .ueberUmleitungsnormInAnhangI _ => true
+  | .unberuehrtesEuIprArt2Abs3 => false
+  | .nichtInAnhangI => false
+
+/-- Status eines Verstoßes im Hinblick auf den Zeitpunkt seiner Beendigung (Art. 2 Abs. 1 Satz 3). -/
+inductive VerstossZeitstatus where
+  /-- Verstoß dauert bei Klageerhebung und während des Verfahrens an. -/
+  | fortdauernd
+  /-- Verstoß wurde bereits vor Erhebung der Verbandsklage eingestellt. -/
+  | vorKlageerhebungEingestellt
+  /-- Verstoß wurde nach Klageerhebung, aber vor Abschluss der Verbandsklage eingestellt. -/
+  | vorVerfahrensabschlussEingestellt
+  /-- Verstoß droht erst (noch nicht begangen, aber Beeinträchtigung droht). -/
+  | bevorstehendDrohend
+deriving DecidableEq, Repr
+
+/-- Art. 2 Abs. 1: Sachverhalt zur Eröffnung des sachlichen Anwendungsbereichs der Richtlinie. -/
+structure AnwendungsbereichLageArt2 where
+  /-- Handelt es sich um einen Verstoß durch einen Unternehmer (Art. 3 Nr. 2)? -/
+  verstossDurchUnternehmer : Option Bool
+  /-- Fällt die verletzte Unionsvorschrift (einschl. nationaler Umsetzung) unter Anhang I? -/
+  normInAnhangI : Bool
+  /-- Beeinträchtigt der Verstoß die Kollektivinteressen der Verbraucher oder droht er sie zu
+      beeinträchtigen (ErwG 14: natürliche Personen als Verbraucher, nicht als Unternehmer)? -/
+  kollektivinteressenVerbraucherBetroffenOderBedroht : Option Bool
+  /-- Zeitstatus des Verstoßes (nach Art. 2 Abs. 1 Satz 3 schadet Einstellung nie!). -/
+  zeitstatus : VerstossZeitstatus
+  /-- Hat ein Mitgliedstaat nach ErwG 18 das nationale Verbandsklagerecht freiwillig über
+      Anhang I hinaus auf den Bereich ausgedehnt? (Begründet keine unionsrechtliche Pflicht.) -/
+  nationaleAusdehnungErwG18 : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 2 Abs. 1: Fällt die Verbandsklage in den unionsrechtlichen Pflicht-Anwendungsbereich der
+    Verbandsklagen-RL?
+    Wichtig: Eingestellte Verstöße (vor Klageerhebung oder vor Abschluss) bleiben gemäß Art. 2
+    Abs. 1 Satz 3 uneingeschränkt erfasst; eine rein nationale Ausdehnung nach ErwG 18 begründet
+    keinen unionsrechtlichen Anwendungsbereich nach Art. 2 Abs. 1. -/
+def anwendungsbereichEroeffnetArt2 (a : AnwendungsbereichLageArt2) : Ergebnis :=
+  if !a.normInAnhangI then .nein
+  else
+    ergebnisUnd
+      (optionBoolZuErgebnis a.verstossDurchUnternehmer)
+      (optionBoolZuErgebnis a.kollektivinteressenVerbraucherBetroffenOderBedroht)
+
+/-- Art. 2 Abs. 3 i. V. m. ErwG 21–22: Anwendbarkeit der Brüssel-Ia-VO (EU) Nr. 1215/2012 auf
+    Verbandsklageverfahren je nach angerufener Stelle (Gericht vs. Verwaltungsbehörde). -/
+inductive VerfahrensForum where
+  | gericht
+  | verwaltungsbehoerde
+deriving DecidableEq, Repr
+
+/-- Art. 2 Abs. 3, ErwG 21–22: Gilt die Brüssel-Ia-VO für Zuständigkeit sowie Anerkennung und
+    Vollstreckung im konkreten Verbandsklageverfahren?
+    Nach ErwG 22 deckt die VO (EU) Nr. 1215/2012 weder die Zuständigkeit von Verwaltungsbehörden
+    noch die Anerkennung oder Vollstreckung von Entscheidungen dieser Behörden ab. -/
+def bruesselIaAnwendbarArt2Abs3 (forum : VerfahrensForum) (zivilUndHandelssache : Option Bool) :
+    Ergebnis :=
+  match forum with
+  | .verwaltungsbehoerde => .nein
+  | .gericht => optionBoolZuErgebnis zivilUndHandelssache
+
+/-! ## Art. 3: Begriffsbestimmungen (Verbraucher, Unternehmer, Klageart, Abhilfeformen) -/
+
+/-- Art. 3 Nr. 1: Sachverhalt zur Verbrauchereigenschaft. -/
+structure VerbraucherLageArt3Nr1 where
+  natuerlichePerson : Bool
+  ausserhalbGewerblicherGeschaeftlicherBeruflicherTaetigkeit : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 1: Prüft die Verbrauchereigenschaft. -/
+def istVerbraucherArt3Nr1 (v : VerbraucherLageArt3Nr1) : Ergebnis :=
+  if !v.natuerlichePerson then .nein
+  else optionBoolZuErgebnis v.ausserhalbGewerblicherGeschaeftlicherBeruflicherTaetigkeit
+
+/-- Art. 3 Nr. 2: Rechtsnatur einer juristischen Person (privat oder öffentlich — für die
+    Unternehmereigenschaft unerheblich). -/
+inductive RechtsnaturArt3Nr2 where
+  | natuerlichePerson
+  | juristischePersonPrivat
+  | juristischePersonOeffentlich
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 2: Sachverhalt zur Unternehmereigenschaft. -/
+structure UnternehmerLageArt3Nr2 where
+  rechtsnatur : RechtsnaturArt3Nr2
+  taetigZuGewerblichenZweckenSelbstOderDurchVertreter : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 2: Prüft die Unternehmereigenschaft. Öffentliche juristische Personen sind bei
+    gewerblicher/geschäftlicher Tätigkeit gleichermaßen Unternehmer. -/
+def istUnternehmerArt3Nr2 (u : UnternehmerLageArt3Nr2) : Ergebnis :=
+  optionBoolZuErgebnis u.taetigZuGewerblichenZweckenSelbstOderDurchVertreter
+
+/-- Art. 3 Nr. 6–7: Einordnung einer Verbandsklage als innerstaatlich oder grenzüberschreitend. -/
+inductive VerbandsklageArt where
+  | innerstaatlich
+  | grenzueberschreitend
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 6–7 i. V. m. ErwG 23: Konstellation einer erhobenen Verbandsklage.
+    Maßgeblicher Anknüpfungspunkt ist **ausschließlich**, ob der Klagemitgliedstaat mit dem
+    Benennungsmitgliedstaat der qualifizierten Einrichtung übereinstimmt — unabhängig vom
+    Sitzmitgliedstaat des beklagten Unternehmers und den Aufenthaltsstaaten der betroffenen
+    Verbraucher! -/
+structure VerbandsklageKonstellationArt3 where
+  benennungsStaat : Mitgliedstaat
+  gerichtsStaat : Mitgliedstaat
+  unternehmerSitzStaat : Mitgliedstaat
+  verbraucherAusMehrerenMitgliedstaaten : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 3 Nr. 6–7: Bestimmt die Art der Verbandsklage allein nach dem Verhältnis von
+    Benennungsmitgliedstaat und Gerichts- oder Verfahrensmitgliedstaat. -/
+def bestimmeVerbandsklageArt (k : VerbandsklageKonstellationArt3) : VerbandsklageArt :=
+  if k.benennungsStaat == k.gerichtsStaat then .innerstaatlich else .grenzueberschreitend
+
+/-- Art. 3 Nr. 10 & Art. 9 Abs. 1: Die sechs ausdrücklich genannten Abhilfeformen. -/
+inductive AbhilfeForm where
+  | schadenersatz
+  | reparatur
+  | ersatzleistung
+  | preisminderung
+  | vertragsaufloesung
+  | erstattungGezahlterPreis
+deriving DecidableEq, Repr
+
+/-! ## Art. 4: Qualifizierte Einrichtungen (6 zwingende Kriterien, Innerstaatlich, Ad-hoc, Öffentliche Stellen) -/
+
+/-- Art. 4 Abs. 3 Buchst. a–f: Sachverhalt einer privaten Organisation, die ihre Benennung als
+    qualifizierte Einrichtung für grenzüberschreitende Verbandsklagen beantragt.
+    Alle sechs Kriterien (a–f) müssen kumulativ erfüllt sein; Buchst. a enthält die harte
+    12-Monats-Vorbestandsschwelle (`taetigkeitsMonateVorAntrag ≥ 12`). -/
+structure OrganisationKriterienArt4Abs3 where
+  /-- Buchst. a (Teil 1): Nach dem nationalen Recht des benennenden Mitgliedstaats gegründete
+      juristische Person. -/
+  juristischePersonNachNationalemRecht : Bool
+  /-- Buchst. a (Teil 2): Nachweisliche Monate öffentlicher Tätigkeit zum Schutz von
+      Verbraucherinteressen vor dem Benennungsantrag (Schwelle: `≥ 12`). -/
+  taetigkeitsMonateVorAntrag : Nat
+  /-- Buchst. b: Legitimes Interesse am Schutz der Verbraucherinteressen gemäß Anhang I ergibt
+      sich aus dem Satzungszweck. -/
+  satzungszweckAnhangI : Option Bool
+  /-- Buchst. c: Verfolgt keinen Erwerbszweck (Gemeinnützigkeit / Non-Profit). -/
+  keinErwerbszweck : Bool
+  /-- Buchst. d: Kein Insolvenzverfahren eröffnet und nicht für insolvent erklärt. -/
+  nichtInsolvent : Bool
+  /-- Buchst. e (Teil 1): Unabhängig und (Verbraucher ausgenommen) nicht unter dem Einfluss von
+      Personen, insb. Unternehmern, mit wirtschaftlichem Interesse (auch bei Drittfinanzierung). -/
+  unabhaengigUndKeinWirtschaftlicherEinfluss : Option Bool
+  /-- Buchst. e (Teil 2): Verfügt über Verfahren zur Verhinderung solcher Einflussnahme und von
+      Interessenkonflikten zwischen Einrichtung, Finanzierern und Verbraucherinteressen. -/
+  konfliktvermeidungsVerfahrenVorhanden : Option Bool
+  /-- Buchst. f: Macht auf geeignete Weise (insb. Website) in klarer und verständlicher Sprache
+      Belege zu Buchst. a–e sowie allgemeine Finanzierungsquellen, Organisations-, Management- und
+      Mitgliederstruktur, Satzungszweck und Tätigkeiten öffentlich zugänglich. -/
+  websiteTransparenzErfuellt : Option Bool
+deriving DecidableEq, Repr
+
+/-- Mindestdauer öffentlicher Verbraucherschutztätigkeit vor Benennungsantrag (Art. 4 Abs. 3
+    Buchst. a): 12 Monate. -/
+def mindestTaetigkeitsMonateArt4Abs3 : Nat := 12
+
+/-- Art. 4 Abs. 3 Buchst. a: Prüft Gründung als juristische Person und die 12-Monats-Schwelle. -/
+def erfuelltKriteriumA (o : OrganisationKriterienArt4Abs3) : Bool :=
+  o.juristischePersonNachNationalemRecht &&
+    o.taetigkeitsMonateVorAntrag ≥ mindestTaetigkeitsMonateArt4Abs3
+
+/-- Art. 4 Abs. 3 Buchst. a–f: Prüft die kumulative Erfüllung aller sechs unionsweit einheitlichen
+    Kriterien für die Benennung zur Erhebung grenzüberschreitender Verbandsklagen. -/
+def erfuelltGrenzueberschreitendeKriterienArt4Abs3 (o : OrganisationKriterienArt4Abs3) :
+    Ergebnis :=
+  if !erfuelltKriteriumA o || !o.keinErwerbszweck || !o.nichtInsolvent then .nein
+  else
+    ergebnisUnd (optionBoolZuErgebnis o.satzungszweckAnhangI) <|
+    ergebnisUnd (optionBoolZuErgebnis o.unabhaengigUndKeinWirtschaftlicherEinfluss) <|
+    ergebnisUnd (optionBoolZuErgebnis o.konfliktvermeidungsVerfahrenVorhanden)
+      (optionBoolZuErgebnis o.websiteTransparenzErfuellt)
+
+/-- Art. 4 Abs. 2, 4, 6 und 7: Benennungsmodus einer qualifizierten Einrichtung. -/
+inductive BenennungsTypArt4 where
+  /-- Vorab für grenzüberschreitende (oder beide) Verbandsklagen benannte Organisation (Abs. 3). -/
+  | vorabGrenzueberschreitend (kriterien : OrganisationKriterienArt4Abs3)
+  /-- Vorab nur für innerstaatliche Verbandsklagen nach nationalen Kriterien (Abs. 4–5) benannte
+      Organisation. -/
+  | vorabNurInnerstaatlich (nationaleKriterienErfuellt : Option Bool)
+      (mitRichtlinienzielenVereinbar : Option Bool)
+  /-- Ad hoc für eine bestimmte innerstaatliche Verbandsklage benannte Organisation (Abs. 6). -/
+  | adHocInnerstaatlich (nationaleKriterienErfuellt : Option Bool)
+      (mitgliedstaatErlaubtAdHoc : Bool)
+  /-- Öffentliche Stelle (Abs. 7 Satz 1 oder fortgeltend aus RL 2009/22/EG nach Abs. 7 Satz 2). -/
+  | oeffentlicheStelle (fuerGrenzueberschreitendBenannt : Bool)
+deriving DecidableEq, Repr
+
+/-- Art. 4 Abs. 3–7 & ErwG 28: Ist die jeweilige Einrichtung unionsrechtlich befugt, eine
+    Verbandsklage der Art `klageArt` zu erheben?
+    * Ad-hoc-Einrichtungen (Art. 4 Abs. 6, ErwG 28) sind **niemals** zu grenzüberschreitenden
+      Verbandsklagen befugt.
+    * Nur für innerstaatliche Klagen benannte Organisationen (Art. 4 Abs. 4) sind nicht zu
+      grenzüberschreitenden Verbandsklagen befugt.
+    * Öffentliche Stellen können „ungeachtet der Absätze 3 und 4“ benannt werden (Art. 4 Abs. 7). -/
+def benennungBefugtFuerKlageArt (b : BenennungsTypArt4) (klageArt : VerbandsklageArt) :
+    Ergebnis :=
+  match b, klageArt with
+  | .vorabGrenzueberschreitend k, _ => erfuelltGrenzueberschreitendeKriterienArt4Abs3 k
+  | .vorabNurInnerstaatlich nat ziel, .innerstaatlich =>
+    ergebnisUnd (optionBoolZuErgebnis nat) (optionBoolZuErgebnis ziel)
+  | .vorabNurInnerstaatlich _ _, .grenzueberschreitend => .nein
+  | .adHocInnerstaatlich nat erlaubt, .innerstaatlich =>
+    if !erlaubt then .nein else optionBoolZuErgebnis nat
+  | .adHocInnerstaatlich _ _, .grenzueberschreitend => .nein
+  | .oeffentlicheStelle _, .innerstaatlich => .ja
+  | .oeffentlicheStelle grenz, .grenzueberschreitend => if grenz then .ja else .nein
+
+/-! ## Art. 5 und Art. 6: 5-Jahres-Überprüfung, gegenseitige Anerkennung und Prüfungsrecht -/
+
+/-- Art. 5 Abs. 1: Frist zur Erstübermittlung des Verzeichnisses vorab benannter
+    grenzüberschreitender Einrichtungen an die Kommission (`20231226` = 26. Dezember 2023). -/
+def fristVerzeichnisMitteilungArt5Abs1 : Nat := 20231226
+
+/-- Art. 5 Abs. 3: Maximaler Abstand in Jahren zwischen periodischen Überprüfungen der
+    Kriterien des Art. 4 Abs. 3 (`5` Jahre). -/
+def ueberpruefungsIntervallJahreArt5Abs3 : Nat := 5
+
+/-- Art. 5 Abs. 3: Ist eine periodische Überprüfung der qualifizierten Einrichtung überfällig
+    (Intervall `> 5` Jahre überschritten)? -/
+def ueberpruefungUeberfaelligArt5Abs3 (jahreSeitLetzterPruefung : Nat) : Bool :=
+  jahreSeitLetzterPruefung > ueberpruefungsIntervallJahreArt5Abs3
+
+/-- Lesart zur Anwendung von Art. 5 Abs. 3 auf öffentliche Stellen (Art. 4 Abs. 7). -/
+inductive LesartOeffentlicheStelleArt5Abs3 where
+  /-- Systematische Lesart: Da öffentliche Stellen „ungeachtet der Absätze 3 und 4“ benannt
+      werden (Art. 4 Abs. 7), unterliegen sie nicht dem Statusverlust nach Art. 5 Abs. 3 Satz 2
+      wegen fehlender Art.-4-Abs.-3-Privatorganisationskriterien. -/
+  | freigestelltVonArt4Abs3Kriterien
+  /-- Strenge Wortlautlesart: Art. 5 Abs. 3 nimmt öffentliche Stellen nicht ausdrücklich aus. -/
+  | wortlautBindungAuchAnArt5Abs3
+deriving DecidableEq, Repr
+
+/-- Art. 5 Abs. 3 Satz 2: Muss der Mitgliedstaat den Status einer für grenzüberschreitende
+    Verbandsklagen benannten Einrichtung zwingend entziehen? -/
+def statusverlustZwingendArt5Abs3
+    (lesart : LesartOeffentlicheStelleArt5Abs3)
+    (istOeffentlicheStelleArt4Abs7 : Bool)
+    (kriterienArt4Abs3 : OrganisationKriterienArt4Abs3) : Ergebnis :=
+  if istOeffentlicheStelleArt4Abs7 then
+    match lesart with
+    | .freigestelltVonArt4Abs3Kriterien => .nein
+    | .wortlautBindungAuchAnArt5Abs3 =>
+      ergebnisNicht (erfuelltGrenzueberschreitendeKriterienArt4Abs3 kriterienArt4Abs3)
+  else
+    ergebnisNicht (erfuelltGrenzueberschreitendeKriterienArt4Abs3 kriterienArt4Abs3)
+
+/-- Offene Auslegungsfrage im Verhältnis von Art. 6 Abs. 3 (Bindung an das Kommissionsverzeichnis
+    nach Art. 5 Abs. 1, Prüfungsrecht nur bzgl. Satzungszweck) zu Art. 5 Abs. 4 Satz 3
+    (Möglichkeit des beklagten Unternehmers, beim angerufenen Gericht begründete Bedenken gegen
+    sonstige Art.-4-Abs.-3-Kriterien geltend zu machen). -/
+inductive LesartArt5Abs4VsArt6Abs3 where
+  /-- Strenge Herkunftsland-Lesart: Das angerufene Gericht ist an das Art.-5-Abs.-1-Verzeichnis
+      gebunden (Art. 6 Abs. 3) und prüft selbst nur den Satzungszweck; sonstige begründete
+      Bedenken des Beklagten nach Art. 5 Abs. 4 Satz 3 leitet es über die nationale Kontaktstelle
+      (Art. 5 Abs. 5) an den benennenden Mitgliedstaat weiter, ohne die Klagebefugnis selbst
+      aberkennen zu dürfen. -/
+  | nurWeiterleitungAnBenennungsstaat
+  /-- Effektive Kontroll-Lesart: Bei begründeten Bedenken des Beklagten nach Art. 5 Abs. 4 Satz 3
+      kann das angerufene Gericht das Verfahren aussetzen bzw. die Klagebefugnis selbst prüfen,
+      bis der benennende Mitgliedstaat über die Aufhebung entschieden hat. -/
+  | eigenesPruefungsUndAussetzungsrechtDesGerichts
+deriving DecidableEq, Repr
+
+/-- Art. 5 Abs. 4 & Art. 6 Abs. 1–3: Sachverhalt zur grenzüberschreitenden Klagebefugnis vor dem
+    angerufenen Gericht oder der Verwaltungsbehörde eines anderen Mitgliedstaats. -/
+structure GrenzueberschreitendeKlagebefugnisLageArt6 where
+  /-- Ist die Einrichtung im Verzeichnis nach Art. 5 Abs. 1 als vorab für grenzüberschreitende
+      Verbandsklagen benannt aufgeführt? -/
+  imVerzeichnisArt5Abs1Aufgefuehrt : Bool
+  /-- Rechtfertigt der Satzungszweck der Einrichtung die konkrete Klage (Art. 6 Abs. 3)? -/
+  satzungszweckRechtfertigtKonkreteKlage : Option Bool
+  /-- Hat der beklagte Unternehmer begründete Bedenken hinsichtlich sonstiger Kriterien des
+      Art. 4 Abs. 3 geltend gemacht (Art. 5 Abs. 4 Satz 3)? -/
+  begruendeteBedenkenBeklagterArt5Abs4 : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 6 Abs. 3 i. V. m. Art. 5 Abs. 4 Satz 3: Ist die Klagebefugnis der Einrichtung vom
+    angerufenen Gericht unmittelbar anzuerkennen?
+    * Fehlt der Eintrag im Verzeichnis Art. 5 Abs. 1 -> `.nein`.
+    * Rechtfertigt der Satzungszweck die konkrete Klage nicht (`some false`) -> `.nein` (in beiden
+      Lesarten, da Art. 6 Abs. 3 das Prüfungsrecht zum Satzungszweck ausdrücklich vorbehält!).
+    * Bei Eintrag im Verzeichnis und passendem Satzungszweck, aber begründeten Bedenken des
+      Beklagten zu sonstigen Art.-4-Abs.-3-Kriterien divergieren die Lesarten (`.ja` vs. `.offen`). -/
+def grenzueberschreitendeKlagebefugnisAnerkanntArt6
+    (lesart : LesartArt5Abs4VsArt6Abs3)
+    (l : GrenzueberschreitendeKlagebefugnisLageArt6) : Ergebnis :=
+  if !l.imVerzeichnisArt5Abs1Aufgefuehrt then .nein
+  else
+    match l.satzungszweckRechtfertigtKonkreteKlage with
+    | some false => .nein
+    | none => .offen
+    | some true =>
+      if !l.begruendeteBedenkenBeklagterArt5Abs4 then .ja
+      else match lesart with
+        | .nurWeiterleitungAnBenennungsstaat => .ja
+        | .eigenesPruefungsUndAussetzungsrechtDesGerichts => .offen
+
+/-- Art. 6 Abs. 2: Gemeinsame Verbandsklage mehrerer qualifizierter Einrichtungen aus
+    verschiedenen Mitgliedstaaten vor einem einzigen Gericht/einer Behörde. -/
+def gemeinsameGrenzueberschreitendeKlageZulaessigArt6Abs2
+    (verstossBetrifftMehrereMitgliedstaaten : Bool)
+    (alleEinrichtungenFuerGrenzueberschreitendBenannt : Bool)
+    (gerichtlicheEignungFuerEinzigeKlageErwG31 : Option Bool) : Ergebnis :=
+  if !verstossBetrifftMehrereMitgliedstaaten || !alleEinrichtungenFuerGrenzueberschreitendBenannt
+  then .nein
+  else optionBoolZuErgebnis gerichtlicheEignungFuerEinzigeKlageErwG31
+
+/-! ## Beweise, beidseitige Grenzwerte, Erschöpfungs- und Divergenzsätze -/
+
+/-- Anhang I (`02020L1828-20260802`): Doppelnummerierung `(68)` — sowohl das Gesetz über digitale
+    Dienste (DSA, VO (EU) 2022/2065) als auch die KI-Verordnung (AI Act, VO (EU) 2024/1689)
+    tragen im amtlichen Text die Ziffer `(68)`. -/
+theorem anhangI_doppelnummer68_dsa_und_aiAct :
+    anhangIStatusFormalisiert .dsa_2022_2065 = .direktInAnhangI 68 ∧
+    anhangIStatusFormalisiert .aiAct_2024_1689 = .direktInAnhangI 68 := by
+  decide
+
+/-- Anhang I (`02020L1828-20260802`): Die 2026 wirksam gewordenen Nachträge (AI Act ab 2. 8. 2026
+    und Recht auf Reparatur ab 31. 7. 2026) sowie DMA, DSA und Data Act sind sämtlich vom
+    Pflicht-Anwendungsbereich erfasst. -/
+theorem anhangI_digitalUndReparatur2026_erfasst :
+    vonAnhangIErfasst .dma_2022_1925 = true ∧
+    vonAnhangIErfasst .dsa_2022_2065 = true ∧
+    vonAnhangIErfasst .dataAct_2023_2854 = true ∧
+    vonAnhangIErfasst .aiAct_2024_1689 = true ∧
+    vonAnhangIErfasst .rechtAufReparatur_2024_1799 = true := by
+  decide
+
+/-- Anhang I (`02020L1828-20260802`): Produkthaftung (RL 2024/2853), Bahn (VO 2021/782) und
+    Verbraucherkredit (CCD2 RL 2023/2225) sind im konsolidierten Anhang-I-Wortlaut noch über ihre
+    Vorgängerakte `(1)`, `(18)` und `(19)` (samt gesetzlicher Umleitungsnorm) verankert. -/
+theorem anhangI_vorgaengerUmleitung_dreiRechtsakte :
+    anhangIStatusFormalisiert .produkthaftung2024_2853 = .ueberUmleitungsnormInAnhangI 1 ∧
+    anhangIStatusFormalisiert .bahn_2021_782 = .ueberUmleitungsnormInAnhangI 18 ∧
+    anhangIStatusFormalisiert .verbraucherkredit_2023_2225 = .ueberUmleitungsnormInAnhangI 19 := by
+  decide
+
+/-- Anhang I (`02020L1828-20260802`): eIDAS, Umweltinfo, DORA, CRA und PPWR sind nicht in Anhang I
+    aufgeführt; Brüssel Ia, Rom I und Rom II bleiben als EU-IPR über Art. 2 Abs. 3 unberührt. -/
+theorem anhangI_ausgeschlosseneUndIprRechtsakte :
+    vonAnhangIErfasst .eidas_910_2014 = false ∧
+    vonAnhangIErfasst .dora_2022_2554 = false ∧
+    vonAnhangIErfasst .cra_2024_2847 = false ∧
+    vonAnhangIErfasst .ppwr_2025_40 = false ∧
+    anhangIStatusFormalisiert .bruesselIa_1215_2012 = .unberuehrtesEuIprArt2Abs3 ∧
+    anhangIStatusFormalisiert .romI_593_2008 = .unberuehrtesEuIprArt2Abs3 ∧
+    anhangIStatusFormalisiert .romII_864_2007 = .unberuehrtesEuIprArt2Abs3 := by
+  decide
+
+/-- Art. 2 Abs. 1 Satz 3: Die Eröffnung des Anwendungsbereichs hängt **nicht** vom Zeitstatus des
+    Verstoßes ab — insbesondere fallen auch vor Klageerhebung oder vor Verfahrensabschluss
+    eingestellte Verstöße unter die Richtlinie. -/
+theorem anwendungsbereich_unabhaengig_von_einstellung
+    (a : AnwendungsbereichLageArt2) (z1 z2 : VerstossZeitstatus) :
+    anwendungsbereichEroeffnetArt2 { a with zeitstatus := z1 } =
+    anwendungsbereichEroeffnetArt2 { a with zeitstatus := z2 } := by
+  rfl
+
+/-- Art. 2 Abs. 3 & ErwG 21–22: Divergenz zwischen Gericht und Verwaltungsbehörde — in einer
+    Zivil- und Handelssache gilt die Brüssel-Ia-VO vor einem Gericht (`.ja`), vor einer
+    Verwaltungsbehörde hingegen niemals (`.nein`). -/
+theorem bruesselIa_gerichtVsVerwaltungsbehoerde (ziv : Option Bool) :
+    bruesselIaAnwendbarArt2Abs3 .verwaltungsbehoerde ziv = .nein ∧
+    bruesselIaAnwendbarArt2Abs3 .gericht (some true) = .ja ∧
+    bruesselIaAnwendbarArt2Abs3 .gericht none = .offen := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- Art. 3 Nr. 2: Auch eine öffentliche juristische Person ist bei gewerblicher Tätigkeit
+    Unternehmer im Sinne der Richtlinie (Gleichstellung mit privaten juristischen Personen). -/
+theorem oeffentlicheJuristischePerson_istUnternehmer (t : Option Bool) :
+    istUnternehmerArt3Nr2 ⟨.juristischePersonOeffentlich, t⟩ =
+    istUnternehmerArt3Nr2 ⟨.juristischePersonPrivat, t⟩ := by
+  rfl
+
+/-- Art. 3 Nr. 6–7 & ErwG 23: Die Einordnung als innerstaatliche oder grenzüberschreitende
+    Verbandsklage hängt weder vom Sitzstaat des beklagten Unternehmers noch von der Herkunft der
+    betroffenen Verbraucher ab. -/
+theorem verbandsklageArt_unabhaengig_von_unternehmerUndVerbrauchern
+    (b g u1 u2 : Mitgliedstaat) (v1 v2 : Bool) :
+    bestimmeVerbandsklageArt ⟨b, g, u1, v1⟩ = bestimmeVerbandsklageArt ⟨b, g, u2, v2⟩ := by
+  rfl
+
+/-- Art. 3 Nr. 6–7: Vollständige Charakterisierung der innerstaatlichen vs. grenzüberschreitenden
+    Verbandsklage. -/
+theorem verbandsklageArt_iff_staaten (k : VerbandsklageKonstellationArt3) :
+    (bestimmeVerbandsklageArt k = .innerstaatlich ↔ k.benennungsStaat = k.gerichtsStaat) ∧
+    (bestimmeVerbandsklageArt k = .grenzueberschreitend ↔ k.benennungsStaat ≠ k.gerichtsStaat) := by
+  unfold bestimmeVerbandsklageArt
+  by_cases h : k.benennungsStaat = k.gerichtsStaat
+  · simp [h]
+  · simp [h]
+
+/-- Art. 4 Abs. 3 Buchst. a: Beidseitiger allgemeiner Grenzwertsatz zur 12-Monats-Vorbestandsfrist.
+    Bei `< 12` Monaten schlägt Kriterium (a) zwingend fehl (`.nein`), ab `≥ 12` Monaten ist es
+    bei Gründung als juristische Person erfüllt. -/
+theorem zwölfMonate_grenze_allgemein (o : OrganisationKriterienArt4Abs3) :
+    (o.taetigkeitsMonateVorAntrag < 12 →
+      erfuelltGrenzueberschreitendeKriterienArt4Abs3 o = .nein) ∧
+    (o.juristischePersonNachNationalemRecht = true →
+      o.taetigkeitsMonateVorAntrag ≥ 12 →
+      erfuelltKriteriumA o = true) := by
+  constructor
+  · intro hlt
+    unfold erfuelltGrenzueberschreitendeKriterienArt4Abs3 erfuelltKriteriumA
+      mindestTaetigkeitsMonateArt4Abs3
+    have hnot : ¬ (o.taetigkeitsMonateVorAntrag ≥ 12) := by omega
+    simp [hnot]
+  · intro hjp hge
+    unfold erfuelltKriteriumA mindestTaetigkeitsMonateArt4Abs3
+    simp [hjp, hge]
+
+/-- Konkreter Muster-Sachverhalt einer vollständig konformen Organisation nach Art. 4 Abs. 3. -/
+def musterOrganisationArt4Abs3 (monate : Nat) : OrganisationKriterienArt4Abs3 where
+  juristischePersonNachNationalemRecht := true
+  taetigkeitsMonateVorAntrag := monate
+  satzungszweckAnhangI := some true
+  keinErwerbszweck := true
+  nichtInsolvent := true
+  unabhaengigUndKeinWirtschaftlicherEinfluss := some true
+  konfliktvermeidungsVerfahrenVorhanden := some true
+  websiteTransparenzErfuellt := some true
+
+/-- Art. 4 Abs. 3 Buchst. a: Beidseitige konkrete Grenzwerte `11` (< 12), `12` (= 12) und `13` (> 12)
+    Monate öffentlicher Verbraucherschutztätigkeit. -/
+theorem zwölfMonate_beidseitigeGrenzwerte :
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 (musterOrganisationArt4Abs3 11) = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 (musterOrganisationArt4Abs3 12) = .ja ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3 (musterOrganisationArt4Abs3 13) = .ja := by
+  decide
+
+/-- Art. 4 Abs. 3 Buchst. a–f: Kumulative Notwendigkeit jedes einzelnen Kriteriums — schon der
+    Ausfall der Gemeinnützigkeit (Buchst. c) oder der Insolvenzfreiheit (Buchst. d) oder der
+    Unabhängigkeit (Buchst. e) oder der Website-Transparenz (Buchst. f) führt zwingend zu `.nein`. -/
+theorem art4Abs3_ausfallEinzelnesKriterium_sperrt :
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with keinErwerbszweck := false } = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with nichtInsolvent := false } = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with satzungszweckAnhangI := some false } = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with unabhaengigUndKeinWirtschaftlicherEinfluss := some false } = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with konfliktvermeidungsVerfahrenVorhanden := some false } = .nein ∧
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with websiteTransparenzErfuellt := some false } = .nein := by
+  decide
+
+/-- Art. 4 Abs. 3: Ehrliche Offenheit bei ungeklärter Unabhängigkeit (`none`). -/
+theorem art4Abs3_offeneUnabhaengigkeit_fuehrtZuOffen :
+    erfuelltGrenzueberschreitendeKriterienArt4Abs3
+      { musterOrganisationArt4Abs3 12 with unabhaengigUndKeinWirtschaftlicherEinfluss := none } = .offen := by
+  decide
+
+/-- Art. 4 Abs. 6 & ErwG 28: Ad-hoc benannte Einrichtungen sind **niemals** zur Erhebung
+    grenzüberschreitender Verbandsklagen befugt, unabhängig von nationalen Kriterien. -/
+theorem adHoc_nieGrenzueberschreitend (nat : Option Bool) (erlaubt : Bool) :
+    benennungBefugtFuerKlageArt (.adHocInnerstaatlich nat erlaubt) .grenzueberschreitend = .nein := by
+  rfl
+
+/-- **Zentrales Interaktions- und Divergenztheorem (Art. 3 Nr. 6–7 i. V. m. Art. 4 Abs. 3, 4 und 6
+    sowie ErwG 23 und 28):**
+    Eine **ad hoc** für eine innerstaatliche Klage benannte Organisation (die die strengen
+    Art.-4-Abs.-3-Kriterien — wie 12 Monate Vorbestand — nicht erfüllt) ist nach Art. 3 Nr. 6 und
+    ErwG 23 gleichwohl befugt, in ihrem Benennungsmitgliedstaat (`DE`) gegen einen Unternehmer mit
+    Sitz in einem **anderen** Mitgliedstaat (`IE`) unter Einbeziehung von Verbrauchern aus mehreren
+    Mitgliedstaaten zu klagen, weil die Klage allein aufgrund `benennungsStaat = gerichtsStaat` als
+    **innerstaatliche Verbandsklage** zählt! Dieselbe Organisation scheitert hingegen sofort, wenn
+    sie in `IE` klagt (`grenzueberschreitend`). -/
+theorem adHoc_innerstaatlichGegenAuslaendischenUnternehmer_umgehtArt4Abs3 :
+    let klageInDE : VerbandsklageKonstellationArt3 :=
+      { benennungsStaat := .DE
+        gerichtsStaat := .DE
+        unternehmerSitzStaat := .IE
+        verbraucherAusMehrerenMitgliedstaaten := true }
+    let klageInIE : VerbandsklageKonstellationArt3 :=
+      { klageInDE with gerichtsStaat := .IE }
+    let adHocEinrichtung : BenennungsTypArt4 :=
+      .adHocInnerstaatlich (some true) true
+    bestimmeVerbandsklageArt klageInDE = .innerstaatlich ∧
+    bestimmeVerbandsklageArt klageInIE = .grenzueberschreitend ∧
+    benennungBefugtFuerKlageArt adHocEinrichtung (bestimmeVerbandsklageArt klageInDE) = .ja ∧
+    benennungBefugtFuerKlageArt adHocEinrichtung (bestimmeVerbandsklageArt klageInIE) = .nein := by
+  decide
+
+/-- Art. 5 Abs. 3: Beidseitiger allgemeiner Grenzwertsatz zur 5-Jahres-Überprüfungsfrist. -/
+theorem fuenfJahre_ueberpruefung_grenze (j : Nat) :
+    (j ≤ 5 → ueberpruefungUeberfaelligArt5Abs3 j = false) ∧
+    (j > 5 → ueberpruefungUeberfaelligArt5Abs3 j = true) := by
+  unfold ueberpruefungUeberfaelligArt5Abs3 ueberpruefungsIntervallJahreArt5Abs3
+  constructor <;> intro h <;> simp [show ¬ (j > 5) ↔ j ≤ 5 by omega, h]
+
+/-- Art. 5 Abs. 3: Konkrete beidseitige Grenzwerte `4`, `5` (noch fristgerecht) und `6` (überfällig). -/
+theorem fuenfJahre_beidseitigeGrenzwerte :
+    ueberpruefungUeberfaelligArt5Abs3 4 = false ∧
+    ueberpruefungUeberfaelligArt5Abs3 5 = false ∧
+    ueberpruefungUeberfaelligArt5Abs3 6 = true := by
+  decide
+
+/-- Art. 5 Abs. 3 Satz 2 vs. Art. 4 Abs. 7: Lesarten-Divergenz für öffentliche Stellen, die nicht
+    alle privatrechtlichen Kriterien des Art. 4 Abs. 3 erfüllen. -/
+theorem oeffentlicheStelle_art5Abs3_lesartenDivergenz :
+    let nichtPrivatrechtlicheKriterien : OrganisationKriterienArt4Abs3 :=
+      { musterOrganisationArt4Abs3 0 with juristischePersonNachNationalemRecht := false }
+    statusverlustZwingendArt5Abs3 .freigestelltVonArt4Abs3Kriterien true
+      nichtPrivatrechtlicheKriterien = .nein ∧
+    statusverlustZwingendArt5Abs3 .wortlautBindungAuchAnArt5Abs3 true
+      nichtPrivatrechtlicheKriterien = .ja := by
+  decide
+
+/-- Art. 6 Abs. 3 vs. Art. 5 Abs. 4 Satz 3:
+    1. Ohne Eintrag im Kommissionsverzeichnis (Art. 5 Abs. 1) oder bei fehlender Deckung durch den
+       Satzungszweck fehlt die Klagebefugnis unter **beiden** Lesarten.
+    2. Bei Eintrag im Verzeichnis, gedecktem Satzungszweck und **begründeten Bedenken** des
+       Beklagten zu sonstigen Art.-4-Abs.-3-Kriterien divergieren die beiden Lesarten (`.ja` vs.
+       `.offen`). -/
+theorem art6Abs3_vs_art5Abs4_satzungszweckUndDivergenz (lesart : LesartArt5Abs4VsArt6Abs3) :
+    grenzueberschreitendeKlagebefugnisAnerkanntArt6 lesart
+      ⟨false, some true, false⟩ = .nein ∧
+    grenzueberschreitendeKlagebefugnisAnerkanntArt6 lesart
+      ⟨true, some false, false⟩ = .nein ∧
+    grenzueberschreitendeKlagebefugnisAnerkanntArt6
+      .nurWeiterleitungAnBenennungsstaat ⟨true, some true, true⟩ = .ja ∧
+    grenzueberschreitendeKlagebefugnisAnerkanntArt6
+      .eigenesPruefungsUndAussetzungsrechtDesGerichts ⟨true, some true, true⟩ = .offen := by
+  cases lesart <;> decide
+
+end EuLawLean.Verbandsklagen
