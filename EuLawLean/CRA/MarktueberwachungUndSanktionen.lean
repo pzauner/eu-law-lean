@@ -5,7 +5,19 @@ import EuLawLean.CRA.HerstellerUndMeldepflichten
 
 Rechtsakt: Verordnung (EU) 2024/2847 (Cyberresilienz-Verordnung / CRA), konsolidierte Fassung vom
 20. 11. 2024 inkl. der Berichtigungen ABl. L 90555/2025, ABl. L 90828/2025 und ABl. L 90667/2026
-(CELEX `02024R2847-20241120`; Erwägungsgründe aus der Amtsblatt-Erstfassung `32024R2847`).
+(CELEX `02024R2847-20241120`; Erwägungsgründe sowie Erstfassungsvergleich zu Art. 64 Abs. 10 aus
+der Amtsblatt-Erstfassung `32024R2847`).
+
+Berichtigungsgeschichte (Erstfassung `32024R2847` vs. konsolidierte Fassung `02024R2847-20241120`):
+* In **Art. 64 Abs. 10** hieß es in der Erstfassung `32024R2847` noch „Abweichend von den Absätzen 3
+  bis 9“ (wodurch Buchst. a für die 24-Stunden-Frist des Art. 14 leerlief, da Verstöße gegen Art. 14
+  in Abs. 2 sanktioniert sind); die konsolidierte Fassung `02024R2847-20241120` berichtigt dies zu
+  „Absätzen 2 bis 9“ (enthält dabei zugleich den Satzzeichenfehler „nicht für.“).
+* In **Art. 13 Abs. 8 UAbs. 1** wurde gegenüber der Erstfassung `32024R2847` die Wendung „während
+  der erwarteten Produktlebensdauer und“ gestrichen.
+* Hinweis zur Quellenlage: Aus dem konsolidierten Gesamtextrakt `02024R2847-20241120` lässt sich
+  nicht ablesen, welche der drei Einzelberichtigungen (ABl. L 90555/2025, ABl. L 90828/2025,
+  ABl. L 90667/2026) die einzelne Textstelle betraf.
 
 Modelliert:
 * **Art. 52 Abs. 1–4, 14–16 und Art. 53**: Zuständigkeit der nationalen Marktüberwachungsbehörden
@@ -23,7 +35,8 @@ Modelliert:
     außergewöhnlichen Binnenmarktumständen und behördlicher Untätigkeit (Art. 56 Abs. 3–7);
   - Eingriffsbefugnis selbst bei *konformen* Produkten mit erheblichem Cybersicherheitsrisiko und
     Zusatzrisiko (Art. 57 Abs. 1) sowie formale Nichtkonformität (Art. 58 Abs. 1–2).
-* **Art. 64 Abs. 1–5, 7–10 und Art. 65**: Dreistufiger Geldbußenrahmen und Privilegierungen:
+* **Art. 64 Abs. 1–5, 7–10 und Art. 65**: Dreistufiger Geldbußenrahmen, Normkonkurrenz bei Art. 32
+  und Privilegierungen:
   - Stufe 1 (Art. 64 Abs. 2): Anhang I, Art. 13 und Art. 14 → bis zu **15 000 000 EUR** oder
     **2,5 %** des weltweiten Vorjahresumsatzes (je nachdem, welcher Betrag höher ist);
   - Stufe 2 (Art. 64 Abs. 3): Art. 18–23, 28, 30 Abs. 1–4, 31 Abs. 1–4, **32 Abs. 1–3**, 33 Abs. 5,
@@ -32,15 +45,26 @@ Modelliert:
   - Stufe 3 (Art. 64 Abs. 4): falsche, unvollständige oder irreführende Angaben gegenüber
     notifizierten Stellen oder Marktüberwachungsbehörden → bis zu **5 000 000 EUR** oder **1 %**
     des weltweiten Vorjahresumsatzes (je nachdem, welcher Betrag höher ist);
-  - **Sonderfall Art. 32 Abs. 4 (kritische Produkte nach Anhang IV)**: Art. 32 Abs. 4 fehlt in der
-    Aufzählung des Art. 64 Abs. 3 — abgebildet über explizite `LesartArt32Abs4Sanktion`;
-  - **KMU-Schwellen nach Empfehlung 2003/361/EG (Art. 3 Nr. 19)** und **Privilegierung von
-    Kleinst- und Kleinunternehmen nach Art. 64 Abs. 10 Buchst. a**: Bußgeldfreiheit ausschließlich
-    für Hersteller mit `< 50` Beschäftigten und `≤ 10 Mio. EUR` Umsatz/Bilanzsumme und ausschließlich
-    bei Nichteinhaltung der **24-Stunden-Frühwarnungsfrist** (Art. 14 Abs. 2 Buchst. a oder Abs. 4
-    Buchst. a), nicht bei 72h-Meldung oder Abschlussbericht und nicht für mittlere Unternehmen;
+  - **Normkonkurrenz Art. 64 Abs. 2 vs. Abs. 3 bei Art. 32**: Über Art. 13 Abs. 12 UAbs. 2
+    („Konformitätsbewertungsverfahren gemäß Artikel 32“) fällt jeder Verstoß gegen Art. 32 schon dem
+    Wortlaut nach unter Art. 64 Abs. 2 (Stufe 1: 15 Mio. EUR / 2,5 %); Art. 64 Abs. 3 nennt speziell
+    Art. 32 Abs. 1–3 (Stufe 2: 10 Mio. EUR / 2 %), während Art. 32 Abs. 4 (kritische Produkte nach
+    Anhang IV) und Art. 32 Abs. 5 dort fehlen und stets auf Stufe 1 verbleiben — abgebildet über
+    `LesartNormkonkurrenzArt32`;
+  - **KMU-Schwellen nach Empfehlung 2003/361/EG (Art. 3 Nr. 19)** auf Basis von
+    **Jahresarbeitseinheiten (JAE, Art. 5 Anhang)** und **Zweijahresregel (Art. 4 Abs. 2 Anhang)**
+    sowie **Privilegierung von Kleinst- und Kleinunternehmen nach Art. 64 Abs. 10 Buchst. a**:
+    Bußgeldfreiheit ausschließlich für Hersteller mit Status Kleinst- oder Kleinunternehmen (`< 50`
+    JAE und `≤ 10 Mio. EUR` Umsatz/Bilanzsumme; Statusverlust erst bei Überschreitung in zwei
+    aufeinanderfolgenden Geschäftsjahren) und ausschließlich bei Nichteinhaltung der
+    **24-Stunden-Frühwarnungsfrist** (Art. 14 Abs. 2 Buchst. a oder Abs. 4 Buchst. a), nicht bei
+    72h-Meldung oder Abschlussbericht und nicht für mittlere Unternehmen;
   - **Vollständiger Bußgeldausschluss für Verwalter quelloffener Software nach Art. 64 Abs. 10
     Buchst. b** bei jedem Verstoß gegen die Verordnung (flankiert durch ErwG 120 Satz 7);
+  - **15-Monats-Sanktionslücke (`20260911..20271210`)**: Für Geldbußen nach Art. 64 ist eine
+    teleologische Vorziehung auf den 11. 9. 2026 wegen Art. 49 Abs. 1 GRCh (*nulla poena sine lege*)
+    in jeder Lesart ausgeschlossen (unionsrechtlich verbleibt die CRA-Sanktionslücke bzw. allenfalls
+    nationales Sanktionsrecht aus Art. 4 Abs. 3 EUV);
   - Behörden und öffentliche Stellen nach Art. 64 Abs. 7 (nationales Recht → `.offen`) sowie
     Verbandsklagen nach Art. 65 i. V. m. RL (EU) 2020/1828.
 
@@ -51,11 +75,13 @@ den Umständen des Einzelfalls abhängt; Überschreitung der Obergrenze, Bußgel
 Art. 64 Abs. 10 oder fehlende zeitliche Anwendbarkeit nach Art. 71 Abs. 2 liefern `Ergebnis.nein`.
 
 Lesarten:
-* `LesartArt32Abs4Sanktion` zum Fehlen von Art. 32 Abs. 4 (kritische Produkte nach Anhang IV) in
-  Art. 64 Abs. 3: `strengerWortlautArt64Abs3` behandelt eine isolierte Verletzung von Art. 32
-  Abs. 4 als nicht von Art. 64 Abs. 3 erfasst; `durchgriffUeberArt13Abs12Stufe1` wendet über den
-  Pauschalverweis des Art. 13 Abs. 12 UAbs. 2 („gemäß Artikel 32“) den strengeren Rahmen des
-  Art. 64 Abs. 2 (15 Mio. EUR / 2,5 %) an.
+* `LesartNormkonkurrenzArt32` zur Normkonkurrenz zwischen Art. 64 Abs. 2 (über Art. 13 Abs. 12
+  UAbs. 2: „Verfahren gemäß Artikel 32“, 15 Mio. EUR / 2,5 %) und Art. 64 Abs. 3 (speziell Art. 32
+  Abs. 1–3: 10 Mio. EUR / 2 %): `lexSpecialisArt64Abs3` behandelt Art. 64 Abs. 3 als vorrangige
+  Spezialregelung für Art. 32 Abs. 1–3 (Stufe 2), während die dort fehlenden Art. 32 Abs. 4 und 5
+  auf Stufe 1 (Art. 64 Abs. 2) verbleiben; `vorrangArt64Abs2Stufe1` wendet über Art. 13 Abs. 12
+  UAbs. 2 für sämtliche Verstöße gegen Art. 32 Abs. 1–5 einheitlich Stufe 1 an. Eine
+  „bußgeldfreie“ Lesart zu Art. 32 Abs. 4 ist ausgeschlossen.
 * `LesartKommissionDreiMonate` zum Verhältnis von Art. 54 Abs. 8 („Erhebt weder ein Mitgliedstaat
   noch die Kommission innerhalb von drei Monaten … einen Einwand“) zu Art. 55 Abs. 1 („oder ist
   die Kommission der Ansicht, dass die Maßnahme mit dem Unionsrecht unvereinbar ist“ ohne
@@ -70,7 +96,8 @@ Nicht modelliert:
   Mitgliedstaatsmitteilung über ICSMS (Art. 64 Abs. 6) und innerstaatliche Gerichtszuständigkeiten
   (Art. 64 Abs. 8).
 * Verbundenheits- und Partnerunternehmens-Aggregierung nach Art. 6 Anhang Empfehlung 2003/361/EG
-  (die übergebenen Mitarbeiter-, Umsatz- und Bilanzsummenwerte setzen diese Aggregierung voraus).
+  (die übergebenen JAE-, Umsatz- und Bilanzsummenwerte setzen diese Aggregierung voraus) sowie
+  etwaiges nationales Ersatz-Sanktionsrecht aus Art. 4 Abs. 3 EUV im 15-Monats-Zeitfenster.
 -/
 
 namespace EuLawLean.CRA
@@ -221,6 +248,12 @@ def art64_10 : Zitat := zitat "02024R2847-20241120" "Art. 64 Abs. 10"
   Nichteinhaltung der in Artikel 14 Absatz 2 Buchstabe a oder Artikel 14 Absatz 4 Buchstabe a \
   genannten Frist, b) Verwalter quelloffener Software bei jedem Verstoß gegen diese Verordnung."
 
+def art64_10_erstfassung : Zitat := zitat "32024R2847" "Art. 64 Abs. 10 (Erstfassung)"
+  "Abweichend von den Absätzen 3 bis 9 gelten die in diesen Absätzen genannten Geldbußen nicht für \
+  a) Hersteller, die als Kleinst- oder Kleinunternehmen gelten, und zwar in Bezug auf die \
+  Nichteinhaltung der in Artikel 14 Absatz 2 Buchstabe a oder Artikel 14 Absatz 4 Buchstabe a \
+  genannten Frist, b) Verwalter quelloffener Software bei jedem Verstoß gegen diese Verordnung."
+
 def art65_verbandsklagen : Zitat := zitat "02024R2847-20241120" "Art. 65"
   "Richtlinie (EU) 2020/1828 findet Anwendung auf Verbandsklagen gegen Zuwiderhandlungen durch \
   Wirtschaftsakteure gegen Bestimmungen dieser Verordnung, die die Kollektivinteressen der \
@@ -344,43 +377,12 @@ def massnahmeGegenKonformesProduktZulaessig (erheblichesCybersicherheitsrisiko :
   | none => .nein
   | some _ => vonOption erheblichesCybersicherheitsrisiko
 
-/-! ## 2. Unternehmensgröße (Art. 3 Nr. 19, Empfehlung 2003/361/EG) und Sanktionen (Art. 64) -/
-
-/-- Unternehmensgrößenklassen nach Art. 3 Nr. 19 i. V. m. Art. 2 Anhang Empfehlung 2003/361/EG. -/
-inductive Unternehmensgroesse where
-  /-- Kleinstunternehmen: `< 10` Beschäftigte und Umsatz oder Bilanzsumme `≤ 2 000 000 EUR`. -/
-  | kleinst
-  /-- Kleinunternehmen: `< 50` Beschäftigte und Umsatz oder Bilanzsumme `≤ 10 000 000 EUR`. -/
-  | klein
-  /-- Mittleres Unternehmen: `< 250` Beschäftigte und (Umsatz `≤ 50 000 000 EUR` oder
-      Bilanzsumme `≤ 43 000 000 EUR`). -/
-  | mittel
-  /-- Großunternehmen (oberhalb der KMU-Schwellen). -/
-  | gross
-deriving DecidableEq, Repr
-
-/-- Einstufung der Unternehmensgröße gemäß Art. 2 des Anhangs der Empfehlung 2003/361/EG
-    (vorausgesetzt, Daten von Partner- und verbundenen Unternehmen wurden nach Art. 6 des Anhangs
-    bereits aggregiert, ErwG 5). -/
-def klassifiziereUnternehmen (beschaeftigte : Nat) (jahresumsatzEUR : Nat)
-    (bilanzsummeEUR : Nat) : Unternehmensgroesse :=
-  if beschaeftigte < 10 && (jahresumsatzEUR ≤ 2000000 || bilanzsummeEUR ≤ 2000000) then
-    .kleinst
-  else if beschaeftigte < 50 && (jahresumsatzEUR ≤ 10000000 || bilanzsummeEUR ≤ 10000000) then
-    .klein
-  else if beschaeftigte < 250 && (jahresumsatzEUR ≤ 50000000 || bilanzsummeEUR ≤ 43000000) then
-    .mittel
-  else
-    .gross
-
-/-- Ist das Unternehmen ein Kleinst- oder Kleinunternehmen (relevant für Art. 64 Abs. 10 Buchst. a)? -/
-def istKleinstOderKlein : Unternehmensgroesse → Bool
-  | .kleinst | .klein => true
-  | .mittel | .gross => false
+/-! ## 2. Sanktionen, Normkonkurrenz bei Art. 32 und KMU-Privilegierung (Art. 64) -/
 
 /-- Adressat eines möglichen Bußgeldverfahrens nach Art. 64. -/
 inductive SanktionsAdressat where
-  /-- Unternehmen (mit Größe, Hersteller-Eigenschaft und weltweitem Vorjahresumsatz in EUR). -/
+  /-- Unternehmen (mit effektivem KMU-Status nach `kmuStatusNachZweijahresregel`,
+      Hersteller-Eigenschaft und weltweitem Vorjahresumsatz in EUR). -/
   | unternehmen (groesse : Unternehmensgroesse) (istHersteller : Bool) (vorjahresumsatzEUR : Nat)
   /-- Nicht-Unternehmen (z. B. natürliche Person ohne Unternehmenseigenschaft, ErwG 121). -/
   | nichtUnternehmen
@@ -390,12 +392,15 @@ inductive SanktionsAdressat where
   | behoerdeOderOeffentlicheStelle
 deriving DecidableEq, Repr
 
-/-- Verstoßtatbestände des Art. 64 Abs. 2–4 samt der Sonderfälle Art. 32 Abs. 4 und Art. 24. -/
+/-- Disjunkte Verstoßtatbestände des Art. 64 Abs. 2–4 einschließlich der Normkonkurrenz bei
+    Art. 32 (Verstöße gegen Art. 32 Abs. 1–3 sind eindeutig einem einzigen Konstruktor zugeordnet,
+    sodass sie unter verschiedenen Etiketten nicht widersprüchlich beurteilt werden können). -/
 inductive VerstossCRA where
   /-- Nichteinhaltung der grundlegenden Cybersicherheitsanforderungen in Anhang I (Art. 64 Abs. 2). -/
   | anhangIGrundlegendeAnforderungen
-  /-- Verstoß gegen Herstellerpflichten nach Art. 13 (Art. 64 Abs. 2). -/
-  | herstellerpflichtArt13
+  /-- Verstoß gegen sonstige Herstellerpflichten nach Art. 13 außerhalb der Konformitätsbewertung
+      nach Art. 13 Abs. 12 UAbs. 2 i. V. m. Art. 32 (Art. 64 Abs. 2). -/
+  | herstellerpflichtArt13Sonstige
   /-- Nichteinhaltung der 24-Stunden-Frühwarnungsfrist nach Art. 14 Abs. 2 Buchst. a oder
       Art. 14 Abs. 4 Buchst. a (Art. 64 Abs. 2, jedoch privilegiert nach Art. 64 Abs. 10 Buchst. a!). -/
   | fristversaeumnis24hArt14Abs2aOder4a
@@ -405,12 +410,16 @@ inductive VerstossCRA where
   | sonstigerVerstossArt14
   /-- Verstoß gegen Lieferkettenpflichten nach Art. 18–23 (Art. 64 Abs. 3). -/
   | lieferketteArt18Bis23
-  /-- Verstoß gegen Art. 28, Art. 30 Abs. 1–4, Art. 31 Abs. 1–4, Art. 32 Abs. 1–3 oder
-      Art. 33 Abs. 5 (Art. 64 Abs. 3). -/
-  | konformitaetUndDokuArt28Bis32Abs3
-  /-- Isolierter Verstoß gegen Art. 32 Abs. 4 (kritische Produkte nach Anhang IV): in Art. 64 Abs. 3
-      NICHT aufgezählt, aber von Art. 13 Abs. 12 UAbs. 2 („gemäß Artikel 32“) pauschal umfasst! -/
-  | konformitaetsbewertungKritischArt32Abs4
+  /-- Verstoß gegen Art. 28, Art. 30 Abs. 1–4, Art. 31 Abs. 1–4 oder Art. 33 Abs. 5 (Art. 64 Abs. 3). -/
+  | dokuUndErklaerungArt28Bis31Und33
+  /-- Verstoß gegen die Konformitätsbewertungspflicht nach Art. 32 Abs. 1–3 (zugleich Verstoß
+      gegen Art. 13 Abs. 12 UAbs. 2: echte Normkonkurrenz zwischen Art. 64 Abs. 2 und Art. 64 Abs. 3!). -/
+  | konformitaetsbewertungArt32Abs1Bis3
+  /-- Verstoß gegen die Konformitätsbewertungspflicht nach Art. 32 Abs. 4 (kritische Produkte nach
+      Anhang IV) oder Art. 32 Abs. 5 (FOSS-Selbstbewertung): fehlen in Art. 64 Abs. 3, fallen aber
+      über Art. 13 Abs. 12 UAbs. 2 („Verfahren gemäß Artikel 32“) dem Wortlaut nach stets unter
+      Art. 64 Abs. 2 (Stufe 1: 15 Mio. EUR / 2,5 %)! -/
+  | konformitaetsbewertungArt32Abs4Oder5
   /-- Verstoß gegen Art. 39, 41, 47, 49 oder 53 (notifizierte Stellen / Datenzugang, Art. 64 Abs. 3). -/
   | notifizierteStelleOderZugangArt39Bis53
   /-- Falsche, unvollständige oder irreführende Angaben auf Auskunftsverlangen notifizierter
@@ -421,15 +430,21 @@ inductive VerstossCRA where
   | verwalterPflichtArt24
 deriving DecidableEq, Repr
 
-/-- Lesart zur sanktionsrechtlichen Behandlung des in Art. 64 Abs. 3 fehlenden Art. 32 Abs. 4
-    (Konformitätsbewertung kritischer Produkte nach Anhang IV). -/
-inductive LesartArt32Abs4Sanktion where
-  /-- Strenger Wortlaut des Art. 64 Abs. 3: Art. 32 Abs. 4 ist dort nicht aufgeführt → isolierte
-      Verletzung ohne eigenen Bußgeldtatbestand in Abs. 3. -/
-  | strengerWortlautArt64Abs3
-  /-- Durchgriff über Art. 13 Abs. 12 UAbs. 2 („Verfahren gemäß Artikel 32“) in Art. 64 Abs. 2:
-      führt paradoxe Weise zur schärferen Stufe 1 (15 Mio. EUR / 2,5 %) statt Stufe 2 (10 Mio. EUR / 2 %). -/
-  | durchgriffUeberArt13Abs12Stufe1
+/-- Lesart zur echten Normkonkurrenz zwischen Art. 64 Abs. 2 (15 Mio. EUR / 2,5 % über Art. 13
+    Abs. 12 UAbs. 2 „Verfahren gemäß Artikel 32“) und Art. 64 Abs. 3 (10 Mio. EUR / 2 % speziell
+    für Art. 32 Abs. 1–3, während Art. 32 Abs. 4 und 5 dort fehlen).
+    In *beiden* Lesarten sind Art. 32 Abs. 4 und 5 niemals bußgeldfrei, sondern unterliegen stets
+    Stufe 1 (Art. 64 Abs. 2). -/
+inductive LesartNormkonkurrenzArt32 where
+  /-- Spezialitätslesart (*lex specialis*): Art. 64 Abs. 3 verdrängt für die dort ausdrücklich
+      genannten Art. 32 Abs. 1–3 den allgemeinen Verweis des Art. 13 Abs. 12 UAbs. 2 (Stufe 2:
+      10 Mio. EUR / 2 %); die in Art. 64 Abs. 3 fehlenden Art. 32 Abs. 4 und 5 verbleiben mangels
+      Spezialregelung auf Stufe 1 (15 Mio. EUR / 2,5 %). -/
+  | lexSpecialisArt64Abs3
+  /-- Vorrang des strengeren Rahmens aus Art. 64 Abs. 2 über Art. 13 Abs. 12 UAbs. 2: sämtliche
+      Verstöße gegen Art. 32 Abs. 1–5 unterliegen einheitlich Stufe 1 (15 Mio. EUR / 2,5 %); die
+      Nennung von Art. 32 Abs. 1–3 in Art. 64 Abs. 3 läuft insoweit leer. -/
+  | vorrangArt64Abs2Stufe1
 deriving DecidableEq, Repr
 
 /-- Gesetzliche Geldbußen-Obergrenze als Paar aus Festbetrag (EUR) und Umsatzsatz in Promille
@@ -445,25 +460,28 @@ def rahmenStufe2 : BussgeldRahmen := ⟨10000000, 20⟩
 def rahmenStufe3 : BussgeldRahmen := ⟨5000000, 10⟩
 
 /-- Zuordnung eines Verstoßes zum jeweiligen Geldbußenrahmen nach Art. 64 Abs. 2–4. -/
-def rahmenFuerVerstoss (lesart32 : LesartArt32Abs4Sanktion) (v : VerstossCRA) :
+def rahmenFuerVerstoss (lesart32 : LesartNormkonkurrenzArt32) (v : VerstossCRA) :
     Option BussgeldRahmen :=
   match v with
   | .anhangIGrundlegendeAnforderungen
-  | .herstellerpflichtArt13
+  | .herstellerpflichtArt13Sonstige
   | .fristversaeumnis24hArt14Abs2aOder4a
-  | .sonstigerVerstossArt14 => some rahmenStufe1
-  | .lieferketteArt18Bis23
-  | .konformitaetUndDokuArt28Bis32Abs3
-  | .notifizierteStelleOderZugangArt39Bis53 => some rahmenStufe2
-  | .konformitaetsbewertungKritischArt32Abs4 =>
+  | .sonstigerVerstossArt14
+  | .konformitaetsbewertungArt32Abs4Oder5 => some rahmenStufe1
+  | .konformitaetsbewertungArt32Abs1Bis3 =>
       match lesart32 with
-      | .strengerWortlautArt64Abs3 => none
-      | .durchgriffUeberArt13Abs12Stufe1 => some rahmenStufe1
+      | .lexSpecialisArt64Abs3 => some rahmenStufe2
+      | .vorrangArt64Abs2Stufe1 => some rahmenStufe1
+  | .lieferketteArt18Bis23
+  | .dokuUndErklaerungArt28Bis31Und33
+  | .notifizierteStelleOderZugangArt39Bis53 => some rahmenStufe2
   | .falscheAngabenArt64Abs4 => some rahmenStufe3
   | .verwalterPflichtArt24 => none
 
 /-- Zeitliche Anwendbarkeit der zugrunde liegenden Pflicht und der Sanktionsnorm des Art. 64
-    am Tatzeitpunkt (`tatdatum`) gemäß Art. 71 Abs. 2. -/
+    am Tatzeitpunkt (`tatdatum`) gemäß Art. 71 Abs. 2.
+    Wegen Art. 49 Abs. 1 GRCh (*nulla poena sine lege*) gilt Art. 64 in jeder Lesart erst ab
+    `stichtagVollanwendung` (`20271211`). -/
 def sanktionZeitlichAnwendbar (lesart71 : LesartArt71Akzessorisch) (v : VerstossCRA)
     (tatdatum : DatumZahl) : Bool :=
   let pflichtGilt : Bool :=
@@ -472,18 +490,10 @@ def sanktionZeitlichAnwendbar (lesart71 : LesartArt71Akzessorisch) (v : Verstoss
     | .sonstigerVerstossArt14 =>
         giltAmStichtag lesart71 .meldepflichtArt14 tatdatum
     | .notifizierteStelleOderZugangArt39Bis53 =>
-        -- Art. 39, 41, 47, 49 gehören zu Kapitel IV (ab 11. 6. 2026), Art. 53 zu Kapitel V (ab 11. 12. 2027);
-        -- hier konservativ auf Vollanwendung abgestellt, sofern nicht nur Art. 14 betroffen ist.
         giltAmStichtag lesart71 .vollanwendungAllgemein tatdatum
     | _ =>
         giltAmStichtag lesart71 .herstellerpflichtenArt13 tatdatum
-  let art64Gilt : Bool :=
-    match v with
-    | .fristversaeumnis24hArt14Abs2aOder4a
-    | .sonstigerVerstossArt14 =>
-        giltAmStichtag lesart71 .sanktionenArt64 tatdatum
-    | _ =>
-        stichtagVollanwendung ≤ tatdatum
+  let art64Gilt : Bool := giltAmStichtag lesart71 .sanktionenArt64 tatdatum
   pflichtGilt && art64Gilt
 
 /-- Exakte Prüfung ohne Division, ob ein Bußgeldbetrag `betragEUR` die Obergrenze
@@ -501,7 +511,7 @@ def innerhalbObergrenze (r : BussgeldRahmen) (umsatzOpt : Option Nat) (betragEUR
     * `.offen`: Behörden oder öffentliche Stellen (Art. 64 Abs. 7 — nationales Recht) oder Betrag
       innerhalb des gesetzlichen Rahmens (Einzelfallbemessung nach Art. 64 Abs. 1 und 5). -/
 def geldbusseZulaessig (lesart71 : LesartArt71Akzessorisch)
-    (lesart32 : LesartArt32Abs4Sanktion) (adressat : SanktionsAdressat)
+    (lesart32 : LesartNormkonkurrenzArt32) (adressat : SanktionsAdressat)
     (verstoss : VerstossCRA) (tatdatum : DatumZahl) (betragEUR : Nat) : Ergebnis :=
   match adressat with
   | .verwalterQuelloffenerSoftware =>
@@ -591,62 +601,71 @@ theorem art64_dreistufiger_rahmen_beidseitige_grenzen :
     let gross1000 := SanktionsAdressat.unternehmen .gross true 1000000000
     let d := stichtagVollanwendung
     -- Stufe 1 (Art. 64 Abs. 2)
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      gross600 .herstellerpflichtArt13 d 15000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      gross600 .herstellerpflichtArt13 d 15000001 = .nein ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      gross1000 .herstellerpflichtArt13 d 25000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      gross1000 .herstellerpflichtArt13 d 25000001 = .nein ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      gross600 .herstellerpflichtArt13Sonstige d 15000000 = .offen ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      gross600 .herstellerpflichtArt13Sonstige d 15000001 = .nein ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      gross1000 .herstellerpflichtArt13Sonstige d 25000000 = .offen ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      gross1000 .herstellerpflichtArt13Sonstige d 25000001 = .nein ∧
     -- Stufe 2 (Art. 64 Abs. 3)
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross500 .lieferketteArt18Bis23 d 10000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross500 .lieferketteArt18Bis23 d 10000001 = .nein ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross1000 .lieferketteArt18Bis23 d 20000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross1000 .lieferketteArt18Bis23 d 20000001 = .nein ∧
     -- Stufe 3 (Art. 64 Abs. 4)
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross500 .falscheAngabenArt64Abs4 d 5000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross500 .falscheAngabenArt64Abs4 d 5000001 = .nein ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross1000 .falscheAngabenArt64Abs4 d 10000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
       gross1000 .falscheAngabenArt64Abs4 d 10000001 = .nein := by
   decide
 
-/-! ### KMU-Schwellen-Cliff (Art. 64 Abs. 10 Buchst. a), Verwalter-Immunität (Buchst. b) und Art. 32 Abs. 4 -/
+/-! ### KMU-Schwellen mit JAE und Zweijahresregel (Art. 64 Abs. 10 Buchst. a), Verwalter-Immunität (Buchst. b) und Normkonkurrenz bei Art. 32 -/
 
-/-- Beidseitige Schwellen-Grenzen bei der KMU-Privilegierung (Art. 3 Nr. 19 i. V. m. Empfehlung
-    2003/361/EG und Art. 64 Abs. 10 Buchst. a):
-    * 49 Beschäftigte bei 10 Mio. EUR Umsatz = Kleinunternehmen → bei 24h-Frühwarnungs-Versäumnis
-      komplett bußgeldfrei (`.nein`), aber bei 72h-Meldungs-Versäumnis voller 15-Mio.-EUR-Rahmen!
-    * 50 Beschäftigte bei 10 Mio. EUR Umsatz = mittleres Unternehmen → schon ein einziger
-      zusätzlicher Mitarbeiter hebt den Schutz bei der 24h-Frist komplett auf (Sprung von 0 auf
-      bis zu 15 000 000 EUR)! -/
+/-- Beidseitige Schwellen-Grenzen bei der KMU-Privilegierung unter Berücksichtigung von
+    Jahresarbeitseinheiten (JAE, Art. 5 Anhang Empfehlung 2003/361/EG) und Zweijahresregel
+    (Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG) in Verbindung mit Art. 64 Abs. 10 Buchst. a CRA:
+    * Ein Kleinunternehmen mit 49 JAE bei 10 Mio. EUR Umsatz ist bei der 24h-Frühwarnungsfrist
+      bußgeldfrei (`.nein`), unterliegt aber bei einem 72h-Fristverstoß (`.sonstigerVerstossArt14`)
+      dem vollen 15-Mio.-EUR-Rahmen (`.offen`).
+    * Ein *einmaliges* Überschreiten auf 50 JAE (oder 10 000 001 EUR) in nur einem Geschäftsjahr
+      führt nach Art. 4 Abs. 2 Anhang **noch nicht** zum Verlust des Kleinunternehmensstatus — die
+      24h-Bußgeldfreiheit bleibt zunächst bestehen (`.nein`).
+    * Erst das Überschreiten in **zwei aufeinanderfolgenden Geschäftsjahren** bewirkt den Übergang
+      zum mittleren Unternehmen und hebt den Schutz des Art. 64 Abs. 10 Buchst. a auf (voller
+      Stufe-1-Rahmen bis 15 000 000 EUR, `.offen`). -/
 theorem art64_10_a_kleinunternehmen_cliff :
-    let g49 := klassifiziereUnternehmen 49 10000000 10000000
-    let g50 := klassifiziereUnternehmen 50 10000000 10000000
-    let g10mio1 := klassifiziereUnternehmen 49 10000001 10000001
+    let jahr49 := schwellenklasseGeschaeftsjahr 49 10000000 10000000
+    let jahr50 := schwellenklasseGeschaeftsjahr 50 10000000 10000000
+    let jahr10mio1 := schwellenklasseGeschaeftsjahr 49 10000001 10000001
+    let statusEinmalig50 := kmuStatusNachZweijahresregel .klein jahr49 jahr50
+    let statusZweimal50 := kmuStatusNachZweijahresregel .klein jahr50 jahr50
+    let statusZweimal10mio1 := kmuStatusNachZweijahresregel .klein jahr10mio1 jahr10mio1
     let d := stichtagVollanwendung
-    g49 = .klein ∧ g50 = .mittel ∧ g10mio1 = .mittel ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      (.unternehmen g49 true 10000000) .fristversaeumnis24hArt14Abs2aOder4a d 1 = .nein ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      (.unternehmen g50 true 10000000) .fristversaeumnis24hArt14Abs2aOder4a d 15000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      (.unternehmen g49 true 10000000) .sonstigerVerstossArt14 d 15000000 = .offen := by
+    jahr49 = .klein ∧ jahr50 = .mittel ∧ jahr10mio1 = .mittel ∧
+    statusEinmalig50 = .klein ∧ statusZweimal50 = .mittel ∧ statusZweimal10mio1 = .mittel ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      (.unternehmen statusEinmalig50 true 10000000) .fristversaeumnis24hArt14Abs2aOder4a d 1 = .nein ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      (.unternehmen statusZweimal50 true 10000000) .fristversaeumnis24hArt14Abs2aOder4a d 15000000 = .offen ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      (.unternehmen statusEinmalig50 true 10000000) .sonstigerVerstossArt14 d 15000000 = .offen := by
   decide
 
 /-- Universeller Satz zu Art. 64 Abs. 10 Buchst. a: Für jeden Kleinst- oder Kleinunternehmens-Hersteller
     ist jede Geldbuße wegen Nichteinhaltung der 24h-Frühwarnungsfrist ausgeschlossen — unabhängig
     von Betrag, Umsatz, Lesart und Stichtag. -/
 theorem art64_10_a_kleinst_klein_24h_immer_bussgeldfrei
-    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartArt32Abs4Sanktion)
+    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartNormkonkurrenzArt32)
     (g : Unternehmensgroesse) (hg : istKleinstOderKlein g = true)
     (umsatz : Nat) (d : DatumZahl) (betrag : Nat) :
     geldbusseZulaessig lesart71 lesart32
@@ -659,49 +678,73 @@ theorem art64_10_a_kleinst_klein_24h_immer_bussgeldfrei
     jeder Lesart und jedem Stichtag jegliche Geldbuße ausgeschlossen — obwohl die
     Marktüberwachungsbehörde nach Art. 52 Abs. 3 Korrekturmaßnahmen anfordern darf. -/
 theorem art64_10_b_verwalter_vollstaendige_bussgeldimmunitaet
-    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartArt32Abs4Sanktion)
+    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartNormkonkurrenzArt32)
     (v : VerstossCRA) (d : DatumZahl) (betrag : Nat) :
     geldbusseZulaessig lesart71 lesart32 .verwalterQuelloffenerSoftware v d betrag = .nein ∧
     korrekturmassnahmeGegenVerwalterZulaessig true = .ja :=
   ⟨rfl, rfl⟩
 
-/-- Universeller Befund-Satz zu Art. 64 Abs. 3 vs. Art. 32 Abs. 4 (kritische Produkte nach Anhang IV):
-    Unter strengem Wortlaut des Art. 64 Abs. 3 bleibt eine isolierte Verletzung von Art. 32 Abs. 4
-    bußgeldfrei (`.nein`), während ein Durchgriff über Art. 13 Abs. 12 UAbs. 2 sogar zur schärferen
-    Stufe 1 (15 Mio. EUR / 2,5 %) führt — strenger als Art. 32 Abs. 1–3 (10 Mio. EUR / 2 %)! -/
-theorem art64_3_vs_art32_4_luecke_oder_stufensprung :
+/-- Universeller Satz zu Art. 32 Abs. 4–5 i. V. m. Art. 13 Abs. 12 UAbs. 2 und Art. 64 Abs. 2:
+    Da Art. 13 Abs. 12 UAbs. 2 pauschal auf „Konformitätsbewertungsverfahren gemäß Artikel 32“
+    verweist und Art. 64 Abs. 3 weder Art. 32 Abs. 4 noch Art. 32 Abs. 5 nennt, ist ein Verstoß
+    gegen Art. 32 Abs. 4 oder Abs. 5 in *keiner* Lesart bußgeldfrei, sondern unterliegt ab
+    Vollanwendung stets dem Stufe-1-Rahmen des Art. 64 Abs. 2 (bis 15 Mio. EUR / 2,5 %). -/
+theorem art32_4_und_5_nie_bussgeldfrei_stets_stufe1
+    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartNormkonkurrenzArt32)
+    (g : Unternehmensgroesse) (istHerst : Bool) (umsatz betrag : Nat) (d : DatumZahl)
+    (hDatum : stichtagVollanwendung ≤ d) (hBetrag : betrag ≤ 15000000) :
+    rahmenFuerVerstoss lesart32 .konformitaetsbewertungArt32Abs4Oder5 = some rahmenStufe1 ∧
+    geldbusseZulaessig lesart71 lesart32
+      (.unternehmen g istHerst umsatz) .konformitaetsbewertungArt32Abs4Oder5 d betrag = .offen := by
+  refine ⟨rfl, ?_⟩
+  unfold geldbusseZulaessig sanktionZeitlichAnwendbar giltAmStichtag rahmenFuerVerstoss
+    innerhalbObergrenze rahmenStufe1
+  simp [hDatum, hBetrag]
+
+/-- Befund-Satz zur echten Normkonkurrenz zwischen Art. 64 Abs. 2 (15 Mio. EUR / 2,5 % über
+    Art. 13 Abs. 12 UAbs. 2) und Art. 64 Abs. 3 (10 Mio. EUR / 2 % speziell für Art. 32 Abs. 1–3):
+    * Unter `lexSpecialisArt64Abs3` gilt für Art. 32 Abs. 1–3 Stufe 2 (10 Mio. EUR bei 500 Mio. EUR
+      Umsatz zulässig, 15 Mio. EUR unzulässig), während Art. 32 Abs. 4–5 mangels Nennung in
+      Art. 64 Abs. 3 auf Stufe 1 verbleiben (15 Mio. EUR zulässig).
+    * Unter `vorrangArt64Abs2Stufe1` fallen auch Art. 32 Abs. 1–3 auf Stufe 1 (15 Mio. EUR zulässig),
+      sodass die Nennung von Art. 32 Abs. 1–3 in Art. 64 Abs. 3 insoweit leerläuft. -/
+theorem art64_2_vs_art64_3_normkonkurrenz_art32 :
     let u := SanktionsAdressat.unternehmen .gross true 500000000
     let d := stichtagVollanwendung
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      u .konformitaetsbewertungKritischArt32Abs4 d 1 = .nein ∧
-    geldbusseZulaessig .strengerWortlautArt71 .durchgriffUeberArt13Abs12Stufe1
-      u .konformitaetsbewertungKritischArt32Abs4 d 15000000 = .offen ∧
-    geldbusseZulaessig .strengerWortlautArt71 .strengerWortlautArt64Abs3
-      u .konformitaetUndDokuArt28Bis32Abs3 d 15000000 = .nein := by
+    -- Spezialitätslesart: Stufenspaltung zwischen Art. 32 Abs. 1–3 (Stufe 2) und Abs. 4–5 (Stufe 1)
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      u .konformitaetsbewertungArt32Abs1Bis3 d 10000000 = .offen ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      u .konformitaetsbewertungArt32Abs1Bis3 d 15000000 = .nein ∧
+    geldbusseZulaessig .strengerWortlautArt71 .lexSpecialisArt64Abs3
+      u .konformitaetsbewertungArt32Abs4Oder5 d 15000000 = .offen ∧
+    -- Vorrang Art. 64 Abs. 2: einheitlich Stufe 1 für Art. 32 Abs. 1–5
+    geldbusseZulaessig .strengerWortlautArt71 .vorrangArt64Abs2Stufe1
+      u .konformitaetsbewertungArt32Abs1Bis3 d 15000000 = .offen ∧
+    geldbusseZulaessig .strengerWortlautArt71 .vorrangArt64Abs2Stufe1
+      u .konformitaetsbewertungArt32Abs4Oder5 d 15000000 = .offen := by
   decide
 
-/-- Universeller Befund-Satz zur 15-Monats-Sanktionslücke (Art. 71 Abs. 2 i. V. m. Art. 64 Abs. 2):
-    An jedem Tag des 15-Monats-Fensters (`20260911 ≤ d < 20271211`) gilt Art. 14 bereits,
-    während Geldbußen nach Art. 64 Abs. 2 unter strengem Wortlaut des Art. 71 Abs. 2 für
-    Art.-14-Verstöße noch ausgeschlossen sind (`.nein`). -/
-theorem art71_2_fuenfzehn_monats_sanktionsluecke
-    (lesart32 : LesartArt32Abs4Sanktion) (g : Unternehmensgroesse)
-    (istHerst : Bool) (umsatz betrag : Nat) (d : DatumZahl)
+/-- Universeller Befund-Satz zur Plattform- und Sanktionslücke im 15-Monats-Zeitfenster
+    (Art. 71 Abs. 2 i. V. m. Art. 14, Art. 16, Art. 64 Abs. 2 CRA und Art. 49 Abs. 1 GRCh):
+    An jedem Tag des 15-Monats-Fensters (`20260911 ≤ d < 20271211`) gilt Art. 14 bereits.
+    Während eine teleologische Vorziehung der einheitlichen Meldeplattform (Art. 16) vertretbar ist
+    (`strengerWortlautArt71`: `false`, `teleologischPlattformArt16`: `true`), sind Geldbußen nach
+    Art. 64 CRA wegen Art. 49 Abs. 1 GRCh (*nulla poena sine lege*) in **jeder** Lesart
+    ausgeschlossen (`.nein`; unionsrechtlich verbleibt allenfalls nationales Sanktionsrecht aus
+    Art. 4 Abs. 3 EUV). -/
+theorem art71_2_fuenfzehn_monats_plattform_und_sanktionsluecke
+    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartNormkonkurrenzArt32)
+    (g : Unternehmensgroesse) (istHerst : Bool) (umsatz betrag : Nat) (d : DatumZahl)
     (h : imFuenfzehnMonatsFenster d = true) :
-    giltAmStichtag .strengerWortlautArt71 .meldepflichtArt14 d = true ∧
-    geldbusseZulaessig .strengerWortlautArt71 lesart32
+    giltAmStichtag lesart71 .meldepflichtArt14 d = true ∧
+    giltAmStichtag .strengerWortlautArt71 .meldeplattformArt16 d = false ∧
+    giltAmStichtag .teleologischPlattformArt16 .meldeplattformArt16 d = true ∧
+    geldbusseZulaessig lesart71 lesart32
       (.unternehmen g istHerst umsatz) .sonstigerVerstossArt14 d betrag = .nein := by
-  have hLuecke := fuenfzehnMonatsFenster_wortlaut_luecke d h
-  refine ⟨hLuecke.1, ?_⟩
+  have hLuecke := fuenfzehnMonatsFenster_plattform_und_sanktionsluecke lesart71 d h
+  refine ⟨hLuecke.1, hLuecke.2.1, hLuecke.2.2.1, ?_⟩
   unfold geldbusseZulaessig sanktionZeitlichAnwendbar
-  simp [hLuecke.2.2.2.1]
-
-/-- Universeller Satz zu Art. 64 Abs. 7: Gegen Behörden und öffentliche Stellen ist die
-    Bußgeldzulässigkeit mangels Unionsregelung stets `.offen` (nationales Recht). -/
-theorem art64_7_behoerden_immer_offen
-    (lesart71 : LesartArt71Akzessorisch) (lesart32 : LesartArt32Abs4Sanktion)
-    (v : VerstossCRA) (d : DatumZahl) (betrag : Nat) :
-    geldbusseZulaessig lesart71 lesart32 .behoerdeOderOeffentlicheStelle v d betrag = .offen :=
-  rfl
+  simp [hLuecke.2.2.2.2]
 
 end EuLawLean.CRA

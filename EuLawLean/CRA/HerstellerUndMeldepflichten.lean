@@ -5,15 +5,31 @@ import EuLawLean.CRA.GeltungUndFOSS
 
 Rechtsakt: Verordnung (EU) 2024/2847 (Cyberresilienz-Verordnung / CRA), konsolidierte Fassung vom
 20. 11. 2024 inkl. der Berichtigungen ABl. L 90555/2025, ABl. L 90828/2025 und ABl. L 90667/2026
-(CELEX `02024R2847-20241120`; Erwägungsgründe aus der Amtsblatt-Erstfassung `32024R2847`).
+(CELEX `02024R2847-20241120`; Erwägungsgründe aus der Amtsblatt-Erstfassung `32024R2847`; ergänzend
+Art. 2 Abs. 1 NIS-2-RL `32022L2555` für die SaaS- und Cloud-Abgrenzung).
+
+Berichtigungsgeschichte (Erstfassung `32024R2847` vs. konsolidierte Fassung `02024R2847-20241120`):
+* In **Art. 13 Abs. 8 UAbs. 1** wurde gegenüber der Erstfassung `32024R2847` die Wendung „während
+  der erwarteten Produktlebensdauer und“ gestrichen, sodass die Pflicht zur Schwachstellenbehandlung
+  nur noch an das Inverkehrbringen und den Unterstützungszeitraum anknüpft.
+* In **Art. 64 Abs. 10** hieß es in der Erstfassung `32024R2847` noch „Absätzen 3 bis 9“ (wodurch
+  Buchst. a leerlief); die konsolidierte Fassung `02024R2847-20241120` berichtigt dies zu
+  „Absätzen 2 bis 9“ (enthält dabei zugleich den Satzzeichenfehler „nicht für.“).
+* Hinweis zur Quellenlage: Aus dem konsolidierten Gesamtextrakt `02024R2847-20241120` lässt sich
+  nicht ablesen, welche der drei Einzelberichtigungen (ABl. L 90555/2025, L 90828/2025,
+  ABl. L 90667/2026) die einzelne Textstelle betraf.
 
 Modelliert:
 * **Art. 13 Abs. 1, 5, 6, 8, 9, 10, 12, 13, 18, 19, 21, 23 sowie Anhang I Teil II Nr. 1, 2, 5, 8**:
   Herstellerpflichten im Lebenszyklus, insbesondere:
-  - Unterstützungszeitraum nach Art. 13 Abs. 8: mindestens 5 Jahre (60 Monate), es sei denn, das
-    Produkt ist voraussichtlich weniger als 5 Jahre im Betrieb (dann entspricht der
-    Unterstützungszeitraum der voraussichtlichen Nutzungsdauer), vorbehaltlich eines delegierten
-    Mindestunterstützungszeitraums nach Abs. 8 UAbs. 4;
+  - Unterstützungszeitraum nach Art. 13 Abs. 8: harte gesetzliche Untergrenze von mindestens
+    5 Jahren (60 Monaten) nach UAbs. 3 Satz 1, es sei denn, das Produkt ist voraussichtlich weniger
+    als 5 Jahre im Betrieb (dann muss der Unterstützungszeitraum der voraussichtlichen Nutzungsdauer
+    entsprechen, UAbs. 3 Satz 2), vorbehaltlich eines delegierten Mindestunterstützungszeitraums nach
+    Abs. 8 UAbs. 4; oberhalb von 60 Monaten erwarteter Nutzungsdauer verlangt UAbs. 2 keine starre
+    1:1-Gleichsetzung als Untergrenze, sondern eine verhältnismäßige Festlegung, die die
+    Nutzungsdauer „widerspiegelt“ (daher liefert z. B. 60 Monate Unterstützung bei 120 Monaten
+    erwarteter Nutzungsdauer ehrlich `.offen` statt pauschal `.nein`);
   - kostenlose Sicherheitsaktualisierungen (Anhang I Teil II Nr. 8; Abweichung ausschließlich bei
     maßgeschneidertem Produkt für gewerblichen Nutzer mit ausdrücklicher Vereinbarung, ErwG 64)
     und Verfügbarkeit jeder Sicherheitsaktualisierung für `max(10 Jahre, Rest-Unterstützungszeitraum)`
@@ -29,18 +45,22 @@ Modelliert:
 * **Art. 14 Abs. 1–8, Art. 15 Abs. 1–2 und 5, Art. 16 Abs. 1–2, Art. 17 Abs. 4**:
   Zweigleisige Meldepflichten für aktiv ausgenutzte Schwachstellen (Abs. 1–2) und schwerwiegende
   Sicherheitsvorfälle mit Auswirkungen auf die Produktsicherheit (Abs. 3–5):
-  - 24-Stunden-Frühwarnung (Abs. 2 Buchst. a / Abs. 4 Buchst. a);
-  - 72-Stunden-Meldung (Abs. 2 Buchst. b / Abs. 4 Buchst. b);
+  - 24-Stunden-Frühwarnung (Abs. 2 Buchst. a / Abs. 4 Buchst. a) und 72-Stunden-Meldung
+    (Abs. 2 Buchst. b / Abs. 4 Buchst. b): da beide wie in NIS-2 und eIDAS („EU-BEF-020“)
+    „unverzüglich, in jedem Fall aber innerhalb von 24/72 Stunden“ verlangen, liefert die
+    Fristprüfung bei `≤ 24 h` bzw. `≤ 72 h` niemals `.ja`, sondern ehrlich `.offen` (bei
+    Überschreitung `.nein`);
   - Abschlussbericht nach 14 Tagen **ab Verfügbarkeit einer Korrektur- oder Risikominderungsmaßnahme**
-    bei aktiv ausgenutzten Schwachstellen (Abs. 2 Buchst. c — kein Fristbeginn vor Verfügbarkeit
-    einer Maßnahme!) gegenüber **1 Monat nach Übermittlung der 72-Stunden-Meldung** bei
-    schwerwiegenden Sicherheitsvorfällen (Abs. 4 Buchst. c — fester Fristlauf unabhängig von
-    einer Behebung!);
+    bei aktiv ausgenutzten Schwachstellen (Abs. 2 Buchst. c — kein „unverzüglich“, kein Fristbeginn
+    vor Verfügbarkeit einer Maßnahme!) gegenüber **1 Monat nach Übermittlung der 72-Stunden-Meldung**
+    bei schwerwiegenden Sicherheitsvorfällen (Abs. 4 Buchst. c — fester Fristlauf ohne „unverzüglich“,
+    unabhängig von einer Behebung!);
   - CSIRT-Zuständigkeitskaskade (Abs. 7), Nutzerinformation mit subsidiärem CSIRT-Eingriff (Abs. 8),
     Aufschub der Weiterverbreitung nach Art. 16 Abs. 2 (einschließlich des redaktionellen
     Fehlverweises in Art. 16 Abs. 2 UAbs. 2 auf „Artikel 14 Absatz 2 Buchstabe a“ statt
-    Buchstabe b), Haftungsprivileg des Art. 17 Abs. 4 sowie Abgrenzung und mögliche
-    Doppelmeldepflicht zur NIS-2-Richtlinie (RL (EU) 2022/2555).
+    Buchstabe b), Haftungsprivileg des Art. 17 Abs. 4 sowie sachliche Abgrenzung von CRA (Art. 2,
+    Art. 3 Nr. 2, ErwG 12) und NIS-2 (Art. 2 Abs. 1–2 RL (EU) 2022/2555 inkl. KMU-Schwellenwerten
+    für kleine SaaS-Anbieter ohne Produktbindung).
 * **Art. 18–22 und Art. 24**:
   Pflichten der Bevollmächtigten (Art. 18 inkl. Mandatssperre des Abs. 2), der Einführer (Art. 19)
   und der Händler (Art. 20), Herstellerfiktion bei Eigenmarke oder wesentlicher Änderung mit
@@ -93,6 +113,29 @@ def art13_6_satz1 : Zitat := zitat "02024R2847-20241120" "Art. 13 Abs. 6 Satz 1"
   Schwachstelle der Person oder Einrichtung, die diese Komponente herstellt oder wartet, und \
   behandelt und behebt die Schwachstelle gemäß den in Anhang I Teil II festgelegten Anforderungen \
   an die Behandlung von Schwachstellen."
+
+def art13_8_uabs1 : Zitat := zitat "02024R2847-20241120" "Art. 13 Abs. 8 UAbs. 1"
+  "Wenn sie ein Produkt mit digitalen Elementen in den Verkehr bringen und während des \
+  Unterstützungszeitraums stellen die Hersteller sicher, dass Schwachstellen dieses Produkts, \
+  einschließlich seiner Komponenten, wirksam und im Einklang mit den grundlegenden \
+  Cybersicherheitsanforderungen in Anhang I Teil II behandelt werden."
+
+def art13_8_uabs1_erstfassung : Zitat := zitat "32024R2847" "Art. 13 Abs. 8 UAbs. 1 (Erstfassung)"
+  "Wenn sie ein Produkt mit digitalen Elementen in den Verkehr bringen und während der erwarteten \
+  Produktlebensdauer und des Unterstützungszeitraums stellen die Hersteller sicher, dass \
+  Schwachstellen dieses Produkts, einschließlich seiner Komponenten, wirksam und im Einklang mit \
+  den grundlegenden Cybersicherheitsanforderungen in Anhang I Teil II behandelt werden."
+
+def art13_8_uabs2_satz1 : Zitat := zitat "02024R2847-20241120" "Art. 13 Abs. 8 UAbs. 2 Satz 1"
+  "Die Hersteller legen den Unterstützungszeitraum so fest, dass er die Dauer der \
+  voraussichtlichen Nutzung des Produkts widerspiegelt, wobei sie insbesondere angemessenen \
+  Erwartungen der Nutzer, der Art des Produkts, einschließlich seiner Zweckbestimmung, sowie den \
+  einschlägigen Rechtsvorschriften der Union zur Festlegung der Lebensdauer von Produkten mit \
+  digitalen Elementen Rechnung tragen."
+
+def art13_8_uabs2_satz3 : Zitat := zitat "02024R2847-20241120" "Art. 13 Abs. 8 UAbs. 2 Satz 3"
+  "Die zur Bestimmung des Unterstützungszeitraums zu berücksichtigenden Aspekte werden in einer \
+  Weise berücksichtigt, die die Verhältnismäßigkeit gewährleistet."
 
 def art13_8_uabs3 : Zitat := zitat "02024R2847-20241120" "Art. 13 Abs. 8 UAbs. 3"
   "Unbeschadet Unterabsatz 2 beträgt der Unterstützungszeitraum mindestens fünf Jahre. Wird davon \
@@ -329,6 +372,12 @@ def erwg64_kostenlos : Zitat := zitat "32024R2847" "ErwG 64"
   sind und bei denen sowohl der Hersteller als auch der Nutzer ausdrücklich anderen \
   Vertragsbedingungen zugestimmt haben."
 
+def nis2_art2_1_anwendungsbereich : Zitat := zitat "32022L2555" "Art. 2 Abs. 1"
+  "Diese Richtlinie gilt für öffentliche oder private Einrichtungen der in den Anhang I oder II \
+  genannten Art, die nach Artikel 2 des Anhangs der Empfehlung 2003/361/EG als mittlere \
+  Unternehmen gelten oder die Schwellenwerte für mittlere Unternehmen nach Absatz 1 jenes Artikels \
+  überschreiten und ihre Dienste in der Union erbringen oder ihre Tätigkeiten dort ausüben."
+
 /-! ## 1. Herstellerpflichten: Unterstützungszeitraum, Sicherheitsupdates und Aufbewahrung (Art. 13) -/
 
 /-- Regel-Mindestunterstützungszeitraum nach Art. 13 Abs. 8 UAbs. 3 Satz 1: 5 Jahre = 60 Monate. -/
@@ -337,28 +386,33 @@ def regelUnterstuetzungMonate : Nat := 60
 /-- Regel-Aufbewahrungs- und Update-Verfügbarkeitsdauer nach Art. 13 Abs. 9, 13, 18: 10 Jahre = 120 Monate. -/
 def regelAufbewahrungMonate : Nat := 120
 
-/-- Gesetzliche Untergrenze für den Unterstützungszeitraum in Monaten nach Art. 13 Abs. 8 UAbs. 2–4:
+/-- Harte gesetzliche Untergrenze für den Unterstützungszeitraum in Monaten nach Art. 13 Abs. 8
+    UAbs. 3–4:
     * Liegt ein delegierter Rechtsakt nach Art. 13 Abs. 8 UAbs. 4 für die Produktkategorie vor,
       ist mindestens dieser delegierte Mindestzeitraum einzuhalten.
     * Ohne delegierten Rechtsakt: Beträgt die voraussichtliche Nutzungsdauer weniger als 60 Monate
-      (5 Jahre), entspricht der Mindestunterstützungszeitraum genau dieser voraussichtlichen
-      Nutzungsdauer (UAbs. 3 Satz 2); beträgt sie mindestens 60 Monate, spiegelt er mindestens
-      die voraussichtliche Nutzungsdauer wider (und damit stets ≥ 60 Monate, UAbs. 2 und UAbs. 3 Satz 1). -/
+      (5 Jahre), entspricht die Untergrenze dieser voraussichtlichen Nutzungsdauer (UAbs. 3 Satz 2);
+      beträgt sie mindestens 60 Monate, liegt die harte gesetzliche Untergrenze bei 60 Monaten
+      (UAbs. 3 Satz 1) — oberhalb von 60 Monaten verlangt UAbs. 2 keine starre 1:1-Gleichsetzung,
+      sondern eine verhältnismäßige Festlegung, die die Nutzungsdauer „widerspiegelt“. -/
 def mindestUnterstuetzungMonate (erwarteteNutzungsdauerMonate : Nat)
     (delegiertesMinimumMonate : Option Nat) : Nat :=
-  let basis :=
-    if erwarteteNutzungsdauerMonate < regelUnterstuetzungMonate then
-      erwarteteNutzungsdauerMonate
-    else
-      max regelUnterstuetzungMonate erwarteteNutzungsdauerMonate
+  let basis := min regelUnterstuetzungMonate erwarteteNutzungsdauerMonate
   match delegiertesMinimumMonate with
   | some m => max m basis
   | none => basis
 
-/-- Prüfung, ob ein vom Hersteller festgelegter Unterstützungszeitraum die gesetzliche
-    Untergrenze des Art. 13 Abs. 8 einhält. Bleibt die voraussichtliche Nutzungsdauer streitig
-    (`none`), ist das Ergebnis ehrlich `.offen` (es sei denn, selbst ein delegiertes Minimum wird
-    unterschritten). -/
+/-- Prüfung, ob ein vom Hersteller festgelegter Unterstützungszeitraum Art. 13 Abs. 8 UAbs. 2–4
+    einhält:
+    * Unterschreitet `festgelegtMonate` die harte Untergrenze (`mindestUnterstuetzungMonate`, also
+      `min 60 d` bzw. ein delegiertes Minimum nach UAbs. 4), liegt stets ein Verstoß vor (`.nein`).
+    * Erreicht `festgelegtMonate` mindestens die gesamte erwartete Nutzungsdauer `d` (und ein
+      etwaiges delegiertes Minimum), sind UAbs. 2 und UAbs. 3 sicher erfüllt (`.ja`).
+    * Liegt bei einer erwarteten Nutzungsdauer über 60 Monaten (`d > 60`) der festgelegte
+      Unterstützungszeitraum zwischen der harten Untergrenze (`≥ 60` bzw. `≥ m`) und `d`
+      (z. B. 60 Monate Unterstützung bei 120 Monaten erwarteter Nutzungsdauer), ist das Ergebnis
+      ehrlich `.offen`, weil Art. 13 Abs. 8 UAbs. 2 keine starre Gleichsetzung, sondern eine
+      verhältnismäßige Abwägung verlangt. -/
 def unterstuetzungszeitraumZulaessig (festgelegtMonate : Nat)
     (erwarteteNutzungsdauerMonate : Option Nat)
     (delegiertesMinimumMonate : Option Nat) : Ergebnis :=
@@ -367,12 +421,18 @@ def unterstuetzungszeitraumZulaessig (festgelegtMonate : Nat)
       if festgelegtMonate < m then .nein
       else
         match erwarteteNutzungsdauerMonate with
-        | some d => vonBool (mindestUnterstuetzungMonate d (some m) ≤ festgelegtMonate)
         | none => .offen
+        | some d =>
+            if festgelegtMonate < mindestUnterstuetzungMonate d (some m) then .nein
+            else if d ≤ festgelegtMonate then .ja
+            else .offen
   | none =>
       match erwarteteNutzungsdauerMonate with
-      | some d => vonBool (mindestUnterstuetzungMonate d none ≤ festgelegtMonate)
       | none => .offen
+      | some d =>
+          if festgelegtMonate < mindestUnterstuetzungMonate d none then .nein
+          else if d ≤ festgelegtMonate then .ja
+          else .offen
 
 /-- Mindestdauer der Aufbewahrung von technischer Dokumentation und EU-Konformitätserklärung
     (Art. 13 Abs. 13) sowie der Online-Bereitstellung von Anhang-II-Nutzerinformationen
@@ -456,13 +516,20 @@ inductive MeldeStufe where
   | abschlussberichtVorfall (dauerAb72hMeldung : MonatsDauer)
 deriving DecidableEq, Repr
 
-/-- Prüfung, ob die jeweilige Meldefrist des Art. 14 Abs. 2 oder Abs. 4 eingehalten ist.
-    Gibt `.ja` bei fristgerechter Abgabe (einschließlich noch nicht angelaufener 14-Tage-Frist
-    mangels verfügbarer Maßnahme), `.nein` bei Fristüberschreitung zurück. -/
+/-- Prüfung, ob die jeweilige Meldefrist des Art. 14 Abs. 2 oder Abs. 4 eingehalten ist:
+    * 24-Stunden-Frühwarnung (Abs. 2a / Abs. 4a) und 72-Stunden-Meldung (Abs. 2b / Abs. 4b):
+      Beide verlangen wie NIS-2 und eIDAS (`EuLawLean.eIDAS.rechtzeitig_nie_ja`, EU-BEF-020)
+      „unverzüglich, in jedem Fall aber innerhalb von 24/72 Stunden“. Nach Ablauf der Höchstfrist
+      steht die Verspätung fest (`.nein`); innerhalb der Höchstfrist hängt die Rechtzeitigkeit
+      stets an der Unverzüglichkeit im Einzelfall (`.offen`, niemals `.ja`).
+    * Abschlussberichte nach Art. 14 Abs. 2 Buchst. c („spätestens 14 Tage“ ab Verfügbarkeit einer
+      Maßnahme) und Art. 14 Abs. 4 Buchst. c („innerhalb eines Monats“ nach 72h-Meldung) enthalten
+      kein Unverzüglichkeitsmerkmal und liefern daher bei Einhaltung (bzw. noch nicht begonnener
+      14-Tage-Frist mangels Maßnahme) `.ja`, bei Überschreitung `.nein`. -/
 def meldefristEingehalten (stufe : MeldeStufe) : Ergebnis :=
   match stufe with
-  | .fruehwarnung24h h => vonBool (h ≤ 24)
-  | .meldung72h h => vonBool (h ≤ 72)
+  | .fruehwarnung24h h => if 24 < h then .nein else .offen
+  | .meldung72h h => if 72 < h then .nein else .offen
   | .abschlussberichtSchwachstelle none =>
       -- Solange keine Korrektur- oder Risikominderungsmaßnahme zur Verfügung steht,
       -- beginnt die 14-Tage-Frist des Art. 14 Abs. 2 Buchst. c noch nicht zu laufen.
@@ -528,8 +595,9 @@ def sensibilitaetsVerweisTrifftStufe (lesart : LesartArt16SensibilitaetsVerweis)
 
 /-- Abgrenzung und mögliches Nebeneinander von CRA-Meldepflicht (Art. 14) und
     NIS-2-Meldepflicht (Art. 23 RL (EU) 2022/2555):
-    CRA regelt die produktbezogene Meldepflicht des Herstellers; NIS-2 regelt die
-    einrichtungsbezogene Vorfallmeldung wesentlicher und wichtiger Einrichtungen. -/
+    CRA regelt die produktbezogene Meldepflicht des Herstellers (Art. 2, Art. 3 Nr. 2, ErwG 12);
+    NIS-2 regelt die einrichtungsbezogene Vorfallmeldung wesentlicher und wichtiger Einrichtungen
+    (Art. 2 Abs. 1–2 RL (EU) 2022/2555, grundsätzlich ab mittlerer Unternehmensgröße). -/
 inductive MeldeRegimeVerhaeltnis where
   /-- Nur CRA Art. 14 (Hersteller ist keine NIS-2-Einrichtung). -/
   | nurCRA
@@ -537,21 +605,54 @@ inductive MeldeRegimeVerhaeltnis where
       ohne Produkt mit digitalen Elementen, ErwG 12). -/
   | nurNIS2
   /-- Parallele Meldepflicht nach CRA Art. 14 UND NIS-2 Art. 23 (Hersteller ist zugleich
-      wesentliche oder wichtige Einrichtung im Sinne von Art. 3 RL (EU) 2022/2555). -/
+      wesentliche oder wichtige Einrichtung im Sinne von Art. 2–3 RL (EU) 2022/2555). -/
   | doppelmeldepflichtCRAUndNIS2
-  /-- Weder CRA noch NIS-2 (z. B. Kleinst- oder Kleinunternehmen mit reinem SaaS ohne
-      Produktbindung, ErwG 12). -/
+  /-- Weder CRA noch NIS-2 (insbesondere Kleinst- oder Kleinunternehmen mit reinem SaaS ohne
+      Produktbindung und ohne größenunabhängigen Sondertatbestand nach Art. 2 Abs. 2 NIS-2). -/
   | wederCRANochNIS2
+  /-- Mindestens einer der Anwendungsbereiche bleibt mangels Sachverhaltsfestlegung `.offen`. -/
+  | ungeklaert
 deriving DecidableEq, Repr
 
-/-- Einordnung des Zusammenspiels von CRA Art. 14 und NIS-2 Art. 23. -/
-def meldeVerhaeltnisCRAUndNIS2 (craAnwendbar : Bool) (nis2Einrichtung : Bool) :
-    MeldeRegimeVerhaeltnis :=
-  match craAnwendbar, nis2Einrichtung with
-  | true, false => .nurCRA
-  | false, true => .nurNIS2
-  | true, true => .doppelmeldepflichtCRAUndNIS2
-  | false, false => .wederCRANochNIS2
+/-- Prüfung, ob ein Cloud- oder SaaS-Anbieter (oder eine andere Einrichtung der Anhänge I/II NIS-2) in
+    den Anwendungsbereich der NIS-2-Richtlinie fällt (Art. 2 Abs. 1–2 RL (EU) 2022/2555 i. V. m.
+    ErwG 12 Satz 4–5 CRA):
+    * Ohne Diensteerbringung/Tätigkeit in der Union greift NIS-2 nicht (`.nein`).
+    * Bei einem größenunabhängigen Sondertatbestand nach Art. 2 Abs. 2 NIS-2 (z. B. alleiniger
+      Anbieter kritischer Dienste, DNS/TLD/VDA oder kritische Einrichtung) gilt NIS-2 unabhängig
+      von der Größe (`.ja`).
+    * Im Regelfall des Art. 2 Abs. 1 NIS-2 fallen nur mittlere und große Unternehmen (nach
+      Empfehlung 2003/361/EG) in den Anwendungsbereich; Kleinst- und Kleinunternehmen bleiben
+      außen vor (`.nein`). -/
+def nis2EinrichtungErfasst (groesse : Unternehmensgroesse)
+    (istNis2AnhangIOderIISektorInUnion : Bool)
+    (groessenunabhaengigeAusnahmeArt2Abs2 : Bool) : Ergebnis :=
+  if !istNis2AnhangIOderIISektorInUnion then
+    .nein
+  else if groessenunabhaengigeAusnahmeArt2Abs2 then
+    .ja
+  else
+    vonBool (istMittleresOderGrossesUnternehmen groesse)
+
+/-- Verknüpfung der unabhängig ermittelten Anwendungsbereiche von CRA und NIS-2. -/
+def kombiniereCRAUndNIS2 (craErgebnis nis2Ergebnis : Ergebnis) : MeldeRegimeVerhaeltnis :=
+  match craErgebnis, nis2Ergebnis with
+  | .ja, .nein => .nurCRA
+  | .nein, .ja => .nurNIS2
+  | .ja, .ja => .doppelmeldepflichtCRAUndNIS2
+  | .nein, .nein => .wederCRANochNIS2
+  | _, _ => .ungeklaert
+
+/-- Sachliche Einordnung des Zusammenspiels von CRA (Art. 2, Art. 3 Nr. 2, ErwG 12) und NIS-2
+    (Art. 2 Abs. 1–2 RL (EU) 2022/2555) aus den jeweiligen Tatbestandsmerkmalen. -/
+def meldeVerhaeltnisCRAUndNIS2 (lesart : LesartFossGeschaeftstaetigkeit)
+    (craSachverhalt : GeltungsSachverhalt) (groesse : Unternehmensgroesse)
+    (istNis2AnhangIOderIISektorInUnion : Bool)
+    (groessenunabhaengigeAusnahmeArt2Abs2 : Bool) : MeldeRegimeVerhaeltnis :=
+  kombiniereCRAUndNIS2
+    (faelltInAnwendungsbereich lesart craSachverhalt)
+    (nis2EinrichtungErfasst groesse istNis2AnhangIOderIISektorInUnion
+      groessenunabhaengigeAusnahmeArt2Abs2)
 
 /-! ## 3. Lieferkette, wesentliche Änderung und Verwalter quelloffener Software (Art. 18–22, 24) -/
 
@@ -701,8 +802,27 @@ theorem unterstuetzung_5jahre_grenzen :
     (z. B. 12-Monats-Abo nach ErwG 60) der Unterstützungszeitraum bis auf `d` abgesenkt werden. -/
 theorem art13_8_unter_fuenf_jahre_absenkbar (d : Nat) (h : d < 60) :
     mindestUnterstuetzungMonate d none = d := by
-  unfold mindestUnterstuetzungMonate regelUnterstuetzungMonate
-  simp [h]
+  dsimp [mindestUnterstuetzungMonate, regelUnterstuetzungMonate]
+  omega
+
+/-- Universeller Satz zu Art. 13 Abs. 8 UAbs. 2–3 oberhalb von 5 Jahren (60 Monaten):
+    Art. 13 Abs. 8 UAbs. 2 verlangt bei einer erwarteten Nutzungsdauer über 60 Monaten keine starre
+    1:1-Gleichsetzung als Untergrenze, sondern eine verhältnismäßige Festlegung, die die
+    Nutzungsdauer „widerspiegelt“. Daher liefert jede Festlegung `60 ≤ f < d` (insbesondere 60
+    Monate Unterstützung bei 120 Monaten erwarteter Nutzungsdauer) ehrlich `.offen` statt pauschal
+    `.nein`, während `< 60` Monate an der harten Untergrenze scheitert (`.nein`) und `d` Monate
+    sicher zulässig ist (`.ja`). -/
+theorem art13_8_oberhalb_fuenf_jahre_verhaeltnismaessig_offen (f d : Nat)
+    (hMin : 60 ≤ f) (hUnter : f < d) :
+    unterstuetzungszeitraumZulaessig f (some d) none = .offen ∧
+    unterstuetzungszeitraumZulaessig 59 (some 120) none = .nein ∧
+    unterstuetzungszeitraumZulaessig 60 (some 120) none = .offen ∧
+    unterstuetzungszeitraumZulaessig 120 (some 120) none = .ja := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  unfold unterstuetzungszeitraumZulaessig mindestUnterstuetzungMonate regelUnterstuetzungMonate
+  have h1 : ¬ f < min 60 d := by omega
+  have h2 : ¬ d ≤ f := by omega
+  simp [h1, h2]
 
 /-- Universeller Satz zu Art. 13 Abs. 9 und Abs. 13:
     Selbst wenn der Unterstützungszeitraum unter 5 Jahre fällt (z. B. 12 Monate), beträgt die
@@ -731,15 +851,25 @@ theorem sicherheitsupdates_fuer_verbraucher_immer_kostenlos
 
 /-! ### Meldefristen (Art. 14 Abs. 2 und 4) und Redaktionsverweis (Art. 16 Abs. 2) -/
 
+/-- Universeller Satz zu Art. 14 Abs. 2 Buchst. a–b und Abs. 4 Buchst. a–b (strikt angeglichen an
+    `EuLawLean.eIDAS.rechtzeitig_nie_ja`, EU-BEF-020):
+    Da sowohl die 24-Stunden-Frühwarnung als auch die 72-Stunden-Meldung „unverzüglich, in jedem
+    Fall aber innerhalb von …“ verlangen, liefert `meldefristEingehalten` für keine Stundenzahl
+    `.ja` (innerhalb der Höchstfrist stets `.offen`, darüber `.nein`). -/
+theorem meldefrist_nie_ja (h : Nat) :
+    meldefristEingehalten (.fruehwarnung24h h) ≠ .ja ∧
+    meldefristEingehalten (.meldung72h h) ≠ .ja := by
+  constructor <;> (dsimp [meldefristEingehalten]; split <;> decide)
+
 /-- Beidseitige Grenzen sämtlicher Meldefristen des Art. 14 Abs. 2 und 4:
-    * 24h vs. 25h (Frühwarnung)
-    * 72h vs. 73h (Meldung)
-    * 14 Tage vs. 15 Tage ab Verfügbarkeit der Maßnahme (Abschlussbericht Schwachstelle)
-    * 1 Monat + 0 Tage vs. 1 Monat + 1 Tag ab 72h-Meldung (Abschlussbericht Vorfall) -/
+    * 24h (`.offen` wegen „unverzüglich“) vs. 25h (`.nein`, Frühwarnung)
+    * 72h (`.offen` wegen „unverzüglich“) vs. 73h (`.nein`, Meldung)
+    * 14 Tage (`.ja`) vs. 15 Tage (`.nein`) ab Verfügbarkeit der Maßnahme (Abschlussbericht Schwachstelle)
+    * 1 Monat + 0 Tage (`.ja`) vs. 1 Monat + 1 Tag (`.nein`) ab 72h-Meldung (Abschlussbericht Vorfall) -/
 theorem art14_meldefristen_beidseitige_grenzen :
-    meldefristEingehalten (.fruehwarnung24h 24) = .ja ∧
+    meldefristEingehalten (.fruehwarnung24h 24) = .offen ∧
     meldefristEingehalten (.fruehwarnung24h 25) = .nein ∧
-    meldefristEingehalten (.meldung72h 72) = .ja ∧
+    meldefristEingehalten (.meldung72h 72) = .offen ∧
     meldefristEingehalten (.meldung72h 73) = .nein ∧
     meldefristEingehalten (.abschlussberichtSchwachstelle (some 14)) = .ja ∧
     meldefristEingehalten (.abschlussberichtSchwachstelle (some 15)) = .nein ∧
@@ -771,12 +901,88 @@ theorem art16_2_fehlverweis_lesarten :
     sensibilitaetsVerweisTrifftStufe .korrigiertAufBuchstB false = .ja := by
   decide
 
-/-- Zusammenspiel CRA und NIS-2: Ein Hersteller, der zugleich NIS-2-Einrichtung ist, unterliegt
-    einer Doppelmeldepflicht; ein Kleinst- oder Kleinunternehmen mit reinem SaaS fällt durch beide
-    Regime (ErwG 12). -/
-theorem cra_nis2_meldeverhaeltnis_beispiele :
-    meldeVerhaeltnisCRAUndNIS2 true true = .doppelmeldepflichtCRAUndNIS2 ∧
-    meldeVerhaeltnisCRAUndNIS2 false false = .wederCRANochNIS2 := by
+/-- Universeller B1-Normsatz zur Regulierungslücke kleiner SaaS-Anbieter ohne Produktbindung
+    (Art. 2, Art. 3 Nr. 2, ErwG 12 CRA i. V. m. Art. 2 Abs. 1–2 RL (EU) 2022/2555):
+    Ein Kleinst- oder Kleinunternehmen (`jae < 50` und Umsatz oder Bilanzsumme `≤ 10 Mio. EUR` in
+    zwei aufeinanderfolgenden Geschäftsjahren ohne größenunabhängigen Sondertatbestand nach Art. 2
+    Abs. 2 NIS-2), das einen reinen SaaS- oder Cloud-Dienst ohne funktionale Bindung an ein Produkt mit
+    digitalen Elementen (oder eine Datenfernverarbeitung außerhalb jeder Herstellerverantwortung)
+    anbietet, fällt *unabhängig* von FOSS-Lesart, Datenverbindung und Vertriebsmodell weder in den
+    CRA noch in NIS-2 (`.wederCRANochNIS2`). -/
+theorem kleiner_saas_anbieter_ohne_produktbindung_weder_cra_noch_nis2
+    (lesart : LesartFossGeschaeftstaetigkeit)
+    (bisher : Unternehmensgroesse)
+    (jae umsatz bilanz : Nat)
+    (hJae : jae < 50) (hFin : umsatz ≤ 10000000 ∨ bilanz ≤ 10000000)
+    (verb erf : Option Bool) (aufMarkt : Bool) (modell : FossVertriebsmodell)
+    (ausn : SektorAusnahme) :
+    let klasse := schwellenklasseGeschaeftsjahr jae umsatz bilanz
+    let groesse := kmuStatusNachZweijahresregel bisher klasse klasse
+    let sReinesSaaS : GeltungsSachverhalt :=
+      ⟨.reinesSaaSOderWebsite, verb, aufMarkt, modell, ausn⟩
+    let sDrittCloud : GeltungsSachverhalt :=
+      ⟨.datenfernverarbeitung (some false) erf, verb, aufMarkt, modell, ausn⟩
+    faelltInAnwendungsbereich lesart sReinesSaaS = .nein ∧
+    faelltInAnwendungsbereich lesart sDrittCloud = .nein ∧
+    nis2EinrichtungErfasst groesse true false = .nein ∧
+    meldeVerhaeltnisCRAUndNIS2 lesart sReinesSaaS groesse true false = .wederCRANochNIS2 ∧
+    meldeVerhaeltnisCRAUndNIS2 lesart sDrittCloud groesse true false = .wederCRANochNIS2 := by
+  have hKlein :
+      istMittleresOderGrossesUnternehmen
+        (kmuStatusNachZweijahresregel bisher
+          (schwellenklasseGeschaeftsjahr jae umsatz bilanz)
+          (schwellenklasseGeschaeftsjahr jae umsatz bilanz)) = false := by
+    rw [art4_2_empfehlung_zwei_aufeinanderfolgende_jahre_statuswechsel]
+    unfold schwellenklasseGeschaeftsjahr
+    by_cases h1 : jae < 10 && (umsatz ≤ 2000000 || bilanz ≤ 2000000)
+    · simp [h1, istMittleresOderGrossesUnternehmen]
+    · have h2 : (jae < 50 && (umsatz ≤ 10000000 || bilanz ≤ 10000000)) = true := by
+        simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
+        exact ⟨hJae, hFin⟩
+      simp [h1, h2, istMittleresOderGrossesUnternehmen]
+  have hCra1 : faelltInAnwendungsbereich lesart
+      ⟨.reinesSaaSOderWebsite, verb, aufMarkt, modell, ausn⟩ = .nein :=
+    reines_saas_nicht_im_cra lesart _ rfl
+  have hCra2 : faelltInAnwendungsbereich lesart
+      ⟨.datenfernverarbeitung (some false) erf, verb, aufMarkt, modell, ausn⟩ = .nein := by
+    unfold faelltInAnwendungsbereich
+    split
+    · rfl
+    · split
+      · rfl
+      · simp [istProduktMitDigitalenElementen, vonOption, ergebnisUnd]
+  have hNis2 : nis2EinrichtungErfasst
+      (kmuStatusNachZweijahresregel bisher
+        (schwellenklasseGeschaeftsjahr jae umsatz bilanz)
+        (schwellenklasseGeschaeftsjahr jae umsatz bilanz)) true false = .nein := by
+    simp [nis2EinrichtungErfasst, hKlein, vonBool]
+  refine ⟨hCra1, hCra2, hNis2, ?_, ?_⟩
+  · simp [meldeVerhaeltnisCRAUndNIS2, kombiniereCRAUndNIS2, hCra1, hNis2]
+  · simp [meldeVerhaeltnisCRAUndNIS2, kombiniereCRAUndNIS2, hCra2, hNis2]
+
+/-- Abgrenzung aller vier Regime-Quadranten aus den materiellen Tatbeständen (Art. 2, Art. 3 Nr. 2,
+    ErwG 12 CRA und Art. 2 Abs. 1 NIS-2):
+    * Kleines reines SaaS (`49 JAE`, `10 Mio. EUR` in zwei Jahren) → `.wederCRANochNIS2`
+    * Mittleres reines SaaS (`50 JAE`, `10 Mio. EUR` in zwei Jahren) → `.nurNIS2`
+    * Kleiner Hersteller eines vernetzten Produkts (bzw. herstellerverantwortlicher
+      Datenfernverarbeitung) → `.nurCRA`
+    * Mittlerer Hersteller, der zugleich NIS-2-Cloud-Einrichtung ist → `.doppelmeldepflichtCRAUndNIS2`. -/
+theorem cra_nis2_abgrenzung_saas_groesse_und_produktbindung :
+    let gKlein := kmuStatusNachZweijahresregel .klein
+      (schwellenklasseGeschaeftsjahr 49 10000000 10000000)
+      (schwellenklasseGeschaeftsjahr 49 10000000 10000000)
+    let gMittel := kmuStatusNachZweijahresregel .klein
+      (schwellenklasseGeschaeftsjahr 50 10000000 10000000)
+      (schwellenklasseGeschaeftsjahr 50 10000000 10000000)
+    let sSaaS : GeltungsSachverhalt :=
+      ⟨.reinesSaaSOderWebsite, some true, true, .keineFossGeschaeftlich, .keine⟩
+    let sHerstellerCloud : GeltungsSachverhalt :=
+      ⟨.datenfernverarbeitung (some true) (some true), some true, true, .keineFossGeschaeftlich, .keine⟩
+    meldeVerhaeltnisCRAUndNIS2 .erwg18Monetarisierung sSaaS gKlein true false = .wederCRANochNIS2 ∧
+    meldeVerhaeltnisCRAUndNIS2 .erwg18Monetarisierung sSaaS gMittel true false = .nurNIS2 ∧
+    meldeVerhaeltnisCRAUndNIS2 .erwg18Monetarisierung sHerstellerCloud gKlein true false = .nurCRA ∧
+    meldeVerhaeltnisCRAUndNIS2 .erwg18Monetarisierung sHerstellerCloud gMittel true false =
+      .doppelmeldepflichtCRAUndNIS2 := by
   decide
 
 /-! ### Bevollmächtigter, Asymmetrie Art. 21 vs. Art. 22 und Verwalter quelloffener Software (Art. 24) -/

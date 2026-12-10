@@ -11,23 +11,37 @@ der Verordnungen (EU) Nr. 168/2013 und (EU) 2019/1020 und der Richtlinie (EU) 20
 ABl. L 90555 vom 2. 7. 2025, ABl. L 90828 vom 17. 10. 2025 und ABl. L 90667 vom 6. 8. 2026
 (CELEX `02024R2847-20241120`; Erwägungsgründe aus der Amtsblatt-Erstfassung `32024R2847`).
 
+Berichtigungsgeschichte (Erstfassung `32024R2847` vs. konsolidierte Fassung `02024R2847-20241120`):
+* In **Art. 64 Abs. 10** hieß es in der Erstfassung `32024R2847` noch „Abweichend von den Absätzen 3
+  bis 9“ (wodurch Buchst. a für die 24-Stunden-Frist des Art. 14 leerlief, da Verstöße gegen Art. 14
+  in Abs. 2 sanktioniert sind); die konsolidierte Fassung `02024R2847-20241120` berichtigt dies zu
+  „Absätzen 2 bis 9“ (enthält dabei zugleich den Satzzeichenfehler „nicht für.“).
+* In **Art. 13 Abs. 8 UAbs. 1** wurde gegenüber der Erstfassung `32024R2847` die Wendung „während
+  der erwarteten Produktlebensdauer und“ gestrichen, sodass die Pflicht zur Schwachstellenbehandlung
+  nur noch an das Inverkehrbringen und den Unterstützungszeitraum anknüpft.
+* Hinweis zur Quellenlage: Aus dem konsolidierten Gesamtextrakt `02024R2847-20241120` lässt sich
+  nicht ablesen, welche der drei Einzelberichtigungen (ABl. L 90555/2025, ABl. L 90828/2025,
+  ABl. L 90667/2026) die einzelne Textstelle betraf.
+
 Modelliert:
 * **Art. 71 Abs. 1–2 und Art. 69 Abs. 1–3**: Gestaffelter Geltungsbeginn (`20260611` Kapitel IV
   Notifizierung von Konformitätsbewertungsstellen, `20260911` Meldepflichten nach Art. 14,
   `20271211` Vollanwendung der übrigen Verordnung), explizite Modellierung des **15-Monats-Zeitfensters**
-  (`20260911 ≤ datum < 20271211`), in dem Art. 14 bereits gilt, während Art. 13 noch nicht gilt,
-  sowie die Übergangsregelung des Art. 69 Abs. 2–3 für vor dem 11. Dezember 2027 in Verkehr
-  gebrachte Altprodukte (Bestandsschutz bis zu einer wesentlichen Änderung nach Abs. 2, jedoch
-  zeitlich unbefristete Rückwirkung von Art. 14 auf sämtliche Altprodukte im Anwendungsbereich nach
-  Abs. 3).
-* **Art. 2 Abs. 1–7, Art. 3 Nr. 1–2, 13–14, 21–22, 48 i. V. m. ErwG 12, 15, 18, 19**:
+  (`20260911 ≤ datum < 20271211`), in dem Art. 14 bereits für alle bereits in Verkehr gebrachten
+  Produkte gilt (Art. 69 Abs. 2 gilt dort noch nicht; erst ab `20271211` gewährt Art. 69 Abs. 2
+  Bestandsschutz bis zu einer wesentlichen Änderung, während Art. 69 Abs. 3 Art. 14 weiterhin ohne
+  zeitliche Rückwärtsgrenze auf Altprodukte erstreckt), sowie Abgrenzung noch nicht in Verkehr
+  gebrachter Produkte (`pruefdatum < inverkehrbringen`).
+* **Art. 2 Abs. 1–7, Art. 3 Nr. 1–2, 13–14, 19, 21–22, 48 i. V. m. ErwG 12, 15, 18, 19**:
   Sachlicher und persönlicher Anwendungsbereich (Produkte mit digitalen Elementen mit direkter oder
   indirekter logischer/physischer Datenverbindung; Datenfernverarbeitungslösungen / SaaS nach Art. 3
-  Nr. 2 und ErwG 12; sektorale Bereichsausnahmen für Medizinprodukte nach VO (EU) 2017/745,
-  In-vitro-Diagnostika nach VO (EU) 2017/746, Kraftfahrzeuge nach VO (EU) 2019/2144, zertifizierte
-  Luftfahrtprodukte nach VO (EU) 2018/1139, Schiffsausrüstung nach RL 2014/90/EU, delegierte
-  Ausschlüsse nach Art. 2 Abs. 5, identische Ersatzteile nach Art. 2 Abs. 6 sowie nationale
-  Sicherheit, Verteidigung und Verschlusssachen nach Art. 2 Abs. 7).
+  Nr. 2 und ErwG 12; KMU-Größenklassen nach Art. 3 Nr. 19 i. V. m. Anhang Empfehlung 2003/361/EG
+  auf Basis von Jahresarbeitseinheiten nach Art. 5 und Zweijahresregel nach Art. 4 Abs. 2; sektorale
+  Bereichsausnahmen für Medizinprodukte nach VO (EU) 2017/745, In-vitro-Diagnostika nach
+  VO (EU) 2017/746, Kraftfahrzeuge nach VO (EU) 2019/2144, zertifizierte Luftfahrtprodukte nach
+  VO (EU) 2018/1139, Schiffsausrüstung nach RL 2014/90/EU, delegierte Ausschlüsse nach Art. 2
+  Abs. 5, identische Ersatzteile nach Art. 2 Abs. 6 sowie nationale Sicherheit, Verteidigung und
+  Verschlusssachen nach Art. 2 Abs. 7).
 * **Freie und quelloffene Software (FOSS) und Verwalter quelloffener Software (Art. 3 Nr. 14, 22, 48,
   ErwG 15, 18, 19)**: Da Art. 2 — anders als Art. 2 Abs. 2 ProdHaftRL und Art. 2 Abs. 12 AI Act —
   keine eigene FOSS-Ausnahme enthält, erfolgt die Freistellung allein über die fehlende
@@ -38,18 +52,21 @@ Modelliert:
   Produktkategorien (Standardprodukte, wichtige Produkte Klasse I und Klasse II nach Anhang III,
   kritische Produkte nach Anhang IV), jeweils zulässige Konformitätsbewertungsverfahren (Modul A,
   Modul B+C, Modul H, europäisches Cybersicherheitszertifikat ≥ Vertrauenswürdigkeitsstufe „mittel“),
-  Integrationsprivileg für Anhang-III-Komponenten (Art. 7 Abs. 1 Satz 2), FOSS-Selbstbewertungsprivileg
-  bei öffentlicher technischer Dokumentation für Anhang III — nicht aber Anhang IV — (Art. 32 Abs. 5)
-  sowie Verzahnung mit dem AI Act bei Hochrisiko-KI-Systemen (Art. 12 Abs. 1–3).
+  FOSS-Selbstbewertungsprivileg bei öffentlicher technischer Dokumentation für Anhang III (auch
+  Klasse II) — nicht aber Anhang IV — (Art. 32 Abs. 5) sowie dessen unmittelbare Folgewirkung bei
+  der Verzahnung mit dem AI Act für Hochrisiko-KI-Systeme (Art. 12 Abs. 1–3).
 
 Lesarten:
 * `LesartArt71Akzessorisch` zum 15-Monats-Zeitfenster (`20260911 ≤ datum < 20271211`):
   `strengerWortlautArt71` wendet Art. 71 Abs. 2 wortgetreu an — ab dem 11. 9. 2026 gilt allein
-  Art. 14, sodass Begleitnormen (Art. 16 Meldeplattform, Art. 24 Verwalter-Meldepflicht, Art. 52/64
-  Marktüberwachung und Bußgelder, Art. 69 Abs. 3 Altprodukt-Rückwirkung) wörtlich erst ab dem
-  11. 12. 2027 gelten; `teleologischAkzessorischZuArt14` zieht die für die Funktionsfähigkeit von
-  Art. 14 unentbehrlichen Akzessorietätsnormen (Art. 16, Art. 52/64 für Art. 14, Art. 69 Abs. 3)
-  auf den 11. 9. 2026 vor.
+  Art. 14, während auch die einheitliche Meldeplattform (Art. 16), die Marktüberwachung (Art. 52)
+  und die Bußgelder (Art. 64) wörtlich erst ab dem 11. 12. 2027 gelten; `teleologischPlattformArt16`
+  zieht allein die von Art. 14 Abs. 1 und 3 unmittelbar vorausgesetzte einheitliche Meldeplattform
+  (Art. 16) auf den 11. 9. 2026 vor. Für Bußgelder nach Art. 64 ist eine teleologische Vorziehung
+  hingegen wegen des strafrechtlichen/strafähnlichen Bestimmtheitsgebots (Art. 49 Abs. 1 GRCh,
+  *nulla poena sine lege*) in **beiden** Lesarten ausgeschlossen — im 15-Monats-Zeitfenster
+  verbleibt unionsrechtlich die CRA-Sanktionslücke bzw. allenfalls nationales Sanktionsrecht aus
+  Art. 4 Abs. 3 EUV.
 * `LesartFossGeschaeftstaetigkeit` zur Abgrenzung kommerzieller vs. nichtkommerzieller FOSS:
   `erwg18Monetarisierung` folgt den Konkretisierungen der ErwG 15 und 18 (Monetarisierung,
   kostendeckungsüberschreitender Support/Spenden, zweckfremde Datenverarbeitung als
@@ -428,23 +445,28 @@ inductive RegelungsbereichCRA where
   | marktueberwachungArt52
   /-- Art. 64: Geldbußen (insbesondere Art. 64 Abs. 2 für Verstöße gegen Art. 14). -/
   | sanktionenArt64
-  /-- Art. 69 Abs. 3: Erstreckung von Art. 14 auf vor dem 11. 12. 2027 in Verkehr gebrachte Produkte. -/
-  | altproduktMeldepflichtArt69Abs3
   /-- Sonstige Bestimmungen der Verordnung (z. B. Art. 18–23, 28–32, 65). -/
   | vollanwendungAllgemein
 deriving DecidableEq, Repr
 
 /-- Auslegungslesart zum Verhältnis zwischen dem vorgezogenen Geltungsbeginn von Art. 14
-    (11. 9. 2026) und den in Art. 71 Abs. 2 nicht ausdrücklich vorgezogenen Begleitnormen
-    (Art. 16 Meldeplattform, Art. 52/64 Aufsicht und Geldbußen, Art. 69 Abs. 3 Altprodukte). -/
+    (11. 9. 2026) und der von Art. 14 Abs. 1 und 3 vorausgesetzten einheitlichen Meldeplattform
+    des Art. 16.
+    Wichtig: Für Geldbußen nach Art. 64 ist eine teleologische Vorziehung auf den 11. 9. 2026
+    wegen des strafrechtlichen/strafähnlichen Bestimmtheitsgebots (Art. 49 Abs. 1 GRCh,
+    *nulla poena sine lege*) in **beiden** Lesarten ausgeschlossen; zwischen `20260911` und
+    `20271210` verbleibt für Art.-14-Verstöße unionsrechtlich die CRA-Sanktionslücke bzw.
+    allenfalls nationales Sanktionsrecht aus Art. 4 Abs. 3 EUV. -/
 inductive LesartArt71Akzessorisch where
   /-- Strenger Wortlaut des Art. 71 Abs. 2: Vor dem 11. 12. 2027 gelten ausschließlich Kapitel IV
-      (ab 11. 6. 2026) und Art. 14 (ab 11. 9. 2026). -/
+      (ab 11. 6. 2026) und Art. 14 (ab 11. 9. 2026); Art. 16, Art. 52 und Art. 64 gelten erst ab
+      dem 11. 12. 2027. -/
   | strengerWortlautArt71
-  /-- Teleologische Akzessorietät: Art. 16 (Plattform), Art. 69 Abs. 3 (Altprodukte) sowie
-      Art. 52/64 für Art.-14-Verstöße gelten akzessorisch ab dem 11. 9. 2026 mit; Art. 13 und
-      Art. 24 verbleiben bei dem 11. 12. 2027. -/
-  | teleologischAkzessorischZuArt14
+  /-- Teleologische Akzessorietät allein für die einheitliche Meldeplattform (Art. 16): Da
+      Art. 14 Abs. 1 und 3 die Meldung über die Plattform nach Art. 16 vorschreiben, gilt Art. 16
+      ab dem 11. 9. 2026 mit; Art. 52 und insbesondere Art. 64 (Art. 49 Abs. 1 GRCh) bleiben erst
+      ab dem 11. 12. 2027 anwendbar. -/
+  | teleologischPlattformArt16
 deriving DecidableEq, Repr
 
 /-- Liegt das Datum im 15-Monats-Zeitfenster (`20260911 ≤ d < 20271211`), in dem Art. 14 bereits
@@ -452,22 +474,22 @@ deriving DecidableEq, Repr
 def imFuenfzehnMonatsFenster (datum : DatumZahl) : Bool :=
   stichtagMeldepflicht ≤ datum && datum < stichtagVollanwendung
 
-/-- Stichtagsprüfung nach Art. 71 Abs. 2 unter Berücksichtigung der gewählten Akzessorietätslesart. -/
+/-- Stichtagsprüfung nach Art. 71 Abs. 2 unter Berücksichtigung der gewählten Akzessorietätslesart.
+    Art. 64 (Geldbußen) gilt wegen Art. 49 Abs. 1 GRCh in *keiner* Lesart vor dem 11. 12. 2027. -/
 def giltAmStichtag (lesart : LesartArt71Akzessorisch)
     (bereich : RegelungsbereichCRA) (datum : DatumZahl) : Bool :=
   match bereich with
   | .kapitelIVNotifizierung => stichtagKapitelIV ≤ datum
   | .meldepflichtArt14 => stichtagMeldepflicht ≤ datum
-  | .herstellerpflichtenArt13 => stichtagVollanwendung ≤ datum
-  | .verwalterArt24 => stichtagVollanwendung ≤ datum
-  | .vollanwendungAllgemein => stichtagVollanwendung ≤ datum
-  | .meldeplattformArt16
+  | .herstellerpflichtenArt13
+  | .verwalterArt24
   | .marktueberwachungArt52
   | .sanktionenArt64
-  | .altproduktMeldepflichtArt69Abs3 =>
+  | .vollanwendungAllgemein => stichtagVollanwendung ≤ datum
+  | .meldeplattformArt16 =>
       match lesart with
       | .strengerWortlautArt71 => stichtagVollanwendung ≤ datum
-      | .teleologischAkzessorischZuArt14 => stichtagMeldepflicht ≤ datum
+      | .teleologischPlattformArt16 => stichtagMeldepflicht ≤ datum
 
 /-- Übergangsrechtliche Anwendbarkeit auf ein Produkt anhand seines Inverkehrbringensdatums und
     einer etwaigen wesentlichen Änderung nach dem 11. Dezember 2027 (Art. 69 Abs. 2–3). -/
@@ -480,9 +502,13 @@ structure UebergangsSachverhalt where
   pruefdatum : DatumZahl
 deriving DecidableEq, Repr
 
-/-- Unterliegt das Produkt am `pruefdatum` den materiellen CRA-Anforderungen (Art. 13, Anhang I)? -/
+/-- Unterliegt das Produkt am `pruefdatum` den materiellen CRA-Anforderungen (Art. 13, Anhang I)?
+    Ein am `pruefdatum` noch nicht in Verkehr gebrachtes Produkt (`pruefdatum < inverkehrbringen`)
+    unterliegt zu diesem Zeitpunkt noch nicht der Verordnung. -/
 def unterliegtMateriellenAnforderungen (s : UebergangsSachverhalt) : Ergebnis :=
   if s.pruefdatum < stichtagVollanwendung then
+    .nein
+  else if s.pruefdatum < s.inverkehrbringen then
     .nein
   else if stichtagVollanwendung ≤ s.inverkehrbringen then
     .ja
@@ -490,24 +516,23 @@ def unterliegtMateriellenAnforderungen (s : UebergangsSachverhalt) : Ergebnis :=
     -- Vor dem 11. 12. 2027 in Verkehr gebracht: nur bei wesentlicher Änderung ab dem 11. 12. 2027.
     vonOption s.wesentlicheAenderungAbStichtag
 
-/-- Unterliegt ein bereits im sachlichen Anwendungsbereich liegendes Produkt am `pruefdatum` der
+/-- Unterliegt ein im sachlichen Anwendungsbereich liegendes Produkt am `pruefdatum` der
     Meldepflicht nach Art. 14 (Art. 71 Abs. 2 i. V. m. Art. 69 Abs. 3)?
-    Achtung: Bei Altprodukten vor `20271211` hängt die Anwendbarkeit im 15-Monats-Zeitfenster an
-    `LesartArt71Akzessorisch`, weil Art. 69 Abs. 3 in Art. 71 Abs. 2 nicht vorgezogen ist. -/
-def unterliegtMeldepflichtZeitlich (lesart : LesartArt71Akzessorisch)
-    (s : UebergangsSachverhalt) : Ergebnis :=
+    * Vor dem 11. 9. 2026 (`stichtagMeldepflicht`) gilt Art. 14 noch nicht (`.nein`).
+    * Ein erst nach `pruefdatum` in Verkehr gebrachtes Produkt (`pruefdatum < inverkehrbringen`,
+      z. B. Inverkehrbringen erst 2028 bei Prüfung im Zeitraum `20260911..20271210`) unterliegt am
+      Prüfzeitpunkt noch nicht der Meldepflicht (`.nein`).
+    * Ab dem 11. 9. 2026 gilt Art. 14 für jedes bereits in Verkehr gebrachte Produkt
+      uneingeschränkt (`.ja`): Im 15-Monats-Zeitfenster (`20260911..20271210`) greift die
+      Bestandsschutzausnahme des Art. 69 Abs. 2 noch gar nicht, und ab dem 11. 12. 2027 erstreckt
+      Art. 69 Abs. 3 Art. 14 ausdrücklich auf sämtliche Altprodukte ohne zeitliche Rückwärtsgrenze. -/
+def unterliegtMeldepflichtZeitlich (s : UebergangsSachverhalt) : Ergebnis :=
   if s.pruefdatum < stichtagMeldepflicht then
     .nein
-  else if stichtagVollanwendung ≤ s.inverkehrbringen then
-    .ja
+  else if s.pruefdatum < s.inverkehrbringen then
+    .nein
   else
-    -- Altprodukt vor dem 11. 12. 2027:
-    if giltAmStichtag lesart .altproduktMeldepflichtArt69Abs3 s.pruefdatum then
-      .ja
-    else
-      -- Im 15-Monats-Fenster unter strengem Wortlaut gilt Art. 69 Abs. 3 noch nicht;
-      -- allerdings gilt Art. 69 Abs. 2 wörtlich ebenso noch nicht → unklare Übergangslage (.offen).
-      .offen
+    .ja
 
 /-! ## 2. Sachlicher Anwendungsbereich, Datenfernverarbeitung/SaaS und FOSS (Art. 2, Art. 3) -/
 
@@ -702,6 +727,86 @@ def verwalterDarfCEAnbringen (v : VerwalterSachverhalt) : Ergebnis :=
   | .nein => .offen
   | .offen => .offen
 
+/-! ### Unternehmensgrößenklassen (Art. 3 Nr. 19 i. V. m. Anhang Empfehlung 2003/361/EG) -/
+
+/-- Unternehmensgrößenklassen nach Art. 3 Nr. 19 CRA i. V. m. Art. 2 Anhang Empfehlung 2003/361/EG
+    (maßgeblich sowohl für die NIS-2-Abgrenzung in ErwG 12 / Art. 2 RL (EU) 2022/2555 als auch
+    für die Bußgeldprivilegierung nach Art. 64 Abs. 10 Buchst. a CRA). -/
+inductive Unternehmensgroesse where
+  /-- Kleinstunternehmen: `< 10` JAE und (Umsatz `≤ 2 000 000 EUR` oder Bilanzsumme `≤ 2 000 000 EUR`). -/
+  | kleinst
+  /-- Kleinunternehmen: `< 50` JAE und (Umsatz `≤ 10 000 000 EUR` oder Bilanzsumme `≤ 10 000 000 EUR`). -/
+  | klein
+  /-- Mittleres Unternehmen: `< 250` JAE und (Umsatz `≤ 50 000 000 EUR` oder Bilanzsumme `≤ 43 000 000 EUR`). -/
+  | mittel
+  /-- Großunternehmen (oberhalb der KMU-Schwellen). -/
+  | gross
+deriving DecidableEq, Repr
+
+/-- Ordnung der Unternehmensgrößenklassen (`kleinst < klein < mittel < gross`). -/
+def groessenRang : Unternehmensgroesse → Nat
+  | .kleinst => 0
+  | .klein => 1
+  | .mittel => 2
+  | .gross => 3
+
+/-- Umkehrung von `groessenRang` für die Zweijahresregel nach Art. 4 Abs. 2 Anhang
+    Empfehlung 2003/361/EG. -/
+def groesseVonRang : Nat → Unternehmensgroesse
+  | 0 => .kleinst
+  | 1 => .klein
+  | 2 => .mittel
+  | _ => .gross
+
+/-- Schwellenwert-Einordnung eines *einzelnen* Geschäftsjahres anhand der
+    **Jahresarbeitseinheiten (JAE)** nach Art. 5 Anhang Empfehlung 2003/361/EG (Vollzeitäquivalente
+    über das gesamte Berichtsjahr, nicht bloße Kopfzahl), des Jahresumsatzes und der Bilanzsumme
+    (Art. 2 Anhang; aggregierte Daten von Partner- und verbundenen Unternehmen nach Art. 6 Anhang
+    vorausgesetzt).
+    Hinweis: Ein einmaliges Über- oder Unterschreiten in einem Geschäftsjahr allein führt nach
+    Art. 4 Abs. 2 Anhang noch nicht zum Statuswechsel — maßgeblich ist erst
+    `kmuStatusNachZweijahresregel`. -/
+def schwellenklasseGeschaeftsjahr (jae : Nat) (jahresumsatzEUR : Nat)
+    (bilanzsummeEUR : Nat) : Unternehmensgroesse :=
+  if jae < 10 && (jahresumsatzEUR ≤ 2000000 || bilanzsummeEUR ≤ 2000000) then
+    .kleinst
+  else if jae < 50 && (jahresumsatzEUR ≤ 10000000 || bilanzsummeEUR ≤ 10000000) then
+    .klein
+  else if jae < 250 && (jahresumsatzEUR ≤ 50000000 || bilanzsummeEUR ≤ 43000000) then
+    .mittel
+  else
+    .gross
+
+/-- Effektiver KMU-Status unter Anwendung der **Zweijahresregel** des Art. 4 Abs. 2 Anhang
+    Empfehlung 2003/361/EG:
+    Ein Unternehmen verliert oder erwirbt einen Status erst dann, wenn die maßgeblichen
+    Schwellenwerte in **zwei aufeinanderfolgenden Geschäftsjahren** (`klasseVorjahr` und
+    `klasseAktuell`) über- bzw. unterschritten werden. Mathematisch entspricht dies für jede
+    Schwellengrenze dem Median von `(bisherigerStatus, klasseVorjahr, klasseAktuell)`. -/
+def kmuStatusNachZweijahresregel (bisherigerStatus : Unternehmensgroesse)
+    (klasseVorjahr klasseAktuell : Unternehmensgroesse) : Unternehmensgroesse :=
+  let rb := groessenRang bisherigerStatus
+  let r1 := groessenRang klasseVorjahr
+  let r2 := groessenRang klasseAktuell
+  if rb < r1 && rb < r2 then
+    groesseVonRang (min r1 r2)
+  else if r1 < rb && r2 < rb then
+    groesseVonRang (max r1 r2)
+  else
+    bisherigerStatus
+
+/-- Ist das Unternehmen ein Kleinst- oder Kleinunternehmen (relevant für Art. 64 Abs. 10 Buchst. a
+    CRA sowie als Negativabgrenzung zu Art. 2 Abs. 1 NIS-2-RL)? -/
+def istKleinstOderKlein : Unternehmensgroesse → Bool
+  | .kleinst | .klein => true
+  | .mittel | .gross => false
+
+/-- Erreicht oder überschreitet das Unternehmen die Schwellenwerte für mittlere Unternehmen
+    (Art. 2 Abs. 1 RL (EU) 2022/2555, ErwG 12 Satz 5 CRA)? -/
+def istMittleresOderGrossesUnternehmen : Unternehmensgroesse → Bool
+  | .kleinst | .klein => false
+  | .mittel | .gross => true
+
 /-! ## 3. Produktkategorien und Konformitätsbewertung (Art. 7, Art. 8, Art. 12, Art. 32, Anhänge III & IV) -/
 
 /-- Alle 19 Produktkategorien der Klasse I in Anhang III. -/
@@ -753,15 +858,6 @@ inductive ProduktkategorieCRA where
   /-- Kritisches Produkt (Art. 8 Abs. 1, Anhang IV). -/
   | kritisch (kat : AnhangIVKategorie)
 deriving DecidableEq, Repr
-
-/-- Effektive Produktkategorie eines Endprodukts bei Integration einer Komponente:
-    Nach Art. 7 Abs. 1 Satz 2 führt die bloße Integration eines wichtigen Produkts nach Anhang III
-    für sich genommen NICHT dazu, dass das umgebende Endprodukt den Verfahren des Art. 32 Abs. 2
-    oder 3 unterliegt. Maßgeblich ist allein, ob das Endprodukt selbst die Kernfunktionen einer
-    gelisteten Kategorie aufweist. -/
-def kategorieEndproduktBeiIntegration (eigeneKernfunktion : ProduktkategorieCRA)
-    (_integrierteKomponente : ProduktkategorieCRA) : ProduktkategorieCRA :=
-  eigeneKernfunktion
 
 /-- Konformitätsbewertungsverfahren gemäß Art. 32 Abs. 1–4 und Anhang VIII. -/
 inductive Konformitaetsverfahren where
@@ -923,45 +1019,95 @@ theorem fuenfzehnMonatsFenster_art14_ohne_art13
   unfold giltAmStichtag
   refine ⟨?_, ?_, ?_⟩ <;> simp <;> omega
 
-/-- Universeller Befund-Satz zur Durchsetzungs- und Plattformlücke im 15-Monats-Fenster
-    (Art. 71 Abs. 2 unter strengem Wortlaut):
-    An jedem Tag des 15-Monats-Fensters gilt Art. 14, während Art. 16 (Meldeplattform),
-    Art. 52 (Marktüberwachung), Art. 64 (Sanktionen) und Art. 69 Abs. 3 (Altprodukte) nach dem
-    Wortlaut des Art. 71 Abs. 2 noch nicht gelten. -/
-theorem fuenfzehnMonatsFenster_wortlaut_luecke (d : DatumZahl)
+/-- Universeller Befund-Satz zur Plattform- und Sanktionslücke im 15-Monats-Fenster (Art. 71 Abs. 2):
+    An jedem Tag des 15-Monats-Fensters (`20260911 ≤ d < 20271211`) gilt Art. 14 bereits.
+    Für die einheitliche Meldeplattform (Art. 16) divergieren die Lesarten (strenger Wortlaut:
+    `false`, teleologische Vorziehung: `true`), während Marktüberwachung (Art. 52) und insbesondere
+    Bußgelder nach Art. 64 (Art. 49 Abs. 1 GRCh, *nulla poena sine lege*) in *jeder* Lesart erst ab
+    dem 11. 12. 2027 gelten (`false`). -/
+theorem fuenfzehnMonatsFenster_plattform_und_sanktionsluecke
+    (lesart : LesartArt71Akzessorisch) (d : DatumZahl)
     (h : imFuenfzehnMonatsFenster d = true) :
-    giltAmStichtag .strengerWortlautArt71 .meldepflichtArt14 d = true ∧
+    giltAmStichtag lesart .meldepflichtArt14 d = true ∧
     giltAmStichtag .strengerWortlautArt71 .meldeplattformArt16 d = false ∧
-    giltAmStichtag .strengerWortlautArt71 .marktueberwachungArt52 d = false ∧
-    giltAmStichtag .strengerWortlautArt71 .sanktionenArt64 d = false ∧
-    giltAmStichtag .strengerWortlautArt71 .altproduktMeldepflichtArt69Abs3 d = false := by
+    giltAmStichtag .teleologischPlattformArt16 .meldeplattformArt16 d = true ∧
+    giltAmStichtag lesart .marktueberwachungArt52 d = false ∧
+    giltAmStichtag lesart .sanktionenArt64 d = false := by
   unfold imFuenfzehnMonatsFenster at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨h1, h2⟩ := h
   unfold giltAmStichtag
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp <;> omega
 
-/-- Universeller Satz zu Art. 69 Abs. 3: Ab Vollanwendung (`20271211`) unterliegt *jedes* vor dem
-    11. 12. 2027 in Verkehr gebrachte Produkt — ohne zeitliche Rückwärtsgrenze — der Meldepflicht
-    nach Art. 14, selbst wenn keine wesentliche Änderung erfolgt ist. -/
+/-- Universeller Satz zur zeitlichen Reihenfolge von Inverkehrbringen und Prüfdatum (Art. 14, Art. 71):
+    Ein erst *nach* dem Prüfdatum in Verkehr gebrachtes Produkt (z. B. Inverkehrbringen 2028 bei
+    Prüfung im 15-Monats-Fenster `20260911..20271210`) unterliegt am Prüfdatum niemals der
+    Meldepflicht nach Art. 14. -/
+theorem noch_nicht_inverkehrgebracht_keine_meldepflicht (s : UebergangsSachverhalt)
+    (h : s.pruefdatum < s.inverkehrbringen) :
+    unterliegtMeldepflichtZeitlich s = .nein := by
+  simp [unterliegtMeldepflichtZeitlich, h]
+
+/-- Konkretes Gegenbeispiel zur zeitlichen Reihenfolge: Ein erst 2028 in Verkehr gebrachtes Produkt
+    liefert im 15-Monats-Fenster (`20260911..20271210`) stets `.nein`. -/
+theorem produkt_2028_im_fuenfzehnMonatsFenster_keine_meldepflicht :
+    unterliegtMeldepflichtZeitlich ⟨20280101, none, 20260911⟩ = .nein ∧
+    unterliegtMeldepflichtZeitlich ⟨20280101, none, 20271210⟩ = .nein := by
+  decide
+
+/-- Universeller Satz zu Altprodukten im 15-Monats-Fenster (`20260911..20271210`):
+    Weil Art. 69 Abs. 2 im 15-Monats-Fenster noch gar nicht gilt, unterliegt jedes bereits vor oder
+    am Prüfdatum in Verkehr gebrachte Produkt im Anwendungsbereich uneingeschränkt Art. 14 (`.ja`). -/
+theorem fuenfzehnMonatsFenster_altprodukt_meldepflichtig
+    (inverkehrbringen pruefdatum : DatumZahl) (wes : Option Bool)
+    (hFenster : imFuenfzehnMonatsFenster pruefdatum = true)
+    (hImMarkt : inverkehrbringen ≤ pruefdatum) :
+    unterliegtMeldepflichtZeitlich ⟨inverkehrbringen, wes, pruefdatum⟩ = .ja := by
+  unfold imFuenfzehnMonatsFenster at hFenster
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hFenster
+  obtain ⟨h1, _⟩ := hFenster
+  unfold unterliegtMeldepflichtZeitlich
+  have hNotLt1 : ¬ pruefdatum < stichtagMeldepflicht := Nat.not_lt.mpr h1
+  have hNotLt2 : ¬ pruefdatum < inverkehrbringen := Nat.not_lt.mpr hImMarkt
+  simp [hNotLt1, hNotLt2]
+
+/-- Universeller Satz zu Art. 69 Abs. 2–3: Ab Vollanwendung (`20271211`) genießt jedes vor dem
+    11. 12. 2027 in Verkehr gebrachte Produkt ohne wesentliche Änderung materiellen Bestandsschutz
+    nach Art. 69 Abs. 2 (`.nein`), unterliegt aber nach Art. 69 Abs. 3 ohne zeitliche
+    Rückwärtsgrenze weiterhin der Meldepflicht nach Art. 14 (`.ja`). -/
 theorem art69_3_altprodukt_ohne_zeitliche_rueckwaertsgrenze
-    (lesart : LesartArt71Akzessorisch) (inverkehrbringen pruefdatum : DatumZahl)
+    (inverkehrbringen pruefdatum : DatumZahl)
     (hAlt : inverkehrbringen < stichtagVollanwendung)
     (hPruef : stichtagVollanwendung ≤ pruefdatum) :
     unterliegtMateriellenAnforderungen
       ⟨inverkehrbringen, some false, pruefdatum⟩ = .nein ∧
-    unterliegtMeldepflichtZeitlich lesart
+    unterliegtMeldepflichtZeitlich
       ⟨inverkehrbringen, some false, pruefdatum⟩ = .ja := by
-  unfold unterliegtMateriellenAnforderungen unterliegtMeldepflichtZeitlich giltAmStichtag
-  simp only [stichtagMeldepflicht, stichtagVollanwendung] at *
-  change inverkehrbringen < 20271211 at hAlt
-  change 20271211 ≤ pruefdatum at hPruef
-  have hNotLt : ¬ (pruefdatum : Nat) < 20271211 := Nat.not_lt.mpr hPruef
-  have hNotGe : ¬ (20271211 : Nat) ≤ inverkehrbringen := Nat.not_le.mpr hAlt
-  have hNotLtM : ¬ (pruefdatum : Nat) < 20260911 := by
-    exact Nat.not_lt.mpr (Nat.le_trans (by decide) hPruef)
-  have hM : (20260911 : Nat) ≤ pruefdatum := Nat.le_trans (by decide) hPruef
-  cases lesart <;> simp [hNotLt, hNotGe, hNotLtM, hPruef, hM, vonOption]
+  unfold unterliegtMateriellenAnforderungen unterliegtMeldepflichtZeitlich
+  have hNotLtV : ¬ pruefdatum < stichtagVollanwendung := Nat.not_lt.mpr hPruef
+  have hNotGeI : ¬ stichtagVollanwendung ≤ inverkehrbringen := Nat.not_le.mpr hAlt
+  have hImMarkt : inverkehrbringen ≤ pruefdatum :=
+    Nat.le_trans (Nat.le_of_lt hAlt) hPruef
+  have hNotLtI : ¬ pruefdatum < inverkehrbringen := Nat.not_lt.mpr hImMarkt
+  have hNotLtM : ¬ pruefdatum < stichtagMeldepflicht :=
+    Nat.not_lt.mpr (Nat.le_trans (by decide) hPruef)
+  simp [hNotLtV, hNotLtI, hNotGeI, hNotLtM, vonOption]
+
+/-- Universeller Satz zur KMU-Zweijahresregel nach Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG:
+    Ein einmaliges Über- oder Unterschreiten der Schwellenwerte in einem einzigen Geschäftsjahr
+    (wenn das Vorjahr noch dem bisherigen Status entsprach) führt niemals zum Statusverlust. -/
+theorem art4_2_empfehlung_einmalige_ueberschreitung_kein_statusverlust
+    (bisher neu : Unternehmensgroesse) :
+    kmuStatusNachZweijahresregel bisher bisher neu = bisher := by
+  unfold kmuStatusNachZweijahresregel
+  simp
+
+/-- Bei zwei aufeinanderfolgenden Geschäftsjahren mit derselben neuen Schwellenklasse tritt der
+    Statuswechsel nach Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG ein. -/
+theorem art4_2_empfehlung_zwei_aufeinanderfolgende_jahre_statuswechsel
+    (bisher neu : Unternehmensgroesse) :
+    kmuStatusNachZweijahresregel bisher neu neu = neu := by
+  cases bisher <;> cases neu <;> rfl
 
 /-! ### Anwendungsbereich: SaaS, Sektorausnahmen, FOSS und Verwalter -/
 
@@ -1032,17 +1178,7 @@ theorem verwalter_beispiel :
     verwalterDarfCEAnbringen stiftung = .nein := by
   decide
 
-/-! ### Produktkategorien, Integrations- und FOSS-Privilegien (Art. 7, Art. 8, Art. 12, Art. 32) -/
-
-/-- Universeller Satz zu Art. 7 Abs. 1 Satz 2: Die bloße Integration einer Klasse-II-Komponente
-    (z. B. Firewall) in ein Standard-Endprodukt macht das Endprodukt selbst nicht zu einem wichtigen
-    Produkt — Modul A bleibt für das Standard-Endprodukt zulässig. -/
-theorem integration_anhangIII_erbt_nicht_drittpruefung
-    (komp : AnhangIIIKlasseII) (norm zert del8 foss doku : Bool) :
-    let kat := kategorieEndproduktBeiIntegration .standard (.wichtigKlasseII komp)
-    konformitaetsverfahrenZulaessig
-      ⟨kat, norm, zert, del8, foss, doku⟩ .modulAIntern = .ja := by
-  rfl
+/-! ### Produktkategorien, FOSS-Selbstbewertungsprivileg und AI-Act-Verzahnung (Art. 7, Art. 8, Art. 12, Art. 32) -/
 
 /-- Universeller Satz zu Art. 32 Abs. 2: Ein proprietäres wichtiges Produkt Klasse I darf Modul A
     genau dann nutzen, wenn harmonisierte Normen/Spezifikationen vollständig angewandt wurden. -/
@@ -1053,15 +1189,20 @@ theorem klasseI_proprietaer_modulA_grenze (kat : AnhangIIIKlasseI) (zert del8 do
       ⟨.wichtigKlasseI kat, false, zert, del8, false, doku⟩ .modulAIntern = .nein := by
   constructor <;> rfl
 
-/-- Universeller Satz zu Art. 32 Abs. 3 und Abs. 5 (FOSS-Selbstbewertungsprivileg für Anhang III
+/-- Universeller Satz zu Art. 32 Abs. 2, 3, 4 und 5 (FOSS-Selbstbewertungsprivileg für Anhang III
     vs. Ausschluss bei Anhang IV):
-    1. Proprietäre Klasse-II-Produkte dürfen Modul A niemals nutzen.
-    2. Kommerzielle FOSS-Produkte der Klasse II dürfen Modul A nutzen, sobald die technische
-       Dokumentation öffentlich zugänglich gemacht wird (Art. 32 Abs. 5).
-    3. Für kritische Produkte nach Anhang IV bleibt Modul A dagegen auch bei FOSS mit öffentlicher
-       Dokumentation stets unzulässig (Art. 32 Abs. 4 vs. Abs. 5). -/
+    1. Bei Anhang III Klasse I ohne harmonisierte Normen eröffnet Art. 32 Abs. 5 für kommerzielle
+       FOSS mit öffentlicher technischer Dokumentation die Selbstbewertung (Modul A).
+    2. Bei Anhang III Klasse II dürfen proprietäre Produkte (sowie FOSS ohne öffentliche technische
+       Dokumentation) Modul A niemals nutzen; kommerzielle FOSS mit öffentlicher technischer
+       Dokumentation darf dagegen nach Art. 32 Abs. 5 Modul A nutzen.
+    3. Für kritische Produkte nach Anhang IV bleibt Modul A hingegen selbst bei FOSS mit
+       öffentlicher technischer Dokumentation stets unzulässig (Art. 32 Abs. 4 vs. Abs. 5). -/
 theorem art32_5_foss_privileg_nur_anhangIII_nicht_anhangIV
-    (katII : AnhangIIIKlasseII) (katIV : AnhangIVKategorie) (norm zert del8 : Bool) :
+    (katI : AnhangIIIKlasseI) (katII : AnhangIIIKlasseII) (katIV : AnhangIVKategorie)
+    (norm zert del8 : Bool) :
+    konformitaetsverfahrenZulaessig
+      ⟨.wichtigKlasseI katI, false, zert, del8, true, true⟩ .modulAIntern = .ja ∧
     konformitaetsverfahrenZulaessig
       ⟨.wichtigKlasseII katII, norm, zert, del8, false, true⟩ .modulAIntern = .nein ∧
     konformitaetsverfahrenZulaessig
@@ -1086,15 +1227,28 @@ theorem art32_4_kritisch_zertifizierung_vs_rueckfall (kat : AnhangIVKategorie)
       ⟨.kritisch kat, norm, true, false, foss, doku⟩ .modulBC = .ja := by
   simp [konformitaetsverfahrenZulaessig, vonBool]
 
-/-- Universeller Satz zur AI-Act-Verzahnung (Art. 12 Abs. 3 CRA):
-    Bei einem proprietären Klasse-II-Produkt, das zugleich Hochrisiko-KI mit interner Kontrolle
-    nach Anhang VI KI-VO ist, verdrängt Art. 12 Abs. 3 CRA die KI-VO-Selbstbewertung zugunsten der
-    CRA-Drittprüfung; bei einem Standardprodukt verbleibt es bei Art. 43 KI-VO. -/
-theorem art12_3_hochrisikoKI_verdrangung (kat : AnhangIIIKlasseII) (norm zert del8 doku : Bool) :
+/-- Universeller Satz zur Kopplung von Art. 32 Abs. 5 (FOSS-Selbstbewertung) und Art. 12 Abs. 3
+    CRA (Hochrisiko-KI-Systeme mit interner Kontrolle nach Anhang VI KI-VO):
+    * Proprietäre Klasse-II-Produkte sowie FOSS-Klasse-II-Produkte *ohne* öffentliche technische
+      Dokumentation unterliegen Art. 32 Abs. 3 → Art. 12 Abs. 3 CRA verdrängt die KI-VO-interne
+      Kontrolle zugunsten der CRA-Drittprüfung (`.craVerfahrenVorrangig`).
+    * Kommerzielle FOSS-Klasse-II-Produkte *mit* öffentlicher technischer Dokumentation fallen
+      über Art. 32 Abs. 5 aus Art. 32 Abs. 3 heraus → Art. 12 Abs. 3 greift nicht ein, sodass es
+      beim KI-VO-Verfahren nach Art. 43 bleibt (`.aiActArt43`)!
+    * Kritische Produkte nach Anhang IV unterliegen dagegen selbst als FOSS mit öffentlicher
+      technischer Dokumentation stets der Verdrängung nach Art. 12 Abs. 3 (`.craVerfahrenVorrangig`). -/
+theorem art32_5_foss_privileg_und_art12_3_hochrisikoKI
+    (katII : AnhangIIIKlasseII) (katIV : AnhangIVKategorie) (norm zert del8 : Bool) :
     konformitaetsRegimeFuerHochrisikoKI
-      ⟨.wichtigKlasseII kat, norm, zert, del8, false, doku⟩ true = .craVerfahrenVorrangig ∧
+      ⟨.wichtigKlasseII katII, norm, zert, del8, false, true⟩ true = .craVerfahrenVorrangig ∧
     konformitaetsRegimeFuerHochrisikoKI
-      ⟨.standard, norm, zert, del8, false, doku⟩ true = .aiActArt43 := by
-  constructor <;> rfl
+      ⟨.wichtigKlasseII katII, norm, zert, del8, true, false⟩ true = .craVerfahrenVorrangig ∧
+    konformitaetsRegimeFuerHochrisikoKI
+      ⟨.wichtigKlasseII katII, norm, zert, del8, true, true⟩ true = .aiActArt43 ∧
+    konformitaetsRegimeFuerHochrisikoKI
+      ⟨.kritisch katIV, norm, zert, del8, true, true⟩ true = .craVerfahrenVorrangig ∧
+    konformitaetsRegimeFuerHochrisikoKI
+      ⟨.standard, norm, zert, del8, false, false⟩ true = .aiActArt43 := by
+  simp [konformitaetsRegimeFuerHochrisikoKI]
 
 end EuLawLean.CRA
