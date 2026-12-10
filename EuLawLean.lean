@@ -23,3 +23,6 @@ import EuLawLean.DSA.Beschwerde
 import EuLawLean.DSA.Sanktionen
 import EuLawLean.RechtAufReparatur.Reparaturpflicht
 import EuLawLean.RechtAufReparatur.FormularUndPlattform
+import EuLawLean.PPWR.RecyclingUndStoffe
+import EuLawLean.PPWR.LeerraumUndFormate
+import EuLawLean.PPWR.WiederverwendungUndPfand
