@@ -11,12 +11,12 @@ Contributions in German or English are welcome.
 
 ## Zentrale Befunde & Loopholes
 
-Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **109 verifizierte Befunde** über alle 24 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 84 · `W1`: 22; `B1`: 90 Lean-bewiesen, `B2`: 19 quellentextbelegt):
+Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **117 verifizierte Befunde** über alle 25 Rechtsakte (`W4`: 0 · `W3`: 3 · `W2`: 90 · `W1`: 24; `B1`: 95 Lean-bewiesen, `B2`: 22 quellentextbelegt):
 
 * **[EU-BEF-001](BEFUNDE.md#eu-bef-001) (`L`/`W3`/`B1`) — Bahnfahrgastrechte-VO Art. 12 Abs. 5:** Vorab-Hinweis auf dauerhaftem Datenträger schließt die Anschlusshaftung nach Abs. 3–4 bei getrennten Betreibern einseitig aus (Abs. 1 und Teilvertragsrechte bleiben unberührt).
 * **[EU-BEF-002](BEFUNDE.md#eu-bef-002) (`L`/`W3`/`B2`) — AI Act Art. 111 Abs. 2:** Unbefristeter Bestandsschutz für private Bestands-Hochrisiko-KI ohne Enddatum (im Gegensatz zur harten 2030-Frist für Behörden).
 * **[EU-BEF-003](BEFUNDE.md#eu-bef-003) (`L`/`W3`/`B1`) — Pauschalreiserichtlinie Art. 3 Nr. 2 b v / Art. 19:** Weglassen eines einzelnen Datenfelds im Checkout stuft Click-through-Buchungen zur VRL herab und kappt den Insolvenzschutz für Drittleister.
-* **[EU-BEF-101](BEFUNDE.md#eu-bef-101) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
+* **[EU-BEF-107](BEFUNDE.md#eu-bef-107) (`V`/`W1`/`B2`) — Verweise auf RL 90/314/EWG:** Bewusstes Gegenbeispiel — veraltete Verweise in Flug-, Bus-, Schiff- und Rom-I-VO sind durch Art. 29 RL (EU) 2015/2302 i.V.m. Anhang III rechtlich aufgefangen (kein materielles Loophole).
 
 ## Stand
 
@@ -48,6 +48,8 @@ Das Register [BEFUNDE.md](BEFUNDE.md) dokumentiert aktuell **109 verifizierte Be
 | Klauselrichtlinie 93/13/EWG | Konsolidierte Fassung 28. 5. 2022 (`01993L0013-20220528`) & Erstfassung ABl. L 95/29 (`31993L0013`) | Art. 1–8b, 10 & Anhang I Nr. 1–2 (Verbraucher/Dual-Use *YYY* vs. *Gruber*, dispositives Recht ErwG 13/*RWE*, Einzelaushandlung & Restvertrag, Kontrollausschluss Art. 4 Abs. 2, Unklarheitenregel, Unverbindlichkeit *Banco Español*/*Kásler*/*Bank M.*, Amtsprüfung *Pannon*, Omnibus-Sanktionen Art. 8b) |
 
 | DORA / Digitale operationale Resilienz im Finanzsektor (VO (EU) 2022/2554) | Konsolidierte Fassung 27. 12. 2022 inkl. Berichtigung L 90822/2024 (`02022R2554-20221227`) & Erstfassung ABl. L 333/1 (`32022R2554`) | Art. 1–4, 6, 16–21, 23–33, 35, 42, 45, 50–52, 54, 64 (20 Finanzunternehmenskategorien, NIS-2-*Lex-specialis* & CTPP-Parallelaufsicht, EbAV-Schwellenwerte 15/100, entkoppelter Art.-16-/Kleinstrahmen, IKT-Vorfallmeldung, Basistests/TLPT, Drittparteienklauseln, CTPP-Zwangsgeld 0,504 %, Art. 50/52) |
+
+| Verbraucherkreditrichtlinie (CCD2, RL (EU) 2023/2225) | Konsolidierte Fassung 30. 10. 2023 inkl. Berichtigung L 90798/2026 (`02023L2225-20231030`) & Erstfassung ABl. L 2023/2225 (`32023L2225`) | Art. 1–3, 7–8, 10–11, 13–15, 17–19, 26–27, 29, 31, 42–44, 47–48 & Anhang IV (Geltung bis 100 000 EUR, BNPL 14/50 Tage & Forderungskauf, Altvertrags-Stichtag 20. 11. 2026, Werbung & Kopplungsverbot, Recht auf Vergessenwerden 15 Jahre, Kreditwürdigkeit & Art. 18 Abs. 8 vs. DSGVO/AI Act, Widerruf inkl. *BMW Bank*, Vorfälligkeit centgenau, Zinsdeckel & CPC-Sanktionen) |
 
 Laufende Erweiterungen und Vertiefungen stehen als Draft-PRs oder Issues im Repo.
 
