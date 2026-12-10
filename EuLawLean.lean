@@ -112,3 +112,6 @@ import EuLawLean.PSD2.SicherheitUndDurchsetzung
 import EuLawLean.ePrivacy.GeltungUndVertraulichkeit
 import EuLawLean.ePrivacy.DatenUndSicherheit
 import EuLawLean.ePrivacy.DirektwerbungUndDurchsetzung
+import EuLawLean.SEPA.GeltungUndIbanDiskriminierung
+import EuLawLean.SEPA.EchtzeitueberweisungenUndVoP
+import EuLawLean.SEPA.DurchsetzungUndSanktionen
