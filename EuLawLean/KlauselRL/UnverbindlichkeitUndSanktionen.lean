@@ -12,12 +12,16 @@ für Erwägungsgründe (ErwG 12, ErwG 21, ErwG 22, ErwG 23 und ErwG 24).
 Modelliert:
 * Art. 6 Abs. 1 i. V. m. ErwG 21: Unverbindlichkeit missbräuchlicher Klauseln für den Verbraucher
   und Fortbestand des Restvertrags auf derselben Grundlage, sofern er ohne die missbräuchlichen
-  Klauseln bestehen kann; explizite Lesarten-Trennung zwischen reinem Normwortlaut und der
-  gefestigten EuGH-Rechtsprechung:
+  Klauseln bestehen kann; explizite Lesarten-Trennung zwischen reinem Normwortlaut
+  (`wortlautNationalOffen`) und der einheitlichen, gefestigten EuGH-Rechtsprechung
+  (`eughRechtsprechung`):
   - Verbot der geltungserhaltenden Reduktion (*Banco Español de Crédito*, Rs. C-618/10);
-  - Ausnahmsweise Ersetzung durch nationales dispositives Recht nur bei drohender besonders
-    nachteiliger Gesamtnichtigkeit zulasten des Verbrauchers und ohne dessen Widerspruch (*Kásler*,
-    Rs. C-26/13);
+  - Ausnahmsweise Ersetzung durch nationales dispositives Recht **nur**, wenn kumulativ der
+    Vertrag ohne die Klausel nicht fortbestehen kann, die Gesamtnichtigkeit für den Verbraucher
+    besonders nachteilig wäre, eine einschlägige dispositive Vorschrift besteht und der belehrte
+    Verbraucher der Ersetzung nicht widerspricht (*Kásler*, Rs. C-26/13; *Dziubak*, Rs. C-260/18);
+  - Verbot einer zeitlichen Begrenzung der Rückgewährwirkungen der Unverbindlichkeit (*Gutiérrez
+    Naranjo*, Rs. C-154/15 — vgl. Dokumentation zur Rückabwicklung);
   - Ausschluss zusätzlicher Nutzungsentschädigung zugunsten des Gewerbetreibenden (insbesondere
     einer Bank) über die Kapitalrückgewähr und Verzugszinsen hinaus nach Gesamtnichtigkeit bei
     gleichzeitiger Offenheit für weitergehende Verbraucheransprüche (*Bank M.*, Rs. C-520/21).
@@ -28,8 +32,11 @@ Modelliert:
   Verbraucher und Wettbewerber, Verbandsklagebefugnis berechtigter Personen/Organisationen gegen
   allgemein verwendete Klauseln, getrennte oder gemeinsame Klagen gegen mehrere Gewerbetreibende
   desselben Wirtschaftssektors oder ihre Verbände (bei Verwendung oder Empfehlung) sowie
-  Lesarten-Abbildung der gerichtlichen Prüfungspflicht von Amts wegen (EuGH *Océano Grupo*
-  C-240/98, *Pannon* C-243/08, *Aziz* C-415/11).
+  saubere Trennung zwischen (a) gerichtlicher **Prüfungspflicht von Amts wegen**
+  (`gerichtlicheAmtspruefungPflicht`, EuGH *Océano Grupo* C-240/98, *Pannon* C-243/08, *Aziz*
+  C-415/11) und (b) gerichtlicher **Nichtanwendungsfolge** unter Vorbehalt eines ausdrücklichen
+  Verbraucherwiderspruchs nach gerichtlicher Belehrung (`gerichtlicheNichtanwendungPflicht`, EuGH
+  *Pannon* C-243/08).
 * Art. 8 und Art. 8a i. V. m. ErwG 12: Mindestharmonisierung (Zulässigkeit strengerer, mit dem
   Vertrag vereinbarer nationaler Vorschriften für ein höheres Verbraucherschutzniveau) sowie
   Notifizierungspflicht gegenüber der Kommission (insbesondere bei Ausdehnung auf individuell
@@ -39,29 +46,36 @@ Modelliert:
   Listen und Weiterverwendung nach rechtskräftiger Art.-7-Abs.-2-Entscheidung (Abs. 2 — mit
   ausdrücklichem Vorbehalt „Unbeschadet des Absatzes 2“ auch für Abs. 4!), nicht abschließende
   Zumessungskriterien (Abs. 3), **4-%-Jahresumsatz-Höchstbetrag** in den betreffenden
-  Mitgliedstaaten bei koordinierten CPC-Verstößen nach Art. 21 VO (EU) 2017/2394 (Abs. 4) versus
-  **2-Mio.-EUR-Auffanghöchstbetrag** allein bei Nichtverfügbarkeit von Umsatzinformationen (Abs. 5)
-  sowie Mitteilungsstichtag 28. November 2021 (Abs. 6).
+  Mitgliedstaaten bei koordinierten CPC-Verstößen nach Art. 21 VO (EU) 2017/2394 (Abs. 4,
+  einschließlich Nullumsatz-Grenzfall) versus **2-Mio.-EUR-Auffanghöchstbetrag** allein bei
+  Nichtverfügbarkeit von Umsatzinformationen (Abs. 5), Mitteilungsstichtag 28. November 2021
+  (Abs. 6) sowie Anwendungsbeginn 28. Mai 2022 gemäß externem Art. 7 Abs. 1 UAbs. 2 RL (EU)
+  2019/2161.
 
 Lesarten:
 * `LesartArt6Folge`: trennt transparent zwischen dem bloßen Richtlinienwortlaut
-  (`wortlautNationalOffen`), dem strikten Verbot geltungserhaltender Reduktion nach EuGH
-  *Banco Español* C-618/10 (`eughBancoEspanolKeinReduktionsrecht`) und der eng begrenzten
-  dispositiven Lückenfüllung nach EuGH *Kásler* C-26/13 (`eughKaslerDispositiveErsetzung`).
+  (`wortlautNationalOffen`) und der einheitlichen EuGH-Rechtsprechung (`eughRechtsprechung`:
+  Verbot geltungserhaltender Reduktion nach *Banco Español* C-618/10 kombiniert mit eng begrenzter
+  dispositiver Lückenfüllung nach *Kásler* C-26/13 und *Dziubak* C-260/18).
 * `LesartBankM`: trennt den Schweigen-Wortlaut des Art. 6 Abs. 1 (`wortlautArt6Abs1Offen`) von
   der asymmetrischen Rückabwicklungsregel nach EuGH *Bank M.* C-520/21 (`eughBankMC520_21`).
 * `LesartAmtspruefung`: trennt den Normtext des Art. 7 (`wortlautOhneAmtspruefung`) von der
-  gefestigten EuGH-Pflicht zur Prüfung von Amts wegen (`eughAmtspruefungPflicht`).
+  gefestigten EuGH-Rechtsprechung zur Amtsprüfung und *Pannon*-Nichtanwendungspflicht
+  (`eughAmtspruefungPflicht`).
 
 Nicht modelliert:
 * Einzelheiten des nationalen Bereicherungs-, Verjährungs- und Zivilprozessrechts (z. B.
   Verjährungsbeginn für Verbraucher- vs. Bankansprüche, Vollstreckungsgegenklagen,
-  Streitwertregeln).
+  Streitwertregeln; vgl. zur zeitlichen Unbegrenztheit der Rückabwicklung EuGH *Gutiérrez Naranjo*
+  C-154/15).
 * Einzelheiten des CPC-Koordinierungsverfahrens nach Art. 21 VO (EU) 2017/2394 sowie der
   Verbandsklagerichtlinie (EU) 2020/1828 jenseits von Art. 7 und Art. 8b.
 * Konkrete Strafzumessung im Einzelfall anhand der beispielhaften Kriterien des Art. 8b Abs. 3
   Buchst. a bis f; modelliert werden der gesetzliche Mindesthöchstbetrag und die
   Sanktionierbarkeit.
+* Eurocent-Bruchteile bei den Geldbußen- und Umsatzbeträgen des Art. 8b Abs. 4–5: sämtliche
+  Beträge (`jahresumsatzBetroffeneMS_EUR`, `nationalerHoechstbetragEUR`) werden exakt in **ganzen
+  Euro (`Nat`, ohne Eurocents)** modelliert.
 * Wertende Begriffe („kann ohne die mißbräuchlichen Klauseln bestehen“, „enger Zusammenhang mit
   dem Gebiet der Mitgliedstaaten“, „besonders nachteilig für den Verbraucher“, „mit dem Vertrag
   vereinbar“): diese werden ehrlich als `Option Bool` ohne Vorbelegung geführt.
@@ -75,12 +89,17 @@ open EuLawLean
     28. November 2021 (`20211128`). -/
 def stichtagArt8bMitteilung : DatumZahl := 20211128
 
+/-- Anwendungsbeginn der durch die Omnibus-Richtlinie (EU) 2019/2161 eingefügten Sanktionsregeln
+    des Art. 8b: 28. Mai 2022 (`20220528`, externer Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161 —
+    nicht im konsolidierten Normtext `01993L0013-20220528` selbst enthalten). -/
+def stichtagArt8bAnwendung : DatumZahl := 20220528
+
 /-- Fester Mindest-Höchstbetrag für Geldbußen nach Art. 8b Abs. 5 bei fehlenden Informationen über
-    den Jahresumsatz: 2 000 000 EUR. -/
+    den Jahresumsatz (in ganzen Euro, ohne Eurocents): 2 000 000 EUR. -/
 def mindestHoechstbetragFestEUR : Nat := 2000000
 
-/-- Jahresumsatz in den betreffenden Mitgliedstaaten, bei dem 4 % exakt 2 000 000 EUR entsprechen:
-    50 000 000 EUR (`4 % × 50 000 000 = 2 000 000`). -/
+/-- Jahresumsatz in den betreffenden Mitgliedstaaten (in ganzen Euro, ohne Eurocents), bei dem
+    4 % exakt 2 000 000 EUR entsprechen: 50 000 000 EUR (`4 % × 50 000 000 = 2 000 000`). -/
 def umsatzAequivalenzGrenzeEUR : Nat := 50000000
 
 /-! ## Wörtliche Zitate (`01993L0013-20220528`; Erwägungsgründe aus `31993L0013`) -/
@@ -131,7 +150,7 @@ def art8a_1 : Zitat := zitat "01993L0013-20220528" "Art. 8a Abs. 1"
   Angemessenheit des Preises oder des Entgelts ausdehnen; — Listen mit Vertragsklauseln, die als \
   missbräuchlich gelten, enthalten."
 
-def art8a_2_und_3 : Zitat := zitat "01993L0013-20220528" "Art. 8a Abs. 2–3"
+def art8a_2 : Zitat := zitat "01993L0013-20220528" "Art. 8a Abs. 2"
   "Die Kommission stellt sicher, dass die in Absatz 1 genannten Informationen den Verbrauchern und \
   den Unternehmern leicht zugänglich sind, u. a. auf einer speziellen Webseite."
 
@@ -228,16 +247,18 @@ inductive LesartArt6Folge where
       Rechtsvorschriften fest“): regelt den Fall der fehlenden Fortbestandsfähigkeit nicht
       ausdrücklich. -/
   | wortlautNationalOffen
-  /-- Strenge Linie nach EuGH Rs. C-618/10 (*Banco Español de Crédito*): striktes Verbot der
-      geltungserhaltenden Reduktion; kann der Vertrag ohne die Klausel nicht bestehen, tritt
-      Gesamtnichtigkeit ein. -/
-  | eughBancoEspanolKeinReduktionsrecht
-  /-- Gefestigte EuGH-Rechtsprechung ab Rs. C-26/13 (*Kásler*): Verbot der geltungserhaltenden
-      Reduktion bleibt bestehen; ausnahmsweise darf eine dispositive nationale Rechtsvorschrift an
-      die Stelle der Klausel treten, wenn (1) der Vertrag ohne sie nicht fortbestehen kann, (2) die
-      Gesamtnichtigkeit für den Verbraucher besonders nachteilig wäre und (3) der Verbraucher der
-      Ersetzung nicht widerspricht. -/
-  | eughKaslerDispositiveErsetzung
+  /-- Einheitliche gefestigte EuGH-Rechtsprechung zu Art. 6 Abs. 1:
+      1. Striktes Verbot der geltungserhaltenden Reduktion (*Banco Español de Crédito*,
+         Rs. C-618/10);
+      2. Ausnahmsweise Ersetzung durch eine dispositive nationale Rechtsvorschrift **nur**, wenn
+         kumulativ (a) der Vertrag ohne die Klausel nicht fortbestehen kann, (b) die
+         Gesamtnichtigkeit den Verbraucher besonders nachteiligen Folgen aussetzen würde, (c) eine
+         einschlägige dispositive nationale Vorschrift vorhanden ist und (d) der belehrte
+         Verbraucher der Ersetzung nicht widerspricht (*Kásler*, Rs. C-26/13; *Dziubak*,
+         Rs. C-260/18);
+      3. Ergänzend gilt für die Rückabwicklungswirkung der Unverbindlichkeit das Verbot einer
+         zeitlichen Begrenzung der Rückgewähr (*Gutiérrez Naranjo*, Rs. C-154/15). -/
+  | eughRechtsprechung
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Bestimmung der Rechtsfolge einer missbräuchlichen Klausel nach Art. 6 Abs. 1. -/
@@ -247,12 +268,12 @@ structure Art6Sachverhalt where
   /-- Kann der Vertrag ohne die missbräuchliche Klausel objektiv fortbestehen? -/
   restvertragKannOhneKlauselBestehen : Option Bool
   /-- Wäre die Gesamtnichtigkeit des Vertrags für den Verbraucher besonders nachteilig (*Kásler*
-      C-26/13)? -/
+      C-26/13, *Dziubak* C-260/18)? -/
   gesamtNichtigkeitBesondersNachteilig : Option Bool
   /-- Steht eine einschlägige dispositive nationale Rechtsvorschrift zur Lückenfüllung bereit? -/
   dispositiveNationaleVorschriftVorhanden : Option Bool
   /-- Widerspricht der über die Folgen belehrte Verbraucher der Ersetzung (und optiert damit für
-      die Gesamtnichtigkeit)? -/
+      die Gesamtnichtigkeit, *Dziubak* C-260/18)? -/
   verbraucherWidersprichtErsetzung : Option Bool
 deriving DecidableEq, Repr
 
@@ -268,8 +289,7 @@ def rechtsfolgeArt6Abs1 (l : LesartArt6Folge) (s : Art6Sachverhalt) : Vertragsfo
     | some false =>
       match l with
       | .wortlautNationalOffen => .offen
-      | .eughBancoEspanolKeinReduktionsrecht => .gesamtvertragUnwirksam
-      | .eughKaslerDispositiveErsetzung =>
+      | .eughRechtsprechung =>
         if s.verbraucherWidersprichtErsetzung == some true ||
            s.gesamtNichtigkeitBesondersNachteilig == some false ||
            s.dispositiveNationaleVorschriftVorhanden == some false then
@@ -312,7 +332,10 @@ inductive LesartBankM where
 deriving DecidableEq, Repr
 
 /-- Zulässigkeit eines Anspruchs nach Gesamtnichtigkeit wegen missbräuchlicher Klausel im Lichte
-    von Art. 6 Abs. 1, Art. 7 Abs. 1 und EuGH Rs. C-520/21 (*Bank M.*). -/
+    von Art. 6 Abs. 1, Art. 7 Abs. 1 und EuGH Rs. C-520/21 (*Bank M.*).
+    Ergänzend steht Art. 6 Abs. 1 nach EuGH Rs. C-154/15 (*Gutiérrez Naranjo*) einer nationalen
+    Rechtsprechung entgegen, welche die Rückgewährwirkungen der Unverbindlichkeit zeitlich
+    begrenzt. -/
 def anspruchNachGesamtnichtigkeitZulaessig (l : LesartBankM)
     (partei : AnspruchstellerNachNichtigkeit) (art : ForderungsartNachNichtigkeit) : Ergebnis :=
   match l with
@@ -413,23 +436,39 @@ inductive LesartAmtspruefung where
   | eughAmtspruefungPflicht
 deriving DecidableEq, Repr
 
-/-- Besteht eine gerichtliche Pflicht zur Prüfung von Amts wegen (Art. 6 Abs. 1, Art. 7 Abs. 1)? -/
+/-- (a) Gerichtliche **Prüfungspflicht von Amts wegen** (Art. 6 Abs. 1, Art. 7 Abs. 1):
+    Nach EuGH *Océano Grupo* (C-240/98), *Pannon* (C-243/08) und *Aziz* (C-415/11) muss das
+    nationale Gericht die Missbräuchlichkeit einer Klausel von Amts wegen prüfen, sobald es über
+    die hierzu erforderlichen rechtlichen und tatsächlichen Grundlagen verfügt — unabhängig von
+    einem späteren Widerspruch des Verbrauchers gegen die Nichtanwendung. -/
 def gerichtlicheAmtspruefungPflicht (l : LesartAmtspruefung)
-    (rechtlicheUndTatsaechlicheGrundlagenVorhanden : Option Bool)
+    (rechtlicheUndTatsaechlicheGrundlagenVorhanden : Option Bool) : Ergebnis :=
+  match l with
+  | .wortlautOhneAmtspruefung => .offen
+  | .eughAmtspruefungPflicht =>
+    optionBoolZuErgebnis rechtlicheUndTatsaechlicheGrundlagenVorhanden
+
+/-- (b) Gerichtliche **Nichtanwendungspflicht** nach festgestellter Missbräuchlichkeit (EuGH
+    Rs. C-243/08 *Pannon*, Tenor 2):
+    Hat das Gericht die Missbräuchlichkeit festgestellt (`klauselMissbraeuchlich = .ja`), hat es
+    die Klausel grundsätzlich unangewendet zu lassen (`.ja`), **es sei denn**, der über die
+    Unverbindlichkeit belehrte Verbraucher widerspricht der Nichtanwendung ausdrücklich
+    (`verbraucherWidersprichtNichtanwendung = some true` → `.nein`); ohne entsprechende Belehrung
+    bzw. Äußerung des Verbrauchers (`none`) bleibt die Nichtanwendungsfolge `.offen`. -/
+def gerichtlicheNichtanwendungPflicht (l : LesartAmtspruefung)
+    (klauselMissbraeuchlich : Ergebnis)
     (verbraucherWidersprichtNichtanwendung : Option Bool) : Ergebnis :=
   match l with
   | .wortlautOhneAmtspruefung => .offen
   | .eughAmtspruefungPflicht =>
-    match rechtlicheUndTatsaechlicheGrundlagenVorhanden with
-    | some false => .nein
-    | none => .offen
-    | some true =>
-      -- Pflicht zur Prüfung besteht stets; bei ausdrücklichem Verbraucherwiderspruch unterbleibt
-      -- lediglich die Nichtanwendung (die Prüfungs- und Hinweispflicht selbst entfällt nicht).
+    match klauselMissbraeuchlich with
+    | .nein => .nein
+    | .offen => .offen
+    | .ja =>
       match verbraucherWidersprichtNichtanwendung with
-      | some true => .ja
+      | some true => .nein
       | some false => .ja
-      | none => .ja
+      | none => .offen
 
 /-! ## 4. Mindestharmonisierung und Notifizierungspflicht (Art. 8 und Art. 8a) -/
 
@@ -511,8 +550,9 @@ structure CpcSanktionsFall where
   nationaleOption : NationaleSanktionsOptionArt8bAbs2
   /-- Einschlägige Fallgruppe des Verstoßes. -/
   tatbestand : SanktionsTatbestandArt8b
-  /-- Jahresumsatz des Gewerbetreibenden in dem (den) betreffenden Mitgliedstaat(en) in EUR
-      (`none`, wenn keine Informationen über den Jahresumsatz verfügbar sind → Art. 8b Abs. 5!). -/
+  /-- Jahresumsatz des Gewerbetreibenden in dem (den) betreffenden Mitgliedstaat(en) in ganzen
+      Euro (`Nat`, ohne Eurocents; `none`, wenn keine Informationen über den Jahresumsatz verfügbar
+      sind → Art. 8b Abs. 5!). -/
   jahresumsatzBetroffeneMS_EUR : Option Nat
 deriving DecidableEq, Repr
 
@@ -522,15 +562,15 @@ deriving DecidableEq, Repr
 def pflichtZumCpcBussgeldrahmenArt8b (c : CpcSanktionsFall) : Bool :=
   c.istVerstossNachArt21CPC && verstossSanktionierbarArt8b c.nationaleOption c.tatbestand
 
-/-- Exakte, divisionsfreie Prüfung, ob ein national vorgesehener Bußgeld-Höchstbetrag
-    (`nationalerHoechstbetragEUR`) den unionsrechtlichen Mindest-Höchstbetrag nach Art. 8b Abs. 4
-    oder Abs. 5 erfüllt:
+/-- Exakte, divisionsfreie Prüfung in **ganzen Euro** (`Nat`, ohne Eurocent-Bruchteile), ob ein
+    national vorgesehener Bußgeld-Höchstbetrag (`nationalerHoechstbetragEUR`) den unionsrechtlichen
+    Mindest-Höchstbetrag nach Art. 8b Abs. 4 oder Abs. 5 erfüllt:
     * Greift die CPC-Pflicht nicht (kein Art.-21-CPC-Fall oder Ausschluss über Art. 8b Abs. 2),
       gibt die Richtlinie keinen ziffernmäßigen Höchstbetrag vor → `.offen` (allgemeines
       Wirksamkeits-, Verhältnismäßigkeits- und Abschreckungsgebot nach Art. 8b Abs. 1).
     * Bei verfügbarem Jahresumsatz `u` in dem (den) betreffenden Mitgliedstaat(en) (Abs. 4):
       `100 * nationalerHoechstbetragEUR ≥ 4 * u` (exakt `≥ 4 %` ohne Rundungsverlust; **ohne**
-      parallele 2-Mio.-EUR-Untergrenze!).
+      parallele 2-Mio.-EUR-Untergrenze — einschließlich des Nullumsatz-Grenzfalls `u = 0`!).
     * Bei **nicht** verfügbaren Umsatzinformationen (`none`, Abs. 5):
       `nationalerHoechstbetragEUR ≥ 2 000 000` (mindestens 2 Mio. EUR). -/
 def erfuelltMindestHoechstbetragArt8b (c : CpcSanktionsFall) (nationalerHoechstbetragEUR : Nat) :
@@ -547,56 +587,65 @@ def erfuelltMindestHoechstbetragArt8b (c : CpcSanktionsFall) (nationalerHoechstb
 def mitteilungArt8bFristgerecht (mitteilungsdatum : DatumZahl) : Bool :=
   mitteilungsdatum ≤ stichtagArt8bMitteilung
 
+/-- Zeitliche Anwendbarkeit der Omnibus-Sanktionsvorschriften des Art. 8b ab dem 28. Mai 2022
+    (`datum ≥ 20220528`, externer Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161). -/
+def art8bZeitlichAnwendbar (datum : DatumZahl) : Bool :=
+  datum ≥ stichtagArt8bAnwendung
+
 /-! ## Beidseitige Grenzen, Lesartendivergenzen und universelle Sätze -/
 
-/-- Art. 6 Abs. 1: Exakte Lesartendivergenz zwischen bloßem Normwortlaut, EuGH *Banco Español*
-    (C-618/10) und EuGH *Kásler* (C-26/13) bei fehlender Fortbestandsfähigkeit des Restvertrags,
-    besonderer Nachteiligkeit der Gesamtnichtigkeit und verfügbarem dispositivem Recht. -/
-theorem art6_1_divergenz_bancoEspanol_vs_kasler :
-    let fall : Art6Sachverhalt := ⟨.ja, some false, some true, some true, some false⟩
-    rechtsfolgeArt6Abs1 .wortlautNationalOffen fall = .offen ∧
-    rechtsfolgeArt6Abs1 .eughBancoEspanolKeinReduktionsrecht fall = .gesamtvertragUnwirksam ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung fall = .ersetzungDurchDispositivesRecht := by
+/-- Art. 6 Abs. 1: Exakte Lesartendivergenz zwischen bloßem Normwortlaut (`wortlautNationalOffen`)
+    und der einheitlichen EuGH-Rechtsprechung (`eughRechtsprechung`: *Banco Español* C-618/10 +
+    *Kásler* C-26/13 & *Dziubak* C-260/18) bei fehlender Fortbestandsfähigkeit des Restvertrags —
+    sowohl für den ausnahmsweisen Ersetzungsfall als auch für die Gesamtnichtigkeit, bei
+    Übereinstimmung im Fall fortbestehenden Restvertrags. -/
+theorem art6_1_wortlaut_vs_eugh_rechtsfolge :
+    let fallErsetzung : Art6Sachverhalt := ⟨.ja, some false, some true, some true, some false⟩
+    let fallNichtigkeit : Art6Sachverhalt := ⟨.ja, some false, some false, some true, some false⟩
+    let fallRestvertrag : Art6Sachverhalt := ⟨.ja, some true, none, none, none⟩
+    rechtsfolgeArt6Abs1 .wortlautNationalOffen fallErsetzung = .offen ∧
+    rechtsfolgeArt6Abs1 .eughRechtsprechung fallErsetzung = .ersetzungDurchDispositivesRecht ∧
+    rechtsfolgeArt6Abs1 .wortlautNationalOffen fallNichtigkeit = .offen ∧
+    rechtsfolgeArt6Abs1 .eughRechtsprechung fallNichtigkeit = .gesamtvertragUnwirksam ∧
+    rechtsfolgeArt6Abs1 .wortlautNationalOffen fallRestvertrag =
+      .klauselUnverbindlichRestvertragBesteht ∧
+    rechtsfolgeArt6Abs1 .eughRechtsprechung fallRestvertrag =
+      .klauselUnverbindlichRestvertragBesteht := by
   decide
 
-/-- Art. 6 Abs. 1 (*Kásler* C-26/13): Widerspricht der belehrte Verbraucher der Ersetzung durch
-    dispositives Recht, tritt auch unter der *Kásler*-Lesart die Gesamtnichtigkeit ein; ebenso bei
-    fehlender besonderer Nachteiligkeit oder fehlender dispositiver Vorschrift. -/
+/-- Art. 6 Abs. 1 (*Kásler* C-26/13 & *Dziubak* C-260/18): Widerspricht der belehrte Verbraucher
+    der Ersetzung durch dispositives Recht, tritt die Gesamtnichtigkeit ein; ebenso bei fehlender
+    besonderer Nachteiligkeit oder fehlender dispositiver Vorschrift. -/
 theorem art6_1_kasler_grenzen_und_verbraucherwiderspruch :
     let basis : Art6Sachverhalt := ⟨.ja, some false, some true, some true, some false⟩
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung
+    rechtsfolgeArt6Abs1 .eughRechtsprechung
       { basis with verbraucherWidersprichtErsetzung := some true } = .gesamtvertragUnwirksam ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung
+    rechtsfolgeArt6Abs1 .eughRechtsprechung
       { basis with gesamtNichtigkeitBesondersNachteilig := some false } = .gesamtvertragUnwirksam ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung
+    rechtsfolgeArt6Abs1 .eughRechtsprechung
       { basis with dispositiveNationaleVorschriftVorhanden := some false } = .gesamtvertragUnwirksam ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung
+    rechtsfolgeArt6Abs1 .eughRechtsprechung
       { basis with verbraucherWidersprichtErsetzung := none } = .offen ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung
+    rechtsfolgeArt6Abs1 .eughRechtsprechung
       { basis with restvertragKannOhneKlauselBestehen := some true } =
         .klauselUnverbindlichRestvertragBesteht := by
   decide
 
-/-- Universeller Satz (EuGH *Banco Español* C-618/10 & *Kásler* C-26/13): Keine der beiden
-    EuGH-Lesarten zu Art. 6 Abs. 1 erlaubt jemals eine gerichtliche geltungserhaltende Reduktion. -/
+/-- Universeller Satz (EuGH *Banco Español* C-618/10, *Kásler* C-26/13 & *Dziubak* C-260/18): Die
+    einheitliche EuGH-Lesart zu Art. 6 Abs. 1 erlaubt niemals eine gerichtliche geltungserhaltende
+    Reduktion. -/
 theorem art6_1_eugh_nie_geltungserhaltende_reduktion (s : Art6Sachverhalt) :
-    rechtsfolgeArt6Abs1 .eughBancoEspanolKeinReduktionsrecht s ≠ .geltungserhaltendeReduktion ∧
-    rechtsfolgeArt6Abs1 .eughKaslerDispositiveErsetzung s ≠ .geltungserhaltendeReduktion := by
+    rechtsfolgeArt6Abs1 .eughRechtsprechung s ≠ .geltungserhaltendeReduktion := by
   unfold rechtsfolgeArt6Abs1
-  constructor
-  · cases s.klauselMissbraeuchlich <;> try simp
-    cases s.restvertragKannOhneKlauselBestehen with
-    | none => simp
-    | some b => cases b <;> simp
-  · cases s.klauselMissbraeuchlich <;> try simp
-    cases s.restvertragKannOhneKlauselBestehen with
-    | none => simp
-    | some b =>
-      cases b
-      · dsimp only
-        split <;> try simp
-        split <;> simp
-      · simp
+  cases s.klauselMissbraeuchlich <;> try simp
+  cases s.restvertragKannOhneKlauselBestehen with
+  | none => simp
+  | some b =>
+    cases b
+    · dsimp only
+      split <;> try simp
+      split <;> simp
+    · simp
 
 /-- EuGH *Bank M.* (C-520/21): Asymmetrie nach Gesamtnichtigkeit — eine zusätzliche
     Nutzungsentschädigung zugunsten der Bank bzw. des Gewerbetreibenden ist unionsrechtlich
@@ -638,13 +687,24 @@ theorem art7_2_und_3_verbandsklage_empfehlung_und_sektor :
     beklagterErfasstArt7Abs3 .verbandVonGewerbetreibenden .reineEinzelfallklausel = .nein := by
   decide
 
-/-- Gerichtliche Amtsprüfung: Trennung zwischen Normwortlaut (`.offen`) und EuGH-Pflicht (`.ja`
-    sobald rechtliche und tatsächliche Grundlagen vorliegen, `.nein` wenn nicht). -/
+/-- Gerichtliche Amtsprüfung und *Pannon*-Nichtanwendung (EuGH *Pannon* C-243/08):
+    1. Trennung zwischen Normwortlaut (`.offen`) und EuGH-Prüfungspflicht von Amts wegen (`.ja`
+       sobald rechtliche und tatsächliche Grundlagen vorliegen, `.nein` wenn nicht, `.offen` bei
+       Unklarheit).
+    2. Trennung zwischen Prüfungspflicht und **Nichtanwendungsfolge**: widerspricht der belehrte
+       Verbraucher der Nichtanwendung ausdrücklich (`some true`), sieht das Gericht von der
+       Nichtanwendung ab (`.nein`); ohne Widerspruch (`some false`) muss es die Klausel unangewendet
+       lassen (`.ja`); ohne Belehrung/Äußerung (`none`) bleibt die Folge `.offen`. -/
 theorem art7_amtspruefung_lesarten :
-    gerichtlicheAmtspruefungPflicht .wortlautOhneAmtspruefung (some true) (some false) = .offen ∧
-    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht (some true) (some false) = .ja ∧
-    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht (some false) (some false) = .nein ∧
-    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht none (some false) = .offen := by
+    gerichtlicheAmtspruefungPflicht .wortlautOhneAmtspruefung (some true) = .offen ∧
+    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht (some true) = .ja ∧
+    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht (some false) = .nein ∧
+    gerichtlicheAmtspruefungPflicht .eughAmtspruefungPflicht none = .offen ∧
+    gerichtlicheNichtanwendungPflicht .wortlautOhneAmtspruefung .ja (some false) = .offen ∧
+    gerichtlicheNichtanwendungPflicht .eughAmtspruefungPflicht .ja (some false) = .ja ∧
+    gerichtlicheNichtanwendungPflicht .eughAmtspruefungPflicht .ja (some true) = .nein ∧
+    gerichtlicheNichtanwendungPflicht .eughAmtspruefungPflicht .ja none = .offen ∧
+    gerichtlicheNichtanwendungPflicht .eughAmtspruefungPflicht .nein (some false) = .nein := by
   decide
 
 /-- Art. 8 und Art. 8a: Zulässigkeit strengerer nationaler Bestimmungen (kumulative Bedingungen)
@@ -749,11 +809,38 @@ theorem art8b_4_und_5_umsatz_informations_asymmetrie_universal :
         verstossSanktionierbarArt8b, vonBool, hge]
     · decide
 
+/-- Art. 8b Abs. 4 vs. Abs. 5 (Nullumsatz-Grenzfall, vgl. analog AI Act Art. 99 Abs. 6/6a /
+    `EU-BEF-046`):
+    Ist ein Jahresumsatz von `0 EUR` in dem bzw. den betreffenden Mitgliedstaat(en) bekannt
+    (`some 0`, z. B. neu gegründeter Gewerbetreibender ohne Vorjahresumsatz im Zielstaat), greift
+    nach dem Wortlaut des Art. 8b Abs. 4 ausschließlich die 4-%-Grenze (`4 % × 0 = 0`) ohne
+    parallele 2-Mio.-EUR-Untergrenze: bereits ein nationaler Höchstbetrag von `0 EUR` erfüllt
+    formal die Zifferngrenze des Abs. 4 (`.ja`, unbeschadet des allgemeinen Abschreckungsgebots
+    des Art. 8b Abs. 1!), während bei **nicht verfügbaren** Umsatzinformationen (`none`, Abs. 5)
+    mindestens `2 000 000 EUR` erforderlich sind. -/
+theorem art8b_null_umsatz_grenzfall :
+    let nullUmsatzBekannt : CpcSanktionsFall :=
+      ⟨true, .umfassendeSanktionen, .ausdruecklichInJedemFallMissbraeuchlich, some 0⟩
+    let umsatzUnbekannt : CpcSanktionsFall :=
+      ⟨true, .umfassendeSanktionen, .ausdruecklichInJedemFallMissbraeuchlich, none⟩
+    erfuelltMindestHoechstbetragArt8b nullUmsatzBekannt 0 = .ja ∧
+    erfuelltMindestHoechstbetragArt8b umsatzUnbekannt 0 = .nein ∧
+    erfuelltMindestHoechstbetragArt8b umsatzUnbekannt 1999999 = .nein ∧
+    erfuelltMindestHoechstbetragArt8b umsatzUnbekannt 2000000 = .ja := by
+  decide
+
 /-- Art. 8b Abs. 6: Beidseitiger Grenzwert der Mitteilungsfrist am 28. November 2021 (`20211128`
     fristgerecht, `20211129` verspätet). -/
 theorem art8b_6_mitteilungsstichtag_grenzwerte :
     mitteilungArt8bFristgerecht 20211128 = true ∧
     mitteilungArt8bFristgerecht 20211129 = false := by
+  decide
+
+/-- Art. 8b i. V. m. externem Art. 7 Abs. 1 UAbs. 2 RL (EU) 2019/2161: Beidseitiger Grenzwert des
+    Anwendungsbeginns am 28. Mai 2022 (`20220527` noch nicht anwendbar, `20220528` anwendbar). -/
+theorem art8b_anwendungsstichtag_grenzwerte :
+    art8bZeitlichAnwendbar 20220527 = false ∧
+    art8bZeitlichAnwendbar 20220528 = true := by
   decide
 
 end EuLawLean.KlauselRL

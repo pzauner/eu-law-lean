@@ -9,20 +9,30 @@ mißbräuchliche Klauseln in Verbraucherverträgen (ABl. L 95 vom 21. 4. 1993, S
 Erstfassung ABl. L 95 vom 21. 4. 1993 (`31993L0013`) ausschließlich für Erwägungsgründe (ErwG 16,
 ErwG 17 und ErwG 20).
 
+Quellenhinweis zur konsolidierten Textfassung (`01993L0013-20220528`):
+In Anhang Nr. 2 Buchst. d enthält die nicht verbindliche konsolidierte DE-Fassung
+`01993L0013-20220528` den OCR- bzw. Druckfehler „Buchstabe 1)“ statt „Buchstabe l)“ (die amtliche
+Erstfassung im ABl. L 95 vom 21. 4. 1993 hat sowohl auf Deutsch als auch auf Französisch korrekt
+„Buchstabe l)“ bzw. „Le point l)“). Das wörtliche Zitat `anhang_2_d` gibt den konsolidierten
+Extrakt unverändert wieder; die Modellierung ordnet Buchst. d sachlich zutreffend Anhang Nr. 1
+Buchst. l zu.
+
 Modelliert:
 * Art. 3 Abs. 1 i. V. m. ErwG 16: Generalklausel der Missbräuchlichkeit (kumulatives
   Zusammenspiel von nicht im Einzelnen ausgehandelter Klausel, Kontrollfähigkeit nach Art. 4
   Abs. 2, Verstoß gegen das Gebot von Treu und Glauben sowie erheblichem und ungerechtfertigtem
   Missverhältnis der vertraglichen Rechte und Pflichten zum Nachteil des Verbrauchers).
 * Art. 5 Satz 1 bis 3 i. V. m. ErwG 11 und ErwG 20:
-  - Satz 1: Transparenzgebot („stets klar und verständlich abgefaßt“), dessen Wortlaut ausdrücklich
-    an **schriftlich niedergelegte** Klauseln anknüpft (im Gegensatz zu Art. 4 Abs. 2 und ErwG 11 /
-    ErwG 20);
+  - Satz 1: Transparenzgebot („stets klar und verständlich abgefaßt“ — nach EuGH Rs. C-26/13
+    *Kásler* im Sinne **materieller Transparenz**, also nicht nur formaler und grammatikalischer,
+    sondern auch wirtschaftlich nachvollziehbarer Verständlichkeit der Klauselfolgen für einen
+    Durchschnittsverbraucher), dessen Wortlaut ausdrücklich an **schriftlich niedergelegte**
+    Klauseln anknüpft (im Gegensatz zu Art. 4 Abs. 2 und ErwG 11 / ErwG 20);
   - Satz 2: *in dubio contra proferentem*-Unklarheitenregel („gilt die für den Verbraucher
     günstigste Auslegung“);
   - Satz 3: ausdrückliche Bereichsausnahme der Unklarheitenregel im Verbandsklageverfahren nach
-    Art. 7 Abs. 2 (mit Lesarten-Gegenüberstellung zur kundenfeindlichsten Auslegung nach EuGH
-    Rs. C-70/03 *Kommission/Spanien*).
+    Art. 7 Abs. 2 (mit Lesarten-Gegenüberstellung zur **objektiven Auslegung** nach EuGH
+    Rs. C-70/03 *Kommission/Spanien* Rn. 16–17).
 * Art. 3 Abs. 3 i. V. m. ErwG 17 und **Anhang Nr. 1 Buchst. a bis q**: strukturierte Abbildung
   sämtlicher 17 Klauseltypen als **als Hinweis dienende und nicht erschöpfende Liste** — mit
   expliziter Einordnungsregel, dass die Nennung im Anhang auf Unionsebene weder automatisch zur
@@ -41,18 +51,19 @@ Modelliert:
     Wertpapier- und Finanzgeschäfte sowie Fremdwährungsgeschäfte, Reiseschecks und internationale
     Postanweisungen in Fremdwährung;
   - Buchst. d: Ausnahme von Nr. 1 Buchst. l für rechtmäßige Preisindexierungsklauseln mit
-    ausdrücklich beschriebenem Preisänderungsmodus (einschließlich Dokumentation des redaktionellen
-    Druckfehlers „Buchstabe 1)“ statt „Buchstabe l)“ in der konsolidierten DE-Fassung
-    `01993L0013-20220528`).
+    ausdrücklich beschriebenem Preisänderungsmodus (zum OCR-Typo „Buchstabe 1)“ in
+    `01993L0013-20220528` siehe oben).
 
 Lesarten:
 * `LesartVerbandsklageAuslegung` zur Rechtsfolge des Art. 5 Satz 3 im Verfahren nach Art. 7 Abs. 2:
   - `LesartVerbandsklageAuslegung.wortlautAusschlussSatz2`: gibt rein den Wortlaut des Art. 5
     Satz 3 wieder („gilt nicht“ — keine positive Auslegungsregel im Normtext selbst).
-  - `LesartVerbandsklageAuslegung.eughKundenfeindlichsteAuslegung`: bildet EuGH Rs. C-70/03
-    (*Kommission/Spanien*) ab, wonach im abstrakten Unterlassungsverfahren nach Art. 7 Abs. 2 die
-    für den Verbraucher ungünstigste (kundenfeindlichste) Auslegung zugrunde zu legen ist, um
-    mehrdeutige Klauseln wirksam untersagen zu können.
+  - `LesartVerbandsklageAuslegung.eughObjektiveAuslegung`: bildet EuGH Rs. C-70/03
+    (*Kommission/Spanien*, Rn. 16–17) ab, wonach Art. 5 Satz 3 verbindlich ist (Rn. 17) und eine
+    **objektive Auslegung** im abstrakten Unterlassungsverfahren nach Art. 7 Abs. 2 es ermöglicht,
+    unverständliche oder mehrdeutige Klauseln häufiger zu untersagen (Rn. 16). Die demgegenüber
+    bekannte Formel der „kundenfeindlichsten Auslegung“ ist deutsche BGH-Doktrin, nicht Formulierung
+    des EuGH.
 
 Nicht modelliert:
 * Einzelfall-Abwägung der materiellen Wertungsbegriffe („Treu und Glauben“, „erhebliches und
@@ -293,7 +304,11 @@ def transparenzgebotArt5Satz1Gilt : Klauselform → Bool
 /-- Prüft, ob das Transparenzgebot des Art. 5 Satz 1 verletzt ist.
     * Bei rein mündlichen Klauseln greift Art. 5 Satz 1 dem Wortlaut nach nicht (`.nein`).
     * Bei schriftlichen Klauseln liegt bei fehlender Klarheit/Verständlichkeit (`some false`) ein
-      Verstoß vor (`.ja`), bei Klarheit (`some true`) kein Verstoß (`.nein`), sonst `.offen`. -/
+      Verstoß vor (`.ja`), bei Klarheit (`some true`) kein Verstoß (`.nein`), sonst `.offen`.
+    * Maßstab der „Klarheit und Verständlichkeit“ ist nach EuGH Rs. C-26/13 (*Kásler*) die
+      **materielle Transparenz** (nicht bloß formale/grammatikalische Verständlichkeit, sondern
+      wirtschaftliche Erfassbarkeit der Folgen durch einen normal informierten, angemessen
+      aufmerksamen und verständigen Durchschnittsverbraucher). -/
 def verstossGegenArt5Satz1 (form : Klauselform) (klarUndVerstaendlich : Option Bool) : Ergebnis :=
   match form with
   | .muendlich => .nein
@@ -309,10 +324,12 @@ inductive LesartVerbandsklageAuslegung where
   /-- Bloßer Wortlaut des Art. 5 Satz 3: schließt die verbrauchergünstigste Auslegung aus, nennt
       aber selbst keine positive Gegenregel. -/
   | wortlautAusschlussSatz2
-  /-- Gefestigte EuGH-Rechtsprechung (Rs. C-70/03 *Kommission/Spanien*): im Verfahren nach Art. 7
-      Abs. 2 ist die für den Verbraucher ungünstigste (kundenfeindlichste) Auslegung maßgeblich,
-      damit mehrdeutige Klauseln wirksam untersagt werden können. -/
-  | eughKundenfeindlichsteAuslegung
+  /-- Gefestigte EuGH-Rechtsprechung (Rs. C-70/03 *Kommission/Spanien*, Rn. 16–17): Art. 5 Satz 3
+      ist verbindlich (Rn. 17); im abstrakten Unterlassungsverfahren nach Art. 7 Abs. 2 ermöglicht
+      eine **objektive Auslegung**, unverständliche oder mehrdeutige Klauseln häufiger zu
+      untersagen (Rn. 16). (Die Formel „kundenfeindlichste Auslegung“ entstammt demgegenüber der
+      deutschen BGH-Rechtsprechung, nicht dem EuGH.) -/
+  | eughObjektiveAuslegung
 deriving DecidableEq, Repr
 
 /-- Ergebnis der Auslegungsregel nach Art. 5 Satz 2 und 3. -/
@@ -325,9 +342,10 @@ inductive AuslegungsregelErgebnis where
   /-- Art. 5 Satz 3 (reiner Wortlaut): Unklarheitenregel des Satzes 2 gilt im Verfahren nach
       Art. 7 Abs. 2 nicht. -/
   | satz2AusgeschlossenArt5Satz3
-  /-- Art. 5 Satz 3 i. V. m. EuGH Rs. C-70/03 (*Kommission/Spanien*): Im Verbandsklageverfahren
-      gilt die kundenfeindlichste Auslegung. -/
-  | kundenfeindlichsteAuslegungArt7Abs2
+  /-- Art. 5 Satz 3 i. V. m. EuGH Rs. C-70/03 (*Kommission/Spanien*, Rn. 16–17): Im
+      Verbandsklageverfahren gilt eine **objektive Auslegung**, die eine häufigere Untersagung
+      unverständlicher oder mehrdeutiger Klauseln ermöglicht. -/
+  | objektiveAuslegungArt7Abs2
 deriving DecidableEq, Repr
 
 /-- Art. 5 Satz 2 und 3: Bestimmung der geltenden Auslegungsregel bei mehrdeutigen Klauseln in
@@ -342,7 +360,7 @@ def auslegungsregelArt5 (l : LesartVerbandsklageAuslegung) (verfahren : Verfahre
     | .verbandsklageArt7Abs2 =>
       match l with
       | .wortlautAusschlussSatz2 => .satz2AusgeschlossenArt5Satz3
-      | .eughKundenfeindlichsteAuslegung => .kundenfeindlichsteAuslegungArt7Abs2
+      | .eughObjektiveAuslegung => .objektiveAuslegungArt7Abs2
 
 /-! ## 3. Indikative Klauselliste (Anhang Nr. 1 Buchst. a bis q) und Ausnahmen (Anhang Nr. 2 Buchst. a bis d) -/
 
@@ -629,17 +647,19 @@ theorem art3_3_anhang_indikativ_nicht_zwingend_und_nicht_abschliessend :
 /-- Art. 5 Satz 2 vs. Satz 3: Verfahrensabhängige Umkehr der Auslegungsregel für **dieselbe**
     mehrdeutige Klausel — im Individualverfahren gilt die verbrauchergünstigste Auslegung
     (Satz 2), im Verbandsklageverfahren nach Art. 7 Abs. 2 gilt Satz 2 ausdrücklich **nicht**
-    (Satz 3) bzw. nach EuGH Rs. C-70/03 (*Kommission/Spanien*) die kundenfeindlichste Auslegung. -/
+    (Satz 3) bzw. nach EuGH Rs. C-70/03 (*Kommission/Spanien*, Rn. 16–17) eine **objektive
+    Auslegung**, die es ermöglicht, unverständliche oder mehrdeutige Klauseln häufiger zu
+    untersagen. -/
 theorem art5_satz2_vs_satz3_verfahrenswechsel :
-    auslegungsregelArt5 .eughKundenfeindlichsteAuslegung .individualverfahren true =
+    auslegungsregelArt5 .eughObjektiveAuslegung .individualverfahren true =
       .guenstigsteAuslegungFuerVerbraucher ∧
-    auslegungsregelArt5 .eughKundenfeindlichsteAuslegung .verbandsklageArt7Abs2 true =
-      .kundenfeindlichsteAuslegungArt7Abs2 ∧
+    auslegungsregelArt5 .eughObjektiveAuslegung .verbandsklageArt7Abs2 true =
+      .objektiveAuslegungArt7Abs2 ∧
     auslegungsregelArt5 .wortlautAusschlussSatz2 .verbandsklageArt7Abs2 true =
       .satz2AusgeschlossenArt5Satz3 ∧
-    auslegungsregelArt5 .eughKundenfeindlichsteAuslegung .individualverfahren false =
+    auslegungsregelArt5 .eughObjektiveAuslegung .individualverfahren false =
       .keineZweifel ∧
-    auslegungsregelArt5 .eughKundenfeindlichsteAuslegung .verbandsklageArt7Abs2 false =
+    auslegungsregelArt5 .eughObjektiveAuslegung .verbandsklageArt7Abs2 false =
       .keineZweifel := by
   decide
 
