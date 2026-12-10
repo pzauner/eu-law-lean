@@ -1,0 +1,760 @@
+2012R1215 — DE — 26.02.2015 — 001.003
+Dieser Text dient lediglich zu Informationszwecken und hat keine Rechtswirkung. Die EU-Organe übernehmen keine Haftung für seinen Inhalt. Verbindliche Fassungen der betreffenden Rechtsakte einschließlich ihrer Präambeln sind nur die im Amtsblatt der Europäischen Union veröffentlichten und auf EUR-Lex verfügbaren Texte. Diese amtlichen Texte sind über die Links in diesem Dokument unmittelbar zugänglich
+VERORDNUNG (EU) Nr. 1215/2012 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 12. Dezember 2012
+über die gerichtliche Zuständigkeit und die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen
+(Neufassung)
+(ABl. L 351 vom 20.12.2012, S. 1)
+Geändert durch:
+Amtsblatt
+Nr.
+Seite
+Datum
+VERORDNUNG (EU) Nr. 542/2014 DES EUROPÄISCHEN PARLAMENTS UND DES RATES vom 15. Mai 2014
+L 163
+1
+29.5.2014
+DELEGIERTE VERORDNUNG (EU) 2015/281 DER KOMMISSION vom 26. November 2014
+L 54
+1
+25.2.2015
+Berichtigt durch:
+Berichtigung, ABl. L 264 vom 30.9.2016, S. 43 (Nr. 1215/2012)
+VERORDNUNG (EU) Nr. 1215/2012 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 12. Dezember 2012
+über die gerichtliche Zuständigkeit und die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen
+(Neufassung)
+KAPITEL I
+ANWENDUNGSBEREICH UND BEGRIFFSBESTIMMUNGEN
+Artikel 1
+(1) Diese Verordnung ist in Zivil- und Handelssachen anzuwenden, ohne dass es auf die Art der Gerichtsbarkeit ankommt. Sie gilt insbesondere nicht für Steuer- und Zollsachen sowie verwaltungsrechtliche Angelegenheiten oder die Haftung des Staates für Handlungen oder Unterlassungen im Rahmen der Ausübung hoheitlicher Rechte (acta iure imperii).
+(2) Sie ist nicht anzuwenden auf:
+a) den Personenstand, die Rechts- und Handlungsfähigkeit sowie die gesetzliche Vertretung von natürlichen Personen, die ehelichen Güterstände oder Güterstände aufgrund von Verhältnissen, die nach dem auf diese Verhältnisse anzuwendenden Recht mit der Ehe vergleichbare Wirkungen entfalten,
+b) Konkurse, Vergleiche und ähnliche Verfahren,
+c) die soziale Sicherheit,
+d) die Schiedsgerichtsbarkeit,
+e) Unterhaltspflichten, die auf einem Familien-, Verwandtschafts- oder eherechtlichen Verhältnis oder auf Schwägerschaft beruhen,
+f) das Gebiet des Testaments- und Erbrechts, einschließlich Unterhaltspflichten, die mit dem Tod entstehen.
+Artikel 2
+Für die Zwecke dieser Verordnung bezeichnet der Ausdruck
+a) „Entscheidung“ jede von einem Gericht eines Mitgliedstaats erlassene Entscheidung ohne Rücksicht auf ihre Bezeichnung wie Urteil, Beschluss, Zahlungsbefehl oder Vollstreckungsbescheid, einschließlich des Kostenfestsetzungsbeschlusses eines Gerichtsbediensteten.
+Für die Zwecke von Kapitel III umfasst der Ausdruck „Entscheidung“ auch einstweilige Maßnahmen einschließlich Sicherungsmaßnahmen, die von einem nach dieser Verordnung in der Hauptsache zuständigen Gericht angeordnet wurden. Hierzu gehören keine einstweiligen Maßnahmen einschließlich Sicherungsmaßnahmen, die von einem solchen Gericht angeordnet wurden, ohne dass der Beklagte vorgeladen wurde, es sei denn, die Entscheidung, welche die Maßnahme enthält, wird ihm vor der Vollstreckung zugestellt;
+b) „gerichtlicher Vergleich“ einen Vergleich, der von einem Gericht eines Mitgliedstaats gebilligt oder vor einem Gericht eines Mitgliedstaats im Laufe eines Verfahrens geschlossen worden ist;
+c) „öffentliche Urkunde“ ein Schriftstück, das als öffentliche Urkunde im Ursprungsmitgliedstaat förmlich errichtet oder eingetragen worden ist und dessen Beweiskraft
+i) sich auf die Unterschrift und den Inhalt der öffentlichen Urkunde bezieht und
+ii) durch eine Behörde oder eine andere hierzu ermächtigte Stelle festgestellt worden ist;
+d) „Ursprungsmitgliedstaat“ den Mitgliedstaat, in dem die Entscheidung ergangen, der gerichtliche Vergleich gebilligt oder geschlossen oder die öffentliche Urkunde förmlich errichtet oder eingetragen worden ist;
+e) „ersuchter Mitgliedstaat“ den Mitgliedstaat, in dem die Anerkennung der Entscheidung geltend gemacht oder die Vollstreckung der Entscheidung, des gerichtlichen Vergleichs oder der öffentlichen Urkunde beantragt wird;
+f) „Ursprungsgericht“ das Gericht, das die Entscheidung erlassen hat, deren Anerkennung geltend gemacht oder deren Vollstreckung beantragt wird.
+Artikel 3
+Für die Zwecke dieser Verordnung umfasst der Begriff „Gericht“ die folgenden Behörden, soweit und sofern sie für eine in den Anwendungsbereich dieser Verordnung fallende Angelegenheit zuständig sind:
+a) in Ungarn, bei summarischen Mahnverfahren (fizetési meghagyásos eljárás), den Notar (közjegyző),
+b) in Schweden, bei summarischen Mahnverfahren (betalningsföreläggande) und Beistandsverfahren (handräckning), das Amt für Beitreibung (Kronofogdemyndigheten).
+KAPITEL II
+ZUSTÄNDIGKEIT
+ABSCHNITT 1
+Allgemeine Bestimmungen
+Artikel 4
+(1) Vorbehaltlich der Vorschriften dieser Verordnung sind Personen, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats haben, ohne Rücksicht auf ihre Staatsangehörigkeit vor den Gerichten dieses Mitgliedstaats zu verklagen.
+(2) Auf Personen, die nicht dem Mitgliedstaat, in dem sie ihren Wohnsitz haben, angehören, sind die für Staatsangehörige dieses Mitgliedstaats maßgebenden Zuständigkeitsvorschriften anzuwenden.
+Artikel 5
+(1) Personen, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats haben, können vor den Gerichten eines anderen Mitgliedstaats nur gemäß den Vorschriften der Abschnitte 2 bis 7 dieses Kapitels verklagt werden.
+(2) Gegen die in Absatz 1 genannten Personen können insbesondere nicht die innerstaatlichen Zuständigkeitsvorschriften, welche die Mitgliedstaaten der Kommission gemäß Artikel 76 Absatz 1 Buchstabe a notifizieren, geltend gemacht werden.
+Artikel 6
+(1) Hat der Beklagte keinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats, so bestimmt sich vorbehaltlich des Artikels 18 Absatz 1, des Artikels 21 Absatz 2 und der Artikel 24 und 25 die Zuständigkeit der Gerichte eines jeden Mitgliedstaats nach dessen eigenem Recht.
+(2) Gegenüber einem Beklagten, der keinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, kann sich unabhängig von ihrer Staatsangehörigkeit jede Person, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, in diesem Mitgliedstaat auf die dort geltenden Zuständigkeitsvorschriften, insbesondere auf diejenigen, welche die Mitgliedstaaten der Kommission gemäß Artikel 76 Absatz 1 Buchstabe a notifizieren, wie ein Staatsangehöriger dieses Mitgliedstaats berufen.
+ABSCHNITT 2
+Besondere Zuständigkeiten
+Artikel 7
+Eine Person, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, kann in einem anderen Mitgliedstaat verklagt werden:
+1.
+a) wenn ein Vertrag oder Ansprüche aus einem Vertrag den Gegenstand des Verfahrens bilden, vor dem Gericht des Ortes, an dem die Verpflichtung erfüllt worden ist oder zu erfüllen wäre;
+b) im Sinne dieser Vorschrift — und sofern nichts anderes vereinbart worden ist — ist der Erfüllungsort der Verpflichtung
+— für den Verkauf beweglicher Sachen der Ort in einem Mitgliedstaat, an dem sie nach dem Vertrag geliefert worden sind oder hätten geliefert werden müssen;
+— für die Erbringung von Dienstleistungen der Ort in einem Mitgliedstaat, an dem sie nach dem Vertrag erbracht worden sind oder hätten erbracht werden müssen;
+c) ist Buchstabe b nicht anwendbar, so gilt Buchstabe a;
+2. wenn eine unerlaubte Handlung oder eine Handlung, die einer unerlaubten Handlung gleichgestellt ist, oder wenn Ansprüche aus einer solchen Handlung den Gegenstand des Verfahrens bilden, vor dem Gericht des Ortes, an dem das schädigende Ereignis eingetreten ist oder einzutreten droht;
+3. wenn es sich um eine Klage auf Schadenersatz oder auf Wiederherstellung des früheren Zustands handelt, die auf eine mit Strafe bedrohte Handlung gestützt wird, vor dem Strafgericht, bei dem die öffentliche Klage erhoben ist, soweit dieses Gericht nach seinem Recht über zivilrechtliche Ansprüche erkennen kann;
+4. wenn es sich um einen auf Eigentum gestützten zivilrechtlichen Anspruch zur Wiedererlangung eines Kulturguts im Sinne des Artikels 1 Nummer 1 der Richtlinie 93/7/EWG handelt, der von der Person geltend gemacht wurde, die das Recht auf Wiedererlangung eines solchen Gutes für sich in Anspruch nimmt, vor dem Gericht des Ortes, an dem sich das Kulturgut zum Zeitpunkt der Anrufung des Gerichts befindet;
+5. wenn es sich um Streitigkeiten aus dem Betrieb einer Zweigniederlassung, einer Agentur oder einer sonstigen Niederlassung handelt, vor dem Gericht des Ortes, an dem sich diese befindet;
+6. wenn es sich um eine Klage gegen einen Begründer, Trustee oder Begünstigten eines Trust handelt, der aufgrund eines Gesetzes oder durch schriftlich vorgenommenes oder schriftlich bestätigtes Rechtsgeschäft errichtet worden ist, vor den Gerichten des Mitgliedstaats, in dessen Hoheitsgebiet der Trust seinen Sitz hat;
+7. wenn es sich um eine Streitigkeit wegen der Zahlung von Berge- und Hilfslohn handelt, der für Bergungs- oder Hilfeleistungsarbeiten gefordert wird, die zugunsten einer Ladung oder einer Frachtforderung erbracht worden sind, vor dem Gericht, in dessen Zuständigkeitsbereich diese Ladung oder die entsprechende Frachtforderung
+a) mit Arrest belegt worden ist, um die Zahlung zu gewährleisten, oder
+b) mit Arrest hätte belegt werden können, jedoch dafür eine Bürgschaft oder eine andere Sicherheit geleistet worden ist;
+diese Vorschrift ist nur anzuwenden, wenn behauptet wird, dass der Beklagte Rechte an der Ladung oder an der Frachtforderung hat oder zur Zeit der Bergungs- oder Hilfeleistungsarbeiten hatte.
+Artikel 8
+Eine Person, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, kann auch verklagt werden:
+1. wenn mehrere Personen zusammen verklagt werden, vor dem Gericht des Ortes, an dem einer der Beklagten seinen Wohnsitz hat, sofern zwischen den Klagen eine so enge Beziehung gegeben ist, dass eine gemeinsame Verhandlung und Entscheidung geboten erscheint, um zu vermeiden, dass in getrennten Verfahren widersprechende Entscheidungen ergehen könnten;
+2. wenn es sich um eine Klage auf Gewährleistung oder um eine Interventionsklage handelt, vor dem Gericht des Hauptprozesses, es sei denn, dass die Klage nur erhoben worden ist, um diese Person dem für sie zuständigen Gericht zu entziehen;
+3. wenn es sich um eine Widerklage handelt, die auf denselben Vertrag oder Sachverhalt wie die Klage selbst gestützt wird, vor dem Gericht, bei dem die Klage selbst anhängig ist;
+4. wenn ein Vertrag oder Ansprüche aus einem Vertrag den Gegenstand des Verfahrens bilden und die Klage mit einer Klage wegen dinglicher Rechte an unbeweglichen Sachen gegen denselben Beklagten verbunden werden kann, vor dem Gericht des Mitgliedstaats, in dessen Hoheitsgebiet die unbewegliche Sache belegen ist.
+Artikel 9
+Ist ein Gericht eines Mitgliedstaats nach dieser Verordnung zur Entscheidung in Verfahren wegen einer Haftpflicht aufgrund der Verwendung oder des Betriebs eines Schiffes zuständig, so entscheidet dieses oder ein anderes an seiner Stelle durch das Recht dieses Mitgliedstaats bestimmtes Gericht auch über Klagen auf Beschränkung dieser Haftung.
+ABSCHNITT 3
+Zuständigkeit für Versicherungssachen
+Artikel 10
+Für Klagen in Versicherungssachen bestimmt sich die Zuständigkeit unbeschadet des Artikels 6 und des Artikels 7 Nummer 5 nach diesem Abschnitt.
+Artikel 11
+(1) Ein Versicherer, der seinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, kann verklagt werden:
+a) vor den Gerichten des Mitgliedstaats, in dem er seinen Wohnsitz hat,
+b) in einem anderen Mitgliedstaat bei Klagen des Versicherungsnehmers, des Versicherten oder des Begünstigten vor dem Gericht des Ortes, an dem der Kläger seinen Wohnsitz hat, oder
+c) falls es sich um einen Mitversicherer handelt, vor dem Gericht eines Mitgliedstaats, bei dem der federführende Versicherer verklagt wird.
+(2) Hat der Versicherer im Hoheitsgebiet eines Mitgliedstaats keinen Wohnsitz, besitzt er aber in einem Mitgliedstaat eine Zweigniederlassung, Agentur oder sonstige Niederlassung, so wird er für Streitigkeiten aus ihrem Betrieb so behandelt, wie wenn er seinen Wohnsitz im Hoheitsgebiet dieses Mitgliedstaats hätte.
+Artikel 12
+Bei der Haftpflichtversicherung oder bei der Versicherung von unbeweglichen Sachen kann der Versicherer außerdem vor dem Gericht des Ortes, an dem das schädigende Ereignis eingetreten ist, verklagt werden. Das Gleiche gilt, wenn sowohl bewegliche als auch unbewegliche Sachen in ein und demselben Versicherungsvertrag versichert und von demselben Schadensfall betroffen sind.
+Artikel 13
+(1) Bei der Haftpflichtversicherung kann der Versicherer auch vor das Gericht, bei dem die Klage des Geschädigten gegen den Versicherten anhängig ist, geladen werden, sofern dies nach dem Recht des angerufenen Gerichts zulässig ist.
+(2) Auf eine Klage, die der Geschädigte unmittelbar gegen den Versicherer erhebt, sind die Artikel 10, 11 und 12 anzuwenden, sofern eine solche unmittelbare Klage zulässig ist.
+(3) Sieht das für die unmittelbare Klage maßgebliche Recht die Streitverkündung gegen den Versicherungsnehmer oder den Versicherten vor, so ist dasselbe Gericht auch für diese Personen zuständig.
+Artikel 14
+(1) Vorbehaltlich der Bestimmungen des Artikels 13 Absatz 3 kann der Versicherer nur vor den Gerichten des Mitgliedstaats klagen, in dessen Hoheitsgebiet der Beklagte seinen Wohnsitz hat, ohne Rücksicht darauf, ob dieser Versicherungsnehmer, Versicherter oder Begünstigter ist.
+(2) Die Vorschriften dieses Abschnitts lassen das Recht unberührt, eine Widerklage vor dem Gericht zu erheben, bei dem die Klage selbst gemäß den Bestimmungen dieses Abschnitts anhängig ist.
+Artikel 15
+Von den Vorschriften dieses Abschnitts kann im Wege der Vereinbarung nur abgewichen werden,
+1. wenn die Vereinbarung nach der Entstehung der Streitigkeit getroffen wird,
+2. wenn sie dem Versicherungsnehmer, Versicherten oder Begünstigten die Befugnis einräumt, andere als die in diesem Abschnitt angeführten Gerichte anzurufen,
+3. wenn sie zwischen einem Versicherungsnehmer und einem Versicherer, die zum Zeitpunkt des Vertragsabschlusses ihren Wohnsitz oder gewöhnlichen Aufenthalt in demselben Mitgliedstaat haben, getroffen ist, um die Zuständigkeit der Gerichte dieses Mitgliedstaats auch für den Fall zu begründen, dass das schädigende Ereignis im Ausland eintritt, es sei denn, dass eine solche Vereinbarung nach dem Recht dieses Mitgliedstaats nicht zulässig ist,
+4. wenn sie von einem Versicherungsnehmer geschlossen ist, der seinen Wohnsitz nicht in einem Mitgliedstaat hat, ausgenommen soweit sie eine Versicherung, zu deren Abschluss eine gesetzliche Verpflichtung besteht, oder die Versicherung von unbeweglichen Sachen in einem Mitgliedstaat betrifft, oder
+5. wenn sie einen Versicherungsvertrag betrifft, soweit dieser eines oder mehrere der in Artikel 16 aufgeführten Risiken deckt.
+Artikel 16
+Die in Artikel 15 Nummer 5 erwähnten Risiken sind die folgenden:
+1. sämtliche Schäden
+a) an Seeschiffen, Anlagen vor der Küste und auf hoher See oder Luftfahrzeugen aus Gefahren, die mit ihrer Verwendung zu gewerblichen Zwecken verbunden sind,
+b) an Transportgütern, ausgenommen Reisegepäck der Passagiere, wenn diese Güter ausschließlich oder zum Teil mit diesen Schiffen oder Luftfahrzeugen befördert werden;
+2. Haftpflicht aller Art mit Ausnahme der Haftung für Personenschäden an Passagieren oder Schäden an deren Reisegepäck,
+a) aus der Verwendung oder dem Betrieb von Seeschiffen, Anlagen oder Luftfahrzeugen gemäß Nummer 1 Buchstabe a, es sei denn, dass — was die letztgenannten betrifft — nach den Rechtsvorschriften des Mitgliedstaats, in dem das Luftfahrzeug eingetragen ist, Gerichtsstandsvereinbarungen für die Versicherung solcher Risiken untersagt sind,
+b) für Schäden, die durch Transportgüter während einer Beförderung im Sinne von Nummer 1 Buchstabe b verursacht werden;
+3. finanzielle Verluste im Zusammenhang mit der Verwendung oder dem Betrieb von Seeschiffen, Anlagen oder Luftfahrzeugen gemäß Nummer 1 Buchstabe a, insbesondere Fracht- oder Charterverlust;
+4. irgendein zusätzliches Risiko, das mit einem der unter den Nummern 1 bis 3 genannten Risiken in Zusammenhang steht;
+5. unbeschadet der Nummern 1 bis 4 alle „Großrisiken“ entsprechend der Begriffsbestimmung in der Richtlinie 2009/138/EG des Europäischen Parlaments und des Rates vom 25. November 2009 betreffend die Aufnahme und Ausübung der Versicherungs- und der Rückversicherungstätigkeit (Solvabilität II) (
+1
+).
+ABSCHNITT 4
+Zuständigkeit bei Verbrauchersachen
+Artikel 17
+(1) Bilden ein Vertrag oder Ansprüche aus einem Vertrag, den eine Person, der Verbraucher, zu einem Zweck geschlossen hat, der nicht der beruflichen oder gewerblichen Tätigkeit dieser Person zugerechnet werden kann, den Gegenstand des Verfahrens, so bestimmt sich die Zuständigkeit unbeschadet des Artikels 6 und des Artikels 7 Nummer 5 nach diesem Abschnitt,
+a) wenn es sich um den Kauf beweglicher Sachen auf Teilzahlung handelt,
+b) wenn es sich um ein in Raten zurückzuzahlendes Darlehen oder ein anderes Kreditgeschäft handelt, das zur Finanzierung eines Kaufs derartiger Sachen bestimmt ist, oder
+c) in allen anderen Fällen, wenn der andere Vertragspartner in dem Mitgliedstaat, in dessen Hoheitsgebiet der Verbraucher seinen Wohnsitz hat, eine berufliche oder gewerbliche Tätigkeit ausübt oder eine solche auf irgendeinem Wege auf diesen Mitgliedstaat oder auf mehrere Staaten, einschließlich dieses Mitgliedstaats, ausrichtet und der Vertrag in den Bereich dieser Tätigkeit fällt.
+(2) Hat der Vertragspartner des Verbrauchers im Hoheitsgebiet eines Mitgliedstaats keinen Wohnsitz, besitzt er aber in einem Mitgliedstaat eine Zweigniederlassung, Agentur oder sonstige Niederlassung, so wird er für Streitigkeiten aus ihrem Betrieb so behandelt, wie wenn er seinen Wohnsitz im Hoheitsgebiet dieses Mitgliedstaats hätte.
+(3) Dieser Abschnitt ist nicht auf Beförderungsverträge mit Ausnahme von Reiseverträgen, die für einen Pauschalpreis kombinierte Beförderungs- und Unterbringungsleistungen vorsehen, anzuwenden.
+Artikel 18
+(1) Die Klage eines Verbrauchers gegen den anderen Vertragspartner kann entweder vor den Gerichten des Mitgliedstaats erhoben werden, in dessen Hoheitsgebiet dieser Vertragspartner seinen Wohnsitz hat, oder ohne Rücksicht auf den Wohnsitz des anderen Vertragspartners vor dem Gericht des Ortes, an dem der Verbraucher seinen Wohnsitz hat.
+(2) Die Klage des anderen Vertragspartners gegen den Verbraucher kann nur vor den Gerichten des Mitgliedstaats erhoben werden, in dessen Hoheitsgebiet der Verbraucher seinen Wohnsitz hat.
+(3) Die Vorschriften dieses Artikels lassen das Recht unberührt, eine Widerklage vor dem Gericht zu erheben, bei dem die Klage selbst gemäß den Bestimmungen dieses Abschnitts anhängig ist.
+Artikel 19
+Von den Vorschriften dieses Abschnitts kann im Wege der Vereinbarung nur abgewichen werden,
+1. wenn die Vereinbarung nach der Entstehung der Streitigkeit getroffen wird,
+2. wenn sie dem Verbraucher die Befugnis einräumt, andere als die in diesem Abschnitt angeführten Gerichte anzurufen, oder
+3. wenn sie zwischen einem Verbraucher und seinem Vertragspartner, die zum Zeitpunkt des Vertragsabschlusses ihren Wohnsitz oder gewöhnlichen Aufenthalt in demselben Mitgliedstaat haben, getroffen ist und die Zuständigkeit der Gerichte dieses Mitgliedstaats begründet, es sei denn, dass eine solche Vereinbarung nach dem Recht dieses Mitgliedstaats nicht zulässig ist.
+ABSCHNITT 5
+Zuständigkeit für individuelle Arbeitsverträge
+Artikel 20
+(1) Bilden ein individueller Arbeitsvertrag oder Ansprüche aus einem individuellen Arbeitsvertrag den Gegenstand des Verfahrens, so bestimmt sich die Zuständigkeit unbeschadet des Artikels 6, des Artikels 7 Nummer 5 und, wenn die Klage gegen den Arbeitgeber erhoben wurde, des Artikels 8 Nummer 1 nach diesem Abschnitt.
+(2) Hat der Arbeitgeber, mit dem der Arbeitnehmer einen individuellen Arbeitsvertrag geschlossen hat, im Hoheitsgebiet eines Mitgliedstaats keinen Wohnsitz, besitzt er aber in einem Mitgliedstaat eine Zweigniederlassung, Agentur oder sonstige Niederlassung, so wird er für Streitigkeiten aus ihrem Betrieb so behandelt, wie wenn er seinen Wohnsitz im Hoheitsgebiet dieses Mitgliedstaats hätte.
+Artikel 21
+(1) Ein Arbeitgeber, der seinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, kann verklagt werden:
+a) vor den Gerichten des Mitgliedstaats, in dem er seinen Wohnsitz hat, oder
+b) in einem anderen Mitgliedstaat
+i) vor dem Gericht des Ortes, an dem oder von dem aus der Arbeitnehmer gewöhnlich seine Arbeit verrichtet oder zuletzt gewöhnlich verrichtet hat, oder
+ii) wenn der Arbeitnehmer seine Arbeit gewöhnlich nicht in ein und demselben Staat verrichtet oder verrichtet hat, vor dem Gericht des Ortes, an dem sich die Niederlassung, die den Arbeitnehmer eingestellt hat, befindet oder befand.
+(2) Ein Arbeitgeber, der seinen Wohnsitz nicht im Hoheitsgebiet eines Mitgliedstaats hat, kann vor dem Gericht eines Mitgliedstaats gemäß Absatz 1 Buchstabe b verklagt werden.
+Artikel 22
+(1) Die Klage des Arbeitgebers kann nur vor den Gerichten des Mitgliedstaats erhoben werden, in dessen Hoheitsgebiet der Arbeitnehmer seinen Wohnsitz hat.
+(2) Die Vorschriften dieses Abschnitts lassen das Recht unberührt, eine Widerklage vor dem Gericht zu erheben, bei dem die Klage selbst gemäß den Bestimmungen dieses Abschnitts anhängig ist.
+Artikel 23
+Von den Vorschriften dieses Abschnitts kann im Wege der Vereinbarung nur abgewichen werden,
+1. wenn die Vereinbarung nach der Entstehung der Streitigkeit getroffen wird oder
+2. wenn sie dem Arbeitnehmer die Befugnis einräumt, andere als die in diesem Abschnitt angeführten Gerichte anzurufen.
+ABSCHNITT 6
+Ausschließliche Zuständigkeiten
+Artikel 24
+Ohne Rücksicht auf den Wohnsitz der Parteien sind folgende Gerichte eines Mitgliedstaats ausschließlich zuständig:
+1. für Verfahren, welche dingliche Rechte an unbeweglichen Sachen sowie die Miete oder Pacht von unbeweglichen Sachen zum Gegenstand haben, die Gerichte des Mitgliedstaats, in dem die unbewegliche Sache belegen ist.
+Jedoch sind für Verfahren betreffend die Miete oder Pacht unbeweglicher Sachen zum vorübergehenden privaten Gebrauch für höchstens sechs aufeinander folgende Monate auch die Gerichte des Mitgliedstaats zuständig, in dem der Beklagte seinen Wohnsitz hat, sofern es sich bei dem Mieter oder Pächter um eine natürliche Person handelt und der Eigentümer sowie der Mieter oder Pächter ihren Wohnsitz in demselben Mitgliedstaat haben;
+2. für Verfahren, welche die Gültigkeit, die Nichtigkeit oder die Auflösung einer Gesellschaft oder juristischen Person oder die Gültigkeit der Beschlüsse ihrer Organe zum Gegenstand haben, die Gerichte des Mitgliedstaats, in dessen Hoheitsgebiet die Gesellschaft oder juristische Person ihren Sitz hat. Bei der Entscheidung darüber, wo der Sitz sich befindet, wendet das Gericht die Vorschriften seines Internationalen Privatrechts an;
+3. für Verfahren, welche die Gültigkeit von Eintragungen in öffentliche Register zum Gegenstand haben, die Gerichte des Mitgliedstaats, in dessen Hoheitsgebiet die Register geführt werden;
+4. für Verfahren, welche die Eintragung oder die Gültigkeit von Patenten, Marken, Mustern und Modellen sowie ähnlicher Rechte, die einer Hinterlegung oder Registrierung bedürfen, zum Gegenstand haben, unabhängig davon, ob die Frage im Wege der Klage oder der Einrede aufgeworfen wird, die Gerichte des Mitgliedstaats, in dessen Hoheitsgebiet die Hinterlegung oder Registrierung beantragt oder vorgenommen worden ist oder aufgrund eines Unionsrechtsakts oder eines zwischenstaatlichen Übereinkommens als vorgenommen gilt.
+Unbeschadet der Zuständigkeit des Europäischen Patentamts nach dem am 5. Oktober 1973 in München unterzeichneten Übereinkommen über die Erteilung europäischer Patente sind die Gerichte eines jeden Mitgliedstaats für alle Verfahren ausschließlich zuständig, welche die Erteilung oder die Gültigkeit eines europäischen Patents zum Gegenstand haben, das für diesen Mitgliedstaat erteilt wurde;
+5. für Verfahren, welche die Zwangsvollstreckung aus Entscheidungen zum Gegenstand haben, die Gerichte des Mitgliedstaats, in dessen Hoheitsgebiet die Zwangsvollstreckung durchgeführt werden soll oder durchgeführt worden ist.
+ABSCHNITT 7
+Vereinbarung über die Zuständigkeit
+Artikel 25
+(1) Haben die Parteien unabhängig von ihrem Wohnsitz vereinbart, dass ein Gericht oder die Gerichte eines Mitgliedstaats über eine bereits entstandene Rechtsstreitigkeit oder über eine künftige aus einem bestimmten Rechtsverhältnis entspringende Rechtsstreitigkeit entscheiden sollen, so sind dieses Gericht oder die Gerichte dieses Mitgliedstaats zuständig, es sei denn, die Vereinbarung ist nach dem Recht dieses Mitgliedstaats materiell ungültig. Dieses Gericht oder die Gerichte dieses Mitgliedstaats sind ausschließlich zuständig, sofern die Parteien nichts anderes vereinbart haben. Die Gerichtsstandsvereinbarung muss geschlossen werden:
+a) schriftlich oder mündlich mit schriftlicher Bestätigung,
+b) in einer Form, welche den Gepflogenheiten entspricht, die zwischen den Parteien entstanden sind, oder
+c) im internationalen Handel in einer Form, die einem Handelsbrauch entspricht, den die Parteien kannten oder kennen mussten und den Parteien von Verträgen dieser Art in dem betreffenden Geschäftszweig allgemein kennen und regelmäßig beachten.
+(2) Elektronische Übermittlungen, die eine dauerhafte Aufzeichnung der Vereinbarung ermöglichen, sind der Schriftform gleichgestellt.
+(3) Ist in schriftlich niedergelegten Trust-Bedingungen bestimmt, dass über Klagen gegen einen Begründer, Trustee oder Begünstigten eines Trust ein Gericht oder die Gerichte eines Mitgliedstaats entscheiden sollen, so ist dieses Gericht oder sind diese Gerichte ausschließlich zuständig, wenn es sich um Beziehungen zwischen diesen Personen oder ihre Rechte oder Pflichten im Rahmen des Trust handelt.
+(4) Gerichtsstandsvereinbarungen und entsprechende Bestimmungen in Trust-Bedingungen haben keine rechtliche Wirkung, wenn sie den Vorschriften der Artikel 15, 19 oder 23 zuwiderlaufen oder wenn die Gerichte, deren Zuständigkeit abbedungen wird, aufgrund des Artikels 24 ausschließlich zuständig sind.
+(5) Eine Gerichtsstandsvereinbarung, die Teil eines Vertrags ist, ist als eine von den übrigen Vertragsbestimmungen unabhängige Vereinbarung zu behandeln.
+Die Gültigkeit der Gerichtsstandsvereinbarung kann nicht allein mit der Begründung in Frage gestellt werden, dass der Vertrag nicht gültig ist.
+Artikel 26
+(1) Sofern das Gericht eines Mitgliedstaats nicht bereits nach anderen Vorschriften dieser Verordnung zuständig ist, wird es zuständig, wenn sich der Beklagte vor ihm auf das Verfahren einlässt. Dies gilt nicht, wenn der Beklagte sich einlässt, um den Mangel der Zuständigkeit geltend zu machen oder wenn ein anderes Gericht aufgrund des Artikels 24 ausschließlich zuständig ist.
+(2) In Streitigkeiten nach den Abschnitten 3, 4 oder 5, in denen der Beklagte Versicherungsnehmer, Versicherter, Begünstigter eines Versicherungsvertrags, Geschädigter, Verbraucher oder Arbeitnehmer ist, stellt das Gericht, bevor es sich nach Absatz 1 für zuständig erklärt, sicher, dass der Beklagte über sein Recht, die Unzuständigkeit des Gerichts geltend zu machen, und über die Folgen der Einlassung oder Nichteinlassung auf das Verfahren belehrt wird.
+ABSCHNITT 8
+Prüfung der Zuständigkeit und der Zulässigkeit des Verfahrens
+Artikel 27
+Das Gericht eines Mitgliedstaats hat sich von Amts wegen für unzuständig zu erklären, wenn es wegen einer Streitigkeit angerufen wird, für die das Gericht eines anderen Mitgliedstaats aufgrund des Artikels 24 ausschließlich zuständig ist.
+Artikel 28
+(1) Lässt sich der Beklagte, der seinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat und der vor dem Gericht eines anderen Mitgliedstaats verklagt wird, auf das Verfahren nicht ein, so hat sich das Gericht von Amts wegen für unzuständig zu erklären, wenn seine Zuständigkeit nicht nach dieser Verordnung begründet ist.
+(2) Das Gericht hat das Verfahren so lange auszusetzen, bis festgestellt ist, dass es dem Beklagten möglich war, das verfahrenseinleitende Schriftstück oder ein gleichwertiges Schriftstück so rechtzeitig zu empfangen, dass er sich verteidigen konnte oder dass alle hierzu erforderlichen Maßnahmen getroffen worden sind.
+(3) An die Stelle von Absatz 2 tritt Artikel 19 der Verordnung (EG) Nr. 1393/2007 des Europäischen Parlaments und des Rates vom 13. November 2007 über die Zustellung gerichtlicher und außergerichtlicher Schriftstücke in Zivil- oder Handelssachen in den Mitgliedstaaten (Zustellung von Schriftstücken) (
+2
+), wenn das verfahrenseinleitende Schriftstück oder ein gleichwertiges Schriftstück nach der genannten Verordnung von einem Mitgliedstaat in einen anderen zu übermitteln war.
+(4) Ist die Verordnung (EG) Nr. 1393/2007 nicht anwendbar, so gilt Artikel 15 des Haager Übereinkommens vom 15. November 1965 über die Zustellung gerichtlicher und außergerichtlicher Schriftstücke im Ausland in Zivil- und Handelssachen, wenn das verfahrenseinleitende Schriftstück oder ein gleichwertiges Schriftstück nach dem genannten Übereinkommen im Ausland zu übermitteln war.
+ABSCHNITT 9
+Anhängigkeit und im Zusammenhang stehende Verfahren
+Artikel 29
+(1) Werden bei Gerichten verschiedener Mitgliedstaaten Klagen wegen desselben Anspruchs zwischen denselben Parteien anhängig gemacht, so setzt das später angerufene Gericht unbeschadet des Artikels 31 Absatz 2 das Verfahren von Amts wegen aus, bis die Zuständigkeit des zuerst angerufenen Gerichts feststeht.
+(2) In den in Absatz 1 genannten Fällen teilt das angerufene Gericht auf Antrag eines anderen angerufenen Gerichts diesem unverzüglich mit, wann es gemäß Artikel 32 angerufen wurde.
+(3) Sobald die Zuständigkeit des zuerst angerufenen Gerichts feststeht, erklärt sich das später angerufene Gericht zugunsten dieses Gerichts für unzuständig.
+Artikel 30
+(1) Sind bei Gerichten verschiedener Mitgliedstaaten Verfahren, die im Zusammenhang stehen, anhängig, so kann jedes später angerufene Gericht das Verfahren aussetzen.
+(2) Ist das beim zuerst angerufenen Gericht anhängige Verfahren in erster Instanz anhängig, so kann sich jedes später angerufene Gericht auf Antrag einer Partei auch für unzuständig erklären, wenn das zuerst angerufene Gericht für die betreffenden Verfahren zuständig ist und die Verbindung der Verfahren nach seinem Recht zulässig ist.
+(3) Verfahren stehen im Sinne dieses Artikels im Zusammenhang, wenn zwischen ihnen eine so enge Beziehung gegeben ist, dass eine gemeinsame Verhandlung und Entscheidung geboten erscheint, um zu vermeiden, dass in getrennten Verfahren widersprechende Entscheidungen ergehen könnten.
+Artikel 31
+(1) Ist für die Verfahren die ausschließliche Zuständigkeit mehrerer Gerichte gegeben, so hat sich das zuletzt angerufene Gericht zugunsten des zuerst angerufenen Gerichts für unzuständig zu erklären.
+(2) Wird ein Gericht eines Mitgliedstaats angerufen, das gemäß einer Vereinbarung nach Artikel 25 ausschließlich zuständig ist, so setzt das Gericht des anderen Mitgliedstaats unbeschadet des Artikels 26 das Verfahren so lange aus, bis das auf der Grundlage der Vereinbarung angerufene Gericht erklärt hat, dass es gemäß der Vereinbarung nicht zuständig ist.
+(3) Sobald das in der Vereinbarung bezeichnete Gericht die Zuständigkeit gemäß der Vereinbarung festgestellt hat, erklären sich die Gerichte des anderen Mitgliedstaats zugunsten dieses Gerichts für unzuständig.
+(4) Die Absätze 2 und 3 gelten nicht für Streitigkeiten, die in den Abschnitten 3, 4 oder 5 genannt werden, wenn der Kläger Versicherungsnehmer, Versicherter, Begünstigter des Versicherungsvertrags, Geschädigter, Verbraucher oder Arbeitnehmer ist und die Vereinbarung nach einer in den genannten Abschnitten enthaltenen Bestimmung nicht gültig ist.
+Artikel 32
+(1) Für die Zwecke dieses Abschnitts gilt ein Gericht als angerufen:
+a) zu dem Zeitpunkt, zu dem das verfahrenseinleitende Schriftstück oder ein gleichwertiges Schriftstück bei Gericht eingereicht worden ist, vorausgesetzt, dass der Kläger es in der Folge nicht versäumt hat, die ihm obliegenden Maßnahmen zu treffen, um die Zustellung des Schriftstücks an den Beklagten zu bewirken, oder
+b) falls die Zustellung an den Beklagten vor Einreichung des Schriftstücks bei Gericht zu bewirken ist, zu dem Zeitpunkt, zu dem die für die Zustellung verantwortliche Stelle das Schriftstück erhalten hat, vorausgesetzt, dass der Kläger es in der Folge nicht versäumt hat, die ihm obliegenden Maßnahmen zu treffen, um das Schriftstück bei Gericht einzureichen.
+Die für die Zustellung verantwortliche Stelle im Sinne von Buchstabe b ist die Stelle, die die zuzustellenden Schriftstücke zuerst erhält.
+(2) Das Gericht oder die für die Zustellung verantwortliche Stelle gemäß Absatz 1 vermerkt das Datum der Einreichung des verfahrenseinleitenden Schriftstücks oder gleichwertigen Schriftstücks beziehungsweise das Datum des Eingangs der zuzustellenden Schriftstücke.
+Artikel 33
+(1) Beruht die Zuständigkeit auf Artikel 4 oder auf den Artikeln 7, 8 oder 9 und ist bei Anrufung eines Gerichts eines Mitgliedstaats wegen desselben Anspruchs zwischen denselben Parteien ein Verfahren vor dem Gericht eines Drittstaats anhängig, so kann das Gericht des Mitgliedstaats das Verfahren aussetzen, wenn
+a) zu erwarten ist, dass das Gericht des Drittstaats eine Entscheidung erlassen wird, die in dem betreffenden Mitgliedstaat anerkannt und gegebenenfalls vollstreckt werden kann, und
+b) das Gericht des Mitgliedstaats davon überzeugt ist, dass eine Aussetzung des Verfahrens im Interesse einer geordneten Rechtspflege erforderlich ist.
+(2) Das Gericht des Mitgliedstaats kann das Verfahren jederzeit fortsetzen, wenn
+a) das Verfahren vor dem Gericht des Drittstaats ebenfalls ausgesetzt oder eingestellt wurde,
+b) das Gericht des Mitgliedstaats es für unwahrscheinlich hält, dass das vor dem Gericht des Drittstaats anhängige Verfahren innerhalb einer angemessenen Frist abgeschlossen wird, oder
+c) die Fortsetzung des Verfahrens im Interesse einer geordneten Rechtspflege erforderlich ist.
+(3) Das Gericht des Mitgliedstaats stellt das Verfahren ein, wenn das vor dem Gericht des Drittstaats anhängige Verfahren abgeschlossen ist und eine Entscheidung ergangen ist, die in diesem Mitgliedstaat anerkannt und gegebenenfalls vollstreckt werden kann.
+(4) Das Gericht des Mitgliedstaats wendet diesen Artikel auf Antrag einer der Parteien oder, wenn dies nach einzelstaatlichem Recht möglich ist, von Amts wegen an.
+Artikel 34
+(1) Beruht die Zuständigkeit auf Artikel 4 oder auf den Artikeln 7, 8 oder 9 und ist bei Anrufung eines Gerichts eines Mitgliedstaats vor einem Gericht eines Drittstaats ein Verfahren anhängig, das mit dem Verfahren vor dem Gericht des Mitgliedstaats in Zusammenhang steht, so kann das Gericht des Mitgliedstaats das Verfahren aussetzen, wenn
+a) eine gemeinsame Verhandlung und Entscheidung der in Zusammenhang stehenden Verfahren geboten erscheint, um zu vermeiden, dass in getrennten Verfahren widersprechende Entscheidungen ergehen könnten,
+b) zu erwarten ist, dass das Gericht des Drittstaats eine Entscheidung erlassen wird, die in dem betreffenden Mitgliedstaat anerkannt und gegebenenfalls vollstreckt werden kann, und
+c) das Gericht des Mitgliedstaats davon überzeugt ist, dass die Aussetzung im Interesse einer geordneten Rechtspflege erforderlich ist.
+(2) Das Gericht des Mitgliedstaats kann das Verfahren jederzeit fortsetzen, wenn
+a) das Gericht des Mitgliedstaats es für wahrscheinlich hält, dass die Gefahr widersprechender Entscheidungen nicht mehr besteht,
+b) das Verfahren vor dem Gericht des Drittstaats ebenfalls ausgesetzt oder eingestellt wurde,
+c) das Gericht des Mitgliedstaats es für unwahrscheinlich hält, dass das vor dem Gericht des Drittstaats anhängige Verfahren innerhalb einer angemessenen Frist abgeschlossen wird, oder
+d) die Fortsetzung des Verfahrens im Interesse einer geordneten Rechtspflege erforderlich ist.
+(3) Das Gericht des Mitgliedstaats kann das Verfahren einstellen, wenn das vor dem Gericht des Drittstaats anhängige Verfahren abgeschlossen ist und eine Entscheidung ergangen ist, die in diesem Mitgliedstaat anerkannt und gegebenenfalls vollstreckt werden kann.
+(4) Das Gericht des Mitgliedstaats wendet diesen Artikel auf Antrag einer der Parteien oder, wenn dies nach einzelstaatlichem Recht möglich ist, von Amts wegen an.
+ABSCHNITT 10
+Einstweilige Maßnahmen einschließlich Sicherungsmaßnahmen
+Artikel 35
+Die im Recht eines Mitgliedstaats vorgesehenen einstweiligen Maßnahmen einschließlich Sicherungsmaßnahmen können bei den Gerichten dieses Mitgliedstaats auch dann beantragt werden, wenn für die Entscheidung in der Hauptsache das Gericht eines anderen Mitgliedstaats zuständig ist.
+KAPITEL III
+ANERKENNUNG UND VOLLSTRECKUNG
+ABSCHNITT 1
+Anerkennung
+Artikel 36
+(1) Die in einem Mitgliedstaat ergangenen Entscheidungen werden in den anderen Mitgliedstaaten anerkannt, ohne dass es hierfür eines besonderen Verfahrens bedarf.
+(2) Jeder Berechtigte kann gemäß dem Verfahren nach Abschnitt 3 Unterabschnitt 2 die Feststellung beantragen, dass keiner der in Artikel 45 genannten Gründe für eine Versagung der Anerkennung gegeben ist.
+(3) Wird die Anerkennung in einem Rechtsstreit vor dem Gericht eines Mitgliedstaats, dessen Entscheidung von der Versagung der Anerkennung abhängt, verlangt, so kann dieses Gericht über die Anerkennung entscheiden.
+Artikel 37
+(1) Eine Partei, die in einem Mitgliedstaat eine in einem anderen Mitgliedstaat ergangene Entscheidung geltend machen will, hat Folgendes vorzulegen:
+a) eine Ausfertigung der Entscheidung, die die für ihre Beweiskraft erforderlichen Voraussetzungen erfüllt, und
+b) die nach Artikel 53 ausgestellte Bescheinigung.
+(2) Das Gericht oder die Behörde, bei dem oder der eine in einem anderen Mitgliedstaat ergangene Entscheidung geltend gemacht wird, kann die Partei, die sie geltend macht, gegebenenfalls auffordern, eine Übersetzung oder eine Transliteration des Inhalts der in Absatz 1 Buchstabe b genannten Bescheinigung nach Artikel 57 zur Verfügung zu stellen. Kann das Gericht oder die Behörde das Verfahren ohne eine Übersetzung der eigentlichen Entscheidung nicht fortsetzen, so kann es oder sie die Partei auffordern, eine Übersetzung der Entscheidung statt der Übersetzung des Inhalts der Bescheinigung zur Verfügung zu stellen.
+Artikel 38
+Das Gericht oder die Behörde, bei dem bzw. der eine in einem anderen Mitgliedstaat ergangene Entscheidung geltend gemacht wird, kann das Verfahren ganz oder teilweise aussetzen, wenn
+a) die Entscheidung im Ursprungsmitgliedstaat angefochten wird oder
+b) die Feststellung, dass keiner der in Artikel 45 genannten Gründe für eine Versagung der Anerkennung gegeben ist, oder die Feststellung, dass die Anerkennung aus einem dieser Gründe zu versagen ist, beantragt worden ist.
+ABSCHNITT 2
+Vollstreckung
+Artikel 39
+Eine in einem Mitgliedstaat ergangene Entscheidung, die in diesem Mitgliedstaat vollstreckbar ist, ist in den anderen Mitgliedstaaten vollstreckbar, ohne dass es einer Vollstreckbarerklärung bedarf.
+Artikel 40
+Eine vollstreckbare Entscheidung umfasst von Rechts wegen die Befugnis, jede Sicherungsmaßnahme zu veranlassen, die im Recht des ersuchten Mitgliedstaats vorgesehen ist.
+Artikel 41
+(1) Vorbehaltlich der Bestimmungen dieses Abschnitts gilt für das Verfahren zur Vollstreckung der in einem anderen Mitgliedstaat ergangenen Entscheidungen das Recht des ersuchten Mitgliedstaats. Eine in einem Mitgliedstaat ergangene Entscheidung, die im ersuchten Mitgliedstaat vollstreckbar ist, wird dort unter den gleichen Bedingungen vollstreckt wie eine im ersuchten Mitgliedstaat ergangene Entscheidung.
+(2) Ungeachtet des Absatzes 1 gelten die im Recht des ersuchten Mitgliedstaats für die Verweigerung oder Aussetzung der Vollstreckung vorgesehenen Gründe, soweit sie nicht mit den in Artikel 45 aufgeführten Gründen unvereinbar sind.
+(3) Von der Partei, die die Vollstreckung einer in einem anderen Mitgliedstaat ergangenen Entscheidung beantragt, kann nicht verlangt werden, dass sie im ersuchten Mitgliedstaat über eine Postanschrift verfügt. Es kann von ihr auch nicht verlangt werden, dass sie im ersuchten Mitgliedstaat über einen bevollmächtigten Vertreter verfügt, es sei denn, ein solcher Vertreter ist ungeachtet der Staatsangehörigkeit oder des Wohnsitzes der Parteien vorgeschrieben.
+Artikel 42
+(1) Soll in einem Mitgliedstaat eine in einem anderen Mitgliedstaat ergangene Entscheidung vollstreckt werden, hat der Antragsteller der zuständigen Vollstreckungsbehörde Folgendes vorzulegen:
+a) eine Ausfertigung der Entscheidung, die die für ihre Beweiskraft erforderlichen Voraussetzungen erfüllt, und
+b) die nach Artikel 53 ausgestellte Bescheinigung, mit der bestätigt wird, dass die Entscheidung vollstreckbar ist, und die einen Auszug aus der Entscheidung sowie gegebenenfalls relevante Angaben zu den erstattungsfähigen Kosten des Verfahrens und der Berechnung der Zinsen enthält.
+(2) Soll in einem Mitgliedstaat eine in einem anderen Mitgliedstaat ergangene Entscheidung vollstreckt werden, mit der eine einstweilige Maßnahme einschließlich einer Sicherungsmaßnahme angeordnet wird, hat der Antragsteller der zuständigen Vollstreckungsbehörde Folgendes vorzulegen:
+a) eine Ausfertigung der Entscheidung, die die für ihre Beweiskraft erforderlichen Voraussetzungen erfüllt,
+b) die nach Artikel 53 ausgestellte Bescheinigung, die eine Beschreibung der Maßnahme enthält und mit der bestätigt wird, dass
+i) das Gericht in der Hauptsache zuständig ist,
+ii) die Entscheidung im Ursprungsmitgliedstaat vollstreckbar ist, und
+c) wenn die Maßnahme ohne Vorladung des Beklagten angeordnet wurde, den Nachweis der Zustellung der Entscheidung.
+(3) Die zuständige Vollstreckungsbehörde kann gegebenenfalls vom Antragsteller gemäß Artikel 57 eine Übersetzung oder Transliteration des Inhalts der Bescheinigung verlangen.
+(4) Die zuständige Vollstreckungsbehörde darf vom Antragsteller eine Übersetzung der Entscheidung nur verlangen, wenn sie das Verfahren ohne eine solche Übersetzung nicht fortsetzen kann.
+Artikel 43
+(1) Soll eine in einem anderen Mitgliedstaat ergangene Entscheidung vollstreckt werden, so wird die gemäß Artikel 53 ausgestellte Bescheinigung dem Schuldner vor der ersten Vollstreckungsmaßnahme zugestellt. Der Bescheinigung wird die Entscheidung beigefügt, sofern sie dem Schuldner noch nicht zugestellt wurde.
+(2) Hat der Schuldner seinen Wohnsitz in einem anderen Mitgliedstaat als dem Ursprungsmitgliedstaat, so kann er eine Übersetzung der Entscheidung verlangen, um ihre Vollstreckung anfechten zu können, wenn die Entscheidung nicht in einer der folgenden Sprachen abgefasst ist oder ihr keine Übersetzung in einer der folgenden Sprachen beigefügt ist:
+a) einer Sprache, die er versteht, oder
+b) der Amtssprache des Mitgliedstaats, in dem er seinen Wohnsitz hat, oder, wenn es in diesem Mitgliedstaat mehrere Amtssprachen gibt, in der Amtssprache oder einer der Amtssprachen des Ortes, an dem er seinen Wohnsitz hat.
+Wird die Übersetzung der Entscheidung gemäß Unterabsatz 1 verlangt, so darf die Zwangsvollstreckung nicht über Sicherungsmaßnahmen hinausgehen, solange der Schuldner die Übersetzung nicht erhalten hat.
+Dieser Absatz gilt nicht, wenn die Entscheidung dem Schuldner bereits in einer der in Unterabsatz 1 genannten Sprachen oder zusammen mit einer Übersetzung in eine dieser Sprachen zugestellt worden ist.
+(3) Dieser Artikel gilt nicht für die Vollstreckung einer in einer Entscheidung enthaltenen Sicherungsmaßnahme oder wenn der Antragsteller Sicherungsmaßnahmen gemäß Artikel 40 erwirkt.
+Artikel 44
+(1) Wurde eine Versagung der Vollstreckung einer Entscheidung gemäß Abschnitt 3 Unterabschnitt 2 beantragt, so kann das Gericht im ersuchten Mitgliedstaat auf Antrag des Schuldners
+a) das Vollstreckungsverfahren auf Sicherungsmaßnahmen beschränken,
+b) die Vollstreckung von der Leistung einer vom Gericht zu bestimmenden Sicherheit abhängig machen oder
+c) das Vollstreckungsverfahren insgesamt oder teilweise aussetzen.
+(2) Die zuständige Behörde des ersuchten Mitgliedstaats setzt das Vollstreckungsverfahren auf Antrag des Schuldners aus, wenn die Vollstreckbarkeit der Entscheidung im Ursprungsmitgliedstaat ausgesetzt ist.
+ABSCHNITT 3
+Versagung der Anerkennung und Vollstreckung
+Unterabschnitt 1
+Versagung der Anerkennung
+Artikel 45
+(1) Die Anerkennung einer Entscheidung wird auf Antrag eines Berechtigten versagt, wenn
+a) die Anerkennung der öffentlichen Ordnung (ordre public) des ersuchten Mitgliedstaats offensichtlich widersprechen würde;
+b) dem Beklagten, der sich auf das Verfahren nicht eingelassen hat, das verfahrenseinleitende Schriftstück oder ein gleichwertiges Schriftstück nicht so rechtzeitig und in einer Weise zugestellt worden ist, dass er sich verteidigen konnte, es sei denn, der Beklagte hat gegen die Entscheidung keinen Rechtsbehelfeingelegt, obwohl er die Möglichkeit dazu hatte;
+c) die Entscheidung mit einer Entscheidung unvereinbar ist, die zwischen denselben Parteien im ersuchten Mitgliedstaat ergangen ist;
+d) die Entscheidung mit einer früheren Entscheidung unvereinbar ist, die in einem anderen Mitgliedstaat oder in einem Drittstaat in einem Rechtsstreit wegen desselben Anspruchs zwischen denselben Parteien ergangen ist, sofern die frühere Entscheidung die notwendigen Voraussetzungen für ihre Anerkennung im ersuchten Mitgliedstaat erfüllt, oder
+e) die Entscheidung unvereinbar ist
+i) mit Kapitel II Abschnitte 3, 4 oder 5, sofern der Beklagte Versicherungsnehmer, Versicherter, Begünstigter des Versicherungsvertrags, Geschädigter, Verbraucher oder Arbeitnehmer ist, oder
+ii) mit Kapitel II Abschnitt 6.
+(2) Das mit dem Antrag befasste Gericht ist bei der Prüfung, ob eine der in Absatz 1 Buchstabe e angeführten Zuständigkeiten gegeben ist, an die tatsächlichen Feststellungen gebunden, aufgrund deren das Ursprungsgericht seine Zuständigkeit angenommen hat.
+(3) Die Zuständigkeit des Ursprungsgerichts darf, unbeschadet des Absatzes 1 Buchstabe e, nicht nachgeprüft werden. Die Vorschriften über die Zuständigkeit gehören nicht zur öffentlichen Ordnung (ordre public) im Sinne des Absatzes 1 Buchstabe a.
+(4) Der Antrag auf Versagung der Anerkennung ist gemäß den Verfahren des Unterabschnitts 2 und gegebenenfalls des Abschnitts 4 zu stellen.
+Unterabschnitt 2
+Versagung der Vollstreckung
+Artikel 46
+Die Vollstreckung einer Entscheidung wird auf Antrag des Schuldners versagt, wenn festgestellt wird, dass einer der in Artikel 45 genannten Gründe gegeben ist.
+Artikel 47
+(1) Der Antrag auf Versagung der Vollstreckung ist an das Gericht zu richten, das der Kommission von dem betreffenden Mitgliedstaat gemäß Artikel 75 Buchstabe a mitgeteilt wurde.
+(2) Für das Verfahren zur Versagung der Vollstreckung ist, soweit es nicht durch diese Verordnung geregelt ist, das Recht des ersuchten Mitgliedstaats maßgebend.
+(3) Der Antragsteller legt dem Gericht eine Ausfertigung der Entscheidung und gegebenenfalls eine Übersetzung oder Transliteration der Entscheidung vor.
+Das Gericht kann auf die Vorlage der in Unterabsatz 1 genannten Schriftstücke verzichten, wenn ihm die Schriftstücke bereits vorliegen oder wenn es das Gericht für unzumutbar hält, vom Antragsteller die Vorlage der Schriftstücke zu verlangen. Im letztgenannten Fall kann das Gericht von der anderen Partei verlangen, diese Schriftstücke vorzulegen.
+(4) Von der Partei, die die Versagung der Vollstreckung einer in einem anderen Mitgliedstaat ergangenen Entscheidung beantragt, kann nicht verlangt werden, dass sie im ersuchten Mitgliedstaat über eine Postanschrift verfügt. Es kann von ihr auch nicht verlangt werden, dass sie im ersuchten Mitgliedstaat über einen bevollmächtigten Vertreter verfügt, es sei denn, ein solcher Vertreter ist ungeachtet der Staatsangehörigkeit oder des Wohnsitzes der Parteien vorgeschrieben.
+Artikel 48
+Das Gericht entscheidet unverzüglich über den Antrag auf Versagung der Vollstreckung.
+Artikel 49
+(1) Gegen die Entscheidung über den Antrag auf Versagung der Vollstreckung kann jede Partei einen Rechtsbehelf einlegen.
+(2) Der Rechtsbehelf ist bei dem Gericht einzulegen, das der Kommission von dem betreffenden Mitgliedstaat gemäß Artikel 75 Buchstabe b mitgeteilt wurde.
+Artikel 50
+Gegen die Entscheidung, die über den Rechtsbehelf ergangen ist, kann nur ein Rechtsbehelf eingelegt werden, wenn der betreffende Mitgliedstaat der Kommission gemäß Artikel 75 Buchstabe c mitgeteilt hat, bei welchen Gerichten ein weiterer Rechtsbehelf einzulegen ist.
+Artikel 51
+(1) Das mit einem Antrag auf Verweigerung der Vollstreckung befasste Gericht oder das nach Artikel 49 oder Artikel 50 mit einem Rechtsbehelf befasste Gericht kann das Verfahren aussetzen, wenn gegen die Entscheidung im Ursprungsmitgliedstaat ein ordentlicher Rechtsbehelf eingelegt wurde oder die Frist für einen solchen Rechtsbehelf noch nicht verstrichen ist. Im letztgenannten Fall kann das Gericht eine Frist bestimmen, innerhalb derer der Rechtsbehelf einzulegen ist.
+(2) Ist die Entscheidung in Irland, Zypern oder im Vereinigten Königreich ergangen, so gilt jeder im Ursprungsmitgliedstaat statthafte Rechtsbehelf als ordentlicher Rechtsbehelf im Sinne des Absatzes 1.
+ABSCHNITT 4
+Gemeinsame Vorschriften
+Artikel 52
+Eine in einem Mitgliedstaat ergangene Entscheidung darf im ersuchten Mitgliedstaat keinesfalls in der Sache selbst nachgeprüft werden.
+Artikel 53
+Das Ursprungsgericht stellt auf Antrag eines Berechtigten die Bescheinigung unter Verwendung des Formblatts in Anhang I aus.
+Artikel 54
+(1) Enthält eine Entscheidung eine Maßnahme oder Anordnung, die im Recht des ersuchten Mitgliedstaats nicht bekannt ist, so ist diese Maßnahme oder Anordnung soweit möglich an eine im Recht dieses Mitgliedstaats bekannte Maßnahme oder Anordnung anzupassen, mit der vergleichbare Wirkungen verbunden sind und die ähnliche Ziele und Interessen verfolgt.
+Eine solche Anpassung darf nicht dazu führen, dass Wirkungen entstehen, die über die im Recht des Ursprungsmitgliedstaats vorgesehenen Wirkungen hinausgehen.
+(2) Jede Partei kann die Anpassung der Maßnahme oder Anordnung vor einem Gericht anfechten.
+(3) Die Partei, die die Entscheidung geltend macht oder deren Vollstreckung beantragt, kann erforderlichenfalls aufgefordert werden, eine Übersetzung oder Transliteration der Entscheidung zur Verfügung zu stellen.
+Artikel 55
+In einem Mitgliedstaat ergangene Entscheidungen, die auf Zahlung eines Zwangsgelds lauten, sind im ersuchten Mitgliedstaat nur vollstreckbar, wenn die Höhe des Zwangsgelds durch das Ursprungsgericht endgültig festgesetzt ist.
+Artikel 56
+Der Partei, die in einem Mitgliedstaat eine in einem anderen Mitgliedstaat ergangene Entscheidung vollstrecken will, darf wegen ihrer Eigenschaft als Ausländer oder wegen Fehlens eines Wohnsitzes oder Aufenthalts im ersuchten Mitgliedstaat eine Sicherheitsleistung oder Hinterlegung, unter welcher Bezeichnung es auch sei, nicht auferlegt werden.
+Artikel 57
+(1) Ist nach dieser Verordnung eine Übersetzung oder Transliteration erforderlich, so erfolgt die Übersetzung oder Transliteration in die Amtssprache des betreffenden Mitgliedstaats oder, wenn es in diesem Mitgliedstaat mehrere Amtssprachen gibt, nach Maßgabe des Rechts dieses Mitgliedstaats in die oder in eine der Verfahrenssprachen des Ortes, an dem eine in einem anderen Mitgliedstaat ergangene Entscheidung geltend gemacht oder ein Antrag gestellt wird.
+(2) Bei den in den Artikeln 53 und 60 genannten Formblättern kann eine Übersetzung oder Transliteration auch in eine oder mehrere andere Amtssprachen der Organe der Union erfolgen, die der betreffende Mitgliedstaat für diese Formblätter zugelassen hat.
+(3) Eine Übersetzung aufgrund dieser Verordnung ist von einer Person zu erstellen, die zur Anfertigung von Übersetzungen in einem der Mitgliedstaaten befugt ist.
+KAPITEL IV
+ÖFFENTLICHE URKUNDEN UND GERICHTLICHE VERGLEICHE
+Artikel 58
+(1) Öffentliche Urkunden, die im Ursprungsmitgliedstaat vollstreckbar sind, sind in den anderen Mitgliedstaaten vollstreckbar, ohne dass es einer Vollstreckbarerklärung bedarf. Die Zwangsvollstreckung aus der öffentlichen Urkunde kann nur versagt werden, wenn sie der öffentlichen Ordnung (ordre public) des ersuchten Mitgliedstaats offensichtlich widersprechen würde.
+Die Vorschriften des Kapitels III Abschnitt 2, des Abschnitts 3 Unterabschnitt 2 und des Abschnitts 4 sind auf öffentlichen Urkunden sinngemäß anzuwenden.
+(2) Die vorgelegte öffentliche Urkunde muss die Voraussetzungen für ihre Beweiskraft erfüllen, die im Ursprungsmitgliedstaat erforderlich sind.
+Artikel 59
+Gerichtliche Vergleiche, die im Ursprungsmitgliedstaat vollstreckbar sind, werden in den anderen Mitgliedstaaten unter denselben Bedingungen wie öffentliche Urkunden vollstreckt.
+Artikel 60
+Die zuständige Behörde oder das Gericht des Ursprungsmitgliedstaats stellt auf Antrag eines Berechtigten die Bescheinigung mit einer Zusammenfassung der in der öffentlichen Urkunde beurkundeten vollstreckbaren Verpflichtung oder der in dem gerichtlichen Vergleich beurkundeten Parteivereinbarung unter Verwendung des Formblatts in Anhang II aus.
+KAPITEL V
+ALLGEMEINE VORSCHRIFTEN
+Artikel 61
+Im Rahmen dieser Verordnung bedarf es hinsichtlich Urkunden, die in einem Mitgliedstaat ausgestellt werden, weder der Legalisation noch einer ähnlichen Förmlichkeit.
+Artikel 62
+(1) Ist zu entscheiden, ob eine Partei im Hoheitsgebiet des Mitgliedstaats, dessen Gerichte angerufen sind, einen Wohnsitz hat, so wendet das Gericht sein Recht an.
+(2) Hat eine Partei keinen Wohnsitz in dem Mitgliedstaat, dessen Gerichte angerufen sind, so wendet das Gericht, wenn es zu entscheiden hat, ob die Partei einen Wohnsitz in einem anderen Mitgliedstaat hat, das Recht dieses Mitgliedstaats an.
+Artikel 63
+(1) Gesellschaften und juristische Personen haben für die Anwendung dieser Verordnung ihren Wohnsitz an dem Ort, an dem sich
+a) ihr satzungsmäßiger Sitz,
+b) ihre Hauptverwaltung oder
+c) ihre Hauptniederlassung befindet.
+(2) Im Falle Irlands, Zyperns und des Vereinigten Königreichs ist unter dem Ausdruck „satzungsmäßiger Sitz“ das registered office oder, wenn ein solches nirgendwo besteht, der place of incorporation (Ort der Erlangung der Rechtsfähigkeit) oder, wenn ein solcher nirgendwo besteht, der Ort, nach dessen Recht die formation (Gründung) erfolgt ist, zu verstehen.
+(3) Um zu bestimmen, ob ein Trust seinen Sitz in dem Mitgliedstaat hat, bei dessen Gerichten die Klage anhängig ist, wendet das Gericht sein Internationales Privatrecht an.
+Artikel 64
+Unbeschadet günstigerer innerstaatlicher Vorschriften können Personen, die ihren Wohnsitz im Hoheitsgebiet eines Mitgliedstaats haben und die vor den Strafgerichten eines anderen Mitgliedstaats, dessen Staatsangehörigkeit sie nicht besitzen, wegen einer fahrlässig begangenen Straftat verfolgt werden, sich von hierzu befugten Personen vertreten lassen, selbst wenn sie persönlich nicht erscheinen. Das Gericht kann jedoch das persönliche Erscheinen anordnen; wird diese Anordnung nicht befolgt, so braucht die Entscheidung, die über den Anspruch aus einem Rechtsverhältnis des Zivilrechts ergangen ist, ohne dass sich der Angeklagte verteidigen konnte, in den anderen Mitgliedstaaten weder anerkannt noch vollstreckt zu werden.
+Artikel 65
+(1) Die in Artikel 8 Nummer 2 und Artikel 13 für eine Gewährleistungs- oder Interventionsklage vorgesehene Zuständigkeit kann in den Mitgliedstaaten, die in der von der Kommission nach Artikel 76 Absatz 1 Buchstabe b und Artikel 76 Absatz 2 festgelegten Liste aufgeführt sind, nur geltend gemacht werden, soweit das einzelstaatliche Recht dies zulässt. Eine Person, die ihren Wohnsitz in einem anderen Mitgliedstaat hat, kann aufgefordert werden, nach den Vorschriften über die Streitverkündung gemäß der genannten Liste einem Verfahren vor einem Gericht dieser Mitgliedstaaten beizutreten.
+(2) Entscheidungen, die in einem Mitgliedstaat aufgrund des Artikels 8 Nummer 2 oder des Artikels 13 ergangen sind, werden nach Kapitel III in allen anderen Mitgliedstaaten anerkannt und vollstreckt. Die Wirkungen, welche die Entscheidungen, die in den in der Liste nach Absatz 1 aufgeführten Mitgliedstaaten ergangen sind, gemäß dem Recht dieser Mitgliedstaaten infolge der Anwendung von Absatz 1 gegenüber Dritten haben, werden in den allen Mitgliedstaaten anerkannt.
+(3) Die in der Liste nach Absatz 1 aufgeführten Mitgliedstaaten übermitteln im Rahmen des durch die Entscheidung 2001/470/EG des Rates (
+3
+) errichteten Europäischen Justiziellen Netzes für Zivil- und Handelssachen („Europäisches Justizielles Netz“) Informationen darüber, wie nach Maßgabe ihres innerstaatlichen Rechts die in Absatz 2 Satz 2 genannten Wirkungen der Entscheidungen bestimmt werden können.
+KAPITEL VI
+ÜBERGANGSVORSCHRIFTEN
+Artikel 66
+(1) Diese Verordnung ist nur auf Verfahren, öffentliche Urkunden oder gerichtliche Vergleiche anzuwenden, die am 10. Januar 2015 oder danach eingeleitet, förmlich errichtet oder eingetragen bzw. gebilligt oder geschlossen worden sind.
+(2) Ungeachtet des Artikels 80 gilt die Verordnung (EG) Nr. 44/2001 weiterhin für Entscheidungen, die in vor dem 10. Januar 2015 eingeleiteten gerichtlichen Verfahren ergangen sind, für vor diesem Zeitpunkt förmlich errichtete oder eingetragene öffentliche Urkunden sowie für vor diesem Zeitpunkt gebilligte oder geschlossene gerichtliche Vergleiche, sofern sie in den Anwendungsbereich der genannten Verordnung fallen.
+KAPITEL VII
+VERHÄLTNIS ZU ANDEREN RECHTSINSTRUMENTEN
+Artikel 67
+Diese Verordnung berührt nicht die Anwendung der Bestimmungen, die für besondere Rechtsgebiete die gerichtliche Zuständigkeit oder die Anerkennung und Vollstreckung von Entscheidungen regeln und in Unionsrechtsakten oder in dem in Ausführung dieser Rechtsakte harmonisierten einzelstaatlichen Recht enthalten sind.
+Artikel 68
+(1) Diese Verordnung tritt im Verhältnis zwischen den Mitgliedstaaten an die Stelle des Brüsseler Übereinkommens von 1968, außer hinsichtlich der Hoheitsgebiete der Mitgliedstaaten, die in den territorialen Anwendungsbereich des genannten Übereinkommens fallen und aufgrund der Anwendung von Artikel 355 AEUV von dieser Verordnung ausgeschlossen sind.
+(2) Soweit diese Verordnung die Bestimmungen des Brüsseler Übereinkommens von 1968 zwischen den Mitgliedstaaten ersetzt, gelten Verweise auf dieses Übereinkommen als Verweise auf die vorliegende Verordnung.
+Artikel 69
+Diese Verordnung ersetzt unbeschadet der Artikel 70 und 71 im Verhältnis zwischen den Mitgliedstaaten die Übereinkünfte, die sich auf dieselben Rechtsgebiete erstrecken wie diese Verordnung. Ersetzt werden insbesondere die Übereinkünfte, die in der von der Kommission nach Artikel 76 Absatz 1 Buchstabe c und Artikel 76 Absatz 2 festgelegten Liste aufgeführt sind.
+Artikel 70
+(1) Die in Artikel 69 genannten Übereinkünfte behalten ihre Wirksamkeit für die Rechtsgebiete, auf die diese Verordnung nicht anzuwenden ist.
+(2) Sie bleiben auch weiterhin für die Entscheidungen, öffentlichen Urkunden und gerichtlichen Vergleiche wirksam, die vor dem Inkrafttreten der Verordnung (EG) Nr. 44/2001 ergangen, förmlich errichtet oder eingetragen bzw. gebilligt oder geschlossen worden sind.
+Artikel 71
+(1) Diese Verordnung lässt Übereinkünfte unberührt, denen die Mitgliedstaaten angehören und die für besondere Rechtsgebiete die gerichtliche Zuständigkeit, die Anerkennung oder die Vollstreckung von Entscheidungen regeln.
+(2) Um eine einheitliche Auslegung des Absatzes 1 zu sichern, wird er in folgender Weise angewandt:
+a) Diese Verordnung schließt nicht aus, dass ein Gericht eines Mitgliedstaats, der Vertragspartei einer Übereinkunft über ein besonderes Rechtsgebiet ist, seine Zuständigkeit auf eine solche Übereinkunft stützt, und zwar auch dann, wenn der Beklagte seinen Wohnsitz im Hoheitsgebiet eines Mitgliedstaats hat, der nicht Vertragspartei einer solchen Übereinkunft ist. In jedem Fall wendet dieses Gericht Artikel 28 dieser Verordnung an.
+b) Entscheidungen, die in einem Mitgliedstaat von einem Gericht erlassen worden sind, das seine Zuständigkeit auf eine Übereinkunft über ein besonderes Rechtsgebiet gestützt hat, werden in den anderen Mitgliedstaaten nach dieser Verordnung anerkannt und vollstreckt.
+Sind der Ursprungsmitgliedstaat und der ersuchte Mitgliedstaat Vertragsparteien einer Übereinkunft über ein besonderes Rechtsgebiet, welche die Voraussetzungen für die Anerkennung und Vollstreckung von Entscheidungen regelt, so gelten diese Voraussetzungen. In jedem Fall können die Bestimmungen dieser Verordnung über die Anerkennung und Vollstreckung von Entscheidungen angewandt werden.
+Artikel 71a
+(1) Für die Zwecke dieser Verordnung gilt ein gemeinsames Gericht mehrerer Mitgliedstaaten gemäß Absatz 2 („gemeinsames Gericht“) als ein Gericht eines Mitgliedstaats, wenn das gemeinsame Gericht gemäß der zu seiner Errichtung geschlossenen Übereinkunft eine gerichtliche Zuständigkeit in Angelegenheiten ausübt, die in den Anwendungsbereich dieser Verordnung fallen.
+(2) Jedes der folgenden Gerichte ist für die Zwecke dieser Verordnung ein gemeinsames Gericht:
+a) das mit dem am 19. Februar 2013 unterzeichneten Übereinkommen zur Schaffung eines Einheitlichen Patentgerichts („EPG-Übereinkommen“) errichtete Einheitliche Patentgericht und
+b) der mit dem Vertrag vom 31. März 1965 über die Gründung und die Satzung des Benelux-Gerichtshofs (im Folgenden „Benelux-Gerichtshof-Vertrag“) errichtete Benelux-Gerichtshof.
+Artikel 71b
+Die Zuständigkeit eines gemeinsamen Gerichts wird wie folgt bestimmt:
+1. Ein gemeinsames Gericht ist zuständig, wenn die Gerichte eines Mitgliedstaats, der Partei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist, nach Maßgabe dieser Verordnung in einem unter die betreffende Übereinkunft fallenden Rechtsgebiet zuständig wären.
+2. In Fällen, in denen der Beklagte seinen Wohnsitz nicht in einem Mitgliedstaat hat und diese Verordnung die ihn betreffende gerichtliche Zuständigkeit nicht anderweitig begründet, findet Kapitel II, soweit einschlägig, ungeachtet des Wohnsitzes des Beklagten Anwendung.
+Einstweilige Maßnahmen einschließlich Sicherungsmaßnahmen können bei einem gemeinsamen Gericht auch dann beantragt werden, wenn für die Entscheidung in der Hauptsache die Gerichte eines Drittstaats zuständig sind.
+3. Ist ein gemeinsames Gericht hinsichtlich eines Beklagten nach Nummer 2 in einem Rechtsstreit über eine Verletzung eines Europäischen Patents, die zu einem Schaden innerhalb der Union geführt hat, zuständig, kann dieses Gericht seine Zuständigkeit auch hinsichtlich eines aufgrund einer solchen Verletzung außerhalb der Union entstandenen Schadens ausüben.
+Diese Zuständigkeit kann nur begründet werden, wenn dem Beklagten gehörendes Vermögen in einem Mitgliedstaat belegen ist, der Vertragspartei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist und der Rechtsstreit einen hinreichenden Bezug zu einem solchen Mitgliedstaat aufweist.
+Artikel 71c
+(1) Die Artikel 29 bis 32 finden Anwendung, wenn ein gemeinsames Gericht und ein Gericht eines Mitgliedstaats, der nicht Vertragspartei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist, angerufen werden.
+(2) Die Artikel 29 bis 32 finden Anwendung, wenn während des Übergangszeitraums gemäß Artikel 83 des EPG-Übereinkommens das Einheitliche Patentgericht und ein Gericht eines Mitgliedstaats angerufen werden, der Vertragspartei des EPG-Übereinkommens ist.
+Artikel 71d
+Diese Verordnung findet Anwendung auf die Anerkennung und Vollstreckung von
+a) Entscheidungen eines gemeinsamen Gerichts, die in einem Mitgliedstaat, der nicht Vertragspartei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist, anerkannt und vollstreckt werden müssen, und
+b) Entscheidungen der Gerichte eines Mitgliedstaats, der nicht Vertragspartei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist, die in einem Mitgliedstaat, der Vertragspartei dieser Übereinkunft ist, anerkannt und vollstreckt werden müssen.
+Wird die Anerkennung und Vollstreckung einer Entscheidung eines gemeinsamen Gerichts jedoch in einem Mitgliedstaat beantragt, der Vertragspartei der Übereinkunft zur Errichtung des gemeinsamen Gerichts ist, gelten anstelle dieser Verordnung alle die Anerkennung und Vollstreckung betreffenden Bestimmungen der Übereinkunft.
+Artikel 72
+Diese Verordnung lässt Vereinbarungen unberührt, durch die sich die Mitgliedstaaten vor Inkrafttreten der Verordnung (EG) Nr. 44/2001 nach Artikel 59 des Brüsseler Übereinkommens von 1968 verpflichtet haben, Entscheidungen der Gerichte eines anderen Vertragsstaats des genannten Übereinkommens gegen Beklagte, die ihren Wohnsitz oder gewöhnlichen Aufenthalt im Hoheitsgebiet eines Drittstaats haben, nicht anzuerkennen, wenn die Entscheidungen in den Fällen des Artikels 4 des genannten Übereinkommens nur in einem der in Artikel 3 Absatz 2 des genannten Übereinkommens angeführten Gerichtsstände ergehen können.
+Artikel 73
+(1) Diese Verordnung lässt die Anwendung des Übereinkommens von Lugano von 2007 unberührt.
+(2) Diese Verordnung lässt die Anwendung des Übereinkommens von New York von 1958 unberührt.
+(3) Diese Verordnung lässt die Anwendung der bilateralen Übereinkünfte und Vereinbarungen zwischen einem Drittstaat und einem Mitgliedstaat unberührt, die vor dem Inkrafttreten der Verordnung (EG) Nr. 44/2001 geschlossen wurden und in dieser Verordnung geregelte Angelegenheiten betreffen.
+KAPITEL VIII
+SCHLUSSVORSCHRIFTEN
+Artikel 74
+Die Mitgliedstaaten übermitteln im Rahmen des Europäischen Justiziellen Netzes für Zivil- und Handelssachen eine Beschreibung der einzelstaatlichen Vollstreckungsvorschriften und -verfahren, einschließlich Angaben über die Vollstreckungsbehörden, sowie Informationen über alle Vollstreckungsbeschränkungen, insbesondere über Schuldnerschutzvorschriften und Verjährungsfristen, im Hinblick auf die Bereitstellung dieser Informationen für die Öffentlichkeit.
+Die Mitgliedstaaten halten diese Informationen stets auf dem neuesten Stand.
+Artikel 75
+Die Mitgliedstaaten teilen der Kommission bis zum 10. Januar 2014 mit,
+a) an welches Gericht der Antrag auf Versagung der Vollstreckung gemäß Artikel 47 Absatz 1 zu richten ist;
+b) bei welchen Gerichten der Rechtsbehelf gegen die Entscheidung über den Antrag auf Versagung der Vollstreckung gemäß Artikel 49 Absatz 2 einzulegen ist;
+c) bei welchen Gerichten ein weiterer Rechtsbehelf gemäß Artikel 50 einzulegen ist und
+d) welche Sprachen für die Übersetzung der Formblätter nach Artikel 57 Absatz 2 zugelassen sind.
+Die Angaben werden von der Kommission in geeigneter Weise, insbesondere über das Europäische Justizielle Netz für Zivil- und Handelssachen, der Öffentlichkeit zur Verfügung gestellt.
+Artikel 76
+(1) Die Mitgliedstaaten notifizieren der Kommission
+a) die Zuständigkeitsvorschriften nach Artikel 5 Absatz 2 und Artikel 6 Absatz 2,
+b) die Regeln für die Streitverkündung nach Artikel 65 und
+c) die Übereinkünfte nach Artikel 69.
+(2) Die Kommission legt anhand der in Absatz 1 genannten Notifizierungen der Mitgliedstaaten die jeweiligen Listen fest.
+(3) Die Mitgliedstaaten notifizieren der Kommission alle späteren Änderungen, die an diesen Listen vorgenommen werden müssen. Die Kommission passt diese Listen entsprechend an.
+(4) Die Kommission veröffentlicht die Listen und alle späteren Änderungen dieser Listen im Amtsblatt der Europäischen Union.
+(5) Die Kommission stellt der Öffentlichkeit alle nach den Absätzen 1 und 3 notifizierten Informationen auf andere geeignete Weise, insbesondere über das Europäische Justizielle Netz, zur Verfügung.
+Artikel 77
+Der Kommission wird die Befugnis übertragen, gemäß Artikel 78 in Bezug auf die Änderung der Anhänge I und II delegierte Rechtsakte zu erlassen.
+Artikel 78
+(1) Die der Kommission übertragene Befugnis zum Erlass delegierter Rechtsakte unterliegt den Bedingungen dieses Artikels.
+(2) Die Befugnis zum Erlass delegierter Rechtsakte gemäß Artikel 77 wird der Kommission auf unbestimmte Zeit ab dem 9. Januar 2013 übertragen.
+(3) Die Befugnisübertragung gemäß Artikel 77 kann vom Europäischen Parlament oder vom Rat jederzeit widerrufen werden. Der Beschluss über den Widerruf beendet die Übertragung der darin genannten Befugnisse. Der Beschluss tritt am Tag nach Veröffentlichung des Beschlusses im Amtsblatt der Europäischen Union oder zu einem späteren, in dem Beschluss festgelegten Zeitpunkt in Kraft. Er berührt nicht die Gültigkeit bereits in Kraft getretener delegierter Rechtsakte.
+(4) Sobald die Kommission einen delegierten Rechtsakt erlässt, übermittelt sie ihn gleichzeitig dem Europäischen Parlament und dem Rat.
+(5) Ein gemäß Artikel 77 erlassener delegierter Rechtsakt tritt nur in Kraft, wenn weder das Europäische Parlament noch der Rat innerhalb einer Frist von zwei Monaten nach Übermittlung dieses Rechtsakts an das Europäische Parlament und den Rat Einwände erhoben hat oder wenn vor Ablauf dieser Frist sowohl das Europäische Parlament als auch der Rat der Kommission mitgeteilt haben, dass sie keine Einwände zu erheben beabsichtigen. Diese Frist wird auf Initiative des Europäischen Parlaments oder des Rates um zwei Monate verlängert.
+Artikel 79
+Die Kommission legt dem Europäischen Parlament, dem Rat und dem Europäischen Wirtschafts- und Sozialausschuss bis zum 11. Januar 2022 einen Bericht über die Anwendung dieser Verordnung vor. Dieser Bericht enthält auch eine Bewertung der Frage, ob die Zuständigkeitsvorschriften weiter ausgedehnt werden sollten auf Beklagte, die ihren Wohnsitz nicht in einem Mitgliedstaat haben, wobei der Funktionsweise dieser Verordnung und möglichen Entwicklungen auf internationaler Ebene Rechnung zu tragen ist. Dem Bericht wird gegebenenfalls ein Vorschlag zur Änderung dieser Verordnung beigefügt.
+Artikel 80
+Die Verordnung (EG) Nr. 44/2001 wird durch diese Verordnung aufgehoben. Bezugnahmen auf die aufgehobene Verordnung gelten als Bezugnahmen auf die vorliegende Verordnung und sind nach Maßgabe der Entsprechungstabelle in Anhang III zu lesen.
+Artikel 81
+Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Sie gilt ab dem 10. Januar 2015, mit Ausnahme der Artikel 75 und 76, die ab dem 10. Januar 2014 gelten.
+Diese Verordnung ist in allen ihren Teilen verbindlich und gilt gemäß den Verträgen unmittelbar in den Mitgliedstaaten.
+ANHANG I
+ANHANG II
+ANHANG III
+ENTSPRECHUNGSTABELLE
+Verordnung (EG) Nr. 44/2001
+Diese Verordnung
+Artikel 1 Absatz 1
+Artikel 1 Absatz 1
+Artikel 1 Absatz 2 Einleitung
+Artikel 1 Absatz 2 Einleitung
+Artikel 1 Absatz 2 Buchstabe a
+Artikel 1 Absatz 2 Buchstaben a und f
+Artikel 1 Absatz 2 Buchstaben b bis d
+Artikel 1 Absatz 2 Buchstaben b bis d
+—
+Artikel 1 Absatz 2 Buchstabe e
+Artikel 1 Absatz 3
+—
+—
+Artikel 2
+Artikel 2
+Artikel 4
+Artikel 3
+Artikel 5
+Artikel 4
+Artikel 6
+Artikel 5, einleitende Worte
+Artikel 7, einleitende Worte
+Artikel 5 Nummer 1
+Artikel 7 Nummer 1
+Artikel 5 Nummer 2
+—
+Artikel 5 Nummern 3 und 4
+Artikel 7 Nummern 2 und 3
+—
+Artikel 7 Nummer 4
+Artikel 5 Nummern 5 bis 7
+Artikel 7 Nummern 5 bis 7
+Artikel 6
+Artikel 8
+Artikel 7
+Artikel 9
+Artikel 8
+Artikel 10
+Artikel 9
+Artikel 11
+Artikel 10
+Artikel 12
+Artikel 11
+Artikel 13
+Artikel 12
+Artikel 14
+Artikel 13
+Artikel 15
+Artikel 14
+Artikel 16
+Artikel 15
+Artikel 17
+Artikel 16
+Artikel 18
+Artikel 17
+Artikel 19
+Artikel 18
+Artikel 20
+Artikel 19 Nummern 1 und 2
+Artikel 21 Absatz 1
+—
+Artikel 21 Absatz 2
+Artikel 20
+Artikel 22
+Artikel 21
+Artikel 23
+Artikel 22
+Artikel 24
+Artikel 23 Absätze 1 und 2
+Artikel 25 Absätze 1 und 2
+Artikel 23 Absatz 3
+—
+Artikel 23 Absätze 4 und 5
+Artikel 25 Absätze 3 und 4
+—
+Artikel 25 Absatz 5
+Artikel 24
+Artikel 26 Absatz 1
+—
+Artikel 26 Absatz 2
+Artikel 25
+Artikel 27
+Artikel 26
+Artikel 28
+Artikel 27 Absatz 1
+Artikel 29 Absatz 1
+—
+Artikel 29 Absatz 2
+Artikel 27 Absatz 2
+Artikel 29 Absatz 3
+Artikel 28
+Artikel 30
+Artikel 29
+Artikel 31 Absatz 1
+—
+Artikel 31 Absatz 2
+—
+Artikel 31 Absatz 3
+—
+Artikel 31 Absatz 4
+Artikel 30
+Artikel 32 Absatz 1 Buchstaben a und b
+—
+Artikel 32 Absatz 1 Unterabsatz 2
+—
+Artikel 32 Absatz 2
+—
+Artikel 33
+—
+Artikel 34
+Artikel 31
+Artikel 35
+Artikel 32
+Artikel 2 Buchstabe a
+Artikel 33
+Artikel 36
+—
+Artikel 37
+—
+Artikel 39
+—
+Artikel 40
+—
+Artikel 41
+—
+Artikel 42
+—
+Artikel 43
+—
+Artikel 44
+Artikel 34
+Artikel 45 Absatz 1 Buchstaben a bis d
+Artikel 35 Absatz 1
+Artikel 45 Absatz 1 Buchstabe e
+Artikel 35 Absatz 2
+Artikel 45 Absatz 2
+Artikel 35 Absatz 3
+Artikel 45 Absatz 3
+Artikel 45 Absatz 4
+Artikel 36
+Artikel 52
+Artikel 37 Absatz 1
+Artikel 38 Buchstabe a
+Artikel 38
+—
+Artikel 39
+—
+Artikel 40
+—
+Artikel 41
+—
+Artikel 42
+—
+Artikel 43
+—
+Artikel 44
+—
+Artikel 45
+—
+Artikel 46
+—
+Artikel 47
+—
+Artikel 48
+—
+—
+Artikel 46
+—
+Artikel 47
+—
+Artikel 48
+—
+Artikel 49
+—
+Artikel 50
+—
+Artikel 51
+—
+Artikel 54
+Artikel 49
+Artikel 55
+Artikel 50
+—
+Artikel 51
+Artikel 56
+Artikel 52
+—
+Artikel 53
+—
+Artikel 54
+Artikel 53
+Artikel 55 Absatz 1
+—
+Artikel 55 Absatz 2
+Artikel 37 Absatz 2, Artikel 47 Absatz 3 und Artikel 57
+Artikel 56
+Artikel 61
+Artikel 57 Absatz 1
+Artikel 58 Absatz 1
+Artikel 57 Absatz 2
+—
+Artikel 57 Absatz 3
+Artikel 58 Absatz 2
+Artikel 57 Absatz 4
+Artikel 60
+Artikel 58
+Artikel 59 und Artikel 60
+Artikel 59
+Artikel 62
+Artikel 60
+Artikel 63
+Artikel 61
+Artikel 64
+Artikel 62
+Artikel 3
+Artikel 63
+—
+Artikel 64
+—
+Artikel 65
+Artikel 65 Absätze 1 und 2
+—
+Artikel 65 Absatz 3
+Artikel 66
+Artikel 66
+Artikel 67
+Artikel 67
+Artikel 68
+Artikel 68
+Artikel 69
+Artikel 69
+Artikel 70
+Artikel 70
+Artikel 71
+Artikel 71
+Artikel 72
+Artikel 72
+—
+Artikel 73
+Artikel 73
+Artikel 79
+Artikel 74 Absatz 1
+Artikel 75 Absatz 1 Buchstaben a, b und c und Artikel 76 Absatz 1 Buchstabe a
+Artikel 74 Absatz 2
+Artikel 77
+—
+Artikel 78
+—
+Artikel 80
+Artikel 75
+—
+Artikel 76
+Artikel 81
+Anhang I
+Artikel 76 Absatz 1 Buchstabe a
+Anhang II
+Artikel 75 Buchstabe a
+Anhang III
+Artikel 75 Buchstabe b
+Anhang IV
+Artikel 75 Buchstabe c
+Anhang V
+Anhang I und Anhang II
+Anhang VI
+Anhang II
+—
+Anhang III
+(
+1
+) ABl. L 335 vom 17.12.2009, S. 1.
+(
+2
+) ABl. L 324 vom 10.12.2007, S. 79.
+(
+3
+) ABl. L 174 vom 27.6.2001, S. 25.
