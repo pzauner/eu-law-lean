@@ -12,6 +12,13 @@ aus der Amtsblatt-Erstfassung `32022L2555`; ergänzend Art. 33 Abs. 1 DSGVO aus
 `02016R0679-20160504` für den fristenrechtlichen Quervergleich).
 
 Modelliert:
+* **Art. 2 Abs. 8–9 (Teilbefreiung für Sicherheits- und Verteidigungstätigkeiten)**:
+  Gezielte Anbindung an `istBefreitVonArt21NachArt2Abs8` und `istBefreitVonArt23NachArt2Abs8`
+  (`art20GovernanceAnwendbar`, `art21RisikomanagementAnwendbar`, `art23MeldepflichtAnwendbar`,
+  `pruefeArt21MitArt2Abs8`, `pruefeArt23MitArt2Abs8`): Art. 2 Abs. 8 suspendiert ausschließlich
+  Art. 21 und/oder Art. 23 in Bezug auf die betroffenen Tätigkeiten/Dienste, während
+  Einrichtungsstatus, Art. 20 (Governance), Art. 27 und Kapitel VII fortgelten (für
+  Vertrauensdiensteanbieter durch Art. 2 Abs. 9 gesperrt).
 * **Art. 20 Abs. 1–2 (Governance und Leitungsorgan)**: Billigungs- und Überwachungspflicht der
   Leitungsorgane wesentlicher und wichtiger Einrichtungen für Risikomanagementmaßnahmen nach
   Art. 21, persönliche Verantwortlichkeit der Leitungsorgane (vorbehaltlich nationaler
@@ -218,6 +225,38 @@ def unterliegtKapitelIV : EinrichtungsArt → Ergebnis
   | .nichtErfasst | .domaenennamenRegistrierungsdienstSonderregime => .nein
   | .offen => .offen
 
+/-- Prüft, ob die Governance-Pflichten nach **Art. 20** anwendbar sind:
+    Art. 2 Abs. 8 befreit ausdrücklich nur von Art. 21 oder Art. 23 und lässt Art. 20 unberührt! -/
+def art20GovernanceAnwendbar (s : GeltungsSachverhalt) : Ergebnis :=
+  unterliegtKapitelIV (klassifiziereEinrichtung s)
+
+/-- Prüft, ob die Risikomanagementpflichten nach **Art. 21** für die betrachteten
+    Tätigkeiten/Dienste anwendbar sind (einschließlich Teilbefreiung nach **Art. 2 Abs. 8** und
+    Rückausnahme für Vertrauensdiensteanbieter nach **Art. 2 Abs. 9**). -/
+def art21RisikomanagementAnwendbar (s : GeltungsSachverhalt) : Ergebnis :=
+  ergebnisUnd (unterliegtKapitelIV (klassifiziereEinrichtung s))
+    (ergebnisNicht (istBefreitVonArt21NachArt2Abs8 s))
+
+/-- Prüft, ob die Meldepflichten nach **Art. 23** für die betrachteten Tätigkeiten/Dienste
+    anwendbar sind (einschließlich Teilbefreiung nach **Art. 2 Abs. 8** und Rückausnahme für
+    Vertrauensdiensteanbieter nach **Art. 2 Abs. 9**). -/
+def art23MeldepflichtAnwendbar (s : GeltungsSachverhalt) : Ergebnis :=
+  ergebnisUnd (unterliegtKapitelIV (klassifiziereEinrichtung s))
+    (ergebnisNicht (istBefreitVonArt23NachArt2Abs8 s))
+
+/-- Ergebnis einer Pflichtprüfung nach Art. 21 oder Art. 23 unter sauberer Trennung zwischen
+    Nichtanwendbarkeit, tätigkeitsbezogener **Teilbefreiung nach Art. 2 Abs. 8** und materieller
+    Prüfungsbewertung (`Ergebnis`). -/
+inductive PflichtPruefungErgebnis where
+  /-- Die Einrichtung fällt nicht unter Kapitel IV (nicht erfasst oder Registrar-Sonderregime). -/
+  | nichtAnwendbar
+  /-- Die Einrichtung ist wesentlich/wichtig, aber für diese Tätigkeiten/Dienste nach
+      **Art. 2 Abs. 8** von der geprüften Pflicht (Art. 21 bzw. Art. 23) teilbefreit. -/
+  | befreitNachArt2Abs8
+  /-- Materielle Prüfung (`.ja`, `.nein` oder `.offen`). -/
+  | bewertung (e : Ergebnis)
+deriving DecidableEq, Repr
+
 /-- Lesarten zur deutschen Sprachfassung von **Art. 20 Abs. 1 Satz 1** („und für Verstöße gegen
     diesen Artikel durch die betreffenden Einrichtungen verantwortlich gemacht werden können“):
     * `enFrVerweisAufArt21`: Folgt der englischen („*infringements by the entities of that
@@ -378,6 +417,21 @@ def risikomanagementKonformArt21 (r : RisikomanagementSachverhalt) : Ergebnis :=
             (vonOption r.koordinierteBewertungArt22Beruecksichtigt)))
     ergebnisUnd struktur (vonOption r.verhaeltnismaessigUndStandDerTechnik)
 
+/-- Gesamtprüfung der Risikomanagementpflichten nach **Art. 21** unter Einbindung des
+    `GeltungsSachverhalt` und einer etwaigen **Teilbefreiung nach Art. 2 Abs. 8** (sowie
+    Art. 2 Abs. 9 für Vertrauensdiensteanbieter). -/
+def pruefeArt21MitArt2Abs8
+    (s : GeltungsSachverhalt) (r : RisikomanagementSachverhalt) : PflichtPruefungErgebnis :=
+  let art := klassifiziereEinrichtung s
+  match unterliegtKapitelIV art with
+  | .nein => .nichtAnwendbar
+  | .offen => .bewertung .offen
+  | .ja =>
+    match istBefreitVonArt21NachArt2Abs8 s with
+    | .ja => .befreitNachArt2Abs8
+    | .offen => .bewertung .offen
+    | .nein => .bewertung (risikomanagementKonformArt21 { r with einrichtungsArt := art })
+
 /-- Art. 21 Abs. 4: Stellt eine Einrichtung fest, dass sie den Maßnahmen nach Abs. 2 nicht
     nachkommt, muss sie unverzüglich Korrekturmaßnahmen ergreifen. -/
 def korrekturpflichtArt21Abs4 (verstossGegenAbs2Festgestellt : Option Bool)
@@ -466,6 +520,21 @@ def meldestufeEingehaltenArt23 : MeldeStufeArt23 → Ergebnis
         | none => .offen
         | some dAbschluss => vonBool (innerhalbEinesMonats dAbschluss)
 
+/-- Gesamtprüfung einer Meldestufe nach **Art. 23 Abs. 4** unter Einbindung des
+    `GeltungsSachverhalt` und einer etwaigen **Teilbefreiung nach Art. 2 Abs. 8** (sowie
+    Art. 2 Abs. 9 für Vertrauensdiensteanbieter). -/
+def pruefeArt23MitArt2Abs8
+    (s : GeltungsSachverhalt) (stufe : MeldeStufeArt23) : PflichtPruefungErgebnis :=
+  let art := klassifiziereEinrichtung s
+  match unterliegtKapitelIV art with
+  | .nein => .nichtAnwendbar
+  | .offen => .bewertung .offen
+  | .ja =>
+    match istBefreitVonArt23NachArt2Abs8 s with
+    | .ja => .befreitNachArt2Abs8
+    | .offen => .bewertung .offen
+    | .nein => .bewertung (meldestufeEingehaltenArt23 stufe)
+
 /-- **Art. 23 Abs. 1 UAbs. 1 Satz 4**: Mit der bloßen Meldung wird keine höhere Haftung der
     meldenden Einrichtung begründet. -/
 def bloeseMeldungBegruendetHoehereHaftung : Bool := false
@@ -519,6 +588,65 @@ theorem art20_abs1_lesarten_divergenz :
         nationalesOeffentlichesHaftungsrechtErlaubt := none }
     leitungsorganHaftbarArt20Abs1 .enFrVerweisAufArt21 g (some true) (some false) = .offen ∧
     leitungsorganHaftbarArt20Abs1 .wortlautDeArt20 g (some true) (some false) = .nein := by
+  decide
+
+/-- **Teilbefreiung nach Art. 2 Abs. 8 in Kapitel IV (Art. 20 vs. Art. 21 und Art. 23)**:
+    * Wird eine wesentliche Einrichtung (z. B. großer Cloud- oder Infrastrukturbetreiber) nach
+      Art. 2 Abs. 8 für bestimmte Verteidigungs- oder Sicherheitstätigkeiten von Art. 21 und Art. 23
+      ausgenommen, bleibt sie `.wesentlich`, unterliegt weiter **Art. 20** (Governance) und
+      **Art. 27** (Register), während **Art. 21** und **Art. 23** für diese Tätigkeiten
+      `.befreitNachArt2Abs8` sind.
+    * Bei bloßer Teilbefreiung von Art. 21 (`nurArt21`) bleibt Art. 23 uneingeschränkt aktiv.
+    * Bei einem Vertrauensdiensteanbieter sperrt **Art. 2 Abs. 9** die Teilbefreiung vollständig,
+      sodass sowohl Art. 21 als auch Art. 23 weiterhin verbindlich geprüft werden. -/
+theorem art2_abs8_teilbefreiung_suspendiert_nur_art21_und_art23 :
+    let daten : UnternehmensDaten :=
+      { beschaeftigte := 300
+        jahresumsatzEuro := 80_000_000
+        jahresbilanzsummeEuro := 60_000_000
+        oeffentlicheBeteiligungMind25Prozent := false
+        aggregierteKlasseMitPartnern := some none
+        mitgliedstaatWendetUnabhaengigkeitErwG16An := some false }
+    let sAbs8Beide : GeltungsSachverhalt :=
+      { datum := datumAnwendungsbeginn
+        rolle := .sonstigeAnhangI .digitaleInfrastruktur
+        groessenDaten := some daten
+        erbringtDiensteOderTaetigkeitInUnion := some true
+        istJustizParlamentOderZentralbank := some false
+        oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung := some false
+        nationaleAusnahmeSicherheitArt2Abs8 := some .art21UndArt23
+        doraArt2Abs4NationalAusgenommen := some false
+        istKritischeEinrichtungCER := some false
+        einstufungArt2Abs2BbisE := some .nichtEingestuft
+        altBetreiberWesentlicherDiensteArt3Abs1g := some false
+        mitgliedstaatNutztOptInArt2Abs5 := some false }
+    let sAbs8NurArt21 : GeltungsSachverhalt :=
+      { sAbs8Beide with nationaleAusnahmeSicherheitArt2Abs8 := some .nurArt21 }
+    let sQvda : GeltungsSachverhalt :=
+      { sAbs8Beide with rolle := .qualifizierterVertrauensdiensteanbieter }
+    let rOhneMfa : RisikomanagementSachverhalt :=
+      { einrichtungsArt := .wesentlich
+        umsetzungMassnahme := fun m =>
+          if m == .multiFaktorUndGesicherteKommunikation then some false else some true
+        gefahrenuebergreifenderAnsatz := some true
+        lieferkettenSchwachstellenBeruecksichtigt := some true
+        koordinierteBewertungArt22Beruecksichtigt := some true
+        verhaeltnismaessigUndStandDerTechnik := some true }
+    klassifiziereEinrichtung sAbs8Beide = .wesentlich ∧
+    art20GovernanceAnwendbar sAbs8Beide = .ja ∧
+    art27RegisterpflichtAnwendbar sAbs8Beide true = .ja ∧
+    art21RisikomanagementAnwendbar sAbs8Beide = .nein ∧
+    art23MeldepflichtAnwendbar sAbs8Beide = .nein ∧
+    pruefeArt21MitArt2Abs8 sAbs8Beide rOhneMfa = .befreitNachArt2Abs8 ∧
+    pruefeArt23MitArt2Abs8 sAbs8Beide (.fruehwarnung24h 25) = .befreitNachArt2Abs8 ∧
+    art21RisikomanagementAnwendbar sAbs8NurArt21 = .nein ∧
+    art23MeldepflichtAnwendbar sAbs8NurArt21 = .ja ∧
+    pruefeArt21MitArt2Abs8 sAbs8NurArt21 rOhneMfa = .befreitNachArt2Abs8 ∧
+    pruefeArt23MitArt2Abs8 sAbs8NurArt21 (.fruehwarnung24h 25) = .bewertung .nein ∧
+    art21RisikomanagementAnwendbar sQvda = .ja ∧
+    art23MeldepflichtAnwendbar sQvda = .ja ∧
+    pruefeArt21MitArt2Abs8 sQvda rOhneMfa = .bewertung .nein ∧
+    pruefeArt23MitArt2Abs8 sQvda (.fruehwarnung24h 25) = .bewertung .nein := by
   decide
 
 /-- **Kapitel IV (Art. 20, 21, 23)** gilt für wesentliche und wichtige Einrichtungen, aber

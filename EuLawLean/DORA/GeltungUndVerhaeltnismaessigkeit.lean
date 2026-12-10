@@ -9,8 +9,8 @@ Rechtsakt: Verordnung (EU) 2022/2554 des Europäischen Parlaments und des Rates 
 Nr. 1060/2009, (EU) Nr. 648/2012, (EU) Nr. 600/2014, (EU) Nr. 909/2014 und (EU) 2016/1011
 (Digital Operational Resilience Act / DORA), konsolidierte Fassung vom 27. 12. 2022 inkl.
 Berichtigung ABl. L 90822 vom 19. 12. 2024, S. 1 (CELEX `02022R2554-20221227`; Erwägungsgründe aus
-der Amtsblatt-Erstfassung `32022R2554`; ergänzend Art. 4 NIS-2-Richtlinie (EU) 2022/2555 aus
-`32022L2555`).
+der Amtsblatt-Erstfassung `32022R2554`; ergänzend Art. 2 Abs. 10 und Art. 4 NIS-2-Richtlinie
+(EU) 2022/2555 aus `02022L2555-20221227` bzw. `32022L2555`).
 
 Berichtigungsgeschichte (Erstfassung `32022R2554` vs. konsolidierte Fassung `02022R2554-20221227`):
 * Die Berichtigung ABl. L 90822 vom 19. 12. 2024 betrifft im operativen Teil (Art. 1–58) inhaltlich
@@ -47,13 +47,15 @@ Modelliert:
   **Art. 2 Abs. 3 Buchst. e** (KMU-Ausnahme für Versicherungsvermittler), wo Nr. 64 jede mögliche
   Regelungslücke schließt; für die vier von Nr. 60 ausgeschlossenen Marktinfrastrukturen entsteht
   aus dem Wortlaut von Nr. 64 daher keine materielle Rechtsfolge.
-* **Art. 1 Abs. 2 DORA i. V. m. Art. 4 Abs. 1–2 NIS-2-RL (EU) 2022/2555 und Art. 32 Abs. 8 DORA**:
+* **Art. 1 Abs. 2 DORA i. V. m. Art. 2 Abs. 10, Art. 4 Abs. 1–2 NIS-2-RL (EU) 2022/2555 und Art. 32 Abs. 8 DORA**:
   *Lex-specialis*-Vorrang von DORA gegenüber NIS-2 für unter DORA fallende Finanzunternehmen,
-  Fortgeltung der NIS-2-RL nach Art. 4 Abs. 1 Satz 2 NIS-2 für nach Art. 2 Abs. 3 oder Abs. 4 DORA
-  ausgenommene Stellen (z. B. Postgiroamt nach Art. 2 Abs. 3 Buchst. f oder national nach Art. 2
-  Abs. 4 ausgenommenes CRD-Institut) sowie **kumulative Parallelaufsicht** (DORA und NIS-2
-  nebeneinander) nach Art. 32 Abs. 8 DORA und ErwG 20 **ausschließlich** für als kritisch
-  eingestufte IKT-Drittdienstleister (**CTPP**), nicht für sonstige IKT-Drittdienstleister.
+  Fortgeltung der NIS-2-RL nach Art. 4 Abs. 1 Satz 2 NIS-2 für gesetzlich nach **Art. 2 Abs. 3**
+  DORA ausgenommene Stellen (z. B. Postgiroamt nach Art. 2 Abs. 3 Buchst. f), hingegen
+  **Doppelbefreiung** nach **Art. 2 Abs. 10 NIS-2** für national nach **Art. 2 Abs. 4 DORA**
+  ausgenommene Stellen i. S. d. Art. 2 Abs. 5 Nr. 4–23 RL 2013/36/EU (weder DORA noch NIS-2
+  gelten!), sowie **kumulative Parallelaufsicht** (DORA und NIS-2 nebeneinander) nach Art. 32
+  Abs. 8 DORA und ErwG 20 **ausschließlich** für als kritisch eingestufte IKT-Drittdienstleister
+  (**CTPP**), nicht für sonstige IKT-Drittdienstleister.
 * **Art. 4 und Art. 16 (entkoppelt von Art. 3 Nr. 60)**: Verhältnismäßigkeitsgrundsatz und
   **vereinfachter IKT-Risikomanagementrahmen** (Art. 16 Abs. 1 UAbs. 1: Befreiung von Art. 5–15
   für genau fünf Kategorien — kleine/nicht verflochtene Wertpapierfirmen, PSD2-ausgenommene
@@ -310,6 +312,10 @@ def nis2_art4_1 : Zitat := zitat "32022L2555" "Art. 4 Abs. 1"
   fallenden Einrichtungen eines bestimmten Sektors gelten, kommen die einschlägigen Bestimmungen \
   dieser Richtlinie weiterhin für Einrichtungen zur Anwendung, die nicht unter diese \
   sektorspezifischen Rechtsakte der Union fallen."
+
+def nis2_art2_10 : Zitat := zitat "02022L2555-20221227" "Art. 2 Abs. 10"
+  "Diese Richtlinie gilt nicht für Einrichtungen, die die Mitgliedstaaten gemäß Artikel 2 Absatz 4 \
+  der Verordnung (EU) 2022/2554 vom Anwendungsbereich der genannten Verordnung ausgenommen haben."
 
 /-! ## Zeitlicher Geltungsbeginn (Art. 64) -/
 
@@ -590,7 +596,7 @@ def doraAnwendbar (lesart15 : LesartEbavSchwelle15) (s : GeltungsSachverhalt) : 
         | none => .offen
       | .offen => .offen
 
-/-! ## Verhältnis zur NIS-2-Richtlinie (EU) 2022/2555 (Art. 1 Abs. 2 DORA, Art. 4 NIS-2, Art. 32 Abs. 8 DORA) -/
+/-! ## Verhältnis zur NIS-2-Richtlinie (EU) 2022/2555 (Art. 1 Abs. 2 DORA, Art. 2 Abs. 10 und Art. 4 NIS-2, Art. 32 Abs. 8 DORA) -/
 
 /-- Ergebnis der Konkurrenzprüfung zwischen DORA und NIS-2-Richtlinie (EU) 2022/2555. -/
 inductive Nis2VerhaeltnisErgebnis where
@@ -598,9 +604,15 @@ inductive Nis2VerhaeltnisErgebnis where
       die einschlägigen NIS-2-Pflichten (Risikomanagement, Meldung, Aufsicht Kapitel VII). -/
   | doraLexSpecialisVerdraengtNis2
   /-- Art. 4 Abs. 1 Satz 2 NIS-2: Das Unternehmen fällt nicht unter DORA (insbesondere wegen
-      Ausnahme nach Art. 2 Abs. 3 oder nationaler Ausnahme nach Art. 2 Abs. 4), sodass NIS-2
-      weiterhin anwendbar bleibt. -/
+      gesetzlicher Ausnahme nach Art. 2 Abs. 3 — ausdrücklich **nicht** bei nationalem Opt-out
+      nach Art. 2 Abs. 4 DORA, für den Art. 2 Abs. 10 NIS-2 greift), sodass NIS-2 weiterhin
+      anwendbar bleibt. -/
   | nis2GiltWeiterWegenDoraAusnahme
+  /-- Art. 2 Abs. 10 NIS-2 i. V. m. Art. 2 Abs. 4 DORA: Durch nationales Opt-out nach Art. 2
+      Abs. 4 DORA ausgenommene Stellen i. S. d. Art. 2 Abs. 5 Nr. 4–23 RL 2013/36/EU sind
+      ausdrücklich auch vom Anwendungsbereich der NIS-2-RL ausgeschlossen — weder DORA noch NIS-2
+      gelten! -/
+  | doppelbefreiungDoraArt2Abs4UndNis2Art2Abs10
   /-- Art. 32 Abs. 8 DORA i. V. m. ErwG 20: Für als **kritisch eingestufte** IKT-Drittdienstleister
       (**CTPP**) gilt der DORA-Überwachungsrahmen (Kapitel V Abschnitt II) unbeschadet der NIS-2-RL
       (kumulative Parallelaufsicht). -/
@@ -620,7 +632,10 @@ deriving DecidableEq, Repr
 
 /-- Bestimmt das Verhältnis zwischen DORA und NIS-2-RL (EU) 2022/2555.
     * Finanzunternehmen unter DORA + NIS-2 → *lex specialis* (Art. 1 Abs. 2 DORA / Art. 4 Abs. 1 NIS-2).
-    * Von DORA ausgenommene Stellen (Art. 2 Abs. 3/4) + NIS-2 → NIS-2 gilt weiter (Art. 4 Abs. 1 Satz 2 NIS-2).
+    * National nach **Art. 2 Abs. 4 DORA** ausgenommene CRD-Art.-2-Abs.-5-Nr.-4–23-Stellen →
+      **Doppelbefreiung** nach **Art. 2 Abs. 10 NIS-2** (weder DORA noch NIS-2 gelten!).
+    * Gesetzlich nach **Art. 2 Abs. 3 DORA** ausgenommene Stellen (z. B. Postgiroamt) + NIS-2 →
+      NIS-2 gilt weiter (Art. 4 Abs. 1 Satz 2 NIS-2).
     * Als **kritisch eingestufte** IKT-Drittdienstleister (**CTPP**) + NIS-2 → kumulative
       Parallelaufsicht beider Rechtsakte (Art. 32 Abs. 8 DORA, ErwG 20).
     * **Nicht** als CTPP eingestufte IKT-Drittdienstleister + NIS-2 → keine direkte DORA-CTPP-Aufsicht,
@@ -646,10 +661,20 @@ def verhaeltnisZuNis2 (lesart15 : LesartEbavSchwelle15) (s : GeltungsSachverhalt
       | _, _ => .offen
     | .sonstigesUnternehmen => .offen
   | .nein =>
-    match wesentlichOderWichtigNis2 with
-    | some true => .nis2GiltWeiterWegenDoraAusnahme
-    | some false => .keinesVonBeiden
-    | none => .offen
+    match ausnahmeArt2Abs4 s with
+    | .ja =>
+      -- Art. 2 Abs. 10 NIS-2: National nach Art. 2 Abs. 4 DORA ausgenommene Stellen sind
+      -- ausdrücklich auch vom Anwendungsbereich der NIS-2-RL ausgeschlossen.
+      .doppelbefreiungDoraArt2Abs4UndNis2Art2Abs10
+    | .offen =>
+      match wesentlichOderWichtigNis2 with
+      | some false => .keinesVonBeiden
+      | some true | none => .offen
+    | .nein =>
+      match wesentlichOderWichtigNis2 with
+      | some true => .nis2GiltWeiterWegenDoraAusnahme
+      | some false => .keinesVonBeiden
+      | none => .offen
   | .offen => .offen
 
 /-! ## Verhältnismäßigkeit, Art. 16 und Kleinstunternehmen (entkoppelt: Art. 3 Nr. 53, 60; Art. 4, 16) -/
@@ -1010,16 +1035,29 @@ theorem nis2_lex_specialis_spaltung_und_ctpp_kumulation :
     verhaeltnisZuNis2 .wortlautDeWenigerAls15 iktAnbieter (some false) (some true) =
       .nurNis2KeineDirekteDoraCtppAufsicht := ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Auch ein nationales Opt-out nach Art. 2 Abs. 4 DORA entlässt eine unter NIS-2 fallende Stelle
-    nicht aus der Cybersicherheitsaufsicht: Über Art. 4 Abs. 1 Satz 2 NIS-2 greift NIS-2 wieder ein. -/
-theorem art2_abs4_opt_out_rueckfall_in_nis2 :
+/-- **Art. 2 Abs. 10 NIS-2 i. V. m. Art. 2 Abs. 4 DORA (Doppelbefreiung)**:
+    Nimmt ein Mitgliedstaat eine Stelle i. S. d. Art. 2 Abs. 5 Nr. 4–23 RL 2013/36/EU gemäß
+    Art. 2 Abs. 4 DORA national von DORA aus, ist diese Stelle kraft **Art. 2 Abs. 10 NIS-2**
+    ausdrücklich auch vom Anwendungsbereich der NIS-2-RL ausgeschlossen — es gelten weder DORA
+    noch NIS-2 (anders als beim Postgiroamt nach Art. 2 Abs. 3 Buchst. f oben, wo NIS-2 nach
+    Art. 4 Abs. 1 Satz 2 weitergilt). Bleibt die nationale Art.-2-Abs.-4-Entscheidung offen
+    (`none`), liefert `verhaeltnisZuNis2` ehrlich `.offen` statt stillschweigend `false`
+    anzunehmen. -/
+theorem art2_abs4_opt_out_doppelbefreiung_nach_nis2_art2_abs10 :
     let crdOptOut : GeltungsSachverhalt := {
       beispielKreditinstitut geltungsbeginnDatum (some ⟨100, 20000000, 20000000⟩) with
       crdArt2Abs5Nr4Bis23Stelle := some true
       mitgliedstaatNutztArt2Abs4Ausnahme := some true
     }
+    let crdOptOutOffen : GeltungsSachverhalt := {
+      crdOptOut with
+      postgiroamtArt2Abs5Nr3Crd := some true
+      mitgliedstaatNutztArt2Abs4Ausnahme := none
+    }
     verhaeltnisZuNis2 .wortlautDeWenigerAls15 crdOptOut none (some true) =
-      .nis2GiltWeiterWegenDoraAusnahme := rfl
+      .doppelbefreiungDoraArt2Abs4UndNis2Art2Abs10 ∧
+    verhaeltnisZuNis2 .wortlautDeWenigerAls15 crdOptOutOffen none (some true) =
+      .offen := ⟨rfl, rfl⟩
 
 /-- Grundlegende Staatsfunktionen nach Art. 1 Abs. 3 halten die DORA-Anwendung stets ehrlich `.offen`. -/
 theorem art1_abs3_staatsfunktion_offen :

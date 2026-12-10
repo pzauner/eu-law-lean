@@ -15,14 +15,15 @@ Aufhebung der Richtlinie (EU) 2016/1148 (NIS-2-Richtlinie), konsolidierte Fassun
 
 Berichtigungsgeschichte (Erstfassung `32022L2555` vs. konsolidierte Fassung `02022L2555-20221227`):
 * Von den neun Berichtigungen `32022L2555R(01)` bis `R(09)` betrifft ausschließlich `32022L2555R(04)`
-  (ABl. L vom 22. 12. 2023, S. 1) die deutsche Sprachfassung; sie ist in `02022L2555-20221227`
-  vollständig eingearbeitet (materielle Änderung in Art. 33 Abs. 2: „wesentliche Einrichtungen“ →
-  „wichtige Einrichtungen“, dokumentiert in `EuLawLean.NIS2.AufsichtUndSanktionen`).
-* Redaktionelle Fehlverweise im geltenden deutschen konsolidierten Text `02022L2555-20221227`:
+  (ABl. L vom 22. 12. 2023, S. 1, ELI
+  `http://data.europa.eu/eli/dir/2022/2555/corrigendum/2023-12-22/oj`) die deutsche Sprachfassung;
+  sie ist in `02022L2555-20221227` vollständig eingearbeitet (materielle Änderung in **Art. 33
+  Abs. 4 Einleitungssatz**: „Durchsetzungsbefugnisse in Bezug auf wesentliche Einrichtungen
+  mindestens dazu befugt sind,“ → „wichtige Einrichtungen“, dokumentiert in
+  `EuLawLean.NIS2.AufsichtUndSanktionen`).
+* Redaktioneller Fehlverweis im geltenden deutschen konsolidierten Text `02022L2555-20221227`:
   - **Art. 27 Abs. 1** verweist in der deutschen Fassung auf „im Einklang mit Artikel 4“ (statt
     „Absatz 4“; EN: „*in accordance with paragraph 4*“, FR: „*conformément au paragraphe 4*“).
-  - **Art. 10 Abs. 9** verweist in der deutschen Fassung auf „Absatz 12 Absatz 1“ (statt
-    „Artikel 12 Absatz 1“; EN: „*Article 12(1)*“, FR: „*l'article 12, paragraphe 1*“).
 
 Modelliert:
 * **Art. 41, 42–45, Art. 3 Abs. 3 und Art. 27 Abs. 2**: Zeitliche Stichtage — Inkrafttreten
@@ -45,12 +46,14 @@ Modelliert:
   Sondereinstufungen nach Buchst. b–e, CER-kritische Einrichtungen nach Art. 2 Abs. 3),
   eigenständige Drittkategorie der **Domänennamen-Registrierungsdienste** (Art. 2 Abs. 4 — weder
   wesentliche noch wichtige Einrichtung nach Art. 3 Abs. 1–2!), fakultative Ausweitung nach Art. 2
-  Abs. 5, Ausschlüsse (Justiz, Parlamente, Zentralbanken nach Art. 6 Nr. 35; nationale Sicherheit,
-  Verteidigung, Strafverfolgung nach Art. 2 Abs. 7–8 samt **Rückausnahme für
-  Vertrauensdiensteanbieter nach Art. 2 Abs. 9**; sowie die **Doppelbefreiung nach Art. 2 Abs. 10**
-  für national nach Art. 2 Abs. 4 DORA ausgenommene Stellen) und exakte Klassifikation in
-  `EinrichtungsArt` (`.wesentlich`, `.wichtig`, `.domaenennamenRegistrierungsdienstSonderregime`,
-  `.nichtErfasst`, `.offen`).
+  Abs. 5, Vollausschlüsse (Justiz, Parlamente, Zentralbanken nach Art. 6 Nr. 35; öffentliche
+  Verwaltung im Bereich nationale Sicherheit, Verteidigung, Strafverfolgung nach Art. 2 Abs. 7;
+  sowie die **Doppelbefreiung nach Art. 2 Abs. 10** für national nach Art. 2 Abs. 4 DORA
+  ausgenommene Stellen), **Teilbefreiung nach Art. 2 Abs. 8** (ausdrücklich nur von Art. 21 oder
+  Art. 23 für die betreffenden Tätigkeiten/Dienste unter Erhalt des Einrichtungsstatus sowie von
+  Art. 20, Art. 27 und Kapitel VII) samt **Rückausnahme für Vertrauensdiensteanbieter nach Art. 2
+  Abs. 9** und exakte Klassifikation in `EinrichtungsArt` (`.wesentlich`, `.wichtig`,
+  `.domaenennamenRegistrierungsdienstSonderregime`, `.nichtErfasst`, `.offen`).
 * **Art. 4 Abs. 1–2 i. V. m. DORA (VO (EU) 2022/2554)**: Sektorspezifischer *Lex-specialis*-Vorrang
   einschließlich präziser Trennung zwischen DORA-Art.-2-Abs.-3-Ausnahmen (NIS-2 gilt nach Art. 4
   Abs. 1 Satz 2 weiter, sofern NIS-2-Sektor einschlägig), DORA-Art.-2-Abs.-4-Ausnahmen (auch von
@@ -73,6 +76,10 @@ Nicht modelliert:
   (sie werden ehrlich als `Option Bool`-Parameter übergeben).
 * Hinweis zur Verbandsklagen-RL (EU) 2020/1828 (`EuLawLean.Verbandsklagen.GeltungUndEinrichtungen`):
   Die NIS-2-Richtlinie ist nicht in Anhang I der Verbandsklagen-Richtlinie aufgeführt.
+* Nicht modellierter redaktioneller Hinweis zur deutschen Sprachfassung: Art. 10 Abs. 9
+  (CSIRT-Notifizierung, nicht Gegenstand dieses Moduls) enthält im konsolidierten deutschen Text
+  `02022L2555-20221227` den offensichtlichen Druckfehler „gemäß Absatz 12 Absatz 1“ statt
+  „Artikel 12 Absatz 1“ (EN: „*Article 12(1)*“, FR: „*l'article 12, paragraphe 1*“).
 -/
 
 namespace EuLawLean.NIS2
@@ -121,6 +128,12 @@ def vonOption : Option Bool → Ergebnis
   | some true => .ja
   | some false => .nein
   | none => .offen
+
+/-- Umwandlung eines `Ergebnis` in ein `Option Bool` (`.offen` → `none`). -/
+def zuOption : Ergebnis → Option Bool
+  | .ja => some true
+  | .nein => some false
+  | .offen => none
 
 /-! ## Wörtliche Zitate (`02022L2555-20221227`, Erwägungsgründe aus `32022L2555`) -/
 
@@ -615,9 +628,11 @@ def bestimmeGroessenklasse (d : UnternehmensDaten) : Option Groessenklasse :=
       | some false => some agg
       | none => none
 
-/-- Art. 2 Abs. 1 UAbs. 2 NIS-2: Die Nichtanwendung von Art. 3 Abs. 4 des Anhangs der Empfehlung
-    2003/361/EG bewirkt, dass eine öffentliche Beteiligung von `≥ 25 %` (z. B. kommunale Stadtwerke)
-    die Größenklasse aus Eigendaten niemals verändert. -/
+/-- Struktureigenschaft des Modells zu **Art. 2 Abs. 1 UAbs. 2 NIS-2**: Dokumentiert, dass
+    `groessenklasseEigenDaten` das Feld `oeffentlicheBeteiligungMind25Prozent` bewusst nicht
+    auswertet, um die Nichtanwendung von Art. 3 Abs. 4 des Anhangs der Empfehlung 2003/361/EG
+    (z. B. bei kommunalen Stadtwerken) abzubilden (strukturelle Modelleigenschaft, kein
+    eigenständiger Normkonflikt-Befund). -/
 theorem art3_abs4_empfehlung_ohne_wirkung (d : UnternehmensDaten) :
     groessenklasseEigenDaten { d with oeffentlicheBeteiligungMind25Prozent := true } =
     groessenklasseEigenDaten { d with oeffentlicheBeteiligungMind25Prozent := false } := by
@@ -684,6 +699,18 @@ inductive EinstufungArt2Abs2BbisE where
   | alsWichtigEingestuft
 deriving DecidableEq, Repr
 
+/-- Umfang einer mitgliedstaatlichen **Teilbefreiung nach Art. 2 Abs. 8** für sicherheits-,
+    verteidigungs- oder strafverfolgungsbezogene Tätigkeiten oder Dienste („von den in Artikel 21
+    oder 23 festgelegten Verpflichtungen in Bezug auf diese Tätigkeiten oder Dienste“).
+    Anders als Art. 2 Abs. 7 und Art. 2 Abs. 10 handelt es sich ausdrücklich um keinen
+    Vollausschluss aus der Richtlinie! -/
+inductive TeilbefreiungArt2Abs8Umfang where
+  | keine
+  | nurArt21
+  | nurArt23
+  | art21UndArt23
+deriving DecidableEq, Repr
+
 /-- Vollständiger Sachverhalt zur Bestimmung des Anwendungsbereichs und der `EinrichtungsArt`
     nach Art. 2, Art. 3 und Art. 6 Nr. 35 NIS-2 (ohne versteckte Standardwerte). -/
 structure GeltungsSachverhalt where
@@ -697,11 +724,15 @@ structure GeltungsSachverhalt where
       (gesetzlich aus dem Begriff „Einrichtung der öffentlichen Verwaltung“ ausgenommen)? -/
   istJustizParlamentOderZentralbank : Option Bool
   /-- Art. 2 Abs. 7: Einrichtung der öffentlichen Verwaltung in den Bereichen nationale Sicherheit,
-      öffentliche Sicherheit, Verteidigung oder Strafverfolgung. -/
+      öffentliche Sicherheit, Verteidigung oder Strafverfolgung (Vollausschluss, vorbehaltlich
+      Art. 2 Abs. 9 für Vertrauensdiensteanbieter). -/
   oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung : Option Bool
-  /-- Art. 2 Abs. 8: Hat der Mitgliedstaat die Einrichtung im Bereich Sicherheit/Verteidigung/
-      Strafverfolgung von den NIS-2-Verpflichtungen ausgenommen? -/
-  nationaleAusnahmeSicherheitArt2Abs8 : Option Bool
+  /-- Art. 2 Abs. 8: Hat der Mitgliedstaat die Einrichtung in Bezug auf bestimmte Tätigkeiten oder
+      Dienste im Bereich Sicherheit/Verteidigung/Strafverfolgung (oder ausschließliche Dienste für
+      Art.-2-Abs.-7-Stellen) von den Verpflichtungen der **Art. 21 oder Art. 23** ausgenommen?
+      (Teilbefreiung: lässt Einrichtungsstatus, Art. 3 Abs. 4, Art. 20, Art. 27 und Kapitel VII
+      unberührt; greift nach Art. 2 Abs. 9 nicht für Vertrauensdiensteanbieter!) -/
+  nationaleAusnahmeSicherheitArt2Abs8 : Option TeilbefreiungArt2Abs8Umfang
   /-- Art. 2 Abs. 10: Hat der Mitgliedstaat die Einrichtung gemäß **Art. 2 Abs. 4 DORA**
       (VO (EU) 2022/2554) vom Anwendungsbereich der DORA ausgenommen? -/
   doraArt2Abs4NationalAusgenommen : Option Bool
@@ -720,26 +751,59 @@ structure GeltungsSachverhalt where
   mitgliedstaatNutztOptInArt2Abs5 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Prüft die gesetzlichen und nationalen Ausschlusstatbestände (Art. 2 Abs. 7–10, Art. 6 Nr. 35).
-    Beachte **Art. 2 Abs. 9**: Die Ausschlüsse der Abs. 7 und 8 greifen **nicht**, wenn die
-    Einrichtung als Vertrauensdiensteanbieter auftritt! -/
+/-- Prüft die **Vollausschluss**-Tatbestände aus dem Anwendungsbereich der Richtlinie
+    (**Art. 2 Abs. 7**, **Art. 2 Abs. 10**, **Art. 6 Nr. 35**).
+    * **Art. 2 Abs. 8** gehört ausdrücklich **nicht** hierher: Er gewährt lediglich eine
+      tätigkeitsbezogene Teilbefreiung von Art. 21 oder Art. 23 (`istBefreitVonArt21NachArt2Abs8`,
+      `istBefreitVonArt23NachArt2Abs8`, `istTeilbefreitArt2Abs8`) und belässt die Einrichtung im
+      Anwendungsbereich der Richtlinie!
+    * **Art. 2 Abs. 9**: Der Vollausschluss des Art. 2 Abs. 7 greift **nicht**, wenn die
+      Einrichtung als Vertrauensdiensteanbieter auftritt. -/
 def istAusgeschlossenArt2 (s : GeltungsSachverhalt) : Ergebnis :=
   let ausDoraArt2Abs10 : Ergebnis := vonOption s.doraArt2Abs4NationalAusgenommen
   let ausJustizParlamentZentralbank : Ergebnis :=
     if s.rolle.istOeffentlicheVerwaltung then vonOption s.istJustizParlamentOderZentralbank
     else .nein
-  let ausSicherheitAbs7Und8 : Ergebnis :=
+  let ausSicherheitAbs7 : Ergebnis :=
     if s.rolle.istVertrauensdiensteanbieter then
-      -- Art. 2 Abs. 9: Abs. 7 und 8 finden keine Anwendung!
+      -- Art. 2 Abs. 9: Abs. 7 findet keine Anwendung!
       .nein
+    else if s.rolle.istOeffentlicheVerwaltung then
+      vonOption s.oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung
     else
-      let abs7 :=
-        if s.rolle.istOeffentlicheVerwaltung then
-          vonOption s.oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung
-        else .nein
-      let abs8 := vonOption s.nationaleAusnahmeSicherheitArt2Abs8
-      ergebnisOder abs7 abs8
-  ergebnisOder ausDoraArt2Abs10 (ergebnisOder ausJustizParlamentZentralbank ausSicherheitAbs7Und8)
+      .nein
+  ergebnisOder ausDoraArt2Abs10 (ergebnisOder ausJustizParlamentZentralbank ausSicherheitAbs7)
+
+/-- Prüft, ob die Einrichtung nach **Art. 2 Abs. 8** in Bezug auf die betrachteten Tätigkeiten oder
+    Dienste von den **Risikomanagementpflichten nach Art. 21** teilbefreit ist (unter Beachtung
+    der Rückausnahme für Vertrauensdiensteanbieter nach **Art. 2 Abs. 9**). -/
+def istBefreitVonArt21NachArt2Abs8 (s : GeltungsSachverhalt) : Ergebnis :=
+  if s.rolle.istVertrauensdiensteanbieter then
+    -- Art. 2 Abs. 9: Abs. 8 findet keine Anwendung!
+    .nein
+  else
+    match s.nationaleAusnahmeSicherheitArt2Abs8 with
+    | some .nurArt21 | some .art21UndArt23 => .ja
+    | some .keine | some .nurArt23 => .nein
+    | none => .offen
+
+/-- Prüft, ob die Einrichtung nach **Art. 2 Abs. 8** in Bezug auf die betrachteten Tätigkeiten oder
+    Dienste von den **Meldepflichten nach Art. 23** teilbefreit ist (unter Beachtung der
+    Rückausnahme für Vertrauensdiensteanbieter nach **Art. 2 Abs. 9**). -/
+def istBefreitVonArt23NachArt2Abs8 (s : GeltungsSachverhalt) : Ergebnis :=
+  if s.rolle.istVertrauensdiensteanbieter then
+    -- Art. 2 Abs. 9: Abs. 8 findet keine Anwendung!
+    .nein
+  else
+    match s.nationaleAusnahmeSicherheitArt2Abs8 with
+    | some .nurArt23 | some .art21UndArt23 => .ja
+    | some .keine | some .nurArt21 => .nein
+    | none => .offen
+
+/-- Prüft, ob überhaupt eine **Teilbefreiung nach Art. 2 Abs. 8** (von Art. 21 und/oder Art. 23)
+    greift; bei Vertrauensdiensteanbietern kraft **Art. 2 Abs. 9** stets `.nein`. -/
+def istTeilbefreitArt2Abs8 (s : GeltungsSachverhalt) : Ergebnis :=
+  ergebnisOder (istBefreitVonArt21NachArt2Abs8 s) (istBefreitVonArt23NachArt2Abs8 s)
 
 /-- Bestimmt die `EinrichtungsArt` nach Art. 2, Art. 3, Art. 6 Nr. 35 und Art. 41 Abs. 1 NIS-2.
     * Vor dem `18. 10. 2024` (Art. 41 Abs. 1 UAbs. 2) stets `.nichtErfasst`.
@@ -820,19 +884,18 @@ def klassifiziereEinrichtung (s : GeltungsSachverhalt) : EinrichtungsArt :=
                 | some .gross => .wesentlich
                 | some .mittel | some .kleinOderKleinst => .wichtig
                 | none => .offen
-            | .oeffentlicheVerwaltungRegionalRisikobasiert =>
-              -- Art. 2 Abs. 2 Buchst. f Ziff. ii: erfasst unabhängig von Größe; Art. 3 Abs. 1
-              -- Buchst. d nennt nur Ziff. i (Zentralregierung)! Regionalverwaltung ist daher
-              -- nach Art. 3 Abs. 1 Buchst. a bei Größe .gross oder bei Buchst. e wesentlich,
-              -- sonst wichtig (Art. 3 Abs. 2).
+            | .oeffentlicheVerwaltungRegionalRisikobasiert
+            | .sonstigeAnhangI .oeffentlicheVerwaltung =>
+              -- Art. 2 Abs. 2 Buchst. f Ziff. ii: größenunabhängig erfasst. Art. 3 Abs. 1 Buchst. d
+              -- nennt jedoch ausschließlich Ziff. i (Zentralregierung); Einrichtungen der
+              -- öffentlichen Verwaltung sind keine „Unternehmen“ i. S. d. Empfehlung 2003/361/EG,
+              -- sodass KMU-Schwellenwerte (Art. 3 Abs. 1 Buchst. a) hier nicht stillschweigend
+              -- angewendet werden dürfen. Ohne ausdrückliche mitgliedstaatliche Einstufung nach
+              -- Art. 3 Abs. 1 Buchst. e (Art. 2 Abs. 2 Buchst. b–e) bleibt die Einordnung
+              -- (wesentlich vs. wichtig nach Art. 3 Abs. 2) ehrlich `.offen`.
               match s.einstufungArt2Abs2BbisE with
               | some .alsWesentlichEingestuft => .wesentlich
-              | none => .offen
-              | some .nichtEingestuft | some .alsWichtigEingestuft =>
-                match s.groessenDaten.bind bestimmeGroessenklasse with
-                | some .gross => .wesentlich
-                | some .mittel | some .kleinOderKleinst => .wichtig
-                | none => .offen
+              | some .alsWichtigEingestuft | some .nichtEingestuft | none => .offen
             | .sonstigeAnhangI _ =>
               match s.einstufungArt2Abs2BbisE with
               | some .alsWesentlichEingestuft => .wesentlich
@@ -903,50 +966,43 @@ inductive VerhaeltnisNis2Dora where
 deriving DecidableEq, Repr
 
 /-- Präzise Konkurrenzprüfung zwischen NIS-2 und DORA unter direkter Einbindung von
-    `EuLawLean.DORA.doraAnwendbar` und `EuLawLean.DORA.ausnahmeArt2Abs4` sowie Berücksichtigung
-    der in `DORA.verhaeltnisZuNis2` nicht abgebildeten Doppelbefreiung des **Art. 2 Abs. 10 NIS-2**. -/
+    `EuLawLean.DORA.ausnahmeArt2Abs4` und `EuLawLean.DORA.verhaeltnisZuNis2`:
+    * Der Status einer mitgliedstaatlichen DORA-Ausnahme nach **Art. 2 Abs. 4 DORA** (und damit
+      die Doppelbefreiung nach **Art. 2 Abs. 10 NIS-2**) wird **ausschließlich** aus
+      `EuLawLean.DORA.ausnahmeArt2Abs4 doraSachv` abgeleitet und in `nis2Sachv` synchronisiert;
+      eine widersprüchliche Doppel-Eingabe über `nis2Sachv.doraArt2Abs4NationalAusgenommen` ist
+      damit strukturell ausgeschlossen.
+    * Beide Module (`EuLawLean.DORA.verhaeltnisZuNis2` und `verhaeltnisNis2UndDora`) liefern in
+      allen Fallgruppen (einschließlich Art. 2 Abs. 10 NIS-2) konsistente Ergebnisse. -/
 def verhaeltnisNis2UndDora
     (lesart15 : EuLawLean.DORA.LesartEbavSchwelle15)
     (doraSachv : EuLawLean.DORA.GeltungsSachverhalt)
     (istEingestufterCtpp : Option Bool)
     (nis2Sachv : GeltungsSachverhalt) : VerhaeltnisNis2Dora :=
-  let doraGilt := EuLawLean.DORA.doraAnwendbar lesart15 doraSachv
   let doraAus4 := EuLawLean.DORA.ausnahmeArt2Abs4 doraSachv
-  let nis2Art := klassifiziereEinrichtung nis2Sachv
+  let nis2Synchronisiert : GeltungsSachverhalt :=
+    { nis2Sachv with doraArt2Abs4NationalAusgenommen := zuOption doraAus4 }
+  let nis2Art := klassifiziereEinrichtung nis2Synchronisiert
   let nis2Relevant : Option Bool :=
     match nis2Art with
     | .wesentlich | .wichtig => some true
     | .nichtErfasst | .domaenennamenRegistrierungsdienstSonderregime => some false
     | .offen => none
-  -- Prüfe zunächst die ausdrückliche Doppelbefreiung nach Art. 2 Abs. 10 NIS-2.
-  match doraAus4, nis2Sachv.doraArt2Abs4NationalAusgenommen with
-  | .ja, some true => .doppelbefreiungWederDoraNochNis2Art2Abs10
-  | _, _ =>
-    match doraGilt with
-    | .ja =>
+  match EuLawLean.DORA.verhaeltnisZuNis2 lesart15 doraSachv istEingestufterCtpp nis2Relevant with
+  | .doraLexSpecialisVerdraengtNis2 => .doraVerdraengtNis2AlsLexSpecialis
+  | .doppelbefreiungDoraArt2Abs4UndNis2Art2Abs10 => .doppelbefreiungWederDoraNochNis2Art2Abs10
+  | .nis2GiltWeiterWegenDoraAusnahme =>
+    if !EuLawLean.DORA.doraZeitlichAnwendbar doraSachv.datum then
+      .nurNis2
+    else
       match doraSachv.kategorie with
-      | .finanzunternehmen _ =>
-        match nis2Relevant with
-        | some true => .doraVerdraengtNis2AlsLexSpecialis
-        | some false => .nurDora
-        | none => .offen
-      | .iktDrittdienstleister =>
-        match istEingestufterCtpp, nis2Relevant with
-        | some true, some true => .kumulativeAufsichtCtppUndNis2
-        | some true, some false => .nurDora
-        | some false, some true => .nurNis2
-        | some false, some false => .keinesVonBeiden
-        | _, _ => .offen
-      | .sonstigesUnternehmen => .offen
-    | .nein =>
-      match nis2Relevant with
-      | some true =>
-        match doraSachv.kategorie with
-        | .finanzunternehmen _ => .nis2GiltWeiterTrotzDoraAusnahmeArt2Abs3
-        | _ => .nurNis2
-      | some false => .keinesVonBeiden
-      | none => .offen
-    | .offen => .offen
+      | .finanzunternehmen _ => .nis2GiltWeiterTrotzDoraAusnahmeArt2Abs3
+      | _ => .nurNis2
+  | .kumulativDoraCtppUndNis2 => .kumulativeAufsichtCtppUndNis2
+  | .nurNis2KeineDirekteDoraCtppAufsicht => .nurNis2
+  | .nurDoraKeinNis2 => .nurDora
+  | .keinesVonBeiden => .keinesVonBeiden
+  | .offen => .offen
 
 /-! ## Territoriale Zuständigkeit, Hauptniederlassungs-Kaskade (Art. 26) und Art. 27 Abs. 1 -/
 
@@ -1056,6 +1112,22 @@ inductive LesartArt27Abs1Verweis where
   | korrigiertEnFrAbsatz4
 deriving DecidableEq, Repr
 
+/-- Prüft, ob für eine der 11 in **Art. 27 Abs. 1** genannten digitalen Einrichtungsarten die
+    Übermittlungspflicht für das ENISA-Register nach **Art. 27 Abs. 2** dem Grunde nach besteht:
+    * Greift für alle erfassten Einrichtungen (`.wesentlich`, `.wichtig` sowie die Drittkategorie
+      `.domaenennamenRegistrierungsdienstSonderregime`).
+    * Wird durch eine **Teilbefreiung nach Art. 2 Abs. 8** (die ausschließlich Art. 21 oder Art. 23
+      betrifft) **nicht** aufgehoben! -/
+def art27RegisterpflichtAnwendbar
+    (s : GeltungsSachverhalt) (istArt27Einrichtung : Bool) : Ergebnis :=
+  if !istArt27Einrichtung then
+    .nein
+  else
+    match klassifiziereEinrichtung s with
+    | .wesentlich | .wichtig | .domaenennamenRegistrierungsdienstSonderregime => .ja
+    | .nichtErfasst => .nein
+    | .offen => .offen
+
 /-- Trifft der Verweis in Art. 27 Abs. 1 tatsächlich die Weiterleitungsnorm (Art. 27 Abs. 4)? -/
 def art27Abs1VerweisTrifftWeiterleitung : LesartArt27Abs1Verweis → Bool
   | .wortlautDeArtikel4 => false
@@ -1073,25 +1145,64 @@ private def basisSachverhalt (r : EinrichtungsRolle) (d : Option UnternehmensDat
     erbringtDiensteOderTaetigkeitInUnion := some true
     istJustizParlamentOderZentralbank := some false
     oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung := some false
-    nationaleAusnahmeSicherheitArt2Abs8 := some false
+    nationaleAusnahmeSicherheitArt2Abs8 := some .keine
     doraArt2Abs4NationalAusgenommen := some false
     istKritischeEinrichtungCER := some false
     einstufungArt2Abs2BbisE := some .nichtEingestuft
     altBetreiberWesentlicherDiensteArt3Abs1g := some false
     mitgliedstaatNutztOptInArt2Abs5 := some false }
 
-/-- **Art. 2 Abs. 9**: Die Bereichsausnahmen der Abs. 7 und 8 (nationale Sicherheit, Verteidigung,
-    Strafverfolgung) greifen niemals, wenn die Einrichtung als Vertrauensdiensteanbieter auftritt. -/
+/-- **Art. 2 Abs. 9**: Weder der Vollausschluss des Art. 2 Abs. 7 noch die Teilbefreiung des
+    Art. 2 Abs. 8 (nationale Sicherheit, Verteidigung, Strafverfolgung) greifen jemals, wenn die
+    Einrichtung als Vertrauensdiensteanbieter auftritt. -/
 theorem art2_abs9_vertrauensdiensteanbieter_nicht_ausgenommen_durch_abs7_8
     (s : GeltungsSachverhalt)
     (hvda : s.rolle.istVertrauensdiensteanbieter = true)
     (hdora : s.doraArt2Abs4NationalAusgenommen = some false) :
-    istAusgeschlossenArt2 s = .nein := by
-  unfold istAusgeschlossenArt2
+    istAusgeschlossenArt2 s = .nein ∧ istTeilbefreitArt2Abs8 s = .nein := by
   have hoeff : s.rolle.istOeffentlicheVerwaltung = false := by
     cases h : s.rolle <;> simp [EinrichtungsRolle.istVertrauensdiensteanbieter,
       EinrichtungsRolle.istOeffentlicheVerwaltung, h] at hvda ⊢
-  simp [hvda, hoeff, hdora, vonOption, ergebnisOder]
+  constructor
+  · unfold istAusgeschlossenArt2
+    simp [hvda, hoeff, hdora, vonOption, ergebnisOder]
+  · simp [istTeilbefreitArt2Abs8, istBefreitVonArt21NachArt2Abs8,
+      istBefreitVonArt23NachArt2Abs8, hvda, ergebnisOder]
+
+/-- **Art. 2 Abs. 8 (Teilbefreiung) vs. Art. 2 Abs. 7 (Vollausschluss) und Art. 2 Abs. 9**:
+    * Eine nach Art. 2 Abs. 8 teilbefreite Einrichtung (z. B. großer Cloud- oder Rechenzentrumsbetreiber
+      mit verteidigungsbezogenen Diensten) ist **nicht** von der Richtlinie ausgeschlossen
+      (`istAusgeschlossenArt2 = .nein`), behält ihren Status (`.wesentlich`) und bleibt der
+      ENISA-Registerpflicht nach Art. 27 unterworfen — befreit sind ausschließlich die jeweiligen
+      Pflichten nach Art. 21 und/oder Art. 23.
+    * Eine Einrichtung der öffentlichen Verwaltung im Bereich nationale Sicherheit/Verteidigung
+      (Art. 2 Abs. 7) ist hingegen vollständig ausgeschlossen (`.nichtErfasst`).
+    * Ein qualifizierter Vertrauensdiensteanbieter bleibt nach Art. 2 Abs. 9 selbst bei erklärter
+      Art.-2-Abs.-8-Befreiung nicht teilbefreit (`.nein`). -/
+theorem art2_abs8_teilbefreiung_vs_abs7_vollausschluss :
+    let gross := some (eigenstaendigeDaten 300 80_000_000 60_000_000)
+    let cloudMitAbs8 :=
+      { basisSachverhalt (.sonstigeAnhangI .digitaleInfrastruktur) gross with
+        nationaleAusnahmeSicherheitArt2Abs8 := some .art21UndArt23 }
+    let cloudNurArt23 :=
+      { cloudMitAbs8 with nationaleAusnahmeSicherheitArt2Abs8 := some .nurArt23 }
+    let oeffSicherheitAbs7 :=
+      { basisSachverhalt .oeffentlicheVerwaltungZentralregierung none with
+        oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung := some true }
+    let qvdaMitAbs8 :=
+      { basisSachverhalt .qualifizierterVertrauensdiensteanbieter gross with
+        nationaleAusnahmeSicherheitArt2Abs8 := some .art21UndArt23 }
+    istAusgeschlossenArt2 cloudMitAbs8 = .nein ∧
+    klassifiziereEinrichtung cloudMitAbs8 = .wesentlich ∧
+    art27RegisterpflichtAnwendbar cloudMitAbs8 true = .ja ∧
+    istBefreitVonArt21NachArt2Abs8 cloudMitAbs8 = .ja ∧
+    istBefreitVonArt23NachArt2Abs8 cloudMitAbs8 = .ja ∧
+    istBefreitVonArt21NachArt2Abs8 cloudNurArt23 = .nein ∧
+    istBefreitVonArt23NachArt2Abs8 cloudNurArt23 = .ja ∧
+    istAusgeschlossenArt2 oeffSicherheitAbs7 = .ja ∧
+    klassifiziereEinrichtung oeffSicherheitAbs7 = .nichtErfasst ∧
+    istTeilbefreitArt2Abs8 qvdaMitAbs8 = .nein := by
+  decide
 
 /-- **Art. 2 Abs. 10**: Fällt eine Einrichtung in den räumlichen und
     zeitlichen Rahmen der NIS-2, ist sie bei mitgliedstaatlicher Ausnahme nach Art. 2 Abs. 4 DORA
@@ -1107,10 +1218,13 @@ theorem art2_abs10_schliesst_nis2_bei_eu_taetigkeit_aus
     simp [istAusgeschlossenArt2, hdora4, vonOption, ergebnisOder]
   simp [klassifiziereEinrichtung, hzeit, heu, haus]
 
-/-- **Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 i. V. m. Art. 2 Abs. 4 DORA**:
+/-- **Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 i. V. m. Art. 2 Abs. 4 DORA (beidseitige
+    Konsistenz zwischen `EuLawLean.DORA` und `EuLawLean.NIS2`)**:
     Ein Kreditinstitut aus Art. 2 Abs. 5 Nr. 4–23 CRD, das der Mitgliedstaat nach Art. 2 Abs. 4
-    DORA ausnimmt, unterliegt weder DORA noch NIS-2 (Gegenbeispiel zur Annahme, Art. 4 Abs. 1
-    Satz 2 NIS-2 fange alle DORA-Ausnahmen auf!). -/
+    DORA ausnimmt, unterliegt weder DORA noch NIS-2 — sowohl `EuLawLean.DORA.verhaeltnisZuNis2`
+    als auch `verhaeltnisNis2UndDora` liefern konsistent die Doppelbefreiung (auch wenn im
+    `nis2Sachv` abweichend `doraArt2Abs4NationalAusgenommen := some false` stünde, weil der
+    Art.-2-Abs.-4-Status einheitlich aus `DORA.ausnahmeArt2Abs4` abgeleitet wird). -/
 theorem dora_art2_abs4_doppelbefreiung_gegenbeispiel :
     let doraSachv : EuLawLean.DORA.GeltungsSachverhalt :=
       { datum := 20250117
@@ -1128,11 +1242,32 @@ theorem dora_art2_abs4_doppelbefreiung_gegenbeispiel :
       { basisSachverhalt (.sonstigeAnhangI .bankwesen) (some (eigenstaendigeDaten 500 100_000_000 100_000_000)) with
         datum := 20250117
         doraArt2Abs4NationalAusgenommen := some true }
+    let nis2SachvWiderspruechlich : GeltungsSachverhalt :=
+      { nis2Sachv with doraArt2Abs4NationalAusgenommen := some false }
     EuLawLean.DORA.doraAnwendbar .wortlautDeWenigerAls15 doraSachv = .nein ∧
+    EuLawLean.DORA.verhaeltnisZuNis2 .wortlautDeWenigerAls15 doraSachv (some false) (some true) =
+      .doppelbefreiungDoraArt2Abs4UndNis2Art2Abs10 ∧
     klassifiziereEinrichtung nis2Sachv = .nichtErfasst ∧
     verhaeltnisNis2UndDora .wortlautDeWenigerAls15 doraSachv (some false) nis2Sachv =
+      .doppelbefreiungWederDoraNochNis2Art2Abs10 ∧
+    verhaeltnisNis2UndDora .wortlautDeWenigerAls15 doraSachv (some false) nis2SachvWiderspruechlich =
       .doppelbefreiungWederDoraNochNis2Art2Abs10 := by
   decide
+
+/-- Struktureigenschaft der Schnittstelle `verhaeltnisNis2UndDora`: Da der Art.-2-Abs.-4-DORA-Status
+    stets einheitlich aus `EuLawLean.DORA.ausnahmeArt2Abs4` abgeleitet wird, können widersprüchliche
+    Werte in `nis2Sachv.doraArt2Abs4NationalAusgenommen` das Ergebnis niemals verfälschen. -/
+theorem verhaeltnis_nis2_dora_einheitliche_art2_abs4_quelle
+    (lesart15 : EuLawLean.DORA.LesartEbavSchwelle15)
+    (doraSachv : EuLawLean.DORA.GeltungsSachverhalt)
+    (istCtpp : Option Bool)
+    (nis2Sachv : GeltungsSachverhalt)
+    (v1 v2 : Option Bool) :
+    verhaeltnisNis2UndDora lesart15 doraSachv istCtpp
+      { nis2Sachv with doraArt2Abs4NationalAusgenommen := v1 } =
+    verhaeltnisNis2UndDora lesart15 doraSachv istCtpp
+      { nis2Sachv with doraArt2Abs4NationalAusgenommen := v2 } := by
+  rfl
 
 /-- **Kontrast zu Art. 2 Abs. 10 — DORA-Art.-2-Abs.-3-Ausnahme vs. DORA-Lex-specialis**:
     * Ein reguläres großes CRR-Kreditinstitut ab `17. 01. 2025` fällt unter DORA und wird für
@@ -1224,6 +1359,22 @@ theorem domaenenregistrar_drittkategorie_weder_wesentlich_noch_wichtig :
       .domaenennamenRegistrierungsdienstSonderregime := by
   decide
 
+/-- **Regionale öffentliche Verwaltung (Art. 2 Abs. 2 Buchst. f Ziff. ii vs. Art. 3 Abs. 1 Buchst. d)**:
+    * Zentrale öffentliche Verwaltung (Ziff. i) ist nach Art. 3 Abs. 1 Buchst. d größenunabhängig
+      stets `.wesentlich`.
+    * Regionale öffentliche Verwaltung (Ziff. ii) ist kein „Unternehmen“ i. S. d. Empfehlung
+      2003/361/EG; auch bei hohen Beschäftigten- oder Haushaltszahlen werden KMU-Schwellenwerte
+      nicht stillschweigend angewendet, sondern die Einordnung bleibt ohne ausdrückliche
+      mitgliedstaatliche Einstufung nach Art. 3 Abs. 1 Buchst. e–g ehrlich `.offen`. -/
+theorem oeffentliche_verwaltung_zentral_vs_regional_keine_kmu_schwelle :
+    let gross := some (eigenstaendigeDaten 1_000 500_000_000 500_000_000)
+    klassifiziereEinrichtung (basisSachverhalt .oeffentlicheVerwaltungZentralregierung none) = .wesentlich ∧
+    klassifiziereEinrichtung (basisSachverhalt .oeffentlicheVerwaltungRegionalRisikobasiert gross) = .offen ∧
+    klassifiziereEinrichtung (basisSachverhalt .oeffentlicheVerwaltungRegionalRisikobasiert none) = .offen ∧
+    klassifiziereEinrichtung { basisSachverhalt .oeffentlicheVerwaltungRegionalRisikobasiert none with
+      einstufungArt2Abs2BbisE := some .alsWesentlichEingestuft } = .wesentlich := by
+  decide
+
 /-- **CER-kritische Einrichtungen (Art. 2 Abs. 3 i. V. m. Art. 3 Abs. 1 Buchst. f)** sind
     unabhängig von Sektor und Größe stets `.wesentlich`; **Justiz, Parlamente und Zentralbanken**
     (Art. 6 Nr. 35) sind als Einrichtungen der öffentlichen Verwaltung stets `.nichtErfasst`. -/
@@ -1268,9 +1419,10 @@ theorem art26_kaskade_und_vertreter :
     zustaendigkeitOneStopShopArt26 drittlandOhneVertreter = .jederDienstleistungsMsOhneVertreter := by
   decide
 
-/-- **Art. 27 Abs. 1 Redaktionsfehler in DE vs. EN/FR**: Der deutsche Wortlaut verweist auf
-    „Artikel 4“ (sektorspezifische Rechtsakte), erst die korrigierte Lesart nach EN/FR trifft
-    die Weiterleitungsnorm des Art. 27 Abs. 4. -/
+/-- Strukturelle Lesarten-Codierung zum deutschen Redaktionsfehler in **Art. 27 Abs. 1**:
+    Dokumentiert die beiden in `LesartArt27Abs1Verweis` angelegten Textfassungs-Lesarten
+    (deutscher Wortlaut „Artikel 4“ vs. EN/FR „*paragraph 4*“ / „*paragraphe 4*“ = Art. 27 Abs. 4;
+    textbelegter Redaktionsfehler, kein eigenständiger Rechenbeweis). -/
 theorem art27_abs1_redaktionsfehler_de_vs_en_fr :
     art27Abs1VerweisTrifftWeiterleitung .wortlautDeArtikel4 = false ∧
     art27Abs1VerweisTrifftWeiterleitung .korrigiertEnFrAbsatz4 = true := by

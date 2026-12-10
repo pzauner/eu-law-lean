@@ -10,11 +10,15 @@ inkl. Berichtigung ABl. L vom 22. 12. 2023, S. 1 (`32022L2555R(04)`)
 ergänzend `EuLawLean.DSGVO.HaftungUndBussgeld` für Art. 83 DSGVO).
 
 Berichtigungsgeschichte (Erstfassung `32022L2555` vs. konsolidierte Fassung `02022L2555-20221227`):
-* In der Amtsblatt-Erstfassung `32022L2555` enthielt **Art. 33 Abs. 2** den schwerwiegenden
-  Redaktionsfehler „in Bezug auf **wesentliche** Einrichtungen mindestens dazu“ (mitten in der
-  Aufsichtsnorm für *wichtige* Einrichtungen!). Durch die Berichtigung `32022L2555R(04)` (ABl. L
-  vom 22. 12. 2023, S. 1) wurde dies in der konsolidierten Fassung `02022L2555-20221227` korrekt
-  zu „in Bezug auf **wichtige** Einrichtungen mindestens dazu“ berichtigt.
+* In der Amtsblatt-Erstfassung `32022L2555` enthielt **Art. 33 Abs. 4 Einleitungssatz** den
+  schwerwiegenden Redaktionsfehler „bei der Wahrnehmung ihrer Durchsetzungsbefugnisse in Bezug auf
+  **wesentliche** Einrichtungen mindestens dazu befugt sind,“ (mitten in der Durchsetzungsnorm für
+  *wichtige* Einrichtungen; Art. 33 Abs. 2 lautete bereits in `32022L2555` korrekt auf „wichtige
+  Einrichtungen“). Durch die Berichtigung `32022L2555R(04)` (ABl. L vom 22. 12. 2023, S. 1, ELI
+  `http://data.europa.eu/eli/dir/2022/2555/corrigendum/2023-12-22/oj`) wurde dies in der
+  konsolidierten Fassung `02022L2555-20221227` korrekt zu „bei der Wahrnehmung ihrer
+  Durchsetzungsbefugnisse in Bezug auf **wichtige** Einrichtungen mindestens dazu befugt sind,“
+  berichtigt.
 
 Modelliert:
 * **Art. 31, Art. 32 vs. Art. 33 (Asymmetrie der Aufsichts- und Durchsetzungsregimes)**:
@@ -35,9 +39,18 @@ Modelliert:
   - **Katalog der stets schweren Verstöße (Art. 32 Abs. 7 Buchst. a Ziff. i–v)** und
     **Mitgliedstaaten-Ermessen bei öffentlicher Verwaltung (Art. 31 Abs. 4)**.
 * **Art. 34 Abs. 1–8 und Art. 36 (Geldbußen und sonstige Sanktionen)**:
-  - **Mindesthöchstbeträge** (Mindestharmonisierung nach Art. 5!) ausschließlich für Verstöße gegen
-    **Art. 21 oder Art. 23** (sonstige Verstöße wie Art. 20, 27, 28 fallen unter Art. 36 mit
-    Mitteilungsfrist `17. 01. 2025`):
+  - **Mindesthöchstbeträge** (Mindestharmonisierung nach Art. 5!) in **Art. 34 Abs. 4–5** gelten
+    ausschließlich für Verstöße gegen **Art. 21 oder Art. 23**. Bei sonstigen Verstößen
+    wesentlicher oder wichtiger Einrichtungen (z. B. Art. 20, Art. 27, Art. 28) bleiben
+    **Art. 34 Abs. 1–3** (allgemeine Bedingungen für Geldbußen gegen wesentliche und wichtige
+    Einrichtungen) sowie das nationale Sanktionsrecht nach **Art. 36** (Mitteilungsfrist
+    `17. 01. 2025`) anwendbar — lediglich die EU-Mindesthöchstbeträge der Abs. 4–5 greifen nicht.
+  - **Domänennamen-Registrierungsdienste** (Art. 2 Abs. 4) fallen nicht unter die spezifischen
+    Aufsichts-, Durchsetzungs- und Bußgeldkataloge der **Art. 32–34** (`.nein` bedeutet hier
+    „kein Art.-32/33/34-Katalog“, ausdrücklich **nicht** Aufsichtsfreiheit!), sondern unterliegen
+    weiterhin der allgemeinen wirksamen Beaufsichtigung nach **Art. 31 Abs. 1** sowie dem
+    nationalen Sanktionsregime nach **Art. 36**.
+  - **Zahlenrahmen der Art. 34 Abs. 4–5**:
     - **Wesentliche Einrichtungen (Art. 34 Abs. 4)**: Höchstbetrag von **mindestens 10 000 000 EUR**
       oder **mindestens 2 %** (`20 ‰`) des weltweiten Vorjahresumsatzes, je nachdem, welcher Betrag
       höher ist (exakter Schnittpunkt bei **500 000 000 EUR**, Null-Umsatz-Untergrenze
@@ -86,6 +99,11 @@ namespace EuLawLean.NIS2
 open EuLawLean
 
 /-! ## Wörtliche Zitate (`02022L2555-20221227`, Erwägungsgründe aus `32022L2555`) -/
+
+def art31_1 : Zitat := zitat "02022L2555-20221227" "Art. 31 Abs. 1"
+  "Die Mitgliedstaaten stellen sicher, dass die zuständigen Behörden die Einhaltung der \
+  Verpflichtungen aus dieser Richtlinie wirksam beaufsichtigen und die erforderlichen Maßnahmen \
+  treffen."
 
 def art31_4 : Zitat := zitat "02022L2555-20221227" "Art. 31 Abs. 4"
   "Die Mitgliedstaaten können entscheiden, ob diesen Einrichtungen im Einklang mit den nationalen \
@@ -162,10 +180,14 @@ def art33_1 : Zitat := zitat "02022L2555-20221227" "Art. 33 Abs. 1"
   die Mitgliedstaaten sicher, dass die zuständigen Behörden erforderlichenfalls im Wege von \
   nachträglichen Aufsichtsmaßnahmen tätig werden."
 
-def art33_2_konsolidiert : Zitat := zitat "02022L2555-20221227" "Art. 33 Abs. 2"
+def art33_2 : Zitat := zitat "02022L2555-20221227" "Art. 33 Abs. 2"
   "Die Mitgliedstaaten stellen sicher, dass die zuständigen Behörden bei der Wahrnehmung ihrer \
   Aufsichtsaufgaben in Bezug auf wichtige Einrichtungen befugt sind, in Bezug auf diese \
   Einrichtungen mindestens folgende Maßnahmen vorzunehmen:"
+
+def art33_4_einleitung_konsolidiert : Zitat := zitat "02022L2555-20221227" "Art. 33 Abs. 4"
+  "Die Mitgliedstaaten stellen sicher, dass die zuständigen Behörden bei der Wahrnehmung ihrer \
+  Durchsetzungsbefugnisse in Bezug auf wichtige Einrichtungen mindestens dazu befugt sind,"
 
 def art33_4_h : Zitat := zitat "02022L2555-20221227" "Art. 33 Abs. 4 Buchst. h"
   "gemäß einzelstaatlichem Recht zusätzlich zu jeglichen der unter den Buchstaben a bis g dieses \
@@ -288,6 +310,9 @@ deriving DecidableEq, Repr
     * Für wichtige Einrichtungen ist jede `proaktivExAnte`-Aufsicht unzulässig (`.nein`).
     * Regelmäßige Sicherheitsprüfungen und Ad-hoc-Prüfungen stehen im Mindestkatalog nur gegenüber
       wesentlichen Einrichtungen zur Verfügung (`.nein` bei wichtigen Einrichtungen).
+    * Für Domänennamen-Registrierungsdienste (`.domaenennamenRegistrierungsdienstSonderregime`)
+      bedeutet `.nein` ausschließlich, dass die Kataloge der Art. 32–33 nicht anwendbar sind —
+      die allgemeine Aufsichtspflicht nach **Art. 31 Abs. 1** bleibt unberührt!
     * Liegt die gesetzliche Befugnis dem Grunde nach vor, bleibt die konkrete Ausübung im
       Einzelfall an Verhältnismäßigkeit und Erforderlichkeit gebunden (`.offen`), es sei denn,
       `einzelfallVerhaeltnismaessig` ist ausdrücklich geprüft. -/
@@ -359,7 +384,10 @@ deriving DecidableEq, Repr
     * Wegen der Einzelfallverhältnismäßigkeit (Art. 32 Abs. 1, Abs. 7, Art. 33 Abs. 1) liefert eine
       gesetzlich zulässige Maßnahme ehrlich `.offen`; unzulässige Maßnahmen (z. B. Art. 32 Abs. 5
       bei wichtigen Einrichtungen oder bei öffentlicher Verwaltung, Überwachungsbeauftragter bei
-      wichtigen Einrichtungen) liefern sicher `.nein`. -/
+      wichtigen Einrichtungen) liefern sicher `.nein`.
+    * Bei `.domaenennamenRegistrierungsdienstSonderregime` bedeutet `.nein` allein, dass die
+      spezifischen Kataloge der Art. 32–33 nicht greifen; allgemeine Beaufsichtigung nach
+      **Art. 31 Abs. 1** und nationale Sanktionen nach **Art. 36** bleiben unberührt. -/
 def durchsetzungsmassnahmeZulaessig (s : DurchsetzungsSachverhalt) : Ergebnis :=
   match s.einrichtungsArt with
   | .nichtErfasst | .domaenennamenRegistrierungsdienstSonderregime => .nein
@@ -418,8 +446,9 @@ deriving DecidableEq, Repr
 /-! ## Geldbußen und Mindesthöchstbeträge (Art. 34 und Art. 36) -/
 
 /-- Gegenstand des Verstoßes zur Abgrenzung von **Art. 34 Abs. 4–5** (EU-Mindesthöchstbeträge
-    ausschließlich für Verstöße gegen Art. 21 oder Art. 23) und **Art. 36** (sonstige Verstöße,
-    z. B. Art. 20, Art. 27, Art. 28). -/
+    ausschließlich für Verstöße gegen Art. 21 oder Art. 23) gegenüber sonstigen Verstößen
+    wesentlicher oder wichtiger Einrichtungen (z. B. Art. 20, Art. 27, Art. 28), für die
+    **Art. 34 Abs. 1–3** und **Art. 36** ohne die EU-Mindesthöchstbeträge der Abs. 4–5 gelten. -/
 inductive VerstossGegenstandNis2 where
   | art21Risikomanagement
   | art23Berichtspflicht
@@ -491,8 +520,14 @@ deriving DecidableEq, Repr
 
 /-- Prüfung einer Geldbuße nach **Art. 34 Abs. 1–7**:
     * Nur für wesentliche und wichtige Einrichtungen bei Verstößen gegen Art. 21 oder Art. 23
-      greift der EU-Rahmen des Art. 34 Abs. 4–5 (bei sonstigen Verstößen verweist das Gesetz auf
-      nationales Sanktionsrecht nach Art. 36 → ehrlich `.offen` für erfasste Einrichtungen).
+      greifen die EU-Mindesthöchstbeträge des Art. 34 Abs. 4–5; bei sonstigen Verstößen
+      (`.sonstigerVerstossArt36`) bleiben **Art. 34 Abs. 1–3** sowie nationales Sanktionsrecht
+      nach **Art. 36** ohne die EU-Mindesthöchstbeträge anwendbar (daher ehrlich `.offen` für
+      erfasste Einrichtungen).
+    * Für Domänennamen-Registrierungsdienste (`.domaenennamenRegistrierungsdienstSonderregime`)
+      bedeutet `.nein` lediglich, dass der Bußgeldkatalog des Art. 34 nicht anwendbar ist;
+      allgemeine Beaufsichtigung nach **Art. 31 Abs. 1** und nationale Sanktionen nach **Art. 36**
+      bleiben unberührt.
     * Schließt der Mitgliedstaat nach **Art. 34 Abs. 7** Geldbußen gegen öffentliche Verwaltung aus
       (`some false`), ist die Geldbuße zwingend unzulässig (`.nein`).
     * Übersteigt der Betrag den EU-Mindesthöchstbetrag und hat der Mitgliedstaat keinen höheren
@@ -602,12 +637,14 @@ def durchsetzungTrotzDsgvoBusseZulaessigArt35Abs2Satz2
   | .geldbusseArt34 => false
   | _ => true
 
-/-- **Umgekehrte Reihenfolge (`NIS-2-Buße zuerst → DSGVO-Buße danach`)**:
+/-- **Struktureller Offenheits-Marker für die umgekehrte Reihenfolge
+    (`NIS-2-Buße zuerst → DSGVO-Buße danach`)**:
     Art. 35 Abs. 2 NIS-2 richtet sich ausschließlich an die NIS-2-Behörden und enthält keine
     Änderung des Art. 83 DSGVO. Eine zuvor verhängte NIS-2-Geldbuße löst daher **keine**
     ausdrückliche sekundärrechtliche Sperre gegen eine spätere DSGVO-Geldbuße aus — die
     Zulässigkeit einer zweiten Sanktion hängt allein an der primärrechtlichen Prüfung nach
-    Art. 50 GRC (EuGH *bpost* C-117/20, *Nordzucker* C-151/20) und bleibt ehrlich `.offen`. -/
+    Art. 50 GRC (EuGH *bpost* C-117/20, *Nordzucker* C-151/20). Die Funktion dokumentiert diese
+    sekundärrechtliche Regelungslücke bewusst als konstantes `.offen` (strukturelle Modelleigenschaft). -/
 def dsgvoBusseNachNis2BusseGesperrtDurchArt35Abs2
     (_nis2BusseZuerstVerhaengt : Bool) (_dasselbeVerhalten : Bool) : Ergebnis :=
   .offen
@@ -773,8 +810,10 @@ theorem art34_abs7_oeffentliche_verwaltung_opt_out :
     * Bei einem **anderen Verhalten** oder ohne DSGVO-Geldbuße greift Art. 35 Abs. 2 nicht (`.ja`).
     * **Sonstige Durchsetzungsmaßnahmen** (z. B. verbindliche Anweisung, Leitungsverbot) bleiben
       nach Art. 35 Abs. 2 Satz 2 ausdrücklich zulässig (`true`).
-    * In der **umgekehrten Reihenfolge** (`NIS-2-Buße zuerst → DSGVO-Art.-83-Buße`) begründet
-      Art. 35 Abs. 2 NIS-2 keine ausdrückliche Sperre (`.offen`, allein Art. 50 GRC maßgeblich). -/
+    * In der **umgekehrten Reihenfolge** (`NIS-2-Buße zuerst → DSGVO-Art.-83-Buße`) dokumentiert
+      der strukturelle Offenheits-Marker `dsgvoBusseNachNis2BusseGesperrtDurchArt35Abs2` (`.offen`),
+      dass Art. 35 Abs. 2 NIS-2 keine sekundärrechtliche Sperre gegen DSGVO-Bußen enthält (allein
+      Art. 50 GRC maßgeblich). -/
 theorem art35_ne_bis_in_idem_und_asymmetrie :
     let basis : Art35Sachverhalt :=
       { einrichtungsArt := .wesentlich
@@ -793,6 +832,98 @@ theorem art35_ne_bis_in_idem_und_asymmetrie :
     durchsetzungTrotzDsgvoBusseZulaessigArt35Abs2Satz2 .voruebergehendesLeitungsverbot = true ∧
     durchsetzungTrotzDsgvoBusseZulaessigArt35Abs2Satz2 .geldbusseArt34 = false ∧
     dsgvoBusseNachNis2BusseGesperrtDurchArt35Abs2 true true = .offen := by
+  decide
+
+/-- **Sonstige Verstöße (`.sonstigerVerstossArt36`) und Art. 32–34 bei
+    Domänennamen-Registrierungsdiensten**:
+    * Bei wesentlichen oder wichtigen Einrichtungen greifen für sonstige Verstöße (z. B. Art. 20,
+      Art. 27, Art. 28) nicht die EU-Mindesthöchstbeträge der Art. 34 Abs. 4–5, sondern
+      Art. 34 Abs. 1–3 und nationales Sanktionsrecht nach Art. 36 (daher `.offen` auch bei einem
+      Betrag oberhalb der Art.-34-Abs.-4-Schwelle; bei öffentlicher Verwaltung mit Art.-34-Abs.-7-
+      Opt-out bleibt die Geldbuße jedoch `.nein`).
+    * Bei Domänennamen-Registrierungsdiensten (Art. 2 Abs. 4) greifen die Kataloge der Art. 32–34
+      nicht (`.nein` bzw. `none` — bedeutet „kein Art.-32/33/34-Katalog“, ausdrücklich **nicht**
+      Aufsichtsfreiheit, da Art. 31 Abs. 1 und Art. 36 fortgelten!). -/
+theorem art34_sonstiger_verstoss_art36_und_domaenenregistrar :
+    let sonstigerPrivat : BussgeldSachverhaltArt34 :=
+      { einrichtungsArt := .wesentlich
+        verstossGegenstand := .sonstigerVerstossArt36
+        istOeffentlicheVerwaltung := false
+        nationalesBussgeldGegenOeffVerwErlaubt := none
+        busseEuro := 50_000_000
+        weltweiterVorjahresumsatzEuro := 0
+        hoehererNationalerHoechstbetragVorhanden := some false }
+    let sonstigerOeffOptOut : BussgeldSachverhaltArt34 :=
+      { sonstigerPrivat with
+        istOeffentlicheVerwaltung := true
+        nationalesBussgeldGegenOeffVerwErlaubt := some false }
+    let registrarDurchsetzung : DurchsetzungsSachverhalt :=
+      { einrichtungsArt := .domaenennamenRegistrierungsdienstSonderregime
+        istOeffentlicheVerwaltung := false
+        massnahme := .verbindlicheAnweisung
+        vorherigeMassnahmenUnwirksam := some false
+        nachfristFruchtlosAbgelaufen := some false
+        mitgliedstaatSiehtDurchsetzungGegenOeffVerwVor := none }
+    let registrarBusse : BussgeldSachverhaltArt34 :=
+      { sonstigerPrivat with
+        einrichtungsArt := .domaenennamenRegistrierungsdienstSonderregime
+        verstossGegenstand := .art21Risikomanagement
+        busseEuro := 1_000 }
+    geldbusseZulaessigArt34 sonstigerPrivat = .offen ∧
+    geldbusseZulaessigArt34 { sonstigerPrivat with einrichtungsArt := .wichtig } = .offen ∧
+    geldbusseZulaessigArt34 sonstigerOeffOptOut = .nein ∧
+    aufsichtsmassnahmeZulaessig .domaenennamenRegistrierungsdienstSonderregime
+      .reaktivExPostMitAnhaltspunkt .vorOrtOderExterneKontrolle (some true) = .nein ∧
+    durchsetzungsmassnahmeZulaessig registrarDurchsetzung = .nein ∧
+    persoenlicheHaftungArt32Abs6Anwendbar .domaenennamenRegistrierungsdienstSonderregime = .nein ∧
+    imMindesthoechstbetragArt34 .domaenennamenRegistrierungsdienstSonderregime 1_000 0 = none ∧
+    geldbusseZulaessigArt34 registrarBusse = .nein := by
+  decide
+
+/-- **Gesamtbeweis zu Art. 2 Abs. 8 (Teilbefreiung erhält Kapitel-VII-Aufsicht)**:
+    Wird eine wesentliche Einrichtung nach Art. 2 Abs. 8 für bestimmte Verteidigungs- oder
+    Sicherheitstätigkeiten von Art. 21 und Art. 23 teilbefreit, bleibt sie `.wesentlich` — Art. 20
+    (Governance), Art. 27 (ENISA-Register) sowie die Aufsichts- und Durchsetzungsbefugnisse nach
+    Kapitel VII (Art. 32) bleiben aktiv, während ausschließlich Art. 21 und Art. 23 für diese
+    Tätigkeiten ruhen. -/
+theorem art2_abs8_teilbefreiung_kapitel_VII_aufsicht_bleibt_aktiv :
+    let daten : UnternehmensDaten :=
+      { beschaeftigte := 300
+        jahresumsatzEuro := 80_000_000
+        jahresbilanzsummeEuro := 60_000_000
+        oeffentlicheBeteiligungMind25Prozent := false
+        aggregierteKlasseMitPartnern := some none
+        mitgliedstaatWendetUnabhaengigkeitErwG16An := some false }
+    let sAbs8 : GeltungsSachverhalt :=
+      { datum := datumAnwendungsbeginn
+        rolle := .sonstigeAnhangI .digitaleInfrastruktur
+        groessenDaten := some daten
+        erbringtDiensteOderTaetigkeitInUnion := some true
+        istJustizParlamentOderZentralbank := some false
+        oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung := some false
+        nationaleAusnahmeSicherheitArt2Abs8 := some .art21UndArt23
+        doraArt2Abs4NationalAusgenommen := some false
+        istKritischeEinrichtungCER := some false
+        einstufungArt2Abs2BbisE := some .nichtEingestuft
+        altBetreiberWesentlicherDiensteArt3Abs1g := some false
+        mitgliedstaatNutztOptInArt2Abs5 := some false }
+    let art := klassifiziereEinrichtung sAbs8
+    let durchsetzung : DurchsetzungsSachverhalt :=
+      { einrichtungsArt := art
+        istOeffentlicheVerwaltung := false
+        massnahme := .verbindlicheAnweisung
+        vorherigeMassnahmenUnwirksam := some false
+        nachfristFruchtlosAbgelaufen := some false
+        mitgliedstaatSiehtDurchsetzungGegenOeffVerwVor := none }
+    art = .wesentlich ∧
+    art20GovernanceAnwendbar sAbs8 = .ja ∧
+    art27RegisterpflichtAnwendbar sAbs8 true = .ja ∧
+    art21RisikomanagementAnwendbar sAbs8 = .nein ∧
+    art23MeldepflichtAnwendbar sAbs8 = .nein ∧
+    aufsichtsmassnahmeZulaessig art .proaktivExAnte
+      .informationsZugangsOderNachweisAnforderung (some true) = .ja ∧
+    durchsetzungsmassnahmeZulaessig durchsetzung = .offen ∧
+    persoenlicheHaftungArt32Abs6Anwendbar art = .ja := by
   decide
 
 end EuLawLean.NIS2
