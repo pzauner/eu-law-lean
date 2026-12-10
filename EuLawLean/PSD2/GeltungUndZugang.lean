@@ -17,21 +17,49 @@ Geoblocking-Verordnung (EU) 2018/302 (importiert über `EuLawLean.Geoblocking.Za
 
 Text- und Verweisbefunde im konsolidierten Normtext (`02015L2366-20250117`):
 * **Art. 67 Abs. 3 Buchst. a (deutschsprachiger Redaktionsfehler):** Im Artikel über
-  *Kontoinformationsdienste* (AISP) verpflichtet der amtliche deutsche Konsolidierungstext den
-  kontoführenden Zahlungsdienstleister, „mit den Zahlungsauslösedienstleistern auf sichere Weise“ zu
-  kommunizieren (statt wie in EN „account information service providers“ / FR „prestataires de
-  services d'information sur les comptes“ mit den *Kontoinformationsdienstleistern*).
-* **Art. 62 Abs. 4 (Redaktionsversehen & One-Leg-Ausschluss):** Der amtliche deutsche Text enthält
-  das Doppelverb „festgelegt geregelt werden“. Sachlich schließt **Art. 2 Abs. 4** die Anwendung des
-  Art. 62 Abs. 2 und Abs. 4 für **One-Leg-Zahlungsvorgänge** (nur ein beteiligter ZDL in der Union)
-  ausdrücklich aus, sodass das unionsweite Surcharging-Verbot des Art. 62 Abs. 4 dort nicht greift
-  (wohl aber die Kostendeckelung nach Art. 62 Abs. 3 Satz 2, die nationale Verbotsoption nach Art. 62
-  Abs. 5 sowie im B2C-Bereich Art. 19 RL 2011/83/EU).
+  *Kontoinformationsdienste* (AISP) verpflichtet die deutsche Fassung ABl. L 337, unverändert
+  konsolidiert, den kontoführenden Zahlungsdienstleister, „mit den Zahlungsauslösedienstleistern
+  auf sichere Weise“ zu kommunizieren (statt wie in EN „account information service providers“ /
+  FR „prestataires de services d'information sur les comptes“ mit den
+  *Kontoinformationsdienstleistern*).
+* **Art. 3 Buchst. b vs. ErwG 11 (Handelsagentenausnahme bei zweiseitiger Plattform ohne
+  Geldverfügung):** Der operative Wortlaut des Art. 3 Buchst. b verlangt Handeln „nur im Namen des
+  Zahlers oder nur im Namen des Zahlungsempfängers“, während **ErwG 11 Satz 6** (`32015L2366`)
+  zweiseitig tätige Handelsagenten/Plattformen ausdrücklich von der Ausnahme erfasst sieht, sofern
+  sie zu keinem Zeitpunkt im Besitz von Kundengeldern sind oder diese kontrollieren (modelliert
+  über `LesartHandelsagentArt3b`).
+* **Art. 2 Abs. 4 (One-Leg-Ausnahmen — deklaratorisches Art. 62 Abs. 4 vs. echte Ausnahmen in
+  Art. 76–77 und Art. 89):** Da Kapitel II der Interbankenentgelt-VO (EU) 2015/751 (Art. 1 Abs. 1)
+  und die SEPA-VO (EU) Nr. 260/2012 (Art. 1 Abs. 1) ohnehin nur gelten, wenn *beide* beteiligten
+  ZDL (bzw. der einzige ZDL) in der Union ansässig sind, ist eine One-Leg-Konstellation mit
+  IFReg-Kap.-II-Karte oder SEPA-Dienst rechtlich ausgeschlossen — der Ausschluss des Art. 62
+  Abs. 4 in Art. 2 Abs. 4 wirkt insoweit klarstellend (deklaratorisch), während die
+  Direktkostendeckelung nach Art. 62 Abs. 3 Satz 2, die nationale Verbotsoption nach Art. 62
+  Abs. 5 sowie im B2C-Bereich Art. 19 RL 2011/83/EU auch auf den Unionsbestandteil von
+  One-Leg-Vorgängen anwendbar bleiben. Echte materielle One-Leg-Ausnahmen bewirkt Art. 2 Abs. 4
+  hingegen u. a. für **Art. 76–77** (bei Nicht-SEPA-empfängerausgelösten Zahlungen, etwa
+  Kartenabbuchungen ohne vorherige Betragsangabe im Drittlandsverkehr) und **Art. 89** (Haftung
+  für nicht erfolgte oder fehlerhafte Ausführung).
 * **Veraltete Rechtsaktsverweise:** Art. 65 Abs. 3 verweist noch auf die aufgehobene RL 95/46/EG
-  (umgeleitet über Art. 94 Abs. 2 DSGVO); Art. 38 Abs. 3 und Art. 61 Abs. 4 verweisen auf die zum
-  20. 11. 2026 aufgehobene RL 2008/48/EG (umgeleitet über Art. 47 UAbs. 4 RL (EU) 2023/2225);
-  Art. 4 Nr. 41–42 verweisen auf die aufgehobene RL 2002/21/EG (umgeleitet über Art. 125 RL (EU)
-  2018/1972).
+  (umgeleitet über Art. 94 Abs. 2 DSGVO); **Art. 18 Abs. 6**, Art. 38 Abs. 3 und Art. 61 Abs. 4
+  verweisen auf die zum 20. 11. 2026 aufgehobene RL 2008/48/EG (umgeleitet über Art. 47 UAbs. 4
+  RL (EU) 2023/2225); Art. 4 Nr. 41–42 verweisen auf die aufgehobene RL 2002/21/EG (umgeleitet
+  über Art. 125 RL (EU) 2018/1972).
+* **Wirkungslose deutschsprachige Amtsblatt-Tippfehler (deutsche Fassung ABl. L 337, unverändert
+  konsolidiert):** `Art. 62 Abs. 4` („festgelegt geregelt werden“), `Art. 65 Abs. 6` („im Sinne im
+  Sinne des Artikels 2 Nummer 2 der Richtlinie 2009/110/EG“), `Art. 103 Abs. 1` („zu
+  sicherzustellen“) sowie Fußnote `*4` zu `Art. 112` (Änderung der VO (EU) Nr. 1093/2010:
+  „Richtlinie 2003/36/EU des Europäischen Parlaments und des Rates vom 26. Juni 2013“ statt
+  `2013/36/EU`).
+
+Lesarten:
+* `LesartHandelsagentArt3b`:
+  - `wortlautArt3bNurEineSeite`: Wortlautnahe Lesart des Art. 3 Buchst. b („nur im Namen des
+    Zahlers oder nur im Namen des Zahlungsempfängers“) — zweiseitig tätige Plattformen fallen auch
+    ohne Besitz oder Kontrolle von Kundengeldern nicht unter Art. 3 Buchst. b.
+  - `erwg11BeideOhneGeldverfuegung`: Erwägungsgrund-11-Lesart (ErwG 11 Satz 6) — zweiseitig tätige
+    Handelsagenten/Plattformen unterfallen Art. 3 Buchst. b, solange sie zu keinem Zeitpunkt im
+    Besitz von Kundengeldern sind oder diese kontrollieren.
 
 Modelliert:
 * **Art. 1 Abs. 1 und Anhang I Nr. 1–8:** Alle sechs Kategorien von Zahlungsdienstleistern und alle
@@ -39,12 +67,12 @@ Modelliert:
   (Nr. 8).
 * **Art. 2 Abs. 1–5:** Räumlicher und währungsbezogener Anwendungsbereich in exakter Trennung
   zwischen Two-Leg- bzw. Ein-ZDL-Vorgängen in Unionswährung (Abs. 2), Two-Leg-Vorgängen in
-  Drittstaatswährung (Abs. 3) und **One-Leg-Vorgängen** in allen Währungen (Abs. 4 — ausdrückliche
-  Ausnahme u. a. für Art. 62 Abs. 2 und 4, Art. 76–77 und Art. 89!) sowie mitgliedstaatlicher
-  Ausnahmeoption für Art.-2-Abs.-5-CRD-Institute (Abs. 5).
+  Drittstaatswährung (Abs. 3) und **One-Leg-Vorgängen** in allen Währungen (Abs. 4 — u. a.
+  deklaratorischer Ausschluss des Art. 62 Abs. 4 sowie materielle Ausschlüsse für Art. 76–77 und
+  Art. 89) sowie mitgliedstaatlicher Ausnahmeoption für Art.-2-Abs.-5-CRD-Institute (Abs. 5).
 * **Art. 3 Buchst. a–o und Art. 37 Abs. 1–3:** Vollständiger Ausnahmekatalog einschließlich
-  - der nach PSD1 verengten **Handelsagentenausnahme** (Art. 3 Buchst. b, ErwG 11: ausschließlich im
-    Namen *entweder* des Zahlers *oder* des Zahlungsempfängers, nicht beider Seiten),
+  - der nach PSD1 verengten **Handelsagentenausnahme** (Art. 3 Buchst. b vs. ErwG 11: explizite
+    `LesartHandelsagentArt3b` für zweiseitige Plattformen ohne Besitz/Kontrolle von Kundengeldern),
   - der **Ausnahme für begrenzte Netze** (Art. 3 Buchst. k Ziff. i–iii) mit der
     **1-Mio.-EUR-Anzeigeschwelle** nach Art. 37 Abs. 2 (ausschließlich für Ziff. i und ii, nicht
     Ziff. iii; exakte zweiseitige Kante `1_000_000` vs. `1_000_001` EUR),
@@ -66,9 +94,10 @@ Modelliert:
 * **Art. 62 Abs. 3–5 mit Cross-Act-Brücke zu Geoblocking-VO Art. 5 Abs. 3 und VRRL Art. 19:**
   Direktkostendeckel (Abs. 3 Satz 2, B2C und B2B), unionsweites Surcharging-Verbot für nach
   Kapitel II VO (EU) 2015/751 regulierte Karten sowie SEPA-Zahlungsdienste nach VO (EU) Nr. 260/2012
-  (Abs. 4 — unter Beachtung des One-Leg-Ausschlusses nach Art. 2 Abs. 4!), mitgliedstaatliche
-  Verbots- oder Begrenzungsoption für übrige Instrumente (Abs. 5) sowie formaler Dreiecksvergleich mit
-  `EuLawLean.Geoblocking.zahlungsEntgeltZulaessigArt5Abs3` und Art. 19 RL 2011/83/EU.
+  (Abs. 4 — unter Wahrung der Two-Leg-EU-Kohärenz nach Art. 1 Abs. 1 IFReg / Art. 1 Abs. 1 SEPA-VO),
+  mitgliedstaatliche Verbots- oder Begrenzungsoption für übrige Instrumente (Abs. 5) sowie formaler
+  Dreiecksvergleich mit `EuLawLean.Geoblocking.zahlungsEntgeltZulaessigArt5Abs3` und Art. 19
+  RL 2011/83/EU.
 * **Art. 65–68 (Open Banking):** Deckungsbestätigung für kartenausgebende Drittdienstleister
   (Art. 65: Online-Zugänglichkeit, beiderseitige ausdrückliche Zustimmung, reine „Ja“/„Nein“-Antwort
   ohne Kontostand, Blockierungsverbot, E-Geld-Ausschluss), Zugang zu Zahlungskonten für
@@ -349,9 +378,10 @@ def art67_1 : Zitat := zitat "02015L2366-20250117" "Art. 67 Abs. 1"
   den Zugang zu Zahlungskontoinformationen gemäß Anhang I Nummer 8 ermöglichen, zu nutzen. Dieses \
   Recht besteht nicht, wenn das Zahlungskonto nicht online zugänglich ist."
 
-/-- Art. 67 Abs. 3 Buchst. a — **deutschsprachiger Redaktionsfehler:** Der amtliche deutsche Text
-    des Artikels über *Kontoinformationsdienste* (AISP) nennt „Zahlungsauslösedienstleistern“
-    statt „Kontoinformationsdienstleistern“ (EN: „account information service providers“). -/
+/-- Art. 67 Abs. 3 Buchst. a — **deutschsprachiger Redaktionsfehler:** Die deutsche Fassung
+    ABl. L 337, unverändert konsolidiert, nennt im Artikel über *Kontoinformationsdienste* (AISP)
+    „Zahlungsauslösedienstleistern“ statt „Kontoinformationsdienstleistern“ (EN: „account
+    information service providers“). -/
 def art67_3_a_de_fehler : Zitat := zitat "02015L2366-20250117" "Art. 67 Abs. 3 Buchst. a"
   "gemäß Artikel 98 Absatz 1 Buchstabe d mit den Zahlungsauslösedienstleistern auf sichere Weise \
   kommunizieren und"
@@ -581,8 +611,10 @@ def bestimmeGeltungsRegimeArt2 (standort : ZdlStandortKonstellation)
     | .euro | .andereMitgliedstaatWaehrung => .vollArt2Abs2
     | .drittstaatWaehrung => .drittwaehrungTwoLegArt2Abs3
 
-/-- Art. 2 Abs. 2–4: Gilt das unionsweite Surcharging-Verbot des **Art. 62 Abs. 4** für diesen
-    Zahlungsvorgang? Bei One-Leg-Zahlungsvorgängen (Art. 2 Abs. 4) ausdrücklich AUSGENOMMEN! -/
+/-- Art. 2 Abs. 2–4: Gilt das unionsweite Surcharging-Verbot des **Art. 62 Abs. 4** für dieses
+    Geltungsregime? Bei One-Leg-Zahlungsvorgängen (Art. 2 Abs. 4) ausdrücklich ausgenommen
+    (deklaratorisch, da Kapitel II VO (EU) 2015/751 und VO (EU) Nr. 260/2012 nach deren jeweiligen
+    Art. 1 Abs. 1 bereits zwei EU-ansässige ZDL bzw. einen alleinigen EU-ZDL voraussetzen). -/
 def art62Abs4AnwendbarNachArt2 (r : TitelGeltungsRegimeArt2) : Bool :=
   match r with
   | .vollArt2Abs2 | .drittwaehrungTwoLegArt2Abs3 => true
@@ -625,20 +657,42 @@ inductive HandelsagentKonstellation where
   | ohneVerhandlungsOderAbschlussbefugnis
 deriving DecidableEq, Repr
 
-/-- Art. 3 Buchst. b (i. V. m. ErwG 11): Greift die Handelsagentenausnahme?
-    * Ausschließlich einseitige Vertretung (Zahler ODER Zahlungsempfänger) → `.ja` (unabhängig vom
-      Besitz von Kundengeldern).
-    * Zweiseitige Plattform MIT Besitz/Kontrolle von Kundengeldern oder fehlende Abschlussbefugnis
-      → `.nein`.
-    * Zweiseitige Plattform OHNE Geldverfügung → nicht über Art. 3 Buchst. b (Wortlaut „nur …
-      oder nur“), ggf. aber mangels Zahlungsdienst oder nach Art. 3 Buchst. j außerhalb der PSD2;
-      das Modell beantwortet die spezifische Frage nach *Art. 3 Buchst. b* ehrlich mit `.nein` und
-      weist die Abgrenzung gesondert aus. -/
-def handelsagentAusnahmeArt3b (k : HandelsagentKonstellation) : Bool :=
+/-- Explizite Lesarten zum Spannungsverhältnis zwischen dem operativen Wortlaut des **Art. 3
+    Buchst. b** („nur im Namen des Zahlers oder nur im Namen des Zahlungsempfängers“) und
+    **ErwG 11 Satz 6** („Sind Agenten im Namen sowohl des Zahlers als auch des Zahlungsempfängers
+    tätig …, sollte die Ausnahme für sie nur dann gelten, wenn sie zu keinem Zeitpunkt im Besitz von
+    Kundengeldern sind oder diese kontrollieren.“). -/
+inductive LesartHandelsagentArt3b where
+  /-- **Wortlautlesart (Art. 3 Buchst. b):** Streng einseitige Vertretung („nur … oder nur“);
+      zweiseitig tätige Plattformen fallen selbst ohne Besitz oder Kontrolle von Kundengeldern
+      nicht unter Art. 3 Buchst. b (eine Erlaubnisfreiheit wäre gesondert außerhalb von Art. 3
+      Buchst. b zu prüfen, z. B. mangels Zahlungsdienst nach Anhang I oder nach Art. 3 Buchst. j). -/
+  | wortlautArt3bNurEineSeite
+  /-- **Erwägungsgrund-11-Lesart (teleologisch-systematisch):** Auch zweiseitig im Namen sowohl des
+      Zahlers als auch des Zahlungsempfängers tätige Handelsagenten/Plattformen unterfallen der
+      Ausnahme des Art. 3 Buchst. b, solange sie zu keinem Zeitpunkt im Besitz von Kundengeldern
+      sind oder diese kontrollieren (ErwG 11 Satz 6). -/
+  | erwg11BeideOhneGeldverfuegung
+deriving DecidableEq, Repr
+
+/-- Art. 3 Buchst. b i. V. m. ErwG 11: Greift die Handelsagentenausnahme unter der gewählten
+    Auslegungslesart `lesart`?
+    * Ausschließlich einseitige Vertretung (Zahler ODER Zahlungsempfänger) → unter beiden Lesarten
+      `true` (unabhängig vom Besitz von Kundengeldern).
+    * Zweiseitige Plattform MIT Besitz/Kontrolle von Kundengeldern oder fehlende
+      Verhandlungs- oder Abschlussbefugnis → unter beiden Lesarten `false`.
+    * Zweiseitige Plattform OHNE Besitz/Kontrolle von Kundengeldern (`.fuerBeideOhneGeldverfuegung`)
+      → Divergenzpunkt: `false` unter `.wortlautArt3bNurEineSeite`, `true` unter
+      `.erwg11BeideOhneGeldverfuegung`! -/
+def handelsagentAusnahmeArt3b (lesart : LesartHandelsagentArt3b)
+    (k : HandelsagentKonstellation) : Bool :=
   match k with
   | .nurImNamenDesZahlers | .nurImNamenDesZahlungsempfaengers => true
-  | .fuerBeideOhneGeldverfuegung | .fuerBeideMitGeldverfuegung
-  | .ohneVerhandlungsOderAbschlussbefugnis => false
+  | .fuerBeideOhneGeldverfuegung =>
+    match lesart with
+    | .wortlautArt3bNurEineSeite => false
+    | .erwg11BeideOhneGeldverfuegung => true
+  | .fuerBeideMitGeldverfuegung | .ohneVerhandlungsOderAbschlussbefugnis => false
 
 /-- Unterfall der Ausnahme für begrenzte Netze nach Art. 3 Buchst. k Ziff. i–iii. -/
 inductive BegrenztesNetzFallArt3k where
@@ -735,10 +789,11 @@ inductive AusnahmeKatalogArt3 where
   | keineAusnahme
 deriving DecidableEq, Repr
 
-/-- Art. 3 Buchst. a–o: Greift der geltend gemachte Ausnahmetatbestand? -/
-def ausnahmeArt3Anwendbar : AusnahmeKatalogArt3 → Bool
+/-- Art. 3 Buchst. a–o: Greift der geltend gemachte Ausnahmetatbestand unter der gewählten
+    Lesart für die Handelsagentenausnahme (Art. 3 Buchst. b vs. ErwG 11)? -/
+def ausnahmeArt3Anwendbar (lesart : LesartHandelsagentArt3b) : AusnahmeKatalogArt3 → Bool
   | .a_direkteBargeldzahlung => true
-  | .b_handelsagent k => handelsagentAusnahmeArt3b k
+  | .b_handelsagent k => handelsagentAusnahmeArt3b lesart k
   | .c_gewerbsmaessigerGeldtransport => true
   | .d_nichtGewerbsmaessigeGemeinnuetzigeBargelduebergabe => true
   | .e_cashbackBeimHaendler => true
@@ -876,21 +931,41 @@ structure SurchargingAnfrageArt62 where
   msVerbotArt62Abs5 : Option Bool
 deriving DecidableEq, Repr
 
+/-- Prüft die unionsrechtliche Kohärenz zwischen ZDL-Standort, Währung und Instrumentenkategorie:
+    Kapitel II der Interbankenentgelt-VO (EU) 2015/751 (Art. 1 Abs. 1) und die SEPA-VO (EU) Nr.
+    260/2012 (Art. 1 Abs. 1 — zudem auf Euro beschränkt) setzen zwingend voraus, dass *beide*
+    beteiligten ZDL (bzw. der alleinige ZDL) in der Union ansässig sind. Eine One-Leg-Konstellation
+    mit IFReg-Kap.-II-Karte oder SEPA-Dienst ist daher rechtlich ausgeschlossen. -/
+def istKoharenteSurchargingKonstellation (standort : ZdlStandortKonstellation)
+    (waehrung : WaehrungsKategorie) (instrument : SurchargingInstrumentKategorie) : Bool :=
+  match instrument with
+  | .karteReguliertIfregKapII =>
+    standort == .beideZdlInUnion || standort == .einzelnerZdlInUnion
+  | .sepaZahlungsdienstVo260_2012 =>
+    (standort == .beideZdlInUnion || standort == .einzelnerZdlInUnion) && waehrung == .euro
+  | .karteAusserhalbIfregKapII | .sonstigesAusserhalbSepaUndIfreg => true
+
 /-- Art. 62 Abs. 3–5 i. V. m. Art. 2 Abs. 2–4: Ist die Erhebung des Zahlungsentgelts nach PSD2
     zulässig?
+    * Außerhalb des räumlichen Geltungsbereichs (Art. 2 Abs. 1) oder bei rechtlich widersprüchlicher
+      Eingabekombination (z. B. One-Leg mit IFReg-Kap.-II-Karte oder SEPA-Dienst, die nach Art. 1
+      Abs. 1 VO (EU) 2015/751 bzw. Art. 1 Abs. 1 VO (EU) Nr. 260/2012 Two-Leg-EU voraussetzen) →
+      `.offen`.
     * `entgeltCent = 0` → `.ja` (kein Entgelt; Ermäßigungen/Anreize sind nach Abs. 3 Satz 1 stets
       erlaubt).
-    * Außerhalb des räumlichen Geltungsbereichs (Art. 2 Abs. 1) → `.offen` (PSD2 greift nicht).
     * Überschreitung der direkten Kosten (`entgeltCent > direkteKostenCent`) → stets `.nein`
-      (Art. 62 Abs. 3 Satz 2, sowohl B2C als auch B2B!).
-    * IFReg-Kap.-II-Karte oder SEPA-Dienst **bei Two-Leg / einzelnem EU-ZDL** → stets `.nein`
+      (Art. 62 Abs. 3 Satz 2, sowohl B2C als auch B2B und auch auf dem Unionsbestandteil von
+      One-Leg-Zahlungsvorgängen!).
+    * IFReg-Kap.-II-Karte oder SEPA-Dienst (stets Two-Leg / einzelner EU-ZDL) → stets `.nein`
       (zwingendes unionsweites Verbot nach Art. 62 Abs. 4).
-    * Übrige Instrumente **sowie One-Leg-Vorgänge** (Art. 2 Abs. 4 klammert Art. 62 Abs. 4 aus!)
-      → hängt an mitgliedstaatlichem Verbot nach Art. 62 Abs. 5 (`some true` → `.nein`,
+    * Übrige Instrumente (einschließlich kohärenter One-Leg-Zahlungen mit Drittlandskarten oder
+      Nicht-SEPA-Instrumenten, bei denen Art. 2 Abs. 4 den Ausschluss von Art. 62 Abs. 4 deklaratorisch
+      bestätigt) → hängt an mitgliedstaatlichem Verbot nach Art. 62 Abs. 5 (`some true` → `.nein`,
       `some false` → `.ja`, `none` → `.offen`). -/
 def surchargingZulaessigArt62 (a : SurchargingAnfrageArt62) : Ergebnis :=
   let regime := bestimmeGeltungsRegimeArt2 a.standort a.waehrung
-  if regime == .nichtAnwendbar then
+  if regime == .nichtAnwendbar ||
+     !istKoharenteSurchargingKonstellation a.standort a.waehrung a.instrument then
     .offen
   else if a.entgeltCent == 0 then
     .ja
@@ -1061,28 +1136,57 @@ theorem art4_nr36_kleinstunternehmen_grenzen :
   decide
 
 /-- Art. 2 Abs. 2–4: Systematische Trennung von Two-Leg (EU-Währung vs. Drittstaatswährung) und
-    One-Leg — einschließlich des ausdrücklichen Ausschlusses von Art. 62 Abs. 4, Art. 76–77 und
-    Art. 89 bei One-Leg-Zahlungsvorgängen. -/
+    One-Leg — einschließlich der materiellen One-Leg-Ausnahmen für **Art. 76–77** (nicht-SEPA
+    empfängerausgelöste Zahlungen) und **Art. 89** (Ausführungshaftung), des gegenüber VO (EU)
+    2015/751 und VO (EU) Nr. 260/2012 deklaratorischen Ausschlusses von Art. 62 Abs. 4 sowie der
+    Fortgeltung von Art. 62 Abs. 3 Satz 2 und Art. 62 Abs. 5 für den Unionsbestandteil. -/
 theorem art2_one_leg_ausnahmen :
     bestimmeGeltungsRegimeArt2 .beideZdlInUnion .euro = .vollArt2Abs2 ∧
     bestimmeGeltungsRegimeArt2 .beideZdlInUnion .drittstaatWaehrung = .drittwaehrungTwoLegArt2Abs3 ∧
     bestimmeGeltungsRegimeArt2 .nurEinZdlInUnionOneLeg .euro = .oneLegArt2Abs4 ∧
     art62Abs4AnwendbarNachArt2 .vollArt2Abs2 = true ∧
     art62Abs4AnwendbarNachArt2 .oneLegArt2Abs4 = false ∧
+    art76_77AnwendbarNachArt2 .vollArt2Abs2 = true ∧
     art76_77AnwendbarNachArt2 .oneLegArt2Abs4 = false ∧
+    art89AnwendbarNachArt2 .vollArt2Abs2 = true ∧
     art89AnwendbarNachArt2 .oneLegArt2Abs4 = false ∧
     art62Abs3Und5AnwendbarNachArt2 .oneLegArt2Abs4 = true := by
   decide
 
-/-- Art. 3 Buchst. b (nach PSD1 verengte Handelsagentenausnahme): Nur einseitige Vertretung
-    (Zahler ODER Zahlungsempfänger) ist erfasst; Plattformen für beide Seiten mit Geldverfügung
-    fallen nicht unter Art. 3 Buchst. b. -/
-theorem art3_b_handelsagent_nur_einseitig :
-    handelsagentAusnahmeArt3b .nurImNamenDesZahlers = true ∧
-    handelsagentAusnahmeArt3b .nurImNamenDesZahlungsempfaengers = true ∧
-    handelsagentAusnahmeArt3b .fuerBeideMitGeldverfuegung = false ∧
-    handelsagentAusnahmeArt3b .ohneVerhandlungsOderAbschlussbefugnis = false := by
-  decide
+/-- Art. 3 Buchst. b (unstreitiger Kern unter beiden Lesarten): Rein einseitige Vertretung (Zahler
+    ODER Zahlungsempfänger) ist stets erfasst; zweiseitige Plattformen *mit* Besitz oder Kontrolle
+    von Kundengeldern sowie fehlende Verhandlungs- oder Abschlussbefugnis fallen unter keiner Lesart
+    unter Art. 3 Buchst. b. -/
+theorem art3_b_handelsagent_nur_einseitig (l : LesartHandelsagentArt3b) :
+    handelsagentAusnahmeArt3b l .nurImNamenDesZahlers = true ∧
+    handelsagentAusnahmeArt3b l .nurImNamenDesZahlungsempfaengers = true ∧
+    handelsagentAusnahmeArt3b l .fuerBeideMitGeldverfuegung = false ∧
+    handelsagentAusnahmeArt3b l .ohneVerhandlungsOderAbschlussbefugnis = false := by
+  cases l <;> decide
+
+/-- **Befundsatz zu Art. 3 Buchst. b vs. ErwG 11 (`PS-N1`, zweiseitiger Handelsagent ohne
+    Geldverfügung):**
+    1. **Echte Lesartendivergenz auf `.fuerBeideOhneGeldverfuegung`:** Unter der strengen
+       Wortlautlesart des Art. 3 Buchst. b („nur im Namen des Zahlers oder nur im Namen des
+       Zahlungsempfängers“) greift die Ausnahme nicht (`false`), während die Erwägungsgrund-11-Lesart
+       (ErwG 11 Satz 6: beiderseitige Vertretung ohne Besitz oder Kontrolle von Kundengeldern) die
+       Ausnahme bejaht (`true`) — sowohl in `handelsagentAusnahmeArt3b` als auch durchgereicht über
+       `ausnahmeArt3Anwendbar`.
+    2. **Übereinstimmung in allen übrigen Konstellationen (beide Lesarten):** Rein einseitige
+       Vertretung ist stets privilegiert (`true`), zweiseitige Vertretung *mit* Geldverfügung und
+       fehlende Abschlussbefugnis sind stets ausgeschlossen (`false`). -/
+theorem art3_b_handelsagent_vs_erwg11_divergenz :
+    handelsagentAusnahmeArt3b .wortlautArt3bNurEineSeite .fuerBeideOhneGeldverfuegung = false ∧
+    handelsagentAusnahmeArt3b .erwg11BeideOhneGeldverfuegung .fuerBeideOhneGeldverfuegung = true ∧
+    ausnahmeArt3Anwendbar .wortlautArt3bNurEineSeite (.b_handelsagent .fuerBeideOhneGeldverfuegung) = false ∧
+    ausnahmeArt3Anwendbar .erwg11BeideOhneGeldverfuegung (.b_handelsagent .fuerBeideOhneGeldverfuegung) = true ∧
+    (∀ l : LesartHandelsagentArt3b,
+      handelsagentAusnahmeArt3b l .nurImNamenDesZahlers = true ∧
+      handelsagentAusnahmeArt3b l .nurImNamenDesZahlungsempfaengers = true ∧
+      handelsagentAusnahmeArt3b l .fuerBeideMitGeldverfuegung = false ∧
+      handelsagentAusnahmeArt3b l .ohneVerhandlungsOderAbschlussbefugnis = false) := by
+  refine ⟨rfl, rfl, rfl, rfl, fun l => ?_⟩
+  cases l <;> decide
 
 /-- Art. 3 Buchst. k und Art. 37 Abs. 2: Beidseitige Schwellenkante bei **1 Mio. EUR**
     (`1_000_000` vs. `1_000_001` EUR) sowie Befreiung der Ziff. iii von der Anzeigepflicht. -/
@@ -1108,11 +1212,11 @@ theorem art3_l_telekom_grenzen_50_und_300 :
 
 /-- Art. 3 Buchst. o: Unabhängige Geldautomatenbetreiber bleiben trotz Ausnahmestellung an die
     Gebührentransparenzpflichten der Art. 45, 48, 49 und 59 gebunden. -/
-theorem art3_o_atm_transparenz_trotz_ausnahme :
-    ausnahmeArt3Anwendbar (.o_unabhaengigerGeldautomat false) = true ∧
+theorem art3_o_atm_transparenz_trotz_ausnahme (l : LesartHandelsagentArt3b) :
+    ausnahmeArt3Anwendbar l (.o_unabhaengigerGeldautomat false) = true ∧
     atmTransparenzpflichtArt3o (.o_unabhaengigerGeldautomat false) = true ∧
-    ausnahmeArt3Anwendbar (.o_unabhaengigerGeldautomat true) = false := by
-  decide
+    ausnahmeArt3Anwendbar l (.o_unabhaengigerGeldautomat true) = false := by
+  cases l <;> decide
 
 /-- Art. 38, Art. 61 und Art. 63: Corporate Opt-out, nationale Kleinstunternehmensoption und
     unabdingbarer Kern des Titels IV (Art. 62 Abs. 4, Art. 73, Art. 94, Art. 97) sowie
@@ -1137,18 +1241,22 @@ theorem art38_61_63_opt_out_und_kleinbetrag :
 
 /-- **Cross-Act-Satz (PSD2 Art. 62 Abs. 3–5 + Art. 2 Abs. 4 × Geoblocking-VO Art. 5 Abs. 3 ×
     Verbraucherrechte-RL Art. 19):**
-    1. Bei Two-Leg-Zahlungen mit IFReg-regulierter Karte oder SEPA-Dienst verschärft Art. 62 Abs. 4
-       PSD2 (gleichlaufend mit `Geoblocking.zahlungsEntgeltZulaessigArt5Abs3`) das reine
+    1. Bei Two-Leg-Zahlungen mit IFReg-Kap.-II-regulierter Karte oder SEPA-Dienst verschärft Art. 62
+       Abs. 4 PSD2 (gleichlaufend mit `Geoblocking.zahlungsEntgeltZulaessigArt5Abs3`) das reine
        Kostendeckelungsgebot des Art. 19 VRRL zu einem absoluten Surcharging-Verbot (`entgelt = 100`
        bei `kosten = 100`: VRRL `.ja`, PSD2 `.nein`, Geoblocking `.nein`).
     2. Bei nicht regulierten Karten (z. B. Firmenkarte/Drei-Parteien-System) und fehlendem nationalen
        Verbot nach Art. 62 Abs. 5 laufen PSD2, Geoblocking-VO und VRRL an der exakten Cent-Kante
        (`100` vs. `101` Cent) deckungsgleich; im reinen B2B-Verkehr greift Art. 19 VRRL nicht,
        während Art. 62 Abs. 3 Satz 2 PSD2 die Direktkostendeckelung dennoch durchsetzt.
-    3. **One-Leg-Kante (Art. 2 Abs. 4 PSD2):** Bei einer One-Leg-Kartenzahlung entfällt das
-       zwingende Art.-62-Abs.-4-Verbot der PSD2 — mangels nationalem Verbot nach Art. 62 Abs. 5 ist
-       ein kostendeckendes Entgelt nach PSD2 zulässig (`.ja`), während Art. 5 Abs. 3 Geoblocking-VO
-       den One-Leg-Ausschluss des Art. 2 Abs. 4 PSD2 nicht nachzeichnet. -/
+    3. **Kohärente One-Leg-Konstellation (Art. 2 Abs. 4 PSD2) und Unmöglichkeit von
+       One-Leg-IFReg/SEPA:** Da Kapitel II VO (EU) 2015/751 (Art. 1 Abs. 1) und die SEPA-VO (EU)
+       Nr. 260/2012 (Art. 1 Abs. 1) zwei EU-ansässige ZDL (bzw. einen alleinigen EU-ZDL)
+       voraussetzen, weist `surchargingZulaessigArt62` widersprüchliche One-Leg-IFReg/SEPA-Eingaben
+       ehrlich als `.offen` ab; für kohärente One-Leg-Kartenzahlungen (z. B. Drittlandsemittent,
+       `.karteAusserhalbIfregKapII`) greift Art. 62 Abs. 4 deklaratorisch nicht, während die
+       Direktkostendeckelung nach Art. 62 Abs. 3 Satz 2 (`100` vs. `101` Cent), die nationale
+       Verbotsoption nach Art. 62 Abs. 5 sowie im B2C-Bereich Art. 19 VRRL unverändert greifen. -/
 theorem cross_act_surcharging_psd2_geoblocking_vrrl :
     let twoLegIfreg : SurchargingAnfrageArt62 :=
       ⟨.beideZdlInUnion, .euro, .karteReguliertIfregKapII, 100, 100, some false⟩
@@ -1158,8 +1266,8 @@ theorem cross_act_surcharging_psd2_geoblocking_vrrl :
       ⟨.beideZdlInUnion, .euro, .karteAusserhalbIfregKapII, 100, 100, some false⟩
     let firmenkarteUeber : SurchargingAnfrageArt62 :=
       ⟨.beideZdlInUnion, .euro, .karteAusserhalbIfregKapII, 101, 100, some false⟩
-    let oneLegIfreg : SurchargingAnfrageArt62 :=
-      ⟨.nurEinZdlInUnionOneLeg, .euro, .karteReguliertIfregKapII, 100, 100, some false⟩
+    let oneLegDrittlandKarte : SurchargingAnfrageArt62 :=
+      ⟨.nurEinZdlInUnionOneLeg, .euro, .karteAusserhalbIfregKapII, 100, 100, some false⟩
     -- 1. Two-Leg IFReg & SEPA: PSD2 Art. 62(4) & Geoblocking Art. 5(3) verbieten strikt, VRRL Art. 19 erlaubt Kostendeckung
     surchargingZulaessigArt62 twoLegIfreg = .nein ∧
     EuLawLean.Geoblocking.zahlungsEntgeltZulaessigArt5Abs3 (zuGeoblockingArt5Abs3 twoLegIfreg) = .nein ∧
@@ -1174,10 +1282,14 @@ theorem cross_act_surcharging_psd2_geoblocking_vrrl :
     EuLawLean.Geoblocking.zahlungsEntgeltZulaessigArt5Abs3 (zuGeoblockingArt5Abs3 firmenkarteUeber) = .nein ∧
     vrrlArt19EntgeltZulaessig .voll firmenkarteUeber.entgeltCent firmenkarteUeber.direkteKostenCent = .nein ∧
     vrrlArt19EntgeltZulaessig .ausgeschlossen firmenkarteUeber.entgeltCent firmenkarteUeber.direkteKostenCent = .offen ∧
-    -- 3. One-Leg-Ausnahme nach Art. 2 Abs. 4 PSD2: Art. 62 Abs. 4 entfällt!
-    surchargingZulaessigArt62 oneLegIfreg = .ja ∧
-    surchargingZulaessigArt62 { oneLegIfreg with entgeltCent := 101 } = .nein ∧
-    surchargingZulaessigArt62 { oneLegIfreg with msVerbotArt62Abs5 := some true } = .nein := by
+    -- 3. Kohärente One-Leg-Drittlandskarte (Art. 62 Abs. 3 S. 2, Abs. 5 & VRRL Art. 19 greifen; inkohärentes One-Leg-IFReg/SEPA → .offen):
+    surchargingZulaessigArt62 oneLegDrittlandKarte = .ja ∧
+    surchargingZulaessigArt62 { oneLegDrittlandKarte with entgeltCent := 101 } = .nein ∧
+    surchargingZulaessigArt62 { oneLegDrittlandKarte with msVerbotArt62Abs5 := some true } = .nein ∧
+    vrrlArt19EntgeltZulaessig .voll oneLegDrittlandKarte.entgeltCent oneLegDrittlandKarte.direkteKostenCent = .ja ∧
+    vrrlArt19EntgeltZulaessig .voll 101 oneLegDrittlandKarte.direkteKostenCent = .nein ∧
+    surchargingZulaessigArt62 ⟨.nurEinZdlInUnionOneLeg, .euro, .karteReguliertIfregKapII, 100, 100, some false⟩ = .offen ∧
+    surchargingZulaessigArt62 ⟨.nurEinZdlInUnionOneLeg, .euro, .sepaZahlungsdienstVo260_2012, 100, 100, some false⟩ = .offen := by
   decide
 
 /-- Universeller Invarianzsatz zu Art. 66 Abs. 5 und Art. 67 Abs. 4: Das Bestehen oder Fehlen einer

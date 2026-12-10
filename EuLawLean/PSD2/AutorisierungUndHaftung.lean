@@ -7,22 +7,31 @@ Rechtsakt: Richtlinie (EU) 2015/2366 (PSD2), konsolidierte Fassung vom 17. 1. 20
 (`02015L2366-20250117`); Erwägungsgründe (ErwG 70, 71, 72, 73, 76, 88) aus der Amtsblatt-Erstfassung
 (`32015L2366`).
 
-Text- und Verweisbefunde im konsolidierten Normtext (`02015L2366-20250117`):
+Text- und Verweisbefunde im konsolidierten Normtext (`02015L2366-20250117`) sowie EuGH-Rechtsprechung:
 * **Art. 89 Abs. 2 UAbs. 1 (fehlerhafter Binnenverweis):** Für vom Zahlungsempfänger ausgelöste
-  Zahlungsaufträge verweist der amtliche deutsche Text auf die „ordnungsgemäße Übermittlung des
-  Zahlungsauftrags an den Zahlungsdienstleister des Zahlers gemäß Artikel 88 Absatz 3“. Art. 88
-  Abs. 3 betrifft jedoch die Wiedererlangung von Geldbeträgen bei fehlerhaftem Kundenidentifikator;
-  die Übermittlungspflicht bei vom Zahlungsempfänger ausgelösten Aufträgen steht in **Artikel 83
-  Absatz 3** (EN und FR verweisen zutreffend auf Art. 83 Abs. 3).
+  Zahlungsaufträge verweist die deutsche Fassung ABl. L 337, unverändert konsolidiert, auf die
+  „ordnungsgemäße Übermittlung des Zahlungsauftrags an den Zahlungsdienstleister des Zahlers gemäß
+  Artikel 88 Absatz 3“. Art. 88 Abs. 3 betrifft jedoch die Wiedererlangung von Geldbeträgen bei
+  fehlerhaftem Kundenidentifikator; die Übermittlungspflicht bei vom Zahlungsempfänger ausgelösten
+  Aufträgen steht in **Artikel 83 Absatz 3** (EN und FR verweisen zutreffend auf Art. 83 Abs. 3).
+* **Art. 73 Abs. 1 Satz 1 — EuGH Rs. C-70/25 (*Tukowiecka*, Urteil vom 15. 10. 2026, CELEX
+  `62025CJ0070`, Tenor und Rn. 33):** Art. 73 Abs. 1 verankert das Prinzip „erst erstatten, dann
+  streiten“ (*refund first, argue later*): Ein Zahlungsdienstleister darf die unverzügliche
+  Erstattung eines nicht autorisierten Zahlungsvorgangs bis zum Ende des folgenden Geschäftstags
+  **nicht** unter Berufung auf eine (behauptete) grob fahrlässige Verletzung der Pflichten des
+  Zahlers nach Art. 69 / Art. 74 verweigern. Art. 73 Abs. 1 kennt **nur eine einzige Ausnahme**:
+  berechtigte Gründe für den Verdacht, dass Betrug vorliegt, **und** deren schriftliche Mitteilung
+  an die zuständige nationale Behörde. Art. 74 regelt erst die *nachgelagerte* endgültige
+  Verlustzuweisung (Regress), schiebt die Soforterstattung nach Art. 73 jedoch niemals auf.
 * **Art. 74 Abs. 2 vs. Art. 74 Abs. 1 UAbs. 3 (vollständige Zahlerentlastung bei fehlender SCA):**
   Verlangt der ZDL des Zahlers keine starke Kundenauthentifizierung, trägt der Zahler einen
   finanziellen Verlust **nur** bei eigenem Betrug — selbst bei vorsätzlicher oder grob fahrlässiger
   Verletzung der Pflichten nach Art. 69 greift vollständige Haftungsfreiheit (`0` EUR).
-* **Art. 73 Abs. 1 Satz 1 (Betrugsverdacht ohne Behördenmitteilung):** Ein Zurückbehalten der
-  Erstattung über das Ende des folgenden Geschäftstags hinaus erfordert kumulativ berechtigte
-  Betrugsverdachtsgründe **und** deren schriftliche Mitteilung an die zuständige nationale Behörde.
 * **Art. 2 Abs. 4 (One-Leg-Ausnahme für Art. 76–77 und Art. 89):** Bei One-Leg-Zahlungsvorgängen
-  entfallen sowohl das Erstattungsrecht nach Art. 76–77 als auch die Ausführungshaftung nach Art. 89.
+  entfallen sowohl das Erstattungsrecht nach Art. 76–77 (praktisch einschlägig für nicht der
+  SEPA-VO unterfallende empfängerausgelöste Zahlungen, etwa Drittlands-Kartenabbuchungen ohne
+  vorherige Betragsangabe, da SEPA-Lastschriften nach Art. 1 VO (EU) Nr. 260/2012 ohnehin zwei
+  EU-ansässige ZDL voraussetzen) als auch die Ausführungshaftung nach Art. 89.
 
 Modelliert:
 * **Art. 64 und Art. 80:** Autorisierung durch vorherige (oder vereinbart nachträgliche) Zustimmung,
@@ -255,9 +264,10 @@ def art89_1_satz1 : Zitat := zitat "02015L2366-20250117" "Art. 89 Abs. 1"
   nachweisen, dass der Betrag des Zahlungsvorgangs gemäß Artikel 83 Absatz 1 beim \
   Zahlungsdienstleister des Zahlungsempfängers eingegangen ist."
 
-/-- Art. 89 Abs. 2 UAbs. 1 — **deutschsprachiger Binnenverweisfehler:** Der amtliche deutsche
-    Konsolidierungstext verweist auf „Artikel 88 Absatz 3“ (Wiedererlangung bei falschem
-    Identifikator) statt auf **Artikel 83 Absatz 3** (Übermittlung empfängerausgelöster Aufträge). -/
+/-- Art. 89 Abs. 2 UAbs. 1 — **deutschsprachiger Binnenverweisfehler:** Die deutsche Fassung
+    ABl. L 337, unverändert konsolidiert, verweist auf „Artikel 88 Absatz 3“ (Wiedererlangung bei
+    falschem Identifikator) statt auf **Artikel 83 Absatz 3** (Übermittlung empfängerausgelöster
+    Aufträge). -/
 def art89_2_de_verweisfehler : Zitat := zitat "02015L2366-20250117" "Art. 89 Abs. 2"
   "Wird ein Zahlungsauftrag vom Zahlungsempfänger oder über diesen ausgelöst, haftet der \
   Zahlungsdienstleister des Zahlungsempfängers unbeschadet des Artikels 71, des Artikels 88 \
@@ -433,17 +443,26 @@ structure ZdlErstattungAnfrageArt73 where
   pispBeteiligt : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 73 Abs. 1 Satz 1: Darf der ZDL die Soforterstattung wegen Betrugsverdachts vorläufig
-    aussetzen? Nur bei kumulativem Vorliegen berechtigter Gründe UND schriftlicher Mitteilung an
-    die zuständige nationale Behörde! -/
+/-- Art. 73 Abs. 1 Satz 1 (bestätigt durch **EuGH, Urteil vom 15. 10. 2026, Rs. C-70/25
+    (*Tukowiecka*), CELEX `62025CJ0070`, Tenor und Rn. 33**): Darf der ZDL die Soforterstattung
+    vorläufig aussetzen? Art. 73 Abs. 1 kennt **nur eine einzige Ausnahme**: kumulatives Vorliegen
+    berechtigter Betrugsverdachtsgründe UND deren schriftliche Mitteilung an die zuständige
+    nationale Behörde. Eine (behauptete) grobe Fahrlässigkeit des Zahlers nach Art. 69/74
+    berechtigt den ZDL nicht zur Verweigerung oder Verzögerung der Soforterstattung! -/
 def darfErstattungWegenBetrugsverdachtAussetzenArt73 (a : ZdlErstattungAnfrageArt73) : Ergebnis :=
   if !a.gruendeBehoerdeSchriftlichMitgeteilt then
     .nein
   else
     vonOption a.berechtigterBetrugsverdacht
 
-/-- Art. 73 Abs. 1 und 2: Besteht ein sofortiger Erstattungsanspruch gegen den (kontoführenden)
-    ZDL bis spätestens zum Ende des folgenden Geschäftstags (unabhängig von PISP-Beteiligung)? -/
+/-- Art. 73 Abs. 1 und 2 (im Einklang mit **EuGH, Urteil vom 15. 10. 2026, Rs. C-70/25
+    (*Tukowiecka*), CELEX `62025CJ0070`, Tenor und Rn. 33**): Besteht ein sofortiger
+    Erstattungsanspruch gegen den (kontoführenden) ZDL bis spätestens zum Ende des folgenden
+    Geschäftstags (unabhängig von PISP-Beteiligung)?
+    Entsprechend dem Grundsatz „erst erstatten, dann streiten“ (*refund first, argue later*) enthält
+    diese Funktion bewusst **keinen** Einwand der groben Fahrlässigkeit nach Art. 69/74; ein
+    etwaiger Verlustausgleich bzw. Regress wegen grober Fahrlässigkeit richtet sich erst
+    nachgelagert nach Art. 74 (`berechneZahlerHaftungArt74`). -/
 def sofortErstattungspflichtZdlArt73 (a : ZdlErstattungAnfrageArt73) : Ergebnis :=
   if !a.nichtAutorisiert then
     .nein
@@ -513,8 +532,11 @@ structure ZahlerHaftungAnfrageArt74 where
   msHaftungsreduktionAktiv : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 74 Abs. 1–3: Bestimmt die Haftung des Zahlers bei einem nicht autorisierten
-    Zahlungsvorgang in exakter gesetzlicher Prüfungsreihenfolge:
+/-- Art. 74 Abs. 1–3: Bestimmt die **nachgelagerte endgültige Verlustzuweisung** (Regress) zu
+    Lasten des Zahlers bei einem nicht autorisierten Zahlungsvorgang — sie schiebt die vorherige
+    Soforterstattungspflicht des ZDL nach Art. 73 Abs. 1 niemals auf (**EuGH, Urteil vom
+    15. 10. 2026, Rs. C-70/25 (*Tukowiecka*), Tenor und Rn. 33**). Exakte gesetzliche
+    Prüfungsreihenfolge:
     1. **Betrug des Zahlers (`some true`)** → stets unbegrenzte Vollhaftung (weder Abs. 2 noch Abs. 3
        noch nationale Reduktion greifen).
     2. **Kein Betrug (`some false`) + Entlastung nach Art. 74 Abs. 3** (nach Anzeige oder fehlender
@@ -627,7 +649,12 @@ def zdlAntwortFristgerechtArt77Abs2 (verstricheneGeschaeftstage : Nat) : Bool :=
   verstricheneGeschaeftstage ≤ lastschriftErstattungsfristGeschaeftstageArt77
 
 /-- Art. 76 und Art. 77: Besteht der gesetzliche Erstattungsanspruch des Zahlers?
-    * Bei One-Leg-Zahlungsvorgängen (Art. 2 Abs. 4) gelten Art. 76–77 nicht → `.nein`.
+    * Widersprüchliche Eingabe „SEPA-Lastschrift nach VO (EU) Nr. 260/2012 außerhalb Two-Leg-EU in
+      Euro“ (Art. 1 Abs. 1 SEPA-VO setzt zwei EU-ansässige ZDL bzw. einen alleinigen EU-ZDL und
+      Euro voraus) → `.offen`.
+    * Bei One-Leg-Zahlungsvorgängen (Art. 2 Abs. 4, für nicht der SEPA-VO unterfallende
+      empfängerausgelöste Zahlungen, etwa Drittlands-Kartenabbuchungen ohne vorherige Betragsangabe)
+      gelten Art. 76–77 nicht → `.nein`.
     * Bei Fristüberschreitung (`> 8` Wochen / `> 56` Tage) oder wirksamem Art.-76-Abs.-3-Ausschluss
       (mit `≥ 4` Wochen Vorabinformation) → `.nein`.
     * Bei SEPA-Lastschrift (Art. 76 Abs. 1 UAbs. 4) → bedingungslos `.ja` (ohne Ablehnungsrecht des
@@ -635,7 +662,9 @@ def zdlAntwortFristgerechtArt77Abs2 (verstricheneGeschaeftstage : Nat) : Bool :=
     * Bei sonstiger empfängerausgelöster Zahlung → kumulativ Buchst. a und Buchst. b (ohne
       Referenzwechselkurs-Grund nach Abs. 2). -/
 def erstattungsAnspruchArt76_77 (a : ErstattungEmpfaengerAusgeloestAnfrage) : Ergebnis :=
-  if !art76_77AnwendbarNachArt2 a.geltungsRegime then
+  if a.istSepaLastschriftVo260_2012 && a.geltungsRegime != .vollArt2Abs2 then
+    .offen
+  else if !art76_77AnwendbarNachArt2 a.geltungsRegime then
     .nein
   else if !erstattungsVerlangenFristgerechtArt77Abs1 a.wochenSeitBelastung a.tageSeitBelastung then
     .nein
@@ -745,9 +774,12 @@ theorem art72_2_authentifizierungslog_allein_unzureichend (authOk : Bool) (tragf
     betrugOderGrobeFahrlaessigkeitBewiesenArt72 ⟨authOk, false, tragfaehig⟩ = .nein := by
   cases authOk <;> rfl
 
-/-- Art. 73 Abs. 1–2: Beidseitige Erstattungsfrist (`1` vs. `2` Geschäftstage), Wertstellungskante
-    (`wertstellungTag ≤ belastungTag`), zwingende schriftliche Behördenmitteilung bei
-    Betrugsverdacht sowie Invarianz der Soforterstattungspflicht gegenüber PISP-Beteiligung. -/
+/-- Art. 73 Abs. 1–2 (bestätigt durch **EuGH, Urteil vom 15. 10. 2026, Rs. C-70/25 (*Tukowiecka*),
+    CELEX `62025CJ0070`, Tenor und Rn. 33**): Beidseitige Erstattungsfrist (`1` vs. `2`
+    Geschäftstage), Wertstellungskante (`wertstellungTag ≤ belastungTag`), zwingende schriftliche
+    Behördenmitteilung bei Betrugsverdacht als **einziger** Aussetzungsgrund (kein Zurückbehalten
+    wegen behaupteter grober Fahrlässigkeit nach Art. 69/74 — *refund first, argue later*) sowie
+    Invarianz der Soforterstattungspflicht gegenüber PISP-Beteiligung. -/
 theorem art73_erstattung_frist_wertstellung_und_behoerdenmitteilung :
     let basis : ZdlErstattungAnfrageArt73 :=
       ⟨true, .ja, some false, false, 1, 100, 100, false⟩
@@ -817,10 +849,14 @@ theorem art74_haftungsmatrix_und_50eur_kante :
 /-- Art. 76 und Art. 77: Beidseitige Fristkanten (**8 vs. 9 Wochen** bzw. **56 vs. 57 Tage**
     Antragsfrist; **10 vs. 11 Geschäftstage** ZDL-Frist; **4 vs. 3 Wochen** Vorabinformation nach
     Art. 76 Abs. 3), bedingungsloses SEPA-Lastschrift-Erstattungsrecht ohne Ablehnungsrecht des ZDL
-    sowie One-Leg-Ausschluss (Art. 2 Abs. 4). -/
+    sowie kohärenter One-Leg-Ausschluss (Art. 2 Abs. 4) für nicht-SEPA empfängerausgelöste
+    Zahlungen (z. B. Drittlands-Kartenabbuchung ohne Betragsangabe; inkohärentes SEPA + One-Leg →
+    `.offen`). -/
 theorem art76_77_lastschrift_fristen_und_one_leg :
     let sepaWoche8 : ErstattungEmpfaengerAusgeloestAnfrage :=
       ⟨.vollArt2Abs2, true, false, some false, false, false, 0, 8, 56⟩
+    let nichtSepaEmpfaengerAusgeloest : ErstattungEmpfaengerAusgeloestAnfrage :=
+      ⟨.vollArt2Abs2, false, true, some true, false, false, 0, 4, 28⟩
     -- 8 Wochen / 56 Tage vs. 9 Wochen / 57 Tage:
     erstattungsAnspruchArt76_77 sepaWoche8 = .ja ∧
     zdlDarfSepaLastschriftErstattungAblehnen sepaWoche8 = false ∧
@@ -836,8 +872,12 @@ theorem art76_77_lastschrift_fristen_und_one_leg :
     erstattungsAnspruchArt76_77 { sepaWoche8 with
       rahmenvertragAusschlussUndDirekteZustimmungAnZdl := true,
       vorabInfoWochenVorFaelligkeit := 3 } = .ja ∧
-    -- One-Leg (Art. 2 Abs. 4): Art. 76–77 unanwendbar!
-    erstattungsAnspruchArt76_77 { sepaWoche8 with geltungsRegime := .oneLegArt2Abs4 } = .nein := by
+    -- Echter One-Leg-Ausschluss (Art. 2 Abs. 4) bei nicht-SEPA empfängerausgelöster Zahlung:
+    erstattungsAnspruchArt76_77 nichtSepaEmpfaengerAusgeloest = .ja ∧
+    erstattungsAnspruchArt76_77 { nichtSepaEmpfaengerAusgeloest with geltungsRegime := .drittwaehrungTwoLegArt2Abs3 } = .ja ∧
+    erstattungsAnspruchArt76_77 { nichtSepaEmpfaengerAusgeloest with geltungsRegime := .oneLegArt2Abs4 } = .nein ∧
+    -- Inkohärente SEPA-Lastschrift unter One-Leg (VO (EU) Nr. 260/2012 setzt Two-Leg-EU in EUR voraus) → .offen:
+    erstattungsAnspruchArt76_77 { sepaWoche8 with geltungsRegime := .oneLegArt2Abs4 } = .offen := by
   decide
 
 /-- Art. 88, Art. 89, Art. 90 und Art. 93: Haftungsbefreiung bei fehlerhaftem Kundenidentifikator

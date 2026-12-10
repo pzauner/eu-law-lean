@@ -31,18 +31,31 @@ Text-, Verweis- und Cross-Act-Befunde (`02015L2366-20250117`):
   Nutzerinteressen „auswirkt **oder auswirken könnte**“, während Art. 19 Abs. 3 UAbs. 1 DORA nur
   greift, wenn der schwerwiegende Vorfall tatsächlich „Auswirkungen auf die finanziellen Interessen
   von Kunden **hat**“.
-* **Art. 94 Abs. 1 (veralteter Verweis) und Art. 94 Abs. 2 (Auslegungsspannung zur DSGVO):**
-  Art. 94 Abs. 1 verweist noch auf die aufgehobene RL 95/46/EG und VO (EG) Nr. 45/2001 (rechtlich
-  aufgefangen durch Art. 94 Abs. 2 DSGVO bzw. Art. 99 VO (EU) 2018/1725). Art. 94 Abs. 2 verlangt
-  für notwendige Zahlungsdienstdaten eine „ausdrückliche Zustimmung“ (EN: „explicit consent“), was
-  im Spannungsverhältnis zu Art. 6 Abs. 1 Buchst. b (Vertrag) und Art. 6 Abs. 1 Buchst. a / Art. 7
-  / Art. 9 Abs. 2 Buchst. a DSGVO steht (modelliert über `LesartArt94Abs2Einwilligung`).
-* **Art. 107 Abs. 1 (Unvollständigkeit der Vollharmonisierungs-Vorbehaltsliste):** Der als
-  abschließend formulierte Ausnahmekatalog des Art. 107 Abs. 1 nennt ausdrückliche nationale
-  Öffnungsklauseln in **Art. 76 Abs. 4** (günstigere Erstattungsrechte bei Nicht-Euro-Lastschriften)
-  und **Art. 101 Abs. 2 UAbs. 2** (günstigere Streitbeilegungsregeln) **nicht**!
-* **Art. 108 Buchst. d (deutschsprachiger OCR- bzw. Druckfehler):** Verweist für die Überprüfung
-  der Telekommunikations-Schwellenwerte auf „Artikel 3 Nummer 1“ statt **Artikel 3 Buchstabe l**.
+* **Art. 94 Abs. 1 (veralteter Verweis & DSGVO-Bindung) und Art. 94 Abs. 2 (Auslegungsspannung zur
+  DSGVO):** Art. 94 Abs. 1 Satz 1 richtet sich an die Mitgliedstaaten („Die Mitgliedstaaten
+  gestatten …“), und Satz 2 verweist (noch auf die aufgehobene RL 95/46/EG und VO (EG) Nr. 45/2001,
+  rechtlich aufgefangen durch Art. 94 Abs. 2 DSGVO bzw. Art. 99 VO (EU) 2018/1725) zwingend auf
+  die Einhaltung des allgemeinen Datenschutzrechts — sodass Betrugsbekämpfung nach Art. 94 Abs. 1
+  keine unbedingte Zulässigkeit ohne tragfähige Art.-6-DSGVO-Rechtsgrundlage begründet. Art. 94
+  Abs. 2 verlangt für notwendige Zahlungsdienstdaten eine „ausdrückliche Zustimmung“ (EN:
+  „explicit consent“), was im Spannungsverhältnis zu Art. 6 Abs. 1 Buchst. b (Vertrag) und Art. 6
+  Abs. 1 Buchst. a / Art. 7 / Art. 9 Abs. 2 Buchst. a DSGVO steht (modelliert über
+  `LesartArt94Abs2Einwilligung`).
+* **Art. 107 Abs. 1 (redaktionelle Auslassung in der Vollharmonisierungs-Vorbehaltsliste):** Die
+  Vorbehaltsliste des Art. 107 Abs. 1 nennt die im operativen Richtlinientext ausdrücklich
+  angelegten nationalen Öffnungsklauseln in **Art. 76 Abs. 4** (günstigere Erstattungsrechte bei
+  Nicht-Euro-Lastschriften) und **Art. 101 Abs. 2 UAbs. 2** (günstigere Streitbeilegungsregeln)
+  nicht. Dabei handelt es sich um eine bloße redaktionelle Auslassung ohne materielle
+  Regelungslücke (`W1`), da beide Optionen selbst „in dieser Richtlinie festgelegt“ sind und
+  Art. 101 Abs. 2 UAbs. 2 Satz 2 zudem ausdrücklich anordnet: „In diesem Fall gelten jene
+  Vorschriften.“
+* **Art. 108 Buchst. d (deutschsprachiger Redaktionsfehler bereits im Amtsblatt L 337):** Verweist
+  für die Überprüfung der Telekommunikations-Schwellenwerte auf „Artikel 3 Nummer 1“ statt
+  **Artikel 3 Buchstabe l**.
+* **Wirkungslose deutschsprachige Amtsblatt-Tippfehler (deutsche Fassung ABl. L 337, unverändert
+  konsolidiert):** `Art. 103 Abs. 1` („zu sicherzustellen“) sowie Fußnote `*4` zu `Art. 112`
+  (Änderung der VO (EU) Nr. 1093/2010: „Richtlinie 2003/36/EU“ statt `2013/36/EU`; zu `Art. 62
+  Abs. 4` und `Art. 65 Abs. 6` s. `GeltungUndZugang.lean`).
 * **Verbandsklagen-RL Anhang I Nr. (54) vs. Kleinstunternehmens-Gleichstellung (Art. 38 Abs. 2,
   Art. 61 Abs. 3 PSD2):** PSD2 steht in **Anhang I Nr. (54)** der RL (EU) 2020/1828; jedoch
   schützt die Verbandsklagen-RL gemäß Art. 3 Nr. 1 und ErwG 14 ausschließlich *Verbraucher*
@@ -216,8 +229,9 @@ def art107_3 : Zitat := zitat "02015L2366-20250117" "Art. 107 Abs. 3"
   es sei denn, das ist in diesen Vorschriften ausdrücklich vorgesehen. Zahlungsdienstleister \
   können jedoch beschließen, Zahlungsdienstnutzern günstigere Konditionen einzuräumen."
 
-/-- Art. 108 Buchst. d — **deutschsprachiger Redaktionsfehler:** Verweist auf „Artikel 3 Nummer 1“
-    statt auf **Artikel 3 Buchstabe l** (Telekommunikations-Schwellenwerte 50/300 EUR). -/
+/-- Art. 108 Buchst. d — **deutschsprachiger Redaktionsfehler bereits im Amtsblatt L 337:**
+    Verweist auf „Artikel 3 Nummer 1“ statt auf **Artikel 3 Buchstabe l**
+    (Telekommunikations-Schwellenwerte 50/300 EUR). -/
 def art108_d_de_fehler : Zitat := zitat "02015L2366-20250117" "Art. 108 Buchst. d"
   "die Angemessenheit und die Auswirkungen der Schwellenwerte für die Zahlungsvorgänge nach \
   Artikel 3 Nummer 1;"
@@ -284,9 +298,15 @@ deriving DecidableEq, Repr
 /-- Sachverhalt zur datenschutzrechtlichen Zulässigkeit einer Datenverarbeitung durch einen
     Zahlungsdienstleister nach Art. 94 Abs. 1–2 PSD2 i. V. m. DSGVO. -/
 structure DatenschutzAnfrageArt94 where
-  /-- Art. 94 Abs. 1: Ist die Verarbeitung notwendig zur Verhütung, Ermittlung und Feststellung von
-      Betrugsfällen im Zahlungsverkehr? -/
+  /-- Art. 94 Abs. 1 Satz 1: Ist die Verarbeitung notwendig zur Verhütung, Ermittlung und
+      Feststellung von Betrugsfällen im Zahlungsverkehr? -/
   notwendigZurBetrugsbekaempfungArt94Abs1 : Bool
+  /-- Art. 94 Abs. 1 Satz 2 i. V. m. Art. 94 Abs. 2 DSGVO: Liegt für eine Verarbeitung nach Art. 94
+      Abs. 1 (Betrugsbekämpfung) eine tragfähige Rechtsgrundlage nach Art. 6 DSGVO (einschl.
+      nationaler Umsetzung i. S. d. Art. 94 Abs. 1 Satz 1 und allgemeiner DSGVO-Grundsätze) vor?
+      `none` → `.offen` (Art. 94 Abs. 1 Satz 1 richtet sich an die Mitgliedstaaten und ersetzt
+      keine Prüfung nach Art. 6 DSGVO!). -/
+  dsgvoRechtsgrundlageArt6FuerAbs1 : Option Bool
   /-- Art. 94 Abs. 2: Sind die Daten für das Erbringen des Zahlungsdienstes notwendig? -/
   notwendigFuerZahlungsdienst : Bool
   /-- Art. 94 Abs. 2: Liegt eine ausdrückliche vertragliche Zustimmung des Nutzers vor? -/
@@ -313,8 +333,11 @@ def dsgvoRechtsgrundlageFuerArt94Abs2 (l : LesartArt94Abs2Einwilligung)
 
 /-- Art. 94 Abs. 1–2 PSD2: Ist die Verarbeitung personenbezogener Daten unter der gewählten
     Auslegungslesart zulässig?
-    * Art. 94 Abs. 1 (Betrugsbekämpfung) gestattet die Verarbeitung unabhängig von Art. 94 Abs. 2
-      (vorbehaltlich der allgemeinen DSGVO-Grundsätze).
+    * Art. 94 Abs. 1 (Betrugsbekämpfung) richtet sich in Satz 1 an die Mitgliedstaaten und bindet
+      jede Verarbeitung in Satz 2 an die DSGVO (über Art. 94 Abs. 2 DSGVO): Zulässigkeit (`.ja`)
+      besteht daher nur bei positiv festgestellter Art.-6-DSGVO-Rechtsgrundlage
+      (`dsgvoRechtsgrundlageArt6FuerAbs1 = some true`), andernfalls `.offen` (`none`) bzw. `.nein`
+      (`some false`).
     * Für die reguläre Zahlungsdiensterbringung ohne besondere Art.-9-Daten weichen die beiden
       Lesarten genau dann ab, wenn eine ausdrückliche vertragliche Zustimmung vorliegt, die jedoch
       (weil für die Zahlungsausführung unerlässlich) nicht freiwillig i. S. d. Art. 7 Abs. 4 DSGVO
@@ -322,7 +345,7 @@ def dsgvoRechtsgrundlageFuerArt94Abs2 (l : LesartArt94Abs2Einwilligung)
 def datenverarbeitungZulaessigArt94 (l : LesartArt94Abs2Einwilligung)
     (a : DatenschutzAnfrageArt94) : Ergebnis :=
   if a.notwendigZurBetrugsbekaempfungArt94Abs1 then
-    .ja
+    vonOption a.dsgvoRechtsgrundlageArt6FuerAbs1
   else if !a.notwendigFuerZahlungsdienst || a.einwilligungWiderrufen then
     .nein
   else
@@ -579,8 +602,10 @@ def inArt107Abs1Vorbehaltsliste : NationaleOptionPsd2 → Bool
   | .sonstigeHarmonisierteNorm => false
 
 /-- Enthält der operative Text der PSD2 selbst eine ausdrückliche mitgliedstaatliche
-    Öffnungsklausel? (Zeigt die redaktionelle Lücke in Art. 107 Abs. 1 für Art. 76 Abs. 4 und
-    Art. 101 Abs. 2 UAbs. 2!) -/
+    Öffnungsklausel? (Zeigt die bloß redaktionelle Auslassung in der Vorbehaltsliste des Art. 107
+    Abs. 1 für Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 — keine materielle Regelungslücke, da
+    beide Optionen selbst „in dieser Richtlinie festgelegt“ sind und Art. 101 Abs. 2 UAbs. 2
+    Satz 2 zudem ausdrücklich „In diesem Fall gelten jene Vorschriften“ bestimmt.) -/
 def hatOperativeOeffnungsklauselInPsd2 : NationaleOptionPsd2 → Bool
   | .sonstigeHarmonisierteNorm => false
   | _ => true
@@ -612,13 +637,20 @@ def psd2ZeitlichAnwendbarArt115 (datum : DatumZahl) : Bool :=
     2. **Widerrufsfolge über `EuLawLean.DSGVO.art17LoeschungAnspruch`:** Bei Einordnung als
        DSGVO-Einwilligung löst der Widerruf ohne anderweitige Rechtsgrundlage den Löschungsanspruch
        nach Art. 17 Abs. 1 Buchst. b DSGVO aus (`.ja`).
-    3. **Betrugsbekämpfung (Art. 94 Abs. 1):** Gestattet die Datenverarbeitung unter beiden
-       Lesarten auch ohne Zustimmung nach Art. 94 Abs. 2. -/
+    3. **Betrugsbekämpfung (Art. 94 Abs. 1) unter DSGVO-Vorbehalt:** Da Art. 94 Abs. 1 Satz 1 an
+       die Mitgliedstaaten gerichtet ist und Satz 2 die DSGVO (über Art. 94 Abs. 2 DSGVO) zwingend
+       für anwendbar erklärt, führt Betrugsbekämpfung *ohne* geklärte Art.-6-DSGVO-Rechtsgrundlage
+       unter beiden Lesarten ehrlich zu `.offen` (bei fehlender Grundlage `.nein`) und erst bei
+       positiv festgestellter Art.-6-DSGVO-Rechtsgrundlage zu `.ja`. -/
 theorem cross_act_art94_psd2_vs_dsgvo :
     let fallVertragOhneFreiwilligkeit : DatenschutzAnfrageArt94 :=
-      ⟨false, true, true, false, false, false⟩
-    let fallBetrugsbekaempfung : DatenschutzAnfrageArt94 :=
-      ⟨true, false, false, false, false, false⟩
+      ⟨false, none, true, true, false, false, false⟩
+    let fallBetrugsbekaempfungUngeklaert : DatenschutzAnfrageArt94 :=
+      ⟨true, none, false, false, false, false, false⟩
+    let fallBetrugsbekaempfungMitArt6 : DatenschutzAnfrageArt94 :=
+      ⟨true, some true, false, false, false, false, false⟩
+    let fallBetrugsbekaempfungOhneArt6 : DatenschutzAnfrageArt94 :=
+      ⟨true, some false, false, false, false, false, false⟩
     let loeschfallWiderruf : EuLawLean.DSGVO.LoeschungsfallArt17 :=
       { grund := some .einwilligungWiderrufenOhneAndereGrundlage, grundErfuellt := .ja }
     let portabilitaetVertrag : EuLawLean.DSGVO.UebertragbarkeitFallArt20 :=
@@ -633,9 +665,12 @@ theorem cross_act_art94_psd2_vs_dsgvo :
     -- 2. DSGVO Art. 20 (Portabilität über Vertrag) und Art. 17 Abs. 1 Buchst. b (Löschung bei Einwilligungswiderruf):
     EuLawLean.DSGVO.art20ErhaltAnspruch portabilitaetVertrag = .ja ∧
     EuLawLean.DSGVO.art17LoeschungAnspruch loeschfallWiderruf = .ja ∧
-    -- 3. Art. 94 Abs. 1 Betrugsbekämpfung gilt unter beiden Lesarten:
-    datenverarbeitungZulaessigArt94 .vertraglicheZustimmungEdpb06_2020 fallBetrugsbekaempfung = .ja ∧
-    datenverarbeitungZulaessigArt94 .dsgvoEinwilligungArt6Art9 fallBetrugsbekaempfung = .ja := by
+    -- 3. Art. 94 Abs. 1 Betrugsbekämpfung verlangt Art.-6-DSGVO-Rechtsgrundlage (kein unbedingtes .ja!):
+    datenverarbeitungZulaessigArt94 .vertraglicheZustimmungEdpb06_2020 fallBetrugsbekaempfungUngeklaert = .offen ∧
+    datenverarbeitungZulaessigArt94 .dsgvoEinwilligungArt6Art9 fallBetrugsbekaempfungUngeklaert = .offen ∧
+    datenverarbeitungZulaessigArt94 .vertraglicheZustimmungEdpb06_2020 fallBetrugsbekaempfungOhneArt6 = .nein ∧
+    datenverarbeitungZulaessigArt94 .vertraglicheZustimmungEdpb06_2020 fallBetrugsbekaempfungMitArt6 = .ja ∧
+    datenverarbeitungZulaessigArt94 .dsgvoEinwilligungArt6Art9 fallBetrugsbekaempfungMitArt6 = .ja := by
   decide
 
 /-- **Cross-Act-Satz (PSD2 Art. 95–96 × DORA Art. 19, Art. 23, Art. 64 — beidseitiger
@@ -747,13 +782,14 @@ theorem art101_2_beschwerdefristen_15_und_35_arbeitstage :
   decide
 
 /-- Art. 100 Abs. 4, Art. 107 Abs. 1 & 3 und Art. 115 Abs. 1–2: Zuständigkeitswechsel bei
-    Niederlassungen, redaktionelle Lücken in der Vollharmonisierungs-Vorbehaltsliste des Art. 107
-    Abs. 1 (Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2) sowie zweiseitiger Umsetzungsstichtag
-    `20180112` vs. `20180113`. -/
+    Niederlassungen, redaktionelle Auslassung in der Vollharmonisierungs-Vorbehaltsliste des
+    Art. 107 Abs. 1 (Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 sind materiell selbst „in dieser
+    Richtlinie festgelegt“ und von „In diesem Fall gelten jene Vorschriften“ erfasst — `W1`, keine
+    materielle Regelungslücke) sowie zweiseitiger Umsetzungsstichtag `20180112` vs. `20180113`. -/
 theorem art100_107_115_aufsicht_vollharmonisierung_und_stichtag :
     bestimmeZustaendigeBehoerdeArt100Abs4 false = .herkunftsmitgliedstaat ∧
     bestimmeZustaendigeBehoerdeArt100Abs4 true = .aufnahmemitgliedstaat ∧
-    -- Redaktionelle Asymmetrie in Art. 107 Abs. 1: operative Öffnungsklauseln ohne Nennung in Art. 107(1)!
+    -- Redaktionelle Auslassung in der Vorbehaltsliste des Art. 107 Abs. 1 (materiell selbst „in dieser Richtlinie festgelegt“):
     hatOperativeOeffnungsklauselInPsd2 .art76Abs4_nichtEuroLastschriftGuenstiger = true ∧
     inArt107Abs1Vorbehaltsliste .art76Abs4_nichtEuroLastschriftGuenstiger = false ∧
     hatOperativeOeffnungsklauselInPsd2 .art101Abs2Uabs2_streitbeilegungVorteilhafter = true ∧
