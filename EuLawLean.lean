@@ -35,3 +35,6 @@ import EuLawLean.Umweltinfo.AblehnungUndKosten
 import EuLawLean.Bahn.GeltungUndDurchgang
 import EuLawLean.Bahn.VerspaetungUndEntschaedigung
 import EuLawLean.Bahn.HilfeUndBeschwerde
+import EuLawLean.Pauschalreise.BegriffeUndGeltung
+import EuLawLean.Pauschalreise.PreisUndRuecktritt
+import EuLawLean.Pauschalreise.GewaehrleistungUndInsolvenz
