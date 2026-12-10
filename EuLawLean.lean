@@ -1,3 +1,5 @@
 import EuLawLean.Grundlagen.Quelle
 import EuLawLean.Grundlagen.Ergebnis
 import EuLawLean.eIDAS.Signaturwirkung
+import EuLawLean.RechtAufReparatur.Reparaturpflicht
+import EuLawLean.RechtAufReparatur.FormularUndPlattform
