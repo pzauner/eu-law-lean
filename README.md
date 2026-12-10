@@ -13,7 +13,7 @@ Contributions in German or English are welcome.
 
 | Rechtsakt | Fassung | Modelliert |
 |---|---|---|
-| eIDAS-VO (EU) Nr. 910/2014 | konsolidiert, 18. 10. 2024 | Art. 25 (Rechtswirkung elektronischer Signaturen) |
+| eIDAS-VO (EU) Nr. 910/2014 | konsolidiert, 18. 10. 2024 | Art. 3 (Auswahl), 5a bis 5f (EUDI-Wallet, Auswahl), 13, 19a, 20, 21, 24 Abs. 2 Buchst. fa und fb, 25, 26, 35, 36, 41 bis 44, 45b, 45i, 45k, 46; dazu NIS-2-RL (EU) 2022/2555 Art. 3, 21, 23, 42 (Streichung von Art. 19) |
 | Gesetz über digitale Märkte (EU) 2022/1925 | ABl. L 265 vom 12. 10. 2022 | Quelle eingelesen |
 | Gesetz über digitale Dienste (EU) 2022/2065 | ABl. L 277 vom 27. 10. 2022 | Quelle eingelesen |
 
