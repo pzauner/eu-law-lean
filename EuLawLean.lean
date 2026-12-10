@@ -1,3 +1,9 @@
 import EuLawLean.Grundlagen.Quelle
 import EuLawLean.Grundlagen.Ergebnis
 import EuLawLean.eIDAS.Signaturwirkung
+import EuLawLean.DMA.Grundbegriffe
+import EuLawLean.DMA.Schwellenwerte
+import EuLawLean.DMA.Benennung
+import EuLawLean.DMA.Pflichten
+import EuLawLean.DMA.Einzelpflichten
+import EuLawLean.DMA.Sanktionen
