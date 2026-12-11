@@ -26,13 +26,14 @@ Modelliert:
   - Nettoumsatzschwelle `40 Mio. EUR` (Art. 47 Abs. 1) mit der exakten Grenz-Asymmetrie zwischen
     Einzelunternehmen (`< 40.000.000 EUR` befreit → exakt `40.000.000 EUR` erfasst!) und
     Konzernverbund (`> 40.000.000 EUR` überschritten → Tochtergesellschaft mit `< 40 Mio. EUR` in
-    einem Konzern mit exakt `40.000.000 EUR` bleibt befreit!) sowie Zweitnutzungsausnahme
-    (Art. 47 Abs. 2);
+    einem Konzern mit exakt `40.000.000 EUR` bleibt befreit!), ehrlicher `Option Nat`-Modellierung
+    des Gruppenumsatzes (`none` → `.offen`; Guard gegen inkonsistenten Gruppenumsatz `<` Eigenumsatz)
+    sowie Zweitnutzungsausnahme (Art. 47 Abs. 2);
   - Zeitliche Wirkung der **VO (EU) 2025/1561** (`FassungKapitelVII`: `18. 8. 2025` vs.
-    `18. 8. 2027`) und formale Aufdeckung der **181-Tage-Normkollision** (`18. 2. 2027` bis
-    `17. 8. 2027`), in der Art. 77 Abs. 1 i. V. m. Anhang XIII Nr. 1 Buchst. d sowie Art. 13 Abs. 6
-    Buchst. b bereits den Sorgfaltspflichtenbericht nach Art. 52 Abs. 3 verlangen, obwohl Art. 48
-    Abs. 1 und Art. 52 erst ab `18. 8. 2027` gelten;
+    `18. 8. 2027`) und formale Modellierung der **181-Tage-Übergangsreibung** (`18. 2. 2027` bis
+    `17. 8. 2027`) über zwei ausdrückliche Lesarten (`LesartArt52Abs3ImPass`:
+    `.woertlichFuerArt47Akteure` vs. `.teleologischBedingtNachArt77Abs2UAbs4`), stets gekoppelt an
+    `unterliegtKapitelVIISachlichArt47`, sodass dauerhaft befreite KMU nie einen Bericht schulden;
   - Anerkannte Systeme und die deutschsprachige Rechtsakt-Verwechslung in **Art. 53 Abs. 3**
     (DE: „Durchführungsrechtsakte gemäß Artikel 89“ vs. EN „delegated acts in accordance with
     Article 89“ / FR „actes délégués“ und Art. 89 Abs. 2, 3, 6; `LesartArt53Abs3Rechtsakt`).
@@ -46,11 +47,14 @@ Modelliert:
     deutschsprachigen Abweichung im Nenner von **Anhang XI Nr. 1** (DE nennt „Gerätebatterien“ auch
     für LV-Batterien vs. EN `such batteries` / FR `batteries de ce type`; `LesartAnhangXINenner`);
   - Rücknahmepflichten der Händler (Art. 62 Abs. 1–2) sowie EPR-Prüfpflicht von Online-Plattformen
-    (Art. 62 Abs. 6: nur für unter Kapitel III Abschnitt 4 DSA fallende Anbieter!);
+    (Art. 62 Abs. 6: nur für unter Kapitel III Abschnitt 4 DSA fallende Anbieter; DE enthält zudem
+    den redaktionellen Tippfehler „(fallende“);
   - Verbot von Beseitigung und energetischer Verwertung (Art. 70 Abs. 1), Zielvorgaben für
     Recyclingeffizienz (Anhang XII Teil B: `2025` und `2030`) und stoffliche Verwertung (Anhang XII
     Teil C: `2027` und `2031`) sowie der sprachübergreifende Teil-Fehlverweis in **Art. 71 Abs. 4**
-    („Anhang XII Teil A“ statt Teil B und C).
+    („Anhang XII Teil A“ statt Teil B und C, `LesartArt71Abs4Teil`; Hinweis: Die Ermächtigung ist
+    durch Delegierte VO (EU) 2025/606 vom 21. 3. 2025 [`32025R0606`, externer Beleg, nicht im
+    Manifest] bereits ausgeübt und materiell erledigt).
 * **Kapitel IX (Art. 77–78 & Anhang XIII — Digitaler Batteriepass ab `18. 2. 2027`):**
   - Pflicht für LV-Batterien, Industriebatterien **`> 2 kWh`** (`> 2000 Wh` vs. Befreiung bei exakt
     `2000 Wh`!) und Elektrofahrzeugbatterien (ausgenommen kerntechnische Sicherheitsanlagen nach
@@ -60,14 +64,14 @@ Modelliert:
 
 Lesarten:
 * `LesartArt38Abs4Anhang`, `LesartArt39Empfaenger`, `LesartArt53Abs3Rechtsakt`,
-  `LesartAnhangXINenner`, `LesartArt71Abs4Teil` (dokumentieren jeweils den wörtlichen deutschen
-  Normtext gegenüber der systematischen bzw. EN- und FR-konformen Auslegung).
+  `LesartAnhangXINenner`, `LesartArt71Abs4Teil`, `LesartArt52Abs3ImPass`.
 
 Nicht modelliert:
 * Notifizierungsverfahren der Konformitätsbewertungsstellen im Einzelnen (Kapitel V Art. 21–37),
-  detaillierte grenzüberschreitende Abfallverbringungsnachweise nach VO (EG) Nr. 1013/2006
-  (Art. 72, Anhang XIV) sowie nationale Register- und Sicherheitsleistungsdetails (Art. 55 Abs. 5,
-  Art. 58 Abs. 7).
+  detaillierte Berechnungs- und Überprüfungsmethoden der Delegierten VO (EU) 2025/606 (`32025R0606`,
+  nicht im Manifest) zu Art. 71 Abs. 4, grenzüberschreitende Abfallverbringungsnachweise nach
+  VO (EG) Nr. 1013/2006 (Art. 72, Anhang XIV) sowie nationale Register- und Sicherheitsleistungsdetails
+  (Art. 55 Abs. 5, Art. 58 Abs. 7).
 -/
 
 namespace EuLawLean.Batterien
@@ -209,6 +213,10 @@ def art77_1 : Zitat := zitat "02023R1542-20260813" "Art. 77 Abs. 1"
   Industriebatterie mit einer Kapazität von mehr als 2 kWh und Elektrofahrzeugbatterieüber eine \
   elektronische Akte („Batteriepass“) verfügen."
 
+def art77_2_uabs4 : Zitat := zitat "02023R1542-20260813" "Art. 77 Abs. 2 UAbs. 4"
+  "Die in Unterabsatz 2 genannten Informationen sind in dem für die Kategorie oder Unterkategorie \
+  der betreffenden Batterie geltenden Umfang in den Batteriepass aufzunehmen."
+
 def art77_7_8 : Zitat := zitat "02023R1542-20260813" "Art. 77 Abs. 7–8"
   "Diese Batterien müssen über einen neuen Batteriepass verfügen, der mit dem Batteriepass bzw. den \
   Batteriepässen der ursprünglichen Batterie bzw. Batterien verknüpft ist."
@@ -257,8 +265,9 @@ inductive LesartArt39Empfaenger where
 deriving DecidableEq, Repr
 
 /-- Ist ein bloßer EPR-„Hersteller“ (Art. 3 Nr. 47, z. B. reiner Importeur oder Händler), der
-    *nicht* zugleich „Erzeuger“ (Art. 3 Nr. 33) ist, unmittelbarer Anspruchsberechtigter nach Art. 39? -/
-def zellZuliefererInfoAnspruchArt39
+    *nicht* zugleich „Erzeuger“ (Art. 3 Nr. 33) ist, unmittelbarer Empfänger der öffentlich-rechtlichen
+    Informationspflicht der Zell- und Modulzulieferer nach Art. 39 (bei Lieferung an einen Erzeuger)? -/
+def zellZuliefererInfoPflichtArt39
     (lesart : LesartArt39Empfaenger)
     (istErzeugerArt3Nr33 : Bool)
     (istHerstellerArt3Nr47 : Bool) : Bool :=
@@ -326,8 +335,12 @@ structure SorgfaltSachverhaltArt47 where
   /-- Gehört der Wirtschaftsakteur einer Gruppe aus Mutter- und Tochterunternehmen an? -/
   teilEinerUnternehmensgruppe : Bool
   /-- Konsolidierter Nettoumsatz der Gruppe im vorletzten Geschäftsjahr in EUR (Art. 47 Abs. 1:
-      `> 40.000.000` = „überschreitet den Grenzwert von 40 Mio. EUR“). -/
-  konsolidierterGruppenUmsatzEur : Nat := 0
+      `> 40.000.000` = „überschreitet den Grenzwert von 40 Mio. EUR“).
+      * `none`: im Sachverhalt nicht mitgeteilt (führt bei `teilEinerUnternehmensgruppe = true` und
+        Einzelumsatz `< 40 Mio. EUR` ehrlich zu `.offen`, nicht zu „befreit“!).
+      * `some g` mit `g < nettoumsatzVorletztesJahrEur`: sachlich inkonsistenter Sachverhalt
+        (Konzernumsatz unter Eigenumsatz) → Guard liefert ehrlich `.offen`! -/
+  konsolidierterGruppenUmsatzEur : Option Nat := none
   /-- Zweitnutzungsstatus (Art. 47 Abs. 2). -/
   zweitnutzung : ZweitnutzungStatus := .neu
   /-- Waren die Batterien vor dem Zweitnutzungsvorgang bereits in Verkehr oder in Betrieb? -/
@@ -335,30 +348,47 @@ structure SorgfaltSachverhaltArt47 where
 deriving DecidableEq, Repr
 
 /-- Persönlicher und sachlicher Geltungsbereich von Kapitel VII nach Art. 47 (ohne Stichtag):
-    * **Einzelunternehmen:** befreit bei `< 40.000.000 EUR` → ab exakt `40.000.000 EUR` erfasst!
-    * **Gruppenmitglied mit Einzelumsatz `< 40.000.000 EUR`:** nur erfasst, wenn die Gruppe den
-      Grenzwert von `40.000.000 EUR` **überschreitet** (`> 40.000.000`, nicht `≥`)!
-    * **Zweitnutzung** (Art. 47 Abs. 2): befreit, wenn Batterie vorher bereits in Verkehr oder
-      in Betrieb war. -/
-def unterliegtKapitelVIISachlichArt47 (s : SorgfaltSachverhaltArt47) : Bool :=
+    * **Einzelunternehmen:** befreit bei `< 40.000.000 EUR` (`.nein`) → ab exakt `40.000.000 EUR`
+      erfasst (`.ja`)!
+    * **Gruppenmitglied mit Einzelumsatz `< 40.000.000 EUR`:** bei `konsolidierterGruppenUmsatzEur =
+      none` oder inkonsistentem `g < nettoumsatzVorletztesJahrEur` ehrlich `.offen`; sonst erfasst
+      genau dann, wenn `g > 40.000.000` („überschreitet“, nicht `≥`)!
+    * **Gruppenmitglied mit Einzelumsatz `≥ 40.000.000 EUR`:** bei inkonsistentem Gruppenumsatz
+      `g < nettoumsatzVorletztesJahrEur` ehrlich `.offen`; sonst `.ja`.
+    * **Zweitnutzung** (Art. 47 Abs. 2): befreit (`.nein`), wenn Batterie vorher bereits in Verkehr
+      oder in Betrieb war. -/
+def unterliegtKapitelVIISachlichArt47 (s : SorgfaltSachverhaltArt47) : Ergebnis :=
   if !s.bringtInVerkehrOderNimmtInBetrieb then
-    false
+    .nein
   else if istZweitnutzung s.zweitnutzung && s.vorherBereitsInVerkehrOderBetrieb then
-    false
+    .nein
   else
-    let einzelBefreit := s.nettoumsatzVorletztesJahrEur < schwelleSorgfaltUmsatzEur
-    let gruppeUeberschreitet :=
-      s.teilEinerUnternehmensgruppe && s.konsolidierterGruppenUmsatzEur > schwelleSorgfaltUmsatzEur
-    !(einzelBefreit && !gruppeUeberschreitet)
+    let inkonsistenterGruppenUmsatz : Bool :=
+      match s.teilEinerUnternehmensgruppe, s.konsolidierterGruppenUmsatzEur with
+      | true, some g => g < s.nettoumsatzVorletztesJahrEur
+      | _, _ => false
+    if inkonsistenterGruppenUmsatz then
+      .offen
+    else if s.nettoumsatzVorletztesJahrEur ≥ schwelleSorgfaltUmsatzEur then
+      .ja
+    else if !s.teilEinerUnternehmensgruppe then
+      .nein
+    else
+      match s.konsolidierterGruppenUmsatzEur with
+      | none => .offen
+      | some g => vonBool (g > schwelleSorgfaltUmsatzEur)
 
 /-- Gelten die Sorgfaltspflichten nach Art. 48 Abs. 1 (und damit auch die jährliche Berichtspflicht
     nach Art. 52 Abs. 3) für diesen Wirtschaftsakteur am `datum`? -/
-def sorgfaltspflichtAktivArt48 (s : SorgfaltSachverhaltArt47) : Bool :=
+def sorgfaltspflichtAktivArt48 (s : SorgfaltSachverhaltArt47) : Ergebnis :=
   let stichtag :=
     match s.fassung with
     | .erstfassung2023 => stichtagKapitelVIIIUndOriginalSorgfalt
     | .geaendertDurchVO2025_1561 => stichtagSorgfaltVerschoben
-  s.datum ≥ stichtag && unterliegtKapitelVIISachlichArt47 s
+  if s.datum < stichtag then
+    .nein
+  else
+    unterliegtKapitelVIISachlichArt47 s
 
 /-- Lesart zur Rechtsaktform in Art. 53 Abs. 3 (Anerkennungskriterien für Sorgfaltssysteme):
     * `wortlautDeDurchfuehrungsrechtsakt`: DE nennt wörtlich „Durchführungsrechtsakte gemäß Artikel 89“
@@ -516,11 +546,24 @@ def stofflicheVerwertungZielProzentAnhangXIIC (stoff : RueckgewinnungsStoffAnhan
 
 /-- Lesart zum Anhang-XII-Teil-Verweis in Art. 71 Abs. 4 (alle Sprachen nennen „Anhang XII Teil A“
     [Lagerung und Behandlung], obwohl die Quoten für Recyclingeffizienz und stoffliche Verwertung
-    in **Teil B und Teil C** stehen). -/
+    in **Teil B und Teil C** stehen).
+    Hinweis: Die Ermächtigung des Art. 71 Abs. 4 wurde mit der Delegierten Verordnung (EU) 2025/606
+    vom 21. März 2025 (`32025R0606`, externer Beleg, nicht im Manifest) bereits ausgeübt. -/
 inductive LesartArt71Abs4Teil where
   | wortlautTeilA
   | systematischTeilBUndC
 deriving DecidableEq, Repr
+
+/-- Sachlicher Inhalt des in Art. 71 Abs. 4 bezeichneten Anhang-XII-Teils je nach Lesart. -/
+inductive AnhangXIITeilInhalt where
+  | teilALagerungUndBehandlung
+  | teilBUndCRecyclingUndVerwertungsquoten
+deriving DecidableEq, Repr
+
+/-- Welchen Teil des Anhangs XII bezeichnet Art. 71 Abs. 4 je nach Lesart? -/
+def anhangXIITeilNachArt71Abs4 : LesartArt71Abs4Teil → AnhangXIITeilInhalt
+  | .wortlautTeilA => .teilALagerungUndBehandlung
+  | .systematischTeilBUndC => .teilBUndCRecyclingUndVerwertungsquoten
 
 /-! ## 4. Digitaler Batteriepass (Kapitel IX, Art. 77–78 & Anhang XIII) -/
 
@@ -554,11 +597,39 @@ def batteriepassPflichtArt77Abs1
     | .industrieBatterie => kapazitaetWh > 2000
     | .geraeteBatterie | .starterBatterie => false
 
-/-- Art. 77 Abs. 1 i. V. m. Anhang XIII Nr. 1 Buchst. d und Art. 13 Abs. 6 Buchst. b:
-    Verlangt die Verordnung am `datum` die Aufnahme bzw. Verlinkung des Sorgfaltspflichtenberichts
-    nach Art. 52 Abs. 3 im Batteriepass oder über den QR-Code? -/
-def verlangtArt52Abs3BerichtImPassOderQR (datum : DatumZahl) : Bool :=
-  datum ≥ stichtagBatteriepass
+/-- Lesart zur Pflicht, den Sorgfaltspflichtenbericht nach Art. 52 Abs. 3 im Batteriepass
+    (Art. 77 Abs. 1 i. V. m. Anhang XIII Nr. 1 Buchst. d) bzw. über den QR-Code (Art. 13 Abs. 6
+    Buchst. b) ab dem `18. 2. 2027` bereitzustellen:
+    * `woertlichFuerArt47Akteure`: Koppelt die Berichtspflicht an die persönliche und sachliche
+      Erfassung nach Art. 47 (nach Art. 47 dauerhaft befreite KMU `< 40 Mio. EUR` schulden nie
+      einen Bericht!), wendet aber den von VO (EU) 2025/1561 unberührten Stichtag `18. 2. 2027`
+      wörtlich an — im 181-Tage-Fenster `18. 2. 2027` bis `17. 8. 2027` entsteht für nach Art. 47
+      verpflichtete Akteure die Übergangskollision mit dem auf `18. 8. 2027` verschobenen Art. 48.
+    * `teleologischBedingtNachArt77Abs2UAbs4`: Liest Anhang XIII Nr. 1 Buchst. d und Art. 13 Abs. 6
+      Buchst. b i. V. m. Art. 77 Abs. 2 UAbs. 4 akzessorisch („soweit ein Bericht nach Art. 48
+      i. V. m. Art. 52 Abs. 3 am Stichtag bereits geschuldet ist“). -/
+inductive LesartArt52Abs3ImPass where
+  | woertlichFuerArt47Akteure
+  | teleologischBedingtNachArt77Abs2UAbs4
+deriving DecidableEq, Repr
+
+/-- Art. 77 Abs. 1 i. V. m. Anhang XIII Nr. 1 Buchst. d, Art. 13 Abs. 6 Buchst. b und Art. 47–48:
+    Verlangt die Verordnung für den Wirtschaftsakteur `s` am Datum `s.datum` die Aufnahme bzw.
+    Verlinkung des Sorgfaltspflichtenberichts nach Art. 52 Abs. 3 im Batteriepass oder QR-Code?
+    * Vor dem `18. 2. 2027` stets `.nein`.
+    * Ein nach Art. 47 dauerhaft befreites KMU (`unterliegtKapitelVIISachlichArt47 s = .nein`)
+      erhält unter **beiden** Lesarten stets `.nein` (kein Bericht verlangt!).
+    * Für einen nach Art. 47 verpflichteten Akteur (`≥ 40 Mio. EUR`) im 181-Tage-Fenster
+      `18. 2. 2027` bis `17. 8. 2027` divergieren die beiden Lesarten: `.ja` nach wörtlichem
+      Stichtag vs. `.nein` nach teleologischer Kopplung an `sorgfaltspflichtAktivArt48`. -/
+def verlangtArt52Abs3BerichtImPassOderQR
+    (lesart : LesartArt52Abs3ImPass) (s : SorgfaltSachverhaltArt47) : Ergebnis :=
+  if s.datum < stichtagBatteriepass then
+    .nein
+  else
+    match lesart with
+    | .woertlichFuerArt47Akteure => unterliegtKapitelVIISachlichArt47 s
+    | .teleologischBedingtNachArt77Abs2UAbs4 => sorgfaltspflichtAktivArt48 s
 
 /-- Art. 78 Buchst. d: Darf ein mit Speicherung oder Verarbeitung des Batteriepasses beauftragter
     Dienstleister die Daten verkaufen, wiederverwenden oder außerhalb der Erbringung des
@@ -569,12 +640,13 @@ def dienstleisterDatennutzungZulaessigArt78d
 
 /-! ## 5. Theoreme, Schwellengrenzen und Gegenbeispiele -/
 
-/-- **40-Mio.-EUR-Einzel-vs.-Konzern-Asymmetrie (Art. 47 Abs. 1, DE/EN/FR wortgleich):**
-    Bei **exakt `40.000.000 EUR`** Umsatz ist ein eigenständiges Unternehmen **verpflichtet**
-    (da `40.000.000` nicht `< 40.000.000`), während eine Tochtergesellschaft mit `10.000.000 EUR`
-    Einzelumsatz in einem Konzern mit **exakt `40.000.000 EUR`** Konzernumsatz **befreit** bleibt
-    (da der Konzern den Grenzwert nicht *überschreitet*, `¬(40.000.000 > 40.000.000)`). Erst ab
-    `40.000.001 EUR` Konzernumsatz greift Kapitel VII auch für die Tochtergesellschaft! -/
+/-- **40-Mio.-EUR-Einzel-vs.-Konzern-Asymmetrie (Art. 47 Abs. 1, DE/EN/FR wortgleich) sowie
+    Guard gegen fehlenden/inkonsistenten Gruppenumsatz:**
+    * Eigenständiges Unternehmen mit exakt `40.000.000 EUR` → `.ja` (`40.000.000` nicht `< 40M`);
+    * Tochtergesellschaft (`10 Mio. EUR`) in Konzern mit exakt `40.000.000 EUR` → `.nein`
+      (Konzern „überschreitet“ nicht `40 Mio. EUR`); ab `40.000.001 EUR` → `.ja`;
+    * Bei `konsolidierterGruppenUmsatzEur := none` oder inkonsistentem Gruppenumsatz `<` Eigenumsatz
+      liefert die Prüfung ehrlich `.offen`! -/
 theorem art47_40mio_einzel_vs_konzern_asymmetrie :
     let einzel40M : SorgfaltSachverhaltArt47 :=
       { datum := 20270818, bringtInVerkehrOderNimmtInBetrieb := true,
@@ -582,41 +654,67 @@ theorem art47_40mio_einzel_vs_konzern_asymmetrie :
     let tochterInKonzern40M : SorgfaltSachverhaltArt47 :=
       { datum := 20270818, bringtInVerkehrOderNimmtInBetrieb := true,
         nettoumsatzVorletztesJahrEur := 10000000, teilEinerUnternehmensgruppe := true,
-        konsolidierterGruppenUmsatzEur := 40000000 }
+        konsolidierterGruppenUmsatzEur := some 40000000 }
     let tochterInKonzern40MPlus1 : SorgfaltSachverhaltArt47 :=
-      { tochterInKonzern40M with konsolidierterGruppenUmsatzEur := 40000001 }
-    unterliegtKapitelVIISachlichArt47 einzel40M = true ∧
-    unterliegtKapitelVIISachlichArt47 tochterInKonzern40M = false ∧
-    unterliegtKapitelVIISachlichArt47 tochterInKonzern40MPlus1 = true := by
+      { tochterInKonzern40M with konsolidierterGruppenUmsatzEur := some 40000001 }
+    let tochterOhneGruppenAngabe : SorgfaltSachverhaltArt47 :=
+      { tochterInKonzern40M with konsolidierterGruppenUmsatzEur := none }
+    let tochterInkonsistent : SorgfaltSachverhaltArt47 :=
+      { tochterInKonzern40M with konsolidierterGruppenUmsatzEur := some 5000000 }
+    unterliegtKapitelVIISachlichArt47 einzel40M = .ja ∧
+    unterliegtKapitelVIISachlichArt47 tochterInKonzern40M = .nein ∧
+    unterliegtKapitelVIISachlichArt47 tochterInKonzern40MPlus1 = .ja ∧
+    unterliegtKapitelVIISachlichArt47 tochterOhneGruppenAngabe = .offen ∧
+    unterliegtKapitelVIISachlichArt47 tochterInkonsistent = .offen := by
   decide
 
-/-- **Zeitliche Normkollision durch VO (EU) 2025/1561 (`18. 2. 2027` bis `17. 8. 2027`):**
-    Für jedes Datum `d` im 181-Tage-Fenster `20270218 ≤ d < 20270818` und für *jeden* noch so
-    umsatzstarken Wirtschaftsakteur (selbst `10 Mrd. EUR` Umsatz!) verlangen Art. 77 Abs. 1 i. V. m.
-    Anhang XIII Nr. 1 Buchst. d und Art. 13 Abs. 6 Buchst. b bereits den Bericht nach Art. 52 Abs. 3
-    im Digitalen Batteriepass bzw. über den QR-Code, während Art. 48 Abs. 1 i. d. F. VO (EU)
-    2025/1561 die Pflichten der Art. 48–52 noch gar nicht in Kraft gesetzt hat! -/
+/-- **Zeitliche Übergangskollision durch VO (EU) 2025/1561 (`18. 2. 2027` bis `17. 8. 2027`):**
+    Für jedes Datum `d` im 181-Tage-Fenster `20270218 ≤ d < 20270818` und für einen tatsächlich
+    nach Art. 47 verpflichteten Wirtschaftsakteur (`umsatz ≥ 40.000.000 EUR`) gilt:
+    * Der Digitale Batteriepass ist ab `18. 2. 2027` Pflicht (`true`);
+    * Der Akteur unterliegt persönlich/sachlich Art. 47 (`.ja`), doch Art. 48 ist durch VO (EU)
+      2025/1561 noch deaktiviert (`.nein`);
+    * Nach wörtlicher Anwendung des unverschobenen Stichtags (`woertlichFuerArt47Akteure`) wird der
+      Art.-52(3)-Bericht bereits verlangt (`.ja`), während die teleologische Kopplung an Art. 48
+      (`teleologischBedingtNachArt77Abs2UAbs4`) ihn im Übergangsfenster ausnimmt (`.nein`). -/
 theorem kollision_batteriepass_vor_sorgfalt_durch_vo2025_1561
     (d : DatumZahl) (hLo : d ≥ stichtagBatteriepass) (hHi : d < stichtagSorgfaltVerschoben)
-    (umsatz : Nat) :
+    (umsatz : Nat) (hUmsatz : umsatz ≥ schwelleSorgfaltUmsatzEur) :
     let akteur : SorgfaltSachverhaltArt47 :=
       { datum := d, fassung := .geaendertDurchVO2025_1561,
         bringtInVerkehrOderNimmtInBetrieb := true,
         nettoumsatzVorletztesJahrEur := umsatz, teilEinerUnternehmensgruppe := false }
     batteriepassPflichtArt77Abs1 d .elektrofahrzeugBatterie 60000 = true ∧
-    verlangtArt52Abs3BerichtImPassOderQR d = true ∧
-    sorgfaltspflichtAktivArt48 akteur = false := by
+    unterliegtKapitelVIISachlichArt47 akteur = .ja ∧
+    sorgfaltspflichtAktivArt48 akteur = .nein ∧
+    verlangtArt52Abs3BerichtImPassOderQR .woertlichFuerArt47Akteure akteur = .ja ∧
+    verlangtArt52Abs3BerichtImPassOderQR .teleologischBedingtNachArt77Abs2UAbs4 akteur = .nein := by
   simp only [batteriepassPflichtArt77Abs1, verlangtArt52Abs3BerichtImPassOderQR,
-    sorgfaltspflichtAktivArt48, stichtagBatteriepass, stichtagSorgfaltVerschoben]
+    sorgfaltspflichtAktivArt48, unterliegtKapitelVIISachlichArt47, istZweitnutzung,
+    stichtagBatteriepass, stichtagSorgfaltVerschoben, schwelleSorgfaltUmsatzEur]
   have hLo' : 20270218 ≤ d := hLo
   have h1 : ¬(d < 20270218) := Nat.not_lt.mpr hLo'
-  have h2 : ¬(20270818 ≤ d) := Nat.not_le.mpr hHi
-  simp [hLo', h1, h2]
+  have h2 : d < 20270818 := hHi
+  have hU : 40000000 ≤ umsatz := hUmsatz
+  simp [h1, h2, hU]
+
+/-- **Dauerhaft nach Art. 47 befreites KMU (`1 Mio. EUR` Umsatz) im Jahr 2030:**
+    Unter **beiden** Lesarten (`woertlichFuerArt47Akteure` und
+    `teleologischBedingtNachArt77Abs2UAbs4`) verlangt weder der Batteriepass noch der QR-Code einen
+    Art.-52(3)-Bericht (`.nein`), da bereits Art. 47 nicht greift. -/
+theorem kmu_befreit_kein_art52_bericht_im_pass (lesart : LesartArt52Abs3ImPass) :
+    let kmu : SorgfaltSachverhaltArt47 :=
+      { datum := 20300101, fassung := .geaendertDurchVO2025_1561,
+        bringtInVerkehrOderNimmtInBetrieb := true,
+        nettoumsatzVorletztesJahrEur := 1000000, teilEinerUnternehmensgruppe := false }
+    sorgfaltspflichtAktivArt48 kmu = .nein ∧
+    verlangtArt52Abs3BerichtImPassOderQR lesart kmu = .nein := by
+  cases lesart <;> decide
 
 /-- **2-Jahres-Moratorium durch VO (EU) 2025/1561 (`18. 8. 2025` bis `17. 8. 2027`):**
     Für einen großen Batterieerzeuger (`100 Mio. EUR` Nettoumsatz) waren die Sorgfaltspflichten nach
-    Erstfassung bereits aktiv, nach VO (EU) 2025/1561 hingegen im gesamten Zweijahresfenster
-    deaktiviert; erst am `18. 8. 2027` greifen beide Fassungen übereinstimmend. -/
+    Erstfassung bereits aktiv (`.ja`), nach VO (EU) 2025/1561 hingegen im gesamten Zweijahresfenster
+    deaktiviert (`.nein`); erst am `18. 8. 2027` greifen beide Fassungen übereinstimmend. -/
 theorem moratorium_vo2025_1561_exakter_stichtag
     (d : DatumZahl)
     (hLo : d ≥ stichtagKapitelVIIIUndOriginalSorgfalt)
@@ -624,16 +722,16 @@ theorem moratorium_vo2025_1561_exakter_stichtag
     sorgfaltspflichtAktivArt48
       { datum := d, fassung := .erstfassung2023,
         bringtInVerkehrOderNimmtInBetrieb := true,
-        nettoumsatzVorletztesJahrEur := 100000000, teilEinerUnternehmensgruppe := false } = true ∧
+        nettoumsatzVorletztesJahrEur := 100000000, teilEinerUnternehmensgruppe := false } = .ja ∧
     sorgfaltspflichtAktivArt48
       { datum := d, fassung := .geaendertDurchVO2025_1561,
         bringtInVerkehrOderNimmtInBetrieb := true,
-        nettoumsatzVorletztesJahrEur := 100000000, teilEinerUnternehmensgruppe := false } = false := by
+        nettoumsatzVorletztesJahrEur := 100000000, teilEinerUnternehmensgruppe := false } = .nein := by
   simp only [sorgfaltspflichtAktivArt48, unterliegtKapitelVIISachlichArt47, istZweitnutzung,
     stichtagKapitelVIIIUndOriginalSorgfalt, stichtagSorgfaltVerschoben, schwelleSorgfaltUmsatzEur]
-  have hLo' : 20250818 ≤ d := hLo
-  have h2 : ¬(20270818 ≤ d) := Nat.not_le.mpr hHi
-  simp [hLo', h2]
+  have h1 : ¬(d < 20250818) := Nat.not_lt.mpr hLo
+  have h2 : d < 20270818 := hHi
+  simp [h1, h2]
 
 /-- **DE-Übersetzungsdivergenz in Anhang XI Nr. 1 (Sammelquoten-Nenner für LV-Batterien):**
     Ein LV-Batterie-Hersteller sammelt `20 t` LV-Altbatterien im Jahr 2029 (Ziel `51 %`) bei
@@ -647,26 +745,36 @@ theorem anhangXI_de_vs_enfr_lv_sammelquote_divergenz :
       some false := by
   decide
 
-/-- **DE-Übersetzungsdivergenz in Art. 39 („Hersteller“ vs. EN „manufacturer“ / FR „fabricant“):**
-    Ein reiner Importeur (EPR-Hersteller nach Art. 3 Nr. 47, kein Erzeuger nach Art. 3 Nr. 33)
-    hätte nach dem deutschen Wortlaut einen kostenlosen Informationsanspruch gegen Zellzulieferer,
-    nach EN und FR sowie der Gesetzessystematik hingegen nicht. -/
+/-- **Definitionssatz (Lesarten-Konsistenz, Beweiswert B2) zur DE-Übersetzungsdivergenz in Art. 39
+    („dem Erzeuger … einem Hersteller“ vs. EN „manufacturer“ / FR „fabricant“):**
+    Dokumentiert den Unterschied zwischen bloßem EPR-Hersteller (Art. 3 Nr. 47) und Erzeuger
+    (Art. 3 Nr. 33) als Empfänger der öffentlich-rechtlichen Informationspflicht nach Art. 39. -/
 theorem art39_de_hersteller_vs_enfr_erzeuger_divergenz :
-    zellZuliefererInfoAnspruchArt39 .wortlautDeHerstellerArt3Nr47 false true = true ∧
-    zellZuliefererInfoAnspruchArt39 .enFrSystematischErzeugerArt3Nr33 false true = false := by
+    zellZuliefererInfoPflichtArt39 .wortlautDeHerstellerArt3Nr47 false true = true ∧
+    zellZuliefererInfoPflichtArt39 .enFrSystematischErzeugerArt3Nr33 false true = false := by
   decide
 
-/-- **DE-Übersetzungsdivergenz in Art. 53 Abs. 3 („Durchführungsrechtsakte gemäß Artikel 89“ vs.
-    EN „delegated acts“ / FR „actes délégués“):** -/
+/-- **Definitionssatz (Lesarten-Konsistenz, Beweiswert B2) zur DE-Übersetzungsdivergenz in
+    Art. 53 Abs. 3 („Durchführungsrechtsakte gemäß Artikel 89“ vs. EN „delegated acts“ / FR
+    „actes délégués“):** -/
 theorem art53_abs3_de_vs_enfr_rechtsaktform :
     rechtsaktFormArt53Abs3 .wortlautDeDurchfuehrungsrechtsakt ≠
       rechtsaktFormArt53Abs3 .enFrUndArt89DelegierterRechtsakt := by
   decide
 
-/-- **Fehlverweis in Art. 38 Abs. 4 (alle Sprachen: Anhang IX statt Anhang VIII):** -/
+/-- **Definitionssatz (Lesarten-Konsistenz, Beweiswert B2) zum Fehlverweis in Art. 38 Abs. 4
+    (alle Sprachen: Anhang IX statt Anhang VIII):** -/
 theorem art38_abs4_anhang_fehlverweis :
     anhangTechnischeUnterlagenArt38Abs4 .wortlautAnhangIX = 9 ∧
     anhangTechnischeUnterlagenArt38Abs4 .systematischAnhangVIII = 8 := by
+  decide
+
+/-- **Definitionssatz (Lesarten-Konsistenz, Beweiswert B2) zum Fehlverweis in Art. 71 Abs. 4
+    (alle Sprachen: „Anhang XII Teil A“ statt Teil B und Teil C; materiell erledigt durch
+    Delegierte VO (EU) 2025/606 [`32025R0606`]):** -/
+theorem art71_abs4_anhangXII_teil_fehlverweis :
+    anhangXIITeilNachArt71Abs4 .wortlautTeilA = .teilALagerungUndBehandlung ∧
+    anhangXIITeilNachArt71Abs4 .systematischTeilBUndC = .teilBUndCRecyclingUndVerwertungsquoten := by
   decide
 
 /-- **Batteriepass-Cliff `2000 Wh` vs. `2001 Wh` (Art. 77 Abs. 1):**

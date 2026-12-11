@@ -25,12 +25,15 @@ Modelliert:
     Nichtkonformität“ für Rückruf und Rücknahme nach Art. 84 Abs. 2).
 * **Kapitel XI & XIV (Art. 85, Art. 91–96 — Grüne Beschaffung, Sanktionen & Stichtags-Zeitleiste):**
   - Art. 85 (Umweltorientierte Vergabe öffentlicher Aufträge unter RL 2014/24/EU und RL 2014/25/EU
-    mit zweistufiger Aktivierung nach Erlass der delegierten Rechtsakte zu Art. 7–10);
+    mit einheitlicher `Option SekundaerrechtStand`-Modellierung für den Übergang zu Abs. 2);
   - Vollständige gestaffelte Stichtags-Zeitleiste von `18. 2. 2024` (`20240218`) bis `18. 8. 2036`
-    (`20360818`), einschließlich der **18-Monats-Sanktionslücke** zwischen Art. 96 Abs. 2
-    (`18. 2. 2024`) und Art. 93 (`18. 8. 2025`) sowie der eintägigen Übergangsüberlappung am
-    `18. 2. 2027` zwischen Art. 95 Buchst. a („bis zum 18. Februar 2027“) und Art. 96 Abs. 2
-    Buchst. a („ab dem 18. Februar 2027“).
+    (`20360818`), mit ausdrücklicher Trennung zwischen festen Stichtagen und dynamischen
+    Sekundärrechts-Stichtagen (Art. 7 Abs. 1, Art. 13 Abs. 1–3 i. V. m. Abs. 10: CELLAR weist bis
+    heute keinen Durchführungsrechtsakt nach Art. 13 Abs. 10 aus!), der 18-monatigen Friststaffelung
+    zwischen Art. 96 Abs. 2 (`18. 2. 2024`) und Art. 93 (`18. 8. 2025`; unbeschadet der allgemeinen
+    unionsrechtlichen Sanktionspflicht nach Art. 4 Abs. 3 EUV / EuGH Rs. `C-68/88`) sowie der
+    eintägigen Übergangsüberlappung am `18. 2. 2027` zwischen Art. 95 Buchst. a („bis zum 18.
+    Februar 2027“) und Art. 96 Abs. 2 Buchst. a („ab dem 18. Februar 2027“).
 * **Fünf Live-Cross-Act-Brücken** (echte Funktionsaufrufe gegen bereits im Repo vorhandene Module):
   1. **`EuLawLean.DSA` (VO (EU) 2022/2065 — Art. 62 Abs. 6 Batterien-VO × Art. 29 Abs. 1 DSA):**
      Live-Aufruf von `DSA.abschnitt4Ausgenommen`: Online-Marktplätze, die Kleinst- oder
@@ -39,15 +42,18 @@ Modelliert:
      Batterien-VO befreit!
   2. **`EuLawLean.RechtAufReparatur` (RL (EU) 2024/1799 — Art. 11 Batterien-VO × Anhang II Nr. 10 & Art. 5 R2R):**
      Live-Aufruf von `RechtAufReparatur.reparaturAnspruchArt5` und
-     `RechtAufReparatur.reparaturBehinderungZulaessig`: Beweist drei strukturelle Asymmetrien:
+     `RechtAufReparatur.reparaturBehinderungZulaessig`:
      (a) **Kategorie-Asymmetrie** — Anhang II Nr. 10 R2R gewährt den direkten Reparaturanspruch
-     gegen den Hersteller nur für **LV-Batterien**, nicht für sonstige Gerätebatterie-Produkte;
-     (b) **202-Tage-Stichtagsbruch (`31. 7. 2026` bis `17. 2. 2027`)** — Art. 5 R2R gilt ab
-     `31. 7. 2026`, während Art. 11 Batterien-VO (der die Reparierbarkeitsanforderungen erst schafft!)
-     erst ab `18. 2. 2027` gilt;
-     (c) **Software-Behinderung** — Art. 11 Abs. 8 Batterien-VO verbietet Software-Erschwernisse
-     kategorisch (ohne Rechtfertigungsklausel), während Art. 5 Abs. 6 Satz 1 R2R legitime und
-     objektive Faktoren zulässt.
+     gegen den Hersteller nur für **LV-Batterien** (sowie Nr. 8 für Smartphones/Tablets), nicht für
+     sonstige Gerätebatterie-Produkte;
+     (b) **202-Tage-Übergangsfenster (`31. 7. 2026` bis `17. 2. 2027`)** — modelliert mit zwei
+     Lesarten (`LesartR2RAnhangIIUmfang`: `.engNachArt1Abs3R2R` leitet `imUmfangAnhangII` aus der
+     zeitlichen Anwendbarkeit von Art. 11 ab → `.nein` vs. `.weitVorArt11Geltung` → `.ja`);
+     (c) **Software-Behinderung** — wertet Art. 5 Abs. 6 R2R strikt nur für Waren **innerhalb**
+     von Anhang II R2R aus (`none` für Waren außerhalb, z. B. Akkuschrauber!) und bildet
+     **Art. 5 Abs. 6 Satz 3 R2R** („unbeschadet der besonderen Anforderungen der in Anhang II
+     aufgeführten Rechtsakte“) ab, sodass sich Art. 11 Abs. 8 Batterien-VO als lex specialis
+     konfliktfrei durchsetzt.
   3. **`EuLawLean.GPSR` (VO (EU) 2023/988 — Art. 5 Abs. 2, Art. 91 Batterien-VO × Art. 2 Abs. 1 GPSR):**
      Live-Aufruf von `GPSR.kapitelAnwendbarArt2`: Batterien unterliegen als harmonisierte Produkte
      (Art. 91 Batterien-VO → Anhang I Nr. 21 VO (EU) 2019/1020) der „soweit“-Auffangfunktion der
@@ -62,15 +68,21 @@ Modelliert:
      Art.-14-Meldepflicht ab `11. 9. 2026` und Spannungsfeld zur obligatorischen
      BMS-Software-Reset-Funktion nach Art. 14 Abs. 3 Batterien-VO!).
   5. **`EuLawLean.Verbandsklagen` (RL (EU) 2020/1828 — Art. 95 Batterien-VO × Anhang I RL 2020/1828):**
-     Live-Aufruf von `Verbandsklagen.anhangIStatusFormalisiert`: Während GPSR (`Nr. 8`), DSA
-     (`Nr. 68`), R2R (`Nr. 70`), Warenkauf (`Nr. 66`) und CRA (`Nr. 72`) in Anhang I der
-     Verbandsklagen-RL stehen, ist **VO (EU) 2023/1542** dort **nicht** gelistet — kollektiver
-     Verbraucherrechtsschutz greift bei Batterieverstößen nur mittelbar über akzessorische
-     Anhang-I-Rechtsakte!
+     Live-Aufruf von `Verbandsklagen.anhangIStatusFormalisiert`: Belegt formal die Anhang-I-Listung
+     der akzessorischen Nachbarakte (GPSR `Nr. 8`, DSA `Nr. 68`, R2R `Nr. 70`, CRA `Nr. 72` ab
+     `11. 12. 2027`). Das Fehlen der Batterien-VO (EU) 2023/1542 selbst in Anhang I der
+     Verbandsklagen-RL ist als Quellenbeleg (`B2`) über `sources/extracts/02020L1828-20260802.txt`
+     (Anhang I — dort erscheint `2023/1542` lediglich im Titel der ESPR VO (EU) 2024/1781) belegt,
+     nicht aus der Enum-Auslassung abgeleitet.
+
+Lesarten:
+* `LesartArt84Art52` (Art. 84 Abs. 1 bei isoliertem Art.-52-Verstoß),
+* `LesartR2RAnhangIIUmfang` (Art. 1 Abs. 3 & Art. 5 Abs. 1 R2R im 202-Tage-Fenster vor Art. 11).
 
 Nicht modelliert:
 * Stoffbeschränkungsverfahren bei der ECHA im Detail (Art. 86–88), Ausschussverfahren nach
-  VO (EU) Nr. 182/2011 (Art. 90) sowie mitgliedstaatliche Bußgeldkataloge nach Art. 93.
+  VO (EU) Nr. 182/2011 (Art. 90) sowie mitgliedstaatliche Bußgeldkataloge nach Art. 93 (inkl.
+  allgemeiner Sanktionspflicht aus Art. 4 Abs. 3 EUV / EuGH Rs. `C-68/88`).
 -/
 
 namespace EuLawLean.Batterien
@@ -213,31 +225,36 @@ inductive VergabePflichtArt85 where
   | offen
 deriving DecidableEq, Repr
 
-/-- Prüfung der umweltorientierten Beschaffungspflicht nach Art. 85 Abs. 1–2. -/
+/-- Prüfung der umweltorientierten Beschaffungspflicht nach Art. 85 Abs. 1–2
+    (einheitliche `Option SekundaerrechtStand`-Semantik: `none` → `.offen`,
+    `some .nochNichtErlassen` → `.allgemeineLebenszyklusBeruecksichtigungAbs1`). -/
 def pruefeGrueneVergabeArt85
     (imAnwendungsbereichRL2014_24Oder25 : Bool)
     (produktInArt7Bis10 : Bool)
     (datum : DatumZahl)
-    (ersterDelAktPlus12Monate : Option DatumZahl) : VergabePflichtArt85 :=
+    (ersterDelAktPlus12Monate : Option SekundaerrechtStand) : VergabePflichtArt85 :=
   if !imAnwendungsbereichRL2014_24Oder25 || datum < stichtagAllgemeineGeltung then
     .nichtErfasst
   else if !produktInArt7Bis10 then
     .allgemeineLebenszyklusBeruecksichtigungAbs1
   else
     match ersterDelAktPlus12Monate with
-    | none => .allgemeineLebenszyklusBeruecksichtigungAbs1
-    | some dZwingend =>
+    | none => .offen
+    | some .nochNichtErlassen => .allgemeineLebenszyklusBeruecksichtigungAbs1
+    | some (.giltAb dZwingend) =>
         if datum ≥ dZwingend then .zwingendeZuschlagskriterienDelegierterAktAbs2
         else .allgemeineLebenszyklusBeruecksichtigungAbs1
 
-/-! ## 3. Gestaffelte Stichtags-Zeitleiste (2024–2036), Sanktionslücke & RL 2006/66/EG (Art. 93–96) -/
+/-! ## 3. Gestaffelte Stichtags-Zeitleiste (2024–2036), Art. 93 & RL 2006/66/EG (Art. 93–96) -/
 
 /-- Regelungsbereiche der Batterien-VO für die gestaffelte Zeitleiste (`20240218`–`20360818`). -/
 inductive RegelungsbereichBatterienVO where
   | allgemeineGeltungArt96Abs2
   | kapitelVIUndArt17UndArt14UndArt10Abs1
+  /-- Dynamischer Stichtag nach Art. 7 Abs. 1 (`max 20250218 (DelAkt/DVO + 12/18 Monate)`). -/
   | evCo2ErklaerungArt7Abs1a
   | kapitelVIIIEprUndSanktionenArt93
+  /-- Dynamischer Stichtag nach Art. 13 Abs. 1–3 (`max 20260818 (DVO Art. 13 Abs. 10 + 18 Monate)`). -/
   | kennzeichnungAllgemeinArt13Abs1Bis3
   | delVO2026_1770Art11Abs2Neufassung
   | art11EntfernbarkeitUndArt77BatteriepassUndQRCode
@@ -247,13 +264,16 @@ inductive RegelungsbereichBatterienVO where
   | rezyklatMindestquotenStufe2Art8Abs3
 deriving DecidableEq, Repr
 
-/-- Gesetzlicher Geltungsbeginn des jeweiligen Regelungsbereichs (JJJJMMTT). -/
-def geltungsbeginnBereich : RegelungsbereichBatterienVO → DatumZahl
+/-- Gesetzlicher Mindeststichtag des jeweiligen Regelungsbereichs (JJJJMMTT).
+    Achtung: Für `evCo2ErklaerungArt7Abs1a` (Art. 7 Abs. 1) und
+    `kennzeichnungAllgemeinArt13Abs1Bis3` (Art. 13 Abs. 1–3) ist dies nur der **frühestmögliche**
+    Stichtag; die tatsächliche Geltung hängt vom Erlass des erforderlichen Sekundärrechtsakts ab! -/
+def mindestStichtagBereich : RegelungsbereichBatterienVO → DatumZahl
   | .allgemeineGeltungArt96Abs2 => stichtagAllgemeineGeltung
   | .kapitelVIUndArt17UndArt14UndArt10Abs1 => stichtagKapitelVIUndKonformitaet
   | .evCo2ErklaerungArt7Abs1a => stichtagEVCo2Erklaerung
   | .kapitelVIIIEprUndSanktionenArt93 => stichtagKapitelVIIIUndOriginalSorgfalt
-  | .kennzeichnungAllgemeinArt13Abs1Bis3 => stichtagAllgemeineKennzeichnung
+  | .kennzeichnungAllgemeinArt13Abs1Bis3 => stichtagAllgemeineKennzeichnungMindest
   | .delVO2026_1770Art11Abs2Neufassung => stichtagDelVO2026_1770Inkrafttreten
   | .art11EntfernbarkeitUndArt77BatteriepassUndQRCode => stichtagArt11UndQRCode
   | .kapitelVIISorgfaltVerschobenVO2025_1561 => stichtagSorgfaltVerschoben
@@ -261,9 +281,29 @@ def geltungsbeginnBereich : RegelungsbereichBatterienVO → DatumZahl
   | .rezyklatMindestquotenStufe1Art8Abs2 => stichtagRezyklatStufe1
   | .rezyklatMindestquotenStufe2Art8Abs3 => stichtagRezyklatStufe2
 
-/-- Ist ein Regelungsbereich am Kalenderdatum `datum` (Mindeststichtag) aktiv? -/
-def bereichAktivAmDatum (b : RegelungsbereichBatterienVO) (datum : DatumZahl) : Bool :=
-  datum ≥ geltungsbeginnBereich b
+/-- Ist ein Regelungsbereich am Kalenderdatum `datum` aktiv?
+    * Für Bereiche mit festem gesetzlichem Stichtag liefert die Funktion `.ja` ab `dMindest`,
+      davor `.nein`.
+    * Für Bereiche mit dynamischer „späterer Zeitpunkt“-Klausel (`evCo2ErklaerungArt7Abs1a` und
+      `kennzeichnungAllgemeinArt13Abs1Bis3`) hängt die Geltung ab `dMindest` vom Stand des
+      Sekundärrechtsakts ab: `some .nochNichtErlassen` → `.nein`, `none` → `.offen`,
+      `some (.giltAb dSek)` → `vonBool (datum ≥ max dMindest dSek)`. -/
+def bereichAktivAmDatum
+    (b : RegelungsbereichBatterienVO)
+    (datum : DatumZahl)
+    (sekundaerrecht : Option SekundaerrechtStand := none) : Ergebnis :=
+  let dMindest := mindestStichtagBereich b
+  if datum < dMindest then
+    .nein
+  else
+    match b with
+    | .evCo2ErklaerungArt7Abs1a
+    | .kennzeichnungAllgemeinArt13Abs1Bis3 =>
+        match sekundaerrecht with
+        | none => .offen
+        | some .nochNichtErlassen => .nein
+        | some (.giltAb dSek) => vonBool (datum ≥ max dMindest dSek)
+    | _ => .ja
 
 /-- Art. 95 Buchst. a: Gilt Art. 11 der aufgehobenen RL 2006/66/EG (Entfernbarkeit Altregelung)
     am Kalenderdatum `datum` noch fort („bis zum 18. Februar 2027“ → `datum ≤ 20270218`)? -/
@@ -307,41 +347,108 @@ def zuR2RAnhangIIWare
       else .nichtInAnhangII
   | _ => .nichtInAnhangII
 
+/-- Lesart zur Auslegung von Art. 1 Abs. 3 und Art. 5 Abs. 1 RL (EU) 2024/1799 („in dem in diesen
+    Rechtsakten festgelegten Umfang“) im 202-Tage-Fenster vom `31. 7. 2026` bis `17. 2. 2027`, in
+    dem die R2R-Richtlinie bereits gilt, Art. 11 Batterien-VO (Anhang II Nr. 10 R2R) aber noch
+    nicht anwendbar ist:
+    * `engNachArt1Abs3R2R`: Leitet `imUmfangAnhangII` bei LV-Batterien unmittelbar aus der
+      zeitlichen Anwendbarkeit von Art. 11 Batterien-VO ab (`datum ≥ 20270218`); im 202-Tage-Fenster
+      ist der Anspruch mangels geltender Reparierbarkeitsanforderungen auf Null begrenzt (`.nein`).
+    * `weitVorArt11Geltung`: Nimmt an, dass allein die formelle Listung von VO (EU) 2023/1542 in
+      Anhang II Nr. 10 R2R ab `31. 7. 2026` genügt (`.ja`), obwohl Art. 11 noch nicht gilt. -/
+inductive LesartR2RAnhangIIUmfang where
+  | engNachArt1Abs3R2R
+  | weitVorArt11Geltung
+deriving DecidableEq, Repr
+
 /-- **Live-Brücke #2a (Art. 11 Batterien-VO × Art. 5 & Anhang II Nr. 10 RL (EU) 2024/1799):**
     Prüft kombiniert, ob für ein Verbraucherprodukt außerhalb der Verkäufergewährleistung
     (a) der direkte Hersteller-Reparaturanspruch nach Art. 5 R2R
     (`EuLawLean.RechtAufReparatur.reparaturAnspruchArt5`) und
     (b) die materielle Art.-11-Entfernbarkeits- und Ersatzteilpflicht der Batterien-VO
-    am `datum` greifen. -/
+    am `datum` greifen.
+    `imUmfangAnhangII` wird bei LV-Batterien gemäß `lesart` aus Art. 11 abgeleitet (nicht mehr
+    pauschal auf `true` gesetzt!); `stromkontinuitaetDauerhaftErforderlich` hat Default `none`
+    (→ `.offen` für Gerätebatterien, sofern nicht geklärt). -/
 def batterieReparaturKombiMitR2R
+    (lesart : LesartR2RAnhangIIUmfang)
     (datum : DatumZahl)
     (kat : BatterieKategorie)
     (istMobiltelefonOderTablet : Bool)
     (r2rUmgesetzt : Option Bool)
-    (imUmfangAnhangII : Bool := true) : Ergebnis × EntfernbarkeitsPflichtArt11 :=
+    (stromkontinuitaetDauerhaftErforderlich : Option Bool := none) :
+    Ergebnis × EntfernbarkeitsPflichtArt11 :=
+  let ware := zuR2RAnhangIIWare kat istMobiltelefonOderTablet
+  let imUmfangAnhangII : Bool :=
+    match ware, lesart with
+    | .wareMitLeichtverkehrsmittelBatterie, .engNachArt1Abs3R2R =>
+        datum ≥ stichtagArt11UndQRCode
+    | .wareMitLeichtverkehrsmittelBatterie, .weitVorArt11Geltung => true
+    | .mobiltelefonSchnurlosesTelefonOderSlateTablet, _ =>
+        -- VO (EU) 2023/1670 (Anhang II Nr. 8 R2R) gilt seit 20. 6. 2025.
+        datum ≥ 20250620
+    | _, _ => false
   let r2rAnspruch :=
     EuLawLean.RechtAufReparatur.reparaturAnspruchArt5
-      datum r2rUmgesetzt true (some true)
-      (zuR2RAnhangIIWare kat istMobiltelefonOderTablet) imUmfangAnhangII false
+      datum r2rUmgesetzt true (some true) ware imUmfangAnhangII false
   let batArt11 :=
     pruefeEntfernbarkeitArt11
-      { datum := datum, kategorie := kat, inProduktEingebaut := true }
+      { datum := datum, kategorie := kat, inProduktEingebaut := true,
+        stromkontinuitaetDauerhaftErforderlich := stromkontinuitaetDauerhaftErforderlich }
   (r2rAnspruch, batArt11)
 
+/-- Ergebnis des Software-Behinderungsvergleichs zwischen Art. 11 Abs. 8 Batterien-VO und
+    Art. 5 Abs. 6 RL (EU) 2024/1799 (inkl. Satz 3: Vorrang der besonderen Anforderungen der in
+    Anhang II aufgeführten Rechtsakte). -/
+structure SoftwareBehinderungVergleich where
+  /-- Zulässigkeit nach Art. 11 Abs. 8 Batterien-VO (kategorisches Verbot ab `18. 2. 2027`). -/
+  batterienArt11Abs8 : Ergebnis
+  /-- Isolierte Bewertung nach Art. 5 Abs. 6 Satz 1 R2R (`none`, sobald die Ware **nicht** unter
+      Anhang II R2R fällt oder R2R noch nicht anwendbar ist — z. B. Akkuschrauber!). -/
+  r2rArt5Abs6Isoliert : Option Ergebnis
+  /-- Gesamtergebnis unter Berücksichtigung von Art. 5 Abs. 6 Satz 3 R2R („unbeschadet der
+      besonderen Anforderungen der in Anhang II aufgeführten Rechtsakte“): das strengere,
+      kategorische Verbot des Art. 11 Abs. 8 Batterien-VO setzt sich stets als lex specialis
+      durch! -/
+  gesamtergebnisNachArt5Abs6Satz3 : Ergebnis
+deriving DecidableEq, Repr
+
 /-- **Live-Brücke #2b (Software-Behinderung: Art. 11 Abs. 8 Batterien-VO vs. Art. 5 Abs. 6 R2R):**
-    Vergleicht die Zulässigkeit einer durch „legitime und objektive Faktoren“ (z. B. IP-Schutz)
-    gerechtfertigten Software-Erschwernis beim Batterieaustausch ab `18. 2. 2027`:
-    * Nach `RechtAufReparatur.reparaturBehinderungZulaessig (some true)` ist sie unter R2R Art. 5
-      Abs. 6 Satz 1 ausnahmsweise zulässig (`.ja`),
-    * nach `softwareAustauschErschwerungZulaessigArt11Abs8` der Batterien-VO (lex specialis nach
-      Art. 5 Abs. 6 Satz 3 R2R!) hingegen **kategorisch unzulässig (`.nein`)**! -/
+    * Wertet `RechtAufReparatur.reparaturBehinderungZulaessig` ausschließlich aus, wenn
+      `zuR2RAnhangIIWare kat istMobiltelefonOderTablet ≠ .nichtInAnhangII` und R2R zeitlich
+      einschlägig ist (ein Akkuschrauber erhält daher `r2rArt5Abs6Isoliert = none`, niemals `.ja`!).
+    * Für Anhang-II-Waren (LV-Batterien nach Nr. 10, Smartphones/Tablets nach Nr. 8) löst
+      **Art. 5 Abs. 6 Satz 3 R2R** („unbeschadet der besonderen Anforderungen der in Anhang II
+      aufgeführten Rechtsakte“) die scheinbare Spannung zugunsten des kategorischen Verbots in
+      Art. 11 Abs. 8 Batterien-VO auf (`gesamtergebnisNachArt5Abs6Satz3 = .nein`). -/
 def softwareBehinderungVergleichBatterienVsR2R
     (datum : DatumZahl)
     (kat : BatterieKategorie)
+    (istMobiltelefonOderTablet : Bool)
     (erschwertAustausch : Option Bool)
-    (legitimerObjektiverFaktorR2R : Option Bool) : Ergebnis × Ergebnis :=
-  (softwareAustauschErschwerungZulaessigArt11Abs8 datum kat erschwertAustausch,
-   EuLawLean.RechtAufReparatur.reparaturBehinderungZulaessig legitimerObjektiverFaktorR2R)
+    (legitimerObjektiverFaktorR2R : Option Bool) : SoftwareBehinderungVergleich :=
+  let bat := softwareAustauschErschwerungZulaessigArt11Abs8 datum kat erschwertAustausch
+  let ware := zuR2RAnhangIIWare kat istMobiltelefonOderTablet
+  let r2rAnwendbar : Bool :=
+    ware != .nichtInAnhangII &&
+    datum ≥ 20260731 &&
+    (ware != .wareMitLeichtverkehrsmittelBatterie || datum ≥ stichtagArt11UndQRCode)
+  let r2rIso : Option Ergebnis :=
+    if r2rAnwendbar then
+      some (EuLawLean.RechtAufReparatur.reparaturBehinderungZulaessig legitimerObjektiverFaktorR2R)
+    else
+      none
+  let gesamt : Ergebnis :=
+    match r2rIso with
+    | none => bat
+    | some r2r =>
+        -- Art. 5 Abs. 6 Satz 3 R2R: besondere Anforderungen der Anhang-II-Rechtsakte (Art. 11
+        -- Abs. 8 Batterien-VO) bleiben unberührt; ein Verbot nach Art. 11 Abs. 8 (`.nein`)
+        -- dominiert über `ergebnisUnd` stets!
+        ergebnisUnd bat r2r
+  { batterienArt11Abs8 := bat,
+    r2rArt5Abs6Isoliert := r2rIso,
+    gesamtergebnisNachArt5Abs6Satz3 := gesamt }
 
 /-! ### Brücke 3: `EuLawLean.GPSR` (Art. 5 Abs. 2 & Art. 91 Batterien-VO × Art. 2 Abs. 1 GPSR) -/
 
@@ -402,15 +509,15 @@ def bmsImCraAnwendungsbereich
 
 /-! ### Brücke 5: `EuLawLean.Verbandsklagen` (Art. 95 Batterien-VO × Anhang I RL (EU) 2020/1828) -/
 
-/-- **Live-Brücke #5 (Verbandsklagen-RL (EU) 2020/1828 — fehlende Anhang-I-Listung der
-    Batterien-VO vs. gelistete Nachbarrechtsakte):**
-    Die Batterien-VO (EU) 2023/1542 ist weder unmittelbar noch über Art. 95 (RL 2006/66/EG stand
-    ebenfalls nicht in Anhang I!) in Anhang I der RL (EU) 2020/1828 aufgeführt.
-    Über `EuLawLean.Verbandsklagen.anhangIStatusFormalisiert` wird live geprüft, ob bei einem
-    batteriebezogenen Verbraucherverstoß ein **akzessorischer** Anhang-I-Rechtsakt (R2R für
-    LV-Batterien ab `31. 7. 2026`, GPSR für Sicherheitsrisiken ab `13. 12. 2024`, DSA für
-    Online-Marktplätze ab `17. 2. 2024`, Warenkauf-RL oder CRA ab `11. 12. 2027`) die
-    Verbandsklage eröffnet. -/
+/-- **Live-Brücke #5 (Verbandsklagen-RL (EU) 2020/1828 — akzessorische Anhang-I-Nachbarakte):**
+    Über `EuLawLean.Verbandsklagen.anhangIStatusFormalisiert` wird live geprüft, ab wann ein
+    **akzessorischer** Anhang-I-Rechtsakt (R2R für LV-Batterien ab `31. 7. 2026`, GPSR für
+    Sicherheitsrisiken ab `13. 12. 2024`, DSA für Online-Marktplätze ab `17. 2. 2024`, CRA ab
+    `11. 12. 2027`) die Verbandsklage eröffnet.
+    Hinweis zum Beweisgrad (`B2`): Das Fehlen der Batterien-VO (EU) 2023/1542 selbst in Anhang I
+    der RL (EU) 2020/1828 wird nicht über diese Funktion bewiesen (der Enum führt sie nicht),
+    sondern unmittelbar am Gesetzestext in `sources/extracts/02020L1828-20260802.txt` (Anhang I:
+    `2023/1542` erscheint dort lediglich im Langtitel der ESPR VO (EU) 2024/1781) verifiziert. -/
 def verbandsklageAkzessorischUeberNachbarakt
     (stichtag : DatumZahl)
     (nachbarakt : EuLawLean.Verbandsklagen.FormalisierterRechtsakt) :
@@ -419,23 +526,44 @@ def verbandsklageAkzessorischUeberNachbarakt
 
 /-! ## 5. Theoreme, Systembrüche und Live-Cross-Act-Beweise -/
 
-/-- **18-Monats-Sanktionslücke (Art. 96 Abs. 2 vs. Art. 93):**
+/-- **18-Monats-Friststaffelung zwischen Geltungsbeginn und Sanktionsumsetzungsfrist
+    (Art. 96 Abs. 2 vs. Art. 93):**
     Für jedes Datum `d` zwischen allgemeinem Geltungsbeginn (`18. 2. 2024`) und dem Tag vor Ablauf
     der Sanktions-Umsetzungsfrist (`17. 8. 2025`) gelten bereits die materiellen Pflichten der
     Batterien-VO (Art. 6 ff., ab `18. 8. 2024` auch Art. 10 Abs. 1, Art. 12, Art. 14, Art. 17 und
-    Kapitel VI), ohne dass die Mitgliedstaaten unionsrechtlich bereits Sanktionen nach Art. 93
-    erlassen haben mussten! -/
+    Kapitel VI), während die ausdrückliche Sanktionsfrist des Art. 93 noch nicht abgelaufen ist.
+    Hinweis (AK-4): Dies begründet keine vollständige Sanktionslosigkeit, weil die Mitgliedstaaten
+    nach **Art. 4 Abs. 3 EUV** und der EuGH-Rechtsprechung (**Rs. C-68/88**, *Kommission/Griechenland*)
+    Verstöße gegen unmittelbar geltende EU-Verordnungen auch ohne spezifische Sanktionsnorm wirksam,
+    verhältnismäßig und abschreckend ahnden müssen. -/
 theorem sanktionsluecke_18_monate_art93_vs_art96
     (d : DatumZahl)
     (hLo : d ≥ stichtagAllgemeineGeltung)
     (hHi : d < stichtagKapitelVIIIUndOriginalSorgfalt) :
-    bereichAktivAmDatum .allgemeineGeltungArt96Abs2 d = true ∧
-    bereichAktivAmDatum .kapitelVIIIEprUndSanktionenArt93 d = false := by
-  simp only [bereichAktivAmDatum, geltungsbeginnBereich,
+    bereichAktivAmDatum .allgemeineGeltungArt96Abs2 d = .ja ∧
+    bereichAktivAmDatum .kapitelVIIIEprUndSanktionenArt93 d = .nein := by
+  simp only [bereichAktivAmDatum, mindestStichtagBereich,
     stichtagAllgemeineGeltung, stichtagKapitelVIIIUndOriginalSorgfalt]
-  have hLo' : 20240218 ≤ d := hLo
-  have hHi' : ¬(20250818 ≤ d) := Nat.not_le.mpr hHi
-  simp [hLo', hHi']
+  have h1 : ¬(d < 20240218) := Nat.not_lt.mpr hLo
+  have h2 : d < 20250818 := hHi
+  simp [h1, h2]
+
+/-- **Gleitender Kennzeichnungsstichtag in der Zeitleiste (Art. 13 Abs. 1–3 i. V. m. Abs. 10):**
+    Selbst am und nach dem `18. 2. 2027` (`20270218`) gilt Art. 13 Abs. 1–3 nicht (`.nein`), solange
+    der Durchführungsrechtsakt nach Art. 13 Abs. 10 nicht erlassen ist (`some .nochNichtErlassen`),
+    während bei unbekanntem DVO-Stand (`none`) ehrlich `.offen` geliefert wird — zugleich ist
+    Art. 13 Abs. 6 (QR-Code) bereits aktiv (`.ja`)! -/
+theorem zeitleiste_art13_gleitender_stichtag
+    (d : DatumZahl) (hd : d ≥ stichtagArt11UndQRCode) :
+    bereichAktivAmDatum .kennzeichnungAllgemeinArt13Abs1Bis3 d (some .nochNichtErlassen) = .nein ∧
+    bereichAktivAmDatum .kennzeichnungAllgemeinArt13Abs1Bis3 d none = .offen ∧
+    bereichAktivAmDatum .art11EntfernbarkeitUndArt77BatteriepassUndQRCode d = .ja := by
+  simp only [bereichAktivAmDatum, mindestStichtagBereich,
+    stichtagAllgemeineKennzeichnungMindest, stichtagArt11UndQRCode]
+  have hd' : 20270218 ≤ d := hd
+  have h1 : ¬(d < 20260818) := Nat.not_lt.mpr (Nat.le_trans (by decide) hd')
+  have h2 : ¬(d < 20270218) := Nat.not_lt.mpr hd'
+  simp [h1, h2]
 
 /-- **Eintägige Übergangsüberlappung am `18. Februar 2027` (Art. 95 Buchst. a vs. Art. 96 Abs. 2
     Buchst. a):** Am Stichtag `20270218` gelten wörtlich sowohl Art. 11 der Alt-Richtlinie
@@ -443,11 +571,11 @@ theorem sanktionsluecke_18_monate_art93_vs_art96
     2027“). -/
 theorem uebergangsueberlappung_20270218_art11 :
     rl2006_66_art11NochInKraft 20270218 = true ∧
-    bereichAktivAmDatum .art11EntfernbarkeitUndArt77BatteriepassUndQRCode 20270218 = true ∧
+    bereichAktivAmDatum .art11EntfernbarkeitUndArt77BatteriepassUndQRCode 20270218 = .ja ∧
     rl2006_66_art11NochInKraft 20270219 = false := by
   decide
 
-/-- **Live-Beweis Brücke #1 (DSA-KMU-Loophole in Art. 62 Abs. 6 Batterien-VO):**
+/-- **Live-Beweis Brücke #1 (DSA-KMU-Ausnahme in Art. 62 Abs. 6 Batterien-VO):**
     Ab dem `18. 8. 2025` ist ein Kleinst- oder Kleinunternehmen-Online-Marktplatz (und ebenso ein
     Marktplatz in den ersten 11 Monaten nach Verlust des KMU-Status), sofern keine VLOP, vollständig
     von der EPR-Prüf- und Selbstzertifizierungspflicht des Art. 62 Abs. 6 Batterien-VO befreit —
@@ -464,43 +592,68 @@ theorem bruecke1_dsa_kmu_marktplatz_befreit_von_art62_abs6
   have hd' : 20250818 ≤ d := hd
   simp [hd']
 
-/-- **Live-Beweis Brücke #2a (R2R × Batterien-VO — 202-Tage-Stichtagsbruch für LV-Batterien):**
+/-- **Live-Beweis Brücke #2a (R2R × Batterien-VO — 202-Tage-Übergangsfenster für LV-Batterien):**
     Für jedes Datum `d` zwischen `31. 7. 2026` (Geltungsbeginn RL (EU) 2024/1799) und `17. 2. 2027`
-    bejaht `RechtAufReparatur.reparaturAnspruchArt5` bei umgesetzter Richtlinie bereits den
-    Reparaturanspruch für LV-Batterie-Waren (Anhang II Nr. 10 → VO (EU) 2023/1542), obwohl Art. 11
-    der Batterien-VO erst am `18. 2. 2027` in Anwendung tritt! -/
+    (Tag vor Geltungsbeginn Art. 11 Batterien-VO) divergieren die beiden Lesarten zu Art. 1 Abs. 3
+    R2R („in dem in diesen Rechtsakten festgelegten Umfang“):
+    * `.engNachArt1Abs3R2R`: Da Art. 11 Batterien-VO noch nicht gilt, ist der Umfang Null →
+      `(.nein, .nichtAnwendbar)`;
+    * `.weitVorArt11Geltung`: Allein die Listung in Anhang II Nr. 10 R2R trägt einen Anspruch →
+      `(.ja, .nichtAnwendbar)`.
+    Ab dem `18. 2. 2027` konvergieren beide Lesarten übereinstimmend auf
+    `(.ja, .nurDurchUnabhaengigeFachleute)`. -/
 theorem bruecke2_r2r_lv_stichtagsbruch_20260731_bis_20270217
     (d : DatumZahl) (hLo : d ≥ 20260731) (hHi : d < stichtagArt11UndQRCode) :
-    batterieReparaturKombiMitR2R d .lvBatterie false (some true) = (.ja, .nichtAnwendbar) := by
+    batterieReparaturKombiMitR2R .engNachArt1Abs3R2R d .lvBatterie false (some true) =
+      (.nein, .nichtAnwendbar) ∧
+    batterieReparaturKombiMitR2R .weitVorArt11Geltung d .lvBatterie false (some true) =
+      (.ja, .nichtAnwendbar) ∧
+    batterieReparaturKombiMitR2R .engNachArt1Abs3R2R stichtagArt11UndQRCode .lvBatterie false
+      (some true) = (.ja, .nurDurchUnabhaengigeFachleute) := by
   simp only [batterieReparaturKombiMitR2R, zuR2RAnhangIIWare,
     EuLawLean.RechtAufReparatur.reparaturAnspruchArt5,
     pruefeEntfernbarkeitArt11, stichtagArt11UndQRCode]
   have h1 : ¬(d < 20260731) := Nat.not_lt.mpr hLo
   have h2 : d < 20270218 := hHi
-  simp [h1, h2]
+  have h3 : ¬(20270218 ≤ d) := Nat.not_le.mpr hHi
+  simp [h1, h2, h3]
 
 /-- **Live-Beweis Brücke #2b (R2R × Batterien-VO — Kategorie-Asymmetrie bei Gerätebatterien &
-    strengeres Software-Verbot in Art. 11 Abs. 8):**
-    Ab dem `18. 2. 2027` verpflichtet Art. 11 Abs. 1 Batterien-VO bei einem akkubetriebenen
-    Alltagsgerät (kein Smartphone/Tablet, z. B. Akkuschrauber) zur Endnutzer-Entfernbarkeit,
-    während R2R Anhang II keinen Hersteller-Reparaturanspruch gewährt (`.nein`); zugleich verbietet
-    Art. 11 Abs. 8 Batterien-VO eine Software-Erschwernis kategorisch (`.nein`), selbst wenn ein
-    nach Art. 5 Abs. 6 Satz 1 R2R zulässiger „legitimer und objektiver Faktor“ (`.ja`) vorläge! -/
+    Art. 5 Abs. 6 Satz 3 R2R bei Software-Behinderungen):**
+    Ab dem `18. 2. 2027`:
+    * Für ein akkubetriebenes Alltagsgerät außerhalb Anhang II (z. B. Akkuschrauber, kein
+      Smartphone/Tablet) gilt bei ausgeschlossener Stromkontinuität (`some false`)
+      Endnutzer-Entfernbarkeit ohne R2R-Reparaturanspruch (`(.nein, .durchEndnutzer)`); bei
+      Software-Erschwernis wird R2R **nicht** ausgewertet (`r2rArt5Abs6Isoliert = none`, kein
+      fälschliches `.ja`!), und Art. 11 Abs. 8 verbietet sie (`.nein`).
+    * Für eine LV-Batterie (in Anhang II Nr. 10 R2R) gestattet Art. 5 Abs. 6 Satz 1 R2R isoliert
+      zwar eine Rechtfertigung (`some .ja`), doch **Art. 5 Abs. 6 Satz 3 R2R** lässt das
+      kategorische Verbot des Art. 11 Abs. 8 Batterien-VO unberührt → Gesamtergebnis `.nein`! -/
 theorem bruecke2_r2r_geraetebatterie_asymmetrie_und_softwareverbot
     (d : DatumZahl) (hd : d ≥ stichtagArt11UndQRCode) :
-    batterieReparaturKombiMitR2R d .geraeteBatterie false (some true) = (.nein, .durchEndnutzer) ∧
-    softwareBehinderungVergleichBatterienVsR2R d .geraeteBatterie (some true) (some true) =
-      (.nein, .ja) := by
+    batterieReparaturKombiMitR2R .engNachArt1Abs3R2R d .geraeteBatterie false (some true)
+      (some false) = (.nein, .durchEndnutzer) ∧
+    softwareBehinderungVergleichBatterienVsR2R d .geraeteBatterie false (some true) (some true) =
+      { batterienArt11Abs8 := .nein,
+        r2rArt5Abs6Isoliert := none,
+        gesamtergebnisNachArt5Abs6Satz3 := .nein } ∧
+    softwareBehinderungVergleichBatterienVsR2R d .lvBatterie false (some true) (some true) =
+      { batterienArt11Abs8 := .nein,
+        r2rArt5Abs6Isoliert := some .ja,
+        gesamtergebnisNachArt5Abs6Satz3 := .nein } := by
   simp only [batterieReparaturKombiMitR2R, zuR2RAnhangIIWare,
     EuLawLean.RechtAufReparatur.reparaturAnspruchArt5,
-    pruefeEntfernbarkeitArt11, softwareBehinderungVergleichBatterienVsR2R,
+    pruefeEntfernbarkeitArt11,
+    softwareBehinderungVergleichBatterienVsR2R,
     softwareAustauschErschwerungZulaessigArt11Abs8,
     EuLawLean.RechtAufReparatur.reparaturBehinderungZulaessig,
-    stichtagArt11UndQRCode, ergebnisNicht, vonOption]
+    stichtagArt11UndQRCode,
+    ergebnisUnd, ergebnisNicht, vonOption]
   have hd' : 20270218 ≤ d := hd
   have h1 : ¬(d < 20260731) := Nat.not_lt.mpr (Nat.le_trans (by decide) hd')
   have h2 : ¬(d < 20270218) := Nat.not_lt.mpr hd'
-  simp [h1, h2]
+  have h3 : 20260731 ≤ d := Nat.le_trans (by decide) hd'
+  simp [hd', h1, h2, h3]
 
 /-- **Live-Beweis Brücke #3 (GPSR-Auffangfunktion für harmonisierte Verbraucher-Batterien):**
     Da VO (EU) 2023/1542 über Art. 91 in Anhang I Nr. 21 VO (EU) 2019/1020 aufgenommen ist,
@@ -530,11 +683,12 @@ theorem bruecke4_cra_bms_ev_ausgenommen_lv_und_bess_erfasst :
     EuLawLean.CRA.giltAmStichtag .strengerWortlautArt71 .meldepflichtArt14 20260911 = true := by
   decide
 
-/-- **Live-Beweis Brücke #5 (Verbandsklagen-RL — kollektive Durchsetzung nur mittelbar über
-    Anhang-I-Nachbarakte):** Am `18. 2. 2027` (Geltungsbeginn Art. 11 Batterien-VO) sind GPSR
-    (`Nr. 8`), DSA (`Nr. 68`) und R2R (`Nr. 70` — für LV-Batterien!) unmittelbar in Anhang I der
-    RL (EU) 2020/1828 gelistet, während der CRA erst ab `11. 12. 2027` (`Nr. 72`) eintritt und die
-    Batterien-VO selbst fehlt. -/
+/-- **Live-Beweis Brücke #5 (Verbandsklagen-RL — Anhang-I-Status der akzessorischen Nachbarakte):**
+    Beweist formal die zeitliche Anhang-I-Listung von GPSR (`Nr. 8`), DSA (`Nr. 68`), R2R
+    (`Nr. 70`) am `18. 2. 2027` sowie CRA (`Nr. 72`) ab `11. 12. 2027`. Das Fehlen der
+    Batterien-VO (EU) 2023/1542 selbst in Anhang I der RL (EU) 2020/1828 ist nicht Gegenstand
+    dieses Theorems, sondern als Textbeleg (`B2`) über `sources/extracts/02020L1828-20260802.txt`
+    verifiziert. -/
 theorem bruecke5_verbandsklagen_nachbarakte_stichtag_20270218 :
     verbandsklageAkzessorischUeberNachbarakt 20270218 .gpsr_2023_988 = .direktInAnhangI 8 ∧
     verbandsklageAkzessorischUeberNachbarakt 20270218 .dsa_2022_2065 = .direktInAnhangI 68 ∧

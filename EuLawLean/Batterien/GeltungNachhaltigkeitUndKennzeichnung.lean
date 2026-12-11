@@ -22,11 +22,13 @@ Modelliert:
     Teilausnahme nach Art. 1 Abs. 6 (Sicherheit kerntechnischer Anlagen: nur Kapitel III und IX
     ausgenommen);
   - Abgrenzung der fünf Batteriekategorien (`Gerätebatterie`, `LV-Batterie`, `Starterbatterie`,
-    `Industriebatterie`, `Elektrofahrzeugbatterie`) anhand der Gewichtsschwellen (`≤ 5 kg` vs.
-    `> 5 kg` und `≤ 25 kg` vs. `> 25 kg`), der `> 2 kWh`-Kapazitätsschwelle (`> 2000 Wh` vs.
-    `≤ 2000 Wh`) für Industriebatterien sowie der Strengste-Kategorie-Regel bei Doppelzuordnung
-    (Art. 1 Abs. 3 UAbs. 2 und Abs. 4);
-  - Zweitnutzungs- und Wiederaufarbeitungsdefinition (Art. 3 Nr. 29–32: `≥ 90 %` Kapazität und
+    `Industriebatterie`, `Elektrofahrzeugbatterie`) als `Option BatterieKategorie` anhand getrennter
+    Merkmale für Klasse M/N/O, typgenehmigte Klasse L (`> 25 kg` → EV, `≤ 25 kg` gekapselt → LV),
+    sonstige leichte Radfahrzeuge (`≤ 25 kg` gekapselt → LV, `> 25 kg` → Industriebatterie, nicht
+    EV!), Gewichtsschwelle `≤ 5 kg` vs. `> 5 kg` sowie ehrlichem `none` bei nicht gekapselten,
+    nicht industriellen Batterien `≤ 5 kg` (Textlücke zwischen Art. 3 Nr. 9 und Nr. 13);
+  - `> 2 kWh`-Kapazitätsschwelle (`> 2000 Wh` vs. `≤ 2000 Wh`) für Industriebatterien sowie
+    Zweitnutzungs- und Wiederaufarbeitungsdefinition (Art. 3 Nr. 29–32: `≥ 90 %` Kapazität und
     `≤ 3 %` Zellen-Alterungszustandsabweichung).
 * **Art. 5–6 & Anhang I (Allgemeines Sicherheitsgebot & Stoffbeschränkungen):**
   - Massenanteil-Obergrenzen in ppm (`1 % = 10.000 ppm`): Quecksilber `≤ 5 ppm` (`0,0005 %`) für
@@ -38,8 +40,9 @@ Modelliert:
     (sowie Art. 17 Abs. 1 und Art. 18 Abs. 1).
 * **Art. 7 (CO₂-Fußabdruck — Erklärung, Leistungsklasse, Höchstwert):**
   - Geltung für Elektrofahrzeugbatterien, wiederaufladbare Industriebatterien **`> 2 kWh`** (exakt
-    `2000 Wh` ist befreit!) und LV-Batterien mit gestaffelten Stichtagen und dynamischer
-    Späterer-Zeitpunkt-Regel (`max gesetzlicherStichtag (sekundaerrechtInkrafttreten + frist)`);
+    `2000 Wh` ist befreit!) und LV-Batterien mit gestaffelten Mindeststichtagen und einheitlicher
+    Sekundärrechts-Semantik (`Option SekundaerrechtStand`: `none` = unbekannt → `.offen`,
+    `some .nochNichtErlassen` → `.nein`, `some (.giltAb dSek)` → `datum ≥ max dGesetz dSek`);
   - Zweitnutzungsausnahme nach Art. 7 Abs. 5 ohne Frist- oder Nachweisklausel.
 * **Art. 8 (Rezyklatgehalt):**
   - Dokumentation ab `18. 8. 2028` (LV-Batterien ab `18. 8. 2033`), Mindestquoten ab `18. 8. 2031`
@@ -47,40 +50,59 @@ Modelliert:
     `15 %` Ni; inkl. LV-Batterien) für Industriebatterien **`> 2 kWh`** ohne reinen externen
     Speicher, Elektrofahrzeug- und Starterbatterien.
 * **Art. 9–10 (Elektrochemische Leistung und Haltbarkeit):**
-  - Allzweck-Gerätebatterien ohne Knopfzellen (Art. 9) sowie wiederaufladbare Industriebatterien
-    `> 2 kWh`, LV- und Elektrofahrzeugbatterien (Art. 10), einschließlich der asymmetrischen
-    Nachweispflicht in Art. 10 Abs. 4 gegenüber Art. 7 Abs. 5 und Art. 8 Abs. 4.
+  - Allzweck-Gerätebatterien ohne Knopfzellen (Art. 9 mit `Option SekundaerrechtStand`) sowie
+    wiederaufladbare Industriebatterien `> 2 kWh`, LV- und Elektrofahrzeugbatterien (Art. 10),
+    einschließlich der asymmetrischen Nachweispflicht in Art. 10 Abs. 4 gegenüber Art. 7 Abs. 5 und
+    Art. 8 Abs. 4.
 * **Art. 11 (Entfernbarkeit und Austauschbarkeit ab `18. 2. 2027`, i. d. F. VO (EU) 2026/1770):**
   - Endnutzer-Entfernbarkeit für Gerätebatterien (Art. 11 Abs. 1), Fachleute-Entfernbarkeit inkl.
     einzelner Zellen für LV-Batterien (Art. 11 Abs. 5);
-  - Expliziter Vergleich der Fachleute-Ausnahmen in Art. 11 Abs. 2 vor und nach Delegierter VO (EU)
-    2026/1770 (`32026R1770`, in Kraft `11. 11. 2026`: Erweiterung von `a–b` auf `a–h` inkl.
-    am Körper tragbarer Geräte [`Wearables`], elektrischem Spielzeug bis `31. 7. 2030`, drahtlosen
-    Lebensmittel-Temperaturfühlern, ATEX-Geräten, OBDS und Dach-Telematikgeräten) samt dem
-    kumulativen Sicherheitserfordernis für `a, c–h` (nicht aber `b`) nach Art. 11 Abs. 2 UAbs. 2;
-  - Stromkontinuitäts- / Datenintegritätsausnahme (Art. 11 Abs. 3), 5-Jahres-Ersatzteilverfügbarkeit
-    (Art. 11 Abs. 7) und **kategorisches Software-Behinderungsverbot** (Art. 11 Abs. 8).
+  - Datumsabhängige Fassungsbestimmung (`geltendeFassungArt11Abs2`: ab `11. 11. 2026` gilt stets
+    Delegierte VO (EU) 2026/1770 `32026R1770` mit Buchst. `a–h`; optionaler historischer/
+    kontrafaktischer Vergleich gegen `02023R1542-20260813` mit `a–b`), kumulatives
+    Sicherheitserfordernis für `a, c–h` (nicht aber `b`) nach Art. 11 Abs. 2 UAbs. 2 sowie
+    spezialgesetzlicher Vorbehalt (`.offen`) für elektrisches Spielzeug ab `1. 8. 2030` gemäß
+    Art. 11 Abs. 1 UAbs. 4 i. V. m. ErwG 4 DelVO (EU) 2026/1770 (Spielzeug-VO (EU) 2025/2509);
+  - Stromkontinuitäts- / Datenintegritätsausnahme (Art. 11 Abs. 3, Default `none` → `.offen`),
+    5-Jahres-Ersatzteilverfügbarkeit (Art. 11 Abs. 7) und **kategorisches
+    Software-Behinderungsverbot** (Art. 11 Abs. 8).
 * **Art. 12–14 (Sicherheit stationärer BESS, Kennzeichnung/QR-Code, SoH & BMS-Daten):**
   - Sicherheit stationärer Batterie-Energiespeichersysteme (Art. 12);
   - Kennzeichnungsstichtage (`18. 8. 2025` Symbol „getrennte Sammlung“ mit `0,47 × 0,47 cm`-Ausnahme,
-    `18. 8. 2026` allgemeines Etikett/Kapazität, `18. 2. 2027` QR-Code mit Verweis auf den
-    Art.-52-Abs.-3-Bericht für Nicht-Pass-Batterien!), Schwermetallzeichen (`Cd > 0,002 %`,
-    `Pb > 0,004 %`);
+    **gleitender Stichtag** für allgemeine Kennzeichnung/Kapazität nach Art. 13 Abs. 1–3:
+    `max 20260818 (DVO nach Art. 13 Abs. 10 + 18 Monate)` über `Option SekundaerrechtStand` —
+    CELLAR weist bis heute keinen Durchführungsrechtsakt nach Art. 13 Abs. 10 aus!; `18. 2. 2027`
+    QR-Code mit Verweis auf den Art.-52-Abs.-3-Bericht für Nicht-Pass-Batterien),
+    Schwermetallzeichen (`Cd > 0,002 %`, `Pb > 0,004 %`);
   - BMS-Lesezugriff auf Alterungszustand/Lebensdauer ab `18. 8. 2024` (Art. 14 Abs. 1–2) sowie
     obligatorische Software-Reset-Funktion samt Haftungsausschluss des ursprünglichen Erzeugers
     (Art. 14 Abs. 3).
 * **Art. 17–20 (Konformitätsbewertung, EU-Konformitätserklärung, CE-Kennzeichnung):**
   - Zulässige Module nach Art. 17 Abs. 1–3 (`Modul A`, `Modul D1`, `Modul G`, zwingende
-    Drittbeteiligung bei Art. 7/8, reines Modul A bei Zweitnutzung); Abdeckungsumfang von Art. 18
-    und CE-Anbringung (Art. 20) ohne Art. 11.
+    Drittbeteiligung bei Art. 7/8 erst ab 12 Monaten nach erster Veröffentlichung der
+    Art.-30-Abs.-2-Liste gemäß Art. 96 Abs. 2 Buchst. b, reines Modul A bei Zweitnutzung für
+    Art. 6, 9, 10, 12, 13, 14); Abdeckungsumfang von Art. 18 und CE-Anbringung (Art. 20) ohne
+    Art. 11.
 
-Lesarten:
-* `LesartArt11Abs2Fassung`: Bildet den Normenstand von Art. 11 Abs. 2 ab (`konsolidierung20260813`
-  mit `a–b` vs. `mitDelegierterVO2026_1770` mit `a–h` ab Inkrafttreten `11. 11. 2026`).
-* `LesartArt1Abs3Doppelkategorie`: Bildet die Abgrenzung ab, wenn eine Batterie unter mehrere
-  Kategorien fallen kann (strengste Anforderungen nach Art. 1 Abs. 3 UAbs. 2 für Kapitel II).
+Fassungs- und Standtypen (keine abweichenden Rechtslesarten in diesem Modul):
+* `FassungArt11Abs2`: Bildet den Normenstand von Art. 11 Abs. 2 ab (`konsolidierung20260813`
+  mit `a–b` vs. `mitDelegierterVO2026_1770` mit `a–h` ab Inkrafttreten `11. 11. 2026`; im Regelfall
+  automatisch aus dem Datum abgeleitet, optional für historische Fassungsvergleiche überschreibbar).
+* `SekundaerrechtStand`: Einheitliche Trennung für Sekundärrechts-Stichtage (Art. 7, Art. 9,
+  Art. 13 Abs. 1–3, Art. 17 Abs. 2) zwischen `some .nochNichtErlassen` (Pflicht gilt noch nicht →
+  `.nein`), `some (.giltAb d)` (Vergleich gegen `max gesetzlStichtag d`) und `none` (im Sachverhalt
+  unbekannt → `.offen`).
 
 Nicht modelliert:
+* Strengste-Kategorie-Kollisionsregel bei Mehrfachzuordnung nach Art. 1 Abs. 3 UAbs. 2 sowie die
+  Gleichstellung einzelner Batteriezellen oder -module nach Art. 1 Abs. 4.
+* Spezialgesetzliche Sicherheitsanforderungen für elektrisches Spielzeug ab `1. 8. 2030` nach der
+  Spielzeug-Verordnung (EU) 2025/2509 (`32025R2509`, nicht im Manifest; Vorbehalt nach Art. 11
+  Abs. 1 UAbs. 4 i. V. m. ErwG 4 DelVO (EU) 2026/1770 liefert daher `.offen`).
+* Nicht verbindliche Kommissionsleitlinien zur Anwendung von Art. 11 (Bekanntmachung `C/2025/214`
+  vom 10. 1. 2025 sowie aktualisierte Leitlinien `52026XC05531` vom 22. 10. 2026 — Auslegungshilfen,
+  keine Rechtsakte; ebenso redaktionelle Kleinfehler in der EN-Fassung von `32026R1770` Buchst. d
+  [„batteries. when“]).
 * Einzelne technische Berechnungsformeln für den CO₂-Fußabdruck in Anhang II, die konkreten
   Parameterwerte der noch zu erlassenden delegierten Rechtsakte nach Art. 7–10 sowie die
   detaillierten Prüflisten der Anhänge III, IV, V und VII.
@@ -144,14 +166,35 @@ def vonOption : Option Bool → Ergebnis
   | some false => .nein
   | none => .offen
 
-/-- Zentrale Stichtage der Kapitel I–IV (JJJJMMTT). -/
+/-- Einheitlicher Stand eines für den Geltungsbeginn erforderlichen Sekundärrechtsakts
+    (Art. 7 Abs. 1, Art. 9 Abs. 1, Art. 13 Abs. 1–3 i. V. m. Abs. 10, Art. 17 Abs. 2 i. V. m.
+    Art. 96 Abs. 2 Buchst. b sowie Art. 85 Abs. 2).
+    * `some .nochNichtErlassen`: Erforderlicher delegierter oder Durchführungsrechtsakt (bzw. Liste
+      nach Art. 30 Abs. 2) ist nachweislich noch nicht erlassen/veröffentlicht → Pflicht gilt sicher
+      noch **nicht** (`.nein`).
+    * `some (.giltAb d)`: Sekundärrechtsakt ist erlassen; der um die jeweilige Vorlauffrist
+      verschobene Geltungsbeginn liegt am Datum `d`.
+    * `none` (als `Option SekundaerrechtStand`): Stand des Sekundärrechtsakts ist im Sachverhalt
+      unbekannt → ehrlich `.offen`. -/
+inductive SekundaerrechtStand where
+  | nochNichtErlassen
+  | giltAb (geltungsbeginn : DatumZahl)
+deriving DecidableEq, Repr
+
+/-- Zentrale Stichtage der Kapitel I–IV (JJJJMMTT).
+    Hinweis: `stichtagEVCo2Erklaerung`, `stichtagIndustrieCo2Erklaerung` und
+    `stichtagAllgemeineKennzeichnungMindest` sind jeweils nur **gesetzliche Mindeststichtage**
+    („je nachdem, welcher Zeitpunkt der spätere ist“ i. V. m. dem jeweiligen Sekundärrechtsakt!). -/
 def stichtagInkrafttreten : DatumZahl := 20230817
 def stichtagAllgemeineGeltung : DatumZahl := 20240218
 def stichtagKapitelVIUndKonformitaet : DatumZahl := 20240818
 def stichtagEVCo2Erklaerung : DatumZahl := 20250218
 def stichtagGetrennteSammlungSymbol : DatumZahl := 20250818
 def stichtagIndustrieCo2Erklaerung : DatumZahl := 20260218
-def stichtagAllgemeineKennzeichnung : DatumZahl := 20260818
+/-- Gesetzlicher Mindeststichtag für Art. 13 Abs. 1–3 („ab dem 18. August 2026 oder 18 Monate nach
+    Inkrafttreten des Durchführungsrechtsakts gemäß Absatz 10, je nachdem, welcher Zeitpunkt der
+    spätere ist“). CELLAR weist bis heute keinen Durchführungsrechtsakt nach Art. 13 Abs. 10 aus. -/
+def stichtagAllgemeineKennzeichnungMindest : DatumZahl := 20260818
 def stichtagDelVO2026_1770Inkrafttreten : DatumZahl := 20261111
 def stichtagArt11UndQRCode : DatumZahl := 20270218
 def stichtagIndustrieLeistungMin : DatumZahl := 20270818
@@ -272,6 +315,21 @@ def art11_1 : Zitat := zitat "02023R1542-20260813" "Art. 11 Abs. 1"
   Lebensdauer des Produkts leicht entfernt und ausgetauscht werden können. Diese Verpflichtung gilt \
   nicht für einzelne Zellen oder sonstige Teile einer Batterie, sondern nur für die ganze Batterie."
 
+def art11_1_uabs4 : Zitat := zitat "02023R1542-20260813" "Art. 11 Abs. 1 UAbs. 4"
+  "Im Zusammenhang mit der Entfernbarkeit und der Austauschbarkeit von Batterien durch Endnutzer \
+  geltende besondere Bestimmungen zum besseren Schutz der Umwelt und der menschlichen Gesundheit, \
+  die in Rechtsvorschriften der Union für Elektro- und Elektronikgeräte im Sinne von Artikel 3 \
+  Absatz 1 Buchstabe a der Richtlinie 2012/19/EU festgelegt sind, bleiben von diesem Absatz \
+  unberührt."
+
+def delVO2026_1770_erwg4 : Zitat := zitat "32026R1770" "ErwG 4"
+  "In der Verordnung (EU) 2025/2509 des Europäischen Parlaments und des Rates (3) ist festgelegt, \
+  dass elektrisches Spielzeug mit Batterien, bei denen es sich um kleine Teile handelt, ab 1. \
+  August 2030 so gestaltet werden muss, dass sichergestellt ist, dass die Batterie ohne den Einsatz \
+  eines Werkzeugs nicht zugänglich ist, und dass, wenn die Größe oder Art des Spielzeugs dies \
+  erfordert, eine wiederaufladbare Batterie stattdessen so gestaltet werden kann, dass sie \
+  unzugänglich ist und nur von unabhängigen Fachleuten entfernt oder ausgetauscht werden kann."
+
 def art11_2_konsolidiert : Zitat := zitat "02023R1542-20260813" "Art. 11 Abs. 2"
   "Abweichend von Absatz 1 können die folgenden Produkte, in die Gerätebatterien eingebaut sind, so \
   ausgelegt sein, dass die Batterie nur von unabhängigen Fachleuten entfernt und ausgetauscht werden \
@@ -318,6 +376,17 @@ def art11_8 : Zitat := zitat "02023R1542-20260813" "Art. 11 Abs. 8"
 def art12_1 : Zitat := zitat "02023R1542-20260813" "Art. 12 Abs. 1"
   "In Verkehr gebrachte oder in Betrieb genommene stationäre Batterie-Energiespeichersysteme müssen \
   bei normalem Betrieb und bestimmungsgemäßer Verwendung sicher sein."
+
+def art13_1 : Zitat := zitat "02023R1542-20260813" "Art. 13 Abs. 1"
+  "Ab dem 18. August 2026 oder 18 Monate nach dem Tag des Inkrafttretens des in Absatz 10 genannten \
+  Durchführungsrechtsakts, je nachdem, welcher Zeitpunkt der spätere ist, tragen Batterien eine \
+  Kennzeichnung, die die in Anhang VI Teil A aufgeführten allgemeinen Informationen über Batterien \
+  enthält."
+
+def art13_10 : Zitat := zitat "02023R1542-20260813" "Art. 13 Abs. 10"
+  "Die Kommission erlässt bis zum 18. August 2025 Durchführungsrechtsakte zur Festlegung \
+  harmonisierter Spezifikationen für die in den Absätzen 1, 2 und 3 des vorliegenden Artikels \
+  genannten Kennzeichnungsanforderungen."
 
 def art13_4 : Zitat := zitat "02023R1542-20260813" "Art. 13 Abs. 4"
   "Ab dem 18. August 2025 werden alle Batterien mit dem Symbol „getrennte Sammlung“ gemäß den \
@@ -423,42 +492,57 @@ def erfuelltWiederaufarbeitungsSchwellenArt3Nr32
     wiederhergestellteKapazitaetProzent ≥ 90 &&
     maxZellAbweichungProzent ≤ 3
 
-/-- Sachverhalt zur Bestimmung der Batteriekategorie nach Art. 3 Abs. 1 Nr. 9–14. -/
+/-- Sachverhalt zur Bestimmung der Batteriekategorie nach Art. 3 Abs. 1 Nr. 9–14.
+    Wichtig (Art. 3 Nr. 11 vs. Nr. 14): Typgenehmigte Fahrzeuge der **Klasse L** (VO (EU) Nr.
+    168/2013) und **sonstige leichte Radfahrzeuge** (z. B. Pedelecs / Lastenrad-Pedelecs außerhalb
+    der Klasse L) werden sauber getrennt, da Traktionsbatterien `> 25 kg` nur bei Klasse L
+    (oder Klassen M/N/O) Elektrofahrzeugbatterien sind! -/
 structure KategorieMerkmaleArt3 where
   /-- Gewicht der Batterie in Gramm (`5000` = `5 kg`, `25000` = `25 kg`). -/
   gewichtGramm : Nat
-  /-- Ist die Batterie gekapselt? -/
+  /-- Ist die Batterie gekapselt? (Erforderlich für Gerätebatterie Nr. 9 und LV-Batterie Nr. 11). -/
   gekapselt : Bool
   /-- Traktion für Hybrid- / Elektrofahrzeug der Klassen M, N oder O (VO (EU) 2018/858)? -/
   fuerTraktionKlasseMNO : Bool
-  /-- Traktion für leichte Radfahrzeuge (inkl. Klasse L, VO (EU) Nr. 168/2013)? -/
-  fuerTraktionRadfahrzeugOderKlasseL : Bool
+  /-- Traktion für typgenehmigtes Fahrzeug der Klasse L (VO (EU) Nr. 168/2013)? -/
+  fuerTraktionKlasseL : Bool
+  /-- Traktion für sonstiges leichtes Radfahrzeug (Elektromotor oder Kombination Motor/Muskelkraft)
+      außerhalb der Klasse L (z. B. Pedelec / Lastenrad-Pedelec bis 25 km/h)? -/
+  fuerTraktionSonstigesRadfahrzeug : Bool
   /-- Speziell für Anlasser, Beleuchtung oder Zündung (SLI) ausgelegt? -/
   fuerStarterBeleuchtungZuendung : Bool
   /-- Speziell für industrielle Verwendung ausgelegt oder nach Zweitnutzung dafür bestimmt? -/
   fuerIndustrielleVerwendung : Bool
 deriving DecidableEq, Repr
 
-/-- Bestimmung der Batteriekategorie nach Art. 3 Abs. 1 Nr. 9–14:
-    * Traktion Klassen M, N, O → `elektrofahrzeugBatterie`;
-    * Traktion Radfahrzeug / Klasse L: `> 25.000 g` → `elektrofahrzeugBatterie`;
-      `≤ 25.000 g` und gekapselt → `lvBatterie`;
-    * Starter/Beleuchtung/Zündung → `starterBatterie`;
-    * Industrielle Verwendung ODER Gewicht `> 5.000 g` ODER nicht gekapselt → `industrieBatterie`;
-    * Sonst (gekapselt, `≤ 5.000 g`, nicht industriell/EV/LV/SLI) → `geraeteBatterie`. -/
-def bestimmeBatterieKategorie (m : KategorieMerkmaleArt3) : BatterieKategorie :=
+/-- Bestimmung der Batteriekategorie nach Art. 3 Abs. 1 Nr. 9–14 als `Option BatterieKategorie`:
+    * Traktion Klassen M, N, O → `some .elektrofahrzeugBatterie` (Nr. 14 Alt. 2);
+    * Traktion Klasse L mit `> 25.000 g` → `some .elektrofahrzeugBatterie` (Nr. 14 Alt. 1);
+    * Traktion Klasse L oder sonstiges Radfahrzeug mit `≤ 25.000 g` und gekapselt →
+      `some .lvBatterie` (Nr. 11);
+    * Starter/Beleuchtung/Zündung → `some .starterBatterie` (Nr. 12);
+    * Industrielle Verwendung ODER Gewicht `> 5.000 g` (u. a. Traktionsakku `> 25 kg` für ein
+      Nicht-Klasse-L-Radfahrzeug, z. B. Lastenrad-Pedelec!) → `some .industrieBatterie` (Nr. 13);
+    * Gekapselt, `≤ 5.000 g`, nicht industriell/EV/LV/SLI → `some .geraeteBatterie` (Nr. 9);
+    * **Nicht gekapselt, `≤ 5.000 g`, nicht industriell, nicht EV/LV/SLI** → **`none`**
+      (Textlücke zwischen Art. 3 Nr. 9 [verlangt „gekapselt“] und Nr. 13 [verlangt industrielle
+      Auslegung oder `> 5 kg`]; keine künstliche Zuordnung zur Industriebatterie!). -/
+def bestimmeBatterieKategorie (m : KategorieMerkmaleArt3) : Option BatterieKategorie :=
   if m.fuerTraktionKlasseMNO then
-    .elektrofahrzeugBatterie
-  else if m.fuerTraktionRadfahrzeugOderKlasseL then
-    if m.gewichtGramm > 25000 then .elektrofahrzeugBatterie
-    else if m.gekapselt then .lvBatterie
-    else .industrieBatterie
+    some .elektrofahrzeugBatterie
+  else if m.fuerTraktionKlasseL && m.gewichtGramm > 25000 then
+    some .elektrofahrzeugBatterie
+  else if (m.fuerTraktionKlasseL || m.fuerTraktionSonstigesRadfahrzeug) &&
+      m.gekapselt && m.gewichtGramm ≤ 25000 then
+    some .lvBatterie
   else if m.fuerStarterBeleuchtungZuendung then
-    .starterBatterie
-  else if m.fuerIndustrielleVerwendung || m.gewichtGramm > 5000 || !m.gekapselt then
-    .industrieBatterie
+    some .starterBatterie
+  else if m.fuerIndustrielleVerwendung || m.gewichtGramm > 5000 then
+    some .industrieBatterie
+  else if m.gekapselt then
+    some .geraeteBatterie
   else
-    .geraeteBatterie
+    none
 
 /-- Anwendungsbereichsprüfung nach Art. 1 Abs. 5 und Abs. 6 für ein bestimmtes Kapitel
     (`istKapitelIIIoderIX = true` für Kapitel III Kennzeichnung und Kapitel IX Batteriepass). -/
@@ -540,10 +624,10 @@ structure Co2SachverhaltArt7 where
   /-- War die Batterie vor dem Zweitnutzungsverfahren bereits in Verkehr gebracht oder in Betrieb
       genommen (Art. 7 Abs. 5)? -/
   vorherBereitsInVerkehr : Bool := false
-  /-- Datum, ab dem der nach Art. 7 Abs. 1 UAbs. 4 maßgebliche delegierte/Durchführungsrechtsakt
-      inkl. 12- / 18-Monats-Vorlauf tatsächlich anwendbar ist (`none` = noch nicht erlassen/in Kraft,
-      sodass die „späterer Zeitpunkt“-Klausel die Anwendbarkeit offen bzw. ausgesetzt hält). -/
-  sekundaerrechtGeltungsbeginn : Option DatumZahl := none
+  /-- Stand des nach Art. 7 Abs. 1 UAbs. 4 maßgeblichen delegierten / Durchführungsrechtsakts inkl.
+      12- oder 18-Monats-Vorlauf (`none` = unbekannt → `.offen`, `some .nochNichtErlassen` → `.nein`,
+      `some (.giltAb dSek)` → Prüfung gegen `max dGesetz dSek`). -/
+  sekundaerrechtStand : Option SekundaerrechtStand := none
 deriving DecidableEq, Repr
 
 /-- Sachlicher Anwendungsbereich des Art. 7 (ohne Stichtag): Elektrofahrzeugbatterien,
@@ -569,12 +653,12 @@ def gesetzlicherStichtagCo2ErklaerungArt7 (kat : BatterieKategorie) (nurExtern :
   | .geraeteBatterie | .starterBatterie => none
 
 /-- Besteht am `datum` eine verbindliche Pflicht zur CO₂-Fußabdruck-Erklärung (Art. 7 Abs. 1)?
-    * Ist die Batterie sachlich nicht erfasst → `.nein`.
-    * Liegt `datum` vor dem gesetzlichen Mindeststichtag → `.nein`.
-    * Liegt `datum` ab dem gesetzlichen Mindeststichtag, hängt die „späterer Zeitpunkt“-Klausel vom
-      Erlass/Inkrafttreten des delegierten Rechtsakts und Durchführungsrechtsakts ab:
-      bei `sekundaerrechtGeltungsbeginn = none` → `.offen` (ehrlich offen bis Sekundärrecht vorliegt),
-      bei `some dSek` → `.ja` genau dann, wenn `datum ≥ max gesetzlStichtag dSek`. -/
+    * Ist die Batterie sachlich nicht erfasst oder liegt `datum` vor dem gesetzlichen
+      Mindeststichtag → `.nein`.
+    * Ab dem gesetzlichen Mindeststichtag entscheidet `sekundaerrechtStand`:
+      `some .nochNichtErlassen` → `.nein` (Pflicht sicher noch nicht anwendbar),
+      `none` → `.offen` (im Sachverhalt unbekannt),
+      `some (.giltAb dSek)` → `.ja` genau dann, wenn `datum ≥ max dGesetz dSek`. -/
 def co2ErklaerungPflichtArt7Abs1 (s : Co2SachverhaltArt7) : Ergebnis :=
   if !inArt7SachlichErfasst s then
     .nein
@@ -585,9 +669,10 @@ def co2ErklaerungPflichtArt7Abs1 (s : Co2SachverhaltArt7) : Ergebnis :=
         if s.datum < dGesetz then
           .nein
         else
-          match s.sekundaerrechtGeltungsbeginn with
+          match s.sekundaerrechtStand with
           | none => .offen
-          | some dSek => vonBool (s.datum ≥ max dGesetz dSek)
+          | some .nochNichtErlassen => .nein
+          | some (.giltAb dSek) => vonBool (s.datum ≥ max dGesetz dSek)
 
 /-- Sachverhalt für die Rezyklatgehalt-Pflichten nach Art. 8 (Mindestanteile in Prozent). -/
 structure RezyklatSachverhaltArt8 where
@@ -643,20 +728,21 @@ def rezyklatMindestquotenErfuelltArt8 (s : RezyklatSachverhaltArt8) : Bool :=
 
 /-- Art. 9 Abs. 1: Fällt eine Gerätebatterie unter die Mindestleistungs- und Haltbarkeitsvorgaben?
     (Nur Allzweck-Gerätebatterien nach Art. 3 Nr. 10, ausgenommen Knopfzellen, ab `18. 8. 2028`
-    oder +24 Monate nach delegiertem Rechtsakt). -/
+    oder +24 Monate nach delegiertem Rechtsakt; einheitliche `Option SekundaerrechtStand`-Semantik). -/
 def allzweckLeistungsPflichtArt9
     (datum : DatumZahl)
     (istAllzweckGeraeteBatterie : Bool)
     (istKnopfzelle : Bool)
-    (sekundaerrechtGeltungsbeginn : Option DatumZahl) : Ergebnis :=
+    (sekundaerrechtStand : Option SekundaerrechtStand) : Ergebnis :=
   if !istAllzweckGeraeteBatterie || istKnopfzelle then
     .nein
   else if datum < stichtagRezyklatDokuUndZinkLuftEnde then
     .nein
   else
-    match sekundaerrechtGeltungsbeginn with
+    match sekundaerrechtStand with
     | none => .offen
-    | some dSek => vonBool (datum ≥ max stichtagRezyklatDokuUndZinkLuftEnde dSek)
+    | some .nochNichtErlassen => .nein
+    | some (.giltAb dSek) => vonBool (datum ≥ max stichtagRezyklatDokuUndZinkLuftEnde dSek)
 
 /-- Art. 10 Abs. 1 und Abs. 4: Besteht die Pflicht zur Beifügung von Leistungs- und
     Haltbarkeitsunterlagen (ab `18. 8. 2024`)?
@@ -686,16 +772,27 @@ def leistungsDokuPflichtArt10Abs1
 /-! ## 4. Entfernbarkeit und Austauschbarkeit (Art. 11 inkl. Delegierter VO (EU) 2026/1770) -/
 
 /-- Normenstand von Art. 11 Abs. 2 (Konsolidierung `13. 8. 2026` vs. Delegierte VO (EU) 2026/1770
-    ab `11. 11. 2026`). -/
+    ab Inkrafttreten am `11. 11. 2026`). -/
 inductive FassungArt11Abs2 where
-  /-- Fassung `02023R1542-20260813`: nur Buchst. a (Feuchtraumgeräte) und Buchst. b (medizinische
-      Bildgebungs- / Strahlentherapiegeräte und IVD). -/
+  /-- Historischer Stand `02023R1542-20260813` (vor Inkrafttreten von `32026R1770` am `11. 11. 2026`):
+      nur Buchst. a (Feuchtraumgeräte) und Buchst. b (medizinische Bildgebungs- /
+      Strahlentherapiegeräte und IVD). -/
   | konsolidierung20260813
   /-- Geltende Fassung ab `11. 11. 2026` nach Art. 1 Delegierte VO (EU) 2026/1770 (`32026R1770`):
-      Buchst. a–h (inkl. Wearables, elektrisches Spielzeug bis 31. 7. 2030, Lebensmittel-Fühler,
+      Buchst. a–h (inkl. Wearables, elektrisches Spielzeug bis `31. 7. 2030`, Lebensmittel-Fühler,
       ATEX-Produkte, OBDS, Land- / Baumaschinen-Dachtelematik). -/
   | mitDelegierterVO2026_1770
 deriving DecidableEq, Repr
+
+/-- Leitet die am Kalenderdatum `datum` geltende Fassung von Art. 11 Abs. 2 ab:
+    Da Delegierte VO (EU) 2026/1770 (`32026R1770`) am `11. 11. 2026` (`20261111`) in Kraft trat,
+    gilt für jedes Datum ab dem Art.-11-Geltungsbeginn (`18. 2. 2027`) ausschließlich
+    `.mitDelegierterVO2026_1770`. -/
+def geltendeFassungArt11Abs2 (datum : DatumZahl) : FassungArt11Abs2 :=
+  if datum ≥ stichtagDelVO2026_1770Inkrafttreten then
+    .mitDelegierterVO2026_1770
+  else
+    .konsolidierung20260813
 
 /-- Produktkategorien für die Fachleute-Ausnahme nach Art. 11 Abs. 2 (a–h i. d. F. VO 2026/1770). -/
 inductive ProduktAusnahmeArt11Abs2 where
@@ -710,7 +807,9 @@ inductive ProduktAusnahmeArt11Abs2 where
       Datenbrillen etc.), die zu klein oder auf kompaktes abgedichtetes Gehäuse angewiesen sind. -/
   | wearableBuchstC
   /-- Buchst. d (VO 2026/1770): elektrisches Spielzeug mit wiederaufladbaren Batterien —
-      **befristet bis 31. Juli 2030** (`datum ≤ 20300731`)! -/
+      **befristet bis 31. Juli 2030** (`datum ≤ 20300731`); ab `1. August 2030` greift der
+      spezialgesetzliche Vorbehalt des Art. 11 Abs. 1 UAbs. 4 i. V. m. ErwG 4 DelVO 2026/1770
+      (Spielzeug-VO (EU) 2025/2509, nicht modelliert → `.offen`)! -/
   | elektrischesSpielzeugBuchstD
   /-- Buchst. e (VO 2026/1770): drahtlose Temperaturfühler für Lebensmittelkontakt. -/
   | lebensmittelTemperaturfuehlerBuchstE
@@ -733,7 +832,9 @@ inductive EntfernbarkeitsPflichtArt11 where
   | nurDurchUnabhaengigeFachleute
   /-- Dauerhafte Verbindung zulässig (Art. 11 Abs. 3: Stromkontinuität + Sicherheit/Datenintegrität). -/
   | dauerhafteVerbindungZulaessig
-  /-- Wertungsabhängig (z. B. Sicherheitserfordernis nach Abs. 2 UAbs. 2 oder Abs. 3 ungeklärt). -/
+  /-- Wertungsabhängig (z. B. Sicherheitserfordernis nach Abs. 2 UAbs. 2 oder Abs. 3 ungeklärt)
+      oder spezialgesetzlicher Vorbehalt nach Art. 11 Abs. 1 UAbs. 4 (elektrisches Spielzeug ab
+      `1. 8. 2030` i. V. m. VO (EU) 2025/2509, nicht modelliert). -/
   | offen
 deriving DecidableEq, Repr
 
@@ -742,21 +843,30 @@ structure EntfernbarkeitSachverhaltArt11 where
   datum : DatumZahl
   kategorie : BatterieKategorie
   inProduktEingebaut : Bool
-  fassungAbs2 : FassungArt11Abs2 := .mitDelegierterVO2026_1770
+  /-- Optionaler **historischer / kontrafaktischer Fassungsvergleich** für Art. 11 Abs. 2:
+      Bei `none` (Regelfall) wird der geltende Normenstand automatisch aus `datum` über
+      `geltendeFassungArt11Abs2 datum` abgeleitet (`mitDelegierterVO2026_1770` ab `11. 11. 2026`). -/
+  historischerVergleichFassungAbs2 : Option FassungArt11Abs2 := none
   ausnahmeAbs2 : ProduktAusnahmeArt11Abs2 := .keine
   /-- Art. 11 Abs. 2 UAbs. 2: Ist die Ausnahme im Interesse der Sicherheit des Nutzers und des
       Geräts erforderlich? (Erforderlich für `a, c–h`; **nicht** erforderlich für `b`!). -/
   ausnahmeImSicherheitsinteresseErforderlich : Option Bool := none
   /-- Art. 11 Abs. 3: Stromkontinuität + dauerhafte Verbindung wegen Sicherheit oder Datenintegrität
-      erforderlich? -/
-  stromkontinuitaetDauerhaftErforderlich : Option Bool := some false
+      erforderlich? Default ist `none` (→ `.offen`), um stille Ausblendungen von Abs. 3 zu verhindern! -/
+  stromkontinuitaetDauerhaftErforderlich : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Bestimmung der anwendbaren Entfernbarkeitspflicht nach Art. 11 Abs. 1–5 (ab `18. 2. 2027`). -/
+/-- Bestimmung der anwendbaren Entfernbarkeitspflicht nach Art. 11 Abs. 1–5 (ab `18. 2. 2027`).
+    Beachte für elektrisches Spielzeug (Buchst. d) ab dem `1. 8. 2030` (`datum > 20300731`):
+    Nach Art. 11 Abs. 1 UAbs. 4 bleiben strengere Spezialvorschriften des Unionsrechts für
+    Elektro- und Elektronikgeräte unberührt; ErwG 4 DelVO (EU) 2026/1770 verweist für die Zeit ab
+    `1. 8. 2030` ausdrücklich auf die Spielzeug-VO (EU) 2025/2509 (`32025R2509`, nicht modelliert).
+    Daher liefert die Funktion ab `20300801` ehrlich `.offen` statt fest `.durchEndnutzer`! -/
 def pruefeEntfernbarkeitArt11 (s : EntfernbarkeitSachverhaltArt11) : EntfernbarkeitsPflichtArt11 :=
   if s.datum < stichtagArt11UndQRCode || !s.inProduktEingebaut then
     .nichtAnwendbar
   else
+    let fassung := s.historischerVergleichFassungAbs2.getD (geltendeFassungArt11Abs2 s.datum)
     match s.kategorie with
     | .lvBatterie => .nurDurchUnabhaengigeFachleute
     | .geraeteBatterie =>
@@ -764,29 +874,35 @@ def pruefeEntfernbarkeitArt11 (s : EntfernbarkeitSachverhaltArt11) : Entfernbark
         | some true => .dauerhafteVerbindungZulaessig
         | none => .offen
         | some false =>
-            let abs2Tatbestand : Bool :=
-              match s.ausnahmeAbs2, s.fassungAbs2 with
-              | .keine, _ => false
-              | .feuchtraumGeraetBuchstA, _ => true
-              | .medizinBildgebungOderIvdBuchstB, _ => true
-              | .elektrischesSpielzeugBuchstD, .mitDelegierterVO2026_1770 =>
-                  s.datum ≤ stichtagSpielzeugAusnahmeEnde
-              | .wearableBuchstC, .mitDelegierterVO2026_1770
-              | .lebensmittelTemperaturfuehlerBuchstE, .mitDelegierterVO2026_1770
-              | .atexProduktBuchstF, .mitDelegierterVO2026_1770
-              | .obdsVerabreichungssystemBuchstG, .mitDelegierterVO2026_1770
-              | .dachTelematikLandBaumaschinenBuchstH, .mitDelegierterVO2026_1770 => true
-              | _, .konsolidierung20260813 => false
-            if !abs2Tatbestand then
-              .durchEndnutzer
-            else if s.ausnahmeAbs2 == .medizinBildgebungOderIvdBuchstB then
-              -- Art. 11 Abs. 2 UAbs. 2 nimmt Buchst. b vom Sicherheitstest aus!
-              .nurDurchUnabhaengigeFachleute
+            if s.ausnahmeAbs2 == .elektrischesSpielzeugBuchstD &&
+                s.datum > stichtagSpielzeugAusnahmeEnde then
+              -- Art. 11 Abs. 1 UAbs. 4 i. V. m. ErwG 4 DelVO (EU) 2026/1770:
+              -- Spielzeug-VO (EU) 2025/2509 ab 1. 8. 2030 bleibt unberührt (nicht modelliert).
+              .offen
             else
-              match s.ausnahmeImSicherheitsinteresseErforderlich with
-              | some true => .nurDurchUnabhaengigeFachleute
-              | some false => .durchEndnutzer
-              | none => .offen
+              let abs2Tatbestand : Bool :=
+                match s.ausnahmeAbs2, fassung with
+                | .keine, _ => false
+                | .feuchtraumGeraetBuchstA, _ => true
+                | .medizinBildgebungOderIvdBuchstB, _ => true
+                | .elektrischesSpielzeugBuchstD, .mitDelegierterVO2026_1770 =>
+                    s.datum ≤ stichtagSpielzeugAusnahmeEnde
+                | .wearableBuchstC, .mitDelegierterVO2026_1770
+                | .lebensmittelTemperaturfuehlerBuchstE, .mitDelegierterVO2026_1770
+                | .atexProduktBuchstF, .mitDelegierterVO2026_1770
+                | .obdsVerabreichungssystemBuchstG, .mitDelegierterVO2026_1770
+                | .dachTelematikLandBaumaschinenBuchstH, .mitDelegierterVO2026_1770 => true
+                | _, .konsolidierung20260813 => false
+              if !abs2Tatbestand then
+                .durchEndnutzer
+              else if s.ausnahmeAbs2 == .medizinBildgebungOderIvdBuchstB then
+                -- Art. 11 Abs. 2 UAbs. 2 nimmt Buchst. b vom Sicherheitstest aus!
+                .nurDurchUnabhaengigeFachleute
+              else
+                match s.ausnahmeImSicherheitsinteresseErforderlich with
+                | some true => .nurDurchUnabhaengigeFachleute
+                | some false => .durchEndnutzer
+                | none => .offen
     | .starterBatterie | .industrieBatterie | .elektrofahrzeugBatterie => .nichtAnwendbar
 
 /-- Art. 11 Abs. 7: Besteht die 5-Jahres-Ersatzteilverfügbarkeitspflicht (für Geräte- und
@@ -825,6 +941,29 @@ def softwareAustauschErschwerungZulaessigArt11Abs8
 def bessSicherheitsDokuPflichtArt12
     (datum : DatumZahl) (istStationaeresBess : Bool) : Bool :=
   istStationaeresBess && datum ≥ stichtagKapitelVIUndKonformitaet
+
+/-- Art. 13 Abs. 1–3 i. V. m. Abs. 10 und Art. 1 Abs. 6: Gleitender Kennzeichnungsstichtag für
+    allgemeine Kennzeichnung (Abs. 1), Kapazitätsangabe (Abs. 2) und Mindestbetriebsdauer /
+    „nicht wiederaufladbar“ (Abs. 3):
+    „Ab dem 18. August 2026 oder 18 Monate nach dem Tag des Inkrafttretens des in Absatz 10
+    genannten Durchführungsrechtsakts, je nachdem, welcher Zeitpunkt der spätere ist.“
+    * Da CELLAR bis heute keinen Durchführungsrechtsakt nach Art. 13 Abs. 10 ausweist (Frist
+      `18. 8. 2025` verstrichen), gilt die Pflicht bei `some .nochNichtErlassen` noch **nicht**
+      (`.nein`), obwohl der Mindeststichtag `18. 8. 2026` verstrichen ist!
+    * Bei `none` (im Sachverhalt unbekannt) → `.offen`.
+    * Bei `some (.giltAb dDvoPlus18)` → `.ja` genau dann, wenn `datum ≥ max 20260818 dDvoPlus18`. -/
+def allgemeineKennzeichnungPflichtArt13Abs1Bis3
+    (datum : DatumZahl)
+    (dvoAbs10Plus18Monate : Option SekundaerrechtStand)
+    (speziellFuerKerntechnischeSicherheit : Bool := false) : Ergebnis :=
+  if speziellFuerKerntechnischeSicherheit || datum < stichtagAllgemeineKennzeichnungMindest then
+    .nein
+  else
+    match dvoAbs10Plus18Monate with
+    | none => .offen
+    | some .nochNichtErlassen => .nein
+    | some (.giltAb dDvoPlus18) =>
+        vonBool (datum ≥ max stichtagAllgemeineKennzeichnungMindest dDvoPlus18)
 
 /-- Art. 13 Abs. 5: Muss die Batterie das chemische Zeichen `Cd` (`> 0,002 %` = `> 20 ppm`) bzw.
     `Pb` (`> 0,004 %` = `> 40 ppm`) tragen?
@@ -904,25 +1043,46 @@ inductive KonformitaetsModul where
   | modulG
 deriving DecidableEq, Repr
 
-/-- Art. 17 Abs. 1–3: Ist das gewählte Konformitätsbewertungsmodul zulässig?
-    * Für Art. 7 und Art. 8 (`betrifftArt7Oder8 = true`, außer Zweitnutzung) ist Modul A
-      ausgeschlossen — zwingend `modulD1` (Serie) oder `modulG` (Einzelstück)!
-    * Bei Zweitnutzung nach Art. 17 Abs. 3 erfolgt die erneute Bewertung nach `modulA` für
-      Art. 6, 9, 10, 12, 13 und 14. -/
+/-- Art. 96 Abs. 2 Buchst. b: Gilt Art. 17 Abs. 2 (zwingende Drittbeteiligung nach Modul D1/G für
+    Art. 7 und Art. 8) am `datum`? Geltungsbeginn liegt erst **12 Monate nach der ersten
+    Veröffentlichung der in Art. 30 Abs. 2 genannten Liste notifizierter Stellen**! -/
+def art17Abs2Aktiv
+    (datum : DatumZahl)
+    (listeArt30Abs2Plus12Monate : Option SekundaerrechtStand) : Ergebnis :=
+  match listeArt30Abs2Plus12Monate with
+  | none => .offen
+  | some .nochNichtErlassen => .nein
+  | some (.giltAb dStart) => vonBool (datum ≥ dStart)
+
+/-- Art. 17 Abs. 1–3 i. V. m. Art. 96 Abs. 2 Buchst. b: Ist das gewählte
+    Konformitätsbewertungsmodul am `datum` zulässig?
+    * Vor dem `18. 8. 2024` gilt Art. 17 Abs. 1 und 3 noch nicht (→ `.offen`).
+    * Für Art. 7 und Art. 8 (`betrifftArt7Oder8 = true`, außer Art.-7(5)/8(4)-befreiter
+      Zweitnutzung) greift Art. 17 Abs. 2 erst ab 12 Monaten nach Veröffentlichung der
+      Art.-30-Abs.-2-Liste (`listeArt30Abs2Plus12Monate`): erst ab dann ist Modul A ausgeschlossen
+      (`.nein`) und zwingend `modulD1` (Serie) bzw. `modulG` (Einzelstück) vorgeschrieben!
+      Vor Geltungsbeginn oder bei unbekanntem Listenstand liefert die Prüfung ehrlich `.offen`.
+    * Bei Zweitnutzung nach Art. 17 Abs. 3 (`betrifftArt7Oder8 = false`) erfolgt die weitere
+      Bewertung für Art. 6, 9, 10, 12, 13 und 14 nach `modulA`. -/
 def modulZulaessigArt17
+    (datum : DatumZahl)
     (serienmaessig : Bool)
     (betrifftArt7Oder8 : Bool)
     (zweitnutzung : ZweitnutzungStatus)
-    (modul : KonformitaetsModul) : Bool :=
-  if istZweitnutzung zweitnutzung then
-    modul == .modulA
-  else if betrifftArt7Oder8 then
-    if serienmaessig then modul == .modulD1 else modul == .modulG
+    (modul : KonformitaetsModul)
+    (listeArt30Abs2Plus12Monate : Option SekundaerrechtStand := none) : Ergebnis :=
+  if betrifftArt7Oder8 then
+    match art17Abs2Aktiv datum listeArt30Abs2Plus12Monate with
+    | .ja => vonBool (if serienmaessig then modul == .modulD1 else modul == .modulG)
+    | .nein | .offen => .offen
+  else if datum < stichtagKapitelVIUndKonformitaet then
+    .offen
+  else if istZweitnutzung zweitnutzung then
+    vonBool (modul == .modulA)
+  else if serienmaessig then
+    vonBool (modul == .modulA || modul == .modulD1)
   else
-    if serienmaessig then
-      modul == .modulA || modul == .modulD1
-    else
-      modul == .modulA || modul == .modulG
+    vonBool (modul == .modulA || modul == .modulG)
 
 /-- Materielle Vorschriften der Kapitel II–III zur Prüfung, ob sie vom Inverkehrbringens-,
     Konformitätsbewertungs- und EU-Konformitätserklärungs-Katalog (Art. 5 Abs. 1, Art. 17 Abs. 1,
@@ -951,15 +1111,37 @@ def vonEuKonformitaetserklaerungErfasstArt18 : VorschriftKapitelIIoderIII → Bo
 /-- Schwellen-Cliff `5 kg` (Art. 3 Nr. 9 vs. Nr. 13): Eine gekapselte nicht-industrielle Batterie
     mit exakt `5000 g` ist Gerätebatterie; bei `5001 g` kippt sie zur Industriebatterie. -/
 theorem schwelle_5kg_geraete_vs_industrie :
-    bestimmeBatterieKategorie ⟨5000, true, false, false, false, false⟩ = .geraeteBatterie ∧
-    bestimmeBatterieKategorie ⟨5001, true, false, false, false, false⟩ = .industrieBatterie := by
+    bestimmeBatterieKategorie ⟨5000, true, false, false, false, false, false⟩ =
+      some .geraeteBatterie ∧
+    bestimmeBatterieKategorie ⟨5001, true, false, false, false, false, false⟩ =
+      some .industrieBatterie := by
   decide
 
-/-- Schwellen-Cliff `25 kg` (Art. 3 Nr. 11 vs. Nr. 14): Eine gekapselte Klasse-L-Traktionsbatterie
-    mit exakt `25.000 g` ist LV-Batterie; bei `25.001 g` wird sie zur Elektrofahrzeugbatterie. -/
+/-- Schwellen-Cliff `25 kg` bei typgenehmigter **Klasse L** (Art. 3 Nr. 11 vs. Nr. 14):
+    Eine gekapselte Klasse-L-Traktionsbatterie mit exakt `25.000 g` ist LV-Batterie; bei
+    `25.001 g` wird sie zur Elektrofahrzeugbatterie. -/
 theorem schwelle_25kg_lv_vs_ev :
-    bestimmeBatterieKategorie ⟨25000, true, false, true, false, false⟩ = .lvBatterie ∧
-    bestimmeBatterieKategorie ⟨25001, true, false, true, false, false⟩ = .elektrofahrzeugBatterie := by
+    bestimmeBatterieKategorie ⟨25000, true, false, true, false, false, false⟩ =
+      some .lvBatterie ∧
+    bestimmeBatterieKategorie ⟨25001, true, false, true, false, false, false⟩ =
+      some .elektrofahrzeugBatterie := by
+  decide
+
+/-- **25-kg-Kante außerhalb der Klasse L & Kategorienlücke bei nicht gekapselten Batterien `≤ 5 kg`
+    (Art. 3 Nr. 9, 11, 13, 14):**
+    * Ein gekapselter `26 kg`-Traktionsakku für ein leichtes Radfahrzeug **außerhalb der Klasse L**
+      (z. B. Lastenrad-Pedelec bis 25 km/h) ist **keine** Elektrofahrzeugbatterie (Art. 3 Nr. 14
+      erfordert Klasse L oder M/N/O!) und **keine** LV-Batterie (`> 25 kg`), sondern fällt in die
+      Auffangkategorie **Industriebatterie** (`some .industrieBatterie`)!
+    * Eine **nicht gekapselte**, nicht industrielle Batterie `≤ 5 kg` (ohne Traktions- oder SLI-Zweck)
+      erfüllt keine der fünf gesetzlichen Definitionen (`none`: Nr. 9 verlangt „gekapselt“, Nr. 13
+      verlangt industrielle Auslegung oder `> 5 kg`). -/
+theorem kategorie_kanten_lastenrad_26kg_und_ungekapselt_bis_5kg :
+    bestimmeBatterieKategorie ⟨25000, true, false, false, true, false, false⟩ =
+      some .lvBatterie ∧
+    bestimmeBatterieKategorie ⟨26000, true, false, false, true, false, false⟩ =
+      some .industrieBatterie ∧
+    bestimmeBatterieKategorie ⟨3000, false, false, false, false, false, false⟩ = none := by
   decide
 
 /-- Zentraler `> 2 kWh`-Cliff (`2000 Wh` vs. `2001 Wh`) über **vier Regelungskomplexe zugleich**
@@ -970,7 +1152,7 @@ theorem industrie_2kwh_cliff_vierfach_synchron
     (d : DatumZahl) (hd : d ≥ stichtagRezyklatStufe1) (dSek : DatumZahl) (hSek : d ≥ dSek) :
     let co2_2000 : Co2SachverhaltArt7 :=
       { datum := d, kategorie := .industrieBatterie, wiederaufladbar := true,
-        kapazitaetWh := 2000, sekundaerrechtGeltungsbeginn := some dSek }
+        kapazitaetWh := 2000, sekundaerrechtStand := some (.giltAb dSek) }
     let co2_2001 : Co2SachverhaltArt7 :=
       { co2_2000 with kapazitaetWh := 2001 }
     let rez_2000 : RezyklatSachverhaltArt8 :=
@@ -997,6 +1179,25 @@ theorem industrie_2kwh_cliff_vierfach_synchron
   have h4 : ¬(d < 20270218) := Nat.not_lt.mpr (Nat.le_trans (by decide) hd')
   simp [hd', h1, h2, h3, h4]
 
+/-- **Gleitender Kennzeichnungsstichtag Art. 13 Abs. 1–3 vs. QR-Code-Pflicht Art. 13 Abs. 6:**
+    Solange der Durchführungsrechtsakt nach Art. 13 Abs. 10 noch nicht erlassen ist
+    (`some .nochNichtErlassen`), greifen die allgemeinen Kennzeichnungspflichten nach Art. 13
+    Abs. 1–3 auch am und nach dem `18. 2. 2027` noch **nicht** (`.nein`), während Art. 13 Abs. 6
+    Buchst. b bereits ab dem `18. 2. 2027` den QR-Code mit Zugang zu den „einschlägigen Informationen
+    gemäß den Absätzen 1 bis 5“ vorschreibt! Bei unbekanntem DVO-Stand (`none`) liefert die Prüfung
+    ehrlich `.offen`. -/
+theorem kennzeichnung_art13_gleitend_vs_qr_code (d : DatumZahl)
+    (hd : d ≥ stichtagArt11UndQRCode) :
+    allgemeineKennzeichnungPflichtArt13Abs1Bis3 d (some .nochNichtErlassen) = .nein ∧
+    allgemeineKennzeichnungPflichtArt13Abs1Bis3 d none = .offen ∧
+    qrCodeZielArt13Abs6 d .geraeteBatterie 50 = .oeffentlicheInfosInklArt52Abs3Bericht := by
+  have hd' : 20270218 ≤ d := hd
+  have hMind : ¬(d < stichtagAllgemeineKennzeichnungMindest) := by
+    dsimp only [DatumZahl, stichtagAllgemeineKennzeichnungMindest] at *; omega
+  have hQr : ¬(d < stichtagArt11UndQRCode) := by
+    dsimp only [DatumZahl, stichtagArt11UndQRCode] at *; omega
+  simp [allgemeineKennzeichnungPflichtArt13Abs1Bis3, qrCodeZielArt13Abs6, hMind, hQr]
+
 /-- Blei-Kennzeichnungs-vs.-Verbots-Korridor (Art. 6 / Anhang I Nr. 3.1 vs. Art. 13 Abs. 5):
     Für jede Gerätebatterie mit einem Blei-Massenanteil von `41` bis `100 ppm` (`0,0041 %`–`0,01 %`)
     ist die Batterie nach Art. 6 stofflich zulässig, muss aber zwingend das `Pb`-Zeichen tragen. -/
@@ -1008,53 +1209,73 @@ theorem blei_korridor_zulaessig_aber_kennzeichnungspflichtig
   unfold stoffKonformArt6 erfordertSchwermetallZeichenPbArt13Abs5
   simp [hLow, hHigh]
 
-/-- Wirkung der nach dem Konsolidierungsstichtag (`13. 8. 2026`) ergangenen Delegierten Verordnung
-    (EU) 2026/1770 (`32026R1770`) auf Art. 11 Abs. 2: Ein kompaktes Wearable (Smartwatch) mit
-    bejahtem Sicherheitserfordernis verlangt nach der Konsolidierung noch Endnutzer-Entfernbarkeit,
-    nach VO (EU) 2026/1770 hingegen nur noch Fachleute-Entfernbarkeit. -/
+/-- **Historischer / kontrafaktischer Fassungsvergleich** zu Art. 11 Abs. 2 (Konsolidierung
+    `02023R1542-20260813` vs. geltende Delegierte VO (EU) 2026/1770 `32026R1770`, in Kraft seit
+    `11. 11. 2026`): Da `32026R1770` bereits vor dem Art.-11-Geltungsbeginn (`18. 2. 2027`) in
+    Kraft trat, leitet `pruefeEntfernbarkeitArt11` im Regelfall (`historischerVergleichFassungAbs2 :=
+    none`) automatisch `.mitDelegierterVO2026_1770` ab und ordnet ein kompaktes Wearable
+    (`.wearableBuchstC`) mit bejahtem Sicherheitserfordernis `.nurDurchUnabhaengigeFachleute` zu;
+    im historischen Vergleich ohne `32026R1770` hätte noch `.durchEndnutzer` gegolten. -/
 theorem wearable_divergenz_konsolidierung_vs_delVO2026_1770 (d : DatumZahl)
     (hd : d ≥ stichtagArt11UndQRCode) :
     pruefeEntfernbarkeitArt11
       { datum := d, kategorie := .geraeteBatterie, inProduktEingebaut := true,
-        fassungAbs2 := .konsolidierung20260813, ausnahmeAbs2 := .wearableBuchstC,
-        ausnahmeImSicherheitsinteresseErforderlich := some true } = .durchEndnutzer ∧
+        historischerVergleichFassungAbs2 := some .konsolidierung20260813,
+        ausnahmeAbs2 := .wearableBuchstC,
+        ausnahmeImSicherheitsinteresseErforderlich := some true,
+        stromkontinuitaetDauerhaftErforderlich := some false } = .durchEndnutzer ∧
     pruefeEntfernbarkeitArt11
       { datum := d, kategorie := .geraeteBatterie, inProduktEingebaut := true,
-        fassungAbs2 := .mitDelegierterVO2026_1770, ausnahmeAbs2 := .wearableBuchstC,
-        ausnahmeImSicherheitsinteresseErforderlich := some true } =
+        ausnahmeAbs2 := .wearableBuchstC,
+        ausnahmeImSicherheitsinteresseErforderlich := some true,
+        stromkontinuitaetDauerhaftErforderlich := some false } =
       .nurDurchUnabhaengigeFachleute := by
   have h : ¬(d < stichtagArt11UndQRCode) := by
     dsimp only [DatumZahl, stichtagArt11UndQRCode] at *; omega
-  simp [pruefeEntfernbarkeitArt11, h]
+  have hDel : stichtagDelVO2026_1770Inkrafttreten ≤ d := by
+    dsimp only [DatumZahl, stichtagArt11UndQRCode, stichtagDelVO2026_1770Inkrafttreten] at *; omega
+  simp [pruefeEntfernbarkeitArt11, geltendeFassungArt11Abs2, h, hDel]
 
-/-- Befristete Spielzeug-Ausnahme nach Art. 11 Abs. 2 Buchst. d i. d. F. VO (EU) 2026/1770:
-    Am `31. 7. 2030` greift die Fachleute-Ausnahme noch; ab `1. 8. 2030` (Geltungsbeginn der
-    Spielzeug-VO (EU) 2025/2509) entfällt sie wieder. -/
+/-- Befristete Spielzeug-Ausnahme nach Art. 11 Abs. 2 Buchst. d i. d. F. VO (EU) 2026/1770 und
+    spezialgesetzlicher Vorbehalt ab `1. 8. 2030`:
+    * Am `31. 7. 2030` greift die Fachleute-Ausnahme nach Art. 11 Abs. 2 Buchst. d noch;
+    * ab `1. 8. 2030` endet Buchst. d, doch wegen Art. 11 Abs. 1 UAbs. 4 i. V. m. ErwG 4 DelVO
+      (EU) 2026/1770 bleiben strengere Spezialvorschriften der Spielzeug-VO (EU) 2025/2509
+      (`32025R2509`, nicht modelliert) unberührt → ehrlich `.offen` statt fest `.durchEndnutzer`! -/
 theorem spielzeug_ausnahme_stichtag_20300731 :
     pruefeEntfernbarkeitArt11
       { datum := 20300731, kategorie := .geraeteBatterie, inProduktEingebaut := true,
-        fassungAbs2 := .mitDelegierterVO2026_1770, ausnahmeAbs2 := .elektrischesSpielzeugBuchstD,
-        ausnahmeImSicherheitsinteresseErforderlich := some true } =
+        ausnahmeAbs2 := .elektrischesSpielzeugBuchstD,
+        ausnahmeImSicherheitsinteresseErforderlich := some true,
+        stromkontinuitaetDauerhaftErforderlich := some false } =
       .nurDurchUnabhaengigeFachleute ∧
     pruefeEntfernbarkeitArt11
       { datum := 20300801, kategorie := .geraeteBatterie, inProduktEingebaut := true,
-        fassungAbs2 := .mitDelegierterVO2026_1770, ausnahmeAbs2 := .elektrischesSpielzeugBuchstD,
-        ausnahmeImSicherheitsinteresseErforderlich := some true } = .durchEndnutzer := by
+        ausnahmeAbs2 := .elektrischesSpielzeugBuchstD,
+        ausnahmeImSicherheitsinteresseErforderlich := some true,
+        stromkontinuitaetDauerhaftErforderlich := some false } = .offen := by
   decide
 
 /-- Asymmetrie innerhalb von Art. 11 Abs. 2 UAbs. 2: Medizinische Bildgebungs- / Strahlentherapiegeräte
     und IVD (Buchst. b) bedürfen keines Sicherheitstests (`none` → bereits `.nurDurchUnabhaengigeFachleute`),
-    während alle übrigen Ausnahmen (`a, c–h`) bei ungeklärtem Sicherheitsinteresse `.offen` bleiben. -/
+    während alle übrigen Ausnahmen (`a, c–h`) bei ungeklärtem Sicherheitsinteresse `.offen` bleiben.
+    Bei ungeklärter Stromkontinuitätsausnahme (`stromkontinuitaetDauerhaftErforderlich := none`)
+    bleibt auch die Grundprüfung ehrlich `.offen`. -/
 theorem art11_abs2_uabs2_medizin_ohne_sicherheitstest (d : DatumZahl)
     (hd : d ≥ stichtagArt11UndQRCode) :
     pruefeEntfernbarkeitArt11
       { datum := d, kategorie := .geraeteBatterie, inProduktEingebaut := true,
         ausnahmeAbs2 := .medizinBildgebungOderIvdBuchstB,
-        ausnahmeImSicherheitsinteresseErforderlich := none } = .nurDurchUnabhaengigeFachleute ∧
+        ausnahmeImSicherheitsinteresseErforderlich := none,
+        stromkontinuitaetDauerhaftErforderlich := some false } = .nurDurchUnabhaengigeFachleute ∧
     pruefeEntfernbarkeitArt11
       { datum := d, kategorie := .geraeteBatterie, inProduktEingebaut := true,
         ausnahmeAbs2 := .feuchtraumGeraetBuchstA,
-        ausnahmeImSicherheitsinteresseErforderlich := none } = .offen := by
+        ausnahmeImSicherheitsinteresseErforderlich := none,
+        stromkontinuitaetDauerhaftErforderlich := some false } = .offen ∧
+    pruefeEntfernbarkeitArt11
+      { datum := d, kategorie := .geraeteBatterie, inProduktEingebaut := true,
+        ausnahmeAbs2 := .keine } = .offen := by
   have h : ¬(d < stichtagArt11UndQRCode) := by
     dsimp only [DatumZahl, stichtagArt11UndQRCode] at *; omega
   simp [pruefeEntfernbarkeitArt11, h]
@@ -1077,19 +1298,25 @@ theorem zweitnutzung_asymmetrie_art7_art8_vs_art10 (d : DatumZahl)
   simp [inArt7SachlichErfasst, inArt8MindestquotenErfasst, leistungsDokuPflichtArt10Abs1,
     istZweitnutzung, hd_kap6, ergebnisNicht, vonOption]
 
-/-- Art. 11 (Entfernbarkeit, Ersatzteile, Software-Verbot) fällt bei **keiner** Konstellation unter
-    die EU-Konformitätserklärung nach Art. 18 Abs. 1 (anders als sämtliche übrigen Vorschriften der
-    Kapitel II und III). -/
+/-- **Definitionssatz (Konsistenzprüfung, Beweiswert B2):** Art. 11 (Entfernbarkeit, Ersatzteile,
+    Software-Verbot) ist gemäß der gesetzlichen Aufzählung in Art. 5 Abs. 1, Art. 17 Abs. 1 und
+    Art. 18 Abs. 1 als einzige Vorschrift der Kapitel II–III aus der EU-Konformitätserklärung
+    ausgenommen. -/
 theorem art11_aus_eu_konformitaetserklaerung_ausgeklammert (v : VorschriftKapitelIIoderIII) :
     vonEuKonformitaetserklaerungErfasstArt18 v = false ↔
       v = .art11EntfernbarkeitUndSoftware := by
   cases v <;> decide
 
-/-- Art. 17 Abs. 2: Für CO₂-Fußabdruck (Art. 7) und Rezyklatgehalt (Art. 8) ist die interne
-    Fertigungskontrolle (`modulA`) bei Neubatterien ausgeschlossen — stets ist eine notifizierte
-    Stelle (`modulD1` oder `modulG`) erforderlich. -/
-theorem art17_abs2_schliesst_modulA_aus (serienmaessig : Bool) :
-    modulZulaessigArt17 serienmaessig true .neu .modulA = false := by
-  cases serienmaessig <;> decide
+/-- Art. 17 Abs. 2 i. V. m. Art. 96 Abs. 2 Buchst. b: Sobald 12 Monate nach erster Veröffentlichung
+    der Liste notifizierter Stellen (Art. 30 Abs. 2) verstrichen sind (`d ≥ dListePlus12`), ist
+    die interne Fertigungskontrolle (`modulA`) für Art. 7 und Art. 8 ausgeschlossen (`.nein`) —
+    vorher bzw. bei noch nicht veröffentlichter Liste bleibt Art. 17 Abs. 2 hingegen noch inaktiv
+    (`.offen`). -/
+theorem art17_abs2_schliesst_modulA_aus (d dListePlus12 : DatumZahl) (hd : d ≥ dListePlus12)
+    (serienmaessig : Bool) :
+    modulZulaessigArt17 d serienmaessig true .neu .modulA (some (.giltAb dListePlus12)) = .nein ∧
+    modulZulaessigArt17 d serienmaessig true .neu .modulA (some .nochNichtErlassen) = .offen := by
+  have hd' : dListePlus12 ≤ d := hd
+  cases serienmaessig <;> simp [modulZulaessigArt17, art17Abs2Aktiv, vonBool, hd']
 
 end EuLawLean.Batterien
