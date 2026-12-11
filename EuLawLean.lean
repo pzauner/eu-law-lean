@@ -202,3 +202,6 @@ import EuLawLean.NZIA.CrossActBrueckenUndStichtage
 import EuLawLean.CSRD.GeltungSchwellenUndOmnibusStaffelung
 import EuLawLean.CSRD.BerichtspflichtPruefungUndAusnahmen
 import EuLawLean.CSRD.CrossActBrueckenUndStichtage
+import EuLawLean.AFIR.GeltungFlottenUndTenTZiele
+import EuLawLean.AFIR.LadenZahlungPreiseUndDaten
+import EuLawLean.AFIR.CrossActBrueckenUndStichtage
