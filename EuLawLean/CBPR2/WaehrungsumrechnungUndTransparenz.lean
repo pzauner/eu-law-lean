@@ -20,11 +20,22 @@ Sprach-, Text- und Systembefunde in Art. 4–7 und Art. 14 (`02021R1230-20240408
   - FR: „**Sans préjudice** du premier alinéa, ce message est envoyé une fois par mois au cours
     duquel le prestataire de services de paiement du payeur reçoit du payeur un ordre de paiement
     libellé dans la même devise.“
-  Während DE („Ungeachtet“) und EN („Notwithstanding“) eine Verdrängung bzw. Deckelung der
-  Einzelmitteilung bei Folgetransaktionen in derselben Währung innerhalb desselben Kalendermonats
-  (ErwG 14: regelmäßige Erinnerung bei längerem Auslandsaufenthalt) nahelegen, ordnet FR („Sans
-  préjudice“ = „Unbeschadet“) eine kumulative Monatsmitteilung *neben* den unverzüglichen
-  Einzelmitteilungen des UAbs. 1 an. Modelliert über `LesartArt4Abs5Mitteilungshaeufigkeit`.
+  Während DE („Ungeachtet“) und EN („Notwithstanding“) i. V. m. ErwG 14 und den
+  Kommissionsdienststellen-FAQ (FAQ 14–16 zur Vorgängerregel) die unverzügliche erste Mitteilung
+  mit einmal monatlicher Wiederholung bei weiteren Zahlungen in derselben Währung im selben
+  Kalendermonat stützen (einheitliche Auslegung nach dem Regelungszweck, vgl. EuGH, *Rockfon*,
+  Rn. 28), erlaubt FR („Sans préjudice“ = „Unbeschadet“) eine kumulative Lesart mit wiederholter
+  unverzüglicher Einzelmitteilung *neben* der Monatsmitteilung. Beide Lesarten sind über
+  `LesartArt4Abs5Mitteilungshaeufigkeit` abgebildet.
+* **Abgrenzung Online-Kartenzahlung (Art. 4) vs. Online-Überweisung / Echtzeitüberweisung (Art. 5
+  + SEPA-Regime):** ErwG 11 („auf dem Bildschirm bei Online-Einkäufen“) und ErwG 14 („Karte
+  regelmäßig für Online-Einkäufe“) beziehen **Online-Kartenzahlungen** ausdrücklich in den Begriff
+  der Verkaufsstelle des **Art. 4** ein. Eine online über Website oder Mobile-App ausgelöste
+  **Echtzeitüberweisung mit Währungsumrechnung** fällt hingegen bei erfüllten Voraussetzungen unter
+  **Art. 5** (Transparenz über geschätzte Umrechnungsentgelte, Gesamt- und Empfängerbetrag) und
+  zusätzlich unter das **SEPA-Entgeltregime** (Art. 5b SEPA-VO i. V. m. Art. 3 Abs. 5 CBPR2 für
+  die Transaktionsentgelte, während die Umrechnungsentgelte selbst nach Art. 3 Abs. 4 von Art. 3
+  Abs. 1–2 ausgenommen sind).
 * **Systematische Asymmetrie bei Art. 4 Abs. 6 UAbs. 3 (Nicht-Verbraucher-Vereinbarung):**
   Die Abbedingungsbefugnis erfasst alle Nicht-Verbraucher einschließlich **Kleinstunternehmen**
   (obwohl Art. 2 Nr. 12 Kleinstunternehmen definiert und Art. 10 Abs. 3 sie beim ADR den
@@ -43,7 +54,7 @@ Sprach-, Text- und Systembefunde in Art. 4–7 und Art. 14 (`02021R1230-20240408
     geschätzten Gesamt- und Empfängerbetrag.
 * **Redaktionelle Asymmetrie in Art. 6 Abs. 2 (auch nach Neufassung durch VO (EU) 2024/886):**
   Art. 6 Abs. 2 verweist für das Ausgangsentgelt nur auf „Artikel 3 Absatz 1“ (Euro-Zahlungen),
-  nicht auf „Artikel 3 Absatz 2“ (Art.-13-Opt-in-Landeswährungen wie SEK); modelliert über
+  nicht auf „Artikel 3 Absatz 2“ (Art.-13-Opt-in-Landeswährungen wie SEK und RON); modelliert über
   `LesartArt6Abs2OptInWaehrung`.
 * **Wirkungslose deutschsprachige Tippfehler:** `Art. 4 Abs. 2` („Aufschlagnach“), `Art. 6 Abs. 2`
   („260/2012angebracht“), `Art. 14 Abs. 1 Buchst. a` („Artikel 3 dieser Verordnung, anwenden“) und
@@ -122,6 +133,12 @@ def erwg10_ezb_referenzkurs : Zitat := zitat "32021R1230" "ErwG 10"
   (EZB). Bei einer Umrechnung zwischen zwei nicht dem Euro-Währungsgebiet angehörenden Währungen \
   muss ein Aufschlag möglicherweise auf einem Umrechnungskurs beruhen, der sich aus zwei Kursen \
   der EZB ableitet."
+
+def erwg11_online_verkaufsstelle : Zitat := zitat "32021R1230" "ErwG 11"
+  "Parteien, die Währungsumrechnungen an einem Geldautomaten oder an der Verkaufsstelle anbieten, \
+  sollten Informationen über ihre Entgelte für diese Dienste in einer klaren und verständlichen \
+  Weise zur Verfügung stellen, z. B. durch Anzeige ihrer Entgelte am Schalter oder in digitaler \
+  Form am Terminal oder auf dem Bildschirm bei Online-Einkäufen."
 
 def erwg14_monatliche_erinnerung : Zitat := zitat "32021R1230" "ErwG 14"
   "Regelmäßige Erinnerungen sind angebracht, wenn sich der Zahler für längere Zeit im Ausland \
@@ -224,19 +241,22 @@ def art14_2_zeitraum : Zitat := zitat "02021R1230-20240408" "Art. 14 Abs. 2"
 
 /-- Exakte ganzzahlige Prüfung (ohne Floats!): Entspricht der offengelegte prozentuale Aufschlag
     `offengelegterAufschlagBp` (in Basispunkten, `1 bp = 0,01 %`) exakt dem Verhältnis von
-    `angebotsKurs` zum letzten verfügbaren EZB-Referenzwechselkurs `ezbKurs` (beide positiv, in
-    identischer Ganzzahl-Skala, z. B. Preis in Kontowährung je 10 000 Einheiten Fremdwährung)?
+    `angebotsKurs` zum letzten verfügbaren EZB-Referenzwechselkurs `ezbKurs` (beide strikt positiv,
+    in identischer Ganzzahl-Skala, z. B. Preis in Kontowährung je 10 000 Einheiten Fremdwährung)?
     Formel per exakter Kreuzmultiplikation:
     `angebotsKurs * 10_000 = ezbKurs * (10_000 + offengelegterAufschlagBp)`. -/
 def aufschlagExaktBp (angebotsKurs ezbKurs : Nat) (offengelegterAufschlagBp : Basispunkte) : Bool :=
-  ezbKurs > 0 && angebotsKurs * basispunkteFaktor == ezbKurs * (basispunkteFaktor + offengelegterAufschlagBp)
+  angebotsKurs > 0 && ezbKurs > 0 &&
+  angebotsKurs * basispunkteFaktor == ezbKurs * (basispunkteFaktor + offengelegterAufschlagBp)
 
-/-- Prüft per exakter Kreuzmultiplikation, ob der tatsächliche Aufschlag den offengelegten
-    Aufschlag `offengelegterAufschlagBp` **nicht übersteigt** (keine Unterdeklaration der
-    tatsächlichen Währungsumrechnungsentgelte!). -/
+/-- Prüft per exakter Kreuzmultiplikation, ob der tatsächliche Kursaufschlag den offengelegten
+    Aufschlag `offengelegterAufschlagBp` **nicht übersteigt** (reine Unterdeklarationsprüfung für
+    positive Kurse; für die vollständige Art.-4-Abs.-1-Konformitätsprüfung einschließlich
+    Festgebühren und Überdeklarationsverbot siehe `aufschlagGesamtKorrektBp`!). -/
 def aufschlagNichtUnterdeklariertBp (angebotsKurs ezbKurs : Nat)
     (offengelegterAufschlagBp : Basispunkte) : Bool :=
-  ezbKurs > 0 && angebotsKurs * basispunkteFaktor ≤ ezbKurs * (basispunkteFaktor + offengelegterAufschlagBp)
+  angebotsKurs > 0 && ezbKurs > 0 &&
+  angebotsKurs * basispunkteFaktor ≤ ezbKurs * (basispunkteFaktor + offengelegterAufschlagBp)
 
 /-- Berechnet bei `angebotsKurs ≥ ezbKurs > 0` den abgerundeten ganzzahligen Aufschlag in
     Basispunkten (`none` bei ungültigem EZB-Kurs `0` oder Abschlag unter EZB-Kurs). -/
@@ -246,20 +266,87 @@ def berechneAufschlagBpAbgerundet (angebotsKurs ezbKurs : Nat) : Option Basispun
   else
     some (((angebotsKurs - ezbKurs) * basispunkteFaktor) / ezbKurs)
 
+/-- Berechnet den exakten ganzzahligen Gesamtpreis der Währungsumrechnung in Kontowährung
+    (skaliert mit `kursBezugsEinheit`): Wechselkurspreis zuzüglich etwaiger separater, nicht
+    bereits im Kurs eingerechneter Festgebühr (`Art. 4 Abs. 1`: „die gesamten
+    Währungsumrechnungsentgelte“). -/
+def gesamtpreisUmrechnungSkaliert (angebotsKurs zahlungsbetragFremdEinheiten
+    kursBezugsEinheit : Nat) (festgebuehrUmrechnungCent : Cent) : Nat :=
+  zahlungsbetragFremdEinheiten * angebotsKurs + festgebuehrUmrechnungCent * kursBezugsEinheit
+
+/-- **Vollständige Art.-4-Abs.-1-Genauigkeitsprüfung (ohne Floats):**
+    Prüft per exakter ganzzahliger Kreuzmultiplikation, ob der offengelegte prozentuale Aufschlag
+    `offengelegterAufschlagBp` die **gesamten tatsächlichen Währungsumrechnungsentgelte**
+    (Wechselkursaufschlag + separate Festgebühr `festgebuehrUmrechnungCent`) zutreffend abbildet:
+    * Ungültige Eingaben (`angebotsKurs = 0`, `ezbKurs = 0`, `zahlungsbetragFremdEinheiten = 0`,
+      `kursBezugsEinheit = 0`) werden stets abgelehnt (`false`).
+    * Ein Gesamtpreis unterhalb des EZB-Referenzpreises (`gesamtPreis < ezbPreis`) entspricht
+      keinem nicht-negativen Aufschlag `offengelegterAufschlagBp : Nat` (`false`).
+    * Sowohl **Unterdeklaration** (Verschweigen von Wechselkursaufschlag oder Festgebühr) als auch
+      **Überdeklaration** (z. B. Ausweis von `100` oder `9.999 bp` bei tatsächlich `0 bp`, oder
+      `351 bp` bei tatsächlich `350 bp`) werden abgelehnt (`false`)!
+    * Bei nicht ganzzahligen Basispunkt-Brüchen (z. B. `33,33… bp`) akzeptiert die Bedingung
+      `2 * |istSkaliert - sollSkaliert| ≤ ezbPreis` genau die kaufmännische Rundung auf den
+      nächsten ganzen Basispunkt (`±0,5 bp = ±0,005 %`), während bei jedem exakten ganzzahligen
+      Aufschlag ausschließlich der exakte Wert akzeptiert wird. -/
+def aufschlagGesamtKorrektBp (angebotsKurs ezbKurs zahlungsbetragFremdEinheiten
+    kursBezugsEinheit : Nat) (festgebuehrUmrechnungCent : Cent)
+    (offengelegterAufschlagBp : Basispunkte) : Bool :=
+  if angebotsKurs == 0 || ezbKurs == 0 || zahlungsbetragFremdEinheiten == 0 ||
+     kursBezugsEinheit == 0 then
+    false
+  else
+    let gesamtPreis := gesamtpreisUmrechnungSkaliert angebotsKurs zahlungsbetragFremdEinheiten
+      kursBezugsEinheit festgebuehrUmrechnungCent
+    let ezbPreis := zahlungsbetragFremdEinheiten * ezbKurs
+    if gesamtPreis < ezbPreis then
+      false
+    else
+      let istSkaliert := gesamtPreis * basispunkteFaktor
+      let sollSkaliert := ezbPreis * (basispunkteFaktor + offengelegterAufschlagBp)
+      let diff :=
+        if istSkaliert ≥ sollSkaliert then
+          istSkaliert - sollSkaliert
+        else
+          sollSkaliert - istSkaliert
+      2 * diff ≤ ezbPreis
+
 /-- ErwG 10 Satz 2 (indirekte Umrechnung zwischen zwei Nicht-Euro-EU-Währungen A und B über zwei
     EZB-Euro-Referenzkurse):
     Sind `ezbAProEur` und `ezbBProEur` die EZB-Kurse (Einheiten A bzw. B je 1 EUR in identischer
     Skala, `> 0`) und lautet der angebotene Kurs als Bruch `angebotsZaehler / angebotsNenner`
-    (Einheiten A je Einheit B, `angebotsNenner > 0`), so ist der abgeleitete EZB-Kreuzkurs
+    (Einheiten A je Einheit B, beide `> 0`), so ist der abgeleitete EZB-Kreuzkurs
     `ezbAProEur / ezbBProEur`. Die exakte Kreuzmultiplikations-Bedingung gegen Unterdeklaration
     lautet ohne Rundungsfehler:
     `angebotsZaehler * ezbBProEur * 10_000 ≤ angebotsNenner * ezbAProEur * (10_000 + aufschlagBp)`. -/
 def kreuzkursAufschlagNichtUnterdeklariertBp
     (angebotsZaehler angebotsNenner ezbAProEur ezbBProEur : Nat)
     (offengelegterAufschlagBp : Basispunkte) : Bool :=
-  angebotsNenner > 0 && ezbAProEur > 0 && ezbBProEur > 0 &&
+  angebotsZaehler > 0 && angebotsNenner > 0 && ezbAProEur > 0 && ezbBProEur > 0 &&
   angebotsZaehler * ezbBProEur * basispunkteFaktor ≤
     angebotsNenner * ezbAProEur * (basispunkteFaktor + offengelegterAufschlagBp)
+
+/-- ErwG 10 Satz 2: Zweiseitige Genauigkeitsprüfung für abgeleitete EZB-Kreuzkurse (lehnt sowohl
+    Unter- als auch Überdeklaration ab und verlangt strikt positive Kursangaben). -/
+def kreuzkursAufschlagKorrektBp
+    (angebotsZaehler angebotsNenner ezbAProEur ezbBProEur : Nat)
+    (offengelegterAufschlagBp : Basispunkte) : Bool :=
+  if angebotsZaehler == 0 || angebotsNenner == 0 || ezbAProEur == 0 || ezbBProEur == 0 then
+    false
+  else
+    let ist := angebotsZaehler * ezbBProEur
+    let ezb := angebotsNenner * ezbAProEur
+    if ist < ezb then
+      false
+    else
+      let istSkaliert := ist * basispunkteFaktor
+      let sollSkaliert := ezb * (basispunkteFaktor + offengelegterAufschlagBp)
+      let diff :=
+        if istSkaliert ≥ sollSkaliert then
+          istSkaliert - sollSkaliert
+        else
+          sollSkaliert - istSkaliert
+      2 * diff ≤ ezb
 
 /-! ## Art. 4: Kartengebundene Zahlungsvorgänge (ATM / POS), elektronische Mitteilungen & Opt-out -/
 
@@ -272,22 +359,36 @@ inductive UmrechnungsAkteurArt4 where
   | dccParteiAtmOderPos
 deriving DecidableEq, Repr
 
-/-- Prüfungsanfrage für die Vorab-, Plattform- und Quittungspflichten nach Art. 4 Abs. 1–4 und 7. -/
+/-- Prüfungsanfrage für die Vorab-, Plattform- und Quittungspflichten nach Art. 4 Abs. 1–4 und 7.
+    Hinweis (ErwG 11 & 14): „Verkaufsstelle“ umfasst sowohl physische POS-Terminals als auch
+    Online-Kartenzahlungen (E-Commerce). -/
 structure KartenTransparenzAnfrageArt4 where
   /-- Anwendungsbereich nach Art. 1 Abs. 2 UAbs. 2 und Abs. 3. -/
   geltung : GeltungsAnfrageArt1
   /-- Handelnder Akteur (Kartenherausgeber-ZDL vs. DCC-Partei am ATM/POS). -/
   akteur : UmrechnungsAkteurArt4
-  /-- Tatsächlicher angebotener Kurs (ganzzahlig skaliert). -/
+  /-- Tatsächlicher angebotener Wechselkurs (ganzzahlig skaliert, je `kursBezugsEinheit`
+      Fremdwährungseinheiten in Kontowährung-Cent; muss `> 0` sein!). -/
   angebotsKurs : Nat
-  /-- Letzter verfügbarer EZB-Euro-Referenzwechselkurs (in derselben Skala, `> 0`). -/
+  /-- Letzter verfügbarer EZB-Euro-Referenzwechselkurs (in derselben Skala; muss `> 0` sein!). -/
   ezbKurs : Nat
+  /-- Zahlungsbetrag in kleinsten Einheiten der Fremdwährung (z. B. `10_000` für 100,00 Einheiten;
+      maßgeblich zur Einrechnung separater Festgebühren in den Gesamt-Aufschlag nach Art. 4 Abs. 1;
+      muss `> 0` sein). -/
+  zahlungsbetragFremdEinheiten : Nat := 10_000
+  /-- Bezugsgröße der Kurse `angebotsKurs` und `ezbKurs` (z. B. `10_000` für Kurs je 100,00
+      Fremdwährungseinheiten; muss `> 0` sein). -/
+  kursBezugsEinheit : Nat := 10_000
+  /-- Zusätzliche, nicht bereits im Wechselkurs eingerechnete Festgebühr für die
+      Währungsumrechnung (in derselben Kontowährungseinheit wie `angebotsKurs` / `ezbKurs`). -/
+  festgebuehrUmrechnungCent : Cent := 0
   /-- Offengelegter prozentualer Aufschlag in Basispunkten (Art. 4 Abs. 1). -/
   offengelegterAufschlagBp : Basispunkte
   /-- Wurde der Aufschlag *vor* Auslösung des Zahlungsvorgangs offengelegt (Art. 4 Abs. 1 Satz 2)? -/
   vorAusloesungOffengelegt : Bool
-  /-- Art. 4 Abs. 2 (nur ZDL): Aufschlag auf allgemein verfügbarer, leicht zugänglicher
-      elektronischer Plattform verständlich veröffentlicht? `none` → `.offen`. -/
+  /-- Art. 4 Abs. 2 (gilt für **alle Zahlungsdienstleister** i. S. d. Art. 2 Nr. 5 — auch wenn ein
+      ZDL in der Rolle `.dccParteiAtmOderPos` agiert!): Aufschlag auf allgemein verfügbarer, leicht
+      zugänglicher elektronischer Plattform verständlich veröffentlicht? `none` → `.offen`. -/
   oeffentlichePlattformKonformAbs2 : Option Bool
   /-- Art. 4 Abs. 3 (nur DCC-Partei ATM/POS): Betrag an Zahlungsempfänger in Empfängerwährung UND
       Betrag vom Zahler in Zahlerkontowährung vor Auslösung bereitgestellt? -/
@@ -306,28 +407,36 @@ structure KartenTransparenzAnfrageArt4 where
   neutralUndVerstaendlichAbs7 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 4 Abs. 1–4 und Abs. 7: Erfüllt der Akteur sämtliche einschlägigen Transparenzpflichten
-    für den kartengebundenen Zahlungsvorgang?
-    Außerhalb des Anwendungsbereichs (Art. 1 Abs. 2 UAbs. 2 — z. B. Drittstaatswährung USD!)
-    besteht keine CBPR2-Pflicht (`.nein` für Pflichtverstoß bzw. hier Prüfung der Konformität nur
-    innerhalb des Geltungsbereichs — wir liefern `.ja`/`.nein`/`.offen` für „Pflichtverstoß liegt
-    vor“, konsistent mit Art. 3!). -/
+/-- Art. 4 Abs. 1–4 und Abs. 7: Liegt ein Pflichtverstoß bei den Transparenzpflichten für den
+    kartengebundenen Zahlungsvorgang (physischer ATM/POS oder Online-Verkaufsstelle) vor?
+    * Außerhalb des Anwendungsbereichs (Art. 1 Abs. 2 UAbs. 2 — z. B. Drittstaatswährung USD) → `.nein`.
+    * **Art. 4 Abs. 1:** Zugrunde gelegt werden die **gesamten tatsächlichen Umrechnungsentgelte**
+      (Wechselkursaufschlag + separate Festgebühr über `aufschlagGesamtKorrektBp`); sowohl
+      Angebotskurs `0` als auch Unter- und Überdeklaration des Aufschlags begründen `.ja` Verstoß!
+    * **Art. 4 Abs. 2:** Gilt für jeden **Zahlungsdienstleister** (`istZahlungsdienstleisterArt2Nr5`),
+      **auch** wenn dieser am ATM oder an der Verkaufsstelle als `.dccParteiAtmOderPos` auftritt
+      (unabhängige Nicht-ZDL-DCC-Parteien unterliegen dagegen nur Abs. 1, 3, 4 und 7). -/
 def kartenTransparenzVerstossArt4Abs1Bis4Und7 (a : KartenTransparenzAnfrageArt4) : Ergebnis :=
   let istDcc := a.akteur == .dccParteiAtmOderPos
   if !transparenzGeltungsbereichArt4Und5 a.geltung istDcc then
     .nein
   else
     let basisMangel : Bool :=
-      !aufschlagNichtUnterdeklariertBp a.angebotsKurs a.ezbKurs a.offengelegterAufschlagBp ||
+      !aufschlagGesamtKorrektBp a.angebotsKurs a.ezbKurs a.zahlungsbetragFremdEinheiten
+        a.kursBezugsEinheit a.festgebuehrUmrechnungCent a.offengelegterAufschlagBp ||
       !a.vorAusloesungOffengelegt ||
       a.entgeltFuerInformationCent > 0
     if basisMangel then
       .ja
     else
       let neutralMangel := ergebnisNicht (vonOption a.neutralUndVerstaendlichAbs7)
+      let plattformMangel : Ergebnis :=
+        if istZahlungsdienstleisterArt2Nr5 a.geltung.zdlKategorie then
+          ergebnisNicht (vonOption a.oeffentlichePlattformKonformAbs2)
+        else
+          .nein
       match a.akteur with
       | .zahlungsdienstleisterDesZahlers =>
-        let plattformMangel := ergebnisNicht (vonOption a.oeffentlichePlattformKonformAbs2)
         ergebnisOder neutralMangel plattformMangel
       | .dccParteiAtmOderPos =>
         if !a.dccBeideBetraegeVorAusloesungAbs3 ||
@@ -336,7 +445,7 @@ def kartenTransparenzVerstossArt4Abs1Bis4Und7 (a : KartenTransparenzAnfrageArt4)
           .ja
         else
           let anzeigeMangel := ergebnisNicht (vonOption a.dccDeutlichAngezeigtAbs4)
-          ergebnisOder neutralMangel anzeigeMangel
+          ergebnisOder neutralMangel (ergebnisOder plattformMangel anzeigeMangel)
 
 /-- Sprachfassungs-Lesart zu **Art. 4 Abs. 5 UAbs. 2** (DE „Ungeachtet“ / EN „Notwithstanding“
     vs. FR „Sans préjudice“) für wiederholte ATM- oder POS-Kartenzahlungen in derselben Unionswährung
@@ -584,44 +693,126 @@ def berichtsZeitraumAusreichendArt14Abs2 (vonDatum bisDatum : DatumZahl) : Bool 
 /-! ## Beweise, exakte Basispunkt-Grenzen und Lesartendivergenzen -/
 
 /-- Exakte ganzzahlige Basispunkt-Grenzsätze (ohne Floats!):
-    1. Konkretes Beispiel (`ezbKurs = 10_000`, `angebotsKurs = 10_350`, d. h. `3,50 % = 350 bp`):
-       `350 bp` exakt (`true`), `349 bp` ist eine verbotene Unterdeklaration (`false`), `351 bp`
-       übersteigt den tatsächlichen Aufschlag (`aufschlagExaktBp = false`, nicht unterdeklariert).
-    2. Indirekte Kreuzkurs-Prüfung (ErwG 10 Satz 2: PLN → SEK über zwei EZB-Kurse).
-    3. Allgemeiner Satz für alle `ezb > 0` und `bp`: Wenn `angebotsKurs * 10_000 = ezb * (10_000 + bp)`,
-       dann ist `bp` exakt und nicht unterdeklariert, während `bp` um `1` Basispunkt zu niedrig
-       (`angebotsKurs * 10_000 = ezb * (10_000 + bp + 1)`) eine Unterdeklaration nachweist! -/
+    1. Direkter Kurs (`ezbKurs = 10_000`, `angebotsKurs = 10_350`, d. h. `3,50 % = 350 bp`):
+       `350 bp` exakt (`true`), `349 bp` Unterdeklaration (`false`), `351 bp` Überdeklaration
+       (`false`); ungültiger Angebotskurs `0` wird stets abgelehnt (`false`).
+    2. Gesamtpreisprüfung (`aufschlagGesamtKorrektBp`): tatsächlich `0 bp` akzeptiert nur `0 bp`
+       (nicht `1`, `100` oder `9.999 bp`!); eine separate Festgebühr (`250` Cent auf `2.500` Cent
+       EZB-Referenzwert = `+1.000 bp`) muss in den Gesamtaufschlag eingerechnet werden (`200 bp`
+       Kursaufschlag + `1.000 bp` Festgebühr = `1.200 bp`).
+    3. Indirekte Kreuzkurs-Prüfung (ErwG 10 Satz 2: PLN → SEK über zwei EZB-Kurse) sowohl gegen
+       Unter- als auch gegen Überdeklaration. -/
 theorem art4_basispunkt_arithmetik_grenzen :
     aufschlagExaktBp 10_350 10_000 350 = true ∧
     aufschlagNichtUnterdeklariertBp 10_350 10_000 350 = true ∧
     aufschlagNichtUnterdeklariertBp 10_350 10_000 349 = false ∧
+    aufschlagNichtUnterdeklariertBp 0 10_000 0 = false ∧
     aufschlagExaktBp 10_350 10_000 351 = false ∧
     berechneAufschlagBpAbgerundet 10_350 10_000 = some 350 ∧
     berechneAufschlagBpAbgerundet 9_900 10_000 = none ∧
+    -- Gesamtpreisprüfung bei tatsächlich 0 bp: nur 0 bp zulässig, 1 / 100 / 9.999 bp abgelehnt!
+    aufschlagGesamtKorrektBp 10_000 10_000 10_000 10_000 0 0 = true ∧
+    aufschlagGesamtKorrektBp 10_000 10_000 10_000 10_000 0 1 = false ∧
+    aufschlagGesamtKorrektBp 10_000 10_000 10_000 10_000 0 100 = false ∧
+    aufschlagGesamtKorrektBp 10_000 10_000 10_000 10_000 0 9_999 = false ∧
+    -- Ungültiger Angebotskurs 0 stets abgelehnt:
+    aufschlagGesamtKorrektBp 0 10_000 10_000 10_000 0 0 = false ∧
+    -- Wechselkursaufschlag (200 bp: 2.550 vs. 2.500) + Festgebühr (250 Cent = 1.000 bp) = 1.200 bp:
+    aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 200 = false ∧
+    aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_199 = false ∧
+    aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_200 = true ∧
+    aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_201 = false ∧
     -- Kreuzkurs ErwG 10 Satz 2: EZB 4,00 PLN/EUR (`40_000`), EZB 10,00 SEK/EUR (`100_000`) ->
     -- EZB-Kreuzkurs = 0,4000 PLN/SEK (`4/10`); Angebot 0,4120 PLN/SEK (`412/1000`) = exakt +3,00 % (300 bp):
     kreuzkursAufschlagNichtUnterdeklariertBp 412 1000 40_000 100_000 300 = true ∧
-    kreuzkursAufschlagNichtUnterdeklariertBp 412 1000 40_000 100_000 299 = false := by
+    kreuzkursAufschlagNichtUnterdeklariertBp 412 1000 40_000 100_000 299 = false ∧
+    kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 300 = true ∧
+    kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 299 = false ∧
+    kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 301 = false := by
   decide
 
 /-- Universeller Basispunkt-Grenzsatz ohne Floats: Bei positivem EZB-Kurs `ezb > 0` trennt ein
-    einziger Basispunkt exakt zwischen zulässiger Offenlegung (`bp`) und Unterdeklaration (`bp` bei
-    tatsächlichem Aufschlag `bp + 1`). -/
+    einziger Basispunkt exakt zwischen zulässiger Offenlegung (`bp + 1`) und Unterdeklaration (`bp`). -/
 theorem art4_basispunkt_allgemeine_unterdeklarationskante (ezb angebotsKurs bp : Nat)
     (hezb : ezb > 0) (hexakt : angebotsKurs * basispunkteFaktor = ezb * (basispunkteFaktor + bp + 1)) :
     aufschlagNichtUnterdeklariertBp angebotsKurs ezb (bp + 1) = true ∧
     aufschlagNichtUnterdeklariertBp angebotsKurs ezb bp = false := by
+  have hpos : angebotsKurs > 0 := by
+    have hmulPos : angebotsKurs * basispunkteFaktor > 0 := by
+      rw [hexakt]
+      exact Nat.mul_pos hezb (by simp [basispunkteFaktor])
+    exact Nat.pos_of_mul_pos_right hmulPos
   constructor
-  · simp [aufschlagNichtUnterdeklariertBp, hezb, hexakt, Nat.add_assoc]
-  · simp [aufschlagNichtUnterdeklariertBp, hezb, hexakt]
+  · simp [aufschlagNichtUnterdeklariertBp, hpos, hezb, hexakt, Nat.add_assoc]
+  · simp [aufschlagNichtUnterdeklariertBp, hpos, hezb, hexakt]
+
+/-- Universelle zweiseitige Genauigkeitskante für **Art. 4 Abs. 1** (`aufschlagGesamtKorrektBp`,
+    inkl. Festgebühr, ohne Floats): Bei exaktem ganzzahligem Gesamtaufschlag `bp + 1` ist genau
+    `bp + 1` zulässig, während sowohl `bp` (`1 bp` Unterdeklaration) als auch `bp + 2` (`1 bp`
+    Überdeklaration) abgelehnt werden! -/
+theorem art4_basispunkt_allgemeine_gesamtgenauigkeitskante
+    (angebotsKurs ezbKurs betrag skala festgebuehr bp : Nat)
+    (hangeb : angebotsKurs > 0) (hezb : ezbKurs > 0) (hbetrag : betrag > 0) (hskala : skala > 0)
+    (hexakt : gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr * basispunkteFaktor =
+      (betrag * ezbKurs) * (basispunkteFaktor + bp + 1)) :
+    aufschlagGesamtKorrektBp angebotsKurs ezbKurs betrag skala festgebuehr (bp + 1) = true ∧
+    aufschlagGesamtKorrektBp angebotsKurs ezbKurs betrag skala festgebuehr bp = false ∧
+    aufschlagGesamtKorrektBp angebotsKurs ezbKurs betrag skala festgebuehr (bp + 2) = false := by
+  have hEzbPreisPos : betrag * ezbKurs > 0 := Nat.mul_pos hbetrag hezb
+  have hGesamtGeEzb :
+      gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr ≥ betrag * ezbKurs := by
+    have h1 : (betrag * ezbKurs) * basispunkteFaktor ≤
+        (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) :=
+      Nat.mul_le_mul_left _ (by omega)
+    rw [← hexakt] at h1
+    exact Nat.le_of_mul_le_mul_right h1 (by simp [basispunkteFaktor])
+  have hNotLt : ¬ (gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr < betrag * ezbKurs) := by
+    omega
+  have hA : angebotsKurs ≠ 0 := by omega
+  have hE : ezbKurs ≠ 0 := by omega
+  have hB : betrag ≠ 0 := by omega
+  have hS : skala ≠ 0 := by omega
+  refine ⟨?_, ?_, ?_⟩
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt, Nat.add_assoc]
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt]
+    have hge : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) ≥
+        (betrag * ezbKurs) * (basispunkteFaktor + bp) :=
+      Nat.mul_le_mul_left _ (by omega)
+    have hdiff : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) -
+        (betrag * ezbKurs) * (basispunkteFaktor + bp) = betrag * ezbKurs := by
+      rw [← Nat.mul_sub_left_distrib]
+      have : basispunkteFaktor + bp + 1 - (basispunkteFaktor + bp) = 1 := by omega
+      rw [this, Nat.mul_one]
+    simp only [hge, ↓reduceIte, hdiff]
+    omega
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt]
+    have hlt : ¬ ((betrag * ezbKurs) * (basispunkteFaktor + bp + 1) ≥
+        (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2))) := by
+      have : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) <
+          (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2)) :=
+        Nat.mul_lt_mul_of_pos_left (by omega) hEzbPreisPos
+      omega
+    have hdiff : (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2)) -
+        (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) = betrag * ezbKurs := by
+      rw [← Nat.mul_sub_left_distrib]
+      have : basispunkteFaktor + (bp + 2) - (basispunkteFaktor + bp + 1) = 1 := by omega
+      rw [this, Nat.mul_one]
+    simp only [hlt, ↓reduceIte, hdiff]
+    omega
 
 /-- Beweist für **Art. 4 Abs. 1–7**:
-    1. Unterdeklaration des EZB-Aufschlags (`349` statt `350` bp) oder fehlender DCC-Wahlhinweis
-       oder Entgelt `1` Cent für die Information (Art. 4 Abs. 7) begründet zwingend `.ja` Verstoß.
-    2. **Sprachfassungs-Divergenz in Art. 4 Abs. 5 UAbs. 2 (DE/EN vs. FR):** Bei einer zweiten
+    1. Exakte Offenlegung des Gesamtaufschlags: Unterdeklaration (`349` statt `350 bp`),
+       Überdeklaration (`351` statt `350 bp`; `100` oder `9.999 bp` bei tatsächlich `0 bp`),
+       Angebotskurs `0`, verschwiegene Festgebühr (`250` Cent bei `0 bp` Kursaufschlag),
+       fehlender DCC-Wahlhinweis sowie `1` Cent Infoentgelt begründen zwingend `.ja` Verstoß.
+    2. **Art. 4 Abs. 2 gilt auch für ZDL in DCC-Rolle:** Ein ZDL (`psd2Art1Abs1Kategorie`), der
+       am ATM/POS als `.dccParteiAtmOderPos` auftritt, verstößt bei fehlender elektronischer
+       Plattform (`some false`) gegen Art. 4 Abs. 2 (`.ja`), während eine unabhängige Nicht-ZDL-
+       DCC-Partei (`.keinZdl`) nicht an Abs. 2 gebunden ist (`.nein`).
+    3. **Sprachfassungs-Divergenz in Art. 4 Abs. 5 UAbs. 2 (DE/EN vs. FR):** Bei einer zweiten
        Kartenzahlung in `PLN` im selben Monat liefert DE/EN (`deEnUngeachtetMonatlicheDeckelung`)
        `.nein`, FR (`frSansPrejudiceKumulativ`) hingegen `.ja`!
-    3. **Verbraucher-Opt-out vs. Nicht-Verbraucher-Vereinbarung (Art. 4 Abs. 6 UAbs. 2–3):**
+    4. **Verbraucher-Opt-out vs. Nicht-Verbraucher-Vereinbarung (Art. 4 Abs. 6 UAbs. 2–3):**
        - Verbraucher-Opt-out (UAbs. 2) schaltet die Mitteilungspflicht ab (`.nein`).
        - Vertragliche Abbedingung nach UAbs. 3 ist gegenüber `.verbraucher` unwirksam (`.ja`),
          gegenüber `.kleinstunternehmen` und `.sonstigerUnternehmer` jedoch wirksam (`.nein`).
@@ -651,11 +842,37 @@ theorem art4_transparenz_lesarten_und_optout :
       , dccDauerhafterDatentraegerNachherAbs4 := true
       , entgeltFuerInformationCent := 0
       , neutralUndVerstaendlichAbs7 := some true }
-    -- 1. DCC konform vs. 1 bp Unterdeklaration vs. fehlender Wahlhinweis vs. 1 Cent Infoentgelt:
+    let dccNullBp : KartenTransparenzAnfrageArt4 :=
+      { dccKonform with angebotsKurs := 10_000, offengelegterAufschlagBp := 0 }
+    let dccMitFestgebuehr : KartenTransparenzAnfrageArt4 :=
+      { dccKonform with
+        angebotsKurs := 2_500
+        ezbKurs := 2_500
+        zahlungsbetragFremdEinheiten := 10_000
+        kursBezugsEinheit := 10_000
+        festgebuehrUmrechnungCent := 250
+        offengelegterAufschlagBp := 1_000 }
+    let zdlAlsDccOhnePlattform : KartenTransparenzAnfrageArt4 :=
+      { dccKonform with
+        geltung := { geltungPln with zdlKategorie := .psd2Art1Abs1Kategorie }
+        oeffentlichePlattformKonformAbs2 := some false }
+    -- 1. DCC konform vs. Unterdeklaration (349), Überdeklaration (351 / 100 / 9.999 bei 0 bp),
+    --    Angebotskurs 0, verschwiegene Festgebühr, fehlender Wahlhinweis, 1 Cent Infoentgelt:
     kartenTransparenzVerstossArt4Abs1Bis4Und7 dccKonform = .nein ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with offengelegterAufschlagBp := 349 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with offengelegterAufschlagBp := 351 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 dccNullBp = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with offengelegterAufschlagBp := 100 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with offengelegterAufschlagBp := 9_999 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with angebotsKurs := 0 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 dccMitFestgebuehr = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccMitFestgebuehr with offengelegterAufschlagBp := 0 } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with dccWahlhinweisVorAusloesungAbs4 := false } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with entgeltFuerInformationCent := 1 } = .ja ∧
+    -- 1b. ZDL in Rolle `.dccParteiAtmOderPos` unterliegt weiterhin Art. 4 Abs. 2 (Plattformpflicht!):
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 zdlAlsDccOhnePlattform = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { zdlAlsDccOhnePlattform with oeffentlichePlattformKonformAbs2 := some true } = .nein ∧
     -- 2. Sprachfassungs-Divergenz Art. 4 Abs. 5 UAbs. 2 (DE/EN vs. FR):
     let folgezahlungMonat : ElektronischeMitteilungAnfrageArt4Abs5_6 :=
       { datum := 20260101
@@ -718,13 +935,17 @@ theorem art5_bis_art7_und_art14_grenzen :
       { anfrageOhneInfo with kanal := .ueberZahlungsausloesedienstleisterPisp } = .nein ∧
     ueberweisungsTransparenzVerstossArt5 .teleologischUeberZdlSchnittstelle
       { anfrageOhneInfo with kanal := .ueberZahlungsausloesedienstleisterPisp } = .ja ∧
-    -- Art. 6 Abs. 1 Unentgeltlichkeit (`0` vs. `1` Cent) & Abs. 2 Lesarten bei SEK:
+    -- Art. 6 Abs. 1 Unentgeltlichkeit (`0` vs. `1` Cent) & Abs. 2 Lesarten bei Opt-in-Währungen (SEK & RON):
     ibanBicInfoEntgeltZulaessigArt6Abs1 0 = true ∧
     ibanBicInfoEntgeltZulaessigArt6Abs1 1 = false ∧
     zusatzentgeltOhneIbanBicZulaessigArt6Abs2 .wortlautNurArt3Abs1Euro
       (.optInEuLandeswaehrung .SE "SEK" true 14) true true (some true) = .nein ∧
     zusatzentgeltOhneIbanBicZulaessigArt6Abs2 .systematischAuchArt3Abs2OptIn
       (.optInEuLandeswaehrung .SE "SEK" true 14) true true (some true) = .ja ∧
+    zusatzentgeltOhneIbanBicZulaessigArt6Abs2 .wortlautNurArt3Abs1Euro
+      (.optInEuLandeswaehrung .RO "RON" true 14) true true (some true) = .nein ∧
+    zusatzentgeltOhneIbanBicZulaessigArt6Abs2 .systematischAuchArt3Abs2OptIn
+      (.optInEuLandeswaehrung .RO "RON" true 14) true true (some true) = .ja ∧
     -- Art. 7 Zahlungsbilanz:
     zahlungsbilanzErhebungZulaessigArt7 true true true true = false ∧
     zahlungsbilanzErhebungZulaessigArt7 false true true true = true ∧

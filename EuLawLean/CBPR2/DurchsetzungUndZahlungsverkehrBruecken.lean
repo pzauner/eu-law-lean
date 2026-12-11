@@ -26,8 +26,9 @@ Live-Cross-Act-Referenzen und -Importe:
   (Verzahnung von Art. 4–5 CBPR2 mit Art. 45 Abs. 1, Art. 52 Nr. 3 und Art. 59 Abs. 2 PSD2 einschl.
   unabhängiger Geldautomaten nach Art. 3 Buchst. o PSD2; doppelte Corporate-Opt-out-Asymmetrie
   zwischen Art. 38 PSD2 und Art. 4 Abs. 6 UAbs. 3 CBPR2; Drittstaatswährungen nach Art. 2 Abs. 3
-  PSD2 vs. Art. 1 Abs. 2 UAbs. 2 CBPR2; Umleitung des veralteten PSD1-Verweises in Art. 3 Abs. 3
-  Satz 3 CBPR2 über Art. 114 PSD2; ADR-Brücke Art. 10 CBPR2 × Art. 102 PSD2).
+  PSD2 vs. Art. 1 Abs. 2 UAbs. 2 CBPR2; Status des veralteten PSD1-Verweises in Art. 3 Abs. 3
+  Satz 3 CBPR2 ohne Anhang-II-Nachfolgenorm in der PSD2; materielle ADR-Brücke Art. 10 CBPR2 ×
+  Art. 102 i. V. m. Art. 61 Abs. 2–3 und Art. 107 Abs. 1 PSD2).
 * **Zahlungskonten-RL / PAD (`32014L0092`):** `EuLawLean.Zahlungskonten.KontowechselUndBasiskonto`
   & `DurchsetzungUndZahlungsverkehrBruecken` (Zweistufen-Schutzsystem: PAD Art. 15–16 & Art. 18
   sichern Zugang und unentgeltliche bzw. angemessene Inlandsentgelte im selben MS, CBPR2 Art. 3
@@ -38,23 +39,29 @@ Live-Cross-Act-Referenzen und -Importe:
 * **Verbandsklagen-RL (`02020L1828-20260802`):** `EuLawLean.Verbandsklagen.GeltungUndEinrichtungen`
   & `FinanzierungVerjaehrungVergleich` (**Anhang I Nr. (30)** — nennt statisch noch die aufgehobene
   „Verordnung (EG) Nr. 924/2009“ ohne Artikelbeschränkung, umgeleitet auf die gesamte VO (EU)
-  2021/1230 einschließlich Art. 3 sowie Art. 4–5 über **Art. 15 UAbs. 2 CBPR2** und Anhang II!
-  Hinweis: Nr. (31) ist die Reifenkennzeichnungs-VO (EG) Nr. 1222/2009! Gekoppelt mit
-  `Verbandsklagen.bestimmeRegimeArt22` am Stichtag **25. 6. 2023**).
+  2021/1230 einschließlich Art. 3 sowie Art. 4–5 über **Art. 15 UAbs. 2 CBPR2** und Anhang II;
+  Anhang I der Vorgänger-RL 2009/22/EG führte weder die VO (EG) Nr. 924/2009 noch die CBPR2 auf,
+  sodass der unionsrechtliche Anhang-I-Anwendungsbereich ausschließlich für ab dem **25. 6. 2023**
+  erhobene Klagen unter `Verbandsklagen.bestimmeRegimeArt22` eröffnet ist! Hinweis: Nr. (31) ist
+  die Reifenkennzeichnungs-VO (EG) Nr. 1222/2009).
 
 Quellen- und Systembefunde in Kapitel Durchsetzung & Brücken:
 * **Verbandsklagen-RL Anhang I Nr. (30) (nicht Nr. (31)!) & statischer Altverweis auf VO (EG)
   Nr. 924/2009:** Die konsolidierte Fassung `02020L1828-20260802` führt die Vorgängerverordnung
   (EG) Nr. 924/2009 unter **Nr. (30)** vollständig auf (ohne Beschränkung auf einzelne Artikel),
   während Nr. (31) die VO (EG) Nr. 1222/2009 (Reifenkennzeichnung) ist. Über **Art. 15 UAbs. 2
-  VO (EU) 2021/1230** i. V. m. Anhang II wird der Verweis seit dem 19. 8. 2021 vollständig auf
-  die VO (EU) 2021/1230 (einschl. Art. 3 und Art. 4–5, da Art. 3a–3b bereits durch VO (EU)
-  2019/518 in die VO 924/2009 eingefügt waren) umgeleitet (rechtlich aufgefangen).
-* **Persönliche Durchsetzungsasymmetrie zwischen Beschwerde (Art. 9), ADR (Art. 10 Abs. 3) und
-  Verbandsklage (RL (EU) 2020/1828):**
-  - Art. 9 Abs. 1 CBPR2: Beschwerderecht für alle ZDN und andere interessierte Parteien.
-  - Art. 10 Abs. 1 & Abs. 3 CBPR2: ADR grundsätzlich für alle ZDN, jedoch mitgliedstaatliche
-    Beschränkungsoption auf **Verbraucher oder Kleinstunternehmen**.
+  VO (EU) 2021/1230** i. V. m. Anhang II wird der Verweis auf die gesamte VO (EU) 2021/1230
+  (einschl. Art. 3 und Art. 4–5, da Art. 3a–3b bereits durch VO (EU) 2019/518 in die VO 924/2009
+  eingefügt waren) umgeleitet; wirksam für das Unions-Verbandsklagenregime ab **25. 6. 2023**
+  (Art. 22 Abs. 1 RL (EU) 2020/1828), da Anhang I der RL 2009/22/EG weder VO 924/2009 noch CBPR2
+  enthielt (weitergehendes nationales Recht bleibt gesondert zu beurteilen).
+* **Persönliche und gegnerbezogene Durchsetzungsasymmetrie zwischen Beschwerde (Art. 9), ADR
+  (Art. 10 Abs. 1 & 3) und Verbandsklage (RL (EU) 2020/1828):**
+  - Art. 9 Abs. 1 CBPR2: Beschwerderecht für alle ZDN und andere interessierte Parteien wegen
+    mutmaßlicher Verstöße von **Zahlungsdienstleistern**.
+  - Art. 10 Abs. 1 & Abs. 3 CBPR2: ADR ausschließlich für Streitigkeiten zwischen ZDN und **ihren
+    Zahlungsdienstleistern** (nicht gegen unabhängige Nicht-ZDL-DCC-Anbieter!), grundsätzlich für
+    alle ZDN, mit mitgliedstaatlicher Beschränkungsoption auf **Verbraucher oder Kleinstunternehmen**.
   - Verbandsklagen-RL Art. 3 Nr. 1: ausschließlich **Verbraucher** (weder Kleinstunternehmen noch
     sonstige Unternehmen genießen unionsrechtlichen Verbandsklageschutz).
 * **Doppelte Corporate-Opt-out-Asymmetrie CBPR2 Art. 4 Abs. 6 UAbs. 3 vs. PSD2 Art. 38 Abs. 1–2:**
@@ -65,14 +72,28 @@ Quellen- und Systembefunde in Kapitel Durchsetzung & Brücken:
     Verbrauchergleichstellung (Sperre des PSD2-Opt-out), während Art. 4 Abs. 6 UAbs. 3 CBPR2
     keine Gleichstellungsoption für Kleinstunternehmen vorsieht!
 
-Modelliert:
-* **Art. 8–12 CBPR2:** Behördenbenennung und Änderungsmitteilung (Art. 8), Beschwerderecht und
-  ADR-Hinweis (Art. 9), ADR-Zugang mit nationaler Beschränkungsoption nach Abs. 3 (Art. 10),
-  grenzüberschreitende Zusammenarbeit (Art. 11) und Sanktionsrahmen (Art. 12).
+Modelliert und bewiesen (genauer Nachweisumfang der Durchsetzungsfunktionen):
+* **Wörtlich zitiert (Belegumfang Art. 8–12):** Art. 8 (Behördenbenennung, Änderungsmitteilung,
+  Überwachungs- und Durchsetzungsauftrag), Art. 9 Abs. 1–2 (Beschwerderecht, Vorbehalt des
+  gerichtlichen Rechtswegs, behördlicher ADR-Hinweis), Art. 10 Abs. 1–3 (ADR-Pflicht für
+  ZDN–ZDL-Streitigkeiten, Notifizierung von Änderungen, Beschränkungsoption), Art. 11
+  (grenzüberschreitende Zusammenarbeit) und Art. 12 (Sanktionsrahmen und Änderungsnotifizierung).
+* **Als Entscheidungsfunktionen modelliert und in `art8_bis_art12_durchsetzung` formal bewiesen:**
+  1. Beschwerdeberechtigung wegen mutmaßlicher ZDL-Verstöße (`beschwerdeBerechtigtArt9Abs1`,
+     Art. 9 Abs. 1),
+  2. persönlicher und streitgegnerbezogener ADR-Zugang (`adrZugangAnspruchArt10`, Art. 10 Abs. 1
+     & 3 einschl. ZDL-Gegnervoraussetzung und Beschränkungsoption auf Verbraucher/Kleinstunternehmen),
+  3. Pflicht zur grenzüberschreitenden Zusammenarbeit (`grenzueberschreitendeZusammenarbeitPflichtArt11`,
+     Art. 11),
+  4. dreiwertige Prüfung der drei Sanktionskriterien wirksam/verhältnismäßig/abschreckend
+     (`sanktionsRegelungKonformArt12`, Art. 12 Satz 2).
 * **Fünf Live-Cross-Act-Brücken** mit direkten Aufrufen gegen `EuLawLean.SEPA`, `EuLawLean.PSD2`,
   `EuLawLean.Zahlungskonten`, `EuLawLean.Geoblocking` und `EuLawLean.Verbandsklagen`.
 
-Nicht modelliert:
+Nicht als Entscheidungsfunktionen modelliert (nur wörtlich belegt bzw. offen gehalten):
+* Mitgliedstaatliche Organisations-, Vollzugs- und Kommissions-Notifizierungspflichten aus Art. 8,
+  Art. 10 Abs. 2, Art. 10 Abs. 3 Satz 2 und Art. 12 Satz 1 & 3 sowie der gerichtliche
+  Rechtswegvorbehalt und behördliche ADR-Hinweis nach Art. 9 Abs. 2.
 * Einzelne nationale Bußgeldhöhen, Zivilprozessregeln und Schlichtungsordnungen nach Art. 9 Abs. 2,
   Art. 10 Abs. 1 und Art. 12 CBPR2 (ehrlich über `Option Bool` offen gehalten).
 -/
@@ -184,6 +205,11 @@ def beschwerdeBerechtigtArt9Abs1 (_b : BeschwerdefuehrerArt9)
 
 /-- Art. 10 Abs. 1 und Abs. 3: Hat der Zahlungsdienstnutzer Zugang zu dem außergerichtlichen
     Beschwerde- und Rechtsbehelfsverfahren (ADR) für CBPR2-Streitigkeiten?
+    * **Streitgegner-Voraussetzung (Art. 10 Abs. 1 Satz 1):** Erfasst sind ausschließlich
+      Streitigkeiten zwischen Zahlungsdienstnutzern und **ihren Zahlungsdienstleistern**
+      (`streitgegnerIstZdlDesNutzers = true`). Bei Streitigkeiten gegen unabhängige
+      DCC-Drittanbieter ohne ZDL-Eigenschaft (Art. 59 Abs. 2 PSD2 / Art. 4 Abs. 1, 3, 4, 7 CBPR2)
+      besteht kein unionsrechtlicher ADR-Anspruch nach Art. 10 Abs. 1 (→ `.nein`)!
     * Ohne nationale Beschränkung (`msBeschraenktAufVerbraucherUndKleinst = some false`): alle ZDN.
     * Mit nationaler Beschränkung nach Art. 10 Abs. 3 (`some true`): nur Verbraucher und
       Kleinstunternehmen (nicht sonstige Unternehmen!).
@@ -191,8 +217,9 @@ def beschwerdeBerechtigtArt9Abs1 (_b : BeschwerdefuehrerArt9)
       `.ja`, für sonstige Unternehmen ehrlich `.offen`. -/
 def adrZugangAnspruchArt10 (nutzer : NutzerStatusArt2)
     (streitigkeitAusCbpr2 : Bool)
+    (streitgegnerIstZdlDesNutzers : Bool)
     (msBeschraenktAufVerbraucherUndKleinst : Option Bool) : Ergebnis :=
-  if !streitigkeitAusCbpr2 then
+  if !streitigkeitAusCbpr2 || !streitgegnerIstZdlDesNutzers then
     .nein
   else
     match nutzer with
@@ -219,6 +246,27 @@ def sanktionsRegelungKonformArt12 (wirksam verhaeltnismaessig abschreckend : Opt
 
 /-! ## Live-Cross-Act-Brücke 1: CBPR2 Art. 3 Abs. 1 & 5 × `EuLawLean.SEPA` Art. 5b (VO (EU) 2024/886) -/
 
+/-- Ausdrücklich auf **Eurocent** normierter Entgeltbetrag als gemeinsame Währungseinheit für
+    währungsübergreifende Entgeltvergleiche zwischen Euro-Überweisungen (SEPA Art. 5b) und
+    umgerechneten Inlandsentgelten in Nicht-Euro-Landeswährung (CBPR2 Art. 3 Abs. 1 & 5).
+    Verhindert durch den eigenen Typ die Verwechslung von Eurocent mit Fremdwährungs-Untereinheiten
+    (z. B. polnischen Grosz). -/
+structure Eurocent where
+  cent : Nat
+deriving DecidableEq, Repr
+
+/-- Rechnet ein Inlandsentgelt in der kleinsten Einheit einer Nicht-Euro-Landeswährung (z. B.
+    `1_000` Grosz = `10,00 PLN`) über einen ganzzahligen Vergleichskurs (`kursLandesProEur /
+    kursSkala`, z. B. `4 / 1` für `4 PLN/EUR` oder `400 / 100`) in die gemeinsame Einheit
+    **`Eurocent`** um (`none` bei Kurs `0` oder `kursSkala = 0`).
+    Beispiel: `1_000` Grosz (`10 PLN`) bei `4 PLN/EUR` → `some ⟨250⟩` (`2,50 EUR`). -/
+def rechneInlandsentgeltInEurocent (inlandsentgeltKleinsteEinheit : Nat)
+    (kursLandesProEur kursSkala : Nat) : Option Eurocent :=
+  if kursLandesProEur == 0 || kursSkala == 0 then
+    none
+  else
+    some ⟨(inlandsentgeltKleinsteEinheit * kursSkala) / kursLandesProEur⟩
+
 /-- Vergleichendes Entgeltprüfungs-Ergebnis für eine grenzüberschreitende Euro-Echtzeitüberweisung
     eines in einem **Nicht-Euro-Mitgliedstaat** ansässigen ZDL unter gleichzeitigem Live-Aufruf
     von **SEPA-VO Art. 5b Abs. 1** (`EuLawLean.SEPA.entgeltVerstossArt5bAbs1`) und **CBPR2 Art. 3
@@ -236,29 +284,33 @@ deriving DecidableEq, Repr
 
 /-- Berechnet das exakte Zusammenspiel zwischen **Art. 5b Abs. 1 & 3 SEPA-VO** und **Art. 3 Abs. 1
     & 5 CBPR2** für eine grenzüberschreitende Euro-Echtzeitüberweisung aus einem
-    Nicht-Euro-Mitgliedstaat (z. B. Polen → Deutschland):
-    * `entgeltVerlangtCent`: tatsächlich erhobenes Entgelt für die Euro-Echtzeitüberweisung.
-    * `entgeltStandardEuroCent`: Entgelt für eine entsprechende Standard-Euro-Überweisung
-      (= Vergleichsmaßstab nach SEPA Art. 5b Abs. 1).
-    * `entgeltInlandsEchtzeitLandeswaehrungCent`: Entgelt für eine entsprechende inländische
-      Echtzeitüberweisung in Landeswährung (= Vergleichsmaßstab nach CBPR2 Art. 3 Abs. 1).
+    Nicht-Euro-Mitgliedstaat (z. B. Polen → Deutschland).
+    **Alle drei Entgeltbeträge müssen ausdrücklich in der gemeinsamen Einheit `Eurocent` vorliegen**
+    (Inlandsentgelte in Landeswährung sind zuvor in `Eurocent` umzurechnen, z. B. über
+    `rechneInlandsentgeltInEurocent` — `10 PLN` bei `4 PLN/EUR` = `⟨250⟩` Eurocent!):
+    * `entgeltVerlangt`: tatsächlich erhobenes Entgelt für die Euro-Echtzeitüberweisung (`Eurocent`).
+    * `entgeltStandardEuro`: Entgelt für eine entsprechende Standard-Euro-Überweisung (`Eurocent`,
+      Vergleichsmaßstab nach SEPA Art. 5b Abs. 1).
+    * `entgeltInlandsEchtzeitUmgerechnet`: in **`Eurocent`** umgerechnetes Entgelt für eine
+      entsprechende inländische Echtzeitüberweisung in Landeswährung (Vergleichsmaßstab nach CBPR2
+      Art. 3 Abs. 1).
     * Art. 5b Abs. 1 verpflichtet den Nicht-Euro-MS-ZDL erst ab `SEPA.stichtagPflichtArt5b
       .nichtEuroMitgliedstaat` (`20270109`) zu einem niedrigeren Entgelt, sofern
-      `entgeltStandardEuroCent < entgeltInlandsEchtzeitLandeswaehrungCent`! -/
+      `entgeltStandardEuro.cent < entgeltInlandsEchtzeitUmgerechnet.cent`! -/
 def pruefeKollisionCbpr2VsSepaArt5b (datum : DatumZahl)
-    (entgeltVerlangtCent entgeltStandardEuroCent entgeltInlandsEchtzeitLandeswaehrungCent : Cent) :
+    (entgeltVerlangt entgeltStandardEuro entgeltInlandsEchtzeitUmgerechnet : Eurocent) :
     KollisionsProfilCbpr2VsSepaArt5b :=
   let sepaAnfrage : EuLawLean.SEPA.EntgeltAnfrageArt5b :=
     { gebiet := .nichtEuroMitgliedstaat
     , datum := datum
-    , entgeltEchtzeitCent := entgeltVerlangtCent
-    , entgeltStandardCent := entgeltStandardEuroCent
+    , entgeltEchtzeitCent := entgeltVerlangt.cent
+    , entgeltStandardCent := entgeltStandardEuro.cent
     , entsprechendeArt := some true }
   let sepaVerstoss := EuLawLean.SEPA.entgeltVerstossArt5bAbs1 sepaAnfrage
   -- Zwingt Art. 5b Abs. 1 SEPA-VO am Prüfdatum tatsächlich zu einem niedrigeren Entgelt als Art. 3 Abs. 1 CBPR2?
   let sepaZwingtNiedriger : Bool :=
     datum ≥ EuLawLean.SEPA.stichtagPflichtArt5b .nichtEuroMitgliedstaat &&
-    entgeltStandardEuroCent < entgeltInlandsEchtzeitLandeswaehrungCent
+    entgeltStandardEuro.cent < entgeltInlandsEchtzeitUmgerechnet.cent
   let cbpr2Anfrage : EntgeltGleichheitsAnfrageArt3 :=
     { geltung :=
         { datum := datum
@@ -270,8 +322,8 @@ def pruefeKollisionCbpr2VsSepaArt5b (datum : DatumZahl)
         , rechnungsVerhaeltnis := .fuerZahlungsdienstnutzer
         , beinhaltetWaehrungsumrechnung := false }
     , entgeltArt := .direktesTransaktionsentgelt
-    , entgeltGrenzueberschreitendCent := entgeltVerlangtCent
-    , entgeltEntsprechendeInlandszahlungCent := entgeltInlandsEchtzeitLandeswaehrungCent
+    , entgeltGrenzueberschreitendCent := entgeltVerlangt.cent
+    , entgeltEntsprechendeInlandszahlungCent := entgeltInlandsEchtzeitUmgerechnet.cent
     , entsprechendeInlandszahlungBestimmt := some true
     , zdlInNichtEuroMitgliedstaat := true
     , istGrenzueberschreitendeEuroEchtzeitueberweisung := true
@@ -280,17 +332,30 @@ def pruefeKollisionCbpr2VsSepaArt5b (datum : DatumZahl)
   , cbpr2Art3Abs5Aktiv := art3Abs5AusnahmeGreift cbpr2Anfrage
   , cbpr2Art3StrengVerstoss := entgeltGleichheitVerstossArt3 .wortlautStrikteGleichheit cbpr2Anfrage }
 
-/-! ## Live-Cross-Act-Brücke 2: CBPR2 Art. 3–5 & 10 × `EuLawLean.PSD2` (Art. 2, 3o, 38, 45/52/59, 102, 114–115) -/
+/-! ## Live-Cross-Act-Brücke 2: CBPR2 Art. 3–5 & 10 × `EuLawLean.PSD2` (Art. 2, 3o, 38, 45/52/59, 61, 102, 107, 114–115) -/
 
-/-- Stichtagsabhängige Zielnorm für den veralteten PSD1-Verweis in **Art. 3 Abs. 3 Satz 3 CBPR2**
-    („gemäß Artikel 85 Absatz 1 der Richtlinie 2007/64/EG eingesetzten Zahlungsverkehrsausschusses“):
-    Ab dem PSD2-Anwendungsstichtag `EuLawLean.PSD2.stichtagAnwendungPsd2Art115` (`20180113`) über
-    **Art. 114 PSD2** i. V. m. Anhang II PSD2 rechtlich auf **Art. 109 PSD2** umgeleitet. -/
-def zielnormArt3Abs3Psd1Verweis (datum : DatumZahl) : String :=
+/-- Rechtlicher Status des historischen PSD1-Verweises in **Art. 3 Abs. 3 Satz 3 CBPR2**
+    („gemäß Artikel 85 Absatz 1 der Richtlinie 2007/64/EG eingesetzten Zahlungsverkehrsausschusses“). -/
+inductive ZielnormArt3Abs3Psd1Verweis where
+  /-- Vor dem PSD2-Aufhebungsstichtag (`< 20180113`): unmittelbare Geltung des Art. 85 Abs. 1
+      RL 2007/64/EG (PSD1). -/
+  | aktivArt85Abs1Psd1
+  /-- Ab dem **13. Januar 2018** (`≥ 20180113`, Art. 114 PSD2): RL 2007/64/EG ist aufgehoben;
+      **Anhang II PSD2 enthält für Art. 85 Abs. 1 PSD1 keinen Entsprechungseintrag** (Art. 109
+      PSD2 regelt Übergangsbestimmungen für Zahlungsinstitute entsprechend Art. 88 PSD1 — keine
+      Nachfolgenorm des Zahlungsverkehrsausschusses!). Die Kommission führt den Ausschuss
+      faktisch auf seiner historischen Errichtungsgrundlage fort. -/
+  | aufgehobenOhneAnhangIINachfolgenormInPsd2
+deriving DecidableEq, Repr
+
+/-- Stichtagsabhängiger Status des historischen PSD1-Verweises in **Art. 3 Abs. 3 Satz 3 CBPR2**
+    gekoppelt mit dem Live-Anwendungsstichtag `EuLawLean.PSD2.psd2ZeitlichAnwendbarArt115`
+    (`20180113`). -/
+def zielnormArt3Abs3Psd1Verweis (datum : DatumZahl) : ZielnormArt3Abs3Psd1Verweis :=
   if EuLawLean.PSD2.psd2ZeitlichAnwendbarArt115 datum then
-    "Art. 109 RL (EU) 2015/2366 (PSD2, Zahlungsverkehrsausschuss via Art. 114 Umleitung)"
+    .aufgehobenOhneAnhangIINachfolgenormInPsd2
   else
-    "Art. 85 Abs. 1 RL 2007/64/EG (PSD1)"
+    .aktivArt85Abs1Psd1
 
 /-- Übersetzung des Nutzerstatus von CBPR2 (`NutzerStatusArt2`) auf PSD2 (`PSD2.NutzerStatus`). -/
 def zuPsd2NutzerStatus : NutzerStatusArt2 → EuLawLean.PSD2.NutzerStatus
@@ -338,17 +403,80 @@ def unabhaengigerAtmDoppelpflicht (waehrung : Waehrung)
     , beinhaltetWaehrungsumrechnung := true }
   (psd2AtmTransparenz, transparenzGeltungsbereichArt4Und5 cbpr2Geltung true)
 
-/-- **ADR-Brücke Art. 10 CBPR2 × Art. 102 PSD2:**
-    Art. 102 Abs. 1 PSD2 (`EuLawLean.PSD2.art102_1_satz1`) ordnet alternative
-    Streitbeilegungsverfahren (RL 2013/11/EU) für Streitigkeiten aus Titel III–IV PSD2
-    (inkl. Art. 45, 52, 59 PSD2) ohne nationale Kleinstunternehmens-Beschränkung in Art. 102 an,
-    während **Art. 10 Abs. 3 CBPR2** den Mitgliedstaaten ausdrücklich erlaubt, CBPR2-ADR auf
-    Verbraucher oder Kleinstunternehmen zu begrenzen (mit Notifizierungspflicht an die Kommission
-    nach Art. 10 Abs. 2 und Abs. 3 Satz 2). -/
-def adrBrueckeCbpr2VsPsd2Art102 (nutzer : NutzerStatusArt2)
-    (msBeschraenktCbpr2AdrArt10Abs3 : Option Bool) : Ergebnis × Bool :=
-  (adrZugangAnspruchArt10 nutzer true msBeschraenktCbpr2AdrArt10Abs3,
-   EuLawLean.PSD2.art102_1_satz1.celex == "02015L2366-20250117")
+/-- Materielle Prüfung des alternativen Streitbeilegungsanspruchs nach **Art. 102 Abs. 1 i. V. m.
+    Art. 61 Abs. 2–3 und Art. 115 PSD2**:
+    * Zeitlich ab `EuLawLean.PSD2.psd2ZeitlichAnwendbarArt115 datum` (`20180113`),
+    * sachlich für Streitigkeiten aus Titel III oder IV PSD2 (`streitigkeitAusPsd2TitelIIIoderIV`)
+      zwischen einem Zahlungsdienstnutzer und einem **Zahlungsdienstleister** (`streitgegnerIstZdl`;
+      nicht gegen unabhängige Nicht-ZDL-DCC-Anbieter!),
+    * persönlich stets für **Verbraucher** (`.ja`),
+    * für **sonstige Unternehmer** abhängig von der mitgliedstaatlichen Ausschlussoption des
+      **Art. 61 Abs. 2 PSD2** (`msSchliesstNichtVerbraucherAusArt61Abs2`),
+    * für **Kleinstunternehmen** abhängig vom Zusammenspiel des Art. 61 Abs. 2 mit der
+      Verbrauchergleichstellungsoption des **Art. 61 Abs. 3 PSD2** (`msGleichstellungKleinstArt61Abs3`). -/
+def psd2Art102AdrZugang (datum : DatumZahl) (nutzer : NutzerStatusArt2)
+    (streitigkeitAusPsd2TitelIIIoderIV : Bool)
+    (streitgegnerIstZdl : Bool)
+    (msSchliesstNichtVerbraucherAusArt61Abs2 : Option Bool)
+    (msGleichstellungKleinstArt61Abs3 : Option Bool) : Ergebnis :=
+  if !EuLawLean.PSD2.psd2ZeitlichAnwendbarArt115 datum ||
+     !streitigkeitAusPsd2TitelIIIoderIV ||
+     !streitgegnerIstZdl then
+    .nein
+  else
+    match nutzer with
+    | .verbraucher => .ja
+    | .sonstigerUnternehmer => ergebnisNicht (vonOption msSchliesstNichtVerbraucherAusArt61Abs2)
+    | .kleinstunternehmen =>
+      ergebnisOder
+        (ergebnisNicht (vonOption msSchliesstNichtVerbraucherAusArt61Abs2))
+        (vonOption msGleichstellungKleinstArt61Abs3)
+    | .ungeklaert =>
+      match msSchliesstNichtVerbraucherAusArt61Abs2 with
+      | some false => .ja
+      | _ => .offen
+
+/-- Vergleichendes ADR-Zugangsprofil zwischen **CBPR2 Art. 10 Abs. 1 & 3** und
+    **PSD2 Art. 102 Abs. 1 i. V. m. Art. 61 Abs. 2–3 und Art. 107 Abs. 1**. -/
+structure AdrVergleichCbpr2VsPsd2 where
+  /-- CBPR2 Art. 10 Abs. 1 & 3: ADR-Zugang für CBPR2-Streitigkeit mit eigenem ZDL. -/
+  cbpr2Art10AdrZugang : Ergebnis
+  /-- PSD2 Art. 102 Abs. 1 i. V. m. Art. 61 Abs. 2–3: ADR-Zugang für Titel-III/IV-Streitigkeit
+      mit einem ZDL. -/
+  psd2Art102AdrZugang : Ergebnis
+  /-- Live-Prüfung aus `EuLawLean.PSD2`: Beide nationalen Öffnungsklauseln (Art. 61 Abs. 2 und 3)
+      stehen im Vollharmonisierungs-Ausnahmekatalog des Art. 107 Abs. 1 PSD2. -/
+  psd2Art61OptionenInArt107Liste : Bool
+deriving DecidableEq, Repr
+
+/-- **Materielle ADR-Brücke Art. 10 CBPR2 × Art. 102 i. V. m. Art. 61 Abs. 2–3 PSD2:**
+    Bewertet auf beiden Seiten die tatsächlichen materiellen Voraussetzungen (Streitgegenstand,
+    ZDL-Gegnervoraussetzung, Nutzerstatus, nationale Beschränkungs- bzw. Gleichstellungsoptionen
+    sowie zeitliche Geltung) statt bloßer Zitat-Metadaten!
+    Zeigt insbesondere:
+    * Gegenüber einem unabhängigen Nicht-ZDL-DCC-Anbieter (`streitgegnerIstZdlDesNutzers = false`)
+      greift weder Art. 10 CBPR2 noch Art. 102 PSD2 (`.nein` / `.nein`).
+    * Bei einem **Kleinstunternehmen** im Streit mit seinem ZDL schützt Art. 10 Abs. 3 CBPR2
+      zwingend (`.ja`), während Art. 61 Abs. 2 PSD2 ohne nationale Gleichstellung nach Art. 61
+      Abs. 3 PSD2 den PSD2-ADR-Zugang ausschließen kann (`.nein`). -/
+def adrBrueckeCbpr2VsPsd2Art102 (datum : DatumZahl) (nutzer : NutzerStatusArt2)
+    (streitigkeitAusCbpr2 : Bool)
+    (streitigkeitAusPsd2TitelIIIoderIV : Bool)
+    (streitgegnerIstZdlDesNutzers : Bool)
+    (msBeschraenktCbpr2AdrArt10Abs3 : Option Bool)
+    (msSchliesstNichtVerbraucherAusPsd2Art61Abs2 : Option Bool)
+    (msGleichstellungKleinstPsd2Art61Abs3 : Option Bool) : AdrVergleichCbpr2VsPsd2 :=
+  { cbpr2Art10AdrZugang :=
+      adrZugangAnspruchArt10 nutzer streitigkeitAusCbpr2 streitgegnerIstZdlDesNutzers
+        msBeschraenktCbpr2AdrArt10Abs3
+  , psd2Art102AdrZugang :=
+      psd2Art102AdrZugang datum nutzer streitigkeitAusPsd2TitelIIIoderIV
+        streitgegnerIstZdlDesNutzers
+        msSchliesstNichtVerbraucherAusPsd2Art61Abs2
+        msGleichstellungKleinstPsd2Art61Abs3
+  , psd2Art61OptionenInArt107Liste :=
+      EuLawLean.PSD2.inArt107Abs1Vorbehaltsliste .art61Abs2_adrNichtVerbraucher &&
+      EuLawLean.PSD2.inArt107Abs1Vorbehaltsliste .art61Abs3_kleinstunternehmenTitelIV }
 
 /-! ## Live-Cross-Act-Brücke 3: CBPR2 Art. 3 × `EuLawLean.Zahlungskonten` (PAD Art. 15–16 & Art. 18) -/
 
@@ -382,10 +510,17 @@ deriving DecidableEq, Repr
     (Nr. (31) ist die Reifenkennzeichnungs-VO (EG) Nr. 1222/2009!). -/
 def cbpr2AnhangINummerVerbandsklagen : Nat := 30
 
-/-- Live-Prüfung der Verbandsklage-Eröffnung für Verstöße gegen **VO (EU) 2021/1230** (sowohl
-    Art. 3 Entgeltgleichheit als auch Art. 4–5 Währungsumrechnungstransparenz über die gesetzliche
-    Verweisumleitung des **Art. 15 UAbs. 2 CBPR2** und Anhang II auf Anhang I **Nr. (30)** RL (EU)
-    2020/1828!), kombiniert mit dem Live-Zeitregime nach `Verbandsklagen.bestimmeRegimeArt22`. -/
+/-- Live-Prüfung der unionsrechtlichen Verbandsklage-Eröffnung nach Anhang I für Verstöße gegen
+    **VO (EU) 2021/1230** (sowohl Art. 3 Entgeltgleichheit als auch Art. 4–5
+    Währungsumrechnungstransparenz über die gesetzliche Verweisumleitung des **Art. 15 UAbs. 2
+    CBPR2** und Anhang II auf Anhang I **Nr. (30)** RL (EU) 2020/1828), kombiniert mit dem
+    Live-Zeitregime nach `Verbandsklagen.bestimmeRegimeArt22`:
+    * **Neues Regime ab 25. Juni 2023 (`20230625`, `.neuesRegimeRL2020_1828`):** Anhang I Nr. (30)
+      RL (EU) 2020/1828 eröffnet den unionsrechtlichen Anwendungsbereich (`normInAnhangI := true`).
+    * **Altes Regime bis 24. Juni 2023 (`≤ 20230624`, `.altesRegimeRL2009_22`):** Anhang I der
+      RL 2009/22/EG führte **weder** die VO (EG) Nr. 924/2009 **noch** die VO (EU) 2021/1230 auf
+      (`normInAnhangI := false` → unionsrechtlich `.nein`; weitergehendes nationales Recht bleibt
+      gesondert zu beurteilen!). -/
 def cbpr2VerbandsklagePruefung (klageErhebungsDatum : DatumZahl)
     (unternehmerVerstoss : Option Bool)
     (betroffenePerson : EuLawLean.Verbandsklagen.VerbraucherLageArt3Nr1)
@@ -393,10 +528,14 @@ def cbpr2VerbandsklagePruefung (klageErhebungsDatum : DatumZahl)
     (zeitstatus : EuLawLean.Verbandsklagen.VerstossZeitstatus) :
     EuLawLean.Verbandsklagen.AnwendbaresVerbandsklagenRegime × Ergebnis :=
   let regime := EuLawLean.Verbandsklagen.bestimmeRegimeArt22 klageErhebungsDatum
+  let inAnhangIDesRegimes : Bool :=
+    match regime with
+    | .neuesRegimeRL2020_1828 => true  -- Anhang I Nr. (30) RL (EU) 2020/1828 via Art. 15 UAbs. 2 CBPR2
+    | .altesRegimeRL2009_22 => false   -- Anhang I RL 2009/22/EG listete weder VO (EG) Nr. 924/2009 noch CBPR2
   let verbraucherOk := EuLawLean.Verbandsklagen.istVerbraucherArt3Nr1 betroffenePerson
   let lage : EuLawLean.Verbandsklagen.AnwendungsbereichLageArt2 :=
     { verstossDurchUnternehmer := unternehmerVerstoss
-    , normInAnhangI := true -- Anhang I Nr. (30) RL (EU) 2020/1828 via Art. 15 UAbs. 2 CBPR2
+    , normInAnhangI := inAnhangIDesRegimes
     , kollektivinteressenVerbraucherBetroffenOderBedroht := kollektivinteressenBetroffen
     , zeitstatus := zeitstatus
     , nationaleAusdehnungErwG18 := false }
@@ -404,21 +543,25 @@ def cbpr2VerbandsklagePruefung (klageErhebungsDatum : DatumZahl)
 
 /-! ## Beweise: Art. 8–12 und fünf Live-Cross-Act-Theoreme -/
 
-/-- Art. 8–12 CBPR2: Beschwerderecht (ZDN und Verbände), ADR-Beschränkungsoption (Art. 10 Abs. 3:
-    Verbraucher & Kleinstunternehmen geschützt vs. sonstige Unternehmen), grenzüberschreitende
-    Zusammenarbeit (Art. 11) und ehrlich `.offen` bei ungeklärter Sanktions-Verhältnismäßigkeit
-    (Art. 12). -/
+/-- Art. 9 Abs. 1, Art. 10 Abs. 1 & 3, Art. 11 und Art. 12 Satz 2 CBPR2:
+    Beschwerderecht (ZDN und Verbände wegen mutmaßlicher ZDL-Verstöße), ADR-Zugang einschließlich
+    Streitgegner-Voraussetzung (`Art. 10 Abs. 1`: nur gegen eigene ZDL, **nicht** gegen unabhängige
+    Nicht-ZDL-DCC-Anbieter!) und nationaler Beschränkungsoption (`Art. 10 Abs. 3`),
+    grenzüberschreitende Zusammenarbeit (`Art. 11`) sowie dreiwertige Sanktionskriterien (`Art. 12`). -/
 theorem art8_bis_art12_durchsetzung :
     beschwerdeBerechtigtArt9Abs1 (.zahlungsdienstnutzer .sonstigerUnternehmer) true = true ∧
     beschwerdeBerechtigtArt9Abs1 .andereInteressiertePartei true = true ∧
     beschwerdeBerechtigtArt9Abs1 .andereInteressiertePartei false = false ∧
-    -- Art. 10 Abs. 3: Bei nationaler Beschränkung (`some true`) sind Verbraucher & Kleinstunternehmen
-    -- erfasst, sonstige Unternehmen hingegen ausgeschlossen; bei `none` ehrlich `.offen`:
-    adrZugangAnspruchArt10 .verbraucher true (some true) = .ja ∧
-    adrZugangAnspruchArt10 .kleinstunternehmen true (some true) = .ja ∧
-    adrZugangAnspruchArt10 .sonstigerUnternehmer true (some true) = .nein ∧
-    adrZugangAnspruchArt10 .sonstigerUnternehmer true (some false) = .ja ∧
-    adrZugangAnspruchArt10 .sonstigerUnternehmer true none = .offen ∧
+    -- Art. 10 Abs. 1 & 3: Bei ZDL-Gegner (`true`) und nationaler Beschränkung (`some true`) sind
+    -- Verbraucher & Kleinstunternehmen erfasst, sonstige Unternehmen ausgeschlossen; bei `none`
+    -- ehrlich `.offen`; bei unabhängigem Nicht-ZDL-DCC-Anbieter (`false`) stets `.nein`!
+    adrZugangAnspruchArt10 .verbraucher true true (some true) = .ja ∧
+    adrZugangAnspruchArt10 .kleinstunternehmen true true (some true) = .ja ∧
+    adrZugangAnspruchArt10 .sonstigerUnternehmer true true (some true) = .nein ∧
+    adrZugangAnspruchArt10 .sonstigerUnternehmer true true (some false) = .ja ∧
+    adrZugangAnspruchArt10 .sonstigerUnternehmer true true none = .offen ∧
+    adrZugangAnspruchArt10 .verbraucher true false (some false) = .nein ∧
+    adrZugangAnspruchArt10 .kleinstunternehmen true false (some false) = .nein ∧
     -- Art. 11: Grenzüberschreitende Zusammenarbeit nur bei verschiedenen Mitgliedstaaten:
     grenzueberschreitendeZusammenarbeitPflichtArt11 true .DE .PL = true ∧
     grenzueberschreitendeZusammenarbeitPflichtArt11 true .DE .DE = false ∧
@@ -429,23 +572,26 @@ theorem art8_bis_art12_durchsetzung :
   decide
 
 /-- **Live-Cross-Act-Satz 1 (CBPR2 Art. 3 Abs. 1 & 5 × `EuLawLean.SEPA` Art. 5b Abs. 1–3):**
-    Szenario Nicht-Euro-Mitgliedstaat (Polen → Deutschland): Standard-Euro-Überweisung = `50` Cent,
-    inländische Echtzeitüberweisung in PLN = `200` Cent.
-    1. **Vor dem Nicht-Euro-Stichtag (`20270108`):** `SEPA.entgeltVerstossArt5bAbs1` ist noch
-       nicht aktiv (`.nein` selbst bei `200` Cent); daher ist Art. 3 Abs. 5 CBPR2 noch **nicht**
-       aktiv (`.nein`) — `200` Cent ist unter beiden Normen zulässig, `50` Cent verstößt unter
-       strenger Wortlautlesart gegen Art. 3 Abs. 1 CBPR2 (`.ja`)!
-    2. **Ab dem Nicht-Euro-Stichtag (`20270109`):** `SEPA.entgeltVerstossArt5bAbs1` verbietet
-       `200` Cent (`.ja`) und erzwingt `≤ 50` Cent — genau dadurch aktiviert sich **Art. 3 Abs. 5
-       CBPR2** (`.ja`), sodass `50` Cent kollisionsfrei sowohl SEPA Art. 5b Abs. 1 (`.nein`) als
-       auch CBPR2 Art. 3 (`.nein`) einhält!
+    Alle Entgelte werden ausdrücklich in der gemeinsamen Einheit **`Eurocent`** verglichen!
+    1. **Normkollision (Standard-Euro `⟨50⟩`, umgerechnete Inlands-Echtzeitüberweisung `⟨200⟩`):**
+       - Am `20270108` (vor Nicht-Euro-Stichtag): `SEPA.entgeltVerstossArt5bAbs1` noch nicht aktiv
+         (`.nein` selbst bei `⟨200⟩`); daher Art. 3 Abs. 5 CBPR2 noch `.nein` — `⟨200⟩` zulässig,
+         `⟨50⟩` verstößt unter strenger Wortlautlesart gegen Art. 3 Abs. 1 CBPR2 (`.ja`).
+       - Am `20270109` (ab Nicht-Euro-Stichtag): SEPA Art. 5b verbietet `⟨200⟩` (`.ja`) und
+         erzwingt `≤ ⟨50⟩` — dadurch aktiviert sich **Art. 3 Abs. 5 CBPR2** (`.ja`), sodass `⟨50⟩`
+         sowohl SEPA Art. 5b (`.nein`) als auch CBPR2 Art. 3 (`.nein`) einhält.
+    2. **Gegenbeispiel Währungsumrechnung in gemeinsame Einheit (`10 PLN` = `1_000` Grosz bei
+       `4 PLN/EUR` = `⟨250⟩` Eurocent vs. `3,00 EUR` = `⟨300⟩` Eurocent Standard- & Echtzeit-Euro):**
+       Nach Umrechnung in `Eurocent` (`250 < 300`) zwingt SEPA Art. 5b hier **nicht** zu einem
+       niedrigeren Entgelt (`cbpr2Art3Abs5Aktiv = .nein`!), sodass `⟨300⟩` gegen CBPR2 Art. 3 Abs. 1
+       verstößt (`.ja`), während `⟨250⟩` beide Normen einhält (`.nein` / `.nein`)!
     3. **Art. 5b Abs. 2 SEPA-VO (VoP-Unentgeltlichkeit):** Beidseitige Kante `0` vs. `1` Cent ab
        `20270109` im Nicht-Euro-Mitgliedstaat (`20250109` im Euro-Mitgliedstaat). -/
 theorem cross_act_cbpr2_vs_sepa_art5b :
-    let vorStichtag200 := pruefeKollisionCbpr2VsSepaArt5b 20270108 200 50 200
-    let vorStichtag50 := pruefeKollisionCbpr2VsSepaArt5b 20270108 50 50 200
-    let abStichtag200 := pruefeKollisionCbpr2VsSepaArt5b 20270109 200 50 200
-    let abStichtag50 := pruefeKollisionCbpr2VsSepaArt5b 20270109 50 50 200
+    let vorStichtag200 := pruefeKollisionCbpr2VsSepaArt5b 20270108 ⟨200⟩ ⟨50⟩ ⟨200⟩
+    let vorStichtag50 := pruefeKollisionCbpr2VsSepaArt5b 20270108 ⟨50⟩ ⟨50⟩ ⟨200⟩
+    let abStichtag200 := pruefeKollisionCbpr2VsSepaArt5b 20270109 ⟨200⟩ ⟨50⟩ ⟨200⟩
+    let abStichtag50 := pruefeKollisionCbpr2VsSepaArt5b 20270109 ⟨50⟩ ⟨50⟩ ⟨200⟩
     -- 1. Am 8. 1. 2027 (vor Nicht-Euro-Stichtag):
     vorStichtag200.sepaArt5bVerstoss = .nein ∧
     vorStichtag200.cbpr2Art3Abs5Aktiv = .nein ∧
@@ -456,6 +602,17 @@ theorem cross_act_cbpr2_vs_sepa_art5b :
     abStichtag50.sepaArt5bVerstoss = .nein ∧
     abStichtag50.cbpr2Art3Abs5Aktiv = .ja ∧
     abStichtag50.cbpr2Art3StrengVerstoss = .nein ∧
+    -- 2b. Gemeinsame Einheit Eurocent: 10 PLN (= 1_000 Grosz) bei 4 PLN/EUR = 250 EUR-Cent vs.
+    --     300 EUR-Cent Standard- & Echtzeit-Euro -> KEIN SEPA-Zwang (Art. 3 Abs. 5 = .nein)!
+    rechneInlandsentgeltInEurocent 1_000 4 1 = some ⟨250⟩ ∧
+    let pln10Umgerechnet300 := pruefeKollisionCbpr2VsSepaArt5b 20270109 ⟨300⟩ ⟨300⟩ ⟨250⟩
+    let pln10Umgerechnet250 := pruefeKollisionCbpr2VsSepaArt5b 20270109 ⟨250⟩ ⟨300⟩ ⟨250⟩
+    pln10Umgerechnet300.sepaArt5bVerstoss = .nein ∧
+    pln10Umgerechnet300.cbpr2Art3Abs5Aktiv = .nein ∧
+    pln10Umgerechnet300.cbpr2Art3StrengVerstoss = .ja ∧
+    pln10Umgerechnet250.sepaArt5bVerstoss = .nein ∧
+    pln10Umgerechnet250.cbpr2Art3Abs5Aktiv = .nein ∧
+    pln10Umgerechnet250.cbpr2Art3StrengVerstoss = .nein ∧
     -- 3. Art. 5b Abs. 2 SEPA-VO (VoP-Unentgeltlichkeit im Euro- und Nicht-Euro-MS):
     EuLawLean.SEPA.vopEntgeltVerstossArt5bAbs2 .euroMitgliedstaat 20250109 0 = false ∧
     EuLawLean.SEPA.vopEntgeltVerstossArt5bAbs2 .euroMitgliedstaat 20250109 1 = true ∧
@@ -475,8 +632,14 @@ theorem cross_act_cbpr2_vs_sepa_art5b :
        - Bei einem **Kleinstunternehmen** mit nationaler Gleichstellung nach Art. 38 Abs. 2 PSD2
          (`some true`) sperrt PSD2 das Opt-out (`.nein`), während CBPR2 Art. 4 Abs. 6 UAbs. 3
          Abs. 5–6 weiterhin abdingbar lässt (`.ja`)!
-    3. **Veralteter PSD1-Verweis in Art. 3 Abs. 3 Satz 3 CBPR2:** Schaltet am PSD2-Stichtag
-       `20180112` vs. `20180113` über Art. 114 PSD2 auf Art. 109 PSD2 um. -/
+    3. **Historischer PSD1-Verweis in Art. 3 Abs. 3 Satz 3 CBPR2 (ohne Anhang-II-Nachfolgenorm):**
+       Schaltet am PSD2-Aufhebungsstichtag `20180112` vs. `20180113` von `.aktivArt85Abs1Psd1` auf
+       `.aufgehobenOhneAnhangIINachfolgenormInPsd2` um (Art. 109 PSD2 entspricht Art. 88 PSD1!).
+    4. **Materielle ADR-Brücke Art. 10 CBPR2 × Art. 102 i. V. m. Art. 61 Abs. 2–3 PSD2:**
+       - Verbraucher vs. eigener ZDL: beidseitig `.ja`.
+       - Kleinstunternehmen vs. eigener ZDL bei Nicht-Verbraucher-Ausschluss ohne Art.-61-Abs.-3-
+         Gleichstellung: CBPR2 `.ja`, PSD2 `.nein` (mit Gleichstellung beidseitig `.ja`).
+       - Unabhängiger Nicht-ZDL-DCC-Anbieter als Streitgegner: beidseitig `.nein`! -/
 theorem cross_act_cbpr2_vs_psd2 :
     -- 1. Unabhängiger Geldautomat (Art. 3 Buchst. o PSD2) × CBPR2 Art. 4 (PLN vs. USD):
     unabhaengigerAtmDoppelpflicht (.sonstigeEuLandeswaehrung .PL "PLN") false = (true, true) ∧
@@ -494,14 +657,32 @@ theorem cross_act_cbpr2_vs_psd2 :
     kleinstVergleich.cbpr2Art4Abs5Und6Abdingbar = .ja ∧
     verbraucherVergleich.psd2TitelIIIAbdingbar = .nein ∧
     verbraucherVergleich.cbpr2Art4Abs5Und6Abdingbar = .nein ∧
-    -- 3. Umleitung des veralteten PSD1-Verweises in Art. 3 Abs. 3 Satz 3 CBPR2:
-    zielnormArt3Abs3Psd1Verweis 20180112 = "Art. 85 Abs. 1 RL 2007/64/EG (PSD1)" ∧
-    zielnormArt3Abs3Psd1Verweis 20180113 =
-      "Art. 109 RL (EU) 2015/2366 (PSD2, Zahlungsverkehrsausschuss via Art. 114 Umleitung)" ∧
-    -- 4. ADR-Brücke Art. 10 CBPR2 × Art. 102 PSD2:
-    adrBrueckeCbpr2VsPsd2Art102 .verbraucher (some true) = (.ja, true) ∧
-    adrBrueckeCbpr2VsPsd2Art102 .kleinstunternehmen (some true) = (.ja, true) ∧
-    adrBrueckeCbpr2VsPsd2Art102 .sonstigerUnternehmer (some true) = (.nein, true) := by
+    -- 3. Historischer PSD1-Verweis in Art. 3 Abs. 3 Satz 3 CBPR2 (ohne Anhang-II-Nachfolgenorm):
+    zielnormArt3Abs3Psd1Verweis 20180112 = .aktivArt85Abs1Psd1 ∧
+    zielnormArt3Abs3Psd1Verweis 20180113 = .aufgehobenOhneAnhangIINachfolgenormInPsd2 ∧
+    -- 4. Materielle ADR-Brücke Art. 10 CBPR2 × Art. 102 i. V. m. Art. 61 Abs. 2–3 PSD2:
+    let adrVerbraucherZdl :=
+      adrBrueckeCbpr2VsPsd2Art102 20260101 .verbraucher true true true
+        (some true) (some true) (some false)
+    let adrKleinstOhnePsd2Gleichstellung :=
+      adrBrueckeCbpr2VsPsd2Art102 20260101 .kleinstunternehmen true true true
+        (some true) (some true) (some false)
+    let adrKleinstMitPsd2Gleichstellung :=
+      adrBrueckeCbpr2VsPsd2Art102 20260101 .kleinstunternehmen true true true
+        (some true) (some true) (some true)
+    let adrUnternehmerBeschraenkt :=
+      adrBrueckeCbpr2VsPsd2Art102 20260101 .sonstigerUnternehmer true true true
+        (some true) (some true) (some false)
+    let adrGegenUnabhaengigenDcc :=
+      adrBrueckeCbpr2VsPsd2Art102 20260101 .verbraucher true true false
+        (some false) (some false) (some true)
+    adrVerbraucherZdl = ⟨.ja, .ja, true⟩ ∧
+    adrKleinstOhnePsd2Gleichstellung = ⟨.ja, .nein, true⟩ ∧
+    adrKleinstMitPsd2Gleichstellung = ⟨.ja, .ja, true⟩ ∧
+    adrUnternehmerBeschraenkt = ⟨.nein, .nein, true⟩ ∧
+    adrGegenUnabhaengigenDcc = ⟨.nein, .nein, true⟩ ∧
+    psd2Art102AdrZugang 20180112 .verbraucher true true (some false) (some false) = .nein ∧
+    psd2Art102AdrZugang 20180113 .verbraucher true true (some false) (some false) = .ja := by
   decide
 
 /-- **Live-Cross-Act-Satz 3 (CBPR2 Art. 3 × `EuLawLean.Zahlungskonten` PAD Art. 15–16 & Art. 18):**
@@ -662,12 +843,17 @@ theorem cross_act_cbpr2_vs_geoblocking :
        leitet Art. 15 UAbs. 2 CBPR2 sowohl Art. 3 (Entgeltgleichheit) als auch Art. 3a → **Art. 4**
        und Art. 3b → **Art. 5** (Währungsumrechnungstransparenz) vollständig auf die VO (EU)
        2021/1230 um!
-    2. **Live-Stichtagskante `20230624` vs. `20230625`** über `Verbandsklagen.bestimmeRegimeArt22`.
-    3. **Durchsetzungsasymmetrie Verbraucher vs. Kleinstunternehmen:** Für Verbraucher greifen
-       sowohl ADR (Art. 10 CBPR2) als auch die unionsrechtliche Verbandsklage (`.ja`, selbst bei
-       vor Klageerhebung eingestellten Verstößen); für **Kleinstunternehmen** (juristische Person)
-       greift zwar ADR nach Art. 10 Abs. 3 CBPR2 (`.ja`), aber **keine** unionsrechtliche
-       Verbandsklage nach Art. 3 Nr. 1 RL (EU) 2020/1828 (`.nein`)! -/
+    2. **Live-Stichtagskante `20230624` vs. `20230625`** über `Verbandsklagen.bestimmeRegimeArt22`:
+       Anhang I der Vorgänger-RL 2009/22/EG listete weder VO (EG) Nr. 924/2009 noch CBPR2, sodass
+       am `20230624` im Altregime unionsrechtlich **`.nein`** gilt; erst ab dem **`25. Juni 2023`**
+       (`20230625`) eröffnet Anhang I Nr. (30) RL (EU) 2020/1828 das Unions-Verbandsklagenregime
+       (`.ja`, auch für vor Klageerhebung eingestellte Verstöße)!
+    3. **Durchsetzungsasymmetrie Verbraucher vs. Kleinstunternehmen (und Nicht-ZDL-DCC):**
+       - Für **Kleinstunternehmen** im Streit mit ihrem **ZDL** greift ADR nach Art. 10 Abs. 3
+         CBPR2 (`.ja`), aber keine unionsrechtliche Verbandsklage nach Art. 3 Nr. 1 RL (EU)
+         2020/1828 (`.nein`).
+       - Im Streit mit einem unabhängigen **Nicht-ZDL-DCC-Anbieter** greift für ein
+         Kleinstunternehmen weder Art. 10 CBPR2 (`.nein`) noch die Unions-Verbandsklage (`.nein`)! -/
 theorem cross_act_cbpr2_vs_verbandsklagen :
     let verbraucher : EuLawLean.Verbandsklagen.VerbraucherLageArt3Nr1 := ⟨true, some true⟩
     let kleinstGmbH : EuLawLean.Verbandsklagen.VerbraucherLageArt3Nr1 := ⟨false, some false⟩
@@ -676,15 +862,17 @@ theorem cross_act_cbpr2_vs_verbandsklagen :
     zielnormVerweisAufVo924Art15 .art3_1 20210819 = some "Art. 3 Abs. 1 VO (EU) 2021/1230" ∧
     zielnormVerweisAufVo924Art15 .art3a 20210819 = some "Art. 4 VO (EU) 2021/1230" ∧
     zielnormVerweisAufVo924Art15 .art3b 20210819 = some "Art. 5 VO (EU) 2021/1230" ∧
-    -- 2. Live-Stichtagskante Art. 22 Verbandsklagen-RL (`20230624` vs. `20230625`):
+    -- 2. Live-Stichtagskante Art. 22 Verbandsklagen-RL (`20230624` `.nein` vs. `20230625` `.ja`):
     cbpr2VerbandsklagePruefung 20230624 (some true) verbraucher (some true) .fortdauernd =
-      (.altesRegimeRL2009_22, .ja) ∧
+      (.altesRegimeRL2009_22, .nein) ∧
     cbpr2VerbandsklagePruefung 20230625 (some true) verbraucher (some true) .fortdauernd =
       (.neuesRegimeRL2020_1828, .ja) ∧
     cbpr2VerbandsklagePruefung 20260101 (some true) verbraucher (some true)
       .vorKlageerhebungEingestellt = (.neuesRegimeRL2020_1828, .ja) ∧
-    -- 3. Durchsetzungsasymmetrie Kleinstunternehmen (ADR `.ja`, Verbandsklage `.nein`):
-    adrZugangAnspruchArt10 .kleinstunternehmen true (some true) = .ja ∧
+    -- 3. Durchsetzungsasymmetrie Kleinstunternehmen (gegen ZDL: ADR `.ja`, Verbandsklage `.nein`;
+    --    gegen unabhängigen Nicht-ZDL-DCC-Anbieter: beides `.nein`!):
+    adrZugangAnspruchArt10 .kleinstunternehmen true true (some true) = .ja ∧
+    adrZugangAnspruchArt10 .kleinstunternehmen true false (some true) = .nein ∧
     cbpr2VerbandsklagePruefung 20260101 (some true) kleinstGmbH (some true) .fortdauernd =
       (.neuesRegimeRL2020_1828, .nein) ∧
     -- 4. Ungeklärte Kollektivinteressen bleiben ehrlich `.offen`:

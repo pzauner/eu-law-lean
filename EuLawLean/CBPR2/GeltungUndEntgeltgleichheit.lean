@@ -17,11 +17,13 @@ Quellen-, Sprach- und Verweisbefunde (`02021R1230-20240408` / `32021R1230` im Ab
   es keine Berichtigungen (`R(01)` ff.) in irgendeiner Amtssprache; einziger Änderungsrechtsakt ist
   **VO (EU) 2024/886** (Art. 2, wirksam ab 8. 4. 2024 → konsolidierte Fassung `02021R1230-20240408`).
 * **Veralteter Verweis auf die aufgehobene PSD1 (`RL 2007/64/EG`) in Art. 3 Abs. 3 Satz 3 und
-  ErwG 6:** Trotz Kodifizierung im Juli 2021 verweist Art. 3 Abs. 3 Satz 3 (DE/EN/FR übereinstimmend)
-  weiterhin auf den gemäß „Artikel 85 Absatz 1 der Richtlinie 2007/64/EG“ eingesetzten
-  Zahlungsverkehrsausschuss, obwohl die RL 2007/64/EG bereits zum 13. 1. 2018 durch **Art. 114
-  RL (EU) 2015/2366 (PSD2)** aufgehoben und gemäß Anhang II PSD2 auf **Art. 109 PSD2** umgeleitet
-  wurde (rechtlich aufgefangen).
+  ErwG 6 (ohne Anhang-II-Nachfolgenorm in der PSD2):** Trotz Kodifizierung im Juli 2021 verweist
+  Art. 3 Abs. 3 Satz 3 (DE/EN/FR übereinstimmend) weiterhin auf den gemäß „Artikel 85 Absatz 1 der
+  Richtlinie 2007/64/EG“ eingesetzten Zahlungsverkehrsausschuss, obwohl die RL 2007/64/EG bereits
+  zum 13. 1. 2018 durch **Art. 114 RL (EU) 2015/2366 (PSD2)** aufgehoben wurde. **Anhang II PSD2
+  enthält für Art. 85 Abs. 1 PSD1 keinen Eintrag** (Art. 109 PSD2 regelt Übergangsbestimmungen für
+  Zahlungsinstitute entsprechend Art. 88 PSD1); die Kommission führt den Zahlungsverkehrsausschuss
+  auf seiner historischen Errichtungsgrundlage fort.
 * **Normkollision Art. 3 Abs. 1 CBPR2 vs. Art. 5b Abs. 1 SEPA-VO — aufgelöst durch Art. 3 Abs. 5
   (VO (EU) 2024/886):** Da Art. 3 Abs. 1 dem Wortlaut nach **gleiche** Entgelte („die gleichen
   Entgelte“ / EN „the same as“ / FR „identiques“) vorschreibt, hätte eine teurere inländische
@@ -70,16 +72,27 @@ Modelliert:
   — ehrlich über `Option Bool → .offen`), Währungsumrechnungsausnahme (Abs. 4) sowie die durch
   VO (EU) 2024/886 ab `20240408` eingefügte Nicht-Euro-MS-Echtzeitüberweisungs-Ausnahme (Abs. 5).
 * **Art. 13:** Opt-in-Notifizierung eines Nicht-Euro-Mitgliedstaats mit exakter **14-Tage-Frist**
-  nach Veröffentlichung im Amtsblatt (zweiseitige Kante `13` vs. `14` Tage; praktischer Hauptfall:
-  Schweden / SEK aus der Vorgänger-Notifizierung unter VO (EG) Nr. 2560/2001 bzw. 924/2009).
+  nach Veröffentlichung im Amtsblatt (zweiseitige Kante `13` vs. `14` Tage; praktische Hauptfälle:
+  **Schweden / SEK** — schwedisches Gesetz SFS 2002:598 § 1 aus der Vorgänger-Notifizierung unter
+  VO (EG) Nr. 2560/2001 bzw. 924/2009 — sowie **Rumänien / RON** — Amtsblattmitteilung
+  `52011XC0715(01)`, bestätigt durch Art. 3 Abs. 1 der rumänischen Regierungsentscheidung
+  Nr. 936/2022).
 * **Art. 15–16 & Anhang I–II:** Aufhebung der VO (EG) Nr. 924/2009 zum **19. 8. 2021** (`20210818`
   vs. `20210819`) und gesetzliche Verweisumleitung nach der Entsprechungstabelle in Anhang II.
 
 Nicht modelliert:
 * Einzelne nationale Leitlinien der zuständigen Behörden zur Bestimmung „entsprechender
   Inlandszahlungen“ nach Art. 3 Abs. 3 Satz 2 (als `Option Bool` offen gehalten).
-* EWR-Übernahmeverfahren (Text von Bedeutung für den EWR — Island, Liechtenstein, Norwegen sind
-  über `Staat.drittstaat` außerhalb der 27 EU-Mitgliedstaaten abgebildet).
+* **EWR-Geltung (Modellgrenze EU-27):** Das Modul bildet ausdrücklich nur den unionsrechtlichen
+  **EU-27-Geltungsbereich** ab; Island, Liechtenstein und Norwegen werden als `Staat.drittstaat`
+  außerhalb der 27 EU-Mitgliedstaaten geführt, sodass ein `false` für einen EWR-EFTA-Staat (z. B.
+  Norwegen) ausschließlich diese Modellgrenze ausdrückt und keine materielle Verneinung der
+  EWR-Geltung darstellt. Im EWR wurde die Grundverordnung VO (EU) 2021/1230 durch den
+  **EWR-Beschluss Nr. 170/2024** (ABl. L, 2024/2537) mit gestaffelter Geltung übernommen:
+  Grundverordnung seit **1. August 2025** (`20250801`), **Art. 4 Abs. 1–4 und Art. 5** für die
+  EFTA-Staaten seit **1. August 2026** (`20260801`), **Art. 4 Abs. 5–6** ab **1. August 2027**
+  (`20270801`), jeweils mit angepasstem Währungsbegriff; die Änderungsverordnung **VO (EU) 2024/886**
+  wird von der EFTA gesondert geprüft („under scrutiny“).
 -/
 
 namespace EuLawLean.CBPR2
@@ -279,13 +292,17 @@ def anhangII_auszug : Zitat := zitat "02021R1230-20240408" "Anhang II"
 
 /-! ## Staaten, Währungen und Opt-in nach Art. 13 -/
 
-/-- Ein Staat im Rahmen der CBPR2-VO: einer der 27 EU-Mitgliedstaaten oder ein Drittstaat. -/
+/-- Ein Staat im Rahmen des EU-27-Zuschnitts dieses CBPR2-Modells: einer der 27 EU-Mitgliedstaaten
+    oder ein Drittstaat (einschl. EWR-EFTA-Staaten IS/LI/NO — Modellgrenze EU-27; zur EWR-Geltung
+    nach EWR-Beschluss Nr. 170/2024 ab 1. 8. 2025 / 1. 8. 2026 / 1. 8. 2027 siehe Modulübersicht). -/
 inductive Staat where
   | mitgliedstaat (m : Mitgliedstaat)
   | drittstaat (code : String)
 deriving DecidableEq, Repr
 
-/-- Liegt der Staat innerhalb der Europäischen Union? -/
+/-- Liegt der Staat innerhalb der 27 EU-Mitgliedstaaten (EU-27-Modellbereich; `false` für einen
+    EWR-EFTA-Staat wie Norwegen bezeichnet diese Modellgrenze, nicht die EWR-Rechtslage nach
+    EWR-Beschluss Nr. 170/2024)? -/
 def Staat.istEU : Staat → Bool
   | .mitgliedstaat _ => true
   | .drittstaat _ => false
@@ -300,15 +317,17 @@ def optInWirksamArt13 (notifiziertUndVeroeffentlicht : Bool)
 inductive Waehrung where
   /-- Euro (Währung des Euro-Währungsgebiets). -/
   | euro
-  /-- Landeswährung eines Nicht-Euro-Mitgliedstaats mit Notifizierung nach Art. 13 (z. B. Schweden
-      / SEK, wirksam ab Tag 14 nach Veröffentlichung im Amtsblatt). -/
+  /-- Landeswährung eines Nicht-Euro-Mitgliedstaats mit Notifizierung nach Art. 13:
+      insbesondere **Schweden / SEK** (schwedisches Gesetz SFS 2002:598 § 1) und **Rumänien / RON**
+      (Amtsblattmitteilung `52011XC0715(01)`, rumänische Regierungsentscheidung Nr. 936/2022 Art. 3
+      Abs. 1), wirksam ab Tag 14 nach Veröffentlichung im Amtsblatt. -/
   | optInEuLandeswaehrung (ms : Mitgliedstaat) (code : String)
       (notifiziertUndVeroeffentlicht : Bool) (tageNachVeroeffentlichung : Nat)
   /-- Landeswährung eines Nicht-Euro-Mitgliedstaats *ohne* Art.-13-Opt-in (z. B. PLN, CZK, HUF,
-      DKK, RON). -/
+      DKK — nicht SEK oder RON!). -/
   | sonstigeEuLandeswaehrung (ms : Mitgliedstaat) (code : String)
   /-- Währung eines Drittstaats (z. B. USD, GBP, CHF — weder von Art. 1 Abs. 2 UAbs. 1 noch von
-      Art. 4–5 nach Art. 1 Abs. 2 UAbs. 2 erfasst!). -/
+      Art. 4–5 nach Art. 1 Abs. 2 UAbs. 2 im EU-27-Modellbereich erfasst). -/
   | drittstaatsWaehrung (code : String)
 deriving DecidableEq, Repr
 
@@ -550,11 +569,18 @@ def art3Abs5AusnahmeGreift (a : EntgeltGleichheitsAnfrageArt3) : Ergebnis :=
     * Währungsumrechnungsentgelt (Art. 3 Abs. 4) → `.nein`.
     * Suspendierung durch Art. 3 Abs. 5 (`art3Abs5AusnahmeGreift = .ja`) → `.nein` (Abs. 1 findet
       keine Anwendung!).
-    * Bei identischen Entgelten (`entgeltGrenz = entgeltInland`) → unter beiden Lesarten `.nein`.
-    * Bei Abweichung (`entgeltGrenz > entgeltInland` unter beiden Lesarten; `entgeltGrenz <
-      entgeltInland` nur unter `.wortlautStrikteGleichheit`): `.ja`, sofern
-      `entsprechendeInlandszahlungBestimmt = some true` (und Abs. 5 nicht `.offen`); `.offen`,
-      sofern die Bestimmung der entsprechenden Inlandszahlung oder Abs. 5 ungeklärt ist. -/
+    * **Vorrangige Klärung des Vergleichsmaßstabs (Art. 3 Abs. 3, ErwG 5):** Bevor aus den
+      Entgeltbeträgen auf Konformität (`.nein`) oder Verstoß (`.ja`) geschlossen wird, muss
+      feststehen, dass die herangezogene Inlandszahlung tatsächlich die *entsprechende
+      Inlandszahlung* ist (`entsprechendeInlandszahlungBestimmt = some true`). Scheidet der
+      vorgelegte Inlandsfall als ungeeigneter Vergleich aus (`some false`) oder ist die Zuordnung
+      ungeklärt (`none`), bleibt das Entgelt der tatsächlich *entsprechenden* Inlandszahlung offen
+      → ehrlich `.offen` (sowohl bei abweichenden als auch bei numerisch gleichen Entgelten!).
+    * Bei geklärter entsprechender Inlandszahlung (`some true`):
+      - Identische Entgelte (`entgeltGrenz = entgeltInland`) bzw. unter `.teleologischHoechstgrenze`
+        `entgeltGrenz ≤ entgeltInland` → `.nein`.
+      - Abweichendes Entgelt → `ergebnisNicht (art3Abs5AusnahmeGreift a)` (`.ja` wenn Abs. 5 nicht
+        greift, `.offen` wenn Abs. 5 ungeklärt ist). -/
 def entgeltGleichheitVerstossArt3 (l : LesartEntgeltgleichheitArt3)
     (a : EntgeltGleichheitsAnfrageArt3) : Ergebnis :=
   if !allgemeinerGeltungsbereichArt1Abs2UAbs1 a.geltung then
@@ -562,18 +588,24 @@ def entgeltGleichheitVerstossArt3 (l : LesartEntgeltgleichheitArt3)
   else if a.entgeltArt == .waehrungsumrechnungsentgelt then
     .nein
   else
-    let entgeltAbweichend : Bool :=
-      match l with
-      | .wortlautStrikteGleichheit =>
-        a.entgeltGrenzueberschreitendCent != a.entgeltEntsprechendeInlandszahlungCent
-      | .teleologischHoechstgrenze =>
-        a.entgeltGrenzueberschreitendCent > a.entgeltEntsprechendeInlandszahlungCent
-    if !entgeltAbweichend then
+    let abs5 := art3Abs5AusnahmeGreift a
+    if abs5 == .ja then
       .nein
     else
-      ergebnisUnd
-        (ergebnisNicht (art3Abs5AusnahmeGreift a))
-        (vonOption a.entsprechendeInlandszahlungBestimmt)
+      match a.entsprechendeInlandszahlungBestimmt with
+      | some true =>
+        let entgeltAbweichend : Bool :=
+          match l with
+          | .wortlautStrikteGleichheit =>
+            a.entgeltGrenzueberschreitendCent != a.entgeltEntsprechendeInlandszahlungCent
+          | .teleologischHoechstgrenze =>
+            a.entgeltGrenzueberschreitendCent > a.entgeltEntsprechendeInlandszahlungCent
+        if !entgeltAbweichend then
+          .nein
+        else
+          ergebnisNicht abs5
+      | some false | none =>
+        .offen
 
 /-! ## Aufhebung der VO (EG) Nr. 924/2009 & Entsprechungstabelle (Art. 15, Anhang I–II) -/
 
@@ -699,11 +731,20 @@ theorem art1_geltungsbereich_trennrichtungen :
         beinhaltetWaehrungsumrechnung := true }
     allgemeinerGeltungsbereichArt1Abs2UAbs1 inlandPlnUmrechnung = false ∧
     transparenzGeltungsbereichArt4Und5 inlandPlnUmrechnung = true ∧
-    -- 3. Opt-in-Währung Schweden (SEK): Tag 13 noch nicht in UAbs. 1, Tag 14 erfasst!
+    -- 3. Opt-in-Währungen Schweden (SEK) und Rumänien (RON): Tag 13 noch nicht in UAbs. 1, Tag 14 erfasst!
     allgemeinerGeltungsbereichArt1Abs2UAbs1
       { basis with waehrung := .optInEuLandeswaehrung .SE "SEK" true 13 } = false ∧
     allgemeinerGeltungsbereichArt1Abs2UAbs1
       { basis with waehrung := .optInEuLandeswaehrung .SE "SEK" true 14 } = true ∧
+    allgemeinerGeltungsbereichArt1Abs2UAbs1
+      { basis with waehrung := .optInEuLandeswaehrung .RO "RON" true 13 } = false ∧
+    allgemeinerGeltungsbereichArt1Abs2UAbs1
+      { basis with waehrung := .optInEuLandeswaehrung .RO "RON" true 14 } = true ∧
+    -- 3b. Tatsächliche Nicht-Opt-in-EU-Währung CZK (grenzüberschreitend): UAbs. 1 false, UAbs. 2 mit Umrechnung true:
+    allgemeinerGeltungsbereichArt1Abs2UAbs1
+      { basis with waehrung := .sonstigeEuLandeswaehrung .CZ "CZK" } = false ∧
+    transparenzGeltungsbereichArt4Und5
+      { basis with waehrung := .sonstigeEuLandeswaehrung .CZ "CZK", beinhaltetWaehrungsumrechnung := true } = true ∧
     -- 4. Drittstaatswährung USD mit Umrechnung: WEDER UAbs. 1 NOCH Art. 4–5 (UAbs. 2)!
     let usdMitUmrechnung : GeltungsAnfrageArt1 :=
       { basis with waehrung := .drittstaatsWaehrung "USD", beinhaltetWaehrungsumrechnung := true }
@@ -761,7 +802,7 @@ theorem art3_abs1_beidseitige_cent_grenze (l : LesartEntgeltgleichheitArt3) (n :
     simp [entgeltGleichheitVerstossArt3, allgemeinerGeltungsbereichArt1Abs2UAbs1,
       cbpr2ZeitlichInKraftArt16, stichtagInkrafttretenCbpr2Art16, istZahlungsdienstleisterArt2Nr5,
       bestimmeZahlungsBezugArt2, Waehrung.imAllgemeinenGeltungsbereichArt1Abs2,
-      art3Abs5AusnahmeGreift, stichtagAenderungVo2024_886, ergebnisUnd, ergebnisNicht, vonOption]
+      art3Abs5AusnahmeGreift, stichtagAenderungVo2024_886, ergebnisNicht]
 
 /-- Beweist:
     1. **Lesartendivergenz bei günstigerer grenzüberschreitender Euro-Zahlung** (`50` Cent vs.
@@ -807,11 +848,31 @@ theorem art3_lesarten_abs4_abs5_und_offen :
         entgeltArt := .waehrungsumrechnungsentgelt
         entgeltGrenzueberschreitendCent := 500
         entgeltEntsprechendeInlandszahlungCent := 0 } = .nein ∧
-    -- 4. Art. 3 Abs. 3: ungeklärte „entsprechende Inlandszahlung“ -> ehrlich `.offen`:
+    -- 4. Art. 3 Abs. 3: ungeklärte (`none`) ODER widerlegte (`some false`) „entsprechende
+    --    Inlandszahlung“ -> ehrlich `.offen` sowohl bei abweichenden (`300` vs. `100`) als auch
+    --    bei numerisch gleichen Entgelten (`100` vs. `100`) unter beiden Lesarten!
     entgeltGleichheitVerstossArt3 .teleologischHoechstgrenze
       { anfrageAb2024 with
         entgeltGrenzueberschreitendCent := 300
-        entgeltEntsprechendeInlandszahlungCent := 50
+        entgeltEntsprechendeInlandszahlungCent := 100
+        entsprechendeInlandszahlungBestimmt := none
+        art5bSepaZwingtZuNiedrigeremEntgelt := some false } = .offen ∧
+    entgeltGleichheitVerstossArt3 .teleologischHoechstgrenze
+      { anfrageAb2024 with
+        entgeltGrenzueberschreitendCent := 300
+        entgeltEntsprechendeInlandszahlungCent := 100
+        entsprechendeInlandszahlungBestimmt := some false
+        art5bSepaZwingtZuNiedrigeremEntgelt := some false } = .offen ∧
+    entgeltGleichheitVerstossArt3 .wortlautStrikteGleichheit
+      { anfrageAb2024 with
+        entgeltGrenzueberschreitendCent := 100
+        entgeltEntsprechendeInlandszahlungCent := 100
+        entsprechendeInlandszahlungBestimmt := some false
+        art5bSepaZwingtZuNiedrigeremEntgelt := some false } = .offen ∧
+    entgeltGleichheitVerstossArt3 .teleologischHoechstgrenze
+      { anfrageAb2024 with
+        entgeltGrenzueberschreitendCent := 100
+        entgeltEntsprechendeInlandszahlungCent := 100
         entsprechendeInlandszahlungBestimmt := none
         art5bSepaZwingtZuNiedrigeremEntgelt := some false } = .offen := by
   decide
