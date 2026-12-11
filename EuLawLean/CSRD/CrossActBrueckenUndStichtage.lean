@@ -151,11 +151,13 @@ structure CsrdCsdddFall where
   /-- Optionaler Art.-40a-Drittlands-Sachverhalt **desselben nach Art. 16 CSDDD geprüften
       Drittlandsunternehmens** (bei `.drittland _`) **bzw. des Drittlandsmutterunternehmens der
       nach Art. 16 CSDDD geprüften EU-Tochter** (bei `.mitgliedstaat _`, bezogen auf deren eigene
-      Pflicht nach Art. 40a Abs. 1 UAbs. 1; `none` liefert bei `.drittland _` bzw. bei
-      `istEuTochterEinesDrittlandsunternehmens ≠ some false` ehrlich `.offen`). -/
+      Pflicht nach Art. 40a Abs. 1 UAbs. 1; ab `stichtagWelle4Drittland` = `20280101` liefert `none`
+      bei `.drittland _` bzw. bei `istEuTochterEinesDrittlandsunternehmens ≠ some false` ehrlich
+      `.offen`; für Geschäftsjahre vor dem `1. Januar 2028` greift vorab bestimmt `.nein`). -/
   csrdDrittlandArt40aFall : Option DrittlandFallArt40a := none
   /-- Maßgeblicher Geschäftsjahresbeginn für die Art.-40a-Prüfung (Standard: `20300101`,
-      nach Anwendungsbeginn Welle 4 ab `20280101` und im Geltungszeitraum der CSDDD Omnibus I). -/
+      nach Anwendungsbeginn Welle 4 ab `20280101` und im Geltungszeitraum der CSDDD Omnibus I;
+      Werte `< 20280101` ergeben nach Art. 5 Abs. 2 UAbs. 2 CSRD bestimmt `.nein`, auch bei `none`). -/
   csrdArt40aStichtag : DatumZahl := 20300101
   csdddGeltungFall : CSDDD.GeltungsFallArt2
   csdddHoldingFall : CSDDD.HoldingBefreiungFallArt2Abs3
@@ -166,8 +168,10 @@ structure CsrdCsdddAbgleich where
   csrdEinzelPflicht : Ergebnis
   csrdKonzernPflicht : Ergebnis
   /-- Akteursbezogene Drittlands-Nachhaltigkeitsberichtspflicht nach Art. 40a RL 2013/34/EU für
-      dasselbe nach Art. 16 CSDDD geprüfte Unternehmen: bei `.drittland _` über
-      `(art40aVerpflichteter ...).berichtspflichtGesamt` (bei `none` ehrlich `.offen`); bei
+      dasselbe nach Art. 16 CSDDD geprüfte Unternehmen: für Geschäftsjahre vor dem `1. Januar 2028`
+      (`csrdArt40aStichtag < stichtagWelle4Drittland`, Art. 5 Abs. 2 UAbs. 2 CSRD) stets `.nein`
+      (unabhängig von ausgelassenen Falldaten); ab `20280101` bei `.drittland _` über
+      `(art40aVerpflichteter ...).berichtspflichtGesamt` (bei `none` ehrlich `.offen`) und bei
       `.mitgliedstaat _` über `istEuTochterEinesDrittlandsunternehmens ∧ tochterVerpflichtet`
       (bei `some false` stets `.nein`, bei qualifizierter EU-Tochter `.ja`, bei nicht
       qualifizierter EU-Tochter auch neben qualifizierter EU-Zweigniederlassung `.nein`, bei
@@ -215,7 +219,10 @@ def csdddArt16Abs2WortlautAusnahme (unterliegtArt19aOder29aOder40a : Ergebnis)
     * Propagiert die berechnete CSDDD-Geltung (`csdddGelt`) sowie den Oberste-Mutter-Status
       zwingend in `CSDDD.holdingBefreiungWirksamArt2Abs3` und
       `CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3` (bei `csdddGelt = .nein` stets `.nein`!).
-    * Ordnet die Art.-40a-Pflicht akteursbezogen über `fall.csdddGeltungFall.gruendungsOrt` zu:
+    * Prüft vorab den Anwendungsbeginn von Art. 40a (`stichtagWelle4Drittland` = `1. Januar 2028`,
+      Art. 5 Abs. 2 UAbs. 2 CSRD): für `csrdArt40aStichtag < 20280101` gilt stets `.nein`, auch bei
+      `csrdDrittlandArt40aFall := none` oder `istEuTochterEinesDrittlandsunternehmens := none`.
+    * Ordnet die Art.-40a-Pflicht ab `20280101` akteursbezogen über `fall.csdddGeltungFall.gruendungsOrt` zu:
       - bei `.drittland _` live über `(art40aVerpflichteter ...).berichtspflichtGesamt` (bei
         `none` ehrlich `.offen`),
       - bei `.mitgliedstaat _` über die Kleene-Konjunktion von
@@ -227,17 +234,19 @@ def brueckeCsrdCsddd (fall : CsrdCsdddFall)
   let csrdEinzel := art19aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdLesartBezugsjahr fall.csrdEinzelFall
   let csrdKonzern := art29aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdKonzernFall fall.csrdLesartBezugsjahr
   let csrdArt40a :=
-    match fall.csdddGeltungFall.gruendungsOrt with
-    | .mitgliedstaat _ =>
-      let tochterPflicht :=
+    if fall.csrdArt40aStichtag < stichtagWelle4Drittland then .nein
+    else
+      match fall.csdddGeltungFall.gruendungsOrt with
+      | .mitgliedstaat _ =>
+        let tochterPflicht :=
+          match fall.csrdDrittlandArt40aFall with
+          | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).tochterVerpflichtet
+          | none => .offen
+        ergebnisUnd (optionBoolZuErgebnis fall.istEuTochterEinesDrittlandsunternehmens) tochterPflicht
+      | .drittland _ =>
         match fall.csrdDrittlandArt40aFall with
-        | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).tochterVerpflichtet
+        | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).berichtspflichtGesamt
         | none => .offen
-      ergebnisUnd (optionBoolZuErgebnis fall.istEuTochterEinesDrittlandsunternehmens) tochterPflicht
-    | .drittland _ =>
-      match fall.csrdDrittlandArt40aFall with
-      | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).berichtspflichtGesamt
-      | none => .offen
   let csdddGelt := CSDDD.faelltInGeltungsbereichArt2 fall.csdddFassung fall.csdddGeltungFall
   let csdddKlima := CSDDD.klimaplanPflichtArt22 fall.csdddFassung csdddGelt
   let csrdHold := holdingBefreiungGreiftArt29aAbs7a fall.csrdFassung fall.csrdKonzernFall
@@ -924,18 +933,23 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
      let r4MitArt40a := brueckeCsrdCsddd drittlandBasis
      let r4OhneArt40aDaten :=
        brueckeCsrdCsddd { drittlandBasis with csrdDrittlandArt40aFall := none }
+     let r4Vor2028OhneDaten :=
+       brueckeCsrdCsddd { drittlandBasis with csrdArt40aStichtag := 20270101, csrdDrittlandArt40aFall := none }
      -- (a) Qualifizierte EU-Zweigniederlassung nach Art. 40a deckt Art. 16 Abs. 2 CSDDD ab
      r4MitArt40a.csdddGeltung = .ja ∧
      r4MitArt40a.csrdEinzelPflicht = .nein ∧
      r4MitArt40a.csrdKonzernPflicht = .nein ∧
      r4MitArt40a.csrdDrittlandPflichtArt40a = .ja ∧
      r4MitArt40a.csdddArt16Abs2AusnahmeWortlautGedeckt = .ja ∧
-     -- (b) Ohne Art.-40a-Sachverhaltsdaten bleibt Art. 16 Abs. 2 CSDDD für Drittland ehrlich `.offen`
+     -- (b) Ohne Art.-40a-Sachverhaltsdaten bleibt Art. 16 Abs. 2 CSDDD für Drittland ab 2028 ehrlich `.offen`
      r4OhneArt40aDaten.csdddGeltung = .ja ∧
      r4OhneArt40aDaten.csrdEinzelPflicht = .nein ∧
      r4OhneArt40aDaten.csrdKonzernPflicht = .nein ∧
      r4OhneArt40aDaten.csrdDrittlandPflichtArt40a = .offen ∧
-     r4OhneArt40aDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) ∧
+     r4OhneArt40aDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen ∧
+     -- (c) Vor Anwendungsbeginn Art. 40a (1. 1. 2028) greift bestimmt `.nein`, auch bei `none`
+     r4Vor2028OhneDaten.csrdDrittlandPflichtArt40a = .nein ∧
+     r4Vor2028OhneDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein) ∧
     -- Fall 5: Nach Art. 2 Abs. 1 Buchst. c CSDDD erfasste EU-Tochter (300 Mio. EUR Umsatz, 80 Mio. EUR
     -- Franchisegebühren) eines Drittlandsunternehmens (> 450 Mio. EUR EU-Umsatz in zwei Jahren)
     (let euTochterBasis : CsrdCsdddFall :=
@@ -1002,6 +1016,12 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
          { euTochterBasis with
            istEuTochterEinesDrittlandsunternehmens := none,
            csrdDrittlandArt40aFall := none }
+     let r5Vor2028OhneDaten :=
+       brueckeCsrdCsddd
+         { euTochterBasis with
+           csrdArt40aStichtag := 20270101,
+           istEuTochterEinesDrittlandsunternehmens := none,
+           csrdDrittlandArt40aFall := none }
      -- (a) Qualifizierte EU-Tochter (300 Mio. EUR > 200 Mio. EUR): Art. 40a & Art. 16 Abs. 2 `.ja`
      r5Qualifiziert.csdddGeltung = .ja ∧
      r5Qualifiziert.csrdEinzelPflicht = .nein ∧
@@ -1012,10 +1032,13 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
      r5NichtQualifiziertMitZweigstelle.csdddGeltung = .ja ∧
      r5NichtQualifiziertMitZweigstelle.csrdDrittlandPflichtArt40a = .nein ∧
      r5NichtQualifiziertMitZweigstelle.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein ∧
-     -- (c) Offener Drittlandstochter-Status bleibt ehrlich `.offen`
+     -- (c) Offener Drittlandstochter-Status ab 2028 bleibt ehrlich `.offen`
      r5OffenerStatus.csdddGeltung = .ja ∧
      r5OffenerStatus.csrdDrittlandPflichtArt40a = .offen ∧
-     r5OffenerStatus.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) := by
+     r5OffenerStatus.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen ∧
+     -- (d) Vor Anwendungsbeginn Art. 40a (1. 1. 2028) greift bestimmt `.nein`, auch bei `none`
+     r5Vor2028OhneDaten.csrdDrittlandPflichtArt40a = .nein ∧
+     r5Vor2028OhneDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein) := by
   decide
 
 /-- **Brücke 2 (Beweis, `SR-12`):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR`
