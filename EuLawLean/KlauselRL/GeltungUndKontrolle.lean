@@ -37,7 +37,8 @@ Modelliert:
   Gesamtzusammenhang nicht überwiegt, inhaltlich entsprechend `Verbraucherrechte` ErwG 17 /
   `.erwg17NichtUeberwiegend`; daneben separater externer Vergleichsmaßstab
   `istVerbraucherBruesselIaGruberVergleich` für Brüssel Ia / EuGH *Gruber* C-464/01, vgl.
-  `EU-BEF-074`) und „Gewerbetreibender“ (natürliche oder juristische Person, ausdrücklich auch im
+  `EuLawLean.BruesselIa.art17_gruber_vs_erwg17_dual_use_divergenz` und
+  `EuLawLean.Verbraucherrechte.art2_verbraucher_und_dual_use_lesarten`) und „Gewerbetreibender“ (natürliche oder juristische Person, ausdrücklich auch im
   öffentlich-rechtlichen Bereich).
 * Art. 3 Abs. 1 und 2: Begriff der „nicht im einzelnen ausgehandelten“ Klausel (UAbs. 1 normiert
   mit „immer dann …, wenn“ eine **hinreichende**, nicht notwendige Bedingung; Einzelaushandlung
@@ -264,7 +265,9 @@ def istVerbraucher (rf : Rechtsform) (zweck : Handlungszweck) : Ergebnis :=
     verbindliche *YYY*-Maßstab (`istVerbraucher`) schließt *Gruber* die Verbrauchereigenschaft bei
     gemischtem Zweck aus, sobald der gewerbliche Anteil nicht ganz untergeordnet/geringfügig ist.
     Dient ausschließlich dem rechtsaktübergreifenden Vergleich gegenüber der Brüssel-Ia-VO (vgl.
-    `EU-BEF-074`), **nicht** als gleichrangige Auslegungslesart innerhalb der RL 93/13/EWG. -/
+    `EuLawLean.BruesselIa.art17_gruber_vs_erwg17_dual_use_divergenz` und
+    `EuLawLean.Verbraucherrechte.art2_verbraucher_und_dual_use_lesarten`), **nicht** als
+    gleichrangige Auslegungslesart innerhalb der RL 93/13/EWG. -/
 def istVerbraucherBruesselIaGruberVergleich (rf : Rechtsform) (zweck : Handlungszweck) :
     Ergebnis :=
   match rf with
@@ -642,7 +645,9 @@ theorem art2_b_juristische_person_nie_verbraucher (z : Handlungszweck) :
   cases z <;> decide
 
 /-- Art. 2 Buchst. b RL 93/13/EWG (EuGH *YYY* C-570/21 Rn. 51) im Vergleich zum externen
-    Brüssel-Ia-Maßstab (EuGH *Gruber* C-464/01, vgl. `EU-BEF-074`):
+    Brüssel-Ia-Maßstab (EuGH *Gruber* C-464/01, vgl.
+    `EuLawLean.BruesselIa.art17_gruber_vs_erwg17_dual_use_divergenz` und
+    `EuLawLean.Verbraucherrechte.art2_verbraucher_und_dual_use_lesarten`):
     Bei einem nicht überwiegenden gewerblichen Zweck bejaht der für RL 93/13/EWG verbindliche
     *YYY*-Maßstab (`istVerbraucher`) die Verbrauchereigenschaft (`.ja`), während der externe
     Brüssel-Ia-Vergleichsmaßstab (`istVerbraucherBruesselIaGruberVergleich`) sie verneint

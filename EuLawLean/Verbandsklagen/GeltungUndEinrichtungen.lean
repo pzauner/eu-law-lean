@@ -67,29 +67,35 @@ Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
 * **Brücke zu bereits formalisierten Rechtsakten in `eu-law-lean` (zeitlich parametrisiert):**
   - **In Anhang I direkt oder zeitgestaffelt über Umleitungsnorm / Nachtrag erfasst:**
     Produkthaftung (`(1)` RL 85/374/EWG -> RL (EU) 2024/2853 via Art. 21 ab `20261209`), Klausel-RL
-    (`(2)` RL 93/13/EWG), Fluggastrechte (`(13)` VO (EG) Nr. 261/2004), UGP-RL (`(14)` RL
-    2005/29/EG), Bahnfahrgastrechte (`(18)` VO (EG) Nr. 1371/2007 -> VO (EU) 2021/782 via
-    **Art. 40 UAbs. 2** ab `20230607`), Verbraucherkredit (`(19)` RL 2008/48/EG -> CCD2 RL (EU)
-    2023/2225 via Art. 47 UAbs. 4 ab `20261120`), Schifffahrgastrechte (`(35)` VO (EU) Nr.
-    1177/2010), Verbraucherrechte (`(37)` RL 2011/83/EU, inkl. Fernabsatz von Finanzdienstleistungen
-    via Art. 3 RL (EU) 2023/2673 für Nr. `(11)`), Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011),
-    ODR-VO als zeitlich auslaufender Referenzakt (`(44)` VO (EU) Nr. 524/2013 bis `20280919`,
-    gestrichen ab `20280920`), Pauschalreise (`(53)` RL (EU) 2015/2302), DSGVO (`(56)` VO (EU)
-    2016/679), Geoblocking (`(63)` VO (EU) 2018/302: nur Art. 3–5 für Verbraucher, ohne Art. 6
-    und ohne B2B-Kunden), Digitale Inhalte (`(65)` RL (EU) 2019/770), Warenkauf (`(66)` RL (EU)
-    2019/771), DMA (`(67)` VO (EU) 2022/1925), DSA (`(68)` VO (EU) 2022/2065), Data Act (`(69)`
-    VO (EU) 2023/2854), AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf
-    Reparatur (`(70)` RL (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab
-    `20271211`).
+    (`(2)` RL 93/13/EWG), E-Commerce-RL (`(6)` RL 2000/31/EG: nur Art. 5–7 und Art. 10–11),
+    Produktsicherheits-VO / GPSR (`(8)` VO (EU) 2023/988 ab `20241213` nach Art. 49 und Art. 52;
+    zuvor RL 2001/95/EG), ePrivacy-RL (`(10)` RL 2002/58/EG: nur Art. 4–8 und Art. 13),
+    Fluggastrechte (`(13)` VO (EG) Nr. 261/2004), UGP-RL (`(14)` RL 2005/29/EG), Bahnfahrgastrechte
+    (`(18)` VO (EG) Nr. 1371/2007 -> VO (EU) 2021/782 via **Art. 40 UAbs. 2** ab `20230607`),
+    Verbraucherkredit (`(19)` RL 2008/48/EG -> CCD2 RL (EU) 2023/2225 via Art. 47 UAbs. 4 ab
+    `20261120`), Schifffahrgastrechte (`(35)` VO (EU) Nr. 1177/2010), Verbraucherrechte (`(37)` RL
+    2011/83/EU, inkl. Fernabsatz von Finanzdienstleistungen via Art. 3 RL (EU) 2023/2673 für
+    Nr. `(11)`), Busfahrgastrechte (`(38)` VO (EU) Nr. 181/2011), SEPA-VO (`(41)` VO (EU) Nr.
+    260/2012), ODR-VO als zeitlich auslaufender Referenzakt (`(44)` VO (EU) Nr. 524/2013 bis
+    `20280919`, gestrichen ab `20280920`), Pauschalreise (`(53)` RL (EU) 2015/2302), PSD2 (`(54)`
+    RL (EU) 2015/2366), DSGVO (`(56)` VO (EU) 2016/679), Geoblocking (`(63)` VO (EU) 2018/302: nur
+    Art. 3–5 für Verbraucher, ohne Art. 6 und ohne B2B-Kunden), Digitale Inhalte (`(65)` RL (EU)
+    2019/770), Warenkauf (`(66)` RL (EU) 2019/771), DMA (`(67)` VO (EU) 2022/1925 ab `20230502`),
+    DSA (`(68)` VO (EU) 2022/2065 ab `20240217`), Data Act (`(69)` VO (EU) 2023/2854 ab `20250912`),
+    AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf Reparatur (`(70)` RL
+    (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab `20271211`).
   - **Über Art. 2 Abs. 3 & ErwG 21 ausdrücklich unberührt (EU-IPR):** Brüssel-Ia-VO (EU) Nr.
     1215/2012 (mit Grenze nach ErwG 22 für Verwaltungsbehörden), Rom-I-VO (EG) Nr. 593/2008,
     Rom-II-VO (EG) Nr. 864/2007.
   - **Nicht in Anhang I:** eIDAS-VO (EU) Nr. 910/2014, Umweltinfo-RL 2003/4/EG, DORA VO (EU)
-    2022/2554, PPWR VO (EU) 2025/40, Data Governance Act VO (EU) 2022/868 (DGA) und P2B-VO (EU)
+    2022/2554, PPWR VO (EU) 2025/40, Data Governance Act VO (EU) 2022/868 (DGA), P2B-VO (EU)
     2019/1150 (B2B-Verordnung mit eigenständiger Verbandsklage in Art. 14 P2B-VO; Cross-Act-Brücke
     über `EuLawLean.P2B.BeschwerdeMediationDurchsetzung` zu Art. 4 Abs. 3, Art. 5 Abs. 4 und
-    Art. 6 Abs. 3 RL (EU) 2020/1828) (sowie CRA bis `20271210` und ODR-VO ab `20280920`, jeweils
-    vorbehaltlich nationaler Ausdehnung nach ErwG 18).
+    Art. 6 Abs. 3 RL (EU) 2020/1828), NIS-2-RL (EU) 2022/2555, Barrierefreiheits-RL / EAA (EU)
+    2019/882, DSM-Urheberrechts-RL (EU) 2019/790, MiCA VO (EU) 2023/1114, Maschinen-VO (EU)
+    2023/1230 und Geschäftsgeheimnis-RL (EU) 2016/943 (sowie DMA bis `20230501`, DSA bis `20240216`,
+    GPSR bis `20241212`, Data Act bis `20250911`, CRA bis `20271210` und ODR-VO ab `20280920`,
+    jeweils vorbehaltlich nationaler Ausdehnung nach ErwG 18).
 
 Modelliert:
 * **Art. 1 Abs. 2–3:** Mindeststandard (mindestens ein Verbandsklageverfahren für sowohl
@@ -367,9 +373,21 @@ def anhangI_nr2_klauselRL : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (
   "Richtlinie 93/13/EWG des Rates vom 5. April 1993 über missbräuchliche Klauseln in \
   Verbraucherverträgen"
 
+def anhangI_nr6_eCommerce : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (6)"
+  "(6) Richtlinie 2000/31/EG des Europäischen Parlaments und des Rates vom 8. Juni 2000 über \
+  bestimmte rechtliche Aspekte der Dienste der Informationsgesellschaft, insbesondere des \
+  elektronischen Geschäftsverkehrs, im Binnenmarkt („Richtlinie über den elektronischen \
+  Geschäftsverkehr“) (ABl. L 178 vom 17.7.2000, S. 1): Artikel 5 bis 7 sowie Artikel 10 und 11."
+
 def anhangI_nr8_gpsr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (8)"
   "Verordnung (EU) 2023/988 des Europäischen Parlaments und des Rates vom 10. Mai 2023 über die \
   allgemeine Produktsicherheit"
+
+def anhangI_nr10_ePrivacy : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (10)"
+  "(10) Richtlinie 2002/58/EG des Europäischen Parlaments und des Rates vom 12. Juli 2002 über \
+  die Verarbeitung personenbezogener Daten und den Schutz der Privatsphäre in der elektronischen \
+  Kommunikation (Datenschutzrichtlinie für elektronische Kommunikation) (ABl. L 201 vom \
+  31.7.2002, S. 37): Artikel 4 bis 8 und Artikel 13."
 
 def anhangI_nr13_flug : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (13)"
   "Verordnung (EG) Nr. 261/2004 des Europäischen Parlaments und des Rates vom 11. Februar 2004 \
@@ -403,6 +421,12 @@ def anhangI_nr38_bus : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (38)"
   "Verordnung (EU) Nr. 181/2011 des Europäischen Parlaments und des Rates vom 16. Februar 2011 \
   über die Fahrgastrechte im Kraftomnibusverkehr"
 
+def anhangI_nr41_sepa : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (41)"
+  "(41) Verordnung (EU) Nr. 260/2012 des Europäischen Parlaments und des Rates vom 14. März 2012 \
+  zur Festlegung der technischen Vorschriften und der Geschäftsanforderungen für Überweisungen \
+  und Lastschriften in Euro und zur Änderung der Verordnung (EG) Nr. 924/2009 (ABl. L 94 vom \
+  30.3.2012, S. 22)."
+
 def anhangI_nr44_odr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (44)"
   "(44) Verordnung (EU) Nr. 524/2013 des Europäischen Parlaments und des Rates vom 21. Mai 2013 \
   über die Online-Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung \
@@ -412,6 +436,12 @@ def anhangI_nr44_odr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (44)"
 def anhangI_nr53_pauschalreise : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (53)"
   "Richtlinie (EU) 2015/2302 des Europäischen Parlaments und des Rates vom 25. November 2015 über \
   Pauschalreisen und verbundene Reiseleistungen"
+
+def anhangI_nr54_psd2 : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (54)"
+  "(54) Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 \
+  über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG, \
+  2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG \
+  (ABl. L 337 vom 23.12.2015, S. 35)."
 
 def anhangI_nr56_dsgvo : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (56)"
   "Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum \
@@ -457,11 +487,23 @@ def anhangI_nr70_r2r : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (70)"
 
 /-! ### Wörtliche Änderungsbefehle zu Anhang I und Umleitungsnormen aus Drittakten -/
 
+def dma_art54_geltungsbeginn : Zitat := zitat "32022R1925" "Art. 54 UAbs. 2"
+  "Sie gilt ab dem 2. Mai 2023."
+
 def dsa_art90_aenderung_anhangI : Zitat := zitat "32022R2065" "Art. 90"
   "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „(68) Verordnung \
   (EU) 2022/2065 des Europäischen Parlaments und des Rates vom 19. Oktober 2022 über einen \
   Binnenmarkt für digitale Dienste (Gesetz über digitale Dienste) und zur Änderung der Richtlinie \
   2000/31/EG (Gesetz über digitale Dienste) (ABl. L 277 vom 27.10.2022, S. 1.“"
+
+def dsa_art93_geltungsbeginn : Zitat := zitat "32022R2065" "Art. 93 Abs. 2"
+  "(2) Diese Verordnung gilt ab dem 17. Februar 2024."
+
+def gpsr_art49_aenderung_anhangI : Zitat := zitat "02023R0988-20260529" "Art. 49"
+  "In Anhang I der Richtlinie (EU) 2020/1828 erhält Nummer 8 folgende Fassung:"
+
+def gpsr_art52_geltungsbeginn : Zitat := zitat "02023R0988-20260529" "Art. 52 UAbs. 2"
+  "Sie gilt ab dem 13. Dezember 2024."
 
 def dataAct_art48_aenderung_anhangI : Zitat := zitat "02023R2854-20231222" "Art. 48"
   "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „68. Verordnung \
@@ -469,6 +511,9 @@ def dataAct_art48_aenderung_anhangI : Zitat := zitat "02023R2854-20231222" "Art.
   Vorschriften für einen fairen Datenzugang und eine faire Datennutzung sowie zur Änderung der \
   Verordnung (EU) 2017/2394 und der Richtlinie (EU) 2020/1828 (Datenverordnung) (ABl. L, \
   2023/2854, 22.12.2023, ELI: http://data.europa.eu/eli/reg/2023/2854/oj).“"
+
+def dataAct_art50_geltungsbeginn : Zitat := zitat "02023R2854-20231222" "Art. 50 UAbs. 2"
+  "Sie gilt ab dem 12. September 2025."
 
 def aiAct_art110_aenderung_anhangI : Zitat := zitat "02024R1689-20260727" "Art. 110"
   "In Anhang I der Richtlinie (EU) 2020/1828 des Europäischen Parlaments und des Rates ( 3 ) wird \
@@ -627,9 +672,27 @@ theorem optionBoolZuErgebnis_eq_ja (o : Option Bool) :
 /-- Kalenderdatum im ISO-Format `YYYYMMDD` (z. B. `20260802` = 2. August 2026). -/
 abbrev DatumZahl := Nat
 
+/-- Art. 52 i. V. m. Art. 54 UAbs. 2 VO (EU) 2022/1925 (DMA): Allgemeiner Geltungsbeginn und
+    Anfügung des DMA als Anhang I Nr. `(67)` ab 2. Mai 2023 (die allgemeine Anwendung der
+    RL (EU) 2020/1828 nach Art. 24 Abs. 1 sowie Art. 42 DMA greifen ab 25. Juni 2023). -/
+def stichtagDMAAnhangI : DatumZahl := 20230502
+
 /-- Art. 40 VO (EU) 2021/782: Aufhebung der VO (EG) Nr. 1371/2007 und Umleitung der Bezugnahme in
     Anhang I Nr. `(18)` auf VO (EU) 2021/782 ab 7. Juni 2023. -/
 def stichtagBahnUmleitung : DatumZahl := 20230607
+
+/-- Art. 90 i. V. m. Art. 93 Abs. 2 UAbs. 1 VO (EU) 2022/2065 (DSA): Geltungsbeginn und Eintritt
+    des DSA als Anhang I Nr. `(68)` ab 17. Februar 2024. -/
+def stichtagDSAAnhangI : DatumZahl := 20240217
+
+/-- Art. 39, Art. 49, Art. 50 Abs. 1 und Art. 52 UAbs. 2 VO (EU) 2023/988 (GPSR): Neufassung von
+    Anhang I Nr. `(8)` auf die Produktsicherheits-VO ab 13. Dezember 2024 (bis zum 12. Dezember
+    2024 stand unter Nr. `(8)` die aufgehobene RL 2001/95/EG). -/
+def stichtagGPSRAnhangI : DatumZahl := 20241213
+
+/-- Art. 48 i. V. m. Art. 50 UAbs. 2 VO (EU) 2023/2854 (Data Act): Geltungsbeginn und Eintritt des
+    Data Act als Anhang I Nr. `(69)` (Änderungsbefehl `68.`) ab 12. September 2025. -/
+def stichtagDataActAnhangI : DatumZahl := 20250912
 
 /-- Art. 17 RL (EU) 2024/1799: Geltungsbeginn der Recht-auf-Reparatur-RL in Anhang I Nr. `(70)` ab
     31. Juli 2026. -/
@@ -709,6 +772,9 @@ def verfahrensmittelWahlZulaessigArt1Abs3
 inductive FormalisierterRechtsakt where
   | produkthaftung2024_2853
   | klauselRL_93_13
+  | eCommerce_2000_31
+  | gpsr_2023_988
+  | ePrivacy_2002_58
   | fluggastrechte_261_2004
   | ugp_2005_29
   | bahn_2021_782
@@ -716,8 +782,10 @@ inductive FormalisierterRechtsakt where
   | schiff_1177_2010
   | verbraucherrechte_2011_83
   | bus_181_2011
+  | sepa_260_2012
   | odrVO_524_2013
   | pauschalreise_2015_2302
+  | psd2_2015_2366
   | dsgvo_2016_679
   | geoblocking_2018_302
   | digitaleInhalte_2019_770
@@ -737,6 +805,12 @@ inductive FormalisierterRechtsakt where
   | ppwr_2025_40
   | dga_2022_868
   | p2b_2019_1150
+  | nis2_2022_2555
+  | eaa_2019_882
+  | dsm_2019_790
+  | mica_2023_1114
+  | maschinen_2023_1230
+  | geschaeftsgeheimnisse_2016_943
 deriving DecidableEq, Repr
 
 /-- Status eines Rechtsakts in Bezug auf Anhang I (`02020L1828-20260802` und zeitlich nachfolgende
@@ -783,7 +857,14 @@ def aenderungsBefehlNummerBerichtigt : FormalisierterRechtsakt → Option Nat
 
 /-- Ordnet jedem Rechtsakt seinen zeitlich exakten Anhang-I-Status zum `stichtag : DatumZahl`
     (`YYYYMMDD`) zu:
+    * **E-Commerce (RL 2000/31/EG):** Nr. `(6)` (nur Art. 5–7 sowie Art. 10 und 11).
+    * **ePrivacy (RL 2002/58/EG):** Nr. `(10)` (nur Art. 4–8 und Art. 13).
+    * **SEPA (VO (EU) Nr. 260/2012) und PSD2 (RL (EU) 2015/2366):** Nr. `(41)` bzw. Nr. `(54)`.
+    * **DMA (VO (EU) 2022/1925):** Nr. `(67)` ab `20230502` (Art. 52, Art. 54 UAbs. 2 DMA).
     * **Bahn (VO (EU) 2021/782):** Umleitung über Nr. `(18)` nach **Art. 40 UAbs. 2** ab `20230607`.
+    * **DSA (VO (EU) 2022/2065):** Nr. `(68)` ab `20240217` (Art. 90, Art. 93 Abs. 2 DSA).
+    * **GPSR (VO (EU) 2023/988):** Nr. `(8)` ab `20241213` (Art. 49, Art. 52 GPSR; zuvor RL 2001/95/EG).
+    * **Data Act (VO (EU) 2023/2854):** Nr. `(69)` (Änderungsbefehl `68.`) ab `20250912` (Art. 48, Art. 50 Data Act).
     * **Recht auf Reparatur (RL (EU) 2024/1799):** Nr. `(70)` (vom Amt für Veröffentlichungen aus
       `69.` hochgezählt) ab `20260731`.
     * **AI Act (VO (EU) 2024/1689):** zweite Nr. `(68)` ab `20260802` (unbeschadet des späteren
@@ -795,14 +876,18 @@ def aenderungsBefehlNummerBerichtigt : FormalisierterRechtsakt → Option Nat
     * **CRA (VO (EU) 2024/2847):** Nr. `(72)` (Art. 65, Art. 67, Art. 71 Abs. 2) ab `20271211`.
     * **Geoblocking (VO (EU) 2018/302):** Nr. `(63)` (ausdrücklich nur **Art. 3–5** zugunsten von
       Verbrauchern; Art. 6 über passive Verkaufsbeschränkungen und B2B-Kunden sind nicht erfasst).
-    * **DGA (VO (EU) 2022/868) und P2B-VO (VO (EU) 2019/1150):** nicht in Anhang I; die P2B-VO
-      enthält als B2B-Verordnung stattdessen eine eigenständige Verbandsklage in Art. 14 P2B-VO.
+    * **Nicht in Anhang I:** eIDAS, Umweltinfo, DORA, PPWR, DGA, P2B-VO (eigenständige Verbandsklage
+      in Art. 14 P2B-VO), NIS-2, EAA, DSM, MiCA, Maschinen-VO und Geschäftsgeheimnis-RL.
     * **ODR-VO (VO (EU) Nr. 524/2013):** formell Nr. `(44)` bis `20280919`, gestrichen ab
       `20280920` (Art. 4, Art. 5 Abs. 1 UAbs. 2 RL (EU) 2025/2647). -/
 def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt → AnhangIStatus
   | .produkthaftung2024_2853 =>
     if stichtag ≥ stichtagPLDUmleitung then .ueberUmleitungsnormInAnhangI 1 else .nichtInAnhangI
   | .klauselRL_93_13 => .direktInAnhangI 2
+  | .eCommerce_2000_31 => .direktInAnhangI 6
+  | .gpsr_2023_988 =>
+    if stichtag ≥ stichtagGPSRAnhangI then .direktInAnhangI 8 else .nichtInAnhangI
+  | .ePrivacy_2002_58 => .direktInAnhangI 10
   | .fluggastrechte_261_2004 => .direktInAnhangI 13
   | .ugp_2005_29 => .direktInAnhangI 14
   | .bahn_2021_782 =>
@@ -812,16 +897,21 @@ def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt �
   | .schiff_1177_2010 => .direktInAnhangI 35
   | .verbraucherrechte_2011_83 => .direktInAnhangI 37
   | .bus_181_2011 => .direktInAnhangI 38
+  | .sepa_260_2012 => .direktInAnhangI 41
   | .odrVO_524_2013 =>
     if stichtag < stichtagODRStreichungAnhangI then .direktInAnhangI 44 else .nichtInAnhangI
   | .pauschalreise_2015_2302 => .direktInAnhangI 53
+  | .psd2_2015_2366 => .direktInAnhangI 54
   | .dsgvo_2016_679 => .direktInAnhangI 56
   | .geoblocking_2018_302 => .direktInAnhangI 63
   | .digitaleInhalte_2019_770 => .direktInAnhangI 65
   | .warenkauf_2019_771 => .direktInAnhangI 66
-  | .dma_2022_1925 => .direktInAnhangI 67
-  | .dsa_2022_2065 => .direktInAnhangI 68
-  | .dataAct_2023_2854 => .direktInAnhangI 69
+  | .dma_2022_1925 =>
+    if stichtag ≥ stichtagDMAAnhangI then .direktInAnhangI 67 else .nichtInAnhangI
+  | .dsa_2022_2065 =>
+    if stichtag ≥ stichtagDSAAnhangI then .direktInAnhangI 68 else .nichtInAnhangI
+  | .dataAct_2023_2854 =>
+    if stichtag ≥ stichtagDataActAnhangI then .direktInAnhangI 69 else .nichtInAnhangI
   | .aiAct_2024_1689 =>
     if stichtag ≥ stichtagAIActAnhangI then .direktInAnhangI 68 else .nichtInAnhangI
   | .rechtAufReparatur_2024_1799 =>
@@ -837,6 +927,12 @@ def anhangIStatusFormalisiert (stichtag : DatumZahl) : FormalisierterRechtsakt �
   | .ppwr_2025_40 => .nichtInAnhangI
   | .dga_2022_868 => .nichtInAnhangI
   | .p2b_2019_1150 => .nichtInAnhangI
+  | .nis2_2022_2555 => .nichtInAnhangI
+  | .eaa_2019_882 => .nichtInAnhangI
+  | .dsm_2019_790 => .nichtInAnhangI
+  | .mica_2023_1114 => .nichtInAnhangI
+  | .maschinen_2023_1230 => .nichtInAnhangI
+  | .geschaeftsgeheimnisse_2016_943 => .nichtInAnhangI
 
 /-- Prüft, ob ein formalisierter Rechtsakt zum angegebenen `stichtag` (direkt oder über
     gesetzliche Umleitungsnorm) in den sachlichen Pflicht-Anwendungsbereich des Anhangs I
@@ -1195,10 +1291,14 @@ theorem anhangI_doppelnummer68_dsa_und_aiAct (stichtag : DatumZahl)
       anhangIStatusFormalisiert stichtag r2 = .direktInAnhangI 68) ∧
     anhangIStatusFormalisiert stichtag .dataAct_2023_2854 = .direktInAnhangI 69 ∧
     anhangIStatusFormalisiert stichtag .rechtAufReparatur_2024_1799 = .direktInAnhangI 70 := by
+  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260802
+  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260802
   have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
   refine ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩,
-    ⟨.dsa_2022_2065, .aiAct_2024_1689, by decide, rfl, ?_⟩, rfl, ?_⟩
+    ⟨.dsa_2022_2065, .aiAct_2024_1689, by decide, ?_, ?_⟩, ?_, ?_⟩
+  · unfold anhangIStatusFormalisiert; simp [hDSA]
   · unfold anhangIStatusFormalisiert; simp [hAb20260802]
+  · unfold anhangIStatusFormalisiert; simp [hDataAct]
   · unfold anhangIStatusFormalisiert; simp [hR2R]
 
 /-- Anhang I (`02020L1828-20260802`): Ab dem Konsolidierungsstichtag `20260802` sind DMA, DSA,
@@ -1211,9 +1311,72 @@ theorem anhangI_digitalUndReparatur2026_erfasst (stichtag : DatumZahl)
     vonAnhangIErfasst stichtag .dataAct_2023_2854 = true ∧
     vonAnhangIErfasst stichtag .aiAct_2024_1689 = true ∧
     vonAnhangIErfasst stichtag .rechtAufReparatur_2024_1799 = true := by
+  have hDMA : stichtag ≥ stichtagDMAAnhangI := Nat.le_trans (by decide) hAb20260802
+  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260802
+  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260802
   have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
   unfold vonAnhangIErfasst anhangIStatusFormalisiert
-  simp [hAb20260802, hR2R]
+  simp [hDMA, hDSA, hDataAct, hAb20260802, hR2R]
+
+/-- Exakte beidseitige Stichtagsübergänge für die zeitlich geschützten Anhang-I-Nachträge DMA
+    (Art. 52, 54 UAbs. 2: `20230501` vs. `20230502`), DSA (Art. 90, 93 Abs. 2: `20240216` vs.
+    `20240217`), GPSR (Art. 49, 52: `20241212` vs. `20241213`) und Data Act (Art. 48, 50 UAbs. 2:
+    `20250911` vs. `20250912`). -/
+theorem anhangI_dma_dsa_gpsr_dataAct_stichtagsgrenzen (stichtag : DatumZahl) :
+    (stichtag < 20230502 → anhangIStatusFormalisiert stichtag .dma_2022_1925 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20230502 → anhangIStatusFormalisiert stichtag .dma_2022_1925 = .direktInAnhangI 67) ∧
+    anhangIStatusFormalisiert 20230501 .dma_2022_1925 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20230502 .dma_2022_1925 = .direktInAnhangI 67 ∧
+    (stichtag < 20240217 → anhangIStatusFormalisiert stichtag .dsa_2022_2065 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20240217 → anhangIStatusFormalisiert stichtag .dsa_2022_2065 = .direktInAnhangI 68) ∧
+    anhangIStatusFormalisiert 20240216 .dsa_2022_2065 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20240217 .dsa_2022_2065 = .direktInAnhangI 68 ∧
+    (stichtag < 20241213 → anhangIStatusFormalisiert stichtag .gpsr_2023_988 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20241213 → anhangIStatusFormalisiert stichtag .gpsr_2023_988 = .direktInAnhangI 8) ∧
+    anhangIStatusFormalisiert 20241212 .gpsr_2023_988 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20241213 .gpsr_2023_988 = .direktInAnhangI 8 ∧
+    (stichtag < 20250912 → anhangIStatusFormalisiert stichtag .dataAct_2023_2854 = .nichtInAnhangI) ∧
+    (stichtag ≥ 20250912 → anhangIStatusFormalisiert stichtag .dataAct_2023_2854 = .direktInAnhangI 69) ∧
+    anhangIStatusFormalisiert 20250911 .dataAct_2023_2854 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20250912 .dataAct_2023_2854 = .direktInAnhangI 69 := by
+  refine ⟨?_, ?_, by decide, by decide, ?_, ?_, by decide, by decide,
+    ?_, ?_, by decide, by decide, ?_, ?_, by decide, by decide⟩
+  · intro hlt; unfold anhangIStatusFormalisiert stichtagDMAAnhangI; simp [Nat.not_le.mpr hlt]
+  · intro hge; unfold anhangIStatusFormalisiert stichtagDMAAnhangI; simp [hge]
+  · intro hlt; unfold anhangIStatusFormalisiert stichtagDSAAnhangI; simp [Nat.not_le.mpr hlt]
+  · intro hge; unfold anhangIStatusFormalisiert stichtagDSAAnhangI; simp [hge]
+  · intro hlt; unfold anhangIStatusFormalisiert stichtagGPSRAnhangI; simp [Nat.not_le.mpr hlt]
+  · intro hge; unfold anhangIStatusFormalisiert stichtagGPSRAnhangI; simp [hge]
+  · intro hlt; unfold anhangIStatusFormalisiert stichtagDataActAnhangI; simp [Nat.not_le.mpr hlt]
+  · intro hge; unfold anhangIStatusFormalisiert stichtagDataActAnhangI; simp [hge]
+
+/-- Anhang I (`02020L1828-20260802`) — Abdeckung der in Wave 9–11 formalisierten Rechtsakte:
+    * **Direkt in Anhang I:** E-Commerce-RL (Nr. `(6)`, Art. 5–7 & 10–11), GPSR (Nr. `(8)` ab
+      `20241213`), ePrivacy-RL (Nr. `(10)`, Art. 4–8 & 13), SEPA-VO (Nr. `(41)`) und PSD2
+      (Nr. `(54)`).
+    * **Nicht in Anhang I:** NIS-2, EAA, DSM-RL, MiCA, Maschinen-VO und Geschäftsgeheimnis-RL
+      (jeweils stichtagsunabhängig `.nichtInAnhangI`, vorbehaltlich nationaler Ausdehnung nach
+      ErwG 18). -/
+theorem anhangI_wave9_bis_11_abdeckung (stichtag : DatumZahl)
+    (hAbGPSR : stichtag ≥ stichtagGPSRAnhangI) :
+    anhangIStatusFormalisiert stichtag .eCommerce_2000_31 = .direktInAnhangI 6 ∧
+    vonAnhangIErfasst stichtag .eCommerce_2000_31 = true ∧
+    anhangIStatusFormalisiert stichtag .gpsr_2023_988 = .direktInAnhangI 8 ∧
+    vonAnhangIErfasst stichtag .gpsr_2023_988 = true ∧
+    anhangIStatusFormalisiert stichtag .ePrivacy_2002_58 = .direktInAnhangI 10 ∧
+    vonAnhangIErfasst stichtag .ePrivacy_2002_58 = true ∧
+    anhangIStatusFormalisiert stichtag .sepa_260_2012 = .direktInAnhangI 41 ∧
+    vonAnhangIErfasst stichtag .sepa_260_2012 = true ∧
+    anhangIStatusFormalisiert stichtag .psd2_2015_2366 = .direktInAnhangI 54 ∧
+    vonAnhangIErfasst stichtag .psd2_2015_2366 = true ∧
+    vonAnhangIErfasst stichtag .nis2_2022_2555 = false ∧
+    vonAnhangIErfasst stichtag .eaa_2019_882 = false ∧
+    vonAnhangIErfasst stichtag .dsm_2019_790 = false ∧
+    vonAnhangIErfasst stichtag .mica_2023_1114 = false ∧
+    vonAnhangIErfasst stichtag .maschinen_2023_1230 = false ∧
+    vonAnhangIErfasst stichtag .geschaeftsgeheimnisse_2016_943 = false := by
+  unfold vonAnhangIErfasst anhangIStatusFormalisiert
+  simp [hAbGPSR]
 
 /-- Anhang I — zeitliche Staffelung der drei gesetzlichen Vorgänger-Umleitungen:
     * Bahn (VO (EU) 2021/782, **Art. 40 UAbs. 2**, Nr. `(18)`): bereits ab `20230607` aktiv

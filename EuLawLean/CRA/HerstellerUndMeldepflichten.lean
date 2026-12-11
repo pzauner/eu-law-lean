@@ -46,7 +46,9 @@ Modelliert:
   Zweigleisige Meldepflichten für aktiv ausgenutzte Schwachstellen (Abs. 1–2) und schwerwiegende
   Sicherheitsvorfälle mit Auswirkungen auf die Produktsicherheit (Abs. 3–5):
   - 24-Stunden-Frühwarnung (Abs. 2 Buchst. a / Abs. 4 Buchst. a) und 72-Stunden-Meldung
-    (Abs. 2 Buchst. b / Abs. 4 Buchst. b): da beide wie in NIS-2 und eIDAS („EU-BEF-020“)
+    (Abs. 2 Buchst. b / Abs. 4 Buchst. b): da beide wie in NIS-2 und eIDAS
+    (`EuLawLean.NIS2.art23_fruehwarnung_und_vorfallmeldung_nie_ja`,
+    `EuLawLean.eIDAS.rechtzeitig_nie_ja`)
     „unverzüglich, in jedem Fall aber innerhalb von 24/72 Stunden“ verlangen, liefert die
     Fristprüfung bei `≤ 24 h` bzw. `≤ 72 h` niemals `.ja`, sondern ehrlich `.offen` (bei
     Überschreitung `.nein`);
@@ -518,7 +520,8 @@ deriving DecidableEq, Repr
 
 /-- Prüfung, ob die jeweilige Meldefrist des Art. 14 Abs. 2 oder Abs. 4 eingehalten ist:
     * 24-Stunden-Frühwarnung (Abs. 2a / Abs. 4a) und 72-Stunden-Meldung (Abs. 2b / Abs. 4b):
-      Beide verlangen wie NIS-2 und eIDAS (`EuLawLean.eIDAS.rechtzeitig_nie_ja`, EU-BEF-020)
+      Beide verlangen wie NIS-2 und eIDAS (`EuLawLean.eIDAS.rechtzeitig_nie_ja`,
+      `EuLawLean.NIS2.art23_fruehwarnung_und_vorfallmeldung_nie_ja`)
       „unverzüglich, in jedem Fall aber innerhalb von 24/72 Stunden“. Nach Ablauf der Höchstfrist
       steht die Verspätung fest (`.nein`); innerhalb der Höchstfrist hängt die Rechtzeitigkeit
       stets an der Unverzüglichkeit im Einzelfall (`.offen`, niemals `.ja`).
@@ -852,7 +855,8 @@ theorem sicherheitsupdates_fuer_verbraucher_immer_kostenlos
 /-! ### Meldefristen (Art. 14 Abs. 2 und 4) und Redaktionsverweis (Art. 16 Abs. 2) -/
 
 /-- Universeller Satz zu Art. 14 Abs. 2 Buchst. a–b und Abs. 4 Buchst. a–b (strikt angeglichen an
-    `EuLawLean.eIDAS.rechtzeitig_nie_ja`, EU-BEF-020):
+    `EuLawLean.eIDAS.rechtzeitig_nie_ja` und
+    `EuLawLean.NIS2.art23_fruehwarnung_und_vorfallmeldung_nie_ja`):
     Da sowohl die 24-Stunden-Frühwarnung als auch die 72-Stunden-Meldung „unverzüglich, in jedem
     Fall aber innerhalb von …“ verlangen, liefert `meldefristEingehalten` für keine Stundenzahl
     `.ja` (innerhalb der Höchstfrist stets `.offen`, darüber `.nein`). -/
