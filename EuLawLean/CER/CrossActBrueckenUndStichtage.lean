@@ -121,7 +121,18 @@ namespace EuLawLean.CER
 
 open EuLawLean
 
-/-! ## Wörtliche Brücken-Zitate (`02024R1689-20260727`, `02016R0679-20160504`, `32019L1024`, `02019L1937-20241230`) -/
+/-! ## Wörtliche Brücken-Zitate (`32022L2557`, `02024R1689-20260727`, `02016R0679-20160504`, `32019L1024`, `02019L1937-20241230`) -/
+
+def cer_art8_finanz_und_digital : Zitat := zitat "32022L2557" "Art. 8"
+  "Die Mitgliedstaaten stellen sicher, dass Artikel 11 und die Kapitel III, IV und VI nicht für \
+  die von ihnen ermittelten kritischen Einrichtungen in den Sektoren gelten, die unter den \
+  Nummern 3, 4 und 8 in der Tabelle im Anhang aufgeführt sind."
+
+def cer_art15_1_meldefrist : Zitat := zitat "32022L2557" "Art. 15 Abs. 1"
+  "Die Mitgliedstaaten stellen sicher, dass außer wenn dies in operativer Hinsicht nicht möglich \
+  ist, kritische Einrichtungen eine erste Meldung bis spätestens 24 Stunden, nachdem sie sich \
+  eines Sicherheitsvorfalls bewusst geworden sind, übermitteln, gegebenenfalls gefolgt von einem \
+  ausführlichen Bericht spätestens einen Monat danach."
 
 def kiVO_art3_nr62 : Zitat := zitat "02024R1689-20260727" "Art. 3 Nr. 62"
   "„kritische Infrastrukturen“ kritische Infrastrukturen im Sinne von Artikel 2 Nummer 4 der \
