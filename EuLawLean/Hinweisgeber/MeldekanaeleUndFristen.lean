@@ -31,9 +31,14 @@ Modelliert:
     Bewerbern nach Art. 4 Abs. 3;
   - `7`-Tage-Eingangsbestätigung (Art. 9 Abs. 1 Buchst. b — ohne Identitätsgefährdungsausnahme!),
     `3`-Monate-Rückmeldung ab Bestätigung bzw. ab Ablauf der 7-Tage-Frist bei unterbliebener
-    Bestätigung (Art. 9 Abs. 1 Buchst. f — dokumentiert das Fristverlängerungs-Paradoxon bei
-    versäumter Bestätigung!) sowie schriftliche **oder** mündliche Meldung einschl. physischer
-    Zusammenkunft (Art. 9 Abs. 2).
+    Bestätigung (Art. 9 Abs. 1 Buchst. f — mit `LesartArt9Abs1fVerspaeteteBestaetigung` für die
+    echte Wortlautanomalie bei **verspäteter** Bestätigung nach Tag `7`, während das bloße
+    Unterlassen der Bestätigung denselben Starttag `7` wie eine rechtmäßige Bestätigung an Tag `7`
+    ergibt) sowie schriftliche **oder** mündliche Meldung einschl. physischer Zusammenkunft
+    (Art. 9 Abs. 2);
+  - Spannungsverhältnis zwischen dem Wortlaut der Null-Schwelle in Art. 8 Abs. 4 (jede Erfassung
+    durch Anhang-I.B/II-Rechtsakte, auch ohne sektorale Kanalpflicht wie EMIR) und **ErwG 50**
+    (nur Privatunternehmen mit sektoraler Kanalpflicht) über `LesartArt8Abs4Nullschwelle`.
 * **Externe Meldekanäle, Fristen und Weiterleitung (Art. 10–14):**
   - Unabhängige und autonome Kanäle in schriftlicher **und** mündlicher Form einschl. physischer
     Zusammenkunft (Art. 11 Abs. 2 Buchst. a, Art. 12 Abs. 1–2 — strenger als Art. 9 Abs. 2!);
@@ -67,6 +72,15 @@ Modelliert:
   - Datenschutzkonformität nach DSGVO, JI-RL (EU) 2016/680 und EU-DSVO (EU) 2018/1725 sowie
     Erhebungsverbot und unverzügliche Löschpflicht für offensichtlich irrelevante Daten (Art. 17);
   - Dokumentations-, Speicherbegrenzungs-, Einwilligungs- und Protokollprüfungsrechte (Art. 18).
+
+Lesarten:
+* `LesartArt8Abs4Nullschwelle`: `.wortlautArt8Abs4JedeErfassung` (Art. 8 Abs. 4 wörtlich: jede
+  Erfassung durch Anhang Teil I.B/II hebt die 50er-Schwelle auf) vs.
+  `.teleologischNachErwG50NurBeiSektorKanalpflicht` (ErwG 50: nur Unternehmen mit eigener
+  sektoraler Kanalpflicht; rechtlich nicht verbindlich nach EuGH C-162/97 *Nilsson*, Rn. 54).
+* `LesartArt9Abs1fVerspaeteteBestaetigung`: `.wortlautStartBeiBestaetigung` (wörtlicher
+  Fristbeginn bei verspäteter Bestätigung an Tag `t > 7`) vs. `.teleologischGekapptAufSieben`
+  (Begrenzung auf `min t 7`, damit verspätete Bestätigung nicht besserstellt als Unterlassen).
 
 Nicht modelliert:
 * Einzelkatalog der behördlichen Website-Veröffentlichungspflichten nach Art. 13 Buchst. a–h
@@ -131,7 +145,7 @@ def art8_9 : Zitat := zitat "02019L1937-20241230" "Art. 8 Abs. 9"
   die geteilten internen Meldekanäle von den einschlägigen externen Meldekanälen getrennt und \
   gegenüber diesen autonom sind."
 
-def art9_1_b_und_f : Zitat := zitat "02019L1937-20241230" "Art. 9 Abs. 1 Buchst. b und f"
+def art9_1_b : Zitat := zitat "02019L1937-20241230" "Art. 9 Abs. 1 Buchst. b"
   "b) eine innerhalb einer Frist von sieben Tagen nach Eingang der Meldung an den Hinweisgeber zu \
   richtende Bestätigung dieses Eingangs;"
 
@@ -153,7 +167,7 @@ def art10 : Zitat := zitat "02019L1937-20241230" "Art. 10"
   interne Meldekanäle Meldung erstattet haben, oder indem sie direkt über externe Meldekanäle \
   Meldung erstatten."
 
-def art11_2_b_d_f : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 2 Buchst. b"
+def art11_2_b : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 2 Buchst. b"
   "den Eingang der Meldungen umgehend, und in jedem Fall innerhalb von sieben Tagen nach dem \
   Eingang der Meldung, bestätigen, sofern der Hinweisgeber sich nicht ausdrücklich dagegen \
   ausgesprochen oder die zuständige Behörde hinreichenden Grund zu der Annahme hat, dass die \
@@ -169,7 +183,30 @@ def art11_2_f : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 2 Buchst. f"
   Einrichtungen und sonstigen Stellen der Union zur weiteren Untersuchung weiterleiten, sofern \
   diese Möglichkeit nach dem Unionsrecht oder dem nationalen Recht besteht."
 
-def art11_3_bis_6 : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 6"
+def art11_3 : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 3"
+  "Die Mitgliedstaaten können vorsehen, dass die zuständigen Behörden nach ordnungsgemäßer Prüfung \
+  des Sachverhalts entscheiden können, dass ein gemeldeter Verstoß eindeutig geringfügig ist und \
+  mit Ausnahme des Abschlusses des Verfahrens keine weiteren Folgemaßnahmen gemäß dieser \
+  Richtlinie erfordert. Dies berührt nicht andere Verpflichtungen oder andere geltende Verfahren \
+  zum Vorgehen gegen den gemeldeten Verstoß, oder den durch diese Richtlinie gewährten Schutz in \
+  Bezug auf interne oder externe Meldungen. In diesem Fall teilen die zuständigen Behörden dem \
+  Hinweisgeber ihre Entscheidung und die Gründe hierfür mit."
+
+def art11_4 : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 4"
+  "Die Mitgliedstaaten können vorsehen, dass die zuständigen Behörden entscheiden können, \
+  Verfahren im Falle von wiederholten Meldungen abzuschließen, die im Vergleich zu einer \
+  vorangegangenen Meldung, für die die einschlägigen Verfahren abgeschlossen wurden, keine \
+  zweckdienlichen neuen Informationen über Verstöße beinhalten, es sei denn, neue rechtliche oder \
+  sachliche Umstände rechtfertigen ein anderes Vorgehen. In diesem Fall teilen die zuständigen \
+  Behörden dem Hinweisgeber ihre Entscheidung und die Gründe hierfür mit."
+
+def art11_5 : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 5"
+  "Für den Fall, dass sehr viele Meldungen eingehen, können die Mitgliedstaaten vorsehen, dass \
+  die zuständigen Behörden Meldungen von schwerwiegenden Verstößen oder von Verstößen gegen \
+  wesentliche in den Anwendungsbereich dieser Richtlinie fallende Bestimmungen vorrangig \
+  behandeln können; dies gilt unbeschadet des Zeitrahmens gemäß Absatz 2 Buchstabe d."
+
+def art11_6 : Zitat := zitat "02019L1937-20241230" "Art. 11 Abs. 6"
   "Die Mitgliedstaaten stellen sicher, dass Behörden, die eine Meldung erhalten haben, aber nicht \
   befugt sind, gegen den gemeldeten Verstoß vorzugehen, die Meldung innerhalb einer angemessenen \
   Frist auf sichere Weise an die zuständige Behörde weiterleiten und den Hinweisgeber unverzüglich \
@@ -245,6 +282,41 @@ def art18_1 : Zitat := zitat "02019L1937-20241230" "Art. 18 Abs. 1"
   aufbewahrt, als dies erforderlich und verhältnismäßig ist, um die von dieser Richtlinie \
   auferlegten Anforderungen oder andere Anforderungen nach Unionsrecht oder nationalem Recht zu \
   erfüllen."
+
+def art18_2 : Zitat := zitat "02019L1937-20241230" "Art. 18 Abs. 2"
+  "Bei telefonisch oder mittels einer anderen Art der Sprachübermittlung erfolgten Meldungen, die \
+  aufgezeichnet werden, sind die juristischen Personen des privaten und öffentlichen Sektors und \
+  die zuständigen Behörden vorbehaltlich der Zustimmung des Hinweisgebers berechtigt, die \
+  mündliche Meldung auf eine der folgenden Weisen dokumentieren: a) durch Erstellung einer \
+  Tonaufzeichnung des Gesprächs in dauerhafter und abrufbarer Form, oder b) durch vollständige \
+  und genaue Niederschrift des Gesprächs durch die für die Bearbeitung der Meldungen \
+  verantwortlichen Mitarbeiter. Juristische Personen des privaten und öffentlichen Sektors und die \
+  zuständigen Behörden geben dem Hinweisgeber Gelegenheit, die Niederschrift zu überprüfen, \
+  gegebenenfalls zu korrigieren und durch seine Unterschrift zu bestätigen."
+
+def art18_3 : Zitat := zitat "02019L1937-20241230" "Art. 18 Abs. 3"
+  "Bei telefonisch oder mittels einer anderen Art der Sprachübermittlung erfolgten Meldungen, die \
+  nicht aufgezeichnet werden, sind juristische Personen des privaten und des öffentlichen Sektors \
+  und die zuständigen Behörden berechtigt, die mündliche Meldung mittels eines genauen, von den \
+  für die Bearbeitung der Meldungen verantwortlichen Mitarbeitern erstellten Gesprächsprotokolls \
+  zu dokumentieren. Juristische Personen des privaten und des öffentlichen Sektors und die \
+  zuständigen Behörden geben dem Hinweisgeber Gelegenheit, das Gesprächsprotokoll zu überprüfen, \
+  gegebenenfalls zu korrigieren und durch seine Unterschrift zu bestätigen."
+
+def art18_4 : Zitat := zitat "02019L1937-20241230" "Art. 18 Abs. 4"
+  "Bittet ein Hinweisgeber gemäß Artikel 9 Absatz 2 und Artikel 12 Absatz 2 um eine Zusammenkunft \
+  mit den Mitarbeitern der juristischen Personen des privaten und öffentlichen Sektors oder der \
+  zuständigen Behörden, um einen Verstoß zu melden, so sorgen die juristischen Personen des \
+  privaten und öffentlichen Sektors und die zuständigen Behörden vorbehaltlich der Zustimmung des \
+  Hinweisgebers dafür, dass vollständige und genaue Aufzeichnungen über die Zusammenkunft in \
+  dauerhafter und abrufbarer Form aufbewahrt werden. Juristische Personen des privaten und \
+  öffentlichen Sektors und die zuständigen Behörden sind berechtigt, die Zusammenkunft auf eine \
+  der folgenden Weisen zu dokumentieren: a) durch Erstellung einer Tonaufzeichnung des Gesprächs \
+  in dauerhafter und abrufbarer Form, oder b) durch ein von den für die Bearbeitung der Meldung \
+  verantwortlichen Mitarbeitern erstelltes genaues Protokoll der Zusammenkunft. Juristische \
+  Personen des privaten und öffentlichen Sektors und die zuständigen Behörden geben dem \
+  Hinweisgeber Gelegenheit, das Protokoll der Zusammenkunft zu überprüfen, gegebenenfalls zu \
+  korrigieren und durch seine Unterschrift zu bestätigen."
 
 def erwg33 : Zitat := zitat "32019L1937" "ErwG 33"
   "Zugleich sollte der Hinweisgeber den Meldekanal wählen können, der sich angesichts der \
@@ -334,11 +406,36 @@ structure InternerKanalLageArt8 where
   msAusnahmeOeffentlichArt8Abs9 : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Pflicht zur Einrichtung eines internen Meldekanals nach Art. 8 Abs. 1, 3, 4, 7 und 9. -/
-def pflichtInternerKanalArt8 (l : InternerKanalLageArt8) : Ergebnis :=
+/-- Auslegungslesart zur Reichweite der Null-Schwelle in Art. 8 Abs. 4 i. V. m. ErwG 50:
+    * `.wortlautArt8Abs4JedeErfassung`: Wortlaut des Art. 8 Abs. 4 („die unter die im Anhang in
+      den Teilen I.B und II genannten Unionsrechtsakte fallen“) — auch Unternehmen, deren
+      Teil-I.B/II-Rechtsakt selbst keine internen Meldekanäle vorschreibt (z. B. EMIR
+      VO (EU) Nr. 648/2012, Transparenz-RL 2004/109/EG, Aktionärsrechte-RL 2007/36/EG), unterliegen
+      der `0`-Arbeitnehmer-Schwelle.
+    * `.teleologischNachErwG50NurBeiSektorKanalpflicht`: Engere Lesart im Anschluss an ErwG 50
+      („zur Einrichtung interner Meldekanäle verpflichtet sind“; rechtlich nicht verbindlich nach
+      EuGH C-162/97 *Nilsson*, Rn. 54) — ohne eigene sektorale Kanalpflicht bleibt die
+      50-Arbeitnehmer-Schwelle des Art. 8 Abs. 3 maßgeblich. -/
+inductive LesartArt8Abs4Nullschwelle where
+  | wortlautArt8Abs4JedeErfassung
+  | teleologischNachErwG50NurBeiSektorKanalpflicht
+deriving DecidableEq, Repr
+
+/-- Pflicht zur Einrichtung eines internen Meldekanals nach Art. 8 Abs. 1, 3, 4, 7 und 9 unter
+    expliziter Berücksichtigung von `LesartArt8Abs4Nullschwelle` (Wortlaut Art. 8 Abs. 4 vs.
+    ErwG 50) und `sektoraktVerpflichtetZuInternemKanal`. -/
+def pflichtInternerKanalArt8NachLesart
+    (lesart : LesartArt8Abs4Nullschwelle)
+    (l : InternerKanalLageArt8)
+    (sektoraktVerpflichtetZuInternemKanal : Bool) : Ergebnis :=
   match l.traeger with
   | .privaterSektor =>
-    if l.faelltUnterAnhangTeilIBOderTeilII then .ja
+    let nullSchwelleGreift : Bool :=
+      match lesart with
+      | .wortlautArt8Abs4JedeErfassung => l.faelltUnterAnhangTeilIBOderTeilII
+      | .teleologischNachErwG50NurBeiSektorKanalpflicht =>
+        l.faelltUnterAnhangTeilIBOderTeilII && sektoraktVerpflichtetZuInternemKanal
+    if nullSchwelleGreift then .ja
     else if l.arbeitnehmer ≥ schwellePrivatArbeitnehmer then .ja
     else vonOption l.msRisikopflichtArt8Abs7
   | .gemeinde einwohner =>
@@ -351,6 +448,11 @@ def pflichtInternerKanalArt8 (l : InternerKanalLageArt8) : Ergebnis :=
       ergebnisNicht (vonOption l.msAusnahmeOeffentlichArt8Abs9)
     else
       .ja
+
+/-- Pflicht zur Einrichtung eines internen Meldekanals nach Art. 8 Abs. 1, 3, 4, 7 und 9
+    (Wortlautlesart des Art. 8 Abs. 4). -/
+def pflichtInternerKanalArt8 (l : InternerKanalLageArt8) : Ergebnis :=
+  pflichtInternerKanalArt8NachLesart .wortlautArt8Abs4JedeErfassung l true
 
 /-- Art. 8 Abs. 6: Zulässigkeit des Teilens von Ressourcen (Entgegennahme und Untersuchungen) für
     juristische Personen des privaten Sektors mit `50` bis `249` Arbeitnehmern. -/
@@ -415,29 +517,51 @@ def kanalFormKonform (istExtern : Bool) (schriftlichMoeglich muendlichMoeglich :
 def interneBestaetigungFristgerechtArt9 (tageNachEingang : Nat) : Bool :=
   tageNachEingang ≤ fristEingangsbestaetigungTage
 
-/-- Art. 9 Abs. 1 Buchst. f: Interne Rückmeldefrist von maximal `3` Monaten ab Eingangsbestätigung
-    bzw. — falls der Eingang nicht bestätigt wurde — `3` Monate nach Ablauf der 7-Tage-Frist.
+/-- Art. 9 Abs. 1 Buchst. f: Interne Rückmeldefrist von maximal `3` Monaten ab dem maßgeblichen
+    Fristbeginn (Eingangsbestätigung bzw. Ablauf der 7-Tage-Frist bei unterbliebener Bestätigung,
+    vgl. `starttagInterneRueckmeldefristArt9`).
     Liefert bei Überschreitung der 3 Monate stets `.nein`, innerhalb der 3 Monate `.ja` nur bei
-    geklärter Angemessenheit (`.offen` wenn `angemessen = none`). -/
+    geklärter Angemessenheit (`.offen` wenn `angemessenerZeitrahmen = none`). -/
 def interneRueckmeldungFristgerechtArt9
-    (bestaetigungErfolgt : Bool)
-    (dauerAbBestaetigungOderTag7 : MonatsFrist)
+    (dauerAbStarttag : MonatsFrist)
     (angemessenerZeitrahmen : Option Bool := some true) : Ergebnis :=
-  let _ := bestaetigungErfolgt
-  if dauerAbBestaetigungOderTag7.innerhalbMonate fristRueckmeldungRegelMonate then
+  if dauerAbStarttag.innerhalbMonate fristRueckmeldungRegelMonate then
     vonOption angemessenerZeitrahmen
   else
     .nein
 
-/-- Berechnet den maximal zulässigen Starttag (in Tagen nach Eingang der Meldung) der internen
-    3-Monats-Rückmeldefrist nach Art. 9 Abs. 1 Buchst. f:
-    * Erfolgt die Bestätigung an Tag `t ≤ 7`, beginnt die 3-Monats-Frist an Tag `t`.
-    * Unterbleibt die Bestätigung pflichtwidrig (`none`), beginnt die 3-Monats-Frist erst nach
-      Ablauf der 7-Tage-Frist an Tag `7`! -/
-def starttagInterneRueckmeldefristArt9 (bestaetigungstag : Option Nat) : Nat :=
+/-- Auslegungslesart für den Beginn der internen 3-Monats-Rückmeldefrist nach Art. 9 Abs. 1
+    Buchst. f im Fall einer **verspäteten** Eingangsbestätigung (`t > 7` Tage):
+    * `.wortlautStartBeiBestaetigung`: Reiner Wortlaut („ab der Bestätigung des Eingangs der
+      Meldung“) — eine pflichtwidrig verspätete Bestätigung an Tag `t > 7` verschiebt den
+      Fristbeginn wortlautgemäß auf Tag `t` (echte Wortlautanomalie gegenüber unterbliebener
+      Bestätigung, die an Tag `7` startet!).
+    * `.teleologischGekapptAufSieben`: Teleologische Kappung auf höchstens Tag `7` (`min t 7`),
+      damit eine verspätete Bestätigung nicht mehr Zeit verschafft als das völlige Unterlassen der
+      Bestätigung (`none` → Tag `7`). -/
+inductive LesartArt9Abs1fVerspaeteteBestaetigung where
+  | wortlautStartBeiBestaetigung
+  | teleologischGekapptAufSieben
+deriving DecidableEq, Repr
+
+/-- Berechnet den Starttag (in Tagen nach Eingang der Meldung) der internen 3-Monats-Rückmeldefrist
+    nach Art. 9 Abs. 1 Buchst. f:
+    * Erfolgt die Bestätigung fristgerecht an Tag `t ≤ 7`, beginnt die 3-Monats-Frist unter beiden
+      Lesarten an Tag `t`.
+    * Unterbleibt die Bestätigung (`none`), beginnt die 3-Monats-Frist an Tag `7` — identisch mit
+      einer rechtmäßigen Bestätigung am 7. Tag (kein Bonus gegenüber Tag `7`!).
+    * Erfolgt die Bestätigung pflichtwidrig verspätet an Tag `t > 7`, liefert der Wortlaut
+      (`.wortlautStartBeiBestaetigung`) Tag `t`, die teleologische Lesart
+      (`.teleologischGekapptAufSieben`) dagegen `min t 7 = 7`. -/
+def starttagInterneRueckmeldefristArt9
+    (lesart : LesartArt9Abs1fVerspaeteteBestaetigung)
+    (bestaetigungstag : Option Nat) : Nat :=
   match bestaetigungstag with
-  | some t => t
   | none => fristEingangsbestaetigungTage
+  | some t =>
+    match lesart with
+    | .wortlautStartBeiBestaetigung => t
+    | .teleologischGekapptAufSieben => min t fristEingangsbestaetigungTage
 
 /-- Art. 11 Abs. 2 Buchst. b: Prüfung der externen Eingangsbestätigung („umgehend, und in jedem
     Fall innerhalb von sieben Tagen“), einschließlich der zwei gesetzlichen Befreiungstatbestände. -/
@@ -632,6 +756,33 @@ theorem art8_schwelle_49_50_und_nullschwelle_finanzsektor :
 theorem art8_abs4_nullschwelle_universell (n : Nat) (r : Option Bool) (a : Option Bool) :
     pflichtInternerKanalArt8 ⟨.privaterSektor, n, true, r, a⟩ = .ja := rfl
 
+/-- Struktureller Satz zu Art. 8 Abs. 4 vs. ErwG 50 (`LesartArt8Abs4Nullschwelle`):
+    1. Für ein kleines Unternehmen (`n < 50`, z. B. `n = 12` Industrieunternehmen unter EMIR) im
+       Anwendungsbereich eines Anhang-I.B/II-Rechtsakts *ohne* eigene sektorale Kanalpflicht
+       (`sektoraktVerpflichtetZuInternemKanal = false`) und ohne nationale Risikopflicht nach
+       Art. 8 Abs. 7 divergieren Wortlaut (`.ja`) und ErwG-50-Lesart (`.nein`).
+    2. Sobald entweder `n ≥ 50` oder der Sektorakt selbst zur Kanaleinrichtung verpflichtet,
+       stimmen beide Lesarten überein (`.ja`). -/
+theorem art8_abs4_vs_erwg50_nullschwelle_divergenz :
+    (∀ n : Nat, n < 50 →
+      pflichtInternerKanalArt8NachLesart .wortlautArt8Abs4JedeErfassung
+        ⟨.privaterSektor, n, true, some false, none⟩ false = .ja ∧
+      pflichtInternerKanalArt8NachLesart .teleologischNachErwG50NurBeiSektorKanalpflicht
+        ⟨.privaterSektor, n, true, some false, none⟩ false = .nein) ∧
+    (∀ n : Nat,
+      pflichtInternerKanalArt8NachLesart .wortlautArt8Abs4JedeErfassung
+        ⟨.privaterSektor, n, true, some false, none⟩ true = .ja ∧
+      pflichtInternerKanalArt8NachLesart .teleologischNachErwG50NurBeiSektorKanalpflicht
+        ⟨.privaterSektor, n, true, some false, none⟩ true = .ja) := by
+  refine ⟨?_, ?_⟩
+  · intro n hn
+    have hnot : ¬ (n ≥ schwellePrivatArbeitnehmer) := by
+      simp only [schwellePrivatArbeitnehmer]
+      omega
+    simp [pflichtInternerKanalArt8NachLesart, hnot, vonOption]
+  · intro n
+    simp [pflichtInternerKanalArt8NachLesart]
+
 /-- Art. 8 Abs. 6 — Beidseitige Grenzen `49 / 50` und `249 / 250` für das Teilen von Ressourcen
     im privaten Sektor. -/
 theorem art8_abs6_ressourcenteilung_grenzen_49_50_249_250 :
@@ -689,9 +840,9 @@ theorem frist_eingangsbestaetigung_7_8_tage :
 /-- Art. 9 Abs. 1 Buchst. f & Art. 11 Abs. 2 Buchst. d — Beidseitige `3 / 4`- und `6 / 7`-Monats-
     Grenzen (sowie tagesgenaue Kante `(3, 0)` vs. `(3, 1)` und `(6, 0)` vs. `(6, 1)`). -/
 theorem frist_rueckmeldung_3_4_und_6_7_monate :
-    interneRueckmeldungFristgerechtArt9 true ⟨3, 0⟩ (some true) = .ja ∧
-    interneRueckmeldungFristgerechtArt9 true ⟨3, 1⟩ (some true) = .nein ∧
-    interneRueckmeldungFristgerechtArt9 true ⟨4, 0⟩ (some true) = .nein ∧
+    interneRueckmeldungFristgerechtArt9 ⟨3, 0⟩ (some true) = .ja ∧
+    interneRueckmeldungFristgerechtArt9 ⟨3, 1⟩ (some true) = .nein ∧
+    interneRueckmeldungFristgerechtArt9 ⟨4, 0⟩ (some true) = .nein ∧
     externeRueckmeldungFristgerechtArt11 ⟨3, 0⟩ (some false) (some true) = .ja ∧
     externeRueckmeldungFristgerechtArt11 ⟨3, 1⟩ (some false) (some true) = .nein ∧
     externeRueckmeldungFristgerechtArt11 ⟨4, 0⟩ (some false) (some true) = .nein ∧
@@ -702,14 +853,35 @@ theorem frist_rueckmeldung_3_4_und_6_7_monate :
     externeRueckmeldungFristgerechtArt11 ⟨7, 0⟩ (some true) (some true) = .nein := by
   decide
 
-/-- Art. 9 Abs. 1 Buchst. f Paradoxon: Eine sofortige Eingangsbestätigung an Tag 0 lässt die
-    3-Monats-Rückmeldefrist sofort beginnen (`Starttag 0`); wer die Bestätigungspflicht des
-    Art. 9 Abs. 1 Buchst. b dagegen verletzt (`none`), gewinnt den maximalen Aufschub von 7 Tagen
-    (`Starttag 7 > 0`) für den Ablauf der Rückmeldefrist! -/
-theorem art9_abs1_f_paradoxon_unterbliebene_bestaetigung :
-    starttagInterneRueckmeldefristArt9 (some 0) < starttagInterneRueckmeldefristArt9 none ∧
-    starttagInterneRueckmeldefristArt9 (some 7) = starttagInterneRueckmeldefristArt9 none := by
-  decide
+/-- Art. 9 Abs. 1 Buchst. f — Fristbeginn und echte Wortlautanomalie bei **verspäteter**
+    Eingangsbestätigung (`t > 7`):
+    1. Das Unterlassen der Bestätigung (`none`) ergibt Tag `7` — identisch mit einer rechtmäßigen
+       Bestätigung am 7. Tag (`some 7`), also **kein** Aufschubbonus gegenüber Tag `7`.
+    2. Für jede fristgerechte Bestätigung (`t ≤ 7`) stimmen Wortlaut- und teleologische Lesart
+       überein (`starttag = t`).
+    3. Erst bei **verspäteter** Bestätigung (`t > 7`, z. B. Tag `30`) entsteht die echte
+       Wortlautanomalie: Der bloße Wortlaut („ab der Bestätigung“) verschiebt den Fristbeginn auf
+       Tag `t > 7`, während die teleologische Kappung (`min t 7`) ihn auf Tag `7` begrenzt. -/
+theorem art9_abs1_f_fristbeginn_und_verspaetete_bestaetigung :
+    starttagInterneRueckmeldefristArt9 .wortlautStartBeiBestaetigung (some 7) =
+      starttagInterneRueckmeldefristArt9 .wortlautStartBeiBestaetigung none ∧
+    starttagInterneRueckmeldefristArt9 .teleologischGekapptAufSieben (some 7) =
+      starttagInterneRueckmeldefristArt9 .teleologischGekapptAufSieben none ∧
+    starttagInterneRueckmeldefristArt9 .wortlautStartBeiBestaetigung (some 30) = 30 ∧
+    starttagInterneRueckmeldefristArt9 .teleologischGekapptAufSieben (some 30) = 7 ∧
+    (∀ t : Nat, t ≤ 7 →
+      starttagInterneRueckmeldefristArt9 .wortlautStartBeiBestaetigung (some t) =
+        starttagInterneRueckmeldefristArt9 .teleologischGekapptAufSieben (some t)) ∧
+    (∀ t : Nat, t > 7 →
+      starttagInterneRueckmeldefristArt9 .teleologischGekapptAufSieben (some t) <
+        starttagInterneRueckmeldefristArt9 .wortlautStartBeiBestaetigung (some t)) := by
+  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_⟩
+  · intro t ht
+    simp only [starttagInterneRueckmeldefristArt9, fristEingangsbestaetigungTage]
+    omega
+  · intro t ht
+    simp only [starttagInterneRueckmeldefristArt9, fristEingangsbestaetigungTage]
+    omega
 
 /-- Art. 14 — Beidseitige `3 / 4`-Jahres-Grenze für die behördliche Verfahrensüberprüfung. -/
 theorem art14_ueberpruefungsfrist_3_4_jahre :

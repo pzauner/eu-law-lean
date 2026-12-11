@@ -10,6 +10,11 @@ import EuLawLean.PSD2.GeltungUndZugang
 import EuLawLean.Verbraucherrechte.GeltungUndInformation
 import EuLawLean.DMA.Benennung
 import EuLawLean.ePrivacy.GeltungUndVertraulichkeit
+import EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken
+import EuLawLean.MiCA.GeltungUndTokenKategorien
+import EuLawLean.MiCA.CaspMarktmissbrauchUndDora
+import EuLawLean.Verbraucherkredit.GeltungUndAusnahmen
+import EuLawLean.AIAct.GeltungUndVerbote
 
 /-!
 # Hinweisgeber-Richtlinie: Repressalienschutz, Haftung, Beweislast, Fristen und Cross-Act-Brücken (Art. 19–27 RL (EU) 2019/1937)
@@ -41,11 +46,19 @@ Modelliert:
     (`LesartArt21Abs5Beweislast`):** Gegenüberstellung des deutschen Wortlauts („geltend macht,
     diese Benachteiligung infolge seiner Meldung … erlitten zu haben“) mit der englischen und
     französischen Fassung (*„establishing that he or she reported … and suffered a detriment“* /
-    *„établisse qu’il a effectué un signalement … et qu’il a subi un préjudice“*, vgl. ErwG 93 DE
-    „darlegt“);
-  - **Motivunabhängigkeit nach Art. 21 Abs. 7 i. V. m. ErwG 32** im reinen Textvergleich (ohne
-    erfundenen Modul-Import) zur subjektiven Gemeinwohl-Absicht in **Art. 5 Buchst. b
-    Geschäftsgeheimnis-RL (EU) 2016/943** (ErwG 98).
+    *„établisse qu’il a effectué un signalement … et qu’il a subi un préjudice“*; vgl. ErwG 93
+    mit Anscheinsbeweis / *prima facie*: EN *„demonstrates prima facie“*, FR *„démontre à
+    première vue“*, DE „darlegt“, sowie die dänische Berichtigung **`32019L1937R(03)`** vom
+    7. 2. 2025, ABl. L, 2025/90132, die in ErwG 93 DA das Kausalitätselement *„som følge deraf“*
+    ausdrücklich streicht);
+  - **Live Cross-Act-Brücke zu `EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken`
+    (Motivunabhängigkeit nach Art. 21 Abs. 7 UAbs. 2 i. V. m. ErwG 32 vs. Gemeinwohlabsicht nach
+    Art. 5 Buchst. b RL (EU) 2016/943):** Im Anwendungsbereich des Art. 2 gilt die Offenlegung über
+    Art. 21 Abs. 7 UAbs. 2 als nach Unionsrecht erlaubt i. S. d. Art. 3 Abs. 2 RL (EU) 2016/943
+    (unabhängig vom subjektiven Motiv); außerhalb des Art. 2 gelten die Ausnahmen der
+    RL (EU) 2016/943 eigenständig fort (ErwG 98), sodass Art. 5 Buchst. b RL (EU) 2016/943 verlangt,
+    „sofern der Antragsgegner in der Absicht gehandelt hat, das allgemeine öffentliche Interesse zu
+    schützen“.
 * **Art. 22–27 (Betroffenenschutz, Sanktionen, Verzichtssperre, Verschlechterungsverbot und
   gestaffelte Umsetzungsfristen):**
   - Identitätsschutz und Verteidigungsrechte betroffener Personen (Art. 22);
@@ -55,10 +68,21 @@ Modelliert:
   - Günstigere Behandlung und Regressionsverbot (Art. 25);
   - Gestaffelte Umsetzungsfristen des Art. 26 (**`2021-12-17`** allgemein nach Abs. 1 vs.
     **`2023-12-17`** für `50–249` Arbeitnehmer im privaten Sektor nach Abs. 2 i. V. m. Art. 8
-    Abs. 3, nicht aber für Art. 8 Abs. 4!) einschließlich der deutschen Sprachauslassung in Art. 26
-    Abs. 2 (`LesartArt26Abs2Wortlaut`, rechtlich aufgefangen durch den Verweis auf Art. 8 Abs. 3)
-    und der Kommissionsberichtstermine des Art. 27 (`2023-12-17` und `2025-12-17`).
+    Abs. 3 — **Übergangsfrist am `17. 12. 2023` abgelaufen**) mit expliziter
+    `LesartArt26Abs2Art8Abs4` für das umstrittene Verhältnis zu Art. 8 Abs. 4 sowie isolierter
+    Prüfung der deutschen Sprachauslassung in Art. 26 Abs. 2 (`LesartArt26Abs2Wortlaut`),
+    ergänzt um die Kommissionsberichtstermine des Art. 27 (`2023-12-17` und `2025-12-17`).
 * **Live Cross-Act-Brücken** gegen bestehende Module des Repositories:
+  - `EuLawLean.Geschaeftsgeheimnisse`: Art. 21 Abs. 7 UAbs. 2 RL 2019/1937 → Art. 3 Abs. 2
+    RL 2016/943 (motivunabhängige Rechtmäßigkeit) vs. Art. 5 Buchst. b RL 2016/943
+    (Gemeinwohlabsicht außerhalb des Art. 2);
+  - `EuLawLean.MiCA`: Art. 116 MiCA (Anwendungsbefehl) + Art. 147 MiCA (Anhang Teil I.B Ziff. xxii,
+    Umsetzungsfrist `2024-12-30` nach Art. 148 Abs. 1 MiCA) im Zusammenspiel mit dem vorgezogenen
+    ART/EMT-Geltungsbeginn (`2024-06-30`, Art. 149 Abs. 3 MiCA), kleinen CASP unter Art. 8 Abs. 4
+    RL 2019/1937 und der Dreiteilung MiCA (Teil I.B) vs. DMA (Teil I.J) vs. KI-VO (Art. 87
+    außerhalb des Anhangs);
+  - `EuLawLean.Verbraucherkredit` & `EuLawLean.AIAct`: Dynamische CCD2-Nachfolge ab `2026-11-20`
+    (Art. 47 UAbs. 2 und 4 CCD2) sowie Art. 87 KI-VO ab `2026-08-02` (Art. 113 KI-VO);
   - `EuLawLean.DSGVO`: Zusammenspiel von Art. 17 RL 2019/1937 (sofortige Löschpflicht offensichtlich
     irrelevanter Daten) und Art. 17 Abs. 1/3 DSGVO (Löschungssperre zugunsten laufender
     Untersuchungen und Vertraulichkeit);
@@ -80,11 +104,18 @@ Modelliert:
 Lesarten:
 * `LesartArt21Abs5Beweislast`: `.deWortlautGeltendMachen` (DE: „geltend macht, diese
   Benachteiligung infolge seiner Meldung … erlitten zu haben“) vs. `.enFrWortlautDarlegenNachweisen`
-  (EN „establishing“ / FR „établisse“ + ErwG 93 DE „darlegt“: objektiver Nachweis von Meldung und
-  Benachteiligung löst Kausalitätsvermutung aus).
+  (EN „establishing“ / FR „établisse“ i. V. m. ErwG 93 — Anscheinsbeweis / *prima facie*: EN
+  „demonstrates prima facie“, FR „démontre à première vue“, DE „darlegt“; bestätigt durch
+  Berichtigung `32019L1937R(03)` vom 7. 2. 2025, die in ErwG 93 DA „som følge deraf“ streicht).
+* `LesartArt26Abs2Art8Abs4`: `.art8Abs4OhneAufschub` (Teil-I.B/II-Rechtsträger profitieren auch
+  bei 50–249 Arbeitnehmern nicht vom Aufschub bis `17. 12. 2023`) vs.
+  `.art8Abs4MitAufschubBei50Bis249` (Art. 8 Abs. 4 hebt nur die 50er-Schwelle auf; ein privates
+  Teil-I.B/II-Unternehmen mit 50–249 Arbeitnehmern fällt zugleich unter Art. 8 Abs. 3 und damit
+  historisch bis `17. 12. 2023` unter Art. 26 Abs. 2). Praktisch seit `17. 12. 2023` erledigt.
 * `LesartArt26Abs2Wortlaut`: `.deIsolierterWortlautOhnePrivat` (Auslassung von „des privaten
-  Sektors“ im deutschen Satzteil) vs. `.systematischMitArt8Abs3UndEnFr` (korrekte Bindung an den
-  privaten Sektor über den Verweis auf Art. 8 Abs. 3 und die EN/FR-Fassungen).
+  Sektors“ im deutschen Satzteil des Art. 26 Abs. 2) vs. `.systematischMitArt8Abs3UndEnFr`
+  (korrekte Bindung an den privaten Sektor über den Verweis auf Art. 8 Abs. 3 und EN/FR).
+  Praktisch seit `17. 12. 2023` erledigt.
 
 Nicht modelliert:
 * Nationales Prozess-, Arbeits-, Schadensersatz- und einstweiliges Rechtsschutzrecht (Art. 21
@@ -119,6 +150,8 @@ def art19_zitat : Zitat := zitat "02019L1937-20241230" "Art. 19"
   vorzeitige Kündigung oder Aufhebung eines Vertrags über Waren oder Dienstleistungen; n) Entzug \
   einer Lizenz oder einer Genehmigung; o) psychiatrische oder ärztliche Überweisungen."
 
+/-- Art. 20 Abs. 1 Buchst. c im Primärtext (quellentextbelegter Fehlverweis auf die Mediations-RL
+    2008/52/EG statt auf die Prozesskostenhilfe-RL 2003/8/EG in allen geprüften Sprachfassungen). -/
 def art20_1_c : Zitat := zitat "02019L1937-20241230" "Art. 20 Abs. 1 Buchst. c"
   "Prozesskostenhilfe in Strafverfahren und in grenzüberschreitenden Zivilverfahren gemäß der \
   Richtlinie (EU) 2016/1919 und der Richtlinie 2008/52/EG des Europäischen Parlaments und des \
@@ -210,7 +243,7 @@ def art26_1_bis_2 : Zitat := zitat "02019L1937-20241230" "Art. 26 Abs. 1–2"
   Kraft, die erforderlich sind, um der Verpflichtung nach Artikel 8 Absatz 3, interne Meldekanäle \
   einzurichten, nachzukommen."
 
-def art27_1_und_3 : Zitat := zitat "02019L1937-20241230" "Art. 27 Abs. 1"
+def art27_1 : Zitat := zitat "02019L1937-20241230" "Art. 27 Abs. 1"
   "Auf der Grundlage der übermittelten Informationen legt die Kommission dem Europäischen \
   Parlament und dem Rat bis zum 17. Dezember 2023 einen Bericht über die Umsetzung und Anwendung \
   dieser Richtlinie vor."
@@ -235,6 +268,40 @@ def erwg98 : Zitat := zitat "32019L1937" "ErwG 98"
   Richtlinie (EU) 2016/943 vorgesehenen zivilrechtlichen Schutzmaßnahmen, Verfahren und \
   Rechtsbehelfe sowie Ausnahmen sollten weiterhin immer dann gelten, wenn eine Offenlegung von \
   Geschäftsgeheimnissen nicht in den Anwendungsbereich der vorliegenden Richtlinie fällt."
+
+def rl2016_943_art3_2 : Zitat := zitat "32016L0943" "Art. 3 Abs. 2 RL (EU) 2016/943"
+  "Der Erwerb, die Nutzung oder die Offenlegung eines Geschäftsgeheimnisses gilt insofern als \
+  rechtmäßig, als der Erwerb, die Nutzung oder die Offenlegung durch Unionsrecht oder nationales \
+  Recht vorgeschrieben oder erlaubt ist."
+
+def rl2016_943_art5_b : Zitat := zitat "32016L0943" "Art. 5 Buchst. b RL (EU) 2016/943"
+  "zur Aufdeckung eines beruflichen oder sonstigen Fehlverhaltens oder einer illegalen Tätigkeit, \
+  sofern der Antragsgegner in der Absicht gehandelt hat, das allgemeine öffentliche Interesse zu \
+  schützen;"
+
+def mica_art116 : Zitat := zitat "02023R1114-20240109" "Art. 116 MiCA"
+  "Für die Meldung von Verstößen gegen diese Verordnung und den Schutz von Personen, die solche \
+  Verstöße melden, gilt die Richtlinie (EU) 2019/1937."
+
+def mica_art147 : Zitat := zitat "02023R1114-20240109" "Art. 147 MiCA"
+  "In Teil I.B des Anhangs der Richtlinie (EU) 2019/1937 wird folgende Nummer angefügt: „xxii) \
+  Verordnung (EU) 2023/1114 des Europäischen Parlaments und des Rates vom 31. Mai 2023 über \
+  Märkte für Kryptowerte und zur Änderung der Verordnungen (EU) Nr. 1093/2010 und (EU) \
+  Nr. 1095/2010 sowie der Richtlinien 2013/36/EU und (EU) 2019/1937 (ABl. L 150 vom 9.6.2023, \
+  S. 40).“"
+
+def mica_art148_1 : Zitat := zitat "02023R1114-20240109" "Art. 148 Abs. 1 MiCA"
+  "Die Mitgliedstaaten erlassen und veröffentlichen bis zum 30. Dezember 2024 die Rechts- und \
+  Verwaltungsvorschriften an, die erforderlich sind, um den Artikeln 146 und 147 nachzukommen."
+
+def ccd2_art47 : Zitat := zitat "02023L2225-20231030" "Art. 47 CCD2"
+  "Die Richtlinie 2008/48/EG wird mit Wirkung vom 20. November 2026 aufgehoben. Ungeachtet des \
+  Unterabsatzes 1 gilt für Kreditverträge, die am 20. November 2026 bestehen, bis zu deren \
+  Beendigung weiter die Richtlinie 2008/48/EG. Die Artikel 23 und 24, Artikel 25 Absatz 1 Satz 2 \
+  und Absatz 2 sowie die Artikel 28 und 39 der vorliegenden Richtlinie gelten jedoch für alle am \
+  20. November 2026 bestehenden unbefristeten Kreditverträge. Bezugnahmen auf die aufgehobene \
+  Richtlinie gelten als Bezugnahmen auf die vorliegende Richtlinie und sind nach Maßgabe der \
+  Entsprechungstabelle in Anhang IV zu lesen."
 
 /-! ## Verbot von Repressalien (Art. 19) und Unterstützungsmaßnahmen (Art. 20) -/
 
@@ -327,7 +394,9 @@ def unterstuetzungKonformArt20 (u : UnterstuetzungLageArt20) : Bool :=
   u.informationUndBeratungKostenlos && u.behoerdlicheUnterstuetzung && u.prozesskostenhilfeGewaehrt
 
 /-- Dokumentation des unionsrechtlichen Fehlverweises in Art. 20 Abs. 1 Buchst. c (in DE, EN und FR):
-    Zitiert wird die Mediations-RL 2008/52/EG statt der Prozesskostenhilfe-RL 2003/8/EG. -/
+    Zitiert wird die Mediations-RL 2008/52/EG statt der Prozesskostenhilfe-RL 2003/8/EG.
+    Hinweis: Reine Primärtext-Erfassung als gesetzte Konstante (quellentextbelegter Befund, kein
+    eigenständiger formaler Ableitungsbeweis über den Normtext hinaus). -/
 inductive VerweisQualitaetArt20Abs1c where
   /-- Wörtlicher Verweis auf RL 2008/52/EG (Mediation — enthält keine Prozesskostenhilferegeln!). -/
   | fehlverweisAufMediationsRL2008_52
@@ -335,6 +404,7 @@ inductive VerweisQualitaetArt20Abs1c where
   | sachlichEinschlaegigProzesskostenhilfeRL2003_8
 deriving DecidableEq, Repr
 
+/-- Direkte Erfassung des im Primärtext (`art20_1_c`) enthaltenen Wortlautverweises. -/
 def art20Abs1cWortlautVerweis : VerweisQualitaetArt20Abs1c := .fehlverweisAufMediationsRL2008_52
 
 /-! ## Schutzmaßnahmen, Haftungsausschluss, Beweislastumkehr und Motivunabhängigkeit (Art. 21) -/
@@ -343,8 +413,9 @@ def art20Abs1cWortlautVerweis : VerweisQualitaetArt20Abs1c := .fehlverweisAufMed
 structure HaftungsLageArt21 where
   /-- Person fällt unter Art. 4 und genießt Schutz nach Art. 6 Abs. 1. -/
   schutzVoraussetzungenErfuellt : Ergebnis
-  /-- Ausschlüsse nach Art. 3 Abs. 2–3 (Vorbehalt in Art. 21 Abs. 2: „Unbeschadet des Artikels 3
-      Absätze 2 und 3“). -/
+  /-- Vorbehalt nach Art. 3 Abs. 2–3 („Unbeschadet des Artikels 3 Absätze 2 und 3“ in Art. 21
+      Abs. 2; Ausschluss nach Abs. 2 Satz 2 bzw. Unberührtheitsklauseln nach Abs. 2 Satz 1 und
+      Abs. 3). -/
   keineArt3Abs2Abs3Sperre : Ergebnis
   /-- Art. 21 Abs. 2 & Abs. 7: Hinreichender Grund zur Annahme, dass Meldung oder Offenlegung
       notwendig war, um einen Verstoß nach dieser Richtlinie aufzudecken. -/
@@ -374,7 +445,10 @@ def haftungsausschlussBeschaffungArt21Abs3 (h : HaftungsLageArt21) : Ergebnis :=
     * `.enFrWortlautDarlegenNachweisen`: Englischer und französischer Wortlaut (*„subject to that
       person establishing that he or she reported or made a public disclosure and suffered a
       detriment“* / *„sous réserve que celui-ci établisse qu’il a effectué un signalement … et qu’il
-      a subi un préjudice“*, deckungsgleich mit ErwG 93 DE „darlegt“). -/
+      a subi un préjudice“*, i. V. m. ErwG 93, der einen Anscheinsbeweis / *prima facie* genügen
+      lässt: EN *„demonstrates prima facie“*, FR *„démontre à première vue“*, DE „darlegt“;
+      bestätigt durch die dänische Berichtigung **`32019L1937R(03)`** vom 7. 2. 2025, ABl. L,
+      2025/90132, die in ErwG 93 DA das Kausalitätselement *„som følge deraf“* streicht). -/
 inductive LesartArt21Abs5Beweislast where
   | deWortlautGeltendMachen
   | enFrWortlautDarlegenNachweisen
@@ -382,8 +456,10 @@ deriving DecidableEq, Repr
 
 /-- Sachverhaltslage für die Beweislastumkehr nach Art. 21 Abs. 5. -/
 structure BeweislastLageArt21Abs5 where
-  /-- Hat der Hinweisgeber objektiv dargelegt/nachgewiesen, eine Meldung/Offenlegung erstattet
-      und eine Benachteiligung erlitten zu haben (EN „establishing“ / FR „établisse“ / ErwG 93)? -/
+  /-- Hat der Hinweisgeber nachgewiesen bzw. *prima facie* dargelegt (Art. 21 Abs. 5 EN
+      „establishing“ / FR „établisse“; ErwG 93 EN „demonstrates prima facie“ / FR „démontre à
+      première vue“ / DE „darlegt“), eine Meldung/Offenlegung erstattet und eine Benachteiligung
+      erlitten zu haben? -/
   meldungUndBenachteiligungNachgewiesen : Bool
   /-- Hat der Hinweisgeber (zumindest behauptend) geltend gemacht, die Benachteiligung sei
       infolge der Meldung/Offenlegung eingetreten (DE „geltend macht … infolge“)? -/
@@ -412,8 +488,8 @@ def repressalieNachBeweislastArt21Abs5 (l : LesartArt21Abs5Beweislast)
   if !vermutungAusgeloestArt21Abs5 l b then .offen
   else ergebnisNicht (vonOption b.gegenbeweisGerechtfertigteGruende)
 
-/-- Motiv des Hinweisgebers bei der Meldung oder Offenlegung (ErwG 32 vs. Art. 5 Buchst. b
-    Geschäftsgeheimnis-RL (EU) 2016/943). -/
+/-- Motiv des Hinweisgebers bei der Meldung oder Offenlegung (ErwG 32 RL (EU) 2019/1937 vs.
+    Art. 5 Buchst. b Geschäftsgeheimnis-RL (EU) 2016/943). -/
 inductive MeldeMotiv where
   /-- Schutz des allgemeinen öffentlichen Interesses. -/
   | schutzDesGemeinwohls
@@ -425,30 +501,79 @@ inductive MeldeMotiv where
   | gemischtesMotiv
 deriving DecidableEq, Repr
 
-/-- Art. 21 Abs. 7 UAbs. 2 i. V. m. ErwG 32: Rechtmäßigkeit einer Geschäftsgeheimnis-Offenlegung
-    im Rahmen der Hinweisgeber-Richtlinie (= Art. 3 Abs. 2 RL (EU) 2016/943).
-    Entscheidend: Das subjektive `MeldeMotiv` spielt nach ErwG 32 **keine Rolle**! -/
-def geschaeftsgeheimnisRechtmaessigNachRL2019_1937
-    (imSachlichenBereichArt2 : Bool)
-    (h : HaftungsLageArt21)
-    (_motiv : MeldeMotiv) : Ergebnis :=
-  if !imSachlichenBereichArt2 then .nein
-  else haftungsausschlussMeldungArt21Abs2Und7 h
+/-- Übersetzung des subjektiven `MeldeMotiv` in das Tatbestandsmerkmal der Gemeinwohlabsicht
+    nach Art. 5 Buchst. b RL (EU) 2016/943 („sofern der Antragsgegner in der Absicht gehandelt
+    hat, das allgemeine öffentliche Interesse zu schützen“). -/
+def gemeinwohlAbsichtFuerRL2016_943Art5b : MeldeMotiv → Option Bool
+  | .schutzDesGemeinwohls => some true
+  | .persoenlicheVergeltung | .wirtschaftlichesEigeninteresse => some false
+  | .gemischtesMotiv => none
 
-/-- Reiner Textvergleich (ohne Import eines nicht existierenden Geschäftsgeheimnis-Moduls) zur
-    Ausnahme des **Art. 5 Buchst. b RL (EU) 2016/943** (vgl. ErwG 98 RL (EU) 2019/1937):
-    Außerhalb des sachlichen Anwendungsbereichs der Hinweisgeber-RL (EU) 2019/1937 gilt die
-    Geschäftsgeheimnis-RL eigenständig; dort verlangt Art. 5 Buchst. b eine subjektive Absicht,
-    „zum Schutz des allgemeinen öffentlichen Interesses zu handeln“. -/
-def geschaeftsgeheimnisAusnahmeTextvergleichArt5bRL2016_943
+/-- Art. 21 Abs. 7 UAbs. 2 i. V. m. ErwG 32 RL (EU) 2019/1937 → Live-Brücke zu
+    `EuLawLean.Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2` (Art. 3 Abs. 2 RL (EU) 2016/943):
+    Im sachlichen Anwendungsbereich des Art. 2 und bei erfüllten Schutz- und Notwendigkeits-
+    voraussetzungen gilt die Meldung oder Offenlegung eines Geschäftsgeheimnisses kraft Unionsrechts
+    als erlaubt i. S. d. Art. 3 Abs. 2 RL (EU) 2016/943 — unabhängig vom subjektiven Motiv
+    (ErwG 32 Satz 5). -/
+def geschaeftsgeheimnisRechtmaessigViaArt3Abs2RL2016_943
+    (imSachlichenBereichArt2 : Bool)
+    (h : HaftungsLageArt21) : Ergebnis :=
+  let erlaubnisRL1937 : Option Bool :=
+    if !imSachlichenBereichArt2 then some false
+    else
+      match haftungsausschlussMeldungArt21Abs2Und7 h with
+      | .ja => some true
+      | .nein => some false
+      | .offen => none
+  EuLawLean.Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2 erlaubnisRL1937
+
+/-- Live-Brücke zu `EuLawLean.Geschaeftsgeheimnisse.ausnahmeWhistleblowingArt5b` (Art. 5 Buchst. b
+    RL (EU) 2016/943 i. V. m. ErwG 98 RL (EU) 2019/1937):
+    Außerhalb des sachlichen Anwendungsbereichs der Hinweisgeber-RL (EU) 2019/1937 gelten die
+    Schutzmaßnahmen und Ausnahmen der Geschäftsgeheimnis-RL eigenständig fort; dort verlangt
+    Art. 5 Buchst. b RL (EU) 2016/943 wörtlich: „zur Aufdeckung eines beruflichen oder sonstigen
+    Fehlverhaltens oder einer illegalen Tätigkeit, sofern der Antragsgegner in der Absicht
+    gehandelt hat, das allgemeine öffentliche Interesse zu schützen“. -/
+def geschaeftsgeheimnisAusnahmeArt5bRL2016_943
     (aufdeckungFehlverhalten : Option Bool)
     (motiv : MeldeMotiv) : Ergebnis :=
-  let gemeinwohlAbsicht : Ergebnis :=
-    match motiv with
-    | .schutzDesGemeinwohls => .ja
-    | .persoenlicheVergeltung | .wirtschaftlichesEigeninteresse => .nein
-    | .gemischtesMotiv => .offen
-  ergebnisUnd (vonOption aufdeckungFehlverhalten) gemeinwohlAbsicht
+  EuLawLean.Geschaeftsgeheimnisse.ausnahmeWhistleblowingArt5b
+    { meinungsUndMedienfreiheit := some false
+      whistleblowingFehlverhaltenOderIllegal := aufdeckungFehlverhalten
+      whistleblowingAbsichtOeffentlichesInteresse := gemeinwohlAbsichtFuerRL2016_943Art5b motiv
+      arbeitnehmerAnVertreterRechtmaessig := some false
+      arbeitnehmerOffenlegungErforderlich := some false
+      anerkanntesLegitimesInteresse := some false }
+
+/-- Direkte Gegenüberstellung der beiden Unionsrechtsakte für dieselbe Geschäftsgeheimnis-
+    Offenlegung unter Geheimhaltungspflicht (`verstossGeheimhaltungspflicht := some true`):
+    Liefert das Tripel:
+    1. Rechtmäßigkeit über Art. 21 Abs. 7 UAbs. 2 RL (EU) 2019/1937 → Art. 3 Abs. 2 RL (EU) 2016/943
+       (`handlungRechtmaessigArt3Abs2`);
+    2. Rechtswidrigkeit der Offenlegung nach Art. 4 Abs. 3 i. V. m. Art. 3 Abs. 2 RL (EU) 2016/943
+       (`nutzungOderOffenlegungRechtswidrigArt4Abs3`);
+    3. Greifen der eigenständigen Whistleblowing-Ausnahme nach Art. 5 Buchst. b RL (EU) 2016/943
+       (`ausnahmeWhistleblowingArt5b`, maßgeblich außerhalb des Art. 2 RL (EU) 2019/1937). -/
+def geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+    (imSachlichenBereichArt2 : Bool)
+    (h : HaftungsLageArt21)
+    (aufdeckungFehlverhalten : Option Bool)
+    (motiv : MeldeMotiv) : Ergebnis × Ergebnis × Ergebnis :=
+  let art3Abs2Erlaubnis := geschaeftsgeheimnisRechtmaessigViaArt3Abs2RL2016_943 imSachlichenBereichArt2 h
+  let erlaubnisOpt : Option Bool :=
+    match art3Abs2Erlaubnis with
+    | .ja => some true
+    | .nein => some false
+    | .offen => none
+  let rechtswidrigArt4Abs3 :=
+    EuLawLean.Geschaeftsgeheimnisse.nutzungOderOffenlegungRechtswidrigArt4Abs3
+      { zustimmungInhaber := false
+        gesetzlichErlaubtArt3Abs2 := erlaubnisOpt
+        rechtswidrigErworben := .nein
+        verstossGeheimhaltungspflicht := some true
+        verstossNutzungsbeschraenkung := some false }
+  let ausnahmeArt5b := geschaeftsgeheimnisAusnahmeArt5bRL2016_943 aufdeckungFehlverhalten motiv
+  (art3Abs2Erlaubnis, rechtswidrigArt4Abs3, ausnahmeArt5b)
 
 /-! ## Sanktionen (Art. 23), Verzichtssperre (Art. 24), Verschlechterungsverbot (Art. 25),
     Umsetzungsfristen (Art. 26) und Berichte (Art. 27) -/
@@ -500,37 +625,75 @@ def stichtagKommissionsberichtArt27Abs1 : DatumZahl := 20231217
 /-- Art. 27 Abs. 3: Bewertungsbericht der Kommission (`17. Dezember 2025`). -/
 def stichtagKommissionsbewertungArt27Abs3 : DatumZahl := 20251217
 
-/-- Sprachfassungs-Lesarten zu Art. 26 Abs. 2:
+/-- Auslegungslesart zur Reichweite des (am `17. 12. 2023` abgelaufenen) Umsetzungsaufschubs des
+    Art. 26 Abs. 2 für private juristische Personen mit `50–249` Arbeitnehmern im Bereich Anhang
+    Teil I.B oder Teil II (Art. 8 Abs. 4):
+    * `.art8Abs4OhneAufschub`: Enge Lesart — Teil-I.B/II-Rechtsträger stützen sich auf Art. 8
+      Abs. 4 statt Art. 8 Abs. 3 und genossen daher keinen Aufschub bis `17. 12. 2023`.
+    * `.art8Abs4MitAufschubBei50Bis249`: Systematische Gegenlesart — Art. 8 Abs. 4 hebt nur die
+      50-Arbeitnehmer-Schwelle des Abs. 3 auf; ein privates Teil-I.B/II-Unternehmen mit `50–249`
+      Arbeitnehmern erfüllt zugleich Art. 8 Abs. 3 („50 oder mehr“) und fiel historisch bis
+      `17. 12. 2023` unter den Aufschub des Art. 26 Abs. 2.
+    Hinweis: Praktisch ist die Streitfrage durch Ablauf der Übergangsfrist am `17. 12. 2023`
+    erledigt (für alle Daten `≥ 20231217` stimmen beide Lesarten überein). -/
+inductive LesartArt26Abs2Art8Abs4 where
+  | art8Abs4OhneAufschub
+  | art8Abs4MitAufschubBei50Bis249
+deriving DecidableEq, Repr
+
+/-- Sprachfassungs-Lesarten zur deutschen Textauslassung in Art. 26 Abs. 2 (historische
+    Übergangsfrist, abgelaufen am `17. 12. 2023`):
     * `.deIsolierterWortlautOhnePrivat`: Die deutsche Fassung lässt „des privaten Sektors“ aus
-      („hinsichtlich juristischer Personen mit 50 bis 249 Arbeitnehmern“), verweist aber
-      zugleich auf „Artikel 8 Absatz 3“.
+      („hinsichtlich juristischer Personen mit 50 bis 249 Arbeitnehmern“), verweist aber zugleich
+      auf „Artikel 8 Absatz 3“.
     * `.systematischMitArt8Abs3UndEnFr`: Maßgebliche Lesart nach dem ausdrücklichen Verweis auf
       Art. 8 Abs. 3 sowie der EN- (*„legal entities in the private sector“*) und FR-Fassung
-      (*„entités juridiques du secteur privé“*): Aufschub gilt nur für private Rechtsträger unter
-      Art. 8 Abs. 3 (nicht für den öffentlichen Sektor und nicht für Art. 8 Abs. 4!). -/
+      (*„entités juridiques du secteur privé“*): Aufschub gilt nur für private Rechtsträger. -/
 inductive LesartArt26Abs2Wortlaut where
   | deIsolierterWortlautOhnePrivat
   | systematischMitArt8Abs3UndEnFr
 deriving DecidableEq, Repr
 
 /-- Gilt für die Einrichtung interner Meldekanäle am Kalenderdatum `datum` bereits die
-    Umsetzungspflicht nach Art. 26 Abs. 1–2?
-    * Beachte: Finanz- und Geldwäscheunternehmen unter **Art. 8 Abs. 4** (Anhang Teil I.B / II)
-      unterliegen nicht der Verpflichtung nach Art. 8 Abs. 3 und profitieren daher auch bei
-      `50–249` Arbeitnehmern NICHT von dem Aufschub bis `2023-12-17`! -/
+    Umsetzungspflicht nach Art. 26 Abs. 1–2 (unter der maßgeblichen Sektorzuordnung des Art. 8
+    Abs. 3, explizit parametrisiert durch `LesartArt26Abs2Art8Abs4` für private Unternehmen mit
+    `50–249` Arbeitnehmern unter Anhang Teil I.B / II)?
+    Hinweis: Die Übergangsfrist des Art. 26 Abs. 2 ist am `17. 12. 2023` abgelaufen. -/
 def umsetzungspflichtInternerKanalAbDatumArt26
-    (lesart : LesartArt26Abs2Wortlaut)
+    (lesartAbs4 : LesartArt26Abs2Art8Abs4)
     (traeger : RechtstraegerArt8)
     (arbeitnehmer : Nat)
     (faelltUnterAnhangTeilIBOderTeilII : Bool)
     (datum : DatumZahl) : Bool :=
+  let groesse50Bis249 := 50 ≤ arbeitnehmer && arbeitnehmer ≤ 249
   let hatAufschubBis2023 : Bool :=
-    let groesse50Bis249 := 50 ≤ arbeitnehmer && arbeitnehmer ≤ 249
+    match traeger with
+    | .privaterSektor =>
+      if !groesse50Bis249 then false
+      else if !faelltUnterAnhangTeilIBOderTeilII then true
+      else
+        match lesartAbs4 with
+        | .art8Abs4OhneAufschub => false
+        | .art8Abs4MitAufschubBei50Bis249 => true
+    | .gemeinde _ | .sonstigeOeffentlicheStelle => false
+  if hatAufschubBis2023 then
+    datum ≥ stichtagUmsetzung50Bis249
+  else
+    datum ≥ stichtagUmsetzungAllgemein
+
+/-- Isolierte Prüfung der deutschen Sprachauslassung („des privaten Sektors“) in Art. 26 Abs. 2
+    ohne Vermischung mit der Art.-8-Abs.-4-Streitfrage (historische Übergangsfrist, abgelaufen am
+    `17. 12. 2023`). -/
+def art26Abs2AufschubSprachlesart
+    (lesart : LesartArt26Abs2Wortlaut)
+    (traeger : RechtstraegerArt8)
+    (arbeitnehmer : Nat)
+    (datum : DatumZahl) : Bool :=
+  let groesse50Bis249 := 50 ≤ arbeitnehmer && arbeitnehmer ≤ 249
+  let hatAufschubBis2023 : Bool :=
     match lesart with
-    | .systematischMitArt8Abs3UndEnFr =>
-      traeger == .privaterSektor && !faelltUnterAnhangTeilIBOderTeilII && groesse50Bis249
-    | .deIsolierterWortlautOhnePrivat =>
-      !faelltUnterAnhangTeilIBOderTeilII && groesse50Bis249
+    | .systematischMitArt8Abs3UndEnFr => traeger == .privaterSektor && groesse50Bis249
+    | .deIsolierterWortlautOhnePrivat => groesse50Bis249
   if hatAufschubBis2023 then
     datum ≥ stichtagUmsetzung50Bis249
   else
@@ -635,6 +798,50 @@ def anhangTeilIQuervergleich
       unterliegtNullSchwelleArt8Abs4 .dma_2022_1925 ||
       unterliegtNullSchwelleArt8Abs4 .eprivacy_2002_58 )
 
+/-- **Cross-Act-Brücke 7 (`EuLawLean.MiCA`):**
+    Verbindet `EuLawLean.MiCA` (Art. 149 gestaffelter Geltungsbeginn `2024-06-30` für ART/EMT vs.
+    `2024-12-30` für Titel V/VII einschl. Art. 116 MiCA und Art. 147/148 MiCA; Unions-Substanz
+    eines CASP nach Art. 59 Abs. 2 MiCA) mit der Aufnahme von MiCA in **Anhang Teil I.B Ziff. xxii**
+    RL (EU) 2019/1937 (Art. 147 MiCA) und der Null-Schwelle des Art. 8 Abs. 4 RL (EU) 2019/1937
+    unter beiden Lesarten (`LesartArt8Abs4Nullschwelle`, da MiCA selbst in Art. 116 nur auf die
+    RL (EU) 2019/1937 verweist). -/
+def micaAnhangTeilIBUndNullschwelle
+    (datum : DatumZahl)
+    (substanz : EuLawLean.MiCA.CaspUnionsSubstanzArt59Abs2)
+    (arbeitnehmer : Nat) : Bool × Bool × Bool × Ergebnis × Ergebnis :=
+  let artEmtGilt := EuLawLean.MiCA.micaTitelZeitlichAnwendbar .titelIII datum
+  let caspUndArt116Gilt := EuLawLean.MiCA.micaTitelZeitlichAnwendbar .titelVII datum
+  let caspSubstanzOk := EuLawLean.MiCA.erfuelltCaspSubstanzArt59Abs2 substanz
+  let kanalWortlaut :=
+    pflichtInternerKanalArt8NachLesart .wortlautArt8Abs4JedeErfassung
+      ⟨.privaterSektor, arbeitnehmer, unterliegtNullSchwelleArt8Abs4 .micar_2023_1114,
+       some false, none⟩ false
+  let kanalErwG50 :=
+    pflichtInternerKanalArt8NachLesart .teleologischNachErwG50NurBeiSektorKanalpflicht
+      ⟨.privaterSektor, arbeitnehmer, unterliegtNullSchwelleArt8Abs4 .micar_2023_1114,
+       some false, none⟩ false
+  (artEmtGilt, caspUndArt116Gilt, caspSubstanzOk, kanalWortlaut, kanalErwG50)
+
+/-- **Cross-Act-Brücke 8 (`EuLawLean.Verbraucherkredit` & `EuLawLean.AIAct`):**
+    1. Dynamische Nachfolge RL 2008/48/EG → RL (EU) 2023/2225 (CCD2) ab `2026-11-20`
+       (`EuLawLean.Verbraucherkredit.geltungsbeginnCCD2`, Art. 47 UAbs. 4 CCD2) bei
+       Altvertragsfortgeltung der RL 2008/48/EG nach Art. 47 UAbs. 2 CCD2
+       (`EuLawLean.Verbraucherkredit.istAltvertragStichtag`).
+    2. Erstreckung der Hinweisgeber-RL auf Verstöße gegen die KI-VO durch **Art. 87 KI-VO**
+       ab dem allgemeinen Geltungsbeginn `2026-08-02` (`EuLawLean.AIAct.bereichAnwendbar`,
+       Art. 113 KI-VO) als `.erstreckungDurchAnwendungsbefehlAusserhalbAnhang` — im Kontrast zur
+       Anhangsänderung bei MiCA (`.teilIB`) und DMA (`.teilIAusserhalbIB`). -/
+def ccd2UndKiVoAnwendungsabgleich
+    (datum : DatumZahl)
+    (kreditAbschlussdatum : DatumZahl) :
+    Bool × Bool × AnhangStellung × Bool × AnhangStellung × Ergebnis :=
+  ( datum ≥ EuLawLean.Verbraucherkredit.geltungsbeginnCCD2,
+    EuLawLean.Verbraucherkredit.istAltvertragStichtag .bestehendVorTagesbeginn kreditAbschlussdatum,
+    anhangStellungAmDatum .ccd2_2023_2225_via_2008_48 datum,
+    EuLawLean.AIAct.bereichAnwendbar datum .allgemeinUndArt50UndArt101,
+    anhangStellung .kiVO_2024_1689,
+    sachlichErfasstArt2 .erstreckungDurchAnwendungsbefehlAusserhalbAnhang )
+
 /-! ## Beweise, Sprachdivergenzen, Grenzsätze und Cross-Act-Theoreme -/
 
 /-- Art. 19: Verbot umfasst vollendete Repressalien, deren Androhung und deren Versuch; bei
@@ -652,8 +859,10 @@ theorem art19_repressalienverbot_einschliesslich_androhung_und_versuch :
       .suspendierungOderKuendigung .vollendet (some true) = .nein := by
   decide
 
-/-- Art. 20 Abs. 1 Buchst. c: Mindestunterstützung erfordert alle drei Säulen; zugleich dokumentiert
-    das Modell den Fehlverweis im Primärtext auf die Mediations-RL 2008/52/EG. -/
+/-- Art. 20 Abs. 1 Buchst. c: Mindestunterstützung erfordert alle drei Säulen; zugleich hält das
+    Modell die im Primärtext (`art20_1_c`) vorgefundene Verweisung auf die Mediations-RL
+    2008/52/EG fest (reine Primärtext-Verifikation der gesetzten Konstante, kein über den Text
+    hinausgehender Ableitungsbeweis). -/
 theorem art20_unterstuetzung_und_fehlverweis :
     unterstuetzungKonformArt20 ⟨true, true, true⟩ = true ∧
     unterstuetzungKonformArt20 ⟨true, true, false⟩ = false ∧
@@ -672,14 +881,18 @@ theorem art21_haftungsausschluss_meldung_und_beschaffung :
     haftungsausschlussBeschaffungArt21Abs3 ⟨.ja, .ja, some true, none⟩ = .offen := by
   decide
 
-/-- **Art. 21 Abs. 5 — Beweislastumkehr-Sprachdivergenz (DE vs. EN/FR):**
+/-- **Art. 21 Abs. 5 — Beweislastumkehr-Sprachdivergenz (DE vs. EN/FR & ErwG 93):**
     1. Behauptet ein Hinweisgeber Kausalität bloß („geltend macht“), ohne Meldung und
-       Benachteiligung bereits nachgewiesen zu haben, löst der isolierte deutsche Wortlaut die
-       Vermutung aus (`.ja` ohne Gegenbeweis), während EN (*„establishing“*) / FR (*„établisse“*)
-       die Vermutung noch nicht auslösen (`.offen`).
-    2. Umgekehrt löst der bloße objektive Nachweis von Meldung und Benachteiligung nach EN/FR die
-       Vermutung auch ohne gesonderte Kausalitätsbehauptung aus, während der deutsche Wortlaut
-       ausdrücklich verlangt, die Benachteiligung „infolge seiner Meldung“ geltend zu machen.
+       Benachteiligung bereits dargelegt bzw. nachgewiesen zu haben, löst der isolierte deutsche
+       Wortlaut die Vermutung aus (`.ja` ohne Gegenbeweis), während EN (*„establishing“*) / FR
+       (*„établisse“*; nach ErwG 93 *prima facie* / Anscheinsbeweis: EN *„demonstrates prima
+       facie“*, FR *„démontre à première vue“*, DE „darlegt“) die Vermutung noch nicht auslösen
+       (`.offen`).
+    2. Umgekehrt löst der (prima-facie-)Nachweis von Meldung und Benachteiligung nach EN/FR die
+       Vermutung auch ohne gesonderte Kausalitätsbehauptung aus — bestätigt durch die dänische
+       Berichtigung `32019L1937R(03)` (7. 2. 2025), die in ErwG 93 DA gerade das Kausalitätselement
+       *„som følge deraf“* streicht —, während der deutsche Wortlaut ausdrücklich verlangt, die
+       Benachteiligung „infolge seiner Meldung“ geltend zu machen.
     3. Bei geglücktem Gegenbeweis hinreichend gerechtfertigter Gründe ist das Ergebnis unter beiden
        Lesarten `.nein`. -/
 theorem art21_abs5_sprachfassungen_divergenz :
@@ -691,32 +904,39 @@ theorem art21_abs5_sprachfassungen_divergenz :
     repressalieNachBeweislastArt21Abs5 .enFrWortlautDarlegenNachweisen ⟨true, true, some true⟩ = .nein := by
   decide
 
-/-- **Art. 21 Abs. 7 UAbs. 2 i. V. m. ErwG 32 — Motivunabhängigkeit vs. Textvergleich zu Art. 5
-    Buchst. b Geschäftsgeheimnis-RL (EU) 2016/943:**
-    Innerhalb des sachlichen Anwendungsbereichs der Hinweisgeber-RL (EU) 2019/1937 bleibt die
-    Geschäftsgeheimnis-Offenlegung selbst bei persönlicher Vergeltung oder wirtschaftlichem
-    Eigeninteresse rechtmäßig (`.ja` nach Art. 3 Abs. 2 RL 2016/943), während außerhalb des
-    Art. 2 die bloße Ausnahme des Art. 5 Buchst. b RL 2016/943 an der fehlenden subjektiven
-    Gemeinwohl-Absicht scheitert (`.nein`). -/
-theorem motivunabhaengigkeit_vs_rl2016_943_textvergleich :
-    geschaeftsgeheimnisRechtmaessigNachRL2019_1937 true ⟨.ja, .ja, some true, some false⟩
-      .persoenlicheVergeltung = .ja ∧
-    geschaeftsgeheimnisRechtmaessigNachRL2019_1937 true ⟨.ja, .ja, some true, some false⟩
-      .wirtschaftlichesEigeninteresse = .ja ∧
-    geschaeftsgeheimnisAusnahmeTextvergleichArt5bRL2016_943 (some true)
-      .schutzDesGemeinwohls = .ja ∧
-    geschaeftsgeheimnisAusnahmeTextvergleichArt5bRL2016_943 (some true)
-      .persoenlicheVergeltung = .nein ∧
-    geschaeftsgeheimnisAusnahmeTextvergleichArt5bRL2016_943 (some true)
-      .gemischtesMotiv = .offen := by
+/-- **Live Cross-Act-Theorem (`EuLawLean.Geschaeftsgeheimnisse`): Art. 21 Abs. 7 UAbs. 2
+    RL (EU) 2019/1937 → Art. 3 Abs. 2 RL (EU) 2016/943 vs. Art. 5 Buchst. b RL (EU) 2016/943:**
+    * Innerhalb des sachlichen Anwendungsbereichs der Hinweisgeber-RL (Art. 2) führt Art. 21 Abs. 7
+      UAbs. 2 über `EuLawLean.Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2` zur
+      Rechtmäßigkeit (`.ja`) und schließt die Rechtswidrigkeit nach
+      `EuLawLean.Geschaeftsgeheimnisse.nutzungOderOffenlegungRechtswidrigArt4Abs3` aus (`.nein`),
+      und zwar unabhängig vom subjektiven Motiv (ErwG 32).
+    * Außerhalb des Art. 2 RL (EU) 2019/1937 (ErwG 98) greift Art. 3 Abs. 2 RL (EU) 2016/943 nicht
+      über die Hinweisgeber-RL; die eigenständige Ausnahme des Art. 5 Buchst. b RL (EU) 2016/943
+      (`EuLawLean.Geschaeftsgeheimnisse.ausnahmeWhistleblowingArt5b`) greift nur bei Absicht zum
+      Schutz des allgemeinen öffentlichen Interesses (`.ja`), scheitert aber bei persönlicher
+      Vergeltung oder wirtschaftlichem Eigeninteresse (`.nein`) und bleibt bei gemischtem Motiv
+      ehrlich `.offen`. -/
+theorem cross_act_geschaeftsgeheimnisse_art21_abs7_vs_art5b :
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      true ⟨.ja, .ja, some true, some false⟩ (some true) .persoenlicheVergeltung =
+      (.ja, .nein, .nein) ∧
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      true ⟨.ja, .ja, some true, some false⟩ (some true) .wirtschaftlichesEigeninteresse =
+      (.ja, .nein, .nein) ∧
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      true ⟨.ja, .ja, some true, some false⟩ (some true) .schutzDesGemeinwohls =
+      (.ja, .nein, .ja) ∧
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      true ⟨.ja, .ja, some true, some false⟩ (some true) .gemischtesMotiv =
+      (.ja, .nein, .offen) ∧
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      false ⟨.ja, .ja, some true, some false⟩ (some true) .persoenlicheVergeltung =
+      (.nein, .ja, .nein) ∧
+    geschaeftsgeheimnisBrueckeRL2019_1937VsRL2016_943
+      false ⟨.ja, .ja, some true, some false⟩ (some true) .schutzDesGemeinwohls =
+      (.nein, .ja, .ja) := by
   decide
-
-/-- Universelle Motivunabhängigkeit im Rahmen der RL (EU) 2019/1937: Für jedes beliebige
-    `MeldeMotiv` liefert `geschaeftsgeheimnisRechtmaessigNachRL2019_1937` bei erfüllten
-    Schutz- und Notwendigkeitsvoraussetzungen stets `.ja`. -/
-theorem rl2019_1937_motiv_irrelevant (m : MeldeMotiv) :
-    geschaeftsgeheimnisRechtmaessigNachRL2019_1937 true ⟨.ja, .ja, some true, some false⟩ m = .ja := by
-  cases m <;> rfl
 
 /-- Art. 23, Art. 24 und Art. 25: Sanktionspflichten, Verzichtssperre einschl.
     Vorab-Schiedsvereinbarungen und Verschlechterungsverbot. -/
@@ -733,38 +953,69 @@ theorem art23_bis_25_sanktionen_verzichtssperre_regression :
   decide
 
 /-- **Art. 26 Abs. 1–2 — Beidseitige Stichtagsgrenzen `20211216 / 20211217` und
-    `20231216 / 20231217` sowie `249 / 250`, Finanzsektor-Ausnahme (Art. 8 Abs. 4) und
-    DE-Sprachauslassung (`LesartArt26Abs2Wortlaut`):**
-    * Allgemein (und für Unternehmen mit `≥ 250` Arbeitnehmern sowie alle Art.-8-Abs.-4-Institute):
+    `20231216 / 20231217` sowie `249 / 250` und explizite Lesarten für Art. 8 Abs. 4:**
+    * Allgemein (und für private Unternehmen mit `≥ 250` Arbeitnehmern sowie öffentliche Stellen):
       Umsetzungsstichtag `2021-12-17`.
     * Private Unternehmen mit `50–249` Arbeitnehmern außerhalb Anhang Teil I.B / II:
-      Umsetzungsstichtag `2023-12-17`.
-    * Öffentliche Stellen mit `50–249` Arbeitnehmern: unter der systematischen/EN/FR-Lesart bereits
-      ab `2021-12-17` (Divergenz zum isolierten deutschen Satzteil ohne „des privaten Sektors“). -/
+      Umsetzungsstichtag `2023-12-17` (Übergangsfrist am `17. 12. 2023` abgelaufen).
+    * Private Unternehmen mit `50–249` Arbeitnehmern *innerhalb* Anhang Teil I.B / II:
+      historische Divergenz zwischen `.art8Abs4OhneAufschub` (`2021-12-17`) und
+      `.art8Abs4MitAufschubBei50Bis249` (`2023-12-17`), seit `17. 12. 2023` erledigt. -/
 theorem art26_umsetzungsfristen_beidseitige_grenzen :
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 250 false 20211216 = false ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 250 false 20211217 = true ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 249 false 20231216 = false ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 249 false 20231217 = true ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 50 false 20231216 = false ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
       .privaterSektor 50 false 20231217 = true ∧
-    -- Art. 8 Abs. 4 (Teil I.B / II) mit 100 Arbeitnehmern: KEIN Aufschub bis 2023!
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
-      .privaterSektor 100 true 20211216 = false ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
-      .privaterSektor 100 true 20211217 = true ∧
-    -- DE-Auslassung „des privaten Sektors“ für öffentliche Stellen mit 100 Arbeitnehmern:
-    umsetzungspflichtInternerKanalAbDatumArt26 .systematischMitArt8Abs3UndEnFr
-      .sonstigeOeffentlicheStelle 100 false 20220601 = true ∧
-    umsetzungspflichtInternerKanalAbDatumArt26 .deIsolierterWortlautOhnePrivat
-      .sonstigeOeffentlicheStelle 100 false 20220601 = false := by
+    -- Art. 8 Abs. 4 (Teil I.B / II) mit 100 Arbeitnehmern: expliziter Lesarten-Kontrast vor 17. 12. 2023:
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
+      .privaterSektor 100 true 20220601 = true ∧
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4MitAufschubBei50Bis249
+      .privaterSektor 100 true 20220601 = false ∧
+    -- Seit Ablauf am 17. 12. 2023 stimmen beide Lesarten überein:
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4OhneAufschub
+      .privaterSektor 100 true 20231217 = true ∧
+    umsetzungspflichtInternerKanalAbDatumArt26 .art8Abs4MitAufschubBei50Bis249
+      .privaterSektor 100 true 20231217 = true := by
   decide
+
+/-- **Art. 26 Abs. 2 — Isolierte DE-Sprachauslassung („des privaten Sektors“) und Erledigung durch
+    Fristablauf am `17. 12. 2023`:**
+    1. Für öffentliche Stellen mit `50–249` Arbeitnehmern (z. B. `100`) divergierte der isolierte
+       deutsche Wortlaut (ohne „des privaten Sektors“) historisch am `1. 6. 2022` von der
+       systematischen/EN/FR-Lesart (Verweis auf Art. 8 Abs. 3).
+    2. Für jedes Datum ab dem `17. 12. 2023` (`datum ≥ 20231217`) liefern alle Lesarten — sowohl
+       `art26Abs2AufschubSprachlesart` als auch `umsetzungspflichtInternerKanalAbDatumArt26` —
+       einheitlich `true` (Übergangsfrist abgelaufen). -/
+theorem art26_abs2_de_sprachauslassung_erledigt :
+    art26Abs2AufschubSprachlesart .systematischMitArt8Abs3UndEnFr
+      .sonstigeOeffentlicheStelle 100 20220601 = true ∧
+    art26Abs2AufschubSprachlesart .deIsolierterWortlautOhnePrivat
+      .sonstigeOeffentlicheStelle 100 20220601 = false ∧
+    (∀ (l : LesartArt26Abs2Wortlaut) (t : RechtstraegerArt8) (n : Nat) (d : DatumZahl),
+      d ≥ stichtagUmsetzung50Bis249 →
+        art26Abs2AufschubSprachlesart l t n d = true) ∧
+    (∀ (l : LesartArt26Abs2Art8Abs4) (t : RechtstraegerArt8) (n : Nat) (b : Bool) (d : DatumZahl),
+      d ≥ stichtagUmsetzung50Bis249 →
+        umsetzungspflichtInternerKanalAbDatumArt26 l t n b d = true) := by
+  refine ⟨rfl, rfl, ?_, ?_⟩
+  · intro l t n d hd
+    have hd1 : d ≥ stichtagUmsetzungAllgemein :=
+      Nat.le_trans (by decide : stichtagUmsetzungAllgemein ≤ stichtagUmsetzung50Bis249) hd
+    simp only [art26Abs2AufschubSprachlesart]
+    split <;> simp [hd, hd1]
+  · intro l t n b d hd
+    have hd1 : d ≥ stichtagUmsetzungAllgemein :=
+      Nat.le_trans (by decide : stichtagUmsetzungAllgemein ≤ stichtagUmsetzung50Bis249) hd
+    simp only [umsetzungspflichtInternerKanalAbDatumArt26]
+    split <;> simp [hd, hd1]
 
 /-- **Cross-Act-Theorem 1 (`EuLawLean.DSGVO`):**
     Offensichtlich irrelevante Meldedaten sind nach Art. 17 RL 2019/1937 unzulässig und lösen
@@ -835,5 +1086,50 @@ theorem cross_act_verbraucherrechte_dma_eprivacy :
       ⟨2, 1⟩
       ⟨some true, false, true, some false⟩ = (.ja, .nein, .ja, false) := by
   decide
+
+/-- **Cross-Act-Theorem 7 (`EuLawLean.MiCA`):**
+    1. Zeitliche Staffelung: MiCA-Titel III/IV (ART/EMT) galten bereits ab `2024-06-30`, während
+       Titel VII (einschl. Art. 116 MiCA) und die Umsetzungsfrist des Art. 147 MiCA (Aufnahme in
+       Anhang Teil I.B Ziff. xxii RL 2019/1937 nach Art. 148 Abs. 1 MiCA) erst am `2024-12-30`
+       einsetzten (`20241229` vs. `20241230`).
+    2. Kleiner MiCA-CASP (`5` Arbeitnehmer, Unions-Substanz nach Art. 59 Abs. 2 MiCA erfüllt):
+       Nach dem Wortlaut des Art. 8 Abs. 4 RL 2019/1937 i. V. m. Anhang Teil I.B Ziff. xxii besteht
+       die Pflicht zum internen Meldekanal (`.ja`), während die engere ErwG-50-Lesart (`.nein`)
+       divergiert, weil Art. 116 MiCA nur auf RL (EU) 2019/1937 verweist.
+    3. Gesetzgebungstechnische Dreiteilung: MiCA (Art. 116 + Art. 147 → `.teilIB`, Null-Schwelle),
+       DMA (Art. 43 + Art. 51 → `.teilIAusserhalbIB`, 50er-Schwelle) und KI-VO (Art. 87 ohne
+       Anhangsänderung → `.erstreckungDurchAnwendungsbefehlAusserhalbAnhang`, 50er-Schwelle). -/
+theorem cross_act_mica_art116_art147_und_nullschwelle :
+    micaAnhangTeilIBUndNullschwelle 20241229 ⟨true, true, true⟩ 5 =
+      (true, false, true, .ja, .nein) ∧
+    micaAnhangTeilIBUndNullschwelle 20241230 ⟨true, true, true⟩ 5 =
+      (true, true, true, .ja, .nein) ∧
+    anhangStellung .micar_2023_1114 = .teilIB ∧
+    anhangStellung .dma_2022_1925 = .teilIAusserhalbIB ∧
+    anhangStellung .kiVO_2024_1689 = .erstreckungDurchAnwendungsbefehlAusserhalbAnhang ∧
+    unterliegtNullSchwelleArt8Abs4 .micar_2023_1114 = true ∧
+    unterliegtNullSchwelleArt8Abs4 .dma_2022_1925 = false ∧
+    unterliegtNullSchwelleArt8Abs4 .kiVO_2024_1689 = false := by
+  decide
+
+/-- **Cross-Act-Theorem 8 (`EuLawLean.Verbraucherkredit` & `EuLawLean.AIAct`):**
+    1. Am `2026-11-20` tritt CCD2 an die Stelle der im Anhang Teil I.I Ziff. vii wörtlich genannten
+       RL 2008/48/EG (Art. 47 UAbs. 4 CCD2, ErwG 19), während vor dem `2026-11-20` geschlossene
+       Altverträge nach Art. 47 UAbs. 2 CCD2 weiter der RL 2008/48/EG unterliegen.
+    2. Am `2026-08-02` wird Art. 87 KI-VO nach dem allgemeinen Geltungsbeginn des Art. 113 KI-VO
+       anwendbar und erstreckt die Hinweisgeber-RL als unionsrechtlicher Anwendungsbefehl außerhalb
+       des Anhangs (`.ja`). -/
+theorem cross_act_ccd2_und_kivo_anwendungsabgleich :
+    ccd2UndKiVoAnwendungsabgleich 20260801 20261119 =
+      (false, true, .nichtImAnhang, false, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang, .ja) ∧
+    ccd2UndKiVoAnwendungsabgleich 20260802 20261119 =
+      (false, true, .nichtImAnhang, true, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang, .ja) ∧
+    ccd2UndKiVoAnwendungsabgleich 20261119 20261119 =
+      (false, true, .nichtImAnhang, true, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang, .ja) ∧
+    ccd2UndKiVoAnwendungsabgleich 20261120 20261119 =
+      (true, true, .teilIAusserhalbIB, true, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang, .ja) ∧
+    ccd2UndKiVoAnwendungsabgleich 20261120 20261120 =
+      (true, false, .teilIAusserhalbIB, true, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang, .ja) :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 end EuLawLean.Hinweisgeber

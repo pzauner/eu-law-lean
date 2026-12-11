@@ -10,25 +10,35 @@ S. 17).
 
 Fassung: Konsolidierte (nicht amtliche) deutsche Fassung vom **30. 12. 2024**
 (`02019L1937-20241230`) — per CELLAR-SPARQL als aktuellste deutsche Konsolidierung verifiziert —
-nach sechs Änderungsakten:
+nach sechs bereits konsolidierten Änderungsakten sowie einem siebten, künftig anwendbaren
+Änderungsakt (**Prüftermin: 14. 12. 2027**):
 1. Verordnung (EU) 2020/1503 (Schwarmfinanzierungsdienstleister / ECSP, ABl. L 347 vom 20. 10. 2020,
    S. 1 → Anhang Teil I.B Ziff. xxi);
 2. Verordnung (EU) 2022/1925 (Gesetz über digitale Märkte / DMA, ABl. L 265 vom 12. 10. 2022,
    S. 1 → Anhang Teil I.J Ziff. iv);
 3. Verordnung (EU) 2023/1114 (Märkte für Kryptowerte / MiCAR, ABl. L 150 vom 9. 6. 2023, S. 40 →
-   Anhang Teil I.B Ziff. xxii);
+   Anhang Teil I.B Ziff. xxii via Art. 147 MiCA);
 4. Verordnung (EU) 2024/573 (Fluorierte Treibhausgase / F-Gase-VO, ABl. L, 2024/573 vom
    20. 2. 2024 → Anhang Teil I.E.2 Ziff. vi);
 5. Richtlinie (EU) 2024/1640 (6. Geldwäsche-RL / AMLD6, ABl. L, 2024/1640 vom 19. 6. 2024 →
    Anhang Teil II.A.2 Ziff. iii: VO (EU) 2024/1624 / AMLR);
 6. Richtlinie (EU) 2024/1760 (Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit /
-   CSDDD, ABl. L, 2024/1760 vom 5. 7. 2024 → Anhang Teil I.E.2 Ziff. vii).
+   CSDDD, ABl. L, 2024/1760 vom 5. 7. 2024 → Anhang Teil I.E.2 Ziff. vii);
+7. **Künftiger 7. Änderungsakt (Prüftermin 14. 12. 2027):** Verordnung (EU) 2024/3015 über ein
+   Verbot von in Zwangsarbeit hergestellten Produkten (ABl. L, 2024/3015 vom 12. 12. 2024): fügt
+   nach Art. 36 VO (EU) 2024/3015 eine **Ziff. iv in Anhang Teil I.C.1** an, gilt jedoch gemäß
+   Art. 39 VO (EU) 2024/3015 erst ab dem **14. 12. 2027** und ist deshalb in `02019L1937-20241230`
+   noch nicht konsolidiert.
 
 Berichtigungsprüfung (CELLAR-SPARQL): Die Amtsblatt-Berichtigungen `32019L1937R(01)` (20. 8. 2020,
-nur `SWE`), `32019L1937R(02)` (25. 3. 2021, nur `ITA`/`LAV`) und `32019L1937R(03)` (7. 2. 2025,
-nur `DAN`) betreffen nicht die deutsche Fassung. Sämtliche operativen Artikel und Anhänge werden
-wörtlich gegen `02019L1937-20241230`, sämtliche Erwägungsgründe gegen die Amtsblatt-Erstfassung
-`32019L1937` zitiert.
+nur `SWE`), `32019L1937R(02)` (25. 3. 2021, nur `ITA`/`LAV`) und `32019L1937R(03)` (ABl. L,
+2025/90132 vom 7. 2. 2025, nur `DAN`) betreffen nicht die deutsche Fassung. Bemerkenswert für die
+Auslegung der Beweislastumkehr des Art. 21 Abs. 5 i. V. m. ErwG 93 ist gleichwohl
+`32019L1937R(03)`: Sie streicht in ErwG 93 DA ausdrücklich das Kausalitätselement *„som følge
+deraf“* und bestätigt damit die nicht-kausale prima-facie-Lesart des ErwG 93 (EN *„demonstrates
+prima facie“*, FR *„démontre à première vue“*, DE „darlegt“). Sämtliche operativen Artikel und
+Anhänge werden wörtlich gegen `02019L1937-20241230`, sämtliche Erwägungsgründe gegen die
+Amtsblatt-Erstfassung `32019L1937` zitiert.
 
 Modelliert:
 * **Art. 1 und Art. 2 sowie Anhang Teil I–II (Sachlicher Anwendungsbereich):**
@@ -36,22 +46,31 @@ Modelliert:
     ergänzt um Art. 2 Abs. 1 Buchst. b (finanzielle Interessen der Union nach Art. 325 AEUV) und
     Art. 2 Abs. 1 Buchst. c (Binnenmarkt nach Art. 26 Abs. 2 AEUV, Wettbewerb, staatliche Beihilfen
     und Körperschaftsteuer-Gestaltungen);
-  - Konsolidierte Anhang-Rechtsakte bis `02019L1937-20241230` (alle sechs Änderungsakte sowie
-    DSGVO, ePrivacy, PSD2, Verbraucherrechte, Warenkauf, Digitale Inhalte, UGP, Verbraucherkredit)
-    und dynamische Bezugnahme nach **ErwG 19** für aufgehobene, im Anhang noch wörtlich genannte
-    Vorgängerakte (RL 2001/95/EG → GPSR VO (EU) 2023/988; RL (EU) 2016/1148 → NIS-2 RL (EU)
-    2022/2555; RL 1999/44/EG → RL (EU) 2019/771) in Abgrenzung zu nicht in den Anhang aufgenommenen
-    Rechtsakten (insb. DORA VO (EU) 2022/2554);
+  - Konsolidierte Anhang-Rechtsakte bis `02019L1937-20241230` (alle sechs konsolidierten
+    Änderungsakte sowie DSGVO, ePrivacy, PSD2, Verbraucherrechte, **Warenkauf-RL (EU) 2019/771
+    unmittelbar in Anhang Teil I.I Ziff. iii**, Digitale Inhalte, UGP, Verbraucherkredit-RL
+    2008/48/EG in Teil I.I Ziff. vii), dynamische Bezugnahme nach **ErwG 19** für aufgehobene, im
+    Anhang noch wörtlich genannte Vorgängerakte (RL 2001/95/EG → GPSR VO (EU) 2023/988 ab
+    13. 12. 2024; RL (EU) 2016/1148 → NIS-2 RL (EU) 2022/2555 ab 18. 10. 2024; RL 2008/48/EG →
+    Verbraucherkredit-RL (EU) 2023/2225 / CCD2 ab **20. 11. 2026** gemäß Art. 47 UAbs. 4 CCD2 bei
+    Altvertragsfortgeltung nach Art. 47 UAbs. 2 CCD2), **Erstreckung durch unionsrechtlichen
+    Anwendungsbefehl außerhalb des Anhangs** (insb. **Art. 87 KI-VO / VO (EU) 2024/1689**, ohne
+    Anhangsänderung) sowie Abgrenzung zu nicht im Anhang aufgeführten Sektorakten (insb. DORA
+    VO (EU) 2022/2554);
   - Öffnungsklausel für mitgliedstaatliche Erweiterungen nach Art. 2 Abs. 2 (ehrlich `.offen` ohne
     nationale Ausdehnungsentscheidung).
-* **Art. 3 Abs. 1–4 (Sektorspezifischer Vorrang und Ausschlüsse):**
+* **Art. 3 Abs. 1–4 (Sektorspezifischer Vorrang, Ausschluss und Unberührtheitsklauseln):**
   - *Lex-specialis*-Vorrang der sektorspezifischen Rechtsakte in **Anhang Teil II** (Art. 3 Abs. 1
     Satz 1) bei gleichzeitiger subsidiärer Auffanggeltung der RL (EU) 2019/1937 für nicht
     verbindlich geregelte Fragen (Art. 3 Abs. 1 Satz 2);
-  - Ausschluss bei nationaler Sicherheit und wesentlichen Sicherheitsinteressen sowie bei
-    Verteidigungs- oder Sicherheitsvergaben ohne Unionsrechtsbindung (Art. 3 Abs. 2);
-  - Unberührtheitsklauseln für Verschlusssachen, anwaltliche und ärztliche Verschwiegenheit,
-    richterliches Beratungsgeheimnis und Strafprozessrecht (Art. 3 Abs. 3 Buchst. a–d);
+  - Echter **Ausschluss** (`.nein`) ausschließlich nach **Art. 3 Abs. 2 Satz 2** (Meldungen zu
+    Verteidigungs- oder Sicherheitsvergaben ohne Unionsrechtsbindung);
+  - **Unberührtheitsklauseln** (`.offen` statt Totalausschluss) nach **Art. 3 Abs. 2 Satz 1**
+    (nationale Sicherheit / wesentliche Sicherheitsinteressen) und **Art. 3 Abs. 3 Buchst. a–d**
+    (Verschlusssachen, anwaltliche und ärztliche Verschwiegenheit, richterliches
+    Beratungsgeheimnis, Strafprozessrecht): Das Sonderrecht geht für die konkret betroffenen
+    Informationen vor, ohne den Richtlinienschutz für nicht betroffene Teile insgesamt
+    auszuschließen;
   - Unberührtheit kollektivarbeitsrechtlicher Konsultationsrechte und Tarifautonomie bei vollem
     Erhalt des Richtlinien-Schutzniveaus (Art. 3 Abs. 4).
 * **Art. 4 Abs. 1–4 und Art. 5 (Persönlicher Anwendungsbereich und Grundbegriffe):**
@@ -95,7 +114,7 @@ def hinweisgeberRL : Rechtsakt where
   celex := "02019L1937-20241230"
   kurz := "Hinweisgeber-RL"
   titel := "Richtlinie (EU) 2019/1937 zum Schutz von Personen, die Verstöße gegen das Unionsrecht melden"
-  fassung := "konsolidierte (nicht amtliche) Fassung vom 30. 12. 2024 (nach 6 Änderungsakten bis RL (EU) 2024/1760; Erwägungsgründe aus Amtsblatt-Erstfassung 32019L1937)"
+  fassung := "konsolidierte (nicht amtliche) Fassung vom 30. 12. 2024 (nach 6 Änderungsakten bis RL (EU) 2024/1760; 7. Änderungsakt VO (EU) 2024/3015 Art. 36 → Anhang Teil I.C.1 Ziff. iv ab 14. 12. 2027; Erwägungsgründe aus Amtsblatt-Erstfassung 32019L1937)"
 
 /-- Kalenderdatum im ISO-Format `JJJJMMTT` (z. B. `20211217` = 17. Dezember 2021). -/
 abbrev DatumZahl := Nat
@@ -275,6 +294,19 @@ def anhang_teilIE2_vi_vii : Zitat := zitat "02019L1937-20241230" "Anhang Teil I.
   Hinblick auf Nachhaltigkeit und zur Änderung der Richtlinie (EU) 2019/1937 und Verordnung (EU) \
   2023/2859 (ABl. L, 2024/1760, 5.7.2024, ELI: http://data.europa.eu/eli/dir/2024/1760/oj)."
 
+def anhang_teilII_iii_iv : Zitat := zitat "02019L1937-20241230" "Anhang Teil I.I Ziff. iii–iv"
+  "iii) Richtlinie (EU) 2019/771 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über \
+  bestimmte vertragsrechtliche Aspekte des Warenkaufs, zur Änderung der Verordnung (EU) 2017/2394 \
+  und der Richtlinie 2009/22/EG sowie zur Aufhebung der Richtlinie 1999/44/EG (ABl. L 136 vom \
+  22.5.2019, S. 28); iv) Richtlinie 1999/44/EG des Europäischen Parlaments und des Rates vom \
+  25. Mai 1999 zu bestimmten Aspekten des Verbrauchsgüterkaufs und der Garantien für \
+  Verbrauchsgüter (ABl. L 171 vom 7.7.1999, S. 12);"
+
+def anhang_teilII_vii : Zitat := zitat "02019L1937-20241230" "Anhang Teil I.I Ziff. vii"
+  "vii) Richtlinie 2008/48/EG des Europäischen Parlaments und des Rates vom 23. April 2008 über \
+  Verbraucherkreditverträge und zur Aufhebung der Richtlinie 87/102/EWG des Rates (ABl. L 133 \
+  vom 22.5.2008, S. 66);"
+
 def anhang_teilIJ_i_iv : Zitat := zitat "02019L1937-20241230" "Anhang Teil I.J Ziff. i–iv"
   "i) Richtlinie 2002/58/EG des Europäischen Parlaments und des Rates vom 12. Juli 2002 über die \
   Verarbeitung personenbezogener Daten und den Schutz der Privatsphäre in der elektronischen \
@@ -295,6 +327,10 @@ def anhang_teilIIA2_iii : Zitat := zitat "02019L1937-20241230" "Anhang Teil II.A
   Verhinderung der Nutzung des Finanzsystems für Zwecke der Geldwäsche oder der \
   Terrorismusfinanzierung (ABl. L, 2024/1624, 19.6.2024, ELI: \
   http://data.europa.eu/eli/reg/2024/1624/oj)."
+
+def kiVO_art87 : Zitat := zitat "02024R1689-20260727" "Art. 87 KI-VO"
+  "Für die Meldung von Verstößen gegen diese Verordnung und den Schutz von Personen, die solche \
+  Verstöße melden, gilt die Richtlinie (EU) 2019/1937."
 
 def erwg19 : Zitat := zitat "32019L1937" "ErwG 19"
   "Darüber hinaus ist die Bezugnahme auf die Unionsrechtsakte im Anhang als dynamische Bezugnahme \
@@ -359,7 +395,8 @@ theorem mem_alle (s : SachbereichAnhangTeilI) : s ∈ alle := by
 
 end SachbereichAnhangTeilI
 
-/-- Einordnung eines Verstoßes in den sachlichen Anwendungsbereich des Art. 2. -/
+/-- Einordnung eines Verstoßes in den sachlichen Anwendungsbereich des Art. 2 (einschließlich
+    unionsrechtlicher Anwendungsbefehle außerhalb des Anhangs, insb. Art. 87 KI-VO). -/
 inductive SachbereichArt2 where
   /-- Art. 2 Abs. 1 Buchst. a: Verstoß im Bereich eines im Anhang gelisteten Unionsrechtsakts. -/
   | anhangRechtsakt (bereich : SachbereichAnhangTeilI)
@@ -367,11 +404,16 @@ inductive SachbereichArt2 where
   | finanzielleInteressenArt325
   /-- Art. 2 Abs. 1 Buchst. c: Binnenmarkt (Art. 26 Abs. 2 AEUV), Wettbewerb, Beihilfen, KSt. -/
   | binnenmarktWettbewerbBeihilfenKSt
+  /-- Unionsrechtlicher Anwendungsbefehl außerhalb des Anhangs (z. B. Art. 87 KI-VO /
+      VO (EU) 2024/1689 ab 2. 8. 2026 nach Art. 113 KI-VO): erstreckt die RL (EU) 2019/1937
+      unmittelbar durch den späteren Sektorrechtsakt, ohne den Anhang zu ändern. -/
+  | erstreckungDurchAnwendungsbefehlAusserhalbAnhang
   /-- Nicht in Art. 2 Abs. 1 erfasster Bereich (z. B. nationales Straf- oder Arbeitsrecht). -/
   | nichtInArt2Abs1
 deriving DecidableEq, Repr
 
-/-- Stellung eines Rechtsakts im Anhang der konsolidierten Fassung `02019L1937-20241230`. -/
+/-- Stellung eines Rechtsakts im Anhang der konsolidierten Fassung `02019L1937-20241230`
+    (einschließlich Erstreckung durch unionsrechtlichen Anwendungsbefehl außerhalb des Anhangs). -/
 inductive AnhangStellung where
   /-- Anhang Teil I.B (Finanzdienstleistungen → 0-Schwelle nach Art. 8 Abs. 4!). -/
   | teilIB
@@ -379,12 +421,16 @@ inductive AnhangStellung where
   | teilIAusserhalbIB
   /-- Anhang Teil II (sektorspezifischer Vorrang nach Art. 3 Abs. 1 UND 0-Schwelle nach Art. 8 Abs. 4!). -/
   | teilII
-  /-- Nicht im Anhang von `02019L1937-20241230` genannt. -/
+  /-- Nicht im Anhang von `02019L1937-20241230` gelistet, aber durch einen eigenständigen
+      unionsrechtlichen Anwendungsbefehl auf die RL (EU) 2019/1937 erstreckt (z. B. Art. 87 KI-VO). -/
+  | erstreckungDurchAnwendungsbefehlAusserhalbAnhang
+  /-- Nicht im Anhang von `02019L1937-20241230` genannt und ohne Anwendungsbefehl. -/
   | nichtImAnhang
 deriving DecidableEq, Repr
 
 /-- Zentrale Referenzrechtsakte des Anhangs (Stand `02019L1937-20241230`, einschl. aller sechs
-    Änderungsakte und dynamischer Nachfolgeakte nach ErwG 19). -/
+    konsolidierten Änderungsakte, des 7. Änderungsakts VO (EU) 2024/3015 ab 14. 12. 2027,
+    dynamischer Nachfolgeakte nach ErwG 19 sowie Art. 87 KI-VO). -/
 inductive ReferenzRechtsaktAnhang where
   -- Die 6 konsolidierten Änderungsakte bis 30. 12. 2024:
   | ecsp_2020_1503
@@ -393,14 +439,18 @@ inductive ReferenzRechtsaktAnhang where
   | fgase_2024_573
   | amlr_2024_1624
   | csddd_2024_1760
+  -- 7. Änderungsakt (Art. 36 VO (EU) 2024/3015 → Anhang Teil I.C.1 Ziff. iv ab 14. 12. 2027):
+  | zwangsarbeit_2024_3015
   -- Weitere zentrale Anhang-I/II-Rechtsakte (u. a. für Cross-Act-Brücken):
   | dsgvo_2016_679
   | eprivacy_2002_58
   | psd2_2015_2366
   | verbraucherrechte_2011_83
   | ugp_2005_29
+  /-- Direkt in Anhang Teil I.I Ziff. iii genannt (nicht erst über dynamische Nachfolge!). -/
   | warenkauf_2019_771
   | digitaleInhalte_2019_770
+  /-- In Anhang Teil I.I Ziff. vii genannt; gilt für Altverträge fort (Art. 47 UAbs. 2 CCD2). -/
   | verbraucherkredit_2008_48
   | crd_2013_36
   | mar_596_2014
@@ -409,12 +459,28 @@ inductive ReferenzRechtsaktAnhang where
   -- Nachfolgeakte über dynamische Bezugnahme (ErwG 19) statt ausdrücklicher Anhangsänderung:
   | gpsr_2023_988_via_2001_95
   | nis2_2022_2555_via_2016_1148
+  /-- Dynamische Nachfolge RL 2008/48/EG → RL (EU) 2023/2225 (CCD2) ab 20. 11. 2026
+      (Art. 47 UAbs. 4 CCD2; für am 20. 11. 2026 bestehende Verträge gilt Art. 47 UAbs. 2 CCD2). -/
+  | ccd2_2023_2225_via_2008_48
+  -- Eigenständiger unionsrechtlicher Anwendungsbefehl ohne Anhangsänderung (Art. 87 KI-VO):
+  | kiVO_2024_1689
   -- Eigenständiger Sektorakt ohne Eintrag im Anhang von 02019L1937-20241230:
   | dora_2022_2554
 deriving DecidableEq, Repr
 
+/-- Stichtag für die Anwendbarkeit des 7. Änderungsakts VO (EU) 2024/3015 (Art. 36, Art. 39:
+    `14. Dezember 2027`). -/
+def stichtagZwangsarbeitsVO : DatumZahl := 20271214
+
+/-- Stichtag für die dynamische Nachfolge RL 2008/48/EG → RL (EU) 2023/2225 / CCD2
+    (Art. 47 UAbs. 1 und 4 CCD2: `20. November 2026`). -/
+def stichtagCCD2Nachfolge : DatumZahl := 20261120
+
 /-- Zuordnung zur Anhangsstellung in `02019L1937-20241230` (unter Einbeziehung dynamischer
-    Nachfolgeakte gemäß ErwG 19). -/
+    Nachfolgeakte gemäß ErwG 19 sowie von Art. 87 KI-VO als Erstreckung außerhalb des Anhangs).
+    Hinweis: VO (EU) 2024/3015 (Zwangsarbeit) ändert Anhang Teil I.C.1 Ziff. iv erst ab dem
+    `14. 12. 2027` und ist in der Konsolidierung `02019L1937-20241230` daher noch `.nichtImAnhang`
+    (vgl. die zeitbezogene Funktion `anhangStellungAmDatum`). -/
 def anhangStellung : ReferenzRechtsaktAnhang → AnhangStellung
   | .ecsp_2020_1503 => .teilIB
   | .micar_2023_1114 => .teilIB
@@ -436,32 +502,59 @@ def anhangStellung : ReferenzRechtsaktAnhang → AnhangStellung
   | .verbraucherkredit_2008_48 => .teilIAusserhalbIB
   | .gpsr_2023_988_via_2001_95 => .teilIAusserhalbIB
   | .nis2_2022_2555_via_2016_1148 => .teilIAusserhalbIB
+  | .ccd2_2023_2225_via_2008_48 => .teilIAusserhalbIB
+  | .kiVO_2024_1689 => .erstreckungDurchAnwendungsbefehlAusserhalbAnhang
+  | .zwangsarbeit_2024_3015 => .nichtImAnhang
   | .dora_2022_2554 => .nichtImAnhang
+
+/-- Zeitbezogene Anhangsstellung unter Berücksichtigung des 7. Änderungsakts VO (EU) 2024/3015
+    (Art. 36, Art. 39: Aufnahme in Anhang Teil I.C.1 Ziff. iv ab `14. 12. 2027`) und der
+    dynamischen CCD2-Nachfolge ab `20. 11. 2026` (Art. 47 UAbs. 4 CCD2). -/
+def anhangStellungAmDatum (a : ReferenzRechtsaktAnhang) (datum : DatumZahl) : AnhangStellung :=
+  match a with
+  | .zwangsarbeit_2024_3015 =>
+    if datum ≥ stichtagZwangsarbeitsVO then .teilIAusserhalbIB else .nichtImAnhang
+  | .ccd2_2023_2225_via_2008_48 =>
+    if datum ≥ stichtagCCD2Nachfolge then .teilIAusserhalbIB else .nichtImAnhang
+  | _ => anhangStellung a
 
 /-- Zeigt an, ob der Rechtsakt erst über die dynamische Bezugnahme des ErwG 19 (und die
     Aufhebungs- und Umleitungsnorm des Nachfolgeakts) statt wörtlich im Anhang `02019L1937-20241230`
-    erfasst wird. -/
+    erfasst wird.
+    Beachte: RL (EU) 2019/771 (Warenkauf-RL) steht unmittelbar in Anhang Teil I.I Ziff. iii und
+    liefert daher `false`; CCD2 (RL (EU) 2023/2225) löst RL 2008/48/EG ab `20. 11. 2026` über
+    Art. 47 UAbs. 4 CCD2 dynamisch ab und liefert daher `true`. -/
 def nurUeberDynamischeBezugnahmeErwG19 : ReferenzRechtsaktAnhang → Bool
   | .gpsr_2023_988_via_2001_95 => true
   | .nis2_2022_2555_via_2016_1148 => true
+  | .ccd2_2023_2225_via_2008_48 => true
   | _ => false
 
 /-- Löst die Anhangsstellung die 0-Arbeitnehmer-Schwelle des Art. 8 Abs. 4 aus (Teil I.B oder
-    Teil II)? -/
+    Teil II)?
+    Hinweis: Reine Primärtext-Einordnung anhand der Anhangsstellung (Wortlaut des Art. 8 Abs. 4);
+    die Auslegungsspannung zu ErwG 50 wird in `MeldekanaeleUndFristen.lean` über
+    `LesartArt8Abs4Nullschwelle` gesondert abgebildet. -/
 def unterliegtNullSchwelleArt8Abs4 (a : ReferenzRechtsaktAnhang) : Bool :=
   match anhangStellung a with
   | .teilIB | .teilII => true
-  | .teilIAusserhalbIB | .nichtImAnhang => false
+  | .teilIAusserhalbIB | .erstreckungDurchAnwendungsbefehlAusserhalbAnhang | .nichtImAnhang => false
 
-/-- Prüfung des sachlichen Anwendungsbereichs nach Art. 2 Abs. 1 und Abs. 2.
-    Außerhalb des Art. 2 Abs. 1 greift Unionsrecht nicht zwingend; ob mitgliedstaatliches Recht
-    den Schutz nach Art. 2 Abs. 2 ausdehnt, wird über `nationaleAusdehnungArt2Abs2` übergeben. -/
+/-- Prüfung des sachlichen Anwendungsbereichs nach Art. 2 Abs. 1 und Abs. 2 (einschließlich
+    unmittelbarer unionsrechtlicher Anwendungsbefehle außerhalb des Anhangs, z. B. Art. 87 KI-VO).
+    * Unionsrechtliche Kernbereiche (Art. 2 Abs. 1 Buchst. a–c) sowie unmittelbare
+      Anwendungsbefehle anderer Unionsrechtsakte (wie Art. 87 KI-VO) liefern unionsrechtlich `.ja`
+      (beachte bei fehlender Anhangsänderung gleichwohl das Umsetzungs- und Transparenzrisiko im
+      nationalen Recht).
+    * Außerhalb des Art. 2 Abs. 1 und ohne unionsrechtlichen Anwendungsbefehl bleibt das Ergebnis
+      ohne nationale Ausdehnungsentscheidung nach Art. 2 Abs. 2 ehrlich `.offen`. -/
 def sachlichErfasstArt2 (bereich : SachbereichArt2)
     (nationaleAusdehnungArt2Abs2 : Option Bool := none) : Ergebnis :=
   match bereich with
   | .anhangRechtsakt _ => .ja
   | .finanzielleInteressenArt325 => .ja
   | .binnenmarktWettbewerbBeihilfenKSt => .ja
+  | .erstreckungDurchAnwendungsbefehlAusserhalbAnhang => .ja
   | .nichtInArt2Abs1 => vonOption nationaleAusdehnungArt2Abs2
 
 /-! ## Sektorspezifischer Vorrang und Ausschlüsse (Art. 3 Abs. 1–4) -/
@@ -497,24 +590,44 @@ def keineAusschluesseArt3 : VorrangUndAusschlussLageArt3 where
   richterlichesBeratungsgeheimnis := some false
   strafprozessrecht := some false
 
-/-- Prüft nach Art. 3 Abs. 1–3, ob die Bestimmungen der RL (EU) 2019/1937 zur Anwendung gelangen
-    (`.ja`), durch zwingende Sektorregeln aus Teil II oder Bereichsausschlüsse des Art. 3 Abs. 2–3
-    verdrängt werden (`.nein`) oder wegen ungeklärter Wertungs- und Abgrenzungsfragen `.offen` sind. -/
+/-- Hilfsfunktion für die Unberührtheitsklauseln in Art. 3 Abs. 2 Satz 1 (nationale Sicherheit)
+    und Art. 3 Abs. 3 Buchst. a–d (Verschlusssachen, anwaltliche/ärztliche Verschwiegenheit,
+    richterliches Beratungsgeheimnis, Strafprozessrecht):
+    * `some false`: Das Sonderregime ist nicht berührt → die RL (EU) 2019/1937 gilt (`.ja`).
+    * `some true` oder `none`: Es liegt kein Totalausschluss der Richtlinie vor, sondern ein
+      Vorrang des Sonderrechts für die konkret betroffenen Informationen; der allgemeine
+      Richtlinienschutz für nicht privilegierte Teile bleibt offen (`.offen`). -/
+def unberuehrtheitArt3 : Option Bool → Ergebnis
+  | some false => .ja
+  | some true => .offen
+  | none => .offen
+
+/-- Prüft nach Art. 3 Abs. 1–3, ob die Bestimmungen der RL (EU) 2019/1937 zur Anwendung gelangen:
+    * `.nein` ausschließlich bei verbindlicher Sektorregelung in einem Teil-II-Rechtsakt
+      (Art. 3 Abs. 1 Satz 1) oder beim echten Ausschluss des **Art. 3 Abs. 2 Satz 2**
+      (Verteidigungs- oder Sicherheitsvergaben ohne Unionsrechtsbindung).
+    * `.offen` bei den **Unberührtheitsklauseln** des **Art. 3 Abs. 2 Satz 1** (nationale
+      Sicherheit / wesentliche Sicherheitsinteressen) und **Art. 3 Abs. 3 Buchst. a–d**
+      (Verschlusssachen, anwaltliche/ärztliche Verschwiegenheit, richterliches Beratungsgeheimnis,
+      Strafprozessrecht), weil diese keinen Totalausschluss der Richtlinie anordnen, sondern den
+      Vorrang der Sonderregeln für die jeweils betroffene Information wahren.
+    * `.ja`, wenn weder ein Vorrang- oder Ausschlussgrund noch eine berührte Unberührtheitsklausel
+      vorliegt. -/
 def anwendbarNachArt3 (l : VorrangUndAusschlussLageArt3) : Ergebnis :=
   let sektorGiltNicht :=
     if l.sektoraktTeilII then ergebnisNicht (vonOption l.frageDurchSektoraktVerbindlichGeregelt)
     else .ja
-  let keinAbs2 := ergebnisUnd
-    (ergebnisNicht (vonOption l.nationaleSicherheit))
-    (ergebnisNicht (vonOption l.verteidigungsvergabeOhneUnionsrecht))
-  let keinAbs3 := ergebnisUnd
+  let keinAbs2Satz2Ausschluss := ergebnisNicht (vonOption l.verteidigungsvergabeOhneUnionsrecht)
+  let unberuehrtAbs2Satz1 := unberuehrtheitArt3 l.nationaleSicherheit
+  let unberuehrtAbs3 := ergebnisUnd
     (ergebnisUnd
-      (ergebnisNicht (vonOption l.verschlusssachen))
-      (ergebnisNicht (vonOption l.anwaltlicheOderAerztlicheVerschwiegenheit)))
+      (unberuehrtheitArt3 l.verschlusssachen)
+      (unberuehrtheitArt3 l.anwaltlicheOderAerztlicheVerschwiegenheit))
     (ergebnisUnd
-      (ergebnisNicht (vonOption l.richterlichesBeratungsgeheimnis))
-      (ergebnisNicht (vonOption l.strafprozessrecht)))
-  ergebnisUnd sektorGiltNicht (ergebnisUnd keinAbs2 keinAbs3)
+      (unberuehrtheitArt3 l.richterlichesBeratungsgeheimnis)
+      (unberuehrtheitArt3 l.strafprozessrecht))
+  ergebnisUnd sektorGiltNicht
+    (ergebnisUnd keinAbs2Satz2Ausschluss (ergebnisUnd unberuehrtAbs2Satz1 unberuehrtAbs3))
 
 /-! ## Persönlicher Anwendungsbereich und Verstoßbegriff (Art. 4 & Art. 5) -/
 
@@ -658,19 +771,27 @@ def pflichtAnonymeMeldungBearbeitenArt6Abs2
   else vonOption nationaleAnnahmePflicht
 
 /-- Art. 6 Abs. 3: Anonymer Hinweisgeber, der später identifiziert wird und Repressalien erleidet,
-    hat Anspruch auf Schutz nach Kapitel VI, sofern die Voraussetzungen des Art. 6 Abs. 1 erfüllt sind. -/
+    hat Anspruch auf Schutz nach Kapitel VI, sofern die Voraussetzungen des Art. 6 Abs. 1 erfüllt sind.
+    Ohne spätere Identifizierung ist der Tatbestand des Art. 6 Abs. 3 selbst nicht erfüllt (`.nein`;
+    das mitgliedstaatliche Ermessen zur Entgegennahme und Weiterverfolgung anonymer Meldungen wird
+    davon getrennt über Art. 6 Abs. 2 in `pflichtAnonymeMeldungBearbeitenArt6Abs2` abgebildet). -/
 def schutzAnonymerHinweisgeberArt6Abs3
     (s : SchutzLageArt6)
     (spaeterIdentifiziert : Bool)
     (repressalienErlitten : Option Bool) : Ergebnis :=
-  if !spaeterIdentifiziert then .offen
+  if !spaeterIdentifiziert then .nein
   else ergebnisUnd (schutzAnspruchArt6Abs1 s) (vonOption repressalienErlitten)
 
 /-! ## Sätze, Beispiele und Abgrenzungen -/
 
-/-- Alle sechs konsolidierten Änderungsakte bis `02019L1937-20241230` liegen im Anhang
-    (ECSP, MiCAR in Teil I.B; DMA, F-Gase, CSDDD in Teil I außerhalb I.B; AMLR in Teil II),
-    während DORA im konsolidierten Anhang `02019L1937-20241230` nicht aufgeführt ist. -/
+/-- Primärtext-Tabelle der konsolidierten Änderungsakte (`02019L1937-20241230`), des künftigen
+    7. Änderungsakts VO (EU) 2024/3015 (ab `14. 12. 2027`), der dynamischen Nachfolgeakte
+    (GPSR, NIS-2, CCD2 ab `20. 11. 2026`), des unmittelbar gelisteten Warenkaufrechts
+    (RL (EU) 2019/771 in Teil I.I Ziff. iii), der Erstreckung durch Art. 87 KI-VO außerhalb des
+    Anhangs sowie des fehlenden DORA-Anhangseintrags.
+    Hinweis: Dieser Satz dokumentiert und verifiziert unmittelbar die im Primärtext vorgefundene
+    Zuordnungstabelle (quellentextbelegte Abbildung, keine eigenständige dynamische Ableitung über
+    den Normtext hinaus). -/
 theorem konsolidierte_aenderungsakte_und_dora :
     anhangStellung .ecsp_2020_1503 = .teilIB ∧
     anhangStellung .dma_2022_1925 = .teilIAusserhalbIB ∧
@@ -678,12 +799,22 @@ theorem konsolidierte_aenderungsakte_und_dora :
     anhangStellung .fgase_2024_573 = .teilIAusserhalbIB ∧
     anhangStellung .amlr_2024_1624 = .teilII ∧
     anhangStellung .csddd_2024_1760 = .teilIAusserhalbIB ∧
-    anhangStellung .dora_2022_2554 = .nichtImAnhang := by
+    anhangStellung .kiVO_2024_1689 = .erstreckungDurchAnwendungsbefehlAusserhalbAnhang ∧
+    anhangStellung .dora_2022_2554 = .nichtImAnhang ∧
+    anhangStellungAmDatum .zwangsarbeit_2024_3015 20271213 = .nichtImAnhang ∧
+    anhangStellungAmDatum .zwangsarbeit_2024_3015 20271214 = .teilIAusserhalbIB ∧
+    anhangStellungAmDatum .ccd2_2023_2225_via_2008_48 20261119 = .nichtImAnhang ∧
+    anhangStellungAmDatum .ccd2_2023_2225_via_2008_48 20261120 = .teilIAusserhalbIB ∧
+    nurUeberDynamischeBezugnahmeErwG19 .warenkauf_2019_771 = false ∧
+    nurUeberDynamischeBezugnahmeErwG19 .ccd2_2023_2225_via_2008_48 = true := by
   decide
 
-/-- Art. 8 Abs. 4: Finanzdienstleistungs- und Geldwäscherechtsakte in Anhang Teil I.B und Teil II
-    unterliegen der 0-Schwelle, während DSGVO, DMA, GPSR, NIS-2 und Verbraucherrechte der regulären
-    50-Arbeitnehmer-Schwelle unterliegen. -/
+/-- Art. 8 Abs. 4 (Primärtext-Zuordnungstabelle nach dem Wortlaut): Finanzdienstleistungs- und
+    Geldwäscherechtsakte in Anhang Teil I.B und Teil II lösen die 0-Schwelle aus, während DSGVO,
+    DMA, GPSR, NIS-2, CCD2, KI-VO und Verbraucherrechte nicht unter Teil I.B / II fallen.
+    Hinweis: Dieser Satz verifiziert unmittelbar die im Primärtext vorgefundene Anhangstabelle
+    (quellentextbelegte Einordnung); die strukturelle Divergenz zwischen Art. 8 Abs. 4 (Wortlaut)
+    und ErwG 50 wird gesondert in `MeldekanaeleUndFristen.lean` bewiesen. -/
 theorem nullschwelle_teilIB_und_teilII_vs_sonstige :
     unterliegtNullSchwelleArt8Abs4 .psd2_2015_2366 = true ∧
     unterliegtNullSchwelleArt8Abs4 .ecsp_2020_1503 = true ∧
@@ -693,15 +824,20 @@ theorem nullschwelle_teilIB_und_teilII_vs_sonstige :
     unterliegtNullSchwelleArt8Abs4 .dsgvo_2016_679 = false ∧
     unterliegtNullSchwelleArt8Abs4 .dma_2022_1925 = false ∧
     unterliegtNullSchwelleArt8Abs4 .gpsr_2023_988_via_2001_95 = false ∧
-    unterliegtNullSchwelleArt8Abs4 .nis2_2022_2555_via_2016_1148 = false := by
+    unterliegtNullSchwelleArt8Abs4 .nis2_2022_2555_via_2016_1148 = false ∧
+    unterliegtNullSchwelleArt8Abs4 .ccd2_2023_2225_via_2008_48 = false ∧
+    unterliegtNullSchwelleArt8Abs4 .kiVO_2024_1689 = false := by
   decide
 
-/-- Art. 2 Abs. 1 vs. Abs. 2: Unionsrechtliche Kernbereiche sind stets `.ja`; außerhalb des
-    Art. 2 Abs. 1 bleibt das Ergebnis ohne nationale Ausdehnungsnorm ehrlich `.offen`. -/
+/-- Art. 2 Abs. 1 vs. Abs. 2 und Erstreckung außerhalb des Anhangs (Art. 87 KI-VO):
+    Unionsrechtliche Kernbereiche sowie unmittelbare Anwendungsbefehle außerhalb des Anhangs
+    liefern unionsrechtlich `.ja`; außerhalb des Art. 2 Abs. 1 bleibt das Ergebnis ohne nationale
+    Ausdehnungsnorm ehrlich `.offen`. -/
 theorem art2_sachlicher_bereich_und_oeffnungsklausel :
     sachlichErfasstArt2 (.anhangRechtsakt .datenschutzUndNetzsicherheit) = .ja ∧
     sachlichErfasstArt2 .finanzielleInteressenArt325 = .ja ∧
     sachlichErfasstArt2 .binnenmarktWettbewerbBeihilfenKSt = .ja ∧
+    sachlichErfasstArt2 .erstreckungDurchAnwendungsbefehlAusserhalbAnhang = .ja ∧
     sachlichErfasstArt2 .nichtInArt2Abs1 none = .offen ∧
     sachlichErfasstArt2 .nichtInArt2Abs1 (some true) = .ja ∧
     sachlichErfasstArt2 .nichtInArt2Abs1 (some false) = .nein := by
@@ -719,15 +855,21 @@ theorem art3_abs1_sektorvorrang_und_auffang :
       sektoraktTeilII := true, frageDurchSektoraktVerbindlichGeregelt := none } = .offen := by
   decide
 
-/-- Art. 3 Abs. 2 und Abs. 3: Nationale Sicherheit, Verschlusssachen, anwaltliche/ärztliche
-    Verschwiegenheit, richterliches Beratungsgeheimnis und Strafprozessrecht schließen die
-    Anwendung aus. -/
-theorem art3_abs2_abs3_ausschluesse :
-    anwendbarNachArt3 { keineAusschluesseArt3 with nationaleSicherheit := some true } = .nein ∧
-    anwendbarNachArt3 { keineAusschluesseArt3 with verschlusssachen := some true } = .nein ∧
-    anwendbarNachArt3 { keineAusschluesseArt3 with anwaltlicheOderAerztlicheVerschwiegenheit := some true } = .nein ∧
-    anwendbarNachArt3 { keineAusschluesseArt3 with richterlichesBeratungsgeheimnis := some true } = .nein ∧
-    anwendbarNachArt3 { keineAusschluesseArt3 with strafprozessrecht := some true } = .nein ∧
+/-- Art. 3 Abs. 2 und Abs. 3: Ausschluss vs. Unberührtheitsklauseln.
+    * Nur **Art. 3 Abs. 2 Satz 2** (Verteidigungs- oder Sicherheitsvergaben ohne Unionsrechtsbindung)
+      ist ein echter Anwendungsausschluss (`.nein`).
+    * **Art. 3 Abs. 2 Satz 1** (nationale Sicherheit) sowie **Art. 3 Abs. 3 Buchst. a–d**
+      (Verschlusssachen, anwaltliche/ärztliche Verschwiegenheit, richterliches Beratungsgeheimnis,
+      Strafprozessrecht) sind Unberührtheitsklauseln („berührt nicht …“): Sie wahren den Vorrang
+      der Sonderregeln für die konkret betroffene Information, ohne die Richtlinie insgesamt
+      auszuschließen (`.offen`). -/
+theorem art3_abs2_ausschluss_und_abs3_unberuehrtheit :
+    anwendbarNachArt3 { keineAusschluesseArt3 with verteidigungsvergabeOhneUnionsrecht := some true } = .nein ∧
+    anwendbarNachArt3 { keineAusschluesseArt3 with nationaleSicherheit := some true } = .offen ∧
+    anwendbarNachArt3 { keineAusschluesseArt3 with verschlusssachen := some true } = .offen ∧
+    anwendbarNachArt3 { keineAusschluesseArt3 with anwaltlicheOderAerztlicheVerschwiegenheit := some true } = .offen ∧
+    anwendbarNachArt3 { keineAusschluesseArt3 with richterlichesBeratungsgeheimnis := some true } = .offen ∧
+    anwendbarNachArt3 { keineAusschluesseArt3 with strafprozessrecht := some true } = .offen ∧
     anwendbarNachArt3 keineAusschluesseArt3 = .ja := by
   decide
 
@@ -766,15 +908,16 @@ theorem art6_abs1_und_abs4_schutz_und_eu_organ :
   decide
 
 /-- Art. 6 Abs. 2 und Abs. 3: Ohne unionsrechtliche Sonderpflicht und ohne nationale Regelung ist
-    die Annahmepflicht für anonyme Meldungen `.offen`; wird ein anonymer Hinweisgeber jedoch
-    später identifiziert und erleidet Repressalien, greift der Schutz nach Kapitel VI zwingend. -/
+    die Annahmepflicht für anonyme Meldungen `.offen`; wird ein anonymer Hinweisgeber später
+    identifiziert und erleidet Repressalien, greift der Schutz nach Kapitel VI zwingend (`.ja`),
+    während ohne spätere Identifizierung der Tatbestand des Art. 6 Abs. 3 nicht erfüllt ist (`.nein`). -/
 theorem art6_abs2_abs3_anonyme_meldungen :
     pflichtAnonymeMeldungBearbeitenArt6Abs2 false none = .offen ∧
     pflichtAnonymeMeldungBearbeitenArt6Abs2 false (some false) = .nein ∧
     pflichtAnonymeMeldungBearbeitenArt6Abs2 true none = .ja ∧
     schutzAnonymerHinweisgeberArt6Abs3 ⟨some true, some true, .externArt10, .ja⟩ true (some true) = .ja ∧
     schutzAnonymerHinweisgeberArt6Abs3 ⟨some false, some true, .externArt10, .ja⟩ true (some true) = .nein ∧
-    schutzAnonymerHinweisgeberArt6Abs3 ⟨some true, some true, .externArt10, .ja⟩ false (some true) = .offen := by
+    schutzAnonymerHinweisgeberArt6Abs3 ⟨some true, some true, .externArt10, .ja⟩ false (some true) = .nein := by
   decide
 
 /-- Unabhängigkeit des anonymen Identifizierungsschutzes (Art. 6 Abs. 3) von der nationalen
