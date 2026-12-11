@@ -1,0 +1,153 @@
+Amtsblatt
+der Europäischen Union
+DE
+Reihe L
+2025/671
+18.6.2025
+DELEGIERTE VERORDNUNG (EU) 2025/671 DER KOMMISSION
+vom 2. April 2025
+zur Änderung der Verordnung (EU) 2023/1804 des Europäischen Parlaments und des Rates im Hinblick auf zusätzliche Datenarten zur Infrastruktur für alternative Kraftstoffe
+DIE EUROPÄISCHE KOMMISSION —
+gestützt auf den Vertrag über die Arbeitsweise der Europäischen Union,
+gestützt auf die Verordnung (EU) 2023/1804 des Europäischen Parlaments und des Rates vom 13. September 2023 über den Aufbau der Infrastruktur für alternative Kraftstoffe und zur Aufhebung der Richtlinie 2014/94/EU (1), insbesondere auf Artikel 20 Absatz 6 Buchstabe a,
+in Erwägung nachstehender Gründe:
+(1)
+Nach Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804 müssen die Betreiber öffentlich zugänglicher Ladepunkte und Zapfstellen für alternative Kraftstoffe oder — gemäß den zwischen ihnen getroffenen Vereinbarungen — deren Eigentümer bis zum 14. April 2025 dafür sorgen, dass statische und dynamische Daten zu den von ihnen betriebenen Infrastrukturen für alternative Kraftstoffe oder von ihnen erbrachten oder extern vergebenen, untrennbar mit diesen Infrastrukturen verbundenen Dienstleistungen kostenfrei verfügbar sind.
+(2)
+Damit in der gesamten Union ein umfassender und harmonisierter Datensatz vorliegt, der dem künftigen Informationsbedarf der Endnutzer von Infrastrukturen für alternative Kraftstoffe entspricht und ihnen ausreichende Informationen über den geografischen Standort und die allgemeinen Merkmale öffentlich zugänglicher Ladepunkte und Zapfstellen sowie die dort angebotenen Dienste gibt, ist es — auch unter Berücksichtigung neuer technologischer Entwicklungen und neu auf den Markt kommender Dienste — erforderlich, den vorläufigen Satz von Datenarten gemäß Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804 zu ändern.
+(3)
+Die mit der vorliegenden Verordnung eingeführten zusätzlichen Datenarten betreffen allgemeine Informationen über die Betreiber von Ladepunkten und Zapfstellen, auch über die Anwesenheit natürlicher Personen als Servicepersonal an Ladestationen oder Tankstellen oder über das Vorhandensein von Einrichtungen, die den Nutzern zugehörige Dienste anbieten. Überdies betreffen einige Datenarten bestimmte Zugänglichkeitsaspekte, z. B. detailliertere Parameter für die Kompatibilität des Fahrzeugtyps mit Angaben über zulässige Fahrzeugspezifikationen und betriebliche Aspekte wie die tägliche kumulative Kapazität von Wasserstofftankstellen oder den Wasserstoffdruck an der Zapfstelle. Darüber hinaus wird mit anderen Datenarten speziell auf neue technologische Entwicklungen und neu auf den Markt kommende Dienste wie Plug-and-Charge-Dienste oder intelligente Aufladedienste eingegangen. Insgesamt ist es notwendig, diese zusätzlichen Datenarten einzuführen, damit die Endnutzer beim Aufladen und Betanken ihrer Fahrzeuge fundierte Entscheidungen auf der Grundlage hochwertiger, von den einschlägigen Marktteilnehmern entwickelter Informationsdienste treffen können.
+(4)
+Um Überschneidungen zwischen bestehenden und neu hinzugefügten Datenarten zu vermeiden, müssen bestimmte in Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804 aufgeführte Datenarten angepasst werden. So wird beispielsweise die Datenart „geografische Lage der Ladepunkte oder der Zapfstellen für alternative Kraftstoffe“ durch mehrere neue zusätzliche Datenarten „geografische Standortangabe des globalen Satellitennavigationssystems (GNSS)“, „zusätzliche Angaben zum geografischen Standort“, „Land“, „Region“, „Stadt/Ort“, „Postleitzahl“ und „Anschrift“ ersetzt.
+(5)
+Die Bestimmungen der vorliegenden Verordnung ergänzen die bestehenden Unterabschnitte nach Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804 durch die Aufnahme neuer Punkte in Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804, und zwar für statische Daten zu öffentlich zugänglichen Betankungsinfrastrukturen für Wasserstoff, weitere statische Daten zu Betankungsinfrastrukturen für alternative Kraftstoffe und weitere dynamische Daten zu Betankungsinfrastrukturen für Wasserstoff.
+(6)
+Die mit der vorliegenden Verordnung eingeführten zusätzlichen Datenarten entsprechen den technischen Spezifikationen für Format, Häufigkeit und Qualität, die gemäß Artikel 20 Absatz 7 der Verordnung (EU) 2023/1804 mit der Durchführungsverordnung (EU) 2025/655 (2) festgelegt worden sind.
+(7)
+Im Vorgriff auf künftige Entwicklungen und die Durchführung von Artikel 20 Absatz 5 der Verordnung (EU) 2023/1804 sollten die in der vorliegenden Verordnung festgelegten Datenarten auch über einen gemeinsamen europäischen Zugangspunkt zugänglich sein, den die Kommission bis zum 31. Dezember 2026 einrichten soll. Dies wird es den Datennutzern ermöglichen, leicht auf Daten zuzugreifen und Informationen über die Merkmale der Infrastrukturen für alternative Kraftstoffe wie Preis, Zugänglichkeit, Verfügbarkeit oder Stromkapazität zu vergleichen.
+(8)
+Die in der vorliegenden Verordnung vorgeschriebenen zusätzlichen Datenarten beruhen auf den Ergebnissen der im Rahmen der Fazilität „Connecting Europe“ durchgeführten programmunterstützenden Maßnahme zur Datenerhebung im Zusammenhang mit Ladepunkten/Zapfstellen für alternative Kraftstoffe und den eindeutigen Identifikationscodes für Akteure der Elektromobilität (IDACS), die im Jahr 2022 abgeschlossen wurde.
+(9)
+Nach Artikel 20 Absatz 8 der Verordnung (EU) 2023/1804 müssen delegierte Rechtsakte und Durchführungsrechtsakte, die gemäß Artikel 20 Absätze 6 und 7 der genannten Verordnung erlassen werden, angemessene Übergangsfristen vorsehen, bevor die darin enthaltenen Bestimmungen oder Änderungen daran für die Betreiber oder Eigentümer von Ladepunkten und Zapfstellen für alternative Kraftstoffe verbindlich werden. Deshalb sollte die vorliegende Verordnung ab dem 14. April 2025 gelten, da dieser Tag mit dem Geltungsbeginn des Artikels 20 Absatz 2 der Verordnung (EU) 2023/1804 zusammenfällt.
+(10)
+Die Verordnung (EU) 2023/1804 sollte daher entsprechend geändert werden —
+HAT FOLGENDE VERORDNUNG ERLASSEN:
+Artikel 1
+Artikel 20 Absatz 2 der Verordnung (EU) 2023/1804 erhält folgende Fassung:
+„(2) Bis zum 14. April 2025 sorgen die Betreiber öffentlich zugänglicher Ladepunkte und Zapfstellen für alternative Kraftstoffe oder — gemäß den zwischen ihnen getroffenen Vereinbarungen — deren Eigentümer dafür, dass statische und dynamische Daten zu den von ihnen betriebenen Infrastrukturen für alternative Kraftstoffe oder von ihnen erbrachten oder extern vergebenen, untrennbar mit dieser Infrastruktur verbundenen Dienstleistungen kostenfrei verfügbar sind. Folgende Datenarten sind zur Verfügung zu stellen:
+a)
+statische Daten zu den von ihnen betriebenen öffentlich zugänglichen Lade- und Betankungsinfrastrukturen für alternative Kraftstoffe:
+i)
+Rechtliche Bezeichnung des Betreibers oder Eigentümers des Ladepunkts oder der Zapfstelle,
+ii)
+Verkehrsbezeichnung des Betreibers oder Eigentümers des Ladepunkts oder der Zapfstelle,
+iii)
+Zahl der Ladepunkte oder Zapfstellen,
+iv)
+Unterstützungspersonal,
+v)
+Telefonunterstützung (Helpdesk),
+vi)
+Einrichtungen, die den Nutzern zugehörige Dienste anbieten,
+vii)
+Geografische Standortangabe des globalen Satellitennavigationssystems (GNSS),
+viii)
+Zusätzliche Angaben zum geografischen Standort,
+ix)
+Land,
+x)
+Region,
+xi)
+Stadt/Ort,
+xii)
+Postleitzahl,
+xiii)
+Anschrift,
+xiv)
+Öffnungszeiten,
+xv)
+Zeitzone,
+xvi)
+Kompatibilität des Fahrzeugtyps,
+xvii)
+Zulässige Fahrzeugspezifikationen,
+xviii)
+Zahl der Parkstellplätze,
+xix)
+Zahl der Parkstellplätze für Menschen mit Behinderungen,
+xx)
+Zahlungsterminal mit Kartenleser,
+xxi)
+Zahlungsterminals mit einer Kontaktlosfunktion, mit der zumindest Zahlungskarten gelesen werden können,
+xxii)
+Sonstige Ad-hoc-Zahlungsoption,
+xxiii)
+Zusätzliche Informationen über akzeptierte Zahlungsdienstleister,
+xxiv)
+Vertragsbasierte (Abonnement-)Zahlungsoption;
+b)
+weitere statische Daten zu von ihnen betriebenen öffentlich zugänglichen Ladeinfrastrukturen:
+i)
+ID-Code des Ladepunkts (Ladestecker),
+ii)
+Zahl der Ladestecker,
+iii)
+Art des Ladesteckers (Kupplung),
+iv)
+Stromart,
+v)
+Maximale Ladeleistung der Ladestation,
+vi)
+Maximale Ladeleistung des Ladepunkts,
+vii)
+Mobilitätsdienstleister, die vertragsbasierte Ladedienste anbieten,
+viii)
+Plug-and-Charge,
+ix)
+Intelligente Aufladedienste,
+x)
+Angabe, ob der Strom zu 100 % aus erneuerbaren Quellen erzeugt wird;
+c)
+weitere statische Daten zu von ihnen betriebenen öffentlich zugänglichen Betankungsinfrastrukturen für Wasserstoff:
+i)
+Wasserstoffzustand,
+ii)
+Wasserstoffdruck,
+iii)
+Kumulative tägliche Kapazität,
+iv)
+Angabe, ob der Wasserstoff zu 100 % aus erneuerbaren Quellen erzeugt wird;
+d)
+weitere statische Daten zu öffentlich zugänglichen Betankungsinfrastrukturen für Flüssigmethan:
+i)
+Angabe, ob das Flüssigmethan zu 100 % aus erneuerbaren Quellen erzeugt wird;
+e)
+weitere statische Daten zu den von ihnen betriebenen öffentlich zugänglichen Betankungsinfrastrukturen für alternative Kraftstoffe:
+i)
+Art der Kupplung (Zapfventil der Zapfsäule);
+f)
+dynamische Daten zu den von ihnen betriebenen öffentlich zugänglichen Lade- und Betankungsinfrastrukturen für alternative Kraftstoffe:
+i)
+Betriebszustand,
+ii)
+Verfügbarkeit,
+iii)
+Ad-hoc-Preis;
+g)
+weitere dynamische Daten zu von ihnen betriebenen öffentlich zugänglichen Betankungsinfrastrukturen für Wasserstoff:
+i)
+Begrenzte Menge an Wasserstoff verfügbar.“
+Artikel 2
+Inkrafttreten und Geltungsbeginn
+Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Sie gilt ab dem 14. April 2025.
+Diese Verordnung ist in allen ihren Teilen verbindlich und gilt unmittelbar in jedem Mitgliedstaat.
+Brüssel, den 2. April 2025
+Für die Kommission
+Die Präsidentin
+Ursula VON DER LEYEN
+(1)
+ABl. L 234 vom 22.9.2023, S. 1, ELI: http://data.europa.eu/eli/reg/2023/1804/oj.
+(2) Durchführungsverordnung (EU) 2025/655 der Kommission vom 2. April 2025 mit Durchführungsbestimmungen zur Verordnung (EU) 2023/1804 des Europäischen Parlaments und des Rates für Spezifikationen und Verfahren in Bezug auf die Verfügbarkeit und Zugänglichkeit von Daten zur Infrastruktur für alternative Kraftstoffe (ABl. L, 2025/655, 3.4.2025, ELI: http://data.europa.eu/eli/reg_impl/2025/655/oj
+ELI: http://data.europa.eu/eli/reg_del/2025/671/oj
+ISSN 1977-0642 (electronic edition)

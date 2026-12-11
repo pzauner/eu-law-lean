@@ -315,6 +315,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/d86c4599-ac88-11f1-b9e5-01aa75ed71a1.0005.02/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/02023R1542-20260813"
     },
+    "02023R1804-20260108": {
+      "extractLines": 1148,
+      "extractSha256": "4c0f2387f1d631d785a2e2f7dbff6a2ab229f3ff80b9bc83ab1c43791eab077e",
+      "fetched": "2026-12-11T12:51:50Z",
+      "language": "de",
+      "rawSha256": "e639178cbc0326ff6bcbd60d3d50bbe009a3e170781ac1a078061743d35f2af8",
+      "resolved": "http://publications.europa.eu/resource/cellar/5a6f6fd4-fbaa-11f0-8da5-01aa75ed71a1.0005.02/DOC_2",
+      "source": "https://publications.europa.eu/resource/celex/02023R1804-20260108"
+    },
     "02023R2854-20231222": {
       "extractLines": 1137,
       "extractSha256": "7385870b9422ffb3a20a7a1c2eedd0ef3ab0335fcd62df710aba5a52ed3c3344",
@@ -879,6 +888,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/51ed7804-1617-11ee-806b-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32023R1230"
     },
+    "32023R1804": {
+      "extractLines": 1150,
+      "extractSha256": "2639ed54849a3fe88267c7981be641a682f854d65ad6f8cd59df890dfe3dfeb9",
+      "fetched": "2026-12-11T12:51:50Z",
+      "language": "de",
+      "rawSha256": "e355feca6bdb74a724372b22d158b42c5d8ac847d8aaa943a05f64974bfc3374",
+      "resolved": "http://publications.europa.eu/resource/cellar/6337734c-58e4-11ee-9220-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32023R1804"
+    },
     "32023R2450": {
       "extractLines": 200,
       "extractSha256": "6a7204d9f02b661ad93563e2cf6e8ed108064ba0cfb2893f711e0a29b392f52e",
@@ -1058,6 +1076,42 @@
       "rawSha256": "f55b08394c4fe72afc7f76ddd1b9804807c40e31232459640ebe327d9f10c976",
       "resolved": "http://publications.europa.eu/resource/cellar/d34251c8-d865-11ef-be2a-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32025R0040"
+    },
+    "32025R0645": {
+      "extractLines": 75,
+      "extractSha256": "adbdf0699cb566d445031ca4dab48b085a60af6f476dde5dfe8b1cb8932b5195",
+      "fetched": "2026-12-11T12:52:01Z",
+      "language": "de",
+      "rawSha256": "7a66d26c034f9aaf40d01a2e683e9da431ff1048323bc8ac0d7391caef4b5d3e",
+      "resolved": "http://publications.europa.eu/resource/cellar/7d7eb793-4bdc-11f0-85ba-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32025R0645"
+    },
+    "32025R0655": {
+      "extractLines": 613,
+      "extractSha256": "8d51c0cf18ae75359531e8f5746a9b964ede4810c2c9f4365d21dcc3e0ab38a8",
+      "fetched": "2026-12-11T12:52:10Z",
+      "language": "de",
+      "rawSha256": "cb346e06c6335a51801400b4b0745c0ff53594d8dea5797ac54cdc936e2d4f82",
+      "resolved": "http://publications.europa.eu/resource/cellar/f34e1419-1025-11f0-b1a3-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32025R0655"
+    },
+    "32025R0656": {
+      "extractLines": 193,
+      "extractSha256": "36d3e759993b64309e8f4aff7283ac3bd7fa615fbb3b0b74f2e31d32fc958a7d",
+      "fetched": "2026-12-11T12:52:02Z",
+      "language": "de",
+      "rawSha256": "45191b3a47df099715fdc0439977443e5191abbd9f908a800d79961e19e7bf78",
+      "resolved": "http://publications.europa.eu/resource/cellar/85d2109a-4bdc-11f0-85ba-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32025R0656"
+    },
+    "32025R0671": {
+      "extractLines": 153,
+      "extractSha256": "b1a5a34b092d27e9f30a1b03cd07c685f9c5dbf87554fc584c25e5090b77a1fa",
+      "fetched": "2026-12-11T12:52:02Z",
+      "language": "de",
+      "rawSha256": "4990af4f16ab943103c3b9957ac36c945d35a3c8307499f75bc2cbaefd9424dc",
+      "resolved": "http://publications.europa.eu/resource/cellar/24cce9f3-4bdd-11f0-85ba-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32025R0671"
     },
     "32025R1093": {
       "extractLines": 49,
