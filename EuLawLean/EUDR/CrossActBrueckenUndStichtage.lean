@@ -32,9 +32,9 @@ Modellierte fünf Live-Cross-Act-Brücken (ohne Tautologien, mit strenger `.ja`/
 Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
 1. **Brücke 1 — EUDR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`):**
    `Art. 31 Abs. 4 EUDR` vs. `RL (EU) 2019/1937` Anhang Teil I.E.6 Ziff. vi, Anhang Teil I.E.1
-   (i. V. m. `Art. 26`, `Art. 3 Abs. 2 Buchst. p`, `Art. 3 Abs. 4` und `Art. 28 Abs. 1
-   RL (EU) 2024/1203`), ErwG 19, ErwG 32, Art. 3, Art. 4 Abs. 1–4, Art. 5 Nr. 7 & Art. 6 Abs. 1
-   Buchst. a.
+   (i. V. m. `Art. 26`, `Art. 3 Abs. 2 Buchst. p` i. V. m. Abs. 1, 3, 4 und 8, `Art. 4 Abs. 1–2`
+   und `Art. 28 Abs. 1 RL (EU) 2024/1203`), ErwG 19, ErwG 32, Art. 3, Art. 4 Abs. 1–4, Art. 5 Nr. 7
+   & Art. 6 Abs. 1 Buchst. a.
    Die EUDR ist im Anhang der Hinweisgeber-RL (`02019L1937-20241230`) **nicht** direkt gelistet,
    wohl aber ihre durch Art. 37 Abs. 1 EUDR ab `30. 12. 2026` aufgehobene Vorgängerverordnung
    `VO (EU) Nr. 995/2010` (EU-Holzhandelsverordnung) in **Anhang Teil I.E.6 Ziff. vi** — wobei
@@ -43,24 +43,34 @@ Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
    Umleitungsnorm) modellieren diese EUTR-Nachfolgefrage; **unabhängig davon** eröffnet
    **Anhang Teil I.E.1 RL (EU) 2019/1937** (`RL 2008/99/EG`, ersetzt für die an `RL (EU) 2024/1203`
    gebundenen Mitgliedstaaten über **Art. 26 RL (EU) 2024/1203**) bei strafbaren EUDR-Verstößen
-   nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203** (`umweltstraftatRL2024_1203Art3Abs2p = some true`)
-   einen eigenständigen objektiven Zugang zum sachlichen Anwendungsbereich, während nicht-strafbare
-   oder unerhebliche Mengen betreffende Verstöße (`some false`) sowie nicht gebundene
-   Mitgliedstaaten objektiv allein von der EUTR-Nachfolgelesart oder einer nationalen Ausdehnung
-   nach Art. 2 Abs. 2 abhängen. `MeldeSchutzProfilEudr` trennt diese **objektive ex-post
-   Einordnung** (`sachlichErfasstObjektivRL2019_1937` über `hinweisgeberSachlichErfasstFuerEudr`)
-   sauber vom **ex-ante Schutzanspruch** (`vollerWhistleblowerSchutzRL2019_1937` über
-   `Hinweisgeber.anwendbarNachArt3`, **primäre** Hinweisgebereigenschaft nach **Art. 5 Nr. 7** —
-   natürliche Person — und **Art. 4 Abs. 1–3** mittels `Hinweisgeber.istPrimaererHinweisgeberArt4`
-   und `Hinweisgeber.persoenlichErfasstArt4` sowie `Hinweisgeber.schutzAnspruchArt6Abs1` einschl.
-   Meldeweg `.keineMeldung` → `.nein`), sodass gemäß **Art. 6 Abs. 1 Buchst. a & ErwG 32
-   RL (EU) 2019/1937** gutgläubige Irrtümer im Meldezeitpunkt über das Eingreifen des
-   Anwendungsbereichs geschützt bleiben, während der abgeleitete Schutz nach **Art. 4 Abs. 4
-   Buchst. a–c** (`.mittler`, `.verbundenerDritter`, `.verbundeneJuristischePerson`) im Gesetz an
-   die Meldung eines *primären* Hinweisgebers anknüpft („soweit einschlägig“) und nicht
-   eigenständig für deren eigene Meldung gewährt wird — im klaren Kontrast zum weiteren
-   persönlichen Anwendungsbereich des Art. 31 Abs. 4 EUDR (jede natürliche *und* juristische
-   Person).
+   nach **Art. 3 Abs. 2 Buchst. p** (i. V. m. Abs. 1, 3, 4 und 8; `umweltstraftatRL2024_1203Art3Abs2p`)
+   sowie bei strafbarem Versuch, Anstiftung oder Beihilfe nach **Art. 4 Abs. 1–2 RL (EU) 2024/1203**
+   (`versuchOderTeilnahmeRL2024_1203Art4`) einen eigenständigen objektiven Zugang zum sachlichen
+   Anwendungsbereich, während weder vollendet noch als Versuch/Teilnahme strafbare bzw. unerhebliche
+   Mengen betreffende Verstöße (`some false` / `some false`) sowie nicht gebundene Mitgliedstaaten
+   objektiv allein von der EUTR-Nachfolgelesart oder einer nationalen Ausdehnung nach Art. 2 Abs. 2
+   (bzw. rein mitgliedstaatlichen Umweltstraftaten nach Art. 3 Abs. 5 RL (EU) 2024/1203, pauschal
+   über `nationaleAusdehnungArt2Abs2`) abhängen. `MeldeSchutzProfilEudr` trennt diese **objektive
+   ex-post Einordnung** (`sachlichErfasstObjektivRL2019_1937` über
+   `hinweisgeberSachlichErfasstFuerEudr`) sauber vom **ex-ante Schutzanspruch**
+   (`vollerWhistleblowerSchutzRL2019_1937` über `Hinweisgeber.anwendbarNachArt3`, **primäre**
+   Hinweisgebereigenschaft nach **Art. 5 Nr. 7** — natürliche Person — und **Art. 4 Abs. 1–3**
+   mittels `Hinweisgeber.istPrimaererHinweisgeberArt4` und `Hinweisgeber.persoenlichErfasstArt4`
+   sowie `Hinweisgeber.schutzAnspruchArt6Abs1` einschl. Meldeweg `.keineMeldung` → `.nein`), sodass
+   gemäß **Art. 6 Abs. 1 Buchst. a & ErwG 32 RL (EU) 2019/1937** gutgläubige Irrtümer im
+   Meldezeitpunkt über das Eingreifen des Anwendungsbereichs geschützt bleiben. Der Parameter
+   `personenKategorieArt4` bezeichnet dabei ausschließlich die **Rolle der meldenden Person für die
+   konkret geprüfte Meldung**: Die Ausgabe `.nein` für `.mittler`, `.verbundenerDritter` und
+   `.verbundeneJuristischePerson` betrifft nur Personen, die ausschließlich in dieser
+   **Art.-4-Abs.-4-Rolle** für die geprüfte Meldung eingegeben werden (weil ihr gesetzlicher
+   Kapitel-VI-Schutz gemäß Art. 4 Abs. 4 *„soweit einschlägig“* an eine geschützte Meldung eines
+   *anderen*, primären Hinweisgebers anknüpft), während eine natürliche Person in einer
+   **Doppelrolle** (z. B. eine Arbeitnehmerin, die bei einer fremden Meldung als Mittlerin
+   unterstützt hat und nun eine **eigene qualifizierte Meldung** über Informationen aus ihrer
+   Arbeitstätigkeit abgibt) für ihre eigene Meldung unter ihre **primäre Rolle** (z. B.
+   `.arbeitnehmerArt45AEUV`, Art. 4 Abs. 1–3, Art. 5 Nr. 7, Art. 6 Abs. 1) fällt und `.ja` erhält —
+   im klaren Kontrast zum weiteren persönlichen Anwendungsbereich des Art. 31 Abs. 4 EUDR (jede
+   natürliche *und* juristische Person).
 2. **Brücke 2 — EUDR × ESPR (`EuLawLean.ESPR.*`):**
    Zoll-Schnittstelle **EU CSW-CERTEX** (`Art. 26, 28 EUDR` vs. `Art. 13, 15 ESPR`) und digitale
    Rückverfolgbarkeit für doppelt erfasste Holzerzeugnisse (z. B. Holzmöbel `ex 9403` unter einem
@@ -92,15 +102,24 @@ Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
    Abs. 7 RL (EU) 2019/1937 und der Auffangschranke des Art. 5 Buchst. b RL (EU) 2016/943.
 
 Nicht modelliert:
-* Nationale Ausdehnungen nach Art. 2 Abs. 2 Hinweisgeber-RL oder ErwG 18 Verbandsklagen-RL
-  (werden ehrlich als `Option Bool` / Parameter übergeben).
+* Nationale Ausdehnungen nach Art. 2 Abs. 2 Hinweisgeber-RL oder ErwG 18 Verbandsklagen-RL sowie
+  über Art. 3 Abs. 2 Buchst. p und Art. 4 Abs. 1–2 RL (EU) 2024/1203 hinausgehende rein
+  mitgliedstaatliche Umweltstraftaten nach **Art. 3 Abs. 5 RL (EU) 2024/1203** (werden nicht
+  gesondert typisiert, sondern pauschal über `nationaleAusdehnungArt2Abs2` bzw. als `Option Bool`-
+  Parameter abgebildet).
 * Der abgeleitete Schutz nach **Art. 4 Abs. 4 Buchst. a–c RL (EU) 2019/1937** (Kapitel VI,
-  „soweit einschlägig“) zugunsten von Mittlern (`.mittler`), verbundenen Dritten
+  *„soweit einschlägig“*) zugunsten von Mittlern (`.mittler`), verbundenen Dritten
   (`.verbundenerDritter`) und verbundenen juristischen Personen (`.verbundeneJuristischePerson`)
-  anlässlich der Meldung eines *anderen*, primären Hinweisgebers (natürliche Person nach
-  Art. 5 Nr. 7 i. V. m. Art. 4 Abs. 1–3); `pruefeMeldeSchutzEudr` prüft gezielt den primären
-  Eigenmeldungs-Schutzstatus der meldenden Person selbst und gewährt für eine eigene Meldung
-  einer Art.-4-Abs.-4-Person daher `vollerWhistleblowerSchutzRL2019_1937 = .nein`.
+  anlässlich einer geschützten Meldung eines *anderen*, primären Hinweisgebers (natürliche Person
+  nach Art. 5 Nr. 7 i. V. m. Art. 4 Abs. 1–3). Der Parameter `personenKategorieArt4` bezeichnet in
+  `pruefeMeldeSchutzEudr` ausschließlich die **Rolle der meldenden Person für die konkret geprüfte
+  Meldung**: Die Ausgabe `vollerWhistleblowerSchutzRL2019_1937 = .nein` betrifft daher **nur** den
+  Fall einer Person, die ausschließlich in einer Art.-4-Abs.-4-Rolle für die geprüfte Meldung
+  eingegeben wird; eine natürliche Person in einer **Doppelrolle** (z. B. eine Arbeitnehmerin, die
+  bei einer fremden Meldung als Mittlerin unterstützt hat und nun eine **eigene qualifizierte
+  Meldung** über Informationen aus ihrer Arbeitstätigkeit abgibt) fällt für ihre eigene Meldung
+  unter ihre **primäre Rolle** (z. B. `.arbeitnehmerArt45AEUV`, Art. 4 Abs. 1–3, Art. 5 Nr. 7,
+  Art. 6 Abs. 1) und erhält dafür `.ja`.
 * Datenschutzrechtliche Detailprüfung (Art. 6 DSGVO) der Kleinbauern-Geolokalisierungsdaten
   gemäß ErwG 84 EUDR und DVO (EU) 2024/3084 i. d. F. DVO (EU) 2026/1565.
 -/
@@ -150,6 +169,15 @@ def umweltstrafrecht_2024_1203_art3_4 : Zitat := zitat "32024L1203" "Art. 3 Abs.
   "(4) Die Mitgliedstaaten stellen sicher, dass die in Absatz 2 Buchstaben a bis d, Buchstaben f \
   und g, Buchstaben i bis q, Ziffer r ii und Buchstaben s und t aufgeführten Handlungen eine \
   Straftat darstellen, wenn sie rechtswidrig und zumindest grob fahrlässig begangen werden."
+
+def umweltstrafrecht_2024_1203_art4_1 : Zitat := zitat "32024L1203" "Art. 4 Abs. 1"
+  "(1) Die Mitgliedstaaten stellen sicher, dass die Anstiftung und die Beihilfe zur Begehung einer \
+  Straftat gemäß Artikel 3 Absätze 2 und 3 als Straftat geahndet werden können."
+
+def umweltstrafrecht_2024_1203_art4_2 : Zitat := zitat "32024L1203" "Art. 4 Abs. 2"
+  "(2) Die Mitgliedstaaten stellen sicher, dass der Versuch der Begehung einer Straftat gemäß \
+  Artikel 3 Absatz 2 Buchstaben a bis d, f, g, i bis m und Buchstaben o, p, r, s und t als \
+  Straftat geahndet werden kann."
 
 def umweltstrafrecht_2024_1203_art26 : Zitat := zitat "32024L1203" "Art. 26"
   "Die Richtlinie 2008/99/EG wird hinsichtlich der Mitgliedstaaten ersetzt, die durch die vorliegende \
@@ -211,13 +239,16 @@ def art37EudrHatUmleitungsnorm : Bool := false
     **Unabhängig von diesen drei EUTR-Nachfolgelesarten** erfasst **Anhang Teil I.E.1
     RL (EU) 2019/1937** (`RL 2008/99/EG`, ersetzt durch `RL (EU) 2024/1203` über **Art. 26
     RL (EU) 2024/1203** für die an `RL (EU) 2024/1203` gebundenen Mitgliedstaaten) strafbare
-    EUDR-Verstöße nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203** (nicht unerhebliche Menge,
-    Vorsatz oder zumindest grobe Fahrlässigkeit, gebundener Mitgliedstaat und umgesetztes
-    nationales Strafrecht; modelliert über den gesonderten Parameter
-    `umweltstraftatRL2024_1203Art3Abs2p`). Nicht-strafbare, geringfügige oder unerhebliche Mengen
-    betreffende EUDR-Verstöße (`some false`) sowie nicht an `RL (EU) 2024/1203` gebundene
-    Mitgliedstaaten hängen hingegen allein von dieser EUTR-Nachfolgelesart oder einer nationalen
-    Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937 ab. -/
+    EUDR-Verstöße nach **Art. 3 Abs. 2 Buchst. p** (i. V. m. Abs. 1, 3, 4 und 8; nicht unerhebliche
+    Menge, Vorsatz oder zumindest grobe Fahrlässigkeit, gebundener Mitgliedstaat und umgesetztes
+    nationales Strafrecht; Parameter `umweltstraftatRL2024_1203Art3Abs2p`) **sowie** strafbaren
+    Versuch, Anstiftung oder Beihilfe nach **Art. 4 Abs. 1–2 RL (EU) 2024/1203** (Parameter
+    `versuchOderTeilnahmeRL2024_1203Art4`). Weder vollendet noch als Versuch/Teilnahme strafbare
+    oder unerhebliche Mengen betreffende EUDR-Verstöße (`some false` / `some false`) sowie nicht an
+    `RL (EU) 2024/1203` gebundene Mitgliedstaaten hängen hingegen objektiv allein von dieser
+    EUTR-Nachfolgelesart oder einer nationalen Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937
+    (einschl. pauschal darüber abgebildeter rein mitgliedstaatlicher Umweltstraftaten nach
+    Art. 3 Abs. 5 RL (EU) 2024/1203) ab. -/
 inductive LesartHinweisgeberEudrNachfolge where
   /-- Weite dynamische Lesart (ErwG 19 RL 2019/1937): Da die EUDR die in Anhang Teil I.E.6
       Ziff. vi gelistete VO (EU) Nr. 995/2010 ersetzt, bezieht sich die dynamische Verweisung auf
@@ -231,8 +262,9 @@ inductive LesartHinweisgeberEudrNachfolge where
       Art. 37 EUDR; Art. 31 Abs. 4 EUDR („Unbeschadet“) enthält keinen eigenen Anwendungsbefehl
       (anders als z. B. Art. 87 KI-VO), sodass über Anhang Teil I.E.6 Ziff. vi kein unmittelbarer
       Zugang zu RL (EU) 2019/1937 besteht (unberührt bleiben der eigenständige
-      Umweltstraftaten-Weg über Anhang Teil I.E.1 i. V. m. Art. 26 & Art. 3 Abs. 2 Buchst. p
-      RL (EU) 2024/1203 sowie eine nationale Ausdehnung nach Art. 2 Abs. 2). -/
+      Umweltstraftaten-Weg über Anhang Teil I.E.1 i. V. m. Art. 26, Art. 3 Abs. 2 Buchst. p
+      (i. V. m. Abs. 1, 3, 4, 8) und Art. 4 Abs. 1–2 RL (EU) 2024/1203 sowie eine nationale
+      Ausdehnung nach Art. 2 Abs. 2). -/
   | strengerWortlautOhneUmleitungsnorm
 deriving DecidableEq, Repr
 
@@ -240,22 +272,31 @@ deriving DecidableEq, Repr
     direkt auf `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.anwendbarNachArt3` ab:
     1. **EUTR-Nachfolgeweg** (`lesart : LesartHinweisgeberEudrNachfolge` zu Anhang Teil I.E.6
        Ziff. vi `VO (EU) Nr. 995/2010` vs. fehlende Umleitungsnorm in Art. 37 EUDR), sowie
-    2. **Umweltstraftaten-Weg** (`umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none`) über
-       **Anhang Teil I.E.1 RL (EU) 2019/1937** (`RL 2008/99/EG`, für die an `RL (EU) 2024/1203`
-       gebundenen Mitgliedstaaten umgeleitet durch **Art. 26 RL (EU) 2024/1203**) für strafbare
-       EUDR-Verstöße nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203**:
-       - `some true`: nicht unerhebliche Menge, Vorsatz oder zumindest grobe Fahrlässigkeit,
-         gebundener Mitgliedstaat und umgesetztes nationales Strafrecht → unabhängig von der
-         EUTR-Nachfolgelesart sachlich über `.anhangRechtsakt .umweltschutz` erfasst;
-       - `some false`: nicht-strafbarer, geringfügiger oder eine unerhebliche Menge betreffender
-         EUDR-Verstoß bzw. nicht an `RL (EU) 2024/1203` gebundener Mitgliedstaat → Ergebnis hängt
-         allein von der EUTR-Nachfolgelesart oder `nationaleAusdehnungArt2Abs2` ab;
-       - `none` (Standard): Strafbarkeit/Bindung offen → Kleene-Disjunktion liefert `.ja`, wenn
-         der Nachfolgeweg bereits greift, sonst ehrlich `.offen` (streng informationsmonoton). -/
+    2. **Umweltstraftaten-Weg** über **Anhang Teil I.E.1 RL (EU) 2019/1937** (`RL 2008/99/EG`, für
+       die an `RL (EU) 2024/1203` gebundenen Mitgliedstaaten umgeleitet durch **Art. 26
+       RL (EU) 2024/1203**) als Kleene-Disjunktion zweier eigenständiger Tatbestandsgruppen:
+       - `umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none` — vollendete Straftat nach
+         **Art. 3 Abs. 2 Buchst. p** (i. V. m. Abs. 1, 3, 4 und 8) RL (EU) 2024/1203 (nicht
+         unerhebliche Menge, Vorsatz oder zumindest grobe Fahrlässigkeit, gebundener Mitgliedstaat
+         und umgesetztes nationales Strafrecht);
+       - `versuchOderTeilnahmeRL2024_1203Art4 : Option Bool := none` — strafbarer Versuch,
+         Anstiftung oder Beihilfe nach **Art. 4 Abs. 1–2 RL (EU) 2024/1203** zu einer Straftat
+         nach Art. 3 Abs. 2 Buchst. p (bzw. Abs. 3) RL (EU) 2024/1203.
+       Verknüpfung:
+       - Ist mindestens einer der beiden Parameter `some true` (vollendete Tat oder strafbarer
+         Versuch/Teilnahme), eröffnet der Umweltstraftaten-Weg unabhängig von der
+         EUTR-Nachfolgelesart den sachlichen Anwendungsbereich (`.anhangRechtsakt .umweltschutz`);
+       - Sind beide `some false` (weder vollendete Tat noch strafbarer Versuch/Teilnahme bzw. nicht
+         gebundener Mitgliedstaat), hängt das Ergebnis objektiv allein von der
+         EUTR-Nachfolgelesart oder `nationaleAusdehnungArt2Abs2` ab;
+       - Ist keiner `some true`, aber mindestens einer `none` (Standard), liefert die
+         Kleene-Disjunktion `.ja`, sobald der Nachfolgeweg bereits greift, sonst ehrlich `.offen`
+         (streng informationsmonoton in beiden Parametern). -/
 def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolge)
     (rohstoff : RelevanterRohstoff) (nationaleAusdehnungArt2Abs2 : Option Bool)
     (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3)
-    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none) :
+    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none)
+    (versuchOderTeilnahmeRL2024_1203Art4 : Option Bool := none) :
     Ergebnis :=
   let sachbereich : Hinweisgeber.SachbereichArt2 :=
     match lesart with
@@ -265,12 +306,16 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
     | .strengerWortlautOhneUmleitungsnorm => .nichtInArt2Abs1
   let nachfolgeErfasst :=
     Hinweisgeber.sachlichErfasstArt2 sachbereich nationaleAusdehnungArt2Abs2
+  let strafbarRL2024_1203 : Ergebnis :=
+    ergebnisOder
+      (optionBoolZuErgebnis umweltstraftatRL2024_1203Art3Abs2p)
+      (optionBoolZuErgebnis versuchOderTeilnahmeRL2024_1203Art4)
   let umweltstraftatWeg : Ergebnis :=
-    match umweltstraftatRL2024_1203Art3Abs2p with
-    | some true =>
+    match strafbarRL2024_1203 with
+    | .ja =>
       Hinweisgeber.sachlichErfasstArt2 (.anhangRechtsakt .umweltschutz) nationaleAusdehnungArt2Abs2
-    | some false => .nein
-    | none => .offen
+    | .nein => .nein
+    | .offen => .offen
   ergebnisUnd
     (ergebnisOder nachfolgeErfasst umweltstraftatWeg)
     (Hinweisgeber.anwendbarNachArt3 vorrangLage)
@@ -285,8 +330,9 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
     * `sachlichErfasstObjektivRL2019_1937` (**objektive ex-post Einordnung nach Art. 2–3
       RL (EU) 2019/1937** über `hinweisgeberSachlichErfasstFuerEudr`): prüft objektiv, ob der
       gemeldete Sachverhalt über die EUTR-Nachfolgelesart zu Anhang Teil I.E.6 Ziff. vi, über den
-      eigenständigen Umweltstraftaten-Weg nach Anhang Teil I.E.1 i. V. m. Art. 26 & Art. 3 Abs. 2
-      Buchst. p RL (EU) 2024/1203 oder über eine nationale Ausdehnung nach Art. 2 Abs. 2 in den
+      eigenständigen Umweltstraftaten-Weg nach Anhang Teil I.E.1 i. V. m. Art. 26, **Art. 3 Abs. 2
+      Buchst. p** (i. V. m. Abs. 1, 3, 4 und 8) **und Art. 4 Abs. 1–2 RL (EU) 2024/1203** (Versuch,
+      Anstiftung, Beihilfe) oder über eine nationale Ausdehnung nach Art. 2 Abs. 2 in den
       sachlichen Anwendungsbereich fällt und nicht nach Art. 3 ausgeschlossen ist.
     * `vollerWhistleblowerSchutzRL2019_1937` (**ex-ante Schutzanspruch für primäre Hinweisgeber
       nach Art. 3, Art. 4 Abs. 1–3, Art. 5 Nr. 7 und Art. 6 Abs. 1 Buchst. a i. V. m. ErwG 32
@@ -296,17 +342,23 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
       `Hinweisgeber.istPrimaererHinweisgeberArt4` und `Hinweisgeber.persoenlichErfasstArt4`) im
       beruflichen Kontext sowie einen qualifizierten Meldeweg samt hinreichender Gründe im
       Meldezeitpunkt (`Hinweisgeber.schutzAnspruchArt6Abs1`; ohne Meldung `.keineMeldung` stets
-      `.nein`) voraus. Der abgeleitete Schutz des Kapitels VI nach **Art. 4 Abs. 4 Buchst. a–c**
-      für Mittler (`.mittler`), verbundene Dritte (`.verbundenerDritter`) und verbundene
-      juristische Personen (`.verbundeneJuristischePerson`) knüpft im Gesetz an die Meldung eines
-      *primären* Hinweisgebers an („soweit einschlägig“) und wird hier **nicht** eigenständig für
-      deren eigene Meldung gewährt (`.nein`, während `identitaetsschutzArt31Abs4Eudr` nach Art. 31
-      Abs. 4 EUDR auch für juristische Personen bestehen bleibt). Gutgläubige Irrtümer eines
+      `.nein`) voraus. Der Parameter `personenKategorieArt4` bezeichnet dabei ausschließlich die
+      **Rolle der meldenden Person für die konkret geprüfte Meldung**: Die Ausgabe `.nein` für
+      `.mittler`, `.verbundenerDritter` und `.verbundeneJuristischePerson` betrifft **nur** den Fall
+      einer Person, die ausschließlich in dieser Art.-4-Abs.-4-Rolle für die geprüfte Meldung
+      eingegeben wird (weil ihr gesetzlicher Schutz nach Kapitel VI gemäß **Art. 4 Abs. 4 Buchst.
+      a–c** *„soweit einschlägig“* an eine geschützte Meldung eines *anderen*, primären
+      Hinweisgebers anknüpft; `identitaetsschutzArt31Abs4Eudr` nach Art. 31 Abs. 4 EUDR bleibt auch
+      für juristische Personen bestehen). Eine natürliche Person in einer **Doppelrolle** (z. B.
+      eine Arbeitnehmerin, die bei einer fremden Meldung als Mittlerin unterstützt hat und nun eine
+      **eigene qualifizierte Meldung** über Informationen aus ihrer Arbeitstätigkeit abgibt) fällt
+      für ihre eigene Meldung unter ihre **primäre Rolle** (z. B. `.arbeitnehmerArt45AEUV`, Art. 4
+      Abs. 1–3, Art. 5 Nr. 7, Art. 6 Abs. 1) und erhält dafür `.ja`. Gutgläubige Irrtümer eines
       primären Hinweisgebers im Meldezeitpunkt über das objektive Eingreifen des Anwendungsbereichs
       (`hinreichenderGrundAnwendungsbereich := some true`, z. B. wenn sich die gemeldete Menge
-      nachträglich als unerheblich bzw. nicht strafbar nach Art. 3 Abs. 2 Buchst. p
-      RL (EU) 2024/1203 herausstellt) bleiben nach Art. 6 Abs. 1 Buchst. a und ErwG 32 geschützt
-      (`.ja`). -/
+      nachträglich als unerheblich bzw. weder vollendet noch als Versuch/Teilnahme strafbar nach
+      Art. 3 Abs. 2 Buchst. p und Art. 4 Abs. 1–2 RL (EU) 2024/1203 herausstellt) bleiben nach
+      Art. 6 Abs. 1 Buchst. a und ErwG 32 geschützt (`.ja`). -/
 structure MeldeSchutzProfilEudr where
   identitaetsschutzArt31Abs4Eudr : Ergebnis
   sachlichErfasstObjektivRL2019_1937 : Ergebnis
@@ -320,9 +372,10 @@ deriving DecidableEq, Repr
        RL (EU) 2019/1937** (`sachlichErfasstObjektivRL2019_1937` über
        `hinweisgeberSachlichErfasstFuerEudr` — unter Einbeziehung der EUTR-Nachfolgelesart `lesart`,
        einer nationalen Ausdehnung `nationaleAusdehnungArt2Abs2`, des eigenständigen
-       Umweltstraftaten-Wegs `umweltstraftatRL2024_1203Art3Abs2p` nach Anhang Teil I.E.1 i. V. m.
-       Art. 26 & Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 sowie des Art.-3-Vorrangs `vorrangLage`),
-       und
+       Umweltstraftaten-Wegs nach Anhang Teil I.E.1 i. V. m. Art. 26, **Art. 3 Abs. 2 Buchst. p**
+       (i. V. m. Abs. 1, 3, 4 und 8; `umweltstraftatRL2024_1203Art3Abs2p`) **und Art. 4 Abs. 1–2
+       RL (EU) 2024/1203** (Versuch, Anstiftung, Beihilfe; `versuchOderTeilnahmeRL2024_1203Art4`)
+       sowie des Art.-3-Vorrangs `vorrangLage`), und
     3. den davon entkoppelten **ex-ante Schutzanspruch für primäre Hinweisgeber** nach **Art. 3,
        Art. 4 Abs. 1–3, Art. 5 Nr. 7 und Art. 6 Abs. 1 Buchst. a i. V. m. ErwG 32
        RL (EU) 2019/1937** (`vollerWhistleblowerSchutzRL2019_1937`):
@@ -330,15 +383,24 @@ deriving DecidableEq, Repr
        (`Hinweisgeber.istPrimaererHinweisgeberArt4`, d. h. natürliche Personen nach Art. 5 Nr. 7
        und Art. 4 Abs. 1–3) begrenzte persönliche Erfassung über
        `Hinweisgeber.persoenlichErfasstArt4` sowie `Hinweisgeber.schutzAnspruchArt6Abs1`.
-       Personenkategorien des **Art. 4 Abs. 4 Buchst. a–c** (`.mittler`, `.verbundenerDritter`,
-       `.verbundeneJuristischePerson`) genießen im Gesetz nur abgeleiteten Schutz nach Kapitel VI
-       im Anschluss an die Meldung eines *primären* Hinweisgebers („soweit einschlägig“) und
-       erhalten bei eigener Meldung daher hier `vollerWhistleblowerSchutzRL2019_1937 = .nein`
-       (während `identitaetsschutzArt31Abs4Eudr` für juristische Personen unberührt bleibt).
+       Der Parameter `personenKategorieArt4` bezeichnet dabei ausschließlich die **Rolle der
+       meldenden Person für die konkret geprüfte Meldung**: Die Ausgabe
+       `vollerWhistleblowerSchutzRL2019_1937 = .nein` für `.mittler`, `.verbundenerDritter` und
+       `.verbundeneJuristischePerson` betrifft **nur** den Fall einer Person, die ausschließlich in
+       dieser Art.-4-Abs.-4-Rolle für die geprüfte Meldung eingegeben wird (weil deren gesetzlicher
+       Schutz nach Kapitel VI gemäß **Art. 4 Abs. 4 Buchst. a–c** *„soweit einschlägig“* an eine
+       geschützte Meldung eines *anderen*, primären Hinweisgebers anknüpft;
+       `identitaetsschutzArt31Abs4Eudr` für juristische Personen bleibt unberührt). Eine natürliche
+       Person in einer **Doppelrolle** (z. B. eine Arbeitnehmerin, die bei einer fremden Meldung
+       als Mittlerin unterstützt hat und nun eine **eigene qualifizierte Meldung** über
+       Informationen aus ihrer Arbeitstätigkeit abgibt) ist für ihre eigene Meldung unter ihrer
+       **primären Rolle** (z. B. `.arbeitnehmerArt45AEUV`, Art. 4 Abs. 1–3, Art. 5 Nr. 7,
+       Art. 6 Abs. 1) zu prüfen und erhält dafür `.ja`.
        Gutgläubige Irrtümer primärer Hinweisgeber im Meldezeitpunkt über den Anwendungsbereich
        bleiben nach Art. 6 Abs. 1 Buchst. a und ErwG 32 geschützt, selbst wenn sich der gemeldete
-       Sachverhalt nachträglich objektiv als geringfügig oder nicht strafbar herausstellt
-       (`umweltstraftatRL2024_1203Art3Abs2p := some false`). -/
+       Sachverhalt nachträglich objektiv als geringfügig oder weder vollendet noch als
+       Versuch/Teilnahme strafbar herausstellt (`umweltstraftatRL2024_1203Art3Abs2p := some false`,
+       `versuchOderTeilnahmeRL2024_1203Art4 := some false`). -/
 def pruefeMeldeSchutzEudr (lesart : LesartHinweisgeberEudrNachfolge)
     (rohstoff : RelevanterRohstoff) (begruendeteBedenkenOderUntersuchungArt31 : Bool)
     (personenKategorieArt4 : Hinweisgeber.PersonenKategorieArt4)
@@ -346,12 +408,13 @@ def pruefeMeldeSchutzEudr (lesart : LesartHinweisgeberEudrNachfolge)
     (schutzLageArt6 : Hinweisgeber.SchutzLageArt6)
     (nationaleAusdehnungArt2Abs2 : Option Bool)
     (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3)
-    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none) :
+    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none)
+    (versuchOderTeilnahmeRL2024_1203Art4 : Option Bool := none) :
     MeldeSchutzProfilEudr where
   identitaetsschutzArt31Abs4Eudr := boolZuErgebnis begruendeteBedenkenOderUntersuchungArt31
   sachlichErfasstObjektivRL2019_1937 :=
     hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
-      umweltstraftatRL2024_1203Art3Abs2p
+      umweltstraftatRL2024_1203Art3Abs2p versuchOderTeilnahmeRL2024_1203Art4
   vollerWhistleblowerSchutzRL2019_1937 :=
     let primaerPersoenlichErfasst : Ergebnis :=
       if Hinweisgeber.istPrimaererHinweisgeberArt4 personenKategorieArt4 then
@@ -726,26 +789,28 @@ theorem bruecke1_hinweisgeber_lesarten_meldeweg_und_ngo_kontrast :
         vollerWhistleblowerSchutzRL2019_1937 := .ja } :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Brücke 1 (Umweltstraftaten-Weg nach Anhang Teil I.E.1 RL (EU) 2019/1937 i. V. m. Art. 26 &
-    Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 sowie Trennung objektiver Erfassung vs. ex-ante
-    Schutzanspruch nach Art. 3, Art. 6 Abs. 1 Buchst. a & ErwG 32 RL (EU) 2019/1937):**
+/-- **Brücke 1 (Umweltstraftaten-Weg nach Anhang Teil I.E.1 RL (EU) 2019/1937 i. V. m. Art. 26,
+    Art. 3 Abs. 2 Buchst. p und Art. 4 Abs. 1–2 RL (EU) 2024/1203 sowie Trennung objektiver
+    Erfassung vs. ex-ante Schutzanspruch nach Art. 3, Art. 6 Abs. 1 Buchst. a & ErwG 32
+    RL (EU) 2019/1937):**
     Für einen Kaffee-Verstoß (`.kaffee`, `nationaleAusdehnungArt2Abs2 := some false`) über alle
     drei EUTR-Nachfolgelesarten `[.dynamischeErsetzungAlleRohstoffe, .dynamischeErsetzungNurHolzSektor,
     .strengerWortlautOhneUmleitungsnorm]`:
-    1. **Objektiver Anwendungsbereich** (`.sachlichErfasstObjektivRL2019_1937` /
-       `hinweisgeberSachlichErfasstFuerEudr`) bei `Hinweisgeber.keineAusschluesseArt3`:
-       `some true` → `[.ja, .ja, .ja]`, `some false` → `[.ja, .nein, .nein]`,
-       `none` → `[.ja, .offen, .offen]`.
-    2. **Begründeter Irrtum im Meldezeitpunkt (Art. 6 Abs. 1 Buchst. a & ErwG 32):** Bei
-       `hinreichenderGrundAnwendungsbereich := some true` und nachträglich festgestellter
-       unerheblicher bzw. nicht strafbarer Menge (`umweltstraftatRL2024_1203Art3Abs2p := some false`)
-       greift `.vollerWhistleblowerSchutzRL2019_1937` unter allen drei Lesarten (`[.ja, .ja, .ja]`).
-    3. **Fehlender hinreichender Grund (`hinreichenderGrundAnwendungsbereich := some false`):**
-       `.vollerWhistleblowerSchutzRL2019_1937` ergibt unter allen drei Lesarten `[.nein, .nein, .nein]`.
-    4. **Ausschluss/Vorrang nach Art. 3 RL (EU) 2019/1937** (hier Verteidigungsvergabe ohne
-       Unionsrechtsbindung, `verteidigungsvergabeOhneUnionsrecht := some true`): greift durch und
-       sperrt sowohl `.sachlichErfasstObjektivRL2019_1937` als auch
-       `.vollerWhistleblowerSchutzRL2019_1937` einheitlich auf `[.nein, .nein, .nein]`. -/
+    1. **Vollendete Tat** `(some true, some false)` → `.sachlichErfasstObjektivRL2019_1937 = [.ja, .ja, .ja]`.
+    2. **Strafbarer Versuch / Teilnahme ohne vollendete Tat** `(some false, some true)` →
+       `.sachlichErfasstObjektivRL2019_1937 = [.ja, .ja, .ja]`.
+    3. **Weder vollendete Tat noch Versuch/Teilnahme** `(some false, some false)` →
+       `.sachlichErfasstObjektivRL2019_1937 = [.ja, .nein, .nein]`, bei begründetem Irrtum
+       (`hinreichenderGrundAnwendungsbereich := some true`) nach Art. 6 Abs. 1 Buchst. a & ErwG 32
+       aber `.vollerWhistleblowerSchutzRL2019_1937 = [.ja, .ja, .ja]`.
+    4. **Keine vollendete Tat, Versuch/Teilnahme offen** `(some false, none)` →
+       `.sachlichErfasstObjektivRL2019_1937 = [.ja, .offen, .offen]`.
+    5. **Beide offen** `(none, none)` → `.sachlichErfasstObjektivRL2019_1937 = [.ja, .offen, .offen]`.
+    6. **Fehlender hinreichender Anwendungsbereichsgrund** (`hinreichenderGrundAnwendungsbereich :=
+       some false`) → `.vollerWhistleblowerSchutzRL2019_1937 = [.nein, .nein, .nein]`.
+    7. **Ausschluss/Vorrang nach Art. 3 RL (EU) 2019/1937** (`verteidigungsvergabeOhneUnionsrecht :=
+       some true`) → sperrt sowohl `.sachlichErfasstObjektivRL2019_1937` als auch
+       `.vollerWhistleblowerSchutzRL2019_1937` auf `[.nein, .nein, .nein]`. -/
 theorem bruecke1_hinweisgeber_umweltstraftat_rl2024_1203 :
     let art6Extern : Hinweisgeber.SchutzLageArt6 :=
       { hinreichenderGrundWahrheit := some true,
@@ -763,35 +828,47 @@ theorem bruecke1_hinweisgeber_umweltstraftat_rl2024_1203 :
         .strengerWortlautOhneUmleitungsnorm ]
     let profil (art6 : Hinweisgeber.SchutzLageArt6)
         (vorrang : Hinweisgeber.VorrangUndAusschlussLageArt3)
-        (straftat : Option Bool) :=
+        (straftat : Option Bool) (versuchTeilnahme : Option Bool) :=
       alleLesarten.map fun l =>
         pruefeMeldeSchutzEudr l .kaffee true .arbeitnehmerArt45AEUV (some true)
-          art6 (some false) vorrang straftat
-    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some true)).map
+          art6 (some false) vorrang straftat versuchTeilnahme
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some true) (some false)).map
       (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .ja, .ja] ∧
-    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false)).map
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false) (some true)).map
+      (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .ja, .ja] ∧
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false) (some false)).map
       (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .nein, .nein] ∧
-    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 none).map
-      (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .offen, .offen] ∧
-    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false)).map
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false) (some false)).map
       (·.vollerWhistleblowerSchutzRL2019_1937) = [.ja, .ja, .ja] ∧
-    (profil art6OhneGrundAnwendungsbereich Hinweisgeber.keineAusschluesseArt3 (some true)).map
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 (some false) none).map
+      (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .offen, .offen] ∧
+    (profil art6Extern Hinweisgeber.keineAusschluesseArt3 none none).map
+      (·.sachlichErfasstObjektivRL2019_1937) = [.ja, .offen, .offen] ∧
+    (profil art6OhneGrundAnwendungsbereich Hinweisgeber.keineAusschluesseArt3 (some true) (some false)).map
       (·.vollerWhistleblowerSchutzRL2019_1937) = [.nein, .nein, .nein] ∧
-    (profil art6Extern art3Ausschluss (some true)).map
+    (profil art6Extern art3Ausschluss (some true) (some false)).map
       (·.sachlichErfasstObjektivRL2019_1937) = [.nein, .nein, .nein] ∧
-    (profil art6Extern art3Ausschluss (some true)).map
+    (profil art6Extern art3Ausschluss (some true) (some false)).map
       (·.vollerWhistleblowerSchutzRL2019_1937) = [.nein, .nein, .nein] := by
   decide
 
-/-- **Brücke 1 (Abgrenzung Art. 5 Nr. 7 & Art. 4 Abs. 1–3 vs. Art. 4 Abs. 4 RL (EU) 2019/1937):**
-    1. Bei eigener Meldung (`beruflicherKontextArt4 := some true`, `.externArt10`) erhalten die
-       mittelbaren Kategorien des Art. 4 Abs. 4 (`[.mittler, .verbundenerDritter,
-       .verbundeneJuristischePerson]`) jeweils `vollerWhistleblowerSchutzRL2019_1937 = .nein`,
-       weil ihr gesetzlicher Kapitel-VI-Schutz an die Meldung eines *primären* Hinweisgebers
-       anknüpft („soweit einschlägig“) und Art. 5 Nr. 7 Hinweisgeber auf natürliche Personen
-       begrenzt; zugleich bleibt für `.verbundeneJuristischePerson` bei begründeten Bedenken nach
-       Art. 31 Abs. 4 EUDR der `identitaetsschutzArt31Abs4Eudr = .ja` erhalten.
-    2. Alle 7 primären Personenkategorien nach Art. 4 Abs. 1–3
+/-- **Brücke 1 (Rollenabgrenzung Art. 5 Nr. 7 & Art. 4 Abs. 1–3 vs. Art. 4 Abs. 4 RL (EU) 2019/1937
+    und Doppelrollen):**
+    Der Parameter `personenKategorieArt4` bezeichnet ausschließlich die **Rolle der meldenden
+    Person für die konkret geprüfte Meldung**:
+    1. Wird eine Person **ausschließlich in einer Art.-4-Abs.-4-Rolle** (`[.mittler,
+       .verbundenerDritter, .verbundeneJuristischePerson]`) für die geprüfte Meldung eingegeben,
+       ergibt `vollerWhistleblowerSchutzRL2019_1937` jeweils `.nein`, weil der gesetzliche Schutz
+       nach Kapitel VI gemäß Art. 4 Abs. 4 *„soweit einschlägig“* an eine geschützte Meldung eines
+       *anderen*, primären Hinweisgebers anknüpft (und Art. 5 Nr. 7 Hinweisgeber auf natürliche
+       Personen begrenzt); für `.verbundeneJuristischePerson` bleibt `identitaetsschutzArt31Abs4Eudr
+       = .ja` nach Art. 31 Abs. 4 EUDR unberührt.
+    2. **Doppelrolle einer natürlichen Person:** Unterstützt etwa eine Arbeitnehmerin bei einer
+       fremden Meldung als `.mittler` (→ hierfür kein primärer Eigenmeldungs-Schutz: `.nein`) und
+       gibt sodann eine **eigene qualifizierte Meldung** über Informationen aus ihrer
+       Arbeitstätigkeit ab, fällt sie für ihre eigene Meldung unter ihre **primäre Rolle**
+       (`.arbeitnehmerArt45AEUV`, Art. 4 Abs. 1–3, Art. 5 Nr. 7, Art. 6 Abs. 1) und erhält `.ja`.
+    3. Alle 7 primären Personenkategorien nach Art. 4 Abs. 1–3
        (`Hinweisgeber.PersonenKategorieArt4.alle.filter Hinweisgeber.istPrimaererHinweisgeberArt4`)
        erhalten bei ansonsten erfüllten Voraussetzungen `vollerWhistleblowerSchutzRL2019_1937 = .ja`. -/
 theorem bruecke1_hinweisgeber_art4_abs4_keine_primaere_eigenmeldung :
@@ -802,6 +879,8 @@ theorem bruecke1_hinweisgeber_art4_abs4_keine_primaere_eigenmeldung :
         wegVoraussetzungenErfuellt := .ja }
     let mittelbare : List Hinweisgeber.PersonenKategorieArt4 :=
       [.mittler, .verbundenerDritter, .verbundeneJuristischePerson]
+    let doppelrolle : List Hinweisgeber.PersonenKategorieArt4 :=
+      [.mittler, .arbeitnehmerArt45AEUV]
     let primaere : List Hinweisgeber.PersonenKategorieArt4 :=
       Hinweisgeber.PersonenKategorieArt4.alle.filter Hinweisgeber.istPrimaererHinweisgeberArt4
     let profil (kat : Hinweisgeber.PersonenKategorieArt4) : MeldeSchutzProfilEudr :=
@@ -809,6 +888,8 @@ theorem bruecke1_hinweisgeber_art4_abs4_keine_primaere_eigenmeldung :
         art6Extern none
     (mittelbare.map fun k => (profil k).vollerWhistleblowerSchutzRL2019_1937) =
       [.nein, .nein, .nein] ∧
+    (doppelrolle.map fun k => (profil k).vollerWhistleblowerSchutzRL2019_1937) =
+      [.nein, .ja] ∧
     (profil .verbundeneJuristischePerson).identitaetsschutzArt31Abs4Eudr = .ja ∧
     primaere.length = 7 ∧
     (primaere.map fun k => (profil k).vollerWhistleblowerSchutzRL2019_1937) =
@@ -817,20 +898,53 @@ theorem bruecke1_hinweisgeber_art4_abs4_keine_primaere_eigenmeldung :
 
 /-- **Kleene-Monotonie von `hinweisgeberSachlichErfasstFuerEudr`
     (`umweltstraftatRL2024_1203Art3Abs2p`: `none → some b`):**
-    Die Klärung des eigenständigen Umweltstraftaten-Wegs nach Anhang Teil I.E.1 RL (EU) 2019/1937
-    i. V. m. Art. 26 und Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 kippt ein bei `none` bereits
-    feststehendes `.ja` oder `.nein` niemals um. -/
+    Die Klärung der vollendeten Umweltstraftat nach Anhang Teil I.E.1 RL (EU) 2019/1937 i. V. m.
+    Art. 26 und Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 kippt bei beliebigem
+    `versuchOderTeilnahmeRL2024_1203Art4` ein bei `none` bereits feststehendes `.ja` oder `.nein`
+    niemals um. -/
 theorem hinweisgeberSachlichErfasstFuerEudr_monoton_umweltstraftat
     (lesart : LesartHinweisgeberEudrNachfolge) (rohstoff : RelevanterRohstoff)
     (nationaleAusdehnungArt2Abs2 : Option Bool)
-    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3) (b : Bool) :
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3)
+    (versuchOderTeilnahmeRL2024_1203Art4 : Option Bool) (b : Bool) :
     ergebnisInfoLe
-      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage none)
-      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage (some b)) := by
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
+        none versuchOderTeilnahmeRL2024_1203Art4)
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
+        (some b) versuchOderTeilnahmeRL2024_1203Art4) := by
   simp only [hinweisgeberSachlichErfasstFuerEudr]
   apply ergebnisUnd_monoton _ (Or.inr rfl)
   apply ergebnisOder_monoton (Or.inr rfl)
-  exact Or.inl rfl
+  cases versuchOderTeilnahmeRL2024_1203Art4 with
+  | none =>
+    cases b <;> simp [optionBoolZuErgebnis, ergebnisOder, ergebnisInfoLe]
+  | some v =>
+    cases v <;> cases b <;> simp [optionBoolZuErgebnis, ergebnisOder, ergebnisInfoLe]
+
+/-- **Kleene-Monotonie von `hinweisgeberSachlichErfasstFuerEudr`
+    (`versuchOderTeilnahmeRL2024_1203Art4`: `none → some b`):**
+    Die Klärung von Versuch, Anstiftung oder Beihilfe nach Anhang Teil I.E.1 RL (EU) 2019/1937
+    i. V. m. Art. 26 und Art. 4 Abs. 1–2 RL (EU) 2024/1203 kippt bei beliebigem
+    `umweltstraftatRL2024_1203Art3Abs2p` ein bei `none` bereits feststehendes `.ja` oder `.nein`
+    niemals um. -/
+theorem hinweisgeberSachlichErfasstFuerEudr_monoton_versuchOderTeilnahme
+    (lesart : LesartHinweisgeberEudrNachfolge) (rohstoff : RelevanterRohstoff)
+    (nationaleAusdehnungArt2Abs2 : Option Bool)
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3)
+    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool) (b : Bool) :
+    ergebnisInfoLe
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
+        umweltstraftatRL2024_1203Art3Abs2p none)
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
+        umweltstraftatRL2024_1203Art3Abs2p (some b)) := by
+  simp only [hinweisgeberSachlichErfasstFuerEudr]
+  apply ergebnisUnd_monoton _ (Or.inr rfl)
+  apply ergebnisOder_monoton (Or.inr rfl)
+  cases umweltstraftatRL2024_1203Art3Abs2p with
+  | none =>
+    cases b <;> simp [optionBoolZuErgebnis, ergebnisOder, ergebnisInfoLe]
+  | some u =>
+    cases u <;> cases b <;> simp [optionBoolZuErgebnis, ergebnisOder, ergebnisInfoLe]
 
 /-- **Brücke 2 (EUDR × ESPR CSW-CERTEX):**
     1. Bei Einfuhr eines doppelt regulierten Holzmöbels (`ex 9403`) mit aktiven Schnittstellen
