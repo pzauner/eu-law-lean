@@ -10,39 +10,47 @@ import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 Rechtsakte:
 * Verordnung (EU) 2015/751 vom 29. April 2015 (`32015R0751`, ABl. L 123 vom 19. 5. 2015, S. 1),
   Kapitel IV (Art. 13–15, Art. 17–18) sowie ErwG 41–42.
-* Live-Cross-Act-Brücken gegen die im Repository formalisierten Nachbarrechtsakte:
+* Cross-Act-Brücken gegen die im Repository formalisierten Nachbarrechtsakte:
   - **PSD2** (`EuLawLean.PSD2.GeltungUndZugang`, `02015L2366-20250117`: Art. 62 Abs. 3–5 Surcharging,
-    Art. 35 Abs. 2 Gruppen-Zahlungssysteme i. V. m. EuGH Rs. C-643/16, Art. 114 Abs. 2 Umleitung der
-    PSD1-Verweise),
+    Art. 35 Abs. 2 Gruppen-Zahlungssysteme i. V. m. EuGH Rs. C-643/16 Rn. 64–68, Art. 114 UAbs. 2
+    Umleitung der PSD1-Verweise — Live-Brücke),
   - **Geoblocking-VO** (`EuLawLean.Geoblocking.ZahlungUndPassivverkauf`, `32018R0302`: Art. 5 Abs. 1
-    Zahlungsnichtdiskriminierung und Art. 5 Abs. 3 Surcharging),
+    Zahlungsnichtdiskriminierung und Art. 5 Abs. 3 Surcharging — Live-Brücke),
   - **SEPA-VO** (`EuLawLean.SEPA.GeltungUndIbanDiskriminierung`, `02012R0260-20240408`: Art. 1 Abs. 2
-    Buchst. c Karten-Rückausnahme für direkte IBAN- oder BBAN-Zahlungen),
+    Buchst. c Karten-Rückausnahme für direkte IBAN- oder BBAN-Zahlungen — Live-Brücke),
   - **Verbandsklagen-RL** (`EuLawLean.Verbandsklagen.GeltungUndEinrichtungen`, `02020L1828-20260802`:
-    Fehlen der VO (EU) 2015/751 in Anhang I im Kontrast zu SEPA Nr. `(41)`, PSD2 Nr. `(54)` und
-    Geoblocking Nr. `(63)`).
+    textlich belegte Abwesenheit der VO (EU) 2015/751 in Anhang I im Kontrast zu SEPA Nr. `(41)`,
+    PSD2 Nr. `(54)` und Geoblocking Nr. `(63)` — Fakten- und Belegtiefeneinordnung `B2`, kein
+    nicht-triviales Cross-Act-Ergebnis).
 
 Systematische Befunde:
-* **Art. 15 Abs. 1 vs. ErwG 41 (ADR-Asymmetrie zulasten von Verbrauchern und Zahlern):** Während
-  ErwG 41 noch allgemein außergerichtliche Beschwerde- und Rechtsbehelfsverfahren für Streitigkeiten
-  zwischen „Zahlungsdienstnutzern und Zahlungsdienstleistern“ ankündigt, beschränkt der operative
-  Art. 15 Abs. 1 die Verpflichtung der Mitgliedstaaten ausdrücklich auf Streitigkeiten zwischen
-  „Zahlungsempfängern und ihren Zahlungsdienstleistern“ (Händler gegen Acquirer). Zahler bzw.
-  Verbraucher haben nach dem Wortlaut des Art. 15 Abs. 1 keinen IFReg-spezifischen ADR-Zugang
-  (z. B. bei Verstößen gegen Art. 8 Abs. 2, Art. 8 Abs. 6 oder Art. 10 Abs. 4; modelliert über
-  `LesartAdrArt15Abs1`).
-* **Fehlen der VO (EU) 2015/751 in Anhang I der Verbandsklagen-RL (`02020L1828-20260802`):** Obwohl
-  die am selben Tag im selben Amtsblatt verkündete ELTIF-VO (EU) 2015/760 (Nr. `(51)`) sowie SEPA-VO
-  (Nr. `(41)`), PSD2 (Nr. `(54)`) und Geoblocking-VO Art. 3–5 (Nr. `(63)`) in Anhang I gelistet sind,
-  fehlt die IFReg vollständig — es besteht keine unionsrechtliche Verbandsklagebefugnis nach
-  RL (EU) 2020/1828 bei Verstößen gegen Art. 8 Abs. 2/6 oder Art. 10 Abs. 4 IFReg.
+* **Art. 15 Abs. 1 vs. ErwG 41 (ADR-Abgrenzung innerhalb der IFReg):** Während ErwG 41 allgemein
+  außergerichtliche Beschwerde- und Rechtsbehelfsverfahren für Streitigkeiten zwischen
+  „Zahlungsdienstnutzern und Zahlungsdienstleistern“ erwähnt, beschränkt der operative Art. 15
+  Abs. 1 die IFReg-spezifische Pflicht der Mitgliedstaaten ausdrücklich auf Streitigkeiten zwischen
+  „Zahlungsempfängern und ihren Zahlungsdienstleistern“ (Händler gegen Acquirer; modelliert über
+  `LesartAdrArt15Abs1`). Dies begründet für sich genommen noch keine allgemeine Rechtsschutzlücke
+  für Verbraucher, da für vertragliche Verbraucherstreitigkeiten die **ADR-RL 2013/11/EU**
+  (VKL Anhang I Nr. `(43)` zu Art. 13 ADR-RL) sowie die behördliche Aufsicht nach Art. 13 IFReg
+  greifen.
+* **Fehlen der VO (EU) 2015/751 in Anhang I der Verbandsklagen-RL (`02020L1828-20260802`, `B2`):**
+  Obwohl die am selben Tag im selben Amtsblatt verkündete ELTIF-VO (EU) 2015/760 (Nr. `(51)`) sowie
+  SEPA-VO (Nr. `(41)`), PSD2 (Nr. `(54)`) und Geoblocking-VO Art. 3–5 (Nr. `(63)`) in Anhang I
+  gelistet sind, fehlt die IFReg vollständig — es besteht keine unmittelbare unionsrechtliche
+  Verbandsklagebefugnis nach RL (EU) 2020/1828 für IFReg-Normen. Mittelbare Auffanginstrumente
+  bestehen allerdings über **UGP-RL Art. 7** (Anhang I Nr. `(14)`) bei irreführender Unterlassung
+  von Akzeptanzhinweisen (Art. 10 Abs. 4 IFReg), **ADR-RL 2013/11/EU** (Anhang I Nr. `(43)`), die
+  nationale Ausdehnungsbefugnis nach ErwG 18 VKL sowie die Aufsicht nach Art. 13 IFReg.
 * **EuGH *American Express I* (`62016CJ0304`, C-304/16) vs. *American Express II* (`62016CJ0643`,
-  C-643/16) vom 7. 2. 2018:** Ein Drei-Parteien-Kartenzahlverfahren mit nicht-emittierendem
+  C-643/16, Rn. 64–68) vom 7. 2. 2018:** Ein Drei-Parteien-Kartenzahlverfahren mit nicht-emittierendem
   Co-Branding-Partner gilt nach Art. 1 Abs. 5 IFReg als Vier-Parteien-System (und unterliegt damit
-  Kapitel II IFReg, Art. 7 IFReg und dem Surcharging-Verbot nach Art. 62 Abs. 4 PSD2), behält aber
-  im Rahmen des Art. 35 Abs. 2 PSD2 die Gruppen-Ausnahme von den Systemzugangspflichten des Art. 35
-  Abs. 1 PSD2, solange der Co-Branding-Partner kein Zahlungsdienstleister ist und keine
-  Zahlungsdienste erbringt!
+  Kapitel II IFReg, Art. 7 IFReg und dem Surcharging-Verbot nach Art. 62 Abs. 4 PSD2). Im Rahmen
+  des Art. 35 Abs. 2 PSD2 entscheidet hingegen nicht der Emittentenstatus nach Art. 2 Nr. 2 IFReg,
+  sondern der **ZDL-Status nach Art. 4 Nr. 11 PSD2** (C-643/16 Rn. 64): Ist der Co-Branding-Partner
+  ein ZDL (z. B. eine nicht-emittierende Bank), entfällt die Gruppen-Ausnahme des Art. 35 Abs. 2
+  PSD2, auch wenn er keine Zahlungsdienste für das System erbringt; ist er kein ZDL (z. B. eine
+  Fluggesellschaft), bleibt die Ausnahme erhalten (ausdrückliche Verwerfung der Gleichlauf-These in
+  Rn. 66–68)!
 * **Gestuftes Inkrafttreten (Art. 18 Abs. 2) & verzögerte Behörden- und Sanktionsmeldung (Art. 13
   Abs. 4, Art. 14 Abs. 2):** Art. 5 (Umgehungsverbot) und Art. 11 (Lenkungsregeln) galten ab
   `20150608`, die Entgeltdeckel (Art. 3–4), Art. 6 und Art. 12 ab `20151209`, während die
@@ -60,8 +68,9 @@ Modelliert:
   `20190609`, `20201209`), zuständige Behörden und Umgehungsüberwachung (Art. 13), Sanktionspflicht
   (Art. 14), außergerichtliche Streitbeilegung mit ErwG-41-Kontrast (Art. 15) sowie Überprüfungs-
   und Berichtstermin der Kommission (Art. 17).
-* **Vier Live-Cross-Act-Brücken** gegen `EuLawLean.PSD2`, `EuLawLean.Geoblocking`, `EuLawLean.SEPA`
-  und `EuLawLean.Verbandsklagen` mit bewiesenen Kohärenz-, Asymmetrie- und Partitionssätzen.
+* **Drei Live-Cross-Act-Brücken** gegen `EuLawLean.PSD2`, `EuLawLean.Geoblocking` und
+  `EuLawLean.SEPA` (mit bewiesenen Kohärenz-, Asymmetrie- und Partitionssätzen) sowie eine
+  **textlich belegte Anhang-I-Brücke (`B2`)** gegen `EuLawLean.Verbandsklagen` (`02020L1828-20260802`).
 
 Nicht modelliert:
 * Nationale Bußgeldhöhen und nationale Verwaltungsverfahren nach Art. 13–14 (nationales Recht).
@@ -146,11 +155,25 @@ def psd2_art114_umleitung : Zitat := zitat "02015L2366-20250117" "Art. 114"
   aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende Richtlinie und sind nach \
   Maßgabe der Entsprechungstabelle in Anhang II der vorliegenden Richtlinie zu lesen."
 
+def vkl_anhangI_nr14_ugp : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (14)"
+  "Richtlinie 2005/29/EG des Europäischen Parlaments und des Rates vom 11. Mai 2005 über unlautere \
+  Geschäftspraktiken im binnenmarktinternen Geschäftsverkehr zwischen Unternehmen und Verbrauchern \
+  und zur Änderung der Richtlinie 84/450/EWG des Rates, der Richtlinien 97/7/EG, 98/27/EG und \
+  2002/65/EG des Europäischen Parlaments und des Rates sowie der Verordnung (EG) Nr. 2006/2004 des \
+  Europäischen Parlaments und des Rates (Richtlinie über unlautere Geschäftspraktiken) (ABl. L 149 \
+  vom 11.6.2005, S. 22)."
+
 def vkl_anhangI_nr41_sepa : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (41)"
   "Verordnung (EU) Nr. 260/2012 des Europäischen Parlaments und des Rates vom 14. März 2012 zur \
   Festlegung der technischen Vorschriften und der Geschäftsanforderungen für Überweisungen und \
   Lastschriften in Euro und zur Änderung der Verordnung (EG) Nr. 924/2009 (ABl. L 94 vom \
   30.3.2012, S. 22)."
+
+def vkl_anhangI_nr43_adr : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (43)"
+  "Richtlinie 2013/11/EU des Europäischen Parlaments und des Rates vom 21. Mai 2013 über die \
+  alternative Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung \
+  (EG) Nr. 2006/2004 und der Richtlinie 2009/22/EG (Richtlinie über alternative Streitbeilegung in \
+  Verbraucherangelegenheiten) (ABl. L 165 vom 18.6.2013, S. 63): Artikel 13."
 
 def vkl_anhangI_nr54_psd2 : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (54)"
   "Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über \
@@ -302,22 +325,38 @@ def surchargingNachPsd2FuerIfregKarte (l : LesartDreiParteienGleichstellung)
   | some q => EuLawLean.PSD2.surchargingZulaessigArt62 q
   | none => .offen
 
-/-- **EuGH *American Express II* (Rs. C-643/16 vom 7. 2. 2018, `62016CJ0643`, Tenor 1) zu Art. 35
-    Abs. 2 PSD2 (`02015L2366-20250117`):**
+/-- **Art. 35 Abs. 2 PSD2 (`02015L2366-20250117`) i. V. m. EuGH *American Express II*
+    (Rs. C-643/16 vom 7. 2. 2018, `62016CJ0643`, Tenor 1–2, Rn. 64–68):**
     Behält ein konzerninternes Drei-Parteien-Kartenzahlverfahren die Ausnahme von den
     Systemzugangspflichten des Art. 35 Abs. 1 PSD2?
-    * Reines Drei-Parteien-System einer Gruppe → `true` (ausgenommen).
-    * Drei-Parteien-System mit **Co-Branding-Partner**, der kein ZDL ist und keine Zahlungsdienste
-      erbringt (`partnerIstEmittent = false`) → **`true`** (behält Ausnahme nach C-643/16 — im
-      direkten Kontrast zu C-304/16 für IFReg Art. 1 Abs. 5!).
-    * Drei-Parteien-System mit **Vertreter/Agent** für Zahlungsdienste oder Lizenznehmer → `false`
-      (verliert Ausnahme nach C-643/16!). -/
-def behaeltPsd2Art35GruppenAusnahmeNachC643_16 : KartenzahlverfahrenTyp → Bool
-  | .vierParteien => false
-  | .dreiParteienRein => true
-  | .dreiParteienMitLizenznehmer => false
-  | .dreiParteienMitCoBrandingPartner partnerIstZdlOderEmittent => !partnerIstZdlOderEmittent
-  | .dreiParteienMitVertreter _ => false
+    * **Reines Drei-Parteien-System einer Gruppe** → `.ja` (unmittelbar aus dem Wortlaut des
+      Art. 35 Abs. 2 PSD2: „ausschließlich aus Zahlungsdienstleistern einer Gruppe“).
+    * **Drei-Parteien-System mit Lizenznehmer** → `.nein` (folgt bereits unmittelbar aus dem
+      Wortlaut des Art. 35 Abs. 2 PSD2 „ausschließlich … einer Gruppe“, da der Lizenznehmer ein
+      gruppenzugehörigkeitsfremder Zahlungsdienstleister ist — nicht erst aus C-643/16).
+    * **Drei-Parteien-System mit Co-Branding-Partner:** Maßgeblich ist **nicht** der
+      Emittentenstatus nach Art. 2 Nr. 2 IFReg, sondern der eigenständige **ZDL-Status nach
+      Art. 4 Nr. 11 PSD2** (`partnerIstZdlNachPsd2 : Option Bool`):
+      - Ist der Co-Branding-Partner ein ZDL nach Art. 4 Nr. 11 PSD2 (z. B. eine nicht-emittierende
+        Bank, `some true`), entfällt die Ausnahme nach **C-643/16 Rn. 64** („auch dann, wenn dieser
+        Partner … nicht selbst Zahlungsdienste … erbringt“) → `.nein`!
+      - Ist der Co-Branding-Partner **kein** ZDL (z. B. eine Fluggesellschaft, `some false`),
+        behält das System die Gruppen-Ausnahme des Art. 35 Abs. 2 PSD2 → `.ja` (bewusster
+        Kontrast zu C-304/16 für Art. 1 Abs. 5 IFReg; der EuGH hat in **C-643/16 Rn. 66–68** die
+        These eines zwingenden Gleichlaufs zwischen Art. 1 Abs. 5 IFReg und Art. 35 Abs. 2 PSD2
+        ausdrücklich verworfen!).
+      - Bei ungeklärtem ZDL-Status (`none`) liefert das Modell ehrlich `.offen`.
+    * **Drei-Parteien-System mit Vertreter/Agent** für Zahlungsdienste → `.nein` (verliert die
+      Ausnahme nach C-643/16 Tenor 2). -/
+def behaeltPsd2Art35GruppenAusnahmeNachC643_16
+    (verfahren : KartenzahlverfahrenTyp)
+    (partnerIstZdlNachPsd2 : Option Bool) : Ergebnis :=
+  match verfahren with
+  | .vierParteien => .nein
+  | .dreiParteienRein => .ja
+  | .dreiParteienMitLizenznehmer => .nein
+  | .dreiParteienMitCoBrandingPartner _ => ergebnisNicht (vonOption partnerIstZdlNachPsd2)
+  | .dreiParteienMitVertreter _ => .nein
 
 /-! ## Live-Cross-Act-Brücke 2: IFReg × Geoblocking-VO (`EuLawLean.Geoblocking`, Art. 5 Abs. 1 & 3) -/
 
@@ -390,16 +429,19 @@ def abgrenzungIfregVsSepa (emittentStaat acquirerStaat : Staat)
       ausnahme := .zahlungskarte (some nurDirekteBbanIbanLastschrift) }
   (verordnungAllgemeinAnwendbar ifregAnfrage, EuLawLean.SEPA.verordnungAnwendbar sepaAnfrage)
 
-/-! ## Live-Cross-Act-Brücke 4: IFReg × Verbandsklagen-RL (`EuLawLean.Verbandsklagen`, Anhang I `02020L1828-20260802`) -/
+/-! ## Textlich belegte Brücke 4 (`B2`): IFReg × Verbandsklagen-RL (`EuLawLean.Verbandsklagen`, Anhang I `02020L1828-20260802`) -/
 
 /-- Dokumentierter Anhang-I-Status der VO (EU) 2015/751 in der konsolidierten Verbandsklagen-RL
-    (`02020L1828-20260802`, geprüft gegen den Volltext): VO (EU) 2015/751 ist **nicht** in Anhang I
-    gelistet (`.nichtInAnhangI`), anders als SEPA-VO (Anhang I Nr. `(41)`), PSD2 (Anhang I Nr. `(54)`)
-    und Geoblocking-VO Art. 3–5 (Anhang I Nr. `(63)`). -/
+    (`02020L1828-20260802`, geprüft gegen den amtlichen Extrakt): VO (EU) 2015/751 ist **nicht** in
+    Anhang I gelistet (`.nichtInAnhangI`), anders als SEPA-VO (Nr. `(41)`), PSD2 (Nr. `(54)`),
+    Geoblocking-VO Art. 3–5 (Nr. `(63)`), UGP-RL (Nr. `(14)`) und ADR-RL Art. 13 (Nr. `(43)`).
+    **Belegtiefeneinordnung (`B2`):** Diese Konstante bildet die textlich belegte Abwesenheit von
+    `32015R0751` in Anhang I ab; der zugehörige Lean-Satz ist kein nicht-triviales
+    Cross-Act-Beweisergebnis (`B1`), sondern eine dokumentierte `B2`-Referenz auf den Extrakt. -/
 def ifregStatusInVerbandsklagenAnhangI : EuLawLean.Verbandsklagen.AnhangIStatus :=
   .nichtInAnhangI
 
-/-! ## Beweise: Stichtagsstaffelung, ADR-Divergenz und alle vier Live-Cross-Act-Brücken -/
+/-! ## Beweise: Stichtagsstaffelung, ADR-Divergenz und Cross-Act-Brücken -/
 
 /-- **Art. 18 Abs. 2 (Vollständige zweiseitige Stichtagskanten aller drei Geltungsstufen):**
     * Stufe 1 (`20150608`): Art. 1, 2, 5, 11, 13–18 (`20150607` → `false`, `20150608` → `true`).
@@ -454,10 +496,17 @@ theorem art15_abs1_vs_erwg41_adr_asymmetrie :
        `100` Cent nach PSD2 zulässig (`.ja`), `101` Cent nach Art. 62 Abs. 3 Satz 2 verboten
        (`.nein`)!
     5. **Erweitertes Drei-Parteien-System mit nicht-emittierendem Co-Branding-Partner (EuGH
-       C-304/16 vs. C-643/16):** Ab `20181210` unterliegt es **Kapitel II IFReg (`.ja`)**,
-       **Art. 7 IFReg (`true`)** UND dem **Surcharging-Verbot des Art. 62 Abs. 4 PSD2 (`.nein`)** —
-       behält aber für den Systemzugang nach **Art. 35 Abs. 2 PSD2** (C-643/16) die
-       Gruppen-Ausnahme (`true`)! -/
+       C-304/16 vs. C-643/16 Rn. 64–68):** Ab `20181210` unterliegt es unabhängig vom ZDL-Status
+       des Partners **Kapitel II IFReg (`.ja`)**, **Art. 7 IFReg (`true`)** und dem
+       **Surcharging-Verbot des Art. 62 Abs. 4 PSD2 (`.nein`)**. Für die Gruppen-Ausnahme des
+       **Art. 35 Abs. 2 PSD2** kommt es nach C-643/16 Rn. 64–68 (Verwerfung der Gleichlauf-These)
+       dagegen eigenständig auf den ZDL-Status nach Art. 4 Nr. 11 PSD2 an:
+       - Nicht-ZDL-Co-Branding-Partner (z. B. Fluggesellschaft, `some false`) → behält Ausnahme
+         (`.ja`)!
+       - Nicht-emittierende Bank als ZDL-Co-Branding-Partner (`some true`) → **verliert** Ausnahme
+         (`.nein`), auch wenn sie kein Emittent nach Art. 2 Nr. 2 IFReg ist!
+       - Ungeklärter ZDL-Status (`none`) → ehrlich `.offen`.
+       - Lizenznehmer (Wortlaut Art. 35 Abs. 2 PSD2) und Vertreter (C-643/16 Tenor 2) → `.nein`. -/
 theorem cross_act_ifreg_psd2_surcharging_und_amex_asymmetrie :
     let basis : Staat → KartenzahlverfahrenTyp → TransaktionsKategorie → GeltungsAnfrageIFReg :=
       fun emStaat verf tx =>
@@ -486,13 +535,20 @@ theorem cross_act_ifreg_psd2_surcharging_und_amex_asymmetrie :
     -- 4. Drittlands-One-Leg-Karte: außerhalb IFReg, Surcharging-Kante 100 vs. 101 Cent:
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 100 100 (some false) = .ja ∧
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 101 100 (some false) = .nein ∧
-    -- 5. AmEx-Asymmetrie (EuGH C-304/16 vs. C-643/16): IFReg Kap. II + Art. 7 + PSD2 Art. 62(4) greifen,
-    --    PSD2 Art. 35(2) Gruppen-Ausnahme bleibt bei nicht-ZDL-Co-Branding-Partner erhalten!
+    -- 5. AmEx-Asymmetrie (EuGH C-304/16 vs. C-643/16 Rn. 64–68): IFReg Kap. II + Art. 7 + PSD2
+    --    Art. 62(4) greifen; PSD2 Art. 35(2) hängt eigenständig vom ZDL-Status nach Art. 4 Nr. 11 PSD2 ab!
     kapitelIIAnwendbar .eughC304_16Verbindlich amexCoBrand = .ja ∧
     art7TrennungAnwendbar .eughC304_16Verbindlich 20260501 (.dreiParteienMitCoBrandingPartner false) = true ∧
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich amexCoBrand .euro 100 100 (some false) = .nein ∧
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) = true ∧
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitVertreter false) = false := by
+    -- Nicht-ZDL-Co-Branding-Partner (z. B. Fluggesellschaft) behält Art.-35(2)-Ausnahme:
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) (some false) = .ja ∧
+    -- Nicht-emittierende Bank (ZDL nach Art. 4 Nr. 11 PSD2!) verliert Art.-35(2)-Ausnahme (Rn. 64):
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) (some true) = .nein ∧
+    -- Ungeklärter ZDL-Status → ehrlich .offen:
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) none = .offen ∧
+    -- Lizenznehmer (Wortlaut Art. 35 Abs. 2) und Vertreter (C-643/16 Tenor 2) verlieren Ausnahme:
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienMitLizenznehmer (some false) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitVertreter false) (some false) = .nein := by
   decide
 
 /-- **Live-Cross-Act-Brücke 2 (IFReg Art. 10 × Geoblocking-VO Art. 5 Abs. 1):**
@@ -533,18 +589,26 @@ theorem cross_act_ifreg_sepa_komplementaere_partition (m1 m2 : Mitgliedstaat) :
     EuLawLean.SEPA.verordnungAnwendbar, EuLawLean.SEPA.zdlInUnionArt1Abs1,
     Staat.zuSepa, EuLawLean.SEPA.Staat.istEU, EuLawLean.SEPA.optionBoolZuErgebnis]
 
-/-- **Live-Cross-Act-Brücke 4 (IFReg × Verbandsklagen-RL `02020L1828-20260802`):**
-    Kontrastiert das Fehlen der VO (EU) 2015/751 in Anhang I (`.nichtInAnhangI`) mit der
-    unmittelbaren Erfassung der benachbarten Zahlungsverkehrs- und Geoblocking-Rechtsakte
-    (Geoblocking Art. 3–5: Nr. `(63)`, Verbraucherrechte-RL: Nr. `(37)` — sowie SEPA Nr. `(41)`
-    und PSD2 Nr. `(54)` laut `vkl_anhangI_nr41_sepa` und `vkl_anhangI_nr54_psd2`), verbunden mit
-    der innergesetzlichen ADR-Lücke nach Art. 15 Abs. 1 IFReg für Verbraucher! -/
-theorem cross_act_ifreg_verbandsklagen_doppelte_schutzluecke :
+/-- **Textlich belegte Anhang-I-Brücke (`B2`, IFReg × Verbandsklagen-RL `02020L1828-20260802`):**
+    Dokumentiert die textlich gegen den Extrakt belegte Abwesenheit der VO (EU) 2015/751 in Anhang I
+    (`.nichtInAnhangI`; Konstante → `B2`-Einordnung, kein nicht-triviales `B1`-Beweisergebnis) im
+    Kontrast zu den unmittelbar gelisteten Nachbarrechtsakten (Geoblocking Art. 3–5: Nr. `(63)`,
+    Verbraucherrechte-RL: Nr. `(37)`, UGP-RL einschl. Art. 7: Nr. `(14)`, SEPA: Nr. `(41)`,
+    ADR-RL 2013/11/EU Art. 13: Nr. `(43)`, PSD2: Nr. `(54)`).
+    *Einordnung:* Trotz Fehlens der IFReg in Anhang I und der Beschränkung des Art. 15 Abs. 1 IFReg
+    auf Zahlungsempfänger besteht keine schutzlose Gesamtlücke — bei vertraglichen
+    Verbraucherstreitigkeiten greift die **ADR-RL 2013/11/EU** (VKL Anhang I Nr. `(43)`), bei
+    irreführender Unterlassung von Akzeptanzhinweisen (Art. 10 Abs. 4 IFReg) **UGP-RL Art. 7**
+    (VKL Anhang I Nr. `(14)`), flankiert durch nationale Ausdehnung (ErwG 18 VKL) und behördliche
+    Aufsicht nach Art. 13 IFReg. -/
+theorem cross_act_ifreg_verbandsklagen_anhangI_abwesenheit :
     ifregStatusInVerbandsklagenAnhangI = .nichtInAnhangI ∧
     EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .geoblocking_2018_302 =
       .direktInAnhangI 63 ∧
     EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .verbraucherrechte_2011_83 =
       .direktInAnhangI 37 ∧
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .ugp_2005_29 =
+      .direktInAnhangI 14 ∧
     adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZdl = false ∧
     adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZahlungsempfaenger = false := by
   decide

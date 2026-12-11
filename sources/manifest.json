@@ -108,6 +108,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/bb0f0fc5-d257-11f1-9458-01aa75ed71a1.0005.02/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/02017R2394-20260912"
     },
+    "02018R0072-20180118": {
+      "extractLines": 120,
+      "extractSha256": "0f3d63d198b928710bab88db3a0811da059cf3ff6c2bc487aa590c5d87c3e0f9",
+      "fetched": "2026-12-11T01:19:16Z",
+      "language": "de",
+      "rawSha256": "1731b407208b7acf3b4bcff807e5dfdcf996616c006f1db59a1775f273ad3373",
+      "resolved": "http://publications.europa.eu/resource/cellar/9d3c0616-4c42-4aeb-b6f1-a1a2394604cc.0001.02/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/02018R0072-20180118"
+    },
     "02019L0770-20190522": {
       "extractLines": 307,
       "extractSha256": "1e6ad33adf604870a7f5211bae4de031706ff8c79e874d920eef6e7fb0b43de6",

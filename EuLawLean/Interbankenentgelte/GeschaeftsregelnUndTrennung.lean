@@ -6,19 +6,14 @@ import EuLawLean.Interbankenentgelte.GeltungUndObergrenzen
 Rechtsakte:
 * Verordnung (EU) 2015/751 vom 29. April 2015 (`32015R0751`, ABl. L 123 vom 19. 5. 2015, S. 1),
   Kapitel III (Art. 6–12) sowie Art. 1 Abs. 4 und Art. 2 Nr. 30–35.
-* Delegierte Verordnung (EU) 2018/72 der Kommission vom 4. Oktober 2017 (`32018R0072`, ABl. L 13
-  vom 18. 1. 2018, S. 1; in Kraft ab 7. Februar 2018 gemäß Art. 18) — technische
-  Regulierungsstandards (RTS) nach Art. 7 Abs. 6 zur Unabhängigkeit von Kartenzahlverfahren und
-  abwickelnden Stellen hinsichtlich Rechnungslegung, Organisation und Entscheidungsverfahren.
+* Delegierte Verordnung (EU) 2018/72 der Kommission vom 4. Oktober 2017 in der konsolidierten
+  DE-Fassung **`02018R0072-20180118`** (ABl. L 13 vom 18. 1. 2018, S. 1, i. d. F. der
+  DE-Berichtigung **`32018R0072R(01)`**, ABl. L 74 vom 16. 3. 2018, S. 11; in Kraft ab 7. Februar
+  2018 gemäß Art. 18) — technische Regulierungsstandards (RTS) nach Art. 7 Abs. 6 zur
+  Unabhängigkeit von Kartenzahlverfahren und abwickelnden Stellen hinsichtlich Rechnungslegung,
+  Organisation und Entscheidungsverfahren.
 
 Sprachfassungs- und Textbefunde (DE vs. EN `32015R0751` und FR `02015R0751-20150519`):
-* **Art. 2 Nr. 31 („Co-badging“ — DE lässt „derselben Marke“ aus):** Die deutsche Fassung
-  definiert Co-badging als „Aufnehmen von zwei oder mehr Zahlungsmarken oder Zahlungsanwendungen auf
-  dasselbe kartengebundene Zahlungsinstrument“, während EN („two or more payment brands or payment
-  applications **of the same brand**“) und FR („deux ou de plusieurs marques de paiement ou
-  applications de paiement **de la même marque**“) ausdrücklich zwei Zahlungsanwendungen derselben
-  Marke (z. B. Debit- und Kreditfunktion derselben Zahlungsmarke auf einer Karte) einbeziehen
-  (modelliert über `LesartCoBadgingArt2Nr31`).
 * **Art. 8 Abs. 6 UAbs. 1 („und“ vs. „or“ / „ou“):** Die deutsche Fassung verbietet automatische
   Mechanismen, „die die Wahl der Zahlungsmarke oder Zahlungsanwendung des Zahlers **und** des
   Zahlungsempfängers ... einschränken“, während EN („by the payer **or** the payee“) und FR
@@ -26,15 +21,13 @@ Sprachfassungs- und Textbefunde (DE vs. EN `32015R0751` und FR `02015R0751-20150
   Seite erfassen (modelliert über `LesartArt8Abs6Beschraenkung`).
 * **Art. 11 Abs. 3 (veralteter Verweis `V | W1`):** Verweist noch auf die aufgehobene PSD1
   (`RL 2007/64/EG`), rechtlich umgeleitet auf PSD2 (`RL (EU) 2015/2366`, insb. Art. 62 Abs. 3–5)
-  über Art. 114 Abs. 2 RL (EU) 2015/2366.
+  über **Art. 114 UAbs. 2** RL (EU) 2015/2366.
 * **Redaktionelle DE-Tippfehler (wirkungslos):** Art. 10 Abs. 4 UAbs. 2 („In Falle des
-  Versandhandels“), Art. 10 Abs. 5 („eindeutig festzustellen können“) sowie in `32018R0072` Art. 1
-  („abwickelnde Stellen“) und Art. 2 Nr. 1 („die Entscheiden der Führungskräfte“).
+  Versandhandels“), Art. 10 Abs. 5 („eindeutig festzustellen können“) sowie in der konsolidierten
+  DelVO-Fassung `02018R0072-20180118` fortbestehend Art. 1 („abwickelnde Stellen“; der frühere
+  Tippfehler in Art. 2 Nr. 1 wurde durch `32018R0072R(01)` zu „die Entscheidungen“ berichtigt).
 
 Lesarten:
-* `LesartCoBadgingArt2Nr31`: Kontrastiert die EN/FR-Fassung (zwei Zahlungsanwendungen derselben
-  Marke sind Co-Badging) mit einer engen DE-Lesart (in Zusammenschau mit „unterschiedlichen“ in
-  Art. 8 Abs. 1: nur unterschiedliche Zahlungsmarken).
 * `LesartArt8Abs6Beschraenkung`: Kontrastiert die EN/FR-Lesart (disjunktiv: Einschränkung der
   Wahl des Zahlers **oder** des Zahlungsempfängers verboten) mit einer streng kumulativen
   deutschen Wortlautlesart („des Zahlers **und** des Zahlungsempfängers“).
@@ -64,8 +57,8 @@ Modelliert:
   Products* (Abs. 1), enge Rückausnahme für gedeckelte Verbraucherkarten derselben Marke und
   derselben Art (Guthaben-, Debit- oder Kreditkarte, Abs. 2), Fortgeltung von *Honour All Issuers*
   (Abs. 3), Transparenzpflicht des selektiv ablehnenden Händlers am Geschäftseingang **und** an der
-  Kasse bzw. im Versandhandel vor Vertragsschluss (Abs. 4) sowie elektronische und optische
-  Kartenidentifizierbarkeit (Abs. 5).
+  Kasse bzw. im Versandhandel auf Website/App sowie kanalübergreifend **rechtzeitig vor Abschluss
+  eines Kaufvertrags** (Abs. 4 Satz 4) und elektronische/optische Kartenidentifizierbarkeit (Abs. 5).
 * **Art. 11 Abs. 1–3 (Lenkungsregeln / *Steering*):** Verbot von Anti-Steering-Klauseln und
   Informationsverboten zu Interbanken- und Händlerentgelten, unbeschadet PSD2/VRRL.
 * **Art. 12 Abs. 1–2 (Information an den Zahlungsempfänger):** Einzeltransaktionsangaben (Referenz,
@@ -83,12 +76,13 @@ namespace EuLawLean.Interbankenentgelte
 open EuLawLean
 
 /-- Delegierte Verordnung (EU) 2018/72 (RTS zur Trennung von Kartenzahlverfahren und abwickelnden
-    Stellen nach Art. 7 Abs. 6 VO (EU) 2015/751). -/
+    Stellen nach Art. 7 Abs. 6 VO (EU) 2015/751) in der konsolidierten deutschen Fassung
+    `02018R0072-20180118` einschl. der DE-Berichtigung `32018R0072R(01)`. -/
 def delVo2018_72 : Rechtsakt where
-  celex := "32018R0072"
+  celex := "02018R0072-20180118"
   kurz := "DelVO (EU) 2018/72"
   titel := "Delegierte Verordnung (EU) 2018/72 (RTS zur Trennung nach Art. 7 Abs. 6 VO (EU) 2015/751)"
-  fassung := "Amtsblatt-Erstfassung ABl. L 13 vom 18. 1. 2018, S. 1 (in Kraft seit 7. 2. 2018)"
+  fassung := "Konsolidierte DE-Fassung 02018R0072-20180118 (ABl. L 13 vom 18. 1. 2018, S. 1, i. d. F. der DE-Berichtigung 32018R0072R(01), ABl. L 74 vom 16. 3. 2018, S. 11; in Kraft seit 7. 2. 2018)"
 
 /-- Inkrafttreten der Delegierten Verordnung (EU) 2018/72 (20. Tag nach Veröffentlichung am
     18. 1. 2018 gemäß Art. 18): **7. Februar 2018**. -/
@@ -98,10 +92,11 @@ def stichtagInkrafttretenDelVo2018_72 : DatumZahl := 20180207
     **mindestens ein Jahr** (`12` volle Monate). -/
 def karenzzeitFuehrungskraefteMonateRts : Nat := 12
 
-/-! ## Wörtliche Zitate (`32015R0751` Art. 2 Nr. 31, Art. 6–12 & `32018R0072` Art. 1, 6, 7, 8, 9, 11, 14, 15, 16, 17) -/
+/-! ## Wörtliche Zitate (`32015R0751` Art. 2 Nr. 31, Art. 6–12 & `02018R0072-20180118` Art. 1, 6, 7, 9, 14, 17) -/
 
-/-- Art. 2 Nr. 31 — **DE-Sprachabweichung:** DE lässt „derselben Marke“ (EN: „of the same brand“;
-    FR: „de la même marque“) aus. -/
+/-- Art. 2 Nr. 31–32: Begriffsbestimmungen „Co-badging“ und „Co-branding“ (DE erfasst allgemein
+    „zwei oder mehr Zahlungsmarken oder Zahlungsanwendungen“, deckt sich im Ergebnis mit EN/FR
+    „of the same brand / de la même marque“). -/
 def art2_nr31_32 : Zitat := zitat "32015R0751" "Art. 2 Nr. 31–32"
   "„Co-badging“ das Aufnehmen von zwei oder mehr Zahlungsmarken oder Zahlungsanwendungen auf \
   dasselbe kartengebundene Zahlungsinstrument; 32. „Co-branding“ das Aufnehmen von mindestens einer \
@@ -247,34 +242,34 @@ def art12_1_2 : Zitat := zitat "32015R0751" "Art. 12 Abs. 1–2"
   einmal im Monat, nach einem vereinbarten Verfahren so zu übermitteln oder bereitzustellen sind, \
   dass die Zahlungsempfänger sie unverändert speichern und reproduzieren können."
 
-def rts_art1_zitat : Zitat := zitat "32018R0072" "Art. 1"
+def rts_art1_zitat : Zitat := zitat "02018R0072-20180118" "Art. 1"
   "In dieser Verordnung werden die Anforderungen festgelegt, die von Kartenzahlverfahren und \
   abwickelnde Stellen zur Gewährleistung der Anwendung des Artikels 7 Absatz 1 Buchstabe a der \
   Verordnung (EU) 2015/751 zu erfüllen sind."
 
-def rts_art6_3_zitat : Zitat := zitat "32018R0072" "Art. 6 Abs. 3"
+def rts_art6_3_zitat : Zitat := zitat "02018R0072-20180118" "Art. 6 Abs. 3"
   "Die Finanzinformationen gemäß den Artikeln 3, 4 und 5 werden dem in Absatz 1 genannten Prüfer \
   jährlich vorgelegt und den zuständigen Behörden zusammen mit dem Prüfbericht auf Antrag in \
   vollem Umfang zur Verfügung gestellt."
 
-def rts_art7_8_zitat : Zitat := zitat "32018R0072" "Art. 7"
+def rts_art7_8_zitat : Zitat := zitat "02018R0072-20180118" "Art. 7"
   "Kartenzahlverfahren und abwickelnde Stellen, bei denen es sich nicht um separate juristische \
   Personen handelt, werden als zwei getrennte interne Geschäftsbereiche organisiert."
 
-def rts_art9_zitat : Zitat := zitat "32018R0072" "Art. 9"
+def rts_art9_zitat : Zitat := zitat "02018R0072-20180118" "Art. 9"
   "Führungskräfte von Kartenzahlverfahren oder entsprechenden Geschäftsbereichen dürfen nicht \
   gleichzeitig Führungskräfte von abwickelnden Stellen oder entsprechenden Geschäftsbereichen sein \
   und müssen unabhängig handeln. Führungskräfte von Kartenzahlverfahren oder entsprechenden \
   Geschäftsbereichen dürfen nach Ende ihrer Tätigkeit für diese Stelle mindestens ein Jahr lang \
   nicht für abwickelnde Stellen oder entsprechende Geschäftsbereiche tätig werden, und umgekehrt."
 
-def rts_art14_zitat : Zitat := zitat "32018R0072" "Art. 14"
+def rts_art14_zitat : Zitat := zitat "02018R0072-20180118" "Art. 14"
   "Sensible Informationen, die entweder dem Kartenzahlverfahren oder der abwickelnden Stelle einen \
   Wettbewerbsvorteil verschaffen, dürfen von Kartenzahlverfahren und abwickelnden Stellen nicht \
   ausgetauscht werden, wenn diese Informationen anderen Wettbewerbern nicht zur Verfügung gestellt \
   werden."
 
-def rts_art17_1_zitat : Zitat := zitat "32018R0072" "Art. 17 Abs. 1"
+def rts_art17_1_zitat : Zitat := zitat "02018R0072-20180118" "Art. 17 Abs. 1"
   "Kartenzahlverfahren und abwickelnde Stellen verfügen über getrennte jährliche Geschäftspläne, in \
   denen die Mittelausstattung einschließlich Investitions- und Betriebsaufwendungen sowie etwaige \
   Befugnisübertragungen für die Tätigung dieser Ausgaben festgelegt sind, und die ihrem jeweiligen \
@@ -397,38 +392,24 @@ def trennungKonformArt7 (l : LesartDreiParteienGleichstellung) (stichtag : Datum
 
 /-! ## Co-Badging und Wahl der Zahlungsmarke oder Zahlungsanwendung (Art. 8 & Art. 2 Nr. 31) -/
 
-/-- Explizite Lesarten zur **DE-Sprachabweichung in Art. 2 Nr. 31 („Co-badging“)**:
-    * `enFrAuchGleicheMarke`: Nach EN („two or more payment brands or payment applications **of the
-      same brand**“) und FR („deux ou de plusieurs marques de paiement ou applications de paiement
-      **de la même marque**“) liegt Co-Badging auch bei zwei Zahlungsanwendungen **derselben
-      Marke** vor (z. B. Debit- und Kreditfunktion derselben Zahlungsmarke auf einer Karte).
-    * `deWortlautNurUnterschiedlicheMarken`: Enge Lesart der deutschen Fassung (Auslassung von
-      „derselben Marke“ in Art. 2 Nr. 31 in Zusammenschau mit „unterschiedlichen Zahlungsmarken
-      oder Zahlungsanwendungen“ in Art. 8 Abs. 1). -/
-inductive LesartCoBadgingArt2Nr31 where
-  | enFrAuchGleicheMarke
-  | deWortlautNurUnterschiedlicheMarken
-deriving DecidableEq, Repr
-
 /-- Ausstattung eines kartengebundenen Zahlungsinstruments mit Marken und Anwendungen. -/
 inductive CoBadgingKonstellation where
   /-- Nur eine Zahlungsmarke und eine Zahlungsanwendung. -/
   | einzelneMarkeUndAnwendung
   /-- Zwei oder mehr unterschiedliche Zahlungsmarken (z. B. girocard + Visa/Mastercard). -/
   | zweiUnterschiedlicheMarken
-  /-- Zwei oder mehr Zahlungsanwendungen **derselben Zahlungsmarke** (z. B. Debit- und
+  /-- Zwei oder mehr Zahlungsanwendungen derselben Zahlungsmarke (z. B. Debit- und
       Kredit-Anwendung derselben Marke auf einer Kombikarte). -/
   | zweiAnwendungenDerselbenMarke
 deriving DecidableEq, Repr
 
-/-- Prüft nach Art. 2 Nr. 31 unter der gewählten Sprachlesart, ob ein Co-Badging-Instrument vorliegt. -/
-def istCoBadgingInstrumentArt2Nr31 (l : LesartCoBadgingArt2Nr31) : CoBadgingKonstellation → Bool
+/-- Prüft nach Art. 2 Nr. 31, ob ein Co-Badging-Instrument vorliegt (zwei oder mehr Zahlungsmarken
+    oder Zahlungsanwendungen — sowohl DE als auch EN/FR erfassen zwei Zahlungsanwendungen
+    derselben Marke). -/
+def istCoBadgingInstrumentArt2Nr31 : CoBadgingKonstellation → Bool
   | .einzelneMarkeUndAnwendung => false
   | .zweiUnterschiedlicheMarken => true
-  | .zweiAnwendungenDerselbenMarke =>
-    match l with
-    | .enFrAuchGleicheMarke => true
-    | .deWortlautNurUnterschiedlicheMarken => false
+  | .zweiAnwendungenDerselbenMarke => true
 
 /-- Explizite Lesarten zur **DE-Sprachabweichung in Art. 8 Abs. 6 UAbs. 1** („des Zahlers **und**
     des Zahlungsempfängers“ vs. EN „by the payer **or** the payee“ / FR „par le payeur **ou** le
@@ -466,9 +447,9 @@ deriving DecidableEq, Repr
 
 /-- Art. 8 Abs. 6 UAbs. 1: Verstößt ein automatischer Mechanismus von System, Emittent, Acquirer,
     Abwickler oder Technikdienstleister gegen das Beschränkungsverbot? -/
-def drittMechanismusVerstoesstGegenArt8Abs6 (lCo : LesartCoBadgingArt2Nr31)
-    (lAbs6 : LesartArt8Abs6Beschraenkung) (a : PosMarkenwahlAnfrageArt8Abs6) : Bool :=
-  if a.stichtag < stichtagArt7Bis10 || !istCoBadgingInstrumentArt2Nr31 lCo a.coBadging then
+def drittMechanismusVerstoesstGegenArt8Abs6 (lAbs6 : LesartArt8Abs6Beschraenkung)
+    (a : PosMarkenwahlAnfrageArt8Abs6) : Bool :=
+  if a.stichtag < stichtagArt7Bis10 || !istCoBadgingInstrumentArt2Nr31 a.coBadging then
     false
   else
     match lAbs6 with
@@ -483,9 +464,8 @@ def drittMechanismusVerstoesstGegenArt8Abs6 (lCo : LesartCoBadgingArt2Nr31)
     * Ein Verstoß liegt erst vor, wenn der Zahlungsempfänger den Zahler daran hindert, die
       Vorauswahl zugunsten einer **vom Zahlungsempfänger akzeptierten** Kartenkategorie zu
       überschreiben. -/
-def empfaengerPosVorauswahlKonformArt8Abs6 (lCo : LesartCoBadgingArt2Nr31)
-    (a : PosMarkenwahlAnfrageArt8Abs6) : Bool :=
-  if a.stichtag < stichtagArt7Bis10 || !istCoBadgingInstrumentArt2Nr31 lCo a.coBadging then
+def empfaengerPosVorauswahlKonformArt8Abs6 (a : PosMarkenwahlAnfrageArt8Abs6) : Bool :=
+  if a.stichtag < stichtagArt7Bis10 || !istCoBadgingInstrumentArt2Nr31 a.coBadging then
     true
   else if !a.empfaengerSetztVorauswahl then
     true
@@ -609,14 +589,14 @@ def hacrVerpflichtungZulaessigArt10 (a : HacrRegelAnfrageArt10) : Ergebnis :=
     vonOption a.weitereKarteUnterliegtKapitelII
 
 /-- Vertriebskanal für die Transparenzpflicht des selektiv ablehnenden Zahlungsempfängers nach
-    Art. 10 Abs. 4. -/
+    Art. 10 Abs. 4 Sätze 2–3. -/
 inductive VertriebskanalArt10Abs4 where
-  /-- Stationärer Handel: Anzeige muss deutlich sichtbar **am Geschäftseingang UND an der Kasse**
-      erfolgen. -/
+  /-- Stationärer Handel (Art. 10 Abs. 4 Satz 2): Anzeige muss deutlich sichtbar **am
+      Geschäftseingang UND an der Kasse** erfolgen. -/
   | stationaer (amEingangSichtbar anDerKasseSichtbar : Bool)
-  /-- Versandhandel / E-Commerce: Anzeige auf Website oder elektronischem/mobilem Medium
-      **rechtzeitig vor Abschluss des Kaufvertrags**. -/
-  | versandhandel (aufWebsiteOderAppAngezeigt rechtzeitigVorVertragsschluss : Bool)
+  /-- Versandhandel / E-Commerce (Art. 10 Abs. 4 Satz 3): Anzeige auf der Website oder einem
+      anderen elektronischen oder mobilen Medium. -/
+  | versandhandel (aufWebsiteOderAppAngezeigt : Bool)
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Transparenzpflicht nach Art. 10 Abs. 4 bei selektiver Kartenakzeptanz. -/
@@ -625,14 +605,20 @@ structure AblehnungsTransparenzAnfrageArt10Abs4 where
   /-- Lehnt der Zahlungsempfänger bestimmte Karten eines von ihm teilweise akzeptierten
       Kartenzahlverfahrens ab? -/
   lehntEinzelneKartenDesVerfahrensAb : Bool
-  /-- Erfolgt die Mitteilung klar, unmissverständlich und gleichzeitig mit der Akzeptanzinformation? -/
+  /-- Abs. 4 Satz 1: Erfolgt die Mitteilung klar, unmissverständlich und gleichzeitig mit der
+      Akzeptanzinformation? -/
   klarUnmissverstaendlichUndGleichzeitig : Option Bool
-  /-- Spezifische Platzierungs- und Zeitanforderung je Vertriebskanal. -/
+  /-- Abs. 4 Sätze 2–3: Spezifische Platzierungsanforderung je Vertriebskanal. -/
   kanal : VertriebskanalArt10Abs4
+  /-- Abs. 4 Satz 4 (gilt kanalübergreifend für stationären Handel **und** Versandhandel!):
+      Wird diese Information dem Zahler rechtzeitig vor Abschluss eines Kaufvertrags zwischen dem
+      Zahler und dem Zahlungsempfänger zur Verfügung gestellt? -/
+  rechtzeitigVorVertragsschluss : Bool
 deriving DecidableEq, Repr
 
 /-- Art. 10 Abs. 4: Erfüllt der selektiv ablehnende Zahlungsempfänger seine Hinweispflicht gegenüber
-    Verbrauchern bzw. Zahlern? -/
+    Verbrauchern bzw. Zahlern (einschließlich der kanalübergreifenden Zeitanforderung „rechtzeitig
+    vor Abschluss eines Kaufvertrags“ nach Satz 4)? -/
 def ablehnungsTransparenzKonformArt10Abs4 (a : AblehnungsTransparenzAnfrageArt10Abs4) : Ergebnis :=
   if a.stichtag < stichtagArt7Bis10 || !a.lehntEinzelneKartenDesVerfahrensAb then
     .ja
@@ -640,8 +626,9 @@ def ablehnungsTransparenzKonformArt10Abs4 (a : AblehnungsTransparenzAnfrageArt10
     let kanalOk : Bool :=
       match a.kanal with
       | .stationaer eingang kasse => eingang && kasse
-      | .versandhandel website rechtzeitig => website && rechtzeitig
-    ergebnisUnd (vonBool kanalOk) (vonOption a.klarUnmissverstaendlichUndGleichzeitig)
+      | .versandhandel website => website
+    ergebnisUnd (vonBool (kanalOk && a.rechtzeitigVorVertragsschluss))
+      (vonOption a.klarUnmissverstaendlichUndGleichzeitig)
 
 /-- Art. 10 Abs. 5: Erfüllt der Emittent die Identifizierbarkeitspflicht für ein kartengebundenes
     Zahlungsinstrument? (Elektronisch stets erforderlich; optisch zusätzlich bei neu ausgegebenen
@@ -694,10 +681,12 @@ structure AcquirerInfoAnfrageArt12 where
   vorherigeAusdruecklicheZustimmungZusammenfassung : Bool
   /-- Abs. 2: Erfolgt die Übermittlung periodisch statt nach jeder Einzeltransaktion? -/
   periodischeBereitstellung : Bool
-  /-- Abs. 2: Vertraglich vereinbart, mindestens einmal im Monat (`intervalMonate ≤ 1` und `≥ 1`)
-      und unverändert speicher- und reproduzierbar? -/
+  /-- Abs. 2: Vertraglich vereinbart, regelmäßig und **mindestens einmal im Monat**
+      (`0 < periodeTage ∧ periodeTage ≤ 31`, sodass tägliche, wöchentliche und monatliche
+      Bereitstellung zulässig sind, langsamere Intervalle wie `32` oder `60` Tage hingegen
+      unzulässig) sowie unverändert speicher- und reproduzierbar? -/
   periodischVertraglichVereinbart : Bool
-  periodeMonate : Nat
+  periodeTage : Nat
   unveraendertSpeicherUndReproduzierbar : Bool
 deriving DecidableEq, Repr
 
@@ -714,7 +703,7 @@ def acquirerInfoKonformArt12 (a : AcquirerInfoAnfrageArt12) : Bool :=
       !a.angabenZusammengefasst || a.vorherigeAusdruecklicheZustimmungZusammenfassung
     let periodikOk :=
       !a.periodischeBereitstellung ||
-        (a.periodischVertraglichVereinbart && a.periodeMonate == 1 &&
+        (a.periodischVertraglichVereinbart && 0 < a.periodeTage && a.periodeTage ≤ 31 &&
           a.unveraendertSpeicherUndReproduzierbar)
     pflichtangabenOk && zusammenfassungOk && periodikOk
 
@@ -763,14 +752,11 @@ theorem art7_und_rts_karenzzeit_12monate_kante :
       { okBasis (some 0) with fuehrungskraftDoppelmandat := true } = .ja := by
   decide
 
-/-- **Sprachdivergenzen in Art. 2 Nr. 31 & Art. 8 Abs. 6 sowie POS-Vorauswahl vs. Überschreibung:**
-    1. **Divergenz Art. 2 Nr. 31 (DE vs. EN/FR):** Zwei Zahlungsanwendungen **derselben Marke**
-       (z. B. Debit + Kredit) sind nach EN/FR Co-Badging (`true`), unter enger DE-Lesart nicht
-       (`false`).
-    2. **Divergenz Art. 8 Abs. 6 UAbs. 1 (DE „und“ vs. EN/FR „or“):** Schränkt ein technischer
+/-- **Sprachdivergenz in Art. 8 Abs. 6 UAbs. 1 sowie POS-Vorauswahl vs. Überschreibung:**
+    1. **Divergenz Art. 8 Abs. 6 UAbs. 1 (DE „und“ vs. EN/FR „or / ou“):** Schränkt ein technischer
        Mechanismus eines Acquirers nur die Wahl des Zahlungsempfängers (nicht des Zahlers) ein,
        ist dies nach EN/FR verboten (`true`), nach streng kumulativem DE-Wortlaut nicht (`false`).
-    3. **POS-Balance Art. 8 Abs. 6 UAbs. 2 × Art. 10 Abs. 1:** Automatische Vorauswahl des Händlers
+    2. **POS-Balance Art. 8 Abs. 6 UAbs. 2 × Art. 10 Abs. 1:** Automatische Vorauswahl des Händlers
        mit Überschreibungsmöglichkeit ist zulässig (`true`); Blockade der Überschreibung bei einer
        akzeptierten Kategorie ist verboten (`false`); bei einer vom Händler nach Art. 10 Abs. 1
        **nicht akzeptierten** Kategorie besteht hingegen kein Überschreibungszwang (`true`)! -/
@@ -792,16 +778,14 @@ theorem art8_cobadging_divergenzen_und_pos_ueberschreibung :
       { fallVorauswahlOk with empfaengerHindertZahlerAmUeberschreiben := true }
     let fallNichtAkzeptierteKategorie : PosMarkenwahlAnfrageArt8Abs6 :=
       { fallBlockadeAkzeptiert with gewuenschteKategorieVomEmpfaengerAkzeptiert := false }
-    -- 1. Art. 2 Nr. 31 Divergenz:
-    istCoBadgingInstrumentArt2Nr31 .enFrAuchGleicheMarke .zweiAnwendungenDerselbenMarke = true ∧
-    istCoBadgingInstrumentArt2Nr31 .deWortlautNurUnterschiedlicheMarken .zweiAnwendungenDerselbenMarke = false ∧
-    -- 2. Art. 8 Abs. 6 UAbs. 1 Divergenz:
-    drittMechanismusVerstoesstGegenArt8Abs6 .enFrAuchGleicheMarke .enFrZahlerOderEmpfaenger fallDritt = true ∧
-    drittMechanismusVerstoesstGegenArt8Abs6 .enFrAuchGleicheMarke .deWortlautZahlerUndEmpfaenger fallDritt = false ∧
-    -- 3. Art. 8 Abs. 6 UAbs. 2 POS-Balance:
-    empfaengerPosVorauswahlKonformArt8Abs6 .enFrAuchGleicheMarke fallVorauswahlOk = true ∧
-    empfaengerPosVorauswahlKonformArt8Abs6 .enFrAuchGleicheMarke fallBlockadeAkzeptiert = false ∧
-    empfaengerPosVorauswahlKonformArt8Abs6 .enFrAuchGleicheMarke fallNichtAkzeptierteKategorie = true := by
+    -- 1. Art. 8 Abs. 6 UAbs. 1 Divergenz (DE „und“ vs. EN/FR „or/ou“):
+    drittMechanismusVerstoesstGegenArt8Abs6 .enFrZahlerOderEmpfaenger fallDritt = true ∧
+    drittMechanismusVerstoesstGegenArt8Abs6 .deWortlautZahlerUndEmpfaenger fallDritt = false ∧
+    -- 2. Art. 8 Abs. 6 UAbs. 2 POS-Balance (auch bei zwei Anwendungen derselben Marke):
+    istCoBadgingInstrumentArt2Nr31 .zweiAnwendungenDerselbenMarke = true ∧
+    empfaengerPosVorauswahlKonformArt8Abs6 fallVorauswahlOk = true ∧
+    empfaengerPosVorauswahlKonformArt8Abs6 fallBlockadeAkzeptiert = false ∧
+    empfaengerPosVorauswahlKonformArt8Abs6 fallNichtAkzeptierteKategorie = true := by
   decide
 
 /-- **Art. 9 (Unblending) & Art. 12 (Einzeltransaktionsinformation):**
@@ -809,26 +793,36 @@ theorem art8_cobadging_divergenzen_und_pos_ueberschreibung :
       Händlerentgelten bei unterschiedlichen Interbankenentgelten unzulässig (`false`); mit
       schriftlicher Bitte zulässig (`true`).
     * Nach Art. 12 Abs. 1–2 erfordert eine Zusammenfassung vorherige ausdrückliche Zustimmung, und
-      eine periodische Bereitstellung darf das Monatsintervall (`periodeMonate = 1`) nicht
-      überschreiten (`periodeMonate = 2` → `false`)! -/
+      eine periodische Bereitstellung („mindestens aber einmal im Monat“) ist für tägliche (`1`),
+      wöchentliche (`7`) und monatliche (`31` Tage) Intervalle zulässig (`true`), für `0` oder
+      `32` Tage (langsamer als monatlich) hingegen unzulässig (`false`)! -/
 theorem art9_unblending_und_art12_transaktionsinfo :
     let blendingOhneAntrag : UnblendingAnfrageArt9 :=
       ⟨20260501, true, false, false, false, false⟩
     let blendingMitSchriftlichemAntrag : UnblendingAnfrageArt9 :=
       ⟨20260501, true, false, true, false, true⟩
     let infoMonatlichOk : AcquirerInfoAnfrageArt12 :=
-      ⟨20260501, true, true, true, true, true, true, true, 1, true⟩
+      ⟨20260501, true, true, true, true, true, true, true, 31, true⟩
+    let infoTaeglichOk : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with periodeTage := 1 }
+    let infoWoechentlichOk : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with periodeTage := 7 }
     let infoOhneZustimmung : AcquirerInfoAnfrageArt12 :=
       { infoMonatlichOk with vorherigeAusdruecklicheZustimmungZusammenfassung := false }
-    let infoZweiMonatlich : AcquirerInfoAnfrageArt12 :=
-      { infoMonatlichOk with periodeMonate := 2 }
+    let infoNullTage : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with periodeTage := 0 }
+    let infoUeberMonat : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with periodeTage := 32 }
     fakturierungKonformArt9Abs1 blendingOhneAntrag = false ∧
     vertragsangabenKonformArt9Abs2 blendingOhneAntrag = false ∧
     fakturierungKonformArt9Abs1 blendingMitSchriftlichemAntrag = true ∧
     vertragsangabenKonformArt9Abs2 blendingMitSchriftlichemAntrag = true ∧
+    acquirerInfoKonformArt12 infoTaeglichOk = true ∧
+    acquirerInfoKonformArt12 infoWoechentlichOk = true ∧
     acquirerInfoKonformArt12 infoMonatlichOk = true ∧
     acquirerInfoKonformArt12 infoOhneZustimmung = false ∧
-    acquirerInfoKonformArt12 infoZweiMonatlich = false := by
+    acquirerInfoKonformArt12 infoNullTage = false ∧
+    acquirerInfoKonformArt12 infoUeberMonat = false := by
   decide
 
 /-- **Art. 10 (Begrenzung der Honour-All-Cards-Rule & Transparenzpflicht):**
@@ -840,7 +834,8 @@ theorem art9_unblending_und_art12_transaktionsinfo :
        verboten (`.nein`) — der Händler darf sie ablehnen!
     3. *Honour All Issuers* (Abs. 3) bleibt stets zulässig (`.ja`).
     4. Lehnt der Händler stationär bestimmte Karten ab, reicht der Hinweis nur an der Kasse
-       (ohne Geschäftseingang) nach Art. 10 Abs. 4 **nicht** aus (`.nein`)! -/
+       (ohne Geschäftseingang) nach Art. 10 Abs. 4 **nicht** aus (`.nein`); ebenso gilt Satz 4
+       („rechtzeitig vor Abschluss eines Kaufvertrags“) kanalübergreifend auch im stationären Handel! -/
 theorem art10_hacr_begrenzung_und_transparenz :
     let selbeDebitGedeckelt : HacrRegelAnfrageArt10 :=
       ⟨20260501, "Visa", .verbraucherDebitkarte, "Visa", .verbraucherDebitkarte, some true, false⟩
@@ -855,9 +850,15 @@ theorem art10_hacr_begrenzung_und_transparenz :
     let honourAllIssuers : HacrRegelAnfrageArt10 :=
       { firmenkarteSelbeMarke with nurVerbotAblehnungWegenEmittentOderInhaber := true }
     let stationaerVoll : AblehnungsTransparenzAnfrageArt10Abs4 :=
-      ⟨20260501, true, some true, .stationaer true true⟩
+      ⟨20260501, true, some true, .stationaer true true, true⟩
     let stationaerNurKasse : AblehnungsTransparenzAnfrageArt10Abs4 :=
-      ⟨20260501, true, some true, .stationaer false true⟩
+      ⟨20260501, true, some true, .stationaer false true, true⟩
+    let stationaerZuSpaet : AblehnungsTransparenzAnfrageArt10Abs4 :=
+      ⟨20260501, true, some true, .stationaer true true, false⟩
+    let versandhandelOk : AblehnungsTransparenzAnfrageArt10Abs4 :=
+      ⟨20260501, true, some true, .versandhandel true, true⟩
+    let versandhandelZuSpaet : AblehnungsTransparenzAnfrageArt10Abs4 :=
+      ⟨20260501, true, some true, .versandhandel true, false⟩
     hacrVerpflichtungZulaessigArt10 selbeDebitGedeckelt = .ja ∧
     hacrVerpflichtungZulaessigArt10 firmenkarteSelbeMarke = .nein ∧
     hacrVerpflichtungZulaessigArt10 kreditStattDebit = .nein ∧
@@ -866,6 +867,9 @@ theorem art10_hacr_begrenzung_und_transparenz :
     hacrVerpflichtungZulaessigArt10 honourAllIssuers = .ja ∧
     ablehnungsTransparenzKonformArt10Abs4 stationaerVoll = .ja ∧
     ablehnungsTransparenzKonformArt10Abs4 stationaerNurKasse = .nein ∧
+    ablehnungsTransparenzKonformArt10Abs4 stationaerZuSpaet = .nein ∧
+    ablehnungsTransparenzKonformArt10Abs4 versandhandelOk = .ja ∧
+    ablehnungsTransparenzKonformArt10Abs4 versandhandelZuSpaet = .nein ∧
     kartenIdentifizierbarkeitKonformArt10Abs5 20260501 true true false = false ∧
     kartenIdentifizierbarkeitKonformArt10Abs5 20260501 false true false = true := by
   decide

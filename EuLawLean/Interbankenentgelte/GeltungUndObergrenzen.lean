@@ -16,44 +16,56 @@ Sprachfassungs-, Rechtsprechungs- und Textbefunde (DE vs. EN `32015R0751` und FR
 * **Art. 3 Abs. 2 Buchst. a (DE-Sprachabweichung — Auslassung des zweiten „können“):** Die deutsche
   Fassung formuliert „eine Obergrenze ... festlegen, die unter dem in Absatz 1 festgelegten Wert
   liegt, und einen festen Höchstbetrag ... vorschreiben“, was syntaktisch kumulativ klingt,
-  während EN („and **may** impose a fixed maximum fee amount“) und FR („et **peuvent** imposer un
-  montant maximal fixe“) sowie ErwG 22 Satz 4 die zusätzliche Festbetragsgrenze eindeutig als
-  optionales Instrument ausweisen (modelliert über `LesartArt3Abs2a`).
-* **Art. 2 Nr. 31 („Co-badging“ — DE lässt „derselben Marke“ aus):** EN („payment applications of
-  the same brand“) und FR („applications de paiement de la même marque“) erfassen ausdrücklich zwei
-  Zahlungsanwendungen derselben Marke; DE streicht diesen Zusatz (detailmodelliert in
-  `EuLawLean.Interbankenentgelte.GeschaeftsregelnUndTrennung`).
+  während der Artikeltext in EN („and **may** impose a fixed maximum fee amount“) und FR
+  („et **peuvent** imposer un montant maximal fixe“) die zusätzliche Festbetragsgrenze als
+  optionales Instrument ausweist (modelliert über `LesartArt3Abs2a`). ErwG 22 Satz 4 ist hingegen
+  in DE, EN und FR gleichermaßen parallel gebaut („… festzulegen, und … festzulegen“) und trägt
+  die Optionalität nicht eigenständig — diese folgt erst aus dem Artikeltext in EN und FR.
+* **Art. 3 Abs. 2 Buchst. b Satz 2 („kombiniert“):** Ob die Kombination eines festen Betrags
+  (`≤ 0,05 EUR`) mit einem Höchstprozentsatz (`≤ 0,2 %`, bei jährlicher Gesamtsumme `≤ 0,2 %`)
+  **alternativ** (`≤ 0,05 EUR` oder `≤ bp`) oder — entsprechend ErwG 22 Satz 3 („Pauschalbetrag in
+  Kombination mit einem Prozentsatz anzuwenden“) — **additiv** (`≤ 0,05 EUR + bp`) wirkt, ist
+  vom EuGH ungeklärt (modelliert über `LesartArt3Abs2bKombination`).
 * **Art. 1 Abs. 5 & Art. 2 Nr. 18 — EuGH, Urteil vom 7. 2. 2018, Rs. C-304/16 (*American Express*,
   CELEX `62016CJ0304`, Tenor 1–2):** Ein Drei-Parteien-Kartenzahlverfahren, das mit einem
   Co-Branding-Partner oder mittels eines Vertreters kartengebundene Zahlungsinstrumente ausgibt,
   gilt auch dann als Vier-Parteien-Kartenzahlverfahren, wenn der Co-Branding-Partner oder Vertreter
   selbst **kein Emittent** im Sinne des Art. 2 Nr. 2 ist (Gültigkeit bestätigt).
-* **Art. 2 Nr. 10–11, Art. 4 & Art. 5 — EuGH, Urteil vom 16. 4. 2026, Rs. C-549/23 (*American
-  Express Europe u. a. / ACM*, CELEX `62023CJ0549`, Tenor 1–5):**
-  1. „Nettovergütung“ (Art. 2 Nr. 11) und das Umgehungsverbot (Art. 5) erfassen auch Zahlungen,
-     Rabatte und Anreize eines Drei-Parteien-Kartenzahlverfahrens an einen **Co-Branding-Partner,
-     der kein Emittent nach Art. 2 Nr. 2 ist**, sofern sie den gleichen Zweck oder die gleiche
-     Anreizwirkung (auf die Kartennutzung durch Verbraucher) wie ein Interbankenentgelt haben.
+* **Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 — EuGH, Urteil vom 16. 4. 2026, Rs. C-549/23
+  (*American Express Europe u. a. / ACM*, CELEX `62023CJ0549`, Tenor 1–5):**
+  1. Eine Vergütung eines Drei-Parteien-Kartenzahlverfahrens an einen **Co-Branding-Partner, der
+     kein Emittent nach Art. 2 Nr. 2 ist**, **kann** als Interbankenentgelt / Nettovergütung im
+     Sinne der Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 betrachtet werden (Tenor 1–2), sofern
+     sie den gleichen Zweck oder die gleiche Wirkung wie ein Interbankenentgelt hat, insbesondere
+     als **Anreiz für den Verbraucher**, die Karte des Systems zu nutzen (Tenor 3).
   2. Ein vom Co-Branding-Partner gezahltes **Händlerentgelt** darf bei der Berechnung der
-     Nettovergütung **nicht** abgezogen werden (Tenor 4).
+     Nettovergütung **nicht** abgezogen werden (Tenor 4; kontrastiert über
+     `LesartArt2Nr11Haendlerentgelt`).
   3. Hingegen dürfen neben monetären Vergütungen auch **nicht-monetäre Leistungen** des
      Co-Branding-Partners nach ihrem **tatsächlichen wirtschaftlichen Wert** abgezogen werden
      (Tenor 5).
 * **Veraltete Verweise (`V | W1`):** Art. 2 Nr. 24 verweist noch auf die aufgehobene PSD1
-  (`RL 2007/64/EG`, umgeleitet über Art. 114 Abs. 2 RL (EU) 2015/2366); ErwG 3 verweist auf
-  VO (EG) Nr. 924/2009 (kodifiziert in VO (EU) 2021/1230, Art. 14 UAbs. 2).
+  (`RL 2007/64/EG`, umgeleitet über **Art. 114 UAbs. 2** RL (EU) 2015/2366); ErwG 3 verweist auf
+  VO (EG) Nr. 924/2009 (kodifiziert in VO (EU) 2021/1230, Art. 14 UAbs. 2 — externer Beleg, da
+  VO (EU) 2021/1230 derzeit nicht in `sources/manifest.json` eingebunden ist).
 
 Lesarten:
 * `LesartDreiParteienGleichstellung`: Kontrastiert die verbindliche Auslegung des EuGH in Rs.
   C-304/16 (`eughC304_16Verbindlich`: Co-Branding-Partner/Vertreter muss kein Emittent sein) mit
   der von American Express vertretenen historischen Gegenlesart (`historischNurBeiEmittent`).
-* `LesartArt3Abs2a`: Kontrastiert die EN/FR- und ErwG-22-Lesart des Art. 3 Abs. 2 Buchst. a
+* `LesartArt3Abs2a`: Kontrastiert die EN/FR-Lesart des Artikeltexts Art. 3 Abs. 2 Buchst. a
   (`enFrFestbetragOptional`: niedrigerer Prozentsatz auch ohne festen Höchstbetrag zulässig) mit
   einer streng kumulativen Lesart des deutschen Wortlauts (`deWortlautFestbetragErforderlich`).
+* `LesartArt3Abs2bKombination`: Kontrastiert die alternative Lesart (`alternativOder`) mit der
+  additiven Lesart nach ErwG 22 Satz 3 (`additivPlus`: Festbetrag zuzüglich Prozentsatz) für die
+  Kombinationsoption des Art. 3 Abs. 2 Buchst. b Satz 2.
 * `LesartArt5CoBrandingPartner`: Kontrastiert den engen Wortlaut von Art. 2 Nr. 11 und Art. 5
-  (`wortlautNurEmittent`: „die ein Emittent ... erhält“) mit der verbindlichen Auslegung des EuGH
-  in Rs. C-549/23 vom 16. 4. 2026 (`eughC549_23AuchCoBrandingPartner`: Einbeziehung von
-  Vergütungen an nicht-emittierende Co-Branding-Partner eines Drei-Parteien-Systems).
+  (`wortlautArt5NurEmittent`: „die ein Emittent ... erhält“) mit der verbindlichen Auslegung des
+  EuGH in Rs. C-549/23 vom 16. 4. 2026 (`eughC549_23Verbindlich`: Einbeziehung von Vergütungen an
+  nicht-emittierende Co-Branding-Partner eines Drei-Parteien-Systems).
+* `LesartArt2Nr11Haendlerentgelt`: Kontrastiert das verbindliche Abzugsverbot für gezahlte
+  Händlerentgelte nach EuGH C-549/23 Tenor 4 (`eughC549_23KeinAbzug`) mit der verworfenen
+  Gegenlesart (`gegenlesartAbzugHaendlerentgelt`).
 
 Modelliert:
 * **Art. 1 Abs. 1–5 und Art. 2:** Räumlicher Two-Leg-Anwendungsbereich (sowohl ZDL des Zahlers als
@@ -163,6 +175,12 @@ theorem ergebnisOder_eq_ja (a b : Ergebnis) :
   cases a <;> cases b <;> decide
 
 /-! ## Wörtliche Zitate (`32015R0751`, Art. 1–5, Art. 16 und Erwägungsgründe) -/
+
+def erwg22_kombi : Zitat := zitat "32015R0751" "ErwG 22"
+  "Es sollte auch möglich sein, einen solchen Pauschalbetrag in Kombination mit einem Prozentsatz \
+  anzuwenden, vorausgesetzt, die Summe dieser Interbankenentgelte übersteigt nicht den festgelegten \
+  Prozentsatz des gesamten jährlichen Transaktionswerts auf Inlandsebene innerhalb eines jeden \
+  Kartenzahlverfahrens."
 
 def erwg22 : Zitat := zitat "32015R0751" "ErwG 22"
   "Darüber hinaus sollte es möglich sein, eine niedrigere Obergrenze für das prozentuale \
@@ -547,35 +565,47 @@ structure GeltungsAnfrageIFReg where
   transaktion : TransaktionsKategorie
   /-- Daten für die befristete 3-%-Marktanteilsausnahme nach Art. 1 Abs. 5 Satz 2 (nur relevant
       für gleichgestellte Drei-Parteien-Systeme bei inländischen Vorgängen bis `20181209`):
-      * `msBefreiungArt1Abs5Gewaehrt`: Hat der Mitgliedstaat die Befreiung erteilt? `none → .offen`.
+      * `msBefreiungArt1Abs5Gewaehrt`: Hat der Mitgliedstaat die Befreiung erteilt? Standardwert
+        ist ehrlich `none` (`→ .offen` bei einschlägigen Stichtagen `≤ 20181209`, ohne versteckte
+        Vorannahme `some false`).
       * `jahreswertSystemInMs` und `jahreswertGesamtInMs`: jährliche Transaktionswerte im
         Mitgliedstaat zur exakten Prüfung `jahreswertSystemInMs * 100 ≤ 3 * jahreswertGesamtInMs`
         (bei `jahreswertGesamtInMs = 0` → ungeklärt). -/
-  msBefreiungArt1Abs5Gewaehrt : Option Bool := some false
+  msBefreiungArt1Abs5Gewaehrt : Option Bool := none
   jahreswertSystemInMs : Nat := 0
   jahreswertGesamtInMs : Nat := 0
   /-- Prüf-Stichtag als `YYYYMMDD`-Zahl. -/
   stichtag : DatumZahl
 deriving DecidableEq, Repr
 
-/-- Art. 2 Nr. 8–9: Ist der kartengebundene Zahlungsvorgang ein **grenzüberschreitender**
-    Zahlungsvorgang innerhalb der Union?
+/-- Art. 2 Nr. 8–9: Ist der kartengebundene Zahlungsvorgang (im Two-Leg-Anwendungsbereich des
+    Art. 1 Abs. 1) ein **grenzüberschreitender** Zahlungsvorgang?
     Zutreffend, wenn (a) Emittent und Acquirer in unterschiedlichen Mitgliedstaaten niedergelassen
-    sind ODER (b) der Emittent in einem anderen Mitgliedstaat als die Verkaufsstelle niedergelassen
-    ist (z. B. auch bei inländischem Acquiring-Vertrag im Emittentenstaat für einen Händler in
-    einem anderen Mitgliedstaat!). -/
+    sind ODER (b) Emittent und Acquirer in demselben Mitgliedstaat niedergelassen sind, die
+    Verkaufsstelle aber in einem anderen **Mitgliedstaat** liegt. Liegt die Verkaufsstelle in einem
+    Drittstaat und sitzen Emittent und Acquirer in demselben Mitgliedstaat, liegt kein
+    grenzüberschreitender Vorgang nach Art. 2 Nr. 8 vor (sondern ein inländischer nach Art. 2
+    Nr. 9). -/
 def istGrenzueberschreitendArt2Nr8 (emittent acquirer pos : Staat) : Bool :=
-  match emittent, acquirer, pos with
-  | .mitgliedstaat e, .mitgliedstaat a, .mitgliedstaat p => e != a || e != p
-  | _, _, _ => false
+  match emittent, acquirer with
+  | .mitgliedstaat e, .mitgliedstaat a =>
+    if e != a then
+      true
+    else
+      match pos with
+      | .mitgliedstaat p => e != p
+      | .drittstaat _ => false
+  | _, _ => false
 
-/-- Art. 2 Nr. 9: Ist der kartengebundene Zahlungsvorgang ein **inländischer** Zahlungsvorgang
-    innerhalb der Union? (Emittent, Acquirer und Verkaufsstelle liegen alle in demselben
-    Mitgliedstaat.) -/
+/-- Art. 2 Nr. 9: Ist der kartengebundene Zahlungsvorgang (im Two-Leg-Anwendungsbereich des
+    Art. 1 Abs. 1) ein **inländischer** Zahlungsvorgang?
+    Nach dem negativen Wortlaut des Art. 2 Nr. 9 ist dies jeder kartengebundene Zahlungsvorgang im
+    Anwendungsbereich der Verordnung (beide ZDL in der Union), der **kein** grenzüberschreitender
+    Zahlungsvorgang im Sinne des Art. 2 Nr. 8 ist — einschließlich des Falls, dass Emittent und
+    Acquirer in demselben Mitgliedstaat niedergelassen sind und die Verkaufsstelle in einem
+    Drittstaat liegt. -/
 def istInlaendischArt2Nr9 (emittent acquirer pos : Staat) : Bool :=
-  match emittent, acquirer, pos with
-  | .mitgliedstaat e, .mitgliedstaat a, .mitgliedstaat p => e == a && e == p
-  | _, _, _ => false
+  emittent.istEU && acquirer.istEU && !istGrenzueberschreitendArt2Nr8 emittent acquirer pos
 
 /-- Art. 1 Abs. 1–2 i. V. m. Art. 2 Nr. 7, 20 und Art. 18 Abs. 2: Fällt der Zahlungsvorgang
     grundsätzlich in den **allgemeinen Anwendungsbereich** der Verordnung (ohne die speziellen
@@ -650,14 +680,32 @@ def kapitelIIAnwendbar (l : LesartDreiParteienGleichstellung) (a : GeltungsAnfra
 /-! ## Interbankenentgelt-Obergrenzen: Debitkarten (Art. 3), Kreditkarten (Art. 4) und Universalkarten (Art. 16) -/
 
 /-- Explizite Lesarten zur **DE-Sprachabweichung in Art. 3 Abs. 2 Buchst. a**:
-    * `enFrFestbetragOptional`: Nach EN („and **may** impose“) und FR („et **peuvent** imposer“)
-      sowie ErwG 22 darf ein Mitgliedstaat eine niedrigere prozentuale Obergrenze (`< 0,2 %`)
-      **auch ohne** zusätzlichen festen Höchstbetrag festlegen.
-    * `deWortlautFestbetragErforderlich`: Streng kumulative Lesart des deutschen Wortlauts
+    * `enFrFestbetragOptional`: Nach dem Artikeltext in EN („and **may** impose“) und FR
+      („et **peuvent** imposer“) darf ein Mitgliedstaat eine niedrigere prozentuale Obergrenze
+      (`< 0,2 %`) **auch ohne** zusätzlichen festen Höchstbetrag festlegen. (ErwG 22 Satz 4 ist in
+      DE, EN und FR gleichermaßen parallel ohne zweites Modalverb formuliert und trägt die
+      Optionalität daher nicht eigenständig.)
+    * `deWortlautFestbetragErforderlich`: Streng kumulative Lesart des deutschen Artikelwortlauts
       („festlegen ... und einen festen Höchstbetrag ... vorschreiben“ ohne zweites „können“). -/
 inductive LesartArt3Abs2a where
   | enFrFestbetragOptional
   | deWortlautFestbetragErforderlich
+deriving DecidableEq, Repr
+
+/-- Explizite Lesarten zu **Art. 3 Abs. 2 Buchst. b Satz 2** („Dieses Interbankenentgelt pro
+    Transaktion kann auch mit einem Höchstprozentsatz von maximal 0,2 % kombiniert werden“; vom
+    EuGH bislang nicht geklärt):
+    * `alternativOder`: Das Entgelt pro Transaktion muss entweder den festen Höchstbetrag
+      (`≤ 0,05 EUR`) **oder** den kombinierten Höchstprozentsatz (`≤ bp`) einhalten
+      (`entgelt ≤ festMax ∨ entgelt ≤ bp * wert`).
+    * `additivPlus`: Entsprechend ErwG 22 Satz 3 („einen solchen Pauschalbetrag in Kombination mit
+      einem Prozentsatz anzuwenden“) darf pro Transaktion die **Summe** aus Festbetrag und
+      Prozentsatz erhoben werden (`entgelt ≤ festMax + bp * wert`, exakt geprüft als
+      `entgelt * 10_000 ≤ festMax * 10_000 + bp * wert`), stets unter der Voraussetzung, dass die
+      jährliche Gesamtsumme des Systems `≤ 0,2 %` bleibt. -/
+inductive LesartArt3Abs2bKombination where
+  | alternativOder
+  | additivPlus
 deriving DecidableEq, Repr
 
 /-- Nationale mitgliedstaatliche Regelungsoption für **inländische Debitkartentransaktionen** nach
@@ -715,8 +763,12 @@ def nationaleDebitOptionZulaessig (l : LesartArt3Abs2a) (stichtag : DatumZahl) :
       die Unionsobergrenze von `0,2 %` (`20 bp`) nach Art. 3 Abs. 1!
     * Bei inländischen Transaktionen greift eine zulässige nationale Option nach Abs. 2–3;
       eine unzulässige oder abgelaufene Option (insb. Art. 3 Abs. 3 ab `20201210`!) fällt auf die
-      unmittelbare Unionsobergrenze `0,2 %` des Art. 3 Abs. 1 zurück! -/
-def debitInterbankenentgeltZulaessigArt3 (l : LesartArt3Abs2a) (istInlaendisch : Bool)
+      unmittelbare Unionsobergrenze `0,2 %` des Art. 3 Abs. 1 zurück!
+    * Bei einer Kombination nach Art. 3 Abs. 2 Buchst. b Satz 2 entscheidet `lKombi`
+      (`LesartArt3Abs2bKombination`) zwischen alternativer (`.alternativOder`) und additiver
+      (`.additivPlus`) Auslegung. -/
+def debitInterbankenentgeltZulaessigArt3 (l : LesartArt3Abs2a)
+    (lKombi : LesartArt3Abs2bKombination) (istInlaendisch : Bool)
     (stichtag : DatumZahl) (option : NationaleDebitOption)
     (entgelt transaktionswert : ZehntelCent) : Bool :=
   if !istInlaendisch then
@@ -735,7 +787,12 @@ def debitInterbankenentgeltZulaessigArt3 (l : LesartArt3Abs2a) (istInlaendisch :
     | .festbetragOderKombiArt3Abs2b festMax kombiBp _ _ =>
       match kombiBp with
       | none => entgelt ≤ festMax
-      | some bp => entgelt ≤ festMax || haeltQuoteEin entgelt transaktionswert bp
+      | some bp =>
+        match lKombi with
+        | .alternativOder =>
+          entgelt ≤ festMax || haeltQuoteEin entgelt transaktionswert bp
+        | .additivPlus =>
+          entgelt * basispunkteNenner ≤ festMax * basispunkteNenner + bp * transaktionswert
     | .gewichteterDurchschnittArt3Abs3 _ _ _ =>
       -- Bei aktivem und eingehaltenem gewichteten Jahresdurchschnitt (bis 9. 12. 2020)
       -- ist die Einzeltransaktion über die geprüfte Jahresdurchschnittsbedingung gedeckt.
@@ -781,12 +838,14 @@ def meldungVor1MaerzFristgerechtArt3Abs5 (monatTagMMDD : Nat) : Bool :=
 
 /-! ## Umgehungsverbot und Nettovergütung (Art. 5, Art. 2 Nr. 10–11, EuGH Rs. C-549/23 vom 16. 4. 2026) -/
 
-/-- Explizite Lesarten zu Art. 2 Nr. 11 und Art. 5 bei Vergütungen eines Drei-Parteien-Systems an
-    einen **nicht-emittierenden Co-Branding-Partner**:
+/-- Explizite Lesarten zu Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 bei Vergütungen eines
+    Drei-Parteien-Systems an einen **nicht-emittierenden Co-Branding-Partner**:
     * `eughC549_23Verbindlich`: Verbindliche Auslegung des EuGH (Urteil vom 16. 4. 2026, Rs.
-      C-549/23, *American Express Europe u. a. / ACM*, `62023CJ0549`, Tenor 1–3) — erfasst auch
-      Co-Branding-Partner, die kein Emittent nach Art. 2 Nr. 2 sind, sofern gleicher Zweck oder
-      gleiche Anreizwirkung auf die Kartennutzung durch Verbraucher besteht.
+      C-549/23, *American Express Europe u. a. / ACM*, `62023CJ0549`, Tenor 1–3) — eine Vergütung
+      an einen nicht-emittierenden Co-Branding-Partner **kann** als Interbankenentgelt /
+      Nettovergütung betrachtet werden (Tenor 1), wenn sie unter Art. 4 und 5 i. V. m. Art. 2
+      Nr. 10 und 11 fällt (Tenor 2) und den gleichen Zweck oder die gleiche Wirkung hat,
+      insbesondere als **Anreiz für den Verbraucher**, die Karte zu nutzen (Tenor 3).
     * `wortlautArt5NurEmittent`: Streng wortlautnahe Lesart von Art. 2 Nr. 11 und Art. 5 („die ein
       Emittent ... erhält“). -/
 inductive LesartArt5CoBrandingPartner where
@@ -794,19 +853,34 @@ inductive LesartArt5CoBrandingPartner where
   | wortlautArt5NurEmittent
 deriving DecidableEq, Repr
 
-/-- Daten zur Berechnung der anrechenbaren **Nettovergütung** nach Art. 2 Nr. 10–11 und Art. 5
-    i. V. m. EuGH Rs. C-549/23 (Tenor 1–5). -/
+/-- Explizite Lesarten zur Abzugsfähigkeit vom Co-Branding-Partner gezahlter **Händlerentgelte**
+    (*merchant service charges*) bei der Nettovergütungsberechnung nach Art. 2 Nr. 11
+    (EuGH Rs. C-549/23 vom 16. 4. 2026, Tenor 4):
+    * `eughC549_23KeinAbzug`: Verbindliche EuGH-Auslegung (Tenor 4) — gezahlte Händlerentgelte
+      dürfen bei der Berechnung der Nettovergütung **nicht** abgezogen werden.
+    * `gegenlesartAbzugHaendlerentgelt`: Vom EuGH in Tenor 4 ausdrücklich verworfene Gegenrechnung,
+      die auch gezahlte Händlerentgelte abziehen würde. -/
+inductive LesartArt2Nr11Haendlerentgelt where
+  | eughC549_23KeinAbzug
+  | gegenlesartAbzugHaendlerentgelt
+deriving DecidableEq, Repr
+
+/-- Daten zur Berechnung der anrechenbaren **Nettovergütung** nach Art. 4 und 5 i. V. m. Art. 2
+    Nr. 10 und 11 sowie EuGH Rs. C-549/23 (Tenor 1–5).
+    **Modellierungsannahme (Granularität):** Das Modell rechnet **pro Transaktion** (auf
+    Einzeltransaktionsbasis); in der Aufsichtspraxis nach Art. 2 Nr. 11 / Art. 5 kann die
+    Nettovergütung auch periodenbezogen über die Gesamtheit der Transaktionen aggregiert werden. -/
 structure NettoverguetungDaten where
   /-- Ist der Empfänger der Zahlungen/Rabatte/Anreize selbst ein Emittent nach Art. 2 Nr. 2
       (`true`) oder ein nicht-emittierender Co-Branding-Partner eines Drei-Parteien-Systems
       (`false`)? -/
   empfaengerIstEmittent : Bool
   /-- Art. 5 / EuGH C-549/23 Tenor 3: Haben die vereinbarten Vergütungen den gleichen Zweck oder
-      die gleiche Anreizwirkung (auf die Kartennutzung durch Verbraucher) wie ein
-      Interbankenentgelt? `none → .offen`. -/
+      die gleiche Wirkung wie ein Interbankenentgelt, insbesondere als **Anreiz für den
+      Verbraucher**, die Karte des Drei-Parteien-Systems zu nutzen? `none → .offen`. -/
   gleicherZweckOderAnreizwirkung : Option Bool
   /-- Gesamtbetrag der erhaltenen Zahlungen, Rabatte und Anreize vom Kartenzahlverfahren,
-      Acquirer oder zwischengeschalteter Stelle (in Zehntel-Eurocent). -/
+      Acquirer oder zwischengeschalteter Stelle (pro Transaktion, in Zehntel-Eurocent). -/
   erhalteneZahlungenRabatteAnreize : ZehntelCent
   /-- Vom Empfänger an das Kartenzahlverfahren gezahlte monetäre Vergütungen / Zulassungsentgelte
       (ErwG 31, C-549/23 Tenor 5 — abzugsfähig). -/
@@ -815,21 +889,33 @@ structure NettoverguetungDaten where
       ihrem tatsächlichen wirtschaftlichen Wert (EuGH C-549/23 Tenor 5 — abzugsfähig!). -/
   nichtMonetaereLeistungenWert : ZehntelCent
   /-- Vom Co-Branding-Partner gezahlte **Händlerentgelte** (*merchant service charges*): nach
-      EuGH C-549/23 Tenor 4 ausdrücklich **NICHT** abzugsfähig! -/
+      EuGH C-549/23 Tenor 4 ausdrücklich **NICHT** abzugsfähig (nur unter
+      `LesartArt2Nr11Haendlerentgelt.gegenlesartAbzugHaendlerentgelt` zum Vergleich abgezogen). -/
   gezahlteHaendlerentgelte : ZehntelCent
 deriving DecidableEq, Repr
 
-/-- Berechnet den rechnerischen Nettobetrag der anrechenbaren Nettovergütung nach Art. 2 Nr. 11
-    und EuGH Rs. C-549/23 Tenor 4–5:
+/-- Berechnet den rechnerischen Nettobetrag der anrechenbaren Nettovergütung pro Transaktion nach
+    Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 sowie EuGH Rs. C-549/23 Tenor 4–5:
     * Abzugsfähig sind `gezahlteMonetaereVerguetungen + nichtMonetaereLeistungenWert` (Tenor 5).
-    * **Nicht** abzugsfähig sind `gezahlteHaendlerentgelte` (Tenor 4). -/
-def berechneNettoverguetungBetrag (n : NettoverguetungDaten) : ZehntelCent :=
-  n.erhalteneZahlungenRabatteAnreize -
-    (n.gezahlteMonetaereVerguetungen + n.nichtMonetaereLeistungenWert)
+    * Unter `eughC549_23KeinAbzug` (Tenor 4, verbindlich) werden `gezahlteHaendlerentgelte`
+      **nicht** abgezogen; unter `gegenlesartAbzugHaendlerentgelt` werden sie zum Nachweis der
+      Entscheidungsrelevanz von Tenor 4 fehlerhaft mit abgezogen.
+    * **Sättigung bei `0` (`Nat`-Subtraktion):** Übersteigen die abzugsfähigen Gegenleistungen die
+      erhaltenen Zahlungen, kappt die abgeschnittene `Nat`-Subtraktion das Ergebnis auf `0` — eine
+      rechnerisch negative Nettovergütung wird nicht als Gutschrift mit dem expliziten
+      Interbankenentgelt oder anderen Transaktionen verrechnet. -/
+def berechneNettoverguetungBetrag (lHaendler : LesartArt2Nr11Haendlerentgelt)
+    (n : NettoverguetungDaten) : ZehntelCent :=
+  let regulaererAbzug := n.gezahlteMonetaereVerguetungen + n.nichtMonetaereLeistungenWert
+  match lHaendler with
+  | .eughC549_23KeinAbzug =>
+    n.erhalteneZahlungenRabatteAnreize - regulaererAbzug
+  | .gegenlesartAbzugHaendlerentgelt =>
+    n.erhalteneZahlungenRabatteAnreize - (regulaererAbzug + n.gezahlteHaendlerentgelte)
 
-/-- Art. 5 i. V. m. Art. 2 Nr. 10–11 und EuGH Rs. C-549/23: Fällt die vereinbarte Vergütung in den
-    Anwendungsbereich des Umgehungsverbots (d. h. ist sie auf die Obergrenzen der Art. 3–4
-    anzurechnen)? -/
+/-- Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 sowie EuGH Rs. C-549/23 (Tenor 1–3): Fällt die
+    vereinbarte Vergütung in den Anwendungsbereich des Umgehungsverbots (d. h. kann und muss sie
+    auf die Obergrenzen der Art. 3–4 angerechnet werden)? -/
 def faelltUnterUmgehungsverbotArt5 (l : LesartArt5CoBrandingPartner)
     (n : NettoverguetungDaten) : Ergebnis :=
   let personellErfasst : Bool :=
@@ -841,18 +927,19 @@ def faelltUnterUmgehungsverbotArt5 (l : LesartArt5CoBrandingPartner)
   else
     vonOption n.gleicherZweckOderAnreizwirkung
 
-/-- Art. 3, Art. 4 und Art. 5: Gesamtprüfung der Obergrenze unter Einbeziehung des expliziten
-    Interbankenentgelts und der nach Art. 5 anrechenbaren Nettovergütung.
-    * Greift Art. 5 nicht (`.nein`), zählt nur `explizitesInterbankenentgelt`.
-    * Greift Art. 5 (`.ja`), zählt `explizitesInterbankenentgelt + berechneNettoverguetungBetrag n`.
+/-- Art. 3, Art. 4 und Art. 5: Gesamtprüfung der Obergrenze **pro Transaktion** unter Einbeziehung
+    des expliziten Interbankenentgelts und der nach Art. 5 anrechenbaren Nettovergütung.
+    * Greift Art. 5 nicht (`.nein`), zählt nur `explizitesEntgelt`.
+    * Greift Art. 5 (`.ja`), zählt `explizitesEntgelt + berechneNettoverguetungBetrag lHaendler n`.
     * Bleibt Art. 5 `.offen` (`gleicherZweckOderAnreizwirkung = none`), so ist das Entgelt dennoch
       definitiv unzulässig (`.nein`), wenn schon das explizite Entgelt allein die Grenze verletzt,
       und definitiv zulässig (`.ja`), wenn selbst inklusive Nettovergütung die Grenze gewahrt
       bleibt; sonst ehrlich `.offen`! -/
 def gesamtentgeltKonformArt5 (l : LesartArt5CoBrandingPartner)
+    (lHaendler : LesartArt2Nr11Haendlerentgelt)
     (explizitesEntgelt transaktionswert : ZehntelCent)
     (obergrenzeBp : Basispunkte) (n : NettoverguetungDaten) : Ergebnis :=
-  let netto := berechneNettoverguetungBetrag n
+  let netto := berechneNettoverguetungBetrag lHaendler n
   let nurExplizitOk := haeltQuoteEin explizitesEntgelt transaktionswert obergrenzeBp
   let mitNettoOk := haeltQuoteEin (explizitesEntgelt + netto) transaktionswert obergrenzeBp
   match faelltUnterUmgehungsverbotArt5 l n with
@@ -886,15 +973,27 @@ theorem art1_abs1_two_leg_territorialgrenze (m : Mitgliedstaat) (dritt : String)
   simp [verordnungAllgemeinAnwendbar, kapitelIIAnwendbar, Staat.istEU,
     stichtagInkrafttreten, stichtagKapitelIIUndArt6_12, ergebnisUnd]
 
-/-- Art. 2 Nr. 8–9 (Grenzüberschreitend über Verkaufsstelle trotz gleichem Emittenten- und
-    Acquirer-Mitgliedstaat): Liegen Emittent und Acquirer beide in `DE`, die Verkaufsstelle aber
-    in `FR`, liegt ein **grenzüberschreitender** Zahlungsvorgang vor (`true`), kein inländischer
-    (`false`). -/
+/-- Art. 2 Nr. 8–9 (Grenzüberschreitung über Verkaufsstelle & Inlandsbegriff bei Drittlands-POS):
+    1. Liegen Emittent und Acquirer beide in `DE`, die Verkaufsstelle aber in einem anderen
+       Mitgliedstaat (`FR`), liegt ein **grenzüberschreitender** Zahlungsvorgang vor (`true`), kein
+       inländischer (`false`).
+    2. Liegen Emittent und Acquirer beide in `DE` und die Verkaufsstelle in einem **Drittstaat**
+       (z. B. `"CH"`), greift Art. 2 Nr. 8 nicht (`false`), sodass nach dem negativen Wortlaut des
+       Art. 2 Nr. 9 ein **inländischer** Zahlungsvorgang (`true`) vorliegt.
+    3. Liegen Emittent (`DE`) und Acquirer (`FR`) in unterschiedlichen Mitgliedstaaten, ist der
+       Vorgang auch bei einer Drittlands-Verkaufsstelle grenzüberschreitend (`true`).
+    4. Für jeden Two-Leg-EU-Vorgang bilden Art. 2 Nr. 8 und Nr. 9 eine exakte Partition. -/
 theorem art2_nr8_pos_begruendet_grenzueberschreitung :
     istGrenzueberschreitendArt2Nr8 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.mitgliedstaat .FR) = true ∧
     istInlaendischArt2Nr9 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.mitgliedstaat .FR) = false ∧
     istGrenzueberschreitendArt2Nr8 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.mitgliedstaat .DE) = false ∧
-    istInlaendischArt2Nr9 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.mitgliedstaat .DE) = true := by
+    istInlaendischArt2Nr9 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.mitgliedstaat .DE) = true ∧
+    -- Drittlands-Verkaufsstelle bei Emittent + Acquirer im selben MS → inländisch (Art. 2 Nr. 9):
+    istGrenzueberschreitendArt2Nr8 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.drittstaat "CH") = false ∧
+    istInlaendischArt2Nr9 (.mitgliedstaat .DE) (.mitgliedstaat .DE) (.drittstaat "CH") = true ∧
+    -- Drittlands-Verkaufsstelle bei Emittent und Acquirer in verschiedenen MS → grenzüberschreitend:
+    istGrenzueberschreitendArt2Nr8 (.mitgliedstaat .DE) (.mitgliedstaat .FR) (.drittstaat "CH") = true ∧
+    istInlaendischArt2Nr9 (.mitgliedstaat .DE) (.mitgliedstaat .FR) (.drittstaat "CH") = false := by
   decide
 
 /-- **EuGH *American Express* (Rs. C-304/16, `62016CJ0304`) & Art. 1 Abs. 5 Satz 2 (3-%-Grenze und
@@ -907,9 +1006,12 @@ theorem art2_nr8_pos_begruendet_grenzueberschreitung :
     3. **Zweiseitige Stichtagskante (`20181209` vs. `20181210`)**: ab dem 10. Dezember 2018 ist
        die 3-%-Ausnahme endgültig erloschen — Kapitel II gilt auch bei nur `1 %` Marktanteil!
     4. **Grenzüberschreitende Vorgänge** waren auch vor dem `20181209` nie von der 3-%-Ausnahme
-       befreit (`.ja`). -/
+       befreit (`.ja`).
+    5. Ist `msBefreiungArt1Abs5Gewaehrt` ungeklärt (`none`, Standardwert ohne versteckten
+       `some false`-Default), liefert das Modell am `20181209` bei `≤ 3 %` ehrlich `.offen`. -/
 theorem art1_abs5_amex_3prozent_und_stichtagskante :
-    let fall : DatumZahl → Nat → Staat → GeltungsAnfrageIFReg := fun d anteil pos =>
+    let fall : DatumZahl → Nat → Staat → Option Bool → GeltungsAnfrageIFReg :=
+      fun d anteil pos msBefr =>
       { emittentStaat := .mitgliedstaat .DE
         acquirerStaat := .mitgliedstaat .DE
         verkaufsstelleStaat := pos
@@ -917,20 +1019,22 @@ theorem art1_abs5_amex_3prozent_und_stichtagskante :
         begrenztesInstrument := .keines
         verfahren := .dreiParteienMitCoBrandingPartner false
         transaktion := .verbraucherKreditkarte
-        msBefreiungArt1Abs5Gewaehrt := some true
+        msBefreiungArt1Abs5Gewaehrt := msBefr
         jahreswertSystemInMs := anteil
         jahreswertGesamtInMs := 10_000
         stichtag := d }
     -- Divergenz EuGH C-304/16 vs. historische Gegenlesart nach Auslaufen der Übergangsfrist:
-    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20260501 100 (.mitgliedstaat .DE)) = .ja ∧
-    kapitelIIAnwendbar .historischNurBeiEmittent (fall 20260501 100 (.mitgliedstaat .DE)) = .nein ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20260501 100 (.mitgliedstaat .DE) (some true)) = .ja ∧
+    kapitelIIAnwendbar .historischNurBeiEmittent (fall 20260501 100 (.mitgliedstaat .DE) (some true)) = .nein ∧
     -- Exakte 3-%-Marktanteilskante am 9. 12. 2018 (300/10_000 = 3,00 % vs. 301/10_000 = 3,01 %):
-    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 300 (.mitgliedstaat .DE)) = .nein ∧
-    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 301 (.mitgliedstaat .DE)) = .ja ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 300 (.mitgliedstaat .DE) (some true)) = .nein ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 301 (.mitgliedstaat .DE) (some true)) = .ja ∧
     -- Exakte Stichtagskante 9. 12. 2018 vs. 10. 12. 2018:
-    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181210 100 (.mitgliedstaat .DE)) = .ja ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181210 100 (.mitgliedstaat .DE) (some true)) = .ja ∧
     -- Grenzüberschreitend: auch am 9. 12. 2018 bei 1 % Marktanteil NICHT befreit:
-    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 100 (.mitgliedstaat .FR)) = .ja := by
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 100 (.mitgliedstaat .FR) (some true)) = .ja ∧
+    -- Ehrliches .offen bei unbekannter MS-Befreiung (msBefreiungArt1Abs5Gewaehrt = none):
+    kapitelIIAnwendbar .eughC304_16Verbindlich (fall 20181209 300 (.mitgliedstaat .DE) none) = .offen := by
   decide
 
 /-- Art. 1 Abs. 3 Buchst. a–c & Art. 2 Nr. 6 (Kapitel-II-Ausnahmen und strenge Firmenkarten-Kriterien):
@@ -970,10 +1074,10 @@ theorem art1_abs3_ausnahmen_und_firmenkarte_kriterien :
       (`0,301 EUR`) unzulässig!
     * Bei `1,00 EUR` (`1_000 ZehntelCent`): Debit `2` vs. `3 ZehntelCent`, Kredit `3` vs. `4`. -/
 theorem art3_art4_exakte_obergrenzen_kanten :
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional false 20260501 .standardUnionArt3Abs1 200 100_000 = true ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional false 20260501 .standardUnionArt3Abs1 201 100_000 = false ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional false 20260501 .standardUnionArt3Abs1 2 1_000 = true ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional false 20260501 .standardUnionArt3Abs1 3 1_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus false 20260501 .standardUnionArt3Abs1 200 100_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus false 20260501 .standardUnionArt3Abs1 201 100_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus false 20260501 .standardUnionArt3Abs1 2 1_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus false 20260501 .standardUnionArt3Abs1 3 1_000 = false ∧
     kreditInterbankenentgeltZulaessigArt4 false none 300 100_000 = true ∧
     kreditInterbankenentgeltZulaessigArt4 false none 301 100_000 = false ∧
     kreditInterbankenentgeltZulaessigArt4 false none 3 1_000 = true ∧
@@ -984,27 +1088,34 @@ theorem art3_art4_exakte_obergrenzen_kanten :
     zweites „können“):**
     Legt ein Mitgliedstaat für inländische Debitkartentransaktionen eine niedrigere Quote von
     `0,1 %` (`10 bp`) **ohne** zusätzlichen festen Höchstbetrag (`festbetragMax = none`) fest, so
-    ist diese Option unter der EN/FR-Lesart (und ErwG 22) zulässig (`true` — ein Entgelt von
+    ist diese Option unter der EN/FR-Artikeltextlesart zulässig (`true` — ein Entgelt von
     `150 ZehntelCent` auf `100 EUR` verstößt dagegen: `false`), während sie unter einer streng
     kumulativen deutschen Wortlautlesart nicht als gültige Abs.-2(a)-Option anerkannt würde! -/
 theorem divergenz_art3_abs2a_de_vs_en_fr :
     let opt := NationaleDebitOption.niedrigereQuoteArt3Abs2a 10 none
     nationaleDebitOptionZulaessig .enFrFestbetragOptional 20260501 opt = true ∧
     nationaleDebitOptionZulaessig .deWortlautFestbetragErforderlich 20260501 opt = false ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional true 20260501 opt 150 100_000 = false ∧
-    debitInterbankenentgeltZulaessigArt3 .deWortlautFestbetragErforderlich true 20260501 opt 150 100_000 = true := by
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20260501 opt 150 100_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .deWortlautFestbetragErforderlich .additivPlus true 20260501 opt 150 100_000 = true := by
   decide
 
-/-- **Art. 3 Abs. 2 Buchst. b (dauerhafte `0,05 EUR`-Option & 25-EUR-Kreuzungspunkt):**
+/-- **Art. 3 Abs. 2 Buchst. b (dauerhafte `0,05 EUR`-Option, 25-EUR-Kreuzungspunkt &
+    Lesarten-Divergenz zu „kombiniert“ bei `50 + 200 = 250 ZehntelCent` auf `100 EUR`):**
     1. Exakte Festbetragskante: `50 ZehntelCent` (`0,05 EUR`) zulässig, `51 ZehntelCent`
        (`0,051 EUR`) unzulässig.
     2. **25-EUR-Kreuzungspunkt (`25_000 ZehntelCent`):** Exakt bei `25,00 EUR` entspricht der
        Festbetrag `0,05 EUR` der Quote `0,2 %` (`50 * 10_000 = 20 * 25_000`). Bei einem
        Kleinbetrag von `10,00 EUR` (`10_000 ZehntelCent`) erlaubt die nationale Pauschale von
        `0,05 EUR` (`50 ZehntelCent`, effektiv `0,5 %`) das 2,5-Fache der Unionsobergrenze von
-       `0,2 %` (`20 ZehntelCent`), während sie bei `100,00 EUR` nur `0,05 %` beträgt.
+       `0,2 %` (`20 ZehntelCent`).
     3. Bei Kombination mit `0,2 %` (Satz 2) muss die jährliche Gesamtsumme des Systems `≤ 0,2 %`
-       des jährlichen Gesamttransaktionswerts einhalten (`2_000` vs. `2_001` bei `1_000_000`). -/
+       des jährlichen Gesamttransaktionswerts einhalten (`2_000` vs. `2_001` bei `1_000_000`).
+    4. **Lesarten-Divergenz zu „kombiniert“ (`LesartArt3Abs2bKombination`) bei `100,00 EUR`
+       (`100_000 ZehntelCent`), beidseitig:**
+       * Unter `.alternativOder`: Kante bei `200` (`true`) vs. `201` (`false`); `250 ZehntelCent`
+         (`50 + 200`) ist unzulässig (`false`).
+       * Unter `.additivPlus` (ErwG 22 Satz 3): Kante bei `250` (`50 + 200`, `true`) vs. `251`
+         (`false`)! -/
 theorem art3_abs2b_festbetrag_5cent_und_25eur_kreuzung :
     let rein5Cent := NationaleDebitOption.festbetragOderKombiArt3Abs2b 50 none 0 0
     let rein51Unzulaessig := NationaleDebitOption.festbetragOderKombiArt3Abs2b 51 none 0 0
@@ -1017,11 +1128,17 @@ theorem art3_abs2b_festbetrag_5cent_und_25eur_kreuzung :
     haeltQuoteEin 50 25_000 20 = true ∧
     haeltQuoteEin 50 24_999 20 = false ∧
     -- Bei 10,00 EUR (10_000 ZehntelCent): 5 Cent erlaubt unter Abs. 2(b), verboten unter Abs. 1!
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional true 20260501 rein5Cent 50 10_000 = true ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional true 20260501 .standardUnionArt3Abs1 50 10_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20260501 rein5Cent 50 10_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20260501 .standardUnionArt3Abs1 50 10_000 = false ∧
     -- Kombination Satz 2: exakte Jahresgesamtsummenkante (2_000 vs. 2_001 auf 1_000_000):
     nationaleDebitOptionZulaessig .enFrFestbetragOptional 20260501 kombiOk = true ∧
-    nationaleDebitOptionZulaessig .enFrFestbetragOptional 20260501 kombiUeber = false := by
+    nationaleDebitOptionZulaessig .enFrFestbetragOptional 20260501 kombiUeber = false ∧
+    -- Lesarten-Divergenz „kombiniert“ bei 100 EUR (50 + 200 = 250 ZehntelCent), beidseitig:
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .alternativOder true 20260501 kombiOk 200 100_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .alternativOder true 20260501 kombiOk 201 100_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .alternativOder true 20260501 kombiOk 250 100_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20260501 kombiOk 250 100_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20260501 kombiOk 251 100_000 = false := by
   decide
 
 /-- **Art. 3 Abs. 3 (Befristung des gewichteten Jahresdurchschnitts bis zum `9. Dezember 2020`):**
@@ -1033,10 +1150,10 @@ theorem art3_abs3_gewichteter_durchschnitt_stichtagskante :
     let opt := NationaleDebitOption.gewichteterDurchschnittArt3Abs3 20 2_000 1_000_000
     nationaleDebitOptionZulaessig .enFrFestbetragOptional 20201209 opt = true ∧
     nationaleDebitOptionZulaessig .enFrFestbetragOptional 20201210 opt = false ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional true 20201209 opt 50 10_000 = true ∧
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional true 20201210 opt 50 10_000 = false ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20201209 opt 50 10_000 = true ∧
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus true 20201210 opt 50 10_000 = false ∧
     -- Grenzüberschreitend war Art. 3 Abs. 3 auch vor dem 9. 12. 2020 niemals anwendbar:
-    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional false 20201209 opt 50 10_000 = false := by
+    debitInterbankenentgeltZulaessigArt3 .enFrFestbetragOptional .additivPlus false 20201209 opt 50 10_000 = false := by
   decide
 
 /-- **Art. 16 Abs. 1–2 (Universalkarten: `30-%`-Option und Stichtag `9. Dezember 2016`):**
@@ -1058,49 +1175,76 @@ theorem art3_abs5_meldefrist_vor_1maerz :
     meldungVor1MaerzFristgerechtArt3Abs5 301 = false := by
   decide
 
-/-- **Universeller Invarianzsatz zu EuGH Rs. C-549/23 vom 16. 4. 2026 (`62023CJ0549`, Tenor 4):**
-    Ein vom Co-Branding-Partner gezahltes **Händlerentgelt** hat keinerlei Einfluss auf die
-    berechnete Nettovergütung nach Art. 2 Nr. 11 (Nichtabzugsfähigkeit für jeden beliebigen
-    Betrag `h1`, `h2`). -/
-theorem art5_c549_23_haendlerentgelt_nicht_abzugsfaehig (n : NettoverguetungDaten)
-    (h1 h2 : ZehntelCent) :
-    berechneNettoverguetungBetrag { n with gezahlteHaendlerentgelte := h1 } =
-    berechneNettoverguetungBetrag { n with gezahlteHaendlerentgelte := h2 } := by
-  rfl
+/-- **Struktureller Vergleichssatz zu EuGH Rs. C-549/23 vom 16. 4. 2026 (`62023CJ0549`, Tenor 4 —
+    Abzugsverbot für gezahlte Händlerentgelte vs. verworfene Abzugsrechnung):**
+    1. Für beliebige `NettoverguetungDaten` führt die in Tenor 4 verworfene Abzugsrechnung
+       (`gegenlesartAbzugHaendlerentgelt`) stets zu einer höchstens gleich hohen Nettovergütung wie
+       die verbindliche Berechnung nach Tenor 4 (`eughC549_23KeinAbzug`).
+    2. Sobald die verbleibende positive Nettovergütung (`erhaltene > monetaere + nichtMonetaere`)
+       mit einem positiven gezahlten Händlerentgelt (`gezahlteHaendlerentgelte > 0`) zusammentrifft,
+       senkt die fehlerhafte Abzugsrechnung die Nettovergütung **strikt** ab (`<`), während das
+       Abzugsverbot nach Tenor 4 den ungekürzten Betrag erhält. -/
+theorem art5_c549_23_haendlerentgelt_abzugsverbot_vergleich (n : NettoverguetungDaten) :
+    berechneNettoverguetungBetrag .gegenlesartAbzugHaendlerentgelt n ≤
+      berechneNettoverguetungBetrag .eughC549_23KeinAbzug n ∧
+    (n.gezahlteHaendlerentgelte > 0 →
+      n.gezahlteMonetaereVerguetungen + n.nichtMonetaereLeistungenWert <
+        n.erhalteneZahlungenRabatteAnreize →
+      berechneNettoverguetungBetrag .gegenlesartAbzugHaendlerentgelt n <
+        berechneNettoverguetungBetrag .eughC549_23KeinAbzug n) := by
+  constructor
+  · simp [berechneNettoverguetungBetrag]
+    omega
+  · intro hPos hNetto
+    simp [berechneNettoverguetungBetrag]
+    dsimp [ZehntelCent] at hPos hNetto ⊢
+    omega
 
-/-- **Befund- und Rechtsprechungssatz zu Art. 5 & Art. 2 Nr. 11 (EuGH Rs. C-549/23 vom 16. 4. 2026,
-    *American Express Europe u. a. / ACM*, `62023CJ0549`, Tenor 1–5):**
+/-- **Befund- und Rechtsprechungssatz zu Art. 4 und 5 i. V. m. Art. 2 Nr. 10 und 11 (EuGH Rs.
+    C-549/23 vom 16. 4. 2026, *American Express Europe u. a. / ACM*, `62023CJ0549`, Tenor 1–5):**
     Für eine Verbraucher-Kreditkartentransaktion über `100,00 EUR` (`100_000 ZehntelCent`, Grenze
-    `30 bp = 300 ZehntelCent`) ohne explizites Interbankenentgelt (`0`), bei der ein
-    nicht-emittierender Co-Branding-Partner `450 ZehntelCent` an Zahlungen/Anreizen erhält,
-    `50 ZehntelCent` monetäre Vergütung zahlt und `500 ZehntelCent` Händlerentgelt entrichtet:
-    1. Ohne nicht-monetäre Gegenleistungen beträgt die Nettovergütung `400 ZehntelCent` (`> 300`) —
-       das Händlerentgelt (`500`) darf **nicht** abgezogen werden (Tenor 4)!
+    `30 bp = 300 ZehntelCent`, Einzeltransaktionsmodell) ohne explizites Interbankenentgelt (`0`),
+    bei der ein nicht-emittierender Co-Branding-Partner `450 ZehntelCent` an Zahlungen/Anreizen
+    erhält, `50 ZehntelCent` monetäre Vergütung zahlt und ein Händlerentgelt entrichtet:
+    1. **Tenor 4 (echter Vergleich ohne vs. mit fehlerhaftem Händlerentgelt-Abzug):** Bei `500`
+       ZehntelCent gezahltem Händlerentgelt ergibt die verbindliche Rechnung nach Tenor 4 eine
+       Nettovergütung von `400 ZehntelCent` (`> 300` → `.nein`), während die verworfene
+       Abzugsrechnung `0 ZehntelCent` (`.ja`) ergäbe; selbst bei exakt `100` vs. `99` ZehntelCent
+       Händlerentgelt kippt nur die verworfene Abzugsrechnung über die `300`-Kante!
     2. **Divergenz Wortlaut vs. EuGH C-549/23 (Tenor 1–3):** Unter der verbindlichen
-       EuGH-Auslegung verstößt die Vergütung gegen die `0,3-%`-Obergrenze (`.nein`), während sie
-       unter dem engen Wortlaut („Emittent“) herausfiele (`.ja`)!
+       EuGH-Auslegung (Tenor 1: „kann … betrachtet werden“; Tenor 2: Art. 4 und 5 i. V. m. Art. 2
+       Nr. 10 und 11; Tenor 3: Anreiz für den Verbraucher) verstößt die Vergütung gegen die
+       `0,3-%`-Obergrenze (`.nein`), während sie unter dem engen Wortlaut („Emittent“) herausfiele
+       (`.ja`)!
     3. **Abzug nicht-monetärer Leistungen (Tenor 5):** Erbringt der Co-Branding-Partner
        nicht-monetäre Leistungen im tatsächlichen wirtschaftlichen Wert von `100 ZehntelCent`, sinkt
        die Nettovergütung exakt auf `300 ZehntelCent` (`≤ 300` → `.ja`); bei `99 ZehntelCent`
        bleibt sie `301` (`> 300` → `.nein`)!
-    4. Ist die Anreizwirkung (Tenor 3) ungeklärt (`none`), entscheidet das Modell ehrlich `.offen`! -/
+    4. Ist die Anreizwirkung für den Verbraucher (Tenor 3) ungeklärt (`none`), entscheidet das
+       Modell ehrlich `.offen`! -/
 theorem art5_c549_23_divergenz_und_abzugskante :
-    let fall : ZehntelCent → Option Bool → NettoverguetungDaten := fun nichtMon zweck =>
+    let fall : ZehntelCent → ZehntelCent → Option Bool → NettoverguetungDaten :=
+      fun nichtMon haendler zweck =>
       { empfaengerIstEmittent := false
         gleicherZweckOderAnreizwirkung := zweck
         erhalteneZahlungenRabatteAnreize := 450
         gezahlteMonetaereVerguetungen := 50
         nichtMonetaereLeistungenWert := nichtMon
-        gezahlteHaendlerentgelte := 500 }
-    berechneNettoverguetungBetrag (fall 0 (some true)) = 400 ∧
-    -- Divergenz EuGH C-549/23 vs. enger Wortlaut „Emittent“:
-    gesamtentgeltKonformArt5 .eughC549_23Verbindlich 0 100_000 30 (fall 0 (some true)) = .nein ∧
-    gesamtentgeltKonformArt5 .wortlautArt5NurEmittent 0 100_000 30 (fall 0 (some true)) = .ja ∧
-    -- Exakte Abzugskante nicht-monetärer Leistungen nach Tenor 5 (99 vs. 100 ZehntelCent):
-    gesamtentgeltKonformArt5 .eughC549_23Verbindlich 0 100_000 30 (fall 99 (some true)) = .nein ∧
-    gesamtentgeltKonformArt5 .eughC549_23Verbindlich 0 100_000 30 (fall 100 (some true)) = .ja ∧
-    -- Ehrliches .offen bei ungeklärter Anreizwirkung (Tenor 3):
-    gesamtentgeltKonformArt5 .eughC549_23Verbindlich 0 100_000 30 (fall 0 none) = .offen := by
+        gezahlteHaendlerentgelte := haendler }
+    -- 1. Tenor 4 (verbindliches Abzugsverbot vs. verworfene Abzugsrechnung für Händlerentgelt):
+    berechneNettoverguetungBetrag .eughC549_23KeinAbzug (fall 0 500 (some true)) = 400 ∧
+    berechneNettoverguetungBetrag .gegenlesartAbzugHaendlerentgelt (fall 0 500 (some true)) = 0 ∧
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .eughC549_23KeinAbzug 0 100_000 30 (fall 0 500 (some true)) = .nein ∧
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .gegenlesartAbzugHaendlerentgelt 0 100_000 30 (fall 0 500 (some true)) = .ja ∧
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .gegenlesartAbzugHaendlerentgelt 0 100_000 30 (fall 0 99 (some true)) = .nein ∧
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .gegenlesartAbzugHaendlerentgelt 0 100_000 30 (fall 0 100 (some true)) = .ja ∧
+    -- 2. Divergenz EuGH C-549/23 (Tenor 1–3) vs. enger Wortlaut „Emittent“:
+    gesamtentgeltKonformArt5 .wortlautArt5NurEmittent .eughC549_23KeinAbzug 0 100_000 30 (fall 0 500 (some true)) = .ja ∧
+    -- 3. Exakte Abzugskante nicht-monetärer Leistungen nach Tenor 5 (99 vs. 100 ZehntelCent):
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .eughC549_23KeinAbzug 0 100_000 30 (fall 99 500 (some true)) = .nein ∧
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .eughC549_23KeinAbzug 0 100_000 30 (fall 100 500 (some true)) = .ja ∧
+    -- 4. Ehrliches .offen bei ungeklärter Anreizwirkung für den Verbraucher (Tenor 3):
+    gesamtentgeltKonformArt5 .eughC549_23Verbindlich .eughC549_23KeinAbzug 0 100_000 30 (fall 0 500 none) = .offen := by
   decide
 
 end EuLawLean.Interbankenentgelte
