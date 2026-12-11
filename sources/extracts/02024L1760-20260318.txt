@@ -1,0 +1,1013 @@
+02024L1760 — DE — 18.03.2026 — 002.001
+Dieser Text dient lediglich zu Informationszwecken und hat keine Rechtswirkung. Die EU-Organe übernehmen keine Haftung für seinen Inhalt. Verbindliche Fassungen der betreffenden Rechtsakte einschließlich ihrer Präambeln sind nur die im Amtsblatt der Europäischen Union veröffentlichten und auf EUR-Lex verfügbaren Texte. Diese amtlichen Texte sind über die Links in diesem Dokument unmittelbar zugänglich
+RICHTLINIE (EU) 2024/1760 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 13. Juni 2024
+über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit und zur Änderung der Richtlinie (EU) 2019/1937 und der Verordnung (EU) 2023/2859
+(Text von Bedeutung für den EWR)
+(ABl. L 1760 vom 5.7.2024, S. 1)
+Geändert durch:
+Amtsblatt
+Nr.
+Seite
+Datum
+M1
+RICHTLINIE (EU) 2025/794 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 14. April 2025
+L 794
+1
+16.4.2025
+RICHTLINIE (EU) 2026/470 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 24. Februar 2026
+L 470
+1
+26.2.2026
+Berichtigt durch:
+Berichtigung, ABl. L 90894 vom 10.11.2025, S. 1 (2024/1760)
+RICHTLINIE (EU) 2024/1760 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 13. Juni 2024
+über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit und zur Änderung der Richtlinie (EU) 2019/1937 und der Verordnung (EU) 2023/2859
+(Text von Bedeutung für den EWR)
+Artikel 1
+Gegenstand
+(1)
+Diese Richtlinie enthält Vorschriften über
+a)
+die Verpflichtungen von Unternehmen in Bezug auf tatsächliche und potenzielle negative Auswirkungen auf die Menschenrechte und die Umwelt im Zusammenhang mit ihrer eigenen Geschäftstätigkeit, der Geschäftstätigkeit ihrer Tochterunternehmen und der Geschäftstätigkeit, die von ihren Geschäftspartnern in den Aktivitätsketten dieser Unternehmen ausgeführt wird, und
+b)
+die Haftung für Verstöße gegen die unter Buchstabe a genannten Pflichten.
+(2)
+Die vorliegende Richtlinie darf nicht als Rechtfertigung für eine Senkung des in den Rechtsvorschriften der Mitgliedstaaten oder in zum Zeitpunkt der Annahme der vorliegenden Richtlinie geltenden Tarifverträgen vorgesehenen Niveaus des Schutzes der Menschenrechte und der Beschäftigungs- und sozialen Rechte oder des Umwelt- oder Klimaschutzes dienen. Satz 1 dieses Absatzes hindert die Mitgliedstaaten jedoch nicht daran, zum Zeitpunkt der Annahme der vorliegenden Richtlinie geltende nationale Rechtsvorschriften über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit, insbesondere ihren Anwendungsbereich, anzupassen, um sie an die vorliegende Richtlinie anzugleichen.
+(3)
+Diese Richtlinie berührt nicht die Verpflichtungen in den Bereichen Menschenrechte, Beschäftigungs- und soziale Rechte, Umweltschutz und Klimawandel, die sich aus anderen Rechtsakten der Union ergeben.
+Steht eine Bestimmung dieser Richtlinie im Widerspruch zu einer Bestimmung eines anderen Gesetzgebungsakts der Union, mit dem dieselben Ziele verfolgt und weitergehende oder spezifischere Verpflichtungen vorgesehen werden, so ist die Bestimmung dieses anderen Gesetzgebungsakts der Union, insoweit der Widerspruch besteht, maßgebend und finden auf diese spezifischen Verpflichtungen Anwendung.
+(4)
+Diese Richtlinie berührt nicht das Unionsrecht oder das einzelstaatliche Recht in Bezug auf andere als die in Absatz 1 genannten Angelegenheiten. Insbesondere berühren die in Absatz 1 Buchstabe a genannten Vorschriften nicht das Unionsrecht oder das einzelstaatliche Recht in Bezug auf die Menschenrechte sowie Beschäftigungs- oder soziale Rechte oder den Schutz der Umwelt und den Klimawandel mit Ausnahme der allgemeinen Sorgfaltspflichten.
+Artikel 2
+Geltungsbereich
+(1)
+Diese Richtlinie gilt für Unternehmen, die nach den Rechtsvorschriften eines Mitgliedstaats gegründet wurden und eine der folgenden Bedingungen erfüllen:
+a)
+das Unternehmen hatte im letzten Geschäftsjahr, für das ein Jahresabschluss angenommen wurde oder hätte angenommen werden müssen, im Durchschnitt mehr als 5 000 Beschäftigte und erzielte einen weltweiten Nettoumsatz von mehr als 1 500 000 000 EUR;
+b)
+das Unternehmen erreichte die unter Buchstabe a genannten Schwellenwerte nicht, ist jedoch die oberste Muttergesellschaft einer Gruppe, die die Schwellenwerte im letzten Geschäftsjahr, für das ein konsolidierter Jahresabschluss angenommen wurde oder hätte angenommen werden müssen, erreicht hat;
+c)
+das Unternehmen hat in der Union Franchise- oder Lizenzvereinbarungen gegen Lizenzgebühren mit unabhängigen Drittunternehmen geschlossen oder ist die oberste Muttergesellschaft einer Gruppe, die solche Vereinbarungen geschlossen hat, sofern diese Vereinbarungen eine gemeinsame Identität, ein gemeinsames Geschäftskonzept und die Anwendung einheitlicher Geschäftsmethoden gewährleisten und sich diese Lizenzgebühren im letzten Geschäftsjahr, für das ein Jahresabschluss angenommen wurde oder hätte angenommen werden müssen, auf mehr als 75 000 000 EUR beliefen, und sofern das Unternehmen im letzten Geschäftsjahr, für das ein Jahresabschluss angenommen wurde oder hätte angenommen werden müssen, einen weltweiten Nettoumsatz von mehr als 275 000 000 EUR erzielt hat oder die oberste Muttergesellschaft einer Gruppe ist, die im letzten Geschäftsjahr, für das ein Jahresabschluss angenommen wurde oder hätte angenommen werden müssen, einen weltweiten Nettoumsatz von mehr als 275 000 000 EUR erzielt hat.
+(2)
+Diese Richtlinie gilt zudem für Unternehmen, die nach den Rechtsvorschriften eines Drittlandes gegründet wurden und eine der folgenden Bedingungen erfüllen:
+a)
+das Unternehmen erzielte im Geschäftsjahr vor dem letzten abgeschlossenen Geschäftsjahr einen Nettoumsatz von mehr als 1 500 000 000 EUR in der Union;
+b)
+das Unternehmen erreichte den unter Buchstabe a genannten Schwellenwert nicht, ist jedoch die oberste Muttergesellschaft einer Gruppe, die im Geschäftsjahr vor dem letzten abgeschlossenen Geschäftsjahr diesen Schwellenwert auf konsolidierter Basis erreicht hat;
+c)
+das Unternehmen hat in der Union Franchise- oder Lizenzvereinbarungen gegen Lizenzgebühren mit unabhängigen Drittunternehmen geschlossen oder ist die oberste Muttergesellschaft einer Gruppe, die in der Union Franchise- oder Lizenzvereinbarungen gegen Lizenzgebühren mit unabhängigen Drittunternehmen geschlossen hat, sofern diese Vereinbarungen eine gemeinsame Identität, ein gemeinsames Geschäftskonzept und die Anwendung einheitlicher Geschäftsmethoden gewährleisten und sich diese Lizenzgebühren in der Union im Geschäftsjahr vor dem letzten Geschäftsjahr auf mehr als 75 000 000 EUR beliefen und sofern das Unternehmen im Geschäftsjahr vor dem letzten abgeschlossenen Geschäftsjahr einen Nettoumsatz von mehr als 275 000 000 EUR in der Union erzielt hat oder die oberste Muttergesellschaft einer Gruppe ist, die im Geschäftsjahr vor dem letzten abgeschlossenen Geschäftsjahr einen Nettoumsatz von mehr als 275 000 000 EUR in der Union erzielt hat.
+(3)
+Besteht die Haupttätigkeit der obersten Muttergesellschaft im Halten von Anteilen an operativen Tochterunternehmen und beteiligt sie sich nicht an managementspezifischen, betrieblichen oder finanziellen Entscheidungen mit Auswirkungen auf die Gruppe oder eines oder mehrere ihrer Tochterunternehmen, so kann sie von der Erfüllung der Verpflichtungen gemäß dieser Richtlinie befreit werden. Diese Ausnahme gilt unter der Bedingung, dass eines der in der Union niedergelassenen Tochterunternehmen der obersten Muttergesellschaft dazu benannt wird, die in den Artikeln 6 bis 16 genannten Verpflichtungen im Namen der obersten Muttergesellschaft zu erfüllen, einschließlich der Verpflichtungen der obersten Muttergesellschaft in Bezug auf die Tätigkeiten ihrer Tochterunternehmen. In einem solchen Fall werden dem benannten Tochterunternehmen alle erforderlichen Mittel zur Verfügung gestellt und alle rechtlichen Befugnisse erteilt, um diesen Verpflichtungen wirksam nachzukommen, insbesondere zur Gewährleistung, dass das benannte Tochterunternehmen von den Unternehmen der Gruppe die relevanten Informationen und Unterlagen erhält, um den Verpflichtungen der obersten Muttergesellschaft gemäß dieser Richtlinie nachzukommen.
+Die oberste Muttergesellschaft beantragt die in Unterabsatz 1 dieses Absatzes genannte Ausnahme bei der zuständigen Aufsichtsbehörde im Einklang mit Artikel 24, damit beurteilt wird, ob die in Unterabsatz 1 dieses Absatzes genannten Voraussetzungen erfüllt sind. Sind die Voraussetzungen erfüllt, so gewährt die zuständige Aufsichtsbehörde die Ausnahme. Gegebenenfalls unterrichtet diese Behörde die zuständige Aufsichtsbehörde des Mitgliedstaats, in dem das benannte Tochterunternehmen niedergelassen ist, ordnungsgemäß über den Antrag und anschließend über ihre Entscheidung.
+Die oberste Muttergesellschaft haftet weiterhin gemeinsam mit dem benannten Tochterunternehmen für die Nichterfüllung seiner Verpflichtungen gemäß Unterabsatz 1 dieses Absatzes.
+(4)
+Für die Zwecke des Absatzes 1 wird die Zahl der Teilzeitbeschäftigten in Vollzeitäquivalenten berechnet.
+Leiharbeitnehmer und andere Arbeitnehmer in atypischen Beschäftigungsverhältnissen werden — sofern sie die vom Gerichtshof der Europäischen Union aufgestellten Kriterien für die Feststellung der Arbeitnehmereigenschaft erfüllen — bei der Berechnung der Zahl der Beschäftigten so behandelt, als ob es sich um Arbeitnehmer handeln würde, die während desselben Zeitraums direkt vom Unternehmen beschäftigt werden.
+(5)
+Die vorliegende Richtlinie gilt nur für Unternehmen, die die in den Absätzen 1 und 2 genannten Bedingungen in zwei aufeinanderfolgenden Geschäftsjahren erfüllen. Die vorliegende Richtlinie gilt nicht mehr für Unternehmen im Sinne von Absatz 1 oder 2, wenn die in Absatz 1 oder 2 festgelegten Bedingungen nicht mehr in jedem der beiden letzten relevanten Geschäftsjahre erfüllt wurden.
+(6)
+In Bezug auf die in Absatz 1 genannten Unternehmen ist der Mitgliedstaat, in dem das Unternehmen seinen Sitz hat, für die Regelung der unter diese Richtlinie fallenden Angelegenheiten zuständig.
+(7)
+In Bezug auf ein Unternehmen gemäß Absatz 2 ist der Mitgliedstaat, in dem dieses Unternehmen eine Zweigstelle hat, für die Regelung der unter diese Richtlinie fallenden Angelegenheiten zuständig. Hat ein Unternehmen keine Zweigstelle in einem Mitgliedstaat oder hat es Zweigstellen in verschiedenen Mitgliedstaaten, so ist für die Regelung der unter diese Richtlinie fallenden Angelegenheiten der Mitgliedstaat zuständig, in dem dieses Unternehmen in dem Geschäftsjahr, das dem letzten abgeschlossenen Geschäftsjahr vorausgeht, den höchsten Nettoumsatz in der Union erzielt hat.
+(8)
+Diese Richtlinie gilt nicht für AIF im Sinne von Artikel 4 Nummer 1 Buchstabe a der Richtlinie 2011/61/EU des Europäischen Parlaments und des Rates (
+1
+) oder für Organismen für gemeinsame Anlagen in Wertpapieren (OGAW) im Sinne von Artikel 1 Absatz 2 der Richtlinie 2009/65/EG des Europäischen Parlaments und des Rates (
+2
+).
+Artikel 3
+Begriffsbestimmungen
+(1)
+Für die Zwecke dieser Richtlinie bezeichnet der Ausdruck
+a)
+„Unternehmen“ Folgendes:
+i)
+eine juristische Person, die als eine der in den Anhängen I und II der Richtlinie 2013/34/EU aufgeführten Rechtsformen gegründet wurde;
+ii)
+eine juristische Person, die nach dem Recht eines Drittlandes als eine Rechtsform gegründet wurde, die mit den in den Anhängen I und II der Richtlinie 2013/34/EU aufgeführten Rechtsformen vergleichbar ist;
+iii)
+ein beaufsichtigtes Finanzunternehmen, bei dem es sich unabhängig von seiner Rechtsform um Folgendes handelt:
+—
+ein Kreditinstitut im Sinne von Artikel 4 Absatz 1 Nummer 1 der Verordnung (EU) Nr. 575/2013 des Europäischen Parlaments und des Rates
+(
+3
+)
+;
+—
+eine Wertpapierfirma im Sinne von Artikel 4 Absatz 1 Nummer 1 der Richtlinie 2014/65/EU des Europäischen Parlaments und des Rates (
+4
+);
+—
+ein Verwalter alternativer Investmentfonds im Sinne von Artikel 4 Nummer 1 Buchstabe b der Richtlinie 2011/61/EU, einschließlich Verwalter von Europäischen Risikokapitalfonds (EuVECA) gemäß der Verordnung (EU) Nr. 345/2013 des Europäischen Parlaments und des Rates (
+5
+), Verwalter von Europäischen Fonds für soziales Unternehmertum (EuSEF) gemäß der Verordnung (EU) Nr. 346/2013 des Europäischen Parlaments und des Rates (
+6
+) und Verwalter Europäischer langfristiger Investmentfonds (ELTIF) gemäß der Verordnung (EU) 2015/760 des Europäischen Parlaments und des Rates (
+7
+);
+—
+eine Verwaltungsgesellschaft im Sinne von Artikel 2 Nummer 1 Buchstabe b der Richtlinie 2009/65/EG;
+—
+ein Versicherungsunternehmen im Sinne von Artikel 13 Nummer 1 der Richtlinie 2009/138/EG des Europäischen Parlaments und des Rates (
+8
+);
+—
+ein Rückversicherungsunternehmen im Sinne von Artikel 13 Nummer 4 der Richtlinie 2009/138/EG;
+—
+eine Einrichtung der betrieblichen Altersversorgung, die nach Artikel 2 der Richtlinie (EU) 2016/2341 in deren Anwendungsbereich fällt, es sei denn, ein Mitgliedstaat hat nach Artikel 5 der genannten Richtlinie beschlossen, diese auf die betreffenden Einrichtungen nicht oder nur teilweise anzuwenden;
+—
+eine zentrale Gegenpartei im Sinne von Artikel 2 Nummer 1 der Verordnung (EU) Nr. 648/2012 des Europäischen Parlaments und des Rates (
+9
+);
+—
+einen Zentralverwahrer im Sinne von Artikel 2 Absatz 1 Nummer 1 der Verordnung (EU) Nr. 909/2014 des Europäischen Parlaments und des Rates (
+10
+);
+—
+eine Zweckgesellschaft für Versicherungen oder Rückversicherungen, die gemäß Artikel 211 der Richtlinie 2009/138/EG zugelassen wurde;
+—
+eine „Verbriefungszweckgesellschaft“ im Sinne von Artikel 2 Nummer 2 der Verordnung (EU) 2017/2402 des Europäischen Parlaments und des Rates (
+11
+);
+—
+eine Finanzholdinggesellschaft im Sinne von Artikel 4 Absatz 1 Nummer 20 der Verordnung (EU) Nr. 575/2013, eine Versicherungsholdinggesellschaft im Sinne von Artikel 212 Absatz 1 Buchstabe f der Richtlinie 2009/138/EG oder eine gemischte Finanzholdinggesellschaft im Sinne von Artikel 212 Absatz 1 Buchstabe h der Richtlinie 2009/138/EG, die Teil einer Versicherungsgruppe ist, die der Gruppenaufsicht gemäß Artikel 213 der genannten Richtlinie unterliegt, und die nicht gemäß Artikel 214 Absatz 2 der Richtlinie 2009/138/EG von der Gruppenaufsicht ausgenommen ist;
+—
+ein Zahlungsinstitut im Sinne von Artikel 1 Absatz 1 Buchstabe d der Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates (
+12
+);
+—
+ein E-Geld-Institut im Sinne von Artikel 2 Nummer 1 der Richtlinie 2009/110/EG des Europäischen Parlaments und des Rates (
+13
+);
+—
+einen „Schwarmfinanzierungsdienstleister“ im Sinne von Artikel 2 Absatz 1 Buchstabe e der Verordnung (EU) 2020/1503 des Europäischen Parlaments und des Rates (
+14
+);
+—
+einen Anbieter von Kryptowerte-Dienstleistungen im Sinne von Artikel 3 Absatz 1 Nummer 15 der Verordnung (EU) 2023/1114 des Europäischen Parlaments und des Rates (
+15
+), der eine oder mehrere Kryptowerte-Dienstleistungen im Sinne von Artikel 3 Absatz 1 Nummer 16 der genannten Verordnung erbringt;
+b)
+„negative Auswirkungen auf die Umwelt“ nachteilige Auswirkungen auf die Umwelt, die sich aus einem Verstoß gegen die Verbote und Verpflichtungen nach Teil I Abschnitt 1 Nummern 15 und 16 und Teil II des Anhangs dieser Richtlinie ergeben, wobei die nationalen Rechtsvorschriften, die mit den Bestimmungen der darin aufgeführten Instrumente zusammenhängen, zu berücksichtigen sind;
+c)
+„negative Auswirkungen auf die Menschenrechte“ Auswirkungen auf Personen, die sich aus Folgendem ergeben:
+i)
+einer Verletzung eines der in Teil I Abschnitt 1 des Anhangs dieser Richtlinie aufgeführten Menschenrechte, da diese Menschenrechte in den in Teil I Abschnitt 2 des Anhangs dieser Richtlinie genannten internationalen Instrumenten verankert sind;
+ii)
+einer Verletzung eines Menschenrechts, das nicht in Teil I Abschnitt 1 des Anhangs dieser Richtlinie aufgeführt, aber in den in Teil I Abschnitt 2 des Anhangs dieser Richtlinie aufgeführten Menschenrechtsinstrumenten verankert ist, sofern
+—
+das Menschenrecht durch ein Unternehmen oder eine juristische Person verletzt werden kann,
+—
+die Menschenrechtsverletzung unmittelbar ein rechtliches Interesse, das durch die in Teil I Abschnitt 2 des Anhangs dieser Richtlinie aufgeführten Menschenrechtsinstrumente geschützt ist, beeinträchtigt und
+—
+das Unternehmen das Risiko einer Beeinträchtigung des Menschenrechts — unter Berücksichtigung der Umstände des Einzelfalls, einschließlich der Art und des Umfangs der Geschäftstätigkeit des Unternehmens und seiner Aktivitätskette, der Besonderheiten des Wirtschaftszweigs sowie der geografischen und operativen Rahmenbedingungen — nach vernünftigem Ermessen hätte vorhersehen können;
+d)
+„negative Auswirkungen“ nachteilige Auswirkungen auf die Umwelt oder die Menschenrechte;
+e)
+„Tochterunternehmen“ eine juristische Person im Sinne von Artikel 2 Nummer 10 der Richtlinie 2013/34/EU und eine juristische Person, über die die Tätigkeit eines „kontrollierten Unternehmens“ im Sinne von Artikel 2 Absatz 1 Buchstabe f der Richtlinie 2004/109/EG des Europäischen Parlaments und des Rates (
+16
+) ausgeübt wird;
+f)
+„Geschäftspartner“ eine Einrichtung,
+i)
+mit der das Unternehmen eine Geschäftsvereinbarung über die Tätigkeiten, Produkte oder Dienstleistungen des Unternehmens geschlossen hat oder für die das Unternehmen im Einklang mit Buchstabe g Dienstleistungen erbringt („direkter Geschäftspartner“), oder
+ii)
+die kein direkter Geschäftspartner ist, die jedoch mit den Tätigkeiten, Produkten oder Dienstleistungen des Unternehmens zusammenhängende Geschäftstätigkeiten ausübt („indirekter Geschäftspartner“);
+g)
+„Aktivitätskette“
+i)
+Tätigkeiten der vorgelagerten Geschäftspartner eines Unternehmens im Zusammenhang mit der Produktion von Waren oder der Erbringung von Dienstleistungen durch dieses Unternehmen, einschließlich der Gestaltung, Gewinnung, Beschaffung, Herstellung, Beförderung, Lagerung und Lieferung von Rohstoffen, Produkten oder Teilen von Produkten und der Entwicklung des Produkts oder der Dienstleistung, und
+ii)
+die Tätigkeiten der nachgelagerten Geschäftspartner eines Unternehmens im Zusammenhang mit dem Vertrieb, der Beförderung und der Lagerung eines Produkts dieses Unternehmens, sofern die Geschäftspartner diese Tätigkeiten für das Unternehmen oder im Namen des Unternehmens ausüben; davon ausgenommen ist der Vertrieb, die Beförderung, die Lagerung des Produkts, das Ausfuhrkontrollen gemäß der Verordnung (EU) 2021/821 oder Ausfuhrkontrollen in Bezug auf Waffen, Munition oder Kriegsmaterial unterliegt, sobald die Ausfuhr des Produkts genehmigt wurde;
+h)
+„Überprüfung durch unabhängige Dritte“ die Überprüfung der Einhaltung der sich aus dieser Richtlinie ergebenden Menschenrechts- und Umweltanforderungen seitens eines Unternehmens oder Teilen seiner Aktivitätskette durch einen objektiven und von dem Unternehmen völlig unabhängigen Sachverständigen, der frei von Interessenkonflikten und externer Einflussnahme ist, je nach Art der negativen Auswirkungen Erfahrung und Kompetenz in Umwelt- oder Menschenrechtsfragen besitzt und hinsichtlich der Qualität und Zuverlässigkeit der Überprüfung verantwortlich ist;
+i)
+„KMU“ Kleinstunternehmen, kleine oder mittlere Unternehmen unabhängig von ihrer Rechtsform, die nicht Teil einer großen Gruppe sind, gemäß den Definitionen in Artikel 3 Absätze 1, 2, 3 und 7 der Richtlinie 2013/34/EU;
+j)
+„Industrieinitiative bzw. Multi-Stakeholder-Initiative“ eine Kombination von freiwilligen Verfahren, Instrumenten und Mechanismen zur Erfüllung der Sorgfaltspflichten, die von Regierungen, Industrieverbänden, interessierten Organisationen, einschließlich Organisationen der Zivilgesellschaft, oder Gruppierungen bzw. Kombinationen davon, an denen sich Unternehmen beteiligen können, um die Erfüllung der Sorgfaltspflichten zu unterstützen, entwickelt und überwacht werden;
+k)
+„Bevollmächtigter“ eine in der Union ansässige oder niedergelassene natürliche oder juristische Person, die von einem Unternehmen im Sinne von Buchstabe a Ziffer ii beauftragt ist, in Bezug auf die Erfüllung der aus dieser Richtlinie resultierenden Verpflichtungen dieses Unternehmens in dessen Namen zu handeln;
+l)
+„schwerwiegende negative Auswirkungen“ negative Auswirkungen, die aufgrund ihrer Art, wie etwa Auswirkungen, die das Leben, die Gesundheit oder die Freiheit von Menschen schädigen, oder aufgrund ihrer Größe, ihrer Tragweite oder ihres irreversiblen Charakters unter Berücksichtigung ihrer Schwere, einschließlich der Anzahl von Personen, die betroffen sind oder sein können, des Ausmaßes, in dem die Umwelt geschädigt oder anderweitig beeinträchtigt wird oder werden kann, ihrer Unumkehrbarkeit und der Grenzen der Möglichkeiten, die betroffenen Personen oder die Umwelt innerhalb eines angemessenen Zeitraums wieder in eine Situation oder einen Zustand zu versetzen, die der Situation bzw. der dem Zustand vor den Auswirkungen entspricht, besonders gravierend sind;
+m)
+„Nettoumsatz“
+i)
+die „Nettoumsatzerlöse“ im Sinne von Artikel 2 Nummer 5 der Richtlinie 2013/34/EU oder
+ii)
+Umsatzerlöse gemäß der Definition durch die bzw. im Sinne der Rechnungslegungsgrundsätze, auf deren Grundlage die Abschlüsse des Unternehmens erstellt werden, wenn das Unternehmen auf der Grundlage der Verordnung (EG) Nr. 1606/2002 des Europäischen Parlaments und des Rates (
+17
+) angenommene internationale Rechnungslegungsstandards anwendet oder ein Unternehmen im Sinne von Buchstabe a Ziffer ii ist;
+n)
+„Interessenträger“ die Beschäftigten des Unternehmens, die Beschäftigten seiner Tochterunternehmen und seiner Geschäftspartner sowie ihre Gewerkschaften und Arbeitnehmervertreter und Einzelpersonen oder Gemeinschaften, deren Rechte oder Interessen durch die Produkte, Dienstleistungen und Geschäftstätigkeiten des Unternehmens, seiner Tochterunternehmen und seiner Geschäftspartner direkt beeinträchtigt werden oder beeinträchtigt werden könnten, sowie die rechtmäßigen Vertreter dieser Einzelpersonen oder Gemeinschaften;
+o)
+„geeignete Maßnahmen“ Maßnahmen, mit denen die Ziele der Sorgfaltspflicht erreicht werden können, indem die negativen Auswirkungen in einer Weise angegangen werden, die angemessen ist und dem Schweregrad und der Wahrscheinlichkeit der negativen Auswirkungen entspricht, und die dem Unternehmen nach vernünftigem Ermessen zur Verfügung stehen, wobei den Umständen des Einzelfalls, einschließlich der Art und des Umfangs der negativen Auswirkungen und relevanten Risikofaktoren, Rechnung getragen wird;
+p)
+„Geschäftsbeziehung“ die Beziehung eines Unternehmens zu einem Geschäftspartner;
+q)
+„Muttergesellschaft“ ein Unternehmen, das eines oder mehrere Tochterunternehmen kontrolliert;
+r)
+„oberste Muttergesellschaft“ eine Muttergesellschaft, die gemäß den in Artikel 22 Absätze 1 bis 5 der Richtlinie 2013/34/EU genannten Kriterien direkt oder indirekt eines oder mehrere Tochterunternehmen kontrolliert und nicht von einem anderen Unternehmen kontrolliert wird;
+s)
+„Unternehmensgruppe“ oder „Gruppe“ eine Muttergesellschaft und alle ihre Tochterunternehmen;
+t)
+„Abhilfe“ die vollständige oder weitestmögliche Wiederherstellung der Situation oder des Zustands, in der/dem sich die betroffene Person/die betroffenen Personen, die Gemeinschaften oder die Umwelt ohne eingetretene tatsächliche negative Auswirkungen befunden hätten, und die bzw. der in einem angemessenen Verhältnis zur Beteiligung des Unternehmens an den negativen Auswirkungen stehen muss, einschließlich einer finanziellen oder nichtfinanziellen Entschädigung, die das Unternehmen einer oder mehreren von den tatsächlichen negativen Auswirkungen betroffenen Personen bereitstellt, und soweit zutreffend die Erstattung jeglicher den Behörden durch die notwendigen Abhilfemaßnahmen entstandenen Kosten;
+u)
+„Risikofaktoren“ Tatsachen, Situationen oder Umstände, die den Schweregrad und die Wahrscheinlichkeit nachteiliger Auswirkungen betreffen, darunter Tatsachen, Situationen oder Umstände, auf folgenden Ebenen: auf der Ebene des Geschäftspartners, etwa ob der Geschäftspartner nicht unter die vorliegende Richtlinie oder andere vergleichbare verpflichtende Rechtsakte zu Sorgfaltspflichten im Hinblick auf Nachhaltigkeit fällt; auf der Ebene der Geographie und des Zusammenhangs, wie etwa das Niveau der Strafverfolgung in Bezug auf die Art der negativen Auswirkungen; sowie auf der Ebene der Branche, der Geschäftstätigkeiten oder der Produkte und Dienstleistungen;
+v)
+„Schweregrad negativer Auswirkungen“ das Ausmaß, die Tragweite oder den irreversiblen Charakter negativer Auswirkungen unter Berücksichtigung der Schwere negativer Auswirkungen, einschließlich der Anzahl der Personen, die betroffen sind oder betroffen sein können, des Ausmaßes, in dem die Umwelt geschädigt oder anderweitig beeinträchtigt wird oder werden kann, der Unumkehrbarkeit der Auswirkungen und der Grenzen der Möglichkeiten, die betroffenen Personen oder die Umwelt innerhalb eines angemessenen Zeitraums in eine Situation oder einen Zustand zu versetzen, die bzw. der der Situation oder dem Zustand vor der Auswirkung entspricht.
+(2)
+Der Kommission wird die Befugnis übertragen, gemäß Artikel 34 delegierte Rechtsakte zu erlassen, um den Anhang der vorliegenden Richtlinie dahin gehend zu ändern,
+a)
+dass Bezugnahmen auf Artikel von im Anhang dieser Richtlinie aufgeführten internationalen Instrumenten aufgenommen werden, die von allen Mitgliedstaaten ratifiziert wurden und in den Anwendungsbereich eines spezifischen Rechts, Verbots oder einer spezifischen Verpflichtung im Zusammenhang mit dem Schutz der Menschenrechte, der Grundfreiheiten und der Umwelt fallen;
+b)
+dass erforderlichenfalls Bezugnahmen auf im Anhang dieser Richtlinie aufgeführte internationale Instrumente im Hinblick auf ihre Änderung, Verdrängung oder Aufhebung geändert werden;
+c)
+entsprechend den Entwicklungen in den einschlägigen internationalen Foren in Bezug auf die in Teil 1 Abschnitt 2 des Anhangs dieser Richtlinie aufgeführten Instrumente:
+i)
+dass Bezugnahmen auf die aufgeführten Instrumente durch Bezugnahmen auf neue Instrumente, die denselben Gegenstand abdecken und von allen Mitgliedstaaten ratifiziert wurden, ersetzt werden oder
+ii)
+dass Bezugnahmen auf neue Instrumente, die denselben Gegenstand wie die aufgeführten und von allen Mitgliedstaaten ratifizierten Instrumente abdecken, hinzugefügt werden.
+Artikel 4
+Grad der Harmonisierung
+(1)
+Unbeschadet des Artikels 1 Absätze 2 und 3 erlassen die Mitgliedstaaten in ihrem nationalen Recht auf dem unter diese Richtlinie fallenden Gebiet keine von den Artikeln 6, 8 und 9, Artikel 10 Absätze 1 bis 5, Artikel 11 Absätze 1 bis 6 und den Artikeln 14 bis 16 abweichenden Bestimmungen zur Festlegung von Sorgfaltspflichten in den Bereichen Menschenrechte und Umweltschutz.
+(2)
+Ungeachtet des Absatzes 1 werden die Mitgliedstaaten durch die vorliegende Richtlinie nicht daran gehindert, in ihrem nationalen Recht strengere Bestimmungen einzuführen, die von den in anderen Bestimmungen als den Artikeln 6, 8 und 9, Artikel 10 Absätze 1 bis 5, Artikel 11 Absätze 1 bis 6 und den Artikeln 14 bis 16 festgelegten Bestimmungen abweichen, oder Bestimmungen einzuführen, die hinsichtlich ihres Ziels oder des abgedeckten Bereichs spezifischer sind, auch indem sie spezifische Produkte, Dienstleistungen oder Situationen regeln, um ein anderes Niveau des Schutzes der Menschenrechte, Beschäftigungs- und sozialen Rechte, des Umwelt- oder des Klimaschutzes zu erreichen.
+Artikel 5
+Sorgfaltspflicht
+(1)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen die in den Artikeln 7 bis 16 festgelegte risikobasierte Sorgfaltspflicht in den Bereichen Menschenrechte und Umwelt („Sorgfaltspflicht“) durch folgende Maßnahmen erfüllen:
+a)
+Einbeziehung der Sorgfaltspflicht in ihre Unternehmenspolitik und Risikomanagementsysteme nach Artikel 7;
+b)
+Ermittlung und Bewertung tatsächlicher oder potenzieller negativer Auswirkungen nach Artikel 8 und erforderlichenfalls Priorisierung tatsächlicher oder potenzieller negativer Auswirkungen nach Artikel 9;
+c)
+Verhinderung und Minderung potenzieller negativer Auswirkungen, Abstellung tatsächlicher negativer Auswirkungen und Minimierung ihres Ausmaßes nach den Artikeln 10 und 11;
+d)
+Leistung von Abhilfe für tatsächliche negative Auswirkungen nach Artikel 12;
+e)
+sinnvolle Einbeziehung von Interessenträgern nach Artikel 13;
+f)
+Einrichtung und Aufrechterhaltung eines Meldemechanismus und Beschwerdeverfahrens nach Artikel 14;
+g)
+Überwachung der Wirksamkeit ihrer Strategien und Maßnahmen zur Erfüllung der Sorgfaltspflicht nach Artikel 15;
+h)
+öffentliche Kommunikation über die Sorgfaltspflicht nach Artikel 16.
+(2)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen zum Zwecke der Sorgfaltspflicht berechtigt sind, Ressourcen und Informationen innerhalb ihrer jeweiligen Unternehmensgruppen sowie mit anderen juristischen Personen auszutauschen.
+(3)
+Die Mitgliedstaaten stellen sicher, dass Geschäftspartner nicht verpflichtet sind, einem Unternehmen, das den sich aus der vorliegenden Richtlinie ergebenden Verpflichtungen nachkommt, Informationen offenzulegen, bei denen es sich um ein Geschäftsgeheimnis im Sinne von Artikel 2 Nummer 1 der Richtlinie (EU) 2016/943 handelt, unbeschadet der Offenlegung der Identität der direkten oder indirekten Geschäftspartner oder wesentlicher Informationen, die zur Ermittlung tatsächlicher oder potenzieller negativer Auswirkungen notwendig sind, wenn diese Informationen erforderlich und mit Blick auf die Einhaltung der Sorgfaltspflichten des Unternehmens hinreichend begründet sind. Dies lässt die Möglichkeit der Geschäftspartner unberührt, ihre Geschäftsgeheimnisse durch die in der Richtlinie (EU) 2016/943 festgelegten Mechanismen zu schützen. Geschäftspartner können nicht dazu verpflichtet werden, Verschlusssachen oder andere Informationen offenzulegen, durch deren Offenlegung wesentliche Sicherheitsinteressen eines Staates gefährdet würden.
+(4)
+Die Mitgliedstaaten schreiben den Unternehmen vor, die Unterlagen über die Maßnahmen, die sie zur Erfüllung ihrer Sorgfaltspflichten ergriffen haben, einschließlich einschlägiger Belege, zum Nachweis der Einhaltung der Sorgfaltspflichten mindestens fünf Jahre lang ab dem Zeitpunkt aufzubewahren, zu dem diese Unterlagen vorgelegt oder eingeholt wurden.
+Ist bei Ablauf der in Unterabsatz 1 genannten Aufbewahrungsfrist ein Gerichts- oder Verwaltungsverfahren nach der vorliegenden Richtlinie anhängig, so verlängert sich die Aufbewahrungsfrist bis zum Abschluss der Angelegenheit.
+Artikel 6
+Unterstützung auf Gruppenebene bei der Erfüllung der Sorgfaltspflicht
+(1)
+Die Mitgliedstaaten stellen sicher, dass Muttergesellschaften, die in den Anwendungsbereich der vorliegenden Richtlinie fallen, die Möglichkeit haben, den in den Artikeln 7 bis 16 genannten Verpflichtungen im Namen von Unternehmen nachzukommen, bei denen es sich um Tochterunternehmen dieser Muttergesellschaften handelt und die in den Anwendungsbereich der vorliegenden Richtlinie fallen, sofern auf diese Weise eine wirksame Einhaltung sichergestellt wird. Dies gilt unbeschadet der Tatsache, dass die Tochterunternehmen der Ausübung der Befugnisse der Aufsichtsbehörde nach Artikel 25 und der zivilrechtlichen Haftung nach Artikel 29 unterliegen.
+(2)
+Für die Erfüllung der in den Artikeln 7 bis 16 festgelegten Sorgfaltspflichten durch eine Muttergesellschaft gemäß Absatz 1 gelten alle folgenden Voraussetzungen:
+a)
+Das Tochterunternehmen und die Muttergesellschaft stellen einander alle erforderlichen Informationen zur Verfügung und arbeiten zusammen, um die sich aus der vorliegenden Richtlinie ergebenden Verpflichtungen zu erfüllen;
+b)
+das Tochterunternehmen hält sich an die entsprechend angepasste Strategie seiner Muttergesellschaft zur Erfüllung der Sorgfaltspflicht, damit die in Artikel 7 Absatz 1 festgelegten Verpflichtungen in Bezug auf das Tochterunternehmen erfüllt werden;
+c)
+das Tochterunternehmen nimmt die Sorgfaltspflicht im Einklang mit Artikel 7 in alle Bereiche seiner Unternehmenspolitik und Risikomanagementsysteme auf, wobei klar beschrieben wird, welche Verpflichtungen die Muttergesellschaft erfüllen muss, und teilt dies erforderlichenfalls den betroffenen Interessenträgern mit;
+d)
+das Tochterunternehmen ergreift erforderlichenfalls weiterhin geeignete Maßnahmen gemäß den Artikeln 10 und 11 und erfüllt weiterhin seine Verpflichtungen gemäß den Artikeln 12 und 13;
+e)
+erforderlichenfalls holt das Tochterunternehmen vertragliche Zusicherungen von einem direkten Geschäftspartner gemäß Artikel 10 Absatz 2 Buchstabe b oder Artikel 11 Absatz 3 Buchstabe c bzw. von einem indirekten Geschäftspartner gemäß Artikel 10 Absatz 4 oder Artikel 11 Absatz 5 ein und setzt die Geschäftsbeziehung gemäß Artikel 10 Absatz 6 oder Artikel 11 Absatz 7 aus.
+—————
+Artikel 7
+Einbeziehung der Sorgfaltspflicht in die Unternehmenspolitik und die Risikomanagementsysteme des Unternehmens
+(1)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen die Sorgfaltspflicht in alle einschlägigen Bereiche ihrer Unternehmenspolitik und Risikomanagementsysteme einbeziehen und über eine Strategie zur Erfüllung der Sorgfaltspflicht verfügen, mit der eine risikobasierte Sorgfaltspflicht sichergestellt wird.
+(2)
+Die in Absatz 1 genannte Strategie zur Erfüllung der Sorgfaltspflicht wird nach vorheriger Konsultation der Beschäftigten des Unternehmens und ihrer Vertreter ausgearbeitet und umfasst alle folgenden Elemente:
+a)
+eine Beschreibung des Ansatzes, den das Unternehmen — auch langfristig — hinsichtlich der Sorgfaltspflicht verfolgt,
+b)
+einen Verhaltenskodex, in dem die Regeln und Grundsätze beschrieben werden, die im gesamten Unternehmen und seinen Tochterunternehmen sowie seinen direkten oder indirekten Geschäftspartnern gemäß Artikel 10 Absatz 2 Buchstabe b, Artikel 10 Absatz 4, Artikel 11 Absatz 3 Buchstabe c oder Artikel 11 Absatz 5 einzuhalten sind, und
+c)
+eine Beschreibung der Verfahren zur Einbeziehung der Sorgfaltspflicht in alle einschlägigen Bereiche der Unternehmenspolitik und zur Umsetzung der Sorgfaltspflicht, einschließlich der Maßnahmen zur Überprüfung der Einhaltung des in Buchstabe b genannten Verhaltenskodexes und zur Ausweitung der Anwendung dieses Kodexes auf Geschäftspartner.
+(3)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen ihre Strategien zur Erfüllung der Sorgfaltspflicht unverzüglich aktualisieren, sobald eine wesentliche Änderung eintritt, und diese Strategien mindestens alle 24 Monate überprüfen und erforderlichenfalls aktualisieren.
+Zu den in Unterabsatz 1 genannten Zwecken berücksichtigen die Unternehmen die bereits gemäß Artikel 8 ermittelten negativen Auswirkungen sowie die geeigneten Maßnahmen, die gemäß den Artikeln 10 und 11 ergriffen wurden, um diese negativen Auswirkungen anzugehen, und die Ergebnisse der gemäß Artikel 15 durchgeführten Bewertungen.
+Artikel 8
+Ermittlung und Bewertung tatsächlicher und potenzieller negativer Auswirkungen
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen geeignete Maßnahmen ergreifen, um gemäß dem vorliegenden Artikel tatsächliche und potenzielle negative Auswirkungen zu ermitteln und zu bewerten, die sich aus ihrer eigenen Geschäftstätigkeit und der ihrer Tochterunternehmen und — sofern sie mit ihren Aktivitätsketten in Verbindung stehen — der ihrer Geschäftspartner ergeben.
+(2)
+Im Rahmen der in Absatz 1 dargelegten Verpflichtung ergreifen die Unternehmen — unter Berücksichtigung relevanter Risikofaktoren, darunter Tatsachen, Situationen oder Umstände auf folgenden Ebenen: auf der Ebene des Geschäftspartners, etwa ob der Geschäftspartner nicht unter die vorliegende Richtlinie oder andere vergleichbare verpflichtende Rechtsakte zu Sorgfaltspflichten im Hinblick auf Nachhaltigkeit fällt; auf der Ebene der Geographie, wie etwa das Niveau der Strafverfolgung in Bezug auf die Art der negativen Auswirkungen; sowie auf der Ebene der Branche, der Geschäftstätigkeiten oder der Produkte und Dienstleistungen — geeignete Maßnahmen, um
+a)
+eine Scoping-Untersuchung ausschließlich auf der Grundlage von nach vernünftigem Ermessen verfügbaren durchzuführen, um allgemeine Bereiche in ihrer eigenen Geschäftstätigkeit, der Geschäftstätigkeit ihrer Tochterunternehmen und, sofern sie mit ihren Aktivitätsketten in Verbindung stehen, der Geschäftstätigkeit ihrer Geschäftspartner zu ermitteln, in denen negative Auswirkungen am wahrscheinlichsten auftreten und am schwerwiegendsten sind;
+b)
+auf der Grundlage der Ergebnisse der unter Buchstabe a genannten Scoping-Untersuchung eine eingehende Bewertung in den Bereichen durchzuführen, in denen die negativen Auswirkungen als am wahrscheinlichsten und am schwerwiegendsten eingestuft wurden.
+(2a)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen für die Zwecke der eingehenden Bewertung gemäß Absatz 2 Buchstabe b:
+a)
+nur dann Informationen von Geschäftspartnern anfordern können, wenn diese Informationen erforderlich sind, und im Falle von Geschäftspartnern mit weniger als 5 000 Beschäftigten nur dann, wenn die Informationen nach vernünftigem Ermessen nicht auf andere Weise erlangt werden können;
+b)
+in Fällen, in denen die erforderlichen Informationen von verschiedenen Geschäftspartnern eingeholt werden können, die Informationen, sofern angemessen, vorrangig direkt von dem Geschäftspartner oder den Geschäftspartnern anfordern, bei dem bzw. denen die negativen Auswirkungen am wahrscheinlichsten auftreten;
+c)
+in Fällen, in denen negative Auswirkungen in mehreren Bereichen als gleichermaßen wahrscheinlich oder gleichermaßen schwerwiegend eingestuft werden, vorrangig solche Bereiche bewerten dürfen, an denen direkte Geschäftspartner beteiligt sind.
+(3)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen für die Zwecke der Ermittlung und Bewertung der in Absatz 1 des vorliegenden Artikels genannten negativen Auswirkungen, sofern erforderlich auf der Grundlage quantitativer und qualitativer Informationen, berechtigt sind, auf angemessene Ressourcen zurückzugreifen, einschließlich unabhängiger Berichte, digitaler Lösungen, Industrieinitiativen bzw. Multi-Stakeholder-Initiativen sowie Informationen, die im Rahmen des Meldemechanismus und des Beschwerdeverfahrens nach Artikel 14 gesammelt werden.
+—————
+Artikel 9
+Priorisierung der ermittelten tatsächlichen und potenziellen negativen Auswirkungen
+(1)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen zur Erfüllung der in Artikel 10 oder 11 festgelegten Verpflichtungen die gemäß Artikel 8 ermittelten negativen Auswirkungen priorisieren, wenn es nicht möglich ist, alle ermittelten negativen Auswirkungen gleichzeitig und in vollem Umfang zu verhindern, zu mindern, abzustellen oder zu minimieren.
+(2)
+Die in Absatz 1 genannte Priorisierung erfolgt auf der Grundlage ihrer Schwere und Wahrscheinlichkeit.
+(3)
+Sobald die schwerwiegendsten und wahrscheinlichsten negativen Auswirkungen gemäß den Artikeln 10 und 11 innerhalb einer angemessenen Frist angegangen wurden, muss das Unternehmen die weniger schwerwiegenden und weniger wahrscheinlichen negativen Auswirkungen angehen.
+(4)
+Werden Entscheidungen zur Festlegung von Prioritäten gemäß diesem Artikel getroffen, so führt die bloße Tatsache, dass weniger gravierende negative Auswirkungen nicht angegangen wurden, nicht dazu, dass gegen das betreffende Unternehmen Sanktionen gemäß Artikel 27 verhängt werden.
+Artikel 10
+Verhinderung potenzieller negativer Auswirkungen
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen geeignete Maßnahmen ergreifen, um potenzielle negative Auswirkungen, die nach Artikel 8 ermittelt wurden oder hätten ermittelt werden müssen, im Einklang mit Artikel 9 und dem vorliegenden Artikel zu verhindern oder, falls sie nicht oder nicht unmittelbar verhindert werden können, angemessen zu mindern.
+Bei der Festlegung der in Unterabsatz 1 genannten geeigneten Maßnahmen wird Folgendes gebührend berücksichtigt:
+a)
+ob die potenziellen negativen Auswirkungen lediglich vom Unternehmen verursacht werden können, ob sie vom Unternehmen gemeinsam mit einem Tochterunternehmen oder einem Geschäftspartner durch Handlungen oder Unterlassungen verursacht werden können oder ob sie lediglich von einem Geschäftspartner des Unternehmens in der Aktivitätskette verursacht werden können;
+b)
+ob die potenziellen negativen Auswirkungen im Zuge der Geschäftstätigkeit eines Tochterunternehmens, eines direkten Geschäftspartners oder eines indirekten Geschäftspartners eintreten können; und
+c)
+ob das Unternehmen in der Lage ist, Einfluss auf den Geschäftspartner zu nehmen, der die potenziellen negativen Auswirkungen allein oder gemeinsam mit anderen verursachen kann.
+(2)
+Die Unternehmen sind verpflichtet, erforderlichenfalls die folgenden geeigneten Maßnahmen zu ergreifen:
+a)
+unverzügliche Entwicklung und Umsetzung eines Präventionsaktionsplans mit angemessenen und klar festgelegten Zeitplänen für die Umsetzung geeigneter Maßnahmen und mit qualitativen wie quantitativen Indikatoren für die Messung der Verbesserung, falls dies aufgrund der Art oder Komplexität der für die Verhinderung erforderlichen Maßnahmen notwendig ist; die Unternehmen können ihre Aktionspläne in Zusammenarbeit mit Industrieinitiativen bzw. Multi-Stakeholder-Initiativen entwickeln; der Präventionsaktionsplan wird an die Geschäftstätigkeit und die Aktivitätskette der Unternehmen angepasst;
+b)
+Einholung vertraglicher Zusicherungen eines direkten Geschäftspartners, dass er die Einhaltung des Verhaltenskodexes des Unternehmens und erforderlichenfalls eines Präventionsaktionsplans sicherstellt, auch durch Einholung entsprechender vertraglicher Zusicherungen von dessen Partnern, soweit deren Tätigkeiten Teil der Aktivitätskette des Unternehmens sind; werden solche vertraglichen Zusicherungen gemacht, so findet Absatz 5 Anwendung;
+c)
+Tätigung der erforderlichen finanziellen oder nichtfinanziellen Investitionen bzw. Vornahme der erforderlichen Anpassungen oder Verbesserungen, etwa bei den Einrichtungen, Produktionsprozessen oder anderen operativen Prozessen und bei der Infrastruktur;
+d)
+Vornahme der erforderlichen Anpassungen oder Verbesserungen des eigenen Geschäftsplans, der Gesamtstrategien und Geschäftstätigkeit des Unternehmens, einschließlich der Beschaffungs-, Entwurfs- und Vertriebspraxis;
+e)
+Leistung gezielter und angemessener Unterstützung für ein KMU, das ein Geschäftspartner des Unternehmens ist, indem unter anderem der Zugang zu Kapazitätsaufbau, Schulungen oder die Modernisierung von Managementsystemen bereitgestellt bzw. ermöglicht werden, sofern dies angesichts der Ressourcen, des Wissens und der Beschränkungen des KMU erforderlich ist, und indem gezielte und angemessene finanzielle Unterstützung geleistet wird, beispielsweise durch direkte Finanzierung, zinsgünstige Darlehen, Garantien für die fortgesetzte Beschaffung oder Unterstützung bei der Sicherstellung von Finanzierung, sofern durch die Einhaltung des Verhaltenskodexes oder des Präventionsaktionsplans die Tragfähigkeit des KMU gefährdet würde;
+f)
+Zusammenarbeit mit anderen Unternehmen im Einklang mit dem Unionsrecht, einschließlich des Wettbewerbsrechts, auch um erforderlichenfalls die Fähigkeit des Unternehmens zu verbessern, die negativen Auswirkungen zu verhindern oder zu mindern, insbesondere wenn keine andere Maßnahme geeignet oder wirksam ist.
+(3)
+Unternehmen können erforderlichenfalls neben den in Absatz 2 aufgeführten Maßnahmen zusätzliche geeignete Maßnahmen ergreifen, etwa die Verständigung mit einem Geschäftspartner hinsichtlich der Erwartungen des Unternehmens in Bezug auf die Verhinderung und Minderung der potenziellen negativen Auswirkungen oder die Bereitstellung oder Ermöglichung des Zugangs zu Kapazitätsaufbau, Beratung, administrativer und finanzieller Unterstützung, etwa Darlehen oder Finanzierung, wobei die Ressourcen, das Wissen und die Beschränkungen des Geschäftspartners zu berücksichtigen sind.
+(4)
+Im Hinblick auf potenzielle negative Auswirkungen, die durch die in Absatz 2 aufgeführten geeigneten Maßnahmen nicht verhindert oder angemessen gemindert werden konnten, kann das Unternehmen vertragliche Zusicherungen von einem indirekten Geschäftspartner einholen, um die Einhaltung des Verhaltenskodexes des Unternehmens oder eines Präventionsaktionsplans zu erreichen. Werden solche vertraglichen Zusicherungen gemacht, so findet Absatz 5 Anwendung;
+(5)
+Die in Absatz 2 Buchstabe b und in Absatz 4 genannten vertraglichen Zusicherungen müssen von geeigneten Maßnahmen zur Überprüfung der Einhaltung flankiert werden. Zur Überprüfung der Einhaltung kann das Unternehmen eine Überprüfung durch unabhängige Dritte, einschließlich im Rahmen von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen, in Anspruch nehmen.
+Erteilt ein KMU vertragliche Zusicherungen oder wird ein Vertrag mit einem KMU geschlossen, so müssen die angewandten Bedingungen fair, angemessen und diskriminierungsfrei sein. Das Unternehmen muss ferner bewerten, ob die von einem KMU erteilten vertraglichen Zusicherungen von in Absatz 2 Buchstabe e genannten geeigneten Maßnahmen für KMU begleitet werden sollten. Werden Maßnahmen zur Überprüfung der Einhaltung in Bezug auf KMU durchgeführt, so trägt das Unternehmen die Kosten für die Überprüfung durch unabhängige Dritte. Wenn das KMU um Übernahme zumindest eines Teils der Kosten der Überprüfung durch unabhängige Dritte ersucht oder wenn das Unternehmen dem zustimmt, kann das KMU anderen Unternehmen die Ergebnisse einer solchen Überprüfung weitergeben.
+(6)
+Im Hinblick auf die in Absatz 1 genannten potenziellen negativen Auswirkungen, die durch in den Absätzen 2, 4 und 5 festgelegte Maßnahmen nicht verhindert oder angemessen gemindert werden konnten, geht das Unternehmen — als letztes Mittel und bis die negativen Auswirkungen behoben sind — wie folgt vor:
+a)
+Es sieht davon ab, mit einem Geschäftspartner, von dem bzw. von dessen Aktivitätskette die Auswirkungen ausgehen, neue Beziehungen einzugehen oder bestehende Beziehungen auszubauen;
+b)
+es setzt, sofern es nach dem für seine Beziehung zu dem betreffenden Geschäftspartner maßgebenden Recht dazu berechtigt ist, die Geschäftsbeziehung in Bezug auf die betreffenden Tätigkeiten aus, auch im Hinblick auf die Nutzung oder Erhöhung des Drucks seitens des Unternehmens; und
+c)
+es nimmt unverzüglich einen verstärkten Präventionsaktionsplan für die spezifischen negativen Auswirkungen an und setzt ihn um, sofern berechtigterweise davon auszugehen ist, dass diese Bemühungen erfolgreich sein werden.
+Solange vernünftigerweise davon ausgegangen werden kann, dass der verstärkte Präventionsplan erfolgreich sein wird, führt die bloße Fortführung der Zusammenarbeit mit dem Geschäftspartner nicht dazu, dass gegen das betreffende Unternehmen Sanktionen gemäß Artikel 27 verhängt werden oder es gemäß Artikel 29 haftbar gemacht wird.
+Vor der Aussetzung der Geschäftsbeziehung bewertet das Unternehmen, ob vernünftigerweise davon ausgegangen werden kann, dass die durch die Aussetzung verursachten negativen Auswirkungen offensichtlich schwerwiegender ausfallen als die negativen Auswirkungen, die nicht verhindert oder angemessen gemindert werden konnten. Sollte dies der Fall sein, ist das Unternehmen nicht verpflichtet, die Geschäftsbeziehung auszusetzen, und muss in der Lage sein, der zuständigen Aufsichtsbehörde eine hinreichende Begründung für diese Entscheidung vorzulegen.
+Die Mitgliedstaaten stellen sicher, dass die ihrem Recht unterliegenden Verträge im Einklang mit Unterabsatz 1 die Möglichkeit der Aussetzung der Geschäftsbeziehung vorsehen, es sei denn, es handelt sich um Verträge, zu deren Abschluss die Parteien gesetzlich verpflichtet sind.
+Entscheidet das Unternehmen, die Geschäftsbeziehung auszusetzen, so ergreift es Maßnahmen, um die Auswirkungen der Aussetzung zu verhindern, zu mindern oder abzustellen, informiert den betroffenen Geschäftspartner in angemessener Weise und überprüft diese Entscheidung fortlaufend.
+Entscheidet das Unternehmen im Einklang mit dem vorliegenden Artikel, die Geschäftsbeziehung nicht auszusetzen, so überwacht es die potenziellen negativen Auswirkungen und überprüft regelmäßig seine Entscheidung und ob weitere geeignete Maßnahmen zur Verfügung stehen.
+Artikel 11
+Behebung tatsächlicher negativer Auswirkungen
+(1)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen geeignete Maßnahmen ergreifen, um tatsächliche negative Auswirkungen, die nach Artikel 8 ermittelt wurden oder hätten ermittelt werden müssen, im Einklang mit Artikel 9 und dem vorliegenden Artikel abzustellen.
+Bei der Festlegung der in Unterabsatz 1 genannten geeigneten Maßnahmen wird Folgendes gebührend berücksichtigt:
+a)
+ob die tatsächlichen negativen Auswirkungen lediglich vom Unternehmen verursacht werden, ob sie vom Unternehmen gemeinsam mit einem Tochterunternehmen oder einem Geschäftspartner durch Handlungen oder Unterlassungen verursacht werden oder ob sie lediglich von einem Geschäftspartner des Unternehmens in der Aktivitätskette verursacht werden;
+b)
+ob die tatsächlichen negativen Auswirkungen im Zuge der Geschäftstätigkeit eines Tochterunternehmens, eines direkten Geschäftspartners oder eines indirekten Geschäftspartners eingetreten sind, und
+c)
+ob das Unternehmen in der Lage ist, Einfluss auf den Geschäftspartner zu nehmen, der die tatsächlichen negativen Auswirkungen allein oder gemeinsam mit anderen verursacht hat.
+(2)
+Können die negativen Auswirkungen nicht sofort abgestellt werden, so stellen die Mitgliedstaaten sicher, dass die Unternehmen das Ausmaß dieser Auswirkungen minimieren.
+(3)
+Die Unternehmen sind verpflichtet, erforderlichenfalls die folgenden geeigneten Maßnahmen zu ergreifen:
+a)
+Neutralisierung oder Minimierung des Ausmaßes der negativen Auswirkungen; diese Maßnahmen haben in einem angemessenen Verhältnis zum Schweregrad der negativen Auswirkungen und zur Beteiligung des Unternehmens an den negativen Auswirkungen zu erfolgen;
+b)
+unverzügliche Entwicklung und Umsetzung eines Korrekturmaßnahmenplans mit angemessenen und klar festgelegten Zeitplänen für die Umsetzung geeigneter Maßnahmen und qualitativen wie quantitativen Indikatoren für die Messung der Verbesserung, falls dies, weil die negativen Auswirkungen nicht unmittelbar abgestellt werden können, notwendig ist. die Unternehmen können ihre Aktionspläne in Zusammenarbeit mit Industrieinitiativen bzw. Multi-Stakeholder-Initiativen entwickeln; der Korrekturmaßnahmenplan wird an die Geschäftstätigkeit und die Aktivitätskette der Unternehmen angepasst;
+c)
+Einholung vertraglicher Zusicherungen eines direkten Geschäftspartners, dass er die Einhaltung des Verhaltenskodexes des Unternehmens und erforderlichenfalls eines Korrekturmaßnahmenplans sicherstellt, auch durch Einholung entsprechender vertraglicher Zusicherungen von dessen Partnern, soweit deren Tätigkeiten Teil der Aktivitätskette des Unternehmens sind; werden solche vertraglichen Zusicherungen erteilt, so findet Absatz 6 Anwendung;
+d)
+Tätigung der erforderlichen finanziellen oder nichtfinanziellen Investitionen bzw. Vornahme der erforderlichen Anpassungen oder Verbesserungen, etwa bei den Einrichtungen, Produktionsprozessen oder anderen operativen Prozessen und bei der Infrastruktur;
+e)
+Vornahme der erforderlichen Anpassungen oder Verbesserungen des eigenen Geschäftsplans, der Gesamtstrategien und Geschäftstätigkeit des Unternehmens, einschließlich der Beschaffungs-, Entwurfs- und Vertriebspraxis;
+f)
+Leistung gezielter und angemessener Unterstützung für ein KMU, das ein Geschäftspartner des Unternehmens ist, indem unter anderem der Zugang zu Kapazitätsaufbau, Schulungen oder die Modernisierung von Managementsystemen bereitgestellt bzw. ermöglicht werden, sofern dies angesichts der Ressourcen, des Wissens und der Beschränkungen des KMU erforderlich ist, und indem gezielte und angemessene finanzielle Unterstützung geleistet wird, beispielsweise durch direkte Finanzierung, zinsgünstige Darlehen, Garantien für die fortgesetzte Beschaffung oder Unterstützung bei der Sicherstellung von Finanzierung, sofern durch die Einhaltung des Verhaltenskodexes oder des Korrekturmaßnahmenplans die Tragfähigkeit des KMU gefährdet würde;
+g)
+Zusammenarbeit mit anderen Unternehmen im Einklang mit dem Unionsrecht, einschließlich des Wettbewerbsrechts, auch um erforderlichenfalls die Fähigkeit des Unternehmens zu verbessern, die negativen Auswirkungen abzustellen oder ihr Ausmaß zu minimieren, insbesondere wenn keine anderen Maßnahmen geeignet oder wirksam sind;
+h)
+Leistung von Abhilfe nach Artikel 12.
+(4)
+Unternehmen können erforderlichenfalls neben den in Absatz 3 aufgeführten Maßnahmen zusätzliche geeignete Maßnahmen ergreifen, etwa die Verständigung mit einem Geschäftspartner hinsichtlich der Erwartungen des Unternehmens in Bezug auf die Abstellung der tatsächlichen negativen Auswirkungen oder der Minimierung ihres Ausmaßes oder die Bereitstellung oder Ermöglichung des Zugangs zu Kapazitätsaufbau, Beratung, administrativer und finanzieller Unterstützung, etwa Darlehen oder Finanzierung, wobei die Ressourcen, das Wissen und die Beschränkungen des Geschäftspartners zu berücksichtigen sind.
+(5)
+Im Hinblick auf tatsächliche negative Auswirkungen, die durch die in Absatz 3 aufgeführten geeigneten Maßnahmen nicht abgestellt oder in ihrem Ausmaß angemessen minimiert werden konnten, kann das Unternehmen vertragliche Zusicherungen von einem indirekten Geschäftspartner einholen, um die Einhaltung des Verhaltenskodexes des Unternehmens oder eines Korrekturmaßnahmenplans zu erreichen. Werden solche vertraglichen Zusicherungen erteilt, so findet Absatz 6 Anwendung;
+(6)
+Die in Absatz 3 Buchstabe c und in Absatz 5 genannten vertraglichen Zusicherungen müssen von geeigneten Maßnahmen zur Überprüfung der Einhaltung flankiert werden. Zur Überprüfung der Einhaltung kann das Unternehmen eine Überprüfung durch unabhängige Dritte, einschließlich im Rahmen von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen, in Anspruch nehmen.
+Erteilt ein KMU vertragliche Zusicherungen oder wird ein Vertrag mit einem KMU geschlossen, so müssen die angewandten Bedingungen fair, angemessen und diskriminierungsfrei sein. Das Unternehmen muss ferner bewerten, ob die von einem KMU erteilten vertraglichen Zusicherungen von in Absatz 3 Buchstabe f genannten geeigneten Maßnahmen für KMU begleitet werden sollten. Werden Maßnahmen zur Überprüfung der Einhaltung in Bezug auf KMU durchgeführt, so trägt das Unternehmen die Kosten für die Überprüfung durch unabhängige Dritte. Wenn das KMU um Übernahme zumindest eines Teils der Kosten der Überprüfung durch unabhängige Dritte ersucht oder wenn das Unternehmen dem zustimmt, kann das KMU anderen Unternehmen die Ergebnisse einer solchen Überprüfung weitergeben.
+(7)
+Im Hinblick auf die in Absatz 1 genannten tatsächlichen negativen Auswirkungen, die durch in den Absätzen 3, 5 und 6 festgelegte Maßnahmen nicht abgestellt oder in ihrem Ausmaß nicht minimiert werden konnten, geht das Unternehmen — als letztes Mittel und bis die negativen Auswirkungen behoben sind — wie folgt vor:
+a)
+Es sieht davon ab, mit einem Geschäftspartner, von dem bzw. von dessen Aktivitätskette die Auswirkungen ausgehen, neue Beziehungen einzugehen oder bestehende Beziehungen auszubauen;
+b)
+es setzt, sofern es nach dem für seine Beziehung zu dem betreffenden Geschäftspartner maßgebenden Recht dazu berechtigt ist, die Geschäftsbeziehung in Bezug auf die betreffenden Tätigkeiten aus, auch im Hinblick auf die Nutzung oder Erhöhung des Drucks seitens des Unternehmens; und
+c)
+es nimmt unverzüglich einen verstärkten Korrekturmaßnahmenplan für die spezifischen negativen Auswirkungen an und setzt ihn um, sofern nach vernünftigem Ermessen davon auszugehen ist, dass diese Bemühungen erfolgreich sein werden.
+Solange nach vernünftigem Ermessen davon ausgegangen werden kann, dass der verstärkte Korrekturmaßnahmenplan erfolgreich sein wird, führt die bloße Fortführung der Zusammenarbeit mit dem Geschäftspartner nicht dazu, dass gegen das betreffende Unternehmen Sanktionen gemäß Artikel 27 verhängt werden oder es gemäß Artikel 29 haftbar gemacht wird.
+Vor der Aussetzung einer Geschäftsbeziehung bewertet das Unternehmen, ob vernünftigerweise davon ausgegangen werden kann, dass die durch die Aussetzung verursachten negativen Auswirkungen offensichtlich schwerwiegender ausfallen werden als die negativen Auswirkungen, die nicht abgestellt werden konnten oder deren Ausmaß nicht angemessen minimiert werden konnte. Sollte dies der Fall sein, ist das Unternehmen nicht verpflichtet, die Geschäftsbeziehung auszusetzen, und muss in der Lage sein, der zuständigen Aufsichtsbehörde eine hinreichende Begründung für diese Entscheidung vorzulegen.
+Die Mitgliedstaaten stellen sicher, dass die ihrem Recht unterliegenden Verträge im Einklang mit Unterabsatz 1 die Möglichkeit der Aussetzung der Geschäftsbeziehung vorsehen, es sei denn, es handelt sich um Verträge, zu deren Abschluss die Parteien gesetzlich verpflichtet sind.
+Entscheidet das Unternehmen, die Geschäftsbeziehung auszusetzen, so ergreift es Maßnahmen, um die Auswirkungen der Aussetzung zu verhindern, zu mindern oder abzustellen, informiert den betroffenen Geschäftspartner in angemessener Weise und überprüft diese Entscheidung fortlaufend.
+Entscheidet das Unternehmen im Einklang mit dem vorliegenden Artikel, die Geschäftsbeziehung nicht auszusetzen, so überwacht es die tatsächlichen negativen Auswirkungen und überprüft regelmäßig seine Entscheidung und ob weitere geeignete Maßnahmen zur Verfügung stehen.
+Artikel 12
+Abhilfe für tatsächliche negative Auswirkungen
+(1)
+Die Mitgliedstaaten stellen sicher, dass ein Unternehmen Abhilfe leistet, wenn es eine tatsächliche negative Auswirkung allein oder gemeinsam mit anderen verursacht hat.
+(2)
+Werden die tatsächlichen negativen Auswirkungen lediglich vom Geschäftspartner des Unternehmens verursacht, so kann das Unternehmen freiwillig Abhilfe leisten. Das Unternehmen kann auch seine Fähigkeit nutzen, Einfluss auf den Geschäftspartner zu nehmen, der die negativen Auswirkungen verursacht, um so Abhilfe zu schaffen.
+Artikel 13
+Sinnvolle Einbeziehung von Interessenträgern
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen geeignete Maßnahmen ergreifen, um die Interessenträger im Einklang mit dem vorliegenden Artikel wirksam einzubeziehen.
+(2)
+Um die Konsultationen mit Interessenträgern wirksam und transparent zu gestalten, stellen Unternehmen den konsultierten Interessenträgern unbeschadet der Richtlinie (EU) 2016/943 erforderlichenfalls sachdienliche und umfassende Informationen zur Verfügung. Unbeschadet der Richtlinie (EU) 2016/943 ist es den konsultierten Interessenträgern gestattet, ein begründetes Ersuchen um relevante zusätzliche Informationen zu stellen, die das Unternehmen innerhalb einer angemessenen Frist und in einem geeigneten und verständlichen Format zur Verfügung stellt. Lehnt das Unternehmen ein Ersuchen um zusätzliche Informationen ab, so haben die konsultierten Interessenträger Anspruch auf eine schriftliche Begründung für diese Ablehnung.
+(3)
+Die Konsultation relevanter Interessenträger erfolgt in folgenden Schritten im Rahmen des Verfahrens zur Erfüllung der Sorgfaltspflichten:
+a)
+Sammlung der erforderlichen Informationen über tatsächliche oder potenzielle negative Auswirkungen, um negative Auswirkungen gemäß den Artikeln 8 und 9 zu ermitteln, zu bewerten und zu priorisieren;
+b)
+Entwicklung von Präventions- und Korrekturmaßnahmenplänen gemäß Artikel 10 Absatz 2 und Artikel 11 Absatz 3 und Entwicklung verstärkter Präventions- und Korrekturmaßnahmenpläne gemäß Artikel 10 Absatz 6 und Artikel 11 Absatz 7;
+—————
+d)
+Annahme geeigneter Abhilfemaßnahmen für negative Auswirkungen gemäß Artikel 12.
+—————
+(4)
+Ist es nach vernünftigem Ermessen nicht möglich, die Interessenträger wirksam einzubeziehen, soweit dies zur Erfüllung der Anforderungen der vorliegenden Richtlinie erforderlich ist, so konsultieren die Unternehmen zusätzlich Sachverständige, die glaubwürdige Erkenntnisse über tatsächliche oder potenzielle negative Auswirkungen geben können.
+(5)
+Bei der Konsultation von Interessenträgern ermitteln die Unternehmen Hindernisse für ihre Einbeziehung, gehen diese an und stellen sicher, dass die Teilnehmer nicht Opfer von Repressalien oder Revanche sind, unter anderem durch Wahrung der Vertraulichkeit und Anonymität.
+(6)
+Die Mitgliedstaaten stellen sicher, dass es den Unternehmen gestattet ist, die in dem vorliegenden Artikel festgelegten Verpflichtungen erforderlichenfalls im Rahmen von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen zu erfüllen, sofern die Konsultationsverfahren die in dem vorliegenden Artikel festgelegten Anforderungen erfüllen. Der Rückgriff auf Industrieinitiativen bzw. Multi-Stakeholder-Initiativen allein reicht nicht aus, um der Verpflichtung zur Konsultation der Beschäftigten des Unternehmens und ihrer Vertreter nachzukommen.
+(7)
+Die Einbeziehung Beschäftigter und ihrer Vertreter lässt die einschlägigen Rechtsvorschriften der Union und der Mitgliedstaaten im Bereich Beschäftigung und soziale Rechte sowie geltende Tarifverträge unberührt.
+Artikel 14
+Meldemechanismus und Beschwerdeverfahren
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen den in Absatz 2 aufgeführten Personen und Stellen die Möglichkeit einräumen, Beschwerden an die jeweiligen Unternehmen zu richten, wenn diese Personen oder Stellen berechtigte Bedenken hinsichtlich tatsächlicher oder potenzieller negativer Auswirkungen der Geschäftstätigkeit des Unternehmens selbst, der Geschäftstätigkeit seiner Tochterunternehmen oder der Geschäftstätigkeit seiner Geschäftspartner in der Aktivitätskette der Unternehmen haben.
+(2)
+Die Mitgliedstaaten stellen sicher, dass die Beschwerden eingereicht werden können von
+a)
+natürlichen oder juristischen Personen, die betroffen sind oder berechtigten Grund zu der Annahme haben, dass sie von negativen Auswirkungen betroffen sein könnten, sowie den rechtmäßigen Vertretern dieser Personen, die in ihrem Namen handeln, wie etwa Organisationen der Zivilgesellschaft und Menschenrechtsverteidiger,
+b)
+Gewerkschaften und anderen Arbeitnehmervertretern, die in der betreffenden Aktivitätskette tätige natürliche Personen vertreten, und
+c)
+Organisationen der Zivilgesellschaft, die in verwandten Bereichen tätig sind und über Erfahrung in diesen Bereichen verfügen, wenn negative Auswirkungen auf die Umwelt Gegenstand der Beschwerde sind.
+(3)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen ein gerechtes, öffentlich verfügbares, zugängliches, berechenbares und transparentes Verfahren für die Bearbeitung von Beschwerden nach Absatz 1 einrichten, einschließlich eines Verfahrens, wenn das Unternehmen die Beschwerde für unbegründet erachtet, und sie unterrichten die Vertreter und Gewerkschaften der betroffenen Arbeitnehmer über dieses Verfahren. Unternehmen ergreifen die nach vernünftigem Ermessen zur Verfügung stehenden Maßnahmen, um jegliche Form von Repressalien zu verhindern, indem sie im Einklang mit dem nationalen Recht gewährleisten, dass die Identität der Person oder Organisation, die die Beschwerde einreicht, vertraulich behandelt wird. Wenn Informationen weitergegeben werden müssen, hat dies auf eine Weise zu geschehen, die die Sicherheit des Beschwerdeführers nicht gefährdet, auch durch die Nichtoffenlegung seiner Identität.
+Die Mitgliedstaaten stellen sicher, dass bei einer begründeten Beschwerde die negativen Auswirkungen, die Gegenstand der Beschwerde sind, als im Sinne von Artikel 8 ermittelt gelten, und dass das Unternehmen geeignete Maßnahmen nach den Artikeln 10, 11 und 12 ergreift.
+(4)
+Die Mitgliedstaaten stellen sicher, dass Beschwerdeführer berechtigt sind,
+a)
+angemessene Folgemaßnahmen zu der Beschwerde von dem Unternehmen, bei dem sie eine Beschwerde gemäß Absatz 1 eingereicht haben, zu fordern;
+b)
+Vertreter des Unternehmens auf geeigneter Ebene zu treffen, um tatsächliche oder potenzielle schwerwiegende negative Auswirkungen, die Gegenstand der Beschwerde sind, und potenzielle Abhilfemaßnahmen im Einklang mit Artikel 12 zu erörtern;
+c)
+vom Unternehmen die Begründung, warum eine Beschwerde als begründet oder unbegründet erachtet wurde, und — sofern sie als begründet erachtet wurde — Informationen über die Schritte und Maßnahmen, die unternommen wurden oder werden sollen, zu erhalten.
+(5)
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen einen zugänglichen Mechanismus für die Übermittlung von Meldungen durch Personen und Stellen einrichten, wenn Letztere Informationen oder Bedenken hinsichtlich tatsächlicher oder potenzieller negativer Auswirkungen der Geschäftstätigkeit des Unternehmens, der Geschäftstätigkeit seiner Tochterunternehmen und der Geschäftstätigkeit seiner Geschäftspartner in der Aktivitätskette der Unternehmen haben.
+Mit dem Mechanismus wird sichergestellt, dass Meldungen entweder anonym oder vertraulich im Einklang mit nationalem Recht erfolgen können. Unternehmen ergreifen die nach vernünftigem Ermessen zur Verfügung stehenden Maßnahmen, um jegliche Form von Repressalien zu verhindern, indem sie im Einklang mit dem nationalen Recht gewährleisten, dass die Identität der Person oder Stelle, die die Meldung vornimmt, vertraulich behandelt wird. Das Unternehmen kann die Personen oder Stellen, die Meldungen vornehmen, erforderlichenfalls über die ergriffenen oder zu ergreifenden Schritte und Maßnahmen informieren.
+(6)
+Die Mitgliedstaaten stellen sicher, dass Unternehmen die in Absatz 1, Absatz 3 Unterabsatz 1 und Absatz 5 festgelegten Verpflichtungen erfüllen können, indem sie sich an gemeinsamen Beschwerdeverfahren und Meldemechanismen beteiligen, einschließlich solcher, die von Unternehmen über Industrieverbände, Multi-Stakeholder-Initiativen oder globale Rahmenvereinbarungen gemeinsam eingerichtet werden, sofern solche gemeinsamen Verfahren und Mechanismen die in diesem Artikel festgelegten Anforderungen erfüllen.
+(7)
+Die Einreichung einer Mitteilung oder Beschwerde nach dem vorliegenden Artikel ist keine Voraussetzung dafür und schließt nicht aus, dass die sie einreichenden Personen Zugang zu den Verfahren nach den Artikeln 26 und 29 oder zu anderen außergerichtlichen Verfahren haben.
+Artikel 15
+Überwachung
+Die Mitgliedstaaten stellen sicher, dass die Unternehmen regelmäßig Bewertungen ihrer eigenen Geschäftstätigkeit und Maßnahmen sowie jener ihrer Tochterunternehmen und — sofern sie mit den Aktivitätsketten des Unternehmens in Verbindung stehen — jener ihrer Geschäftspartner durchführen, um die Umsetzung zu bewerten und die Angemessenheit und Wirksamkeit der Ermittlung, Verhinderung, Minderung, Abstellung und Minimierung des Ausmaßes der negativen Auswirkungen zu überwachen. Diese Bewertungen stützen sich, sofern angemessen, auf qualitative und quantitative Indikatoren und werden unverzüglich nach Eintreten einer wesentlichen Änderung, mindestens jedoch alle fünf Jahre und immer dann durchgeführt, wenn die begründete Annahme besteht, dass die Maßnahmen nicht mehr ausreichen oder wirken oder dass neue Risiken des Eintretens dieser negativen Auswirkungen entstanden sind oder entstehen können. Sofern angemessen, werden die Strategie zur Erfüllung der Sorgfaltspflichten, die ermittelten negativen Auswirkungen und die daraus abgeleiteten geeigneten Maßnahmen nach Maßgabe der Ergebnisse dieser Bewertungen und unter gebührender Berücksichtigung einschlägiger Informationen von Interessenträgern aktualisiert.
+Artikel 16
+Kommunikation
+(1)
+Unbeschadet der Ausnahme nach Absatz 2 des vorliegenden Artikels stellen die Mitgliedstaaten sicher, dass Unternehmen zu den unter diese Richtlinie fallenden Angelegenheiten Bericht erstatten, indem sie auf ihrer Website jährlich eine Erklärung veröffentlichen. Diese jährliche Erklärung wird wie folgt veröffentlicht:
+a)
+in mindestens einer der Amtssprachen der Union, die im Mitgliedstaat der gemäß Artikel 24 benannten Aufsichtsbehörde verwendet wird, und, sofern es sich bei keiner davon um eine in der internationalen Geschäftswelt gebräuchliche Verkehrssprache handelt, in einer solchen Sprache;
+b)
+innerhalb eines angemessenen Zeitraums, spätestens jedoch 12 Monate nach dem Bilanzstichtag des Geschäftsjahres, auf das sich die Erklärung bezieht, oder im Falle von Unternehmen, die freiwillig gemäß der Richtlinie 2013/34/EU Bericht erstatten, spätestens bis zum Tag der Offenlegung des Jahresabschlusses.
+Im Falle eines Unternehmens, das nach den Rechtsvorschriften eines Drittlandes gegründet wurde, muss die Erklärung auch die Angaben nach Artikel 23 Absatz 2 über den Bevollmächtigten des Unternehmens enthalten.
+(2)
+Absatz 1 des vorliegenden Artikels gilt nicht für Unternehmen, die den Anforderungen an die Nachhaltigkeitsberichterstattung gemäß den Artikeln 19a, 29a oder 40a der Richtlinie 2013/34/EU unterliegen, einschließlich Unternehmen, die gemäß Artikel 19a Absatz 9 oder Artikel 29a Absatz 8 der genannten Richtlinie ausgenommen sind.
+(3)
+Die Kommission nimmt spätestens zum 31. März 2029 delegierte Rechtsakte im Einklang mit Artikel 34 zur Ergänzung dieser Richtlinie an, wobei sie den Inhalt und die Kriterien für die Berichterstattung gemäß Absatz 1 sowie insbesondere festlegt, welche hinreichend detaillierten Angaben zur Beschreibung der Sorgfaltspflichten, zu ermittelten tatsächlichen und potenziellen negativen Auswirkungen und zu den in Bezug auf diese Auswirkungen ergriffenen geeigneten Maßnahmen zu machen sind. Bei der Ausarbeitung dieser delegierten Rechtsakte trägt die Kommission den gemäß den Artikeln 29b und 40b der Richtlinie 2013/34/EU angenommenen Standards für die Nachhaltigkeitsberichterstattung gebührend Rechnung und passt sie gegebenenfalls an sie an.
+Bei der Annahme der in Unterabsatz 1 genannten delegierten Rechtsakte stellt die Kommission sicher, dass es bei den Berichtspflichten für die in Artikel 3 Absatz 1 Buchstabe a Ziffer iii genannten Unternehmen, die Berichtspflichten gemäß Artikel 4 der Verordnung (EU) 2019/2088 unterliegen, nicht zu Überschneidungen kommt, wobei sie die in dieser Richtlinie festgelegten Mindestverpflichtungen in vollem Umfang aufrechterhält.
+Artikel 17
+Zugänglichkeit von Informationen im zentralen europäischen Zugangsportal
+(1)
+Die Mitgliedstaaten stellen ab dem 1. Januar 2031 sicher, dass die Unternehmen die in Artikel 16 Absatz 1 dieser Richtlinie genannte jährliche Erklärung gleichzeitig mit ihrer Veröffentlichung an die in Absatz 3 des vorliegenden Artikels genannte Sammelstelle übermitteln, damit diese Informationen im zentralen europäischen Zugangsportal (European Single Access Point, ESAP), das gemäß der Verordnung (EU) 2023/2859 eingerichtet wird, zugänglich gemacht werden.
+Die Mitgliedstaaten stellen sicher, dass die in der jährlichen Erklärung gemäß Unterabsatz 1 enthaltenen Informationen die folgenden Anforderungen erfüllen:
+a)
+Sie werden in einem datenextrahierbaren Format im Sinne von Artikel 2 Nummer 3 der Verordnung (EU) 2023/2859 oder, sofern nach Unionsrecht oder nationalem Recht vorgeschrieben, in einem maschinenlesbaren Format gemäß Artikel 2 Nummer 4 der genannten Verordnung übermittelt;
+b)
+sie enthalten die folgenden Metadaten:
+i)
+alle Namen des Unternehmens, auf das sich die Informationen beziehen;
+ii)
+die Rechtsträgerkennung des Unternehmens gemäß Artikel 7 Absatz 4 Buchstabe b der Verordnung (EU) 2023/2859;
+iii)
+die Größenklasse des Unternehmens gemäß Artikel 7 Absatz 4 Buchstabe d der Verordnung (EU) 2023/2859;
+iv)
+die Branche bzw. die Branchen der wirtschaftlichen Tätigkeiten des Unternehmens gemäß Artikel 7 Absatz 4 Buchstabe e der Verordnung (EU) 2023/2859;
+v)
+die Art der Informationen gemäß Artikel 7 Absatz 4 Buchstabe c der Verordnung (EU) 2023/2859;
+vi)
+eine Angabe, ob die Informationen personenbezogene Daten enthalten.
+(2)
+Für die Zwecke von Absatz 1 Buchstabe b Ziffer ii stellen die Mitgliedstaaten sicher, dass sich Unternehmen eine Rechtsträgerkennung ausstellen lassen.
+(3)
+Damit die in Absatz 1 dieses Artikels genannten Informationen im ESAP zugänglich gemacht werden, benennen die Mitgliedstaaten bis zum 31. Dezember 2030 mindestens eine Sammelstelle im Sinne von Artikel 2 Nummer 2 der Verordnung (EU) 2023/2859 und teilen dies der Europäischen Wertpapier- und Marktaufsichtsbehörde mit.
+(4)
+Um die effiziente Sammlung und Verwaltung der gemäß Absatz 1 übermittelten Informationen sicherzustellen, wird der Kommission die Befugnis übertragen, Durchführungsmaßnahmen zu erlassen, um Folgendes festzulegen:
+a)
+etwaige sonstige Metadaten, die den Informationen beizufügen sind,
+b)
+die Strukturierung der Daten in den Informationen und
+c)
+für welche Informationen ein maschinenlesbares Format erforderlich und welches maschinenlesbare Format in diesen Fällen zu verwenden ist.
+Artikel 18
+Mustervertragsklauseln
+Um die Unternehmen bei der Einhaltung von Artikel 10 Absatz 2 Buchstabe b und Artikel 11 Absatz 3 Buchstabe c zu unterstützen, nimmt die Kommission in Abstimmung mit den Mitgliedstaaten und Interessenträgern bis zum 26. Juli 2027 Leitlinien zu freiwilligen Mustervertragsklauseln an.
+Artikel 19
+Leitlinien
+(1)
+Die Kommission gibt in Abstimmung mit den Mitgliedstaaten und Interessenträgern, der Agentur der Europäischen Union für Grundrechte, der Europäischen Umweltagentur, der Europäischen Arbeitsbehörde und erforderlichenfalls mit internationalen Organisationen und anderen Gremien, die über Fachwissen im Bereich der Sorgfaltspflicht verfügen, Leitlinien — einschließlich allgemeiner Leitlinien und Leitlinien für bestimmte Branchen oder in Bezug auf spezifische negative Auswirkungen — heraus, um die Unternehmen bei der Erfüllung ihrer Sorgfaltspflichten oder die Behörden der Mitgliedstaaten bei der Bewertung, wie Unternehmen ihre Sorgfaltspflichten erfüllen, in der Praxis zu unterstützen und um die Interessenträger zu unterstützen.
+(2)
+Die nach Absatz 1 herauszugebenden Leitlinien haben Folgendes zu umfassen:
+a)
+Leitlinien und bewährte Verfahren für die Erfüllung der Sorgfaltspflicht im Einklang mit den Verpflichtungen nach den Artikeln 5 bis 16, insbesondere das Ermittlungsverfahren nach Artikel 8, die Priorisierung der Auswirkungen nach Artikel 9, geeignete Maßnahmen zur Anpassung der Beschaffungspraktiken nach Artikel 10 Absatz 2 und Artikel 11 Absatz 3, einen verantwortungsvollen Rückzug nach Artikel 10 Absatz 6 und Artikel 11 Absatz 7, geeignete Abhilfemaßnahmen gemäß Artikel 12, und hinsichtlich der Ermittlung und Einbeziehung von Interessenträgern gemäß Artikel 13, auch über den Meldemechanismus bzw. das Beschwerdeverfahren nach Artikel 14;
+—————
+c)
+sektorspezifische Leitlinien;
+d)
+Leitlinien für die Bewertung von Risikofaktoren auf Unternehmensebene, Risikofaktoren der Geschäftstätigkeiten, geografischen und kontextbezogenen Risikofaktoren, Risikofaktoren der Produkte und Dienstleistungen sowie branchenspezifischen Risikofaktoren, einschließlich der Risikofaktoren im Zusammenhang mit Konflikt- und Hochrisikogebieten;
+e)
+Verweise auf Daten und Informationsquellen, die für die Einhaltung der Verpflichtungen aus der vorliegenden Richtlinie zur Verfügung stehen, sowie auf digitale Instrumente und Technologien, die die Einhaltung erleichtern und unterstützen könnten;
+f)
+Informationen darüber, wie im Einklang mit dem Schutz von Geschäftsgeheimnissen gemäß Artikel 5 Absatz 3 und dem Schutz vor möglichen Repressalien und Revanche gemäß Artikel 13 Absatz 5 Ressourcen und Informationen zwischen Unternehmen und anderen juristischen Personen zum Zwecke der Einhaltung der gemäß der vorliegenden Richtlinie erlassenen nationalen Rechtsvorschriften ausgetauscht werden können;
+g)
+Informationen für Interessenträger und ihre Vertreter darüber, wie sie sich während des gesamten Verfahrens zur Erfüllung der Sorgfaltspflicht einbringen können.
+(3)
+Die in Absatz 2 Buchstaben a, d und e genannten Leitlinien werden bis zum 26. Juli 2027 angenommen. Die in Absatz 2 Buchstaben f und g genannten Leitlinien werden bis zum 26. Juli 2028 angenommen.
+(4)
+Die im vorliegenden Artikel genannten Leitlinien werden in allen Amtssprachen der Union zur Verfügung gestellt. Die Kommission überprüft die Leitlinien regelmäßig und passt sie erforderlichenfalls an.
+Artikel 20
+Begleitmaßnahmen
+(1)
+Die Mitgliedstaaten richten einzeln oder gemeinsam spezielle Websites, Plattformen oder Portale ein und betreiben diese, um Unternehmen, deren Geschäftspartner und Interessenträger zu informieren und zu unterstützen. In diesem Zusammenhang sind KMU, die den Aktivitätsketten von Unternehmen angehören, besonders zu berücksichtigen. Diese Websites, Plattformen oder Portale bieten insbesondere Zugang zu
+a)
+dem Inhalt und den Kriterien für die Berichterstattung, wie sie von der Kommission in den gemäß Artikel 16 Absatz 3 erlassenen delegierten Rechtsakten festgelegt sind,
+b)
+den Leitlinien der Kommission zu freiwilligen Mustervertragsklauseln nach Artikel 18 und den Leitlinien, die sie gemäß Artikel 19 herausgibt,
+c)
+dem zentralen Helpdesk gemäß Artikel 21 und
+d)
+Informationen für Interessenträger und ihre Vertreter darüber, wie sie sich während des gesamten Verfahrens zur Erfüllung der Sorgfaltspflicht einbringen können.
+(2)
+Unbeschadet der Vorschriften für staatliche Beihilfen können die Mitgliedstaaten KMU finanziell unterstützen. Die Mitgliedstaaten können auch Interessenträger unterstützen, um ihnen die Ausübung der in der vorliegenden Richtlinie festgelegten Rechte zu erleichtern.
+(3)
+Die Kommission kann auf der Grundlage bestehender Maßnahmen der Union zur Unterstützung der Sorgfaltspflicht in der Union und in Drittländern die Unterstützungsmaßnahmen der Mitgliedstaaten ergänzen und neue Maßnahmen ausarbeiten, darunter zur Erleichterung von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen, um die Unternehmen bei der Erfüllung ihrer Verpflichtungen zu unterstützen.
+(4)
+Unternehmen können sich unbeschadet der Artikel 25, 26 und 29 an Industrieinitiativen bzw. Multi-Stakeholder-Initiativen beteiligen, um die Erfüllung der Verpflichtungen nach den Artikeln 7 bis 16 zu unterstützen, insofern diese Initiativen geeignet sind, die Erfüllung dieser Verpflichtungen zu unterstützen. Insbesondere können Unternehmen nach Bewertung ihrer Angemessenheit einschlägige Risikoanalysen, die im Rahmen von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen oder von Mitgliedern dieser Initiativen durchgeführt wurden, nutzen oder sich daran beteiligen und über diese Initiativen wirksame angemessene Maßnahmen ergreifen oder sich daran beteiligen. Dabei überwachen die Unternehmen die Wirksamkeit dieser Maßnahmen und ergreifen erforderlichenfalls weiterhin geeignete Maßnahmen, um die Erfüllung ihrer Verpflichtungen sicherzustellen.
+Die Kommission und die Mitgliedstaaten können die Verbreitung von Informationen über solche Initiativen und deren Ergebnis erleichtern. Die Kommission gibt in Zusammenarbeit mit den Mitgliedstaaten Leitlinien zur Festlegung von Eignungskriterien und einer Methode, mit der Unternehmen die Eignung von Industrieinitiativen bzw. Multi-Stakeholder-Initiativen bewerten sollen, heraus.
+(5)
+Unternehmen können unbeschadet der Artikel 25, 26 und 29 Überprüfungen durch unabhängige Dritte über und von Unternehmen in ihrer Aktivitätskette in Anspruch nehmen, um die Erfüllung der Sorgfaltspflichten zu unterstützen, soweit diese Überprüfung geeignet ist, um die Erfüllung der einschlägigen Verpflichtungen zu unterstützen. Die Überprüfung durch unabhängige Dritte kann auch von anderen Unternehmen oder einer Industrieinitiative bzw. Multi-Stakeholder-Initiative durchgeführt werden. Mit der unabhängigen Überprüfung betraute Dritte müssen objektiv und völlig unabhängig vom Unternehmen handeln, frei von jeglichen Interessenkonflikten sein, frei von jedweder direkten oder indirekten äußeren Einflussnahme sein und jede Handlung unterlassen, die mit ihrer Unabhängigkeit unvereinbar ist. Je nach Art der negativen Auswirkungen müssen sie über Erfahrung und Kompetenz in Umwelt- oder Menschenrechtsfragen verfügen, und sie müssen für die Qualität und Zuverlässigkeit ihrer Überprüfung verantwortlich sein.
+Die Kommission gibt in Zusammenarbeit mit den Mitgliedstaaten Leitlinien zur Festlegung von Eignungskriterien und einer Methode, mit der Unternehmen die Eignung von mit der unabhängigen Überprüfung betrauten Dritten bewerten sollen, und Leitlinien für die Überwachung der Richtigkeit, der Wirksamkeit und der Integrität der von Dritten durchgeführten Überprüfung heraus.
+Artikel 21
+Zentraler Helpdesk
+(1)
+Die Kommission richtet einen zentralen Helpdesk ein, über den Unternehmen Informationen, Leitlinien und Unterstützung mit Blick auf die Erfüllung ihrer in dieser Richtlinie festgelegten Verpflichtungen anfordern können.
+(2)
+Die zuständigen nationalen Behörden in jedem Mitgliedstaat arbeiten mit dem zentralen Helpdesk zusammen, um bei der gezielten Anpassung der Informationen und Leitlinien an den jeweiligen nationalen Kontext und bei der Verbreitung dieser Informationen und Leitlinien zu helfen.
+—————
+Artikel 23
+Bevollmächtigter
+(1)
+Die Mitgliedstaaten fordern, dass ein in Artikel 2 Absatz 2 genanntes Unternehmen, das in einem Mitgliedstaat tätig ist, als seinen Bevollmächtigten eine natürliche oder juristische Person benennt, die in einem der Mitgliedstaaten, in dem das Unternehmen tätig ist, niedergelassen oder ansässig ist. Die Benennung ist gültig, wenn sie vom Bevollmächtigten angenommen wird.
+(2)
+Die Mitgliedstaaten fordern, dass der Bevollmächtigte oder das Unternehmen den Namen, die Anschrift, die E-Mail-Adresse und die Telefonnummer des Bevollmächtigten einer Aufsichtsbehörde in dem Mitgliedstaat, in dem der Bevollmächtigte ansässig oder niedergelassen ist, und — sofern es sich um unterschiedliche Mitgliedstaaten handelt — der zuständigen Aufsichtsbehörde gemäß Artikel 24 Absatz 3 meldet. Die Mitgliedstaaten sorgen dafür, dass der Bevollmächtigte verpflichtet ist, einer Aufsichtsbehörde auf Ersuchen eine Abschrift der Benennung in einer Amtssprache eines Mitgliedstaats vorzulegen.
+(3)
+Die Mitgliedstaaten fordern, dass der Bevollmächtigte oder das Unternehmen einer Aufsichtsbehörde des Mitgliedstaats, in dem der Bevollmächtigte niedergelassen oder ansässig ist, und — sofern es sich um unterschiedliche Mitgliedstaaten handelt — der zuständigen Aufsichtsbehörde gemäß Artikel 24 Absatz 3 mitteilt, dass es sich bei dem Unternehmen um ein Unternehmen im Sinne von Artikel 2 Absatz 2 handelt.
+(4)
+Die Mitgliedstaaten fordern, dass jedes Unternehmen seinen Bevollmächtigten ermächtigt, Mitteilungen von den Aufsichtsbehörden in allen Belangen zu empfangen, die für die Einhaltung und Durchsetzung der nationalen Rechtsvorschriften zur Umsetzung dieser Richtlinie notwendig sind. Die Unternehmen sind verpflichtet, ihren Bevollmächtigten mit den erforderlichen Befugnissen und Ressourcen für die Zusammenarbeit mit den Aufsichtsbehörden auszustatten.
+(5)
+Kommt das in Artikel 2 Absatz 2 genannte Unternehmen den im vorliegenden Artikel festgelegten Verpflichtungen nicht nach, so sind alle Mitgliedstaaten, in denen dieses Unternehmen tätig ist, dafür zuständig, die Erfüllung dieser Verpflichtungen im Einklang mit ihrem nationalen Recht durchzusetzen. Ein Mitgliedstaat, der beabsichtigt, die in diesem Artikel festgelegten Verpflichtungen durchzusetzen, teilt dies den Aufsichtsbehörden über das gemäß Artikel 28 eingerichtete europäische Netz der Aufsichtsbehörden mit, damit die Durchsetzung nicht durch andere Mitgliedstaaten erfolgt.
+Artikel 24
+Aufsichtsbehörden
+(1)
+Jeder Mitgliedstaat benennt eine oder mehrere Aufsichtsbehörde(n), die für die Überwachung der Einhaltung der Verpflichtungen aus den nach Artikel 7 bis 16 angenommenen nationalen Rechtsvorschriften zuständig ist.
+(2)
+Für das in Artikel 2 Absatz 1 genannte Unternehmen ist die zuständige Aufsichtsbehörde die Aufsichtsbehörde des Mitgliedstaats, in dem das Unternehmen seinen Sitz hat.
+(3)
+Für das in Artikel 2 Absatz 2 genannte Unternehmen ist die zuständige Aufsichtsbehörde die Aufsichtsbehörde des Mitgliedstaats, in dem das Unternehmen eine Zweigstelle hat. Hat das Unternehmen keine Zweigstelle in einem Mitgliedstaat oder hat es Zweigstellen in verschiedenen Mitgliedstaaten, so ist die zuständige Aufsichtsbehörde die Aufsichtsbehörde des Mitgliedstaats, in dem das Unternehmen in dem Geschäftsjahr vor dem letzten abgeschlossenen Geschäftsjahr, das dem in Artikel 37 genannten Zeitpunkt oder dem Zeitpunkt, zu dem das Unternehmen erstmals die Kriterien nach Artikel 2 Absatz 2 erfüllt, vorausgeht, je nachdem welcher Zeitpunkt der spätere ist, den größten Teil seines Nettoumsatzes in der Union erzielt hat.
+Ein Unternehmen nach Artikel 2 Absatz 2 kann auf der Grundlage einer Änderung der Umstände, die dazu führt, dass der größte Teil des Umsatzes in der Union in einem anderen Mitgliedstaat erzielt wird, einen hinreichend begründeten Antrag auf einen Wechsel der Aufsichtsbehörde, die in Bezug auf dieses Unternehmen für die Regulierung der unter diese Richtlinie fallenden Angelegenheiten zuständig ist, stellen.
+(4)
+Erfüllt ein Mutterunternehmen die sich aus der vorliegenden Richtlinie ergebenden Verpflichtungen gemäß Artikel 6 im Namen seiner Tochterunternehmen, so arbeitet die für die Muttergesellschaft zuständige Aufsichtsbehörde mit der für das Tochterunternehmen zuständigen Aufsichtsbehörde zusammen, die weiterhin dafür zuständig ist, sicherzustellen, dass das Tochterunternehmen der Ausübung der Befugnisse nach Artikel 25 unterliegt. In diesem Zusammenhang erleichtert das nach Artikel 28 eingerichtete europäische Netz der Aufsichtsbehörden die erforderliche Zusammenarbeit, Koordinierung und Leistung von Amtshilfe gemäß Artikel 28.
+(5)
+Benennt ein Mitgliedstaat mehr als eine Aufsichtsbehörde, so stellt er sicher, dass die jeweiligen Zuständigkeiten dieser Aufsichtsbehörden klar geregelt sind und dass sie eng und wirksam zusammenarbeiten.
+(6)
+Die Mitgliedstaaten können die für die Überwachung beaufsichtigter Finanzunternehmen benannten Behörden auch als Aufsichtsbehörden für die Zwecke dieser Richtlinie benennen.
+(7)
+Bis zum 26. Juli 2028 teilen die Mitgliedstaaten der Kommission die Namen und Kontaktdaten der nach diesem Artikel benannten Aufsichtsbehörden sowie deren jeweilige Zuständigkeiten mit, sofern mehrere Aufsichtsbehörden benannt wurden. Sie unterrichten die Kommission über jede diesbezügliche Änderung.
+(8)
+Die Kommission veröffentlicht unter anderem auf ihrer Website ein Verzeichnis der Aufsichtsbehörden und, wenn es in einem Mitgliedstaat mehrere Aufsichtsbehörden gibt, die jeweiligen Zuständigkeiten dieser Behörden im Zusammenhang mit der vorliegenden Richtlinie. Die Kommission aktualisiert das Verzeichnis regelmäßig auf der Grundlage der von den Mitgliedstaaten übermittelten Informationen.
+(9)
+Die Mitgliedstaaten gewährleisten die Unabhängigkeit der Aufsichtsbehörden und sorgen dafür, dass sie und alle Personen, die für sie arbeiten bzw. für sie gearbeitet haben, sowie von ihr beauftragte Wirtschaftsprüfer, Sachverständige und alle anderen von ihr beauftragten Personen, ihre Befugnisse unparteiisch, transparent und unter Wahrung des Berufsgeheimnisses ausüben. Die Mitgliedstaaten gewährleisten, dass die Aufsichtsbehörden rechtlich und funktional unabhängig und frei von jedweder direkten oder indirekten äußeren Einflussnahme sind, einschließlich der in den Anwendungsbereich dieser Richtlinie fallenden Unternehmen oder anderer Marktinteressen, d. h., dass ihr Personal und die für die Leitung zuständigen Personen keinen Interessenkonflikten ausgesetzt sind, dass sie Vertraulichkeitsanforderungen unterliegen und sich jeder Handlung enthalten, die nicht mit ihren Aufgaben vereinbar ist.
+(10)
+Die Mitgliedstaaten stellen sicher, dass die Aufsichtsbehörden jährlich einen Bericht über ihre Tätigkeiten im Rahmen der vorliegenden Richtlinie veröffentlichen und online zugänglich machen.
+Artikel 25
+Befugnisse der Aufsichtsbehörden
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Aufsichtsbehörden über angemessene Befugnisse und Ressourcen verfügen, um die ihnen durch diese Richtlinie übertragenen Aufgaben wahrzunehmen, einschließlich der Befugnis, Unternehmen zu verpflichten, Informationen bereitzustellen und Untersuchungen im Zusammenhang mit der Einhaltung der in den Artikeln 7 bis 16 festgelegten Verpflichtungen durchzuführen.
+(2)
+Eine Aufsichtsbehörde kann auf eigene Initiative oder aufgrund ihr nach Artikel 26 übermittelter begründeter Bedenken eine Untersuchung einleiten, wenn sie der Auffassung ist, dass ihr ausreichend Informationen vorliegen, die auf einen möglichen Verstoß eines Unternehmens gegen die Verpflichtungen aus den nach dieser Richtlinie erlassenen nationalen Rechtsvorschriften hindeuten.
+(3)
+Untersuchungen werden im Einklang mit dem nationalen Recht des Mitgliedstaats, in dem die Untersuchung stattfindet, und nach vorheriger Warnung des Unternehmens durchgeführt, es sei denn, die vorherige Warnung würde die Wirksamkeit der Untersuchung beeinträchtigen. Wenn eine Aufsichtsbehörde im Rahmen ihrer Untersuchung im Hoheitsgebiet eines anderen Mitgliedstaats eine Untersuchung durchführen möchte, so ersucht sie die Aufsichtsbehörde in diesem Mitgliedstaat nach Artikel 28 Absatz 3 um Amtshilfe.
+(4)
+Ermittelt eine Aufsichtsbehörde als Ergebnis der Maßnahmen nach den Absätzen 1 und 2 einen Verstoß gegen die nach dieser Richtlinie erlassenen nationalen Rechtsvorschriften, so gewährt sie dem betreffenden Unternehmen eine angemessene Frist, um Abhilfe zu schaffen, sofern dies möglich ist.
+Im Einklang mit Artikel 27 bzw. 29 schließen Abhilfemaßnahmen die Verhängung von Sanktionen oder das Eintreten der zivilrechtlichen Haftung nicht aus.
+(5)
+Zur Wahrnehmung ihrer Aufgaben verfügen die Aufsichtsbehörden mindestens über die Befugnis
+a)
+das Unternehmen anzuweisen,
+i)
+Verstöße gegen die nach dieser Richtlinie erlassenen nationalen Rechtsvorschriften durch das Ergreifen einer Maßnahme oder das Einstellen des Verhaltens abzustellen,
+ii)
+jegliche Wiederholung des betreffenden Verhaltens zu unterlassen und
+iii)
+gegebenenfalls Abhilfemaßnahmen zu ergreifen, die dem Verstoß angemessen und erforderlich sind, um ihn zu beenden;
+b)
+Sanktionen im Einklang mit Artikel 27 zu verhängen und
+c)
+wenn das unmittelbare Risiko eines schweren und nicht wiedergutzumachenden Schadens besteht, vorläufige Maßnahmen zu verhängen.
+(6)
+Die Aufsichtsbehörden üben die in diesem Artikel genannten Befugnisse im Einklang mit dem nationalen Recht aus, und zwar
+a)
+unmittelbar;
+b)
+in Zusammenarbeit mit anderen Behörden oder
+c)
+durch Antragstellung bei den zuständigen Justizbehörden, wodurch sichergestellt wird, dass Rechtsbehelfe wirksam sind und die gleiche Wirkung wie direkt von Aufsichtsbehörden verhängte Sanktionen haben.
+(7)
+Die Mitgliedstaaten stellen sicher, dass jede natürliche oder juristische Person im Einklang mit dem nationalen Recht das Recht auf einen wirksamen gerichtlichen Rechtsbehelf gegen einen sie betreffenden rechtsverbindlichen Beschluss einer Aufsichtsbehörde hat.
+(8)
+Die Mitgliedstaaten stellen sicher, dass die Aufsichtsbehörden Aufzeichnungen über die in Absatz 1 genannten Untersuchungen führen, in denen insbesondere die Art und das Ergebnis der Untersuchungen festgehalten werden, sowie Aufzeichnungen über etwaige gemäß Absatz 5 ergriffene Durchsetzungsmaßnahmen.
+(9)
+Beschlüsse der Aufsichtsbehörden betreffend die Einhaltung der gemäß dieser Richtlinie erlassenen nationalen Rechtsvorschriften durch ein Unternehmen lassen die zivilrechtliche Haftung des Unternehmens nach Artikel 29 unberührt.
+Artikel 26
+Begründete Bedenken
+(1)
+Die Mitgliedstaaten stellen sicher, dass natürliche und juristische Personen berechtigt sind, über leicht zugängliche Kanäle vor jeder Aufsichtsbehörde begründete Bedenken geltend zu machen, sollten sie anhand objektiver Umstände Grund zu der Annahme haben, dass ein Unternehmen gegen die nach dieser Richtlinie erlassenen nationalen Rechtsvorschriften verstößt.
+(2)
+Die Mitgliedstaaten stellen sicher, dass die Aufsichtsbehörde — in den Fällen, in denen Personen, die begründete Bedenken geltend machen, darum ersuchen — die erforderlichen Maßnahmen zum angemessenen Schutz der Identität dieser Person und zum angemessenen Schutz ihrer personenbezogenen Informationen, deren Offenlegung der betreffenden Person schaden würde, ergreift.
+(3)
+Fallen begründete Bedenken in die Zuständigkeit einer anderen Aufsichtsbehörde, so übermittelt die Behörde, vor der die begründeten Bedenken geltend gemacht wurden, diese der anderen Behörde.
+(4)
+Die Mitgliedstaaten stellen sicher, dass die Aufsichtsbehörden begründete Bedenken innerhalb eines angemessenen Zeitraums prüfen und erforderlichenfalls ihre Befugnisse nach Artikel 25 ausüben.
+(5)
+Die Aufsichtsbehörde informiert die in Absatz 1 genannten Personen so bald als möglich und im Einklang mit den einschlägigen Bestimmungen des nationalen Rechts sowie des Unionsrechts über das Ergebnis der Prüfung dieser begründeten Bedenken und begründet dieses Ergebnis. Die Aufsichtsbehörde informiert ferner die Personen, die solche begründeten Bedenken geltend machen und die im Einklang mit dem nationalen Recht ein berechtigtes Interesse an dieser Angelegenheit haben, über ihre Entscheidung, der Aufforderung zum Tätigwerden stattzugeben oder sie abzulehnen, und legt eine Beschreibung ihrer zukünftigen Schritte und Maßnahmen und praktische Informationen über den Zugang zu verwaltungsbehördlichen und gerichtlichen Überprüfungsverfahren vor.
+(6)
+Die Mitgliedstaaten stellen sicher, dass die Personen, die begründete Bedenken gemäß diesem Artikel geltend machen und die im Einklang mit dem nationalen Recht ein berechtigtes Interesse an dieser Angelegenheit haben, Zugang zu einem Gericht oder einer anderen unabhängigen und unparteiischen öffentlichen Stelle erhalten, die dafür zuständig ist, die verfahrensrechtliche und materielle Rechtmäßigkeit der Entscheidungen, Handlungen oder Unterlassungen der Aufsichtsbehörde zu überprüfen.
+Artikel 27
+Sanktionen
+(1)
+Die Mitgliedstaaten erlassen Vorschriften über Sanktionen, einschließlich Zwangsgeldern, die bei Verstößen gegen die gemäß dieser Richtlinie erlassenen nationalen Rechtsvorschriften zu verhängen sind, und treffen alle für die Anwendung der Sanktionen erforderlichen Maßnahmen. Die vorgesehenen Sanktionen müssen wirksam, verhältnismäßig und abschreckend sein.
+(2)
+Bei der Entscheidung über die Verhängung von Sanktionen und bei der Festlegung ihrer Art und ihrer angemessenen Höhe ist folgenden Aspekten gebührend Rechnung zu tragen:
+a)
+der Art, Schwere und Dauer des Verstoßes und dem Schweregrad der Auswirkungen, die sich aus diesem Verstoß ergeben;
+b)
+etwaigen getätigten Investitionen und einer gemäß den Artikeln 10 und 11 geleisteten gezielten Unterstützung;
+c)
+etwaiger Zusammenarbeit mit anderen Unternehmen, um die betreffenden Auswirkungen anzugehen;
+d)
+gegebenenfalls dem Ausmaß der im Einklang mit Artikel 9 getroffenen Entscheidungen zur Festlegung von Prioritäten;
+e)
+etwaigen einschlägigen früheren Verstößen des Unternehmens gegen die nach dieser Richtlinie erlassenen nationalen Rechtsvorschriften, die in einer bestandskräftigen Entscheidung festgestellt wurden;
+f)
+dem Umfang, in dem das Unternehmen Abhilfemaßnahmen hinsichtlich des betreffenden Gegenstands ergriffen hat;
+g)
+vom Unternehmen aufgrund des Verstoßes erlangten finanziellen Vorteilen oder vermiedenen Verlusten;
+h)
+allen sonstigen erschwerenden oder mildernden Umständen im jeweiligen Fall.
+(3)
+Die Mitgliedstaaten sehen mindestens folgende Sanktionen vor:
+a)
+Zwangsgelder;
+b)
+wenn ein Unternehmen einem Beschluss, mit dem ein Zwangsgeld verhängt wird, nicht innerhalb der geltenden Frist nachkommt, eine öffentliche Erklärung, in der das für den Verstoß verantwortliche Unternehmen und die Art des Verstoßes dargelegt werden.
+(4)
+Die Kommission gibt in Zusammenarbeit mit den Mitgliedstaaten Leitlinien heraus, um die Aufsichtsbehörden bei der Festlegung der Höhe der Sanktionen nach Maßgabe dieses Artikels zu unterstützen. Die Mitgliedstaaten stellen sicher, dass die Obergrenze für Zwangsgelder auf 3 % des weltweiten Nettoumsatzes des Unternehmens im Geschäftsjahr vor der Entscheidung über die Verhängung des Zwangsgelds oder — im Falle der in Artikel 2 Absatz 1 Buchstaben b und c und in Artikel 2 Absatz 2 Buchstaben b und c genannten obersten Muttergesellschaften — auf 3 % des auf der Ebene der obersten Muttergesellschaft im Geschäftsjahr vor der Entscheidung über die Verhängung des Zwangsgelds berechneten konsolidierten weltweiten Nettoumsatzes festgesetzt wird.
+(5)
+Die Mitgliedstaaten stellen sicher, dass jegliche Beschlüsse der Aufsichtsbehörden, die Sanktionen im Zusammenhang mit Verstößen gegen die gemäß dieser Richtlinie erlassenen nationalen Rechtsvorschriften betreffen, veröffentlicht werden, mindestens fünf Jahre lang öffentlich zugänglich bleiben und dem gemäß Artikel 28 eingerichteten europäischen Netz der Aufsichtsbehörden übermittelt werden. Der veröffentlichte Beschluss darf keine personenbezogenen Daten im Sinne von Artikel 4 Absatz 1 der Verordnung (EU) 2016/679 enthalten.
+Artikel 28
+Europäisches Netz der Aufsichtsbehörden
+(1)
+Die Kommission richtet ein aus Vertretern der Aufsichtsbehörden bestehendes europäisches Netz der Aufsichtsbehörden ein.
+Das europäische Netz der Aufsichtsbehörden erleichtert die Zusammenarbeit mit den Aufsichtsbehörden und die Koordinierung und Konvergenz der Regulierungs-, Untersuchungs-, Sanktions- und Aufsichtspraktiken sowie den Informationsaustausch zwischen diesen Aufsichtsbehörden.
+Die Kommission kann Agenturen der Union mit einschlägigem Fachwissen in den unter diese Richtlinie fallenden Bereichen ersuchen, sich dem europäischen Netz der Aufsichtsbehörden anzuschließen.
+(2)
+Die Mitgliedstaaten arbeiten mit dem europäischen Netz der Aufsichtsbehörden zusammen, um alle unter diese Richtlinie fallenden Unternehmen aus Drittländern zu ermitteln, insbesondere durch die Bereitstellung aller erforderlichen Informationen, um beurteilen zu können, ob ein Unternehmen aus einem Drittland die in Artikel 2 festgelegten Kriterien erfüllt. Die Kommission richtet ein gesichertes System für den Austausch von Informationen über den in der Union erzielten Nettoumsatz von Unternehmen im Sinne von Artikel 2 Absatz 2, die keine Zweigstelle in einem Mitgliedstaat haben oder die Zweigstellen in verschiedenen Mitgliedstaaten haben, ein, über das die Mitgliedstaaten regelmäßig die ihnen vorliegenden Informationen über den von solchen Unternehmen erzielten Nettoumsatz übermitteln. Die Kommission analysiert diese Informationen innerhalb eines angemessenen Zeitraums und teilt dem Mitgliedstaat, in dem das Unternehmen in dem Geschäftsjahr, das dem letzten abgeschlossenen Geschäftsjahr vorausgeht, den größten Teil seines Nettoumsatzes in der Union erzielt hat, mit, dass es sich bei dem betreffenden Unternehmen um ein Unternehmen gemäß Artikel 2 Absatz 2 handelt und somit gemäß Artikel 24 Absatz 3 die Aufsichtsbehörde des Mitgliedstaats zuständig ist.
+(3)
+Die Aufsichtsbehörden übermitteln sich gegenseitig einschlägige Informationen, gewähren einander Amtshilfe und erlassen Maßnahmen für eine wirksame Zusammenarbeit. Gegenseitige Amtshilfe umfasst die Zusammenarbeit bei der Ausübung der Befugnisse nach Artikel 25, unter anderem in Bezug auf Untersuchungen und Auskunftsersuchen.
+(4)
+Die Aufsichtsbehörden ergreifen alle geeigneten Schritte, um einem Ersuchen einer anderen Aufsichtsbehörde unverzüglich und spätestens innerhalb eines Monats nach Eingang des Ersuchens nachzukommen. Wenn aufgrund der Umstände des Einzelfalls erforderlich, kann die Frist auf der Grundlage einer angemessenen Begründung um höchstens zwei Monate verlängert werden. Zu den genannten Schritten kann insbesondere auch die Übermittlung relevanter Informationen über die Durchführung einer Untersuchung gehören.
+(5)
+Amtshilfeersuchen enthalten alle erforderlichen Informationen, einschließlich des Zwecks und der Gründe des Ersuchens. Die Aufsichtsbehörden dürfen die im Rahmen eines Amtshilfeersuchens erhaltene Informationen ausschließlich zu dem Zweck verwenden, für den sie angefordert wurden.
+(6)
+Die ersuchte Aufsichtsbehörde informiert die ersuchende Aufsichtsbehörde über die Ergebnisse oder, je nach Einzelfall, über den Fortgang der Maßnahmen, die getroffen wurden, um dem Amtshilfeersuchen nachzukommen.
+(7)
+Aufsichtsbehörden verlangen für Tätigkeiten und Maßnahmen aufgrund eines Amtshilfeersuchens keine Gebühren.
+Die Aufsichtsbehörden können jedoch untereinander Regeln vereinbaren, um einander in Ausnahmefällen besondere, aufgrund der Amtshilfe entstandene Ausgaben zu erstatten.
+(8)
+Die nach Artikel 24 Absatz 3 zuständige Aufsichtsbehörde unterrichtet das europäische Netz der Aufsichtsbehörden über diesen Umstand und über jeden Antrag auf einen Wechsel der zuständigen Aufsichtsbehörde.
+(9)
+Bestehen Zweifel an der Zuständigkeitszuweisung, so werden die Informationen, auf denen diese Zuweisung gründet, dem europäischen Netz der Aufsichtsbehörden mitgeteilt, das Bemühungen um eine Lösung koordinieren kann.
+(10)
+Das europäische Netz der Aufsichtsbehörden veröffentlicht
+a)
+die Beschlüsse der Aufsichtsbehörden, die Sanktionen gemäß Artikel 27 Absatz 5 enthalten, und
+b)
+eine indikative Liste von Unternehmen aus Drittländern, die der vorliegenden Richtlinie unterliegen.
+Artikel 29
+Zivilrechtliche Haftung von Unternehmen und Anspruch auf vollständige Entschädigung
+—————
+(2)
+Wird ein Unternehmen nach nationalem Recht für Schäden haftbar gemacht, die einer natürlichen oder juristischen Person durch die Nichteinhaltung der Sorgfaltspflichten im Rahmen dieser Richtlinie entstanden sind, so stellen die Mitgliedstaaten sicher, dass die betreffenden Personen Anspruch auf vollständige Entschädigung haben. Die vollständige Entschädigung darf nicht zu Überkompensierung führen, unabhängig davon, ob es sich dabei um Strafschadensersatz, Mehrfachentschädigung oder andere Arten von Schadensersatz handelt.
+(3)
+Die Mitgliedstaaten stellen Folgendes sicher:
+a)
+nationale Vorschriften über den Beginn, die Dauer, die Aussetzung oder die Unterbrechung von Verjährungsfristen behindern die Erhebung von Schadensersatzklagen nicht unangemessen und sind in jedem Fall nicht strenger als die allgemeinen nationalen Regelungen zur zivilrechtlichen Haftung;
+die Verjährungsfristen für die Erhebung von Schadensersatzklagen nach dieser Richtlinie beträgt mindestens fünf Jahre und ist keinesfalls kürzer als die Verjährungsfrist, die in den allgemeinen nationalen Regelungen zur zivilrechtlichen Haftung vorgesehen ist;
+die Verjährungsfrist beginnt nicht, bevor der Verstoß beendet wurde und der Kläger von Folgendem Kenntnis erlangt hat oder diese Kenntnis vernünftigerweise erwartet werden kann:
+i)
+dem Verhalten und der Tatsache, dass es einen Verstoß darstellt,
+ii)
+der Tatsache, dass ihm durch den Verstoß ein Schaden entstanden ist, und
+iii)
+der Identität des Rechtsverletzers;
+b)
+die Verfahrenskosten sind für Kläger, die ihre Rechte geltend machen, nicht unverhältnismäßig hoch;
+c)
+Kläger können Unterlassungsmaßnahmen, auch im Rahmen von Eilverfahren, beantragen; dabei handelt es sich um endgültige oder vorläufige Unterlassungsmaßnahmen, zum Abstellen von Verstößen gegen die gemäß dieser Richtlinie erlassenen Bestimmungen des nationalen Rechts durch das Ergreifen einer Maßnahme oder das Einstellen eines Verhaltens;
+—————
+e)
+Wenn eine Klage erhoben wird und ein Kläger eine hinreichende Begründung vorlegt, die mit zumutbarem Aufwand zugängliche Tatsachen und Beweismittel enthält, die ausreichen, um die Plausibilität des Schadensersatzanspruchs zu belegen, und angegeben hat, dass zusätzliche Beweismittel in der Verfügungsgewalt des Unternehmens liegen, so können die Gerichte anordnen, dass diese Beweismittel von dem Unternehmen im Einklang mit dem nationalen Verfahrensrecht offengelegt werden;
+die nationalen Gerichte beschränken die Offenlegung der geforderten Beweismittel und die Maßnahmen zur Beweissicherung auf das Maß, das erforderlich und verhältnismäßig ist, um einen Schadensersatzanspruch eines Klägers oder potenziellen Klägers zu stützen; bei der Feststellung, ob eine Anordnung zur Offenlegung oder Sicherung von Beweismitteln verhältnismäßig ist, prüfen die nationalen Gerichte, inwieweit die Klage oder die Klageerwiderung durch zugängliche Tatsachen und Beweismittel gestützt wird, die den Antrag auf Offenlegung von Beweismitteln rechtfertigen; den Umfang und die Kosten der Offenlegung sowie die berechtigten Interessen aller Parteien, einschließlich etwaige betroffene Dritte, einschließlich zur Verhinderung nicht gezielter Suchen nach Informationen, die für die Verfahrensbeteiligten wahrscheinlich nicht relevant sind; ob die offenzulegenden Beweismittel vertrauliche Informationen — insbesondere Dritte betreffende Informationen — enthalten und welche Vorkehrungen zum Schutz dieser vertraulichen Informationen bestehen.
+Die Mitgliedstaaten stellen sicher, dass die nationalen Gerichte befugt sind, die Offenlegung von Beweismitteln, die vertrauliche Informationen enthalten, anzuordnen, wenn sie diese als sachdienlich für die Schadensersatzklage erachten. Die Mitgliedstaaten stellen sicher, dass die nationalen Gerichte bei der Anordnung der Offenlegung solcher Informationen über wirksame Maßnahmen für deren Schutz verfügen.
+(4)
+Unternehmen, die an Industrieinitiativen bzw. Multi-Stakeholder-Initiativen teilgenommen haben oder eine Überprüfung durch unabhängige Dritte oder Vertragsklauseln in Anspruch genommen haben, um die Erfüllung der Sorgfaltspflichten zu unterstützen, können dennoch nach nationalem Recht haftbar gemacht werden.
+(5)
+Die zivilrechtliche Haftung eines Unternehmens im Sinne dieses Artikels berührt nicht die zivilrechtliche Haftung ihrer Tochterunternehmen oder direkter und indirekter Geschäftspartner in der Aktivitätskette des Unternehmens.
+Wurde der Schaden von dem Unternehmen und seinem Tochterunternehmen oder direkten oder indirekten Geschäftspartner gemeinsam verursacht, so haften sie gesamtschuldnerisch, unbeschadet der nationalen Rechtsvorschriften über die Voraussetzungen für eine gesamtschuldnerische Haftung und über Regressansprüche.
+(6)
+Die zivilrechtliche Haftung nach dieser Richtlinie schränkt die Haftung der Unternehmen gemäß den nationalen Rechtssystemen oder denen der Union nicht ein und lässt Vorschriften der Union oder der Mitgliedstaaten über die zivilrechtliche Haftung im Zusammenhang mit negativen Auswirkungen auf die Menschenrechte oder die Umwelt unberührt, in denen eine Haftung für Situationen, die nicht unter diese Richtlinie fallen, oder in denen eine strengere Haftung als in der vorliegenden Richtlinie vorgesehen ist.
+—————
+Artikel 30
+Meldung von Verstößen und Schutz von Hinweisgebern
+Die Mitgliedstaaten treffen die erforderlichen Maßnahmen, um sicherzustellen, dass die Richtlinie (EU) 2019/1937 für die Meldung von Verstößen gegen die nationalen Maßnahmen zur Umsetzung dieser Richtlinie und den Schutz von Personen, die solche Verstöße melden, gilt.
+Artikel 31
+Öffentliche Unterstützung, öffentliche Auftragsvergabe und öffentliche Konzessionen
+Die Mitgliedstaaten stellen sicher, dass die Einhaltung der Verpflichtungen, die sich aus den Bestimmungen des nationalen Rechts zur Umsetzung dieser Richtlinie ergeben, oder deren freiwillige Umsetzung als ein umweltrelevanter oder sozialer Aspekt gilt, den die öffentlichen Auftraggeber im Einklang mit den Richtlinien 2014/23/EU, 2014/24/EU und 2014/25/EU als Teil der Vergabekriterien für öffentliche Aufträge und Konzessionsverträge sowie als umweltrelevante oder soziale Bedingung berücksichtigen können, die die öffentlichen Auftraggeber im Einklang mit den genannten Richtlinien in Bezug auf die Ausführung von öffentlichen Aufträgen und Konzessionsverträgen festlegen können.
+Artikel 32
+Änderung der Richtlinie (EU) 2019/1937
+In Teil I Nummer E.2 des Anhangs der Richtlinie (EU) 2019/1937 wird folgende Ziffer angefügt:
+„vii)
+Richtlinie (EU) 2024/1760 des Europäischen Parlaments und des Rates vom 13. Mai 2024 über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit und zur Änderung der Richtlinie (EU) 2019/1937 und Verordnung (EU) 2023/2859 (ABl. L, 2024/1760, 5.7.2024, ELI: http://data.europa.eu/eli/dir/2024/1760/oj).“
+Artikel 33
+Änderung der Verordnung (EU) 2023/2859
+In Teil B des Anhangs der Verordnung (EU) 2023/2859 wird folgende Ziffer angefügt:
+„17. Richtlinie (EU) 2024/1760 des Europäischen Parlaments und des Rates vom 13. Mai 2024 über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit und zur Änderung der Richtlinie (EU) 2019/1937 und Verordnung (EU) 2023/2859 (ABl. L, 2024/1760, 5.7.2024, ELI: http://data.europa.eu/eli/dir/2024/1760/oj).“
+Artikel 34
+Ausübung der Befugnisübertragung
+(1)
+Die Befugnis zum Erlass delegierter Rechtsakte wird der Kommission unter den in diesem Artikel festgelegten Bedingungen übertragen.
+(2)
+Die Befugnis zum Erlass delegierter Rechtsakte gemäß Artikel 3 Absatz 2 und Artikel 16 wird der Kommission auf unbestimmte Zeit ab dem 25. Juli 2024 übertragen.
+(3)
+Die Befugnisübertragung gemäß Artikel 3 Absatz 2 und Artikel 16 kann vom Europäischen Parlament oder vom Rat jederzeit widerrufen werden. Der Beschluss über den Widerruf beendet die Übertragung der in diesem Beschluss angegebenen Befugnis. Er wird am Tag nach seiner Veröffentlichung im Amtsblatt der Europäischen Union oder zu einem im Beschluss über den Widerruf angegebenen späteren Zeitpunkt wirksam. Die Gültigkeit von delegierten Rechtsakten, die bereits in Kraft sind, wird von dem Beschluss über den Widerruf nicht berührt.
+(4)
+Vor dem Erlass eines delegierten Rechtsakts konsultiert die Kommission die von den einzelnen Mitgliedstaaten benannten Sachverständigen im Einklang mit den in der Interinstitutionellen Vereinbarung vom 13. April 2016 über bessere Rechtsetzung enthaltenen Grundsätzen.
+(5)
+Sobald die Kommission einen delegierten Rechtsakt erlässt, übermittelt sie ihn gleichzeitig dem Europäischen Parlament und dem Rat.
+(6)
+Ein delegierter Rechtsakt, der gemäß Artikel 3 Absatz 2 oder Artikel 16 erlassen wurde, tritt nur in Kraft, wenn weder das Europäische Parlament noch der Rat innerhalb einer Frist von zwei Monaten nach Übermittlung dieses Rechtsakts an das Europäische Parlament und den Rat Einwände erhoben haben oder wenn vor Ablauf dieser Frist das Europäische Parlament und der Rat beide der Kommission mitgeteilt haben, dass sie keine Einwände erheben werden. Auf Initiative des Europäischen Parlaments oder des Rates wird diese Frist um zwei Monate verlängert.
+Artikel 35
+Ausschussverfahren
+(1)
+Die Kommission wird von einem Ausschuss unterstützt. Dieser Ausschuss ist ein Ausschuss im Sinne der Verordnung (EU) Nr. 182/2011 des Europäischen Parlaments und des Rates (
+18
+).
+(2)
+Wird auf diesen Absatz Bezug genommen, so gilt Artikel 4 der Verordnung (EU) Nr. 182/2011.
+Artikel 36
+Überprüfung und Berichterstattung
+—————
+(2)
+Die Kommission legt dem Europäischen Parlament und dem Rat bis zum 26. Juli 2031 und danach alle fünf Jahre einen Bericht über die Umsetzung dieser Richtlinie und deren Wirksamkeit und Effizienz bezüglich der Erreichung der darin festgelegten Ziele — insbesondere bei der Bekämpfung negativer Auswirkungen — vor. Dem Bericht wird gegebenenfalls ein Gesetzgebungsvorschlag beigefügt. In dem ersten Bericht wird unter anderem Folgendes bewertet:
+a)
+die Auswirkungen dieser Richtlinie auf KMU, zusammen mit einer Bewertung der Wirksamkeit der verschiedenen Maßnahmen und Instrumente zur Unterstützung der KMU durch die Kommission und die Mitgliedstaaten;
+b)
+der Geltungsbereich dieser Richtlinie hinsichtlich der unter diese Richtlinie fallenden Unternehmen, ob durch ihn sichergestellt wird, dass diese Richtlinie im Lichte ihrer Ziele wirksam ist, gleiche Wettbewerbsbedingungen zwischen den erfassten Unternehmen herrschen und Unternehmen die Anwendung dieser Richtlinie nicht umgehen können, einschließlich der Fragen,
+—
+ob Artikel 3 Absatz 1 Buchstabe a dahingehend überarbeitet werden muss, dass auch Unternehmen, die als eine andere Rechtsform als die in Anhang I oder Anhang II der Richtlinie 2013/34/EU aufgeführten Rechtsformen gegründet wurden, von dieser Richtlinie erfasst werden;
+—
+ob Geschäftsmodelle oder Formen der wirtschaftlichen Zusammenarbeit mit Drittunternehmen, die nicht unter Artikel 2 fallen, in den Geltungsbereich dieser Richtlinie einbezogen werden müssen;
+—
+ob die in Artikel 2 festgelegten Schwellenwerte für den relevanten Umsatz und, bei Unternehmen, die nach den Rechtsvorschriften eines Mitgliedstaats gegründet wurden, für die Anzahl der Beschäftigten überarbeitet werden müssen und ob in Sektoren mit hohem Risiko ein sektorspezifischer Ansatz eingeführt werden muss, sowie insbesondere, ob Unternehmen mit einem relevanten Umsatz von mehr als 450 000 000 EUR und, bei Unternehmen, die nach den Rechtsvorschriften eines Mitgliedstaats gegründet wurden, mit durchschnittlich mehr als 1 000 Beschäftigten im vorangegangenen Geschäftsjahr und zudem Unternehmen, die in Sektoren mit hohem Risiko tätig sind, unter diese Richtlinie fallen sollten;
+—
+ob das in Artikel 2 Absatz 2 festgelegte Kriterium des in der Union erzielten Nettoumsatzes überarbeitet werden muss;
+c)
+ob die Definition des Begriffs „Aktivitätskette“ überarbeitet werden muss;
+d)
+ob der Anhang geändert werden muss, auch vor dem Hintergrund internationaler Entwicklungen, und ob er ausgeweitet werden sollte, um zusätzliche negative Auswirkungen zu umfassen, insbesondere negative Auswirkungen auf die verantwortungsvolle Staatsführung;
+—————
+f)
+die Wirksamkeit der auf nationaler Ebene eingerichteten Durchsetzungsmechanismen, einschließlich ihrer Schutzwirkung auf Rechteinhaber;
+g)
+ob Änderungen des in dieser Richtlinie vorgesehenen Harmonisierungsgrads erforderlich sind, um gleiche Wettbewerbsbedingungen für Unternehmen auf dem Binnenmarkt sicherzustellen, auch in Bezug auf die Annäherung und Abweichung zwischen nationalen Rechtsvorschriften zur Umsetzung dieser Richtlinie.
+Artikel 37
+Umsetzung
+(1)
+Die Mitgliedstaaten erlassen und veröffentlichen spätestens am 26. Juli 2028 die Rechts- und Verwaltungsvorschriften, die erforderlich sind, um dieser Richtlinie nachzukommen. Sie teilen der Kommission unverzüglich den Wortlaut dieser Vorschriften mit.
+Sie wenden diese Maßnahmen ab dem 26. Juli 2029 an, mit Ausnahme der Maßnahmen, die erforderlich sind, um Artikel 16 nachzukommen; diese wenden die Mitgliedstaaten für am oder nach dem 1. Januar 2030 beginnende Geschäftsjahre an.
+Bei Erlass dieser Vorschriften nehmen die Mitgliedstaaten in den Vorschriften selbst oder durch einen Hinweis bei der amtlichen Veröffentlichung auf die vorliegende Richtlinie Bezug. Die Mitgliedstaaten regeln die Einzelheiten dieser Bezugnahme.
+(2)
+Die Mitgliedstaaten teilen der Kommission den Wortlaut der wichtigsten nationalen Vorschriften mit, die sie auf dem unter diese Richtlinie fallenden Gebiet erlassen.
+Artikel 38
+Inkrafttreten
+Diese Richtlinie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Artikel 39
+Adressaten
+Diese Richtlinie ist an die Mitgliedstaaten gerichtet.
+ANHANG
+Teil I
+1.
+IN INTERNATIONALEN MENSCHENRECHTSINSTRUMENTEN ENTHALTENE RECHTE UND VERBOTE
+1. das Recht auf Leben in der Auslegung nach Artikel 6 Absatz 1 des Internationalen Pakts über bürgerliche und politische Rechte; Die missbräuchliche Nutzung dieses Rechts schließt unter anderem das private oder öffentliche Sicherheitspersonal zum Schutz der Ressourcen, der Einrichtungen oder des Personals des Unternehmens ein, das aufgrund mangelnder Anweisungen oder Kontrolle durch das Unternehmen den Tod einer Person verursacht;
+2. das Verbot von Folter, grausamer, unmenschlicher oder erniedrigender Behandlung in der Auslegung nach Artikel 7 des Internationalen Pakts über bürgerliche und politische Rechte. dies schließt unter anderem das private oder öffentliche Sicherheitspersonal zum Schutz der Ressourcen, der Einrichtungen oder des Personals des Unternehmens ein, das aufgrund mangelnder Anweisungen oder Kontrolle durch das Unternehmen eine Person der Folter oder grausamer, unmenschlicher oder erniedrigender Behandlung aussetzt;
+3. das Recht auf Freiheit und Sicherheit in der Auslegung nach Artikel 9 Absatz 1 des Internationalen Pakts über bürgerliche und politische Rechte;
+4. das Verbot willkürlicher oder rechtswidriger Eingriffe in das Privatleben, die Familie, die Wohnung oder den Schriftverkehr einer Person und rechtswidriger Beeinträchtigungen ihrer Ehre oder ihres Rufes in der Auslegung nach Artikel 17 des Internationalen Pakts über bürgerliche und politische Rechte;
+5. das Verbot der Beeinträchtigung der Gedanken-, Gewissens- und Religionsfreiheit in der Auslegung nach Artikel 18 des Internationalen Pakts über bürgerliche und politische Rechte;
+6. das Recht auf gerechte und günstige Arbeitsbedingungen, einschließlich eines gerechten und eines angemessenen existenzsichernden Lohns für Beschäftigte und eines angemessenen existenzsichernden Einkommens für Selbstständige und Kleinlandwirte, den bzw. das sie durch ihre Arbeit und Produktion verdienen, angemessener Lebensstandards, sicherer und gesunder Arbeitsbedingungen und einer angemessenen Begrenzung der Arbeitszeit, in der Auslegung nach Artikel 7 und 11 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte;
+7. das Verbot, den Zugang der Beschäftigten zu angemessener Unterbringung zu beschränken, wenn die Arbeitskräfte in einer vom Unternehmen bereitgestellten Unterkunft untergebracht sind, und den Zugang der Beschäftigten zu angemessener Ernährung, Bekleidung sowie Wasser- und Sanitärversorgung am Arbeitsplatz zu beschränken, in der Auslegung nach Artikel 11 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte;
+8. das Recht des Kindes auf das erreichbare Höchstmaß an Gesundheit in der Auslegung nach Artikel 24 des Übereinkommens über die Rechte des Kindes; das Recht auf Bildung in der Auslegung nach Artikel 28 des Übereinkommens über die Rechte des Kindes; das Recht auf einen angemessenen Lebensstandard in der Auslegung nach Artikel 27 des Übereinkommens über die Rechte des Kindes; das Recht des Kindes, vor wirtschaftlicher Ausbeutung geschützt und nicht zu einer Arbeit herangezogen zu werden, die Gefahren mit sich bringen, die Erziehung des Kindes behindern oder die Gesundheit des Kindes oder seine körperliche, geistige, seelische, sittliche oder soziale Entwicklung schädigen könnte, in der Auslegung nach Artikel 32 des Übereinkommens über die Rechte des Kindes; das Recht des Kindes auf Schutz vor allen Formen sexueller Ausbeutung und sexuellen Missbrauchs sowie auf Schutz vor Entführung, Verkauf oder rechtswidriger Verbringung an einen anderen Ort innerhalb oder außerhalb ihres Landes zum Zwecke der Ausbeutung, in der Auslegung nach den Artikeln 34 und 35 des Übereinkommens über die Rechte des Kindes;
+9. das Verbot der Beschäftigung von Kindern vor Erreichung des Alters, an dem die Schulpflicht endet, und das auf keinen Fall unter 15 Jahren liegen darf, ausgenommen dort, wo das Recht des Beschäftigungsorts dies im Einklang mit Artikel 2 Absatz 4 des Übereinkommens der Internationalen Arbeitsorganisation über das Mindestalter für die Zulassung zur Beschäftigung von 1973 (Nr. 138) vorsieht, in der Auslegung nach den Artikeln 4 bis 8 des Übereinkommens der Internationalen Arbeitsorganisation über das Mindestalter für die Zulassung zur Beschäftigung von 1973 (Nr. 138);
+10. das Verbot der schlimmsten Formen der Kinderarbeit (Personen unter 18 Jahren), in der Auslegung nach Artikel 3 des Übereinkommens der Internationalen Arbeitsorganisation zur Beseitigung der schlimmsten Formen der Kinderarbeit von 1999 (Nr. 182). Unter anderem gilt es, Folgendes zu beachten:
+a)
+alle Formen der Sklaverei oder alle sklavereiähnlichen Praktiken wie den Verkauf von Kindern und den Kinderhandel, Schuldknechtschaft und Leibeigenschaft sowie Zwangs- oder Pflichtarbeit, einschließlich der Zwangs- oder Pflichtrekrutierung von Kindern für den Einsatz in bewaffneten Konflikten;
+b)
+das Heranziehen, Vermitteln oder Anbieten eines Kindes zur Prostitution, zur Herstellung von Pornografie oder zu pornografischen Darbietungen;
+c)
+das Heranziehen, Vermitteln oder Anbieten eines Kindes zu unerlaubten Tätigkeiten, insbesondere zur Gewinnung von oder zum Handel mit Drogen, und
+d)
+Arbeit, die ihrer Natur nach oder aufgrund der Umstände, unter denen sie verrichtet wird, voraussichtlich für die Gesundheit, die Sicherheit oder die Sittlichkeit von Kindern schädlich ist;
+11. das Verbot der Zwangs- oder Pflichtarbeit, d. h. jede Art von Arbeit oder Dienstleistung, die von einer Person unter Androhung irgendeiner Strafe verlangt wird und für die sie sich nicht freiwillig zur Verfügung gestellt hat, beispielsweise infolge von Schuldknechtschaft oder Menschenhandel, in der Auslegung nach Artikel 2 Absatz 1 des Übereinkommens der Internationalen Arbeitsorganisation über Zwangsarbeit von 1930 (Nr. 29). Unter Zwangs- oder Pflichtarbeit sind keine Arbeiten oder Dienstleistungen zu verstehen, die im Einklang mit Artikel 2 Absatz 2 des Übereinkommens der Internationalen Arbeitsorganisation über Zwangsarbeit von 1930 (Nr. 29) oder mit Artikel 8 Absatz 3 Buchstaben b und c des Internationalen Pakts über bürgerliche und politische Rechte stehen;
+12. das Verbot aller Formen der Sklaverei und des Sklavenhandels, einschließlich sklavereiähnlicher Praktiken, Leibeigenschaft oder anderer Formen der Beherrschung oder Unterdrückung am Arbeitsplatz, wie extreme wirtschaftliche oder sexuelle Ausbeutung und Erniedrigung oder Menschenhandel in der Auslegung nach Artikel 8 des Internationalen Pakts über bürgerliche und politische Rechte;
+13. das Recht auf Vereinigungsfreiheit, Versammlungsfreiheit, das Vereinigungsrecht und das Recht zu Kollektivverhandlungen in der Auslegung nach den Artikeln 21 und 22 des Internationalen Pakts über bürgerliche und politische Rechte, nach Artikel 8 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte, dem Übereinkommen der Internationalen Arbeitsorganisation über die Vereinigungsfreiheit und den Schutz des Vereinigungsrechts von 1948 (Nr. 87) und dem Übereinkommen der Internationalen Arbeitsorganisation über die Anwendung der Grundsätze des Vereinigungsrechts und des Rechtes zu Kollektivverhandlungen von 1949 (Nr. 98). Diese Rechte sind unter anderem die Folgenden:
+a)
+Arbeitnehmern steht es frei, Gewerkschaften zu bilden oder ihnen beizutreten;
+b)
+die Bildung, der Beitritt zu und die Mitgliedschaft in einer Gewerkschaft dürfen nicht als Grund für ungerechtfertigte Diskriminierung oder Vergeltungsmaßnahmen herangezogen werden;
+c)
+den Gewerkschaften steht es frei, im Einklang mit ihren Verfassungen und Regeln ohne Einmischung der Behörden tätig zu werden, und
+d)
+das Streikrecht und das Recht zu Kollektivverhandlungen;
+14. das Verbot der Ungleichbehandlung in der Beschäftigung, es sei denn, dies ist durch die Erfordernisse der Beschäftigung in der Auslegung nach den Artikeln 2 und 3 des Übereinkommens der Internationalen Arbeitsorganisation über die Gleichheit des Entgelts von 1951 (Nr. 100), den Artikeln 1 und 2 des Übereinkommens der Internationalen Arbeitsorganisation über die Diskriminierung in Beschäftigung und Beruf von 1958 (Nr. 111) und Artikel 7 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte gerechtfertigt. Dies umfasst insbesondere
+a)
+die Zahlung eines ungleichen Entgelts für gleichwertige Arbeit und
+b)
+die Diskriminierung aus Gründen der nationalen Abstammung oder der sozialen Herkunft, der Rasse, der Hautfarbe, des Geschlechts, des Glaubensbekenntnisses oder der politischen Meinung;
+15. das Verbot, messbare Umweltschädigungen wie schädliche Bodenveränderung, Wasser- oder Luftverschmutzung, schädliche Emissionen, übermäßigen Wasserverbrauch, Landschädigung oder andere Auswirkungen auf natürliche Ressourcen wie Entwaldung zu verursachen, die
+a)
+die natürlichen Grundlagen für die Erhaltung und Erzeugung von Lebensmitteln maßgeblich beeinträchtigen;
+b)
+einer Person den Zugang zu sicherem und sauberem Trinkwasser verwehren;
+c)
+den Zugang zu sanitären Einrichtungen für eine Person erschweren oder solche Einrichtungen zerstören;
+d)
+die Gesundheit, Sicherheit, normale Nutzung von Land oder rechtmäßig erworbenem Eigentum einer Person beeinträchtigen;
+e)
+die Ökosystemleistungen, durch die ein Ökosystem direkt oder indirekt zum Wohlergehen der Menschen beiträgt, erheblich beeinträchtigen;
+in der Auslegung nach Artikel 6 Absatz 1 des Internationalen Pakts über bürgerliche und politische Rechte sowie den Artikeln 11 und 12 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte;
+16. Das Recht von Einzelpersonen, Gruppierungen und Gemeinschaften auf Land und Ressourcen sowie darauf, nicht ihrer Existenzmittel beraubt zu werden, was das Verbot der widerrechtlichen Vertreibung oder der widerrechtlichen Inbesitznahme von Land, Wäldern und Gewässern beim Erwerb, bei der Entwicklung oder bei einer anderweitigen Nutzung von Land, Wäldern und Gewässern (einschließlich durch Entwaldung), deren Nutzung die Lebensgrundlage einer Person in der Auslegung nach Artikel 1 und Artikel 27 des Internationalen Pakts über bürgerliche und politische Rechte sowie Artikel 1, 2 und 11 des Internationalen Pakts über wirtschaftliche, soziale und kulturelle Rechte sichert, umfasst.
+2.
+INSTRUMENTE ZU MENSCHENRECHTEN UND GRUNDFREIHEITEN
+—
+Internationaler Pakt über bürgerliche und politische Rechte
+—
+Internationaler Pakt über wirtschaftliche, soziale und kulturelle Rechte
+—
+Übereinkommen über die Rechte des Kindes
+—
+Kern-/Grundübereinkommen der Internationalen Arbeitsorganisation:
+—
+Übereinkommen über die Vereinigungsfreiheit und den Schutz des Vereinigungsrechts, 1948 (Nr. 87);
+—
+Übereinkommen über das Vereinigungsrecht und das Recht zu Kollektivverhandlungen, 1949 (Nr. 98),
+—
+Übereinkommen über Zwangsarbeit, 1930 (Nr. 29) und das Protokoll von 2014 zum Übereinkommen über Zwangsarbeit;
+—
+Übereinkommen über die Abschaffung der Zwangsarbeit, 1957 (Nr. 105);
+—
+Übereinkommen über das Mindestalter, 1973 (Nr. 138);
+—
+Übereinkommen über die schlimmsten Formen der Kinderarbeit, 1999 (Nr. 182);
+—
+Übereinkommen über die Gleichheit des Entgelts, 1951 (Nr. 100);
+—
+Übereinkommen über die Diskriminierung in Beschäftigung und Beruf, 1958 (Nr. 111);
+Teil II
+In Instrumenten im Bereich der Umwelt enthaltene Verbote und Verpflichtungen
+1. Die Verpflichtung, negative Auswirkungen auf die biologische Vielfalt zu vermeiden oder zu minimieren, in der Auslegung nach Artikel 10 Buchstabe b des Übereinkommens von 1992 über die biologische Vielfalt und des in dem betreffenden Hoheitsgebiet anwendbaren Rechts, einschließlich der Verpflichtungen des Protokolls von Cartagena über die Entwicklung, Handhabung, Beförderung, Nutzung, Weitergabe und Freisetzung lebender veränderter Organismen und des Protokolls von Nagoya vom 12. Oktober 2014 über den Zugang zu genetischen Ressourcen und die ausgewogene und gerechte Aufteilung der sich aus ihrer Nutzung ergebenden Vorteile zum Übereinkommen über die biologische Vielfalt.
+2. das Verbot der Einfuhr, Ausfuhr, Wiederausfuhr oder das Einbringen aus dem Meer von Exemplaren einer in den Anhängen I bis III des Übereinkommens über den internationalen Handel mit gefährdeten Arten frei lebender Tiere und Pflanzen (CITES) vom 3. März 1973 aufgeführten Art ohne Genehmigung in der Auslegung nach den Artikeln III, IV und V des Übereinkommens;
+3. das Verbot der Herstellung, Einfuhr und Ausfuhr von mit Quecksilber versetzten Produkten, die in Anlage A Teil I des Übereinkommens von Minamata über Quecksilber vom 10. Oktober 2013 (Übereinkommen von Minamata) aufgeführt sind, in der Auslegung nach Artikel 4 Absatz 1 des Übereinkommens;
+4. das Verbot der Verwendung von Quecksilber oder Quecksilberverbindungen in den in Anlage B Teil I des Übereinkommens von Minamata aufgeführten Herstellungsprozessen nach dem im Übereinkommen für die jeweiligen Prozesse festgelegten Ausstiegsdatum in der Auslegung nach Artikel 5 Absatz 2 des Übereinkommens;
+5. das Verbot der unrechtmäßigen Behandlung von Quecksilberabfällen in der Auslegung nach Artikel 11 Absatz 3 des Übereinkommens von Minamata und Artikel 13 der Verordnung (EU) 2017/852 des Europäischen Parlaments und des Rates (
+19
+);
+6. das Verbot der Produktion und Verwendung von Chemikalien, die in Anlage A zum Stockholmer Übereinkommen vom 22. Mai 2001 über persistente organische Schadstoffe (POP-Übereinkommen) aufgeführt sind, in der Auslegung nach Artikel 3 Absatz 1 Buchstabe a Ziffer i des Übereinkommens und der Verordnung (EU) 2019/1021 des Europäischen Parlaments und des Rates (
+20
+);
+7. das Verbot der unrechtmäßigen Handhabung, Sammlung, Lagerung und Entsorgung von Abfällen in der Auslegung nach Artikel 6 Absatz 1 Buchstabe d Ziffern i und ii des POP-Übereinkommens und Artikel 7 der Verordnung (EU) 2019/1021;
+8. das Verbot der Einfuhr oder Ausfuhr von Chemikalien, die in Anlage III zum Rotterdamer Übereinkommen über das Verfahren der vorherigen Zustimmung nach Inkenntnissetzung für bestimmte gefährliche Chemikalien sowie Pflanzenschutz- und Schädlingsbekämpfungsmittel im internationalen Handel (UNEP/FAO) vom 10. September 1998 aufgeführt sind, in der Auslegung nach Artikel 10 Absatz 1, Artikel 11 Absatz 1 Buchstabe b und Artikel 11 Absatz 2 des Übereinkommens und entsprechend den Angaben der einführenden oder ausführenden Vertragspartei des Übereinkommens im Einklang mit dem Verfahren der vorherigen Zustimmung nach Inkenntnissetzung (PIC-Verfahren);
+9. das Verbot der unrechtmäßigen Produktion, des unrechtmäßigen Verbrauchs sowie der unrechtmäßigen Einfuhr und Ausfuhr geregelter Stoffe, die in den Anlagen A, B, C und E des der Wiener Konvention zum Schutz der Ozonschicht beigefügten Montrealer Protokolls über Stoffe, die zu einem Abbau der Ozonschicht führen, aufgeführt sind, in der Auslegung nach Artikel 4b des Montrealer Protokolls und den Genehmigungsvorschriften des in dem betreffenden Hoheitsgebiet anwendbaren Rechts;
+10. das Verbot der Ausfuhr gefährlicher oder anderer Abfälle in der Auslegung nach Artikel 1 Absätze 1 und 2 des Basler Übereinkommens über die Kontrolle der grenzüberschreitenden Verbringung gefährlicher Abfälle und ihrer Entsorgung vom 22. März 1989 (Basler Übereinkommen) und der Verordnung (EG) Nr. 1013/2006 des Europäischen Parlaments und des Rates (
+21
+):
+a)
+in eine Vertragspartei des Übereinkommens, die die Einfuhr solcher gefährlicher und anderer Abfälle verboten hat, in der Auslegung nach Artikel 4 Absatz 1 Buchstabe b des Basler Übereinkommens;
+b)
+in einen Einfuhrstaat, der nicht seine schriftliche Einwilligung zu der bestimmten Einfuhr erteilt hat, für den Fall, dass dieser Einfuhrstaat die Einfuhr dieser Abfälle nicht verboten hat, in der Auslegung nach Artikel 4 Absatz 1 Buchstabe c des Basler Übereinkommens;
+c)
+in eine Nichtvertragspartei des Basler Übereinkommens in der Auslegung nach Artikel 4 Absatz 5 des Basler Übereinkommens;
+d)
+in einen Einfuhrstaat, wenn diese gefährlichen oder anderen Abfälle im Einfuhrstaat oder anderswo nicht umweltgerecht behandelt werden, in der Auslegung nach Artikel 4 Absatz 8 Satz 1 des Basler Übereinkommens;
+11. das Verbot der Ausfuhr gefährlicher Abfälle aus Staaten, die in Anlage VII des Basler Übereinkommens aufgeführt sind, in Staaten, die nicht in Anlage VII aufgeführt sind, für die in Anlage IV des Basler Übereinkommens aufgeführten Verfahren in der Auslegung nach Artikel 4a des Basler Übereinkommens sowie den Artikeln 34 und 36 der Verordnung (EG) Nr. 1013/2006;
+12. das Verbot der Einfuhr gefährlicher Abfälle und anderer Abfälle aus Nichtvertragsparteien, die das Basler Übereinkommen nicht ratifiziert haben, in der Auslegung nach Artikel 4 Absatz 5 des Basler Übereinkommens;
+13. die Verpflichtung, negative Auswirkungen auf als Naturerbe abgegrenzte Grundstücke im Sinne des Artikels 2 des Übereinkommens zum Schutz des Kultur- und Naturerbes der Welt vom 16. November 1972 („Welterbeübereinkommen“) zu verhindern oder zu minimieren, in der Auslegung nach Artikel 5 Buchstabe d des Welterbeübereinkommens und des in dem betreffenden Hoheitsgebiet anwendbaren Rechts;
+14. die Verpflichtung, negative Auswirkungen auf Feuchtgebiete im Sinne von Artikel 1 des Übereinkommens über Feuchtgebiete, insbesondere als Lebensraum für Wasser- und Watvögel, von internationaler Bedeutung vom 2. Februar 1971 (Übereinkommen von Ramsar), zu vermeiden oder zu minimieren, in der Auslegung nach Artikel 4 Absatz 1 des Übereinkommens von Ramsar und des in dem betreffenden Hoheitsgebiet anwendbaren Rechts;
+15. die Verpflichtung, die Verschmutzung durch Schiffe zu verhindern, in der Auslegung nach dem Internationalen Übereinkommen zur Verhütung der Meeresverschmutzung durch Schiffe vom 2. November 1973 in der Fassung des Protokolls von 1978 (MARPOL 73/78). Dies umfasst Folgendes:
+a)
+das Verbot der Einleitung des Folgenden ins Meer:
+i)
+Öl oder ölhaltiger Gemische im Sinne der Regel 1 der Anlage I zu MARPOL 73/78, in der Auslegung nach den Regeln 9 bis 11 der Anlage I zu MARPOL 73/78;
+ii)
+schädlicher flüssiger Stoffe im Sinne der Regel 1 Nummer 6 der Anlage II zu MARPOL 73/78, in der Auslegung nach den Regeln 5 und 6 der Anlage II zu MARPOL 73/78, und
+iii)
+von Schiffsabwasser im Sinne der Regel 1 Nummer 3 der Anlage IV zu MARPOL 73/78, in der Auslegung nach den Regeln 8 und 9 der Anlage IV zu MARPOL 73/78;
+b)
+das Verbot der Meeresverschmutzung durch Schadstoffe, die in verpackter Form befördert werden, im Sinne der Regel 1 der Anlage III zu MARPOL 73/78, in der Auslegung nach den Regeln 1 bis 7 der Anlage III zu MARPOL 73/78, und
+c)
+das Verbot der Meeresverschmutzung durch Schiffsmüll im Sinne der Regel 1 der Anlage V zu MARPOL 73/78, in der Auslegung nach den Regeln 3 bis 6 der Anlage V zu MARPOL 73/78;
+16. die Verpflichtung, die Verschmutzung der Meeresumwelt durch Einbringen in der Auslegung nach Artikel 210 des Seerechtsübereinkommens der Vereinten Nationen vom 10. Dezember 1982 (SRÜ) und des in dem betreffenden Hoheitsgebiet anwendbaren Rechts zu verhindern, zu verringern und zu überwachen.
+(
+) Richtlinie 2011/61/EU des Europäischen Parlaments und des Rates vom 8. Juni 2011 über die Verwalter alternativer Investmentfonds und zur Änderung der Richtlinien 2003/41/EG und 2009/65/EG und der Verordnungen (EG) Nr. 1060/2009 und (EU) Nr. 1095/2010 (ABl. L 174 vom 1.7.2011, S. 1).
+(
+) Richtlinie 2009/65/EG des Europäischen Parlaments und des Rates vom 13. Juli 2009 zur Koordinierung der Rechts- und Verwaltungsvorschriften betreffend bestimmte Organismen für gemeinsame Anlagen in Wertpapieren (OGAW) (ABl. L 302 vom 17.11.2009, S. 32).
+(
+) Verordnung (EU) Nr. 575/2013 des Europäischen Parlaments und des Rates vom 26. Juni 2013 über Aufsichtsanforderungen an Kreditinstitute und zur Änderung der Verordnung (EU) Nr. 648/2012 (ABl. L 176 vom 27.6.2013, S. 1).
+(
+) Richtlinie 2014/65/EU des Europäischen Parlaments und des Rates vom 15. Mai 2014 über Märkte für Finanzinstrumente sowie zur Änderung der Richtlinien 2002/92/EG und 2011/61/EU (ABl. L 173 vom 12.6.2014, S. 349).
+(
+) Verordnung (EU) Nr. 345/2013 des Europäischen Parlaments und des Rates vom 17. April 2013 über Europäische Risikokapitalfonds (ABl. L 115 vom 25.4.2013, S. 1).
+(
+) Verordnung (EU) Nr. 346/2013 des Europäischen Parlaments und des Rates vom 17. April 2013 über Europäische Fonds für soziales Unternehmertum (ABl. L 115 vom 25.4.2013, S. 18).
+(
+) Verordnung (EU) 2015/760 des Europäischen Parlaments und des Rates vom 29. April 2015 über europäische langfristige Investmentfonds (ABl. L 123 vom 19.5.2015, S. 98).
+(
+) Richtlinie 2009/138/EG des Europäischen Parlaments und des Rates vom 25. November 2009 betreffend die Aufnahme und Ausübung der Versicherungs- und der Rückversicherungstätigkeit (Solvabilität II) (ABl. L 335 vom 17.12.2009, S. 1).
+(
+) Verordnung (EU) Nr. 648/2012 des Europäischen Parlaments und des Rates vom 4. Juli 2012 über OTC-Derivate, zentrale Gegenparteien und Transaktionsregister (ABl. L 201 vom 27.7.2012, S. 1).
+(
+) Verordnung (EU) Nr. 909/2014 des Europäischen Parlaments und des Rates vom 23. Juli 2014 zur Verbesserung der Wertpapierlieferungen und -abrechnungen in der Europäischen Union und über Zentralverwahrer sowie zur Änderung der Richtlinien 98/26/EG und 2014/65/EU und der Verordnung (EU) Nr. 236/2012 (ABl. L 257 vom 28.8.2014, S. 1).
+(
+) Verordnung (EU) 2017/2402 des Europäischen Parlaments und des Rates vom 12. Dezember 2017 zur Festlegung eines allgemeinen Rahmens für Verbriefungen und zur Schaffung eines europäischen spezifischen Rahmens für eine einfache, transparente und standardisierte Verbriefung und zur Änderung der Richtlinien 2009/65/EG, 2009/138/EG, 2011/61/EU und der Verordnungen (EG) Nr. 1060/2009 und (EU) Nr. 648/2012 (ABl. L 347 vom 28.12.2017, S. 35).
+(
+) Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG und 2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG (ABl. L 337 vom 23.12.2015, S. 35).
+(
+) Richtlinie 2009/110/EG des Europäischen Parlaments und des Rates vom 16. September 2009 über die Aufnahme, Ausübung und Beaufsichtigung der Tätigkeit von E-Geld-Instituten, zur Änderung der Richtlinien 2005/60/EG und 2006/48/EG sowie zur Aufhebung der Richtlinie 2000/46/EG (ABl. L 267 vom 10.10.2009, S. 7).
+(
+) Verordnung (EU) 2020/1503 des Europäischen Parlaments und des Rates vom 7. Oktober 2020 über Europäische Schwarmfinanzierungsdienstleister für Unternehmen und zur Änderung der Verordnung (EU) 2017/1129 und der Richtlinie (EU) 2019/1937 (ABl. L 347 vom 20.10.2020, S. 1).
+(
+) Verordnung (EU) 2023/1114 des Europäischen Parlaments und des Rates vom 31. Mai 2023 über Märkte für Kryptowerte und zur Änderung der Verordnungen (EU) Nr. 1093/2010 und (EU) Nr. 1095/2010 sowie der Richtlinien 2013/36/EU und (EU) 2019/1937 (ABl. L 150 vom 9.6.2023, S. 40).
+(
+) Richtlinie 2004/109/EG des Europäischen Parlaments und des Rates vom 15. Dezember 2004 zur Harmonisierung der Transparenzanforderungen in Bezug auf Informationen über Emittenten, deren Wertpapiere zum Handel auf einem geregelten Markt zugelassen sind, und zur Änderung der Richtlinie 2001/34/EG (ABl. L 390 vom 31.12.2004, S. 38).
+(
+) Verordnung (EG) Nr. 1606/2002 des Europäischen Parlaments und des Rates vom 19. Juli 2002 betreffend die Anwendung internationaler Rechnungslegungsstandards (ABl. L 243 vom 11.9.2002, S. 1).
+(
+) Verordnung (EU) Nr. 182/2011 des Europäischen Parlaments und des Rates vom 16. Februar 2011 zur Festlegung der allgemeinen Regeln und Grundsätze, nach denen die Mitgliedstaaten die Wahrnehmung der Durchführungsbefugnisse durch die Kommission kontrollieren (ABl. L 55 vom 28.2.2011, S. 13).
+(
+) Verordnung (EU) 2017/852 des Europäischen Parlaments und des Rates vom 17. Mai 2017 über Quecksilber und zur Aufhebung der Verordnung (EG) Nr. 1102/2008 (ABl. L 137 vom 24.5.2017, S. 1).
+(
+) Verordnung (EU) 2019/1021 des Europäischen Parlaments und des Rates vom 20. Juni 2019 über persistente organische Schadstoffe (ABl. L 169 vom 25.6.2019, S. 45).
+(
+) Verordnung (EG) Nr. 1013/2006 des Europäischen Parlaments und des Rates vom 14. Juni 2006 über die Verbringung von Abfällen (ABl. L 190 vom 12.7.2006, S. 1).
