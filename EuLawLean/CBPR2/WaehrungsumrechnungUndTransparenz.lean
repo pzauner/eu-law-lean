@@ -274,10 +274,15 @@ def gesamtpreisUmrechnungSkaliert (angebotsKurs zahlungsbetragFremdEinheiten
     kursBezugsEinheit : Nat) (festgebuehrUmrechnungCent : Cent) : Nat :=
   zahlungsbetragFremdEinheiten * angebotsKurs + festgebuehrUmrechnungCent * kursBezugsEinheit
 
-/-- **Vollständige Art.-4-Abs.-1-Genauigkeitsprüfung (ohne Floats):**
-    Prüft per exakter ganzzahliger Kreuzmultiplikation, ob der offengelegte prozentuale Aufschlag
+/-- **Vollständige Art.-4-Abs.-1-Genauigkeitsprüfung in ganzen Basispunkten (ohne Floats):**
+    Prüft per exakter ganzzahliger Arithmetik, ob der offengelegte prozentuale Aufschlag
     `offengelegterAufschlagBp` die **gesamten tatsächlichen Währungsumrechnungsentgelte**
     (Wechselkursaufschlag + separate Festgebühr `festgebuehrUmrechnungCent`) zutreffend abbildet:
+    * **Normativer Hinweis zu Art. 4 Abs. 1 CBPR2:** Art. 4 Abs. 1 verlangt die Offenlegung der
+      gesamten Währungsumrechnungsentgelte als **prozentualen Aufschlag** über den letzten
+      verfügbaren EZB-Referenzwechselkurs und schreibt selbst **keine** Rundung auf ganze
+      Basispunkte vor. Für eine verlustfreie Prüfung beliebiger prozentualer Angaben ohne Rundung
+      (z. B. `0,005 % = 0,5 bp`) siehe `aufschlagGesamtExaktProzentBruch`.
     * Ungültige Eingaben (`angebotsKurs = 0`, `ezbKurs = 0`, `zahlungsbetragFremdEinheiten = 0`,
       `kursBezugsEinheit = 0`) werden stets abgelehnt (`false`).
     * Ein Gesamtpreis unterhalb des EZB-Referenzpreises (`gesamtPreis < ezbPreis`) entspricht
@@ -285,10 +290,10 @@ def gesamtpreisUmrechnungSkaliert (angebotsKurs zahlungsbetragFremdEinheiten
     * Sowohl **Unterdeklaration** (Verschweigen von Wechselkursaufschlag oder Festgebühr) als auch
       **Überdeklaration** (z. B. Ausweis von `100` oder `9.999 bp` bei tatsächlich `0 bp`, oder
       `351 bp` bei tatsächlich `350 bp`) werden abgelehnt (`false`)!
-    * Bei nicht ganzzahligen Basispunkt-Brüchen (z. B. `33,33… bp`) akzeptiert die Bedingung
-      `2 * |istSkaliert - sollSkaliert| ≤ ezbPreis` genau die kaufmännische Rundung auf den
-      nächsten ganzen Basispunkt (`±0,5 bp = ±0,005 %`), während bei jedem exakten ganzzahligen
-      Aufschlag ausschließlich der exakte Wert akzeptiert wird. -/
+    * Bei nicht ganzzahligen Basispunkt-Brüchen bestimmt die Formel
+      `(2 * num + ezbPreis) / (2 * ezbPreis)` die **eindeutige kaufmännische Rundung (half-up)**
+      auf den nächsten ganzen Basispunkt (bei exakt `0,5 bp` wird eindeutig `1 bp` akzeptiert und
+      `0 bp` abgelehnt; siehe `art4_aufschlag_bp_eindeutig`). -/
 def aufschlagGesamtKorrektBp (angebotsKurs ezbKurs zahlungsbetragFremdEinheiten
     kursBezugsEinheit : Nat) (festgebuehrUmrechnungCent : Cent)
     (offengelegterAufschlagBp : Basispunkte) : Bool :=
@@ -302,14 +307,30 @@ def aufschlagGesamtKorrektBp (angebotsKurs ezbKurs zahlungsbetragFremdEinheiten
     if gesamtPreis < ezbPreis then
       false
     else
-      let istSkaliert := gesamtPreis * basispunkteFaktor
-      let sollSkaliert := ezbPreis * (basispunkteFaktor + offengelegterAufschlagBp)
-      let diff :=
-        if istSkaliert ≥ sollSkaliert then
-          istSkaliert - sollSkaliert
-        else
-          sollSkaliert - istSkaliert
-      2 * diff ≤ ezbPreis
+      let num := (gesamtPreis - ezbPreis) * basispunkteFaktor
+      offengelegterAufschlagBp == (2 * num + ezbPreis) / (2 * ezbPreis)
+
+/-- **Verlustfreie Art.-4-Abs.-1-Vergleichsprüfung ohne Rundung auf ganze Basispunkte (ohne Floats):**
+    Art. 4 Abs. 1 CBPR2 verlangt einen prozentualen Aufschlag für die gesamten
+    Währungsumrechnungsentgelte und schreibt selbst keine Rundung auf ganze Basispunkte vor.
+    Prüft per exakter ganzzahliger Kreuzmultiplikation ohne jede Rundung, ob der tatsächliche
+    Gesamtaufschlag (Wechselkursaufschlag + separate Festgebühr) exakt dem als Bruch
+    `prozentZaehler / prozentNenner` Prozent offengelegten Aufschlag entspricht — sodass z. B.
+    `0,005 %` (`0,5 bp`) als `5 / 1_000` (oder `1 / 200`) verlustfrei darstellbar bleibt. -/
+def aufschlagGesamtExaktProzentBruch (angebotsKurs ezbKurs zahlungsbetragFremdEinheiten
+    kursBezugsEinheit : Nat) (festgebuehrUmrechnungCent : Cent)
+    (prozentZaehler prozentNenner : Nat) : Bool :=
+  if angebotsKurs == 0 || ezbKurs == 0 || zahlungsbetragFremdEinheiten == 0 ||
+     kursBezugsEinheit == 0 || prozentNenner == 0 then
+    false
+  else
+    let gesamtPreis := gesamtpreisUmrechnungSkaliert angebotsKurs zahlungsbetragFremdEinheiten
+      kursBezugsEinheit festgebuehrUmrechnungCent
+    let ezbPreis := zahlungsbetragFremdEinheiten * ezbKurs
+    if gesamtPreis < ezbPreis then
+      false
+    else
+      (gesamtPreis - ezbPreis) * 100 * prozentNenner == ezbPreis * prozentZaehler
 
 /-- ErwG 10 Satz 2 (indirekte Umrechnung zwischen zwei Nicht-Euro-EU-Währungen A und B über zwei
     EZB-Euro-Referenzkurse):
@@ -326,8 +347,9 @@ def kreuzkursAufschlagNichtUnterdeklariertBp
   angebotsZaehler * ezbBProEur * basispunkteFaktor ≤
     angebotsNenner * ezbAProEur * (basispunkteFaktor + offengelegterAufschlagBp)
 
-/-- ErwG 10 Satz 2: Zweiseitige Genauigkeitsprüfung für abgeleitete EZB-Kreuzkurse (lehnt sowohl
-    Unter- als auch Überdeklaration ab und verlangt strikt positive Kursangaben). -/
+/-- ErwG 10 Satz 2: Zweiseitige Genauigkeitsprüfung für abgeleitete EZB-Kreuzkurse mit eindeutiger
+    kaufmännischer Rundung (`half-up`, lehnt sowohl Unter- als auch Überdeklaration ab und verlangt
+    strikt positive Kursangaben). -/
 def kreuzkursAufschlagKorrektBp
     (angebotsZaehler angebotsNenner ezbAProEur ezbBProEur : Nat)
     (offengelegterAufschlagBp : Basispunkte) : Bool :=
@@ -339,14 +361,8 @@ def kreuzkursAufschlagKorrektBp
     if ist < ezb then
       false
     else
-      let istSkaliert := ist * basispunkteFaktor
-      let sollSkaliert := ezb * (basispunkteFaktor + offengelegterAufschlagBp)
-      let diff :=
-        if istSkaliert ≥ sollSkaliert then
-          istSkaliert - sollSkaliert
-        else
-          sollSkaliert - istSkaliert
-      2 * diff ≤ ezb
+      let num := (ist - ezb) * basispunkteFaktor
+      offengelegterAufschlagBp == (2 * num + ezb) / (2 * ezb)
 
 /-! ## Art. 4: Kartengebundene Zahlungsvorgänge (ATM / POS), elektronische Mitteilungen & Opt-out -/
 
@@ -722,14 +738,45 @@ theorem art4_basispunkt_arithmetik_grenzen :
     aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_199 = false ∧
     aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_200 = true ∧
     aufschlagGesamtKorrektBp 2_550 2_500 10_000 10_000 250 1_201 = false ∧
+    -- Exakter 250-bp-Test (249 / 250 / 251 -> false / true / false):
+    aufschlagGesamtKorrektBp 10_250 10_000 10_000 10_000 0 249 = false ∧
+    aufschlagGesamtKorrektBp 10_250 10_000 10_000 10_000 0 250 = true ∧
+    aufschlagGesamtKorrektBp 10_250 10_000 10_000 10_000 0 251 = false ∧
+    -- Rundungsmittelpunkt 0,5 bp (= 0,005 %): kaufmännisch (half-up) eindeutig NUR 1 bp (0 -> false!),
+    -- während `aufschlagGesamtExaktProzentBruch` den exakten Wert 0,005 % (= 5 / 1_000 %) verlustfrei akzeptiert:
+    aufschlagGesamtKorrektBp 20_001 20_000 1 1 0 0 = false ∧
+    aufschlagGesamtKorrektBp 20_001 20_000 1 1 0 1 = true ∧
+    aufschlagGesamtKorrektBp 20_001 20_000 1 1 0 2 = false ∧
+    aufschlagGesamtExaktProzentBruch 20_001 20_000 1 1 0 5 1_000 = true ∧
+    aufschlagGesamtExaktProzentBruch 20_001 20_000 1 1 0 0 1 = false ∧
+    aufschlagGesamtExaktProzentBruch 20_001 20_000 1 1 0 1 100 = false ∧
     -- Kreuzkurs ErwG 10 Satz 2: EZB 4,00 PLN/EUR (`40_000`), EZB 10,00 SEK/EUR (`100_000`) ->
     -- EZB-Kreuzkurs = 0,4000 PLN/SEK (`4/10`); Angebot 0,4120 PLN/SEK (`412/1000`) = exakt +3,00 % (300 bp):
     kreuzkursAufschlagNichtUnterdeklariertBp 412 1000 40_000 100_000 300 = true ∧
     kreuzkursAufschlagNichtUnterdeklariertBp 412 1000 40_000 100_000 299 = false ∧
     kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 300 = true ∧
     kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 299 = false ∧
-    kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 301 = false := by
+    kreuzkursAufschlagKorrektBp 412 1000 40_000 100_000 301 = false ∧
+    kreuzkursAufschlagKorrektBp 20_001 20_000 1 1 0 = false ∧
+    kreuzkursAufschlagKorrektBp 20_001 20_000 1 1 1 = true := by
   decide
+
+/-- Universeller Eindeutigkeitssatz für **Art. 4 Abs. 1** (`aufschlagGesamtKorrektBp`):
+    Für gegebene exakte Aufschlagsdaten akzeptiert die kaufmännische Rundung (`half-up`)
+    **höchstens einen** ganzzahligen Basispunkte-Wert — eine Doppelakzeptanz am
+    Rundungsmittelpunkt (z. B. `0` und `1 bp` für `0,5 bp`) ist ausgeschlossen. -/
+theorem art4_aufschlag_bp_eindeutig
+    (angebotsKurs ezbKurs betrag skala : Nat) (festgebuehr : Cent) (bp1 bp2 : Basispunkte)
+    (h1 : aufschlagGesamtKorrektBp angebotsKurs ezbKurs betrag skala festgebuehr bp1 = true)
+    (h2 : aufschlagGesamtKorrektBp angebotsKurs ezbKurs betrag skala festgebuehr bp2 = true) :
+    bp1 = bp2 := by
+  by_cases hZero : (angebotsKurs == 0 || ezbKurs == 0 || betrag == 0 || skala == 0) = true
+  · simp [aufschlagGesamtKorrektBp, hZero] at h1
+  · by_cases hLt :
+        gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr < betrag * ezbKurs
+    · simp [aufschlagGesamtKorrektBp, hZero, hLt] at h1
+    · simp [aufschlagGesamtKorrektBp, hZero, hLt] at h1 h2
+      exact h1.trans h2.symm
 
 /-- Universeller Basispunkt-Grenzsatz ohne Floats: Bei positivem EZB-Kurs `ezb > 0` trennt ein
     einziger Basispunkt exakt zwischen zulässiger Offenlegung (`bp + 1`) und Unterdeklaration (`bp`). -/
@@ -772,33 +819,31 @@ theorem art4_basispunkt_allgemeine_gesamtgenauigkeitskante
   have hE : ezbKurs ≠ 0 := by omega
   have hB : betrag ≠ 0 := by omega
   have hS : skala ≠ 0 := by omega
+  have hNum :
+      (gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr - betrag * ezbKurs) *
+        basispunkteFaktor = (betrag * ezbKurs) * (bp + 1) := by
+    rw [Nat.sub_mul, hexakt]
+    have hDist : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) =
+        (betrag * ezbKurs) * basispunkteFaktor + (betrag * ezbKurs) * (bp + 1) := by
+      rw [← Nat.mul_add, Nat.add_assoc]
+    rw [hDist]
+    exact Nat.add_sub_cancel_left _ _
+  have hRound :
+      (2 * ((gesamtpreisUmrechnungSkaliert angebotsKurs betrag skala festgebuehr - betrag * ezbKurs) *
+        basispunkteFaktor) + betrag * ezbKurs) / (2 * (betrag * ezbKurs)) = bp + 1 := by
+    rw [hNum]
+    have hRearrange :
+        2 * ((betrag * ezbKurs) * (bp + 1)) + betrag * ezbKurs =
+          betrag * ezbKurs + (2 * (betrag * ezbKurs)) * (bp + 1) := by
+      rw [Nat.add_comm, ← Nat.mul_assoc]
+    rw [hRearrange, Nat.add_mul_div_left _ _ (by omega : 0 < 2 * (betrag * ezbKurs))]
+    have hZero : (betrag * ezbKurs) / (2 * (betrag * ezbKurs)) = 0 :=
+      Nat.div_eq_of_lt (by omega)
+    omega
   refine ⟨?_, ?_, ?_⟩
-  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt, Nat.add_assoc]
-  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt]
-    have hge : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) ≥
-        (betrag * ezbKurs) * (basispunkteFaktor + bp) :=
-      Nat.mul_le_mul_left _ (by omega)
-    have hdiff : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) -
-        (betrag * ezbKurs) * (basispunkteFaktor + bp) = betrag * ezbKurs := by
-      rw [← Nat.mul_sub_left_distrib]
-      have : basispunkteFaktor + bp + 1 - (basispunkteFaktor + bp) = 1 := by omega
-      rw [this, Nat.mul_one]
-    simp only [hge, ↓reduceIte, hdiff]
-    omega
-  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hexakt]
-    have hlt : ¬ ((betrag * ezbKurs) * (basispunkteFaktor + bp + 1) ≥
-        (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2))) := by
-      have : (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) <
-          (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2)) :=
-        Nat.mul_lt_mul_of_pos_left (by omega) hEzbPreisPos
-      omega
-    have hdiff : (betrag * ezbKurs) * (basispunkteFaktor + (bp + 2)) -
-        (betrag * ezbKurs) * (basispunkteFaktor + bp + 1) = betrag * ezbKurs := by
-      rw [← Nat.mul_sub_left_distrib]
-      have : basispunkteFaktor + (bp + 2) - (basispunkteFaktor + bp + 1) = 1 := by omega
-      rw [this, Nat.mul_one]
-    simp only [hlt, ↓reduceIte, hdiff]
-    omega
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hRound]
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hRound]
+  · simp [aufschlagGesamtKorrektBp, hA, hE, hB, hS, hNotLt, hRound]
 
 /-- Beweist für **Art. 4 Abs. 1–7**:
     1. Exakte Offenlegung des Gesamtaufschlags: Unterdeklaration (`349` statt `350 bp`),
