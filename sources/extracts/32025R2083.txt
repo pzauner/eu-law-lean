@@ -1,0 +1,553 @@
+Amtsblatt
+der Europäischen Union
+DE
+Reihe L
+2025/2083
+17.10.2025
+VERORDNUNG (EU) 2025/2083 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 8. Oktober 2025
+zur Änderung der Verordnung (EU) 2023/956 hinsichtlich einer Vereinfachung und Stärkung des CO2-Grenzausgleichssystems
+(Text von Bedeutung für den EWR)
+DAS EUROPÄISCHE PARLAMENT UND DER RAT DER EUROPÄISCHEN UNION —
+gestützt auf den Vertrag über die Arbeitsweise der Europäischen Union, insbesondere auf Artikel 192 Absatz 1,
+auf Vorschlag der Europäischen Kommission,
+nach Zuleitung des Entwurfs des Gesetzgebungsakts an die nationalen Parlamente,
+nach Stellungnahme des Europäischen Wirtschafts- und Sozialausschusses (1),
+nach Anhörung des Ausschusses der Regionen,
+gemäß dem ordentlichen Gesetzgebungsverfahren (2),
+in Erwägung nachstehender Gründe:
+(1)
+Seit Beginn des Übergangszeitraums am 1. Oktober 2023 gemäß der Verordnung (EU) 2023/956 des Europäischen Parlaments und des Rates (3), hat die Kommission, wie darin vorgesehen, Daten und Informationen über die Umsetzung des CO2-Grenzausgleichssystems (im Folgenden „CBAM“) erhoben, auch durch die Analyse der vierteljährlichen Berichte berichtspflichtiger Anmelder. Auf der Grundlage der gesammelten Informationen und des Austauschs mit den Interessenträgern, auch im Rahmen der CBAM-Expertengruppe, wurden Bereiche zur Vereinfachung und Stärkung des CBAM aufgezeigt, die im Einklang mit dem Bestreben der Union stehen, eine reibungslose Umsetzung des CBAM nach dem Ende des Übergangszeitraums am 1. Januar 2026 sicherzustellen.
+(2)
+Auf der Grundlage der während des Übergangszeitraums gesammelten Erfahrungen und erhobenen Daten über die Verteilung der Einführer der in Anhang I der Verordnung (EU) 2023/956 aufgeführten Waren in die Union, ist nur ein kleiner Teil dieser Einführer für den überwiegenden Teil der mit den eingeführten Waren verbundenen grauen Emissionen verantwortlich. Die Ausnahmeregelung für die Einfuhr von Waren mit geringem Wert, nämlich solche die 150 EUR pro Sendung nicht übersteigen, gemäß Artikel 23 der Verordnung (EG) Nr. 1186/2009 (4) des Rates scheint nicht ausreichend zu sein, um sicherzustellen, dass das CBAM für Einführer im Verhältnis zu den Auswirkungen dieser Einführer auf die unter die Verordnung (EU) 2023/956 fallenden Emissionen gilt. Für Einführer kleiner Warenmengen könnte die Einhaltung der Berichterstattungspflichten und der finanziellen Verpflichtungen gemäß der Verordnung (EU) 2023/956 eine übermäßige Belastung darstellen. Eine neue Ausnahmeregelung sollte daher eingeführt werden, um Einführer kleiner Mengen von den massenbezogenen Verpflichtungen gemäß der Verordnung (EU) 2023/956 in Bezug auf die in Anhang I dieser Verordnung aufgeführten Waren auszunehmen, gleichzeitig aber das Umweltziel des CBAM und seine Fähigkeit, die angestrebten Klimaziele zu erreichen, zu wahren.
+(3)
+In die Verordnung (EU) 2023/956 sollte ein neuer Schwellenwert aufgenommen werden, der auf der kumulierten Eigenmasse von eingeführten Waren in einem bestimmten Kalenderjahr pro Einführer und Jahr beruht (im Folgenden „massenbasierter Schwellenwert“), und der zunächst auf 50 Tonnen festgesetzt werden sollte. Ein massenbasierter Schwellenwert sollte kumulativ für alle Waren in den Sektoren Eisen und Stahl, Aluminium, Düngemittel und Zement gelten. Überschreitet die Eigenmasse aller von einem Einführer in einem bestimmten Kalenderjahr eingeführten Waren kumulativ den massenbasierten Schwellenwert nicht, so sollte dieser Einführer, auch jeder Einführer mit dem Status eines zugelassenen CBAM-Anmelders, in einem bestimmten Kalenderjahr von den Verpflichtungen gemäß der Verordnung (EU) 2023/956 (im Folgenden „De-minimis-Regelung“) ausgenommen sein. Überschreitet ein Einführer den massenbasierten Schwellenwert innerhalb eines betreffenden Kalenderjahres, so sollte dieser Einführer den Verpflichtungen gemäß der Verordnung (EU) 2023/956 in Bezug auf alle grauen Emissionen unterliegen, die mit allen in dem betreffenden Kalenderjahr eingeführten Waren in Verbindung stehen, insbesondere der Verpflichtung, den Status eines zugelassenen CBAM-Anmelders zu erhalten, der Verpflichtung, eine CBAM-Erklärung in Bezug auf alle grauen Emissionen aller Waren vorzulegen, die er in diesem betreffenden Kalenderjahr eingeführt hat, und der Verpflichtung, für alle diese Emissionen CBAM-Zertifikate zu erwerben und abzugeben.
+(4)
+In den Sektoren Strom und Wasserstoff unterscheiden sich Schlüsselmerkmale wie Einfuhrmengen, Handelsströme, Zollinformationen und Emissionsintensitäten erheblich von denen in den Sektoren Eisen und Stahl, Aluminium, Düngemittel und Zement. Durch diese Unterschiede würde die Anwendung des massenbasierten Schwellenwerts auf Wasserstoff- und Stromeinfuhren komplexe Anpassungen erfordern, die eine erhebliche Senkung von Verwaltungskosten für Einführer in diesen Sektoren nicht ermöglichen würde. Einfuhren von Strom oder Wasserstoff sollten daher nicht unter die De-minimis-Ausnahmeregelung fallen.
+(5)
+Mit der Festlegung des massenbasierten Schwellenwerts, der die durchschnittliche Emissionsintensität der Menge der eingeführten Waren widerspiegelt, wird das Ziel verfolgt, sicherzustellen, dass mindestens 99 % der mit den eingeführten Waren verbundenen grauen Emissionen weiterhin in den Anwendungsbereich des CBAM fallen und dass somit die De-minimis-Ausnahmeregelung für höchstens 1 % der mit den eingeführten Waren verbundenen grauen Emissionen gilt. Die De-minimis-Ausnahmeregelung würde einen robusten und zielgerichteten Ansatz darstellen, der den Umweltschutzaspekt und das Klimaziel des CBAM genau widerspiegelt und gleichzeitig den mit dem CBAM verbundenen Verwaltungsaufwand für Einführer erheblich verringert, von denen eine große Mehrheit von den Verpflichtungen gemäß der Verordnung (EU) 2023/956 ausgenommen sein wird. Gleichzeitig gilt das CBAM weiterhin für mindestens 99 % der mit den eingeführten Waren verbundenen grauen Emissionen. Durch solch einen massenbasierter Schwellenwert wird zudem das Risiko einer Umgehung, bei der ein und derselbe Einführer Sendungen künstlich aufteilt, beseitigt.
+(6)
+Die Kommission sollte jedes Jahr auf der Grundlage der Einfuhrdaten der vorangegangenen zwölf Kalendermonate prüfen, ob sich die durchschnittlichen Emissionsintensitäten der Waren oder die Handelsströme der Waren wesentlich verändert haben, auch durch Umgehungspraktiken. Um sicherzustellen, dass mindestens 99 % der mit den eingeführten Waren verbundenen grauen Emissionen weiterhin in den Anwendungsbereich des CBAM fallen, sollte die Kommission delegierte Rechtsakte erlassen, um den massenbasierten Schwellenwert unter Anwendung der in Anhang VII Nummer 2 der Verordnung (EU) 2023/956 beschriebenen Methode zu ändern. Um Wirksamkeit und Sicherheit zu gewährleisten, sollte die Kommission solche Rechtsakte nur dann erlassen, wenn der sich daraus ergebende Schwellenwert um mehr als 15 Tonnen von dem geltenden Schwellenwert abweicht. Wird der massenbasierte Schwellenwert geändert, sollte er ab dem Beginn des folgenden Kalenderjahres gelten.
+(7)
+Um sicherzustellen, dass die Ausnahmeregelung ausreichend zielgerichtet ist, sollte der massenbasierte Schwellenwert für jeden Einführer gelten, auch für diejenigen Einführer, die den Status eines zugelassenen CBAM-Anmelders haben. Zu diesem Zweck sollten die Einfuhren eines Einführers unabhängig davon berücksichtigt werden, ob sie vom Einführer selbst oder von einem indirekten Zollvertreter angemeldet wurden. Der indirekte Zollvertreter sollte aufgrund der Art seiner Tätigkeit und der damit verbundenen Verpflichtungen gemäß der Verordnung (EU) 2023/956 stets verpflichtet sein, den Status eines zugelassenen CBAM-Anmelders zu erlangen, bevor er im Namen eines Einführers bezüglich in Anhang I der Verordnung (EU) 2023/956 aufgeführter Waren tätig wird. Wenn ein Einführer, der von einem oder mehreren indirekten Zollvertretern vertreten wird, den massenbasierten Schwellenwert überschritten hat, sollte jeder indirekte Zollvertreter in seiner Rolle als zugelassener CBAM-Anmelder für diejenigen von ihm vertretenen Einführer, die den massenbasierten Schwellenwert überschritten haben, eine CBAM-Erklärung in Bezug auf die Waren vorlegen, die durch diesen indirekten Zollvertreter in das Zollgebiet der Union eingeführt wurden, einschließlich aller Waren unterhalb dem massenbasierten Schwellenwert, und er sollte die Anzahl der CBAM-Zertifikate abgeben, die den mit diesen Waren verbundenen grauen Emissionen entsprechen.
+(8)
+Im Interesse der Rechtssicherheit sollte ausdrücklich festgelegt werden, dass, wenn ein indirekter Zollvertreter als zugelassener CBAM-Anmelder im Namen eines Einführers handelt, der indirekte Zollvertreter selbst den für den Einführer im Rahmen der Verordnung (EU) 2023/956 geltenden Verpflichtungen unterliegen sollte, insbesondere der Verpflichtung, eine CBAM-Erklärung für die von dem indirekten Zollvertreter im Namen dieses Einführers eingeführten Waren vorzulegen und CBAM-Zertifikate für mit diesen Waren verbundene graue Emissionen abzugeben. Bei Verstößen sollte folglich der indirekte Zollvertreter etwaigen Sanktionen gemäß der Verordnung (EU) 2023/956 unterliegen. Der indirekte Zollvertreter sollte jedoch keinen Sanktionen unterliegen, wenn ein indirekter Zollvertreter, der im Namen eines in einem Mitgliedstaat niedergelassenen Einführers handelt, sich nicht bereit erklärt hat, als ein zugelassener CBAM-Anmelder zu fungieren.
+(9)
+Auf der Grundlage von Zollinformationen sollte die Kommission die eingeführten Warenmengen überwachen, um die Einhaltung des massenbasierten Schwellenwerts beurteilen zu können. Die zuständigen Behörden sollten ebenfalls in der Lage sein, eine derartige Überwachung durchzuführen. Damit die zuständigen Behörden eine fundierte Entscheidung treffen können, sollten angemessene Vorkehrungen getroffen werden, um den zuständigen Behörden die erforderlichen Informationen und Daten zur Verfügung zu stellen. Jede zuständige Behörde sollte in der Lage sein, erforderliche Informationen und Nachweise, einschließlich des Namens, der Anschrift und der Kontaktdaten von Einführern, bei Zollbehörden anzufordern, wenn ihr derartige Informationen nicht anderweitig zur Verfügung stehen. Erhalten die Zollbehörden durch Auskunft von der zuständigen Behörde oder anderweitig Kenntnis davon, dass ein Einführer den massenbasierten Schwellenwert überschritten hat, so sollten sie bis zum Ende des betreffenden Kalenderjahres oder bis zu dem Zeitpunkt, zu dem dieser Einführer den Status eines zugelassenen CBAM-Anmelders erhält, keine weiteren Einfuhren von Waren durch diesen Einführer zulassen.
+(10)
+Ein Einführer, der davon ausgeht, dass er den jährlichen massenbasierten Schwellenwert überschreiten wird, sollte einen Antrag auf Zulassung stellen. Dieser Einführer sollte den Status eines zugelassenen CBAM-Anmelders erlangen, bevor der massenbasierte Schwellenwert überschritten wird. Einführer, die vor Überschreitung des massenbasierten Schwellenwerts keine Zulassung erhalten haben, sollten Sanktionen unterliegen.
+(11)
+Die Verpflichtung, den Status eines zugelassenen CBAM-Anmelders zu erlangen, bevor der massenbasierte Schwellenwert überschritten wird, könnte dazu führen, dass Anfang 2026 eine große Anzahl von Anträgen gestellt wird. Um die Anwendung der Verordnung (EU) 2023/956 nach Ablauf des Übergangszeitraums zu ermöglichen und zu verhindern, dass es möglicherweise zu Einfuhrunterbrechungen kommt, ist es angezeigt, es Einführern und indirekten Zollvertretern, die bis zum 31. März 2026 einen Antrag auf Zulassung gestellt haben, zu gestatten, die Waren im Jahr 2026 bis zur Entscheidung über die Erteilung der Zulassung auch nach Überschreitung des massenbasierten Schwellenwerts weiterhin einzuführen. Um zu verhindern, dass die Verordnung (EU) 2023/956 umgangen wird, sollten Einführer und indirekte Zollvertreter, denen die Zulassung verweigert wird, Sanktionen gemäß Artikel 26 Absatz 2a jener Verordnung unterliegen.
+(12)
+Um sicherzustellen, dass die Definition des Begriffs „Einführer“ alle einschlägigen Zollverfahren abdeckt, muss sie dahin gehend geändert werden, dass der Fall des vereinfachten Zollverfahrens einbezogen wird, bei dem nur eine Abrechnung gemäß Artikel 175 Absatz 5 der Delegierten Verordnung (EU) 2015/2446 der Kommission (5) vorgelegt wird.
+(13)
+Um ein Gleichgewicht zwischen der Wirksamkeit des Zulassungsverfahrens und dem Risikoprofil der Antragsteller zu erreichen, sollte das Konsultationsverfahren für die zuständige Behörde fakultativ sein. Das Konsultationsverfahren sollte es der zuständigen Behörde ermöglichen, andere zuständige Behörden und die Kommission zu konsultieren, wenn dies auf der Grundlage der vom Antragsteller übermittelten Informationen und der im CBAM-Register zur Verfügung gestellten Zollinformationen für notwendig erachtet wird.
+(14)
+Um zusätzliche Flexibilität zu bieten, sollte der zugelassene CBAM-Anmelder einen Dritten mit der Vorlage der CBAM-Erklärung beauftragen dürfen. Der zugelassene CBAM-Anmelder sollte weiterhin für die Vorlage der CBAM-Erklärung verantwortlich sein. Um dem zugelassenen CBAM-Anmelder zu ermöglichen, die erforderliche Bevollmächtigung und den Zugang Dritter zu gewähren, sollte dieser Dritte bestimmte technische Voraussetzungen erfüllen, einschließlich des Besitzes einer Registrier- und Identifizierungsnummer für Wirtschaftsbeteiligte (EORI-Nummer) und der Niederlassung in einem Mitgliedstaat.
+(15)
+Zugelassene CBAM-Anmelder sollten bis zum 30. September des Jahres, das auf das Jahr der Einfuhr der Waren folgt, ihre jährliche CBAM-Erklärung einreichen und die entsprechende Anzahl Zertifikate abgeben. Um den zugelassenen CBAM-Anmeldern Flexibilität bei der Erfüllung ihrer Verpflichtungen einzuräumen, sollten die zugelassenen CBAM-Anmelder durch einen späteren Abgabetermin mehr Zeit erhalten, um die erforderlichen Informationen zu sammeln, um sicherzustellen, dass die grauen Emissionen von einem akkreditierten Prüfer geprüft werden, und um die entsprechende Anzahl von CBAM-Zertifikaten zu erwerben. Der Termin für die Löschung von CBAM-Zertifikaten sollte entsprechend angepasst werden.
+(16)
+Die grauen Emissionen einiger Aluminium- und Stahlerzeugnisse, die derzeit in den Anwendungsbereich der Verordnung (EU) 2023/956 fallen, ergeben sich in erster Linie aus den grauen Emissionen von Vormaterialien (Vorläuferstoffen), während bei der Herstellung dieser Erzeugnisse selbst in der Regel relativ geringe Emissionen entstehen. Bei diesen Produktionsschritten handelt es sich um Veredelungsverfahren, die in separaten Anlagen durchgeführt werden, die nicht unter das EU-Emissionshandelssystem (im Folgenden „EU-EHS“) gemäß der Richtlinie 2003/87/EG des Europäischen Parlaments und des Rates (6) fallen, mit Ausnahme von integrierten Anlagen. Um die Kohärenz mit den EU-EHS-Vorschriften sicherzustellen und die Anwendung von CBAM-Vorschriften für Betreiber in Drittländern zu vereinfachen, sollten die mit diesen Herstellungsverfahren verbundenen grauen Emissionen von den Systemgrenzen für die Emissionsberechnung ausgenommen werden, indem die Systemgrenzen der Herstellungsverfahren an jene angeglichen werden, die unter das EU-EHS fallen.
+(17)
+Elektrischer Strom, der auf dem Festlandsockel oder in der ausschließlichen Wirtschaftszone eines Mitgliedstaats oder eines Drittlands erzeugt wird, gilt als Ware mit Ursprung in diesem Mitgliedstaat bzw. diesem Drittland. Wasserstoff mit Ursprung auf dem Festlandsockel oder in der ausschließlichen Wirtschaftszone eines Mitgliedstaats oder Drittlands gilt als Ware mit Ursprung in diesem Mitgliedstaat bzw. diesem Drittland.
+(18)
+Wenn Vormaterialien (Vorläuferstoffe) bereits vom EU-EHS oder einem vollständig mit dem EU-EHS verknüpften CO2-Bepreisungssystem abgedeckt sind, sollten die grauen Emissionen dieser Vorläuferstoffe bei der Berechnung der grauen Emissionen komplexer Waren unberücksichtigt bleiben.
+(19)
+Zugelassene CBAM-Anmelder müssen eine jährliche CBAM-Erklärung vorlegen, die die Berechnung der grauen Emissionen enthält, die entweder auf Standardwerten oder auf tatsächlichen Werten, die von akkreditierten Prüfern überprüft wurden, beruht. Die Standardwerte sollten von der Kommission berechnet und zur Verfügung gestellt werden. Die Prüfung grauer Emissionen sollte daher nur bei tatsächlichen Werten angewendet werden.
+(20)
+Die während des Übergangszeitraums gesammelten Informationen deuten darauf hin, dass berichtspflichtige Schwierigkeiten haben, die erforderlichen Informationen über den in einem Drittland tatsächlich gezahlten CO2-Preis zu erhalten. Um den Abzug des CO2-Preises zu erleichtern, sollte die Kommission, soweit möglich, einen durchschnittlichen jährlichen CO2-Preis festlegen, der in EUR/Tonne CO2e des tatsächlich gezahlten CO2-Preises, auch auf Grundlage einer konservativen Schätzung, ausgedrückt wird, und zwar auf der Grundlage der besten verfügbaren Daten aus zuverlässigen, öffentlich zugänglichen Quellen und Informationen, die der Kommission von Drittländern zur Verfügung gestellt werden.
+(21)
+Die Nachweise, die für den Abzug eines tatsächlich gezahlten CO2-Preises erforderlich sind, beruhen auf Auskünften, die für die Bestimmung und Überprüfung der tatsächlichen grauen Emissionen relevant sind. Werden die grauen Emissionen auf der Grundlage von Standardwerten angegeben, so sollte es lediglich möglich sein, den Abzug des CO2-Preises unter Bezugnahme auf die jährlichen Standard-CO2-Preise, sofern verfügbar, in Anspruch zu nehmen. Da die grauen Emissionen von Vorläuferstoffen nicht berücksichtigt werden sollten, wenn sie bereits vom EU-EHS oder einem vollständig mit dem EU-EHS verknüpften CO2-Bepreisungssystem abgedeckt sind, ist der mit diesen grauen Emissionen verbundene CO2-Preis für den Abzug nicht relevant.
+(22)
+Zugelassene CBAM-Anmelder können eine Verringerung der Anzahl der abzugebenden CBAM-Zertifikate entsprechend dem im Ursprungsland für die angegebenen grauen Emissionen tatsächlich gezahlten CO2-Preis beantragen. Da der CO2-Preis in einem anderen Drittland als dem Ursprungsland der eingeführten Waren gezahlt werden kann, sollte dieser CO2-Preis ebenfalls abgezogen werden können.
+(23)
+Um die Zuverlässigkeit der im CBAM-Register enthaltenen Daten über graue Emissionen zu verbessern und die Übermittlung von Daten zu erleichtern, sollten akkreditierte Prüfer auf Antrag eines Betreibers aus Drittländern auf das CBAM-Register zugreifen, um die grauen Emissionen zu prüfen. Darüber hinaus sollten Muttergesellschaften dieser Betreiber oder beherrschende Einheiten Zugang zum CBAM-Register erhalten, um im Namen des kontrollierten Betreibers relevante Daten eintragen und austauschen zu können. Die Betreiber sollten verpflichtet sein, eine Nummer, unter der das Unternehmen bzw. die Tätigkeit registriert ist, anzugeben, über die sie sicher identifiziert werden können.
+(24)
+Um die Kohärenz mit der Verordnung (EG) Nr. 765/2008 des Europäischen Parlaments und des Rates (7) sowie mit der Durchführungsverordnung (EU) 2018/2067 der Kommission (8) zu gewährleisten, sollten Prüfer juristische Personen sein, die für die Zwecke der Verordnung (EU) 2023/956 durch Beschluss einer nationalen Akkreditierungsstelle akkreditiert sind. Bei Erlass dieses Beschlusses sollte die nationale Akkreditierungsstelle bei der Bewertung der Qualifikationen der juristischen Person die einschlägigen Tätigkeitsgruppen gemäß der Durchführungsverordnung (EU) 2018/2067 berücksichtigen.
+(25)
+Um die Durchführung der Verordnung (EU) 2023/956 auf nationaler Ebene zu fördern, sollten die Mitgliedstaaten sicherstellen, dass die zuständigen Behörden über alle erforderlichen Befugnisse verfügen, um ihre Funktionen und Pflichten auszuüben.
+(26)
+Die im Zusammenhang mit der Einrichtung, dem Betrieb und der Verwaltung der zentralen gemeinsamen Plattform entstehenden Kosten sollten durch Gebühren finanziert werden, die von zugelassenen CBAM-Anmeldern zu entrichten sind. Während der Laufzeit des ersten gemeinsamen öffentlichen Auftrags für die Einrichtung, den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform sollten diese Kosten zunächst zulasten des Gesamthaushaltsplans der Union gehen, und zu diesem Zweck sollten die Einnahmen aus diesen Gebühren dem Unionshaushalt zugewiesen werden, um die entsprechenden Kosten zu decken. Angesichts der Art der Einnahmen ist es angezeigt, die Einnahmen als interne zweckgebundene Einnahmen zu behandeln. Nach der Deckung der betreffenden Kosten verbleibende Einnahmen sollten dem Unionshaushalt zugewiesen werden. Der Kommission sollte die Befugnis übertragen werden, delegierte Rechtsakte zu erlassen, welche die Struktur und Höhe der Gebühren in einer Weise festlegen, dass die Organisation und Nutzung der zentralen gemeinsamen Plattform kosteneffizient sind, die Höhe der Gebühren so festgesetzt wird, dass damit ausschließlich die einschlägigen Kosten gedeckt werden, und unangemessene Verwaltungskosten vermieden werden. Ferner sollte die Kommission delegierte Rechtsakte erlassen, die für die Laufzeit der nachfolgenden gemeinsamen öffentlichen Aufträge festlegen, dass die Kosten für den Betrieb und die Verwaltung der Plattform direkt aus den Gebühren finanziert werden sollten.
+(27)
+Um zugelassenen CBAM-Anmeldern ausreichend Zeit zu geben, sich auf die Einhaltung der geänderten Verpflichtungen gemäß der Verordnung (EU) 2023/956 vorzubereiten, sollten die Mitgliedstaaten im Jahr 2027 mit dem Verkauf von CBAM-Zertifikaten für graue Emissionen von Waren beginnen, die im Jahr 2026 eingeführt wurden. Der Preis der 2027 erworbenen CBAM-Zertifikate, die den grauen Emissionen von im Jahr 2026 in die Union eingeführten Waren entsprechen, sollte die Preise der EU-EHS-Zertifikate des Jahres 2026 widerspiegeln.
+(28)
+Die Verpflichtung der zugelassenen CBAM-Anmelder, sicherzustellen, dass die Anzahl der CBAM-Zertifikate auf ihrem Konto im CBAM-Register am Ende jedes Quartals mindestens 80 % der grauen Emissionen entspricht, die mit den seit Beginn des Kalenderjahres eingeführten Waren verbunden sind, ist nicht ausreichend auf die erwartete finanzielle Anpassung zugeschnitten. Daher ist es notwendig, sowohl den Prozentsatz von 80 % auf 50 % zu senken als auch die kostenlose Zuteilung von EU-EHS-Zertifikaten zu integrieren. Darüber hinaus sollte der zugelassene CBAM-Anmelder die im Vorjahr in der CBAM-Erklärung übermittelten Informationen heranziehen können, wenn es sich um dieselben Waren und dieselben Drittländer handelt.
+(29)
+Ebenso sollte die Rückkaufobergrenze genauer an die Anzahl der CBAM-Zertifikate angepasst werden, die die zugelassenen CBAM-Anmelder im Einfuhrjahr erwerben müssen.
+(30)
+Da CBAM-Zertifikate ohne jeden Ausgleich gelöscht werden, ist ein Informationsfluss von der gemeinsamen zentralen Plattform zum CBAM-Register am Ende des Arbeitstages nicht erforderlich.
+(31)
+Gibt ein zugelassener CBAM-Anmelder aufgrund falscher Angaben eines Dritten, nämlich eines Betreibers, eines Prüfers oder einer unabhängigen Person, die die Unterlagen zum CO2-Preis bescheinigt, nicht die korrekte Anzahl von CBAM-Zertifikaten ab, so sollten die zuständigen Behörden bei der Verhängung von Sanktionen die jeweiligen besonderen Umstände wie Dauer, Schwere, Umfang, Vorsätzlichkeit oder Fahrlässigkeit oder Wiederholung der Verstöße oder die Kooperationsbereitschaft des zugelassenen CBAM-Anmelders berücksichtigen können. Dies würde eine Minderung der Sanktion bei geringfügigen oder unbeabsichtigten Fehlern ermöglichen.
+(32)
+Einführer, die keine zugelassenen CBAM-Anmelder sind und den massenbasierten Schwellenwert überschritten haben, sollten einer Sanktion gemäß Artikel 26 Absatz 2 unterliegen. Zu diesem Zweck sollten alle grauen Emissionen berücksichtigt werden, die mit den von diesem Einführer ohne Zulassung in dem betreffenden Kalenderjahr eingeführten Waren verbunden sind. Es sollte vorgesehen werden, dass die Zahlung der Sanktion den Einführer im Zusammenhang mit diesen Einfuhren von der Verpflichtung zur Vorlage einer CBAM-Erklärung und zur Abgabe von CBAM-Zertifikaten befreit. Die zuständigen Behörden sollten in der Lage sein, eine niedrigere Sanktion aufzuerlegen, um einen geringfügigen Verstoß oder seine Unbeabsichtigtheit zu berücksichtigen, bei dem der massenbasierte Schwellenwert um höchstens 10 % dieses Schwellenwerts überschritten wurde oder bei dem der Einführer vorläufig weiter Waren eingeführt hat und sein Antrag auf den Status eines zugelassenen CBAM-Anmelders abgelehnt wurde.
+(33)
+Die Verordnung (EU) 2023/956 gilt für bestimmte CO2-intensive Waren, die in die Union eingeführt werden. In Anhang I der Verordnung (EU) 2023/956 aufgeführte Waren enthalten in der Liste der Zementwaren „anderer kaolinischer Ton und Lehm“. Während gebrannter kaolinhaltiger Ton und Lehm zu den CO2-intensiven Erzeugnissen gehört, ist dies bei nicht gebranntem kaolinhaltigem Ton und Lehm nicht der Fall. Nicht gebrannter kaolinhaltiger Ton und Lehm sollte daher vom Anwendungsbereich der Verordnung (EU) 2023/956 ausgenommen werden.
+(34)
+In Anhang II der Verordnung (EU) 2023/956 sind die Waren aufgeführt, bei denen bei der Berechnung der grauen Emissionen nur direkte Emissionen berücksichtigt werden sollten. Bei Waren, die nicht in diesem Anhang aufgeführt sind, sollten sowohl direkte als auch indirekte Emissionen berücksichtigt werden. Da bei der Stromerzeugung indirekte Emissionen nicht relevant sind, sollte elektrischer Strom in das Warenverzeichnis in diesem Anhang aufgenommen werden.
+(35)
+Es ist notwendig, die Art und Weise der Bestimmung von Standardwerten zu vereinfachen, wenn für eine bestimmte Warenart keine zuverlässigen Daten für das Ausfuhrland zur Verfügung stehen. Um eine Verlagerung von CO2-Emissionen zu verhindern, sollte in solchen Fällen als Standardwert die durchschnittliche Emissionsintensität der zehn Ausfuhrländer mit den höchsten Emissionsintensitäten, für die zuverlässige Daten verfügbar sind, festgelegt werden, was ein angemessener Durchschnitt ist, um das Umweltziel des CBAM zu gewährleisten. Dies gilt unbeschadet der Möglichkeit, diese Standardwerte auf der Grundlage regionenspezifischer Merkmale gemäß Anhang IV Nummer 7 der Verordnung (EU) 2023/956 anzupassen.
+(36)
+Um bestimmte nicht wesentliche Bestimmungen der Verordnung (EU) 2023/956 zu ergänzen und zu ändern, sollte der Kommission gemäß Artikel 290 des Vertrags über die Arbeitsweise der Europäischen Union die Befugnis übertragen werden, Rechtsakte zu erlassen, um erforderlichenfalls den massenbasierten Schwellenwert in Anhang VII der genannten Verordnung gemäß Artikel 2 Absatz 3a der genannten Verordnung zu ändern, und die genannte Verordnung zu ergänzen, um festzulegen, dass die von den zugelassenen CBAM-Anmeldern zu entrichtenden Gebühren die Kosten für den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform direkt finanzieren. Es ist von besonderer Bedeutung, dass die Kommission im Zuge ihrer Vorbereitungsarbeit angemessene Konsultationen, auch auf der Ebene von Sachverständigen, durchführt, die mit den Grundsätzen in Einklang stehen, die in der Interinstitutionellen Vereinbarung vom 13. April 2016 über bessere Rechtsetzung (9) niedergelegt wurden. Um insbesondere für eine gleichberechtigte Beteiligung an der Vorbereitung delegierter Rechtsakte zu sorgen, erhalten das Europäische Parlament und der Rat alle Dokumente zur gleichen Zeit wie die Sachverständigen der Mitgliedstaaten, und ihre Sachverständigen haben systematisch Zugang zu den Sitzungen der Sachverständigengruppen der Kommission, die mit der Vorbereitung der delegierten Rechtsakte befasst sind.
+(37)
+Da die Ziele dieser Verordnung — nämlich die Vereinfachung bestimmter Verpflichtungen und die Stärkung des Mechanismus, den die Union eingeführt hat, um der Gefahr einer Verlagerung von CO2-Emissionen vorzubeugen und dadurch die globalen CO2-Emissionen zu verringern — von den Mitgliedstaaten nicht ausreichend verwirklicht werden können, sondern vielmehr wegen des Umfangs oder der Wirkungen der Maßnahme auf Unionsebene besser zu verwirklichen sind, kann die Union im Einklang mit dem in Artikel 5 des Vertrags über die Europäische Union verankerten Subsidiaritätsprinzip tätig werden. Entsprechend dem in demselben Artikel genannten Grundsatz der Verhältnismäßigkeit geht diese Verordnung nicht über das für die Verwirklichung dieser Ziele erforderliche Maß hinaus.
+(38)
+Die vorliegende Verordnung sollte am dritten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft treten, damit die delegierten Rechtsakte und Durchführungsrechtsakte im Rahmen der Verordnung (EU) 2023/956 rechtzeitig erlassen werden können.
+(39)
+Die Verordnung (EU) 2023/956 sollte daher entsprechend geändert werden —
+HABEN FOLGENDE VERORDNUNG ERLASSEN:
+Artikel 1
+Änderung der Verordnung (EU) 2023/956
+Die Verordnung (EU) 2023/956 wird wie folgt geändert:
+1.
+Artikel 2 wird wie folgt geändert:
+a)
+Absatz 3 erhält folgende Fassung:
+„(3) Abweichend von den Absätzen 1 und 2 gilt diese Verordnung nicht für im Rahmen militärischer Aktivitäten zu befördernde oder zu verwendende Waren im Sinne von Artikel 1 Nummer 49 der Delegierten Verordnung (EU) 2015/2446 der Kommission (*1).
+(*1) Delegierte Verordnung (EU) 2015/2446 der Kommission vom 28. Juli 2015 zur Ergänzung der Verordnung (EU) Nr. 952/2013 des Europäischen Parlaments und des Rates mit Einzelheiten zur Präzisierung von Bestimmungen des Zollkodex der Union (ABl. L 343 vom 29.12.2015, S. 1, ELI: http://data.europa.eu/eli/reg_del/2015/2446/oj).“
+"
+b)
+Folgender Absatz wird eingefügt:
+„(3a) Die vorliegende Verordnung gilt nicht für
+a)
+elektrischen Strom, der auf dem Festlandsockel oder in der ausschließlichen Wirtschaftszone eines Mitgliedstaats oder eines in Anhang III Nummer 1 oder 2 dieser Verordnung aufgeführten Landes oder Gebiets erzeugt wird.
+b)
+Wasserstoff mit Ursprung auf dem Festlandsockel oder in der ausschließlichen Wirtschaftszone eines Mitgliedstaats oder eines in Anhang III Nummer 1 dieser Verordnung aufgeführten Landes oder Gebiets.“
+2.
+Folgender Artikel wird eingefügt:
+„Artikel 2a
+De-minimis-Ausnahmeregelung
+(1) Ein Einführer, einschließlich Einführern mit dem Status eines zugelassenen CBAM-Anmelders, ist von den Verpflichtungen gemäß dieser Verordnung befreit, wenn die Eigenmasse der eingeführten Waren in einem bestimmten Kalenderjahr kumulativ den in Anhang VII Nummer 1 (im Folgenden ‚massenbasierter Schwellenwert‘) festgelegten massenbasierten Schwellenwert nicht überschreitet. Dieser Schwellenwert gilt für die Gesamteigenmasse aller Waren aller KN-Codes, aggregiert pro Einführer und pro Kalenderjahr. In solch einem Fall weist der betreffende Einführer, einschließlich Einführern mit dem Status eines zugelassenen CBAM-Anmelders, in der jeweiligen Zollanmeldung auf diese Befreiung hin.
+(2) Überschreitet ein Einführer, einschließlich Einführern mit dem Status eines zugelassenen CBAM-Anmelders, in dem betreffenden Kalenderjahr den massenbasierten Schwellenwert, so unterliegt der Einführer oder dieser zugelassene CBAM-Anmelder allen Verpflichtungen gemäß dieser Verordnung in Bezug auf alle grauen Emissionen, die mit allen in diesem Kalenderjahr eingeführten Waren verbunden sind.
+(3) Bis zum 30. April jedes Kalenderjahres bewertet die Kommission auf der Grundlage der Einfuhrdaten der vorangegangenen zwölf Kalendermonate, ob durch den massenbasierten Schwellenwert sichergestellt ist, dass Absatz 1 dieses Artikels für höchstens 1 % der mit den eingeführten Waren und Veredelungserzeugnissen verbundenen grauen Emissionen gilt. Die Kommission erlässt delegierte Rechtsakte in Einklang mit Artikel 28, um den massenbasierten Schwellenwert unter Anwendung der in Nummer 2 des Anhangs VII beschriebenen Methode zu ändern, wenn der Wert des sich daraus ergebenden Schwellenwerts um mehr als 15 Tonnen von dem geltenden Schwellenwert abweicht. Der geänderte massenbasierte Schwellenwert gilt ab dem 1. Januar des folgenden Kalenderjahres.
+(4) Dieser Artikel gilt nicht für Einfuhren von Strom oder Wasserstoff.“
+3.
+Artikel 3 wird wie folgt geändert:
+a)
+Nummer 15 erhält folgende Fassung:
+„15.
+‚Einführer‘ entweder die Person, die in eigenem Namen und auf eigene Rechnung eine Zollanmeldung zur Überlassung von Waren zum zollrechtlich freien Verkehr oder eine Abrechnung gemäß Artikel 175 Absatz 5 der Delegierten Verordnung (EU) 2015/2446 abgibt, oder — wenn die Zollanmeldung von einem indirekten Zollvertreter gemäß Artikel 18 der Verordnung (EU) Nr. 952/2013 abgegeben wird — die Person, auf deren Rechnung eine solche Anmeldung abgegeben wird;“
+b)
+Nummer 31 erhält folgende Fassung:
+„31.
+‚Betreiber‘ eine Person, die eine Anlage in einem Drittland betreibt oder kontrolliert, einschließlich einer Muttergesellschaft, die eine Anlage in einem Drittland kontrolliert;“.
+4.
+Artikel 5 wird wie folgt geändert:
+a)
+Absatz 1 erhält folgende Fassung:
+„(1) Jeder in einem Mitgliedstaat niedergelassene Einführer hat vor der Einfuhr von Waren in das Zollgebiet der Union den Status eines zugelassenen CBAM-Anmelders zu beantragen (im Folgenden ‚Antrag auf Zulassung‘).“
+b)
+Folgende Absätze werden eingefügt:
+„(1a) Ein indirekter Zollvertreter hat vor der Einfuhr von Waren in das Zollgebiet der Union den Status eines zugelassenen CBAM-Anmelders zu erlangen. Ein indirekter Zollvertreter fungiert als zugelassener CBAM-Anmelder, wenn dieser indirekte Zollvertreter von einem Einführer gemäß Artikel 18 der Verordnung (EU) Nr. 952/2013 benannt wird und sich bereit erklärt, als zugelassener CBAM-Anmelder zu fungieren, unabhängig davon, ob der Einführer nach Artikel 2a der vorliegenden Verordnung von den Verpflichtungen aus der vorliegenden Verordnung befreit ist.
+(1b) Findet Artikel 2a Anwendung, so stellt der Einführer den Zulassungsantrag in denjenigen Fällen, in denen dieser Einführer davon ausgeht, dass er den massenbasierten Schwellenwert überschreiten wird.“
+c)
+Absatz 2 erhält folgende Fassung:
+„(2) Ist der Einführer nicht in einem Mitgliedstaat niedergelassen, so hat der indirekte Zollvertreter den Status eines zugelassenen CBAM-Anmelders zu erlangen, unabhängig davon, ob der Einführer nach Artikel 2a von den Verpflichtungen aus dieser Verordnung befreit ist.“
+d)
+Folgender Absatz wird eingefügt:
+„(2a) Handelt ein indirekter Zollvertreter als zugelassener CBAM-Anmelder auf Rechnung eines Einführers, so unterliegt der indirekte Zollvertreter in Bezug auf die von diesem indirekten Zollvertreter auf Rechnung des Einführers eingeführten Waren den Verpflichtungen, die gemäß dieser Verordnung für diesen Einführer gelten.“
+e)
+Absatz 5 wird wie folgt geändert:
+i)
+Buchstabe g erhält folgende Fassung:
+„g)
+geschätzte Einfuhrmenge von Waren in das Zollgebiet der Union nach Warenart und Informationen über die Einfuhrmitgliedstaaten für das Kalenderjahr der Antragstellung und das darauffolgende Kalenderjahr;“
+ii)
+Folgender Buchstabe wird eingefügt:
+„ga)
+die Nummer des Zertifikats des zugelassenen Wirtschaftsbeteiligten (AEO-Zertifikat), sofern dem Antragsteller der Status eines zugelassenen CBAM-Anmelders erteilt wurde, gemäß Artikel 38 der Verordnung (EU) Nr. 952/2013;“
+f)
+Folgender Absatz wird eingefügt:
+„(7a) Ein zugelassener CBAM-Anmelder kann eine Person mit der Vorlage von CBAM-Erklärungen gemäß Artikel 6 beauftragen, die auf Rechnung und im Namen dieses zugelassenen CBAM-Anmelders handelt. Der zugelassene CBAM-Anmelder bleibt für die Einhaltung der gemäß dieser Verordnung für ihn geltenden Verpflichtungen verantwortlich.“
+5.
+Artikel 6 wird wie folgt geändert:
+a)
+Absätze 1 und 2 erhalten folgende Fassung:
+„(1) Jeder zugelassene CBAM-Anmelder nutzt das in Artikel 14 genannte CBAM-Register, um bis zum 30. September jedes Jahres, und zum ersten Mal im Jahr 2027 für das Jahr 2026, eine CBAM-Erklärung für das vorangegangene Kalenderjahr vorzulegen.“
+(2) Die CBAM-Erklärung muss folgende Angaben enthalten:
+a)
+die Gesamtmenge jeder im vorangegangenen Kalenderjahr eingeführten Warenart, ausgedrückt in Megawattstunden bei Strom und in Tonnen bei anderen Waren, einschließlich der eingeführten Waren unterhalb des massenbasierten Schwellenwerts;
+b)
+die gesamten grauen Emissionen der unter Buchstabe a genannten Waren in Tonnen CO2e-Emissionen pro Megawattstunde Strom oder, bei anderen Waren, in Tonnen CO2e-Emissionen pro Tonne der jeweiligen Warenart, berechnet gemäß Artikel 7 und — bei Ermittlung der grauen Emissionen auf Grundlage der tatsächlichen Emissionen — überprüft gemäß Artikel 8;
+c)
+die Gesamtzahl der den gesamten grauen Emissionen gemäß Buchstabe b entsprechenden CBAM-Zertifikate, die abgegeben werden müssen, nach Minderung aufgrund des in einem Drittland gezahlten CO2-Preises gemäß Artikel 9 und nach der Anpassung, die erforderlich ist, um dem Umfang, in dem EU-EHS-Zertifikate gemäß Artikel 31 kostenlos zugeteilt werden, Rechnung zu tragen;
+d)
+gegebenenfalls Kopien der vom akkreditierten Prüfer im Einklang mit Artikel 8 und Anhang VI erstellten Prüfberichte.“
+b)
+Absatz 6 erhält folgende Fassung:
+„(6) Der Kommission wird die Befugnis übertragen, Durchführungsrechtsakte in Bezug auf das Standardformat der CBAM-Erklärung zu erlassen, einschließlich detaillierter Angaben für jede Anlage und jedes Ursprungsland oder andere Drittland und jede zu meldende Warenart, mit der die Gesamtangaben gemäß Absatz 2 untermauert werden, insbesondere hinsichtlich der grauen Emissionen, des gezahlten CO2-Preises, des Standard-CO2-Preises für die Zwecke von Artikel 9 Absatz 4, in Bezug auf das Verfahren zur Einreichung der CBAM-Erklärung über das CBAM-Register sowie in Bezug auf die Modalitäten für die Abgabe der in Absatz 2 Buchstabe c genannten CBAM-Zertifikate gemäß Artikel 22 Absatz 1, insbesondere hinsichtlich des Verfahrens und der Auswahl der abzugebenden Zertifikate durch den zugelassenen CBAM-Anmelder. Diese Durchführungsrechtsakte werden gemäß dem in Artikel 29 Absatz 2 genannten Prüfverfahren erlassen.“
+6.
+Artikel 7 wird wie folgt geändert:
+a)
+Absatz 2 erhält folgende Fassung:
+„(2) Die mit anderen Waren als Strom verbundenen grauen Emissionen werden wie folgt ermittelt:
+a)
+auf der Grundlage der tatsächlichen Emissionen nach den Verfahren gemäß Anhang IV Nummern 2 und 3 oder
+b)
+durch Bezugnahme auf Standardwerte nach den Verfahren gemäß Anhang IV Nummer 4.1.“
+b)
+Absatz 5 erhält folgende Fassung:
+„(5) Der zugelassene CBAM-Anmelder führt im Einklang mit den Anforderungen gemäß Anhang V Aufzeichnungen über die zur Berechnung der grauen Emissionen erforderlichen Informationen. Diese Aufzeichnungen müssen ausreichend detailliert sein, damit gemäß Artikel 18 akkreditierte Prüfer erforderlichenfalls die grauen Emissionen gemäß Artikel 8 und Anhang VI prüfen können und damit die Kommission und die zuständige Behörde die CBAM-Erklärung gemäß Artikel 19 Absatz 2 überprüfen können.“
+c)
+Absatz 7 Buchstabe a erhält folgende Fassung:
+„a)
+die Anwendung der Elemente der in Anhang IV beschriebenen Berechnungsverfahren, einschließlich der Festlegung von Systemgrenzen von Herstellungsverfahren, die mit den vom EU-EHS abgedeckten Elementen der Berechnungsverfahren in Einklang stehen, und relevanten Vormaterialien (Vorläuferstoffen), Emissionsfaktoren, anlagenspezifischen Werten tatsächlicher Emissionen und Standardwerten sowie ihrer jeweiligen Anwendung auf einzelne Waren, sowie der Festlegung von Verfahren, durch die die Zuverlässigkeit der Daten gewährleistet wird, auf deren Grundlage die Standardwerte ermittelt werden, einschließlich des Detaillierungsgrads der Daten und einschließlich einer genaueren Festlegung, welche Waren als ‚einfache Waren‘ beziehungsweise ‚komplexe Waren‘ im Sinne von Anhang IV Nummer 1 einzustufen sind. In diesen Durchführungsrechtsakten sind auch die Elemente festzulegen, anhand deren nachgewiesen wird, dass die in Anhang IV Nummern 5 und 6 aufgeführten Kriterien, die erforderlich sind, um die Verwendung der tatsächlichen Emissionen für eingeführten Strom und für den bei der Herstellung von Waren verbrauchten Strom für die Zwecke der Absätze 2, 3 und 4 zu rechtfertigen, erfüllt sind; und“.
+7.
+Artikel 8 Absatz 1 erhält folgende Fassung:
+„(1) Werden die grauen Emissionen auf der Grundlage der tatsächlichen Emissionen ermittelt, so sorgt der zugelassene CBAM-Anmelder dafür, dass die in der CBAM-Erklärung gemäß Artikel 6 angegebenen gesamten grauen Emissionen von einem gemäß Artikel 18 akkreditierten Prüfer auf der Grundlage der in Anhang VI angegebenen Prüfungsgrundsätze geprüft werden.“
+8.
+Artikel 9 erhält folgende Fassung:
+„Artikel 9
+In einem Drittland gezahlter CO2-Preis
+(1) Wenn die grauen Emissionen auf der Grundlage der tatsächlichen Emissionen ermittelt werden, kann ein zugelassener CBAM-Anmelder in der CBAM-Erklärung eine Verringerung der Anzahl der abzugebenden CBAM-Zertifikate geltend machen, sodass dem in einem Drittland für die angegebenen grauen Emissionen gezahlten CO2-Preis Rechnung getragen wird. Die Verringerung kann nur in Anspruch genommen werden, wenn der CO2-Preis in einem Drittland tatsächlich gezahlt wurde. In diesem Fall werden jede verfügbare Erstattung und jede andere verfügbare Form von Ausgleich in dem betreffenden Land berücksichtigt, die bzw. der zu einer Verringerung des CO2-Preises geführt hätte.
+(2) Der zugelassene CBAM-Anmelder bewahrt die Unterlagen auf, die benötigt werden, um nachzuweisen, dass auf die angegebenen grauen Emissionen in einem Drittland ein CO2-Preis angewandt und dieser wie in Absatz 1 dargelegt tatsächlich entrichtet wurde. Der zugelassene CBAM-Anmelder bewahrt insbesondere Nachweise über verfügbare Erstattungen oder jede andere verfügbare Form von Ausgleich auf, insbesondere Bezugnahmen auf die einschlägigen Rechtsvorschriften dieses Landes. Die in diesen Unterlagen enthaltenen Informationen sind von einer Person zu bescheinigen, die von dem zugelassenen CBAM-Anmelder und den Behörden des Drittlands unabhängig ist. Aus den Unterlagen müssen der Name und die Kontaktdaten dieser unabhängigen Person hervorgehen. Der zugelassene CBAM-Anmelder bewahrt auch die Nachweise darüber auf, dass dieser CO2-Preis tatsächlich entrichtet wurde.
+(3) Der zugelassene CBAM-Anmelder bewahrt die in Absatz 2 genannten Aufzeichnungen bis zum Ende des vierten Jahres nach dem Jahr auf, in dem die CBAM-Erklärung vorgelegt wurde oder hätte vorgelegt werden müssen.
+(4) Abweichend von den Absätzen 1, 2 und 3 kann ein zugelassener CBAM-Anmelder in der CBAM-Erklärung eine Verringerung der Anzahl der abzugebenden CBAM-Zertifikate beantragen, um den für die angegebenen grauen Emissionen entrichteten CO2-Preis unter Zugrundelegung der jährlichen Standard-CO2-Preise zu berücksichtigen. In diesem Fall werden jede verfügbare Erstattung und jede andere verfügbare Form von Ausgleich in dem betreffenden Land berücksichtigt, die bzw. der zu einer Verringerung dieses Standard-CO2-Preises geführt hätte. Die Verringerung kann nur dann geltend gemacht werden, wenn in den im Drittland geltenden Vorschriften ein CO2-Preis festgelegt wurde und für dieses Drittland, auch auf konservativer Basis, ein jährlicher Standard-CO2-Preis ermittelt werden kann. Werden die grauen Emissionen auf der Grundlage von Standardwerten ermittelt, so kann eine Verringerung nur unter Bezugnahme auf die jährlichen Standard-CO2-Preise in Anspruch genommen werden.
+Ab 2027 kann die Kommission für Drittländer, in denen Vorschriften für CO2-Bepreisung in Kraft sind, den Standard-CO2-Preis für diese Drittländer bestimmen und die entsprechenden Informationen in dem in Artikel 14 genannten CBAM-Register für diese Drittländer zur Verfügung stellen sowie die zugrunde liegende Methode veröffentlichen. Zu diesem Zweck stützt sich die Kommission auf die besten verfügbaren Daten aus zuverlässigen, öffentlich zugänglichen Informationen sowie auf Informationen, die von diesen Drittländern bereitgestellt werden. Die Kommission berücksichtigt jede verfügbare Erstattung und jede andere verfügbare Form von Ausgleich in dem betreffenden Drittland, die bzw. der zu einer Verringerung dieses Standard-CO2-Preises geführt hätte.
+(5) Der Kommission wird die Befugnis übertragen, Durchführungsrechtsakte in Bezug auf die Umwandlung des gemäß Absatz 1 des vorliegenden Artikels tatsächlich gezahlten jährlichen durchschnittlichen CO2-Preises und der jährlichen Standard-CO2-Preise nach Absatz 4 des vorliegenden Artikels in eine entsprechende Verringerung der Anzahl der abzugebenden CBAM-Zertifikate zu erlassen. Diese Rechtsakte regeln auch die Umwandlung des in ausländischer Währung ausgedrückten CO2-Preises in Euro zum Jahresdurchschnittswechselkurs, die erforderlichen Nachweise der tatsächlichen Zahlung des CO2-Preises, Beispiele relevanter Erstattungen oder anderer Formen von Ausgleich gemäß Absatz 1 des vorliegenden Artikels, die Qualifikationen der unabhängigen Person gemäß Absatz 2 des vorliegenden Artikels und die Bedingungen zur Sicherstellung der Unabhängigkeit dieser Person. Diese Durchführungsrechtsakte werden gemäß dem in Artikel 29 Absatz 2 genannten Prüfverfahren erlassen.“
+9.
+Artikel 10 erhält folgende Fassung:
+„Artikel 10
+Registrierung von Betreibern und Anlagen in Drittländern
+(1) Die Kommission registriert auf Ersuchen eines Betreibers einer in einem Drittland befindlichen Anlage die Angaben zu diesem Betreiber und zu seiner Anlage in dem in Artikel 14 genannten CBAM-Register.
+(2) Der in Absatz 1 genannte Antrag auf Registrierung muss die folgenden Angaben enthalten, die bei der Registrierung in das CBAM-Register aufgenommen werden:
+a)
+Name, Anschrift, nationale Registrierungsnummer des Unternehmens bzw. der Tätigkeit und Kontaktdaten des Betreibers sowie gegebenenfalls seiner beherrschenden Einheiten, einschließlich der Muttergesellschaft dieses Betreibers, zusammen mit den Belegen;
+b)
+den Standort jeder Anlage, einschließlich der vollständigen Anschrift und der geografischen Längen- und Breitengradkoordinaten mit sechs Dezimalstellen;
+c)
+die Hauptgeschäftstätigkeit der Anlage.
+(3) Die Kommission übermittelt dem Betreiber eine Mitteilung über die Registrierung im CBAM-Register. Die Registrierung ist für die Dauer von fünf Jahren nach dem Datum der an den Betreiber der Anlage ergangenen Mitteilung über die Registrierung gültig.
+(4) Der Betreiber unterrichtet die Kommission unverzüglich über alle Änderungen der in Absatz 2 genannten Angaben, die nach der Registrierung eintreten, und die Kommission aktualisiert die entsprechenden Angaben im CBAM-Register.
+(5) Der Betreiber
+a)
+ermittelt die nach den Verfahren in Anhang IV berechneten grauen Emissionen nach Art der Waren, die in der in Absatz 1 genannten Anlage hergestellt werden;
+b)
+trägt dafür Sorge, dass die unter Buchstabe a genannten grauen Emissionen im Einklang mit den in Anhang VI festgelegten Prüfungsgrundsätzen von einem gemäß Artikel 18 akkreditierten Prüfer geprüft werden;
+c)
+bewahrt eine Kopie des Prüfberichts sowie Aufzeichnungen der zur Berechnung der mit Waren verbundenen grauen Emissionen gemäß den Anforderungen in Anhang V erforderlichen Informationen für einen Zeitraum von vier Jahren nach Durchführung der Prüfung auf, sowie gegebenenfalls eine Kopie der Unterlagen, die erforderlich sind, um nachzuweisen, dass auf die angegebenen grauen Emissionen in einem Drittland ein CO2-Preis angewandt wurde, der tatsächlich gezahlt wurde, bis zum Ende des vierten Jahres nach dem Jahr, in dem die unabhängige Person die in diesen Unterlagen enthaltenen Informationen gemäß Artikel 9 Absatz 2 bescheinigt hat;
+d)
+ermittelt gegebenenfalls den in einem Drittland gemäß Artikel 9 gezahlten CO2-Preis und lädt die entsprechenden Belege und Nachweise hoch.
+(6) Die in Absatz 5 Buchstabe c genannten Aufzeichnungen müssen hinreichend detailliert sein, um die Prüfung der grauen Emissionen gemäß Artikel 8 und Anhang VI und eine Überprüfung der CBAM-Erklärung im Einklang mit Artikel 19 zu ermöglichen, die von einem zugelassenen CBAM-Anmelder abgegeben wurde, an den die einschlägigen Informationen gemäß Absatz 7 weitergegeben wurden.
+(7) Ein Betreiber kann die in Absatz 5 genannten Informationen über die Prüfung grauer Emissionen und den in einem Drittland gezahlten CO2-Preis an einen zugelassenen CBAM-Anmelder weitergeben. Der zugelassene CBAM-Anmelder ist berechtigt, diese weitergegebenen Informationen zu nutzen, um seiner Verpflichtung nach Artikel 8 nachzukommen.
+(8) Der Betreiber kann jederzeit die Streichung seiner Registrierung aus dem CBAM-Register beantragen. Die Kommission streicht auf einen solchen Antrag und nach Unterrichtung der zuständigen Behörden die Registrierung dieses Betreibers und seiner Anlage aus dem CBAM-Register, sofern die betreffenden Informationen nicht für die Überprüfung eingereichter CBAM-Erklärungen erforderlich sind. Die Kommission kann, nachdem sie dem betreffenden Betreiber Gelegenheit gegeben hat, gehört zu werden, und nach Rücksprache mit den jeweils zuständigen Behörden auch die Informationen aus dem Register streichen, wenn die Kommission feststellt, dass die Angaben zu diesem Betreiber nicht mehr zutreffend sind. Die Kommission setzt die zuständigen Behörden über eine solche Streichung in Kenntnis.“
+10.
+Folgender Artikel wird eingefügt:
+„Artikel 10a
+Registrierung akkreditierter Prüfer
+(1) Wird eine Akkreditierung gemäß Artikel 18 erteilt, so reicht der Prüfer bei der zuständigen Behörde des Mitgliedstaats, in dem die nationale Akkreditierungsstelle niedergelassen ist, einen Antrag auf Registrierung im CBAM-Register ein. Der Prüfer stellt einen Antrag auf Registrierung innerhalb von zwei Monaten nach dem Tag, an dem die Akkreditierung erteilt wurde, allerdings nicht vor dem 1. September 2026. Die zuständige Behörde registriert die Angaben über den akkreditierten Prüfer im CBAM-Register.
+(2) Der in Absatz 1 genannte Antrag auf Registrierung in das CBAM-Register muss mindestens die folgenden Angaben enthalten:
+a)
+Name und eindeutige Akkreditierungsidentifizierung des Prüfers;
+b)
+alle für CBAM relevanten Geltungsbereiche der Akkreditierung;
+c)
+das Land, in dem der Prüfer niedergelassen ist;
+d)
+das Datum des Inkrafttretens der Akkreditierung und das Enddatum der für das CBAM relevanten Akkreditierungszertifikate;
+e)
+jedwede Angaben über administrative Maßnahmen, die dem Prüfer auferlegt wurden und für das CBAM relevant sind;
+f)
+Kopie des für das CBAM relevanten Akkreditierungszertifikats.
+Die Angaben nach Buchstabe a) werden bei der Registrierung des Prüfers in das CBAM-Register aufgenommen.
+(3) Die zuständige Behörde übermittelt dem Prüfer eine Mitteilung über die Registrierung im CBAM-Register. Die zuständige Behörde setzt durch das CBAM-Register außerdem die Kommission und die anderen zuständigen Behörden über die Registrierung in Kenntnis.
+(4) Der Prüfer unterrichtet die zuständige Behörde über alle Änderungen der in Absatz 2 genannten Angaben, die nach der Registrierung in das CBAM-Register eintreten. Die zuständige Behörde stellt sicher, dass das CBAM-Register entsprechend aktualisiert wird.
+(5) Für die Zwecke des Artikels 10 Absatz 5 Buchstabe b verwendet der Prüfer das CBAM-Register, um die grauen Emissionen zu überprüfen.
+(6) Die zuständige Behörde streicht einen Prüfer aus dem CBAM-Register, wenn dieser Prüfer nicht mehr gemäß Artikel 18 akkreditiert ist oder wenn er seiner Verpflichtung gemäß Absatz 4 des vorliegenden Artikels nicht nachgekommen ist. Die zuständige Behörde setzt die Kommission und die anderen zuständigen Behörden über die Streichung aus dem Register in Kenntnis. Die zuständige Behörde löscht die Angaben über diesen akkreditierten Prüfer aus dem CBAM-Register, sofern diese Angaben nicht für die Überprüfung der vorgelegten CBAM-Erklärungen erforderlich sind.“
+11.
+Artikel 11 wird wie folgt geändert:
+a)
+Absatz 1 Unterabsatz 1 erhält folgende Fassung:
+„Jeder Mitgliedstaat benennt die für die Wahrnehmung ihrer Aufgaben und Verantwortlichkeiten im Rahmen dieser Verordnung zuständige Behörde, unterrichtet die Kommission hierüber und stellt sicher, dass die zuständige Beörde mit allen notwendigen Befugnissen ausgestattet wird, um diese Aufgaben und Verantwortlichkeiten zu erfüllen.“
+b)
+Folgender Absatz wird angefügt:
+„(3) Für die Zwecke des Berichts gemäß Artikel 30 Absatz 6 übermitteln die zuständigen Behörden auf Ersuchen der Kommission und auf der Grundlage des Fragebogens einschlägige Informationen über die Durchführung dieser Verordnung.“
+12.
+Artikel 14 wird wie folgt geändert:
+a)
+Die Absätze 3 und 4 erhalten folgende Fassung:
+„(3) Das CBAM-Register enthält in einem gesonderten Abschnitt des Registers die Angaben zu den Betreibern und den Anlagen in Drittländern, die gemäß Artikel 10 Absatz 2 registriert sind, sowie die Angaben über die akkreditierten Prüfer, die gemäß Artikel 10a registriert sind.
+(4) Die in den Absätzen 2 und 3 genannten Angaben im CBAM-Register sind vertraulich, mit Ausnahme der Namen, Anschriften, Registrierungsnummern des Unternehmens bzw. der Tätigkeit, Kontaktdaten der Betreiber, Standorte von Anlagen in Drittländern sowie der in Artikel 10a Absatz 2 genannten Angaben über akkreditierte Prüfer. Ein Betreiber kann sich dafür entscheiden, seinen Namen, seine Anschrift, die Registrierungsnummer des Unternehmens bzw. der Tätigkeit, seine Kontaktdaten und den Standort seiner Anlagen der Öffentlichkeit nicht zugänglich zu machen. Die öffentlich verfügbaren Angaben im CBAM-Register werden von der Kommission in einem interoperablen Format zugänglich gemacht.“
+b)
+Absatz 6 erhält folgende Fassung:
+„(6) Die Kommission erlässt Durchführungsrechtsakte in Bezug auf die Infrastruktur und die spezifischen Prozesse und Verfahren des CBAM-Registers, einschließlich der in Artikel 15 genannten Risikoanalyse, der elektronischen Datenbanken, die die in den Absätzen 2 und 3 dieses Artikels genannten Informationen enthalten, der Verfahren und technischen Anforderungen für die in Artikel 5 Absatz 7a genannte Beauftragung, der Angaben der Konten in dem in Artikel 16 genannten CBAM-Register, der in Artikel 20 genannten Übermittlung der Informationen zu Verkauf und Rückkauf der CBAM-Zertifikate an das CBAM-Register, der in Artikel 25 Absatz 3 genannten abgeglichenen Informationen sowie der in Artikel 25a Absatz 3 genannten Informationen. Diese Durchführungsrechtsakte werden nach dem in Artikel 29 Absatz 2 genannten Prüfverfahren erlassen.“
+13.
+Artikel 17 wird wie folgt geändert:
+a)
+Absatz 1 Unterabsatz 2 wird durch folgenden Unterabsatz ersetzt:
+„Bevor die zuständige Behörde den Status eines zugelassenen CBAM-Anmelders gewährt, kann sie über das CBAM-Register die einschlägigen zuständigen Behörden oder die Kommission zu der Frage konsultieren, ob die in Absatz 2 festgelegten Kriterien erfüllt sind. Die Konsultation darf 15 Kalendertage nicht überschreiten.“
+b)
+Absatz 5 erhält folgende Fassung:
+„(5) Damit die Erfüllung der Kriterien gemäß Absatz 2 Buchstabe b des vorliegenden Artikels gewährleistet ist, verlangt die zuständige Behörde die Leistung einer Sicherheit, wenn der Antragsteller nicht in den zwei Geschäftsjahren vor dem Jahr, in dem der Antrag gemäß Artikel 5 Absatz 1 gestellt wurde, durchgängig niedergelassen war.
+Die zuständige Behörde legt die Höhe dieser Sicherheitsleistung auf den als aggregierten Wert der Anzahl der CBAM-Zertifikate berechneten Betrag fest, die der zugelassene CBAM-Anmelder gemäß Artikel 22 aufgrund der gemäß Artikel 5 Absatz 5 Buchstabe g angegebenen Wareneinfuhren abgeben müsste, unter Berücksichtigung der Anpassung, die erforderlich ist, um dem Umfang, in dem EU-EHS-Zertifikate gemäß Artikel 31 kostenlos zugeteilt werden, Rechnung zu tragen. Die Sicherheitsleistung wird als auf erstes Anfordern zahlbare Bankbürgschaft von einem in der Union tätigen Finanzinstitut oder als andere Form der Bürgschaft gestellt, die dieselbe Gewähr bietet.“
+c)
+Absatz 7 erhält folgende Fassung:
+„(7) Die zuständige Behörde gibt die Sicherheit unmittelbar nach dem 30. September des zweiten Jahres frei, in dem der zugelassene CBAM-Anmelder CBAM-Zertifikate gemäß Artikel 22 abgegeben hat.“
+d)
+Folgender Absatz wird eingefügt:
+„(7a) Abweichend von Artikel 4 kann ein Einführer oder indirekter Zollvertreter, der bis zum 31. März 2026 einen Antrag gemäß Artikel 5 gestellt hat, vorläufig weiterhin Waren einführen, bis die zuständige Behörde eine Entscheidung gemäß diesem Artikel trifft.
+Verweigert die zuständige Behörde die Erteilung der Zulassung gemäß Absatz 3 des vorliegenden Artikels, so ermittelt die zuständige Behörde innerhalb eines Monats nach dem Datum der Entscheidung die mit den zwischen dem 1. Januar 2026 und dem Datum der Entscheidung eingeführten Waren verbundenen grauen Emissionen auf der Grundlage der gemäß Artikel 25 Absatz 3 übermittelten Informationen und unter Bezugnahme auf Standardwerte gemäß den in Anhang IV festgelegten Methoden und auf der Grundlage anderer einschlägiger Informationen.
+Diese derart ermittelten Emissionen werden für die Berechnung der Sanktionen gemäß Artikel 26 Absatz 2a verwendet.“
+e)
+Absatz 8 Unterabsatz 2 erhält folgende Fassung:
+„Bevor die zuständige Behörde den Status eines zugelassenen CBAM-Anmelders widerruft, räumt sie dem zugelassenen CBAM-Anmelder die Möglichkeit ein, angehört zu werden. Die zuständige Behörde kann die einschlägigen zuständigen Behörden oder die Kommission über das CBAM-Register zu den Bedingungen und Kriterien für den Widerruf konsultieren. Die Konsultation darf 15 Kalendertage nicht überschreiten.“
+f)
+Absatz 10 Buchstabe e erhält folgende Fassung:
+„e)
+die spezifischen Fristen, den Umfang und das Format des in den Absätzen 1 und 8 genannten Konsultationsverfahrens.“
+14.
+Artikel 18 wird wie folgt geändert:
+a)
+Absatz 1 wird gestrichen;
+b)
+Absatz 2 erhält folgende Fassung:
+„(2) Eine nationale Akkreditierungsstelle kann auf Ersuchen eine juristische Person als Prüfer für die Zwecke der vorliegenden Verordnung akkreditieren, wenn sie aufgrund der bei ihr eingereichten Unterlagen zu der Auffassung gelangt, dass diese Person befähigt ist, bei der Wahrnehmung der Aufgaben im Zusammenhang mit der Prüfung der grauen Emissionen gemäß den Artikeln 8 und 10 die Prüfungsgrundsätze gemäß Anhang VI anzuwenden. Ist die juristische Person gemäß der Durchführungsverordnung (EU) 2018/2067 für relevante Tätigkeiten akkreditiert, so berücksichtigt die nationale Akkreditierungsstelle solch eine Akkreditierung bei der Bewertung derjenigen Qualifikationen einer akkreditierten Prüfstelle, die für die Durchführung der Prüfung für die Zwecke der vorliegenden Verordnung erforderlich sind.“
+15.
+Artikel 19 Absatz 3 Unterabsatz 2 erhält folgende Fassung:
+„Die Kommission erleichtert ferner den Informationsaustausch mit den zuständigen Behörden über betrügerische Aktivitäten, die gezogenen Schlussfolgerungen gemäß Artikel 25a und gemäß Artikel 26 verhängte Sanktionen.“
+16.
+Artikel 20 wird wie folgt geändert:
+a)
+Absatz 1 erhält folgende Fassung:
+„(1) Ab dem 1. Februar 2027 verkaufen die Mitgliedstaaten über eine zentrale gemeinsame Plattform CBAM-Zertifikate an zugelassene CBAM-Anmelder, die in dem jeweiligen Mitgliedstaat niedergelassen sind.“
+b)
+Absatz 3 erhält folgende Fassung:
+„(3) Die Informationen über den Verkauf und den Rückkauf von CBAM-Zertifikaten auf der zentralen gemeinsamen Plattform werden am Ende jedes Arbeitstags an das CBAM-Register übermittelt.“
+c)
+Folgender Absatz wird eingefügt:
+„(5a) Die im Zusammenhang mit der Einrichtung, dem Betrieb und der Verwaltung der zentralen gemeinsamen Plattform entstandenen Kosten werden durch Gebühren finanziert, die von zugelassenen CBAM-Anmeldern zu entrichten sind.
+Während der Laufzeit des ersten gemeinsamen öffentlichen Auftrags für die Einrichtung, den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform werden diese Kosten zunächst aus dem Gesamthaushaltsplan der Union getragen. Zu diesem Zweck stellen die durch die Gebühren erzielten Einnahmen interne zweckgebundene Einnahmen gemäß Artikel 21 Absatz 3 Buchstabe a der Verordnung (EU, Euratom) 2024/2509 des Europäischen Parlaments und des Rates (*2) dar. Diese Einnahmen werden zur Deckung der Kosten für die Einrichtung, den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform zugewiesen. Nach der Deckung dieser Kosten verbleibende Einnahmen werden dem Unionshaushalt zugewiesen.
+Für die Laufzeit nachfolgender gemeinsamer Aufträge für den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform erlässt die Kommission einen delegierten Rechtsakt gemäß Artikel 28 zur Ergänzung der vorliegenden Verordnung, um festzulegen, dass die von zugelassenen CBAM-Anmeldern zu entrichtenden Gebühren die Kosten für den Betrieb und die Verwaltung der zentralen gemeinsamen Plattform direkt finanzieren.
+(*2) Verordnung (EU, Euratom) 2024/2509 des Europäischen Parlaments und des Rates vom 23. September 2024 über die Haushaltsordnung für den Gesamthaushaltsplan der Union (ABl. L, 2024/2509, 26.9.2024, ELI: http://data.europa.eu/eli/reg/2024/2509/oj).“
+"
+d)
+Absatz 6 erhält folgende Fassung:
+„(6) Der Kommission wird die Befugnis übertragen, delegierte Rechtsakte gemäß Artikel 28 zur Ergänzung dieser Verordnung zu erlassen, in denen die Fristen, die Verwaltung, die Struktur und die Höhe der Gebühren und andere Aspekte im Zusammenhang mit der Abwicklung des Verkaufs und des Rückkaufs von CBAM-Zertifikaten sowie die Organisation und Nutzung der zentralen gemeinsamen Plattform genauer festgelegt werden, wobei Kohärenz mit den Verfahren gemäß der Delegierten Verordnung (EU) 2023/2830 der Kommission (*3) anzustreben ist. Mit den delegierten Rechtsakten wird sichergestellt, dass die Organisation und Nutzung der zentralen gemeinsamen Plattform kosteneffizient erfolgt, dass die Höhe der Gebühren so festgesetzt wird, dass sie ausschließlich die einschlägigen Kosten deckt, und dass unangemessene Verwaltungskosten vermieden werden.
+(*3) Delegierte Verordnung (EU) 2023/2830 der Kommission vom 17. Oktober 2023 zur Ergänzung der Richtlinie 2003/87/EG des Europäischen Parlaments und des Rates durch Festlegung von Vorschriften über den zeitlichen und administrativen Ablauf sowie andere Aspekte der Versteigerung von Treibhausgasemissionszertifikaten (ABl. L, 2023/2830, 20.12.2023, ELI: http://data.europa.eu/eli/reg_del/2023/2830/oj).“
+"
+17.
+Artikel 21 wird wie folgt geändert:
+a)
+Absatz 1 Unterabsatz 1 erhält folgende Fassung:
+„(1) Die Kommission berechnet den Preis der CBAM-Zertifikate nach den in der Delegierten Verordnung (EU) 2023/2830 beschriebenen Verfahren als Durchschnitt der Schlusspreise der EU-EHS-Zertifikate auf der Auktionsplattform für jede Kalenderwoche.“
+b)
+Folgender Absatz wird eingefügt:
+„(1a) Abweichend von Absatz 1 berechnet die Kommission den Preis der CBAM-Zertifikate, der sich auf die gemäß Artikel 6 Absatz 2 Buchstabe b betreffend das Jahr 2026 angegebenen grauen Emissionen bezieht, im Einklang mit den in der Delegierten Verordnung (EU) 2023/2830 festgelegten Verfahren als vierteljährlichen Durchschnitt der Schlusspreise der EU-EHS-Zertifikate auf der Auktionsplattform bezogen auf das Quartal der Einfuhr der Waren, mit denen diese grauen Emissionen verbunden sind.“
+c)
+Absatz 3 erhält folgende Fassung:
+„(3) Der Kommission wird die Befugnis übertragen, Durchführungsrechtsakte zur Anwendung der gemäß der Absätze 1 und 1a des vorliegenden Artikels vorgesehenen Methodik zur Berechnung des Preises der CBAM-Zertifikate sowie zu den praktischen Modalitäten für die Veröffentlichung dieses Preises zu erlassen. Diese Durchführungsrechtsakte werden nach dem in Artikel 29 Absatz 2 genannten Prüfverfahren erlassen.“
+18.
+Artikel 22 wird wie folgt geändert:
+a)
+Absatz 1 erhält folgende Fassung:
+„(1) Der zugelassene CBAM-Anmelder gibt bis zum 30. September jedes Jahres, und zum ersten Mal im Jahr 2027 für das Jahr 2026, über das CBAM-Register eine Anzahl von CBAM-Zertifikaten ab, die den für das Kalenderjahr vor der Abgabe gemäß Artikel 6 Absatz 2 Buchstabe c angegebenen und gemäß Artikel 8 geprüften grauen Emissionen entspricht. Die Kommission löscht abgegebene CBAM-Zertifikate aus dem CBAM-Register. Der zugelassene CBAM-Anmelder stellt sicher, dass die erforderliche Anzahl an CBAM-Zertifikaten auf seinem Konto im CBAM-Register verfügbar ist.“
+b)
+Absatz 2 erhält folgende Fassung:
+„(2) Ab 2027 stellt der zugelassene CBAM-Anmelder sicher, dass die Anzahl der CBAM-Zertifikate auf seinem Konto im CBAM-Register am Ende eines jeden Quartals mindestens 50 % der grauen Emissionen aller Waren entspricht, die er seit Beginn des Kalenderjahres eingeführt hat; die Anzahl wird unter Bezugnahme auf Folgendes bestimmt:
+a)
+die Standardwerte nach den in Anhang IV festgelegten Verfahren ohne den in Abschnitt 4.1 des genannten Anhangs aufgeführten Aufschlag; oder
+b)
+die Anzahl der CBAM-Zertifikate, die im Einklang mit Absatz 1 für das Kalenderjahr abgegeben wurden, das dem Jahr der Abgabe vorausging, sofern sich die Zollanmeldung für die Einfuhr von Waren auf dieselben Waren nach KN-Code und Ursprungsland bezieht wie die CBAM-Erklärung, die in dem Kalenderjahr vorgelegt wurde, das dem aktuellen Jahr vorausging.
+Für die Zwecke dieses Absatzes wird die Anpassung für die kostenlose Zuteilung gemäß Artikel 31 berücksichtigt.“
+c)
+Folgender Absatz wird eingefügt:
+„(2a) Der zugelassene CBAM-Anmelder muss der in Absatz 2 festgelegten Verpflichtung bis zum Ende desjenigen Quartals, das auf das Quartal folgt, in dem der massenbasierte Schwellenwert überschritten wird, nachkommen.“
+19.
+Artikel 23 wird wie folgt geändert:
+a)
+Absatz 1 Unterabsatz 2 erhält folgende Fassung:
+„Die Kommission kauft im Namen des Mitgliedstaats, in dem der zugelassene CBAM-Anmelder niedergelassen ist, die überzähligen CBAM-Zertifikate über die in Artikel 20 genannte zentrale gemeinsame Plattform zurück. Der zugelassene CBAM-Anmelder reicht das Ersuchen um Rückkauf jeweils bis zum 31. Oktober des Jahres ein, in dem die CBAM-Zertifikate abgegeben wurden.“
+b)
+Absatz 2 erhält folgende Fassung:
+„(2) Die Anzahl der CBAM-Zertifikate, die nach Maßgabe von Absatz 1 zurückgekauft werden können, ist auf die Gesamtzahl der CBAM-Zertifikate begrenzt, zu deren Ankauf der zugelassene CBAM-Anmelder gemäß Artikel 22 Absatz 2 im Kalenderjahr des Erwerbs der CBAM-Zertifikate verpflichtet war.
+Überschreitet ein zugelassener CBAM-Anmelder, der in der Annahme, dass er den massenbasierten Schwellenwert gemäß Artikel 2a überschreiten würde, CBAM-Zertifikate in einem Kalenderjahr erworben hat, diesen Schwellenwert nicht, so werden auf Antrag des zugelassenen CBAM-Anmelders alle diese CBAM-Zertifikate gemäß Absatz 1 des vorliegenden Artikels zurückgekauft.“
+c)
+Folgender Absatz wird eingefügt:
+„(2a) Abweichend von Absatz 2 können CBAM-Zertifikate, die im Jahr 2027 in Bezug auf die grauen Emissionen für das Jahr 2026 erworben wurden, 2027 zurückgekauft werden.“
+(20)
+Artikel 24 erhält folgende Fassung:
+„Artikel 24
+Löschung von CBAM-Zertifikaten
+(1) Die Kommission löscht am 1. November jedes Jahres alle CBAM-Zertifikate, die in dem Jahr vor dem vorangegangenen Kalenderjahr gekauft wurden und auf dem Konto eines zugelassenen CBAM-Anmelders im CBAM-Register verblieben sind. Diese CBAM-Zertifikate werden ohne Ausgleich gelöscht.
+(2) Abweichend von Absatz 1 löscht die Kommission am 1. November 2027 alle CBAM-Zertifikate, die in Bezug auf die grauen Emissionen für das Jahr 2026 gekauft wurden. Diese CBAM-Zertifikate werden ohne Ausgleich gelöscht.
+(3) Ist die Anzahl der abzugebenden CBAM-Zertifikate Gegenstand eines anhängigen Rechtsstreits in einem Mitgliedstaat, löscht die Kommission nur die über die strittige Anzahl hinausgehende Zahl an CBAM-Zertifikaten. Die zuständige Behörde des Mitgliedstaats, in dem der zugelassene CBAM-Anmelder niedergelassen ist, teilt der Kommission unverzüglich jegliche relevanten Informationen mit.“
+21.
+In Artikel 25 erhalten Absätze 1 bis 4 folgende Fassung:
+„(1) Unbeschadet des Artikels 2a gestatten die Zollbehörden die Einfuhr von Waren durch andere Personen als zugelassene CBAM-Anmelder nicht.
+(2) Die Zollbehörden übermitteln der Kommission regelmäßig und automatisch, insbesondere im Wege des gemäß Artikel 56 Absatz 5 der Verordnung (EU) Nr. 952/2013 eingerichteten Überwachungsmechanismus, spezifische Informationen zu den zur Einfuhr angemeldeten Waren. Diese Informationen umfassen die EORI-Nummer oder die gemäß Artikel 6 Absatz 2 der Delegierten Verordnung (EU) 2015/2446 angegebene Form der Identifizierung des Einführers oder des zugelassenen CBAM-Anmelders sowie die CBAM-Kontonummer des zugelassenen CBAM-Anmelders, den achtstelligen KN-Code der Waren, die Menge, das Ursprungsland, das Datum der Zollanmeldung und das Zollverfahren. Wenn der Einführer keine EORI-Nummer hat, teilen die Zollbehörden der Kommission auch den Namen, die Anschrift und, soweit verfügbar, die Kontaktdaten des Einführers mit.
+(3) Die Kommission übermittelt die in Absatz 2 genannten Informationen regelmäßig der zuständigen Behörde des Mitgliedstaats, in dem der zugelassene CBAM-Anmelder oder der Einführer niedergelassen ist, und gleicht diese Informationen für jeden CBAM-Anmelder mit den gemäß Artikel 14 im CBAM-Register eingetragenen Daten ab.
+(4) Die Zollbehörden dürfen gemäß Artikel 12 Absatz 1 der Verordnung (EU) Nr. 952/2013 vertrauliche Informationen, die sie im Zuge der Wahrnehmung ihrer Aufgaben erheben oder die ihnen auf vertraulicher Basis übermittelt werden, an die Kommission und die zuständige Behörde des Mitgliedstaats, in dem der Status eines zugelassenen CBAM-Anmelders zuerkannt wurde, oder die zuständige Behörde des Mitgliedstaats, in dem der zugelassene CBAM-Anmelder oder Einführer niedergelassen ist, übermitteln.“
+22.
+Folgender Artikel wird eingefügt:
+„Artikel 25a
+Überwachung und Durchsetzung des massenbasierten Schwellenwerts
+(1) Die Kommission überwacht die Einfuhr von Waren zum Zweck der Überwachung der Einhaltung des massenbasierten Schwellenwerts.
+Auch die zuständigen Behörden des Mitgliedstaats, in dem der Einführer niedergelassen ist, können die Einhaltung des massenbasierten Schwellenwerts überwachen.
+Die Kommission tauscht regelmäßig und automatisch über das CBAM-Register diejenigen Informationen mit den zuständigen Behörden aus, die für die Überwachung der Einführer erforderlich sind. Diese Informationen enthalten eine Liste derjenigen Einführer, die 90 % des massenbasierten Schwellenwerts überschreiten.
+(2) Gelangt die Kommission auf der Grundlage einer vorläufigen Bewertung sowie der ihr von den Zollbehörden gemäß Artikel 25 Absatz 2 übermittelten Informationen zu der Auffassung, dass ein Einführer den massenbasierten Schwellenwert überschritten hat, so übermittelt sie der zuständigen Behörde des Mitgliedstaats, in dem der Einführer niedergelassen ist, diese Information sowie die Grundlage für ihre vorläufige Bewertung.
+Die zuständige Behörde kann anfordern, dass der Einführer oder die Kommission Nachweise erbringt, die für die Beurteilung der Frage, ob der Einführer den massenbasierten Schwellenwert überschritten hat, erforderlich sind. Reichen die Nachweise nicht aus, um zu beurteilen, ob der Einführer diesen Schwellenwert überschritten hat, so können die zuständigen Behörden zusätzliche Nachweise von den Zollbehörden anfordern, sofern solche Nachweise verfügbar sind.
+(3) Gelangt die zuständige Behörde zu dem Schluss, dass ein Einführer, der kein zugelassener CBAM-Anmelder ist, den massenbasierten Schwellenwert überschritten hat, so erlässt sie unverzüglich eine entsprechende Entscheidung. Die Entscheidung ist zu begründen und enthält eine Rechtsmittelbelehrung. Die zuständige Behörde unterrichtet den Einführer über die nach dieser Verordnung geltenden Verpflichtungen, einschließlich gegebenenfalls der Verpflichtung, den Status eines zugelassenen CBAM-Anmelders gemäß Artikel 5 zu erlangen, bevor weitere Waren eingeführt werden. Außerdem teilt die zuständige Behörde diese Entscheidung den Zollbehörden und der Kommission über das CBAM-Register mit.
+Wird ein Einführer durch einen oder mehrere indirekte Zollvertreter vertreten und übersteigt er den massenbasierten Schwellenwert, so setzt die zuständige Behörde die gemäß Artikel 5 Absatz 1a oder Absatz 2 benannten indirekten Zollvertreter hiervon in Kenntnis.
+Das Einlegen eines Rechtsbehelfs gegen eine Entscheidung, mit der festgestellt wird, dass der Einführer den massenbasierten Schwellenwert überschritten hat, hat keine aufschiebende Wirkung.
+(4) Zwecks Feststellung, ob ein Einführer den massenbasierten Schwellenwert überschritten hat, lässt die zuständige Behörde eine Vorgehensweise, Vorkehrung oder eine Reihe solcher Vorgehensweisen oder Vorkehrungen außer Acht, die in erster Linie oder als einem der Hauptzwecke dazu eingeführt wurden, den massenbasierten Schwellenwert zu unterschreiten, und welche unangemessen sind.
+Eine Vorgehensweise, Vorkehrung oder eine Reihe von Vorgehensweisen oder Vorkehrungen gelten als unangemessen, wenn unter Berücksichtigung aller relevanten Fakten und Umstände nicht davon ausgegangen werden kann, dass sie aus triftigen wirtschaftlichen Gründen im Zusammenhang mit der Geschäftstätigkeit des Einführers eingeführt wurde.
+Für den Zweck von Artikel 17 Absatz 2 Buchstabe a, und von Artikel 26 Absatz 2a gilt der Einführer als an einem schwerwiegenden Verstoß gegen diese Verordnung beteiligt, wenn die zuständige Behörde zu dem Schluss gelangt, dass der Einführer an einer Vorgehensweise, Vorkehrung oder einer Reihe von Vorgehensweisen oder Vorkehrungen beteiligt war, die als unangemessen angesehen wird.
+(5) Für den Zweck der Überwachung gemäß diesem Artikel, ermittelt die Kommission regelmäßig, mindestens einmal pro Kalenderjahr oder wann immer dies erforderlich ist, auf der Grundlage einer Risikoanalyse im Zusammenhang mit dem massenbasierten Schwellenwert und unter Berücksichtigung der im CBAM-Register enthaltenen Informationen, der von den Zollbehörden gemäß Artikel 25 übermittelten Daten und anderer einschlägiger Informationsquellen, einschließlich Unregelmäßigkeiten, die im Rahmen von Kontrollen nach Artikel 15 Absatz 1 festgestellt werden, spezifische Risikofaktoren und besonders zu beachtende Punkte. Diese Risikofaktoren und besonders zu beachtenden Punkte werden den zuständigen Behörden und gegebenenfalls den Zollbehörden mitgeteilt.“
+23.
+Artikel 26 wird wie folgt geändert:
+a)
+Absatz 1 erhält folgende Fassung:
+„(1) Einem zugelassenen CBAM-Anmelder, der nicht bis zum 30. September jedes Jahres die Anzahl an CBAM-Zertifikaten abgibt, die den grauen Emissionen entspricht, die mit den im vorausgegangenen Kalenderjahr eingeführten Waren verbunden sind, wird eine Sanktion auferlegt. Diese Sanktion entspricht der Sanktion wegen Emissionsüberschreitung gemäß Artikel 16 Absatz 3 der Richtlinie 2003/87/EG, erhöht gemäß Artikel 16 Absatz 4 der genannten Richtlinie, für das Jahr der Einfuhr der Waren. Die Sanktion gilt für jedes CBAM-Zertifikat, das der zugelassene CBAM-Anmelder nicht abgegeben hat.“
+b)
+Folgender Absatz wird eingefügt:
+„(1a) Abweichend von Absatz 1 des vorliegenden Artikels kann die zuständige Behörde die in Absatz 1 genannte Sanktion mindern, wenn ein zugelassener CBAM-Anmelder aufgrund falscher Angaben eines Dritten, nämlich eines Betreibers, eines Prüfers oder einer unabhängigen Person, die die in Artikel 9 Absatz 2 genannten Unterlagen über den CO2-Preis bescheinigt, nicht die korrekte Anzahl von CBAM-Zertifikaten abgibt. Die verhängte Sanktion muss wirksam, verhältnismäßig und abschreckend sein und insbesondere der Dauer, der Schwere, dem Umfang, der Vorsätzlichkeit oder der Wiederholung des Verstoßes oder dem Grad der Zusammenarbeit des zugelassenen CBAM-Anmelders mit der zuständigen Behörde Rechnung tragen.“
+c)
+Folgender Absatz wird eingefügt:
+„(2a) Absatz 2 gilt auch für Einführer, die keine zugelassenen CBAM-Anmelder sind, sofern sie den massenbasierten Schwellenwert überschreiten. Zu diesem Zweck werden alle grauen Emissionen berücksichtigt, die mit den von diesem Einführer in dem betreffenden Kalenderjahr eingeführten Waren in Verbindung stehen. Die Zahlung der Sanktion befreit den Einführer von der Verpflichtung zur Vorlage einer CBAM-Erklärung und zur Abgabe von CBAM-Zertifikaten im Zusammenhang mit diesen Einfuhren.
+Abweichend von Unterabsatz 1 des vorliegenden Paragraphen kann die zuständige Behörde die in Absatz 2 des vorliegenden Artikels vorgesehene Sanktion mindern, wenn ein Einführer den massenbasierten Schwellenwert um höchstens 10 % dieses Schwellenwerts überschritten hat, oder in den in Artikel 17 Absatz 7a genannten Fällen. Diese Sanktion muss wirksam, verhältnismäßig und abschreckend sein und darf nicht niedriger sein als die in Absatz 1 vorgesehene Sanktion. Die Zahlung der Sanktion befreit den Einführer von der Verpflichtung zur Vorlage einer CBAM-Erklärung und zur Abgabe von CBAM-Zertifikaten im Zusammenhang mit diesen Einfuhren.“
+d)
+Absatz 3 erhält folgende Fassung:
+„(3) Die Zahlung der Sanktion gemäß den Absätzen 1 und 1a entbindet den zugelassenen CBAM-Anmelder nicht von der Verpflichtung, die für ein bestimmtes Jahr ausstehende Anzahl an CBAM-Zertifikaten abzugeben.“
+e)
+Folgender Absatz wird eingefügt:
+„(4a) Für die Zwecke der Absätze 1 und 2 des vorliegenden Artikels berechnet die zuständige Behörde die Gesamtanzahl der CBAM-Zertifikate, die auf der Grundlage der Eigenmasse der eingeführten Waren und unter Bezugnahme auf die grauen Emissionen, die durch Standardwerte gemäß den in Anhang IV festgelegten Methoden und unter Berücksichtigung der Anpassung für die kostenlose Zuteilung gemäß Artikel 31 ermittelt wurden, hätten abgegeben werden müssen.“
+24.
+Artikel 27 Absatz 2 Buchstabe b erhält folgende Fassung:
+„b)
+die künstliche Aufteilung von Einfuhren, auch mittels unangemessener Vorkehrungen, um eine Überschreitung des massenbasierten Schwellenwerts zu vermeiden.“
+25.
+Artikel 28 wird wie folgt geändert:
+a)
+Die Absätze 2 und 3 erhalten folgende Fassung:
+„(2) Die Befugnis zum Erlass delegierter Rechtsakte gemäß Artikel 2 Absätze10 und 11, Artikel 2a Absatz 3, Artikel 18 Absatz 3, Artikel 20 Absätze 5a und 6 sowie Artikel 27 Absatz 6 wird der Kommission für einen Zeitraum von fünf Jahren ab dem 20. Oktober 2025 übertragen. Die Kommission erstellt spätestens neun Monate vor Ablauf des Zeitraums von fünf Jahren einen Bericht über die Befugnisübertragung. Die Befugnisübertragung verlängert sich stillschweigend um weitere Zeiträume gleicher Länge, es sei denn, das Europäische Parlament oder der Rat widersprechen einer solchen Verlängerung spätestens drei Monate vor Ablauf des jeweiligen Zeitraums.
+(3) Die Befugnisübertragung gemäß Artikel 2 Absätze10 und 11, Artikel 2a Absatz 3, Artikel 18 Absatz 3, Artikel 20 Absätze 5 und 6 sowie Artikel 27 Absatz 6 kann vom Europäischen Parlament oder vom Rat jederzeit widerrufen werden.“
+b)
+Absatz 7 erhält folgende Fassung:
+„(7) Ein delegierter Rechtsakt, der gemäß Artikel 2 Absätze 10 oder 11, Artikel 2a Absatz 3, Artikel 18 Absatz 3, Artikel 20 Absätze 5a und 6 oder Artikel 27 Absatz 6 erlassen wurde, tritt nur in Kraft, wenn weder das Europäische Parlament noch der Rat innerhalb einer Frist von zwei Monaten nach Übermittlung dieses Rechtsakts an das Europäische Parlament und den Rat Einwände erhoben hat oder wenn vor Ablauf dieser Frist das Europäische Parlament und der Rat beide der Kommission mitgeteilt haben, dass sie keine Einwände erheben werden. Auf Initiative des Europäischen Parlaments oder des Rates wird diese Frist um zwei Monate verlängert.“
+26.
+Artikel 30 Absatz 6 Buchstabe b wird wie folgt geändert:
+a)
+Ziffer i erhält folgende Fassung:
+„i)
+des Verwaltungssystems, einschließlich der Umsetzung und Verwaltung der Sicherheitsleistungen und der Zulassung von CBAM-Anmeldern durch die Mitgliedstaaten;“
+b)
+Folgende Ziffer wird angefügt:
+„v)
+der Anwendung des massenbasierten Schwellenwerts, einschließlich der Möglichkeit, diesen Schwellenwert anzuheben und einen zusätzlichen Schwellenwert auf der Grundlage von Sendungen einzuführen.“
+27.
+Artikel 36 Absatz 2 wird wie folgt geändert:
+a)
+Buchstabe b erhält folgende Fassung:
+„Artikel 2 Absatz 2 und Artikel 2a, 4, 6 bis 9, 10a, 15, 19 und 21, die Artikel 22 Absatz 1 und Absatz 3 sowie die Artikel 23 bis 27 und 31 gelten ab dem 1. Januar 2026;“
+b)
+Folgende Buchstaben werden angefügt:
+„c)
+Artikel 22 Absatz 2 gilt ab dem 1. Januar 2027;
+d)
+Artikel 20 Absätze 1, 3, 4 und 5 gelten ab dem 1. Februar 2027.“
+28.
+In Anhang I wird der KN-Code „2507 00 80 — anderer kaolinischer Ton und Lehm“ ersetzt durch „ex 2507 00 80 — anderer kaolinhaltiger Ton und Lehm, ausgenommen nicht gebrannter kaolinhaltiger Ton und Lehm“;
+29.
+In Anhang II wird folgende Tabelle angefügt:
+„Strom
+KN-Code
+Treibhausgas
+2716 00 00 — Elektrischer Strom
+Kohlenstoffdioxid“
+30.
+Anhang IV wird gemäß Anhang I der vorliegenden Verordnung geändert.
+31.
+In Anhang V Abschnitt 2 wird folgender Buchstabe angefügt:
+„e)
+Informationen und die verwendete Methode zur Berechnung der grauen Emissionen.“
+32.
+Anhang VI Abschnitt 2 Buchstabe k Ziffer iii erhält folgende Fassung:
+„iii)
+Identifizierung der Anlagen, in denen die Vormaterialien (Vorläuferstoffe) hergestellt wurden, und die tatsächlichen Emissionen aus der Herstellung dieser Materialien;“.
+33.
+Anhang II der vorliegenden Verordnung wird als neuer Anhang VII angefügt.
+Artikel 2
+Inkrafttreten
+Diese Verordnung tritt am dritten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Diese Verordnung ist in allen ihren Teilen verbindlich und gilt unmittelbar in jedem Mitgliedstaat.
+Geschehen zu Straßburg am 8. Oktober 2025.
+Im Namen des Europäischen Parlaments
+Die Präsidentin
+R. METSOLA
+Im Namen des Rates
+Die Präsidentin
+M. BJERRE
+(1)
+ABl. C, C/2025/3201, 2.7.2025, ELI: http://data.europa.eu/eli/C/2025/3201/oj.
+(2) Standpunkt des Europäischen Parlaments vom 10. September 2025 (noch nicht im Amtsblatt veröffentlicht) und Beschluss des Rates vom 29. September 2025.
+(3) Verordnung (EU) 2023/956 des Europäischen Parlaments und des Rates vom 10. Mai 2023 zur Schaffung eines CO2-Grenzausgleichssystems (ABl. L 130 vom 16.5.2023, S. 52, ELI: http://data.europa.eu/eli/reg/2023/956/oj).
+(4) Verordnung (EG) Nr. 1186/2009 des Rates vom 16. November 2009 über das gemeinschaftliche System der Zollbefreiungen (ABl. L 324 vom 10.12.2009, S. 23, ELI: http://data.europa.eu/eli/reg/2009/1186/oj).
+(5) Delegierte Verordnung (EU) 2015/2446 der Kommission vom 28. Juli 2015 zur Ergänzung der Verordnung (EU) Nr. 952/2013 des Europäischen Parlaments und des Rates mit Einzelheiten zur Präzisierung von Bestimmungen des Zollkodex der Union (ABl. L 343 vom 29.12.2015, S. 1, ELI: http://data.europa.eu/eli/reg_del/2015/2446/oj).
+(6) Richtlinie 2003/87/EG des Europäischen Parlaments und des Rates vom 13. Oktober 2003 über ein System für den Handel mit Treibhausgasemissionszertifikaten in der Union und zur Änderung der Richtlinie 96/61/EG des Rates (ABl. L 275 vom 25.10.2003, S. 32, ELI: http://data.europa.eu/eli/dir/2003/87/oj).
+(7) Verordnung (EG) Nr. 765/2008 des Europäischen Parlaments und des Rates vom 9. Juli 2008 über die Vorschriften für die Akkreditierung und zur Aufhebung der Verordnung (EWG) Nr. 339/93 des Rates (ABl. L 218 vom 13.8.2008, S. 30, ELI: http://data.europa.eu/eli/reg/2008/765/oj).
+(8) Durchführungsverordnung (EU) 2018/2067 der Kommission vom 19. Dezember 2018 über die Prüfung von Daten und die Akkreditierung von Prüfstellen gemäß der Richtlinie 2003/87/EG des Europäischen Parlaments und des Rates (ABl. L 334 vom 31.12.2018, S. 94, ELI: http://data.europa.eu/eli/reg_impl/2018/2067/oj).
+(9)
+ABl. L 123 vom 12.5.2016, S. 1, ELI: http://data.europa.eu/eli/agree_interinstit/2016/512/oj.
+ANHANG I
+Anhang IV wird wie folgt geändert:
+1.
+Nummer 3 erhält folgende Fassung:
+„(3) BESTIMMUNG DER TATSÄCHLICHEN GRAUEN EMISSIONEN KOMPLEXER WAREN
+Für die Bestimmung der spezifischen tatsächlichen grauen Emissionen komplexer Waren, die in einer bestimmten Anlage hergestellt werden, ist die folgende Gleichung anzuwenden:
+Hierbei sind:
+AttrEmg
+die zugeordneten Emissionen (attributed emissions) von Waren (goods) g;
+ALg
+die Aktivitätsrate von Waren (activity level of the goods), was die Menge der im Berichtszeitraum in dieser Anlage hergestellten Waren ist, und
+EEInpMat
+die grauen Emissionen von Vormaterialien (Vorläuferstoffen) (embedded emissions of the input materials), die während des Herstellungsverfahrens verwendet wurden. Es sind nur die in Anhang I aufgeführten Vormaterialien (Vorläuferstoffe) mit Ursprung in Drittländern und Gebieten, die nicht gemäß Abschnitt 1 in Anhang III ausgenommen sind, zu berücksichtigen. Die relevanten EEInpMat sind wie folgt zu berechnen:
+Hierbei sind:
+Mi
+die Masse des Vormaterials (Vorläuferstoff) (input material) i, das im Rahmen des Herstellungsverfahrens verwendet wird, und
+SEEi
+die spezifischen grauen Emissionen des Vormaterials (Vorläuferstoffs) i. Für SEEi verwendet der Anlagenbetreiber den Wert der Emissionen aus der Anlage, in der das Vormaterial (Vorläuferstoffs) hergestellt wurde, sofern die Daten dieser Anlage hinreichend gemessen werden können.“
+2.
+Nummer 4 erhält folgende Fassung:
+„4. BESTIMMUNG DER STANDARDWERTE GEMÄẞ ARTIKEL 7 ABSÄTZE 2 UND 3
+Zur Bestimmung der Standardwerte dürfen für die Bestimmung der grauen Emissionen nur tatsächliche Werte verwendet werden. Liegen keine tatsächlichen Daten vor, so sind Literaturwerte zu verwenden. Standardwerte sind auf der Grundlage der besten verfügbaren Daten festzulegen. Die besten verfügbaren Daten stützen sich auf zuverlässige und öffentlich zugängliche Informationen. Standardwerte sind regelmäßig im Wege der nach Artikel 7 Absatz 7 erlassenen Durchführungsrechtsakte auf der Grundlage der aktuellsten und zuverlässigsten Informationen zu überprüfen, einschließlich Informationen, die von einem Drittland oder einer Gruppe von Drittländern zur Verfügung gestellt werden.“
+3.
+Nummer 4.1 erhält folgende Fassung:
+„4.1. Standardwerte gemäß Artikel 7 Absatz 2
+Standardwerte entsprechen der durchschnittlichen Emissionsintensität eines jeden Ausfuhrlandes und für jede der in Anhang I aufgeführten Waren außer Strom zuzüglich eines proportional gestalteten Aufschlags. Dieser Aufschlag wird gemäß den nach Artikel 7 Absatz 7 erlassenen Durchführungsrechtsakten bestimmt und in einer angemessenen Höhe festgelegt, um für die Umweltintegrität des CBAM zu sorgen, wobei auf die aktuellsten und verlässlichsten Informationen, auch auf Grundlage der während des Übergangszeitraums gesammelten Informationen, zurückgegriffen wird. Können für das Ausfuhrland keine zuverlässigen Daten für eine bestimmte Warenart herangezogen werden, so basieren die Standardwerte auf der durchschnittlichen Emissionsintensität der zehn Ausfuhrländer mit den höchsten Emissionsintensitäten, für die verlässliche Daten für diese Art von Waren herangezogen werden können.“
+4.
+Nummer 7 Absatz 2 erhält folgende Fassung:
+„Können Anmelder für Waren, die in einem Drittland, einer Gruppe von Drittländern oder einer Region innerhalb eines Drittlands hergestellt wurden, auf der Grundlage verlässlicher Daten nachweisen, dass alternative regionenspezifische angepasste Standardwerte niedriger sind als die von der Kommission festgelegten Standardwerte, so können erstere verwendet werden.“
+ANHANG II
+Folgender Anhang VII wird angefügt:
+„ANHANG VII
+Der massenbasierte Schwellenwert
+1.
+Der in Artikel 2a genannte massenbasierte Schwellenwert wird auf 50 Tonnen Eigenmasse festgesetzt.
+2.
+Zu dem in Artikel 2a Absatz 3 genannten Zweck ist folgende Methode anzuwenden:
+so ausgewählt, dass
+Hierbei
+ist 99 %
+die Emissionszielvorgabe;
+ist
+der Massenschwellenwert in Tonnen, der es ermöglicht, eine bestimmte Emissionszielvorgabe zu erfassen;
+sind die jährlichen Emissionen je Einführer:
+ist qi,j
+die Einfuhrmenge in Tonnen je Einführer i des KN-Codes j;
+ist Ji
+die Zahl der eingeführten KN-Codes je Einführer i in den vier betrachteten Sektoren (Aluminium, Zement, Düngemittel sowie Eisen und Stahl);
+ist EIj
+die Emissionsintensität für den KN-Code j (1);
+Total emissions:
+die Gesamt-CO2-Emissionen der vier betrachteten CBAM-Sektoren, d. h. die Summe der entsprechenden Emissionen für alle Einführer:
+,
+wobei N die Zahl der Einführer ist;
+die Gesamtmenge in Tonnen derjenigen eingeführten Waren, die in Anhang I aufgeführt sind, je Einführer i;
+ist
+eine Indikatorfunktion, die gleich 1 ist, wenn
+(d. h. wenn ein Einführer Mengen einführt, die über dem Massenschwellenwert
+liegen), andernfalls 0.
+Um Unsicherheiten in Bezug auf Veränderungen im Handelsgefüge zu erfassen und gleichzeitig das Umweltziel dieser Verordnung zu wahren, wird der oben genannten Emissionszielvorgabe eine Marge von 0,25 Prozentpunkten hinzugefügt.
+Der Schwellenwert ist auf die nächste Zehnerstelle zu runden.“
+(1) Die Emissionsintensitäten Ej basieren auf den Standardwerten (ohne Aufschlag) für die für den Übergangszeitraum veröffentlichten Emissionen. Bei Zement- und Düngemittelerzeugnissen werden die direkten und indirekten Emissionen berücksichtigt; bei Aluminium-, Eisen- und Stahlerzeugnissen werden nur die direkten Emissionen berücksichtigt. Bei künftigen Aktualisierungen des Schwellenwerts sind die Standardwerte nach den in Anhang IV festgelegten Methoden ohne den in Anhang IV Abschnitt 4.1 genannten Aufschlag festzulegen.
+ELI: http://data.europa.eu/eli/reg/2025/2083/oj
+ISSN 1977-0642 (electronic edition)
