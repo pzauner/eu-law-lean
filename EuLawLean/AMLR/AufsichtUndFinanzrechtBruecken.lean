@@ -7,17 +7,19 @@ import EuLawLean.SEPA.EchtzeitueberweisungenUndVoP
 import EuLawLean.PSD2.GeltungUndZugang
 import EuLawLean.DSGVO.Betroffenenrechte
 import EuLawLean.DSGVO.HaftungUndBussgeld
+import EuLawLean.Hinweisgeber.MeldekanaeleUndFristen
 
 /-!
-# EU-Geldwäscheverordnung (AMLR): Übergangsrecht (Art. 89–90, Anhang VI) und fünf Live-Finanzrechts- und Datenschutzbrücken (VO (EU) 2024/1624)
+# EU-Geldwäscheverordnung (AMLR): Übergangsrecht (Art. 89–90, Anhang VI) und sechs Live-Finanzrechts-, Datenschutz- und Hinweisgeberbrücken (VO (EU) 2024/1624)
 
 Rechtsakt: Verordnung (EU) 2024/1624 (AMLR), Amtsblattfassung ABl. L, 2024/1624, 19.6.2024
-(`32024R1624`, DE/EN/FR ohne Berichtigung), mit fünf echten Live-Cross-Act-Brücken zu:
+(`32024R1624`, DE/EN/FR ohne Berichtigung), mit sechs echten Live-Cross-Act-Brücken zu:
 1. `EuLawLean.Geldtransfer` (TFR II, `02023R1113-20230609`),
 2. `EuLawLean.MiCA` (`02023R1114-20240109`),
 3. `EuLawLean.Zahlungskonten` (PAD, `32014L0092`),
 4. `EuLawLean.SEPA` (`02012R0260-20240408`) & `EuLawLean.PSD2` (`02015L2366-20250117`),
-5. `EuLawLean.DSGVO` (`02016R0679-20160504`).
+5. `EuLawLean.DSGVO` (`02016R0679-20160504`),
+6. `EuLawLean.Hinweisgeber` (RL (EU) 2019/1937, `02019L1937-20241230`) i. V. m. Art. 14 AMLR und Art. 60 AMLD6.
 
 Zentrale Übergangs- und Cross-Act-Befunde in diesem Modul:
 * **Zeitlicher Systembruch Art. 80 Abs. 3 Satz 2 vs. Art. 90 UAbs. 2:**
@@ -25,29 +27,34 @@ Zentrale Übergangs- und Cross-Act-Befunde in diesem Modul:
   **`10. Juli 2027`** gilt (Fußballvermittler und Profifußballvereine ab **`10. Juli 2029`**).
   Dennoch erlegt Art. 80 Abs. 3 Satz 2 den Mitgliedstaaten bereits bis zum **`10. Oktober 2024`**
   (zwei Jahre und neun Monate vor dem Geltungsbeginn!) eine Mitteilungspflicht für bestehende
-  niedrigere Bargeldobergrenzen auf; ebenso laufen zahlreiche AMLA-Mandate (Art. 19 Abs. 9,
-  Art. 20 Abs. 3, Art. 28, Art. 69 Abs. 3) bereits am **`10. Juli 2026`** ab.
-* **Brücke 1 — AMLR × TFR II (1-Cent-Schwellenbruch an exakt `1.000,00 EUR` & Anhang-VI-Lücke):**
+  niedrigere Bargeldobergrenzen auf; vorbereitende AMLA-RTS-Mandate (Art. 19 Abs. 9, Art. 20 Abs. 3,
+  Art. 28, Art. 69 Abs. 3) knüpfen an das Inkrafttreten an und liefen zum **`10. Juli 2026`** ab.
+* **Brücke 1 — AMLR × TFR II (Exakter 1-Cent-Schwellenbruch an `1.000,00 EUR` & Stichtagsgating):**
   1. Am **`10. Juli 2027`** ersetzt die AMLR die CDD-, BO- und Bargeldregeln der AMLD4
      (RL (EU) 2015/849) über Art. 89 & Anhang VI AMLR; Anhang VI springt jedoch von
      `Artikel 19 → Artikel 36` direkt zu `Artikel 20` und lässt die durch Art. 38 TFR II
-     eingefügten `Art. 18 Abs. 5–6, 19a und 19b AMLD4` ohne Tabellenzeile.
-  2. Für gelegentliche Kryptowertetransfers mit einer selbst gehosteten Adresse entsteht ein
-     dreistufiges Regime mit scharfem **Schwellenbruch bei exakt `1.000,00 EUR`**:
-     - `< 1.000,00 EUR`: TFR II Travel Rule gilt ab `0 EUR`, AMLR Art. 19 Abs. 3 Buchst. b verlangt
-       mind. Kunden-ID (Art. 20 Abs. 1 Buchst. a), AMLR Art. 40 verlangt Self-Hosted-Risikominderung,
-       TFR II Art. 14 Abs. 5 / 16 Abs. 2 verlangt noch keine Eigentumsprüfung.
-     - **Exakt `1.000,00 EUR`**: AMLR Art. 19 Abs. 3 Buchst. a (`≥ 1.000 EUR`) löst bereits die
-       **volle CDD** aus, während TFR II Art. 14 Abs. 5 / 16 Abs. 2 (`> 1.000 EUR`) die
-       Eigentums- und Kontrollprüfung der selbst gehosteten Adresse **noch nicht** auslöst!
-     - `> 1.000,00 EUR`: Beide Pflichten greifen kumulativ.
-* **Brücke 2 — AMLR × MiCA (Reine Krypto-Beratung ausgenommen & Art.-79-Verbot überlagert MiCA):**
+     eingefügten `Art. 18 Abs. 5–6, 19a und 19b AMLD4` ohne Tabellenzeile (sachlich fortgeführt
+     durch Art. 37 und Art. 40 AMLR).
+  2. Zeitliche Stichtage werden strikt getrennt gegatet (`30. 12. 2024` TFR II vs. `10. 7. 2027` AMLR).
+  3. Für gelegentliche Kryptowertetransfers mit einer selbst gehosteten Adresse ab `10. 7. 2027`
+     entsteht ein dreistufiges Regime mit exaktem **Cent-Schwellenbruch bei `1.000,00 EUR`**:
+     - `999,99 EUR` (`99_999` Cent): TFR II Travel Rule gilt ab `0 EUR`, AMLR Art. 19 Abs. 3 Buchst. b
+       verlangt mind. Kunden-ID (Art. 20 Abs. 1 Buchst. a), AMLR Art. 40 verlangt Self-Hosted-Risikominderung,
+       TFR II Art. 14 Abs. 5 / 16 Abs. 2 verlangt noch keine Eigentumsprüfung (`.nein`).
+     - **Exakt `1.000,00 EUR` (`100_000` Cent)**: AMLR Art. 19 Abs. 3 Buchst. a (`≥ 1.000 EUR`) löst
+       bereits **volle CDD** aus, während TFR II Art. 14 Abs. 5 / 16 Abs. 2 (`> 1.000 EUR`) die
+       Eigentums- und Kontrollprüfung der selbst gehosteten Adresse **noch nicht** auslöst (`.nein`)!
+     - `1.000,01 EUR` (`100_001` Cent): Beide Pflichten greifen kumulativ (`.ja`).
+* **Brücke 2 — AMLR × MiCA (Reine Krypto-Beratung ausgenommen & Kontoführungsverbot Art. 79):**
   Von den zehn MiCA-Kryptowerte-Dienstleistungen (`EuLawLean.MiCA.KryptoDienstleistung`) lösen
   neun die AMLR-Verpflichtetenstellung als CASP aus; die reine **Kryptowerte-Beratung**
-  (Art. 3 Abs. 1 Nr. 16 Buchst. h MiCA) ist nach Art. 2 Abs. 1 Nr. 8–9 AMLR ausdrücklich
-  ausgenommen. Ab dem `10. 7. 2027` überlagert zudem das unbedingte Verbot anonymer
-  Kryptowertekonten und anonymitätsverstärkender Kryptowährungen (Art. 79 Abs. 1 & Art. 2
-  Abs. 1 Nr. 25 AMLR) jede MiCA-Verwahr- oder Handelsplattform-Zulassung.
+  (Art. 3 Abs. 1 Nr. 16 Buchst. h MiCA; MiCA-Klassenbetrag `50.000 EUR`, nach Art. 67 Abs. 1 MiCA
+  gilt der höhere Wert aus Klassenbetrag und einem Viertel der Fixkosten) ist nach Art. 2 Abs. 1
+  Nr. 8–9 AMLR aus der CASP-Verpflichtetenstellung ausgenommen (andere Verpflichtetenkategorien
+  bleiben unberührt). Ab dem `10. 7. 2027` verbietet Art. 79 Abs. 1 AMLR zudem das **Führen**
+  anonymer Kryptowertekonten und von Konten mit Anonymisierungs- oder Verschleierungsfunktion
+  (auch durch Privacy Coins nach Art. 2 Abs. 1 Nr. 25 AMLR); für die **Handelszulassung** ist
+  gesondert Art. 76 Abs. 3 MiCA samt seiner Identifizierbarkeitsausnahme einschlägig.
 * **Brücke 3 — AMLR × Zahlungskonten-RL / PAD (Art. 16 Abs. 4 PAD vs. Art. 21 Abs. 1 & 4 AMLR):**
   Echte CDD-Unmöglichkeit nach Art. 21 Abs. 1 AMLR zwingt zur Ablehnung des Basiskontos auch
   unter Art. 16 Abs. 4 PAD, während eine bloße Drittstaats-Sanktionslistung ohne individuelle
@@ -61,13 +68,23 @@ Zentrale Übergangs- und Cross-Act-Befunde in diesem Modul:
   lässt. Gegenüber PSD2 schließt Art. 2 Abs. 1 Nr. 6 Buchst. a AMLR reine AISP (Anhang I Nr. 8
   PSD2) aus dem Finanzinstitutsbegriff aus, während PISP (Anhang I Nr. 7 PSD2) erfasst sind und
   nach Art. 19 Abs. 6 Buchst. d AMLR den **Händler** als Kunden behandeln.
-* **Brücke 5 — AMLR × DSGVO (`5 + 5` Jahre mit behördlicher Einzelfall-Verlängerung vs. Art. 17 & 83):**
+* **Brücke 5 — AMLR × DSGVO (Art. 77 Abs. 3 `5 + 5` Jahre, Art. 77 Abs. 4 Altverfahren & Art. 17 Abs. 3 Buchst. b):**
   Anders als Art. 26 Abs. 2 TFR II (generelle mitgliedstaatliche Verlängerung) erlaubt Art. 77
-  Abs. 3 UAbs. 2 AMLR eine Verlängerung über `5` Jahre hinaus (bis max. `10` Jahre) nur **von Fall
-  zu Fall** auf Verlangen zuständiger Behörden; während der gedeckten AMLR-Frist sperrt Art. 17
-  Abs. 3 Buchst. b DSGVO die Löschung, nach Ablauf greift Art. 17 Abs. 1 (vorbehaltlich anderer
-  Rechtsgrundlagen). Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4 AMLR) verletzt Art. 5/6
-  DSGVO und eröffnet Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO (`20 Mio. EUR` / `4 %`).
+  Abs. 3 UAbs. 2 AMLR eine Verlängerung über `5` Jahre hinaus (bis max. `10` Jahre nach Abs. 3;
+  daneben gewährt **Art. 77 Abs. 4** eine gesonderte `5 + 5`-Frist ab dem `10. 7. 2027` für an
+  diesem Stichtag anhängige Gerichtsverfahren!) nur **von Fall zu Fall** auf Verlangen zuständiger
+  Behörden. Eine anderweitige DSGVO-Rechtsgrundlage sperrt Art. 17 Abs. 3 Buchst. b DSGVO nur bei
+  tatsächlicher Rechtspflicht/öffentlicher Aufgabe UND Erforderlichkeit der Verarbeitung (nicht bei
+  bloßer Einwilligung oder berechtigtem Interesse). Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4
+  AMLR) verletzt Art. 5/6 DSGVO und eröffnet Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO.
+* **Brücke 6 — AMLR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber`) & Art. 60 AMLD6:**
+  Die AMLR steht in Anhang **Teil II** der RL (EU) 2019/1937 (`anhangStellung .amlr_2024_1624 = .teilII`).
+  Nach dem bloßen Wortlaut des Art. 8 Abs. 4 RL (EU) 2019/1937 würde bereits bei `0` Arbeitnehmern
+  eine interne Kanalpflicht greifen (`.ja`), doch **Art. 14 Abs. 3 AMLR** nimmt natürliche und
+  juristische Personen, deren Tätigkeiten nur von einer natürlichen Person ausgeführt werden,
+  ausdrücklich von der internen Kanalpflicht des Art. 14 Abs. 2 AMLR aus — was über Art. 3 Abs. 1
+  RL (EU) 2019/1937 (Teil-II-Sektorvorrang) und die ErwG-50-Lesart wirksam wird. Ergänzend
+  sichert **Art. 60 AMLD6** (i. V. m. Art. 10 RL (EU) 2019/1937) den externen Aufsichtskanal.
 
 Nicht modelliert:
 * Institutionelle Aufsichtszuständigkeiten der AMLA nach VO (EU) 2024/1620 und nationale
@@ -79,6 +96,15 @@ namespace EuLawLean.AMLR
 open EuLawLean
 
 /-! ## Wörtliche Zitate (`32024R1624`) -/
+
+def art14_hinweisgeber : Zitat := zitat "32024R1624" "Art. 14"
+  "(1) Die Richtlinie (EU) 2019/1937 des Europäischen Parlaments und des Rates (41) gilt für die \
+  Meldung von Verstößen gegen diese Verordnung, die Verordnung (EU) 2023/1113 und von Aufsehern \
+  erlassene Verwaltungsakte sowie den Schutz von Personen, die solche Verstöße melden. (2) Die \
+  Verpflichteten richten interne Meldekanäle ein, die die Anforderungen der Richtlinie (EU) \
+  2019/1937 erfüllen. (3) Absatz 2 findet keine Anwendung, wenn es sich bei dem Verpflichteten um \
+  eine natürliche oder juristische Person handelt, deren Tätigkeiten nur von einer natürlichen \
+  Person ausgeführt werden."
 
 def art19_6_d_pisp : Zitat := zitat "32024R1624" "Art. 19 Abs. 6"
   "d) in Bezug auf Zahlungsauslösedienste, die von Zahlungsauslösedienstleistern erbracht werden, \
@@ -121,60 +147,90 @@ theorem art90_zeitlicher_systembruch_art80_abs3_vor_geltungsbeginn :
 /-! ## 2. Live-Brücke 1: AMLR × TFR II (`EuLawLean.Geldtransfer.*`) -/
 
 /-- Vergleichendes Ergebnis der Live-Brücke zwischen AMLR (Art. 19 Abs. 3, Art. 37, Art. 40,
-    Art. 89–90) und TFR II (`EuLawLean.Geldtransfer`: Art. 14/16 Travel Rule ab `0 EUR`,
-    Self-Hosted-Eigentumsprüfung `> 1.000 EUR`, AMLD4-Verweisstatus). -/
+    Art. 89–90; ab `10. 7. 2027`) und TFR II (`EuLawLean.Geldtransfer`: Art. 14/16 Travel Rule ab
+    `0 EUR`, Self-Hosted-Eigentumsprüfung streng `> 1.000,00 EUR` ab `30. 12. 2024`).
+    Alle Pflichtfelder sind strikt nach dem jeweiligen Geltungsbeginn (`20241230` vs. `20270710`)
+    gegatet, sodass vor einem Stichtag keine inaktive Pflicht als anwendbar erscheint. -/
 structure VergleichAmlrVsTfrIIKrypto where
   amlrAktiv : Bool
   tfrIIAktiv : Bool
   tfrIIAmld4VerweisStatusArt19a : EuLawLean.Geldtransfer.Amld4VerweisStatus
-  tfrIITravelRuleGilt : Bool
-  amlrSorgfaltsUmfangArt19Abs3 : SorgfaltsUmfangArt19
+  /-- Gilt die TFR-II-Travel-Rule am Stichtag `datum` tatsächlich (`false` vor `30. 12. 2024`)? -/
+  tfrIITravelRuleAnwendbar : Bool
+  /-- Anwendbarer AMLR-Sorgfaltsumfang nach Art. 19 Abs. 3 am Stichtag `datum`
+      (`none`, solange AMLR vor `10. 7. 2027` noch nicht gilt). -/
+  amlrSorgfaltsUmfangArt19Abs3 : Option SorgfaltsUmfangArt19
+  /-- Gilt die TFR-II-Self-Hosted-Eigentumsprüfung (`> 1.000,00 EUR`, exakte Cent-Kante) am
+      Stichtag `datum` (`.nein` vor `30. 12. 2024`)? -/
   tfrIISelfHostedEigentumsPruefung : Ergebnis
-  amlrSelfHostedRisikominderungArt40 : Ergebnis
-  amlrDrittlandsKorrespondenzKonformArt37 : Bool
+  /-- Anwendbare AMLR-Self-Hosted-Risikominderung nach Art. 40 am Stichtag `datum` (`none` vor
+      `10. 7. 2027`). -/
+  amlrSelfHostedRisikominderungArt40 : Option Ergebnis
+  /-- Anwendbare AMLR-Drittlands-Korrespondenzprüfung nach Art. 37 am Stichtag `datum` (`none`
+      vor `10. 7. 2027`). -/
+  amlrDrittlandsKorrespondenzKonformArt37 : Option Bool
 deriving DecidableEq, Repr
 
+/-- **Cent-exakte Äquivalenz für die TFR-II-Schwelle `> 1.000,00 EUR`:**
+    Durch Aufrundung auf volle Euro (`(betragCent + 99) / 100`) stimmt die strikte Euro-Prüfung
+    `> 1000` in `EuLawLean.Geldtransfer` für jeden exakten Centbetrag `c : Cent` exakt mit
+    `c > 100_000` (`≥ 1.000,01 EUR`) überein! -/
+theorem tfrII_self_hosted_cent_kante_exakt (c : Nat) :
+    ((c + 99) / 100 > EuLawLean.Geldtransfer.schwelleSelbstGehosteteAdresseEuro) ↔
+    (c > 100_000) := by
+  have hs : EuLawLean.Geldtransfer.schwelleSelbstGehosteteAdresseEuro = 1000 := rfl
+  rw [hs]
+  omega
+
 /-- Wertet AMLR und TFR II live parallel für einen gelegentlichen Kryptowertetransfer eines
-    Unions-CASP mit einer selbst gehosteten Adresse (Betrag in ganzen Euro `betragEuro`,
-    entsprechend `100 * betragEuro` Cent) aus. -/
-def pruefeAmlrUndTfrIIKryptoTransfer (datum : DatumZahl) (betragEuro : Nat)
+    Unions-CASP mit einer selbst gehosteten Adresse in **exakten Cent** (`betragCent : Cent`)
+    und mit striktem Stichtags-Gating (`20241230` TFR II vs. `20270710` AMLR) aus. -/
+def pruefeAmlrUndTfrIIKryptoTransfer (datum : DatumZahl) (betragCent : Cent)
     (art40Pruefung : SelbstGehosteteAdressePruefungArt40)
     (art37Pruefung : CaspKorrespondenzPruefungArt37) : VergleichAmlrVsTfrIIKrypto :=
-  let betragCent : Cent := 100 * betragEuro
+  let amlrAkt := amlrZeitlichAnwendbarFuerAkteur .caspMitAmlrDienst datum
+  let tfrAkt := EuLawLean.Geldtransfer.tfrIIZeitlichAnwendbar datum
+  let betragEuroAufgerundet : Nat := (betragCent + 99) / 100
   let tfrGeltung : EuLawLean.Geldtransfer.KryptoGeltungsFall :=
     { mindestensEinCaspMitSitzInUnion := true
     , konstellation := .caspAnSelbstGehosteteAdresse
     , assetKategorie := .regulaererKryptowert
     , kartenEGeldAusnahmeFuerEmt := none }
   let tfrSelfHosted : EuLawLean.Geldtransfer.SelbstGehosteteAdresseFall :=
-    { einzelbetragEuro := betragEuro
-    , gesamtbetragVerbundeneEuro := betragEuro
+    { einzelbetragEuro := betragEuroAufgerundet
+    , gesamtbetragVerbundeneEuro := betragEuroAufgerundet
     , anhaltspunkteVerbindung := some false
     , angabenEingeholtUndAufbewahrt := true
     , transferIndividuellIdentifizierbar := true
     , risikoanalyseUndMinderungErfuellt :=
         selbstGehosteteAdresseKonformArt40 art40Pruefung betragCent
     , eigentumOderKontrolleGeprueft := .offen }
-  { amlrAktiv := amlrZeitlichAnwendbarFuerAkteur .caspMitAmlrDienst datum
-  , tfrIIAktiv := EuLawLean.Geldtransfer.tfrIIZeitlichAnwendbar datum
+  { amlrAktiv := amlrAkt
+  , tfrIIAktiv := tfrAkt
   , tfrIIAmld4VerweisStatusArt19a :=
       EuLawLean.Geldtransfer.bestimmeAmld4VerweisStatus datum
         .eingefuegtDurchArt38TfrIIOhneTabellenzeile
-  , tfrIITravelRuleGilt :=
-      EuLawLean.Geldtransfer.kryptoTravelRuleGiltFuerBetrag tfrGeltung betragEuro
+  , tfrIITravelRuleAnwendbar :=
+      tfrAkt && EuLawLean.Geldtransfer.kryptoTravelRuleGiltFuerBetrag tfrGeltung betragEuroAufgerundet
   , amlrSorgfaltsUmfangArt19Abs3 :=
-      bestimmeSorgfaltsUmfangArt19
-        { transaktionsArt := .kryptoTransaktionCasp
-        , einzelbetragCent := betragCent
-        , verbundeneGesamtCent := betragCent
-        , verbunden := some false }
+      if amlrAkt then
+        some (bestimmeSorgfaltsUmfangArt19
+          { transaktionsArt := .kryptoTransaktionCasp
+          , einzelbetragCent := betragCent
+          , verbundeneGesamtCent := betragCent
+          , verbunden := some false })
+      else none
   , tfrIISelfHostedEigentumsPruefung :=
-      EuLawLean.Geldtransfer.eigentumsPruefungPflichtSelfHosted
-        .wortlautOhneVerknuepfung tfrSelfHosted
+      if tfrAkt then
+        EuLawLean.Geldtransfer.eigentumsPruefungPflichtSelfHosted
+          .wortlautOhneVerknuepfung tfrSelfHosted
+      else .nein
   , amlrSelfHostedRisikominderungArt40 :=
-      selbstGehosteteAdresseKonformArt40 art40Pruefung betragCent
+      if amlrAkt then some (selbstGehosteteAdresseKonformArt40 art40Pruefung betragCent)
+      else none
   , amlrDrittlandsKorrespondenzKonformArt37 :=
-      caspKorrespondenzKonformArt37 art37Pruefung }
+      if amlrAkt then some (caspKorrespondenzKonformArt37 art37Pruefung)
+      else none }
 
 /-- **Live-Cross-Act-Theorem 1a (Synchronität `10. 7. 2027` & Anhang-VI-Tabellenlücke):**
     Der allgemeine Geltungsbeginn der AMLR entspricht exakt dem in `EuLawLean.Geldtransfer`
@@ -191,17 +247,16 @@ theorem amlr_vs_tfrII_stichtag_20270710_und_anhangVI_luecke :
       .mitEntsprechungstabellenZeile = .umgeleitetUeberEntsprechungstabelle := by
   decide
 
-/-- **Live-Cross-Act-Theorem 1b (Dreistufige Krypto-Schwelle & Bruch an exakt `1.000 EUR`):**
-    Für einen Self-Hosted-Kryptotransfer am `10. 7. 2027` zeigt der Live-Vergleich zwischen
-    AMLR und TFR II drei klar getrennte Zonen:
-    1. `500 EUR` (`< 1.000 EUR`): TFR II Travel Rule gilt (`true`), AMLR verlangt mindestens
-       Kunden-ID (Art. 19 Abs. 3 Buchst. b) und Art.-40-Risikominderung (`.ja`), TFR II
-       verlangt keine Self-Hosted-Eigentumsprüfung (`.nein`).
-    2. **Exakt `1.000 EUR` (Cross-Act-Schwellenbruch!):** AMLR Art. 19 Abs. 3 Buchst. a (`≥ 1.000`)
-       verlangt bereits **volle CDD** (`.volleSorgfaltArt20Abs1`), während TFR II Art. 14 Abs. 5 /
-       16 Abs. 2 (`> 1.000`) die Self-Hosted-Eigentumsprüfung **noch verneint** (`.nein`)!
-    3. `1.001 EUR` (`> 1.000 EUR`): AMLR volle CDD UND TFR II Self-Hosted-Eigentumsprüfung
-       greifen kumulativ (`.ja`). -/
+/-- **Live-Cross-Act-Theorem 1b (Exakter Cent-Schwellenbruch `999,99 / 1.000,00 / 1.000,01 EUR`
+    & Stichtagsgating `20241229` / `20241230` / `20270709` / `20270710`):**
+    1. Vor `30. 12. 2024` (`20241229`): weder TFR II noch AMLR anwendbar (`false` / `none` / `.nein`).
+    2. Am `9. 7. 2027` (`20270709`): TFR II aktiv (`true`), AMLR noch nicht anwendbar (`false` / `none`).
+    3. Am `10. 7. 2027` (`20270710`), exakte Cent-Kanten:
+       - `999,99 EUR` (`99_999` Cent): AMLR Mindest-ID (`some .mindestensIdentifizierungArt20Abs1a`),
+         TFR II Eigentumsprüfung `.nein`.
+       - **Exakt `1.000,00 EUR` (`100_000` Cent — 1-Cent-Schwellenbruch!):** AMLR volle CDD
+         (`some .volleSorgfaltArt20Abs1`), TFR II Eigentumsprüfung noch `.nein`!
+       - `1.000,01 EUR` (`100_001` Cent): AMLR volle CDD UND TFR II Eigentumsprüfung `.ja`! -/
 theorem amlr_vs_tfrII_1000_euro_krypto_schwellenbruch :
     let okArt40 : SelbstGehosteteAdressePruefungArt40 :=
       { risikoErmitteltUndBewertet := true
@@ -217,19 +272,34 @@ theorem amlr_vs_tfrII_1000_euro_krypto_schwellenbruch :
       , verantwortlichkeitenDokumentiert := true
       , durchlaufkontenVorhanden := false
       , durchlaufkontenCddVergewissert := false }
-    let z500 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 500 okArt40 okArt37
-    let z1000 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 1000 okArt40 okArt37
-    let z1001 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 1001 okArt40 okArt37
-    z500.tfrIITravelRuleGilt = true ∧
-    z500.amlrSorgfaltsUmfangArt19Abs3 = .mindestensIdentifizierungArt20Abs1a ∧
-    z500.tfrIISelfHostedEigentumsPruefung = .nein ∧
-    z500.amlrSelfHostedRisikominderungArt40 = .ja ∧
-    z1000.tfrIITravelRuleGilt = true ∧
-    z1000.amlrSorgfaltsUmfangArt19Abs3 = .volleSorgfaltArt20Abs1 ∧
-    z1000.tfrIISelfHostedEigentumsPruefung = .nein ∧
-    z1001.amlrSorgfaltsUmfangArt19Abs3 = .volleSorgfaltArt20Abs1 ∧
-    z1001.tfrIISelfHostedEigentumsPruefung = .ja ∧
-    z1001.amlrDrittlandsKorrespondenzKonformArt37 = true := by
+    let vorTfr := pruefeAmlrUndTfrIIKryptoTransfer 20241229 100_001 okArt40 okArt37
+    let abTfr := pruefeAmlrUndTfrIIKryptoTransfer 20241230 100_001 okArt40 okArt37
+    let vorAmlr := pruefeAmlrUndTfrIIKryptoTransfer 20270709 100_000 okArt40 okArt37
+    let c99999 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 99_999 okArt40 okArt37
+    let c100000 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 100_000 okArt40 okArt37
+    let c100001 := pruefeAmlrUndTfrIIKryptoTransfer 20270710 100_001 okArt40 okArt37
+    vorTfr.tfrIIAktiv = false ∧
+    vorTfr.tfrIITravelRuleAnwendbar = false ∧
+    vorTfr.tfrIISelfHostedEigentumsPruefung = .nein ∧
+    vorTfr.amlrSorgfaltsUmfangArt19Abs3 = none ∧
+    abTfr.tfrIIAktiv = true ∧
+    abTfr.tfrIITravelRuleAnwendbar = true ∧
+    abTfr.tfrIISelfHostedEigentumsPruefung = .ja ∧
+    abTfr.amlrSorgfaltsUmfangArt19Abs3 = none ∧
+    vorAmlr.tfrIIAktiv = true ∧
+    vorAmlr.amlrAktiv = false ∧
+    vorAmlr.amlrSorgfaltsUmfangArt19Abs3 = none ∧
+    vorAmlr.amlrSelfHostedRisikominderungArt40 = none ∧
+    c99999.tfrIITravelRuleAnwendbar = true ∧
+    c99999.amlrSorgfaltsUmfangArt19Abs3 = some .mindestensIdentifizierungArt20Abs1a ∧
+    c99999.tfrIISelfHostedEigentumsPruefung = .nein ∧
+    c99999.amlrSelfHostedRisikominderungArt40 = some .ja ∧
+    c100000.tfrIITravelRuleAnwendbar = true ∧
+    c100000.amlrSorgfaltsUmfangArt19Abs3 = some .volleSorgfaltArt20Abs1 ∧
+    c100000.tfrIISelfHostedEigentumsPruefung = .nein ∧
+    c100001.amlrSorgfaltsUmfangArt19Abs3 = some .volleSorgfaltArt20Abs1 ∧
+    c100001.tfrIISelfHostedEigentumsPruefung = .ja ∧
+    c100001.amlrDrittlandsKorrespondenzKonformArt37 = some true := by
   decide
 
 /-! ## 3. Live-Brücke 2: AMLR × MiCA (`EuLawLean.MiCA.*`) -/
@@ -275,8 +345,10 @@ def pruefeAmlrUndMiCaCasp (datum : DatumZahl)
 /-- **Live-Cross-Act-Theorem 2a (MiCA-Beratungs-Ausnahme in Art. 2 Abs. 1 Nr. 8–9 AMLR):**
     Von den `10` MiCA-Kryptowerte-Dienstleistungen fallen exakt `9` unter die AMLR. Ein reiner
     MiCA-Kryptoberater (`.beratung`, Art. 3 Abs. 1 Nr. 16 Buchst. h MiCA) unterliegt ab dem
-    `30. 12. 2024` der MiCA-Zulassungspflicht mit `50.000 EUR` Mindestkapital, ist aber nach
-    Art. 2 Abs. 1 Nr. 8–9 AMLR **kein** AMLR-Verpflichteter! -/
+    `30. 12. 2024` der MiCA-Zulassungspflicht (`50.000 EUR` fester MiCA-Klassenbetrag; nach Art. 67
+    Abs. 1 MiCA gilt der höhere Betrag aus Klassenbetrag und einem Viertel der Fixkosten), ist
+    aber nach Art. 2 Abs. 1 Nr. 8–9 AMLR als CASP **kein** AMLR-Verpflichteter (andere
+    Verpflichtetenkategorien bleiben vorbehalten)! -/
 theorem amlr_vs_mica_reine_beratung_ausgenommen :
     (EuLawLean.MiCA.KryptoDienstleistung.alle.filter istAmlrKryptoDienstleistungArt2Nr8).length = 9 ∧
     (pruefeAmlrUndMiCaCasp 20270710 [.beratung] .regulaeresIdentifiziertesKonto).micaTitelVAktiv = true ∧
@@ -285,12 +357,13 @@ theorem amlr_vs_mica_reine_beratung_ausgenommen :
     (pruefeAmlrUndMiCaCasp 20270710 [.verwahrungUndVerwaltung] .regulaeresIdentifiziertesKonto).istAmlrVerpflichteter = true := by
   decide
 
-/-- **Live-Cross-Act-Theorem 2b (Art. 79 AMLR überlagert MiCA-CASP-Verwahrung & Handel ab `10. 7. 2027`):**
+/-- **Live-Cross-Act-Theorem 2b (Art. 79 Abs. 1 AMLR Kontoführungsverbot ab `10. 7. 2027`):**
     Ein MiCA-zugelassener Verwahrer oder Handelsplattformbetreiber (`.verwahrungUndVerwaltung`,
     `.betriebHandelsplattform`) darf ab dem `10. 7. 2027` weder anonyme Kryptowertekonten noch
-    Konten mit systematischen oder optionalen Privacy Coins führen — selbst wenn MiCA Titel V
-    schon seit dem `30. 12. 2024` aktiv war. Selbst gehostete Geldbörsen ohne CASP-Kontrolle
-    bleiben außerhalb des Art.-79-Verbots (ErwG 160). -/
+    Konten mit systematischen oder optionalen Privacy Coins **führen** — selbst wenn MiCA Titel V
+    schon seit dem `30. 12. 2024` aktiv war (für die **Handelszulassung** auf einer Plattform ist
+    gesondert Art. 76 Abs. 3 MiCA mit seiner Identifizierbarkeitsausnahme einschlägig). Selbst
+    gehostete Geldbörsen ohne CASP-Kontrolle bleiben außerhalb des Art.-79-Verbots (ErwG 160). -/
 theorem amlr_vs_mica_art79_privacy_coin_verbot_ab_20270710 :
     (pruefeAmlrUndMiCaCasp 20270709 [.verwahrungUndVerwaltung] (.kontoMitPrivacyCoin false)).amlrArt79VerbotGreift = false ∧
     (pruefeAmlrUndMiCaCasp 20270710 [.verwahrungUndVerwaltung] (.kontoMitPrivacyCoin false)).amlrArt79VerbotGreift = true ∧
@@ -319,7 +392,7 @@ deriving DecidableEq, Repr
       EBA-Leitlinien gegen De-Risking nach Art. 21 Abs. 4 AMLR (bis `10. 7. 2027`). -/
 def pruefeAmlrArt21UndPadArt16 (cddErfuellt : Bool)
     (nurDrittstaatsSanktionslisteOhneEinzelbewertung : Bool) : VergleichAmlrVsPadBasiskonto :=
-  let amlrFolge := pruefeUnmoeglichkeitCddArt21 cddErfuellt false false
+  let amlrFolge := pruefeUnmoeglichkeitCddArt21 cddErfuellt false false false (some false)
   let amlVerstoss : Option Bool :=
     match amlrFolge with
     | .absehenBeendenUndVerdachtsmeldungPruefen => some true
@@ -445,13 +518,34 @@ theorem amlr_vs_psd2_aisp_ausschluss_und_pisp_haendler :
 
 /-! ## 6. Live-Brücke 5: AMLR × DSGVO (`EuLawLean.DSGVO.*`) -/
 
-/-- Vergleichendes Ergebnis der Live-Brücke zwischen Art. 76–77 AMLR (`5 + 5` Jahre Aufbewahrung
-    mit behördlicher Einzelfall-Verlängerung & kommerzielles Verarbeitungsverbot) und
-    `EuLawLean.DSGVO` (Art. 17 Löschungsanspruch & Art. 83 Bußgeldstufe). -/
+/-- Weitergehende Rechtsgrundlage nach Ablauf der AMLR-Aufbewahrungsfrist des **Art. 77 Abs. 3**
+    zur präzisen Trennung zwischen Art. 77 Abs. 3 UAbs. 1 Satz 2 AMLR und **Art. 17 Abs. 3
+    Buchst. b DSGVO**: Eine beliebige sonstige DSGVO-Rechtsgrundlage (z. B. Einwilligung oder
+    berechtigtes Interesse) begründet **keine** Ausnahme nach Art. 17 Abs. 3 Buchst. b DSGVO —
+    diese verlangt eine rechtliche Verpflichtung oder Aufgabe im öffentlichen Interesse **und**
+    die Erforderlichkeit der Verarbeitung! -/
+structure WeitergehendeAufbewahrungsLageDsgvo where
+  /-- Art. 77 Abs. 3 UAbs. 1 Satz 2 AMLR: Besteht eine Aufbewahrungsfrist für Daten, die für die
+      Zwecke anderer Rechtsakte der Union oder nationaler Rechtsvorschriften im Einklang mit der
+      DSGVO erhoben werden? -/
+  andereUnionsOderNationaleAufbewahrungsfrist : Option Bool
+  /-- Art. 17 Abs. 3 Buchst. b DSGVO: Besteht eine rechtliche Verpflichtung oder Wahrnehmung einer
+      Aufgabe im öffentlichen Interesse außerhalb von Art. 77 Abs. 3 AMLR? -/
+  rechtspflichtOderOeffentlicheAufgabeArt17Abs3b : Option Bool
+  /-- Art. 17 Abs. 3 Buchst. b DSGVO: Ist die weitere Verarbeitung für diese Rechtspflicht oder
+      öffentliche Aufgabe tatsächlich **erforderlich**? -/
+  verarbeitungFuerArt17Abs3bErforderlich : Option Bool
+deriving DecidableEq, Repr
+
+/-- Vergleichendes Ergebnis der Live-Brücke zwischen Art. 76–77 AMLR (`5 + 5` Jahre Deckel nach
+    **Art. 77 Abs. 3**; für am `10. 7. 2027` anhängige Gerichtsverfahren vgl. **Art. 77 Abs. 4**!)
+    und `EuLawLean.DSGVO` (Art. 17 Abs. 1 & Abs. 3 Buchst. b sowie Art. 83 Bußgeldstufe). -/
 structure VergleichAmlrVsDsgvo where
-  amlrAufbewahrungGestuetzt : Ergebnis
-  amlrLoeschungspflichtArt77 : Ergebnis
+  amlrAufbewahrungGestuetztArt77Abs3 : Ergebnis
+  amlrLoeschungspflichtArt77Abs3 : Ergebnis
+  dsgvoArt17Abs3bAusnahmeErfuellt : Ergebnis
   dsgvoArt17Loeschungsanspruch : Ergebnis
+  dsgvoArt17LoeschungsanspruchBeiZweckwegfall : Ergebnis
   amlrKommerzielleNutzungZulaessig : Ergebnis
   dsgvoBussgeldStufeBeiKommerzverstoss : EuLawLean.DSGVO.BussgeldStufe
 deriving DecidableEq, Repr
@@ -459,60 +553,221 @@ deriving DecidableEq, Repr
 /-- Wertet Art. 77 Abs. 3 AMLR, Art. 17 Abs. 1 & Abs. 3 Buchst. b DSGVO sowie Art. 76 Abs. 4 AMLR
     vs. Art. 83 Abs. 5 Buchst. a DSGVO live parallel aus. -/
 def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
-    (anderweitigeDsgvoKonformeRechtsgrundlage : Option Bool) : VergleichAmlrVsDsgvo :=
-  let amlrTragt := aufbewahrungAufAmlrGestuetztArt77 f
-  let amlrLoesch := loeschungspflichtArt77Abs3 f anderweitigeDsgvoKonformeRechtsgrundlage
-  let rechtlichePflichtFortbestehend : Ergebnis :=
-    ergebnisOder amlrTragt (vonOption anderweitigeDsgvoKonformeRechtsgrundlage)
-  let dsgvoFall : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+    (lage : WeitergehendeAufbewahrungsLageDsgvo) : VergleichAmlrVsDsgvo :=
+  let amlrTragt := aufbewahrungAufAmlrGestuetztArt77Abs3 f
+  let amlrLoesch := loeschungspflichtArt77Abs3 f lage.andereUnionsOderNationaleAufbewahrungsfrist
+  let andereArt17Abs3bPflicht : Ergebnis :=
+    ergebnisUnd
+      (vonOption lage.rechtspflichtOderOeffentlicheAufgabeArt17Abs3b)
+      (vonOption lage.verarbeitungFuerArt17Abs3bErforderlich)
+  let art17Abs3bAusnahme : Ergebnis :=
+    ergebnisOder amlrTragt andereArt17Abs3bPflicht
+  let dsgvoFallAmlrLoesch : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .rechtlicheVerpflichtungZurLoeschung
     , grundErfuellt := amlrLoesch
     , ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
-    , ausnahmeErforderlich := rechtlichePflichtFortbestehend }
-  { amlrAufbewahrungGestuetzt := amlrTragt
-  , amlrLoeschungspflichtArt77 := amlrLoesch
-  , dsgvoArt17Loeschungsanspruch := EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFall
+    , ausnahmeErforderlich := art17Abs3bAusnahme }
+  let dsgvoFallZweckwegfall : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+    { grund := some .nichtMehrNotwendig
+    , grundErfuellt := ergebnisNicht amlrTragt
+    , ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
+    , ausnahmeErforderlich := art17Abs3bAusnahme }
+  { amlrAufbewahrungGestuetztArt77Abs3 := amlrTragt
+  , amlrLoeschungspflichtArt77Abs3 := amlrLoesch
+  , dsgvoArt17Abs3bAusnahmeErfuellt := art17Abs3bAusnahme
+  , dsgvoArt17Loeschungsanspruch := EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallAmlrLoesch
+  , dsgvoArt17LoeschungsanspruchBeiZweckwegfall :=
+      EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallZweckwegfall
   , amlrKommerzielleNutzungZulaessig := verarbeitungZulaessigArt76Abs4 .kommerziellerZweck
   , dsgvoBussgeldStufeBeiKommerzverstoss :=
       EuLawLean.DSGVO.VerstossKategorieArt83.grundsaetzeUndEinwilligung.stufe }
 
-/-- **Live-Cross-Act-Theorem 5 (AMLR `5 + 5` Jahre & Art. 76 Abs. 4 vs. Art. 17 & Art. 83 DSGVO):**
-    1. Jahre `0..4` (z. B. `4`): AMLR-Pflichtaufbewahrung sperrt Art. 17 DSGVO über Art. 17
-       Abs. 3 Buchst. b (`.nein`).
-    2. Jahr `5` ohne behördliches Einzelfallverlangen (`0` Verlängerung) und ohne sonstige
-       Rechtsgrundlage (`some false`): AMLR-Löschungspflicht und Art.-17-DSGVO-Anspruch greifen
-       gleichlaufend (`.ja`)!
+/-- **Live-Cross-Act-Theorem 5 (AMLR Art. 77 Abs. 3 `5 + 5`-Deckel, Art. 77 Abs. 4 Altverfahren &
+    Art. 17 Abs. 3 Buchst. b / Art. 83 DSGVO):**
+    1. Jahre `0..4` (z. B. `4`): Art. 77 Abs. 3 AMLR sperrt Art. 17 DSGVO über Art. 17 Abs. 3 Buchst. b.
+    2. Jahr `5` ohne Verlängerung und ohne sonstige Aufbewahrungspflicht: Löschungspflicht und
+       Art.-17-Anspruch greifen gleichlaufend (`.ja`).
     3. Jahr `9` mit behördlicher Einzelfall-Verlängerung (`5` Jahre, erforderlich `some true`):
        Art. 17 Abs. 3 Buchst. b sperrt die Löschung weiter (`.nein`).
-    4. Jahr `10` (selbst bei angeordneter `8`-jähriger Verlängerung, unionsrechtlich gedeckelt auf
-       `5 + 5 = 10` Jahre!): AMLR-Grundlage erloschen → Art.-17-Löschungsanspruch greift (`.ja`)!
-    5. Kommerzielle Weiterverarbeitung von AMLR-Daten ist nach Art. 76 Abs. 4 AMLR verboten (`.nein`)
-       und eröffnet den Bußgeldrahmen der DSGVO-Stufe 2 (`20.000.000 EUR` oder `4 %` Umsatz). -/
+    4. Jahr `10` (Deckel ausdrücklich für **Art. 77 Abs. 3**!):
+       - Ohne sonstige Rechtspflicht (z. B. nur Einwilligung / berechtigtes Interesse): Art. 17
+         Abs. 3 Buchst. b greift **nicht** (`.nein`), Löschungsanspruch `.ja`!
+       - Selbst bei bestehender sonstiger Aufbewahrungsfrist ohne Erforderlichkeit nach Art. 17
+         Abs. 3 Buchst. b bleibt `dsgvoArt17Abs3bAusnahmeErfuellt = .nein` und
+         `dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja`!
+       - Nur bei echter anderweitiger Rechtspflicht UND Erforderlichkeit greift Art. 17 Abs. 3
+         Buchst. b (`.ja`) und sperrt die Löschung (`.nein`).
+    5. **Art. 77 Abs. 4:** Für am `10. 7. 2027` anhängige Gerichtsverfahren gilt eine eigene Frist
+       von `5` Jahren (+ bis zu `5` Jahre durch MS) ab dem `10. 7. 2027`, auch für Unterlagen,
+       deren reguläre 10-Jahres-Frist nach Art. 77 Abs. 3 bereits abgelaufen wäre.
+    6. Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4 AMLR) ist verboten (`.nein`) und eröffnet
+       Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO (`20 Mio. EUR` / `4 %`). -/
 theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
+    let keineAnderePflicht : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some false
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
+      , verarbeitungFuerArt17Abs3bErforderlich := some false }
+    let nichtErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some true
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
+      , verarbeitungFuerArt17Abs3bErforderlich := some false }
+    let echteRechtspflichtErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some true
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
+      , verarbeitungFuerArt17Abs3bErforderlich := some true }
     let j4 := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 4, behoerdlicheEinzelfallVerlaengerungJahre := 0,
-        verlaengerungErforderlich := some false } (some false)
+        verlaengerungErforderlich := some false } keineAnderePflicht
     let j5Ohne := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 5, behoerdlicheEinzelfallVerlaengerungJahre := 0,
-        verlaengerungErforderlich := some true } (some false)
+        verlaengerungErforderlich := some true } keineAnderePflicht
     let j9Mit := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 9, behoerdlicheEinzelfallVerlaengerungJahre := 5,
-        verlaengerungErforderlich := some true } (some false)
+        verlaengerungErforderlich := some true } keineAnderePflicht
     let j10Cap := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 8,
-        verlaengerungErforderlich := some true } (some false)
-    j4.amlrAufbewahrungGestuetzt = .ja ∧
+        verlaengerungErforderlich := some true } keineAnderePflicht
+    let j10NichtErf := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } nichtErforderlich
+    let j10Pflicht := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } echteRechtspflichtErforderlich
+    j4.amlrAufbewahrungGestuetztArt77Abs3 = .ja ∧
+    j4.dsgvoArt17Abs3bAusnahmeErfuellt = .ja ∧
     j4.dsgvoArt17Loeschungsanspruch = .nein ∧
-    j5Ohne.amlrLoeschungspflichtArt77 = .ja ∧
+    j5Ohne.amlrLoeschungspflichtArt77Abs3 = .ja ∧
     j5Ohne.dsgvoArt17Loeschungsanspruch = .ja ∧
-    j9Mit.amlrAufbewahrungGestuetzt = .ja ∧
+    j9Mit.amlrAufbewahrungGestuetztArt77Abs3 = .ja ∧
     j9Mit.dsgvoArt17Loeschungsanspruch = .nein ∧
-    j10Cap.amlrAufbewahrungGestuetzt = .nein ∧
+    j10Cap.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
+    j10Cap.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
     j10Cap.dsgvoArt17Loeschungsanspruch = .ja ∧
+    j10NichtErf.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
+    j10NichtErf.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja ∧
+    j10Pflicht.dsgvoArt17Abs3bAusnahmeErfuellt = .ja ∧
+    j10Pflicht.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10Pflicht.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
+    aufbewahrungAufAmlrGestuetztArt77Abs4
+      { gerichtsverfahrenAm20270710Anhaengig := true
+      , unterlagenMitVerfahrenZusammenhaengend := true
+      , vollendeteJahreAb20270710 := 3 } = .ja ∧
     j10Cap.amlrKommerzielleNutzungZulaessig = .nein ∧
     j10Cap.dsgvoBussgeldStufeBeiKommerzverstoss = .stufe2 ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 20_000_000 100_000_000 = true ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 20_000_001 100_000_000 = false := by
+  decide
+
+/-! ## 7. Live-Brücke 6: AMLR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) & Art. 60 AMLD6 -/
+
+/-- **Art. 14 Abs. 2–3 AMLR:** Ist der Verpflichtete zur Einrichtung eines internen
+    Meldekanals verpflichtet? Ausgenommen sind nach Art. 14 Abs. 3 natürliche und juristische
+    Personen, deren Tätigkeiten **nur von einer natürlichen Person** ausgeführt werden. -/
+def internerMeldekanalPflichtArt14Amlr (istVerpflichteter : Bool)
+    (taetigkeitenNurVonEinerNatuerlichenPerson : Bool) : Bool :=
+  istVerpflichteter && !taetigkeitenNurVonEinerNatuerlichenPerson
+
+/-- Vergleichendes Ergebnis der Live-Brücke zwischen **Art. 14 Abs. 1–3 AMLR**, **RL (EU) 2019/1937**
+    (`EuLawLean.Hinweisgeber`: Anhang Teil II, Art. 3 Abs. 1 Sektorvorrang, Art. 8 Abs. 4 Nullschwelle
+    nach Wortlaut vs. ErwG 50) und **Art. 60 RL (EU) 2024/1640 (AMLD6)** (externer Aufsichtskanal). -/
+structure VergleichAmlrVsHinweisgeber where
+  amlrAktiv : Bool
+  hinweisgeberAnhangStellungAmlr : EuLawLean.Hinweisgeber.AnhangStellung
+  hinweisgeberNullSchwelleArt8Abs4 : Bool
+  /-- Sektorale Pflicht zur Einrichtung eines internen Meldekanals nach Art. 14 Abs. 2–3 AMLR
+      (`none` vor dem Geltungsbeginn der AMLR nach Art. 90). -/
+  amlrInternerKanalPflichtArt14 : Option Bool
+  /-- Ergebnis nach dem bloßen Wortlaut des Art. 8 Abs. 4 RL (EU) 2019/1937 (Nullschwelle für
+      alle Rechtsträger unter Anhang Teil II — selbst bei `0` Arbeitnehmern `.ja`!). -/
+  hinweisgeberWortlautArt8Abs4 : Ergebnis
+  /-- Ergebnis nach der ErwG-50-Lesart des Art. 8 Abs. 4 unter Berücksichtigung von Art. 14
+      Abs. 2–3 AMLR (`sektoraktVerpflichtetZuInternemKanal`). -/
+  hinweisgeberTeleologischErwg50 : Ergebnis
+  /-- Anwendbarkeit der allgemeinen Richtlinienregel nach dem Sektorvorrang des Art. 3 Abs. 1
+      RL (EU) 2019/1937 (`.nein`, sobald die AMLR als Teil-II-Sektorakt ab Geltungsbeginn für
+      einen Verpflichteten abschließend in Art. 14 Abs. 2–3 regelt). -/
+  hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang : Ergebnis
+  /-- Steht der externe Meldekanal an die Aufsichtsbehörde nach **Art. 60 AMLD6** (ergänzend zu
+      Art. 10 RL (EU) 2019/1937) auch bei Befreiung vom internen Kanal nach Art. 14 Abs. 3 AMLR
+      offen? -/
+  externerAufsichtskanalArt60Amld6Verfuegbar : Bool
+deriving DecidableEq, Repr
+
+/-- Wertet Art. 14 Abs. 1–3 AMLR, `EuLawLean.Hinweisgeber` (Art. 3 Abs. 1, Art. 8 Abs. 4, Anhang
+    Teil II) und den externen Aufsichtskanal des Art. 60 AMLD6 live parallel aus. -/
+def pruefeAmlrUndHinweisgeberKanal (datum : DatumZahl) (akteur : AkteurKategorieArt3)
+    (arbeitnehmer : Nat) (taetigkeitenNurVonEinerNatuerlichenPerson : Bool) :
+    VergleichAmlrVsHinweisgeber :=
+  let amlrAkt := amlrZeitlichAnwendbarFuerAkteur akteur datum
+  let verpfl := istVerpflichteterArt3 akteur
+  let amlrPflicht := internerMeldekanalPflichtArt14Amlr verpfl taetigkeitenNurVonEinerNatuerlichenPerson
+  let stellung := EuLawLean.Hinweisgeber.anhangStellung .amlr_2024_1624
+  let nullSchwelle := EuLawLean.Hinweisgeber.unterliegtNullSchwelleArt8Abs4 .amlr_2024_1624
+  let lageArt8 : EuLawLean.Hinweisgeber.InternerKanalLageArt8 :=
+    { traeger := .privaterSektor
+    , arbeitnehmer := arbeitnehmer
+    , faelltUnterAnhangTeilIBOderTeilII := verpfl && nullSchwelle
+    , msRisikopflichtArt8Abs7 := some false }
+  let vorrangLage : EuLawLean.Hinweisgeber.VorrangUndAusschlussLageArt3 :=
+    { EuLawLean.Hinweisgeber.keineAusschluesseArt3 with
+      sektoraktTeilII := (stellung == .teilII)
+    , frageDurchSektoraktVerbindlichGeregelt := some (amlrAkt && verpfl) }
+  { amlrAktiv := amlrAkt
+  , hinweisgeberAnhangStellungAmlr := stellung
+  , hinweisgeberNullSchwelleArt8Abs4 := nullSchwelle
+  , amlrInternerKanalPflichtArt14 := if amlrAkt then some amlrPflicht else none
+  , hinweisgeberWortlautArt8Abs4 :=
+      EuLawLean.Hinweisgeber.pflichtInternerKanalArt8NachLesart
+        .wortlautArt8Abs4JedeErfassung lageArt8 amlrPflicht
+  , hinweisgeberTeleologischErwg50 :=
+      EuLawLean.Hinweisgeber.pflichtInternerKanalArt8NachLesart
+        .teleologischNachErwG50NurBeiSektorKanalpflicht lageArt8 amlrPflicht
+  , hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang :=
+      EuLawLean.Hinweisgeber.anwendbarNachArt3 vorrangLage
+  , externerAufsichtskanalArt60Amld6Verfuegbar := verpfl }
+
+/-- **Live-Cross-Act-Theorem 6 (AMLR Art. 14 Abs. 3 × Hinweisgeber-RL Teil II / Art. 8 Abs. 4
+    & Art. 60 AMLD6):**
+    1. Die AMLR ist im Hinweisgeber-Modell als Anhang **Teil II** (`unterliegtNullSchwelleArt8Abs4 = true`)
+       eingestuft.
+    2. **Ein-Personen-Verpflichteter** (z. B. Ein-Personen-GmbH als Steuerberater/CASP mit `0`
+       Arbeitnehmern, deren Tätigkeiten nur von einer natürlichen Person ausgeführt werden) am
+       `10. 7. 2027`:
+       - **Art. 14 Abs. 3 AMLR** befreit von der internen Kanalpflicht (`some false`),
+       - der strenge Wortlaut des **Art. 8 Abs. 4 Hinweisgeber-RL** liefert dennoch `.ja`
+         (Kontrast!),
+       - die ErwG-50-Lesart (`.nein`) und der Teil-II-Sektorvorrang nach **Art. 3 Abs. 1** (`.nein`)
+         lösen den Widerspruch zugunsten von Art. 14 Abs. 3 AMLR auf,
+       - der externe Aufsichtskanal nach **Art. 60 AMLD6** bleibt uneingeschränkt offen (`true`).
+    3. **Kleiner Verpflichteter mit `5` Arbeitnehmern** (`< 50`, mehr als eine natürliche Person):
+       Art. 14 Abs. 2 AMLR (`some true`) und Art. 8 Abs. 4 Hinweisgeber-RL (beide Lesarten `.ja`)
+       greifen gleichlaufend.
+    4. **Reiner Krypto-Berater (`.caspNurBeratungArt2Nr8`, `5` Arbeitnehmer):** kein AMLR-Verpflichteter
+       → weder Art. 14 AMLR (`some false`) noch Nullschwelle über AMLR (`.nein`).
+    5. **Vor Stichtag `10. 7. 2027` (`20270709`):** `amlrAktiv = false`, `amlrInternerKanalPflichtArt14 = none`. -/
+theorem amlr_vs_hinweisgeber_art14_abs3_und_art8_abs4 :
+    let einPersonenGmbH :=
+      pruefeAmlrUndHinweisgeberKanal 20270710 (.rechtsSteuerOderTcspBeruf true) 0 true
+    let kleinesHaus5Ma :=
+      pruefeAmlrUndHinweisgeberKanal 20270710 .caspMitAmlrDienst 5 false
+    let nurBeratung5Ma :=
+      pruefeAmlrUndHinweisgeberKanal 20270710 .caspNurBeratungArt2Nr8 5 false
+    let vorStichtag :=
+      pruefeAmlrUndHinweisgeberKanal 20270709 .caspMitAmlrDienst 5 false
+    einPersonenGmbH.hinweisgeberAnhangStellungAmlr = .teilII ∧
+    einPersonenGmbH.hinweisgeberNullSchwelleArt8Abs4 = true ∧
+    einPersonenGmbH.amlrInternerKanalPflichtArt14 = some false ∧
+    einPersonenGmbH.hinweisgeberWortlautArt8Abs4 = .ja ∧
+    einPersonenGmbH.hinweisgeberTeleologischErwg50 = .nein ∧
+    einPersonenGmbH.hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang = .nein ∧
+    einPersonenGmbH.externerAufsichtskanalArt60Amld6Verfuegbar = true ∧
+    kleinesHaus5Ma.amlrInternerKanalPflichtArt14 = some true ∧
+    kleinesHaus5Ma.hinweisgeberWortlautArt8Abs4 = .ja ∧
+    kleinesHaus5Ma.hinweisgeberTeleologischErwg50 = .ja ∧
+    nurBeratung5Ma.amlrInternerKanalPflichtArt14 = some false ∧
+    nurBeratung5Ma.hinweisgeberWortlautArt8Abs4 = .nein ∧
+    vorStichtag.amlrAktiv = false ∧
+    vorStichtag.amlrInternerKanalPflichtArt14 = none := by
   decide
 
 end EuLawLean.AMLR

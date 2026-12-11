@@ -52,16 +52,19 @@ Modelliert:
   ZDL-Schalterausnahme samt FIU-Meldepflicht (Abs. 4 Buchst. b & UAbs. 2), Vorrang niedrigerer
   nationaler Grenzen (Abs. 2–3), Sanktionsadressaten-Grenze (Abs. 5: nur in beruflicher Eigenschaft)
   und Höhere-Gewalt-Aussetzung (Abs. 7).
-* **Art. 79:** Verbot anonymer Konten, Sparbücher, Schließfächer, anonymer Kryptowertekonten und
-  anonymitätsverstärkender Kryptowährungen (systematisch oder optional nach Art. 2 Abs. 1 Nr. 25),
-  Abgrenzung zu selbst gehosteten Geldbörsen (ErwG 160), Bestandskonten-CDD vor Nutzung,
-  Acquirer-Verbot für anonyme Drittlands-Prepaid-Karten (Abs. 2) sowie Inhaberaktien-Fristen
-  `10. 7. 2029` / `10. 7. 2030` (Abs. 3).
+* **Art. 79:** Verbot des Führens anonymer Bank-, Zahlungs- und Kryptowertekonten, Sparbücher,
+  Schließfächer sowie von Konten mit Anonymisierungs- oder Verschleierungsfunktion (auch durch
+  anonymitätsverstärkende Kryptowährungen nach Art. 2 Abs. 1 Nr. 25; für die Handelszulassung
+  vgl. gesondert Art. 76 Abs. 3 MiCA), Abgrenzung zu selbst gehosteten Geldbörsen (ErwG 160),
+  Bestandskonten-CDD vor Nutzung, Acquirer-Verbot für anonyme Drittlands-Guthabenkarten (Abs. 2)
+  sowie Inhaberaktien-Fristen `10. 7. 2029` / `10. 7. 2030` (Abs. 3).
 * **Art. 69–77:** FIU-Verdachtsmeldung (`5` Arbeitstage Auskunftsfrist), Rechtsberufe-Ausnahme
-  (Art. 70 Abs. 2), Stillhaltepflicht (`3` Arbeitstage, Art. 71), Tipping-off-Verbot samt fünf
-  Ausnahmen (Art. 73), schwellenwertbasierte Meldung hochwertiger Güter für nichtgewerbliche Zwecke
-  (Art. 74), Datenschutz/Zweckbindung/KI-Aufsicht (Art. 76) und Aufbewahrung (`5` Jahre Regel +
-  höchstens `5` Jahre Einzelfallverlängerung durch zuständige Behörden = `10` Jahre max., Art. 77).
+  (Art. 70 Abs. 2), Stillhaltepflicht (`3` Arbeitstage inkl. Anweisungen anderer zuständiger
+  Behörden nach Art. 71 Abs. 1 Satz 1), Tipping-off-Verbot samt sektoralen Ausnahmen und
+  Drittlands-Gleichwertigkeit (Art. 73), schwellenwertbasierte Meldung bestimmter hochwertiger
+  Güter für nichtgewerbliche Zwecke (Art. 74), Datenschutz/Zweckbindung/KI-Aufsicht (Art. 76) und
+  Aufbewahrung (`5 + 5 = 10` Jahre Deckel nach Art. 77 Abs. 3 sowie Übergangsregelung für am
+  `10. 7. 2027` anhängige Gerichtsverfahren nach Art. 77 Abs. 4).
 
 Nicht modelliert:
 * Detailvorschriften zu Express Trusts, Discretionary Trusts und Organismen für gemeinsame Anlagen
@@ -155,10 +158,15 @@ def art70_2 : Zitat := zitat "32024R1624" "Art. 70 Abs. 2"
   werden."
 
 def art71_1 : Zitat := zitat "32024R1624" "Art. 71 Abs. 1"
-  "Verpflichtete können die betreffende Transaktion durchführen, nachdem sie die mit der \
-  Durchführung der Transaktion verbundenen Risiken bewertet haben, wenn sie innerhalb von drei \
-  Arbeitstagen nach Übermittlung des Berichts keine gegenteiligen Anweisungen von der zentralen \
-  Meldestelle erhalten haben."
+  "(1) Verpflichtete führen Transaktionen, von denen sie wissen oder vermuten, dass sie mit \
+  Erträgen aus kriminellen Tätigkeiten oder mit Terrorismusfinanzierung in Verbindung stehen, erst \
+  dann durch, wenn sie einen Bericht im Einklang mit Artikel 69 Absatz 1 Unterabsatz 1 Buchstabe a \
+  übermittelt und alle etwaigen weiteren besonderen Anweisungen der zentralen Meldestelle oder \
+  einer nach dem jeweils geltenden Recht anderen zuständigen Behörde befolgt haben. Verpflichtete \
+  können die betreffende Transaktion durchführen, nachdem sie die mit der Durchführung der \
+  Transaktion verbundenen Risiken bewertet haben, wenn sie innerhalb von drei Arbeitstagen nach \
+  Übermittlung des Berichts keine gegenteiligen Anweisungen von der zentralen Meldestelle erhalten \
+  haben."
 
 def art73_1 : Zitat := zitat "32024R1624" "Art. 73 Abs. 1"
   "(1) Verpflichtete, ihre Direktoren und ihre Mitarbeiter oder Personen in vergleichbaren \
@@ -167,6 +175,14 @@ def art73_1 : Zitat := zitat "32024R1624" "Art. 73 Abs. 1"
   bewertet werden oder wurden, dass gemäß den Artikeln 69 oder 70 eine Informationsweitergabe \
   stattfindet, stattfinden wird oder stattgefunden hat oder dass eine Analyse in Bezug auf \
   Geldwäsche oder Terrorismusfinanzierung stattfindet oder stattfinden könnte."
+
+def art73_5 : Zitat := zitat "32024R1624" "Art. 73 Abs. 5"
+  "(5) Bei den in Artikel 3 Nummern 1 und 2 und Nummer 3 Buchstaben a und b genannten \
+  Verpflichteten kann die Weitergabe in Fällen, die sich auf dieselbe Transaktion beziehen und an \
+  denen zwei oder mehr Verpflichtete beteiligt sind, abweichend von Absatz 1 dieses Artikels \
+  zwischen den betreffenden Verpflichteten mit Standort in der Union oder mit Einrichtungen in \
+  einem Drittland stattfinden, in dem dieser Verordnung gleichwertige Anforderungen gelten, sofern \
+  sie dem Berufsgeheimnis und Anforderungen an den Schutz personenbezogener Daten unterliegen."
 
 def art74_1_2 : Zitat := zitat "32024R1624" "Art. 74 Abs. 1–2"
   "(1) Personen, die mit hochwertigen Gütern handeln, melden der zentralen Meldestelle alle \
@@ -206,12 +222,26 @@ def art77_3 : Zitat := zitat "32024R1624" "Art. 77 Abs. 3"
   erforderlich ist. Die Frist für diese weitere Aufbewahrung darf einen Zeitraum von fünf Jahren \
   nicht überschreiten."
 
+def art77_4 : Zitat := zitat "32024R1624" "Art. 77 Abs. 4"
+  "(4) Ist am 10. Juli 2027 in einem Mitgliedstaat ein Gerichtsverfahren anhängig, das die \
+  Verhinderung, Aufdeckung, Ermittlung oder Verfolgung von mutmaßlicher Geldwäsche oder \
+  Terrorismusfinanzierung betrifft, und besitzt ein Verpflichteter Informationen oder Unterlagen, \
+  die mit diesem anhängigen Verfahren zusammenhängen, so darf er diese Informationen oder \
+  Unterlagen ab dem 10. Juli 2027 fünf Jahre lang aufbewahren."
+
 def art79_1_bis_3 : Zitat := zitat "32024R1624" "Art. 79 Abs. 1–3"
   "(1) Kreditinstitute, Finanzinstitute und Anbieter von Kryptowerte-Dienstleistungen dürfen weder \
   anonyme Bank- und Zahlungskonten, anonyme Sparbücher, anonyme Schließfächer oder anonyme \
   Kryptowertekonten noch sonstige Konten führen, die es in anderer Weise ermöglichen, den Inhaber \
   des betreffenden Kundenkontos zu anonymisieren oder Transaktionen zu anonymisieren oder in hohem \
   Maß zu verschleiern, auch durch anonymitätsverstärkende Kryptowährungen."
+
+def art79_2_acquirer : Zitat := zitat "32024R1624" "Art. 79 Abs. 2"
+  "(2) Treten Kreditinstitute und Finanzinstitute als Acquirer im Sinne von Artikel 2 Nummer 1 der \
+  Verordnung (EU) 2015/751 des Europäischen Parlaments und des Rates (46) auf, so akzeptieren sie \
+  keine Zahlungen, die mit in Drittländern ausgegebenen anonymen Guthabenkarten vorgenommen werden, \
+  es sei denn, die von der Kommission gemäß Artikel 28 der vorliegenden Verordnung erlassenen \
+  technischen Regulierungsstandards lassen dies bei nachweislich geringem Risiko zu."
 
 def art79_3_inhaberaktien : Zitat := zitat "32024R1624" "Art. 79 Abs. 3"
   "Bei bestehenden Inhaberaktien, die bis zum 10. Juli 2029 nicht umgewandelt, immobilisiert oder \
@@ -422,8 +452,9 @@ structure BargeldZahlungsFallArt80 where
   einzelbetragCent : Cent
   /-- Gesamtbetrag bei mehreren möglicherweise verbundenen Barzahlungen in Cent. -/
   verbundeneGesamtCent : Cent
-  /-- Scheint zwischen den Teilzahlungen eine Verbindung zu bestehen (`none` → ehrlich `.offen`)? -/
-  verbunden : Option Bool := some false
+  /-- Scheint zwischen den Teilzahlungen eine Verbindung zu bestehen (`none` als ehrlicher Default
+      → `.offen`, sobald erst die Gesamtsumme die Obergrenze überschreitet)? -/
+  verbunden : Option Bool := none
   /-- Art. 80 Abs. 4 Buchst. a: Handeln **beide** Parteien als natürliche Personen **nicht** in
       ihrer beruflichen Eigenschaft (reines Privatgeschäft)? -/
   beideSeitenPrivatNichtBeruflich : Bool := false
@@ -535,6 +566,19 @@ def kontoFuehrungVerbotenArt79Abs1 (l : LesartArt79Abs1Verschleierung)
 def nutzungBestehendesAnonymesKontoZulaessigArt79Abs1 (cddVorNutzungDurchgefuehrt : Bool) : Bool :=
   cddVorNutzungDurchgefuehrt
 
+/-- **Art. 79 Abs. 2 (Acquirer-Verbot für anonyme Drittlands-Guthabenkarten):**
+    Dürfen als Acquirer (Art. 2 Nr. 1 VO (EU) 2015/751) auftretende Kredit- und Finanzinstitute
+    Zahlungen mit in Drittländern ausgegebenen anonymen Guthabenkarten akzeptieren?
+    Grundsätzlich verboten (`.nein`), es sei denn, von der Kommission nach Art. 28 erlassene
+    technische Regulierungsstandards lassen dies bei nachweislich geringem Risiko zu
+    (`rtsArt28AusnahmeBeiGeringemRisiko : Option Bool`; bei fehlender Angabe ehrlich `.offen`). -/
+def acquirerAnonymeDrittlandsPrepaidAkzeptanzZulaessigArt79Abs2
+    (istKreditOderFinanzinstitutAlsAcquirer : Bool)
+    (anonymeDrittlandsGuthabenkarte : Bool)
+    (rtsArt28AusnahmeBeiGeringemRisiko : Option Bool) : Ergebnis :=
+  if !istKreditOderFinanzinstitutAlsAcquirer || !anonymeDrittlandsGuthabenkarte then .ja
+  else vonOption rtsArt28AusnahmeBeiGeringemRisiko
+
 /-- **Art. 79 Abs. 3 (Inhaberaktien):** Status nicht börsennotierter, nicht intermediär verwahrter
     Inhaberaktien nach dem `10. 7. 2029` (Aussetzung der Stimm- und Ausschüttungsrechte) bzw.
     nach dem `10. 7. 2030` (automatische Löschung und Kapitalherabsetzung). -/
@@ -586,15 +630,49 @@ def fiuVerdachtsmeldePflichtArt69_70 (verdachtOderKenntnisOderBerechtigterGrund 
 /-- **Art. 71 Abs. 1–2 (Stillhaltepflicht):** Darf eine verdächtige Transaktion durchgeführt werden?
     * Vor Meldung: nur wenn Absehen unmöglich ist oder die Strafverfolgung vereiteln würde
       (dann unmittelbare Nachmeldung nach Abs. 2!).
-    * Nach Meldung: nicht bei gegenteiliger FIU-Anweisung; ansonsten nach Ablauf von `3`
-      Arbeitstagen (und durchgeführter Risikobewertung) oder bei ausdrücklicher FIU-Freigabe. -/
-def durchfuehrungVerdaechtigerTransaktionZulaessigArt71 (absehenUnmoeglichOderVereiteltVerfolgung : Bool)
-    (meldungUebermittelt : Bool) (gegenteiligeFiuAnweisung : Bool)
-    (ausdruecklicheFiuFreigabe : Bool) (arbeitstageSeitMeldung : Nat)
+    * Nach Meldung: nicht bei gegenteiliger FIU-Anweisung und nicht solange eine bindende
+      besondere Anweisung einer nach geltendem Recht anderen zuständigen Behörde entgegensteht
+      (Art. 71 Abs. 1 Satz 1!); ansonsten nach Ablauf von `3` Arbeitstagen (und durchgeführter
+      Risikobewertung) oder bei ausdrücklicher FIU-Freigabe. -/
+def durchfuehrungVerdaechtigerTransaktionZulaessigArt71
+    (absehenUnmoeglichOderVereiteltVerfolgung : Bool)
+    (meldungUebermittelt : Bool)
+    (gegenteiligeFiuAnweisung : Bool)
+    (bindendeAnweisungAndererZustaendigerBehoerdeEntgegenstehend : Bool)
+    (ausdruecklicheFiuFreigabe : Bool)
+    (arbeitstageSeitMeldung : Nat)
     (risikoBewertet : Bool) : Bool :=
   if absehenUnmoeglichOderVereiteltVerfolgung then true
-  else if !meldungUebermittelt || gegenteiligeFiuAnweisung then false
-  else ausdruecklicheFiuFreigabe || (arbeitstageSeitMeldung ≥ stillhalteFristArbeitstageArt71 && risikoBewertet)
+  else if !meldungUebermittelt || gegenteiligeFiuAnweisung ||
+      bindendeAnweisungAndererZustaendigerBehoerdeEntgegenstehend then false
+  else ausdruecklicheFiuFreigabe ||
+    (arbeitstageSeitMeldung ≥ stillhalteFristArbeitstageArt71 && risikoBewertet)
+
+/-- Sektorale Berufsgruppen-Einordnung für die eng begrenzten Tipping-off-Ausnahmen in
+    **Art. 73 Abs. 4–6** (insb. Ausschluss von Glücksspielanbietern, Luxusgüterhändlern usw.). -/
+inductive BerufsgruppeArt73 where
+  /-- Art. 3 Nr. 1: Kreditinstitut. -/
+  | kreditinstitutArt3Nr1
+  /-- Art. 3 Nr. 2: Finanzinstitut (einschließlich AMLR-CASP). -/
+  | finanzinstitutArt3Nr2
+  /-- Art. 3 Nr. 3 Buchst. a–b: Abschlussprüfer, externe Buchprüfer, Steuerberater, Notare,
+      Rechtsanwälte und andere selbstständige Angehörige rechtsberatender Berufe. -/
+  | rechtsOderSteuerberufArt3Nr3ab
+  /-- Sonstige Verpflichtete (z. B. Glücksspielanbieter Art. 3 Nr. 3 Buchst. g, Luxusgüterhändler,
+      Immobilienmakler, TCSP, Profifußballvereine) — von Art. 73 Abs. 4–6 **nicht** erfasst! -/
+  | sonstigerVerpflichteter
+deriving DecidableEq, Repr
+
+/-- Fällt die Berufsgruppe unter den abschließenden Katalog des **Art. 73 Abs. 5**
+    (Art. 3 Nr. 1, Nr. 2 oder Nr. 3 Buchst. a–b)? -/
+def erfasstVonArt73Abs5 : BerufsgruppeArt73 → Bool
+  | .kreditinstitutArt3Nr1 | .finanzinstitutArt3Nr2 | .rechtsOderSteuerberufArt3Nr3ab => true
+  | .sonstigerVerpflichteter => false
+
+/-- Fällt die Berufsgruppe unter **Art. 3 Nr. 3 Buchst. a–b** (Art. 73 Abs. 4 und Abs. 6)? -/
+def erfasstVonArt73Abs4Und6 : BerufsgruppeArt73 → Bool
+  | .rechtsOderSteuerberufArt3Nr3ab => true
+  | _ => false
 
 /-- Kategorien möglicher Informationsweitergaben zur Prüfung des Tipping-off-Verbots (Art. 73). -/
 inductive WeitergabeEmpfaengerArt73 where
@@ -604,12 +682,19 @@ inductive WeitergabeEmpfaengerArt73 where
   | behoerdeOderStrafverfolgungAbs2
   /-- Gruppeninterne Weitergabe bei uneingeschränkter Gruppen-Compliance (Art. 73 Abs. 3) → erlaubt. -/
   | gruppeMitComplianceAbs3 (gruppeComplianceErfuellt : Bool)
-  /-- Gemeinsame Struktur / Netzwerk von Rechts- oder Steuerberufen (Art. 73 Abs. 4) → erlaubt. -/
-  | berufsnetzwerkArt3Nr3abAbs4
-  /-- Zwei Verpflichtete derselben Transaktion mit Berufsgeheimnis & Datenschutz (Art. 73 Abs. 5). -/
-  | selberFallZweiVerpflichteteAbs5 (berufsgeheimnisUndDatenschutzErfuellt : Bool)
-  /-- Bemühen eines Rechts- oder Steuerberufs, Mandanten von rechtswidriger Handlung abzuhalten (Abs. 6). -/
-  | abhaltenVonRechtswidrigerHandlungAbs6
+  /-- Gemeinsame Struktur / Netzwerk von Verpflichteten nach Art. 3 Nr. 3 Buchst. a–b (Art. 73
+      Abs. 4; bei Drittlandseinrichtungen gleichwertige Anforderungen erforderlich!). -/
+  | berufsnetzwerkArt3Nr3abAbs4 (senderGruppe empfaengerGruppe : BerufsgruppeArt73)
+      (inUnionOderGleichwertigesDrittland : Bool)
+  /-- Zwei oder mehr Verpflichtete derselben Transaktion nach **Art. 73 Abs. 5**:
+      nur zwischen Art. 3 Nr. 1, Nr. 2 und Nr. 3 Buchst. a–b mit Standort in der Union oder einem
+      Drittland mit gleichwertigen Anforderungen sowie Berufsgeheimnis & Datenschutz. -/
+  | selberFallZweiVerpflichteteAbs5 (senderGruppe empfaengerGruppe : BerufsgruppeArt73)
+      (inUnionOderGleichwertigesDrittland : Bool)
+      (berufsgeheimnisUndDatenschutzErfuellt : Bool)
+  /-- Bemühen eines Verpflichteten nach Art. 3 Nr. 3 Buchst. a–b, Mandanten von rechtswidriger
+      Handlung abzuhalten (Art. 73 Abs. 6). -/
+  | abhaltenVonRechtswidrigerHandlungAbs6 (senderGruppe : BerufsgruppeArt73)
 deriving DecidableEq, Repr
 
 /-- **Art. 73 Abs. 1–6 (Tipping-off-Verbot):** Ist die Weitergabe der Information über eine
@@ -618,9 +703,13 @@ def informationsweitergabeZulaessigArt73 : WeitergabeEmpfaengerArt73 → Bool
   | .kundeOderUnbeteiligterDritter => false
   | .behoerdeOderStrafverfolgungAbs2 => true
   | .gruppeMitComplianceAbs3 ok => ok
-  | .berufsnetzwerkArt3Nr3abAbs4 => true
-  | .selberFallZweiVerpflichteteAbs5 ok => ok
-  | .abhaltenVonRechtswidrigerHandlungAbs6 => true
+  | .berufsnetzwerkArt3Nr3abAbs4 s e standortOk =>
+      erfasstVonArt73Abs4Und6 s && erfasstVonArt73Abs4Und6 e && standortOk
+  | .selberFallZweiVerpflichteteAbs5 s e standortOk geheimnisUndDatenschutzOk =>
+      erfasstVonArt73Abs5 s && erfasstVonArt73Abs5 e &&
+      standortOk && geheimnisUndDatenschutzOk
+  | .abhaltenVonRechtswidrigerHandlungAbs6 s =>
+      erfasstVonArt73Abs4Und6 s
 
 /-- **Art. 74 Abs. 1 (Schwellenwertbasierte Meldung bestimmter hochwertiger Güter):**
     Schwellenwerte **`≥ 250.000,00 EUR`** (Kraftfahrzeuge) bzw. **`≥ 7.500.000,00 EUR`**
@@ -631,42 +720,59 @@ def meldeSchwelleArt74Cent : HochwertigesGutKategorie → Option Cent
   | .luftfahrzeug => some 750_000_000
   | .schmuckGoldSilber | .uhren => none
 
-/-- Löst der Verkauf eines hochwertigen Guts die schwellenwertbasierte FIU-Meldepflicht nach
-    Art. 74 Abs. 1 aus (nur bei nichtgewerblichem Erwerb und Preis **`≥`** Art.-74-Schwelle)? -/
-def luxusgutMeldepflichtArt74Abs1 (istHaendlerHochwertigerGueter : Bool)
-    (gut : HochwertigesGutKategorie) (preisCent : Cent) (erwerbNichtgewerblich : Bool) : Bool :=
-  if !istHaendlerHochwertigerGueter || !erwerbNichtgewerblich then false
+/-- Fällt das Gut mit dem genannten Preis und Erwerbszweck unter die in **Art. 74 Abs. 1 Buchst.
+    a–c** genannten Güter (`Kraftfahrzeug ≥ 250.000 EUR`, `Wasser- oder Luftfahrzeug ≥ 7.500.000 EUR`,
+    nichtgewerblicher Erwerb)? -/
+def istErfasstesGutArt74Abs1 (gut : HochwertigesGutKategorie) (preisCent : Cent)
+    (erwerbNichtgewerblich : Bool) : Bool :=
+  if !erwerbNichtgewerblich then false
   else
     match meldeSchwelleArt74Cent gut with
     | none => false
     | some s => preisCent ≥ s
 
+/-- Löst der Verkauf eines hochwertigen Guts die schwellenwertbasierte FIU-Meldepflicht nach
+    Art. 74 Abs. 1 aus (nur für Händler hochwertiger Güter nach Art. 3 Nr. 3 Buchst. f bei
+    nichtgewerblichem Erwerb und Preis **`≥`** Art.-74-Schwelle)? -/
+def luxusgutMeldepflichtArt74Abs1 (istHaendlerHochwertigerGueter : Bool)
+    (gut : HochwertigesGutKategorie) (preisCent : Cent) (erwerbNichtgewerblich : Bool) : Bool :=
+  istHaendlerHochwertigerGueter && istErfasstesGutArt74Abs1 gut preisCent erwerbNichtgewerblich
+
 /-- **Sprachfassungs-Lesarten zu Art. 74 Abs. 2 (DE „Verkauf“ vs. EN „purchase“ / FR „achat“):**
-    Betrifft Bankdienstleistungen im Zusammenhang mit einem Luxusgut, die keine unmittelbare
-    Eigentumsübertragung darstellen (z. B. reine Käuferfinanzierung vs. Verkäuferberatung). -/
+    Betrifft Bank- und Finanzdienstleistungen im Zusammenhang mit einem in Art. 74 Abs. 1
+    genannten Gut, die nicht unmittelbar an die Eigentumsübertragung anknüpfen. -/
 inductive LesartArt74Abs2Bankdienstleistung where
   | enFrKaufUndEigentumsuebertragung
   | deVerkaufUndEigentumsuebertragung
 deriving DecidableEq, Repr
 
-inductive BankDienstleistungTypArt74Abs2 where
-  | reineKaeuferFinanzierungOhneEigentumsuebertragung
-  | reineVerkaeuferBegleitungOhneEigentumsuebertragung
-  | eigentumsuebertragung
+/-- Konkreter Sachverhalt einer Bank- oder Finanzdienstleistung für die Prüfung nach
+    **Art. 74 Abs. 2**: umfasst zwingend Kredit- oder Finanzinstitutsstatus, Art.-74-Abs.-1-Gut samt
+    Schwellenwert und nichtgewerblichem Erwerb sowie den konkreten Zusammenhang mit Kauf,
+    Verkauf oder Eigentumsübertragung (eine Käuferfinanzierung kann je nach Gestaltung auch mit
+    dem Verkaufsgeschäft zusammenhängen!). -/
+structure BankDienstleistungsZusammenhangArt74Abs2 where
+  istKreditOderFinanzinstitut : Bool
+  gut : HochwertigesGutKategorie
+  preisCent : Cent
+  erwerbNichtgewerblich : Bool
+  zusammenhangMitEigentumsuebertragung : Bool
+  zusammenhangMitKauf : Bool
+  zusammenhangMitVerkauf : Bool
 deriving DecidableEq, Repr
 
-/-- Erfasst Art. 74 Abs. 2 die Bankdienstleistung wörtlich unter der jeweiligen Sprachfassung? -/
-def bankMeldepflichtWortlautArt74Abs2 (l : LesartArt74Abs2Bankdienstleistung) :
-    BankDienstleistungTypArt74Abs2 → Bool
-  | .eigentumsuebertragung => true
-  | .reineKaeuferFinanzierungOhneEigentumsuebertragung =>
-      match l with
-      | .enFrKaufUndEigentumsuebertragung => true
-      | .deVerkaufUndEigentumsuebertragung => false
-  | .reineVerkaeuferBegleitungOhneEigentumsuebertragung =>
-      match l with
-      | .enFrKaufUndEigentumsuebertragung => false
-      | .deVerkaufUndEigentumsuebertragung => true
+/-- Erfasst **Art. 74 Abs. 2** die Bank- oder Finanzdienstleistung wörtlich unter der jeweiligen
+    Sprachfassung (prüft Gut, Schwellenwert, nichtgewerblichen Erwerb und den konkreten
+    Geschäftszusammenhang)? -/
+def bankMeldepflichtWortlautArt74Abs2 (l : LesartArt74Abs2Bankdienstleistung)
+    (b : BankDienstleistungsZusammenhangArt74Abs2) : Bool :=
+  if !b.istKreditOderFinanzinstitut then false
+  else if !istErfasstesGutArt74Abs1 b.gut b.preisCent b.erwerbNichtgewerblich then false
+  else if b.zusammenhangMitEigentumsuebertragung then true
+  else
+    match l with
+    | .enFrKaufUndEigentumsuebertragung => b.zusammenhangMitKauf
+    | .deVerkaufUndEigentumsuebertragung => b.zusammenhangMitVerkauf
 
 /-- Verarbeitungszweck nach Art. 76 Abs. 4 (absolutes Verbot kommerzieller Weiterverarbeitung!). -/
 inductive VerarbeitungsZweckAmlrArt76 where
@@ -692,32 +798,38 @@ def automatisierteEntscheidungZulaessigArt76Abs5 (nurKapitelIIIDaten : Bool)
   sinnvollesMenschlichesEingreifen &&
   (imZusammenhangMitArt69Meldung || erklaerungUndAnfechtungMoeglich)
 
-/-- Aufbewahrungsfristen nach **Art. 77 Abs. 3**: `5` Jahre Pflichtfrist + höchstens `5` Jahre
-    Einzelfallverlängerung auf Verlangen zuständiger Behörden = **`10` Jahre** Obergrenze. -/
+/-- Aufbewahrungsfristen nach **Art. 77 Abs. 3** (ausdrücklich beschränkt auf Abs. 3; für am
+    `10. 7. 2027` anhängige Gerichtsverfahren vgl. die gesonderte Übergangsfrist ab `10. 7. 2027`
+    in **Art. 77 Abs. 4**!): `5` Jahre Pflichtfrist + höchstens `5` Jahre Einzelfallverlängerung
+    auf Verlangen zuständiger Behörden = **`10` Jahre** Obergrenze nach Art. 77 Abs. 3. -/
 def aufbewahrungRegelfristJahreArt77 : Nat := 5
 def aufbewahrungEinzelfallVerlaengerungMaxJahreArt77 : Nat := 5
-def aufbewahrungHoechstfristJahreArt77 : Nat :=
+def aufbewahrungHoechstfristJahreArt77Abs3 : Nat :=
   aufbewahrungRegelfristJahreArt77 + aufbewahrungEinzelfallVerlaengerungMaxJahreArt77
 
-/-- Sachverhalt zur Aufbewahrungsprüfung nach Art. 77 Abs. 3. -/
+/-- Sachverhalt zur Aufbewahrungsprüfung nach **Art. 77 Abs. 3** (Regelfrist `5` Jahre +
+    Einzelfallverlängerung max. `5` Jahre = max. `10` Jahre ab Beendigung/Ausführung/Verweigerung;
+    unberührt bleibt Art. 77 Abs. 4 für am `10. 7. 2027` anhängige Gerichtsverfahren). -/
 structure AufbewahrungsFallArt77 where
   /-- Vollständig verstrichene Jahre seit Ende der Geschäftsbeziehung, Ausführung der gelegentlichen
       Transaktion oder Verweigerung der Aufnahme/Ausführung (`0..4` = Pflichtfrist, `5..9` =
-      mögliche Einzelfallverlängerung, `≥ 10` = AMLR-Höchstfrist abgelaufen). -/
+      mögliche Einzelfallverlängerung, `≥ 10` = Höchstfrist nach **Art. 77 Abs. 3** abgelaufen). -/
   vollendeteJahre : Nat
   /-- Dauer einer von der zuständigen Behörde **von Fall zu Fall** verlangten Verlängerung in Jahren
-      (`0` = kein Verlängerungsverlangen; unionsrechtlich gedeckelt auf höchstens `5` Jahre). -/
+      (`0` = kein Verlängerungsverlangen; nach Art. 77 Abs. 3 UAbs. 2 gedeckelt auf höchstens `5` Jahre). -/
   behoerdlicheEinzelfallVerlaengerungJahre : Nat
   /-- Ist die weitere Aufbewahrung für AML/CFT-Verhinderung, -Aufdeckung, -Ermittlung oder
       -Verfolgung erforderlich (`none` → `.offen`)? -/
   verlaengerungErforderlich : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 77 Abs. 3:** Trägt die AMLR die Aufbewahrung der Unterlagen nach `vollendeteJahre` noch? -/
-def aufbewahrungAufAmlrGestuetztArt77 (f : AufbewahrungsFallArt77) : Ergebnis :=
+/-- **Art. 77 Abs. 3:** Trägt **Art. 77 Abs. 3** AMLR die Aufbewahrung der Unterlagen nach
+    `vollendeteJahre` noch? (Die gesonderte Übergangsfrist des Art. 77 Abs. 4 für am `10. 7. 2027`
+    anhängige Gerichtsverfahren wird über `aufbewahrungAufAmlrGestuetztArt77Abs4` geprüft.) -/
+def aufbewahrungAufAmlrGestuetztArt77Abs3 (f : AufbewahrungsFallArt77) : Ergebnis :=
   if f.vollendeteJahre < aufbewahrungRegelfristJahreArt77 then
     .ja
-  else if f.vollendeteJahre ≥ aufbewahrungHoechstfristJahreArt77 then
+  else if f.vollendeteJahre ≥ aufbewahrungHoechstfristJahreArt77Abs3 then
     .nein
   else if f.vollendeteJahre ≥ aufbewahrungRegelfristJahreArt77 +
       min f.behoerdlicheEinzelfallVerlaengerungJahre
@@ -726,21 +838,53 @@ def aufbewahrungAufAmlrGestuetztArt77 (f : AufbewahrungsFallArt77) : Ergebnis :=
   else
     vonOption f.verlaengerungErforderlich
 
-/-- **Art. 77 Abs. 3 UAbs. 1 Satz 2:** Löschungspflicht nach Ablauf der AMLR-Frist vorbehaltlich
-    anderer Unions- oder nationaler Aufbewahrungsfristen im Einklang mit der DSGVO. -/
+/-- **Art. 77 Abs. 3 UAbs. 1 Satz 2:** Löschungspflicht nach Ablauf der Frist des Art. 77 Abs. 3,
+    unbeschadet der Aufbewahrungsfristen für Daten, die für die Zwecke **anderer Rechtsakte der
+    Union oder nationaler Rechtsvorschriften** im Einklang mit der DSGVO erhoben werden. -/
 def loeschungspflichtArt77Abs3 (f : AufbewahrungsFallArt77)
-    (anderweitigeDsgvoKonformeRechtsgrundlage : Option Bool) : Ergebnis :=
-  match aufbewahrungAufAmlrGestuetztArt77 f with
+    (andereUnionsOderNationaleAufbewahrungsfristDsgvoKonform : Option Bool) : Ergebnis :=
+  match aufbewahrungAufAmlrGestuetztArt77Abs3 f with
   | .ja => .nein
   | .nein =>
-      match anderweitigeDsgvoKonformeRechtsgrundlage with
+      match andereUnionsOderNationaleAufbewahrungsfristDsgvoKonform with
       | some false => .ja
       | some true => .nein
       | none => .offen
   | .offen =>
-      match anderweitigeDsgvoKonformeRechtsgrundlage with
+      match andereUnionsOderNationaleAufbewahrungsfristDsgvoKonform with
       | some true => .nein
       | _ => .offen
+
+/-- Sachverhalt zur Übergangs-Aufbewahrungsfrist nach **Art. 77 Abs. 4** für am **`10. Juli 2027`**
+    anhängige Gerichtsverfahren (kann auch für ältere Unterlagen gelten, deren reguläre
+    10-Jahres-Frist nach Art. 77 Abs. 3 bereits verstrichen wäre!). -/
+structure AnhaengigesVerfahrenFallArt77Abs4 where
+  /-- Ist am `10. Juli 2027` ein AML/CFT-Gerichtsverfahren in einem Mitgliedstaat anhängig? -/
+  gerichtsverfahrenAm20270710Anhaengig : Bool
+  /-- Hängen die im Besitz des Verpflichteten befindlichen Unterlagen mit diesem Verfahren zusammen? -/
+  unterlagenMitVerfahrenZusammenhaengend : Bool
+  /-- Vollständig verstrichene Jahre **ab dem 10. Juli 2027** (`0..4` = erste 5 Jahre nach UAbs. 1;
+      `5..9` = weitere 5 Jahre nach UAbs. 2; `≥ 10` = Art. 77 Abs. 4 abgelaufen). -/
+  vollendeteJahreAb20270710 : Nat
+  /-- UAbs. 2: Hat der Mitgliedstaat eine weitere Aufbewahrung um bis zu `5` Jahre gestattet oder
+      vorgeschrieben? -/
+  msVerlaengerungArt77Abs4GestattetOderVorgeschrieben : Option Bool := some false
+  /-- UAbs. 2: Wurden Erforderlichkeit und Verhältnismäßigkeit dieser weiteren Aufbewahrung
+      festgestellt? -/
+  erforderlichkeitUndVerhaeltnismaessigkeitFestgestellt : Option Bool := some false
+deriving DecidableEq, Repr
+
+/-- **Art. 77 Abs. 4:** Trägt die Übergangsregelung für am `10. Juli 2027` anhängige
+    Gerichtsverfahren die Aufbewahrung der Unterlagen noch (unbeschadet nationaler strafrechtlicher
+    Beweisregelungen)? -/
+def aufbewahrungAufAmlrGestuetztArt77Abs4 (v : AnhaengigesVerfahrenFallArt77Abs4) : Ergebnis :=
+  if !v.gerichtsverfahrenAm20270710Anhaengig || !v.unterlagenMitVerfahrenZusammenhaengend then .nein
+  else if v.vollendeteJahreAb20270710 < 5 then .ja
+  else if v.vollendeteJahreAb20270710 ≥ 10 then .nein
+  else
+    ergebnisUnd
+      (vonOption v.msVerlaengerungArt77Abs4GestattetOderVorgeschrieben)
+      (vonOption v.erforderlichkeitUndVerhaeltnismaessigkeitFestgestellt)
 
 /-! ## 5. Formale Beweise, Schwellen-Kanten & Systembefunde -/
 
@@ -814,15 +958,20 @@ theorem art80_bargeldobergrenze_alle_kanten :
     barzahlungZulaessigArt80
       { einzelbetragCent := 300_001, verbundeneGesamtCent := 300_001,
         nationaleNiedrigereObergrenzeCent := some 300_000 } = .nein ∧
+    barzahlungZulaessigArt80
+      { einzelbetragCent := 600_000, verbundeneGesamtCent := 1_200_000 } = .offen ∧
     sanktionierbarNachArt80Abs5 true true = true ∧
     sanktionierbarNachArt80Abs5 true false = false := by
   decide
 
-/-- **Art. 79 Verbot anonymer Konten, Privacy Coins (systematisch & optional) & Sprachdivergenz:**
-    * Anonyme Bank- und Kryptokonten und sowohl systematische als auch optionale Privacy Coins sind
-      für CASP/Institute unter beiden Lesarten verboten.
+/-- **Art. 79 Kontoführungsverbot, Acquirer-Verbot (Abs. 2), Sprachdivergenz & Inhaberaktien:**
+    * Das Führen anonymer Bank- und Kryptokonten sowie von Konten mit systematischen oder optionalen
+      Privacy Coins (Art. 2 Abs. 1 Nr. 25) ist nach Art. 79 Abs. 1 unter beiden Lesarten verboten.
     * Selbst gehostete Geldbörsen ohne CASP-Kontrolle sind nach ErwG 160 nicht verboten.
-    * Bei moderat erhöhter Verschleierung divergieren EN/FR/ErwG 160 (`true`) und DE-Normtext (`false`). -/
+    * Bei Konten mit moderat erhöhter, nicht hochgradiger Verschleierung divergieren EN/FR/ErwG 160
+      (`true`) und DE-Normtext (`false`) → `S / W2 / B1`.
+    * Art. 79 Abs. 2 Acquirer-Verbot für anonyme Drittlands-Guthabenkarten: `.nein` ohne RTS-Ausnahme,
+      `.offen` ohne geklärte RTS-Ausnahme, `.ja` bei ausdrücklicher Art.-28-RTS-Ausnahme. -/
 theorem art79_anonymitaetsverbot_privacy_coins_und_sprachdivergenz :
     kontoFuehrungVerbotenArt79Abs1 .enFrUndErwg160 true .anonymesKryptowertekonto = true ∧
     kontoFuehrungVerbotenArt79Abs1 .enFrUndErwg160 true (.kontoMitPrivacyCoin true) = true ∧
@@ -832,57 +981,102 @@ theorem art79_anonymitaetsverbot_privacy_coins_und_sprachdivergenz :
       .kontoMitVerstaerkterAberNichtHochgradigerVerschleierung = true ∧
     kontoFuehrungVerbotenArt79Abs1 .deNormtextHohesMass true
       .kontoMitVerstaerkterAberNichtHochgradigerVerschleierung = false ∧
+    acquirerAnonymeDrittlandsPrepaidAkzeptanzZulaessigArt79Abs2 true true (some false) = .nein ∧
+    acquirerAnonymeDrittlandsPrepaidAkzeptanzZulaessigArt79Abs2 true true none = .offen ∧
+    acquirerAnonymeDrittlandsPrepaidAkzeptanzZulaessigArt79Abs2 true true (some true) = .ja ∧
     statusInhaberaktienArt79Abs3 false false 20290710 = .uebergangsfristBis20290710 ∧
     statusInhaberaktienArt79Abs3 false false 20290711 = .stimmUndAusschuettungsrechteAusgesetzt ∧
     statusInhaberaktienArt79Abs3 false false 20300711 = .geloeschtKapitalherabsetzung := by
   decide
 
 /-- **Schwellen-Asymmetrie Art. 74 Abs. 1 (`≥`) vs. Anhang IV (`>`) & Sprachdivergenz Art. 74 Abs. 2:**
-    * Ein Kraftfahrzeug für exakt **`250.000,00 EUR`** fällt **nicht** unter Anhang IV (`> 250.000`),
-      löst aber für einen Händler hochwertiger Güter bei nichtgewerblichem Erwerb bereits die
-      FIU-Meldepflicht des Art. 74 Abs. 1 Buchst. a (`≥ 250.000`) aus! Ebenso exakt `7.500.000,00 EUR`
-      für Wasser- und Luftfahrzeuge.
-    * Bei reiner Käuferfinanzierung ohne Eigentumsübertragung divergieren DE („Verkauf“) und
-      EN/FR („purchase“ / „achat“) in Art. 74 Abs. 2! -/
+    * Ein regelmäßiger Luxusfahrzeug-Händler bleibt nach Art. 3 Nr. 3 Buchst. f Verpflichteter
+      (`true`), auch wenn ein einzelnes Kfz zu exakt **`250.000,00 EUR`** verkauft wird (kein
+      Anhang-IV-Gut, aber nach Art. 74 Abs. 1 Buchst. a bei nichtgewerblichem Erwerb meldepflichtig!).
+    * Art. 74 Abs. 2 prüft Gut, Schwellenwert (`249.999,99 EUR` → `false` selbst bei
+      Eigentumsübertragung!) und den konkreten Geschäftszusammenhang; eine isolierte
+      Käuferfinanzierung ohne Verkaufs- oder Eigentumsübertragungsbezug ergibt EN/FR `true` vs.
+      DE `false`, während eine mit dem Verkaufsgeschäft verbundene Käuferfinanzierung unter beiden
+      Lesarten `true` ergibt. -/
 theorem art74_vs_anhangIV_schwellenasymmetrie_und_sprachdivergenz :
+    let haendlerStatus := istVerpflichteterArt3 (.luxusgueterHaendler true)
+    let kfzUnterSchwelle : BankDienstleistungsZusammenhangArt74Abs2 :=
+      { istKreditOderFinanzinstitut := true, gut := .kraftfahrzeug, preisCent := 24_999_999,
+        erwerbNichtgewerblich := true, zusammenhangMitEigentumsuebertragung := true,
+        zusammenhangMitKauf := true, zusammenhangMitVerkauf := true }
+    let isolierteKaeuferFinanzierung : BankDienstleistungsZusammenhangArt74Abs2 :=
+      { istKreditOderFinanzinstitut := true, gut := .kraftfahrzeug, preisCent := 25_000_000,
+        erwerbNichtgewerblich := true, zusammenhangMitEigentumsuebertragung := false,
+        zusammenhangMitKauf := true, zusammenhangMitVerkauf := false }
+    let verkaufsverbundeneKaeuferFinanzierung : BankDienstleistungsZusammenhangArt74Abs2 :=
+      { istKreditOderFinanzinstitut := true, gut := .kraftfahrzeug, preisCent := 25_000_000,
+        erwerbNichtgewerblich := true, zusammenhangMitEigentumsuebertragung := false,
+        zusammenhangMitKauf := true, zusammenhangMitVerkauf := true }
+    haendlerStatus = true ∧
     istHochwertigesGutAnhangIV .kraftfahrzeug 25_000_000 = false ∧
-    luxusgutMeldepflichtArt74Abs1 true .kraftfahrzeug 25_000_000 true = true ∧
-    luxusgutMeldepflichtArt74Abs1 true .kraftfahrzeug 25_000_000 false = false ∧
+    luxusgutMeldepflichtArt74Abs1 haendlerStatus .kraftfahrzeug 25_000_000 true = true ∧
+    luxusgutMeldepflichtArt74Abs1 haendlerStatus .kraftfahrzeug 24_999_999 true = false ∧
+    luxusgutMeldepflichtArt74Abs1 haendlerStatus .kraftfahrzeug 25_000_000 false = false ∧
     istHochwertigesGutAnhangIV .wasserfahrzeug 750_000_000 = false ∧
-    luxusgutMeldepflichtArt74Abs1 true .wasserfahrzeug 750_000_000 true = true ∧
+    luxusgutMeldepflichtArt74Abs1 haendlerStatus .wasserfahrzeug 750_000_000 true = true ∧
+    bankMeldepflichtWortlautArt74Abs2 .deVerkaufUndEigentumsuebertragung kfzUnterSchwelle = false ∧
+    bankMeldepflichtWortlautArt74Abs2 .enFrKaufUndEigentumsuebertragung kfzUnterSchwelle = false ∧
     bankMeldepflichtWortlautArt74Abs2 .enFrKaufUndEigentumsuebertragung
-      .reineKaeuferFinanzierungOhneEigentumsuebertragung = true ∧
+      isolierteKaeuferFinanzierung = true ∧
     bankMeldepflichtWortlautArt74Abs2 .deVerkaufUndEigentumsuebertragung
-      .reineKaeuferFinanzierungOhneEigentumsuebertragung = false := by
+      isolierteKaeuferFinanzierung = false ∧
+    bankMeldepflichtWortlautArt74Abs2 .deVerkaufUndEigentumsuebertragung
+      verkaufsverbundeneKaeuferFinanzierung = true := by
   decide
 
-/-- **Auflösungs-Aufbewahrungslücke Art. 63 Abs. 6 & Fristkanten Art. 63, 71, 73, 77:**
+/-- **Auflösungs-Aufbewahrungslücke Art. 63 Abs. 6 & Frist- und Verbotskanten Art. 63, 71, 73, 77:**
     * Unter dem Wortlaut von Art. 63 Abs. 6 (DE/EN/FR) sind reguläre BO-Angaben (Abs. 1) nach
       Auflösung nicht erfasst, wohl aber Auffangangaben zu Führungskräften (Abs. 4).
-    * Art. 63 Abs. 2: `28` vs. `29` Kalendertage; Art. 71 Abs. 1: `2` vs. `3` Arbeitstage.
-    * Art. 77 Abs. 3: `5 + 5 = 10` Jahre Aufbewahrungsgrenze (`4`, `5`, `9`, `10` Jahre). -/
+    * Art. 63 Abs. 2: `28` vs. `29` Kalendertage.
+    * Art. 71 Abs. 1: `2` vs. `3` Arbeitstage; eine entgegenstehende bindende Anweisung einer
+      anderen zuständigen Behörde sperrt die Durchführung auch nach 3 Arbeitstagen (`false`).
+    * Art. 73 Abs. 5: zulässig zwischen zwei Banken in der Union (`true`), verboten für zwei
+      Glücksspielanbieter (`false`) oder nicht gleichwertige Drittlandsstellen (`false`).
+    * Art. 77 Abs. 3 (`5 + 5 = 10` Jahre Deckel) vs. Art. 77 Abs. 4 (am `10. 7. 2027` anhängige
+      Gerichtsverfahren mit eigener `5 + 5`-Frist ab `10. 7. 2027`). -/
 theorem art63_71_73_77_kanten_und_aufloesungsluecke :
     aufbewahrungNachAufloesungArt63Abs6 .wortlautNurAbsatz4 .regulaereBoAngabenAbs1 1 = false ∧
     aufbewahrungNachAufloesungArt63Abs6 .wortlautNurAbsatz4 .auffangFuehrungskraefteAbs4 1 = true ∧
     aufbewahrungNachAufloesungArt63Abs6 .teleologischAuchAbsatz1 .regulaereBoAngabenAbs1 1 = true ∧
     boAenderungFristgerechtArt63Abs2 28 = true ∧
     boAenderungFristgerechtArt63Abs2 29 = false ∧
-    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false 2 true = false ∧
-    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false 3 true = true ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false false 2 true = false ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false false 3 true = true ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false true false 3 true = false ∧
     informationsweitergabeZulaessigArt73 .kundeOderUnbeteiligterDritter = false ∧
     informationsweitergabeZulaessigArt73 .behoerdeOderStrafverfolgungAbs2 = true ∧
-    aufbewahrungAufAmlrGestuetztArt77
+    informationsweitergabeZulaessigArt73
+      (.selberFallZweiVerpflichteteAbs5 .kreditinstitutArt3Nr1 .kreditinstitutArt3Nr1 true true) = true ∧
+    informationsweitergabeZulaessigArt73
+      (.selberFallZweiVerpflichteteAbs5 .sonstigerVerpflichteter .sonstigerVerpflichteter true true) = false ∧
+    informationsweitergabeZulaessigArt73
+      (.selberFallZweiVerpflichteteAbs5 .kreditinstitutArt3Nr1 .kreditinstitutArt3Nr1 false true) = false ∧
+    aufbewahrungAufAmlrGestuetztArt77Abs3
       { vollendeteJahre := 4, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } = .ja ∧
-    aufbewahrungAufAmlrGestuetztArt77
+    aufbewahrungAufAmlrGestuetztArt77Abs3
       { vollendeteJahre := 5, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some true } = .nein ∧
-    aufbewahrungAufAmlrGestuetztArt77
+    aufbewahrungAufAmlrGestuetztArt77Abs3
       { vollendeteJahre := 9, behoerdlicheEinzelfallVerlaengerungJahre := 5,
         verlaengerungErforderlich := some true } = .ja ∧
-    aufbewahrungAufAmlrGestuetztArt77
+    aufbewahrungAufAmlrGestuetztArt77Abs3
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 8,
-        verlaengerungErforderlich := some true } = .nein := by
+        verlaengerungErforderlich := some true } = .nein ∧
+    aufbewahrungAufAmlrGestuetztArt77Abs4
+      { gerichtsverfahrenAm20270710Anhaengig := true,
+        unterlagenMitVerfahrenZusammenhaengend := true,
+        vollendeteJahreAb20270710 := 4 } = .ja ∧
+    aufbewahrungAufAmlrGestuetztArt77Abs4
+      { gerichtsverfahrenAm20270710Anhaengig := true,
+        unterlagenMitVerfahrenZusammenhaengend := true,
+        vollendeteJahreAb20270710 := 5,
+        msVerlaengerungArt77Abs4GestattetOderVorgeschrieben := some false } = .nein := by
   decide
 
 end EuLawLean.AMLR

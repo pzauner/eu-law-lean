@@ -296,6 +296,12 @@ def art21_1_bis_4 : Zitat := zitat "32024R1624" "Art. 21 Abs. 1–4"
   und zieht in Bezug auf den Kunden eine Meldung verdächtiger Transaktionen an die zentrale \
   Meldestelle gemäß Artikel 69 in Betracht."
 
+def art21_1_uabs4_lebensversicherung : Zitat := zitat "32024R1624" "Art. 21 Abs. 1 UAbs. 4"
+  "Im Fall von Lebensversicherungsverträgen führen die Verpflichteten — soweit dies als \
+  Alternative zur Beendigung der Geschäftsbeziehung erforderlich ist — keine Transaktionen für den \
+  Kunden durch, einschließlich Auszahlungen an Begünstigte, bis den Sorgfaltsmaßnahmen gegenüber \
+  Kunden des Artikels 20 Absatz 1 entsprochen ist."
+
 def art21_3_uabs2_divergenz : Zitat := zitat "32024R1624" "Art. 21 Abs. 3"
   "Die Verpflichtung gemäß Unterabsatz 1 dieses Absatzes, Aufzeichnungen zu führen, gilt auch für \
   Situationen, in denen Verpflichtete die Aufnahme einer Geschäftsbeziehung, die Beendigung einer \
@@ -317,6 +323,17 @@ def art33_1_a : Zitat := zitat "32024R1624" "Art. 33 Abs. 1"
   Geschäftsbeziehung begründet wurde, sofern das ermittelte geringere Risiko einen solchen \
   Aufschub rechtfertigt; sie müssen dies aber spätestens 60 Tage nach Begründung der \
   Geschäftsbeziehung getan haben;"
+
+def art33_5_ausschluss : Zitat := zitat "32024R1624" "Art. 33 Abs. 5"
+  "(5) Von vereinfachten Sorgfaltsmaßnahmen sehen die Verpflichteten immer dann ab, wenn a) sie \
+  Zweifel an der Richtigkeit der vom Kunden oder wirtschaftlichen Eigentümer auf der Stufe der \
+  Identifizierung gelieferten Angaben haben oder sie bei diesen Angaben Unstimmigkeiten entdecken; \
+  b) die Faktoren, die auf ein geringeres Risiko schließen lassen, nicht mehr gegeben sind; c) die \
+  Überwachung der Transaktionen des Kunden und die im Zusammenhang mit der Geschäftsbeziehung \
+  eingeholten Informationen das Szenario eines geringeren Risikos ausschließen; d) ein Verdacht \
+  auf Geldwäsche oder Terrorismusfinanzierung besteht; e) ein Verdacht besteht, dass der Kunde oder \
+  die im Namen des Kunden handelnde Person versucht, gezielte finanzielle Sanktionen zu umgehen \
+  oder sich diesen zu entziehen."
 
 def art34_1_2 : Zitat := zitat "32024R1624" "Art. 34 Abs. 1–2"
   "(1) Zur angemessenen Steuerung und Minderung erhöhter Risiken wenden die Verpflichteten in den \
@@ -467,9 +484,11 @@ inductive AkteurKategorieArt3 where
   | immobilienmakler (istVermietung : Bool) (monatsmieteCent : Cent)
   /-- Art. 3 Nr. 3 Buchst. e: Regelmäßiger/hauptberuflicher Handel mit Edelmetallen/Edelsteinen. -/
   | edelmetallEdelsteinHaendler
-  /-- Art. 3 Nr. 3 Buchst. f i. V. m. Anhang IV: Regelmäßiger/hauptberuflicher Handel mit
-      hochwertigen Gütern (Preis/Wert streng `> Anhang-IV-Schwelle`). -/
-  | luxusgueterHaendler (gut : HochwertigesGutKategorie) (preisCent : Cent)
+  /-- Art. 3 Nr. 3 Buchst. f i. V. m. Anhang IV: Personen, deren regelmäßige oder hauptberufliche
+      Tätigkeit im Handel mit hochwertigen Gütern (Anhang IV, Preis/Wert streng `> Schwelle`)
+      besteht — der Verpflichtetenstatus knüpft an die regelmäßige/hauptberufliche Geschäftstätigkeit
+      an, nicht an den Preis eines einzelnen Verkaufsgeschäfts! -/
+  | luxusgueterHaendler (handeltRegelmaessigOderHauptberuflichMitAnhangIVGuetern : Bool)
   /-- Art. 3 Nr. 3 Buchst. g: Anbieter von Glücksspieldiensten. -/
   | gluecksspielAnbieter
   /-- Art. 3 Nr. 3 Buchst. h: Schwarmfinanzierungsdienstleister und -vermittler. -/
@@ -504,7 +523,7 @@ def istVerpflichteterArt3 : AkteurKategorieArt3 → Bool
   | .immobilienmakler istVermietung mieteCent =>
       if istVermietung then mieteCent ≥ 1_000_000 else true
   | .edelmetallEdelsteinHaendler => true
-  | .luxusgueterHaendler gut preisCent => istHochwertigesGutAnhangIV gut preisCent
+  | .luxusgueterHaendler regelmaessigMitAnhangIV => regelmaessigMitAnhangIV
   | .gluecksspielAnbieter => true
   | .schwarmfinanzierung => true
   | .kulturgueterOderFreizone txCent => txCent ≥ 1_000_000
@@ -580,26 +599,44 @@ def fussballAusnahmeZulaessigArt5 (spieltInHoechsterLiga : Bool)
 def finanzAusnahmeMaxTransaktionCentArt6Abs3 : Cent := 100_000
 def finanzAusnahmeMaxUmsatzAnteilProzentArt6Abs4 : Nat := 5
 
-/-- Sachverhalt zur Prüfung der Ausnahme für gelegentliche Finanztätigkeiten (Art. 6). -/
+/-- Sachverhalt zur Prüfung der Ausnahme für gelegentliche Finanztätigkeiten (Art. 6 Abs. 1–4). -/
 structure FinanzAusnahmeFallArt6 where
   /-- Finanztransfers i. S. d. Art. 4 Nr. 22 PSD2 sind nach Art. 6 Abs. 1 stets ausgeschlossen! -/
   istFinanztransferPsd2 : Bool
-  /-- National festgelegter Transaktions-Höchstwert pro Kunde (darf `1.000 EUR` nicht übersteigen). -/
+  /-- National festgelegter Transaktions-Höchstwert pro Kunde (Art. 6 Abs. 3: darf `1.000 EUR`
+      nicht übersteigen). -/
   maxTransaktionCent : Cent
-  /-- Umsatz der Finanztätigkeit in Cent. -/
+  /-- Tatsächlicher Einzeltransaktionsbetrag pro Kunde in Cent (Art. 6 Abs. 3). -/
+  einzelTransaktionCent : Cent
+  /-- Tatsächliche Gesamtsumme potenziell verbundener Transaktionen pro Kunde in Cent (Art. 6 Abs. 3). -/
+  verbundeneTransaktionenGesamtCent : Cent
+  /-- Besteht eine Verbindung zwischen den Transaktionen (`none` → ehrlich `.offen`, falls erst
+      die Gesamtsumme den nationalen Transaktionshöchstwert übersteigt)? -/
+  transaktionenVerbunden : Option Bool := none
+  /-- National festgelegte absolute Umsatzgrenze für die Finanztätigkeit nach Art. 6 Abs. 2
+      (`none` → nationaler Schwellenwert nicht angegeben → ehrlich `.offen`). -/
+  nationaleAbsoluteUmsatzGrenzeCent : Option Cent
+  /-- Umsatz der Finanztätigkeit in Cent (Art. 6 Abs. 2 & 4). -/
   finanzUmsatzCent : Cent
-  /-- Gesamtumsatz des Unternehmens in Cent (für exakte `5 %`-Prüfung ohne Division). -/
+  /-- Gesamtumsatz des Unternehmens in Cent (Art. 6 Abs. 4: exakte `5 %`-Prüfung ohne Division). -/
   gesamtUmsatzCent : Cent
   /-- Nebentätigkeit mit unmittelbarem Bezug zur Haupttätigkeit, nur für Hauptkunden, keine
-      Ausschluss-Haupttätigkeit nach Art. 3 Nr. 3 Buchst. a–d oder g. -/
+      Ausschluss-Haupttätigkeit nach Art. 3 Nr. 3 Buchst. a–d oder g (Art. 6 Abs. 1 Buchst. d–f). -/
   nebenTaetigkeitUndKundenKriterienErfuellt : Bool
   geringesRisikoNachgewiesen : Option Bool
   kommissionBestaetigtArt7 : Option Bool
 deriving DecidableEq, Repr
 
 /-- **Art. 6 & Art. 7:** Darf die gelegentliche Finanztätigkeit ausgenommen werden?
-    Die `5 %`-Grenze wird exakt divisionsfrei als `100 * finanzUmsatzCent ≤ 5 * gesamtUmsatzCent`
-    (mit `gesamtUmsatzCent > 0`) geprüft. -/
+    Prüft kumulativ:
+    * keinen PSD2-Finanztransfer (Abs. 1), Nebentätigkeits- und Hauptkundenkriterien (Abs. 1 Buchst. d–f),
+    * unionsrechtliche Obergrenze des nationalen Transaktionshöchstwerts `≤ 1.000 EUR` (Abs. 3),
+    * Einhaltung der `5 %`-Grenze exakt divisionsfrei (`100 * finanzUmsatzCent ≤ 5 * gesamtUmsatzCent`,
+      Abs. 4),
+    * Einhaltung der nationalen absoluten Umsatzgrenze (`finanzUmsatzCent ≤ cap`, Abs. 2),
+    * Einhaltung des nationalen Transaktionshöchstwerts für Einzel- und verbundene Transaktionen
+      (Abs. 3),
+    * nachweislich geringes Risiko (Abs. 1) und Kommissionsbestätigung nach Art. 7 Abs. 2. -/
 def finanzAusnahmeZulaessigArt6 (f : FinanzAusnahmeFallArt6) : Ergebnis :=
   if f.istFinanztransferPsd2 then .nein
   else if !f.nebenTaetigkeitUndKundenKriterienErfuellt then .nein
@@ -607,7 +644,19 @@ def finanzAusnahmeZulaessigArt6 (f : FinanzAusnahmeFallArt6) : Ergebnis :=
   else if f.gesamtUmsatzCent == 0 then .nein
   else if 100 * f.finanzUmsatzCent >
       finanzAusnahmeMaxUmsatzAnteilProzentArt6Abs4 * f.gesamtUmsatzCent then .nein
-  else ergebnisUnd (vonOption f.geringesRisikoNachgewiesen) (vonOption f.kommissionBestaetigtArt7)
+  else
+    let absUmsatzOk : Ergebnis :=
+      match f.nationaleAbsoluteUmsatzGrenzeCent with
+      | none => .offen
+      | some cap => vonBool (f.finanzUmsatzCent ≤ cap)
+    let txOk : Ergebnis :=
+      if f.einzelTransaktionCent > f.maxTransaktionCent then .nein
+      else if f.verbundeneTransaktionenGesamtCent ≤ f.maxTransaktionCent then .ja
+      else ergebnisNicht (vonOption f.transaktionenVerbunden)
+    ergebnisUnd absUmsatzOk
+      (ergebnisUnd txOk
+        (ergebnisUnd (vonOption f.geringesRisikoNachgewiesen)
+          (vonOption f.kommissionBestaetigtArt7)))
 
 /-- Entscheidungsfrist der Kommission nach Art. 7 Abs. 2: **2 Monate**. -/
 def kommissionsFristAusnahmeMonateArt7Abs2 : Nat := 2
@@ -692,9 +741,9 @@ structure SorgfaltsAusloeserFallArt19 where
   einzelbetragCent : Cent := 0
   /-- Gesamtsumme mit etwaigen verbundenen Transaktionen in Cent. -/
   verbundeneGesamtCent : Cent := 0
-  /-- Besteht eine Verbindung zwischen den Einzeltransaktionen (`none` → ehrlich `.offen`, falls
-      erst die Gesamtsumme die Schwelle erreicht)? -/
-  verbunden : Option Bool := some false
+  /-- Besteht eine Verbindung zwischen den Einzeltransaktionen (`none` als ehrlicher Default →
+      `.offen`, sobald erst die Gesamtsumme die Schwelle erreicht)? -/
+  verbunden : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- **Art. 19 Abs. 1–5:** Bestimmt den unionsrechtlich geschuldeten Sorgfaltsumfang
@@ -787,11 +836,36 @@ def egeldCddFreistellungZulaessigArt19Abs7 (e : EGeldBefreiungFallArt19Abs7) : E
     vereinfachten Sorgfaltsmaßnahmen nach Begründung der Geschäftsbeziehung: **60 Tage**. -/
 def vereinfachteCddUeberpruefungsAufschubMaxTageArt33 : Nat := 60
 
+/-- Ausschlussgründe für vereinfachte Sorgfaltsmaßnahmen nach **Art. 33 Abs. 5 Buchst. a–e**
+    (zwingendes Absehen, insbesondere bei Verdacht auf Geldwäsche oder Terrorismusfinanzierung
+    nach Buchst. d oder Sanktionsumgehungsverdacht nach Buchst. e). -/
+structure AusschlussVereinfachteCddArt33Abs5 where
+  /-- Buchst. a: Zweifel an Richtigkeit oder Unstimmigkeiten bei Identifizierungsangaben. -/
+  zweifelOderUnstimmigkeitenBuchstA : Bool := false
+  /-- Buchst. b–c: Geringeres Risiko nicht mehr gegeben oder durch Überwachung ausgeschlossen. -/
+  geringeresRisikoEntfallenBuchstBC : Bool := false
+  /-- Buchst. d: Verdacht auf Geldwäsche oder Terrorismusfinanzierung. -/
+  verdachtGeldwaescheOderTerrorBuchstD : Bool := false
+  /-- Buchst. e: Verdacht auf Umgehung/Entziehung gezielter finanzieller Sanktionen. -/
+  verdachtSanktionsumgehungBuchstE : Bool := false
+deriving DecidableEq, Repr
+
+/-- Liegt mindestens ein Ausschlussgrund des Art. 33 Abs. 5 Buchst. a–e vor? -/
+def ausschlussgrundVereinfachteCddArt33Abs5Vorliegt (a : AusschlussVereinfachteCddArt33Abs5) :
+    Bool :=
+  a.zweifelOderUnstimmigkeitenBuchstA ||
+  a.geringeresRisikoEntfallenBuchstBC ||
+  a.verdachtGeldwaescheOderTerrorBuchstD ||
+  a.verdachtSanktionsumgehungBuchstE
+
 /-- Ist der Aufschub der Identitätsüberprüfung bei vereinfachten Sorgfaltsmaßnahmen nach
-    Art. 33 Abs. 1 Buchst. a zulässig? -/
-def vereinfachteCddAufschubZulaessigArt33 (geringesRisiko : Ergebnis) (tageSeitBegruendung : Nat) :
-    Ergebnis :=
-  if tageSeitBegruendung > vereinfachteCddUeberpruefungsAufschubMaxTageArt33 then .nein
+    Art. 33 Abs. 1 Buchst. a i. V. m. Abs. 5 zulässig?
+    Sobald ein Ausschlussgrund nach Abs. 5 Buchst. a–e (insbesondere ein Verdacht nach Buchst. d)
+    vorliegt oder `60` Tage überschritten sind, ist der Aufschub zwingend unzulässig (`.nein`). -/
+def vereinfachteCddAufschubZulaessigArt33 (geringesRisiko : Ergebnis) (tageSeitBegruendung : Nat)
+    (ausschlussArt33Abs5 : AusschlussVereinfachteCddArt33Abs5) : Ergebnis :=
+  if ausschlussgrundVereinfachteCddArt33Abs5Vorliegt ausschlussArt33Abs5 then .nein
+  else if tageSeitBegruendung > vereinfachteCddUeberpruefungsAufschubMaxTageArt33 then .nein
   else geringesRisiko
 
 /-- Art. 34 Abs. 5: Schwellenwerte für zwingende zusätzliche verstärkte Sorgfaltsmaßnahmen bei
@@ -804,18 +878,45 @@ def schwelleUhnwGesamtvermoegenCentArt34Abs5 : Cent := 5_000_000_000
     - `absatz4_EN_FR_Korrekt`: Verbindlicher Verweis auf Art. 34 **Absatz 4** (EN „paragraph 4“,
       FR „paragraphe 4“), also allgemeine verstärkte Sorgfaltsmaßnahmen.
     - `artikel4_DE_WortlautFehler`: Wörtlicher deutscher Fehlverweis „gemäß **Artikel 4**“
-      (Glücksspielausnahmen — offensichtliches Übersetzungsversehen ohne materielle Wirkung). -/
+      (Glücksspielausnahmen — offensichtliches Übersetzungsversehen ohne materielle Wirkung auf
+      die Bestimmbarkeit der Zusatzpflichten Buchst. a–c). -/
 inductive LesartArt34Abs5Verweis where
   | absatz4_EN_FR_Korrekt
   | artikel4_DE_WortlautFehler
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung verstärkter Sorgfaltsmaßnahmen (Art. 34, Art. 29–31, Art. 42, Art. 45). -/
+/-- Zielnorm des Verweises in Art. 34 Abs. 5 UAbs. 1 je nach Sprachlesart. -/
+inductive VerweisZielArt34Abs5 where
+  /-- EN „paragraph 4“ / FR „paragraphe 4“: Art. 34 Abs. 4 (allgemeine verstärkte CDD). -/
+  | art34Abs4VerstaerkteCdd
+  /-- Wörtlicher DE-Fehlverweis „gemäß Artikel 4“: Art. 4 AMLR (Glücksspielausnahmen — sachfremd). -/
+  | art4GluecksspielAusnahmenFehlverweis
+deriving DecidableEq, Repr
+
+/-- Löst das Verweisziel in Art. 34 Abs. 5 UAbs. 1 nach der gewählten Sprachlesart auf. -/
+def verweisZielArt34Abs5 : LesartArt34Abs5Verweis → VerweisZielArt34Abs5
+  | .absatz4_EN_FR_Korrekt => .art34Abs4VerstaerkteCdd
+  | .artikel4_DE_WortlautFehler => .art4GluecksspielAusnahmenFehlverweis
+
+/-- Strukturiertes Ergebnis der UHNW-Prüfung nach Art. 34 Abs. 5: trennt die materiellen
+    Zusatzpflichten nach Buchst. a–c (unter beiden Sprachlesarten identisch bestimmbar) vom
+    wörtlichen Ziel des vorangestellten Verweises („Absatz 4“ vs. „Artikel 4“). -/
+structure UhnwPruefungErgebnisArt34Abs5 where
+  zusatzPflichtenBuchstACGreifen : Bool
+  basisVerweisZiel : VerweisZielArt34Abs5
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung von **Art. 34 Abs. 1, 2 und 4** sowie Art. 29–31, 36–46 (trennt den
+    Transaktions-Prüfungstatbestand des **Art. 34 Abs. 2** sauber vom Tatbestand der verstärkten
+    Sorgfaltsmaßnahmen nach **Art. 34 Abs. 1 und 4**!). -/
 structure VerstaerkteCddFall where
-  /-- Hochrisiko-Drittland nach Art. 29, 30 oder 31? -/
+  /-- Hochrisiko-Drittland nach Art. 29, 30 oder 31 (Art. 34 Abs. 1)? -/
   hochrisikoDrittlandArt29Bis31 : Bool := false
+  /-- Sonstiger Katalogfall der Art. 36–41, 43–44 oder 46 (Art. 34 Abs. 1)? -/
+  sonstigerKatalogfallArt36Bis46 : Bool := false
   /-- Komplexe, ungewöhnlich hohe, ungewöhnlichem Muster folgende oder wirtschaftlich
-      zwecklose Transaktion (Art. 34 Abs. 2)? -/
+      zwecklose Transaktion (**Art. 34 Abs. 2** — löst zunächst die gezielte Prüfung von Herkunft,
+      Bestimmung und Zweck aus, nicht automatisch ohne Weiteres die volle Rechtsfolge des Abs. 1/4!). -/
   auffaelligeTransaktionArt34Abs2 : Bool := false
   /-- Aktuelle politisch exponierte Person (Art. 42) oder Familienmitglied / nahestehende Person
       (Art. 46)? -/
@@ -832,9 +933,13 @@ deriving DecidableEq, Repr
 /-- Art. 45 Abs. 2: Mindest-Nachlaufzeit für verstärkte Maßnahmen bei ehemaligen PEPs: **12 Monate**. -/
 def pepNachlaufMindestMonateArt45 : Nat := 12
 
-/-- Löst der Sachverhalt zwingend verstärkte Sorgfaltsmaßnahmen nach Art. 34 / 42 / 45 aus? -/
+/-- Löst der Sachverhalt zwingend die **verstärkten Sorgfaltsmaßnahmen** nach **Art. 34 Abs. 1 und 4**
+    (Art. 29–31, 36–46, Art. 42, Art. 45 oder sonstiges erhöhtes Risiko nach Art. 20 Abs. 2 UAbs. 2)
+    aus? Eine bloße Transaktionsauffälligkeit nach Art. 34 Abs. 2 allein genügt ohne erhöhtes
+    Risiko / Abs.-1-Tatbestand hierfür **nicht** (löst stattdessen die gezielte Herkunfts-,
+    Bestimmungs- und Zweckprüfung nach Art. 34 Abs. 2 aus). -/
 def verstaerkteCddErforderlich (f : VerstaerkteCddFall) : Ergebnis :=
-  if f.hochrisikoDrittlandArt29Bis31 || f.auffaelligeTransaktionArt34Abs2 || f.istAktuellePep then
+  if f.hochrisikoDrittlandArt29Bis31 || f.sonstigerKatalogfallArt36Bis46 || f.istAktuellePep then
     .ja
   else
     let ehemPepPflicht : Ergebnis :=
@@ -845,15 +950,46 @@ def verstaerkteCddErforderlich (f : VerstaerkteCddFall) : Ergebnis :=
           else vonOption f.pepRisikoBestehtFortNach12Monaten
     ergebnisOder ehemPepPflicht f.sonstigesErhoehtesRisiko
 
-/-- **Art. 34 Abs. 5:** Greifen die zwingenden UHNW-Zusatzpflichten (Buchst. a–c) bei erhöhtem
+/-- Löst der Sachverhalt die gezielte Prüfung von Herkunft, Bestimmung und Zweck der Transaktion
+    nach **Art. 34 Abs. 2** aus? -/
+def transaktionsPruefungArt34Abs2Erforderlich (f : VerstaerkteCddFall) : Bool :=
+  f.auffaelligeTransaktionArt34Abs2
+
+/-- Differenzierte Rechtsfolge des **Art. 34 Abs. 1, 2 und 4** (trennt die gezielte
+    Transaktionsprüfung des Abs. 2 sauber von verstärkten Sorgfaltsmaßnahmen nach Abs. 1 und 4). -/
+inductive RechtsfolgeArt34 where
+  | keineVerstaerkteMassnahme
+  | nurPruefungHerkunftBestimmungZweckArt34Abs2
+  | verstaerkteCddArt34Abs1Und4
+  | verstaerkteCddUndTransaktionsPruefungArt34Abs1Bis4
+  | offenVerstaerkteCddMitTransaktionsPruefungArt34Abs2
+  | offen
+deriving DecidableEq, Repr
+
+/-- Bestimmt die präzise Rechtsfolge nach Art. 34 Abs. 1, 2 und 4. -/
+def bestimmeRechtsfolgeArt34 (f : VerstaerkteCddFall) : RechtsfolgeArt34 :=
+  match verstaerkteCddErforderlich f, f.auffaelligeTransaktionArt34Abs2 with
+  | .nein, false => .keineVerstaerkteMassnahme
+  | .nein, true => .nurPruefungHerkunftBestimmungZweckArt34Abs2
+  | .ja, false => .verstaerkteCddArt34Abs1Und4
+  | .ja, true => .verstaerkteCddUndTransaktionsPruefungArt34Abs1Bis4
+  | .offen, true => .offenVerstaerkteCddMitTransaktionsPruefungArt34Abs2
+  | .offen, false => .offen
+
+/-- **Art. 34 Abs. 5:** Prüft die zwingenden UHNW-Zusatzpflichten (Buchst. a–c) bei erhöhtem
     Risiko, personalisierten Dienstleistungen durch Kredit- oder Finanzinstitut oder TCSP,
-    verwaltetem Vermögen `≥ 5.000.000 EUR` und Gesamtvermögen ohne Privatwohnsitz `≥ 50.000.000 EUR`? -/
-def uhnwZusatzPflichtArt34Abs5 (erhoehtesRisiko : Bool) (istKreditFinanzOderTcsp : Bool)
+    verwaltetem Vermögen `≥ 5.000.000 EUR` und Gesamtvermögen ohne Privatwohnsitz `≥ 50.000.000 EUR`,
+    und weist zugleich das Verweisziel der gewählten Sprachlesart (`LesartArt34Abs5Verweis`) aus. -/
+def uhnwZusatzPflichtArt34Abs5 (l : LesartArt34Abs5Verweis)
+    (erhoehtesRisiko : Bool) (istKreditFinanzOderTcsp : Bool)
     (personalisierteDienstleistung : Bool)
-    (verwalteteVermoegenswerteCent gesamtvermoegenOhnePrivatwohnsitzCent : Cent) : Bool :=
-  erhoehtesRisiko && istKreditFinanzOderTcsp && personalisierteDienstleistung &&
-  decide (verwalteteVermoegenswerteCent ≥ schwelleUhnwVerwaltetCentArt34Abs5) &&
-  decide (gesamtvermoegenOhnePrivatwohnsitzCent ≥ schwelleUhnwGesamtvermoegenCentArt34Abs5)
+    (verwalteteVermoegenswerteCent gesamtvermoegenOhnePrivatwohnsitzCent : Cent) :
+    UhnwPruefungErgebnisArt34Abs5 :=
+  { zusatzPflichtenBuchstACGreifen :=
+      erhoehtesRisiko && istKreditFinanzOderTcsp && personalisierteDienstleistung &&
+      decide (verwalteteVermoegenswerteCent ≥ schwelleUhnwVerwaltetCentArt34Abs5) &&
+      decide (gesamtvermoegenOhnePrivatwohnsitzCent ≥ schwelleUhnwGesamtvermoegenCentArt34Abs5)
+  , basisVerweisZiel := verweisZielArt34Abs5 l }
 
 /-- **Art. 42 Abs. 1:** Erfüllt der Verpflichtete die drei kumulativen PEP-Pflichten
     (Führungsebenen-Einverständnis vorab, Herkunft von Vermögen & Geldern, verstärkte
@@ -912,9 +1048,17 @@ def selbstGehosteteAdresseKonformArt40 (p : SelbstGehosteteAdressePruefungArt40)
 /-- **Art. 21 Abs. 1–2:** Rechtsfolge bei Unmöglichkeit, die nach Art. 20 Abs. 1 vorgeschriebenen
     Sorgfaltsmaßnahmen durchzuführen. -/
 inductive RechtsfolgeUnmoeglichkeitArt21 where
-  /-- Art. 21 Abs. 1: Zwingendes Absehen von Transaktion/Begründung bzw. Beendigung der
+  /-- Art. 21 Abs. 1 UAbs. 1: Zwingendes Absehen von Transaktion/Begründung bzw. Beendigung der
       Geschäftsbeziehung sowie Prüfung einer Verdachtsmeldung nach Art. 69. -/
   | absehenBeendenUndVerdachtsmeldungPruefen
+  /-- Art. 21 Abs. 1 UAbs. 4 (Lebensversicherungsverträge): Soweit als Alternative zur Beendigung
+      erforderlich, Sperre aller Transaktionen für den Kunden einschließlich Auszahlungen an
+      Begünstigte bis den CDD-Anforderungen des Art. 20 Abs. 1 entsprochen ist (neben Prüfung
+      einer Verdachtsmeldung nach Art. 69). -/
+  | lebensversicherungTransaktionsUndAuszahlungssperreBisCddArt21Abs1UAbs4
+  /-- Art. 21 Abs. 1 UAbs. 4: Lebensversicherungsvertrag, aber Erforderlichkeit der alternativen
+      Sperre gegenüber einer Beendigung noch nicht geklärt (`none` → ehrlich offen). -/
+  | offenLebensversicherungAlternativePruefen
   /-- Art. 21 Abs. 2 UAbs. 1: Befreiung für Rechts- und Steuerberufe bei Rechtslagenbeurteilung oder
       Gerichtsvertretung und -verteidigung (sofern keine Beteiligung/Missbrauch nach UAbs. 2!). -/
   | berufsrechtsPrivilegArt21Abs2
@@ -922,14 +1066,22 @@ inductive RechtsfolgeUnmoeglichkeitArt21 where
   | cddErfuelltKeinAbbruch
 deriving DecidableEq, Repr
 
-/-- Bestimmt die Rechtsfolge nach Art. 21 Abs. 1–2. -/
+/-- Bestimmt die Rechtsfolge nach Art. 21 Abs. 1 (einschließlich UAbs. 4 für
+    Lebensversicherungsverträge) und Abs. 2. -/
 def pruefeUnmoeglichkeitCddArt21 (cddErfuellt : Bool)
     (istPrivilegierterRechtsSteuerBerufBeiRechtsberatungOderProzess : Bool)
-    (beteiligungOderMissbrauchArt21Abs2UAbs2 : Bool) : RechtsfolgeUnmoeglichkeitArt21 :=
+    (beteiligungOderMissbrauchArt21Abs2UAbs2 : Bool)
+    (istLebensversicherungsvertrag : Bool)
+    (alternativeZurBeendigungErforderlich : Option Bool) : RechtsfolgeUnmoeglichkeitArt21 :=
   if cddErfuellt then .cddErfuelltKeinAbbruch
   else if istPrivilegierterRechtsSteuerBerufBeiRechtsberatungOderProzess &&
       !beteiligungOderMissbrauchArt21Abs2UAbs2 then
     .berufsrechtsPrivilegArt21Abs2
+  else if istLebensversicherungsvertrag then
+    match alternativeZurBeendigungErforderlich with
+    | some true => .lebensversicherungTransaktionsUndAuszahlungssperreBisCddArt21Abs1UAbs4
+    | some false => .absehenBeendenUndVerdachtsmeldungPruefen
+    | none => .offenLebensversicherungAlternativePruefen
   else
     .absehenBeendenUndVerdachtsmeldungPruefen
 
@@ -1085,38 +1237,98 @@ theorem art21_abs3_uabs2_sprachdivergenz_de_fr_en :
     dokumentationspflichtWortlautArt21Abs3UAbs2 .deWortlautVerweigern .alternativeMassnahmeAngewandt = false := by
   decide
 
-/-- **Ausnahmen-Kanten (Art. 4, 5, 6, 33, 45 & Anhang IV):**
+/-- **Ausnahmen-Kanten (Art. 3, 4, 5, 6, 19, 33, 34, 45 & Anhang IV):**
     * Kasinos sind nach Art. 4 Abs. 1 Buchst. a niemals ausnahmefähig.
     * Erstliga-Fußballvereine: `4.999.999,99 EUR` ausnahmefähig vs. `5.000.000,00 EUR` gesperrt.
-    * Vereinfachte CDD (Art. 33 Abs. 1 Buchst. a): `60` Tage zulässig vs. `61` Tage unzulässig.
+    * Gelegentliche Finanztätigkeiten (Art. 6 Abs. 1–4): nationale absolute Umsatzgrenze und
+      verbundener Transaktionshöchstwert sperren die Ausnahme bei Überschreitung (`.nein`) bzw.
+      bleiben ohne Angabe ehrlich `.offen`.
+    * Vereinfachte CDD (Art. 33 Abs. 1 Buchst. a & Abs. 5): `60` Tage zulässig vs. `61` Tage
+      unzulässig; Verdacht nach Abs. 5 Buchst. d sperrt bereits am Tag `30` (`.nein`).
+    * Art. 34 Abs. 2 vs. Abs. 1/4: bloße Transaktionsauffälligkeit löst die gezielte Herkunfts-,
+      Bestimmungs- und Zweckprüfung aus, nicht automatisch verstärkte CDD nach Abs. 1/4.
+    * Art. 34 Abs. 5 UHNW: Zusatzpflichten greifen unter beiden Sprachlesarten an der exakten
+      `5 Mio. / 50 Mio. EUR`-Kante, während das Verweisziel zwischen EN/FR und DE divergiert.
     * Ehemalige PEP (Art. 45 Abs. 2): Monat `11` zwingend verstärkte CDD vs. Monat `12` ohne
       fortbestehendes Risiko keine verstärkte CDD.
-    * Anhang IV Luxusgüter (strenge `>`-Kante): Kfz `250.000,00 EUR` kein hochwertiges Gut vs.
-      `250.000,01 EUR` hochwertiges Gut. -/
+    * Art. 3 Nr. 3 Buchst. f vs. Anhang IV: regelmäßiger Luxusgüterhändler bleibt Verpflichteter
+      unabhängig vom Einzelpreis (`250.000,00 EUR` kein Anhang-IV-Gut, `250.000,01 EUR` schon). -/
 theorem ausnahmen_und_sorgfaltskanten_art4_bis_45 :
     gluecksspielAusnahmeZulaessigArt4 .kasino (some true) (some true) = .nein ∧
     fussballAusnahmeZulaessigArt5 true 499_999_999 499_999_999 (some true) (some true) = .ja ∧
     fussballAusnahmeZulaessigArt5 true 500_000_000 400_000_000 (some true) (some true) = .nein ∧
-    vereinfachteCddAufschubZulaessigArt33 .ja 60 = .ja ∧
-    vereinfachteCddAufschubZulaessigArt33 .ja 61 = .nein ∧
+    finanzAusnahmeZulaessigArt6
+      { istFinanztransferPsd2 := false, maxTransaktionCent := 100_000,
+        einzelTransaktionCent := 50_000, verbundeneTransaktionenGesamtCent := 50_000,
+        transaktionenVerbunden := some false,
+        nationaleAbsoluteUmsatzGrenzeCent := some 50_000,
+        finanzUmsatzCent := 50_000, gesamtUmsatzCent := 1_000_000,
+        nebenTaetigkeitUndKundenKriterienErfuellt := true,
+        geringesRisikoNachgewiesen := some true, kommissionBestaetigtArt7 := some true } = .ja ∧
+    finanzAusnahmeZulaessigArt6
+      { istFinanztransferPsd2 := false, maxTransaktionCent := 100_000,
+        einzelTransaktionCent := 50_000, verbundeneTransaktionenGesamtCent := 50_000,
+        transaktionenVerbunden := some false,
+        nationaleAbsoluteUmsatzGrenzeCent := some 40_000,
+        finanzUmsatzCent := 50_000, gesamtUmsatzCent := 1_000_000,
+        nebenTaetigkeitUndKundenKriterienErfuellt := true,
+        geringesRisikoNachgewiesen := some true, kommissionBestaetigtArt7 := some true } = .nein ∧
+    finanzAusnahmeZulaessigArt6
+      { istFinanztransferPsd2 := false, maxTransaktionCent := 100_000,
+        einzelTransaktionCent := 60_000, verbundeneTransaktionenGesamtCent := 120_000,
+        transaktionenVerbunden := some true,
+        nationaleAbsoluteUmsatzGrenzeCent := some 50_000,
+        finanzUmsatzCent := 50_000, gesamtUmsatzCent := 1_000_000,
+        nebenTaetigkeitUndKundenKriterienErfuellt := true,
+        geringesRisikoNachgewiesen := some true, kommissionBestaetigtArt7 := some true } = .nein ∧
+    bestimmeSorgfaltsUmfangArt19
+      { transaktionsArt := .kryptoTransaktionCasp, einzelbetragCent := 60_000,
+        verbundeneGesamtCent := 120_000 } = .offen ∧
+    vereinfachteCddAufschubZulaessigArt33 .ja 60 {} = .ja ∧
+    vereinfachteCddAufschubZulaessigArt33 .ja 61 {} = .nein ∧
+    vereinfachteCddAufschubZulaessigArt33 .ja 30
+      { verdachtGeldwaescheOderTerrorBuchstD := true } = .nein ∧
+    verstaerkteCddErforderlich
+      { auffaelligeTransaktionArt34Abs2 := true, sonstigesErhoehtesRisiko := .nein } = .nein ∧
+    bestimmeRechtsfolgeArt34
+      { auffaelligeTransaktionArt34Abs2 := true, sonstigesErhoehtesRisiko := .nein } =
+      .nurPruefungHerkunftBestimmungZweckArt34Abs2 ∧
+    (uhnwZusatzPflichtArt34Abs5 .absatz4_EN_FR_Korrekt true true true 500_000_000 5_000_000_000).zusatzPflichtenBuchstACGreifen = true ∧
+    (uhnwZusatzPflichtArt34Abs5 .artikel4_DE_WortlautFehler true true true 500_000_000 5_000_000_000).zusatzPflichtenBuchstACGreifen = true ∧
+    (uhnwZusatzPflichtArt34Abs5 .absatz4_EN_FR_Korrekt true true true 500_000_000 5_000_000_000).basisVerweisZiel = .art34Abs4VerstaerkteCdd ∧
+    (uhnwZusatzPflichtArt34Abs5 .artikel4_DE_WortlautFehler true true true 500_000_000 5_000_000_000).basisVerweisZiel = .art4GluecksspielAusnahmenFehlverweis ∧
     verstaerkteCddErforderlich { monateSeitPepAmtsende := some 11 } = .ja ∧
     verstaerkteCddErforderlich
       { monateSeitPepAmtsende := some 12,
         pepRisikoBestehtFortNach12Monaten := some false } = .nein ∧
     istHochwertigesGutAnhangIV .kraftfahrzeug 25_000_000 = false ∧
     istHochwertigesGutAnhangIV .kraftfahrzeug 25_000_001 = true ∧
+    istVerpflichteterArt3 (.luxusgueterHaendler true) = true ∧
+    istVerpflichteterArt3 (.luxusgueterHaendler false) = false ∧
     istVerpflichteterArt3 .caspMitAmlrDienst = true ∧
     istVerpflichteterArt3 .caspNurBeratungArt2Nr8 = false ∧
     istVerpflichteterArt3 .kontoinformationsdienstleisterAISP = false := by
   decide
 
-/-- **Art. 21 Abs. 1–2:** Rechtsberufe-Privileg greift nur bei Rechtslagenbeurteilung/Prozessvertretung
-    ohne eigene Beteiligung oder Missbrauch; bei Beteiligung greift die volle Abbruchpflicht. -/
+/-- **Art. 21 Abs. 1 (inkl. UAbs. 4 Lebensversicherung) & Abs. 2:**
+    * Reguläre CDD-Unmöglichkeit: Absehen/Beendigung + Verdachtsmeldungsprüfung.
+    * Lebensversicherungsvertrag mit erforderlicher Alternativmaßnahme (Art. 21 Abs. 1 UAbs. 4):
+      Sperre aller Transaktionen einschließlich Auszahlungen an Begünstigte bis zur CDD-Erfüllung.
+    * Rechtsberufe-Privileg greift nur bei Rechtslagenbeurteilung/Prozessvertretung ohne eigene
+      Beteiligung oder Missbrauch. -/
 theorem art21_unmoeglichkeit_und_berufsprivileg :
-    pruefeUnmoeglichkeitCddArt21 false false false = .absehenBeendenUndVerdachtsmeldungPruefen ∧
-    pruefeUnmoeglichkeitCddArt21 false true false = .berufsrechtsPrivilegArt21Abs2 ∧
-    pruefeUnmoeglichkeitCddArt21 false true true = .absehenBeendenUndVerdachtsmeldungPruefen ∧
-    pruefeUnmoeglichkeitCddArt21 true false false = .cddErfuelltKeinAbbruch := by
+    pruefeUnmoeglichkeitCddArt21 false false false false (some false) =
+      .absehenBeendenUndVerdachtsmeldungPruefen ∧
+    pruefeUnmoeglichkeitCddArt21 false false false true (some true) =
+      .lebensversicherungTransaktionsUndAuszahlungssperreBisCddArt21Abs1UAbs4 ∧
+    pruefeUnmoeglichkeitCddArt21 false false false true none =
+      .offenLebensversicherungAlternativePruefen ∧
+    pruefeUnmoeglichkeitCddArt21 false true false false (some false) =
+      .berufsrechtsPrivilegArt21Abs2 ∧
+    pruefeUnmoeglichkeitCddArt21 false true true false (some false) =
+      .absehenBeendenUndVerdachtsmeldungPruefen ∧
+    pruefeUnmoeglichkeitCddArt21 true false false true (some true) =
+      .cddErfuelltKeinAbbruch := by
   decide
 
 end EuLawLean.AMLR
