@@ -18,65 +18,62 @@ zur Verbesserung der Arbeitsbedingungen in der Plattformarbeit (ABl. L, 2024/283
 
 Modelliert:
 * **Art. 16 und Art. 17 (Transparenz und Meldung von Plattformarbeit):**
-  - Meldung der von *Plattformbeschäftigten* geleisteten Arbeit an die zuständigen Behörden des
-    Tätigkeitsmitgliedstaats (Art. 16);
-  - Informationszugang für Behörden und Vertreter über Anzahl/Status, allgemeine Bedingungen,
-    durchschnittliche Dauer/Stunden/Entgelt (nur auf Anfrage, Art. 17 Abs. 3) und Vermittler
-    (Art. 17 Abs. 1–2) mit halbjährlicher Aktualisierungspflicht (`≤ 6` Monate regulär, bei
-    KMU/Kleinstunternehmen mit nationaler Ausnahme `≤ 12` Monate, Art. 17 Abs. 4) sowie
-    Klarstellungsanspruch (Art. 17 Abs. 5).
+  - Wörtliches Zitat zur Meldepflicht für Plattformbeschäftigte (Art. 16) und zum
+    Informationskatalog (Art. 17 Abs. 1–3);
+  - Formalisierte Aktualisierungsfristen (`≤ 6` Monate regulär, bei KMU/Kleinstunternehmen mit
+    nationaler Ausnahme `≤ 12` Monate, Art. 17 Abs. 4) mit expliziter **Auslegungslesart
+    `LesartArt17Abs4KmuAusnahme`** zur Reichweite der KMU-Ausnahme (gesamter Satz 1 vs. nur
+    6-Monats-Turnus bei fortbestehender anlassbezogener AGB-Pflicht).
 * **Art. 18–23 (Rechtsbehelfe, Vertretung, Kommunikationskanäle, Beweiszugang und Schutz vor
   Benachteiligung und Kündigung):**
-  - Anspruch auf zeitnahe, wirksame, unparteiische Streitbeilegung und Schadensersatz auch nach
-    Beendigung des Vertragsverhältnisses, unbeschadet Art. 79 und 82 DSGVO (Art. 18);
-  - Verfahrensbeteiligung und Vertretung durch Vertreter und berechtigte juristische Personen,
-    unbeschadet Art. 80 DSGVO (Art. 19);
+  - Wörtliche Zitate zu Streitbeilegung/Schadensersatz (Art. 18), Verfahrensbeteiligung (Art. 19)
+    und Benachteiligungsschutz (Art. 22);
   - Private und sichere digitale Kommunikationskanäle mit striktem Zugriffs- und Beobachtungsverbot
-    der digitalen Arbeitsplattform (Art. 20);
+    der digitalen Arbeitsplattform sowie offenem Datenschutz-Default (`none` → `.offen`, Art. 20);
   - Gerichtliche und behördliche Offenlegungsanordnung für Beweismittel in der Verfügungsgewalt der
-    Plattform (Art. 21 Abs. 1) einschließlich vertraulicher Informationen mit Schutzmaßnahmen durch
-    nationale Gerichte (Art. 21 Abs. 2);
-  - Schutz vor Benachteiligung oder negativen Konsequenzen einschließlich Vertretern (Art. 22);
-  - Kündigungs- und Vertragsbeendigungsschutz einschließlich Vorbereitungen (Art. 23 Abs. 1),
-    unverzüglicher schriftlicher Begründung (Abs. 2), **Beweislastumkehr zugunsten der betroffenen
-    Person** bei Anscheinstatsachen (Abs. 3) sowie Ausnahmen für Amtsermittlungsverfahren (Abs. 4)
-    und Strafverfahren (Abs. 5).
-* **Art. 24 (Aufsicht und Sanktionen — einschl. DSGVO-Bußgeldverweis):**
-  - Zuständigkeit der Datenschutzaufsichtsbehörden (Art. 51 DSGVO) für die Überwachung und
-    Durchsetzung der **Art. 7 bis 11** im Einklang mit Kap. VI, VII und VIII DSGVO (Art. 24 Abs. 1
-    UAbs. 1);
-  - **Einheitliche Bußgeldobergrenze gemäß Art. 83 Abs. 5 DSGVO** (`20 Mio. EUR` oder `4 %` des
-    weltweiten Vorjahresumsatzes) für **sämtliche Verstöße gegen Art. 7 bis 11** — also
-    einschließlich der DSFA-Pflicht des Art. 8 (Art. 24 Abs. 1 UAbs. 2)!
-  - Innerstaatliche und grenzüberschreitende Behördenzusammenarbeit (Art. 24 Abs. 2–4), nationale
-    Sanktionen für sonstige Verstöße (Abs. 5) sowie Sanktionen bei Weigerung, einer
-    Statusentscheidung nachzukommen (Abs. 6 — mit **Sprachfassungs-Lesart
-    `LesartArt24Abs6Entscheidung`**: DE „gerichtliche Entscheidung“ vs. EN *„legal ruling“* / FR
-    *„décision légale“*).
-* **Art. 25–28 (Tarifverhandlungen, Regressionsverbot und Grenzen tarifvertraglicher Abweichung):**
-  - Regressionsverbot und Günstigkeitsprinzip (Art. 26);
-  - Abschließender Katalog der tarifvertraglichen Abweichungsermächtigung (Art. 28): spezifischere
-    Datenschutzregeln zu Art. 9–11 (Satz 1); tarifvertragliche Abweichungen unter Wahrung des
-    Gesamtschutzniveaus nur von Art. 12, Art. 13 und — bei Art.-29-Abs.-4-Übertragung — Art. 17,
-    **niemals** jedoch von den Verboten des Art. 7 oder der DSFA-Pflicht des Art. 8 (Satz 2).
+    Plattform (Art. 21 Abs. 1–2 i. V. m. ErwG 63) mit expliziter **Auslegungslesart
+    `LesartArt21BehoerdeVertraulich`** für vertrauliche Beweismittel bei Verwaltungsbehörden;
+  - Kündigungs- und Vertragsbeendigungsschutz mit **Beweislastumkehr zugunsten der betroffenen
+    Person** bei Anscheinstatsachen (Art. 23 Abs. 1–3) sowie Ausnahmen für Amtsermittlungsverfahren
+    (Abs. 4) und Strafverfahren (Abs. 5; Default `none` für nationale Erstreckung).
+* **Art. 24 (Aufsicht und Sanktionen — Trennung von Behördenzuständigkeit und Bußgeldobergrenze):**
+  - **Art. 24 Abs. 1 UAbs. 1:** Zuständigkeit der Datenschutzaufsichtsbehörden (Art. 51 DSGVO)
+    für die Überwachung und Durchsetzung der Art. 7 bis 11 **beschränkt auf
+    Datenschutzangelegenheiten** (`datenschutzaufsichtZustaendigArt24Abs1UAbs1`, vgl. ErwG 64–65);
+  - **Art. 24 Abs. 1 UAbs. 2:** Einheitliche **Bußgeldobergrenze gemäß Art. 83 Abs. 5 DSGVO**
+    (`20 Mio. EUR` oder `4 %` des weltweiten Vorjahresumsatzes) für Verstöße gegen die Art. 7 bis
+    11 — einschließlich der DSFA-Pflicht des Art. 8 (`unterliegtArt83Abs5DSGVOBussgeldArt24Abs1`);
+  - Sanktionen bei Weigerung, einer Statusentscheidung nachzukommen (Art. 24 Abs. 6 — mit
+    **Sprachfassungs-Lesart `LesartArt24Abs6Entscheidung`**: DE „gerichtliche Entscheidung“ vs.
+    EN *„legal ruling“* / FR *„décision légale“*).
+* **Art. 26 und Art. 28 (Regressionsverbot und abschließende Grenzen tarifvertraglicher Abweichung):**
+  - Wörtliches Zitat zu Regressionsverbot und Günstigkeitsprinzip (Art. 26);
+  - Abschließender Katalog der tarifvertraglichen Abweichungsermächtigung (Art. 28 Satz 2):
+    Abweichungen unter nationaler Ermächtigung der Sozialpartner und Wahrung des
+    Gesamtschutzniveaus **ausschließlich** von **Art. 12**, **Art. 13** sowie — unter den
+    zusätzlichen Voraussetzungen einer Durchführungsübertragung nach **Art. 29 Abs. 4** — von
+    **Art. 17**; **Art. 14** und **Art. 16** sind ebenso wie Art. 7–11 ausdrücklich ausgeschlossen.
 * **Fünf Live-Cross-Act-Brücken** mit direkten Funktionsaufrufen in bestehende `EuLawLean`-Module:
   1. **Plattformarbeit-RL × KI-VO (`EuLawLean.AIAct.*`):**
-     - Normkollision bei **Emotionserkennung am Arbeitsplatz**: Art. 5 Abs. 1 Buchst. f KI-VO
-       erlaubt Emotionserkennung aus medizinischen oder Sicherheitsgründen, während **Art. 7 Abs. 1
-       Buchst. a Plattformarbeit-RL** sie für digitale Arbeitsplattformen ausnahmslos verbietet
-       (auch für Selbstständige);
+     - Normkollision bei **biometrischer Emotionserkennung am Arbeitsplatz** (echte Emotionsinferenz,
+       nicht rein körperliche Müdigkeit i. S. d. ErwG 18 KI-VO): Art. 5 Abs. 1 Buchst. f KI-VO
+       nimmt medizinische oder Sicherheitsgründe von seinem Verbot aus (`.nein` betrifft nur Art. 5
+       Abs. 1 Buchst. f KI-VO, keine allgemeine Zulässigkeit), während **Art. 7 Abs. 1 Buchst. a
+       Plattformarbeit-RL** sie für digitale Arbeitsplattformen ausnahmslos verbietet;
      - Zeitstaffelung mit **Anhang III Nr. 4 KI-VO** (Beschäftigung/Personalmanagement):
        Plattformarbeit-RL ab `2. 12. 2026` vs. Anhang-III-Hochrisiko-KI nach Art. 113 Abs. 3
        Buchst. c Ziff. i KI-VO (i. d. F. VO (EU) 2026/1744) erst ab `2. 12. 2027` (exakt 1 Jahr
-       Vorlauf).
+       Vorlauf; für bereits vor dem Stichtag in Verkehr gebrachte/in Betrieb genommene Bestands-
+       systeme begrenzt der Bestandsschutz des Art. 111 Abs. 2 KI-VO die Anwendbarkeit).
   2. **Plattformarbeit-RL × DSGVO (`EuLawLean.DSGVO.*`):**
      - **Bußgeld-Eskalation bei der DSFA:** Art. 35 DSGVO unterliegt nach Art. 83 Abs. 4 Buchst. a
        DSGVO nur Stufe 1 (`10 Mio. EUR` / `2 %`), während Art. 24 Abs. 1 UAbs. 2 Plattformarbeit-RL
        auch Art. 8 (DSFA) dem höheren Rahmen des Art. 83 Abs. 5 DSGVO (`20 Mio. EUR` / `4 %`)
        unterstellt;
-     - **Erweiterte Datenübertragbarkeit:** Art. 9 Abs. 6 Plattformarbeit-RL gewährt Portabilität
-       auch für generierte Bewertungen und Beurteilungen, wo Art. 20 Abs. 1 DSGVO mangels
-       Bereitstellung durch die betroffene Person scheitert;
+     - **Erweiterte Datenübertragbarkeit:** Art. 9 Abs. 6 Plattformarbeit-RL gewährt das allgemeine
+       Portabilitätsrecht auch für generierte Bewertungen und Beurteilungen, wo Art. 20 Abs. 1 DSGVO
+       mangels Bereitstellung durch die betroffene Person scheitert (Direktübermittlung an Dritte
+       wird gesondert über `direktuebermittlungPflichtArt9Abs6` geprüft);
      - **Kontobeendigung Art. 10 Abs. 5 vs. Art. 22 DSGVO:** Eine nach Art. 22 Abs. 2 Buchst. a
        DSGVO (Vertragserfüllung mit Abs.-3-Garantien) zulässige vollautomatisierte Kontobeendigung
        bleibt unter Art. 10 Abs. 5 Plattformarbeit-RL absolut verboten.
@@ -84,30 +81,60 @@ Modelliert:
      - **Doppel-Ausschluss für gewerbliche Nutzer kleiner digitaler Arbeitsplattformen**
        (`< 50` Beschäftigte und `≤ 10 Mio. EUR` Umsatz/Bilanz): Art. 11 Abs. 5 Plattformarbeit-RL
        schließt den gesamten Art. 11 für P2B-gewerbliche Nutzer aus, während Art. 11 Abs. 5 P2B-VO
-       kleine Online-Vermittlungsdienste vom internen P2B-Beschwerdemanagementsystem befreit —
-       dagegen bleiben Art. 10 Abs. 5 Plattformarbeit-RL (Mensch-Vorbehalt) und Art. 4 P2B-VO
-       (Begründungspflicht) anwendbar; bei Status-Umklassifizierung über Art. 5 entfällt die
-       P2B-Gewerblichkeit und Art. 11 Plattformarbeit-RL greift voll ein.
+       kleine Online-Vermittlungsdienste anbieterbezogen vom internen P2B-Beschwerdemanagement-
+       system befreit — dagegen bleiben Art. 10 Abs. 5 Plattformarbeit-RL (Mensch-Vorbehalt) und
+       bei P2B-Anwendbarkeit Art. 4 P2B-VO (parametrisierte Beendigungsprüfung) anwendbar; entfällt
+       nach rechtlicher Neueinstufung die P2B-Gewerblichkeit in derselben Vertragsbeziehung, greift
+       Art. 11 Plattformarbeit-RL voll ein.
   4. **Plattformarbeit-RL × Verbandsklagen-RL (`EuLawLean.Verbandsklagen.*`):**
      - Fehlende Aufnahme der Plattformarbeit-RL in Anhang I der RL (EU) 2020/1828 (und
        Verbraucher-Erfordernis des Art. 3 Nr. 1) → kollektiver Rechtsschutz erfolgt über **Art. 19
        Plattformarbeit-RL**, während flankierende Verbraucher-Datenschutz- bzw. KI-Verstöße direkt
-       über Anhang I Nr. `(56)` (DSGVO) bzw. zweite Nr. `(68)` (KI-VO) erfasst sind.
+       über Anhang I Nr. `(56)` (DSGVO) bzw. zweite Nr. `(68)` (KI-VO, ab **27. Juli 2026** gemäß
+       Art. 110 i. V. m. Art. 113 Buchst. d KI-VO) erfasst sind.
   5. **Plattformarbeit-RL × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`):**
-     - Fehlende Aufnahme der Plattformarbeit-RL in den Anhang der RL (EU) 2019/1937 → rein
-       arbeitsrechtliche Verstöße fallen unionsrechtlich nur unter Art. 22–23 Plattformarbeit-RL,
-       während gleichzeitige DSGVO-Verstöße (Anhang Teil I.J Ziff. ii) oder KI-VO-Verstöße
-       (Art. 87 KI-VO) zusätzlich den vollen Hinweisgeberschutz der RL (EU) 2019/1937 auslösen.
+     - Prüft ausschließlich den **sachlichen Anwendungsbereich** nach Art. 2 der Hinweisgeber-RL
+       (EU) 2019/1937: Fehlende Aufnahme der Plattformarbeit-RL in den Anhang → rein
+       arbeitsrechtliche Verstöße fallen ohne nationale Ausdehnung nach Art. 2 Abs. 2 sachlich
+       nicht unter die Hinweisgeber-RL, während gleichzeitige DSGVO-Verstöße (Anhang Teil I.J
+       Ziff. ii) oder KI-VO-Verstöße (Art. 87 KI-VO) zusätzlich den **sachlichen Anwendungsbereich**
+       der RL (EU) 2019/1937 eröffnen (der volle Hinweisgeberschutz setzt darüber hinaus den
+       persönlichen Anwendungsbereich nach Art. 4 und die Schutzvoraussetzungen nach Art. 6
+       Hinweisgeber-RL voraus; ebenso verlangt Art. 22 Plattformarbeit-RL eine Beschwerde bei der
+       Plattform oder ein Verfahren zur Rechtsdurchsetzung).
+
+Modellabdeckung:
+* **Mit Entscheidungsfunktionen und Beweisen formalisiert:** Art. 17 Abs. 4, Art. 20, Art. 21
+  Abs. 1–2, Art. 23 Abs. 1 und 3–5, Art. 24 Abs. 1 (UAbs. 1 und UAbs. 2 getrennt) und Abs. 6,
+  Art. 28 Satz 2 (i. V. m. Art. 29 Abs. 4) sowie die fünf Cross-Act-Brücken.
+* **Überwiegend als wörtliches Zitat, Kommentar oder Teilregel abgebildet:** Art. 16, Art. 17
+  Abs. 1–3 und 5, Art. 18, Art. 19, Art. 22, Art. 23 Abs. 2, Art. 24 Abs. 2–5, Art. 25–27,
+  Art. 28 Satz 1.
 
 Lesarten:
+* `LesartArt17Abs4KmuAusnahme`: `.abweichungGesamterUAbs1` (wortlautnahe Abweichung vom gesamten
+  Satz 1 bei KMU mit nationaler Ausnahmeregelung) vs. `.nurIntervallVerlaengerungAGBPflichtBleibt`
+  (nur Verlängerung des 6-Monats-Turnus auf 12 Monate, anlassbezogene AGB-Aktualisierungspflicht
+  bleibt unberührt).
+* `LesartArt21BehoerdeVertraulich`: `.weiteLesartAbs1UndErwG63` (Art. 21 Abs. 1 i. V. m. ErwG 63
+  erfasst auch zuständige Behörden für vertrauliche Beweismittel bei wirksamen Schutzmaßnahmen) vs.
+  `.engeWortlautLesartAbs2` (Art. 21 Abs. 2 nennt im verbindlichen Normtext ausdrücklich nur
+  nationale Gerichte → für Behörden `.offen`).
 * `LesartArt24Abs6Entscheidung`: `.deWortlautNurGerichtlich` (DE: „gerichtlichen Entscheidung“) vs.
   `.enFrWortlautJedeRechtlicheEntscheidung` (EN: *„legal ruling“*, FR: *„décision légale“* —
   erfasst je nach nationaler Ordnung auch verbindliche behördliche Statusentscheidungen).
 
 Nicht modelliert:
-* Konkrete nationale Sanktionskataloge und Bußgeldbemessungen nach Art. 24 Abs. 5–6.
+* Konkrete nationale Sanktionskataloge und Bußgeldbemessungen nach Art. 24 Abs. 5–6 sowie
+  Behördenzusammenarbeit nach Art. 24 Abs. 2–4.
 * Nationales Prozess- und Beweisrecht einschließlich konkreter Schutzmaßnahmen für vertrauliche
   Informationen nach Art. 21 Abs. 2.
+* Konkrete nationale Ausgestaltung der KMU-Ausnahme nach Art. 17 Abs. 4 UAbs. 2 sowie der
+  Sozialpartner-Ermächtigung nach Art. 28 und Art. 29 Abs. 4.
+* Persönlicher Anwendungsbereich (Art. 4) und Schutzvoraussetzungen (Art. 6) der Hinweisgeber-RL
+  sowie das Beschwerde- oder Verfahrens-Auslöseerfordernis des Art. 22 Plattformarbeit-RL in Brücke 5.
+* Bestandsschutz für vor dem Stichtag in Verkehr gebrachte/in Betrieb genommene KI-Systeme nach
+  Art. 111 Abs. 2 KI-VO in Brücke 1B.
 -/
 
 namespace EuLawLean.Plattformarbeit
@@ -184,6 +211,12 @@ def art21_1_bis_2 : Zitat := zitat "32024L2831" "Art. 21 Abs. 1–2"
   nationalen Gerichte bei der Anordnung der Offenlegung solcher Informationen über wirksame \
   Maßnahmen zu deren Schutz verfügen."
 
+def erwg63_beweisoffenlegung : Zitat := zitat "32024L2831" "ErwG 63"
+  "Nationale Gerichte oder zuständige Behörden sollten daher in der Lage sein anzuordnen, dass \
+  die digitale Arbeitsplattform alle relevanten Beweismittel offenlegt, die sich in ihrer \
+  Verfügungsgewalt befinden, einschließlich vertraulicher Informationen, die wirksamen Maßnahmen \
+  zu deren Schutz unterliegen."
+
 def art22_zitat : Zitat := zitat "32024L2831" "Art. 22"
   "Die Mitgliedstaaten führen die notwendigen Maßnahmen ein, um Personen, die Plattformarbeit \
   leisten, einschließlich ihrer Vertreter, vor jedweder Benachteiligung durch die digitale \
@@ -220,6 +253,13 @@ def art24_1 : Zitat := zitat "32024L2831" "Art. 24 Abs. 1"
   Bestimmungen der Kapitel VI, VII und VIII der Verordnung (EU) 2016/679 zuständig. Die Obergrenze \
   für Bußgelder gemäß Artikel 83 Absatz 5 der genannten Verordnung findet auf Verstöße gegen die \
   Artikel 7 bis 11 der vorliegenden Richtlinie Anwendung."
+
+def erwg65_behoerdenzusammenarbeit : Zitat := zitat "32024L2831" "ErwG 65"
+  "Der Einsatz automatisierter Beobachtungssysteme und automatisierter Entscheidungssysteme im \
+  Zusammenhang mit der Plattformarbeit ist mit der Verarbeitung personenbezogener Daten von \
+  Personen, die Plattformarbeit leisten, verbunden und wirkt sich auf die Arbeitsbedingungen und \
+  die Rechte der Plattformbeschäftigten aus, was sowohl datenschutzrechtliche Fragen als auch \
+  Fragen in anderen Rechtsbereichen wie dem Arbeitsrecht aufwirft."
 
 def art24_5_bis_6 : Zitat := zitat "32024L2831" "Art. 24 Abs. 5–6"
   "(5) Unbeschadet der Anwendung der in Absatz 1 genannten Verordnung (EU) 2016/679 legen die \
@@ -264,15 +304,43 @@ def art28_zitat : Zitat := zitat "32024L2831" "Art. 28"
 def aktualisierungsFristMonateArt17Abs4 (istKmuMitNationalerAusnahme : Bool) : Nat :=
   if istKmuMitNationalerAusnahme then 12 else 6
 
-/-- Hält die digitale Arbeitsplattform das Aktualisierungsintervall nach Art. 17 Abs. 4 ein
-    (einschließlich sofortiger Aktualisierung bei inhaltlicher Änderung der allgemeinen Bedingungen
-    nach Art. 17 Abs. 1 Buchst. b)? -/
+/-- **Auslegungslesart zur KMU-Ausnahme in Art. 17 Abs. 4 UAbs. 2** („ungeachtet des Satzes 1 …
+    zumindest einmal pro Jahr aktualisiert werden müssen“):
+    * `.abweichungGesamterUAbs1`: Wortlautnahe Lesart — „ungeachtet des Satzes 1“ ermächtigt die
+      Mitgliedstaaten, bei KMU/Kleinstunternehmen eine jährliche Aktualisierung anstelle des
+      gesamten Satzes 1 (also auch ohne gesonderte sofortige Zwischenaktualisierung bei inhaltlicher
+      Änderung der allgemeinen Bedingungen nach Art. 17 Abs. 1 Buchst. b) vorzusehen; die konkrete
+      Reichweite hängt von der nationalen Umsetzung der mitgliedstaatlichen Option ab.
+    * `.nurIntervallVerlaengerungAGBPflichtBleibt`: Engere Lesart — die KMU-Ausnahme verlängert
+      nur den regelmäßigen Turnus von `6` auf `12` Monate, lässt die anlassbezogene
+      Aktualisierungspflicht bei inhaltlicher Änderung der allgemeinen Bedingungen nach Art. 17
+      Abs. 1 Buchst. b aber unberührt. -/
+inductive LesartArt17Abs4KmuAusnahme where
+  | abweichungGesamterUAbs1
+  | nurIntervallVerlaengerungAGBPflichtBleibt
+deriving DecidableEq, Repr
+
+/-- Hält die digitale Arbeitsplattform die Aktualisierungspflichten nach **Art. 17 Abs. 4** unter
+    der gewählten `LesartArt17Abs4KmuAusnahme` ein?
+    Hinweis zum Verhältnis zur nationalen Ausgestaltung: Art. 17 Abs. 4 UAbs. 2 ist eine
+    mitgliedstaatliche Option („können die Mitgliedstaaten … bestimmen“); bei fehlender nationaler
+    Ausnahme (`istKmuMitNationalerAusnahme = false`) gilt unter beiden Lesarten uneingeschränkt
+    der 6-Monats-Turnus sowie die anlassbezogene Aktualisierungspflicht bei inhaltlicher Änderung
+    der allgemeinen Bedingungen. -/
 def aktualisierungKonformArt17Abs4
+    (lesart : LesartArt17Abs4KmuAusnahme)
     (istKmuMitNationalerAusnahme : Bool)
     (monateSeitLetzterAktualisierung : Nat)
     (agbInhaltlichGeaendertOhneAktualisierung : Bool := false) : Bool :=
-  !agbInhaltlichGeaendertOhneAktualisierung &&
-  decide (monateSeitLetzterAktualisierung ≤ aktualisierungsFristMonateArt17Abs4 istKmuMitNationalerAusnahme)
+  let intervallOk :=
+    decide (monateSeitLetzterAktualisierung ≤ aktualisierungsFristMonateArt17Abs4 istKmuMitNationalerAusnahme)
+  let agbAnlassOk :=
+    if !agbInhaltlichGeaendertOhneAktualisierung then true
+    else
+      match istKmuMitNationalerAusnahme, lesart with
+      | true, .abweichungGesamterUAbs1 => true
+      | _, _ => false
+  intervallOk && agbAnlassOk
 
 /-- Art. 20: Sachverhaltslage zur Prüfung der Konformität digitaler Kommunikationskanäle. -/
 structure KommunikationskanalLageArt20 where
@@ -280,15 +348,16 @@ structure KommunikationskanalLageArt20 where
   kanalBereitgestellt : Bool
   /-- Privater und sicherer Austausch untereinander sowie Kontakt zu/von Vertretern möglich. -/
   privatSicherUndVertreterKontakt : Bool
-  /-- DSGVO-Konformität gewahrt. -/
-  dsgvoKonform : Option Bool := some true
+  /-- DSGVO-Konformität gewahrt? Default `none` (ungeklärt → `.offen`; niemals stillschweigend
+      positiv vorausgesetzt!). -/
+  dsgvoKonform : Option Bool := none
   /-- Greift die digitale Arbeitsplattform auf Kontakte/Kommunikation zu oder beobachtet sie?
       (Art. 20 Satz 2: striktes Unterlassungsgebot!) -/
   plattformGreiftZuOderBeobachtet : Bool := false
 deriving DecidableEq, Repr
 
 /-- Art. 20: Konformität des digitalen Kommunikationskanals (Zugriff oder Beobachtung durch die
-    Plattform führt zwingend zu `.nein`). -/
+    Plattform führt zwingend zu `.nein`; ungeklärte DSGVO-Konformität führt zu `.offen`). -/
 def kommunikationskanalKonformArt20 (k : KommunikationskanalLageArt20) : Ergebnis :=
   if !k.kanalBereitgestellt || !k.privatSicherUndVertreterKontakt || k.plattformGreiftZuOderBeobachtet then
     .nein
@@ -301,15 +370,26 @@ inductive AnordnungsStelleArt21 where
   | zustaendigeBehoerde
 deriving DecidableEq, Repr
 
-/-- Art. 21 Abs. 1–2: Besteht eine unionsrechtlich vorgeschriebene Offenlegungsbefugnis gegenüber
-    der digitalen Arbeitsplattform?
-    * Für nicht vertrauliche relevante Beweismittel: sowohl nationale Gerichte als auch zuständige
-      Behörden (Art. 21 Abs. 1).
-    * Für Beweismittel, die **vertrauliche Informationen** enthalten: Art. 21 Abs. 2 verpflichtet
-      die Mitgliedstaaten ausdrücklich nur hinsichtlich **nationaler Gerichte** (mit wirksamen
-      Schutzmaßnahmen); für Verwaltungsbehörden bleibt eine Offenlegungsbefugnis für vertrauliche
-      Daten unionsrechtlich offen (`.offen`, richtet sich nach nationalem Recht). -/
+/-- **Auslegungslesart zur behördlichen Offenlegungsbefugnis bei vertraulichen Beweismitteln
+    nach Art. 21 Abs. 1–2 i. V. m. ErwG 63:**
+    * `.weiteLesartAbs1UndErwG63`: Art. 21 Abs. 1 umfasst für nationale Gerichte **und**
+      zuständige Behörden „alle relevanten Beweismittel“ in der Verfügungsgewalt der Plattform;
+      ErwG 63 bezieht ausdrücklich beide Stellen auch auf vertrauliche Informationen unter
+      wirksamen Schutzmaßnahmen (→ `.ja` bei wirksamen Schutzmaßnahmen, `.nein` ohne solche).
+    * `.engeWortlautLesartAbs2`: Art. 21 Abs. 2 nennt im verbindlichen Normtext für Beweismittel
+      mit vertraulichen Informationen ausdrücklich nur **nationale Gerichte**; eine unionsrechtliche
+      Pflicht zur behördlichen Offenlegungsanordnung vertraulicher Daten bleibt daher offen
+      (`.offen`, richtet sich nach nationalem Recht). -/
+inductive LesartArt21BehoerdeVertraulich where
+  | weiteLesartAbs1UndErwG63
+  | engeWortlautLesartAbs2
+deriving DecidableEq, Repr
+
+/-- Art. 21 Abs. 1–2 (i. V. m. ErwG 63): Besteht unter der gewählten
+    `LesartArt21BehoerdeVertraulich` eine unionsrechtlich vorgeschriebene Offenlegungsbefugnis
+    gegenüber der digitalen Arbeitsplattform? -/
 def offenlegungsBefugnisArt21
+    (lesart : LesartArt21BehoerdeVertraulich)
     (stelle : AnordnungsStelleArt21)
     (relevantUndInVerfuegungsgewalt : Bool)
     (enthaeltVertraulicheInformationen : Bool)
@@ -319,7 +399,10 @@ def offenlegungsBefugnisArt21
   else
     match stelle with
     | .nationalesGericht => vonBool wirksameSchutzmassnahmenVerfuegbar
-    | .zustaendigeBehoerde => .offen
+    | .zustaendigeBehoerde =>
+      match lesart with
+      | .weiteLesartAbs1UndErwG63 => vonBool wirksameSchutzmassnahmenVerfuegbar
+      | .engeWortlautLesartAbs2 => .offen
 
 /-- Verfahrensart für die Beweislastumkehr beim Kündigungsschutz nach **Art. 23 Abs. 3–5**. -/
 inductive VerfahrensartArt23 where
@@ -336,8 +419,8 @@ deriving DecidableEq, Repr
 structure KuendigungsschutzLageArt23 where
   verfahrensart : VerfahrensartArt23 := .regulaeresGerichtsOderBehoerdenverfahren
   /-- Gilt die Beweislastumkehr kraft nationalen Rechts auch in Amtsermittlungs- oder
-      Strafverfahren (Art. 23 Abs. 4–5)? -/
-  nationaleErstreckungAbs4Oder5 : Option Bool := some false
+      Strafverfahren (Art. 23 Abs. 4–5)? Default `none` (nationales Recht ungeklärt → `.offen`). -/
+  nationaleErstreckungAbs4Oder5 : Option Bool := none
   /-- Hat die betroffene Person Tatsachen angeführt, die auf eine unzulässige Kündigung,
       Vertragsbeendigung oder vergleichbare Maßnahme wegen Rechtsausübung schließen lassen
       (Art. 23 Abs. 3)? -/
@@ -364,33 +447,56 @@ def kuendigungUnzulaessigArt23 (k : KuendigungsschutzLageArt23) : Ergebnis :=
 
 /-! ## Aufsicht, Sanktionen (Art. 24) und tarifvertragliche Abweichungsgrenzen (Art. 28) -/
 
-/-- Regelungsgegenstand innerhalb der Plattformarbeit-RL für die Zuordnung des Sanktionsregimes
-    nach **Art. 24 Abs. 1 vs. Abs. 5–6**. -/
+/-- Regelungsgegenstand innerhalb der Plattformarbeit-RL für die Zuordnung des Sanktions- und
+    Aufsichtsregimes (Art. 24) sowie der abschließenden tarifvertraglichen Abweichungsermächtigung
+    (Art. 28 Satz 2 — Art. 12, 13, 14, 16 und 17 sind einzeln aufgespalten!). -/
 inductive VerstossArtikelPlattformRL where
   | art7VerboteneDatenverarbeitung
   | art8DatenschutzFolgenabschaetzung
   | art9TransparenzUndPortabilitaet
   | art10MenschlicheAufsichtUndKontobeendigung
   | art11MenschlicheUeberpruefung
-  | art12Bis14ArbeitsschutzUndBeteiligung
-  | art16Bis17MeldungUndInformation
+  | art12SicherheitUndGesundheitsschutz
+  | art13UnterrichtungUndAnhoerung
+  | art14DirekteUnterrichtungOhneVertreter
+  | art16MeldungPlattformarbeit
+  | art17ZugangZuInformationen
   | art20Bis23KommunikationBeweisSchutz
   | weigerungStatusentscheidungArt24Abs6
 deriving DecidableEq, Repr
 
-/-- Unterliegt ein Verstoß gegen diesen Artikel der Plattformarbeit-RL der Aufsicht der
-    Datenschutzaufsichtsbehörden (Art. 51 DSGVO) und der **Bußgeldobergrenze des Art. 83 Abs. 5
-    DSGVO** (`20 Mio. EUR` oder `4 %` des weltweiten Vorjahresumsatzes) gemäß **Art. 24 Abs. 1**? -/
+/-- **Art. 24 Abs. 1 UAbs. 2 (Bußgeldobergrenze):** Unterliegt ein Verstoß gegen diesen Artikel der
+    Plattformarbeit-RL der **Bußgeldobergrenze des Art. 83 Abs. 5 DSGVO** (`20 Mio. EUR` oder `4 %`
+    des weltweiten Vorjahresumsatzes)?
+    Hinweis: Diese Funktion betrifft **ausschließlich** die Bußgeldobergrenze des UAbs. 2 —
+    **nicht** die Behördenzuständigkeit der Datenschutzaufsicht nach UAbs. 1 (dafür siehe
+    `datenschutzaufsichtZustaendigArt24Abs1UAbs1`). -/
 def unterliegtArt83Abs5DSGVOBussgeldArt24Abs1 : VerstossArtikelPlattformRL → Bool
   | .art7VerboteneDatenverarbeitung
   | .art8DatenschutzFolgenabschaetzung
   | .art9TransparenzUndPortabilitaet
   | .art10MenschlicheAufsichtUndKontobeendigung
   | .art11MenschlicheUeberpruefung => true
-  | .art12Bis14ArbeitsschutzUndBeteiligung
-  | .art16Bis17MeldungUndInformation
+  | .art12SicherheitUndGesundheitsschutz
+  | .art13UnterrichtungUndAnhoerung
+  | .art14DirekteUnterrichtungOhneVertreter
+  | .art16MeldungPlattformarbeit
+  | .art17ZugangZuInformationen
   | .art20Bis23KommunikationBeweisSchutz
   | .weigerungStatusentscheidungArt24Abs6 => false
+
+/-- **Art. 24 Abs. 1 UAbs. 1 (Zuständigkeit der Datenschutzaufsichtsbehörden nach Art. 51 DSGVO):**
+    Die Datenschutzaufsichtsbehörden sind für die Überwachung und Durchsetzung der **Art. 7 bis
+    11** nur insoweit zuständig, als es sich um **Datenschutzangelegenheiten** handelt (vgl.
+    ErwG 64–65). Die bloße Artikelnummer (etwa Art. 11) begründet noch keine Zuständigkeit der
+    Datenschutzaufsicht für rein nicht-datenschutzrechtliche Streitfragen (z. B. einen reinen
+    Begründungsstreit über eine automatisiert unterstützte Zahlungsverweigerung außerhalb des
+    Datenschutzes → `.nein`; bei ungeklärtem Datenschutzbezug `none` → `.offen`). -/
+def datenschutzaufsichtZustaendigArt24Abs1UAbs1
+    (artikel : VerstossArtikelPlattformRL)
+    (betrifftDatenschutzangelegenheit : Option Bool) : Ergebnis :=
+  if !unterliegtArt83Abs5DSGVOBussgeldArt24Abs1 artikel then .nein
+  else vonOption betrifftDatenschutzangelegenheit
 
 /-- **Sprachfassungs-Lesart zu Art. 24 Abs. 6** (Sanktionen bei Weigerung digitaler
     Arbeitsplattformen, einer Entscheidung zur Bestimmung des korrekten Beschäftigungsstatus
@@ -411,38 +517,77 @@ def sanktionArt24Abs6BeiBehoerdenentscheidung (l : LesartArt24Abs6Entscheidung) 
   | .deWortlautNurGerichtlich => .nein
   | .enFrWortlautJedeRechtlicheEntscheidung => .ja
 
-/-- Art. 28: Zulässigkeit einer tarifvertraglichen **Abweichung** (Satz 2) von einzelnen Artikeln
-    unter Wahrung des generellen Schutzniveaus für Plattformbeschäftigte:
-    * Zulässig bei **Art. 12** und **Art. 13** sowie — wenn die Durchführung gemäß Art. 29 Abs. 4
-      den Sozialpartnern übertragen wurde — bei **Art. 17**.
-    * **Unzulässig** (`.nein`) bei **Art. 7** (absolute Datenverarbeitungsverbote) und **Art. 8**
-      (DSFA-Pflicht); zu Art. 9–11 erlaubt Art. 28 Satz 1 lediglich *spezifischere Schutzvorschriften*
-      gemäß Art. 26 Abs. 1, keine Abweichungen nach unten. -/
+/-- Status der Übertragung der Durchführung der Richtlinie auf die Sozialpartner gemäß
+    **Art. 29 Abs. 4** (erfordert gemeinsamen Antrag der Sozialpartner sowie staatliche Maßnahmen
+    zur jederzeitigen Gewährleistung der Richtlinienergebnisse). -/
+inductive UebertragungsStatusArt29Abs4 where
+  /-- Keine Durchführungsübertragung nach Art. 29 Abs. 4 erfolgt. -/
+  | nichtUebertragen
+  /-- Übertragung nach Art. 29 Abs. 4 geprüft anhand ihrer beiden kumulativen Voraussetzungen:
+      `gemeinsamerAntragSozialpartner` und `ergebnisGewaehrleistetDurchMitgliedstaat`. -/
+  | uebertragen (gemeinsamerAntragSozialpartner : Bool)
+      (ergebnisGewaehrleistetDurchMitgliedstaat : Option Bool)
+  /-- Übertragungsstatus nach nationalem Recht ungeklärt. -/
+  | ungeklaert
+deriving DecidableEq, Repr
+
+/-- Prüft die Voraussetzungen einer wirksamen Durchführungsübertragung an die Sozialpartner nach
+    **Art. 29 Abs. 4**. -/
+def uebertragungArt29Abs4Wirksam : UebertragungsStatusArt29Abs4 → Ergebnis
+  | .nichtUebertragen => .nein
+  | .uebertragen false _ => .nein
+  | .uebertragen true ergebnisGewaehrleistet => vonOption ergebnisGewaehrleistet
+  | .ungeklaert => .offen
+
+/-- **Art. 28 Satz 2 i. V. m. Art. 29 Abs. 4:** Zulässigkeit einer tarifvertraglichen **Abweichung**
+    von einzelnen Artikeln der Plattformarbeit-RL:
+    * Abschließend erfasst sind **ausschließlich**:
+      - **Art. 12** und **Art. 13** (vorbehaltlich nationaler Ermächtigung der Sozialpartner nach
+        nationalem Recht/Gepflogenheiten **und** Wahrung des generellen Schutzniveaus für
+        Plattformbeschäftigte);
+      - **Art. 17** zusätzlich **nur** bei wirksamer Durchführungsübertragung auf die Sozialpartner
+        gemäß **Art. 29 Abs. 4** (gemeinsamer Antrag + staatliche Ergebnisgewährleistung).
+    * **Ausdrücklich ausgeschlossen (`.nein`)** sind insbesondere **Art. 14** (direkte
+      Unterrichtung mangels Vertretern), **Art. 16** (behördliche Meldung von Plattformarbeit),
+      **Art. 7** (absolute Datenverarbeitungsverbote), **Art. 8** (DSFA-Pflicht) sowie Art. 9–11
+      (zu Art. 9–11 gestattet Art. 28 Satz 1 nur *spezifischere Schutzvorschriften* nach Art. 26
+      Abs. 1, keine Abweichung nach unten). -/
 def tarifvertraglicheAbweichungZulaessigArt28
     (artikel : VerstossArtikelPlattformRL)
-    (durchfuehrungUebertragenArt29Abs4 : Bool)
-    (gesamtschutzniveauGewahrt : Option Bool) : Ergebnis :=
+    (sozialpartnerErmaechtigtNachNationalemRecht : Option Bool)
+    (gesamtschutzniveauGewahrt : Option Bool)
+    (uebertragungArt29Abs4 : UebertragungsStatusArt29Abs4 := .nichtUebertragen) : Ergebnis :=
+  let basis :=
+    ergebnisUnd (vonOption sozialpartnerErmaechtigtNachNationalemRecht)
+      (vonOption gesamtschutzniveauGewahrt)
   match artikel with
-  | .art12Bis14ArbeitsschutzUndBeteiligung => vonOption gesamtschutzniveauGewahrt
-  | .art16Bis17MeldungUndInformation =>
-    if durchfuehrungUebertragenArt29Abs4 then vonOption gesamtschutzniveauGewahrt else .nein
+  | .art12SicherheitUndGesundheitsschutz
+  | .art13UnterrichtungUndAnhoerung => basis
+  | .art17ZugangZuInformationen =>
+    ergebnisUnd basis (uebertragungArt29Abs4Wirksam uebertragungArt29Abs4)
   | .art7VerboteneDatenverarbeitung
   | .art8DatenschutzFolgenabschaetzung
   | .art9TransparenzUndPortabilitaet
   | .art10MenschlicheAufsichtUndKontobeendigung
   | .art11MenschlicheUeberpruefung
+  | .art14DirekteUnterrichtungOhneVertreter
+  | .art16MeldungPlattformarbeit
   | .art20Bis23KommunikationBeweisSchutz
   | .weigerungStatusentscheidungArt24Abs6 => .nein
 
 /-! ## Live-Cross-Act-Brücke 1: Plattformarbeit-RL × KI-VO (`EuLawLean.AIAct.*`) -/
 
-/-- **Live-Brücke 1A (Emotionserkennung am Arbeitsplatz: Art. 7 Abs. 1 Buchst. a Plattformarbeit-RL
-    vs. Art. 5 Abs. 1 Buchst. f KI-VO):**
+/-- **Live-Brücke 1A (Biometrische Emotionserkennung am Arbeitsplatz: Art. 7 Abs. 1 Buchst. a
+    Plattformarbeit-RL vs. Art. 5 Abs. 1 Buchst. f KI-VO):**
     Liefert das Paar `(verbotenNachKIVOArt5_1f, verbotenNachPlattformRLArt7_1a)` für ein
-    automatisiertes Emotionserkennungssystem am Arbeitsplatz am Stichtag `datum`.
-    * Bei `medizinischeOderSicherheitsgruende = true` (z. B. Müdigkeits- oder Stressüberwachung
-      von Plattformfahrern aus Verkehrssicherheitsgründen) greift die ausdrückliche Ausnahme des
-      **Art. 5 Abs. 1 Buchst. f KI-VO** (`AIAct.nachArt5Verboten ... = .nein`).
+    vorausgesetztes automatisiertes System zur **biometrischen Emotionsinferenz** am Arbeitsplatz
+    am Stichtag `datum` (z. B. biometrische Emotionsinferenz zur Erkennung akuter Panik- oder
+    Aggressionszustände zu einem Sicherheitszweck; rein körperliche Zustände wie Müdigkeit sind
+    hingegen nach **ErwG 18 KI-VO** ausdrücklich aus dem Begriff der Emotionserkennung ausgenommen).
+    * Bei `medizinischeOderSicherheitsgruende = true` greift die Ausnahme des **Art. 5 Abs. 1
+      Buchst. f KI-VO** (`AIAct.nachArt5Verboten ... = .nein` — dies betrifft **ausschließlich**
+      das Verbot nach Art. 5 Abs. 1 Buchst. f KI-VO und belegt **keine** allgemeine Zulässigkeit
+      nach DSGVO, sonstigen KI-VO-Pflichten oder nationalem Recht!).
     * **Art. 7 Abs. 1 Buchst. a Plattformarbeit-RL** kennt hingegen **keine** medizinische oder
       Sicherheitsausnahme und verbietet die Verarbeitung (ab Umsetzungsstichtag `2. 12. 2026`)
       absolut (`.ja`) — sowohl für Plattformbeschäftigte als auch für Selbstständige! -/
@@ -464,13 +609,18 @@ def brueckeEmotionserkennungKIVOVsPlattformRL
   (verbotenKIVO, verbotenPlattformRL)
 
 /-- **Live-Brücke 1B (Hochrisiko-KI nach Anhang III Nr. 4 KI-VO vs. Art. 7–11 Plattformarbeit-RL):**
-    Gegenüberstellung der zeitlichen Anwendbarkeit am `datum` für ein algorithmisches
-    Personal- und Aufgabenverteilungssystem einer digitalen Arbeitsplattform (mit Profiling):
+    Gegenüberstellung der zeitlichen Anwendbarkeit am `datum` für ein neu in Verkehr gebrachtes
+    algorithmisches Personal- und Aufgabenverteilungssystem einer digitalen Arbeitsplattform (mit
+    Profiling):
     * Plattformarbeit-RL (Art. 7–11 einschl. Pflicht-DSFA Art. 8 und Mensch-Vorbehalt Art. 10 Abs. 5)
       gilt ab dem **`2. Dezember 2026`** (`20261202`, Art. 29 Abs. 1).
     * Hochrisiko-KI nach **Art. 6 Abs. 2 i. V. m. Anhang III Nr. 4 KI-VO** gilt gemäß
       Art. 113 Abs. 3 Buchst. c Ziff. i KI-VO (i. d. F. VO (EU) 2026/1744) erst ab dem
-      **`2. Dezember 2027`** (`20271202`) — exakt ein Jahr später! -/
+      **`2. Dezember 2027`** (`20271202`) — exakt ein Jahr später!
+    * **Modellgrenze (Bestandsschutz Art. 111 Abs. 2 KI-VO):** Für Hochrisiko-KI-Systeme, die
+      bereits vor dem jeweiligen Geltungsbeginn in Verkehr gebracht oder in Betrieb genommen wurden,
+      begrenzt Art. 111 Abs. 2 KI-VO die Anwendbarkeit (erst bei erheblichen Designänderungen
+      greifen die neuen Pflichten). -/
 def brueckeHochrisikoAnhangIIINr4VsPlattformRL (datum : DatumZahl) : Bool × Ergebnis :=
   let plattformRLAktiv := umsetzungsfristErreichtAmDatum datum
   let kiVOHochrisiko :=
@@ -506,10 +656,15 @@ def brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO
 /-- **Live-Brücke 2B (Erweiterte Datenübertragbarkeit: Art. 9 Abs. 6 Plattformarbeit-RL vs. Art. 20
     DSGVO):**
     Prüft für durch Plattformarbeit generierte Daten (insbesondere Bewertungen und Beurteilungen,
-    die nicht von der betroffenen Person selbst „bereitgestellt“ wurden) parallel Art. 20 Abs. 1
-    DSGVO (`DSGVO.art20ErhaltAnspruch`) und Art. 9 Abs. 6 Plattformarbeit-RL
-    (`portabilitaetAnspruchArt9Abs6`). -/
-def brueckePortabilitaetBewertungenDSGVOVsPlattformRL : Ergebnis × Ergebnis :=
+    die nicht von der betroffenen Person selbst „bereitgestellt“ wurden und keine Rechte des
+    Dienstleistungsempfängers nach der DSGVO beeinträchtigen) das Tripel:
+    1. allgemeiner Erhaltungsanspruch nach Art. 20 Abs. 1 DSGVO (`DSGVO.art20ErhaltAnspruch`);
+    2. allgemeiner Portabilitätsanspruch nach Art. 9 Abs. 6 UAbs. 1 Plattformarbeit-RL
+       (`portabilitaetAnspruchArt9Abs6`);
+    3. gesonderte Pflicht zur Direktübermittlung an einen Dritten auf Verlangen nach Art. 9 Abs. 6
+       UAbs. 2 Satz 2 Plattformarbeit-RL (`direktuebermittlungPflichtArt9Abs6`). -/
+def brueckePortabilitaetBewertungenDSGVOVsPlattformRL
+    (direktuebermittlungVerlangt : Bool := false) : Ergebnis × Ergebnis × Ergebnis :=
   let dsgvoArt20 :=
     DSGVO.art20ErhaltAnspruch
       { vonBetroffenerBereitgestellt := false
@@ -517,12 +672,13 @@ def brueckePortabilitaetBewertungenDSGVOVsPlattformRL : Ergebnis × Ergebnis :=
         automatisiert := true
         erforderlichFuerOeffentlicheAufgabe := false
         beeintraechtigtRechteAnderer := .nein }
-  let plattformArt9Abs6 :=
-    portabilitaetAnspruchArt9Abs6
-      { durchPlattformarbeitGeneriert := true
-        beeintraechtigtRechteDienstleistungsempfaenger := some false
-        direktuebermittlungAnDrittenVerlangt := true }
-  (dsgvoArt20, plattformArt9Abs6)
+  let lage : PortabilitaetLageArt9Abs6 :=
+    { durchPlattformarbeitGeneriert := true
+      beeintraechtigtRechteDienstleistungsempfaenger := some false
+      direktuebermittlungAnDrittenVerlangt := direktuebermittlungVerlangt }
+  let plattformArt9Abs6 := portabilitaetAnspruchArt9Abs6 lage
+  let plattformDirektuebermittlung := direktuebermittlungPflichtArt9Abs6 lage
+  (dsgvoArt20, plattformArt9Abs6, plattformDirektuebermittlung)
 
 /-- **Live-Brücke 2C (Vollautomatisierte Kontobeendigung: Art. 10 Abs. 5 Plattformarbeit-RL vs.
     Art. 22 DSGVO):**
@@ -549,27 +705,46 @@ def brueckeKontobeendigungArt22DSGVOVsArt10Abs5PlattformRL
 
 /-! ## Live-Cross-Act-Brücke 3: Plattformarbeit-RL × P2B-VO (`EuLawLean.P2B.*`) -/
 
+/-- Strukturiertes Ergebnis der **Live-Brücke 3 (Plattformarbeit-RL × P2B-VO)** mit klaren
+    Bezugsgrößen (Person vs. Anbieter): -/
+structure BrueckeP2BErgebnis where
+  /-- **Personenbezogen (Art. 11 Abs. 5 Plattformarbeit-RL):** Ist Art. 11 Plattformarbeit-RL für
+      diese Person in dieser Vertragsbeziehung anwendbar (`.nein` bei gewerblichem P2B-Nutzer)? -/
+  plattformArt11AnwendbarFuerPerson : Ergebnis
+  /-- **Anbieterbezogen (Art. 11 Abs. 1 & 5 P2B-VO):** Trifft den Online-Vermittlungsdienst als
+      **Anbieter** die Pflicht zur Einrichtung eines internen P2B-Beschwerdemanagementsystems
+      (`.nein` bei kleinem Unternehmen `< 50` Beschäftigte und `≤ 10 Mio. EUR`; bleibt für einen
+      größeren Anbieter `.ja`, unabhängig davon, ob eine konkrete Einzelperson P2B-Nutzer ist)? -/
+  anbieterPflichtP2BBeschwerdesystemArt11 : Ergebnis
+  /-- **Personenbezogen (Art. 10 Abs. 5 Plattformarbeit-RL):** Zulässigkeit einer
+      vollautomatisierten Kontobeendigung (stets `.nein` — auch für gewerbliche P2B-Nutzer!). -/
+  vollautomatischeKontobeendigungZulaessigArt10Abs5 : Ergebnis
+  /-- **Vertragsbezogen (Art. 4 P2B-VO, parametrisiert über `p2bMassnahmeArt4`):** Konformität der
+      übergebenen P2B-Beendigungsmaßnahme (`some (...)` nur sofern `istGewerblicherNutzerP2B = true`,
+      da die P2B-VO für Nicht-P2B-Nutzer in dieser Vertragsbeziehung nicht gilt → `none`). -/
+  p2bArt4BeendigungKonform : Option Ergebnis
+deriving DecidableEq, Repr
+
 /-- **Live-Brücke 3 (Doppel-Ausschluss für gewerbliche Nutzer auf kleinen digitalen
     Arbeitsplattformen: Art. 11 Abs. 5 Plattformarbeit-RL × Art. 11 Abs. 5 P2B-VO):**
-    Liefert das Quadrupel:
-    1. Anwendbarkeit des **Art. 11 Plattformarbeit-RL** (`art11Anwendbar`);
-    2. Pflicht zum internen Beschwerdesystem nach **Art. 11 P2B-VO**
-       (`P2B.beschwerdesystemPflichtArt11`);
-    3. Fortgeltung des Mensch-Vorbehalts nach **Art. 10 Abs. 5 Plattformarbeit-RL** für eine
-       vollautomatisierte Kontobeendigung (`entscheidungZulaessigArt10Abs5`);
-    4. Konformität einer ordentlichen P2B-Kontobeendigung mit 30-Tage-Vorlauf nach **Art. 4 Abs. 2
-       P2B-VO** (`P2B.massnahmeKonformArt4`). -/
+    Vermeidet fest eingebaute 30-Tage-Standardannahmen durch explizite Übergabe von
+    `p2bMassnahmeArt4 : P2B.MassnahmeFallArt4` und trennt klar zwischen personenbezogenen Rechten
+    und der anbieterbezogenen Pflicht aus Art. 11 P2B-VO. -/
 def brueckeP2BVsPlattformRL
     (istGewerblicherNutzerP2B : Bool)
-    (kmu : P2B.KmuKennzahlen) : Ergebnis × Ergebnis × Ergebnis × Ergebnis :=
-  let plattformArt11 := art11Anwendbar istGewerblicherNutzerP2B
-  let p2bArt11 := P2B.beschwerdesystemPflichtArt11 .onlineVermittlungsdienst kmu
-  let plattformArt10Abs5 :=
+    (kmu : P2B.KmuKennzahlen)
+    (p2bMassnahmeArt4 : P2B.MassnahmeFallArt4) : BrueckeP2BErgebnis where
+  plattformArt11AnwendbarFuerPerson := art11Anwendbar istGewerblicherNutzerP2B
+  anbieterPflichtP2BBeschwerdesystemArt11 :=
+    P2B.beschwerdesystemPflichtArt11 .onlineVermittlungsdienst kmu
+  vollautomatischeKontobeendigungZulaessigArt10Abs5 :=
     entscheidungZulaessigArt10Abs5 .beendigungVertragOderKonto false
       .selbststaendigerOhneArbeitsverhaeltnis istGewerblicherNutzerP2B
-  let p2bArt4Beendigung30Tage :=
-    P2B.massnahmeKonformArt4 .analogAbs1 (P2B.standardBeendigung 30)
-  (plattformArt11, p2bArt11, plattformArt10Abs5, p2bArt4Beendigung30Tage)
+  p2bArt4BeendigungKonform :=
+    if istGewerblicherNutzerP2B then
+      some (P2B.massnahmeKonformArt4 .analogAbs1 p2bMassnahmeArt4)
+    else
+      none
 
 /-! ## Live-Cross-Act-Brücke 4: Plattformarbeit-RL × Verbandsklagen-RL (`EuLawLean.Verbandsklagen.*`) -/
 
@@ -581,7 +756,8 @@ def brueckeP2BVsPlattformRL
     2. Verbrauchereigenschaft einer Person, die beruflich/erwerbsmäßig Plattformarbeit leistet
        (`Verbandsklagen.istVerbraucherArt3Nr1` → `.nein`);
     3. Anhang-I-Status der flankierenden Datenschutz- und KI-Rechtsakte (`DSGVO` Nr. `(56)`,
-       `AI Act` zweite Nr. `(68)`). -/
+       `AI Act` zweite Nr. `(68)` ab **`27. Juli 2026`** gemäß Art. 110 i. V. m. Art. 113
+       Buchst. d VO (EU) 2024/1689). -/
 def brueckeVerbandsklagenVsPlattformRL (datum : DatumZahl) :
     Ergebnis × Ergebnis × Verbandsklagen.AnhangIStatus × Verbandsklagen.AnhangIStatus :=
   let verbandsklagePlattformRL :=
@@ -601,15 +777,22 @@ def brueckeVerbandsklagenVsPlattformRL (datum : DatumZahl) :
 
 /-! ## Live-Cross-Act-Brücke 5: Plattformarbeit-RL × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) -/
 
-/-- **Live-Brücke 5 (Meldeschutz: Art. 22–23 Plattformarbeit-RL vs. Hinweisgeber-RL (EU) 2019/1937):**
-    Die Plattformarbeit-RL ist **nicht** im Anhang der Hinweisgeber-RL (EU) 2019/1937 aufgeführt:
-    1. Rein arbeitsrechtlicher Verstoß gegen die Plattformarbeit-RL ohne nationale Ausdehnung nach
-       Art. 2 Abs. 2 RL (EU) 2019/1937 → `Hinweisgeber.sachlichErfasstArt2` liefert `.nein` (bei
-       ungeklärtem nationalem Recht `.offen`); unionsrechtlich greift allein der spezifische
-       Schutz nach Art. 22–23 (sowie Art. 20) Plattformarbeit-RL.
+/-- **Live-Brücke 5 (Sachlicher Anwendungsbereich: Art. 2 Hinweisgeber-RL (EU) 2019/1937 im
+    Vergleich zur Plattformarbeit-RL):**
+    Prüft **ausschließlich den sachlichen Anwendungsbereich** (`Hinweisgeber.sachlichErfasstArt2`)
+    und die Anhangsstellung (`Hinweisgeber.anhangStellung`) der Hinweisgeber-RL (EU) 2019/1937:
+    1. Die Plattformarbeit-RL ist **nicht** im Anhang der Hinweisgeber-RL (EU) 2019/1937
+       aufgeführt: ein rein arbeitsrechtlicher Verstoß ohne nationale Ausdehnung nach Art. 2 Abs. 2
+       RL (EU) 2019/1937 ist sachlich nicht erfasst (`.nein`, bei ungeklärtem nationalem Recht
+       `.offen`).
     2. Betrifft derselbe Vorgang zugleich die **DSGVO** (Anhang Teil I.J Ziff. ii) oder die
-       **KI-VO** (Art. 87 KI-VO), greift der volle Hinweisgeberschutz der RL (EU) 2019/1937
-       kumulativ (`.ja`)! -/
+       **KI-VO** (Art. 87 KI-VO), ist der **sachliche Anwendungsbereich** des Art. 2 RL (EU)
+       2019/1937 eröffnet (`.ja`).
+    * **Nicht mitgeprüfte Zusatzvoraussetzungen:** Für den tatsächlichen Hinweisgeberschutz nach
+      RL (EU) 2019/1937 müssen zusätzlich der **persönliche Anwendungsbereich (Art. 4)** und die
+      **Schutzvoraussetzungen (Art. 6)** erfüllt sein; ebenso setzt der Benachteiligungsschutz des
+      **Art. 22 Plattformarbeit-RL** eine Beschwerde bei der digitalen Arbeitsplattform oder ein
+      angestrengtes Verfahren zur Rechtsdurchsetzung voraus. -/
 def brueckeHinweisgeberVsPlattformRL (nationaleAusdehnungArt2Abs2 : Option Bool) :
     Ergebnis × Ergebnis × Ergebnis × Hinweisgeber.AnhangStellung × Hinweisgeber.AnhangStellung :=
   let reinPlattformArbeitsrecht :=
@@ -625,18 +808,22 @@ def brueckeHinweisgeberVsPlattformRL (nationaleAusdehnungArt2Abs2 : Option Bool)
 /-! ## Schwellen-, Grenz- und Cross-Act-Beweise -/
 
 /-- Art. 17 Abs. 4: Beidseitige Aktualisierungsfristen (`6` vs. `7` Monate regulär; `12` vs. `13`
-    Monate bei KMU mit nationaler Ausnahmeregelung) sowie sofortige Aktualisierungspflicht bei
-    inhaltlicher AGB-Änderung. -/
+    Monate bei KMU mit nationaler Ausnahmeregelung) sowie ausdrückliche Divergenz der beiden
+    KMU-Lesarten bei inhaltlicher AGB-Änderung (`abweichungGesamterUAbs1` → `true` vs.
+    `nurIntervallVerlaengerungAGBPflichtBleibt` → `false`). -/
 theorem art17_abs4_aktualisierungsfristen_beidseitig :
-    aktualisierungKonformArt17Abs4 false 6 false = true ∧
-    aktualisierungKonformArt17Abs4 false 7 false = false ∧
-    aktualisierungKonformArt17Abs4 true 12 false = true ∧
-    aktualisierungKonformArt17Abs4 true 13 false = false ∧
-    aktualisierungKonformArt17Abs4 false 1 true = false := by
+    aktualisierungKonformArt17Abs4 .nurIntervallVerlaengerungAGBPflichtBleibt false 6 false = true ∧
+    aktualisierungKonformArt17Abs4 .nurIntervallVerlaengerungAGBPflichtBleibt false 7 false = false ∧
+    aktualisierungKonformArt17Abs4 .nurIntervallVerlaengerungAGBPflichtBleibt true 12 false = true ∧
+    aktualisierungKonformArt17Abs4 .nurIntervallVerlaengerungAGBPflichtBleibt true 13 false = false ∧
+    aktualisierungKonformArt17Abs4 .abweichungGesamterUAbs1 false 1 true = false ∧
+    aktualisierungKonformArt17Abs4 .nurIntervallVerlaengerungAGBPflichtBleibt true 1 true = false ∧
+    aktualisierungKonformArt17Abs4 .abweichungGesamterUAbs1 true 1 true = true := by
   decide
 
 /-- Art. 20: Jede Beobachtung oder jeder Zugriff der digitalen Arbeitsplattform auf den privaten
-    Kommunikationskanal verletzt Art. 20 Satz 2 (`.nein`). -/
+    Kommunikationskanal verletzt Art. 20 Satz 2 (`.nein`); bei ausgelassener DSGVO-Angabe liefert
+    das Modell ehrlich `.offen` statt `.ja`. -/
 theorem art20_beobachtung_stets_unzulaessig (b1 b2 : Bool) (d : Option Bool) :
     kommunikationskanalKonformArt20
       { kanalBereitgestellt := b1
@@ -645,15 +832,30 @@ theorem art20_beobachtung_stets_unzulaessig (b1 b2 : Bool) (d : Option Bool) :
         plattformGreiftZuOderBeobachtet := true } = .nein := by
   cases b1 <;> cases b2 <;> rfl
 
-/-- Art. 21 Abs. 1–2: Beweismitteloffenlegung — bei vertraulichen Informationen erfasst Art. 21
-    Abs. 2 ausdrücklich nur nationale Gerichte (mit Schutzmaßnahmen), während eine entsprechende
-    Anordnungskompetenz für Verwaltungsbehörden unionsrechtlich offen bleibt. -/
+/-- Art. 20: Offener Datenschutz-Default (`dsgvoKonform` ausgelassen → `.offen`), Konformität erst
+    bei ausdrücklicher DSGVO-Konformität (`some true` → `.ja`). -/
+theorem art20_dsgvo_default_offen :
+    kommunikationskanalKonformArt20
+      { kanalBereitgestellt := true, privatSicherUndVertreterKontakt := true } = .offen ∧
+    kommunikationskanalKonformArt20
+      { kanalBereitgestellt := true, privatSicherUndVertreterKontakt := true,
+        dsgvoKonform := some true } = .ja ∧
+    kommunikationskanalKonformArt20
+      { kanalBereitgestellt := true, privatSicherUndVertreterKontakt := true,
+        dsgvoKonform := some false } = .nein := by
+  decide
+
+/-- Art. 21 Abs. 1–2 i. V. m. ErwG 63: Beweismitteloffenlegung für nationale Gerichte und
+    zuständige Behörden unter beiden benannten Lesarten (`weiteLesartAbs1UndErwG63` vs.
+    `engeWortlautLesartAbs2`). -/
 theorem art21_offenlegung_gericht_vs_behoerde :
-    offenlegungsBefugnisArt21 .nationalesGericht true false true = .ja ∧
-    offenlegungsBefugnisArt21 .zustaendigeBehoerde true false true = .ja ∧
-    offenlegungsBefugnisArt21 .nationalesGericht true true true = .ja ∧
-    offenlegungsBefugnisArt21 .nationalesGericht true true false = .nein ∧
-    offenlegungsBefugnisArt21 .zustaendigeBehoerde true true true = .offen := by
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true false true = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true false true = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true true = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true false = .nein ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true true = .ja ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true false = .nein ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true true true = .offen := by
   decide
 
 /-- Art. 23 Abs. 3–5: Beweislastumkehr beim Kündigungsschutz greift im regulären Verfahren, nicht
@@ -671,6 +873,21 @@ theorem art23_kuendigungsschutz_beweislastumkehr :
         plattformBeweistAndereGruende := some false } = .offen := by
   decide
 
+/-- Art. 24 Abs. 1 — **Trennung von Behördenzuständigkeit (UAbs. 1) und Bußgeldobergrenze
+    (UAbs. 2):** Für Art. 11 greift zwar pauschal die Bußgeldobergrenze des Art. 83 Abs. 5 DSGVO
+    (`true`), aber die Zuständigkeit der Datenschutzaufsicht nach UAbs. 1 besteht nur für
+    **Datenschutzangelegenheiten** — bei einem reinen Begründungsstreit über eine automatisiert
+    unterstützte Zahlungsverweigerung außerhalb des Datenschutzes (`some false`) ist die
+    Datenschutzaufsicht nicht zuständig (`.nein`), bei ungeklärtem Datenschutzbezug `.offen`. -/
+theorem art24_abs1_zustaendigkeit_vs_bussgeldobergrenze_getrennt :
+    unterliegtArt83Abs5DSGVOBussgeldArt24Abs1 .art11MenschlicheUeberpruefung = true ∧
+    datenschutzaufsichtZustaendigArt24Abs1UAbs1 .art11MenschlicheUeberpruefung (some false) = .nein ∧
+    datenschutzaufsichtZustaendigArt24Abs1UAbs1 .art11MenschlicheUeberpruefung (some true) = .ja ∧
+    datenschutzaufsichtZustaendigArt24Abs1UAbs1 .art11MenschlicheUeberpruefung none = .offen ∧
+    unterliegtArt83Abs5DSGVOBussgeldArt24Abs1 .art12SicherheitUndGesundheitsschutz = false ∧
+    datenschutzaufsichtZustaendigArt24Abs1UAbs1 .art12SicherheitUndGesundheitsschutz (some true) = .nein := by
+  decide
+
 /-- Art. 24 Abs. 6 — **Sprachfassungsabweichung DE vs. EN/FR:** DE („gerichtliche Entscheidung“)
     schließt behördliche Statusentscheidungen aus (`.nein`), während EN (*„legal ruling“*) und FR
     (*„décision légale“*) sie erfassen können (`.ja`). -/
@@ -679,22 +896,35 @@ theorem art24_abs6_sprachabweichung_de_vs_en_fr :
     sanktionArt24Abs6BeiBehoerdenentscheidung .enFrWortlautJedeRechtlicheEntscheidung = .ja := by
   decide
 
-/-- Art. 28: Tarifvertragliche Abweichungen sind von den Verboten des Art. 7 und der DSFA-Pflicht
-    des Art. 8 stets ausgeschlossen; von Art. 17 nur bei Durchführungsübertragung nach Art. 29
-    Abs. 4. -/
+/-- Art. 28 Satz 2 i. V. m. Art. 29 Abs. 4: Tarifvertragliche Abweichungen sind ausschließlich für
+    **Art. 12**, **Art. 13** (mit nationaler Ermächtigung der Sozialpartner und Wahrung des
+    Gesamtschutzniveaus) sowie **Art. 17** (zusätzlich nur bei wirksamer Übertragung nach Art. 29
+    Abs. 4) zulässig; **Art. 14** und **Art. 16** sind ebenso wie Art. 7 und Art. 8 ausdrücklich
+    ausgeschlossen (`.nein`)! -/
 theorem art28_tarifabweichung_grenzen :
-    tarifvertraglicheAbweichungZulaessigArt28 .art7VerboteneDatenverarbeitung true (some true) = .nein ∧
-    tarifvertraglicheAbweichungZulaessigArt28 .art8DatenschutzFolgenabschaetzung true (some true) = .nein ∧
-    tarifvertraglicheAbweichungZulaessigArt28 .art12Bis14ArbeitsschutzUndBeteiligung false (some true) = .ja ∧
-    tarifvertraglicheAbweichungZulaessigArt28 .art16Bis17MeldungUndInformation false (some true) = .nein ∧
-    tarifvertraglicheAbweichungZulaessigArt28 .art16Bis17MeldungUndInformation true (some true) = .ja := by
+    let uebertragungOk : UebertragungsStatusArt29Abs4 := .uebertragen true (some true)
+    let uebertragungOhneAntrag : UebertragungsStatusArt29Abs4 := .uebertragen false (some true)
+    tarifvertraglicheAbweichungZulaessigArt28 .art7VerboteneDatenverarbeitung (some true) (some true) uebertragungOk = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art8DatenschutzFolgenabschaetzung (some true) (some true) uebertragungOk = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art12SicherheitUndGesundheitsschutz (some true) (some true) .nichtUebertragen = .ja ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art12SicherheitUndGesundheitsschutz (some false) (some true) .nichtUebertragen = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art12SicherheitUndGesundheitsschutz none (some true) .nichtUebertragen = .offen ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art13UnterrichtungUndAnhoerung (some true) (some true) .nichtUebertragen = .ja ∧
+    -- Art. 14 und Art. 16 sind in Art. 28 Satz 2 ausdrücklich NICHT erfasst!
+    tarifvertraglicheAbweichungZulaessigArt28 .art14DirekteUnterrichtungOhneVertreter (some true) (some true) uebertragungOk = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art16MeldungPlattformarbeit (some true) (some true) uebertragungOk = .nein ∧
+    -- Art. 17 verlangt zusätzlich wirksame Durchführungsübertragung nach Art. 29 Abs. 4
+    tarifvertraglicheAbweichungZulaessigArt28 .art17ZugangZuInformationen (some true) (some true) .nichtUebertragen = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art17ZugangZuInformationen (some true) (some true) uebertragungOhneAntrag = .nein ∧
+    tarifvertraglicheAbweichungZulaessigArt28 .art17ZugangZuInformationen (some true) (some true) uebertragungOk = .ja := by
   decide
 
-/-- **Cross-Act-Beweis 1A (Emotionserkennung am Arbeitsplatz: KI-VO Art. 5 Abs. 1 Buchst. f vs.
-    Plattformarbeit-RL Art. 7 Abs. 1 Buchst. a):**
-    Am `2. Dezember 2026` (`20261202`) ist ein Emotionserkennungssystem aus Sicherheits- oder
-    medizinischen Gründen (z. B. Müdigkeitserkennung bei Plattformfahrern) nach **Art. 5 Abs. 1
-    Buchst. f KI-VO** **nicht verboten** (`.nein`), wird aber durch **Art. 7 Abs. 1 Buchst. a
+/-- **Cross-Act-Beweis 1A (Biometrische Emotionserkennung am Arbeitsplatz: KI-VO Art. 5 Abs. 1
+    Buchst. f vs. Plattformarbeit-RL Art. 7 Abs. 1 Buchst. a):**
+    Am `2. Dezember 2026` (`20261202`) unterfällt ein vorausgesetztes System zur biometrischen
+    Emotionsinferenz zu einem Sicherheitszweck (nicht rein körperliche Müdigkeit i. S. d. ErwG 18
+    KI-VO) **nicht** dem Verbot des **Art. 5 Abs. 1 Buchst. f KI-VO** (`.nein` — ohne allgemeine
+    Zulässigkeit nach sonstigem Recht zu begründen), wird aber durch **Art. 7 Abs. 1 Buchst. a
     Plattformarbeit-RL** für digitale Arbeitsplattformen **absolut verboten** (`.ja`) — sowohl für
     Plattformbeschäftigte als auch für Selbstständige! Am `1. Dezember 2026` (`20261201`) greift
     hingegen noch keines der beiden Verbote. -/
@@ -706,10 +936,11 @@ theorem bruecke_kiVO_art5_1f_vs_plattformRL_art7_1a_emotionserkennung_kollision 
   decide
 
 /-- **Cross-Act-Beweis 1B (Anhang III Nr. 4 KI-VO Zeitstaffelung vs. Plattformarbeit-RL):**
-    Am `2. Dezember 2026` (`20261202`) greifen Art. 7–11 Plattformarbeit-RL (`true`), während die
-    Hochrisiko-KI-Pflichten nach Art. 6 Abs. 2 i. V. m. Anhang III Nr. 4 KI-VO erst exakt ein Jahr
-    später am `2. Dezember 2027` (`20271202`) wirksam werden (`.nein` am `20261202` und `20271201`,
-    `.ja` ab `20271202`). -/
+    Für ein neu in Verkehr gebrachtes System greifen am `2. Dezember 2026` (`20261202`) Art. 7–11
+    Plattformarbeit-RL (`true`), während die Hochrisiko-KI-Pflichten nach Art. 6 Abs. 2 i. V. m.
+    Anhang III Nr. 4 KI-VO erst exakt ein Jahr später am `2. Dezember 2027` (`20271202`) wirksam
+    werden (`.nein` am `20261202` und `20271201`, `.ja` ab `20271202`; Bestandsschutz nach Art. 111
+    Abs. 2 KI-VO bleibt als Grenze für Altsysteme vorbehalten). -/
 theorem bruecke_kiVO_anhangIII_nr4_zeitstaffelung_vs_plattformRL :
     brueckeHochrisikoAnhangIIINr4VsPlattformRL 20261202 = (true, .nein) ∧
     brueckeHochrisikoAnhangIIINr4VsPlattformRL 20271201 = (true, .nein) ∧
@@ -720,25 +951,29 @@ theorem bruecke_kiVO_anhangIII_nr4_zeitstaffelung_vs_plattformRL :
     Art. 83 Abs. 4 Buchst. a DSGVO):**
     Für ein Unternehmen mit `400 000 000 EUR` weltweitem Jahresumsatz liegt eine Geldbuße von
     `15 000 000 EUR` für einen DSFA-Verstoß nach Art. 35 DSGVO außerhalb des Stufen-1-Rahmens
-    des Art. 83 Abs. 4 Buchst. a DSGVO (max. `10 Mio. EUR` / `2 %` = `8 Mio. EUR` → `.nein`),
-    liegt aber bei einem DSFA-Verstoß gegen **Art. 8 Plattformarbeit-RL** infolge der pauschalen
-    Verweisung des **Art. 24 Abs. 1 UAbs. 2** auf **Art. 83 Abs. 5 DSGVO** (`20 Mio. EUR` / `4 %`)
-    innerhalb des zulässigen Bußgeldrahmens (`.offen`)! -/
+    des Art. 83 Abs. 4 Buchst. a DSGVO (max. `10 Mio. EUR`, da `10 Mio. EUR > 2 % = 8 Mio. EUR`
+    → `.nein`), liegt aber bei einem DSFA-Verstoß gegen **Art. 8 Plattformarbeit-RL** infolge der
+    Verweisung des **Art. 24 Abs. 1 UAbs. 2** auf **Art. 83 Abs. 5 DSGVO** (`20 Mio. EUR`, da
+    `20 Mio. EUR > 4 % = 16 Mio. EUR`) innerhalb des zulässigen Bußgeldrahmens (`.offen`)! -/
 theorem bruecke_dsgvo_art83_dsfa_bussgeld_eskalation :
     brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO 15_000_000 400_000_000 = (.nein, .offen) ∧
     brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO 10_000_000 400_000_000 = (.offen, .offen) ∧
+    brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO 10_000_001 400_000_000 = (.nein, .offen) ∧
+    brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO 20_000_000 400_000_000 = (.nein, .offen) ∧
     brueckeDsfaBussgeldArt24Abs1VsArt83DSGVO 20_000_001 400_000_000 = (.nein, .nein) := by
   decide
 
-/-- **Cross-Act-Beweis 2B & 2C (Portabilität Art. 9 Abs. 6 vs. Art. 20 DSGVO; Kontobeendigung
-    Art. 10 Abs. 5 vs. Art. 22 DSGVO):**
+/-- **Cross-Act-Beweis 2B & 2C (Portabilität & Direktübermittlung Art. 9 Abs. 6 vs. Art. 20 DSGVO;
+    Kontobeendigung Art. 10 Abs. 5 vs. Art. 22 DSGVO):**
     1. Generierte Plattform-Bewertungen scheitern an Art. 20 Abs. 1 DSGVO (`.nein`), sind aber nach
-       Art. 9 Abs. 6 Plattformarbeit-RL übertragbar (`.ja`).
+       Art. 9 Abs. 6 Plattformarbeit-RL allgemein übertragbar (`.ja`); die Pflicht zur
+       Direktübermittlung an einen Dritten hängt gesondert vom Verlangen ab (`.nein` vs. `.ja`).
     2. Eine unter Art. 22 Abs. 2 Buchst. a & Abs. 3 DSGVO zulässige vollautomatisierte
        Kontobeendigung (`.ja`) ist nach Art. 10 Abs. 5 Plattformarbeit-RL absolut verboten (`.nein`)
        — auch gegenüber Selbstständigen ohne Arbeitsverhältnis. -/
 theorem bruecke_dsgvo_art20_und_art22_vs_plattformRL :
-    brueckePortabilitaetBewertungenDSGVOVsPlattformRL = (.nein, .ja) ∧
+    brueckePortabilitaetBewertungenDSGVOVsPlattformRL false = (.nein, .ja, .nein) ∧
+    brueckePortabilitaetBewertungenDSGVOVsPlattformRL true = (.nein, .ja, .ja) ∧
     brueckeKontobeendigungArt22DSGVOVsArt10Abs5PlattformRL .plattformbeschaeftigter = (.ja, .nein) ∧
     brueckeKontobeendigungArt22DSGVOVsArt10Abs5PlattformRL .selbststaendigerOhneArbeitsverhaeltnis = (.ja, .nein) := by
   decide
@@ -747,16 +982,19 @@ theorem bruecke_dsgvo_art20_und_art22_vs_plattformRL :
     Arbeitsplattformen: Art. 11 Abs. 5 Plattformarbeit-RL × Art. 11 Abs. 5 P2B-VO):**
     1. Für einen selbstständigen Plattformarbeiter, der „gewerblicher Nutzer“ (Art. 2 Nr. 1 P2B-VO)
        einer **kleinen digitalen Arbeitsplattform** (`35` Beschäftigte `< 50`, `6 Mio. EUR` Umsatz
-       `≤ 10 Mio. EUR`) ist, greift weder **Art. 11 Plattformarbeit-RL** (`.nein` wegen Art. 11
-       Abs. 5 Plattformarbeit-RL) noch das interne **P2B-Beschwerdemanagementsystem** (`.nein`
-       wegen Art. 11 Abs. 5 P2B-VO)! Gleichwohl bleibt eine vollautomatisierte Kontobeendigung nach
-       **Art. 10 Abs. 5 Plattformarbeit-RL** verboten (`.nein`) und eine ordentliche
-       P2B-Beendigung erfordert 30 Tage Vorlauf nach **Art. 4 Abs. 2 P2B-VO** (`.ja`).
-    2. Auf einer **mittleren/großen Plattform** (`60` Beschäftigte `≥ 50`) greift hingegen das
-       P2B-Beschwerdesystem nach Art. 11 P2B-VO (`.ja`).
-    3. Wird derselbe Plattformarbeiter (etwa über Art. 5 Plattformarbeit-RL) als
-       Plattformbeschäftigter eingestuft (`istGewerblicherNutzerP2B = false`), greift **Art. 11
-       Plattformarbeit-RL** (`.ja`) auch gegenüber der kleinen Plattform! -/
+       `≤ 10 Mio. EUR`) ist, greift weder **Art. 11 Plattformarbeit-RL** (`.nein`) noch trifft den
+       **Anbieter** die Pflicht zum internen **P2B-Beschwerdemanagementsystem** (`.nein` nach Art. 11
+       Abs. 5 P2B-VO). Gleichwohl bleibt eine vollautomatisierte Kontobeendigung nach **Art. 10
+       Abs. 5 Plattformarbeit-RL** verboten (`.nein`), und die parametrisierte P2B-Art.-4-Prüfung
+       weist `29` Tage als unkonform (`some .nein`) und `30` Tage als konform (`some .ja`) aus.
+    2. Auf einer **mittleren/großen Plattform** (`60` Beschäftigte `≥ 50`) trifft den **Anbieter**
+       die Pflicht zum P2B-Beschwerdesystem nach Art. 11 P2B-VO (`.ja`).
+    3. **Statuswechsel unter der Voraussetzung, dass rechtliche Neueinstufung (etwa über Art. 5)
+       und Wegfall der P2B-Rolle (`istGewerblicherNutzerP2B = false`) in derselben
+       Vertragsbeziehung eintreten:** Art. 11 Plattformarbeit-RL greift dann voll ein (`.ja`),
+       während Art. 4 P2B-VO für diese Vertragsbeziehung nicht mehr einschlägig ist (`none`); die
+       anbieterbezogene Pflicht nach Art. 11 P2B-VO hängt dagegen weiter allein von der Größe des
+       Anbieters ab (`.nein` bei kleiner, `.ja` bei großer Plattform). -/
 theorem bruecke_p2b_doppelausschluss_kleine_plattform_und_statuswechsel :
     let kleinePlattform : P2B.KmuKennzahlen :=
       { beschaeftigte := 35
@@ -772,29 +1010,49 @@ theorem bruecke_p2b_doppelausschluss_kleine_plattform_und_statuswechsel :
         verbundKonsolidiert := true
         schwellenStatusStabil := some true
         vorjahresStatus := some false }
-    -- Doppel-Ausschluss: weder Art. 11 Plattformarbeit-RL noch Art. 11 P2B-VO!
-    brueckeP2BVsPlattformRL true kleinePlattform = (.nein, .nein, .nein, .ja) ∧
-    -- Große Plattform: P2B-Art.-11-Beschwerdesystem greift ersatzweise
-    brueckeP2BVsPlattformRL true grossePlattform = (.nein, .ja, .nein, .ja) ∧
-    -- Nach Umklassifizierung zum Arbeitnehmer (kein P2B-gewerblicher Nutzer): Art. 11 Plattformarbeit-RL greift!
-    brueckeP2BVsPlattformRL false kleinePlattform = (.ja, .nein, .nein, .ja) := by
+    -- Doppel-Ausschluss: weder Art. 11 Plattformarbeit-RL noch anbieterbezogene P2B-Art.-11-Pflicht;
+    -- parametrisierte Art.-4-P2B-Beendigung: 29 Tage → some .nein, 30 Tage → some .ja
+    brueckeP2BVsPlattformRL true kleinePlattform (P2B.standardBeendigung 29) =
+      ⟨.nein, .nein, .nein, some .nein⟩ ∧
+    brueckeP2BVsPlattformRL true kleinePlattform (P2B.standardBeendigung 30) =
+      ⟨.nein, .nein, .nein, some .ja⟩ ∧
+    -- Große Plattform: Anbieter trifft P2B-Art.-11-Beschwerdesystempflicht
+    brueckeP2BVsPlattformRL true grossePlattform (P2B.standardBeendigung 30) =
+      ⟨.nein, .ja, .nein, some .ja⟩ ∧
+    -- Vorausgesetzter Wegfall der P2B-Rolle in derselben Vertragsbeziehung (nach Neueinstufung):
+    -- Art. 11 Plattformarbeit-RL greift (.ja), P2B Art. 4 nicht einschlägig (none),
+    -- anbieterbezogene P2B-Art.-11-Pflicht bleibt größenabhängig (.nein klein / .ja groß)
+    brueckeP2BVsPlattformRL false kleinePlattform (P2B.standardBeendigung 30) =
+      ⟨.ja, .nein, .nein, none⟩ ∧
+    brueckeP2BVsPlattformRL false grossePlattform (P2B.standardBeendigung 30) =
+      ⟨.ja, .ja, .nein, none⟩ := by
   decide
 
-/-- **Cross-Act-Beweis 4 (Verbandsklagen-RL (EU) 2020/1828 vs. Art. 19 Plattformarbeit-RL):**
+/-- **Cross-Act-Beweis 4 (Verbandsklagen-RL (EU) 2020/1828 vs. Art. 19 Plattformarbeit-RL —
+    beidseitiger KI-VO-Stichtag `20260726` vs. `20260727` sowie `20261202`):**
     Die Plattformarbeit-RL steht nicht in Anhang I der RL (EU) 2020/1828 (und beruflich tätige
-    Plattformarbeiter sind keine Verbraucher nach Art. 3 Nr. 1), weshalb kollektiver Rechtsschutz
-    über Art. 19 Plattformarbeit-RL läuft; flankierende Verbraucher-Datenschutz- und KI-Verstöße
-    bleiben über Anhang I Nr. `(56)` (DSGVO) und zweite Nr. `(68)` (KI-VO) erfasst. -/
+    Plattformarbeiter sind keine Verbraucher nach Art. 3 Nr. 1). Die flankierende KI-VO tritt gemäß
+    Art. 110 i. V. m. Art. 113 Buchst. d VO (EU) 2024/1689 bereits am **`27. Juli 2026`**
+    (`20260727`) als zweite Nr. `(68)` in Anhang I ein (`20260726` → `.nichtInAnhangI`, `20260727`
+    und `20261202` → `.direktInAnhangI 68`); die DSGVO ist durchgängig unter Nr. `(56)` gelistet. -/
 theorem bruecke_verbandsklagen_nicht_in_anhangI_vs_art19_und_dsgvo :
+    brueckeVerbandsklagenVsPlattformRL 20260726 =
+      (.nein, .nein, .direktInAnhangI 56, .nichtInAnhangI) ∧
+    brueckeVerbandsklagenVsPlattformRL 20260727 =
+      (.nein, .nein, .direktInAnhangI 56, .direktInAnhangI 68) ∧
     brueckeVerbandsklagenVsPlattformRL 20261202 =
       (.nein, .nein, .direktInAnhangI 56, .direktInAnhangI 68) := by
   decide
 
-/-- **Cross-Act-Beweis 5 (Hinweisgeber-RL (EU) 2019/1937 vs. Art. 22–23 Plattformarbeit-RL):**
-    Rein arbeitsrechtliche Verstöße gegen die Plattformarbeit-RL sind nicht im Anhang der
-    Hinweisgeber-RL enthalten (`.nein` ohne nationale Ausdehnung nach Art. 2 Abs. 2, `.offen` bei
-    ungeklärtem nationalem Recht), während gleichzeitige DSGVO-Verstöße (Anhang Teil I.J Ziff. ii)
-    oder KI-VO-Verstöße (Art. 87 KI-VO) zusätzlich den vollen Hinweisgeberschutz auslösen (`.ja`). -/
+/-- **Cross-Act-Beweis 5 (Sachlicher Anwendungsbereich nach Art. 2 Hinweisgeber-RL (EU) 2019/1937
+    vs. Plattformarbeit-RL):**
+    Rein arbeitsrechtliche Verstöße gegen die Plattformarbeit-RL fallen mangels Anhangsnennung
+    nicht in den sachlichen Anwendungsbereich des Art. 2 Abs. 1 Hinweisgeber-RL (`.nein` ohne
+    nationale Ausdehnung nach Art. 2 Abs. 2, `.offen` bei ungeklärtem nationalem Recht), während
+    gleichzeitige DSGVO-Verstöße (Anhang Teil I.J Ziff. ii) oder KI-VO-Verstöße (Art. 87 KI-VO)
+    den **sachlichen Anwendungsbereich** des Art. 2 Hinweisgeber-RL eröffnen (`.ja`). Persönlicher
+    Anwendungsbereich (Art. 4), Schutzvoraussetzungen (Art. 6) der Hinweisgeber-RL sowie der
+    Auslöser nach Art. 22 Plattformarbeit-RL sind nicht Gegenstand dieses Satzes. -/
 theorem bruecke_hinweisgeber_arbeitsrecht_vs_datenschutz_und_kivo :
     brueckeHinweisgeberVsPlattformRL (some false) =
       (.nein, .ja, .ja, .teilIAusserhalbIB, .erstreckungDurchAnwendungsbefehlAusserhalbAnhang) ∧

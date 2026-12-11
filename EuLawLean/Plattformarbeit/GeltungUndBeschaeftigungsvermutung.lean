@@ -41,30 +41,40 @@ Modelliert:
     Rechtsbehelfe (Art. 18–23) für **alle Plattformarbeit leistenden Personen einschließlich
     Selbstständiger ohne Arbeitsverhältnis** gelten (Art. 1 Abs. 2 UAbs. 2, Art. 2 Abs. 1
     Buchst. c).
-* **Art. 3 (Vermittler und Unterauftragsketten):**
+* **Art. 3 (Vermittler und Unterauftragsketten — Vertragsstruktur-Invarianz):**
   - Gleichstellung von Personen, die Plattformarbeit über Vermittler oder Unterauftragsketten
     (Art. 2 Abs. 1 Buchst. e) leisten, mit Personen in unmittelbarem Vertragsverhältnis zur
-    digitalen Arbeitsplattform.
+    digitalen Arbeitsplattform (formalisiert als Invarianz des Schutzumfangs gegenüber der
+    Vertragsstruktur; nationale Mechanismen wie gesamtschuldnerische Haftung sind nicht modelliert).
 * **Art. 4 und Art. 5 (Bestimmung des korrekten Beschäftigungsstatus und gesetzliche Vermutung):**
-  - Grundsatz des **Vorrangs der Tatsachen** (Art. 4 Abs. 2 i. V. m. ErwG 27): maßgeblich ist die
-    tatsächliche Arbeitsleistung einschließlich des Einsatzes automatisierter Systeme, unabhängig
-    von der vertraglichen Bezeichnung als „Selbstständiger“;
+  - Grundsatz des **Vorrangs der Tatsachen** (Art. 4 Abs. 2 i. V. m. ErwG 27): formalisiert als
+    Invarianz des Art.-5-Vermutungsergebnisses gegenüber der vertraglichen Bezeichnung als
+    „Selbstständiger“ (eine eigenständige materielle Statusprüfung anhand der tatsächlichen
+    Arbeitsleistung nach nationalem Recht und EuGH-Rechtsprechung wird nicht modelliert, sondern
+    über den Parameter `tatsachenSteuerungUndKontrolle` abgebildet);
   - Widerlegbare **gesetzliche Beschäftigungsvermutung** bei Tatsachen, die auf Steuerung und
     Kontrolle hindeuten, mit **Beweislastumkehr zulasten der digitalen Arbeitsplattform**
     (Art. 5 Abs. 1–2);
   - **Sachliche Bereichsspaltung** (Art. 5 Abs. 3 UAbs. 2): verpflichtende Geltung in allen
     einschlägigen Verwaltungs- und Gerichtsverfahren zur Statusbestimmung, aber **ausdrückliche
     Ausnahme für Steuer-, Straf- und Sozialversicherungsverfahren** (dort bloße mitgliedstaatliche
-    Option nach nationalem Recht);
+    Option nach nationalem Recht; bei unbekannter nationaler Rechtslage `none` → `.offen`);
   - Einleitungsbefugnis der betroffenen Personen, ihrer Vertreter und der zuständigen Behörden
     (Art. 5 Abs. 4–5);
   - **Zeitliches Nichtrückwirkungs-Cliff** (Art. 5 Abs. 6 i. V. m. ErwG 33): auch bei vor dem
     `2. Dezember 2026` eingegangenen und an diesem Tag noch bestehenden Vertragsverhältnissen gilt
     die gesetzliche Vermutung strikt erst für Zeiträume **ab dem `2. Dezember 2026`**.
 * **Art. 6 (Rahmen für unterstützende Maßnahmen):**
-  - Alle vier Pflichtbausteine (Buchst. a–d): Leitlinien für Plattformen, Personen und
-    Sozialpartner; Behördenleitlinien und proaktive Verfolgung; verhältnismäßige und
-    nichtdiskriminierende Kontrollen; Schulungen und Fachkenntnisse im algorithmischen Management.
+  - Pflichtbausteine (Buchst. a–d) als kumulative Checkliste (`rahmenKonformArt6`).
+
+Modellabdeckung:
+* **Mit Entscheidungsfunktionen und Beweisen formalisiert:** Art. 1 Abs. 2–3, Art. 2 Abs. 1 Buchst. a
+  und Abs. 2, Art. 5 Abs. 1–6 (zeitlicher/verfahrensrechtlicher Anwendungsbereich, Vermutungswirkung,
+  Widerlegung, Einleitungsbefugnis), Art. 6 (Checkliste), Art. 29 Abs. 1, Art. 30, Art. 31.
+* **Als Invarianz- bzw. Teilregel oder wörtliches Zitat abgebildet:** Art. 1 Abs. 1, Art. 2 Abs. 1
+  Buchst. b–i, Art. 3 (Vertragsstruktur-Invarianz), Art. 4 (Vertragsbezeichnungs-Invarianz im
+  Rahmen des Art. 5), Art. 29 Abs. 4 (in `DurchsetzungUndCrossActBruecken.lean` bei Art. 28
+  verwendet), Art. 32.
 
 Nicht modelliert:
 * Mitgliedstaatliche Konkretisierungen des Arbeitnehmerbegriffs und der Indikatoren für „Steuerung
@@ -521,8 +531,9 @@ structure BeschaeftigungsvermutungLageArt5 where
   verfahrensart : VerfahrensartArt5Abs3
   /-- Hat der Mitgliedstaat die gesetzliche Vermutung nach Art. 5 Abs. 3 UAbs. 2 Satz 2 im
       nationalen Recht freiwillig auf Steuer-, Straf- oder Sozialversicherungsverfahren erstreckt?
-      (`some false` = keine Erstreckung; `none` = nationales Recht nicht geklärt). -/
-  nationaleErstreckungArt5Abs3UAbs2 : Option Bool := some false
+      (`some true` = nationales Opt-in; `some false` = ausdrücklich keine nationale Erstreckung;
+      `none` = nationales Recht nicht geklärt → `.offen`). -/
+  nationaleErstreckungArt5Abs3UAbs2 : Option Bool := none
   /-- Datum, für das die Beschäftigungsvermutung geltend gemacht wird (Art. 5 Abs. 6: keine
       Rückwirkung auf Zeiträume vor dem `2. Dezember 2026`, auch bei Altverträgen!). -/
   betrachteterZeitraumDatum : DatumZahl
@@ -539,14 +550,17 @@ structure BeschaeftigungsvermutungLageArt5 where
   widerlegungDurchPlattform : WiderlegungsStatusArt5 := .nichtWiderlegtOderNonLiquet
 deriving DecidableEq, Repr
 
-/-- Prüft nach Art. 5 Abs. 3 und Abs. 6, ob die gesetzliche Beschäftigungsvermutung im konkreten
-    Verfahren und für das betrachtete Datum überhaupt Anwendung findet:
+/-- Prüft nach **Art. 5 Abs. 3 und Abs. 6 ausschließlich den zeitlichen und verfahrensrechtlichen
+    Anwendungsbereich** der gesetzlichen Beschäftigungsvermutung — **nicht** das Vorliegen
+    materieller Tatsachen für Steuerung und Kontrolle nach Art. 5 Abs. 1 (diese prüft erst
+    `arbeitsverhaeltnisNachVermutungArt5`):
     * Zeiträume vor dem `2. Dezember 2026` (`< 20261202`): stets `.nein` (Art. 5 Abs. 6, ErwG 33).
     * Einschlägige Statusverfahren ab `2. Dezember 2026`: stets `.ja` (Art. 5 Abs. 3 UAbs. 1).
     * Steuer-, Straf- oder Sozialversicherungsverfahren ab `2. Dezember 2026`: unionsrechtlich
-      ausgenommen; Anwendbarkeit hängt allein von `nationaleErstreckungArt5Abs3UAbs2` ab
-      (Art. 5 Abs. 3 UAbs. 2). -/
-def vermutungAnwendbarArt5 (l : BeschaeftigungsvermutungLageArt5) : Ergebnis :=
+      ausgenommen; die Anwendbarkeit hängt allein von `nationaleErstreckungArt5Abs3UAbs2` ab
+      (Default `none` → `.offen`, `some false` → `.nein`, `some true` → `.ja`). -/
+def vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5
+    (l : BeschaeftigungsvermutungLageArt5) : Ergebnis :=
   if l.betrachteterZeitraumDatum < stichtagUmsetzung then
     .nein
   else
@@ -557,9 +571,10 @@ def vermutungAnwendbarArt5 (l : BeschaeftigungsvermutungLageArt5) : Ergebnis :=
 
 /-- Prüft nach Art. 4 Abs. 2 und Art. 5 Abs. 1–3, 6 das Ergebnis der gesetzlichen
     Beschäftigungsvermutung:
-    * Greift die Vermutung nicht (z. B. Zeitraum vor `2. 12. 2026` oder Steuer-, Straf- oder
-      Sozialversicherungsverfahren ohne nationale Erstreckung), bestimmt Art. 5 den Status nicht
-      (`.offen` — reguläre Statusprüfung nach nationalem Recht ohne Vermutungswirkung).
+    * Greift die Vermutung zeitlich oder verfahrensrechtlich nicht (z. B. Zeitraum vor `2. 12. 2026`
+      oder Steuer-, Straf- oder Sozialversicherungsverfahren ohne geklärtes nationales Opt-in),
+      bestimmt Art. 5 den Status nicht (`.offen` — reguläre Statusprüfung nach nationalem Recht
+      ohne Vermutungswirkung).
     * Fehlen Tatsachen für Steuerung und Kontrolle (`some false`) oder sind sie ungeklärt (`none`),
       löst Art. 5 keine Vermutung aus (`.offen`).
     * Liegen Tatsachen für Steuerung und Kontrolle vor (`some true`), trägt die digitale
@@ -568,7 +583,7 @@ def vermutungAnwendbarArt5 (l : BeschaeftigungsvermutungLageArt5) : Ergebnis :=
       - `.widerlegungBewiesen` → `.nein` (Vermutung wirksam widerlegt);
       - `.pruefungOffen` → `.offen`. -/
 def arbeitsverhaeltnisNachVermutungArt5 (l : BeschaeftigungsvermutungLageArt5) : Ergebnis :=
-  match vermutungAnwendbarArt5 l with
+  match vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 l with
   | .nein | .offen => .offen
   | .ja =>
     match l.tatsachenSteuerungUndKontrolle with
@@ -690,8 +705,10 @@ theorem art1_2_zweiteilung_selbststaendige_vs_beschaeftigte :
     persoenlichAnwendbarArt1Abs2 .plattformbeschaeftigter .meldungPlattformarbeitArt16 = .ja := by
   decide
 
-/-- Art. 3: Der Einsatz eines Vermittlers oder einer Unterauftragskette lässt den Schutzumfang
-    der Richtlinie vollständig unberührt. -/
+/-- Art. 3 (Vertragsstruktur-Invarianz): Der Einsatz eines Vermittlers oder einer
+    Unterauftragskette lässt den unionsrechtlichen Schutzumfang im Modell unverändert (die
+    nationale Ausgestaltung gesamtschuldnerischer Haftung nach Art. 3 Satz 2 ist nicht Teil dieses
+    Satzes). -/
 theorem art3_vermittler_schutzniveau_invariant
     (s1 s2 : VertragsstrukturArt3)
     (status : BeschaeftigungsstatusArt1Und2)
@@ -699,19 +716,21 @@ theorem art3_vermittler_schutzniveau_invariant
     schutzniveauBeiVertragsstrukturArt3 s1 status bereich =
     schutzniveauBeiVertragsstrukturArt3 s2 status bereich := rfl
 
-/-- Art. 4 Abs. 2 (Vorrang der Tatsachen): Die vertragliche Bezeichnung als „Selbstständiger“ hat
-    keinerlei Einfluss auf das Ergebnis der gesetzlichen Beschäftigungsvermutung nach Art. 5. -/
+/-- Art. 4 Abs. 2 (Vertragsbezeichnungs-Invarianz): Die bloße vertragliche Bezeichnung als
+    „Selbstständiger“ hat im Art.-5-Vermutungsmodell keinerlei Einfluss auf das Ergebnis (der Satz
+    beweist diese Bezeichnungs-Invarianz, keine eigenständige materielle Statusprüfung anhand der
+    tatsächlichen Arbeitsleistung). -/
 theorem art4_abs2_vertragsbezeichnung_irrelevant
     (l : BeschaeftigungsvermutungLageArt5) (bez : Bool) :
     arbeitsverhaeltnisNachVermutungArt5 { l with vertraglicheBezeichnungAlsSelbststaendig := bez } =
     arbeitsverhaeltnisNachVermutungArt5 l := by
-  simp [arbeitsverhaeltnisNachVermutungArt5, vermutungAnwendbarArt5]
+  simp [arbeitsverhaeltnisNachVermutungArt5, vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5]
 
 /-- Art. 5 Abs. 6 (i. V. m. ErwG 33) — **Zeitliches Nichtrückwirkungs-Cliff (`20261201` vs.
     `20261202`):** Für dasselbe bestehende Altvertragsverhältnis mit Tatsachen für Steuerung und
     Kontrolle ohne Widerlegung greift die gesetzliche Vermutung am `1. Dezember 2026` nicht
-    (`vermutungAnwendbarArt5 = .nein`, Status bleibt `.offen`), ab dem `2. Dezember 2026` hingegen
-    zwingend (`vermutungAnwendbarArt5 = .ja`, Arbeitsverhältnis `.ja`). -/
+    (`vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 = .nein`, Status bleibt `.offen`), ab
+    dem `2. Dezember 2026` hingegen zwingend (`.ja`, Arbeitsverhältnis `.ja`). -/
 theorem art5_abs6_nichtrueckwirkung_cliff :
     let basis (d : DatumZahl) : BeschaeftigungsvermutungLageArt5 :=
       { verfahrensart := .arbeitsOderAllgemeinesStatusverfahren
@@ -720,32 +739,46 @@ theorem art5_abs6_nichtrueckwirkung_cliff :
         vertraglicheBezeichnungAlsSelbststaendig := true
         tatsachenSteuerungUndKontrolle := some true
         widerlegungDurchPlattform := .nichtWiderlegtOderNonLiquet }
-    vermutungAnwendbarArt5 (basis 20261201) = .nein ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (basis 20261201) = .nein ∧
     arbeitsverhaeltnisNachVermutungArt5 (basis 20261201) = .offen ∧
-    vermutungAnwendbarArt5 (basis 20261202) = .ja ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (basis 20261202) = .ja ∧
     arbeitsverhaeltnisNachVermutungArt5 (basis 20261202) = .ja := by
   decide
 
-/-- Art. 5 Abs. 3 UAbs. 2 — **Sachliche Bereichsspaltung:** Dieselbe Person mit identischen
-    Steuerungs- und Kontrolltatsachen ab dem `2. Dezember 2026` wird im arbeitsrechtlichen
-    Statusverfahren kraft Vermutung als Arbeitnehmer eingestuft (`.ja`), während die Vermutung in
-    Steuer-, Straf- und Sozialversicherungsverfahren ohne nationales Opt-in unionsrechtlich nicht
-    gilt (`vermutungAnwendbarArt5 = .nein`, Status `.offen`); erst eine nationale Erstreckung
-    (`some true`) aktiviert die Vermutung auch dort. -/
+/-- Art. 5 Abs. 3 UAbs. 2 — **Sachliche Bereichsspaltung und offener Default (`none`):**
+    1. Bei ausgelassener Angabe zu `nationaleErstreckungArt5Abs3UAbs2` (Default `none`) liefern
+       Steuer-, Straf- und Sozialversicherungsverfahren ab `2. Dezember 2026` ehrlich `.offen`
+       (Status ebenfalls `.offen`).
+    2. Bei ausdrücklich fehlender nationaler Erstreckung (`some false`) liefert die zeitliche und
+       verfahrensrechtliche Prüfung `.nein` (Status `.offen`); erst `some true` aktiviert die
+       Vermutung auch dort (`.ja`).
+    3. Im regulären Statusverfahren liefert `vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5`
+       auch bei `tatsachenSteuerungUndKontrolle := none` noch `.ja` (zeitlich/verfahrensrechtlich
+       eröffnet), während `arbeitsverhaeltnisNachVermutungArt5` mangels Nachweises von Steuerung und
+       Kontrolle `.offen` liefert. -/
 theorem art5_abs3_bereichsspaltung_steuer_straf_sozialversicherung :
-    let mk (v : VerfahrensartArt5Abs3) (opt : Option Bool) : BeschaeftigungsvermutungLageArt5 :=
+    let mkDefault (v : VerfahrensartArt5Abs3) : BeschaeftigungsvermutungLageArt5 :=
       { verfahrensart := v
-        nationaleErstreckungArt5Abs3UAbs2 := opt
         betrachteterZeitraumDatum := 20261202
         tatsachenSteuerungUndKontrolle := some true
         widerlegungDurchPlattform := .nichtWiderlegtOderNonLiquet }
+    let mk (v : VerfahrensartArt5Abs3) (opt : Option Bool) : BeschaeftigungsvermutungLageArt5 :=
+      { mkDefault v with nationaleErstreckungArt5Abs3UAbs2 := opt }
+    let ohneTatsachen : BeschaeftigungsvermutungLageArt5 :=
+      { verfahrensart := .arbeitsOderAllgemeinesStatusverfahren
+        betrachteterZeitraumDatum := 20261202
+        tatsachenSteuerungUndKontrolle := none }
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mkDefault .steuerverfahren) = .offen ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mkDefault .strafverfahren) = .offen ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mkDefault .sozialversicherungsverfahren) = .offen ∧
     arbeitsverhaeltnisNachVermutungArt5 (mk .arbeitsOderAllgemeinesStatusverfahren (some false)) = .ja ∧
-    vermutungAnwendbarArt5 (mk .steuerverfahren (some false)) = .nein ∧
-    vermutungAnwendbarArt5 (mk .strafverfahren (some false)) = .nein ∧
-    vermutungAnwendbarArt5 (mk .sozialversicherungsverfahren (some false)) = .nein ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mk .steuerverfahren (some false)) = .nein ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mk .strafverfahren (some false)) = .nein ∧
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 (mk .sozialversicherungsverfahren (some false)) = .nein ∧
     arbeitsverhaeltnisNachVermutungArt5 (mk .sozialversicherungsverfahren (some false)) = .offen ∧
     arbeitsverhaeltnisNachVermutungArt5 (mk .sozialversicherungsverfahren (some true)) = .ja ∧
-    vermutungAnwendbarArt5 (mk .steuerverfahren none) = .offen := by
+    vermutungZeitlichUndVerfahrensrechtlichAnwendbarArt5 ohneTatsachen = .ja ∧
+    arbeitsverhaeltnisNachVermutungArt5 ohneTatsachen = .offen := by
   decide
 
 /-- Art. 5 Abs. 1 Satz 2 (Widerlegung und Beweislastumkehr): Gelingt der Plattform der Gegenbeweis,

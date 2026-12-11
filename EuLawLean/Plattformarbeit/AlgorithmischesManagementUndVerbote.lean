@@ -39,16 +39,13 @@ Modelliert:
     Vertreter (Abs. 1 Satz 2) sowie zur Bereitstellung der DSFA an Arbeitnehmervertreter (Abs. 2;
     via Art. 15 auch an Vertreter von Selbstständigen bzgl. Datenschutz).
 * **Art. 9 (Transparenz und erweitertes Recht auf Datenübertragbarkeit):**
-  - Informationspflichten zu automatisierten Beobachtungssystemen (Abs. 1 Buchst. a Ziff. i–iv),
-    automatisierten Entscheidungssystemen (Buchst. b Ziff. i–iv) und sonstigen automatisierten
-    Entscheidungen (Buchst. c) in schriftlicher/elektronischer, klarer und einfacher Sprache
-    (Abs. 2) zu den Zeitpunkten der Abs. 3–5 (spätestens am ersten Arbeitstag, vor Änderungen,
-    jederzeit auf Anfrage, vor Anwendung an Vertreter, vor Beginn des Einstellungs- oder
-    Auswahlverfahrens an Bewerber);
-  - **Art. 9 Abs. 6 (Erweiterte Datenübertragbarkeit):** erfasst auch durch die Arbeitsleistung
-    generierte personenbezogene Daten **einschließlich Bewertungen und Beurteilungen**, mit
-    unentgeltlichen Instrumenten und Recht auf Direktübermittlung an Dritte (unbeschadet der Rechte
-    des Dienstleistungsempfängers nach der DSGVO).
+  - Wörtliche Zitate und Adressatenkatalog zu Art. 9 Abs. 1–5 (Informationspflichten zu
+    automatisierten Beobachtungs- und Entscheidungssystemen);
+  - **Art. 9 Abs. 6 (Erweiterte Datenübertragbarkeit):** formalisiert mit getrennten Prüfungen für
+    den allgemeinen Portabilitätsanspruch (`portabilitaetAnspruchArt9Abs6`, einschl. durch die
+    Arbeitsleistung generierter Bewertungen und Beurteilungen, mit offenem Default `none` für
+    Empfängerrechte nach der DSGVO) und die Pflicht zur Direktübermittlung an Dritte auf Verlangen
+    (`direktuebermittlungPflichtArt9Abs6`).
 * **Art. 10 (Menschliche Aufsicht, Zweijahresbewertung und Verbot vollautomatisierter
   Kontobeendigung):**
   - Regelmäßige, **jedenfalls alle zwei Jahre** (`≤ 24` Monate) erfolgende Bewertung unter
@@ -62,32 +59,40 @@ Modelliert:
   - **Art. 10 Abs. 5 (Absoluter Mensch-Vorbehalt):** Jedwede Entscheidung über Beschränkung,
     Aussetzung oder Beendigung des Vertragsverhältnisses oder des Kontos (oder mit gleichwertigen
     nachteiligen Auswirkungen) **muss von einem Menschen getroffen werden** — ohne P2B-Ausnahme!
-* **Art. 11 (Menschliche Überprüfung, 2-Wochen-Fristen und P2B-Ausschluss):**
-  - Recht auf unverzügliche Erklärung und benannte Kontaktperson (Abs. 1 UAbs. 1); schriftliche
-    Begründung spätestens am Tag des Wirksamwerdens bei schwerwiegenden Entscheidungen (Abs. 1
-    UAbs. 2);
-  - Überprüfungsersuchen und begründete schriftliche/elektronische Antwort innerhalb von **zwei
-    Wochen (`14` Kalendertage)** nach Eingang des Ersuchens (Abs. 2);
-  - Berichtigung bei Rechtsverstoß innerhalb von zwei Wochen (Abs. 3) mit expliziter
-    **Auslegungslesart `LesartArt11Abs3Fristbeginn`** zum Fristbeginn („nach Annahme der
-    Entscheidung“ — Ausgangsentscheidung Abs. 1 vs. Überprüfungsentscheidung Abs. 2) sowie
-    subsidiärer Entschädigung sowie Systemänderung oder -einstellung;
+* **Art. 11 (Menschliche Überprüfung, getrennte Frist- und Gesamtprüfung, P2B-Ausschluss):**
+  - Äußerste Fristprüfungen (`antwortFristEingehaltenArt11Abs2`,
+    `berichtigungsAeussersteFristArt11Abs3`) strikt getrennt von der materiellen Gesamtprüfung
+    (`ueberpruefungKonformArt11`), die zusätzlich unverzügliche verständliche Erklärung und
+    qualifizierte Kontaktperson (Abs. 1), schriftliche Begründung (Abs. 1 UAbs. 2), hinreichend
+    begründete schriftliche/elektronische Antwort bei gestelltem Ersuchen (Abs. 2) sowie
+    rechtswidrige Ausgangsentscheidung, Berichtigung/Entschädigung und Vermeidungsmaßnahmen
+    (Abs. 3) prüft;
+  - Zeitachse relativ zur Ausgangsentscheidung (bildet auch Fälle ohne Überprüfungsersuchen oder
+    mit Berichtigung vor Antwort korrekt ab);
+  - Explizite **Auslegungslesart `LesartArt11Abs3Fristbeginn`** zum Fristbeginn („nach Annahme der
+    Entscheidung“ — Ausgangsentscheidung Abs. 1 vs. Überprüfungs- oder Feststellungsentscheidung);
   - **Art. 11 Abs. 5 (P2B-Ausschluss):** Vollständige Nichtanwendbarkeit des gesamten Art. 11 für
     Plattformarbeit leistende Personen, die zugleich „gewerbliche Nutzer“ i. S. d. Art. 2 Nr. 1
     VO (EU) 2019/1150 sind.
 * **Art. 12–15 (Sicherheit und Gesundheitsschutz, Unterrichtung/Anhörung mit 250er-Schwelle und
   Selbstständigen-Vertreter):**
-  - Arbeitsschutzpflichten (Risikobewertung für Arbeitsunfälle, psychosoziale und ergonomische
-    Risiken, Verbot übermäßigen Drucks, Prävention gegen Gewalt und Belästigung einschl.
-    Meldekanälen) ausschließlich für Plattformbeschäftigte (Art. 12);
-  - Unterrichtung und Anhörung der Arbeitnehmervertreter nach RL 2002/14/EG sowie
-    Sachverständigenunterstützung mit **250-Arbeitnehmer-Schwelle** für die verpflichtende
+  - Arbeitsschutzpflichten nach Art. 12 Abs. 1, 3 und 5 ausschließlich für Plattformbeschäftigte
+    (Art. 12 Abs. 2 als Zitat/Verweis auf RL 89/391/EWG);
+  - Sachverständigenunterstützung mit **250-Arbeitnehmer-Schwelle** für die verpflichtende
     Kostentragung durch die Plattform (`> 250` Arbeitnehmer im betreffenden Mitgliedstaat, Art. 13
-    Abs. 3 Satz 2);
+    Abs. 3 Satz 2; Art. 13 Abs. 1–2 als Zitat/Verweis auf RL 2002/14/EG);
   - Direkte Unterrichtung der Plattformbeschäftigten mangels Vertretern (Art. 14);
   - Begrenzte Rechte der Vertreter von Nicht-Plattformbeschäftigten abschließend auf Art. 8 Abs. 2,
-    Art. 9 Abs. 1 und 4, Art. 10 Abs. 4 sowie Art. 11 Abs. 2 — beschränkt auf den Schutz
-    personenbezogener Daten (Art. 15).
+    Art. 9 Abs. 1 und 4, Art. 10 Abs. 4 sowie Art. 11 Abs. 2 (unter Respektierung des
+    P2B-Ausschlusses nach Art. 11 Abs. 5!) — beschränkt auf den Schutz personenbezogener Daten
+    (Art. 15).
+
+Modellabdeckung:
+* **Mit Entscheidungsfunktionen und Beweisen formalisiert:** Art. 7 Abs. 1–3, Art. 8 Abs. 1–2,
+  Art. 9 Abs. 6 (Portabilität & Direktübermittlung), Art. 10 Abs. 1–2 und 5, Art. 11 Abs. 1–3 und 5,
+  Art. 12 Abs. 1, 3 und 5, Art. 13 Abs. 3 Satz 2, Art. 14, Art. 15.
+* **Überwiegend als wörtliches Zitat, Typ oder Teilregel abgebildet:** Art. 9 Abs. 1–5,
+  Art. 10 Abs. 3–4, Art. 11 Abs. 4, Art. 12 Abs. 2 und 4, Art. 13 Abs. 1–2.
 
 Lesarten:
 * `LesartArt10Abs2SchutzAufsichtspersonen`: `.deWortlautSollten` (DE: „Sie sollten vor Entlassung
@@ -519,20 +524,33 @@ structure PortabilitaetLageArt9Abs6 where
       oder Entscheidungssysteme generiert (einschließlich Bewertungen und Beurteilungen)? -/
   durchPlattformarbeitGeneriert : Bool
   /-- Werden Rechte des Dienstleistungsempfängers nach der DSGVO beeinträchtigt (Art. 9 Abs. 6
-      UAbs. 1 a. E.)? -/
-  beeintraechtigtRechteDienstleistungsempfaenger : Option Bool := some false
+      UAbs. 1 a. E.)? Default `none` (ungeklärt → `.offen`; niemals stillschweigend positiv
+      vorausgesetzt!). -/
+  beeintraechtigtRechteDienstleistungsempfaenger : Option Bool := none
   /-- Verlangt die Person direkte Übermittlung an einen Dritten (Art. 9 Abs. 6 UAbs. 2 Satz 2)? -/
   direktuebermittlungAnDrittenVerlangt : Bool := false
 deriving DecidableEq, Repr
 
-/-- Art. 9 Abs. 6: Besteht der Anspruch auf (unentgeltliche) Übertragbarkeit — einschließlich
-    durch die Plattformarbeit generierter Bewertungen und Beurteilungen?
+/-- Art. 9 Abs. 6 UAbs. 1 & UAbs. 2 Satz 1: Besteht der allgemeine Anspruch auf (unentgeltliche)
+    Übertragbarkeit — einschließlich durch die Plattformarbeit generierter Bewertungen und
+    Beurteilungen?
     Anders als Art. 20 Abs. 1 DSGVO ist weder erforderlich, dass die Daten von der betroffenen
     Person selbst bereitgestellt wurden, noch dass die Verarbeitung auf Einwilligung/Vertrag
-    beruht. -/
+    beruht. Die gesonderte Pflicht zur Direktübermittlung an einen Dritten auf Verlangen prüft
+    `direktuebermittlungPflichtArt9Abs6`. -/
 def portabilitaetAnspruchArt9Abs6 (p : PortabilitaetLageArt9Abs6) : Ergebnis :=
   if !p.durchPlattformarbeitGeneriert then .nein
   else ergebnisNicht (vonOption p.beeintraechtigtRechteDienstleistungsempfaenger)
+
+/-- Art. 9 Abs. 6 UAbs. 2 Satz 2: Besteht die Pflicht der digitalen Arbeitsplattform zur
+    **Direktübermittlung** der übertragbaren personenbezogenen Daten an einen Dritten?
+    Greift nur, wenn (1) die Person die Direktübermittlung verlangt (`direktuebermittlungAnDrittenVerlangt = true`)
+    und (2) das zugrunde liegende Portabilitätsrecht nach Art. 9 Abs. 6 UAbs. 1 besteht (bleibt
+    insbesondere `.offen`, wenn die Auswirkungen auf Rechte des Dienstleistungsempfängers nach der
+    DSGVO ungeklärt sind). -/
+def direktuebermittlungPflichtArt9Abs6 (p : PortabilitaetLageArt9Abs6) : Ergebnis :=
+  if !p.direktuebermittlungAnDrittenVerlangt then .nein
+  else portabilitaetAnspruchArt9Abs6 p
 
 /-! ## Menschliche Aufsicht (Art. 10) und menschliche Überprüfung (Art. 11) -/
 
@@ -629,12 +647,23 @@ inductive LesartArt11Abs3Fristbeginn where
   | abUeberpruefungsOderFeststellungsentscheidung
 deriving DecidableEq, Repr
 
-/-- Sachverhalt einer menschlichen Überprüfung nach **Art. 11 Abs. 1–5**. -/
+/-- Sachverhalt einer menschlichen Überprüfung nach **Art. 11 Abs. 1–5**.
+    Alle Tagesangaben für Ersuchen, Feststellung und Berichtigung beziehen sich einheitlich auf den
+    Tag der Annahme der Ausgangsentscheidung (Tag `0`). Dadurch lassen sich sowohl Fälle ohne
+    Überprüfungsersuchen als auch Berichtigungen vor Erteilung einer Antwort nach Abs. 2 exakt
+    abbilden, ohne Dauern blind aufzuaddieren. Sämtliche materiellen und Wertungsvoraussetzungen
+    tragen den ehrlichen Default `none` (→ `.offen`). -/
 structure UeberpruefungsLageArt11 where
   /-- Art. 11 Abs. 5: Ist die Plattformarbeit leistende Person zugleich „gewerblicher Nutzer“
       i. S. d. Art. 2 Nr. 1 der P2B-VO (EU) 2019/1150? (Falls `true`, gilt der gesamte Art. 11
       NICHT!) -/
   istGewerblicherNutzerP2B : Bool := false
+  /-- Art. 11 Abs. 1 Sätze 1–2: Wurde unverzüglich eine transparente und verständliche Erklärung
+      in klarer und einfacher Sprache bereitgestellt? -/
+  erklaerungUnverzueglichVerstaendlich : Option Bool := none
+  /-- Art. 11 Abs. 1 Sätze 3–4: Wurde Zugang zu einer benannten Kontaktperson mit der
+      erforderlichen Kompetenz, Schulung und Befugnis gewährt? -/
+  qualifizierteKontaktpersonZugaenglich : Option Bool := none
   /-- Handelt es sich um eine schwerwiegende Entscheidung nach Art. 11 Abs. 1 UAbs. 2
       (Kontobeschränkung, -aussetzung oder -beendigung, Zahlungsverweigerung, vertraglicher Status,
       zentrale Vertragsaspekte)? -/
@@ -642,21 +671,36 @@ structure UeberpruefungsLageArt11 where
   /-- Tage nach Wirksamwerden bis zur schriftlichen Begründung (Art. 11 Abs. 1 UAbs. 2 verlangt
       spätestens am Tag des Wirksamwerdens, also `0` Tage Verzug). -/
   begruendungVerzugTage : Nat := 0
-  /-- Tag nach Annahme der Ausgangsentscheidung, an dem das Überprüfungsersuchen eingeht. -/
-  ersuchenAmTagNachAusgangsentscheidung : Nat := 0
-  /-- Kalendertage vom Eingang des Ersuchens bis zur schriftlichen/elektronischen Antwort
-      (Art. 11 Abs. 2: höchstens `14` Tage). -/
-  antwortTageNachErsuchen : Nat := 7
-  /-- Liegt ein Rechtsverstoß der Entscheidung vor (Art. 11 Abs. 3 Satz 1)? -/
-  entscheidungVerstoesstGegenRechte : Bool := false
-  /-- Ist eine Berichtigung möglich (Art. 11 Abs. 3 Satz 2)? -/
-  berichtigungMoeglich : Bool := true
-  /-- Kalendertage von der Überprüfungsentscheidung bis zur tatsächlichen Berichtigung. -/
-  berichtigungTageNachUeberpruefung : Nat := 0
-  /-- Wurde bei Unmöglichkeit der Berichtigung angemessene Entschädigung angeboten (Abs. 3 Satz 2)? -/
-  angemesseneEntschaedigungAngeboten : Bool := false
-  /-- Wurden Vorkehrungen zur künftigen Vermeidung getroffen (Abs. 3 Satz 3)? -/
-  vermeidungsmassnahmenEingeleitet : Bool := true
+  /-- Art. 11 Abs. 1 UAbs. 2: Wurde tatsächlich eine schriftliche Begründung übermittelt? -/
+  schriftlicheBegruendungErteilt : Option Bool := none
+  /-- Art. 11 Abs. 2: Tag nach Annahme der Ausgangsentscheidung, an dem ein Überprüfungsersuchen
+      eingegangen ist (`none` = es wurde kein Überprüfungsersuchen gestellt). -/
+  ersuchenEingangTag : Option Nat := none
+  /-- Art. 11 Abs. 2: Kalendertage vom Eingang des Ersuchens bis zur Antwort (`none` = noch keine
+      Antwort übermittelt; äußerste Frist höchstens `14` Tage). -/
+  antwortTageNachErsuchen : Option Nat := none
+  /-- Art. 11 Abs. 2 Satz 2: Handelt es sich um eine unverzügliche, hinreichend genaue und
+      angemessen begründete Antwort in einem schriftlichen/elektronischen Dokument? -/
+  antwortHinreichendBegruendetSchriftlich : Option Bool := none
+  /-- Art. 11 Abs. 3 Satz 1: Verstößt die in Absatz 1 genannte Ausgangsentscheidung gegen die
+      Rechte der Plattformarbeit leistenden Person? -/
+  ausgangsentscheidungVerstoesstGegenRechte : Option Bool := none
+  /-- Optionaler Tag nach Annahme der Ausgangsentscheidung, an dem der Rechtsverstoß (z. B. ohne
+      oder vor einer Antwort nach Abs. 2) festgestellt wurde; bei `none` wird für die teleologische
+      Lesart der Tag der Überprüfungsantwort (`ersuchenEingangTag + antwortTageNachErsuchen`)
+      herangezogen. -/
+  feststellungAmTagNachAusgangsentscheidung : Option Nat := none
+  /-- Art. 11 Abs. 3 Satz 2: Ist eine Berichtigung der rechtswidrigen Ausgangsentscheidung möglich? -/
+  berichtigungMoeglich : Option Bool := none
+  /-- Art. 11 Abs. 3 Satz 1: Tatsächlicher Tag nach Annahme der Ausgangsentscheidung, an dem die
+      Berichtigung vorgenommen wurde (`none` = keine Berichtigung erfolgt). -/
+  berichtigungAmTagNachAusgangsentscheidung : Option Nat := none
+  /-- Art. 11 Abs. 3 Satz 2: Wurde bei Unmöglichkeit der Berichtigung angemessene Entschädigung
+      für den entstandenen Schaden angeboten? -/
+  angemesseneEntschaedigungAngeboten : Option Bool := none
+  /-- Art. 11 Abs. 3 Satz 3: Wurden die erforderlichen Schritte zur künftigen Vermeidung
+      (gegebenenfalls Systemänderung oder -einstellung) eingeleitet? -/
+  vermeidungsmassnahmenEingeleitet : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Gilt Art. 11 überhaupt für die betroffene Person (Ausschluss nach **Art. 11 Abs. 5** für
@@ -664,45 +708,102 @@ deriving DecidableEq, Repr
 def art11Anwendbar (istGewerblicherNutzerP2B : Bool) : Ergebnis :=
   vonBool (!istGewerblicherNutzerP2B)
 
-/-- Hält die digitale Arbeitsplattform die 2-Wochen-Antwortfrist des **Art. 11 Abs. 2** ein
-    (`≤ 14` Kalendertage ab Eingang des Ersuchens)? -/
+/-- **Reine äußerste Fristprüfung zu Art. 11 Abs. 2:** Hält die Antwortdauer (`tageBisAntwort`)
+    die zweiwöchige Höchstfrist (`≤ 14` Kalendertage ab Eingang des Ersuchens) ein?
+    Prüft **nur** die äußerste 14-Tage-Grenze — nicht Unverzüglichkeit, Schriftform oder
+    inhaltliche Begründung (dafür siehe `ueberpruefungKonformArt11`). -/
 def antwortFristEingehaltenArt11Abs2 (tageBisAntwort : Nat) : Bool :=
   decide (tageBisAntwort ≤ ueberpruefungsFristTageArt11Abs2)
 
-/-- Hält die Berichtigung die 2-Wochen-Frist des **Art. 11 Abs. 3 Satz 1** unter der gewählten
-    `LesartArt11Abs3Fristbeginn` ein?
-    * Unter `.abAusgangsentscheidungAbs1` zählt die Gesamtspanne ab Annahme der Ausgangsentscheidung
-      (`ersuchenAmTagNachAusgangsentscheidung + antwortTageNachErsuchen +
-      berichtigungTageNachUeberpruefung ≤ 14`).
-    * Unter `.abUeberpruefungsOderFeststellungsentscheidung` zählen nur die Tage ab der
-      Überprüfungsentscheidung (`berichtigungTageNachUeberpruefung ≤ 14`). -/
-def berichtigungsFristEingehaltenArt11Abs3
-    (l : LesartArt11Abs3Fristbeginn)
-    (u : UeberpruefungsLageArt11) : Bool :=
-  match l with
-  | .abAusgangsentscheidungAbs1 =>
-    decide (u.ersuchenAmTagNachAusgangsentscheidung + u.antwortTageNachErsuchen +
-      u.berichtigungTageNachUeberpruefung ≤ berichtigungsFristTageArt11Abs3)
-  | .abUeberpruefungsOderFeststellungsentscheidung =>
-    decide (u.berichtigungTageNachUeberpruefung ≤ berichtigungsFristTageArt11Abs3)
+/-- Ermittelt den maßgeblichen Referenztag (relativ zur Ausgangsentscheidung = Tag `0`) für die
+    teleologische Fristlesart nach Art. 11 Abs. 3 Satz 1: vorrangig ein ausdrücklicher
+    Feststellungstag, sonst der Tag der Überprüfungsantwort nach Abs. 2
+    (`ersuchenEingangTag + antwortTageNachErsuchen`). -/
+def feststellungsTagArt11 (u : UeberpruefungsLageArt11) : Option Nat :=
+  match u.feststellungAmTagNachAusgangsentscheidung with
+  | some tF => some tF
+  | none =>
+    match u.ersuchenEingangTag, u.antwortTageNachErsuchen with
+    | some tE, some dA => some (tE + dA)
+    | _, _ => none
 
-/-- Gesamtprüfung der Einhaltung von **Art. 11 Abs. 1–3 und 5** (soweit objektiv-fristbezogen
-    bestimmbar; Wertungsbegriffe wie „unverzüglich“ oder „angemessene Entschädigung“ bleiben
-    vorgelagert bzw. als Parameter übergeben). -/
+/-- **Reine äußerste Fristprüfung zu Art. 11 Abs. 3 Satz 1:** Hält der tatsächliche
+    Berichtigungstag (`berichtigungAmTagNachAusgangsentscheidung`) die 2-Wochen-Höchstfrist unter
+    der gewählten `LesartArt11Abs3Fristbeginn` ein (vorausgesetzt, eine Berichtigungspflicht
+    besteht)?
+    * Unter `.abAusgangsentscheidungAbs1` zählt allein der Abstand zur Ausgangsentscheidung
+      (`tB ≤ 14`) — auch wenn kein Überprüfungsersuchen vorlag oder die Berichtigung vor der
+      Antwort nach Abs. 2 erfolgte.
+    * Unter `.abUeberpruefungsOderFeststellungsentscheidung` gilt `tB ≤ tRef + 14` relativ zum
+      Referenztag `feststellungsTagArt11 u` (ist kein Referenztag bekannt, genügt `tB ≤ 14` für
+      `.ja`, da `tB ≤ 14 ≤ tRef + 14` für jedes `tRef`, ansonsten `.offen`).
+    * Erfolgte keine Berichtigung (`none`), liefert die Fristprüfung `.nein`.
+    Prüft **nur** die äußerste 14-Tage-Grenze (nicht Rechtswidrigkeit, Unverzüglichkeit oder
+    Vermeidungsmaßnahmen; dafür siehe `ueberpruefungKonformArt11`). -/
+def berichtigungsAeussersteFristArt11Abs3
+    (l : LesartArt11Abs3Fristbeginn)
+    (u : UeberpruefungsLageArt11) : Ergebnis :=
+  match u.berichtigungAmTagNachAusgangsentscheidung with
+  | none => .nein
+  | some tB =>
+    match l with
+    | .abAusgangsentscheidungAbs1 =>
+      vonBool (decide (tB ≤ berichtigungsFristTageArt11Abs3))
+    | .abUeberpruefungsOderFeststellungsentscheidung =>
+      match feststellungsTagArt11 u with
+      | some tRef => vonBool (decide (tB ≤ tRef + berichtigungsFristTageArt11Abs3))
+      | none => if tB ≤ berichtigungsFristTageArt11Abs3 then .ja else .offen
+
+/-- **Materielle Gesamtprüfung der Einhaltung von Art. 11 Abs. 1–3 und 5:**
+    Getrennt von den reinen äußersten Fristprüfungen prüft diese Funktion kumulativ:
+    1. **Abs. 5:** Anwendbarkeit (bei `istGewerblicherNutzerP2B = true` ist Art. 11 unanwendbar →
+       `.nein`).
+    2. **Abs. 1:** Unverzügliche verständliche Erklärung, Zugang zu einer **qualifizierten
+       Kontaktperson** (Kompetenz, Schulung, Befugnis) sowie bei schwerwiegenden Entscheidungen
+       fristgerechte (`begruendungVerzugTage == 0`) schriftliche Begründung.
+    3. **Abs. 2 (nur sofern ein Überprüfungsersuchen eingegangen ist):** Einhaltung der äußersten
+       14-Tage-Antwortfrist **und** hinreichend genaue, angemessen begründete schriftliche bzw.
+       elektronische Antwort. Liegt kein Ersuchen vor (`ersuchenEingangTag = none`), löst Abs. 2
+       keine Antwortpflicht aus.
+    4. **Abs. 3 (geknüpft an die Rechtswidrigkeit der Ausgangsentscheidung):** Verstößt die
+       Ausgangsentscheidung gegen Rechte (`some true`), sind die äußerste Berichtigungsfrist nach
+       gewählter Lesart (oder bei Unmöglichkeit angemessene Entschädigung) **und**
+       Vermeidungsmaßnahmen (Abs. 3 Satz 3) erforderlich; bei `some false` greift Abs. 3 nicht;
+       bei `none` bleibt die Gesamtprüfung `.offen`. -/
 def ueberpruefungKonformArt11
     (l : LesartArt11Abs3Fristbeginn)
     (u : UeberpruefungsLageArt11) : Ergebnis :=
   if u.istGewerblicherNutzerP2B then .nein
   else
-    let begruendungOk := !u.schwerwiegendeEntscheidungAbs1UAbs2 || u.begruendungVerzugTage == 0
-    let antwortOk := antwortFristEingehaltenArt11Abs2 u.antwortTageNachErsuchen
-    let abhilfeOk :=
-      if !u.entscheidungVerstoesstGegenRechte then true
-      else
-        u.vermeidungsmassnahmenEingeleitet &&
-        (if u.berichtigungMoeglich then berichtigungsFristEingehaltenArt11Abs3 l u
-         else u.angemesseneEntschaedigungAngeboten)
-    vonBool (begruendungOk && antwortOk && abhilfeOk)
+    let begruendungOk : Ergebnis :=
+      if !u.schwerwiegendeEntscheidungAbs1UAbs2 then .ja
+      else if u.begruendungVerzugTage > 0 then .nein
+      else vonOption u.schriftlicheBegruendungErteilt
+    let abs1Ok : Ergebnis :=
+      ergebnisUnd (vonOption u.erklaerungUnverzueglichVerstaendlich)
+        (ergebnisUnd (vonOption u.qualifizierteKontaktpersonZugaenglich) begruendungOk)
+    let abs2Ok : Ergebnis :=
+      match u.ersuchenEingangTag with
+      | none => .ja
+      | some _ =>
+        match u.antwortTageNachErsuchen with
+        | none => .nein
+        | some dA =>
+          if !antwortFristEingehaltenArt11Abs2 dA then .nein
+          else vonOption u.antwortHinreichendBegruendetSchriftlich
+    let abs3Ok : Ergebnis :=
+      match u.ausgangsentscheidungVerstoesstGegenRechte with
+      | some false => .ja
+      | none => .offen
+      | some true =>
+        let vermOk := vonOption u.vermeidungsmassnahmenEingeleitet
+        let abhilfeOk : Ergebnis :=
+          match u.berichtigungMoeglich with
+          | some true => berichtigungsAeussersteFristArt11Abs3 l u
+          | some false => vonOption u.angemesseneEntschaedigungAngeboten
+          | none => .offen
+        ergebnisUnd vermOk abhilfeOk
+    ergebnisUnd abs1Ok (ergebnisUnd abs2Ok abs3Ok)
 
 /-! ## Arbeitsschutz (Art. 12), Unterrichtung & Anhörung (Art. 13–14) und Selbstständigen-Vertreter (Art. 15) -/
 
@@ -717,8 +818,9 @@ structure ArbeitsschutzLageArt12 where
   schutzvorkehrungenBewertet : Bool
   /-- Abs. 1 Buchst. c: Geeignete Präventions- und Schutzmaßnahmen eingeführt. -/
   praeventionsMassnahmenEingefuehrt : Bool
-  /-- Abs. 3: Wird übermäßiger Druck ausgeübt oder Sicherheit/Gesundheit gefährdet? -/
-  uebermaessigerDruckOderGesundheitsgefahr : Option Bool := some false
+  /-- Abs. 3: Wird übermäßiger Druck ausgeübt oder Sicherheit/Gesundheit gefährdet? Default `none`
+      (ungeklärt → `.offen`). -/
+  uebermaessigerDruckOderGesundheitsgefahr : Option Bool := none
   /-- Abs. 5: Präventionsmaßnahmen gegen Gewalt und Belästigung einschl. wirksamer Meldekanäle. -/
   gewaltUndBelaestigungMeldekanal : Bool
 deriving DecidableEq, Repr
@@ -791,21 +893,30 @@ deriving DecidableEq, Repr
 
 /-- Art. 15: Dürfen Vertreter von Nicht-Plattformbeschäftigten (Selbstständigen) das jeweilige
     Recht aus Kapitel III ausüben?
-    Nur die vier abschließend genannten Rechte (`Art. 8 Abs. 2`, `Art. 9 Abs. 1 und 4`,
-    `Art. 10 Abs. 4`, `Art. 11 Abs. 2`) — und auch diese nur, soweit sie im Namen von
-    Nicht-Plattformbeschäftigten **in Bezug auf den Schutz ihrer personenbezogenen Daten** handeln. -/
+    * Nur die vier abschließend genannten Rechte (`Art. 8 Abs. 2`, `Art. 9 Abs. 1 und 4`,
+      `Art. 10 Abs. 4`, `Art. 11 Abs. 2`) — und auch diese nur, soweit sie im Namen von
+      Nicht-Plattformbeschäftigten **in Bezug auf den Schutz ihrer personenbezogenen Daten** handeln.
+    * **P2B-Ausschluss bei Art. 11 Abs. 2:** Art. 15 vermittelt das Überprüfungsersuchen nach
+      Art. 11 Abs. 2 nur im Rahmen der Anwendbarkeit des Art. 11 (`art11Anwendbar`); für einen
+      gewerblichen Nutzer i. S. d. Art. 2 Nr. 1 P2B-VO (`istGewerblicherNutzerP2B = some true`) ist
+      Art. 11 Abs. 2 nach Art. 11 Abs. 5 ausgeschlossen (`.nein`), bei ungeklärter P2B-Eigenschaft
+      (`none`) bleibt das Ergebnis ehrlich `.offen`. -/
 def rechtFuerSelbststaendigenVertreterArt15
     (recht : VertreterRechtKapitelIII)
-    (bezugDatenschutzNichtBeschaeftigter : Bool) : Bool :=
-  if !bezugDatenschutzNichtBeschaeftigter then false
+    (bezugDatenschutzNichtBeschaeftigter : Bool)
+    (istGewerblicherNutzerP2B : Option Bool := none) : Ergebnis :=
+  if !bezugDatenschutzNichtBeschaeftigter then .nein
   else
     match recht with
     | .art8Abs2DsfaErhalt
     | .art9Abs1Und4Transparenz
-    | .art10Abs4BewertungInfo
-    | .art11Abs2Ueberpruefungsersuchen => true
+    | .art10Abs4BewertungInfo => .ja
+    | .art11Abs2Ueberpruefungsersuchen =>
+      match istGewerblicherNutzerP2B with
+      | some b => art11Anwendbar b
+      | none => .offen
     | .art12Abs2ArbeitsschutzBeteiligung
-    | .art13UnterrichtungAnhoerungSachverstaendiger => false
+    | .art13UnterrichtungAnhoerungSachverstaendiger => .nein
 
 /-! ## Schwellen-, Grenz- und Struktursätze -/
 
@@ -884,7 +995,30 @@ theorem art10_abs5_vollautomatische_beendigung_immer_unzulassig
     entscheidungZulaessigArt10Abs5 .beendigungVertragOderKonto true st p2b = .ja := by
   simp [entscheidungZulaessigArt10Abs5, erfordertMenschlicheEntscheidungArt10Abs5]
 
-/-- Art. 11 Abs. 2: Beidseitige 2-Wochen-Frist (`14` vs. `15` Kalendertage). -/
+/-- Art. 9 Abs. 6: Offener Datenschutz-Default (`none` → `.offen`) sowie Trennung zwischen
+    allgemeinem Portabilitätsrecht und der Pflicht zur Direktübermittlung an Dritte auf Verlangen. -/
+theorem art9_abs6_portabilitaet_und_direktuebermittlung :
+    let defaultOffen : PortabilitaetLageArt9Abs6 :=
+      { durchPlattformarbeitGeneriert := true }
+    let geklaertOhneDirekt : PortabilitaetLageArt9Abs6 :=
+      { durchPlattformarbeitGeneriert := true
+        beeintraechtigtRechteDienstleistungsempfaenger := some false
+        direktuebermittlungAnDrittenVerlangt := false }
+    let geklaertMitDirekt : PortabilitaetLageArt9Abs6 :=
+      { geklaertOhneDirekt with direktuebermittlungAnDrittenVerlangt := true }
+    let beeintraechtigt : PortabilitaetLageArt9Abs6 :=
+      { geklaertMitDirekt with beeintraechtigtRechteDienstleistungsempfaenger := some true }
+    portabilitaetAnspruchArt9Abs6 defaultOffen = .offen ∧
+    direktuebermittlungPflichtArt9Abs6 { defaultOffen with direktuebermittlungAnDrittenVerlangt := true } = .offen ∧
+    portabilitaetAnspruchArt9Abs6 geklaertOhneDirekt = .ja ∧
+    direktuebermittlungPflichtArt9Abs6 geklaertOhneDirekt = .nein ∧
+    portabilitaetAnspruchArt9Abs6 geklaertMitDirekt = .ja ∧
+    direktuebermittlungPflichtArt9Abs6 geklaertMitDirekt = .ja ∧
+    portabilitaetAnspruchArt9Abs6 beeintraechtigt = .nein ∧
+    direktuebermittlungPflichtArt9Abs6 beeintraechtigt = .nein := by
+  decide
+
+/-- Art. 11 Abs. 2: Beidseitige äußerste 2-Wochen-Antwortfrist (`14` vs. `15` Kalendertage). -/
 theorem art11_abs2_zweiwochenfrist_beidseitig :
     antwortFristEingehaltenArt11Abs2 14 = true ∧
     antwortFristEingehaltenArt11Abs2 15 = false := by
@@ -893,26 +1027,85 @@ theorem art11_abs2_zweiwochenfrist_beidseitig :
 /-- Art. 11 Abs. 3 Satz 1 — **Fristbeginn-Paradoxon („nach Annahme der Entscheidung“):**
     Stellt die Person am Tag `10` nach der Ausgangsentscheidung ein Überprüfungsersuchen und
     antwortet die Plattform fristgerecht innerhalb der 14-Tage-Frist des Art. 11 Abs. 2 am Tag `10`
-    nach Ersuchen (mit sofortiger Berichtigung am selben Tag, also `0` Tage Verzug nach
-    Überprüfung), so ist die Frist des Art. 11 Abs. 3 unter wörtlicher Anknüpfung an die
-    Ausgangsentscheidung (`10 + 10 + 0 = 20 > 14`) bereits abgelaufen (`false`), während sie unter
-    teleologischer Anknüpfung an die Überprüfungsentscheidung (`0 ≤ 14`) gewahrt ist (`true`)! -/
+    nach Ersuchen (also Tag `20` nach der Ausgangsentscheidung) mit sofortiger Berichtigung am
+    selben Tag (`berichtigungAmTagNachAusgangsentscheidung = some 20`), so ist die äußerste Frist
+    des Art. 11 Abs. 3 unter wörtlicher Anknüpfung an die Ausgangsentscheidung (`20 > 14`) bereits
+    abgelaufen (`.nein`), während sie unter teleologischer Anknüpfung an die
+    Überprüfungsentscheidung (`20 ≤ 20 + 14`) gewahrt ist (`.ja`)! -/
 theorem art11_abs3_fristparadoxon_beide_lesarten :
     let fall : UeberpruefungsLageArt11 :=
       { istGewerblicherNutzerP2B := false
+        erklaerungUnverzueglichVerstaendlich := some true
+        qualifizierteKontaktpersonZugaenglich := some true
         schwerwiegendeEntscheidungAbs1UAbs2 := true
         begruendungVerzugTage := 0
-        ersuchenAmTagNachAusgangsentscheidung := 10
-        antwortTageNachErsuchen := 10
-        entscheidungVerstoesstGegenRechte := true
-        berichtigungMoeglich := true
-        berichtigungTageNachUeberpruefung := 0
-        vermeidungsmassnahmenEingeleitet := true }
-    antwortFristEingehaltenArt11Abs2 fall.antwortTageNachErsuchen = true ∧
-    berichtigungsFristEingehaltenArt11Abs3 .abAusgangsentscheidungAbs1 fall = false ∧
-    berichtigungsFristEingehaltenArt11Abs3 .abUeberpruefungsOderFeststellungsentscheidung fall = true ∧
+        schriftlicheBegruendungErteilt := some true
+        ersuchenEingangTag := some 10
+        antwortTageNachErsuchen := some 10
+        antwortHinreichendBegruendetSchriftlich := some true
+        ausgangsentscheidungVerstoesstGegenRechte := some true
+        berichtigungMoeglich := some true
+        berichtigungAmTagNachAusgangsentscheidung := some 20
+        vermeidungsmassnahmenEingeleitet := some true }
+    antwortFristEingehaltenArt11Abs2 10 = true ∧
+    berichtigungsAeussersteFristArt11Abs3 .abAusgangsentscheidungAbs1 fall = .nein ∧
+    berichtigungsAeussersteFristArt11Abs3 .abUeberpruefungsOderFeststellungsentscheidung fall = .ja ∧
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 fall = .nein ∧
     ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung fall = .ja := by
+  decide
+
+/-- Art. 11 Abs. 1–3 — **Trennung von äußerster Frist und materieller Gesamtprüfung sowie
+    Sonderfälle (ohne Ersuchen / Berichtigung vor Antwort):**
+    1. Bloße Fristwerte ohne geklärte Kontaktperson/Begründung liefern ehrlich `.offen` (nicht `.ja`).
+    2. Fehlende qualifizierte Kontaktperson (Abs. 1) oder fristgerechte, aber unbegründete Antwort
+       (Abs. 2) führen jeweils zu `.nein`.
+    3. Eine Berichtigung **ohne Überprüfungsersuchen** am Tag `10` sowie eine Berichtigung **vor der
+       Antwort** (Ersuchen Tag `2`, Antwort nach `10` Tagen = Tag `12`, Berichtigung bereits am
+       Tag `5`) sind unter beiden Lesarten fristwahrend und konform (`.ja`). -/
+theorem art11_materielle_gesamtpruefung_und_sonderfaelle :
+    let nurFristwerte : UeberpruefungsLageArt11 :=
+      { begruendungVerzugTage := 0
+        ersuchenEingangTag := some 0
+        antwortTageNachErsuchen := some 14 }
+    let basisKonform : UeberpruefungsLageArt11 :=
+      { istGewerblicherNutzerP2B := false
+        erklaerungUnverzueglichVerstaendlich := some true
+        qualifizierteKontaktpersonZugaenglich := some true
+        schwerwiegendeEntscheidungAbs1UAbs2 := true
+        begruendungVerzugTage := 0
+        schriftlicheBegruendungErteilt := some true
+        ersuchenEingangTag := some 0
+        antwortTageNachErsuchen := some 14
+        antwortHinreichendBegruendetSchriftlich := some true
+        ausgangsentscheidungVerstoesstGegenRechte := some false }
+    let ohneKontaktperson : UeberpruefungsLageArt11 :=
+      { basisKonform with qualifizierteKontaktpersonZugaenglich := some false }
+    let unbegruendeteAntwort : UeberpruefungsLageArt11 :=
+      { basisKonform with antwortHinreichendBegruendetSchriftlich := some false }
+    let berichtigungOhneErsuchen : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        ersuchenEingangTag := none
+        antwortTageNachErsuchen := none
+        antwortHinreichendBegruendetSchriftlich := none
+        ausgangsentscheidungVerstoesstGegenRechte := some true
+        berichtigungMoeglich := some true
+        berichtigungAmTagNachAusgangsentscheidung := some 10
+        vermeidungsmassnahmenEingeleitet := some true }
+    let berichtigungVorAntwort : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        ersuchenEingangTag := some 2
+        antwortTageNachErsuchen := some 10
+        ausgangsentscheidungVerstoesstGegenRechte := some true
+        berichtigungMoeglich := some true
+        berichtigungAmTagNachAusgangsentscheidung := some 5
+        vermeidungsmassnahmenEingeleitet := some true }
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 nurFristwerte = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 ohneKontaktperson = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 unbegruendeteAntwort = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungOhneErsuchen = .ja ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung berichtigungOhneErsuchen = .ja ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungVorAntwort = .ja ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung berichtigungVorAntwort = .ja := by
   decide
 
 /-- Art. 10 Abs. 5 vs. Art. 11 Abs. 5 (Asymmetrie bei P2B-gewerblichen Nutzern):
@@ -934,16 +1127,27 @@ theorem art13_abs3_schwelle_250_beidseitig :
     plattformTraegtSachverstaendigenkostenArt13Abs3 251 (some true) none = .offen := by
   decide
 
+/-- Art. 15 i. V. m. Art. 11 Abs. 5: Das Vertreterrecht auf Überprüfungsersuchen nach Art. 11 Abs. 2
+    folgt exakt der Anwendbarkeit des Art. 11 (`art11Anwendbar`) und schließt gewerbliche
+    P2B-Nutzer daher konsistent aus (`.nein`). -/
+theorem art15_art11Abs2_respektiert_p2b_ausschluss (istP2B : Bool) :
+    rechtFuerSelbststaendigenVertreterArt15 .art11Abs2Ueberpruefungsersuchen true (some istP2B) =
+    art11Anwendbar istP2B := by
+  rfl
+
 /-- Art. 15: Vertreter von Nicht-Plattformbeschäftigten haben nur die vier Datenschutz-Rechte
-    (Art. 8 Abs. 2, Art. 9 Abs. 1 & 4, Art. 10 Abs. 4, Art. 11 Abs. 2) — niemals Art. 12 oder 13. -/
+    (Art. 8 Abs. 2, Art. 9 Abs. 1 & 4, Art. 10 Abs. 4 sowie Art. 11 Abs. 2 — letzteres nur bei
+    Nicht-P2B-Nutzern), niemals Art. 12 oder 13. -/
 theorem art15_selbststaendigen_vertreter_abgrenzung :
-    rechtFuerSelbststaendigenVertreterArt15 .art8Abs2DsfaErhalt true = true ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art9Abs1Und4Transparenz true = true ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art10Abs4BewertungInfo true = true ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art11Abs2Ueberpruefungsersuchen true = true ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art8Abs2DsfaErhalt false = false ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art12Abs2ArbeitsschutzBeteiligung true = false ∧
-    rechtFuerSelbststaendigenVertreterArt15 .art13UnterrichtungAnhoerungSachverstaendiger true = false := by
+    rechtFuerSelbststaendigenVertreterArt15 .art8Abs2DsfaErhalt true = .ja ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art9Abs1Und4Transparenz true = .ja ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art10Abs4BewertungInfo true = .ja ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art11Abs2Ueberpruefungsersuchen true (some false) = .ja ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art11Abs2Ueberpruefungsersuchen true (some true) = .nein ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art11Abs2Ueberpruefungsersuchen true none = .offen ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art8Abs2DsfaErhalt false = .nein ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art12Abs2ArbeitsschutzBeteiligung true = .nein ∧
+    rechtFuerSelbststaendigenVertreterArt15 .art13UnterrichtungAnhoerungSachverstaendiger true = .nein := by
   decide
 
 end EuLawLean.Plattformarbeit
