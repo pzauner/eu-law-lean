@@ -385,57 +385,92 @@ def kmuVertragsSchutzKonform (k : KmuVertragsSchutzLage) : Ergebnis :=
     if !k.drittueberpruefungDurchgefuehrt then basis
     else ergebnisUnd basis (optionBoolZuErgebnis k.unternehmenTraegtPruefungskosten)
 
-/-- Ultima-Ratio-Rechtsfolge nach Art. 10 Abs. 6 / Art. 11 Abs. 7 im Vorher- und Nachher-Vergleich. -/
-inductive UltimaRatioMassnahme where
-  /-- Keine Aussetzung/Beendigung erforderlich (z. B. primäre Maßnahmen reichen aus oder
-      Aussetzung hätte offensichtlich schwerwiegendere negative Auswirkungen). -/
-  | keineAussetzungOderBeendigung
-  /-- Vorübergehende Aussetzung der Geschäftsbeziehung + kein Ausbau + verstärkter Aktionsplan
-      (einziges Ultima-Ratio-Mittel nach Omnibus I!). -/
-  | aussetzungUndVerstaerkterPlan
-  /-- Beendigung (Kündigung) der Geschäftsbeziehung als letztes Mittel
-      (nur noch in `erstfassung2024` / `stopTheClock2025`; durch `RL (EU) 2026/470` gestrichen!). -/
-  | beendigungAlsLetztesMittel
-  /-- Rechtsfolge hängt von noch offenen Tatsachenwertungen ab. -/
-  | offen
+/-- Differenzierte Ultima-Ratio-Rechtsfolgen nach Art. 10 Abs. 6 / Art. 11 Abs. 7 im
+    Vorher- und Nachher-Vergleich: Jede der vier eigenständigen Teilpflichten
+    (Ausbau- und Neugeschäftsverbot, vorübergehende Aussetzung, verstärkter Aktionsplan,
+    historische Beendigung) wird separat dreiwertig ausgewertet. -/
+structure UltimaRatioErgebnis where
+  /-- Art. 10 Abs. 6 Buchst. a / Art. 11 Abs. 7 Buchst. a (sowie Einleitung a. F.):
+      Verbot neuer Beziehungen und des Ausbaus bestehender Beziehungen.
+      Bleibt auch dann einschlägig, wenn eine Aussetzung mangels Berechtigung oder wegen
+      offensichtlich schwerwiegenderer Folgen ausscheidet! -/
+  ausbauUndNeugeschaeftsVerbot : Ergebnis
+  /-- Art. 10 Abs. 6 Buchst. b / Art. 11 Abs. 7 Buchst. b (Omnibus I) bzw. Buchst. a (a. F.):
+      Pflicht zur vorübergehenden Aussetzung der Geschäftsbeziehung.
+      Setzt eine Berechtigung nach dem maßgebenden Recht und das Fehlen offensichtlich
+      schwerwiegenderer Aussetzungsfolgen voraus (historisch zusätzlich kurzfristige
+      Erfolgsaussicht nach Buchst. a a. F.). -/
+  voruebergehendeAussetzung : Ergebnis
+  /-- Art. 10 Abs. 6 Buchst. c / Art. 11 Abs. 7 Buchst. c (Omnibus I) bzw. Buchst. a (a. F.):
+      Pflicht zur unverzüglichen Annahme und Umsetzung eines verstärkten Aktionsplans.
+      Setzt ausdrücklich eine begründete Erfolgsaussicht voraus (`verstaerkterPlanErfolgsaussicht`). -/
+  verstaerkterAktionsplan : Ergebnis
+  /-- Art. 10 Abs. 6 Buchst. b / Art. 11 Abs. 7 Buchst. b a. F.:
+      Pflicht zur Beendigung (Kündigung) als letztes Mittel bei fehlender Erfolgsaussicht und
+      schwerwiegenden negativen Auswirkungen (unter Omnibus I ersatzlos gestrichen → stets `.nein`!). -/
+  beendigungAlsLetztesMittel : Ergebnis
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung des Ultima-Ratio-Schritts nach Art. 10 Abs. 6 / Art. 11 Abs. 7. -/
+/-- Sachverhalt zur Prüfung des Ultima-Ratio-Schritts nach Art. 10 Abs. 6 / Art. 11 Abs. 7.
+    Alle optionalen Tatsachen- und Wertungsfelder bleiben bei Auslassung ehrlich `none` (→ `.offen`). -/
 structure UltimaRatioLage where
   /-- Konnten die negativen Auswirkungen durch die vorrangigen Maßnahmen nicht verhindert/gemindert
       bzw. abgestellt/minimiert werden? -/
-  vorrangigeMassnahmenErfolglos : Option Bool
-  /-- Handelt es sich um schwere negative Auswirkungen (relevant für historische Beendigungspflicht)? -/
-  schwerwiegendeAuswirkung : Option Bool
-  /-- Ist vernünftigerweise davon auszugehen, dass der verstärkte Aktionsplan erfolgreich sein wird? -/
-  verstaerkterPlanErfolgsaussicht : Option Bool
-  /-- Ist vernünftigerweise davon auszugehen, dass die durch Aussetzung/Beendigung verursachten
-      negativen Auswirkungen *offensichtlich schwerwiegender* wären (Unverhältnismäßigkeitsausnahme)? -/
-  aussetzungOffensichtlichSchwerwiegender : Option Bool
+  vorrangigeMassnahmenErfolglos : Option Bool := none
+  /-- Ist das Unternehmen nach dem für seine Beziehung zu dem betreffenden Geschäftspartner
+      maßgebenden Recht zur Aussetzung (bzw. a. F. Aussetzung/Beendigung) berechtigt? -/
+  nachMassgebendemRechtBerechtigt : Option Bool := none
+  /-- Handelt es sich um schwerwiegende negative Auswirkungen (relevant für historische
+      Beendigungspflicht nach Art. 10 Abs. 6 Buchst. b / Art. 11 Abs. 7 Buchst. b a. F.)? -/
+  schwerwiegendeAuswirkung : Option Bool := none
+  /-- Ist berechtigterweise / nach vernünftigem Ermessen davon auszugehen, dass der verstärkte
+      Aktionsplan (historisch: kurzfristig) erfolgreich sein wird? -/
+  verstaerkterPlanErfolgsaussicht : Option Bool := none
+  /-- Ist vernünftigerweise davon auszugehen, dass die durch Aussetzung (bzw. a. F. Beendigung)
+      verursachten negativen Auswirkungen *offensichtlich schwerwiegender* wären
+      (Unverhältnismäßigkeitsausnahme)? -/
+  aussetzungOffensichtlichSchwerwiegender : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Art. 10 Abs. 6 / Art. 11 Abs. 7: Bestimmt die unionsrechtlich gebotene Ultima-Ratio-Stufe.
-    * **Omnibus-I-Wandel:** In `02024L1760-20260318` wurde die **Beendigungspflicht ersatzlos
-      gestrichen** — es gibt ausschließlich die **Aussetzung** (plus Verzicht auf neue/erweiterte
-      Beziehungen und verstärkter Aktionsplan), und zwar vorbehaltlich der Gegenausnahme bei
-      offensichtlich schwerwiegenderen Folgen der Aussetzung! -/
-def bestimmeUltimaRatio (f : CsdddFassung) (u : UltimaRatioLage) : UltimaRatioMassnahme :=
-  match u.vorrangigeMassnahmenErfolglos with
-  | some false => .keineAussetzungOderBeendigung
-  | none => .offen
-  | some true =>
-    match u.aussetzungOffensichtlichSchwerwiegender with
-    | some true => .keineAussetzungOderBeendigung
-    | none => .offen
-    | some false =>
-      match f with
-      | .omnibusI2026 => .aussetzungUndVerstaerkterPlan
-      | .erstfassung2024 | .stopTheClock2025 =>
-        match u.verstaerkterPlanErfolgsaussicht, u.schwerwiegendeAuswirkung with
-        | some false, some true => .beendigungAlsLetztesMittel
-        | some true, _ => .aussetzungUndVerstaerkterPlan
-        | some false, some false => .aussetzungUndVerstaerkterPlan
-        | _, _ => .offen
+/-- Art. 10 Abs. 6 / Art. 11 Abs. 7: Bestimmt die unionsrechtlich gebotenen Ultima-Ratio-Pflichten
+    differenziert nach Ausbauverbot, Aussetzung, verstärktem Aktionsplan und (historischer) Beendigung.
+    * **Ausbau- und Neugeschäftsverbot:** gilt in allen Fassungen bei erfolglosen Vormaßnahmen — auch
+      dann, wenn die Aussetzungsausnahme wegen offensichtlich schwerwiegenderer Folgen greift!
+    * **Aussetzung:** verlangt Berechtigung nach dem auf die Geschäftsbeziehung maßgebenden Recht
+      und Nichtvorliegen der Unverhältnismäßigkeitsausnahme (historisch zudem kurzfristige
+      Erfolgsaussicht im Rahmen von Buchst. a a. F.).
+    * **Verstärkter Aktionsplan:** verlangt begründete Erfolgsaussicht (`verstaerkterPlanErfolgsaussicht`;
+      bei `some false` stets `.nein`!).
+    * **Beendigung:** unter Omnibus I (`02024L1760-20260318`) ersatzlos gestrichen (`.nein`);
+      historisch nur bei fehlender Erfolgsaussicht, schwerwiegender Auswirkung, Berechtigung und
+      fehlender Unverhältnismäßigkeit (bei geringer Schwere und fehlender Erfolgsaussicht sind
+      weder verstärkter Plan noch Aussetzung noch Beendigung geboten!). -/
+def bestimmeUltimaRatio (f : CsdddFassung) (u : UltimaRatioLage) : UltimaRatioErgebnis :=
+  let erfolglos := optionBoolZuErgebnis u.vorrangigeMassnahmenErfolglos
+  let berechtigt := optionBoolZuErgebnis u.nachMassgebendemRechtBerechtigt
+  let schwer := optionBoolZuErgebnis u.schwerwiegendeAuswirkung
+  let erfolgsaussicht := optionBoolZuErgebnis u.verstaerkterPlanErfolgsaussicht
+  let keineErfolgsaussicht := optionBoolNichtZuErgebnis u.verstaerkterPlanErfolgsaussicht
+  let nichtUnverhaeltnismaessig := optionBoolNichtZuErgebnis u.aussetzungOffensichtlichSchwerwiegender
+  match f with
+  | .omnibusI2026 =>
+    { ausbauUndNeugeschaeftsVerbot := erfolglos
+      voruebergehendeAussetzung :=
+        ergebnisUnd erfolglos (ergebnisUnd berechtigt nichtUnverhaeltnismaessig)
+      verstaerkterAktionsplan :=
+        ergebnisUnd erfolglos erfolgsaussicht
+      beendigungAlsLetztesMittel := .nein }
+  | .erstfassung2024 | .stopTheClock2025 =>
+    { ausbauUndNeugeschaeftsVerbot := erfolglos
+      voruebergehendeAussetzung :=
+        ergebnisUnd erfolglos
+          (ergebnisUnd berechtigt (ergebnisUnd erfolgsaussicht nichtUnverhaeltnismaessig))
+      verstaerkterAktionsplan :=
+        ergebnisUnd erfolglos (ergebnisUnd berechtigt erfolgsaussicht)
+      beendigungAlsLetztesMittel :=
+        ergebnisUnd erfolglos
+          (ergebnisUnd berechtigt
+            (ergebnisUnd keineErfolgsaussicht (ergebnisUnd schwer nichtUnverhaeltnismaessig))) }
 
 /-- Art. 10 Abs. 6 UAbs. 2 / Art. 11 Abs. 7 UAbs. 2 (Omnibus I Safe Harbour): Schließt die bloße
     Fortführung der Zusammenarbeit Sanktionen nach Art. 27 und Haftung nach Art. 29 aus, solange
@@ -556,14 +591,21 @@ inductive LesartArt27Sanktionsart where
   | deWortlautNurBeugeZwangsgeld
 deriving DecidableEq, Repr
 
-/-- Art. 27 Abs. 4 (exakte Ganzzahl-Prozentrechnung ohne Rundungsfehler!):
+/-- Art. 27 Abs. 4 (exakte Ganzzahl-Prozentrechnung innerhalb der vollen EUR-Domäne `Nat`):
     Prüft, ob eine gesetzliche nationale Sanktionsobergrenze (`nationaleObergrenzeEur`) bei gegebenem
     maßgeblichem weltweitem Nettoumsatz (`weltweiterNettoumsatzEur`, ggf. konsolidiert bei
     obersten Muttergesellschaften) der jeweiligen CSDDD-Fassung entspricht:
     * `erstfassung2024` / `stopTheClock2025`: **Untergrenze für das Höchstmaß** `≥ 5 %`
       (`100 * nationaleObergrenzeEur ≥ 5 * weltweiterNettoumsatzEur`).
     * `omnibusI2026`: **einheitlich festgelegte Obergrenze** `= 3 %`
-      (`100 * nationaleObergrenzeEur = 3 * weltweiterNettoumsatzEur`). -/
+      (`100 * nationaleObergrenzeEur = 3 * weltweiterNettoumsatzEur`).
+
+    **Auswirkung der ganzzahligen Eingabedomäne (`Nat`, volle EUR):** Innerhalb voller EUR ist die
+    Prozentarithmetik exakt und rundungsfrei. Bei Umsätzen, die nicht durch `100` teilbar sind
+    (z. B. `1 500 000 001 EUR` mit einer exakten `3-%`-Grenze von `45 000 000,03 EUR`), lässt sich
+    der Cent-Betrag nicht als ganzzahliger EUR-Wert darstellen, sodass die Gleichheitsprüfung
+    `100 * obergrenze = 3 * umsatz` für jeden ganzzahligen EUR-Wert `false` ergibt (für
+    Cent-genaue Prüfung wären beide Beträge einheitlich in Euro-Cent zu übergeben). -/
 def sanktionsObergrenzeKonformArt27Abs4 (f : CsdddFassung)
     (nationaleObergrenzeEur weltweiterNettoumsatzEur : Nat) : Bool :=
   match f with
@@ -572,8 +614,9 @@ def sanktionsObergrenzeKonformArt27Abs4 (f : CsdddFassung)
   | .omnibusI2026 =>
     100 * nationaleObergrenzeEur = 3 * weltweiterNettoumsatzEur
 
-/-- Art. 27 Abs. 4: Prüft in exakter Ganzzahlarithmetik, ob eine konkret verhängte geldliche
-    Sanktion (`sanktionEur`) die einheitliche 3-%-Obergrenze von `02024L1760-20260318` einhält. -/
+/-- Art. 27 Abs. 4: Prüft in exakter Ganzzahlarithmetik (volle EUR; für Cent-Genauigkeit beide
+    Beträge einheitlich in Cent übergeben), ob eine konkret verhängte geldliche Sanktion
+    (`sanktionEur`) die einheitliche 3-%-Obergrenze von `02024L1760-20260318` einhält. -/
 def einzelSanktionInnerhalbObergrenzeOmnibusI (sanktionEur weltweiterNettoumsatzEur : Nat) : Bool :=
   100 * sanktionEur ≤ 3 * weltweiterNettoumsatzEur
 
@@ -584,41 +627,63 @@ def mindestVeroeffentlichungJahreErwG76 : Nat := 3
 
 /-- Art. 28 Abs. 4 (exakte Kalendermonats-Ordnungszahl wie `DSGVO/FristenUndAuskunft.lean`,
     ohne fehlerhafte 30-Tage-Rundung): Prüft, ob die Amtshilfe einer Aufsichtsbehörde fristgerecht
-    erfolgt (`kalendermonatNachEingang`: `1` = innerhalb 1 Monat, `2`–`3` = innerhalb 2–3 Monaten). -/
+    erfolgt (`kalendermonatNachEingang`: `1` = innerhalb 1 Monat, `2`–`3` = innerhalb 2–3 Monaten).
+    * `verlaengerungUmMonate`: die im Einzelfall **tatsächlich** gewährte Verlängerungsdauer in
+      zusätzlichen Monaten (`0` = keine Verlängerung, `1` = Verlängerung bis Ende Monat 2,
+      `2` = gesetzliches Höchstmaß bis Ende Monat 3; `> 2` überschreitet das gesetzliche
+      Höchstmaß „um höchstens zwei Monate“ → `.nein`; `none` → `.offen` in Monat 2–3). -/
 def amtshilfeFristgerechtArt28Abs4 (kalendermonatNachEingang : Nat)
     (verlaengerungErforderlichUndBegruendet : Option Bool)
-    (unverzueglichGehandelt : Option Bool) : Ergebnis :=
+    (verlaengerungUmMonate : Option Nat := none)
+    (unverzueglichGehandelt : Option Bool := none) : Ergebnis :=
   if kalendermonatNachEingang == 0 then .offen
   else if kalendermonatNachEingang > 3 then .nein
   else if kalendermonatNachEingang == 1 then
     optionBoolZuErgebnis unverzueglichGehandelt
   else
-    -- Monate 2 oder 3: nur bei erforderlicher & begründeter Verlängerung zulässig
+    -- Monate 2 oder 3: zulässig nur bei erforderlicher & begründeter Verlängerung UND
+    -- innerhalb der tatsächlich (bis zum Höchstmaß von 2 Zusatzmonaten) verlängerten Frist!
+    let fristEingehalten : Ergebnis :=
+      match verlaengerungUmMonate with
+      | none => .offen
+      | some zusatzMonate =>
+        if zusatzMonate > 2 then .nein
+        else vonBool (kalendermonatNachEingang ≤ 1 + zusatzMonate)
     ergebnisUnd (optionBoolZuErgebnis verlaengerungErforderlichUndBegruendet)
-      (optionBoolZuErgebnis unverzueglichGehandelt)
+      (ergebnisUnd fristEingehalten (optionBoolZuErgebnis unverzueglichGehandelt))
 
 /-! ## Zivilrechtliche Haftung (Art. 29 — Vorher- und Nachher-Omnibus-I) -/
 
 /-- Sachverhalt zur Prüfung der zivilrechtlichen Haftung dem Grunde nach gemäß Art. 29
-    (`32024L1760` Art. 29 Abs. 1 vs. `02024L1760-20260318` Art. 29 Abs. 2 nach Streichung von Abs. 1). -/
+    (`32024L1760` Art. 29 Abs. 1 vs. `02024L1760-20260318` Art. 29 Abs. 2 nach Streichung von Abs. 1).
+    Alle optionalen Angaben bleiben bei Auslassung ehrlich `none` (→ `.offen`). -/
 structure HaftungsFallArt29 where
   /-- Vorsätzliche oder fahrlässige Nichteinhaltung von Sorgfaltspflichten (Art. 10/11 a. F.;
       Sorgfaltspflichten im Rahmen der Richtlinie n. F.). -/
-  pflichtverstossVorsaetzlichOderFahrlaessig : Option Bool
+  pflichtverstossVorsaetzlichOderFahrlaessig : Option Bool := none
   /-- Diente die verletzte Anhang-Pflicht dem Schutz der betroffenen Person und wurde ein
       geschütztes Rechtsinteresse geschädigt? -/
-  schutzgesetzUndRechtsgutSchaden : Option Bool
+  schutzgesetzUndRechtsgutSchaden : Option Bool := none
   /-- Kausalität zwischen Pflichtverstoß und Schaden (nach nationalem Recht, ErwG 79). -/
-  kausalitaetGegeben : Option Bool
+  kausalitaetGegeben : Option Bool := none
   /-- Wurde der Schaden *lediglich* von Geschäftspartnern in der Aktivitätskette verursacht?
       (Ausschlussgrund nach Art. 29 Abs. 1 UAbs. 2 a. F.!) -/
-  nurDurchGeschaeftspartnerVerursacht : Option Bool
+  nurDurchGeschaeftspartnerVerursacht : Option Bool := none
   /-- Sieht das anwendbare nationale Haftungsrecht einen Schadensersatzanspruch für diese
       Sorgfaltspflichtverletzung vor? (Entscheidend nach Omnibus I wegen Streichung Art. 29 Abs. 1!) -/
-  nationalesHaftungsrechtBegruendetHaftung : Option Bool
+  nationalesHaftungsrechtBegruendetHaftung : Option Bool := none
   /-- Greift der Omnibus-I-Safe-Harbour nach Art. 10 Abs. 6 UAbs. 2 / Art. 11 Abs. 7 UAbs. 2
-      (bloße Fortführung bei vernünftiger Erfolgsaussicht eines verstärkten Aktionsplans)? -/
-  safeHarbourVerstaerkterPlanGreift : Option Bool := some false
+      (vernünftige Erfolgsaussicht eines verstärkten Aktionsplans)?
+      Schützt ausschließlich die **bloße Fortführung** der Zusammenarbeit — bleibt bei Auslassung
+      ehrlich `none` (→ `.offen`). -/
+  safeHarbourVerstaerkterPlanGreift : Option Bool := none
+  /-- Stützt sich der geltend gemachte Haftungsanspruch auf einen **eigenständigen**
+      haftungsbegründenden Pflichtverstoß (über die bloße Fortführung der Zusammenarbeit mit dem
+      Geschäftspartner hinaus)?
+      * `some true`: der Safe Harbour der Art. 10 Abs. 6 / Art. 11 Abs. 7 greift *nicht* ein!
+      * `some false`: Haftung würde allein an die bloße Fortführung der Zusammenarbeit anknüpfen.
+      * `none`: ungeklärt → `.offen`, falls Safe Harbour greift oder offen ist. -/
+  eigenstaendigerPflichtverstoss : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 29 Abs. 1 (a. F.) vs. Art. 29 Abs. 2 (n. F. nach Omnibus I): Besteht eine zivilrechtliche
@@ -626,8 +691,10 @@ deriving DecidableEq, Repr
     * `erstfassung2024` / `stopTheClock2025`: unionsrechtlich vorgegebener Haftungstatbestand
       nach Art. 29 Abs. 1 (mit zwingendem Ausschluss bei Alleinverursachung durch Geschäftspartner).
     * `omnibusI2026`: Art. 29 Abs. 1 ist gestrichen — Haftung dem Grunde nach richtet sich
-      ausschließlich nach nationalem Recht (bei `none` ehrlich `.offen`), wobei der Safe Harbour
-      der Art. 10 Abs. 6 UAbs. 2 / Art. 11 Abs. 7 UAbs. 2 eine Haftung nach Art. 29 ausschließt. -/
+      ausschließlich nach nationalem Recht (bei `none` ehrlich `.offen`). Der Safe Harbour der
+      Art. 10 Abs. 6 UAbs. 2 / Art. 11 Abs. 7 UAbs. 2 schließt die Haftung ausschließlich dann aus,
+      wenn er greift (`some true`) UND kein eigenständiger haftungsbegründender Pflichtverstoß
+      vorliegt (`eigenstaendigerPflichtverstoss = some false`, also bloße Fortführung!). -/
 def zivilrechtlicheHaftungDemGrundeNachArt29 (f : CsdddFassung) (h : HaftungsFallArt29) :
     Ergebnis :=
   match f with
@@ -637,15 +704,13 @@ def zivilrechtlicheHaftungDemGrundeNachArt29 (f : CsdddFassung) (h : HaftungsFal
         (ergebnisUnd (optionBoolZuErgebnis h.kausalitaetGegeben)
           (optionBoolNichtZuErgebnis h.nurDurchGeschaeftspartnerVerursacht)))
   | .omnibusI2026 =>
-    match h.safeHarbourVerstaerkterPlanGreift with
-    | some true => .nein
-    | some false =>
+    let basis :=
       ergebnisUnd (optionBoolZuErgebnis h.nationalesHaftungsrechtBegruendetHaftung)
         (optionBoolZuErgebnis h.kausalitaetGegeben)
-    | none =>
-      match h.nationalesHaftungsrechtBegruendetHaftung, h.kausalitaetGegeben with
-      | some false, _ | _, some false => .nein
-      | _, _ => .offen
+    let keinSafeHarbourAusschluss :=
+      ergebnisOder (optionBoolNichtZuErgebnis h.safeHarbourVerstaerkterPlanGreift)
+        (optionBoolZuErgebnis h.eigenstaendigerPflichtverstoss)
+    ergebnisUnd basis keinSafeHarbourAusschluss
 
 /-- Art. 29 Abs. 2: Besteht Anspruch auf vollständige Entschädigung ohne Überkompensierung?
     Strafschadensersatz und Mehrfachentschädigung sind unionsrechtlich verboten (`.nein`). -/
@@ -661,14 +726,14 @@ structure VerjaehrungsLageArt29Abs3a where
   /-- Allgemeine nationale deliktische Verjährungsfrist (in Jahren). -/
   allgemeineNationaleDeliktsFristJahre : Nat
   /-- Wurde der Verstoß bereits beendet? -/
-  verstossBeendet : Option Bool
+  verstossBeendet : Option Bool := none
   /-- Hat der Kläger Kenntnis (oder vernünftigerweise erwartbare Kenntnis) vom Verhalten und
       dessen Verstoßcharakter (Ziff. i)? -/
-  kenntnisVerhaltenUndVerstoss : Option Bool
+  kenntnisVerhaltenUndVerstoss : Option Bool := none
   /-- Kenntnis / Kennenmüssen vom eigenen Schaden durch den Verstoß (Ziff. ii)? -/
-  kenntnisSchaden : Option Bool
+  kenntnisSchaden : Option Bool := none
   /-- Kenntnis / Kennenmüssen von der Identität des Rechtsverletzers (Ziff. iii)? -/
-  kenntnisIdentitaet : Option Bool
+  kenntnisIdentitaet : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 29 Abs. 3 Buchst. a UAbs. 2: Genügt die nationale Verjährungsdauer der doppelten
@@ -690,12 +755,12 @@ def verjaehrungDarfBeginnenArt29Abs3a (v : VerjaehrungsLageArt29Abs3a) : Ergebni
     Informationen bei wirksamen Schutzmaßnahmen). -/
 structure BeweisoffenlegungLageArt29Abs3e where
   klageErhoben : Bool
-  plausibilitaetHinreichendBegruendet : Option Bool
-  beweismittelInVerfuegungsgewaltUnternehmen : Option Bool
-  erforderlichUndVerhaeltnismaessig : Option Bool
+  plausibilitaetHinreichendBegruendet : Option Bool := none
+  beweismittelInVerfuegungsgewaltUnternehmen : Option Bool := none
+  erforderlichUndVerhaeltnismaessig : Option Bool := none
   enthaeltVertraulicheInfos : Bool
-  sachdienlichFuerKlage : Option Bool
-  wirksameSchutzmassnahmenVerfuegbar : Option Bool
+  sachdienlichFuerKlage : Option Bool := none
+  wirksameSchutzmassnahmenVerfuegbar : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 29 Abs. 3 Buchst. e: Darf das nationale Gericht die Offenlegung der Beweismittel anordnen? -/
@@ -720,14 +785,21 @@ def haftungsausschlussDurchInitiativenOderAuditsArt29Abs4
   .nein
 
 /-- Art. 29 Abs. 5 UAbs. 2: Besteht gesamtschuldnerische Haftung zwischen Unternehmen und
-    Tochterunternehmen bzw. direktem/indirektem Geschäftspartner bei gemeinsamer Verursachung? -/
-def gesamtschuldnerischeHaftungArt29Abs5 (gemeinsamVerursacht : Option Bool) : Ergebnis :=
-  optionBoolZuErgebnis gemeinsamVerursacht
+    Tochterunternehmen bzw. direktem/indirektem Geschäftspartner bei gemeinsamer Verursachung?
+    Art. 29 Abs. 5 UAbs. 2 lässt die nationalen Rechtsvorschriften über die Voraussetzungen für
+    eine gesamtschuldnerische Haftung ausdrücklich unberührt (`nationaleVoraussetzungenErfuellt`:
+    `none` → `.offen`, `some false` → `.nein`, `some true` → `.ja` bei gemeinsamer Verursachung). -/
+def gesamtschuldnerischeHaftungArt29Abs5
+    (gemeinsamVerursacht : Option Bool)
+    (nationaleVoraussetzungenErfuellt : Option Bool := none) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis gemeinsamVerursacht)
+    (optionBoolZuErgebnis nationaleVoraussetzungenErfuellt)
 
 /-! ## Beweise, Grenzwerte und Struktursätze -/
 
 /-- **Exakte `5 000`-Beschäftigten-Doppelkante** (Art. 2 Abs. 1 Buchst. a vs. Art. 8 Abs. 2a Buchst. a):
-    Ein EU-Unternehmen mit **exakt `5 000` Beschäftigten** (und z. B. `2 Mrd. EUR` Umsatz)
+    Ein eigenständiges EU-Unternehmen ohne Konzern- oder Franchise-Tatbestand mit **exakt `5 000`
+    Beschäftigten** (und z. B. `2 Mrd. EUR` Umsatz)
     * fällt *nicht* unter Art. 2 Abs. 1 Buchst. a (`5000 > 5000` ist falsch → `.nein`),
     * genießt als Geschäftspartner aber zugleich *nicht* den Informationsschutzschild des
       Art. 8 Abs. 2a Buchst. a (`5000 < 5000` ist falsch → `.nein`!),
@@ -738,11 +810,13 @@ theorem art2_vs_art8Abs2a_exakte_5000_doppelkante :
       einzelBeschaeftigte := some 5000
       einzelNettoumsatzEur := some 2_000_000_000
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let kz5001 : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 5001
       einzelNettoumsatzEur := some 2_000_000_000
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) kz5000 = .nein ∧
     unterliegtInformationsschutzSchildArt8Abs2a (some 5000) = .nein ∧
@@ -750,40 +824,81 @@ theorem art2_vs_art8Abs2a_exakte_5000_doppelkante :
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) kz5001 = .ja := by
   decide
 
-/-- Art. 22 & Art. 15 & Art. 10 Abs. 6 / Art. 11 Abs. 7 (Omnibus-I-Kernänderungen):
+/-- Art. 22, Art. 15 & differenziertes Ultima-Ratio-Modell (Art. 10 Abs. 6 / Art. 11 Abs. 7):
     * Klimaplanpflicht (Art. 22) entfällt unter Omnibus I stets (`.nein`), war in `32024L1760`
       bei erfassten Unternehmen `.ja`.
     * Überwachungsintervall (Art. 15) verfünffacht sich von `12` auf `60` Monate.
-    * Ultima Ratio (Art. 10 Abs. 6 / Art. 11 Abs. 7): Beendigungspflicht entfällt unter Omnibus I
-      zugunsten bloßer Aussetzung (und entfällt ganz bei offensichtlich schwerwiegenderen Folgen). -/
+    * Ultima Ratio:
+      - Fehlt unter Omnibus I die Erfolgsaussicht (`verstaerkterPlanErfolgsaussicht = some false`),
+        besteht **keine** Pflicht zum verstärkten Aktionsplan (`.nein`), wohl aber Ausbauverbot und
+        (bei Berechtigung ohne Unverhältnismäßigkeit) Aussetzung (`.ja`); Beendigung ist stets `.nein`.
+      - Fehlt die Berechtigung nach dem maßgebenden Recht (`some false`), entfällt die Aussetzung
+        (`.nein`), während Ausbauverbot (`.ja`) und ggf. verstärkter Plan eigenständig bleiben.
+      - Bei offensichtlich schwerwiegenderen Aussetzungsfolgen (`some true`) entfällt die
+        Aussetzung (`.nein`), das Verbot neuer/erweiterter Beziehungen bleibt jedoch `.ja`!
+      - Historisch (`erstfassung2024`): bei geringer Schwere und fehlender Erfolgsaussicht sind
+        weder Plan noch Aussetzung noch Beendigung geboten (alle `.nein`), nur das Ausbauverbot (`.ja`);
+        bei hoher Schwere und fehlender Erfolgsaussicht greift die Beendigung (`.ja`). -/
 theorem omnibusI_kernwandel_klimaplan_ueberwachung_ultimaratio :
-    let uKritisch : UltimaRatioLage := {
+    let uOhneErfolgsaussichtSchwer : UltimaRatioLage := {
       vorrangigeMassnahmenErfolglos := some true
+      nachMassgebendemRechtBerechtigt := some true
       schwerwiegendeAuswirkung := some true
       verstaerkterPlanErfolgsaussicht := some false
       aussetzungOffensichtlichSchwerwiegender := some false
     }
-    let uGegenausnahme : UltimaRatioLage := {
-      uKritisch with aussetzungOffensichtlichSchwerwiegender := some true
+    let uOhneErfolgsaussichtLeicht : UltimaRatioLage := {
+      uOhneErfolgsaussichtSchwer with schwerwiegendeAuswirkung := some false
     }
+    let uOhneRechtsberechtigung : UltimaRatioLage := {
+      vorrangigeMassnahmenErfolglos := some true
+      nachMassgebendemRechtBerechtigt := some false
+      schwerwiegendeAuswirkung := some true
+      verstaerkterPlanErfolgsaussicht := some true
+      aussetzungOffensichtlichSchwerwiegender := some false
+    }
+    let uGegenausnahme : UltimaRatioLage := {
+      uOhneErfolgsaussichtSchwer with
+      verstaerkterPlanErfolgsaussicht := some true
+      aussetzungOffensichtlichSchwerwiegender := some true
+    }
+    let resAltSchwer := bestimmeUltimaRatio .erstfassung2024 uOhneErfolgsaussichtSchwer
+    let resAltLeicht := bestimmeUltimaRatio .erstfassung2024 uOhneErfolgsaussichtLeicht
+    let resNeuOhneErfolg := bestimmeUltimaRatio .omnibusI2026 uOhneErfolgsaussichtSchwer
+    let resNeuOhneRecht := bestimmeUltimaRatio .omnibusI2026 uOhneRechtsberechtigung
+    let resNeuAusnahme := bestimmeUltimaRatio .omnibusI2026 uGegenausnahme
     klimaplanPflichtArt22 .erstfassung2024 .ja = .ja ∧
     klimaplanPflichtArt22 .omnibusI2026 .ja = .nein ∧
     ueberwachungsIntervallMonateArt15 .erstfassung2024 = 12 ∧
     ueberwachungsIntervallMonateArt15 .omnibusI2026 = 60 ∧
-    bestimmeUltimaRatio .erstfassung2024 uKritisch = .beendigungAlsLetztesMittel ∧
-    bestimmeUltimaRatio .omnibusI2026 uKritisch = .aussetzungUndVerstaerkterPlan ∧
-    bestimmeUltimaRatio .omnibusI2026 uGegenausnahme = .keineAussetzungOderBeendigung := by
+    resAltSchwer.beendigungAlsLetztesMittel = .ja ∧
+    resAltSchwer.verstaerkterAktionsplan = .nein ∧
+    resAltLeicht.ausbauUndNeugeschaeftsVerbot = .ja ∧
+    resAltLeicht.voruebergehendeAussetzung = .nein ∧
+    resAltLeicht.verstaerkterAktionsplan = .nein ∧
+    resAltLeicht.beendigungAlsLetztesMittel = .nein ∧
+    resNeuOhneErfolg.ausbauUndNeugeschaeftsVerbot = .ja ∧
+    resNeuOhneErfolg.voruebergehendeAussetzung = .ja ∧
+    resNeuOhneErfolg.verstaerkterAktionsplan = .nein ∧
+    resNeuOhneErfolg.beendigungAlsLetztesMittel = .nein ∧
+    resNeuOhneRecht.voruebergehendeAussetzung = .nein ∧
+    resNeuOhneRecht.verstaerkterAktionsplan = .ja ∧
+    resNeuAusnahme.ausbauUndNeugeschaeftsVerbot = .ja ∧
+    resNeuAusnahme.voruebergehendeAussetzung = .nein ∧
+    resNeuAusnahme.verstaerkterAktionsplan = .ja := by
   decide
 
-/-- Art. 27 Abs. 4 (exakte Ganzzahl-Prozentrechnung ohne Rundung):
-    Bei `1 500 000 001 EUR` Umsatz (nicht durch 100 teilbar!):
+/-- Art. 27 Abs. 4 (exakte Ganzzahl-Prozentrechnung in vollen EUR ohne Rundung) & Art. 28 Abs. 4
+    (Amtshilfe mit tatsächlich verlängerter Frist bis zum 2-Monats-Höchstmaß):
     * Eine nationale Obergrenze von `3 %` (`45 000 000 EUR` bei `1 500 000 000 EUR` Umsatz) ist
       unter Omnibus I konform (`true`), unter `32024L1760` (`≥ 5 %`) unzulässig (`false`).
     * Eine nationale Obergrenze von `5 %` (`75 000 000 EUR`) war unter `32024L1760` konform (`true`),
-      verstößt aber unter der einheitlichen `3 %`-Obergrenze von Omnibus I gegen Art. 27 Abs. 4
-      (`false`)!
+      verstößt aber unter der einheitlichen `3 %`-Obergrenze von Omnibus I gegen Art. 27 Abs. 4 (`false`).
     * Ein einzelnes Bußgeld von `45 000 001 EUR` bei `1 500 000 000 EUR` Umsatz überschreitet `3 %`
-      um exakt 1 EUR (`false`), `45 000 000 EUR` liegt exakt auf der Grenze (`true`). -/
+      um exakt 1 EUR (`false`), `45 000 000 EUR` liegt exakt auf der Grenze (`true`).
+    * Art. 28 Abs. 4 Amtshilfe: eine nur um `1` Monat verlängerte Frist (bis Ende Monat 2) macht
+      Monat `2` fristgerecht (`.ja`), aber Monat `3` verspätet (`.nein`); erst `some 2` deckt
+      Monat `3` (`.ja`), `none` bleibt in Monat `3` ehrlich `.offen` und Monat `4` ist stets `.nein`. -/
 theorem art27_4_sanktionsobergrenze_exakt_und_omnibusI_umkehr :
     sanktionsObergrenzeKonformArt27Abs4 .omnibusI2026 45_000_000 1_500_000_000 = true ∧
     sanktionsObergrenzeKonformArt27Abs4 .erstfassung2024 45_000_000 1_500_000_000 = false ∧
@@ -792,14 +907,26 @@ theorem art27_4_sanktionsobergrenze_exakt_und_omnibusI_umkehr :
     einzelSanktionInnerhalbObergrenzeOmnibusI 45_000_000 1_500_000_000 = true ∧
     einzelSanktionInnerhalbObergrenzeOmnibusI 45_000_001 1_500_000_000 = false ∧
     mindestVeroeffentlichungJahreArt27Abs5 = 5 ∧
-    mindestVeroeffentlichungJahreErwG76 = 3 := by
+    mindestVeroeffentlichungJahreErwG76 = 3 ∧
+    amtshilfeFristgerechtArt28Abs4 1 none none (some true) = .ja ∧
+    amtshilfeFristgerechtArt28Abs4 2 (some true) (some 1) (some true) = .ja ∧
+    amtshilfeFristgerechtArt28Abs4 3 (some true) (some 1) (some true) = .nein ∧
+    amtshilfeFristgerechtArt28Abs4 3 (some true) (some 2) (some true) = .ja ∧
+    amtshilfeFristgerechtArt28Abs4 3 (some true) none (some true) = .offen ∧
+    amtshilfeFristgerechtArt28Abs4 4 (some true) (some 2) (some true) = .nein := by
   decide
 
-/-- Art. 29 Abs. 1–3 (Omnibus-I-Haftungswandel & Verjährungsuntergrenzen):
+/-- Art. 29 Abs. 1–5 (Omnibus-I-Haftungswandel, Safe-Harbour-Begrenzung, Gesamtschuld & Verjährung):
     * Unter `32024L1760` schloss Alleinverursachung durch Geschäftspartner die Haftung aus (`.nein`),
       während Eigen- oder Mitverursachung zwingend `.ja` ergab.
-    * Unter `02024L1760-20260318` hängt die Haftung dem Grunde nach ohne nationale Festlegung
-      ehrlich an `.offen` (`nationalesHaftungsrechtBegruendetHaftung := none`).
+    * Unter `02024L1760-20260318` bleibt Haftung bei ausgelassenem Safe-Harbour-Status ehrlich
+      `.offen` (selbst bei feststehendem nationalem Anspruch und gegebener Kausalität!).
+    * `safeHarbourVerstaerkterPlanGreift = some true` schützt ausschließlich die bloße Fortführung
+      (`eigenstaendigerPflichtverstoss = some false` → `.nein`), schließt aber die Haftung bei
+      feststehendem eigenständigem Pflichtverstoß (`some true`) **nicht** aus (`.ja`)!
+    * Gesamtschuld (Art. 29 Abs. 5 UAbs. 2) hängt neben gemeinsamer Verursachung ausdrücklich von
+      den nationalen Voraussetzungen der Gesamtschuld ab (`none` → `.offen`, `some true` → `.ja`,
+      `some false` → `.nein`).
     * Die Verjährungsfrist nach Art. 29 Abs. 3 Buchst. a erfordert zwingend mindestens `5` Jahre
       UND mindestens die allgemeine nationale Deliktsfrist sowie Beendigung + Dreifachkenntnis. -/
 theorem art29_haftungswandel_und_verjaehrung :
@@ -812,6 +939,20 @@ theorem art29_haftungswandel_und_verjaehrung :
     }
     let fallNurPartner : HaftungsFallArt29 := {
       fallMitverursacht with nurDurchGeschaeftspartnerVerursacht := some true
+    }
+    let fallNatAusgelassen : HaftungsFallArt29 := {
+      kausalitaetGegeben := some true
+      nationalesHaftungsrechtBegruendetHaftung := some true
+    }
+    let fallSafeHarbourBlosseFortfuehrung : HaftungsFallArt29 := {
+      fallNatAusgelassen with
+      safeHarbourVerstaerkterPlanGreift := some true
+      eigenstaendigerPflichtverstoss := some false
+    }
+    let fallSafeHarbourEigenstaendigerVerstoss : HaftungsFallArt29 := {
+      fallNatAusgelassen with
+      safeHarbourVerstaerkterPlanGreift := some true
+      eigenstaendigerPflichtverstoss := some true
     }
     let verj4 : VerjaehrungsLageArt29Abs3a := {
       nationaleCsdddFristJahre := 4
@@ -833,6 +974,12 @@ theorem art29_haftungswandel_und_verjaehrung :
     zivilrechtlicheHaftungDemGrundeNachArt29 .erstfassung2024 fallMitverursacht = .ja ∧
     zivilrechtlicheHaftungDemGrundeNachArt29 .erstfassung2024 fallNurPartner = .nein ∧
     zivilrechtlicheHaftungDemGrundeNachArt29 .omnibusI2026 fallMitverursacht = .offen ∧
+    zivilrechtlicheHaftungDemGrundeNachArt29 .omnibusI2026 fallNatAusgelassen = .offen ∧
+    zivilrechtlicheHaftungDemGrundeNachArt29 .omnibusI2026 fallSafeHarbourBlosseFortfuehrung = .nein ∧
+    zivilrechtlicheHaftungDemGrundeNachArt29 .omnibusI2026 fallSafeHarbourEigenstaendigerVerstoss = .ja ∧
+    gesamtschuldnerischeHaftungArt29Abs5 (some true) none = .offen ∧
+    gesamtschuldnerischeHaftungArt29Abs5 (some true) (some true) = .ja ∧
+    gesamtschuldnerischeHaftungArt29Abs5 (some true) (some false) = .nein ∧
     verjaehrungsdauerKonformArt29Abs3a verj4 = false ∧
     verjaehrungsdauerKonformArt29Abs3a verj5AberAllgemein10 = false ∧
     verjaehrungsdauerKonformArt29Abs3a verj10NochAktiv = true ∧

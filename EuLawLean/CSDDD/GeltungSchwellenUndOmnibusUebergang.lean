@@ -486,24 +486,32 @@ deriving DecidableEq, Repr
 /-- Finanz- und Beschäftigtendaten eines einzelnen maßgeblichen Geschäftsjahres
     (bei EU-Unternehmen: letztes Geschäftsjahr mit angenommenem/anzunehmendem Jahresabschluss;
     bei Drittlandsunternehmen: Geschäftsjahr *vor* dem letzten abgeschlossenen Geschäftsjahr).
-    Alle Geldbeträge exakt in vollen EUR, Beschäftigte in vollen VZÄ (Art. 2 Abs. 4). -/
+
+    **Eingabedomäne (`Nat`, Ganzzahlabstraktion):** Alle Geldbeträge werden in **vollen EUR**
+    und Beschäftigtenzahlen in **vollen Vollzeitäquivalenten (VZÄ)** nach Art. 2 Abs. 4 übergeben.
+    Nicht-ganzzahlige Zwischenwerte wie ein Durchschnitt von `5 000,5` VZÄ (der gesetzlich bereits
+    über der Schwelle `> 5 000` liegt) oder Cent-Bruchteile (z. B. `1 500 000 000,01 EUR`) liegen
+    außerhalb dieser Ganzzahldomäne und dürfen vor Übergabe nicht abgerundet werden.
+    Ausgelassene optionale Angaben bleiben stets `none` und führen zu `Ergebnis.offen`. -/
 structure GeschaeftsjahrKennzahlen where
-  /-- Durchschnittliche Beschäftigtenzahl des Unternehmens (VZÄ, Art. 2 Abs. 1 Buchst. a & Abs. 4). -/
-  einzelBeschaeftigte : Option Nat
-  /-- Nettoumsatz des Unternehmens in EUR (weltweit bei EU, in der Union bei Drittland). -/
-  einzelNettoumsatzEur : Option Nat
+  /-- Durchschnittliche Beschäftigtenzahl des Unternehmens in vollen VZÄ (Art. 2 Abs. 1 Buchst. a & Abs. 4). -/
+  einzelBeschaeftigte : Option Nat := none
+  /-- Nettoumsatz des Unternehmens in vollen EUR (weltweit bei EU, in der Union bei Drittland). -/
+  einzelNettoumsatzEur : Option Nat := none
   /-- Ist das Unternehmen die oberste Muttergesellschaft einer Gruppe (Art. 3 Abs. 1 Buchst. r)? -/
   istObersteMuttergesellschaft : Bool
-  /-- Konsolidierte durchschnittliche Beschäftigtenzahl der Gruppe (nur für EU Art. 2 Abs. 1 Buchst. b). -/
+  /-- Konsolidierte durchschnittliche Beschäftigtenzahl der Gruppe in vollen VZÄ (nur für EU Art. 2 Abs. 1 Buchst. b). -/
   gruppeBeschaeftigte : Option Nat := none
-  /-- Konsolidierter Nettoumsatz der Gruppe in EUR (weltweit bei EU, in der Union bei Drittland). -/
+  /-- Konsolidierter Nettoumsatz der Gruppe in vollen EUR (weltweit bei EU, in der Union bei Drittland). -/
   gruppeNettoumsatzEur : Option Nat := none
   /-- Bestehen in der Union Franchise- oder Lizenzvereinbarungen gegen Lizenzgebühren mit
       unabhängigen Drittunternehmen, die gemeinsame Identität, gemeinsames Geschäftskonzept und
-      einheitliche Geschäftsmethoden gewährleisten (Art. 2 Abs. 1 Buchst. c / Abs. 2 Buchst. c)? -/
-  franchiseBedingungenErfuellt : Option Bool := some false
-  /-- Einschlägige EU-Lizenzgebühren in EUR (Einzel- bzw. Gruppenebene). -/
-  lizenzgebuehrenEuEur : Option Nat := some 0
+      einheitliche Geschäftsmethoden gewährleisten (Art. 2 Abs. 1 Buchst. c / Abs. 2 Buchst. c)?
+      Bleibt bei Auslassung ehrlich `none` (→ `.offen`, wenn der Franchise-Umsatz überschritten ist). -/
+  franchiseBedingungenErfuellt : Option Bool := none
+  /-- Einschlägige EU-Lizenzgebühren in vollen EUR (Einzel- bzw. Gruppenebene).
+      Bleibt bei Auslassung ehrlich `none` (→ `.offen`). -/
+  lizenzgebuehrenEuEur : Option Nat := none
 deriving DecidableEq, Repr
 
 /-- Hilfsfunktion für strikten Größenvergleich `wert > schwelle` auf `Option Nat`. -/
@@ -824,26 +832,36 @@ theorem art2_schwellenwertkanten_omnibusI :
       einzelBeschaeftigte := some 5000
       einzelNettoumsatzEur := some 1_500_000_001
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let euUmsatzGenauAufGrenze : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 5001
       einzelNettoumsatzEur := some 1_500_000_000
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let euUeberGrenze : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 5001
       einzelNettoumsatzEur := some 1_500_000_001
+      istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
+    }
+    let euFranchiseAusgelassen : GeschaeftsjahrKennzahlen := {
+      einzelBeschaeftigte := some 5000
+      einzelNettoumsatzEur := some 275_000_001
       istObersteMuttergesellschaft := false
     }
     let drittlandGenau : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 0
       einzelNettoumsatzEur := some 1_500_000_000
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let drittlandUeber : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 0
       einzelNettoumsatzEur := some 1_500_000_001
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let franchiseGenau : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 10
@@ -862,6 +880,7 @@ theorem art2_schwellenwertkanten_omnibusI :
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) euGenauAufGrenze = .nein ∧
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) euUmsatzGenauAufGrenze = .nein ∧
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) euUeberGrenze = .ja ∧
+    schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .DE) euFranchiseAusgelassen = .offen ∧
     schwellenBedingungImJahr .omnibusI2026 (.drittland "US") drittlandGenau = .nein ∧
     schwellenBedingungImJahr .omnibusI2026 (.drittland "US") drittlandUeber = .ja ∧
     schwellenBedingungImJahr .omnibusI2026 (.mitgliedstaat .FR) franchiseGenau = .nein ∧
@@ -869,14 +888,15 @@ theorem art2_schwellenwertkanten_omnibusI :
   decide
 
 /-- Omnibus-I-Anwendungsbereichsverengung: Ein EU-Unternehmen mit `3 500` Beschäftigten und
-    `1 000 000 000 EUR` weltweitem Nettoumsatz in zwei aufeinanderfolgenden Geschäftsjahren war
-    unter `RL (EU) 2024/1760` und `RL (EU) 2025/794` erfasst (`.ja`), fällt aber unter
-    `02024L1760-20260318` (Omnibus I) vollständig heraus (`.nein`). -/
+    `1 000 000 000 EUR` weltweitem Nettoumsatz (ohne Konzern- oder Franchise-Tatbestand) in zwei
+    aufeinanderfolgenden Geschäftsjahren war unter `RL (EU) 2024/1760` und `RL (EU) 2025/794`
+    erfasst (`.ja`), fällt aber unter `02024L1760-20260318` (Omnibus I) vollständig heraus (`.nein`). -/
 theorem omnibusI_verengung_mittelgrosser_konzern :
     let kz : GeschaeftsjahrKennzahlen := {
       einzelBeschaeftigte := some 3500
       einzelNettoumsatzEur := some 1_000_000_000
       istObersteMuttergesellschaft := false
+      franchiseBedingungenErfuellt := some false
     }
     let fall : GeltungsFallArt2 := {
       rechtsform := some .euAnhangIoderII

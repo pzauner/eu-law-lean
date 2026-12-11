@@ -190,6 +190,38 @@ def bestimmeCsdddPhase (datum : DatumZahl) : CsdddZeitPhase :=
 
 /-! ## Brücke 1: Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) × CSDDD Art. 14, 30, 32 -/
 
+/-- Sachverhalt für die zweispurige Melde- und Schutzprüfung zwischen CSDDD (Art. 14, 30, 32)
+    und Hinweisgeber-RL (EU) 2019/1937 (Art. 2, 4, 6).
+    Alle optionalen Angaben bleiben bei Auslassung ehrlich `none` bzw. `.offen`. -/
+structure HinweisgeberCsdddFall where
+  /-- Prüfungsstichtag im Format `JJJJMMTT` (einheitlicher Omnibus-I-Geltungsbeginn: `20290726`). -/
+  datum : DatumZahl
+  /-- Fällt das konkrete Unternehmen in den Anwendungsbereich der CSDDD (z. B. Ergebnis aus
+      `faelltInGeltungsbereichArt2`)? Maßgeblich für die verpflichtende Bereitstellung von Art. 14. -/
+  unternehmenImAnwendungsbereichCsddd : Ergebnis := .offen
+  /-- Ist das nationale CSDDD-Umsetzungsrecht im maßgeblichen Mitgliedstaat am `datum` anwendbar? -/
+  nationalesUmsetzungsrechtAnwendbar : Option Bool := none
+  /-- Personen- und Kontextkategorie nach Art. 4 RL (EU) 2019/1937. -/
+  personKat : Hinweisgeber.PersonenKategorieArt4
+  /-- Erlangung der Informationen im beruflichen Kontext (Art. 4 RL (EU) 2019/1937)? -/
+  imBeruflichenKontext : Option Bool := none
+  /-- Schutzvoraussetzungen nach Art. 6 Abs. 1 RL (EU) 2019/1937 — erfasst ausdrücklich auch den
+      **begründeten (gutgläubigen) Irrtum** über Wahrheit (`hinreichenderGrundWahrheit`) und
+      Anwendungsbereich (`hinreichenderGrundAnwendungsbereich`)! -/
+  schutzLageArt6 : Hinweisgeber.SchutzLageArt6
+  /-- Nationale Pflicht zur Bearbeitung anonymer Meldungen nach Art. 6 Abs. 2 RL (EU) 2019/1937. -/
+  nationaleAnonymePflichtRL2019 : Option Bool := none
+  /-- Beschwerdeführer-Kategorie nach Art. 14 Abs. 2 CSDDD. -/
+  beschwerdeKatArt14 : BeschwerdefuehrerArt14
+  /-- Berechtigte Bedenken hinsichtlich negativer Auswirkungen (Art. 14 Abs. 1 CSDDD)? -/
+  berechtigteBedenkenArt14 : Option Bool := none
+  /-- Betrifft die Beschwerde negative Umweltauswirkungen (erforderlich für Art. 14 Abs. 2 Buchst. c)? -/
+  betrifftUmwelt : Option Bool := none
+  /-- Informationen oder Bedenken über tatsächliche/potenzielle Auswirkungen für den
+      Meldemechanismus nach Art. 14 Abs. 5 CSDDD? -/
+  meldungInformationArt14Abs5 : Option Bool := none
+deriving DecidableEq, Repr
+
 /-- Ergebnis der zweispurigen Melde- und Schutzprüfung zwischen CSDDD (Art. 14) und
     Hinweisgeber-RL (EU) 2019/1937 (Art. 2, 4, 6 i. V. m. Art. 30 und Art. 32 CSDDD). -/
 structure HinweisgeberCsdddAbgleich where
@@ -198,51 +230,54 @@ structure HinweisgeberCsdddAbgleich where
   /-- Löst die CSDDD die 0-Beschäftigten-Schwelle nach Art. 8 Abs. 4 RL (EU) 2019/1937 aus?
       (Live-Aufruf: `false`, da Anhang Teil I.E.2 außerhalb von Teil I.B/II liegt!) -/
   nullSchwelleHinweisgeber : Bool
-  /-- Ist die CSDDD am `datum` im nationalen Umsetzungsrecht (Omnibus-I-Frist `26. 7. 2029`)
-      materiell bereits als meldefähiger Rechtsverstoß anwendbar? -/
-  csdddUmsetzungAnwendbar : Bool
-  /-- Greift der Hinweisgeberschutz nach Art. 2, 4, 6 Abs. 1 RL (EU) 2019/1937 (erfordert
-      beruflichen Kontext und Schutzvoraussetzungen nach Art. 6 Abs. 1)? -/
+  /-- Ist der einheitliche unionsrechtliche Anwendungsstichtag (`26. 7. 2029` nach Art. 37 Abs. 1
+      i. d. F. Omnibus I) erreicht? (Bloßes Fristmerkmal — ersetzt *nicht* die konkrete Erfassung
+      des Unternehmens und die Anwendbarkeit des nationalen Umsetzungsrechts!) -/
+  unionsrechtlicherStichtagErreicht : Bool
+  /-- Greift der Hinweisgeberschutz nach Art. 2, 4, 6 Abs. 1 RL (EU) 2019/1937 i. V. m. Art. 30/32
+      CSDDD? Erfordert Stichtag + anwendbares nationales Umsetzungsrecht + beruflichen Kontext +
+      Art.-6-Schutzvoraussetzungen (schützt bei begründetem Irrtum über den Anwendungsbereich auch
+      dann, wenn das konkrete Unternehmen tatsächlich außerhalb von Art. 2 CSDDD liegt!). -/
   hinweisgeberSchutzRL2019_1937 : Ergebnis
   /-- Pflicht zur Bearbeitung anonymer Meldungen nach Art. 6 Abs. 2 RL (EU) 2019/1937
       (live: ohne nationale Anordnung `.offen`). -/
   anonymePflichtHinweisgeberRL : Ergebnis
-  /-- Ist alternativ der unternehmensinterne CSDDD-Beschwerde- oder Meldemechanismus nach
-      Art. 14 Abs. 1–5 eröffnet (ohne beruflichen Kontext, mit anonymer/vertraulicher Meldung)? -/
+  /-- Besteht im konkreten Fall ein verpflichtender Zugang zum unternehmensinternen
+      CSDDD-Beschwerde- oder Meldemechanismus nach Art. 14 Abs. 1–5?
+      Verlangt Stichtag + konkrete CSDDD-Erfassung des Unternehmens + anwendbares nationales
+      Umsetzungsrecht + Art.-14-Zulässigkeit (kein beruflicher Kontext erforderlich!). -/
   csdddArt14Zugang : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Brücke 1 (Live-Aufruf `EuLawLean.Hinweisgeber.*`):**
     Vergleicht für eine konkrete Meldekonstellation die unionsrechtliche Erfassung über
-    **Art. 30/32 CSDDD × RL (EU) 2019/1937** mit dem **Art.-14-CSDDD-Mechanismus**. -/
-def brueckeHinweisgeberCsddd
-    (datum : DatumZahl)
-    (personKat : Hinweisgeber.PersonenKategorieArt4)
-    (imBeruflichenKontext : Option Bool)
-    (schutzLage : Hinweisgeber.SchutzLageArt6)
-    (nationaleAnonymePflichtRL2019 : Option Bool)
-    (beschwerdeKatArt14 : BeschwerdefuehrerArt14)
-    (berechtigteBedenkenArt14 : Option Bool)
-    (betrifftUmwelt : Option Bool)
-    (meldungInformationArt14Abs5 : Option Bool) : HinweisgeberCsdddAbgleich :=
+    **Art. 30/32 CSDDD × RL (EU) 2019/1937** mit dem **Art.-14-CSDDD-Mechanismus** unter strikter
+    Trennung von unionsrechtlichem Stichtag (`26. 7. 2029`), konkreter Unternehmenserfassung,
+    nationalem Umsetzungsrecht und gutgläubigem Irrtum nach Art. 6 Abs. 1 RL (EU) 2019/1937. -/
+def brueckeHinweisgeberCsddd (fall : HinweisgeberCsdddFall) : HinweisgeberCsdddAbgleich :=
   let stellung := Hinweisgeber.anhangStellung .csddd_2024_1760
   let nullSchwelle := Hinweisgeber.unterliegtNullSchwelleArt8Abs4 .csddd_2024_1760
-  let csdddAktiv := zeitlichAnwendbarArt37 .omnibusI2026 .welle1Supergross datum
+  let stichtagErreicht := zeitlichAnwendbarArt37 .omnibusI2026 .welle1Supergross fall.datum
+  let rechtsrahmenAktiv :=
+    ergebnisUnd (vonBool stichtagErreicht)
+      (optionBoolZuErgebnis fall.nationalesUmsetzungsrechtAnwendbar)
   let sachlichWB := Hinweisgeber.sachlichErfasstArt2 (.anhangRechtsakt .umweltschutz)
-  let persoenlichWB := Hinweisgeber.persoenlichErfasstArt4 personKat imBeruflichenKontext
-  let schutzArt6 := Hinweisgeber.schutzAnspruchArt6Abs1 schutzLage
+  let persoenlichWB := Hinweisgeber.persoenlichErfasstArt4 fall.personKat fall.imBeruflichenKontext
+  let schutzArt6 := Hinweisgeber.schutzAnspruchArt6Abs1 fall.schutzLageArt6
   let wbGesamt :=
-    if !csdddAktiv then .nein
-    else ergebnisUnd sachlichWB (ergebnisUnd persoenlichWB schutzArt6)
-  let anonymWB := Hinweisgeber.pflichtAnonymeMeldungBearbeitenArt6Abs2 false nationaleAnonymePflichtRL2019
-  let art14Beschwerde := beschwerdebefugtArt14Abs2 beschwerdeKatArt14 berechtigteBedenkenArt14 betrifftUmwelt
-  let art14Meldung := meldungZulaessigArt14Abs5 meldungInformationArt14Abs5
+    ergebnisUnd rechtsrahmenAktiv
+      (ergebnisUnd sachlichWB (ergebnisUnd persoenlichWB schutzArt6))
+  let anonymWB := Hinweisgeber.pflichtAnonymeMeldungBearbeitenArt6Abs2 false fall.nationaleAnonymePflichtRL2019
+  let art14Beschwerde :=
+    beschwerdebefugtArt14Abs2 fall.beschwerdeKatArt14 fall.berechtigteBedenkenArt14 fall.betrifftUmwelt
+  let art14Meldung := meldungZulaessigArt14Abs5 fall.meldungInformationArt14Abs5
   let art14Gesamt :=
-    if !csdddAktiv then .nein
-    else ergebnisOder art14Beschwerde art14Meldung
+    ergebnisUnd rechtsrahmenAktiv
+      (ergebnisUnd fall.unternehmenImAnwendungsbereichCsddd
+        (ergebnisOder art14Beschwerde art14Meldung))
   { anhangStellungCsddd := stellung
     nullSchwelleHinweisgeber := nullSchwelle
-    csdddUmsetzungAnwendbar := csdddAktiv
+    unionsrechtlicherStichtagErreicht := stichtagErreicht
     hinweisgeberSchutzRL2019_1937 := wbGesamt
     anonymePflichtHinweisgeberRL := anonymWB
     csdddArt14Zugang := art14Gesamt }
@@ -258,52 +293,81 @@ inductive CsdddSchadensArtRomII where
   | umweltschaedigungArt7 (fall : RomII.UmweltFall)
 deriving DecidableEq, Repr
 
+/-- Prüft anhand des nach Rom II ermittelten Deliktsstatuts, ob das anwendbare Recht **nicht**
+    das nationale Recht eines EU-Mitgliedstaats ist (Tatbestandsvoraussetzung des Art. 29 Abs. 7 a. F.). -/
+def statutIstKeinMitgliedstaatsrecht : RomII.Rechtsbestimmung → Ergebnis
+  | .recht (.drittstaat _) => .ja
+  | .recht (.mitgliedstaat _) => .nein
+  | .unionsrechtsaktUnmittelbar => .nein
+  | .nichtAnwendbar => .nein
+  | .offen => .offen
+
 /-- Ergebnis der kollisionsrechtlichen Prüfung nach Rom II × CSDDD Art. 29 Abs. 7 (a. F. vs. n. F.). -/
 structure RomIICsdddAbgleich where
   /-- Nach Rom II (Art. 4 bzw. Art. 7) grundsätzlich berufenes Deliktsstatut (live aus `RomII`). -/
   deliktsstatutRomII : RomII.Rechtsbestimmung
-  /-- Greift das CSDDD-Umsetzungsrecht des Forums als zwingende Eingriffsnorm nach **Art. 16
-      Rom II** durch?
-      * Vor einem dänischen Gericht (`.DK`) wegen Art. 1 Abs. 4 Rom II stets `.nein`!
-      * Unter `erstfassung2024` / `stopTheClock2025`: Art. 29 Abs. 7 verpflichtete alle Rom-II-MS
-        zur Anordnung als Eingriffsnorm (`.ja`).
-      * Unter `omnibusI2026`: Art. 29 Abs. 7 ist gestrichen — hängt ausschließlich vom Parameter
-        `nationalesForumOrdnetEingriffsnormAn : Option Bool` ab (bei `none` ehrlich `.offen`!). -/
+  /-- Ordnet **Art. 29 Abs. 7 a. F.** selbst den zwingenden Vorrang des Umsetzungsrechts an?
+      * Nur unter `erstfassung2024` / `stopTheClock2025`, nur vor Rom-II-Mitgliedstaaten (nicht `.DK`)
+        und **ausschließlich dann, wenn das nach Rom II anwendbare Recht kein Mitgliedstaatsrecht
+        ist** (bei z. B. französischem Deliktsstatut vor deutschem Forum → `.nein`!).
+      * Unter `omnibusI2026` stets `.nein` (Art. 29 Abs. 7 wurde gestrichen). -/
+  richtlinienVorrangArt29Abs7 : Ergebnis
+  /-- Greift unabhängig von Art. 29 Abs. 7 a. F. eine **eigenständige Eingriffsnorm des Forums**
+      nach Art. 16 Rom II ein (`nationalesForumOrdnetEingriffsnormAn`, vor `.DK` stets `.nein`)? -/
+  eigenstaendigeForumEingriffsnormArt16RomII : Ergebnis
+  /-- Gesamtergebnis für den Eingriffsnorm-Durchgriff nach **Art. 16 Rom II**
+      (Disjunktion aus Richtlinienvorrang nach Art. 29 Abs. 7 a. F. und eigenständiger
+      Forum-Eingriffsnorm). -/
   forumEingriffsnormArt16RomII : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Brücke 2 (Live-Aufruf `EuLawLean.RomII.*`):**
-    Bestimmt Deliktsstatut (`art4DeliktRecht` / `art7UmweltRecht`) und Eingriffsnorm-Durchgriff
-    (`art16EingriffsnormAnwendbar`) im Vorher- und Nachher-Vergleich zu Art. 29 Abs. 7 CSDDD. -/
+    Bestimmt zuerst das Deliktsstatut (`art4DeliktRecht` / `art7UmweltRecht`), prüft anschließend
+    den historischen Richtlinienvorrang des **Art. 29 Abs. 7 a. F.** streng gegen den
+    Drittstaatsstatut-Status des ermittelten Statuts und beurteilt eine eigenständige
+    Eingriffsnorm des Forums (`art16EingriffsnormAnwendbar`) gesondert. -/
 def brueckeRomIICsddd
     (fassung : CsdddFassung)
     (forum : Mitgliedstaat)
     (schaden : CsdddSchadensArtRomII)
-    (nationalesForumOrdnetEingriffsnormAn : Option Bool) : RomIICsdddAbgleich :=
+    (nationalesForumOrdnetEingriffsnormAn : Option Bool := none) : RomIICsdddAbgleich :=
   let statut :=
     if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then .nichtAnwendbar
     else
       match schaden with
       | .menschenrechteArt4 d => RomII.art4DeliktRecht d
       | .umweltschaedigungArt7 u => RomII.art7UmweltRecht u
-  let eingriffFlag : Option Bool :=
-    match fassung with
-    | .erstfassung2024 | .stopTheClock2025 => some true
-    | .omnibusI2026 => nationalesForumOrdnetEingriffsnormAn
-  let eingriff := RomII.art16EingriffsnormAnwendbar forum (.mitgliedstaat forum) eingriffFlag
+  let rlVorrang : Ergebnis :=
+    if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then .nein
+    else
+      match fassung with
+      | .omnibusI2026 => .nein
+      | .erstfassung2024 | .stopTheClock2025 =>
+        match statutIstKeinMitgliedstaatsrecht statut with
+        | .ja => RomII.art16EingriffsnormAnwendbar forum (.mitgliedstaat forum) (some true)
+        | .nein => .nein
+        | .offen => .offen
+  let eigenstaendig :=
+    RomII.art16EingriffsnormAnwendbar forum (.mitgliedstaat forum) nationalesForumOrdnetEingriffsnormAn
+  let gesamt := ergebnisOder rlVorrang eigenstaendig
   { deliktsstatutRomII := statut
-    forumEingriffsnormArt16RomII := eingriff }
+    richtlinienVorrangArt29Abs7 := rlVorrang
+    eigenstaendigeForumEingriffsnormArt16RomII := eigenstaendig
+    forumEingriffsnormArt16RomII := gesamt }
 
 /-! ## Brücke 3: Brüssel-Ia-VO (`EuLawLean.BruesselIa.*`) × CSDDD Art. 2 & Art. 23 -/
 
 /-- Ergebnis der internationalen Zuständigkeitsprüfung nach Brüssel Ia für eine CSDDD-Zivilklage. -/
 structure BruesselIaCsdddAbgleich where
-  /-- Maßgebliches Zuständigkeitsregime nach Art. 4–6 Brüssel Ia (live aus `BruesselIa`). -/
+  /-- Maßgebliches Zuständigkeitsregime nach Art. 4–6 Brüssel Ia (live aus `BruesselIa`, unter
+      ausdrücklicher Weiterreichung aller Vorbehalte des Art. 6 Abs. 1 wie Art. 18 Abs. 1,
+      Art. 21 Abs. 2, Art. 24 und Art. 25!). -/
   zustaendigkeitsRegime : BruesselIa.ZustaendigkeitsRegime
   /-- Besteht der allgemeine Gerichtsstand nach Art. 4 Abs. 1 Brüssel Ia im `forum`? -/
   allgemeinerGerichtsstandArt4 : Ergebnis
   /-- Sind nationale (auch exorbitante) Gerichtsstände nach Art. 5 Abs. 2 vs. Art. 6 Abs. 2
-      zulässig (relevant insb. bei Drittlandsunternehmen nach Art. 2 Abs. 2 CSDDD trotz Art. 23)? -/
+      zulässig? Bei Eingreifen eines Art.-6-Abs.-1-Vorbehalts (z. B. Art. 25
+      Gerichtsstandsvereinbarung) stets `.nein`! -/
   exorbitanterGerichtsstandArt6 : Ergebnis
   /-- Kann ein mitverklagtes Tochterunternehmen bzw. ein Geschäftspartner über den
       Streitgenossengerichtsstand des **Art. 8 Nr. 1 Brüssel Ia** am EU-Ankerforum mitverklagt
@@ -315,20 +379,31 @@ deriving DecidableEq, Repr
     Prüft die internationale zivilgerichtliche Zuständigkeit gegenüber EU-Unternehmen (Art. 2 Abs. 1),
     Drittlandsunternehmen (Art. 2 Abs. 2 — Beachte: der aufsichtsrechtliche Bevollmächtigte nach
     Art. 23 CSDDD begründet keinen Wohnsitz nach Art. 63 Abs. 1 Brüssel Ia!) und mitverklagten
-    Tochterunternehmen (EU vs. Drittstaat) nach Art. 8 Nr. 1 Brüssel Ia. -/
+    Tochterunternehmen (EU vs. Drittstaat) nach Art. 8 Nr. 1 Brüssel Ia.
+    Reicht den Vorbehalt des Art. 6 Abs. 1 (`vorbehaltArt6`, explizit anzugeben — kein stilles
+    Unterdrücken von Art. 18 Abs. 1, Art. 21 Abs. 2, Art. 24 oder Art. 25!) unmittelbar an
+    `BruesselIa.zustaendigkeitsRegimeArt4Bis6` und `BruesselIa.exorbitanterGerichtsstandZulaessig`
+    weiter. -/
 def brueckeBruesselIaCsddd
     (forum : Mitgliedstaat)
     (hauptbeklagterWohnsitzArt63 : BruesselIa.Staat)
     (klaegerWohnsitz : BruesselIa.Staat)
+    (vorbehaltArt6 : BruesselIa.DrittstaatsVorbehaltArt6)
     (mitbeklagterWohnsitz : BruesselIa.Staat)
     (zusammenVerklagt : Bool)
-    (engeBeziehungKonnexitaet : Option Bool) : BruesselIaCsdddAbgleich :=
+    (engeBeziehungKonnexitaet : Option Bool)
+    (lArt26 : BruesselIa.LesartArt26Drittstaat := .wortlautArt6Abs1) : BruesselIaCsdddAbgleich :=
   let forumStaat := BruesselIa.Staat.mitgliedstaat forum
-  let regime := BruesselIa.zustaendigkeitsRegimeArt4Bis6 forumStaat hauptbeklagterWohnsitzArt63
+  let regime :=
+    BruesselIa.zustaendigkeitsRegimeArt4Bis6 forumStaat hauptbeklagterWohnsitzArt63 vorbehaltArt6 lArt26
   let art4 := BruesselIa.allgemeinerGerichtsstandArt4 forumStaat hauptbeklagterWohnsitzArt63
     hauptbeklagterWohnsitzArt63
-  let exorb := BruesselIa.exorbitanterGerichtsstandZulaessig forumStaat hauptbeklagterWohnsitzArt63
-    klaegerWohnsitz
+  let exorb :=
+    match regime with
+    | .bruesselIa => .nein
+    | _ =>
+      BruesselIa.exorbitanterGerichtsstandZulaessig forumStaat hauptbeklagterWohnsitzArt63
+        klaegerWohnsitz vorbehaltArt6
   let art8 := BruesselIa.gerichtsstandStreitgenossenArt8Nr1 {
     forum := forumStaat
     ankerbeklagterWohnsitz := hauptbeklagterWohnsitzArt63
@@ -351,23 +426,29 @@ structure VerbandsklagenCsdddAbgleich where
   /-- Handelt es sich bei den Geschädigten um Verbraucher nach Art. 3 Nr. 1 RL (EU) 2020/1828
       (live über `istVerbraucherArt3Nr1`)? -/
   geschaedigteSindVerbraucherArt3Nr1 : Ergebnis
-  /-- Besteht eine gewerkschaftliche, NGO- oder NHRI-Prozessstandschaft nach **Art. 29 Abs. 3 Buchst. d
-      CSDDD** (vor Omnibus I unionsrechtlich geboten; nach Omnibus I gestrichen → nur optionales
-      nationales Recht)? -/
-  prozessstandschaftArt29Abs3d : Ergebnis
+  /-- Besteht die unionsrechtlich vorgegebene Prozessstandschaft nach **Art. 29 Abs. 3 Buchst. d
+      CSDDD**? Vor Omnibus I nach den Kriterien des Art. 29 Abs. 3 Buchst. d a. F.; nach Omnibus I
+      stets `.nein` (ersatzlos gestrichen!). -/
+  unionsrechtlicheProzessstandschaftArt29Abs3d : Ergebnis
+  /-- Ist eine kollektive Klage / Verbandsklage nach dem jeweils anwendbaren Recht zulässig?
+      * Vor Omnibus I: Art. 29 Abs. 3 Buchst. d a. F. ODER eigenständige nationale Verbandsklage.
+      * Nach Omnibus I (`02024L1760-20260318`, ErwG 49 RL (EU) 2026/470): richtet sich
+        **ausschließlich** nach den Voraussetzungen des anwendbaren nationalen Rechts — vollständig
+        entkoppelt vom gestrichenen Art. 29 Abs. 3 Buchst. d a. F.! -/
+  kollektiveKlageNachAnwendbaremRecht : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Brücke 4 (Live-Aufruf `EuLawLean.Verbandsklagen.*`):**
     Verknüpft die Verbandsklagen-RL (`02020L1828-20260802`) mit dem Wegfall des Art. 29 Abs. 3
-    Buchst. d CSDDD durch Omnibus I (`RL (EU) 2026/470`). -/
+    Buchst. d CSDDD durch Omnibus I (`RL (EU) 2026/470`, ErwG 49). -/
 def brueckeVerbandsklagenCsddd
     (fassung : CsdddFassung)
     (verstossDurchUnternehmer : Option Bool)
     (verbraucherLage : Verbandsklagen.VerbraucherLageArt3Nr1)
     (kollektivinteressenVerbraucher : Option Bool)
     (nationaleAusdehnungErwG18 : Bool)
-    (ermächtigungUndNationaleKriterienArt29Abs3d : Option Bool)
-    (nationalesRechtErlaubtVerbandsklageNachOmnibusI : Option Bool) :
+    (ermaechtigungArt29Abs3dAlt : Option Bool)
+    (nationaleKollektivklageVoraussetzungenErfuellt : Option Bool) :
     VerbandsklagenCsdddAbgleich :=
   let vkl := Verbandsklagen.anwendungsbereichEroeffnetArt2 {
     verstossDurchUnternehmer := verstossDurchUnternehmer
@@ -377,36 +458,62 @@ def brueckeVerbandsklagenCsddd
     nationaleAusdehnungErwG18 := nationaleAusdehnungErwG18
   }
   let verbraucher := Verbandsklagen.istVerbraucherArt3Nr1 verbraucherLage
-  let standArt29 :=
+  let unionArt29Abs3d :=
+    match fassung with
+    | .erstfassung2024 | .stopTheClock2025 => optionBoolZuErgebnis ermaechtigungArt29Abs3dAlt
+    | .omnibusI2026 => .nein
+  let kollektivGesamt :=
     match fassung with
     | .erstfassung2024 | .stopTheClock2025 =>
-      optionBoolZuErgebnis ermächtigungUndNationaleKriterienArt29Abs3d
+      ergebnisOder (optionBoolZuErgebnis ermaechtigungArt29Abs3dAlt)
+        (optionBoolZuErgebnis nationaleKollektivklageVoraussetzungenErfuellt)
     | .omnibusI2026 =>
-      ergebnisUnd
-        (optionBoolZuErgebnis nationalesRechtErlaubtVerbandsklageNachOmnibusI)
-        (optionBoolZuErgebnis ermächtigungUndNationaleKriterienArt29Abs3d)
+      optionBoolZuErgebnis nationaleKollektivklageVoraussetzungenErfuellt
   { verbandsklagenRL2020_1828Eroeffnet := vkl
     geschaedigteSindVerbraucherArt3Nr1 := verbraucher
-    prozessstandschaftArt29Abs3d := standArt29 }
+    unionsrechtlicheProzessstandschaftArt29Abs3d := unionArt29Abs3d
+    kollektiveKlageNachAnwendbaremRecht := kollektivGesamt }
 
 /-! ## Brücke 5: Geschäftsgeheimnis-RL (`EuLawLean.Geschaeftsgeheimnisse.*`) × CSDDD Art. 5 Abs. 3, 13 Abs. 2, 29 Abs. 3 Buchst. e -/
 
+/-- Gewählte gerichtliche Schutzmaßnahme bei Beweisoffenlegung nach Art. 29 Abs. 3 Buchst. e CSDDD.
+    Art. 29 Abs. 3 Buchst. e verlangt „wirksame Maßnahmen“ zum Schutz vertraulicher Informationen —
+    ein Vertraulichkeitsclub nach Art. 9 RL (EU) 2016/943 ist **keine** notwendige Bedingung, wenn
+    andere wirksame Schutzmaßnahmen eingesetzt werden oder Art. 9 RL (EU) 2016/943 (Verfahren wegen
+    rechtswidrigen Erwerbs/Nutzung/Offenlegung eines Geschäftsgeheimnisses) nicht einschlägig ist! -/
+inductive SchutzmassnahmeArt29Abs3e where
+  /-- Andere wirksame gerichtliche Schutzmaßnahme nach Art. 29 Abs. 3 Buchst. e UAbs. 3
+      (z. B. Schwärzung, nichtvertrauliche Fassung, in-camera-Prüfung ohne Vertraulichkeitsclub). -/
+  | andereWirksameSchutzmassnahme
+  /-- Gerichtlicher Vertraulichkeitsclub: die spezifischen Anforderungen des Art. 9 Abs. 2–3
+      RL (EU) 2016/943 (`vertraulichkeitsClubKonformArt9`) greifen nur, sofern Art. 9 RL (EU)
+      2016/943 für das Verfahren einschlägig ist (`art9RL2016_943Einschlaegig`). -/
+  | vertraulichkeitsClub
+      (art9RL2016_943Einschlaegig : Option Bool)
+      (club : Geschaeftsgeheimnisse.VertraulichkeitsClubLageArt9)
+deriving DecidableEq, Repr
+
 /-- Offenlegungskontext an der Schnittstelle von CSDDD und RL (EU) 2016/943. -/
 inductive GeheimnisKontextCsddd where
-  /-- Art. 5 Abs. 3: Offenlegung eines Geschäftspartners gegenüber dem verpflichteten Unternehmen. -/
+  /-- Art. 5 Abs. 3: Geheimnisschutzschranke für Geschäftspartner gegenüber dem verpflichteten
+      Unternehmen. Art. 5 Abs. 3 begrenzt den Geheimnisschutz bei Partneridentität / wesentlichen
+      Risikoermittlungsdaten, begründet aber **nicht** aus sich heraus für jedes Nichtgeheimnis eine
+      eigenständige Offenlegungspflicht (`anderweitigeOffenlegungsgrundlage` bleibt erforderlich!). -/
   | lieferketteArt5Abs3
       (verschlusssacheOderSicherheitsinteresse : Option Bool)
       (partnerIdentitaetOderWesentlicheRisikoInfo : Option Bool)
       (erforderlichUndHinreichendBegruendet : Option Bool)
-  /-- Art. 13 Abs. 2: Informationsersuchen konsultierter Interessenträger („unbeschadet der
-      Richtlinie (EU) 2016/943“). -/
+      (anderweitigeOffenlegungsgrundlage : Option Bool := none)
+  /-- Art. 13 Abs. 2: Informationsbereitstellung an konsultierte Interessenträger („unbeschadet
+      der Richtlinie (EU) 2016/943“). -/
   | interessentraegerKonsultationArt13Abs2
       (informationSachdienlichUndRelevant : Option Bool)
   /-- Art. 29 Abs. 3 Buchst. e: Gerichtliche Anordnung zur Beweisoffenlegung im Zivilprozess
-      (verknüpft mit dem gerichtlichen Vertraulichkeitsclub nach Art. 9 RL (EU) 2016/943). -/
+      (mit differenzierter Prüfung von Art. 9 RL (EU) 2016/943 nur bei Einschlägigkeit und Wahl
+      eines Vertraulichkeitsclubs!). -/
   | gerichtsverfahrenBeweisArt29Abs3e
       (beweisLage : BeweisoffenlegungLageArt29Abs3e)
-      (vertraulichkeitsClub : Geschaeftsgeheimnisse.VertraulichkeitsClubLageArt9)
+      (schutzmassnahme : Option SchutzmassnahmeArt29Abs3e := none)
 deriving DecidableEq, Repr
 
 /-- Ergebnis der Geheimnisschutz-Brücke zwischen CSDDD und RL (EU) 2016/943. -/
@@ -429,36 +536,47 @@ def brueckeGeschaeftsgeheimnisseCsddd
   let istGeh := Geschaeftsgeheimnisse.istGeschaeftsgeheimnis kriterien
   let offenlegung : Ergebnis :=
     match kontext with
-    | .lieferketteArt5Abs3 verschluss wesentlich erfBegr =>
+    | .lieferketteArt5Abs3 verschluss wesentlich erfBegr offenlegungsGrundlage =>
       -- Verschlusssachen / wesentliche Sicherheitsinteressen schließen Pflicht stets aus!
-      match verschluss with
-      | some true => .nein
-      | _ =>
-        let sicherFrei := optionBoolNichtZuErgebnis verschluss
-        let gegenausnahme :=
-          ergebnisUnd (optionBoolZuErgebnis wesentlich) (optionBoolZuErgebnis erfBegr)
+      let sicherFrei := optionBoolNichtZuErgebnis verschluss
+      let gegenausnahme :=
+        ergebnisUnd (optionBoolZuErgebnis wesentlich) (optionBoolZuErgebnis erfBegr)
+      let nichtDurchGeheimnisschutzGesperrt :=
         match istGeh with
-        | .nein => ergebnisUnd sicherFrei (optionBoolZuErgebnis erfBegr)
+        | .nein => sicherFrei
         | .ja => ergebnisUnd sicherFrei gegenausnahme
-        | .offen =>
-          match gegenausnahme with
-          | .ja => ergebnisUnd sicherFrei .ja
-          | _ => ergebnisUnd sicherFrei .offen
+        | .offen => ergebnisUnd sicherFrei (ergebnisOder .offen gegenausnahme)
+      -- Art. 5 Abs. 3 begründet für sich allein keine Offenlegungspflicht ohne anderweitige Grundlage!
+      ergebnisUnd nichtDurchGeheimnisschutzGesperrt (optionBoolZuErgebnis offenlegungsGrundlage)
     | .interessentraegerKonsultationArt13Abs2 sachdienlich =>
       -- Art. 13 Abs. 2 gilt „unbeschadet der Richtlinie (EU) 2016/943“: bei Geschäftsgeheimnis keine Pflicht
       ergebnisUnd (ergebnisNicht istGeh) (optionBoolZuErgebnis sachdienlich)
-    | .gerichtsverfahrenBeweisArt29Abs3e bLage club =>
+    | .gerichtsverfahrenBeweisArt29Abs3e bLage schutz =>
       let beweisOk := beweisoffenlegungZulaessigArt29Abs3e bLage
       match istGeh with
       | .nein => beweisOk
-      | .ja => ergebnisUnd beweisOk (Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9 club)
+      | .ja =>
+        match schutz with
+        | some .andereWirksameSchutzmassnahme => beweisOk
+        | some (.vertraulichkeitsClub art9Einschlaegig club) =>
+          let clubOk := Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9 club
+          match art9Einschlaegig with
+          | some false => beweisOk
+          | some true => ergebnisUnd beweisOk clubOk
+          | none =>
+            match clubOk with
+            | .ja => beweisOk
+            | _ => ergebnisUnd beweisOk .offen
+        | none => ergebnisUnd beweisOk .offen
       | .offen =>
-        match beweisOk with
-        | .nein => .nein
-        | _ =>
+        match schutz with
+        | some .andereWirksameSchutzmassnahme => beweisOk
+        | some (.vertraulichkeitsClub (some false) _) => beweisOk
+        | some (.vertraulichkeitsClub _ club) =>
           match Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9 club with
-          | .ja => ergebnisUnd beweisOk .ja
-          | _ => .offen
+          | .ja => beweisOk
+          | _ => ergebnisUnd beweisOk .offen
+        | none => ergebnisUnd beweisOk .offen
   let rechtmArt3Abs2 :=
     match offenlegung with
     | .ja => Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2 (some true)
@@ -486,12 +604,16 @@ theorem stichtags_kette_streng_monoton :
 
 /-- **Brücke 1 (Beweis):**
     * Ein nicht beruflich verbundener betroffener Anwohner einer Lieferkettenfabrik (`unbeteiligterDritter`)
-      hat nach dem `26. 7. 2029` Zugang zum **Art.-14-CSDDD-Mechanismus** (`.ja`), aber **keinen**
-      Schutz nach **RL (EU) 2019/1937** (`.nein`).
-    * Ein Arbeitnehmer mit beruflichem Kontext und ordnungsgemäßer interner Meldung genießt ab dem
-      `26. 7. 2029` **beide** Schutzwege (`.ja` / `.ja`), während die CSDDD im Anhang Teil I.E.2
-      keine 0-Arbeitnehmer-Schwelle auslöst (`false`) und vor dem `26. 7. 2029` (z. B. `20290725`)
-      noch nicht anwendbar ist. -/
+      hat ab dem `26. 7. 2029` bei erfasstem Unternehmen und anwendbarem Umsetzungsrecht Zugang
+      zum **Art.-14-CSDDD-Mechanismus** (`.ja`), aber **keinen** Schutz nach **RL (EU) 2019/1937** (`.nein`).
+    * Am `26. 7. 2029` allein — ohne feststehende Unternehmenserfassung oder ohne anwendbares
+      nationales Umsetzungsrecht — bleiben sowohl Art.-14-Zugang als auch RL-2019/1937-Schutz
+      ehrlich **`.offen`**!
+    * **Begründeter Irrtum (Art. 6 Abs. 1 RL (EU) 2019/1937):** Liegt das konkrete Unternehmen
+      tatsächlich *außerhalb* der CSDDD (`.nein`), besteht kein Art.-14-Zugang (`.nein`), der
+      gutgläubige Arbeitnehmer bleibt bei anwendbarem Umsetzungsrecht aber nach Art. 6 RL 2019/1937
+      geschützt (`.ja`; bei offenem `hinreichenderGrundAnwendungsbereich := none` ehrlich `.offen`).
+    * Vor dem `26. 7. 2029` (`20290725`) ist die CSDDD unionsrechtlich noch nicht anwendbar (`.nein`). -/
 theorem bruecke1_hinweisgeber_zweispurigkeit_und_stichtag :
     let schutzOk : Hinweisgeber.SchutzLageArt6 := {
       hinreichenderGrundWahrheit := some true
@@ -499,41 +621,102 @@ theorem bruecke1_hinweisgeber_zweispurigkeit_und_stichtag :
       meldeweg := .internArt7
       wegVoraussetzungenErfuellt := .ja
     }
-    let anwohner := brueckeHinweisgeberCsddd 20290726 .unbeteiligterDritter (some false) schutzOk
-      none .betroffenePersonOderVertreter (some true) (some true) (some true)
-    let arbeitnehmer := brueckeHinweisgeberCsddd 20290726 .arbeitnehmerArt45AEUV (some true) schutzOk
-      none .betroffenePersonOderVertreter (some true) (some true) (some true)
-    let vorGeltung := brueckeHinweisgeberCsddd 20290725 .arbeitnehmerArt45AEUV (some true) schutzOk
-      none .betroffenePersonOderVertreter (some true) (some true) (some true)
+    let schutzIrrtumOffen : Hinweisgeber.SchutzLageArt6 := {
+      schutzOk with hinreichenderGrundAnwendungsbereich := none
+    }
+    let basisAnwohner : HinweisgeberCsdddFall := {
+      datum := 20290726
+      unternehmenImAnwendungsbereichCsddd := .ja
+      nationalesUmsetzungsrechtAnwendbar := some true
+      personKat := .unbeteiligterDritter
+      imBeruflichenKontext := some false
+      schutzLageArt6 := schutzOk
+      nationaleAnonymePflichtRL2019 := none
+      beschwerdeKatArt14 := .betroffenePersonOderVertreter
+      berechtigteBedenkenArt14 := some true
+      betrifftUmwelt := some true
+      meldungInformationArt14Abs5 := some true
+    }
+    let anwohner := brueckeHinweisgeberCsddd basisAnwohner
+    let arbeitnehmer := brueckeHinweisgeberCsddd {
+      basisAnwohner with
+      personKat := .arbeitnehmerArt45AEUV
+      imBeruflichenKontext := some true
+    }
+    let offenAmStichtag := brueckeHinweisgeberCsddd {
+      basisAnwohner with
+      unternehmenImAnwendungsbereichCsddd := .offen
+      nationalesUmsetzungsrechtAnwendbar := none
+      personKat := .arbeitnehmerArt45AEUV
+      imBeruflichenKontext := some true
+    }
+    let gutglaeubigerIrrtum := brueckeHinweisgeberCsddd {
+      basisAnwohner with
+      unternehmenImAnwendungsbereichCsddd := .nein
+      personKat := .arbeitnehmerArt45AEUV
+      imBeruflichenKontext := some true
+    }
+    let irrtumOffen := brueckeHinweisgeberCsddd {
+      basisAnwohner with
+      personKat := .arbeitnehmerArt45AEUV
+      imBeruflichenKontext := some true
+      schutzLageArt6 := schutzIrrtumOffen
+    }
+    let vorGeltung := brueckeHinweisgeberCsddd {
+      basisAnwohner with
+      datum := 20290725
+      personKat := .arbeitnehmerArt45AEUV
+      imBeruflichenKontext := some true
+    }
     anwohner.anhangStellungCsddd = .teilIAusserhalbIB ∧
     anwohner.nullSchwelleHinweisgeber = false ∧
+    anwohner.unionsrechtlicherStichtagErreicht = true ∧
     anwohner.hinweisgeberSchutzRL2019_1937 = .nein ∧
     anwohner.csdddArt14Zugang = .ja ∧
     anwohner.anonymePflichtHinweisgeberRL = .offen ∧
     arbeitnehmer.hinweisgeberSchutzRL2019_1937 = .ja ∧
     arbeitnehmer.csdddArt14Zugang = .ja ∧
+    offenAmStichtag.unionsrechtlicherStichtagErreicht = true ∧
+    offenAmStichtag.csdddArt14Zugang = .offen ∧
+    offenAmStichtag.hinweisgeberSchutzRL2019_1937 = .offen ∧
+    gutglaeubigerIrrtum.csdddArt14Zugang = .nein ∧
+    gutglaeubigerIrrtum.hinweisgeberSchutzRL2019_1937 = .ja ∧
+    irrtumOffen.hinweisgeberSchutzRL2019_1937 = .offen ∧
     vorGeltung.hinweisgeberSchutzRL2019_1937 = .nein ∧
     vorGeltung.csdddArt14Zugang = .nein := by
   decide
 
-/-- **Brücke 2 (Beweis — Rom II × Streichung Art. 29 Abs. 7 durch Omnibus I):**
+/-- **Brücke 2 (Beweis — Rom II × Art. 29 Abs. 7 a. F. bei Drittstaats- vs. MS-Statut & Omnibus I):**
+    * **Deutsches Forum + französisches Deliktsstatut (`FR`, Mitgliedstaatsrecht!):**
+      Selbst unter `erstfassung2024` greift Art. 29 Abs. 7 a. F. **nicht** (`.nein`), weil das
+      anwendbare Recht bereits das Recht eines Mitgliedstaats ist! Ohne eigenständige
+      Forum-Eingriffsnorm bleibt `forumEingriffsnormArt16RomII = .nein` (bei `none` ehrlich `.offen`).
     * **Menschenrechtsschaden in Drittstaat (`"BD"`), EU-Mutter in `DE`:**
       Art. 4 Abs. 1 Rom II beruft drittstaatliches Recht (`.recht (.drittstaat "BD")`). Unter
-      `erstfassung2024` griff Art. 29 Abs. 7 zwingend über Art. 16 Rom II ein (`.ja`); unter
-      `omnibusI2026` bleibt dies ohne nationale Eingriffsnorm ehrlich `.offen` (bzw. `.nein` bei
-      `some false`).
+      `erstfassung2024` griff Art. 29 Abs. 7 a. F. zwingend durch (`.ja`); unter `omnibusI2026`
+      entfällt der Richtlinienvorrang (`.nein`) und die Eingriffsnormwirkung hängt allein vom
+      nationalen Recht des Forums ab (`.offen` bei `none`, `.nein` bei `some false`).
     * **Umweltschaden in Drittstaat (`"BD"`), Handlungsort/Zentrale in `DE`:**
       Über das Wahlrecht des **Art. 7 Rom II** kann der Geschädigte auch *nach* Omnibus I
       weiterhin deutsches Recht (`.recht (.mitgliedstaat .DE)`) wählen — selbst ohne Art. 29 Abs. 7!
     * **Dänemark-Ausschluss (`Art. 1 Abs. 4 Rom II`):** Vor einem dänischen Gericht (`.DK`) greift
       Art. 16 Rom II selbst unter altem Art. 29 Abs. 7 niemals (`.nein`). -/
 theorem bruecke2_romII_omnibusI_eingriffsnorm_und_umweltasymmetrie :
-    let menschenrechtsFall : RomII.DeliktFall := {
+    let menschenrechtsFallDrittstaat : RomII.DeliktFall := {
       handlungsort := .mitgliedstaat .DE
       erfolgsort := .drittstaat "BD"
       indirekterFolgeort := none
       aufenthaltHaftpflichtiger := .mitgliedstaat .DE
       aufenthaltGeschaedigter := .drittstaat "BD"
+      offensichtlichEngereVerbindung := some false
+      engereVerbindungStaat := none
+    }
+    let menschenrechtsFallFrankreich : RomII.DeliktFall := {
+      handlungsort := .mitgliedstaat .DE
+      erfolgsort := .mitgliedstaat .FR
+      indirekterFolgeort := none
+      aufenthaltHaftpflichtiger := .mitgliedstaat .DE
+      aufenthaltGeschaedigter := .mitgliedstaat .FR
       offensichtlichEngereVerbindung := some false
       engereVerbindungStaat := none
     }
@@ -544,58 +727,84 @@ theorem bruecke2_romII_omnibusI_eingriffsnorm_und_umweltasymmetrie :
       aufenthaltGeschaedigter := .drittstaat "BD"
       geschaedigterWaehltHandlungsort := some true
     }
-    let mrAlt := brueckeRomIICsddd .erstfassung2024 .DE (.menschenrechteArt4 menschenrechtsFall) none
-    let mrNeuOffen := brueckeRomIICsddd .omnibusI2026 .DE (.menschenrechteArt4 menschenrechtsFall) none
-    let mrNeuNein := brueckeRomIICsddd .omnibusI2026 .DE (.menschenrechteArt4 menschenrechtsFall) (some false)
-    let umweltNeu := brueckeRomIICsddd .omnibusI2026 .DE (.umweltschaedigungArt7 umweltFallMitWahl) (some false)
-    let mrDaenemark := brueckeRomIICsddd .erstfassung2024 .DK (.menschenrechteArt4 menschenrechtsFall) (some true)
-    mrAlt.deliktsstatutRomII = .recht (.drittstaat "BD") ∧
-    mrAlt.forumEingriffsnormArt16RomII = .ja ∧
+    let mrAltDrittstaat :=
+      brueckeRomIICsddd .erstfassung2024 .DE (.menschenrechteArt4 menschenrechtsFallDrittstaat) none
+    let mrAltFrankreichNein :=
+      brueckeRomIICsddd .erstfassung2024 .DE (.menschenrechteArt4 menschenrechtsFallFrankreich) (some false)
+    let mrAltFrankreichOffen :=
+      brueckeRomIICsddd .erstfassung2024 .DE (.menschenrechteArt4 menschenrechtsFallFrankreich) none
+    let mrNeuOffen :=
+      brueckeRomIICsddd .omnibusI2026 .DE (.menschenrechteArt4 menschenrechtsFallDrittstaat) none
+    let mrNeuNein :=
+      brueckeRomIICsddd .omnibusI2026 .DE (.menschenrechteArt4 menschenrechtsFallDrittstaat) (some false)
+    let umweltNeu :=
+      brueckeRomIICsddd .omnibusI2026 .DE (.umweltschaedigungArt7 umweltFallMitWahl) (some false)
+    let mrDaenemark :=
+      brueckeRomIICsddd .erstfassung2024 .DK (.menschenrechteArt4 menschenrechtsFallDrittstaat) (some true)
+    mrAltDrittstaat.deliktsstatutRomII = .recht (.drittstaat "BD") ∧
+    mrAltDrittstaat.richtlinienVorrangArt29Abs7 = .ja ∧
+    mrAltDrittstaat.forumEingriffsnormArt16RomII = .ja ∧
+    mrAltFrankreichNein.deliktsstatutRomII = .recht (.mitgliedstaat .FR) ∧
+    mrAltFrankreichNein.richtlinienVorrangArt29Abs7 = .nein ∧
+    mrAltFrankreichNein.forumEingriffsnormArt16RomII = .nein ∧
+    mrAltFrankreichOffen.richtlinienVorrangArt29Abs7 = .nein ∧
+    mrAltFrankreichOffen.forumEingriffsnormArt16RomII = .offen ∧
+    mrNeuOffen.richtlinienVorrangArt29Abs7 = .nein ∧
     mrNeuOffen.forumEingriffsnormArt16RomII = .offen ∧
     mrNeuNein.forumEingriffsnormArt16RomII = .nein ∧
     umweltNeu.deliktsstatutRomII = .recht (.mitgliedstaat .DE) ∧
     umweltNeu.forumEingriffsnormArt16RomII = .nein ∧
     mrDaenemark.deliktsstatutRomII = .nichtAnwendbar ∧
+    mrDaenemark.richtlinienVorrangArt29Abs7 = .nein ∧
     mrDaenemark.forumEingriffsnormArt16RomII = .nein := by
   decide
 
-/-- **Brücke 3 (Beweis — Brüssel Ia × EU-Unternehmen vs. Drittlandsunternehmen & Drittstaatentochter):**
+/-- **Brücke 3 (Beweis — Brüssel Ia × EU-Unternehmen vs. Drittlandsunternehmen, Art.-6-Vorbehalte & Drittstaatentochter):**
     * EU-Unternehmen (`DE`) als Beklagter in `DE`: Brüssel-Ia-Regime, Art. 4 `.ja`, exorbitante
       Gerichtsstände verboten (`.nein`); EU-Tochter (`FR`) über Art. 8 Nr. 1 mitverklagbar (`.ja` bei
       Konnexität, `.offen` bei ungeklärter Konnexität).
     * **Drittstaatentochter (`"BD"`)** kann selbst neben einer EU-Mutter (`DE`) **nicht** über
       Art. 8 Nr. 1 Brüssel Ia mitverklagt werden (`.nein`)!
-    * **Drittlandsunternehmen nach Art. 2 Abs. 2 CSDDD (`"US"`)** (trotz EU-Bevollmächtigtem nach
-      Art. 23 CSDDD!): fällt aus Art. 4 Abs. 1 heraus (`.nein`) ins nationale Zuständigkeitsrecht
-      nach Art. 6 Abs. 1 Brüssel Ia (`.nationalesRechtForum`; bei Klägerwohnsitz im Forum
-      exorbitanter Gerichtsstand nach Art. 6 Abs. 2 `.ja`). -/
+    * **Drittlandsunternehmen (`"US"`) ohne Art.-6-Abs.-1-Vorbehalt (`.keiner`):** fällt aus Art. 4
+      Abs. 1 heraus (`.nein`) ins nationale Zuständigkeitsrecht nach Art. 6 Abs. 1 Brüssel Ia
+      (`.nationalesRechtForum`; bei Klägerwohnsitz im Forum exorbitanter Gerichtsstand nach Art. 6 Abs. 2 `.ja`).
+    * **Drittlandsunternehmen (`"US"`) mit wirksamer Gerichtsstandsvereinbarung nach Art. 25
+      (`.gerichtsstandsvereinbarungArt25`):** Vorbehalt des Art. 6 Abs. 1 greift → `.bruesselIa`
+      und Ausschluss exorbitanter nationaler Gerichtsstände (`.nein`)! -/
 theorem bruecke3_bruesselIa_eu_vs_drittland_und_drittstaatentochter :
     let euMitEuTochter := brueckeBruesselIaCsddd .DE (.mitgliedstaat .DE) (.drittstaat "BD")
-      (.mitgliedstaat .FR) true (some true)
+      .keiner (.mitgliedstaat .FR) true (some true)
     let euMitEuTochterOffen := brueckeBruesselIaCsddd .DE (.mitgliedstaat .DE) (.drittstaat "BD")
-      (.mitgliedstaat .FR) true none
+      .keiner (.mitgliedstaat .FR) true none
     let euMitDrittTochter := brueckeBruesselIaCsddd .DE (.mitgliedstaat .DE) (.drittstaat "BD")
-      (.drittstaat "BD") true (some true)
-    let drittlandUnternehmen := brueckeBruesselIaCsddd .DE (.drittstaat "US") (.mitgliedstaat .DE)
-      (.drittstaat "BD") true (some true)
+      .keiner (.drittstaat "BD") true (some true)
+    let drittlandGrundfall := brueckeBruesselIaCsddd .DE (.drittstaat "US") (.mitgliedstaat .DE)
+      .keiner (.drittstaat "BD") true (some true)
+    let drittlandMitArt25 := brueckeBruesselIaCsddd .DE (.drittstaat "US") (.mitgliedstaat .DE)
+      .gerichtsstandsvereinbarungArt25 (.drittstaat "BD") true (some true)
     euMitEuTochter.zustaendigkeitsRegime = .bruesselIa ∧
     euMitEuTochter.allgemeinerGerichtsstandArt4 = .ja ∧
     euMitEuTochter.exorbitanterGerichtsstandArt6 = .nein ∧
     euMitEuTochter.streitgenossenGerichtsstandArt8Nr1 = .ja ∧
     euMitEuTochterOffen.streitgenossenGerichtsstandArt8Nr1 = .offen ∧
     euMitDrittTochter.streitgenossenGerichtsstandArt8Nr1 = .nein ∧
-    drittlandUnternehmen.zustaendigkeitsRegime = .nationalesRechtForum ∧
-    drittlandUnternehmen.allgemeinerGerichtsstandArt4 = .nein ∧
-    drittlandUnternehmen.exorbitanterGerichtsstandArt6 = .ja := by
+    drittlandGrundfall.zustaendigkeitsRegime = .nationalesRechtForum ∧
+    drittlandGrundfall.allgemeinerGerichtsstandArt4 = .nein ∧
+    drittlandGrundfall.exorbitanterGerichtsstandArt6 = .ja ∧
+    drittlandMitArt25.zustaendigkeitsRegime = .bruesselIa ∧
+    drittlandMitArt25.allgemeinerGerichtsstandArt4 = .nein ∧
+    drittlandMitArt25.exorbitanterGerichtsstandArt6 = .nein := by
   decide
 
 /-- **Brücke 4 (Beweis — Verbandsklagen-RL × Streichung Art. 29 Abs. 3 Buchst. d durch Omnibus I):**
     * RL (EU) 2020/1828 ist für CSDDD-Verstöße niemals unionsrechtlich eröffnet (`.nein`), da
       `RL (EU) 2024/1760` nicht in Anhang I aufgenommen wurde; zudem sind juristische Personen
       oder im beruflichen Kontext geschädigte Beschäftigte keine Verbraucher (`.nein`).
-    * Die gewerkschaftliche/NGO-Prozessstandschaft nach Art. 29 Abs. 3 Buchst. d war unter
-      `erstfassung2024` unionsrechtlich garantiert (`.ja`), hängt aber unter `omnibusI2026`
-      vollständig vom nationalen Recht ab (`.offen` bei `none`, `.nein` bei `some false`). -/
+    * Die unionsrechtliche Prozessstandschaft nach Art. 29 Abs. 3 Buchst. d galt unter
+      `erstfassung2024` (`.ja`), entfällt aber unter `omnibusI2026` vollständig (`.nein`).
+    * Nach Omnibus I hängt eine eigenständige nationale Verbandsklage **allein** vom nationalen
+      Recht ab: selbst bei fehlender früherer Art.-29-Abs.-3-Buchst.-d-Ermächtigung (`some false`)
+      ergibt zulässiges nationales Recht (`some true`) ehrlich **`.ja`** (und bei `none` `.offen`)! -/
 theorem bruecke4_verbandsklagen_kollektiver_rechtsschutz_luecke :
     let jurPerson : Verbandsklagen.VerbraucherLageArt3Nr1 := {
       natuerlichePerson := false
@@ -607,26 +816,35 @@ theorem bruecke4_verbandsklagen_kollektiver_rechtsschutz_luecke :
       false (some true) none
     let neuNein := brueckeVerbandsklagenCsddd .omnibusI2026 (some true) jurPerson (some false)
       false (some true) (some false)
+    let neuEigenstaendigNational := brueckeVerbandsklagenCsddd .omnibusI2026 (some true) jurPerson
+      (some false) false (some false) (some true)
     alt.verbandsklagenRL2020_1828Eroeffnet = .nein ∧
     alt.geschaedigteSindVerbraucherArt3Nr1 = .nein ∧
-    alt.prozessstandschaftArt29Abs3d = .ja ∧
+    alt.unionsrechtlicheProzessstandschaftArt29Abs3d = .ja ∧
+    alt.kollektiveKlageNachAnwendbaremRecht = .ja ∧
     neuOffen.verbandsklagenRL2020_1828Eroeffnet = .nein ∧
-    neuOffen.prozessstandschaftArt29Abs3d = .offen ∧
-    neuNein.prozessstandschaftArt29Abs3d = .nein := by
+    neuOffen.unionsrechtlicheProzessstandschaftArt29Abs3d = .nein ∧
+    neuOffen.kollektiveKlageNachAnwendbaremRecht = .offen ∧
+    neuNein.kollektiveKlageNachAnwendbaremRecht = .nein ∧
+    neuEigenstaendigNational.unionsrechtlicheProzessstandschaftArt29Abs3d = .nein ∧
+    neuEigenstaendigNational.kollektiveKlageNachAnwendbaremRecht = .ja := by
   decide
 
 /-- **Brücke 5 (Beweis — Geschäftsgeheimnis-RL × Art. 5 Abs. 3, Art. 13 Abs. 2, Art. 29 Abs. 3 Buchst. e):**
     * **Art. 5 Abs. 3 (Lieferkette):** Ein echtes Geschäftsgeheimnis muss grundsätzlich *nicht*
       offengelegt werden (`.nein`), *wohl aber* bei der gesetzlichen Gegenausnahme (Partneridentität /
-      wesentliche Risikoermittlungsdaten, erforderlich & begründet → `.ja`, zugleich rechtmäßig nach
-      Art. 3 Abs. 2 RL (EU) 2016/943!); bei Verschlusssachen stets `.nein`.
-    * **Art. 13 Abs. 2 (Interessenträger):** Echte Geschäftsgeheimnisse sind gegenüber konsultierten
-      Interessenträgern geschützt (`.nein`), Nicht-Geschäftsgeheimnisse bei Sachdienlichkeit
-      offenzulegen (`.ja`).
-    * **Art. 29 Abs. 3 Buchst. e × Art. 9 RL (EU) 2016/943 (Zivilprozess):** Gerichtliche
-      Offenlegung vertraulicher Beweise erfordert einen Art.-9-konformen Vertraulichkeitsclub mit
-      mindestens `1` natürlichen Person je Partei (`natuerlichePersonenKlaeger = 0` → `.nein`,
-      `≥ 1` bei Verhältnismäßigkeit → `.ja`, offen bei `none` → `.offen`). -/
+      wesentliche Risikoermittlungsdaten, erforderlich & begründet) *und* bestehender rechtlicher bzw.
+      vertraglicher Offenlegungsgrundlage (`.ja`, zugleich rechtmäßig nach Art. 3 Abs. 2 RL 2016/943!).
+      Für ein Nicht-Geschäftsgeheimnis begründet Art. 5 Abs. 3 allein **keine** Offenlegungspflicht
+      ohne anderweitige Grundlage (`some false` → `.nein`, `none` → `.offen`). Verschlusssachen stets `.nein`.
+    * **Art. 13 Abs. 2 (Interessenträger):** Echte Geschäftsgeheimnisse sind geschützt (`.nein`),
+      Nicht-Geschäftsgeheimnisse bei Sachdienlichkeit offenzulegen (`.ja`).
+    * **Art. 29 Abs. 3 Buchst. e × Art. 9 RL (EU) 2016/943 (Zivilprozess):**
+      - Bei anderen wirksamen Schutzmaßnahmen (`.andereWirksameSchutzmassnahme`) ist die
+        Beweisoffenlegung auch ohne Vertraulichkeitsclub zulässig (`.ja`).
+      - Die Club-Regeln des Art. 9 RL (EU) 2016/943 greifen nur bei Einschlägigkeit von Art. 9
+        (`some true`) und Wahl eines Vertraulichkeitsclubs (`natuerlichePersonenKlaeger = 0` → `.nein`,
+        `≥ 1` bei Verhältnismäßigkeit → `.ja`). -/
 theorem bruecke5_geschaeftsgeheimnisse_drei_schnittstellen :
     let echtesGeheimnis : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien := {
       geheim := some true
@@ -659,29 +877,41 @@ theorem bruecke5_geschaeftsgeheimnisse_drei_schnittstellen :
       clubKonform with natuerlichePersonenKlaeger := 0
     }
     let ketteNormal := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
-      (.lieferketteArt5Abs3 (some false) (some false) (some true))
+      (.lieferketteArt5Abs3 (some false) (some false) (some true) (some true))
     let ketteAusnahme := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
-      (.lieferketteArt5Abs3 (some false) (some true) (some true))
+      (.lieferketteArt5Abs3 (some false) (some true) (some true) (some true))
+    let ketteNichtGeheimnisOhneGrundlage := brueckeGeschaeftsgeheimnisseCsddd keinGeheimnis
+      (.lieferketteArt5Abs3 (some false) (some false) (some true) (some false))
+    let ketteNichtGeheimnisOffen := brueckeGeschaeftsgeheimnisseCsddd keinGeheimnis
+      (.lieferketteArt5Abs3 (some false) (some false) (some true) none)
     let ketteVerschluss := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
-      (.lieferketteArt5Abs3 (some true) (some true) (some true))
+      (.lieferketteArt5Abs3 (some true) (some true) (some true) (some true))
     let konsGeheim := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
       (.interessentraegerKonsultationArt13Abs2 (some true))
     let konsOffen := brueckeGeschaeftsgeheimnisseCsddd keinGeheimnis
       (.interessentraegerKonsultationArt13Abs2 (some true))
-    let gerichtKonform := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
-      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk clubKonform)
-    let gerichtUnzulaessig := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
-      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk clubOhneKlaegerPerson)
+    let gerichtAndereSchutzmassnahme := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
+      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk (some .andereWirksameSchutzmassnahme))
+    let gerichtClubArt9Konform := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
+      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk (some (.vertraulichkeitsClub (some true) clubKonform)))
+    let gerichtClubArt9Unzulaessig := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
+      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk (some (.vertraulichkeitsClub (some true) clubOhneKlaegerPerson)))
+    let gerichtClubOhneArt9 := brueckeGeschaeftsgeheimnisseCsddd echtesGeheimnis
+      (.gerichtsverfahrenBeweisArt29Abs3e beweisOk (some (.vertraulichkeitsClub (some false) clubOhneKlaegerPerson)))
     ketteNormal.istGeschaeftsgeheimnis = .ja ∧
     ketteNormal.offenlegungZulaessigOderPflicht = .nein ∧
     ketteAusnahme.offenlegungZulaessigOderPflicht = .ja ∧
     ketteAusnahme.rechtmaessigkeitNachArt3Abs2RL2016_943 = .ja ∧
+    ketteNichtGeheimnisOhneGrundlage.offenlegungZulaessigOderPflicht = .nein ∧
+    ketteNichtGeheimnisOffen.offenlegungZulaessigOderPflicht = .offen ∧
     ketteVerschluss.offenlegungZulaessigOderPflicht = .nein ∧
     konsGeheim.offenlegungZulaessigOderPflicht = .nein ∧
     konsOffen.offenlegungZulaessigOderPflicht = .ja ∧
-    gerichtKonform.offenlegungZulaessigOderPflicht = .ja ∧
-    gerichtKonform.rechtmaessigkeitNachArt3Abs2RL2016_943 = .ja ∧
-    gerichtUnzulaessig.offenlegungZulaessigOderPflicht = .nein := by
+    gerichtAndereSchutzmassnahme.offenlegungZulaessigOderPflicht = .ja ∧
+    gerichtClubArt9Konform.offenlegungZulaessigOderPflicht = .ja ∧
+    gerichtClubArt9Konform.rechtmaessigkeitNachArt3Abs2RL2016_943 = .ja ∧
+    gerichtClubArt9Unzulaessig.offenlegungZulaessigOderPflicht = .nein ∧
+    gerichtClubOhneArt9.offenlegungZulaessigOderPflicht = .ja := by
   decide
 
 end EuLawLean.CSDDD
