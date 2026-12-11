@@ -459,13 +459,17 @@ def verlaengerungZulaessigArt5Abs9 (a : AntwortPflichtAnfrageArt5Abs9) : Ergebni
     * Eine Antwort an Tag `20` ist **verspätet** (`.nein`), wenn wirksam eine kürzere angemessene
       Frist (z. B. `10` Arbeitstage) gesetzt und nicht (wirksam) verlängert wurde!
     * Ist eine beantragte Verlängerung **unwirksam** (`verlaengerungZulaessigArt5Abs9 = .nein`,
-      z. B. mangels komplexer Streitigkeit oder fehlender Unterrichtung), fällt die Prüfung exakt auf
-      die Ausgangsfrist zurück — bleibt deren Angemessenheit ungeklärt (`none`), bleibt die
-      Rechtzeitigkeit bis Tag `20` folgerichtig `.offen`.
+      z. B. mangels komplexer Streitigkeit oder fehlender Unterrichtung), fällt die Prüfung auf
+      die Ausgangsfrist (`ohneWirksameVerlaengerung`) zurück — bleibt deren Angemessenheit
+      ungeklärt (`none`), bleibt die Rechtzeitigkeit bis Tag `20` folgerichtig `.offen`.
+    * Wird dagegen bei wirksamer oder ungeklärter Verlängerung die eingetragene Verlängerungsfrist
+      überschritten (`verstricheneArbeitstage > verlaengerteFristArbeitstage`), ist die Antwort
+      stets verspätet (`.nein`) — auch bei `gesetzteFristAngemessen = some false` oder `none`.
     * Jede Antwort nach Tag `20` ohne wirksame Verlängerung sowie jede Antwort nach Tag `30` (oder
       ohne Antwort) ist `.nein` (während bei `gesetzteFristAngemessen = none` nach Tag `20` ohne
-      wirksame Verlängerung die Fallschließung aus Monotoniegründen `.offen` bleibt, bis die
-      Angemessenheit der gesetzten Frist geklärt ist). -/
+      wirksame Verlängerung sowie bei wirksamer Verlängerung nach Ablauf von
+      `verlaengerteFristArbeitstage` die Fallschließung wegen ungeklärter Fristangemessenheit
+      `.offen` bleibt). -/
 def antwortFristgerechtArt5Abs9 (stand : AdrRechtsstand)
     (a : AntwortPflichtAnfrageArt5Abs9) : Ergebnis :=
   if !antwortPflichtBestehtArt5Abs9 stand a.niederlassung a.vonZustaendigerAsStelleKontaktiert a.ausnahme then
@@ -493,11 +497,11 @@ def antwortFristgerechtArt5Abs9 (stand : AdrRechtsstand)
       match verlaengerungZulaessigArt5Abs9 a with
       | .ja =>
           if a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage then .ja
-          else ohneWirksameVerlaengerung
+          else .nein
       | .nein => ohneWirksameVerlaengerung
       | .offen =>
           if a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage then .offen
-          else ohneWirksameVerlaengerung
+          else .nein
 
 /-- **Art. 5 Abs. 9 UAbs. 2:** Darf die AS-Stelle bei ausbleibender Antwort von einer Ablehnung
     ausgehen und den Fall schließen?
@@ -939,6 +943,69 @@ theorem art5_abs9_antwortpflicht_kanten_und_drittland_asymmetrie :
                      , komplexOderAussergewoehnlich := some true
                      , verbraucherUeberVerlaengerungUnterrichtet := true
                      , verbraucherUeberFallSchliessungInformiert := true } = .nein ∧
+    -- Regression-Schutz: Kürzere Verlängerung bis Tag 12 mit Antwort/Schweigen an Tag 15:
+    -- bei wirksamer oder ungeklärter Verlängerung stets `.nein` (auch bei `some false`), bei
+    -- unwirksamer Verlängerung Rückfall auf Ausgangsfrist (`some false` → `.offen`/`.nein`):
+    antwortFristgerechtArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some true, verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true } = .nein ∧
+    fallSchliessungBeiSchweigenZulaessigArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some true, hatGeantwortet := false
+                     , verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true
+                     , verbraucherUeberFallSchliessungInformiert := true } = .ja ∧
+    antwortFristgerechtArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true } = .nein ∧
+    fallSchliessungBeiSchweigenZulaessigArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, hatGeantwortet := false
+                     , verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true
+                     , verbraucherUeberFallSchliessungInformiert := true } = .nein ∧
+    antwortFristgerechtArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := none
+                     , verbraucherUeberVerlaengerungUnterrichtet := true } = .nein ∧
+    fallSchliessungBeiSchweigenZulaessigArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, hatGeantwortet := false
+                     , verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := none
+                     , verbraucherUeberVerlaengerungUnterrichtet := true
+                     , verbraucherUeberFallSchliessungInformiert := true } = .nein ∧
+    antwortFristgerechtArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := none, verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true } = .nein ∧
+    fallSchliessungBeiSchweigenZulaessigArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := none, hatGeantwortet := false
+                     , verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some true
+                     , verbraucherUeberVerlaengerungUnterrichtet := true
+                     , verbraucherUeberFallSchliessungInformiert := true } = .offen ∧
+    antwortFristgerechtArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some false
+                     , verbraucherUeberVerlaengerungUnterrichtet := true } = .offen ∧
+    fallSchliessungBeiSchweigenZulaessigArt5Abs9 .modernisiert2025Ab20280920
+      { euFrist10 with gesetzteFristAngemessen := some false, hatGeantwortet := false
+                     , verstricheneArbeitstage := 15
+                     , fristVerlaengert := true, verlaengerteFristArbeitstage := 12
+                     , komplexOderAussergewoehnlich := some false
+                     , verbraucherUeberVerlaengerungUnterrichtet := true
+                     , verbraucherUeberFallSchliessungInformiert := true } = .nein ∧
     -- Drittlandunternehmer und gesetzliche Teilnahmepflicht ausgenommen:
     antwortPflichtBestehtArt5Abs9 .modernisiert2025Ab20280920 .drittstaat true .keineAusnahme = false ∧
     antwortPflichtBestehtArt5Abs9 .modernisiert2025Ab20280920 (.euMitgliedstaat .DE) true
@@ -1077,10 +1144,10 @@ theorem art5_abs9_unwirksame_verlaengerung_wie_ohne_verlaengerung
 
 /-- **Exakte Fristkonsistenz bei ungeklärter Angemessenheit der Ausgangsfrist bis Tag `20`:**
     Bleibt `gesetzteFristAngemessen = none`, sind fristgerechte Antwort und Zulässigkeit der
-    Fallschließung bis Tag `20` (`≤ antwortFristRegelArbeitstageArt5Abs9`) — einschließlich
-    wirksamer, unwirksamer und ungeklärter Verlängerungen — exakt dual
-    (nach Tag `20` ohne wirksame Verlängerung bleibt die Fallschließung aus Monotoniegründen
-    `.offen`, während die Antwort am gesetzlichen 20-Tage-Deckel `.nein` ist). -/
+    Fallschließung bis zum Ablauf der jeweils maßgeblichen Frist (`≤ 20` Arbeitstage und — sofern
+    eine nicht-unwirksame Verlängerung greift — `≤ verlaengerteFristArbeitstage`) exakt dual
+    (nach Ablauf der wirksamen Frist bleibt die Fallschließung wegen ungeklärter Angemessenheit der
+    Ausgangsfrist aus Monotoniegründen `.offen`, während die Antwort `.nein` ist). -/
 theorem art5_abs9_antwort_und_fallschliessung_konsistent_bei_offener_angemessenheit
     (stand : AdrRechtsstand) (a : AntwortPflichtAnfrageArt5Abs9)
     (hPflicht : antwortPflichtBestehtArt5Abs9 stand a.niederlassung
@@ -1089,6 +1156,9 @@ theorem art5_abs9_antwort_und_fallschliessung_konsistent_bei_offener_angemessenh
     (hMax : a.gesetzteFristArbeitstage ≤ antwortFristRegelArbeitstageArt5Abs9)
     (hAng : a.gesetzteFristAngemessen = none)
     (hLe20 : a.verstricheneArbeitstage ≤ antwortFristRegelArbeitstageArt5Abs9)
+    (hNichtUeberVerlaengerung : a.fristVerlaengert = true →
+      verlaengerungZulaessigArt5Abs9 a ≠ .nein →
+      a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage)
     (hInfo : a.verbraucherUeberFallSchliessungInformiert = true) :
     fallSchliessungBeiSchweigenZulaessigArt5Abs9 stand { a with hatGeantwortet := false } =
       ergebnisNicht (antwortFristgerechtArt5Abs9 stand { a with hatGeantwortet := true }) := by
@@ -1140,14 +1210,13 @@ theorem art5_abs9_antwort_und_fallschliessung_konsistent_bei_offener_angemessenh
       cases hK : a.komplexOderAussergewoehnlich with
       | none =>
           simp only [vonOption]
+          have hLeV : a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage := by
+            apply hNichtUeberVerlaengerung hF
+            simp [hF, hCond, hK, vonOption]
+          have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
           by_cases hLeG : a.verstricheneArbeitstage ≤ a.gesetzteFristArbeitstage
-          · have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
-            simp [hLeG, hGtV, ergebnisNicht]
-          · by_cases hLeV : a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage
-            · have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
-              simp [hLeG, hLeV, hGtV, ergebnisNicht]
-            · have hGtV : a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage := by omega
-              simp [hLeG, hLeV, hGtV, ergebnisNicht]
+          · simp [hLeG, hGtV, ergebnisNicht]
+          · simp [hLeG, hLeV, hGtV, ergebnisNicht]
       | some b =>
           cases b
           · simp only [vonOption]
@@ -1157,14 +1226,13 @@ theorem art5_abs9_antwort_und_fallschliessung_konsistent_bei_offener_angemessenh
             · have hGtG : a.verstricheneArbeitstage > a.gesetzteFristArbeitstage := by omega
               simp [hLeG, hGtG, ergebnisNicht]
           · simp only [vonOption]
+            have hLeV : a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage := by
+              apply hNichtUeberVerlaengerung hF
+              simp [hF, hCond, hK, vonOption]
+            have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
             by_cases hLeG : a.verstricheneArbeitstage ≤ a.gesetzteFristArbeitstage
-            · have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
-              simp [hLeG, hGtV, ergebnisNicht]
-            · by_cases hLeV : a.verstricheneArbeitstage ≤ a.verlaengerteFristArbeitstage
-              · have hGtV : ¬(a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage) := by omega
-                simp [hLeG, hLeV, hGtV, ergebnisNicht]
-              · have hGtV : a.verstricheneArbeitstage > a.verlaengerteFristArbeitstage := by omega
-                simp [hLeG, hLeV, hGtV, ergebnisNicht]
+            · simp [hLeG, hGtV, ergebnisNicht]
+            · simp [hLeG, hLeV, hGtV, ergebnisNicht]
 
 /-- **ODR-Zeitachse (VO (EU) Nr. 524/2013 & VO (EU) 2024/3228) & Governance-Kanten (Art. 7, 14, 20, 24):**
     1. **Exakte ODR-Startkanten (`20160108`/`20160109` und `20160214`/`20160215`):**
