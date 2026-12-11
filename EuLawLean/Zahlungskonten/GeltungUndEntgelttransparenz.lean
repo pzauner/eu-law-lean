@@ -12,11 +12,26 @@ Amtsblatt ABl. L 257 vom 28. 8. 2014, S. 214 (`32014L0092`).
 Quellen- und Fassungshinweis (CELLAR-Audit):
 * `32014L0092` (ABl. L 257 vom 28. 8. 2014, S. 214) ist die **einzige maßgebliche deutsche Fassung**.
   Es existieren keine Änderungsrechtsakte bis 2026; die konsolidierte Fassung
-  `02014L0092-20140828` (nur `CES`) sowie die drei Berichtigungen `32014L0092R(01)` (`CES`),
-  `32014L0092R(02)` (`CES`) und `32014L0092R(03)` (`ITA`, `MLT`, `POL`, `SLK`, `SPA`) enthalten
-  kein `DEU`.
+  `02014L0092-20140828` (nur `CES`) sowie die drei Berichtigungen `32014L0092R(01)` (`CES`,
+  23. 3. 2018), `32014L0092R(02)` (`CES`, 27. 7. 2023) und `32014L0092R(03)` (vom **10. 12. 2026**,
+  nur `ITA`, `MLT`, `POL`, `SLK`, `SPA`) enthalten kein `DEU`.
 
-Text-, System- und Verweisbefunde in Kapitel I–II (`32014L0092`):
+Text-, System-, Sprach- und Rechtsprechungsbefunde in Kapitel I–II (`32014L0092`):
+* **Funktionaler Kontobegriff (Art. 1 Abs. 6) vs. tägliche Nutzung / Alltagsnutzung (ErwG 12):**
+  - Der verfügende Teil (Art. 1 Abs. 6 UAbs. 1) definiert den Anwendungsbereich rein funktional
+    anhand dreier Mindestfunktionen (Einzahlung, Bargeldabhebung, Ausführung/Empfang von
+    Zahlungsvorgängen einschl. Überweisungen an und von Dritten).
+  - ErwG 12 schließt Spar-, Kreditkarten-, Hypotheken-Giro- und E-Geld-Konten grundsätzlich aus
+    und holt sie erst zurück, wenn sie sämtliche drei Funktionen umfassen *und* zusätzlich in DE
+    „auf täglicher Basis für Zahlungsvorgänge genutzt werden“ (Frequenzkriterium) — gegenüber EN
+    „used for day-to-day payment transactions“ und FR „utilisés pour exécuter des opérations de
+    paiement quotidiennes“ (Art der Nutzung als Alltagszahlungen).
+  - Nach ständiger Rechtsprechung des EuGH entfalten Erwägungsgründe keine verbindliche
+    Rechtswirkung und rechtfertigen keine Abweichung vom verfügenden Teil (EuGH C-162/97,
+    *Nilsson*, Rn. 54; C-136/04, *Deutsches Milch-Kontor*, Rn. 32). Auch **EuGH, Urt. v.
+    4. 10. 2018, C-191/17, *ING-DiBa*, ECLI:EU:C:2018:809** stellt für den Zahlungskontobegriff
+    (unter ausdrücklicher Bezugnahme auf RL 2014/92/EU) funktional auf die unmittelbare Möglichkeit
+    von Zahlungsvorgängen an und von Dritten ab. Modelliert über `LesartArt1Abs6Erwg12`.
 * **Veraltete Rechtsaktsverweise (`V`):**
   - Art. 2 Nr. 4, 6, 7 und 9 sowie Art. 4 Abs. 1 und Art. 5 Abs. 1 verweisen noch auf die durch
     RL (EU) 2015/2366 (PSD2) zum 13. 1. 2018 aufgehobene **RL 2007/64/EG** (PSD1) — rechtlich
@@ -39,6 +54,14 @@ Text-, System- und Verweisbefunde in Kapitel I–II (`32014L0092`):
   übrigen Paketbestandteile.
 * **Wirkungsloser deutschsprachiger Amtsblatt-Tippfehler:** ErwG 17 enthält eine Wortdoppelung
   („der der Kommission“).
+
+Lesarten:
+* `LesartArt1Abs6Erwg12`:
+  - `funktionalArt1Abs6`: Rein funktionale Lesart des verfügenden Teils (Art. 1 Abs. 6 UAbs. 1)
+    im Lichte von *Nilsson*, *Deutsches Milch-Kontor* und *ING-DiBa* (C-191/17) — jedes
+    Verbraucherkonto mit allen drei Kernfunktionen ist unabhängig von täglicher Nutzung erfasst.
+  - `erwg12Alltagsnutzung`: Lesart mit zusätzlichem Nutzungskriterium aus ErwG 12 (DE „auf
+    täglicher Basis“ vs. EN „day-to-day“ / FR „opérations de paiement quotidiennes“).
 
 Modelliert:
 * **Art. 1 Abs. 1–7 und Art. 2 Nr. 1, 3, 15, 17, 24:**
@@ -220,7 +243,7 @@ def art2_1_3 : Zitat := zitat "32014L0092" "Art. 2 Nr. 1–3"
   den Namen eines oder mehrerer Verbraucher lautendes Konto, das für die Ausführung von \
   Zahlungsvorgängen genutzt wird;"
 
-def art2_4_7_9 : Zitat := zitat "32014L0092" "Art. 2 Nr. 4–9"
+def art2_4 : Zitat := zitat "32014L0092" "Art. 2 Nr. 4"
   "4. „Zahlungsdienst“ einen Zahlungsdienst im Sinne des Artikels 4 Nummer 3 der Richtlinie \
   2007/64/EG;"
 
@@ -319,7 +342,7 @@ def art5_1 : Zitat := zitat "32014L0092" "Art. 5 Abs. 1"
   Verfügung gestellt wird. Die Entgeltaufstellung wird zumindest auf Verlangen des Verbrauchers auf \
   Papier zur Verfügung gestellt."
 
-def art5_2_3 : Zitat := zitat "32014L0092" "Art. 5 Abs. 2–3"
+def art5_2 : Zitat := zitat "32014L0092" "Art. 5 Abs. 2"
   "(2) Die Entgeltaufstellung muss mindestens folgende Angaben enthalten: a) das in Rechnung \
   gestellte Einzelentgelt je Dienst und die Anzahl der Inanspruchnahmen der betreffenden Dienste \
   während des Bezugszeitraums sowie für den Fall, dass die Dienste in einem Paket zusammengefasst \
@@ -347,7 +370,7 @@ def art6_1_2 : Zitat := zitat "32014L0092" "Art. 6 Abs. 1–2"
   der Liste gemäß Artikel 3 Absatz 5 festgelegten entsprechenden standardisierten Begriffe jenen \
   eindeutig zuordnen."
 
-def art7_1_3 : Zitat := zitat "32014L0092" "Art. 7 Abs. 1–3"
+def art7_1 : Zitat := zitat "32014L0092" "Art. 7 Abs. 1"
   "(1) Die Mitgliedstaaten stellen sicher, dass die Verbraucher entgeltfreien Zugang zu mindestens \
   einer Website haben, die einen Vergleich der Entgelte ermöglicht, die von Zahlungsdienstleistern \
   auf nationaler Ebene für zumindest die in der endgültigen Liste gemäß Artikel 3 Absatz 5 \
@@ -439,24 +462,34 @@ def istVerbraucherArt2Nr1 (v : VerbraucherAnfrageArt2Nr1) : Ergebnis :=
   if !v.natuerlichePerson then .nein
   else vonOption v.ausserhalbGewerblichBeruflich
 
-/-- Kontotyp zur Abbildung von Art. 1 Abs. 6 und ErwG 12 (reguläres Girokonto vs. eingeschränkte
-    Sonderkonten wie Spar-, Kreditkarten-, Hypotheken-Giro- oder E-Geld-Konten). -/
-inductive KontoTypArt1Abs6 where
-  /-- Reguläres Zahlungskonto / Girokonto (einschl. Basiskonto nach ErwG 13). -/
-  | regulaeresZahlungskonto
-  /-- Eingeschränktes Sonderkonto (ErwG 12: Sparkonto, reines Kreditkarten-Tilgungskonto,
-      Hypotheken-Girokonto oder E-Geld-Konto) — nur erfasst, wenn es auf täglicher Basis für
-      Zahlungsvorgänge genutzt wird UND sämtliche drei Funktionen des Art. 1 Abs. 6 umfasst! -/
-  | sonderkontoErwg12
+/-- Explizite Lesarten zum Verhältnis zwischen dem rein funktionalen Zahlungskontobegriff des
+    verfügenden Teils (**Art. 1 Abs. 6 UAbs. 1**) und dem zusätzlichen Nutzungskriterium in
+    **ErwG 12** (DE „auf täglicher Basis“ vs. EN „day-to-day payment transactions“ / FR
+    „opérations de paiement quotidiennes“).
+    Nach ständiger EuGH-Rechtsprechung entfalten Erwägungsgründe keine verbindliche Rechtswirkung
+    und können keine Abweichung vom verfügenden Teil begründen (C-162/97 *Nilsson*, Rn. 54;
+    C-136/04 *Deutsches Milch-Kontor*, Rn. 32). Auch **EuGH, Urt. v. 4. 10. 2018, C-191/17,
+    *ING-DiBa*** (ECLI:EU:C:2018:809) stellt für den Zahlungskontobegriff funktional auf die
+    unmittelbare Möglichkeit von Zahlungsvorgängen an und von Dritten ab. -/
+inductive LesartArt1Abs6Erwg12 where
+  /-- **Funktionale Lesart (Art. 1 Abs. 6 UAbs. 1):** Jedes Verbraucherkonto mit sämtlichen drei
+      Kernfunktionen ist unabhängig von Kontobezeichnung und täglicher Nutzung erfasst (`.ja`). -/
+  | funktionalArt1Abs6
+  /-- **ErwG-12-Lesart (Alltagsnutzung / tägliche Nutzung):** Verlangt bei Sonderkonten (Spar-,
+      Kreditkarten-, Hypotheken-Giro- oder E-Geld-Konten) kumulativ zu den drei Kernfunktionen die
+      Nutzung für alltägliche / tägliche Zahlungsvorgänge (`vonOption`). -/
+  | erwg12Alltagsnutzung
 deriving DecidableEq, Repr
 
-/-- Funktionale Merkmale eines Zahlungskontos nach Art. 1 Abs. 6 und ErwG 12. -/
+/-- Funktionale Merkmale eines Zahlungskontos nach Art. 1 Abs. 6 und ErwG 12.
+    Der Kontotyp (z. B. Spar-, Kreditkarten- oder E-Geld-Konto) wird bewusst **nicht** als
+    automatischer Ausschlusstatbestand geführt; maßgeblich sind die drei Kernfunktionen des
+    Art. 1 Abs. 6 sowie — allein unter `LesartArt1Abs6Erwg12.erwg12Alltagsnutzung` — das
+    Nutzungskriterium aus ErwG 12. -/
 structure KontoFunktionenArt1Abs6 where
   /-- Art. 2 Nr. 3: Lautet das Konto auf den Namen eines oder mehrerer Verbraucher und wird es in
       der Union geführt (Art. 1 Abs. 1)? -/
   verbraucherKontoInUnion : Bool
-  /-- Typ des Kontos (regulär vs. Sonderkonto nach ErwG 12). -/
-  kontoTyp : KontoTypArt1Abs6
   /-- Art. 1 Abs. 6 Buchst. a: Ermöglicht das Konto die Einzahlung eines Geldbetrags? -/
   einzahlungGeldbetrag : Bool
   /-- Art. 1 Abs. 6 Buchst. b: Ermöglicht das Konto die Bargeldabhebung? -/
@@ -464,12 +497,14 @@ structure KontoFunktionenArt1Abs6 where
   /-- Art. 1 Abs. 6 Buchst. c: Ermöglicht das Konto Ausführung und Empfang von Zahlungsvorgängen,
       einschließlich Überweisungen, an Dritte und von Dritten? -/
   zahlungsvorgaengeAnUndVonDritteInklUeberweisungen : Bool
-  /-- ErwG 12 (nur bei `sonderkontoErwg12` entscheidend): Wird das Konto auf täglicher Basis für
-      Zahlungsvorgänge genutzt? `none` → `.offen`. -/
-  taeglicheNutzungFuerZahlungsvorgaenge : Option Bool := some true
-  /-- Art. 1 Abs. 6 UAbs. 2: Hat der Mitgliedstaat beschlossen, die Richtlinie auf Konten außerhalb
-      des Unterabsatzes 1 ganz oder teilweise auszuweiten? `some false` = keine Ausweitung. -/
-  nationaleAusweitungArt1Abs6Uabs2 : Option Bool := some false
+  /-- ErwG 12 (nur unter `LesartArt1Abs6Erwg12.erwg12Alltagsnutzung` entscheidend): Wird das Konto
+      für alltägliche bzw. tägliche Zahlungsvorgänge genutzt? Standardmäßig `none` → `.offen`
+      (kein versteckter Default!). -/
+  taeglicheNutzungFuerZahlungsvorgaenge : Option Bool := none
+  /-- Art. 1 Abs. 6 UAbs. 2: Hat der Mitgliedstaat beschlossen, die Richtlinie auf Zahlungskonten
+      (Verbraucherkonten i. S. d. Art. 2 Nr. 3) außerhalb des Unterabsatzes 1 ganz oder teilweise
+      auszuweiten? Standardmäßig `none` → `.offen` (kein versteckter Default!). -/
+  nationaleAusweitungArt1Abs6Uabs2 : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 1 Abs. 6 UAbs. 1 Buchst. a–c: Erfüllt das Konto alle drei unionsweiten
@@ -483,19 +518,22 @@ def erfuelltDreiKernfunktionenArt1Abs6 (k : KontoFunktionenArt1Abs6) : Bool :=
     Anwendungsbereich der Zahlungskonten-Richtlinie?
     * Fehlt die Eigenschaft als Verbraucherkonto in der Union → `.nein`.
     * Sind alle drei Kernfunktionen erfüllt:
-      - bei einem regulären Zahlungskonto → `.ja`,
-      - bei einem Sonderkonto nach ErwG 12 (Spar-, Kreditkarten-, Hypotheken-Giro- oder
-        E-Geld-Konto) → `.ja` bei täglicher Nutzung, `.offen` wenn tägliche Nutzung ungeklärt,
-        sonst abhängig von nationaler Ausweitung nach Art. 1 Abs. 6 UAbs. 2.
+      - unter `LesartArt1Abs6Erwg12.funktionalArt1Abs6` → zwingend `.ja` (verfügender Teil des
+        Art. 1 Abs. 6 UAbs. 1; *Nilsson*, *Deutsches Milch-Kontor*, *ING-DiBa*),
+      - unter `LesartArt1Abs6Erwg12.erwg12Alltagsnutzung` → `vonOption
+        k.taeglicheNutzungFuerZahlungsvorgaenge` (`.ja` bei festgestellter Alltagsnutzung, `.offen`
+        bei `none`, `.nein` bei verneinter Nutzung vorbehaltlich nationaler Ausweitung nach
+        Art. 1 Abs. 6 UAbs. 2).
     * Fehlt mindestens eine der drei Kernfunktionen → unionsrechtlich nicht pflichterfasst;
       Erfassung nur bei mitgliedstaatlicher Ausweitung nach Art. 1 Abs. 6 UAbs. 2. -/
-def zahlungskontoErfasstArt1Abs6 (k : KontoFunktionenArt1Abs6) : Ergebnis :=
+def zahlungskontoErfasstArt1Abs6 (l : LesartArt1Abs6Erwg12)
+    (k : KontoFunktionenArt1Abs6) : Ergebnis :=
   if !k.verbraucherKontoInUnion then
     .nein
   else if erfuelltDreiKernfunktionenArt1Abs6 k then
-    match k.kontoTyp with
-    | .regulaeresZahlungskonto => .ja
-    | .sonderkontoErwg12 =>
+    match l with
+    | .funktionalArt1Abs6 => .ja
+    | .erwg12Alltagsnutzung =>
       ergebnisOder (vonOption k.taeglicheNutzungFuerZahlungsvorgaenge)
         (vonOption k.nationaleAusweitungArt1Abs6Uabs2)
   else
@@ -762,15 +800,16 @@ theorem art1_anbieter_spaltung_kapitel :
   cases kap <;> rfl
 
 /-- Art. 1 Abs. 6: Alle drei funktionalen Kriterien (Einzahlung, Bargeldabhebung, Ausführung/Empfang
-    von Zahlungsvorgängen einschl. Überweisungen) sind für den unionsweiten Mindestbegriff
-    kumulativ erforderlich — fehlt auch nur eines, ist das Konto ohne nationale Ausweitung
-    ausgeschlossen. -/
-theorem art1Abs6_drei_funktionen_kumulativ (k : KontoFunktionenArt1Abs6)
+    von Zahlungsvorgängen einschl. Überweisungen) sind für den unionsweiten Mindestbegriff unter
+    beiden Lesarten kumulativ erforderlich — fehlt auch nur eines, ist das Konto ohne nationale
+    Ausweitung ausgeschlossen. -/
+theorem art1Abs6_drei_funktionen_kumulativ (l : LesartArt1Abs6Erwg12)
+    (k : KontoFunktionenArt1Abs6)
     (hKeineAusweitung : k.nationaleAusweitungArt1Abs6Uabs2 = some false) :
     (k.einzahlungGeldbetrag = false ∨
      k.bargeldabhebung = false ∨
      k.zahlungsvorgaengeAnUndVonDritteInklUeberweisungen = false) →
-    zahlungskontoErfasstArt1Abs6 k = .nein := by
+    zahlungskontoErfasstArt1Abs6 l k = .nein := by
   intro hFehlt
   have hNichtAlle : erfuelltDreiKernfunktionenArt1Abs6 k = false := by
     unfold erfuelltDreiKernfunktionenArt1Abs6
@@ -778,22 +817,36 @@ theorem art1Abs6_drei_funktionen_kumulativ (k : KontoFunktionenArt1Abs6)
   unfold zahlungskontoErfasstArt1Abs6
   cases k.verbraucherKontoInUnion <;> simp [hNichtAlle, hKeineAusweitung, vonOption]
 
-/-- Art. 1 Abs. 6 & ErwG 12: Nicht-Leerheit — reguläres Girokonto (`.ja`), reines Sparkonto ohne
-    Überweisungsfunktion (`.nein`), täglich als Girokonto genutztes E-Geld-Konto (`.ja`) sowie
-    E-Geld-Konto mit ungeklärter täglicher Nutzung (`.offen`). -/
+/-- Art. 1 Abs. 6 & ErwG 12: Nicht-Leerheit und echte Lesartendivergenz —
+    1. Voll funktionsfähiges Konto mit täglicher Nutzung → `.ja` unter beiden Lesarten.
+    2. Reines Sparkonto ohne Überweisungsfunktion → `.nein` unter beiden Lesarten (ohne nationale
+       Ausweitung).
+    3. Voll funktionsfähiges E-Geld- oder Sonderkonto, das nur wenige Male im Monat genutzt wird
+       (`taeglicheNutzungFuerZahlungsvorgaenge = some false`): unter `funktionalArt1Abs6`
+       (verfügender Teil, *Nilsson*, *Deutsches Milch-Kontor*, *ING-DiBa*) `.ja`, unter
+       `erwg12Alltagsnutzung` (ErwG 12 DE-Frequenzkriterium) `.nein`!
+    4. Voll funktionsfähiges Konto ohne festgestellte Nutzung (Defaults `none`): unter
+       `funktionalArt1Abs6` `.ja`, unter `erwg12Alltagsnutzung` ehrlich `.offen`! -/
 theorem art1Abs6_erwg12_beispiele :
-    let giro : KontoFunktionenArt1Abs6 :=
-      ⟨true, .regulaeresZahlungskonto, true, true, true, some true, some false⟩
-    let sparkonto : KontoFunktionenArt1Abs6 :=
-      ⟨true, .sonderkontoErwg12, true, true, false, some false, some false⟩
-    let egeldTaeglich : KontoFunktionenArt1Abs6 :=
-      ⟨true, .sonderkontoErwg12, true, true, true, some true, some false⟩
-    let egeldUngeklaert : KontoFunktionenArt1Abs6 :=
-      ⟨true, .sonderkontoErwg12, true, true, true, none, some false⟩
-    zahlungskontoErfasstArt1Abs6 giro = .ja ∧
-    zahlungskontoErfasstArt1Abs6 sparkonto = .nein ∧
-    zahlungskontoErfasstArt1Abs6 egeldTaeglich = .ja ∧
-    zahlungskontoErfasstArt1Abs6 egeldUngeklaert = .offen := by
+    let giroTaeglich : KontoFunktionenArt1Abs6 :=
+      ⟨true, true, true, true, some true, some false⟩
+    let sparkontoOhneUeberweisung : KontoFunktionenArt1Abs6 :=
+      ⟨true, true, true, false, some false, some false⟩
+    let egeldNurMonatlich : KontoFunktionenArt1Abs6 :=
+      ⟨true, true, true, true, some false, some false⟩
+    let egeldDefaultsUngeklaert : KontoFunktionenArt1Abs6 :=
+      { verbraucherKontoInUnion := true
+      , einzahlungGeldbetrag := true
+      , bargeldabhebung := true
+      , zahlungsvorgaengeAnUndVonDritteInklUeberweisungen := true }
+    zahlungskontoErfasstArt1Abs6 .funktionalArt1Abs6 giroTaeglich = .ja ∧
+    zahlungskontoErfasstArt1Abs6 .erwg12Alltagsnutzung giroTaeglich = .ja ∧
+    zahlungskontoErfasstArt1Abs6 .funktionalArt1Abs6 sparkontoOhneUeberweisung = .nein ∧
+    zahlungskontoErfasstArt1Abs6 .erwg12Alltagsnutzung sparkontoOhneUeberweisung = .nein ∧
+    zahlungskontoErfasstArt1Abs6 .funktionalArt1Abs6 egeldNurMonatlich = .ja ∧
+    zahlungskontoErfasstArt1Abs6 .erwg12Alltagsnutzung egeldNurMonatlich = .nein ∧
+    zahlungskontoErfasstArt1Abs6 .funktionalArt1Abs6 egeldDefaultsUngeklaert = .ja ∧
+    zahlungskontoErfasstArt1Abs6 .erwg12Alltagsnutzung egeldDefaultsUngeklaert = .offen := by
   decide
 
 /-- Art. 3 Abs. 1: Beidseitige Schwellengrenzen für die vorläufige Diensteliste (`9` vs. `10`

@@ -11,37 +11,44 @@ import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 # Zahlungskonten-Richtlinie (PAD): Durchsetzung, Stichtage und Zahlungsverkehrs-Brücken (Art. 21–30 RL 2014/92/EU × PSD2 × SEPA × Geoblocking × Verbandsklagen)
 
 Rechtsakt: Richtlinie 2014/92/EU (Zahlungskonten-Richtlinie / PAD), Amtsblatt ABl. L 257 vom
-28. 8. 2014, S. 214 (`32014L0092`, einzige amtliche deutsche Fassung).
+28. 8. 2014, S. 214 (`32014L0092`, einzige amtliche deutsche Fassung; Berichtigungen
+`32014L0092R(01)`–`R(03)` — zuletzt `R(03)` vom 10. 12. 2026 — betreffen ausschließlich
+nicht-deutsche Sprachfassungen).
 Live-Cross-Act-Referenzen und -Importe:
 * **PSD2 (`02015L2366-20250117`):** `EuLawLean.PSD2.GeltungUndZugang` & `SicherheitUndDurchsetzung`
   (Art. 114 PSD2 — Aufhebung der RL 2007/64/EG und Umleitung sämtlicher PSD1-Verweise ab
-  `20180113` nach Anhang II PSD2; Interaktion Basiskonto/Online-Zugang Art. 17 Abs. 7 PAD ×
-  Open Banking Art. 66–67 PSD2).
+  `20180113` nach Anhang II PSD2; Interaktion Basiskonto/Online-Zugang Art. 17 Abs. 1 UAbs. 2
+  und Abs. 7 PAD × Open Banking Art. 66–67 PSD2).
 * **SEPA-VO (`02012R0260-20240408`):** `EuLawLean.SEPA.GeltungUndIbanDiskriminierung`
   (Komplementarität von Art. 15 PAD Wohnsitz-Nichtdiskriminierung bei der Kontoeröffnung und Art. 9
   SEPA-VO IBAN-Diskriminierungsverbot bei Euro-Zahlungsvorgängen; Lastschriftschutz-Hinweis beim
   Kontowechsel nach Art. 10 Abs. 5 Buchst. c PAD × Art. 5 Abs. 3 Buchst. d SEPA-VO).
 * **Geoblocking-VO (`32018R0302`):** `EuLawLean.Geoblocking.GeltungUndZugang`, `WarenUndDienste` &
   `ZahlungUndPassivverkauf` (Bereichsausnahme Finanzdienstleistungen in Art. 1 Abs. 3 Geoblocking-VO
-  für Art. 4 Abs. 1 und Art. 5 Abs. 1 vs. sektoralen Schutz durch PAD Art. 15–16).
+  für Art. 4 Abs. 1 und Art. 5 Abs. 1 vs. sektoralen Schutz durch PAD Art. 15–16 für
+  Kreditinstitute — sowie verbleibende Schutzlücke bei E-Geld- und Zahlungsinstituten ohne
+  nationale Ausweitung nach Art. 1 Abs. 4 UAbs. 2 PAD).
 * **Verbandsklagen-RL (`02020L1828-20260802`):** `EuLawLean.Verbandsklagen.GeltungUndEinrichtungen`
   (**Anhang I Nr. (49)** — vollständige Erfassung der gesamten RL 2014/92/EU ohne
   Artikelbeschränkung; Nr. (50) ist die PRIIP-VO (EU) Nr. 1286/2014!).
 
 Quellen- und Verweisbefunde (`32014L0092` × Cross-Act-Extrakte):
-* **Veraltete Verweise auf RL 2007/64/EG (PSD1):** Alle elf Verweisstellen in der PAD (Art. 2
-  Nr. 4, 6, 7, 9; Art. 4 Abs. 1; Art. 5 Abs. 1; Art. 10 Abs. 4 Buchst. e; Art. 10 Abs. 6; Art. 11
-  Abs. 2; Art. 12 Abs. 3; Art. 19 Abs. 1) werden seit dem **13. 1. 2018** (`20180113`) über
-  **Art. 114 RL (EU) 2015/2366** nach Maßgabe der Entsprechungstabelle in Anhang II PSD2 rechtlich
-  aufgefangen (`V | W1 | B1`).
+* **Veraltete Verweise auf RL 2007/64/EG (PSD1):** Sämtliche **11 Verweisstellen** (abgebildet in
+  **10 Konstruktoren** von `PadPsd1Verweisstelle`: Art. 2 Nr. 4, 6, 7, 9; Art. 4 Abs. 1; Art. 5
+  Abs. 1; Art. 10 Abs. 4 Buchst. e & Art. 11 Abs. 2; Art. 10 Abs. 6; Art. 12 Abs. 3; Art. 19
+  Abs. 1) werden seit dem **13. 1. 2018** (`20180113`) über **Art. 114 RL (EU) 2015/2366** nach
+  Maßgabe der Entsprechungstabelle in Anhang II PSD2 rechtlich aufgefangen (`V | W1 | B1`).
 * **Veraltete Verweise auf RL 2005/60/EG (AMLD3):** Art. 1 Abs. 7, Art. 16 Abs. 4, 7 und 8
   verweisen auf die durch Art. 66 RL (EU) 2015/849 (AMLD4) aufgehobene und umgeleitete AMLD3
-  (künftig abgelöst durch AMLD6 RL (EU) 2024/1640 und AMLR VO (EU) 2024/1624 ab 10. 7. 2027).
+  (bestätigt durch EuGH, Urt. v. 11. 6. 2026, C-81/24, *Jenec*, ECLI:EU:C:2026:470; künftig
+  abgelöst durch AMLD6 RL (EU) 2024/1640 und AMLR VO (EU) 2024/1624 ab 10. 7. 2027).
 * **Verbandsklagen-RL Anhang I Nr. (49) (nicht Nr. (50)!):** Die konsolidierte Fassung
   `02020L1828-20260802` führt die RL 2014/92/EU unter **Nr. (49)** vollständig auf (während
-  Nr. (50) die PRIIP-VO (EU) Nr. 1286/2014 ist). Da Art. 3 Nr. 1 RL (EU) 2020/1828 auf Verbraucher
-  beschränkt ist, genießen national über Art. 1 Abs. 6 UAbs. 2 / ErwG 12 ggf. einbezogene
-  Unternehmenskonten keinen unionsrechtlichen Verbandsklageschutz.
+  Nr. (50) die PRIIP-VO (EU) Nr. 1286/2014 ist). Sowohl die PAD (Art. 1 Abs. 6 UAbs. 2 erfasst nur
+  Zahlungskonten i. S. d. Art. 2 Nr. 3, also Verbraucherkonten; ErwG 12 schließt Unternehmenskonten
+  aus, sofern sie nicht ad personam geführt werden) als auch Art. 3 Nr. 1 RL (EU) 2020/1828 sind
+  auf Verbraucher beschränkt, sodass reine Unternehmenskonten juristischer Personen keinen
+  unionsrechtlichen Verbandsklageschutz genießen.
 * **Wirkungsloser deutschsprachiger Amtsblatt-Tippfehler:** Art. 28 Abs. 1 Buchst. a enthält einen
   Kasusfehler („in Bezug auf dieser Richtlinie“).
 
@@ -81,7 +88,7 @@ def erwg52_adr_vorvertraglich : Zitat := zitat "32014L0092" "ErwG 52"
   Streitbeilegungsverfahren und die Stellen, die sie anbieten, sollten den in der Richtlinie \
   2013/11/EU festgelegten Qualitätsanforderungen entsprechen."
 
-def art21_1_3 : Zitat := zitat "32014L0092" "Art. 21 Abs. 1–3"
+def art21_1 : Zitat := zitat "32014L0092" "Art. 21 Abs. 1"
   "(1) Die Mitgliedstaaten benennen die nationalen zuständigen Behörden, die ermächtigt sind, die \
   Anwendung und Durchsetzung dieser Richtlinie sicherzustellen, und sie gewährleisten, dass die \
   betreffenden Behörden die Ermittlungs- und Durchsetzungsbefugnisse und die angemessene \
@@ -235,19 +242,13 @@ def ebaBefassungZulaessigArt23 (ersuchenAbgelehnt : Bool)
   if ersuchenAbgelehnt then .ja
   else vonOption keineReaktionInAngemessenemZeitraum
 
-/-- Streitphase für das ADR-Verfahren nach Art. 24 i. V. m. ErwG 52. -/
-inductive StreitPhaseArt24 where
-  /-- Laufendes Vertragsverhältnis (z. B. Entgeltaufstellung, Kontowechsel, Kündigung). -/
-  | vertraglich
-  /-- Vorvertragliche Phase (z. B. Verweigerung des Zugangs zu einem Basiskonto — nach ErwG 52
-      ausdrücklich ohne Unterscheidung vom ADR-Zugang erfasst!). -/
-  | vorvertraglich
-deriving DecidableEq, Repr
-
 /-- Art. 24 i. V. m. ErwG 52: Besteht ein Anspruch des Verbrauchers auf Zugang zu einem
-    qualitätskonformen (RL 2013/11/EU) ADR-Verfahren? -/
-def adrZugangAnspruchArt24 (istVerbraucher : Bool) (streitBetrifftPadRechteUndPflichten : Bool)
-    (_phase : StreitPhaseArt24) : Bool :=
+    qualitätskonformen (RL 2013/11/EU) ADR-Verfahren?
+    Strukturhinweis zu ErwG 52: Der ADR-Zugang gilt ohne Unterscheidung für sowohl vertragliche
+    als auch vorvertragliche Streitigkeiten (z. B. Ablehnung eines Basiskontoantrags); die
+    Streitphase wird daher bewusst nicht als einschränkendes Tatbestandsmerkmal geführt. -/
+def adrZugangAnspruchArt24 (istVerbraucher : Bool)
+    (streitBetrifftPadRechteUndPflichten : Bool) : Bool :=
   istVerbraucher && streitBetrifftPadRechteUndPflichten
 
 /-- Art. 26 Abs. 2: Darf die zuständige Behörde eine verwaltungsrechtliche Sanktion bekannt machen?
@@ -368,23 +369,27 @@ def zielnormPsd1VerweisInPad (v : PadPsd1Verweisstelle) (datum : DatumZahl) : St
     | .art12Abs3_aufloesungsentgelt => "Art. 45 Abs. 2, 4 und 6 RL 2007/64/EG (PSD1)"
     | .art19Abs1_basiskontoRahmenvertrag => "RL 2007/64/EG (PSD1)"
 
-/-- **Live-Cross-Act-Projektion (PAD Art. 17 Abs. 7 × PSD2 Art. 66–67):**
+/-- **Live-Cross-Act-Projektion (PAD Art. 17 Abs. 1 UAbs. 2 & Abs. 7 × PSD2 Art. 66–67):**
     Prüft für ein konkretes PAD-Basiskonto (`m : BasiskontoMerkmaleArt17`), ob einem
     Drittdienstleister (PISP/AISP) das gesetzliche Open-Banking-Zugangsrecht über den Live-Aufruf
-    von `EuLawLean.PSD2.openBankingZugangsrechtArt66_67` zusteht!
-    Entscheidend: Nach Art. 17 Abs. 7 PAD und ErwG 44 kann ein Basiskonto auch ohne Online-System
-    (reine Filialnutzung) geführt werden — dann ist es nach PAD Art. 17 rechtskonform (`true`),
-    aber nach PSD2 Art. 66 Abs. 1 Satz 2 / Art. 67 Abs. 1 Satz 2 **vom Open Banking ausgeschlossen**
-    (`.nein`)! Sobald das Kreditinstitut hingegen ein Online-System anbietet (`onlineSystemVerfuegbar
-    = true`), steht dem Verbraucher auch für sein Basiskonto Open Banking ohne Vertragszwang
-    zwischen Drittdienstleister und Bank offen (`.ja`)! -/
+    von `EuLawLean.PSD2.openBankingZugangsrechtArt66_67` zusteht.
+    Entscheidend ist die Gleichbehandlungspflicht des **Art. 17 Abs. 1 UAbs. 2 PAD**:
+    * Bietet das Kreditinstitut anderen Verbraucherkonten Online-Banking an
+      (`onlineFuerAndereVerbraucherkonten = true`), so *muss* auch das Basiskonto online zugänglich
+      sein (`basiskontoOnlineZugaenglich = true`; anderenfalls verstößt es bereits gegen Art. 17
+      Abs. 1 UAbs. 2 PAD), womit dem Verbraucher auch Open Banking nach Art. 66–67 PSD2 ohne
+      Vertragszwang zwischen Drittdienstleister und Bank offensteht (`.ja`).
+    * Nur bei einer reinen Filialbank ohne Online-System für sämtliche Verbraucherkonten
+      (`onlineFuerAndereVerbraucherkonten = false`, `basiskontoOnlineZugaenglich = false`) ist ein
+      reines Filial-Basiskonto nach Art. 17 PAD konform (`true`); in diesem Fall greift PSD2
+      Art. 66–67 konsequenterweise für keines der Konten dieses Instituts (`.nein`). -/
 def basiskontoOpenBankingZugangPsd2 (m : BasiskontoMerkmaleArt17)
     (dienst : EuLawLean.PSD2.OpenBankingDienstArt)
     (ausdruecklicheZustimmung : Bool) (vertragMitAspsp : Bool)
     (sichereIdentArt98 : Option Bool) (tppPflichten : Option Bool) : Ergebnis :=
   EuLawLean.PSD2.openBankingZugangsrechtArt66_67
     { dienst := dienst
-    , zahlungskontoOnlineZugaenglich := m.onlineSystemVerfuegbar
+    , zahlungskontoOnlineZugaenglich := m.basiskontoOnlineZugaenglich
     , ausdruecklicheZustimmungNutzer := ausdruecklicheZustimmung
     , vertragMitAspspBesteht := vertragMitAspsp
     , sichereIdentifizierungNachArt98 := sichereIdentArt98
@@ -466,9 +471,9 @@ theorem art21_bis_art26_durchsetzung :
     -- Art. 23: EBA-Befassung bei Ablehnung sofort `.ja`, bei ungeklärter Frist `.offen`:
     ebaBefassungZulaessigArt23 true none = .ja ∧
     ebaBefassungZulaessigArt23 false none = .offen ∧
-    -- Art. 24 i. V. m. ErwG 52: ADR gilt sowohl vertraglich als auch vorvertraglich:
-    adrZugangAnspruchArt24 true true .vorvertraglich = true ∧
-    adrZugangAnspruchArt24 true true .vertraglich = true ∧
+    -- Art. 24 i. V. m. ErwG 52: ADR für Verbraucher bei PAD-Streitigkeiten (phasenunabhängig), nicht für Nicht-Verbraucher:
+    adrZugangAnspruchArt24 true true = true ∧
+    adrZugangAnspruchArt24 false true = false ∧
     -- Art. 26 Abs. 2: Sanktionsbekanntmachung ehrlich `.offen` bei ungeklärter Marktstabilität:
     sanktionBekanntmachungZulaessigArt26Abs2 (some false) (some false) = .ja ∧
     sanktionBekanntmachungZulaessigArt26Abs2 (some true) (some false) = .nein ∧
@@ -493,10 +498,13 @@ theorem art29_stichtage_beidseitige_grenzen :
     zielnormAmld3VerweisInPad 20270710 = "VO (EU) 2024/1624 (AMLR) / RL (EU) 2024/1640 (AMLD6)" := by
   decide
 
-/-- Universeller Cross-Act-Satz (Art. 114 PSD2 × sämtliche 10 PSD1-Verweisstellen in der PAD):
-    Für jede einzelne Verweisstelle `v` auf die aufgehobene RL 2007/64/EG schaltet die Zielnorm am
-    PSD2-Stichtag `20180112` vs. `20180113` (`EuLawLean.PSD2.stichtagAnwendungPsd2Art115`) von
-    PSD1 auf die zugehörige Nachfolgenorm der PSD2 um. -/
+/-- Universeller Cross-Act-Satz (Art. 114 PSD2 × sämtliche **10 Konstruktoren / 11
+    PSD1-Verweisstellen** in der PAD):
+    Für jede einzelne Verweisstelle `v` auf die aufgehobene RL 2007/64/EG schaltet die
+    stichtagsabhängige Projektion am PSD2-Anwendungsstichtag `20180112` vs. `20180113`
+    (`EuLawLean.PSD2.stichtagAnwendungPsd2Art115`) von der PSD1- auf die zugehörige
+    PSD2-Nachfolgenorm um (konkrete Zielnormen nach Anhang II PSD2 sind in `cross_act_pad_vs_psd2`
+    verifiziert). -/
 theorem psd1_alle_verweise_umgeleitet_am_stichtag (v : PadPsd1Verweisstelle) :
     zielnormPsd1VerweisInPad v 20180112 ≠ zielnormPsd1VerweisInPad v 20180113 := by
   cases v <;> decide
@@ -507,11 +515,15 @@ theorem psd1_alle_verweise_umgeleitet_am_stichtag (v : PadPsd1Verweisstelle) :
        PAD → Art. 45 Abs. 2, 4, 6 PSD1) schalten am PSD2-Anwendungsstichtag (`stichtagAnwendungPsd2Art115`)
        automatisch auf die PSD2-Nachfolgenormen (Art. 68 Abs. 2 PSD2 bzw. Art. 55 Abs. 2, 4, 6
        PSD2) um (`V | W1 | B1`).
-    2. **Open-Banking-Brücke (Art. 17 Abs. 7 PAD × Art. 66–67 PSD2):** Ein rein offline geführtes
-       Basiskonto (Filialzugang) erfüllt Art. 17 PAD (`true`), ist aber nach
-       `EuLawLean.PSD2.openBankingZugangsrechtArt66_67` vom Open Banking ausgeschlossen (`.nein`).
-       Sobald das Kreditinstitut Online-Zugang bereitstellt (`onlineSystemVerfuegbar = true`),
-       besteht das gesetzliche Open-Banking-Zugangsrecht (`.ja`) auch ohne Vertrag mit der Bank! -/
+    2. **Open-Banking-Brücke (Art. 17 Abs. 1 UAbs. 2 & Abs. 7 PAD × Art. 66–67 PSD2):**
+       * Bei einer reinen Filialbank ohne Online-System für sämtliche Verbraucherkonten
+         (`onlineFuerAndereVerbraucherkonten = false`) ist ein Offline-Basiskonto nach Art. 17 PAD
+         konform (`true`) und unterfällt PSD2 Art. 66–67 nicht (`.nein`).
+       * Bietet die Bank dagegen Online-Banking für andere Verbraucherkonten an, verstößt ein
+         rein offline geführtes Basiskonto bereits gegen **Art. 17 Abs. 1 UAbs. 2 PAD** (`false`).
+       * Gewährt sie — wie geboten — Online-Zugang auch für das Basiskonto
+         (`basiskontoOnlineZugaenglich = true`), erfüllt sie Art. 17 (`true`) und eröffnet zugleich
+         Open Banking nach Art. 66–67 PSD2 (`.ja`) ohne Vertragspflicht zwischen TPP und Bank. -/
 theorem cross_act_pad_vs_psd2 :
     -- 1. Stichtagsumleitung Art. 114 PSD2 (`20180112` vs. `20180113`):
     zielnormPsd1VerweisInPad .art10Abs6_instrumentenSperrung 20180112 =
@@ -520,14 +532,17 @@ theorem cross_act_pad_vs_psd2 :
       "Art. 68 Abs. 2 RL (EU) 2015/2366 (PSD2)" ∧
     zielnormPsd1VerweisInPad .art12Abs3_aufloesungsentgelt 20180113 =
       "Art. 55 Abs. 2, 4 und 6 RL (EU) 2015/2366 (PSD2)" ∧
-    -- 2. Basiskonto offline vs. online in Live-Interaktion mit PSD2 Art. 66–67:
-    let basiskontoOffline : BasiskontoMerkmaleArt17 :=
-      ⟨true, true, true, true, true, true, true, true, true, false⟩
+    -- 2. Basiskonto (Filialbank vs. rechtswidrig offline vs. online) in Live-Interaktion mit PSD2 Art. 66–67:
+    let basiskontoReineFilialbank : BasiskontoMerkmaleArt17 :=
+      ⟨true, true, true, true, true, true, true, true, true, false, false⟩
+    let basiskontoRechtswidrigOffline : BasiskontoMerkmaleArt17 :=
+      { basiskontoReineFilialbank with onlineFuerAndereVerbraucherkonten := true }
     let basiskontoOnline : BasiskontoMerkmaleArt17 :=
-      { basiskontoOffline with onlineSystemVerfuegbar := true }
-    basiskontoMindestfunktionenErfuelltArt17 basiskontoOffline = true ∧
-    basiskontoOpenBankingZugangPsd2 basiskontoOffline .zahlungsausloesedienstPIS
+      { basiskontoRechtswidrigOffline with basiskontoOnlineZugaenglich := true }
+    basiskontoMindestfunktionenErfuelltArt17 basiskontoReineFilialbank = true ∧
+    basiskontoOpenBankingZugangPsd2 basiskontoReineFilialbank .zahlungsausloesedienstPIS
       true false (some true) (some true) = .nein ∧
+    basiskontoMindestfunktionenErfuelltArt17 basiskontoRechtswidrigOffline = false ∧
     basiskontoMindestfunktionenErfuelltArt17 basiskontoOnline = true ∧
     basiskontoOpenBankingZugangPsd2 basiskontoOnline .zahlungsausloesedienstPIS
       true false (some true) (some true) = .ja ∧
@@ -566,15 +581,15 @@ theorem cross_act_pad_vs_sepa :
           , fuerVerbraucherAlsZahlerVerfuegbar := none } }
     let fallKontoeroeffnung : SchutzVergleichPadVsSepa :=
       { padArt15Verboten :=
-          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true false
-            .unionsbuergerMitAufenthaltsrecht true .wohnsitz
+          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true
+            .antragOderZugangSatz1 .unionsbuergerMitAufenthaltsrecht true .wohnsitz
       , sepaArt9Verboten :=
           EuLawLean.SEPA.ibanDiskriminierungVerbotenArt9
             .eughC28_18InklMittelbareWohnsitzvorgabe .normativePflichtArt3Abs3 sepaNichtEuro }
     let fallEnergieversorger : SchutzVergleichPadVsSepa :=
       { padArt15Verboten :=
-          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .keinZdl true false
-            .unionsbuergerMitAufenthaltsrecht true .wohnsitz
+          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .keinZdl true
+            .antragOderZugangSatz1 .unionsbuergerMitAufenthaltsrecht true .wohnsitz
       , sepaArt9Verboten :=
           EuLawLean.SEPA.ibanDiskriminierungVerbotenArt9
             .eughC28_18InklMittelbareWohnsitzvorgabe .normativePflichtArt3Abs3
@@ -594,12 +609,17 @@ theorem cross_act_pad_vs_sepa :
     Beweist das exakte Zusammenspiel von Bereichsausnahme in **Art. 1 Abs. 3 Geoblocking-VO**
     (Finanzdienstleistungen inkl. Bank- und Zahlungsdiensten nach Art. 2 Abs. 2 Buchst. b
     RL 2006/123/EG) und sektoraler Nichtdiskriminierung nach **Art. 15–16 PAD**:
-    1. **Wohnsitzdiskriminierung durch eine Bank bei der Online-Kontoeröffnung:** Sowohl
+    1. **Wohnsitzdiskriminierung durch ein Kreditinstitut bei der Online-Kontoeröffnung:** Sowohl
        `Geoblocking.verordnungAnwendbar` als auch `Geoblocking.ungleichbehandlungVerbotenArt4`
        und `Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1` liefern wegen
-       `Taetigkeitsart.finanzdienstleistung` zwingend `.nein` — genau diese Lücke schließt
-       **PAD Art. 15** (`.ja`)!
-    2. **Umgekehrt beim regulären Online-Warenkauf mit ausländischer EU-Überweisung:**
+       `Taetigkeitsart.finanzdienstleistung` zwingend `.nein` — für **Kreditinstitute** (Art. 1
+       Abs. 4 Satz 1 PAD) schließt **PAD Art. 15** diese Lücke (`.ja`).
+    2. **Verbleibende Schutzlücke bei E-Geld- und Zahlungsinstituten (ohne mitgliedstaatliche
+       Ausweitung nach Art. 1 Abs. 4 UAbs. 2 PAD):** Bei einem `.sonstigerZahlungsdienstleister`
+       liefern **sowohl** die Geoblocking-VO (Finanzdienstleistungsausnahme) **als auch** PAD
+       Art. 15 (Kapitel IV nur für Kreditinstitute, `nationaleAusweitungKapIV = some false`)
+       zwingend `.nein`!
+    3. **Umgekehrt beim regulären Online-Warenkauf mit ausländischer EU-Überweisung:**
        `Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1` greift (`.ja`), während **PAD
        Art. 15** gegenüber dem Online-Händler (`.keinZdl`) nicht greift (`.nein`). -/
 theorem cross_act_pad_vs_geoblocking :
@@ -637,22 +657,31 @@ theorem cross_act_pad_vs_geoblocking :
           EuLawLean.Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1
             .wortlautAusschliesslich anfrageArt5Bank
       , padArt15Verboten :=
-          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true false
-            .unionsbuergerMitAufenthaltsrecht true .wohnsitz }
+          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true
+            .antragOderZugangSatz1 .unionsbuergerMitAufenthaltsrecht true .wohnsitz }
+    let vergleichEgeldInstitut : SchutzVergleichPadVsGeoblocking :=
+      { vergleichBank with
+        padArt15Verboten :=
+          diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert
+            .sonstigerZahlungsdienstleister true .antragOderZugangSatz1
+            .unionsbuergerMitAufenthaltsrecht true .wohnsitz none (some false) }
     let anfrageArt5Haendler : EuLawLean.Geoblocking.ZahlungsAnfrageArt5 :=
       { anfrageArt5Bank with
         geltung := { geltungBank with taetigkeit := .allgemeineWareOderDienstleistung }
         grund := .standortZahlungskonto (.mitgliedstaat .AT) }
-    -- Richtung 1: Bankdienstleistung — Geoblocking ausgeschlossen, PAD Art. 15 schützt:
+    -- Richtung 1: Kreditinstitut — Geoblocking ausgeschlossen, PAD Art. 15 schützt:
     vergleichBank.geoblockingAnwendbar = .nein ∧
     vergleichBank.geoblockingArt4Verboten = .nein ∧
     vergleichBank.geoblockingArt5Verboten = .nein ∧
     vergleichBank.padArt15Verboten = .ja ∧
-    -- Richtung 2: Allgemeiner E-Commerce-Händler — Geoblocking Art. 5 schützt, PAD Art. 15 nicht:
+    -- Richtung 2: E-Geld-/Zahlungsinstitut ohne nationale Ausweitung — WEDER Geoblocking NOCH PAD Art. 15 schützt:
+    vergleichEgeldInstitut.geoblockingAnwendbar = .nein ∧
+    vergleichEgeldInstitut.padArt15Verboten = .nein ∧
+    -- Richtung 3: Allgemeiner E-Commerce-Händler — Geoblocking Art. 5 schützt, PAD Art. 15 nicht:
     EuLawLean.Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1
       .wortlautAusschliesslich anfrageArt5Haendler = .ja ∧
-    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .keinZdl true false
-      .unionsbuergerMitAufenthaltsrecht true .wohnsitz = .nein := by
+    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .keinZdl true
+      .antragOderZugangSatz1 .unionsbuergerMitAufenthaltsrecht true .wohnsitz = .nein := by
   decide
 
 /-- **Live-Cross-Act-Satz 4 (PAD × `EuLawLean.Verbandsklagen`, Anhang I Nr. (49)):**
@@ -661,9 +690,9 @@ theorem cross_act_pad_vs_geoblocking :
        fehlende Entgeltinformation) eröffnen zugunsten von Verbrauchern zwingend den
        Verbandsklage-Anwendungsbereich (`.ja`), und zwar gemäß Art. 2 Abs. 1 Satz 3 RL (EU)
        2020/1828 **auch nach Einstellung des Verstoßes vor Klageerhebung**!
-    2. Für Nicht-Verbraucher (z. B. juristische Personen / Kleinstunternehmen, selbst bei
-       nationaler Ausdehnung der PAD nach ErwG 12) ist die unionsrechtliche Verbandsklage wegen
-       Art. 3 Nr. 1 RL (EU) 2020/1828 ausgeschlossen (`.nein`). -/
+    2. Für Nicht-Verbraucher (z. B. juristische Personen / Unternehmen) ist die unionsrechtliche
+       Verbandsklage wegen Art. 3 Nr. 1 RL (EU) 2020/1828 ausgeschlossen (`.nein`); auch die PAD
+       selbst erfasst nur Verbraucherkonten (Art. 1 Abs. 6 i. V. m. Art. 2 Nr. 3 und ErwG 12). -/
 theorem cross_act_pad_vs_verbandsklagen :
     let verbraucher : EuLawLean.Verbandsklagen.VerbraucherLageArt3Nr1 :=
       ⟨true, some true⟩

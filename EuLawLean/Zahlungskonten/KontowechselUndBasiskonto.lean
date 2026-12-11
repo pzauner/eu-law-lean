@@ -4,9 +4,12 @@ import EuLawLean.Zahlungskonten.GeltungUndEntgelttransparenz
 # Zahlungskonten-Richtlinie (PAD): Kontowechsel, Nichtdiskriminierung und Basiskonto (Art. 9–20 RL 2014/92/EU)
 
 Rechtsakt: Richtlinie 2014/92/EU (Zahlungskonten-Richtlinie / PAD), Amtsblatt ABl. L 257 vom
-28. 8. 2014, S. 214 (`32014L0092`, einzige amtliche deutsche Fassung).
+28. 8. 2014, S. 214 (`32014L0092`, einzige amtliche deutsche Fassung; Berichtigungen
+`32014L0092R(01)`–`R(03)` — zuletzt `R(03)` vom 10. 12. 2026 — betreffen ausschließlich
+nicht-deutsche Sprachfassungen).
 
-Text-, System- und Sprachbefunde in Kapitel III–IV (`32014L0092`, abgeglichen gegen EN und FR):
+Text-, System-, Sprach- und Rechtsprechungsbefunde in Kapitel III–IV (`32014L0092`, abgeglichen
+gegen EN und FR):
 * **Art. 11 Abs. 2 (Frist & Reichweite ausstehender Verpflichtungen):**
   - Die Mindestfrist bei der grenzüberschreitenden Kontoeröffnung beträgt in DE, EN und FR
     übereinstimmend **sechs Geschäftstage** (`mindestens sechs Geschäftstage` / `at least six
@@ -14,19 +17,50 @@ Text-, System- und Sprachbefunde in Kapitel III–IV (`32014L0092`, abgeglichen 
   - Anders als Art. 10 Abs. 4 Buchst. e (wo offene Verpflichtungen ausschließlich die
     Kontoschließung hindern) stellt der Wortlaut des Art. 11 Abs. 2 Satz 1 in DE, EN und FR die
     Bedingung fehlender ausstehender Verpflichtungen vor sämtliche Schritte des Abs. 1 Buchst. a,
-    b und c (obwohl Satz 2 nur von der Schließung spricht; FR spricht zudem enger von „obligations
-    de paiement en suspens“ gegenüber DE „ausstehende Verpflichtungen“ / EN „outstanding
-    obligations“). Modelliert über `LesartArt11Abs2AusstehendeVerpflichtungen`.
+    b und c (obwohl Satz 2 nur von der Schließung spricht). Sprachhinweis zu FR: FR verwendet
+    „obligations de paiement en suspens“ sowohl in Art. 10 Abs. 4 Buchst. e als auch in Art. 11
+    Abs. 2 Satz 1 (gegenüber DE „ausstehende Verpflichtungen“ / EN „outstanding obligations“),
+    während Art. 11 Abs. 2 Satz 2 FR von „obligations en cours“ spricht. Modelliert über
+    `LesartArt11Abs2AusstehendeVerpflichtungen`.
 * **Systematische Personenkreis-Asymmetrie bei Geduldeten ohne Aufenthaltstitel (Art. 2 Nr. 2,
-  Art. 15, Art. 16 Abs. 2 und Art. 19 Abs. 2 Buchst. d):**
+  Art. 15 Satz 1 vs. Satz 2, Art. 16 Abs. 2 und Art. 19 Abs. 2 Buchst. d):**
   - Art. 2 Nr. 2 definiert „mit rechtmäßigem Aufenthalt in der Union“ unter Einschluss von
     Verbrauchern ohne festen Wohnsitz und Asylsuchenden, nennt jedoch **nicht** Verbraucher ohne
     Aufenthaltstitel, die aus rechtlichen oder tatsächlichen Gründen nicht abgeschoben werden
     können (Geduldete).
   - Art. 16 Abs. 2 erweitert den Anspruchskreis für das Basiskonto ausdrücklich um diese
-    Geduldeten — Art. 15 (Nichtdiskriminierung) und Art. 19 Abs. 2 Buchst. d (Kündigung bei
-    Wegfall des „rechtmäßigen Aufenthalts in der Union“) greifen hingegen nur auf den Begriff des
-    Art. 2 Nr. 2 zurück! Modelliert über `LesartGeduldeteArt15Und19`.
+    Geduldeten (FR und ES zählen sie innerhalb der Einschlussaufzählung auf, EN setzt sie mit
+    „, and“ ab, DE verwendet „sowie“).
+  - **Art. 15 Satz 1** (Antrag auf / Zugang zu einem Zahlungskonto) knüpft an „Verbraucher mit
+    rechtmäßigem Aufenthalt in der Union“ (Art. 2 Nr. 2) an — hier divergieren enge und
+    systematische Lesart. **Art. 15 Satz 2** („Die Bedingungen für das Unterhalten eines
+    Zahlungskontos mit grundlegenden Funktionen dürfen keinesfalls diskriminierend sein“) enthält
+    hingegen in DE, EN und FR **keine personelle Beschränkung** auf Art. 2 Nr. 2 und schützt
+    geduldete Basiskontoinhaber unter beiden Lesarten.
+  - **Art. 19 Abs. 2 Buchst. d** erlaubt die Kündigung nur, wenn der Verbraucher „keinen
+    rechtmäßigen Aufenthalt **mehr**“ (EN „no longer“, FR „n’est plus“) hat — es kommt daher auf
+    einen **Statuswechsel** (Vorher → Aktuell) an! Beim Wechsel Asyl → Duldung erlaubt die enge
+    Lesart eine zirkuläre Kündigung (trotz fortbestehendem Art.-16-Abs.-2-Neuanspruch), während
+    bei unveränderter Duldung (Duldung → Duldung) keine der beiden Lesarten eine Kündigung nach
+    Buchst. d trägt; beim Wegfall der Duldung (Duldung → abschiebbar) kehrt sich das Ergebnis um.
+    Modelliert über `LesartGeduldeteArt15Und19` und `aufenthaltsStatusAbs2d (vorher aktuell)`.
+* **Sprachfassungsabweichung bei Art. 16 Abs. 2 UAbs. 2 & ErwG 37 (Echtes-Interesse-Vorbehalt):**
+  DE nennt als Schranke für das Erfordernis eines echten Interesses die „durch die Verträge
+  garantierten **Grundrechte**“ (ebenso ErwG 37 DE), während EN („fundamental freedoms“), FR
+  („libertés fondamentales“), IT („libertà fondamentali“), NL („fundamentele vrijheden“) und ES
+  („libertades fundamentales“) übereinstimmend die **Grundfreiheiten** der Verträge nennen
+  (einheitliche Auslegung nach EuGH C-29/69 *Stauder* und C-449/93 *Rockfon*, Rn. 28).
+* **EuGH-Rechtsprechung zu Kapitel III und IV:**
+  - **EuGH, Urt. v. 11. 6. 2026, C-81/24, *Jenec*, ECLI:EU:C:2026:470:** Die bloße Aufnahme eines
+    Verbrauchers auf die Sanktionsliste eines Drittstaats (z. B. OFAC) rechtfertigt ohne
+    individuelle Risikobewertung keine Ablehnung des Basiskontos nach Art. 16 Abs. 4 PAD; zugleich
+    bestätigt der EuGH die gesetzliche Umleitung von Art. 16 Abs. 4 PAD auf RL (EU) 2015/849
+    (AMLD4). Modelliert über `nurDrittstaatsSanktionslisteOhneEinzelbewertung` in
+    `BasiskontoAntragArt16` und `theorem art16Abs4_jenec_drittstaats_sanktionsliste`.
+  - **EuGH, Urt. v. 15. 10. 2020, C-778/18, *AFUB*, ECLI:EU:C:2020:831:** Der Verlust eines
+    individuellen Vorteils (z. B. Zinsnachlass bei einem Wohnimmobilienkredit nach Art. 12 Abs. 2
+    Buchst. a RL 2014/17/EU) infolge der Auflösung des Zahlungskontos ist kein „Entgelt“ im Sinne
+    des Art. 12 Abs. 3 PAD (und des Art. 55 Abs. 2 PSD2).
 * **Art. 19 Abs. 1 (redaktionelle Auslassung von Absatz 3):**
   Art. 19 Abs. 1 unterwirft Basiskonto-Rahmenverträge der PSD1/PSD2, „sofern in den Absätzen 2
   und 4 dieses Artikels nichts anderes vorgesehen ist“, lässt aber **Absatz 3** (mitgliedstaatliche
@@ -39,8 +73,9 @@ Text-, System- und Sprachbefunde in Kapitel III–IV (`32014L0092`, abgeglichen 
 * **Veraltete Rechtsaktsverweise (`V`):**
   Art. 10 Abs. 4 Buchst. e, Art. 10 Abs. 6, Art. 11 Abs. 2, Art. 12 Abs. 3 und Art. 19 Abs. 1
   verweisen auf die aufgehobene **RL 2007/64/EG** (aufgefangen über Art. 114 PSD2); Art. 16 Abs. 4,
-  7 und 8 verweisen auf die aufgehobene **RL 2005/60/EG** (aufgefangen über Art. 66 AMLD4);
-  Art. 17 Abs. 8 verweist auf **RL 2008/48/EG** (aufgefangen über Art. 47 CCD2 ab 20. 11. 2026).
+  7 und 8 verweisen auf die aufgehobene **RL 2005/60/EG** (aufgefangen über Art. 66 AMLD4,
+  bestätigt durch EuGH C-81/24 *Jenec*); Art. 17 Abs. 8 verweist auf **RL 2008/48/EG**
+  (aufgefangen über Art. 47 CCD2 ab 20. 11. 2026).
 * **Wirkungsloser deutschsprachiger Amtsblatt-Tippfehler:** Art. 9 enthält eine Wortdoppelung
   („in im Hoheitsgebiet“).
 
@@ -53,37 +88,49 @@ Lesarten:
     die Kontoschließung (c), nicht die unentgeltliche Übermittlung des 13-Monats-Verzeichnisses (a).
 * `LesartGeduldeteArt15Und19`:
   - `wortlautArt2Nr2Eng`: Enge Anknüpfung an die Legaldefinition des Art. 2 Nr. 2 — Geduldete ohne
-    Aufenthaltstitel sind von Art. 16 Abs. 2, nicht aber vom Wortlaut des Art. 15 Satz 1 und nicht
-    vom Wortlautschutz gegen Art. 19 Abs. 2 Buchst. d erfasst.
+    Aufenthaltstitel sind von Art. 16 Abs. 2 und Art. 15 Satz 2 erfasst, nicht aber vom Wortlaut
+    des Art. 15 Satz 1; bei einem Statuswechsel Asyl → Duldung greift Art. 19 Abs. 2 Buchst. d
+    („keinen rechtmäßigen Aufenthalt mehr“), nicht hingegen bei unveränderter Duldung oder
+    Wegfall einer Duldung.
   - `systematischArt16Abs2Erweitert`: Systematische Erstreckung des erweiterten Anspruchskreises
-    des Art. 16 Abs. 2 auf den Diskriminierungsschutz bei Basiskonten (Art. 15 Satz 2) und als
-    Kündigungssperre bei Art. 19 Abs. 2 Buchst. d, solange die Abschiebung unmöglich bleibt.
+    des Art. 16 Abs. 2 auf Art. 15 Satz 1 und Art. 19 Abs. 2 Buchst. d — bei Asyl → Duldung bleibt
+    die Kündigung ausgeschlossen, während der Wegfall der Duldung (Duldung → abschiebbar)
+    Buchst. d auslöst.
 
 Modelliert:
 * **Art. 9–10:** Innerstaatlicher Kontowechselservice zwischen Konten derselben Währung,
   gestaffelte Geschäftstage-Kaskade (`2` + `5` + `5` Geschäftstage, `13`-Monats-Historie, mind.
-  `6` Geschäftstage Übergabepuffer nach Abs. 2 UAbs. 4, Verbot vorzeitiger Sperrung nach Abs. 6,
-  Gemeinschaftskonto-Ermächtigung, alternative nationale Maßnahmen nach Abs. 1 UAbs. 2).
+  `6` Geschäftstage Übergabepuffer nach Abs. 2 UAbs. 4, gesamter Zeitrahmen bis zum frühesten
+  Ausführungsdatum `2 + 5 + 6 = 13` Geschäftstage für alternative nationale Maßnahmen nach Abs. 1
+  UAbs. 2 Buchst. c, Verbot vorzeitiger Sperrung nach Abs. 6, Gemeinschaftskonto-Ermächtigung).
 * **Art. 11:** Grenzüberschreitende Kontoeröffnung (`13`-Monats-Verzeichnis, Restsaldo, Schließung;
   `6` Geschäftstage Mindestfrist nach Abs. 2; Lesartendivergenz bei ausstehenden Verpflichtungen).
 * **Art. 12–14:** Unentgeltlichkeit von Datenauskunft und Datenübermittlung, angemessene und
-  kostenorientierte sonstige Entgelte (`Option Bool` → `.offen`), Haftung für unmittelbare
-  finanzielle Verluste samt Ausschlussgründen (Art. 13) und Informationspflichten (Art. 14).
-* **Art. 15–16:** Nichtdiskriminierung wegen Staatsangehörigkeit, Wohnsitz oder Art. 21 GRC;
+  kostenorientierte sonstige Entgelte (`Option Bool` → `.offen`; *AFUB* C-778/18 im Docstring),
+  Haftung für unmittelbare finanzielle Verluste samt Ausschlussgründen (Art. 13) und
+  Informationspflichten (Art. 14).
+* **Art. 15–16:** Getrennte Prüfung von Art. 15 Satz 1 (Antrag/Zugang mit Personenkreis-Lesart)
+  und Art. 15 Satz 2 (Bedingungen beim Unterhalten eines Basiskontos ohne personelle Beschränkung);
   Anspruch auf Zugang zum Basiskonto einschl. Wohnsitzloser, Asylsuchender und Geduldeter
   (Art. 16 Abs. 2); fakultatives „echtes Interesse“ (`Option Bool`); **10-Geschäftstage-Frist**
-  (Abs. 3); enge Ablehnungsgründe (Abs. 4–6); Ablehnungsmitteilung (Abs. 7); Kopplungsverbot
-  (Abs. 9).
-* **Art. 17–18:** Mindestfunktionen des Basiskontos einschl. Online-Zugang und unbeschränkter
-  Vorgangszahl (Art. 17); unentgeltliche bzw. angemessene Entgelte (Art. 18, ehrlich `.offen` für
-  „angemessene Entgelte“ bei Entgelt > 0).
+  (Abs. 3); enge Ablehnungsgründe (Abs. 4–6 einschl. *Jenec* C-81/24); Ablehnungsmitteilung
+  (Abs. 7); Kopplungsverbot (Abs. 9).
+* **Art. 17–18:** Mindestfunktionen des Basiskontos einschl. Gleichbehandlungsgebot für den
+  Online-Zugang nach **Art. 17 Abs. 1 UAbs. 2** (`onlineFuerAndereVerbraucherkonten` vs.
+  `basiskontoOnlineZugaenglich`), unbeschränkter Vorgangszahl (Art. 17 Abs. 4) und Abs. 7;
+  unentgeltliche bzw. angemessene Entgelte (Art. 18 Abs. 1–3, ehrlich `.offen` bei Entgelt > 0).
 * **Art. 19–20:** Abschließende Kündigungsgründe (sofort bei Buchst. a/c; mindestens **2 Monate**
-  Vorankündigung bei Buchst. b `> 24` Monate Inaktivität, Buchst. d, Buchst. e und Abs. 3) sowie
-  allgemeine Informationspflichten (Art. 20).
+  Vorankündigung bei Buchst. b `> 24` Monate Inaktivität, Buchst. d als Statuswechsel `vorher` →
+  `aktuell`, Buchst. e und Abs. 3; Prüfung der Unionsrechtskonformität vorbehaltlich nationaler
+  Zivilrechtsfolgen nach Art. 26) sowie allgemeine Informationspflichten (Art. 20 Abs. 2).
 
 Nicht modelliert:
 * Einzelne nationale Verfahren zur Überprüfung eines bestehenden Zweitkontos (Art. 16 Abs. 5
   UAbs. 2: ehrenwörtliche Erklärung als Option) sowie nationale Finanzbildungsmaßnahmen (ErwG 49).
+* Optionale nationale Zusatzdienste für Basiskonten (**Art. 17 Abs. 2**), differenzierte
+  Entgeltobergrenzen und Mindestzahlen von Vorgängen (**Art. 17 Abs. 5 und Abs. 6**), variierte
+  Preisgestaltung für kontolose schutzbedürftige Verbraucher (**Art. 18 Abs. 4**) sowie staatliche
+  Sensibilisierungsmaßnahmen (**Art. 20 Abs. 1**).
 * Einzelne nationale Kriterien zur Berechnung der „angemessenen Entgelte“ nach Art. 18 Abs. 3
   und konkrete nationale Missbrauchskataloge nach Art. 16 Abs. 6 und Art. 19 Abs. 3 (ehrlich über
   `Option Bool` offen gehalten).
@@ -233,7 +280,7 @@ def art13_1_2 : Zitat := zitat "32014L0092" "Art. 13 Abs. 1–2"
   in denen ein Zahlungsdienstleister durch andere rechtliche Pflichten nach Gesetzgebungsakten \
   der Union oder der Mitgliedstaaten gebunden ist."
 
-def art14_1_2 : Zitat := zitat "32014L0092" "Art. 14 Abs. 1–2"
+def art14_2 : Zitat := zitat "32014L0092" "Art. 14 Abs. 2"
   "(2) Die Informationen gemäß Absatz 1 werden unentgeltlich in Papierform oder auf einem \
   dauerhaften Datenträger in allen für Verbraucher zugänglichen Geschäftsräumen des \
   Zahlungsdienstleisters bereitgestellt und außerdem jederzeit in elektronischer Form auf seiner \
@@ -269,7 +316,7 @@ def art16_1_3 : Zitat := zitat "32014L0092" "Art. 16 Abs. 1–3"
   Eingang eines vollständigen Antrags eines Verbrauchers auf ein Zahlungskonto mit grundlegenden \
   Funktionen das Zahlungskonto mit grundlegenden Funktionen eröffnen oder diesen Antrag ablehnen."
 
-def art16_4_6 : Zitat := zitat "32014L0092" "Art. 16 Abs. 4–6"
+def art16_4_5 : Zitat := zitat "32014L0092" "Art. 16 Abs. 4–5"
   "(4) Die Mitgliedstaaten stellen sicher, dass Kreditinstitute einen Antrag auf ein Zahlungskonto \
   mit grundlegenden Funktionen ablehnen, wenn die Eröffnung eines solchen Kontos zu einer \
   Verletzung der Bestimmung über die Verhinderung der Geldwäsche und die Bekämpfung der \
@@ -289,7 +336,7 @@ def art16_6_missbrauch : Zitat := zitat "32014L0092" "Art. 16 Abs. 6"
   Artikel 25 zu erleichtern oder den Missbrauch des Rechts auf Zugang zu einem Zahlungskonto mit \
   grundlegenden Funktionen durch Verbraucher zu verhindern."
 
-def art16_7_9 : Zitat := zitat "32014L0092" "Art. 16 Abs. 7–9"
+def art16_7 : Zitat := zitat "32014L0092" "Art. 16 Abs. 7"
   "(7) Die Mitgliedstaaten stellen sicher, dass das Kreditinstitut in den Fällen nach den \
   Absätzen 4, 5 und 6, nachdem es seine Entscheidung gefasst hat, den Verbraucher unmittelbar \
   schriftlich und unentgeltlich über die Ablehnung und die genauen Gründe für die Ablehnung \
@@ -306,7 +353,7 @@ def art16_9_kopplungsverbot : Zitat := zitat "32014L0092" "Art. 16 Abs. 9"
   Kreditinstitut abhängig gemacht wird, außer wenn Letzteres von allen Kunden des Kreditinstituts \
   verlangt wird."
 
-def art17_1_4_7 : Zitat := zitat "32014L0092" "Art. 17 Abs. 1–7"
+def art17_1 : Zitat := zitat "32014L0092" "Art. 17 Abs. 1"
   "(1) Die Mitgliedstaaten stellen sicher, dass ein Zahlungskonto mit grundlegenden Funktionen \
   folgende Dienste umfasst: a) Dienste, die sämtliche zur Eröffnung, Führung und Schließung eines \
   Zahlungskontos erforderlichen Vorgänge ermöglichen; b) Dienste, die die Einzahlung eines \
@@ -315,9 +362,12 @@ def art17_1_4_7 : Zitat := zitat "32014L0092" "Art. 17 Abs. 1–7"
   Kreditinstituts an Geldautomaten ermöglichen; d) Ausführung folgender Zahlungsvorgänge innerhalb \
   der Union: i) Lastschriften; ii) Zahlungsvorgänge mit Zahlungskarten, einschließlich \
   Online-Zahlungen; iii) Überweisungen einschließlich Daueraufträgen an, soweit vorhanden, \
-  Terminals und Schaltern oder über das Online-System des Kreditinstituts."
+  Terminals und Schaltern oder über das Online-System des Kreditinstituts. Kreditinstitute bieten \
+  die in Unterabsatz 1 Buchstaben a bis d genannten Dienste in dem Umfang an, in dem sie sie \
+  bereits für Verbraucher anbieten, die Inhaber anderer Zahlungskonten als jener mit grundlegenden \
+  Funktionen sind."
 
-def art17_4_8 : Zitat := zitat "32014L0092" "Art. 17 Abs. 4–8"
+def art17_4 : Zitat := zitat "32014L0092" "Art. 17 Abs. 4"
   "(4) Die Mitgliedstaaten stellen sicher, dass Verbraucher über ein Zahlungskonto mit \
   grundlegenden Funktionen Vorgänge in Bezug auf die Dienste nach Absatz 1 in unbeschränkter Zahl \
   ausführen können."
@@ -367,7 +417,11 @@ def art19_1_5 : Zitat := zitat "32014L0092" "Art. 19 Abs. 1–5"
   Kündigung schriftlich und unentgeltlich über die Gründe und die Rechtfertigung der Kündigung \
   unterrichtet, es sei denn, eine solche Mitteilung würde den Zielen der nationalen Sicherheit \
   oder der öffentlichen Ordnung zuwiderlaufen. Kündigt das Kreditinstitut den Vertrag gemäß \
-  Absatz 2 Buchstaben a oder c, so ist die Kündigung sofort wirksam."
+  Absatz 2 Buchstaben a oder c, so ist die Kündigung sofort wirksam. (5) In der \
+  Kündigungsmitteilung wird der Verbraucher gegebenenfalls über das Verfahren zum Einlegen einer \
+  Beschwerde gegen die Kündigung und über sein Recht, sich an die einschlägige zuständige Behörde \
+  und an die benannte Stelle zur alternativen Streitbeilegung zu wenden, informiert; ferner werden \
+  ihm darin die einschlägigen Kontaktdaten mitgeteilt."
 
 def art20_2_info : Zitat := zitat "32014L0092" "Art. 20 Abs. 2"
   "(2) Die Mitgliedstaaten stellen sicher, dass Kreditinstitute Verbrauchern zugängliche \
@@ -475,10 +529,14 @@ def altekontoSchliessungZulaessigArt10Abs4e (schritteABDVollzogen : Bool)
 
 /-- Art. 10 Abs. 1 UAbs. 2: Sind alternative nationale Kontowechselmaßnahmen zulässig?
     Erforderlich sind (a) klares Verbraucherinteresse (`Option Bool`), (b) keine zusätzlichen Lasten
-    (`Option Bool`) und (c) höchstens derselbe gesamte Zeitrahmen (`≤ 12` Geschäftstage). -/
+    (`Option Bool`) und (c) höchstens derselbe gesamte Zeitrahmen wie nach Abs. 2–6
+    (EN: „switching is completed within, at the most, the same overall time-frame“, d. h. bis zum
+    frühesten Ausführungsdatum nach Abs. 2 UAbs. 4 `2 + 5 + 6 = 13` Geschäftstage —
+    `fruehestesAusfuehrungsdatumTageArt10`; die bloße Einrichtungssumme nach Abs. 3–5 beträgt
+    `2 + 5 + 5 = 12` Geschäftstage). -/
 def alternativeMassnahmeZulaessigArt10Abs1 (klarImVerbraucherinteresse : Option Bool)
     (keineZusaetzlichenLasten : Option Bool) (gesamtZeitrahmenTage : Nat) : Ergebnis :=
-  if gesamtZeitrahmenTage > gesamtEinrichtungsTageArt10 then
+  if gesamtZeitrahmenTage > fruehestesAusfuehrungsdatumTageArt10 then
     .nein
   else
     ergebnisUnd (vonOption klarImVerbraucherinteresse) (vonOption keineZusaetzlichenLasten)
@@ -561,6 +619,11 @@ deriving DecidableEq, Repr
 /-- Art. 12 Abs. 1–4: Ist das für den Kontowechseldienst verlangte Entgelt (`entgeltCent`) zulässig?
     * Abs. 1 und 2: nur bei `0` Cent zulässig (`.ja`), jedes Entgelt `> 0` ist verboten (`.nein`).
     * Abs. 3: richtet sich nach PSD2 Art. 55 (vormals PSD1 Art. 45) → `psd2KonformAbs3`.
+      Rechtsprechungshinweis (**EuGH, Urt. v. 15. 10. 2020, C-778/18, *AFUB*,
+      ECLI:EU:C:2020:831**, Tenor Nr. 2): Der Verlust eines individuellen Vorteils (z. B. eines
+      Zinsnachlasses bei einem Wohnimmobilienkredit nach Art. 12 Abs. 2 Buchst. a RL 2014/17/EU)
+      infolge der Kontoauflösung stellt **kein „Entgelt“** im Sinne des Art. 12 Abs. 3 PAD (und
+      Art. 55 Abs. 2 PSD2) dar; dieses Modell erfasst ausschließlich Geldentgelte (`entgeltCent`).
     * Abs. 4: `0` Cent stets `.ja`; bei `> 0` Cent hängt die Zulässigkeit an der unbestimmten
       Wertung „angemessen und an den tatsächlichen Kosten ausgerichtet“ → ehrlich `.offen` bei
       `none`! -/
@@ -613,17 +676,20 @@ inductive AufenthaltsStatusUnion where
 deriving DecidableEq, Repr
 
 /-- Explizite Lesarten zur systematischen Asymmetrie bei **Geduldeten ohne Aufenthaltstitel**
-    zwischen Art. 2 Nr. 2, Art. 15, Art. 16 Abs. 2 und Art. 19 Abs. 2 Buchst. d. -/
+    zwischen Art. 2 Nr. 2, Art. 15 Satz 1, Art. 16 Abs. 2 und Art. 19 Abs. 2 Buchst. d. -/
 inductive LesartGeduldeteArt15Und19 where
   /-- **Enge Wortlautlesart (Legaldefinition Art. 2 Nr. 2):** Geduldete ohne Aufenthaltstitel sind
-      nur von Art. 16 Abs. 2 erfasst; auf Art. 15 Satz 1 („rechtmäßiger Aufenthalt“) und als
-      Kündigungssperre bei Art. 19 Abs. 2 Buchst. d erstreckt sich der Wortlaut nicht. -/
+      von Art. 16 Abs. 2 und Art. 15 Satz 2 (keine personelle Beschränkung), nicht aber vom Wortlaut
+      des Art. 15 Satz 1 („rechtmäßiger Aufenthalt“) erfasst; bei Art. 19 Abs. 2 Buchst. d löst ein
+      Statuswechsel aus dem Art.-2-Nr.-2-Kreis in die Duldung (z. B. Asyl → Duldung) den
+      Kündigungsgrund („keinen rechtmäßigen Aufenthalt **mehr**“) aus, nicht aber eine
+      unveränderte Duldung. -/
   | wortlautArt2Nr2Eng
-  /-- **Systematisch-teleologische Lesart (Einheit mit Art. 16 Abs. 2):** Wer kraft Art. 16 Abs. 2
-      ein Recht auf Eröffnung und *Nutzung* eines Basiskontos hat, genießt für Basiskonten auch
-      Diskriminierungsschutz nach Art. 15 Satz 2 und kann nicht allein wegen fehlenden
-      Aufenthaltstitels nach Art. 19 Abs. 2 Buchst. d gekündigt werden, solange die Abschiebung
-      unmöglich bleibt. -/
+  /-- **Systematisch-teleologische Lesart (Einheit mit Art. 16 Abs. 2):** Der erweiterte
+      Anspruchskreis des Art. 16 Abs. 2 erstreckt sich auf Art. 15 Satz 1 und auf Art. 19 Abs. 2
+      Buchst. d: Solange der Verbraucher unter Art. 16 Abs. 2 fällt (auch beim Wechsel Asyl →
+      Duldung), greift Art. 19 Abs. 2 Buchst. d nicht; erst beim Wegfall des Art.-16-Abs.-2-Status
+      (z. B. Duldung → abschiebbar) ist die Kündigung zulässig. -/
   | systematischArt16Abs2Erweitert
 deriving DecidableEq, Repr
 
@@ -654,26 +720,49 @@ inductive DiskriminierungsgrundArt15 where
   | keinVerbotenerGrund
 deriving DecidableEq, Repr
 
-/-- Art. 15: Ist eine Ungleichbehandlung durch den Anbieter beim Antrag auf oder Zugang zu einem
-    Zahlungskonto (bzw. bei den Bedingungen eines Basiskontos) verboten?
-    * Gilt zwingend für Kreditinstitute (Art. 1 Abs. 4 Satz 1) sowie bei nationaler Ausweitung auf
-      sonstige ZDL (Art. 1 Abs. 4 UAbs. 2).
-    * Bei Geduldeten ohne Aufenthaltstitel (`geduldetOhneAufenthaltstitelNichtAbschiebbar`) hängt
-      die Anwendung von Art. 15 für Basiskonten an `LesartGeduldeteArt15Und19`! -/
+/-- Regelungsgegenstand innerhalb des Art. 15 PAD (Trennung von Satz 1 und Satz 2):
+    * `antragOderZugangSatz1`: Art. 15 Satz 1 — Antrag auf ein Zahlungskonto oder Zugang zu einem
+      solchen Konto (knüpft an „Verbraucher mit rechtmäßigem Aufenthalt in der Union“ an →
+      Lesartendivergenz bei Geduldeten!).
+    * `bedingungenUnterhaltenBasiskontoSatz2`: Art. 15 Satz 2 („Die Bedingungen für das Unterhalten
+      eines Zahlungskontos mit grundlegenden Funktionen dürfen keinesfalls diskriminierend sein“) —
+      enthält in DE, EN und FR **keine** personelle Beschränkung auf Art. 2 Nr. 2 und schützt
+      geduldete Basiskontoinhaber daher unter *beiden* Lesarten! -/
+inductive GegenstandArt15 where
+  | antragOderZugangSatz1
+  | bedingungenUnterhaltenBasiskontoSatz2
+deriving DecidableEq, Repr
+
+/-- Art. 15: Ist eine Ungleichbehandlung durch den Anbieter beim Antrag/Zugang (Satz 1) oder bei
+    den Bedingungen für das Unterhalten eines Basiskontos (Satz 2) verboten?
+    * Gilt zwingend für Kreditinstitute (Art. 1 Abs. 4 Satz 1), für CRD-Art.-2-Abs.-5-Unternehmen
+      vorbehaltlich nationaler Ausnahme (`nationaleAusnahmeCrdArt2Abs5`, Default `none` → `.offen`)
+      sowie für sonstige ZDL nur bei nationaler Ausweitung nach Art. 1 Abs. 4 UAbs. 2
+      (`nationaleAusweitungKapIV`, Default `none` → `.offen`).
+    * Bei **Art. 15 Satz 1** (`antragOderZugangSatz1`) hängt der Schutz von Geduldeten an
+      `LesartGeduldeteArt15Und19`; bei **Art. 15 Satz 2**
+      (`bedingungenUnterhaltenBasiskontoSatz2`) besteht kein personeller Vorbehalt (stets `.ja`
+      für Verbraucher). -/
 def diskriminierungVerbotenArt15 (l : LesartGeduldeteArt15Und19)
-    (anbieter : AnbieterKategorieArt1) (istVerbraucher : Bool) (istBasiskonto : Bool)
+    (anbieter : AnbieterKategorieArt1) (istVerbraucher : Bool)
+    (gegenstand : GegenstandArt15)
     (aufenthalt : AufenthaltsStatusUnion) (ungleichbehandlung : Bool)
     (grund : DiskriminierungsgrundArt15)
-    (nationaleAusweitungKapIV : Option Bool := some false) : Ergebnis :=
+    (nationaleAusnahmeCrdArt2Abs5 : Option Bool := none)
+    (nationaleAusweitungKapIV : Option Bool := none) : Ergebnis :=
   if !istVerbraucher || !ungleichbehandlung || grund == .keinVerbotenerGrund then
     .nein
   else
     let anbieterOk :=
-      anbieterErfasstArt1 anbieter .kapitelIVBasiskonto (some false) nationaleAusweitungKapIV
+      anbieterErfasstArt1 anbieter .kapitelIVBasiskonto
+        nationaleAusnahmeCrdArt2Abs5 nationaleAusweitungKapIV
     let personOk :=
-      match l, istBasiskonto with
-      | .systematischArt16Abs2Erweitert, true => imAnspruchskreisBasiskontoArt16Abs2 aufenthalt
-      | _, _ => hatRechtmaessigenAufenthaltArt2Nr2 aufenthalt
+      match gegenstand with
+      | .bedingungenUnterhaltenBasiskontoSatz2 => .ja
+      | .antragOderZugangSatz1 =>
+        match l with
+        | .wortlautArt2Nr2Eng => hatRechtmaessigenAufenthaltArt2Nr2 aufenthalt
+        | .systematischArt16Abs2Erweitert => imAnspruchskreisBasiskontoArt16Abs2 aufenthalt
     ergebnisUnd anbieterOk personOk
 
 /-- Art. 16 Abs. 3: Höchstfrist für die Eröffnung eines Basiskontos oder die Ablehnung des
@@ -681,9 +770,10 @@ def diskriminierungVerbotenArt15 (l : LesartGeduldeteArt15Und19)
 def bearbeitungsFristBasiskontoTageArt16Abs3 : Nat := 10
 
 /-- Art. 16 Abs. 3: Wurde der vollständige Antrag auf ein Basiskonto innerhalb der 10-Geschäftstage-
-    Frist beschieden (vorbehaltlich des unbestimmten Merkmals „unverzüglich“)? -/
+    Frist beschieden (vorbehaltlich des unbestimmten Merkmals „unverzüglich“ — Default `none` →
+    `.offen`, kein versteckter Default!)? -/
 def basiskontoBearbeitungFristgerechtArt16Abs3 (antragVollstaendig : Bool)
-    (verstricheneGeschTage : Nat) (unverzueglichErfuellt : Option Bool := some true) : Ergebnis :=
+    (verstricheneGeschTage : Nat) (unverzueglichErfuellt : Option Bool := none) : Ergebnis :=
   if !antragVollstaendig then
     .offen
   else if verstricheneGeschTage > bearbeitungsFristBasiskontoTageArt16Abs3 then
@@ -708,9 +798,16 @@ structure BasiskontoAntragArt16 where
       Anwesenheit ist nach ErwG 37 hierfür nicht erforderlich!) -/
   echtesInteresseNachgewiesen : Option Bool
   /-- Art. 16 Abs. 4: Würde die Eröffnung zu einer Verletzung der Vorschriften zur Verhinderung
-      von Geldwäsche und Terrorismusfinanzierung führen? (Achtung ErwG 47: bloßer hoher Prüfaufwand
-      oder hohe Kosten sind KEIN Verletzungsgrund!) -/
+      von Geldwäsche und Terrorismusfinanzierung (RL (EU) 2015/849 / AMLD4 via Art. 66 Umleitung)
+      führen? (Achtung ErwG 47: bloßer hoher Prüfaufwand oder hohe Kosten sind KEIN
+      Verletzungsgrund!) -/
   verstossGeldwaescheVorschriftenArt16Abs4 : Option Bool
+  /-- **EuGH, Urt. v. 11. 6. 2026, C-81/24, *Jenec* (ECLI:EU:C:2026:470):** Stützt das
+      Kreditinstitut die Ablehnung nach Art. 16 Abs. 4 *ausschließlich* auf die Listung des
+      Verbrauchers auf der Sanktionsliste eines Drittstaats (z. B. OFAC) ohne individuelle
+      Risikobewertung? Nach *Jenec* rechtfertigt dies allein **keine** Ablehnung nach Art. 16
+      Abs. 4 PAD (i. V. m. RL (EU) 2015/849). -/
+  nurDrittstaatsSanktionslisteOhneEinzelbewertung : Bool
   /-- Art. 16 Abs. 5: Hat der Mitgliedstaat die Zweitkonto-Ablehnungsbefugnis umgesetzt? -/
   msErlaubtZweitkontoAblehnungArt16Abs5 : Bool
   /-- Hält der Verbraucher bereits ein Zahlungskonto mit Art.-17-Abs.-1-Diensten bei einem
@@ -727,7 +824,10 @@ structure BasiskontoAntragArt16 where
 deriving DecidableEq, Repr
 
 /-- Art. 16 Abs. 4–6: Ist die Ablehnung des Basiskontoantrags rechtmäßig?
-    * Zwingende Ablehnung bei AMLD-Verstoß (Abs. 4).
+    * Zwingende Ablehnung bei AMLD4-Verstoß (Abs. 4), jedoch nach **EuGH C-81/24 *Jenec***
+      (11. 6. 2026) **nicht** allein wegen der Listung auf einer Drittstaats-Sanktionsliste ohne
+      individuelle Risikobewertung (`nurDrittstaatsSanktionslisteOhneEinzelbewertung = true` →
+      Abs.-4-Grund greift nicht).
     * Zulässige Ablehnung bei national umgesetzter Zweitkonto-Regel (Abs. 5), wenn bereits ein
       gleichwertiges Konto **in demselben Mitgliedstaat** besteht und keine Schließungserklärung
       vorliegt.
@@ -746,6 +846,11 @@ def basiskontoAblehnungZulaessigArt16 (a : BasiskontoAntragArt16) : Ergebnis :=
         ergebnisNicht (vonOption a.echtesInteresseNachgewiesen)
       else
         .nein
+    let amlVerstossGrund : Ergebnis :=
+      if a.nurDrittstaatsSanktionslisteOhneEinzelbewertung then
+        .nein
+      else
+        vonOption a.verstossGeldwaescheVorschriftenArt16Abs4
     let zweitkontoGrund : Ergebnis :=
       vonBool
         (a.msErlaubtZweitkontoAblehnungArt16Abs5 &&
@@ -753,7 +858,7 @@ def basiskontoAblehnungZulaessigArt16 (a : BasiskontoAntragArt16) : Ergebnis :=
          !a.bestehendesKontoWirdGeschlossenErklaert)
     ergebnisOder nichtBerechtigtNachAbs2
       (ergebnisOder fehlendesEchtesInteresse
-        (ergebnisOder (vonOption a.verstossGeldwaescheVorschriftenArt16Abs4)
+        (ergebnisOder amlVerstossGrund
           (ergebnisOder zweitkontoGrund (vonOption a.nationalerAblehnungsgrundArt16Abs6))))
 
 /-- Art. 16 Abs. 2–6: Besteht ein durchsetzbarer Anspruch auf Eröffnung des Basiskontos? -/
@@ -786,7 +891,7 @@ def zugangsBedingungBasiskontoZulaessigArt16Abs9 (erfordertZusaetzlicheDiensteOd
   !erfordertZusaetzlicheDiensteOderKredit &&
   (!erfordertGeschaeftsanteile || geschaeftsanteileVonAllenKundenVerlangt)
 
-/-- Mindestfunktionen eines Basiskontos nach Art. 17 Abs. 1, 3, 4 und 7. -/
+/-- Mindestfunktionen eines Basiskontos nach Art. 17 Abs. 1 (einschl. UAbs. 2), Abs. 3, 4 und 7. -/
 structure BasiskontoMerkmaleArt17 where
   /-- Art. 17 Abs. 1 Buchst. a: Eröffnung, Führung und Schließung. -/
   eroeffnungFuehrungSchliessung : Bool
@@ -810,12 +915,19 @@ structure BasiskontoMerkmaleArt17 where
   /-- Art. 17 Abs. 7: Abwicklung/Auftragserteilung in Geschäftsräumen und/oder (sofern verfügbar)
       über das Online-System möglich? -/
   zugangGeschaeftsraeumeOderOnlineSystem : Bool
-  /-- Bietet das Kreditinstitut überhaupt ein Online-System an (relevant für die Open-Banking-
-      Brücke zu Art. 66–67 PSD2!)? -/
-  onlineSystemVerfuegbar : Bool
+  /-- Art. 17 Abs. 1 UAbs. 2: Bietet das Kreditinstitut anderen Verbrauchern (Inhabern regulärer
+      Zahlungskonten) Online-Banking über ein Online-System an? -/
+  onlineFuerAndereVerbraucherkonten : Bool
+  /-- Art. 17 Abs. 1 UAbs. 2 und Abs. 7: Ist das Basiskonto selbst über das Online-System
+      zugänglich? Nach Art. 17 Abs. 1 UAbs. 2 muss das Basiskonto online zugänglich sein, sobald
+      das Kreditinstitut Online-Banking für andere Verbraucherkonten anbietet
+      (`!onlineFuerAndereVerbraucherkonten || basiskontoOnlineZugaenglich`); zugleich maßgeblich
+      für die Open-Banking-Brücke zu Art. 66–67 PSD2. -/
+  basiskontoOnlineZugaenglich : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 17 Abs. 1, 3, 4 und 7: Erfüllt das Basiskonto alle unionsrechtlichen Mindestfunktionen? -/
+/-- Art. 17 Abs. 1 (einschl. UAbs. 2), Abs. 3, 4 und 7: Erfüllt das Basiskonto alle
+    unionsrechtlichen Mindestfunktionen einschließlich der Gleichbehandlung beim Online-Zugang? -/
 def basiskontoMindestfunktionenErfuelltArt17 (m : BasiskontoMerkmaleArt17) : Bool :=
   m.eroeffnungFuehrungSchliessung &&
   m.einzahlungGeldbetrag &&
@@ -825,7 +937,8 @@ def basiskontoMindestfunktionenErfuelltArt17 (m : BasiskontoMerkmaleArt17) : Boo
   m.ueberweisungenUndDauerauftraegeInEU &&
   m.inLandeswaehrungAngeboten &&
   m.unbeschraenkteVorgangszahl &&
-  m.zugangGeschaeftsraeumeOderOnlineSystem
+  m.zugangGeschaeftsraeumeOderOnlineSystem &&
+  (!m.onlineFuerAndereVerbraucherkonten || m.basiskontoOnlineZugaenglich)
 
 /-- Art. 18 Abs. 1–3: Ist das für ein Basiskonto (oder wegen Vertragsverletzung nach Abs. 2)
     verlangte Entgelt zulässig?
@@ -860,9 +973,10 @@ inductive KuendigungsGrundBasiskontoArt19 where
   /-- Art. 19 Abs. 2 Buchst. c: Unrichtige Angaben zur Kontoeröffnung, bei deren Richtigkeit das
       Recht verwehrt worden wäre (sofort wirksam nach Abs. 4 Satz 2!). -/
   | unrichtigeAngabenKausalAbs2c
-  /-- Art. 19 Abs. 2 Buchst. d: Verbraucher hat in der Union keinen rechtmäßigen Aufenthalt mehr
-      (2-Monats-Frist; Lesartendivergenz bei Geduldeten!). -/
-  | aufenthaltsStatusAbs2d (aktuellerStatus : AufenthaltsStatusUnion)
+  /-- Art. 19 Abs. 2 Buchst. d: Verbraucher hat in der Union keinen rechtmäßigen Aufenthalt
+      **mehr** (EN „no longer“, FR „n’est plus“ — Statuswechsel `vorher` → `aktuell`;
+      2-Monats-Frist; Lesartendivergenz bei Geduldeten!). -/
+  | aufenthaltsStatusAbs2d (vorher aktuell : AufenthaltsStatusUnion)
   /-- Art. 19 Abs. 2 Buchst. e: Nachträgliche Eröffnung eines zweiten gleichwertigen Zahlungskontos
       in *demselben* Mitgliedstaat (`imSelbenMitgliedstaat = true`; 2-Monats-Frist). -/
   | zweitesKontoAbs2e (imSelbenMitgliedstaat : Bool) (bietetArt17Abs1Dienste : Bool)
@@ -893,7 +1007,13 @@ structure BasiskontoKuendigungAnfrageArt19 where
 deriving DecidableEq, Repr
 
 /-- Art. 19 Abs. 2–5: Ist die einseitige Kündigung des Basiskonto-Rahmenvertrags durch das
-    Kreditinstitut wirksam? -/
+    Kreditinstitut **unionsrechtskonform** (materieller Kündigungsgrund nach Abs. 2–3,
+    Vorankündigungsfrist nach Abs. 4 sowie Mitteilungs- und Rechtsbehelfspflichten nach Abs. 4–5)?
+    Hinweis zur zivilrechtlichen Wirksamkeit: Die PAD regelt die zivilrechtliche Rechtsfolge einer
+    unterlassenen Mitteilung nach Abs. 4–5 nicht selbst, sondern überlässt Sanktionen und
+    Rechtsfolgen dem nationalen Recht (Art. 26). Ein Verstoß gegen Abs. 4–5 macht die Kündigung
+    daher unionsrechtswidrig (`.nein`), ohne eine zivilrechtliche Unwirksamkeitsfolge im
+    nationalen Recht vorwegzunehmen. -/
 def basiskontoKuendigungZulaessigArt19 (l : LesartGeduldeteArt15Und19)
     (k : BasiskontoKuendigungAnfrageArt19) : Ergebnis :=
   let materiellerGrund : Ergebnis :=
@@ -901,10 +1021,14 @@ def basiskontoKuendigungZulaessigArt19 (l : LesartGeduldeteArt15Und19)
     | .absichtlicheIllegaleNutzungAbs2a => .ja
     | .unrichtigeAngabenKausalAbs2c => .ja
     | .inaktivitaetAbs2b monate => vonBool (monate > inaktivitaetSchwelleMonateArt19Abs2b)
-    | .aufenthaltsStatusAbs2d status =>
+    | .aufenthaltsStatusAbs2d vorher aktuell =>
       match l with
-      | .wortlautArt2Nr2Eng => ergebnisNicht (hatRechtmaessigenAufenthaltArt2Nr2 status)
-      | .systematischArt16Abs2Erweitert => ergebnisNicht (imAnspruchskreisBasiskontoArt16Abs2 status)
+      | .wortlautArt2Nr2Eng =>
+        ergebnisUnd (hatRechtmaessigenAufenthaltArt2Nr2 vorher)
+          (ergebnisNicht (hatRechtmaessigenAufenthaltArt2Nr2 aktuell))
+      | .systematischArt16Abs2Erweitert =>
+        ergebnisUnd (imAnspruchskreisBasiskontoArt16Abs2 vorher)
+          (ergebnisNicht (imAnspruchskreisBasiskontoArt16Abs2 aktuell))
     | .zweitesKontoAbs2e imSelbenMS art17Dienste => vonBool (imSelbenMS && art17Dienste)
     | .nationalerMissbrauchsfallAbs3 erfuellt => vonOption erfuellt
     | .keinGesetzlicherGrund => .nein
@@ -946,7 +1070,11 @@ theorem art10_kaskade_beidseitige_grenzen :
     kontowechselKaskadeFristgerechtArt10 { ok with pufferAusfuehrungsdatumTage := 5 } = false ∧
     -- Gesamtkaskade:
     gesamtEinrichtungsTageArt10 = 12 ∧
-    fruehestesAusfuehrungsdatumTageArt10 = 13 := by
+    fruehestesAusfuehrungsdatumTageArt10 = 13 ∧
+    -- Alternative nationale Maßnahmen (Art. 10 Abs. 1 UAbs. 2 Buchst. c): beidseitige Grenze 13 vs. 14 Tage:
+    alternativeMassnahmeZulaessigArt10Abs1 (some true) (some true) 13 = .ja ∧
+    alternativeMassnahmeZulaessigArt10Abs1 (some true) (some true) 14 = .nein ∧
+    alternativeMassnahmeZulaessigArt10Abs1 none (some true) 13 = .offen := by
   decide
 
 /-- Art. 9 vs. Art. 11: Innerstaatlicher Wechsel erfordert denselben Mitgliedstaat und dieselbe
@@ -985,13 +1113,14 @@ theorem art12_entgelte_kontowechsel :
   decide
 
 /-- Art. 16 Abs. 3: Beidseitige Grenzsätze für die **10-Geschäftstage-Bearbeitungsfrist**
-    (`9` und `10` Geschäftstage fristgerecht vs. `11` Geschäftstage verspätet; bei unvollständigem
-    Antrag läuft die Frist nicht an → `.offen`). -/
+    (`9` und `10` Geschäftstage fristgerecht vs. `11` Geschäftstage verspätet; Standardwert
+    `unverzueglichErfuellt = none` führt ehrlich zu `.offen`; bei unvollständigem Antrag läuft
+    die Frist nicht an → `.offen`). -/
 theorem art16Abs3_bearbeitungsfrist_beidseitige_grenzen :
     basiskontoBearbeitungFristgerechtArt16Abs3 true 9 (some true) = .ja ∧
     basiskontoBearbeitungFristgerechtArt16Abs3 true 10 (some true) = .ja ∧
     basiskontoBearbeitungFristgerechtArt16Abs3 true 11 (some true) = .nein ∧
-    basiskontoBearbeitungFristgerechtArt16Abs3 true 10 none = .offen ∧
+    basiskontoBearbeitungFristgerechtArt16Abs3 true 10 = .offen ∧
     basiskontoBearbeitungFristgerechtArt16Abs3 false 15 (some true) = .offen := by
   decide
 
@@ -1000,13 +1129,13 @@ theorem art16Abs3_bearbeitungsfrist_beidseitige_grenzen :
        für Wohnsitzlose, Asylsuchende und Geduldete gleichermaßen).
     2. Bereits vorhandenes Konto im *selben* MS erlaubt Ablehnung nach Abs. 5, **außer** der
        Verbraucher erklärt eine Schließungsbenachrichtigung!
-    3. AMLD-Verstoß (Abs. 4) führt zwingend zur Ablehnung.
+    3. AMLD4-Verstoß (Abs. 4) führt zwingend zur Ablehnung.
     4. Kopplungsverbot (Abs. 9): Zusätzliche Dienste sind stets verboten; Geschäftsanteile nur
        zulässig, wenn von *allen* Kunden verlangt. -/
 theorem art16_basiskonto_anspruch_ablehnung_kopplung :
     let antragGeduldet : BasiskontoAntragArt16 :=
       ⟨true, .geduldetOhneAufenthaltstitelNichtAbschiebbar, none, .DE,
-       false, none, some false, true, false, false, some false⟩
+       false, none, some false, false, true, false, false, some false⟩
     let antragZweitkonto : BasiskontoAntragArt16 :=
       { antragGeduldet with
         aufenthalt := .unionsbuergerMitAufenthaltsrecht,
@@ -1026,6 +1155,39 @@ theorem art16_basiskonto_anspruch_ablehnung_kopplung :
     zugangsBedingungBasiskontoZulaessigArt16Abs9 true false false = false ∧
     zugangsBedingungBasiskontoZulaessigArt16Abs9 false true false = false ∧
     zugangsBedingungBasiskontoZulaessigArt16Abs9 false true true = true := by
+  decide
+
+/-- **EuGH, Urt. v. 11. 6. 2026, C-81/24, *Jenec* (ECLI:EU:C:2026:470) zu Art. 16 Abs. 4 PAD:**
+    Die bloße Aufnahme eines Verbrauchers auf die Sanktionsliste eines Drittstaats (z. B. OFAC)
+    ohne individuelle Risikobewertung rechtfertigt **keine** Ablehnung nach Art. 16 Abs. 4 PAD
+    (i. V. m. RL (EU) 2015/849); erst ein individuell festgestellter Verstoß gegen die
+    Geldwäsche- oder Terrorismusfinanzierungsvorschriften zwingt zur Ablehnung. -/
+theorem art16Abs4_jenec_drittstaats_sanktionsliste :
+    let antragNurDrittstaatsListe : BasiskontoAntragArt16 :=
+      ⟨true, .unionsbuergerMitAufenthaltsrecht, some .DE, .DE,
+       false, none, some true, true, false, false, false, some false⟩
+    let antragIndividuellerAmlVerstoss : BasiskontoAntragArt16 :=
+      { antragNurDrittstaatsListe with nurDrittstaatsSanktionslisteOhneEinzelbewertung := false }
+    basiskontoAblehnungZulaessigArt16 antragNurDrittstaatsListe = .nein ∧
+    basiskontoAnspruchArt16 antragNurDrittstaatsListe = .ja ∧
+    basiskontoAblehnungZulaessigArt16 antragIndividuellerAmlVerstoss = .ja ∧
+    basiskontoAnspruchArt16 antragIndividuellerAmlVerstoss = .nein := by
+  decide
+
+/-- **Art. 17 Abs. 1 UAbs. 2 (Gleichbehandlung beim Online-Zugang):**
+    Bietet ein Kreditinstitut anderen Verbrauchern Online-Banking an, verstößt ein rein offline
+    geführtes Basiskonto gegen Art. 17 Abs. 1 UAbs. 2 (`false`). Nur eine reine Filialbank ohne
+    Online-System für sämtliche Verbraucherkonten darf ein Offline-Basiskonto führen (`true`). -/
+theorem art17Abs1Uabs2_online_gleichbehandlung :
+    let filialbankOffline : BasiskontoMerkmaleArt17 :=
+      ⟨true, true, true, true, true, true, true, true, true, false, false⟩
+    let onlineBankOhneBasiskontoOnline : BasiskontoMerkmaleArt17 :=
+      { filialbankOffline with onlineFuerAndereVerbraucherkonten := true }
+    let onlineBankMitBasiskontoOnline : BasiskontoMerkmaleArt17 :=
+      { onlineBankOhneBasiskontoOnline with basiskontoOnlineZugaenglich := true }
+    basiskontoMindestfunktionenErfuelltArt17 filialbankOffline = true ∧
+    basiskontoMindestfunktionenErfuelltArt17 onlineBankOhneBasiskontoOnline = false ∧
+    basiskontoMindestfunktionenErfuelltArt17 onlineBankMitBasiskontoOnline = true := by
   decide
 
 /-- Art. 18 Abs. 1–3: Unentgeltlichkeit (`0` Cent) ist stets zulässig (`.ja`); jedes positive
@@ -1057,23 +1219,56 @@ theorem art19_kuendigung_beidseitige_grenzen (l : LesartGeduldeteArt15Und19) :
     basiskontoKuendigungZulaessigArt19 l ⟨.nationalerMissbrauchsfallAbs3 none, 2, true⟩ = .offen := by
   cases l <;> decide
 
-/-- **Systematische Asymmetrie bei Geduldeten ohne Aufenthaltstitel (Art. 2 Nr. 2 × Art. 15 ×
-    Art. 16 Abs. 2 × Art. 19 Abs. 2 Buchst. d):**
-    Ein Verbraucher ohne Aufenthaltstitel, dessen Abschiebung rechtlich oder tatsächlich unmöglich
-    ist, besitzt kraft Art. 16 Abs. 2 einen unbedingten Basiskonto-Anspruch (`.ja`), fällt aber
-    nicht unter die enge Legaldefinition des Art. 2 Nr. 2. Dadurch divergieren Wortlaut- und
-    systematische Lesart sowohl beim Diskriminierungsschutz nach Art. 15 Satz 2 als auch bei der
-    Kündigungsmöglichkeit nach Art. 19 Abs. 2 Buchst. d! -/
+/-- **Systematische Asymmetrie bei Geduldeten ohne Aufenthaltstitel (Art. 2 Nr. 2 × Art. 15 Satz 1
+    vs. Satz 2 × Art. 16 Abs. 2 × Art. 19 Abs. 2 Buchst. d):**
+    1. Ein Geduldeter ohne Aufenthaltstitel besitzt kraft Art. 16 Abs. 2 einen unbedingten
+       Basiskonto-Anspruch (`.ja`), fällt aber nicht unter die enge Legaldefinition des Art. 2 Nr. 2
+       (`.nein`).
+    2. **Art. 15 Satz 1** (Antrag auf ein Zahlungskonto) divergiert zwischen enger Wortlaut- (`.nein`)
+       und systematischer Lesart (`.ja`); **Art. 15 Satz 2** (Bedingungen für das Unterhalten eines
+       Basiskontos) enthält keine personelle Beschränkung und schützt Geduldete unter *beiden*
+       Lesarten (`.ja`)! Zudem bleibt für CRD-Art.-2-Abs.-5-Unternehmen ohne geklärte nationale
+       Ausnahme das Ergebnis ehrlich `.offen`.
+    3. **Art. 19 Abs. 2 Buchst. d** („keinen rechtmäßigen Aufenthalt **mehr**“ — Statuswechsel):
+       - **Asyl → Duldung:** enge Lesart `.ja` (zirkuläre Kündigung trotz Neuanspruch!),
+         systematische Lesart `.nein`.
+       - **Duldung → Duldung (kein Statuswechsel):** unter **beiden** Lesarten `.nein`!
+       - **Duldung → abschiebbar (`keinRechtmaessigerAufenthalt`):** enge Lesart `.nein` (bestand
+         vorher nie nach Art. 2 Nr. 2), systematische Lesart `.ja`! -/
 theorem art2_art15_art16_art19_geduldete_asymmetrie :
-    let status := AufenthaltsStatusUnion.geduldetOhneAufenthaltstitelNichtAbschiebbar
-    hatRechtmaessigenAufenthaltArt2Nr2 status = .nein ∧
-    imAnspruchskreisBasiskontoArt16Abs2 status = .ja ∧
-    -- Art. 15 Diskriminierungsschutz bei Basiskonto:
-    diskriminierungVerbotenArt15 .wortlautArt2Nr2Eng .kreditinstitut true true status true .wohnsitz = .nein ∧
-    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true true status true .wohnsitz = .ja ∧
-    -- Art. 19 Abs. 2 Buchst. d Kündigung wegen fehlenden „rechtmäßigen Aufenthalts“:
-    basiskontoKuendigungZulaessigArt19 .wortlautArt2Nr2Eng ⟨.aufenthaltsStatusAbs2d status, 2, true⟩ = .ja ∧
-    basiskontoKuendigungZulaessigArt19 .systematischArt16Abs2Erweitert ⟨.aufenthaltsStatusAbs2d status, 2, true⟩ = .nein := by
+    let asyl := AufenthaltsStatusUnion.asylsuchender
+    let geduldet := AufenthaltsStatusUnion.geduldetOhneAufenthaltstitelNichtAbschiebbar
+    let abschiebbar := AufenthaltsStatusUnion.keinRechtmaessigerAufenthalt
+    hatRechtmaessigenAufenthaltArt2Nr2 geduldet = .nein ∧
+    imAnspruchskreisBasiskontoArt16Abs2 geduldet = .ja ∧
+    -- Art. 15 Satz 1 (Antrag / Zugang): Divergenz zwischen enger und systematischer Lesart:
+    diskriminierungVerbotenArt15 .wortlautArt2Nr2Eng .kreditinstitut true
+      .antragOderZugangSatz1 geduldet true .wohnsitz = .nein ∧
+    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true
+      .antragOderZugangSatz1 geduldet true .wohnsitz = .ja ∧
+    -- Art. 15 Satz 2 (Bedingungen für das Unterhalten eines Basiskontos): Schutz unter BEIDEN Lesarten!
+    diskriminierungVerbotenArt15 .wortlautArt2Nr2Eng .kreditinstitut true
+      .bedingungenUnterhaltenBasiskontoSatz2 geduldet true .staatsangehoerigkeit = .ja ∧
+    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .kreditinstitut true
+      .bedingungenUnterhaltenBasiskontoSatz2 geduldet true .staatsangehoerigkeit = .ja ∧
+    -- Art. 1 Abs. 5 (CRD-Ausnahme): ohne geklärte nationale Ausnahme ehrlich .offen:
+    diskriminierungVerbotenArt15 .systematischArt16Abs2Erweitert .crdArt2Abs5Unternehmen true
+      .antragOderZugangSatz1 asyl true .wohnsitz = .offen ∧
+    -- Art. 19 Abs. 2 Buchst. d Fall 1 (Asyl -> Duldung):
+    basiskontoKuendigungZulaessigArt19 .wortlautArt2Nr2Eng
+      ⟨.aufenthaltsStatusAbs2d asyl geduldet, 2, true⟩ = .ja ∧
+    basiskontoKuendigungZulaessigArt19 .systematischArt16Abs2Erweitert
+      ⟨.aufenthaltsStatusAbs2d asyl geduldet, 2, true⟩ = .nein ∧
+    -- Art. 19 Abs. 2 Buchst. d Fall 2 (Duldung -> Duldung): unter BEIDEN Lesarten NICHT kündbar!
+    basiskontoKuendigungZulaessigArt19 .wortlautArt2Nr2Eng
+      ⟨.aufenthaltsStatusAbs2d geduldet geduldet, 2, true⟩ = .nein ∧
+    basiskontoKuendigungZulaessigArt19 .systematischArt16Abs2Erweitert
+      ⟨.aufenthaltsStatusAbs2d geduldet geduldet, 2, true⟩ = .nein ∧
+    -- Art. 19 Abs. 2 Buchst. d Fall 3 (Duldung -> abschiebbar): Umkehrung!
+    basiskontoKuendigungZulaessigArt19 .wortlautArt2Nr2Eng
+      ⟨.aufenthaltsStatusAbs2d geduldet abschiebbar, 2, true⟩ = .nein ∧
+    basiskontoKuendigungZulaessigArt19 .systematischArt16Abs2Erweitert
+      ⟨.aufenthaltsStatusAbs2d geduldet abschiebbar, 2, true⟩ = .ja := by
   decide
 
 /-- Art. 19 Abs. 2 Buchst. b (universeller Schwellensatz): Für beliebige Inaktivitätsdauer `n`
