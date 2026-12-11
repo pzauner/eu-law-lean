@@ -16,11 +16,14 @@ CELLAR- und Mehrsprachenbefunde (DE/EN/FR, Stand 11. Dezember 2026):
   Abs. 2, Art. 44 Abs. 1, Art. 47) — was in Art. 27 Abs. 7 sogar eine chronologische Umkehrung
   erzeugte (Stufe 1 Dokumentenprüfung `24. 11. 2026` *nach* Stufe 2 Probennahme `24. 5. 2026`!) —
   sowie 2 Fristen auf `24. Mai 2028` statt `24. Mai 2029` (Art. 48 Abs. 1, Art. 49 Abs. 2).
-* **Art. 20 Abs. 3 UAbs. 2 (DE vs. EN/FR):** DE wechselt im Stresstest-Gegenstand auf
-  „des relevanten **kritischen** Rohstoffs“ (34 Rohstoffe, nebst Doppelung „der Union … in der
-  Union“), während UAbs. 1, Buchst. a/e/f sowie EN (*„relevant strategic raw material“*) und FR
+* **Art. 20 Abs. 3 UAbs. 2 (DE vs. EN/FR):** DE wechselt in der Beschreibung des Stresstest-
+  Gegenstands in UAbs. 2 auf „des relevanten **kritischen** Rohstoffs“ (34 Rohstoffe, nebst
+  Doppelung „der Union … in der Union“), während die Anordnung des Stresstests in **UAbs. 1**
+  auch in DE ebenso wie Buchst. a/e/f sowie EN (*„relevant strategic raw material“*) und FR
   (*„matières premières stratégiques pertinentes“*) einheitlich **strategische** Rohstoffe
-  (17 Rohstoffe) nennen (`LesartArt20Abs3Stresstest`).
+  (17 Rohstoffe, ggf. qualitätsbeschränkt nach Anhang I) erfasst (`LesartArt20Abs3Stresstest`;
+  `deWortlautUAbs2KritischeRohstoffe` bildet allein diese isolierte Wortlautabweichung in UAbs. 2
+  ab und begründet keine zweite gesetzliche Testpflicht).
 * **Art. 25 Abs. 3 (DE vs. EN/FR) & Abs. 4 (dreisprachig):** DE formuliert in Abs. 3 „Auf der
   Grundlage des in Absatz 2 genannten **Systems**“, während EN (*„assessment referred to in
   paragraph 2“*) und FR (*„évaluation visée au paragraphe 2“*) zutreffend auf die
@@ -39,10 +42,12 @@ CELLAR- und Mehrsprachenbefunde (DE/EN/FR, Stand 11. Dezember 2026):
   Später-Klausel fest: Tritt die DVO nach dem `24. Mai 2027` in Kraft, werden die privilegierten
   Sondergruppen *vor* den regulären Produktkategorien pflichtig — anders als bei Art. 29 Abs. 6
   (relativ `5 Jahre nach Inkrafttreten der DelVO`).
-* **Art. 44 Abs. 5 (dreisprachiger Fehlverweis DE/EN/FR):** Alle drei Fassungen knüpfen den
-  Korrekturmaßnahmen-Prüfauftrag an den einmaligen Prognosebericht nach **Absatz 1**
-  (`24. 11. 2025`) statt an den dreijährlichen Fortschrittsbericht nach **Absatz 2** (`24. 5. 2027`
-  ff.).
+* **Art. 44 Abs. 5 (Anknüpfung an den Prognosebericht nach Abs. 1):** Alle drei Fassungen
+  (DE/EN/FR) knüpfen den Korrekturmaßnahmen-Prüfauftrag an den Prognosebericht nach **Absatz 1**
+  (Frist `24. 11. 2025`, vorgelegt als `COM(2026) 631` vom 8. 12. 2026), was zur vorausschauenden
+  Zielerreichungsbewertung passt; offen bleibt im Wortlaut allein, ob sich dieser Prüfauftrag nach
+  den späteren dreijährlichen Fortschrittsberichten gemäß **Absatz 2** (`24. 5. 2027` ff.)
+  wiederholt.
 
 Modelliert:
 * Sämtliche Stichtage (`20240523` bis `20311231`) inklusive `CrmaFassung`-Vergleich vor und nach
@@ -177,6 +182,11 @@ def art31_abs6_ausschluss_produkte : Zitat := zitat "02024R1252-20240503" "Art. 
   kritischen Rohstoffe und gilt nicht für kritische Rohstoffe, die in Zwischen- oder Endprodukten \
   enthalten sind."
 
+def art32_abs2_messeschild : Zitat := zitat "02024R1252-20240503" "Art. 32 Abs. 2"
+  "sofern ein sichtbares Schild deutlich darauf hinweist, dass diese Produkte oder kritischen \
+  Rohstoffe dieser Verordnung nicht entsprechen und dass sie erst auf dem Markt bereitgestellt \
+  werden dürfen, wenn ihre Konformität mit dieser Verordnung hergestellt ist."
+
 def art33_abs2_und_3 : Zitat := zitat "02024R1252-20240503" "Art. 33 Abs. 2–3"
   "Das Konformitätsbewertungsverfahren für Produkte, die unter die Anforderungen des Artikels 28 \
   dieser Verordnung fallen, ist das in Anhang IV der Richtlinie 2009/125/EG festgelegte Verfahren, \
@@ -185,6 +195,13 @@ def art33_abs2_und_3 : Zitat := zitat "02024R1252-20240503" "Art. 33 Abs. 2–3"
   Absatz 2 dieser Verordnung erlassenen Berechnungs- und Überprüfungsvorschriften festgelegt ist. \
   (3) Dieser Artikel gilt nicht für Produkte, die unter eine Typgenehmigung nach der Verordnung \
   (EU) 2018/858 oder der Verordnung (EU) Nr. 168/2013 fallen."
+
+def espr_art79_abs3_verweisumleitung : Zitat := zitat "02024R1781-20240628" "Art. 79 Abs. 3"
+  "Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende \
+  Verordnung und sind nach Maßgabe der Entsprechungstabelle in Anhang VIII zu lesen."
+
+def espr_anhangVIII_anhangIV_entsprechung : Zitat := zitat "02024R1781-20240628" "Anhang VIII"
+  "Anhang III — Anhang IV Anhang IV Anhang V —"
 
 def art38_abs2_phantom_art34_1 : Zitat := zitat "02024R1252-20240503" "Art. 38 Abs. 2"
   "Artikel 31 Absätze 1 und 8 und Artikel 34 Absatz 1 wird der Kommission für einen Zeitraum von \
@@ -296,47 +313,76 @@ theorem berichtigung_R01_behebt_chronologiebruch :
 
 /-! ## Art. 20–23: Überwachung, Stresstests, Wichtige Marktteilnehmer & Strategische Vorräte -/
 
-/-- Lesart zur DE-vs.-EN/FR-Divergenz in **Art. 20 Abs. 3 UAbs. 2** (Gegenstand der Stresstests):
-    DE nennt „des relevanten **kritischen** Rohstoffs“ (34 Rohstoffe), während UAbs. 1, Buchst. a/e/f
-    sowie EN und FR einheitlich **strategische** Rohstoffe (17 Rohstoffe) nennen. -/
+/-- Lesart zur DE-vs.-EN/FR-Wortlautabweichung in **Art. 20 Abs. 3 UAbs. 2** (Beschreibung des
+    Stresstest-Gegenstands): Die Anordnung des Stresstests in **UAbs. 1** bleibt auch in DE auf
+    **strategische** Rohstoffe beschränkt (17 Rohstoffe, teils qualitätsgebunden nach Anhang I);
+    allein UAbs. 2 spricht in DE abweichend von „des relevanten **kritischen** Rohstoffs“
+    (34 Rohstoffe), während EN/FR durchgängig strategische Rohstoffe nennen.
+    `deWortlautUAbs2KritischeRohstoffe` bildet ausschließlich diese isolierte Wortlautabweichung
+    in UAbs. 2 ab und begründet keine zweite gesetzliche Testpflicht. -/
 inductive LesartArt20Abs3Stresstest where
-  /-- Unionsrechtskonforme EN/FR- und UAbs.-1-Lesart: nur strategische Rohstoffe (17). -/
+  /-- Unionsrechtskonforme EN/FR- und UAbs.-1-Lesart: nur strategische Rohstoffe nach Anhang I
+      (inkl. Qualitätsprüfung bei den 7 qualitätsabhängig abgedeckten Anhang-II-Einträgen). -/
   | enFrNurStrategischeRohstoffe
-  /-- Isoliert wörtliche DE-Lesart von UAbs. 2: alle kritischen Rohstoffe (34). -/
+  /-- Isolierte Wortlautabweichung der DE-Fassung in UAbs. 2: alle 34 kritischen Rohstoffe. -/
   | deWortlautUAbs2KritischeRohstoffe
 deriving DecidableEq, Repr
 
 /-- Art. 20 Abs. 3: Ist für den Rohstoff ein Stresstest fällig?
     Fällig mindestens alle `3` Jahre (`jahreSeitLetztemStresstest ≥ 3`) oder bei erheblichem
-    Anstieg der Versorgungsrisiken in der Überwachung nach Abs. 1. -/
+    Anstieg der Versorgungsrisiken in der Überwachung nach Abs. 1.
+    Bei den 7 kritischen Rohstoffen, die nur in einer engeren Qualitätsstufe oder Teilgruppe in
+    Anhang I stehen (z. B. `Grafit` / `Mangan` — Batteriequalität), hängt die strategische
+    Erfassung von `erfuelltAnhangIStrategischeQualitaet` ab (`none` → `.offen`). -/
 def stresstestFaelligArt20Abs3 (lesart : LesartArt20Abs3Stresstest := .enFrNurStrategischeRohstoffe)
     (rohstoff : KritischerRohstoff) (jahreSeitLetztemTest : Option Nat)
-    (erheblicherRisikoanstieg : Option Bool) : Ergebnis :=
-  let erfasst : Bool :=
+    (erheblicherRisikoanstieg : Option Bool)
+    (erfuelltAnhangIStrategischeQualitaet : Option Bool := none) : Ergebnis :=
+  let erfasst : Ergebnis :=
     match lesart with
-    | .enFrNurStrategischeRohstoffe => rohstoff.hatStrategischeEntsprechung
-    | .deWortlautUAbs2KritischeRohstoffe => true
-  if !erfasst then .nein
-  else ergebnisOder (optionMindestens jahreSeitLetztemTest 3) (optionBoolZuErgebnis erheblicherRisikoanstieg)
+    | .enFrNurStrategischeRohstoffe =>
+      match rohstoff.strategischeAbdeckung with
+      | .stetsStrategisch => .ja
+      | .nieStrategisch => .nein
+      | .qualitaetsAbhaengigStrategisch =>
+        optionBoolZuErgebnis erfuelltAnhangIStrategischeQualitaet
+    | .deWortlautUAbs2KritischeRohstoffe => .ja
+  ergebnisUnd erfasst
+    (ergebnisOder (optionMindestens jahreSeitLetztemTest 3)
+      (optionBoolZuErgebnis erheblicherRisikoanstieg))
 
 theorem stresstestFaelligArt20Abs3_monoton (l : LesartArt20Abs3Stresstest) (r : KritischerRohstoff)
-    {j₁ j₂ : Option Nat} {e₁ e₂ : Option Bool}
-    (hj : optionNatInfoLe j₁ j₂) (he : optionBoolInfoLe e₁ e₂) :
-    ergebnisInfoLe (stresstestFaelligArt20Abs3 l r j₁ e₁)
-      (stresstestFaelligArt20Abs3 l r j₂ e₂) := by
-  dsimp only [stresstestFaelligArt20Abs3]
-  cases l <;> dsimp only <;> split
-  · exact ergebnisInfoLe_refl .nein
-  · exact ergebnisOder_monoton (optionMindestens_monoton 3 hj) (optionBoolZuErgebnis_monoton he)
-  · exact ergebnisInfoLe_refl .nein
+    {j₁ j₂ : Option Nat} {e₁ e₂ q₁ q₂ : Option Bool}
+    (hj : optionNatInfoLe j₁ j₂) (he : optionBoolInfoLe e₁ e₂) (hq : optionBoolInfoLe q₁ q₂) :
+    ergebnisInfoLe (stresstestFaelligArt20Abs3 l r j₁ e₁ q₁)
+      (stresstestFaelligArt20Abs3 l r j₂ e₂ q₂) := by
+  unfold stresstestFaelligArt20Abs3
+  apply ergebnisUnd_monoton
+  · cases l with
+    | deWortlautUAbs2KritischeRohstoffe => exact ergebnisInfoLe_refl .ja
+    | enFrNurStrategischeRohstoffe =>
+      cases r.strategischeAbdeckung with
+      | stetsStrategisch => exact ergebnisInfoLe_refl .ja
+      | nieStrategisch => exact ergebnisInfoLe_refl .nein
+      | qualitaetsAbhaengigStrategisch => exact optionBoolZuErgebnis_monoton hq
   · exact ergebnisOder_monoton (optionMindestens_monoton 3 hj) (optionBoolZuErgebnis_monoton he)
 
-/-- Nachweis der DE-vs.-EN/FR-Divergenz in Art. 20 Abs. 3 UAbs. 2 am Beispiel eines rein
-    kritischen, nicht strategischen Rohstoffs (Antimon, Anhang II Buchst. a). -/
+/-- Nachweis der DE-vs.-EN/FR-Wortlautabweichung in Art. 20 Abs. 3 UAbs. 2 (am Beispiel Antimon)
+    sowie der Qualitätsstufen-Differenzierung nach Anhang I (am Beispiel Grafit und Mangan). -/
 theorem art20_abs3_divergenz_antimon :
-    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .antimon (some 3) (some false) = .nein ∧
-    stresstestFaelligArt20Abs3 .deWortlautUAbs2KritischeRohstoffe .antimon (some 3) (some false) = .ja :=
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .antimon (some 3) (some false) none = .nein ∧
+    stresstestFaelligArt20Abs3 .deWortlautUAbs2KritischeRohstoffe .antimon (some 3) (some false) none = .ja :=
   ⟨rfl, rfl⟩
+
+theorem art20_abs3_qualitaetsstufe_grafit_und_mangan :
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .grafit (some 3) (some false) none = .offen ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .grafit (some 3) (some false) (some false) = .nein ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .grafit (some 3) (some false) (some true) = .ja ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .mangan (some 3) (some false) none = .offen ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .mangan (some 3) (some false) (some false) = .nein ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .mangan (some 3) (some false) (some true) = .ja ∧
+    stresstestFaelligArt20Abs3 .enFrNurStrategischeRohstoffe .kobalt (some 3) (some false) none = .ja :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Art. 21 Abs. 2 UAbs. 2: Besteht für einen wichtigen Marktteilnehmer eine Datenübermittlungspflicht
     im Rahmen einer mitgliedstaatlichen Erhebung?
@@ -358,12 +404,20 @@ theorem datenUebermittlungsPflichtArt21Abs2_monoton
   ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hw)
     (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hv) (optionBoolNichtZuErgebnis_monoton hg))
 
+/-- Art. 45 Abs. 1 i. V. m. Art. 22 Abs. 1: Wahrung der Erstberichtsfrist der Mitgliedstaaten
+    (`bis zum 24. Mai 2026`). Der 24. Mai 2026 markiert das Fristende der ersten Berichtsvorlage,
+    nicht den zeitlichen Beginn der Berichtspflicht. -/
+def art22ErstberichtsFristEingehalten (datum : DatumZahl) : Bool :=
+  datum ≤ stichtagVorraeteUndRezyklatDelVOUndProben
+
 /-- Art. 22 Abs. 1 & Art. 23 Abs. 8: Berichtspflicht über strategische Vorräte (mit
-    Verteidigungs- und Sicherheitsschranke) vs. ausdrücklicher Ausschluss einer Bevorratungs-
-    oder Freigabepflicht der Mitgliedstaaten. -/
+    Verteidigungs- und Sicherheitsschranke) ab Inkrafttreten der CRMA-VO (`23. Mai 2024`;
+    erste Vorlagefrist gemäß Art. 45 Abs. 1 bis `24. Mai 2026`, vgl.
+    `art22ErstberichtsFristEingehalten`), im Kontrast zum ausdrücklichen Ausschluss einer
+    Bevorratungs- oder Freigabepflicht der Mitgliedstaaten (Art. 23 Abs. 8). -/
 def vorratsBerichtsPflichtArt22Abs1 (datum : DatumZahl)
     (gefaehrdetVerteidigungOderNationaleSicherheit : Option Bool) : Ergebnis :=
-  if datum < stichtagVorraeteUndRezyklatDelVOUndProben then .nein
+  if datum < stichtagInkrafttreten then .nein
   else optionBoolNichtZuErgebnis gefaehrdetVerteidigungOderNationaleSicherheit
 
 def mitgliedstaatMussStrategischeVorraeteHaltenOderFreigebenArt23Abs8 : Bool := false
@@ -376,6 +430,12 @@ theorem vorratsBerichtsPflichtArt22Abs1_monoton (d : DatumZahl) {g₁ g₂ : Opt
   split
   · exact ergebnisInfoLe_refl .nein
   · exact optionBoolNichtZuErgebnis_monoton hg
+
+theorem art22_erstberichtsfrist_vs_geltung :
+    vorratsBerichtsPflichtArt22Abs1 20240522 (some false) = .nein ∧
+    vorratsBerichtsPflichtArt22Abs1 20260301 (some false) = .ja ∧
+    art22ErstberichtsFristEingehalten 20260524 = true ∧
+    art22ErstberichtsFristEingehalten 20260525 = false := ⟨rfl, rfl, rfl, rfl⟩
 
 /-! ## Art. 24: Risikovorsorge großer Unternehmen (Schwellen, 14 Sektoren & Verwaltungsrat) -/
 
@@ -459,10 +519,10 @@ structure RisikovorsorgeSachverhaltArt24 where
   verwendetStrategischeRohstoffe : Option Bool
   /-- Stellt das Unternehmen Produkte in einem der 14 Sektoren des Art. 24 Abs. 1 her? -/
   inArt24Sektorenliste : Option Bool
-  /-- Vom Mitgliedstaat nach Art. 24 Abs. 1 ermittelt (fakultativ; `some true` bei bestätigter
-      Ermittlung, `none` führt bei materieller Erfüllung ehrlich zu `.offen` für die formelle
-      Benennung, sofern `pruefeMitgliedstaatErmittlung` verlangt wird)? -/
-  vomMitgliedstaatErmittelt : Option Bool := some true
+  /-- Vom Mitgliedstaat gemäß Art. 24 Abs. 1 ermittelt (`some true` bei bestätigter Ermittlung,
+      `some false` bei verneinter Ermittlung, `none` bei unbekanntem Ermittlungsstand → liefert
+      bei materieller Erfassung ehrlich `.offen` in `risikobewertungPflichtigArt24`). -/
+  vomMitgliedstaatErmittelt : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `RisikovorsorgeSachverhaltArt24` (bei gleichem `datum`). -/
@@ -475,30 +535,76 @@ def risikovorsorgeSachverhaltInfoLe (a b : RisikovorsorgeSachverhaltArt24) : Pro
   optionBoolInfoLe a.inArt24Sektorenliste b.inArt24Sektorenliste ∧
   optionBoolInfoLe a.vomMitgliedstaatErmittelt b.vomMitgliedstaatErmittelt
 
-/-- Art. 24 Abs. 1–2: Unterliegt das Unternehmen der Pflicht zur mindestens dreijährlichen
-    Lieferketten-Risikobewertung für strategische Rohstoffe? -/
-def risikobewertungPflichtigArt24 (s : RisikovorsorgeSachverhaltArt24) : Ergebnis :=
-  if s.datum < stichtagExplorationUndArt24Ermittlung then .nein
+/-- Art. 24 Abs. 1: Wahrung der Erstermittlungsfrist der Mitgliedstaaten (`bis zum 24. Mai 2025`).
+    Der 24. Mai 2025 ist das späteste Datum für die erste Ermittlung durch die Mitgliedstaaten,
+    kein Geltungsbeginn der Pflicht. -/
+def art24ErmittlungsfristEingehalten (datum : DatumZahl) : Bool :=
+  datum ≤ stichtagExplorationUndArt24Ermittlung
+
+/-- Art. 24 Abs. 1: Materielle Erfassung eines Unternehmens (Geltung ab Inkrafttreten `23. Mai 2024`,
+    Tätigkeit in einem Mitgliedstaat, großes Unternehmen nach Art. 2 Nr. 29, Verwendung strategischer
+    Rohstoffe, einer der 14 Herstellungsbereiche), unabhängig von der formellen Ermittlung durch
+    den Mitgliedstaat. -/
+def risikovorsorgeMateriellErfasstArt24 (s : RisikovorsorgeSachverhaltArt24) : Ergebnis :=
+  if s.datum < stichtagInkrafttreten then .nein
   else
     ergebnisUnd (optionBoolZuErgebnis s.taetigInMitgliedstaat)
       (ergebnisUnd (istGrossesUnternehmenArt2Nr29 s.beschaeftigteVorjahr s.weltweiterNettoumsatzVorjahrEur)
         (ergebnisUnd (optionBoolZuErgebnis s.verwendetStrategischeRohstoffe)
-          (ergebnisUnd (optionBoolZuErgebnis s.inArt24Sektorenliste)
-            (optionBoolZuErgebnis s.vomMitgliedstaatErmittelt))))
+          (optionBoolZuErgebnis s.inArt24Sektorenliste)))
 
-theorem risikobewertungPflichtigArt24_monoton {a b : RisikovorsorgeSachverhaltArt24}
+/-- Art. 24 Abs. 1–2: Unterliegt das Unternehmen der Pflicht zur mindestens dreijährlichen
+    Lieferketten-Risikobewertung für strategische Rohstoffe (materielle Erfassung **und**
+    Ermittlung durch den Mitgliedstaat nach Art. 24 Abs. 1; ein bereits vor Ablauf der
+    Erstermittlungsfrist `24. Mai 2025` ermitteltes Unternehmen ist ab Inkrafttreten erfasst)? -/
+def risikobewertungPflichtigArt24 (s : RisikovorsorgeSachverhaltArt24) : Ergebnis :=
+  ergebnisUnd (risikovorsorgeMateriellErfasstArt24 s)
+    (optionBoolZuErgebnis s.vomMitgliedstaatErmittelt)
+
+theorem risikovorsorgeMateriellErfasstArt24_monoton {a b : RisikovorsorgeSachverhaltArt24}
     (h : risikovorsorgeSachverhaltInfoLe a b) :
-    ergebnisInfoLe (risikobewertungPflichtigArt24 a) (risikobewertungPflichtigArt24 b) := by
-  rcases h with ⟨hd, ht, hb, hu, hv, hs, he⟩
-  unfold risikobewertungPflichtigArt24
+    ergebnisInfoLe (risikovorsorgeMateriellErfasstArt24 a)
+      (risikovorsorgeMateriellErfasstArt24 b) := by
+  rcases h with ⟨hd, ht, hb, hu, hv, hs, _⟩
+  unfold risikovorsorgeMateriellErfasstArt24
   rw [hd]
   split
   · exact ergebnisInfoLe_refl .nein
   · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ht)
       (ergebnisUnd_monoton (istGrossesUnternehmenArt2Nr29_monoton hb hu)
         (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hv)
-          (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hs)
-            (optionBoolZuErgebnis_monoton he))))
+          (optionBoolZuErgebnis_monoton hs)))
+
+theorem risikobewertungPflichtigArt24_monoton {a b : RisikovorsorgeSachverhaltArt24}
+    (h : risikovorsorgeSachverhaltInfoLe a b) :
+    ergebnisInfoLe (risikobewertungPflichtigArt24 a) (risikobewertungPflichtigArt24 b) :=
+  ergebnisUnd_monoton (risikovorsorgeMateriellErfasstArt24_monoton h)
+    (optionBoolZuErgebnis_monoton h.2.2.2.2.2.2)
+
+/-- Gegenproben zu Art. 24 Abs. 1:
+    1. Bereits vor Ablauf der Erstermittlungsfrist (`24. Mai 2025`) am `1. März 2025` ermittelte
+       Unternehmen sind pflichtig (`.ja`), bei unbekannter Ermittlung ehrlich `.offen`.
+    2. Weglassen von `vomMitgliedstaatErmittelt` ergibt exakt dasselbe Ergebnis wie explizites `none`
+       (keine versteckte Unterstellung einer Ermittlung!). -/
+theorem art24_ermittlungsfrist_und_default_none :
+    let basisVorFrist : RisikovorsorgeSachverhaltArt24 :=
+      { datum := 20250301
+        taetigInMitgliedstaat := some true
+        beschaeftigteVorjahr := some 600
+        weltweiterNettoumsatzVorjahrEur := some 200_000_000
+        verwendetStrategischeRohstoffe := some true
+        inArt24Sektorenliste := some true }
+    let basisNachFrist : RisikovorsorgeSachverhaltArt24 :=
+      { basisVorFrist with datum := 20250601 }
+    risikovorsorgeMateriellErfasstArt24 basisVorFrist = .ja ∧
+    risikobewertungPflichtigArt24 { basisVorFrist with vomMitgliedstaatErmittelt := some true } = .ja ∧
+    risikobewertungPflichtigArt24 basisVorFrist = .offen ∧
+    risikobewertungPflichtigArt24 { basisVorFrist with vomMitgliedstaatErmittelt := none } = .offen ∧
+    risikobewertungPflichtigArt24 basisNachFrist = .offen ∧
+    risikobewertungPflichtigArt24 { basisNachFrist with vomMitgliedstaatErmittelt := none } = .offen ∧
+    art24ErmittlungsfristEingehalten 20250524 = true ∧
+    art24ErmittlungsfristEingehalten 20250525 = false :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Art. 24 Abs. 2–4: Konformitätsprüfung einer durchgeführten Risikobewertung:
     * Turnus höchstens `3` Jahre (`jahreSeitLetzterBewertung ≤ 3`),
@@ -728,18 +834,28 @@ end RezyklatElementArt29
     (`0,2 kg = 200 g`; strikte Überschreitung `> 200 g` erforderlich!). -/
 def art29GewichtsschwelleGramm : Nat := 200
 
-/-- Gesetzliche Ausnahmen von Art. 28 (Abs. 8, 9, 11) und Art. 29 (Abs. 4, 5, 7). -/
+/-- Gesetzliche Ausnahmen von Art. 28 (Abs. 8, 9, 11) und Art. 29 (Abs. 4, 5, 7).
+    Alle drei Felder sind standardmäßig `none` (ungeklärt), damit nicht geprüfte Ausnahmen
+    ehrlich `.offen` statt voreilig `.ja` liefern. -/
 structure DauermagnetAusnahmeLage where
   /-- Art. 28 Abs. 9 / Art. 29 Abs. 5: In erster Linie für Verteidigungs- oder Raumfahrtanwendungen
-      ausgelegt? -/
-  primaerVerteidigungOderRaumfahrt : Option Bool := some false
+      ausgelegt? (`none` bei unbekanntem Stand). -/
+  primaerVerteidigungOderRaumfahrt : Option Bool := none
   /-- Art. 28 Abs. 11 / Art. 29 Abs. 7: Fahrzeug mit besonderer Zweckbestimmung, Mehrstufen-
-      Typgenehmigungsteil (außer Basisfahrzeug) der Klassen N1–N3/M2–M3 oder Kleinserienfahrzeug? -/
-  ausgenommenesSonderfahrzeug : Option Bool := some false
+      Typgenehmigungsteil (außer Basisfahrzeug) der Klassen N1–N3/M2–M3 oder Kleinserienfahrzeug?
+      (`none` bei unbekanntem Stand). -/
+  ausgenommenesSonderfahrzeug : Option Bool := none
   /-- Art. 28 Abs. 8 / Art. 29 Abs. 4: Bestehen vorrangige EU-Harmonisierungsrechtsvorschriften
-      für das Produkt hinsichtlich der jeweiligen Dauermagnet-Anforderung? -/
-  vorrangigeEuHarmonisierung : Option Bool := some false
+      für das Produkt hinsichtlich der jeweiligen Dauermagnet-Anforderung? (`none` bei unbekanntem
+      Stand). -/
+  vorrangigeEuHarmonisierung : Option Bool := none
 deriving DecidableEq, Repr
+
+/-- Expliziter Sachverhalt ohne gesetzliche Dauermagnet-Ausnahme (alle drei Ausnahmen verneint). -/
+def keineDauermagnetAusnahmeVorliegend : DauermagnetAusnahmeLage where
+  primaerVerteidigungOderRaumfahrt := some false
+  ausgenommenesSonderfahrzeug := some false
+  vorrangigeEuHarmonisierung := some false
 
 def dauermagnetAusnahmeInfoLe (a b : DauermagnetAusnahmeLage) : Prop :=
   optionBoolInfoLe a.primaerVerteidigungOderRaumfahrt b.primaerVerteidigungOderRaumfahrt ∧
@@ -774,11 +890,27 @@ def art28ZeitlichAktiv (datum : DatumZahl) (produkt : DauermagnetProdukt)
     | some .nochNichtInKraft => .nein
     | some (.inKraftSeit dInkraft) => boolZuErgebnis (datum ≥ plusJahre dInkraft 2)
 
-/-- Art. 28 Abs. 1, 3, 8–11: Besteht die Etikettierungs- bzw. Datenträgerpflicht nach Art. 28?
-    * Das Etikett nach Abs. 1 gilt für alle 13 Produktkategorien (auch wenn *kein* Dauermagnet
-      enthalten ist — Angabe „ob“).
-    * Der Datenträger nach Abs. 3 gilt nur, wenn das Produkt mindestens einen Dauermagneten der
-      Typen i–iv enthält (`enthaeltDauermagnetTypIbisIV`). -/
+/-- Art. 28 Abs. 1, 8–11: Besteht die **Etikettierungspflicht** nach Art. 28 Abs. 1?
+    Gilt für alle 13 Produktkategorien nach zeitlichem Anwendungsbeginn, **auch wenn kein
+    Dauermagnet enthalten ist** (Angabe auf dem Etikett, *ob* das Produkt einen oder mehrere
+    Dauermagnete enthält). -/
+def art28EtikettPflichtig (datum : DatumZahl) (produkt : DauermagnetProdukt)
+    (dvoArt28Abs2 : Option SekundaerrechtStand) (ausnahmen : DauermagnetAusnahmeLage) : Ergebnis :=
+  ergebnisUnd (art28ZeitlichAktiv datum produkt dvoArt28Abs2)
+    (keineDauermagnetAusnahme ausnahmen)
+
+theorem art28EtikettPflichtig_monoton (datum : DatumZahl) (p : DauermagnetProdukt)
+    (dvo : Option SekundaerrechtStand) {a₁ a₂ : DauermagnetAusnahmeLage}
+    (ha : dauermagnetAusnahmeInfoLe a₁ a₂) :
+    ergebnisInfoLe (art28EtikettPflichtig datum p dvo a₁)
+      (art28EtikettPflichtig datum p dvo a₂) :=
+  ergebnisUnd_monoton (ergebnisInfoLe_refl _) (keineDauermagnetAusnahme_monoton ha)
+
+/-- Art. 28 Abs. 3, 8–11: Besteht die **Datenträgerpflicht** nach Art. 28 Abs. 3?
+    Gilt nur, wenn das Produkt mindestens einen Dauermagneten der Typen i–iv enthält
+    (`enthaeltDauermagnetTypIbisIV`). Für erfasste Produkte ohne Dauermagnet entfällt der
+    Datenträger nach Abs. 3 (`.nein`), während das Etikett nach Abs. 1 (`art28EtikettPflichtig`)
+    weiterhin erforderlich ist! -/
 def art28DatentraegerPflichtig (datum : DatumZahl) (produkt : DauermagnetProdukt)
     (dvoArt28Abs2 : Option SekundaerrechtStand) (enthaeltDauermagnetTypIbisIV : Option Bool)
     (ausnahmen : DauermagnetAusnahmeLage) : Ergebnis :=
@@ -794,6 +926,20 @@ theorem art28DatentraegerPflichtig_monoton (datum : DatumZahl) (p : DauermagnetP
       (art28DatentraegerPflichtig datum p dvo m₂ a₂) :=
   ergebnisUnd_monoton (ergebnisInfoLe_refl _)
     (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hm) (keineDauermagnetAusnahme_monoton ha))
+
+/-- Gegenproben zu Art. 28 Abs. 1 vs. Abs. 3 und Default-Ausnahmen (`none`):
+    1. Eine erfasste Wärmepumpe ohne Dauermagnet ist etikettierungspflichtig (`.ja`), aber
+       **nicht** datenträgerpflichtig (`.nein`).
+    2. Ungeklärte Ausnahmen (`{}` = dreimal `none`) liefern bei aktivem Stichtag ehrlich `.offen`
+       für Etikett und Datenträger. -/
+theorem art28_etikett_vs_datentraeger_und_default_none :
+    let d := 20280901
+    let dvo := some (SekundaerrechtStand.inKraftSeit 20260101)
+    art28EtikettPflichtig d .waermepumpe dvo keineDauermagnetAusnahmeVorliegend = .ja ∧
+    art28DatentraegerPflichtig d .waermepumpe dvo (some false) keineDauermagnetAusnahmeVorliegend = .nein ∧
+    art28EtikettPflichtig d .waermepumpe dvo {} = .offen ∧
+    art28DatentraegerPflichtig d .waermepumpe dvo (some true) {} = .offen :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- **Befund-Theorem (Datums-Inversion in Art. 28 Abs. 10):**
     Tritt die (seit `24. 11. 2025` überfällige) Durchführungsverordnung nach Art. 28 Abs. 2
@@ -837,8 +983,12 @@ theorem art29_keineDatumsInversion (dInkraft : Nat) (h : dInkraft ≥ stichtagIn
     max stichtagListenPruefungUndRezyklatFruehestens (plusJahre dInkraft 2) <
       plusJahre dInkraft 5 := by
   have h0 : 20240523 ≤ dInkraft := h
-  change max 20270524 (dInkraft + 20000) < dInkraft + 50000
-  exact Nat.max_lt.mpr ⟨by omega, by omega⟩
+  have h2 : plusJahre dInkraft 2 ≤ dInkraft + 20000 := (plusJahre_schranken dInkraft 2).2
+  have h5 : dInkraft + 50000 - 1 ≤ plusJahre dInkraft 5 := (plusJahre_schranken dInkraft 5).1
+  change max 20270524 (plusJahre dInkraft 2) < plusJahre dInkraft 5
+  exact Nat.max_lt.mpr
+    ⟨Nat.lt_of_lt_of_le (by omega) h5,
+     Nat.lt_of_le_of_lt h2 (Nat.lt_of_lt_of_le (by omega) h5)⟩
 
 /-- Art. 29 Abs. 1, 4–7: Besteht die Pflicht zur öffentlichen Angabe des Rezyklatanteils der
     8 Elemente auf einer frei zugänglichen Website?
@@ -870,10 +1020,11 @@ theorem art29RezyklatOffenlegungPflichtig_monoton (datum : DatumZahl) (p : Dauer
 theorem art29_grenze_gewicht_200g_vs_201g :
     let d := 20290101
     let delVo := some (SekundaerrechtStand.inKraftSeit 20260601)
-    let ausn : DauermagnetAusnahmeLage := {}
+    let ausn : DauermagnetAusnahmeLage := keineDauermagnetAusnahmeVorliegend
     art29RezyklatOffenlegungPflichtig d .waermepumpe delVo .neodymEisenBor (some 200) ausn = .nein ∧
-    art29RezyklatOffenlegungPflichtig d .waermepumpe delVo .neodymEisenBor (some 201) ausn = .ja :=
-  ⟨rfl, rfl⟩
+    art29RezyklatOffenlegungPflichtig d .waermepumpe delVo .neodymEisenBor (some 201) ausn = .ja ∧
+    art29RezyklatOffenlegungPflichtig d .waermepumpe delVo .neodymEisenBor (some 201) {} = .offen :=
+  ⟨rfl, rfl, rfl⟩
 
 theorem art29_ferrit_stets_ausgenommen (d : DatumZahl) (p : DauermagnetProdukt)
     (delVo : Option SekundaerrechtStand) (g : Option Nat) (a : DauermagnetAusnahmeLage) :
@@ -888,7 +1039,7 @@ theorem art29_ferrit_stets_ausgenommen (d : DatumZahl) (p : DauermagnetProdukt)
 theorem art29_lmt_spaltung_ebike_vor_klasseL :
     let d := 20290101
     let delVo := some (SekundaerrechtStand.inKraftSeit 20260601)
-    let ausn : DauermagnetAusnahmeLage := {}
+    let ausn : DauermagnetAusnahmeLage := keineDauermagnetAusnahmeVorliegend
     art29RezyklatOffenlegungPflichtig d .leichtesVerkehrsmittelNichtKlasseL delVo .neodymEisenBor
       (some 350) ausn = .ja ∧
     art29RezyklatOffenlegungPflichtig d .leichtesVerkehrsmittelKlasseL delVo .neodymEisenBor
@@ -982,64 +1133,124 @@ def fussabdruckKategorienKonformArt31Abs1 (anzahlKategorien : Nat)
     (enthaeltTreibhausgasemissionen : Bool) : Bool :=
   anzahlKategorien ≥ 3 && enthaeltTreibhausgasemissionen
 
-/-- Art. 32 Abs. 2: Zulässigkeit des Ausstellens nichtkonformer Produkte oder kritischer Rohstoffe
-    auf Messen, Ausstellungen oder Vorführungen (nur mit sichtbarem Nichtkonformitäts-Schild). -/
+/-- Art. 32 Abs. 2: Kumulative Inhaltsanforderungen an das sichtbare Messeschild beim Ausstellen
+    nichtkonformer Produkte oder kritischer Rohstoffe auf Messen, Ausstellungen oder Vorführungen. -/
+structure MesseSchildArt32Abs2 where
+  /-- Deutlicher Hinweis, dass die Produkte oder kritischen Rohstoffe der CRMA-VO nicht entsprechen. -/
+  hinweisAufNichtkonformitaet : Option Bool := none
+  /-- Deutlicher Hinweis, dass sie erst auf dem Markt bereitgestellt werden dürfen, wenn ihre
+      Konformität mit der CRMA-VO hergestellt ist. -/
+  hinweisBereitstellungErstNachKonformitaet : Option Bool := none
+deriving DecidableEq, Repr
+
+def messeSchildArt32Abs2InfoLe (a b : MesseSchildArt32Abs2) : Prop :=
+  optionBoolInfoLe a.hinweisAufNichtkonformitaet b.hinweisAufNichtkonformitaet ∧
+  optionBoolInfoLe a.hinweisBereitstellungErstNachKonformitaet
+    b.hinweisBereitstellungErstNachKonformitaet
+
+/-- Art. 32 Abs. 2: Zulässigkeit des Ausstellens von Produkten mit Dauermagneten oder kritischen
+    Rohstoffen auf Messen, Ausstellungen oder Vorführungen (entweder konform oder vollständiges
+    sichtbares Schild mit beiden gesetzlichen Hinweisen). -/
 def messeAusstellungZulaessigArt32Abs2 (istKonform : Option Bool)
-    (sichtbaresNichtkonformitaetsSchild : Bool) : Ergebnis :=
-  match istKonform with
-  | some true => .ja
-  | some false => boolZuErgebnis sichtbaresNichtkonformitaetsSchild
-  | none => if sichtbaresNichtkonformitaetsSchild then .ja else .offen
+    (schild : MesseSchildArt32Abs2) : Ergebnis :=
+  ergebnisOder (optionBoolZuErgebnis istKonform)
+    (ergebnisUnd (optionBoolZuErgebnis schild.hinweisAufNichtkonformitaet)
+      (optionBoolZuErgebnis schild.hinweisBereitstellungErstNachKonformitaet))
 
-theorem messeAusstellungZulaessigArt32Abs2_monoton {k₁ k₂ : Option Bool} (schild : Bool)
-    (hk : optionBoolInfoLe k₁ k₂) :
-    ergebnisInfoLe (messeAusstellungZulaessigArt32Abs2 k₁ schild)
-      (messeAusstellungZulaessigArt32Abs2 k₂ schild) := by
-  cases hk with
-  | inl h0 =>
-    subst h0
-    cases schild <;> cases k₂ with
-    | none => simp [messeAusstellungZulaessigArt32Abs2, ergebnisInfoLe]
-    | some b => cases b <;> simp [messeAusstellungZulaessigArt32Abs2, boolZuErgebnis, ergebnisInfoLe]
-  | inr he => subst he; exact ergebnisInfoLe_refl _
+theorem messeAusstellungZulaessigArt32Abs2_monoton {k₁ k₂ : Option Bool}
+    {s₁ s₂ : MesseSchildArt32Abs2}
+    (hk : optionBoolInfoLe k₁ k₂) (hs : messeSchildArt32Abs2InfoLe s₁ s₂) :
+    ergebnisInfoLe (messeAusstellungZulaessigArt32Abs2 k₁ s₁)
+      (messeAusstellungZulaessigArt32Abs2 k₂ s₂) := by
+  rcases hs with ⟨h1, h2⟩
+  exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton hk)
+    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1) (optionBoolZuErgebnis_monoton h2))
 
-/-- Anzuwendendes Konformitätsregime nach Art. 33 Abs. 1–3 & Art. 40–41 CRMA. -/
+theorem art32_abs2_messeschild_kumulativ :
+    messeAusstellungZulaessigArt32Abs2 (some false)
+      { hinweisAufNichtkonformitaet := some true
+        hinweisBereitstellungErstNachKonformitaet := some false } = .nein ∧
+    messeAusstellungZulaessigArt32Abs2 (some false)
+      { hinweisAufNichtkonformitaet := some true
+        hinweisBereitstellungErstNachKonformitaet := none } = .offen ∧
+    messeAusstellungZulaessigArt32Abs2 (some false)
+      { hinweisAufNichtkonformitaet := some true
+        hinweisBereitstellungErstNachKonformitaet := some true } = .ja ∧
+    messeAusstellungZulaessigArt32Abs2 (some true) {} = .ja :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Art. 79 Abs. 1 ESPR (`VO (EU) 2024/1781`): Aufhebung der RL 2009/125/EG mit Wirkung vom
+    `18. Juli 2024` (vorbehaltlich der Übergangsfortgeltung nach Art. 79 Abs. 1 Buchst. a–b und
+    der Verweisumleitung nach Art. 79 Abs. 3 i. V. m. Anhang VIII ESPR). -/
+def stichtagEsprAufhebungRL2009_125 : DatumZahl := 20240718
+
+/-- Anzuwendendes Konformitätsregime nach Art. 33 Abs. 1–3, Art. 40–41 CRMA sowie Art. 79 Abs. 1,
+    Abs. 3 und Anhang VIII ESPR (`VO (EU) 2024/1781`). -/
 inductive KonformitaetsRegimeArt33 where
   /-- Art. 33 Abs. 3: Fahrzeug mit Typgenehmigung nach VO (EU) 2018/858 oder VO (EU) Nr. 168/2013
       — Art. 33 (EU-Konformitätserklärung/CE) gilt **nicht**; Durchsetzung ab `24. 5. 2029` über
       Typgenehmigungsrecht (Art. 40–41). -/
   | typgenehmigungStattArt33
-  /-- Art. 33 Abs. 2 Hs. 1: Nur Art. 28 anwendbar → Verfahren nach Anhang IV RL 2009/125/EG
-      (beachte Aufhebung durch ESPR Art. 79 am 18. 7. 2024!). -/
-  | anhangIV_RL2009_125
+  /-- Art. 33 Abs. 2 Hs. 1 vor dem `18. 7. 2024`: Nur Art. 28 anwendbar → Verfahren nach
+      Anhang IV RL 2009/125/EG (vor Aufhebung durch ESPR). -/
+  | anhangIV_RL2009_125_vorEspr
+  /-- Art. 33 Abs. 2 Hs. 1 i. V. m. Art. 79 Abs. 1 Buchst. a–b ESPR (ab `18. 7. 2024`): Nur Art. 28
+      anwendbar und Übergangsfortgeltung nach Art. 79 Abs. 1 ESPR einschlägig → Fortgeltung von
+      Anhang IV RL 2009/125/EG. -/
+  | anhangIV_RL2009_125_uebergangArt79Abs1Espr
+  /-- Art. 33 Abs. 2 Hs. 1 i. V. m. Art. 79 Abs. 3 & Anhang VIII ESPR (ab `18. 7. 2024`): Nur Art. 28
+      anwendbar ohne Übergangsfortgeltung nach Art. 79 Abs. 1 ESPR → Bezugnahme auf Anhang IV
+      RL 2009/125/EG gilt gemäß Entsprechungstabelle (Anhang VIII ESPR) als Bezugnahme auf
+      **Anhang IV ESPR**. -/
+  | anhangIV_ESPR_viaArt79Abs3UndAnhangVIII
+  /-- Ab `18. 7. 2024`, nur Art. 28 anwendbar, aber Übergangsfortgeltung nach Art. 79 Abs. 1 ESPR
+      ungeklärt (`none`) → Regimewahl zwischen Anhang IV RL 2009/125/EG und Anhang IV ESPR offen. -/
+  | offenUebergangArt79Espr
   /-- Art. 33 Abs. 2 Hs. 2: Art. 28 **und** Art. 29 anwendbar → Modul gemäß Art.-29-Abs.-2-DelVO. -/
   | modulNachArt29Abs2DelVO
   /-- Weder Art. 28 noch Art. 29 anwendbar. -/
   | nichtErfasst
 deriving DecidableEq, Repr
 
-/-- Art. 33 Abs. 1–3: Bestimmt das einschlägige Konformitätsbewertungsregime. -/
-def bestimmeKonformitaetsRegimeArt33 (typgenehmigung2018_858Oder168_2013 : Bool)
-    (art28Gilt : Bool) (art29Gilt : Bool) : KonformitaetsRegimeArt33 :=
+/-- Art. 33 Abs. 1–3 CRMA i. V. m. Art. 79 Abs. 1, Abs. 3 & Anhang VIII ESPR:
+    Bestimmt das einschlägige Konformitätsbewertungsregime. -/
+def bestimmeKonformitaetsRegimeArt33 (datum : DatumZahl)
+    (typgenehmigung2018_858Oder168_2013 : Bool)
+    (art28Gilt : Bool) (art29Gilt : Bool)
+    (esprUebergangsFortgeltungArt79Abs1 : Option Bool := none) : KonformitaetsRegimeArt33 :=
   if typgenehmigung2018_858Oder168_2013 then
     .typgenehmigungStattArt33
   else if art29Gilt then
     .modulNachArt29Abs2DelVO
   else if art28Gilt then
-    .anhangIV_RL2009_125
+    if datum < stichtagEsprAufhebungRL2009_125 then
+      .anhangIV_RL2009_125_vorEspr
+    else
+      match esprUebergangsFortgeltungArt79Abs1 with
+      | some true => .anhangIV_RL2009_125_uebergangArt79Abs1Espr
+      | some false => .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII
+      | none => .offenUebergangArt79Espr
   else
     .nichtErfasst
 
 theorem art33_abs3_typgenehmigte_fahrzeuge_ausgenommen :
-    bestimmeKonformitaetsRegimeArt33 true true true = .typgenehmigungStattArt33 ∧
-    bestimmeKonformitaetsRegimeArt33 false true false = .anhangIV_RL2009_125 ∧
-    bestimmeKonformitaetsRegimeArt33 false true true = .modulNachArt29Abs2DelVO :=
-  ⟨rfl, rfl, rfl⟩
+    bestimmeKonformitaetsRegimeArt33 20280901 true true true (some false) = .typgenehmigungStattArt33 ∧
+    bestimmeKonformitaetsRegimeArt33 20240717 false true false none = .anhangIV_RL2009_125_vorEspr ∧
+    bestimmeKonformitaetsRegimeArt33 20240718 false true false (some true) =
+      .anhangIV_RL2009_125_uebergangArt79Abs1Espr ∧
+    bestimmeKonformitaetsRegimeArt33 20240718 false true false (some false) =
+      .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII ∧
+    bestimmeKonformitaetsRegimeArt33 20240718 false true false none = .offenUebergangArt79Espr ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false true true (some false) = .modulNachArt29Abs2DelVO ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false false false none = .nichtErfasst :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Lesart zum dreisprachigen Fehlverweis in **Art. 44 Abs. 5** (Korrekturmaßnahmen-Prüfauftrag
-    bei drohender Verfehlung der Art.-5-Ziele):
-    DE/EN/FR verweisen wörtlich auf den einmaligen Prognosebericht nach **Abs. 1** (`24. 11. 2025`)
-    statt auf die dreijährliche Fortschrittsüberwachung nach **Abs. 2** (`24. 5. 2027` ff.). -/
+/-- Auslegungsfrage zu **Art. 44 Abs. 5** (Korrekturmaßnahmen-Prüfauftrag bei drohender Verfehlung
+    der Art.-5-Ziele): DE/EN/FR knüpfen wörtlich an den Prognosebericht nach **Abs. 1**
+    (Frist `24. 11. 2025`, veröffentlicht als `COM(2026) 631` vom 8. 12. 2026) an, was zur
+    vorausschauenden Bewertung passt; offen bleibt im Wortlaut allein, ob der Prüfauftrag nach den
+    späteren dreijährlichen Fortschrittsberichten gemäß **Abs. 2** (`24. 5. 2027` ff.) wiederholt
+    wird. -/
 inductive LesartArt44Abs5Bericht where
   | wortlautAbsatz1Prognose2025
   | teleologischAbsatz2Fortschrittsbericht2027ff

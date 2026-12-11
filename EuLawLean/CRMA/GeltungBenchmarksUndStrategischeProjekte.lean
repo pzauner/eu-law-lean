@@ -44,29 +44,33 @@ CELLAR-SPARQL- und Mehrsprachenprüfung (DE/EN/FR, Stand 11. Dezember 2026):
 * **Art. 7 Abs. 8 UAbs. 2 Satz 2 (dreisprachige ÜLG-Genehmigungslücke DE/EN/FR):** Satz 1 erfasst
   ausdrücklich Projekte in Drittländern **oder in ÜLG** (EN: *„third countries or in OCTs“*;
   FR: *„pays tiers ou dans des PTOM“*), Satz 2 verlangt vor der Kommissionsgenehmigung aber
-  ausschließlich die ausdrückliche Genehmigung **des betreffenden Drittlands** (EN: *„explicit
-  approval of a relevant third country“*; FR: *„approbation explicite du pays tiers concerné“*) —
-  während das Einspruchsrecht des UAbs. 1 nur **Mitgliedstaaten** zusteht (`LesartArt7Abs8Uelg`).
+  wörtlich ausschließlich die ausdrückliche Genehmigung **des betreffenden Drittlands** (EN:
+  *„explicit approval of a relevant third country“*; FR: *„approbation explicite du pays tiers
+  concerné“*) — während das Einspruchsrecht des UAbs. 1 nur **Mitgliedstaaten** zusteht
+  (`LesartArt7Abs8Uelg`; in ihrer Anerkennungspraxis dokumentiert die Kommission indes die
+  ausdrückliche Zustimmung betroffener ÜLG, vgl. Beschluss (EU) 2025/1174, ErwG 9).
 * **Art. 38 Abs. 2, 3 und 6 (dreisprachiger Phantomverweis DE/EN/FR):** Alle drei Fassungen
   zitieren „Artikel 34 Absatz 1“ (*„Article 34(1)“* / *„article 34, paragraphe 1“*), obwohl
-  Art. 34 keine nummerierten Absätze besitzt.
+  Art. 34 keine nummerierten Absätze besitzt (sein erster Unterabsatz enthält jedoch die
+  Befugnisübertragung und verweist seinerseits auf Art. 38).
 
 Modelliert:
 * **Kleene-Logik und Informationsmonotonie (`ergebnisInfoLe`, `optionBoolInfoLe`, `optionNatInfoLe`)**:
   Einheitliche dreiwertige Operatoren und formale Monotoniesätze für sämtliche Prüfungen.
 * **Anhang I (17 strategische Rohstoffe) & Anhang II (34 kritische Rohstoffe), Art. 2 Nr. 1,
   Art. 3–4**: Vollständige Aufzählung mit Kardinalitäts- und Duplikatfreiheitsbeweisen, exakte
-  Zuordnung strategischer Rohstoffe in Anhang II samt Qualitäts-Asymmetrie (`Bor`, `Lithium`,
-  `Magnesium`, `Mangan`, `Grafit` nur in Anhang I verengt; `Nickel — Batteriequalität` in **beiden**
-  Anhängen verengt; `Seltenerdmetalle für Dauermagnete` über beide Selten-Erd-Gruppen verteilt)
-  sowie Schwellenwertprüfung des Art. 4 Abs. 2 (`SR ≥ 1,0` und `EI ≥ 2,8` in Zehnteln: `10` / `28`)
-  mit beidseitigen Grenzbeweisen.
-* **Art. 5 (2030-Richtwerte):** Unionsweite Richtwerte (`≥ 10 %` Gewinnung mit
-  Unionsreserven-Vorbehalt, `≥ 40 %` Verarbeitung, `≥ 25 %` Recycling, `≤ 65 %` maximale
-  Abhängigkeit von einem einzelnen Drittland auf jeder relevanten Verarbeitungsstufe) samt
-  beidseitigen Grenzbeweisen (`9`/`10`, `39`/`40`, `24`/`25`, `65`/`66`), Nennerabgrenzung nach
-  Art. 2 Nr. 12 (Ausschluss in Zwischen- oder Endprodukten enthaltener Rohstoffe) und
-  Rechtsfolgenklarstellung (keine unmittelbare Einzelunternehmenspflicht).
+  Zuordnung strategischer Rohstoffe in Anhang II samt dreistufiger Qualitäts-Abdeckung
+  (`stetsStrategisch` = 11, `qualitaetsAbhaengigStrategisch` = 7 für `Bor`, `Lithium`, `Magnesium`,
+  `Mangan`, `Grafit`, `Schwere seltene Erden`, `Leichte seltene Erden`, `nieStrategisch` = 16;
+  `Nickel — Batteriequalität` ist in **beiden** Anhängen verengt) sowie Schwellenwertprüfung des
+  Art. 4 Abs. 2 (`SR ≥ 1,0` und `EI ≥ 2,8` in Zehnteln: `10` / `28`) mit beidseitigen Grenzbeweisen.
+* **Art. 5 (2030-Richtwerte):** Unionsweite Richtwerte (`≥ 10 %` Gewinnung unter quantitativem
+  Unionsreserven-Vorbehalt `min 10 maxImRahmenDerUnionsreservenMoeglichProzent`, `≥ 40 %`
+  Verarbeitung, `≥ 25 %` Recycling **und** erheblich steigende Recyclingmengen je strategischem
+  Rohstoff, `≤ 65 %` maximale Abhängigkeit von einem einzelnen Drittland auf jeder relevanten
+  Verarbeitungsstufe) samt beidseitigen Grenzbeweisen (`9`/`10`, `39`/`40`, `24`/`25`, `65`/`66`),
+  Nennerabgrenzung nach Art. 2 Nr. 12 (Ausschluss in Zwischen- oder Endprodukten enthaltener
+  Rohstoffe) und Rechtsfolgenklarstellung (keine unmittelbare Einzelunternehmenspflicht).
 * **Art. 6–18 (Strategische Projekte, Anerkennung, Prioritätsstatus & Genehmigungsfristen):**
   - Art. 6 Abs. 1 Buchst. a–e nach Standort (`union`, `drittlandAufstrebendOderEntwicklung`,
     `drittlandSonstiges`, `uelg`) sowie Unberührtheitsklausel Art. 6 Abs. 3;
@@ -150,10 +154,38 @@ deriving DecidableEq, Repr
 def innerhalbMonate (d : MonatsDauer) (maxMonate : Nat) : Bool :=
   d.volleMonate < maxMonate || (d.volleMonate == maxMonate && d.ueberschussTage == 0)
 
-/-- Addiert eine ganze Anzahl von Kalenderjahren auf ein `YYYYMMDD`-Datum
-    (unter Beibehaltung von Monat und Tag; hinreichend für alle CRMA-Stichtage ohne 29. Februar). -/
+/-- Prüft nach dem gregorianischen Kalender, ob ein Kalenderjahr `j` ein Schaltjahr ist. -/
+def istSchaltjahr (j : Nat) : Bool :=
+  (j % 4 == 0 && j % 100 != 0) || (j % 400 == 0)
+
+/-- Addiert eine ganze Anzahl von Kalenderjahren auf ein `YYYYMMDD`-Datum gemäß Art. 3 Abs. 2
+    Buchst. c VO (EWG, Euratom) Nr. 1182/71: Fällt der Ausgangstag auf den `29. Februar` und ist
+    das Zieljahr kein Schaltjahr, wird auf den letzten Tag des Monats (`28. Februar`) gekappt. -/
 def plusJahre (d : DatumZahl) (jahre : Nat) : DatumZahl :=
-  d + jahre * 10000
+  (d / 10000 + jahre) * 10000 +
+    if d % 10000 == 229 && !istSchaltjahr (d / 10000 + jahre) then 228 else d % 10000
+
+theorem plusJahre_schranken (d jahre : Nat) :
+    d + jahre * 10000 - 1 ≤ plusJahre d jahre ∧ plusJahre d jahre ≤ d + jahre * 10000 := by
+  unfold plusJahre
+  by_cases h : (d % 10000 == 229 && !istSchaltjahr (d / 10000 + jahre)) = true
+  · have h229 : d % 10000 = 229 := beq_iff_eq.mp ((Bool.and_eq_true _ _).mp h).1
+    simp only [h, ↓reduceIte]
+    change d + jahre * 10000 - 1 ≤ (d / 10000 + jahre) * 10000 + 228 ∧
+      (d / 10000 + jahre) * 10000 + 228 ≤ d + jahre * 10000
+    rw [Nat.add_mul]
+    constructor <;> omega
+  · simp only [h, Bool.false_eq_true, ↓reduceIte]
+    change d + jahre * 10000 - 1 ≤ (d / 10000 + jahre) * 10000 + d % 10000 ∧
+      (d / 10000 + jahre) * 10000 + d % 10000 ≤ d + jahre * 10000
+    rw [Nat.add_mul]
+    constructor <;> omega
+
+theorem plusJahre_schalttag_beispiele :
+    plusJahre 20280229 2 = 20300228 ∧
+    plusJahre 20280229 4 = 20320229 ∧
+    plusJahre 20260616 2 = 20280616 := by
+  decide
 
 /-- Dreiwertige Kleene-Konjunktion. -/
 def ergebnisUnd : Ergebnis → Ergebnis → Ergebnis
@@ -478,7 +510,7 @@ theorem alle_nodup : alle.Nodup := by decide
 theorem mem_alle (s : StrategischerRohstoff) : s ∈ alle := by
   cases s <;> decide
 
-/-- Kennzeichnet die 6 strategischen Rohstoffe, deren Eintrag in Anhang I Abschnitt 1 enger
+/-- Kennzeichnet die 7 strategischen Rohstoffe, deren Eintrag in Anhang I Abschnitt 1 enger
     qualifiziert ist als der zugrunde liegende allgemeine Stoff (`metallurgische Qualität`,
     `Batteriequalität`, `Magnesiummetall`, `Dauermagnete`). -/
 def hatQualitaetsOderAnwendungsEinschraenkung : StrategischerRohstoff → Bool
@@ -615,10 +647,77 @@ theorem jederStrategischeRohstoffIstKritisch (s : StrategischerRohstoff) :
     ∀ k ∈ s.zugehoerigeKritischeRohstoffe, k ∈ KritischerRohstoff.alle := by
   cases s <;> decide
 
+/-- Dreistufige Abdeckung eines kritischen Rohstoffs (Anhang II Abschnitt 1) durch die Liste der
+    strategischen Rohstoffe (Anhang I Abschnitt 1) unter Berücksichtigung von Qualitäts- und
+    Gruppenverengungen. -/
+inductive StrategischeAbdeckungKritisch where
+  /-- Eintrag in Anhang II entspricht deckungsgleich einem strategischen Rohstoff in Anhang I
+      (einschließlich `Nickel — Batteriequalität`, das bereits in Anhang II verengt ist). -/
+  | stetsStrategisch
+  /-- Anhang I erfasst nur eine engere Qualitätsstufe oder Teilgruppe des Anhang-II-Eintrags
+      (`Bor` → metallurgische Qualität; `Lithium`, `Mangan`, `Grafit` → Batteriequalität;
+      `Magnesium` → Magnesiummetall; `Schwere/Leichte seltene Erden` → nur Dauermagnet-REE). -/
+  | qualitaetsAbhaengigStrategisch
+  /-- Kritischer Rohstoff ohne Entsprechung in Anhang I Abschnitt 1 (rein kritisch). -/
+  | nieStrategisch
+deriving DecidableEq, Repr
+
+/-- Ordnet jeden der 34 kritischen Rohstoffe (Anhang II Abschnitt 1) seiner exakten Abdeckung
+    durch Anhang I Abschnitt 1 zu (`11` stets strategisch, `7` qualitätsabhängig, `16` nie
+    strategisch). -/
+def KritischerRohstoff.strategischeAbdeckung : KritischerRohstoff → StrategischeAbdeckungKritisch
+  | .bauxitAluminiumoxidAluminium
+  | .bismut
+  | .kobalt
+  | .kupfer
+  | .gallium
+  | .germanium
+  | .nickelBatteriequalitaet
+  | .metalleDerPlatingruppe
+  | .siliciummetall
+  | .titanmetall
+  | .wolfram => .stetsStrategisch
+  | .bor
+  | .lithium
+  | .magnesium
+  | .mangan
+  | .grafit
+  | .schwereSelteneErden
+  | .leichteSelteneErden => .qualitaetsAbhaengigStrategisch
+  | .antimon
+  | .arsen
+  | .baryt
+  | .beryllium
+  | .kokskohle
+  | .feldspat
+  | .flussspat
+  | .hafnium
+  | .helium
+  | .niob
+  | .phosphatgestein
+  | .phosphor
+  | .scandium
+  | .strontium
+  | .tantal
+  | .vanadium => .nieStrategisch
+
 /-- Ist ein kritischer Rohstoff (oder eine definierte Qualitätsstufe davon) zugleich in Anhang I
     Abschnitt 1 als strategischer Rohstoff aufgeführt? -/
 def KritischerRohstoff.hatStrategischeEntsprechung (k : KritischerRohstoff) : Bool :=
   StrategischerRohstoff.alle.any (fun s => s.zugehoerigeKritischeRohstoffe.contains k)
+
+/-- Exakte Partition aller 34 kritischen Rohstoffe (`11` stets strategisch + `7` qualitätsabhängig
+    strategisch + `16` rein kritisch = `34`) und Konsistenz mit `hatStrategischeEntsprechung`. -/
+theorem strategischeAbdeckung_partition :
+    (KritischerRohstoff.alle.filter (fun k => k.strategischeAbdeckung == .stetsStrategisch)).length = 11 ∧
+    (KritischerRohstoff.alle.filter (fun k => k.strategischeAbdeckung == .qualitaetsAbhaengigStrategisch)).length = 7 ∧
+    (KritischerRohstoff.alle.filter (fun k => k.strategischeAbdeckung == .nieStrategisch)).length = 16 ∧
+    11 + 7 + 16 = KritischerRohstoff.alle.length := by
+  decide
+
+theorem strategischeAbdeckung_konsistent_mit_hatStrategischeEntsprechung (k : KritischerRohstoff) :
+    k.hatStrategischeEntsprechung = (k.strategischeAbdeckung != .nieStrategisch) := by
+  cases k <;> decide
 
 /-- Genau 18 der 34 Einträge in Anhang II Abschnitt 1 entsprechen den 17 strategischen Rohstoffen
     (da `seltenerdmetalleDauermagnete` sowohl schwere als auch leichte seltene Erden abdeckt);
@@ -709,15 +808,20 @@ deriving DecidableEq, Repr
 structure RichtwertLageArt5 where
   /-- Unionsgewinnungskapazität als Anteil am jährlichen Unionsverbrauch (in %). -/
   gewinnungProzent : Option Nat := none
-  /-- Ist eine Gewinnung von `≥ 10 %` im Rahmen der Unionsreserven überhaupt möglich
-      (Art. 5 Abs. 1 Buchst. a Ziff. i: „soweit dies im Rahmen der Reserven der Union möglich ist“)?
-      Bei `some false` hindert das Fehlen geologischer Reserven das Verfehlen des Gewinnungs-
-      richtwerts; bei `none` und `gewinnungProzent < 10` bleibt das Ergebnis ehrlich `.offen`. -/
-  imRahmenDerUnionsreservenMoeglich : Option Bool := some true
+  /-- Höchstmöglicher Gewinnungsanteil (in % des jährlichen Unionsverbrauchs), der im Rahmen der
+      geologischen Reserven der Union erreichbar ist (Art. 5 Abs. 1 Buchst. a Ziff. i: „soweit dies
+      im Rahmen der Reserven der Union möglich ist“). Bei `none` ist die Reservenkapazität ungeklärt
+      (dann liefert `gewinnungProzent < 10` ehrlich `.offen`; bei `some 0` ist im Rahmen der
+      Unionsreserven keine Gewinnung möglich). -/
+  maxImRahmenDerUnionsreservenMoeglichProzent : Option Nat := none
   /-- Unionsverarbeitungskapazität einschließlich Zwischenverarbeitungsschritten (in %). -/
   verarbeitungProzent : Option Nat := none
   /-- Unionsrecyclingkapazität einschließlich Zwischenschritten (in %). -/
   recyclingProzent : Option Nat := none
+  /-- Zweites Kriterium des Art. 5 Abs. 1 Buchst. a Ziff. iii: Ermöglicht die Recyclingkapazität
+      der Union zudem, „erheblich steigende Mengen der einzelnen strategischen Rohstoffe in Abfällen
+      zu recyclen“? -/
+  recyclingMengenJeRohstoffDeutlichSteigend : Option Bool := none
   /-- Höchster Anteil eines einzelnen Drittlands am jährlichen Unionsverbrauch auf irgendeiner
       relevanten Verarbeitungsstufe (in %; Art. 5 Abs. 1 Buchst. b: nicht über `65 %`). -/
   maxEinzelDrittlandAnteilProzent : Option Nat := none
@@ -726,25 +830,38 @@ deriving DecidableEq, Repr
 /-- Informationsordnung auf `RichtwertLageArt5`. -/
 def richtwertLageInfoLe (a b : RichtwertLageArt5) : Prop :=
   optionNatInfoLe a.gewinnungProzent b.gewinnungProzent ∧
-  optionBoolInfoLe a.imRahmenDerUnionsreservenMoeglich b.imRahmenDerUnionsreservenMoeglich ∧
+  optionNatInfoLe a.maxImRahmenDerUnionsreservenMoeglichProzent
+    b.maxImRahmenDerUnionsreservenMoeglichProzent ∧
   optionNatInfoLe a.verarbeitungProzent b.verarbeitungProzent ∧
   optionNatInfoLe a.recyclingProzent b.recyclingProzent ∧
+  optionBoolInfoLe a.recyclingMengenJeRohstoffDeutlichSteigend
+    b.recyclingMengenJeRohstoffDeutlichSteigend ∧
   optionNatInfoLe a.maxEinzelDrittlandAnteilProzent b.maxEinzelDrittlandAnteilProzent
 
 /-- Einzelprüfung einer 2030-Richtwertstufe nach Art. 5 Abs. 1. -/
 def richtwertStufeErfuelltArt5 (l : RichtwertLageArt5) : RichtwertStufeArt5 → Ergebnis
   | .gewinnungMind10 =>
-    -- Art. 5 Abs. 1 Buchst. a Ziff. i: `≥ 10 %` ODER im Rahmen der Unionsreserven nicht möglich
-    ergebnisOder (optionMindestens l.gewinnungProzent richtwertGewinnungProzent)
-      (optionBoolNichtZuErgebnis l.imRahmenDerUnionsreservenMoeglich)
+    -- Art. 5 Abs. 1 Buchst. a Ziff. i: `≥ min 10 maxImRahmenDerUnionsreservenMoeglichProzent`
+    match l.gewinnungProzent, l.maxImRahmenDerUnionsreservenMoeglichProzent with
+    | some g, capOpt =>
+      if g ≥ richtwertGewinnungProzent then
+        .ja
+      else
+        match capOpt with
+        | some cap => boolZuErgebnis (g ≥ min richtwertGewinnungProzent cap)
+        | none => .offen
+    | none, some 0 => .ja
+    | none, _ => .offen
   | .verarbeitungMind40 =>
     optionMindestens l.verarbeitungProzent richtwertVerarbeitungProzent
   | .recyclingMind25 =>
-    optionMindestens l.recyclingProzent richtwertRecyclingProzent
+    -- Art. 5 Abs. 1 Buchst. a Ziff. iii: kumulativ `≥ 25 %` UND erheblich steigende Mengen je Rohstoff
+    ergebnisUnd (optionMindestens l.recyclingProzent richtwertRecyclingProzent)
+      (optionBoolZuErgebnis l.recyclingMengenJeRohstoffDeutlichSteigend)
   | .einzelDrittlandMax65 =>
     optionHoechstens l.maxEinzelDrittlandAnteilProzent hoechstAnteilEinzelDrittlandProzent
 
-/-- Gesamtprüfung aller vier quantitativen 2030-Richtwerte des Art. 5 Abs. 1. -/
+/-- Gesamtprüfung aller vier 2030-Richtwerte des Art. 5 Abs. 1. -/
 def alleRichtwerteErfuelltArt5 (l : RichtwertLageArt5) : Ergebnis :=
   ergebnisUnd (richtwertStufeErfuelltArt5 l .gewinnungMind10)
     (ergebnisUnd (richtwertStufeErfuelltArt5 l .verarbeitungMind40)
@@ -754,12 +871,49 @@ def alleRichtwerteErfuelltArt5 (l : RichtwertLageArt5) : Ergebnis :=
 theorem richtwertStufeErfuelltArt5_monoton {a b : RichtwertLageArt5} (s : RichtwertStufeArt5)
     (h : richtwertLageInfoLe a b) :
     ergebnisInfoLe (richtwertStufeErfuelltArt5 a s) (richtwertStufeErfuelltArt5 b s) := by
-  rcases h with ⟨hg, hr, hv, hrec, hd⟩
+  rcases h with ⟨hg, hr, hv, hrec, hst, hd⟩
   cases s with
   | gewinnungMind10 =>
-    exact ergebnisOder_monoton (optionMindestens_monoton _ hg) (optionBoolNichtZuErgebnis_monoton hr)
+    dsimp only [richtwertStufeErfuelltArt5]
+    cases hg with
+    | inl hg0 =>
+      rw [hg0]
+      cases hr with
+      | inl hr0 => rw [hr0]; exact Or.inl rfl
+      | inr hre =>
+        rw [← hre]
+        cases hcap : a.maxImRahmenDerUnionsreservenMoeglichProzent with
+        | none => exact Or.inl rfl
+        | some cap =>
+          cases cap with
+          | zero =>
+            cases hb : b.gewinnungProzent with
+            | none => exact Or.inr rfl
+            | some g =>
+              change ergebnisInfoLe .ja
+                (if g ≥ richtwertGewinnungProzent then .ja
+                 else boolZuErgebnis (g ≥ min richtwertGewinnungProzent 0))
+              by_cases hge10 : g ≥ richtwertGewinnungProzent
+              · simp [hge10, ergebnisInfoLe]
+              · simp [richtwertGewinnungProzent, boolZuErgebnis, ergebnisInfoLe]
+          | succ n => exact Or.inl rfl
+    | inr hge =>
+      rw [← hge]
+      cases a.gewinnungProzent with
+      | none =>
+        cases hr with
+        | inl hr0 => rw [hr0]; exact Or.inl rfl
+        | inr hre => rw [hre]; exact Or.inr rfl
+      | some g =>
+        dsimp only
+        split
+        · exact Or.inr rfl
+        · cases hr with
+          | inl hr0 => rw [hr0]; exact Or.inl rfl
+          | inr hre => rw [hre]; exact Or.inr rfl
   | verarbeitungMind40 => exact optionMindestens_monoton _ hv
-  | recyclingMind25 => exact optionMindestens_monoton _ hrec
+  | recyclingMind25 =>
+    exact ergebnisUnd_monoton (optionMindestens_monoton _ hrec) (optionBoolZuErgebnis_monoton hst)
   | einzelDrittlandMax65 => exact optionHoechstens_monoton _ hd
 
 theorem alleRichtwerteErfuelltArt5_monoton {a b : RichtwertLageArt5}
@@ -770,19 +924,32 @@ theorem alleRichtwerteErfuelltArt5_monoton {a b : RichtwertLageArt5}
       (ergebnisUnd_monoton (richtwertStufeErfuelltArt5_monoton .recyclingMind25 h)
         (richtwertStufeErfuelltArt5_monoton .einzelDrittlandMax65 h)))
 
--- Beidseitige Grenzbeweise für alle vier 2030-Richtwerte (`9`/`10`, `39`/`40`, `24`/`25`, `65`/`66`):
+-- Beidseitige Grenzbeweise für alle vier 2030-Richtwerte (`9`/`10`, `39`/`40`, `24`/`25`, `65`/`66`)
+-- sowie Gegenproben zu Reservenvorbehalt und Recycling-Zweitkriterium:
 
 theorem art5_grenze_gewinnung_9_nein :
-    richtwertStufeErfuelltArt5 { gewinnungProzent := some 9, imRahmenDerUnionsreservenMoeglich := some true }
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 9, maxImRahmenDerUnionsreservenMoeglichProzent := some 10 }
       .gewinnungMind10 = .nein := rfl
 
 theorem art5_grenze_gewinnung_10_ja :
-    richtwertStufeErfuelltArt5 { gewinnungProzent := some 10, imRahmenDerUnionsreservenMoeglich := some true }
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 10, maxImRahmenDerUnionsreservenMoeglichProzent := none }
       .gewinnungMind10 = .ja := rfl
 
-theorem art5_gewinnung_reservenvorbehalt_greift :
-    richtwertStufeErfuelltArt5 { gewinnungProzent := some 0, imRahmenDerUnionsreservenMoeglich := some false }
-      .gewinnungMind10 = .ja := rfl
+theorem art5_gewinnung_reservenvorbehalt_quantitativ :
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 0, maxImRahmenDerUnionsreservenMoeglichProzent := some 6 }
+      .gewinnungMind10 = .nein ∧
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 6, maxImRahmenDerUnionsreservenMoeglichProzent := some 6 }
+      .gewinnungMind10 = .ja ∧
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 0, maxImRahmenDerUnionsreservenMoeglichProzent := some 0 }
+      .gewinnungMind10 = .ja ∧
+    richtwertStufeErfuelltArt5
+      { gewinnungProzent := some 9, maxImRahmenDerUnionsreservenMoeglichProzent := none }
+      .gewinnungMind10 = .offen := ⟨rfl, rfl, rfl, rfl⟩
 
 theorem art5_grenze_verarbeitung_39_nein :
     richtwertStufeErfuelltArt5 { verarbeitungProzent := some 39 } .verarbeitungMind40 = .nein := rfl
@@ -791,16 +958,42 @@ theorem art5_grenze_verarbeitung_40_ja :
     richtwertStufeErfuelltArt5 { verarbeitungProzent := some 40 } .verarbeitungMind40 = .ja := rfl
 
 theorem art5_grenze_recycling_24_nein :
-    richtwertStufeErfuelltArt5 { recyclingProzent := some 24 } .recyclingMind25 = .nein := rfl
+    richtwertStufeErfuelltArt5
+      { recyclingProzent := some 24, recyclingMengenJeRohstoffDeutlichSteigend := some true }
+      .recyclingMind25 = .nein := rfl
 
-theorem art5_grenze_recycling_25_ja :
-    richtwertStufeErfuelltArt5 { recyclingProzent := some 25 } .recyclingMind25 = .ja := rfl
+theorem art5_grenze_recycling_25_und_zweitkriterium :
+    richtwertStufeErfuelltArt5
+      { recyclingProzent := some 25, recyclingMengenJeRohstoffDeutlichSteigend := some true }
+      .recyclingMind25 = .ja ∧
+    richtwertStufeErfuelltArt5
+      { recyclingProzent := some 25, recyclingMengenJeRohstoffDeutlichSteigend := some false }
+      .recyclingMind25 = .nein ∧
+    richtwertStufeErfuelltArt5
+      { recyclingProzent := some 25, recyclingMengenJeRohstoffDeutlichSteigend := none }
+      .recyclingMind25 = .offen := ⟨rfl, rfl, rfl⟩
 
 theorem art5_grenze_drittland_65_ja :
     richtwertStufeErfuelltArt5 { maxEinzelDrittlandAnteilProzent := some 65 } .einzelDrittlandMax65 = .ja := rfl
 
 theorem art5_grenze_drittland_66_nein :
     richtwertStufeErfuelltArt5 { maxEinzelDrittlandAnteilProzent := some 66 } .einzelDrittlandMax65 = .nein := rfl
+
+theorem art5_gesamtpruefung_keine_umgehung_durch_reserven_oder_stagnation :
+    alleRichtwerteErfuelltArt5
+      { gewinnungProzent := some 0
+        maxImRahmenDerUnionsreservenMoeglichProzent := some 6
+        verarbeitungProzent := some 40
+        recyclingProzent := some 25
+        recyclingMengenJeRohstoffDeutlichSteigend := some true
+        maxEinzelDrittlandAnteilProzent := some 65 } = .nein ∧
+    alleRichtwerteErfuelltArt5
+      { gewinnungProzent := some 10
+        maxImRahmenDerUnionsreservenMoeglichProzent := some 10
+        verarbeitungProzent := some 40
+        recyclingProzent := some 25
+        recyclingMengenJeRohstoffDeutlichSteigend := some false
+        maxEinzelDrittlandAnteilProzent := some 65 } = .nein := ⟨rfl, rfl⟩
 
 /-- Art. 2 Nr. 12: Fließt eine Rohstoffmenge in den Nenner „jährlicher Verbrauch an strategischen
     Rohstoffen“ der Art.-5-Richtwerte ein?
@@ -1153,76 +1346,161 @@ structure GenehmigungsFristLageArt11 where
       gemäß Art. 11 Abs. 3, 8 und 9). -/
   anrechenbareDauer : MonatsDauer
   /-- Wurde eine Ausnahmeverlängerung nach Art. 11 Abs. 4 vor Fristablauf im Einzelfall
-      schriftlich begründet mitgeteilt? -/
-  ausnahmeVerlaengerungWirksam : Option Bool := some false
+      schriftlich begründet mitgeteilt? (`none` bei unbekanntem Stand). -/
+  ausnahmeVerlaengerungWirksam : Option Bool := none
+  /-- Im Einzelfall tatsächlich gewährte Verlängerungsdauer in vollen Monaten (höchstens `6` Monate
+      bei Gewinnung bzw. `3` Monate bei reiner Verarbeitung oder Recycling gemäß Art. 11 Abs. 4;
+      `none` bei unbekannter Dauer). -/
+  gewaehrteVerlaengerungMonate : Option Nat := none
 deriving DecidableEq, Repr
 
-/-- Art. 11 Abs. 1–4: Ist die Höchstdauer des Genehmigungsverfahrens für ein strategisches Projekt
-    in der Union eingehalten? (Für Nicht-EU-Projekte gilt Art. 11 nicht → `.nein` bzgl.
-    Anwendbarkeit bzw. hier gesondert geprüft.) -/
-def genehmigungsFristEingehaltenArt11 (g : GenehmigungsFristLageArt11) : Ergebnis :=
-  let grund := genehmigungsGrundfristMonateArt11 g.kategorie g.stufe
-  let maxMitVerl := grund + genehmigungsMaxVerlaengerungMonateArt11 g.stufe
-  if innerhalbMonate g.anrechenbareDauer grund then
-    .ja
-  else if !innerhalbMonate g.anrechenbareDauer maxMitVerl then
-    .nein
-  else
-    optionBoolZuErgebnis g.ausnahmeVerlaengerungWirksam
+/-- Informationsordnung auf `GenehmigungsFristLageArt11` (bei fixem Standort, Kategorie, Stufe
+    und anrechenbarer Dauer) über Anerkennungsstatus, Verlängerungswirksamkeit und gewährte Monate. -/
+def genehmigungsFristLageInfoLe (a b : GenehmigungsFristLageArt11) : Prop :=
+  a.standort = b.standort ∧
+  a.kategorie = b.kategorie ∧
+  a.stufe = b.stufe ∧
+  a.anrechenbareDauer = b.anrechenbareDauer ∧
+  optionBoolInfoLe a.alsStrategischesProjektAnerkannt b.alsStrategischesProjektAnerkannt ∧
+  optionBoolInfoLe a.ausnahmeVerlaengerungWirksam b.ausnahmeVerlaengerungWirksam ∧
+  optionNatInfoLe a.gewaehrteVerlaengerungMonate b.gewaehrteVerlaengerungMonate
 
-theorem genehmigungsFristEingehaltenArt11_monoton
-    (st : ProjektStandort) (an : Option Bool) (kat : GenehmigungsKategorieArt11)
-    (stufe : ProjektStufeArt11) (d : MonatsDauer) {v₁ v₂ : Option Bool}
-    (hv : optionBoolInfoLe v₁ v₂) :
-    ergebnisInfoLe
-      (genehmigungsFristEingehaltenArt11 ⟨st, an, kat, stufe, d, v₁⟩)
-      (genehmigungsFristEingehaltenArt11 ⟨st, an, kat, stufe, d, v₂⟩) := by
-  dsimp only [genehmigungsFristEingehaltenArt11]
-  split
-  · exact ergebnisInfoLe_refl .ja
+/-- Art. 11 Abs. 1–4: Ist Art. 11 anwendbar (**strategisches Projekt in der Union**) und die
+    konkret geltende Höchstdauer des Genehmigungsverfahrens (inkl. etwaiger wirksam gewährter
+    Einzelfallverlängerung bis zur gesetzlichen Obergrenze nach Abs. 4) eingehalten? -/
+def genehmigungsFristEingehaltenArt11 (g : GenehmigungsFristLageArt11) : Ergebnis :=
+  let anwendbar :=
+    ergebnisUnd (boolZuErgebnis (g.standort == .union))
+      (optionBoolZuErgebnis g.alsStrategischesProjektAnerkannt)
+  let grund := genehmigungsGrundfristMonateArt11 g.kategorie g.stufe
+  let maxVerl := genehmigungsMaxVerlaengerungMonateArt11 g.stufe
+  let fristPruefung : Ergebnis :=
+    if innerhalbMonate g.anrechenbareDauer grund then
+      .ja
+    else if !innerhalbMonate g.anrechenbareDauer (grund + maxVerl) then
+      .nein
+    else
+      match g.ausnahmeVerlaengerungWirksam, g.gewaehrteVerlaengerungMonate with
+      | some false, _ => .nein
+      | some true, none => .offen
+      | some true, some m =>
+        boolZuErgebnis (innerhalbMonate g.anrechenbareDauer (grund + min m maxVerl))
+      | none, some m =>
+        if !innerhalbMonate g.anrechenbareDauer (grund + min m maxVerl) then .nein else .offen
+      | none, none => .offen
+  ergebnisUnd anwendbar fristPruefung
+
+theorem genehmigungsFristEingehaltenArt11_monoton {a b : GenehmigungsFristLageArt11}
+    (h : genehmigungsFristLageInfoLe a b) :
+    ergebnisInfoLe (genehmigungsFristEingehaltenArt11 a) (genehmigungsFristEingehaltenArt11 b) := by
+  rcases h with ⟨hst, hkat, hstf, hd, han, hv, hm⟩
+  unfold genehmigungsFristEingehaltenArt11
+  rw [hst, hkat, hstf, hd]
+  apply ergebnisUnd_monoton
+  · exact ergebnisUnd_monoton (ergebnisInfoLe_refl _) (optionBoolZuErgebnis_monoton han)
   · split
-    · exact ergebnisInfoLe_refl .nein
-    · exact optionBoolZuErgebnis_monoton hv
+    · exact ergebnisInfoLe_refl .ja
+    · split
+      · exact ergebnisInfoLe_refl .nein
+      · cases hv with
+        | inl hv0 =>
+          rw [hv0]
+          cases hm with
+          | inl hm0 => rw [hm0]; exact Or.inl rfl
+          | inr hme =>
+            rw [← hme]
+            cases a.gewaehrteVerlaengerungMonate with
+            | none => exact Or.inl rfl
+            | some m =>
+              dsimp only
+              split
+              · rename_i hnot
+                cases b.ausnahmeVerlaengerungWirksam with
+                | none => simp [hnot, ergebnisInfoLe]
+                | some v =>
+                  cases v with
+                  | false => exact Or.inr rfl
+                  | true =>
+                    have hf : innerhalbMonate b.anrechenbareDauer
+                        (genehmigungsGrundfristMonateArt11 b.kategorie b.stufe +
+                          min m (genehmigungsMaxVerlaengerungMonateArt11 b.stufe)) = false := by
+                      simpa using hnot
+                    simp [hf, boolZuErgebnis, ergebnisInfoLe]
+              · exact Or.inl rfl
+        | inr hve =>
+          rw [← hve]
+          cases a.ausnahmeVerlaengerungWirksam with
+          | none =>
+            cases hm with
+            | inl hm0 => rw [hm0]; exact Or.inl rfl
+            | inr hme => rw [hme]; exact Or.inr rfl
+          | some v =>
+            cases v with
+            | false => exact Or.inr rfl
+            | true =>
+              cases hm with
+              | inl hm0 => rw [hm0]; exact Or.inl rfl
+              | inr hme => rw [hme]; exact Or.inr rfl
 
 -- Beidseitige Grenzbeweise für Art. 11 Abs. 1, 2 und 4 (`27`/`28`, `15`/`16`, `24`/`25`, `12`/`13`, `33`/`34`, `18`/`19`):
 
 theorem art11_abs1_gewinnung_grenze_27_vs_28 :
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false⟩ = .ja ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false, some 0⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 1⟩, some false⟩ = .nein ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 1⟩, some false, some 0⟩ = .nein ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨28, 0⟩, some false⟩ = .nein :=
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨28, 0⟩, some false, some 0⟩ = .nein :=
   ⟨rfl, rfl, rfl⟩
 
 theorem art11_abs1_verarbeitung_grenze_15_vs_16 :
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨15, 0⟩, some false⟩ = .ja ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨15, 0⟩, some false, some 0⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨16, 0⟩, some false⟩ = .nein :=
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨16, 0⟩, some false, some 0⟩ = .nein :=
   ⟨rfl, rfl⟩
 
 theorem art11_abs2_bestand_grenzen :
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .gewinnung, ⟨24, 0⟩, some false⟩ = .ja ∧
+      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .gewinnung, ⟨24, 0⟩, some false, some 0⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .gewinnung, ⟨25, 0⟩, some false⟩ = .nein ∧
+      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .gewinnung, ⟨25, 0⟩, some false, some 0⟩ = .nein ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .nurVerarbeitungOderRecycling, ⟨12, 0⟩, some false⟩ = .ja ∧
+      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .nurVerarbeitungOderRecycling, ⟨12, 0⟩, some false, some 0⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .nurVerarbeitungOderRecycling, ⟨13, 0⟩, some false⟩ = .nein :=
+      ⟨.union, some true, .laufendOderVerlaengerungArt11Abs2, .nurVerarbeitungOderRecycling, ⟨13, 0⟩, some false, some 0⟩ = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 theorem art11_abs4_verlaengerung_grenzen :
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨33, 0⟩, some true⟩ = .ja ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨33, 0⟩, some true, some 6⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨34, 0⟩, some true⟩ = .nein ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨34, 0⟩, some true, some 6⟩ = .nein ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨18, 0⟩, some true⟩ = .ja ∧
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨18, 0⟩, some true, some 3⟩ = .ja ∧
     genehmigungsFristEingehaltenArt11
-      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨19, 0⟩, some true⟩ = .nein :=
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .nurVerarbeitungOderRecycling, ⟨19, 0⟩, some true, some 3⟩ = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Gegenproben zu Art. 11 Abs. 1–4: Drittlandsprojekte und nicht anerkannte Vorhaben werden nicht
+    von Art. 11 erfasst (`.nein`), offener Anerkennungsstatus ergibt `.offen`, und eine im Einzelfall
+    nur teilweise gewährte Verlängerung (`1` Monat) schaltet nicht die volle Höchstverlängerung frei. -/
+theorem art11_standort_anerkennung_und_teilverlaengerung :
+    genehmigungsFristEingehaltenArt11
+      ⟨.drittlandSonstiges, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false, some 0⟩ = .nein ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.drittlandAufstrebendOderEntwicklung, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false, some 0⟩ = .nein ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.union, some false, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false, some 0⟩ = .nein ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.union, none, .neuverfahrenArt11Abs1, .gewinnung, ⟨27, 0⟩, some false, some 0⟩ = .offen ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨28, 0⟩, some true, some 1⟩ = .ja ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨29, 0⟩, some true, some 1⟩ = .nein ∧
+    genehmigungsFristEingehaltenArt11
+      ⟨.union, some true, .neuverfahrenArt11Abs1, .gewinnung, ⟨29, 0⟩, some true, none⟩ = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Art. 11 Abs. 6: Vollständigkeitsprüfung binnen `45` Tagen ab Antragseingang. -/
 def vollstaendigkeitsPruefungKonformArt11Abs6 (tageBisBescheid : Nat) : Bool :=
