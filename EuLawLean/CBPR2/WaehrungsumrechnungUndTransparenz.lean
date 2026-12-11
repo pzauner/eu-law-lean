@@ -375,9 +375,31 @@ inductive UmrechnungsAkteurArt4 where
   | dccParteiAtmOderPos
 deriving DecidableEq, Repr
 
+/-- Darstellung des nach **Art. 4 Abs. 1 CBPR2** offengelegten prozentualen Aufschlags über den
+    letzten verfügbaren EZB-Referenzwechselkurs.
+    * **Normativer Hintergrund:** Art. 4 Abs. 1 CBPR2 schreibt einen prozentualen Aufschlag vor und
+      lässt die Rundungspräzision offen.
+    * `.exakterProzentBruch` prüft den exakten verlustfreien Prozentwert ohne jede Rundung
+      (z. B. `0,005 % = 5 / 1_000` oder `1 / 200`, über `aufschlagGesamtExaktProzentBruch`).
+    * `.gerundetBasispunkte` verwendet als explizite Modellannahme eine eindeutige kaufmännische
+      Rundung (`half-up`) auf ganze Basispunkte (über `aufschlagGesamtKorrektBp`). -/
+inductive OffengelegterAufschlagArt4 where
+  /-- Explizite Modellannahme: Aufschlag gerundet in ganzen Basispunkten (`1 bp = 0,01 %`) mit
+      eindeutiger kaufmännischer Rundung (`half-up`, z. B. `0,5 bp` → `1 bp`). -/
+  | gerundetBasispunkte (bp : Basispunkte)
+  /-- Exakte, verlustfreie Prozentangabe als Bruch `zaehler / nenner` Prozent
+      (z. B. `5 / 1_000` oder `1 / 200` für `0,005 %`; `nenner = 0` wird als ungültig abgelehnt). -/
+  | exakterProzentBruch (zaehler nenner : Nat)
+  deriving DecidableEq, Repr
+
 /-- Prüfungsanfrage für die Vorab-, Plattform- und Quittungspflichten nach Art. 4 Abs. 1–4 und 7.
     Hinweis (ErwG 11 & 14): „Verkaufsstelle“ umfasst sowohl physische POS-Terminals als auch
-    Online-Kartenzahlungen (E-Commerce). -/
+    Online-Kartenzahlungen (E-Commerce).
+    Hinweis zu `offengelegterAufschlag`: Art. 4 Abs. 1 CBPR2 schreibt einen prozentualen Aufschlag
+    vor und lässt die Rundungspräzision offen; `.exakterProzentBruch` prüft den exakten
+    verlustfreien Prozentwert (z. B. `0,005 % = 5/1_000` oder `1/200`), während
+    `.gerundetBasispunkte` als explizite Modellannahme kaufmännische Rundung (`half-up`) auf ganze
+    Basispunkte verwendet. -/
 structure KartenTransparenzAnfrageArt4 where
   /-- Anwendungsbereich nach Art. 1 Abs. 2 UAbs. 2 und Abs. 3. -/
   geltung : GeltungsAnfrageArt1
@@ -398,8 +420,10 @@ structure KartenTransparenzAnfrageArt4 where
   /-- Zusätzliche, nicht bereits im Wechselkurs eingerechnete Festgebühr für die
       Währungsumrechnung (in derselben Kontowährungseinheit wie `angebotsKurs` / `ezbKurs`). -/
   festgebuehrUmrechnungCent : Cent := 0
-  /-- Offengelegter prozentualer Aufschlag in Basispunkten (Art. 4 Abs. 1). -/
-  offengelegterAufschlagBp : Basispunkte
+  /-- Offengelegter prozentualer Aufschlag (Art. 4 Abs. 1): entweder als exakter verlustfreier
+      Prozentbruch (`.exakterProzentBruch`) oder — als explizite Modellannahme — kaufmännisch
+      (`half-up`) auf ganze Basispunkte gerundet (`.gerundetBasispunkte`). -/
+  offengelegterAufschlag : OffengelegterAufschlagArt4
   /-- Wurde der Aufschlag *vor* Auslösung des Zahlungsvorgangs offengelegt (Art. 4 Abs. 1 Satz 2)? -/
   vorAusloesungOffengelegt : Bool
   /-- Art. 4 Abs. 2 (gilt für **alle Zahlungsdienstleister** i. S. d. Art. 2 Nr. 5 — auch wenn ein
@@ -426,9 +450,15 @@ deriving DecidableEq, Repr
 /-- Art. 4 Abs. 1–4 und Abs. 7: Liegt ein Pflichtverstoß bei den Transparenzpflichten für den
     kartengebundenen Zahlungsvorgang (physischer ATM/POS oder Online-Verkaufsstelle) vor?
     * Außerhalb des Anwendungsbereichs (Art. 1 Abs. 2 UAbs. 2 — z. B. Drittstaatswährung USD) → `.nein`.
-    * **Art. 4 Abs. 1:** Zugrunde gelegt werden die **gesamten tatsächlichen Umrechnungsentgelte**
-      (Wechselkursaufschlag + separate Festgebühr über `aufschlagGesamtKorrektBp`); sowohl
-      Angebotskurs `0` als auch Unter- und Überdeklaration des Aufschlags begründen `.ja` Verstoß!
+    * **Art. 4 Abs. 1:** Art. 4 Abs. 1 CBPR2 schreibt einen prozentualen Aufschlag vor und lässt die
+      Rundungspräzision offen. Zugrunde gelegt werden stets die **gesamten tatsächlichen
+      Umrechnungsentgelte** (Wechselkursaufschlag + separate Festgebühr):
+      - `.exakterProzentBruch` prüft den exakten verlustfreien Prozentwert (z. B. `0,005 % = 5/1_000`
+        oder `1/200`, über `aufschlagGesamtExaktProzentBruch`).
+      - `.gerundetBasispunkte` verwendet als explizite Modellannahme kaufmännische Rundung
+        (`half-up`) auf ganze Basispunkte (über `aufschlagGesamtKorrektBp`).
+      Sowohl ungültige Eingaben (z. B. Angebotskurs `0` oder Bruchnenner `0`) als auch Unter- und
+      Überdeklaration des Aufschlags begründen `.ja` Verstoß!
     * **Art. 4 Abs. 2:** Gilt für jeden **Zahlungsdienstleister** (`istZahlungsdienstleisterArt2Nr5`),
       **auch** wenn dieser am ATM oder an der Verkaufsstelle als `.dccParteiAtmOderPos` auftritt
       (unabhängige Nicht-ZDL-DCC-Parteien unterliegen dagegen nur Abs. 1, 3, 4 und 7). -/
@@ -437,9 +467,16 @@ def kartenTransparenzVerstossArt4Abs1Bis4Und7 (a : KartenTransparenzAnfrageArt4)
   if !transparenzGeltungsbereichArt4Und5 a.geltung istDcc then
     .nein
   else
+    let aufschlagKorrekt : Bool :=
+      match a.offengelegterAufschlag with
+      | .gerundetBasispunkte bp =>
+        aufschlagGesamtKorrektBp a.angebotsKurs a.ezbKurs a.zahlungsbetragFremdEinheiten
+          a.kursBezugsEinheit a.festgebuehrUmrechnungCent bp
+      | .exakterProzentBruch z n =>
+        aufschlagGesamtExaktProzentBruch a.angebotsKurs a.ezbKurs a.zahlungsbetragFremdEinheiten
+          a.kursBezugsEinheit a.festgebuehrUmrechnungCent z n
     let basisMangel : Bool :=
-      !aufschlagGesamtKorrektBp a.angebotsKurs a.ezbKurs a.zahlungsbetragFremdEinheiten
-        a.kursBezugsEinheit a.festgebuehrUmrechnungCent a.offengelegterAufschlagBp ||
+      !aufschlagKorrekt ||
       !a.vorAusloesungOffengelegt ||
       a.entgeltFuerInformationCent > 0
     if basisMangel then
@@ -878,7 +915,7 @@ theorem art4_transparenz_lesarten_und_optout :
       , akteur := .dccParteiAtmOderPos
       , angebotsKurs := 10_350
       , ezbKurs := 10_000
-      , offengelegterAufschlagBp := 350
+      , offengelegterAufschlag := .gerundetBasispunkte 350
       , vorAusloesungOffengelegt := true
       , oeffentlichePlattformKonformAbs2 := none
       , dccBeideBetraegeVorAusloesungAbs3 := true
@@ -888,7 +925,9 @@ theorem art4_transparenz_lesarten_und_optout :
       , entgeltFuerInformationCent := 0
       , neutralUndVerstaendlichAbs7 := some true }
     let dccNullBp : KartenTransparenzAnfrageArt4 :=
-      { dccKonform with angebotsKurs := 10_000, offengelegterAufschlagBp := 0 }
+      { dccKonform with
+        angebotsKurs := 10_000
+        offengelegterAufschlag := .gerundetBasispunkte 0 }
     let dccMitFestgebuehr : KartenTransparenzAnfrageArt4 :=
       { dccKonform with
         angebotsKurs := 2_500
@@ -896,7 +935,7 @@ theorem art4_transparenz_lesarten_und_optout :
         zahlungsbetragFremdEinheiten := 10_000
         kursBezugsEinheit := 10_000
         festgebuehrUmrechnungCent := 250
-        offengelegterAufschlagBp := 1_000 }
+        offengelegterAufschlag := .gerundetBasispunkte 1_000 }
     let zdlAlsDccOhnePlattform : KartenTransparenzAnfrageArt4 :=
       { dccKonform with
         geltung := { geltungPln with zdlKategorie := .psd2Art1Abs1Kategorie }
@@ -904,14 +943,19 @@ theorem art4_transparenz_lesarten_und_optout :
     -- 1. DCC konform vs. Unterdeklaration (349), Überdeklaration (351 / 100 / 9.999 bei 0 bp),
     --    Angebotskurs 0, verschwiegene Festgebühr, fehlender Wahlhinweis, 1 Cent Infoentgelt:
     kartenTransparenzVerstossArt4Abs1Bis4Und7 dccKonform = .nein ∧
-    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with offengelegterAufschlagBp := 349 } = .ja ∧
-    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with offengelegterAufschlagBp := 351 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { dccKonform with offengelegterAufschlag := .gerundetBasispunkte 349 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { dccKonform with offengelegterAufschlag := .gerundetBasispunkte 351 } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 dccNullBp = .nein ∧
-    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with offengelegterAufschlagBp := 100 } = .ja ∧
-    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with offengelegterAufschlagBp := 9_999 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { dccNullBp with offengelegterAufschlag := .gerundetBasispunkte 100 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { dccNullBp with offengelegterAufschlag := .gerundetBasispunkte 9_999 } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccNullBp with angebotsKurs := 0 } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 dccMitFestgebuehr = .nein ∧
-    kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccMitFestgebuehr with offengelegterAufschlagBp := 0 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { dccMitFestgebuehr with offengelegterAufschlag := .gerundetBasispunkte 0 } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with dccWahlhinweisVorAusloesungAbs4 := false } = .ja ∧
     kartenTransparenzVerstossArt4Abs1Bis4Und7 { dccKonform with entgeltFuerInformationCent := 1 } = .ja ∧
     -- 1b. ZDL in Rolle `.dccParteiAtmOderPos` unterliegt weiterhin Art. 4 Abs. 2 (Plattformpflicht!):
@@ -945,6 +989,74 @@ theorem art4_transparenz_lesarten_und_optout :
     abbedingungArt4Zulaessig .abs7_kostenlosNeutralVerstaendlich .sonstigerUnternehmer = .nein ∧
     abbedingungArt4Zulaessig .abs5_elektronischeMitteilung .verbraucher = .nein ∧
     abbedingungArt4Zulaessig .abs5_elektronischeMitteilung .kleinstunternehmen = .ja := by
+  decide
+
+/-- Beweist für **Art. 4 Abs. 1** (`kartenTransparenzVerstossArt4Abs1Bis4Und7`) am exakten
+    Rundungsmittelpunkt `20_001 / 20_000` (`0,005 % = 0,5 bp`) bei sonst vollständig erfüllten
+    Pflichten:
+    * `.exakterProzentBruch 5 1_000` und `.exakterProzentBruch 1 200` akzeptieren den tatsächlichen
+      Prozentwert `0,005 %` verlustfrei (`.nein`, kein Verstoß).
+    * Abweichende bzw. ungültige Brüche (`.exakterProzentBruch 0 1`, `1 100`, `1 0`) begründen
+      einen Verstoß (`.ja`).
+    * Unter der expliziten Modellannahme `.gerundetBasispunkte` (kaufmännische Rundung `half-up`)
+      liefern `0 / 1 / 2 bp` die Ergebnisse `.ja / .nein / .ja`.
+    * Dasselbe gilt bei äquivalenter Festgebühr (`1` Cent auf Referenzpreis `20_000` = `0,005 %`). -/
+theorem art4_kartenpruefung_exakter_prozentbruch_und_rundungsmittelpunkt :
+    let geltungPln : GeltungsAnfrageArt1 :=
+      { datum := 20260101
+      , zdlKategorie := .keinZdl
+      , zdlZahlerStaat := .mitgliedstaat .DE
+      , zdlEmpfaengerStaat := .mitgliedstaat .PL
+      , verarbeitungsArt := .elektronischVerarbeitet
+      , waehrung := .sonstigeEuLandeswaehrung .PL "PLN"
+      , rechnungsVerhaeltnis := .fuerZahlungsdienstnutzer
+      , beinhaltetWaehrungsumrechnung := true }
+    let basisHalberBp : KartenTransparenzAnfrageArt4 :=
+      { geltung := geltungPln
+      , akteur := .dccParteiAtmOderPos
+      , angebotsKurs := 20_001
+      , ezbKurs := 20_000
+      , zahlungsbetragFremdEinheiten := 1
+      , kursBezugsEinheit := 1
+      , festgebuehrUmrechnungCent := 0
+      , offengelegterAufschlag := .exakterProzentBruch 5 1_000
+      , vorAusloesungOffengelegt := true
+      , oeffentlichePlattformKonformAbs2 := none
+      , dccBeideBetraegeVorAusloesungAbs3 := true
+      , dccDeutlichAngezeigtAbs4 := some true
+      , dccWahlhinweisVorAusloesungAbs4 := true
+      , dccDauerhafterDatentraegerNachherAbs4 := true
+      , entgeltFuerInformationCent := 0
+      , neutralUndVerstaendlichAbs7 := some true }
+    let basisFestgebuehrHalberBp : KartenTransparenzAnfrageArt4 :=
+      { basisHalberBp with
+        angebotsKurs := 20_000
+        ezbKurs := 20_000
+        festgebuehrUmrechnungCent := 1 }
+    -- Exakte Prozentbrüche für 0,005 %:
+    kartenTransparenzVerstossArt4Abs1Bis4Und7 basisHalberBp = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .exakterProzentBruch 1 200 } = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .exakterProzentBruch 0 1 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .exakterProzentBruch 1 100 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .exakterProzentBruch 1 0 } = .ja ∧
+    -- Modellannahme kaufmännische Rundung (half-up) auf ganze Basispunkte:
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .gerundetBasispunkte 0 } = .ja ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .gerundetBasispunkte 1 } = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisHalberBp with offengelegterAufschlag := .gerundetBasispunkte 2 } = .ja ∧
+    -- Äquivalente Festgebühr (1 auf Referenzpreis 20_000 = 0,005 %):
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisFestgebuehrHalberBp with offengelegterAufschlag := .exakterProzentBruch 1 200 } = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisFestgebuehrHalberBp with offengelegterAufschlag := .gerundetBasispunkte 1 } = .nein ∧
+    kartenTransparenzVerstossArt4Abs1Bis4Und7
+      { basisFestgebuehrHalberBp with offengelegterAufschlag := .gerundetBasispunkte 0 } = .ja := by
   decide
 
 /-- Beweist zu **Art. 5, Art. 6, Art. 7 und Art. 14**:
