@@ -60,8 +60,10 @@ Modellierte Kernbestimmungen (Art. 1–4, 6, 8–13, 24–26, Anhang III):
    * Landstrom Seehäfen (`Art. 9`): Schiffe `> 5 000` BRZ, 3-Jahres-Durchschnitt `> 100` Container,
      `> 40` Ro-Ro-Fahrgast/HSC, `> 25` sonstige Fahrgastschiffe → `≥ 90 %` Anläufe bis `31. 12. 2029`
      (mit exakter 3-Jahres-Summenarithmetik, FuelEU-Maritime-Ausnahmen nach Abs. 2, Aufschub für
-     Inseln, Gebiete in äußerster Randlage sowie Ceuta und Melilla nach Abs. 3 und expliziter
-     `LesartArt9Abs1Seahaefen` wegen DE-Abweichung in UAbs. 1).
+     Inseln, Gebiete in äußerster Randlage sowie Ceuta und Melilla nach Abs. 3; `SprachfassungArt9`
+     trennt den programmatischen UAbs. 1 [DE: „Kernnetz“ vs. EN/FR: „TEN-T maritime ports“] von
+     den in allen Sprachfassungen einheitlich Kern- und Gesamtnetz erfassenden Zielvorgaben in
+     UAbs. 2 Buchst. a–c sowie der DE-Auslassung von „jedes Jahr“ in Buchst. c).
    * Binnenhäfen (`Art. 10`): mind. `1` Landstromanlage bis `31. 12. 2024` (Kernnetz) bzw.
      `31. 12. 2029` (Gesamtnetz).
    * Flughäfen (`Art. 12`): Stromversorgung stationärer Luftfahrzeuge bis `31. 12. 2024`
@@ -463,7 +465,12 @@ def zitat_erwg11_oeffentlich : Zitat := zitat "32023R1804" "ErwG 11"
 
 /-! ## Art. 1–2 & Anhang III: Zentrale Begriffsbestimmungen und Klassifikationen -/
 
-/-- TEN-V-Netzkategorie (`Art. 2 Nr. 67–68`). -/
+/-- TEN-V-Netzkategorie (`Art. 2 Nr. 67–68` AFIR i. V. m. `Art. 68 UAbs. 2` und
+    `Art. 10 Abs. 2 UAbs. 3–4 VO (EU) 2024/1679`):
+    Nach `Art. 10 Abs. 2 UAbs. 3–4 VO (EU) 2024/1679` (Ablösung der `VO (EU) Nr. 1315/2013`)
+    gelten Bezugnahmen der AFIR auf das „Kernnetz“ als Bezugnahmen auf das neue „Kernnetz“ und
+    Bezugnahmen auf das „Gesamtnetz“ als Bezugnahmen auf das „erweiterte Kernnetz“ und das
+    „Gesamtnetz“. -/
 inductive TenVNetz where
   | kernnetz
   | gesamtnetz
@@ -538,28 +545,32 @@ def klassifiziereAnhangIIIWS (lesart : LesartAnhangIII22kW) (ladeleistungW : Nat
     .schnellDreiphasig
 
 /-- **Art. 2 Nr. 3 Buchst. a & b:** Liegt eine Station „entlang des TEN-V-Straßennetzes“?
-    Elektrische Ladestationen: `≤ 3 000 m` (`3 km`) von der nächstgelegenen Ausfahrt;
-    Wasserstofftankstellen: `≤ 10 000 m` (`10 km`) von der nächstgelegenen Ausfahrt. -/
+    Erste Alternative: unmittelbar **im TEN-V-Straßennetz** gelegen (z. B. Autobahnraststätte
+    ohne Ausfahrtsabstand, `imTenVStrassennetz = true`);
+    zweite Alternative: innerhalb einer Fahrstrecke von `≤ 3 000 m` (`3 km`, elektrische
+    Ladestationen) bzw. `≤ 10 000 m` (`10 km`, Wasserstofftankstellen) von der nächstgelegenen
+    Ausfahrt einer TEN-V-Straße. -/
 inductive StationsArtTenV where
   | stromLadestation
   | wasserstoffTankstelle
 deriving DecidableEq, Repr
 
 def entlangTenVStrassennetz (art : StationsArtTenV) (netz : TenVNetz)
-    (fahrstreckeAbAusfahrtM : Nat) : Bool :=
+    (imTenVStrassennetz : Bool) (fahrstreckeAbAusfahrtM : Nat) : Bool :=
   match netz with
   | .ausserhalbTenV => false
   | .kernnetz | .gesamtnetz =>
-    match art with
-    | .stromLadestation => fahrstreckeAbAusfahrtM ≤ 3000
-    | .wasserstoffTankstelle => fahrstreckeAbAusfahrtM ≤ 10000
+    imTenVStrassennetz ||
+      match art with
+      | .stromLadestation => fahrstreckeAbAusfahrtM ≤ 3000
+      | .wasserstoffTankstelle => fahrstreckeAbAusfahrtM ≤ 10000
 
 /-- **Art. 2 Nr. 45 i. V. m. ErwG 11:** Sachverhalt zur öffentlichen Zugänglichkeit einer Infrastruktur. -/
 structure OeffentlicheZugaenglichkeitSachverhalt where
   aufOeffentlichemGrund : Bool
   allgemeinheitOderAllgemeineKundengruppeZugaenglich : Option Bool
   nurBegrenzterBestimmterPersonenkreis : Option Bool
-  carSharingDritteAusdruecklichZugelassen : Option Bool := some true
+  carSharingDritteAusdruecklichZugelassen : Option Bool := none
   istCarSharingStandort : Bool := false
 deriving DecidableEq, Repr
 
@@ -607,11 +618,17 @@ theorem istOeffentlichZugaenglichArt2Nr45_monoton
 def erforderlicheFlottenLadeleistungW (anzahlBEV anzahlPHEV : Nat) : Nat :=
   1300 * anzahlBEV + 800 * anzahlPHEV
 
-/-- **Art. 3 Abs. 1:** Ist das flottenbasierte Ladeleistungsziel erreicht (ab Ende 2024)? -/
+/-- **Art. 3 Abs. 1:** Gilt am Ende des jeweiligen Jahres bereits das flottenbasierte
+    Ladeleistungsziel („am Ende jedes Jahres ab 2024“)? -/
+def flottenZielArt3Abs1Pflichtig (jahr : Nat) : Bool :=
+  jahr ≥ 2024
+
+/-- **Art. 3 Abs. 1:** Ist das flottenbasierte Ladeleistungsziel erfüllt bzw. vor `2024` noch nicht
+    fällig? Vor `2024` besteht keine Jahresendpflicht (keine Pflichtverletzung → `.ja`). -/
 def flottenZielArt3Abs1Erfuellt (jahr : Nat) (anzahlBEV anzahlPHEV vorhandeneLeistungW : Nat) :
     Ergebnis :=
-  if jahr < 2024 then
-    .nein
+  if !flottenZielArt3Abs1Pflichtig jahr then
+    .ja
   else
     boolZuErgebnis (vorhandeneLeistungW ≥ erforderlicheFlottenLadeleistungW anzahlBEV anzahlPHEV)
 
@@ -696,7 +713,9 @@ def gesamtnetz50ProzentErfuelltArt3Abs5 (zaehlerAbgedeckteKmBis60Km nennerGesamt
     Bool :=
   nennerGesamtnetzKm > 0 ∧ 2 * zaehlerAbgedeckteKmBis60Km ≥ nennerGesamtnetzKm
 
-/-- **Art. 3 Abs. 7–9:** Sachverhalt für verkehrsarme Ausnahmen entlang des TEN-V-Netzes (Pkw/lNfz). -/
+/-- **Art. 3 Abs. 7–9:** Sachverhalt für verkehrsarme Ausnahmen entlang des TEN-V-Netzes (Pkw/lNfz).
+    Alle drei Ausnahmen sind fakultative Mitgliedstaats-Entscheidungen („können die Mitgliedstaaten“),
+    weshalb die jeweiligen Ausübungsfelder standardmäßig `none` (offen) sind. -/
 structure VerkehrsarmAusnahmeLeicht where
   durchschnittlicherTagesverkehrLNfz : Option Nat
   soziooekonomischNichtGerechtfertigt : Option Bool
@@ -704,6 +723,9 @@ structure VerkehrsarmAusnahmeLeicht where
   leichtZugaenglichUndAusgeschildert : Option Bool
   abstandAusgeschildert : Option Bool
   derKommissionGemeldet : Option Bool
+  mitgliedstaatMachtGebrauchAbs7 : Option Bool := none
+  mitgliedstaatMachtGebrauchAbs8 : Option Bool := none
+  mitgliedstaatMachtGebrauchAbs9 : Option Bool := none
 deriving DecidableEq, Repr
 
 def verkehrsarmLeichtInfoLe (a b : VerkehrsarmAusnahmeLeicht) : Prop :=
@@ -712,27 +734,37 @@ def verkehrsarmLeichtInfoLe (a b : VerkehrsarmAusnahmeLeicht) : Prop :=
   a.bedientNurEineFahrtrichtung = b.bedientNurEineFahrtrichtung ∧
   optionBoolInfoLe a.leichtZugaenglichUndAusgeschildert b.leichtZugaenglichUndAusgeschildert ∧
   optionBoolInfoLe a.abstandAusgeschildert b.abstandAusgeschildert ∧
-  optionBoolInfoLe a.derKommissionGemeldet b.derKommissionGemeldet
+  optionBoolInfoLe a.derKommissionGemeldet b.derKommissionGemeldet ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs7 b.mitgliedstaatMachtGebrauchAbs7 ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs8 b.mitgliedstaatMachtGebrauchAbs8 ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs9 b.mitgliedstaatMachtGebrauchAbs9
 
 /-- **Art. 3 Abs. 7:** Ein einziger Standort darf beide Fahrtrichtungen (mit Einfach-Anforderungen)
-    bedienen bei `< 8 500` Pkw/lNfz Tagesverkehr und fehlender sozioökonomischer Rechtfertigung. -/
+    bedienen, wenn der Mitgliedstaat von Abs. 7 Gebrauch macht, `< 8 500` Pkw/lNfz Tagesverkehr
+    vorliegen, der Aufbau sozioökonomisch nicht gerechtfertigt ist und leichte Zugänglichkeit sowie
+    Ausschilderung gesichert sind. -/
 def ausnahmeBeideRichtungenArt3Abs7 (s : VerkehrsarmAusnahmeLeicht) : Ergebnis :=
-  ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 8500)
-    (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
-      (optionBoolZuErgebnis s.leichtZugaenglichUndAusgeschildert))
+  ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs7)
+    (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 8500)
+      (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
+        (optionBoolZuErgebnis s.leichtZugaenglichUndAusgeschildert)))
 
-/-- **Art. 3 Abs. 8:** Bis zu `50 %` Reduktion der Gesamtladeleistung bei `< 8 500` Pkw/lNfz
-    Tagesverkehr, fehlender sozioökonomischer Rechtfertigung und Bedienung nur einer Fahrtrichtung. -/
+/-- **Art. 3 Abs. 8:** Bis zu `50 %` Reduktion der Gesamtladeleistung, wenn der Mitgliedstaat von
+    Abs. 8 Gebrauch macht, `< 8 500` Pkw/lNfz Tagesverkehr vorliegen, der Aufbau sozioökonomisch
+    nicht gerechtfertigt ist und der Standort nur eine Fahrtrichtung bedient. -/
 def ausnahmeLeistungsreduktion50Art3Abs8 (s : VerkehrsarmAusnahmeLeicht) : Ergebnis :=
-  ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 8500)
-    (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
-      (boolZuErgebnis s.bedientNurEineFahrtrichtung))
+  ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs8)
+    (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 8500)
+      (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
+        (boolZuErgebnis s.bedientNurEineFahrtrichtung)))
 
-/-- **Art. 3 Abs. 9:** Vergrößerung des Höchstabstands von `60 km` auf bis zu `100 km` bei
-    `< 3 000` Pkw/lNfz Tagesverkehr und angemessener Ausschilderung. -/
+/-- **Art. 3 Abs. 9:** Vergrößerung des Höchstabstands von `60 km` auf bis zu `100 km`, wenn der
+    Mitgliedstaat von Abs. 9 Gebrauch macht, `< 3 000` Pkw/lNfz Tagesverkehr vorliegen und der
+    Abstand angemessen ausgeschildert ist. -/
 def ausnahmeAbstand100KmArt3Abs9 (s : VerkehrsarmAusnahmeLeicht) : Ergebnis :=
-  ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 3000)
-    (optionBoolZuErgebnis s.abstandAusgeschildert)
+  ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs9)
+    (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrLNfz 3000)
+      (optionBoolZuErgebnis s.abstandAusgeschildert))
 
 /-- Lesarten zum **Fehlverweis in `Art. 3 Abs. 10` (DE, EN und FR übereinstimmend!)**:
     Der Text verweist auf eine Meldung nach **Absatz 7** (Beidrichtungs-Standort `< 8 500` Kfz/Tag),
@@ -790,30 +822,33 @@ def standortErfuelltArt3Abs4 (s : TenVLeichtStandortSachverhalt) : Ergebnis :=
 theorem ausnahmeBeideRichtungenArt3Abs7_monoton {a b : VerkehrsarmAusnahmeLeicht}
     (h : verkehrsarmLeichtInfoLe a b) :
     ergebnisInfoLe (ausnahmeBeideRichtungenArt3Abs7 a) (ausnahmeBeideRichtungenArt3Abs7 b) := by
-  rcases h with ⟨h1, h2, _, h4, _, _⟩
-  exact ergebnisUnd_monoton (optionNatLt_monoton h1)
-    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (optionBoolZuErgebnis_monoton h4))
+  rcases h with ⟨h1, h2, _, h4, _, _, h7, _, _⟩
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h7)
+    (ergebnisUnd_monoton (optionNatLt_monoton h1)
+      (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (optionBoolZuErgebnis_monoton h4)))
 
 theorem ausnahmeLeistungsreduktion50Art3Abs8_monoton {a b : VerkehrsarmAusnahmeLeicht}
     (h : verkehrsarmLeichtInfoLe a b) :
     ergebnisInfoLe (ausnahmeLeistungsreduktion50Art3Abs8 a)
       (ausnahmeLeistungsreduktion50Art3Abs8 b) := by
-  rcases h with ⟨h1, h2, h3, _, _, _⟩
+  rcases h with ⟨h1, h2, h3, _, _, _, _, h8, _⟩
   unfold ausnahmeLeistungsreduktion50Art3Abs8
   rw [h3]
-  exact ergebnisUnd_monoton (optionNatLt_monoton h1)
-    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (ergebnisInfoLe_refl _))
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h8)
+    (ergebnisUnd_monoton (optionNatLt_monoton h1)
+      (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (ergebnisInfoLe_refl _)))
 
 theorem ausnahmeAbstand100KmArt3Abs9_monoton {a b : VerkehrsarmAusnahmeLeicht}
     (h : verkehrsarmLeichtInfoLe a b) :
     ergebnisInfoLe (ausnahmeAbstand100KmArt3Abs9 a) (ausnahmeAbstand100KmArt3Abs9 b) := by
-  rcases h with ⟨h1, _, _, _, h5, _⟩
-  exact ergebnisUnd_monoton (optionNatLt_monoton h1) (optionBoolZuErgebnis_monoton h5)
+  rcases h with ⟨h1, _, _, _, h5, _, _, _, h9⟩
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h9)
+    (ergebnisUnd_monoton (optionNatLt_monoton h1) (optionBoolZuErgebnis_monoton h5))
 
 theorem abstandsFiktionArt3Abs10_monoton (l : LesartArt3Abs10Fehlverweis)
     {a b : VerkehrsarmAusnahmeLeicht} (h : verkehrsarmLeichtInfoLe a b) :
     ergebnisInfoLe (abstandsFiktionArt3Abs10 l a) (abstandsFiktionArt3Abs10 l b) := by
-  have h6 := h.2.2.2.2.2
+  have h6 := h.2.2.2.2.2.1
   cases l
   · exact ergebnisUnd_monoton (ausnahmeBeideRichtungenArt3Abs7_monoton h)
       (optionBoolZuErgebnis_monoton h6)
@@ -864,12 +899,26 @@ def sollAnzahl350kWSchwer : TenVSchwerStufe → Nat
   | .kern2030 => 2
   | .gesamt2030 => 1
 
-def maxAbstandSchwerKm : TenVSchwerStufe → Nat
-  | .netz2025_15p => 120   -- Art. 4 Abs. 2 Buchst. b Zählerkappung
-  | .kern2027_50p => 120
-  | .gesamt2027_50p => 120
-  | .kern2030 => 60        -- Art. 4 Abs. 1 Buchst. c
-  | .gesamt2030 => 100     -- Art. 4 Abs. 1 Buchst. d
+/-- **Art. 4 Abs. 1 Buchst. c–d:** Verbindliche Höchstentfernung zwischen Ladestandorten für
+    schwere Nutzfahrzeuge (`60 km` Kernnetz 2030, `100 km` Gesamtnetz 2030).
+    Für die Stufen 2025 (`15 %`) und 2027 (`50 %`) normiert `Art. 4 Abs. 1 Buchst. a–b` **keine**
+    individuelle Standort-Höchstentfernung (`none`); die `120 km`-Grenze ist vielmehr eine
+    Zähler-Obergrenze für die Netzlängenberechnung (`Art. 4 Abs. 2 Buchst. b`). -/
+def maxAbstandSchwerKm : TenVSchwerStufe → Option Nat
+  | .netz2025_15p => none
+  | .kern2027_50p => none
+  | .gesamt2027_50p => none
+  | .kern2030 => some 60        -- Art. 4 Abs. 1 Buchst. c
+  | .gesamt2030 => some 100     -- Art. 4 Abs. 1 Buchst. d
+
+/-- **Art. 4 Abs. 2 Buchst. b:** Zähler-Obergrenze (`120 km`) für die `15 %`- und `50 %`-Netzabdeckung:
+    Abschnitte zwischen zwei konformen Ladestandorten mit mehr als `120 km` Abstand bleiben bei
+    der Zählerberechnung unberücksichtigt (ohne dass der einzelne Standort dadurch unkonform wird). -/
+def zaehlerAbstandsKappungArt4Abs2Km : Nat := 120
+
+/-- **Art. 4 Abs. 2 Buchst. b:** Anrechenbare Abschnittslänge im Zähler (`0`, falls `abstandKm > 120`). -/
+def anrechenbareAbschnittsLaengeArt4Abs2Km (abstandKm : Nat) : Nat :=
+  if abstandKm ≤ zaehlerAbstandsKappungArt4Abs2Km then abstandKm else 0
 
 /-- **Art. 4 Abs. 1 Buchst. a–b i. V. m. Abs. 2:** Exakte Prüfung der `15 %`- (2025) bzw.
     `50 %`-Netzlängenabdeckung (2027) für schwere Nutzfahrzeuge. -/
@@ -897,7 +946,8 @@ def staedtischerKnotenSchwerErfuellt (ist2030 : Bool)
     gesamtLeistungAusMind150KWStationenKW ≥ 900
 
 /-- **Art. 4 Abs. 4–8:** Ausnahmesachverhalt für schwere Nutzfahrzeuge (verkehrsarme Straßen +
-    Zypern-Sonderausnahme). -/
+    Zypern-Sonderausnahme). Sämtliche mitgliedstaatlichen Kann-Ausnahmen (`Abs. 5–6`) sowie die
+    Zypern-Kommissionsgenehmigung (`Abs. 8`) sind standardmäßig `none` (offen). -/
 structure AusnahmeSchwerArt4 where
   durchschnittlicherTagesverkehrSNfz : Option Nat
   soziooekonomischNichtGerechtfertigt : Option Bool
@@ -906,7 +956,9 @@ structure AusnahmeSchwerArt4 where
   abstandAusgeschildert : Option Bool
   derKommissionGemeldet : Option Bool
   mitgliedstaat : Mitgliedstaat
-  kommissionsGenehmigungZypernAktiv : Option Bool := some false
+  mitgliedstaatMachtGebrauchAbs5 : Option Bool := none
+  mitgliedstaatMachtGebrauchAbs6 : Option Bool := none
+  kommissionsGenehmigungZypernAktiv : Option Bool := none
 deriving DecidableEq, Repr
 
 def ausnahmeSchwerInfoLe (a b : AusnahmeSchwerArt4) : Prop :=
@@ -917,18 +969,25 @@ def ausnahmeSchwerInfoLe (a b : AusnahmeSchwerArt4) : Prop :=
   optionBoolInfoLe a.abstandAusgeschildert b.abstandAusgeschildert ∧
   optionBoolInfoLe a.derKommissionGemeldet b.derKommissionGemeldet ∧
   a.mitgliedstaat = b.mitgliedstaat ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs5 b.mitgliedstaatMachtGebrauchAbs5 ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs6 b.mitgliedstaatMachtGebrauchAbs6 ∧
   optionBoolInfoLe a.kommissionsGenehmigungZypernAktiv b.kommissionsGenehmigungZypernAktiv
 
-/-- **Art. 4 Abs. 5:** Bis zu `50 %` Leistungsreduktion bei `< 2 000` sNfz/Tag und Einrichtungsbetrieb. -/
+/-- **Art. 4 Abs. 5:** Bis zu `50 %` Leistungsreduktion, wenn der Mitgliedstaat von Abs. 5 Gebrauch
+    macht, `< 2 000` sNfz/Tag vorliegen, der Aufbau sozioökonomisch nicht gerechtfertigt ist und
+    Einrichtungsbetrieb erfolgt. -/
 def ausnahmeLeistungsreduktion50Art4Abs5 (s : AusnahmeSchwerArt4) : Ergebnis :=
-  ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 2000)
-    (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
-      (boolZuErgebnis s.bedientNurEineFahrtrichtung))
+  ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs5)
+    (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 2000)
+      (ergebnisUnd (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
+        (boolZuErgebnis s.bedientNurEineFahrtrichtung)))
 
-/-- **Art. 4 Abs. 6:** Abstand bis `100 km` im TEN-V-Kernnetz bei `< 800` sNfz/Tag und Ausschilderung. -/
+/-- **Art. 4 Abs. 6:** Abstand bis `100 km` im TEN-V-Kernnetz, wenn der Mitgliedstaat von Abs. 6
+    Gebrauch macht, `< 800` sNfz/Tag vorliegen und der Abstand angemessen ausgeschildert ist. -/
 def ausnahmeAbstand100KmArt4Abs6 (s : AusnahmeSchwerArt4) : Ergebnis :=
-  ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 800)
-    (optionBoolZuErgebnis s.abstandAusgeschildert)
+  ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs6)
+    (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 800)
+      (optionBoolZuErgebnis s.abstandAusgeschildert))
 
 /-- **Art. 4 Abs. 7:** Korrekte Erfüllungsfiktion bei Meldung der Abs.-6-Ausnahme! -/
 def abstandsFiktionArt4Abs7 (s : AusnahmeSchwerArt4) : Ergebnis :=
@@ -941,18 +1000,22 @@ def zypernAusnahmeAktivArt4Abs8 (s : AusnahmeSchwerArt4) : Ergebnis :=
   else
     .nein
 
-/-- **Art. 4 Abs. 1, 5, 6, 8:** Standortprüfung für schwere Nutzfahrzeuge. -/
+/-- **Art. 4 Abs. 1, 5, 6, 8:** Standortprüfung für schwere Nutzfahrzeuge.
+    Für die Stufen 2025/2027 gilt keine individuelle Standort-Abstandsgrenze (120 km ist nur die
+    Zähler-Obergrenze in `Art. 4 Abs. 2 Buchst. b`, vgl. `anrechenbareAbschnittsLaengeArt4Abs2Km`). -/
 def standortErfuelltArt4Abs1 (stufe : TenVSchwerStufe) (abstandKm gesamtLeistungKW anzahl350kW : Nat)
     (ausnahme : AusnahmeSchwerArt4) : Ergebnis :=
   let sollKW := sollStandortLeistungSchwerKW stufe
   let sollPunkte := sollAnzahl350kWSchwer stufe
-  let maxKm := maxAbstandSchwerKm stufe
   let punkteOk := boolZuErgebnis (anzahl350kW ≥ sollPunkte)
   let abstandOk :=
-    if abstandKm ≤ maxKm then .ja
-    else if stufe = .kern2030 ∧ abstandKm ≤ 100 then
-      ergebnisOder (ausnahmeAbstand100KmArt4Abs6 ausnahme) (zypernAusnahmeAktivArt4Abs8 ausnahme)
-    else .nein
+    match maxAbstandSchwerKm stufe with
+    | none => .ja
+    | some maxKm =>
+      if abstandKm ≤ maxKm then .ja
+      else if stufe = .kern2030 ∧ abstandKm ≤ 100 then
+        ergebnisOder (ausnahmeAbstand100KmArt4Abs6 ausnahme) (zypernAusnahmeAktivArt4Abs8 ausnahme)
+      else .nein
   let leistungOk :=
     if gesamtLeistungKW ≥ sollKW then .ja
     else
@@ -966,17 +1029,19 @@ theorem ausnahmeLeistungsreduktion50Art4Abs5_monoton {a b : AusnahmeSchwerArt4}
     (h : ausnahmeSchwerInfoLe a b) :
     ergebnisInfoLe (ausnahmeLeistungsreduktion50Art4Abs5 a)
       (ausnahmeLeistungsreduktion50Art4Abs5 b) := by
-  rcases h with ⟨h1, h2, h3, _, _, _, _, _⟩
+  rcases h with ⟨h1, h2, h3, _, _, _, _, h8, _, _⟩
   unfold ausnahmeLeistungsreduktion50Art4Abs5
   rw [h3]
-  exact ergebnisUnd_monoton (optionNatLt_monoton h1)
-    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (ergebnisInfoLe_refl _))
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h8)
+    (ergebnisUnd_monoton (optionNatLt_monoton h1)
+      (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h2) (ergebnisInfoLe_refl _)))
 
 theorem ausnahmeAbstand100KmArt4Abs6_monoton {a b : AusnahmeSchwerArt4}
     (h : ausnahmeSchwerInfoLe a b) :
     ergebnisInfoLe (ausnahmeAbstand100KmArt4Abs6 a) (ausnahmeAbstand100KmArt4Abs6 b) := by
-  rcases h with ⟨h1, _, _, _, h5, _, _, _⟩
-  exact ergebnisUnd_monoton (optionNatLt_monoton h1) (optionBoolZuErgebnis_monoton h5)
+  rcases h with ⟨h1, _, _, _, h5, _, _, _, h9, _⟩
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h9)
+    (ergebnisUnd_monoton (optionNatLt_monoton h1) (optionBoolZuErgebnis_monoton h5))
 
 theorem abstandsFiktionArt4Abs7_monoton {a b : AusnahmeSchwerArt4}
     (h : ausnahmeSchwerInfoLe a b) :
@@ -987,11 +1052,11 @@ theorem abstandsFiktionArt4Abs7_monoton {a b : AusnahmeSchwerArt4}
 theorem zypernAusnahmeAktivArt4Abs8_monoton {a b : AusnahmeSchwerArt4}
     (h : ausnahmeSchwerInfoLe a b) :
     ergebnisInfoLe (zypernAusnahmeAktivArt4Abs8 a) (zypernAusnahmeAktivArt4Abs8 b) := by
-  rcases h with ⟨_, _, _, _, _, _, h7, h8⟩
+  rcases h with ⟨_, _, _, _, _, _, h7, _, _, h10⟩
   unfold zypernAusnahmeAktivArt4Abs8
   rw [h7]
   split
-  · exact optionBoolZuErgebnis_monoton h8
+  · exact optionBoolZuErgebnis_monoton h10
   · exact ergebnisInfoLe_refl _
 
 theorem standortErfuelltArt4Abs1_monoton (stufe : TenVSchwerStufe)
@@ -1002,12 +1067,16 @@ theorem standortErfuelltArt4Abs1_monoton (stufe : TenVSchwerStufe)
   unfold standortErfuelltArt4Abs1
   apply ergebnisUnd_monoton (ergebnisInfoLe_refl _)
   apply ergebnisUnd_monoton
-  · split
-    · exact ergebnisInfoLe_refl _
-    · split
-      · exact ergebnisOder_monoton (ausnahmeAbstand100KmArt4Abs6_monoton h)
-          (zypernAusnahmeAktivArt4Abs8_monoton h)
+  · cases maxAbstandSchwerKm stufe with
+    | none => exact ergebnisInfoLe_refl _
+    | some maxKm =>
+      dsimp only
+      split
       · exact ergebnisInfoLe_refl _
+      · split
+        · exact ergebnisOder_monoton (ausnahmeAbstand100KmArt4Abs6_monoton h)
+            (zypernAusnahmeAktivArt4Abs8_monoton h)
+        · exact ergebnisInfoLe_refl _
   · split
     · exact ergebnisInfoLe_refl _
     · apply ergebnisOder_monoton
@@ -1018,7 +1087,10 @@ theorem standortErfuelltArt4Abs1_monoton (stufe : TenVSchwerStufe)
 
 /-! ## Art. 6 & 8: Wasserstofftankstellen und Flüssigmethan-Übergang -/
 
-/-- Sachverhalt einer öffentlich zugänglichen Wasserstofftankstelle im TEN-V-Kernnetz (`Art. 6`). -/
+/-- Sachverhalt einer öffentlich zugänglichen Wasserstofftankstelle im TEN-V-Kernnetz (`Art. 6`).
+    Die fakultativen Mitgliedstaats-Ausnahmen nach `Abs. 4` (50 %-Reduktion) und `Abs. 5`
+    (Beschluss zur Nichtanwendung in äußerster Randlage/kleinen Inselnetzen samt Begründung
+    gegenüber der Kommission) sind standardmäßig `none` (offen). -/
 structure WasserstoffStationArt6 where
   abstandKernnetzKm : Nat
   kapazitaetKgProTag : Nat -- 1 t/Tag = 1 000 kg/Tag
@@ -1026,8 +1098,11 @@ structure WasserstoffStationArt6 where
   ausgelegtFuerLeichtUndSchwer : Bool -- Art. 6 Abs. 3
   durchschnittlicherTagesverkehrSNfz : Option Nat
   soziooekonomischNichtGerechtfertigt : Option Bool
+  mitgliedstaatMachtGebrauchAbs4 : Option Bool := none
   gebietAeussersteRandlageOderKleineInsel : Bool := false
-  kostenUnverhaeltnismaessigArt6Abs5 : Option Bool := some false
+  kostenUnverhaeltnismaessigArt6Abs5 : Option Bool := none
+  mitgliedstaatBeschliesstAusnahmeAbs5 : Option Bool := none
+  entscheidungGegenueberKommissionBegruendetAbs5 : Option Bool := none
 deriving DecidableEq, Repr
 
 def wasserstoffStationInfoLe (a b : WasserstoffStationArt6) : Prop :=
@@ -1037,21 +1112,29 @@ def wasserstoffStationInfoLe (a b : WasserstoffStationArt6) : Prop :=
   a.ausgelegtFuerLeichtUndSchwer = b.ausgelegtFuerLeichtUndSchwer ∧
   optionInfoLe a.durchschnittlicherTagesverkehrSNfz b.durchschnittlicherTagesverkehrSNfz ∧
   optionBoolInfoLe a.soziooekonomischNichtGerechtfertigt b.soziooekonomischNichtGerechtfertigt ∧
+  optionBoolInfoLe a.mitgliedstaatMachtGebrauchAbs4 b.mitgliedstaatMachtGebrauchAbs4 ∧
   a.gebietAeussersteRandlageOderKleineInsel = b.gebietAeussersteRandlageOderKleineInsel ∧
-  optionBoolInfoLe a.kostenUnverhaeltnismaessigArt6Abs5 b.kostenUnverhaeltnismaessigArt6Abs5
+  optionBoolInfoLe a.kostenUnverhaeltnismaessigArt6Abs5 b.kostenUnverhaeltnismaessigArt6Abs5 ∧
+  optionBoolInfoLe a.mitgliedstaatBeschliesstAusnahmeAbs5 b.mitgliedstaatBeschliesstAusnahmeAbs5 ∧
+  optionBoolInfoLe a.entscheidungGegenueberKommissionBegruendetAbs5
+    b.entscheidungGegenueberKommissionBegruendetAbs5
 
 /-- **Art. 6 Abs. 5:** Befreiung für Gebiete in äußerster Randlage (`Art. 349 AEUV`) oder kleine
-    Verbund- bzw. isolierte Inselnetze nach `RL (EU) 2019/944` bei unverhältnismäßigen Kosten. -/
+    Verbund- bzw. isolierte Inselnetze nach `RL (EU) 2019/944` bei unverhältnismäßigen Kosten,
+    vorausgesetzt der Mitgliedstaat beschließt die Nichtanwendung und begründet seine Entscheidung
+    gegenüber der Kommission. -/
 def wasserstoffAusnahmeRandlageArt6Abs5 (s : WasserstoffStationArt6) : Ergebnis :=
   if s.gebietAeussersteRandlageOderKleineInsel then
-    optionBoolZuErgebnis s.kostenUnverhaeltnismaessigArt6Abs5
+    ergebnisUnd (optionBoolZuErgebnis s.kostenUnverhaeltnismaessigArt6Abs5)
+      (ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatBeschliesstAusnahmeAbs5)
+        (optionBoolZuErgebnis s.entscheidungGegenueberKommissionBegruendetAbs5))
   else
     .nein
 
 /-- **Art. 6 Abs. 1, 3, 4, 5:** Prüft die Anforderungen an Wasserstofftankstellen bis `31. 12. 2030`:
-    `≤ 200 km`, `≥ 1 000 kg/Tag` (bzw. `≥ 500 kg/Tag` unter Abs.-4-Ausnahme bei `< 2 000` sNfz/Tag),
-    `≥ 700 bar`-Zapfsäule und Auslegung für leichte und schwere Nutzfahrzeuge (`Abs. 3`), sofern
-    keine Abs.-5-Befreiung greift. -/
+    `≤ 200 km`, `≥ 1 000 kg/Tag` (bzw. `≥ 500 kg/Tag` unter Abs.-4-Ausnahme bei `< 2 000` sNfz/Tag
+    und Ausübung durch den Mitgliedstaat), `≥ 700 bar`-Zapfsäule und Auslegung für leichte und
+    schwere Nutzfahrzeuge (`Abs. 3`), sofern keine Abs.-5-Befreiung greift. -/
 def wasserstoffStationErfuelltArt6 (s : WasserstoffStationArt6) : Ergebnis :=
   let befreitAbs5 := wasserstoffAusnahmeRandlageArt6Abs5 s
   let basisOk :=
@@ -1059,26 +1142,30 @@ def wasserstoffStationErfuelltArt6 (s : WasserstoffStationArt6) : Ergebnis :=
   let kapazitaetOk :=
     if s.kapazitaetKgProTag ≥ 1000 then .ja
     else if s.kapazitaetKgProTag ≥ 500 then
-      ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 2000)
-        (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt)
+      ergebnisUnd (optionBoolZuErgebnis s.mitgliedstaatMachtGebrauchAbs4)
+        (ergebnisUnd (optionNatLt s.durchschnittlicherTagesverkehrSNfz 2000)
+          (optionBoolZuErgebnis s.soziooekonomischNichtGerechtfertigt))
     else .nein
   ergebnisOder befreitAbs5 (ergebnisUnd basisOk kapazitaetOk)
 
 theorem wasserstoffStationErfuelltArt6_monoton {a b : WasserstoffStationArt6}
     (h : wasserstoffStationInfoLe a b) :
     ergebnisInfoLe (wasserstoffStationErfuelltArt6 a) (wasserstoffStationErfuelltArt6 b) := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
   unfold wasserstoffStationErfuelltArt6 wasserstoffAusnahmeRandlageArt6Abs5
-  rw [h1, h2, h3, h4, h7]
+  rw [h1, h2, h3, h4, h8]
   apply ergebnisOder_monoton
   · split
-    · exact optionBoolZuErgebnis_monoton h8
+    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h9)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h10)
+          (optionBoolZuErgebnis_monoton h11))
     · exact ergebnisInfoLe_refl _
   · apply ergebnisUnd_monoton (ergebnisInfoLe_refl _)
     split
     · exact ergebnisInfoLe_refl _
     · split
-      · exact ergebnisUnd_monoton (optionNatLt_monoton h5) (optionBoolZuErgebnis_monoton h6)
+      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h7)
+          (ergebnisUnd_monoton (optionNatLt_monoton h5) (optionBoolZuErgebnis_monoton h6))
       · exact ergebnisInfoLe_refl _
 
 /-- **Art. 8:** Übergangsziel Flüssigmethan (LNG/Flüssigbiogas/synthetisches Flüssigmethan) entlang
@@ -1126,16 +1213,35 @@ def dreijahresSummenSchwelleArt9 : SeeschiffKategorieArt9 → Nat
   | .roroOderHsc => 120      -- > 40 im 3-Jahres-Durchschnitt
   | .sonstigesFahrgast => 75 -- > 25 im 3-Jahres-Durchschnitt
 
-/-- Lesarten zur **DE-Sprachdivergenz in `Art. 9 Abs. 1 UAbs. 1`**:
-    DE nennt in UAbs. 1 nur „Seehäfen des TEN-V-Kernnetzes“, während EN („TEN-T maritime ports“),
-    FR („ports maritimes du RTE-T“) und die verbindlichen Zielvorgaben in UAbs. 2 Buchst. a–c
-    ausdrücklich **Kern- und Gesamtnetz** erfassen. -/
-inductive LesartArt9Abs1Seahaefen where
-  | wortlautDeUAbs1NurKernnetz
-  | systematischEnFrKernUndGesamtnetz
+/-- **Sprachfassungen zu `Art. 9 Abs. 1` (Textbefund `B2`, keine materielle Divergenz in UAbs. 2):**
+    * In **UAbs. 1** (programmatischer Obersatz) nennt die DE-Fassung nur „Seehäfen des
+      TEN-V-Kernnetzes“, während EN („TEN-T maritime ports“) und FR („ports maritimes du RTE-T“)
+      das gesamte TEN-V-Netz ansprechen.
+    * In den verbindlichen Zielvorgaben des **UAbs. 2 Buchst. a–c** erfassen jedoch **alle**
+      Sprachfassungen (auch DE: `zitat_art9_1_a`) ausdrücklich „Seehäfen des TEN-V-Kernnetzes
+      und Seehäfen des TEN-V-Gesamtnetzes“. Keine Sprachfassung befreit Gesamtnetz-Seehäfen!
+    * Zudem fehlt in der DE-Fassung von **UAbs. 2 Buchst. c** das Wort „jedes Jahr“ (EN:
+      *each year*, FR: *chaque année*), das in Buchst. a und b enthalten ist (Befund `B2`). -/
+inductive SprachfassungArt9 where
+  | deutsch
+  | englischFranzoesisch
 deriving DecidableEq, Repr
 
-/-- Sachverhalt eines Seehafens für die Landstrompflicht ab `31. 12. 2029` (`Art. 9`). -/
+/-- Programmatischer Obersatz `Art. 9 Abs. 1 UAbs. 1`: Nimmt der Wortlaut des UAbs. 1 ausdrücklich
+    auch Gesamtnetz-Seehäfen in Bezug? (DE verengt auf „Kernnetz“, EN/FR nennen das gesamte TEN-V;
+    aufgefangen durch UAbs. 2 Buchst. a–c). -/
+def art9UAbs1ErwaehntGesamtnetz : SprachfassungArt9 → Bool
+  | .deutsch => false
+  | .englischFranzoesisch => true
+
+/-- Textbefund `Art. 9 Abs. 1 UAbs. 2 Buchst. c`: Enthält der Wortlaut von Buchst. c den Zusatz
+    „jedes Jahr“ (*each year* / *chaque année*)? (In DE ausgelassen, in EN/FR vorhanden). -/
+def art9UAbs2BuchstCEnthaeltJedesJahr : SprachfassungArt9 → Bool
+  | .deutsch => false
+  | .englischFranzoesisch => true
+
+/-- Sachverhalt eines Seehafens für die Landstrompflicht ab `31. 12. 2029` (`Art. 9`).
+    Die Sachverhaltsfelder zu Insel- und Randlagenanschluss (`Abs. 3`) sind standardmäßig `none` (offen). -/
 structure SeehafenLandstromSachverhaltArt9 where
   netz : TenVNetz
   kategorie : SeeschiffKategorieArt9
@@ -1146,8 +1252,8 @@ structure SeehafenLandstromSachverhaltArt9 where
   anrechenbareAnlaeufe3Jahre : Nat
   /-- Insel / Gebiet in äußerster Randlage (`Art. 349 AEUV`) / Ceuta & Melilla (`Art. 9 Abs. 3`). -/
   inselOderRandlageOderCeutaMelilla : Bool := false
-  direktAnFestlandOderNachbarnetz : Option Bool := some true
-  ausreichendNichtfossileVorOrtKapazitaet : Option Bool := some false
+  direktAnFestlandOderNachbarnetz : Option Bool := none
+  ausreichendNichtfossileVorOrtKapazitaet : Option Bool := none
 deriving DecidableEq, Repr
 
 def seehafenInfoLe (a b : SeehafenLandstromSachverhaltArt9) : Prop :=
@@ -1158,16 +1264,15 @@ def seehafenInfoLe (a b : SeehafenLandstromSachverhaltArt9) : Prop :=
   optionBoolInfoLe a.ausreichendNichtfossileVorOrtKapazitaet
     b.ausreichendNichtfossileVorOrtKapazitaet
 
-/-- **Art. 9 Abs. 1–3:** Besteht die `≥ 90 %`-Landstrom-Ausstattungspflicht bis `31. 12. 2029`? -/
-def seehafenLandstromPflichtArt9 (lesart : LesartArt9Abs1Seahaefen)
+/-- **Art. 9 Abs. 1 UAbs. 2 Buchst. a–c, Abs. 2–3:** Besteht die `≥ 90 %`-Landstrom-Ausstattungspflicht
+    bis `31. 12. 2029`? Nach dem übereinstimmenden Wortlaut von UAbs. 2 Buchst. a–c sind sowohl
+    Kern- als auch Gesamtnetz-Seehäfen in DE, EN und FR gleichermaßen pflichtig. -/
+def seehafenLandstromPflichtArt9 (fassung : SprachfassungArt9)
     (s : SeehafenLandstromSachverhaltArt9) : Ergebnis :=
+  let _ := fassung
   let netzErfasst :=
     match s.netz with
-    | .kernnetz => true
-    | .gesamtnetz =>
-      match lesart with
-      | .wortlautDeUAbs1NurKernnetz => false
-      | .systematischEnFrKernUndGesamtnetz => true
+    | .kernnetz | .gesamtnetz => true
     | .ausserhalbTenV => false
   if !netzErfasst then .nein
   else if s.schiffBrz ≤ 5000 then .nein
@@ -1177,14 +1282,22 @@ def seehafenLandstromPflichtArt9 (lesart : LesartArt9Abs1Seahaefen)
     ergebnisOder (optionBoolZuErgebnis s.direktAnFestlandOderNachbarnetz)
       (optionBoolZuErgebnis s.ausreichendNichtfossileVorOrtKapazitaet)
 
-theorem seehafenLandstromPflichtArt9_monoton (l : LesartArt9Abs1Seahaefen)
+/-- **Einheitlichkeit von DE und EN/FR in `Art. 9 Abs. 1 UAbs. 2`:** Trotz der redaktionellen
+    Abweichung im programmatischen UAbs. 1 gelangen DE und EN/FR für jeden Seehafen (einschließlich
+    TEN-V-Gesamtnetz) zu demselben materiellen Ergebnis. -/
+theorem seehafenLandstromPflichtArt9_de_en_fr_gleich (s : SeehafenLandstromSachverhaltArt9) :
+    seehafenLandstromPflichtArt9 .deutsch s =
+    seehafenLandstromPflichtArt9 .englischFranzoesisch s :=
+  rfl
+
+theorem seehafenLandstromPflichtArt9_monoton (f : SprachfassungArt9)
     {a b : SeehafenLandstromSachverhaltArt9} (h : seehafenInfoLe a b) :
-    ergebnisInfoLe (seehafenLandstromPflichtArt9 l a) (seehafenLandstromPflichtArt9 l b) := by
+    ergebnisInfoLe (seehafenLandstromPflichtArt9 f a) (seehafenLandstromPflichtArt9 f b) := by
   rcases h with ⟨h1, h2, h3, h4, h5, h6, h7⟩
   unfold seehafenLandstromPflichtArt9
   rw [h1, h2, h3, h4, h5]
   dsimp only
-  cases b.netz <;> cases l <;> simp [ergebnisInfoLe_refl] <;>
+  cases b.netz <;> simp [ergebnisInfoLe_refl] <;>
   · repeat (split <;> try exact ergebnisInfoLe_refl _)
     exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton h6)
       (optionBoolZuErgebnis_monoton h7)
@@ -1193,20 +1306,28 @@ theorem seehafenLandstromPflichtArt9_monoton (l : LesartArt9Abs1Seahaefen)
 def seehafen90ProzentQuoteErfuellt (landstromVersorgteAnlaeufe gesamtAnlaeufe : Nat) : Bool :=
   gesamtAnlaeufe > 0 ∧ 10 * landstromVersorgteAnlaeufe ≥ 9 * gesamtAnlaeufe
 
-/-- **Art. 10:** Landstrompflicht in Binnenhäfen (mind. `1` Anlage bis `31. 12. 2024` im Kernnetz
-    bzw. bis `31. 12. 2029` im Gesamtnetz). -/
+/-- **Art. 10:** Landstromfrist in Binnenhäfen (mind. `1` Anlage bis `31. 12. 2024` im Kernnetz
+    bzw. bis `31. 12. 2029` im Gesamtnetz; außerhalb des TEN-V keine Frist). -/
 def binnenhafenLandstromFristArt10 : TenVNetz → Option DatumZahl
   | .kernnetz => some stichtagEnde2024
   | .gesamtnetz => some stichtagEnde2029
   | .ausserhalbTenV => none
 
+/-- **Art. 10:** Ist die Landstrom-Ausstattungspflicht für den Binnenhafen am Stichtag bereits
+    fällig? (Außerhalb des TEN-V oder vor Ablauf der jeweiligen Frist `false`). -/
+def binnenhafenLandstromPflichtFaelligArt10 (netz : TenVNetz) (datum : DatumZahl) : Bool :=
+  match binnenhafenLandstromFristArt10 netz with
+  | none => false
+  | some frist => datum ≥ frist
+
+/-- **Art. 10:** Ist der Binnenhafen am Stichtag hinsichtlich der Landstrompflicht konform?
+    Außerhalb des TEN-V besteht keine Pflicht (`.ja`), und vor Ablauf der Frist (`31. 12. 2024`
+    Kernnetz bzw. `31. 12. 2029` Gesamtnetz) liegt keine Pflichtverletzung vor (`.ja`). Ab Fristende
+    ist mindestens eine Landstromanlage erforderlich. -/
 def binnenhafenLandstromErfuelltArt10 (netz : TenVNetz) (datum : DatumZahl)
     (anzahlLandstromAnlagen : Nat) : Ergebnis :=
-  match binnenhafenLandstromFristArt10 netz with
-  | none => .nein
-  | some frist =>
-    if datum < frist then .nein
-    else boolZuErgebnis (anzahlLandstromAnlagen ≥ 1)
+  if !binnenhafenLandstromPflichtFaelligArt10 netz datum then .ja
+  else boolZuErgebnis (anzahlLandstromAnlagen ≥ 1)
 
 /-- Positionstyp auf einem Flughafen nach `Art. 2 Nr. 5–6` und `Art. 12`. -/
 inductive FlughafenPositionArt12 where
@@ -1217,7 +1338,8 @@ inductive FlughafenPositionArt12 where
   | allgemeineLuftfahrtStand (maxStartgewichtKg : Nat) -- Ausgenommen bei < 5 700 kg (Art. 12 Abs. 3)
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Stromversorgung stationärer Luftfahrzeuge (`Art. 12`). -/
+/-- Sachverhalt zur Stromversorgung stationärer Luftfahrzeuge (`Art. 12`).
+    Die mitgliedstaatliche Kann-Befreiung nach `Abs. 2` ist standardmäßig `none` (offen). -/
 structure FlughafenStromSachverhaltArt12 where
   netz : TenVNetz
   position : FlughafenPositionArt12
@@ -1225,7 +1347,7 @@ structure FlughafenStromSachverhaltArt12 where
   /-- Gesamtzahl gewerblicher Flugbewegungen in den letzten 3 Jahren (`< 30 000` entspricht
       `< 10 000` im 3-Jahres-Durchschnitt nach `Art. 12 Abs. 2`). -/
   gewerblicheFlugbewegungen3Jahre : Nat
-  mitgliedstaatBefreitVorfeldArt12Abs2 : Option Bool := some false
+  mitgliedstaatBefreitVorfeldArt12Abs2 : Option Bool := none
 deriving DecidableEq, Repr
 
 def flughafenInfoLe (a b : FlughafenStromSachverhaltArt12) : Prop :=
@@ -1304,20 +1426,43 @@ theorem anhangIII_de_luecke_bei_22kW :
     klassifiziereAnhangIIIWS .wortlautDeLueckeBei22kW 22001 = .schnellDreiphasig := by
   decide
 
-/-- **Beidseitige Entfernungs-Grenze `Art. 2 Nr. 3` (`3 km` Strom vs. `10 km` Wasserstoff).** -/
+/-- **Beidseitige Entfernungs-Grenze `Art. 2 Nr. 3` („im TEN-V-Straßennetz“ sowie `3 km` Strom vs.
+    `10 km` Wasserstoff ab Ausfahrt):** Auch eine unmittelbar im TEN-V-Straßennetz gelegene
+    Raststätte (z. B. `20 km` vor der nächsten Ausfahrt) liegt entlang des TEN-V-Straßennetzes. -/
 theorem art2_nr3_entlang_tenv_grenzen :
-    entlangTenVStrassennetz .stromLadestation .kernnetz 3000 = true ∧
-    entlangTenVStrassennetz .stromLadestation .kernnetz 3001 = false ∧
-    entlangTenVStrassennetz .wasserstoffTankstelle .kernnetz 10000 = true ∧
-    entlangTenVStrassennetz .wasserstoffTankstelle .kernnetz 10001 = false := by
+    entlangTenVStrassennetz .stromLadestation .kernnetz true 20000 = true ∧
+    entlangTenVStrassennetz .wasserstoffTankstelle .gesamtnetz true 20000 = true ∧
+    entlangTenVStrassennetz .stromLadestation .ausserhalbTenV true 0 = false ∧
+    entlangTenVStrassennetz .stromLadestation .kernnetz false 3000 = true ∧
+    entlangTenVStrassennetz .stromLadestation .kernnetz false 3001 = false ∧
+    entlangTenVStrassennetz .wasserstoffTankstelle .kernnetz false 10000 = true ∧
+    entlangTenVStrassennetz .wasserstoffTankstelle .kernnetz false 10001 = false := by
   decide
 
-/-- **Flotten-Arithmetik `Art. 3 Abs. 1` (exakt `1 300 W/BEV + 800 W/PHEV`):**
-    100 BEV + 50 PHEV benötigen exakt `170 000 W` (`170 kW`); `169 999 W` verfehlt das Ziel. -/
+/-- **Öffentliche Zugänglichkeit `Art. 2 Nr. 45` i. V. m. `ErwG 11` (Car-Sharing-Offenheit):**
+    Ohne Angabe zum ausdrücklichen Drittzugang (`none`) bleibt ein Car-Sharing-Standort `.offen`. -/
+theorem art2_nr45_carsharing_offen_und_grenzen :
+    let cs : OeffentlicheZugaenglichkeitSachverhalt :=
+      { aufOeffentlichemGrund := false
+        allgemeinheitOderAllgemeineKundengruppeZugaenglich := some true
+        nurBegrenzterBestimmterPersonenkreis := some false
+        istCarSharingStandort := true }
+    istOeffentlichZugaenglichArt2Nr45 cs = .offen ∧
+    istOeffentlichZugaenglichArt2Nr45 { cs with carSharingDritteAusdruecklichZugelassen := some true } = .ja ∧
+    istOeffentlichZugaenglichArt2Nr45 { cs with carSharingDritteAusdruecklichZugelassen := some false } = .nein := by
+  decide
+
+/-- **Flotten-Arithmetik `Art. 3 Abs. 1` (exakt `1 300 W/BEV + 800 W/PHEV`, fällig ab `2024`):**
+    100 BEV + 50 PHEV benötigen exakt `170 000 W` (`170 kW`); `169 999 W` verfehlt das Ziel ab 2024.
+    Vor `2024` (z. B. `2023`) besteht noch keine Jahresendpflicht (`flottenZielArt3Abs1Pflichtig = false`,
+    daher keine Pflichtverletzung → `.ja`). -/
 theorem art3_abs1_flotten_grenze :
+    flottenZielArt3Abs1Pflichtig 2023 = false ∧
+    flottenZielArt3Abs1Pflichtig 2024 = true ∧
     flottenZielArt3Abs1Erfuellt 2024 100 50 170000 = .ja ∧
     flottenZielArt3Abs1Erfuellt 2024 100 50 169999 = .nein ∧
-    flottenZielArt3Abs1Erfuellt 2023 100 50 170000 = .nein := by
+    flottenZielArt3Abs1Erfuellt 2023 100 50 0 = .ja ∧
+    flottenZielArt3Abs1Erfuellt 2023 100 50 170000 = .ja := by
   decide
 
 /-- **Beidseitige `15 %`-Anteilsschwelle `Art. 3 Abs. 2`:** Bei `1 000` Fahrzeugen reichen exakt
@@ -1329,9 +1474,10 @@ theorem art3_abs2_15prozent_grenze :
   decide
 
 /-- **Divergenz-Theorem zum Fehlverweis in `Art. 3 Abs. 10` (Absatz 7 statt Absatz 9):**
-    Auf einem TEN-V-Abschnitt mit `5 000` Pkw/lNfz Tagesverkehr (`3 000 ≤ 5 000 < 8 500`) löst die
-    wörtliche Lesart (Absatz 7) die Abstandsfiktion aus (`.ja`), obwohl die `100 km`-Abstandsausnahme
-    des Absatzes 9 (`< 3 000`) gar nicht erfüllt ist (`.nein` unter teleologischer Lesart)! -/
+    Auf einem TEN-V-Abschnitt mit `5 000` Pkw/lNfz Tagesverkehr (`3 000 ≤ 5 000 < 8 500`), auf
+    dem der Mitgliedstaat von Abs. 7 Gebrauch gemacht hat, löst die wörtliche Lesart (Absatz 7)
+    die Abstandsfiktion aus (`.ja`), obwohl die `100 km`-Abstandsausnahme des Absatzes 9
+    (`< 3 000`) gar nicht erfüllt ist (`.nein` unter teleologischer Lesart)! -/
 theorem art3_abs10_fehlverweis_divergenz_5000_kfz :
     let fall : VerkehrsarmAusnahmeLeicht :=
       { durchschnittlicherTagesverkehrLNfz := some 5000
@@ -1339,12 +1485,18 @@ theorem art3_abs10_fehlverweis_divergenz_5000_kfz :
         bedientNurEineFahrtrichtung := false
         leichtZugaenglichUndAusgeschildert := some true
         abstandAusgeschildert := some true
-        derKommissionGemeldet := some true }
+        derKommissionGemeldet := some true
+        mitgliedstaatMachtGebrauchAbs7 := some true
+        mitgliedstaatMachtGebrauchAbs9 := some true }
     abstandsFiktionArt3Abs10 .wortlautAbsatz7 fall = .ja ∧
-    abstandsFiktionArt3Abs10 .teleologischAbsatz9 fall = .nein := by
+    abstandsFiktionArt3Abs10 .teleologischAbsatz9 fall = .nein ∧
+    abstandsFiktionArt3Abs10 .wortlautAbsatz7 { fall with mitgliedstaatMachtGebrauchAbs7 := none } = .offen ∧
+    abstandsFiktionArt3Abs10 .wortlautAbsatz7 { fall with mitgliedstaatMachtGebrauchAbs7 := some false } = .nein := by
   decide
 
-/-- **Beidseitige Grenzen `Art. 3 Abs. 8–9` (`< 8 500` vs. `< 3 000` Kfz/Tag, `50 %`-Reduktion).** -/
+/-- **Beidseitige Grenzen & Kann-Entscheidung `Art. 3 Abs. 8–9` (`< 8 500` vs. `< 3 000` Kfz/Tag,
+    `50 %`-Reduktion):** Ohne mitgliedstaatliche Ausübung (`none` → `.offen`, `some false` → `.nein`)
+    greift keine der fakultativen Ausnahmen automatisch! -/
 theorem art3_abs8_9_schwellen_grenzen :
     let f8499 : VerkehrsarmAusnahmeLeicht :=
       { durchschnittlicherTagesverkehrLNfz := some 8499
@@ -1352,19 +1504,27 @@ theorem art3_abs8_9_schwellen_grenzen :
         bedientNurEineFahrtrichtung := true
         leichtZugaenglichUndAusgeschildert := some true
         abstandAusgeschildert := some true
-        derKommissionGemeldet := some true }
+        derKommissionGemeldet := some true
+        mitgliedstaatMachtGebrauchAbs8 := some true
+        mitgliedstaatMachtGebrauchAbs9 := some true }
     let f8500 : VerkehrsarmAusnahmeLeicht := { f8499 with durchschnittlicherTagesverkehrLNfz := some 8500 }
     let f2999 : VerkehrsarmAusnahmeLeicht := { f8499 with durchschnittlicherTagesverkehrLNfz := some 2999 }
     let f3000 : VerkehrsarmAusnahmeLeicht := { f8499 with durchschnittlicherTagesverkehrLNfz := some 3000 }
     ausnahmeLeistungsreduktion50Art3Abs8 f8499 = .ja ∧
     ausnahmeLeistungsreduktion50Art3Abs8 f8500 = .nein ∧
+    ausnahmeLeistungsreduktion50Art3Abs8 { f8499 with mitgliedstaatMachtGebrauchAbs8 := none } = .offen ∧
+    ausnahmeLeistungsreduktion50Art3Abs8 { f8499 with mitgliedstaatMachtGebrauchAbs8 := some false } = .nein ∧
     ausnahmeAbstand100KmArt3Abs9 f2999 = .ja ∧
-    ausnahmeAbstand100KmArt3Abs9 f3000 = .nein := by
+    ausnahmeAbstand100KmArt3Abs9 f3000 = .nein ∧
+    ausnahmeAbstand100KmArt3Abs9 { f2999 with mitgliedstaatMachtGebrauchAbs9 := none } = .offen ∧
+    ausnahmeAbstand100KmArt3Abs9 { f2999 with mitgliedstaatMachtGebrauchAbs9 := some false } = .nein := by
   decide
 
-/-- **Beidseitige Grenzen `Art. 4 Abs. 1, 2, 5, 6, 8` (schwere Nutzfahrzeuge & Zypern):**
-    `3 600 kW` Kernnetz 2030, `1 800 kW` (50 %) bei `< 2 000` sNfz/Tag, `100 km` bei `< 800` sNfz/Tag,
-    und Zypern-Sonderausnahme nur für `.CY`. -/
+/-- **Beidseitige Grenzen `Art. 4 Abs. 1, 2, 5, 6, 8` (schwere Nutzfahrzeuge, 120-km-Zählerkappung
+    & Zypern):** `3 600 kW` Kernnetz 2030, `1 800 kW` (50 %) bei `< 2 000` sNfz/Tag und Ausübung
+    durch Mitgliedstaat, `100 km` bei `< 800` sNfz/Tag und Ausübung, `120 km` als Zählerkappung
+    nach Abs. 2 Buchst. b (keine Standort-Grenze für 2025/2027), und Zypern-Ausnahme nur für `.CY`
+    mit expliziter Kommissionsgenehmigung (`none` → `.offen`). -/
 theorem art4_schwer_schwellen_und_zypern :
     let normal : AusnahmeSchwerArt4 :=
       { durchschnittlicherTagesverkehrSNfz := some 2500
@@ -1374,19 +1534,34 @@ theorem art4_schwer_schwellen_und_zypern :
         abstandAusgeschildert := some true
         derKommissionGemeldet := some false
         mitgliedstaat := .DE
+        mitgliedstaatMachtGebrauchAbs5 := some false
+        mitgliedstaatMachtGebrauchAbs6 := some false
         kommissionsGenehmigungZypernAktiv := some true }
     let verkehrsarm : AusnahmeSchwerArt4 :=
       { normal with
         durchschnittlicherTagesverkehrSNfz := some 799
-        soziooekonomischNichtGerechtfertigt := some true }
+        soziooekonomischNichtGerechtfertigt := some true
+        mitgliedstaatMachtGebrauchAbs5 := some true
+        mitgliedstaatMachtGebrauchAbs6 := some true }
+    let verkehrsarmOhneWahl : AusnahmeSchwerArt4 :=
+      { verkehrsarm with
+        mitgliedstaatMachtGebrauchAbs5 := none
+        mitgliedstaatMachtGebrauchAbs6 := none }
     let zypern : AusnahmeSchwerArt4 :=
       { normal with mitgliedstaat := .CY, kommissionsGenehmigungZypernAktiv := some true }
+    let zypernOffen : AusnahmeSchwerArt4 :=
+      { normal with mitgliedstaat := .CY, kommissionsGenehmigungZypernAktiv := none }
     standortErfuelltArt4Abs1 .kern2030 60 3600 2 normal = .ja ∧
     standortErfuelltArt4Abs1 .kern2030 61 3600 2 normal = .nein ∧
     standortErfuelltArt4Abs1 .kern2030 60 3599 2 normal = .nein ∧
     standortErfuelltArt4Abs1 .kern2030 100 1800 2 verkehrsarm = .ja ∧
+    standortErfuelltArt4Abs1 .kern2030 100 1800 2 verkehrsarmOhneWahl = .offen ∧
     standortErfuelltArt4Abs1 .kern2030 100 1799 2 verkehrsarm = .nein ∧
+    standortErfuelltArt4Abs1 .netz2025_15p 130 1400 1 normal = .ja ∧
+    anrechenbareAbschnittsLaengeArt4Abs2Km 120 = 120 ∧
+    anrechenbareAbschnittsLaengeArt4Abs2Km 121 = 0 ∧
     zypernAusnahmeAktivArt4Abs8 zypern = .ja ∧
+    zypernAusnahmeAktivArt4Abs8 zypernOffen = .offen ∧
     zypernAusnahmeAktivArt4Abs8 normal = .nein ∧
     schwerNetzAnteilErfuelltArt4Abs2 false 150 1000 = true ∧
     schwerNetzAnteilErfuelltArt4Abs2 false 149 1000 = false := by
@@ -1404,7 +1579,9 @@ theorem art4_parkplatz_und_knoten_grenzen :
     staedtischerKnotenSchwerErfuellt true 1799 = false := by
   decide
 
-/-- **Beidseitige Grenzen `Art. 6` (Wasserstoff: `200 km`, `1 000 kg/Tag`, `500 kg/Tag` bei `< 2 000`).** -/
+/-- **Beidseitige Grenzen & Kann-Ausnahmen `Art. 6` (Wasserstoff: `200 km`, `1 000 kg/Tag`,
+    `500 kg/Tag` bei `< 2 000` mit Abs.-4-Wahl, Abs.-5-Randlage nur mit Beschluss + Begründung
+    gegenüber Kommission; `none` → `.offen`).** -/
 theorem art6_wasserstoff_grenzen :
     let h2Std : WasserstoffStationArt6 :=
       { abstandKernnetzKm := 200
@@ -1412,44 +1589,78 @@ theorem art6_wasserstoff_grenzen :
         hat700BarZapfsaeule := true
         ausgelegtFuerLeichtUndSchwer := true
         durchschnittlicherTagesverkehrSNfz := some 2000
-        soziooekonomischNichtGerechtfertigt := some true }
+        soziooekonomischNichtGerechtfertigt := some true
+        mitgliedstaatMachtGebrauchAbs4 := some true
+        kostenUnverhaeltnismaessigArt6Abs5 := some false }
     let h2Red : WasserstoffStationArt6 :=
       { h2Std with kapazitaetKgProTag := 500, durchschnittlicherTagesverkehrSNfz := some 1999 }
+    let h2RandlageOffen : WasserstoffStationArt6 :=
+      { h2Std with
+        abstandKernnetzKm := 900, kapazitaetKgProTag := 0
+        gebietAeussersteRandlageOderKleineInsel := true
+        kostenUnverhaeltnismaessigArt6Abs5 := some true
+        mitgliedstaatBeschliesstAusnahmeAbs5 := none
+        entscheidungGegenueberKommissionBegruendetAbs5 := none }
     wasserstoffStationErfuelltArt6 h2Std = .ja ∧
     wasserstoffStationErfuelltArt6 { h2Std with abstandKernnetzKm := 201 } = .nein ∧
     wasserstoffStationErfuelltArt6 { h2Std with kapazitaetKgProTag := 999 } = .nein ∧
     wasserstoffStationErfuelltArt6 h2Red = .ja ∧
-    wasserstoffStationErfuelltArt6 { h2Red with kapazitaetKgProTag := 499 } = .nein := by
+    wasserstoffStationErfuelltArt6 { h2Red with mitgliedstaatMachtGebrauchAbs4 := none } = .offen ∧
+    wasserstoffStationErfuelltArt6 { h2Red with mitgliedstaatMachtGebrauchAbs4 := some false } = .nein ∧
+    wasserstoffStationErfuelltArt6 { h2Red with kapazitaetKgProTag := 499 } = .nein ∧
+    wasserstoffStationErfuelltArt6 h2RandlageOffen = .offen ∧
+    wasserstoffStationErfuelltArt6
+      { h2RandlageOffen with
+        mitgliedstaatBeschliesstAusnahmeAbs5 := some true
+        entscheidungGegenueberKommissionBegruendetAbs5 := some false } = .nein ∧
+    wasserstoffStationErfuelltArt6
+      { h2RandlageOffen with
+        mitgliedstaatBeschliesstAusnahmeAbs5 := some true
+        entscheidungGegenueberKommissionBegruendetAbs5 := some true } = .ja := by
   decide
 
-/-- **Beidseitige Grenzen & DE-Sprachdivergenz `Art. 9` (Seehäfen: `> 5 000` BRZ, `> 100 / > 40 / > 25`
-    Anläufe im 3-Jahres-Durchschnitt, `≥ 90 %`, Kern- vs. Gesamtnetz).** -/
-theorem art9_seehaefen_grenzen_und_de_divergenz :
+/-- **Beidseitige Grenzen & Einheitlichkeit von DE/EN/FR in `Art. 9` (Seehäfen: `> 5 000` BRZ,
+    `> 100 / > 40 / > 25` Anläufe im 3-Jahres-Durchschnitt, `≥ 90 %`, Kern- & Gesamtnetz,
+    Insel-Offenheit nach Abs. 3):**
+    Sowohl DE als auch EN/FR erfassen nach UAbs. 2 Buchst. a–c Gesamtnetz-Seehäfen (`.ja`);
+    die redaktionellen DE-Abweichungen beschränken sich auf den programmatischen UAbs. 1 sowie
+    die Auslassung von „jedes Jahr“ in Buchst. c (`B2`). -/
+theorem art9_seehaefen_grenzen_und_uabs2_einheit :
     let gesamtContainer : SeehafenLandstromSachverhaltArt9 :=
       { netz := .gesamtnetz
         kategorie := .container
         schiffBrz := 5001
         anrechenbareAnlaeufe3Jahre := 301 }
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz gesamtContainer = .ja ∧
-    seehafenLandstromPflichtArt9 .wortlautDeUAbs1NurKernnetz gesamtContainer = .nein ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    let inselOffen : SeehafenLandstromSachverhaltArt9 :=
+      { gesamtContainer with inselOderRandlageOderCeutaMelilla := true }
+    seehafenLandstromPflichtArt9 .deutsch gesamtContainer = .ja ∧
+    seehafenLandstromPflichtArt9 .englischFranzoesisch gesamtContainer = .ja ∧
+    art9UAbs1ErwaehntGesamtnetz .deutsch = false ∧
+    art9UAbs1ErwaehntGesamtnetz .englischFranzoesisch = true ∧
+    art9UAbs2BuchstCEnthaeltJedesJahr .deutsch = false ∧
+    art9UAbs2BuchstCEnthaeltJedesJahr .englischFranzoesisch = true ∧
+    seehafenLandstromPflichtArt9 .deutsch inselOffen = .offen ∧
+    seehafenLandstromPflichtArt9 .deutsch
+      { inselOffen with direktAnFestlandOderNachbarnetz := some true } = .ja ∧
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with schiffBrz := 5000 } = .nein ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with anrechenbareAnlaeufe3Jahre := 300 } = .nein ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with kategorie := .roroOderHsc, anrechenbareAnlaeufe3Jahre := 121 } = .ja ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with kategorie := .roroOderHsc, anrechenbareAnlaeufe3Jahre := 120 } = .nein ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with kategorie := .sonstigesFahrgast, anrechenbareAnlaeufe3Jahre := 76 } = .ja ∧
-    seehafenLandstromPflichtArt9 .systematischEnFrKernUndGesamtnetz
+    seehafenLandstromPflichtArt9 .deutsch
       { gesamtContainer with kategorie := .sonstigesFahrgast, anrechenbareAnlaeufe3Jahre := 75 } = .nein ∧
     seehafen90ProzentQuoteErfuellt 90 100 = true ∧
     seehafen90ProzentQuoteErfuellt 89 100 = false := by
   decide
 
-/-- **Beidseitige Grenzen `Art. 10 & Art. 12` (Binnenhäfen & Flughäfen: `< 10 000` Bewegungen nur für
-    Vorfeld, `< 5,7 t` allgemeine Luftfahrt, `1. 1. 2030` nichtfossile Herkunft).** -/
+/-- **Beidseitige Grenzen `Art. 10 & Art. 12` (Binnenhäfen & Flughäfen: Fälligkeit vor/ab Frist,
+    `< 10 000` Bewegungen nur für Vorfeld mit `none` → `.offen`, `< 5,7 t` allgemeine Luftfahrt,
+    `1. 1. 2030` nichtfossile Herkunft).** -/
 theorem art10_und_art12_grenzen :
     let kleinFlughafenVorfeld : FlughafenStromSachverhaltArt12 :=
       { netz := .gesamtnetz
@@ -1459,8 +1670,16 @@ theorem art10_und_art12_grenzen :
         mitgliedstaatBefreitVorfeldArt12Abs2 := some true }
     let kleinFlughafenBruecke : FlughafenStromSachverhaltArt12 :=
       { kleinFlughafenVorfeld with position := .flugsteigMitFluggastbruecke }
+    binnenhafenLandstromPflichtFaelligArt10 .kernnetz 20241230 = false ∧
+    binnenhafenLandstromPflichtFaelligArt10 .kernnetz 20241231 = true ∧
+    binnenhafenLandstromPflichtFaelligArt10 .ausserhalbTenV 20300101 = false ∧
+    binnenhafenLandstromErfuelltArt10 .kernnetz 20241230 3 = .ja ∧
+    binnenhafenLandstromErfuelltArt10 .gesamtnetz 20291230 5 = .ja ∧
+    binnenhafenLandstromErfuelltArt10 .ausserhalbTenV 20300101 0 = .ja ∧
     binnenhafenLandstromErfuelltArt10 .kernnetz 20241231 1 = .ja ∧
     binnenhafenLandstromErfuelltArt10 .kernnetz 20241231 0 = .nein ∧
+    binnenhafenLandstromErfuelltArt10 .gesamtnetz 20291231 0 = .nein ∧
+    flughafenStrompflichtArt12 { kleinFlughafenVorfeld with mitgliedstaatBefreitVorfeldArt12Abs2 := none } = .offen ∧
     flughafenStrompflichtArt12 kleinFlughafenVorfeld = .nein ∧
     flughafenStrompflichtArt12 { kleinFlughafenVorfeld with gewerblicheFlugbewegungen3Jahre := 30000 } = .ja ∧
     flughafenStrompflichtArt12 kleinFlughafenBruecke = .ja ∧

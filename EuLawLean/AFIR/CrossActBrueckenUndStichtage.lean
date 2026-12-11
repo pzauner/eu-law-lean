@@ -39,7 +39,11 @@ Rechtsakte und Fassungen:
   `02019L1937-20241230`), `VO (EU) 2016/679` (DSGVO, `02016R0679-20160504`).
 
 Modellierte fünf Live-Cross-Act-Brücken (mit direkten Funktionsaufrufen in alle Nachbarpakete
-und vollständiger Kleene-Informationsmonotonie):
+sowie kernelbewiesener Kleene-Informationsmonotonie für die AFIR- und Brücken-Kernkomponenten
+— Brücke 1: AFIR-Ad-hoc, AFIR-Preis/Diskriminierung & PSD2-SCA; Brücke 2: AFIR-Preistransparenz
+& alle drei Verbandsklage-Komponenten; Brücke 3: AFIR-Art.-20-Konformität; Brücke 4:
+CER-Einstufung; Brücke 5: objektiver Hinweisgeber-Anwendungsbereich —, während direkt
+durchgereichte Nachbarpaket-Prüfungen ihre Monotonie in den jeweiligen Paketen beweisen):
 1. **Brücke 1 (AFIR Art. 5 Abs. 1–5 × PSD2, SEPA, Geoblocking):**
    * Live-Aufruf von `adHocZahlungKonformArt5Abs1`, `preisUndDiskriminierungKonformArt5`,
      `Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1`, `SEPA.ibanDiskriminierungVerbotenArt9`,
@@ -55,8 +59,8 @@ und vollständiger Kleene-Informationsmonotonie):
    * Textgeprüfte **Anhang-I-Lücke der Verbandsklagen-RL (`02020L1828-20260802`)**: Weder die
      AFIR noch die Vorgänger-RL `2014/94/EU` stehen in Anhang I (`anwendungsbereichEroeffnetArt2`
      = `.nein` für isolierte AFIR-Verstöße). Zugleich greift bei fehlender Ad-hoc-Preisangabe
-     vor Sitzungsbeginn die **Auffangwirkung über UGP-RL `Art. 7 Abs. 4` (Anhang I Nr. 20)** und
-     bei QR-Code-Fernabsatz über **VRRL `Art. 6 / Art. 8 Abs. 2` (Anhang I Nr. 36)** — selbst
+     vor Sitzungsbeginn die **Auffangwirkung über UGP-RL `Art. 7 Abs. 4` (Anhang I Nr. (14))** und
+     bei QR-Code-Fernabsatz über **VRRL `Art. 6 / Art. 8 Abs. 2` (Anhang I Nr. (37))** — selbst
      für vor dem `13. 4. 2024` errichtete `≥ 50 kW`-Schnelllader!
 3. **Brücke 3 (AFIR Art. 20 × Data Act, Open Data, DGA):**
    * Live-Aufruf von `datenBereitstellungKonformArt20`, `DataAct.kapitelIIIZeitlichAnwendbar`,
@@ -65,10 +69,12 @@ und vollständiger Kleene-Informationsmonotonie):
    * Beweist doppelt, dass die AFIR-Datenbereitstellung (`Art. 20 Abs. 2–4`) **kostenfrei**
      bleibt: Zum einen schließt `Data Act Art. 50 UAbs. 4` Kapitel III für Unionsrecht aus, das
      vor dem `12. 9. 2025` in Kraft trat (AFIR: `12. 10. 2023`; DelVO 2025/645 & 2025/671:
-     `8. 7. 2025`), zum anderen setzt `Art. 9 Abs. 6 Data Act` (`sonderrechtObergrenze = some 0`)
-     den AFIR-Entgeltausschluss durch (`LesartDataActVsAfirArt20`). Private CPOs fallen nicht
-     unter DGA Kapitel II (`Art. 3 Abs. 1`), während nationale Zugangspunkte mit `Open Data Art. 5 Abs. 5`
-     harmonieren.
+     `8. 7. 2025`), zum anderen zeigt eine ausdrücklich als kontrafaktische Sonde gekennzeichnete
+     Hilfserwägung (`KontrafaktischeSondeDataActArt9`, unterstelltes `kapitelIIIGilt := true`),
+     dass selbst bei fiktiver Anwendbarkeit von Kapitel III `Art. 9 Abs. 6 Data Act`
+     (`sonderrechtObergrenze = some 0`) den AFIR-Entgeltausschluss durchsetzt. Private CPOs fallen
+     nicht unter DGA Kapitel II (`Art. 3 Abs. 1`), während nationale Zugangspunkte mit `Open Data
+     Art. 5 Abs. 5` harmonieren.
 4. **Brücke 4 (AFIR Art. 3–5, 9, 12 × Batterien-VO, CER-RL, NIS-2-RL):**
    * Live-Aufruf von `Batterien.co2ErklaerungPflichtArt7Abs1`, `Batterien.batteriepassPflichtArt77Abs1`,
      `CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6`, `NIS2.klassifiziereEinrichtung`,
@@ -158,6 +164,38 @@ def pruefeAfirZahlungBinnenmarktBruecke
     psd2SurchargingZulaessig := EuLawLean.PSD2.surchargingZulaessigArt62 surchargingAnfrage
     psd2ScaPflichtig := EuLawLean.PSD2.scaPflichtigArt97 scaVorgang rtsAusnahme }
 
+/-- Kleene-Informationsmonotonie von Brücke 1 für die AFIR-Komponenten (`Art. 5 Abs. 1, 3, 5`)
+    und die PSD2-SCA-Ausnahme (`Art. 97 PSD2`). -/
+theorem pruefeAfirZahlungBinnenmarktBruecke_monoton
+    {z₁ z₂ : AdHocZahlungSachverhaltArt5} (hz : adHocZahlungInfoLe z₁ z₂)
+    {p₁ p₂ : PreisDiskriminierungSachverhaltArt5} (hp : preisDiskriminierungInfoLe p₁ p₂)
+    (geo : EuLawLean.Geoblocking.ZahlungsAnfrageArt5)
+    (sepa : EuLawLean.SEPA.IbanDiskriminierungAnfrageArt9)
+    (sur : EuLawLean.PSD2.SurchargingAnfrageArt62)
+    (sca : EuLawLean.PSD2.ScaVorgangsArtArt97)
+    {r₁ r₂ : Option Bool} (hr : optionBoolInfoLe r₁ r₂) :
+    ergebnisInfoLe
+      (pruefeAfirZahlungBinnenmarktBruecke z₁ p₁ geo sepa sur sca r₁).afirAdHocTerminalKonform
+      (pruefeAfirZahlungBinnenmarktBruecke z₂ p₂ geo sepa sur sca r₂).afirAdHocTerminalKonform ∧
+    ergebnisInfoLe
+      (pruefeAfirZahlungBinnenmarktBruecke z₁ p₁ geo sepa sur sca r₁).afirPreisNichtdiskriminierungKonform
+      (pruefeAfirZahlungBinnenmarktBruecke z₂ p₂ geo sepa sur sca r₂).afirPreisNichtdiskriminierungKonform ∧
+    ergebnisInfoLe
+      (pruefeAfirZahlungBinnenmarktBruecke z₁ p₁ geo sepa sur sca r₁).psd2ScaPflichtig
+      (pruefeAfirZahlungBinnenmarktBruecke z₂ p₂ geo sepa sur sca r₂).psd2ScaPflichtig := by
+  refine ⟨adHocZahlungKonformArt5Abs1_monoton hz,
+    preisUndDiskriminierungKonformArt5_monoton hp, ?_⟩
+  unfold pruefeAfirZahlungBinnenmarktBruecke EuLawLean.PSD2.scaPflichtigArt97
+  cases sca <;> dsimp only
+  all_goals
+    cases r₁ with
+    | none =>
+      first | exact ergebnisInfoLe_refl _ | trivial
+    | some b₁ =>
+      cases r₂ with
+      | none => exact False.elim hr
+      | some b₂ => cases hr; exact ergebnisInfoLe_refl _
+
 /-! ## Brücke 2 — AFIR Art. 5 Abs. 3–6 × Verbraucherrechte-RL, UGP-RL und Verbandsklagen-RL -/
 
 /-- **Textgeprüfte Einordnung der AFIR in Anhang I der Verbandsklagen-RL (`02020L1828-20260802`):**
@@ -220,33 +258,83 @@ def pruefeAfirVerbraucherrechtBruecke
     verbandsklageAuffangUeberUgpAnhangI := klageUgp
     verbandsklageAuffangUeberVrrlAnhangI := klageVrrl }
 
+/-- Kleene-Informationsmonotonie von Brücke 2 für `Art. 5 Abs. 4` AFIR sowie alle drei
+    Verbandsklage-Prüfkomponenten (`Art. 2` RL (EU) 2020/1828). -/
+theorem pruefeAfirVerbraucherrechtBruecke_monoton
+    (stichtag : DatumZahl)
+    {p₁ p₂ : PreisTransparenzSachverhaltArt5Abs4} (hp : preisTransparenzInfoLe p₁ p₂)
+    (istFernabsatzQrCode : Bool)
+    (ugpLage : EuLawLean.UGP.AufforderungZumKaufLageArt7Abs4)
+    {v₁ v₂ k₁ k₂ : Option Bool} (hv : optionBoolInfoLe v₁ v₂) (hk : optionBoolInfoLe k₁ k₂) :
+    ergebnisInfoLe
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₁ istFernabsatzQrCode ugpLage v₁ k₁).afirPreistransparenzArt5Abs4
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₂ istFernabsatzQrCode ugpLage v₂ k₂).afirPreistransparenzArt5Abs4 ∧
+    ergebnisInfoLe
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₁ istFernabsatzQrCode ugpLage v₁ k₁).verbandsklageIsoliertAfirArt2
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₂ istFernabsatzQrCode ugpLage v₂ k₂).verbandsklageIsoliertAfirArt2 ∧
+    ergebnisInfoLe
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₁ istFernabsatzQrCode ugpLage v₁ k₁).verbandsklageAuffangUeberUgpAnhangI
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₂ istFernabsatzQrCode ugpLage v₂ k₂).verbandsklageAuffangUeberUgpAnhangI ∧
+    ergebnisInfoLe
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₁ istFernabsatzQrCode ugpLage v₁ k₁).verbandsklageAuffangUeberVrrlAnhangI
+      (pruefeAfirVerbraucherrechtBruecke stichtag p₂ istFernabsatzQrCode ugpLage v₂ k₂).verbandsklageAuffangUeberVrrlAnhangI := by
+  have hvk : ∀ b : Bool,
+      ergebnisInfoLe
+        (EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2
+          { verstossDurchUnternehmer := v₁, normInAnhangI := b
+            kollektivinteressenVerbraucherBetroffenOderBedroht := k₁
+            zeitstatus := .fortdauernd, nationaleAusdehnungErwG18 := false })
+        (EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2
+          { verstossDurchUnternehmer := v₂, normInAnhangI := b
+            kollektivinteressenVerbraucherBetroffenOderBedroht := k₂
+            zeitstatus := .fortdauernd, nationaleAusdehnungErwG18 := false }) := by
+    intro b
+    unfold EuLawLean.Verbandsklagen.anwendungsbereichEroeffnetArt2
+    cases b
+    · exact ergebnisInfoLe_refl _
+    · rcases v₁ with _ | (_ | _) <;> rcases v₂ with _ | (_ | _) <;>
+        rcases k₁ with _ | (_ | _) <;> rcases k₂ with _ | (_ | _) <;>
+        simp_all [optionBoolInfoLe, ergebnisInfoLe,
+          EuLawLean.Verbandsklagen.ergebnisUnd, EuLawLean.Verbandsklagen.optionBoolZuErgebnis]
+  refine ⟨preisTransparenzKonformArt5Abs4_monoton hp,
+    hvk afirInVerbandsklagenAnhangI,
+    hvk (EuLawLean.Verbandsklagen.vonAnhangIErfasst stichtag .ugp_2005_29),
+    hvk (EuLawLean.Verbandsklagen.vonAnhangIErfasst stichtag .verbraucherrechte_2011_83)⟩
+
 /-! ## Brücke 3 — AFIR Art. 20 × Data Act, Open-Data-RL und DGA -/
 
-/-- Lesarten zum Verhältnis zwischen `AFIR Art. 20 Abs. 2` („kostenfrei verfügbar“) und
-    `Data Act Art. 9` (FRAND-Gegenleistung bei B2B-Datenbereitstellung). -/
-inductive LesartDataActVsAfirArt20 where
-  /-- `AFIR Art. 20` geht als kostenfreies Spezialrecht vor (`Data Act Art. 9 Abs. 6`: Obergrenze `0`). -/
-  | lexSpecialisAfirKostenfrei
-  /-- Kumulative Betrachtung unter Data Act Art. 9 ohne Spezialrechts-Kappung (für andere B2B-Daten). -/
-  | kumulativOhneSpezialKappung
+/-- **Kontrafaktische Hilfssonde** zu `Data Act Art. 9` bei fiktiv unterstellter Anwendbarkeit
+    von Kapitel III (`kapitelIIIGilt := true`, obwohl `Art. 50 UAbs. 4 Data Act` Kapitel III für
+    die vor dem `12. 9. 2025` in Kraft getretene AFIR ausschließt):
+    Zeigt, dass selbst unter dieser kontrafaktischen Annahme `Art. 9 Abs. 6 Data Act`
+    (`sonderrechtObergrenze := some 0`) die Kostenfreiheit nach `AFIR Art. 20 Abs. 2` durchsetzt. -/
+inductive KontrafaktischeSondeDataActArt9 where
+  /-- Kontrafaktische Sonde mit `AFIR Art. 20` als kostenfreiem Spezialrecht (`Art. 9 Abs. 6`: Obergrenze `0`). -/
+  | mitAfirSpezialKappungNullArt9Abs6
+  /-- Kontrafaktische Kontrollsonde ohne Spezialrechtskappung (hypothetischer B2B-Entgeltfall). -/
+  | ohneSpezialKappungKontrafaktisch
 deriving DecidableEq, Repr
 
 structure AfirDatenrechtProfil where
   afirArt20Konform : Ergebnis
   dataActKapitelIIIFuerAfirAnwendbar : Bool
   dataActKapitelIIIFuerDelVO671Anwendbar : Bool
-  dataActEntgeltForderungZulaessig : Ergebnis
+  /-- **Kontrafaktische Sonde** (`kapitelIIIGilt := true` unterstellt trotz
+      `dataActKapitelIIIFuerAfirAnwendbar = false` nach `Art. 50 UAbs. 4 Data Act`):
+      prüft allein, ob `Art. 9 Abs. 6 Data Act` das geforderte Entgelt sperren würde. -/
+  kontrafaktischeSondeArt9DataActBeiKapitelIII : Ergebnis
   openDataDynamischeDatenKonform : Ergebnis
   dgaKapitelIIFuerPrivatenCpoAnwendbar : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 3 (AFIR Art. 20 × Data Act / Open Data / DGA):**
     Ruft live `datenBereitstellungKonformArt20`, `DataAct.kapitelIIIZeitlichAnwendbar`,
-    `DataAct.gegenleistungArt9Zulaessig`, `OpenData.dynamischeDatenKonformArt5` und
-    `DGA.kapitelIIAnwendbar` auf. -/
+    `DataAct.gegenleistungArt9Zulaessig` (ausdrücklich als **kontrafaktische Hilfssonde** mit
+    unterstelltem `kapitelIIIGilt := true`, obwohl `dataActKapitelIIIFuerAfirAnwendbar = false`),
+    `OpenData.dynamischeDatenKonformArt5` und `DGA.kapitelIIAnwendbar` auf. -/
 def pruefeAfirDatenrechtBruecke
     (lesartDelVO : LesartArt20RueckwirkungDelVO)
-    (lesartDataAct : LesartDataActVsAfirArt20)
+    (sondeDataAct : KontrafaktischeSondeDataActArt9)
     (afirDaten : DatenBereitstellungSachverhaltArt20)
     (gefordertesEntgeltCent : Nat)
     (openDataFall : EuLawLean.OpenData.DynamischeDatenFallArt5) : AfirDatenrechtProfil :=
@@ -258,10 +346,12 @@ def pruefeAfirDatenrechtBruecke
     EuLawLean.DataAct.kapitelIIIZeitlichAnwendbar afirDaten.datum
       (.sonstigesRecht stichtagInkrafttretenDelVO2025_645_671)
   let capOpt : Option Nat :=
-    match lesartDataAct with
-    | .lexSpecialisAfirKostenfrei => some 0
-    | .kumulativOhneSpezialKappung => none
-  let entgeltOk :=
+    match sondeDataAct with
+    | .mitAfirSpezialKappungNullArt9Abs6 => some 0
+    | .ohneSpezialKappungKontrafaktisch => none
+  -- Kontrafaktische Sonde: unterstellt `kapitelIIIGilt := true` trotz Art. 50 UAbs. 4 Data Act,
+  -- um die selbständige Sperrwirkung von Art. 9 Abs. 6 Data Act (sonderrechtObergrenze = 0) zu testen.
+  let kontrafaktischeArt9Sonde :=
     EuLawLean.DataAct.gegenleistungArt9Zulaessig
       { kapitelIIIGilt := true
         empfaenger := .sonstigesUnternehmen
@@ -284,17 +374,17 @@ def pruefeAfirDatenrechtBruecke
   { afirArt20Konform := afirOk
     dataActKapitelIIIFuerAfirAnwendbar := daAfir
     dataActKapitelIIIFuerDelVO671Anwendbar := daDelVO
-    dataActEntgeltForderungZulaessig := entgeltOk
+    kontrafaktischeSondeArt9DataActBeiKapitelIII := kontrafaktischeArt9Sonde
     openDataDynamischeDatenKonform := odOk
     dgaKapitelIIFuerPrivatenCpoAnwendbar := dgaCpo }
 
 theorem pruefeAfirDatenrechtBruecke_afir_monoton
-    (lDel : LesartArt20RueckwirkungDelVO) (lDa : LesartDataActVsAfirArt20)
+    (lDel : LesartArt20RueckwirkungDelVO) (sondeDa : KontrafaktischeSondeDataActArt9)
     {a b : DatenBereitstellungSachverhaltArt20} (h : datenBereitstellungInfoLe a b)
     (entgelt : Nat) (od : EuLawLean.OpenData.DynamischeDatenFallArt5) :
     ergebnisInfoLe
-      (pruefeAfirDatenrechtBruecke lDel lDa a entgelt od).afirArt20Konform
-      (pruefeAfirDatenrechtBruecke lDel lDa b entgelt od).afirArt20Konform :=
+      (pruefeAfirDatenrechtBruecke lDel sondeDa a entgelt od).afirArt20Konform
+      (pruefeAfirDatenrechtBruecke lDel sondeDa b entgelt od).afirArt20Konform :=
   datenBereitstellungKonformArt20_monoton lDel h
 
 /-! ## Brücke 4 — AFIR Art. 3–5, 9, 12 × Batterien-VO, CER-RL und NIS-2-RL -/
@@ -351,6 +441,25 @@ def pruefeAfirEnergieUndResilienzBruecke
     cerEinstufungMoeglich := cerErg
     batterienCo2ErklaerungArt7 := co2
     batterienPassArt77 := pass }
+
+/-- Kleene-Informationsmonotonie von Brücke 4 für die CER-Einstufungskomponente (`Art. 6 CER-RL`). -/
+theorem pruefeAfirEnergieUndResilienzBruecke_cer_monoton
+    (akteur : AfirInfrastrukturAkteur)
+    (nis2 : EuLawLean.NIS2.GeltungsSachverhalt)
+    {c₁ c₂ : EuLawLean.CER.EinstufungsSachverhaltArt6}
+    (hc : EuLawLean.CER.einstufungInfoLe c₁ c₂)
+    (batt : EuLawLean.Batterien.Co2SachverhaltArt7) :
+    ergebnisInfoLe
+      (pruefeAfirEnergieUndResilienzBruecke akteur nis2 c₁ batt).cerEinstufungMoeglich
+      (pruefeAfirEnergieUndResilienzBruecke akteur nis2 c₂ batt).cerEinstufungMoeglich := by
+  unfold pruefeAfirEnergieUndResilienzBruecke
+  dsimp only
+  split
+  · exact ergebnisInfoLe_refl _
+  · have hm := EuLawLean.CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6_monoton hc
+    generalize EuLawLean.CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6 c₁ = x at hm ⊢
+    generalize EuLawLean.CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6 c₂ = y at hm ⊢
+    cases x <;> cases y <;> simp_all [EuLawLean.CER.ergebnisInfoLe, ergebnisInfoLe]
 
 /-! ## Brücke 5 — AFIR × Hinweisgeber-RL (`02019L1937-20241230`) und DSGVO (`02016R0679-20160504`) -/
 
@@ -449,7 +558,7 @@ theorem pruefeAfirHinweisgeberUndDsgvoBruecke_objektiv_monoton
 
 /-! ## Gesamt-Stichtagssynopse AFIR (`2023`–`2035`) mit bewiesener Strengmonotonie -/
 
-/-- Streng chronologische Liste aller 17 zentralen AFIR-Stichtage von `12. 10. 2023` bis
+/-- Streng chronologische Liste aller 19 zentralen AFIR-Stichtage von `12. 10. 2023` bis
     `31. 12. 2035` (inkl. Sekundärrechtsakte 2025). -/
 def stichtagSynopseAFIR : List (DatumZahl × String) :=
   [ (stichtagInkrafttreten, "Art. 26 Satz 1: Inkrafttreten AFIR (12. 10. 2023)")
@@ -501,6 +610,7 @@ theorem bruecke1_afir_psd2_sepa_geoblocking_live :
         vorhandenesInstrument := .kontaktlosKartenleser }
     let afirP : PreisDiskriminierungSachverhaltArt5 :=
       { preiseAngemessenUndTransparent := some true
+        preiseNichtdiskriminierend := some true
         preisDifferenzierungVorhanden := false
         differenzierungVerhaeltnismaessig := some true
         differenzierungObjektivGerechtfertigt := some true
@@ -558,8 +668,8 @@ theorem bruecke1_afir_psd2_sepa_geoblocking_live :
     Preisangabe (Ad-hoc über QR-Code) greift zwar weder `AFIR Art. 5 Abs. 4 UAbs. 1–2`
     (Bestands-Ausnahme nach `UAbs. 4` → `.ja`) noch eine isolierte AFIR-Verbandsklage (AFIR fehlt
     in Anhang I → `.nein`), jedoch fangen **UGP-RL `Art. 7 Abs. 4`** (`.ja`), **VRRL `Art. 8 Abs. 2`**
-    (`true`) und die **Verbandsklagen-RL über Anhang I Nr. 20 (UGP) & Nr. 36 (VRRL)** (`.ja`) den
-    Verbraucherschutz auf! -/
+    (`true`) und die **Verbandsklagen-RL über Anhang I Nr. (14) (UGP-RL `2005/29/EG`) & Nr. (37)
+    (VRRL `2011/83/EU`)** (`.ja`) den Verbraucherschutz auf! -/
 theorem bruecke2_afir_vrrl_ugp_verbandsklagen_live :
     let altSchnellOhnePreis : PreisTransparenzSachverhaltArt5Abs4 :=
       { datum := 20260601, errichtungsDatum := 20240412, ladeleistungW := 150000
@@ -586,15 +696,19 @@ theorem bruecke2_afir_vrrl_ugp_verbandsklagen_live :
     res.ugpIrrefuehrendeUnterlassungArt7Abs4 = .ja ∧
     res.verbandsklageIsoliertAfirArt2 = .nein ∧
     res.verbandsklageAuffangUeberUgpAnhangI = .ja ∧
-    res.verbandsklageAuffangUeberVrrlAnhangI = .ja := by
+    res.verbandsklageAuffangUeberVrrlAnhangI = .ja ∧
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260601 .ugp_2005_29 = .direktInAnhangI 14 ∧
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260601 .verbraucherrechte_2011_83 = .direktInAnhangI 37 := by
   decide
 
 /-- **Live-Theorem Brücke 3 (AFIR Art. 20 × Data Act / Open Data / DGA):**
     * `Data Act Kapitel III` erfasst wegen `Art. 50 UAbs. 4` (`> 12. 9. 2025`) weder die AFIR
       (`12. 10. 2023`) noch `DelVO 2025/671` (`8. 7. 2025`).
-    * Ein Entgelt von `100 Cent` ist unter `Lex Specialis AFIR Art. 20 Abs. 2` i. V. m. `Data Act
-      Art. 9 Abs. 6` verboten (`.nein`), während es ohne Spezialrechtskappung unter `Art. 9`
-      zulässig wäre (`.ja`).
+    * Die **kontrafaktische Sonde** (`kapitelIIIGilt := true` fiktiv unterstellt trotz
+      `dataActKapitelIIIFuerAfirAnwendbar = false`) zeigt, dass ein Entgelt von `100 Cent` selbst
+      bei unterstellter Geltung von Kapitel III durch `AFIR Art. 20 Abs. 2` i. V. m. `Data Act
+      Art. 9 Abs. 6` gesperrt wäre (`.nein`), während es in der Kontrollsonde ohne
+      Spezialrechtskappung zulässig wäre (`.ja`).
     * Private CPOs unterliegen nicht `DGA Kapitel II` (`.nein`), und unmittelbare API-Bereitstellung
       erfüllt `Open Data Art. 5 Abs. 5` (`.ja`). -/
 theorem bruecke3_afir_dataact_opendata_dga_live :
@@ -614,14 +728,14 @@ theorem bruecke3_afir_dataact_opendata_dga_live :
         uebersteigtLeistungsfaehigkeitUnverhaeltnismaessig := some false
         ersatzBereitstellungOhneUebermaessigeBeeintraechtigung := some false }
     let resLex :=
-      pruefeAfirDatenrechtBruecke .wortlautArt2Ab14April2025 .lexSpecialisAfirKostenfrei daten 100 od
-    let resKum :=
-      pruefeAfirDatenrechtBruecke .wortlautArt2Ab14April2025 .kumulativOhneSpezialKappung daten 100 od
+      pruefeAfirDatenrechtBruecke .wortlautArt2Ab14April2025 .mitAfirSpezialKappungNullArt9Abs6 daten 100 od
+    let resKontrafaktischOhneCap :=
+      pruefeAfirDatenrechtBruecke .wortlautArt2Ab14April2025 .ohneSpezialKappungKontrafaktisch daten 100 od
     resLex.afirArt20Konform = .ja ∧
     resLex.dataActKapitelIIIFuerAfirAnwendbar = false ∧
     resLex.dataActKapitelIIIFuerDelVO671Anwendbar = false ∧
-    resLex.dataActEntgeltForderungZulaessig = .nein ∧
-    resKum.dataActEntgeltForderungZulaessig = .ja ∧
+    resLex.kontrafaktischeSondeArt9DataActBeiKapitelIII = .nein ∧
+    resKontrafaktischOhneCap.kontrafaktischeSondeArt9DataActBeiKapitelIII = .ja ∧
     resLex.openDataDynamischeDatenKonform = .ja ∧
     resLex.dgaKapitelIIFuerPrivatenCpoAnwendbar = .nein := by
   decide
@@ -632,7 +746,12 @@ theorem bruecke3_afir_dataact_opendata_dga_live :
     * Ein als CER-kritische Einrichtung eingestufter TEN-V-Seehafen (`Art. 9 AFIR`) ist zugleich
       unter **CER** (`.ja`) und **NIS-2** (`.wesentlich`) erfasst.
     * Eine stationäre Puffer-Industriebatterie (`> 2 kWh`, `2027`) an einem AFIR-Ladestandort löst
-      `Art. 7` CO2-Erklärung und `Art. 77` Batteriepass aus. -/
+      `Art. 7` CO2-Erklärung und `Art. 77` Batteriepass aus.
+    * **Ausdrückliche Modellannahme (`Batterien.Co2SachverhaltArt7`):** Das Batterien-Modul
+      verwendet für `sekundaerrechtStand` standardmäßig `none` (→ `.offen`, im letzten Konjunkt
+      mitbewiesen); die positive `Art. 7`-Prüfung unterstellt hier explizit als Modellannahme
+      `sekundaerrechtStand := some (.giltAb 20260218)` (frühestes Anwendungsdatum nach
+      `Art. 7 Abs. 1 UAbs. 4 Buchst. b VO (EU) 2023/1542`). -/
 theorem bruecke4_afir_batterien_cer_nis2_live :
     let nis2Cpo : EuLawLean.NIS2.GeltungsSachverhalt :=
       { datum := 20270301
@@ -680,8 +799,12 @@ theorem bruecke4_afir_batterien_cer_nis2_live :
         nurExternerSpeicher := false
         zweitnutzung := .neu
         vorherBereitsInVerkehr := false
+        -- Modellannahme (Batterien-Modul-Default ist `none`):
         sekundaerrechtStand := some (.giltAb 20260218) }
     let resCpo := pruefeAfirEnergieUndResilienzBruecke .ladepunktBetreiberCPO nis2Cpo cerHafen battPuffer
+    let resCpoOffen :=
+      pruefeAfirEnergieUndResilienzBruecke .ladepunktBetreiberCPO nis2Cpo cerHafen
+        { battPuffer with sekundaerrechtStand := none }
     let resHafen :=
       pruefeAfirEnergieUndResilienzBruecke .seehafenBetreiberArt9
         { nis2Cpo with rolle := .sonstigeAnhangI .verkehr, istKritischeEinrichtungCER := some true }
@@ -693,6 +816,7 @@ theorem bruecke4_afir_batterien_cer_nis2_live :
     resHafen.cerEinstufungMoeglich = .ja ∧
     resHafen.nis2EinrichtungsArt = .wesentlich ∧
     resCpo.batterienCo2ErklaerungArt7 = .ja ∧
+    resCpoOffen.batterienCo2ErklaerungArt7 = .offen ∧
     resCpo.batterienPassArt77 = true := by
   decide
 

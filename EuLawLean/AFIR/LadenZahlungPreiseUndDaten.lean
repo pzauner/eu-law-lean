@@ -62,7 +62,10 @@ DVO 2025/655):
      (`31. 12. 2024` — 104 Tage vor Betreiberpflicht `14. 4. 2025`!), Aktualisierungsfristen
      (`≤ 24 h` / `≤ 1 min`) und DATEX-II-Pflicht ab `14. 4. 2026` (`DVO 2025/655`), gemeinsamer
      europäischer Zugangspunkt (`31. 12. 2026`), sowie `LesartArt20RueckwirkungDelVO` zur
-     rückwirkenden Geltungsanordnung (`14. 4. 2025` bei Veröffentlichung am `18. 6. 2025`).
+     rückwirkenden Geltungsanordnung sowohl bei `DVO 2025/655` (ABl. `3. 4. 2025`, Inkrafttreten
+     `23. 4. 2025`, rückwirkendes Zeitfenster `14. 4.–22. 4. 2025`, `ErwG 12` & `Art. 5`) als auch
+     bei `DelVO 2025/645 & 2025/671` (ABl. `18. 6. 2025`, Inkrafttreten `8. 7. 2025`, rückwirkendes
+     Zeitfenster `14. 4.–7. 7. 2025`, `ErwG 9` & `Art. 2`).
    * Nationale Strategierahmen, Fortschrittsberichte, jährliche Flottenverfolgung (`Art. 14–18`)
      und explizite Abbildung des **Fehlens einer unionsrechtlichen Sanktionsnorm gegen private
      CPOs und MSPs** in der AFIR.
@@ -181,6 +184,10 @@ def zitat_art5_4_uabs4 : Zitat := zitat "02023R1804-20260108" "Art. 5 Abs. 4"
   "Die Unterabsätze 1 und 2 gelten für alle Ladepunkte, die ab dem 13. April 2024 errichtet \
   werden."
 
+def zitat_art5_5_preise : Zitat := zitat "02023R1804-20260108" "Art. 5 Abs. 5"
+  "Die von Mobilitätsdienstleistern den Endnutzern berechneten Preise müssen angemessen, \
+  transparent und nichtdiskriminierend sein."
+
 def zitat_art5_5_roaming : Zitat := zitat "02023R1804-20260108" "Art. 5 Abs. 5"
   "Mobilitätsdienstleister dürfen keine zusätzlichen Entgelte für grenzüberschreitendes \
   e-Roaming erheben."
@@ -278,11 +285,28 @@ def zitat_art20_8 : Zitat := zitat "02023R1804-20260108" "Art. 20 Abs. 8"
   für die Betreiber oder Eigentümer von Ladepunkten und Zapfstellen für alternative Kraftstoffe \
   verbindlich werden."
 
+def zitat_delvo645_erwg9 : Zitat := zitat "32025R0645" "ErwG 9"
+  "Deshalb sollte diese Verordnung ab dem 14. April 2025 gelten, da dieser Tag mit dem \
+  Geltungsbeginn des Artikels 20 Absatz 2 der Verordnung (EU) 2023/1804 zusammenfällt"
+
 def zitat_delvo645_art2 : Zitat := zitat "32025R0645" "Art. 2"
   "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
   Europäischen Union in Kraft. Sie gilt ab dem 14. April 2025."
 
+def zitat_delvo671_erwg9 : Zitat := zitat "32025R0671" "ErwG 9"
+  "Deshalb sollte die vorliegende Verordnung ab dem 14. April 2025 gelten, da dieser Tag mit dem \
+  Geltungsbeginn des Artikels 20 Absatz 2 der Verordnung (EU) 2023/1804 zusammenfällt."
+
 def zitat_delvo671_art2 : Zitat := zitat "32025R0671" "Art. 2"
+  "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
+  Europäischen Union in Kraft. Sie gilt ab dem 14. April 2025."
+
+def zitat_dvo655_erwg12 : Zitat := zitat "32025R0655" "ErwG 12"
+  "Deshalb sollte die Anwendung der vorliegenden Verordnung auf den 14. April 2025 verschoben \
+  werden, d. h. auf den Tag, an dem die Anforderungen gemäß Artikel 20 Absatz 2 der Verordnung \
+  (EU) 2023/1804 wirksam werden."
+
+def zitat_dvo655_art5 : Zitat := zitat "32025R0655" "Art. 5"
   "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
   Europäischen Union in Kraft. Sie gilt ab dem 14. April 2025."
 
@@ -336,7 +360,7 @@ structure AdHocZahlungSachverhaltArt5 where
   adHocOhneVertragUndRegistrierungMoeglich : Bool -- Art. 5 Abs. 1 UAbs. 1 i. V. m. Art. 2 Nr. 47
   vorhandenesInstrument : ZahlungsInstrumentArt5
   terminalDecktLadestandortAb : Bool := true -- Art. 5 Abs. 1 UAbs. 4
-  sichererZahlungsvorgangNachgewiesen : Option Bool := some true -- für Buchst. c relevant
+  sichererZahlungsvorgangNachgewiesen : Option Bool := none -- für Buchst. c relevant (offen bis Nachweis)
 deriving DecidableEq, Repr
 
 def adHocZahlungInfoLe (a b : AdHocZahlungSachverhaltArt5) : Prop :=
@@ -509,9 +533,18 @@ theorem preisTransparenzKonformArt5Abs4_monoton {a b : PreisTransparenzSachverha
       · exact ergebnisUnd_monoton (ergebnisInfoLe_refl _) (optionBoolZuErgebnis_monoton h7)
     · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h7) (optionBoolZuErgebnis_monoton h8)
 
-/-- **Art. 5 Abs. 3 (CPO) & Art. 5 Abs. 5 (MSP):** Preis- und Diskriminierungsprüfung. -/
+/-- **Art. 5 Abs. 3 (CPO) & Art. 5 Abs. 5 (MSP):** Preis- und Diskriminierungsprüfung.
+    * Für **Ladepunktbetreiber (CPO, `istMsp = false`)** gilt `Art. 5 Abs. 3`: Preise müssen
+      angemessen, vergleichbar, transparent und nichtdiskriminierend sein; eine Differenzierung
+      des Preisniveaus ist nur zulässig, wenn sie **verhältnismäßig und objektiv gerechtfertigt**
+      ist (`Abs. 3 Satz 3`).
+    * Für **Mobilitätsdienstleister (MSP, `istMsp = true`)** gilt ausschließlich **`Art. 5 Abs. 5`**:
+      Preise und Gebühren müssen **angemessen, transparent und nichtdiskriminierend** sein, und
+      zusätzliche Entgelte für grenzüberschreitendes e-Roaming sind verboten (`Abs. 5 Satz 4`).
+      Der CPO-Differenzierungsmaßstab aus `Abs. 3 Satz 3` findet auf MSPs keine Anwendung. -/
 structure PreisDiskriminierungSachverhaltArt5 where
   preiseAngemessenUndTransparent : Option Bool
+  preiseNichtdiskriminierend : Option Bool := none
   preisDifferenzierungVorhanden : Bool
   differenzierungVerhaeltnismaessig : Option Bool
   differenzierungObjektivGerechtfertigt : Option Bool
@@ -522,6 +555,7 @@ deriving DecidableEq, Repr
 
 def preisDiskriminierungInfoLe (a b : PreisDiskriminierungSachverhaltArt5) : Prop :=
   optionBoolInfoLe a.preiseAngemessenUndTransparent b.preiseAngemessenUndTransparent ∧
+  optionBoolInfoLe a.preiseNichtdiskriminierend b.preiseNichtdiskriminierend ∧
   a.preisDifferenzierungVorhanden = b.preisDifferenzierungVorhanden ∧
   optionBoolInfoLe a.differenzierungVerhaeltnismaessig b.differenzierungVerhaeltnismaessig ∧
   optionBoolInfoLe a.differenzierungObjektivGerechtfertigt b.differenzierungObjektivGerechtfertigt ∧
@@ -529,14 +563,21 @@ def preisDiskriminierungInfoLe (a b : PreisDiskriminierungSachverhaltArt5) : Pro
   a.erhebtGrenzueberschreitendesERoamingEntgelt = b.erhebtGrenzueberschreitendesERoamingEntgelt ∧
   a.erhebtZwangsAboFuerAdHoc = b.erhebtZwangsAboFuerAdHoc
 
-/-- **Art. 5 Abs. 1, 3, 5:** Prüft die Preis- und Nichtdiskriminierungskonformität (inkl. Verbot
-    von grenzüberschreitenden e-Roaming-Aufschlägen für MSPs und Verbot von Zwangs-Abo-Gebühren
-    beim Ad-hoc-Laden). -/
+/-- **Art. 5 Abs. 1, 3, 5:** Prüft die Preis- und Nichtdiskriminierungskonformität getrennt nach
+    Rolle: MSP anhand `Art. 5 Abs. 5` (angemessen, transparent, nichtdiskriminierend + kein
+    grenzüberschreitendes e-Roaming-Entgelt) vs. CPO anhand `Art. 5 Abs. 1, 3` (inkl.
+    `Abs. 3 Satz 3`: verhältnismäßig und objektiv gerechtfertigte Preisdifferenzierung). -/
 def preisUndDiskriminierungKonformArt5 (s : PreisDiskriminierungSachverhaltArt5) : Ergebnis :=
   if s.erhebtZwangsAboFuerAdHoc then .nein
-  else if s.istMsp ∧ s.erhebtGrenzueberschreitendesERoamingEntgelt then .nein
+  else if s.istMsp then
+    if s.erhebtGrenzueberschreitendesERoamingEntgelt then .nein
+    else
+      ergebnisUnd (optionBoolZuErgebnis s.preiseAngemessenUndTransparent)
+        (optionBoolZuErgebnis s.preiseNichtdiskriminierend)
   else
-    let basis := optionBoolZuErgebnis s.preiseAngemessenUndTransparent
+    let basis :=
+      ergebnisUnd (optionBoolZuErgebnis s.preiseAngemessenUndTransparent)
+        (optionBoolZuErgebnis s.preiseNichtdiskriminierend)
     let diffOk :=
       if !s.preisDifferenzierungVorhanden then .ja
       else
@@ -548,18 +589,22 @@ theorem preisUndDiskriminierungKonformArt5_monoton {a b : PreisDiskriminierungSa
     (h : preisDiskriminierungInfoLe a b) :
     ergebnisInfoLe (preisUndDiskriminierungKonformArt5 a)
       (preisUndDiskriminierungKonformArt5 b) := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7⟩
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
   unfold preisUndDiskriminierungKonformArt5
-  rw [h2, h5, h6, h7]
+  rw [h3, h6, h7, h8]
   split
   · exact ergebnisInfoLe_refl _
   · split
-    · exact ergebnisInfoLe_refl _
-    · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1)
+    · split
+      · exact ergebnisInfoLe_refl _
+      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1)
+          (optionBoolZuErgebnis_monoton h2)
+    · apply ergebnisUnd_monoton
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1) (optionBoolZuErgebnis_monoton h2))
       split
       · exact ergebnisInfoLe_refl _
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h3)
-          (optionBoolZuErgebnis_monoton h4)
+      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h4)
+          (optionBoolZuErgebnis_monoton h5)
 
 /-! ## Art. 5 Abs. 7–11 & Art. 7: Vernetzung, intelligentes Laden, Eigentümerpflicht und Wasserstoff -/
 
@@ -574,12 +619,32 @@ inductive LesartStichtag13April where
   | systematischAb13AprilInklusiv   -- ≥ 20240413 (im Gleichlauf mit Art. 26 & Art. 5 Abs. 1)
 deriving DecidableEq, Repr
 
+/-- **Art. 5 Abs. 8:** Instandsetzungsstatus eines Ladepunkts. Trennt sauber zwischen
+    „nie instand gesetzt“ (`.nieInstandGesetzt`), „am bekannten Datum instand gesetzt“
+    (`.instandGesetztAm d`) und „unbekannt“ (`.unbekannt`). -/
+inductive InstandsetzungsStatus where
+  | nieInstandGesetzt
+  | instandGesetztAm (datum : DatumZahl)
+  | unbekannt
+deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `InstandsetzungsStatus`: `.unbekannt` enthält weniger Information. -/
+def instandsetzungsStatusInfoLe : InstandsetzungsStatus → InstandsetzungsStatus → Prop
+  | .unbekannt, _ => True
+  | .nieInstandGesetzt, .nieInstandGesetzt => True
+  | .instandGesetztAm d₁, .instandGesetztAm d₂ => d₁ = d₂
+  | _, _ => False
+
+theorem instandsetzungsStatusInfoLe_refl (s : InstandsetzungsStatus) :
+    instandsetzungsStatusInfoLe s s := by
+  cases s <;> simp [instandsetzungsStatusInfoLe]
+
 /-- **Art. 5 Abs. 7, 8, 10:** Technische Pflichten des Ladepunktbetreibers (Vernetzung ab 14. 10. 2024,
     intelligentes Laden nach Errichtung/Instandsetzung, festes DC-Kabel ab 14. 4. 2025). -/
 structure TechnikPflichtenArt5Abs7_10 where
   stichtag : DatumZahl
   errichtungsDatum : DatumZahl
-  instandsetzungsDatum : Option DatumZahl
+  instandsetzung : InstandsetzungsStatus
   istGleichstromDC : Bool
   istDigitalVernetzt : Bool
   istIntelligentLadefaehig : Bool
@@ -588,30 +653,48 @@ deriving DecidableEq, Repr
 
 def technikPflichtenInfoLe (a b : TechnikPflichtenArt5Abs7_10) : Prop :=
   a.stichtag = b.stichtag ∧ a.errichtungsDatum = b.errichtungsDatum ∧
-  optionInfoLe a.instandsetzungsDatum b.instandsetzungsDatum ∧
+  instandsetzungsStatusInfoLe a.instandsetzung b.instandsetzung ∧
   a.istGleichstromDC = b.istGleichstromDC ∧ a.istDigitalVernetzt = b.istDigitalVernetzt ∧
   a.istIntelligentLadefaehig = b.istIntelligentLadefaehig ∧
   a.hatFestesLadekabel = b.hatFestesLadekabel
 
 def intelligentesLadenPflichtigArt5Abs8 (l : LesartStichtag13April)
-    (errichtungsDatum : DatumZahl) (instandsetzungsDatum : Option DatumZahl) : Ergebnis :=
+    (errichtungsDatum : DatumZahl) (instandsetzung : InstandsetzungsStatus) : Ergebnis :=
   let neuErfasst : Bool :=
     match l with
     | .wortlautStrengNach13April => decide (errichtungsDatum > stichtagGeltungsbeginn)
     | .systematischAb13AprilInklusiv => decide (errichtungsDatum ≥ stichtagGeltungsbeginn)
   if neuErfasst then .ja
-  else optionNatGt instandsetzungsDatum stichtag14Oktober2024
+  else
+    match instandsetzung with
+    | .nieInstandGesetzt => .nein
+    | .instandGesetztAm d => boolZuErgebnis (d > stichtag14Oktober2024)
+    | .unbekannt => .offen
 
 theorem intelligentesLadenPflichtigArt5Abs8_monoton (l : LesartStichtag13April)
-    (err : DatumZahl) {a b : Option DatumZahl} (h : optionInfoLe a b) :
+    (err : DatumZahl) {a b : InstandsetzungsStatus} (h : instandsetzungsStatusInfoLe a b) :
     ergebnisInfoLe (intelligentesLadenPflichtigArt5Abs8 l err a)
       (intelligentesLadenPflichtigArt5Abs8 l err b) := by
   unfold intelligentesLadenPflichtigArt5Abs8
   cases l <;> dsimp only <;> split
   · exact ergebnisInfoLe_refl _
-  · exact optionNatGt_monoton h
+  · cases a with
+    | unbekannt => trivial
+    | nieInstandGesetzt =>
+      cases b <;> simp_all [instandsetzungsStatusInfoLe, ergebnisInfoLe]
+    | instandGesetztAm d₁ =>
+      cases b with
+      | instandGesetztAm d₂ => cases h; exact ergebnisInfoLe_refl _
+      | _ => exact False.elim h
   · exact ergebnisInfoLe_refl _
-  · exact optionNatGt_monoton h
+  · cases a with
+    | unbekannt => trivial
+    | nieInstandGesetzt =>
+      cases b <;> simp_all [instandsetzungsStatusInfoLe, ergebnisInfoLe]
+    | instandGesetztAm d₁ =>
+      cases b with
+      | instandGesetztAm d₂ => cases h; exact ergebnisInfoLe_refl _
+      | _ => exact False.elim h
 
 def technikKonformArt5Abs7_10 (l : LesartStichtag13April)
     (s : TechnikPflichtenArt5Abs7_10) : Ergebnis :=
@@ -621,7 +704,7 @@ def technikKonformArt5Abs7_10 (l : LesartStichtag13April)
     if s.stichtag ≥ stichtag14April2025 ∧ s.istGleichstromDC then
       boolZuErgebnis s.hatFestesLadekabel
     else .ja
-  let smartPflicht := intelligentesLadenPflichtigArt5Abs8 l s.errichtungsDatum s.instandsetzungsDatum
+  let smartPflicht := intelligentesLadenPflichtigArt5Abs8 l s.errichtungsDatum s.instandsetzung
   let smartOk :=
     match smartPflicht with
     | .nein => .ja
@@ -638,8 +721,8 @@ theorem technikKonformArt5Abs7_10_monoton (l : LesartStichtag13April)
   apply ergebnisUnd_monoton (ergebnisInfoLe_refl _)
   apply ergebnisUnd_monoton (ergebnisInfoLe_refl _)
   have hm := intelligentesLadenPflichtigArt5Abs8_monoton l b.errichtungsDatum h3
-  generalize intelligentesLadenPflichtigArt5Abs8 l b.errichtungsDatum a.instandsetzungsDatum = x at hm ⊢
-  generalize intelligentesLadenPflichtigArt5Abs8 l b.errichtungsDatum b.instandsetzungsDatum = y at hm ⊢
+  generalize intelligentesLadenPflichtigArt5Abs8 l b.errichtungsDatum a.instandsetzung = x at hm ⊢
+  generalize intelligentesLadenPflichtigArt5Abs8 l b.errichtungsDatum b.instandsetzung = y at hm ⊢
   cases x <;> cases y <;> cases b.istIntelligentLadefaehig <;> simp_all [ergebnisInfoLe, boolZuErgebnis]
 
 /-- Lesarten zur **Lücke in `Art. 5 Abs. 11` (Eigentümer-Mitwirkungspflicht)**:
@@ -717,17 +800,30 @@ theorem h2PreisDifferenzierungZulaessigArt7Abs2_monoton {a b : Option Bool}
 
 /-! ## Art. 20–21 & Sekundärrecht 2025: IDRO, kostenfreie Daten, API, NAP und Rückwirkung -/
 
-/-- Lesarten zur **rückwirkenden Geltungsanordnung in `DelVO (EU) 2025/645` (API) und
-    `DelVO (EU) 2025/671` (erweiterte Datenarten Art. 20 Abs. 2)**:
-    Beide Verordnungen wurden am `18. 6. 2025` veröffentlicht, traten am `8. 7. 2025` in Kraft,
-    ordnen in `Art. 2` aber rückwirkend Geltung ab **`14. April 2025`** an — im Spannungsverhältnis
-    zu `Art. 20 Abs. 8` AFIR („angemessene Übergangsfristen“) und dem unionsrechtlichen
-    Rückwirkungsverbot! -/
+/-- Lesarten zur **rückwirkenden Geltungsanordnung im AFIR-Daten-Sekundärrecht 2025**
+    (Befund-Kandidat 3 — Rückwirkung unter Berücksichtigung von `ErwG 9` der `DelVO (EU) 2025/645`
+    & `DelVO (EU) 2025/671` sowie `ErwG 12` & `Art. 5` der `DVO (EU) 2025/655`):
+    * **`DVO (EU) 2025/655`** (Datenformat, Häufigkeit `≤ 24 h` / `≤ 1 min`, Qualität):
+      veröffentlicht am `3. 4. 2025`, Inkrafttreten nach `Art. 5 Satz 1` am **`23. 4. 2025`**,
+      ordnet in `Art. 5 Satz 2` i. V. m. `ErwG 12` („Anwendung … auf den 14. April 2025
+      verschoben“) Geltung ab **`14. 4. 2025`** an → **9-tägiges Rückwirkungsfenster
+      `14. 4.–22. 4. 2025`**.
+    * **`DelVO (EU) 2025/645` (API) & `DelVO (EU) 2025/671` (erweiterte Datenarten Art. 20 Abs. 2)**:
+      veröffentlicht am `18. 6. 2025`, Inkrafttreten nach `Art. 2 Satz 1` am **`8. 7. 2025`**,
+      ordnen in `Art. 2 Satz 2` i. V. m. `ErwG 9` (Verweis auf Gleichlauf mit `Art. 20 Abs. 2` AFIR
+      trotz `Art. 20 Abs. 8` AFIR „angemessene Übergangsfristen“) Geltung ab **`14. 4. 2025`** an →
+      **85-tägiges Rückwirkungsfenster `14. 4.–7. 7. 2025`** (65 Tage vor Veröffentlichung!).
+    * Beide Lesarten stehen im Spannungsverhältnis zur EuGH-Rechtsprechung zur ausnahmsweisen
+      echten Rückwirkung (Zweck erfordert sie und berechtigtes Vertrauen gewahrt). -/
 inductive LesartArt20RueckwirkungDelVO where
-  /-- Wörtliche Anwendung von `Art. 2` der DelVO 2025/645 & 2025/671 (`≥ 14. 4. 2025`). -/
+  /-- Wörtliche Anwendung von `Art. 2` (`DelVO 2025/645 & 2025/671`) und `Art. 5` (`DVO 2025/655`):
+      jeweils ab `14. 4. 2025`. -/
   | wortlautArt2Ab14April2025
-  /-- Rechtsstaatliche Lesart im Lichte von `Art. 20 Abs. 8` AFIR (`≥ 8. 7. 2025` Inkrafttreten). -/
-  | rechtsstaatlichAbInkrafttreten8Juli2025
+  /-- Rechtsstaatliche Lesart im Lichte von `Art. 20 Abs. 8` AFIR und Rückwirkungsverbot:
+      `DVO 2025/655` gilt erst ab ihrem Inkrafttreten (`23. 4. 2025`, schützt `14. 4.–22. 4. 2025`),
+      `DelVO 2025/645 & 2025/671` gelten erst ab ihrem Inkrafttreten (`8. 7. 2025`, schützt
+      `14. 4.–7. 7. 2025`). -/
+  | rechtsstaatlichAbJeweiligemInkrafttreten
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Datenbereitstellung nach `Art. 20 Abs. 1–4`, `DelVO 2025/645 & 2025/671` und
@@ -754,14 +850,22 @@ def datenBereitstellungInfoLe (a b : DatenBereitstellungSachverhaltArt20) : Prop
   optionInfoLe a.dynamischAktualisierungSekunden b.dynamischAktualisierungSekunden ∧
   a.datexIIFormatKonform = b.datexIIFormatKonform
 
-/-- Wirksamkeitsdatum der delegierten Verordnungen `2025/645` und `2025/671` unter gewählter Lesart. -/
+/-- Wirksamkeitsdatum der `DVO (EU) 2025/655` (Aktualisierungshäufigkeiten `≤ 24 h` / `≤ 60 s`)
+    unter gewählter Lesart (`14. 4. 2025` Wortlaut vs. `23. 4. 2025` Inkrafttreten). -/
+def wirksamkeitsDatumDvo2025_655 : LesartArt20RueckwirkungDelVO → DatumZahl
+  | .wortlautArt2Ab14April2025 => stichtag14April2025
+  | .rechtsstaatlichAbJeweiligemInkrafttreten => stichtagInkrafttretenDvo2025_655
+
+/-- Wirksamkeitsdatum der delegierten Verordnungen `2025/645` und `2025/671` unter gewählter Lesart
+    (`14. 4. 2025` Wortlaut vs. `8. 7. 2025` Inkrafttreten). -/
 def wirksamkeitsDatumDelVO645_671 : LesartArt20RueckwirkungDelVO → DatumZahl
   | .wortlautArt2Ab14April2025 => stichtag14April2025
-  | .rechtsstaatlichAbInkrafttreten8Juli2025 => stichtagInkrafttretenDelVO2025_645_671
+  | .rechtsstaatlichAbJeweiligemInkrafttreten => stichtagInkrafttretenDelVO2025_645_671
 
 /-- **Art. 20 Abs. 1–3 + DelVO 2025/645 + DelVO 2025/671 + DVO 2025/655:**
     Prüft die Konformität eines CPO / Zapfstellenbetreibers bei Datenbereitstellung, API,
-    Aktualisierungsfristen (`≤ 24 h` statisch, `≤ 60 s` dynamisch) und DATEX II (`ab 14. 4. 2026`). -/
+    Aktualisierungsfristen (`≤ 24 h` statisch, `≤ 60 s` dynamisch nach `DVO 2025/655` ab
+    `wirksamkeitsDatumDvo2025_655`) und DATEX II (`ab 14. 4. 2026`). -/
 def datenBereitstellungKonformArt20 (l : LesartArt20RueckwirkungDelVO)
     (s : DatenBereitstellungSachverhaltArt20) : Ergebnis :=
   if s.datum < stichtag14April2025 then .ja
@@ -776,9 +880,12 @@ def datenBereitstellungKonformArt20 (l : LesartArt20RueckwirkungDelVO)
         ergebnisUnd (boolZuErgebnis s.erweiterteDatenartenDelVO671Vollstaendig)
           (optionBoolZuErgebnis s.apiErfuelltDelVO645Anforderungen)
       else .ja
+    let dvoStichtag := wirksamkeitsDatumDvo2025_655 l
     let haeufigkeitOk :=
-      ergebnisUnd (optionNatLe s.statischAktualisierungStunden 24)
-        (optionNatLe s.dynamischAktualisierungSekunden 60)
+      if s.datum ≥ dvoStichtag then
+        ergebnisUnd (optionNatLe s.statischAktualisierungStunden 24)
+          (optionNatLe s.dynamischAktualisierungSekunden 60)
+      else .ja
     let datexOk :=
       if s.datum ≥ stichtagDatexII2026 then boolZuErgebnis s.datexIIFormatKonform else .ja
     ergebnisUnd basis (ergebnisUnd delvoOk (ergebnisUnd haeufigkeitOk datexOk))
@@ -796,9 +903,11 @@ theorem datenBereitstellungKonformArt20_monoton (l : LesartArt20RueckwirkungDelV
     · split
       · exact ergebnisUnd_monoton (ergebnisInfoLe_refl _) (optionBoolZuErgebnis_monoton h6)
       · exact ergebnisInfoLe_refl _
-    · exact ergebnisUnd_monoton
-        (ergebnisUnd_monoton (optionNatLe_monoton h7) (optionNatLe_monoton h8))
-        (ergebnisInfoLe_refl _)
+    · apply ergebnisUnd_monoton
+      · split
+        · exact ergebnisUnd_monoton (optionNatLe_monoton h7) (optionNatLe_monoton h8)
+        · exact ergebnisInfoLe_refl _
+      · exact ergebnisInfoLe_refl _
 
 /-! ## Art. 14–18: Nationale Strategierahmen, Berichterstattung und fehlende Sanktionsnorm -/
 
@@ -853,7 +962,8 @@ theorem art5_abs1_grenzen_und_bestandsschutz :
         istOeffentlichZugaenglich := true, entgeltfrei := false
         entlangTenVOderSichererParkplatz := true
         adHocOhneVertragUndRegistrierungMoeglich := true
-        vorhandenesInstrument := .sichererDynamischerQrCode }
+        vorhandenesInstrument := .sichererDynamischerQrCode
+        sichererZahlungsvorgangNachgewiesen := some true }
     let neu50kW : AdHocZahlungSachverhaltArt5 := { neu49kW with ladeleistungW := 50000 }
     let altTenV2026 : AdHocZahlungSachverhaltArt5 :=
       { neu50kW with stichtag := 20261231, errichtungsDatum := 20240412 }
@@ -861,11 +971,36 @@ theorem art5_abs1_grenzen_und_bestandsschutz :
     let altAusserhalbTenV2027 : AdHocZahlungSachverhaltArt5 :=
       { altTenV2027 with entlangTenVOderSichererParkplatz := false }
     adHocZahlungKonformArt5Abs1 neu49kW = .ja ∧
+    adHocZahlungKonformArt5Abs1 { neu49kW with sichererZahlungsvorgangNachgewiesen := none } = .offen ∧
     adHocZahlungKonformArt5Abs1 neu50kW = .nein ∧
     adHocZahlungKonformArt5Abs1 { neu50kW with vorhandenesInstrument := .kontaktlosKartenleser } = .ja ∧
     adHocZahlungKonformArt5Abs1 altTenV2026 = .ja ∧
     adHocZahlungKonformArt5Abs1 altTenV2027 = .nein ∧
     adHocZahlungKonformArt5Abs1 altAusserhalbTenV2027 = .ja := by
+  decide
+
+/-- **Rollentrennung `Art. 5 Abs. 3` (CPO) vs. `Art. 5 Abs. 5` (MSP):**
+    Ein Mobilitätsdienstleister (MSP) ohne grenzüberschreitendes e-Roaming-Entgelt mit angemessenen,
+    transparenten und nichtdiskriminierenden Preisen ist nach `Art. 5 Abs. 5` konform (`.ja`),
+    ohne am CPO-Differenzierungsmaßstab des `Art. 5 Abs. 3 Satz 3` gemessen zu werden; ein CPO mit
+    unverhältnismäßiger Preisdifferenzierung verletzt dagegen `Art. 5 Abs. 3` (`.nein`). -/
+theorem art5_abs3_vs_abs5_cpo_msp_massstab :
+    let mspFall : PreisDiskriminierungSachverhaltArt5 :=
+      { preiseAngemessenUndTransparent := some true
+        preiseNichtdiskriminierend := some true
+        preisDifferenzierungVorhanden := true
+        differenzierungVerhaeltnismaessig := some false
+        differenzierungObjektivGerechtfertigt := some false
+        istMsp := true
+        erhebtGrenzueberschreitendesERoamingEntgelt := false
+        erhebtZwangsAboFuerAdHoc := false }
+    let cpoFall : PreisDiskriminierungSachverhaltArt5 := { mspFall with istMsp := false }
+    preisUndDiskriminierungKonformArt5 mspFall = .ja ∧
+    preisUndDiskriminierungKonformArt5 { mspFall with preiseNichtdiskriminierend := none } = .offen ∧
+    preisUndDiskriminierungKonformArt5 { mspFall with erhebtGrenzueberschreitendesERoamingEntgelt := true } = .nein ∧
+    preisUndDiskriminierungKonformArt5 cpoFall = .nein ∧
+    preisUndDiskriminierungKonformArt5
+      { cpoFall with differenzierungVerhaeltnismaessig := some true, differenzierungObjektivGerechtfertigt := some true } = .ja := by
   decide
 
 /-- **Bestands-Asymmetrie `Art. 5 Abs. 4 UAbs. 4` (`≥ 50 kW` vs. `< 50 kW` für Alt-Ladepunkte):**
@@ -885,26 +1020,36 @@ theorem art5_abs4_bestands_asymmetrie :
     preisTransparenzKonformArt5Abs4 neuSchnell = .nein := by
   decide
 
-/-- **Plug & Charge + ISO 15118-20 Stichtagsgrenze (`31. 12. 2026` vs. `1. 1. 2027`) und Opt-out.** -/
+/-- **Plug & Charge + ISO 15118-20 Errichtungs- und Instandsetzungsschwelle (`31. 12. 2026` vs.
+    `1. 1. 2027`, `Anhang II Nr. 2.1.2`) und Opt-out (`Art. 5 Abs. 2`):**
+    Ein bereits am `31. 12. 2026` errichteter Ladepunkt unterliegt am `1. 1. 2027` noch nicht der
+    ISO-15118-20-Pflicht (`.ja`), während ein ab `1. 1. 2027` errichteter oder instand gesetzter
+    Ladepunkt ohne ISO 15118-20 unkonform ist (`.nein`). -/
 theorem art5_abs2_plug_and_charge_grenze :
-    let p2026 : PlugAndChargeSachverhalt :=
-      { datum := 20261231, errichtungsOderInstandsetzungsDatum := 20270101
+    let bestand2026 : PlugAndChargeSachverhalt :=
+      { datum := 20270101, errichtungsOderInstandsetzungsDatum := 20261231
         bietetAutomatischeAuthentifizierung := true
         optOutZuAdHocOderAnderemVertragMoeglich := true
         optOutDeutlichAngezeigt := some true
         unterstuetztIso15118_2 := true, unterstuetztIso15118_20 := false }
-    let p2027 : PlugAndChargeSachverhalt := { p2026 with datum := 20270101 }
-    plugAndChargeKonformArt5Abs2 p2026 = .ja ∧
-    plugAndChargeKonformArt5Abs2 p2027 = .nein ∧
-    plugAndChargeKonformArt5Abs2 { p2027 with unterstuetztIso15118_20 := true } = .ja ∧
-    plugAndChargeKonformArt5Abs2 { p2026 with optOutZuAdHocOderAnderemVertragMoeglich := false } = .nein := by
+    let neu2027 : PlugAndChargeSachverhalt :=
+      { bestand2026 with errichtungsOderInstandsetzungsDatum := 20270101 }
+    plugAndChargeKonformArt5Abs2 { bestand2026 with datum := 20261231 } = .ja ∧
+    plugAndChargeKonformArt5Abs2 bestand2026 = .ja ∧
+    plugAndChargeKonformArt5Abs2 neu2027 = .nein ∧
+    plugAndChargeKonformArt5Abs2 { neu2027 with unterstuetztIso15118_20 := true } = .ja ∧
+    plugAndChargeKonformArt5Abs2 { bestand2026 with optOutZuAdHocOderAnderemVertragMoeglich := false } = .nein ∧
+    plugAndChargeKonformArt5Abs2 { bestand2026 with optOutDeutlichAngezeigt := none } = .offen := by
   decide
 
 /-- **Stichtagslücke `13. April 2024` in `Art. 7 Abs. 1 UAbs. 3` und `Art. 5 Abs. 8`:**
-    Eine exakt am `13. April 2024` errichtete Wasserstoffzapfstelle fällt nach strengem Wortlaut
-    weder unter „nach dem 13. April 2024“ noch unter „vor dem 13. April 2024“ (`.offen`), und ein
-    am `13. April 2024` errichteter Ladepunkt ist nach strengem Wortlaut von `Art. 5 Abs. 8` noch
-    nicht zur intelligenten Ladefähigkeit verpflichtet! -/
+    * Eine exakt am `13. April 2024` errichtete Wasserstoffzapfstelle fällt nach strengem Wortlaut
+      weder unter „nach dem 13. April 2024“ noch unter „vor dem 13. April 2024“ (`.offen`).
+    * Ein exakt am `13. April 2024` errichteter Ladepunkt ist nach strengem Wortlaut von
+      `Art. 5 Abs. 8` ohne Instandsetzung (`.nieInstandGesetzt`) oder bei Instandsetzung am
+      `14. Oktober 2024` (`.instandGesetztAm 20241014`) **nicht** zur intelligenten Ladefähigkeit
+      verpflichtet (`.nein` vs. `.ja` unter systematischer Lesart; bei unbekanntem Status `.offen`,
+      erst ab Instandsetzung am `15. Oktober 2024` `.ja`)! -/
 theorem stichtag_luecke_13_april_2024 :
     h2TerminalFristStatus .wortlautStrengNach13April 20240413 = .stichtagLuecke13Apr ∧
     h2TerminalFristStatus .systematischAb13AprilInklusiv 20240413 = .abErrichtung ∧
@@ -912,8 +1057,12 @@ theorem stichtag_luecke_13_april_2024 :
     h2AdHocZahlungKonformArt7Abs1 .systematischAb13AprilInklusiv 20250101 20240413 .keines = .nein ∧
     h2AdHocZahlungKonformArt7Abs1 .systematischAb13AprilInklusiv 20250101 20240414
       .sichererDynamischerQrCode = .nein ∧
-    intelligentesLadenPflichtigArt5Abs8 .wortlautStrengNach13April 20240413 none = .offen ∧
-    intelligentesLadenPflichtigArt5Abs8 .systematischAb13AprilInklusiv 20240413 none = .ja := by
+    intelligentesLadenPflichtigArt5Abs8 .wortlautStrengNach13April 20240413 .nieInstandGesetzt = .nein ∧
+    intelligentesLadenPflichtigArt5Abs8 .wortlautStrengNach13April 20240413 (.instandGesetztAm 20241014) = .nein ∧
+    intelligentesLadenPflichtigArt5Abs8 .wortlautStrengNach13April 20240413 (.instandGesetztAm 20241015) = .ja ∧
+    intelligentesLadenPflichtigArt5Abs8 .wortlautStrengNach13April 20240413 .unbekannt = .offen ∧
+    intelligentesLadenPflichtigArt5Abs8 .systematischAb13AprilInklusiv 20240413 .nieInstandGesetzt = .ja ∧
+    intelligentesLadenPflichtigArt5Abs8 .systematischAb13AprilInklusiv 20240413 (.instandGesetztAm 20241014) = .ja := by
   decide
 
 /-- **Eigentümer-Lücke `Art. 5 Abs. 11`:** Zahlungsterminals (`Abs. 1`) und Preisanzeige (`Abs. 4`)
@@ -925,13 +1074,27 @@ theorem art5_abs11_eigentuemer_luecke :
     eigentuemerMitwirkungspflichtigArt5Abs11 .wortlautNurAbs2_7_8_10 .festesDcKabelAbs10 = true := by
   decide
 
-/-- **Rückwirkungs-Divergenz `DelVO (EU) 2025/645 & 2025/671` (`14. 4. 2025` vs. `8. 7. 2025`)
-    sowie `DVO (EU) 2025/655` (`≤ 24 h`, `≤ 60 s`, DATEX II `14. 4. 2026`):**
-    Am `1. Mai 2025` (vor Veröffentlichung der DelVO im ABl. am `18. 6. 2025`!) verletzt ein
-    Betreiber ohne die neuen DelVO-2025/671-Datenarten nach dem Wortlaut (`Art. 2`) bereits die
-    Verordnung (`.nein`), während er unter der rechtsstaatlichen Lesart bis `7. 7. 2025` noch
-    konform ist (`.ja`)! -/
+/-- **Rückwirkungs-Divergenz `DVO (EU) 2025/655` (`14. 4.–22. 4. 2025` vs. Inkrafttreten `23. 4. 2025`)
+    und `DelVO (EU) 2025/645 & 2025/671` (`14. 4.–7. 7. 2025` vs. Inkrafttreten `8. 7. 2025`)
+    sowie DATEX II (`14. 4. 2026`):**
+    * Am `15. April 2025` (im 9-tägigen Rückwirkungsfenster der `DVO 2025/655`) verletzt eine
+      48-Stunden-Aktualisierung nach Wortlaut (`Art. 5 Satz 2`) die DVO (`.nein`), während sie
+      unter der rechtsstaatlichen Lesart bis `22. 4. 2025` noch konform (`.ja`) und erst ab
+      `23. 4. 2025` unkonform (`.nein`) ist!
+    * Am `1. Mai 2025` (nach Inkrafttreten der DVO 2025/655, aber vor Veröffentlichung der DelVO
+      2025/645 & 2025/671 am `18. 6. 2025`!) verletzt ein Betreiber ohne die neuen
+      DelVO-2025/671-Datenarten nach dem Wortlaut (`Art. 2`) bereits die Verordnung (`.nein`),
+      während er unter der rechtsstaatlichen Lesart bis `7. 7. 2025` noch konform ist (`.ja`)! -/
 theorem art20_rueckwirkung_und_dvo655_grenzen :
+    let fall15April2025_48h : DatenBereitstellungSachverhaltArt20 :=
+      { datum := 20250415, idroCodeVorhanden := true
+        statischeUndDynamischeDatenKostenfrei := true
+        erweiterteDatenartenDelVO671Vollstaendig := true
+        apiFreiUndUneingeschraenktUebermittelt := true
+        apiErfuelltDelVO645Anforderungen := some true
+        statischAktualisierungStunden := some 48
+        dynamischAktualisierungSekunden := some 60
+        datexIIFormatKonform := false }
     let fallMai2025 : DatenBereitstellungSachverhaltArt20 :=
       { datum := 20250501, idroCodeVorhanden := true
         statischeUndDynamischeDatenKostenfrei := true
@@ -943,9 +1106,17 @@ theorem art20_rueckwirkung_und_dvo655_grenzen :
         datexIIFormatKonform := false }
     let fallDatex2026 : DatenBereitstellungSachverhaltArt20 :=
       { fallMai2025 with datum := 20260414, erweiterteDatenartenDelVO671Vollstaendig := true }
+    datenBereitstellungKonformArt20 .wortlautArt2Ab14April2025 fall15April2025_48h = .nein ∧
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten fall15April2025_48h = .ja ∧
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten
+      { fall15April2025_48h with datum := 20250422 } = .ja ∧
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten
+      { fall15April2025_48h with datum := 20250423 } = .nein ∧
     datenBereitstellungKonformArt20 .wortlautArt2Ab14April2025 fallMai2025 = .nein ∧
-    datenBereitstellungKonformArt20 .rechtsstaatlichAbInkrafttreten8Juli2025 fallMai2025 = .ja ∧
-    datenBereitstellungKonformArt20 .rechtsstaatlichAbInkrafttreten8Juli2025
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten fallMai2025 = .ja ∧
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten
+      { fallMai2025 with datum := 20250707 } = .ja ∧
+    datenBereitstellungKonformArt20 .rechtsstaatlichAbJeweiligemInkrafttreten
       { fallMai2025 with datum := 20250708 } = .nein ∧
     datenBereitstellungKonformArt20 .wortlautArt2Ab14April2025
       { fallDatex2026 with datum := 20260413 } = .ja ∧
