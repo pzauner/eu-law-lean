@@ -18,37 +18,49 @@ Rechtsakte und Fassungen:
 * **ODR-Aufhebungs-VO (EU) 2024/3228:** `32024R3228` (ABl. L, 2024/3228, 30. 12. 2024;
   Inkrafttreten & CPC-Streichung Nr. 22 am 19. 1. 2025, Beschwerdeschluss 20. 3. 2025, Aufhebung
   VO (EU) Nr. 524/2013 & Datenlöschung am 20. 7. 2025).
-* **Fünf Live-Cross-Act-Brücken mit echten Funktionsaufrufen:**
+* **Fünf Live-Cross-Act-Brücken mit echten Funktionsaufrufen und präziser Reichweitenabgrenzung:**
   1. **Verbandsklagen-RL (`02020L1828-20260802`):** `EuLawLean.Verbandsklagen.*` — Anhang I
      **Nr. (43)** (`RL 2013/11/EU: Artikel 13`) und Anhang I **Nr. (44)** (`VO 524/2013: Artikel 14`,
-     formelle Streichung erst zum `20. 9. 2028` durch Art. 4 RL (EU) 2025/2647).
-  2. **CPC-VO (`02017R2394-20260912`):** `EuLawLean.CPC.*` — Anhang **Nr. 21** (`RL 2013/11/EU:
-     Artikel 13`) und vorzeitige Streichung von Anhang **Nr. 22** (`VO 524/2013`) am `19. 1. 2025`.
+     formelle Streichung erst zum `20. 9. 2028` durch Art. 4 RL (EU) 2025/2647). *Eingrenzung:*
+     Prüft den sachlich-persönlichen Anwendungsbereich nach Art. 2 / Art. 3 Nr. 1; weitere
+     Verfahrensvoraussetzungen (qualifizierte Einrichtung nach Art. 4–5, konkrete Unterlassungs-
+     oder Abhilfeansprüche nach Art. 8–9) folgen gesondert aus `EuLawLean.Verbandsklagen`.
+  2. **CPC-VO (`02017R2394-20260912`):** `EuLawLean.CPC.*` — lokale Zuordnung zu Anhang **Nr. 21**
+     (`RL 2013/11/EU: Artikel 13`) sowie Live-Stichtagsabgleich der vorzeitigen Streichung von
+     Anhang **Nr. 22** (`VO 524/2013`) am `19. 1. 2025`. *Eingrenzung:* Die bloße Anhangerfassung
+     ist nur die Norm-Eingangsvoraussetzung und besagt für sich noch nichts über die weiteren
+     CPC-Voraussetzungen für Amtshilfe oder koordinierte Durchsetzung (grenzüberschreitender
+     Unionsverstoß, weitverbreiteter Verstoß, Kapitel II–IV CPC-VO).
   3. **Zahlungskonten-RL / PAD (`32014L0092`):** `EuLawLean.Zahlungskonten.*` — Art. 24 i. V. m.
-     ErwG 52 (vorvertraglicher ADR-Zugang ohne Vertragsschluss, z. B. Basiskonto-Ablehnung, vs.
-     Vertragsschlussbindung in Art. 2 Abs. 1 RL 2013/11/EU auch nach der Reform 2025!).
-  4. **PSD2 (`02015L2366-20250117`):** `EuLawLean.PSD2.*` — Art. 102 Abs. 1 (zwingende
-     ADR-Anwendbarkeit auf ZDL → Befreiung von Art. 5 Abs. 9 UAbs. 3 Buchst. a!) & zweistufige
-     Fristenstaffelung `15`/`35` Arbeitstage (Art. 101 Abs. 2 PSD2) + `90` Kalendertage (Art. 8
-     Buchst. e ADR-RL).
+     ErwG 52 (sektoraler vorvertraglicher ADR-Zugang ohne Vertragsschluss bei Basiskonto-Ablehnung
+     vs. horizontale Vertragsschlussbindung in Art. 2 Abs. 1 RL 2013/11/EU auch nach der Reform
+     2025, vorbehaltlich freiwilliger mitgliedstaatlicher Erweiterungen nach Art. 2 Abs. 3 ADR-RL).
+  4. **PSD2 (`02015L2366-20250117`):** `EuLawLean.PSD2.*` — Live-Aufruf der zweistufigen
+     Beschwerdefristen `15`/`35` Arbeitstage (Art. 101 Abs. 2 PSD2) + `90` Kalendertage (Art. 8
+     Buchst. e ADR-RL); die Ausnahme von der Antwortpflicht nach Art. 5 Abs. 9 UAbs. 3 Buchst. a
+     ADR-RL wird nicht pauschal aus Art. 102 Abs. 1 PSD2 unterstellt, sondern hängt von der
+     konkreten gesetzlichen oder vertraglichen Teilnahmepflicht am jeweiligen AS-Verfahren ab
+     (explizit als Eingabeparameter übergeben).
   5. **Rom-I-VO (`02008R0593-20080724`):** `EuLawLean.RomI.*` — Art. 6 Abs. 1–2 und Abs. 4
      (Schutzuntergrenze in Art. 11 Abs. 1 Buchst. b RL 2013/11/EU nur bei *auferlegten* Lösungen
      und Fortwirkung der Art.-6-Abs.-4-Ausnahmen wie Einzelflug / reine Auslandsdienstleistung
-     vs. Pauschalreise-Gegenausnahme; zudem Ausrichtungsanknüpfung für Drittlandunternehmer nach
-     Art. 4 Abs. 1 Buchst. fa und Art. 5 Abs. 1a UAbs. 3 n. F.).
+     vs. Pauschalreise-Gegenausnahme; **Hinweis beim Einzelflug:** unabhängig vom Wegfall des
+     Art. 6 Rom I und damit des Art. 11 Abs. 1 Buchst. b ADR-RL gilt für Personenbeförderungs-
+     verträge daneben eigenständig **Art. 5 Abs. 2 Rom-I-VO** mit eigener Rechtswahlbegrenzung!).
 
 Quellen- und Systembefunde aus den Cross-Act-Brücken:
-* **Durchsetzungslücke bei der neuen 20-Arbeitstage-Antwortpflicht (Art. 5 Abs. 9 n. F.):**
+* **Durchsetzungslücke bei der neuen Antwortpflicht (Art. 5 Abs. 9 n. F.) über die ADR-Anhangseinträge:**
   Sowohl **Verbandsklagen-RL Anhang I Nr. (43)** als auch **CPC-VO Anhang Nr. 21** erfassen
   ausdrücklich **ausschließlich Artikel 13** der RL 2013/11/EU! RL (EU) 2025/2647 streicht in
   Art. 4 lediglich Anhang I Nr. (44) (ODR-VO) und ergänzt weder Verbandsklagen Anhang I Nr. (43)
-  noch CPC-Anhang Nr. 21 (und auch nicht Art. 21 RL 2013/11/EU) um die neu geschaffene
-  Antwortpflicht des Art. 5 Abs. 9. Systematisches Ignorieren von AS-Einladungen bleibt daher
-  sowohl von unionsrechtlichen Verbandsklagen als auch vom CPC-Durchsetzungsnetz ausgeschlossen.
+  noch CPC-Anhang Nr. 21 um die neu geschaffene Antwortpflicht des Art. 5 Abs. 9. Über die beiden
+  ADR-Anhangseinträge greifen daher weder unionsrechtliche Verbandsklagen noch das
+  CPC-Durchsetzungsnetz (vorbehaltlich nationaler Sanktionen nach Art. 5 Abs. 9 UAbs. 2 Satz 3 und
+  der offen formulierten Sanktionsnorm des Art. 21).
 * **Dreifacher ODR-Zeitbruch (`20250119` → `20250320` → `20250720` → `20280920`):**
   1. CPC-Anhang Nr. 22 gestrichen am `19. 1. 2025` (6 Monate *vor* materieller ODR-Aufhebung);
   2. OS-Beschwerdeeinreichung endet am `20. 3. 2025` (4 Monate *vor* Aufhebung der ODR-Linkpflicht);
-  3. ODR-VO aufgehoben am `20. 7. 2025`;
+  3. ODR-VO aufgehoben am `20. 7. 2025` (zugleich spätester Löschtermin nach Art. 2 Abs. 4 VO 2024/3228);
   4. Richtlinienverweise in Verbandsklagen Anhang I Nr. (44), Pauschalreise-RL Art. 7 Abs. 2
      Buchst. g (`32015L2302`) und ADR-RL Art. 5 Abs. 2 Buchst. e (`32013L0011`) werden erst **38
      Monate später** am `20. 9. 2028` bereinigt (Art. 1, 2 und 4 i. V. m. Art. 5 Abs. 1 UAbs. 2
@@ -62,9 +74,10 @@ Quellen- und Systembefunde aus den Cross-Act-Brücken:
   Weil Art. 11 Abs. 1 Buchst. b RL 2013/11/EU den zwingenden Verbraucherschutz bei auferlegten
   Lösungen im Kollisionsfall daran knüpft, dass das Vertragsrecht „gemäß Artikel 6 Absätze 1 und 2
   der Verordnung (EG) Nr. 593/2008 bestimmt wird“, fallen vom Ausnahmenkatalog des Art. 6 Abs. 4
-  Rom-I-VO erfasste Verträge (z. B. grenzübergreifende Einzelflüge oder reine
-  Auslands-Hotelleistungen) aus der Art.-11-Abs.-1-Buchst.-b-Garantie heraus — wohingegen
-  Pauschalreisen über die Gegenausnahme in Art. 6 Abs. 4 Buchst. b Rom-I-VO geschützt bleiben.
+  Rom-I-VO erfasste Verträge (z. B. grenzübergreifende Einzelflüge — für die kollisionsrechtlich
+  daneben **Art. 5 Abs. 2 Rom-I-VO** gilt — oder reine Auslands-Hotelleistungen) aus der
+  Art.-11-Abs.-1-Buchst.-b-Garantie heraus — wohingegen Pauschalreisen über die Gegenausnahme in
+  Art. 6 Abs. 4 Buchst. b Rom-I-VO geschützt bleiben.
 
 Nicht modelliert:
 * Art. 3 RL (EU) 2025/2647 (Änderung des Art. 5 Buchst. b der Omnibus-RL (EU) 2019/2161 — kein
@@ -99,7 +112,15 @@ def stichtagInkrafttretenReform2025 : DatumZahl := 20260119
 inductive AdrGesamtPhase where
   /-- Vor dem 9. 7. 2015: Umsetzungsfrist der RL 2013/11/EU noch nicht abgelaufen. -/
   | vorUmsetzung2015
-  /-- 9. 7. 2015 bis 18. 1. 2025: Erstfassung RL 2013/11/EU + regulärer ODR-Betrieb + CPC Nr. 22. -/
+  /-- 9. 7. 2015 bis 8. 1. 2016: Erstfassung RL 2013/11/EU umgesetzt, aber VO (EU) Nr. 524/2013
+      (Art.-14-Linkpflicht & OS-Plattform) noch nicht anwendbar! -/
+  | erstfassungVorOdrAnwendung
+  /-- 9. 1. 2016 bis 14. 2. 2016: Erste AS-Stellen-Liste (Art. 24 Abs. 2) und Art.-14-ODR-Linkpflicht
+      in Kraft (Art. 22 Abs. 2 VO 524/2013); öffentliche ODR-Beschwerdeeinreichung startet erst am
+      15. 2. 2016 (`52017DC0744`). -/
+  | erstfassungOdrLinkPflichtVorOeffentlichemStart
+  /-- 15. 2. 2016 bis 18. 1. 2025: Erstfassung RL 2013/11/EU + regulärer öffentlicher ODR-Vollbetrieb
+      + CPC Anhang Nr. 22. -/
   | erstfassungMitOdrVollbetrieb
   /-- 19. 1. 2025 bis 19. 3. 2025: CPC Nr. 22 bereits vorzeitig gestrichen, ODR-Plattform aber
       noch voll offen für neue Beschwerden! -/
@@ -107,8 +128,9 @@ inductive AdrGesamtPhase where
   /-- 20. 3. 2025 bis 19. 7. 2025: ODR-Beschwerdeeinreichung geschlossen, VO 524/2013 und
       Art.-14-Linkpflicht aber noch in Kraft! -/
   | odrAbwicklungOhneNeueBeschwerden
-  /-- 20. 7. 2025 bis 19. 4. 2026: ODR aufgehoben/gelöscht, aber weder Kommissionsinstrument noch
-      RL-2025/2647-Anwendung in Kraft; Altverweise in Richtlinien bestehen fort. -/
+  /-- 20. 7. 2025 bis 19. 4. 2026: ODR aufgehoben (Art. 1) und spätester Löschtermin (Art. 2 Abs. 4
+      VO 2024/3228), aber weder Kommissionsinstrument noch RL-2025/2647-Anwendung in Kraft;
+      Altverweise in Richtlinien bestehen fort. -/
   | postOdrVorKommissionsInstrument
   /-- 20. 4. 2026 bis 19. 9. 2028: Kommissionsinstrument nach Art. 20 Abs. 8 fällig, aber
       Mitgliedstaaten müssen RL (EU) 2025/2647 erst bis 20. 3. 2028 umsetzen und ab 20. 9. 2028
@@ -123,6 +145,8 @@ deriving DecidableEq, Repr
 /-- Ordnet jedem Kalenderdatum (`YYYYMMDD`) seine exakte Phase im ADR- und ODR-Gesamtregime zu. -/
 def adrGesamtPhaseAmDatum (datum : DatumZahl) : AdrGesamtPhase :=
   if datum < stichtagUmsetzungAdr2013 then .vorUmsetzung2015
+  else if datum < stichtagOdrAnwendungUndLinkPflichtStart then .erstfassungVorOdrAnwendung
+  else if datum < stichtagOdrOeffentlicherStart then .erstfassungOdrLinkPflichtVorOeffentlichemStart
   else if datum < stichtagOdrAufhebungsVOInkrafttreten then .erstfassungMitOdrVollbetrieb
   else if datum < stichtagOdrBeschwerdeSchluss then .cpcNr22GestrichenOdrNochOffen
   else if datum < stichtagOdrAufhebungUndLoeschung then .odrAbwicklungOhneNeueBeschwerden
@@ -217,8 +241,11 @@ def inVerbandsklagenAnhangINr43 : AdrPflichtNormFuerDurchsetzung → Bool
   | .art13Informationspflicht => true
   | .art5Abs9Antwortpflicht20Tage | .sonstigeAdrBestimmung => false
 
-/-- Ist die geprüfte ADR-Norm in **CPC-VO Anhang Nr. 21** (`02017R2394-20260912`) erfasst?
-    Ebenfalls ausschließlich `Art. 13`! -/
+/-- Lokale Zuordnung zu **CPC-VO Anhang Nr. 21** (`02017R2394-20260912`): Erfasst ausdrücklich
+    ausschließlich `Art. 13` RL 2013/11/EU.
+    *Eingrenzung:* Die bloße Anhangerfassung ist nur eine notwendige Eingangsvoraussetzung und
+    besagt noch nichts über die sonstigen CPC-Voraussetzungen für Amtshilfe oder koordinierte
+    Durchsetzungsmaßnahmen (z. B. grenzüberschreitender Unionsverstoß, Kapitel II–IV CPC-VO). -/
 def inCpcAnhangNr21 : AdrPflichtNormFuerDurchsetzung → Bool
   | .art13Informationspflicht => true
   | .art5Abs9Antwortpflicht20Tage | .sonstigeAdrBestimmung => false
@@ -226,7 +253,9 @@ def inCpcAnhangNr21 : AdrPflichtNormFuerDurchsetzung → Bool
 /-- **Live-Cross-Act-Funktion (ADR × `EuLawLean.Verbandsklagen`):** Prüft über direkten Aufruf von
     `Verbandsklagen.anwendungsbereichEroeffnetArt2` und `Verbandsklagen.istVerbraucherArt3Nr1`, ob
     ein Verstoß gegen eine bestimmte ADR-Pflicht (Art. 13 vs. Art. 5 Abs. 9 n. F.) den
-    unionsrechtlichen Verbandsklage-Anwendungsbereich eröffnet. -/
+    unionsrechtlichen Verbandsklage-Anwendungsbereich eröffnet (weitere Prozessvoraussetzungen wie
+    Klagebefugnis einer qualifizierten Einrichtung nach Art. 4–5 Verbandsklagen-RL bleiben
+    gesondert vorbehalten). -/
 def adrVerbandsklageEroeffnet (norm : AdrPflichtNormFuerDurchsetzung)
     (unternehmerVerstoss : Option Bool)
     (betroffenePerson : EuLawLean.Verbandsklagen.VerbraucherLageArt3Nr1)
@@ -246,9 +275,10 @@ def adrVerbandsklageEroeffnet (norm : AdrPflichtNormFuerDurchsetzung)
 /-- Vergleichendes ADR-Zugangsprofil bei einer **vorvertraglichen Streitigkeit ohne
     Vertragsschluss** (z. B. Ablehnung eines Basiskontoantrags durch ein Kreditinstitut):
     * **Zahlungskonten-RL Art. 24 i. V. m. ErwG 52** (`EuLawLean.Zahlungskonten.adrZugangAnspruchArt24`):
-      gewährt ADR-Zugang ausdrücklich auch vorvertraglich ohne Vertragsschluss (`true`).
-    * **Horizontale Verbraucher-ADR-RL Art. 2 Abs. 1** (`imGeltungsbereichArt2`): verlangt auch
-      nach der Reform 2025 einen geschlossenen Vertrag (`.nein`). -/
+      gewährt sektoral ADR-Zugang ausdrücklich auch vorvertraglich ohne Vertragsschluss (`true`).
+    * **Horizontale Verbraucher-ADR-RL Art. 2 Abs. 1** (`imGeltungsbereichArt2`): verlangt als
+      unionsrechtliche Mindestharmonisierung auch nach der Reform 2025 einen geschlossenen Vertrag
+      (`.nein`; freiwillige nationale Erweiterungen nach Art. 2 Abs. 3 bleiben unberührt). -/
 structure VorvertraglichOhneAbschlussVergleich where
   padArt24Zugang : Bool
   adrRL2013Zugang : Ergebnis
@@ -264,8 +294,7 @@ def vergleicheBasiskontoAblehnungPadVsAdr (istVerbraucher : Bool) :
     , gegenleistung := .entgelt
     , phase := .vorvertraglichOhneVertragsschluss
     , ausschluss := .keiner
-    , gelisteteAsStelle := true
-    , gemeinsamesErsuchenDrittlandArt5Abs1a := false }
+    , gelisteteAsStelle := true }
   { padArt24Zugang := EuLawLean.Zahlungskonten.adrZugangAnspruchArt24 istVerbraucher true
   , adrRL2013Zugang := imGeltungsbereichArt2 .erstfassung2013 anfrage
   , adrRL2025Zugang := imGeltungsbereichArt2 .modernisiert2025Ab20280920 anfrage }
@@ -273,27 +302,37 @@ def vergleicheBasiskontoAblehnungPadVsAdr (istVerbraucher : Bool) :
 /-! ## Live-Cross-Act-Brücke 4: PSD2 (`EuLawLean.PSD2`) -/
 
 /-- **Live-Cross-Act-Funktion (PSD2 Art. 101 Abs. 2 & Art. 102 Abs. 1 × ADR-RL Art. 5 Abs. 9
-    UAbs. 3 Buchst. a & Art. 8 Buchst. e):**
+    UAbs. 3 Buchst. a/c & Art. 8 Buchst. e):**
     Koppelt die zweistufige PSD2-Beschwerdebearbeitung (`EuLawLean.PSD2.beschwerdeAntwortFristgerechtArt101`,
     `15`/`35` Arbeitstage) mit der anschließenden ADR-Ergebnisfrist (`ergebnisFristgerechtArt8e`,
-    `90` Kalendertage) und leitet aus der zwingenden ADR-Anwendbarkeit auf ZDL (Art. 102 Abs. 1
-    UAbs. 2 PSD2) unmittelbar die Befreiung von der 20-Tage-Antwortpflicht nach Art. 5 Abs. 9
-    UAbs. 3 Buchst. a ab. -/
+    `90` Kalendertage) sowie der Antwortpflichtprüfung nach Art. 5 Abs. 9 n. F.
+    **Präzisierung (Art. 102 Abs. 1 PSD2 vs. Art. 5 Abs. 9 UAbs. 3 Buchst. a ADR-RL):** Art. 102 Abs. 1 UAbs. 2 PSD2 verlangt die Anwendbarkeit von
+    AS-Verfahren auf Zahlungsdienstleister; die Ausnahme nach Art. 5 Abs. 9 UAbs. 3 Buchst. a
+    (oder c) ADR-RL hängt jedoch davon ab, ob den ZDL eine **konkrete gesetzliche oder vertragliche
+    Teilnahmeverpflichtung** am konkreten AS-Verfahren trifft. Diese wird deshalb ausdrücklich als
+    Parameter `teilnahmeAusnahmeArt5Abs9` übergeben (nicht fest eingesetzt!). -/
 structure Psd2ZuAdrVerfahrensKette where
   psd2VorbeschwerdeFristgerecht : Ergebnis
   adrAntwortPflichtArt5Abs9FuerZdl : Bool
   adrErgebnisFristgerechtArt8e : Ergebnis
 deriving DecidableEq, Repr
 
-def pruefePsd2ZuAdrKette (psd2Anfrage : EuLawLean.PSD2.BeschwerdeAntwortAnfrageArt101)
-    (adrKalendertage : Nat) (adrHochKomplex : Option Bool) (adrUnterrichtet : Bool) :
+def pruefePsd2ZuAdrKette
+    (niederlassungZdl : UnternehmerNiederlassung)
+    (teilnahmeAusnahmeArt5Abs9 : AntwortPflichtAusnahmeArt5Abs9)
+    (psd2Anfrage : EuLawLean.PSD2.BeschwerdeAntwortAnfrageArt101)
+    (adrKalendertage : Nat)
+    (adrHochKomplex : Option Bool)
+    (adrAsStelleErmessensEntscheidung : Bool)
+    (adrMitteilungVerlaengerungUndDauer : Bool) :
     Psd2ZuAdrVerfahrensKette :=
   { psd2VorbeschwerdeFristgerecht := EuLawLean.PSD2.beschwerdeAntwortFristgerechtArt101 psd2Anfrage
   , adrAntwortPflichtArt5Abs9FuerZdl :=
-      antwortPflichtBestehtArt5Abs9 .modernisiert2025Ab20280920 (.euMitgliedstaat .DE) true
-        .gesetzlichZurTeilnahmeVerpflichtet
+      antwortPflichtBestehtArt5Abs9 .modernisiert2025Ab20280920 niederlassungZdl true
+        teilnahmeAusnahmeArt5Abs9
   , adrErgebnisFristgerechtArt8e :=
-      ergebnisFristgerechtArt8e adrKalendertage adrHochKomplex adrUnterrichtet }
+      ergebnisFristgerechtArt8e adrKalendertage adrHochKomplex
+        adrAsStelleErmessensEntscheidung adrMitteilungVerlaengerungUndDauer }
 
 /-! ## Live-Cross-Act-Brücke 5: Rom-I-VO (`EuLawLean.RomI`) × ADR Art. 11 Abs. 1 Buchst. b -/
 
@@ -305,6 +344,9 @@ def pruefePsd2ZuAdrKette (psd2Anfrage : EuLawLean.PSD2.BeschwerdeAntwortAnfrageA
     * Zunächst prüft `EuLawLean.RomI.art6SchutzbereichErfuellt v`, ob das Vertragsstatut überhaupt
       nach Art. 6 Abs. 1–2 Rom-I-VO bestimmt wird (Ausnahmen des Art. 6 Abs. 4 wie Einzelflug oder
       reine Auslandsdienstleistung liefern `false` → `.kollisionAusserhalbArt6RomI`!).
+    * **Hinweis zum Einzelflug:** Beim Personenbeförderungsvertrag (`.befoerderungEinzeln`) greift
+      kollisionsrechtlich daneben eigenständig **Art. 5 Abs. 2 Rom-I-VO** (eingeschränkte
+      Rechtswahl), ohne jedoch Art. 11 Abs. 1 Buchst. b RL 2013/11/EU auszulösen.
     * Nur bei `.auferlegteLoesung` UND erfülltem Art.-6-Schutzbereich greift Art. 11 Abs. 1
       Buchst. b (`true`); im Rechtswahlfall zeigt zusätzlich
       `EuLawLean.RomI.verbraucherZwingenderSchutzVorrangArt6Abs2 v`, ob konkret ein Schutzentzug
@@ -321,29 +363,38 @@ def adrArt11SchutzGekoppeltAnRomI (ziel : VerfahrensZielAdr)
 /-! ## Maschinell bewiesene Stichtags- und Cross-Act-Theoreme -/
 
 /-- **Vollständige Stichtagsarchitektur (`2013`–`2028`) mit beidseitigen Tageskanten:**
-    Beweist sämtliche Phasenübergänge von der Umsetzung der RL 2013/11/EU (`9. 7. 2015`) über die
-    vorzeitige CPC-Nr.-22-Streichung (`19. 1. 2025`), den ODR-Beschwerdeschluss (`20. 3. 2025`),
-    die ODR-Aufhebung (`20. 7. 2025`), die Fälligkeit des Kommissionsinstruments (`20. 4. 2026`)
-    bis zum Anwendungsbeginn der ADR-Modernisierungs-RL (`20. 9. 2028`) sowie die exakte
-    Übereinstimmung der Stichtagskonstanten mit `EuLawLean.CPC` und `EuLawLean.Verbandsklagen`. -/
+    Beweist sämtliche Phasenübergänge von der Umsetzung der RL 2013/11/EU (`9. 7. 2015`, noch
+    **kein** ODR-Vollbetrieb!) über den Beginn der Art.-14-ODR-Linkpflicht und die erste
+    AS-Stellen-Liste (`9. 1. 2016`), den öffentlichen ODR-Betriebsstart (`15. 2. 2016`,
+    `52017DC0744`), die vorzeitige CPC-Nr.-22-Streichung (`19. 1. 2025`), den ODR-Beschwerdeschluss
+    (`20. 3. 2025`), die ODR-Aufhebung samt spätestem Löschtermin (`20. 7. 2025`), die Fälligkeit
+    des Kommissionsinstruments (`20. 4. 2026`) bis zum Anwendungsbeginn der ADR-Modernisierungs-RL
+    (`20. 9. 2028`) sowie die exakte Übereinstimmung der Stichtagskonstanten mit `EuLawLean.CPC`
+    und `EuLawLean.Verbandsklagen`. -/
 theorem stichtage_gesamtarchitektur_beidseitige_kanten :
     -- Exakte Synchronität mit den bestehenden Modulen CPC und Verbandsklagen:
+    stichtagErsteListeAdr2016 = stichtagOdrAnwendungUndLinkPflichtStart ∧
     stichtagOdrAufhebungsVOInkrafttreten = EuLawLean.CPC.stichtagOdrStreichungCpc ∧
     stichtagOdrAufhebungUndLoeschung = EuLawLean.CPC.stichtagOdrMaterielleAufhebung ∧
     stichtagAnwendungReform2025 = EuLawLean.Verbandsklagen.stichtagODRStreichungAnhangI ∧
     -- Monotone Ordnung aller Schlüsselstichtage:
     stichtagInkrafttretenAdr2013 < stichtagUmsetzungAdr2013 ∧
     stichtagUmsetzungAdr2013 < stichtagErsteListeAdr2016 ∧
-    stichtagErsteListeAdr2016 < stichtagOdrAufhebungsVOInkrafttreten ∧
+    stichtagErsteListeAdr2016 < stichtagOdrOeffentlicherStart ∧
+    stichtagOdrOeffentlicherStart < stichtagOdrAufhebungsVOInkrafttreten ∧
     stichtagOdrAufhebungsVOInkrafttreten < stichtagOdrBeschwerdeSchluss ∧
     stichtagOdrBeschwerdeSchluss < stichtagOdrAufhebungUndLoeschung ∧
     stichtagOdrAufhebungUndLoeschung < stichtagInkrafttretenReform2025 ∧
     stichtagInkrafttretenReform2025 < stichtagKommissionsInstrumentArt20Abs8 ∧
     stichtagKommissionsInstrumentArt20Abs8 < stichtagUmsetzungUndKontaktstellenMeldung2025 ∧
     stichtagUmsetzungUndKontaktstellenMeldung2025 < stichtagAnwendungReform2025 ∧
-    -- Beidseitige Tageskanten jeder einzelnen Phase:
+    -- Beidseitige Tageskanten jeder einzelnen Phase (inkl. ODR-Startkanten 20160109 & 20160215!):
     adrGesamtPhaseAmDatum 20150708 = .vorUmsetzung2015 ∧
-    adrGesamtPhaseAmDatum 20150709 = .erstfassungMitOdrVollbetrieb ∧
+    adrGesamtPhaseAmDatum 20150709 = .erstfassungVorOdrAnwendung ∧
+    adrGesamtPhaseAmDatum 20160108 = .erstfassungVorOdrAnwendung ∧
+    adrGesamtPhaseAmDatum 20160109 = .erstfassungOdrLinkPflichtVorOeffentlichemStart ∧
+    adrGesamtPhaseAmDatum 20160214 = .erstfassungOdrLinkPflichtVorOeffentlichemStart ∧
+    adrGesamtPhaseAmDatum 20160215 = .erstfassungMitOdrVollbetrieb ∧
     adrGesamtPhaseAmDatum 20250118 = .erstfassungMitOdrVollbetrieb ∧
     adrGesamtPhaseAmDatum 20250119 = .cpcNr22GestrichenOdrNochOffen ∧
     adrGesamtPhaseAmDatum 20250319 = .cpcNr22GestrichenOdrNochOffen ∧
@@ -359,11 +410,12 @@ theorem stichtage_gesamtarchitektur_beidseitige_kanten :
   decide
 
 /-- **Live-Cross-Act-Satz 1 & 2 (ADR × `Verbandsklagen` Anhang I Nr. (43)/(44) × `CPC` Anhang Nr. 21/22):**
-    1. **Durchsetzungslücke bei der 20-Arbeitstage-Antwortpflicht (Art. 5 Abs. 9 n. F.):** Ein
-       Verstoß gegen **Art. 13** RL 2013/11/EU eröffnet sowohl die kollektive Verbandsklage nach
-       Anhang I Nr. `(43)` (`.ja`) als auch die CPC-Zusammenarbeit nach Anhang Nr. `21` (`true`);
-       systematische Verstöße gegen die neue **20-Arbeitstage-Antwortpflicht des Art. 5 Abs. 9**
-       fallen aus **beiden** unionsrechtlichen Durchsetzungsregimen heraus (`.nein` bzw. `false`)!
+    1. **Anhangerfassung (Art. 13 vs. Art. 5 Abs. 9 n. F.):** Ein Verstoß gegen **Art. 13**
+       RL 2013/11/EU fällt unter Verbandsklagen Anhang I Nr. `(43)` (`.ja`) und die lokale
+       CPC-Anhang-Nr.-21-Zuordnung (`true`); die neue Antwortpflicht des **Art. 5 Abs. 9 n. F.**
+       wird von beiden ADR-Anhangseinträgen nicht erfasst (`.nein` bzw. `false`). *Eingrenzung:*
+       Die Anhangerfassung besagt für sich noch nichts über sonstige Amtshilfe- oder
+       Verbandsklagevoraussetzungen.
     2. **Dreifacher ODR-Zeitbruch über CPC und Verbandsklagen:**
        * Am `19. 1. 2025`: CPC-Anhang Nr. 22 bereits gestrichen (`false`), ODR-Beschwerdeeinreichung
          noch offen (`true`), Verbandsklagen Anhang I Nr. `(44)` aktiv (`true`).
@@ -396,7 +448,8 @@ theorem bruecke_adr_verbandsklagen_und_cpc :
     Vertragsschluss!), so gewährt die sektorale **Zahlungskonten-RL Art. 24** i. V. m. ErwG 52
     zwingend Zugang zu einer RL-2013/11-konformen AS-Stelle (`true`), während der horizontale
     Mindestgeltungsbereich der **RL 2013/11/EU Art. 2 Abs. 1** sowohl `2013` als auch nach der
-    Modernisierung `2025` mangels Vertragsschlusses `.nein` liefert! -/
+    Modernisierung `2025` mangels Vertragsschlusses `.nein` liefert (unbeschadet freiwilliger
+    nationaler Erweiterungen nach Art. 2 Abs. 3 ADR-RL). -/
 theorem bruecke_adr_vs_pad_vorvertragliche_asymmetrie :
     let ergVerbraucher := vergleicheBasiskontoAblehnungPadVsAdr true
     let ergNichtVerbraucher := vergleicheBasiskontoAblehnungPadVsAdr false
@@ -407,9 +460,12 @@ theorem bruecke_adr_vs_pad_vorvertragliche_asymmetrie :
   decide
 
 /-- **Live-Cross-Act-Satz 4 (ADR × `EuLawLean.PSD2` Art. 101 Abs. 2 & Art. 102 Abs. 1):**
-    1. Durch Art. 102 Abs. 1 UAbs. 2 PSD2 (zwingende ADR-Anwendbarkeit auf Zahlungsdienstleister)
-       greift die Ausnahme des **Art. 5 Abs. 9 UAbs. 3 Buchst. a RL 2013/11/EU n. F.** — es
-       besteht keine 20-Tage-Antwortpflicht (`false`).
+    1. **Differenzierte Antwortpflichtprüfung (Art. 102 Abs. 1 PSD2 × Art. 5 Abs. 9 UAbs. 3 Buchst. a ADR-RL):** Besteht für den Zahlungsdienstleister
+       aufgrund nationaler Umsetzung des Art. 102 Abs. 1 PSD2 eine **konkrete gesetzliche**
+       (oder vertragliche) Pflicht zur Teilnahme am konkreten AS-Verfahren, greift Art. 5 Abs. 9
+       UAbs. 3 Buchst. a (bzw. c) ADR-RL (`adrAntwortPflichtArt5Abs9FuerZdl = false`); fehlt eine
+       solche konkrete Teilnahmepflicht (`.keineAusnahme`), besteht auch für einen EU-ZDL die
+       Antwortpflicht (`true`)!
     2. Zweistufiger Fristenvergleich: Interne ZDL-Beschwerde (`15` vs. `16` Arbeitstage regulär,
        `35` vs. `36` Arbeitstage maximal nach `EuLawLean.PSD2.beschwerdeAntwortFristgerechtArt101`)
        + anschließende AS-Verfahrensfrist (`90` Kalendertage regulär nach Art. 8 Buchst. e ADR-RL). -/
@@ -420,20 +476,28 @@ theorem bruecke_adr_vs_psd2_fristen_und_teilnahmepflicht :
       ⟨35, true, some true, true, 15⟩
     let psd2Ueber35 : EuLawLean.PSD2.BeschwerdeAntwortAnfrageArt101 :=
       ⟨36, true, some true, true, 15⟩
-    let kette15 := pruefePsd2ZuAdrKette psd2Ok15 90 (some false) false
-    let kette35 := pruefePsd2ZuAdrKette psd2Ausnahme35 90 (some false) false
-    let kette36 := pruefePsd2ZuAdrKette psd2Ueber35 91 (some false) true
+    let ketteMitTeilnahmepflicht :=
+      pruefePsd2ZuAdrKette (.euMitgliedstaat .DE) .gesetzlichZurTeilnahmeVerpflichtet
+        psd2Ok15 90 (some false) false false
+    let ketteVertraglich :=
+      pruefePsd2ZuAdrKette (.euMitgliedstaat .DE) .vertraglichBereitsVerpflichtet
+        psd2Ausnahme35 90 (some false) false false
+    let ketteOhneKonkreteTeilnahmepflicht :=
+      pruefePsd2ZuAdrKette (.euMitgliedstaat .DE) .keineAusnahme
+        psd2Ueber35 91 (some false) true true
     EuLawLean.PSD2.beschwerdeFristRegelArbeitstageArt101 = 15 ∧
     EuLawLean.PSD2.beschwerdeFristAusnahmeMaxArbeitstageArt101 = 35 ∧
     antwortFristRegelArbeitstageArt5Abs9 = 20 ∧
     antwortFristMaxArbeitstageArt5Abs9 = 30 ∧
     ergebnisFristKalendertageArt8e = 90 ∧
-    kette15.psd2VorbeschwerdeFristgerecht = .ja ∧
-    kette15.adrAntwortPflichtArt5Abs9FuerZdl = false ∧
-    kette15.adrErgebnisFristgerechtArt8e = .ja ∧
-    kette35.psd2VorbeschwerdeFristgerecht = .ja ∧
-    kette36.psd2VorbeschwerdeFristgerecht = .nein ∧
-    kette36.adrErgebnisFristgerechtArt8e = .nein := by
+    ketteMitTeilnahmepflicht.psd2VorbeschwerdeFristgerecht = .ja ∧
+    ketteMitTeilnahmepflicht.adrAntwortPflichtArt5Abs9FuerZdl = false ∧
+    ketteMitTeilnahmepflicht.adrErgebnisFristgerechtArt8e = .ja ∧
+    ketteVertraglich.psd2VorbeschwerdeFristgerecht = .ja ∧
+    ketteVertraglich.adrAntwortPflichtArt5Abs9FuerZdl = false ∧
+    ketteOhneKonkreteTeilnahmepflicht.psd2VorbeschwerdeFristgerecht = .nein ∧
+    ketteOhneKonkreteTeilnahmepflicht.adrAntwortPflichtArt5Abs9FuerZdl = true ∧
+    ketteOhneKonkreteTeilnahmepflicht.adrErgebnisFristgerechtArt8e = .nein := by
   decide
 
 /-- **Live-Cross-Act-Satz 5 (ADR Art. 11 Abs. 1 Buchst. b × `EuLawLean.RomI` Art. 6 Abs. 1–2 und Abs. 4):**
@@ -443,10 +507,11 @@ theorem bruecke_adr_vs_psd2_fristen_und_teilnahmepflicht :
        AS-Lösung greift die Rechtmäßigkeitsgarantie des Art. 11 Abs. 1 Buchst. b (`true`), bei
        einer bloß **vorgeschlagenen** Lösung hingegen nicht (`false`).
     2. **Fortwirkung der Rom-I-Art.-6-Abs.-4-Ausnahmen in ADR Art. 11 Abs. 1 Buchst. b:** Bei
-       einem grenzübergreifenden **Einzelflug** (`.befoerderungEinzeln`) oder einer **reinen
+       einem grenzübergreifenden **Einzelflug** (`.befoerderungEinzeln`; kollisionsrechtlich gilt
+       daneben eigenständig **Art. 5 Abs. 2 Rom-I-VO**!) oder einer **reinen
        Auslands-Hotelleistung** (`.reineAuslandsdienstleistung`) schließt Art. 6 Abs. 4 Rom-I-VO
-       den Art. 6 aus (`false`), sodass auch **Art. 11 Abs. 1 Buchst. b RL 2013/11/EU** selbst bei
-       auferlegten Lösungen nicht greift (`false`)!
+       den Art. 6 aus (`false`), sodass **Art. 11 Abs. 1 Buchst. b RL 2013/11/EU** selbst bei
+       auferlegten Lösungen nicht greift (`false`).
     3. **Gegenausnahme Pauschalreise (`.pauschalreise`):** Über Art. 6 Abs. 4 Buchst. b Rom-I-VO
        bleibt Art. 6 anwendbar (`true`), sodass Art. 11 Abs. 1 Buchst. b bei auferlegten
        AS-Lösungen voll schützt (`true`). -/

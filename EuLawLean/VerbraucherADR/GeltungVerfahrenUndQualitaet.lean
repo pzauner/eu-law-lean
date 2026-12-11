@@ -32,17 +32,23 @@ Quellen-, Sprach- und Strukturhinweise (streng anhand `32013L0011`, `02013L0011-
   außergerichtliche Rechtsbehelfsverfahren an, „sofern in dieser Richtlinie nichts anderes vorgesehen
   ist“. ErwG 11 RL (EU) 2025/2647 weist jedoch Art. 21 VO (EU) 2022/2065 (DSA) für Streitigkeiten
   über Inhaltsmoderation den Vorrang zu, ohne Art. 3 operativ zu ändern (`LesartDsaArt21VsAdrArt3Abs1`).
-* **Unbegrenzte Verlängerungsbefugnis der 90-Tage-Frist (Art. 8 Buchst. e):** Die 90-Kalendertage-
-  Frist läuft erst ab Eingang der *vollständigen Beschwerdeakte* und darf bei hoch komplexen
-  Streitigkeiten von der AS-Stelle „nach eigenem Ermessen“ ohne unionsrechtliche Höchstgrenze
-  verlängert werden (anders als die starre 30-Arbeitstage-Obergrenze in Art. 5 Abs. 9 n. F.).
-* **Rechtmäßigkeitsschutz (Art. 11) und Verjährungsschutz (Art. 12) je nach Verfahrensziel:**
+* **Verlängerungsbefugnis der 90-Tage-Frist ohne bezifferte Obergrenze (Art. 8 Buchst. e):** Die
+  90-Kalendertage-Frist läuft erst ab Eingang der *vollständigen Beschwerdeakte* und darf bei hoch
+  komplexen Streitigkeiten von der AS-Stelle „nach eigenem Ermessen“ verlängert werden, sofern die
+  Parteien von **jeder** Verlängerung und von der zu erwartenden Zeitspanne bis zur Beilegung
+  unterrichtet werden. Art. 8 Buchst. e enthält keine gesetzlich bezifferte Höchstdauer (anders als
+  die starre 30-Arbeitstage-Obergrenze in Art. 5 Abs. 9 n. F.); bei national vorgeschriebener
+  vorgerichtlicher Pflichtmediation bleibt jedoch die eigenständige Grenze aus EuGH *Menini*
+  (C-75/16: keine erhebliche Verzögerung des Gerichtszugangs nach Art. 47 GRCh) maßgeblich.
+* **Rechtmäßigkeitsschutz (Art. 11) und Verjährungsschutz (Art. 12) je nach Bindungswirkung:**
   - Art. 11 Abs. 1 bindet an zwingendes Verbraucherrecht (einschl. Art. 6 Abs. 1–2 Rom-I-VO) nur
     bei *auferlegten* (verbindlichen) Lösungen; bei bloß vorgeschlagenen Lösungen warnt Art. 9 Abs. 2
     Buchst. b Ziff. iii ausdrücklich vor Abweichungen von Rechtsvorschriften.
-  - Art. 12 Abs. 1 schützt vor Verjährungsablauf ausdrücklich nur bei *nicht verbindlichen*
-    AS-Verfahren und lässt nach Art. 12 Abs. 2 internationale Übereinkommen (z. B. Montrealer
-    Übereinkommen) unberührt.
+  - Art. 12 Abs. 1 schützt vor Verjährungsablauf bei AS-Verfahren, deren **konkretes Ergebnis**
+    nicht verbindlich ist (unter Berücksichtigung des Art. 9 Abs. 3, wonach selbst bei einer
+    vorgeschlagenen Lösung nationale Bindungswirkung für den Unternehmer eintreten kann), und lässt
+    nach Art. 12 Abs. 2 einschlägige **Verjährungsbestimmungen** internationaler Übereinkommen
+    (z. B. Montrealer Übereinkommen) unberührt.
 * **Veraltete Verweise auf RL 95/46/EG bis 19. 9. 2028:** Art. 5 Abs. 2 Buchst. f und Art. 17 Abs. 3
   der Erstfassung `32013L0011` verweisen noch auf die durch Art. 94 Abs. 2 DSGVO rechtlich
   umgeleitete RL 95/46/EG; erst ab 20. 9. 2028 ersetzt RL (EU) 2025/2647 den Verweis durch
@@ -67,32 +73,44 @@ Modelliert:
   gegen personenbezogene Daten unter Ausschluss des Art. 3 Abs. 1a VRRL sowie vorvertragliche
   Pflichten bei Vertragsschluss), Ausschlüsse des Art. 2 Abs. 2 (inkl. Einzelunternehmer-Stellen
   mit Gegenausnahme Art. 6 Abs. 3) und Kollisionsregel des Art. 3 Abs. 1.
-* **Art. 5 Abs. 1, 1a, 2, 4–6:** Zugang bei EU- und Drittlandunternehmern (gemeinsames Ersuchen,
-  Rechtswahlbedingungen und zwingender Verbraucherschutz nach Abs. 1a UAbs. 3), digitale und nicht
-  digitale Zugänglichkeit, Transparenz und menschliche Überprüfung bei automatisierten Mitteln
-  (Abs. 2 Buchst. d–e n. F.), Fallbündelung (Abs. 2 Buchst. f n. F.), sämtliche sechs
-  Ablehnungsgründe des Art. 5 Abs. 4 Buchst. a–f (inkl. 2025-Schranke gegen unverhältnismäßige
-  Kontaktvorschriften in Buchst. a, 1-Jahres-Mindestfrist in Buchst. e und 3-Wochen-Begründungsfrist
-  in Abs. 4 UAbs. 2) sowie Wegfall einer Auffangstellenpflicht (Abs. 6).
+* **Art. 5 Abs. 1, 1a, 2, 4–6:** Getrennte Prüfung von materiellem Geltungsbereich (Art. 2 Abs. 1
+  i. V. m. Art. 4 Abs. 1 Buchst. fa) und Drittland-Zugangsvoraussetzungen nach Art. 5 Abs. 1a
+  UAbs. 1–3 (gemeinsames Ersuchen, zulässige nationale Rechtswahl-, Verfahrensregel- und
+  Betriebsschutzbedingungen nach UAbs. 2 sowie zwingender Verbraucherschutz nach UAbs. 3),
+  digitale und nicht digitale Zugänglichkeit, Transparenz und menschliche Überprüfung bei
+  automatisierten Mitteln (Abs. 2 Buchst. d–e n. F.), Fallbündelung (Abs. 2 Buchst. f n. F.),
+  sämtliche sechs Ablehnungsgründe des Art. 5 Abs. 4 Buchst. a–f (inkl. 2025-Schranke gegen
+  unverhältnismäßige Kontaktvorschriften in Buchst. a, kalender- und schaltjahresgenaue
+  1-Jahres-Mindestfrist nach Art. 3 VO 1182/71 in Buchst. e und 3-Wochen-Begründungsfrist in
+  Abs. 4 UAbs. 2) sowie Wegfall einer Auffangstellenpflicht (Abs. 6).
 * **Art. 6–12:** Unabhängigkeits- und Fachwissensanforderungen (einschl. Art. 6 Abs. 3 für
   unternehmenseigene Stellen: 3-Jahres-Amtszeit, 3-Jahres-Karenzzeit, 2025-Datentrennung Buchst. aa
-  und verpflichtende Schulungen Abs. 6 n. F.), Effektivität und 90-Kalendertage-Frist (Art. 8),
-  Fairness und Warnhinweise (Art. 9), Handlungsfreiheit und Unverbindlichkeit vorgängiger
-  Gerichtsweg-Ausschlussklauseln (Art. 10), Rechtmäßigkeit und Rom-I-Mindestschutz nur bei
-  auferlegten Lösungen (Art. 11) sowie Verjährungshemmung (Art. 12).
+  und verpflichtende Schulungen Abs. 6 n. F.), Effektivität und 90-Kalendertage-Frist inkl.
+  Ermessens- und Unterrichtungsvoraussetzungen (Art. 8), Fairness-Anker (Art. 9 Abs. 2–3),
+  Handlungsfreiheit und spezielle Unverbindlichkeitsregel für vorgängige Gerichtsweg-Ausschlussklauseln
+  sowie zwingende Vorabinformation auch bei gesetzlicher Unternehmerbindung (Art. 10),
+  Rechtmäßigkeit und Rom-I-Mindestschutz nur bei auferlegten Lösungen (Art. 11) sowie
+  Verjährungshemmung anhand der konkreten Ergebnisbindung (Art. 12 i. V. m. Art. 9 Abs. 3).
 * **EuGH, Urteil vom 14. 6. 2017, Rs. C-75/16 (*Menini und Rampanelli*, `ECLI:EU:C:2017:457`):**
   Kumulative Unionsrechtskonformitätskriterien für mitgliedstaatlich verpflichtende vorgerichtliche
-  ADR- bzw. Mediationsverfahren nach Art. 1 Satz 2 RL 2013/11/EU i. V. m. Art. 47 GRCh.
+  ADR- bzw. Mediationsverfahren nach Art. 1 Satz 2 RL 2013/11/EU i. V. m. Art. 47 GRCh (einschl.
+  Rn. 70 zur zulässigen Pflichtteilnahme an einem ersten Treffen unter der zwingenden Voraussetzung
+  anschließenden freien Abbruchs ohne wichtigen Grund).
 
 Nicht modelliert:
 * Mitgliedstaatliche Erweiterungen über die Mindestharmonisierung hinaus (Art. 2 Abs. 3 Satz 2,
   z. B. freiwillige Einbeziehung von Kleinstunternehmen oder B2B nach ErwG 39 RL (EU) 2025/2647).
+* Einzelne Verfahrensschritte der allgemeinen Fairness nach Art. 9 Abs. 1–2 (wie konkrete
+  Stellungnahmefristen oder Überlegungsfristen) werden außerhalb von Art. 9 Abs. 2 Buchst. a
+  (*Menini*) und Art. 9 Abs. 3 (Ergebnisbindung in Art. 12) als Zitatkontext erfasst, nicht als
+  eigene Entscheidungsfunktionen zerlegt.
 * Konkrete nationale Schwellenbeträge und deren Einzelfallbewertung einer „erheblichen
   Beeinträchtigung“ (Art. 5 Abs. 5) sowie die konkrete Höhe einer „Schutzgebühr“ (Art. 8 Buchst. c):
   werden ehrlich als `Option Bool` übergeben (`none` → `.offen`).
-* Unternehmer-Informationspflichten (Art. 13), 20-Arbeitstage-Antwortpflicht (Art. 5 Abs. 8–9),
-  Kontaktstellen, Behördenaufsicht, ODR-Aufhebung (VO (EU) 2024/3228) und Cross-Act-Brücken:
-  folgen in `InformationspflichtenUndReform2025.lean` und `CrossActBrueckenUndStichtage.lean`.
+* Unternehmer-Informationspflichten (Art. 13), Einladungs- und 20-Arbeitstage-Antwortpflicht
+  (Art. 5 Abs. 8–9), Kontaktstellen, Behördenaufsicht, ODR-Aufhebung (VO (EU) 2024/3228) und
+  Cross-Act-Brücken: folgen in `InformationspflichtenUndReform2025.lean` und
+  `CrossActBrueckenUndStichtage.lean`.
 -/
 
 namespace EuLawLean.VerbraucherADR
@@ -173,6 +191,40 @@ def vonOption : Option Bool → Ergebnis
 /-- Wandelt `Bool` in `Ergebnis` um. -/
 def vonBool (b : Bool) : Ergebnis :=
   if b then .ja else .nein
+
+/-- Schaltjahresprüfung im gregorianischen Kalender. -/
+def istSchaltjahr (jahr : Nat) : Bool :=
+  (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0
+
+/-- Anzahl der Kalendertage eines Monats (`1`–`12`) im angegebenen Jahr. -/
+def tageImMonat (jahr monat : Nat) : Nat :=
+  match monat with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if istSchaltjahr jahr then 29 else 28
+  | _ => 30
+
+/-- Kalender- und tagesgenaue Addition von `monate` Kalendermonaten auf ein Datum im Format
+    `JJJJMMTT` gemäß **Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71** (gleicher
+    Kalendertag im Zielmonat; existiert dieser Tag im Zielmonat nicht — z. B. 31. Januar + 1 Monat
+    oder 29. Februar + 12 Monate —, endet die Frist mit Ablauf des letzten Tages des Zielmonats).
+    Etwaige Wochenend- oder Feiertagsverschiebungen nach Art. 3 Abs. 4 VO 1182/71 bleiben
+    gegebenenfalls gesondert vorbehalten. -/
+def addiereMonateDatum (startDatum : DatumZahl) (monate : Nat) : DatumZahl :=
+  let jahr := startDatum / 10000
+  let monat := (startDatum % 10000) / 100
+  let tag := startDatum % 100
+  let gesamtMonate0 := (monat - 1) + monate
+  let zielJahr := jahr + gesamtMonate0 / 12
+  let zielMonat := (gesamtMonate0 % 12) + 1
+  let zielTag := min tag (tageImMonat zielJahr zielMonat)
+  zielJahr * 10000 + zielMonat * 100 + zielTag
+
+/-- Kalender- und tagesgenaue Addition von `jahre` Kalenderjahren auf ein Datum im Format
+    `JJJJMMTT` gemäß **Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71**
+    (entspricht `12 * jahre` Kalendermonaten unter exakter Schaltjahresbehandlung). -/
+def addiereJahreDatum (startDatum : DatumZahl) (jahre : Nat) : DatumZahl :=
+  addiereMonateDatum startDatum (jahre * 12)
 
 /-! ## Wörtliche Zitate (`32013L0011`, `02013L0011-20280920`, `32025L2647`) -/
 
@@ -259,12 +311,22 @@ def art4a_neu : Zitat := zitat "02013L0011-20280920" "Art. 4a"
   "Die Mitgliedstaaten verfügen über Maßnahmen, mit denen die Beteiligung von Unternehmern und \
   Verbrauchern an AS-Verfahren gefördert wird."
 
-def art5_1a_neu : Zitat := zitat "02013L0011-20280920" "Art. 5 Abs. 1a"
+def art5_1a_neu : Zitat := zitat "02013L0011-20280920" "Art. 5 Abs. 1a UAbs. 1"
   "Die Mitgliedstaaten erleichtern zudem den Zugang der in ihrem jeweiligen Hoheitsgebiet \
   wohnhaften Verbrauchern zu AS-Verfahren zur Beilegung von unter diese Richtlinie fallenden \
   Drittlandunternehmer-Streitigkeiten und sorgen dafür, dass diese Streitigkeiten auf gemeinsames \
   Ersuchen des Verbrauchers und des Drittlandunternehmers einer AS-Stelle vorgelegt werden \
   können, die den Anforderungen dieser Richtlinie genügt."
+
+def art5_1a_uabs2_neu : Zitat := zitat "02013L0011-20280920" "Art. 5 Abs. 1a UAbs. 2"
+  "Die Mitgliedstaaten können den Zugang zu AS-Verfahren zur Beilegung einer \
+  Drittlandunternehmer-Streitigkeit davon abhängig machen, dass die Parteien eine Vereinbarung \
+  über die Beilegung dieser Streitigkeit auf der Grundlage des in dem Mitgliedstaat, in dem die \
+  AS-Stelle eingerichtet ist und in dem der betreffende Verbraucher wohnhaft ist, anwendbaren \
+  Rechts treffen und der Unternehmer sich verpflichtet, sich an die AS-Verfahrensregeln zu halten, \
+  die gegebenenfalls regelmäßig anfallende Gebühren einschließen. Die Mitgliedstaaten können \
+  zusätzliche Bedingungen festlegen, um sicherzustellen, dass die Befassung mit solchen \
+  Streitigkeiten den effektiven Betrieb der AS-Stellen nicht ernsthaft beeinträchtigt."
 
 def art5_1a_uabs3_neu : Zitat := zitat "02013L0011-20280920" "Art. 5 Abs. 1a UAbs. 3"
   "Die Vereinbarung zwischen dem Unternehmer und dem Verbraucher über das anzuwendende Recht \
@@ -377,6 +439,11 @@ def art9_2_a_b : Zitat := zitat "32013L0011" "Art. 9 Abs. 2 Buchst. a–b"
   nicht; ii) dass die Beteiligung an dem Verfahren die Möglichkeit nicht ausschließt, die \
   Durchsetzung ihrer Rechte vor Gericht zu suchen; iii) dass die vorgeschlagene Lösung anders \
   sein kann als das Ergebnis eines Gerichtsverfahrens, in dem Rechtsvorschriften angewandt werden;"
+
+def art9_3 : Zitat := zitat "32013L0011" "Art. 9 Abs. 3"
+  "(3) Sehen AS-Verfahren im Einklang mit nationalem Recht vor, dass ihre Ergebnisse für den \
+  Unternehmer verbindlich werden, sobald der Verbraucher die vorgeschlagene Lösung akzeptiert hat, \
+  so gilt Artikel 9 Absatz 2 nur für den Verbraucher."
 
 def art10_1_2 : Zitat := zitat "32013L0011" "Art. 10 Abs. 1–2"
   "(1) Die Mitgliedstaaten stellen sicher, dass eine Vereinbarung zwischen einem Verbraucher und \
@@ -508,7 +575,11 @@ inductive AusschlussGrundArt2Abs2 where
   | oeffentlicheWeiterOderHochschulbildung
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung des Geltungsbereichs nach Art. 2 Abs. 1–2 und Art. 4. -/
+/-- Sachverhalt zur Prüfung des materiellen Geltungsbereichs nach Art. 2 Abs. 1–2 und Art. 4.
+    Hinweis: Das gemeinsame Ersuchen für Drittlandunternehmer-Streitigkeiten ist keine
+    Voraussetzung des materiellen Geltungsbereichs nach Art. 2 Abs. 1 i. V. m. Art. 4 Abs. 1
+    Buchst. fa, sondern Zugangsvoraussetzung für die Vorlage an eine AS-Stelle nach Art. 5 Abs. 1a
+    (gesondert modelliert in `ZugangDrittlandAnfrageArt5Abs1a` / `zugangDrittlandStreitigkeitArt5Abs1a`). -/
 structure GeltungsAnfrageArt2 where
   /-- Handelt der Beschwerdeführer als Verbraucher (Art. 4 Abs. 1 Buchst. a; bei Dual-Purpose
       ErwG 18 `none` → `.offen`)? -/
@@ -525,9 +596,6 @@ structure GeltungsAnfrageArt2 where
   ausschluss : AusschlussGrundArt2Abs2
   /-- Einschaltung einer auf Dauer eingerichteten, gelisteten AS-Stelle (Art. 4 Abs. 1 Buchst. h). -/
   gelisteteAsStelle : Bool
-  /-- Nur bei `drittlandunternehmerMitAusrichtung` (Art. 5 Abs. 1a UAbs. 1): Liegt ein gemeinsames
-      Ersuchen des Verbrauchers und des Drittlandunternehmers vor? -/
-  gemeinsamesErsuchenDrittlandArt5Abs1a : Bool := false
 deriving DecidableEq, Repr
 
 /-- Art. 2 Abs. 2: Greift ein sachlicher oder persönlicher Ausschlusstatbestand? -/
@@ -535,9 +603,13 @@ def ausgeschlossenArt2Abs2 : AusschlussGrundArt2Abs2 → Bool
   | .keiner | .einzelunternehmerStelleZugelassenUndArt6Abs3 => false
   | _ => true
 
-/-- **Art. 2 Abs. 1–2 i. V. m. Art. 4 Abs. 1 und Art. 5 Abs. 1a:** Fällt die Streitigkeit unter dem
-    gewählten `stand` (`erstfassung2013` vs. `modernisiert2025Ab20280920`) in den unionsrechtlichen
-    Geltungsbereich der Verbraucher-ADR-Richtlinie? -/
+/-- **Art. 2 Abs. 1–2 i. V. m. Art. 4 Abs. 1:** Fällt die Streitigkeit unter dem gewählten `stand`
+    (`erstfassung2013` vs. `modernisiert2025Ab20280920`) in den materiellen unionsrechtlichen
+    Geltungsbereich der Verbraucher-ADR-Richtlinie?
+    Ein auf EU-Verbraucher ausgerichteter Drittlandunternehmer fällt ab `20. 9. 2028` bei erfüllten
+    übrigen Merkmalen nach Art. 2 Abs. 1 i. V. m. Art. 4 Abs. 1 Buchst. fa auch ohne gemeinsames
+    Ersuchen in den Geltungsbereich (`.ja`); die Vorlage- und Zugangsvoraussetzungen nach Art. 5
+    Abs. 1a UAbs. 1–3 prüft gesondert `zugangDrittlandStreitigkeitArt5Abs1a`. -/
 def imGeltungsbereichArt2 (stand : AdrRechtsstand) (a : GeltungsAnfrageArt2) : Ergebnis :=
   if !a.istUnternehmer || !a.gelisteteAsStelle || ausgeschlossenArt2Abs2 a.ausschluss then
     .nein
@@ -546,8 +618,7 @@ def imGeltungsbereichArt2 (stand : AdrRechtsstand) (a : GeltungsAnfrageArt2) : E
       match stand, a.streitigkeitsTyp with
       | _, .inlaendisch => true
       | _, .grenzuebergreifend => true
-      | .modernisiert2025Ab20280920, .drittlandunternehmerMitAusrichtung =>
-          a.gemeinsamesErsuchenDrittlandArt5Abs1a
+      | .modernisiert2025Ab20280920, .drittlandunternehmerMitAusrichtung => true
       | _, _ => false
     let gegenleistungOk : Bool :=
       match stand, a.gegenleistung with
@@ -564,6 +635,55 @@ def imGeltungsbereichArt2 (stand : AdrRechtsstand) (a : GeltungsAnfrageArt2) : E
       vonOption a.istVerbraucher
     else
       .nein
+
+/-- Sachverhalt zur Zugangs- und Vorlageprüfung bei Drittlandunternehmer-Streitigkeiten nach
+    **Art. 5 Abs. 1a UAbs. 1–3 n. F.** (`02013L0011-20280920`, anwendbar ab `20. 9. 2028`). -/
+structure ZugangDrittlandAnfrageArt5Abs1a where
+  /-- Materieller Geltungsbereich (Art. 2 Abs. 1 i. V. m. Art. 4 Abs. 1 Buchst. fa). -/
+  geltungsAnfrage : GeltungsAnfrageArt2
+  /-- Art. 5 Abs. 1a UAbs. 1: Liegt ein gemeinsames Ersuchen des Verbrauchers und des
+      Drittlandunternehmers vor? -/
+  gemeinsamesErsuchen : Bool
+  /-- Art. 5 Abs. 1a UAbs. 2 Satz 1: Macht der Mitgliedstaat den Zugang von einer
+      Rechtswahlvereinbarung (Recht des Sitz- und Wohnsitz-MS) und der Unterwerfung des Unternehmers
+      unter die AS-Verfahrensregeln (einschl. etwaiger Gebühren) abhängig? -/
+  msVerlangtRechtswahlUndVerfahrensregeln : Bool := false
+  /-- Sind die nach UAbs. 2 Satz 1 ggf. verlangten Bedingungen (Rechtswahl + Bindung an
+      AS-Verfahrensregeln/Gebühren) erfüllt? -/
+  rechtswahlUndVerfahrensregelnErfuellt : Bool := true
+  /-- Art. 5 Abs. 1a UAbs. 2 Satz 2: Sind etwaige zusätzliche nationale Bedingungen zum Schutz des
+      effektiven Betriebs der AS-Stellen erfüllt (`some true` = erfüllt / nicht vorgesehen,
+      `some false` = nicht erfüllt, `none` = offen)? -/
+  zusaetzlicheNationaleBedingungenErfuellt : Option Bool := some true
+  /-- Art. 5 Abs. 1a UAbs. 3: Wahrt eine Rechtswahlvereinbarung nach UAbs. 2 den zwingenden
+      Verbraucherschutz des Mitgliedstaats des gewöhnlichen Aufenthalts des Verbrauchers
+      (`some true` = kein Schutzentzug, `some false` = unzulässiger Schutzentzug, `none` = offen)? -/
+  zwingenderVerbraucherschutzAufenthaltsstaatGewahrt : Option Bool := some true
+deriving DecidableEq, Repr
+
+/-- **Art. 5 Abs. 1a UAbs. 1–3 n. F.:** Prüft getrennt vom materiellen Geltungsbereich
+    (`imGeltungsbereichArt2`), ob eine Drittlandunternehmer-Streitigkeit einer AS-Stelle vorgelegt
+    werden kann:
+    * Unter `.erstfassung2013` existiert Art. 5 Abs. 1a noch nicht (`.nein`).
+    * Ab `20. 9. 2028` erforderlich: (1) Drittlandunternehmer-Streitigkeit im materiellen
+      Geltungsbereich nach Art. 2 Abs. 1 / Art. 4 Abs. 1 Buchst. fa, (2) gemeinsames Ersuchen nach
+      UAbs. 1, (3) Erfüllung etwaiger zulässiger nationaler Bedingungen nach UAbs. 2 Satz 1–2 und
+      (4) Wahrung der zwingenden Verbraucherschutzgrenze nach UAbs. 3. -/
+def zugangDrittlandStreitigkeitArt5Abs1a (stand : AdrRechtsstand)
+    (z : ZugangDrittlandAnfrageArt5Abs1a) : Ergebnis :=
+  match stand with
+  | .erstfassung2013 => .nein
+  | .modernisiert2025Ab20280920 =>
+      if z.geltungsAnfrage.streitigkeitsTyp != .drittlandunternehmerMitAusrichtung then
+        .nein
+      else if !z.gemeinsamesErsuchen then
+        .nein
+      else if z.msVerlangtRechtswahlUndVerfahrensregeln && !z.rechtswahlUndVerfahrensregelnErfuellt then
+        .nein
+      else
+        ergebnisUnd (imGeltungsbereichArt2 stand z.geltungsAnfrage)
+          (ergebnisUnd (vonOption z.zusaetzlicheNationaleBedingungenErfuellt)
+            (vonOption z.zwingenderVerbraucherschutzAufenthaltsstaatGewahrt))
 
 /-! ## Verhältnis zu anderen Unionsrechtsakten (Art. 3 Abs. 1 & ErwG 11 RL (EU) 2025/2647) -/
 
@@ -603,9 +723,16 @@ def kollisionsVorrangDsaArt21 (l : LesartDsaArt21VsAdrArt3Abs1)
     **3 Wochen (= 21 Kalendertage)** nach Eingang der Beschwerdeakte. -/
 def ablehnungsBegruendungFristTageArt5Abs4 : Nat := 21
 
-/-- Gesetzliche Mindest-Einreichungsfrist nach Art. 5 Abs. 4 Buchst. e: **1 Jahr (365 Tage)**
-    nach Beschwerdeeinreichung beim Unternehmer. -/
-def mindestEinreichungsfristTageArt5Abs4e : Nat := 365
+/-- Gesetzliche Mindest-Einreichungsfrist nach Art. 5 Abs. 4 Buchst. e: **1 Kalenderjahr**
+    ab Beschwerdeeinreichung beim Unternehmer (Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71). -/
+def mindestEinreichungsfristJahreArt5Abs4e : Nat := 1
+
+/-- Berechnet das exakte Mindest-Fristende nach Art. 5 Abs. 4 Buchst. e i. V. m. Art. 3 Abs. 2
+    Buchst. c VO (EWG, Euratom) Nr. 1182/71 (1 Kalenderjahr ab `beschwerdeBeimUnternehmerDatum`
+    unter exakter Schaltjahresbehandlung: z. B. Beschwerde am `1. 3. 2023` → Fristende mit Ablauf
+    des `1. 3. 2024`, Ablehnung frühestens ab `2. 3. 2024`). -/
+def mindestFristEndeArt5Abs4e (beschwerdeBeimUnternehmerDatum : DatumZahl) : DatumZahl :=
+  addiereJahreDatum beschwerdeBeimUnternehmerDatum mindestEinreichungsfristJahreArt5Abs4e
 
 /-- Die sechs abschließenden fakultativen Ablehnungsgründe nach Art. 5 Abs. 4 Buchst. a–f. -/
 inductive AblehnungsGrundArt5Abs4 where
@@ -620,8 +747,16 @@ inductive AblehnungsGrundArt5Abs4 where
       sofern dieser den Verbraucherzugang nicht erheblich beeinträchtigt. -/
   | streitwertAusserhalbSchwelle (schwelleBeeintraechtigtZugangErheblich : Option Bool)
   /-- Buchst. e: Einreichung nach Ablauf einer im Voraus festgelegten Frist von *mindestens*
-      einem Jahr (`festgelegteFristTage ≥ 365`) ab Beschwerde beim Unternehmer. -/
-  | fristAbgelaufen (festgelegteFristTage : Nat) (verstricheneTageSeitUnternehmerBeschwerde : Nat)
+      einem Kalenderjahr ab Beschwerde beim Unternehmer (`Art. 3 Abs. 2 Buchst. c VO 1182/71`):
+      * `beschwerdeBeimUnternehmerDatum` (`JJJJMMTT`): Einreichung beim Unternehmer;
+      * `festgelegtesFristEndeDatum` (`JJJJMMTT`): konkretes Fristende nach den Verfahrensregeln
+        (unzulässig, falls `< mindestFristEndeArt5Abs4e beschwerdeBeimUnternehmerDatum`, z. B. eine
+        starre 365-Tage-Frist im Schaltjahr);
+      * `einreichungBeiAsStelleDatum` (`JJJJMMTT`): Einreichung bei der AS-Stelle. -/
+  | fristAbgelaufen
+      (beschwerdeBeimUnternehmerDatum : DatumZahl)
+      (festgelegtesFristEndeDatum : DatumZahl)
+      (einreichungBeiAsStelleDatum : DatumZahl)
   /-- Buchst. f: Ernsthafte Beeinträchtigung des effektiven Betriebs der AS-Stelle. -/
   | ernsthafteBetriebsbeeintraechtigung (bewertung : Option Bool)
   /-- Sonstiger nicht in Art. 5 Abs. 4 genannter Grund (unzulässig!). -/
@@ -649,9 +784,13 @@ def ablehnungZulaessigArt5Abs4 (stand : AdrRechtsstand)
       | .mutwilligOderSchikanoes b => vonOption b
       | .anderweitigBehandeltOderAnhaengig => .ja
       | .streitwertAusserhalbSchwelle beeintraechtigt => ergebnisNicht (vonOption beeintraechtigt)
-      | .fristAbgelaufen fristTage verstrichen =>
-          -- Art. 5 Abs. 4 Buchst. e: Frist muss mindestens 1 Jahr (365 Tage) betragen UND überschritten sein!
-          vonBool (fristTage ≥ mindestEinreichungsfristTageArt5Abs4e && verstrichen > fristTage)
+      | .fristAbgelaufen beschwerdeDatum festgelegtesFristEnde einreichungsDatum =>
+          -- Art. 5 Abs. 4 Buchst. e i. V. m. Art. 3 Abs. 2 Buchst. c VO 1182/71:
+          -- Die im Voraus festgelegte Frist darf das kalendergenaue 1-Jahres-Fristende nicht
+          -- unterschreiten, und die Beschwerde darf erst nach Ablauf des Fristendes abgelehnt werden!
+          vonBool
+            (festgelegtesFristEnde ≥ mindestFristEndeArt5Abs4e beschwerdeDatum &&
+             einreichungsDatum > festgelegtesFristEnde)
       | .ernsthafteBetriebsbeeintraechtigung b => vonOption b
       | .keinArt5Abs4Grund => .nein
     ergebnisUnd allgemeinOk grundOk
@@ -750,24 +889,36 @@ structure EffektivitaetsAnfrageArt8 where
   benachrichtigungBeiVollstaendigerAkte : Bool
   kalendertageAbVollstaendigerAkte : Nat
   /-- Art. 8 Buchst. e Satz 2: Handelt es sich um eine hoch komplexe Streitigkeit (unbestimmter
-      Rechtsbegriff → `Option Bool`)? Beachte: unionsrechtlich besteht *keine* Höchstgrenze für
-      die Dauer der Verlängerung! -/
+      Rechtsbegriff → `Option Bool`)? -/
   hochKomplexeStreitigkeit : Option Bool
-  parteienUeberVerlaengerungUndDauerUnterrichtet : Bool
+  /-- Art. 8 Buchst. e Satz 2: Hat die mit der Beilegung betraute AS-Stelle eine
+      Ermessensentscheidung über die Verlängerung wegen hoher Komplexität getroffen? -/
+  ermessensEntscheidungAsStelle : Bool
+  /-- Art. 8 Buchst. e Satz 3: Wurden die Parteien von **jeder** Verlängerung dieser Frist UND
+      von der zu erwartenden Zeitspanne bis zur Beilegung der Streitigkeit unterrichtet? -/
+  parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet : Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 8 Buchst. e:** Ist die Verfahrensdauer ab Eingang der vollständigen Beschwerdeakte
-    fristkonform?
+/-- **Art. 8 Buchst. e:** Prüft die Voraussetzungen der 90-Kalendertage-Frist ab Eingang der
+    vollständigen Beschwerdeakte:
     * `≤ 90` Kalendertage: `.ja`.
-    * `> 90` Kalendertage: nur `.ja`, wenn (a) `parteienUeberVerlaengerungUndDauerUnterrichtet = true`
-      UND (b) `hochKomplexeStreitigkeit = some true` (bei `none` → `.offen`, bei `some false` → `.nein`).
-    * Bemerkenswert: Art. 8 Buchst. e enthält *keine* absolute Obergrenze für die Verlängerung! -/
+    * `> 90` Kalendertage: nur `.ja`, wenn kumulativ
+      (1) eine Ermessensentscheidung der AS-Stelle vorliegt,
+      (2) die Parteien von **jeder** Verlängerung und der zu erwartenden Zeitspanne bis zur
+          Beilegung unterrichtet wurden, UND
+      (3) eine hoch komplexe Streitigkeit vorliegt (`some true`; bei `none` → `.offen`, bei
+          `some false` → `.nein`).
+    * **Eingrenzung:** Art. 8 Buchst. e enthält keine gesetzlich bezifferte Höchstdauer für die
+      Verlängerung; bei nationaler Pflichtmediation bleibt jedoch die eigenständige Grenze aus
+      EuGH *Menini* (C-75/16: keine erhebliche Verzögerung nach Art. 47 GRCh) maßgeblich. -/
 def ergebnisFristgerechtArt8e (kalendertageAbVollstaendigerAkte : Nat)
     (hochKomplexeStreitigkeit : Option Bool)
-    (parteienUnterrichtet : Bool) : Ergebnis :=
+    (ermessensEntscheidungAsStelle : Bool)
+    (parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet : Bool) : Ergebnis :=
   if kalendertageAbVollstaendigerAkte ≤ ergebnisFristKalendertageArt8e then
     .ja
-  else if !parteienUnterrichtet then
+  else if !ermessensEntscheidungAsStelle ||
+          !parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet then
     .nein
   else
     vonOption hochKomplexeStreitigkeit
@@ -781,42 +932,63 @@ def effektivitaetKonformArt8 (a : EffektivitaetsAnfrageArt8) : Ergebnis :=
   else
     ergebnisUnd (vonOption a.kostenlosOderSchutzgebuehr)
       (ergebnisFristgerechtArt8e a.kalendertageAbVollstaendigerAkte
-        a.hochKomplexeStreitigkeit a.parteienUeberVerlaengerungUndDauerUnterrichtet)
+        a.hochKomplexeStreitigkeit a.ermessensEntscheidungAsStelle
+        a.parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet)
 
-/-- Verfahrensziel eines AS-Verfahrens (Art. 2 Abs. 1, Art. 9–12). -/
+/-- Verfahrensziel eines AS-Verfahrens (Art. 2 Abs. 1, Art. 9–11). -/
 inductive VerfahrensZielAdr where
   /-- AS-Stelle erlegt eine für den Verbraucher verbindliche Lösung auf (Art. 10 Abs. 2, Art. 11). -/
   | auferlegteLoesung
-  /-- AS-Stelle schlägt eine unverbindliche Lösung vor (Art. 9 Abs. 2, Art. 12 Abs. 1). -/
+  /-- AS-Stelle schlägt eine Lösung vor (Art. 9 Abs. 2; beachte Art. 9 Abs. 3 für mögliche
+      einseitige Bindung des Unternehmers nach nationalem Recht!). -/
   | vorgeschlageneLoesung
-  /-- AS-Stelle bringt Parteien zu einer gütlichen Einigung zusammen (Art. 9 Abs. 2 Buchst. d, Art. 12 Abs. 1). -/
+  /-- AS-Stelle bringt Parteien zu einer gütlichen Einigung zusammen (Art. 9 Abs. 2 Buchst. d). -/
   | guetlicheEinigung
 deriving DecidableEq, Repr
 
+/-- Rechtsfolge einer AS-Vereinbarung nach **Art. 10 Abs. 1** für den Verbraucher. -/
+inductive WirkungVereinbarungArt10Abs1 where
+  /-- Art. 10 Abs. 1 greift: eine vor Streitentstehung getroffene Vereinbarung, die dem
+      Verbraucher das Recht zur Anrufung der Gerichte entzieht, ist für ihn zwingend unverbindlich. -/
+  | fuerVerbraucherUnverbindlich
+  /-- Die spezielle Unverbindlichkeitsregel des Art. 10 Abs. 1 greift nicht; die tatsächliche
+      Wirksamkeit richtet sich nach dem übrigen nationalen und Unionsrecht (z. B. Klausel-RL). -/
+  | art10Abs1SperreGreiftNicht
+deriving DecidableEq, Repr
+
 /-- **Art. 10 Abs. 1 (Handlungsfreiheit — vorgängige Schieds- oder AS-Klausel):**
-    Ist eine *vor* Entstehung der Streitigkeit getroffene Vereinbarung zur Befassung einer AS-Stelle
-    für den Verbraucher verbindlich, wenn sie ihm das Recht entzieht, die Gerichte anzurufen?
-    Nach Art. 10 Abs. 1 zwingend `false`! -/
-def vorStreitEntstehungVereinbarungBindendFuerVerbraucherArt10Abs1
+    Prüft, ob die spezielle Unverbindlichkeitsregel des Art. 10 Abs. 1 eingreift:
+    * Bei kumulativem Vorliegen von (1) Vereinbarung *vor* Entstehung der Streitigkeit UND
+      (2) Entzug des Rechts zur Anrufung der Gerichte → `.fuerVerbraucherUnverbindlich`.
+    * In allen übrigen Fällen trägt Art. 10 Abs. 1 allein die Aussage
+      `.art10Abs1SperreGreiftNicht` (keine Aussage über die sonstige Verbindlichkeit!). -/
+def pruefeVereinbarungArt10Abs1
     (vorStreitentstehungGetroffen : Bool)
-    (entziehtGerichtszugang : Bool) : Bool :=
-  !(vorStreitentstehungGetroffen && entziehtGerichtszugang)
+    (entziehtGerichtszugang : Bool) : WirkungVereinbarungArt10Abs1 :=
+  if vorStreitentstehungGetroffen && entziehtGerichtszugang then
+    .fuerVerbraucherUnverbindlich
+  else
+    .art10Abs1SperreGreiftNicht
 
 /-- **Art. 10 Abs. 2 (Verbindlichkeit auferlegter Lösungen):**
     Kann eine von der AS-Stelle auferlegte Lösung die betreffende Partei binden?
-    * Für den **Verbraucher** (`istVerbraucher = true`): stets nur bei vorheriger Belehrung über
-      den verbindlichen Charakter UND ausdrücklicher Zustimmung.
-    * Für den **Unternehmer** (`istVerbraucher = false`): bei vorheriger Belehrung + ausdrücklicher
-      Zustimmung ODER wenn nationales Recht die Lösung für Unternehmer verbindlich stellt (Satz 2). -/
+    * Die **vorherige Information** über den verbindlichen Charakter der Lösung ist gemäß Satz 1
+      stets für **beide** Parteien zwingend erforderlich (Satz 2 dispensiert bei gesetzlicher
+      Unternehmerbindung allein von der *ausdrücklichen Zustimmung* des Unternehmers, nicht von
+      der vorherigen Information!).
+    * Für den **Verbraucher** (`istVerbraucher = true`): vorherige Information UND ausdrückliche
+      Zustimmung.
+    * Für den **Unternehmer** (`istVerbraucher = false`): vorherige Information UND (ausdrückliche
+      Zustimmung ODER gesetzliche Verbindlichkeit nach nationalem Recht gemäß Satz 2). -/
 def auferlegteLoesungBindendArt10Abs2 (istVerbraucher : Bool)
     (vorherUeberVerbindlichkeitInformiert : Bool)
     (ausdruecklichAkzeptiert : Bool)
     (nationalesRechtBindendFuerUnternehmer : Bool) : Bool :=
-  if istVerbraucher then
-    vorherUeberVerbindlichkeitInformiert && ausdruecklichAkzeptiert
-  else
-    nationalesRechtBindendFuerUnternehmer ||
-      (vorherUeberVerbindlichkeitInformiert && ausdruecklichAkzeptiert)
+  vorherUeberVerbindlichkeitInformiert &&
+    (if istVerbraucher then
+       ausdruecklichAkzeptiert
+     else
+       ausdruecklichAkzeptiert || nationalesRechtBindendFuerUnternehmer)
 
 /-- Kollisionsrechtliche Konstellation nach Art. 11 Abs. 1 Buchst. a–c. -/
 inductive RechtskollisionsLageArt11 where
@@ -849,21 +1021,40 @@ def zwingenderVerbraucherschutzGrenzeArt11 (ziel : VerfahrensZielAdr)
   | .auferlegteLoesung, .romUebereinkommen1980Art5 => true
   | _, _ => false
 
-/-- **Art. 12 Abs. 1–2 (Auswirkung auf Verjährungsfristen):**
-    Schützt Art. 12 Abs. 1 die Parteien vor dem Ablauf der Verjährungsfrist während des AS-Verfahrens?
-    * Greift dem Wortlaut nach nur bei **nicht verbindlichen** AS-Verfahren (`vorgeschlageneLoesung`,
-      `guetlicheEinigung`).
-    * Bleibt nach Art. 12 Abs. 2 ausdrücklich **unbeschadet** von Verjährungsbestimmungen in
-      internationalen Übereinkommen der Mitgliedstaaten (z. B. 2-Jahres-Ausschlussfrist nach Art. 35
-      Montrealer Übereinkommen → `internationalesUebereinkommenGreift = true` → `.nein` bzw.
-      unionsrechtlich nicht überlagert). -/
-def verjaehrungsschutzArt12 (ziel : VerfahrensZielAdr)
-    (internationalesUebereinkommenGreift : Bool) : Bool :=
-  if internationalesUebereinkommenGreift then false
-  else
-    match ziel with
-    | .vorgeschlageneLoesung | .guetlicheEinigung => true
-    | .auferlegteLoesung => false
+/-- Konkrete Bindungswirkung des Ergebnisses eines AS-Verfahrens für **Art. 12 Abs. 1**
+    (unter Berücksichtigung des **Art. 9 Abs. 3**, wonach auch bei einer vorgeschlagenen Lösung
+    nach nationalem Recht Bindungswirkung für den Unternehmer eintreten kann). -/
+inductive ErgebnisBindungAdr where
+  /-- Das konkrete Verfahrensergebnis ist für beide Parteien unverbindlich. -/
+  | nichtVerbindlich
+  /-- Einseitige Bindung für den Unternehmer nach nationalem Recht i. S. d. Art. 9 Abs. 3 (sobald
+      der Verbraucher die vorgeschlagene Lösung akzeptiert); für den Verbraucher unverbindlich. -/
+  | nurFuerUnternehmerVerbindlichArt9Abs3
+  /-- Das konkrete Verfahrensergebnis ist für beide Parteien verbindlich (z. B. Art. 10 Abs. 2). -/
+  | fuerBeideParteienVerbindlich
+deriving DecidableEq, Repr
+
+/-- Ist das konkrete Verfahrensergebnis für die jeweilige Partei (`istVerbraucher`) verbindlich? -/
+def istErgebnisVerbindlichFuerPartei (bindung : ErgebnisBindungAdr) (istVerbraucher : Bool) : Bool :=
+  match bindung with
+  | .nichtVerbindlich => false
+  | .nurFuerUnternehmerVerbindlichArt9Abs3 => !istVerbraucher
+  | .fuerBeideParteienVerbindlich => true
+
+/-- **Art. 12 Abs. 1–2 (Auswirkung von AS-Verfahren auf Verjährungsfristen):**
+    Schützt Art. 12 Abs. 1 die betreffende Partei vor dem Ablauf von Verjährungsfristen während des
+    AS-Verfahrens?
+    * Maßgeblich ist die **Bindungswirkung des konkreten Verfahrensergebnisses** für die jeweilige
+      Partei (nicht pauschal das allgemeine Verfahrensziel, da nach Art. 9 Abs. 3 selbst bei einer
+      vorgeschlagenen Lösung Bindungswirkung für den Unternehmer gelten kann!).
+    * Bleibt nach Art. 12 Abs. 2 ausdrücklich **unbeschadet** einschlägiger
+      **Verjährungsbestimmungen** in internationalen Übereinkommen der Mitgliedstaaten (z. B. Art. 35
+      Montrealer Übereinkommen); sonstige Bestimmungen internationaler Übereinkommen ohne
+      Verjährungsbezug berühren Art. 12 Abs. 1 nicht. -/
+def verjaehrungsschutzArt12 (bindung : ErgebnisBindungAdr) (istVerbraucher : Bool)
+    (verjaehrungsBestimmungInternationalesUebereinkommenGreift : Bool) : Bool :=
+  !verjaehrungsBestimmungInternationalesUebereinkommenGreift &&
+    !istErgebnisVerbindlichFuerPartei bindung istVerbraucher
 
 /-! ## EuGH *Menini und Rampanelli* (Rs. C-75/16, 14. 6. 2017, ECLI:EU:C:2017:457) -/
 
@@ -873,7 +1064,8 @@ def verjaehrungsschutzArt12 (ziel : VerfahrensZielAdr)
 structure PflichtAdrAusgestaltungMenini where
   /-- Das Ergebnis des Pflichtverfahrens ist für den Verbraucher nicht verbindlich. -/
   ergebnisNichtVerbindlich : Bool
-  /-- Das Verfahren verursacht keine erhebliche Verzögerung (Orientierung an 90-Tage-Rahmen). -/
+  /-- Das Verfahren verursacht keine erhebliche Verzögerung (eigenständige Art.-47-GRCh-Grenze
+      auch gegenüber der unbezifferten Verlängerungsbefugnis in Art. 8 Buchst. e!). -/
   keineErheblicheVerzoegerung : Bool
   /-- Verjährungsfristen werden während des Pflichtverfahrens gehemmt (Art. 12). -/
   verjaehrungGehemmt : Bool
@@ -885,15 +1077,22 @@ structure PflichtAdrAusgestaltungMenini where
   einstweiligerRechtsschutzMoeglich : Bool
   /-- Kein Anwaltszwang für Verbraucher (Art. 8 Buchst. b; ausdrückliches Verbot in C-75/16!). -/
   keinAnwaltszwang : Bool
-  /-- Verbraucher darf das Verfahren jederzeit frei abbrechen, ohne einen wichtigen Grund
-      nachweisen oder Nachteile befürchten zu müssen (Art. 9 Abs. 2 Buchst. a; C-75/16!). -/
+  /-- Art. 9 Abs. 2 Buchst. a; EuGH C-75/16 Rn. 70: Verbraucher darf das Verfahren (auch nach
+      einer etwaigen Pflichtteilnahme an einem ersten Treffen) jederzeit frei abbrechen, ohne einen
+      wichtigen Grund nachweisen oder Nachteile befürchten zu müssen. -/
   freierAbbruchOhneWichtigenGrund : Bool
+  /-- EuGH C-75/16 Rn. 70: Pflicht zur Teilnahme an einem ersten Informationstreffen ist allein
+      unschädlich, *sofern* `freierAbbruchOhneWichtigenGrund = true` (und alle übrigen Kriterien
+      erfüllt sind). -/
+  pflichtTeilnahmeErstesTreffen : Bool := false
 deriving DecidableEq, Repr
 
 /-- **EuGH *Menini und Rampanelli* (C-75/16):** Ist die nationale Pflicht zur vorgerichtlichen
     Durchführung eines ADR- oder Mediationsverfahrens als Zulässigkeitsvoraussetzung einer Klage mit
     Art. 1 Satz 2, Art. 8 Buchst. b, Art. 9 Abs. 2 Buchst. a RL 2013/11/EU und Art. 47 GRCh
-    vereinbar? -/
+    vereinbar? Eine Pflicht zur Teilnahme am ersten Treffen (Rn. 70) ist unionsrechtskonform,
+    sofern der Verbraucher das Verfahren danach frei ohne wichtigen Grund abbrechen kann und alle
+    übrigen sieben Kriterien gewahrt sind. -/
 def pflichtAdrUnionsrechtskonformMenini (m : PflichtAdrAusgestaltungMenini) : Bool :=
   m.ergebnisNichtVerbindlich &&
   m.keineErheblicheVerzoegerung &&
@@ -906,14 +1105,19 @@ def pflichtAdrUnionsrechtskonformMenini (m : PflichtAdrAusgestaltungMenini) : Bo
 
 /-! ## Maschinell bewiesene Sätze, Grenzfälle und Struktureigenschaften (Art. 1–12) -/
 
-/-- **Reformvergleich Art. 2 Abs. 1 (2013 vs. 2025) & vorvertragliche Lücke ohne Vertragsschluss:**
-    1. Drittlandunternehmer mit Ausrichtung + gemeinsamem Ersuchen, digitale Dienste gegen
-       personenbezogene Daten sowie vorvertragliche Pflichten *mit* Vertragsschluss liegen unter
-       der Erstfassung `2013` außerhalb (`.nein`), ab `20. 9. 2028` hingegen innerhalb (`.ja`).
-    2. Eine **vorvertragliche Streitigkeit ohne Vertragsschluss** bleibt unter **beiden**
-       Rechtsständen außerhalb des unionsrechtlichen Mindestgeltungsbereichs (`.nein`)!
-    3. Datenverarbeitung im Ausnahmefall des Art. 3 Abs. 1a VRRL bleibt auch ab `2028`
-       ausgeschlossen (`.nein`). -/
+/-- **Reformvergleich Art. 2 Abs. 1 (2013 vs. 2025), Drittland-Zugang (Art. 5 Abs. 1a) & vorvertragliche Lücke:**
+    1. **Saubere Trennung von Geltungsbereich (Art. 2 / Art. 4 Abs. 1 Buchst. fa) und Zugang
+       (Art. 5 Abs. 1a UAbs. 1–3):** Ein auf EU-Verbraucher ausgerichteter Drittlandunternehmer
+       fällt ab `20. 9. 2028` bei erfüllten übrigen Merkmalen bereits **ohne** gemeinsames Ersuchen
+       in den materiellen Geltungsbereich (`imGeltungsbereichArt2 = .ja`), während die Vorlage an
+       eine AS-Stelle nach Art. 5 Abs. 1a ohne gemeinsames Ersuchen, bei Nichterfüllung nationaler
+       UAbs.-2-Bedingungen oder bei Verstoß gegen die zwingende Verbraucherschutzgrenze des UAbs. 3
+       scheitert (`zugangDrittlandStreitigkeitArt5Abs1a = .nein`).
+    2. Digitale Dienste gegen personenbezogene Daten sowie vorvertragliche Pflichten *mit*
+       Vertragsschluss liegen unter `2013` außerhalb (`.nein`), ab `20. 9. 2028` innerhalb (`.ja`).
+    3. Eine **vorvertragliche Streitigkeit ohne Vertragsschluss** bleibt unter **beiden**
+       Rechtsständen außerhalb des unionsrechtlichen Mindestgeltungsbereichs (`.nein`).
+    4. Datenverarbeitung im Ausnahmefall des Art. 3 Abs. 1a VRRL bleibt ausgeschlossen (`.nein`). -/
 theorem art2_geltungsbereich_reform_2025_und_vorvertragliche_luecke :
     let basis : GeltungsAnfrageArt2 :=
       { istVerbraucher := some true
@@ -922,14 +1126,26 @@ theorem art2_geltungsbereich_reform_2025_und_vorvertragliche_luecke :
       , gegenleistung := .entgelt
       , phase := .vertraglich
       , ausschluss := .keiner
-      , gelisteteAsStelle := true
-      , gemeinsamesErsuchenDrittlandArt5Abs1a := false }
-    let drittlandMitErsuchen : GeltungsAnfrageArt2 :=
-      { basis with streitigkeitsTyp := .drittlandunternehmerMitAusrichtung
-                 , gemeinsamesErsuchenDrittlandArt5Abs1a := true }
-    let drittlandOhneErsuchen : GeltungsAnfrageArt2 :=
-      { basis with streitigkeitsTyp := .drittlandunternehmerMitAusrichtung
-                 , gemeinsamesErsuchenDrittlandArt5Abs1a := false }
+      , gelisteteAsStelle := true }
+    let drittland : GeltungsAnfrageArt2 :=
+      { basis with streitigkeitsTyp := .drittlandunternehmerMitAusrichtung }
+    let zugangMitErsuchen : ZugangDrittlandAnfrageArt5Abs1a :=
+      { geltungsAnfrage := drittland
+      , gemeinsamesErsuchen := true }
+    let zugangOhneErsuchen : ZugangDrittlandAnfrageArt5Abs1a :=
+      { geltungsAnfrage := drittland
+      , gemeinsamesErsuchen := false }
+    let zugangNationaleBedingungFehlt : ZugangDrittlandAnfrageArt5Abs1a :=
+      { geltungsAnfrage := drittland
+      , gemeinsamesErsuchen := true
+      , msVerlangtRechtswahlUndVerfahrensregeln := true
+      , rechtswahlUndVerfahrensregelnErfuellt := false }
+    let zugangUabs3Schutzentzug : ZugangDrittlandAnfrageArt5Abs1a :=
+      { geltungsAnfrage := drittland
+      , gemeinsamesErsuchen := true
+      , msVerlangtRechtswahlUndVerfahrensregeln := true
+      , rechtswahlUndVerfahrensregelnErfuellt := true
+      , zwingenderVerbraucherschutzAufenthaltsstaatGewahrt := some false }
     let datenDigital : GeltungsAnfrageArt2 :=
       { basis with gegenleistung := .personenbezogeneDatenDigitalNichtKoerperlich }
     let datenAusnahmeVrrl : GeltungsAnfrageArt2 :=
@@ -943,16 +1159,21 @@ theorem art2_geltungsbereich_reform_2025_und_vorvertragliche_luecke :
     -- Standardfall gilt unter beiden Rechtsständen:
     imGeltungsbereichArt2 .erstfassung2013 basis = .ja ∧
     imGeltungsbereichArt2 .modernisiert2025Ab20280920 basis = .ja ∧
-    -- Erweiterungen der Reform 2025:
-    imGeltungsbereichArt2 .erstfassung2013 drittlandMitErsuchen = .nein ∧
-    imGeltungsbereichArt2 .modernisiert2025Ab20280920 drittlandMitErsuchen = .ja ∧
-    imGeltungsbereichArt2 .modernisiert2025Ab20280920 drittlandOhneErsuchen = .nein ∧
+    -- Drittlandunternehmer: materieller Geltungsbereich (Art. 2 / Art. 4(1)(fa)) vs. Zugang (Art. 5(1a)):
+    imGeltungsbereichArt2 .erstfassung2013 drittland = .nein ∧
+    imGeltungsbereichArt2 .modernisiert2025Ab20280920 drittland = .ja ∧
+    zugangDrittlandStreitigkeitArt5Abs1a .erstfassung2013 zugangMitErsuchen = .nein ∧
+    zugangDrittlandStreitigkeitArt5Abs1a .modernisiert2025Ab20280920 zugangOhneErsuchen = .nein ∧
+    zugangDrittlandStreitigkeitArt5Abs1a .modernisiert2025Ab20280920 zugangMitErsuchen = .ja ∧
+    zugangDrittlandStreitigkeitArt5Abs1a .modernisiert2025Ab20280920 zugangNationaleBedingungFehlt = .nein ∧
+    zugangDrittlandStreitigkeitArt5Abs1a .modernisiert2025Ab20280920 zugangUabs3Schutzentzug = .nein ∧
+    -- Weitere Erweiterungen der Reform 2025:
     imGeltungsbereichArt2 .erstfassung2013 datenDigital = .nein ∧
     imGeltungsbereichArt2 .modernisiert2025Ab20280920 datenDigital = .ja ∧
     imGeltungsbereichArt2 .modernisiert2025Ab20280920 datenAusnahmeVrrl = .nein ∧
     imGeltungsbereichArt2 .erstfassung2013 vorvertragMitAbschluss = .nein ∧
     imGeltungsbereichArt2 .modernisiert2025Ab20280920 vorvertragMitAbschluss = .ja ∧
-    -- Kritische Lücke: Vorvertragliche Streitigkeit OHNE Vertragsschluss bleibt auch 2028 draußen:
+    -- Vorvertragliche Streitigkeit OHNE Vertragsschluss bleibt auch 2028 draußen:
     imGeltungsbereichArt2 .erstfassung2013 vorvertragOhneAbschluss = .nein ∧
     imGeltungsbereichArt2 .modernisiert2025Ab20280920 vorvertragOhneAbschluss = .nein ∧
     -- Ehrliches `.offen` bei ungeklärter Dual-Purpose-Verbrauchereigenschaft (ErwG 18):
@@ -976,10 +1197,13 @@ theorem art2_abs2_ausschluesse_und_art3_dsa_lesarten :
     kollisionsVorrangDsaArt21 .erwg11DsaArt21VorrangLexSpecialis false = .verbraucherAdrRL2013_11 := by
   decide
 
-/-- **Art. 5 Abs. 4–6 (Ablehnungsgründe, beidseitige Fristkanten, Reform 2025 & keine Auffangpflicht):**
-    * **1-Jahres-Mindestfrist (Buchst. e):** Eine auf `364` Tage verkürzte Verfahrensfrist ist
-      unzulässig (`.nein`); bei `365` Tagen darf am Tag `365` noch nicht abgelehnt werden (`.nein`),
-      erst ab Tag `366` (`.ja`).
+/-- **Art. 5 Abs. 4–6 (Ablehnungsgründe, exakte Kalenderfrist VO 1182/71, Reform 2025 & keine Auffangpflicht):**
+    * **Kalendergenaue 1-Jahres-Mindestfrist (Buchst. e i. V. m. Art. 3 VO 1182/71):** Bei einer
+      Beschwerde am `1. 3. 2023` (`20230301`) endet die Einjahresfrist im Schaltjahr 2024 erst mit
+      Ablauf des `1. 3. 2024` (`20240301`)! Eine starre 365-Tage-Frist (Ende `29. 2. 2024`)
+      unterschreitet das Mindestjahr und ist unzulässig (`.nein`); bei zulässiger 1-Jahres-Frist
+      ist eine Ablehnung am `1. 3. 2024` noch unzulässig (`.nein`), erst ab `2. 3. 2024` (`.ja`).
+      Ebenso endet die Frist für `29. 2. 2024` nach Art. 3 Abs. 2 Buchst. c VO 1182/71 am `28. 2. 2025`.
     * **3-Wochen-Begründungsfrist (Abs. 4 UAbs. 2):** `21` Tage fristgerecht (`true`), `22` Tage
       verspätet (`false`).
     * **Reform 2025 Buchst. a:** Unverhältnismäßige Kontaktvorschriften des Unternehmers sperren die
@@ -988,10 +1212,17 @@ theorem art2_abs2_ausschluesse_und_art3_dsa_lesarten :
     * **Art. 5 Abs. 6:** Nach zulässiger Ablehnung besteht keine Pflicht zur Bereitstellung einer
       weiteren AS-Stelle (`false`). -/
 theorem art5_ablehnungsgruende_und_beidseitige_kanten :
-    -- Buchst. e: 364 vs. 365 Tage Mindestfrist, 365 vs. 366 Tage Ablauf:
-    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false) (.fristAbgelaufen 364 400) = .nein ∧
-    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false) (.fristAbgelaufen 365 365) = .nein ∧
-    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false) (.fristAbgelaufen 365 366) = .ja ∧
+    -- Buchst. e i. V. m. Art. 3 VO 1182/71 (Schaltjahr 2024!):
+    mindestFristEndeArt5Abs4e 20230301 = 20240301 ∧
+    mindestFristEndeArt5Abs4e 20240229 = 20250228 ∧
+    -- Unzulässige 365-Tage-Frist im Schaltjahr (Ende 29. 2. 2024 < 1. 3. 2024):
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20230301 20240229 20240301) = .nein ∧
+    -- Zulässige 1-Jahres-Frist (Ende 1. 3. 2024): am 1. 3. 2024 noch `.nein`, erst am 2. 3. 2024 `.ja`!
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20230301 20240301 20240301) = .nein ∧
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20230301 20240301 20240302) = .ja ∧
     -- Buchst. a: Schranke gegen unverhältnismäßige Kontaktvorschriften ab 2025-Reform:
     ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
       (.keinVorherigerKontaktversuch (some true)) = .ja ∧
@@ -1029,58 +1260,85 @@ theorem art5_automatisierung_buendelung_und_art6_qualitaet :
     fachwissenUndSchulungKonformArt6 .modernisiert2025Ab20280920 true true true true = true := by
   decide
 
-/-- **Art. 8 Buchst. e (90-Kalendertage-Kante & fehlende Verlängerungs-Obergrenze):**
-    * `90` Tage stets `.ja`; `91` Tage ohne Hochkomplexität oder ohne Unterrichtung `.nein`, bei
-      ungeklärter Hochkomplexität `.offen`.
-    * Bei bejahter Hochkomplexität und Unterrichtung erlaubt der Wortlaut des Art. 8 Buchst. e
-      **jede** beliebige Fristdauer `d` ohne unionsrechtliche Höchstgrenze! -/
-theorem art8_90_tage_kante_und_unbegrenzte_verlaengerung :
-    ergebnisFristgerechtArt8e 90 (some false) false = .ja ∧
-    ergebnisFristgerechtArt8e 91 (some false) true = .nein ∧
-    ergebnisFristgerechtArt8e 91 (some true) false = .nein ∧
-    ergebnisFristgerechtArt8e 91 none true = .offen ∧
-    ergebnisFristgerechtArt8e 91 (some true) true = .ja ∧
-    (∀ d : Nat, ergebnisFristgerechtArt8e d (some true) true = .ja) := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_⟩
+/-- **Art. 8 Buchst. e (90-Kalendertage-Kante, Verlängerungsvoraussetzungen & Fehlen einer bezifferten Höchstdauer):**
+    * `90` Tage stets `.ja`; `91` Tage ohne hohe Komplexität, ohne Ermessensentscheidung der
+      AS-Stelle oder ohne Unterrichtung über jede Verlängerung und erwartete Dauer `.nein`; bei
+      ungeklärter hoher Komplexität `.offen`.
+    * Sind alle drei normativen Verlängerungsvoraussetzungen erfüllt (`some true`,
+      Ermessensentscheidung `true`, Unterrichtung über jede Verlängerung + erwartete Dauer `true`),
+      sieht der Wortlaut des Art. 8 Buchst. e **keine gesetzlich bezifferte Höchstdauer** vor.
+    * **Eigenständige Grenze bei Pflichtmediation (*Menini*, C-75/16):** Führt eine überlange
+      Verfahrensdauer bei national vorgeschriebener Pflichtmediation zu einer erheblichen
+      Verzögerung des Gerichtszugangs, verstößt das Pflichtverfahren gleichwohl gegen Unionsrecht
+      (vgl. `eugh_menini_rampanelli_c75_16`). -/
+theorem art8_90_tage_kante_und_fehlende_bezifferte_obergrenze :
+    ergebnisFristgerechtArt8e 90 (some false) false false = .ja ∧
+    ergebnisFristgerechtArt8e 91 (some false) true true = .nein ∧
+    ergebnisFristgerechtArt8e 91 (some true) false true = .nein ∧
+    ergebnisFristgerechtArt8e 91 (some true) true false = .nein ∧
+    ergebnisFristgerechtArt8e 91 none true true = .offen ∧
+    ergebnisFristgerechtArt8e 91 (some true) true true = .ja ∧
+    (∀ d : Nat, ergebnisFristgerechtArt8e d (some true) true true = .ja) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
   intro d
   unfold ergebnisFristgerechtArt8e
   split <;> rfl
 
-/-- **Art. 10 (Handlungsfreiheit), Art. 11 (Rechtmäßigkeit) & Art. 12 (Verjährung):**
-    1. Eine vorgängige AS-Klausel, die dem Verbraucher den Gerichtsweg entzieht, ist nach Art. 10
-       Abs. 1 stets unverbindlich (`false`).
-    2. Art. 10 Abs. 2 asymmetrisch: Für den Verbraucher bedarf eine auferlegte Bindung stets der
-       vorherigen Information und ausdrücklichen Zustimmung; für den Unternehmer genügt nationales
-       Recht (Satz 2).
+/-- **Art. 9 Abs. 3, Art. 10 (Handlungsfreiheit), Art. 11 (Rechtmäßigkeit) & Art. 12 (Verjährung):**
+    1. Art. 10 Abs. 1 ordnet zwingende Unverbindlichkeit für den Verbraucher bei vorgängigen,
+       gerichtszugangsentziehenden AS-Klauseln an; in den übrigen Fällen greift lediglich diese
+       Spezialregel nicht (`.art10Abs1SperreGreiftNicht`).
+    2. Art. 10 Abs. 2: Die vorherige Information über den verbindlichen Charakter ist **stets**
+       zwingend — auch für den Unternehmer bei gesetzlicher Bindung nach Satz 2
+       (`auferlegteLoesungBindendArt10Abs2 false false false true = false`); erst bei vorliegender
+       Vorabinformation dispensiert Satz 2 von der ausdrücklichen Zustimmung des Unternehmers
+       (`false true false true = true`).
     3. Art. 11 Abs. 1 schützt zwingendes Verbraucherrecht **nur** bei auferlegten Lösungen (nicht
-       bei vorgeschlagenen Lösungen und nicht bei Kollisionsfällen außerhalb von Art. 6 Rom-I).
-    4. Art. 12 Abs. 1 schützt vor Verjährung ausdrücklich **nur** bei nicht verbindlichen
-       AS-Verfahren und lässt nach Abs. 2 internationale Übereinkommen unberührt. -/
+       bei vorgeschlagenen Lösungen und nicht bei Kollisionsfällen außerhalb von Art. 6 Rom I).
+    4. Art. 12 Abs. 1 knüpft an die **Bindungswirkung des konkreten Verfahrensergebnisses** an:
+       Bei einseitiger Bindung für den Unternehmer nach Art. 9 Abs. 3 bleibt das Ergebnis für den
+       Verbraucher unverbindlich (`true`), für den Unternehmer hingegen verbindlich (`false`); der
+       Vorbehalt des Abs. 2 betrifft einschlägige **Verjährungsbestimmungen** internationaler
+       Übereinkommen. -/
 theorem art10_11_12_freiheit_rechtmaessigkeit_verjaehrung :
-    vorStreitEntstehungVereinbarungBindendFuerVerbraucherArt10Abs1 true true = false ∧
-    vorStreitEntstehungVereinbarungBindendFuerVerbraucherArt10Abs1 false true = true ∧
-    vorStreitEntstehungVereinbarungBindendFuerVerbraucherArt10Abs1 true false = true ∧
+    pruefeVereinbarungArt10Abs1 true true = .fuerVerbraucherUnverbindlich ∧
+    pruefeVereinbarungArt10Abs1 false true = .art10Abs1SperreGreiftNicht ∧
+    pruefeVereinbarungArt10Abs1 true false = .art10Abs1SperreGreiftNicht ∧
     auferlegteLoesungBindendArt10Abs2 true true false true = false ∧
     auferlegteLoesungBindendArt10Abs2 true true true false = true ∧
-    auferlegteLoesungBindendArt10Abs2 false false false true = true ∧
+    auferlegteLoesungBindendArt10Abs2 false false false true = false ∧
+    auferlegteLoesungBindendArt10Abs2 false true false true = true ∧
+    auferlegteLoesungBindendArt10Abs2 false true false false = false ∧
     zwingenderVerbraucherschutzGrenzeArt11 .auferlegteLoesung .romIArt6Abs1Und2 = true ∧
     zwingenderVerbraucherschutzGrenzeArt11 .vorgeschlageneLoesung .romIArt6Abs1Und2 = false ∧
     zwingenderVerbraucherschutzGrenzeArt11 .auferlegteLoesung .kollisionAusserhalbArt6RomI = false ∧
-    verjaehrungsschutzArt12 .vorgeschlageneLoesung false = true ∧
-    verjaehrungsschutzArt12 .auferlegteLoesung false = false ∧
-    verjaehrungsschutzArt12 .vorgeschlageneLoesung true = false := by
+    verjaehrungsschutzArt12 .nichtVerbindlich true false = true ∧
+    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 true false = true ∧
+    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 false false = false ∧
+    verjaehrungsschutzArt12 .fuerBeideParteienVerbindlich true false = false ∧
+    verjaehrungsschutzArt12 .nichtVerbindlich true true = false := by
   decide
 
 /-- **EuGH *Menini und Rampanelli* (Rs. C-75/16, `ECLI:EU:C:2017:457`):**
     Ein nationales vorgerichtliches Pflicht-Mediations- oder ADR-Verfahren ist mit Art. 1 Satz 2
-    RL 2013/11/EU und Art. 47 GRCh vereinbar (`true`), wenn alle acht Kriterien erfüllt sind;
-    Anwaltszwang, eingeschränkte Abbruchsfreiheit (Erfordernis eines „wichtigen Grundes“),
-    Bindungswirkung, fehlender einstweiliger Rechtsschutz oder rein elektronischer Zugang machen
-    das Pflichtverfahren unionsrechtswidrig (`false`). -/
+    RL 2013/11/EU und Art. 47 GRCh vereinbar (`true`), wenn alle acht Kriterien erfüllt sind.
+    * **Rn. 70 (Pflicht zur Teilnahme am ersten Treffen):** Zulässig (`true`), *sofern* der
+      Verbraucher danach jederzeit frei ohne wichtigen Grund abbrechen kann; ohne freien Abbruch
+      unionsrechtswidrig (`false`).
+    * **Verzögerungsgrenze (Art. 47 GRCh / EuGH C-75/16):** Erhebliche Verzögerung macht das Pflichtverfahren unabhängig
+      von Art. 8 Buchst. e unionsrechtswidrig (`false`).
+    * Anwaltszwang, Bindungswirkung, fehlender einstweiliger Rechtsschutz, fehlende
+      Verjährungshemmung oder rein elektronischer Zugang führen ebenfalls zu `false`. -/
 theorem eugh_menini_rampanelli_c75_16 :
     let konform : PflichtAdrAusgestaltungMenini :=
-      ⟨true, true, true, true, true, true, true, true⟩
+      ⟨true, true, true, true, true, true, true, true, false⟩
     pflichtAdrUnionsrechtskonformMenini konform = true ∧
+    -- Rn. 70: Pflichtteilnahme am ersten Treffen nur mit anschließendem freiem Abbruch zulässig:
+    pflichtAdrUnionsrechtskonformMenini { konform with pflichtTeilnahmeErstesTreffen := true } = true ∧
+    pflichtAdrUnionsrechtskonformMenini
+      { konform with pflichtTeilnahmeErstesTreffen := true, freierAbbruchOhneWichtigenGrund := false } = false ∧
+    -- Verzögerungsgrenze als eigenständige Schranke neben Art. 8 Buchst. e:
+    pflichtAdrUnionsrechtskonformMenini { konform with keineErheblicheVerzoegerung := false } = false ∧
     pflichtAdrUnionsrechtskonformMenini { konform with keinAnwaltszwang := false } = false ∧
     pflichtAdrUnionsrechtskonformMenini { konform with freierAbbruchOhneWichtigenGrund := false } = false ∧
     pflichtAdrUnionsrechtskonformMenini { konform with ergebnisNichtVerbindlich := false } = false ∧
