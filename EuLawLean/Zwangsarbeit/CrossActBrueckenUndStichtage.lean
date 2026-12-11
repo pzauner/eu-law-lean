@@ -102,7 +102,7 @@ Kleene-monoton, ohne fest verdrahtete `some true`/`some false`-Fallen):
 Nicht modelliert:
 * Territoriale Erstreckung auf den **EWR** sowie auf **Nordirland / Windsor-Rahmen** (Ratsbeschluss
   (EU) 2025/2047, `32025D2047`; Beschluss des Gemeinsamen Ausschusses bzw. EWR-Übernahme am
-  11. 12. 2026 noch ausstehend, vgl. `52026XC04637` Abschn. 1 — als Prüftermin vorgemerkt).
+  11. 12. 2026 noch ausstehend, vgl. `52026XC04637`, „Wichtiger Hinweis“ vor 1. EINLEITUNG, Fn. 3 — als Prüftermin vorgemerkt).
 * Nationales Zivil-, Wettbewerbs- oder Deliktsrecht außerhalb der genannten sechs Unionsrechtsakte
   (z. B. kaufrechtliche Gewährleistungsansprüche nach RL (EU) 2019/771 Art. 7).
 -/

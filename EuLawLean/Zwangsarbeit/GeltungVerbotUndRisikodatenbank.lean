@@ -24,7 +24,7 @@ CELLAR- und Fassungsprüfung (Stand 11. 12. 2026):
   - **EWR und Nordirland / Windsor-Rahmen:** Beschluss (EU) 2025/2047 des Rates (`32025D2047`) legt
     den EU-Standpunkt zur Aufnahme von VO (EU) 2024/3015 in Anhang 2 des Windsor-Rahmens fest; ein
     Beschluss des Gemeinsamen Ausschusses sowie die Aufnahme in das EWR-Abkommen stehen noch aus
-    (bestätigt durch Leitlinien `52026XC04637` Abschn. 1).
+    (bestätigt durch Leitlinien `52026XC04637`, „Wichtiger Hinweis“ vor 1. EINLEITUNG, Fn. 3).
 * Eigene Änderungswirkung: Art. 36 VO (EU) 2024/3015 fügt `32024R3015` als Ziff. iv in Anhang Teil
   I.C.1 der Hinweisgeber-RL (EU) 2019/1937 ein, gilt jedoch nach Art. 39 Abs. 2 erst ab dem
   **14. Dezember 2027**.
@@ -66,7 +66,7 @@ Modellierte Bestimmungen:
 Nicht modelliert:
 * Territoriale Erstreckung auf den **EWR** sowie auf **Nordirland / Windsor-Rahmen** (Beschluss
   (EU) 2025/2047 des Rates, `32025D2047`; Beschluss des Gemeinsamen Ausschusses bzw. EWR-Übernahme
-  am 11. 12. 2026 noch ausstehend, vgl. Leitlinien `52026XC04637` Abschn. 1 — als Prüftermin
+  am 11. 12. 2026 noch ausstehend, vgl. Leitlinien `52026XC04637`, „Wichtiger Hinweis“ vor 1. EINLEITUNG, Fn. 3 — als Prüftermin
   vorgemerkt).
 * Einzelheiten der internen Geschäftsordnung des Unionsnetzwerks (Art. 6 Abs. 11), der
   Durchführungsverordnung (EU) 2026/903 zum ICSMS-Datenmodell und der nicht rechtsverbindlichen
