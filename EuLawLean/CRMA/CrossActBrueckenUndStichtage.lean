@@ -398,7 +398,7 @@ def pruefeCrmaEsprBruecke
     (esprDppFuerProduktVorgeschrieben : Option Bool)
     (typischeLebensdauerJahre : Nat)
     (typgenehmigung2018_858Oder168_2013 : Bool)
-    (art29Gilt : Bool)
+    (art29Gilt : Ergebnis)
     (hatAltMassnahme2009_125 : Bool)
     (altMassnahmeAufgehoben : Bool)
     (esprUebergangsFortgeltungArt79Abs1 : Option Bool := none) : CrmaEsprBrueckeProfil :=
@@ -412,10 +412,10 @@ def pruefeCrmaEsprBruecke
     ergebnisUnd datentraeger (ergebnisUnd esprAnw (optionBoolZuErgebnis esprDppFuerProduktVorgeschrieben))
   let altGiltFort :=
     EuLawLean.ESPR.altProduktRegimeGiltArt79Abs1b hatAltMassnahme2009_125 altMassnahmeAufgehoben
-  let art28AktivBool := decide (etikett == .ja || datentraeger == .ja)
+  let art28Gilt := ergebnisOder etikett datentraeger
   let regimeArt33 :=
     bestimmeKonformitaetsRegimeArt33 esprGeltung.stichtag typgenehmigung2018_858Oder168_2013
-      art28AktivBool art29Gilt esprUebergangsFortgeltungArt79Abs1
+      art28Gilt art29Gilt esprUebergangsFortgeltungArt79Abs1
   { esprAnwendbar := esprAnw
     esprDppGrundkonform := dppOk
     crmaArt28EtikettAktiv := etikett
@@ -432,11 +432,12 @@ def pruefeCrmaEsprBruecke
        Datenträger kumulativ, und ein ESPR-DPP muss die Art.-28-Abs.-4-Daten aufnehmen (mit
        CRMA-Aufbewahrung `15 + 10 = 25 Jahre`!).
     2. Ohne enthaltenen Magnet (`some false`) gilt das Etikett nach Abs. 1 (`.ja`), aber weder
-       Datenträger (`.nein`) noch DPP-Integration (`.nein`).
-    3. Bei ungeklärten Ausnahmen (`{}`) bleiben Etikett, Datenträger und DPP-Integration ehrlich
-       `.offen`.
+       Datenträger (`.nein`) noch DPP-Integration (`.nein`); über Art. 28 Abs. 1 greift Art. 33
+       weiterhin (`anhangIV_ESPR_viaArt79Abs3UndAnhangVIII`).
+    3. Bei ungeklärten Ausnahmen (`{}`) bleiben Etikett, Datenträger, DPP-Integration und das
+       Art.-33-Konformitätsregime ehrlich offen (`.offen` bzw. `.offenAnwendbarkeitArt28_29`).
     4. Bei spezifischer ESPR-Dauermagnet-Regelung (`vorrangigeEuHarmonisierung = some true`)
-       verdrängt Art. 28 Abs. 8 CRMA den CRMA-Art. 28 (`.nein`).
+       verdrängt Art. 28 Abs. 8 CRMA den CRMA-Art. 28 (`.nein`, Konformitätsregime `.nichtErfasst`).
     5. Art. 33 Abs. 2 CRMA × Art. 79 Abs. 1/3 & Anhang VIII ESPR unterscheidet präzise zwischen
        Übergangsfortgeltung (`anhangIV_RL2009_125_uebergangArt79Abs1Espr`), Umleitung auf
        **Anhang IV ESPR** (`anhangIV_ESPR_viaArt79Abs3UndAnhangVIII`) und ungeklärter Übergangslage
@@ -456,18 +457,18 @@ theorem bruecke2_crma_espr_dpp_und_lex_specialis :
         verfuegbarkeitMindestensLebensdauerInsolvenzfest := some true }
     let dvo := some (SekundaerrechtStand.inKraftSeit 20260101)
     let pKumulativEspr := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some true)
-      keineDauermagnetAusnahmeVorliegend (some true) 15 false false false false (some false)
+      keineDauermagnetAusnahmeVorliegend (some true) 15 false .nein false false (some false)
     let pUebergang := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some true)
-      keineDauermagnetAusnahmeVorliegend (some true) 15 false false true false (some true)
+      keineDauermagnetAusnahmeVorliegend (some true) 15 false .nein true false (some true)
     let pUebergangOffen := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some true)
-      keineDauermagnetAusnahmeVorliegend (some true) 15 false false true false none
+      keineDauermagnetAusnahmeVorliegend (some true) 15 false .nein true false none
     let pOhneMagnet := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some false)
-      keineDauermagnetAusnahmeVorliegend (some true) 15 false false false false (some false)
+      keineDauermagnetAusnahmeVorliegend (some true) 15 false .nein false false (some false)
     let pAusnahmenUnbekannt := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some true)
-      {} (some true) 15 false false false false (some false)
+      {} (some true) 15 false .nein false false (some false)
     let pLexSpecialis := pruefeCrmaEsprBruecke esprG dpp .waermepumpe dvo (some true)
       { keineDauermagnetAusnahmeVorliegend with vorrangigeEuHarmonisierung := some true }
-      (some true) 15 false false true false (some true)
+      (some true) 15 false .nein true false (some true)
     pKumulativEspr.esprAnwendbar = .ja ∧
     pKumulativEspr.esprDppGrundkonform = .ja ∧
     pKumulativEspr.crmaArt28EtikettAktiv = .ja ∧
@@ -482,11 +483,14 @@ theorem bruecke2_crma_espr_dpp_und_lex_specialis :
     pOhneMagnet.crmaArt28EtikettAktiv = .ja ∧
     pOhneMagnet.crmaArt28DatentraegerAktiv = .nein ∧
     pOhneMagnet.integrationInEsprDppPflichtigArt28Abs6 = .nein ∧
+    pOhneMagnet.konformitaetsRegimeArt33 = .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII ∧
     pAusnahmenUnbekannt.crmaArt28EtikettAktiv = .offen ∧
     pAusnahmenUnbekannt.crmaArt28DatentraegerAktiv = .offen ∧
     pAusnahmenUnbekannt.integrationInEsprDppPflichtigArt28Abs6 = .offen ∧
+    pAusnahmenUnbekannt.konformitaetsRegimeArt33 = .offenAnwendbarkeitArt28_29 ∧
     pLexSpecialis.crmaArt28EtikettAktiv = .nein ∧
-    pLexSpecialis.crmaArt28DatentraegerAktiv = .nein := by
+    pLexSpecialis.crmaArt28DatentraegerAktiv = .nein ∧
+    pLexSpecialis.konformitaetsRegimeArt33 = .nichtErfasst := by
   decide
 
 /-! ## Brücke 3: CRMA × CSDDD (`EuLawLean.CSDDD.*`) -/

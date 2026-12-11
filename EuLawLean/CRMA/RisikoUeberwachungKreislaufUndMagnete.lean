@@ -1133,9 +1133,13 @@ def fussabdruckKategorienKonformArt31Abs1 (anzahlKategorien : Nat)
     (enthaeltTreibhausgasemissionen : Bool) : Bool :=
   anzahlKategorien ≥ 3 && enthaeltTreibhausgasemissionen
 
-/-- Art. 32 Abs. 2: Kumulative Inhaltsanforderungen an das sichtbare Messeschild beim Ausstellen
-    nichtkonformer Produkte oder kritischer Rohstoffe auf Messen, Ausstellungen oder Vorführungen. -/
+/-- Art. 32 Abs. 2: Kumulative Anforderungen an das sichtbare Messeschild beim Ausstellen
+    nichtkonformer Produkte oder kritischer Rohstoffe auf Messen, Ausstellungen oder Vorführungen
+    (Sichtbarkeit des Schildes sowie beide gesetzlichen Hinweise). -/
 structure MesseSchildArt32Abs2 where
+  /-- Art. 32 Abs. 2: Ein sichtbares Schild ist angebracht („sofern ein sichtbares Schild
+      deutlich darauf hinweist“). -/
+  schildSichtbar : Option Bool := none
   /-- Deutlicher Hinweis, dass die Produkte oder kritischen Rohstoffe der CRMA-VO nicht entsprechen. -/
   hinweisAufNichtkonformitaet : Option Bool := none
   /-- Deutlicher Hinweis, dass sie erst auf dem Markt bereitgestellt werden dürfen, wenn ihre
@@ -1144,6 +1148,7 @@ structure MesseSchildArt32Abs2 where
 deriving DecidableEq, Repr
 
 def messeSchildArt32Abs2InfoLe (a b : MesseSchildArt32Abs2) : Prop :=
+  optionBoolInfoLe a.schildSichtbar b.schildSichtbar ∧
   optionBoolInfoLe a.hinweisAufNichtkonformitaet b.hinweisAufNichtkonformitaet ∧
   optionBoolInfoLe a.hinweisBereitstellungErstNachKonformitaet
     b.hinweisBereitstellungErstNachKonformitaet
@@ -1154,30 +1159,43 @@ def messeSchildArt32Abs2InfoLe (a b : MesseSchildArt32Abs2) : Prop :=
 def messeAusstellungZulaessigArt32Abs2 (istKonform : Option Bool)
     (schild : MesseSchildArt32Abs2) : Ergebnis :=
   ergebnisOder (optionBoolZuErgebnis istKonform)
-    (ergebnisUnd (optionBoolZuErgebnis schild.hinweisAufNichtkonformitaet)
-      (optionBoolZuErgebnis schild.hinweisBereitstellungErstNachKonformitaet))
+    (ergebnisUnd (optionBoolZuErgebnis schild.schildSichtbar)
+      (ergebnisUnd (optionBoolZuErgebnis schild.hinweisAufNichtkonformitaet)
+        (optionBoolZuErgebnis schild.hinweisBereitstellungErstNachKonformitaet)))
 
 theorem messeAusstellungZulaessigArt32Abs2_monoton {k₁ k₂ : Option Bool}
     {s₁ s₂ : MesseSchildArt32Abs2}
     (hk : optionBoolInfoLe k₁ k₂) (hs : messeSchildArt32Abs2InfoLe s₁ s₂) :
     ergebnisInfoLe (messeAusstellungZulaessigArt32Abs2 k₁ s₁)
       (messeAusstellungZulaessigArt32Abs2 k₂ s₂) := by
-  rcases hs with ⟨h1, h2⟩
+  rcases hs with ⟨hSichtbar, h1, h2⟩
   exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton hk)
-    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1) (optionBoolZuErgebnis_monoton h2))
+    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hSichtbar)
+      (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1) (optionBoolZuErgebnis_monoton h2)))
 
 theorem art32_abs2_messeschild_kumulativ :
     messeAusstellungZulaessigArt32Abs2 (some false)
-      { hinweisAufNichtkonformitaet := some true
+      { schildSichtbar := some false
+        hinweisAufNichtkonformitaet := some true
+        hinweisBereitstellungErstNachKonformitaet := some true } = .nein ∧
+    messeAusstellungZulaessigArt32Abs2 (some false)
+      { schildSichtbar := none
+        hinweisAufNichtkonformitaet := some true
+        hinweisBereitstellungErstNachKonformitaet := some true } = .offen ∧
+    messeAusstellungZulaessigArt32Abs2 (some false)
+      { schildSichtbar := some true
+        hinweisAufNichtkonformitaet := some true
         hinweisBereitstellungErstNachKonformitaet := some false } = .nein ∧
     messeAusstellungZulaessigArt32Abs2 (some false)
-      { hinweisAufNichtkonformitaet := some true
+      { schildSichtbar := some true
+        hinweisAufNichtkonformitaet := some true
         hinweisBereitstellungErstNachKonformitaet := none } = .offen ∧
     messeAusstellungZulaessigArt32Abs2 (some false)
-      { hinweisAufNichtkonformitaet := some true
+      { schildSichtbar := some true
+        hinweisAufNichtkonformitaet := some true
         hinweisBereitstellungErstNachKonformitaet := some true } = .ja ∧
     messeAusstellungZulaessigArt32Abs2 (some true) {} = .ja :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Art. 79 Abs. 1 ESPR (`VO (EU) 2024/1781`): Aufhebung der RL 2009/125/EG mit Wirkung vom
     `18. Juli 2024` (vorbehaltlich der Übergangsfortgeltung nach Art. 79 Abs. 1 Buchst. a–b und
@@ -1206,63 +1224,106 @@ inductive KonformitaetsRegimeArt33 where
   /-- Ab `18. 7. 2024`, nur Art. 28 anwendbar, aber Übergangsfortgeltung nach Art. 79 Abs. 1 ESPR
       ungeklärt (`none`) → Regimewahl zwischen Anhang IV RL 2009/125/EG und Anhang IV ESPR offen. -/
   | offenUebergangArt79Espr
-  /-- Art. 33 Abs. 2 Hs. 2: Art. 28 **und** Art. 29 anwendbar → Modul gemäß Art.-29-Abs.-2-DelVO. -/
+  /-- Anwendbarkeit von Art. 28 und/oder Art. 29 ist `.offen`, sodass das Konformitätsregime nach
+      Art. 33 noch nicht zwischen `.nichtErfasst`, Anhang IV (RL 2009/125/EG bzw. ESPR) und dem
+      Modul gemäß Art.-29-Abs.-2-DelVO entschieden werden kann. -/
+  | offenAnwendbarkeitArt28_29
+  /-- Art. 33 Abs. 1–2 Hs. 2 i. V. m. Art. 29 Abs. 2: Art. 29 anwendbar (typischerweise kumulativ
+      mit Art. 28; auch bei eigenständiger Erfassung nach Art. 33 Abs. 1 über Art. 29) → Modul
+      gemäß Art.-29-Abs.-2-DelVO. -/
   | modulNachArt29Abs2DelVO
   /-- Weder Art. 28 noch Art. 29 anwendbar. -/
   | nichtErfasst
 deriving DecidableEq, Repr
 
 /-- Art. 33 Abs. 1–3 CRMA i. V. m. Art. 79 Abs. 1, Abs. 3 & Anhang VIII ESPR:
-    Bestimmt das einschlägige Konformitätsbewertungsregime. -/
+    Bestimmt das einschlägige Konformitätsbewertungsregime unter Bewahrung dreiwertiger
+    Ungewissheit (`.offen`) für Art. 28 und Art. 29. -/
 def bestimmeKonformitaetsRegimeArt33 (datum : DatumZahl)
     (typgenehmigung2018_858Oder168_2013 : Bool)
-    (art28Gilt : Bool) (art29Gilt : Bool)
+    (art28Gilt : Ergebnis) (art29Gilt : Ergebnis)
     (esprUebergangsFortgeltungArt79Abs1 : Option Bool := none) : KonformitaetsRegimeArt33 :=
   if typgenehmigung2018_858Oder168_2013 then
     .typgenehmigungStattArt33
-  else if art29Gilt then
-    .modulNachArt29Abs2DelVO
-  else if art28Gilt then
-    if datum < stichtagEsprAufhebungRL2009_125 then
-      .anhangIV_RL2009_125_vorEspr
-    else
-      match esprUebergangsFortgeltungArt79Abs1 with
-      | some true => .anhangIV_RL2009_125_uebergangArt79Abs1Espr
-      | some false => .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII
-      | none => .offenUebergangArt79Espr
   else
-    .nichtErfasst
+    match art29Gilt with
+    | .ja => .modulNachArt29Abs2DelVO
+    | .offen => .offenAnwendbarkeitArt28_29
+    | .nein =>
+      match art28Gilt with
+      | .ja =>
+        if datum < stichtagEsprAufhebungRL2009_125 then
+          .anhangIV_RL2009_125_vorEspr
+        else
+          match esprUebergangsFortgeltungArt79Abs1 with
+          | some true => .anhangIV_RL2009_125_uebergangArt79Abs1Espr
+          | some false => .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII
+          | none => .offenUebergangArt79Espr
+      | .offen => .offenAnwendbarkeitArt28_29
+      | .nein => .nichtErfasst
 
 theorem art33_abs3_typgenehmigte_fahrzeuge_ausgenommen :
-    bestimmeKonformitaetsRegimeArt33 20280901 true true true (some false) = .typgenehmigungStattArt33 ∧
-    bestimmeKonformitaetsRegimeArt33 20240717 false true false none = .anhangIV_RL2009_125_vorEspr ∧
-    bestimmeKonformitaetsRegimeArt33 20240718 false true false (some true) =
+    bestimmeKonformitaetsRegimeArt33 20280901 true .ja .ja (some false) = .typgenehmigungStattArt33 ∧
+    bestimmeKonformitaetsRegimeArt33 20240717 false .ja .nein none = .anhangIV_RL2009_125_vorEspr ∧
+    bestimmeKonformitaetsRegimeArt33 20240718 false .ja .nein (some true) =
       .anhangIV_RL2009_125_uebergangArt79Abs1Espr ∧
-    bestimmeKonformitaetsRegimeArt33 20240718 false true false (some false) =
+    bestimmeKonformitaetsRegimeArt33 20240718 false .ja .nein (some false) =
       .anhangIV_ESPR_viaArt79Abs3UndAnhangVIII ∧
-    bestimmeKonformitaetsRegimeArt33 20240718 false true false none = .offenUebergangArt79Espr ∧
-    bestimmeKonformitaetsRegimeArt33 20280901 false true true (some false) = .modulNachArt29Abs2DelVO ∧
-    bestimmeKonformitaetsRegimeArt33 20280901 false false false none = .nichtErfasst :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    bestimmeKonformitaetsRegimeArt33 20240718 false .ja .nein none = .offenUebergangArt79Espr ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false .ja .ja (some false) = .modulNachArt29Abs2DelVO ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false .nein .nein none = .nichtErfasst ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false .offen .nein (some false) =
+      .offenAnwendbarkeitArt28_29 ∧
+    bestimmeKonformitaetsRegimeArt33 20280901 false .nein .offen (some false) =
+      .offenAnwendbarkeitArt28_29 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Auslegungsfrage zu **Art. 44 Abs. 5** (Korrekturmaßnahmen-Prüfauftrag bei drohender Verfehlung
     der Art.-5-Ziele): DE/EN/FR knüpfen wörtlich an den Prognosebericht nach **Abs. 1**
-    (Frist `24. 11. 2025`, veröffentlicht als `COM(2026) 631` vom 8. 12. 2026) an, was zur
-    vorausschauenden Bewertung passt; offen bleibt im Wortlaut allein, ob der Prüfauftrag nach den
-    späteren dreijährlichen Fortschrittsberichten gemäß **Abs. 2** (`24. 5. 2027` ff.) wiederholt
-    wird. -/
+    (Berichtsfrist `24. 11. 2025`, veröffentlicht als `COM(2026) 631` vom `8. 12. 2026`) an, was
+    zur vorausschauenden Bewertung passt; offen bleibt im Wortlaut allein, ob der Prüfauftrag nach
+    den späteren dreijährlichen Fortschrittsberichten gemäß **Abs. 2** (Berichtsfrist `24. 5. 2027`
+    ff.) wiederholt wird. -/
 inductive LesartArt44Abs5Bericht where
   | wortlautAbsatz1Prognose2025
   | teleologischAbsatz2Fortschrittsbericht2027ff
 deriving DecidableEq, Repr
 
-def art44Abs5AusloeserStichtag : LesartArt44Abs5Bericht → DatumZahl
+/-- Gesetzliche **Berichtsfristen** zu Art. 44 Abs. 1 (`20251124`, Bericht veröffentlicht als
+    `COM(2026) 631` vom `8. 12. 2026`) und Art. 44 Abs. 2 (`20270524`).
+    Dies sind ausdrücklich nur die jeweiligen Berichtsfristen — **nicht** der materielle Auslöser
+    des Prüfauftrags nach Art. 44 Abs. 5 (hierfür siehe `art44Abs5KorrekturPruefauftragAusgeloest`). -/
+def art44BerichtsFristStichtag : LesartArt44Abs5Bericht → DatumZahl
   | .wortlautAbsatz1Prognose2025 => stichtagSechsFristenR01 .konsolidiertNachR01
   | .teleologischAbsatz2Fortschrittsbericht2027ff => stichtagListenPruefungUndRezyklatFruehestens
 
-theorem art44_abs5_ausloeser_unterschied :
-    art44Abs5AusloeserStichtag .wortlautAbsatz1Prognose2025 = 20251124 ∧
-    art44Abs5AusloeserStichtag .teleologischAbsatz2Fortschrittsbericht2027ff = 20270524 :=
+theorem art44_berichtsfrist_stichtag_unterschied :
+    art44BerichtsFristStichtag .wortlautAbsatz1Prognose2025 = 20251124 ∧
+    art44BerichtsFristStichtag .teleologischAbsatz2Fortschrittsbericht2027ff = 20270524 :=
   ⟨rfl, rfl⟩
+
+/-- Art. 44 Abs. 5: Materieller Auslöser des Korrekturmaßnahmen-Prüfauftrags (getrennt von den
+    bloßen Berichtsfristen nach Abs. 1/2): Gelangt die Kommission auf der Grundlage des vorgelegten
+    Berichts zu dem Schluss, dass die Union die Ziele des Art. 5 voraussichtlich nicht erreichen
+    wird, muss sie bewerten, ob es durchführbar und verhältnismäßig ist, Maßnahmen vorzuschlagen. -/
+def art44Abs5KorrekturPruefauftragAusgeloest
+    (berichtVorgelegt : Option Bool)
+    (zielverfehlungWahrscheinlichAufGrundlageBericht : Option Bool) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis berichtVorgelegt)
+    (optionBoolZuErgebnis zielverfehlungWahrscheinlichAufGrundlageBericht)
+
+theorem art44Abs5KorrekturPruefauftragAusgeloest_monoton
+    {b₁ b₂ z₁ z₂ : Option Bool}
+    (hb : optionBoolInfoLe b₁ b₂) (hz : optionBoolInfoLe z₁ z₂) :
+    ergebnisInfoLe (art44Abs5KorrekturPruefauftragAusgeloest b₁ z₁)
+      (art44Abs5KorrekturPruefauftragAusgeloest b₂ z₂) :=
+  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hb) (optionBoolZuErgebnis_monoton hz)
+
+theorem art44_abs5_korrekturpruefauftrag_ausloeser :
+    art44Abs5KorrekturPruefauftragAusgeloest (some true) (some true) = .ja ∧
+    art44Abs5KorrekturPruefauftragAusgeloest (some true) (some false) = .nein ∧
+    art44Abs5KorrekturPruefauftragAusgeloest (some true) none = .offen ∧
+    art44Abs5KorrekturPruefauftragAusgeloest (some false) (some true) = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 end EuLawLean.CRMA
