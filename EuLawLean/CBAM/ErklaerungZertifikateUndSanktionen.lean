@@ -14,32 +14,40 @@ Rechtsakte und Fassungen:
   seit `20. 10. 2025`).
 
 CELLAR- und Mehrsprachenprüfung (DE/EN/FR, Stand Dezember 2026):
-* **`02023R0956-20251020` Art. 21 Abs. 2 (sprachübergreifender Redaktionsfehler in DE, EN, FR):**
-  Alle drei Sprachfassungen verpflichten die Kommission zur wöchentlichen Veröffentlichung des
-  *„gemäß **Absatz 1 Unterabsatz 2** berechneten Durchschnittspreises“* (EN: *„as referred to in
-  the second subparagraph of paragraph 1“*; FR: *„visé au paragraphe 1, deuxième alinéa“*).
-  Absatz 1 Unterabsatz 2 regelt jedoch ausschließlich die Ersatzberechnung für auktionsfreie
-  Wochen, nicht den Regelfall des Absatzes 1 Unterabsatz 1 — und die 2026-Quartalsdurchschnitte
-  des Absatzes 1a bleiben im Veröffentlichungsgebot des Absatzes 2 unerwähnt.
-* **`02023R0956-20251020` Art. 22 Abs. 1 (sprachübergreifendes Verweis- und Omnibus-I-Nachführungs-
-  versehen in DE, EN, FR):** Art. 22 Abs. 1 verweist weiterhin auf *„die ... gemäß Artikel 6 Absatz 2
-  **Buchstabe c** angegebenen und **gemäß Artikel 8 geprüften** grauen Emissionen“* (EN: *„embedded
-  emissions declared in accordance with Article 6(2), point (c), and verified in accordance with
-  Article 8“*; FR: *„émissions intrinsèques déclarées conformément à l’article 6, paragraphe 2,
-  point c), et vérifiées conformément à l’article 8“*). Tatsächlich stehen die grauen Emissionen
-  in **Art. 6 Abs. 2 Buchst. b** (Buchst. c enthält die Netto-Zertifikatszahl nach Abzügen), und
-  seit Omnibus-I entfällt die Prüfpflicht nach Art. 8 bei Verwendung von **Standardwerten**
-  (Art. 6 Abs. 2 Buchst. b, Art. 8 Abs. 1).
-* **`02023R0956-20251020` Art. 23 Abs. 2 UAbs. 1 (gravierende FR-Divergenz gegenüber DE/EN):**
+* **`02023R0956-20251020` Art. 21 Abs. 2 (sprachübergreifender Redaktionsverweis in DE, EN, FR,
+  `V`/`W1`):** Alle drei Sprachfassungen verpflichten die Kommission (bereits seit `32023R0956`)
+  zur wöchentlichen Veröffentlichung des *„gemäß **Absatz 1 Unterabsatz 2** berechneten
+  Durchschnittspreises“* (EN: *„as referred to in the second subparagraph of paragraph 1“*; FR:
+  *„visé au paragraphe 1, deuxième alinéa“*). Absatz 1 Unterabsatz 2 regelt im Wortlaut die
+  Ersatzberechnung für auktionsfreie Wochen; die Veröffentlichung der 2026-Quartalsdurchschnitte
+  nach Absatz 1a ist indes über **Art. 21 Abs. 3** und **Durchführungsverordnung (EU) 2025/2548**
+  (Art. 1–2, Veröffentlichung der Quartalspreise für 2026) rechtsverbindlich abgedeckt.
+* **`02023R0956-20251020` Art. 22 Abs. 1 (redaktioneller Rechtsgrundverweis auf Art. 8 nach
+  Omnibus-I, `V`/`W1`):** Der Verweis in Art. 22 Abs. 1 auf **Art. 6 Abs. 2 Buchst. c** ist
+  sachlich zutreffend und beabsichtigt (identisch schon in `32023R0956`), da Art. 6 Abs. 2
+  Buchst. c die abzugebende Netto-Zertifikatszahl nach Abzug gemäß Art. 9 und Anpassung gemäß
+  Art. 31 bezeichnet. Lediglich der nicht nachgeführte Halbsatz *„und gemäß Artikel 8 geprüften“*
+  ist nach Omnibus-I als bloßer Rechtsgrundverweis zu lesen, da Art. 8 Abs. 1 (i. V. m. Art. 6
+  Abs. 2 Buchst. b) ausschließlich tatsächliche Emissionen erfasst und keine Prüfung von
+  Standardwerten kennt.
+* **`02023R0956-20251020` Art. 23 Abs. 2 UAbs. 1 (FR-Sprachdivergenz gegenüber DE/EN, `S`/`W2`):**
   Die Rückkauf-Obergrenze richtet sich nach DE (*„im Kalenderjahr **des Erwerbs**“*) und EN
   (*„during the calendar year **of the purchase**“*) nach der Art.-22-Abs.-2-Kaufpflicht im
-  Erwerbsjahr; **FR** verschiebt die Bezugsgröße um ein Jahr nach hinten (*„au cours de l’année
-  civile **précédant l’achat**“*), was bei im Jahr 2027 gekauften Zertifikaten auf das Jahr 2026
-  verweist, in dem Art. 22 Abs. 2 noch gar nicht galt (`0` Pflichtzertifikate!).
-* **`02023R0956-20251020` Art. 23 Abs. 2a (DE-Auslassung gegenüber EN/FR):** **EN** (*„may
-  **only** be repurchased in 2027“*) und **FR** (*„**ne** peuvent être rachetés **qu’**en 2027“*)
-  beschränken den Rückkauf von 2027 für 2026-Emissionen erworbenen Zertifikaten ausdrücklich auf
-  das Jahr 2027; im **DE**-Text fehlt das Wort *„nur“* (*„können ... 2027 zurückgekauft werden“*).
+  Erwerbsjahr; **FR** verschiebt die Bezugsgröße (auch im Änderungsrechtsakt `32025R2083`) um ein
+  Jahr nach hinten (*„au cours de l’année civile **précédant l’achat**“*), was bei im Jahr 2027
+  gekauften Zertifikaten auf das Jahr 2026 verweist, in dem Art. 22 Abs. 2 noch nicht galt
+  (Rückkaufgrenze `0` im Jahr 2028!).
+* **`02023R0956-20251020` Art. 23 Abs. 2a (einheitliche Befristung auf 2027):** Obwohl im DE-Text
+  das Wort *„nur“* gegenüber EN (*„may only be repurchased in 2027“*) und FR (*„ne peuvent être
+  rachetés qu’en 2027“*) fehlt, nennt auch DE ausdrücklich das Jahr 2027 (*„2027 zurückgekauft
+  werden“*); zusammen mit der Frist bis `31. Oktober` (Art. 23 Abs. 1) und der Total-Löschung aller
+  2026er Zertifikate am `1. November 2027` (Art. 24 Abs. 2) ist der Rückkauf in allen Sprachfassungen
+  eindeutig auf 2027 beschränkt (keine abweichende DE-Lesart).
+* **`02023R0956-20251020` Art. 19 Abs. 4 (DE-Zeichensetzungsversehen seit `32023R0956`):**
+  *„Informationen. und die Kommission“* (ohne Auswirkung auf den Normgehalt); die 1- vs. 4-Jahres-
+  Frist betrifft zudem allein die vorläufige Orientierungsberechnung der Kommission (*„for
+  indicative purposes“*, `G`/`W1`), während Art. 19 Abs. 5 und Art. 26 Abs. 4 keine solche Frist
+  enthalten.
 * **`02023R0956-20251020` Art. 18 Abs. 1:** Durch Omnibus-I gestrichen (`—————`), sodass Art. 18
   mit Absatz `(2)` beginnt.
 
@@ -52,23 +60,26 @@ Modelliert:
   das 1-Tages-Fenster zwischen Rückkauffrist und entschädigungsloser Löschung.
 * **Graue Emissionen, Prüfung, CO2-Preisabzug und kostenlose EU-EHS-Zuteilung (Art. 6–10a, 18,
   19, 31, Anhänge IV–VI):** Tatsächliche Emissionen vs. Standardwerte (mit Aufschlag), Prüfpflicht
-  (systematisch nach Art. 6 Abs. 2 Buchst. b & Art. 8 Abs. 1 vs. Wortlaut Art. 22 Abs. 1),
+  nach Art. 6 Abs. 2 Buchst. b & Art. 8 Abs. 1 (ausschließlich für tatsächliche Emissionen),
   5 kumulative Strom-Kriterien für tatsächliche Emissionen (Anhang IV Nr. 5 inkl. `550 g CO2/kWh`),
   Drittlands-CO2-Preisabzug (tatsächlich gezahlt nur bei tatsächlichen Emissionen vs. jährliche
   Standard-CO2-Preise ab 2027 nach Art. 9 Abs. 4), Anpassung für kostenlose EU-EHS-Zuteilung
   (Art. 31), 4-Jahres-Aufbewahrung (Art. 7 Abs. 6, Art. 9 Abs. 3) und 1- vs. 4-Jahres-
-  Überprüfungsfenster der Kommission (Art. 19 Abs. 4).
-* **Zertifikate (Art. 20–24):** Wöchentlicher vs. 2026-quartalsweiser Preis (Art. 21 Abs. 1 & 1a),
-  50-%-Quartalsquote ab 2027 (vs. 80 % a. F.) samt Q+1-Frist bei unterjähriger 50-t-Überschreitung
-  (Art. 22 Abs. 2a), Rückkauf-Obergrenzen (Omnibus-I Art.-22-Abs.-2-Pflicht bzw. 100 % bei
-  Unterschreitung von 50 t vs. `1/3` a. F. vs. FR-Vorjahreslesart) und Löschung am `1. November`
-  samt Rechtsstreit-Aussetzung (Art. 24 Abs. 3).
+  Orientierungsfrist der Kommission (Art. 19 Abs. 4).
+* **Zertifikate (Art. 20–24):** Wöchentlicher vs. 2026-quartalsweiser Preis (Art. 21 Abs. 1 & 1a,
+  DurchfVO (EU) 2025/2548), 50-%-Quartalsquote ab 2027 (vs. 80 % a. F.) samt Q+1-Frist bei
+  unterjähriger 50-t-Überschreitung (Art. 22 Abs. 2a), Rückkauf-Obergrenzen (Omnibus-I
+  Art.-22-Abs.-2-Pflicht bzw. 100 % bei Unterschreitung von 50 t vs. `1/3` a. F. vs.
+  FR-Vorjahreslesart), einheitliche 2027-Beschränkung nach Art. 23 Abs. 2a und Löschung am
+  `1. November` samt Rechtsstreit-Aussetzung (Art. 24 Abs. 3).
 * **Sanktionen (Art. 26):** 1× EU-EHS-Überschreitungssanktion + fortbestehende Abgabepflicht
   (Art. 26 Abs. 1, 1a & 3), 3×–5× Sanktion bei unzulässiger Einfuhr (Art. 26 Abs. 2),
   Omnibus-I-Minderung bis auf 1× bei ≤ 10 % Schwellenüberschreitung (`≤ 55 000 kg`) oder
-  Art.-17-Abs.-7a-Ablehnung (Art. 26 Abs. 2a UAbs. 2) — samt formalem Beweis der
-  **Befreiungs-Asymmetrie** (Art. 26 Abs. 2a befreit den nicht zugelassenen Einführer von der
-  Zertifikatsabgabe, Art. 26 Abs. 3 hält die Abgabepflicht des zugelassenen Anmelders aufrecht!).
+  Art.-17-Abs.-7a-Ablehnung (Art. 26 Abs. 2a UAbs. 2) mit ehrlicher dreiwertiger Modellierung
+  (`LesartMinderungUmgehungArt26` / `.offen`) für das Verhältnis zu Art. 25a Abs. 4 UAbs. 3 —
+  samt Vergleich der Abgabepflicht-Rechtsfolge (Art. 26 Abs. 2a UAbs. 1–2 befreit den nicht
+  zugelassenen Einführer ohne Registerkonto bei Bemessung nach Abs. 4a auf Standardwertbasis;
+  Art. 26 Abs. 3 hält die Abgabepflicht des zugelassenen Anmelders aufrecht, `K`/`W2`).
 
 Nicht modelliert:
 * Jährliche Euro-Fortschreibung der EU-EHS-Überschreitungssanktion nach Art. 16 Abs. 4
@@ -241,15 +252,15 @@ def zitat_anhang_iv_5_c : Zitat := zitat "02023R0956-20251020" "Anhang IV Nr. 5"
 def stichtagInkrafttretenErstfassung : DatumZahl := 20230517
 /-- Ende des Übergangszeitraums (Art. 32): `31. Dezember 2025`. -/
 def stichtagUebergangEnde : DatumZahl := 20251231
-/-- Geltung von Art. 5, 10, 14, 16, 17 (Register & Zulassungsanträge, Art. 36 Abs. 2a): `31. Dezember 2024`. -/
+/-- Geltung von Art. 5, 10, 14, 16, 17 (Register & Zulassungsanträge, Art. 36 Abs. 2 Buchst. a): `31. Dezember 2024`. -/
 def stichtagRegisterUndZulassung : DatumZahl := 20241231
 /-- Inkrafttreten Omnibus-I VO (EU) 2025/2083 (3. Tag nach ABl. 17. 10. 2025): `20. Oktober 2025`. -/
 def stichtagOmnibusIInkrafttreten : DatumZahl := 20251020
 /-- Frühester Tag für Registrierungsanträge akkreditierter Prüfer (Art. 10a Abs. 1): `1. September 2026`. -/
 def stichtagPrueferRegistrierungStart : DatumZahl := 20260901
-/-- Geltung von Art. 22 Abs. 2 (50-%-Quartalsquote, Art. 36 Abs. 2c): `1. Januar 2027`. -/
+/-- Geltung von Art. 22 Abs. 2 (50-%-Quartalsquote, Art. 36 Abs. 2 Buchst. c): `1. Januar 2027`. -/
 def stichtagQuartalsquote50Start : DatumZahl := 20270101
-/-- Geltung von Art. 20 Abs. 1, 3, 4, 5 (Start Zertifikatsverkauf, Art. 36 Abs. 2d): `1. Februar 2027`. -/
+/-- Geltung von Art. 20 Abs. 1, 3, 4, 5 (Start Zertifikatsverkauf, Art. 36 Abs. 2 Buchst. d): `1. Februar 2027`. -/
 def stichtagZertifikatsVerkaufStart : DatumZahl := 20270201
 /-- Erste jährliche CBAM-Erklärung und Zertifikatsabgabe für 2026 (Art. 6 Abs. 1, Art. 22 Abs. 1): `30. September 2027`. -/
 def stichtagErsteErklaerungUndAbgabe : DatumZahl := 20270930
@@ -324,28 +335,16 @@ inductive EmissionsErmittlungsMethode where
   | standardwerte
 deriving DecidableEq, Repr
 
-/-- Sprach- und Systematiklesart zu **Art. 22 Abs. 1** vs. **Art. 6 Abs. 2 Buchst. b & Art. 8 Abs. 1**
-    (identischer Verweisfehler in DE, EN und FR):
-    * `.systematischOmnibusI`: Nach Art. 6 Abs. 2 Buchst. b und Art. 8 Abs. 1 ist die Prüfung durch
-      einen nach Art. 18 akkreditierten Prüfer **ausschließlich** bei tatsächlichen Emissionen
-      erforderlich, **nicht** bei Verwendung von Standardwerten.
-    * `.wortlautArt22Abs1`: Art. 22 Abs. 1 verlangt wörtlich für jede Abgabe *„gemäß Artikel 8
-      geprüfte“* Emissionen (und verweist zudem auf Buchst. c statt Buchst. b). -/
-inductive LesartPruefpflichtArt22Abs1 where
-  | systematischOmnibusI
-  | wortlautArt22Abs1
-deriving DecidableEq, Repr
-
 /-- Ist eine Prüfung der grauen Emissionen durch einen nach Art. 18 akkreditierten Prüfer
-    erforderlich? -/
-def pruefungDurchAkkreditiertenPrueferErforderlich
-    (lesart : LesartPruefpflichtArt22Abs1) (methode : EmissionsErmittlungsMethode) : Bool :=
-  match lesart with
-  | .systematischOmnibusI =>
-    match methode with
-    | .tatsaechlicheEmissionen => true
-    | .standardwerte => false
-  | .wortlautArt22Abs1 => true
+    erforderlich (**Art. 6 Abs. 2 Buchst. b** & **Art. 8 Abs. 1**)?
+    * `true` ausschließlich bei Ermittlung auf Grundlage **tatsächlicher Emissionen**.
+    * `false` bei Verwendung von **Standardwerten** (Art. 8 kennt keine Prüfung von Standardwerten;
+      der nach Omnibus-I nicht nachgeführte Halbsatz *„und gemäß Artikel 8 geprüften“* in Art. 22
+      Abs. 1 ist ein bloßer Rechtsgrundverweis, während der Verweis auf Art. 6 Abs. 2 Buchst. c
+      zutreffend die abzugebende Netto-Zertifikatszahl bezeichnet). -/
+def pruefungDurchAkkreditiertenPrueferErforderlich : EmissionsErmittlungsMethode → Bool
+  | .tatsaechlicheEmissionen => true
+  | .standardwerte => false
 
 /-- Sachverhalt zur Prüfung der fünf kumulativen Voraussetzungen für tatsächliche graue Emissionen
     bei **eingeführtem Strom** nach **Art. 7 Abs. 3 i. V. m. Anhang IV Nr. 5 Buchst. a–e**. -/
@@ -475,10 +474,11 @@ def nettoAbzugebendeZertifikate (verfahren : ZollVerfahrenCBAM)
 def aufbewahrungsEndeJahrArt7Abs6 (erklaerungsJahr : Nat) : Nat :=
   erklaerungsJahr + 4
 
-/-- Art. 19 Abs. 4: Asymmetrische Endfrist für die vorläufige Kommissionsberechnung der abzugebenden
-    CBAM-Zertifikate:
-    * Bei **unterlassener** CBAM-Erklärung: `31. Dezember` des **1. Folgejahres** (`+ 1` Jahr)!
-    * Bei **unrichtiger** CBAM-Erklärung: `31. Dezember` des **4. Folgejahres** (`+ 4` Jahre)! -/
+/-- Art. 19 Abs. 4 (`G`/`W1`): Asymmetrische Endfrist für die **vorläufige Orientierungsberechnung**
+    der Kommission (*„zur Orientierung“* / *„for indicative purposes“*; Art. 19 Abs. 5 und Art. 26
+    Abs. 4 enthalten keine solche Frist):
+    * Bei **unterlassener** CBAM-Erklärung: `31. Dezember` des **1. Folgejahres** (`+ 1` Jahr).
+    * Bei **unrichtiger** CBAM-Erklärung: `31. Dezember` des **4. Folgejahres** (`+ 4` Jahre). -/
 def pruefungsEndJahrArt19Abs4 (erklaerungVorgelegt : Bool) (erklaerungsJahr : Nat) : Nat :=
   if erklaerungVorgelegt then erklaerungsJahr + 4 else erklaerungsJahr + 1
 
@@ -535,9 +535,10 @@ def preisBasisArt21 (einfuhrJahr : Nat) (auktionInKalenderwocheAngesetzt : Bool)
   else
     .letzteAuktionswocheFallbackArt21Abs1UAbs2
 
-/-- Dokumentiert den sprachübergreifenden Verweisfehler in **Art. 21 Abs. 2** (DE/EN/FR):
-    Wörtlich verweist die Veröffentlichungspflicht ausschließlich auf `Absatz 1 Unterabsatz 2`
-    (die auktionsfreie Ersatzwoche), statt auf `Absatz 1` insgesamt und `Absatz 1a`. -/
+/-- Dokumentiert den redaktionellen Verweis in **Art. 21 Abs. 2** (DE/EN/FR, bereits seit
+    `32023R0956`, `V`/`W1`): Wörtlich nennt Abs. 2 nur `Absatz 1 Unterabsatz 2` (die auktionsfreie
+    Ersatzwoche); die Veröffentlichung der 2026-Quartalspreise nach Abs. 1a ist über **Art. 21
+    Abs. 3** und **DurchfVO (EU) 2025/2548** (Art. 1–2) geregelt. -/
 def art21Abs2WortlautErfasstBasis : ZertifikatsPreisBasisArt21 → Bool
   | .letzteAuktionswocheFallbackArt21Abs1UAbs2 => true
   | .wochenDurchschnittArt21Abs1 => false
@@ -593,21 +594,13 @@ def maxRueckkaufZertifikateArt23Abs2
       | .deEnErwerbsjahr => art22Abs2PflichtImErwerbsjahr
       | .frVorjahrDesErwerbs => art22Abs2PflichtImVorjahr
 
-/-- Sprachlesart zu **Art. 23 Abs. 2a** (2027 für 2026-Emissionen gekaufte Zertifikate):
-    * `.enFrNur2027`: Rückkauf **ausschließlich** im Jahr 2027 zulässig (`rueckkaufJahr == 2027`).
-    * `.deWortlautOhneNur`: DE lässt „nur“ aus (wird faktisch allerdings durch die Total-Löschung
-      am `1. November 2027` nach Art. 24 Abs. 2 überlagert). -/
-inductive LesartArt23Abs2a where
-  | enFrNur2027
-  | deWortlautOhneNur
-deriving DecidableEq, Repr
-
-/-- Art. 23 Abs. 2a: Ist ein Rückkauf von 2027 für 2026-Emissionen gekauften Zertifikaten im
-    betreffenden Kalenderjahr nach dem jeweiligen Wortlaut zulässig? -/
-def rueckkauf2026ZertifikateZulaessigImJahr (lesart : LesartArt23Abs2a) (rueckkaufJahr : Nat) : Bool :=
-  match lesart with
-  | .enFrNur2027 => rueckkaufJahr == 2027
-  | .deWortlautOhneNur => rueckkaufJahr ≥ 2027
+/-- Art. 23 Abs. 2a i. V. m. Art. 23 Abs. 1 und Art. 24 Abs. 2: Ist ein Rückkauf von 2027 für
+    2026-Emissionen gekauften Zertifikaten im betreffenden Kalenderjahr zulässig?
+    Einheitlich in DE (*„2027 zurückgekauft werden“*), EN (*„may only be repurchased in 2027“*)
+    und FR (*„ne peuvent être rachetés qu’en 2027“*) ausschließlich im Jahr **`2027`** zulässig
+    (spätestens bis `31. Oktober 2027`, danach entschädigungslose Löschung am `1. November 2027`). -/
+def rueckkauf2026ZertifikateZulaessigImJahr (rueckkaufJahr : Nat) : Bool :=
+  rueckkaufJahr == 2027
 
 /-- Art. 24 Abs. 1–3: Berechnet die am `1. November` (Omnibus-I) entschädigungslos zu löschende
     Anzahl verbliebener CBAM-Zertifikate.
@@ -650,77 +643,140 @@ inductive SanktionsFallArt26 where
       in das Zollgebiet (allgemeiner Fall außerhalb der Minderungsgründe des Abs. 2a UAbs. 2). -/
   | nichtZugelassenAllgemeinArt26Abs2
   /-- Art. 26 Abs. 2a (Omnibus-I): Nicht zugelassener Einführer überschreitet den 50-t-Schwellenwert
-      (mit Prüfung der ≤-10-%-Minderung oder des Art.-17-Abs.-7a-Ablehnungsfalls). -/
+      (mit Prüfung der ≤-10-%-Minderung oder des Art.-17-Abs.-7a-Ablehnungsfalls; Umgehung nach
+      Art. 25a Abs. 4 UAbs. 3 als `Option Bool`, Standard `none` → `.offen`). -/
   | nichtZugelassenSchwelleUeberschrittenArt26Abs2a
       (jahresEigenmasseKg : Nat) (warArt17Abs7aAblehnung : Bool)
-      (warUnangemesseneUmgehungArt25aAbs4 : Bool := false)
+      (warUnangemesseneUmgehungArt25aAbs4 : Option Bool := none)
+deriving DecidableEq, Repr
+
+/-- Auslegungslesarten zum Zusammenspiel von **Art. 25a Abs. 4 UAbs. 3** (Fiktion eines
+    *„schwerwiegenden Verstoßes“* für Zwecke des Art. 26 Abs. 2a) und **Art. 26 Abs. 2a UAbs. 2**
+    (behördliches Minderungsermessen bis auf mindestens `1 ×` der Abs.-1-Sanktion):
+    * `.offenErmessen` (Standard): Art. 25a Abs. 4 UAbs. 3 ordnet keinen zwingenden gesetzlichen
+      Minderungsausschluss an; Art. 26 Abs. 2a UAbs. 2 knüpft an den „schwerwiegenden Verstoß“
+      keine automatische Sperre, sodass die Minderungszulässigkeit bei Umgehung ehrlich `.offen`
+      bleibt (auch im Art.-17-Abs.-7a-Fall!).
+    * `.strengeAuslegungAusschluss`: Auslegung (nicht gesetzlicher Wortlaut!), wonach der nach
+      Art. 25a Abs. 4 UAbs. 3 fingierte schwerwiegende Verstoß das Minderungsermessen sperrt (`.nein`).
+    * `.ermessenTrotzUmgehungOffen`: Auslegung, wonach der schwerwiegende Verstoß lediglich in der
+      Ermessensabwägung („Schwere des Verstoßes“, Art. 26 Abs. 2) gewichtet wird, die formale
+      Minderungsmöglichkeit nach Art. 26 Abs. 2a UAbs. 2 aber eröffnet bleibt (`.ja`). -/
+inductive LesartMinderungUmgehungArt26 where
+  | offenErmessen
+  | strengeAuslegungAusschluss
+  | ermessenTrotzUmgehungOffen
 deriving DecidableEq, Repr
 
 /-- Gesetzlicher Sanktionsrahmen und Abgabepflicht-Rechtsfolge nach **Art. 26 Abs. 1–3**. -/
 structure SanktionsRahmenArt26 where
-  /-- Mindest-Sanktion je fehlendem Zertifikat in EUR (bei `ermessensMinderungMoeglich = true` nach
-      Art. 26 Abs. 1a ohne starre Untergrenze `0` im Gesetz, nur „wirksam, verhältnismäßig und
-      abschreckend“; bei Art. 26 Abs. 2a UAbs. 2 Untergrenze ausdrücklich `1 ×` Abs.-1-Sanktion!). -/
-  minJeZertifikatEur : Nat
+  /-- Mindest-Sanktion je fehlendem Zertifikat in EUR (`none`, wenn die Minderungszulässigkeit
+      wegen ungeklärter oder auslegungsbedürftiger Umgehung `.offen` ist; bei Art. 26 Abs. 1a
+      ohne starre gesetzliche Untergrenze `some 0`; bei Art. 26 Abs. 2a UAbs. 2 ausdrücklich
+      `some (1 ×)` der Abs.-1-Sanktion!). -/
+  minJeZertifikatEur : Option Nat
   /-- Höchst-Sanktion je fehlendem Zertifikat in EUR (`1 ×` bei Abs. 1/1a, `5 ×` bei Abs. 2/2a). -/
   maxJeZertifikatEur : Nat
-  /-- Kann die zuständige Behörde die Regel-Sanktion mindern (Art. 26 Abs. 1a oder Abs. 2a UAbs. 2)? -/
-  minderungMoeglich : Bool
-  /-- **Zentrale Rechtsfolgen-Asymmetrie (Art. 26 Abs. 3 vs. Art. 26 Abs. 2a):**
+  /-- Kann die zuständige Behörde die Regel-Sanktion mindern (Art. 26 Abs. 1a oder Abs. 2a UAbs. 2)?
+      Dreiwertig (`Ergebnis`), damit Umgehungsfälle nach Art. 25a Abs. 4 UAbs. 3 ohne
+      Auslegungsfestlegung ehrlich `.offen` bleiben! -/
+  minderungMoeglich : Ergebnis
+  /-- **Rechtsfolgen-Vergleich (Art. 26 Abs. 3 vs. Art. 26 Abs. 2a UAbs. 1–2, `K`/`W2`):**
       Bleibt die Pflicht zur Abgabe der ausstehenden CBAM-Zertifikate nach Zahlung der Sanktion
       bestehen? (`true` für zugelassene Anmelder nach Abs. 1/1a; `false` für nicht zugelassene
-      Einführer nach Abs. 2a!). -/
+      Einführer nach Abs. 2a UAbs. 1 und 2, die kein CBAM-Registerkonto besitzen und nach Abs. 4a
+      auf Standardwertbasis sanktioniert werden). -/
   abgabepflichtBleibtBestehen : Bool
 deriving DecidableEq, Repr
 
 /-- Prüft nach **Art. 26 Abs. 2a UAbs. 2** i. V. m. **Art. 25a Abs. 4 UAbs. 3**, ob die Behörde
     die 3×–5×-Sanktion bis auf mindestens `1 ×` der Abs.-1-Sanktion mindern darf:
-    * Möglich bei Überschreitung um **höchstens 10 %** (`50 000 < masseKg ≤ 55 000`) **oder** im
-      Ablehnungsfall nach Art. 17 Abs. 7a.
-    * Beachte: Bei festgestellter unangemessener Umgehung gilt dies nach Art. 25a Abs. 4 UAbs. 3
-      als schwerwiegender Verstoß für die Zwecke des Art. 26 Abs. 2a (Minderung materiell
-      verwehrt). -/
+    * Tatbestandlich eröffnet bei Überschreitung um **höchstens 10 %** (`50 000 < masseKg ≤ 55 000`)
+      **oder** im Ablehnungsfall nach Art. 17 Abs. 7a (sonst `.nein`).
+    * Liegt eine festgestellte unangemessene Umgehung (`some true`) vor, fingiert Art. 25a Abs. 4
+      UAbs. 3 lediglich einen *„schwerwiegenden Verstoß“*, ohne einen automatischen gesetzlichen
+      Minderungsausschluss anzuordnen: Im Standard `.offenErmessen` liefert die Prüfung daher
+      ehrlich `.offen` (erst unter der ausdrücklichen Auslegung `.strengeAuslegungAusschluss`
+      `.nein`, unter `.ermessenTrotzUmgehungOffen` `.ja`). -/
 def minderungArt26Abs2aMoeglich (jahresEigenmasseKg : Nat)
-    (warArt17Abs7aAblehnung : Bool) (warUnangemesseneUmgehung : Bool := false) : Bool :=
-  if warUnangemesseneUmgehung then
-    false
-  else
+    (warArt17Abs7aAblehnung : Bool)
+    (warUnangemesseneUmgehung : Option Bool := none)
+    (lesart : LesartMinderungUmgehungArt26 := .offenErmessen) : Ergebnis :=
+  let tatbestandErfuellt : Bool :=
     warArt17Abs7aAblehnung ||
     (jahresEigenmasseKg > schwelleMasseKgOmnibusI &&
      jahresEigenmasseKg ≤ grenzeMinderung10ProzentArt26Abs2aKg)
+  if !tatbestandErfuellt then
+    .nein
+  else
+    match lesart with
+    | .ermessenTrotzUmgehungOffen => .ja
+    | .offenErmessen =>
+      match warUnangemesseneUmgehung with
+      | some false => .ja
+      | some true => .offen
+      | none => .offen
+    | .strengeAuslegungAusschluss =>
+      optionBoolNichtZuErgebnis warUnangemesseneUmgehung
+
+theorem minderungArt26Abs2aMoeglich_monoton (masseKg : Nat) (war7a : Bool)
+    (lesart : LesartMinderungUmgehungArt26)
+    {u₁ u₂ : Option Bool} (hu : optionBoolInfoLe u₁ u₂) :
+    ergebnisInfoLe
+      (minderungArt26Abs2aMoeglich masseKg war7a u₁ lesart)
+      (minderungArt26Abs2aMoeglich masseKg war7a u₂ lesart) := by
+  unfold minderungArt26Abs2aMoeglich
+  dsimp only
+  split
+  · exact ergebnisInfoLe_refl _
+  · cases lesart
+    · rcases hu with rfl | rfl
+      · exact ergebnisInfoLe_offen _
+      · exact ergebnisInfoLe_refl _
+    · exact optionBoolNichtZuErgebnis_monoton hu
+    · exact ergebnisInfoLe_refl _
 
 /-- Berechnet den gesetzlichen Sanktionsrahmen je fehlendem CBAM-Zertifikat sowie die Fortdauer
     der Abgabepflicht gemäß **Art. 26 Abs. 1, 1a, 2, 2a und 3** bei gegebener indexierter
     EU-EHS-Überschreitungssanktion `ehsSanktionEur` (Basis `≥ 100 EUR`). -/
-def bestimmeSanktionsRahmenArt26 (ehsSanktionEur : Nat) :
-    SanktionsFallArt26 → SanktionsRahmenArt26
+def bestimmeSanktionsRahmenArt26 (ehsSanktionEur : Nat)
+    (fall : SanktionsFallArt26)
+    (lesart : LesartMinderungUmgehungArt26 := .offenErmessen) : SanktionsRahmenArt26 :=
+  match fall with
   | .zugelassenerAnmelderVerzugArt26Abs1 =>
-    { minJeZertifikatEur := ehsSanktionEur
+    { minJeZertifikatEur := some ehsSanktionEur
       maxJeZertifikatEur := ehsSanktionEur
-      minderungMoeglich := false
+      minderungMoeglich := .nein
       abgabepflichtBleibtBestehen := true }
   | .zugelassenerAnmelderDrittverschuldenArt26Abs1a =>
-    { minJeZertifikatEur := 0
+    { minJeZertifikatEur := some 0
       maxJeZertifikatEur := ehsSanktionEur
-      minderungMoeglich := true
+      minderungMoeglich := .ja
       abgabepflichtBleibtBestehen := true }
   | .nichtZugelassenAllgemeinArt26Abs2 =>
-    { minJeZertifikatEur := 3 * ehsSanktionEur
+    { minJeZertifikatEur := some (3 * ehsSanktionEur)
       maxJeZertifikatEur := 5 * ehsSanktionEur
-      minderungMoeglich := false
+      minderungMoeglich := .nein
       abgabepflichtBleibtBestehen := false }
   | .nichtZugelassenSchwelleUeberschrittenArt26Abs2a masseKg war7a umgehung =>
-    let gemindert := minderungArt26Abs2aMoeglich masseKg war7a umgehung
-    { minJeZertifikatEur := if gemindert then ehsSanktionEur else 3 * ehsSanktionEur
+    let gemindert := minderungArt26Abs2aMoeglich masseKg war7a umgehung lesart
+    let minEur : Option Nat :=
+      match gemindert with
+      | .ja => some ehsSanktionEur
+      | .nein => some (3 * ehsSanktionEur)
+      | .offen => none
+    { minJeZertifikatEur := minEur
       maxJeZertifikatEur := 5 * ehsSanktionEur
       minderungMoeglich := gemindert
       abgabepflichtBleibtBestehen := false }
 
-/-- Gesamtmindest- und Gesamthöchstsanktion (in EUR) für `fehlendeZertifikate` gemäß Art. 26. -/
+/-- Gesamtmindest- und Gesamthöchstsanktion (in EUR) für `fehlendeZertifikate` gemäß Art. 26
+    (`min = none`, wenn die Minderungsmöglichkeit `.offen` ist). -/
 def gesamtSanktionsSpanneArt26 (ehsSanktionEur fehlendeZertifikate : Nat)
-    (fall : SanktionsFallArt26) : Nat × Nat :=
-  let r := bestimmeSanktionsRahmenArt26 ehsSanktionEur fall
-  (r.minJeZertifikatEur * fehlendeZertifikate, r.maxJeZertifikatEur * fehlendeZertifikate)
+    (fall : SanktionsFallArt26)
+    (lesart : LesartMinderungUmgehungArt26 := .offenErmessen) : Option Nat × Nat :=
+  let r := bestimmeSanktionsRahmenArt26 ehsSanktionEur fall lesart
+  (r.minJeZertifikatEur.map (· * fehlendeZertifikate), r.maxJeZertifikatEur * fehlendeZertifikate)
 
 /-! ## 5. Formale Stichtags-, Grenzwert- und Strukturtheoreme -/
 
@@ -767,21 +823,22 @@ theorem grenzwert_quartalsquote_50_vs_80_und_q_plus_1 :
     quartalsQuoteFaelligImQuartalArt22Abs2a 2 3 = true := by
   decide
 
-/-- **Verweisfehler in Art. 21 Abs. 2 und Art. 22 Abs. 1 sowie CO2-Preisabzug bei Standardwerten
-    (Art. 9 Abs. 1 vs. Abs. 4):**
-    * Art. 21 Abs. 2 erfasst im Wortlaut weder den wöchentlichen Regeldurchschnitt noch den
-      2026-Quartalsdurchschnitt.
-    * Bei Standardwerten entfällt systematisch die Prüfpflicht nach Art. 8 (`false`), während
-      Art. 22 Abs. 1 sie wörtlich weiterfordert (`true`).
+/-- **Redaktionsverweis in Art. 21 Abs. 2 (`V`/`W1`), Prüfpflicht nur bei tatsächlichen Emissionen
+    (Art. 6 Abs. 2 Buchst. b, Art. 8 Abs. 1) sowie CO2-Preisabzug bei Standardwerten (Art. 9):**
+    * Art. 21 Abs. 2 nennt im Wortlaut nur `Absatz 1 Unterabsatz 2` (Veröffentlichung der
+      2026-Quartalspreise über Art. 21 Abs. 3 & DurchfVO (EU) 2025/2548 Art. 1–2 abgedeckt).
+    * Nach Art. 6 Abs. 2 Buchst. b & Art. 8 Abs. 1 sind ausschließlich tatsächliche Emissionen
+      prüfpflichtig (`true`), Standardwerte nicht (`false`); Art. 22 Abs. 1 verweist zutreffend
+      auf Art. 6 Abs. 2 Buchst. c (Netto-Zertifikate).
     * Bei Standardwerten ist der Abzug eines tatsächlich gezahlten CO2-Preises nach Art. 9 Abs. 1
       ausgeschlossen (`.nein`); zulässig sind ausschließlich jährliche Standard-CO2-Preise (Art. 9
       Abs. 4). -/
-theorem art21_art22_redaktionsfehler_und_art9_standardwerte :
+theorem art21_verweis_pruefpflicht_und_art9_standardwerte :
     art21Abs2WortlautErfasstBasis (preisBasisArt21 2026 true) = false ∧
     art21Abs2WortlautErfasstBasis (preisBasisArt21 2027 true) = false ∧
     art21Abs2WortlautErfasstBasis (preisBasisArt21 2027 false) = true ∧
-    pruefungDurchAkkreditiertenPrueferErforderlich .systematischOmnibusI .standardwerte = false ∧
-    pruefungDurchAkkreditiertenPrueferErforderlich .wortlautArt22Abs1 .standardwerte = true ∧
+    pruefungDurchAkkreditiertenPrueferErforderlich .tatsaechlicheEmissionen = true ∧
+    pruefungDurchAkkreditiertenPrueferErforderlich .standardwerte = false ∧
     co2PreisAbzugZulaessigArt9
       { emissionsMethode := .standardwerte
         abzugsWeg := .tatsaechlichGezahlterCo2Preis
@@ -794,7 +851,7 @@ theorem art21_art22_redaktionsfehler_und_art9_standardwerte :
 
 /-- **Beidseitige Grenzwertbeweise für Strom-Tatsachemissionen (Anhang IV Nr. 5 Buchst. c: `550`
     vs. `551 g CO2/kWh`) sowie Rückwaren-Nullstellung (Art. 6 Abs. 5) und 1- vs. 4-Jahres-
-    Überprüfungsasymmetrie (Art. 19 Abs. 4):** -/
+    Orientierungsfrist (Art. 19 Abs. 4, `G`/`W1`):** -/
 theorem strom_550g_grenze_rueckwaren_null_und_art19_asymmetrie :
     let stromBasis : StromTatsaechlicheEmissionenLage :=
       { strombezugsvertragVorhanden := some true
@@ -812,11 +869,13 @@ theorem strom_550g_grenze_rueckwaren_null_und_art19_asymmetrie :
     pruefungsEndJahrArt19Abs4 true 2027 = 2031 := by
   decide
 
-/-- **Rückkauf-Divergenzen (Art. 23 Abs. 2 DE/EN vs. FR; Art. 23 Abs. 2a DE vs. EN/FR; Omnibus-I
-    vs. 1/3-Altfassung) und Löschungs-Rechtsstreitschutz (Art. 24 Abs. 1–3):**
+/-- **Rückkauf-Divergenz (Art. 23 Abs. 2 DE/EN vs. FR, `S`/`W2`; Omnibus-I vs. 1/3-Altfassung),
+    einheitliche 2027-Befristung (Art. 23 Abs. 2a) und Löschungs-Rechtsstreitschutz (Art. 24):**
     * Bei 2027 gekauften Zertifikaten (Art.-22-Abs.-2-Pflicht 2027 = `60`, Vorjahr 2026 = `0`)
       erlaubt DE/EN den Rückkauf von bis zu `60` Zertifikaten, während der FR-Wortlaut
       (*„l’année civile précédant l’achat“*) auf `0` kappt!
+    * 2026-Zertifikate können nach Art. 23 Abs. 2a i. V. m. Art. 23 Abs. 1 & Art. 24 Abs. 2
+      einheitlich ausschließlich im Jahr `2027` zurückgekauft werden (`2028`/`2030` = `false`).
     * Bleibt ein vorsorglich kaufender Anmelder unter 50 t, werden nach Art. 23 Abs. 2 UAbs. 2
       alle `40` gekauften Zertifikate zurückgekauft.
     * Am `1. November 2027` werden alle 2026-Zertifikate gelöscht — ausgenommen strittige Mengen
@@ -826,47 +885,59 @@ theorem rueckkauf_divergenzen_art23_und_loeschung_art24 :
     maxRueckkaufZertifikateArt23Abs2 .omnibusI2025 .frVorjahrDesErwerbs 100 0 60 0 false = 0 ∧
     maxRueckkaufZertifikateArt23Abs2 .omnibusI2025 .deEnErwerbsjahr 40 0 0 0 true = 40 ∧
     maxRueckkaufZertifikateArt23Abs2 .erstfassung2023 .deEnErwerbsjahr 90 90 0 0 false = 30 ∧
-    rueckkauf2026ZertifikateZulaessigImJahr .enFrNur2027 2028 = false ∧
-    rueckkauf2026ZertifikateZulaessigImJahr .deWortlautOhneNur 2028 = true ∧
+    rueckkauf2026ZertifikateZulaessigImJahr 2027 = true ∧
+    rueckkauf2026ZertifikateZulaessigImJahr 2028 = false ∧
+    rueckkauf2026ZertifikateZulaessigImJahr 2030 = false ∧
     zuLoeschendeZertifikateArt24 2027 2027 true 50 0 = 50 ∧
     zuLoeschendeZertifikateArt24 2027 2027 true 50 30 = 20 ∧
     zuLoeschendeZertifikateArt24 2028 2027 false 50 0 = 0 ∧
     zuLoeschendeZertifikateArt24 2029 2027 false 50 0 = 50 := by
   decide
 
-/-- **Sanktions-Grenzen und Befreiungs-Asymmetrie (Art. 26 Abs. 1–3):**
-    * Beidseitige 10-%-Grenze für die Minderung nach Art. 26 Abs. 2a UAbs. 2: `55 000 kg` erlaubt
-      Minderung bis auf `1 ×` (`100 EUR`), `55 001 kg` erzwingt die volle `3 ×`–`5 ×`-Spanne
-      (`300`–`500 EUR`), ebenso wie eine unangemessene Umgehung nach Art. 25a Abs. 4!
-    * **Strukturelle Befreiungs-Asymmetrie (Art. 26 Abs. 2a vs. Abs. 3):** Für jeden positiven
-      EHS-Sanktionssatz behält der zugelassene CBAM-Anmelder nach Zahlung der Sanktion seine
-      Zertifikatsabgabepflicht (`true`), während der nicht zugelassene Einführer nach Art. 26
-      Abs. 2a durch Zahlung der (ggf. auf `1 ×` geminderten!) Sanktion vollständig von
-      CBAM-Erklärung und Zertifikatsabgabe befreit wird (`false`)! -/
+/-- **Sanktions-Grenzen, Umgehungs-Ermessen (Art. 26 Abs. 2a i. V. m. Art. 25a Abs. 4 UAbs. 3)
+    und Abgabepflicht-Vergleich (Art. 26 Abs. 2a vs. Abs. 3, `K`/`W2`):**
+    * Beidseitige 10-%-Grenze für die Minderung nach Art. 26 Abs. 2a UAbs. 2 (ohne Umgehung):
+      `55 000 kg` erlaubt Minderung bis auf `1 ×`, `55 001 kg` erzwingt die volle `3 ×`–`5 ×`-Spanne.
+    * Bei festgestellter Umgehung (`some true`) — einschließlich des Art.-17-Abs.-7a-Falls — bleibt
+      die Minderungszulässigkeit im Standard `.offenErmessen` ehrlich `.offen` (erst unter der
+      ausdrücklichen Auslegung `.strengeAuslegungAusschluss` `.nein`, unter
+      `.ermessenTrotzUmgehungOffen` `.ja`), weil Art. 25a Abs. 4 UAbs. 3 keinen zwingenden
+      gesetzlichen Minderungsausschluss ausspricht.
+    * Nach Art. 26 Abs. 3 behält der zugelassene CBAM-Anmelder seine Zertifikatsabgabepflicht
+      (`true`), während der nicht zugelassene Einführer (ohne Registerkonto; Bemessung nach Abs. 4a
+      auf Standardwertbasis) gemäß Art. 26 Abs. 2a UAbs. 1 und 2 durch Zahlung der Sanktion
+      befreit wird (`false`). -/
 theorem sanktionen_10prozent_grenze_und_befreiungs_asymmetrie_art26 (ehsSanktionEur : Nat) :
-    minderungArt26Abs2aMoeglich 55_000 false false = true ∧
-    minderungArt26Abs2aMoeglich 55_001 false false = false ∧
-    minderungArt26Abs2aMoeglich 52_000 false true = false ∧
-    minderungArt26Abs2aMoeglich 90_000 true false = true ∧
+    minderungArt26Abs2aMoeglich 55_000 false (some false) = .ja ∧
+    minderungArt26Abs2aMoeglich 55_001 false (some false) = .nein ∧
+    minderungArt26Abs2aMoeglich 52_000 true (some true) = .offen ∧
+    minderungArt26Abs2aMoeglich 52_000 true (some true) .strengeAuslegungAusschluss = .nein ∧
+    minderungArt26Abs2aMoeglich 52_000 true (some true) .ermessenTrotzUmgehungOffen = .ja ∧
+    minderungArt26Abs2aMoeglich 90_000 true (some false) = .ja ∧
     (bestimmeSanktionsRahmenArt26 ehsSanktionEur .zugelassenerAnmelderVerzugArt26Abs1).abgabepflichtBleibtBestehen = true ∧
     (bestimmeSanktionsRahmenArt26 ehsSanktionEur .zugelassenerAnmelderDrittverschuldenArt26Abs1a).abgabepflichtBleibtBestehen = true ∧
     (bestimmeSanktionsRahmenArt26 ehsSanktionEur
-      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_000 false false)).minJeZertifikatEur = ehsSanktionEur ∧
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_000 false (some false))).minJeZertifikatEur = some ehsSanktionEur ∧
     (bestimmeSanktionsRahmenArt26 ehsSanktionEur
-      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_000 false false)).abgabepflichtBleibtBestehen = false ∧
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_000 false (some false))).abgabepflichtBleibtBestehen = false ∧
     (bestimmeSanktionsRahmenArt26 ehsSanktionEur
-      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_001 false false)).minJeZertifikatEur = 3 * ehsSanktionEur := by
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_001 false (some false))).minJeZertifikatEur = some (3 * ehsSanktionEur) ∧
+    (bestimmeSanktionsRahmenArt26 ehsSanktionEur
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 52_000 true (some true))).minJeZertifikatEur = none := by
   simp [minderungArt26Abs2aMoeglich, bestimmeSanktionsRahmenArt26,
-    schwelleMasseKgOmnibusI, grenzeMinderung10ProzentArt26Abs2aKg]
+    schwelleMasseKgOmnibusI, grenzeMinderung10ProzentArt26Abs2aKg,
+    optionBoolNichtZuErgebnis]
 
 /-- Konkretes Zahlenbeispiel der Gesamtsanktionsspanne (Basis `100 EUR` für `10` fehlende Zertifikate). -/
 theorem beispiel_sanktionsspanne_10_zertifikate :
-    gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10 .zugelassenerAnmelderVerzugArt26Abs1 = (1000, 1000) ∧
-    gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10 .nichtZugelassenAllgemeinArt26Abs2 = (3000, 5000) ∧
+    gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10 .zugelassenerAnmelderVerzugArt26Abs1 = (some 1000, 1000) ∧
+    gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10 .nichtZugelassenAllgemeinArt26Abs2 = (some 3000, 5000) ∧
     gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10
-      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 54_000 false false) = (1000, 5000) ∧
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 54_000 false (some false)) = (some 1000, 5000) ∧
     gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10
-      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_001 false false) = (3000, 5000) := by
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 55_001 false (some false)) = (some 3000, 5000) ∧
+    gesamtSanktionsSpanneArt26 ehsBasisSanktionEur 10
+      (.nichtZugelassenSchwelleUeberschrittenArt26Abs2a 52_000 true (some true)) = (none, 5000) := by
   decide
 
 end EuLawLean.CBAM

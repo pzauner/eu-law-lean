@@ -31,60 +31,74 @@ Modellierte fünf Live-Cross-Act-Brücken (mit direkten Funktionsaufrufen in die
 Nachbarpakete und strenger Kleene-Informationsmonotonie `ergebnisInfoLe` ohne pauschale Hüllen):
 1. **Brücke 1 — CBAM × EUDR & Zwangsarbeit (`EuLawLean.EUDR.*`, `EuLawLean.Zwangsarbeit.*`):**
    * Parallele Zoll-Überlassungskontrollen bei Überlassung zum zollrechtlich freien Verkehr
-     (`Art. 201 UZK`): Live-Verknüpfung von `CBAM.zollEinfuhrGestattetArt25`,
+     (`Art. 201 UZK`) für Mehrpositions- oder Verbundsendungen (jedes Regime prüft eigenständig
+     seinen sachlichen Produktbereich): Live-Verknüpfung von `CBAM.zollEinfuhrGestattetArt25`,
      `EUDR.zollUeberlassungZulaessigArt26` und `Zwangsarbeit.zollAussetzungGebotenArt28`.
-   * Schwellenwert-Asymmetrie: CBAM-Omnibus-I gewährt `50 t` Jahres-Eigenmasseschwelle für vier
-     Sektoren (Zement, Düngemittel, Eisen/Stahl, Aluminium), während EUDR (`erzeugnisImAnwendungsbereich`)
-     und Zwangsarbeit (`verbotArt3Verletzt`) **keine** Massenschwelle kennen (`0 t`) — und CBAM
-     selbst für **Strom** und **Wasserstoff** (`Art. 2a Abs. 4`) ebenfalls bei `0` Schwelle bleibt.
-   * Akteurs-Asymmetrie beim Drittlandseinführer: Unter CBAM trifft die Zulassungspflicht den
-     indirekten Zollvertreter *trotz* Art.-2a-Befreiung des Einführers (`Art. 5 Abs. 2`), während
-     EUDR Art. 7 (`EUDR.effektiveRolleMitArt7`) die Marktteilnehmerpflicht auf den ersten
-     EU-Bereitsteller überleitet und Zwangsarbeit Art. 28 eine mitgeteilte Art.-20-Entscheidung
-     voraussetzt (Risikodatenbank allein sperrt den Zoll nicht!).
+   * Deskriptiver Schwellenwert- und Akteursvergleich (bewusste sektorale Ausgestaltung, keine
+     planwidrige Lücke): CBAM-Omnibus-I gewährt `50 t` Jahres-Eigenmasseschwelle für vier Sektoren
+     (Zement, Düngemittel, Eisen/Stahl, Aluminium), während EUDR (`erzeugnisImAnwendungsbereich`)
+     und Zwangsarbeit (`verbotArt3Verletzt`) sowie CBAM-Strom/Wasserstoff (`Art. 2a Abs. 4`) keine
+     Massenschwelle kennen; beim Drittlandseinführer trifft CBAM den indirekten Zollvertreter
+     (`Art. 5 Abs. 2`, mit beiden Zollsperre-Lesarten zu `Art. 25 Abs. 1`), während EUDR Art. 7
+     (`EUDR.effektiveRolleMitArt7`) auf den ersten EU-Bereitsteller überleitet und Zwangsarbeit
+     Art. 28 eine mitgeteilte Art.-20-Entscheidung voraussetzt.
 2. **Brücke 2 — CBAM × Batterien & ESPR (`EuLawLean.Batterien.*`, `EuLawLean.ESPR.*`):**
    * Überlappende Emissions-, CO2-Fußabdruck- und Produktpass-Pflichten (Stahl-, Aluminium- und
      Wasserstoff-Vorprodukte unter CBAM vs. EV- und Industrie-Batterie-CO2-Erklärung nach
      `Batterien.co2ErklaerungPflichtArt7Abs1` und Batteriepass nach `Batterien.batteriepassPflichtArt77Abs1`
      sowie ESPR-Ökodesign/DPP nach `ESPR.esprAnwendbarArt1`, `ESPR.dppGrundkonform`,
      `ESPR.zollUeberlassungZulaessigArt15` und `ESPR.zementZeitfensterKonformArt18Abs6`).
-   * Strikte Trennung der Rechtsgrundlagen: Weder die Batterien-CO2-Fußabdruckerklärung noch ein
-     ESPR-DPP ersetzt die akkreditierte CBAM-Prüfung nach Art. 8 / Anhang VI (und umgekehrt).
+   * Normativer Kontext (`B2`): Weder die Batterien-CO2-Fußabdruckerklärung noch ein ESPR-DPP
+     ersetzt die akkreditierte CBAM-Prüfung nach Art. 8 / Anhang VI (getrennte Rechtsgrundlagen
+     und Systemgrenzen).
 3. **Brücke 3 — CBAM × CSDDD (`EuLawLean.CSDDD.GeltungSchwellenUndOmnibusUebergang`):**
-   * Direkter Omnibus-I-Entlastungsvergleich zwischen `VO (EU) 2025/2083` (CBAM `50 t`-Schwelle) und
-     `RL (EU) 2026/470` (CSDDD Anhebung auf `> 5 000` Beschäftigte und `> 1,5 Mrd. EUR` Nettoumsatz
-     über `CSDDD.faelltInGeltungsbereichArt2`): formale Nachweise für beide Richtungen der
-     Omnibus-I-Schere (mittelständischer 10 000-t-Stahlimporteur: aus CSDDD entlastet, voll CBAM-
-     pflichtig; 6 000-Beschäftigte-Konzern mit 30 t Aluminium: CSDDD-pflichtig, CBAM-befreit —
-     außer bei 1 kg Wasserstoff!).
-4. **Brücke 4 — CBAM × DSGVO (`EuLawLean.DSGVO.Betroffenenrechte`):**
-   * Live-Aufruf von `DSGVO.art17LoeschungAnspruch` für CBAM-Register- und Nachweisdaten
-     (`Art. 7 Abs. 6`, `Art. 9 Abs. 3`, `Art. 10 Abs. 5c & 8`, `Art. 10a Abs. 6`, `Art. 14`,
-     `ErwG 75 VO 2023/956`).
-   * Ausdrückliche Trennung von Zweckfortfall (**Art. 17 Abs. 1 Buchst. a**, eigenständiger
-     `Option Bool`-Parameter!), gesetzlicher Löschungspflicht (**Art. 17 Abs. 1 Buchst. e** bei
-     gestrichenen Prüfern/Betreibern nach Art. 10a Abs. 6 / Art. 10 Abs. 8), gesetzlicher
-     Aufbewahrungspflicht (**Art. 17 Abs. 3 Buchst. b**: 4 Jahre nach Erklärungsjahr) und
-     Rechtsansprüchen (**Art. 17 Abs. 3 Buchst. e**: anhängiger Rechtsstreit Art. 24 Abs. 3 /
-     Sanktion Art. 26).
+   * Deskriptiver Schwellenwert-Vergleich zweier Omnibus-I-Rechtsakte mit unterschiedlichen
+     Regelungsgegenständen (`VO (EU) 2025/2083` CBAM `50 t`-Warenschwelle vs. `RL (EU) 2026/470`
+     CSDDD Unternehmensschwellen `> 5 000` Beschäftigte und `> 1,5 Mrd. EUR` Nettoumsatz über
+     `CSDDD.faelltInGeltungsbereichArt2`, zeitliche Aktivität für Welle 1 ab `26. 7. 2029`):
+     gegenläufige Betroffenheit von mittelständischen Großimporteuren und Großkonzernen mit
+     Kleinstmengen (ohne Behauptung einer planwidrigen Lücke).
+4. **Brücke 4 — CBAM × DSGVO & EUDPR (`EuLawLean.DSGVO.Betroffenenrechte`, `VO (EU) 2018/1725`):**
+   * Saubere Trennung der Datenschutzregime nach Verantwortlichem (`ErwG 75 VO 2023/956`):
+     - Nationale zuständige Behörde / Anmelder im Mitgliedstaat (Art. 7 Abs. 6, Art. 9 Abs. 3,
+       Art. 10a Abs. 6) → Live-Aufruf von **`DSGVO.art17LoeschungAnspruch`** (Art. 17 DSGVO).
+     - **Europäische Kommission** bei Registerstreichung von Drittlandsbetreibern (**Art. 10 Abs. 8**)
+       → **`VO (EU) 2018/1725` (EUDPR) Art. 19**, **nicht** Art. 17 DSGVO!
+   * Ausdrückliche Prüfung des Personenbezugs natürlicher Personen
+     (`personenbezogeneDatenNatuerlicherPerson : Option Bool := none`), da akkreditierte Prüfer
+     nach **Art. 18 Abs. 2** juristische Personen sind und DSGVO/EUDPR nur personenbezogene Daten
+     natürlicher Personen schützen!
+   * Ausdrückliche Trennung von Zweckfortfall (`zweckNichtMehrNotwendigArt17Abs1a := none`),
+     Erklärungsüberprüfung (`fuerErklaerungsUeberpruefungErforderlich := none`), gesetzlicher
+     4-Jahres-Aufbewahrung (`Art. 17 Abs. 3 Buchst. b`) und Rechtsansprüchen (`Art. 17 Abs. 3
+     Buchst. e`, Standard `none` — kein stiller optimistischer Default!).
 5. **Brücke 5 — CBAM × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`):**
-   * Textgeprüfter Befund gegen `02019L1937-20241230`: `VO (EU) 2023/956` steht **nicht** im Anhang
-     der Hinweisgeber-RL (anders als `RL 2003/87/EG` EU-EHS in Anhang Teil I.E Umweltschutz).
-   * Aktiver Schutz über **Art. 2 Abs. 1 Buchst. b** (`Art. 325 AEUV` — finanzielle Interessen der
-     Union, gestützt auf `ErwG 80 VO 2023/956`, `Art. 13 Abs. 2` EPPO/EUStA-Informationsaustausch
-     und `Art. 20 Abs. 5a` Plattformgebühren als Unionshaushalts-Einnahmen sowie Zoll- und Eigenmittelbezug)
-     bei ehrlicher Trennung von isolierten nicht-haushaltswirksamen CBAM-Verstößen.
+   * Textgeprüfter Befund (`L`/`W2`/`B2`) gegen `02019L1937-20241230`: `VO (EU) 2023/956` steht
+     **nicht** im Anhang der Hinweisgeber-RL (anders als `RL 2003/87/EG` EU-EHS in Anhang Teil I.E
+     Umweltschutz). Damit besteht für die **CBAM-Kernpflichten** (Erklärungs-, Prüfungs- und
+     Zertifikatsabgabepflichten) eine echte **Anhang-I-Schutzlücke**!
+   * **Keine pauschale Abdeckung über Art. 2 Abs. 1 Buchst. b (`Art. 325 AEUV`):** CELLAR zeigt für
+     2025/2026 **keinen** Ratsbeschluss zur Änderung des Eigenmittelbeschlusses `(EU, Euratom)
+     2020/2053` zugunsten von CBAM-Zertifikatserlösen, und **Art. 20 Abs. 5a** erfasst lediglich
+     Plattformgebühren als interne zweckgebundene Einnahmen während des ersten gemeinsamen Auftrags.
+     Art. 2 Abs. 1 Buchst. b greift daher **nur**, soweit im Einzelfall konkret finanzielle
+     Interessen der Union betroffen sind (z. B. Plattformgebühren oder begleitender Zoll- bzw.
+     Eigenmittelbetrug mit EPPO-Bezug nach `Art. 13 Abs. 2`), nicht aber für isolierte Verletzungen
+     der CBAM-Kernpflichten (dort ohne nationale Ausdehnung nach Art. 2 Abs. 2 kein objektiver
+     Richtlinienschutz!).
    * Vollständige Trennung von objektivem Anwendungsbereich (`Art. 2`), ex-ante primärem
-     Hinweisgeberschutz (`Art. 6 Abs. 1 Buchst. a–b` + `ErwG 32` über `Hinweisgeber.schutzAnspruchArt6Abs1`),
-     Rollentrennung (`Art. 4 Abs. 1–3` vs. `Art. 4 Abs. 4`) und getrennten Haftungsausschlüssen
-     (`Art. 21 Abs. 2 & 7` vs. `Art. 21 Abs. 3`).
+     Hinweisgeberschutz (`Art. 6 Abs. 1 Buchst. a–b` + `ErwG 32` über `Hinweisgeber.schutzAnspruchArt6Abs1`,
+     mit ehrlichem Default `wegVoraussetzungenErfuellt := .offen`), Rollentrennung (`Art. 4 Abs. 1–3`
+     vs. `Art. 4 Abs. 4`) und getrennten Haftungsausschlüssen (`Art. 21 Abs. 2 & 7` vs. `Art. 21 Abs. 3`).
 
 Nicht modelliert:
 * Nationales Zollstrafrecht und die mitgliedstaatliche Ausdehnung der Hinweisgeber-RL nach Art. 2
-  Abs. 2 RL (EU) 2019/1937 (über explizite `Option Bool`-Parameter abgebildet).
-* Künftige Änderungen des EU-Eigenmittelbeschlusses (Beschluss (EU, Euratom) 2020/2053) zur
-  Ausgestaltung der CBAM-Zertifikatserlöse als förmliche EU-Eigenmittel (wird ehrlich über den
-  Parameter `finanzielleInteressenArt325Betroffen` parametrisiert).
+  Abs. 2 RL (EU) 2019/1937 (über den expliziten `Option Bool`-Parameter `nationaleAusdehnungArt2Abs2`
+  abgebildet).
+* Künftige Änderungen des EU-Eigenmittelbeschlusses (Beschluss (EU, Euratom) 2020/2053; Stand
+  Dezember 2026 in CELLAR kein Änderungsbeschluss für CBAM) — abgebildet über die ausdrückliche
+  Fallunterscheidung in `CbamVerstossArtHinweisgeber` (`.finanzielleInteressenUnionArt325` nur bei
+  konkretem Haushalts- oder Eigenmittelbezug vs. `.isolierterCbamVerstossOhneArt2Abs1Anknuepfung`).
 -/
 
 namespace EuLawLean.CBAM
@@ -93,9 +107,18 @@ open EuLawLean
 
 /-! ## Wörtliche Brücken-Zitate (`02023R0956-20251020`, `32023R0956`, `02016R0679-20160504`, `02019L1937-20241230`) -/
 
+def zitat_cbam_art10_8_kommission : Zitat := zitat "02023R0956-20251020" "Art. 10 Abs. 8"
+  "Die Kommission streicht auf einen solchen Antrag und nach Unterrichtung der zuständigen Behörden \
+  die Registrierung dieses Betreibers und seiner Anlage aus dem CBAM-Register, sofern die \
+  betreffenden Informationen nicht für die Überprüfung eingereichter CBAM-Erklärungen erforderlich sind."
+
 def zitat_cbam_art10a_6_loeschung : Zitat := zitat "02023R0956-20251020" "Art. 10a Abs. 6"
   "Die zuständige Behörde löscht die Angaben über diesen akkreditierten Prüfer aus dem CBAM-Register, \
   sofern diese Angaben nicht für die Überprüfung der vorgelegten CBAM-Erklärungen erforderlich sind."
+
+def zitat_cbam_art18_2_juristische_person : Zitat := zitat "02023R0956-20251020" "Art. 18 Abs. 2"
+  "Eine nationale Akkreditierungsstelle kann auf Ersuchen eine juristische Person als Prüfer für \
+  die Zwecke der vorliegenden Verordnung akkreditieren"
 
 def zitat_cbam_art13_2_eusta : Zitat := zitat "02023R0956-20251020" "Art. 13 Abs. 2"
   "Abweichend von Absatz 1 können die zuständigen Behörden und die Kommission diese Informationen \
@@ -148,10 +171,14 @@ structure ZollDreiRegimeProfil where
   gesamtUeberlassungZulaessig : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Live-Brücke 1A (CBAM × EUDR × Zwangsarbeit — Kumulative Zollfreigabe):**
+/-- **Live-Brücke 1A (CBAM × EUDR × Zwangsarbeit — Kumulative Zollfreigabe bei Mehrpositions- oder
+    Verbundsendungen):**
     Ruft live `CBAM.zollEinfuhrGestattetArt25`, `EUDR.zollUeberlassungZulaessigArt26` und
     `Zwangsarbeit.zollAussetzungGebotenArt28` auf und verknüpft sie mittels dreiwertiger
-    Kleene-Logik (keine Freigabe, sobald ein Regime sperrt!). -/
+    Kleene-Logik (keine Freigabe, sobald ein Regime sperrt!).
+    Hinweis zum Produktbezug: Die drei Rechtsakte erfassen unterschiedliche Produktlisten
+    (z. B. CBAM-Stahl und EUDR-Holz in einer gemeinsamen Mehrpositions- oder Verbundsendung unter
+    Art. 201 UZK); jedes Regime prüft daher eigenständig seine sachliche Eingabe. -/
 def pruefeZollDreiRegime
     (cbamLage : ZollFreigabeLageArt25)
     (eudrRolle : EuLawLean.EUDR.AkteursRolle)
@@ -160,9 +187,11 @@ def pruefeZollDreiRegime
     (eudrUeberSchnittstelle : Bool)
     (eudrStatus : EuLawLean.EUDR.ZollStatusArt26)
     (eudrSonstigeZollFormalitaeten : Option Bool)
-    (zwangsarbeitLage : EuLawLean.Zwangsarbeit.ZollAussetzungLageArt28) :
+    (zwangsarbeitLage : EuLawLean.Zwangsarbeit.ZollAussetzungLageArt28)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
+    (lesartZollsperre : LesartZollsperreBefreiterDrittlaender := .sperreNachArt5Abs2Und1a) :
     ZollDreiRegimeProfil :=
-  let cbam := zollEinfuhrGestattetArt25 cbamLage
+  let cbam := zollEinfuhrGestattetArt25 cbamLage lesartArt5Abs1a lesartZollsperre
   let eudr :=
     EuLawLean.EUDR.zollUeberlassungZulaessigArt26
       .ueberlassungFreierVerkehr eudrRolle eudrCswCertexEingerichtet
@@ -177,14 +206,20 @@ def pruefeZollDreiRegime
 
 theorem pruefeZollDreiRegime_monoton_cbam
     (cbam₁ cbam₂ : ZollFreigabeLageArt25)
-    (hCbam : ergebnisInfoLe (zollEinfuhrGestattetArt25 cbam₁) (zollEinfuhrGestattetArt25 cbam₂))
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
+    (lesartZollsperre : LesartZollsperreBefreiterDrittlaender := .sperreNachArt5Abs2Und1a)
+    (hCbam : ergebnisInfoLe
+      (zollEinfuhrGestattetArt25 cbam₁ lesartArt5Abs1a lesartZollsperre)
+      (zollEinfuhrGestattetArt25 cbam₂ lesartArt5Abs1a lesartZollsperre))
     (eudrRolle : EuLawLean.EUDR.AkteursRolle)
     (eudrCsw : Bool) (eudrRef : Option Bool) (eudrSn : Bool)
     (eudrSt : EuLawLean.EUDR.ZollStatusArt26) (eudrSonst : Option Bool)
     (zw : EuLawLean.Zwangsarbeit.ZollAussetzungLageArt28) :
     ergebnisInfoLe
-      (pruefeZollDreiRegime cbam₁ eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw).gesamtUeberlassungZulaessig
-      (pruefeZollDreiRegime cbam₂ eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw).gesamtUeberlassungZulaessig :=
+      (pruefeZollDreiRegime cbam₁ eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw
+        lesartArt5Abs1a lesartZollsperre).gesamtUeberlassungZulaessig
+      (pruefeZollDreiRegime cbam₂ eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw
+        lesartArt5Abs1a lesartZollsperre).gesamtUeberlassungZulaessig :=
   ergebnisUnd_monoton hCbam (ergebnisInfoLe_refl _)
 
 theorem pruefeZollDreiRegime_monoton_zwangsarbeit
@@ -193,12 +228,16 @@ theorem pruefeZollDreiRegime_monoton_zwangsarbeit
     (eudrCsw : Bool) (eudrRef : Option Bool) (eudrSn : Bool)
     (eudrSt : EuLawLean.EUDR.ZollStatusArt26) (eudrSonst : Option Bool)
     (zw₁ zw₂ : EuLawLean.Zwangsarbeit.ZollAussetzungLageArt28)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
+    (lesartZollsperre : LesartZollsperreBefreiterDrittlaender := .sperreNachArt5Abs2Und1a)
     (h1 : zw₁.einfuhrOderAusfuhrVerfahren = zw₂.einfuhrOderAusfuhrVerfahren)
     (h2 : zw₁.art20EntscheidungMitgeteilt = zw₂.art20EntscheidungMitgeteilt)
     (h3 : optionBoolInfoLe zw₁.risikomanagementTreffer zw₂.risikomanagementTreffer) :
     ergebnisInfoLe
-      (pruefeZollDreiRegime cbam eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw₁).gesamtUeberlassungZulaessig
-      (pruefeZollDreiRegime cbam eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw₂).gesamtUeberlassungZulaessig := by
+      (pruefeZollDreiRegime cbam eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw₁
+        lesartArt5Abs1a lesartZollsperre).gesamtUeberlassungZulaessig
+      (pruefeZollDreiRegime cbam eudrRolle eudrCsw eudrRef eudrSn eudrSt eudrSonst zw₂
+        lesartArt5Abs1a lesartZollsperre).gesamtUeberlassungZulaessig := by
   have hZw : ergebnisInfoLe
       (EuLawLean.Zwangsarbeit.zollAussetzungGebotenArt28 zw₁)
       (EuLawLean.Zwangsarbeit.zollAussetzungGebotenArt28 zw₂) := by
@@ -212,7 +251,7 @@ theorem pruefeZollDreiRegime_monoton_zwangsarbeit
   exact ergebnisUnd_monoton (ergebnisInfoLe_refl _)
     (ergebnisUnd_monoton (ergebnisInfoLe_refl _) (ergebnisNicht_monoton hZw))
 
-/-- **Live-Brücke 1B (Schwellenwert-Asymmetrie `50 t` vs. `0 t`):**
+/-- **Live-Brücke 1B (Schwellenwert-Vergleich `50 t` vs. `0 t`):**
     Vergleicht für eine gegebene CBAM-Einfuhr (`DeMinimisLage`), eine EUDR-Produktlage und eine
     Zwangsarbeits-Verbotslage die jeweils geltende sachliche Erfassung:
     * CBAM Omnibus-I entlastet `≤ 50 000 kg` in vier Sektoren (`.ja` befreit → `.nein` CBAM-Pflicht),
@@ -236,13 +275,10 @@ def vergleicheSchwellenDreiRegime
 
 /-! ## Brücke 2 — CBAM × Batterien & ESPR (Emissions-, CO2-Fußabdruck- & Produktpass-Überlappung) -/
 
-/-- Weder die CO2-Fußabdruckerklärung nach Art. 7 Batterien-VO noch ein Digitaler Produktpass
-    nach Art. 9–11 ESPR ersetzt die akkreditierte CBAM-Emissionsprüfung nach Art. 8 / Anhang VI
-    (und umgekehrt: getrennte Rechtsgrundlagen und Systemgrenzen!). -/
-def batterienOderEsprDppErsetztCbamPruefung : Bool := false
-
 /-- Kombiniertes Emissions-, CO2-Fußabdruck- und Produktpass-Profil über CBAM, Batterien-VO und
-    ESPR ohne Verschmelzung der jeweiligen Rechtsgrundlagen. -/
+    ESPR ohne Verschmelzung der jeweiligen Rechtsgrundlagen (normativer `B2`-Kontext: weder
+    Art. 7 Batterien-VO noch ein ESPR-DPP nach Art. 9–11 ESPR ersetzt die akkreditierte
+    CBAM-Prüfung nach Art. 8 / Anhang VI). -/
 structure EmissionenUndDppDreiRegimeProfil where
   cbamGrundErfasst : Ergebnis
   cbamNurDirekteEmissionenAnhangII : Bool
@@ -251,7 +287,6 @@ structure EmissionenUndDppDreiRegimeProfil where
   esprAnwendbarArt1 : Ergebnis
   esprDppGrundkonform : Ergebnis
   esprZollUeberlassungArt15 : Ergebnis
-  getrennteRechtsgrundlagen : Bool
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 2 (CBAM × Batterien × ESPR):**
@@ -278,8 +313,7 @@ def pruefeEmissionenUndDppDreiRegime
     esprDppGrundkonform := EuLawLean.ESPR.dppGrundkonform esprDpp
     esprZollUeberlassungArt15 :=
       EuLawLean.ESPR.zollUeberlassungZulaessigArt15
-        esprRegBereit esprCswBereit esprKennungUebermittelt esprKennungStimmt
-    getrennteRechtsgrundlagen := !batterienOderEsprDppErsetztCbamPruefung }
+        esprRegBereit esprCswBereit esprKennungUebermittelt esprKennungStimmt }
 
 theorem pruefeEmissionenUndDppDreiRegime_monoton_cbam
     (g₁ g₂ : GrundGeltungsLageArt2)
@@ -292,15 +326,18 @@ theorem pruefeEmissionenUndDppDreiRegime_monoton_cbam
       (pruefeEmissionenUndDppDreiRegime g₂ battCo2 battKern esprG esprD r1 r2 r3 r4).cbamGrundErfasst :=
   hG
 
-/-! ## Brücke 3 — CBAM × CSDDD (Omnibus-I-Entlastungsvergleich `VO 2025/2083` vs. `RL 2026/470`) -/
+/-! ## Brücke 3 — CBAM × CSDDD (Deskriptiver Omnibus-I-Schwellenwert-Vergleich `VO 2025/2083` vs. `RL 2026/470`) -/
 
-/-- Ergebnis des direkten Omnibus-I-Vergleichs zwischen CBAM (`VO (EU) 2025/2083`) und CSDDD
-    (`RL (EU) 2026/470`) für ein EU- oder Drittlandsunternehmen. -/
+/-- Ergebnis des deskriptiven Omnibus-I-Schwellenwert-Vergleichs zwischen CBAM (`VO (EU) 2025/2083`)
+    und CSDDD (`RL (EU) 2026/470`) für ein EU- oder Drittlandsunternehmen (unterschiedliche
+    Regelungsgegenstände: warenbezogene Einfuhrschwelle vs. unternehmensbezogene Sorgfaltspflicht). -/
 structure OmnibusICbamCsdddVergleich where
   cbamPflichtigOmnibusI : Ergebnis
   csdddErfasstErstfassung2024 : Ergebnis
   csdddErfasstOmnibusI2026 : Ergebnis
-  csdddZeitlichAktivOmnibusI : Bool
+  /-- Zeitliche Anwendbarkeit der CSDDD-Omnibus-I-Fassung für **Welle 1** (`.welle1Supergross`,
+      Anwendungsbeginn `26. Juli 2029` nach `RL (EU) 2026/470`). -/
+  csdddZeitlichAktivOmnibusIWelle1 : Bool
   /-- Wird das Unternehmen durch CSDDD-Omnibus-I entlastet (`2024 = .ja`, `2026 = .nein`), bleibt
       aber unter CBAM-Omnibus-I voll pflichtig? -/
   csdddEntlastetAberCbamPflichtig : Bool
@@ -308,9 +345,10 @@ structure OmnibusICbamCsdddVergleich where
   csdddPflichtigAberCbamBefreit : Bool
 deriving DecidableEq, Repr
 
-/-- **Live-Brücke 3 (CBAM × CSDDD — Omnibus-I-Schwellen-Schere):**
+/-- **Live-Brücke 3 (CBAM × CSDDD — Deskriptiver Omnibus-I-Schwellenwert-Vergleich):**
     Ruft live `CBAM.istDeMinimisBefreit` sowie `CSDDD.faelltInGeltungsbereichArt2` (für beide
-    Fassungen `erstfassung2024` und `omnibusI2026`) und `CSDDD.zeitlichAnwendbarArt37` auf. -/
+    Fassungen `erstfassung2024` und `omnibusI2026`) und `CSDDD.zeitlichAnwendbarArt37`
+    (für **Welle 1**, `.welle1Supergross`) auf. -/
 def vergleicheOmnibusICbamUndCsddd
     (stichtag : DatumZahl)
     (cbamDeMinimis : DeMinimisLage)
@@ -319,11 +357,12 @@ def vergleicheOmnibusICbamUndCsddd
   let cbamPflicht := ergebnisNicht (istDeMinimisBefreit .omnibusI2025_50Tonnen cbamDeMinimis)
   let csddd2024 := EuLawLean.CSDDD.faelltInGeltungsbereichArt2 .erstfassung2024 csdddFall
   let csddd2026 := EuLawLean.CSDDD.faelltInGeltungsbereichArt2 .omnibusI2026 csdddFall
-  let csdddAktiv := EuLawLean.CSDDD.zeitlichAnwendbarArt37 .omnibusI2026 .welle1Supergross stichtag
+  let csdddAktivWelle1 :=
+    EuLawLean.CSDDD.zeitlichAnwendbarArt37 .omnibusI2026 .welle1Supergross stichtag
   { cbamPflichtigOmnibusI := cbamPflicht
     csdddErfasstErstfassung2024 := csddd2024
     csdddErfasstOmnibusI2026 := csddd2026
-    csdddZeitlichAktivOmnibusI := csdddAktiv
+    csdddZeitlichAktivOmnibusIWelle1 := csdddAktivWelle1
     csdddEntlastetAberCbamPflichtig :=
       (csddd2024 == .ja) && (csddd2026 == .nein) && (cbamPflicht == .ja)
     csdddPflichtigAberCbamBefreit :=
@@ -340,97 +379,158 @@ theorem vergleicheOmnibusICbamUndCsddd_monoton_cbam
       (vergleicheOmnibusICbamUndCsddd stichtag d₂ csdddFall).cbamPflichtigOmnibusI :=
   ergebnisNicht_monoton hDem
 
-/-! ## Brücke 4 — CBAM × DSGVO (Art. 17 Abs. 1 & 3 DSGVO vs. CBAM-Aufbewahrung & Registerlöschung) -/
+/-! ## Brücke 4 — CBAM × DSGVO & EUDPR (Art. 17 DSGVO vs. Art. 19 VO (EU) 2018/1725 & juristische Personen) -/
 
-/-- Art der betroffenen personenbezogenen Daten im CBAM-Kontext (`ErwG 75 VO 2023/956`,
-    `Art. 7 Abs. 6`, `Art. 9 Abs. 3`, `Art. 10 Abs. 8`, `Art. 10a Abs. 6`, `Art. 14`). -/
-inductive CbamDatenKategorieDsgvo where
+/-- Einschlägiges EU-Datenschutzregime nach Verantwortlichem (`ErwG 75 VO (EU) 2023/956`):
+    * Nationale zuständige Behörde / Anmelder im Mitgliedstaat → **DSGVO (`VO (EU) 2016/679`, Art. 17)**.
+    * **Europäische Kommission** (CBAM-Register, Art. 10 Abs. 8) → **EUDPR (`VO (EU) 2018/1725`, Art. 19)**. -/
+inductive CbamDatenschutzRegime where
+  | dsgvoArt17NationaleStelle
+  | eudprArt19Kommission
+deriving DecidableEq, Repr
+
+/-- Art der betroffenen Daten und zuständiger Verantwortlicher im CBAM-Kontext
+    (`ErwG 75 VO 2023/956`, `Art. 7 Abs. 6`, `Art. 9 Abs. 3`, `Art. 10 Abs. 8`,
+    `Art. 10a Abs. 6`, `Art. 14`, `Art. 18 Abs. 2`). -/
+inductive CbamDatenKategorieDatenschutz where
   /-- Aufzeichnungen, Prüfberichte und CO2-Preis-Nachweise eines zugelassenen CBAM-Anmelders
       (gesetzliche 4-Jahres-Aufbewahrung bis Ende `erklaerungsJahr + 4` nach Art. 7 Abs. 6 und
-      Art. 9 Abs. 3). -/
+      Art. 9 Abs. 3; Verantwortlicher im Mitgliedstaat → **DSGVO Art. 17**). -/
   | anmelderNachweiseArt7Abs6UndArt9Abs3 (erklaerungsJahr : Nat)
-  /-- Angaben eines aus dem CBAM-Register gestrichenen akkreditierten Prüfers (`Art. 10a Abs. 6`)
-      oder eines auf Antrag gestrichenen Drittlandsbetreibers (`Art. 10 Abs. 8`): gesetzliche
-      Löschungspflicht (`Art. 17 Abs. 1 Buchst. e` DSGVO), **sofern** nicht für die Überprüfung
-      vorgelegter CBAM-Erklärungen erforderlich! -/
-  | gestrichenerPrueferOderBetreiberArt10_10a
+  /-- Angaben eines aus dem CBAM-Register gestrichenen akkreditierten Prüfers (**Art. 10a Abs. 6**):
+      Löschung durch die **nationale zuständige Behörde** → **DSGVO Art. 17**, jedoch nach
+      **Art. 18 Abs. 2** nur, soweit personenbezogene Daten einer **natürlichen Person** betroffen
+      sind (akkreditierte Prüfer sind juristische Personen!). -/
+  | gestrichenerPrueferNationaleBehoerdeArt10aAbs6
+  /-- Angaben eines aus dem CBAM-Register gestrichenen Drittlandsbetreibers (**Art. 10 Abs. 8**):
+      Streichung durch die **Europäische Kommission** → **VO (EU) 2018/1725 (EUDPR) Art. 19**,
+      **nicht** DSGVO Art. 17 (und ebenfalls nur für personenbezogene Daten natürlicher Personen,
+      Art. 3 Nr. 1 VO (EU) 2018/1725)! -/
+  | gestrichenerBetreiberKommissionArt10Abs8
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Live-Prüfung eines DSGVO-Löschungsantrags nach **Art. 17 Abs. 1 & 3 DSGVO**
-    im CBAM-Kontext.
-    * **Wichtige Trennung:** `zweckNichtMehrNotwendigArt17Abs1a` wird ausdrücklich als
-      **eigenständige** Voraussetzung für Art. 17 Abs. 1 Buchst. a übergeben (Fristablauf der
-      Aufbewahrungspflicht nach Art. 7 Abs. 6 allein ersetzt die Zweckfortfall-Prüfung nicht!).
-    * **Trennung der Ausnahmen:** Gesetzliche Aufbewahrungspflicht (`Art. 17 Abs. 3 Buchst. b`)
-      und Rechtsansprüche bei anhängigem Rechtsstreit / Sanktionsverfahren (`Art. 17 Abs. 3
-      Buchst. e`, z. B. Art. 24 Abs. 3 oder Art. 26 CBAM-VO) werden streng getrennt geprüft. -/
-structure CbamDsgvoLoeschungsLage where
+/-- Ordnet die Datenkategorie dem jeweils anwendbaren EU-Datenschutzregime zu (`ErwG 75`). -/
+def datenschutzRegimeCbam : CbamDatenKategorieDatenschutz → CbamDatenschutzRegime
+  | .anmelderNachweiseArt7Abs6UndArt9Abs3 _ => .dsgvoArt17NationaleStelle
+  | .gestrichenerPrueferNationaleBehoerdeArt10aAbs6 => .dsgvoArt17NationaleStelle
+  | .gestrichenerBetreiberKommissionArt10Abs8 => .eudprArt19Kommission
+
+/-- Sachverhalt zur Live-Prüfung eines datenschutzrechtlichen Löschungsanspruchs im CBAM-Kontext
+    (DSGVO Art. 17 bei nationalem Verantwortlichem vs. EUDPR Art. 19 bei der Kommission).
+    * **Personenbezug (`personenbezogeneDatenNatuerlicherPerson := none`):** Da akkreditierte
+      Prüfer nach Art. 18 Abs. 2 juristische Personen sind (und auch Betreiber/Anmelder typischerweise
+      juristische Personen sind), erfordern DSGVO und EUDPR ausdrücklich personenbezogene Daten
+      einer **natürlichen Person** (`some true`; `none` → `.offen`, `some false` → `.nein`).
+    * **Keine stillen optimistischen Defaults:** Alle Sachverhaltsflags stehen standardmäßig auf
+      `none` (→ `.offen`), sodass fehlende Angaben zu Zweckfortfall, Aufbewahrungspflicht,
+      Erklärungsüberprüfung oder Rechtsansprüchen (Art. 17 Abs. 3 Buchst. e) niemals still `.ja`
+      liefern! -/
+structure CbamDatenschutzLoeschungsLage where
   pruefJahr : Nat
-  datenKategorie : CbamDatenKategorieDsgvo
-  /-- Eigenständige Prüfung des Löschungsgrunds nach **Art. 17 Abs. 1 Buchst. a DSGVO**
-      (Daten für die Verarbeitungszwecke nicht mehr notwendig; bei Unklarheit `none` → `.offen`). -/
-  zweckNichtMehrNotwendigArt17Abs1a : Option Bool
+  datenKategorie : CbamDatenKategorieDatenschutz
+  /-- Betreffen die Daten eine identifizierte oder identifizierbare **natürliche Person**
+      (Art. 4 Nr. 1 DSGVO / Art. 3 Nr. 1 VO (EU) 2018/1725)? Standard `none` → `.offen`. -/
+  personenbezogeneDatenNatuerlicherPerson : Option Bool := none
+  /-- Eigenständige Prüfung des Zweckfortfalls (**Art. 17 Abs. 1 Buchst. a DSGVO** /
+      **Art. 19 Abs. 1 Buchst. a EUDPR**; bei Unklarheit `none` → niemals `.ja`!). -/
+  zweckNichtMehrNotwendigArt17Abs1a : Option Bool := none
   /-- Bei `anmelderNachweiseArt7Abs6UndArt9Abs3`: Sind die konkreten personenbezogenen Daten
       tatsächlich Gegenstand der gesetzlichen Aufbewahrungspflicht nach Art. 7 Abs. 6 / Art. 9
-      Abs. 3? (Bei überschießenden Daten `some false`!) -/
-  vonAufbewahrungsPflichtUmfasst : Option Bool := some true
-  /-- Bei `gestrichenerPrueferOderBetreiberArt10_10a`: Sind die Angaben noch für die Überprüfung
-      vorgelegter CBAM-Erklärungen erforderlich (`Art. 10 Abs. 8` / `Art. 10a Abs. 6`)? -/
-  fuerErklaerungsUeberpruefungErforderlich : Option Bool := some false
+      Abs. 3? Standard `none` → `.offen` innerhalb der 4-Jahres-Frist. -/
+  vonAufbewahrungsPflichtUmfasst : Option Bool := none
+  /-- Bei `gestrichenerPrueferNationaleBehoerdeArt10aAbs6` / `gestrichenerBetreiberKommissionArt10Abs8`:
+      Sind die Angaben noch für die Überprüfung vorgelegter CBAM-Erklärungen erforderlich
+      (`Art. 10 Abs. 8` / `Art. 10a Abs. 6`)? Standard `none` → `.offen`. -/
+  fuerErklaerungsUeberpruefungErforderlich : Option Bool := none
   /-- Besteht ein anhängiger Rechtsstreit (`Art. 24 Abs. 3`) oder ein Sanktions- bzw. Beitreibungs-
-      verfahren (`Art. 26`), für das die Speicherung nach **Art. 17 Abs. 3 Buchst. e DSGVO**
-      erforderlich ist? -/
-  fuerRechtsanspruecheErforderlichArt17Abs3e : Option Bool := some false
+      verfahren (`Art. 26`), für das die Speicherung nach **Art. 17 Abs. 3 Buchst. e DSGVO** /
+      **Art. 19 Abs. 3 Buchst. e EUDPR** erforderlich ist? Standard `none` → `.offen`! -/
+  fuerRechtsanspruecheErforderlichArt17Abs3e : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- **Live-Brücke 4 (CBAM × DSGVO Art. 17 Abs. 1 & 3):**
-    Konstruiert den einschlägigen `DSGVO.LoeschungsfallArt17` und ruft live
-    `EuLawLean.DSGVO.art17LoeschungAnspruch` auf — unter strenger Trennung von
-    `Art. 17 Abs. 1 Buchst. a` (Zweckfortfall), `Art. 17 Abs. 1 Buchst. e` (gesetzliche
-    Löschungspflicht Art. 10 Abs. 8 / 10a Abs. 6), `Art. 17 Abs. 3 Buchst. b` (4-Jahres-
-    Aufbewahrung Art. 7 Abs. 6 / Art. 9 Abs. 3) und `Art. 17 Abs. 3 Buchst. e` (Rechtsansprüche). -/
-def dsgvoLoeschungsAnspruchCbam (l : CbamDsgvoLoeschungsLage) : Ergebnis :=
+/-- Strukturiertes Ergebnis der Brücke 4 mit expliziter Trennung von **DSGVO Art. 17** und
+    **EUDPR Art. 19** (`VO (EU) 2018/1725`). -/
+structure CbamDatenschutzLoeschungsProfil where
+  regime : CbamDatenschutzRegime
+  /-- Live-Anspruch nach **Art. 17 DSGVO** (`EuLawLean.DSGVO.art17LoeschungAnspruch`):
+      nur bei nationalem Verantwortlichem einschlägig; bei der Kommission stets `.nein`. -/
+  dsgvoArt17Anspruch : Ergebnis
+  /-- Anspruch nach **Art. 19 VO (EU) 2018/1725 (EUDPR)** bei Löschung durch die Europäische
+      Kommission (`Art. 10 Abs. 8`); bei nationalem Verantwortlichem stets `.nein`. -/
+  eudprArt19KommissionAnspruch : Ergebnis
+deriving DecidableEq, Repr
+
+/-- **Live-Brücke 4 (CBAM × DSGVO Art. 17 & EUDPR Art. 19):**
+    Trennt streng nach Verantwortlichem (nationale Stelle → Live-Aufruf
+    `EuLawLean.DSGVO.art17LoeschungAnspruch`, Europäische Kommission nach Art. 10 Abs. 8 →
+    `VO (EU) 2018/1725` Art. 19), prüft vorab den Personenbezug natürlicher Personen
+    (`personenbezogeneDatenNatuerlicherPerson`) und gibt niemals `.ja` zurück, solange Zweckfortfall
+    (`zweckNichtMehrNotwendigArt17Abs1a`) oder Rechtsansprüche (`fuerRechtsanspruecheErforderlichArt17Abs3e`)
+    ungeklärt (`none`) sind. -/
+def pruefeDatenschutzLoeschungCbam (l : CbamDatenschutzLoeschungsLage) :
+    CbamDatenschutzLoeschungsProfil :=
+  let persBezug := optionBoolZuErgebnis l.personenbezogeneDatenNatuerlicherPerson
+  let zweckFortfall := optionBoolZuErgebnis l.zweckNichtMehrNotwendigArt17Abs1a
+  let sperreRechtsansprueche := optionBoolZuErgebnis l.fuerRechtsanspruecheErforderlichArt17Abs3e
   match l.datenKategorie with
   | .anmelderNachweiseArt7Abs6UndArt9Abs3 erklaerungsJahr =>
     let innerhalb4Jahre : Bool := l.pruefJahr ≤ aufbewahrungsEndeJahrArt7Abs6 erklaerungsJahr
     let sperreArt17Abs3b : Ergebnis :=
       if innerhalb4Jahre then optionBoolZuErgebnis l.vonAufbewahrungsPflichtUmfasst else .nein
-    let sperreArt17Abs3e : Ergebnis :=
-      optionBoolZuErgebnis l.fuerRechtsanspruecheErforderlichArt17Abs3e
     let fallB : EuLawLean.DSGVO.LoeschungsfallArt17 :=
       { grund := some .nichtMehrNotwendig
-        grundErfuellt := optionBoolZuErgebnis l.zweckNichtMehrNotwendigArt17Abs1a
+        grundErfuellt := zweckFortfall
         ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
         ausnahmeErforderlich := sperreArt17Abs3b }
     let fallE : EuLawLean.DSGVO.LoeschungsfallArt17 :=
       { grund := some .nichtMehrNotwendig
-        grundErfuellt := optionBoolZuErgebnis l.zweckNichtMehrNotwendigArt17Abs1a
+        grundErfuellt := zweckFortfall
         ausnahme := some .rechtsansprueche
-        ausnahmeErforderlich := sperreArt17Abs3e }
-    -- Anspruch besteht nur, wenn weder Art. 17 Abs. 3 Buchst. b noch Buchst. e entgegensteht
-    ergebnisUnd
-      (EuLawLean.DSGVO.art17LoeschungAnspruch fallB)
-      (EuLawLean.DSGVO.art17LoeschungAnspruch fallE)
-  | .gestrichenerPrueferOderBetreiberArt10_10a =>
-    -- Art. 10 Abs. 8 / Art. 10a Abs. 6: gesetzliche Löschungspflicht (Art. 17 Abs. 1 Buchst. e),
-    -- sofern nicht für Überprüfung vorgelegter Erklärungen erforderlich; Rechtsansprüche bleiben
-    -- über Art. 17 Abs. 3 Buchst. e gesondert vorbehalten.
-    let loeschPflichtArt10_10a := optionBoolNichtZuErgebnis l.fuerErklaerungsUeberpruefungErforderlich
-    let grundGesamt :=
-      ergebnisOder loeschPflichtArt10_10a (optionBoolZuErgebnis l.zweckNichtMehrNotwendigArt17Abs1a)
-    let fallE : EuLawLean.DSGVO.LoeschungsfallArt17 :=
-      { grund := some .rechtlicheVerpflichtungZurLoeschung
-        grundErfuellt := grundGesamt
-        ausnahme := some .rechtsansprueche
-        ausnahmeErforderlich := optionBoolZuErgebnis l.fuerRechtsanspruecheErforderlichArt17Abs3e }
+        ausnahmeErforderlich := sperreRechtsansprueche }
+    let anspruch :=
+      ergebnisUnd persBezug
+        (ergebnisUnd
+          (EuLawLean.DSGVO.art17LoeschungAnspruch fallB)
+          (EuLawLean.DSGVO.art17LoeschungAnspruch fallE))
+    { regime := .dsgvoArt17NationaleStelle
+      dsgvoArt17Anspruch := anspruch
+      eudprArt19KommissionAnspruch := .nein }
+  | .gestrichenerPrueferNationaleBehoerdeArt10aAbs6 =>
+    let registerLoeschVoraussetzung :=
+      optionBoolNichtZuErgebnis l.fuerErklaerungsUeberpruefungErforderlich
+    let grundGesamt := ergebnisUnd registerLoeschVoraussetzung zweckFortfall
     let fallB : EuLawLean.DSGVO.LoeschungsfallArt17 :=
       { grund := some .rechtlicheVerpflichtungZurLoeschung
         grundErfuellt := grundGesamt
         ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
         ausnahmeErforderlich := optionBoolZuErgebnis l.fuerErklaerungsUeberpruefungErforderlich }
-    ergebnisUnd
-      (EuLawLean.DSGVO.art17LoeschungAnspruch fallB)
-      (EuLawLean.DSGVO.art17LoeschungAnspruch fallE)
+    let fallE : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+      { grund := some .rechtlicheVerpflichtungZurLoeschung
+        grundErfuellt := grundGesamt
+        ausnahme := some .rechtsansprueche
+        ausnahmeErforderlich := sperreRechtsansprueche }
+    let anspruch :=
+      ergebnisUnd persBezug
+        (ergebnisUnd
+          (EuLawLean.DSGVO.art17LoeschungAnspruch fallB)
+          (EuLawLean.DSGVO.art17LoeschungAnspruch fallE))
+    { regime := .dsgvoArt17NationaleStelle
+      dsgvoArt17Anspruch := anspruch
+      eudprArt19KommissionAnspruch := .nein }
+  | .gestrichenerBetreiberKommissionArt10Abs8 =>
+    -- Art. 10 Abs. 8: Löschung im CBAM-Register durch die Europäische Kommission → EUDPR Art. 19
+    -- (VO (EU) 2018/1725), nicht DSGVO Art. 17!
+    let registerLoeschVoraussetzung :=
+      optionBoolNichtZuErgebnis l.fuerErklaerungsUeberpruefungErforderlich
+    let grundEudpr := ergebnisUnd registerLoeschVoraussetzung zweckFortfall
+    let keineAusnahmeEudpr :=
+      ergebnisUnd
+        (optionBoolNichtZuErgebnis l.fuerErklaerungsUeberpruefungErforderlich)
+        (ergebnisNicht sperreRechtsansprueche)
+    let anspruchEudpr := ergebnisUnd persBezug (ergebnisUnd grundEudpr keineAusnahmeEudpr)
+    { regime := .eudprArt19Kommission
+      dsgvoArt17Anspruch := .nein
+      eudprArt19KommissionAnspruch := anspruchEudpr }
 
 /-- Hilfslemma: `EuLawLean.DSGVO.art17LoeschungAnspruch` ist monoton bezüglich `ergebnisInfoLe`. -/
 theorem dsgvoArt17_monoton (g : Option EuLawLean.DSGVO.Loeschungsgrund)
@@ -444,62 +544,88 @@ theorem dsgvoArt17_monoton (g : Option EuLawLean.DSGVO.Loeschungsgrund)
     simp_all [EuLawLean.DSGVO.art17LoeschungAnspruch, EuLawLean.DSGVO.undErgebnis,
       EuLawLean.DSGVO.nichtErgebnis, ergebnisInfoLe]
 
-theorem dsgvoLoeschungsAnspruchCbam_monoton (l₁ l₂ : CbamDsgvoLoeschungsLage)
+theorem pruefeDatenschutzLoeschungCbam_monoton (l₁ l₂ : CbamDatenschutzLoeschungsLage)
     (hj : l₁.pruefJahr = l₂.pruefJahr)
     (hk : l₁.datenKategorie = l₂.datenKategorie)
+    (hp : optionBoolInfoLe l₁.personenbezogeneDatenNatuerlicherPerson
+          l₂.personenbezogeneDatenNatuerlicherPerson)
     (hz : optionBoolInfoLe l₁.zweckNichtMehrNotwendigArt17Abs1a l₂.zweckNichtMehrNotwendigArt17Abs1a)
     (ha : optionBoolInfoLe l₁.vonAufbewahrungsPflichtUmfasst l₂.vonAufbewahrungsPflichtUmfasst)
     (hu : optionBoolInfoLe l₁.fuerErklaerungsUeberpruefungErforderlich
           l₂.fuerErklaerungsUeberpruefungErforderlich)
     (hr : optionBoolInfoLe l₁.fuerRechtsanspruecheErforderlichArt17Abs3e
           l₂.fuerRechtsanspruecheErforderlichArt17Abs3e) :
-    ergebnisInfoLe (dsgvoLoeschungsAnspruchCbam l₁) (dsgvoLoeschungsAnspruchCbam l₂) := by
-  cases l₁ with | mk j₁ k₁ z₁ a₁ u₁ r₁ =>
-  cases l₂ with | mk j₂ k₂ z₂ a₂ u₂ r₂ =>
-  simp only at hj hk hz ha hu hr
+    ergebnisInfoLe
+      (pruefeDatenschutzLoeschungCbam l₁).dsgvoArt17Anspruch
+      (pruefeDatenschutzLoeschungCbam l₂).dsgvoArt17Anspruch ∧
+    ergebnisInfoLe
+      (pruefeDatenschutzLoeschungCbam l₁).eudprArt19KommissionAnspruch
+      (pruefeDatenschutzLoeschungCbam l₂).eudprArt19KommissionAnspruch := by
+  cases l₁ with | mk j₁ k₁ p₁ z₁ a₁ u₁ r₁ =>
+  cases l₂ with | mk j₂ k₂ p₂ z₂ a₂ u₂ r₂ =>
+  simp only at hj hk hp hz ha hu hr
   subst hj; subst hk
-  unfold dsgvoLoeschungsAnspruchCbam
+  unfold pruefeDatenschutzLoeschungCbam
   cases k₁ with
   | anmelderNachweiseArt7Abs6UndArt9Abs3 eJahr =>
-    refine ergebnisUnd_monoton ?_ ?_
-    · refine dsgvoArt17_monoton _ _ (optionBoolZuErgebnis_monoton hz) ?_
-      split
-      · exact optionBoolZuErgebnis_monoton ha
-      · exact ergebnisInfoLe_refl _
-    · exact dsgvoArt17_monoton _ _ (optionBoolZuErgebnis_monoton hz) (optionBoolZuErgebnis_monoton hr)
-  | gestrichenerPrueferOderBetreiberArt10_10a =>
-    have hGr := ergebnisOder_monoton (optionBoolNichtZuErgebnis_monoton hu) (optionBoolZuErgebnis_monoton hz)
-    exact ergebnisUnd_monoton
-      (dsgvoArt17_monoton _ _ hGr (optionBoolZuErgebnis_monoton hu))
-      (dsgvoArt17_monoton _ _ hGr (optionBoolZuErgebnis_monoton hr))
+    constructor
+    · refine ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp) (ergebnisUnd_monoton ?_ ?_)
+      · refine dsgvoArt17_monoton _ _ (optionBoolZuErgebnis_monoton hz) ?_
+        split
+        · exact optionBoolZuErgebnis_monoton ha
+        · exact ergebnisInfoLe_refl _
+      · exact dsgvoArt17_monoton _ _ (optionBoolZuErgebnis_monoton hz) (optionBoolZuErgebnis_monoton hr)
+    · exact ergebnisInfoLe_refl _
+  | gestrichenerPrueferNationaleBehoerdeArt10aAbs6 =>
+    constructor
+    · have hGr := ergebnisUnd_monoton
+        (optionBoolNichtZuErgebnis_monoton hu) (optionBoolZuErgebnis_monoton hz)
+      exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp)
+        (ergebnisUnd_monoton
+          (dsgvoArt17_monoton _ _ hGr (optionBoolZuErgebnis_monoton hu))
+          (dsgvoArt17_monoton _ _ hGr (optionBoolZuErgebnis_monoton hr)))
+    · exact ergebnisInfoLe_refl _
+  | gestrichenerBetreiberKommissionArt10Abs8 =>
+    constructor
+    · exact ergebnisInfoLe_refl _
+    · have hGr := ergebnisUnd_monoton
+        (optionBoolNichtZuErgebnis_monoton hu) (optionBoolZuErgebnis_monoton hz)
+      have hAus := ergebnisUnd_monoton
+        (optionBoolNichtZuErgebnis_monoton hu)
+        (ergebnisNicht_monoton (optionBoolZuErgebnis_monoton hr))
+      exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp) (ergebnisUnd_monoton hGr hAus)
 
 /-! ## Brücke 5 — CBAM × Hinweisgeber-RL (`RL (EU) 2019/1937`) -/
 
-/-- Textgeprüfter Befund gegen `sources/extracts/02019L1937-20241230.txt`:
-    `VO (EU) 2023/956` (CBAM-VO) ist **nicht** im Anhang der RL (EU) 2019/1937 aufgeführt! -/
-def cbamDirektInAnhangHinweisgeberRL : Bool := false
-
-/-- Textgeprüfter Befund gegen `sources/extracts/02019L1937-20241230.txt`:
-    `RL 2003/87/EG` (EU-EHS) steht ausdrücklich in Anhang Teil I.E (Umweltschutz) der
-    RL (EU) 2019/1937. -/
-def euEhsDirektInAnhangHinweisgeberRL : Bool := true
-
 /-- Konkreter Gegenstand einer Meldung im CBAM-Kontext zur Bestimmung des sachlichen
-    Anwendungsbereichs nach **Art. 2 Abs. 1–2 RL (EU) 2019/1937**. -/
+    Anwendungsbereichs nach **Art. 2 Abs. 1–2 RL (EU) 2019/1937**.
+    * **Normativer `L`/`W2`/`B2`-Befund (Anhang-I-Schutzlücke):** Laut Textprüfung gegen
+      `02019L1937-20241230` steht `VO (EU) 2023/956` (CBAM-VO) **nicht** im Anhang der
+      Hinweisgeber-RL (im Gegensatz zu `RL 2003/87/EG` EU-EHS in Anhang Teil I.E Umweltschutz).
+    * **Keine pauschale Deckung über Art. 2 Abs. 1 Buchst. b (`Art. 325 AEUV`):** CELLAR zeigt
+      für 2025/2026 **keinen** Ratsbeschluss zur Änderung des Eigenmittelbeschlusses
+      `(EU, Euratom) 2020/2053` für CBAM-Zertifikatserlöse, und **Art. 20 Abs. 5a** betrifft
+      ausschließlich Plattformgebühren als interne zweckgebundene Einnahmen. Damit greift
+      Art. 2 Abs. 1 Buchst. b **nur**, soweit im Einzelfall konkret finanzielle Interessen der
+      Union betroffen sind — für isolierte Verletzungen der **CBAM-Kernpflichten** besteht ohne
+      nationale Ausdehnung nach Art. 2 Abs. 2 eine echte **Schutzlücke**! -/
 inductive CbamVerstossArtHinweisgeber where
-  /-- Verstoß mit unmittelbarem Bezug zu **finanziellen Interessen der Union (Art. 325 AEUV)**:
-      z. B. Hinterziehung von Plattformgebühren als Unionshaushalts-Einnahmen (`Art. 20 Abs. 5a`),
-      Zoll-, KN-Code- oder Ursprungsbetrug mit Auswirkung auf traditionelle Eigenmittel (EPPO-Zuständigkeit
-      `Art. 13 Abs. 2`, `ErwG 80 VO 2023/956`) oder künftige CBAM-Eigenmittel. -/
+  /-- Verstoß mit **konkretem** Bezug zu finanziellen Interessen der Union (**Art. 325 AEUV**):
+      etwa Hinterziehung von Plattformgebühren (`Art. 20 Abs. 5a` als interne zweckgebundene
+      Einnahmen des Unionshaushalts) oder begleitender Zoll-, KN-Code- bzw. Ursprungsbetrug mit
+      Auswirkung auf traditionelle Eigenmittel (EPPO-Informationsaustausch `Art. 13 Abs. 2`,
+      `ErwG 80 VO 2023/956`). **Nicht** einschlägig für allgemeine CBAM-Kernpflichten ohne
+      konkrete Betroffenheit des Unionshaushalts (mangels Änderung von Beschluss 2020/2053). -/
   | finanzielleInteressenUnionArt325
-  /-- Begleitender Verstoß gegen **EU-EHS (`RL 2003/87/EG`)**, die in Anhang Teil I.E
+  /-- Begleitender Verstoß gegen **EU-EHS (`RL 2003/87/EG`)**, die ausdrücklich in Anhang Teil I.E
       (Umweltschutz) der Hinweisgeber-RL gelistet ist. -/
   | begleitenderEuEhsVerstossAnhangIE
   /-- Begleitender **DSGVO-Verstoß** im CBAM-Register oder bei Nachweisdaten (Anhang Teil I.J). -/
   | begleitenderDsgvoVerstossAnhangIJ
-  /-- Isolierter CBAM-Verstoß (z. B. rein nationale CBAM-Berichts- oder Zertifikatspflicht ohne
-      Berührung von Unions-Eigenmitteln/Haushalt, EU-EHS oder DSGVO): mangels Anhang-Listung der
-      CBAM-VO nur bei nationaler Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937 erfasst! -/
+  /-- **CBAM-Kernpflichtverstoß (Schutzlücke `L`/`W2`/`B2`):** Isolierter Verstoß gegen
+      CBAM-Erklärungs-, Prüfungs-, Zulassungs- oder Zertifikatsabgabepflichten ohne konkrete
+      Berührung von Unions-Haushalts- oder Eigenmitteln, EU-EHS oder DSGVO — mangels Anhang-I-Listung
+      der CBAM-VO objektiv **nur** bei nationaler Ausdehnung nach Art. 2 Abs. 2 erfasst! -/
   | isolierterCbamVerstossOhneArt2Abs1Anknuepfung
 deriving DecidableEq, Repr
 
@@ -513,7 +639,12 @@ def cbamVerstossZuHinweisgeberBereich :
 
 /-- Sachverhalt zur vollständigen Hinweisgeber-Prüfung im CBAM-Kontext (getrennt nach objektivem
     Anwendungsbereich Art. 2, persönlichem Status & Rollentrennung Art. 4 Abs. 1–4, ex-ante
-    Schutz Art. 6 Abs. 1 und getrennten Haftungsausschlüssen Art. 21 Abs. 2/7 vs. Abs. 3). -/
+    Schutz Art. 6 Abs. 1 und getrennten Haftungsausschlüssen Art. 21 Abs. 2/7 vs. Abs. 3).
+    * **Keine stillen optimistischen Defaults:** `wegVoraussetzungenErfuellt`,
+      `keineArt3Abs2Abs3Sperre`, `hinreichenderGrundNotwendigkeitArt21` und
+      `beschaffungEigenstaendigeStraftatArt21Abs3` stehen standardmäßig auf `.offen` bzw. `none`
+      (so erzeugt insbesondere eine Offenlegung nach Art. 15 ohne geklärte Voraussetzungen niemals
+      still Primärschutz `.ja`!). -/
 structure MeldeSchutzLageCbam where
   verstossArt : CbamVerstossArtHinweisgeber
   nationaleAusdehnungArt2Abs2 : Option Bool := none
@@ -528,10 +659,10 @@ structure MeldeSchutzLageCbam where
       in den Anwendungsbereich der Richtlinie fällt (auch bei objektiv unzutreffender Annahme!). -/
   exAnteHinreichenderGrundAnwendungsbereich : Option Bool
   meldeweg : EuLawLean.Hinweisgeber.MeldeWegArt6
-  wegVoraussetzungenErfuellt : Ergebnis := .ja
-  keineArt3Abs2Abs3Sperre : Ergebnis := .ja
-  hinreichenderGrundNotwendigkeitArt21 : Option Bool := some true
-  beschaffungEigenstaendigeStraftatArt21Abs3 : Option Bool := some false
+  wegVoraussetzungenErfuellt : Ergebnis := .offen
+  keineArt3Abs2Abs3Sperre : Ergebnis := .offen
+  hinreichenderGrundNotwendigkeitArt21 : Option Bool := none
+  beschaffungEigenstaendigeStraftatArt21Abs3 : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Strukturiertes Ergebnis der Hinweisgeber-Brücke mit strenger Trennung der Rechtsfolgen. -/
@@ -608,15 +739,17 @@ theorem pruefeMeldeSchutzCbam_monoton_objektiv
 
 /-! ## Formale Live-Cross-Act-Theoreme (alle 5 Brücken + Gesamt-Stichtagssynopse) -/
 
-/-- **Live-Beweis Brücke 1 (CBAM × EUDR & Zwangsarbeit — Zoll-Überlassung, 50-t- vs. 0-t-Schere
-    und Stichtagsabfolge `20260101 < 20261230 < 20271214`):**
-    * **Schwellen-Asymmetrie:** Ein 10-t-Stahlimport (`10 000 kg`) ist nach CBAM Art. 2a befreit
-      (`.nein` pflichtig), während eine Kleinstmenge Holz unter EUDR (`.ja`) und jedes Produkt aus
-      Zwangsarbeit ab `14. 12. 2027` (`.ja`) ohne Massenschwelle erfasst sind — und `1 kg`
-      Wasserstoff unter CBAM ebenfalls bei `0`-Schwelle pflichtig bleibt (`.ja`)!
-    * **Zollfreigabe-Kumulierung:** Selbst bei CBAM- und EUDR-Konformität sperrt eine mitgeteilte
-      Art.-20-Zwangsarbeitsentscheidung mit Risikotreffer die Überlassung (`.nein`), während die
-      bloße Zwangsarbeits-Risikodatenbank ohne Art.-20-Entscheidung den Zoll **nicht** sperrt (`.ja`)! -/
+/-- **Live-Beweis Brücke 1 (CBAM × EUDR & Zwangsarbeit — Kumulative Zoll-Überlassung bei
+    Mehrpositions- oder Verbundsendungen, 50-t- vs. 0-t-Schwellenvergleich und Stichtagsabfolge
+    `20260101 < 20261230 < 20271214`):**
+    * **Schwellen-Vergleich (deskriptiv):** Ein 10-t-Stahlimport (`10 000 kg`) ist nach CBAM Art. 2a
+      befreit (`.nein` pflichtig), während eine Kleinstmenge Holz unter EUDR (`.ja`) und jedes
+      Produkt aus Zwangsarbeit ab `14. 12. 2027` (`.ja`) ohne Massenschwelle erfasst sind — und
+      `1 kg` Wasserstoff unter CBAM ebenfalls bei `0`-Schwelle pflichtig bleibt (`.ja`).
+    * **Zollfreigabe-Kumulierung (Mehrpositions- oder Verbundsendung unter Art. 201 UZK):** Selbst bei
+      CBAM- und EUDR-Konformität sperrt eine mitgeteilte Art.-20-Zwangsarbeitsentscheidung mit
+      Risikotreffer die Überlassung (`.nein`), während die bloße Zwangsarbeits-Risikodatenbank ohne
+      Art.-20-Entscheidung den Zoll **nicht** sperrt (`.ja`). -/
 theorem bruecke1_cbam_eudr_zwangsarbeit_live :
     stichtagRegelphaseBeginn < EuLawLean.EUDR.stichtagGeltungAllgemein ∧
     EuLawLean.EUDR.stichtagGeltungAllgemein < EuLawLean.Zwangsarbeit.stichtagAllgemeineGeltung ∧
@@ -654,8 +787,9 @@ theorem bruecke1_cbam_eudr_zwangsarbeit_live :
           { datum := 20280301
             eingefuehrteWare := .eisenStahlSonstigeAnhangI
             verfahren := .ueberlassungFreierVerkehrArt201
-            ursprung := .sonstigesDrittland }
-        deMinimis := { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10_000 }
+            ursprung := .sonstigesDrittland
+            militaerischeAktivitaetArt2Abs3 := some false }
+        mengenLage := { kumulierteJahresEigenmasseKg := 10_000 }
         konstellation := .euEinfuehrerSelbst
         anmelderStatus := .keinAntrag }
     let pNurDatenbank := pruefeZollDreiRegime cbamFrei .marktteilnehmer true (some true) false
@@ -668,11 +802,12 @@ theorem bruecke1_cbam_eudr_zwangsarbeit_live :
     pMitEntscheidung.gesamtUeberlassungZulaessig = .nein := by
   decide
 
-/-- **Live-Beweis Brücke 1b (Drittlandseinführer-Akteursasymmetrie CBAM Art. 5 Abs. 2 vs.
-    EUDR Art. 7):**
-    Bei einem nicht in der Union niedergelassenen Einführer treffen die Pflichten im CBAM zwingend
+/-- **Live-Beweis Brücke 1b (Deskriptiver Drittlandseinführer-Vergleich CBAM Art. 5 Abs. 2 /
+    Art. 25 Abs. 1 vs. EUDR Art. 7):**
+    Bei einem nicht in der Union niedergelassenen Einführer trifft die Zulassungspflicht im CBAM
     den **indirekten Zollvertreter** — selbst unterhalb der 50-t-Schwelle (`10 t` Stahl →
-    Zulassungspflicht `.ja`, ohne Zulassung Zollsperre `.nein`) —, während **Art. 7 EUDR**
+    Zulassungspflicht `.ja`; bei der Zollsperre nach Art. 25 Abs. 1 liefert die strenge Lesart
+    `.nein`, die Gegenlesart über *„Unbeschadet des Artikels 2a“* `.ja`) —, während **Art. 7 EUDR**
     (`EUDR.effektiveRolleMitArt7`) die Marktteilnehmerpflichten stattdessen auf die erste in der
     Union niedergelassene Person verlagert, die das Erzeugnis auf dem Unionsmarkt bereitstellt
     (`.haendler` → `.marktteilnehmer`). -/
@@ -683,23 +818,26 @@ theorem bruecke1_drittlandseinfuehrer_akteursasymmetrie_live :
       { datum := 20270501
         eingefuehrteWare := .eisenStahlSonstigeAnhangI
         verfahren := .ueberlassungFreierVerkehrArt201
-        ursprung := .sonstigesDrittland }
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false }
+    let lageDrittland : ZollFreigabeLageArt25 :=
+      { grund := grundStahl, mengenLage := { kumulierteJahresEigenmasseKg := 10_000 }
+        konstellation := .drittlandsEinfuehrerMitIndirektemZollvertreter
+        anmelderStatus := .keinAntrag }
     istDeMinimisBefreit .omnibusI2025_50Tonnen stahl10t = .ja ∧
     zulassungsPflichtVorEinfuhrArt5 .drittlandsEinfuehrerMitIndirektemZollvertreter .ja = .ja ∧
-    zollEinfuhrGestattetArt25
-      { grund := grundStahl, deMinimis := stahl10t
-        konstellation := .drittlandsEinfuehrerMitIndirektemZollvertreter
-        anmelderStatus := .keinAntrag } = .nein ∧
+    zollEinfuhrGestattetArt25 lageDrittland .offenUngeklaert .sperreNachArt5Abs2Und1a = .nein ∧
+    zollEinfuhrGestattetArt25 lageDrittland .offenUngeklaert .vorbehaltArt2aBefreitEinfuhr = .ja ∧
     EuLawLean.EUDR.effektiveRolleMitArt7 .haendler true true = .marktteilnehmer ∧
     EuLawLean.EUDR.effektiveRolleMitArt7 .haendler false true = .haendler := by
   decide
 
-/-- **Live-Beweis Brücke 2 (CBAM × Batterien & ESPR — Vorprodukt- vs. Fertigprodukt-Spaltung,
-    Zement-Zeitfenster und getrennte Rechtsgrundlagen):**
+/-- **Live-Beweis Brücke 2 (CBAM × Batterien & ESPR — Vorprodukt- vs. Fertigprodukt-Überlappung
+    und Zement-Zeitfenster):**
     * Aluminium-Vorprodukt (`20270301`) fällt unter CBAM (nur direkte Emissionen), während die
       daraus gefertigte EV-Batterie ab `18. 2. 2027` der CO2-Fußabdruckerklärung (`Art. 7` bei
-      geltendem Sekundärrecht) und dem Batteriepass (`Art. 77`) unterliegt — ohne gegenseitige
-      Ersetzbarkeit (`getrennteRechtsgrundlagen = true`).
+      geltendem Sekundärrecht) und dem Batteriepass (`Art. 77`) unterliegt (normativer
+      `B2`-Kontext: getrennte Rechtsgrundlagen, keine gegenseitige Ersetzbarkeit).
     * Zement fällt ab `20260101` unter CBAM (direkte + indirekte Emissionen), während der delegierte
       ESPR-Zementrechtsakt erst im Fenster `[31. 12. 2028, 1. 1. 2030]` zulässig ist und die
       ESPR-Zollsperre ohne CSW-CERTEX ehrlich `.offen` bleibt. -/
@@ -708,7 +846,8 @@ theorem bruecke2_cbam_batterien_espr_live :
       { datum := 20270301
         eingefuehrteWare := .aluminiumAnhangI
         verfahren := .ueberlassungFreierVerkehrArt201
-        ursprung := .sonstigesDrittland }
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false }
     let evBatt : EuLawLean.Batterien.Co2SachverhaltArt7 :=
       { datum := 20270301
         kategorie := .elektrofahrzeugBatterie
@@ -735,21 +874,22 @@ theorem bruecke2_cbam_batterien_espr_live :
     profil.esprAnwendbarArt1 = .ja ∧
     profil.esprDppGrundkonform = .ja ∧
     profil.esprZollUeberlassungArt15 = .offen ∧
-    profil.getrennteRechtsgrundlagen = true ∧
     EuLawLean.ESPR.zementZeitfensterKonformArt18Abs6 20281230 false = .nein ∧
     EuLawLean.ESPR.zementZeitfensterKonformArt18Abs6 20281231 false = .ja := by
   decide
 
-/-- **Live-Beweis Brücke 3 (CBAM × CSDDD — Beidseitige Omnibus-I-Schwellen-Schere):**
+/-- **Live-Beweis Brücke 3 (CBAM × CSDDD — Deskriptiver Omnibus-I-Schwellenwert-Vergleich):**
+    Unterschiedliche Regelungsgegenstände (keine planwidrige Lücke), aber gegenläufige
+    Schwellenwirkungen (zeitliche Aktivität für CSDDD-Welle 1 ab `26. 7. 2029`):
     * **Fall A (Mittelständischer Stahlimporteur: `2 000` Besch., `600 Mio. EUR` Umsatz, `10 000 t`
       Stahl):** Fiel 2024 unter CSDDD (`.ja`), wird durch CSDDD-Omnibus-I `RL (EU) 2026/470`
-      vollständig entlastet (`.nein`), bleibt aber unter CBAM-Omnibus-I `VO (EU) 2025/2083` voll
-      CBAM-pflichtig (`.ja`) → `csdddEntlastetAberCbamPflichtig = true`!
+      entlastet (`.nein`), bleibt aber unter CBAM-Omnibus-I `VO (EU) 2025/2083` CBAM-pflichtig
+      (`.ja`) → `csdddEntlastetAberCbamPflichtig = true`.
     * **Fall B (Großkonzern: `6 000` Besch., `2 Mrd. EUR` Umsatz, `30 t` Aluminium):** Unterliegt
       CSDDD-Omnibus-I (`.ja`), ist aber unter CBAM Art. 2a befreit (`.nein`) →
-      `csdddPflichtigAberCbamBefreit = true`!
-    * **Fall C (Derselbe Großkonzern mit `1 kg` Wasserstoff):** In **beiden** Regimen pflichtig! -/
-theorem bruecke3_cbam_csddd_omnibusI_schere_live :
+      `csdddPflichtigAberCbamBefreit = true`.
+    * **Fall C (Derselbe Großkonzern mit `1 kg` Wasserstoff):** In **beiden** Regimen pflichtig. -/
+theorem bruecke3_cbam_csddd_omnibusI_schwellenvergleich_live :
     let mittelstandKennzahlen : EuLawLean.CSDDD.GeschaeftsjahrKennzahlen :=
       { einzelBeschaeftigte := some 2_000
         einzelNettoumsatzEur := some 600_000_000
@@ -779,81 +919,121 @@ theorem bruecke3_cbam_csddd_omnibusI_schere_live :
     let fallC := vergleicheOmnibusICbamUndCsddd 20290726
       { kategorie := .wasserstoff, kumulierteJahresEigenmasseKg := 1 } konzernCsddd
     fallA.csdddEntlastetAberCbamPflichtig = true ∧
-    fallA.csdddZeitlichAktivOmnibusI = true ∧
+    fallA.csdddZeitlichAktivOmnibusIWelle1 = true ∧
     fallB.csdddPflichtigAberCbamBefreit = true ∧
     fallC.csdddErfasstOmnibusI2026 = .ja ∧
     fallC.cbamPflichtigOmnibusI = .ja := by
   decide
 
-/-- **Live-Beweis Brücke 4 (CBAM × DSGVO Art. 17 — 4-Jahres-Aufbewahrung, getrennter Zweckfortfall
-    und Art. 17 Abs. 3 Buchst. b vs. Buchst. e):**
-    * Für die 2027 vorgelegte CBAM-Erklärung (für 2026) endet die 4-Jahres-Frist nach Art. 7 Abs. 6
-      Ende `2031`:
-      - Im Jahr `2031` sperrt **Art. 17 Abs. 3 Buchst. b** den Löschungsanspruch selbst bei
-        Zweckfortfall (`.nein`).
-      - Im Jahr `2032` (nach Fristablauf) greift bei bestätigtem Zweckfortfall ohne Rechtsstreit
-        der Löschungsanspruch (`.ja`), bleibt aber bei ungeklärtem Zweckfortfall (`none`) ehrlich
-        `.offen` (saubere Trennung von Fristablauf und Art. 17 Abs. 1 Buchst. a!).
-      - Besteht im Jahr `2032` ein anhängiger Rechtsstreit (`Art. 24 Abs. 3` / `Art. 26`), sperrt
-        **Art. 17 Abs. 3 Buchst. e** eigenständig (`.nein`).
-    * Bei einem aus dem Register gestrichenen Prüfer (`Art. 10a Abs. 6`) besteht Löschungsanspruch
-      (`.ja`), solange seine Angaben nicht mehr zur Erklärungsprüfung erforderlich sind, andernfalls
-      (`.nein`). -/
-theorem bruecke4_cbam_dsgvo_art17_aufbewahrung_und_zweckfortfall_live :
-    let basis : CbamDsgvoLoeschungsLage :=
+/-- **Live-Beweis Brücke 4 (CBAM × DSGVO Art. 17 & EUDPR Art. 19 — Regimetrennung, Personenbezug
+    und keine stillen Defaults):**
+    * **Anmelder-Nachweise (`Art. 7 Abs. 6`, nationale Stelle → DSGVO Art. 17):**
+      - Im Jahr `2031` sperrt **Art. 17 Abs. 3 Buchst. b** bei bestätigter Aufbewahrungspflicht (`.nein`).
+      - Im Jahr `2032` besteht bei bestätigtem Personenbezug, Zweckfortfall und fehlenden
+        Rechtsansprüchen Anspruch nach DSGVO Art. 17 (`.ja`), bleibt aber bei ungeklärtem
+        Zweckfortfall (`none`) oder ungeklärten Rechtsansprüchen (`none`) ehrlich `.offen`!
+    * **Gestrichener Prüfer (`Art. 10a Abs. 6`, nationale Behörde → DSGVO Art. 17):**
+      - Juristische Person ohne Daten natürlicher Personen (`some false`) → `.nein`; bei offenem
+        Personenbezug (`none`) → `.offen` (niemals `.ja`!); bei personenbezogenen Daten einer
+        natürlichen Person mit Zweckfortfall und ohne Prüf- oder Rechtsanspruchsbedarf → `.ja`.
+    * **Gestrichener Drittlandsbetreiber (`Art. 10 Abs. 8`, Europäische Kommission → EUDPR Art. 19):**
+      - Regime ist `.eudprArt19Kommission`: **DSGVO Art. 17** ist `.nein`, während
+        **EUDPR Art. 19** (`VO (EU) 2018/1725`) bei geklärten Voraussetzungen `.ja` liefert (und
+        bei `zweckNichtMehrNotwendigArt17Abs1a := none` ehrlich `.offen` bleibt!). -/
+theorem bruecke4_cbam_dsgvo_und_eudpr_loeschung_live :
+    let basisAnmelder : CbamDatenschutzLoeschungsLage :=
       { pruefJahr := 2031
         datenKategorie := .anmelderNachweiseArt7Abs6UndArt9Abs3 2027
-        zweckNichtMehrNotwendigArt17Abs1a := some true }
-    dsgvoLoeschungsAnspruchCbam basis = .nein ∧
-    dsgvoLoeschungsAnspruchCbam { basis with pruefJahr := 2032 } = .ja ∧
-    dsgvoLoeschungsAnspruchCbam
-      { basis with pruefJahr := 2032, zweckNichtMehrNotwendigArt17Abs1a := none } = .offen ∧
-    dsgvoLoeschungsAnspruchCbam
-      { basis with pruefJahr := 2032, fuerRechtsanspruecheErforderlichArt17Abs3e := some true } = .nein ∧
-    dsgvoLoeschungsAnspruchCbam
-      { pruefJahr := 2028
-        datenKategorie := .gestrichenerPrueferOderBetreiberArt10_10a
-        zweckNichtMehrNotwendigArt17Abs1a := none
-        fuerErklaerungsUeberpruefungErforderlich := some false } = .ja ∧
-    dsgvoLoeschungsAnspruchCbam
-      { pruefJahr := 2028
-        datenKategorie := .gestrichenerPrueferOderBetreiberArt10_10a
+        personenbezogeneDatenNatuerlicherPerson := some true
         zweckNichtMehrNotwendigArt17Abs1a := some true
-        fuerErklaerungsUeberpruefungErforderlich := some true } = .nein := by
+        vonAufbewahrungsPflichtUmfasst := some true
+        fuerRechtsanspruecheErforderlichArt17Abs3e := some false }
+    let basisPruefer : CbamDatenschutzLoeschungsLage :=
+      { pruefJahr := 2028
+        datenKategorie := .gestrichenerPrueferNationaleBehoerdeArt10aAbs6
+        personenbezogeneDatenNatuerlicherPerson := some true
+        zweckNichtMehrNotwendigArt17Abs1a := some true
+        fuerErklaerungsUeberpruefungErforderlich := some false
+        fuerRechtsanspruecheErforderlichArt17Abs3e := some false }
+    let basisBetreiberKomm : CbamDatenschutzLoeschungsLage :=
+      { pruefJahr := 2028
+        datenKategorie := .gestrichenerBetreiberKommissionArt10Abs8
+        personenbezogeneDatenNatuerlicherPerson := some true
+        zweckNichtMehrNotwendigArt17Abs1a := some true
+        fuerErklaerungsUeberpruefungErforderlich := some false
+        fuerRechtsanspruecheErforderlichArt17Abs3e := some false }
+    (pruefeDatenschutzLoeschungCbam basisAnmelder).dsgvoArt17Anspruch = .nein ∧
+    (pruefeDatenschutzLoeschungCbam { basisAnmelder with pruefJahr := 2032 }).dsgvoArt17Anspruch = .ja ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisAnmelder with pruefJahr := 2032, zweckNichtMehrNotwendigArt17Abs1a := none }).dsgvoArt17Anspruch = .offen ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisAnmelder with pruefJahr := 2032, fuerRechtsanspruecheErforderlichArt17Abs3e := none }).dsgvoArt17Anspruch = .offen ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisAnmelder with pruefJahr := 2032, fuerRechtsanspruecheErforderlichArt17Abs3e := some true }).dsgvoArt17Anspruch = .nein ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisPruefer with personenbezogeneDatenNatuerlicherPerson := some false }).dsgvoArt17Anspruch = .nein ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisPruefer with personenbezogeneDatenNatuerlicherPerson := none }).dsgvoArt17Anspruch = .offen ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisPruefer with zweckNichtMehrNotwendigArt17Abs1a := none }).dsgvoArt17Anspruch = .offen ∧
+    (pruefeDatenschutzLoeschungCbam basisPruefer).dsgvoArt17Anspruch = .ja ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisPruefer with fuerErklaerungsUeberpruefungErforderlich := some true }).dsgvoArt17Anspruch = .nein ∧
+    (pruefeDatenschutzLoeschungCbam basisBetreiberKomm).regime = .eudprArt19Kommission ∧
+    (pruefeDatenschutzLoeschungCbam basisBetreiberKomm).dsgvoArt17Anspruch = .nein ∧
+    (pruefeDatenschutzLoeschungCbam basisBetreiberKomm).eudprArt19KommissionAnspruch = .ja ∧
+    (pruefeDatenschutzLoeschungCbam
+      { basisBetreiberKomm with zweckNichtMehrNotwendigArt17Abs1a := none }).eudprArt19KommissionAnspruch = .offen := by
   decide
 
-/-- **Live-Beweis Brücke 5 (CBAM × Hinweisgeber-RL — Anhang-Lücke vs. Art. 2 Abs. 1 Buchst. b,
-    Ex-ante-Schutz Art. 6 Abs. 1, Rollentrennung Art. 4 Abs. 4 und Art. 21 Abs. 3):**
-    * `VO (EU) 2023/956` fehlt im Anhang der Hinweisgeber-RL (`false`), während EU-EHS enthalten
-      ist (`true`).
-    * Bei Meldung eines CBAM-Verstoßes mit Bezug zu **finanziellen Interessen der Union**
-      (`Art. 325 AEUV`, z. B. Plattformgebühren Art. 20 Abs. 5a / Zoll-Eigenmittelbetrug) ist der
-      sachliche Anwendungsbereich unmittelbar eröffnet (`.ja`), ein Arbeitnehmer genießt primären
-      Schutz (`.ja`) und umfassenden Haftungsausschluss (`.ja`) — verliert jedoch bei strafbarer
-      Informationsbeschaffung den Art.-21-Abs.-3-Schutz (`.nein`), während der Meldeschutz nach
-      Art. 21 Abs. 2 & 7 bestehen bleibt (`.ja`)!
-    * Ein gutgläubiger Arbeitnehmer genießt ex-ante Primärschutz nach Art. 6 Abs. 1 (`.ja`) sogar
-      dann, wenn der Verstoß objektiv ein isolierter CBAM-Verstoß ohne Art.-2-Abs.-1-Anknüpfung
-      und ohne nationale Ausdehnung ist (`objektiv = .nein`)!
-    * Ein Mittler (`Art. 4 Abs. 4`) erhält keinen primären Hinweisgeberschutz (`.nein`), sondern
-      abgeleiteten Kapitel-VI-Schutz (`istAbgeleiteterSchutzArt4Abs4 = true`). -/
+/-- **Live-Beweis Brücke 5 (CBAM × Hinweisgeber-RL — Anhang-I-Schutzlücke `L`/`W2`/`B2` für
+    CBAM-Kernpflichten, enge Reichweite des Art. 2 Abs. 1 Buchst. b, Ex-ante-Schutz Art. 6 Abs. 1,
+    Offenlegungs-Default `.offen` und Rollentrennung Art. 4 Abs. 4):**
+    * **Schutzlücke für CBAM-Kernpflichten:** Da `VO (EU) 2023/956` im Anhang der RL (EU) 2019/1937
+      fehlt und CELLAR 2025/2026 keinen Änderungsbeschluss zu Eigenmittelbeschluss `2020/2053`
+      enthält (Art. 20 Abs. 5a betrifft nur Plattformgebühren), ist ein isolierter CBAM-Verstoß
+      objektiv ohne nationale Ausdehnung (Art. 2 Abs. 2) **nicht** erfasst (`.nein`; bei unbekannter
+      nationaler Rechtslage `.offen`)!
+    * **Konkreter Haushaltsbezug (Art. 2 Abs. 1 Buchst. b):** Nur bei konkreter Betroffenheit
+      finanzieller Interessen der Union (z. B. Plattformgebühren Art. 20 Abs. 5a oder begleitender
+      Zoll- oder Eigenmittelbetrug) ist Art. 2 Abs. 1 Buchst. b eröffnet (`.ja`); bei strafbarer
+      Informationsbeschaffung entfällt Art. 21 Abs. 3 (`.nein`), während Art. 21 Abs. 2 & 7 bleibt (`.ja`).
+    * **Offenlegung Art. 15 mit ehrlichem Default:** Ohne bestätigte Wegvoraussetzungen
+      (`wegVoraussetzungenErfuellt := .offen`) ergibt selbst eine gutgläubige Offenlegung ehrlich
+      `.offen` (niemals stilles `.ja`!).
+    * **Ex-ante-Schutz & Rollentrennung:** Gutgläubige Meldung (Art. 6 Abs. 1 Buchst. a) schützt
+      primär (`.ja`) auch bei objektiv isoliertem CBAM-Verstoß; ein Mittler (Art. 4 Abs. 4) erhält
+      keinen Primärschutz (`.nein`), sondern abgeleiteten Kapitel-VI-Schutz (`true`). -/
 theorem bruecke5_cbam_hinweisgeber_live :
-    cbamDirektInAnhangHinweisgeberRL = false ∧
-    euEhsDirektInAnhangHinweisgeberRL = true ∧
     let arbeitnehmerFinanz : MeldeSchutzLageCbam :=
       { verstossArt := .finanzielleInteressenUnionArt325
         rolleMeldendePerson := .arbeitnehmerArt45AEUV
         informationenImBeruflichenKontext := some true
         exAnteHinreichenderGrundWahrheit := some true
         exAnteHinreichenderGrundAnwendungsbereich := some true
-        meldeweg := .externArt10 }
+        meldeweg := .externArt10
+        wegVoraussetzungenErfuellt := .ja
+        keineArt3Abs2Abs3Sperre := .ja
+        hinreichenderGrundNotwendigkeitArt21 := some true
+        beschaffungEigenstaendigeStraftatArt21Abs3 := some false }
     let pFinanz := pruefeMeldeSchutzCbam arbeitnehmerFinanz
     let pStraftatBeschaffung := pruefeMeldeSchutzCbam
       { arbeitnehmerFinanz with beschaffungEigenstaendigeStraftatArt21Abs3 := some true }
+    let pIsoliertOffen := pruefeMeldeSchutzCbam
+      { arbeitnehmerFinanz with
+        verstossArt := .isolierterCbamVerstossOhneArt2Abs1Anknuepfung
+        nationaleAusdehnungArt2Abs2 := none }
     let pGutglaeubigIsoliert := pruefeMeldeSchutzCbam
       { arbeitnehmerFinanz with
         verstossArt := .isolierterCbamVerstossOhneArt2Abs1Anknuepfung
         nationaleAusdehnungArt2Abs2 := some false }
+    let pOffenlegungDefault := pruefeMeldeSchutzCbam
+      { verstossArt := .finanzielleInteressenUnionArt325
+        rolleMeldendePerson := .arbeitnehmerArt45AEUV
+        informationenImBeruflichenKontext := some true
+        exAnteHinreichenderGrundWahrheit := some true
+        exAnteHinreichenderGrundAnwendungsbereich := some true
+        meldeweg := .offenlegungArt15 }
     let pMittler := pruefeMeldeSchutzCbam
       { arbeitnehmerFinanz with rolleMeldendePerson := .mittler }
     pFinanz.objektivInAnwendungsbereichArt2 = .ja ∧
@@ -862,8 +1042,10 @@ theorem bruecke5_cbam_hinweisgeber_live :
     pFinanz.haftungsausschlussBeschaffungArt21Abs3 = .ja ∧
     pStraftatBeschaffung.haftungsausschlussMeldungArt21Abs2Und7 = .ja ∧
     pStraftatBeschaffung.haftungsausschlussBeschaffungArt21Abs3 = .nein ∧
+    pIsoliertOffen.objektivInAnwendungsbereichArt2 = .offen ∧
     pGutglaeubigIsoliert.objektivInAnwendungsbereichArt2 = .nein ∧
     pGutglaeubigIsoliert.exAntePrimaerSchutzArt6Abs1 = .ja ∧
+    pOffenlegungDefault.exAntePrimaerSchutzArt6Abs1 = .offen ∧
     pMittler.istPrimaererHinweisgeberArt4 = false ∧
     pMittler.istAbgeleiteterSchutzArt4Abs4 = true ∧
     pMittler.exAntePrimaerSchutzArt6Abs1 = .nein := by

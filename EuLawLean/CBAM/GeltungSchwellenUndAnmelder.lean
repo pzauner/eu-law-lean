@@ -19,29 +19,34 @@ Rechtsakte und Fassungen:
   in Kraft getreten am 20. 10. 2025 (CELEX `32025R2083`).
 
 CELLAR- und Mehrsprachenprüfung (DE/EN/FR, Stand Dezember 2026):
-* **`02023R0956-20251020` Art. 5 Abs. 5 Buchst. ga (gravierender DE-Übersetzungsfehler gegenüber
-  EN/FR):** In der deutschen Fassung verlangt der Zulassungsantrag *„die Nummer des Zertifikats
-  des zugelassenen Wirtschaftsbeteiligten (AEO-Zertifikat), sofern dem Antragsteller der Status
-  eines **zugelassenen CBAM-Anmelders** erteilt wurde, gemäß Artikel 38 der Verordnung (EU) Nr.
-  952/2013“*. Da Art. 38 UZK den AEO-Status regelt und der Antragsteller den CBAM-Anmelderstatus
-  erst beantragt, ist der DE-Wortlaut zirkulär; **EN** (*„if the applicant has been granted the
-  status of an **authorised economic operator** in accordance with Article 38 of Regulation (EU) No
-  952/2013“*) und **FR** (*„si le statut d’**opérateur économique agréé** a été accordé au demandeur
-  conformément à l’article 38 du règlement (UE) no 952/2013“*) sind übereinstimmend korrekt.
-* **`02023R0956-20251020` Art. 3 Nr. 10 (verwaiste Begriffsbestimmung nach Omnibus-I):** Die
-  Definition *„Einzelwert“* (Art. 1 Nr. 48 DelVO (EU) 2015/2446) verblieb nach Streichung der
+* **`02023R0956-20251020` Art. 5 Abs. 5 Buchst. ga (DE-Übersetzungsfehler gegenüber EN/FR,
+  Einstufung `S`/`W1`/`B2`):** In der deutschen Fassung verlangt der Zulassungsantrag *„die Nummer
+  des Zertifikats des zugelassenen Wirtschaftsbeteiligten (AEO-Zertifikat), sofern dem Antragsteller
+  der Status eines **zugelassenen CBAM-Anmelders** erteilt wurde, gemäß Artikel 38 der Verordnung
+  (EU) Nr. 952/2013“*. Da Art. 38 UZK den AEO-Status regelt, der DE-Text selbst das
+  *„AEO-Zertifikat“* nennt und der Antragsteller den CBAM-Anmelderstatus erst beantragt, führt
+  eine einheitliche Auslegung nach **EN** (*„if the applicant has been granted the status of an
+  **authorised economic operator** in accordance with Article 38 of Regulation (EU) No 952/2013“*)
+  und **FR** (*„si le statut d’**opérateur économique agréé** a été accordé au demandeur
+  conformément à l’article 38 du règlement (UE) no 952/2013“*) ohne abweichende materielle Wirkung
+  zum AEO-Status; die Berichtigung `32025R2083R(01)` (ABl. L, 2025/90902) korrigierte diese Stelle
+  nicht.
+* **`02023R0956-20251020` Art. 3 Nr. 10 (verwaiste Begriffsbestimmung nach Omnibus-I, `V`/`W1`):**
+  Die Definition *„Einzelwert“* (Art. 1 Nr. 48 DelVO (EU) 2015/2446) verblieb nach Streichung der
   150-EUR-Sendungsbagatelle (Art. 2 Abs. 3 a. F. und Art. 27 Abs. 2 Buchst. b a. F.) ohne jeden
   normativen Verwendungsbezug im übrigen Verordnungstext (identisch in DE, EN *„intrinsic value“*
   und FR *„valeur intrinsèque“*).
-* **`02023R0956-20251020` Anhang I vs. Anhang II (`KN 2601 12 00` — agglomerierte Eisenerze):**
-  In Anhang I steht `2601 12 00` (Agglomerierte Eisenerze und ihre Konzentrate) in der Kategorie
-  *Eisen und Stahl*; in Anhang II (Liste der Waren, bei denen gemäß Art. 7 Abs. 1 nur direkte
-  Emissionen berücksichtigt werden) fehlt `2601 12 00` dagegen vollständig, sodass hierfür auch
-  indirekte Emissionen zählen, während Anhang VII Fußnote (7)/(8) pauschal formuliert, bei
-  *„Aluminium-, Eisen- und Stahlerzeugnissen“* würden nur direkte Emissionen berücksichtigt.
+* **`02023R0956-20251020` Anhang I vs. Anhang II (`KN 2601 12 00` — agglomerierte Eisenerze,
+  `K`/`W1`):** In Anhang I steht `2601 12 00` (Agglomerierte Eisenerze und ihre Konzentrate) in der
+  Kategorie *Eisen und Stahl*; in Anhang II (Liste der Waren, bei denen gemäß Art. 7 Abs. 1 nur
+  direkte Emissionen berücksichtigt werden) fehlt `2601 12 00` bereits seit der Erstfassung, sodass
+  hierfür auch indirekte Emissionen zählen (die Fußnote in Anhang VII betrifft dagegen nur die
+  `Ej`-Werte der Schwellenmethodik und begründet keine Rechtskollision).
 * **Weitere redaktionelle DE-Versehen (ohne materielle Fehlzuordnung):** Art. 3 Nr. 9 (*„im gemäß
-  Artikel 55“*), Art. 11 Abs. 1 (*„zuständige Beörde“*), Art. 28 Abs. 2 (*„Absätze10“*), Art. 33
-  Abs. 2 (*„das das Datum“*), Anhang VII doppelte Fußnotenziffer `(7)` statt `(8)`.
+  Artikel 55“*), Art. 11 Abs. 1 (*„zuständige Beörde“*), Art. 19 Abs. 4 (*„Informationen. und die
+  Kommission“*, seit `32023R0956`), Art. 28 **Abs. 2** (*„Absätze10“*; die Berichtigung
+  `32025R2083R(01)` behob nur Art. 28 Abs. 3), Art. 33 Abs. 2 (*„das das Datum“*), Anhang VII
+  doppelte Fußnotenziffer `(7)` statt `(8)`.
 
 Modelliert:
 * **Kleene-Logik und Informationsmonotonie (`ergebnisInfoLe`, `optionBoolInfoLe`,
@@ -55,23 +60,29 @@ Modelliert:
   UZK inkl. Rückwaren nach Art. 205 UZK, passive Veredelung nach Art. 259 UZK, Rückwaren nach
   Art. 203 UZK, Offshore-Verbringung nach Art. 2 Abs. 2), Militärausnahme (Art. 2 Abs. 3),
   Gebiets- und EHS-Ausnahmen (Anhang III Nr. 1 Länder IS/LI/NO/CH und Gebiete Büsingen, Helgoland,
-  Livigno, Ceuta, Melilla; Anhang III Nr. 2 Strom-Marktkopplung inkl. 550-g- und 5-%-Streichung;
-  Offshore-Asymmetrie Strom vs. Wasserstoff nach Art. 2 Abs. 3a).
+  Livigno, Ceuta, Melilla; Festlandsockel/AWZ eines MS oder eines Anhang-III-Nr.-1-Landes für alle
+  Anhang-I-Waren nach Art. 2 Abs. 1/4 & Omnibus-I-Erwägungsgrund; Anhang III Nr. 2 reine, derzeit
+  leere Strom-Marktkopplungs-Ausnahme inkl. nicht abschließendem 550-g-Regelbeispiel und
+  Kausalitätserfordernis bei 5-%-Streichung nach Art. 2 Abs. 9).
 * **Art. 2a, Art. 25a, Art. 27 & Anhang VII (Omnibus-I 50-Tonnen-Reform vs. 150-EUR-Altfassung)**:
   Exakte Abgrenzung der 50-Tonnen-Eigenmasseschwelle (`50 000 kg`) ausschließlich auf Zement,
-  Düngemittel, Eisen und Stahl sowie Aluminium unter Ausschluss von **Strom** und **Wasserstoff**
-  (Art. 2a Abs. 4), Wegfall der 150-EUR-Bagatelle für Wasserstoff, unterjährige
-  Schwellenüberschreitung mit voller Rückwirkung auf sämtliche Jahreseinfuhren (Art. 2a Abs. 2),
-  90-%-Frühwarnschwelle (`45 000 kg`, Art. 25a Abs. 1), 15-Tonnen-Anpassungskorridor (Art. 2a Abs. 3)
-  und Umgehungsabwehr gegen künstliche Aufteilung (Art. 25a Abs. 4, Art. 27 Abs. 2 Buchst. b) samt
-  beidseitigen Grenzwertbeweisen.
+  Düngemittel, Eisen und Stahl sowie Aluminium unter bewusstem Ausschluss von **Strom** und
+  **Wasserstoff** (Art. 2a Abs. 4; bewusste Reformwahl laut Omnibus-I-Erwägungsgrund auch mit
+  Wegfall der 150-EUR-Bagatelle für Wasserstoff, `G`/`W2`), unterjährige Schwellenüberschreitung
+  mit voller Rückwirkung auf sämtliche Jahreseinfuhren (Art. 2a Abs. 2), 90-%-Frühwarnschwelle
+  (`45 000 kg`, Art. 25a Abs. 1), 15-Tonnen-Anpassungskorridor (Art. 2a Abs. 3) und Umgehungsabwehr
+  gegen künstliche Aufteilung (Art. 25a Abs. 4, Art. 27 Abs. 2 Buchst. b) samt beidseitigen
+  Grenzwertbeweisen.
 * **Art. 4, Art. 5, Art. 17 & Art. 25**: Zulassung als CBAM-Anmelder (EU- vs. Drittlandseinführer,
-  indirekter Zollvertreter mit Zulassungspflicht *trotz* Art.-2a-Befreiung des Einführers nach
-  Art. 5 Abs. 1a & 2, Strom-Fiktion nach Art. 5 Abs. 4, 4 Zulassungskriterien nach Art. 17 Abs. 2,
-  Sicherheitsleistung bei < 2 Geschäftsjahren nach Art. 17 Abs. 5, beide Sprachlesarten zu Art. 5
-  Abs. 5 Buchst. ga), vorläufige Einfuhrfortsetzung nach **Art. 17 Abs. 7a** bei Antragstellung bis
-  **31. März 2026** (samt Ablehnungsfolge mit Standardwerten und Art.-26-Abs.-2a-Sanktion) sowie
-  die zollbehördliche Einfuhrsperre nach **Art. 25 Abs. 1**.
+  indirekter Zollvertreter mit expliziter Modellierung von **Art. 5 Abs. 1a Satz 1 vs. Satz 2**
+  über `LesartArt5Abs1a` und von **Art. 25 Abs. 1 „Unbeschadet des Artikels 2a“ vs. Art. 5 Abs. 2**
+  über `LesartZollsperreBefreiterDrittlaender`, Strom-Fiktion nach Art. 5 Abs. 4, 4 Zulassungs-
+  kriterien nach Art. 17 Abs. 2, Sicherheitsleistung bei < 2 Geschäftsjahren nach Art. 17 Abs. 5,
+  beide Sprachlesarten zu Art. 5 Abs. 5 Buchst. ga), vorläufige Einfuhrfortsetzung nach **Art. 17
+  Abs. 7a** bei Antragstellung bis **31. März 2026** (bewusste Übergangsregelung ErwG 27,
+  `G`/`W2`, ab Ende 2026 nur noch für Altanträge relevant) sowie die zollbehördliche Einfuhrsperre
+  nach **Art. 25 Abs. 1** mit aus `grund.eingefuehrteWare` und `grund.verfahren` abgeleiteter
+  Warenkategorie.
 
 Nicht modelliert:
 * Einzelne Durchführungsrechtsakte zum Zulassungsverfahren, CBAM-Register und Zoll-Datenaustausch
@@ -287,16 +298,18 @@ def zitat_art4 : Zitat := zitat "02023R0956-20251020" "Art. 4"
   werden."
 
 def zitat_art5_1a_2 : Zitat := zitat "02023R0956-20251020" "Art. 5 Abs. 1a–2"
-  "Ein indirekter Zollvertreter fungiert als zugelassener CBAM-Anmelder, wenn dieser indirekte \
-  Zollvertreter von einem Einführer gemäß Artikel 18 der Verordnung (EU) Nr. 952/2013 benannt wird \
-  und sich bereit erklärt, als zugelassener CBAM-Anmelder zu fungieren, unabhängig davon, ob der \
-  Einführer nach Artikel 2a der vorliegenden Verordnung von den Verpflichtungen aus der \
-  vorliegenden Verordnung befreit ist. (1b) Findet Artikel 2a Anwendung, so stellt der Einführer den \
-  Zulassungsantrag in denjenigen Fällen, in denen dieser Einführer davon ausgeht, dass er den \
-  massenbasierten Schwellenwert überschreiten wird. (2) Ist der Einführer nicht in einem \
-  Mitgliedstaat niedergelassen, so hat der indirekte Zollvertreter den Status eines zugelassenen \
-  CBAM-Anmelders zu erlangen, unabhängig davon, ob der Einführer nach Artikel 2a von den \
-  Verpflichtungen aus dieser Verordnung befreit ist."
+  "Ein indirekter Zollvertreter hat vor der Einfuhr von Waren in das Zollgebiet der Union den \
+  Status eines zugelassenen CBAM-Anmelders zu erlangen. Ein indirekter Zollvertreter fungiert als \
+  zugelassener CBAM-Anmelder, wenn dieser indirekte Zollvertreter von einem Einführer gemäß \
+  Artikel 18 der Verordnung (EU) Nr. 952/2013 benannt wird und sich bereit erklärt, als \
+  zugelassener CBAM-Anmelder zu fungieren, unabhängig davon, ob der Einführer nach Artikel 2a der \
+  vorliegenden Verordnung von den Verpflichtungen aus der vorliegenden Verordnung befreit ist. \
+  (1b) Findet Artikel 2a Anwendung, so stellt der Einführer den Zulassungsantrag in denjenigen \
+  Fällen, in denen dieser Einführer davon ausgeht, dass er den massenbasierten Schwellenwert \
+  überschreiten wird. (2) Ist der Einführer nicht in einem Mitgliedstaat niedergelassen, so hat \
+  der indirekte Zollvertreter den Status eines zugelassenen CBAM-Anmelders zu erlangen, \
+  unabhängig davon, ob der Einführer nach Artikel 2a von den Verpflichtungen aus dieser \
+  Verordnung befreit ist."
 
 def zitat_art5_4 : Zitat := zitat "02023R0956-20251020" "Art. 5 Abs. 4"
   "Abweichend von Absatz 1 gilt im Falle der Vergabe der Übertragungskapazität für die Einfuhr von \
@@ -360,7 +373,7 @@ def zitat_anhang_iii_1 : Zitat := zitat "02023R0956-20251020" "Anhang III Nr. 1"
   — Liechtenstein — Norwegen — Schweiz Die vorliegende Verordnung gilt nicht für Waren mit Ursprung \
   in den folgenden Gebieten: — Büsingen — Helgoland — Livigno — Ceuta — Melilla"
 
-def zitat_erwg40_omnibusI : Zitat := zitat "32025R2083" "ErwG 27"
+def zitat_erwg27_omnibusI : Zitat := zitat "32025R2083" "ErwG 27"
   "es Einführern und indirekten Zollvertretern, die bis zum 31. März 2026 einen Antrag auf \
   Zulassung gestellt haben, zu gestatten, die Waren im Jahr 2026 bis zur Entscheidung über die \
   Erteilung der Zulassung auch nach Überschreitung des massenbasierten Schwellenwerts weiterhin \
@@ -473,10 +486,10 @@ inductive ZollVerfahrenCBAM where
       Art. 34 Abs. 1 Satz 2 ausdrücklich **erfasst**! -/
   | aktiveVeredelungRueckwareArt205 (vorproduktInAnhangI : WarenKnEinstufung)
   /-- Passive Veredelung nach Art. 259 UZK: in der Regelphase nur Emissionen des Drittlands-
-      Veredelungsvorgangs (Art. 6 Abs. 4); im Übergangszeitraum ausgenommen (Art. 34 Abs. 2a). -/
+      Veredelungsvorgangs (Art. 6 Abs. 4); im Übergangszeitraum ausgenommen (Art. 34 Abs. 2 Buchst. a). -/
   | passiveVeredelungArt259
   /-- Rückwaren nach Art. 203 UZK: in der Regelphase mit grauen Emissionen „Null“ separat
-      anzugeben (Art. 6 Abs. 5); im Übergangszeitraum ausgenommen (Art. 34 Abs. 2b). -/
+      anzugeben (Art. 6 Abs. 5); im Übergangszeitraum ausgenommen (Art. 34 Abs. 2 Buchst. b). -/
   | rueckwareArt203
   /-- Verbringung auf eine künstliche Insel / Offshore-Struktur auf Festlandsockel oder in AWZ
       eines Mitgliedstaats (Art. 2 Abs. 2; gilt erst ab 1. 1. 2026 nach Art. 36 Abs. 2 Buchst. b). -/
@@ -542,20 +555,21 @@ deriving DecidableEq, Repr
 
 /-- Prüft die gebiets- und offshorebezogene Befreiung nach Art. 2 Abs. 1, 3a, 4 und 7 i. V. m.
     Anhang III.
-    * Beachte die gesetzliche Asymmetrie in **Art. 2 Abs. 3a**:
-      - Buchst. a nimmt **Strom** vom Festlandsockel/AWZ eines MS oder eines Landes/Gebiets in
-        Anhang III **Nr. 1 oder Nr. 2** aus;
-      - Buchst. b nimmt **Wasserstoff** nur vom Festlandsockel/AWZ eines MS oder eines Landes/
-        Gebiets in Anhang III **Nr. 1** aus (nicht Nr. 2!).
-    * Anhang III Nr. 2 nimmt ausschließlich **Strom** (Art. 2 Abs. 7) aus, keine anderen Waren. -/
+    * **Festlandsockel / AWZ eines Mitgliedstaats oder eines Anhang-III-Nr.-1-Landes:** Nach Art. 2
+      Abs. 1 und 4 sowie dem Omnibus-I-Erwägungsgrund (nichtpräferenzieller Ursprung = Küstenstaat)
+      sind **alle** Anhang-I-Waren mit Ursprung auf dem Festlandsockel oder in der AWZ eines
+      Mitgliedstaats oder eines in Anhang III Nr. 1 gelisteten Landes/Gebiets vom Anwendungsbereich
+      ausgenommen (`true`); Art. 2 Abs. 3a stellt dies für Strom und Wasserstoff klar.
+    * **Anhang III Nr. 2 (reine Strom-Marktkopplungs-Ausnahme, derzeit leer):** Nimmt ausschließlich
+      **Strom** (Art. 2 Abs. 7 und Art. 2 Abs. 3a Buchst. a) aus, keine anderen Waren. -/
 def ursprungVonCbamAusgenommen (kat : AnhangIKategorie) (ursprung : UrsprungsLage) : Bool :=
   match ursprung with
   | .zollgebietDerUnion => true
   | .anhangIIINr1Land _ => true
   | .anhangIIINr1Gebiet _ => true
   | .anhangIIINr2StromMarktkopplung => kat == .strom
-  | .festlandsockelOderAwzMitgliedstaat => kat == .strom || kat == .wasserstoff
-  | .festlandsockelOderAwzAnhangIIINr1 => kat == .strom || kat == .wasserstoff
+  | .festlandsockelOderAwzMitgliedstaat => true
+  | .festlandsockelOderAwzAnhangIIINr1 => true
   | .festlandsockelOderAwzAnhangIIINr2 => kat == .strom
   | .sonstigesDrittland => false
 
@@ -583,31 +597,47 @@ def grenzeFossileStromFoerderungGrammCo2JeKwh : Nat := 550
 def grenzeStromEmissionsAnstiegProzentArt2Abs9 : Nat := 5
 
 /-- Art. 2 Abs. 9: Muss ein in Anhang III Nr. 2 aufgeführtes Drittland aus der Strom-Ausnahmeliste
-    gestrichen werden? (Streichung bei Vorliegen *mindestens einer* der drei Bedingungen a–c;
-    bei Buchst. b strikt `> 550 g CO2/kWh`, bei Buchst. c `≥ 5 %` gegenüber 1. 1. 2026). -/
+    gestrichen werden? (Streichung bei Vorliegen *mindestens einer* der drei Bedingungen a–c):
+    * **Buchst. b** nennt die Förderung neuer Erzeugungskapazitäten mit `> 550 g CO2/kWh` ausdrücklich
+      nur als **nicht abschließendes Regelbeispiel** (*„wie etwa ...“*); sonstige den
+      Dekarbonisierungszielen zuwiderlaufende Schritte werden daher ehrlich über
+      `sonstigeZuwiderlaufendeSchritteArt2Abs9b` (`none` → `.offen`) geprüft!
+    * **Buchst. c** verlangt einen Emissionsanstieg von `≥ 5 %` gegenüber dem 1. 1. 2026 **infolge
+      gestiegener Stromausfuhren in die Union** (*„as a result of increased exports of electricity to
+      the Union“*); die Kausalität wird über `kausalDurchErhoehteStromausfuhrenArt2Abs9c`
+      (`none` → `.offen`) geprüft! -/
 def streichungAnhangIIINr2GebotenArt2Abs9
     (unvereinbarOderKeinFortschrittBuchstA : Option Bool)
     (foerdertNeueFossileKapazitaetGrammCo2JeKwh : Option Nat)
-    (emissionsAnstiegStromProzentSeit20260101 : Option Nat) : Ergebnis :=
+    (emissionsAnstiegStromProzentSeit20260101 : Option Nat)
+    (sonstigeZuwiderlaufendeSchritteArt2Abs9b : Option Bool := none)
+    (kausalDurchErhoehteStromausfuhrenArt2Abs9c : Option Bool := none) : Ergebnis :=
   let bedA := optionBoolZuErgebnis unvereinbarOderKeinFortschrittBuchstA
-  let bedB : Ergebnis :=
+  let beispielB : Ergebnis :=
     match foerdertNeueFossileKapazitaetGrammCo2JeKwh with
     | none => .offen
     | some g => boolZuErgebnis (g > grenzeFossileStromFoerderungGrammCo2JeKwh)
-  let bedC : Ergebnis :=
+  let bedB : Ergebnis :=
+    ergebnisOder beispielB (optionBoolZuErgebnis sonstigeZuwiderlaufendeSchritteArt2Abs9b)
+  let prozentC : Ergebnis :=
     match emissionsAnstiegStromProzentSeit20260101 with
     | none => .offen
     | some p => boolZuErgebnis (p ≥ grenzeStromEmissionsAnstiegProzentArt2Abs9)
+  let bedC : Ergebnis :=
+    ergebnisUnd prozentC (optionBoolZuErgebnis kausalDurchErhoehteStromausfuhrenArt2Abs9c)
   ergebnisOder bedA (ergebnisOder bedB bedC)
 
 theorem streichungAnhangIIINr2GebotenArt2Abs9_monoton
-    {a₁ a₂ : Option Bool} {b₁ b₂ c₁ c₂ : Option Nat}
-    (ha : optionBoolInfoLe a₁ a₂) (hb : optionNatInfoLe b₁ b₂) (hc : optionNatInfoLe c₁ c₂) :
+    {a₁ a₂ s₁ s₂ k₁ k₂ : Option Bool} {b₁ b₂ c₁ c₂ : Option Nat}
+    (ha : optionBoolInfoLe a₁ a₂) (hb : optionNatInfoLe b₁ b₂) (hc : optionNatInfoLe c₁ c₂)
+    (hs : optionBoolInfoLe s₁ s₂) (hk : optionBoolInfoLe k₁ k₂) :
     ergebnisInfoLe
-      (streichungAnhangIIINr2GebotenArt2Abs9 a₁ b₁ c₁)
-      (streichungAnhangIIINr2GebotenArt2Abs9 a₂ b₂ c₂) := by
+      (streichungAnhangIIINr2GebotenArt2Abs9 a₁ b₁ c₁ s₁ k₁)
+      (streichungAnhangIIINr2GebotenArt2Abs9 a₂ b₂ c₂ s₂ k₂) := by
   unfold streichungAnhangIIINr2GebotenArt2Abs9
-  refine ergebnisOder_monoton (optionBoolZuErgebnis_monoton ha) (ergebnisOder_monoton ?_ ?_)
+  refine ergebnisOder_monoton (optionBoolZuErgebnis_monoton ha)
+    (ergebnisOder_monoton (ergebnisOder_monoton ?_ (optionBoolZuErgebnis_monoton hs))
+      (ergebnisUnd_monoton ?_ (optionBoolZuErgebnis_monoton hk)))
   · rcases hb with rfl | rfl
     · exact ergebnisInfoLe_offen _
     · exact ergebnisInfoLe_refl _
@@ -625,8 +655,9 @@ structure GrundGeltungsLageArt2 where
   verfahren : ZollVerfahrenCBAM
   ursprung : UrsprungsLage
   /-- Art. 2 Abs. 3: Im Rahmen militärischer Aktivitäten zu befördernde/verwendende Ware
-      (Art. 1 Nr. 49 DelVO (EU) 2015/2446)? -/
-  militaerischeAktivitaetArt2Abs3 : Option Bool := some false
+      (Art. 1 Nr. 49 DelVO (EU) 2015/2446)? Standardmäßig `none` (→ `.offen`, kein stiller
+      optimistischer Default). -/
+  militaerischeAktivitaetArt2Abs3 : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Stichtag Beginn des Übergangszeitraums (Art. 32, Art. 36 Abs. 2): `1. Oktober 2023`. -/
@@ -734,9 +765,10 @@ def faelltUnterMassenSchwelleArt2a : AnhangIKategorie → Bool
 
 /-- Sachverhalt zur Prüfung der De-minimis-Ausnahme im Fassungsvergleich (`32023R0956` vs.
     `02023R0956-20251020`).
-    * **Eingabedomäne (`Nat`):** `kumulierteJahresEigenmasseKg` und `umgangeneMasseKg` in vollen
-      Kilogramm (oder aufgerundeten ganzen kg, damit Bruchteile oberhalb `50 000 kg` niemals
-      abgerundet werden); `sendungsEinzelwertEur` in vollen EUR. -/
+    * **Eingabedomäne (`Nat`):** `kumulierteJahresEigenmasseKg` und `zuzurechnendeUmgehungsMasseKg`
+      in vollen Kilogramm (oder aufgerundeten ganzen kg, damit Bruchteile oberhalb `50 000 kg`
+      niemals abgerundet werden); `sendungsEinzelwertEur : Option Nat := none` in vollen EUR
+      (`none` → `.offen` unter `.erstfassung2023_150Eur`, kein stiller 0-EUR-Default!). -/
 structure DeMinimisLage where
   kategorie : AnhangIKategorie
   /-- Kumulierte Eigenmasse (in kg) aller bereits in diesem Kalenderjahr eingeführten Waren der
@@ -746,18 +778,33 @@ structure DeMinimisLage where
       Aufteilung) dem Einführer zuzurechnende weitere Eigenmasse in kg. -/
   zuzurechnendeUmgehungsMasseKg : Nat := 0
   /-- Art. 25a Abs. 4: Liegt nach Feststellung der zuständigen Behörde eine unangemessene
-      Umgehungs-Vorkehrung vor? (`none` → unbekannt / laufende Prüfung). -/
-  unangemesseneUmgehungsVorkehrung : Option Bool := some false
-  /-- Nur für historischen Vergleich `erstfassung2023_150Eur`: Einzelwert der Sendung in EUR. -/
-  sendungsEinzelwertEur : Nat := 0
+      Umgehungs-Vorkehrung vor? (`none` → unbekannt / laufende Prüfung; bei
+      `zuzurechnendeUmgehungsMasseKg = 0` ohne Auswirkung). -/
+  unangemesseneUmgehungsVorkehrung : Option Bool := none
+  /-- Nur für historischen Vergleich `erstfassung2023_150Eur`: Einzelwert der Sendung in EUR
+      (`none` → `.offen`, verhindert fälschliche Befreiung ohne Wertangabe!). -/
+  sendungsEinzelwertEur : Option Nat := none
 deriving DecidableEq, Repr
 
-/-- Effektive kumulierte Jahreseigenmasse nach Art. 2a Abs. 1 und Art. 25a Abs. 4
-    (bei festgestellter unangemessener Umgehung wird die künstlich abgespaltene Masse hinzugerechnet). -/
-def effektiveJahresEigenmasseKg (d : DeMinimisLage) : Nat :=
-  match d.unangemesseneUmgehungsVorkehrung with
-  | some true => d.kumulierteJahresEigenmasseKg + d.zuzurechnendeUmgehungsMasseKg
-  | _ => d.kumulierteJahresEigenmasseKg
+/-- Mengen- und Umgehungslage nach Art. 2a / Art. 25a Abs. 4 ohne redundantes Kategoriefeld:
+    In `ZollFreigabeLageArt25` wird die Warenkategorie eindeutig aus `grund.eingefuehrteWare` und
+    `grund.verfahren` über `massgeblicheCbamWare` abgeleitet, sodass widersprüchliche Eingaben
+    (z. B. Strom-Einfuhr mit Zement-De-minimis-Lage) typseitig ausgeschlossen sind. -/
+structure DeMinimisMengenLage where
+  kumulierteJahresEigenmasseKg : Nat
+  zuzurechnendeUmgehungsMasseKg : Nat := 0
+  unangemesseneUmgehungsVorkehrung : Option Bool := none
+  sendungsEinzelwertEur : Option Nat := none
+deriving DecidableEq, Repr
+
+/-- Verbindet eine kategoriefreie `DeMinimisMengenLage` mit der abgeleiteten Anhang-I-Kategorie. -/
+def DeMinimisMengenLage.mitKategorie (kat : AnhangIKategorie)
+    (m : DeMinimisMengenLage) : DeMinimisLage :=
+  { kategorie := kat
+    kumulierteJahresEigenmasseKg := m.kumulierteJahresEigenmasseKg
+    zuzurechnendeUmgehungsMasseKg := m.zuzurechnendeUmgehungsMasseKg
+    unangemesseneUmgehungsVorkehrung := m.unangemesseneUmgehungsVorkehrung
+    sendungsEinzelwertEur := m.sendungsEinzelwertEur }
 
 /-- Prüft, ob die Einfuhr nach der jeweiligen Normenfassung von den CBAM-Verpflichtungen befreit ist
     (Art. 2a Abs. 1 & 4 n. F. vs. Art. 2 Abs. 3 a. F.).
@@ -769,15 +816,18 @@ def effektiveJahresEigenmasseKg (d : DeMinimisLage) : Nat :=
         würde den Schwellenwert sprengen (`kumuliert + umgangen > 50 000`), entscheidet
         `unangemesseneUmgehungsVorkehrung` (`some true` → `.nein`, `some false` → `.ja`,
         `none` → `.offen`).
-    * In `erstfassung2023_150Eur`: Befreiung bei `sendungsEinzelwertEur ≤ 150` (ausgenommen Strom,
-      der nicht als Einzelsendung i. S. d. Art. 23 VO (EG) Nr. 1186/2009 gilt; Wasserstoff-Flaschen
-      fielen dagegen unter die 150-EUR-Grenze!). -/
+    * In `erstfassung2023_150Eur`: Befreiung bei `sendungsEinzelwertEur = some eur` mit `eur ≤ 150`
+      (`none` → `.offen`; ausgenommen Strom, der nicht als Einzelsendung i. S. d. Art. 23
+      VO (EG) Nr. 1186/2009 gilt; Wasserstoff-Flaschen fielen dagegen unter die 150-EUR-Grenze). -/
 def istDeMinimisBefreit (fassung : CbamSchwellenFassung) (d : DeMinimisLage) : Ergebnis :=
   match fassung with
   | .erstfassung2023_150Eur =>
     match d.kategorie with
     | .strom => .nein
-    | _ => boolZuErgebnis (d.sendungsEinzelwertEur ≤ schwelleEinzelwertEur2023)
+    | _ =>
+      match d.sendungsEinzelwertEur with
+      | none => .offen
+      | some eur => boolZuErgebnis (eur ≤ schwelleEinzelwertEur2023)
   | .omnibusI2025_50Tonnen =>
     if !faelltUnterMassenSchwelleArt2a d.kategorie then
       .nein
@@ -793,16 +843,21 @@ theorem istDeMinimisBefreit_monoton (fassung : CbamSchwellenFassung) (d₁ d₂ 
     (hk : d₁.kategorie = d₂.kategorie)
     (hm : d₁.kumulierteJahresEigenmasseKg = d₂.kumulierteJahresEigenmasseKg)
     (hz : d₁.zuzurechnendeUmgehungsMasseKg = d₂.zuzurechnendeUmgehungsMasseKg)
-    (he : d₁.sendungsEinzelwertEur = d₂.sendungsEinzelwertEur)
+    (he : optionNatInfoLe d₁.sendungsEinzelwertEur d₂.sendungsEinzelwertEur)
     (hu : optionBoolInfoLe d₁.unangemesseneUmgehungsVorkehrung d₂.unangemesseneUmgehungsVorkehrung) :
     ergebnisInfoLe (istDeMinimisBefreit fassung d₁) (istDeMinimisBefreit fassung d₂) := by
   cases d₁; cases d₂; simp only at hk hm hz he hu
-  subst hk; subst hm; subst hz; subst he
-  rcases hu with hNone | hEq
-  · subst hNone
-    cases fassung
+  subst hk; subst hm; subst hz
+  cases fassung
+  · simp only [istDeMinimisBefreit]
+    split
     · exact ergebnisInfoLe_refl _
-    · simp only [istDeMinimisBefreit]
+    · rcases he with hNone | hEq
+      · subst hNone; exact ergebnisInfoLe_offen _
+      · subst hEq; exact ergebnisInfoLe_refl _
+  · rcases hu with hNone | hEq
+    · subst hNone
+      simp only [istDeMinimisBefreit]
       split
       · exact ergebnisInfoLe_refl _
       · split
@@ -810,8 +865,8 @@ theorem istDeMinimisBefreit_monoton (fassung : CbamSchwellenFassung) (d₁ d₂ 
         · split
           · exact ergebnisInfoLe_refl _
           · exact ergebnisInfoLe_offen _
-  · subst hEq
-    exact ergebnisInfoLe_refl _
+    · subst hEq
+      exact ergebnisInfoLe_refl _
 
 /-- Umfang der Verpflichtungen eines Einführers bei unterjähriger Überschreitung des
     massenbasierten Schwellenwerts (Art. 2a Abs. 1 vs. Abs. 2). -/
@@ -832,7 +887,7 @@ deriving DecidableEq, Repr
     CBAM-Pflicht rückwirkend **alle** im Kalenderjahr eingeführten Waren! -/
 def jahresPflichtNachSendungArt2a (kat : AnhangIKategorie)
     (bisherigeJahresMasseKg neueSendungKg : Nat)
-    (umgehung : Option Bool := some false) (umgehungsMasseKg : Nat := 0) :
+    (umgehung : Option Bool := none) (umgehungsMasseKg : Nat := 0) :
     JahresPflichtUmfangArt2a :=
   match istDeMinimisBefreit .omnibusI2025_50Tonnen
       { kategorie := kat
@@ -899,48 +954,86 @@ def zustaendigerCbamAnmelderArt5 : AnmelderKonstellationArt5 → PflichtigerCBAM
   | .drittlandsEinfuehrerMitIndirektemZollvertreter => .indirekterZollvertreter
   | .stromExpliziteKapazitaetsvergabeArt5Abs4 => .stromKapazitaetsNominiererFiktionArt5Abs4
 
-/-- **Asymmetrie des Art. 5 Abs. 1a & Abs. 2 vs. Art. 2a Abs. 1:**
+/-- Auslegungslesarten zum Verhältnis von **Art. 5 Abs. 1a Satz 1** zu **Satz 2** bei einem
+    in der Union niedergelassenen Einführer mit einem indirekten Zollvertreter, der sich **nicht**
+    bereit erklärt hat, als CBAM-Anmelder zu fungieren (`vertreterEinverstanden = false`):
+    * `.offenUngeklaert` (Standard): Art. 5 Abs. 1a Satz 1 formuliert unbedingt (*„Ein indirekter
+      Zollvertreter hat vor der Einfuhr von Waren in das Zollgebiet der Union den Status eines
+      zugelassenen CBAM-Anmelders zu erlangen“*, wortgleich in DE, EN und FR), während Satz 2 das
+      Fungieren als CBAM-Anmelder vom Einverständnis abhängig macht. Ohne Festlegung einer Lesart
+      bleibt der Fall bei Art.-2a-Befreiung des EU-Einführers ehrlich `.offen`!
+    * `.satz1Unbedingt`: Wörtliche Lesart des Satzes 1 — der indirekte Zollvertreter muss vor jeder
+      CBAM-Wareneinfuhr zugelassen sein (`.ja`).
+    * `.satz1AufSatz2Beschraenkt`: Systematische Lesart — Satz 1 gilt nur, soweit der indirekte
+      Zollvertreter nach Satz 2 (Einverständnis) oder Abs. 2 (Drittlandseinführer) als
+      CBAM-Anmelder fungiert; andernfalls richtet sich die Pflicht nach dem EU-Einführer
+      (Art. 5 Abs. 1, Abs. 1b i. V. m. Art. 2a). -/
+inductive LesartArt5Abs1a where
+  | offenUngeklaert
+  | satz1Unbedingt
+  | satz1AufSatz2Beschraenkt
+deriving DecidableEq, Repr
+
+/-- **Verhältnis von Art. 5 Abs. 1a & Abs. 2 zu Art. 2a Abs. 1 (`U`/`W2` mit Lesarten):**
     Muss die handelnde Person vor der Einfuhr den Status eines zugelassenen CBAM-Anmelders
     erlangen?
     * Beim **EU-Einführer**, der selbst anmeldet und nach Art. 2a befreit ist (`.ja`), besteht nach
       Art. 5 Abs. 1b erst dann eine Antragspflicht, wenn er eine Überschreitung erwartet (`.nein`,
       solange er unter der Schwelle bleibt).
     * Beim **indirekten Zollvertreter** eines **Drittlandseinführers** (Art. 5 Abs. 2) — und eines
-      EU-Einführers bei Einverständnis (Art. 5 Abs. 1a) — ordnet der Wortlaut ausdrücklich an,
-      dass er den Status eines zugelassenen CBAM-Anmelders erlangen muss, **„unabhängig davon, ob
-      der Einführer nach Artikel 2a von den Verpflichtungen aus dieser Verordnung befreit ist“**!
+      EU-Einführers bei Einverständnis (Art. 5 Abs. 1a Satz 2) — ordnet der Wortlaut ausdrücklich
+      an, dass er den Status eines zugelassenen CBAM-Anmelders erlangen muss, **„unabhängig davon,
+      ob der Einführer nach Artikel 2a von den Verpflichtungen aus dieser Verordnung befreit ist“**!
+    * Beim **indirekten Zollvertreter** eines **EU-Einführers ohne Einverständnis** (`false`)
+      entscheidet `lesartArt5Abs1a` (Standard `.offenUngeklaert` liefert bei befreitem EU-Einführer
+      ehrlich `.offen`, niemals stilles `.nein`!).
     * Bei expliziter Strom-Kapazitätsvergabe (Art. 5 Abs. 4) greift die gesetzliche Fiktion
       (keine gesonderte Vorab-Zulassung nach Art. 5 Abs. 1 erforderlich). -/
 def zulassungsPflichtVorEinfuhrArt5 (konstellation : AnmelderKonstellationArt5)
-    (einfuehrerNachArt2aBefreit : Ergebnis) : Ergebnis :=
+    (einfuehrerNachArt2aBefreit : Ergebnis)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert) : Ergebnis :=
   match konstellation with
   | .stromExpliziteKapazitaetsvergabeArt5Abs4 => .nein
   | .drittlandsEinfuehrerMitIndirektemZollvertreter => .ja
   | .euEinfuehrerMitIndirektemZollvertreter true => .ja
-  | .euEinfuehrerSelbst | .euEinfuehrerMitIndirektemZollvertreter false =>
-    ergebnisNicht einfuehrerNachArt2aBefreit
+  | .euEinfuehrerSelbst => ergebnisNicht einfuehrerNachArt2aBefreit
+  | .euEinfuehrerMitIndirektemZollvertreter false =>
+    match lesartArt5Abs1a with
+    | .offenUngeklaert =>
+      match einfuehrerNachArt2aBefreit with
+      | .nein => .ja
+      | _ => .offen
+    | .satz1Unbedingt => .ja
+    | .satz1AufSatz2Beschraenkt => ergebnisNicht einfuehrerNachArt2aBefreit
 
 theorem zulassungsPflichtVorEinfuhrArt5_monoton (konstellation : AnmelderKonstellationArt5)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
     {b₁ b₂ : Ergebnis} (hb : ergebnisInfoLe b₁ b₂) :
     ergebnisInfoLe
-      (zulassungsPflichtVorEinfuhrArt5 konstellation b₁)
-      (zulassungsPflichtVorEinfuhrArt5 konstellation b₂) := by
+      (zulassungsPflichtVorEinfuhrArt5 konstellation b₁ lesartArt5Abs1a)
+      (zulassungsPflichtVorEinfuhrArt5 konstellation b₂ lesartArt5Abs1a) := by
   cases konstellation with
   | stromExpliziteKapazitaetsvergabeArt5Abs4 => exact ergebnisInfoLe_refl _
   | drittlandsEinfuehrerMitIndirektemZollvertreter => exact ergebnisInfoLe_refl _
   | euEinfuehrerSelbst => exact ergebnisNicht_monoton hb
   | euEinfuehrerMitIndirektemZollvertreter v =>
     cases v
-    · exact ergebnisNicht_monoton hb
+    · cases lesartArt5Abs1a
+      · rcases hb with rfl | rfl
+        · exact ergebnisInfoLe_offen _
+        · exact ergebnisInfoLe_refl _
+      · exact ergebnisInfoLe_refl _
+      · exact ergebnisNicht_monoton hb
     · exact ergebnisInfoLe_refl _
 
-/-- Sprachlesarten zu **Art. 5 Abs. 5 Buchst. ga** (`02023R0956-20251020`, DE vs. EN/FR):
+/-- Sprachlesarten zu **Art. 5 Abs. 5 Buchst. ga** (`02023R0956-20251020`, DE vs. EN/FR, `S`/`W1`):
     * **EN/FR (teleologisch-unionsrechtskonform):** Angabe der AEO-Zertifikatsnummer, sofern der
       Antragsteller den Status eines *zugelassenen Wirtschaftsbeteiligten (AEO)* gemäß Art. 38 UZK
-      besitzt.
+      besitzt (diese einheitliche Auslegung stützt auch der DE-Text selbst durch die Nennung
+      *„AEO-Zertifikat“* und Art. 38 UZK).
     * **DE-Wortlaut (wörtlich zirkulär):** *„sofern dem Antragsteller der Status eines zugelassenen
       CBAM-Anmelders erteilt wurde, gemäß Artikel 38 der Verordnung (EU) Nr. 952/2013“* — ein
-      Erstantragsteller hat diesen Status begriffsnotwendig noch nicht! -/
+      Erstantragsteller hat diesen Status begriffsnotwendig noch nicht. -/
 inductive LesartArt5Abs5ga where
   | enFrKorrektAEO
   | deWortlautZirkulaer
@@ -971,8 +1064,9 @@ structure ZulassungsLageArt17 where
   /-- Art. 17 Abs. 5: War der Antragsteller in den **zwei Geschäftsjahren** vor dem Antragsjahr
       durchgängig niedergelassen? (`false` → Sicherheitsleistung zwingend erforderlich!). -/
   durchgaengigZweiGeschaeftsjahreNiedergelassen : Bool
-  /-- Art. 17 Abs. 5: Wurde die ggf. erforderliche Bank- oder gleichwertige Bürgschaft geleistet? -/
-  sicherheitGeleistet : Option Bool := some true
+  /-- Art. 17 Abs. 5: Wurde die ggf. erforderliche Bank- oder gleichwertige Bürgschaft geleistet?
+      Standardmäßig `none` (→ `.offen`, wenn Sicherheit erforderlich; kein stiller `some true`-Default!). -/
+  sicherheitGeleistet : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 17 Abs. 5: Muss die zuständige Behörde eine Sicherheitsleistung verlangen? -/
@@ -1052,11 +1146,29 @@ def vorlaeufigeEinfuhrErlaubtArt17Abs7a : ZulassungsStatusArt17 → Bool
     für Sanktionen nach **Art. 26 Abs. 2a**. -/
 def fristEmissionsFestsetzungNachAblehnungMonate : Nat := 1
 
+/-- Auslegungslesarten zum Verhältnis von **Art. 25 Abs. 1** (*„Unbeschadet des Artikels 2a“*)
+    zu **Art. 5 Abs. 1a Satz 2 & Abs. 2** (Zulassungspflicht des indirekten Zollvertreters
+    *„unabhängig davon, ob der Einführer nach Artikel 2a ... befreit ist“*):
+    * `.sperreNachArt5Abs2Und1a` (Strenge Lesart): Art. 5 Abs. 1a/2 ist lex specialis für den
+      indirekten Zollvertreter; ohne zugelassenen CBAM-Anmelder sperrt Art. 25 Abs. 1 die Einfuhr
+      auch dann, wenn der Einführer materiell nach Art. 2a befreit ist.
+    * `.vorbehaltArt2aBefreitEinfuhr` (Gegenlesart): Der ausdrückliche Vorbehalt *„Unbeschadet des
+      Artikels 2a“* am Beginn des Art. 25 Abs. 1 schließt die zollbehördliche Einfuhrsperre bei
+      materieller Art.-2a-Befreiung aus (unbeschadet der gesonderten Zulassungspflicht des
+      Vertreters nach Art. 5 Abs. 2). -/
+inductive LesartZollsperreBefreiterDrittlaender where
+  | sperreNachArt5Abs2Und1a
+  | vorbehaltArt2aBefreitEinfuhr
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Prüfung der zollbehördlichen Einfuhrfreigabe nach **Art. 25 Abs. 1** i. V. m.
-    Art. 2, Art. 2a, Art. 4, Art. 5 Abs. 4 und Art. 17 Abs. 7a. -/
+    Art. 2, Art. 2a, Art. 4, Art. 5 Abs. 1a/2/4 und Art. 17 Abs. 7a.
+    Die für Art. 2a maßgebliche Warenkategorie wird eindeutig aus `grund.eingefuehrteWare` und
+    `grund.verfahren` abgeleitet (`massgeblicheCbamWare`), sodass widersprüchliche Eingaben
+    (z. B. Strom-Einfuhr mit Zement-Menge) ausgeschlossen sind. -/
 structure ZollFreigabeLageArt25 where
   grund : GrundGeltungsLageArt2
-  deMinimis : DeMinimisLage
+  mengenLage : DeMinimisMengenLage
   konstellation : AnmelderKonstellationArt5
   anmelderStatus : ZulassungsStatusArt17
 deriving DecidableEq, Repr
@@ -1071,16 +1183,29 @@ deriving DecidableEq, Repr
       → `.ja`.
     * Ist der Anmelder zugelassen (`.zugelassen`) oder greift die vorläufige Einfuhrerlaubnis nach
       Art. 17 Abs. 7a (Antrag `≤ 20260331` anhängig) → `.ja`.
-    * Andernfalls (kein zugelassener CBAM-Anmelder und keine vorläufige Einfuhrerlaubnis):
-      - Bei einem indirekten Zollvertreter nach Art. 5 Abs. 1a/2 verlangt das Gesetz ausdrücklich
-        Zulassung *unabhängig* von Art. 2a → `.nein`!
-      - Bei einem selbst anmeldenden EU-Einführer greift der Vorbehalt „Unbeschadet des Artikels 2a“
-        in Art. 25 Abs. 1 → zulässig genau dann, wenn `istDeMinimisBefreit .omnibusI2025_50Tonnen`
-        `.ja` liefert (bei `.offen` → `.offen`, bei `.nein` → `.nein`). -/
-def zollEinfuhrGestattetArt25 (z : ZollFreigabeLageArt25) : Ergebnis :=
+    * Andernfalls (kein zugelassener CBAM-Anmelder und keine vorläufige Einfuhrerlaubnis) leitet
+      die Funktion die Warenkategorie über `massgeblicheCbamWare` aus `z.grund` ab und prüft
+      `istDeMinimisBefreit .omnibusI2025_50Tonnen`:
+      - Beim indirekten Zollvertreter nach Art. 5 Abs. 2 oder Abs. 1a Satz 2 (`true`) entscheidet
+        `lesartZollsperre`: unter `.sperreNachArt5Abs2Und1a` → `.nein`; unter
+        `.vorbehaltArt2aBefreitEinfuhr` → `demBefreit`.
+      - Beim indirekten Zollvertreter eines EU-Einführers ohne Einverständnis (`false`) entscheidet
+        `lesartArt5Abs1a` (Standard `.offenUngeklaert` liefert bei `demBefreit = .nein` → `.nein`,
+        sonst ehrlich `.offen` — niemals stilles `.ja`!).
+      - Beim selbst anmeldenden EU-Einführer greift *„Unbeschadet des Artikels 2a“* → `demBefreit`. -/
+def zollEinfuhrGestattetArt25 (z : ZollFreigabeLageArt25)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
+    (lesartZollsperre : LesartZollsperreBefreiterDrittlaender := .sperreNachArt5Abs2Und1a) :
+    Ergebnis :=
   if z.grund.datum < stichtagRegelphaseBeginn then
     .ja
   else
+    let ware := massgeblicheCbamWare z.grund.eingefuehrteWare z.grund.verfahren
+    let demBefreit : Ergebnis :=
+      match kategorieVonWare ware with
+      | none => .ja
+      | some kat =>
+        istDeMinimisBefreit .omnibusI2025_50Tonnen (z.mengenLage.mitKategorie kat)
     let anmelderFrei : Ergebnis :=
       match z.konstellation with
       | .stromExpliziteKapazitaetsvergabeArt5Abs4 => .ja
@@ -1091,29 +1216,62 @@ def zollEinfuhrGestattetArt25 (z : ZollFreigabeLageArt25) : Ergebnis :=
         else
           match z.konstellation with
           | .drittlandsEinfuehrerMitIndirektemZollvertreter
-          | .euEinfuehrerMitIndirektemZollvertreter true => .nein
-          | _ => istDeMinimisBefreit .omnibusI2025_50Tonnen z.deMinimis
+          | .euEinfuehrerMitIndirektemZollvertreter true =>
+            match lesartZollsperre with
+            | .sperreNachArt5Abs2Und1a => .nein
+            | .vorbehaltArt2aBefreitEinfuhr => demBefreit
+          | .euEinfuehrerMitIndirektemZollvertreter false =>
+            match lesartArt5Abs1a with
+            | .offenUngeklaert =>
+              match demBefreit with
+              | .nein => .nein
+              | _ => .offen
+            | .satz1Unbedingt =>
+              match lesartZollsperre with
+              | .sperreNachArt5Abs2Und1a => .nein
+              | .vorbehaltArt2aBefreitEinfuhr => demBefreit
+            | .satz1AufSatz2Beschraenkt => demBefreit
+          | .euEinfuehrerSelbst => demBefreit
+          | .stromExpliziteKapazitaetsvergabeArt5Abs4 => .ja
     ergebnisOder (ergebnisNicht (imGrundAnwendungsbereichArt2 z.grund)) anmelderFrei
 
 theorem zollEinfuhrGestattetArt25_monoton (z₁ z₂ : ZollFreigabeLageArt25)
+    (lesartArt5Abs1a : LesartArt5Abs1a := .offenUngeklaert)
+    (lesartZollsperre : LesartZollsperreBefreiterDrittlaender := .sperreNachArt5Abs2Und1a)
     (hd : z₁.grund.datum = z₂.grund.datum)
     (hw : z₁.grund.eingefuehrteWare = z₂.grund.eingefuehrteWare)
     (hv : z₁.grund.verfahren = z₂.grund.verfahren)
     (hu : z₁.grund.ursprung = z₂.grund.ursprung)
     (hm : optionBoolInfoLe z₁.grund.militaerischeAktivitaetArt2Abs3
           z₂.grund.militaerischeAktivitaetArt2Abs3)
-    (hk : z₁.deMinimis.kategorie = z₂.deMinimis.kategorie)
-    (hkg : z₁.deMinimis.kumulierteJahresEigenmasseKg = z₂.deMinimis.kumulierteJahresEigenmasseKg)
-    (hz : z₁.deMinimis.zuzurechnendeUmgehungsMasseKg = z₂.deMinimis.zuzurechnendeUmgehungsMasseKg)
-    (he : z₁.deMinimis.sendungsEinzelwertEur = z₂.deMinimis.sendungsEinzelwertEur)
-    (hum : optionBoolInfoLe z₁.deMinimis.unangemesseneUmgehungsVorkehrung
-           z₂.deMinimis.unangemesseneUmgehungsVorkehrung)
+    (hkg : z₁.mengenLage.kumulierteJahresEigenmasseKg = z₂.mengenLage.kumulierteJahresEigenmasseKg)
+    (hz : z₁.mengenLage.zuzurechnendeUmgehungsMasseKg = z₂.mengenLage.zuzurechnendeUmgehungsMasseKg)
+    (he : optionNatInfoLe z₁.mengenLage.sendungsEinzelwertEur z₂.mengenLage.sendungsEinzelwertEur)
+    (hum : optionBoolInfoLe z₁.mengenLage.unangemesseneUmgehungsVorkehrung
+           z₂.mengenLage.unangemesseneUmgehungsVorkehrung)
     (hkon : z₁.konstellation = z₂.konstellation)
     (hst : z₁.anmelderStatus = z₂.anmelderStatus) :
-    ergebnisInfoLe (zollEinfuhrGestattetArt25 z₁) (zollEinfuhrGestattetArt25 z₂) := by
+    ergebnisInfoLe
+      (zollEinfuhrGestattetArt25 z₁ lesartArt5Abs1a lesartZollsperre)
+      (zollEinfuhrGestattetArt25 z₂ lesartArt5Abs1a lesartZollsperre) := by
   have hGrund := imGrundAnwendungsbereichArt2_monoton z₁.grund z₂.grund hd hw hv hu hm
-  have hDem := istDeMinimisBefreit_monoton .omnibusI2025_50Tonnen z₁.deMinimis z₂.deMinimis
-    hk hkg hz he hum
+  have hDem : ∀ kat, ergebnisInfoLe
+      (istDeMinimisBefreit .omnibusI2025_50Tonnen (z₁.mengenLage.mitKategorie kat))
+      (istDeMinimisBefreit .omnibusI2025_50Tonnen (z₂.mengenLage.mitKategorie kat)) := fun kat =>
+    istDeMinimisBefreit_monoton .omnibusI2025_50Tonnen
+      (z₁.mengenLage.mitKategorie kat) (z₂.mengenLage.mitKategorie kat)
+      rfl hkg hz he hum
+  have hDemAll : ergebnisInfoLe
+      (match kategorieVonWare (massgeblicheCbamWare z₁.grund.eingefuehrteWare z₁.grund.verfahren) with
+        | none => .ja
+        | some kat => istDeMinimisBefreit .omnibusI2025_50Tonnen (z₁.mengenLage.mitKategorie kat))
+      (match kategorieVonWare (massgeblicheCbamWare z₂.grund.eingefuehrteWare z₂.grund.verfahren) with
+        | none => .ja
+        | some kat => istDeMinimisBefreit .omnibusI2025_50Tonnen (z₂.mengenLage.mitKategorie kat)) := by
+    rw [← hw, ← hv]
+    cases kategorieVonWare (massgeblicheCbamWare z₁.grund.eingefuehrteWare z₁.grund.verfahren) with
+    | none => exact ergebnisInfoLe_refl _
+    | some kat => exact hDem kat
   unfold zollEinfuhrGestattetArt25
   rw [← hd, ← hkon, ← hst]
   split
@@ -1121,19 +1279,37 @@ theorem zollEinfuhrGestattetArt25_monoton (z₁ z₂ : ZollFreigabeLageArt25)
   · refine ergebnisOder_monoton (ergebnisNicht_monoton hGrund) ?_
     cases z₁.konstellation with
     | stromExpliziteKapazitaetsvergabeArt5Abs4 => exact ergebnisInfoLe_refl _
-    | drittlandsEinfuehrerMitIndirektemZollvertreter => exact ergebnisInfoLe_refl _
+    | drittlandsEinfuehrerMitIndirektemZollvertreter =>
+      dsimp only
+      split
+      · exact ergebnisInfoLe_refl _
+      · cases lesartZollsperre
+        · exact ergebnisInfoLe_refl _
+        · exact hDemAll
     | euEinfuehrerMitIndirektemZollvertreter v =>
       cases v
       · dsimp only
         split
         · exact ergebnisInfoLe_refl _
-        · exact hDem
-      · exact ergebnisInfoLe_refl _
+        · cases lesartArt5Abs1a
+          · rcases hDemAll with hOffen | hEq
+            · rw [hOffen]; exact ergebnisInfoLe_offen _
+            · rw [hEq]; exact ergebnisInfoLe_refl _
+          · cases lesartZollsperre
+            · exact ergebnisInfoLe_refl _
+            · exact hDemAll
+          · exact hDemAll
+      · dsimp only
+        split
+        · exact ergebnisInfoLe_refl _
+        · cases lesartZollsperre
+          · exact ergebnisInfoLe_refl _
+          · exact hDemAll
     | euEinfuehrerSelbst =>
       dsimp only
       split
       · exact ergebnisInfoLe_refl _
-      · exact hDem
+      · exact hDemAll
 
 /-! ## 6. Formale Grenzwert-, Schwellen- und Strukturtheoreme -/
 
@@ -1153,18 +1329,22 @@ theorem art2a_gilt_nicht_fuer_strom_und_wasserstoff (masseKg : Nat) :
       { kategorie := .wasserstoff, kumulierteJahresEigenmasseKg := masseKg } = .nein := by
   simp [faelltUnterMassenSchwelleArt2a, istDeMinimisBefreit]
 
-/-- **Reform-Asymmetrie (Wegfall der 150-EUR-Bagatelle für Wasserstoff durch Omnibus-I):**
+/-- **Reform-Vergleich (Wegfall der 150-EUR-Bagatelle für Wasserstoff durch Omnibus-I, `G`/`W2`):**
     Eine Kleinsendung Wasserstoff (`1 kg`, Einzelwert `100 EUR`) war in der Erstfassung `32023R0956`
     (Art. 2 Abs. 3) befreit (`.ja`), verliert diese Befreiung aber durch Omnibus-I (`VO (EU)
-    2025/2083`) ersatzlos (`.nein`), weil Art. 2 Abs. 3 gestrichen wurde und Art. 2a Abs. 4
-    Wasserstoff von der 50-Tonnen-Schwelle ausschließt! -/
+    2025/2083`) bewusst (`.nein`), weil Art. 2 Abs. 3 gestrichen wurde und Art. 2a Abs. 4
+    Wasserstoff von der 50-Tonnen-Schwelle ausschließt (Omnibus-I-Erwägungsgrund: bewusste
+    Ausnahme für Strom und Wasserstoff). Zugleich bleibt bei fehlendem Einzelwert (`none`) die
+    Erstfassungsprüfung selbst bei `10 000 t` Stahl ehrlich `.offen` (kein stiller 0-EUR-Default!). -/
 theorem wasserstoff_verlust_der_150eur_bagatelle_durch_omnibusI :
     let kleinSendungH2 : DeMinimisLage :=
       { kategorie := .wasserstoff
         kumulierteJahresEigenmasseKg := 1
-        sendungsEinzelwertEur := 100 }
+        sendungsEinzelwertEur := some 100 }
     istDeMinimisBefreit .erstfassung2023_150Eur kleinSendungH2 = .ja ∧
-    istDeMinimisBefreit .omnibusI2025_50Tonnen kleinSendungH2 = .nein := by
+    istDeMinimisBefreit .omnibusI2025_50Tonnen kleinSendungH2 = .nein ∧
+    istDeMinimisBefreit .erstfassung2023_150Eur
+      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10_000_000 } = .offen := by
   decide
 
 /-- **Beidseitige Grenzwertbeweise für die 50-Tonnen-Schwelle (`50 000 kg` vs. `50 001 kg`) und
@@ -1181,9 +1361,11 @@ theorem grenzwert_50t_und_150eur_beidseitig :
     jahresPflichtNachSendungArt2a .aluminium 40_000 10_000 = .befreitMitZollHinweis ∧
     jahresPflichtNachSendungArt2a .aluminium 40_000 10_001 = .vollpflichtigFuerAlleJahreseinfuhren ∧
     istDeMinimisBefreit .erstfassung2023_150Eur
-      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10, sendungsEinzelwertEur := 150 } = .ja ∧
+      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10,
+        sendungsEinzelwertEur := some 150 } = .ja ∧
     istDeMinimisBefreit .erstfassung2023_150Eur
-      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10, sendungsEinzelwertEur := 151 } = .nein := by
+      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 10,
+        sendungsEinzelwertEur := some 151 } = .nein := by
   decide
 
 /-- **Beidseitiger Grenzwertbeweis für die 90-%-Überwachungsschwelle (Art. 25a Abs. 1) und den
@@ -1217,10 +1399,11 @@ theorem umgehung_kuenstliche_aufteilung_art25a_abs4 :
     istDeMinimisBefreit .omnibusI2025_50Tonnen { basis with unangemesseneUmgehungsVorkehrung := some false } = .ja := by
   decide
 
-/-- **Anhang-I vs. Anhang-II-Differenzierung (`KN 2601 12 00` — agglomerierte Eisenerze):**
+/-- **Anhang-I vs. Anhang-II-Differenzierung (`KN 2601 12 00` — agglomerierte Eisenerze, `K`/`W1`):**
     Agglomerierte Eisenerze fallen in die Kategorie `.eisenUndStahl` des Anhangs I, fehlen aber in
-    Anhang II — sie unterliegen daher sowohl direkten als auch indirekten Emissionen (`false`),
-    während übriger Stahl, Aluminium, Wasserstoff und Strom nur direkten Emissionen unterliegen (`true`). -/
+    Anhang II (seit der Erstfassung) — sie unterliegen daher sowohl direkten als auch indirekten
+    Emissionen (`false`), während übriger Stahl, Aluminium, Wasserstoff und Strom nur direkten
+    Emissionen unterliegen (`true`). -/
 theorem anhangI_vs_anhangII_agglomerierte_eisenerze :
     kategorieVonWare .eisenStahlAgglomerierteErze_2601_12_00 = some .eisenUndStahl ∧
     nurDirekteEmissionenAnhangII .eisenStahlAgglomerierteErze_2601_12_00 = false ∧
@@ -1232,13 +1415,24 @@ theorem anhangI_vs_anhangII_agglomerierte_eisenerze :
     nurDirekteEmissionenAnhangII .duengemittelAnhangI = false := by
   decide
 
-/-- **Offshore-Asymmetrie (Art. 2 Abs. 3a Buchst. a vs. b) & Gebietsausnahmen (Anhang III):**
-    * Anhang III Nr. 1 (z. B. Norwegen, Schweiz, Büsingen, Helgoland) nimmt alle CBAM-Waren aus.
-    * Anhang III Nr. 2 nimmt nur Strom aus — und auf dem Festlandsockel / in der AWZ eines
-      Anhang-III-Nr.-2-Landes ist Strom befreit (`true`), Wasserstoff dagegen **nicht** (`false`)! -/
-theorem offshore_asymmetrie_art2_abs3a_und_anhangIII :
+/-- **Gebiets- und Offshore-Ausnahmen (Art. 2 Abs. 1, 3a, 4 & Anhang III):**
+    * Anhang III Nr. 1 (z. B. Norwegen, Schweiz, Büsingen, Helgoland) sowie der Festlandsockel /
+      die AWZ eines Mitgliedstaats oder eines Anhang-III-Nr.-1-Landes nehmen **alle** Anhang-I-Waren
+      aus (Ursprung = Küstenstaat nach Art. 2 Abs. 1/4 & Omnibus-I-Erwägungsgrund, z. B. auch
+      Zement und Stahl → `imGrundAnwendungsbereichArt2 = .nein`).
+    * Anhang III Nr. 2 ist eine reine, derzeit leere Strom-Marktkopplungs-Ausnahme (Art. 2 Abs. 7
+      und Abs. 3a Buchst. a): nur Strom ist ausgenommen (`true`), Wasserstoff nicht (`false`). -/
+theorem gebiets_und_offshore_ausnahmen_art2_und_anhangIII :
     ursprungVonCbamAusgenommen .eisenUndStahl (.anhangIIINr1Land .norwegen) = true ∧
     ursprungVonCbamAusgenommen .zement (.anhangIIINr1Gebiet .helgoland) = true ∧
+    ursprungVonCbamAusgenommen .zement .festlandsockelOderAwzMitgliedstaat = true ∧
+    ursprungVonCbamAusgenommen .eisenUndStahl .festlandsockelOderAwzAnhangIIINr1 = true ∧
+    imGrundAnwendungsbereichArt2
+      { datum := 20260601
+        eingefuehrteWare := .zementAnhangI
+        verfahren := .ueberlassungFreierVerkehrArt201
+        ursprung := .festlandsockelOderAwzMitgliedstaat
+        militaerischeAktivitaetArt2Abs3 := some false } = .nein ∧
     ursprungVonCbamAusgenommen .strom .anhangIIINr2StromMarktkopplung = true ∧
     ursprungVonCbamAusgenommen .wasserstoff .anhangIIINr2StromMarktkopplung = false ∧
     ursprungVonCbamAusgenommen .strom .festlandsockelOderAwzAnhangIIINr2 = true ∧
@@ -1246,89 +1440,128 @@ theorem offshore_asymmetrie_art2_abs3a_und_anhangIII :
     ursprungVonCbamAusgenommen .wasserstoff .festlandsockelOderAwzAnhangIIINr1 = true := by
   decide
 
-/-- **Beidseitige Grenzwertbeweise zu Art. 2 Abs. 9 (Streichung aus Anhang III Nr. 2):**
-    * `550 g CO2/kWh` löst Buchst. b noch nicht aus (`.nein`), `551 g CO2/kWh` löst ihn aus (`.ja`).
-    * `4 %` Emissionsanstieg lösen Buchst. c noch nicht aus (`.nein`), `5 %` lösen ihn aus (`.ja`). -/
+/-- **Beidseitige Grenzwert- und Offenheitsbeweise zu Art. 2 Abs. 9 (Streichung aus Anhang III Nr. 2):**
+    * Ohne Ausschluss sonstiger zuwiderlaufender Schritte (`none`) liefert `550 g CO2/kWh` bei `4 %`
+      ehrlich `.offen` (Regelbeispiel *„wie etwa“* ist nicht abschließend!).
+    * Ohne Kausalitätsnachweis (`none`) liefert `5 %` Emissionsanstieg ehrlich `.offen`
+      (*„infolge der gestiegenen Stromausfuhren in die Union“*!).
+    * Bei ausgeschlossenen sonstigen Schritten (`some false`) und nachgewiesener Kausalität
+      (`some true`) gelten die scharfen Grenzen `550` vs. `551 g CO2/kWh` und `4 %` vs. `5 %`. -/
 theorem grenzwert_art2_abs9_streichung_anhangIII_nr2 :
-    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 4) = .nein ∧
-    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 551) (some 4) = .ja ∧
-    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 5) = .ja := by
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 4) = .offen ∧
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 0) (some 5) = .offen ∧
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 4) (some false) (some true) = .nein ∧
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 551) (some 4) (some false) (some true) = .ja ∧
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 5) (some false) (some true) = .ja ∧
+    streichungAnhangIIINr2GebotenArt2Abs9 (some false) (some 550) (some 5) (some false) (some false) = .nein := by
   decide
 
-/-- **Aktive Veredelung (Art. 256 / Art. 205 UZK) vs. Rückwaren (Art. 203 UZK) und Offshore
-    (Art. 2 Abs. 2):**
+/-- **Aktive Veredelung (Art. 256 / Art. 205 UZK) vs. Rückwaren (Art. 203 UZK), Offshore
+    (Art. 2 Abs. 2) und Militärausnahme-Default (Art. 2 Abs. 3):**
     * Selbst wenn das Veredelungserzeugnis nicht in Anhang I steht, erfasst Art. 2 Abs. 1 / Art. 6
       Abs. 3 die Einfuhr über das Anhang-I-Vorprodukt (auch bei Rückwaren nach Art. 205 UZK!).
     * Offshore-Verbringung nach Art. 2 Abs. 2 greift erst ab `20260101` (`20251231` → `.nein`,
-      `20260101` → `.ja`). -/
+      `20260101` → `.ja`).
+    * Ohne Angabe zur Militärausnahme (`none` als Standard) bleibt der Anwendungsbereich `.offen`. -/
 theorem aktive_veredelung_und_offshore_stichtag :
     imGrundAnwendungsbereichArt2
       { datum := 20260501
         eingefuehrteWare := .nichtInAnhangI
         verfahren := .aktiveVeredelungRueckwareArt205 .aluminiumAnhangI
-        ursprung := .sonstigesDrittland } = .ja ∧
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false } = .ja ∧
+    imGrundAnwendungsbereichArt2
+      { datum := 20260501
+        eingefuehrteWare := .nichtInAnhangI
+        verfahren := .aktiveVeredelungRueckwareArt205 .aluminiumAnhangI
+        ursprung := .sonstigesDrittland } = .offen ∧
     imGrundAnwendungsbereichArt2
       { datum := 20251231
         eingefuehrteWare := .eisenStahlSonstigeAnhangI
         verfahren := .offshoreFestlandsockelOderAwzArt2Abs2
-        ursprung := .sonstigesDrittland } = .nein ∧
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false } = .nein ∧
     imGrundAnwendungsbereichArt2
       { datum := 20260101
         eingefuehrteWare := .eisenStahlSonstigeAnhangI
         verfahren := .offshoreFestlandsockelOderAwzArt2Abs2
-        ursprung := .sonstigesDrittland } = .ja := by
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false } = .ja := by
   decide
 
-/-- **Zulassungs-Asymmetrie des indirekten Zollvertreters (Art. 5 Abs. 1a & 2 vs. Art. 2a Abs. 1)
-    und Zirkularität des DE-Wortlauts in Art. 5 Abs. 5 Buchst. ga:**
-    * Selbst wenn ein Drittlandseinführer nach Art. 2a befreit ist (`.ja`, z. B. 1 t Stahl), muss
-      sein indirekter Zollvertreter zwingend als CBAM-Anmelder zugelassen sein (`.ja`), und der Zoll
-      verweigert ohne Zulassung die Einfuhr (`.nein`) — während ein selbst anmeldender EU-Einführer
-      mit 1 t Stahl ohne Zulassung einführen darf (`.ja`)!
+/-- **Indirekter Zollvertreter (Art. 5 Abs. 1a Satz 1 vs. Satz 2 & Abs. 2 vs. Art. 25 Abs. 1),
+    Sicherheitsleistungs-Default (Art. 17 Abs. 5) und DE/EN/FR-Divergenz in Art. 5 Abs. 5 Buchst. ga:**
+    * Beim nicht einverstandenen indirekten Zollvertreter eines befreiten EU-Einführers (`1 t` Stahl)
+      bleiben Zulassungspflicht und Zollfreigabe im Standard `.offenUngeklaert` ehrlich `.offen`
+      (Satz 1 unbedingt → `.ja`/`.nein`, Satz 1 auf Satz 2 beschränkt → `.nein`/`.ja`).
+    * Beim befreiten Drittlandseinführer (`1 t` Stahl) führt die strenge Lesart zu `.nein`, die
+      Gegenlesart über Art. 25 Abs. 1 (*„Unbeschadet des Artikels 2a“*) zu `.ja`.
+    * Ohne 2 Jahre Niederlassung bleibt `zulassungZuGewaehrenArt17` bei fehlender Sicherheitsangabe
+      (`none`) ehrlich `.offen`!
     * In Art. 5 Abs. 5 Buchst. ga weichen EN/FR-Lesart (AEO-Status Art. 38 UZK) und zirkulärer
-      DE-Wortlaut (CBAM-Anmelderstatus) bei einem AEO-Erstantragsteller diametral ab (`true` vs. `false`). -/
+      DE-Wortlaut formal ab (`true` vs. `false`, einheitliche Auslegung nach EN/FR `S`/`W1`). -/
 theorem indirekter_zollvertreter_asymmetrie_und_art5_5_ga_divergenz :
-    let kleinStahl : DeMinimisLage :=
-      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 1_000 }
+    let kleinMenge : DeMinimisMengenLage := { kumulierteJahresEigenmasseKg := 1_000 }
     let grundStahl : GrundGeltungsLageArt2 :=
       { datum := 20260601
         eingefuehrteWare := .eisenStahlSonstigeAnhangI
         verfahren := .ueberlassungFreierVerkehrArt201
-        ursprung := .sonstigesDrittland }
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false }
+    let lageDrittland : ZollFreigabeLageArt25 :=
+      { grund := grundStahl, mengenLage := kleinMenge
+        konstellation := .drittlandsEinfuehrerMitIndirektemZollvertreter
+        anmelderStatus := .keinAntrag }
+    let lageEuIndirektOhneEinverst : ZollFreigabeLageArt25 :=
+      { grund := grundStahl, mengenLage := kleinMenge
+        konstellation := .euEinfuehrerMitIndirektemZollvertreter false
+        anmelderStatus := .keinAntrag }
     zulassungsPflichtVorEinfuhrArt5 .drittlandsEinfuehrerMitIndirektemZollvertreter .ja = .ja ∧
     zulassungsPflichtVorEinfuhrArt5 .euEinfuehrerSelbst .ja = .nein ∧
+    zulassungsPflichtVorEinfuhrArt5 (.euEinfuehrerMitIndirektemZollvertreter false) .ja = .offen ∧
+    zulassungsPflichtVorEinfuhrArt5 (.euEinfuehrerMitIndirektemZollvertreter false) .ja .satz1Unbedingt = .ja ∧
+    zulassungsPflichtVorEinfuhrArt5 (.euEinfuehrerMitIndirektemZollvertreter false) .ja .satz1AufSatz2Beschraenkt = .nein ∧
+    zollEinfuhrGestattetArt25 lageDrittland .offenUngeklaert .sperreNachArt5Abs2Und1a = .nein ∧
+    zollEinfuhrGestattetArt25 lageDrittland .offenUngeklaert .vorbehaltArt2aBefreitEinfuhr = .ja ∧
+    zollEinfuhrGestattetArt25 lageEuIndirektOhneEinverst = .offen ∧
+    zollEinfuhrGestattetArt25 lageEuIndirektOhneEinverst .satz1Unbedingt .sperreNachArt5Abs2Und1a = .nein ∧
+    zollEinfuhrGestattetArt25 lageEuIndirektOhneEinverst .satz1AufSatz2Beschraenkt = .ja ∧
     zollEinfuhrGestattetArt25
-      { grund := grundStahl, deMinimis := kleinStahl
-        konstellation := .drittlandsEinfuehrerMitIndirektemZollvertreter
-        anmelderStatus := .keinAntrag } = .nein ∧
-    zollEinfuhrGestattetArt25
-      { grund := grundStahl, deMinimis := kleinStahl
+      { grund := grundStahl, mengenLage := kleinMenge
         konstellation := .euEinfuehrerSelbst
         anmelderStatus := .keinAntrag } = .ja ∧
+    zulassungZuGewaehrenArt17
+      { zuverlaessigArt17Abs2a := some true
+        leistungsfaehigArt17Abs2b := some true
+        imAntragsMitgliedstaatNiedergelassen := true
+        hatEoriNummer := true
+        antragsAngabenVollstaendigArt5Abs5 := some true
+        durchgaengigZweiGeschaeftsjahreNiedergelassen := false } = .offen ∧
     aeoNummerAnzugebenArt5Abs5ga .enFrKorrektAEO true false = true ∧
     aeoNummerAnzugebenArt5Abs5ga .deWortlautZirkulaer true false = false := by
   decide
 
-/-- **Beidseitiger Stichtagsbeweis für die vorläufige Einfuhrfortsetzung (Art. 17 Abs. 7a):**
+/-- **Beidseitiger Stichtagsbeweis für die vorläufige Einfuhrfortsetzung (Art. 17 Abs. 7a, `G`/`W2`):**
     Ein bis zum `31. März 2026` (`20260331`) gestellter anhängiger Zulassungsantrag gestattet
     die vorläufige Einfuhr auch oberhalb von `50 t` (`.ja`), während ein bereits einen Tag später
-    am `1. April 2026` (`20260401`) gestellter Antrag **keine** vorläufige Einfuhr erlaubt (`.nein`)! -/
+    am `1. April 2026` (`20260401`) gestellter Antrag **keine** vorläufige Einfuhr erlaubt (`.nein`);
+    bewusste Übergangsregelung laut ErwG 27 VO (EU) 2025/2083 (ab Ende 2026 nur für Altanträge). -/
 theorem art17_abs7a_vorlaeufige_einfuhr_stichtag_20260331 :
-    let grossStahl : DeMinimisLage :=
-      { kategorie := .eisenUndStahl, kumulierteJahresEigenmasseKg := 80_000 }
+    let grossMenge : DeMinimisMengenLage := { kumulierteJahresEigenmasseKg := 80_000 }
     let grundStahl : GrundGeltungsLageArt2 :=
       { datum := 20260601
         eingefuehrteWare := .eisenStahlSonstigeAnhangI
         verfahren := .ueberlassungFreierVerkehrArt201
-        ursprung := .sonstigesDrittland }
+        ursprung := .sonstigesDrittland
+        militaerischeAktivitaetArt2Abs3 := some false }
     vorlaeufigeEinfuhrErlaubtArt17Abs7a (.antragAnhaengig 20260331) = true ∧
     vorlaeufigeEinfuhrErlaubtArt17Abs7a (.antragAnhaengig 20260401) = false ∧
     zollEinfuhrGestattetArt25
-      { grund := grundStahl, deMinimis := grossStahl
+      { grund := grundStahl, mengenLage := grossMenge
         konstellation := .euEinfuehrerSelbst
         anmelderStatus := .antragAnhaengig 20260331 } = .ja ∧
     zollEinfuhrGestattetArt25
-      { grund := grundStahl, deMinimis := grossStahl
+      { grund := grundStahl, mengenLage := grossMenge
         konstellation := .euEinfuehrerSelbst
         anmelderStatus := .antragAnhaengig 20260401 } = .nein := by
   decide
