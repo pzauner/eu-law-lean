@@ -133,3 +133,6 @@ import EuLawLean.Geschaeftsgeheimnisse.DatenrechtBruecken
 import EuLawLean.CPC.GeltungUndBefugnisse
 import EuLawLean.CPC.KoordinationUndAlarme
 import EuLawLean.CPC.AnhangUndDurchsetzungsbruecken
+import EuLawLean.Hinweisgeber.GeltungUndAnwendungsbereich
+import EuLawLean.Hinweisgeber.MeldekanaeleUndFristen
+import EuLawLean.Hinweisgeber.SchutzUndCrossActBruecken
