@@ -39,19 +39,23 @@ Quellen- und Sprachbefunde (DE vs. EN vs. FR in `02015R2120-20240515`):
   - **FR:** „Au plus tard le 30 avril 2019 **et, par la suite, tous les quatre ans**, la Commission
     réexamine …“
   Modelliert über `LesartArt9Pruefzyklus`.
-* **Art. 5a Abs. 8 i. V. m. DVO (EU) 2025/2592 — 352-Tage-Regelungsvakuum 2025 & ungedeckelte
-  Aufschläge:**
+* **Art. 5a Abs. 8 i. V. m. DVO (EU) 2025/2592 — Verspätete DVO 2025 (351 / 352 Tage) & fehlende
+  bezifferte Aufschlagsobergrenze:**
   - Art. 5a Abs. 8 gestattet die freiwillige Gleichpreis-Befreiung von den `0,19`/`0,06`-EUR-Deckeln
     ab dem **1. Januar 2025** und verpflichtete die Kommission zum Erlass des Durchführungsrechtsakts
     bis zum **31. Dezember 2024**. Tatsächlich erging die DVO (EU) 2025/2592 erst am **17. Dezember
-    2025** (ABl. L 2025/2592 vom 18. 12. 2025, in Kraft seit **19. Dezember 2025** — `352` Tage
-    Fristüberschreitung, Regelungsvakuum `20250101`–`20251218`!).
-  - Zugleich befreit Art. 5a Abs. 8 freiwillig teilnehmende Anbieter vollständig von **Art. 5a
-    Abs. 1**, und weder Art. 5a Abs. 8 noch Art. 1 Abs. 4 DVO (EU) 2025/2592 deckeln die
-    „zusätzlichen Entgelte“ oberhalb des typischen Nutzungsvolumens (anders als Art. 5 Abs. 2 i. V. m.
-    Art. 8 Abs. 1 Roaming-VO) auf `0,19 EUR/Min` bzw. `0,06 EUR/SMS` — und auch innerhalb des
-    typischen Nutzungsvolumens greift bei inländischen Tarifen oberhalb von `0,19`/`0,06 EUR` kein
-    Deckel mehr!
+    2025** (**351 Tage** nach der Frist), wurde am **18. Dezember 2025** (**352 Tage** nach der
+    Frist) veröffentlicht und trat am **19. Dezember 2025** in Kraft (**352 Tage** vom `1. 1.` bis
+    einschließlich `18. 12. 2025` ohne anwendbare DVO). Während dieses Übergangszeitraums bestanden
+    die Preisobergrenzen des Art. 5a Abs. 1 fort; auslegungsbedürftig war die Reichweite der
+    freiwilligen Befreiung nach Art. 5a Abs. 8.
+  - Zugleich befreit Art. 5a Abs. 8 freiwillig teilnehmende Anbieter vorbehaltlich einer
+    regelkonformen Fair-Use-Regelung (DVO (EU) 2025/2592 Art. 1–3) von **Art. 5a Abs. 1**. Weder
+    Art. 5a Abs. 8 noch Art. 1 Abs. 4 DVO (EU) 2025/2592 legen eine bezifferte Euro-Obergrenze für
+    „zusätzliche Entgelte“ nach Überschreitung des typischen Nutzungsvolumens fest (anders als
+    Art. 5 Abs. 2 i. V. m. Art. 8 Abs. 1 Roaming-VO). Das Fehlen einer bezifferten Obergrenze trägt
+    jedoch für sich kein positives Gesamturteil über beliebige Aufschlagshöhen (Verbraucherrechte
+    nach ErwG 9 DVO / RL 2011/83/EU und NRB-Aufsicht nach Art. 1 Abs. 6 DVO bleiben offen).
 
 Modelliert:
 * **Art. 4 Abs. 1–4:** Vertrags- und Veröffentlichungstransparenz (einschl. der Asymmetrie zwischen
@@ -61,18 +65,23 @@ Modelliert:
   Leistung bei NRB-zertifizierter Messung (Abs. 4 samt Stichtagslesart `29. 11. 2015`).
 * **Art. 5, 5b, 6, 9:** Aufsichts- und Anordnungsbefugnisse der NRB (Art. 5 Abs. 1), Auskunftspflicht
   der Anbieter (Abs. 2), GEREK-Leitlinien bis `30. 8. 2016` (Abs. 3), Kommunikationsausschuss-Prüfverfahren
-  (Art. 5b), zweigeteilte Sanktions- und Meldepflichten (Art. 6 UAbs. 1: Art. 3–5 bis `30. 4. 2016`;
-  UAbs. 2: Art. 5a bis `15. 5. 2019`) sowie Überprüfungszyklus (Art. 9).
+  (Art. 5b Abs. 1–2 i. V. m. Art. 5 VO (EU) Nr. 182/2011), zweigeteilte Sanktions- und Meldepflichten
+  (Art. 6 UAbs. 1: Art. 3–5 bis `30. 4. 2016`; UAbs. 2: Art. 5a bis `15. 5. 2019`) sowie
+  Überprüfungszyklus (Art. 9).
 * **Art. 5a & DVO (EU) 2025/2592:** Endkundenpreisobergrenzen (`0,19 EUR/Min` Anrufe, `0,06 EUR/SMS`
   ohne MwSt. ab `15. 5. 2019`), ausdrückliche Alternativtarifwahl mit Verlusthinweis (Abs. 2),
-  2-Monats-Bestätigungsfrist bis `15. 7. 2019` (Abs. 3), kostenfreier Wechsel binnen `1` Arbeitstag
-  ohne Nebenbedingungen (Abs. 4), Nicht-Euro-Wechselkurs-Jahresanpassung (`15. 1.`/`15. 2.`/`15. 3.`
-  → `15. 5.`, Abs. 5), NRB-Tragfähigkeitsausnahme für jeweils `1` Jahr (Abs. 6), bedingte
-  Gleichpreispflicht ab `1. 1. 2029` (Abs. 7, bedingt durch Durchführungsrechtsakt bis `30. 6. 2028`),
-  freiwillige Gleichpreis-Befreiung ab `1. 1. 2025` (Abs. 8) inkl. DVO (EU) 2025/2592 (`80-%`-Warnung
-  nach Art. 3 Abs. 1, `5`-Arbeitstage-Betrugsmeldung nach Art. 2, GEREK-Benchmark-Übergang bis
-  `1. 1. 2027` nach Art. 4, Auslaufen `31. 12. 2028` nach Art. 5) sowie gemeinsames Auslaufen des
-  Art. 5a am `30. 6. 2032` (Art. 10 Abs. 5).
+  2-Monats-Bestätigungsfrist bis `15. 7. 2019` mit automatischem Tarifwechsel auf Abs. 1 bei
+  fehlender Bestätigung (Abs. 3), kostenfreier Wechsel binnen `1` Arbeitstag ohne Nebenbedingungen
+  (Abs. 4), Nicht-Euro-Wechselkurs-Jahresanpassung (`15. 1.`/`15. 2.`/`15. 3.` → `15. 5.`, Abs. 5),
+  NRB-Tragfähigkeitsausnahme für jeweils `1` Jahr (Abs. 6), bedingte Gleichpreispflicht ab
+  `1. 1. 2029` unter getrennter Prüfung von Gleichpreis, fortgeltendem Abs.-1-Deckel und künftigen
+  Schutzvorkehrungen (Abs. 7, Durchführungsrechtsakt bis `30. 6. 2028`), freiwillige
+  Gleichpreis-Befreiung ab `1. 1. 2025` (Abs. 8) inkl. DVO (EU) 2025/2592 (einheitliche FUP,
+  GEREK-Benchmark, getrennte Anruf- und SMS-Prüfung, Beschränkung auf betroffene Einheiten bis
+  Periodenende nach Art. 1 Abs. 2–5, Vertragsangaben und `80-%`-Warnung nach Art. 3 Abs. 1,
+  `5`-Arbeitstage-Betrugsmeldung nach Art. 2, GEREK-Benchmark-Übergang bis `1. 1. 2027` nach Art. 4,
+  Auslaufen `31. 12. 2028` nach Art. 5) sowie gemeinsames Auslaufen des Art. 5a am `30. 6. 2032`
+  (Art. 10 Abs. 5).
 
 Nicht modelliert:
 * Nationale Rechtsbehelfe nach Art. 4 Abs. 4 (z. B. Minderung oder Sonderkündigung nach § 57 Abs. 4
@@ -87,7 +96,7 @@ open EuLawLean
 
 /-! ## Wörtliche Zitate (`02015R2120-20240515`, `32024R1309` und `32025R2592`) -/
 
-def art4_1_a_d : Zitat := zitat "02015R2120-20240515" "Art. 4 Abs. 1 Buchst. a–d"
+def art4_1_einl : Zitat := zitat "02015R2120-20240515" "Art. 4 Abs. 1 UAbs. 1 Einl."
   "Die Anbieter von Internetzugangsdiensten stellen sicher, dass ein Vertrag, der Internetzugangsdienste umfasst, mindestens folgende Angaben enthält:"
 
 def art4_1_d : Zitat := zitat "02015R2120-20240515" "Art. 4 Abs. 1 Buchst. d"
@@ -141,6 +150,9 @@ def art5a_9 : Zitat := zitat "02015R2120-20240515" "Art. 5a Abs. 9"
 def art5b_1 : Zitat := zitat "02015R2120-20240515" "Art. 5b Abs. 1"
   "Zwecks Erfüllung ihrer Verpflichtungen nach Artikel 5a der vorliegenden Verordnung wird die Kommission von dem durch Artikel 118 Absatz 1 der Richtlinie (EU) 2018/1972 eingesetzten Kommunikationsausschuss unterstützt."
 
+def art5b_2 : Zitat := zitat "02015R2120-20240515" "Art. 5b Abs. 2"
+  "Wird auf diesen Artikel Bezug genommen, so gilt Artikel 5 der Verordnung (EU) Nr. 182/2011."
+
 def art6_uabs1 : Zitat := zitat "02015R2120-20240515" "Art. 6"
   "Die Mitgliedstaaten erlassen für Verstöße gegen die Artikel 3, 4 und 5 Vorschriften über Sanktionen und treffen alle zu deren Anwendung erforderlichen Maßnahmen. Die Sanktionen müssen wirksam, verhältnismäßig und abschreckend sein. Die Mitgliedstaaten teilen der Kommission diese Vorschriften und Maßnahmen bis zum 30. April 2016 mit und melden ihr spätere Änderungen unverzüglich."
 
@@ -155,6 +167,9 @@ def dvo2025_2592_art1_3_4 : Zitat := zitat "32025R2592" "Art. 1 Abs. 3–4"
 
 def dvo2025_2592_art1_4 : Zitat := zitat "32025R2592" "Art. 1 Abs. 4"
   "Weicht die Nutzung von intra-EU-Kommunikation durch einen Verbraucher in einem bestimmten Zeitraum von den Bedingungen für eine typischen Nutzung ab, so dürfen Anbieter nur bis zum Ende des festgelegten Zeitraums, in dem eine solche Abweichung eintritt, für die betreffenden Einheiten der intra-EU-Kommunikation zusätzliche Entgelte erheben."
+
+def dvo2025_2592_art1_5 : Zitat := zitat "32025R2592" "Art. 1 Abs. 5"
+  "Diese Regelung der angemessenen Nutzung gilt getrennt für Anrufe innerhalb der EU — sowohl Festnetz- als auch Mobilfunkanrufe — und für SMS-Nachrichten innerhalb der EU."
 
 def dvo2025_2592_art2 : Zitat := zitat "32025R2592" "Art. 2"
   "Stellt der Anbieter betrügerische Tätigkeiten fest und beschließt er, dass Maßnahmen erforderlich sind, um den mutmaßlichen Betrug rasch zu bekämpfen, so unterrichtet er die nationale Regulierungsbehörde oder eine andere zuständige Behörde so bald wie möglich, in jedem Fall aber innerhalb von fünf Arbeitstagen nach Erlass der Maßnahmen."
@@ -335,6 +350,43 @@ def art9BerichtFaelligImJahr (lesart : LesartArt9Pruefzyklus) (jahr : Nat) : Boo
   | .deEinmalig2019 => jahr == 2019
   | .enFrAlleVierJahre => jahr ≥ 2019 && (jahr - 2019) % 4 == 0
 
+/-- Ausschussverfahren nach Art. 5b Abs. 1–2 VO (EU) 2015/2120 i. V. m. Art. 5 VO (EU) Nr. 182/2011
+    (Prüfverfahren vor dem Kommunikationsausschuss nach Art. 118 Abs. 1 RL (EU) 2018/1972). -/
+inductive AusschussVerfahrenArt5b where
+  /-- Prüfverfahren gemäß Art. 5 VO (EU) Nr. 182/2011 (zwingend bei Bezugnahme auf Art. 5b,
+      insb. Durchführungsrechtsakte nach Art. 5a Abs. 7 und Abs. 8). -/
+  | pruefverfahrenArt5Vo182_2011
+  /-- Beratungsverfahren nach Art. 4 VO (EU) Nr. 182/2011 (genügt Art. 5b Abs. 2 nicht!). -/
+  | beratungsverfahrenArt4Vo182_2011
+deriving DecidableEq, Repr
+
+/-- Stellungnahme des Kommunikationsausschusses im Prüfverfahren nach Art. 5 VO (EU) Nr. 182/2011
+    (vgl. ErwG 13 DVO (EU) 2025/2592). -/
+inductive AusschussStellungnahmeArt5Vo182 where
+  | befuerwortend
+  | keineStellungnahmeInnerhalbFrist
+  | ablehnend
+deriving DecidableEq, Repr
+
+/-- Art. 5b Abs. 1–2 i. V. m. Art. 5 VO (EU) Nr. 182/2011: Darf die Kommission einen
+    Durchführungsrechtsakt nach Art. 5a Abs. 7 oder Abs. 8 im Prüfverfahren erlassen? -/
+def durchfuehrungsrechtsaktVerfahrenKonformArt5b
+    (gerekAngehoert : Bool)
+    (verfahren : AusschussVerfahrenArt5b)
+    (stellungnahme : AusschussStellungnahmeArt5Vo182) : Ergebnis :=
+  if !gerekAngehoert then .nein
+  else
+    match verfahren with
+    | .beratungsverfahrenArt4Vo182_2011 => .nein
+    | .pruefverfahrenArt5Vo182_2011 =>
+      match stellungnahme with
+      | .befuerwortend => .ja
+      | .keineStellungnahmeInnerhalbFrist =>
+        -- Art. 5 Abs. 4 UAbs. 1 VO (EU) Nr. 182/2011 (so bei DVO (EU) 2025/2592 ErwG 13):
+        -- ohne Sperrklausel darf die Kommission den Entwurf erlassen.
+        .ja
+      | .ablehnend => .nein
+
 /-! ## 3. Regulierte Intra-EU-Kommunikation (Art. 5a, Art. 5b, Art. 10 Abs. 5 & DVO (EU) 2025/2592) -/
 
 /-- Art. 5a Abs. 1: Endkunden-Höchstpreis (ohne MwSt.) für regulierte intra-EU-Anrufe in Cent
@@ -395,14 +447,17 @@ inductive IntraEuRegimePhase where
   /-- `15. 5. 2019`–`31. 12. 2024` (am `15. 5. 2024` nahtlos durch GIA Art. 17 verlängert):
       reine Preisdeckelphase (`0,19 EUR/Min`, `0,06 EUR/SMS`). -/
   | preisdeckelPhase2019Bis2024
-  /-- `1. 1. 2025`–`18. 12. 2025` (**352-Tage-Regelungsvakuum**): Art. 5a Abs. 8 bereits in Kraft,
-      Kommissionsfrist `31. 12. 2024` verstrichen, DVO (EU) 2025/2592 erst ab `19. 12. 2025` wirksam! -/
+  /-- `1. 1. 2025`–`18. 12. 2025` (**352 Tage ohne anwendbare DVO**, nach Erlass der DVO 2025/2592
+      am `17. 12. 2025` [351 Tage nach Frist `31. 12. 2024`] und Veröffentlichung am `18. 12. 2025`
+      [352 Tage nach Frist], Inkrafttreten am `19. 12. 2025`): Preisobergrenzen des Abs. 1 bestanden
+      fort; Reichweite der freiwilligen Befreiung nach Abs. 8 auslegungsbedürftig! -/
   | uebergangVakuumOhneDvo2025
   /-- `19. 12. 2025`–`31. 12. 2028`: Preisdeckel + freiwillige Gleichpreis-Befreiung unter der
       geltenden DVO (EU) 2025/2592. -/
   | uebergangFreiwilligMitDvo2025_2592
   /-- `1. 1. 2029`–`30. 6. 2032`: Bedingte verpflichtende Gleichpreispflicht nach Art. 5a Abs. 7
-      (sofern technischer Durchführungsrechtsakt bis `30. 6. 2028` erlassen). -/
+      (sofern technischer Durchführungsrechtsakt bis `30. 6. 2028` erlassen), bei fortbestehendem
+      Art. 5a Abs. 1 bis `30. 6. 2032`. -/
   | gleichpreisPhaseAb2029
   /-- Nach dem `30. Juni 2032`: Art. 5a ausgelaufen (Art. 10 Abs. 5, synchron zur Roaming-VO). -/
   | ausgelaufenNach2032
@@ -417,17 +472,83 @@ def intraEuPhaseAmDatum (datum : DatumZahl) : IntraEuRegimePhase :=
   else if datum ≤ stichtagArt5aAuslaufen then .gleichpreisPhaseAb2029
   else .ausgelaufenNach2032
 
-/-- Lesart zum **352-Tage-Regelungsvakuum (`1. 1. 2025` bis `18. 12. 2025`)** zwischen dem Start des
-    Art. 5a Abs. 8 (`1. 1. 2025`) und dem Inkrafttreten der DVO (EU) 2025/2592 (`19. 12. 2025`):
+/-- Lesart zum **352-Tage-Übergangszeitraum ohne anwendbare DVO (`1. 1. 2025` bis `18. 12. 2025`)**
+    (Erlass der DVO (EU) 2025/2592 am `17. 12. 2025`: 351 Tage nach Frist `31. 12. 2024`;
+    Veröffentlichung am `18. 12. 2025`: 352 Tage nach Frist; Inkrafttreten am `19. 12. 2025`):
+    Die Preisobergrenzen des Art. 5a Abs. 1 bestanden fort; auslegungsbedürftig ist die Reichweite
+    der freiwilligen Befreiung nach Art. 5a Abs. 8:
     * `.befreiungGesperrtOhneDvo`: Ohne den nach Art. 5a Abs. 8 Satz 3 vorgeschriebenen
       Durchführungsrechtsakt konnte sich ein Anbieter nicht rechtssicher von Art. 5a Abs. 1 befreien
       (Art. 5a Abs. 1 blieb zwingend).
     * `.freiwilligeGleichpreisOptionTrotzFehlenderDvo`: Art. 5a Abs. 8 Satz 1–2 verlieh die
-      Befreiung bereits ab `1. 1. 2025` unmittelbar bei Gleichpreisanwendung. -/
+      Befreiung bereits ab `1. 1. 2025` unmittelbar bei strikter Gleichpreisanwendung (`==`). -/
 inductive LesartArt5aAbs8Vakuum2025 where
   | befreiungGesperrtOhneDvo
   | freiwilligeGleichpreisOptionTrotzFehlenderDvo
 deriving DecidableEq, Repr
+
+/-- Art. 5a Abs. 7–8: Strikte Gleichpreisprüfung („keine unterschiedlichen Endkundenpreise“).
+    Unterschiedliche Preise — auch ein niedrigerer Intra-EU-Preis (z. B. 8 Cent vs. 9 Cent Inland)
+    — genügen der Gleichpreisregel NICHT (`false`)! -/
+def gleichpreisErfuelltArt5a (berechneterPreisCent inlaendischerPreisCent : Nat) : Bool :=
+  berechneterPreisCent == inlaendischerPreisCent
+
+/-- Art. 5a Abs. 3: Automatischer Tarifwechsel eines am `15. 5. 2019` bestehenden, die
+    Obergrenzen des Abs. 1 überschreitenden Alternativtarifs (Abs. 2) auf die regulierten Tarife
+    des Abs. 1, wenn der Verbraucher seine Entscheidung nicht innerhalb von zwei Monaten ab dem
+    `15. Mai 2019` (Fristende: Ablauf des `15. Juli 2019`, `20190715`) bestätigt oder sich
+    entsprechend geäußert hat. -/
+def automatischerTarifwechselAufAbs1Art5aAbs3
+    (datum : DatumZahl)
+    (dienstArt : IntraEuDienstArt)
+    (berechneterPreisCent : Nat)
+    (altTarifVor15Mai2019 : Bool)
+    (bestaetigungBis15Juli2019Erfolgt : Bool) : Bool :=
+  altTarifVor15Mai2019 &&
+  datum > stichtagArt5aBestaetigungEnde &&
+  berechneterPreisCent > art5aAbs1DeckelCent dienstArt &&
+  !bestaetigungBis15Juli2019Erfolgt
+
+/-- Sachverhalt zur Fair-Use-Regelung (FUP) nach DVO (EU) 2025/2592 Art. 1–3. -/
+structure FairUseLageDvo2025_2592 where
+  /-- Art. 1 Abs. 2 DVO: Einheitliche FUP-Bedingungen für alle Tarife des Anbieters im Mitgliedstaat
+      für mindestens einen Abrechnungszeitraum festgelegt. -/
+  einheitlichFuerAlleTarifeUndMindestlaufzeitArt1Abs2 : Bool
+  /-- Art. 1 Abs. 3 & Art. 4 DVO: Typische Nutzungsvolumina deutlich über dem GEREK-Benchmark
+      (bzw. EU-Durchschnitt) regelkonform festgelegt (`some false` → `.nein`, `none` → `.offen`). -/
+  volumenUeberGerekBenchmarkKonformArt1Abs3 : Option Bool
+  /-- Art. 1 Abs. 5 DVO: FUP gilt **getrennt** für Intra-EU-Anrufe (Festnetz + Mobilfunk) und
+      Intra-EU-SMS. Wurde das typische Nutzungsvolumen für **Anrufe** überschritten? -/
+  volumenUeberschrittenAnrufe : Bool
+  /-- Art. 1 Abs. 5 DVO: Wurde das typische Nutzungsvolumen für **SMS** überschritten? -/
+  volumenUeberschrittenSms : Bool
+  /-- Art. 1 Abs. 4 DVO: Beschränkung der zusätzlichen Entgelte auf die **betroffenen Einheiten**
+      und **nur bis zum Ende des festgelegten Zeitraums**? -/
+  nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 : Bool
+  /-- Art. 3 Abs. 1 Satz 1 DVO: FUP-Geschäftsbedingungen einschließlich möglicher Aufschläge nach
+      Art. 102 RL (EU) 2018/1972 im Verbrauchervertrag aufgenommen. -/
+  vertraglicheAngabeInklAufschlaegeArt3Abs1 : Bool
+  /-- Art. 3 Abs. 1 Satz 2 DVO: Unverzügliche Warnung bei Erreichen von `80 %` des Volumens einer
+      typischen Nutzung einschließlich Höhe der möglichen Aufschläge erfolgt. -/
+  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 : Bool
+  /-- Vertraglich vereinbarter und in der 80-%-Warnung mitgeteilter maximaler Aufschlag (in Cent
+      ohne MwSt.) über den Inlandspreis hinaus. -/
+  vertraglichVereinbarterAufschlagCent : Nat
+deriving DecidableEq, Repr
+
+/-- Art. 1 Abs. 5 DVO (EU) 2025/2592: Getrennte Prüfung der Volumenüberschreitung für Anrufe vs. SMS. -/
+def fupUeberschrittenFuerDienstArt (f : FairUseLageDvo2025_2592) : IntraEuDienstArt → Bool
+  | .anrufProMinute => f.volumenUeberschrittenAnrufe
+  | .smsNachricht => f.volumenUeberschrittenSms
+
+/-- Art. 1 Abs. 2–3 und Art. 3 Abs. 1 Satz 1 DVO (EU) 2025/2592: Sind die Grundvoraussetzungen
+    einer wirksamen Fair-Use-Regelung erfüllt? -/
+def fupGrundKonformDvo2025_2592 (f : FairUseLageDvo2025_2592) : Ergebnis :=
+  if !f.einheitlichFuerAlleTarifeUndMindestlaufzeitArt1Abs2 ||
+     !f.vertraglicheAngabeInklAufschlaegeArt3Abs1 then
+    .nein
+  else
+    vonOption f.volumenUeberGerekBenchmarkKonformArt1Abs3
 
 /-- Sachverhalt zur Prüfung eines Endkundenpreises für Intra-EU-Kommunikation nach Art. 5a und
     DVO (EU) 2025/2592. -/
@@ -440,11 +561,17 @@ structure IntraEuPreisLageArt5a where
   /-- Geltender inländischer Endkundenpreis (ohne MwSt.) je Minute bzw. SMS in Cent. -/
   inlaendischerPreisCentOhneMwst : Nat
   /-- Art. 5a Abs. 2–3: Hat der Verbraucher ausdrücklich einen alternativen internationalen Tarif
-      gewählt (bzw. binnen 2 Monaten ab `15. 5. 2019` bestätigt)? -/
+      gewählt? -/
   ausdruecklicherAlternativTarifGewaehltArt5aAbs2 : Bool
   /-- Art. 5a Abs. 2 Satz 2: Wurde der Verbraucher vor der Wahl über die Art der verlorenen
       Vorteile unterrichtet? -/
   vorherUeberVerlustVorteileInformiert : Bool
+  /-- Art. 5a Abs. 3: Handelt es sich um einen bereits vor/am `15. 5. 2019` bestehenden
+      Alternativtarif, für den die 2-Monats-Bestätigungsfrist bis `15. 7. 2019` gilt? -/
+  altTarifVor15Mai2019 : Bool := false
+  /-- Art. 5a Abs. 3: Hat der Verbraucher seine Entscheidung für den Alt-Alternativtarif binnen
+      2 Monaten ab dem `15. 5. 2019` (bis `15. 7. 2019`) bestätigt oder sich entsprechend geäußert? -/
+  bestaetigungBis15Juli2019ErfolgtArt5aAbs3 : Bool := true
   /-- Art. 5a Abs. 6: Besteht eine gültige (1-jährige, erneuerbare) NRB-Ausnahmegenehmigung? -/
   nrbTragfaehigkeitsAusnahmeAktiv : Bool
   /-- Von der NRB nach Art. 5a Abs. 6 UAbs. 3 festgesetztes maximales Preisniveau in Cent. -/
@@ -452,48 +579,106 @@ structure IntraEuPreisLageArt5a where
   /-- Art. 5a Abs. 8: Hat der Anbieter freiwillig beschlossen, für inländische und
       Intra-EU-Kommunikation keine unterschiedlichen Endkundenpreise anzuwenden? -/
   anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 : Bool
-  /-- DVO (EU) 2025/2592 Art. 1 Abs. 4: Hat der Verbraucher im Abrechnungszeitraum das Volumen
-      einer typischen Nutzung (Fair Use Policy) überschritten? -/
-  fupVolumenUeberschrittenDvo2025_2592 : Bool
-  /-- DVO (EU) 2025/2592 Art. 3 Abs. 1: Wurde die FUP inkl. Aufschlägen wirksam vertraglich
-      vereinbart und bei `80 %` gewarnt? -/
-  fupVertraglichUnd80ProzentWarnungErfuellt : Bool
+  /-- DVO (EU) 2025/2592 Art. 1–3: Konkrete Ausgestaltung und Einhaltung der Fair-Use-Regelung. -/
+  fupLageDvo2025_2592 : FairUseLageDvo2025_2592
   /-- Art. 5a Abs. 7 Satz 1–2: Wurde der Durchführungsrechtsakt über technische Schutzvorkehrungen
       (Frist `30. 6. 2028`) rechtzeitig erlassen? -/
   durchfuehrungsrechtsaktArt5aAbs7Erlassen : Bool
+  /-- Art. 5a Abs. 7 Satz 1: Erfüllt der Tarif bzw. die Anwendung die künftigen technischen
+      Schutzvorkehrungen (Nachhaltigkeit, angemessene Nutzung, Betrugsbekämpfung) des noch zu
+      erlassenden Durchführungsrechtsakts (`none` solange noch nicht erlassen/geprüft → `.offen`)? -/
+  schutzvorkehrungenArt5aAbs7Konform : Option Bool := none
 deriving DecidableEq, Repr
+
+/-- Getrennte Teilprüfung des **2029-Zweigs (Art. 5a Abs. 7)**:
+    Abs. 7 enthält im Wortlaut **keine** ausdrückliche Befreiung von Art. 5a Abs. 1 (anders als
+    Abs. 8 für die freiwillige Übergangsoption). Deshalb werden Gleichpreis (`==`), fortgeltender
+    Abs.-1-Deckel (für regulierte intra-EU-Kommunikation nach Art. 2 Nr. 3) und die künftigen
+    Schutzvorkehrungen des noch zu erlassenden Durchführungsrechtsakts (Frist `30. 6. 2028`)
+    strikt getrennt ausgewiesen und verknüpft! -/
+structure PruefungArt5aAbs7Ab2029 where
+  dvo2028Erlassen : Bool
+  gleichpreisArt5aAbs7 : Ergebnis
+  fortgeltenderDeckelArt5aAbs1 : Ergebnis
+  schutzvorkehrungenDvo2028 : Ergebnis
+  gesamtergebnis : Ergebnis
+deriving DecidableEq, Repr
+
+/-- Hilfsprüfung des fortgeltenden Art. 5a Abs. 1–6 (einschließlich automatischem Tarifwechsel
+    nach Art. 5a Abs. 3 bei fehlender Bestätigung nach dem `15. 7. 2019`). -/
+def pruefeArt5aAbs1Bis6Deckel (l : IntraEuPreisLageArt5a) : Ergebnis :=
+  if !istRegulierteIntraEuKommunikationArt2Nr3 l.verbindung then
+    -- Art. 2 Nr. 3 erfasst nur ganz oder teilweise nutzungsabhängig abgerechnete Dienste!
+    .offen
+  else if l.ausdruecklicherAlternativTarifGewaehltArt5aAbs2 then
+    if automatischerTarifwechselAufAbs1Art5aAbs3 l.datum l.dienstArt
+         l.berechneterPreisCentOhneMwst l.altTarifVor15Mai2019
+         l.bestaetigungBis15Juli2019ErfolgtArt5aAbs3 then
+      -- Art. 5a Abs. 3: Automatischer Wechsel auf den Abs.-1-Tarif mangels Bestätigung bis 15. 7. 2019!
+      vonBool (l.berechneterPreisCentOhneMwst ≤ art5aAbs1DeckelCent l.dienstArt)
+    else
+      vonBool l.vorherUeberVerlustVorteileInformiert
+  else if l.nrbTragfaehigkeitsAusnahmeAktiv then
+    vonBool (l.berechneterPreisCentOhneMwst ≤ l.nrbGenehmigterHoechstpreisCent)
+  else
+    vonBool (l.berechneterPreisCentOhneMwst ≤ art5aAbs1DeckelCent l.dienstArt)
+
+/-- Getrennte Prüfung der drei Prüfungsstränge ab dem `1. 1. 2029` (Art. 5a Abs. 7 i. V. m. Abs. 1):
+    1. Gleichpreis (`berechneterPreis == inlaendischerPreis`, gilt für alle Intra-EU-Kommunikation
+       nach Art. 2 Nr. 7 einschl. Pauschaltarife);
+    2. Fortgeltender Deckel des Art. 5a Abs. 1 (da Abs. 7 keine ausdrückliche Befreiung von Abs. 1
+       enthält; für reine Pauschaltarife außerhalb von Art. 2 Nr. 3 greift Abs. 1 nicht → `.ja`);
+    3. Künftige Schutzvorkehrungen des bis `30. 6. 2028` zu erlassenden Durchführungsrechtsakts
+       (`none` → ehrlich `.offen`). -/
+def pruefeArt5aAbs7Ab2029 (l : IntraEuPreisLageArt5a) : PruefungArt5aAbs7Ab2029 :=
+  if !l.durchfuehrungsrechtsaktArt5aAbs7Erlassen then
+    let deckel := pruefeArt5aAbs1Bis6Deckel l
+    { dvo2028Erlassen := false
+      gleichpreisArt5aAbs7 := .offen
+      fortgeltenderDeckelArt5aAbs1 := deckel
+      schutzvorkehrungenDvo2028 := .offen
+      gesamtergebnis := deckel }
+  else
+    let gleichpreis :=
+      vonBool (gleichpreisErfuelltArt5a l.berechneterPreisCentOhneMwst l.inlaendischerPreisCentOhneMwst)
+    let abs1Deckel :=
+      if istRegulierteIntraEuKommunikationArt2Nr3 l.verbindung then
+        pruefeArt5aAbs1Bis6Deckel l
+      else
+        .ja
+    let schutz := vonOption l.schutzvorkehrungenArt5aAbs7Konform
+    { dvo2028Erlassen := true
+      gleichpreisArt5aAbs7 := gleichpreis
+      fortgeltenderDeckelArt5aAbs1 := abs1Deckel
+      schutzvorkehrungenDvo2028 := schutz
+      gesamtergebnis := ergebnisUnd gleichpreis (ergebnisUnd abs1Deckel schutz) }
 
 /-- Art. 5a Abs. 1–8 i. V. m. Art. 10 Abs. 5 und DVO (EU) 2025/2592: Ist der berechnete
     Endkundenpreis (ohne MwSt.) für die Intra-EU-Kommunikation unionsrechtlich zulässig?
     * Außerhalb der Geltungsdauer (`< 20190515` oder `> 20320630`) oder außerhalb der
       `Intra-EU-Kommunikation` (z. B. Geschäftskunden, OTT/nummernunabhängig, Inlandsanruf): Art. 5a
       greift nicht (`.offen`).
-    * Reine Pauschaltarife/Bundles (`ganzOderTeilweiseNutzungsbasiert = false`): fallen in der
-      Preisdeckelphase aus Art. 2 Nr. 3 / Art. 5a Abs. 1 heraus (`.offen` — nicht gedeckelt!),
-      werden aber ab `1. 1. 2029` (bei Erlass des Durchführungsrechtsakts nach Abs. 7) über Art. 2
-      Nr. 7 von der Gleichpreispflicht erfasst!
-    * **Wesentlicher Befund zu Art. 5a Abs. 8 + DVO (EU) 2025/2592:** Freiwillig teilnehmende
-      Anbieter sind **von Art. 5a Abs. 1 ausgenommen** (`0,19`/`0,06`-EUR-Deckel entfällt!).
-      Innerhalb der FUP schulden sie den inländischen Preis (auch wenn dieser über `19`/`6` Cent
-      liegt!); bei Überschreiten des FUP-Volumens erlaubt Art. 1 Abs. 4 DVO (EU) 2025/2592
-      „zusätzliche Entgelte“ bis zum Periodenende **ohne gesetzliche Euro-Obergrenze**, sofern die
-      Transparenz- und 80-%-Warnpflicht des Art. 3 Abs. 1 DVO (EU) 2025/2592 erfüllt ist! -/
+    * Strikte Gleichpreisprüfung (`==`) in allen Gleichpreiszweigen: unterschiedliche Preise
+      (z. B. 9 Cent Inland vs. 8 Cent intra-EU) verstoßen gegen Art. 5a Abs. 7–8 (`.nein`).
+    * **Art. 5a Abs. 8 + DVO (EU) 2025/2592:**
+      - Innerhalb des Volumens: erfordert wirksame, regelkonforme FUP (`fupGrundKonformDvo2025_2592`,
+        Art. 1 Abs. 2–3 & Art. 3 Abs. 1 Satz 1 DVO) **und** exakte Preisgleichheit (`==`).
+      - Bei Überschreitung des dienstspezifischen Volumens (Anrufe vs. SMS getrennt nach Art. 1
+        Abs. 5 DVO): zusätzliche Entgelte sind nur bis Periodenende für die betroffenen Einheiten
+        (Art. 1 Abs. 4), nach vertraglicher Vereinbarung und unverzüglicher 80-%-Warnung (Art. 3
+        Abs. 1) sowie im Rahmen des vertraglich vereinbarten Aufschlags zulässig; selbst dann trägt
+        das Fehlen einer bezifferten Euro-Obergrenze in der DVO für sich kein positives Urteil
+        `.ja` über einen beliebigen Gesamtpreis (ehrlich `.offen` hinsichtlich allgemeiner
+        Verbraucherschutz- und Aufsichtsgrenzen nach ErwG 9 / Art. 1 Abs. 6 DVO!).
+    * **Art. 5a Abs. 7 (ab `1. 1. 2029`):** Getrennte Prüfung von Gleichpreis, fortgeltendem
+      Abs.-1-Deckel und künftigen Schutzvorkehrungen via `pruefeArt5aAbs7Ab2029`. -/
 def intraEuPreisZulaessigArt5a
     (lesartVakuum : LesartArt5aAbs8Vakuum2025)
     (l : IntraEuPreisLageArt5a) : Ergebnis :=
   if !istIntraEuKommunikationArt2Nr7 l.verbindung then
     .offen
   else
-    let pruefeAbs1Deckel : Ergebnis :=
-      if !istRegulierteIntraEuKommunikationArt2Nr3 l.verbindung then
-        -- Art. 2 Nr. 3 erfasst nur ganz oder teilweise nutzungsabhängig abgerechnete Dienste!
-        .offen
-      else if l.ausdruecklicherAlternativTarifGewaehltArt5aAbs2 then
-        vonBool l.vorherUeberVerlustVorteileInformiert
-      else if l.nrbTragfaehigkeitsAusnahmeAktiv then
-        vonBool (l.berechneterPreisCentOhneMwst ≤ l.nrbGenehmigterHoechstpreisCent)
-      else
-        vonBool (l.berechneterPreisCentOhneMwst ≤ art5aAbs1DeckelCent l.dienstArt)
+    let pruefeAbs1Deckel := pruefeArt5aAbs1Bis6Deckel l
     match intraEuPhaseAmDatum l.datum with
     | .vorGeltung | .ausgelaufenNach2032 => .offen
     | .preisdeckelPhase2019Bis2024 => pruefeAbs1Deckel
@@ -504,26 +689,39 @@ def intraEuPreisZulaessigArt5a
         match lesartVakuum with
         | .befreiungGesperrtOhneDvo => pruefeAbs1Deckel
         | .freiwilligeGleichpreisOptionTrotzFehlenderDvo =>
-          vonBool (l.berechneterPreisCentOhneMwst ≤ l.inlaendischerPreisCentOhneMwst)
+          vonBool (gleichpreisErfuelltArt5a l.berechneterPreisCentOhneMwst l.inlaendischerPreisCentOhneMwst)
     | .uebergangFreiwilligMitDvo2025_2592 =>
       if !l.anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 then
         pruefeAbs1Deckel
-      else if !l.fupVolumenUeberschrittenDvo2025_2592 then
-        -- Befreiung von Art. 5a Abs. 1: Gleichpreis zum Inlandstarif (auch bei Inlandspreis > 19/6 Cent!).
-        vonBool (l.berechneterPreisCentOhneMwst ≤ l.inlaendischerPreisCentOhneMwst)
       else
-        -- Überschreitung des FUP-Volumens nach Art. 1 Abs. 4 DVO (EU) 2025/2592:
-        -- Keine unionsrechtliche Preisobergrenze auf zusätzliche Entgelte, sofern Art. 3 Abs. 1 erfüllt!
-        vonBool l.fupVertraglichUnd80ProzentWarnungErfuellt
+        let f := l.fupLageDvo2025_2592
+        let fupKonform := fupGrundKonformDvo2025_2592 f
+        if !fupUeberschrittenFuerDienstArt f l.dienstArt then
+          -- Innerhalb des dienstspezifischen FUP-Volumens: erfordert regelkonforme FUP und
+          -- strikte Gleichpreisanwendung (`==`)!
+          ergebnisUnd fupKonform
+            (vonBool (gleichpreisErfuelltArt5a l.berechneterPreisCentOhneMwst l.inlaendischerPreisCentOhneMwst))
+        else if l.berechneterPreisCentOhneMwst < l.inlaendischerPreisCentOhneMwst then
+          -- Unterschiedlicher Preis unterhalb des Inlandspreises: kein „zusätzliches Entgelt“
+          -- nach Art. 1 Abs. 4 DVO, verstößt gegen die Gleichpreisregel.
+          .nein
+        else if l.berechneterPreisCentOhneMwst == l.inlaendischerPreisCentOhneMwst then
+          -- Kein Aufschlag trotz FUP-Überschreitung: zulässig sofern FUP-Grundbedingungen erfüllt.
+          fupKonform
+        else
+          -- Zusätzliches Entgelt nach FUP-Überschreitung (Art. 1 Abs. 4–5, Art. 3 Abs. 1 DVO):
+          if !f.nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 ||
+             !f.warnungBei80ProzentMitAufschlagshoeheArt3Abs1 ||
+             l.berechneterPreisCentOhneMwst >
+               l.inlaendischerPreisCentOhneMwst + f.vertraglichVereinbarterAufschlagCent then
+            .nein
+          else
+            -- DVO (EU) 2025/2592 enthält keine bezifferte Euro-Obergrenze für zusätzliche Entgelte;
+            -- das Fehlen einer bezifferten Obergrenze trägt jedoch für sich kein positives
+            -- Gesamturteil `.ja` über die Preishöhe (ErwG 9 / Art. 1 Abs. 6 DVO bleiben `.offen`).
+            ergebnisUnd fupKonform .offen
     | .gleichpreisPhaseAb2029 =>
-      if l.durchfuehrungsrechtsaktArt5aAbs7Erlassen then
-        -- Verpflichtende Gleichpreisregel ab 1. 1. 2029 (gilt für alle Intra-EU-Kommunikation i. S. d.
-        -- Art. 2 Nr. 7, auch reine Pauschaltarife; vorbehaltlich künftiger DVO-Schutzvorkehrungen).
-        vonBool (l.berechneterPreisCentOhneMwst ≤ l.inlaendischerPreisCentOhneMwst)
-      else
-        -- Durchführungsrechtsakt nach Abs. 7 nicht erlassen → Gleichpreispflicht tritt nicht ein,
-        -- Rückfall auf Art. 5a Abs. 1 bis zum 30. 6. 2032!
-        pruefeAbs1Deckel
+      (pruefeArt5aAbs7Ab2029 l).gesamtergebnis
 
 /-- Art. 5a Abs. 4: Erfüllt der Anbieter das kostenfreie Tarifwechselrecht binnen `1` Arbeitstag
     ohne Nebenbedingungen? -/
@@ -655,6 +853,17 @@ def musterIntraEuAnrufDeNachFr : KommunikationsVerbindungArt2 where
   zielImNationalenNummerierungsplan := true
   ganzOderTeilweiseNutzungsbasiert := true
 
+/-- Regelkonforme Muster-Fair-Use-Regelung nach DVO (EU) 2025/2592 Art. 1–3. -/
+def musterFairUseKonformDvo2025_2592 : FairUseLageDvo2025_2592 where
+  einheitlichFuerAlleTarifeUndMindestlaufzeitArt1Abs2 := true
+  volumenUeberGerekBenchmarkKonformArt1Abs3 := some true
+  volumenUeberschrittenAnrufe := false
+  volumenUeberschrittenSms := false
+  nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 := true
+  vertraglicheAngabeInklAufschlaegeArt3Abs1 := true
+  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := true
+  vertraglichVereinbarterAufschlagCent := 91
+
 def musterIntraEuPreisBasis : IntraEuPreisLageArt5a where
   datum := 20260601
   verbindung := musterIntraEuAnrufDeNachFr
@@ -663,12 +872,14 @@ def musterIntraEuPreisBasis : IntraEuPreisLageArt5a where
   inlaendischerPreisCentOhneMwst := 9
   ausdruecklicherAlternativTarifGewaehltArt5aAbs2 := false
   vorherUeberVerlustVorteileInformiert := false
+  altTarifVor15Mai2019 := false
+  bestaetigungBis15Juli2019ErfolgtArt5aAbs3 := true
   nrbTragfaehigkeitsAusnahmeAktiv := false
   nrbGenehmigterHoechstpreisCent := 0
   anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := false
-  fupVolumenUeberschrittenDvo2025_2592 := false
-  fupVertraglichUnd80ProzentWarnungErfuellt := true
+  fupLageDvo2025_2592 := musterFairUseKonformDvo2025_2592
   durchfuehrungsrechtsaktArt5aAbs7Erlassen := true
+  schutzvorkehrungenArt5aAbs7Konform := none
 
 /-- Exakte Preisdeckel-Grenzen nach Art. 5a Abs. 1 (`19` vs. `20` Cent/Min; `6` vs. `7` Cent/SMS). -/
 theorem art5a_1_anruf_grenze_19_vs_20 :
@@ -684,24 +895,115 @@ theorem art5a_1_sms_grenze_6_vs_7 :
       { musterIntraEuPreisBasis with dienstArt := .smsNachricht, berechneterPreisCentOhneMwst := 7 } = .nein :=
   ⟨rfl, rfl⟩
 
-/-- **Befund 1 zu Art. 5a Abs. 8 + DVO (EU) 2025/2592 — Ungedeckelte Aufschläge nach
-    FUP-Überschreitung:** Optiert ein Anbieter freiwillig in die Gleichpreis-Befreiung des Art. 5a
-    Abs. 8, ist er von den `0,19`/`0,06`-EUR-Obergrenzen des Abs. 1 befreit; bei Überschreitung
-    des FUP-Volumens erlaubt Art. 1 Abs. 4 DVO (EU) 2025/2592 sogar `100 Cent/Min` (`1,00 EUR/Min`),
-    sofern die vertragliche Transparenz- und 80-%-Warnpflicht des Art. 3 Abs. 1 erfüllt ist! -/
-theorem art5a_8_dvo2025_2592_ungedeckelter_fup_aufschlag :
+/-- **Gleichpreisprüfung (Art. 5a Abs. 7–8):** Unterschiedliche Preise — auch ein niedrigerer
+    Intra-EU-Preis (`8` Cent vs. `9` Cent Inland) — werden in **allen drei** Gleichpreiszweigen
+    abgelehnt (`.nein`)! -/
+theorem art5a_7_8_unterschiedliche_preise_stets_nein :
+    intraEuPreisZulaessigArt5a .freiwilligeGleichpreisOptionTrotzFehlenderDvo
+      { musterIntraEuPreisBasis with
+        datum := 20250701
+        berechneterPreisCentOhneMwst := 8
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 8
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20290101
+        berechneterPreisCentOhneMwst := 8
+        inlaendischerPreisCentOhneMwst := 9
+        durchfuehrungsrechtsaktArt5aAbs7Erlassen := true
+        schutzvorkehrungenArt5aAbs7Konform := some true } = .nein :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **Fair-Use-Prüfung (DVO (EU) 2025/2592 Art. 1–3):**
+    * Innerhalb des Volumens bei `29/29` Cent: Ist die FUP nicht regelkonform (`some false`), ergibt
+      sich `.nein` (nicht `.ja`!).
+    * Getrennte Prüfung von Anrufen vs. SMS (Art. 1 Abs. 5): Eine Volumenüberschreitung bei Anrufen
+      berechtigt **nicht** zu einem Aufschlag auf SMS (`.nein`).
+    * Nach Überschreitung (Art. 1 Abs. 4, Art. 3 Abs. 1):
+      - `0` Cent bei `9` Cent Inland → `.nein` (unterschiedlicher Preis unterhalb Inlandspreis);
+      - `1.000.000` Cent bei vereinbartem Aufschlag von `91` Cent → `.nein`;
+      - `1.000.000` Cent selbst bei hypothetischer Vereinbarung oder `100` Cent bei `91` Cent
+        vereinbartem Aufschlag → ehrlich `.offen` (keine bezifferte Obergrenze in DVO 2025/2592,
+        aber auch kein blindes `.ja` ohne Prüfung allgemeiner Verbraucherschutz- und Aufsichtsgrenzen);
+      - fehlende Beschränkung auf betroffene Einheiten / Periodenende oder fehlende 80-%-Warnung → `.nein`. -/
+theorem art5a_8_dvo2025_2592_fup_voraussetzungen_und_gegenproben :
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberGerekBenchmarkKonformArt1Abs3 := some false } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        dienstArt := .smsNachricht
+        berechneterPreisCentOhneMwst := 20
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            volumenUeberschrittenSms := false } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 0
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with volumenUeberschrittenAnrufe := true } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 1000000
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with volumenUeberschrittenAnrufe := true } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 1000000
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            vertraglichVereinbarterAufschlagCent := 999991 } } = .offen ∧
     intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
       { musterIntraEuPreisBasis with
         datum := 20260601
         berechneterPreisCentOhneMwst := 100
+        inlaendischerPreisCentOhneMwst := 9
         anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
-        fupVolumenUeberschrittenDvo2025_2592 := true
-        fupVertraglichUnd80ProzentWarnungErfuellt := true } = .ja := rfl
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 := false } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 100
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with volumenUeberschrittenAnrufe := true } } = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Befund 2 zu Art. 5a Abs. 8 — Inländischer Einheitstarif oberhalb von `0,19 EUR/Min`:**
+/-- **Inländischer Einheitstarif oberhalb von `0,19 EUR/Min` unter Art. 5a Abs. 8:**
     Liegt der inländische Tarif eines Prepaid-Kunden bei `29 Cent/Min`, darf ein Anbieter mit
-    freiwilliger Gleichpreis-Option nach Art. 5a Abs. 8 selbst **innerhalb** der FUP `29 Cent/Min`
-    verlangen (Befreiung von Abs. 1!), während er ohne Abs.-8-Option auf `19 Cent/Min` gedeckelt wäre! -/
+    freiwilliger Gleichpreis-Option nach Art. 5a Abs. 8 und regelkonformer FUP innerhalb des
+    FUP-Volumens `29 Cent/Min` verlangen (Befreiung von Abs. 1!), während er ohne Abs.-8-Option auf
+    `19 Cent/Min` gedeckelt wäre. -/
 theorem art5a_8_hoher_inlandstarif_ueber_19_cent_zulaessig :
     intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
       { musterIntraEuPreisBasis with
@@ -714,14 +1016,14 @@ theorem art5a_8_hoher_inlandstarif_ueber_19_cent_zulaessig :
         datum := 20260601
         berechneterPreisCentOhneMwst := 29
         inlaendischerPreisCentOhneMwst := 29
-        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
-        fupVolumenUeberschrittenDvo2025_2592 := false } = .ja :=
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true } = .ja :=
   ⟨rfl, rfl⟩
 
-/-- **Befund 3 zu Art. 5a Abs. 8 — 352-Tage-Regelungsvakuum `20250101`–`20251218`:**
-    Am `1. Juli 2025` (nach Ablauf der Kommissionsfrist `31. 12. 2024`, vor Inkrafttreten der
-    DVO (EU) 2025/2592 am `19. 12. 2025`) hängt die Wirksamkeit der freiwilligen Befreiung von der
-    Vakuum-Lesart ab! -/
+/-- **352-Tage-Übergangszeitraum ohne anwendbare DVO (`1. 1. 2025`–`18. 12. 2025`, Erlass der DVO
+    am `17. 12. 2025` = 351 Tage nach Frist `31. 12. 2024`, Veröffentlichung am `18. 12. 2025` =
+    352 Tage nach Frist):**
+    Am `1. Juli 2025` bestehen die Preisobergrenzen des Art. 5a Abs. 1 fort; die Reichweite der
+    freiwilligen Befreiung nach Art. 5a Abs. 8 hängt von der Lesart ab! -/
 theorem art5a_8_vakuum_2025_divergenz :
     intraEuPhaseAmDatum 20250701 = .uebergangVakuumOhneDvo2025 ∧
     intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
@@ -738,11 +1040,15 @@ theorem art5a_8_vakuum_2025_divergenz :
         anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true } = .ja :=
   ⟨rfl, rfl, rfl⟩
 
-/-- **Befund 4 zu Art. 5a Abs. 7 — Bedingte Gleichpreispflicht ab `1. 1. 2029`:**
-    Wird der technische Durchführungsrechtsakt (Frist `30. 6. 2028`) erlassen, sind `19 Cent/Min`
-    bei einem Inlandspreis von `9 Cent/Min` ab `1. 1. 2029` unzulässig (`.nein`); bleibt der
-    Durchführungsrechtsakt aus, greift Abs. 7 nicht und `19 Cent/Min` bleiben unter Abs. 1 zulässig! -/
-theorem art5a_7_2029_bedingt_durch_dvo :
+/-- **Art. 5a Abs. 7 (2029-Zweig) — Getrennte Prüfung von Gleichpreis, fortgeltendem Abs.-1-Deckel
+    und künftigen Schutzvorkehrungen:**
+    * Bei `19/9` Cent ab `1. 1. 2029` mit Durchführungsrechtsakt: `.nein` (ungleiche Preise),
+      ohne Durchführungsrechtsakt: Rückfall auf Abs. 1 (`.ja`).
+    * Bei `29/29` Cent ab `1. 1. 2029` ohne NRB-Ausnahme oder Alternativtarif: **`.nein`** (nicht
+      `.ja`!), weil Abs. 7 keine ausdrückliche Befreiung von Abs. 1 enthält!
+    * Bei `9/9` Cent ab `1. 1. 2029` mit Durchführungsrechtsakt und noch ungeprüften künftigen
+      Schutzvorkehrungen (`none`): ehrlich `.offen`; bei geprüften Schutzvorkehrungen (`some true`): `.ja`. -/
+theorem art5a_7_2029_bedingt_und_abs1_deckel_getrennt :
     intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
       { musterIntraEuPreisBasis with
         datum := 20290101
@@ -754,8 +1060,68 @@ theorem art5a_7_2029_bedingt_durch_dvo :
         datum := 20290101
         berechneterPreisCentOhneMwst := 19
         inlaendischerPreisCentOhneMwst := 9
-        durchfuehrungsrechtsaktArt5aAbs7Erlassen := false } = .ja :=
-  ⟨rfl, rfl⟩
+        durchfuehrungsrechtsaktArt5aAbs7Erlassen := false } = .ja ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20290101
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := false
+        nrbTragfaehigkeitsAusnahmeAktiv := false
+        durchfuehrungsrechtsaktArt5aAbs7Erlassen := true
+        schutzvorkehrungenArt5aAbs7Konform := some true } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20290101
+        berechneterPreisCentOhneMwst := 9
+        inlaendischerPreisCentOhneMwst := 9
+        durchfuehrungsrechtsaktArt5aAbs7Erlassen := true
+        schutzvorkehrungenArt5aAbs7Konform := none } = .offen ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20290101
+        berechneterPreisCentOhneMwst := 9
+        inlaendischerPreisCentOhneMwst := 9
+        durchfuehrungsrechtsaktArt5aAbs7Erlassen := true
+        schutzvorkehrungenArt5aAbs7Konform := some true } = .ja :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Art. 5a Abs. 3 (Automatischer Tarifwechsel bei fehlender Bestätigung nach dem `15. 7. 2019`):**
+    Überschreitet ein am `15. 5. 2019` bestehender Alternativtarif die Abs.-1-Obergrenzen (`25` Cent/Min)
+    und bestätigt der Verbraucher diesen nicht binnen zwei Monaten bis zum `15. 7. 2019`, tritt ab
+    Ablauf der Frist (`16. 7. 2019`) automatisch der Abs.-1-Tarif ein (`25` Cent → `.nein`); bei
+    fristgerechter Bestätigung bleibt der Alternativtarif zulässig (`.ja`). -/
+theorem art5a_3_automatischer_tarifwechsel_nach_15_juli_2019 :
+    automatischerTarifwechselAufAbs1Art5aAbs3 20190715 .anrufProMinute 25 true false = false ∧
+    automatischerTarifwechselAufAbs1Art5aAbs3 20190716 .anrufProMinute 25 true false = true ∧
+    automatischerTarifwechselAufAbs1Art5aAbs3 20190716 .anrufProMinute 25 true true = false ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20190716
+        berechneterPreisCentOhneMwst := 25
+        ausdruecklicherAlternativTarifGewaehltArt5aAbs2 := true
+        vorherUeberVerlustVorteileInformiert := true
+        altTarifVor15Mai2019 := true
+        bestaetigungBis15Juli2019ErfolgtArt5aAbs3 := false } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20190716
+        berechneterPreisCentOhneMwst := 25
+        ausdruecklicherAlternativTarifGewaehltArt5aAbs2 := true
+        vorherUeberVerlustVorteileInformiert := true
+        altTarifVor15Mai2019 := true
+        bestaetigungBis15Juli2019ErfolgtArt5aAbs3 := true } = .ja :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Art. 5b Abs. 1–2 i. V. m. Art. 5 VO (EU) Nr. 182/2011:** Durchführungsrechtsakte nach Art. 5a
+    erfordern GEREK-Anhörung und das Prüfverfahren nach Art. 5 VO (EU) Nr. 182/2011 (Beratungsverfahren
+    genügt nicht; fehlende Stellungnahme erlaubt Erlass wie in ErwG 13 DVO (EU) 2025/2592). -/
+theorem art5b_2_pruefverfahren_vo182_2011 :
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .befuerwortend = .ja ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .keineStellungnahmeInnerhalbFrist = .ja ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .ablehnend = .nein ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .beratungsverfahrenArt4Vo182_2011 .befuerwortend = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- **Grenzfälle zu Art. 5a Abs. 4 (1-Arbeitstag-Wechsel), Art. 3 Abs. 1 DVO (EU) 2025/2592 (80 %)
     und Art. 2 DVO (EU) 2025/2592 (5 Arbeitstage):** -/

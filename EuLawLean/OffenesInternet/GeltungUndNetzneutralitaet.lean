@@ -77,9 +77,9 @@ Modelliert:
     Ausschluss struktureller, wiederkehrender und länger dauernder Überlastung nach ErwG 15!).
 * **EuGH-Rechtsprechung zum Zero-Rating vs. historische GEREK-Leitlinien (2016–2020):**
   - Verbindliche EuGH-Rechtsprechung: *Telenor Magyarország* (verb. Rs. C-807/18 und C-39/19 vom
-    15. 9. 2020), *Vodafone* (Rs. C-854/19 vom 2. 9. 2021 — Tethering), *Vodafone* (Rs. C-5/20 vom
-    2. 9. 2021 — Roaming-Nulltarif) und *Telekom Deutschland* (Rs. C-34/20 vom 2. 9. 2021 —
-    Bandbreitendrosselung bei Videostreaming);
+    15. 9. 2020), *Vodafone* (Rs. C-854/19 vom 2. 9. 2021 — Roaming-Nulltarif, Rn. 32–34 zu Art. 3
+    Abs. 3 VO (EU) 2015/2120), *Vodafone* (Rs. C-5/20 vom 2. 9. 2021 — Tethering) und
+    *Telekom Deutschland* (Rs. C-34/20 vom 2. 9. 2021 — Bandbreitendrosselung bei Videostreaming);
   - Nach den Urteilen vom 2. 9. 2021 verstößt **jede** kommerzielle Nulltarif-Option, die
     bestimmte Partneranwendungen oder -dienste nicht auf das Datenvolumen anrechnet, **per se** gegen
     das allgemeine Gleichbehandlungsgebot des **Art. 3 Abs. 3 UAbs. 1** — **unabhängig von
@@ -320,41 +320,55 @@ inductive EndnutzerHandlungArt3Abs1 where
   | nutzungEndgeraetEigenerWahl
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung des Endnutzerrechts nach Art. 3 Abs. 1 (inkl. Routerfreiheit ErwG 5). -/
+/-- Sachverhalt zur Prüfung des Endnutzerrechts nach Art. 3 Abs. 1 (inkl. Routerfreiheit ErwG 5
+    und Einordnung des Geräts am Netzabschlusspunkt / NTP gemäß Art. 3 Abs. 1 & KOM-Bericht
+    COM(2023) 233 / `52023DC0233`). -/
 structure EndnutzerRechtLageArt3Abs1 where
   dienst : InternetzugangsdienstMerkmale
   handlung : EndnutzerHandlungArt3Abs1
   /-- Art. 3 Abs. 1 UAbs. 2: Stehen der Inhalt, die Anwendung oder der Dienst im Einklang mit dem
       Unionsrecht und dem unionsrechtskonformen nationalen Recht? -/
   inhaltOderDienstRechtmaessig : Option Bool
+  /-- Art. 3 Abs. 1, ErwG 5 & KOM-Bericht `COM(2023) 233` (`52023DC0233`): Ist das betroffene Gerät
+      nach der nationalen Festlegung des Netzabschlusspunkts (NTP) als Endgerät des Endnutzers
+      eingeordnet (`some true` = Endgerät hinter dem NTP; `some false` = Bestandteil des
+      öffentlichen Netzes vor dem NTP; `none` = NTP-Abgrenzung ungeklärt)? -/
+  geraetAlsEndgeraetAmNetzabschlusspunkt : Option Bool
   /-- ErwG 5: Beschränkt der Internetzugangsanbieter die Endgerätenutzung über unionsrechtskonforme
       Hersteller- oder Händlerbeschränkungen hinaus (z. B. Routerzwang)? -/
   anbieterBeschraenktEndgeraetZusaetzlich : Bool
 deriving DecidableEq, Repr
 
 /-- Art. 3 Abs. 1 i. V. m. ErwG 5–6: Ist die Handlung des Endnutzers geschützt (bzw. ein
-    Routerzwang unzulässig)? -/
+    Routerzwang unzulässig)?
+    Bei der Endgerätewahl setzt Art. 3 Abs. 1 voraus, dass das Gerät am Netzabschlusspunkt (NTP)
+    als Endgerät eingeordnet ist (`COM(2023) 233`). -/
 def endnutzerRechtGeschuetztArt3Abs1 (l : EndnutzerRechtLageArt3Abs1) : Ergebnis :=
   if !istInternetzugangsdienstArt2Nr2 l.dienst then
     .offen
   else
     match l.handlung with
     | .nutzungEndgeraetEigenerWahl =>
-      -- Endgerätefreiheit gilt unabhängig von Inhaltsrechtmäßigkeit; zusätzliche Anbieterbeschränkungen
-      -- (Routerzwang) verletzen das Recht aus Art. 3 Abs. 1 (ErwG 5).
-      .ja
+      vonOption l.geraetAlsEndgeraetAmNetzabschlusspunkt
     | .abrufOderVerbreitungInhalte | .nutzungOderBereitstellungAnwendungenDienste =>
       vonOption l.inhaltOderDienstRechtmaessig
 
-/-- Art. 3 Abs. 1 i. V. m. ErwG 5: Ist eine vom Internetzugangsanbieter auferlegte zusätzliche
-    Endgerätebeschränkung (z. B. Routerzwang) zulässig? -/
+/-- Art. 3 Abs. 1 i. V. m. ErwG 5 & `COM(2023) 233` (`52023DC0233`): Ist eine vom
+    Internetzugangsanbieter auferlegte zusätzliche Gerätebeschränkung (z. B. Routerzwang) zulässig?
+    * Nur wenn das Gerät am Netzabschlusspunkt (NTP) als Endgerät eingeordnet ist (`some true`),
+      verbietet Art. 3 Abs. 1 zusätzliche Anbieterbeschränkungen (`.nein`).
+    * Bei ungeklärter NTP-Einordnung (`none`) oder wenn das Gerät nach nationaler NTP-Festlegung
+      zum öffentlichen Netz gehört (`some false`), greift die Endgerätefreiheit des Art. 3 Abs. 1
+      nicht (`.offen`). -/
 def routerZwangZulaessigArt3Abs1 (l : EndnutzerRechtLageArt3Abs1) : Ergebnis :=
   if !istInternetzugangsdienstArt2Nr2 l.dienst then
     .offen
-  else if l.anbieterBeschraenktEndgeraetZusaetzlich then
-    .nein
   else
-    .ja
+    match l.geraetAlsEndgeraetAmNetzabschlusspunkt with
+    | some true =>
+      if l.anbieterBeschraenktEndgeraetZusaetzlich then .nein else .ja
+    | some false | none =>
+      .offen
 
 /-- Sachverhalt zur Prüfung einer Vereinbarung oder Geschäftspraxis nach Art. 3 Abs. 2 i. V. m. ErwG 7. -/
 structure GeschaeftspraxisLageArt3Abs2 where
@@ -508,24 +522,30 @@ def ausnahmeArt3Abs3Uabs3Greift
             | .enFrKumulativWortlaut => .nein
     ergebnisUnd grund (vonOption v.soweitUndSolangeErforderlich)
 
-/-- Art. 3 Abs. 3 UAbs. 1–3: Gesamtprüfung der Zulässigkeit einer Verkehrsmanagementmaßnahme. -/
+/-- Art. 3 Abs. 3 UAbs. 1–3: Gesamtprüfung der Zulässigkeit einer Verkehrsmanagementmaßnahme.
+    Wichtig (Art. 3 Abs. 3 UAbs. 2 Satz 3 & UAbs. 3): Die Überwachung konkreter Inhalte (DPI) ist
+    **auch bei gleichmäßiger Behandlung sämtlichen Verkehrs** (`differenziertVerkehr = false`)
+    unzulässig, sofern kein enger Ausnahmegrund nach UAbs. 3 Buchst. a–c greift! -/
 def verkehrsmanagementZulaessigArt3Abs3
     (lesartC : LesartArt3Abs3cSprache)
     (v : VerkehrsmanagementLageArt3Abs3) : Ergebnis :=
   if !istInternetzugangsdienstArt2Nr2 v.dienst then
     .offen
+  else if v.ueberwachtKonkretenInhalt || v.gehtUeberAngemessenesManagementHinaus then
+    -- Überwachung konkreter Inhalte (auch gleichmäßig über allen Verkehr!) und jede über UAbs. 2
+    -- hinausgehende Maßnahme ist nur im Rahmen der drei abschließenden Ausnahmen (UAbs. 3 a–c) zulässig.
+    ausnahmeArt3Abs3Uabs3Greift lesartC v
   else if !v.differenziertVerkehr || v.nurInhaltswahrendeNichtdiskrKomprimierung then
     .ja
-  else if !v.gehtUeberAngemessenesManagementHinaus then
-    istAngemessenesVerkehrsmanagementArt3Abs3Uabs2 v
   else
-    ausnahmeArt3Abs3Uabs3Greift lesartC v
+    istAngemessenesVerkehrsmanagementArt3Abs3Uabs2 v
 
 /-! ## 4. EuGH-Zero-Rating-Rechtsprechung (C-807/18, C-39/19, C-854/19, C-5/20, C-34/20) vs. GEREK 2016–2020 -/
 
 /-- Auslegungslesart zu kommerziellen Nulltarif-Optionen („Zero-Rating“) unter Art. 3 Abs. 2 und 3:
     * `.eugh2021StrengesPerSeVerbotArt3Abs3`: Verbindliche Rechtsprechung des EuGH seit dem
-      2. September 2021 (*Vodafone* C-854/19, *Vodafone* C-5/20, *Telekom Deutschland* C-34/20):
+      2. September 2021 (*Vodafone* C-854/19 [Roaming, Rn. 32–34], *Vodafone* C-5/20 [Tethering],
+      *Telekom Deutschland* C-34/20 [Videodrosselung]):
       Jede Nulltarif-Option, die auf kommerziellen Erwägungen beruhend bestimmte Partneranwendungen
       oder -dienste nicht auf das Datenvolumen anrechnet, verstößt **per se** gegen das allgemeine
       Gleichbehandlungsgebot des **Art. 3 Abs. 3 UAbs. 1** — **unabhängig von Art. 3 Abs. 2,
@@ -551,11 +571,11 @@ structure ZeroRatingTarifKonfiguration where
       Inklusivvolumens der übrige Verkehr blockiert oder gedrosselt, während Partnerdienste weiter
       unbeschränkt laufen? -/
   drosselungOderBlockierungNachVolumenverbrauch : Bool
-  /-- *Vodafone* (Rs. C-854/19): Beschränkung der Nulltarif-Option bei Nutzung über Tethering
+  /-- *Vodafone* (Rs. C-5/20): Beschränkung der Nulltarif-Option bei Nutzung über Tethering
       (Endgerätefreiheit / Ungleichbehandlung nach Endgerät). -/
   tetheringBeschraenkung : Bool
-  /-- *Vodafone* (Rs. C-5/20): Ausschluss der Nulltarif-Option bzw. Anrechnung auf das Datenvolumen
-      beim EU-Roaming. -/
+  /-- *Vodafone* (Rs. C-854/19, Rn. 32–34 zu Art. 3 Abs. 3 VO (EU) 2015/2120): Ausschluss der
+      Nulltarif-Option bzw. Anrechnung auf das Datenvolumen beim EU-Roaming. -/
   roamingAnrechnungOderSperre : Bool
   /-- *Telekom Deutschland* (Rs. C-34/20, „StreamOn“): Bandbreitenbegrenzung für Videostreaming
       innerhalb der Nulltarif-Option. -/
@@ -615,27 +635,40 @@ structure SpezialdienstLageArt3Abs5 where
   /-- Art. 3 Abs. 5 UAbs. 2 Satz 2 Alt. 1: Ist der Spezialdienst als Ersatz für
       Internetzugangsdienste nutzbar oder wird er als solcher angeboten? -/
   alsErsatzFuerInternetzugangNutzbarOderAngeboten : Bool
-  /-- Art. 3 Abs. 5 UAbs. 2 Satz 2 Alt. 2: Führt der Spezialdienst zu Nachteilen bei der
-      Verfügbarkeit oder der allgemeinen Qualität der Internetzugangsdienste für Endnutzer? -/
+  /-- Art. 3 Abs. 5 UAbs. 2 Satz 2 Alt. 2 (erster Teil): Führt der Spezialdienst zu Nachteilen bei
+      der **Verfügbarkeit** der Internetzugangsdienste für Endnutzer?
+      (Wichtig: ErwG 17 gilt ausschließlich für die Bewertung der *allgemeinen Qualität* und
+      rechtfertigt **keinen** Verfügbarkeitsnachteil!) -/
+  nachteilFuerVerfuegbarkeitInternetzugang : Option Bool
+  /-- Art. 3 Abs. 5 UAbs. 2 Satz 2 Alt. 2 (zweiter Teil): Führt der Spezialdienst zu Nachteilen bei
+      der **allgemeinen Qualität** der Internetzugangsdienste für Endnutzer? -/
   nachteilFuerAllgemeineQualitaetInternetzugang : Option Bool
-  /-- ErwG 17 Satz 6: Liegt ein Mobilfunknetz vor, in dem die gebündelten negativen Auswirkungen
-      unvermeidbar, äußerst geringfügig und nur von kurzer Dauer sind? -/
+  /-- ErwG 17 Satz 6: Liegt ein Mobilfunknetz vor, in dem die gebündelten negativen Auswirkungen auf
+      die **allgemeine Qualität** unvermeidbar, äußerst geringfügig und nur von kurzer Dauer sind?
+      Übergeht weder einen Verfügbarkeitsnachteil noch eine offene Nachteilsprüfung (`none`)! -/
   mobilnetzUnvermeidbarGeringfuegigKurzzeitig : Bool
 deriving DecidableEq, Repr
 
 /-- Art. 3 Abs. 5 i. V. m. ErwG 16–17: Ist das Anbieten oder Ermöglichen dieses Spezialdienstes
-    zulässig? -/
+    zulässig?
+    * Verfügbarkeitsnachteile und Nachteile für die allgemeine Qualität werden getrennt geprüft.
+    * ErwG 17 greift ausschließlich für festgestellte, unvermeidbare, äußerst geringfügige und nur
+      kurzzeitige Effekte auf die **allgemeine Qualität** in Mobilfunknetzen — niemals bei einem
+      Verfügbarkeitsnachteil oder bei ungeklärter (`none`) Nachteilsprüfung! -/
 def spezialdienstZulaessigArt3Abs5 (s : SpezialdienstLageArt3Abs5) : Ergebnis :=
   if !s.andererDienstAlsInternetzugang || s.alsErsatzFuerInternetzugangNutzbarOderAngeboten then
     .nein
   else
+    let verfuegbarkeitOk : Ergebnis :=
+      ergebnisNicht (vonOption s.nachteilFuerVerfuegbarkeitInternetzugang)
     let qualitaetOk : Ergebnis :=
       match s.nachteilFuerAllgemeineQualitaetInternetzugang with
       | some false => .ja
       | some true => if s.mobilnetzUnvermeidbarGeringfuegigKurzzeitig then .ja else .nein
-      | none => if s.mobilnetzUnvermeidbarGeringfuegigKurzzeitig then .ja else .offen
+      | none => .offen
     ergebnisUnd (vonOption s.optimierungObjektivErforderlichFuerQualitaetsniveau)
-      (ergebnisUnd (vonOption s.netzkapazitaetAusreichend) qualitaetOk)
+      (ergebnisUnd (vonOption s.netzkapazitaetAusreichend)
+        (ergebnisUnd verfuegbarkeitOk qualitaetOk))
 
 /-! ## 6. Musterfälle und Theoreme (Beispiele, Grenzfälle und Struktursätze) -/
 
@@ -702,13 +735,32 @@ theorem art2_inland_und_intraEu_disjunkt (k : KommunikationsVerbindungArt2) :
   cases hk : (k.zielMitgliedstaat == k.ursprungImMitgliedstaatInlaendischerAnbieter) <;>
     simp [bne, hk]
 
-/-- Art. 3 Abs. 1 & ErwG 5: Routerzwang durch den Internetzugangsanbieter ist unzulässig. -/
+/-- Art. 3 Abs. 1, ErwG 5 & KOM-Bericht `COM(2023) 233`: Routerzwang durch den
+    Internetzugangsanbieter ist unzulässig, sofern das Gerät am Netzabschlusspunkt (NTP) als
+    Endgerät eingeordnet ist; bei offener oder verneinter NTP-Einordnung bleibt das Ergebnis
+    ehrlich `.offen`. -/
 theorem routerzwang_unzulässig :
     routerZwangZulaessigArt3Abs1
       { dienst := musterInternetzugang
         handlung := .nutzungEndgeraetEigenerWahl
         inhaltOderDienstRechtmaessig := some true
+        geraetAlsEndgeraetAmNetzabschlusspunkt := some true
         anbieterBeschraenktEndgeraetZusaetzlich := true } = .nein := rfl
+
+theorem routerzwang_ntp_unklar_oder_netzbestandteil_offen :
+    routerZwangZulaessigArt3Abs1
+      { dienst := musterInternetzugang
+        handlung := .nutzungEndgeraetEigenerWahl
+        inhaltOderDienstRechtmaessig := some true
+        geraetAlsEndgeraetAmNetzabschlusspunkt := none
+        anbieterBeschraenktEndgeraetZusaetzlich := true } = .offen ∧
+    routerZwangZulaessigArt3Abs1
+      { dienst := musterInternetzugang
+        handlung := .nutzungEndgeraetEigenerWahl
+        inhaltOderDienstRechtmaessig := some true
+        geraetAlsEndgeraetAmNetzabschlusspunkt := some false
+        anbieterBeschraenktEndgeraetZusaetzlich := true } = .offen :=
+  ⟨rfl, rfl⟩
 
 /-- Art. 3 Abs. 3 UAbs. 2: Angemessenes Verkehrsmanagement (transparent, nichtdiskriminierend,
     verhältnismäßig, technisch begründet, ohne DPI und zeitlich begrenzt) ist zulässig. -/
@@ -742,6 +794,20 @@ theorem art3_3_kommerziell_unzulässig (v : VerkehrsmanagementLageArt3Abs3)
     istAngemessenesVerkehrsmanagementArt3Abs3Uabs2 v = .nein := by
   simp [istAngemessenesVerkehrsmanagementArt3Abs3Uabs2, hk]
 
+/-- Art. 3 Abs. 3 UAbs. 2–3: Auch **gleichmäßige Inhaltsüberwachung** über sämtlichen Verkehr
+    (`differenziertVerkehr := false`, `ueberwachtKonkretenInhalt := true`) ohne Ausnahmegrund nach
+    UAbs. 3 Buchst. a–c ist strikt unzulässig (`.nein`). -/
+theorem art3_3_gleichmaessige_inhaltsueberwachung_ohne_ausnahme_unzulässig
+    (lesart : LesartArt3Abs3cSprache) :
+    verkehrsmanagementZulaessigArt3Abs3 lesart
+      { musterAngemessenesManagement with
+        differenziertVerkehr := false
+        ueberwachtKonkretenInhalt := true
+        gehtUeberAngemessenesManagementHinaus := false
+        ausnahmeGrund := .keine
+        soweitUndSolangeErforderlich := none } = .nein := by
+  cases lesart <;> rfl
+
 /-- Art. 3 Abs. 3 UAbs. 3 Buchst. c i. V. m. ErwG 15: Strukturelle, wiederkehrende und länger
     dauernde Netzüberlastung rechtfertigt **niemals** eine Verkehrsmanagement-Ausnahme — unabhängig
     von der Sprachlesart! -/
@@ -749,13 +815,11 @@ theorem art3_3c_strukturelle_ueberlastung_nie_zulaessig
     (lesart : LesartArt3Abs3cSprache)
     (v : VerkehrsmanagementLageArt3Abs3)
     (h1 : istInternetzugangsdienstArt2Nr2 v.dienst = true)
-    (h2 : v.differenziertVerkehr = true)
-    (h3 : v.nurInhaltswahrendeNichtdiskrKomprimierung = false)
     (h4 : v.gehtUeberAngemessenesManagementHinaus = true)
     (h5 : v.ausnahmeGrund = .netzueberlastung_c .strukturellWiederkehrendLaengerDauernd true) :
     verkehrsmanagementZulaessigArt3Abs3 lesart v = .nein := by
   simp [verkehrsmanagementZulaessigArt3Abs3, ausnahmeArt3Abs3Uabs3Greift,
-        ergebnisUnd, h1, h2, h3, h4, h5]
+        ergebnisUnd, h1, h4, h5]
 
 /-- Sprachfassungsabweichung Art. 3 Abs. 3 UAbs. 3 Buchst. c (DE „oder“ vs. EN „and“ / FR „et“):
     Bei bloß drohender Netzüberlastung (ohne bereits eingetretene außergewöhnliche/vorübergehende
@@ -799,23 +863,23 @@ theorem zero_rating_wende_gerek_vs_eugh2021 :
     zeroRatingZulaessig .eugh2021StrengesPerSeVerbotArt3Abs3 musterReinesZeroRatingKleinerAnbieter = .nein :=
   ⟨rfl, rfl⟩
 
-/-- Konkrete EuGH-Leitentscheidungen: *Telenor* (C-807/18), *Vodafone Tethering* (C-854/19),
-    *Vodafone Roaming* (C-5/20) und *Telekom Deutschland StreamOn* (C-34/20) sind nach **beiden**
-    Lesarten unzulässig. -/
+/-- Konkrete EuGH-Leitentscheidungen: *Telenor* (C-807/18), *Vodafone Roaming* (C-854/19,
+    Rn. 32–34 zu Art. 3 Abs. 3 VO (EU) 2015/2120), *Vodafone Tethering* (C-5/20) und
+    *Telekom Deutschland StreamOn* (C-34/20) sind nach **beiden** Lesarten unzulässig. -/
 theorem eugh_telenor_unzulässig (lesart : LesartZeroRating) :
     zeroRatingZulaessig lesart
       { musterReinesZeroRatingKleinerAnbieter with
         drosselungOderBlockierungNachVolumenverbrauch := true } = .nein := by
   cases lesart <;> rfl
 
-theorem eugh_vodafone_c854_19_tethering_unzulässig (lesart : LesartZeroRating) :
-    zeroRatingZulaessig lesart
-      { musterReinesZeroRatingKleinerAnbieter with tetheringBeschraenkung := true } = .nein := by
-  cases lesart <;> rfl
-
-theorem eugh_vodafone_c5_20_roaming_unzulässig (lesart : LesartZeroRating) :
+theorem eugh_vodafone_c854_19_roaming_unzulässig (lesart : LesartZeroRating) :
     zeroRatingZulaessig lesart
       { musterReinesZeroRatingKleinerAnbieter with roamingAnrechnungOderSperre := true } = .nein := by
+  cases lesart <;> rfl
+
+theorem eugh_vodafone_c5_20_tethering_unzulässig (lesart : LesartZeroRating) :
+    zeroRatingZulaessig lesart
+      { musterReinesZeroRatingKleinerAnbieter with tetheringBeschraenkung := true } = .nein := by
   cases lesart <;> rfl
 
 theorem eugh_telekom_c34_20_streamon_unzulässig (lesart : LesartZeroRating) :
@@ -832,12 +896,13 @@ theorem anwendungsneutrales_zero_rating_zulaessig (lesart : LesartZeroRating) :
   cases lesart <;> rfl
 
 /-- Art. 3 Abs. 5: Zulässiger Spezialdienst (z. B. VoLTE/Telemedizin) vs. unzulässiger
-    Ersatzdienst oder Kapazitätsverdrängung. -/
+    Ersatzdienst, Verfügbarkeitsnachteil oder Kapazitätsverdrängung. -/
 def musterSpezialdienstVoLTE : SpezialdienstLageArt3Abs5 where
   andererDienstAlsInternetzugang := true
   optimierungObjektivErforderlichFuerQualitaetsniveau := some true
   netzkapazitaetAusreichend := some true
   alsErsatzFuerInternetzugangNutzbarOderAngeboten := false
+  nachteilFuerVerfuegbarkeitInternetzugang := some false
   nachteilFuerAllgemeineQualitaetInternetzugang := some false
   mobilnetzUnvermeidbarGeringfuegigKurzzeitig := false
 
@@ -859,6 +924,24 @@ theorem art3_5_spezialdienst_erwg17_mobilnetz_ausnahme :
       { musterSpezialdienstVoLTE with
         nachteilFuerAllgemeineQualitaetInternetzugang := some true
         mobilnetzUnvermeidbarGeringfuegigKurzzeitig := true } = .ja := rfl
+
+/-- Art. 3 Abs. 5 i. V. m. ErwG 17: Der Mobilfunkvorbehalt des ErwG 17 betrifft ausschließlich die
+    **allgemeine Qualität** und übergeht weder einen **Verfügbarkeitsnachteil** (`.nein`) noch eine
+    **offene Nachteilsprüfung** (`none` → `.offen`)! -/
+theorem art3_5_erwg17_uebergeht_weder_verfuegbarkeit_noch_offene_pruefung :
+    spezialdienstZulaessigArt3Abs5
+      { musterSpezialdienstVoLTE with
+        nachteilFuerVerfuegbarkeitInternetzugang := some true
+        mobilnetzUnvermeidbarGeringfuegigKurzzeitig := true } = .nein ∧
+    spezialdienstZulaessigArt3Abs5
+      { musterSpezialdienstVoLTE with
+        nachteilFuerVerfuegbarkeitInternetzugang := none
+        mobilnetzUnvermeidbarGeringfuegigKurzzeitig := true } = .offen ∧
+    spezialdienstZulaessigArt3Abs5
+      { musterSpezialdienstVoLTE with
+        nachteilFuerAllgemeineQualitaetInternetzugang := none
+        mobilnetzUnvermeidbarGeringfuegigKurzzeitig := true } = .offen :=
+  ⟨rfl, rfl, rfl⟩
 
 theorem art3_5_spezialdienst_ungeklaerte_kapazitaet_offen :
     spezialdienstZulaessigArt3Abs5
