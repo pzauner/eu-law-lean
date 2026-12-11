@@ -30,15 +30,23 @@ Rechtsakte und Fassungen:
 Modellierte fünf Live-Cross-Act-Brücken (ohne Tautologien, mit strenger `.ja`/`.nein`/`.offen`-
 Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
 1. **Brücke 1 — EUDR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`):**
-   `Art. 31 Abs. 4 EUDR` vs. `RL (EU) 2019/1937` Anhang Teil I.E.6 Ziff. vi, ErwG 19, Art. 4 & Art. 6.
+   `Art. 31 Abs. 4 EUDR` vs. `RL (EU) 2019/1937` Anhang Teil I.E.6 Ziff. vi, Anhang Teil I.E.1
+   (i. V. m. `Art. 26` und `Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203`), ErwG 19, Art. 4 & Art. 6.
    Die EUDR ist im Anhang der Hinweisgeber-RL (`02019L1937-20241230`) **nicht** direkt gelistet,
    wohl aber ihre durch Art. 37 Abs. 1 EUDR ab `30. 12. 2026` aufgehobene Vorgängerverordnung
    `VO (EU) Nr. 995/2010` (EU-Holzhandelsverordnung) in **Anhang Teil I.E.6 Ziff. vi** — wobei
    **Art. 37 EUDR keine gesetzliche Bezugnahme-Umleitungsnorm enthält**! Drei Lesarten zu ErwG 19
    RL (EU) 2019/1937 (vollständige Ersetzung / nur Holzsektor / strenger Wortlaut ohne
-   Umleitungsnorm) im Kontrast zum weiteren persönlichen Anwendungsbereich des Art. 31 Abs. 4 EUDR
-   und unter direkter Einbindung von `Hinweisgeber.persoenlichErfasstArt4` sowie
-   `Hinweisgeber.schutzAnspruchArt6Abs1` (einschl. Meldeweg `.keineMeldung` → `.nein`).
+   Umleitungsnorm) modellieren diese EUTR-Nachfolgefrage; **unabhängig davon** eröffnet
+   **Anhang Teil I.E.1 RL (EU) 2019/1937** (`RL 2008/99/EG`, ersetzt für die an `RL (EU) 2024/1203`
+   gebundenen Mitgliedstaaten über **Art. 26 RL (EU) 2024/1203**) bei strafbaren EUDR-Verstößen
+   nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203** (`umweltstraftatRL2024_1203Art3Abs2p = some true`)
+   einen eigenständigen Schutzweg, während nicht-strafbare oder unerhebliche Mengen betreffende
+   Verstöße (`some false`) sowie nicht gebundene Mitgliedstaaten allein von der EUTR-Nachfolgelesart
+   oder einer nationalen Ausdehnung nach Art. 2 Abs. 2 abhängen — im Kontrast zum weiteren
+   persönlichen Anwendungsbereich des Art. 31 Abs. 4 EUDR und unter direkter Einbindung von
+   `Hinweisgeber.persoenlichErfasstArt4` sowie `Hinweisgeber.schutzAnspruchArt6Abs1` (einschl.
+   Meldeweg `.keineMeldung` → `.nein`).
 2. **Brücke 2 — EUDR × ESPR (`EuLawLean.ESPR.*`):**
    Zoll-Schnittstelle **EU CSW-CERTEX** (`Art. 26, 28 EUDR` vs. `Art. 13, 15 ESPR`) und digitale
    Rückverfolgbarkeit für doppelt erfasste Holzerzeugnisse (z. B. Holzmöbel `ex 9403` unter einem
@@ -132,9 +140,21 @@ def eudrDirektInAnhangHinweisgeberRL : Bool := false
 def eutr995InAnhangHinweisgeberRL : Bool := true
 def art37EudrHatUmleitungsnorm : Bool := false
 
-/-- Auslegungslesart zur Einbeziehung der EUDR in den sachlichen Anwendungsbereich der
-    Hinweisgeber-RL (`RL (EU) 2019/1937` Art. 2 Abs. 1 Buchst. a Ziff. v, Anhang Teil I.E.6
-    Ziff. vi `VO (EU) Nr. 995/2010` und ErwG 19) mangels Umleitungsnorm in Art. 37 EUDR. -/
+/-- Auslegungslesart speziell zur **EUTR-Nachfolgefrage** bei der Einbeziehung der EUDR in den
+    sachlichen Anwendungsbereich der Hinweisgeber-RL (`RL (EU) 2019/1937` Art. 2 Abs. 1 Buchst. a
+    Ziff. v, Anhang Teil I.E.6 Ziff. vi `VO (EU) Nr. 995/2010` und ErwG 19) mangels
+    Umleitungsnorm in Art. 37 EUDR.
+
+    **Unabhängig von diesen drei EUTR-Nachfolgelesarten** erfasst **Anhang Teil I.E.1
+    RL (EU) 2019/1937** (`RL 2008/99/EG`, ersetzt durch `RL (EU) 2024/1203` über **Art. 26
+    RL (EU) 2024/1203** für die an `RL (EU) 2024/1203` gebundenen Mitgliedstaaten) strafbare
+    EUDR-Verstöße nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203** (nicht unerhebliche Menge,
+    Vorsatz oder zumindest grobe Fahrlässigkeit, gebundener Mitgliedstaat und umgesetztes
+    nationales Strafrecht; modelliert über den gesonderten Parameter
+    `umweltstraftatRL2024_1203Art3Abs2p`). Nicht-strafbare, geringfügige oder unerhebliche Mengen
+    betreffende EUDR-Verstöße (`some false`) sowie nicht an `RL (EU) 2024/1203` gebundene
+    Mitgliedstaaten hängen hingegen allein von dieser EUTR-Nachfolgelesart oder einer nationalen
+    Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937 ab. -/
 inductive LesartHinweisgeberEudrNachfolge where
   /-- Weite dynamische Lesart (ErwG 19 RL 2019/1937): Da die EUDR die in Anhang Teil I.E.6
       Ziff. vi gelistete VO (EU) Nr. 995/2010 ersetzt, bezieht sich die dynamische Verweisung auf
@@ -146,16 +166,33 @@ inductive LesartHinweisgeberEudrNachfolge where
   | dynamischeErsetzungNurHolzSektor
   /-- Strenge Wortlautlesart: Weder direkte Anhangs-Nennung noch gesetzliche Umleitungsnorm in
       Art. 37 EUDR; Art. 31 Abs. 4 EUDR („Unbeschadet“) enthält keinen eigenen Anwendungsbefehl
-      (anders als z. B. Art. 87 KI-VO), sodass RL (EU) 2019/1937 unionsrechtlich nicht unmittelbar
-      eröffnet ist (nationale Ausdehnung nach Art. 2 Abs. 2 bleibt möglich). -/
+      (anders als z. B. Art. 87 KI-VO), sodass über Anhang Teil I.E.6 Ziff. vi kein unmittelbarer
+      Zugang zu RL (EU) 2019/1937 besteht (unberührt bleiben der eigenständige
+      Umweltstraftaten-Weg über Anhang Teil I.E.1 i. V. m. Art. 26 & Art. 3 Abs. 2 Buchst. p
+      RL (EU) 2024/1203 sowie eine nationale Ausdehnung nach Art. 2 Abs. 2). -/
   | strengerWortlautOhneUmleitungsnorm
 deriving DecidableEq, Repr
 
-/-- Live-Brücke 1a: Bildet einen EUDR-Verstoß unter der jeweiligen Lesart direkt auf
-    `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.anwendbarNachArt3` ab. -/
+/-- Live-Brücke 1a: Bildet einen EUDR-Verstoß unter beiden eigenständigen sachlichen Zugangswegen
+    direkt auf `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.anwendbarNachArt3` ab:
+    1. **EUTR-Nachfolgeweg** (`lesart : LesartHinweisgeberEudrNachfolge` zu Anhang Teil I.E.6
+       Ziff. vi `VO (EU) Nr. 995/2010` vs. fehlende Umleitungsnorm in Art. 37 EUDR), sowie
+    2. **Umweltstraftaten-Weg** (`umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none`) über
+       **Anhang Teil I.E.1 RL (EU) 2019/1937** (`RL 2008/99/EG`, für die an `RL (EU) 2024/1203`
+       gebundenen Mitgliedstaaten umgeleitet durch **Art. 26 RL (EU) 2024/1203**) für strafbare
+       EUDR-Verstöße nach **Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203**:
+       - `some true`: nicht unerhebliche Menge, Vorsatz oder zumindest grobe Fahrlässigkeit,
+         gebundener Mitgliedstaat und umgesetztes nationales Strafrecht → unabhängig von der
+         EUTR-Nachfolgelesart sachlich über `.anhangRechtsakt .umweltschutz` erfasst;
+       - `some false`: nicht-strafbarer, geringfügiger oder eine unerhebliche Menge betreffender
+         EUDR-Verstoß bzw. nicht an `RL (EU) 2024/1203` gebundener Mitgliedstaat → Ergebnis hängt
+         allein von der EUTR-Nachfolgelesart oder `nationaleAusdehnungArt2Abs2` ab;
+       - `none` (Standard): Strafbarkeit/Bindung offen → Kleene-Disjunktion liefert `.ja`, wenn
+         der Nachfolgeweg bereits greift, sonst ehrlich `.offen` (streng informationsmonoton). -/
 def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolge)
     (rohstoff : RelevanterRohstoff) (nationaleAusdehnungArt2Abs2 : Option Bool)
-    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3) :
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3)
+    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none) :
     Ergebnis :=
   let sachbereich : Hinweisgeber.SachbereichArt2 :=
     match lesart with
@@ -163,8 +200,16 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
     | .dynamischeErsetzungNurHolzSektor =>
       if rohstoff == .holz then .anhangRechtsakt .umweltschutz else .nichtInArt2Abs1
     | .strengerWortlautOhneUmleitungsnorm => .nichtInArt2Abs1
+  let nachfolgeErfasst :=
+    Hinweisgeber.sachlichErfasstArt2 sachbereich nationaleAusdehnungArt2Abs2
+  let umweltstraftatWeg : Ergebnis :=
+    match umweltstraftatRL2024_1203Art3Abs2p with
+    | some true =>
+      Hinweisgeber.sachlichErfasstArt2 (.anhangRechtsakt .umweltschutz) nationaleAusdehnungArt2Abs2
+    | some false => .nein
+    | none => .offen
   ergebnisUnd
-    (Hinweisgeber.sachlichErfasstArt2 sachbereich nationaleAusdehnungArt2Abs2)
+    (ergebnisOder nachfolgeErfasst umweltstraftatWeg)
     (Hinweisgeber.anwendbarNachArt3 vorrangLage)
 
 /-- Live-Brücke 1b: Kombiniertes Schutzprofil bei Meldung eines EUDR-Verstoßes — Kontrast zwischen
@@ -173,26 +218,42 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
       aber ohne den vollen Katalog gegen Repressalien und Beweislastumkehr des Kapitels VI
       RL 2019/1937) und
     * RL (EU) 2019/1937 (voller Whistleblower-Schutz nur über `Hinweisgeber.persoenlichErfasstArt4`
-      im beruflichen Kontext, sachlichem Anwendungsbereich nach Art. 2–3 **und** qualifiziertem
-      Meldeweg samt Schutzvoraussetzungen nach `Hinweisgeber.schutzAnspruchArt6Abs1` — ohne
-      Meldung `.keineMeldung` stets `.nein`!). -/
+      im beruflichen Kontext, sachlichem Anwendungsbereich nach Art. 2–3 — entweder über die
+      EUTR-Nachfolgelesart zu Anhang Teil I.E.6 Ziff. vi, über den eigenständigen
+      Umweltstraftaten-Weg nach Anhang Teil I.E.1 i. V. m. Art. 26 & Art. 3 Abs. 2 Buchst. p
+      RL (EU) 2024/1203 oder über eine nationale Ausdehnung nach Art. 2 Abs. 2 — **und**
+      qualifiziertem Meldeweg samt Schutzvoraussetzungen nach `Hinweisgeber.schutzAnspruchArt6Abs1`;
+      ohne Meldung `.keineMeldung` stets `.nein`!). -/
 structure MeldeSchutzProfilEudr where
   identitaetsschutzArt31Abs4Eudr : Ergebnis
   vollerWhistleblowerSchutzRL2019_1937 : Ergebnis
 deriving DecidableEq, Repr
 
+/-- Live-Brücke 1b (Auswertung): Ermittelt für eine EUDR-Meldung parallel den Identitätsschutz
+    nach Art. 31 Abs. 4 EUDR und den vollen Whistleblower-Schutz nach RL (EU) 2019/1937.
+    Leitet neben der EUTR-Nachfolgelesart (`lesart`) und der nationalen Ausdehnung
+    (`nationaleAusdehnungArt2Abs2`) auch den eigenständigen Umweltstraftaten-Weg
+    (`umweltstraftatRL2024_1203Art3Abs2p`: Anhang Teil I.E.1 RL (EU) 2019/1937 i. V. m. Art. 26
+    und Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 für gebundene Mitgliedstaaten bei nicht
+    unerheblicher Menge, Vorsatz oder zumindest grober Fahrlässigkeit und umgesetztem nationalen
+    Strafrecht) an `hinweisgeberSachlichErfasstFuerEudr` weiter. Bei nicht-strafbaren oder
+    unerhebliche Mengen betreffenden Verstößen (`some false`) sowie in nicht gebundenen
+    Mitgliedstaaten bleibt der Schutz allein von der EUTR-Nachfolgelesart oder einer nationalen
+    Ausdehnung nach Art. 2 Abs. 2 abhängig. -/
 def pruefeMeldeSchutzEudr (lesart : LesartHinweisgeberEudrNachfolge)
     (rohstoff : RelevanterRohstoff) (begruendeteBedenkenOderUntersuchungArt31 : Bool)
     (personenKategorieArt4 : Hinweisgeber.PersonenKategorieArt4)
     (beruflicherKontextArt4 : Option Bool)
     (schutzLageArt6 : Hinweisgeber.SchutzLageArt6)
     (nationaleAusdehnungArt2Abs2 : Option Bool)
-    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3) :
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3)
+    (umweltstraftatRL2024_1203Art3Abs2p : Option Bool := none) :
     MeldeSchutzProfilEudr where
   identitaetsschutzArt31Abs4Eudr := boolZuErgebnis begruendeteBedenkenOderUntersuchungArt31
   vollerWhistleblowerSchutzRL2019_1937 :=
     ergebnisUnd
-      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage)
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage
+        umweltstraftatRL2024_1203Art3Abs2p)
       (ergebnisUnd
         (Hinweisgeber.persoenlichErfasstArt4 personenKategorieArt4 beruflicherKontextArt4)
         (Hinweisgeber.schutzAnspruchArt6Abs1 schutzLageArt6))
@@ -549,6 +610,53 @@ theorem bruecke1_hinweisgeber_lesarten_meldeweg_und_ngo_kontrast :
       .arbeitnehmerArt45AEUV (some true) art6Extern none =
       { identitaetsschutzArt31Abs4Eudr := .ja, vollerWhistleblowerSchutzRL2019_1937 := .ja } :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Brücke 1 (Eigenständiger Umweltstraftaten-Weg nach Anhang Teil I.E.1 RL (EU) 2019/1937
+    i. V. m. Art. 26 & Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203):**
+    Bei einer qualifizierten externen Meldung eines Kaffee-Verstoßes (`.kaffee`,
+    `nationaleAusdehnungArt2Abs2 := some false`) über alle drei EUTR-Nachfolgelesarten
+    `[.dynamischeErsetzungAlleRohstoffe, .dynamischeErsetzungNurHolzSektor,
+      .strengerWortlautOhneUmleitungsnorm]`:
+    1. Bei strafbarem EUDR-Verstoß (`umweltstraftatRL2024_1203Art3Abs2p := some true`) greift
+       voller Whistleblower-Schutz einheitlich unter **allen drei** Lesarten (`[.ja, .ja, .ja]`).
+    2. Bei nicht-strafbarem bzw. eine unerhebliche Menge betreffendem Verstoß (`some false`)
+       verbleibt es bei der Lesarten-Divergenz (`[.ja, .nein, .nein]`).
+    3. Bei offener Strafbarkeit (`none`) ergibt sich ehrlich `[.ja, .offen, .offen]`. -/
+theorem bruecke1_hinweisgeber_umweltstraftat_rl2024_1203 :
+    let art6Extern : Hinweisgeber.SchutzLageArt6 :=
+      { hinreichenderGrundWahrheit := some true,
+        hinreichenderGrundAnwendungsbereich := some true,
+        meldeweg := .externArt10,
+        wegVoraussetzungenErfuellt := .ja }
+    let alleLesarten : List LesartHinweisgeberEudrNachfolge :=
+      [ .dynamischeErsetzungAlleRohstoffe,
+        .dynamischeErsetzungNurHolzSektor,
+        .strengerWortlautOhneUmleitungsnorm ]
+    let pruefe (straftat : Option Bool) :=
+      alleLesarten.map fun l =>
+        (pruefeMeldeSchutzEudr l .kaffee true .arbeitnehmerArt45AEUV (some true)
+          art6Extern (some false) Hinweisgeber.keineAusschluesseArt3 straftat).vollerWhistleblowerSchutzRL2019_1937
+    pruefe (some true) = [.ja, .ja, .ja] ∧
+    pruefe (some false) = [.ja, .nein, .nein] ∧
+    pruefe none = [.ja, .offen, .offen] := by
+  decide
+
+/-- **Kleene-Monotonie von `hinweisgeberSachlichErfasstFuerEudr`
+    (`umweltstraftatRL2024_1203Art3Abs2p`: `none → some b`):**
+    Die Klärung des eigenständigen Umweltstraftaten-Wegs nach Anhang Teil I.E.1 RL (EU) 2019/1937
+    i. V. m. Art. 26 und Art. 3 Abs. 2 Buchst. p RL (EU) 2024/1203 kippt ein bei `none` bereits
+    feststehendes `.ja` oder `.nein` niemals um. -/
+theorem hinweisgeberSachlichErfasstFuerEudr_monoton_umweltstraftat
+    (lesart : LesartHinweisgeberEudrNachfolge) (rohstoff : RelevanterRohstoff)
+    (nationaleAusdehnungArt2Abs2 : Option Bool)
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3) (b : Bool) :
+    ergebnisInfoLe
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage none)
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage (some b)) := by
+  simp only [hinweisgeberSachlichErfasstFuerEudr]
+  apply ergebnisUnd_monoton _ (Or.inr rfl)
+  apply ergebnisOder_monoton (Or.inr rfl)
+  exact Or.inl rfl
 
 /-- **Brücke 2 (EUDR × ESPR CSW-CERTEX):**
     1. Bei Einfuhr eines doppelt regulierten Holzmöbels (`ex 9403`) mit aktiven Schnittstellen

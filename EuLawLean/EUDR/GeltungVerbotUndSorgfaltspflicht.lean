@@ -62,8 +62,10 @@ Modelliert:
     Referenznummern-Erfassung nach Art. 5 Abs. 3 Buchst. a sowie Abgrenzung reiner Übergangsware
     mit Herkunftsnachweis gegenüber Mischchargen), Bevollmächtigte (Art. 6 Abs. 1–3 inkl.
     Voraussetzungen des Abs. 2–3), Drittlands-Zurechnung (Art. 7) sowie die Adressatenlücke bei
-    nachträglicher Nichtkonformitätsmeldung für wiederausgeführte Drittlandsrohstoffe
-    (Art. 4 Abs. 5 Satz 2, Art. 5 Abs. 5 Satz 2 vs. Art. 5 Abs. 6 Satz 1).
+    nachträglicher Nichtkonformitätsmeldung für die Ausfuhr nach Art. 269 UZK zuvor zum freien
+    Verkehr überlassener Drittlandsware (Art. 4 Abs. 5 Satz 2, Art. 5 Abs. 5 Satz 2 vs.
+    Art. 5 Abs. 6 Satz 1; in Abgrenzung zur EUDR-freien zollrechtlichen Wiederausfuhr von
+    Nicht-Unionsware nach Art. 270 UZK).
   * **Art. 8–13:** Dreistufige Sorgfaltspflicht (Informationen nach Art. 9 inkl. exakter
     ganzzahliger **4-ha-Polygonschwelle** `> 40 000 m²` mit 6 Dezimalstellen, Rinder-Ausnahme nach
     Art. 2 Nr. 28 und ehrlichen `Option`-Eingaben für unbekannte Standortbefunde; Risikobewertung
@@ -942,15 +944,23 @@ inductive KenntnisZeitpunktAusfuhr where
   | nachAusfuhr
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zur Adressatenlücke in Art. 4 Abs. 5 Satz 2 & Art. 5 Abs. 5 Satz 2 bei
-    Wiederausfuhr von Drittlandsrohstoffen (Art. 2 Nr. 24 i. V. m. Art. 14 Abs. 1). -/
+/-- Auslegungslesart zur Adressatenlücke in Art. 4 Abs. 5 Satz 2 & Art. 5 Abs. 5 Satz 2 bei der
+    **Ausfuhr nach Art. 269 UZK** von Drittlandsware, die zuvor **zum freien Verkehr überlassen**
+    wurde (z. B. in die Union eingeführter und anschließend aus Deutschland ausgeführter
+    brasilianischer Kaffee; Art. 2 Nr. 24 i. V. m. Art. 14 Abs. 1).
+    Abzugrenzen ist die zollrechtliche **Wiederausfuhr von Nicht-Unionsware nach Art. 270 UZK**,
+    die gemäß Kommissionsleitlinie `C/2026/3896` (Abschnitt 2, S. 5) außerhalb des
+    Anwendungsbereichs der EUDR liegt. -/
 inductive LesartAusfuhrMeldungAdressat where
   /-- Strenger Normwortlaut: Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2 benennen ausschließlich die
       zuständige Behörde des „Mitgliedstaats, der das Erzeugerland ist“ — bei Drittlandsrohstoffen
       existiert nach Art. 2 Nr. 24 und Art. 14 Abs. 1 kein solcher Adressat. -/
   | wortlautMitgliedstaatAlsErzeugerland
-  /-- Auffanglösung der Kommissions-FAQ (Abschnitt 3.6.2, parallel zum ausdrücklichen Wortlaut
-      des Art. 5 Abs. 6 Satz 1): zuständige Behörde des Ausfuhrmitgliedstaats. -/
+  /-- Auffanglösung der Kommissions-FAQ (§ 3.6.2, parallel zum ausdrücklichen Wortlaut des
+      Art. 5 Abs. 6 Satz 1): zuständige Behörde des Ausfuhrmitgliedstaats.
+      Hinweis: Kommissions-FAQ § 3.6.2 formuliert diese Auffanglösung ausdrücklich für
+      *nachgelagerte Marktteilnehmer* (Art. 5 Abs. 5); ihre Übertragung auf Marktteilnehmer nach
+      Art. 4 Abs. 5 erfolgt im Wege der Analogie. -/
   | faqAuffangloesungAusfuhrmitgliedstaat
 deriving DecidableEq, Repr
 
@@ -962,12 +972,18 @@ inductive AusfuhrMeldungsAdressat where
 deriving DecidableEq, Repr
 
 /-- Art. 4 Abs. 5 Satz 2, Art. 5 Abs. 5 Satz 2 & Art. 5 Abs. 6 Satz 1 i. V. m. Art. 2 Nr. 24 und
-    Art. 14 Abs. 1: Bestimmt die zu unterrichtende zuständige Behörde bei Ausfuhr.
-    Bei aus der Union wiederausgeführten Drittlandsrohstoffen (`erzeugerMitgliedstaat = none`,
-    z. B. brasilianischer Kaffee aus Deutschland) benennt Art. 5 Abs. 6 S. 1 für *vorab* bekannte
-    Nichtkonformität ausdrücklich die Behörde des Ausfuhrmitgliedstaats, während Art. 4 Abs. 5 S. 2
-    und Art. 5 Abs. 5 S. 2 für *nachträglich* bekannte Nichtkonformität nach dem Wortlaut ins Leere
-    laufen und erst über die FAQ-Auffanglösung (§ 3.6.2) auf den Ausfuhrmitgliedstaat verweisen. -/
+    Art. 14 Abs. 1: Bestimmt die zu unterrichtende zuständige Behörde bei der **Ausfuhr nach
+    Art. 269 UZK**.
+    Betroffen ist die Ausfuhr zuvor **zum freien Verkehr überlassener** Drittlandsware
+    (`erzeugerMitgliedstaat = none`, z. B. in die Union eingeführter und anschließend aus
+    Deutschland ausgeführter brasilianischer Kaffee) — in Abgrenzung zur zollrechtlichen
+    Wiederausfuhr von Nicht-Unionsware nach **Art. 270 UZK**, die nach Kommissionsleitlinie
+    `C/2026/3896` (Abschnitt 2, S. 5) nicht unter die EUDR fällt.
+    Für *vorab* bekannte Nichtkonformität benennt Art. 5 Abs. 6 S. 1 ausdrücklich die Behörde des
+    Ausfuhrmitgliedstaats, während Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für *nachträglich*
+    bekannte Nichtkonformität nach dem Wortlaut ins Leere laufen und erst über die
+    FAQ-Auffanglösung (§ 3.6.2 — ausdrücklich für *nachgelagerte Marktteilnehmer* formuliert,
+    auf Art. 4 Abs. 5 nur analog anwendbar) auf den Ausfuhrmitgliedstaat verweisen. -/
 def adressatAusfuhrNichtkonformitaetsMeldung (lesart : LesartAusfuhrMeldungAdressat)
     (zeitpunkt : KenntnisZeitpunktAusfuhr) (erzeugerMitgliedstaat : Option Mitgliedstaat)
     (ausfuhrMitgliedstaat : Mitgliedstaat) : AusfuhrMeldungsAdressat :=
@@ -1790,12 +1806,18 @@ theorem art6_bevollmaechtigung_voraussetzungen :
         erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .nein :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Adressatenlücke bei Wiederausfuhr von Drittlandsrohstoffen (Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2
-    vs. Art. 5 Abs. 6 S. 1):** Bei aus Deutschland (`.DE`) wiederausgeführtem brasilianischem Kaffee
-    (`erzeugerMitgliedstaat = none`) benennt Art. 5 Abs. 6 S. 1 für *vorab* bekannte Nichtkonformität
-    ausdrücklich `.DE`, während der Wortlaut der Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für
-    *nachträglich* bekannte Nichtkonformität keinen zuständigen Mitgliedstaat bestimmt und erst die
-    Kommissions-FAQ (§ 3.6.2) auf den Ausfuhrmitgliedstaat `.DE` ausweicht. -/
+/-- **Adressatenlücke bei Ausfuhr nach Art. 269 UZK zuvor zum freien Verkehr überlassener
+    Drittlandsware (Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2 vs. Art. 5 Abs. 6 S. 1):**
+    Betroffen ist die Ausfuhr nach **Art. 269 UZK** von Drittlandsware, die zuvor in die Union
+    eingeführt und zum freien Verkehr überlassen wurde (hier brasilianischer Kaffee,
+    `erzeugerMitgliedstaat = none`, anschließend aus Deutschland `.DE` ausgeführt) — ausdrücklich
+    abzugrenzen von der zollrechtlichen Wiederausfuhr von Nicht-Unionsware nach **Art. 270 UZK**
+    (außerhalb der EUDR gemäß Kommissionsleitlinie `C/2026/3896`, Abschnitt 2, S. 5).
+    Für *vorab* bekannte Nichtkonformität benennt Art. 5 Abs. 6 S. 1 ausdrücklich `.DE`, während
+    der Wortlaut der Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für *nachträglich* bekannte
+    Nichtkonformität keinen zuständigen Mitgliedstaat bestimmt und erst die Kommissions-FAQ
+    (§ 3.6.2 — ausdrücklich für *nachgelagerte Marktteilnehmer* formuliert, auf Art. 4 Abs. 5
+    nur im Wege der Analogie übertragbar) auf den Ausfuhrmitgliedstaat `.DE` ausweicht. -/
 theorem art4_5_und_art5_5_wiederausfuhr_drittland_adressatenluecke :
     adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
       .vorAusfuhr none .DE = .behoerdeAusfuhrMitgliedstaat .DE ∧

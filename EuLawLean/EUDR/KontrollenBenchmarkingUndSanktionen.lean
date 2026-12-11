@@ -45,7 +45,8 @@ Modelliert:
   Verkehrs- und Art.-13-Verbot bei schwerwiegendem oder wiederholtem Verstoß (Buchst. e–f) sowie
   `30-Tage`-Mitteilungsfrist ab Rechtskraft (Abs. 3). Hinweis auf den fortbestehenden Verweis auf
   RL 2008/99/EG in Art. 25 Abs. 1 (trotz Neubekanntmachung durch `VO (EU) 2025/2650`), rechtlich
-  aufgefangen durch die Umleitungsnorm Art. 28 RL (EU) 2024/1203.
+  aufgefangen durch die Umleitungsnorm Art. 26 RL (EU) 2024/1203 (für die an RL (EU) 2024/1203
+  gebundenen Mitgliedstaaten; Umsetzungsfrist nach Art. 28: 21. Mai 2026).
 * **Art. 26–28 (Zollkontrollen & EU CSW-CERTEX):** Ausdrücklicher Ausschluss von Kapitel VII
   VO (EU) 2019/1020 (Art. 26 Abs. 1 Satz 3), Pflicht zur Referenz- bzw. Identifikationsnummer-Angabe
   mit Ausnahme für Ausfuhren nachgelagerter Marktteilnehmer (Art. 26 Abs. 4 Satz 3),
