@@ -256,6 +256,12 @@ structure HolzPapierVerpackungLage where
       Abschnitt 3 S. 9 — nicht das spätere Herstellungsdatum der Verpackung. -/
   erzeugungsDatumRohstoff : DatumZahl
   stichtag : DatumZahl
+  /-- Fällt die Holzverpackung (z. B. eigenständig in Verkehr gebrachte Holzpalette der
+      Position `4415`) unter den Anhang der Holzhandels-VO (EU) Nr. 995/2010 (relevant für
+      die Rückausnahme des Art. 37 Abs. 3 EUDR ab `31. Dezember 2029` bei vor dem `29. Juni 2023`
+      geschlagenem Holz; `none` → ehrlich `.offen`, sobald nur die EUTR-Eigenschaft den
+      Ausschlag gibt)? -/
+  altHolzNachVO995_2010 : Option Bool := none
   /-- PPWR Art. 5 Abs. 4: Schwermetall-Gesamtkonzentration in mg/kg (`≤ 100`). -/
   schwermetallMgProKg : Nat
   /-- PPWR Art. 5 Abs. 4 i. V. m. Art. 70 Abs. 3: Geltend gemachte Ausnahme für geschlossene
@@ -303,15 +309,22 @@ deriving DecidableEq, Repr
 def pruefeHolzPapierVerpackungEudrPpwr (v : HolzPapierVerpackungLage) :
     VerpackungDoppelPruefung where
   eudrErfasst :=
-    erzeugnisImAnwendungsbereich
-      { rohstoff := .holz, anhangI := v.anhangI,
-        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
-        musterOderPruefungAnm5 := false,
-        ausschliesslichLebenszyklusAbfall := v.altpapierOderLebenszyklusAbfall,
-        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
-        verpackung := v.verpackung, geschaeftsvorgang := v.geschaeftsvorgang,
-        erzeugungsDatumRohstoff := v.erzeugungsDatumRohstoff, handelsDatum := v.stichtag,
-        altHolzNachVO995_2010 := false }
+    let pruefeMitAltHolz (istAltHolz : Bool) : Ergebnis :=
+      erzeugnisImAnwendungsbereich
+        { rohstoff := .holz, anhangI := v.anhangI,
+          enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+          musterOderPruefungAnm5 := false,
+          ausschliesslichLebenszyklusAbfall := v.altpapierOderLebenszyklusAbfall,
+          nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+          verpackung := v.verpackung, geschaeftsvorgang := v.geschaeftsvorgang,
+          erzeugungsDatumRohstoff := v.erzeugungsDatumRohstoff, handelsDatum := v.stichtag,
+          altHolzNachVO995_2010 := istAltHolz }
+    match v.altHolzNachVO995_2010 with
+    | some b => pruefeMitAltHolz b
+    | none =>
+      let rFalse := pruefeMitAltHolz false
+      let rTrue := pruefeMitAltHolz true
+      if rFalse == rTrue then rFalse else .offen
   ppwrSchwermetallKonform :=
     PPWR.schwermetallKonform v.stichtag v.schwermetallMgProKg v.ppwrGeschlossenerKreislaufAusnahme
   ppwrRecyclingZulaessig :=
@@ -609,6 +622,76 @@ theorem bruecke3_ppwr_verpackungs_schere :
         ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
         ppwrArt29Ausnahme := .keine }).ppwrRecyclingZulaessig = .nein :=
   ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Brücke 3b (EUDR × PPWR — Altholz-Rückausnahme Art. 37 Abs. 3 bei Holzpaletten `ex 4415`):**
+    Für eine unbenutzte, eigenständig erstmals in Verkehr gebrachte Holzpalette aus vor dem
+    `29. Juni 2023` geschlagenem Holz (`erzeugungsDatumRohstoff := 20230628`):
+    1. Am `30. Dezember 2029` ergibt sich unabhängig von `altHolzNachVO995_2010` (`some true`,
+       `some false`, `none`) stets `eudrErfasst = .nein`.
+    2. Am `31. Dezember 2029` und `1. Januar 2030` ergibt sich paritätisch zu
+       `erzeugnisImAnwendungsbereich`: `some true → .ja`, `some false → .nein`, `none → .offen`.
+    3. Bei `.einwegMitAnderemErzeugnis` oder bloßer `.bereitstellungAufDemMarkt` am `31. Dezember 2029`
+       bleibt `eudrErfasst = .nein` — selbst für `some true` und `none`. -/
+theorem bruecke3_ppwr_altholz_art37_abs3_regression :
+    let palette (stichtag : DatumZahl) (verp : VerpackungsVerwendung)
+        (vorgang : GeschaeftsvorgangEUDR) (altHolz : Option Bool) : HolzPapierVerpackungLage :=
+      { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
+        verpackung := verp, geschaeftsvorgang := vorgang,
+        erzeugungsDatumRohstoff := 20230628, stichtag := stichtag,
+        altHolzNachVO995_2010 := altHolz,
+        schwermetallMgProKg := 80, dfrProzent := 85,
+        ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
+        ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
+        ppwrVerwendetZurBefoerderungArt29Abs1 := some false,
+        ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
+        ppwrArt29Ausnahme := .keine }
+    let direkt (stichtag : DatumZahl) (altHolz : Bool) : Ergebnis :=
+      erzeugnisImAnwendungsbereich
+        { rohstoff := .holz, anhangI := .regulaerImAnhangI,
+          enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+          musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
+          nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+          verpackung := .eigenstaendigesErzeugnis,
+          geschaeftsvorgang := .erstmaligesInverkehrbringen,
+          erzeugungsDatumRohstoff := 20230628, handelsDatum := stichtag,
+          altHolzNachVO995_2010 := altHolz }
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291230 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291230 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some false))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291230 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen none)).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = .ja ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = direkt 20291231 true ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some false))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some false))).eudrErfasst = direkt 20291231 false ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen none)).eudrErfasst = .offen ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20300101 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = .ja ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20300101 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = direkt 20300101 true ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20300101 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some false))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20300101 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen (some false))).eudrErfasst = direkt 20300101 false ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20300101 .eigenstaendigesErzeugnis .erstmaligesInverkehrbringen none)).eudrErfasst = .offen ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .einwegMitAnderemErzeugnis .erstmaligesInverkehrbringen (some true))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .einwegMitAnderemErzeugnis .erstmaligesInverkehrbringen none)).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .bereitstellungAufDemMarkt (some true))).eudrErfasst = .nein ∧
+    (pruefeHolzPapierVerpackungEudrPpwr (palette 20291231 .eigenstaendigesErzeugnis .bereitstellungAufDemMarkt none)).eudrErfasst = .nein := by
+  decide
+
+/-- **Kleene-Monotonie von `pruefeHolzPapierVerpackungEudrPpwr` (`altHolzNachVO995_2010`: `none → some b`):**
+    Die Nachlieferung der EUTR-Altholz-Einordnung (`some b`) kippt ein bei `none` bereits
+    feststehendes `.ja` oder `.nein` niemals um; `.offen` entsteht genau dann, wenn ausschließlich
+    die EUTR-Eigenschaft den Ausschlag gibt. -/
+theorem pruefeHolzPapierVerpackungEudrPpwr_monoton_altHolz
+    (v : HolzPapierVerpackungLage) (b : Bool) :
+    ergebnisInfoLe
+      (pruefeHolzPapierVerpackungEudrPpwr { v with altHolzNachVO995_2010 := none }).eudrErfasst
+      (pruefeHolzPapierVerpackungEudrPpwr { v with altHolzNachVO995_2010 := some b }).eudrErfasst := by
+  simp only [pruefeHolzPapierVerpackungEudrPpwr, ergebnisInfoLe]
+  cases b
+  · split
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  · split
+    · rename_i h
+      exact Or.inr (beq_iff_eq.mp h)
+    · exact Or.inl rfl
 
 /-- **Brücke 4 (EUDR × Verbandsklagen-RL):** Unmittelbare Verbandsklagen wegen EUDR-Verstößen
     sind unionsrechtlich ausgeschlossen (`.nein`), während Art. 32 EUDR bei ausreichendem nationalen

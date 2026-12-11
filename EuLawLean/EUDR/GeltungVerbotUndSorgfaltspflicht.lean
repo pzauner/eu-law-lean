@@ -759,7 +759,7 @@ def vo995_2010GiltFortArt37Abs2 (f : EudrFassung) (vorgang : GeschaeftsvorgangEU
   datum ≥ aufhebungHolzVOStichtag f && bisGrenze
 
 /-- Art. 37 Abs. 3 (Wortlaut in DE „ab dem 31. Dezember 2029“, EN „from 31 December 2029“,
-    FR „à compter du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz bei erstmaligem
+    FR „à partir du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz bei erstmaligem
     Inverkehrbringen am `datum` bereits Art. 3 EUDR entsprechen? -/
 def eudrArt3GiltFuerAltholzArt37Abs3 (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
     (erzeugungsDatumRohstoff datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
