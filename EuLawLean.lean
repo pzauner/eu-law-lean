@@ -163,3 +163,6 @@ import EuLawLean.OffenesInternet.CrossActBrueckenUndStichtage
 import EuLawLean.VerbraucherADR.GeltungVerfahrenUndQualitaet
 import EuLawLean.VerbraucherADR.InformationspflichtenUndReform2025
 import EuLawLean.VerbraucherADR.CrossActBrueckenUndStichtage
+import EuLawLean.ESPR.GeltungOekodesignUndProduktpass
+import EuLawLean.ESPR.VernichtungsverbotUndWirtschaftsakteure
+import EuLawLean.ESPR.MarktueberwachungUndCrossActBruecken
