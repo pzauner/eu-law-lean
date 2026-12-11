@@ -7,34 +7,48 @@ Rechtsakt und Fassung:
 * **Richtlinie (EU) 2022/2557 des Europäischen Parlaments und des Rates vom 14. Dezember 2022**
   über die Resilienz kritischer Einrichtungen und zur Aufhebung der Richtlinie 2008/114/EG des
   Rates (CER-Richtlinie), Amtsblatt der Europäischen Union Nr. L 333 vom 27. 12. 2022, S. 164–198
-  (CELEX `32022L2557`).
+  (CELEX `32022L2557`; DE/EN/FR unverändert; sprachlich begrenzte Berichtigungen
+  `32022L2557R(01)` vom 30. 3. 2023 [FI/HR] und `32022L2557R(02)` vom 16. 10. 2025 [HU]).
 
 CELLAR- und Mehrsprachenprüfung (DE/EN/FR, Stand Dezember 2026):
-* **Art. 21 Abs. 5 Satz 2 (verifizierte DE vs. EN/FR Sprachfassungsdivergenz):**
+* **Art. 14 Abs. 1 Buchst. b (verifizierte DE/EN- vs. FR-Sprachabweichung):**
+  - DE/EN: Zugriff auf Räumlichkeiten, Informationen **oder** Kontrollsysteme (alternativ — erfasst
+    auch einen reinen Fernzugriff auf ein Kontrollsystem ohne Zugang zu Räumlichkeiten).
+  - FR: verbindet Räumlichkeiten und Informations- oder Kontrollsysteme mit „*et*“ (isoliert
+    kumulativ gelesen).
+* **Art. 14 Abs. 1 Buchst. c (verifizierte DE- vs. EN/FR-Sprachabweichung):**
+  - DE: „für die Besetzung von Positionen, die unter die in den Buchstaben a **und** b festgelegten
+    Kriterien fallen“ (isoliert kumulativ gelesen).
+  - EN/FR: ausdrücklich die Kriterien der Buchstaben a **oder** b (erfasst auch Bewerbungen für
+    eine sensible Funktion nach Buchst. a ohne Zugriffsberechtigung nach Buchst. b).
+* **Art. 21 Abs. 5 Satz 2 (verifizierte DE- vs. EN/FR-Sprachfassungsdivergenz):**
   - DE: „… in Bezug auf eine **in den Anwendungsbereich dieser Richtlinie** fallende Einrichtung
     auszuüben, die gemäß der vorliegenden Richtlinie als kritische Einrichtung eingestuft wurde.“
-    (tautologischer Verweis auf die CER-Richtlinie selbst, im Widerspruch sogar zu DE ErwG 40:
-    „in den Anwendungsbereich **jener** Richtlinie fallende Einrichtung“).
+    (mehrdeutiger / tautologischer Verweis auf die CER-Richtlinie selbst, im Widerspruch zu DE
+    ErwG 40: „in den Anwendungsbereich **jener** Richtlinie fallende Einrichtung“).
   - EN: *„in relation to an entity **under that Directive** that has been identified as a critical
     entity under this Directive“* (`that Directive` = NIS-2-RL (EU) 2022/2555).
   - FR: *„à l’égard d’une entité **relevant de ladite directive** qui a été désignée en tant
     qu’entité critique en vertu de la présente directive“* (`ladite directive` = NIS-2-RL).
-* **Art. 21 Abs. 2 (sprachübergreifend identische Einschränkung in DE, EN und FR):**
+  - Kompetenzvorbehalt: Auch bei isolierter DE-Lesart entsteht durch ein Amtshilfeersuchen keine
+    Aufsichts- oder Durchsetzungsbefugnis einer NIS-2-Behörde gegenüber einem NIS-2-fremden
+    Adressaten.
+* **Art. 21 Abs. 2 (sprachübergreifend identische Formulierung in DE, EN und FR):**
   Alle drei Amtssprachen formulieren die behördliche Informations- und Auditnachweis-Befugnis
   des Art. 21 Abs. 2 ausdrücklich für „Einrichtungen gemäß der Richtlinie (EU) 2022/2555, die die
-  Mitgliedstaaten gemäß dieser Richtlinie als kritische Einrichtungen eingestuft haben“
-  (EN: *„entities under Directive (EU) 2022/2555 that Member States have identified as critical
-  entities under this Directive“*; FR: *„les entités en vertu de la directive (UE) 2022/2555 que
-  les États membres ont recensées en tant qu’entités critiques en vertu de la présente
-  directive“*), im Gegensatz zu Art. 21 Abs. 1 (alle kritischen Einrichtungen).
-* **Art. 15 Abs. 1 UAbs. 1 Satz 2 vs. ErwG 33 (Fristanker des ausführlichen Monatsberichts,
-  sprachübergreifend identisch in DE, EN und FR):**
+  Mitgliedstaaten gemäß dieser Richtlinie als kritische Einrichtungen eingestuft haben“. Ein
+  praktisch tragfähiger Restfall setzt voraus, dass eine Einrichtung trotz Art. 2 Abs. 3 NIS-2
+  außerhalb der NIS-2-RL liegt und zugleich trotz Art. 8 CER in Kapitel VI CER verbleibt.
+* **Art. 15 Abs. 1 UAbs. 1 Satz 2 vs. ErwG 33 (sprachübergreifende Ankerspannung in DE/EN/FR):**
   - Operativer **Art. 15 Abs. 1**: Erstmeldung spätestens 24 Stunden nach Bewusstwerden,
     „gegebenenfalls gefolgt von einem ausführlichen Bericht spätestens einen Monat **danach**“
     (EN: *„no later than one month thereafter“*; FR: *„au plus tard un mois après“* — Anknüpfung
-    an die Erstmeldung bzw. Kenntnisnahme).
+    an die Erstmeldung).
   - **ErwG 33**: „spätestens einen Monat **nach dem Sicherheitsvorfall**“ (EN: *„no later than
     one month after the incident“*; FR: *„au plus tard un mois après l’incident“*).
+  - Rangverhältnis (EuGH Rs. C-162/97, *Nilsson*, Rn. 54): ErwG 33 kann Art. 15 Abs. 1 auslegen,
+    begründet aber mangels Bindungswirkung keine eigenständige strengere Pflicht neben dem
+    operativen Artikeltext; die Modellierung dokumentiert dieses Auslegungsrisiko.
 
 Modelliert:
 * **Art. 6 Abs. 3–5 & Art. 12 Abs. 1–2**: Mitteilung an die Einrichtung und an die NIS-2-Behörde
@@ -451,19 +465,23 @@ theorem alleSechsResilienzBereicheErfuellt_monoton
 
 /-- Gesamtprüfung der Resilienzpflichten nach **Art. 13 Abs. 1–3**:
     * Bei Nichtanwendbarkeit von Kapitel III kein Verstoß (`.ja` i. S. v. pflichtenfrei).
-    * Behördliche Erklärung vollständiger Gleichwertigkeit bestehender Maßnahmen (Art. 13 Abs. 2
-      Satz 3) ersetzt die Einzelmaßnahmen des Abs. 1–2, lässt aber die Benennung des
-      Verbindungsbeauftragten (Art. 13 Abs. 3) unberührt! -/
+    * Die behördliche Erklärung vollständiger Gleichwertigkeit bestehender Maßnahmen nach
+      **Art. 13 Abs. 2 Satz 3** deckt ausschließlich die in Abs. 1 genannten technischen,
+      sicherheitsbezogenen und organisatorischen Maßnahmen ab. Sie ersetzt ausdrücklich **weder**
+      die Pflicht zu einem vorhandenen und angewandten Resilienzplan (oder gleichwertigen
+      Dokumenten nach **Art. 13 Abs. 2 Satz 1–2**) **noch** die Benennung eines
+      Verbindungsbeauftragten (**Art. 13 Abs. 3**)! -/
 def resilienzPflichtenErfuelltArt13 (r : ResilienzPlanSachverhaltArt13) : Ergebnis :=
   let pflichtfrei := optionBoolNichtZuErgebnis r.kapitelIIIAktiv
-  let massnahmenUndPlan :=
+  let massnahmenAbs1 :=
     ergebnisOder (optionBoolZuErgebnis r.bestehendeMassnahmenAlsVollEntsprechendErklaert)
       (ergebnisUnd (alleSechsResilienzBereicheErfuellt r.massnahmeUmgesetzt)
         (ergebnisUnd (optionBoolZuErgebnis r.externeDienstleisterBeruecksichtigt)
-          (ergebnisUnd (optionBoolZuErgebnis r.resilienzplanVorhandenUndAngewandt)
-            (optionBoolZuErgebnis r.angemessenUndVerhaeltnismaessig))))
+          (optionBoolZuErgebnis r.angemessenUndVerhaeltnismaessig)))
   let gesamtErfuellt :=
-    ergebnisUnd massnahmenUndPlan (optionBoolZuErgebnis r.verbindungsbeauftragterBenannt)
+    ergebnisUnd massnahmenAbs1
+      (ergebnisUnd (optionBoolZuErgebnis r.resilienzplanVorhandenUndAngewandt)
+        (optionBoolZuErgebnis r.verbindungsbeauftragterBenannt))
   ergebnisOder pflichtfrei gesamtErfuellt
 
 theorem resilienzPflichtenErfuelltArt13_monoton
@@ -480,33 +498,98 @@ theorem resilienzPflichtenErfuelltArt13_monoton
       (resilienzPflichtenErfuelltArt13 r₂) := by
   unfold resilienzPflichtenErfuelltArt13
   apply ergebnisOder_monoton (optionBoolNichtZuErgebnis_monoton hk)
-  apply ergebnisUnd_monoton _ (optionBoolZuErgebnis_monoton hv)
-  apply ergebnisOder_monoton (optionBoolZuErgebnis_monoton hg)
-  apply ergebnisUnd_monoton (alleSechsResilienzBereicheErfuellt_monoton hm)
-  apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton he)
-  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp) (optionBoolZuErgebnis_monoton ha)
+  apply ergebnisUnd_monoton
+  · apply ergebnisOder_monoton (optionBoolZuErgebnis_monoton hg)
+    apply ergebnisUnd_monoton (alleSechsResilienzBereicheErfuellt_monoton hm)
+    exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton he) (optionBoolZuErgebnis_monoton ha)
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp) (optionBoolZuErgebnis_monoton hv)
 
 /-! ## Zuverlässigkeitsüberprüfungen und ECRIS (Art. 14) -/
 
 /-- Personenkategorien für zulässige Anträge auf Zuverlässigkeitsüberprüfungen nach
-    **Art. 14 Abs. 1 Buchst. a–c**. -/
+    **Art. 14 Abs. 1 Buchst. a–c** (systematische Lesart im Einklang mit DE/EN zu Buchst. b und
+    EN/FR zu Buchst. c; die Sprachabweichungen in Buchst. b [FR „et“] und Buchst. c [DE „a und b“]
+    werden zusätzlich über `LesartArt14Abs1BuchstB`, `LesartArt14Abs1BuchstC` und
+    `personErfasstNachArt14Abs1` explizit modelliert). -/
 inductive ZuverlaessigkeitsPersonenkategorieArt14 where
   /-- Buchst. a: Personen mit sensiblen Funktionen in oder zugunsten der kritischen Einrichtung. -/
   | sensibleFunktion
   /-- Buchst. b: Personen mit direktem Zugriff oder Fernzugriff auf Räumlichkeiten, Informationen
-      oder Kontrollsysteme. -/
+      oder Kontrollsysteme (DE/EN alternativ „oder“; FR verbindet Räumlichkeiten sowie
+      Informations- und Kontrollsysteme mit „et“). -/
   | direktOderFernzugriff
-  /-- Buchst. c: Bewerber für Positionen nach Buchst. a oder b. -/
+  /-- Buchst. c: Bewerber für Positionen nach Buchst. a oder b (EN/FR ausdrücklich „oder“;
+      DE nennt wörtlich „in den Buchstaben a und b festgelegten Kriterien“). -/
   | bewerberFuerSensibleOderZugriffsPosition
   /-- Sonstige Beschäftigte ohne Bezug zu Buchst. a–c (unzulässiger Anlass!). -/
   | sonstigeOhneBezug
 deriving DecidableEq, Repr
 
-/-- Ist die Personenkategorie nach Art. 14 Abs. 1 Buchst. a–c grundsätzlich überprüfungsfähig? -/
+/-- Ist die Personenkategorie nach der systematischen Lesart des Art. 14 Abs. 1 Buchst. a–c
+    grundsätzlich überprüfungsfähig? -/
 def ZuverlaessigkeitsPersonenkategorieArt14.istZulaessig :
     ZuverlaessigkeitsPersonenkategorieArt14 → Bool
   | .sonstigeOhneBezug => false
   | _ => true
+
+/-- Auslegungslesart zur DE/EN-vs.-FR-Sprachabweichung in **Art. 14 Abs. 1 Buchst. b**:
+    * `.deEnAlternativOder`: DE und EN nennen Zugriff auf Räumlichkeiten, Informationen **oder**
+      Kontrollsysteme (auch ein reiner Fernzugriff auf ein Kontrollsystem ohne Räumlichkeitszugang
+      genügt).
+    * `.frKumulativEt`: FR verbindet Räumlichkeiten und Informations- oder Kontrollsysteme mit
+      „*et*“ (isoliert gelesen wäre neben dem Systemzugriff zusätzlich Zugang zu Räumlichkeiten
+      erforderlich). -/
+inductive LesartArt14Abs1BuchstB where
+  | deEnAlternativOder
+  | frKumulativEt
+deriving DecidableEq, Repr
+
+/-- Auslegungslesart zur DE-vs.-EN/FR-Sprachabweichung in **Art. 14 Abs. 1 Buchst. c**:
+    * `.enFrAlternativOder`: EN und FR verweisen ausdrücklich auf die Kriterien der Buchstaben
+      a **oder** b (systematische Lesart: auch Bewerbungen für eine sensible Funktion nach Buchst. a
+      ohne Zugriffsberechtigung nach Buchst. b sind erfasst).
+    * `.deWortlautKumulativUnd`: Isolierter deutscher Wortlaut („in den Buchstaben a **und** b
+      festgelegten Kriterien“) — würde Bewerber nur bei kumulativem Vorliegen von a und b erfassen. -/
+inductive LesartArt14Abs1BuchstC where
+  | enFrAlternativOder
+  | deWortlautKumulativUnd
+deriving DecidableEq, Repr
+
+/-- Detailliertes Positions- und Bewerbungsprofil zur Abgrenzung der beiden Sprachabweichungen in
+    **Art. 14 Abs. 1 Buchst. b und c**. -/
+structure PersonenProfilArt14Abs1 where
+  /-- Bewerbung auf eine Position (Buchst. c) vs. bereits bestehende Funktion/Berechtigung (a/b). -/
+  istBewerberBuchstC : Bool
+  /-- Buchst. a: Sensible Funktion in oder zugunsten der kritischen Einrichtung. -/
+  sensibleFunktionBuchstA : Bool
+  /-- Buchst. b Teil 1: Direkter Zugriff oder Fernzugriff auf Räumlichkeiten. -/
+  zugriffAufRaeumlichkeiten : Bool
+  /-- Buchst. b Teil 2: Direkter Zugriff oder Fernzugriff auf Informationen oder Kontrollsysteme. -/
+  zugriffAufInformationenOderKontrollsysteme : Bool
+deriving DecidableEq, Repr
+
+/-- Prüft das Kriterium des **Art. 14 Abs. 1 Buchst. b** unter expliziter Lesart `lB`. -/
+def erfuelltBuchstBArt14 (lB : LesartArt14Abs1BuchstB) (p : PersonenProfilArt14Abs1) : Bool :=
+  match lB with
+  | .deEnAlternativOder =>
+    p.zugriffAufRaeumlichkeiten || p.zugriffAufInformationenOderKontrollsysteme
+  | .frKumulativEt =>
+    p.zugriffAufRaeumlichkeiten && p.zugriffAufInformationenOderKontrollsysteme
+
+/-- Prüft die persönliche Erfassung nach **Art. 14 Abs. 1 Buchst. a–c** unter beiden
+    Sprachfassungs-Lesarten (`lB` für Buchst. b, `lC` für Buchst. c). -/
+def personErfasstNachArt14Abs1
+    (lB : LesartArt14Abs1BuchstB)
+    (lC : LesartArt14Abs1BuchstC)
+    (p : PersonenProfilArt14Abs1) : Bool :=
+  let a := p.sensibleFunktionBuchstA
+  let b := erfuelltBuchstBArt14 lB p
+  if !p.istBewerberBuchstC then
+    a || b
+  else
+    match lC with
+    | .enFrAlternativOder => a || b
+    | .deWortlautKumulativUnd => a && b
 
 /-- ECRIS-Antwortfrist der Zentralbehörden nach **Art. 14 Abs. 3 UAbs. 2** i. V. m. Art. 8 Abs. 1
     Rahmenbeschluss 2009/315/JI: **10 Arbeitstage** nach Eingang des Ersuchens. -/
@@ -610,14 +693,16 @@ theorem mem_alle (p : ErheblichkeitsParameterArt15) : p ∈ alle := by cases p <
 
 end ErheblichkeitsParameterArt15
 
-/-- Auslegungslesart zum Fristbeginn des **ausführlichen Monatsberichts** (innerhalb der
-    CER-Richtlinie sprachübergreifend in DE, EN und FR angelegt):
-    * `.art15Abs1AbErstmeldung`: Operativer Wortlaut des **Art. 15 Abs. 1** („spätestens einen
-      Monat **danach**“ / EN *„one month thereafter“* / FR *„un mois après“* — gerechnet ab der
-      Erstmeldung).
-    * `.erwg33AbSicherheitsvorfall`: Wortlaut des **ErwG 33** („spätestens einen Monat **nach dem
-      Sicherheitsvorfall**“ / EN *„one month after the incident“* / FR *„un mois après
-      l’incident“* — bei verspäteter Entdeckung enger als Art. 15 Abs. 1!). -/
+/-- Auslegungslesart zum Fristbeginn des **ausführlichen Monatsberichts** (sprachübergreifende
+    Ankerspannung zwischen operativem Art. 15 Abs. 1 und ErwG 33 in DE, EN und FR):
+    * `.art15Abs1AbErstmeldung`: Verbindlicher operativer Wortlaut des **Art. 15 Abs. 1**
+      („spätestens einen Monat **danach**“ / EN *„one month thereafter“* / FR *„un mois après“* —
+      Anker ist die Erstmeldung).
+    * `.erwg33AbSicherheitsvorfall`: Nicht verbindlicher Erwägungsgrund **ErwG 33** („spätestens
+      einen Monat **nach dem Sicherheitsvorfall**“ / EN *„one month after the incident“* / FR
+      *„un mois après l’incident“*). Nach EuGH Rs. C-162/97 (*Nilsson*, Rn. 54) kann ein
+      Erwägungsgrund den Artikel auslegen, begründet aber keine eigenständige strengere Pflicht;
+      diese Lesart dokumentiert daher das praktische **Auslegungsrisiko** bei verspäteter Entdeckung. -/
 inductive LesartArt15MonatsfristAnker where
   | art15Abs1AbErstmeldung
   | erwg33AbSicherheitsvorfall
@@ -626,7 +711,8 @@ deriving DecidableEq, Repr
 /-- Sachverhalt zur Prüfung einer Vorfallmeldung nach **Art. 15 Abs. 1–2**. -/
 structure VorfallMeldungSachverhaltArt15 where
   /-- Art. 15 Abs. 1 Satz 1: Stört der Sicherheitsvorfall die Erbringung wesentlicher Dienste
-      erheblich oder könnte er sie erheblich stören (anhand der Parameter a–c)? -/
+      erheblich oder könnte er sie erheblich stören (anhand der Parameter a–c)?
+      Bei `some false` besteht keine Meldepflicht nach Art. 15 Abs. 1! -/
   erheblicheStoerungOderPotenzial : Option Bool
   /-- Stunden zwischen Bewusstwerden des Sicherheitsvorfalls und Übermittlung der Erstmeldung. -/
   stundenBisErstmeldung : Nat
@@ -635,6 +721,9 @@ structure VorfallMeldungSachverhaltArt15 where
   /-- Art. 15 Abs. 1 Satz 2 („außer wenn dies in operativer Hinsicht nicht möglich ist“):
       War die Einhaltung der 24-Stunden-Frist in operativer Hinsicht unmöglich? -/
   operativUnmoeglich : Option Bool
+  /-- Art. 15 Abs. 1 Satz 2 („gegebenenfalls gefolgt von einem ausführlichen Bericht“):
+      Ist nach Art/Umfang des Vorfalls ein ausführlicher Monatsbericht erforderlich? -/
+  ausfuehrlicherBerichtErforderlich : Option Bool
   /-- Dauer zwischen Erstmeldung und ausführlichem Bericht (Anker Art. 15 Abs. 1). -/
   dauerBerichtAbErstmeldung : MonatsDauer
   /-- Dauer zwischen Sicherheitsvorfall und ausführlichem Bericht (Anker ErwG 33). -/
@@ -644,50 +733,104 @@ structure VorfallMeldungSachverhaltArt15 where
   betroffeneMitgliedstaaten : Nat
 deriving DecidableEq, Repr
 
-/-- Prüft die Fristgerechtigkeit der **Erstmeldung** nach **Art. 15 Abs. 1**:
-    * Unverzügliche Meldung ist stets erforderlich (`unverzueglichGemeldet = some false` → `.nein`).
-    * Bei `≤ 24 h` entscheidet allein `unverzueglichGemeldet` (`some true` → `.ja`, `none` → `.offen`).
-    * Bei `> 24 h` führt fehlende operative Unmöglichkeit (`operativUnmoeglich = some false`)
-      zwingend zu `.nein`; bei bestätigter operativer Unmöglichkeit (`some true`) entscheidet
-      weiterhin die Unverzüglichkeit (`unverzueglichGemeldet`), während `operativUnmoeglich = none`
-      ehrlich `.offen` liefert (sofern nicht schon `unverzueglichGemeldet = some false`).
+/-- Prüft die Erfüllung/Fristgerechtigkeit der **Erstmeldung** nach **Art. 15 Abs. 1** unter
+    Auswertung der Meldepflicht-Schwelle (`erheblicheStoerungOderPotenzial`):
+    * Fehlt eine erhebliche Störung bzw. ein Störungspotenzial (`erheblicheStoerungOderPotenzial =
+      some false`), besteht keine Meldepflicht nach Art. 15 Abs. 1 → `.ja` (kein Fristverstoß).
+    * Bei bestehender Meldepflicht (`some true`):
+      - Unverzügliche Meldung ist stets erforderlich (`unverzueglichGemeldet = some false` → `.nein`).
+      - Bei `≤ 24 h` entscheidet allein `unverzueglichGemeldet` (`some true` → `.ja`, `none` → `.offen`).
+      - Bei `> 24 h` führt fehlende operative Unmöglichkeit (`operativUnmoeglich = some false`)
+        zwingend zu `.nein`; bei bestätigter operativer Unmöglichkeit (`some true`) entscheidet
+        weiterhin `unverzueglichGemeldet`, bei `none` ehrlich `.offen`.
+    * Ist die Erheblichkeit unbekannt (`none`), liefert eine fristgerechte Meldung `.ja` und eine
+      verspätete Meldung ehrlich `.offen`.
     Wichtiger Unterschied zu NIS-2 Art. 23 Abs. 4 Buchst. a („in jedem Fall aber innerhalb von
     24 Stunden“ ohne operative Ausnahme)! -/
 def erstmeldungFristgerechtArt15 (v : VorfallMeldungSachverhaltArt15) : Ergebnis :=
+  let pflichtfrei := optionBoolNichtZuErgebnis v.erheblicheStoerungOderPotenzial
   let frist24OderOperativUnmoeglich : Ergebnis :=
     if v.stundenBisErstmeldung ≤ erstmeldungMaxStundenArt15 then
       .ja
     else
       optionBoolZuErgebnis v.operativUnmoeglich
-  ergebnisUnd (optionBoolZuErgebnis v.unverzueglichGemeldet) frist24OderOperativUnmoeglich
+  let fristOk :=
+    ergebnisUnd (optionBoolZuErgebnis v.unverzueglichGemeldet) frist24OderOperativUnmoeglich
+  ergebnisOder pflichtfrei fristOk
 
 theorem erstmeldungFristgerechtArt15_monoton
     {v₁ v₂ : VorfallMeldungSachverhaltArt15}
+    (he : optionBoolInfoLe v₁.erheblicheStoerungOderPotenzial v₂.erheblicheStoerungOderPotenzial)
     (hs : v₁.stundenBisErstmeldung = v₂.stundenBisErstmeldung)
     (hu : optionBoolInfoLe v₁.unverzueglichGemeldet v₂.unverzueglichGemeldet)
     (ho : optionBoolInfoLe v₁.operativUnmoeglich v₂.operativUnmoeglich) :
     ergebnisInfoLe (erstmeldungFristgerechtArt15 v₁) (erstmeldungFristgerechtArt15 v₂) := by
   unfold erstmeldungFristgerechtArt15
   rw [hs]
+  apply ergebnisOder_monoton (optionBoolNichtZuErgebnis_monoton he)
   apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hu)
   split
   · exact ergebnisInfoLe_refl _
   · exact optionBoolZuErgebnis_monoton ho
 
 /-- Prüft die 1-Monats-Frist für den **ausführlichen Bericht** nach **Art. 15 Abs. 1** (bzw.
-    **ErwG 33**) unter expliziter Wahl der Lesart `lesart`. -/
+    Auslegungsrisiko **ErwG 33**) unter expliziter Auswertung sowohl der **Erheblichkeit**
+    (`erheblicheStoerungOderPotenzial`) als auch der **Erforderlichkeit** („gegebenenfalls“,
+    `ausfuehrlicherBerichtErforderlich`):
+    * Ist die Störung nicht erheblich (`some false`) ODER ist ein ausführlicher Bericht nicht
+      erforderlich (`some false`), besteht keine Berichtspflicht → `.ja`.
+    * Andernfalls gilt bei fristgerechter Vorlage `.ja`, bei Überschreitung (und bestätigter
+      Erheblichkeit sowie Erforderlichkeit) `.nein`, bei unbekannter Erheblichkeit oder
+      Erforderlichkeit und Fristüberschreitung ehrlich `.offen`. -/
 def ausfuehrlicherBerichtFristgerechtArt15
-    (lesart : LesartArt15MonatsfristAnker) (v : VorfallMeldungSachverhaltArt15) : Bool :=
+    (lesart : LesartArt15MonatsfristAnker) (v : VorfallMeldungSachverhaltArt15) : Ergebnis :=
+  let pflichtfrei :=
+    ergebnisOder (optionBoolNichtZuErgebnis v.erheblicheStoerungOderPotenzial)
+      (optionBoolNichtZuErgebnis v.ausfuehrlicherBerichtErforderlich)
   let dauer :=
     match lesart with
     | .art15Abs1AbErstmeldung => v.dauerBerichtAbErstmeldung
     | .erwg33AbSicherheitsvorfall => v.dauerBerichtAbVorfall
-  innerhalbMonate dauer ausfuehrlicherBerichtMaxMonateArt15
+  let fristOk := boolZuErgebnis (innerhalbMonate dauer ausfuehrlicherBerichtMaxMonateArt15)
+  ergebnisOder pflichtfrei fristOk
 
-/-- **Art. 15 Abs. 1 UAbs. 2**: Müssen die zuständigen Behörden der betroffenen Mitgliedstaaten
-    den Sicherheitsvorfall an die Kommission melden (`≥ 6` Mitgliedstaaten)? -/
+theorem ausfuehrlicherBerichtFristgerechtArt15_monoton
+    (lesart : LesartArt15MonatsfristAnker)
+    {v₁ v₂ : VorfallMeldungSachverhaltArt15}
+    (he : optionBoolInfoLe v₁.erheblicheStoerungOderPotenzial v₂.erheblicheStoerungOderPotenzial)
+    (hb : optionBoolInfoLe v₁.ausfuehrlicherBerichtErforderlich v₂.ausfuehrlicherBerichtErforderlich)
+    (hd1 : v₁.dauerBerichtAbErstmeldung = v₂.dauerBerichtAbErstmeldung)
+    (hd2 : v₁.dauerBerichtAbVorfall = v₂.dauerBerichtAbVorfall) :
+    ergebnisInfoLe (ausfuehrlicherBerichtFristgerechtArt15 lesart v₁)
+      (ausfuehrlicherBerichtFristgerechtArt15 lesart v₂) := by
+  unfold ausfuehrlicherBerichtFristgerechtArt15
+  cases lesart <;> simp only [hd1, hd2]
+  · apply ergebnisOder_monoton _ (ergebnisInfoLe_refl _)
+    exact ergebnisOder_monoton (optionBoolNichtZuErgebnis_monoton he)
+      (optionBoolNichtZuErgebnis_monoton hb)
+  · apply ergebnisOder_monoton _ (ergebnisInfoLe_refl _)
+    exact ergebnisOder_monoton (optionBoolNichtZuErgebnis_monoton he)
+      (optionBoolNichtZuErgebnis_monoton hb)
+
+/-- **Art. 15 Abs. 1 UAbs. 2 (reine Schwellenprüfung)**: Erreicht die Zahl der betroffenen
+    Mitgliedstaaten die gesetzliche Schwelle (`≥ 6` Mitgliedstaaten)? -/
 def kommissionsMeldungErforderlichArt15 (betroffeneMs : Nat) : Bool :=
   betroffeneMs ≥ kommissionsMeldungSchwelleMsArt15
+
+/-- **Art. 15 Abs. 1 UAbs. 2 (Gesamtprüfung inkl. Erheblichkeit)**: Müssen die zuständigen
+    Behörden der betroffenen Mitgliedstaaten den Sicherheitsvorfall an die Kommission melden? -/
+def kommissionsMeldungPflichtArt15 (v : VorfallMeldungSachverhaltArt15) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis v.erheblicheStoerungOderPotenzial)
+    (boolZuErgebnis (kommissionsMeldungErforderlichArt15 v.betroffeneMitgliedstaaten))
+
+theorem kommissionsMeldungPflichtArt15_monoton
+    {v₁ v₂ : VorfallMeldungSachverhaltArt15}
+    (he : optionBoolInfoLe v₁.erheblicheStoerungOderPotenzial v₂.erheblicheStoerungOderPotenzial)
+    (hm : v₁.betroffeneMitgliedstaaten = v₂.betroffeneMitgliedstaaten) :
+    ergebnisInfoLe (kommissionsMeldungPflichtArt15 v₁) (kommissionsMeldungPflichtArt15 v₂) := by
+  unfold kommissionsMeldungPflichtArt15
+  rw [hm]
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton he) (ergebnisInfoLe_refl _)
 
 /-- **Art. 15 Abs. 2 Satz 2**: Bloße Vorfallmeldungen begründen keine höhere Haftung der
     betreffenden kritischen Einrichtung. -/
@@ -810,16 +953,20 @@ inductive AufsichtsBefugnisArt21 where
   | behebungsAnweisungAbs3
 deriving DecidableEq, Repr
 
-/-- Auslegungslesart zur sprachübergreifend (DE/EN/FR) identischen Wortlautverengung in
+/-- Auslegungslesart zur sprachübergreifend (DE/EN/FR) identischen Adressierung in
     **Art. 21 Abs. 2** („von den Einrichtungen gemäß der Richtlinie (EU) 2022/2555, die die
     Mitgliedstaaten gemäß dieser Richtlinie als kritische Einrichtungen eingestuft haben“):
-    * `.strengerWortlautNurNis2Einrichtungen`: Befugnis nach Abs. 2 greift nur, wenn die kritische
-      Einrichtung auch in den Anwendungsbereich der NIS-2-RL (EU) 2022/2555 fällt (normalerweise
-      über Art. 2 Abs. 3 NIS-2 gedeckt, kann aber bei abweichenden NIS-2-Ausschlüssen wie
-      Art. 2 Abs. 7 „Verhütung“ auseinanderfallen).
-    * `.teleologischAlleKritischenEinrichtungen`: Systematisch-teleologische Auslegung im Einklang
-      mit Art. 21 Abs. 1 und ErwG 40 — Abs. 2 gilt für alle nach Art. 6 Abs. 1 ermittelten
-      kritischen Einrichtungen (außerhalb von Art. 8 / Art. 1 Abs. 3 / Art. 1 Abs. 7). -/
+    * `.strengerWortlautNurNis2Einrichtungen`: Konditionale Wortlautlesart — Abs. 2 greift nur,
+      wenn die kritische Einrichtung auch in den Anwendungsbereich der NIS-2-RL (EU) 2022/2555
+      fällt. Wichtig: Da **Art. 2 Abs. 3 NIS-2** ermittelte kritische Einrichtungen grundsätzlich
+      in NIS-2 einbezieht und **Art. 8 CER** Finanz- und Digitalinfrastrukturen (inkl. DORA
+      Art. 2 Abs. 4 / NIS-2 Art. 2 Abs. 10) bereits aus Kapitel VI CER herausnimmt, setzt ein
+      praktisch relevanter Restfall voraus, dass eine Einrichtung trotz Art. 2 Abs. 3 NIS-2
+      außerhalb von NIS-2 und zugleich trotz Art. 8 CER innerhalb von Kapitel VI CER verbleibt
+      (zudem wirken Art. 21 Abs. 1, 3 und 4 fort).
+    * `.teleologischAlleKritischenEinrichtungen`: Systematisch-teleologische Lesart im Einklang mit
+      Art. 21 Abs. 1 — Abs. 2 gilt für alle nach Art. 6 Abs. 1 ermittelten kritischen Einrichtungen
+      (außerhalb von Art. 8 / Art. 1 Abs. 3 / Art. 1 Abs. 7). -/
 inductive LesartArt21Abs2Nis2Einschraenkung where
   | strengerWortlautNurNis2Einrichtungen
   | teleologischAlleKritischenEinrichtungen
@@ -831,8 +978,11 @@ deriving DecidableEq, Repr
       relevant de ladite directive“*) und DE ErwG 40 („in den Anwendungsbereich **jener**
       Richtlinie“) — das Amtshilfeersuchen an die NIS-2-Behörde setzt voraus, dass die Einrichtung
       in den Anwendungsbereich der **NIS-2-RL** fällt.
-    * `.wortlautDeTautologischCer`: Folgt dem redaktionell verunglückten deutschen Wortlaut
-      („in den Anwendungsbereich **dieser** Richtlinie“ = CER). -/
+    * `.wortlautDeTautologischCer`: Folgt dem redaktionell mehrdeutigen bzw. tautologischen
+      deutschen Wortlaut („in den Anwendungsbereich **dieser** Richtlinie“ = CER).
+      Kompetenzvorbehalt: Selbst bei isolierter DE-Lesart begründet ein Amtshilfeersuchen keine
+      Aufsichts- oder Durchsetzungsbefugnis der NIS-2-Behörde gegenüber einem nicht unter NIS-2
+      fallenden Adressaten! -/
 inductive LesartArt21Abs5Sprachfassung where
   | enFrUndErwg40Nis2Einrichtung
   | wortlautDeTautologischCer
@@ -847,8 +997,9 @@ structure AufsichtsSachverhaltArt21 where
   /-- Fällt die Einrichtung auch in den Anwendungsbereich der NIS-2-RL (EU) 2022/2555
       (relevant für `informationsOderNachweisVerlangenAbs2` unter der strengen Wortlautlesart)? -/
   faelltUnterNis2 : Option Bool
-  /-- Sperren von Kapitel VI nach Art. 1 Abs. 3 (anerkannte sektorale Gleichwertigkeit) oder
-      Art. 1 Abs. 7 (mitgliedstaatliche Sicherheitsausnahme)? -/
+  /-- Sperren von Kapitel VI für die konkret geprüfte Verpflichtung nach Art. 1 Abs. 3 (anerkannte
+      sektorale Gleichwertigkeit der entsprechenden Pflicht) oder Art. 1 Abs. 7 (mitgliedstaatliche
+      Kapitel-VI-Befreiung)? -/
   gesperrtDurchArt1Abs3OderAbs7 : Option Bool
   /-- Art. 21 Abs. 4: Angemessene Garantien gewahrt (Objektivität, Transparenz,
       Verhältnismäßigkeit, Schutz von Geschäftsgeheimnissen, Anhörung, Verteidigung, wirksamer
@@ -895,8 +1046,10 @@ theorem aufsichtsmassnahmeZulaessigArt21_monoton
     cases a₂.befugnis <;> cases lesartAbs2 <;>
       first | exact ergebnisInfoLe_refl _ | exact optionBoolZuErgebnis_monoton h2
 
-/-- Prüft die Zulässigkeit eines Amtshilfeersuchens an die NIS-2-Behörde nach **Art. 21 Abs. 5
-    Satz 2** unter beiden Lesarten (`enFrUndErwg40Nis2Einrichtung` vs. `wortlautDeTautologischCer`). -/
+/-- Prüft die tatbestandliche Zulässigkeit eines Amtshilfeersuchens an die NIS-2-Behörde nach
+    **Art. 21 Abs. 5 Satz 2** unter beiden Sprachfassungslesarten (`enFrUndErwg40Nis2Einrichtung`
+    vs. `wortlautDeTautologischCer`). Beachte den mitgliedstaatlichen Kompetenzvorbehalt: Ein
+    Ersuchen verschafft der NIS-2-Behörde keine Befugnisse außerhalb des NIS-2-Anwendungsbereichs. -/
 def amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
     (lesart : LesartArt21Abs5Sprachfassung)
     (alsKritischeEinrichtungEingestuft : Option Bool)
@@ -978,19 +1131,70 @@ theorem art12_neun_monate_vor_art6_zehn_monaten :
     kapitelIIIZeitlichAnwendbarNachMitteilung ⟨10, 0⟩ = true := by
   decide
 
-/-- **Art. 15 Abs. 1 (24-Stunden-Grenze, operative Unmöglichkeit und ErwG-33-Fristanker-Divergenz)**:
-    * Bei `24 h` (unverzüglich) → `.ja`; bei `25 h` ohne operative Unmöglichkeit → `.nein`;
-      bei `25 h` *mit* operativer Unmöglichkeit (und Unverzüglichkeit) → `.ja`!
-    * Wird ein Sicherheitsvorfall erst 14 Tage nach Eintritt entdeckt und am Folgetag gemeldet,
-      ist ein 20 Tage nach der Erstmeldung (= 35 Tage nach dem Vorfall) vorgelegter Bericht nach
-      **Art. 15 Abs. 1** („einen Monat danach“) fristgerecht (`true`), nach **ErwG 33** („einen
-      Monat nach dem Sicherheitsvorfall“) hingegen verspätet (`false`)! -/
+/-- **Art. 13 Abs. 2 Satz 1 & 3 (Regression)**: Eine behördliche Gleichwertigkeitserklärung für
+    bestehende Maßnahmen (`bestehendeMassnahmenAlsVollEntsprechendErklaert = some true`) ersetzt
+    **niemals** einen fehlenden Resilienzplan / fehlende gleichwertige Unterlagen (`some false` →
+    `.nein`, `none` → `.offen`) und auch nicht den fehlenden Verbindungsbeauftragten nach Art. 13
+    Abs. 3 (`some false` → `.nein`). -/
+theorem art13_gleichwertigkeit_ersetzt_nicht_resilienzplan_oder_verbindungsbeauftragten :
+    let basis : ResilienzPlanSachverhaltArt13 :=
+      { kapitelIIIAktiv := some true
+        massnahmeUmgesetzt := fun _ => some true
+        externeDienstleisterBeruecksichtigt := some true
+        resilienzplanVorhandenUndAngewandt := some true
+        verbindungsbeauftragterBenannt := some true
+        angemessenUndVerhaeltnismaessig := some true
+        bestehendeMassnahmenAlsVollEntsprechendErklaert := some true }
+    resilienzPflichtenErfuelltArt13 { basis with resilienzplanVorhandenUndAngewandt := some false } = .nein ∧
+    resilienzPflichtenErfuelltArt13 { basis with resilienzplanVorhandenUndAngewandt := none } = .offen ∧
+    resilienzPflichtenErfuelltArt13 { basis with verbindungsbeauftragterBenannt := some false } = .nein ∧
+    resilienzPflichtenErfuelltArt13 basis = .ja := by
+  decide
+
+/-- **Art. 14 Abs. 1 Buchst. b & c (DE/EN/FR-Sprachabweichungen)**:
+    * Buchst. b: Reiner Fernzugriff auf ein Kontrollsystem ohne Zugang zu Räumlichkeiten ist nach
+      DE/EN („oder“) erfasst (`true`), bei isolierter FR-Lesart („et“) jedoch nicht (`false`).
+    * Buchst. c: Bewerbung für eine sensible Funktion nach Buchst. a ohne Zugriffsberechtigung nach
+      Buchst. b ist nach EN/FR („oder“) erfasst (`true`), bei isolierter DE-Lesart („a und b“)
+      jedoch nicht (`false`). -/
+theorem art14_abs1_sprachdivergenzen_buchst_b_und_c :
+    let fernzugriffOhneRaeumlichkeiten : PersonenProfilArt14Abs1 :=
+      { istBewerberBuchstC := false
+        sensibleFunktionBuchstA := false
+        zugriffAufRaeumlichkeiten := false
+        zugriffAufInformationenOderKontrollsysteme := true }
+    let bewerberSensibleFunktionOhneZugriff : PersonenProfilArt14Abs1 :=
+      { istBewerberBuchstC := true
+        sensibleFunktionBuchstA := true
+        zugriffAufRaeumlichkeiten := false
+        zugriffAufInformationenOderKontrollsysteme := false }
+    personErfasstNachArt14Abs1 .deEnAlternativOder .enFrAlternativOder fernzugriffOhneRaeumlichkeiten = true ∧
+    personErfasstNachArt14Abs1 .frKumulativEt .enFrAlternativOder fernzugriffOhneRaeumlichkeiten = false ∧
+    personErfasstNachArt14Abs1 .deEnAlternativOder .enFrAlternativOder bewerberSensibleFunktionOhneZugriff = true ∧
+    personErfasstNachArt14Abs1 .deEnAlternativOder .deWortlautKumulativUnd bewerberSensibleFunktionOhneZugriff = false ∧
+    ZuverlaessigkeitsPersonenkategorieArt14.direktOderFernzugriff.istZulaessig = true ∧
+    ZuverlaessigkeitsPersonenkategorieArt14.bewerberFuerSensibleOderZugriffsPosition.istZulaessig = true := by
+  decide
+
+/-- **Art. 15 Abs. 1 (Erheblichkeit, Erforderlichkeit, 24h-Grenze & ErwG-33-Ankerspannung)**:
+    * Bei erheblicher Störung: `24 h` (unverzüglich) → `.ja`; `25 h` ohne operative Unmöglichkeit →
+      `.nein`; `25 h` *mit* operativer Unmöglichkeit (und Unverzüglichkeit) → `.ja`.
+    * Ohne erhebliche Störung (`erheblicheStoerungOderPotenzial = some false`) besteht keine
+      Meldepflicht (`.ja` selbst bei `25 h` ohne operative Unmöglichkeit); bei unbekannter
+      Erheblichkeit (`none`) und Fristüberschreitung bleibt das Ergebnis ehrlich `.offen`.
+    * Wird ein erheblicher Vorfall erst 14 Tage nach Eintritt entdeckt und am Folgetag gemeldet,
+      liefert der 20 Tage nach Erstmeldung (= 35 Tage nach dem Vorfall) vorgelegte erforderliche
+      Bericht nach **Art. 15 Abs. 1** („einen Monat danach“) `.ja`, nach der nicht verbindlichen
+      **ErwG-33-Anknüpfung** („einen Monat nach dem Sicherheitsvorfall“, Auslegungsrisiko ohne
+      eigenständige Pflichtwirkung nach EuGH Rs. C-162/97, Rn. 54) hingegen `.nein`; entfällt die
+      Erforderlichkeit („gegebenenfalls“, `some false`), ergibt sich unter beiden Ankern `.ja`. -/
 theorem art15_erstmeldung_und_monatsbericht_divergenz :
     let v24 : VorfallMeldungSachverhaltArt15 :=
       { erheblicheStoerungOderPotenzial := some true
         stundenBisErstmeldung := 24
         unverzueglichGemeldet := some true
         operativUnmoeglich := some false
+        ausfuehrlicherBerichtErforderlich := some true
         dauerBerichtAbErstmeldung := ⟨0, 20⟩
         dauerBerichtAbVorfall := ⟨1, 5⟩
         betroffeneMitgliedstaaten := 6 }
@@ -998,11 +1202,22 @@ theorem art15_erstmeldung_und_monatsbericht_divergenz :
       { v24 with stundenBisErstmeldung := 25 }
     let v25OperativUnmoeglich : VorfallMeldungSachverhaltArt15 :=
       { v24 with stundenBisErstmeldung := 25, operativUnmoeglich := some true }
+    let vNichtErheblich : VorfallMeldungSachverhaltArt15 :=
+      { v25OhneAusnahme with erheblicheStoerungOderPotenzial := some false }
+    let vErheblichkeitOffen : VorfallMeldungSachverhaltArt15 :=
+      { v25OhneAusnahme with erheblicheStoerungOderPotenzial := none }
+    let vBerichtNichtErforderlich : VorfallMeldungSachverhaltArt15 :=
+      { v24 with ausfuehrlicherBerichtErforderlich := some false }
     erstmeldungFristgerechtArt15 v24 = .ja ∧
     erstmeldungFristgerechtArt15 v25OhneAusnahme = .nein ∧
     erstmeldungFristgerechtArt15 v25OperativUnmoeglich = .ja ∧
-    ausfuehrlicherBerichtFristgerechtArt15 .art15Abs1AbErstmeldung v24 = true ∧
-    ausfuehrlicherBerichtFristgerechtArt15 .erwg33AbSicherheitsvorfall v24 = false := by
+    erstmeldungFristgerechtArt15 vNichtErheblich = .ja ∧
+    erstmeldungFristgerechtArt15 vErheblichkeitOffen = .offen ∧
+    ausfuehrlicherBerichtFristgerechtArt15 .art15Abs1AbErstmeldung v24 = .ja ∧
+    ausfuehrlicherBerichtFristgerechtArt15 .erwg33AbSicherheitsvorfall v24 = .nein ∧
+    ausfuehrlicherBerichtFristgerechtArt15 .erwg33AbSicherheitsvorfall vBerichtNichtErforderlich = .ja ∧
+    kommissionsMeldungPflichtArt15 v24 = .ja ∧
+    kommissionsMeldungPflichtArt15 vNichtErheblich = .nein := by
   decide
 
 /-- **Art. 17 Abs. 1 (6-MS-Schwelle & Art.-8-Sperre) und Art. 18 Abs. 2 (MS-Zustimmungsvorbehalt)**:
@@ -1028,10 +1243,11 @@ theorem art17_und_art18_schwellen_und_art8_sperre :
     beratungsmissionZulaessigArt18 (some true) .ermittelnderMitgliedstaat (some false) = .ja := by
   decide
 
-/-- **Art. 21 Abs. 2 (Wortlautverengung auf NIS-2-Einrichtungen) & Art. 21 Abs. 5 Satz 2 (DE vs.
-    EN/FR)**: Fällt eine kritische Einrichtung ausnahmsweise nicht unter die NIS-2-RL (`some false`),
-    divergieren die strengen Wortlautlesarten von den teleologischen bzw. EN/FR-Lesarten. -/
-theorem art21_abs2_und_abs5_lesarten_divergenz :
+/-- **Art. 21 Abs. 2 (konditionale Lesartenwirkung bei unterstelltem Nicht-NIS-2-Status)**:
+    Zeigt die Modellwirkung beider Lesarten unter der Annahme `faelltUnterNis2 = some false`
+    (unabhängig von der vorgeschalteten Rechtsfrage, ob trotz Art. 2 Abs. 3 NIS-2 und Art. 8 CER
+    ein praktisch relevanter Restfall innerhalb von Kapitel VI CER besteht). -/
+theorem art21_abs2_lesarten_konditional :
     let a : AufsichtsSachverhaltArt21 :=
       { sektor := .oeffentlicheVerwaltung
         befugnis := .informationsOderNachweisVerlangenAbs2
@@ -1040,7 +1256,14 @@ theorem art21_abs2_und_abs5_lesarten_divergenz :
         gesperrtDurchArt1Abs3OderAbs7 := some false
         verfahrensgarantienArt21Abs4Gewahrt := some true }
     aufsichtsmassnahmeZulaessigArt21 .strengerWortlautNurNis2Einrichtungen a = .nein ∧
-    aufsichtsmassnahmeZulaessigArt21 .teleologischAlleKritischenEinrichtungen a = .ja ∧
+    aufsichtsmassnahmeZulaessigArt21 .teleologischAlleKritischenEinrichtungen a = .ja := by
+  decide
+
+/-- **Art. 21 Abs. 5 Satz 2 (DE-vs.-EN/FR-Sprachdivergenz bei Amtshilfeersuchen)**:
+    Bei unterstelltem Nicht-NIS-2-Status (`some false`) divergiert die EN/FR- und ErwG-40-Lesart
+    (`.nein`) von der isolierten DE-Wortlautlesart („dieser Richtlinie“ → `.ja`), ohne dass daraus
+    eine Aufsichtsbefugnis der NIS-2-Behörde gegenüber einem NIS-2-fremden Adressaten folgt. -/
+theorem art21_abs5_satz2_sprachdivergenz_de_vs_en_fr :
     amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .enFrUndErwg40Nis2Einrichtung (some true) (some false) = .nein ∧
     amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .wortlautDeTautologischCer (some true) (some false) = .ja := by
   decide

@@ -8,7 +8,13 @@ Rechtsakte und Fassungen:
 * **Richtlinie (EU) 2022/2557 des Europäischen Parlaments und des Rates vom 14. Dezember 2022**
   über die Resilienz kritischer Einrichtungen und zur Aufhebung der Richtlinie 2008/114/EG des
   Rates (CER-Richtlinie), Amtsblatt der Europäischen Union Nr. L 333 vom 27. 12. 2022, S. 164–198
-  (CELEX `32022L2557`).
+  (CELEX `32022L2557`; DE/EN/FR für alle zitierten Stellen unverändert; sprachlich begrenzte
+  Berichtigungen: `32022L2557R(01)`, ABl. L 92 vom 30. 3. 2023, S. 27, ausschließlich FI/HR
+  [finnischer Anhang Normverweis zu Luftfahrtunternehmen, kroatischer Anhang Erdölbezeichnung],
+  sowie `32022L2557R(02)`, ABl. L, 2025/90821 vom 16. 10. 2025, ausschließlich HU [vier
+  Erwägungsgründe sowie Art. 4 Abs. 2 Buchst. g und Art. 9 Abs. 6]; anhängige Kommissionsvorschläge
+  `COM(2025) 502` / `COM(2025) 837` und unverbindliche Leitlinien `C/2025/4990` / `C/2026/3712`
+  ändern den geltenden Normtext nicht).
 * **Delegierte Verordnung (EU) 2023/2450 der Kommission vom 25. Juli 2023** zur Ergänzung der
   Richtlinie (EU) 2022/2557 des Europäischen Parlaments und des Rates durch eine Liste wesentlicher
   Dienste, Amtsblatt der Europäischen Union Serie L, 2023/2450 vom 30. 10. 2023
@@ -20,12 +26,17 @@ CELLAR- und Mehrsprachenprüfung (DE/EN/FR, Stand Dezember 2026):
   Bodeninfrastrukturen …“) jeweils die *Einrichtungskategorie* statt des *wesentlichen Dienstes*,
   während EN (*„manufacturing of medical devices …“* / *„operation of ground-based
   infrastructure …“*) und FR (*„fabrication de dispositifs médicaux …“* / *„exploitation
-  d’infrastructures au sol …“*) korrekt den Dienst bezeichnen. Zudem weist DE in Nr. 9 das
-  grammatische Versehen `Sektor „öffentlichen Verwaltung“` auf.
+  d’infrastructures au sol …“*) den Dienst bezeichnen. Art. 1 und die Einleitung des Art. 2 DelVO
+  sichern die Dienstlesart.
+* **`32023R2450` Art. 2 Nr. 9 (eigenständiger DE-Grammatikfehler):** DE weist das grammatische
+  Versehen `Sektor „öffentlichen Verwaltung“` auf; der Dienst und sein Bezug auf Zentralregierungen
+  bleiben erkennbar.
 * **`32022L2557` Art. 9 Abs. 1 UAbs. 2 Satz 3 (DE vs. EN/FR):** DE verweist auf „in den Absätzen
   3, 4 und 8 der im Anhang … festgelegten Tabelle“, während EN (*„points 3, 4 and 8 of the table
   in the Annex“*) und FR (*„points 3, 4 et 8 du tableau de l’annexe“*) einheitlich auf die
-  Tabellen-Nummern 3, 4 und 8 verweisen (rein redaktionell).
+  Tabellen-Nummern 3, 4 und 8 verweisen; Satz 1–2 und Art. 9 Abs. 7 sichern die Zuordnung. Im
+  FR-Text fehlt zudem zwischen den beiden Zuständigkeitssätzen des Art. 9 Abs. 1 UAbs. 2 ein
+  Satzpunkt. Materielle Fehlzuordnungen ergeben sich daraus nicht.
 
 Modelliert:
 * **Kleene-Logik und Informationsmonotonie (`ergebnisInfoLe`, `optionBoolInfoLe`)**: Einheitliche
@@ -84,7 +95,9 @@ def cerRL : Rechtsakt where
   kurz := "CER-RL"
   titel := "Richtlinie (EU) 2022/2557 über die Resilienz kritischer Einrichtungen und zur \
     Aufhebung der Richtlinie 2008/114/EG des Rates"
-  fassung := "Amtsblatt-Erstfassung ABl. L 333 vom 27. 12. 2022, S. 164 (einzige Fassung)"
+  fassung := "Amtsblatt-Erstfassung ABl. L 333 vom 27. 12. 2022, S. 164 (DE/EN/FR unverändert; \
+    sprachlich begrenzte Berichtigungen 32022L2557R(01) vom 30. 3. 2023 [FI/HR] und \
+    32022L2557R(02) vom 16. 10. 2025 [HU])"
 
 /-- Delegierte Verordnung (EU) 2023/2450 mit der nicht erschöpfenden Liste wesentlicher Dienste. -/
 def wesentlicheDiensteDelVO : Rechtsakt where
@@ -394,6 +407,15 @@ def erwg11_geringfuegig : Zitat := zitat "32022L2557" "ErwG 11"
   der Ermittlung, Aufdeckung und Verfolgung von Straftaten, ausgeübt werden. Jedoch sollten \
   Einrichtungen der öffentlichen Verwaltung, deren Tätigkeiten nur geringfügig mit diesen \
   Bereichen zusammenhängen, in den Anwendungsbereich dieser Richtlinie fallen."
+
+def erwg11_regulierungsbefugnisse : Zitat := zitat "32022L2557" "ErwG 11"
+  "Für die Zwecke dieser Richtlinie gelten Einrichtungen mit Regulierungsbefugnissen nicht als \
+  Einrichtungen, die Tätigkeiten im Bereich der Strafverfolgung ausüben, und sind demnach nicht \
+  vom Anwendungsbereich dieser Richtlinie ausgenommen."
+
+def erwg11_art1_abs7_geringfuegig : Zitat := zitat "32022L2557" "ErwG 11"
+  "Kritische Einrichtungen, deren Dienste oder Tätigkeiten nur geringfügig mit diesen Bereichen in \
+  Zusammenhang stehen, sollten in den Anwendungsbereich dieser Richtlinie fallen."
 
 def erwg20_digitale_infrastruktur : Zitat := zitat "32022L2557" "ErwG 20"
   "Angesichts dessen, dass die von Einrichtungen im Bereich digitale Infrastruktur erbrachten \
@@ -912,41 +934,129 @@ def zustaendigeBehoerdeRegelArt9 : SektorCER → ZustaendigeBehoerdeRegelArt9
   | .digitaleInfrastruktur => .grundsaetzlichNis2Behoerde
   | _ => .allgemeineCerBehoerde
 
-/-! ## Ausschluss-, Vorrang- und Freistellungstatbestände (Art. 1 Abs. 2–8, Art. 2 Nr. 10, Art. 8) -/
+/-! ## Ausschluss-, Vorrang- und Freistellungstatbestände (Art. 1 Abs. 2–8, Art. 2 Nr. 10, Art. 8, ErwG 10–11) -/
 
-/-- Vollständige Ausschluss- und Vorranglage nach Art. 1 Abs. 2–8, Art. 2 Nr. 10 und Anhang
-    (einschließlich ErwG 5 und ErwG 11; ohne versteckte Standardannahmen). -/
+/-- Die vier in **Art. 1 Abs. 7** und **Art. 8** ausdrücklich genannten Regelungsblöcke, die
+    (ganz oder — bei Art. 1 Abs. 7 — auch nur *teilweise*) ausgenommen werden können, während
+    Kapitel II (Art. 4–10) und Kapitel V unberührt bleiben. -/
+inductive CerRegelungsBlock where
+  | artikel11Konsultationen
+  | kapitelIIIResilienzpflichten
+  | kapitelIVEuropaeischeBedeutung
+  | kapitelVIAufsichtUndDurchsetzung
+deriving DecidableEq, Repr
+
+/-- Granularer Umfang einer mitgliedstaatlichen **Voll- oder Teilbefreiung nach Art. 1 Abs. 7**
+    („dass Artikel 11 und die Kapitel III, IV und VI, **ganz oder teilweise**, keine Anwendung
+    finden“). Jeder Block wird eigenständig als `Option Bool` geführt (`some true` = ausgenommen,
+    `some false` = nicht ausgenommen, `none` = offen). -/
+structure TeilAusnahmeArt1Abs7Umfang where
+  artikel11Ausgenommen : Option Bool
+  kapitelIIIAusgenommen : Option Bool
+  kapitelIVAusgenommen : Option Bool
+  kapitelVIAusgenommen : Option Bool
+deriving DecidableEq, Repr
+
+namespace TeilAusnahmeArt1Abs7Umfang
+
+/-- Keine mitgliedstaatliche Ausnahme nach Art. 1 Abs. 7 für irgendeinen Block. -/
+def keine : TeilAusnahmeArt1Abs7Umfang where
+  artikel11Ausgenommen := some false
+  kapitelIIIAusgenommen := some false
+  kapitelIVAusgenommen := some false
+  kapitelVIAusgenommen := some false
+
+/-- Vollständige mitgliedstaatliche Ausnahme nach Art. 1 Abs. 7 für Art. 11 und Kap. III, IV, VI. -/
+def vollstaendig : TeilAusnahmeArt1Abs7Umfang where
+  artikel11Ausgenommen := some true
+  kapitelIIIAusgenommen := some true
+  kapitelIVAusgenommen := some true
+  kapitelVIAusgenommen := some true
+
+/-- Beispiel einer echten Teilbefreiung nach Art. 1 Abs. 7: nur Art. 11 (MS-Konsultationen)
+    ausgenommen, während Kap. III, IV und VI fortgelten. -/
+def nurArtikel11 : TeilAusnahmeArt1Abs7Umfang where
+  artikel11Ausgenommen := some true
+  kapitelIIIAusgenommen := some false
+  kapitelIVAusgenommen := some false
+  kapitelVIAusgenommen := some false
+
+/-- Projektion auf einen einzelnen Regelungsblock. -/
+def fuerBlock (u : TeilAusnahmeArt1Abs7Umfang) : CerRegelungsBlock → Option Bool
+  | .artikel11Konsultationen => u.artikel11Ausgenommen
+  | .kapitelIIIResilienzpflichten => u.kapitelIIIAusgenommen
+  | .kapitelIVEuropaeischeBedeutung => u.kapitelIVAusgenommen
+  | .kapitelVIAufsichtUndDurchsetzung => u.kapitelVIAusgenommen
+
+end TeilAusnahmeArt1Abs7Umfang
+
+/-- Informationsordnung auf `TeilAusnahmeArt1Abs7Umfang`. -/
+def teilAusnahmeArt1Abs7InfoLe (u₁ u₂ : TeilAusnahmeArt1Abs7Umfang) : Prop :=
+  optionBoolInfoLe u₁.artikel11Ausgenommen u₂.artikel11Ausgenommen ∧
+  optionBoolInfoLe u₁.kapitelIIIAusgenommen u₂.kapitelIIIAusgenommen ∧
+  optionBoolInfoLe u₁.kapitelIVAusgenommen u₂.kapitelIVAusgenommen ∧
+  optionBoolInfoLe u₁.kapitelVIAusgenommen u₂.kapitelVIAusgenommen
+
+theorem teilAusnahmeArt1Abs7InfoLe_fuerBlock {u₁ u₂ : TeilAusnahmeArt1Abs7Umfang}
+    (h : teilAusnahmeArt1Abs7InfoLe u₁ u₂) (b : CerRegelungsBlock) :
+    optionBoolInfoLe (u₁.fuerBlock b) (u₂.fuerBlock b) := by
+  cases b
+  · exact h.1
+  · exact h.2.1
+  · exact h.2.2.1
+  · exact h.2.2.2
+
+/-- Vollständige, norm- und blokkgranulare Ausschluss- und Vorranglage nach Art. 1 Abs. 2–8,
+    Art. 2 Nr. 10, Art. 8 und Anhang (einschließlich der Eingrenzungen aus **ErwG 5, 10 und 11**;
+    ohne versteckte Standardannahmen). -/
 structure AusschlussUndVorrangLageArt1 where
-  /-- Art. 1 Abs. 2: Handelt es sich um eine Angelegenheit, die unter die NIS-2-RL (EU) 2022/2555
-      fällt (unbeschadet des Art. 8)? -/
+  /-- **Art. 1 Abs. 2**: Betrifft die konkret geprüfte *Angelegenheit* (z. B. Cybersicherheit) den
+      Anwendungsbereich der NIS-2-RL (EU) 2022/2555 (unbeschadet des Art. 8)?
+      Wichtig: Schließt ausschließlich diese NIS-2-Angelegenheit aus — nicht die übrigen physischen
+      Resilienzpflichten der Einrichtung nach Art. 11 und Kap. III, IV, VI! -/
   angelegenheitUnterNis2Art1Abs2 : Option Bool
-  /-- Art. 1 Abs. 3: Verpflichtet ein sektorspezifischer Rechtsakt der Union zu Resilienzmaßnahmen
-      UND erkennt der Mitgliedstaat diese Anforderungen als zumindest gleichwertig an?
-      (Sperrt die entsprechenden Bestimmungen inkl. Kapitel VI Aufsicht/Durchsetzung.) -/
+  /-- **Art. 1 Abs. 3 & ErwG 10**: Verpflichtet ein sektorspezifischer Unionsrechtsakt zu
+      Resilienzmaßnahmen UND hat der Mitgliedstaat diese Anforderungen den *entsprechenden*
+      CER-Verpflichtungen als zumindest gleichwertig anerkannt?
+      Sperrt ausschließlich die *entsprechenden* Bestimmungen einschließlich der zugehörigen
+      Aufsicht/Durchsetzung nach Kapitel VI — niemals pauschal Art. 11 oder Kapitel IV! -/
   sektoraleGleichwertigkeitAnerkanntArt1Abs3 : Option Bool
-  /-- Art. 2 Nr. 10 (nur für Sektor `oeffentlicheVerwaltung`): Gehört die Stelle zu Justiz,
+  /-- **Art. 1 Abs. 3 & ErwG 10 (Reichweite)**: Erfasst die anerkannte sektorale Gleichwertigkeit
+      das *gesamte* Kapitel III (einschl. der zugehörigen Kap.-VI-Aufsicht) oder nur einzelne
+      entsprechende Verpflichtungen (`some false` = nur Einzelpflichten, übrige Kap.-III- und
+      Kap.-VI-Pflichten bleiben anwendbar)? -/
+  gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 : Option Bool
+  /-- **Art. 2 Nr. 10** (nur für Sektor `oeffentlicheVerwaltung`): Gehört die Stelle zu Justiz,
       Parlamenten oder Zentralbanken (gesetzlich aus dem Begriff „Einrichtung der öffentlichen
       Verwaltung“ ausgenommen)? -/
   istJustizParlamentOderZentralbankArt2Nr10 : Option Bool
-  /-- Art. 1 Abs. 6 i. V. m. ErwG 11 (nur für Sektor `oeffentlicheVerwaltung`): Übt die
-      Einrichtung der öffentlichen Verwaltung ihre Tätigkeiten überwiegend in den Bereichen
+  /-- **Art. 1 Abs. 6 i. V. m. ErwG 11** (nur für Sektor `oeffentlicheVerwaltung`): Übt die
+      Einrichtung der öffentlichen Verwaltung ihre Tätigkeiten *überwiegend* in den Bereichen
       nationale Sicherheit, öffentliche Sicherheit, Verteidigung oder Strafverfolgung — einschl.
-      Ermittlung, Aufdeckung und Verfolgung von Straftaten — aus?
-      (Bei bloß geringfügigem Zusammenhang greift nach ErwG 11 kein Vollausschluss → `some false`.) -/
+      Ermittlung, Aufdeckung und Verfolgung von Straftaten — aus? -/
   oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6 : Option Bool
-  /-- Art. 1 Abs. 7 (fakultative mitgliedstaatliche Befreiung von Art. 11 und Kap. III, IV, VI):
-      Übt die spezifische kritische Einrichtung Tätigkeiten in den Bereichen nationale/öffentliche
-      Sicherheit, Verteidigung oder Strafverfolgung aus ODER erbringt sie Dienste ausschließlich
-      für Art.-1-Abs.-6-Verwaltungseinrichtungen? -/
+  /-- **ErwG 11 (Geringfügigkeitsschranke für Art. 1 Abs. 6 und Abs. 7)**: Hängen die Tätigkeiten
+      oder Dienste lediglich *geringfügig* mit den Bereichen nationale/öffentliche Sicherheit,
+      Verteidigung oder Strafverfolgung zusammen? Falls `some true`, greift nach ErwG 11 **weder**
+      der Vollausschluss nach Art. 1 Abs. 6 **noch** die Befreiung nach Art. 1 Abs. 7! -/
+  nurGeringfuegigerSicherheitsBezugErwg11 : Option Bool
+  /-- **ErwG 11 (Regulierungsbefugnisse ≠ Strafverfolgung)**: Beruht die angenommene
+      Strafverfolgungs-Einordnung allein auf *Regulierungsbefugnissen*? Nach ErwG 11 gelten
+      Einrichtungen mit Regulierungsbefugnissen ausdrücklich **nicht** als Einrichtungen der
+      Strafverfolgung (`some true` sperrt daher Art. 1 Abs. 6 und Abs. 7!). -/
+  nurRegulierungsbefugnisseKeineStrafverfolgungErwg11 : Option Bool
+  /-- **Art. 1 Abs. 7 i. V. m. ErwG 11**: Übt die spezifische kritische Einrichtung überwiegend
+      Tätigkeiten in den Bereichen nationale/öffentliche Sicherheit, Verteidigung oder
+      Strafverfolgung aus ODER erbringt sie Dienste ausschließlich für Art.-1-Abs.-6-Stellen? -/
   taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 : Option Bool
-  /-- Art. 1 Abs. 7: Hat der Mitgliedstaat beschlossen, Art. 11 und die Kapitel III, IV und VI
-      ganz oder teilweise nicht anzuwenden? -/
-  mitgliedstaatBeschliesstAusnahmeArt1Abs7 : Option Bool
+  /-- **Art. 1 Abs. 7 (Voll- oder Teilbefreiung)**: Blockgranularer Beschluss des Mitgliedstaats
+      über die Nichtanwendung von Art. 11 und/oder Kap. III, IV, VI. -/
+  teilAusnahmeUmfangArt1Abs7 : TeilAusnahmeArt1Abs7Umfang
   /-- Anhangs- und ErwG-5-Bereichsausnahme (z. B. unionsbetriebene Weltrauminfrastruktur,
       spezifisch kerntechnische Komponenten, Lebensmittelunternehmen außerhalb Logistik/Großhandel/
       industrieller Großproduktion, nicht wesentlicher Teil bei Straßenbehörden/Trinkwasser/Abwasser). -/
   sektoraleAnhangsAusnahmeGreift : Option Bool
-  /-- Art. 8 Satz 2: Hat der Mitgliedstaat für eine Art.-8-Einrichtung (Sektoren Nr. 3, 4 oder 8)
+  /-- **Art. 8 Satz 2**: Hat der Mitgliedstaat für eine Art.-8-Einrichtung (Sektoren Nr. 3, 4 oder 8)
       nationale Vorschriften zur Erreichung eines höheren Resilienzniveaus erlassen/beibehalten? -/
   nationaleVerschaerfungArt8Satz2 : Option Bool
 deriving DecidableEq, Repr
@@ -955,19 +1065,43 @@ deriving DecidableEq, Repr
 def ausschlussLageInfoLe (a b : AusschlussUndVorrangLageArt1) : Prop :=
   optionBoolInfoLe a.angelegenheitUnterNis2Art1Abs2 b.angelegenheitUnterNis2Art1Abs2 ∧
   optionBoolInfoLe a.sektoraleGleichwertigkeitAnerkanntArt1Abs3 b.sektoraleGleichwertigkeitAnerkanntArt1Abs3 ∧
+  optionBoolInfoLe a.gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3
+    b.gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 ∧
   optionBoolInfoLe a.istJustizParlamentOderZentralbankArt2Nr10 b.istJustizParlamentOderZentralbankArt2Nr10 ∧
   optionBoolInfoLe a.oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6 b.oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6 ∧
+  optionBoolInfoLe a.nurGeringfuegigerSicherheitsBezugErwg11 b.nurGeringfuegigerSicherheitsBezugErwg11 ∧
+  optionBoolInfoLe a.nurRegulierungsbefugnisseKeineStrafverfolgungErwg11
+    b.nurRegulierungsbefugnisseKeineStrafverfolgungErwg11 ∧
   optionBoolInfoLe a.taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 b.taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 ∧
-  optionBoolInfoLe a.mitgliedstaatBeschliesstAusnahmeArt1Abs7 b.mitgliedstaatBeschliesstAusnahmeArt1Abs7 ∧
+  teilAusnahmeArt1Abs7InfoLe a.teilAusnahmeUmfangArt1Abs7 b.teilAusnahmeUmfangArt1Abs7 ∧
   optionBoolInfoLe a.sektoraleAnhangsAusnahmeGreift b.sektoraleAnhangsAusnahmeGreift ∧
   optionBoolInfoLe a.nationaleVerschaerfungArt8Satz2 b.nationaleVerschaerfungArt8Satz2
 
+/-- Prüft den sicherheitsbezogenen Vollausschluss einer Einrichtung der öffentlichen Verwaltung nach
+    **Art. 1 Abs. 6** unter ausdrücklicher Durchsetzung der beiden **ErwG-11-Schranken**:
+    * Ein lediglich geringfügiger Zusammenhang (`nurGeringfuegigerSicherheitsBezugErwg11 = some true`)
+      schließt den Vollausschluss zwingend aus (`.nein`).
+    * Bloße Regulierungsbefugnisse (`nurRegulierungsbefugnisseKeineStrafverfolgungErwg11 = some true`)
+      begründen keine Strafverfolgungstätigkeit und schließen den Vollausschluss ebenfalls aus (`.nein`). -/
+def oeffentlicheVerwaltungAusgeschlossenArt1Abs6 (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis a.oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6)
+    (ergebnisUnd (optionBoolNichtZuErgebnis a.nurGeringfuegigerSicherheitsBezugErwg11)
+      (optionBoolNichtZuErgebnis a.nurRegulierungsbefugnisseKeineStrafverfolgungErwg11))
+
+theorem oeffentlicheVerwaltungAusgeschlossenArt1Abs6_monoton
+    {a₁ a₂ : AusschlussUndVorrangLageArt1} (ha : ausschlussLageInfoLe a₁ a₂) :
+    ergebnisInfoLe (oeffentlicheVerwaltungAusgeschlossenArt1Abs6 a₁)
+      (oeffentlicheVerwaltungAusgeschlossenArt1Abs6 a₂) :=
+  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha.2.2.2.2.1)
+    (ergebnisUnd_monoton (optionBoolNichtZuErgebnis_monoton ha.2.2.2.2.2.1)
+      (optionBoolNichtZuErgebnis_monoton ha.2.2.2.2.2.2.1))
+
 /-- Prüft den **Vollausschluss** einer Einrichtung vom gesamten Anwendungsbereich der CER-Richtlinie
-    (einschließlich Kapitel II) nach **Art. 1 Abs. 6**, **Art. 2 Nr. 10** (Justiz, Parlamente,
-    Zentralbanken) und den sektoralen Bereichsausnahmen im **Anhang / ErwG 5**.
+    (einschließlich Kapitel II) nach **Art. 1 Abs. 6** (mit ErwG-11-Schranken), **Art. 2 Nr. 10**
+    (Justiz, Parlamente, Zentralbanken) und den sektoralen Bereichsausnahmen im **Anhang / ErwG 5**.
     Wichtig: **Art. 8** (Banken, FMI, digitale Infrastruktur) und **Art. 1 Abs. 7** (fakultative
-    MS-Ausnahme für sicherheitsbezogene kritische Einrichtungen) sind ausdrücklich **keine**
-    Vollausschlüsse — Kapitel II (inkl. Ermittlung nach Art. 6) bleibt dort anwendbar! -/
+    MS-Voll- oder Teilbefreiung für sicherheitsbezogene kritische Einrichtungen) sind ausdrücklich
+    **keine** Vollausschlüsse — Kapitel II (inkl. Ermittlung nach Art. 6) bleibt dort anwendbar! -/
 def istVollAusgeschlossenCER (sektor : SektorCER) (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
   let ausAnhang := optionBoolZuErgebnis a.sektoraleAnhangsAusnahmeGreift
   let ausOeffVerw : Ergebnis :=
@@ -975,7 +1109,7 @@ def istVollAusgeschlossenCER (sektor : SektorCER) (a : AusschlussUndVorrangLageA
     | .oeffentlicheVerwaltung =>
       ergebnisOder
         (optionBoolZuErgebnis a.istJustizParlamentOderZentralbankArt2Nr10)
-        (optionBoolZuErgebnis a.oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6)
+        (oeffentlicheVerwaltungAusgeschlossenArt1Abs6 a)
     | _ => .nein
   ergebnisOder ausAnhang ausOeffVerw
 
@@ -985,26 +1119,57 @@ theorem istVollAusgeschlossenCER_monoton (sektor : SektorCER)
       (istVollAusgeschlossenCER sektor a₂) := by
   unfold istVollAusgeschlossenCER
   apply ergebnisOder_monoton
-  · exact optionBoolZuErgebnis_monoton ha.2.2.2.2.2.2.1
+  · exact optionBoolZuErgebnis_monoton ha.2.2.2.2.2.2.2.2.2.1
   · cases sektor <;> try exact ergebnisInfoLe_refl _
     apply ergebnisOder_monoton
-    · exact optionBoolZuErgebnis_monoton ha.2.2.1
     · exact optionBoolZuErgebnis_monoton ha.2.2.2.1
+    · exact oeffentlicheVerwaltungAusgeschlossenArt1Abs6_monoton ha
 
-/-- Prüft, ob die fakultative mitgliedstaatliche Befreiung nach **Art. 1 Abs. 7** von Art. 11 und
-    den Kapiteln III, IV und VI greift (kumulativ: Sicherheits-, Verteidigungs- oder Strafverfolgungs-
-    bezug bzw. ausschließlicher Dienst für Art.-1-Abs.-6-Stellen UND mitgliedstaatlicher Beschluss). -/
-def istBefreitNachArt1Abs7 (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
-  ergebnisUnd
-    (optionBoolZuErgebnis a.taetigkeitOderAusschliesslicherDienstFuerArt1Abs6)
-    (optionBoolZuErgebnis a.mitgliedstaatBeschliesstAusnahmeArt1Abs7)
+/-- Prüft die materielle Tatbestandsvoraussetzung des **Art. 1 Abs. 7** (einschließlich der
+    ErwG-11-Schranken gegen geringfügigen Sicherheitsbezug und bloße Regulierungsbefugnisse). -/
+def art1Abs7VoraussetzungErfuellt (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis a.taetigkeitOderAusschliesslicherDienstFuerArt1Abs6)
+    (ergebnisUnd (optionBoolNichtZuErgebnis a.nurGeringfuegigerSicherheitsBezugErwg11)
+      (optionBoolNichtZuErgebnis a.nurRegulierungsbefugnisseKeineStrafverfolgungErwg11))
 
-theorem istBefreitNachArt1Abs7_monoton
+theorem art1Abs7VoraussetzungErfuellt_monoton
     {a₁ a₂ : AusschlussUndVorrangLageArt1} (ha : ausschlussLageInfoLe a₁ a₂) :
-    ergebnisInfoLe (istBefreitNachArt1Abs7 a₁) (istBefreitNachArt1Abs7 a₂) :=
+    ergebnisInfoLe (art1Abs7VoraussetzungErfuellt a₁) (art1Abs7VoraussetzungErfuellt a₂) :=
+  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha.2.2.2.2.2.2.2.1)
+    (ergebnisUnd_monoton (optionBoolNichtZuErgebnis_monoton ha.2.2.2.2.2.1)
+      (optionBoolNichtZuErgebnis_monoton ha.2.2.2.2.2.2.1))
+
+/-- Prüft blockgranular, ob die fakultative mitgliedstaatliche Voll- oder Teilbefreiung nach
+    **Art. 1 Abs. 7** für einen konkreten Regelungsblock (`Art. 11`, `Kap. III`, `Kap. IV` oder
+    `Kap. VI`) greift. -/
+def istBlockBefreitNachArt1Abs7 (block : CerRegelungsBlock)
+    (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
+  ergebnisUnd (art1Abs7VoraussetzungErfuellt a)
+    (optionBoolZuErgebnis (a.teilAusnahmeUmfangArt1Abs7.fuerBlock block))
+
+theorem istBlockBefreitNachArt1Abs7_monoton (block : CerRegelungsBlock)
+    {a₁ a₂ : AusschlussUndVorrangLageArt1} (ha : ausschlussLageInfoLe a₁ a₂) :
+    ergebnisInfoLe (istBlockBefreitNachArt1Abs7 block a₁)
+      (istBlockBefreitNachArt1Abs7 block a₂) :=
   ergebnisUnd_monoton
-    (optionBoolZuErgebnis_monoton ha.2.2.2.2.1)
-    (optionBoolZuErgebnis_monoton ha.2.2.2.2.2.1)
+    (art1Abs7VoraussetzungErfuellt_monoton ha)
+    (optionBoolZuErgebnis_monoton
+      (teilAusnahmeArt1Abs7InfoLe_fuerBlock ha.2.2.2.2.2.2.2.2.1 block))
+
+/-- Prüft, ob die anerkannte sektorale Gleichwertigkeit nach **Art. 1 Abs. 3** das *gesamte*
+    Kapitel III (samt zugehöriger Kap.-VI-Aufsicht) ersetzt — im Unterschied zur bloßen
+    Gleichwertigkeit einer einzelnen Verpflichtung, die nur diese entsprechende Einzelpflicht
+    und ihre Aufsicht verdrängt. -/
+def ganzesKapitelIIIDurchArt1Abs3Ersetzt (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
+  ergebnisUnd (optionBoolZuErgebnis a.sektoraleGleichwertigkeitAnerkanntArt1Abs3)
+    (optionBoolZuErgebnis a.gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3)
+
+theorem ganzesKapitelIIIDurchArt1Abs3Ersetzt_monoton
+    {a₁ a₂ : AusschlussUndVorrangLageArt1} (ha : ausschlussLageInfoLe a₁ a₂) :
+    ergebnisInfoLe (ganzesKapitelIIIDurchArt1Abs3Ersetzt a₁)
+      (ganzesKapitelIIIDurchArt1Abs3Ersetzt a₂) :=
+  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha.2.1)
+    (optionBoolZuErgebnis_monoton ha.2.2.1)
 
 /-! ## Ermittlungskriterien (Art. 6 Abs. 2) und Erhebliche Störung (Art. 7 Abs. 1) -/
 
@@ -1079,10 +1244,13 @@ def erfuelltErmittlungskriterienArt6Abs2 (s : EinstufungsSachverhaltArt6) : Erge
       (optionBoolZuErgebnis s.erheblicheStoerungArt6Abs2c))
 
 /-- Prüft, ob die Einrichtung nach **Art. 6 Abs. 1–2** i. V. m. **Art. 1 Abs. 6**, **Art. 2 Nr. 10**
-    und **Art. 26 Abs. 1** als kritische Einrichtung ermittelt werden kann (Anwendbarkeit von
-    **Kapitel II**).
-    Beachte: **Art. 8** (Banken, FMI, digitale Infrastruktur) schließt die Ermittlung nach Art. 6
-    ausdrücklich **nicht** aus (ErwG 20–21, Art. 6 Abs. 3 Satz 3, Art. 8 Satz 1)! -/
+    und **Art. 26 Abs. 1** als kritische Einrichtung ermittelt werden kann (**Ermittelbarkeit**,
+    Anwendbarkeit von **Kapitel II**).
+    Beachte:
+    * Dies prüft allein die rechtliche *Ermittelbarkeit* nach Art. 6 — nicht den späteren
+      mitgliedstaatlichen Ermittlungsakt selbst!
+    * **Art. 8** (Banken, FMI, digitale Infrastruktur) schließt die Ermittlung nach Art. 6
+      ausdrücklich **nicht** aus (ErwG 20–21, Art. 6 Abs. 3 Satz 3, Art. 8 Satz 1). -/
 def kannAlsKritischeEinrichtungErmitteltWerdenArt6 (s : EinstufungsSachverhaltArt6) : Ergebnis :=
   ergebnisUnd (richtlinienRahmenAnwendbarCER s.stichtag s.umgesetzt)
     (ergebnisUnd (ergebnisNicht (istVollAusgeschlossenCER s.sektor s.ausschlussLage))
@@ -1102,50 +1270,93 @@ theorem kannAlsKritischeEinrichtungErmitteltWerdenArt6_monoton
     · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha)
       exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hb) (optionBoolZuErgebnis_monoton hc)
 
-/-- Ergebnisprofil zur exakten Abgrenzung von **Kapitel II** gegenüber **Art. 11 und Kapiteln III,
-    IV und VI** (insbesondere unter Berücksichtigung von **Art. 8**, **Art. 1 Abs. 2, 3 und 7**). -/
+/-- Granulares Ergebnisprofil zur exakten Abgrenzung von **Kapitel II** gegenüber den vier
+    einzelnen Blöcken **Art. 11**, **Kapitel III**, **Kapitel IV** und **Kapitel VI** sowie den
+    angelegenheits- bzw. pflichtbezogenen Sperren aus **Art. 1 Abs. 2** (NIS-2-Angelegenheit) und
+    **Art. 1 Abs. 3** (entsprechende sektorale Gleichwertigkeit). -/
 structure KapitelGeltungsProfilCER where
   /-- Kapitel II (Strategie, MS-Risikobewertung, Ermittlung nach Art. 6, Unterstützung Art. 10). -/
   kapitelIIUndErmittlungAnwendbar : Ergebnis
-  /-- Art. 11 (MS-Konsultationen) sowie Kapitel III (Resilienzpflichten), IV (besondere europäische
-      Bedeutung) und VI (Aufsicht/Durchsetzung) kraft Unionsrechts.
-      Für Art.-8-Sektoren (Nr. 3, 4, 8) stets `.nein`! -/
-  art11UndKapitelIII_IV_VI_KraftUnionsrechts : Ergebnis
-  /-- Art. 8 Satz 2: Bei einem Art.-8-Sektor kann nationales Recht dennoch strengere Resilienzregeln
-      vorsehen (`.ja`/`.nein`/`.offen`; außerhalb von Art. 8 stets `.nein`). -/
+  /-- **Art. 11** (MS-Konsultationen) kraft Unionsrechts: gesperrt durch Art. 8 oder eine
+      mitgliedstaatliche Ausnahme nach Art. 1 Abs. 7 für Art. 11; unberührt von Art. 1 Abs. 2
+      (konkrete NIS-2-Angelegenheit) und Art. 1 Abs. 3 (sektorale Resilienz-Gleichwertigkeit)! -/
+  art11KraftUnionsrechts : Ergebnis
+  /-- **Kapitel III** (Resilienzpflichten allgemein) kraft Unionsrechts: gesperrt durch Art. 8,
+      eine Art.-1-Abs.-7-Ausnahme für Kap. III oder eine das *gesamte* Kapitel III umfassende
+      Gleichwertigkeit nach Art. 1 Abs. 3 (eine bloße Einzelmaßnahmen-Gleichwertigkeit oder eine
+      einzelne NIS-2-Angelegenheit schaltet das übrige Kapitel III nicht ab!). -/
+  kapitelIIIKraftUnionsrechts : Ergebnis
+  /-- **Kapitel IV** (besondere Bedeutung für Europa) kraft Unionsrechts: gesperrt durch Art. 8
+      oder eine Art.-1-Abs.-7-Ausnahme für Kap. IV; unberührt von Art. 1 Abs. 2 und Art. 1 Abs. 3! -/
+  kapitelIVKraftUnionsrechts : Ergebnis
+  /-- **Kapitel VI** (Aufsicht/Durchsetzung allgemein) kraft Unionsrechts: gesperrt durch Art. 8,
+      eine Art.-1-Abs.-7-Ausnahme für Kap. VI oder eine das gesamte Kapitel III erfassende
+      Art.-1-Abs.-3-Gleichwertigkeit (bei bloßer Einzelpflicht-Gleichwertigkeit entfällt nur die
+      Aufsicht über diese *entsprechende* Einzelpflicht). -/
+  kapitelVIKraftUnionsrechts : Ergebnis
+  /-- **Art. 1 Abs. 2**: Ist die konkret geprüfte *Angelegenheit* nicht bereits durch NIS-2
+      verdrängt (`.ja` = CER-Angelegenheit, `.nein` = NIS-2-Angelegenheit, `.offen` = offen)? -/
+  konkreteAngelegenheitUnterCerArt1Abs2 : Ergebnis
+  /-- **Art. 1 Abs. 3**: Werden die *entsprechende* Einzelpflicht und ihre zugehörige Aufsicht
+      nach Kapitel VI durch anerkannte sektorale Gleichwertigkeit verdrängt (`.ja` = ersetzt)? -/
+  entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt : Ergebnis
+  /-- **Art. 8 Satz 2**: Bei einem Art.-8-Sektor kann nationales Recht dennoch strengere
+      Resilienzregeln vorsehen (`.ja`/`.nein`/`.offen`; außerhalb von Art. 8 stets `.nein`). -/
   nationaleVerschaerfungArt8Satz2 : Ergebnis
   /-- Gesetzliche Regelzuständigkeit nach Art. 9 Abs. 1. -/
   behoerdenRegelArt9 : ZustaendigeBehoerdeRegelArt9
 deriving DecidableEq, Repr
 
-/-- Berechnet das exakte Kapitel-Geltungsprofil nach **Art. 1 Abs. 2–3, 6–7**, **Art. 6**,
-    **Art. 8** und **Art. 9 Abs. 1**.
+/-- Berechnet das block- und pflichtgranulare Geltungsprofil nach **Art. 1 Abs. 2–3, 6–7**,
+    **Art. 6**, **Art. 8**, **Art. 9 Abs. 1** und **ErwG 10–11**:
     * **Art. 8** sperrt für die Sektoren Nr. 3 (Bankwesen), Nr. 4 (Finanzmarktinfrastrukturen) und
-      Nr. 8 (Digitale Infrastruktur) zwingend Art. 11 sowie die Kapitel III, IV und VI kraft
-      Unionsrechts (`.nein`), belässt aber Kapitel II (Ermittlung, Strategie, Unterstützung) aktiv!
-    * **Art. 1 Abs. 2** (Angelegenheit unter NIS-2), **Art. 1 Abs. 3** (anerkannte sektorale
-      Gleichwertigkeit inkl. Kapitel VI) und **Art. 1 Abs. 7** (fakultative MS-Ausnahme für
-      sicherheitsbezogene Einrichtungen) sperren ebenfalls die Pflichten aus Art. 11 / Kap. III,
-      IV und VI. -/
+      Nr. 8 (Digitale Infrastruktur) zwingend alle vier Blöcke (`Art. 11`, `Kap. III`, `Kap. IV`,
+      `Kap. VI`), belässt aber Kapitel II (Ermittlung, Strategie, Unterstützung) und Kapitel V
+      unberührt.
+    * **Art. 1 Abs. 7** erlaubt ausdrücklich **Teilbefreiungen** je Block (z. B. nur Art. 11
+      ausgenommen, während Kap. III, IV und VI fortgelten), unter Beachtung der ErwG-11-Schranken.
+    * **Art. 1 Abs. 3** ersetzt ausschließlich die *entsprechenden* Resilienzbestimmungen samt
+      zugehöriger Kap.-VI-Aufsicht — niemals pauschal Art. 11, Kapitel IV oder nicht erfasste
+      Pflichten in Kapitel III / VI.
+    * **Art. 1 Abs. 2** schließt allein die konkret unter NIS-2 fallende *Angelegenheit* aus, nicht
+      die physische Resilienz der Einrichtung unter Art. 11 und Kap. III, IV, VI insgesamt. -/
 def kapitelGeltungsProfilCER (s : EinstufungsSachverhaltArt6) : KapitelGeltungsProfilCER :=
   let kapII := kannAlsKritischeEinrichtungErmitteltWerdenArt6 s
   let keineArt8Sperre := boolZuErgebnis (!istArt8Sektor s.sektor)
-  let keineArt1Abs2Sperre := optionBoolNichtZuErgebnis s.ausschlussLage.angelegenheitUnterNis2Art1Abs2
-  let keineArt1Abs3Sperre :=
-    optionBoolNichtZuErgebnis s.ausschlussLage.sektoraleGleichwertigkeitAnerkanntArt1Abs3
-  let keineArt1Abs7Sperre := ergebnisNicht (istBefreitNachArt1Abs7 s.ausschlussLage)
-  let kapIII_IV_VI :=
+  let basisOhneArt8 := ergebnisUnd kapII keineArt8Sperre
+  let keinGanzesKapIIIErsetzt :=
+    ergebnisNicht (ganzesKapitelIIIDurchArt1Abs3Ersetzt s.ausschlussLage)
+  let art11 :=
+    ergebnisUnd basisOhneArt8
+      (ergebnisNicht (istBlockBefreitNachArt1Abs7 .artikel11Konsultationen s.ausschlussLage))
+  let kapIII :=
+    ergebnisUnd basisOhneArt8
+      (ergebnisUnd keinGanzesKapIIIErsetzt
+        (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelIIIResilienzpflichten s.ausschlussLage)))
+  let kapIV :=
+    ergebnisUnd basisOhneArt8
+      (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelIVEuropaeischeBedeutung s.ausschlussLage))
+  let kapVI :=
+    ergebnisUnd basisOhneArt8
+      (ergebnisUnd keinGanzesKapIIIErsetzt
+        (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelVIAufsichtUndDurchsetzung s.ausschlussLage)))
+  let angelegenheitCer :=
+    ergebnisUnd kapII (optionBoolNichtZuErgebnis s.ausschlussLage.angelegenheitUnterNis2Art1Abs2)
+  let einzelPflichtErsetzt :=
     ergebnisUnd kapII
-      (ergebnisUnd keineArt8Sperre
-        (ergebnisUnd keineArt1Abs2Sperre
-          (ergebnisUnd keineArt1Abs3Sperre keineArt1Abs7Sperre)))
+      (optionBoolZuErgebnis s.ausschlussLage.sektoraleGleichwertigkeitAnerkanntArt1Abs3)
   let natArt8 :=
     if istArt8Sektor s.sektor then
       ergebnisUnd kapII (optionBoolZuErgebnis s.ausschlussLage.nationaleVerschaerfungArt8Satz2)
     else
       .nein
   { kapitelIIUndErmittlungAnwendbar := kapII
-    art11UndKapitelIII_IV_VI_KraftUnionsrechts := kapIII_IV_VI
+    art11KraftUnionsrechts := art11
+    kapitelIIIKraftUnionsrechts := kapIII
+    kapitelIVKraftUnionsrechts := kapIV
+    kapitelVIKraftUnionsrechts := kapVI
+    konkreteAngelegenheitUnterCerArt1Abs2 := angelegenheitCer
+    entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt := einzelPflichtErsetzt
     nationaleVerschaerfungArt8Satz2 := natArt8
     behoerdenRegelArt9 := zustaendigeBehoerdeRegelArt9 s.sektor }
 
@@ -1153,26 +1364,49 @@ theorem kapitelGeltungsProfilCER_monoton
     {s₁ s₂ : EinstufungsSachverhaltArt6} (h : einstufungInfoLe s₁ s₂) :
     ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelIIUndErmittlungAnwendbar
       (kapitelGeltungsProfilCER s₂).kapitelIIUndErmittlungAnwendbar ∧
-    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).art11UndKapitelIII_IV_VI_KraftUnionsrechts
-      (kapitelGeltungsProfilCER s₂).art11UndKapitelIII_IV_VI_KraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).art11KraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).art11KraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelIIIKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelIIIKraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelIVKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelIVKraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelVIKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelVIKraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).konkreteAngelegenheitUnterCerArt1Abs2
+      (kapitelGeltungsProfilCER s₂).konkreteAngelegenheitUnterCerArt1Abs2 ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt
+      (kapitelGeltungsProfilCER s₂).entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt ∧
     ergebnisInfoLe (kapitelGeltungsProfilCER s₁).nationaleVerschaerfungArt8Satz2
       (kapitelGeltungsProfilCER s₂).nationaleVerschaerfungArt8Satz2 := by
   have hKapII := kannAlsKritischeEinrichtungErmitteltWerdenArt6_monoton h
   rcases h with ⟨hd, hs, hu, ha, hb, hc, hl⟩
-  refine ⟨hKapII, ?_, ?_⟩
-  · unfold kapitelGeltungsProfilCER
-    dsimp only
+  have hBasis : ergebnisInfoLe
+      (ergebnisUnd (kannAlsKritischeEinrichtungErmitteltWerdenArt6 s₁)
+        (boolZuErgebnis (!istArt8Sektor s₁.sektor)))
+      (ergebnisUnd (kannAlsKritischeEinrichtungErmitteltWerdenArt6 s₂)
+        (boolZuErgebnis (!istArt8Sektor s₂.sektor))) := by
     rw [hs]
-    apply ergebnisUnd_monoton hKapII
-    apply ergebnisUnd_monoton (ergebnisInfoLe_refl _)
-    apply ergebnisUnd_monoton (optionBoolNichtZuErgebnis_monoton hl.1)
-    apply ergebnisUnd_monoton (optionBoolNichtZuErgebnis_monoton hl.2.1)
-    exact ergebnisNicht_monoton (istBefreitNachArt1Abs7_monoton hl)
+    exact ergebnisUnd_monoton hKapII (ergebnisInfoLe_refl _)
+  have hKeinGanz := ergebnisNicht_monoton (ganzesKapitelIIIDurchArt1Abs3Ersetzt_monoton hl)
+  refine ⟨hKapII, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact ergebnisUnd_monoton hBasis
+      (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .artikel11Konsultationen hl))
+  · exact ergebnisUnd_monoton hBasis
+      (ergebnisUnd_monoton hKeinGanz
+        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIIIResilienzpflichten hl)))
+  · exact ergebnisUnd_monoton hBasis
+      (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIVEuropaeischeBedeutung hl))
+  · exact ergebnisUnd_monoton hBasis
+      (ergebnisUnd_monoton hKeinGanz
+        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelVIAufsichtUndDurchsetzung hl)))
+  · exact ergebnisUnd_monoton hKapII (optionBoolNichtZuErgebnis_monoton hl.1)
+  · exact ergebnisUnd_monoton hKapII (optionBoolZuErgebnis_monoton hl.2.1)
   · unfold kapitelGeltungsProfilCER
     dsimp only
     rw [hs]
     split
-    · exact ergebnisUnd_monoton hKapII (optionBoolZuErgebnis_monoton hl.2.2.2.2.2.2.2)
+    · exact ergebnisUnd_monoton hKapII
+        (optionBoolZuErgebnis_monoton hl.2.2.2.2.2.2.2.2.2.2)
     · exact ergebnisInfoLe_refl _
 
 /-! ## Beidseitige Stichtags-, Schwellen- und Strukturbeweise -/
@@ -1200,10 +1434,13 @@ theorem cer_stichtage_und_zyklen_beidseitige_grenzen :
 def keineAusschluesseArt1 : AusschlussUndVorrangLageArt1 where
   angelegenheitUnterNis2Art1Abs2 := some false
   sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some false
+  gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 := some false
   istJustizParlamentOderZentralbankArt2Nr10 := some false
   oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6 := some false
+  nurGeringfuegigerSicherheitsBezugErwg11 := some false
+  nurRegulierungsbefugnisseKeineStrafverfolgungErwg11 := some false
   taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some false
-  mitgliedstaatBeschliesstAusnahmeArt1Abs7 := some false
+  teilAusnahmeUmfangArt1Abs7 := TeilAusnahmeArt1Abs7Umfang.keine
   sektoraleAnhangsAusnahmeGreift := some false
   nationaleVerschaerfungArt8Satz2 := some false
 
@@ -1211,9 +1448,9 @@ def keineAusschluesseArt1 : AusschlussUndVorrangLageArt1 where
     Nr. 4 (Finanzmarktinfrastrukturen) und Nr. 8 (Digitale Infrastruktur) bleibt Kapitel II
     (Ermittlung, Strategie, Unterstützung) voll anwendbar (`.ja`), während Art. 11 sowie die
     Kapitel III, IV und VI kraft Unionsrechts zwingend ausgeschlossen sind (`.nein`) — im direkten
-    Kontrast zu den übrigen 8 Sektoren (z. B. Trinkwasser), die voll unter Kapitel III, IV und VI
-    fallen. -/
-theorem art8_sektoren_kapitelII_ja_aber_kapitelIII_IV_VI_nein :
+    Kontrast zu den übrigen 8 Sektoren (z. B. Trinkwasser), die voll unter Art. 11 sowie Kapitel
+    III, IV und VI fallen. -/
+theorem art8_sektoren_kapitelII_ja_aber_art11_und_kapitelIII_IV_VI_nein :
     let basis (sek : SektorCER) : EinstufungsSachverhaltArt6 :=
       { stichtag := datumErmittlungKritischeEinrichtungenFrist
         umgesetzt := some true
@@ -1222,70 +1459,118 @@ theorem art8_sektoren_kapitelII_ja_aber_kapitelIII_IV_VI_nein :
         imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
         erheblicheStoerungArt6Abs2c := some true
         ausschlussLage := keineAusschluesseArt1 }
-    (kapitelGeltungsProfilCER (basis .bankwesen)).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER (basis .bankwesen)).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .nein ∧
-    (kapitelGeltungsProfilCER (basis .finanzmarktinfrastrukturen)).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER (basis .finanzmarktinfrastrukturen)).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .nein ∧
-    (kapitelGeltungsProfilCER (basis .digitaleInfrastruktur)).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER (basis .digitaleInfrastruktur)).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .nein ∧
-    (kapitelGeltungsProfilCER (basis .trinkwasser)).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER (basis .trinkwasser)).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .ja ∧
-    (kapitelGeltungsProfilCER (basis .bankwesen)).behoerdenRegelArt9 = .grundsaetzlichDoraArt46Behoerde ∧
-    (kapitelGeltungsProfilCER (basis .digitaleInfrastruktur)).behoerdenRegelArt9 = .grundsaetzlichNis2Behoerde ∧
-    (kapitelGeltungsProfilCER (basis .trinkwasser)).behoerdenRegelArt9 = .allgemeineCerBehoerde := by
+    let pBank := kapitelGeltungsProfilCER (basis .bankwesen)
+    let pFmi := kapitelGeltungsProfilCER (basis .finanzmarktinfrastrukturen)
+    let pDig := kapitelGeltungsProfilCER (basis .digitaleInfrastruktur)
+    let pWasser := kapitelGeltungsProfilCER (basis .trinkwasser)
+    pBank.kapitelIIUndErmittlungAnwendbar = .ja ∧
+    pBank.art11KraftUnionsrechts = .nein ∧
+    pBank.kapitelIIIKraftUnionsrechts = .nein ∧
+    pBank.kapitelIVKraftUnionsrechts = .nein ∧
+    pBank.kapitelVIKraftUnionsrechts = .nein ∧
+    pFmi.kapitelIIUndErmittlungAnwendbar = .ja ∧
+    pFmi.kapitelIIIKraftUnionsrechts = .nein ∧
+    pDig.kapitelIIUndErmittlungAnwendbar = .ja ∧
+    pDig.art11KraftUnionsrechts = .nein ∧
+    pDig.kapitelIIIKraftUnionsrechts = .nein ∧
+    pDig.kapitelIVKraftUnionsrechts = .nein ∧
+    pDig.kapitelVIKraftUnionsrechts = .nein ∧
+    pWasser.kapitelIIUndErmittlungAnwendbar = .ja ∧
+    pWasser.art11KraftUnionsrechts = .ja ∧
+    pWasser.kapitelIIIKraftUnionsrechts = .ja ∧
+    pWasser.kapitelIVKraftUnionsrechts = .ja ∧
+    pWasser.kapitelVIKraftUnionsrechts = .ja ∧
+    pBank.behoerdenRegelArt9 = .grundsaetzlichDoraArt46Behoerde ∧
+    pDig.behoerdenRegelArt9 = .grundsaetzlichNis2Behoerde ∧
+    pWasser.behoerdenRegelArt9 = .allgemeineCerBehoerde := by
   decide
 
-/-- **Abgrenzung Art. 1 Abs. 6 & Art. 2 Nr. 10 (Vollausschluss) vs. Art. 1 Abs. 7 (Teilfreistellung)**:
-    * Justiz, Parlamente, Zentralbanken (Art. 2 Nr. 10) und Sicherheits- sowie Verteidigungsbehörden
-      (Art. 1 Abs. 6) sind vollständig ausgeschlossen (auch kein Kapitel II → `.nein`).
-    * Eine spezifische kritische Einrichtung mit mitgliedstaatlicher Ausnahmeregelung nach
-      Art. 1 Abs. 7 bleibt hingegen unter Kapitel II erfasst (`.ja`), wird aber von Art. 11 und
-      den Kapiteln III, IV und VI freigestellt (`.nein`). -/
-theorem art1_abs6_vollausschluss_vs_art1_abs7_teilfreistellung :
-    let zentralbank : EinstufungsSachverhaltArt6 :=
+/-- **Granulare Ausnahmen (Art. 1 Abs. 2, 3, 6, 7 & ErwG 10–11)**:
+    1. **Art. 2 Nr. 10 & Art. 1 Abs. 6**: Justiz/Parlamente/Zentralbanken und überwiegend im
+       Sicherheitsbereich tätige Verwaltungsstellen sind vollständig ausgeschlossen (`.nein`),
+       jedoch sperren **ErwG-11-Schranken** (bloß geringfügiger Bezug oder bloße
+       Regulierungsbefugnisse statt Strafverfolgung) den Ausschluss zuverlässig (`.ja`).
+    2. **Art. 1 Abs. 7 (Voll- vs. Teilbefreiung)**: Eine nationale Teilbefreiung allein für
+       Art. 11 belässt Kapitel III, IV und VI aktiv (`.ja`), während eine Vollbefreiung alle vier
+       Blöcke sperrt (Kapitel II bleibt `.ja`).
+    3. **Art. 1 Abs. 3 (Einzelmaßnahmen- vs. Voll-Gleichwertigkeit)**: Die Anerkennung einer
+       gleichwertigen Einzelmaßnahme ersetzt ausschließlich die *entsprechende* Einzelpflicht
+       (und ihre Aufsicht), schaltet aber **weder** Art. 11 noch Kapitel IV noch die übrigen
+       Kapitel-III- und Kapitel-VI-Pflichten ab; selbst eine das gesamte Kapitel III erfassende Gleichwertigkeit
+       belässt Art. 11 und Kapitel IV aktiv!
+    4. **Art. 1 Abs. 2 (NIS-2-Angelegenheit)**: Betrifft nur die konkrete NIS-2-Angelegenheit
+       (`.nein`), schaltet aber die physischen Resilienzpflichten nach Art. 11 und Kap. III, IV, VI
+       nicht pauschal ab (`.ja`). -/
+theorem art1_granulare_ausnahmen_und_erwg11_schranken :
+    let basisVerw : EinstufungsSachverhaltArt6 :=
       { stichtag := datumErmittlungKritischeEinrichtungenFrist
         umgesetzt := some true
         sektor := .oeffentlicheVerwaltung
         erbringtWesentlichenDienstArt6Abs2a := some true
         imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
         erheblicheStoerungArt6Abs2c := some true
-        ausschlussLage := { keineAusschluesseArt1 with
+        ausschlussLage := keineAusschluesseArt1 }
+    let basisWasser : EinstufungsSachverhaltArt6 :=
+      { basisVerw with sektor := .trinkwasser }
+    let zentralbank :=
+      { basisVerw with ausschlussLage := { keineAusschluesseArt1 with
           istJustizParlamentOderZentralbankArt2Nr10 := some true } }
-    let polizeiBehoerde : EinstufungsSachverhaltArt6 :=
-      { zentralbank with
-        ausschlussLage := { keineAusschluesseArt1 with
+    let polizeiBehoerde :=
+      { basisVerw with ausschlussLage := { keineAusschluesseArt1 with
           oeffentlicheVerwaltungUeberwiegendSicherheitArt1Abs6 := some true } }
-    let verteidigungsEnergieVersorgerAbs7 : EinstufungsSachverhaltArt6 :=
-      { stichtag := datumErmittlungKritischeEinrichtungenFrist
-        umgesetzt := some true
-        sektor := .energie
-        erbringtWesentlichenDienstArt6Abs2a := some true
-        imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
-        erheblicheStoerungArt6Abs2c := some true
-        ausschlussLage := { keineAusschluesseArt1 with
+    let verwaltungNurGeringfuegig :=
+      { polizeiBehoerde with ausschlussLage := { polizeiBehoerde.ausschlussLage with
+          nurGeringfuegigerSicherheitsBezugErwg11 := some true } }
+    let regulierungsBehoerde :=
+      { polizeiBehoerde with ausschlussLage := { polizeiBehoerde.ausschlussLage with
+          nurRegulierungsbefugnisseKeineStrafverfolgungErwg11 := some true } }
+    let teilBefreiungNurArt11 :=
+      { basisWasser with ausschlussLage := { keineAusschluesseArt1 with
           taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some true
-          mitgliedstaatBeschliesstAusnahmeArt1Abs7 := some true } }
+          teilAusnahmeUmfangArt1Abs7 := TeilAusnahmeArt1Abs7Umfang.nurArtikel11 } }
+    let vollBefreiungArt1Abs7 :=
+      { basisWasser with ausschlussLage := { keineAusschluesseArt1 with
+          taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some true
+          teilAusnahmeUmfangArt1Abs7 := TeilAusnahmeArt1Abs7Umfang.vollstaendig } }
+    let einzelGleichwertigkeit :=
+      { basisWasser with ausschlussLage := { keineAusschluesseArt1 with
+          sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some true } }
+    let vollKapIIIGleichwertigkeit :=
+      { basisWasser with ausschlussLage := { keineAusschluesseArt1 with
+          sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some true
+          gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 := some true } }
+    let nis2Angelegenheit :=
+      { basisWasser with ausschlussLage := { keineAusschluesseArt1 with
+          angelegenheitUnterNis2Art1Abs2 := some true } }
+    -- 1. Art. 2 Nr. 10, Art. 1 Abs. 6 & ErwG 11:
     (kapitelGeltungsProfilCER zentralbank).kapitelIIUndErmittlungAnwendbar = .nein ∧
     (kapitelGeltungsProfilCER polizeiBehoerde).kapitelIIUndErmittlungAnwendbar = .nein ∧
-    (kapitelGeltungsProfilCER verteidigungsEnergieVersorgerAbs7).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER verteidigungsEnergieVersorgerAbs7).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .nein := by
-  decide
-
-/-- **Art. 1 Abs. 3 (Anerkannte sektorale Gleichwertigkeit)**: Sperrt die Pflichten nach Kapitel III
-    und Aufsicht/Durchsetzung nach Kapitel VI, während die Ermittlung nach Kapitel II unberührt
-    bleibt. -/
-theorem art1_abs3_sektorale_gleichwertigkeit_sperrt_kapitelIII_und_VI :
-    let luftfahrtMitGleichwertigkeit : EinstufungsSachverhaltArt6 :=
-      { stichtag := datumErmittlungKritischeEinrichtungenFrist
-        umgesetzt := some true
-        sektor := .verkehr
-        erbringtWesentlichenDienstArt6Abs2a := some true
-        imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
-        erheblicheStoerungArt6Abs2c := some true
-        ausschlussLage := { keineAusschluesseArt1 with
-          sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some true } }
-    (kapitelGeltungsProfilCER luftfahrtMitGleichwertigkeit).kapitelIIUndErmittlungAnwendbar = .ja ∧
-    (kapitelGeltungsProfilCER luftfahrtMitGleichwertigkeit).art11UndKapitelIII_IV_VI_KraftUnionsrechts = .nein := by
+    (kapitelGeltungsProfilCER verwaltungNurGeringfuegig).kapitelIIUndErmittlungAnwendbar = .ja ∧
+    (kapitelGeltungsProfilCER regulierungsBehoerde).kapitelIIUndErmittlungAnwendbar = .ja ∧
+    -- 2. Art. 1 Abs. 7 Teilbefreiung (nur Art. 11) vs. Vollbefreiung:
+    (kapitelGeltungsProfilCER teilBefreiungNurArt11).art11KraftUnionsrechts = .nein ∧
+    (kapitelGeltungsProfilCER teilBefreiungNurArt11).kapitelIIIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER teilBefreiungNurArt11).kapitelIVKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER teilBefreiungNurArt11).kapitelVIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).kapitelIIUndErmittlungAnwendbar = .ja ∧
+    (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).art11KraftUnionsrechts = .nein ∧
+    (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).kapitelIIIKraftUnionsrechts = .nein ∧
+    -- 3. Art. 1 Abs. 3 Einzelmaßnahme vs. Gesamt-Kap.-III:
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt = .ja ∧
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).art11KraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelIIIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelIVKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelVIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).art11KraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelIVKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelIIIKraftUnionsrechts = .nein ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelVIKraftUnionsrechts = .nein ∧
+    -- 4. Art. 1 Abs. 2 NIS-2-Angelegenheit:
+    (kapitelGeltungsProfilCER nis2Angelegenheit).konkreteAngelegenheitUnterCerArt1Abs2 = .nein ∧
+    (kapitelGeltungsProfilCER nis2Angelegenheit).art11KraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelIIIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelIVKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelVIKraftUnionsrechts = .ja := by
   decide
 
 end EuLawLean.CER
