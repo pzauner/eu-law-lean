@@ -401,9 +401,9 @@ deriving DecidableEq, Repr
 /-- Differenzierte Ultima-Ratio-Rechtsfolgen nach Art. 10 Abs. 6 / Art. 11 Abs. 7 im
     Vorher- und Nachher-Vergleich: Jede der vier eigenständigen Teilpflichten
     (Ausbau- und Neugeschäftsverbot, vorübergehende Aussetzung, verstärkter Aktionsplan,
-    historische Beendigung) wird separat dreiwertig ausgewertet. Rechtliche Berechtigung und
-    Unverhältnismäßigkeitsprüfung werden dabei getrennt für Aussetzung und (historische) Beendigung
-    erfasst. -/
+    historische Beendigung) wird separat dreiwertig ausgewertet. Rechtliche Zulässigkeit und
+    Unverhältnismäßigkeitsprüfung werden dabei maßnahmenbezogen getrennt für (historischen)
+    verstärkten Aktionsplan, vorübergehende Aussetzung und (historische) Beendigung erfasst. -/
 structure UltimaRatioErgebnis where
   /-- Art. 10 Abs. 6 Buchst. a / Art. 11 Abs. 7 Buchst. a (sowie Einleitung a. F.):
       Verbot neuer Beziehungen und des Ausbaus bestehender Beziehungen.
@@ -414,14 +414,20 @@ structure UltimaRatioErgebnis where
       Pflicht zur vorübergehenden Aussetzung der Geschäftsbeziehung.
       Setzt eine Berechtigung zur **vorübergehenden Aussetzung** nach dem maßgebenden Recht
       (`nachMassgebendemRechtBerechtigt`) und das Fehlen offensichtlich schwerwiegenderer
-      Aussetzungsfolgen (`aussetzungOffensichtlichSchwerwiegender`) voraus. Historisch zusätzlich
-      kurzfristige Erfolgsaussicht nach Buchst. a a. F. sowie Differenzierung zwischen Art. 10
-      Abs. 6 Buchst. a (*indem* → Aussetzung zwingend Teil des Plans) und Art. 11 Abs. 7 Buchst. a
+      Aussetzungsfolgen (`aussetzungOffensichtlichSchwerwiegender`) voraus. Historisch ist die
+      Aussetzung Mittel zur Umsetzung des verstärkten Aktionsplans und verlangt daher zusätzlich
+      dessen rechtliche Zulässigkeit (`planNachMassgebendemRechtZulaessig`), kurzfristige
+      Erfolgsaussicht nach Buchst. a a. F. sowie die Differenzierung zwischen Art. 10 Abs. 6
+      Buchst. a (*indem* → Aussetzung zwingend Teil des Plans) und Art. 11 Abs. 7 Buchst. a
       (*etwa indem* → Aussetzung nur geboten, wenn sie als konkretes Planmittel erforderlich ist). -/
   voruebergehendeAussetzung : Ergebnis
   /-- Art. 10 Abs. 6 Buchst. c / Art. 11 Abs. 7 Buchst. c (Omnibus I) bzw. Buchst. a (a. F.):
       Pflicht zur unverzüglichen Annahme und Umsetzung eines verstärkten Aktionsplans.
-      Setzt ausdrücklich eine begründete Erfolgsaussicht voraus (`verstaerkterPlanErfolgsaussicht`). -/
+      Setzt ausdrücklich eine begründete Erfolgsaussicht voraus (`verstaerkterPlanErfolgsaussicht`),
+      sowie historisch (Chapeau Art. 10 Abs. 6 / Art. 11 Abs. 7 a. F. „wenn das für ihre
+      Beziehungen maßgebende Recht dies vorsieht“) eigenständig die rechtliche Zulässigkeit des
+      konkreten Plans (`planNachMassgebendemRechtZulaessig`), unabhängig von einer
+      Aussetzungsberechtigung (`nachMassgebendemRechtBerechtigt`). -/
   verstaerkterAktionsplan : Ergebnis
   /-- Art. 10 Abs. 6 Buchst. b / Art. 11 Abs. 7 Buchst. b & UAbs. 2 a. F.:
       Pflicht zur Beendigung (Kündigung) als letztes Mittel bei schwerwiegenden negativen
@@ -436,8 +442,9 @@ structure UltimaRatioErgebnis where
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung des Ultima-Ratio-Schritts nach Art. 10 Abs. 6 / Art. 11 Abs. 7.
-    Rechtliche Berechtigung und Unverhältnismäßigkeitsprüfung werden maßnahmenbezogen getrennt
-    für **vorübergehende Aussetzung** (`nachMassgebendemRechtBerechtigt`,
+    Rechtliche Zulässigkeit und Unverhältnismäßigkeitsprüfung werden maßnahmenbezogen getrennt
+    für **verstärkten Aktionsplan** (historisch: `planNachMassgebendemRechtZulaessig`),
+    **vorübergehende Aussetzung** (`nachMassgebendemRechtBerechtigt`,
     `aussetzungOffensichtlichSchwerwiegender`) und **historische Beendigung**
     (`beendigungNachMassgebendemRechtBerechtigt`, `beendigungOffensichtlichSchwerwiegender`)
     modelliert. Alle optionalen Tatsachen- und Wertungsfelder bleiben bei Auslassung ehrlich `none`
@@ -451,6 +458,12 @@ structure UltimaRatioLage where
       Buchst. b / Art. 11 Abs. 7 Buchst. b sowie historisch Art. 10 Abs. 6 Buchst. a / Art. 11
       Abs. 7 Buchst. a a. F.)? -/
   nachMassgebendemRechtBerechtigt : Option Bool := none
+  /-- Ist die Annahme und Umsetzung des konkreten verstärkten Aktionsplans nach dem für die
+      Geschäftsbeziehung maßgebenden Recht zulässig (Chapeau Art. 10 Abs. 6 / Art. 11 Abs. 7
+      a. F. „wenn das für ihre Beziehungen maßgebende Recht dies vorsieht“; eigenständig von
+      der bloßen Aussetzungsberechtigung `nachMassgebendemRechtBerechtigt`, da Art. 11 Abs. 7
+      Buchst. a a. F. die Aussetzung nur als Beispiel nennt — bei Auslassung `none` → `.offen`)? -/
+  planNachMassgebendemRechtZulaessig : Option Bool := none
   /-- Handelt es sich um schwerwiegende negative Auswirkungen (relevant für historische
       Beendigungspflicht nach Art. 10 Abs. 6 Buchst. b / Art. 11 Abs. 7 Buchst. b a. F.)? -/
   schwerwiegendeAuswirkung : Option Bool := none
@@ -492,12 +505,19 @@ deriving DecidableEq, Repr
     * **Aussetzung:** verlangt Berechtigung zur **vorübergehenden Aussetzung** nach dem maßgebenden
       Recht (`nachMassgebendemRechtBerechtigt`) und Nichtvorliegen offensichtlich schwerwiegenderer
       Aussetzungsfolgen (`aussetzungOffensichtlichSchwerwiegender`). Historisch (`erstfassung2024` /
-      `stopTheClock2025`) zudem kurzfristige Erfolgsaussicht sowie Beachtung des Wortlautunterschieds
-      zwischen Art. 10 Abs. 6 Buchst. a (*indem* → bei `potenziellArt10` Teil der Planumsetzung)
-      und Art. 11 Abs. 7 Buchst. a (*etwa indem* → bei `tatsaechlichArt11` nur bei Erforderlichkeit
-      als Planmittel; bei offener `auswirkungsArt` nur `.ja`, wenn `aussetzungAlsPlanmittelErforderlichArt11aF = some true`, sonst Kleene-monoton `.offen`).
+      `stopTheClock2025`) ist die Aussetzung Mittel der Planumsetzung und verlangt daher zusätzlich
+      die rechtliche Planzulässigkeit (`planNachMassgebendemRechtZulaessig`), kurzfristige
+      Erfolgsaussicht sowie Beachtung des Wortlautunterschieds zwischen Art. 10 Abs. 6 Buchst. a
+      (*indem* → bei `potenziellArt10` Teil der Planumsetzung) und Art. 11 Abs. 7 Buchst. a
+      (*etwa indem* → bei `tatsaechlichArt11` nur bei Erforderlichkeit als Planmittel; bei offener
+      `auswirkungsArt` nur `.ja`, wenn `aussetzungAlsPlanmittelErforderlichArt11aF = some true`,
+      sonst Kleene-monoton `.offen`).
     * **Verstärkter Aktionsplan:** verlangt begründete Erfolgsaussicht (`verstaerkterPlanErfolgsaussicht`;
-      bei `some false` stets `.nein`!).
+      bei `some false` stets `.nein`!). Historisch (`erstfassung2024` / `stopTheClock2025`) zusätzlich
+      eigenständig die rechtliche Zulässigkeit des konkreten Plans (`planNachMassgebendemRechtZulaessig`,
+      unabhängig von `nachMassgebendemRechtBerechtigt` — sodass unter Art. 11 Abs. 7 Buchst. a a. F.
+      ein zulässiger Plan ohne Aussetzung auch ohne Aussetzungsberechtigung geboten sein kann).
+      Unter Omnibus I bleibt die Planpflicht unverändert frei vom historischen Chapeau-Vorbehalt.
     * **Beendigung:** unter Omnibus I (`02024L1760-20260318`) ersatzlos gestrichen (`.nein`);
       historisch bei schwerwiegender Auswirkung, **gesonderter Beendigungsberechtigung**
       (`beendigungNachMassgebendemRechtBerechtigt`) und **gesonderter Verhältnismäßigkeit der
@@ -521,6 +541,9 @@ def bestimmeUltimaRatio (f : CsdddFassung) (u : UltimaRatioLage) : UltimaRatioEr
         ergebnisUnd erfolglos erfolgsaussicht
       beendigungAlsLetztesMittel := .nein }
   | .erstfassung2024 | .stopTheClock2025 =>
+    let planZulaessig := optionBoolZuErgebnis u.planNachMassgebendemRechtZulaessig
+    let verstaerkterPlanHistorisch :=
+      ergebnisUnd erfolglos (ergebnisUnd planZulaessig erfolgsaussicht)
     let berechtigtBeendigung := optionBoolZuErgebnis u.beendigungNachMassgebendemRechtBerechtigt
     let beendigungNichtUnverhaeltnismaessig :=
       optionBoolNichtZuErgebnis u.beendigungOffensichtlichSchwerwiegender
@@ -536,12 +559,10 @@ def bestimmeUltimaRatio (f : CsdddFassung) (u : UltimaRatioLage) : UltimaRatioEr
         | _ => .offen
     { ausbauUndNeugeschaeftsVerbot := erfolglos
       voruebergehendeAussetzung :=
-        ergebnisUnd erfolglos
+        ergebnisUnd verstaerkterPlanHistorisch
           (ergebnisUnd berechtigt
-            (ergebnisUnd erfolgsaussicht
-              (ergebnisUnd aussetzungPlanPflichtHistorisch nichtUnverhaeltnismaessig)))
-      verstaerkterAktionsplan :=
-        ergebnisUnd erfolglos (ergebnisUnd berechtigt erfolgsaussicht)
+            (ergebnisUnd aussetzungPlanPflichtHistorisch nichtUnverhaeltnismaessig))
+      verstaerkterAktionsplan := verstaerkterPlanHistorisch
       beendigungAlsLetztesMittel :=
         ergebnisUnd erfolglos
           (ergebnisUnd berechtigtBeendigung
@@ -974,15 +995,16 @@ theorem omnibusI_kernwandel_klimaplan_ueberwachung_ultimaratio :
       Beendigungspflicht (`.ja`) auch dann aus, wenn ursprünglich eine begründete Erfolgsaussicht
       (`verstaerkterPlanErfolgsaussicht = some true`) bestand; bei `none` bleibt die Beendigung
       `.offen`, bei `some false` `.nein` (und unter Omnibus I stets `.nein`).
-    * **Potenzielle vs. tatsächliche Auswirkungen (Buchst. a a. F.):** Bei günstiger Prognose,
-      Aussetzungsberechtigung und fehlender Unverhältnismäßigkeit der Aussetzung ergibt
-      `potenziellArt10` (*indem*) zwingend `voruebergehendeAussetzung = .ja`; bei
+    * **Potenzielle vs. tatsächliche Auswirkungen (Buchst. a a. F.):** Bei Planzulässigkeit,
+      günstiger Prognose, Aussetzungsberechtigung und fehlender Unverhältnismäßigkeit der Aussetzung
+      ergibt `potenziellArt10` (*indem*) zwingend `voruebergehendeAussetzung = .ja`; bei
       `tatsaechlichArt11` (*etwa indem*) folgt die Aussetzungspflicht der Planmittel-Erforderlichkeit
       (`none` → `.offen`, `some false` → `.nein`, `some true` → `.ja`). -/
 theorem art10_6_vs_art11_7_historische_ultimaratio_planmittel_und_scheitern :
     let basis : UltimaRatioLage := {
       vorrangigeMassnahmenErfolglos := some true
       nachMassgebendemRechtBerechtigt := some true
+      planNachMassgebendemRechtZulaessig := some true
       schwerwiegendeAuswirkung := some true
       verstaerkterPlanErfolgsaussicht := some true
       aussetzungOffensichtlichSchwerwiegender := some false
@@ -1032,9 +1054,10 @@ theorem art10_6_vs_art11_7_historische_ultimaratio_planmittel_und_scheitern :
 
 /-- Getrennte Berechtigungs- und Verhältnismäßigkeitsprüfung für Aussetzung vs. Beendigung
     (Art. 10 Abs. 6 Buchst. a–b & UAbs. 2 / Art. 11 Abs. 7 Buchst. a–b & UAbs. 2 a. F.):
-    * Bei schwerwiegenden tatsächlichen Auswirkungen, günstiger Prognose, erforderlicher
-      Aussetzung als Planmittel, gescheitertem verstärktem Plan, beiderseitiger Berechtigung und
-      verhältnismäßiger Aussetzung (`aussetzungOffensichtlichSchwerwiegender = some false`) steuert
+    * Bei schwerwiegenden tatsächlichen Auswirkungen, rechtlicher Planzulässigkeit, günstiger
+      Prognose, erforderlicher Aussetzung als Planmittel, gescheitertem verstärktem Plan,
+      beiderseitiger Berechtigung und verhältnismäßiger Aussetzung
+      (`aussetzungOffensichtlichSchwerwiegender = some false`) steuert
       `beendigungOffensichtlichSchwerwiegender` allein die Beendigung:
       `some true` → `(.ja, .nein)`, `some false` → `(.ja, .ja)`, `none` → `(.ja, .offen)` — in
       beiden historischen Fassungen (`erstfassung2024` und `stopTheClock2025`).
@@ -1053,6 +1076,7 @@ theorem art10_6_vs_art11_7_aussetzung_vs_beendigung_getrennte_pruefung :
     let uBasis : UltimaRatioLage := {
       vorrangigeMassnahmenErfolglos := some true
       nachMassgebendemRechtBerechtigt := some true
+      planNachMassgebendemRechtZulaessig := some true
       schwerwiegendeAuswirkung := some true
       verstaerkterPlanErfolgsaussicht := some true
       aussetzungOffensichtlichSchwerwiegender := some false
@@ -1086,92 +1110,164 @@ theorem art10_6_vs_art11_7_aussetzung_vs_beendigung_getrennte_pruefung :
             beendigungOffensichtlichSchwerwiegender := bUnverh }).beendigungAlsLetztesMittel == .nein) = true := by
   decide
 
-/-- Kleene-Monotonie aller erweiterten `UltimaRatioLage`-Felder (`auswirkungsArt`,
-    `aussetzungAlsPlanmittelErforderlichArt11aF`, `verstaerkterPlanGescheitert`,
-    `beendigungNachMassgebendemRechtBerechtigt`, `beendigungOffensichtlichSchwerwiegender`):
-    Jede Verfeinerung eines Feldes von `none` auf `some ...` überführt in keiner Fassung und für
-    keine Kombination der übrigen Werte ein `.ja` nach `.nein` oder `.offen` bzw. ein `.nein` nach
-    `.ja` oder `.offen`. -/
-theorem art10_6_art11_7_ultimaratio_kleene_monotonie_neue_felder :
-    let ergVerfeinert (a b : Ergebnis) : Bool := a == .offen || a == b
-    let resVerfeinert (a b : UltimaRatioErgebnis) : Bool :=
-      ergVerfeinert a.ausbauUndNeugeschaeftsVerbot b.ausbauUndNeugeschaeftsVerbot &&
-      ergVerfeinert a.voruebergehendeAussetzung b.voruebergehendeAussetzung &&
-      ergVerfeinert a.verstaerkterAktionsplan b.verstaerkterAktionsplan &&
-      ergVerfeinert a.beendigungAlsLetztesMittel b.beendigungAlsLetztesMittel
-    let fassungen : List CsdddFassung := [.erstfassung2024, .stopTheClock2025, .omnibusI2026]
+/-- Eigenständige rechtliche Planzulässigkeit nach Chapeau Art. 10 Abs. 6 / Art. 11 Abs. 7 a. F.
+    (Regression CS-3):
+    * **Art. 11 Abs. 7 Buchst. a a. F. (*etwa indem*):** Auch wenn weder eine Berechtigung zur
+      vorübergehenden Aussetzung besteht (`nachMassgebendemRechtBerechtigt = some false`) noch die
+      Aussetzung als Planmittel erforderlich ist (`aussetzungAlsPlanmittelErforderlichArt11aF = some false`),
+      steuert `planNachMassgebendemRechtZulaessig` eigenständig die Pflicht zum verstärkten
+      Korrekturmaßnahmenplan (`some true` → `(.ja, .nein)`, `none` → `(.offen, .nein)`,
+      `some false` → `(.nein, .nein)` für `(verstaerkterAktionsplan, voruebergehendeAussetzung)`),
+      in beiden historischen Fassungen (`erstfassung2024`, `stopTheClock2025`).
+    * **Unzulässiger Plan schließt auch historische Aussetzung aus (Art. 10 Abs. 6 Buchst. a a. F.):**
+      Ist der verstärkte Aktionsplan nach dem maßgebenden Recht unzulässig
+      (`planNachMassgebendemRechtZulaessig = some false`), bleiben selbst bei gegebener
+      Aussetzungsberechtigung (`some true`), verhältnismäßiger Aussetzung (`some false`) und
+      `potenziellArt10` sowohl `verstaerkterAktionsplan = .nein` als auch
+      `voruebergehendeAussetzung = .nein`.
+    * **Omnibus I (`omnibusI2026`) unverändert:** `planNachMassgebendemRechtZulaessig` verändert
+      weder `verstaerkterAktionsplan` noch `voruebergehendeAussetzung` unter Omnibus I. -/
+theorem art10_6_vs_art11_7_plan_zulaessigkeit_eigenstaendig :
+    let uArt11OhneAussetzung : UltimaRatioLage := {
+      vorrangigeMassnahmenErfolglos := some true
+      nachMassgebendemRechtBerechtigt := some false
+      verstaerkterPlanErfolgsaussicht := some true
+      aussetzungOffensichtlichSchwerwiegender := some false
+      auswirkungsArt := some .tatsaechlichArt11
+      aussetzungAlsPlanmittelErforderlichArt11aF := some false
+    }
+    let uArt10PlanUnzulaessig : UltimaRatioLage := {
+      vorrangigeMassnahmenErfolglos := some true
+      nachMassgebendemRechtBerechtigt := some true
+      planNachMassgebendemRechtZulaessig := some false
+      verstaerkterPlanErfolgsaussicht := some true
+      aussetzungOffensichtlichSchwerwiegender := some false
+      auswirkungsArt := some .potenziellArt10
+    }
+    let paar (f : CsdddFassung) (u : UltimaRatioLage) : Ergebnis × Ergebnis :=
+      let r := bestimmeUltimaRatio f u
+      (r.verstaerkterAktionsplan, r.voruebergehendeAussetzung)
+    let historisch : List CsdddFassung := [.erstfassung2024, .stopTheClock2025]
     let optBool : List (Option Bool) := [none, some false, some true]
-    let optArt : List (Option AuswirkungsArtUltimaRatio) :=
-      [none, some .potenziellArt10, some .tatsaechlichArt11]
-    (fassungen.all fun f =>
-      optBool.all fun erf =>
-      optBool.all fun schw =>
-      optArt.all fun art =>
-      optBool.all fun plan =>
-      optBool.all fun gesch =>
-        let u0 : UltimaRatioLage := {
-          vorrangigeMassnahmenErfolglos := some true
-          nachMassgebendemRechtBerechtigt := some true
-          schwerwiegendeAuswirkung := schw
-          verstaerkterPlanErfolgsaussicht := erf
-          aussetzungOffensichtlichSchwerwiegender := some false
-          auswirkungsArt := art
-          aussetzungAlsPlanmittelErforderlichArt11aF := plan
-          verstaerkterPlanGescheitert := gesch
-          beendigungNachMassgebendemRechtBerechtigt := some true
-          beendigungOffensichtlichSchwerwiegender := some false
-        }
-        let checkArt :=
-          if art.isNone then
-            [AuswirkungsArtUltimaRatio.potenziellArt10, .tatsaechlichArt11].all fun a =>
-              resVerfeinert (bestimmeUltimaRatio f u0)
-                (bestimmeUltimaRatio f { u0 with auswirkungsArt := some a })
-          else true
-        let checkPlan :=
-          if plan.isNone then
-            [false, true].all fun b =>
-              resVerfeinert (bestimmeUltimaRatio f u0)
-                (bestimmeUltimaRatio f { u0 with aussetzungAlsPlanmittelErforderlichArt11aF := some b })
-          else true
-        let checkGesch :=
-          if gesch.isNone then
-            [false, true].all fun b =>
-              resVerfeinert (bestimmeUltimaRatio f u0)
-                (bestimmeUltimaRatio f { u0 with verstaerkterPlanGescheitert := some b })
-          else true
-        checkArt && checkPlan && checkGesch) = true ∧
-    (fassungen.all fun f =>
-      optBool.all fun erf =>
-      optBool.all fun schw =>
-      optBool.all fun gesch =>
-      optBool.all fun bRecht =>
-      optBool.all fun bUnverh =>
-        let u0 : UltimaRatioLage := {
-          vorrangigeMassnahmenErfolglos := some true
-          nachMassgebendemRechtBerechtigt := some true
-          schwerwiegendeAuswirkung := schw
-          verstaerkterPlanErfolgsaussicht := erf
-          aussetzungOffensichtlichSchwerwiegender := some false
-          auswirkungsArt := some .tatsaechlichArt11
-          aussetzungAlsPlanmittelErforderlichArt11aF := some true
-          verstaerkterPlanGescheitert := gesch
-          beendigungNachMassgebendemRechtBerechtigt := bRecht
-          beendigungOffensichtlichSchwerwiegender := bUnverh
-        }
-        let checkBRecht :=
-          if bRecht.isNone then
-            [false, true].all fun b =>
-              resVerfeinert (bestimmeUltimaRatio f u0)
-                (bestimmeUltimaRatio f { u0 with beendigungNachMassgebendemRechtBerechtigt := some b })
-          else true
-        let checkBUnverh :=
-          if bUnverh.isNone then
-            [false, true].all fun b =>
-              resVerfeinert (bestimmeUltimaRatio f u0)
-                (bestimmeUltimaRatio f { u0 with beendigungOffensichtlichSchwerwiegender := some b })
-          else true
-        checkBRecht && checkBUnverh) = true := by
+    (historisch.all fun f =>
+      paar f { uArt11OhneAussetzung with planNachMassgebendemRechtZulaessig := some true } == (.ja, .nein) &&
+      paar f { uArt11OhneAussetzung with planNachMassgebendemRechtZulaessig := none } == (.offen, .nein) &&
+      paar f { uArt11OhneAussetzung with planNachMassgebendemRechtZulaessig := some false } == (.nein, .nein) &&
+      paar f uArt10PlanUnzulaessig == (.nein, .nein) &&
+      paar f { uArt10PlanUnzulaessig with planNachMassgebendemRechtZulaessig := none } == (.offen, .offen) &&
+      paar f { uArt10PlanUnzulaessig with planNachMassgebendemRechtZulaessig := some true } == (.ja, .ja)) = true ∧
+    (optBool.all fun pZul =>
+      paar .omnibusI2026 { uArt10PlanUnzulaessig with planNachMassgebendemRechtZulaessig := pZul } == (.ja, .ja) &&
+      paar .omnibusI2026 { uArt11OhneAussetzung with planNachMassgebendemRechtZulaessig := pZul } == (.ja, .nein)) = true := by
   decide
+
+/-- Informationsordnung für optionale Sachverhaltsfelder: `none` kann zu jedem Wert verfeinert
+    werden; ein bereits gesetzter Wert bleibt identisch. -/
+private def optVerfeinert {α : Type} (alt neu : Option α) : Prop :=
+  alt = none ∨ alt = neu
+
+private theorem optionBoolZuErgebnis_monoton {a b : Option Bool} (h : optVerfeinert a b) :
+    verfeinert (optionBoolZuErgebnis a) (optionBoolZuErgebnis b) := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+private theorem optionBoolNichtZuErgebnis_monoton {a b : Option Bool} (h : optVerfeinert a b) :
+    verfeinert (optionBoolNichtZuErgebnis a) (optionBoolNichtZuErgebnis b) := by
+  rcases h with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+private theorem aussetzungPlanPflichtHistorisch_monoton
+    {art₁ art₂ : Option AuswirkungsArtUltimaRatio} {erf₁ erf₂ : Option Bool}
+    (hArt : optVerfeinert art₁ art₂) (hErf : optVerfeinert erf₁ erf₂) :
+    verfeinert
+      (match (generalizing := false) art₁ with
+        | some .potenziellArt10 => .ja
+        | some .tatsaechlichArt11 => optionBoolZuErgebnis erf₁
+        | none =>
+          match (generalizing := false) erf₁ with
+          | some true => .ja
+          | _ => .offen)
+      (match (generalizing := false) art₂ with
+        | some .potenziellArt10 => .ja
+        | some .tatsaechlichArt11 => optionBoolZuErgebnis erf₂
+        | none =>
+          match (generalizing := false) erf₂ with
+          | some true => .ja
+          | _ => .offen) := by
+  rcases hArt with rfl | rfl <;> rcases hErf with rfl | rfl
+  · exact Or.inl rfl
+  · cases erf₁ with
+    | none => exact Or.inl rfl
+    | some b =>
+      cases b with
+      | false => exact Or.inl rfl
+      | true =>
+        cases art₂ with
+        | none => exact Or.inr rfl
+        | some a => cases a <;> exact Or.inr rfl
+  · cases art₁ with
+    | none => exact Or.inl rfl
+    | some a =>
+      cases a with
+      | potenziellArt10 => exact Or.inr rfl
+      | tatsaechlichArt11 => exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- Vollständige Kleene-Monotonie von `bestimmeUltimaRatio` über **alle 11 `Option`-Felder** von
+    `UltimaRatioLage` und **alle 3 CSDDD-Fassungen** (`erstfassung2024`, `stopTheClock2025`,
+    `omnibusI2026`): Jede einzelne oder gleichzeitige Verfeinerung beliebiger `none`-Felder auf
+    `some ...` überführt in keinem der vier Ergebnisfelder ein `.ja` nach `.nein` oder `.offen`
+    bzw. ein `.nein` nach `.ja` oder `.offen`. -/
+theorem art10_6_art11_7_ultimaratio_kleene_monotonie_alle_felder
+    (f : CsdddFassung) (u₁ u₂ : UltimaRatioLage)
+    (h1 : optVerfeinert u₁.vorrangigeMassnahmenErfolglos u₂.vorrangigeMassnahmenErfolglos)
+    (h2 : optVerfeinert u₁.nachMassgebendemRechtBerechtigt u₂.nachMassgebendemRechtBerechtigt)
+    (h3 : optVerfeinert u₁.planNachMassgebendemRechtZulaessig u₂.planNachMassgebendemRechtZulaessig)
+    (h4 : optVerfeinert u₁.schwerwiegendeAuswirkung u₂.schwerwiegendeAuswirkung)
+    (h5 : optVerfeinert u₁.verstaerkterPlanErfolgsaussicht u₂.verstaerkterPlanErfolgsaussicht)
+    (h6 : optVerfeinert u₁.aussetzungOffensichtlichSchwerwiegender u₂.aussetzungOffensichtlichSchwerwiegender)
+    (h7 : optVerfeinert u₁.auswirkungsArt u₂.auswirkungsArt)
+    (h8 : optVerfeinert u₁.aussetzungAlsPlanmittelErforderlichArt11aF u₂.aussetzungAlsPlanmittelErforderlichArt11aF)
+    (h9 : optVerfeinert u₁.verstaerkterPlanGescheitert u₂.verstaerkterPlanGescheitert)
+    (h10 : optVerfeinert u₁.beendigungNachMassgebendemRechtBerechtigt u₂.beendigungNachMassgebendemRechtBerechtigt)
+    (h11 : optVerfeinert u₁.beendigungOffensichtlichSchwerwiegender u₂.beendigungOffensichtlichSchwerwiegender) :
+    let r₁ := bestimmeUltimaRatio f u₁
+    let r₂ := bestimmeUltimaRatio f u₂
+    verfeinert r₁.ausbauUndNeugeschaeftsVerbot r₂.ausbauUndNeugeschaeftsVerbot ∧
+    verfeinert r₁.voruebergehendeAussetzung r₂.voruebergehendeAussetzung ∧
+    verfeinert r₁.verstaerkterAktionsplan r₂.verstaerkterAktionsplan ∧
+    verfeinert r₁.beendigungAlsLetztesMittel r₂.beendigungAlsLetztesMittel := by
+  have he := optionBoolZuErgebnis_monoton h1
+  have hb := optionBoolZuErgebnis_monoton h2
+  have hp := optionBoolZuErgebnis_monoton h3
+  have hs := optionBoolZuErgebnis_monoton h4
+  have ha := optionBoolZuErgebnis_monoton h5
+  have hna := optionBoolNichtZuErgebnis_monoton h5
+  have hu := optionBoolNichtZuErgebnis_monoton h6
+  have hap := aussetzungPlanPflichtHistorisch_monoton h7 h8
+  have hg := optionBoolZuErgebnis_monoton h9
+  have hbb := optionBoolZuErgebnis_monoton h10
+  have hbu := optionBoolNichtZuErgebnis_monoton h11
+  cases f <;> simp only [bestimmeUltimaRatio]
+  · refine ⟨he, ?_, ?_, ?_⟩
+    · exact ergebnisUnd_monoton (ergebnisUnd_monoton he (ergebnisUnd_monoton hp ha))
+        (ergebnisUnd_monoton hb (ergebnisUnd_monoton hap hu))
+    · exact ergebnisUnd_monoton he (ergebnisUnd_monoton hp ha)
+    · exact ergebnisUnd_monoton he
+        (ergebnisUnd_monoton hbb
+          (ergebnisUnd_monoton (ergebnisOder_monoton hna hg) (ergebnisUnd_monoton hs hbu)))
+  · refine ⟨he, ?_, ?_, ?_⟩
+    · exact ergebnisUnd_monoton (ergebnisUnd_monoton he (ergebnisUnd_monoton hp ha))
+        (ergebnisUnd_monoton hb (ergebnisUnd_monoton hap hu))
+    · exact ergebnisUnd_monoton he (ergebnisUnd_monoton hp ha)
+    · exact ergebnisUnd_monoton he
+        (ergebnisUnd_monoton hbb
+          (ergebnisUnd_monoton (ergebnisOder_monoton hna hg) (ergebnisUnd_monoton hs hbu)))
+  · refine ⟨he, ?_, ?_, Or.inr rfl⟩
+    · exact ergebnisUnd_monoton he (ergebnisUnd_monoton hb hu)
+    · exact ergebnisUnd_monoton he ha
 
 /-- Art. 27 Abs. 4 (exakte Ganzzahl-Prozentrechnung in vollen EUR ohne Rundung) & Art. 28 Abs. 4
     (Amtshilfe mit tatsächlich verlängerter Frist bis zum 2-Monats-Höchstmaß):
