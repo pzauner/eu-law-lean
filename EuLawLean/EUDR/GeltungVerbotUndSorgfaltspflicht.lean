@@ -949,7 +949,7 @@ deriving DecidableEq, Repr
     wurde (z. B. in die Union eingeführter und anschließend aus Deutschland ausgeführter
     brasilianischer Kaffee; Art. 2 Nr. 24 i. V. m. Art. 14 Abs. 1).
     Abzugrenzen ist die zollrechtliche **Wiederausfuhr von Nicht-Unionsware nach Art. 270 UZK**,
-    die gemäß Kommissionsleitlinie `C/2026/3896` (Abschnitt 2, S. 5) außerhalb des
+    die gemäß Kommissionsleitlinie `C/2026/3896` (Abschnitt 1 Buchst. c, S. 5) außerhalb des
     Anwendungsbereichs der EUDR liegt. -/
 inductive LesartAusfuhrMeldungAdressat where
   /-- Strenger Normwortlaut: Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2 benennen ausschließlich die
@@ -978,7 +978,7 @@ deriving DecidableEq, Repr
     (`erzeugerMitgliedstaat = none`, z. B. in die Union eingeführter und anschließend aus
     Deutschland ausgeführter brasilianischer Kaffee) — in Abgrenzung zur zollrechtlichen
     Wiederausfuhr von Nicht-Unionsware nach **Art. 270 UZK**, die nach Kommissionsleitlinie
-    `C/2026/3896` (Abschnitt 2, S. 5) nicht unter die EUDR fällt.
+    `C/2026/3896` (Abschnitt 1 Buchst. c, S. 5) nicht unter die EUDR fällt.
     Für *vorab* bekannte Nichtkonformität benennt Art. 5 Abs. 6 S. 1 ausdrücklich die Behörde des
     Ausfuhrmitgliedstaats, während Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für *nachträglich*
     bekannte Nichtkonformität nach dem Wortlaut ins Leere laufen und erst über die
@@ -1812,13 +1812,13 @@ theorem art6_bevollmaechtigung_voraussetzungen :
     eingeführt und zum freien Verkehr überlassen wurde (hier brasilianischer Kaffee,
     `erzeugerMitgliedstaat = none`, anschließend aus Deutschland `.DE` ausgeführt) — ausdrücklich
     abzugrenzen von der zollrechtlichen Wiederausfuhr von Nicht-Unionsware nach **Art. 270 UZK**
-    (außerhalb der EUDR gemäß Kommissionsleitlinie `C/2026/3896`, Abschnitt 2, S. 5).
+    (außerhalb der EUDR gemäß Kommissionsleitlinie `C/2026/3896`, Abschnitt 1 Buchst. c, S. 5).
     Für *vorab* bekannte Nichtkonformität benennt Art. 5 Abs. 6 S. 1 ausdrücklich `.DE`, während
     der Wortlaut der Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für *nachträglich* bekannte
     Nichtkonformität keinen zuständigen Mitgliedstaat bestimmt und erst die Kommissions-FAQ
     (§ 3.6.2 — ausdrücklich für *nachgelagerte Marktteilnehmer* formuliert, auf Art. 4 Abs. 5
     nur im Wege der Analogie übertragbar) auf den Ausfuhrmitgliedstaat `.DE` ausweicht. -/
-theorem art4_5_und_art5_5_wiederausfuhr_drittland_adressatenluecke :
+theorem art4_5_und_art5_5_ausfuhr_art269_drittland_adressatenluecke :
     adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
       .vorAusfuhr none .DE = .behoerdeAusfuhrMitgliedstaat .DE ∧
     adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
