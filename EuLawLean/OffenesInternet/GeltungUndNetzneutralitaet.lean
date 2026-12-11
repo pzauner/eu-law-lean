@@ -260,14 +260,46 @@ def begriffsBasisArt2 (datum : DatumZahl) : BegriffsVerweisBasisArt2 :=
   else
     .eecc2018_1972UeberArt125
 
+/-- Maßgeblicher Netztyp für die asymmetrischen Geschwindigkeitsangaben nach Art. 4 Abs. 1
+    Buchst. d VO (EU) 2015/2120 i. V. m. GEREK-Leitlinien BoR (22) 81, Rn. 141a–b.
+    * `.festnetz`: drahtgebundener Festnetzanschluss **oder** stationärer Festfunkanschluss
+      (z. B. 5G Fixed Wireless Access an einem festen Standort mit dediziertem Endgerät und
+      reservierter Kapazität; GEREK Rn. 141a): verlangt **4** Download- und Upload-Werte
+      (minimal, normalerweise verfügbar, maximal, beworben).
+    * `.mobilfunknetz`: tatsächlich mobiler Zugangsdienst (GEREK Rn. 141b): verlangt nur **2**
+      Download- und Upload-Werte (geschätzt maximal, beworben). -/
+inductive NetzTypArt4 where
+  /-- Festnetz i. S. d. Art. 4 Abs. 1 Buchst. d (einschließlich stationärem 5G-Festfunk / FWA
+      nach GEREK BoR (22) 81, Rn. 141a): **4** Download- und Upload-Werte (minimal, normalerweise
+      verfügbar, maximal, beworben). -/
+  | festnetz
+  /-- Mobilfunknetz i. S. d. Art. 4 Abs. 1 Buchst. d (tatsächlich mobiler Zugangsdienst nach
+      GEREK BoR (22) 81, Rn. 141b): nur **2** Download- und Upload-Werte (geschätzt maximal,
+      beworben). -/
+  | mobilfunknetz
+deriving DecidableEq, Repr
+
 /-- Merkmale eines Dienstes zur Prüfung, ob ein `Internetzugangsdienst` i. S. d. Art. 2 Nr. 2
-    vorliegt. -/
+    vorliegt, einschließlich der für Art. 4 Abs. 1 Buchst. d maßgeblichen Netztypeinordnung.
+    * `netztechnologieFestnetz` beschreibt ausschließlich die physische Übertragungstechnologie
+      (drahtgebunden vs. Mobilfunk/4G/5G/Satellit) und ist nach Art. 2 Nr. 2 strikt
+      technologieneutral (für `istInternetzugangsdienstArt2Nr2` unerheblich).
+    * `netztypArt4` bildet davon unabhängig die regulierungsrechtliche Einordnung für Art. 4
+      Abs. 1 Buchst. d nach GEREK BoR (22) 81, Rn. 141a–b ab: Ein stationärer 5G-Festfunkanschluss
+      (FWA) an einem festen Standort mit dediziertem Endgerät und reservierter Kapazität hat
+      `netztechnologieFestnetz = false` (Funktechnologie), unterliegt aber gleichwohl den
+      Festnetzanforderungen (`netztypArt4 = .festnetz`). -/
 structure InternetzugangsdienstMerkmale where
   oeffentlichZugaenglich : Bool
   elektronischerKommunikationsdienst : Bool
   verbindungPraktischAlleAbschlusspunkte : Bool
-  /-- Art. 2 Nr. 2: Netztechnologie (DSL, Kabel, Glasfaser, 4G/5G, Satellit) ist unerheblich. -/
+  /-- Physische Übertragungstechnologie (drahtgebundenes Festnetz vs. 4G/5G/Satellit); für die
+      Qualifikation nach Art. 2 Nr. 2 strikt technologieneutral. -/
   netztechnologieFestnetz : Bool
+  /-- Regulierungsrechtliche Einordnung für Art. 4 Abs. 1 Buchst. d nach GEREK BoR (22) 81,
+      Rn. 141a–b (`.festnetz` für drahtgebundenes Festnetz sowie stationären 5G-Festfunk / FWA;
+      `.mobilfunknetz` für tatsächlich mobile Zugangsdienste). -/
+  netztypArt4 : NetzTypArt4
 deriving DecidableEq, Repr
 
 /-- Art. 2 Nr. 2 i. V. m. ErwG 2 und 4: Liegt ein `Internetzugangsdienst` vor?
@@ -672,12 +704,24 @@ def spezialdienstZulaessigArt3Abs5 (s : SpezialdienstLageArt3Abs5) : Ergebnis :=
 
 /-! ## 6. Musterfälle und Theoreme (Beispiele, Grenzfälle und Struktursätze) -/
 
-/-- Muster-Internetzugangsdienst (öffentlich zugänglich, Mobilfunk oder Festnetz). -/
+/-- Muster-Internetzugangsdienst (öffentlich zugänglich, tatsächlich mobiler Zugangsdienst). -/
 def musterInternetzugang : InternetzugangsdienstMerkmale where
   oeffentlichZugaenglich := true
   elektronischerKommunikationsdienst := true
   verbindungPraktischAlleAbschlusspunkte := true
   netztechnologieFestnetz := false
+  netztypArt4 := .mobilfunknetz
+
+/-- Muster-5G-Festfunkanschluss (Fixed Wireless Access / FWA an einem festen Standort mit
+    dediziertem Endgerät und reservierter Kapazität): physisch Funktechnologie
+    (`netztechnologieFestnetz = false`), nach GEREK BoR (22) 81, Rn. 141a für Art. 4 Abs. 1
+    Buchst. d aber als Festnetz (`netztypArt4 = .festnetz`) einzuordnen. -/
+def musterStationaer5gFwa : InternetzugangsdienstMerkmale where
+  oeffentlichZugaenglich := true
+  elektronischerKommunikationsdienst := true
+  verbindungPraktischAlleAbschlusspunkte := true
+  netztechnologieFestnetz := false
+  netztypArt4 := .festnetz
 
 /-- Geschlossenes Firmen-Intranet ohne Verbindung zu praktisch allen Abschlusspunkten des Internets. -/
 def musterGeschlossenesNetz : InternetzugangsdienstMerkmale where
@@ -685,9 +729,13 @@ def musterGeschlossenesNetz : InternetzugangsdienstMerkmale where
   elektronischerKommunikationsdienst := true
   verbindungPraktischAlleAbschlusspunkte := false
   netztechnologieFestnetz := true
+  netztypArt4 := .festnetz
 
 theorem internetzugang_positiv :
     istInternetzugangsdienstArt2Nr2 musterInternetzugang = true := rfl
+
+theorem stationaer_5g_fwa_ist_internetzugang :
+    istInternetzugangsdienstArt2Nr2 musterStationaer5gFwa = true := rfl
 
 theorem geschlossenes_netz_kein_internetzugang :
     istInternetzugangsdienstArt2Nr2 musterGeschlossenesNetz = false := rfl
@@ -697,6 +745,17 @@ theorem geschlossenes_netz_kein_internetzugang :
 theorem internetzugang_technologieneutral (m : InternetzugangsdienstMerkmale) :
     istInternetzugangsdienstArt2Nr2 { m with netztechnologieFestnetz := true } =
     istInternetzugangsdienstArt2Nr2 { m with netztechnologieFestnetz := false } := rfl
+
+/-- Art. 2 Nr. 2 & ErwG 2: Die Qualifikation als Internetzugangsdienst ist sowohl von der
+    physischen Netztechnologie (`netztechnologieFestnetz`) als auch von der regulierungsrechtlichen
+    Art.-4-Netztypeinordnung (`netztypArt4`) vollständig unabhängig. -/
+theorem internetzugang_technologie_und_netztyp_neutral
+    (m : InternetzugangsdienstMerkmale)
+    (tech1 tech2 : Bool) (nt1 nt2 : NetzTypArt4) :
+    istInternetzugangsdienstArt2Nr2
+      { m with netztechnologieFestnetz := tech1, netztypArt4 := nt1 } =
+    istInternetzugangsdienstArt2Nr2
+      { m with netztechnologieFestnetz := tech2, netztypArt4 := nt2 } := rfl
 
 /-- Art. 2 Einl. i. V. m. Art. 125 EECC: Stichtagsgrenze `20201220` vs. `20201221`. -/
 theorem begriffsbasis_vor_eecc :

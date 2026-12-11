@@ -189,13 +189,10 @@ def gia_erwg86_auslaufen : Zitat := zitat "32024R1309" "ErwG 86"
     `29. November 2015` (Art. 10 Abs. 1, Art. 4 Abs. 4 UAbs. 2). -/
 def stichtagInkrafttreten : DatumZahl := 20151129
 
-/-- Netztyp für die asymmetrischen Geschwindigkeitsangaben nach Art. 4 Abs. 1 Buchst. d. -/
-inductive NetzTypArt4 where
-  /-- Festnetz: **4** Download- und Upload-Werte (minimal, normalerweise verfügbar, maximal, beworben). -/
-  | festnetz
-  /-- Mobilfunknetz: nur **2** Download- und Upload-Werte (geschätzt maximal, beworben). -/
-  | mobilfunknetz
-deriving DecidableEq, Repr
+-- `NetzTypArt4` ist in `EuLawLean.OffenesInternet.GeltungUndNetzneutralitaet` (im selben
+-- Namespace `EuLawLean.OffenesInternet`) definiert, damit `InternetzugangsdienstMerkmale` die
+-- regulierungsrechtliche Einordnung nach Art. 4 Abs. 1 Buchst. d i. V. m. GEREK BoR (22) 81,
+-- Rn. 141a–b unmittelbar tragen kann.
 
 /-- Vertrags- und Veröffentlichungsangaben eines Internetzugangsanbieters nach Art. 4 Abs. 1. -/
 structure VertragsTransparenzArt4Abs1 where

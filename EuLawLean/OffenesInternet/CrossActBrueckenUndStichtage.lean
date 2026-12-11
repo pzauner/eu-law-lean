@@ -613,12 +613,14 @@ structure EaaInternetzugangBrueckenStatus where
   offenesInternetTransparenzKonformArt4Abs1 : Ergebnis
 deriving DecidableEq, Repr
 
-/-- Leitet den für Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120 maßgeblichen Netztyp unmittelbar aus
-    den Dienstmerkmalen (`dienstMerkmale.netztechnologieFestnetz`) ab, damit ein abweichendes
-    Netztyp-Feld im Transparenzdatensatz unvollständige Festnetz-Geschwindigkeitsangaben nicht
-    umgehen kann. -/
+/-- Entnimmt den für Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120 maßgeblichen Netztyp unmittelbar
+    der regulierungsrechtlichen Einordnung im Dienstmerkmal (`dienstMerkmale.netztypArt4` gemäß
+    GEREK BoR (22) 81, Rn. 141a–b). Dadurch unterliegt auch ein stationärer 5G-Festfunkanschluss
+    (FWA mit `netztechnologieFestnetz = false` und `netztypArt4 = .festnetz`) den
+    Festnetzanforderungen, und ein abweichendes Netztyp-Feld im Transparenzdatensatz kann
+    unvollständige Festnetz-Geschwindigkeitsangaben nicht umgehen. -/
 def netzTypAusDienstMerkmalen (m : InternetzugangsdienstMerkmale) : NetzTypArt4 :=
-  if m.netztechnologieFestnetz then .festnetz else .mobilfunknetz
+  m.netztypArt4
 
 def eaaInternetzugangBruecke (f : EaaInternetzugangFall) : EaaInternetzugangBrueckenStatus :=
   let istIas := istInternetzugangsdienstArt2Nr2 f.dienstMerkmale
@@ -945,7 +947,8 @@ theorem bruecke_dsa_allgemeine_ueberwachung_immer_konsistent_nein
       noch von Art. 4 Abs. 1 VO (EU) 2015/2120 erfasst (`false` / `false` / `.offen`, nicht `.nein`!). -/
 def musterEaaKleinstIspOhneVeroeffentlichung : EaaInternetzugangFall where
   nurM2mUebertragung := false
-  dienstMerkmale := { musterInternetzugang with netztechnologieFestnetz := true }
+  dienstMerkmale :=
+    { musterInternetzugang with netztechnologieFestnetz := true, netztypArt4 := .festnetz }
   endgeraetKategorie := some .verbraucherendgeraetKommunikation
   unternehmensKennzahlen :=
     { beschaeftigte := 5
@@ -984,17 +987,25 @@ theorem bruecke_eaa_kleinst_isp_und_m2m_parametrisiert :
     m2m.offenesInternetTransparenzKonformArt4Abs1 = .offen :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Konsistenter Netztyp in Live-Brücke 5 (Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120):**
-    Bei einem Festnetz-Internetzugangsdienst (`netztechnologieFestnetz = true`) mit fehlender
-    Mindest-, normalerweise verfügbarer und Höchstgeschwindigkeit führt ein bloßer Wechsel des
-    Netztyp-Felds im Transparenzdatensatz auf `.mobilfunknetz` **niemals** zu `.ja`, sondern
-    bleibt für jeden `NetzTypArt4` im Transparenzdatensatz strikt `.nein`! Umgekehrt genügen für
-    einen echten Mobilfunkdienst (`netztechnologieFestnetz = false`) geschätzte Maximal- und
-    beworbene Geschwindigkeit (`.ja`). -/
+/-- **Konsistenter Netztyp in Live-Brücke 5 (Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120 i. V. m.
+    GEREK BoR (22) 81, Rn. 141a–b):**
+    * Bei einem drahtgebundenen Festnetz-Internetzugangsdienst (`netztechnologieFestnetz = true`,
+      `netztypArt4 = .festnetz`) mit fehlender Mindest-, normalerweise verfügbarer und
+      Höchstgeschwindigkeit führt ein bloßer Wechsel des Netztyp-Felds im Transparenzdatensatz auf
+      `.mobilfunknetz` **niemals** zu `.ja`, sondern bleibt für jeden `NetzTypArt4` im
+      Transparenzdatensatz strikt `.nein`.
+    * Dasselbe gilt nach GEREK Rn. 141a für einen stationären 5G-Festfunkanschluss (FWA:
+      `netztechnologieFestnetz = false`, `netztypArt4 = .festnetz`): Fehlen die Festnetzwerte,
+      ergibt die Brücke für jeden `NetzTypArt4` im Transparenzdatensatz `.nein` und stimmt mit
+      der direkten Prüfung `transparenzPflichtErfuelltArt4Abs1` unter `.festnetz` überein; mit
+      vollständigen Festnetzwerten ergibt sie `.ja`.
+    * Umgekehrt genügen für einen tatsächlich mobilen 5G-Dienst (`netztechnologieFestnetz = false`,
+      `netztypArt4 = .mobilfunknetz`) geschätzte Maximal- und beworbene Geschwindigkeit (`.ja`). -/
 theorem bruecke_eaa_festnetz_widerspruechlicher_netztyp_immer_nein (tNetztyp : NetzTypArt4) :
     (eaaInternetzugangBruecke
       { musterEaaKleinstIspOhneVeroeffentlichung with
-        dienstMerkmale := { musterInternetzugang with netztechnologieFestnetz := true }
+        dienstMerkmale :=
+          { musterInternetzugang with netztechnologieFestnetz := true, netztypArt4 := .festnetz }
         transparenzAngabenArt4Abs1 :=
           { musterFestnetzTransparenz with
             netztyp := tNetztyp
@@ -1005,10 +1016,36 @@ theorem bruecke_eaa_festnetz_widerspruechlicher_netztyp_immer_nein (tNetztyp : N
       .nein := by
   cases tNetztyp <;> rfl
 
+theorem bruecke_eaa_stationaer_5g_fwa_ohne_festnetzwerte_immer_nein (tNetztyp : NetzTypArt4) :
+    let angabenMitMobilfunkWerten : VertragsTransparenzArt4Abs1 :=
+      { musterFestnetzTransparenz with
+        netztyp := tNetztyp
+        angabeMinimalGeschwindigkeit := false
+        angabeNormalerweiseVerfuegbarGeschwindigkeit := false
+        angabeMaximalGeschwindigkeit := false
+        angabeGeschaetztMaximalGeschwindigkeit := true }
+    let brueckenErgebnis :=
+      (eaaInternetzugangBruecke
+        { musterEaaKleinstIspOhneVeroeffentlichung with
+          dienstMerkmale := musterStationaer5gFwa
+          transparenzAngabenArt4Abs1 := angabenMitMobilfunkWerten }).offenesInternetTransparenzKonformArt4Abs1
+    let direktErgebnis :=
+      transparenzPflichtErfuelltArt4Abs1 { angabenMitMobilfunkWerten with netztyp := .festnetz }
+    brueckenErgebnis = .nein ∧ brueckenErgebnis = direktErgebnis := by
+  cases tNetztyp <;> exact ⟨rfl, rfl⟩
+
+theorem bruecke_eaa_stationaer_5g_fwa_mit_festnetzwerten_ja :
+    (eaaInternetzugangBruecke
+      { musterEaaKleinstIspOhneVeroeffentlichung with
+        dienstMerkmale := musterStationaer5gFwa
+        transparenzAngabenArt4Abs1 := musterFestnetzTransparenz }).offenesInternetTransparenzKonformArt4Abs1 =
+      .ja := rfl
+
 theorem bruecke_eaa_mobilfunkdienst_ohne_festnetzwerte_zulaessig :
     (eaaInternetzugangBruecke
       { musterEaaKleinstIspOhneVeroeffentlichung with
-        dienstMerkmale := { musterInternetzugang with netztechnologieFestnetz := false }
+        dienstMerkmale :=
+          { musterInternetzugang with netztechnologieFestnetz := false, netztypArt4 := .mobilfunknetz }
         transparenzAngabenArt4Abs1 :=
           { musterFestnetzTransparenz with
             netztyp := .mobilfunknetz
