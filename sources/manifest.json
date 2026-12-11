@@ -99,6 +99,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/7968d8a5-d7ed-11ef-be2a-01aa75ed71a1.0001.02/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/02015L2366-20250117"
     },
+    "02015R2120-20240515": {
+      "extractLines": 421,
+      "extractSha256": "8c99b4a247e8c625d97de1c8d4290a133e85acd3f856770474434d1ff0b8f0d6",
+      "fetched": "2026-12-11T01:48:53Z",
+      "language": "de",
+      "rawSha256": "d53fbe5beb6818a1c0c000b87e71d9424f9d46b817c6b1827cd75c3d15914698",
+      "resolved": "http://publications.europa.eu/resource/cellar/368d2a36-2815-11ef-a195-01aa75ed71a1.0005.02/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/02015R2120-20240515"
+    },
     "02016R0679-20160504": {
       "extractLines": 1836,
       "extractSha256": "0bf80ec967ee0a6a0e001095e1d37bf44bc89275015e8dcbd0a77f0814282486",
@@ -483,6 +492,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/62bab217-fdf3-11e4-a4c8-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32015R0751"
     },
+    "32015R2120": {
+      "extractLines": 365,
+      "extractSha256": "24ed583bc4c6bfabe20c5aed64fcbe89a6f1714067c83882812f5073cd65d3c5",
+      "fetched": "2026-12-11T01:48:53Z",
+      "language": "de",
+      "rawSha256": "961dcde4c26322afcdb02df0a31f03a35e8be31d2109d72debfa772d00db8e7c",
+      "resolved": "http://publications.europa.eu/resource/cellar/8fdf5d08-93fc-11e5-983e-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32015R2120"
+    },
     "32016L0943": {
       "extractLines": 382,
       "extractSha256": "94a3b0feeff7b3fd140d0954f287247f60f9ea922102f691b3f770051ea0670f",
@@ -753,6 +771,15 @@
       "resolved": "http://publications.europa.eu/resource/cellar/d395dbf7-e597-11ee-8b2b-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32024R0886"
     },
+    "32024R1309": {
+      "extractLines": 812,
+      "extractSha256": "ca511de9d3f14edef3943850fe38e0d4045694eba8473f33c8fe33e26c09799f",
+      "fetched": "2026-12-11T01:48:54Z",
+      "language": "de",
+      "rawSha256": "14543b6c3e5faeaa0dbc44a56a222909b9170b2a7111d330d5773b180c388270",
+      "resolved": "http://publications.europa.eu/resource/cellar/765a80d9-0cd3-11ef-a251-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32024R1309"
+    },
     "32024R2847": {
       "extractLines": 1568,
       "extractSha256": "7db752d3aafa9c16270d2b26449bebd97f16d2832995d8b820ecd255485afd4a",
@@ -779,6 +806,15 @@
       "rawSha256": "f55b08394c4fe72afc7f76ddd1b9804807c40e31232459640ebe327d9f10c976",
       "resolved": "http://publications.europa.eu/resource/cellar/d34251c8-d865-11ef-be2a-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32025R0040"
+    },
+    "32025R2592": {
+      "extractLines": 77,
+      "extractSha256": "c34b7ca9ca3711826cb6ceb31cf60b42cc56670f8e60e70260f4dbfb617c763d",
+      "fetched": "2026-12-11T01:50:50Z",
+      "language": "de",
+      "rawSha256": "5523f11290694e595c2250ccc80213bc6cb89928f7fe2fdf8e8973f3fd5e2552",
+      "resolved": "http://publications.europa.eu/resource/cellar/2178bf2c-dbda-11f0-8da2-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32025R2592"
     }
   }
 }
