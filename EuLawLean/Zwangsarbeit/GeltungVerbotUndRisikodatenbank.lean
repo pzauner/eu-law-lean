@@ -72,10 +72,12 @@ Nicht modelliert:
   Durchführungsverordnung (EU) 2026/903 zum ICSMS-Datenmodell und der nicht rechtsverbindlichen
   Kommissionsleitlinien `52026XC04637`.
 * Völkerrechtliche und handelspolitische Dialogstrukturen mit Drittländern (Art. 13) im Detail.
-* Konkrete Tatsachen- und Rechtswertungen (z. B. Vorliegen von Zwangsarbeit nach IAO-Indikatoren,
+* Konkrete Tatsachen- und Rechtswertungen (z. B. Einsatz von Zwangsarbeit nach IAO-Indikatoren,
   Ausrichtung eines Online-Angebots auf einen Mitgliedstaat, Bösgläubigkeit einer Übermittlung,
   Ausmaß/Schwere/Menge/Volumen/Hebelwirkung bei der Priorisierung): sie werden ohne versteckte
-  Standardwerte als `Option Bool` geführt und liefern bei `none` ehrlich `Ergebnis.offen`.
+  Standardwerte als `Option Bool` geführt (so insbesondere `aufBeliebigerStufeEingesetzt`, das bei
+  `none` ehrlich `Ergebnis.offen` liefert), während `zwangsarbeitsForm` ein geschlossener
+  Aufzählungstyp der IAO-Kategorien ohne `unbekannt`-Konstruktor ist.
 -/
 
 namespace EuLawLean.Zwangsarbeit

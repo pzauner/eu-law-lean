@@ -64,7 +64,9 @@ Modellierte Bestimmungen:
   - Ablehnung nach Art. 30: Hinweisvermerk auf Rechnung und im Zollsystem; unterschiedliche
     Entsorgungsbindung zwischen Art. 30 Abs. 3 (nationales Recht im Einklang mit Unionsrecht —
     keine ausdrückliche Bindung an Art. 25) und Art. 30 Abs. 4 (Beschlagnahme auf Behördenersuchen →
-    zwingend Art. 25; von Leitlinien `52026XC04637` ausdrücklich empfohlen).
+    zwingend Art. 25; in den Leitlinien `52026XC04637`, Abschn. 5.1.6, als alternative Option
+    beschrieben, insbesondere wenn Recycling oder Spende hohen wirtschaftlichen Wert haben könnten
+    und Zollbehörden die Produkte sonst vernichten würden, Buchst. d, Fn. 112).
   - Delegierte Zoll-Datenpflichten (Art. 27, 33, 34): Zweimonatige Einwandsfrist (verlängerbar um
     2 Monate) und Dringlichkeitsverfahren nach Art. 34; DE-vs.-EN/FR-Verweisdivergenz in Art. 27
     Abs. 3 („gemäß Absatz 1“ vs. „pursuant to paragraph 2“ / „en vertu du paragraphe 2“, wobei
@@ -1106,9 +1108,11 @@ inductive ZollEntsorgungsRegimeArt30 where
       Unionsrecht im Einklang stehenden nationalen Rechts aus dem Verkehr — **ohne** ausdrückliche
       gesetzliche Bindung an die Recycling- und Spendenkaskade des Art. 25! -/
   | nationalUnionsrechtskonformArt30Abs3
-  /-- Art. 30 Abs. 4 (Alternativweg auf Behördenersuchen; von Leitlinien `52026XC04637` ausdrücklich
-      empfohlen): Zollbehörden beschlagnahmen das Produkt und übergeben es der zuständigen Behörde,
-      die zwingend gemäß **Art. 25** aus dem Verkehr zieht. -/
+  /-- Art. 30 Abs. 4 (Alternativweg auf Behördenersuchen; in den Leitlinien `52026XC04637`,
+      Abschn. 5.1.6, als alternative Option beschrieben, insbesondere wenn Recycling oder Spende
+      hohen wirtschaftlichen Wert haben könnten und Zollbehörden die Produkte sonst vernichten
+      würden, Buchst. d, Fn. 112): Zollbehörden beschlagnahmen das Produkt und übergeben es der
+      zuständigen Behörde, die zwingend gemäß **Art. 25** aus dem Verkehr zieht. -/
   | art25BindungNachBeschlagnahmeArt30Abs4
 deriving DecidableEq, Repr
 
@@ -1126,8 +1130,10 @@ def bestimmeZollEntsorgungsRegimeArt30
     strikten Recycling- und Spendenkaskade des Art. 25?
     * Nur bei alternativer Beschlagnahme auf Ersuchen und Übergabe an die zuständige Behörde
       (Art. 30 Abs. 4 → `true`), nicht im Grundfall des Art. 30 Abs. 3 (Zollbehörde handelt nach
-      unionsrechtskonformem nationalem Recht → `false` für ausdrückliche Art.-25-Verweisung,
-      trotz Empfehlung des Weges nach Abs. 4 in den Leitlinien `52026XC04637`). -/
+      unionsrechtskonformem nationalem Recht → `false` für ausdrückliche Art.-25-Verweisung;
+      Leitlinien `52026XC04637`, Abschn. 5.1.6, beschreiben den Weg nach Abs. 4 als alternative
+      Option, insbesondere wenn Recycling oder Spende hohen wirtschaftlichen Wert haben könnten und
+      Zollbehörden die Produkte sonst vernichten würden, Buchst. d, Fn. 112). -/
 def zollEntsorgungAusdruecklichAnArt25Gebunden (beschlagnahmeAufBehoerdenErsuchenArt30Abs4 : Bool) :
     Bool :=
   match bestimmeZollEntsorgungsRegimeArt30 beschlagnahmeAufBehoerdenErsuchenArt30Abs4 with

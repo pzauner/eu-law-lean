@@ -440,9 +440,9 @@ structure HinweisgeberZwangsarbeitLage where
   /-- Wurden die Informationen im beruflichen Kontext erlangt (Art. 4 Abs. 1, Art. 5 Nr. 9)? -/
   beruflicherKontext : Option Bool
   /-- Vorrang- und Ausschlusslage nach Art. 3 Abs. 1–3 RL (EU) 2019/1937
-      (z. B. Verschlusssachen, anwaltliche Verschwiegenheit, nationale Sicherheit). -/
-  art3VorrangUndAusschluss : EuLawLean.Hinweisgeber.VorrangUndAusschlussLageArt3 :=
-    EuLawLean.Hinweisgeber.keineAusschluesseArt3
+      (z. B. Verschlusssachen, anwaltliche Verschwiegenheit, nationale Sicherheit).
+      Kein Standardwert (explizit zu befüllen, um versteckte `some false`-Vorgaben zu vermeiden). -/
+  art3VorrangUndAusschluss : EuLawLean.Hinweisgeber.VorrangUndAusschlussLageArt3
   /-- Schutzvoraussetzungen nach Art. 6 Abs. 1 & Abs. 4 RL (EU) 2019/1937 (u. a.
       `meldeweg := .euOrganArt6Abs4` für die zentrale Kommissions-Anlaufstelle nach Art. 9 Abs. 2,
       `hinreichenderGrundWahrheit`, `hinreichenderGrundAnwendungsbereich` — bildet den ex-ante
@@ -552,6 +552,7 @@ theorem hinweisgeber_schutzluecke_art6_und_datum :
       stichtag := 20271214
       personKat := .auftragnehmerOderLieferantPersonal
       beruflicherKontext := some true
+      art3VorrangUndAusschluss := EuLawLean.Hinweisgeber.keineAusschluesseArt3
       schutzLageArt6 := art6EuOrgan
     }
     let vorInkrafttreten := pruefeHinweisgeberBruecke { basis with stichtag := 20200101 }
@@ -1168,8 +1169,11 @@ structure CsdddZwangsarbeitLage where
   verbotLage : VerbotLageArt3
   /-- Sachverhalt zur Voruntersuchung nach Art. 17 VO (EU) 2024/3015. -/
   voruntersuchungLage : VoruntersuchungLageArt17
-  /-- Haben nach Art. 17 Abs. 1 Buchst. a VO (EU) 2024/3015 vorgelegte CSDDD-Sorgfaltspflichtmaßnahmen
-      die Gründe für den begründeten Verdacht i. S. d. Art. 17 Abs. 5 beseitigt? (`none` → `.offen`). -/
+  /-- Haben rechtlich anwendbare CSDDD-Sorgfaltspflichtmaßnahmen i. S. d. Art. 17 Abs. 1 Buchst. a
+      VO (EU) 2024/3015 („geltendes“ Unionsrecht) die Gründe für den begründeten Verdacht i. S. d.
+      Art. 17 Abs. 5 beseitigt? (`none` → `.offen`). Freiwillige oder nicht auf der CSDDD beruhende
+      Sorgfaltspflichtmaßnahmen (Art. 17 Abs. 1 Buchst. c–d) gehören demgegenüber in
+      `voruntersuchungLage.verdachtsgruendeBeseitigtArt17Abs5`. -/
   csdddSorgfaltBeseitigtVerdachtArt17Abs5 : Option Bool := none
 deriving DecidableEq, Repr
 
