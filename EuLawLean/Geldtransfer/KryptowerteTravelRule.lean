@@ -23,32 +23,53 @@ Text-, Sprach- und Systembefunde in Art. 14–22 (`02023R1113-20230609`):
      Durch **Art. 38 Nr. 4** derselben VO (EU) 2023/1113 regelt jedoch **Art. 19a** RL (EU)
      2015/849 die Risikominderungsmaßnahmen für *selbst gehostete Adressen*, während **Art. 19b**
      ausschließlich grenzüberschreitende *Korrespondenzbankbeziehungen* mit Drittlands-CASP
-     betrifft.
+     betrifft. Die Unbeschadet-Klausel begründet keinen eigenen Regelungsgehalt (Art. 19a AMLD4
+     gilt eigenständig; ab 10. 7. 2027 ist inhaltlicher Nachfolger Art. 40 AMLR, wobei die
+     Entsprechungstabellen in Anhang VI AMLR und im Anhang der AMLD6 keine Zeilen für Art. 19a
+     und Art. 19b enthalten).
   2. **Fehlendes Verknüpfungskriterium („Smurfing“-Kante) bei `> 1 000 EUR`:**
      Während die Fiat-Artikel 5 Abs. 2, 6 Abs. 2 und 7 Abs. 3–4 die `1 000 EUR`-Schwelle ausdrücklich
      auf „mehrere Transfers, die verbunden zu sein scheinen“ erstrecken, fehlt dieser Zusatz in
      Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 vollständig („bei einem Transfer ... dessen
-     Betrag 1 000 EUR übersteigt“). Modelliert über `LesartSmurfingSelfHosted`.
+     Betrag 1 000 EUR übersteigt“). ErwG 30 adressiert das Aufteilen großer Transaktionen und die
+     Volatilität ausdrücklich und ersetzt das Verknüpfungsprinzip durch Angabepflichten ab `0 EUR`;
+     Gegenregeln (Art. 19a AMLD4 / Art. 40 AMLR, laufende Überwachung und Verdachtsmeldung nach
+     Art. 13 Abs. 1 Buchst. d & Art. 33 AMLD4, EBA/GL/2024/11 Rn. 87–88, Missbrauchsverbot nach
+     EuGH C-255/02 *Halifax* / C-251/16 *Cussens*) dämpfen die Umgehung. EBA/GL/2024/11 Abschnitt
+     4.2.2 (Rn. 17–20) gilt nur für Fiat-Geldtransfers, nicht verbindlich für CASP (Feedback-Tabelle:
+     CASP werden lediglich ermutigt, vergleichbare Erwägungen anzuwenden). Hinweis zum Soft Law:
+     EBA/GL/2024/11 Rn. 81 nennt abweichend „amounts to or exceeds EUR 1 000“ (`≥`), während die
+     Verordnung in Art. 14 Abs. 5 / Art. 16 Abs. 2 („übersteigt“, `>`) sowie Überschrift 4.8.4 und
+     Rn. 82 („above“) streng `> 1 000 EUR` verlangen; maßgeblich bleibt die Verordnung. Modelliert
+     über `LesartSmurfingSelfHosted`.
   3. **Asymmetrie der Überprüfungsfiktion (Art. 14 Abs. 7 vs. Art. 16 Abs. 4):**
      Art. 14 Abs. 7 (Originator-CASP) verweist sauber nur auf **Abs. 6** (Identitätsüberprüfung des
      Originators), nicht auf Abs. 5 (Eigentumsprüfung der selbst gehosteten Adresse). Demgegenüber
      erstreckt **Art. 16 Abs. 4** (Begünstigten-CASP) die AMLD4-Überprüfungsfiktion in DE, EN und FR
      wörtlich auf „die in den **Absätzen 2 und 3** dieses Artikels genannte Überprüfung“ — obwohl
-     Abs. 2 die Eigentums- und Kontrollprüfung der selbst gehosteten Adresse regelt. Modelliert über
-     `LesartArt16Abs4Fiktion`.
+     Abs. 2 die Eigentums- und Kontrollprüfung der selbst gehosteten Adresse regelt. Für die
+     Wortlautlesart spricht zusätzlich, dass ErwG 39 die Eigentumsprüfung selbst als „überprüfen“
+     (EN „verify“) bezeichnet; gegen sie sprechen der Wortlaut des Art. 16 Abs. 2 („geeignete
+     Maßnahmen, um festzustellen“, EN „assess“), der *effet utile* (jeder Begünstigte eines CASP
+     ist ohnehin Kunde mit Prüfung nach Art. 13 AMLD4, sodass die Fiktion Abs. 2 UAbs. 2 praktisch
+     leerlaufen ließe) sowie EBA/GL/2024/11 Rn. 83. Modelliert über `LesartArt16Abs4Fiktion`.
 * **Art. 20 & Art. 21 Abs. 1 UAbs. 2 (Zwischengeschaltete CASP — drei verifizierte Normbefunde):**
   1. **Auslassung von Art. 14 Abs. 1 Buchst. d (Anschrift/Ausweis/Geburtsdaten) und LEI:**
      Art. 20 und Art. 21 Abs. 1 UAbs. 2 beschränken die Erkennungspflicht zwischengeschalteter CASP
      auf Art. 14 Abs. 1 **Buchst. a, b und c** sowie Art. 14 Abs. 2 **Buchst. a, b und c** — lassen
      also Originator-Anschrift, Dokumentennummer, Kundennummer bzw. Geburtsdaten (Buchst. d) sowie
      beide LEIs (1 e, 2 d) außen vor.
-  2. **Deutschsprachige Timing-Abweichung in Art. 20 („im Anschluss daran“ vs. EN „concurrently“ /
-     FR „en même temps“):**
-     Während EN („previously, simultaneously or concurrently“) und FR („avant ..., parallèlement
-     ... ou en même temps“) im Einklang mit Art. 14 Abs. 4 und ErwG 41 Satz 2 jede nachträgliche
-     Übermittlung ausschließen, erlaubt der deutsche Wortlaut des Art. 20 („vor ..., während ...
-     oder **im Anschluss daran**“) wörtlich eine nachträgliche Übermittlung. Modelliert über
-     `LesartArt20Timing`.
+  2. **Zwei deutschsprachige Abweichungen in Art. 20 („im Anschluss daran“ & „wohin“):**
+     (a) Timing: In **Art. 20** lassen EN („previously, simultaneously or concurrently“) und FR
+     („avant ..., parallèlement ... ou en même temps“) im Einklang mit Art. 14 Abs. 4 und ErwG 41
+     Satz 2 keine nachträgliche Übermittlung zu, während der deutsche Wortlaut des Art. 20 („vor ...,
+     während ... oder **im Anschluss daran**“) wörtlich eine nachträgliche Übermittlung akzeptiert
+     (Hinweis zur Systematik: **Art. 16 Abs. 1** enthält demgegenüber auch in EN „is included in, or
+     follows, the transfer“ und in FR „ou le suivent“). Modelliert über `LesartArt20Timing`.
+     (b) Selbst gehostete Adressen: DE Art. 20 lautet „sowie **wohin** der Transfer erfolgt oder ob
+     er von einer selbst gehosteten Adresse stammt“ — EN („including where the transfer is made to or
+     from a self-hosted address“) und FR („y compris lorsque le transfert est effectué vers ou depuis
+     une adresse auto-hébergée“) beziehen beide Richtungen auf eine selbst gehostete Adresse.
   3. **Nichtexistenter Verweis „Artikel 15 Absatz 1“ in Art. 21 Abs. 1 UAbs. 2 (DE, EN und FR):**
      Art. 15 besteht aus einem einzigen unnummerierten Absatz ohne „Absatz 1“.
 * **Redaktionelle Versehen (DE, wirkungslos):** Art. 18 und Art. 22 („Anbieter von
@@ -56,14 +77,15 @@ Text-, Sprach- und Systembefunde in Art. 14–22 (`02023R1113-20230609`):
 
 Lesarten:
 * `LesartSmurfingSelfHosted`: Kontrastiert den Wortlaut von Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2
-  UAbs. 2 (`wortlautOhneVerknuepfung`, Einzeltransfer `> 1 000 EUR`) mit der risikoorientierten
-  Einbeziehung verbundener Transfers analog Art. 5–7 / EBA-Leitlinien (`ebaLeitlinienMitVerknuepfung`).
-* `LesartArt16Abs4Fiktion`: Kontrastiert die systematische Lesart parallel zu Art. 14 Abs. 7
-  (`systematischNurAbs3Beguenstigter`) mit dem wörtlichen Verweis auf „Absätze 2 und 3“ in Art. 16
-  Abs. 4 (`wortlautAbs2Und3`).
-* `LesartArt20Timing`: Kontrastiert die verbindliche EN/FR-Lesart im Einklang mit Art. 14 Abs. 4 und
-  ErwG 41 (`enFrGleichzeitigOderVorab`) mit dem abweichenden deutschen Wortlaut des Art. 20
-  (`deWortlautAuchImAnschluss`).
+  UAbs. 2 (`wortlautOhneVerknuepfung`, Einzeltransfer `> 1 000 EUR`) mit einer teleologischen
+  Einbeziehung verbundener Transfers analog Art. 5–7 (`teleologischMitVerknuepfung`; EBA/GL/2024/11
+  Abschnitt 4.2.2 gilt ausdrücklich nur für Fiat-Geldtransfers).
+* `LesartArt16Abs4Fiktion`: Kontrastiert die systematisch-teleologische Lesart parallel zu Art. 14
+  Abs. 7 (`systematischNurAbs3Beguenstigter`) mit dem wörtlichen Verweis auf „Absätze 2 und 3“ in
+  Art. 16 Abs. 4 i. V. m. ErwG 39 (`wortlautAbs2Und3`).
+* `LesartArt20Timing`: Kontrastiert die verbindliche EN/FR-Lesart des Art. 20 im Einklang mit
+  Art. 14 Abs. 4 und ErwG 41 (`enFrGleichzeitigOderVorab`) mit dem abweichenden deutschen Wortlaut
+  des Art. 20 (`deWortlautAuchImAnschluss`).
 
 Modelliert:
 * **Art. 2 Abs. 1 Satz 2, Abs. 4 UAbs. 3–4, Art. 3 Nr. 10, 13–22:** Räumlicher Anwendungsbereich für
@@ -105,7 +127,7 @@ def art2_4_krypto : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 4"
   Krypto-Dienstleistungen abgewickelt wird. E-Geld-Token im Sinne von Artikel 3 Absatz 1 Nummer 7 \
   der Verordnung (EU) 2023/1114, werden für die Zwecke dieser Verordnung als Kryptowerte behandelt."
 
-def art3_nr10_13_20 : Zitat := zitat "02023R1113-20230609" "Art. 3 Nr. 13–20"
+def art3_nr13 : Zitat := zitat "02023R1113-20230609" "Art. 3 Nr. 13"
   "„Kryptowertetransfer von Person zu Person“ ein Transfer von Kryptowerten ohne Beteiligung \
   etwaiger Anbieter von Krypto-Dienstleistungen;"
 
@@ -215,7 +237,7 @@ def art16_1_bis_4 : Zitat := zitat "02023R1113-20230609" "Art. 16 Abs. 1–4"
   gemäß Artikel 40 jener Richtlinie aufbewahrt, b) Artikel 14 Absatz 5 der Richtlinie (EU) \
   2015/849 findet auf den Begünstigten Anwendung."
 
-def art17_1_2 : Zitat := zitat "02023R1113-20230609" "Art. 17 Abs. 1–2"
+def art17_1_uabs2 : Zitat := zitat "02023R1113-20230609" "Art. 17 Abs. 1"
   "Stellt der Anbieter von Krypto-Dienstleistungen des Begünstigten fest, dass die in Artikel 14 \
   Absatz 1 oder Absatz 2 oder Artikel 15 genannten Angaben fehlen oder unvollständig sind, so \
   verfährt dieser Anbieter von Krypto-Dienstleistungen auf risikoorientierter Grundlage und ohne \
@@ -236,11 +258,16 @@ def art19 : Zitat := zitat "02023R1113-20230609" "Art. 19"
   Zuge des Transfers erfolgt sowie Aufzeichnungen dieser Angaben aufbewahrt und den zuständigen \
   Behörden auf Anfrage zur Verfügung gestellt werden."
 
-/-- Art. 20 — **Sprachabweichung DE vs. EN/FR & Auslassung von Art. 14 Abs. 1 Buchst. d:**
-    DE schreibt „vor ..., während ... oder im Anschluss daran“, während EN („previously,
-    simultaneously or concurrently“) und FR („avant ..., parallèlement ... ou en même temps“) keine
-    nachträgliche Übermittlung zulassen; zudem erfasst Art. 20 nur Art. 14 Abs. 1 Buchst. a–c und
-    Abs. 2 Buchst. a–c (ohne Buchst. d/e). -/
+/-- Art. 20 — **Zwei Sprachabweichungen DE vs. EN/FR & Auslassung von Art. 14 Abs. 1 Buchst. d:**
+    (1) DE schreibt „vor ..., während ... oder im Anschluss daran“, während EN („previously,
+    simultaneously or concurrently“) und FR („avant ..., parallèlement ... ou en même temps“) in
+    Art. 20 keine nachträgliche Übermittlung zulassen (im System insgesamt enthält allerdings
+    Art. 16 Abs. 1 auch in EN „or follows“ und in FR „ou le suivent“).
+    (2) DE schreibt „sowie wohin der Transfer erfolgt oder ob er von einer selbst gehosteten Adresse
+    stammt“, während EN („including where the transfer is made to or from a self-hosted address“)
+    und FR („y compris lorsque le transfert est effectué vers ou depuis une adresse auto-hébergée“)
+    beide Richtungen auf eine selbst gehostete Adresse beziehen.
+    (3) Zudem erfasst Art. 20 nur Art. 14 Abs. 1 Buchst. a–c und Abs. 2 Buchst. a–c (ohne Buchst. d/e). -/
 def art20_de : Zitat := zitat "02023R1113-20230609" "Art. 20"
   "Der zwischengeschaltete Anbieter von Krypto-Dienstleistungen richtet wirksame Verfahren ein, \
   einschließlich – soweit angebracht – einer Überwachung nach den oder während der Transfers, mit \
@@ -276,9 +303,19 @@ def erwg22_p2p : Zitat := zitat "32023R1113" "ErwG 22"
   Namen handeln."
 
 def erwg30_null_bagatellgrenze : Zitat := zitat "32023R1113" "ErwG 30"
-  "Um diesen Besonderheiten Rechnung zu tragen, sollten für alle Kryptowertetransfers unabhängig \
-  von deren Betrag sowie davon, ob es sich um innerstaatliche oder grenzüberschreitende Transfers \
-  handelt, dieselben Anforderungen gelten."
+  "Kryptowertetransfers können im Vergleich zu Geldtransfers aufgrund ihrer globalen Reichweite \
+  und technologischen Merkmale länderübergreifend in größerem Umfang und mit höherer \
+  Geschwindigkeit durchgeführt werden. Neben der Pseudoanonymität der Kryptowerte sind es diese \
+  Merkmale der Kryptowertetransfers, die es Straftätern ermöglichen, mit hoher Geschwindigkeit \
+  umfangreiche illegale Transfers durchzuführen und dabei die Rückverfolgbarkeitsauflagen zu \
+  umgehen und unentdeckt zu bleiben, indem sie große Transaktionen in kleinere Beträge aufteilen \
+  und dabei mehrere scheinbar nicht miteinander verbundene DLT-Adressen – einschließlich Adressen \
+  für den einmaligen Gebrauch – und automatisierte Prozesse verwenden. Die meisten Kryptowerte \
+  sind zudem hochvolatil, das heißt, ihr Wert kann innerhalb eines sehr kurzen Zeitraums erheblich \
+  schwanken, sodass die Berechnung verbundener Transaktionen ungenauer wird. Um diesen \
+  Besonderheiten Rechnung zu tragen, sollten für alle Kryptowertetransfers unabhängig von deren \
+  Betrag sowie davon, ob es sich um innerstaatliche oder grenzüberschreitende Transfers handelt, \
+  dieselben Anforderungen gelten."
 
 def erwg39_self_hosted : Zitat := zitat "32023R1113" "ErwG 39"
   "Bei Transfers, deren Betrag 1 000 EUR übersteigt, die im Auftrag des Kunden eines Anbieters von \
@@ -484,12 +521,14 @@ def sammeltransferKryptoKonformArt15 (sammeldaten : KryptoTransferAngabenArt14)
 /-- Auslegungslesart zur fehlenden Verknüpfungsklausel („Smurfing“) bei selbst gehosteten Adressen
     in Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2:
     - `wortlautOhneVerknuepfung`: Strenger Normwortlaut („bei einem Transfer ... dessen Betrag
-      1 000 EUR übersteigt“) ohne den in Art. 5–7 enthaltenen Zusatz verbundener Transfers.
-    - `ebaLeitlinienMitVerknuepfung`: Risikoorientierte Zusammenrechnung verbundener Transfers
-      analog Art. 5–7 (EBA-Travel-Rule-Leitlinien). -/
+      1 000 EUR übersteigt“) ohne den in Art. 5–7 enthaltenen Zusatz verbundener Transfers (gestützt
+      durch ErwG 30, der die Unschärfe verbundener Krypto-Transfers anspricht).
+    - `teleologischMitVerknuepfung`: Teleologische Zusammenrechnung verbundener Transfers analog
+      Art. 5–7 (Hinweis: EBA/GL/2024/11 Abschnitt 4.2.2 Rn. 17–20 gilt ausdrücklich nur für
+      Fiat-Geldtransfers; die EBA ermutigt CASP lediglich zu vergleichbaren Erwägungen). -/
 inductive LesartSmurfingSelfHosted where
   | wortlautOhneVerknuepfung
-  | ebaLeitlinienMitVerknuepfung
+  | teleologischMitVerknuepfung
 deriving DecidableEq, Repr
 
 /-- Sachverhalt eines Transfers an eine (Art. 14 Abs. 5) oder von einer (Art. 16 Abs. 2) selbst
@@ -505,9 +544,10 @@ structure SelbstGehosteteAdresseFall where
   angabenEingeholtUndAufbewahrt : Bool
   /-- Ist der Kryptowertetransfer individuell identifizierbar? -/
   transferIndividuellIdentifizierbar : Bool
-  /-- Wurde eine risikobasierte AML-Analyse und Risikominderung durchgeführt (Art. 19a RL (EU)
-      2015/849 i. d. F. Art. 38 Nr. 4 — von Art. 14 Abs. 5 / 16 Abs. 2 fehlerhaft als „Art. 19b“
-      zitiert; unbestimmter Rechtsbegriff → im Zweifel `.offen`)? -/
+  /-- Eigenständige AML-Risikoanalyse und -minderung nach Art. 19a RL (EU) 2015/849 i. d. F.
+      Art. 38 Nr. 4 (ab 10. 7. 2027 Art. 40 AMLR; in Art. 14 Abs. 5 / 16 Abs. 2 nur über eine
+      Unbeschadet-Klausel mit fehlerhaftem Verweis „Art. 19b“ angesprochen → getrennt von der
+      Ausführungssperre des Art. 14 Abs. 8 über `selfHostedRisikominderungAmlErfuellt` geprüft). -/
   risikoanalyseUndMinderungErfuellt : Ergebnis
   /-- Wurden geeignete Maßnahmen zur Feststellung von Eigentum oder Kontrolle des eigenen Kunden
       über die selbst gehostete Adresse ergriffen (unbestimmter Rechtsbegriff „geeignete Maßnahmen“ →
@@ -523,21 +563,31 @@ def eigentumsPruefungPflichtSelfHosted (lesart : LesartSmurfingSelfHosted)
   match lesart with
   | .wortlautOhneVerknuepfung =>
       vonBool (s.einzelbetragEuro > schwelleSelbstGehosteteAdresseEuro)
-  | .ebaLeitlinienMitVerknuepfung =>
+  | .teleologischMitVerknuepfung =>
       if s.einzelbetragEuro > schwelleSelbstGehosteteAdresseEuro then .ja
       else if s.gesamtbetragVerbundeneEuro ≤ schwelleSelbstGehosteteAdresseEuro then .nein
       else vonOption s.anhaltspunkteVerbindung
 
-/-- Erfüllt der Originator-CASP (Art. 14 Abs. 5) alle Pflichten beim Transfer an eine selbst
-    gehostete Adresse?
-    * Einholung/Aufbewahrung der Art.-14-Abs.-1–2-Angaben, individuelle Identifizierbarkeit und
-      AML-Risikoanalyse gelten **immer** (ab `0 EUR`).
-    * Die zusätzliche Eigentums- und Kontrollprüfung greift erst ab **`> 1 000 EUR`**. -/
+/-- Eigenständige Prüfung der AML-Risikoanalyse und Risikominderung für Transfers mit selbst
+    gehosteten Adressen nach **Art. 19a RL (EU) 2015/849** (eingefügt durch Art. 38 Nr. 4 TFR II;
+    ab 10. 7. 2027 inhaltlicher Nachfolger **Art. 40 AMLR**). Da Art. 14 Abs. 5 und Art. 16 Abs. 2
+    hierauf nur mittels einer Unbeschadet-Klausel verweisen, ist diese Pflicht von der
+    Ausführungssperre des Art. 14 Abs. 8 („Einhaltung dieses Artikels“) rechtlich getrennt. -/
+def selfHostedRisikominderungAmlErfuellt (s : SelbstGehosteteAdresseFall) : Ergebnis :=
+  s.risikoanalyseUndMinderungErfuellt
+
+/-- Erfüllt der Originator-CASP die originären Pflichten aus **Art. 14 Abs. 5** beim Transfer an
+    eine selbst gehostete Adresse?
+    * Einholung/Aufbewahrung der Art.-14-Abs.-1–2-Angaben und individuelle Identifizierbarkeit
+      gelten **immer** (ab `0 EUR`, Art. 14 Abs. 5 UAbs. 1).
+    * Die zusätzliche Eigentums- und Kontrollprüfung greift erst ab **`> 1 000 EUR`**
+      (Art. 14 Abs. 5 UAbs. 2).
+    * Die eigenständige AML-Risikominderung (Art. 19a AMLD4 / Art. 40 AMLR) wird gesondert über
+      `selfHostedRisikominderungAmlErfuellt` geprüft. -/
 def selfHostedPflichtenErfuelltOriginatorCasp (lesart : LesartSmurfingSelfHosted)
     (s : SelbstGehosteteAdresseFall) : Ergebnis :=
   let basisPflichten : Ergebnis :=
-    ergebnisUnd (vonBool (s.angabenEingeholtUndAufbewahrt && s.transferIndividuellIdentifizierbar))
-      s.risikoanalyseUndMinderungErfuellt
+    vonBool (s.angabenEingeholtUndAufbewahrt && s.transferIndividuellIdentifizierbar)
   let eigentumsPflicht : Ergebnis :=
     match eigentumsPruefungPflichtSelfHosted lesart s with
     | .nein => .ja
@@ -549,26 +599,33 @@ def selfHostedPflichtenErfuelltOriginatorCasp (lesart : LesartSmurfingSelfHosted
   ergebnisUnd basisPflichten eigentumsPflicht
 
 /-- Art. 14 Abs. 6–8: Darf der Originator-CASP den Kryptowertetransfer einleiten oder ausführen?
-    Verlangt kumulativ vollständige Angaben nach Art. 14 Abs. 1–3, zulässigen Zeitpunkt nach Abs. 4
-    (vor, zeitgleich oder parallel), sichere DSGVO-konforme Übermittlung, Originator-Überprüfung
-    (Abs. 6 bzw. Fiktion nach Abs. 7 — *nur* für Abs. 6!) sowie bei selbst gehosteter Zieladresse
-    die Erfüllung des Abs. 5. -/
+    Sperrt ausschließlich bis zur uneingeschränkten Einhaltung **dieses Artikels (Art. 14)**:
+    * Bei Transfer an einen Begünstigten-CASP (`selfHostedZiel = none`): vollständige Angaben
+      (Abs. 1–3), zulässiger Übermittlungszeitpunkt (Abs. 4 Satz 1: vor, zeitgleich oder parallel),
+      sichere DSGVO-konforme Übermittlung (Abs. 4 Satz 1) und Originator-Überprüfung (Abs. 6 bzw.
+      Fiktion nach Abs. 7).
+    * Bei Transfer an eine **selbst gehostete Zieladresse** (`selfHostedZiel = some sh`):
+      vollständige Angaben (Abs. 1–3), Originator-Überprüfung (Abs. 6/7) sowie die Pflichten aus
+      Abs. 5 (Einholung/Aufbewahrung, individuelle Identifizierbarkeit, bei `> 1 000 EUR`
+      Eigentums- und Kontrollprüfung). Eine Übermittlungszeitpunktprüfung nach Abs. 4 entfällt mangels
+      Empfänger-CASP; die richtlinienrechtliche Risikominderung (Art. 19a AMLD4 / Art. 40 AMLR)
+      steht außerhalb des Art. 14 und löst die Sperre des Abs. 8 nicht aus. -/
 def darfKryptoTransferEinleitenArt14Abs8 (lesartSmurf : LesartSmurfingSelfHosted)
     (angaben : KryptoTransferAngabenArt14) (zeitpunkt : UebermittlungsZeitpunktKrypto)
     (sicherUndDsgvoKonform : Ergebnis) (originatorUeberprueft : Bool)
     (originatorAmlFiktion : AmlUeberpruefungsFiktion)
     (selfHostedZiel : Option SelbstGehosteteAdresseFall) : Ergebnis :=
-  let grundOk : Bool :=
+  let basisArt14Ok : Bool :=
     kryptoAngabenVollstaendigArt14 angaben &&
-    zeitpunktZulaessigArt14Abs4 zeitpunkt &&
     (originatorUeberprueft || giltAlsUeberprueftArt4Abs5_7Abs5 originatorAmlFiktion)
-  if !grundOk then .nein
+  if !basisArt14Ok then .nein
   else
-    let zielOk : Ergebnis :=
-      match selfHostedZiel with
-      | none => .ja
-      | some sh => selfHostedPflichtenErfuelltOriginatorCasp lesartSmurf sh
-    ergebnisUnd sicherUndDsgvoKonform zielOk
+    match selfHostedZiel with
+    | none =>
+        if !zeitpunktZulaessigArt14Abs4 zeitpunkt then .nein
+        else sicherUndDsgvoKonform
+    | some sh =>
+        selfHostedPflichtenErfuelltOriginatorCasp lesartSmurf sh
 
 /-! ## 4. Begünstigten-CASP (Art. 16–18) & zwischengeschalteter CASP (Art. 19–22) -/
 
@@ -578,16 +635,25 @@ def darfKryptoTransferEinleitenArt14Abs8 (lesartSmurf : LesartSmurfingSelfHosted
     - `systematischNurAbs3Beguenstigter`: Die AMLD4-Überprüfungsfiktion des Art. 16 Abs. 4 erfasst
       systematisch nur die Identitätsüberprüfung des Begünstigten (Abs. 3), ersetzt aber **nicht**
       die Eigentums- und Kontrollprüfung der selbst gehosteten Quelladresse (Abs. 2 UAbs. 2).
-    - `wortlautAbs2Und3`: Wörtliche Anwendung des Art. 16 Abs. 4 (DE/EN/FR) auf Abs. 2 *und* Abs. 3,
-      wodurch bestehendes Standard-KYC nach Art. 13 AMLD4 auch die Self-Hosted-Prüfung des Abs. 2
-      als ausgeführt fingiert. -/
+      Dafür sprechen: (i) Art. 16 Abs. 2 spricht nur von „geeignete Maßnahmen, um festzustellen“
+      (EN „assess“), nicht von „überprüfen“; (ii) *effet utile* (jeder Begünstigte ist ohnehin
+      Kunde mit Prüfung nach Art. 13 AMLD4, sodass die Fiktion Abs. 2 UAbs. 2 praktisch leerlaufen
+      ließe); (iii) Parallele zu Art. 14 Abs. 7; (iv) EBA/GL/2024/11 Rn. 83 verlangt Prüfmethoden
+      auch vom Begünstigten-CASP.
+    - `wortlautAbs2Und3`: Wörtliche Anwendung des Art. 16 Abs. 4 (DE „Absätze 2 und 3“, EN
+      „paragraphs 2 and 3“, FR „paragraphes 2 et 3“), zusätzlich gestützt durch **ErwG 39**, der
+      die Eigentumsprüfung selbst als „überprüfen“ (EN „verify“) bezeichnet; danach fingiert
+      bestehendes Standard-KYC nach Art. 13 AMLD4 auch die Self-Hosted-Prüfung des Abs. 2 als
+      ausgeführt. -/
 inductive LesartArt16Abs4Fiktion where
   | systematischNurAbs3Beguenstigter
   | wortlautAbs2Und3
 deriving DecidableEq, Repr
 
 /-- Erfüllt der Begünstigten-CASP vor Bereitstellung der Kryptowerte die Überprüfungspflichten nach
-    Art. 16 Abs. 2, 3 und 4 (unter expliziter Wahl der Lesarten `lesartSmurf` und `lesartFiktion`)? -/
+    **Art. 16 Abs. 2, 3 und 4** (unter expliziter Wahl der Lesarten `lesartSmurf` und `lesartFiktion`)?
+    Die eigenständige AML-Risikominderungspflicht (Art. 19a AMLD4 / Art. 40 AMLR) wird gesondert
+    über `selfHostedRisikominderungAmlErfuellt` geprüft. -/
 def beguenstigterCaspUeberpruefungKonformArt16 (lesartSmurf : LesartSmurfingSelfHosted)
     (lesartFiktion : LesartArt16Abs4Fiktion) (beguenstigterUeberprueftAbs3 : Bool)
     (beguenstigterAmlFiktion : AmlUeberpruefungsFiktion)
@@ -600,8 +666,7 @@ def beguenstigterCaspUeberpruefungKonformArt16 (lesartSmurf : LesartSmurfingSelf
     | none => .ja
     | some sh =>
         let basisOk : Ergebnis :=
-          ergebnisUnd (vonBool (sh.angabenEingeholtUndAufbewahrt && sh.transferIndividuellIdentifizierbar))
-            sh.risikoanalyseUndMinderungErfuellt
+          vonBool (sh.angabenEingeholtUndAufbewahrt && sh.transferIndividuellIdentifizierbar)
         let abs2EigentumOk : Ergebnis :=
           match lesartFiktion with
           | .wortlautAbs2Und3 =>
@@ -626,10 +691,15 @@ def beguenstigterCaspUeberpruefungKonformArt16 (lesartSmurf : LesartSmurfingSelf
 
 /-- Auslegungslesart zur Sprachabweichung in **Art. 20** (zwischengeschalteter CASP):
     - `enFrGleichzeitigOderVorab`: EN „previously, simultaneously or concurrently“ / FR „avant ...,
-      parallèlement ... ou en même temps“ (im Einklang mit Art. 14 Abs. 4 & ErwG 41 Satz 2:
-      nachträgliche Übermittlung ist ein Mangel!).
-    - `deWortlautAuchImAnschluss`: Abweichender deutscher Wortlaut („vor ..., während ... oder im
-      Anschluss daran“: akzeptiert wörtlich auch nachträgliche Übermittlung). -/
+      parallèlement ... ou en même temps“ in Art. 20 (im Einklang mit Art. 14 Abs. 4 & ErwG 41
+      Satz 2: nachträgliche Übermittlung ist nach Art. 20 ein Mangel; systematischer Vorbehalt:
+      Art. 16 Abs. 1 enthält auch in EN „or follows“ und in FR „ou le suivent“).
+    - `deWortlautAuchImAnschluss`: Abweichender deutscher Wortlaut des Art. 20 („vor ..., während
+      ... oder im Anschluss daran“: akzeptiert wörtlich auch nachträgliche Übermittlung; zweite
+      DE-Abweichung im selben Satz: „sowie wohin der Transfer erfolgt oder ob er von einer selbst
+      gehosteten Adresse stammt“ statt EN „including where the transfer is made to or from a
+      self-hosted address“ / FR „y compris lorsque le transfert est effectué vers ou depuis une
+      adresse auto-hébergée“). -/
 inductive LesartArt20Timing where
   | enFrGleichzeitigOderVorab
   | deWortlautAuchImAnschluss
@@ -637,20 +707,26 @@ deriving DecidableEq, Repr
 
 /-- Prüfdatensatz des zwischengeschalteten CASP nach dem Wortlaut von **Art. 20 und Art. 21 Abs. 1
     UAbs. 2**: umfasst ausdrücklich nur Art. 14 Abs. 1 **Buchst. a, b, c** und Art. 14 Abs. 2
-    **Buchst. a, b, c** — prüft also **weder** Originator-Anschrift/Ausweis/Geburtsdaten
-    (Art. 14 Abs. 1 Buchst. d) **noch** die LEIs (Art. 14 Abs. 1 Buchst. e & Abs. 2 Buchst. d)! -/
+    **Buchst. a, b, c** (sowie bei Nicht-DLT-Transfers ohne Kryptowertekonto die abweichende
+    individuelle Transaktionskennziffer nach Art. 14 Abs. 3) — prüft also **weder**
+    Originator-Anschrift/Ausweis/Geburtsdaten (Art. 14 Abs. 1 Buchst. d) **noch** die LEIs
+    (Art. 14 Abs. 1 Buchst. e & Abs. 2 Buchst. d)! -/
 def erkennungsDatensatzZwischengeschalteterCaspArt20 (a : KryptoTransferAngabenArt14) : Bool :=
   let origAdrKonto : Bool :=
     if a.inDltNetzRegistriert then
       a.dltAdresseOriginator && (!a.originatorKontoVorhandenUndVerwendet || a.kontonummerOriginator)
-    else
+    else if a.originatorKontoVorhandenUndVerwendet then
       a.kontonummerOriginator
+    else
+      a.individuelleTransaktionskennziffer
   let begAdrKonto : Bool :=
     if a.inDltNetzRegistriert then
       a.dltAdresseBeguenstigter &&
       (!a.beguenstigterKontoVorhandenUndVerwendet || a.kontonummerBeguenstigter)
-    else
+    else if a.beguenstigterKontoVorhandenUndVerwendet then
       a.kontonummerBeguenstigter
+    else
+      a.individuelleTransaktionskennziffer
   a.nameOriginator && origAdrKonto && a.nameBeguenstigter && begAdrKonto
 
 /-- Stellt der zwischengeschaltete CASP nach Art. 20 einen Mangel (fehlende Angaben nach Art. 14
@@ -678,7 +754,12 @@ inductive CaspReaktionAufMangelArt17_21 where
 deriving DecidableEq, Repr
 
 /-- Ist die gewählte Reaktion des Begünstigten-CASP (Art. 17 Abs. 1) bzw. zwischengeschalteten
-    CASP (Art. 21 Abs. 1) bei festgestelltem Informationsmangel mit TFR II vereinbar? -/
+    CASP (Art. 21 Abs. 1) bei festgestelltem Informationsmangel mit TFR II vereinbar?
+    * Sofortige Freigabe ohne Nachforderung ist stets unzulässig (`.nein`).
+    * Zurückweisung oder Rücküberweisung ohne ungebührliche Verzögerung (Buchst. a) ist stets
+      zulässig (`ohneUngebuehrlicheVerzoegerung`, also `.ja` bei fehlender Verzögerung).
+    * Vorab-Nachforderung (Buchst. b) hängt an der risikoorientierten Angemessenheit (`.offen`)
+      und fehlender ungebührlicher Verzögerung. -/
 def caspReaktionZulaessigArt17_21 (mangelVorliegend : Bool)
     (ohneUngebuehrlicheVerzoegerung : Ergebnis) (reaktion : CaspReaktionAufMangelArt17_21) :
     Ergebnis :=
@@ -686,9 +767,10 @@ def caspReaktionZulaessigArt17_21 (mangelVorliegend : Bool)
   else
     match reaktion with
     | .sofortFreigebenOhneNachforderung => .nein
-    | .zurueckweisenOderRueckueberweisen
+    | .zurueckweisenOderRueckueberweisen =>
+        ohneUngebuehrlicheVerzoegerung
     | .nachfordernVorBereitstellungOderWeiterleitung =>
-        -- Risikoorientierte Angemessenheit + „ohne ungebührliche Verzögerung“ → nie blind .ja!
+        -- Risikoorientierte Angemessenheit (Nachforderung statt Zurückweisung) + „ohne ungebührliche Verzögerung“
         ergebnisUnd ohneUngebuehrlicheVerzoegerung .offen
 
 /-- Art. 17 Abs. 2 & Art. 21 Abs. 2: Eskalations- und zwingende Behördenmeldepflicht bei
@@ -799,12 +881,13 @@ theorem dreistufiger_schwellen_kontrast :
     Bei zwei verbundenen Transfers à `600 EUR` (`1 200 EUR` gesamt):
     - Im Fiat-Regime erzwingt der ausdrückliche Verknüpfungstatbestand die Überprüfung (`.ja`).
     - Bei selbst gehosteten Adressen bleibt der bloße Normwortlaut (Art. 14 Abs. 5 / 16 Abs. 2 ohne
-      Verknüpfungsklausel) bei `.nein`, während die EBA-Leitlinien-Lesart `.ja` liefert! -/
+      Verknüpfungsklausel) bei `.nein`, während die teleologische Einbeziehung verbundener Transfers
+      `.ja` liefert! -/
 theorem self_hosted_smurfing_wortlaut_vs_fiat :
     ueberpruefungspflichtGeldtransfer (basisGeldtransferFall 600 1200 (some true)) = .ja ∧
     eigentumsPruefungPflichtSelfHosted .wortlautOhneVerknuepfung
       (basisSelfHostedFall 600 1200 (some true)) = .nein ∧
-    eigentumsPruefungPflichtSelfHosted .ebaLeitlinienMitVerknuepfung
+    eigentumsPruefungPflichtSelfHosted .teleologischMitVerknuepfung
       (basisSelfHostedFall 600 1200 (some true)) = .ja := by
   decide
 
@@ -872,12 +955,69 @@ theorem art20_de_vs_enFr_timing_und_buchstD_luecke :
        .nachtraeglichImAnschluss = false) := by
   decide
 
+/-- Art. 14 Abs. 8 sperrt ausschließlich bis zur Einhaltung von **Art. 14** selbst:
+    Bei einem `10 EUR`-Transfer an eine selbst gehostete Zieladresse löst weder eine fehlende
+    richtlinienrechtliche Risikominderung nach Art. 19a AMLD4 (ab 10. 7. 2027 Art. 40 AMLR) noch
+    ein unpassender Übermittlungszeitpunkt nach Art. 14 Abs. 4 (mangels Empfänger-CASP) die
+    Ausführungssperre des Art. 14 Abs. 8 aus (`.ja`); die fehlende AML-Risikominderung wird
+    gesondert über `selfHostedRisikominderungAmlErfuellt` als `.nein` ausgewiesen. -/
+theorem art14_abs8_sperre_nur_art14_nicht_art19a_oder_abs4_bei_self_hosted :
+    let vollDaten : KryptoTransferAngabenArt14 :=
+      { inDltNetzRegistriert := true
+      , originatorKontoVorhandenUndVerwendet := true
+      , beguenstigterKontoVorhandenUndVerwendet := false
+      , nameOriginator := true, dltAdresseOriginator := true, kontonummerOriginator := true
+      , anschriftDokumentKundeOderGeburtOriginator := true
+      , leiOriginatorImFormatUndBereitgestellt := false, leiOriginatorUebermittelt := false
+      , nameBeguenstigter := true, dltAdresseBeguenstigter := true, kontonummerBeguenstigter := false
+      , leiBeguenstigterImFormatUndBereitgestellt := false, leiBeguenstigterUebermittelt := false
+      , individuelleTransaktionskennziffer := false }
+    let sh10OhneArt19a : SelbstGehosteteAdresseFall :=
+      { basisSelfHostedFall 10 10 with risikoanalyseUndMinderungErfuellt := .nein }
+    let keineFiktion : AmlUeberpruefungsFiktion :=
+      { identitaetNachArt13UndArt40Amld4 := false, art14Abs5Amld4Anwendbar := false }
+    darfKryptoTransferEinleitenArt14Abs8 .wortlautOhneVerknuepfung vollDaten
+      .nachtraeglichImAnschluss .ja true keineFiktion (some sh10OhneArt19a) = .ja ∧
+    selfHostedRisikominderungAmlErfuellt sh10OhneArt19a = .nein := by
+  decide
+
+/-- Art. 20 i. V. m. Art. 14 Abs. 3 (Konsistenz ohne Fehlalarm):
+    1. Ein Nicht-DLT-Transfer ohne Kryptowertekonto mit individueller Transaktionskennziffer
+       genügt Art. 14 Abs. 1–3 (`true`) und löst bei Art. 20 **keinen** Fehlalarm aus (`false`).
+    2. Allgemein gilt für JEDEN Art.-14-vollständigen Datensatz `a`: der zwischengeschaltete
+       CASP erkennt nach Art. 20 keinen Datenmangel. -/
+theorem art20_kein_fehlalarm_bei_art14_abs3_transaktionskennziffer :
+    let nichtDltOhneKonto : KryptoTransferAngabenArt14 :=
+      { inDltNetzRegistriert := false
+      , originatorKontoVorhandenUndVerwendet := false
+      , beguenstigterKontoVorhandenUndVerwendet := false
+      , nameOriginator := true, dltAdresseOriginator := false, kontonummerOriginator := false
+      , anschriftDokumentKundeOderGeburtOriginator := true
+      , leiOriginatorImFormatUndBereitgestellt := false, leiOriginatorUebermittelt := false
+      , nameBeguenstigter := true, dltAdresseBeguenstigter := false, kontonummerBeguenstigter := false
+      , leiBeguenstigterImFormatUndBereitgestellt := false, leiBeguenstigterUebermittelt := false
+      , individuelleTransaktionskennziffer := true }
+    kryptoAngabenVollstaendigArt14 nichtDltOhneKonto = true ∧
+    mangelErkanntZwischengeschalteterCaspArt20 .enFrGleichzeitigOderVorab nichtDltOhneKonto
+      .zeitgleichMitTransfer = false := by
+  decide
+
+theorem art14_vollstaendig_impliziert_art20_daten_ok (a : KryptoTransferAngabenArt14)
+    (h : kryptoAngabenVollstaendigArt14 a = true) :
+    erkennungsDatensatzZwischengeschalteterCaspArt20 a = true := by
+  simp only [kryptoAngabenVollstaendigArt14, originatorAngabenVollstaendigArt14Abs1,
+    beguenstigtenAngabenVollstaendigArt14Abs2, erkennungsDatensatzZwischengeschalteterCaspArt20,
+    Bool.and_eq_true] at h ⊢
+  exact ⟨⟨⟨h.1.1.1.1, h.1.1.1.2⟩, h.2.1.1⟩, h.2.1.2⟩
+
 /-- Art. 17 Abs. 1 & Art. 21 Abs. 1: Bei fehlenden Angaben ist eine sofortige Freigabe ohne
-    Nachforderung stets unzulässig (`.nein`), während Zurückweisung und Vorab-Nachforderung
-    wegen des risikoorientierten Ermessens ehrlich `.offen` bleiben. -/
+    Nachforderung stets unzulässig (`.nein`), eine Zurückweisung/Rücküberweisung ohne ungebührliche
+    Verzögerung stets zulässig (`.ja`), bei ungebührlicher Verzögerung unzulässig (`.nein`), und
+    die Vorab-Nachforderung wegen des risikoorientierten Ermessens ehrlich `.offen`. -/
 theorem art17_21_sofortfreigabe_verboten :
     caspReaktionZulaessigArt17_21 true .ja .sofortFreigebenOhneNachforderung = .nein ∧
-    caspReaktionZulaessigArt17_21 true .ja .zurueckweisenOderRueckueberweisen = .offen ∧
+    caspReaktionZulaessigArt17_21 true .ja .zurueckweisenOderRueckueberweisen = .ja ∧
+    caspReaktionZulaessigArt17_21 true .nein .zurueckweisenOderRueckueberweisen = .nein ∧
     caspReaktionZulaessigArt17_21 true .ja .nachfordernVorBereitstellungOderWeiterleitung = .offen ∧
     caspReaktionZulaessigArt17_21 false .ja .sofortFreigebenOhneNachforderung = .ja := by
   decide

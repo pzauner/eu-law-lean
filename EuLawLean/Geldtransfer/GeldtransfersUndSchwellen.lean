@@ -21,9 +21,11 @@ Berichtigungs- und Konsolidierungshistorie (CELLAR-Audit):
   worden war. Die Berichtigung ist in `02023R1113-20230609` eingearbeitet.
 * **`32023R1113R(02)`** (ABl. L 2025/90984 vom 3. 12. 2025, ausschließlich `SPA`): betrifft nur
   die spanische Sprachfassung (u. a. ErwG 42) und lässt die deutsche Fassung unberührt.
-* Die Richtlinie (EU) 2024/1640 (AMLD6, Art. 77) hebt die in TFR II vielfältig referenzierte
-  Richtlinie (EU) 2015/849 erst mit Wirkung vom **10. Juli 2027** auf und leitet Bezugnahmen auf
-  AMLD6 und die AMLR (VO (EU) 2024/1624, Art. 89–90) über (siehe Modul 3).
+* Die Richtlinie (EU) 2024/1640 (AMLD6, Art. 77 UAbs. 1–2) hebt die in TFR II vielfältig
+  referenzierte Richtlinie (EU) 2015/849 erst mit Wirkung vom **10. Juli 2027** auf und leitet
+  Bezugnahmen über die Entsprechungstabellen von AMLD6 (Anhang) und AMLR (VO (EU) 2024/1624,
+  Art. 89–90, Anhang VI) über — jedoch **ohne** Tabellenzeilen für die erst durch Art. 38 TFR II
+  eingefügten Art. 18 Abs. 5–6, Art. 19a und Art. 19b AMLD4 (siehe Modul 3).
 
 Text- und Sprachbefunde in Art. 1–13 (`02023R1113-20230609`):
 * **Art. 4 Abs. 2 Buchst. c (schwerer deutschsprachiger Übersetzungsfehler — „LEI des Zahlers“ statt
@@ -42,9 +44,11 @@ Text- und Sprachbefunde in Art. 1–13 (`02023R1113-20230609`):
 * **Art. 7 Abs. 2 / Art. 8 Abs. 1 / Art. 11 Abs. 2 / Art. 12 Abs. 1 (LEI-Lücke bei der
   Vollständigkeitsprüfung):**
   Die Erkennungs- und Folgemaßnahmenpflichten von Empfänger-ZDL und zwischengeschalteten ZDL
-  verweisen nur auf Art. 4 Abs. 1 **Buchst. a, b und c** sowie Art. 4 Abs. 2 **Buchst. a und b** —
-  lassen also Art. 4 Abs. 1 **Buchst. d** und Abs. 2 **Buchst. c** (LEI / gleichwertige amtliche
-  Kennung) außen vor.
+  verweisen einheitlich nur auf Art. 4 Abs. 1 **Buchst. a, b und c** sowie Art. 4 Abs. 2
+  **Buchst. a und b** — lassen also Art. 4 Abs. 1 **Buchst. d** und Abs. 2 **Buchst. c** (LEI /
+  gleichwertige amtliche Kennung) außen vor (anders als bei Kryptowerten in Art. 16 Abs. 1 / Art. 17
+  Abs. 1; die Übermittlungspflicht des Zahler-ZDL nach Art. 4 Abs. 1 Buchst. d und die
+  Sanktionsnorm des Art. 29 Buchst. a bleiben hiervon unberührt).
 * **Wirkungslose redaktionelle Versehen (DE):** Art. 5 Abs. 1 („Zahlungsdienstleisterin der Union“
   statt „Zahlungsdienstleister in der Union“), Art. 6 Abs. 2 UAbs. 2 Buchst. b („hat ... hat
   hinreichende Gründe“).
@@ -61,10 +65,13 @@ Modelliert:
 * **Art. 1–2:** Räumlicher Anwendungsbereich (mindestens ein ZDL oder zwischengeschalteter ZDL in
   der Union, unabhängig von der Währung), PSD2-Ausnahmen (Art. 3 Buchst. a–m und o ohne n),
   Karten-, E-Geld- und Mobilgeräte-Ausnahme für reine Waren- und Dienstleistungszahlungen samt
-  P2P-Verbraucher-Rückausnahme (Art. 2 Abs. 3, auch für E-Geld-Token), Ausnahmen nach Art. 2 Abs. 4
-  UAbs. 1–2 (Nachrichtensysteme, Bargeldabhebung vom eigenen Konto, Steuern/Bußgelder/Abgaben an
-  Behörden im Mitgliedstaat, ZDL-zu-ZDL im eigenen Namen, Scheckeinzug) sowie nationale Option für
-  Inlandsgeldtransfers für Waren/Dienstleistungen bis höchstens `1 000 EUR` (Art. 2 Abs. 5).
+  P2P-Verbraucher-Rückausnahme (Art. 2 Abs. 3, auch für E-Geld-Token), personenbezogene
+  Adressatenausnahme nach Art. 2 Abs. 4 UAbs. 1 (Papier-zu-Daten-Dienstleister sowie reine
+  Nachrichten-, Unterstützungs- und Clearing- oder Abwicklungssystemanbieter, nicht die über sie
+  laufenden Transfers), sachliche Geldtransferausnahmen nach Art. 2 Abs. 4 UAbs. 2 (Bargeldabhebung
+  vom eigenen Konto, Steuern/Bußgelder/Abgaben an Behörden im Mitgliedstaat, ZDL-zu-ZDL im eigenen
+  Namen, Scheckeinzug) sowie nationale Option für Inlandsgeldtransfers für Waren/Dienstleistungen
+  bis höchstens `1 000 EUR` (Art. 2 Abs. 5).
 * **Art. 4:** Vollständige Zahler- und Empfängerangaben (Abs. 1–2 inkl. `LesartArt4Abs2BuchstC`),
   individuelle Transaktionskennziffer bei kontolosen Transfers (Abs. 3), Überprüfungspflicht und
   AMLD4-Überprüfungsfiktion (Abs. 4–5) sowie Ausführungsverbot vor Einhaltung (Abs. 6).
@@ -185,7 +192,14 @@ def art2_3 : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 3"
   E-Geld-Token zwischen natürlichen Personen, die als Verbraucher handeln, für andere Zwecke als \
   gewerbliche, geschäftliche oder berufliche Tätigkeiten durchzuführen."
 
-def art2_4_geld : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 4"
+def art2_4_uabs1_personen : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 4"
+  "Diese Verordnung gilt nicht für Personen, die lediglich Papierdokumente in elektronische Daten \
+  umwandeln und im Rahmen eines Vertrags mit einem Zahlungsdienstleister tätig sind, oder Personen, \
+  die Zahlungsdienstleistern lediglich ein System zur Übermittlung von Nachrichten oder sonstige \
+  Systeme zur Unterstützung der Übermittlung von Finanzmitteln oder ein Clearing- und \
+  Abwicklungssystem zur Verfügung stellen."
+
+def art2_4_uabs2_geld : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 4"
   "Diese Verordnung gilt nicht für Geldtransfers, wenn dabei eine der folgenden Bedingungen erfüllt \
   ist: a) Der Zahler hebt dabei Bargeld von seinem eigenen Zahlungskonto ab; b) es handelt sich \
   dabei um einen Geldtransfer, der zur Begleichung von Steuern, Bußgeldern oder anderen Abgaben \
@@ -205,7 +219,7 @@ def art2_5 : Zitat := zitat "02023R1113-20230609" "Art. 2 Abs. 5"
   Lieferung von Gütern oder Dienstleistungen getroffen hat, c) der überwiesene Betrag beträgt \
   höchstens 1 000 EUR."
 
-def art3_nr5_nr9 : Zitat := zitat "02023R1113-20230609" "Art. 3 Nr. 5"
+def art3_nr5 : Zitat := zitat "02023R1113-20230609" "Art. 3 Nr. 5"
   "„Zahlungsdienstleister“ die Kategorien von Zahlungsdienstleistern nach Artikel 1 Absatz 1 der \
   Richtlinie (EU) 2015/2366, natürliche oder juristische Personen, für die eine Ausnahmeregelung \
   gemäß Artikel 32 jener Richtlinie gilt, und juristische Personen, für die eine Ausnahmeregelung \
@@ -316,15 +330,30 @@ def art7_2_bis_5 : Zitat := zitat "02023R1113-20230609" "Art. 7 Abs. 2–5"
   Zahlungsempfängers die Richtigkeit der Angaben zum Zahlungsempfänger nicht zu überprüfen, es sei \
   denn, der Zahlungsdienstleister des Zahlungsempfängers a) zahlt den Geldbetrag in Form von \
   Bargeld oder anonymem E-Geld aus oder b) hat hinreichende Gründe für einen Verdacht auf \
-  Geldwäsche oder Terrorismusfinanzierung."
+  Geldwäsche oder Terrorismusfinanzierung. (5) Die in den Absätzen 3 und 4 dieses Artikels \
+  genannte Überprüfung gilt als ausgeführt, wenn eine der folgenden Bedingungen erfüllt ist: a) \
+  Die Identität des Zahlungsempfängers wurde gemäß Artikel 13 der Richtlinie (EU) 2015/849 \
+  überprüft, und die bei dieser Überprüfung ermittelten Daten wurden gemäß Artikel 40 jener \
+  Richtlinie aufbewahrt, b) Artikel 14 Absatz 5 der Richtlinie (EU) 2015/849 findet auf den \
+  Zahlungsempfänger Anwendung."
 
-def art8_1_2 : Zitat := zitat "02023R1113-20230609" "Art. 8 Abs. 1–2"
+def art8_1 : Zitat := zitat "02023R1113-20230609" "Art. 8 Abs. 1"
   "(1) Der Zahlungsdienstleister des Zahlungsempfängers richtet wirksame risikobasierte Verfahren \
   ein, einschließlich Verfahren, die sich auf die in Artikel 13 der Richtlinie (EU) 2015/849 \
   genannte risikoorientierte Grundlage stützen, mit deren Hilfe festgestellt werden kann, ob ein \
   Geldtransfer, bei dem die vorgeschriebenen vollständigen Angaben zum Zahler und zum \
   Zahlungsempfänger fehlen, auszuführen, zurückzuweisen oder auszusetzen ist, und welche \
-  Folgemaßnahmen angemessenerweise zu treffen sind."
+  Folgemaßnahmen angemessenerweise zu treffen sind. Stellt der Zahlungsdienstleister des \
+  Zahlungsempfängers bei Erhalt eines Geldtransfers fest, dass die in Artikel 4 Absatz 1 \
+  Buchstaben a, b und c, Artikel 4 Absatz 2 Buchstaben a und b, Artikel 5 Absatz 1 oder Artikel 6 \
+  genannten Angaben fehlen oder unvollständig sind oder nicht, wie in Artikel 7 Absatz 1 \
+  vorgegeben, unter Verwendung der im Einklang mit den Übereinkünften über das Nachrichten- oder \
+  Zahlungs- und Abwicklungssystem zulässigen Buchstaben oder Einträge ausgefüllt wurden, so \
+  verfährt der Zahlungsdienstleister des Zahlungsempfängers auf risikoorientierter Grundlage wie \
+  folgt: a) Er weist den Transferauftrag zurück oder b) fordert die vorgeschriebenen Angaben zum \
+  Zahler und zum Zahlungsempfänger an, bevor oder nachdem er die Gutschrift zugunsten des \
+  Zahlungskontos des Zahlungsempfängers ausführt oder dem Zahlungsempfänger den Geldbetrag zur \
+  Verfügung stellt."
 
 def art8_2 : Zitat := zitat "02023R1113-20230609" "Art. 8 Abs. 2"
   "Versäumt es ein Zahlungsdienstleister wiederholt, die vorgeschriebenen Angaben zum Zahler oder \
@@ -344,7 +373,7 @@ def art9 : Zitat := zitat "02023R1113-20230609" "Art. 9"
   der Zahlungsdienstleister des Zahlungsempfängers als einen Faktor, ob Angaben zum Zahler oder \
   zum Zahlungsempfänger fehlen oder unvollständig sind."
 
-def art10_11 : Zitat := zitat "02023R1113-20230609" "Art. 10"
+def art10 : Zitat := zitat "02023R1113-20230609" "Art. 10"
   "Zwischengeschaltete Zahlungsdienstleister sorgen dafür, dass alle bei einem Geldtransfer \
   erhaltenen Angaben zum Zahler und zum Zahlungsempfänger mit dem Transfer aufbewahrt werden."
 
@@ -468,12 +497,29 @@ def ausgenommenNachArt2Abs3 (k : KartenEGeldMobilZahlungArt2Abs3) : Bool :=
   k.ausschliesslichWarenOderDienstleistungen &&
   k.nummerBegleitetAlleTransfers
 
-/-- Sachliche Bereichsausnahmen für Geldtransfers nach Art. 2 Abs. 4 UAbs. 1 und 2. -/
+/-- Personenbezogene Bereichsausnahme nach **Art. 2 Abs. 4 UAbs. 1**:
+    Ausgenommen sind allein die technischen Dienstleister selbst als Adressaten (Papier-zu-Daten-
+    Umwandler sowie bloße Nachrichten-, Unterstützungs- und Clearing- oder Abwicklungssystemanbieter),
+    **nicht** hingegen die über ihre Systeme laufenden Geldtransfers der Zahlungsdienstleister! -/
+inductive AkteurRolleArt2Abs4Uabs1 where
+  /-- Regulärer Zahlungsdienstleister, zwischengeschalteter ZDL oder CASP → nicht ausgenommen. -/
+  | zahlungsdienstleisterOderCasp
+  /-- Person, die lediglich Papierdokumente im Vertrag mit einem ZDL in elektronische Daten umwandelt. -/
+  | nurPapierZuDatenImVertragMitZdl
+  /-- Person, die ZDL lediglich ein Nachrichten-, Unterstützungs- oder Clearing- und Abwicklungssystem bereitstellt. -/
+  | nurNachrichtenUnterstuetzungsOderClearingSystemAnbieter
+deriving DecidableEq, Repr
+
+/-- Greift die personenbezogene Adressatenausnahme nach Art. 2 Abs. 4 UAbs. 1? -/
+def akteurAusgenommenNachArt2Abs4Uabs1 : AkteurRolleArt2Abs4Uabs1 → Bool
+  | .zahlungsdienstleisterOderCasp => false
+  | .nurPapierZuDatenImVertragMitZdl
+  | .nurNachrichtenUnterstuetzungsOderClearingSystemAnbieter => true
+
+/-- Sachliche Bereichsausnahmen für Geldtransfers nach **Art. 2 Abs. 4 UAbs. 2** Buchst. a–d. -/
 inductive GeldtransferAusnahmeArt2Abs4 where
-  /-- Keine Ausnahme nach Art. 2 Abs. 4 einschlägig. -/
+  /-- Keine sachliche Transferausnahme nach Art. 2 Abs. 4 UAbs. 2 einschlägig. -/
   | keine
-  /-- UAbs. 1: Reine Papier-zu-Daten-Umwandlung oder reines Nachrichten-, Clearing- oder Abwicklungssystem. -/
-  | technischesNachrichtenOderClearingSystem
   /-- UAbs. 2 Buchst. a: Bargeldabhebung des Zahlers von seinem eigenen Zahlungskonto. -/
   | bargeldabhebungEigenesKonto
   /-- UAbs. 2 Buchst. b: Zahlung von Steuern, Bußgeldern oder Abgaben innerhalb eines Mitgliedstaats an Behörden. -/
@@ -484,7 +530,7 @@ inductive GeldtransferAusnahmeArt2Abs4 where
   | eingeleseneSchecks
 deriving DecidableEq, Repr
 
-/-- Greift eine Bereichsausnahme nach Art. 2 Abs. 4 UAbs. 1–2? -/
+/-- Greift eine sachliche Geldtransfer-Bereichsausnahme nach Art. 2 Abs. 4 UAbs. 2? -/
 def ausgenommenNachArt2Abs4Geld : GeldtransferAusnahmeArt2Abs4 → Bool
   | .keine => false
   | _ => true
@@ -595,7 +641,7 @@ def empfaengerAngabenVollstaendigArt4Abs2 (lesart : LesartArt4Abs2BuchstC)
     | .enFrSystematischEmpfaengerLei =>
         !a.empfaengerLeiImFormatUndBereitgestellt || a.empfaengerLeiUebermittelt
     | .deWortlautZahlerLei =>
-        !a.empfaengerLeiImFormatUndBereitgestellt || a.zahlerLeiUebermittelt
+        !a.zahlerLeiImFormatUndBereitgestellt || a.zahlerLeiUebermittelt
   a.nameEmpfaenger && a.kontoOderKennzifferEmpfaenger && buchstC
 
 /-- Vollständiger Art.-4-Datensatz (Abs. 1, 2 und ggf. 3) unter der gewählten Sprachlesart. -/
@@ -700,9 +746,14 @@ inductive ErforderlicherDatensatzVersendung where
   /-- Offen (z. B. wenn bei Drittlandstransfer `≤ 1 000 EUR` unklar ist, ob verbundene Transfers
       die `1 000 EUR`-Schwelle überschreiten). -/
   | offen
+  /-- Zahler-ZDL ist außerhalb der Union ansässig: Art. 4–6 begründen keine Versandpflicht für
+      Drittlands-Zahler-ZDL (maßgeblich sind stattdessen Art. 7–13 für nachgelagerte Unions-ZDL). -/
+  | keineZahlerZdlPflichtAusserhalbUnion
 deriving DecidableEq, Repr
 
-/-- Bestimmt den vom Zahler-ZDL bei Versendung mitzuliefernden Mindestdatensatz (Art. 4–6). -/
+/-- Bestimmt den vom in der Union ansässigen Zahler-ZDL bei Versendung mitzuliefernden
+    Mindestdatensatz (Art. 4–6). Für Zahler-ZDL außerhalb der Union begründen Art. 4–6 keine
+    unionsrechtliche Versandpflicht (`.keineZahlerZdlPflichtAusserhalbUnion`). -/
 def erforderlicherVersandDatensatzZahlerZdl (standort : ZdlStandortKonstellationTfr)
     (istSammeltransferEinzigerZahler : Bool) (pruef : GeldtransferPruefungsFall) :
     ErforderlicherDatensatzVersendung :=
@@ -716,31 +767,48 @@ def erforderlicherVersandDatensatzZahlerZdl (standort : ZdlStandortKonstellation
         | .ja => .vollstaendigArt4
         | .nein => .reduziertDrittlandBis1000Art6Abs2
         | .offen => .offen
-  | _ => .vollstaendigArt4
+  | .zahlerDrittlandEmpfaengerInUnion
+  | .nurZwischengeschalteterInUnion
+  | .keinerInUnion => .keineZahlerZdlPflichtAusserhalbUnion
 
-/-- Art. 4 Abs. 6: Darf der Zahler-ZDL den Geldtransfer ausführen?
+/-- Art. 4 Abs. 6: Darf der in der Union ansässige Zahler-ZDL den Geldtransfer ausführen?
     Verboten, solange die nach Art. 4–6 erforderlichen Angaben nicht vollständig vorliegen oder
-    eine bestehende Überprüfungspflicht noch nicht erfüllt wurde. -/
+    eine bestehende Überprüfungspflicht noch nicht erfüllt wurde.
+    * Bei Sammeltransfers in Drittländer nach **Art. 6 Abs. 1** müssen die Angaben des
+      Sammeltransfers **stets** nach Art. 4 Abs. 4 und 5 überprüft sein (unabhängig von der
+      `1 000 EUR`-Schwelle!).
+    * Für Zahler-ZDL außerhalb der Union begründet Art. 4 Abs. 6 keine Ausführungssperre (`.ja`). -/
 def ausfuehrungZulaessigArt4Abs6 (lesart : LesartArt4Abs2BuchstC)
     (standort : ZdlStandortKonstellationTfr) (istSammeltransfer : Bool)
     (pruef : GeldtransferPruefungsFall) (angaben : GeldtransferAngabenArt4)
     (ueberpruefungTatsaechlichDurchgefuehrt : Bool) : Ergebnis :=
-  let datenOk : Ergebnis :=
-    match erforderlicherVersandDatensatzZahlerZdl standort istSammeltransfer pruef with
-    | .vereinfachtInnerUnionArt5Abs1 => vonBool (vereinfachteAngabenArt5Abs1 angaben)
-    | .sammeltransferDrittlandArt6Abs1 =>
-        vonBool (vollstaendigeAngabenArt4 lesart angaben && angaben.kontoOderKennzifferZahler)
-    | .reduziertDrittlandBis1000Art6Abs2 =>
-        vonBool (reduzierteAngabenBis1000Art5Abs2b_6Abs2 angaben)
-    | .vollstaendigArt4 => vonBool (vollstaendigeAngabenArt4 lesart angaben)
-    | .offen =>
-        if vollstaendigeAngabenArt4 lesart angaben then .ja
-        else if !reduzierteAngabenBis1000Art5Abs2b_6Abs2 angaben then .nein
-        else .offen
-  let pruefungOk : Ergebnis :=
-    if ueberpruefungTatsaechlichDurchgefuehrt then .ja
-    else ergebnisNicht (ueberpruefungspflichtGeldtransfer pruef)
-  ergebnisUnd datenOk pruefungOk
+  let erfDatensatz := erforderlicherVersandDatensatzZahlerZdl standort istSammeltransfer pruef
+  match erfDatensatz with
+  | .keineZahlerZdlPflichtAusserhalbUnion => .ja
+  | _ =>
+      let datenOk : Ergebnis :=
+        match erfDatensatz with
+        | .vereinfachtInnerUnionArt5Abs1 => vonBool (vereinfachteAngabenArt5Abs1 angaben)
+        | .sammeltransferDrittlandArt6Abs1 =>
+            vonBool (vollstaendigeAngabenArt4 lesart angaben && angaben.kontoOderKennzifferZahler)
+        | .reduziertDrittlandBis1000Art6Abs2 =>
+            vonBool (reduzierteAngabenBis1000Art5Abs2b_6Abs2 angaben)
+        | .vollstaendigArt4 => vonBool (vollstaendigeAngabenArt4 lesart angaben)
+        | .offen =>
+            if vollstaendigeAngabenArt4 lesart angaben then .ja
+            else if !reduzierteAngabenBis1000Art5Abs2b_6Abs2 angaben then .nein
+            else .offen
+        | .keineZahlerZdlPflichtAusserhalbUnion => .ja
+      let pruefungOk : Ergebnis :=
+        match erfDatensatz with
+        | .sammeltransferDrittlandArt6Abs1 =>
+            -- Art. 6 Abs. 1 verlangt Überprüfung nach Art. 4 Abs. 4–5 ohne Betragsschwelle!
+            vonBool (ueberpruefungTatsaechlichDurchgefuehrt ||
+                     giltAlsUeberprueftArt4Abs5_7Abs5 pruef.amlFiktion)
+        | _ =>
+            if ueberpruefungTatsaechlichDurchgefuehrt then .ja
+            else ergebnisNicht (ueberpruefungspflichtGeldtransfer pruef)
+      ergebnisUnd datenOk pruefungOk
 
 /-- Prüft die 3-Arbeitstage-Nachlieferungsfrist nach Art. 5 Abs. 2 UAbs. 1 (`≤ 3` Arbeitstage im
     Mitgliedstaat des Zahler-ZDL, ErwG 53). -/
@@ -958,9 +1026,13 @@ theorem art2_abs2_konzernintern_nicht_ausgenommen :
 
 /-- Konkreter Zeuge & Divergenztheorem zum deutschen Übersetzungsfehler in **Art. 4 Abs. 2
     Buchst. c** („LEI des Zahlers“ statt EN „LEI of the payee“ / FR „IEJ du bénéficiaire“):
-    Wird die LEI des Zahlers übermittelt, fehlt aber die vom Zahler bereitgestellte LEI des
-    Zahlungsempfängers im vorhandenen Feld, genügt der Datensatz wörtlich der deutschen Fassung
-    (`true`), verletzt aber die verbindliche systematische EN/FR-Lesart (`false`). -/
+    1. Wird die LEI des Zahlers übermittelt, fehlt aber die vom Zahler bereitgestellte LEI des
+       Zahlungsempfängers im vorhandenen Feld, genügt der Datensatz wörtlich der deutschen Fassung
+       (`true`), verletzt aber die verbindliche systematische EN/FR-Lesart (`false`).
+    2. Umgekehrt: Fehlt die vom Zahler bereitgestellte LEI des *Zahlers* im vorhandenen Feld,
+       während keine Empfänger-LEI bereitgestellt wurde, versagt die wörtliche deutsche Fassung
+       (`false`), während die systematische EN/FR-Lesart Art. 4 Abs. 2 erfüllt (`true`, der Mangel
+       liegt allein in Art. 4 Abs. 1 Buchst. d). -/
 theorem art4_abs2c_de_vs_enFr_lei_divergenz :
     let datenOhneEmpfaengerLei : GeldtransferAngabenArt4 :=
       { nameZahler := true
@@ -972,9 +1044,71 @@ theorem art4_abs2c_de_vs_enFr_lei_divergenz :
       , kontoOderKennzifferEmpfaenger := true
       , empfaengerLeiImFormatUndBereitgestellt := true
       , empfaengerLeiUebermittelt := false }
-    empfaengerAngabenVollstaendigArt4Abs2 .deWortlautZahlerLei datenOhneEmpfaengerLei = true ∧
-    empfaengerAngabenVollstaendigArt4Abs2 .enFrSystematischEmpfaengerLei datenOhneEmpfaengerLei = false := by
+    let datenOhneZahlerLei : GeldtransferAngabenArt4 :=
+      { datenOhneEmpfaengerLei with
+        zahlerLeiImFormatUndBereitgestellt := true
+      , zahlerLeiUebermittelt := false
+      , empfaengerLeiImFormatUndBereitgestellt := false
+      , empfaengerLeiUebermittelt := false }
+    (empfaengerAngabenVollstaendigArt4Abs2 .deWortlautZahlerLei datenOhneEmpfaengerLei = true ∧
+     empfaengerAngabenVollstaendigArt4Abs2 .enFrSystematischEmpfaengerLei datenOhneEmpfaengerLei = false) ∧
+    (empfaengerAngabenVollstaendigArt4Abs2 .deWortlautZahlerLei datenOhneZahlerLei = false ∧
+     empfaengerAngabenVollstaendigArt4Abs2 .enFrSystematischEmpfaengerLei datenOhneZahlerLei = true) := by
   decide
+
+/-- Art. 2 Abs. 4 UAbs. 1 ist eine personenbezogene Adressatenausnahme, keine Transferausnahme:
+    Der bloße Anbieter eines Nachrichten- oder Clearingsystems ist selbst ausgenommen (`true`),
+    während ein Zahlungsdienstleister nicht ausgenommen ist (`false`) und der über das System
+    laufende Geldtransfer im Anwendungsbereich der TFR II bleibt (`.ja`). -/
+theorem art2_abs4_uabs1_personenausnahme_nicht_transferausnahme :
+    let transferUeberClearingSystem : GeldtransferGeltungsFall :=
+      { standort := .alleInUnion
+      , psd2Ausnahme := .keine
+      , kartenZahlung := none
+      , ausnahmeAbs4 := .keine
+      , inlandsOptionAbs5 := none }
+    akteurAusgenommenNachArt2Abs4Uabs1 .nurNachrichtenUnterstuetzungsOderClearingSystemAnbieter = true ∧
+    akteurAusgenommenNachArt2Abs4Uabs1 .nurPapierZuDatenImVertragMitZdl = true ∧
+    akteurAusgenommenNachArt2Abs4Uabs1 .zahlungsdienstleisterOderCasp = false ∧
+    geldtransferImGeltungsbereichArt2 transferUeberClearingSystem = .ja := by
+  decide
+
+/-- Art. 6 Abs. 1 (Sammeltransfer in Drittland): Die Überprüfungspflicht nach Art. 4 Abs. 4 und 5
+    gilt bei Sammeltransfers **ohne Betragsschwelle** — auch ein Sammeltransfer von `500 EUR` darf
+    ohne erfolgte Überprüfung bzw. Art.-4-Abs.-5-Fiktion nicht ausgeführt werden (`.nein`), mit
+    Überprüfung oder Fiktion hingegen schon (`.ja`). -/
+theorem art6_abs1_sammeltransfer_immer_ueberpruefungspflichtig :
+    let vollDaten : GeldtransferAngabenArt4 :=
+      { nameZahler := true
+      , kontoOderKennzifferZahler := true
+      , anschriftDokumentKundeOderGeburtZahler := true
+      , zahlerLeiImFormatUndBereitgestellt := false
+      , zahlerLeiUebermittelt := false
+      , nameEmpfaenger := true
+      , kontoOderKennzifferEmpfaenger := true
+      , empfaengerLeiImFormatUndBereitgestellt := false
+      , empfaengerLeiUebermittelt := false }
+    let fall500MitFiktion : GeldtransferPruefungsFall :=
+      { basisGeldtransferFall 500 500 with
+        amlFiktion := { identitaetNachArt13UndArt40Amld4 := true, art14Abs5Amld4Anwendbar := false } }
+    ausfuehrungZulaessigArt4Abs6 .enFrSystematischEmpfaengerLei .zahlerInUnionEmpfaengerDrittland
+      true (basisGeldtransferFall 500 500) vollDaten false = .nein ∧
+    ausfuehrungZulaessigArt4Abs6 .enFrSystematischEmpfaengerLei .zahlerInUnionEmpfaengerDrittland
+      true (basisGeldtransferFall 500 500) vollDaten true = .ja ∧
+    ausfuehrungZulaessigArt4Abs6 .enFrSystematischEmpfaengerLei .zahlerInUnionEmpfaengerDrittland
+      true fall500MitFiktion vollDaten false = .ja := by
+  decide
+
+/-- Art. 4–6 begründen keine Versandpflicht für außerhalb der Union ansässige Zahler-ZDL
+    (maßgeblich sind in diesen Konstellationen die Empfangs- und Zwischenpflichten nach Art. 7–13). -/
+theorem art4_6_keine_versandpflicht_fuer_drittlands_zahler_zdl (b : Nat) :
+    erforderlicherVersandDatensatzZahlerZdl .zahlerDrittlandEmpfaengerInUnion false
+      (basisGeldtransferFall b b) = .keineZahlerZdlPflichtAusserhalbUnion ∧
+    erforderlicherVersandDatensatzZahlerZdl .nurZwischengeschalteterInUnion false
+      (basisGeldtransferFall b b) = .keineZahlerZdlPflichtAusserhalbUnion ∧
+    erforderlicherVersandDatensatzZahlerZdl .keinerInUnion false
+      (basisGeldtransferFall b b) = .keineZahlerZdlPflichtAusserhalbUnion := by
+  simp [erforderlicherVersandDatensatzZahlerZdl]
 
 /-- Art. 7 Abs. 2 / Art. 11 Abs. 2 LEI-Erkennungslücke: Selbst wenn das Nachrichtenfeld existiert
     und der Zahler beide LEIs bereitgestellt hat, sie aber beide fehlen, meldet das
