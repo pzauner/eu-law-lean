@@ -51,25 +51,34 @@ Modelliert:
   (sowie Waldschädigungsfreiheit speziell für Holz), Inverkehrbringens-, Bereitstellungs- und
   Ausfuhrverbot (entwaldungsfrei ∧ rechtskonform im Erzeugerland ∧ Sorgfaltserklärung bzw.
   vereinfachte Erklärung) samt FLEGT-Legalitätsfiktion nach Art. 10 Abs. 3.
-* **Art. 2 Nr. 15, 15a, 15b, 17, 30 & Art. 4–7 (nach Reform `VO (EU) 2025/2650`):**
-  Marktteilnehmer, Kleinst- oder Kleinprimärerzeuger (inkl. Sparten-Nachweisausnahme nach
-  RL 2013/34/EU, einmalige vereinfachte Erklärung, Datenbank-Befreiung nach Art. 4a Abs. 4 und
-  Postanschrift-Alternative nach Art. 4a Abs. 5), nachgelagerte Marktteilnehmer (mit expliziter
-  **DE vs. EN/FR-Sprachlesart** zu „all of which“ / „faisant tous l’objet“ in Art. 2 Nr. 15b!) und
-  Händler (Differenzierung KMU vs. Nicht-KMU in Art. 5 Abs. 2 und Abs. 6 sowie Begrenzung der
-  Referenznummern-Erfassung auf direkte Marktteilnehmer-Lieferanten nach Art. 5 Abs. 3 Buchst. a),
-  Bevollmächtigte (Art. 6) und Drittlands-Zurechnung (Art. 7).
-* **Art. 8–13:** Dreistufige Sorgfaltspflicht (Informationen nach Art. 9 inkl. exakter
-  ganzzahliger **4-ha-Polygonschwelle** `> 40 000 m²` mit 6 Dezimalstellen und Rinder-Ausnahme nach
-  Art. 2 Nr. 28; Risikobewertung Art. 10; Risikominderung Art. 11 inkl. Nicht-KMU-Compliance-
-  Beauftragtem und unabhängiger Prüfstelle; Sorgfaltspflichtregelung und jährliche öffentliche
-  Berichterstattung Art. 12; 5-Jahres-Aufbewahrungspflicht) sowie vereinfachte Sorgfaltspflicht nach
-  Art. 13 samt zwingender Rückfallklausel (Abs. 2).
-* **Art. 37–38:** Vollständige Chronologie aller vier Gesetzesfassungen (`32023R1115` →
-  `32024R3234` → `32025R2650` → `32026R2102`), einschließlich des bewiesenen
-  **Stichtags-Überlappungsfalls am `31. Dezember 2029`** zwischen Art. 37 Abs. 2 („bis zum“) und
-  Art. 37 Abs. 3 („ab dem“) sowie des Ausschlusses nachgelagerter KMU-Marktteilnehmer und
-  KMU-Händler vom Aufschub bis `30. Juni 2027` in Art. 38 Abs. 3.
+  * **Art. 2 Nr. 15, 15a, 15b, 17, 24, 30 & Art. 4–7 (nach Reform `VO (EU) 2025/2650`):**
+    Marktteilnehmer, Kleinst- oder Kleinprimärerzeuger (inkl. Sparten-Nachweisausnahme nach
+    RL 2013/34/EU, einmalige vereinfachte Erklärung, Datenbank-Befreiung nach Art. 4a Abs. 4,
+    Postanschrift-Alternative nach Art. 4a Abs. 5 und Fortgeltung von Art. 11 Abs. 2 sowie
+    Art. 12 Abs. 3 für Nicht-KMU-Gesamtunternehmen), nachgelagerte Marktteilnehmer (mit expliziter
+    **DE vs. EN/FR-Sprachlesart** zu „all of which“ / „faisant tous l’objet“ in Art. 2 Nr. 15b und
+    unbekannter Vorproduktabdeckung), Händler (Differenzierung KMU vs. Nicht-KMU in Art. 5 Abs. 2
+    und Abs. 6 inkl. getrennter Vorab-Unterrichtungspflicht nach Art. 5 Abs. 6 Satz 1,
+    Referenznummern-Erfassung nach Art. 5 Abs. 3 Buchst. a sowie Abgrenzung reiner Übergangsware
+    mit Herkunftsnachweis gegenüber Mischchargen), Bevollmächtigte (Art. 6 Abs. 1–3 inkl.
+    Voraussetzungen des Abs. 2–3), Drittlands-Zurechnung (Art. 7) sowie die Adressatenlücke bei
+    nachträglicher Nichtkonformitätsmeldung für wiederausgeführte Drittlandsrohstoffe
+    (Art. 4 Abs. 5 Satz 2, Art. 5 Abs. 5 Satz 2 vs. Art. 5 Abs. 6 Satz 1).
+  * **Art. 8–13:** Dreistufige Sorgfaltspflicht (Informationen nach Art. 9 inkl. exakter
+    ganzzahliger **4-ha-Polygonschwelle** `> 40 000 m²` mit 6 Dezimalstellen, Rinder-Ausnahme nach
+    Art. 2 Nr. 28 und ehrlichen `Option`-Eingaben für unbekannte Standortbefunde; Risikobewertung
+    Art. 10; Risikominderung Art. 11 inkl. getrennter Nicht-KMU-Kontrollen nach Art. 11 Abs. 2;
+    Sorgfaltspflichtregelung und jährliche öffentliche Berichterstattung Art. 12 Abs. 3;
+    5-Jahres-Aufbewahrungspflicht) sowie vereinfachte Sorgfaltspflicht nach Art. 13 (Befreiung nur
+    von Art. 10 und 11, nicht von Art. 12 Abs. 3!) samt zwingender Rückfallklausel (Abs. 2).
+  * **Art. 37–38:** Vollständige Chronologie aller vier Gesetzesfassungen (`32023R1115` →
+    `32024R3234` → `32025R2650` → `32026R2102`), einschließlich fassungsscharfer Begrenzung der
+    Sonderregel für natürliche Personen in Art. 38 Abs. 3 auf `VO (EU) 2025/2650`, der
+    Geschäftsvorgangs-Differenzierung (`ErstmaligesInverkehrbringen` vs. `Bereitstellung` vs.
+    `Ausfuhr`) samt Art.-3-Verknüpfung in Art. 37 Abs. 3, des bewiesenen
+    **Stichtags-Überlappungsfalls am `31. Dezember 2029`** zwischen Art. 37 Abs. 2 („bis zum“) und
+    Art. 37 Abs. 3 („ab dem“) sowie des Ausschlusses nachgelagerter KMU-Marktteilnehmer und
+    KMU-Händler vom Aufschub bis `30. Juni 2027` in Art. 38 Abs. 3.
 
 Nicht modelliert:
 * Einzelne forstökologische Begriffsmerkmale wie die Baumhöhen- bzw. Überschirmungsmessung (Art. 2 Nr. 4
@@ -272,6 +281,11 @@ def art2_17 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 17"
   Marktteilnehmers, die im Rahmen einer gewerblichen Tätigkeit relevante Erzeugnisse auf dem Markt \
   bereitstellt;"
 
+def art2_24_erzeugerland : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 24"
+  "„Erzeugerland“ das Land oder Gebiet, in dem die relevanten Rohstoffe oder die relevanten \
+  Rohstoffe, die bei der Erzeugung eines Erzeugnisses verwendet wurden oder darin enthalten sind, \
+  erzeugt wurden;"
+
 def art2_28 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 28"
   "„Geolokalisierung“ die geografische Lage eines Grundstücks, angegeben durch Breiten- und \
   Längenkoordinaten in Form von mindestens einem Breitengrad- und einem Längengradwert und unter \
@@ -294,6 +308,10 @@ def art4_2 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 2"
 def art4_3 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 3"
   "Die Marktteilnehmer bewahren die Sorgfaltserklärungen für einen Zeitraum von fünf Jahren ab \
   dem Zeitpunkt der Übermittlung der Erklärung über das Informationssystem gemäß Artikel 33 auf."
+
+def art4_5_ausfuhr : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 5"
+  "Bei Ausfuhren unterrichten die Marktteilnehmer die zuständige Behörde des Mitgliedstaats, der \
+  das Erzeugerland ist."
 
 def art4_7 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 7"
   "Die Marktteilnehmer teilen den nachgelagerten Marktteilnehmern und Händlern der nachgelagerten \
@@ -327,6 +345,18 @@ def art5_3_a : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 3 Buchst. a"
   "sowie die Referenznummern der Sorgfaltserklärungen oder die Identifikationsnummern, die diesen \
   Erzeugnissen zugewiesen wurden, und zwar nur, sofern ihr Lieferant ein Marktteilnehmer ist;"
 
+def art5_5_ausfuhr : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 5"
+  "Bei Ausfuhren unterrichten die nachgelagerten Marktteilnehmer die zuständige Behörde des \
+  Mitgliedstaats, der das Erzeugerland ist."
+
+def art5_6_unterrichtung : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 6"
+  "Erhalten nachgelagerte nicht-KMU-Marktteilnehmer und nicht-KMU-Händler vor dem Inverkehrbringen \
+  oder der Bereitstellung auf dem Markt oder der Ausfuhr einschlägige Informationen darüber oder \
+  werden davon in Kenntnis gesetzt, dass ein relevantes Erzeugnis nicht den Anforderungen dieser \
+  Verordnung entspricht, so unterrichten sie unverzüglich die zuständigen Behörden der \
+  Mitgliedstaaten, auf deren Markt sie beabsichtigen, das relevante Erzeugnis in Verkehr zu bringen \
+  oder bereitzustellen oder aus denen sie beabsichtigen, die relevanten Erzeugnisse auszuführen."
+
 def art5_6 : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 6"
   "Im Falle begründeter Bedenken überprüfen sie, ob die Sorgfaltspflicht erfüllt wurde und kein \
   oder nur ein vernachlässigbares Risiko festgestellt wurde. Sie dürfen keine relevanten \
@@ -338,6 +368,12 @@ def art6_1 : Zitat := zitat "02023R1115-20260918" "Art. 6 Abs. 1"
   Artikel 4 Absatz 2 oder eine vereinfachte Erklärung gemäß Artikel 4a Absatz 2 in ihrem Namen zu \
   übermitteln. In diesem Fall behält der Marktteilnehmer die Verantwortung dafür, dass die \
   relevanten Erzeugnisse Artikel 3 entsprechen."
+
+def art6_3_bevollmaechtigter : Zitat := zitat "02023R1115-20260918" "Art. 6 Abs. 3"
+  "Ein Markteilnehmer, bei dem es sich um eine natürliche Person oder ein Kleinstunternehmen \
+  handelt, kann den nächsten nachgelagerten Marktteilnehmer oder Händler der nachgelagerten \
+  Lieferkette, bei dem es sich nicht um eine natürliche Person oder ein Kleinstunternehmen \
+  handelt, beauftragen, als Bevollmächtigter zu fungieren."
 
 def art7 : Zitat := zitat "02023R1115-20260918" "Art. 7"
   "Wenn eine außerhalb der Union niedergelassene natürliche oder juristische Person relevante \
@@ -410,9 +446,21 @@ def art38_erstfassung : Zitat := zitat "32023R1115" "Art. 38 Abs. 2"
   "Vorbehaltlich Absatz 3 des vorliegenden Artikels, beginnt die die Geltung der Artikel 3 bis 13, \
   der Artikel16 bis 24 und der Artikel 26, 31 und 32 ab dem 30. Dezember 2024."
 
+def art38_3_erstfassung : Zitat := zitat "32023R1115" "Art. 38 Abs. 3"
+  "Für Marktteilnehmer, die am 31. Dezember 2020 gemäß Artikel 3 Absatz 1 oder 2 der Verordnung \
+  2013/34/EU als Kleinstunternehmen bzw. als kleines Unternehmen niedergelassen waren, gelten die \
+  in Absatz 2 des vorliegenden Artikels genannten Artikel ab dem 30. Juni 2025, jedoch nicht \
+  bezüglich Erzeugnissen, die unter den Anhang der Verordnung (EU) Nr. 995/2010 fallen."
+
 def art38_nach_2024_3234 : Zitat := zitat "32024R3234" "Art. 1 Nr. 3"
   "Vorbehaltlich Absatz 3 des vorliegenden Artikels beginnt die Geltung der Artikel 3 bis 13, der \
   Artikel 16 bis 24 und der Artikel 26, 31 und 32 ab dem 30. Dezember 2025."
+
+def art38_3_nach_2024_3234 : Zitat := zitat "32024R3234" "Art. 1 Nr. 3"
+  "Für Marktteilnehmer, die am 31. Dezember 2020 gemäß Artikel 3 Absatz 1 oder 2 der Richtlinie \
+  2013/34/EU als Kleinstunternehmen bzw. als kleines Unternehmen niedergelassen waren, gelten die \
+  in Absatz 2 des vorliegenden Artikels genannten Artikel ab dem 30. Juni 2026, jedoch nicht \
+  bezüglich Erzeugnissen, die unter den Anhang der Verordnung (EU) Nr. 995/2010 fallen."
 
 def vo2025_2650_ex49 : Zitat := zitat "32025R2650" "VO (EU) 2025/2650 Art. 1 Nr. 26"
   "In Anhang I wird in der Tabelle die Zeile „ex 49 Bücher, Zeitungen, Bilddrucke und andere \
@@ -506,6 +554,30 @@ inductive VerpackungsVerwendung where
   | mehrwegAbErstverwendungMitProdukt
 deriving DecidableEq, Repr
 
+/-- Art des Geschäftsvorgangs nach Art. 1 Abs. 1, Art. 2 Nr. 16, 18, 37 und Art. 37 Abs. 2–3. -/
+inductive GeschaeftsvorgangEUDR where
+  /-- Erstmalige Bereitstellung eines relevanten Erzeugnisses auf dem Unionsmarkt (Art. 2 Nr. 16). -/
+  | erstmaligesInverkehrbringen
+  /-- Jede entgeltliche oder unentgeltliche Abgabe auf dem Unionsmarkt zum Vertrieb, Verbrauch oder
+      zur Verwendung im Rahmen einer gewerblichen Tätigkeit (Art. 2 Nr. 18). -/
+  | bereitstellungAufDemMarkt
+  /-- Überführung in das Zollverfahren der Ausfuhr nach Art. 269 UZK (Art. 2 Nr. 37). -/
+  | ausfuhr
+deriving DecidableEq, Repr
+
+/-- Sachlicher und erzeugungszeitlicher Anwendungsstatus eines Erzeugnisses nach Art. 1, Anhang I
+    und Art. 37 Abs. 3. -/
+inductive AnwendungsUmfangEUDR where
+  /-- Nicht vom sachlichen oder zeitlichen Anwendungsbereich erfasst (Art. 1 Abs. 1–2, Anhang I). -/
+  | nichtErfasst
+  /-- Vollständig erfasst (ab 29. Juni 2023 erzeugt und im sachlichen Anwendungsbereich). -/
+  | vollErfasst
+  /-- Rückausnahme des Art. 37 Abs. 3 abweichend von Art. 1 Abs. 2: vor dem 29. Juni 2023 erzeugtes
+      EUTR-Holz, das ab dem `31. Dezember 2029` *erstmals in Verkehr gebracht* wird — muss
+      ausdrücklich **Art. 3** entsprechen. -/
+  | nurArt3NachArt37Abs3Altholz
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Prüfung, ob ein konkretes Erzeugnis dem sachlichen und zeitlichen
     Anwendungsbereich der EUDR (Art. 1, Anhang I, Art. 37 Abs. 3) unterfällt. -/
 structure ErzeugnisAnwendungsLage where
@@ -531,6 +603,10 @@ structure ErzeugnisAnwendungsLage where
   sonstigePositionsAusnahme : Bool
   /-- Verpackungs-Verwendungsmodus (für Holz- bzw. Papierverpackungen nach Anhang I). -/
   verpackung : VerpackungsVerwendung
+  /-- Geschäftsvorgang: erstmaliges Inverkehrbringen, Bereitstellung auf dem Markt oder Ausfuhr.
+      Für Art. 37 Abs. 3 (Altholz ab `31. Dezember 2029`) ist ausschließlich
+      `.erstmaligesInverkehrbringen` maßgeblich! -/
+  geschaeftsvorgang : GeschaeftsvorgangEUDR
   /-- Erzeugungsdatum des relevanten Erzeugnisses (für Art. 1 Abs. 2 & Art. 37 Abs. 3). -/
   erzeugungsDatum : DatumZahl
   /-- Datum des Inverkehrbringens, der Bereitstellung oder der Ausfuhr. -/
@@ -541,35 +617,57 @@ structure ErzeugnisAnwendungsLage where
 deriving DecidableEq, Repr
 
 /-- Art. 1 Abs. 1–2, Anhang I (i. d. F. `DelVO (EU) 2026/2102`) & Art. 37 Abs. 3:
-    Fällt das Erzeugnis sachlich und erzeugungszeitlich in den Anwendungsbereich der EUDR? -/
-def erzeugnisImAnwendungsbereich (e : ErzeugnisAnwendungsLage) : Ergebnis :=
-  if !e.enthaeltOderVerwendetRohstoff then .nein
+    Bestimmt den genauen sachlichen und zeitlichen Anwendungsstatus des Erzeugnisses und trennt
+    bei vor dem 29. Juni 2023 erzeugtem EUTR-Holz ausdrücklich zwischen erstmaligem
+    Inverkehrbringen ab `31. Dezember 2029` (`.nurArt3NachArt37Abs3Altholz`) und bloßer
+    Bereitstellung oder Ausfuhr (`.nichtErfasst`). -/
+def erzeugnisAnwendungsUmfang (e : ErzeugnisAnwendungsLage) : AnwendungsUmfangEUDR :=
+  if !e.enthaeltOderVerwendetRohstoff then .nichtErfasst
   else if e.artOderMaterialAusgenommenAnm1Bis4 || e.musterOderPruefungAnm5 ||
-          e.sonstigePositionsAusnahme then .nein
-  else if e.ausschliesslichLebenszyklusAbfall && !e.nebenproduktAusNichtAbfall then .nein
+          e.sonstigePositionsAusnahme then .nichtErfasst
+  else if e.ausschliesslichLebenszyklusAbfall && !e.nebenproduktAusNichtAbfall then .nichtErfasst
   else
     let verpackungAusgenommen : Bool :=
       match e.verpackung with
       | .einwegMitAnderemErzeugnis | .mehrwegAbErstverwendungMitProdukt => true
       | .keineVerpackung | .eigenstaendigesErzeugnis => false
-    if verpackungAusgenommen then .nein
+    if verpackungAusgenommen then .nichtErfasst
     else
+      let altHolzArt37Abs3 : Bool :=
+        e.rohstoff == .holz && e.altHolzNachVO995_2010 &&
+        e.geschaeftsvorgang == .erstmaligesInverkehrbringen &&
+        e.handelsDatum ≥ stichtagUebergangAltholz
       match e.anhangI with
-      | .ausAnhangIGestrichen | .nichtInAnhangI => .nein
+      | .ausAnhangIGestrichen | .nichtInAnhangI => .nichtErfasst
       | .neu2026_2102AbEnde2027 =>
-        if e.handelsDatum < stichtagAnhangINeu2026 then .nein
+        if e.handelsDatum < stichtagAnhangINeu2026 then .nichtErfasst
         else if e.erzeugungsDatum < stichtagInkrafttreten then
-          -- Art. 1 Abs. 2: vor 29. 6. 2023 erzeugt, es sei denn Art. 37 Abs. 3 (Altholz ab 31. 12. 2029)
-          if e.rohstoff == .holz && e.altHolzNachVO995_2010 &&
-             e.handelsDatum ≥ stichtagUebergangAltholz then .ja
-          else .nein
-        else .ja
+          if altHolzArt37Abs3 then .nurArt3NachArt37Abs3Altholz else .nichtErfasst
+        else .vollErfasst
       | .regulaerImAnhangI =>
         if e.erzeugungsDatum < stichtagInkrafttreten then
-          if e.rohstoff == .holz && e.altHolzNachVO995_2010 &&
-             e.handelsDatum ≥ stichtagUebergangAltholz then .ja
-          else .nein
-        else .ja
+          if altHolzArt37Abs3 then .nurArt3NachArt37Abs3Altholz else .nichtErfasst
+        else .vollErfasst
+
+/-- Art. 1 Abs. 1–2, Anhang I (i. d. F. `DelVO (EU) 2026/2102`) & Art. 37 Abs. 3:
+    Fällt das Erzeugnis sachlich und erzeugungszeitlich in den Anwendungsbereich der EUDR? -/
+def erzeugnisImAnwendungsbereich (e : ErzeugnisAnwendungsLage) : Ergebnis :=
+  match erzeugnisAnwendungsUmfang e with
+  | .nichtErfasst => .nein
+  | .vollErfasst | .nurArt3NachArt37Abs3Altholz => .ja
+
+/-- Art. 1 Abs. 2, Art. 3 & Art. 37 Abs. 3: Verbindet die allgemeine Anwendungsprüfung ausdrücklich
+    mit der Einhaltung von **Art. 3** (`art3VerbotErfuellt`).
+    * Bei `.nichtErfasst` greift Art. 3 nicht (`.ja`).
+    * Bei `.nurArt3NachArt37Abs3Altholz` (erstmaliges Inverkehrbringen von vor dem 29. Juni 2023
+      erzeugtem EUTR-Holz ab `31. Dezember 2029`) ordnet Art. 37 Abs. 3 zwingend die Einhaltung von
+      Art. 3 an (`art3VerbotErfuellt`).
+    * Bei `.vollErfasst` ist Art. 3 ebenfalls zwingend einzuhalten (`art3VerbotErfuellt`). -/
+def erzeugnisZulaessigNachAnwendungUndArt3 (e : ErzeugnisAnwendungsLage)
+    (art3VerbotErfuellt : Ergebnis) : Ergebnis :=
+  match erzeugnisAnwendungsUmfang e with
+  | .nichtErfasst => .ja
+  | .nurArt3NachArt37Abs3Altholz | .vollErfasst => art3VerbotErfuellt
 
 /-! ## 2. Gestaffelte Geltungsaufschübe & Altholz-Übergangsrecht (Art. 37–38) -/
 
@@ -622,17 +720,19 @@ def altholzUebergangsStichtag : EudrFassung → DatumZahl
 
 /-- Art. 37 Abs. 2 (Wortlaut in DE „bis zum 31. Dezember 2029“, EN „until 31 December 2029“,
     FR „jusqu’au 31 décembre 2029“): Gilt die VO (EU) Nr. 995/2010 für vor dem 29. 6. 2023
-    erzeugtes Holz am Inverkehrbringensdatum `datum` noch fort? -/
-def vo995_2010GiltFortArt37Abs2 (f : EudrFassung) (erzeugungsDatum datum : DatumZahl)
-    (altHolzVO995 : Bool) : Bool :=
+    erzeugtes Holz bei erstmaligem Inverkehrbringen am `datum` noch fort? -/
+def vo995_2010GiltFortArt37Abs2 (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
+    (erzeugungsDatum datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
+  vorgang == .erstmaligesInverkehrbringen &&
   altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
   datum ≥ aufhebungHolzVOStichtag f && datum ≤ altholzUebergangsStichtag f
 
 /-- Art. 37 Abs. 3 (Wortlaut in DE „ab dem 31. Dezember 2029“, EN „from 31 December 2029“,
-    FR „à compter du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz am
-    Inverkehrbringensdatum `datum` bereits Art. 3 EUDR entsprechen? -/
-def eudrArt3GiltFuerAltholzArt37Abs3 (f : EudrFassung) (erzeugungsDatum datum : DatumZahl)
-    (altHolzVO995 : Bool) : Bool :=
+    FR „à compter du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz bei erstmaligem
+    Inverkehrbringen am `datum` bereits Art. 3 EUDR entsprechen? -/
+def eudrArt3GiltFuerAltholzArt37Abs3 (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
+    (erzeugungsDatum datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
+  vorgang == .erstmaligesInverkehrbringen &&
   altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
   datum ≥ altholzUebergangsStichtag f
 
@@ -670,6 +770,8 @@ inductive VorproduktAbdeckung where
   /-- Kein verwendetes relevantes Vorprodukt ist durch eine Erklärung abgedeckt (Primärverarbeitung
       oder Direkteinfuhr eigener Rohstoffe). -/
   | keinesAbgedeckt
+  /-- Abdeckungsstatus der Vorprodukte ist nicht geklärt (`→ .offen`). -/
+  | unbekannt
 deriving DecidableEq, Repr
 
 /-- Prüft nach Art. 2 Nr. 15b, ob ein im Rahmen einer gewerblichen Tätigkeit relevante Erzeugnisse
@@ -681,6 +783,7 @@ def istNachgelagerterMarktteilnehmerArt2Nr15b (lesart : LesartArt2Nr15bNachgelag
     match abdeckung with
     | .alleAbgedeckt => .ja
     | .keinesAbgedeckt => .nein
+    | .unbekannt => .offen
     | .teilweiseAbgedeckt =>
       match lesart with
       | .enFrAlleVorprodukteAbgedeckt => .nein
@@ -754,14 +857,32 @@ def effektiveRolleMitArt7 (urspruenglicheRolle : AkteursRolle)
   else
     urspruenglicheRolle
 
-/-- Art. 38 Abs. 2–3 (i. d. F. `VO (EU) 2025/2650`): Ab welchem Datum finden Art. 3–13, 16–24, 26,
-    31 und 32 auf diesen Akteur und dieses Erzeugnis Anwendung?
-    **Wesentliche Rechtsfolge des Wortlauts:** Art. 38 Abs. 3 gilt ausdrücklich nur für
-    *Marktteilnehmer* (einschl. Kleinst- bzw. Kleinprimärerzeuger als Unterkategorie nach Art. 2 Nr. 15a),
-    die am `31. Dezember 2024` als natürliche Person, Kleinst- oder Kleinunternehmen niedergelassen
-    waren, und *nicht* für Erzeugnisse im Anhang der VO (EU) Nr. 995/2010. Nachgelagerte
-    KMU-Marktteilnehmer (aus Art. 2 Nr. 15 ausgenommen!) und KMU-Händler erhalten den Aufschub bis
-    `30. Juni 2027` nicht, sondern unterliegen Art. 5 bereits ab `30. Dezember 2026`. -/
+/-- Art. 38 Abs. 3 fassungsscharfe Größenberechtigung:
+    * In der Erstfassung (`32023R1115`) und nach `VO (EU) 2024/3234` setzte der 6-Monats-Aufschub
+      ausdrücklich die Niederlassung **als Kleinstunternehmen bzw. kleines Unternehmen**
+      (Art. 3 Abs. 1/2 RL 2013/34/EU) am `31. Dezember 2020` voraus; natürliche Personen ohne
+      Einordnung als Kleinst- bzw. Kleinunternehmen erhielten diesen Aufschub dort nicht.
+    * Erst `VO (EU) 2025/2650` erstreckte Art. 38 Abs. 3 ausdrücklich auf natürliche Personen
+      unabhängig von ihrer Rechtsform (Stichtag `31. Dezember 2024`). -/
+def groesseBerechtigtFuerAufschubArt38Abs3 (f : EudrFassung) (g : Unternehmensgroesse) : Bool :=
+  match f, g with
+  | .erstfassung2023, .kleinstunternehmen | .erstfassung2023, .kleinesUnternehmen => true
+  | .nach2024_3234, .kleinstunternehmen | .nach2024_3234, .kleinesUnternehmen => true
+  | .nach2025_2650, .natuerlichePerson | .nach2025_2650, .kleinstunternehmen
+  | .nach2025_2650, .kleinesUnternehmen => true
+  | .nach2026_2102, .natuerlichePerson | .nach2026_2102, .kleinstunternehmen
+  | .nach2026_2102, .kleinesUnternehmen => true
+  | _, _ => false
+
+/-- Art. 38 Abs. 2–3 (historische und aktuelle Fassungen): Ab welchem Datum finden Art. 3–13,
+    16–24, 26, 31 und 32 auf diesen Akteur und dieses Erzeugnis Anwendung?
+    **Wesentliche Rechtsfolgen des Wortlauts:**
+    1. Art. 38 Abs. 3 gilt ausdrücklich nur für *Marktteilnehmer* (einschl. Kleinst- bzw.
+       Kleinprimärerzeuger als Unterkategorie nach Art. 2 Nr. 15a), und *nicht* für Erzeugnisse im
+       Anhang der VO (EU) Nr. 995/2010. Nachgelagerte KMU-Marktteilnehmer und KMU-Händler erhalten
+       den Aufschub bis `30. Juni 2027` nicht, sondern unterliegen Art. 5 bereits ab `30. Dezember 2026`.
+    2. Die Einbeziehung von `.natuerlichePerson` gilt fassungsscharf erst ab `VO (EU) 2025/2650`
+       (`groesseBerechtigtFuerAufschubArt38Abs3`). -/
 def massgeblicherGeltungsbeginnArt38 (f : EudrFassung) (rolle : AkteursRolle)
     (groesseAmStichtag : Unternehmensgroesse) (niedergelassenAmStichtag : Bool)
     (imAnhangVO995_2010 : Bool) (anhangI : AnhangIStatus) : DatumZahl :=
@@ -773,12 +894,63 @@ def massgeblicherGeltungsbeginnArt38 (f : EudrFassung) (rolle : AkteursRolle)
       | .marktteilnehmer | .kleinstOderKleinPrimaererzeuger => true
       | .nachgelagerterMarktteilnehmer | .haendler => false
     if istMarktteilnehmerImSinneArt38Abs3 &&
-       istKleinstOderKleinOderNatuerlich groesseAmStichtag &&
+       groesseBerechtigtFuerAufschubArt38Abs3 f groesseAmStichtag &&
        niedergelassenAmStichtag &&
        !imAnhangVO995_2010 then
       geltungsbeginnKlein f
     else
       geltungsbeginnAllgemein f
+
+/-- Zeitlicher Bezug der Kenntniserlangung über eine (drohende) Nichtkonformität bei Ausfuhr
+    (Kontrast zwischen Art. 5 Abs. 6 Satz 1 und Art. 4 Abs. 5 Satz 2 / Art. 5 Abs. 5 Satz 2). -/
+inductive KenntnisZeitpunktAusfuhr where
+  /-- Vor der Ausfuhr (Art. 5 Abs. 6 Satz 1: ausdrücklich Behörde des Ausfuhrmitgliedstaats). -/
+  | vorAusfuhr
+  /-- Nach der Ausfuhr (Art. 4 Abs. 5 Satz 2 & Art. 5 Abs. 5 Satz 2: Wortlaut „Behörde des
+      Mitgliedstaats, der das Erzeugerland ist“). -/
+  | nachAusfuhr
+deriving DecidableEq, Repr
+
+/-- Auslegungslesart zur Adressatenlücke in Art. 4 Abs. 5 Satz 2 & Art. 5 Abs. 5 Satz 2 bei
+    Wiederausfuhr von Drittlandsrohstoffen (Art. 2 Nr. 24 i. V. m. Art. 14 Abs. 1). -/
+inductive LesartAusfuhrMeldungAdressat where
+  /-- Strenger Normwortlaut: Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2 benennen ausschließlich die
+      zuständige Behörde des „Mitgliedstaats, der das Erzeugerland ist“ — bei Drittlandsrohstoffen
+      existiert nach Art. 2 Nr. 24 und Art. 14 Abs. 1 kein solcher Adressat. -/
+  | wortlautMitgliedstaatAlsErzeugerland
+  /-- Auffanglösung der Kommissions-FAQ (Abschnitt 3.6.2, parallel zum ausdrücklichen Wortlaut
+      des Art. 5 Abs. 6 Satz 1): zuständige Behörde des Ausfuhrmitgliedstaats. -/
+  | faqAuffangloesungAusfuhrmitgliedstaat
+deriving DecidableEq, Repr
+
+/-- Behördlicher Adressat für Nichtkonformitäts-Unterrichtungen bei Ausfuhr. -/
+inductive AusfuhrMeldungsAdressat where
+  | behoerdeErzeugerMitgliedstaat (ms : Mitgliedstaat)
+  | behoerdeAusfuhrMitgliedstaat (ms : Mitgliedstaat)
+  | keinZustaendigerAdressatImWortlaut
+deriving DecidableEq, Repr
+
+/-- Art. 4 Abs. 5 Satz 2, Art. 5 Abs. 5 Satz 2 & Art. 5 Abs. 6 Satz 1 i. V. m. Art. 2 Nr. 24 und
+    Art. 14 Abs. 1: Bestimmt die zu unterrichtende zuständige Behörde bei Ausfuhr.
+    Bei aus der Union wiederausgeführten Drittlandsrohstoffen (`erzeugerMitgliedstaat = none`,
+    z. B. brasilianischer Kaffee aus Deutschland) benennt Art. 5 Abs. 6 S. 1 für *vorab* bekannte
+    Nichtkonformität ausdrücklich die Behörde des Ausfuhrmitgliedstaats, während Art. 4 Abs. 5 S. 2
+    und Art. 5 Abs. 5 S. 2 für *nachträglich* bekannte Nichtkonformität nach dem Wortlaut ins Leere
+    laufen und erst über die FAQ-Auffanglösung (§ 3.6.2) auf den Ausfuhrmitgliedstaat verweisen. -/
+def adressatAusfuhrNichtkonformitaetsMeldung (lesart : LesartAusfuhrMeldungAdressat)
+    (zeitpunkt : KenntnisZeitpunktAusfuhr) (erzeugerMitgliedstaat : Option Mitgliedstaat)
+    (ausfuhrMitgliedstaat : Mitgliedstaat) : AusfuhrMeldungsAdressat :=
+  match zeitpunkt with
+  | .vorAusfuhr =>
+    .behoerdeAusfuhrMitgliedstaat ausfuhrMitgliedstaat
+  | .nachAusfuhr =>
+    match erzeugerMitgliedstaat with
+    | some ms => .behoerdeErzeugerMitgliedstaat ms
+    | none =>
+      match lesart with
+      | .wortlautMitgliedstaatAlsErzeugerland => .keinZustaendigerAdressatImWortlaut
+      | .faqAuffangloesungAusfuhrmitgliedstaat =>
+        .behoerdeAusfuhrMitgliedstaat ausfuhrMitgliedstaat
 
 /-! ## 4. Entwaldungsfreiheit (Art. 2 Nr. 13) und Inverkehrbringensverbot (Art. 3) -/
 
@@ -811,8 +983,8 @@ structure VerbotArt3Lage where
       gültige FLEGT-Genehmigung vor? Begründet gesetzliche Konformitätsfiktion für Art. 3 Buchst. b! -/
   gueltigeFlegtGenehmigung : Bool
   /-- Art. 3 Buchst. c: Liegt eine Sorgfaltserklärung (Art. 4 Abs. 2) oder eine vereinfachte
-      Erklärung / zugewiesene Identifikationsnummer (Art. 4a) vor? -/
-  erklaerungVorhanden : Bool
+      Erklärung / zugewiesene Identifikationsnummer (Art. 4a) vor? (`none` → ehrlich `.offen`). -/
+  erklaerungVorhanden : Option Bool
 deriving DecidableEq, Repr
 
 /-- Art. 3 Buchst. a–c i. V. m. Art. 10 Abs. 3: Darf das relevante Erzeugnis in Verkehr gebracht,
@@ -822,27 +994,28 @@ def inverkehrbringenZulaessigArt3 (v : VerbotArt3Lage) : Ergebnis :=
   let b :=
     if v.entwaldungsfreiheit.rohstoff == .holz && v.gueltigeFlegtGenehmigung then .ja
     else optionBoolZuErgebnis v.rechtskonformErzeugerland
-  let c := boolZuErgebnis v.erklaerungVorhanden
+  let c := optionBoolZuErgebnis v.erklaerungVorhanden
   ergebnisUnd a (ergebnisUnd b c)
 
 /-! ## 5. Sorgfaltspflicht, 4-ha-Polygonschwelle und vereinfachte Sorgfaltspflicht (Art. 4a–13) -/
 
 /-- Sachverhalt zur Geolokalisierungs-Prüfung nach Art. 2 Nr. 28, Art. 4a Abs. 5 und Art. 9 Abs. 1
-    Buchst. d. -/
+    Buchst. d. Unbekannte Standortbefunde (`none`) führen ehrlich zu `.offen`. -/
 structure GeolokalisierungLage where
   rohstoff : RelevanterRohstoff
   rolle : AkteursRolle
-  /-- Fläche des betreffenden Grundstücks in Quadratmetern (`4 ha = 40 000 m²`). -/
-  grundstueckFlaecheQm : Nat
+  /-- Fläche des betreffenden Grundstücks in Quadratmetern (`4 ha = 40 000 m²`; `none`, wenn
+      Grundstücksfläche ungeklärt ist). -/
+  grundstueckFlaecheQm : Option Nat
   /-- Anzahl der übermittelten Dezimalstellen der Breiten- und Längenkoordinaten (mind. `6`). -/
   dezimalstellen : Nat
-  /-- Mindestens ein Breiten- und ein Längengradwert angegeben? -/
-  punktKoordinateAngegeben : Bool
-  /-- Vollständiger Grundstücksumriss als Polygon angegeben? -/
-  polygonAngegeben : Bool
+  /-- Mindestens ein Breiten- und ein Längengradwert angegeben? (`none` → ungeklärter Befund). -/
+  punktKoordinateAngegeben : Option Bool
+  /-- Vollständiger Grundstücksumriss als Polygon angegeben? (`none` → ungeklärter Befund). -/
+  polygonAngegeben : Option Bool
   /-- Postanschrift aller Grundstücke bzw. des Betriebs angegeben (Alternative nach Art. 4a Abs. 5
-      für Kleinst- oder Kleinprimärerzeuger)? -/
-  postanschriftAngegeben : Bool
+      für Kleinst- oder Kleinprimärerzeuger; `none` → ungeklärter Befund)? -/
+  postanschriftAngegeben : Option Bool
 deriving DecidableEq, Repr
 
 /-- Art. 2 Nr. 28: Ist für dieses Grundstück zwingend ein Polygon (statt bloßer Punktkoordinate)
@@ -853,14 +1026,29 @@ def polygonErforderlichArt2Nr28 (rohstoff : RelevanterRohstoff) (grundstueckFlae
   rohstoff != .rinder && grundstueckFlaecheQm > polygonSchwelleQm
 
 /-- Art. 2 Nr. 28, Art. 4a Abs. 5 & Art. 9 Abs. 1 Buchst. d: Genügt die Standortangabe den
-    gesetzlichen Anforderungen? -/
+    gesetzlichen Anforderungen? Vollständig Kleene-monoton gegenüber unbekannten (`none`)
+    Standort- oder Flächenbefunden. -/
 def geolokalisierungKonform (g : GeolokalisierungLage) : Ergebnis :=
-  if g.rolle == .kleinstOderKleinPrimaererzeuger && g.postanschriftAngegeben then .ja
-  else if !g.punktKoordinateAngegeben || g.dezimalstellen < mindestDezimalstellenKoordinaten then
-    .nein
-  else if polygonErforderlichArt2Nr28 g.rohstoff g.grundstueckFlaecheQm && !g.polygonAngegeben then
-    .nein
-  else .ja
+  let postanschriftOk : Ergebnis :=
+    if g.rolle == .kleinstOderKleinPrimaererzeuger then
+      optionBoolZuErgebnis g.postanschriftAngegeben
+    else .nein
+  let punktOk : Ergebnis := optionBoolZuErgebnis g.punktKoordinateAngegeben
+  let dezimalOk : Ergebnis := boolZuErgebnis (g.dezimalstellen ≥ mindestDezimalstellenKoordinaten)
+  let polygonOk : Ergebnis :=
+    if g.rohstoff == .rinder then .ja
+    else
+      match g.grundstueckFlaecheQm with
+      | some flaeche =>
+        if polygonErforderlichArt2Nr28 g.rohstoff flaeche then
+          optionBoolZuErgebnis g.polygonAngegeben
+        else .ja
+      | none =>
+        match g.polygonAngegeben with
+        | some true => .ja
+        | _ => .offen
+  let koordOk := ergebnisUnd punktOk (ergebnisUnd dezimalOk polygonOk)
+  ergebnisOder postanschriftOk koordOk
 
 /-- Länder-Risikoeinstufung nach Art. 29 (hier bereits für Art. 13 & Art. 2 Nr. 15a definiert). -/
 inductive RisikoKategorieLand where
@@ -887,8 +1075,8 @@ deriving DecidableEq, Repr
 
 /-- Art. 13 Abs. 1–2 i. V. m. Art. 25 Abs. 2 Buchst. f: Darf der Marktteilnehmer von den Pflichten
     der Art. 10 und 11 (Risikobewertung und -minderung) absehen?
-    Hinweis: Art. 9 (Informationssammlung einschl. Geolokalisierung) bleibt auch bei Art. 13
-    vollständig anwendbar! -/
+    Hinweis: Art. 9 (Informationssammlung einschl. Geolokalisierung) und Art. 12 Abs. 3
+    (öffentliche Berichtspflicht für Nicht-KMU) bleiben auch bei Art. 13 vollständig anwendbar! -/
 def vereinfachteSorgfaltZulaessigArt13 (v : VereinfachteSorgfaltLageArt13) : Ergebnis :=
   if v.anwendungArt13Untersagt || !v.alleRohstoffeAusGeringRisikoLand then .nein
   else
@@ -896,91 +1084,209 @@ def vereinfachteSorgfaltZulaessigArt13 (v : VereinfachteSorgfaltLageArt13) : Erg
       (optionBoolNichtZuErgebnis v.gegeninformationenOderBedenkenArt31)
       (optionBoolZuErgebnis v.umgehungsUndVermischungsrisikoVernachlaessigbar)
 
+/-- Übergangsware-Status bei direktem Bezug von einem Marktteilnehmer (Kommissionsleitlinien
+    `52026XC03896` Abschnitt 3 / Kommissions-FAQ Abschnitt 9 zu Art. 38 Abs. 2–3 und Art. 5 Abs. 3
+    Buchst. a):
+    Trennt **reine Übergangsware** (vollständig vor dem maßgeblichen Geltungsbeginn des
+    vorgelagerten Marktteilnehmers erstmals auf dem Unionsmarkt in Verkehr gebracht, mit
+    überprüfbarem Nachweis des früheren Inverkehrbringens) scharf von regulärer Ware und
+    **Mischchargen**! -/
+inductive UebergangswareStatus where
+  /-- Reguläre Ware (erstmals ab dem maßgeblichen Geltungsbeginn des vorgelagerten
+      Marktteilnehmers in Verkehr gebracht): Referenz- bzw. Identifikationsnummer nach Art. 5
+      Abs. 3 Buchst. a erforderlich. -/
+  | keineUebergangsware
+  /-- Ausschließlich Übergangsware: erstmals am `erstmaligesInverkehrbringenDatum` vor dem
+      `geltungsbeginnVorgelagerterMarktteilnehmer` (z. B. `20270615 < 20270630` bei einem kleinen
+      Kakaoerzeuger) auf dem Unionsmarkt in Verkehr gebracht; ein überprüfbarer Nachweis des
+      früheren Inverkehrbringens genügt anstelle einer noch nicht existierenden Referenznummer. -/
+  | reineUebergangsware (erstmaligesInverkehrbringenDatum : DatumZahl)
+      (geltungsbeginnVorgelagerterMarktteilnehmer : DatumZahl)
+      (nachweisFrueheresInverkehrbringenUeberpruefbar : Option Bool)
+  /-- Mischcharge aus Übergangsware und regulärer Ware ohne vollständige Trennung: eine fehlende
+      Referenznummer wird *nicht* durch den Übergangswaren-Nachweis geheilt. -/
+  | mischChargeMitRegulaererWare
+deriving DecidableEq, Repr
+
+/-- Art. 5 Abs. 3 Buchst. a i. V. m. Kommissionsleitlinien `52026XC03896` Abschnitt 3 / FAQ
+    Abschnitt 9: Prüft die Referenznummern-Pflicht bei direktem Bezug von einem Marktteilnehmer
+    einschließlich der Ausnahme für nachgewiesene reine Übergangsware (Kleene-monoton!). -/
+def referenzAnforderungErfuelltArt5Abs3 (lieferantIstMarktteilnehmer : Bool)
+    (referenznummernErfasst : Option Bool) (uebergangsware : UebergangswareStatus) : Ergebnis :=
+  if !lieferantIstMarktteilnehmer then .ja
+  else
+    let refOk := optionBoolZuErgebnis referenznummernErfasst
+    let uebergangOk : Ergebnis :=
+      match uebergangsware with
+      | .reineUebergangsware erstDatum vorgelagerterBeginn nachweis =>
+        if erstDatum < vorgelagerterBeginn then optionBoolZuErgebnis nachweis else .nein
+      | .keineUebergangsware | .mischChargeMitRegulaererWare => .nein
+    ergebnisOder refOk uebergangOk
+
 /-- Sachverhalt zur Erfüllung der akteursspezifischen Pflichten nach Art. 4, 4a, 5, 6, 8–13. -/
 structure AkteursPflichtenLage where
   rolle : AkteursRolle
   groesse : Unternehmensgroesse
   /-- Art. 4 Abs. 2 / Art. 4a Abs. 2 & 4: Sorgfaltserklärung übermittelt (Marktteilnehmer) bzw.
       Identifikationsnummer nach vereinfachter Erklärung oder Datenbank-Übernahme zugewiesen
-      (Kleinst- bzw. Kleinprimärerzeuger). -/
-  erklaerungOderIdZugewiesen : Bool
+      (Kleinst- bzw. Kleinprimärerzeuger; `none` → ungeklärt). -/
+  erklaerungOderIdZugewiesen : Option Bool
   /-- Art. 9: Vollständige Informationssammlung (inkl. Geolokalisierung / Postanschrift) erfüllt. -/
   art9InformationenErfuellt : Ergebnis
-  /-- Art. 13: Ergebnis der Prüfung vereinfachter Sorgfaltspflicht. -/
+  /-- Art. 13: Ergebnis der Prüfung vereinfachter Sorgfaltspflicht (befreit nur von Art. 10 und
+      Art. 11, *nicht* von Art. 12 Abs. 3!). -/
   art13Befreiung : Ergebnis
-  /-- Art. 10–11: Risikobewertung (und ggf. Risikominderung) ergibt kein oder nur vernachlässigbares
-      Risiko. -/
+  /-- Art. 10–11 Abs. 1: Risikobewertung (und ggf. Risikominderung) ergibt kein oder nur
+      vernachlässigbares Risiko. -/
   risikoVernachlaessigbarNachArt10_11 : Option Bool
-  /-- Art. 11 Abs. 2 & Art. 12 Abs. 3 (nur Nicht-KMU-Marktteilnehmer): Compliance-Beauftragter,
-      unabhängige Prüfstelle und jährlicher öffentlicher Bericht vorhanden. -/
-  nichtKmuComplianceUndBericht : Option Bool
+  /-- Art. 11 Abs. 2 Buchst. a–b (nur Nicht-KMU-Marktteilnehmer einschl. Nicht-KMU mit
+      Spartennachweis nach Art. 2 Nr. 15a; entfällt bei wirksamer Art.-13-Befreiung!):
+      Compliance-Beauftragter auf Führungsebene und unabhängige Prüfstelle vorhanden. -/
+  art11Abs2NichtKmuKontrollenUndPruefstelle : Option Bool
+  /-- Art. 12 Abs. 3 (nur Nicht-KMU-Marktteilnehmer einschl. Nicht-KMU mit Spartennachweis nach
+      Art. 2 Nr. 15a; gilt auch bei Art.-4a- und Art.-13-Befreiung fort!): jährliche öffentliche
+      Berichterstattung über die Sorgfaltspflichtregelung erfüllt. -/
+  art12Abs3NichtKmuOeffentlicherBericht : Option Bool
   /-- Art. 5 Abs. 2 (nur nachgelagerte Nicht-KMU-Marktteilnehmer und Nicht-KMU-Händler):
       Registrierung im Informationssystem nach Art. 33 erfolgt. -/
-  imInformationssystemRegistriert : Bool
+  imInformationssystemRegistriert : Option Bool
   /-- Art. 5 Abs. 3 (nachgelagerte Marktteilnehmer & Händler): Lieferanten- bzw. Abnehmerdaten
-      gesammelt (Referenznummern/IDs nur bei direktem Marktteilnehmer-Lieferanten!). -/
-  art5LieferkettenDatenGesammelt : Bool
+      gesammelt. -/
+  art5LieferkettenDatenGesammelt : Option Bool
   /-- Art. 5 Abs. 3 Buchst. a: Ist der direkte Lieferant ein Marktteilnehmer (Art. 2 Nr. 15)? -/
   lieferantIstMarktteilnehmer : Bool
   /-- Art. 5 Abs. 3 Buchst. a: Wurden die Referenznummern/IDs vom direkten Marktteilnehmer-
       Lieferanten erfasst? -/
-  referenznummernErfasst : Bool
-  /-- Art. 5 Abs. 6 (nur Nicht-KMU nachgelagerte Marktteilnehmer/Händler): Liegen vor
+  referenznummernErfasst : Option Bool
+  /-- Übergangsware-Status bei fehlender Referenznummer im Direktbezug vom Marktteilnehmer
+      (Kommissionsleitlinien Abschnitt 3 / FAQ Abschnitt 9). -/
+  uebergangsware : UebergangswareStatus := .keineUebergangsware
+  /-- Art. 5 Abs. 6 Satz 1 (nur Nicht-KMU nachgelagerte Marktteilnehmer/Händler): Vor dem
+      Inverkehrbringen, der Bereitstellung oder Ausfuhr einschlägige Informationen über eine
+      Nichtkonformität erhalten oder davon in Kenntnis gesetzt (unabhängig davon, ob bereits
+      „begründete Bedenken“ vorliegen!)? -/
+  einschlaegigeInfoUeberNichtkonformitaetVorHandel : Option Bool
+  /-- Art. 5 Abs. 6 Satz 1: Unverzügliche Unterrichtung der zuständigen Behörden der Ziel- bzw.
+      Ausfuhrmitgliedstaaten erfolgt? -/
+  behoerdenUnterrichtungNachArt5Abs6Erfolgt : Option Bool
+  /-- Art. 5 Abs. 6 Satz 2–3 (nur Nicht-KMU nachgelagerte Marktteilnehmer/Händler): Liegen vor
       Inverkehrbringen begründete Bedenken vor? -/
-  begruendeteBedenkenVorHandel : Bool
+  begruendeteBedenkenVorHandel : Option Bool
   /-- Art. 5 Abs. 6 Satz 2–3: Ergibt die daraufhin durchgeführte Überprüfung kein/vernachlässigbares
       Risiko? -/
   ueberpruefungNachArt5Abs6Positiv : Option Bool
 deriving DecidableEq, Repr
 
 /-- Art. 4, 4a, 5, 8–13: Erfüllt der Akteur seine spezifischen Vorab-Pflichten vor dem
-    Inverkehrbringen, der Bereitstellung auf dem Markt oder der Ausfuhr? -/
+    Inverkehrbringen, der Bereitstellung auf dem Markt oder der Ausfuhr?
+    * Für `.marktteilnehmer` und `.kleinstOderKleinPrimaererzeuger` (einschl. Nicht-KMU mit
+      Spartennachweis nach Art. 2 Nr. 15a): Art. 4a befreit nicht von Art. 11 Abs. 2 und
+      Art. 12 Abs. 3; Art. 13 befreit von **Art. 10 und Art. 11** (einschl. Art. 11 Abs. 2),
+      lässt aber **Art. 12 Abs. 3** für Nicht-KMU unberührt!
+    * Für `.nachgelagerterMarktteilnehmer` und `.haendler`: prüft Lieferkettendaten (Art. 5 Abs. 3),
+      Referenznummern oder überprüfbare reine Übergangsware (nicht Mischchargen!) sowie für
+      Nicht-KMU Registrierung (Abs. 2), Vorab-Behördenunterrichtung (Abs. 6 Satz 1) und
+      Bedenken-Überprüfung (Abs. 6 Satz 2–3). -/
 def akteursPflichtenErfuellt (a : AkteursPflichtenLage) : Ergebnis :=
   match a.rolle with
-  | .marktteilnehmer =>
-    if !a.erklaerungOderIdZugewiesen then .nein
-    else
-      let art10_11Ok : Ergebnis :=
-        match a.art13Befreiung with
-        | .ja => .ja
-        | .nein => optionBoolZuErgebnis a.risikoVernachlaessigbarNachArt10_11
-        | .offen =>
-          match a.risikoVernachlaessigbarNachArt10_11 with
-          | some true => .ja
-          | _ => .offen
-      let nichtKmuOk : Ergebnis :=
-        if istKMUOderNatuerlichePerson a.groesse then .ja
-        else optionBoolZuErgebnis a.nichtKmuComplianceUndBericht
-      ergebnisUnd a.art9InformationenErfuellt (ergebnisUnd art10_11Ok nichtKmuOk)
-  | .kleinstOderKleinPrimaererzeuger =>
-    -- Art. 4a Abs. 1, 2, 4: Keine Einzelerklärung nach Art. 4 Abs. 2, aber zugewiesene ID zwingend;
-    -- Art. 9 (mit Postanschrift-Option) und materielles Risiko nach Anhang III Nr. 4 bleiben maßgeblich.
-    if !a.erklaerungOderIdZugewiesen then .nein
-    else
-      let art10_11Ok : Ergebnis :=
-        match a.art13Befreiung with
-        | .ja => .ja
-        | .nein => optionBoolZuErgebnis a.risikoVernachlaessigbarNachArt10_11
-        | .offen =>
-          match a.risikoVernachlaessigbarNachArt10_11 with
-          | some true => .ja
-          | _ => .offen
-      ergebnisUnd a.art9InformationenErfuellt art10_11Ok
+  | .marktteilnehmer | .kleinstOderKleinPrimaererzeuger =>
+    let erklOk := optionBoolZuErgebnis a.erklaerungOderIdZugewiesen
+    let art10_11Risiko := optionBoolZuErgebnis a.risikoVernachlaessigbarNachArt10_11
+    let art11Abs2Ok : Ergebnis :=
+      if istKMUOderNatuerlichePerson a.groesse then .ja
+      else optionBoolZuErgebnis a.art11Abs2NichtKmuKontrollenUndPruefstelle
+    let volleArt10_11Ok := ergebnisUnd art10_11Risiko art11Abs2Ok
+    -- Art. 13 Abs. 1 befreit von Art. 10 UND Art. 11 (einschl. Art. 11 Abs. 2):
+    let art10_11MitArt13Ok := ergebnisOder a.art13Befreiung volleArt10_11Ok
+    -- Art. 12 Abs. 3 gilt für Nicht-KMU unabhängig von Art. 4a und Art. 13 fort:
+    let art12Abs3Ok : Ergebnis :=
+      if istKMUOderNatuerlichePerson a.groesse then .ja
+      else optionBoolZuErgebnis a.art12Abs3NichtKmuOeffentlicherBericht
+    ergebnisUnd erklOk
+      (ergebnisUnd a.art9InformationenErfuellt (ergebnisUnd art10_11MitArt13Ok art12Abs3Ok))
   | .nachgelagerterMarktteilnehmer | .haendler =>
-    if !a.art5LieferkettenDatenGesammelt then .nein
-    else if a.lieferantIstMarktteilnehmer && !a.referenznummernErfasst then .nein
-    else if !istKMUOderNatuerlichePerson a.groesse then
-      if !a.imInformationssystemRegistriert then .nein
-      else if a.begruendeteBedenkenVorHandel then
-        optionBoolZuErgebnis a.ueberpruefungNachArt5Abs6Positiv
-      else .ja
-    else .ja
+    let datenOk := optionBoolZuErgebnis a.art5LieferkettenDatenGesammelt
+    let refOk :=
+      referenzAnforderungErfuelltArt5Abs3 a.lieferantIstMarktteilnehmer
+        a.referenznummernErfasst a.uebergangsware
+    let nichtKmuArt5Ok : Ergebnis :=
+      if istKMUOderNatuerlichePerson a.groesse then .ja
+      else
+        let regOk := optionBoolZuErgebnis a.imInformationssystemRegistriert
+        -- Art. 5 Abs. 6 Satz 1: unverzügliche Behördenunterrichtung bei einschlägigen
+        -- Nichtkonformitäts-Informationen vor Handel (auch ohne begründete Bedenken!):
+        let art5Abs6Satz1Ok :=
+          ergebnisOder
+            (optionBoolNichtZuErgebnis a.einschlaegigeInfoUeberNichtkonformitaetVorHandel)
+            (optionBoolZuErgebnis a.behoerdenUnterrichtungNachArt5Abs6Erfolgt)
+        -- Art. 5 Abs. 6 Satz 2–3: Überprüfung bei begründeten Bedenken:
+        let art5Abs6Satz2_3Ok :=
+          ergebnisOder
+            (optionBoolNichtZuErgebnis a.begruendeteBedenkenVorHandel)
+            (optionBoolZuErgebnis a.ueberpruefungNachArt5Abs6Positiv)
+        ergebnisUnd regOk (ergebnisUnd art5Abs6Satz1Ok art5Abs6Satz2_3Ok)
+    ergebnisUnd datenOk (ergebnisUnd refOk nichtKmuArt5Ok)
 
-/-- Art. 6 Abs. 1 & Abs. 3: Auch bei Beauftragung eines Bevollmächtigten (einschließlich des
-    nächsten nachgelagerten Akteurs durch Kleinstunternehmen/natürliche Personen) bleibt die
-    rechtliche Verantwortung für die Art.-3-Konformität stets beim Marktteilnehmer. -/
-def verantwortungBleibtBeiMarktteilnehmerArt6 (_bevollmaechtigterBeauftragt : Bool) : Bool :=
-  true
+/-- Sachverhalt zur Bevollmächtigung nach Art. 6 Abs. 1–3. -/
+structure BevollmaechtigungLageArt6 where
+  /-- Rolle des Auftraggebers (Art. 6 gilt nur für Marktteilnehmer bzw. Primärerzeuger). -/
+  auftraggeberRolle : AkteursRolle
+  /-- Unternehmensgröße des Auftraggebers (für die Sonderregel Art. 6 Abs. 3). -/
+  auftraggeberGroesse : Unternehmensgroesse
+  /-- Liegt eine wirksame Beauftragung (Vollmacht) zur Übermittlung der Sorgfalts- bzw.
+      vereinfachten Erklärung vor (Art. 6 Abs. 1)? -/
+  vollmachtErteilt : Option Bool
+  /-- Hat eine zuständige Behörde die Vollmachtskopie angefordert (Art. 6 Abs. 2)? -/
+  vollmachtKopieAngefordert : Bool
+  /-- Wurde die Vollmachtskopie in einer Amtssprache der Union sowie der Sprache des
+      Bearbeitungs-Mitgliedstaats (oder ersatzweise Englisch) vorgelegt (Art. 6 Abs. 2)? -/
+  vollmachtKopieSprachkonformVorgelegt : Option Bool
+  /-- Nutzt der Auftraggeber die Sonderbevollmächtigung des nächsten nachgelagerten Akteurs nach
+      Art. 6 Abs. 3? -/
+  beauftragungNaechsterNachgelagerterArt6Abs3 : Bool
+  /-- Unternehmensgröße des nach Art. 6 Abs. 3 beauftragten nächsten nachgelagerten Marktteilnehmers
+      oder Händlers (darf ausdrücklich *keine* natürliche Person und *kein* Kleinstunternehmen sein!). -/
+  naechsterNachgelagerterGroesse : Unternehmensgroesse := .kleinesUnternehmen
+  /-- Hat der nach Art. 6 Abs. 3 beauftragte nächste nachgelagerte Akteur die Erklärung vor seinem
+      Handel im Namen des Marktteilnehmers übermittelt (Art. 6 Abs. 3 Satz 2)? -/
+  erklaerungDurchNaechstenNachgelagertenUebermittelt : Option Bool := some true
+deriving DecidableEq, Repr
+
+/-- Ergebnis der Bevollmächtigungsprüfung nach Art. 6 Abs. 1–3.
+    Hinweis zum Vertrag: `verantwortungArt3BleibtBeiMarktteilnehmer` ist kraft gesetzlicher
+    Nicht-Delegierbarkeit (Art. 6 Abs. 1 Satz 2, Abs. 3 Satz 3) stets `true`; die materiellen
+    Voraussetzungen einer wirksamen Bevollmächtigung prüft `bevollmaechtigungKonform`. -/
+structure BevollmaechtigungErgebnisArt6 where
+  bevollmaechtigungKonform : Ergebnis
+  verantwortungArt3BleibtBeiMarktteilnehmer : Bool := true
+deriving DecidableEq, Repr
+
+/-- Art. 6 Abs. 1–3: Prüft die tatbestandlichen Voraussetzungen einer Bevollmächtigung zur
+    Erklärungsübermittlung (Rolle, Vollmacht, Sprachkopie nach Abs. 2 sowie Größen- und
+    Vorab-Übermittlungsregeln des Abs. 3) bei gesetzlich fortbestehender Art.-3-Verantwortung
+    des Marktteilnehmers. -/
+def pruefeBevollmaechtigungArt6 (b : BevollmaechtigungLageArt6) : BevollmaechtigungErgebnisArt6 :=
+  let istMarktteilnehmer : Bool :=
+    match b.auftraggeberRolle with
+    | .marktteilnehmer | .kleinstOderKleinPrimaererzeuger => true
+    | .nachgelagerterMarktteilnehmer | .haendler => false
+  let istNatuerlichOderKleinst : Unternehmensgroesse → Bool
+    | .natuerlichePerson | .kleinstunternehmen => true
+    | .kleinesUnternehmen | .mittleresUnternehmen | .nichtKMU => false
+  let konform : Ergebnis :=
+    if !istMarktteilnehmer then .nein
+    else
+      let vollmachtOk := optionBoolZuErgebnis b.vollmachtErteilt
+      let kopieOk : Ergebnis :=
+        if !b.vollmachtKopieAngefordert then .ja
+        else optionBoolZuErgebnis b.vollmachtKopieSprachkonformVorgelegt
+      let abs3Ok : Ergebnis :=
+        if !b.beauftragungNaechsterNachgelagerterArt6Abs3 then .ja
+        else if !istNatuerlichOderKleinst b.auftraggeberGroesse then .nein
+        else if istNatuerlichOderKleinst b.naechsterNachgelagerterGroesse then .nein
+        else optionBoolZuErgebnis b.erklaerungDurchNaechstenNachgelagertenUebermittelt
+      ergebnisUnd vollmachtOk (ergebnisUnd kopieOk abs3Ok)
+  { bevollmaechtigungKonform := konform, verantwortungArt3BleibtBeiMarktteilnehmer := true }
 
 /-- Art. 4 Abs. 3, Art. 5 Abs. 4, Art. 9 Abs. 1, Art. 12 Abs. 5: Ist die 5-Jahres-
     Aufbewahrungspflicht eingehalten? -/
@@ -1003,24 +1309,29 @@ theorem polygon_rinder_ausnahme :
     polygonErforderlichArt2Nr28 .rinder 500000 = false := rfl
 
 /-- Art. 2 Nr. 28 Dezimalstellen-Cliff: `5` Dezimalstellen genügen nicht (`.nein`),
-    `6` Dezimalstellen genügen (`.ja`). -/
+    `6` Dezimalstellen genügen (`.ja`); unbekannter Standortbefund ergibt ehrlich `.offen`. -/
 theorem geolokalisierung_dezimalstellen_cliff :
     geolokalisierungKonform
-      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := 40000,
-        dezimalstellen := 5, punktKoordinateAngegeben := true, polygonAngegeben := false,
-        postanschriftAngegeben := false } = .nein ∧
+      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := some 40000,
+        dezimalstellen := 5, punktKoordinateAngegeben := some true, polygonAngegeben := some false,
+        postanschriftAngegeben := some false } = .nein ∧
     geolokalisierungKonform
-      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := 40000,
-        dezimalstellen := 6, punktKoordinateAngegeben := true, polygonAngegeben := false,
-        postanschriftAngegeben := false } = .ja := ⟨rfl, rfl⟩
+      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := some 40000,
+        dezimalstellen := 6, punktKoordinateAngegeben := some true, polygonAngegeben := some false,
+        postanschriftAngegeben := some false } = .ja ∧
+    geolokalisierungKonform
+      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := none,
+        dezimalstellen := 6, punktKoordinateAngegeben := some true, polygonAngegeben := some false,
+        postanschriftAngegeben := some false } = .offen := ⟨rfl, rfl, rfl⟩
 
 /-- Art. 4a Abs. 5: Kleinst- oder Kleinprimärerzeuger dürfen selbst bei > 4 ha die Geolokalisierung
     durch die Postanschrift ersetzen. -/
 theorem primaererzeuger_postanschrift_ersetzt_polygon :
     geolokalisierungKonform
       { rohstoff := .holz, rolle := .kleinstOderKleinPrimaererzeuger,
-        grundstueckFlaecheQm := 80000, dezimalstellen := 0, punktKoordinateAngegeben := false,
-        polygonAngegeben := false, postanschriftAngegeben := true } = .ja := rfl
+        grundstueckFlaecheQm := some 80000, dezimalstellen := 0,
+        punktKoordinateAngegeben := some false, polygonAngegeben := some false,
+        postanschriftAngegeben := some true } = .ja := rfl
 
 /-- Art. 2 Nr. 13 Holz-Asymmetrie: Waldschädigung ohne Entwaldung sperrt Holz (`.nein`),
     aber nicht Kaffee (`.ja`). -/
@@ -1033,41 +1344,71 @@ theorem entwaldungsfrei_waldschaedigung_nur_holz :
         waldschaedigungNachStichtag := some true } = .ja := ⟨rfl, rfl⟩
 
 /-- Art. 10 Abs. 3: Eine gültige FLEGT-Genehmigung heilt eine offene Legalitätsprüfung nach
-    Art. 3 Buchst. b bei Holzerzeugnissen (`.ja`), aber nicht bei Rindern (`.offen`). -/
+    Art. 3 Buchst. b bei Holzerzeugnissen (`.ja`), aber nicht bei Rindern (`.offen`);
+    eine ungeklärte Erklärungslage nach Art. 3 Buchst. c ergibt ehrlich `.offen`. -/
 theorem flegt_fiktion_nur_holz :
     inverkehrbringenZulaessigArt3
       { entwaldungsfreiheit :=
           { rohstoff := .holz, flaecheEntwaldetNachStichtag := some false,
             waldschaedigungNachStichtag := some false },
         rechtskonformErzeugerland := none, gueltigeFlegtGenehmigung := true,
-        erklaerungVorhanden := true } = .ja ∧
+        erklaerungVorhanden := some true } = .ja ∧
     inverkehrbringenZulaessigArt3
       { entwaldungsfreiheit :=
           { rohstoff := .rinder, flaecheEntwaldetNachStichtag := some false,
             waldschaedigungNachStichtag := none },
         rechtskonformErzeugerland := none, gueltigeFlegtGenehmigung := true,
-        erklaerungVorhanden := true } = .offen := ⟨rfl, rfl⟩
+        erklaerungVorhanden := some true } = .offen ∧
+    inverkehrbringenZulaessigArt3
+      { entwaldungsfreiheit :=
+          { rohstoff := .holz, flaecheEntwaldetNachStichtag := some false,
+            waldschaedigungNachStichtag := some false },
+        rechtskonformErzeugerland := some true, gueltigeFlegtGenehmigung := false,
+        erklaerungVorhanden := none } = .offen := ⟨rfl, rfl, rfl⟩
 
 /-- **Stichtags-Doppelgeltung in Art. 37 Abs. 2 & Abs. 3 (DE/EN/FR identisch):**
     Am exakt einen Tag `31. Dezember 2029` (`20291231`) ordnet Art. 37 Abs. 2 für vor dem
-    `29. Juni 2023` erzeugtes Holz die Fortgeltung der `VO (EU) Nr. 995/2010` („bis zum 31. Dezember
-    2029“) an, während Art. 37 Abs. 3 für dasselbe Holz bereits die Einhaltung von `Art. 3 EUDR`
-    („ab dem 31. Dezember 2029“) vorschreibt. Dasselbe Muster bestand in `32023R1115` am
-    `31. 12. 2027` und in `32024R3234` am `31. 12. 2028`. -/
+    `29. Juni 2023` erzeugtes Holz bei erstmaligem Inverkehrbringen die Fortgeltung der
+    `VO (EU) Nr. 995/2010` („bis zum 31. Dezember 2029“) an, während Art. 37 Abs. 3 für dasselbe
+    Holz bereits die Einhaltung von `Art. 3 EUDR` („ab dem 31. Dezember 2029“) vorschreibt. -/
 theorem art37_doppelgeltung_stichtag_20291231 (f : EudrFassung) :
-    vo995_2010GiltFortArt37Abs2 f 20230628 (altholzUebergangsStichtag f) true = true ∧
-    eudrArt3GiltFuerAltholzArt37Abs3 f 20230628 (altholzUebergangsStichtag f) true = true := by
+    vo995_2010GiltFortArt37Abs2 f .erstmaligesInverkehrbringen 20230628
+      (altholzUebergangsStichtag f) true = true ∧
+    eudrArt3GiltFuerAltholzArt37Abs3 f .erstmaligesInverkehrbringen 20230628
+      (altholzUebergangsStichtag f) true = true := by
   cases f <;> decide
+
+/-- **Art. 37 Abs. 3 Geschäftsvorgangs-Differenzierung & Art.-3-Verknüpfung:**
+    Für vor dem `29. Juni 2023` erzeugtes EUTR-Holz ab `31. Dezember 2029` greift die Ausnahme von
+    Art. 1 Abs. 2 ausschließlich beim **erstmaligen Inverkehrbringen** (`.nurArt3NachArt37Abs3Altholz`,
+    abhängig von Art. 3), **nicht** bei bloßer Bereitstellung oder Ausfuhr (`.nichtErfasst`). -/
+theorem art37_abs3_altholz_nur_inverkehrbringen_und_art3 :
+    let basis (v : GeschaeftsvorgangEUDR) : ErzeugnisAnwendungsLage :=
+      { rohstoff := .holz, anhangI := .regulaerImAnhangI,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
+        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, geschaeftsvorgang := v,
+        erzeugungsDatum := 20230628, handelsDatum := 20300101, altHolzNachVO995_2010 := true }
+    erzeugnisAnwendungsUmfang (basis .erstmaligesInverkehrbringen) = .nurArt3NachArt37Abs3Altholz ∧
+    erzeugnisAnwendungsUmfang (basis .bereitstellungAufDemMarkt) = .nichtErfasst ∧
+    erzeugnisAnwendungsUmfang (basis .ausfuhr) = .nichtErfasst ∧
+    erzeugnisZulaessigNachAnwendungUndArt3 (basis .erstmaligesInverkehrbringen) .nein = .nein ∧
+    erzeugnisZulaessigNachAnwendungUndArt3 (basis .erstmaligesInverkehrbringen) .ja = .ja :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **DE vs. EN/FR-Sprachdivergenz in Art. 2 Nr. 15b (auch nach Berichtigung `32025R2650R(01)`):**
     Bei teilweiser Abdeckung der relevanten Vorprodukte verneinen EN/FR („all of which“ / „faisant
     tous l’objet“) den Status als nachgelagerter Marktteilnehmer eindeutig (`.nein`), während der
-    deutsche Wortlaut ohne „allesamt“ unklar bleibt (`.offen`). -/
+    deutsche Wortlaut ohne „allesamt“ unklar bleibt (`.offen`); unbekannte Abdeckung ergibt stets
+    `.offen`. -/
 theorem art2_15b_sprachdivergenz_mischung :
     istNachgelagerterMarktteilnehmerArt2Nr15b .enFrAlleVorprodukteAbgedeckt true
       .teilweiseAbgedeckt = .nein ∧
     istNachgelagerterMarktteilnehmerArt2Nr15b .deWortlautUnklarBeiMischung true
-      .teilweiseAbgedeckt = .offen := ⟨rfl, rfl⟩
+      .teilweiseAbgedeckt = .offen ∧
+    istNachgelagerterMarktteilnehmerArt2Nr15b .enFrAlleVorprodukteAbgedeckt true
+      .unbekannt = .offen := ⟨rfl, rfl, rfl⟩
 
 /-- **Aufschub-Asymmetrie in Art. 38 Abs. 3 (i. d. F. `VO (EU) 2025/2650`):**
     Ein kleines Unternehmen (am `31. 12. 2024` niedergelassen, Nicht-EUTR-Erzeugnis) erhält als
@@ -1080,6 +1421,19 @@ theorem art38_abs3_aufschub_asymmetrie_klein :
       .kleinesUnternehmen true false .regulaerImAnhangI = 20261230 ∧
     massgeblicherGeltungsbeginnArt38 .nach2026_2102 .haendler .kleinesUnternehmen true
       false .regulaerImAnhangI = 20261230 := ⟨rfl, rfl, rfl⟩
+
+/-- **Art. 38 Abs. 3 Fassungsgrenze für natürliche Personen:**
+    In der Erstfassung (`32023R1115`) und nach `VO (EU) 2024/3234` galt der 6-Monats-Aufschub
+    ausschließlich für niedergelassene Kleinst- oder Kleinunternehmen — eine `.natuerlichePerson`
+    ohne diese Einordnung unterfiel dem allgemeinen Stichtag (`20241230` bzw. `20251230`); erst
+    `VO (EU) 2025/2650` bezog natürliche Personen unabhängig von der Rechtsform ein (`20270630`). -/
+theorem art38_abs3_natuerliche_person_erst_ab_2025_2650 :
+    massgeblicherGeltungsbeginnArt38 .erstfassung2023 .marktteilnehmer .natuerlichePerson true
+      false .regulaerImAnhangI = 20241230 ∧
+    massgeblicherGeltungsbeginnArt38 .nach2024_3234 .marktteilnehmer .natuerlichePerson true
+      false .regulaerImAnhangI = 20251230 ∧
+    massgeblicherGeltungsbeginnArt38 .nach2025_2650 .marktteilnehmer .natuerlichePerson true
+      false .regulaerImAnhangI = 20270630 := ⟨rfl, rfl, rfl⟩
 
 /-- Gestaffelte Geltungsaufschübe über alle vier Gesetzesfassungen (`2024` → `2025` → `2026` sowie
     `DelVO (EU) 2026/2102`-Neuzugänge `2027`). -/
@@ -1097,15 +1451,16 @@ theorem anhangI_2026_2102_stichtag_cliff :
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
-        verpackung := .keineVerpackung, erzeugungsDatum := 20270101,
-        handelsDatum := 20271229, altHolzNachVO995_2010 := false } = .nein ∧
+        verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
+        erzeugungsDatum := 20270101, handelsDatum := 20271229, altHolzNachVO995_2010 := false } = .nein ∧
     erzeugnisImAnwendungsbereich
       { rohstoff := .kaffee, anhangI := .neu2026_2102AbEnde2027,
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
-        verpackung := .keineVerpackung, erzeugungsDatum := 20270101,
-        handelsDatum := 20271230, altHolzNachVO995_2010 := false } = .ja := ⟨rfl, rfl⟩
+        verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
+        erzeugungsDatum := 20270101, handelsDatum := 20271230, altHolzNachVO995_2010 := false } = .ja :=
+  ⟨rfl, rfl⟩
 
 /-- Anhang I Abs. 2 Abfall-Gegenausnahme: Reines Altpapier (Lebenszyklus-Abfall) ist ausgenommen
     (`.nein`), Sägespäne als Nebenprodukt aus Frischholz (Nicht-Abfall-Prozess) hingegen erfasst
@@ -1116,15 +1471,16 @@ theorem anhangI_abfall_vs_nebenprodukt :
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
-        verpackung := .keineVerpackung, erzeugungsDatum := 20260101,
-        handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .nein ∧
+        verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
+        erzeugungsDatum := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .nein ∧
     erzeugnisImAnwendungsbereich
       { rohstoff := .holz, anhangI := .regulaerImAnhangI,
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
         nebenproduktAusNichtAbfall := true, sonstigePositionsAusnahme := false,
-        verpackung := .keineVerpackung, erzeugungsDatum := 20260101,
-        handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .ja := ⟨rfl, rfl⟩
+        verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
+        erzeugungsDatum := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .ja :=
+  ⟨rfl, rfl⟩
 
 /-- Art. 13 Abs. 2 Rückfallklausel: Begründete Bedenken nach Art. 31 sperren die vereinfachte
     Sorgfaltspflicht sofort (`.nein`), selbst bei Erzeugung in einem Land mit geringem Risiko. -/
@@ -1140,25 +1496,167 @@ theorem art13_rueckfall_bei_bedenken :
         gegeninformationenOderBedenkenArt31 := some false,
         anwendungArt13Untersagt := false } = .ja := ⟨rfl, rfl⟩
 
-/-- Art. 5 Abs. 3 Buchst. a (nach `VO (EU) 2025/2650`): Nur der *erste* nachgelagerte Akteur
-    (dessen Lieferant ein Marktteilnehmer ist) muss Referenznummern erfassen; der zweite
-    nachgelagerte Akteur (Lieferant ist nachgelagerter Marktteilnehmer) nicht. -/
-theorem art5_referenznummern_nur_erste_nachgelagerte_stufe :
-    akteursPflichtenErfuellt
-      { rolle := .nachgelagerterMarktteilnehmer, groesse := .kleinesUnternehmen,
-        erklaerungOderIdZugewiesen := false, art9InformationenErfuellt := .offen,
+/-- **Art. 5 Abs. 3 Buchst. a (nach `VO (EU) 2025/2650`) & Übergangsware vs. Mischcharge:**
+    1. Bei regulärer Ware muss nur der erste nachgelagerte Akteur (Lieferant = Marktteilnehmer)
+       Referenznummern erfassen (`.nein` vs. `.ja`).
+    2. Bei **reiner Übergangsware** eines kleinen Kakaoerzeugers (`20270615 < 20270630`) genügt im
+       Direktbezug ein überprüfbarer Nachweis des früheren Inverkehrbringens (`.ja`); ohne Nachweis
+       (`.nein`), bei offenem Nachweis (`.offen`) oder bei einer **Mischcharge** (`.nein`) fehlt
+       die Erfüllung. -/
+theorem art5_referenznummern_und_uebergangsware_vs_mischcharge :
+    let basis (liefMt : Bool) (ueb : UebergangswareStatus) : AkteursPflichtenLage :=
+      { rolle := .haendler, groesse := .kleinesUnternehmen,
+        erklaerungOderIdZugewiesen := none, art9InformationenErfuellt := .offen,
         art13Befreiung := .offen, risikoVernachlaessigbarNachArt10_11 := none,
-        nichtKmuComplianceUndBericht := none, imInformationssystemRegistriert := false,
-        art5LieferkettenDatenGesammelt := true, lieferantIstMarktteilnehmer := true,
-        referenznummernErfasst := false, begruendeteBedenkenVorHandel := false,
-        ueberpruefungNachArt5Abs6Positiv := none } = .nein ∧
-    akteursPflichtenErfuellt
-      { rolle := .nachgelagerterMarktteilnehmer, groesse := .kleinesUnternehmen,
-        erklaerungOderIdZugewiesen := false, art9InformationenErfuellt := .offen,
+        art11Abs2NichtKmuKontrollenUndPruefstelle := none,
+        art12Abs3NichtKmuOeffentlicherBericht := none,
+        imInformationssystemRegistriert := none,
+        art5LieferkettenDatenGesammelt := some true, lieferantIstMarktteilnehmer := liefMt,
+        referenznummernErfasst := some false, uebergangsware := ueb,
+        einschlaegigeInfoUeberNichtkonformitaetVorHandel := some false,
+        behoerdenUnterrichtungNachArt5Abs6Erfolgt := none,
+        begruendeteBedenkenVorHandel := some false,
+        ueberpruefungNachArt5Abs6Positiv := none }
+    akteursPflichtenErfuellt (basis true .keineUebergangsware) = .nein ∧
+    akteursPflichtenErfuellt (basis false .keineUebergangsware) = .ja ∧
+    akteursPflichtenErfuellt (basis true (.reineUebergangsware 20270615 20270630 (some true))) = .ja ∧
+    akteursPflichtenErfuellt (basis true (.reineUebergangsware 20270615 20270630 (some false))) = .nein ∧
+    akteursPflichtenErfuellt (basis true (.reineUebergangsware 20270615 20270630 none)) = .offen ∧
+    akteursPflichtenErfuellt (basis true .mischChargeMitRegulaererWare) = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Art. 4a & Art. 13 Trennung von Art. 10/11 und Art. 12 Abs. 3:**
+    1. Ein Nicht-KMU mit Spartennachweis (`.kleinstOderKleinPrimaererzeuger`, `groesse := .nichtKMU`)
+       bleibt ohne Art.-13-Befreiung an Art. 11 Abs. 2 (`.nein` bei fehlenden Kontrollen) und stets
+       an Art. 12 Abs. 3 gebunden (`.nein` bei fehlendem öffentlichem Bericht).
+    2. Umgekehrt befreit `art13Befreiung := .ja` ein Nicht-KMU wirksam von Art. 10 und Art. 11
+       (einschl. Art. 11 Abs. 2 → `.ja` trotz fehlender Art.-11-Kontrollen, wenn Art. 12 Abs. 3
+       erfüllt ist!), nicht aber von Art. 12 Abs. 3 (`.nein` bei fehlendem Bericht). -/
+theorem art4a_und_art13_trennung_art11_vs_art12 :
+    let fall (r : AkteursRolle) (art13 : Ergebnis) (a11 a12 : Option Bool) : AkteursPflichtenLage :=
+      { rolle := r, groesse := .nichtKMU,
+        erklaerungOderIdZugewiesen := some true, art9InformationenErfuellt := .ja,
+        art13Befreiung := art13, risikoVernachlaessigbarNachArt10_11 := some true,
+        art11Abs2NichtKmuKontrollenUndPruefstelle := a11,
+        art12Abs3NichtKmuOeffentlicherBericht := a12,
+        imInformationssystemRegistriert := none, art5LieferkettenDatenGesammelt := none,
+        lieferantIstMarktteilnehmer := false, referenznummernErfasst := none,
+        einschlaegigeInfoUeberNichtkonformitaetVorHandel := none,
+        behoerdenUnterrichtungNachArt5Abs6Erfolgt := none,
+        begruendeteBedenkenVorHandel := none, ueberpruefungNachArt5Abs6Positiv := none }
+    akteursPflichtenErfuellt (fall .kleinstOderKleinPrimaererzeuger .nein (some false) (some true)) = .nein ∧
+    akteursPflichtenErfuellt (fall .kleinstOderKleinPrimaererzeuger .ja (some false) (some false)) = .nein ∧
+    akteursPflichtenErfuellt (fall .marktteilnehmer .ja (some false) (some true)) = .ja ∧
+    akteursPflichtenErfuellt (fall .marktteilnehmer .ja (some false) (some false)) = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Art. 5 Abs. 6 Satz 1 eigenständige Vorab-Unterrichtungspflicht:**
+    Auch wenn noch keine „begründeten Bedenken“ vorliegen (`begruendeteBedenkenVorHandel := some false`),
+    sperrt das Unterlassen der unverzüglichen Behördenunterrichtung bei einschlägigen
+    Nichtkonformitäts-Informationen vor dem Handel die Pflichterfüllung (`.nein`, bei ungeklärter
+    Meldung `.offen`, erst nach erfolgter Unterrichtung `.ja`). -/
+theorem art5_abs6_vorab_behoerdenunterrichtung_unabhaengig_von_bedenken :
+    let fall (unterr : Option Bool) : AkteursPflichtenLage :=
+      { rolle := .nachgelagerterMarktteilnehmer, groesse := .nichtKMU,
+        erklaerungOderIdZugewiesen := none, art9InformationenErfuellt := .offen,
         art13Befreiung := .offen, risikoVernachlaessigbarNachArt10_11 := none,
-        nichtKmuComplianceUndBericht := none, imInformationssystemRegistriert := false,
-        art5LieferkettenDatenGesammelt := true, lieferantIstMarktteilnehmer := false,
-        referenznummernErfasst := false, begruendeteBedenkenVorHandel := false,
-        ueberpruefungNachArt5Abs6Positiv := none } = .ja := ⟨rfl, rfl⟩
+        art11Abs2NichtKmuKontrollenUndPruefstelle := none,
+        art12Abs3NichtKmuOeffentlicherBericht := none,
+        imInformationssystemRegistriert := some true,
+        art5LieferkettenDatenGesammelt := some true, lieferantIstMarktteilnehmer := false,
+        referenznummernErfasst := none,
+        einschlaegigeInfoUeberNichtkonformitaetVorHandel := some true,
+        behoerdenUnterrichtungNachArt5Abs6Erfolgt := unterr,
+        begruendeteBedenkenVorHandel := some false,
+        ueberpruefungNachArt5Abs6Positiv := none }
+    akteursPflichtenErfuellt (fall (some false)) = .nein ∧
+    akteursPflichtenErfuellt (fall none) = .offen ∧
+    akteursPflichtenErfuellt (fall (some true)) = .ja := ⟨rfl, rfl, rfl⟩
+
+/-- **Art. 6 Abs. 1–3 Bevollmächtigung:** Ein Kleinstunternehmen kann ein kleines (nicht-Kleinst-)
+    nachgelagertes Unternehmen beauftragen (`.ja`), nicht aber ein weiteres Kleinstunternehmen
+    (`.nein`); ein Nicht-KMU kann Art. 6 Abs. 3 nicht nutzen (`.nein`); die Art.-3-Verantwortung
+    bleibt stets beim Marktteilnehmer (`true`). -/
+theorem art6_bevollmaechtigung_voraussetzungen :
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := true,
+        vollmachtKopieSprachkonformVorgelegt := some true,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true,
+        naechsterNachgelagerterGroesse := .kleinesUnternehmen,
+        erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .ja ∧
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
+        vollmachtKopieSprachkonformVorgelegt := none,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true,
+        naechsterNachgelagerterGroesse := .kleinstunternehmen,
+        erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .nein ∧
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .nichtKMU,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
+        vollmachtKopieSprachkonformVorgelegt := none,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true,
+        naechsterNachgelagerterGroesse := .nichtKMU,
+        erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .nein :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **Adressatenlücke bei Wiederausfuhr von Drittlandsrohstoffen (Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2
+    vs. Art. 5 Abs. 6 S. 1):** Bei aus Deutschland (`.DE`) wiederausgeführtem brasilianischem Kaffee
+    (`erzeugerMitgliedstaat = none`) benennt Art. 5 Abs. 6 S. 1 für *vorab* bekannte Nichtkonformität
+    ausdrücklich `.DE`, während der Wortlaut der Art. 4 Abs. 5 S. 2 und Art. 5 Abs. 5 S. 2 für
+    *nachträglich* bekannte Nichtkonformität keinen zuständigen Mitgliedstaat bestimmt und erst die
+    Kommissions-FAQ (§ 3.6.2) auf den Ausfuhrmitgliedstaat `.DE` ausweicht. -/
+theorem art4_5_und_art5_5_wiederausfuhr_drittland_adressatenluecke :
+    adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
+      .vorAusfuhr none .DE = .behoerdeAusfuhrMitgliedstaat .DE ∧
+    adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
+      .nachAusfuhr none .DE = .keinZustaendigerAdressatImWortlaut ∧
+    adressatAusfuhrNichtkonformitaetsMeldung .faqAuffangloesungAusfuhrmitgliedstaat
+      .nachAusfuhr none .DE = .behoerdeAusfuhrMitgliedstaat .DE ∧
+    adressatAusfuhrNichtkonformitaetsMeldung .wortlautMitgliedstaatAlsErzeugerland
+      .nachAusfuhr (some .DE) .DE = .behoerdeErzeugerMitgliedstaat .DE :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Kleene-Monotonie von `inverkehrbringenZulaessigArt3` (Erklärungsstatus Art. 3 Buchst. c):**
+    Wird eine unbekannte Erklärungslage (`none`) geklärt (`some b`), bleibt das Ergebnis
+    informationsmonoton (`ergebnisInfoLe`). -/
+theorem inverkehrbringenZulaessigArt3_monoton_erklaerung
+    (e : EntwaldungsfreiheitLage) (r : Option Bool) (flegt : Bool) (b : Bool) :
+    ergebnisInfoLe
+      (inverkehrbringenZulaessigArt3
+        { entwaldungsfreiheit := e, rechtskonformErzeugerland := r,
+          gueltigeFlegtGenehmigung := flegt, erklaerungVorhanden := none })
+      (inverkehrbringenZulaessigArt3
+        { entwaldungsfreiheit := e, rechtskonformErzeugerland := r,
+          gueltigeFlegtGenehmigung := flegt, erklaerungVorhanden := some b }) := by
+  simp only [inverkehrbringenZulaessigArt3, optionBoolZuErgebnis]
+  apply ergebnisUnd_monoton (Or.inr rfl)
+  apply ergebnisUnd_monoton (Or.inr rfl)
+  exact Or.inl rfl
+
+/-- **Kleene-Monotonie von `vereinfachteSorgfaltZulaessigArt13`:**
+    Präzisierung offener Risiko- oder Bedenkenangaben (`none → some b`) verletzt niemals eine
+    bereits entschiedene `.ja`/`.nein`-Antwort. -/
+theorem vereinfachteSorgfaltArt13_monoton
+    (gering untersagt : Bool) (r1 r2 g1 g2 : Option Bool)
+    (hr : ergebnisInfoLe (optionBoolZuErgebnis r1) (optionBoolZuErgebnis r2))
+    (hg : ergebnisInfoLe (optionBoolNichtZuErgebnis g1) (optionBoolNichtZuErgebnis g2)) :
+    ergebnisInfoLe
+      (vereinfachteSorgfaltZulaessigArt13
+        { alleRohstoffeAusGeringRisikoLand := gering,
+          umgehungsUndVermischungsrisikoVernachlaessigbar := r1,
+          gegeninformationenOderBedenkenArt31 := g1,
+          anwendungArt13Untersagt := untersagt })
+      (vereinfachteSorgfaltZulaessigArt13
+        { alleRohstoffeAusGeringRisikoLand := gering,
+          umgehungsUndVermischungsrisikoVernachlaessigbar := r2,
+          gegeninformationenOderBedenkenArt31 := g2,
+          anwendungArt13Untersagt := untersagt }) := by
+  unfold vereinfachteSorgfaltZulaessigArt13
+  by_cases h : (untersagt || !gering) = true
+  · simp [h, ergebnisInfoLe]
+  · simp only [h, Bool.false_eq_true, ↓reduceIte]
+    exact ergebnisUnd_monoton hg hr
 
 end EuLawLean.EUDR

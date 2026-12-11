@@ -1,6 +1,7 @@
 import EuLawLean.EUDR.GeltungVerbotUndSorgfaltspflicht
 import EuLawLean.EUDR.KontrollenBenchmarkingUndSanktionen
 import EuLawLean.Hinweisgeber.GeltungUndAnwendungsbereich
+import EuLawLean.Hinweisgeber.SchutzUndCrossActBruecken
 import EuLawLean.ESPR.GeltungOekodesignUndProduktpass
 import EuLawLean.PPWR.RecyclingUndStoffe
 import EuLawLean.PPWR.WiederverwendungUndPfand
@@ -29,15 +30,15 @@ Rechtsakte und Fassungen:
 Modellierte fünf Live-Cross-Act-Brücken (ohne Tautologien, mit strenger `.ja`/`.nein`/`.offen`-
 Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
 1. **Brücke 1 — EUDR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`):**
-   `Art. 31 Abs. 4 EUDR` vs. `RL (EU) 2019/1937` Anhang Teil I.E.6 Ziff. vi & ErwG 19.
+   `Art. 31 Abs. 4 EUDR` vs. `RL (EU) 2019/1937` Anhang Teil I.E.6 Ziff. vi, ErwG 19, Art. 4 & Art. 6.
    Die EUDR ist im Anhang der Hinweisgeber-RL (`02019L1937-20241230`) **nicht** direkt gelistet,
    wohl aber ihre durch Art. 37 Abs. 1 EUDR ab `30. 12. 2026` aufgehobene Vorgängerverordnung
    `VO (EU) Nr. 995/2010` (EU-Holzhandelsverordnung) in **Anhang Teil I.E.6 Ziff. vi** — wobei
    **Art. 37 EUDR keine gesetzliche Bezugnahme-Umleitungsnorm enthält**! Drei Lesarten zu ErwG 19
    RL (EU) 2019/1937 (vollständige Ersetzung / nur Holzsektor / strenger Wortlaut ohne
    Umleitungsnorm) im Kontrast zum weiteren persönlichen Anwendungsbereich des Art. 31 Abs. 4 EUDR
-   (jeder Dritte ohne beruflichen Kontext, aber ohne den vollen Repressalienschutz des Kapitels VI
-   RL 2019/1937).
+   und unter direkter Einbindung von `Hinweisgeber.persoenlichErfasstArt4` sowie
+   `Hinweisgeber.schutzAnspruchArt6Abs1` (einschl. Meldeweg `.keineMeldung` → `.nein`).
 2. **Brücke 2 — EUDR × ESPR (`EuLawLean.ESPR.*`):**
    Zoll-Schnittstelle **EU CSW-CERTEX** (`Art. 26, 28 EUDR` vs. `Art. 13, 15 ESPR`) und digitale
    Rückverfolgbarkeit für doppelt erfasste Holzerzeugnisse (z. B. Holzmöbel `ex 9403` unter einem
@@ -45,28 +46,28 @@ Monotonie und direkten Funktionsaufrufen in die importierten Pakete):
    `19. 7. 2026` DPP-Register / `6. 8. 2030` ESPR CSW-CERTEX), der Ausfuhr- und
    `VO (EU) 2019/1020`-Asymmetrie (EUDR umfasst Einfuhr *und* Ausfuhr und schließt Kapitel VII
    VO 2019/1020 ausdrücklich aus; ESPR Art. 15 erfasst nur die Überlassung zum freien Verkehr und
-   wahrt VO 2019/1020) sowie der kumulativen Zollfreigabe-Prüfung.
+   wahrt VO 2019/1020) sowie der kumulativen Zollfreigabe-Prüfung (einschl. `.unbekannt` → `.offen`).
 3. **Brücke 3 — EUDR × PPWR (`EuLawLean.PPWR.*`):**
    Holz- und Papierverpackungen (`ex 4401`, `ex 4405`, `ex 4415`, `ex 4416`, `ex 48` i. d. F.
    `DelVO (EU) 2026/2102`) im Zusammenspiel mit `VO (EU) 2025/40` (Schwermetalle Art. 5 Abs. 4,
-   Recyclingfähigkeit Art. 6 inkl. Ausnahme leichtes Holz Art. 6 Abs. 11 Buchst. g, 40-%-Mehrwegquote
-   Art. 29 Abs. 1 inkl. Ausnahme Pappkartons Art. 29 Abs. 4 Buchst. d). Exakter Nachweis der
-   Regelungs-Schere zwischen eigenständigen leeren Verpackungen (Doppelpflicht EUDR + PPWR),
-   Einwegverpackungen mit Produkt (EUDR-frei, PPWR-pflichtig), Mehrwegverpackungen vor vs. ab
-   Erstverwendung (EUDR-Wechsel nach `DelVO (EU) 2026/2102` bei dauernder PPWR-Geltung) und
-   Altpapierverpackungen.
+   Recyclingfähigkeit Art. 6 mit expliziten `Option`-Parametern für Stufen- und RaS-Geltungsbeginn und
+   tatsächliches Recycling in großem Maßstab, 40-%-Mehrwegquote Art. 29 Abs. 1 mit expliziter
+   Verwender-Voraussetzung `ppwrVerwendetZurBefoerderungArt29Abs1`). Exakter Nachweis der
+   Regelungs-Schere zwischen eigenständig verkauften leeren Verpackungen (EUDR-pflichtig, aber
+   ohne Art.-29-Abs.-1-Verwenderpflicht), Einwegverpackungen mit Produkt, Mehrwegverpackungen vor
+   vs. ab Erstverwendung und Altpapierverpackungen.
 4. **Brücke 4 — EUDR × Verbandsklagen-RL (`EuLawLean.Verbandsklagen.*`):**
    Rechtsbehelfe nach `Art. 31–32 EUDR` (verwaltungs- bzw. behördenbezogen) vs. fehlende direkte
    Aufnahme der EUDR in Anhang I der `RL (EU) 2020/1828` (`02020L1828-20260802`), verbunden mit
    der mittelbaren Greenwashing-Brücke über `UGP-RL 2005/29/EG` (Anhang I Nr. `(14)`).
-5. **Brücke 5 — EUDR × Geschäftsgeheimnis-RL (`EuLawLean.Geschaeftsgeheimnisse.*`):**
+5. **Brücke 5 — EUDR × Geschäftsgeheimnis-RL (`EuLawLean.Geschaeftsgeheimnisse.*`) & Art. 21 Abs. 7 Hinweisgeber-RL:**
    Geolokalisierungs- und Lieferkettendaten (`Art. 4 Abs. 2 & 7, Art. 5 Abs. 3, Art. 9, Art. 12
    Abs. 3–4, Art. 31, Art. 33 Abs. 5 EUDR`) im Spiegel von `Art. 1 Abs. 2, Art. 2 Nr. 1, Art. 3
-   Abs. 2, Art. 4 und Art. 5 Buchst. b RL (EU) 2016/943` — klare Trennung zwischen gesetzlich
-   vorgeschriebener Behörden- bzw. Erststufen-Offenlegung (rechtmäßig nach Art. 3 Abs. 2),
-   zweckwidriger kommerzieller Verwertung (rechtswidrig nach Art. 4 Abs. 3), geschütztem
-   Offenlegungsprofil von Art. 12 Abs. 4 / Art. 33 Abs. 5 und Art.-31-Bedenken als
-   Whistleblowing-Schranke nach Art. 5 Buchst. b RL (EU) 2016/943.
+   Abs. 2, Art. 4 und Art. 5 Buchst. b RL (EU) 2016/943` sowie **Art. 21 Abs. 7 UAbs. 2
+   RL (EU) 2019/1937** (über `Hinweisgeber.haftungsausschlussMeldungArt21Abs2Und7`) — klare
+   Trennung zwischen gesetzlich vorgeschriebener Offenlegung (Art. 3 Abs. 2), zweckwidriger
+   kommerzieller Verwertung (Art. 4 Abs. 3), motivunabhängigem Hinweisgeberschutz nach Art. 21
+   Abs. 7 RL (EU) 2019/1937 und der Auffangschranke des Art. 5 Buchst. b RL (EU) 2016/943.
 
 Nicht modelliert:
 * Nationale Ausdehnungen nach Art. 2 Abs. 2 Hinweisgeber-RL oder ErwG 18 Verbandsklagen-RL
@@ -171,23 +172,30 @@ def hinweisgeberSachlichErfasstFuerEudr (lesart : LesartHinweisgeberEudrNachfolg
       begründete Bedenken vorlegt oder Untersuchungen durchführt — auch ohne beruflichen Kontext,
       aber ohne den vollen Katalog gegen Repressalien und Beweislastumkehr des Kapitels VI
       RL 2019/1937) und
-    * RL (EU) 2019/1937 (voller Whistleblower-Schutz nur im beruflichen Kontext nach Art. 4 und
-      im sachlichen Anwendungsbereich nach Art. 2). -/
+    * RL (EU) 2019/1937 (voller Whistleblower-Schutz nur über `Hinweisgeber.persoenlichErfasstArt4`
+      im beruflichen Kontext, sachlichem Anwendungsbereich nach Art. 2–3 **und** qualifiziertem
+      Meldeweg samt Schutzvoraussetzungen nach `Hinweisgeber.schutzAnspruchArt6Abs1` — ohne
+      Meldung `.keineMeldung` stets `.nein`!). -/
 structure MeldeSchutzProfilEudr where
   identitaetsschutzArt31Abs4Eudr : Ergebnis
   vollerWhistleblowerSchutzRL2019_1937 : Ergebnis
 deriving DecidableEq, Repr
 
 def pruefeMeldeSchutzEudr (lesart : LesartHinweisgeberEudrNachfolge)
-    (rohstoff : RelevanterRohstoff) (begruendeteBedenkenOderUntersuchung : Bool)
-    (beruflicherKontextArt4 : Option Bool) (hinreichenderGrundArt6 : Option Bool)
-    (nationaleAusdehnungArt2Abs2 : Option Bool) : MeldeSchutzProfilEudr where
-  identitaetsschutzArt31Abs4Eudr := boolZuErgebnis begruendeteBedenkenOderUntersuchung
+    (rohstoff : RelevanterRohstoff) (begruendeteBedenkenOderUntersuchungArt31 : Bool)
+    (personenKategorieArt4 : Hinweisgeber.PersonenKategorieArt4)
+    (beruflicherKontextArt4 : Option Bool)
+    (schutzLageArt6 : Hinweisgeber.SchutzLageArt6)
+    (nationaleAusdehnungArt2Abs2 : Option Bool)
+    (vorrangLage : Hinweisgeber.VorrangUndAusschlussLageArt3 := Hinweisgeber.keineAusschluesseArt3) :
+    MeldeSchutzProfilEudr where
+  identitaetsschutzArt31Abs4Eudr := boolZuErgebnis begruendeteBedenkenOderUntersuchungArt31
   vollerWhistleblowerSchutzRL2019_1937 :=
     ergebnisUnd
-      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2)
-      (ergebnisUnd (optionBoolZuErgebnis beruflicherKontextArt4)
-        (optionBoolZuErgebnis hinreichenderGrundArt6))
+      (hinweisgeberSachlichErfasstFuerEudr lesart rohstoff nationaleAusdehnungArt2Abs2 vorrangLage)
+      (ergebnisUnd
+        (Hinweisgeber.persoenlichErfasstArt4 personenKategorieArt4 beruflicherKontextArt4)
+        (Hinweisgeber.schutzAnspruchArt6Abs1 schutzLageArt6))
 
 /-! ## Brücke 2: EUDR Art. 26, 28 × ESPR Art. 13, 15 (Zoll-Schnittstelle EU CSW-CERTEX) -/
 
@@ -202,7 +210,7 @@ def stichtagEsprCswCertex : DatumZahl := 20300806
     auf! Beachte die strukturelle Ausfuhr-Asymmetrie: ESPR Art. 15 prüft nur die Überlassung zum
     zollrechtlich freien Verkehr (`.ueberlassungFreierVerkehr`), nicht die Ausfuhr (`.ausfuhr`)! -/
 def doppelteZollFreigabeEudrEspr (verfahren : ZollVerfahrenEUDR) (rolle : AkteursRolle)
-    (eudrCswAktiv : Bool) (eudrRefVorgelegt : Bool) (eudrUeberArt28Abs2 : Bool)
+    (eudrCswAktiv : Bool) (eudrRefVorgelegt : Option Bool) (eudrUeberArt28Abs2 : Bool)
     (eudrStatus : ZollStatusArt26) (sonstigeZollFormalitaeten : Option Bool)
     (esprRegisterAktiv : Bool) (esprCswAktiv : Bool) (esprKennungUebermittelt : Bool)
     (esprKennungUndWarencodePassen : Option Bool) : Ergebnis :=
@@ -228,7 +236,11 @@ def doppelteRueckverfolgbarkeitEudrEspr (geo : GeolokalisierungLage)
 /-! ## Brücke 3: EUDR Anhang I (i. d. F. `DelVO (EU) 2026/2102`) × PPWR (`VO (EU) 2025/40`) -/
 
 /-- Konkrete Verpackungs-Fallkonstellation aus Holz oder Papier/Pappe (`ex 4415`, `ex 4416`,
-    `ex 48`) an der Schnittstelle zwischen EUDR Anhang I und PPWR. -/
+    `ex 48`) an der Schnittstelle zwischen EUDR Anhang I und PPWR.
+    Alle Rechts- und Sachverhaltsparameter der PPWR (Art. 5 Abs. 4 geschlossener Kreislauf,
+    Art. 6 Stufen- und RaS-Geltungsbeginn und tatsächliches Recycling in großem Maßstab, Art. 29 Abs. 1
+    Verwendung der Verpackung zur Beförderung) werden explizit als Parameter übergeben und nicht
+    hartkodiert. -/
 structure HolzPapierVerpackungLage where
   /-- Handelt es sich um eine reguläre Holz- bzw. Papierverpackung (`.regulaerImAnhangI`)? -/
   anhangI : AnhangIStatus
@@ -237,14 +249,35 @@ structure HolzPapierVerpackungLage where
   /-- Verwendungsmodus nach Anhang I i. d. F. `DelVO (EU) 2026/2102` (eigenständige leere
       Verpackung vs. Einweg mit Produkt vs. Mehrweg ab Erstverwendung mit Produkt). -/
   verpackung : VerpackungsVerwendung
+  /-- Geschäftsvorgang nach EUDR (erstmaliges Inverkehrbringen, Bereitstellung oder Ausfuhr). -/
+  geschaeftsvorgang : GeschaeftsvorgangEUDR := .erstmaligesInverkehrbringen
   erzeugungsDatum : DatumZahl
   stichtag : DatumZahl
   /-- PPWR Art. 5 Abs. 4: Schwermetall-Gesamtkonzentration in mg/kg (`≤ 100`). -/
   schwermetallMgProKg : Nat
+  /-- PPWR Art. 5 Abs. 4 i. V. m. Art. 70 Abs. 3: Geltend gemachte Ausnahme für geschlossene
+      Kreisläufe (Beschlüsse 2001/171/EG und 2009/292/EG)? -/
+  ppwrGeschlossenerKreislaufAusnahme : Bool := false
   /-- PPWR Art. 6 Abs. 3 & Abs. 11: DfR-Recyclinganteil in ganzen Prozent & etwaige Ausnahme
       (z. B. `.verkaufsverpackungBuchstG` für Verkaufsverpackungen aus leichtem Holz). -/
   dfrProzent : Nat
   ppwrArt6Ausnahme : PPWR.Art6Ausnahme
+  /-- PPWR Art. 6 Abs. 10: Kalenderjahr des Inverkehrbringens einer anerkannten innovativen
+      Verpackung (`none`, falls keine Innovationsausnahme). -/
+  ppwrInnovativInverkehrbringenJahr : Option Nat := none
+  /-- PPWR Art. 6 Abs. 3 UAbs. 2: Maßgeblicher Geltungsbeginn der Recycling-Leistungsstufen
+      (`1. 1. 2030` oder 24 Monate nach delegiertem Rechtsakt; `none` → ehrlich `.offen`!). -/
+  ppwrBeginnStufen : Option DatumZahl
+  /-- PPWR Art. 6 Abs. 2 UAbs. 5: Maßgeblicher Geltungsbeginn des Recyclings in großem Maßstab
+      (`1. 1. 2035` oder 5 Jahre nach Durchführungsrechtsakt; `none` → ehrlich `.offen`!). -/
+  ppwrBeginnRaS : Option DatumZahl
+  /-- PPWR Art. 6 Abs. 2 UAbs. 5: Tatsächliche Recyclingfähigkeit in großem Maßstab ab 2035
+      erfüllt? (`none` → ehrlich `.offen`!). -/
+  ppwrRasErfuelltAb2035 : Option Bool
+  /-- PPWR Art. 29 Abs. 1: *Verwendet* der betreffende Wirtschaftsakteur die Transportverpackung
+      tatsächlich zur Beförderung von Produkten (Adressaten-Voraussetzung des Art. 29 Abs. 1 —
+      der isolierte Verkauf einer leeren Palette durch den Hersteller ist `some false`!)? -/
+  ppwrVerwendetZurBefoerderungArt29Abs1 : Option Bool
   /-- PPWR Art. 29 Abs. 1 & Abs. 4: Jahresmasse in kg, Kleinstunternehmen-Status & Ausnahme
       (z. B. `.kistePappeOderKarton` für Pappkartons). -/
   ppwrJahresMasseKg : Nat
@@ -263,7 +296,7 @@ deriving DecidableEq, Repr
 /-- Live-Brücke 3: Prüft für eine Holz- bzw. Papierverpackung gleichzeitig die EUDR-Anwendbarkeit
     (`erzeugnisImAnwendungsbereich` nach `DelVO (EU) 2026/2102`) und die zentralen PPWR-Pflichten
     (`PPWR.schwermetallKonform`, `PPWR.recyclingfaehigZulaessig` und
-    `PPWR.wiederverwendungsPflichtTransport`). -/
+    `PPWR.wiederverwendungsPflichtTransport` i. V. m. der Verwender-Voraussetzung des Art. 29 Abs. 1). -/
 def pruefeHolzPapierVerpackungEudrPpwr (v : HolzPapierVerpackungLage) :
     VerpackungDoppelPruefung where
   eudrErfasst :=
@@ -273,15 +306,19 @@ def pruefeHolzPapierVerpackungEudrPpwr (v : HolzPapierVerpackungLage) :
         musterOderPruefungAnm5 := false,
         ausschliesslichLebenszyklusAbfall := v.altpapierOderLebenszyklusAbfall,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
-        verpackung := v.verpackung, erzeugungsDatum := v.erzeugungsDatum,
-        handelsDatum := v.stichtag, altHolzNachVO995_2010 := false }
-  ppwrSchwermetallKonform := PPWR.schwermetallKonform v.stichtag v.schwermetallMgProKg false
+        verpackung := v.verpackung, geschaeftsvorgang := v.geschaeftsvorgang,
+        erzeugungsDatum := v.erzeugungsDatum, handelsDatum := v.stichtag,
+        altHolzNachVO995_2010 := false }
+  ppwrSchwermetallKonform :=
+    PPWR.schwermetallKonform v.stichtag v.schwermetallMgProKg v.ppwrGeschlossenerKreislaufAusnahme
   ppwrRecyclingZulaessig :=
-    PPWR.recyclingfaehigZulaessig v.stichtag v.dfrProzent v.ppwrArt6Ausnahme none
-      (some 20300101) (some 20350101) (some true)
+    PPWR.recyclingfaehigZulaessig v.stichtag v.dfrProzent v.ppwrArt6Ausnahme
+      v.ppwrInnovativInverkehrbringenJahr v.ppwrBeginnStufen v.ppwrBeginnRaS v.ppwrRasErfuelltAb2035
   ppwrTransportMehrwegPflicht :=
-    PPWR.wiederverwendungsPflichtTransport v.stichtag v.ppwrJahresMasseKg
-      v.ppwrKleinstunternehmen v.ppwrArt29Ausnahme
+    ergebnisUnd
+      (optionBoolZuErgebnis v.ppwrVerwendetZurBefoerderungArt29Abs1)
+      (PPWR.wiederverwendungsPflichtTransport v.stichtag v.ppwrJahresMasseKg
+        v.ppwrKleinstunternehmen v.ppwrArt29Ausnahme)
 
 /-! ## Brücke 4: EUDR Art. 31–32 × Verbandsklagen-RL (RL (EU) 2020/1828) -/
 
@@ -350,25 +387,54 @@ inductive EudrDatenflussArt where
   | meldungBegruendeteBedenkenArt31
 deriving DecidableEq, Repr
 
-/-- Live-Brücke 5a: Prüft anhand von `Geschaeftsgeheimnisse.nutzungOderOffenlegungRechtswidrigArt4Abs3`
-    und `Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach`, ob ein Geschäftsgeheimnis-Inhaber
-    gegen den jeweiligen EUDR-Datenfluss einen Abhilfeanspruch nach RL (EU) 2016/943 hat.
+/-- Voraussetzungen des Art. 21 Abs. 7 UAbs. 2 RL (EU) 2019/1937 für die unionsrechtlich erlaubte
+    Offenlegung eines Geschäftsgeheimnisses (über Art. 3 Abs. 2 RL (EU) 2016/943, motivunabhängig
+    auch ohne gesonderte Gemeinwohlabsicht nach Art. 5 Buchst. b RL 2016/943!). -/
+structure Art21Abs7SchutzLageEudr where
+  /-- Ergebnis der Schutzprüfung nach RL (EU) 2019/1937 (z. B. aus
+      `(pruefeMeldeSchutzEudr ...).vollerWhistleblowerSchutzRL2019_1937`). -/
+  schutzVoraussetzungenRL2019_1937 : Ergebnis
+  /-- Art. 21 Abs. 7: Hinreichender Grund zur Annahme, dass die Offenlegung des
+      Geschäftsgeheimnisses erforderlich war, um den EUDR-Verstoß aufzudecken. -/
+  hinreichenderGrundZurAnnahmeErforderlichkeit : Option Bool
+  /-- Keine Ausschluss- oder Vorrangsperre nach Art. 3 Abs. 2–3 RL (EU) 2019/1937. -/
+  keineArt3Abs2Abs3Sperre : Ergebnis := .ja
+deriving DecidableEq, Repr
+
+/-- Standardlage außerhalb des Schutzes der Hinweisgeber-RL (EU) 2019/1937 (z. B. unbeteiligter
+    Dritter ohne beruflichen Kontext). -/
+def ausserhalbHinweisgeberSchutzArt21Abs7 : Art21Abs7SchutzLageEudr where
+  schutzVoraussetzungenRL2019_1937 := .nein
+  hinreichenderGrundZurAnnahmeErforderlichkeit := some false
+  keineArt3Abs2Abs3Sperre := .ja
+
+/-- Live-Brücke 5a: Prüft anhand von `Geschaeftsgeheimnisse.nutzungOderOffenlegungRechtswidrigArt4Abs3`,
+    `Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach` und
+    `Hinweisgeber.haftungsausschlussMeldungArt21Abs2Und7`, ob ein Geschäftsgeheimnis-Inhaber gegen
+    den jeweiligen EUDR-Datenfluss einen Abhilfeanspruch nach RL (EU) 2016/943 hat.
     * Bei `behoerdenVorlageArt4Und9` und `referenzWeitergabeErsteStufeArt4Abs7` ist die
       Offenlegung unmittelbar durch Unionsrecht vorgeschrieben (`gesetzlichErlaubtArt3Abs2 := some true`
       → Art. 3 Abs. 2 RL 2016/943 rechtmäßig → kein Abhilfeanspruch: `.nein`).
     * Bei `zweckwidrigeKommerzielleNutzungLieferkette` fehlt eine unionsrechtliche Erlaubnis
       (`gesetzlichErlaubtArt3Abs2 := some false`), sodass eine NDA-Verletzung einen
       Geschäftsgeheimnis-Schutzanspruch auslösen kann!
-    * Bei `meldungBegruendeteBedenkenArt31` greift die zwingende Ausnahme des Art. 5 Buchst. b
-      RL (EU) 2016/943 (Aufdeckung einer illegalen Tätigkeit in Schutzabsicht für das allgemeine
-      öffentliche Interesse → Antragsablehnung, kein Anspruch: `.nein`, sofern beide Voraussetzungen
-      geklärt sind). -/
+    * Bei `meldungBegruendeteBedenkenArt31` greifen **zwei** Schutzschienen:
+      1. **Art. 21 Abs. 7 UAbs. 2 RL (EU) 2019/1937 → Art. 3 Abs. 2 RL (EU) 2016/943:** Erfüllt
+         die meldende Person die Schutzvoraussetzungen der Hinweisgeber-RL **und** hatte sie
+         hinreichenden Grund zur Annahme der Erforderlichkeit, ist die Offenlegung kraft
+         Unionsrechts rechtmäßig (`.nein` — selbst *ohne* Nachweis der Gemeinwohlabsicht nach
+         Art. 5 Buchst. b RL 2016/943!).
+      2. **Art. 5 Buchst. b RL (EU) 2016/943 (Auffangschranke außerhalb von Art. 21 Abs. 7):**
+         Aufdeckung einer illegalen Tätigkeit in Schutzabsicht für das allgemeine öffentliche
+         Interesse → Antragsablehnung (`.nein`), bei fehlender Gemeinwohlabsicht außerhalb von
+         Art. 21 Abs. 7 hingegen `.ja`, bei ungeklärter Absicht `.offen`. -/
 def geschaeftsgeheimnisAnspruchGegenEudrDatenfluss
     (geheimnis : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien)
     (fluss : EudrDatenflussArt)
     (verstossGegenNdaOderNutzungsbeschraenkung : Option Bool)
     (rechtswidrigerEudrVerstoss : Option Bool)
-    (absichtOeffentlichesInteresse : Option Bool) : Ergebnis :=
+    (absichtOeffentlichesInteresse : Option Bool)
+    (art21Abs7 : Art21Abs7SchutzLageEudr := ausserhalbHinweisgeberSchutzArt21Abs7) : Ergebnis :=
   match fluss with
   | .behoerdenVorlageArt4Und9 | .referenzWeitergabeErsteStufeArt4Abs7 =>
     let rechtswidrig :=
@@ -401,10 +467,20 @@ def geschaeftsgeheimnisAnspruchGegenEudrDatenfluss
         arbeitnehmerOffenlegungErforderlich := some false,
         anerkanntesLegitimesInteresse := some false }
   | .meldungBegruendeteBedenkenArt31 =>
+    let art21Abs7Erg :=
+      Hinweisgeber.haftungsausschlussMeldungArt21Abs2Und7
+        { schutzVoraussetzungenErfuellt := art21Abs7.schutzVoraussetzungenRL2019_1937,
+          keineArt3Abs2Abs3Sperre := art21Abs7.keineArt3Abs2Abs3Sperre,
+          hinreichenderGrundNotwendigkeit := art21Abs7.hinreichenderGrundZurAnnahmeErforderlichkeit }
+    let erlaubtArt3Abs2 : Option Bool :=
+      match art21Abs7Erg with
+      | .ja => some true
+      | .nein => some false
+      | .offen => none
     let rechtswidrig :=
       Geschaeftsgeheimnisse.nutzungOderOffenlegungRechtswidrigArt4Abs3
         { zustimmungInhaber := false,
-          gesetzlichErlaubtArt3Abs2 := some false,
+          gesetzlichErlaubtArt3Abs2 := erlaubtArt3Abs2,
           rechtswidrigErworben := .nein,
           verstossGeheimhaltungspflicht := verstossGegenNdaOderNutzungsbeschraenkung,
           verstossNutzungsbeschraenkung := some false }
@@ -425,20 +501,38 @@ def oeffentlicheEudrBerichteLegenGeolokalisierungOderLieferantenOffen : Bool := 
 
 /-! ## Beweise über alle fünf Live-Cross-Act-Brücken und die Gesamt-Stichtagschronologie -/
 
-/-- **Brücke 1 (EUDR × Hinweisgeber-RL):** Für einen Kaffee-Verstoß divergieren alle drei
-    Lesarten scharf (`.ja` unter weitem ErwG 19 vs. `.offen` unter sektoraler Holz-Lesart und
-    strengem Wortlaut ohne nationale Ausdehnung), während ein NGO-Dritter ohne beruflichen Kontext
-    über Art. 31 Abs. 4 EUDR Identitätsschutz erhält (`.ja`), nicht aber vollen RL-2019/1937-Schutz
-    (`.nein`). -/
-theorem bruecke1_hinweisgeber_lesarten_und_ngo_kontrast :
+/-- **Brücke 1 (EUDR × Hinweisgeber-RL inkl. Art. 6 Meldeweg):**
+    1. Für einen Kaffee-Verstoß divergieren die drei Lesarten scharf.
+    2. Ein NGO-Dritter (`.unbeteiligterDritter`) erhält über Art. 31 Abs. 4 EUDR Identitätsschutz
+       (`.ja`), nicht aber vollen RL-2019/1937-Schutz (`.nein`).
+    3. Ohne qualifizierte Meldung (`meldeweg := .keineMeldung`) ergibt auch für einen Arbeitnehmer
+       trotz positiver Art.-4- und Art.-6-Überzeugungen `vollerWhistleblowerSchutzRL2019_1937 = .nein`;
+       erst bei qualifiziertem Meldeweg (z. B. `.externArt10`) greift voller Schutz (`.ja`). -/
+theorem bruecke1_hinweisgeber_lesarten_meldeweg_und_ngo_kontrast :
+    let art6Extern : Hinweisgeber.SchutzLageArt6 :=
+      { hinreichenderGrundWahrheit := some true,
+        hinreichenderGrundAnwendungsbereich := some true,
+        meldeweg := .externArt10,
+        wegVoraussetzungenErfuellt := .ja }
+    let art6Keine : Hinweisgeber.SchutzLageArt6 :=
+      { hinreichenderGrundWahrheit := some true,
+        hinreichenderGrundAnwendungsbereich := some true,
+        meldeweg := .keineMeldung,
+        wegVoraussetzungenErfuellt := .ja }
     hinweisgeberSachlichErfasstFuerEudr .dynamischeErsetzungAlleRohstoffe .kaffee none = .ja ∧
     hinweisgeberSachlichErfasstFuerEudr .dynamischeErsetzungNurHolzSektor .holz none = .ja ∧
     hinweisgeberSachlichErfasstFuerEudr .dynamischeErsetzungNurHolzSektor .kaffee none = .offen ∧
     hinweisgeberSachlichErfasstFuerEudr .strengerWortlautOhneUmleitungsnorm .holz none = .offen ∧
-    (pruefeMeldeSchutzEudr .dynamischeErsetzungAlleRohstoffe .holz true (some false) (some true)
-      none) =
-      { identitaetsschutzArt31Abs4Eudr := .ja, vollerWhistleblowerSchutzRL2019_1937 := .nein } :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+    pruefeMeldeSchutzEudr .dynamischeErsetzungAlleRohstoffe .holz true
+      .unbeteiligterDritter (some false) art6Extern none =
+      { identitaetsschutzArt31Abs4Eudr := .ja, vollerWhistleblowerSchutzRL2019_1937 := .nein } ∧
+    pruefeMeldeSchutzEudr .dynamischeErsetzungAlleRohstoffe .kaffee false
+      .arbeitnehmerArt45AEUV (some true) art6Keine none =
+      { identitaetsschutzArt31Abs4Eudr := .nein, vollerWhistleblowerSchutzRL2019_1937 := .nein } ∧
+    pruefeMeldeSchutzEudr .dynamischeErsetzungAlleRohstoffe .kaffee true
+      .arbeitnehmerArt45AEUV (some true) art6Extern none =
+      { identitaetsschutzArt31Abs4Eudr := .ja, vollerWhistleblowerSchutzRL2019_1937 := .ja } :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Brücke 2 (EUDR × ESPR CSW-CERTEX):**
     1. Bei Einfuhr eines doppelt regulierten Holzmöbels (`ex 9403`) mit aktiven Schnittstellen
@@ -447,52 +541,71 @@ theorem bruecke1_hinweisgeber_lesarten_und_ngo_kontrast :
     2. Bei **Ausfuhr** gilt ESPR Art. 15 nicht, sodass ein nachgelagerter Marktteilnehmer nach
        EUDR Art. 26 Abs. 4 Satz 3 ohne Referenznummer ausführen darf (`.ja`), selbst wenn keine
        ESPR-Kennung übermittelt wurde.
-    3. Beide Rechtsakte schließen die Konformitätsfiktion der Zollfreigabe übereinstimmend aus. -/
+    3. Bei unbekanntem EUDR-Zollstatus (`.unbekannt`) bleibt die doppelte Einfuhrfreigabe ehrlich
+       `.offen` (nicht-tautologische Funktionsprüfung beider Pakete). -/
 theorem bruecke2_espr_csw_certex_doppelpruefung_und_asymmetrie :
-    doppelteZollFreigabeEudrEspr .ueberlassungFreierVerkehr .marktteilnehmer true true false
+    doppelteZollFreigabeEudrEspr .ueberlassungFreierVerkehr .marktteilnehmer true (some true) false
       .keinKontrollbedarf (some true) true true false (some true) = .nein ∧
-    doppelteZollFreigabeEudrEspr .ueberlassungFreierVerkehr .marktteilnehmer true true false
+    doppelteZollFreigabeEudrEspr .ueberlassungFreierVerkehr .marktteilnehmer true (some true) false
       .keinKontrollbedarf (some true) true true true (some true) = .ja ∧
-    doppelteZollFreigabeEudrEspr .ausfuhr .nachgelagerterMarktteilnehmer true false false
+    doppelteZollFreigabeEudrEspr .ausfuhr .nachgelagerterMarktteilnehmer true (some false) false
       .keinKontrollbedarf (some true) true true false none = .ja ∧
-    zollFreigabeIstKonformitaetsnachweisEUDR = ESPR.registerOderZollFreigabeIstKonformitaetsnachweis :=
+    doppelteZollFreigabeEudrEspr .ueberlassungFreierVerkehr .marktteilnehmer true (some true) false
+      .unbekannt (some true) true true true (some true) = .offen :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Brücke 3 (EUDR × PPWR nach `DelVO (EU) 2026/2102`):**
-    1. Eine neue leere Holzpalette (`ex 4415`) als eigenständiges Erzeugnis am `1. 1. 2030` fällt
-       in **EUDR** (`.ja`) **und** unter die 40-%-Transport-Mehrwegpflicht der **PPWR** (`.ja`).
-    2. Dieselbe wiederverwendbare Holzpalette *ab* erstmaliger Verwendung zum Tragen eines anderen
-       Produkts (Rücklauf/Wiederausfuhr) ist von der **EUDR** befreit (`.nein`), bleibt aber der
-       **PPWR** (Schwermetalle, Recyclingfähigkeit, Mehrwegpflicht) unterworfen.
-    3. Ein Einweg-Pappkarton mit Produkt aus Altpapier ist sowohl von der **EUDR** (`.nein`) als
-       auch von der PPWR-Transport-Mehrwegquote nach Art. 29 Abs. 4 Buchst. d (`.nein`) ausgenommen,
-       unterliegt aber dem PPWR-Schwermetallgrenzwert Art. 5 Abs. 4 (`.ja` bei ≤ 100 mg/kg). -/
+/-- **Brücke 3 (EUDR × PPWR nach `DelVO (EU) 2026/2102`, ohne hartkodierte Annahmen):**
+    1. Eine eigenständig verkaufte leere Holzpalette (`ex 4415`, `ppwrVerwendetZurBefoerderungArt29Abs1
+       := some false`) fällt in die **EUDR** (`.ja`), löst beim Verkäufer aber *keine* Art.-29-Abs.-1-
+       Verwender-Mehrwegpflicht aus (`.nein`)!
+    2. Dieselbe wiederverwendbare Holzpalette beim **Verwender** zur Beförderung ab Erstverwendung
+       (`verpackung := .mehrwegAbErstverwendungMitProdukt`, `ppwrVerwendetZurBefoerderungArt29Abs1 :=
+       some true`) ist EUDR-frei (`.nein`), unterliegt aber der PPWR-Mehrwegpflicht (`.ja`).
+    3. Bei `69 %` DfR am `1. 1. 2030` ergibt `ppwrBeginnStufen := none` ehrlich `.offen` (identisch
+       zu `PPWR.recyclingfaehigZulaessig`), erst `some 20300101` ergibt `.nein`; und ab `2035`
+       sperrt `ppwrRasErfuelltAb2035 := some false` bei `ppwrBeginnRaS := some 20350101` (`.nein`). -/
 theorem bruecke3_ppwr_verpackungs_schere :
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
         verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20290601,
         stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 85,
-        ppwrArt6Ausnahme := .keine, ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
+        ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
+        ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
+        ppwrVerwendetZurBefoerderungArt29Abs1 := some false,
+        ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
         ppwrArt29Ausnahme := .keine }) =
       { eudrErfasst := .ja, ppwrSchwermetallKonform := .ja,
-        ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .ja } ∧
+        ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .nein } ∧
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
         verpackung := .mehrwegAbErstverwendungMitProdukt, erzeugungsDatum := 20290601,
         stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 85,
-        ppwrArt6Ausnahme := .keine, ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
+        ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
+        ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
+        ppwrVerwendetZurBefoerderungArt29Abs1 := some true,
+        ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
         ppwrArt29Ausnahme := .keine }) =
       { eudrErfasst := .nein, ppwrSchwermetallKonform := .ja,
         ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .ja } ∧
     (pruefeHolzPapierVerpackungEudrPpwr
-      { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := true,
-        verpackung := .einwegMitAnderemErzeugnis, erzeugungsDatum := 20290601,
-        stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 85,
-        ppwrArt6Ausnahme := .keine, ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
-        ppwrArt29Ausnahme := .kistePappeOderKarton }) =
-      { eudrErfasst := .nein, ppwrSchwermetallKonform := .ja,
-        ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .nein } :=
-  ⟨rfl, rfl, rfl⟩
+      { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
+        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20290601,
+        stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 69,
+        ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := none,
+        ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
+        ppwrVerwendetZurBefoerderungArt29Abs1 := some false,
+        ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
+        ppwrArt29Ausnahme := .keine }).ppwrRecyclingZulaessig = .offen ∧
+    (pruefeHolzPapierVerpackungEudrPpwr
+      { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
+        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20340601,
+        stichtag := 20350601, schwermetallMgProKg := 80, dfrProzent := 85,
+        ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
+        ppwrBeginnRaS := some 20350101, ppwrRasErfuelltAb2035 := some false,
+        ppwrVerwendetZurBefoerderungArt29Abs1 := some false,
+        ppwrJahresMasseKg := 5000, ppwrKleinstunternehmen := false,
+        ppwrArt29Ausnahme := .keine }).ppwrRecyclingZulaessig = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- **Brücke 4 (EUDR × Verbandsklagen-RL):** Unmittelbare Verbandsklagen wegen EUDR-Verstößen
     sind unionsrechtlich ausgeschlossen (`.nein`), während Art. 32 EUDR bei ausreichendem nationalen
@@ -511,25 +624,36 @@ theorem bruecke4_verbandsklagen_ausschluss_und_ugp_umweg :
         mittelbareVerbandsklageUeberUGP := .ja } :=
   ⟨rfl, rfl⟩
 
-/-- **Brücke 5 (EUDR × Geschäftsgeheimnis-RL):**
+/-- **Brücke 5 (EUDR × Geschäftsgeheimnis-RL & Art. 21 Abs. 7 Hinweisgeber-RL):**
     Bei erfüllten Geschäftsgeheimnis-Kriterien (Art. 2 Nr. 1 RL 2016/943):
     1. Behördenvorlage (Art. 4/9) und Erststufen-Referenzweitergabe (Art. 4 Abs. 7) sind nach
        Art. 3 Abs. 2 RL 2016/943 rechtmäßig → kein Abhilfeanspruch (`.nein`).
     2. Zweckwidrige kommerzielle Auswertung entgegen NDA löst den Schutzanspruch aus (`.ja`).
-    3. Begründete Bedenken nach Art. 31 EUDR zur Aufdeckung eines EUDR-Verstoßes im öffentlichen
-       Interesse werden durch Art. 5 Buchst. b RL 2016/943 gesperrt → kein Anspruch (`.nein`),
-       bleiben bei ungeklärter Schutzabsicht (`none`) jedoch ehrlich `.offen`. -/
-theorem bruecke5_geschaeftsgeheimnisse_vier_faelle :
+    3. Begründete Bedenken nach Art. 31 EUDR **außerhalb** des Schutzes der Hinweisgeber-RL
+       hängen an Art. 5 Buchst. b RL 2016/943 (`[.offen, .nein, .ja]` für unbekannte, vorhandene
+       und fehlende Gemeinwohlabsicht).
+    4. Erfüllt die meldende Person hingegen die Voraussetzungen der **Hinweisgeber-RL** samt
+       hinreichendem Grund zur Annahme der Erforderlichkeit (**Art. 21 Abs. 7 UAbs. 2**), schließt
+       Art. 3 Abs. 2 RL 2016/943 den Anspruch bereits **ohne** Gemeinwohlabsicht aus (`.nein` selbst
+       bei `absichtOeffentlichesInteresse := some false`!). -/
+theorem bruecke5_geschaeftsgeheimnisse_und_art21_abs7_hinweisgeber :
     let g : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien :=
       { geheim := some true, kommerziellerWertWeilGeheim := some true,
         angemesseneGeheimhaltungsmassnahmen := some true, rechtmaessigeKontrolle := some true,
         nurBelanglosOderNormaleBerufserfahrung := some false }
+    let mitArt21Abs7 : Art21Abs7SchutzLageEudr :=
+      { schutzVoraussetzungenRL2019_1937 := .ja,
+        hinreichenderGrundZurAnnahmeErforderlichkeit := some true,
+        keineArt3Abs2Abs3Sperre := .ja }
     geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .behoerdenVorlageArt4Und9 (some true) none none = .nein ∧
     geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .referenzWeitergabeErsteStufeArt4Abs7 (some true) none none = .nein ∧
     geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .zweckwidrigeKommerzielleNutzungLieferkette (some true) none none = .ja ∧
+    geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) none = .offen ∧
     geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) (some true) = .nein ∧
-    geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) none = .offen :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
+    geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) (some false) = .ja ∧
+    geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) (some false) mitArt21Abs7 = .nein ∧
+    geschaeftsgeheimnisAnspruchGegenEudrDatenfluss g .meldungBegruendeteBedenkenArt31 (some true) (some true) none mitArt21Abs7 = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Gesamt-Stichtagschronologie (2020–2030)** über EUDR, DVO (EU) 2025/1093, DelVO (EU) 2026/2102,
     PPWR und ESPR in streng aufsteigender Folge. -/

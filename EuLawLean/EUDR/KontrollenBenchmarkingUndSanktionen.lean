@@ -19,23 +19,29 @@ Modelliert:
   Umsetzung durch `DVO (EU) 2025/1093` (4 Hochrisikoländer: Belarus, DVR Korea, Myanmar, Russische
   Föderation; Auffangregel Art. 1 Abs. 2 für alle nicht gelisteten Länder → `.normal`; Vermerk zum
   deutschen Übersetzungsartefakt „Arabische Republik“ als 141. Eintrag neben „Syrien“ im deutschen
-  Anhang gegenüber 140 Einträgen in EN) sowie formale Benachrichtigungs- und Dialogpflichten vor
-  Höherstufung (Art. 29 Abs. 5–7).
+  Anhang gegenüber 140 Einträgen in EN sowie explizite **Sprachlesart `LesartDvo2025_1093Zentralafrika`**
+  zur Auslassung der Zentralafrikanischen Republik im französischen Amtsblatt mit nur 139 Einträgen!)
+  sowie formale Benachrichtigungs- und Dialogpflichten vor Höherstufung (Art. 29 Abs. 5–7).
 * **Art. 16–19 (Jährliche Kontrollquoten & Sofortmaßnahmen):** Exakte ganzzahlige Prüfung ohne
   Rundungsfehler (Kreuzmultiplikation `k * 100 ≥ n * q`!) für `1 %` (geringes Risiko, Abs. 10),
-  `3 %` (normales Risiko, Abs. 8) und doppelte `9 %-Akteurs- + 9 %-Mengen-Quote` (hohes Risiko,
-  Abs. 9) je relevantem Rohstoff einzeln (Abs. 11), Beschränkung des Quoten-Nenners auf
-  Marktteilnehmer, nachgelagerte Nicht-KMU-Marktteilnehmer und Nicht-KMU-Händler, 10-Jahres-
-  Aufbewahrungsfrist für Kontrollaufzeichnungen (Abs. 14), Umweltinformations-Fiktion nach
-  RL 2003/4/EG (Abs. 15) sowie Sofort-Aussetzungsfristen nach Art. 17 Abs. 3 (`3 Arbeitstage` bzw.
-  `72 Stunden` bei verderblichen Erzeugnissen).
+  `3 %` (normales Risiko, Abs. 8) und doppelte `9 %-Akteurs- + 9 %-Mengen-Quote` **je einzelnem
+  relevanten Erzeugnis** (hohes Risiko, Abs. 9, über `ErzeugnisMengenPruefungArt16` ohne
+  unzulässige Summenverrechnung!) sowie je relevantem Rohstoff einzeln (Abs. 11, mit ehrlicher
+  Prüfung auf vollständige 7-Rohstoff-Abdeckung statt stiller Bejahung leerer Listen `[]`),
+  Beschränkung des Quoten-Nenners auf Marktteilnehmer, nachgelagerte Nicht-KMU-Marktteilnehmer und
+  Nicht-KMU-Händler, 10-Jahres-Aufbewahrungsfrist für Kontrollaufzeichnungen (Abs. 14),
+  Umweltinformations-Fiktion nach RL 2003/4/EG (Abs. 15) sowie Sofort-Aussetzungsfristen nach
+  Art. 17 Abs. 3 (`3 Arbeitstage` bzw. `72 Stunden` bei verderblichen Erzeugnissen).
 * **Art. 23–24 (Einstweilige Maßnahmen & Korrekturmaßnahmen):** Anlässe nach Art. 23 Buchst. a–c,
   Mindestkatalog nach Art. 24 Abs. 2 Buchst. a–d, zwingende Behebung von Mängeln der
   Sorgfaltspflichtregelung (Abs. 3) und behördliche Durchsetzung nach Fristablauf (Abs. 4).
 * **Art. 25 (Sanktionen & Geldbußenobergrenze):** Exakte ganzzahlige Prüfung der
   **4-%-Mindestobergrenze** am jährlichen unionsweiten Gesamtumsatz juristischer Personen
   (`hoechstbetrag * 100 ≥ unionsUmsatz * 4`) samt **Gewinnabschöpfungs-Übersteigungsgebot**
-  (`hoechstbetrag > potenziellerGewinn`), höchstens `12 Monate` Vergabeausschluss (Abs. 2 Buchst. d),
+  (`hoechstbetrag > potenziellerGewinn`) ausschließlich für juristische Personen (Art. 25 Abs. 2
+  Buchst. a Halbsatz 2) im Kontrast zu natürlichen Personen (Halbsatz 1: Wirksamkeit,
+  Verhältnismäßigkeit, tatsächliche Gewinnabschöpfung/Einziehung → ehrlich `.offen` bei fehlender
+  gesonderter Feststellung), höchstens `12 Monate` Vergabeausschluss (Abs. 2 Buchst. d),
   Verkehrs- und Art.-13-Verbot bei schwerwiegendem oder wiederholtem Verstoß (Buchst. e–f) sowie
   `30-Tage`-Mitteilungsfrist ab Rechtskraft (Abs. 3). Hinweis auf den fortbestehenden Verweis auf
   RL 2008/99/EG in Art. 25 Abs. 1 (trotz Neubekanntmachung durch `VO (EU) 2025/2650`), rechtlich
@@ -44,7 +50,8 @@ Modelliert:
   VO (EU) 2019/1020 (Art. 26 Abs. 1 Satz 3), Pflicht zur Referenz- bzw. Identifikationsnummer-Angabe
   mit Ausnahme für Ausfuhren nachgelagerter Marktteilnehmer (Art. 26 Abs. 4 Satz 3),
   Übergangsregelung vor/ab Einrichtung von EU CSW-CERTEX (Art. 26 Abs. 5–9; Frist durch
-  `VO (EU) 2025/2650` vom `30. 6. 2028` auf den **`1. Dezember 2029`** verschoben) und
+  `VO (EU) 2025/2650` vom `30. 6. 2028` auf den **`1. Dezember 2029`** verschoben) mit ehrlicher
+  Abbildung unbekannter Referenzvorlage und unbekannten Zollstatus (`.unbekannt` → `.offen`) sowie
   Ausschluss der Konformitätsfiktion bei Zollfreigabe (Art. 26 Abs. 10).
 * **Art. 31–32 (Begründete Bedenken & Zugang zur Justiz):** Einreichungsrecht jeder natürlichen
   oder juristischen Person, `30-Tage`-Unterrichtungsfrist (mit mitgliedstaatlicher
@@ -149,6 +156,13 @@ def art25_1 : Zitat := zitat "02023R1115-20260918" "Art. 25 Abs. 1"
   "Unbeschadet der Verpflichtungen, denen sie gemäß der Richtlinie 2008/99/EG des Europäischen \
   Parlaments und des Rates"
 
+def art25_2_a_allgemein : Zitat := zitat "02023R1115-20260918" "Art. 25 Abs. 2 Buchst. a"
+  "Geldstrafen oder Geldbußen, die im Verhältnis zu der Umweltschädigung und zum Wert der \
+  relevanten Rohstoffe oder relevanten Erzeugnisse stehen, wobei die Höhe solcher Geldstrafen oder \
+  Geldbußen so berechnet wird, dass bei den Verantwortlichen der wirtschaftliche Gewinn aus ihren \
+  Verstößen tatsächlich abgeschöpft wird, und die Sanktionen bei wiederholten Verstößen \
+  schrittweise angehoben werden;"
+
 def art25_2_a : Zitat := zitat "02023R1115-20260918" "Art. 25 Abs. 2 Buchst. a"
   "wenn es sich um eine juristische Person handelt, wird der Höchstbetrag der Geldstrafe oder \
   Geldbuße auf mindestens 4 % des nach dem Verfahren zur Berechnung des Gesamtumsatzes gemäß \
@@ -222,7 +236,25 @@ def dvo2025_1093_hochrisiko : Zitat := zitat "32025R1093" "Anhang (Hochrisikolä
 def dvo2025_1093_de_artefakt : Zitat := zitat "32025R1093" "Anhang (DE-Eintrag)"
   "Antigua und Barbuda, Arabische Republik, Armenien,"
 
+def dvo2025_1093_zentralafrika_de : Zitat := zitat "32025R1093" "Anhang (DE-Eintrag Zentralafrika)"
+  "Vietnam, Zentralafrikanische Republik, Zypern."
+
 /-! ## 1. Länder-Benchmarking (Art. 29 & `DVO (EU) 2025/1093`) -/
+
+/-- Auslegungslesart zur **verifizierten Sprachdivergenz in Anhang `DVO (EU) 2025/1093`**:
+    Der Anhang listet **141** Einträge in DE (inkl. Phantom-Eintrag „Arabische Republik“ neben
+    „Syrien“), **140** Einträge in EN und nur **139** Einträge in FR — im französischen Amtsblatt
+    fehlt die **Zentralafrikanische Republik** (*République centrafricaine*) vollständig! -/
+inductive LesartDvo2025_1093Zentralafrika where
+  /-- Mehrsprachige Auslegung (DE „Zentralafrikanische Republik“, EN „Central African Republic“
+      und offizielle Länderliste der Kommission): Niedrigrisikoland (`.gering`). -/
+  | deEnUndKommissionsliste
+  /-- Isolierte Lesart des französischen Amtsblatts `32025R1093` (139 statt 140 Niedrigrisikoländer):
+      Über die Auffangregel des Art. 1 Abs. 2 DVO `2025/1093` gilt die Zentralafrikanische Republik
+      dort als Land mit normalem Risiko (`.normal`) — mit unmittelbaren Folgen für Art. 13 und die
+      Kontrollquote (`3 %` statt `1 %`). -/
+  | frAmtsblattIsoliert
+deriving DecidableEq, Repr
 
 /-- Repräsentative Referenzländer für die Live-Prüfung der `DVO (EU) 2025/1093` (alle vier
     Hochrisikoländer sowie zentrale Länder mit geringem bzw. normalem Risiko). -/
@@ -232,12 +264,13 @@ inductive ReferenzLand where
   | nordkorea
   | myanmar
   | russland
-  -- Beispiele aus den 140 Ländern mit geringem Risiko (alle 27 EU-MS + u. a. USA, Kanada, China, Vietnam):
+  -- Beispiele aus den 140 Ländern mit geringem Risiko (alle 27 EU-MS + u. a. USA, Kanada, Vietnam, Ghana, Zentralafrikanische Republik):
   | euMitgliedstaat (ms : Mitgliedstaat)
   | vereinigteStaaten
   | kanada
   | vietnam
   | ghana
+  | zentralafrikanischeRepublik
   -- Beispiele nicht im Anhang aufgeführter Länder (kraft Art. 1 Abs. 2 DVO 2025/1093: normales Risiko):
   | brasilien
   | indonesien
@@ -246,19 +279,26 @@ inductive ReferenzLand where
   | kolumbien
 deriving DecidableEq, Repr
 
-/-- Zeitbezogene Risikoeinstufung eines Referenzlandes nach Art. 29 Abs. 2 EUDR und Art. 1
-    `DVO (EU) 2025/1093`:
-    * Vor dem `26. Mai 2025` (Inkrafttreten `DVO (EU) 2025/1093`) gilt seit dem `29. Juni 2023`
-      einheitlich `.normal` für alle Länder (Art. 29 Abs. 2 Satz 1).
-    * Ab dem `26. Mai 2025` gelten die Einstufungen des Anhangs der `DVO (EU) 2025/1093`
-      (alle nicht gelisteten Länder verbleiben nach Art. 1 Abs. 2 bei `.normal`). -/
-def landRisikoStufeAmDatum (datum : DatumZahl) (land : ReferenzLand) : RisikoKategorieLand :=
+/-- Zeit- und sprachlesartbezogene Risikoeinstufung eines Referenzlandes nach Art. 29 Abs. 2 EUDR
+    und Art. 1 `DVO (EU) 2025/1093`. -/
+def landRisikoStufeNachLesart (lesart : LesartDvo2025_1093Zentralafrika) (datum : DatumZahl)
+    (land : ReferenzLand) : RisikoKategorieLand :=
   if datum < stichtagDvo2025_1093Inkrafttreten then .normal
   else
     match land with
     | .belarus | .nordkorea | .myanmar | .russland => .hoch
     | .euMitgliedstaat _ | .vereinigteStaaten | .kanada | .vietnam | .ghana => .gering
+    | .zentralafrikanischeRepublik =>
+      match lesart with
+      | .deEnUndKommissionsliste => .gering
+      | .frAmtsblattIsoliert => .normal
     | .brasilien | .indonesien | .malaysia | .coteDIvoire | .kolumbien => .normal
+
+/-- Zeitbezogene Risikoeinstufung eines Referenzlandes nach der mehrsprachigen Auslegung
+    (DE/EN und offizielle Kommissionsliste) gemäß Art. 29 Abs. 2 EUDR und Art. 1
+    `DVO (EU) 2025/1093`. -/
+def landRisikoStufeAmDatum (datum : DatumZahl) (land : ReferenzLand) : RisikoKategorieLand :=
+  landRisikoStufeNachLesart .deEnUndKommissionsliste datum land
 
 /-- Art. 29 Abs. 5–7: Hat die Kommission die zwingenden Verfahrensgarantien (formale Mitteilung
     mit Gründen, Antwortmöglichkeit, spezifischer Dialog bei Hochrisiko) vor einer
@@ -296,6 +336,29 @@ def zaehltInKontrollQuoteArt16 (rolle : AkteursRolle) (groesse : Unternehmensgro
 def quoteErfuelltExakt (kontrolliert gesamt prozent : Nat) : Bool :=
   kontrolliert * 100 ≥ gesamt * prozent
 
+/-- Art. 16 Abs. 9: Mengenprüfung für *ein* einzelnes relevantes Erzeugnis eines Hochrisiko-
+    Rohstoffs (z. B. bestimmte KN-Position). Art. 16 Abs. 9 verlangt 9 % der Menge **jedes**
+    relevanten Erzeugnisses — eine Verrechnung von Übererfüllung bei Erzeugnis A (`180/1000`) mit
+    Untererfüllung bei Erzeugnis B (`0/1000`) über eine Summenzeile (`180/2000`) ist unzulässig! -/
+structure ErzeugnisMengenPruefungArt16 where
+  /-- Bezeichnung oder KN-Code des relevanten Erzeugnisses. -/
+  erzeugnisKennung : String
+  /-- Gesamtmenge dieses einzelnen relevanten Erzeugnisses im Vorjahr (ganzzahlig in gleicher
+      Einheit, z. B. kg). -/
+  gesamtMengeVorjahr : Nat
+  /-- Überprüfte Menge dieses einzelnen relevanten Erzeugnisses in derselben Einheit. -/
+  kontrollierteMenge : Nat
+deriving DecidableEq, Repr
+
+/-- Exakte 9-%-Mengenquotenprüfung für ein einzelnes relevantes Erzeugnis nach Art. 16 Abs. 9. -/
+def erzeugnisMengenQuoteErfuelltArt16Abs9 (m : ErzeugnisMengenPruefungArt16) : Bool :=
+  quoteErfuelltExakt m.kontrollierteMenge m.gesamtMengeVorjahr 9
+
+/-- Einzelprüfung aller übergebenen Erzeugnismengen (bewahrt die Einzelergebnisse wie
+    `[true, false]` ohne unzulässige Aufsummierung!). -/
+def erzeugnisMengenQuotenEinzelnArt16Abs9 (ms : List ErzeugnisMengenPruefungArt16) : List Bool :=
+  ms.map erzeugnisMengenQuoteErfuelltArt16Abs9
+
 /-- Sachverhalt zur Prüfung der jährlichen Kontrollquote eines Mitgliedstaats für *einen*
     relevanten Rohstoff und *eine* Länder-Risikostufe nach Art. 16 Abs. 8–11. -/
 structure KontrollQuotenPruefung where
@@ -307,32 +370,52 @@ structure KontrollQuotenPruefung where
   /-- Anzahl der nach Art. 16 Abs. 11 (Art. 18 Abs. 1 Buchst. a–b bzw. Art. 19 Abs. 1)
       vollständig überprüften Akteure. -/
   kontrollierteAkteure : Nat
-  /-- Gesamtmenge des relevanten Erzeugnisses (ganzzahlig in gleicher Einheit, z. B. kg) —
-      rechtlich verpflichtend zu prüfen bei `.hoch` (Art. 16 Abs. 9). -/
-  gesamtMengeVorjahr : Nat
-  /-- Überprüfte Menge des relevanten Erzeugnisses in derselben Einheit. -/
-  kontrollierteMenge : Nat
+  /-- Art. 16 Abs. 9 (maßgeblich für `.hoch`): Einzelne Mengenprüfungen für **jedes** relevante
+      Erzeugnis dieses Rohstoffs. Bei `.hoch` und `gesamtAkteureVorjahr > 0` darf eine leere Liste
+      `[]` *nicht* zu `.ja` führen! -/
+  erzeugnisMengen : List ErzeugnisMengenPruefungArt16
+  /-- Expliziter Vollständigkeitsvertrag für Art. 16 Abs. 9: Deckt `erzeugnisMengen` sämtliche
+      relevanten Erzeugnisse dieses Rohstoffs aus Hochrisikoländern einzeln ab?
+      (`none` → ehrlich `.offen`; `some false` → `.nein`). -/
+  alleRelevantenErzeugnisseAbgedeckt : Option Bool := some true
 deriving DecidableEq, Repr
 
 /-- Art. 16 Abs. 8–11: Erfüllt der Mitgliedstaat die jährliche Kontrollquote für diesen Rohstoff
     und diese Risikostufe exakt (ohne Rundungsfehler)?
     * `.gering`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 1`
     * `.normal`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 3`
-    * `.hoch`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 9` **UND**
-      `kontrollierteMenge * 100 ≥ gesamtMengeVorjahr * 9`. -/
-def kontrollQuoteErfuelltArt16 (p : KontrollQuotenPruefung) : Bool :=
+    * `.hoch`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 9` **UND** für **jedes**
+      einzelne relevante Erzeugnis `kontrollierteMenge * 100 ≥ gesamtMengeVorjahr * 9` samt
+      nicht-leerer Einzelabdeckung bei `gesamtAkteureVorjahr > 0` und Vollständigkeitsvertrag
+      (`alleRelevantenErzeugnisseAbgedeckt`). -/
+def kontrollQuoteErfuelltArt16 (p : KontrollQuotenPruefung) : Ergebnis :=
   let akteureOk :=
     quoteErfuelltExakt p.kontrollierteAkteure p.gesamtAkteureVorjahr
       (kontrollQuoteAkteureProzent p.risikoStufe)
-  match p.risikoStufe with
-  | .gering | .normal => akteureOk
-  | .hoch => akteureOk && quoteErfuelltExakt p.kontrollierteMenge p.gesamtMengeVorjahr 9
+  if !akteureOk then .nein
+  else
+    match p.risikoStufe with
+    | .gering | .normal => .ja
+    | .hoch =>
+      if !(p.erzeugnisMengen.all erzeugnisMengenQuoteErfuelltArt16Abs9) then .nein
+      else if p.erzeugnisMengen.isEmpty && p.gesamtAkteureVorjahr > 0 then
+        -- Bei aktiven Hochrisiko-Akteuren ohne Erzeugnismengen-Zeilen darf Art. 16 Abs. 9
+        -- niemals als erfüllt (`.ja`) bejaht werden!
+        match p.alleRelevantenErzeugnisseAbgedeckt with
+        | some false => .nein
+        | _ => .offen
+      else
+        optionBoolZuErgebnis p.alleRelevantenErzeugnisseAbgedeckt
 
-/-- Art. 16 Abs. 11 Satz 1: Die quantifizierten Kontrollziele müssen für *jeden* der relevanten
-    Rohstoffe einzeln erfüllt werden (keine Verrechnung von Übererfüllung bei einem Rohstoff mit
-    Untererfüllung bei einem anderen!). -/
-def alleRohstoffQuotenErfuelltArt16 (pruefungen : List KontrollQuotenPruefung) : Bool :=
-  pruefungen.all kontrollQuoteErfuelltArt16
+/-- Art. 16 Abs. 11 Satz 1: Die quantifizierten Kontrollziele müssen für **jeden** der sieben
+    relevanten Rohstoffe einzeln erfüllt werden (keine Verrechnung zwischen Rohstoffen, und eine
+    leere oder unvollständige Liste `[]` liefert ehrlich `.offen` statt still `.ja`!). -/
+def alleRohstoffQuotenErfuelltArt16 (pruefungen : List KontrollQuotenPruefung) : Ergebnis :=
+  if pruefungen.isEmpty then .offen
+  else if pruefungen.any (fun p => kontrollQuoteErfuelltArt16 p == .nein) then .nein
+  else if pruefungen.any (fun p => kontrollQuoteErfuelltArt16 p == .offen) then .offen
+  else if RelevanterRohstoff.alle.all (fun r => pruefungen.any (fun p => p.rohstoff == r)) then .ja
+  else .offen
 
 /-- Art. 16 Abs. 14: Ist die 10-Jahres-Aufbewahrungsfrist für Kontrollaufzeichnungen erfüllt? -/
 def aufbewahrungKontrollAktenKonform (jahre : Nat) : Bool :=
@@ -378,19 +461,25 @@ def korrekturMassnahmenKonformArt24 (massnahmen : List KorrekturMassnahmeArt24)
   if massnahmen.isEmpty || !maengelSorgfaltspflichtBehoben then .nein
   else optionBoolZuErgebnis geeignetUndVerhaeltnismaessig
 
-/-- Art. 25 Abs. 2 Buchst. a: Exakte ganzzahlige Prüfung (z. B. in Euro-Cent), ob ein nationaler
-    gesetzlicher Geldbußen-Höchstbetrag für juristische Personen die doppelte Unionsmindestanforderung
-    erfüllt:
-    1. mindestens `4 %` des jährlichen unionsweiten Gesamtumsatzes im Vorjahr
-       (`hoechstbetrag * 100 ≥ unionsUmsatzVorjahr * 4`), **und**
-    2. gegebenenfalls so erhöht, dass er **streng höher** ausfällt als der potenzielle
-       wirtschaftliche Gewinn (`hoechstbetrag > potenziellerWirtschaftlicherGewinn`). -/
+/-- Art. 25 Abs. 1 & Abs. 2 Buchst. a: Prüfung der gesetzlichen Geldbußen-Obergrenze.
+    * **Juristische Personen** (`istJuristischePerson = true`, Art. 25 Abs. 2 Buchst. a Halbsatz 2):
+      Exakte ganzzahlige Prüfung beider unionsrechtlicher Mindestgrenzen:
+      1. mindestens `4 %` des jährlichen unionsweiten Gesamtumsatzes im Vorjahr
+         (`hoechstbetrag * 100 ≥ unionsUmsatzVorjahr * 4`), **und**
+      2. gegebenenfalls so erhöht, dass er **streng höher** ausfällt als der potenzielle
+         wirtschaftliche Gewinn (`hoechstbetrag > potenziellerWirtschaftlicherGewinn`).
+    * **Natürliche Personen** (`istJuristischePerson = false`, Art. 25 Abs. 1 & Abs. 2 Buchst. a
+      Halbsatz 1 i. V. m. Buchst. b–c): Weder die `4-%`-Umsatzgrenze noch das strikte
+      Übersteigungsgebot des Halbsatzes 2 gelten; maßgeblich sind Wirksamkeit, Verhältnismäßigkeit,
+      Abschreckung, tatsächliche Gewinnabschöpfung (einschl. Einziehung nach Buchst. b–c) und
+      stufenweise Erhöhung bei Wiederholung. Ohne gesonderte Feststellung dieser allgemeinen
+      Anforderungen (`none`) bleibt das Ergebnis — auch bei `hoechstbetrag == potenziellerGewinn` —
+      ehrlich `.offen`. -/
 def bussgeldObergrenzeKonformArt25 (istJuristischePerson : Bool)
-    (unionsUmsatzVorjahr hoechstbetrag potenziellerWirtschaftlicherGewinn : Nat) : Ergebnis :=
+    (unionsUmsatzVorjahr hoechstbetrag potenziellerWirtschaftlicherGewinn : Nat)
+    (allgemeineAnforderungenNatuerlichePersonErfuellt : Option Bool := none) : Ergebnis :=
   if !istJuristischePerson then
-    -- Für natürliche Personen schreibt Art. 25 Abs. 2 Buchst. a keinen festen 4-%-Satz vor,
-    -- wohl aber wirksame Gewinnabschöpfung und Verhältnismäßigkeit.
-    if hoechstbetrag > potenziellerWirtschaftlicherGewinn then .offen else .nein
+    optionBoolZuErgebnis allgemeineAnforderungenNatuerlichePersonErfuellt
   else if hoechstbetrag * 100 ≥ unionsUmsatzVorjahr * bussgeldMindestObergrenzeProzent &&
           hoechstbetrag > potenziellerWirtschaftlicherGewinn then
     .ja
@@ -448,7 +537,7 @@ def referenznummerAnZollErforderlichArt26 (verfahren : ZollVerfahrenEUDR) (rolle
     | _, _ => true
 
 /-- Status der Sorgfaltserklärung im Informationssystem (Art. 33) bei Abruf über EU CSW-CERTEX
-    (Art. 26 Abs. 6–9). -/
+    (Art. 26 Abs. 6–9), einschließlich `.unbekannt` für noch ungeklärte Zollstatuslagen. -/
 inductive ZollStatusArt26 where
   /-- Kein Kontrollbedarf nach Art. 17 Abs. 2 festgestellt (Art. 26 Abs. 8 Buchst. a). -/
   | keinKontrollbedarf
@@ -459,32 +548,40 @@ inductive ZollStatusArt26 where
   | aussetzungBeendetOderAufgehoben
   /-- Zuständige Behörde hat Nichtkonformität festgestellt und mitgeteilt (Art. 26 Abs. 9). -/
   | nichtKonformFestgestellt
+  /-- Status im Informationssystem ist noch ungeklärt (`→ .offen`, sofern keine sonstige Sperre). -/
+  | unbekannt
 deriving DecidableEq, Repr
 
 /-- Art. 26 Abs. 4–9 i. V. m. Art. 28 Abs. 1: Darf die Zollbehörde die Überlassung zum
     zollrechtlich freien Verkehr oder zur Ausfuhr nach EUDR gestatten?
     * Vor Einrichtung der elektronischen Schnittstelle EU CSW-CERTEX (Art. 28 Abs. 1, Frist
       `1. Dezember 2029`) gelten Art. 26 Abs. 6–9 noch nicht; fehlt eine nach Art. 26 Abs. 4
-      erforderliche Referenz- bzw. Identifikationsnummer, ist die Überlassung unzulässig (`.nein`),
-      andernfalls richtet sich die Freigabe nach dem Behördenaustausch nach Art. 27 (`.offen`).
-    * Ab Einrichtung der Schnittstelle greift das automatisierte Prüfsystem der Art. 26 Abs. 6–9. -/
+      erforderliche Referenz- bzw. Identifikationsnummer (`some false`), ist die Überlassung
+      unzulässig (`.nein`), andernfalls richtet sich die Freigabe nach dem Behördenaustausch nach
+      Art. 27 (`.offen`, bzw. `.nein` bei verneinten sonstigen Zollformalitäten).
+    * Ab Einrichtung der Schnittstelle greift das automatisierte Prüfsystem der Art. 26 Abs. 6–9;
+      unbekannte Referenzvorlage (`none`) oder unbekannter Zollstatus (`.unbekannt`) führen ehrlich
+      zu `.offen` (Kleene-monoton!). -/
 def zollUeberlassungZulaessigArt26 (verfahren : ZollVerfahrenEUDR) (rolle : AkteursRolle)
-    (cswCertexEingerichtet : Bool) (referenzOderIdVorgelegt : Bool)
+    (cswCertexEingerichtet : Bool) (referenzOderIdVorgelegt : Option Bool)
     (ueberSchnittstelleArt28Abs2 : Bool) (status : ZollStatusArt26)
     (sonstigeZollFormalitaetenErfuellt : Option Bool) : Ergebnis :=
-  if referenznummerAnZollErforderlichArt26 verfahren rolle ueberSchnittstelleArt28Abs2 &&
-     !referenzOderIdVorgelegt then
-    .nein
-  else if !cswCertexEingerichtet then
-    -- Art. 26 Abs. 5 Buchst. a: Abs. 6–9 gelten noch nicht; Austausch nach Art. 27 maßgeblich.
-    match sonstigeZollFormalitaetenErfuellt with
-    | some false => .nein
-    | _ => .offen
-  else
-    match status with
-    | .nichtKonformFestgestellt | .kontrolleAussetzungAktiv => .nein
-    | .keinKontrollbedarf | .aussetzungBeendetOderAufgehoben =>
-      optionBoolZuErgebnis sonstigeZollFormalitaetenErfuellt
+  let refOk : Ergebnis :=
+    if referenznummerAnZollErforderlichArt26 verfahren rolle ueberSchnittstelleArt28Abs2 then
+      optionBoolZuErgebnis referenzOderIdVorgelegt
+    else .ja
+  let pruefOk : Ergebnis :=
+    if !cswCertexEingerichtet then
+      -- Art. 26 Abs. 5 Buchst. a: Abs. 6–9 gelten noch nicht; Austausch nach Art. 27 maßgeblich.
+      ergebnisUnd .offen (optionBoolZuErgebnis sonstigeZollFormalitaetenErfuellt)
+    else
+      match status with
+      | .nichtKonformFestgestellt | .kontrolleAussetzungAktiv => .nein
+      | .unbekannt =>
+        ergebnisUnd .offen (optionBoolZuErgebnis sonstigeZollFormalitaetenErfuellt)
+      | .keinKontrollbedarf | .aussetzungBeendetOderAufgehoben =>
+        optionBoolZuErgebnis sonstigeZollFormalitaetenErfuellt
+  ergebnisUnd refOk pruefOk
 
 /-! ## 5. Begründete Bedenken (Art. 31) und Zugang zur Justiz (Art. 32) -/
 
@@ -520,15 +617,15 @@ def zugangZurJustizArt32 (ausreichendesInteresseNachNationalemRecht : Option Boo
 /-! ## Beidseitige Grenzwert-, Quoten-, Bußgeld- und Benchmarking-Theoreme -/
 
 /-- **Exakte Kontrollquoten-Kante Art. 16 Abs. 8 (`3 %`, ohne Rundungsfehler):**
-    Bei `101` Akteuren im Vorjahr reichen `3` kontrollierte Akteure *nicht* (`300 < 303` → `false`),
-    erst `4` kontrollierte Akteure erfüllen die 3-%-Quote (`400 ≥ 303` → `true`). -/
+    Bei `101` Akteuren im Vorjahr reichen `3` kontrollierte Akteure *nicht* (`300 < 303` → `.nein`),
+    erst `4` kontrollierte Akteure erfüllen die 3-%-Quote (`400 ≥ 303` → `.ja`). -/
 theorem kontrollquote_3prozent_exakt_101 :
     kontrollQuoteErfuelltArt16
       { rohstoff := .soja, risikoStufe := .normal, gesamtAkteureVorjahr := 101,
-        kontrollierteAkteure := 3, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 } = false ∧
+        kontrollierteAkteure := 3, erzeugnisMengen := [] } = .nein ∧
     kontrollQuoteErfuelltArt16
       { rohstoff := .soja, risikoStufe := .normal, gesamtAkteureVorjahr := 101,
-        kontrollierteAkteure := 4, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 } = true :=
+        kontrollierteAkteure := 4, erzeugnisMengen := [] } = .ja :=
   ⟨rfl, rfl⟩
 
 /-- **Exakte Kontrollquoten-Kante Art. 16 Abs. 10 (`1 %`):**
@@ -536,45 +633,75 @@ theorem kontrollquote_3prozent_exakt_101 :
 theorem kontrollquote_1prozent_exakt_101 :
     kontrollQuoteErfuelltArt16
       { rohstoff := .holz, risikoStufe := .gering, gesamtAkteureVorjahr := 101,
-        kontrollierteAkteure := 1, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 } = false ∧
+        kontrollierteAkteure := 1, erzeugnisMengen := [] } = .nein ∧
     kontrollQuoteErfuelltArt16
       { rohstoff := .holz, risikoStufe := .gering, gesamtAkteureVorjahr := 101,
-        kontrollierteAkteure := 2, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 } = true :=
+        kontrollierteAkteure := 2, erzeugnisMengen := [] } = .ja :=
   ⟨rfl, rfl⟩
 
-/-- **Doppelte Hochrisiko-Quote Art. 16 Abs. 9 (`9 %` Akteure UND `9 %` Menge):**
-    Selbst wenn `10 %` der Akteure kontrolliert wurden, scheitert die Quote, sobald nur `89 kg` von
-    `1 000 kg` (`8,9 %`) geprüft wurden; erst ab `90 kg` (`9,0 %`) ist sie erfüllt. -/
-theorem kontrollquote_9prozent_doppelt_menge_entscheidend :
+/-- **Doppelte Hochrisiko-Quote Art. 16 Abs. 9 (`9 %` Akteure UND `9 %` Menge je Erzeugnis):**
+    1. Einzelnes Erzeugnis: `89/1000` (`8,9 %`) scheitert (`.nein`), `90/1000` (`9,0 %`) genügt (`.ja`).
+    2. Keine Quersubventionierung zwischen Erzeugnissen: `10/101` Akteure mit zwei Erzeugnissen
+       `180/1000` und `0/1000` (zusammen scheinbar `180/2000 = 9 %`) ergibt in der Einzelprüfung
+       `[true, false]` → insgesamt `.nein`!
+    3. Leere Erzeugnisliste `[]` bei aktiven Hochrisiko-Akteuren (`101 > 0`) ergibt niemals `.ja`,
+       sondern ehrlich `.offen`; ebenso ergibt `alleRohstoffQuotenErfuelltArt16 [] = .offen`. -/
+theorem kontrollquote_9prozent_doppelt_erzeugnis_einzeln :
     kontrollQuoteErfuelltArt16
       { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 100,
-        kontrollierteAkteure := 10, gesamtMengeVorjahr := 1000, kontrollierteMenge := 89 } = false ∧
+        kontrollierteAkteure := 10,
+        erzeugnisMengen := [{ erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000,
+                              kontrollierteMenge := 89 }] } = .nein ∧
     kontrollQuoteErfuelltArt16
       { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 100,
-        kontrollierteAkteure := 10, gesamtMengeVorjahr := 1000, kontrollierteMenge := 90 } = true :=
-  ⟨rfl, rfl⟩
+        kontrollierteAkteure := 10,
+        erzeugnisMengen := [{ erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000,
+                              kontrollierteMenge := 90 }] } = .ja ∧
+    erzeugnisMengenQuotenEinzelnArt16Abs9
+      [ { erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000, kontrollierteMenge := 180 },
+        { erzeugnisKennung := "4412", gesamtMengeVorjahr := 1000, kontrollierteMenge := 0 } ] =
+      [true, false] ∧
+    kontrollQuoteErfuelltArt16
+      { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 101,
+        kontrollierteAkteure := 10,
+        erzeugnisMengen :=
+          [ { erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000, kontrollierteMenge := 180 },
+            { erzeugnisKennung := "4412", gesamtMengeVorjahr := 1000, kontrollierteMenge := 0 } ] } = .nein ∧
+    kontrollQuoteErfuelltArt16
+      { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 101,
+        kontrollierteAkteure := 10, erzeugnisMengen := [] } = .offen ∧
+    alleRohstoffQuotenErfuelltArt16 [] = .offen :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Art. 16 Abs. 11 Rohstoff-Trennung:** Übererfüllung bei Kaffee (`20 %`) heilt eine
-    Untererfüllung bei Holz (`0 %`) nicht. -/
+/-- **Art. 16 Abs. 11 Rohstoff-Trennung & Vollständigkeit:**
+    Übererfüllung bei Kaffee (`20 %`) heilt eine Untererfüllung bei Holz (`0 %`) nicht (`.nein`),
+    und eine unvollständige Liste mit nur einem erfüllten Rohstoff bleibt ehrlich `.offen`. -/
 theorem kontrollquote_keine_quersubventionierung_zwischen_rohstoffen :
     alleRohstoffQuotenErfuelltArt16
       [ { rohstoff := .kaffee, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
-          kontrollierteAkteure := 20, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 },
+          kontrollierteAkteure := 20, erzeugnisMengen := [] },
         { rohstoff := .holz, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
-          kontrollierteAkteure := 0, gesamtMengeVorjahr := 0, kontrollierteMenge := 0 } ] = false :=
-  rfl
+          kontrollierteAkteure := 0, erzeugnisMengen := [] } ] = .nein ∧
+    alleRohstoffQuotenErfuelltArt16
+      [ { rohstoff := .kaffee, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
+          kontrollierteAkteure := 20, erzeugnisMengen := [] } ] = .offen :=
+  ⟨rfl, rfl⟩
 
-/-- **Exakte Geldbußen-Obergrenze Art. 25 Abs. 2 Buchst. a (`≥ 4 %` Umsatz UND `> Gewinn`):**
-    1. Umsatz-Kante bei `101`: `4` genügt nicht (`400 < 404` → `.nein`), `5` genügt (`500 ≥ 404` → `.ja`).
-    2. Gewinnabschöpfungs-Kante: Selbst wenn `4 000` exakt `4 %` von `100 000` sind, genügt
-       `hoechstbetrag = 4 000` bei einem potenziellen Gewinn von `4 000` *nicht* (muss streng höher
-       sein!); erst `4 001` erfüllt Art. 25 Abs. 2 Buchst. a. -/
+/-- **Exakte Geldbußen-Obergrenze Art. 25 Abs. 2 Buchst. a (`≥ 4 %` Umsatz UND `> Gewinn` bei
+    juristischen Personen vs. `.offen` bei natürlichen Personen):**
+    1. Juristische Person: Umsatz-Kante bei `101` (`4` → `.nein`, `5` → `.ja`) und striktes
+       Gewinnübersteigungsgebot (`4000 == 4000` → `.nein`, `4001 > 4000` → `.ja`).
+    2. Natürliche Person: Gleichheit `401 == 401` führt *nicht* automatisch zu `.nein`, sondern
+       bleibt ohne Prüfung der allgemeinen Kriterien des Halbsatzes 1 (Wirksamkeit,
+       Verhältnismäßigkeit, Abschöpfung/Einziehung) ehrlich `.offen`. -/
 theorem bussgeld_obergrenze_4prozent_und_gewinn_exakt :
     bussgeldObergrenzeKonformArt25 true 101 4 0 = .nein ∧
     bussgeldObergrenzeKonformArt25 true 101 5 0 = .ja ∧
     bussgeldObergrenzeKonformArt25 true 100000 4000 4000 = .nein ∧
-    bussgeldObergrenzeKonformArt25 true 100000 4001 4000 = .ja :=
-  ⟨rfl, rfl, rfl, rfl⟩
+    bussgeldObergrenzeKonformArt25 true 100000 4001 4000 = .ja ∧
+    bussgeldObergrenzeKonformArt25 false 10001 401 401 = .offen ∧
+    bussgeldObergrenzeKonformArt25 false 10001 401 401 (some true) = .ja :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Art. 25 Abs. 2 Buchst. d Vergabeausschluss-Cliff:** `12` Monate zulässig, `13` Monate unzulässig. -/
 theorem vergabeausschluss_12_monate_cliff :
@@ -591,13 +718,58 @@ theorem benchmarking_stichtag_20250526 :
     landRisikoStufeAmDatum 20250526 .belarus = .hoch ∧
     landRisikoStufeAmDatum 20250526 .brasilien = .normal := ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Art. 26 Abs. 4 Satz 3 Ausfuhr-Ausnahme für nachgelagerte Marktteilnehmer:**
+/-- **`DVO (EU) 2025/1093` Sprachdivergenz Zentralafrikanische Republik (DE/EN vs. FR):**
+    Im deutschen und englischen Anhang sowie in der Kommissionsliste ist die Zentralafrikanische
+    Republik als Niedrigrisikoland (`.gering`, `1 %`-Quote, Art.-13-fähig) gelistet; im
+    französischen Amtsblatt (`139` statt `140` Einträge) fehlt sie, was isoliert über Art. 1 Abs. 2
+    zu `.normal` (`3 %`-Quote, Art. 13 gesperrt → `.nein`) führt. -/
+theorem dvo2025_1093_zentralafrika_sprachdivergenz_folgen :
+    let stufeDeEn := landRisikoStufeNachLesart .deEnUndKommissionsliste 20250526 .zentralafrikanischeRepublik
+    let stufeFr := landRisikoStufeNachLesart .frAmtsblattIsoliert 20250526 .zentralafrikanischeRepublik
+    stufeDeEn = .gering ∧
+    stufeFr = .normal ∧
+    kontrollQuoteAkteureProzent stufeDeEn = 1 ∧
+    kontrollQuoteAkteureProzent stufeFr = 3 ∧
+    vereinfachteSorgfaltZulaessigArt13
+      { alleRohstoffeAusGeringRisikoLand := (stufeDeEn == .gering),
+        umgehungsUndVermischungsrisikoVernachlaessigbar := some true,
+        gegeninformationenOderBedenkenArt31 := some false,
+        anwendungArt13Untersagt := false } = .ja ∧
+    vereinfachteSorgfaltZulaessigArt13
+      { alleRohstoffeAusGeringRisikoLand := (stufeFr == .gering),
+        umgehungsUndVermischungsrisikoVernachlaessigbar := some true,
+        gegeninformationenOderBedenkenArt31 := some false,
+        anwendungArt13Untersagt := false } = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Art. 26 Abs. 4 Satz 3 Ausfuhr-Ausnahme & unbekannter Zollstatus:**
     Ein Marktteilnehmer muss bei Ausfuhr eine Referenznummer an den Zoll übermitteln (`true`),
-    ein nachgelagerter Marktteilnehmer bei Ausfuhr hingegen nicht (`false`). -/
-theorem art26_4_ausfuhr_ausnahme_nachgelagert :
+    ein nachgelagerter Marktteilnehmer bei Ausfuhr hingegen nicht (`false`); ein unbekannter
+    Zollstatus (`.unbekannt`) oder eine ungeklärte Referenzvorlage (`none`) ergeben ehrlich `.offen`. -/
+theorem art26_4_ausfuhr_ausnahme_und_unbekannter_status :
     referenznummerAnZollErforderlichArt26 .ausfuhr .marktteilnehmer false = true ∧
-    referenznummerAnZollErforderlichArt26 .ausfuhr .nachgelagerterMarktteilnehmer false = false :=
-  ⟨rfl, rfl⟩
+    referenznummerAnZollErforderlichArt26 .ausfuhr .nachgelagerterMarktteilnehmer false = false ∧
+    zollUeberlassungZulaessigArt26 .ueberlassungFreierVerkehr .marktteilnehmer true (some true)
+      false .unbekannt (some true) = .offen ∧
+    zollUeberlassungZulaessigArt26 .ueberlassungFreierVerkehr .marktteilnehmer true none
+      false .keinKontrollbedarf (some true) = .offen ∧
+    zollUeberlassungZulaessigArt26 .ueberlassungFreierVerkehr .marktteilnehmer true none
+      false .nichtKonformFestgestellt (some true) = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Kleene-Monotonie von `zollUeberlassungZulaessigArt26` (Referenzvorlage `none → some b`):** -/
+theorem zollUeberlassungZulaessigArt26_monoton_referenz
+    (v : ZollVerfahrenEUDR) (r : AkteursRolle) (csw art28 : Bool)
+    (st : ZollStatusArt26) (sonst : Option Bool) (b : Bool) :
+    ergebnisInfoLe
+      (zollUeberlassungZulaessigArt26 v r csw none art28 st sonst)
+      (zollUeberlassungZulaessigArt26 v r csw (some b) art28 st sonst) := by
+  unfold zollUeberlassungZulaessigArt26
+  by_cases h : referenznummerAnZollErforderlichArt26 v r art28 = true
+  · simp only [h, ↓reduceIte, optionBoolZuErgebnis]
+    exact ergebnisUnd_monoton (Or.inl rfl) (Or.inr rfl)
+  · simp only [h, Bool.false_eq_true, ↓reduceIte]
+    exact Or.inr rfl
 
 /-- **Art. 31 Abs. 3 Frist & Öffnungsklausel:** Ohne abweichende nationale Frist sind `30` Tage
     zulässig (`.ja`), `31` Tage unzulässig (`.nein`); bei bestehender nationaler Abweichung bleibt
