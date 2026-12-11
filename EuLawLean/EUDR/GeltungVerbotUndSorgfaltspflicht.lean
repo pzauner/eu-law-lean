@@ -75,10 +75,12 @@ Modelliert:
     `32024R3234` → `32025R2650` → `32026R2102`), einschließlich fassungsscharfer Begrenzung der
     Sonderregel für natürliche Personen in Art. 38 Abs. 3 auf `VO (EU) 2025/2650`, der
     Geschäftsvorgangs-Differenzierung (`ErstmaligesInverkehrbringen` vs. `Bereitstellung` vs.
-    `Ausfuhr`) samt Art.-3-Verknüpfung in Art. 37 Abs. 3, des bewiesenen
-    **Stichtags-Überlappungsfalls am `31. Dezember 2029`** zwischen Art. 37 Abs. 2 („bis zum“) und
-    Art. 37 Abs. 3 („ab dem“) sowie des Ausschlusses nachgelagerter KMU-Marktteilnehmer und
-    KMU-Händler vom Aufschub bis `30. Juni 2027` in Art. 38 Abs. 3.
+    `Ausfuhr`) samt Art.-3-Verknüpfung in Art. 37 Abs. 3, der ausdrücklichen **Doppellesart zur
+    Stichtagsgrenze am `31. Dezember 2029`** (Wortlautlesart `.wortlautInklusiv` mit eintägiger
+    Überlappung zwischen Art. 37 Abs. 2 „bis zum“ und Art. 37 Abs. 3 „ab dem“ gegenüber der
+    Verwaltungspraxis der Kommissionsleitlinie `C/2026/3896` `.kommissionsleitlinieExklusiv` mit
+    nahtlosem Übergang ohne Überlappung) sowie des Ausschlusses nachgelagerter KMU-Marktteilnehmer
+    und KMU-Händler vom Aufschub bis `30. Juni 2027` in Art. 38 Abs. 3.
 
 Nicht modelliert:
 * Einzelne forstökologische Begriffsmerkmale wie die Baumhöhen- bzw. Überschirmungsmessung (Art. 2 Nr. 4
@@ -607,8 +609,17 @@ structure ErzeugnisAnwendungsLage where
       Für Art. 37 Abs. 3 (Altholz ab `31. Dezember 2029`) ist ausschließlich
       `.erstmaligesInverkehrbringen` maßgeblich! -/
   geschaeftsvorgang : GeschaeftsvorgangEUDR
-  /-- Erzeugungsdatum des relevanten Erzeugnisses (für Art. 1 Abs. 2 & Art. 37 Abs. 3). -/
-  erzeugungsDatum : DatumZahl
+  /-- Erzeugungs-, Ernte- bzw. Einschlagdatum des **zugrunde liegenden relevanten Rohstoffs**
+      (Art. 1 Abs. 2 & Art. 37 Abs. 3). Nach Kommissionsleitlinie `C/2026/3896` (Abschnitt 3, S. 9)
+      ist bei Folgeerzeugnissen (z. B. Schokolade aus Kakao) rechtlich ausschließlich das
+      Erzeugungs-, Ernte- bzw. Einschlagdatum des zugrunde liegenden relevanten Rohstoffs maßgeblich
+      — **nicht** das spätere Herstellungs- oder Verarbeitungsdatum des Folgeerzeugnisses. -/
+  erzeugungsDatumRohstoff : DatumZahl
+  /-- Optionales späteres Verarbeitungs- bzw. Herstellungsdatum eines Folgeerzeugnisses
+      (z. B. Schokoladenherstellung `20240101` aus vor dem 29. Juni 2023 geerntetem Kakao):
+      für die zeitliche Grenze des Art. 1 Abs. 2 gemäß Kommissionsleitlinie `C/2026/3896`
+      Abschnitt 3 S. 9 rechtlich unerheblich; maßgeblich bleibt `erzeugungsDatumRohstoff`. -/
+  verarbeitungsDatumFolgeerzeugnis : Option DatumZahl := none
   /-- Datum des Inverkehrbringens, der Bereitstellung oder der Ausfuhr. -/
   handelsDatum : DatumZahl
   /-- Fällt das Holzerzeugnis unter Art. 2 Buchst. a VO (EU) Nr. 995/2010 (relevant für die
@@ -641,11 +652,11 @@ def erzeugnisAnwendungsUmfang (e : ErzeugnisAnwendungsLage) : AnwendungsUmfangEU
       | .ausAnhangIGestrichen | .nichtInAnhangI => .nichtErfasst
       | .neu2026_2102AbEnde2027 =>
         if e.handelsDatum < stichtagAnhangINeu2026 then .nichtErfasst
-        else if e.erzeugungsDatum < stichtagInkrafttreten then
+        else if e.erzeugungsDatumRohstoff < stichtagInkrafttreten then
           if altHolzArt37Abs3 then .nurArt3NachArt37Abs3Altholz else .nichtErfasst
         else .vollErfasst
       | .regulaerImAnhangI =>
-        if e.erzeugungsDatum < stichtagInkrafttreten then
+        if e.erzeugungsDatumRohstoff < stichtagInkrafttreten then
           if altHolzArt37Abs3 then .nurArt3NachArt37Abs3Altholz else .nichtErfasst
         else .vollErfasst
 
@@ -718,22 +729,42 @@ def altholzUebergangsStichtag : EudrFassung → DatumZahl
   | .nach2024_3234 => 20281231
   | .nach2025_2650 | .nach2026_2102 => 20291231
 
+/-- Auslegungslesart zur Übergangsgrenze des **Art. 37 Abs. 2** (`31. Dezember 2029`):
+    * `wortlautInklusiv`: Strenger Wortlaut (`bis zum 31. Dezember 2029` / `until 31 December 2029`
+      / `jusqu'au 31 décembre 2029`, `datum ≤ altholzUebergangsStichtag f`), wodurch am
+      `31. Dezember 2029` eine eintägige Doppelgeltung mit Art. 37 Abs. 3 entsteht.
+    * `kommissionsleitlinieExklusiv`: Verwaltungspraxis der Kommissionsleitlinie `C/2026/3896`
+      (Abschnitt 3, Tabelle S. 10 DE/EN/FR; `datum < altholzUebergangsStichtag f`): EUTR
+      gilt bis einschließlich `30. Dezember 2029`, Art. 3 EUDR ab einschließlich
+      `31. Dezember 2029` (nahtloser Übergang ohne Überlappung). -/
+inductive LesartArt37Abs2Stichtag where
+  | wortlautInklusiv
+  | kommissionsleitlinieExklusiv
+deriving DecidableEq, Repr
+
 /-- Art. 37 Abs. 2 (Wortlaut in DE „bis zum 31. Dezember 2029“, EN „until 31 December 2029“,
-    FR „jusqu’au 31 décembre 2029“): Gilt die VO (EU) Nr. 995/2010 für vor dem 29. 6. 2023
-    erzeugtes Holz bei erstmaligem Inverkehrbringen am `datum` noch fort? -/
+    FR „jusqu’au 31 décembre 2029“; Kommissionsleitlinie `C/2026/3896`, Abschnitt 3, Tabelle
+    S. 10 DE/EN/FR: bis einschließlich `30. Dezember 2029`): Gilt die VO (EU) Nr. 995/2010 für vor
+    dem 29. 6. 2023 erzeugtes Holz bei erstmaligem Inverkehrbringen am `datum` unter der gewählten
+    `lesart` noch fort? -/
 def vo995_2010GiltFortArt37Abs2 (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
-    (erzeugungsDatum datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
+    (erzeugungsDatumRohstoff datum : DatumZahl) (altHolzVO995 : Bool)
+    (lesart : LesartArt37Abs2Stichtag := .wortlautInklusiv) : Bool :=
+  let bisGrenze :=
+    match lesart with
+    | .wortlautInklusiv => datum ≤ altholzUebergangsStichtag f
+    | .kommissionsleitlinieExklusiv => datum < altholzUebergangsStichtag f
   vorgang == .erstmaligesInverkehrbringen &&
-  altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
-  datum ≥ aufhebungHolzVOStichtag f && datum ≤ altholzUebergangsStichtag f
+  altHolzVO995 && erzeugungsDatumRohstoff < stichtagInkrafttreten &&
+  datum ≥ aufhebungHolzVOStichtag f && bisGrenze
 
 /-- Art. 37 Abs. 3 (Wortlaut in DE „ab dem 31. Dezember 2029“, EN „from 31 December 2029“,
     FR „à compter du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz bei erstmaligem
     Inverkehrbringen am `datum` bereits Art. 3 EUDR entsprechen? -/
 def eudrArt3GiltFuerAltholzArt37Abs3 (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
-    (erzeugungsDatum datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
+    (erzeugungsDatumRohstoff datum : DatumZahl) (altHolzVO995 : Bool) : Bool :=
   vorgang == .erstmaligesInverkehrbringen &&
-  altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
+  altHolzVO995 && erzeugungsDatumRohstoff < stichtagInkrafttreten &&
   datum ≥ altholzUebergangsStichtag f
 
 /-! ## 3. Akteurskategorien, Sprachlesart Art. 2 Nr. 15b und Art. 3–7 -/
@@ -1388,17 +1419,59 @@ theorem flegt_fiktion_nur_holz :
         rechtskonformErzeugerland := some true, gueltigeFlegtGenehmigung := false,
         erklaerungVorhanden := none } = .offen := ⟨rfl, rfl, rfl⟩
 
-/-- **Stichtags-Doppelgeltung in Art. 37 Abs. 2 & Abs. 3 (DE/EN/FR identisch):**
-    Am exakt einen Tag `31. Dezember 2029` (`20291231`) ordnet Art. 37 Abs. 2 für vor dem
-    `29. Juni 2023` erzeugtes Holz bei erstmaligem Inverkehrbringen die Fortgeltung der
-    `VO (EU) Nr. 995/2010` („bis zum 31. Dezember 2029“) an, während Art. 37 Abs. 3 für dasselbe
-    Holz bereits die Einhaltung von `Art. 3 EUDR` („ab dem 31. Dezember 2029“) vorschreibt. -/
+/-- **Stichtags-Doppelgeltung in Art. 37 Abs. 2 & Abs. 3 in der Wortlautlesart (`.wortlautInklusiv`,
+    DE/EN/FR identisch):**
+    Am exakt einen Tag `31. Dezember 2029` (`20291231`, bzw. dem jeweiligen Fassungsstichtag) ordnet
+    Art. 37 Abs. 2 beim strengen Wortlaut („bis zum 31. Dezember 2029“ / „until 31 December 2029“ /
+    „jusqu’au 31 décembre 2029“) für vor dem `29. Juni 2023` erzeugtes Holz bei erstmaligem
+    Inverkehrbringen die Fortgeltung der `VO (EU) Nr. 995/2010` an, während Art. 37 Abs. 3 für
+    dasselbe Holz bereits die Einhaltung von `Art. 3 EUDR` („ab dem 31. Dezember 2029“) vorschreibt.
+    Zur abweichenden Verwaltungspraxis ohne Überlappung nach Kommissionsleitlinie `C/2026/3896`
+    (Abschnitt 3, Tabelle S. 10 DE/EN/FR, `.kommissionsleitlinieExklusiv`) siehe
+    `art37_lesartenvergleich_wortlaut_vs_kommissionsleitlinie`. -/
 theorem art37_doppelgeltung_stichtag_20291231 (f : EudrFassung) :
     vo995_2010GiltFortArt37Abs2 f .erstmaligesInverkehrbringen 20230628
-      (altholzUebergangsStichtag f) true = true ∧
+      (altholzUebergangsStichtag f) true .wortlautInklusiv = true ∧
     eudrArt3GiltFuerAltholzArt37Abs3 f .erstmaligesInverkehrbringen 20230628
       (altholzUebergangsStichtag f) true = true := by
   cases f <;> decide
+
+/-- **Lesartenvergleich zu Art. 37 Abs. 2–3 am Übergang `20291230` / `20291231` / `20300101`:**
+    * **Wortlautlesart (`.wortlautInklusiv`):** `[(true, false), (true, true), (false, true)]` —
+      eintägige Doppelgeltung am `31. Dezember 2029` (sowohl unter `.nach2025_2650` als auch unter
+      `.nach2026_2102`).
+    * **Kommissionsleitlinie `C/2026/3896` (`.kommissionsleitlinieExklusiv`, Abschnitt 3, Tabelle
+      S. 10 DE/EN/FR):** `[(true, false), (false, true), (false, true)]` — strikte gegenseitige
+      Ausschließlichkeit an jedem Stichtag. -/
+theorem art37_lesartenvergleich_wortlaut_vs_kommissionsleitlinie :
+    let tage : List DatumZahl := [20291230, 20291231, 20300101]
+    let paar (f : EudrFassung) (l : LesartArt37Abs2Stichtag) (d : DatumZahl) : Bool × Bool :=
+      (vo995_2010GiltFortArt37Abs2 f .erstmaligesInverkehrbringen 20230628 d true l,
+       eudrArt3GiltFuerAltholzArt37Abs3 f .erstmaligesInverkehrbringen 20230628 d true)
+    tage.map (paar .nach2025_2650 .wortlautInklusiv) =
+      [(true, false), (true, true), (false, true)] ∧
+    tage.map (paar .nach2026_2102 .wortlautInklusiv) =
+      [(true, false), (true, true), (false, true)] ∧
+    tage.map (paar .nach2025_2650 .kommissionsleitlinieExklusiv) =
+      [(true, false), (false, true), (false, true)] ∧
+    tage.map (paar .nach2026_2102 .kommissionsleitlinieExklusiv) =
+      [(true, false), (false, true), (false, true)] := by
+  decide
+
+/-- **Strikte Exklusivität unter der Kommissionsleitlinie `C/2026/3896`:**
+    Für jedes Datum `datum`, jede Fassung `f`, jeden Geschäftsvorgang `vorgang` und jedes
+    Rohstoff-Erzeugungsdatum schließen sich die EUTR-Fortgeltung nach Art. 37 Abs. 2
+    (`.kommissionsleitlinieExklusiv`) und Art. 3 EUDR nach Art. 37 Abs. 3 gegenseitig aus. -/
+theorem art37_kommissionsleitlinie_keine_doppelgeltung
+    (f : EudrFassung) (vorgang : GeschaeftsvorgangEUDR)
+    (erzeugungsDatumRohstoff datum : DatumZahl) (altHolzVO995 : Bool) :
+    ¬ (vo995_2010GiltFortArt37Abs2 f vorgang erzeugungsDatumRohstoff datum altHolzVO995
+          .kommissionsleitlinieExklusiv = true ∧
+       eudrArt3GiltFuerAltholzArt37Abs3 f vorgang erzeugungsDatumRohstoff datum altHolzVO995 = true) := by
+  intro ⟨h1, h2⟩
+  simp only [vo995_2010GiltFortArt37Abs2, eudrArt3GiltFuerAltholzArt37Abs3,
+    Bool.and_eq_true, decide_eq_true_eq] at h1 h2
+  exact Nat.not_lt_of_ge h2.2 h1.2
 
 /-- **Art. 37 Abs. 3 Geschäftsvorgangs-Differenzierung & Art.-3-Verknüpfung:**
     Für vor dem `29. Juni 2023` erzeugtes EUTR-Holz ab `31. Dezember 2029` greift die Ausnahme von
@@ -1411,13 +1484,55 @@ theorem art37_abs3_altholz_nur_inverkehrbringen_und_art3 :
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
         verpackung := .keineVerpackung, geschaeftsvorgang := v,
-        erzeugungsDatum := 20230628, handelsDatum := 20300101, altHolzNachVO995_2010 := true }
+        erzeugungsDatumRohstoff := 20230628, handelsDatum := 20300101,
+        altHolzNachVO995_2010 := true }
     erzeugnisAnwendungsUmfang (basis .erstmaligesInverkehrbringen) = .nurArt3NachArt37Abs3Altholz ∧
     erzeugnisAnwendungsUmfang (basis .bereitstellungAufDemMarkt) = .nichtErfasst ∧
     erzeugnisAnwendungsUmfang (basis .ausfuhr) = .nichtErfasst ∧
     erzeugnisZulaessigNachAnwendungUndArt3 (basis .erstmaligesInverkehrbringen) .nein = .nein ∧
     erzeugnisZulaessigNachAnwendungUndArt3 (basis .erstmaligesInverkehrbringen) .ja = .ja :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Invarianz gegenüber späteren Verarbeitungsdaten (Art. 1 Abs. 2, Kommissionsleitlinie
+    `C/2026/3896` Abschnitt 3 S. 9):**
+    Das optionale spätere Herstellungs- oder Verarbeitungsdatum eines Folgeerzeugnisses ändert
+    `erzeugnisAnwendungsUmfang` niemals — damit bleibt auch die Kleene-Monotonie über
+    `verarbeitungsDatumFolgeerzeugnis` gewahrt und vor dem `29. Juni 2023` erzeugte Rohstoffe
+    werden durch spätere Verarbeitung nicht in den EUDR-Anwendungsbereich hineingezogen. -/
+theorem erzeugnisAnwendungsUmfang_invarianz_verarbeitungsdatum
+    (e : ErzeugnisAnwendungsLage) (v : Option DatumZahl) :
+    erzeugnisAnwendungsUmfang { e with verarbeitungsDatumFolgeerzeugnis := v } =
+      erzeugnisAnwendungsUmfang e := rfl
+
+/-- **Art. 1 Abs. 2 & Kommissionsleitlinie `C/2026/3896` Abschnitt 3 S. 9 (Folgeerzeugnis-Stichtag):**
+    1. Schokolade (`rohstoff := .kakao`), hergestellt am `1. Januar 2024`
+       (`verarbeitungsDatumFolgeerzeugnis := some 20240101`) ausschließlich aus am `28. Juni 2023`
+       geerntetem Kakao (`erzeugungsDatumRohstoff := 20230628`) und am `15. Januar 2027` in Verkehr
+       gebracht (`handelsDatum := 20270115`), fällt **nicht** in den Anwendungsbereich
+       (`.nichtErfasst`), sodass `erzeugnisZulaessigNachAnwendungUndArt3 e .nein = .ja`.
+    2. Dieselbe Schokolade aus am `29. Juni 2023` geerntetem Kakao (`erzeugungsDatumRohstoff :=
+       20230629`) ist **voll erfasst** (`.vollErfasst`) und bei verletztem Art. 3 unzulässig
+       (`erzeugnisZulaessigNachAnwendungUndArt3 e .nein = .nein`).
+    3. Universell ist `erzeugnisAnwendungsUmfang` invariant gegenüber
+       `verarbeitungsDatumFolgeerzeugnis`. -/
+theorem art1_abs2_folgeerzeugnis_massgeblich_rohstoffdatum :
+    let schokolade (kakaoErnte : DatumZahl) : ErzeugnisAnwendungsLage :=
+      { rohstoff := .kakao, anhangI := .regulaerImAnhangI,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
+        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
+        erzeugungsDatumRohstoff := kakaoErnte,
+        verarbeitungsDatumFolgeerzeugnis := some 20240101,
+        handelsDatum := 20270115, altHolzNachVO995_2010 := false }
+    erzeugnisAnwendungsUmfang (schokolade 20230628) = .nichtErfasst ∧
+    erzeugnisZulaessigNachAnwendungUndArt3 (schokolade 20230628) .nein = .ja ∧
+    erzeugnisAnwendungsUmfang (schokolade 20230629) = .vollErfasst ∧
+    erzeugnisZulaessigNachAnwendungUndArt3 (schokolade 20230629) .nein = .nein ∧
+    (∀ (e : ErzeugnisAnwendungsLage) (v : Option DatumZahl),
+      erzeugnisAnwendungsUmfang { e with verarbeitungsDatumFolgeerzeugnis := v } =
+        erzeugnisAnwendungsUmfang e) :=
+  ⟨rfl, rfl, rfl, rfl, fun _ _ => rfl⟩
 
 /-- **DE vs. EN/FR-Sprachdivergenz in Art. 2 Nr. 15b (auch nach Berichtigung `32025R2650R(01)`):**
     Bei teilweiser Abdeckung der relevanten Vorprodukte verneinen EN/FR („all of which“ / „faisant
@@ -1474,14 +1589,14 @@ theorem anhangI_2026_2102_stichtag_cliff :
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
         verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
-        erzeugungsDatum := 20270101, handelsDatum := 20271229, altHolzNachVO995_2010 := false } = .nein ∧
+        erzeugungsDatumRohstoff := 20270101, handelsDatum := 20271229, altHolzNachVO995_2010 := false } = .nein ∧
     erzeugnisImAnwendungsbereich
       { rohstoff := .kaffee, anhangI := .neu2026_2102AbEnde2027,
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
         verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
-        erzeugungsDatum := 20270101, handelsDatum := 20271230, altHolzNachVO995_2010 := false } = .ja :=
+        erzeugungsDatumRohstoff := 20270101, handelsDatum := 20271230, altHolzNachVO995_2010 := false } = .ja :=
   ⟨rfl, rfl⟩
 
 /-- Anhang I Abs. 2 Abfall-Gegenausnahme: Reines Altpapier (Lebenszyklus-Abfall) ist ausgenommen
@@ -1494,14 +1609,14 @@ theorem anhangI_abfall_vs_nebenprodukt :
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
         verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
-        erzeugungsDatum := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .nein ∧
+        erzeugungsDatumRohstoff := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .nein ∧
     erzeugnisImAnwendungsbereich
       { rohstoff := .holz, anhangI := .regulaerImAnhangI,
         enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
         musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
         nebenproduktAusNichtAbfall := true, sonstigePositionsAusnahme := false,
         verpackung := .keineVerpackung, geschaeftsvorgang := .erstmaligesInverkehrbringen,
-        erzeugungsDatum := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .ja :=
+        erzeugungsDatumRohstoff := 20260101, handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .ja :=
   ⟨rfl, rfl⟩
 
 /-- Art. 13 Abs. 2 Rückfallklausel: Begründete Bedenken nach Art. 31 sperren die vereinfachte

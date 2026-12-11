@@ -251,7 +251,10 @@ structure HolzPapierVerpackungLage where
   verpackung : VerpackungsVerwendung
   /-- Geschäftsvorgang nach EUDR (erstmaliges Inverkehrbringen, Bereitstellung oder Ausfuhr). -/
   geschaeftsvorgang : GeschaeftsvorgangEUDR := .erstmaligesInverkehrbringen
-  erzeugungsDatum : DatumZahl
+  /-- Erzeugungs- bzw. Einschlagdatum des zugrunde liegenden relevanten Rohstoffs (Holz bzw.
+      Faserholz für Papier/Pappe) nach Art. 1 Abs. 2 EUDR und Kommissionsleitlinie `C/2026/3896`
+      Abschnitt 3 S. 9 — nicht das spätere Herstellungsdatum der Verpackung. -/
+  erzeugungsDatumRohstoff : DatumZahl
   stichtag : DatumZahl
   /-- PPWR Art. 5 Abs. 4: Schwermetall-Gesamtkonzentration in mg/kg (`≤ 100`). -/
   schwermetallMgProKg : Nat
@@ -307,7 +310,7 @@ def pruefeHolzPapierVerpackungEudrPpwr (v : HolzPapierVerpackungLage) :
         ausschliesslichLebenszyklusAbfall := v.altpapierOderLebenszyklusAbfall,
         nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
         verpackung := v.verpackung, geschaeftsvorgang := v.geschaeftsvorgang,
-        erzeugungsDatum := v.erzeugungsDatum, handelsDatum := v.stichtag,
+        erzeugungsDatumRohstoff := v.erzeugungsDatumRohstoff, handelsDatum := v.stichtag,
         altHolzNachVO995_2010 := false }
   ppwrSchwermetallKonform :=
     PPWR.schwermetallKonform v.stichtag v.schwermetallMgProKg v.ppwrGeschlossenerKreislaufAusnahme
@@ -567,7 +570,7 @@ theorem bruecke2_espr_csw_certex_doppelpruefung_und_asymmetrie :
 theorem bruecke3_ppwr_verpackungs_schere :
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
-        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20290601,
+        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatumRohstoff := 20290601,
         stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 85,
         ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
         ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
@@ -578,7 +581,7 @@ theorem bruecke3_ppwr_verpackungs_schere :
         ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .nein } ∧
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
-        verpackung := .mehrwegAbErstverwendungMitProdukt, erzeugungsDatum := 20290601,
+        verpackung := .mehrwegAbErstverwendungMitProdukt, erzeugungsDatumRohstoff := 20290601,
         stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 85,
         ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
         ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
@@ -589,7 +592,7 @@ theorem bruecke3_ppwr_verpackungs_schere :
         ppwrRecyclingZulaessig := .ja, ppwrTransportMehrwegPflicht := .ja } ∧
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
-        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20290601,
+        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatumRohstoff := 20290601,
         stichtag := 20300101, schwermetallMgProKg := 80, dfrProzent := 69,
         ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := none,
         ppwrBeginnRaS := none, ppwrRasErfuelltAb2035 := none,
@@ -598,7 +601,7 @@ theorem bruecke3_ppwr_verpackungs_schere :
         ppwrArt29Ausnahme := .keine }).ppwrRecyclingZulaessig = .offen ∧
     (pruefeHolzPapierVerpackungEudrPpwr
       { anhangI := .regulaerImAnhangI, altpapierOderLebenszyklusAbfall := false,
-        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatum := 20340601,
+        verpackung := .eigenstaendigesErzeugnis, erzeugungsDatumRohstoff := 20340601,
         stichtag := 20350601, schwermetallMgProKg := 80, dfrProzent := 85,
         ppwrArt6Ausnahme := .keine, ppwrBeginnStufen := some 20300101,
         ppwrBeginnRaS := some 20350101, ppwrRasErfuelltAb2035 := some false,
