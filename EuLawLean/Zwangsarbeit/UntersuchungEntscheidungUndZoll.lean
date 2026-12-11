@@ -45,29 +45,42 @@ Modellierte Bestimmungen:
     für lebende Tiere und Pflanzen in Art. 25 trotz ErwG 54).
   - Sanktionen (Art. 23 Abs. 2, Art. 37): Sanktionspflicht **erst bei Nichteinhaltung einer
     Entscheidung nach Art. 20**, nicht unmittelbar für den bloßen Ausgangsverstoß gegen Art. 3;
+    saubere Trennung zwischen dem **Verbot** nach Art. 20 Abs. 4 Buchst. a (sofortige
+    Sanktionierbarkeit nach Art. 23 Abs. 2 i. V. m. Leitlinien `52026XC04637` Abschn. 5.2.1 vs.
+    Fristbindung nach Art. 23 Abs. 1 über explizite `LesartSanktionFristArt37`) und den
+    **Anordnungen** nach Art. 20 Abs. 4 Buchst. b–c (Befolgungsfrist Art. 22 Abs. 1 Buchst. b);
     keine unionsweit harmonisierte Mindest- oder Umsatzobergrenze.
-* **Art. 26–31, 33–34 (Zollkontrollen & Überlassungsfiktion):**
+* **Art. 26–31, 33–34 (Zollkontrollen & Überlassungspflicht):**
   - Aussetzung nach Art. 28 setzt zwingend eine bereits nach Art. 26 Abs. 3 mitgeteilte
     **Art.-20-Entscheidung** voraus (keine eigenständige Aussetzung allein wegen Datenbank Art. 8
     oder laufender Untersuchung Art. 18).
-  - **Überlassungsfiktion des Art. 29 Abs. 1 Buchst. a:** Bleibt ein Ersuchen der zuständigen
-    Behörde um Aufrechterhaltung der Aussetzung binnen **4 Arbeitstagen** (bzw. **2 Arbeitstagen**
-    bei verderblichen Produkten, Tieren und Pflanzen) aus, müssen die Zollbehörden das Produkt
-    überlassen oder ausführen (ohne Konformitätsnachweis nach Art. 29 Abs. 2).
+  - **Überlassungspflicht des Art. 29 Abs. 1 Buchst. a (ohne Konformitätsvermutung nach Abs. 2):**
+    Bleibt ein Ersuchen der zuständigen Behörde um Aufrechterhaltung der Aussetzung binnen
+    **4 Arbeitstagen** (bzw. **2 Arbeitstagen** bei verderblichen Produkten, Tieren und Pflanzen)
+    aus, sind die Zollbehörden verpflichtet, das Produkt zum zollrechtlich freien Verkehr zu
+    überlassen oder auszuführen (systematisches Vorbild: Art. 27 Abs. 1 Buchst. a VO (EU)
+    2019/1020, dort ohne 2-Tage-Variante; Art. 29 Abs. 2 schließt eine Konformitätsvermutung
+    ausdrücklich aus).
   - Ablehnung nach Art. 30: Hinweisvermerk auf Rechnung und im Zollsystem; unterschiedliche
-    Entsorgungsbindung zwischen Art. 30 Abs. 3 (nationales Recht im Einklang mit Unionsrecht) und
-    Art. 30 Abs. 4 (Beschlagnahme auf Behördenersuchen → zwingend Art. 25).
+    Entsorgungsbindung zwischen Art. 30 Abs. 3 (nationales Recht im Einklang mit Unionsrecht —
+    keine ausdrückliche Bindung an Art. 25) und Art. 30 Abs. 4 (Beschlagnahme auf Behördenersuchen →
+    zwingend Art. 25; von Leitlinien `52026XC04637` ausdrücklich empfohlen).
   - Delegierte Zoll-Datenpflichten (Art. 27, 33, 34): Zweimonatige Einwandsfrist (verlängerbar um
     2 Monate) und Dringlichkeitsverfahren nach Art. 34; DE-vs.-EN/FR-Verweisdivergenz in Art. 27
-    Abs. 3 („gemäß Absatz 1“ vs. „pursuant to paragraph 2“ / „en vertu du paragraphe 2“).
+    Abs. 3 („gemäß Absatz 1“ vs. „pursuant to paragraph 2“ / „en vertu du paragraphe 2“, wobei
+    Abs. 1 und Abs. 2 inhaltlich aufeinander verweisen).
 
 Nicht modelliert:
+* Territoriale Erstreckung auf den **EWR** sowie auf **Nordirland / Windsor-Rahmen** (Ratsbeschluss
+  (EU) 2025/2047, `32025D2047`; Beschluss des Gemeinsamen Ausschusses bzw. EWR-Übernahme am
+  11. 12. 2026 noch ausstehend, vgl. `52026XC04637` Abschn. 1 — als Prüftermin vorgemerkt).
 * Nationale verwaltungs- und gerichtsverfahrensrechtliche Ausschöpfungserfordernisse (Art. 21
   Abs. 5–7) sowie nationale Sanktionshöhen und -berechnungsmethoden nach Art. 37.
 * Einzelheiten des Unionszollkodex (VO (EU) Nr. 952/2013) und der künftigen delegierten
   Produktlisten nach Art. 27 Abs. 1.
-* Wertungen wie „hinreichende Begründung“, „erhebliche Beeinträchtigung“, „strategische oder
-  kritische Bedeutung“ oder „wesentliche neue Informationen“: ehrlich als `Option Bool` modelliert.
+* Wertungen wie „hinreichende Begründung“, „erhebliche Beeinträchtigung“, „Unmöglichkeit der
+  Beweiserhebung“, „strategische oder kritische Bedeutung“ oder „wesentliche neue Informationen“:
+  ehrlich als `Option Bool` modelliert.
 -/
 
 namespace EuLawLean.Zwangsarbeit
@@ -114,11 +127,11 @@ def fristBefolgungMinRegelArbeitstage : Nat := 30
     (`10` Arbeitstage). -/
 def fristBefolgungMinVerderblichArbeitstage : Nat := 10
 
-/-- Art. 29 Abs. 1 Buchst. a: Zoll-Aussetzungsfrist bis zur automatischen Überlassung für reguläre
-    Produkte (`4` Arbeitstage). -/
+/-- Art. 29 Abs. 1 Buchst. a: Zoll-Aussetzungsfrist bis zur zwingenden Überlassungspflicht für
+    reguläre Produkte (`4` Arbeitstage; Vorbild: Art. 27 Abs. 1 Buchst. a VO (EU) 2019/1020). -/
 def fristZollAussetzungRegelArbeitstage : Nat := 4
 
-/-- Art. 29 Abs. 1 Buchst. a: Zoll-Aussetzungsfrist bis zur automatischen Überlassung für
+/-- Art. 29 Abs. 1 Buchst. a: Zoll-Aussetzungsfrist bis zur zwingenden Überlassungspflicht für
     verderbliche Produkte, Tiere und Pflanzen (`2` Arbeitstage). -/
 def fristZollAussetzungVerderblichArbeitstage : Nat := 2
 
@@ -135,7 +148,7 @@ def art15_aufteilung : Zitat := zitat "32024R3015" "Art. 15"
   (2) Findet die mutmaßliche Zwangsarbeit im Hoheitsgebiet eines Mitgliedstaats statt, so fungiert \
   eine zuständige Behörde dieses Mitgliedstaats als die federführend zuständige Behörde."
 
-def art16_abs5_7 : Zitat := zitat "32024R3015" "Art. 16 Abs. 5 und 7"
+def art16_abs5 : Zitat := zitat "32024R3015" "Art. 16 Abs. 5"
   "(5) Eine zuständige Behörde, die über das in Artikel 7 Absatz 1 genannte Informations- und \
   Kommunikationssystem ein Auskunftsersuchen einer anderen zuständigen Behörde erhalten hat, \
   antwortet innerhalb von 20 Arbeitstagen nach Eingang des Ersuchens."
@@ -145,7 +158,7 @@ def art16_abs7_ablehnung : Zitat := zitat "32024R3015" "Art. 16 Abs. 7"
   Ersuchens nur ablehnen, wenn sie nachweist, dass die Erledigung des Ersuchens die Ausübung ihrer \
   eigenen Tätigkeit erheblich beeinträchtigen würde."
 
-def art17_abs2_3 : Zitat := zitat "32024R3015" "Art. 17 Abs. 2–3"
+def art17_abs2 : Zitat := zitat "32024R3015" "Art. 17 Abs. 2"
   "(2) Die Wirtschaftsakteure reagieren auf die in Absatz 1 des vorliegenden Artikels genannte \
   Aufforderung innerhalb von 30 Arbeitstagen ab dem Tag, an dem sie die Aufforderung erhalten haben."
 
@@ -162,7 +175,7 @@ def art17_abs5_keineUntersuchung : Zitat := zitat "32024R3015" "Art. 17 Abs. 5"
   begründeter Verdacht auf einen Verstoß gegen Artikel 3 besteht, oder dass die Gründe, die zu einem \
   begründeten Verdacht geführt haben, beseitigt wurden"
 
-def art18_abs1_4 : Zitat := zitat "32024R3015" "Art. 18 Abs. 1 und 4"
+def art18_abs1 : Zitat := zitat "32024R3015" "Art. 18 Abs. 1"
   "leitet eine Untersuchung in Bezug auf die betreffenden Produkte und Wirtschaftsakteure ein und \
   unterrichtet die von der Untersuchung betroffenen Wirtschaftsakteure innerhalb von drei \
   Arbeitstagen nach dem Datum der Entscheidung über die Einleitung einer solchen Untersuchung"
@@ -171,7 +184,7 @@ def art18_abs4_frist : Zitat := zitat "32024R3015" "Art. 18 Abs. 4"
   "(4) Die federführend zuständige Behörde setzt den Wirtschaftsakteuren für die Übermittlung der in \
   Absatz 3 genannten Informationen eine Frist von mindestens 30 und höchstens 60 Arbeitstagen."
 
-def art19_abs2_3 : Zitat := zitat "32024R3015" "Art. 19 Abs. 3"
+def art19_abs3 : Zitat := zitat "32024R3015" "Art. 19 Abs. 3"
   "(3) Besteht das Risiko von Zwangsarbeit außerhalb des Hoheitsgebiets der Union, so kann die \
   Kommission, die als federführend zuständige Behörde handelt, alle erforderlichen Kontrollen und \
   Überprüfungen durchführen, sofern die betreffenden Wirtschaftsakteure ihre Zustimmung erteilen und \
@@ -187,7 +200,7 @@ def art20_abs1_2 : Zitat := zitat "32024R3015" "Art. 20 Abs. 1–2"
   wenn es nicht möglich war, Informationen und Nachweise nach Artikel 17 Absatz 1 und Artikel 18 \
   Absatz 3 einzuholen"
 
-def art20_abs4_5 : Zitat := zitat "32024R3015" "Art. 20 Abs. 5"
+def art20_abs5 : Zitat := zitat "32024R3015" "Art. 20 Abs. 5"
   "(5) Abweichend von Absatz 4 Unterabsatz 1 Buchstabe c kann die federführend zuständige Behörde \
   zur Vermeidung von Störungen einer Lieferkette von strategischer oder kritischer Bedeutung für die \
   Union in der Entscheidung nach Absatz 4 von der Anordnung absehen, das betreffende Produkt aus dem \
@@ -242,7 +255,7 @@ def art28_aussetzung : Zitat := zitat "32024R3015" "Art. 28"
   übermittelten Entscheidung gegen Artikel 3 verstoßen könnte, so setzen sie die Überlassung dieses \
   Produkts zum zollrechtlich freien Verkehr oder zur Ausfuhr aus."
 
-def art29_ueberlassung : Zitat := zitat "32024R3015" "Art. 29"
+def art29_ueberlassung : Zitat := zitat "32024R3015" "Art. 29 Abs. 1 Buchst. a"
   "Innerhalb von vier Arbeitstagen nach der Aussetzung wurden die Zollbehörden von den zuständigen \
   Behörden nicht um eine Aufrechterhaltung der Aussetzung gebeten; bei verderblichen Produkten, \
   Tieren und Pflanzen beträgt diese Frist zwei Arbeitstage."
@@ -262,7 +275,7 @@ def art30_abs3_4 : Zitat := zitat "32024R3015" "Art. 30 Abs. 3–4"
   Behörde die erforderlichen Maßnahmen, um sicherzustellen, dass das betreffende Produkt gemäß \
   Artikel 25 aus dem Verkehr gezogen wird."
 
-def art37_abs1_4 : Zitat := zitat "32024R3015" "Art. 37 Abs. 1 und 4"
+def art37_abs1 : Zitat := zitat "32024R3015" "Art. 37 Abs. 1"
   "(1) Die Mitgliedstaaten erlassen Vorschriften über Sanktionen, die bei Nichteinhaltung einer \
   Entscheidung gemäß Artikel 20 gegen Wirtschaftsakteure zu verhängen sind, und treffen alle für die \
   Anwendung der Sanktionen erforderlichen Maßnahmen nach Maßgabe des nationalen Rechts."
@@ -300,26 +313,52 @@ inductive FederfuehrendeBehoerdeArt15 where
 deriving DecidableEq, Repr
 
 /-- **Art. 15 Abs. 1–2:** Bestimmt die federführend zuständige Behörde.
-    Nur die beiden ausdrücklich normierten Grundfälle (`ausserhalbUnion`, `einMitgliedstaat`)
-    ergeben eine eindeutige gesetzliche Zuweisung; Mehrstaaten- und gemischte EU/Drittland-Ketten
-    sowie unbekannte Tatorte bleiben ehrlich `.ungeregeltOffen` (Koordinierung über Art. 6 / Art. 16
-    Abs. 3 im Netzwerk bzw. ICSMS). -/
+    Nur die beiden ausdrücklich normierten Grundfälle (`ausserhalbUnion`, `einMitgliedstaat`,
+    einschl. `.mehrereMitgliedstaaten ms1 ms2` bei identischem Mitgliedstaat `ms1 = ms2`)
+    ergeben eine eindeutige gesetzliche Zuweisung; echte Mehrstaaten- (`ms1 ≠ ms2`) und gemischte
+    EU/Drittland-Ketten sowie unbekannte Tatorte bleiben ehrlich `.ungeregeltOffen` (parallele
+    Zuständigkeit je Tatort ohne Vorrangregel; Koordinierung über Art. 6 Abs. 7 Buchst. b,
+    Art. 16 Abs. 3–4 und Art. 20 Abs. 8). -/
 def bestimmeFederfuehrendeBehoerdeArt15 : TatortKonstellationArt15 → FederfuehrendeBehoerdeArt15
   | .ausserhalbUnion => .kommission
   | .einMitgliedstaat ms => .mitgliedstaat ms
-  | .mehrereMitgliedstaaten _ _ => .ungeregeltOffen
+  | .mehrereMitgliedstaaten ms1 ms2 =>
+    if ms1 == ms2 then .mitgliedstaat ms1 else .ungeregeltOffen
   | .gemischtMitgliedstaatUndDrittland _ => .ungeregeltOffen
   | .tatortUnbekannt => .ungeregeltOffen
 
-theorem art15_gemischte_oder_mehrstaaten_kette_ungeregelt (ms1 ms2 : Mitgliedstaat) :
+/-- **Theorem (Art. 15 — identischer Mitgliedstaat bleibt eindeutig zugewiesen):**
+    Wird derselbe Mitgliedstaat zweimal angegeben (`ms1 = ms2`), handelt es sich um einen
+    einstaatlichen Tatort i. S. d. Art. 15 Abs. 2 (`.mitgliedstaat ms`). -/
+theorem art15_gleicher_mitgliedstaat_eindeutig (ms : Mitgliedstaat) :
+    bestimmeFederfuehrendeBehoerdeArt15 (.mehrereMitgliedstaaten ms ms) = .mitgliedstaat ms := by
+  simp [bestimmeFederfuehrendeBehoerdeArt15]
+
+/-- **Theorem (Art. 15 — echte Mehrstaaten- und gemischte EU/Drittland-Ketten ungeregelt):**
+    Bei zwei **verschiedenen** Mitgliedstaaten (`ms1 ≠ ms2`) sowie bei gemischten
+    Mitgliedstaat/Drittland-Ketten enthält Art. 15 keine gesetzliche Vorrang- oder Tie-Breaker-Regel
+    (`.ungeregeltOffen`). -/
+theorem art15_gemischte_oder_mehrstaaten_kette_ungeregelt (ms1 ms2 : Mitgliedstaat)
+    (hNe : ms1 ≠ ms2) :
     bestimmeFederfuehrendeBehoerdeArt15 (.mehrereMitgliedstaaten ms1 ms2) = .ungeregeltOffen ∧
     bestimmeFederfuehrendeBehoerdeArt15 (.gemischtMitgliedstaatUndDrittland ms1) = .ungeregeltOffen := by
-  simp [bestimmeFederfuehrendeBehoerdeArt15]
+  simp [bestimmeFederfuehrendeBehoerdeArt15, hNe]
+
+theorem art15_de_de_vs_de_fr :
+    bestimmeFederfuehrendeBehoerdeArt15 (.mehrereMitgliedstaaten .DE .DE) = .mitgliedstaat .DE ∧
+    bestimmeFederfuehrendeBehoerdeArt15 (.mehrereMitgliedstaaten .DE .FR) = .ungeregeltOffen := by
+  decide
 
 /-- **Art. 16 Abs. 5:** Ist die Antwort auf ein Amtshilfe-Auskunftsersuchen innerhalb der Frist von
     `20` Arbeitstagen fristgerecht? -/
 def amtshilfeFristKonformArt16Abs5 (arbeitstage : Nat) : Bool :=
   arbeitstage ≤ fristAmtshilfeArbeitstage
+
+/-- **Theorem (Beidseitige Fristgrenze Art. 16 Abs. 5: `20` vs. `21` Arbeitstage):** -/
+theorem art16Abs5_amtshilfe_frist_grenzen :
+    amtshilfeFristKonformArt16Abs5 20 = true ∧
+    amtshilfeFristKonformArt16Abs5 21 = false := by
+  decide
 
 /-- **Art. 16 Abs. 7:** Darf eine ersuchte Behörde die Erledigung eines Amtshilfeersuchens ablehnen?
     Nur bei Nachweis einer erheblichen Beeinträchtigung der Ausübung ihrer eigenen Tätigkeit. -/
@@ -420,10 +459,24 @@ def voruntersuchungAntwortFristKonformArt17Abs2 (arbeitstage : Nat) : Bool :=
 def voruntersuchungAbschlussFristKonformArt17Abs3 (arbeitstage : Nat) : Bool :=
   arbeitstage ≤ fristVoruntersuchungAbschlussArbeitstage
 
+/-- **Theorem (Beidseitige Fristgrenzen Art. 17 Abs. 2 und Abs. 3: `30` vs. `31` Arbeitstage):** -/
+theorem art17Abs2_und_3_fristen_grenzen :
+    voruntersuchungAntwortFristKonformArt17Abs2 30 = true ∧
+    voruntersuchungAntwortFristKonformArt17Abs2 31 = false ∧
+    voruntersuchungAbschlussFristKonformArt17Abs3 30 = true ∧
+    voruntersuchungAbschlussFristKonformArt17Abs3 31 = false := by
+  decide
+
 /-- **Art. 18 Abs. 1:** Ist die Unterrichtung des Wirtschaftsakteurs über die Einleitung der
     Untersuchung binnen `3` Arbeitstagen fristgerecht? -/
 def einleitungMitteilungFristKonformArt18Abs1 (arbeitstage : Nat) : Bool :=
   arbeitstage ≤ fristEinleitungMitteilungArbeitstage
+
+/-- **Theorem (Beidseitige Fristgrenze Art. 18 Abs. 1: `3` vs. `4` Arbeitstage):** -/
+theorem art18Abs1_mitteilung_frist_grenzen :
+    einleitungMitteilungFristKonformArt18Abs1 3 = true ∧
+    einleitungMitteilungFristKonformArt18Abs1 4 = false := by
+  decide
 
 /-- **Art. 18 Abs. 4:** Liegt die von der Behörde gesetzte Auskunftsfrist im gesetzlichen Korridor
     von mindestens `30` und höchstens `60` Arbeitstagen? -/
@@ -493,6 +546,26 @@ theorem art19Abs3_veto_wirtschaftsakteur_oder_drittland (u : VorOrtUeberpruefung
       rcases u.ausnahmefallErforderlich with _ | (_ | _) <;>
         rcases u.zustimmungWirtschaftsakteure with _ | (_ | _) <;> rfl
 
+/-- **Theorem (Kleene-Monotonie von `vorOrtUeberpruefungZulaessigArt19`):** -/
+theorem vorOrtUeberpruefungZulaessigArt19_mono (u₁ u₂ : VorOrtUeberpruefungLageArt19)
+    (hOrt : u₁.ort = u₂.ort)
+    (hErf : optInfoLeq u₁.ausnahmefallErforderlich u₂.ausnahmefallErforderlich)
+    (hNat : optInfoLeq u₁.nationalesRechtUnionskonform u₂.nationalesRechtUnionskonform)
+    (hZust : optInfoLeq u₁.zustimmungWirtschaftsakteure u₂.zustimmungWirtschaftsakteure)
+    (hUnt : u₁.drittlandOffiziellUnterrichtet = u₂.drittlandOffiziellUnterrichtet)
+    (hEinw : optInfoLeq u₁.drittlandErhebtEinwaende u₂.drittlandErhebtEinwaende) :
+    ergebnisInfoLeq (vorOrtUeberpruefungZulaessigArt19 u₁)
+      (vorOrtUeberpruefungZulaessigArt19 u₂) := by
+  unfold vorOrtUeberpruefungZulaessigArt19
+  rw [← hOrt]
+  cases u₁.ort
+  · exact ergebnisUnd_mono (vonOption_mono hErf) (vonOption_mono hNat)
+  · rw [← hUnt]
+    cases u₁.drittlandOffiziellUnterrichtet
+    · trivial
+    · exact ergebnisUnd_mono (vonOption_mono hErf)
+        (ergebnisUnd_mono (vonOption_mono hZust) (ergebnisNicht_mono (vonOption_mono hEinw)))
+
 /-! ## 3. Entscheidungen, strategische Zurückhaltung, Überprüfung, Entsorgung und Sanktionen (Art. 20–25, 37) -/
 
 /-- Sachverhalt zur Feststellung eines Art.-3-Verstoßes in einer Entscheidung nach Art. 20 Abs. 1–3. -/
@@ -501,9 +574,10 @@ structure EntscheidungLageArt20 where
       (Art. 20 Abs. 1)? -/
   verstossDirektNachgewiesen : Option Bool
   /-- War die Einholung von Informationen/Nachweisen nach Art. 17 Abs. 1 und Art. 18 Abs. 3 nicht
-      möglich (Art. 20 Abs. 2)? -/
-  beweiserhebungUnmoeglich : Bool
-  /-- Behinderungstatbestände nach Art. 20 Abs. 2 Buchst. a–e. -/
+      möglich (Art. 20 Abs. 2; Wertungs- und Tatsachenfrage, daher ehrlich als `Option Bool`)? -/
+  beweiserhebungUnmoeglich : Option Bool
+  /-- Regelbeispiele der Behinderung nach Art. 20 Abs. 2 Buchst. a–e („insbesondere“ / EN „in
+      particular“ / FR „notamment“ — hinreichende Indikatoren, keine abschließende Voraussetzung!). -/
   behinderung : BehinderungLageArt20Abs2
   /-- Tragen andere verfügbare Fakten die Feststellung eines Art.-3-Verstoßes (Art. 20 Abs. 2)? -/
   andereFaktenTragenVerstoss : Option Bool
@@ -512,22 +586,60 @@ deriving DecidableEq, Repr
 /-- **Art. 20 Abs. 1–3:** Darf die federführend zuständige Behörde eine Verbotsentscheidung nach
     Art. 20 Abs. 4 erlassen?
     * Direkter Beweis (`verstossDirektNachgewiesen = some true`) → `.ja`.
-    * Fehlt direkter Beweis, greift der Ersatzweg des Art. 20 Abs. 2 bei Unmöglichkeit der
-      Beweiserhebung (insb. bei Behinderung nach Buchst. a–e einschl. staatlich auferlegter
-      Zwangsarbeit) und tragfähigen anderen Fakten.
+    * Fehlt direkter Beweis, greift der Ersatzweg des Art. 20 Abs. 2, wenn die Einholung von
+      Informationen/Nachweisen nach Art. 17 Abs. 1 und Art. 18 Abs. 3 nicht möglich war —
+      **insbesondere** (hinreichende Regelbeispiele, keine abschließende Bedingung!) bei einem
+      Behinderungstatbestand nach Buchst. a–e einschl. staatlich auferlegter Zwangsarbeit — und
+      andere verfügbare Fakten den Verstoß gegen Art. 3 tragen.
     * Kann kein Verstoß festgestellt werden → `.nein` (Einstellung nach Art. 20 Abs. 3, die eine
       spätere Neuuntersuchung bei neuen Informationen nicht sperrt). -/
 def verbotsentscheidungZulaessigArt20 (e : EntscheidungLageArt20) : Ergebnis :=
+  let unmoeglichkeitGegeben : Ergebnis :=
+    ergebnisOder (vonOption e.beweiserhebungUnmoeglich)
+      (behinderungVorliegendArt20Abs2 e.behinderung)
   let ersatzweg : Ergebnis :=
-    if !e.beweiserhebungUnmoeglich then .nein
-    else
-      ergebnisUnd (behinderungVorliegendArt20Abs2 e.behinderung)
-        (vonOption e.andereFaktenTragenVerstoss)
+    ergebnisUnd unmoeglichkeitGegeben (vonOption e.andereFaktenTragenVerstoss)
   ergebnisOder (vonOption e.verstossDirektNachgewiesen) ersatzweg
+
+/-- **Theorem (Art. 20 Abs. 2 „insbesondere“ — Ersatzweg ohne Regelbeispiele a–e zulässig):**
+    Ist die Beweiserhebung nach Art. 17 Abs. 1 / Art. 18 Abs. 3 aus anderen Gründen unmöglich
+    (`beweiserhebungUnmoeglich = some true`, etwa wegen verweigerter Drittlands-Inspektion nach
+    Art. 19 Abs. 3), so trägt der Ersatzweg des Art. 20 Abs. 2 auch dann, wenn sämtliche
+    Regelbeispiele der Buchst. a–e verneint (`some false`) sind. -/
+theorem art20Abs2_ersatzweg_ohne_regelbeispiele_a_bis_e :
+    let keineBehinderung : BehinderungLageArt20Abs2 := {
+      verweigertOhneBegruendung := some false
+      nichtFristgerechtOhneBegruendung := some false
+      unvollstaendigMitBlockadeziel := some false
+      irrefuehrendeAngaben := some false
+      sonstigeBehinderungOderStaatlicheZwangsarbeit := some false
+    }
+    let lage : EntscheidungLageArt20 := {
+      verstossDirektNachgewiesen := some false
+      beweiserhebungUnmoeglich := some true
+      behinderung := keineBehinderung
+      andereFaktenTragenVerstoss := some true
+    }
+    behinderungVorliegendArt20Abs2 keineBehinderung = .nein ∧
+    verbotsentscheidungZulaessigArt20 lage = .ja := by
+  decide
+
+/-- **Theorem (Art. 20 Abs. 2 Buchst. a–e als hinreichende Indikatoren):**
+    Liegt ein Behinderungs-Regelbeispiel nach Buchst. a–e vor und tragen andere verfügbare Fakten
+    den Verstoß, ist der Ersatzweg auch bei offen gebliebener allgemeiner Unmöglichkeitsangabe
+    (`beweiserhebungUnmoeglich = none`) zulässig (`.ja`). -/
+theorem art20Abs2_behinderung_hinreichender_indikator (e : EntscheidungLageArt20)
+    (hBeh : behinderungVorliegendArt20Abs2 e.behinderung = .ja)
+    (hFak : e.andereFaktenTragenVerstoss = some true) :
+    verbotsentscheidungZulaessigArt20 e = .ja := by
+  unfold verbotsentscheidungZulaessigArt20
+  rw [hBeh, hFak]
+  rcases e.verstossDirektNachgewiesen with _ | (_ | _) <;>
+    rcases e.beweiserhebungUnmoeglich with _ | (_ | _) <;> rfl
 
 /-- **Theorem (Kleene-Monotonie von `verbotsentscheidungZulaessigArt20`):** -/
 theorem verbotsentscheidungZulaessigArt20_mono (e₁ e₂ : EntscheidungLageArt20)
-    (hUnm : e₁.beweiserhebungUnmoeglich = e₂.beweiserhebungUnmoeglich)
+    (hUnm : optInfoLeq e₁.beweiserhebungUnmoeglich e₂.beweiserhebungUnmoeglich)
     (hDir : optInfoLeq e₁.verstossDirektNachgewiesen e₂.verstossDirektNachgewiesen)
     (hA : optInfoLeq e₁.behinderung.verweigertOhneBegruendung e₂.behinderung.verweigertOhneBegruendung)
     (hB : optInfoLeq e₁.behinderung.nichtFristgerechtOhneBegruendung
@@ -542,15 +654,13 @@ theorem verbotsentscheidungZulaessigArt20_mono (e₁ e₂ : EntscheidungLageArt2
       (verbotsentscheidungZulaessigArt20 e₂) := by
   unfold verbotsentscheidungZulaessigArt20
   apply ergebnisOder_mono (vonOption_mono hDir)
-  rw [← hUnm]
-  cases e₁.beweiserhebungUnmoeglich
-  · trivial
-  · apply ergebnisUnd_mono _ (vonOption_mono hFak)
-    unfold behinderungVorliegendArt20Abs2
-    exact ergebnisOder_mono (vonOption_mono hA)
-      (ergebnisOder_mono (vonOption_mono hB)
-        (ergebnisOder_mono (vonOption_mono hC)
-          (ergebnisOder_mono (vonOption_mono hD) (vonOption_mono hE))))
+  apply ergebnisUnd_mono _ (vonOption_mono hFak)
+  apply ergebnisOder_mono (vonOption_mono hUnm)
+  unfold behinderungVorliegendArt20Abs2
+  exact ergebnisOder_mono (vonOption_mono hA)
+    (ergebnisOder_mono (vonOption_mono hB)
+      (ergebnisOder_mono (vonOption_mono hC)
+        (ergebnisOder_mono (vonOption_mono hD) (vonOption_mono hE))))
 
 /-- **Art. 20 Abs. 4 Buchst. c & UAbs. 2 (Teilaustauschbarkeit):**
     Beschränkt sich die Entsorgungsanordnung auf den betroffenen Bestandteil statt auf das
@@ -582,6 +692,22 @@ def strategischeZurueckhaltungZulaessigArt20Abs5 (s : StrategischeZurueckhaltung
       (ergebnisUnd (vonOption s.stoerungDerLieferketteVermeidbar)
         (vonOption s.zeitraumBefristetUndErforderlich))
 
+/-- **Theorem (Kleene-Monotonie von `strategischeZurueckhaltungZulaessigArt20Abs5`):** -/
+theorem strategischeZurueckhaltungZulaessigArt20Abs5_mono
+    (s₁ s₂ : StrategischeZurueckhaltungLageArt20Abs5)
+    (hKos : s₁.kostenDurchWirtschaftsakteur = s₂.kostenDurchWirtschaftsakteur)
+    (hStr : optInfoLeq s₁.lieferketteStrategischOderKritisch s₂.lieferketteStrategischOderKritisch)
+    (hSto : optInfoLeq s₁.stoerungDerLieferketteVermeidbar s₂.stoerungDerLieferketteVermeidbar)
+    (hZei : optInfoLeq s₁.zeitraumBefristetUndErforderlich s₂.zeitraumBefristetUndErforderlich) :
+    ergebnisInfoLeq (strategischeZurueckhaltungZulaessigArt20Abs5 s₁)
+      (strategischeZurueckhaltungZulaessigArt20Abs5 s₂) := by
+  unfold strategischeZurueckhaltungZulaessigArt20Abs5
+  rw [← hKos]
+  cases s₁.kostenDurchWirtschaftsakteur
+  · trivial
+  · exact ergebnisUnd_mono (vonOption_mono hStr)
+      (ergebnisUnd_mono (vonOption_mono hSto) (vonOption_mono hZei))
+
 /-- **Art. 20 Abs. 5 UAbs. 2–3 i. V. m. ErwG 48 (Freigabe zurückgehaltener strategischer Bestände):**
     Führt der Nachweis des Wirtschaftsakteurs während der Zurückhaltungsfrist zur Überprüfung nach
     Art. 21 (`.ja`) oder greift zwingend die Entsorgung nach Art. 20 Abs. 4 Buchst. c (`.nein`)?
@@ -597,6 +723,15 @@ def freigabeStrategischerBestandArt20Abs5
 theorem art20Abs5_lieferantenwechsel_sperrt_freigabe (b : Option Bool) (f : Bool) :
     freigabeStrategischerBestandArt20Abs5 b false f = .nein := by
   cases f <;> rfl
+
+/-- **Theorem (Kleene-Monotonie von `freigabeStrategischerBestandArt20Abs5`):** -/
+theorem freigabeStrategischerBestandArt20Abs5_mono {b₁ b₂ : Option Bool}
+    (hb : optInfoLeq b₁ b₂) (u f : Bool) :
+    ergebnisInfoLeq (freigabeStrategischerBestandArt20Abs5 b₁ u f)
+      (freigabeStrategischerBestandArt20Abs5 b₂ u f) := by
+  unfold freigabeStrategischerBestandArt20Abs5
+  cases f <;> cases u <;> simp [ergebnisInfoLeq]
+  exact vonOption_mono hb
 
 /-- Sachverhalt zur Überprüfung und zum Widerruf einer Entscheidung nach Art. 21 Abs. 1–3. -/
 structure UeberpruefungLageArt21 where
@@ -616,6 +751,16 @@ deriving DecidableEq, Repr
 def widerrufZwingendArt21 (u : UeberpruefungLageArt21) : Ergebnis :=
   ergebnisUnd (vonOption u.wesentlicheNeueInformationen)
     (ergebnisUnd (vonOption u.entscheidungNachgekommen) (vonOption u.zwangsarbeitUnterbunden))
+
+/-- **Theorem (Kleene-Monotonie von `widerrufZwingendArt21`):** -/
+theorem widerrufZwingendArt21_mono (u₁ u₂ : UeberpruefungLageArt21)
+    (hNeu : optInfoLeq u₁.wesentlicheNeueInformationen u₂.wesentlicheNeueInformationen)
+    (hNac : optInfoLeq u₁.entscheidungNachgekommen u₂.entscheidungNachgekommen)
+    (hUnt : optInfoLeq u₁.zwangsarbeitUnterbunden u₂.zwangsarbeitUnterbunden) :
+    ergebnisInfoLeq (widerrufZwingendArt21 u₁) (widerrufZwingendArt21 u₂) := by
+  unfold widerrufZwingendArt21
+  exact ergebnisUnd_mono (vonOption_mono hNeu)
+    (ergebnisUnd_mono (vonOption_mono hNac) (vonOption_mono hUnt))
 
 /-- Güterkategorie für die verkürzten Fristen in Art. 22 Abs. 1 Buchst. b (`10` AT) und Art. 29
     Abs. 1 Buchst. a (`2` AT). -/
@@ -697,40 +842,137 @@ theorem art25_keine_spende_fuer_nichtVerderbliche
   | none => simp [bestimmeEntsorgungsWegArt25]
   | some b => cases b <;> simp [bestimmeEntsorgungsWegArt25]
 
+/-- Art der Pflichtverletzung gegen eine wirksame Entscheidung nach Art. 20 Abs. 4
+    (Unterscheidung zwischen dem sofort wirkenden Verbot nach Buchst. a und den befristeten
+    Handlungsanordnungen nach Buchst. b und c). -/
+inductive EntscheidungsVerstossArt20 where
+  /-- Verstoß gegen das Verbot des Inverkehrbringens, der Bereitstellung oder der Ausfuhr
+      (Art. 20 Abs. 4 Buchst. a). -/
+  | verbotArt20Abs4a
+  /-- Nichtbefolgung einer aktiven Anordnung zur Marktrücknahme, Online-Entfernung oder zum
+      Aus-dem-Verkehr-Ziehen (Art. 20 Abs. 4 Buchst. b oder c). -/
+  | anordnungArt20Abs4bOderC
+deriving DecidableEq, Repr
+
+/-- Auslegungslesart zur Befolgungsfristbindung bei einem Verstoß gegen das **Verbot** nach
+    Art. 20 Abs. 4 Buchst. a (Spannungsverhältnis zwischen Art. 22 Abs. 1 Buchst. b, Art. 23 Abs. 1
+    und Art. 23 Abs. 2 / Art. 37 Abs. 1):
+    * `.verbotSofortArt23Abs2`: Differenzierende Lesart — Art. 22 Abs. 1 Buchst. b gewährt die
+      Befolgungsfrist nur dafür, „den Anordnungen nachzukommen“ (Buchst. b und c), während Art. 23
+      Abs. 2 und Art. 37 Abs. 1 keine Frist nennen (gestützt durch Leitlinien `52026XC04637`
+      Abschn. 5.2.1: Sanktionierung bei Inverkehrbringen entgegen einer Entscheidung). Verbotsverstöße
+      nach Buchst. a sind daher sofort sanktionierbar; Anordnungsverstöße nach Buchst. b–c erst nach
+      Ablauf der Befolgungsfrist.
+    * `.gesamtFristArt23Abs1`: Einheitliche Durchsetzungslesart — Art. 23 Abs. 1 bindet die
+      behördliche Durchsetzung insgesamt an den Ablauf der Frist des Art. 22 Abs. 1 Buchst. b,
+      sodass auch für Buchst. a der Fristablauf abgewartet wird. -/
+inductive LesartSanktionFristArt37 where
+  | verbotSofortArt23Abs2
+  | gesamtFristArt23Abs1
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Auslösung von Sanktionen nach Art. 23 Abs. 2 und Art. 37 Abs. 1. -/
 structure SanktionLageArt37 where
   /-- Liegt ein materieller Verstoß gegen Art. 3 vor? -/
   verstossGegenArt3 : Bool
   /-- Wurde eine förmliche Entscheidung nach Art. 20 erlassen und zugestellt? -/
   art20EntscheidungErlassen : Bool
-  /-- Ist die in Art. 22 Abs. 1 Buchst. b gesetzte Befolgungsfrist abgelaufen? -/
-  befolgungsFristAbgelaufen : Bool
-  /-- Ist der Wirtschaftsakteur der Art.-20-Entscheidung innerhalb der Frist nachgekommen? -/
+  /-- Betrifft die mutmaßliche Nichteinhaltung das Verbot (Art. 20 Abs. 4 Buchst. a) oder eine
+      Handlungsanordnung (Art. 20 Abs. 4 Buchst. b–c)? -/
+  verstossArt : EntscheidungsVerstossArt20
+  /-- Ist die in Art. 22 Abs. 1 Buchst. b gesetzte Befolgungsfrist abgelaufen (`Option Bool`)? -/
+  befolgungsFristAbgelaufen : Option Bool
+  /-- Ist der Wirtschaftsakteur der Art.-20-Entscheidung (Verbot bzw. Anordnung) nachgekommen? -/
   entscheidungBefolgt : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 23 Abs. 2 i. V. m. Art. 37 Abs. 1:** Sind Sanktionen nach Art. 37 zu verhängen?
-    Sanktionen greifen nach dem klaren Wortlaut der Art. 23 Abs. 2 und Art. 37 Abs. 1
-    **ausschließlich bei Nichteinhaltung einer Entscheidung gemäß Art. 20** nach Ablauf der
-    Befolgungsfrist — nicht unmittelbar für den erstmaligen Verstoß gegen Art. 3! -/
-def sanktionVerhaengungspflichtArt37 (s : SanktionLageArt37) : Ergebnis :=
-  if !s.art20EntscheidungErlassen || !s.befolgungsFristAbgelaufen then .nein
-  else ergebnisNicht (vonOption s.entscheidungBefolgt)
+/-- **Art. 23 Abs. 2 i. V. m. Art. 37 Abs. 1 und Art. 22 Abs. 1 Buchst. b:** Sind Sanktionen nach
+    Art. 37 zu verhängen?
+    * **Zweistufiges Sanktionsmodell:** Ohne vorherige Entscheidung nach Art. 20 löst selbst ein
+      materieller Art.-3-Verstoß keine Sanktionspflicht nach Art. 37 Abs. 1 aus (`.nein`, bestätigt
+      durch Leitlinien `52026XC04637` Abschn. 5.2.1).
+    * **Verbot (Buchst. a) vs. Anordnungen (Buchst. b–c):** Bei Anordnungen nach Buchst. b–c greift
+      die Sanktionspflicht erst nach Ablauf der Befolgungsfrist des Art. 22 Abs. 1 Buchst. b; bei
+      einem Verstoß gegen das Verbot nach Buchst. a gilt je nach `LesartSanktionFristArt37` entweder
+      sofortige Sanktionierung (`.verbotSofortArt23Abs2`, Standard) oder die einheitliche
+      Fristbindung nach Art. 23 Abs. 1 (`.gesamtFristArt23Abs1`). -/
+def sanktionVerhaengungspflichtArt37
+    (lesart : LesartSanktionFristArt37 := .verbotSofortArt23Abs2)
+    (s : SanktionLageArt37) : Ergebnis :=
+  if !s.art20EntscheidungErlassen then .nein
+  else
+    let fristErfuellt : Ergebnis :=
+      match s.verstossArt, lesart with
+      | .verbotArt20Abs4a, .verbotSofortArt23Abs2 => .ja
+      | _, _ => vonOption s.befolgungsFristAbgelaufen
+    ergebnisUnd fristErfuellt (ergebnisNicht (vonOption s.entscheidungBefolgt))
 
 /-- **Theorem (Zweistufiges Sanktionsmodell — keine Direktsanktion für bloßen Art.-3-Verstoß):**
     Solange keine Entscheidung nach Art. 20 erlassen wurde (oder solange der Wirtschaftsakteur
-    einer erlassenen Art.-20-Entscheidung fristgerecht nachkommt), löst selbst ein feststehender
-    Verstoß gegen Art. 3 keine Sanktionspflicht nach Art. 37 Abs. 1 aus (`.nein`). -/
-theorem keine_direktsanktion_ohne_art20_nichtbefolgung (s : SanktionLageArt37)
+    einer erlassenen Art.-20-Entscheidung nachkommt), löst selbst ein feststehender Verstoß gegen
+    Art. 3 unter keiner Lesart eine Sanktionspflicht nach Art. 37 Abs. 1 aus (`.nein`). -/
+theorem keine_direktsanktion_ohne_art20_nichtbefolgung
+    (lesart : LesartSanktionFristArt37) (s : SanktionLageArt37)
     (h : s.art20EntscheidungErlassen = false ∨ s.entscheidungBefolgt = some true) :
-    sanktionVerhaengungspflichtArt37 s = .nein := by
+    sanktionVerhaengungspflichtArt37 lesart s = .nein := by
   unfold sanktionVerhaengungspflichtArt37
   rcases h with h1 | h2
   · simp [h1]
-  · cases s.art20EntscheidungErlassen <;> cases s.befolgungsFristAbgelaufen <;>
-      simp [h2, vonOption, ergebnisNicht]
+  · cases s.art20EntscheidungErlassen
+    · rfl
+    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, h2, vonOption, ergebnisNicht]
+      cases s.verstossArt <;> cases lesart <;>
+        rcases s.befolgungsFristAbgelaufen with _ | (_ | _) <;> rfl
 
-/-! ## 4. Zollkontrollen, Aussetzung, 4/2-Arbeitstage-Überlassungsfiktion und Ablehnung (Art. 26–31) -/
+/-- **Theorem (Trennung Verbot Art. 20 Abs. 4 Buchst. a vs. Anordnungen Buchst. b–c vor Fristablauf):**
+    Bei laufender Befolgungsfrist (`befolgungsFristAbgelaufen = some false`) und Nichtbefolgung:
+    1. Ein Verstoß gegen das **Verbot** (Buchst. a) löst nach der differenzierenden Lesart
+       (`.verbotSofortArt23Abs2`) sofort Sanktionen aus (`.ja`), unter der einheitlichen
+       Art.-23-Abs.-1-Lesart (`.gesamtFristArt23Abs1`) noch nicht (`.nein`).
+    2. Die Nichtbefolgung einer **Anordnung** (Buchst. b–c) löst vor Fristablauf unter beiden
+       Lesarten noch keine Sanktion aus (`.nein`), nach Fristablauf (`some true`) unter beiden
+       Lesarten zwingend `.ja`. -/
+theorem art37_verbotsverstoss_sofort_vs_anordnung_fristgebunden :
+    let verbotVorFrist : SanktionLageArt37 := {
+      verstossGegenArt3 := true
+      art20EntscheidungErlassen := true
+      verstossArt := .verbotArt20Abs4a
+      befolgungsFristAbgelaufen := some false
+      entscheidungBefolgt := some false
+    }
+    let anordnungVorFrist : SanktionLageArt37 :=
+      { verbotVorFrist with verstossArt := .anordnungArt20Abs4bOderC }
+    let anordnungNachFrist : SanktionLageArt37 :=
+      { anordnungVorFrist with befolgungsFristAbgelaufen := some true }
+    sanktionVerhaengungspflichtArt37 .verbotSofortArt23Abs2 verbotVorFrist = .ja ∧
+    sanktionVerhaengungspflichtArt37 .gesamtFristArt23Abs1 verbotVorFrist = .nein ∧
+    sanktionVerhaengungspflichtArt37 .verbotSofortArt23Abs2 anordnungVorFrist = .nein ∧
+    sanktionVerhaengungspflichtArt37 .gesamtFristArt23Abs1 anordnungVorFrist = .nein ∧
+    sanktionVerhaengungspflichtArt37 .verbotSofortArt23Abs2 anordnungNachFrist = .ja ∧
+    sanktionVerhaengungspflichtArt37 .gesamtFristArt23Abs1 anordnungNachFrist = .ja := by
+  decide
+
+/-- **Theorem (Kleene-Monotonie von `sanktionVerhaengungspflichtArt37`):** -/
+theorem sanktionVerhaengungspflichtArt37_mono (lesart : LesartSanktionFristArt37)
+    (s₁ s₂ : SanktionLageArt37)
+    (hEnt : s₁.art20EntscheidungErlassen = s₂.art20EntscheidungErlassen)
+    (hArt : s₁.verstossArt = s₂.verstossArt)
+    (hFri : optInfoLeq s₁.befolgungsFristAbgelaufen s₂.befolgungsFristAbgelaufen)
+    (hBef : optInfoLeq s₁.entscheidungBefolgt s₂.entscheidungBefolgt) :
+    ergebnisInfoLeq (sanktionVerhaengungspflichtArt37 lesart s₁)
+      (sanktionVerhaengungspflichtArt37 lesart s₂) := by
+  unfold sanktionVerhaengungspflichtArt37
+  rw [← hEnt, ← hArt]
+  cases s₁.art20EntscheidungErlassen
+  · trivial
+  · apply ergebnisUnd_mono _ (ergebnisNicht_mono (vonOption_mono hBef))
+    cases s₁.verstossArt <;> cases lesart
+    · trivial
+    · exact vonOption_mono hFri
+    · exact vonOption_mono hFri
+    · exact vonOption_mono hFri
+
+/-! ## 4. Zollkontrollen, Aussetzung, 4/2-Arbeitstage-Überlassungspflicht und Ablehnung (Art. 26–31) -/
 
 /-- Sachverhalt zur zollbehördlichen Aussetzung nach Art. 26 Abs. 3–4 und Art. 28. -/
 structure ZollAussetzungLageArt28 where
@@ -762,6 +1004,18 @@ theorem keine_zollaussetzung_ohne_art20_entscheidung (z : ZollAussetzungLageArt2
     (hNoArt20 : z.art20EntscheidungMitgeteilt = false) :
     zollAussetzungGebotenArt28 z = .nein := by
   simp [zollAussetzungGebotenArt28, hNoArt20]
+
+/-- **Theorem (Kleene-Monotonie von `zollAussetzungGebotenArt28`):** -/
+theorem zollAussetzungGebotenArt28_mono (z₁ z₂ : ZollAussetzungLageArt28)
+    (hEin : z₁.einfuhrOderAusfuhrVerfahren = z₂.einfuhrOderAusfuhrVerfahren)
+    (hArt20 : z₁.art20EntscheidungMitgeteilt = z₂.art20EntscheidungMitgeteilt)
+    (hTre : optInfoLeq z₁.risikomanagementTreffer z₂.risikomanagementTreffer) :
+    ergebnisInfoLeq (zollAussetzungGebotenArt28 z₁) (zollAussetzungGebotenArt28 z₂) := by
+  unfold zollAussetzungGebotenArt28
+  rw [← hEin, ← hArt20]
+  cases z₁.einfuhrOderAusfuhrVerfahren <;> cases z₁.art20EntscheidungMitgeteilt <;>
+    simp [ergebnisInfoLeq]
+  exact vonOption_mono hTre
 
 /-- Sachverhalt nach erfolgter Aussetzung zur Prüfung der Überlassung (Art. 29) oder Ablehnung
     (Art. 30). -/
@@ -815,11 +1069,17 @@ def zollRechtsfolgeNachAussetzung (z : ZollNachAussetzungLageArt29) : ZollEntsch
     .ueberlassenOderAusfuehren
   else .aussetzungAufrechterhalten
 
-/-- **Theorem (4-Arbeitstage- / 2-Arbeitstage-Überlassungsfiktion nach Art. 29 Abs. 1 Buchst. a):**
+/-- **Art. 29 Abs. 2:** Beweist die Überlassung nach Art. 29 Abs. 1 die Konformität mit Art. 3?
+    Stets `false` (Ausschluss der Konformitätsvermutung). -/
+def ueberlassungBeweistKonformitaetArt29Abs2 : Bool := false
+
+/-- **Theorem (4-Arbeitstage- / 2-Arbeitstage-Überlassungspflicht nach Art. 29 Abs. 1 Buchst. a):**
     Ohne Ablehnungsanweisung und ohne rechtzeitiges Aufrechterhaltungsersuchen der zuständigen
-    Behörde kippt die Aussetzung exakt nach `4` Arbeitstagen (Standard) bzw. `2` Arbeitstagen
-    (verderbliche Produkte, Tiere und Pflanzen) in die zwingende Überlassung. -/
-theorem art29Abs1a_stille_ueberlassung_cliff :
+    Behörde kippt die Aussetzung exakt nach `4` Arbeitstagen (Standard; Vorbild: Art. 27 Abs. 1
+    Buchst. a VO (EU) 2019/1020) bzw. `2` Arbeitstagen (verderbliche Produkte, Tiere und Pflanzen)
+    in die zwingende **Überlassungspflicht** der Zollbehörden — ausdrücklich **ohne**
+    Konformitätsvermutung (Art. 29 Abs. 2). -/
+theorem art29Abs1a_ueberlassungspflicht_cliff :
     let basis : ZollNachAussetzungLageArt29 := {
       gueterKategorie := .standard
       uebrigeZollfoermlichkeitenErfuellt := true
@@ -836,46 +1096,84 @@ theorem art29Abs1a_stille_ueberlassung_cliff :
       .aussetzungAufrechterhalten ∧
     zollRechtsfolgeNachAussetzung
       { basis with gueterKategorie := .verderblichTierePflanzen, verstricheneArbeitstage := 2 } =
-      .ueberlassenOderAusfuehren := by
+      .ueberlassenOderAusfuehren ∧
+    ueberlassungBeweistKonformitaetArt29Abs2 = false := by
   decide
 
-/-- **Art. 29 Abs. 2:** Beweist die Überlassung nach Art. 29 Abs. 1 die Konformität mit Art. 3?
-    Stets `false`. -/
-def ueberlassungBeweistKonformitaetArt29Abs2 : Bool := false
+/-- Maßgebliches Entsorgungsregime nach zollbehördlicher Ablehnung gemäß Art. 30 Abs. 3 vs. Abs. 4. -/
+inductive ZollEntsorgungsRegimeArt30 where
+  /-- Art. 30 Abs. 3 (Grundfall): Zollbehörden ziehen das Produkt nach Maßgabe des mit dem
+      Unionsrecht im Einklang stehenden nationalen Rechts aus dem Verkehr — **ohne** ausdrückliche
+      gesetzliche Bindung an die Recycling- und Spendenkaskade des Art. 25! -/
+  | nationalUnionsrechtskonformArt30Abs3
+  /-- Art. 30 Abs. 4 (Alternativweg auf Behördenersuchen; von Leitlinien `52026XC04637` ausdrücklich
+      empfohlen): Zollbehörden beschlagnahmen das Produkt und übergeben es der zuständigen Behörde,
+      die zwingend gemäß **Art. 25** aus dem Verkehr zieht. -/
+  | art25BindungNachBeschlagnahmeArt30Abs4
+deriving DecidableEq, Repr
+
+/-- **Art. 30 Abs. 3 vs. Abs. 4:** Bestimmt das gesetzlich angeordnete Entsorgungsregime nach
+    Ablehnung der Überlassung/Ausfuhr. -/
+def bestimmeZollEntsorgungsRegimeArt30
+    (beschlagnahmeAufBehoerdenErsuchenArt30Abs4 : Bool) : ZollEntsorgungsRegimeArt30 :=
+  if beschlagnahmeAufBehoerdenErsuchenArt30Abs4 then
+    .art25BindungNachBeschlagnahmeArt30Abs4
+  else
+    .nationalUnionsrechtskonformArt30Abs3
 
 /-- **Art. 30 Abs. 3 vs. Abs. 4 (Asymmetrie der Art.-25-Bindung im Zollverfahren):**
     Unterliegt das Aus-dem-Verkehr-Ziehen nach zollbehördlicher Ablehnung ausdrücklich der
     strikten Recycling- und Spendenkaskade des Art. 25?
     * Nur bei alternativer Beschlagnahme auf Ersuchen und Übergabe an die zuständige Behörde
       (Art. 30 Abs. 4 → `true`), nicht im Grundfall des Art. 30 Abs. 3 (Zollbehörde handelt nach
-      unionsrechtskonformem nationalem Recht → `false` für ausdrückliche Art.-25-Verweisung). -/
+      unionsrechtskonformem nationalem Recht → `false` für ausdrückliche Art.-25-Verweisung,
+      trotz Empfehlung des Weges nach Abs. 4 in den Leitlinien `52026XC04637`). -/
 def zollEntsorgungAusdruecklichAnArt25Gebunden (beschlagnahmeAufBehoerdenErsuchenArt30Abs4 : Bool) :
     Bool :=
-  beschlagnahmeAufBehoerdenErsuchenArt30Abs4
+  match bestimmeZollEntsorgungsRegimeArt30 beschlagnahmeAufBehoerdenErsuchenArt30Abs4 with
+  | .art25BindungNachBeschlagnahmeArt30Abs4 => true
+  | .nationalUnionsrechtskonformArt30Abs3 => false
+
+/-- **Theorem (Kontrastsatz Art. 30 Abs. 3 vs. Abs. 4 — fehlende Art.-25-Bindung im Zoll-Grundfall):**
+    Im Grundfall des Art. 30 Abs. 3 bindet der Normtext die Zollbehörden nicht ausdrücklich an die
+    Entsorgungsregeln des Art. 25 (`false`), während erst das optionale Behördenersuchen nach
+    Art. 30 Abs. 4 die Art.-25-Kaskade zwingend auslöst (`true`). -/
+theorem art30_abs3_vs_abs4_art25_bindung_kontrast :
+    bestimmeZollEntsorgungsRegimeArt30 false = .nationalUnionsrechtskonformArt30Abs3 ∧
+    zollEntsorgungAusdruecklichAnArt25Gebunden false = false ∧
+    bestimmeZollEntsorgungsRegimeArt30 true = .art25BindungNachBeschlagnahmeArt30Abs4 ∧
+    zollEntsorgungAusdruecklichAnArt25Gebunden true = true := by
+  decide
 
 /-! ## 5. DE-vs.-EN/FR-Verweisdivergenz in Art. 27 Abs. 3 -/
 
 /-- Sprachfassungslesart zu Art. 27 Abs. 3:
-    DE verweist auf „die den Zollbehörden gemäß Absatz 1 des vorliegenden Artikels zu übermittelnden
-    oder zur Verfügung zu stellenden Informationen“, während EN („pursuant to paragraph 2“) und FR
-    („en vertu du paragraphe 2“) korrekt auf Absatz 2 verweisen (Absatz 1 regelt nur delegierte
-    Produktlisten, erst Absatz 2 regelt die Übermittlungspflicht der Informationen!). -/
+    DE verweist auf „die den Zollbehörden gemäß **Absatz 1** des vorliegenden Artikels zu
+    übermittelnden oder zur Verfügung zu stellenden Informationen“, während EN („pursuant to
+    **paragraph 2**“) und FR („en vertu du **paragraphe 2**“) unmittelbar auf Absatz 2 verweisen.
+    Inhaltlich greifen Abs. 1 und Abs. 2 ineinander: Abs. 1 ermächtigt zur Festlegung, für welche
+    Produkte „die in Absatz 2 des vorliegenden Artikels genannten Informationen den Zollbehörden zu
+    übermitteln sind“, während Abs. 2 die konkreten Produkt-, Hersteller-, Erzeuger- und
+    Lieferantendaten benennt. Beide Verweise laufen im Ergebnis zusammen (redaktionelle Divergenz). -/
 inductive LesartArt27Abs3Verweis where
-  /-- Wortlaut DE: Verweis auf Absatz 1 (dort ist keine Informationsübermittlungspflicht geregelt). -/
+  /-- Wortlaut DE: Verweis auf Absatz 1 (delegierte Produktlisten-Norm, die ihrerseits auf
+      Absatz 2 verweist). -/
   | deAbsatz1
-  /-- Wortlaut EN/FR: Verweis auf Absatz 2 (Produkt-, Hersteller-, Erzeuger- und Lieferantendaten). -/
+  /-- Wortlaut EN/FR: unmittelbarer Verweis auf Absatz 2 (konkrete Produkt-, Hersteller-, Erzeuger-
+      und Lieferantendaten). -/
   | enFrAbsatz2
 deriving DecidableEq, Repr
 
-/-- Bezeichnet der in Art. 27 Abs. 3 genannte Absatz tatsächlich die zollrechtliche
-    Informationsübermittlungspflicht der Anmelder? -/
-def art27Abs3VerweisTrifftInformationspflicht : LesartArt27Abs3Verweis → Bool
+/-- Bezeichnet der in Art. 27 Abs. 3 genannte Absatz unmittelbar die Norm, die die konkreten
+    zu übermittelnden Zollinformationen benennt (Abs. 2), statt der delegierten Produktlisten-Norm
+    (Abs. 1), die nur mittelbar auf Abs. 2 weiterverweist? -/
+def art27Abs3VerweisTrifftUnmittelbareInformationsnorm : LesartArt27Abs3Verweis → Bool
   | .deAbsatz1 => false
   | .enFrAbsatz2 => true
 
 theorem art27Abs3_de_vs_enFr_verweisdivergenz :
-    art27Abs3VerweisTrifftInformationspflicht .deAbsatz1 = false ∧
-    art27Abs3VerweisTrifftInformationspflicht .enFrAbsatz2 = true := by
+    art27Abs3VerweisTrifftUnmittelbareInformationsnorm .deAbsatz1 = false ∧
+    art27Abs3VerweisTrifftUnmittelbareInformationsnorm .enFrAbsatz2 = true := by
   decide
 
 /-! ## 6. Nicht-Leerheits- und Grenzbeispiele -/
@@ -889,7 +1187,7 @@ def beispielBehinderungStaatlicheZwangsarbeit : BehinderungLageArt20Abs2 where
 
 def beispielEntscheidungAufAnderenFakten : EntscheidungLageArt20 where
   verstossDirektNachgewiesen := some false
-  beweiserhebungUnmoeglich := true
+  beweiserhebungUnmoeglich := some true
   behinderung := beispielBehinderungStaatlicheZwangsarbeit
   andereFaktenTragenVerstoss := some true
 

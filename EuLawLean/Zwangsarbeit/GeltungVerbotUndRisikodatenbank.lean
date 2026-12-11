@@ -15,10 +15,16 @@ CELLAR- und Fassungsprüfung (Stand 11. 12. 2026):
   `32024R3015`.
 * Nachfolgende Sekundärrechtsakte auf Grundlage von `32024R3015` (Stand 11. 12. 2026):
   - Durchführungsverordnung (EU) 2026/903 der Kommission vom 24. April 2026 (CELEX `32026R0903`,
-    Einzelheiten und Funktionen des Informations- und Kommunikationssystems ICSMS nach Art. 7);
+    Einzelheiten und Funktionen des Informations- und Kommunikationssystems ICSMS nach Art. 7
+    Abs. 7 Buchst. a);
   - Bekanntmachung der Kommission vom 3. September 2026 — Leitlinien für die Anwendung der
     Verordnung (EU) 2024/3015 (CELEX `52026XC04637`, nach Art. 11; veröffentlicht nach Ablauf des
     gesetzlichen Stichtags `14. 6. 2026`).
+* Territoriale Erstreckung (Prüftermin, Stand 11. 12. 2026):
+  - **EWR und Nordirland / Windsor-Rahmen:** Beschluss (EU) 2025/2047 des Rates (`32025D2047`) legt
+    den EU-Standpunkt zur Aufnahme von VO (EU) 2024/3015 in Anhang 2 des Windsor-Rahmens fest; ein
+    Beschluss des Gemeinsamen Ausschusses sowie die Aufnahme in das EWR-Abkommen stehen noch aus
+    (bestätigt durch Leitlinien `52026XC04637` Abschn. 1).
 * Eigene Änderungswirkung: Art. 36 VO (EU) 2024/3015 fügt `32024R3015` als Ziff. iv in Anhang Teil
   I.C.1 der Hinweisgeber-RL (EU) 2019/1937 ein, gilt jedoch nach Art. 39 Abs. 2 erst ab dem
   **14. Dezember 2027**.
@@ -26,16 +32,18 @@ CELLAR- und Fassungsprüfung (Stand 11. 12. 2026):
 Sprach- und Systematikprüfung (DE vs. EN und FR auf CELLAR):
 * **Art. 14 Abs. 2 Buchst. b:** DE nennt nur „die Menge der Produkte“, während EN („the quantity or
   volume of products“) und FR („la quantité ou le volume de produits“) Menge **oder Volumen** nennen.
-* **Art. 11 Abs. 3 (unnummeriert) & Art. 37 Abs. 4:** Art. 11 besitzt keine nummerierten Absätze,
-  dennoch verweist DE im letzten Unterabsatz auf „Die in Absatz 1 genannten Leitlinien“ (EN: „the
-  first paragraph“, FR: „au premier alinéa“); Art. 37 Abs. 4 DE verweist auf „Artikel 11 Ziffer i“
-  statt „Buchstabe i“ (EN: „Article 11, point (i)“, FR: „l’article 11, point i)“).
+* **Art. 37 Abs. 4:** DE verweist auf „Artikel 11 Ziffer i“ statt „Buchstabe i“ (EN: „Article 11,
+  point (i)“, FR: „l’article 11, point i)“; DE selbst schreibt in Art. 14 Abs. 3 Buchst. c
+  „Artikel 11 Buchstabe e“). (Hinweis: Der Verweis „Die in Absatz 1 genannten Leitlinien“ im letzten
+  Unterabsatz des unnummerierten Art. 11 entspricht exakt EN „first paragraph“ und FR „premier
+  alinéa“ — keine Sprachdivergenz.)
 * **Art. 39 Abs. 3 (gestaffelte Vorab-Geltung):** Einheitlich in DE, EN und FR gelten ab dem
   **13. Dezember 2024** genau `Art. 5 Abs. 3, Art. 7, Art. 8, Art. 9 Abs. 2, Art. 11, Art. 33,
   Art. 35 und Art. 37 Abs. 3`. Nicht vorab anwendbar sind insbesondere `Art. 5 Abs. 1` (Benennung
-  der Behörden), `Art. 6` (Unionsnetzwerk), `Art. 9 Abs. 1` (Einrichtung der zentralen Anlaufstelle),
-  `Art. 12` (zentrales Portal), `Art. 27` (delegierte Zoll-Informationspflichten, obwohl Art. 33
-  deren Befugnisübertragung ab 13. 12. 2024 aktiviert) und `Art. 36` (Anhangsänderung RL 2019/1937).
+  der Behörden), `Art. 6` (Unionsnetzwerk), `Art. 9 Abs. 1, 3, 4 und 7` (Einrichtung der zentralen
+  Anlaufstelle, Kommissions-Vorprüfung und Hinweisgeber-Verweis), `Art. 12` (zentrales Portal),
+  `Art. 27` (delegierte Zoll-Informationspflichten, obwohl Art. 33 deren Befugnisübertragung ab
+  13. 12. 2024 aktiviert) und `Art. 36` (Anhangsänderung RL 2019/1937).
 
 Modellierte Bestimmungen:
 * **Art. 39, Art. 5 Abs. 3, Art. 8 Abs. 3, Art. 11, Art. 37 Abs. 3, Art. 38 Abs. 1:** Inkrafttreten
@@ -56,14 +64,18 @@ Modellierte Bestimmungen:
   Ansatz und Priorisierungskriterien (Art. 14).
 
 Nicht modelliert:
+* Territoriale Erstreckung auf den **EWR** sowie auf **Nordirland / Windsor-Rahmen** (Beschluss
+  (EU) 2025/2047 des Rates, `32025D2047`; Beschluss des Gemeinsamen Ausschusses bzw. EWR-Übernahme
+  am 11. 12. 2026 noch ausstehend, vgl. Leitlinien `52026XC04637` Abschn. 1 — als Prüftermin
+  vorgemerkt).
 * Einzelheiten der internen Geschäftsordnung des Unionsnetzwerks (Art. 6 Abs. 11), der
   Durchführungsverordnung (EU) 2026/903 zum ICSMS-Datenmodell und der nicht rechtsverbindlichen
   Kommissionsleitlinien `52026XC04637`.
 * Völkerrechtliche und handelspolitische Dialogstrukturen mit Drittländern (Art. 13) im Detail.
 * Konkrete Tatsachen- und Rechtswertungen (z. B. Vorliegen von Zwangsarbeit nach IAO-Indikatoren,
-  Ausrichtung eines Online-Angebots auf einen Mitgliedstaat, Bösgläubigkeit einer Übermittlung):
-  sie werden ohne versteckte Standardwerte als `Option Bool` geführt und liefern bei `none`
-  ehrlich `Ergebnis.offen`.
+  Ausrichtung eines Online-Angebots auf einen Mitgliedstaat, Bösgläubigkeit einer Übermittlung,
+  Ausmaß/Schwere/Menge/Volumen/Hebelwirkung bei der Priorisierung): sie werden ohne versteckte
+  Standardwerte als `Option Bool` geführt und liefern bei `none` ehrlich `Ergebnis.offen`.
 -/
 
 namespace EuLawLean.Zwangsarbeit
@@ -79,7 +91,9 @@ def zwangsarbeitsVO : Rechtsakt where
     auf dem Unionsmarkt sowie zur Änderung der Richtlinie (EU) 2019/1937"
   fassung := "Amtsblatt-Erstfassung ABl. L, 2024/3015 vom 12. 12. 2024 (CELLAR-Stand 11. 12. 2026: \
     keine Konsolidierung, kein Änderungsakt, keine DE/EN/FR-Berichtigung; DVO (EU) 2026/903 vom \
-    24. 4. 2026 und Leitlinien 52026XC04637 vom 3. 9. 2026)"
+    24. 4. 2026, Leitlinien 52026XC04637 vom 3. 9. 2026; EWR-Übernahme und Windsor-Rahmen \
+    [Ratsbeschluss (EU) 2025/2047, 32025D2047, Gemeinsamer-Ausschuss-Beschluss ausstehend] als \
+    Prüftermin)"
 
 /-- Kalenderdatum im ISO-Format `JJJJMMTT` (z. B. `20271214` = 14. Dezember 2027). -/
 abbrev DatumZahl := Nat
@@ -295,7 +309,7 @@ def art6_abs1_2 : Zitat := zitat "32024R3015" "Art. 6 Abs. 1–2"
   Straffung der Durchsetzung dieser Verordnung in der Union ermöglichen, um so die Wirksamkeit und \
   Kohärenz der Durchsetzung zu verbessern."
 
-def art7_abs3_und_5 : Zitat := zitat "32024R3015" "Art. 7 Abs. 3 und 5"
+def art7_abs3 : Zitat := zitat "32024R3015" "Art. 7 Abs. 3"
   "Diese Verknüpfung wird spätestens zwei Jahre nach dem Datum des Erlasses des in Absatz 7 \
   Buchstabe b des vorliegenden Artikels genannten Durchführungsrechtsakts in Betrieb genommen."
 
@@ -303,7 +317,7 @@ def art7_abs5_singleWindow : Zitat := zitat "32024R3015" "Art. 7 Abs. 5"
   "Diese Verknüpfung wird spätestens innerhalb von vier Jahren nach Erlass des in Absatz 7 Buchstabe \
   a genannten Durchführungsrechtsakts hergestellt."
 
-def art8_datenbank : Zitat := zitat "32024R3015" "Art. 8"
+def art8_abs2_3 : Zitat := zitat "32024R3015" "Art. 8 Abs. 2–3"
   "Informationen, in denen Wirtschaftakteure direkt benannt werden, werden in der Datenbank nicht \
   veröffentlicht. \
   In der Datenbank werden bestimmte Wirtschaftszweige in bestimmten geografischen Gebieten \
@@ -313,7 +327,7 @@ def art8_datenbank : Zitat := zitat "32024R3015" "Art. 8"
   zugänglich ist und bis zum 14. Juni 2026 in allen Amtssprachen der Organe der Union öffentlich \
   zugänglich gemacht wird."
 
-def art9_abs2_3_7 : Zitat := zitat "32024R3015" "Art. 9 Abs. 2–3"
+def art9_abs2 : Zitat := zitat "32024R3015" "Art. 9 Abs. 2"
   "(2) Informationen über mutmaßliche Verstöße gegen Artikel 3 werden über die zentrale Anlaufstelle \
   für die Übermittlung von Informationen durch natürliche oder juristische Person oder Vereinigungen \
   ohne Rechtspersönlichkeit übermittelt."
@@ -334,16 +348,12 @@ def art11_leitlinien_frist : Zitat := zitat "32024R3015" "Art. 11"
   "Die Kommission stellt in Absprache mit den einschlägigen Interessenträgern bis zum 14. Juni 2026 \
   Leitlinien zur Verfügung und aktualisiert diese Leitlinien regelmäßig, die Folgendes umfassen:"
 
-def art11_de_absatz1 : Zitat := zitat "32024R3015" "Art. 11"
-  "Die in Absatz 1 genannten Leitlinien müssen mit Leitlinien in Einklang stehen, die gemäß anderen \
-  einschlägigen Rechtsvorschriften der Union bereitgestellt werden."
-
 def art12_portal : Zitat := zitat "32024R3015" "Art. 12"
   "Die Kommission richtet eine einzige Website ein und aktualisiert diese regelmäßig (im Folgenden \
   „zentrales Portal gegen Zwangsarbeit“), auf der der Öffentlichkeit an gleicher Stelle und in allen \
   Amtssprachen der Organe der Union folgende Informationen zur Verfügung gestellt werden:"
 
-def art14_abs2_4 : Zitat := zitat "32024R3015" "Art. 14 Abs. 2"
+def art14_abs2 : Zitat := zitat "32024R3015" "Art. 14 Abs. 2"
   "(2) Bei ihrer Bewertung, ob ein Verstoß gegen Artikel 3 vorliegt, ziehen die Kommission und die \
   zuständigen Behörden gegebenenfalls die folgenden Kriterien heran, um Produkte, bei denen der \
   Verdacht besteht, dass sie in Zwangsarbeit hergestellt wurden, vorrangig zu behandeln: \
@@ -364,7 +374,7 @@ def art14_abs4_hebel : Zitat := zitat "32024R3015" "Art. 14 Abs. 4"
   Wirtschaftsakteure, insbesondere ob es sich bei dem Wirtschaftsakteur um ein KMU handelt, und die \
   Komplexität der Lieferkette."
 
-def art38_abs1_2 : Zitat := zitat "32024R3015" "Art. 38 Abs. 1–2"
+def art38_abs1 : Zitat := zitat "32024R3015" "Art. 38 Abs. 1"
   "(1) Bis zum 14. Dezember 2029 und danach alle fünf Jahre führt die Kommission eine Bewertung der \
   Durchsetzung und Durchführung dieser Verordnung durch."
 
@@ -398,6 +408,8 @@ inductive NormGruppeZeitlich where
   | art9Abs1_anlaufstelleEinrichtung
   /-- Art. 9 Abs. 2: Übermittlung und Durchführungsrechtsakte (vorab ab 13. 12. 2024). -/
   | art9Abs2_uebermittlungUndDvo
+  /-- Art. 9 Abs. 3: Vorprüfung und Verteilung durch die Kommission (erst ab 14. 12. 2027). -/
+  | art9Abs3_vorpruefung
   /-- Art. 9 Abs. 7: Verweis auf Hinweisgeber-RL (EU) 2019/1937 (erst ab 14. 12. 2027). -/
   | art9Abs7_hinweisgeberVerweis
   /-- Art. 10: KMU-Kontaktstellen und flankierende Maßnahmen (erst ab 14. 12. 2027). -/
@@ -442,6 +454,16 @@ def geltungsbeginnNormGruppe (n : NormGruppeZeitlich) : DatumZahl :=
 def giltAmStichtag (n : NormGruppeZeitlich) (datum : DatumZahl) : Bool :=
   geltungsbeginnNormGruppe n ≤ datum
 
+/-- **Theorem (Exakter Stichtagssprung am 13. Dezember 2024 — Inkrafttreten & Vorab-Geltung Art. 39 Abs. 1 & 3):**
+    Für alle Normgruppen im Vorab-Katalog des Art. 39 Abs. 3 (z. B. Risikodatenbank Art. 8,
+    Portal-Übermittlung Art. 9 Abs. 2, Leitlinien Art. 11) gilt die Vorschrift am `12. 12. 2024`
+    noch nicht (`false`), ab dem `13. 12. 2024` unmittelbar (`true`). -/
+theorem stichtag_cliff_vorabGeltung_20241212_vs_20241213 (n : NormGruppeZeitlich)
+    (hVorab : imVorabKatalogArt39Abs3 n = true) :
+    giltAmStichtag n 20241212 = false ∧
+    giltAmStichtag n 20241213 = true := by
+  simp [giltAmStichtag, geltungsbeginnNormGruppe, hVorab, stichtagInkrafttreten]
+
 /-- **Theorem (Exakter Stichtagssprung am 14. Dezember 2027):**
     Am `13. 12. 2027` gilt das Verbot des Art. 3 noch nicht (`false`), ab dem `14. 12. 2027`
     unmittelbar (`true`). -/
@@ -455,9 +477,10 @@ theorem stichtag_cliff_verbot_20271213_vs_20271214 :
     Mitteilungs-, Datenbank-, Leitlinien- und Befugnisübertragungsnormen (`Art. 5 Abs. 3`, `Art. 8`,
     `Art. 9 Abs. 2`, `Art. 11`, `Art. 33`, `Art. 37 Abs. 3`), jedoch nach dem Wortlaut des Art. 39
     Abs. 3 **nicht** deren funktionale Bezugsnormen `Art. 5 Abs. 1` (Benennung der Behörden),
-    `Art. 6` (Unionsnetzwerk), `Art. 9 Abs. 1` (Einrichtung der zentralen Anlaufstelle), `Art. 12`
-    (zentrales Portal), `Art. 27` (delegierte Zoll-Informationspflichten) und `Art. 36`
-    (Anhangsänderung der Hinweisgeber-RL). -/
+    `Art. 6` (Unionsnetzwerk), `Art. 9 Abs. 1` (Einrichtung der zentralen Anlaufstelle),
+    `Art. 9 Abs. 3` (Kommissions-Vorprüfung und Verteilung), `Art. 12` (zentrales Portal),
+    `Art. 27` (delegierte Zoll-Informationspflichten) und `Art. 36` (Anhangsänderung der
+    Hinweisgeber-RL). -/
 theorem vorabGeltung_asymmetrie_art39 (d : DatumZahl)
     (h1 : stichtagInkrafttreten ≤ d) (h2 : d < stichtagAllgemeineGeltung) :
     giltAmStichtag .art5Abs3_behoerdenMitteilung d = true ∧
@@ -466,6 +489,7 @@ theorem vorabGeltung_asymmetrie_art39 (d : DatumZahl)
     giltAmStichtag .art12_zentralesPortal d = false ∧
     giltAmStichtag .art9Abs2_uebermittlungUndDvo d = true ∧
     giltAmStichtag .art9Abs1_anlaufstelleEinrichtung d = false ∧
+    giltAmStichtag .art9Abs3_vorpruefung d = false ∧
     giltAmStichtag .art33_befugnisuebertragung d = true ∧
     giltAmStichtag .art27_zollDelegiert d = false ∧
     giltAmStichtag .art36_aenderungHinweisgeberAnhang d = false := by
@@ -701,16 +725,64 @@ structure DatenbankEintragLageArt8 where
   staatlicheZwangsarbeitBelegt : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 8 Abs. 2:** Darf der Eintrag in der öffentlichen Risikodatenbank veröffentlicht werden?
-    Die direkte Nennung eines Wirtschaftsakteurs sperrt die Veröffentlichung zwingend (`.nein`). -/
+/-- **Art. 8 Abs. 2 UAbs. 1–2:** Darf der Eintrag in der öffentlichen Risikodatenbank veröffentlicht
+    werden? Die direkte Nennung eines Wirtschaftsakteurs sperrt die Veröffentlichung zwingend (`.nein`). -/
 def datenbankEintragZulaessigArt8 (d : DatenbankEintragLageArt8) : Ergebnis :=
   if d.nenntWirtschaftsakteurDirekt then .nein
   else vonOption d.unabhaengigeUeberpruefbareQuelle
 
+/-- **Art. 8 Abs. 2 UAbs. 3 i. V. m. UAbs. 1–2:** Besteht eine **Pflichtaufnahme** des
+    Wirtschaftszweigs im betreffenden geografischen Gebiet wegen zuverlässig und überprüfbar
+    belegter, von staatlichen Behörden auferlegter Zwangsarbeit?
+    * Direkte Namensnennung eines Wirtschaftsakteurs bleibt nach UAbs. 2 zwingend gesperrt (`.nein`).
+    * Ohne Beleg staatlicher Zwangsarbeit (`staatlicheZwangsarbeitBelegt = some false`) besteht
+      keine Pflichtaufnahme nach UAbs. 3 (`.nein`), auch wenn ein allgemeiner Risikoeintrag nach
+      Abs. 1–2 zulässig sein kann. -/
+def datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 (d : DatenbankEintragLageArt8) : Ergebnis :=
+  if d.nenntWirtschaftsakteurDirekt then .nein
+  else
+    ergebnisUnd (vonOption d.unabhaengigeUeberpruefbareQuelle)
+      (vonOption d.staatlicheZwangsarbeitBelegt)
+
 theorem datenbank_sperrt_direkte_namensnennung (d : DatenbankEintragLageArt8)
     (h : d.nenntWirtschaftsakteurDirekt = true) :
-    datenbankEintragZulaessigArt8 d = .nein := by
-  simp [datenbankEintragZulaessigArt8, h]
+    datenbankEintragZulaessigArt8 d = .nein ∧
+    datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 d = .nein := by
+  simp [datenbankEintragZulaessigArt8, datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8, h]
+
+/-- **Theorem (Art. 8 Abs. 2 UAbs. 3 — Trennung allgemeine Zulässigkeit vs. Pflichtaufnahme):**
+    Ein verlässlicher Risikoeintrag ohne staatliche Zwangsarbeit ist zulässig (`.ja`), löst aber
+    keine Pflichtaufnahme nach UAbs. 3 aus (`.nein`); erst bei zuverlässigem Beleg staatlich
+    auferlegter Zwangsarbeit greift die Pflichtaufnahme (`.ja`), bei Unklarheit ehrlich `.offen`. -/
+theorem art8_uabs3_pflichtaufnahme_kontrast :
+    let privat : DatenbankEintragLageArt8 :=
+      { unabhaengigeUeberpruefbareQuelle := some true
+        nenntWirtschaftsakteurDirekt := false
+        staatlicheZwangsarbeitBelegt := some false }
+    let staatlich : DatenbankEintragLageArt8 :=
+      { privat with staatlicheZwangsarbeitBelegt := some true }
+    let offen : DatenbankEintragLageArt8 :=
+      { privat with staatlicheZwangsarbeitBelegt := none }
+    datenbankEintragZulaessigArt8 privat = .ja ∧
+    datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 privat = .nein ∧
+    datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 staatlich = .ja ∧
+    datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 offen = .offen := by
+  decide
+
+/-- **Theorem (Kleene-Monotonie von `datenbankEintragZulaessigArt8` und
+    `datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8`):** -/
+theorem datenbankArt8_mono (d₁ d₂ : DatenbankEintragLageArt8)
+    (hN : d₁.nenntWirtschaftsakteurDirekt = d₂.nenntWirtschaftsakteurDirekt)
+    (hQ : optInfoLeq d₁.unabhaengigeUeberpruefbareQuelle d₂.unabhaengigeUeberpruefbareQuelle)
+    (hS : optInfoLeq d₁.staatlicheZwangsarbeitBelegt d₂.staatlicheZwangsarbeitBelegt) :
+    ergebnisInfoLeq (datenbankEintragZulaessigArt8 d₁) (datenbankEintragZulaessigArt8 d₂) ∧
+    ergebnisInfoLeq (datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 d₁)
+      (datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8 d₂) := by
+  unfold datenbankEintragZulaessigArt8 datenbankPflichtaufnahmeStaatlicheZwangsarbeitArt8
+  rw [← hN]
+  cases d₁.nenntWirtschaftsakteurDirekt
+  · exact ⟨vonOption_mono hQ, ergebnisUnd_mono (vonOption_mono hQ) (vonOption_mono hS)⟩
+  · exact ⟨trivial, trivial⟩
 
 /-- Personentyp des Hinweisübermittlers nach Art. 9 Abs. 2. -/
 inductive UebermittlerTypArt9 where
@@ -718,6 +790,17 @@ inductive UebermittlerTypArt9 where
   | juristischePerson
   | vereinigungOhneRechtspersoenlichkeit
 deriving DecidableEq, Repr
+
+/-- **Art. 9 Abs. 2 i. V. m. Art. 39 Abs. 3:** Ist der betreffende Personentyp am `stichtag` zur
+    Übermittlung über die zentrale Anlaufstelle berechtigt?
+    Art. 9 Abs. 2 steht im Vorab-Katalog des Art. 39 Abs. 3 (anwendbar ab `13. 12. 2024`) und
+    eröffnet allen drei Personenkategorien gleichermaßen den Übermittlungsweg. -/
+def uebermittlerBefugtArt9Abs2 (stichtag : DatumZahl) (u : UebermittlerTypArt9) : Bool :=
+  giltAmStichtag .art9Abs2_uebermittlungUndDvo stichtag &&
+    match u with
+    | .natuerlichePerson
+    | .juristischePerson
+    | .vereinigungOhneRechtspersoenlichkeit => true
 
 /-- Sachverhalt zur Vorprüfung einer Informationsübermittlung über die zentrale Anlaufstelle
     (Art. 9 Abs. 2–3). -/
@@ -734,40 +817,80 @@ structure UebermittlungLageArt9 where
   boesglaeubig : Option Bool
 deriving DecidableEq, Repr
 
-/-- Ergebnis der Kommissions-Vorprüfung nach Art. 9 Abs. 3. -/
+/-- Ergebnis der Kommissions-Vorprüfung nach Art. 9 Abs. 3 (einschließlich Stichtagsvorbehalt nach
+    Art. 39 Abs. 2–3). -/
 inductive UebermittlungPruefungArt9 where
+  /-- Art. 9 Abs. 3 gilt am Prüfungsstichtag noch nicht (vor dem `14. 12. 2027`!). -/
+  | nochNichtAnwendbar
   /-- Weiterleitung an die nach Art. 15 federführend zuständige Behörde. -/
   | weiterleitenAnFederfuehrendeBehoerde
   /-- Unberücksichtigt lassen wegen offensichtlicher Unvollständigkeit, Unbegründetheit oder
-      Bösgläubigkeit. -/
+      Bösgläubigkeit bzw. fehlender Mindestangaben. -/
   | unberuecksichtigtLassen
   /-- Bewertung offen (ungeklärte Tatbestandsmerkmale). -/
   | offen
 deriving DecidableEq, Repr
 
-/-- **Art. 9 Abs. 2–3:** Bewertet die Kommission eine über die zentrale Anlaufstelle eingereichte
-    Übermittlung als weiterleitungsfähig oder lässt sie diese unberücksichtigt? -/
-def bewerteUebermittlungArt9 (u : UebermittlungLageArt9) : UebermittlungPruefungArt9 :=
-  let ausschluss :=
-    ergebnisOder (vonOption u.offensichtlichUnvollstaendig)
-      (ergebnisOder (vonOption u.offensichtlichUnbegruendet) (vonOption u.boesglaeubig))
-  match ausschluss with
-  | .ja => .unberuecksichtigtLassen
-  | .offen => .offen
-  | .nein =>
-    match vonOption u.enthaeltAngabenGruendeNachweise with
-    | .ja => .weiterleitenAnFederfuehrendeBehoerde
-    | .nein => .unberuecksichtigtLassen
+/-- **Art. 9 Abs. 2–3 i. V. m. Art. 39 Abs. 2–3:** Bewertet die Kommission eine über die zentrale
+    Anlaufstelle eingereichte Übermittlung als weiterleitungsfähig oder lässt sie diese
+    unberücksichtigt?
+    * **Stichtagsasymmetrie:** Art. 9 Abs. 2 gilt bereits ab `13. 12. 2024` (Art. 39 Abs. 3),
+      **Art. 9 Abs. 3** (Filterung und Verteilung an die nach Art. 15 federführende Behörde) jedoch
+      erst ab dem **14. Dezember 2027** (Art. 39 Abs. 2). Vor dem `14. 12. 2027` liefert die
+      Prüfung daher ehrlich `.nochNichtAnwendbar`. -/
+def bewerteUebermittlungArt9 (stichtag : DatumZahl) (u : UebermittlungLageArt9) :
+    UebermittlungPruefungArt9 :=
+  if !giltAmStichtag .art9Abs3_vorpruefung stichtag then .nochNichtAnwendbar
+  else if !uebermittlerBefugtArt9Abs2 stichtag u.uebermittler then .unberuecksichtigtLassen
+  else
+    let ausschluss :=
+      ergebnisOder (vonOption u.offensichtlichUnvollstaendig)
+        (ergebnisOder (vonOption u.offensichtlichUnbegruendet) (vonOption u.boesglaeubig))
+    match ausschluss with
+    | .ja => .unberuecksichtigtLassen
     | .offen => .offen
+    | .nein =>
+      match vonOption u.enthaeltAngabenGruendeNachweise with
+      | .ja => .weiterleitenAnFederfuehrendeBehoerde
+      | .nein => .unberuecksichtigtLassen
+      | .offen => .offen
 
-theorem uebermittlung_boesglaeubig_immer_abgewiesen (u : UebermittlungLageArt9)
+theorem uebermittlung_boesglaeubig_immer_abgewiesen (stichtag : DatumZahl)
+    (hSt : stichtagAllgemeineGeltung ≤ stichtag) (u : UebermittlungLageArt9)
     (h : u.boesglaeubig = some true) :
-    bewerteUebermittlungArt9 u = .unberuecksichtigtLassen := by
+    bewerteUebermittlungArt9 stichtag u = .unberuecksichtigtLassen := by
+  have hVor : stichtagInkrafttreten ≤ stichtag := Nat.le_trans (by decide) hSt
   unfold bewerteUebermittlungArt9
-  rw [h]
+  simp only [giltAmStichtag, geltungsbeginnNormGruppe, imVorabKatalogArt39Abs3,
+    uebermittlerBefugtArt9Abs2, hSt, hVor, decide_true, Bool.not_true, Bool.false_eq_true,
+    ↓reduceIte, Bool.true_and]
+  have hTyp : (match u.uebermittler with
+    | .natuerlichePerson | .juristischePerson | .vereinigungOhneRechtspersoenlichkeit => true) = true := by
+    cases u.uebermittler <;> rfl
+  simp only [hTyp, Bool.not_true, Bool.false_eq_true, ↓reduceIte, h]
   rcases u.offensichtlichUnvollstaendig with _ | (_ | _) <;>
     rcases u.offensichtlichUnbegruendet with _ | (_ | _) <;>
     rfl
+
+/-- **Theorem (Stichtags-Split zwischen Art. 9 Abs. 2 ab `13. 12. 2024` und Art. 9 Abs. 3 ab
+    `14. 12. 2027`):**
+    Am `13. 12. 2027` gilt zwar die Jedermann-Übermittlungsbefugnis des Art. 9 Abs. 2 (`true`),
+    die Vorprüfungs- und Verteilungsnorm des Art. 9 Abs. 3 ist jedoch noch nicht anwendbar
+    (`.nochNichtAnwendbar`); ab `14. 12. 2027` wird die vollständige Übermittlung weitergeleitet. -/
+theorem art9_abs2_vs_abs3_stichtagssplit (typ : UebermittlerTypArt9) :
+    let lage : UebermittlungLageArt9 := {
+      uebermittler := typ
+      enthaeltAngabenGruendeNachweise := some true
+      offensichtlichUnvollstaendig := some false
+      offensichtlichUnbegruendet := some false
+      boesglaeubig := some false
+    }
+    uebermittlerBefugtArt9Abs2 20241212 typ = false ∧
+    uebermittlerBefugtArt9Abs2 20241213 typ = true ∧
+    uebermittlerBefugtArt9Abs2 20271213 typ = true ∧
+    bewerteUebermittlungArt9 20271213 lage = .nochNichtAnwendbar ∧
+    bewerteUebermittlungArt9 20271214 lage = .weiterleitenAnFederfuehrendeBehoerde := by
+  cases typ <;> decide
 
 /-- Sprachfassungslesart zu Art. 14 Abs. 2 Buchst. b:
     DE nennt „die Menge der Produkte“, EN/FR nennen „quantity or volume“ / „la quantité ou le volume“. -/
@@ -778,47 +901,114 @@ inductive LesartArt14Abs2b where
   | enFrMengeOderVolumen
 deriving DecidableEq, Repr
 
-/-- Kriterien für die risikobasierte Priorisierung nach Art. 14 Abs. 2 und Abs. 4. -/
+/-- Kriterien für die risikobasierte Priorisierung nach Art. 14 Abs. 2 und Abs. 4.
+    Alle wertenden bzw. tatsachenabhängigen Merkmale werden ehrlich als `Option Bool` ohne
+    versteckte Standardwerte geführt (`none` → `.offen`). -/
 structure PriorisierungsLageArt14 where
   /-- Hohes Ausmaß und Schwere der mutmaßlichen Zwangsarbeit (Art. 14 Abs. 2 Buchst. a). -/
-  hohesAusmassUndSchwere : Bool
+  hohesAusmassUndSchwere : Option Bool
   /-- Verdacht auf von staatlichen Behörden auferlegte Zwangsarbeit (Art. 14 Abs. 2 Buchst. a). -/
-  staatlicheZwangsarbeitVerdacht : Bool
+  staatlicheZwangsarbeitVerdacht : Option Bool
   /-- Erhebliche Produktmenge (Stückzahl) auf dem Unionsmarkt (Art. 14 Abs. 2 Buchst. b). -/
-  erheblicheMenge : Bool
+  erheblicheMenge : Option Bool
   /-- Erhebliches Handelsvolumen (Wert/Volumen trotz kleiner Stückzahl, z. B. Großanlagen —
       EN/FR Art. 14 Abs. 2 Buchst. b). -/
-  erheblichesVolumen : Bool
+  erheblichesVolumen : Option Bool
   /-- Erheblicher Anteil des verdächtigen Teils am Endprodukt (Art. 14 Abs. 2 Buchst. c). -/
-  erheblicherProduktanteil : Bool
-  /-- Nähe des Wirtschaftsakteurs zum Risikoort und hohe Hebelwirkung (Art. 14 Abs. 4). -/
-  naheAmRisikoUndHoheHebelwirkung : Bool
-  /-- Handelt es sich um ein KMU (Art. 14 Abs. 4 Satz 2)? -/
-  istKMU : Bool
+  erheblicherProduktanteil : Option Bool
+  /-- Nähe des Wirtschaftsakteurs zum Risikoort und hohe Hebelwirkung (Art. 14 Abs. 4 Satz 1). -/
+  naheAmRisikoUndHoheHebelwirkung : Option Bool
+  /-- Handelt es sich bei dem Wirtschaftsakteur um ein KMU (Art. 14 Abs. 4 Satz 2: besondere
+      Berücksichtigung von Größe und wirtschaftlichen Ressourcen)? -/
+  istKMU : Option Bool
 deriving DecidableEq, Repr
 
-/-- Zählt die erfüllten gesetzlichen Priorisierungskriterien des Art. 14 Abs. 2 (0 bis 4 Punkte,
-    wobei staatlich auferlegte Zwangsarbeit als hervorgehobener Unterindikator zu Buchst. a zählt). -/
-def priorisierungsPunkteArt14Abs2 (lesart : LesartArt14Abs2b) (p : PriorisierungsLageArt14) : Nat :=
-  let bKriterium : Bool :=
-    match lesart with
-    | .deNurMenge => p.erheblicheMenge
-    | .enFrMengeOderVolumen => p.erheblicheMenge || p.erheblichesVolumen
-  (if p.hohesAusmassUndSchwere then 1 else 0) +
-  (if p.staatlicheZwangsarbeitVerdacht then 1 else 0) +
-  (if bKriterium then 1 else 0) +
-  (if p.erheblicherProduktanteil then 1 else 0)
+/-- **Art. 14 Abs. 2 Buchst. a:** Ausmaß und Schwere der mutmaßlichen Zwangsarbeit (einschließlich
+    der Frage, ob von staatlichen Behörden auferlegte Zwangsarbeit ein Grund zur Sorge sein könnte). -/
+def kriteriumA_ausmassUndSchwereArt14Abs2a (p : PriorisierungsLageArt14) : Ergebnis :=
+  ergebnisOder (vonOption p.hohesAusmassUndSchwere) (vonOption p.staatlicheZwangsarbeitVerdacht)
+
+/-- **Art. 14 Abs. 2 Buchst. b (DE vs. EN/FR):** Ist das Mengen- bzw. Volumenkriterium unter der
+    jeweiligen Sprachfassungslesart erfüllt? -/
+def kriteriumB_mengeOderVolumenArt14Abs2b (lesart : LesartArt14Abs2b)
+    (p : PriorisierungsLageArt14) : Ergebnis :=
+  match lesart with
+  | .deNurMenge => vonOption p.erheblicheMenge
+  | .enFrMengeOderVolumen =>
+    ergebnisOder (vonOption p.erheblicheMenge) (vonOption p.erheblichesVolumen)
+
+/-- **Art. 14 Abs. 2 Buchst. c:** Anteil des verdächtigen Teils am Endprodukt. -/
+def kriteriumC_produktanteilArt14Abs2c (p : PriorisierungsLageArt14) : Ergebnis :=
+  vonOption p.erheblicherProduktanteil
+
+/-- Strukturierte prädikative Priorisierungsbewertung nach Art. 14 Abs. 2 und Abs. 4
+    (ohne außer-gesetzliche Punktegewichtung — jedes gesetzliche Kriterium wird einzeln und
+    dreiwertig ehrlich ausgewertet). -/
+structure PriorisierungsBewertungArt14 where
+  /-- Art. 14 Abs. 2 Buchst. a (Ausmaß/Schwere einschl. staatlich auferlegter Zwangsarbeit). -/
+  kriteriumA : Ergebnis
+  /-- Art. 14 Abs. 2 Buchst. b (Menge in DE vs. Menge oder Volumen in EN/FR). -/
+  kriteriumB : Ergebnis
+  /-- Art. 14 Abs. 2 Buchst. c (Anteil des verdächtigen Teils am Endprodukt). -/
+  kriteriumC : Ergebnis
+  /-- Ist mindestens eines der drei Priorisierungskriterien des Art. 14 Abs. 2 erfüllt? -/
+  mindestensEinAbs2Kriterium : Ergebnis
+  /-- Art. 14 Abs. 4 Satz 1: Primärfokus auf Akteure nahe am Risikoort mit höchster Hebelwirkung. -/
+  akteurFokusNaeheUndHebelArt14Abs4 : Ergebnis
+  /-- Art. 14 Abs. 4 Satz 2: Erfordernis besonderer Berücksichtigung von KMU-Größe und
+      wirtschaftlichen Ressourcen bei der Auswahl und Einleitung der Voruntersuchung. -/
+  kmuRessourcenRuecksichtArt14Abs4 : Ergebnis
+deriving DecidableEq, Repr
+
+/-- **Art. 14 Abs. 2 und Abs. 4:** Prädikative Auswertung aller gesetzlichen Priorisierungs- und
+    Fokussierungskriterien (inkl. `naheAmRisikoUndHoheHebelwirkung` und `istKMU`). -/
+def bewertePriorisierungArt14 (lesart : LesartArt14Abs2b) (p : PriorisierungsLageArt14) :
+    PriorisierungsBewertungArt14 :=
+  let a := kriteriumA_ausmassUndSchwereArt14Abs2a p
+  let b := kriteriumB_mengeOderVolumenArt14Abs2b lesart p
+  let c := kriteriumC_produktanteilArt14Abs2c p
+  { kriteriumA := a
+    kriteriumB := b
+    kriteriumC := c
+    mindestensEinAbs2Kriterium := ergebnisOder a (ergebnisOder b c)
+    akteurFokusNaeheUndHebelArt14Abs4 := vonOption p.naheAmRisikoUndHoheHebelwirkung
+    kmuRessourcenRuecksichtArt14Abs4 := vonOption p.istKMU }
 
 /-- **Theorem (DE-vs.-EN/FR-Divergenz in Art. 14 Abs. 2 Buchst. b):**
-    Bei kleiner Stückzahl (`erheblicheMenge = false`), aber großem Volumen/Wert
-    (`erheblichesVolumen = true`) erhöht die EN/FR-Fassung die Priorisierungspunktzahl um `1`
-    gegenüber der engeren DE-Fassung. -/
+    Bei geringer Stückzahl (`erheblicheMenge = some false`), aber hohem Volumen/Wert
+    (`erheblichesVolumen = some true`) ist Kriterium b unter der engeren DE-Fassung **nicht**
+    erfüllt (`.nein`), unter der EN/FR-Fassung hingegen **erfüllt** (`.ja`). -/
 theorem art14Abs2b_enFr_vs_de_volumen_divergenz (p : PriorisierungsLageArt14)
-    (hm : p.erheblicheMenge = false) (hv : p.erheblichesVolumen = true) :
-    priorisierungsPunkteArt14Abs2 .enFrMengeOderVolumen p =
-      priorisierungsPunkteArt14Abs2 .deNurMenge p + 1 := by
-  simp [priorisierungsPunkteArt14Abs2, hm, hv]
-  omega
+    (hm : p.erheblicheMenge = some false) (hv : p.erheblichesVolumen = some true) :
+    kriteriumB_mengeOderVolumenArt14Abs2b .deNurMenge p = .nein ∧
+    kriteriumB_mengeOderVolumenArt14Abs2b .enFrMengeOderVolumen p = .ja := by
+  simp [kriteriumB_mengeOderVolumenArt14Abs2b, hm, hv, vonOption, ergebnisOder]
+
+/-- **Theorem (Kleene-Monotonie von `kriteriumB_mengeOderVolumenArt14Abs2b` und
+    `bewertePriorisierungArt14`):** -/
+theorem bewertePriorisierungArt14_mono (lesart : LesartArt14Abs2b)
+    (p₁ p₂ : PriorisierungsLageArt14)
+    (hA1 : optInfoLeq p₁.hohesAusmassUndSchwere p₂.hohesAusmassUndSchwere)
+    (hA2 : optInfoLeq p₁.staatlicheZwangsarbeitVerdacht p₂.staatlicheZwangsarbeitVerdacht)
+    (hB1 : optInfoLeq p₁.erheblicheMenge p₂.erheblicheMenge)
+    (hB2 : optInfoLeq p₁.erheblichesVolumen p₂.erheblichesVolumen)
+    (hC : optInfoLeq p₁.erheblicherProduktanteil p₂.erheblicherProduktanteil)
+    (hH : optInfoLeq p₁.naheAmRisikoUndHoheHebelwirkung p₂.naheAmRisikoUndHoheHebelwirkung)
+    (hK : optInfoLeq p₁.istKMU p₂.istKMU) :
+    ergebnisInfoLeq (bewertePriorisierungArt14 lesart p₁).mindestensEinAbs2Kriterium
+      (bewertePriorisierungArt14 lesart p₂).mindestensEinAbs2Kriterium ∧
+    ergebnisInfoLeq (bewertePriorisierungArt14 lesart p₁).akteurFokusNaeheUndHebelArt14Abs4
+      (bewertePriorisierungArt14 lesart p₂).akteurFokusNaeheUndHebelArt14Abs4 ∧
+    ergebnisInfoLeq (bewertePriorisierungArt14 lesart p₁).kmuRessourcenRuecksichtArt14Abs4
+      (bewertePriorisierungArt14 lesart p₂).kmuRessourcenRuecksichtArt14Abs4 := by
+  have hB : ergebnisInfoLeq (kriteriumB_mengeOderVolumenArt14Abs2b lesart p₁)
+      (kriteriumB_mengeOderVolumenArt14Abs2b lesart p₂) := by
+    cases lesart
+    · exact vonOption_mono hB1
+    · exact ergebnisOder_mono (vonOption_mono hB1) (vonOption_mono hB2)
+  refine ⟨?_, vonOption_mono hH, vonOption_mono hK⟩
+  exact ergebnisOder_mono (ergebnisOder_mono (vonOption_mono hA1) (vonOption_mono hA2))
+    (ergebnisOder_mono hB (vonOption_mono hC))
 
 /-! ## 4. Nicht-Leerheits- und Grenzbeispiele -/
 
