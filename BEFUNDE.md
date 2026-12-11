@@ -1,6 +1,6 @@
 # Register juristisch-formaler Befunde & Loopholes (`eu-law-lean`)
 
-Dieses Register dokumentiert verifizierte Regelungslücken, Normkollisionen, Sprachfassungsabweichungen, Schwellensprünge und rechtlich aufgefangene Verweise über **alle 64 aktuell auf `main` formalisierten EU-Rechtsakte**.
+Dieses Register dokumentiert verifizierte Regelungslücken, Normkollisionen, Sprachfassungsabweichungen, Schwellensprünge und rechtlich aufgefangene Verweise über **alle 65 aktuell auf `main` formalisierten EU-Rechtsakte**.
 
 Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen Abnahmekriterien (`AK-1` bis `AK-6`) in [`docs/BEFUNDE_KRITERIEN.md`](docs/BEFUNDE_KRITERIEN.md). Alle Einträge werden automatisch über `python3 tools/check_befunde.py` gegen `sources/manifest.json`, `sources/extracts/`, `README.md` und die Lean-Beweise unter `EuLawLean/` geprüft.
 
@@ -9,7 +9,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 > - **Wirkung (Schweregrad):** `W4` Planwidrige kritische Lücke ohne Auffangregel, systematisch nutzbar · `W3` Planwidrige Lücke/Divergenz im angewandten Recht oder gezielt durch Adressatengestaltung ausschaltbare Schutzregel · `W2` Bewusste Regelungsentscheidung, Auslegungs-, Abwägungs-, Umsetzungs-, Sekundärrechts- oder Transparenzrisiko · `W1` Durch Auffang-/Umleitungsnorm neutralisiert oder gegenstandslos (**kein materielles Loophole**)
 > - **Nachweis:** `B1` Im Lean-Kernel bewiesen · `B2` Gegen Primärtext in `sources/extracts/` belegt (`B3`-Prüfkandidaten werden hier nicht aufgenommen)
 
-**Aktueller Stand:** 464 verifizierte Befunde (`W4`: 0 · `W3`: 5 · `W2`: 333 · `W1`: 126 | `B1`: 330 · `B2`: 134).
+**Aktueller Stand:** 473 verifizierte Befunde (`W4`: 0 · `W3`: 5 · `W2`: 340 · `W1`: 128 | `B1`: 337 · `B2`: 136).
 
 ---
 
@@ -83,404 +83,413 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 | [EU-BEF-064](#eu-bef-064) | CRMA-VO (`02024R1252-20240503`) & CSDDD (`02024L1760-20260318`) | Art. 2 Nr. 29 und Art. 24 Abs. 1–6 CRMA; Art. 2 Abs. 1 und Art. 37 CSDDD | `G` | `W2` | `B1` | Schwellen- und Sektorvergleich CRMA Art. 24 (> 500 / > 150 Mio. EUR) vs. Omnibus-I-CSDDD (> 5 000 / > 1,5 Mrd. EUR ab 26. 7. 2029) |
 | [EU-BEF-065](#eu-bef-065) | CRMA-VO (`02024R1252-20240503`) & ESPR (`02024R1781-20240628`) | Art. 28 Abs. 6–8 CRMA; Art. 9 Abs. 2 Buchst. i ESPR | `K` | `W2` | `B2` | Gespaltene Produktpass-Mindestverfügbarkeit: typische Lebensdauer plus zehn Jahre nach Art. 28 Abs. 7 CRMA vs. Lebensdauer nach Art. 9 ESPR |
 | [EU-BEF-066](#eu-bef-066) | CRMA-VO (`02024R1252-20240503`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 24, Art. 28–29, Art. 31 und Art. 43 Nr. 2 CRMA; Art. 2 Abs. 1, Art. 4 Abs. 4, Art. 6 Abs. 1 und Anhang Teil I.C Nr. 1 Ziff. ii RL (EU) 2019/1937 | `L` | `W2` | `B2` | Gestufter Hinweisgeberschutz: Verweiskette für Dauermagnete (Art. 28–29), Vorbehalt bei unverarbeiteten Art.-31-Rohstoffen und Lücke bei Art. 24 |
-| [EU-BEF-067](#eu-bef-067) | Data Act (`02023R2854-20231222`) | Art. 7 Abs. 1 UAbs. 2 i.V.m. UAbs. 1 | `U` | `W2` | `B1` | Mehrdeutiges „Das Gleiche gilt“ für mittlere Unternehmen (Verbund-/Unterauftrags-Rückausnahmen und Dienste-Ausschluss) |
-| [EU-BEF-068](#eu-bef-068) | Data Act (`02023R2854-20231222`) | Art. 29 Abs. 2 i.V.m. Art. 50 UAbs. 2 | `K` | `W2` | `B1` | 20-monatiger Normkonflikt beim Start der Cloud-Wechselentgelt-Deckelung (11. 1. 2024 vs. 12. 9. 2025) |
-| [EU-BEF-069](#eu-bef-069) | Data Act (`02023R2854-20231222`) | Art. 50 UAbs. 4–6 i.V.m. Art. 8 Abs. 1 | `G` | `W2` | `B1` | Gespaltener Geltungsbeginn für Kapitel III (Art. 5 vs. sonstiges Recht) und Altvertrags-Klippen in Kapitel IV |
-| [EU-BEF-070](#eu-bef-070) | Data Act (`02023R2854-20231222`, `32023R2854`) | Art. 13 Abs. 5 i.V.m. ErwG 62 | `S` | `W2` | `B1` | Amtssprachen-Divergenz bei der grauen Klauselliste DE („gilt als missbräuchlich“) vs. EN (`presumed to be unfair`) |
-| [EU-BEF-071](#eu-bef-071) | Data Act (`02023R2854-20231222`, `32023R2854`) & Geschäftsgeheimnis-RL (`32016L0943`) | Art. 4 Abs. 8 und Art. 5 Abs. 11 vs. Art. 4 Abs. 6 Satz 2 und Art. 5 Abs. 9 Satz 2 i.V.m. ErwG 31; RL (EU) 2016/943 Art. 2 Nr. 2 | `U` | `W2` | `B1` | Data-Act-Notbremse bei schwerem wirtschaftlichem Schaden nur für den Dateninhaber, der selbst Geschäftsgeheimnisinhaber ist |
-| [EU-BEF-072](#eu-bef-072) | DGA (`02022R0868-20220603`) | Art. 2 Nr. 11 Buchst. a i.V.m. Art. 15 | `U` | `W2` | `B1` | Unbestimmte Mehrwertschwelle („erheblich zu steigern“) und Geschäftsbeziehungs-Kriterium in Art. 2 Nr. 11 Buchst. a |
-| [EU-BEF-073](#eu-bef-073) | DGA (`02022R0868-20220603`) | Art. 4 Abs. 4 und 6 | `K` | `W2` | `B1` | Altverträge nach Art. 4 Abs. 2–3 über 12 Monate Laufzeit fallen aus Übergangsregelung Art. 4 Abs. 6 heraus |
-| [EU-BEF-074](#eu-bef-074) | DGA (`02022R0868-20220603`) | Art. 11 Abs. 4, 8 und 9 i.V.m. Art. 28 Abs. 1 | `L` | `W2` | `B1` | Keine Behördenfrist für das EU-Gütesiegel (Art. 11 Abs. 9 vs. Abs. 8) und enger Katalog des Art. 28 Abs. 1 |
-| [EU-BEF-075](#eu-bef-075) | DGA (`02022R0868-20220603`) | Art. 12 Buchst. a | `U` | `W2` | `B1` | Norm-Erwägungsgrund-Widerspruch zur Zweckbindung von Datenvermittlungsdiensten (Art. 12 Buchst. a vs. ErwG 33) |
-| [EU-BEF-076](#eu-bef-076) | DGA (`02022R0868-20220603`) | Art. 31 Abs. 4 | `S` | `W2` | `B1` | Sinnverkehrte deutsche Negation in Art. 31 Abs. 4 („nicht erfüllt“) vs. EN/FR („are met“ / „sont réunies“) |
-| [EU-BEF-077](#eu-bef-077) | DGA (`02022R0868-20220603`) | Art. 34 Abs. 1 i.V.m. Art. 4, 5, 6, 9 und 31 | `L` | `W2` | `B1` | Sanktionskatalog des Art. 34 Abs. 1 erfasst Kapitel-II-Pflichten öffentlicher Stellen (Art. 4–6, 9) nicht |
-| [EU-BEF-078](#eu-bef-078) | DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`) | DGA Art. 31 Abs. 3 und 5; Data Act Art. 32 Abs. 3 UAbs. 2–3, Abs. 5 | `K` | `W2` | `B1` | Asymmetrie bei Drittlandszugriffen zwischen DGA Art. 31 und Data Act Art. 32 (Konsultation, 1-Monats-Frist, Unterrichtung) |
-| [EU-BEF-079](#eu-bef-079) | DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`) | DGA Art. 31 Abs. 3; Data Act Art. 32 Abs. 3 | `S` | `W2` | `B2` | Sprachfassungsabweichung bei Drittlandszugriffen: DE verlangt sichere Kollision, EN/FR bereits ein Kollisionsrisiko |
-| [EU-BEF-080](#eu-bef-080) | Digitale-Inhalte-RL (`02019L0770-20190522`) | Art. 19 Abs. 2 i.V.m. Art. 14 Abs. 6 Satz 2 | `U` | `W2` | `B1` | Fehlende ausdrückliche Beweislastregelung für die „nur geringfügige“ Beeinträchtigung bei einseitigen Vertragsänderungen (Art. 19 Abs. 2) |
-| [EU-BEF-081](#eu-bef-081) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) | Art. 3 Abs. 1 UAbs. 2 vs. Art. 3 Abs. 5 Buchst. f i.V.m. ErwG 32 | `U` | `W2` | `B1` | Gespaltene „ausschließlich“-Ausnahme für personenbezogene Daten zwischen allgemeiner Dienstleistung (Art. 3 Abs. 1 UAbs. 2) und FOSS (Art. 3 Abs. 5 Buchst. f) |
-| [EU-BEF-082](#eu-bef-082) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) | Art. 14 Abs. 4–6 i.V.m. ErwG 67 | `G` | `W2` | `B1` | 1-Cent-Schwellenklippe zwischen reiner Datenhingabe (Beendigung auch bei geringfügiger Vertragswidrigkeit) und Hybridverträgen |
-| [EU-BEF-083](#eu-bef-083) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Verbraucherrechte-RL (`32011L0083`) | Art. 2 Nr. 6 i.V.m. ErwG 17 (DIRL) vs. Art. 2 Nr. 1 i.V.m. ErwG 17 (VRRL) | `U` | `W2` | `B1` | Dual-Use-Verbraucheröffnung in DIRL ErwG 17 („freistehen“) vs. VRRL ErwG 17 („sollte … betrachtet werden“) |
-| [EU-BEF-084](#eu-bef-084) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 8 Abs. 2, 5 i.V.m. Art. 22 Abs. 1 (DIRL); Art. 7 Abs. 3, 5 i.V.m. Art. 21 Abs. 1 (WKRL) | `L` | `W2` | `B1` | Merkmalsbezogenes Opt-out von objektiven Sicherheits- und Funktionsaktualisierungen in DIRL (Art. 8 Abs. 5) und WKRL (Art. 7 Abs. 5) |
-| [EU-BEF-085](#eu-bef-085) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 12 Abs. 2 i.V.m. Art. 11 Abs. 2, Art. 8 Abs. 2 Buchst. b und ErwG 59 (DIRL); Art. 10 Abs. 1, Art. 11 Abs. 1–2 (WKRL) | `U` | `W2` | `B1` | Offene Beweislastverteilung bei unterlassener Aktualisierung nach einmaliger Bereitstellung (DIRL Art. 12 Abs. 2 vs. Art. 11 Abs. 2; parallel WKRL Art. 11) |
-| [EU-BEF-086](#eu-bef-086) | DMA (`32022R1925`) | Art. 2 Nr. 2 Buchst. j i.V.m. Art. 3 Abs. 1–2, 8 und Art. 19 | `L` | `W2` | `B1` | Reine AdTech-/Online-Werbedienste sind mangels Kopplungsdienst nicht als Torwächter benennbar |
-| [EU-BEF-087](#eu-bef-087) | DMA (`32022R1925`) | Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 17 | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit bei der 3-Mitgliedstaaten-Schwelle in Art. 3 Abs. 2 Buchst. a |
-| [EU-BEF-088](#eu-bef-088) | DMA (`32022R1925`) | Art. 7 Abs. 2 Buchst. a i.V.m. Art. 3 Abs. 10 und Art. 7 Abs. 4 | `U` | `W2` | `B1` | Unklarer Fälligkeitsbeginn der Messenger-Interoperabilität (sofort vs. nach 6-Monats-Frist) |
-| [EU-BEF-089](#eu-bef-089) | DMA (`32022R1925`) | Art. 18 Abs. 3 i.V.m. ErwG 75 | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit bei Zählung von 3 Nichteinhaltungsbeschlüssen über Dienste hinweg |
-| [EU-BEF-090](#eu-bef-090) | DORA (`02022R2554-20221227`) | Art. 50 Abs. 3–4 i.V.m. Art. 52 Abs. 1 und Art. 35 Abs. 8 | `U` | `W2` | `B2` | Kein harmonisierter EU-Bußgelddeckel für Finanzunternehmen in Art. 50 Abs. 3–4 (im Gegensatz zu Art. 35 Abs. 8) |
-| [EU-BEF-091](#eu-bef-091) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 2 Abs. 3 Buchst. c i.V.m. ErwG 39 | `S` | `W2` | `B1` | Sprachfassungsdivergenz bei kleiner EbAV-Ausnahme (DE „weniger als 15“ vs. EN/FR/ErwG 39 „nicht mehr als 15“) |
-| [EU-BEF-092](#eu-bef-092) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 35 Abs. 6–8 i.V.m. Art. 35 Abs. 1 Buchst. d und Art. 42 Abs. 2, 6 | `L` | `W2` | `B1` | CTPP-Zwangsgelder deckeln rechnerisch bei ≤ 0,504 % Jahresumsatz und erfassen keine inhaltlichen Empfehlungen (Buchst. d) |
-| [EU-BEF-093](#eu-bef-093) | DSA (`32022R2065`) | Art. 15 Abs. 2, Art. 19 Abs. 1 UAbs. 2, Art. 24 Abs. 2 und Art. 29 Abs. 1 UAbs. 2 | `K` | `W2` | `B1` | KMU-Asymmetrien bei fehlender 12-Monats-Frist (Art. 15 Abs. 2) und kleinen Suchmaschinen (Art. 24 Abs. 2) |
-| [EU-BEF-094](#eu-bef-094) | DSA (`32022R2065`) | Art. 33 Abs. 1, 4, 5 und 6 UAbs. 2 | `G` | `W2` | `B1` | Konstitutive VLOP-/VLOSE-Benennung mit 4-Monats-Verzug und Textspannung bei Schwellenabfall |
-| [EU-BEF-095](#eu-bef-095) | DSA (`32022R2065`) | Art. 76 Abs. 1 im Vergleich zu Art. 52 Abs. 4 | `U` | `W2` | `B1` | Doppeldeutige Zwangsgeld-Obergrenze in Art. 76 Abs. 1 (Tages- vs. Jahresumsatz pro Tag) |
-| [EU-BEF-096](#eu-bef-096) | DSGVO (`02016R0679-20160504`) | Art. 83 Abs. 3 i.V.m. Abs. 4–6 | `U` | `W2` | `B1` | Mehrdeutiges Konkurrenz-Deckelungsprinzip (Gesamtrahmen vs. konkrete Einzelbuße) in Art. 83 Abs. 3 |
-| [EU-BEF-097](#eu-bef-097) | DSM-Urheberrechts-RL (`02019L0790-20190517`) | Art. 3 Abs. 1 vs. Art. 4 Abs. 1, 3 und 4 i.V.m. Art. 6 und Art. 7 Abs. 1 | `K` | `W2` | `B1` | Computerprogramme fehlen im opt-out-festen Forschungs-TDM (Art. 3 Abs. 1), nicht aber im allgemeinen TDM (Art. 4 Abs. 1) |
-| [EU-BEF-098](#eu-bef-098) | DSM-Urheberrechts-RL (`02019L0790-20190517`) | Art. 23 Abs. 2 i.V.m. Art. 18–22 | `L` | `W2` | `B1` | Vollausschluss der Urheber von Computerprogrammen von den unionsrechtlichen Mindestrechten der Art. 18–22 |
-| [EU-BEF-099](#eu-bef-099) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 4 Abs. 3 i.V.m. ErwG 18 | `S` | `W2` | `B1` | ErwG 18 ohne „nur“ in DE und LT: Online-TDM-Vorbehalt in 22 von 24 Fassungen nur maschinenlesbar angemessen |
-| [EU-BEF-100](#eu-bef-100) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 17 Abs. 6 UAbs. 1 und Art. 30 Abs. 1 UAbs. 2 i.V.m. ErwG 66 | `S` | `W2` | `B1` | 10-Mio.-EUR-Schwelle für neue OCSSP: DE/PL „nicht übersteigt“ (≤) vs. 21 Fassungen und DE-ErwG 66 strikt (<) |
-| [EU-BEF-101](#eu-bef-101) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) & Rom-I-VO (`02008R0593-20080724`) | Art. 23 Abs. 1 i.V.m. Art. 18, Art. 22 Abs. 5 und ErwG 81; Art. 3 Abs. 4 Rom-I-VO | `K` | `W2` | `B1` | Unabdingbarkeit nur für Art. 19–21: Art. 22 ohne nationale Option abdingbar, Art. 18 gegenüber Drittstaatsrechtswahl offen |
-| [EU-BEF-102](#eu-bef-102) | E-Commerce-RL (`02000L0031-20240217`) | Art. 3 Abs. 4 Buchst. a Ziff. ii | `U` | `W2` | `B1` | Transparenzrisiko zwischen Normtext und EuGH-Sperre gegen generell-abstrakte Plattformgesetze (C-376/22 u. a.) |
-| [EU-BEF-103](#eu-bef-103) | E-Commerce-RL (`02000L0031-20240217`) | Art. 5 Abs. 1 Buchst. c | `U` | `W2` | `B1` | Unbestimmte Mehrzahl „Angaben“ und fehlende Telefonpflicht vs. EuGH C-298/07 (zweiter schneller Weg + analoger Rückfallweg) |
-| [EU-BEF-104](#eu-bef-104) | E-Commerce-RL (`02000L0031-20240217`, `32000L0031`) | Art. 10 Abs. 1–4 i.V.m. Art. 11 Abs. 1–3 und ErwG 39 | `L` | `W2` | `B1` | Reine E-Mail-Ausnahme entzieht auch Verbrauchern vorvertragliche Pflichten, Eingangsbestätigung und Korrekturmittel |
-| [EU-BEF-105](#eu-bef-105) | E-Commerce-RL (`32000L0031`) i.V.m. DSA (`32022R2065`) | Art. 14 (gestrichen) i.V.m. Art. 6 Abs. 3, Art. 89 Abs. 1–2 und Art. 93 Abs. 2 DSA | `K` | `W2` | `B1` | Stichtags-Haftungsumschlag vom 16./17. 2. 2024 zwischen Art. 14 alt und Anscheinshaftung nach Art. 6 Abs. 3 DSA |
-| [EU-BEF-106](#eu-bef-106) | eIDAS-VO (`02014R0910-20241018`) & NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | eIDAS Art. 24 Abs. 2 Buchst. fb vs. Art. 19a Abs. 1 Buchst. b; NIS-2 Art. 23 Abs. 4 UAbs. 2, Art. 42 | `K` | `W2` | `B1` | Gespaltene 24h-Meldeuhr (Vorfall vs. Kenntnis) zwischen QTSP, nichtqualifizierten Anbietern und NIS-2 |
-| [EU-BEF-107](#eu-bef-107) | Entgelttransparenz-RL (`32023L0970`) | Art. 2 Abs. 3 i.V.m. Art. 5, Art. 14, Art. 16 Abs. 1, Art. 18 Abs. 1–2, Art. 23 und ErwG 19 | `U` | `W2` | `B1` | Stellenbewerber: Art. 2 Abs. 3 erstreckt die Richtlinie für Art. 5, der Rechtsschutz nach Kapitel III nennt aber nur Arbeitnehmer |
-| [EU-BEF-108](#eu-bef-108) | Entgelttransparenz-RL (`32023L0970`) | Art. 5 Abs. 2 i.V.m. Art. 6 und ErwG 33, 35 | `S` | `W2` | `B1` | Frageverbot nach Art. 5 Abs. 2: deutsches Entgeltentwicklung statt pay history / historique de rémunération erfasst das aktuelle Gehalt nicht eindeutig |
-| [EU-BEF-109](#eu-bef-109) | Entgelttransparenz-RL (`32023L0970`) | Art. 10 Abs. 1 Buchst. a–c und Art. 24 Abs. 2 i.V.m. Art. 3 Abs. 1 Buchst. c und Art. 35 Abs. 2 | `K` | `W2` | `B1` | 5-%-Kante: gemeinsame Entgeltbewertung ab genau 5 % (Art. 10 Abs. 1), Vergabeausschluss erst über 5 % (Art. 24 Abs. 2) |
-| [EU-BEF-110](#eu-bef-110) | Entgelttransparenz-RL (`32023L0970`) | Art. 21 Abs. 1–3 i.V.m. ErwG 53 | `L` | `W2` | `B1` | Mindestverjährung von drei Jahren gilt nicht für Vorschriften über das Erlöschen von Entgeltgleichheitsansprüchen (Art. 21 Abs. 3) |
-| [EU-BEF-111](#eu-bef-111) | Entgelttransparenz-RL (`32023L0970`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 18 Abs. 1 und 3, Art. 24 Abs. 1 und Art. 25 RL (EU) 2023/970; Art. 2 Abs. 1 Buchst. a Ziff. i und Abs. 2, Art. 21 Abs. 5 und Anhang Teil I.A RL (EU) 2019/1937 | `K` | `W2` | `B1` | Repressalienschutz bei Entgeltgleichheitsbeschwerden ohne Kausalitätsvermutung (Art. 25) gegenüber der Vermutung des Art. 21 Abs. 5 Hinweisgeber-RL |
-| EU-BEF-112 | Entwaldungs-VO / EUDR (`02023R1115-20260918`) | Art. 2 Nr. 24 und 37, Art. 4 Abs. 5 S. 2, Art. 5 Abs. 5 S. 2 und Abs. 6 S. 1 sowie Art. 14 Abs. 1 | `K` | `W2` | `B1` | Nachträgliche Ausfuhrmeldung für Drittlandsware ohne Behördenadressaten im EUDR-Wortlaut |
-| EU-BEF-113 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `02019L1937-20241230`, `32019L1937`, `32024L1203`) | Art. 31 Abs. 4, Art. 37 Abs. 1 EUDR; Art. 2–6, Anhang Teil I.E.1 und I.E.6 Ziff. vi, ErwG 19 und 32 RL (EU) 2019/1937; Art. 3 Abs. 2 Buchst. p, Art. 4 Abs. 1–2 und Art. 26 RL (EU) 2024/1203 | `K` | `W2` | `B1` | EUTR-Nachfolge im Hinweisgeber-Anhang ohne Umleitungsnorm mit eigenständigem Umweltstraftaten-Weg |
-| EU-BEF-114 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32023R1115`, `32024R3234`, `32025R2650`) | Art. 1 Abs. 2, Art. 3 und Art. 37 Abs. 2–3 | `G` | `W2` | `B1` | Altholz am 31. Dezember 2029 zwischen inklusivem Wortlaut und exklusiver Kommissionstabelle |
-| EU-BEF-115 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R1093`) | Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093; Art. 13, Art. 16 Abs. 8 und 10, Art. 29 EUDR | `S` | `W2` | `B1` | Zentralafrikanische Republik fehlt im französischen Anhang der Länder-Benchmarking-DVO |
-| EU-BEF-116 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`) | Art. 2 Nr. 15b i. V. m. Art. 4–5 | `S` | `W2` | `B1` | Deutsche Fassung lässt Vollabdeckung der Vorprodukte beim nachgelagerten Marktteilnehmer nur implizit erkennen |
-| EU-BEF-117 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`) | Art. 38 Abs. 2–3 i. V. m. Art. 2 Nr. 15, 15b und 17, Art. 5 Abs. 2–3 | `K` | `W2` | `B1` | Späterer Geltungsbeginn für kleine Marktteilnehmer erzeugt Abgrenzungsbedarf für nachgelagerte Übergangsware |
-| [EU-BEF-118](#eu-bef-118) | ePrivacy-RL (`02002L0058-20091219`) | Art. 1 Abs. 3 vs. Art. 15 Abs. 1 | `U` | `W2` | `B1` | Kategorischer Staatssicherheits-Ausschluss in Art. 1 Abs. 3 vs. EuGH-Einbeziehung anbieterbezogener Pflichten (Privacy International) |
-| [EU-BEF-119](#eu-bef-119) | ePrivacy-RL (`02002L0058-20091219`) | Art. 2 Einl. und Art. 3 | `G` | `W2` | `B1` | Stichtagsgebundene Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste über die EECC-Verweisumleitung zum 21. 12. 2020 ohne Textänderung |
-| [EU-BEF-120](#eu-bef-120) | ePrivacy-RL (`02002L0058-20091219`) | Art. 13 Abs. 3 und 5 i.V.m. Abs. 1 | `U` | `W2` | `B1` | Kein unionsweites Opt-in für juristische Personen (Art. 13 Abs. 5) und Opt-in/Opt-out-Spaltung bei sonstiger Direktwerbung (Art. 13 Abs. 3) |
-| [EU-BEF-121](#eu-bef-121) | ePrivacy-RL (`02002L0058-20091219`) | Art. 15 Abs. 1 Satz 1–2 | `U` | `W2` | `B1` | Weite Aufbewahrungsbefugnis in Art. 15 Abs. 1 Satz 2 vs. EuGH-Verbot allgemeiner Vorratsdatenspeicherung (Tele2, La Quadrature du Net) |
-| [EU-BEF-122](#eu-bef-122) | ePrivacy-RL (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`) | Art. 5 Abs. 3 vs. Art. 1 Abs. 1 und Art. 3; DSGVO Art. 2 Abs. 1 | `U` | `W2` | `B1` | Endgeräteschutz des Art. 5 Abs. 3 reicht über Art. 3 und den Personenbezug hinaus (Planet49) |
-| [EU-BEF-123](#eu-bef-123) | ePrivacy-RL (`02002L0058-20091219`) & VO (EU) Nr. 611/2013 (`32013R0611`) & DSGVO (`02016R0679-20160504`) | Art. 4 Abs. 3 UAbs. 1–3 i.V.m. VO 611/2013 Art. 2 Abs. 1–3, Art. 3 Abs. 1, 5 und 7, Art. 4 Abs. 1–2 vs. DSGVO Art. 33 Abs. 1, Art. 34 Abs. 1 und 3, Art. 95 | `K` | `W2` | `B1` | Strengeres Datenpannen-Sonderregime für Kommunikationsdienste (keine Risikoschwelle, 24 h, behördliche Zufriedenheit) gegenüber Art. 33–34 DSGVO |
-| [EU-BEF-124](#eu-bef-124) | ePrivacy-RL (`02002L0058-20091219`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | RL (EU) 2020/1828 Anhang I Nr. (10) i.V.m. Art. 2 Abs. 1; RL 2002/58/EG Art. 9 bis 12 und Art. 15 Abs. 2 | `L` | `W2` | `B1` | Verbandsklagen-RL Anhang I Nr. (10) erfasst nur Art. 4–8 und 13 — Standortdaten (Art. 9), Anrufweiterschaltung (Art. 11) und Teilnehmerverzeichnisse (Art. 12) ausgeklammert |
-| [EU-BEF-125](#eu-bef-125) | ePrivacy-RL (`02002L0058-20091219`, `32002L0058`) | Art. 13 Abs. 4 i.V.m. Art. 2 Buchst. d und h, ErwG 40 und 43 | `S` | `W2` | `B1` | Sprachfassungsdivergenz in Art. 13 Abs. 4: DE/FR/ES „elektronische Nachrichten“ vs. EN/IT/NL/PL „electronic mail“ bei Live- und Automatenanrufen mit verschleierter Anrufernummer |
-| [EU-BEF-126](#eu-bef-126) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 19 Abs. 9, Art. 20 Abs. 3, Art. 69 Abs. 3, Art. 80 Abs. 3 Satz 2 und Art. 90 UAbs. 1–2 | `K` | `W2` | `B1` | Art. 80 Abs. 3 und AMLA-Mandate setzen Fristen vor dem allgemeinen Geltungsbeginn |
-| [EU-BEF-127](#eu-bef-127) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 21 Abs. 3 UAbs. 2 i. V. m. Abs. 1 UAbs. 1 und 4, Abs. 3 UAbs. 1 sowie ErwG 75 | `S` | `W2` | `B1` | Art. 21 Abs. 3 erfasst im EN-Wortlaut Beendigung und Alternativmaßnahmen, im DE- und FR-Wortlaut unterschiedlich |
-| [EU-BEF-128](#eu-bef-128) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 51, Art. 52 Abs. 1, Art. 53 Abs. 2 Buchst. c und Art. 54 Buchst. b | `G` | `W2` | `B1` | Art. 54 kann bei einer kleineren durchgerechneten Beteiligung wirtschaftliches Eigentum vermitteln |
-| [EU-BEF-129](#eu-bef-129) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 63 Abs. 1–4 und 6 | `V` | `W2` | `B1` | Art. 63 Abs. 6 nennt nach Auflösung nur Auffangangaben, das Zentralregister bewahrt reguläre Angaben weiter auf |
-| [EU-BEF-130](#eu-bef-130) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 74 Abs. 1 Buchst. a–c i. V. m. Art. 2 Abs. 1 Nr. 54, Art. 3 Nr. 3 Buchst. f und Anhang IV | `G` | `W2` | `B1` | Art. 74 Abs. 1 erreicht die Meldeschwelle am Betrag, den Anhang IV noch ausschließt |
-| [EU-BEF-131](#eu-bef-131) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 74 Abs. 2 i. V. m. Abs. 1 | `S` | `W2` | `B2` | Art. 74 Abs. 2 knüpft Bankmeldungen im DE-Text an den Verkauf, in EN und FR an den Kauf |
-| [EU-BEF-132](#eu-bef-132) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02015L2366-20250117`) | Art. 2 Abs. 1 Nr. 6 Buchst. a, Art. 3 Nr. 2 und Art. 19 Abs. 6 Buchst. d AMLR i. V. m. Art. 33 und Anhang I Nr. 7–8 PSD2 | `G` | `W2` | `B1` | PSD2 erfasst reine Kontoinformationsdienste, die AMLR nimmt sie aus der Finanzinstitutsdefinition aus |
-| [EU-BEF-133](#eu-bef-133) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02016R0679-20160504`) | Art. 77 Abs. 3 und 4 AMLR i. V. m. Art. 17 Abs. 1 Buchst. a und e sowie Abs. 3 Buchst. b und e DSGVO | `G` | `W2` | `B1` | Die Altverfahrenserlaubnis nach Art. 77 Abs. 4 und der DSGVO-Zweckwegfall folgen getrennten Voraussetzungen |
-| [EU-BEF-134](#eu-bef-134) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02019L1937-20241230`) | Art. 14 Abs. 1–3 und Art. 90 UAbs. 2 AMLR i. V. m. Art. 3 Abs. 1, Art. 8 Abs. 3–4 und Anhang Teil II Hinweisgeber-RL | `K` | `W2` | `B1` | AMLR-Ein-Personen-Ausnahme und externer Aufsichtskanal setzen sektorspezifisch ein |
-| [EU-BEF-135](#eu-bef-135) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1113-20230609`) | Art. 19 Abs. 3 Buchst. a und Art. 40 AMLR i. V. m. Art. 14 Abs. 5 und Art. 16 Abs. 2 TFR II | `G` | `W2` | `B1` | Bei genau 1.000 EUR greift die volle AMLR-Sorgfalt vor der TFR-II-Eigentumsprüfung |
-| [EU-BEF-136](#eu-bef-136) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`) | Art. 2 Abs. 1 Nr. 6 Buchst. i und Nr. 8–9, Art. 3 Nr. 2 AMLR i. V. m. Art. 3 Abs. 1 Nr. 15–16, Art. 59 und 67 sowie Anhang IV MiCA | `G` | `W2` | `B1` | Ausschließliche Kryptowerteberatung genügt für MiCA-Aufsicht, fällt aber aus der AMLR-CASP-Kategorie |
-| [EU-BEF-137](#eu-bef-137) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`) | Art. 79 Abs. 1 UAbs. 1, ErwG 160 und Art. 2 Abs. 1 Nr. 25 AMLR i. V. m. Art. 76 Abs. 3 MiCA | `S` | `W2` | `B1` | Art. 79 Abs. 1 setzt die Schwelle für Transaktionsverschleierung in DE sprachlich höher an |
-| [EU-BEF-138](#eu-bef-138) | Fluggastrechte-VO (`32004R0261`) | Art. 5 Abs. 1 Buchst. c Ziff. ii und iii | `S` | `W2` | `B1` | Amtssprachen-Divergenz DE (`≤ 240`/`120` Min.) vs. EN/FR (`< 240`/`120` Min.) an der Grenzminute |
-| [EU-BEF-139](#eu-bef-139) | Fluggastrechte-VO (`32004R0261`) | Art. 6 Abs. 1 i.V.m. Art. 7 | `U` | `W2` | `B1` | Transparenzbruch zwischen Verordnungswortlaut (kein Art. 7 bei Verspätung) und EuGH-*Sturgeon* |
-| [EU-BEF-140](#eu-bef-140) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 4 Abs. 2 Buchst. c i.V.m. Art. 4 Abs. 1 Buchst. d | `S` | `W2` | `B1` | Art. 4 Abs. 2 Buchst. c DE verlangt unter den Empfängerangaben die LEI des Zahlers statt des Zahlungsempfängers (EN »payee«, FR »bénéficiaire de fonds«) |
-| [EU-BEF-141](#eu-bef-141) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 7 Abs. 2 Buchst. b–c, Art. 8 Abs. 1 UAbs. 2, Art. 11 Abs. 2 Buchst. b–c und Art. 12 Abs. 1 UAbs. 2 i.V.m. Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c | `K` | `W2` | `B1` | Erkennungs- und Reaktionspflichten von Empfänger- und zwischengeschalteten ZDL (Art. 7, 8, 11, 12) erfassen die LEI nach Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c nicht |
-| [EU-BEF-142](#eu-bef-142) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 20 und Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 14 Abs. 1 Buchst. d–e und Abs. 2 Buchst. d | `K` | `W2` | `B1` | Zwischengeschaltete CASP prüfen nach Art. 20 und Art. 21 Abs. 1 UAbs. 2 nur Art. 14 Abs. 1 Buchst. a–c: Anschrift, Ausweis- oder Geburtsdaten (Buchst. d) und LEI fallen heraus |
-| [EU-BEF-143](#eu-bef-143) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 29 Buchst. c und d i.V.m. Art. 12, Art. 17 und Art. 21 | `K` | `W2` | `B1` | Art. 29 Buchst. c knüpft Mindestsanktionen an fehlende risikobasierte Verfahren zwischengeschalteter ZDL (Art. 12), nicht zwischengeschalteter CASP (Art. 21) |
-| [EU-BEF-144](#eu-bef-144) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 vs. Art. 5 Abs. 2, Art. 6 Abs. 2 und Art. 7 Abs. 3–4 i.V.m. ErwG 30 und 39 | `G` | `W2` | `B1` | Eigentums- und Kontrollprüfung selbst gehosteter Adressen erst bei Einzeltransfer > 1 000 EUR, ohne Zusammenrechnung verbundener Transfers (anders als Art. 5–7) |
-| [EU-BEF-145](#eu-bef-145) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 16 Abs. 4 i.V.m. Abs. 2 UAbs. 2 und Abs. 3 vs. Art. 14 Abs. 5 UAbs. 2, Abs. 6 und 7 und ErwG 39 | `K` | `W2` | `B1` | Art. 16 Abs. 4 erstreckt die AMLD4-Überprüfungsfiktion wörtlich auf die Eigentumsprüfung selbst gehosteter Adressen (Abs. 2), Art. 14 Abs. 7 nur auf Abs. 6 |
-| [EU-BEF-146](#eu-bef-146) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 20 i.V.m. Art. 14 Abs. 4, Art. 16 Abs. 1, Art. 19 und ErwG 41 | `S` | `W2` | `B1` | Zwei DE-Abweichungen in Art. 20: nachträgliche Übermittlung („im Anschluss daran“) und „wohin“ statt »including where … to or from« bei selbst gehosteten Adressen |
-| [EU-BEF-147](#eu-bef-147) | Geoblocking-VO (`32018R0302`) | Art. 2 Nr. 13 i.V.m. Art. 2 Nr. 12 und ErwG 16 | `U` | `W2` | `B1` | Divergenz bei B2B-Dual-Purpose-Erwerben zwischen Art. 2 Nr. 13 („ausschließlich“) und ErwG 16 (Eigenbedarf) |
-| [EU-BEF-148](#eu-bef-148) | Geoblocking-VO (`32018R0302`) | Art. 3 Abs. 1 und 2 vs. Art. 4 Abs. 1 Buchst. b, Art. 5 Abs. 1, Art. 1 Abs. 7, Art. 9 Abs. 2 | `K` | `W2` | `B1` | Spaltung bei elektronischen Urheberrechtsdiensten (Art. 3 und 5 voll anwendbar vs. Art. 4 Abs. 1 Buchst. b ausgenommen) |
-| [EU-BEF-149](#eu-bef-149) | Geoblocking-VO (`32018R0302`) | Art. 6 Abs. 1 und 2, Art. 11 Abs. 2 | `V` | `W2` | `B1` | Statischer Verweis in Art. 6 auf aufgehobene Vertikal-GVO 330/2010 ohne Überleitungsklausel in VO 2022/720 |
-| [EU-BEF-150](#eu-bef-150) | Geoblocking-VO (`32018R0302`) & CPC-VO (`02017R2394-20260912`) | Art. 7, Art. 8, Art. 10 Abs. 1–3 i.V.m. ErwG 38; CPC-VO Anhang Nr. 27 | `L` | `W2` | `B1` | Durchsetzungsasymmetrie zwischen B2C und geschützten B2B-Endnutzern (CPC-VO, Verbandsklage und Art. 8 nur B2C) |
-| [EU-BEF-151](#eu-bef-151) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 1 Abs. 1 UAbs. 2 i.V.m. Art. 7 Abs. 2 und Art. 9 Abs. 2 UAbs. 3 | `K` | `W2` | `B1` | Obergrenzenkatalog ohne Art. 7 Abs. 2 und Art. 9 Abs. 2 — Mindestbesetzung des Vertraulichkeitskreises nicht ausdrücklich gegen weitergehenden nationalen Schutz gesichert |
-| [EU-BEF-152](#eu-bef-152) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 3 Abs. 1 Buchst. b i.V.m. ErwG 16 | `U` | `W2` | `B1` | Vertragliches Reverse-Engineering-Verbot bei öffentlich verfügbar gemachten Produkten — Satzbau (nur Besitzalternative) vs. ErwG 16 |
-| [EU-BEF-153](#eu-bef-153) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 5 Buchst. b und Art. 3 Abs. 2 i.V.m. ErwG 20 | `K` | `W2` | `B1` | Subjektive Gemeinwohlabsicht beim Whistleblowing — nur im Anwendungsbereich der Hinweisgeber-RL (EU) 2019/1937 über Art. 3 Abs. 2 aufgefangen |
-| [EU-BEF-154](#eu-bef-154) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 13 Abs. 3 Buchst. a i.V.m. Art. 4 Abs. 4, Art. 12 Abs. 1 und ErwG 6, 29 | `U` | `W2` | `B1` | Bezugszeitpunkt der Gutgläubigkeit bei der Abfindung — Wortlaut „zum Zeitpunkt der Nutzung“ schließt den ErwG-29-Fall nach Mitteilung des Inhabers aus |
-| [EU-BEF-155](#eu-bef-155) | Hinweisgeber-RL (`02019L1937-20241230`) & KI-Verordnung / AI Act (`02024R1689-20260727`), DMA (`32022R1925`) | Art. 87 KI-VO vs. Art. 2 Abs. 1 Buchst. a i.V.m. Anhang Teil I RL (EU) 2019/1937; Art. 43, Art. 51 und ErwG 103 DMA | `K` | `W2` | `B2` | KI-VO erstreckt die Hinweisgeber-RL ohne Anhangsänderung (anders als DMA, CSDDD und Zwangsarbeits-VO) |
-| [EU-BEF-156](#eu-bef-156) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 8 Abs. 3–4 i.V.m. Anhang Teil I.B Ziff. xi–xiii und Teil II, ErwG 50 | `U` | `W2` | `B1` | Null-Schwelle des Art. 8 Abs. 4 knüpft an jede Erfassung durch Anhang-I.B/II-Rechtsakte an, ErwG 50 nur an eigene Kanalpflichten |
-| [EU-BEF-157](#eu-bef-157) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 11 Abs. 2 Buchst. b und d i.V.m. Art. 9 Abs. 1 Buchst. f, Art. 15 Abs. 1 Buchst. a und ErwG 67 | `U` | `W2` | `B2` | Ungeregelter Fristbeginn der externen Rückmeldefrist als Auslöser des Offenlegungsschutzes nach Art. 15 Abs. 1 Buchst. a |
-| [EU-BEF-158](#eu-bef-158) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 21 Abs. 5 i.V.m. ErwG 93 | `S` | `W2` | `B1` | Beweislastumkehr: deutsches „geltend macht … infolge“ statt Nachweis von Meldung und Benachteiligung (EN/FR/IT/NL/ES) |
-| [EU-BEF-159](#eu-bef-159) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 22 | `S` | `W2` | `B1` | Niedrigere Debitkartenquote ohne Festbetragsdeckel: EN/FR ausdrücklich optional, DE kumulativ lesbar |
-| [EU-BEF-160](#eu-bef-160) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 4 und 5 i.V.m. Art. 2 Nr. 10–12 | `U` | `W2` | `B1` | Co-Branding-Nettovergütung auch ohne Emittenteneigenschaft, mit getrennten Abzugsregeln nach C-549/23 |
-| [EU-BEF-161](#eu-bef-161) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 8 Abs. 6 UAbs. 1 und 2 | `S` | `W2` | `B1` | Co-Badging am Terminal: DE lässt kumulative Lesart zu, EN/FR erfassen schon die Einschränkung einer Seite |
-| [EU-BEF-162](#eu-bef-162) | Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`) | Art. 1 Abs. 5 und Art. 2 Nr. 18 IFReg; Art. 35 Abs. 2 und Art. 62 Abs. 4 PSD2 | `K` | `W2` | `B1` | Co-Branding kann IFReg-Obergrenzen auslösen und die PSD2-Gruppenausnahme unberührt lassen |
-| [EU-BEF-163](#eu-bef-163) | Interbankenentgelte-VO / IFReg (`32015R0751`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 8 Abs. 2 und 6, Art. 10 Abs. 4 und Art. 15 Abs. 1 IFReg; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | IFReg fehlt in Anhang I der Verbandsklagen-RL: unmittelbarer Anknüpfungspunkt für kollektive Durchsetzung fehlt |
-| [EU-BEF-164](#eu-bef-164) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 2 Abs. 12 vs. Art. 53 Abs. 2 und Art. 54 Abs. 6 | `K` | `W2` | `B1` | Asymmetrische Open-Source-Spaltung zwischen KI-Systemen und GPAI-Modellen |
-| [EU-BEF-165](#eu-bef-165) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 5 Abs. 2 UAbs. 2, Abs. 3 UAbs. 1 Satz 2 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. a, c | `K` | `W2` | `B1` | Zeitlicher Verweisbruch bei Echtzeit-Biometrie (Art. 5 ab 2025 vs. Art. 49/27 erst 2026/2027) |
-| [EU-BEF-166](#eu-bef-166) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 6 Abs. 3 UAbs. 1–3 und Abs. 4 i.V.m. Anhang III | `U` | `W2` | `B1` | Auslegungsdivergenz bei der Hochrisiko-Selbsteinstufungsausnahme nach Art. 6 Abs. 3 |
-| [EU-BEF-167](#eu-bef-167) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 88–94, Art. 101 Abs. 1, Art. 111 Abs. 3 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. b | `K` | `W2` | `B1` | Einjährige Bußgeld- und Vollzugslücke bei GPAI-Pflichten (2025/2026) |
-| [EU-BEF-168](#eu-bef-168) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 99 Abs. 6 und Abs. 6a i.V.m. Art. 99 Abs. 3–5 | `U` | `W2` | `B1` | Ungeklärter Null-Umsatz-Grenzfall bei KMU- und Midcap-Bußgelddeckeln (`min(Festbetrag, p % × 0)`) |
-| [EU-BEF-169](#eu-bef-169) | Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`) | RL 93/13 Art. 8b Abs. 2 i.V.m. Abs. 4; RL 2005/29 Art. 13 Abs. 3 Satz 2 Buchst. a–b (Kontrast RL 2011/83 Art. 24) | `K` | `W2` | `B1` | Gegenläufige Vorbehalte nationaler Bußgeldbeschränkungen in den Omnibus-Richtlinien (Klausel-RL vs. UGP-RL vs. VRRL) |
-| [EU-BEF-170](#eu-bef-170) | Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`) | RL 93/13 Art. 8b Abs. 4–5; RL 2005/29 Art. 13 Abs. 3 Satz 1 und Abs. 4; RL 2011/83 Art. 24 Abs. 3–4 (Kontrast Abs. 6) | `L` | `W2` | `B1` | Omnibus-Bußgeldrahmen abhängig von Umsatzinformation ohne Höher-von-beiden-Regel (4 % vs. 2 Mio. EUR) |
-| [EU-BEF-171](#eu-bef-171) | Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`) | Art. 6 Abs. 1 i.V.m. Art. 7 Abs. 1 | `U` | `W2` | `B1` | Richterrechtliche Überformung der Rechtsfolgen missbräuchlicher Klauseln in Art. 6 Abs. 1 und Art. 7 Abs. 1 |
-| [EU-BEF-172](#eu-bef-172) | Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`, `31993L0013`) | Art. 1 Abs. 2 i.V.m. ErwG 13 | `U` | `W2` | `B1` | Bereichsausnahme für dispositives nationales Recht ergibt sich erst aus ErwG 13 (nicht aus Art. 1 Abs. 2) |
-| [EU-BEF-173](#eu-bef-173) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02012R1215-20150226`) | Art. 23 Abs. 1 und 3 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1, Art. 8 Nr. 1 und Art. 63 Abs. 1 Brüssel Ia | `L` | `W2` | `B1` | Der CSDDD-Bevollmächtigte eines Drittlandsunternehmens begründet für sich keinen EU-Wohnsitz nach Brüssel Ia |
-| [EU-BEF-174](#eu-bef-174) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02019L1937-20241230`) | Art. 14 Abs. 1–5 und 7 und Art. 30, 32 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1 und Art. 19–21 RL (EU) 2019/1937 | `K` | `W2` | `B2` | CSDDD-Beschwerde schützt betroffene Anwohner auch ohne beruflichen Kontext, der Hinweisgeberschutz greift enger |
-| [EU-BEF-175](#eu-bef-175) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`) | Art. 27 Abs. 1, Abs. 2, Abs. 3 Buchst. a und Abs. 4 sowie ErwG 76–77 der Erstfassung | `S` | `W2` | `B2` | Deutsche Zwangsgeldterminologie lässt den repressiven Sanktionszweck von Art. 27 weniger deutlich erkennen |
-| [EU-BEF-176](#eu-bef-176) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `02020L1828-20260802`) | Art. 29 Abs. 3 Buchst. d a. F. und Art. 4 Nr. 20 Buchst. c RL (EU) 2026/470 i. V. m. Art. 2 Abs. 1, Art. 3 Nr. 1 und Anhang I RL (EU) 2020/1828 | `K` | `W2` | `B1` | Omnibus I streicht die CSDDD-Prozessstandschaft ohne eigene Auffangregel in der Verbandsklagen-RL |
-| [EU-BEF-177](#eu-bef-177) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `32007R0864`) | Art. 29 Abs. 7 a. F. und Art. 4 Nr. 20 Buchst. f RL (EU) 2026/470 i. V. m. Art. 4, 7 und 16 Rom II | `K` | `W2` | `B1` | Nach Wegfall des CSDDD-Vorrangs kann bei Drittstaatenschäden das Umweltstatut anders als das Menschenrechtsstatut zum Recht des EU-Handlungsorts führen |
-| [EU-BEF-178](#eu-bef-178) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 1 Abs. 2 Satz 2, Abs. 3 und Art. 4 Abs. 1–2 | `U` | `W2` | `B2` | Angleichungsöffnung ermöglicht die Rücknahme weiter reichender nationaler Lieferkettenpflichten |
-| [EU-BEF-179](#eu-bef-179) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 2 Abs. 1 Buchst. a, Abs. 4–5 und Art. 8 Abs. 2a Buchst. a | `G` | `W2` | `B1` | Bei genau 5 000 Beschäftigten greift weder der eigene Grundtatbestand noch der zusätzliche Informationsschutz für Geschäftspartner |
-| [EU-BEF-180](#eu-bef-180) | Maschinen-VO (`02023R1230-20260727`) | Anhang I Teil B Nr. 9 und 14 i.V.m. Art. 25 Abs. 3–4 | `G` | `W2` | `B1` | Schwellenklippen in Anhang I Teil B: kumulative Doppelschwelle bei Metallpressen (Hub > 6 mm und > 30 mm/s) und 3-m-Absturzgrenze bei Personenhebegeräten |
-| [EU-BEF-181](#eu-bef-181) | Maschinen-VO (`02023R1230-20260727`) | Art. 8 Abs. 4 Satz 2 i.V.m. Art. 47 Abs. 2 Satz 2 | `S` | `W2` | `B1` | Geltung delegierter KI-Rechtsakte: DE/PL „ab dem 2. August 2028“ vs. EN/FR/IT/ES/NL Höchstfrist („by“, „au plus tard“) |
-| [EU-BEF-182](#eu-bef-182) | Maschinen-VO (`02023R1230-20260727`) | Art. 17 vs. Art. 18 Abs. 1 i.V.m. Art. 3 Nr. 16 | `K` | `W2` | `B1` | Herstellerfiktion bei jeder konformitätsrelevanten Veränderung für Einführer/Händler (Art. 17), für sonstige Personen nur bei wesentlicher Veränderung (Art. 18) |
-| [EU-BEF-183](#eu-bef-183) | Maschinen-VO (`02023R1230-20260727`) | Art. 47 Abs. 6 i.d.F. VO (EU) 2026/1744 | `S` | `W2` | `B2` | FR-Einwandsfrist gegen delegierte Rechtsakte drei statt zwei Monate (Verlängerung drei statt zwei Monate) |
-| [EU-BEF-184](#eu-bef-184) | Maschinen-VO (`02023R1230-20260727`) | Art. 54 Abs. 3 Buchst. b und d i.V.m. Art. 6 Abs. 9, Abs. 10 UAbs. 4 und Art. 50 Abs. 2 | `K` | `W2` | `B1` | Fristnormen vor dem allgemeinen Geltungsbeginn ohne vorgezogene Anwendbarkeit in Art. 54 Abs. 3 (Art. 6 Abs. 9–10, Art. 50 Abs. 2) |
-| [EU-BEF-185](#eu-bef-185) | Maschinen-VO (`02023R1230-20260727`) & KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 8 Abs. 3–4, Art. 54 Abs. 2 MVO i.V.m. Art. 2 Abs. 2, Art. 6 Abs. 1, Art. 113 und Anhang I Abschnitt B Nr. 21 AI Act | `K` | `W2` | `B1` | 18-monatiges Fenster 20. 1. 2027–1. 8. 2028: ML-Sicherheitsbauteile mit Drittprüfung nach Maschinen-VO, aber ohne AI-Act-Hochrisikoeinstufung und nach DE-Wortlaut ohne KI-spezifische Anforderungen |
-| [EU-BEF-186](#eu-bef-186) | Maschinen-VO (`02023R1230-20260727`) & Produkthaftungs-RL (`02024L2853-20241118`), CRA (`02024R2847-20241120`) & GPSR (`02023R0988-20260529`) | Art. 18 Abs. 1 MVO; Art. 8 Abs. 2 ProdHaftRL; Art. 22 Abs. 1 CRA; Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR | `K` | `W2` | `B1` | Wesentliche Veränderung für den gewerblichen Eigengebrauch: Herstellerfiktion nach Maschinen-VO und ProdHaftRL, nicht nach CRA |
-| [EU-BEF-187](#eu-bef-187) | Maschinen-VO (`02023R1230-20260727`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 und Art. 2 Abs. 1 MVO i.V.m. Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | Maschinen-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über flankierende Anhang-I-Rechtsakte |
-| [EU-BEF-188](#eu-bef-188) | Maschinen-VO (`02023R1230-20260727`, `32023R1230`) | Art. 45 Abs. 4 UAbs. 4 i.V.m. Art. 48 Abs. 4–5, Art. 25c Abs. 3 und ErwG 77 | `S` | `W2` | `B1` | DE-Fehlverweis auf Art. 48 Abs. 5 statt Abs. 4 (EN/FR) beim Dringlichkeitsverfahren für konforme Risikoprodukte |
-| [EU-BEF-189](#eu-bef-189) | MiCA (`02023R1114-20240109`) | Art. 23 Abs. 1 und 5 i.V.m. Art. 58 Abs. 3 | `G` | `W2` | `B1` | Kumulative Stopp- und Wiederaufnahmeschwellen (Art. 23 Abs. 1 und 5): Hysterese-Band bei nur einer überschrittenen Schwelle und FR-Abweichung in Abs. 1 Buchst. b |
-| [EU-BEF-190](#eu-bef-190) | MiCA (`02023R1114-20240109`) | Art. 60 Abs. 3 i.V.m. Art. 3 Abs. 1 Nr. 16 Buchst. j und Art. 60 Abs. 1, 4 | `K` | `W2` | `B1` | Kein Notifizierungsweg für Transferdienstleistungen bei Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h), anders als bei Kredit- und E-Geld-Instituten |
-| [EU-BEF-191](#eu-bef-191) | MiCA (`02023R1114-20240109`) | Art. 67 Abs. 2 | `S` | `W2` | `B1` | Sinnverkehrtes Neugründungsprivileg für CASP in DE/FR („ein Jahr lang nicht tätig“) gegenüber dem ersten Tätigkeitsjahr in EN/ES/NL |
-| [EU-BEF-192](#eu-bef-192) | MiCA (`02023R1114-20240109`) | Art. 143 Abs. 4–5 i.V.m. Art. 48 Abs. 1 und Art. 149 Abs. 3 | `G` | `W2` | `B1` | Bestandsschutz nur für ART-Emittenten, nicht für vor dem 30. 6. 2024 tätige EMT-Emittenten ohne Zulassung als Kredit- oder E-Geld-Institut |
-| [EU-BEF-193](#eu-bef-193) | MiCA (`02023R1114-20240109`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 i.V.m. Art. 13 MiCA | `L` | `W2` | `B2` | MiCA fehlt in Anhang I der Verbandsklagen-RL (anders als MiFID II, PSD2 und Prospekt-VO) |
-| [EU-BEF-194](#eu-bef-194) | MiCA (`02023R1114-20240109`, `32023R1114`) | Art. 2 Abs. 1 i.V.m. Art. 5 Abs. 2, Art. 143 Abs. 2 Buchst. b und ErwG 22 | `U` | `W2` | `B1` | Ausschluss emittentenloser Kryptowerte aus Titel II–IV nur in ErwG 22; Art. 5 Abs. 2 läuft nach ESMA-Q&A 2552 leer |
-| [EU-BEF-195](#eu-bef-195) | MiCA (`02023R1114-20240109`, `32023R1114`) | Art. 86 Abs. 1–3 i.V.m. ErwG 95 | `L` | `W2` | `B1` | Marktmissbrauchsregime nur für zum Handel zugelassene oder beantragte Kryptowerte (Primärangebot ohne Zulassungsantrag ungeschützt) |
-| [EU-BEF-196](#eu-bef-196) | MiCA (`02023R1114-20240109`, `32023R1114`) & PSD2 (`02015L2366-20250117`) | Art. 48 Abs. 2, Art. 60 Abs. 4, Art. 70 Abs. 4 und ErwG 93 MiCA i.V.m. Art. 4 Nr. 25 PSD2 | `U` | `W2` | `B2` | Doppelzulassung MiCA/PSD2 für EMT-Transfers nur über ErwG 93 und EBA-No-Action-Letter (Übergang bis 2. 3. 2026) |
-| [EU-BEF-197](#eu-bef-197) | MiCA (`02023R1114-20240109`, `32023R1114`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 13 Abs. 1, 3 und ErwG 37 MiCA vs. Art. 16b Abs. 1 UAbs. 3 und Abs. 6 VRRL | `K` | `W2` | `B1` | Belehrungsmangel ohne Fristfolge: MiCA (14 Tage) verdrängt das unbefristete Widerrufsrecht des Art. 16b VRRL |
-| [EU-BEF-198](#eu-bef-198) | NIS-2-RL (`02022L2555-20221227`) | Art. 2 Abs. 4 i.V.m. Art. 3 Abs. 1–3, Art. 21 Abs. 1, Art. 23 Abs. 1 und Anhang I Nr. 8 | `L` | `W2` | `B1` | Eigenständige Drittkategorie der Domänennamen-Registrierungsdienste ohne Kapitel-IV-Pflichten |
-| [EU-BEF-199](#eu-bef-199) | NIS-2-RL (`02022L2555-20221227`) | Art. 20 Abs. 1 UAbs. 1 | `S` | `W2` | `B1` | Mehrdeutiger deutscher Verweis in Art. 20 Abs. 1 („für Verstöße gegen diesen Artikel“ statt auf Art. 21) |
-| [EU-BEF-200](#eu-bef-200) | NIS-2-RL (`02022L2555-20221227`) i.V.m. DORA (`02022R2554-20221227`) | Art. 2 Abs. 10 NIS-2 i.V.m. Art. 2 Abs. 4 DORA | `L` | `W2` | `B1` | Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 bei nationaler DORA-Ausnahme nach Art. 2 Abs. 4 DORA |
-| [EU-BEF-201](#eu-bef-201) | NIS-2-RL (`02022L2555-20221227`) i.V.m. DSGVO (`02016R0679-20160504`) | Art. 35 Abs. 1–2 NIS-2 i.V.m. Art. 58 Abs. 2 Buchst. i und Art. 83 DSGVO | `K` | `W2` | `B1` | Einseitige Ne-bis-in-idem-Sperre in Art. 35 Abs. 2 NIS-2 gegenüber Art. 83 DSGVO |
-| [EU-BEF-202](#eu-bef-202) | NZIA (`02024R1735-20250817`) | Art. 2 Abs. 1, Art. 3 Nr. 13 und Art. 33 Abs. 2–5 | `K` | `W2` | `B1` | Reallabor-Antragsrechts-Asymmetrie zwischen Art. 2 Abs. 1 und Art. 33 Abs. 2 Satz 2 (»andere innovative Technologien« fehlen im Einrichtungssatz) |
-| [EU-BEF-203](#eu-bef-203) | NZIA (`02024R1735-20250817`) | Art. 4 Abs. 1 Buchst. a–l, Art. 25 Abs. 1 und Art. 26 Abs. 1 | `K` | `W2` | `B1` | Ausschluss der Wasserkraft (Buchst. k) aus dem EE-Auktionsregime nach Art. 26 Abs. 1 gegenüber Vergabe nach Art. 25 Abs. 1 |
-| [EU-BEF-204](#eu-bef-204) | NZIA (`02024R1735-20250817`) | Art. 9 Abs. 4, 5 und 9 i. V. m. Art. 16 Abs. 1–3 | `K` | `W2` | `B1` | Fehlender Verweis auf Art. 16 in den UVP-Fristhemmungsregeln des Art. 9 Abs. 5 und 9 für strategische Vorhaben |
-| [EU-BEF-205](#eu-bef-205) | NZIA (`02024R1735-20250817`) | Art. 23 Abs. 1, 3, 4, 6 und 13 | `V` | `W2` | `B1` | Sanktionsverweis in Art. 23 Abs. 13 nennt nur den Festlegungsabsatz 3 statt Abs. 1, 4 und 6 |
-| [EU-BEF-206](#eu-bef-206) | NZIA (`02024R1735-20250817`) | Art. 25 Abs. 7, 9, 10 und 11 i. V. m. Art. 26 Abs. 5 | `K` | `W2` | `B1` | Vergabe-Kostenausnahme (> 20 %) erlaubt Abwahl von Art. 25 Abs. 1–4 per Beschluss, lässt Resilienzpflicht (Abs. 7) jedoch fortbestehen |
-| [EU-BEF-207](#eu-bef-207) | NZIA (`02024R1735-20250817`) | Art. 28 Abs. 2 und 4 | `U` | `W2` | `B1` | Asymmetrie der Ausgleichs-Obergrenze in Art. 28 Abs. 2: Buchstabe a (ökologische Nachhaltigkeit) bei Pflichtresilienz (Abs. 4) ungenannt |
-| [EU-BEF-208](#eu-bef-208) | NZIA (`02024R1735-20250817`) & DVO (`32025R1176`) | Art. 26 Abs. 2–3 und Art. 29 Abs. 2 NZIA; Art. 7 Abs. 1–3 DVO (EU) 2025/1176 | `K` | `W2` | `B1` | Ausweitung der Resilienz-Tatbestände in DVO (EU) 2025/1176 Art. 7 (40 % + 10 Pp., > 85 % Bauteile, ≥ 75 % China-Regel) über > 50 % in Art. 26 Abs. 2 hinaus |
-| [EU-BEF-209](#eu-bef-209) | NZIA (`02024R1735-20250817`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 3 Nr. 27, Art. 13–14, Art. 23, Art. 25, Art. 26 und Art. 33 NZIA; Art. 2 Abs. 1–2, Art. 4 Abs. 1–4, Art. 6 Abs. 1 und Anhang Teil I.A & I.E RL (EU) 2019/1937 | `L` | `W2` | `B1` | Anhang-I-Lücke der Hinweisgeber-RL für NZIA und CCS-RL 2009/31/EG bei Auktionsausklammerung nach Art. 3 Nr. 27 |
-| [EU-BEF-210](#eu-bef-210) | NZIA (`02024R1735-20250817`), DVO (`32025R1176`) & CSDDD (`02024L1760-20260318`) | Art. 26 Abs. 7 NZIA; Art. 4 Abs. 1–4 DVO (EU) 2025/1176; Art. 2 Abs. 1 und Art. 5 CSDDD | `K` | `W2` | `B1` | Sorgfaltspflicht-Kernelemente als EE-Auktions-Vorqualifikation (DVO 2025/1176 Art. 4) kraft dynamischer CSRD-Verweisung trotz CSDDD-Omnibus-I-Freistellung |
-| [EU-BEF-211](#eu-bef-211) | ODR-Aufhebungs-VO (`32024R3228`) | Art. 1 und Art. 2 Abs. 1–4 VO (EU) 2024/3228 i.V.m. ErwG 6–7 | `K` | `W2` | `B1` | ODR-Linkpflicht während des Beschwerdestopps vom 20. 3. bis 19. 7. 2025 |
-| [EU-BEF-212](#eu-bef-212) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 1 Buchst. d und e sowie Abs. 3 und 4 | `K` | `W2` | `B1` | Geschwindigkeitsangaben und Voraussetzungen der Verbraucherschutzfiktion |
-| [EU-BEF-213](#eu-bef-213) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 4 UAbs. 2 i.V.m. Art. 10 Abs. 1 und 2 | `S` | `W2` | `B1` | Unterschiedlicher Vertragsstichtag bei der Fiktion nicht vertragskonformer Leistung |
-| [EU-BEF-214](#eu-bef-214) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 9, betreffend Art. 3–6 | `S` | `W2` | `B1` | Vierjahreszyklus der Kommissionsüberprüfung fehlt im deutschen Art. 9 |
-| [EU-BEF-215](#eu-bef-215) | Offenes Internet / TSM (`02015R2120-20240515`, `32022R0612`) | Art. 1 Abs. 3, Art. 2 Nr. 3 und Art. 5a Abs. 1 VO (EU) 2015/2120 i.V.m. Art. 2 Abs. 2 Buchst. d–g und Art. 4 Abs. 1 VO (EU) 2022/612 | `K` | `W2` | `B1` | Preis- und Adressatenunterschied zwischen Intra-EU-Anrufen und Roaming |
-| [EU-BEF-216](#eu-bef-216) | Offenes Internet / TSM (`02015R2120-20240515`, `32024R1309`) | Art. 2 Nr. 3, 6 und 7 sowie Art. 5a Abs. 1, 7 und 10 Buchst. c VO (EU) 2015/2120 | `K` | `W2` | `B2` | Nutzungsabhängiger Preisdeckel und breiterer Anwendungsbereich der Gleichpreisregel |
-| [EU-BEF-217](#eu-bef-217) | Offenes Internet / TSM (`02015R2120-20240515`, `32025R2592`) | Art. 5a Abs. 1 und 8 VO (EU) 2015/2120 i.V.m. Art. 1 Abs. 1–6, Art. 3 und Art. 5 DVO (EU) 2025/2592 | `K` | `W2` | `B2` | Fair-Use-Aufschläge ohne bezifferte Obergrenze in der Durchführungsverordnung |
-| [EU-BEF-218](#eu-bef-218) | Offenes Internet / TSM (`02015R2120-20240515`, `32025R2592`, `32024R1309`) | Art. 5a Abs. 8 VO (EU) 2015/2120, Art. 17 Nr. 2 VO (EU) 2024/1309, Art. 5 DVO (EU) 2025/2592 | `K` | `W2` | `B2` | Verspäteter Fair-Use-Durchführungsakt für die freiwillige Gleichpreisoption 2025 |
-| [EU-BEF-219](#eu-bef-219) | Open-Data-RL (`32019L1024`) | Art. 2 Nr. 16 i. V. m. Art. 6 Abs. 4 UAbs. 2 und Abs. 5 UAbs. 1 | `S` | `W2` | `B1` | Gewinnspanne auf Gesamtkosten in DE, auf Gesamtentgelt in EN und FR |
-| [EU-BEF-220](#eu-bef-220) | Open-Data-RL (`32019L1024`) | Art. 12 Abs. 5 UAbs. 2 | `S` | `W2` | `B1` | Französischer Wortlaut nennt beim Altvertragsstichtag 2019 öffentliche Stellen |
-| [EU-BEF-221](#eu-bef-221) | Open-Data-RL (`32019L1024`) | Art. 12 Abs. 5 UAbs. 2 i. V. m. Art. 12 Abs. 1–3, Art. 17 Abs. 1 und Art. 20 | `G` | `W2` | `B1` | Neuabschlüsse ab Inkrafttreten fallen aus dem Bestandsschutz für öffentliche Unternehmen |
-| [EU-BEF-222](#eu-bef-222) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 14 Abs. 1 und 3 RL i. V. m. Art. 1 Abs. 1 und ErwG 7 DVO | `K` | `W2` | `B1` | Die HVD-Liste erfasst nur Datensätze im Besitz öffentlicher Stellen |
-| [EU-BEF-223](#eu-bef-223) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 14 Abs. 5 RL i. V. m. Art. 4 Abs. 1, Art. 6 und ErwG 6 DVO | `G` | `W2` | `B1` | Von der zweijährigen HVD-Entgeltbefreiung bleiben ab Geltungsbeginn höchstens acht Monate |
-| [EU-BEF-224](#eu-bef-224) | P2B-VO (`32019R1150`) | Art. 3 Abs. 2 UAbs. 1–3 | `K` | `W2` | `B1` | Kündigungswirkung „innerhalb von 15 Tagen nach Eingang der Mitteilung“ bei längeren Änderungsfristen (> 15 Tage) |
-| [EU-BEF-225](#eu-bef-225) | P2B-VO (`32019R1150`) | Art. 3 Abs. 2 UAbs. 5 | `K` | `W2` | `B1` | Art. 3 Abs. 2 UAbs. 5 begrenzt Verzichtsschutz auf „technische Anpassungen“, ErwG 19 nennt „technische oder geschäftliche“ |
-| [EU-BEF-226](#eu-bef-226) | P2B-VO (`32019R1150`) | Art. 3 Abs. 3 i.V.m. Art. 5–10 | `L` | `W2` | `B1` | Nichtigkeitsfolge des Art. 3 Abs. 3 greift nur bei Art. 3 Abs. 1–2, nicht bei Verstößen gegen Art. 5–10 |
-| [EU-BEF-227](#eu-bef-227) | P2B-VO (`32019R1150`) | Art. 4 Abs. 1–2 i.V.m. Art. 3 Abs. 1 Buchst. c | `U` | `W2` | `B1` | Vorübergehende vollständige Kontoaussetzung in Art. 4 Abs. 1 („einzelne Waren“) vs. Abs. 2 („vollständig zu beenden“) ungeregelt |
-| [EU-BEF-228](#eu-bef-228) | P2B-VO (`32019R1150`) | Art. 4 Abs. 3 i.V.m. Art. 11 Abs. 5 | `K` | `W2` | `B1` | Rückverweisung in Art. 4 Abs. 3 („gemäß Artikel 11“) läuft bei kleinen Unternehmen (Art. 11 Abs. 5) ins Leere |
-| [EU-BEF-229](#eu-bef-229) | P2B-VO (`32019R1150`) | Art. 12 Abs. 7 i.V.m. Abs. 1 und 3 | `K` | `W2` | `B1` | KMU-Ausnahme in Art. 12 Abs. 7 erfasst dem Wortlaut nach nur Abs. 1 („Die in Absatz 1 genannte Verpflichtung“), anders als Art. 11 Abs. 5 |
-| [EU-BEF-230](#eu-bef-230) | P2B-VO (`32019R1150`) & DSA (`32022R2065`) | P2B Art. 4 Abs. 4 Buchst. c, Abs. 5 UAbs. 2; DSA Art. 17 Abs. 1–2, Art. 2 Abs. 4 Buchst. e | `K` | `W2` | `B1` | Wiederholter AGB-Verstoß nach Art. 4 Abs. 4 Buchst. c P2B (keine Begründung, zirkulär) vs. Art. 17 DSA |
-| [EU-BEF-231](#eu-bef-231) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 2 UAbs. 2 Buchst. a und Art. 3 Nr. 5 UAbs. 2 i.V.m. ErwG 18 | `U` | `W2` | `B1` | 25-%-Erheblichkeitsschwelle für andere touristische Leistungen steht nur im Erwägungsgrund |
-| [EU-BEF-232](#eu-bef-232) | Pauschalreiserichtlinie (`32015L2302`) | Art. 12 Abs. 5 i.V.m. Art. 4 | `U` | `W2` | `B1` | Mitgliedstaatliche Widerrufs-Öffnungsklausel bei Außergeschäftsraumverträgen trotz Vollharmonisierung |
-| [EU-BEF-233](#eu-bef-233) | Plattformarbeit-RL (`32024L2831`) | Art. 4 Abs. 1, Art. 5 Abs. 1–3 i.V.m. ErwG 28, 32 RL (EU) 2024/2831 | `U` | `W2` | `B1` | Nationale Erstreckungsoption für die Beschäftigungsvermutung in drei Verfahrensarten |
-| [EU-BEF-234](#eu-bef-234) | Plattformarbeit-RL (`32024L2831`) | Art. 4 Abs. 1–2, Art. 5 Abs. 1–2 und 6 i.V.m. ErwG 28, 33 RL (EU) 2024/2831 | `G` | `W2` | `B1` | Beschäftigungsvermutung für laufende Altverträge ab 2. Dezember 2026 |
-| [EU-BEF-235](#eu-bef-235) | Plattformarbeit-RL (`32024L2831`) | Art. 5 Abs. 3 UAbs. 1 und Art. 24 Abs. 5–6 i.V.m. ErwG 36 RL (EU) 2024/2831 | `S` | `W2` | `B1` | Sprachfassungsabhängige Reichweite der Sanktion bei Statusentscheidungen |
-| [EU-BEF-236](#eu-bef-236) | Plattformarbeit-RL (`32024L2831`) | Art. 10 Abs. 2 Satz 3 i.V.m. ErwG 47 RL (EU) 2024/2831 | `S` | `W2` | `B1` | Schutz der Aufsichtspersonen mit schwächerem deutschem Wortlaut |
-| [EU-BEF-237](#eu-bef-237) | Plattformarbeit-RL (`32024L2831`) | Art. 11 Abs. 1, Abs. 2 Satz 2 und Abs. 3 Sätze 1–3 i.V.m. ErwG 49 RL (EU) 2024/2831 | `K` | `W2` | `B1` | Berichtigungsfrist kann vor der fristgerechten Überprüfungsantwort ablaufen |
-| [EU-BEF-238](#eu-bef-238) | Plattformarbeit-RL (`32024L2831`), DSGVO (`02016R0679-20160504`) | Art. 8 und Art. 24 Abs. 1 UAbs. 1–2 i.V.m. ErwG 64–65 RL (EU) 2024/2831, Art. 35 sowie Art. 83 Abs. 1–5 DSGVO | `K` | `W2` | `B1` | Unterschiedliche Bußgeldobergrenzen bei der Datenschutz-Folgenabschätzung |
-| [EU-BEF-239](#eu-bef-239) | Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`) | Art. 7 Abs. 1 Buchst. a, Abs. 2–3 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 2 Abs. 7 und 11, Art. 3 Nr. 39, Art. 5 Abs. 1 Buchst. f und ErwG 18 VO (EU) 2024/1689 | `K` | `W2` | `B1` | Biometrische Emotionsinferenz zu Sicherheitszwecken unter dem Plattformverbot |
-| [EU-BEF-240](#eu-bef-240) | Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`) | Art. 7–11 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 6 Abs. 2 und 3, Art. 111 Abs. 2, Art. 113 UAbs. 3 Buchst. a und c Ziff. i sowie Anhang III Nr. 4 Buchst. b KI-VO | `K` | `W2` | `B1` | Ein Jahr zwischen Plattformregeln und Anhang-III-Hochrisikoanforderungen im Neufall |
-| [EU-BEF-241](#eu-bef-241) | Plattformarbeit-RL (`32024L2831`), P2B-VO (`32019R1150`), DSGVO (`02016R0679-20160504`) | Art. 10 Abs. 5, Art. 11 Abs. 5, Art. 18–19 und ErwG 49, 54 RL (EU) 2024/2831, Art. 2 Nr. 1, Art. 4, Art. 11 Abs. 1 und 5 und Art. 12 Abs. 7 VO (EU) 2019/1150 sowie Art. 22 DSGVO | `K` | `W2` | `B1` | Zwei Ausnahmen von internen Überprüfungsverfahren bei kleinen Plattformen |
-| [EU-BEF-242](#eu-bef-242) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 6 Abs. 1 Buchst. b vs. Buchst. c | `K` | `W2` | `B1` | Asymmetrie bei gemischter Nutzung: reine Berufsnutzung schließt Sachen (Buchst. b) vs. jegliche Berufsnutzung Daten (Buchst. c) aus |
-| [EU-BEF-243](#eu-bef-243) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 11 Abs. 1 Buchst. e und Abs. 2 i.V.m. Art. 18 | `U` | `W2` | `B1` | Entwicklungsrisiko-Einwand und mitgliedstaatliche Abweichungsmöglichkeit nach Art. 18 erzeugen Rechtsfragmentierung |
-| [EU-BEF-244](#eu-bef-244) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 17 Abs. 2 | `U` | `W2` | `B1` | Latenz-Ausschlussfrist (10 vs. 25 Jahre): Wortlautlesart vs. teleologische ErwG-57-Lesart bei späten Symptomen |
-| [EU-BEF-245](#eu-bef-245) | Produkthaftungs-RL (`02024L2853-20241118`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Art. 8 Abs. 1–4 ProdHaftRL i.V.m. Art. 16 Abs. 1 GPSR | `L` | `W2` | `B1` | Drittlands-Direktversand lässt Geschädigte ohne in der Union ansässigen Haftungsschuldner |
-| [EU-BEF-246](#eu-bef-246) | Produkthaftungs-RL (`02024L2853-20241118`, `31985L0374`, `32024L2853`) | Art. 2 Abs. 1 und Art. 21 i.V.m. RL 85/374/EWG Art. 11 | `G` | `W2` | `B1` | Stichtagsklippe für Altprodukte vor dem 9. 12. 2026: nicht-wesentliche Updates lassen Altregime (inkl. 500-ECU-Selbstbehalt) bis Ende 2036 fortgelten |
-| [EU-BEF-247](#eu-bef-247) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Art. 2 Abs. 1 UAbs. 3 Buchst. b i.V.m. Art. 19–22, 35–39, 43–52 | `K` | `W2` | `B1` | Auslassung von Kapitel XI (Sanktionen Art. 44) in Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR |
-| [EU-BEF-248](#eu-bef-248) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Cyber Resilience Act (`02024R2847-20241120`) | Art. 11 CRA i.V.m. Art. 2 Abs. 1 UAbs. 3 Buchst. b und Art. 8a–8c GPSR | `K` | `W2` | `B1` | Art. 11 CRA reaktiviert GPSR-Kapitel für CRA-Produkte, übersieht aber Kapitel IIa (Notfallverfahren Art. 8a–8c) |
-| [EU-BEF-249](#eu-bef-249) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & DSA (`32022R2065`) | Art. 22 Abs. 7, 9, 10 Buchst. b, 11 GPSR i.V.m. Art. 19, 23, 29–31 DSA | `U` | `W2` | `B1` | Keine KMU-Ausnahme in Art. 22 GPSR trotz Anknüpfung an DSA Art. 23, 30 und 31 |
-| [EU-BEF-250](#eu-bef-250) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) | Art. 13 Abs. 2–3, ErwG 35 | `S` | `W2` | `B2` | Syntaktische Verschiebung in Art. 13 Abs. 2 DE („Auswirkung auf die Sicherheit“) zwischen Teil- und Gesamtprodukthaftung |
-| [EU-BEF-251](#eu-bef-251) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 37 Abs. 1–2, ErwG 88, 90 GPSR i.V.m. Art. 10, 13 RL (EU) 2019/771 | `U` | `W2` | `B1` | Sofortige Rückruferstattung ohne Gewährleistungshierarchie (Art. 37 GPSR vs. RL 2019/771) und ErwG-90-Doppelabhilfesperre |
-| [EU-BEF-252](#eu-bef-252) | PSD2 (`02015L2366-20250117`) | Art. 2 Abs. 4 i.V.m. Art. 76–77 und Art. 89 | `L` | `W2` | `B1` | One-Leg-Ausnahmen in Art. 2 Abs. 4 kappen Erstattungsrecht (Art. 76–77) und Ausführungshaftung (Art. 89) für den Unionsbestandteil |
-| [EU-BEF-253](#eu-bef-253) | PSD2 (`02015L2366-20250117`) | Art. 73 Abs. 1 i.V.m. Art. 74 Abs. 1–2 | `K` | `W2` | `B1` | Vollständige Zahler-Haftungsfreiheit bei fehlender SCA trotz Vorsatz/grober Fahrlässigkeit (Art. 74 Abs. 2) & strikte Soforterstattung (Art. 73 Abs. 1) |
-| [EU-BEF-254](#eu-bef-254) | PSD2 (`02015L2366-20250117`) & DORA (`02022R2554-20221227`) | Art. 96 Abs. 1 UAbs. 2 und Abs. 7 PSD2 i.V.m. Art. 19 Abs. 3 UAbs. 1 DORA | `K` | `W2` | `B1` | Post-DORA-Kundenbenachrichtigungsasymmetrie ab 17. 1. 2025 (potenzielle Auswirkung in PSD2 vs. tatsächliche Auswirkung in DORA Art. 19 Abs. 3) |
-| [EU-BEF-255](#eu-bef-255) | PSD2 (`02015L2366-20250117`) & DSGVO (`02016R0679-20160504`) | Art. 94 Abs. 1–2 PSD2 i.V.m. Art. 6 Abs. 1 Buchst. a–b und Art. 7 DSGVO | `U` | `W2` | `B1` | Auslegungskonflikt zwischen „ausdrücklicher Zustimmung“ nach Art. 94 Abs. 2 PSD2 und DSGVO-Vertrags-/Einwilligungsbegriff (EDSA-Leitlinien 06/2020) |
-| [EU-BEF-256](#eu-bef-256) | PSD2 (`02015L2366-20250117`, `32015L2366`) | Art. 3 Buchst. b i.V.m. ErwG 11 | `U` | `W2` | `B1` | Handelsagentenausnahme in Art. 3 Buchst. b („nur im Namen“ einer Seite) vs. ErwG 11 Satz 6 (zweiseitige Plattform ohne Geldverfügung) |
-| [EU-BEF-257](#eu-bef-257) | Recht auf Reparatur (`32024L1799`) | Art. 1 Abs. 3 i.V.m. Art. 3, Art. 5 Abs. 1, 9, Art. 6 und Anhang II | `L` | `W2` | `B1` | Ökodesign-gebundener 10-Kategorien-Katalog in Anhang II klammert übrige Alltagswaren aus |
-| [EU-BEF-258](#eu-bef-258) | Recht auf Reparatur (`32024L1799`) | Art. 4 Abs. 1, 2, 3 und 5 | `L` | `W2` | `B1` | Opt-in-Ausgestaltung des Europäischen Reparaturformulars macht Kostenfreiheit und 30-Tage-Bindung freiwillig |
-| [EU-BEF-259](#eu-bef-259) | Roaming-VO (`32022R0612`) | Art. 2 Abs. 2 Buchst. d i.V.m. Art. 13 Abs. 1 UAbs. 3, 4 und 7 sowie Art. 14 Abs. 8 UAbs. 1 | `L` | `W2` | `B1` | Nicht-terrestrische Netze und Drittstaaten: kein RLAH, keine Mehrwertdienste-Warnung und keine Info-Nummer — nur Basis-Preisinformation und Kostenairbag |
-| [EU-BEF-260](#eu-bef-260) | Roaming-VO (`32022R0612`) | Art. 8 Abs. 1 UAbs. 4 Satz 4–5 i.V.m. Art. 2 Abs. 2 Buchst. j und ErwG 32 | `V` | `W2` | `B1` | MMS-Einheitsdeckel verweist auf ein Endkunden-Roaminghöchstentgelt, das die Neufassung gestrichen hat |
-| [EU-BEF-261](#eu-bef-261) | Roaming-VO (`32022R0612`) | Art. 10 Abs. 3 i.V.m. Abs. 1 und 4 | `S` | `W2` | `B1` | SMS-Vorleistungsdurchschnitt: DE rechnet unentgeltliche ankommende SMS in den Nenner ein, EN/FR/ES nur abgehende und übermittelte SMS |
-| [EU-BEF-262](#eu-bef-262) | Roaming-VO (`32022R0612`) | Art. 11 Abs. 1 und 3 | `U` | `W2` | `B1` | Daten-Vorleistungsdeckel pro Gigabyte, Durchschnitt pro Megabyte und offenes Dezimal- vs. Binärverständnis des Gigabyte (Spreizung ≈ 7,37 %) |
-| [EU-BEF-263](#eu-bef-263) | Roaming-VO (`32022R0612`) | Art. 14 Abs. 4 UAbs. 7 Satz 2 i.V.m. UAbs. 4–5 | `L` | `W2` | `B1` | Zusätzliche 100-EUR-Meldung und erneute Abschaltung nur bei Standardobergrenze — nicht bei selbst gewählter höherer oder niedrigerer Obergrenze |
-| [EU-BEF-264](#eu-bef-264) | Roaming-VO (`32022R0612`) | Art. 14 Abs. 4 UAbs. 7 Satz 3–4 i.V.m. ErwG 50 | `S` | `W2` | `B1` | Fortsetzungs- und Kostenhinweis: DE »In dieser Meldung« (nur 100-EUR-Meldung) vs. EN/FR Plural (Obergrenzen- und 100-EUR-Meldung) |
-| [EU-BEF-265](#eu-bef-265) | Rom-I-VO (`02008R0593-20080724`) | Art. 3 Abs. 3–4 | `U` | `W2` | `B1` | Unbestimmtes Drittstaatselement schaltet Binnenfall- und Unionsrechts-Schranken ab (samt Dänemark-Gegensatz zu Rom II) |
-| [EU-BEF-266](#eu-bef-266) | Rom-I-VO (`02008R0593-20080724`) | Art. 5 Abs. 2 UAbs. 2 i.V.m. Art. 6 Abs. 4 Buchst. b | `L` | `W2` | `B1` | Schutzgefälle zwischen Einzelbeförderung (kein Günstigkeitsvergleich, Befördererrecht wählbar) und Pauschalreise |
-| [EU-BEF-267](#eu-bef-267) | Rom-I-VO (`02008R0593-20080724`) | Art. 7 Abs. 1 i.V.m. ErwG 32 | `K` | `W2` | `B1` | Spannung zwischen Drittstaats-Massenrisiko-Ausschluss in Art. 7 Abs. 1 und ErwG 32 (Rückfall auf Art. 6) |
-| [EU-BEF-268](#eu-bef-268) | Rom-I-VO (`02008R0593-20080724`), Brüssel-Ia-VO (`02012R1215-20150226`) & Geoblocking-VO (`32018R0302`) | Rom I Art. 6 Abs. 4 Buchst. a; Brüssel Ia Art. 17 Abs. 1 Buchst. c, Art. 18 Abs. 1; Geoblocking-VO Art. 1 Abs. 6 | `K` | `W2` | `B1` | Kohärenzbruch bei reinen Auslandsdienstleistungen zwischen Art. 6 Abs. 4 Buchst. a und Brüssel Ia Art. 17–18 |
-| [EU-BEF-269](#eu-bef-269) | Rom-I-VO / Rom-II-VO (`02008R0593-20080724`, `32007R0864`) | Rom I Art. 9 Abs. 3 vs. Rom II Art. 16 | `K` | `W2` | `B1` | Asymmetrie bei drittstaatlichen Eingriffsnormen zwischen Vertragsrecht (Art. 9 Abs. 3 Rom I) und Deliktsrecht (Art. 16 Rom II) |
-| [EU-BEF-270](#eu-bef-270) | Rom-II-VO (`32007R0864`) | Art. 5 Abs. 1 | `U` | `W2` | `B1` | Dreifach negative Produkthaftungskaskade lässt Auffangstatut im Wortlaut offen |
-| [EU-BEF-271](#eu-bef-271) | Rom-II-VO (`32007R0864`) | Art. 6 Abs. 4 i.V.m. Art. 6 Abs. 2 | `U` | `W2` | `B1` | Pauschale Rechtswahlsperre des Art. 6 Abs. 4 kollidiert bei bilateralem unlauterem Wettbewerb mit Art. 6 Abs. 2 |
-| [EU-BEF-272](#eu-bef-272) | Rom-II-VO (`32007R0864`) | Art. 14 Abs. 3 i.V.m. Art. 1 Abs. 4 | `K` | `W2` | `B1` | Dänemark-Spaltung in der Unionsrechts-Schranke des Art. 14 Abs. 3 mangels Sonderklausel in Art. 1 Abs. 4 |
-| [EU-BEF-273](#eu-bef-273) | Rom-II-VO (`32007R0864`) | Art. 31 i.V.m. Art. 32 | `K` | `W2` | `B1` | Wortlautkonflikt zwischen Inkrafttreten (Art. 31) und Geltungsbeginn (Art. 32) erst durch EuGH-Homawoo aufgelöst |
-| [EU-BEF-274](#eu-bef-274) | Rom-II-VO (`32007R0864`) & Brüssel-Ia-VO (`02012R1215-20150226`) | Rom II Art. 1 Abs. 2 Buchst. g, Art. 30 Abs. 2; Brüssel Ia Art. 7 Nr. 2 | `L` | `W2` | `B1` | Persönlichkeitsrechte und Verleumdung bleiben seit 2007 trotz Prüfauftrag vollständig vom Kollisionsrecht ausgeschlossen |
-| [EU-BEF-275](#eu-bef-275) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 2 Abs. 2 Buchst. c i.V.m. Art. 3 Buchst. f und t | `U` | `W2` | `B1` | Offene Einordnung von Freizeitfahrten mit 1–2 Übernachtungen an Bord |
-| [EU-BEF-276](#eu-bef-276) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 2 Abs. 2 Buchst. d | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit der 36-Fahrgast-Grenze bei Schiffen ohne Maschinenantrieb |
-| [EU-BEF-277](#eu-bef-277) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 17 Abs. 1–2 und Art. 19 Abs. 2 | `L` | `W2` | `B1` | Hafen-ohne-Terminal-Ausschluss bei Hilfeleistung und fehlender EU-Mindestsatz für Zeitfahrkarten |
-| [EU-BEF-278](#eu-bef-278) | SEPA-VO (`02012R0260-20240408`) | Art. 9 Abs. 2 | `U` | `W2` | `B1` | Art. 9 Abs. 2 erfasst nach dem Wortlaut nur die ausdrückliche Vorgabe des Kontomitgliedstaats, nach EuGH C-28/18 (VKI / Deutsche Bahn) auch das mittelbare Wohnsitzerfordernis |
-| [EU-BEF-279](#eu-bef-279) | SEPA-VO (`02012R0260-20240408`) | Art. 9 Abs. 2 i.V.m. Art. 3 Abs. 2–3 | `U` | `W2` | `B1` | Art. 9 Abs. 2 bei reinen B2B-Lastschriften: „gemäß Artikel 3 erreichbar“ als Pflicht- oder Tatsachenmerkmal (Art. 3 Abs. 3) |
-| [EU-BEF-280](#eu-bef-280) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 5a Abs. 4 Buchst. c i.V.m. Abs. 3 UAbs. 1, Abs. 4 Buchst. e und Abs. 5 | `S` | `W2` | `B1` | Divergenz beim Fristbeginn der 10-Sekunden-Gutschriftspflicht des Empfänger-ZDL (DE „von dem“ vs. EN/FR „by/par“ dem Zahler-ZDL) |
-| [EU-BEF-281](#eu-bef-281) | UGP-RL (`02005L0029-20260927`) | Anhang I Nr. 2a | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit („nicht … oder nicht …“) bei Nachhaltigkeitssiegeln in Anhang I Nr. 2a |
-| [EU-BEF-282](#eu-bef-282) | UGP-RL (`02005L0029-20260927`) | Anhang I Nr. 4c i.V.m. Nr. 4a, 4b und Art. 2 Buchst. c, o | `L` | `W2` | `B1` | Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen in Anhang I Nr. 4c erfasst nur „ein Produkt“ |
-| [EU-BEF-283](#eu-bef-283) | Umweltinformations-RL (`32003L0004`) | Art. 4 Abs. 2 UAbs. 2 Satz 3 i.V.m. Art. 4 Abs. 1 und Abs. 2 Buchst. b, c, e | `L` | `W2` | `B1` | Emissionsklausel sperrt geistiges Eigentum, Rechtspflege und Abs.-1-Gründe nicht automatisch |
-| [EU-BEF-284](#eu-bef-284) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 9 Abs. 1 | `U` | `W2` | `B1` | Ausschluss von Strafschadenersatz steht nur in ErwG 10/42, nicht im verfügenden Text des Art. 9 Abs. 1 |
-| [EU-BEF-285](#eu-bef-285) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 10 Abs. 1–4 | `L` | `W2` | `B1` | Keine unionsrechtliche Drittfinanzierungskontrolle nach Art. 10 bei innerstaatlichen Unterlassungsklagen |
-| [EU-BEF-286](#eu-bef-286) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 11 Abs. 2 und 4 i.V.m. Art. 9 Abs. 2 | `U` | `W2` | `B1` | Bindung schweigender Verbraucher im Opt-out-System an einen unfairen Vergleich bei bloß fakultativen Schutzoptionen |
-| [EU-BEF-287](#eu-bef-287) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 22 Abs. 1 und 3 i.V.m. Art. 16 | `G` | `W2` | `B1` | Zeitliche Übergangsspaltung am 25. 6. 2023 zwischen Klageerhebung (Art. 22 Abs. 1) und Verstoßdatum (Art. 22 Abs. 3) |
-| [EU-BEF-288](#eu-bef-288) | Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), ODR-Aufhebungs-VO (`32024R3228`) | Art. 14 Abs. 2, Art. 20 Abs. 8 UAbs. 1 und Art. 24 Abs. 4 RL 2013/11/EU n. F.; Art. 5 Abs. 1 und ErwG 40 RL (EU) 2025/2647 | `K` | `W2` | `B1` | Kommissionsportal vor Ablauf der Frist für AS-Kontaktstellenmeldungen |
-| [EU-BEF-289](#eu-bef-289) | Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), Verbandsklagen-RL (`02020L1828-20260802`), CPC-VO (`02017R2394-20260912`) | Art. 5 Abs. 9 und Art. 21; Art. 4 RL (EU) 2025/2647; Anhang I Nr. (43) RL (EU) 2020/1828; Anhang Nr. 21 VO (EU) 2017/2394 | `L` | `W2` | `B1` | Antwortpflicht außerhalb der ADR-Anhangseinträge für Verbandsklagen und CPC |
-| [EU-BEF-290](#eu-bef-290) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`) | Art. 8 Buchst. e und Art. 1 Satz 2 RL 2013/11/EU | `G` | `W2` | `B1` | 90-Tage-Regelfrist mit konkret zu gewährender Verlängerung ohne bezifferte EU-Obergrenze |
-| [EU-BEF-291](#eu-bef-291) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`) | Art. 12 Abs. 1–2, Art. 9 Abs. 3, Art. 10 Abs. 2 und ErwG 45 RL 2013/11/EU | `U` | `W2` | `B1` | Verjährungsschutz aus Art. 12 ist an ein nicht bindendes AS-Ergebnis geknüpft |
-| [EU-BEF-292](#eu-bef-292) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Rom-I-VO (`02008R0593-20080724`) | Art. 11 Abs. 1 Buchst. b RL 2013/11/EU i.V.m. Art. 6 Abs. 1–2 und Abs. 4 Buchst. a–b VO (EG) Nr. 593/2008 | `K` | `W2` | `B1` | Schutz aus Art. 11 Abs. 1 Buchst. b hängt am Anwendungsbereich von Art. 6 Rom I |
-| [EU-BEF-293](#eu-bef-293) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`) | Art. 13 Abs. 3; Art. 1 Nr. 7 Buchst. b und ErwG 29–30 RL (EU) 2025/2647 | `K` | `W2` | `B2` | Datenträgerpflicht nach erfolgloser Verbraucherbeschwerde entfällt ab 20. 9. 2028 |
-| [EU-BEF-294](#eu-bef-294) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), Zahlungskonten-RL (`32014L0092`) | Art. 2 Abs. 1 UAbs. 1 und Abs. 3 RL 2013/11/EU; ErwG 5–6 RL (EU) 2025/2647; Art. 24 i.V.m. ErwG 52 RL 2014/92/EU | `K` | `W2` | `B1` | Sektoraler AS-Zugang bei Basiskontoablehnung ohne Vertragsschluss |
-| [EU-BEF-295](#eu-bef-295) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 2 vs. Art. 48 Abs. 1 UAbs. 2 | `K` | `W2` | `B1` | Eintägige Stichtags-Überschneidung am 20. November 2026 („bestehen am“ vs. „ab dem“) |
-| [EU-BEF-296](#eu-bef-296) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 3 i.V.m. Art. 24 Abs. 3–4 vs. Art. 25 Abs. 4–5 | `K` | `W2` | `B1` | Asymmetrische Teilgeltung für unbefristete Altverträge (Art. 24 Abs. 3–4 vs. fehlender Verweis auf Art. 25 Abs. 4–5) |
-| [EU-BEF-297](#eu-bef-297) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) | Art. 2 Abs. 2 Buchst. h UAbs. 1 vs. UAbs. 2 i.V.m. Art. 43 Abs. 2 | `L` | `W2` | `B1` | BNPL- und Forderungskauf-Asymmetrie zwischen 50-Tage- (UAbs. 1) und 14-Tage-Ausnahme (UAbs. 2) |
-| [EU-BEF-298](#eu-bef-298) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) | Art. 14 Abs. 4 i.V.m. Art. 18 Abs. 3 Satz 3, Art. 19 Abs. 5 und ErwG 48 | `L` | `W2` | `B1` | „Recht auf Vergessenwerden“ in Art. 14 Abs. 4 auf onkologische Erkrankungen beschränkt mit 0–15-Jahres-Umsetzungsspanne (ohne horizontale Direktwirkung) |
-| [EU-BEF-299](#eu-bef-299) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) & Verbraucherrechte-RL (`02011L0083-20260927`) | CCD2 Art. 44 Abs. 2 vs. VRRL Art. 24 Abs. 3–4 | `U` | `W2` | `B2` | Fehlende 4-%-/2-Mio.-EUR-Mindesthöchstgrenze für CPC-Geldbußen in Art. 44 Abs. 2 CCD2 gegenüber der Omnibus-Regel (VRRL Art. 24 Abs. 3–4) |
-| [EU-BEF-300](#eu-bef-300) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`), DSGVO (`02016R0679-20160504`) & AI Act (`02024R1689-20260727`) | CCD2 Art. 18 Abs. 8 vs. DSGVO Art. 22 Abs. 1 und AI Act Art. 86 Abs. 3, Art. 113 Buchst. c Ziff. i, Anhang III Nr. 5 Buchst. b | `K` | `W2` | `B1` | Abgesenkte Automatisierungsschwelle in Art. 18 Abs. 8 CCD2 gegenüber Art. 22 DSGVO (schützendere Sonderregel) & Stichtagsvorrang vor AI Act |
-| [EU-BEF-301](#eu-bef-301) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 3 Abs. 1b i.V.m. Art. 8 Abs. 2 | `K` | `W2` | `B1` | Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2 |
-| [EU-BEF-302](#eu-bef-302) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 11a i.V.m. Art. 6 Abs. 1 Buchst. h, Art. 10, Art. 16a Abs. 1 Buchst. s und Art. 16b Abs. 1 | `U` | `W2` | `B1` | Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen |
-| [EU-BEF-303](#eu-bef-303) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a und m i.V.m. Art. 3 Abs. 1a | `K` | `W2` | `B1` | Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung |
-| [EU-BEF-304](#eu-bef-304) | Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 16b Abs. 1 UAbs. 1 und UAbs. 3 i.V.m. Art. 10 Abs. 1; CCD2 Art. 26 Abs. 2 | `K` | `W2` | `B1` | Ewiges Widerrufsrecht ohne Belehrung (VRRL Art. 16b Abs. 1; CCD2 Art. 26 Abs. 2) sowie 12-Monate-plus-14-Tage-Kappung und fehlende Erfüllungsschranke in CCD2 |
-| [EU-BEF-305](#eu-bef-305) | Verbraucherrechte-RL (`02011L0083-20260927`, `32011L0083`) & Brüssel-Ia-VO (`02012R1215-20150226`) & Klauselrichtlinie (`01993L0013-20220528`) | VRRL Art. 2 Nr. 1 i.V.m. ErwG 17; Brüssel Ia Art. 17 Abs. 1; RL 93/13 Art. 2 Buchst. b | `U` | `W2` | `B1` | Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend) |
-| [EU-BEF-306](#eu-bef-306) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5 | `G` | `W2` | `B1` | Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit |
-| [EU-BEF-307](#eu-bef-307) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 50 Abs. 5 und Abs. 7 | `G` | `W2` | `B1` | Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote |
-| [EU-BEF-308](#eu-bef-308) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 2a RL (EU) 2019/771 vs. ErwG 40 RL (EU) 2024/1799 | `K` | `W2` | `B1` | Auslöse-Divergenz für die +12-Monats-Haftungsverlängerung: tatsächliche Nachbesserung (Art. 10 Abs. 2a) vs. Verbraucherwahl (ErwG 40 R2R) |
-| [EU-BEF-309](#eu-bef-309) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 i.V.m. Art. 10 Abs. 2a und Abs. 3 | `K` | `W2` | `B1` | Unterbliebene Folgeanpassung von Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 an die +12-Monats-R2R-Verlängerung (Art. 10 Abs. 2a) |
-| [EU-BEF-310](#eu-bef-310) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 5a i.V.m. Art. 10 Abs. 2a, 3 und 5 | `U` | `W2` | `B1` | Umsetzungsgefälle durch Art. 10 Abs. 5a: 48 Monate bei fester 3-Jahres-Haftung (Abs. 3) vs. 36-Monats-Untergrenze bei reiner Verjährungsfrist (Abs. 5) |
-| [EU-BEF-311](#eu-bef-311) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 13 Abs. 2a i.V.m. Art. 13 Abs. 4 RL (EU) 2019/771 und Art. 15 RL (EU) 2024/1799 | `U` | `W2` | `B1` | Offene individuelle Zivilrechtsfolge bei unterlassener Vorabinformation über Abhilfewahl und +12-Monats-Verlängerung (Art. 13 Abs. 2a) |
-| [EU-BEF-312](#eu-bef-312) | Warenkauf-RL (`02019L0771-20260731`), Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 3 Buchst. b UAbs. 2 (WKRL) vs. Art. 18 Abs. 1 (DIRL) und Art. 13 Abs. 1 (VRRL) | `K` | `W2` | `B1` | Fehlende EU-weite 14-Tage-Rückerstattungsfrist bei Vertragsbeendigung in der Warenkauf-RL (Art. 16 Abs. 3 UAbs. 2) vs. DIRL (Art. 18 Abs. 1) und VRRL (Art. 13 Abs. 1) |
-| [EU-BEF-313](#eu-bef-313) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 3 Abs. 2 Buchst. a Ziff. i–ii | `S` | `W2` | `B2` | »Kredittilgung« kehrt beim Immobilienverzehrkredit die Zahlungsrichtung um |
-| [EU-BEF-314](#eu-bef-314) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 12 Abs. 1 und Abs. 2 Buchst. a | `S` | `W2` | `B1` | Kontokopplung bei Wohnimmobilienkrediten — Eröffnung und laufende Kontoführung |
-| [EU-BEF-315](#eu-bef-315) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 23 Abs. 4 Satz 1 und Abs. 6 Satz 2 | `G` | `W2` | `B1` | Unterschiedliche 20-Prozent-Schwellen für Fremdwährungswarnung und ESIS-Beispiel |
-| [EU-BEF-316](#eu-bef-316) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 43 Abs. 1 UAbs. 1 i.V.m. Art. 42 Abs. 2 | `S` | `W2` | `B1` | Am 21. März 2016 geschlossene Verträge — französischer und deutscher Stichtagswortlaut |
-| [EU-BEF-317](#eu-bef-317) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `32023L2225`) | MCD Art. 3 Abs. 1 i.V.m. CCD2 Art. 2 Abs. 2 Buchst. a–c und Abs. 3 | `G` | `W2` | `B1` | Obergrenze von 100.000 EUR bei unbesicherten Verbraucherkrediten und Renovierungsausnahme |
-| [EU-BEF-318](#eu-bef-318) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `32023L2225`) | MCD Art. 25 Abs. 1 i.V.m. Art. 2 Abs. 1, CCD2 Art. 29 Abs. 1 | `K` | `W2` | `B1` | Vorzeitige Rückzahlung — unterschiedliche Ermäßigung laufzeitunabhängiger Kreditgeberkosten |
-| [EU-BEF-319](#eu-bef-319) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 1 Abs. 6 UAbs. 1 i.V.m. Art. 2 Nr. 3 vs. ErwG 12 | `U` | `W2` | `B1` | Funktionaler Zahlungskontobegriff (Art. 1 Abs. 6) vs. zusätzliches Kriterium täglicher Nutzung für Spar-, Kreditkarten- und E-Geld-Konten (ErwG 12) |
-| [EU-BEF-320](#eu-bef-320) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 2 Nr. 2, Art. 15 Satz 1, Art. 16 Abs. 2 UAbs. 1 und Art. 19 Abs. 2 Buchst. d | `K` | `W2` | `B1` | Geduldete ohne Aufenthaltstitel: Basiskontoanspruch nach Art. 16 Abs. 2 außerhalb der Legaldefinition des Art. 2 Nr. 2 — Kündigung nach Art. 19 Abs. 2 Buchst. d beim Wechsel von Asyl zu Duldung |
-| [EU-BEF-321](#eu-bef-321) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 8 vs. Art. 4 Abs. 3 und Art. 16 Abs. 9 | `L` | `W2` | `B1` | Paketkonten: Kostenaufschlüsselung der übrigen Paketbestandteile nur bei separat erwerbbarem Zahlungskonto — kein Entbündelungsgebot außerhalb des Basiskontos |
-| [EU-BEF-322](#eu-bef-322) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 11 Abs. 2 Satz 1 vs. Satz 2 und Art. 10 Abs. 4 Buchst. e | `U` | `W2` | `B1` | Grenzüberschreitende Kontoeröffnung: Vorbehalt ausstehender Verpflichtungen sperrt dem Wortlaut nach auch das unentgeltliche 13-Monats-Verzeichnis und die Saldoübertragung |
-| [EU-BEF-323](#eu-bef-323) | Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`) | Art. 12 Abs. 3–4 und Art. 13 Abs. 1 i.V.m. Art. 2 Nr. 15; Art. 55 Abs. 2 PSD2 | `L` | `W2` | `B2` | Kontobindung über Kreditvorteile: Verlust eines individuellen Vorteils bei Auflösung des Zahlungskontos ist kein Entgelt i. S. d. Art. 12 Abs. 3 (EuGH C-778/18) |
-| [EU-BEF-324](#eu-bef-324) | Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. Geoblocking-VO (`32018R0302`) | Art. 1 Abs. 4 und Art. 15 Satz 1 PAD i.V.m. Art. 1 Abs. 3 Geoblocking-VO | `L` | `W2` | `B1` | Wohnsitzdiskriminierung bei der Kontoeröffnung durch E-Geld- und Zahlungsinstitute weder von Art. 15 PAD (nur Kreditinstitute) noch von der Geoblocking-VO (Finanzdienstleistungsausnahme) erfasst |
-| EU-BEF-325 | Zwangsarbeits-VO (`32024R3015`) | Art. 3, Art. 20, Art. 22 Abs. 1 Buchst. b, Art. 23 und Art. 37 Abs. 1 | `L` | `W2` | `B1` | Zweistufiges Sanktionsmodell ohne Direktsanktion für das Zwangsarbeitsverbot und ohne EU-Mindestbußgeldrahmen |
-| EU-BEF-326 | Zwangsarbeits-VO (`32024R3015`) | Art. 5 Abs. 1 und 3, Art. 8, Art. 9 Abs. 1–4, Art. 27, Art. 33 Abs. 2, Art. 36 und Art. 39 Abs. 3 | `K` | `W2` | `B1` | Zeitliche Vorab-Geltungsasymmetrie zwischen dem 13. Dezember 2024 und dem 14. Dezember 2027 |
-| EU-BEF-327 | Zwangsarbeits-VO (`32024R3015`) | Art. 15 | `U` | `W2` | `B1` | Parallele Zuständigkeit ohne gesetzlichen Vorrangmechanismus bei Mehrstaaten- und Mischlieferketten |
-| EU-BEF-328 | Zwangsarbeits-VO (`32024R3015`) | Art. 25 i. V. m. ErwG 48, 53, 54 und 58 | `U` | `W2` | `B1` | Unstimmigkeit zwischen Art. 25 und den Erwägungsgründen 48, 53, 54 und 58 bei Spende, Vernichtung und lebenden Tieren |
-| EU-BEF-329 | Zwangsarbeits-VO (`32024R3015`) | Art. 25, Art. 30 Abs. 3–4 | `K` | `W2` | `B1` | Fehlende ausdrückliche Art.-25-Bindung der Zollentsorgung im Grundfall des Art. 30 Abs. 3 gegenüber Art. 30 Abs. 4 |
-| EU-BEF-330 | Zwangsarbeits-VO (`32024R3015`) | Art. 26, Art. 28 und Art. 29 Abs. 1–2 | `L` | `W2` | `B1` | Zollkontrollen erst nach Art.-20-Entscheidung und Überlassungspflicht nach vier oder zwei Arbeitstagen ohne Konformitätsvermutung |
-| EU-BEF-331 | Zwangsarbeits-VO (`32024R3015`) & Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 9 Abs. 2, Art. 32 Abs. 2 und Art. 36 VO (EU) 2024/3015; Art. 4, Art. 6 und Anhang Teil I.C.1 RL (EU) 2019/1937 | `L` | `W2` | `B1` | Persönliche Hinweisgeberschutz-Lücke für nicht im beruflichen Kontext handelnde Portal-Übermittler |
-| EU-BEF-332 | Zwangsarbeits-VO (`32024R3015`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 Abs. 2 VO (EU) 2024/3015; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | Zwangsarbeits-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über UGP-RL und DSA |
-| [EU-BEF-333](#eu-bef-333) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) | Art. 24 Abs. 1 UAbs. 1 Buchst. d | `S` | `W2` | `B1` | Deutsche Fassung verlangt nur geplante, nicht auch ergriffene Maßnahmen gegen die Vernichtung unverkaufter Verbraucherprodukte |
-| [EU-BEF-334](#eu-bef-334) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DelVO (EU) 2026/296 (`32026R0296`) | Art. 2 Nr. 34, Art. 23, Art. 24 Abs. 1, Art. 25 Abs. 1, 2 und 5 und Anhang VII ESPR; Art. 2 und Art. 6 DelVO (EU) 2026/296 | `G` | `W2` | `B1` | Stichtags- und Größen-Cliffs beim Vernichtungsverbot (19. 7. 2026 / 19. 7. 2030), Recycling zählt als Vernichtung |
-| [EU-BEF-335](#eu-bef-335) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DSA (`32022R2065`) | Art. 35 Abs. 1 UAbs. 1 ESPR i.V.m. Art. 29–30 DSA | `U` | `W2` | `B1` | Pauschaler Verweis des Art. 35 Abs. 1 auf Art. 30 DSA ohne die KMU-Ausnahme des Art. 29 DSA |
-| [EU-BEF-336](#eu-bef-336) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & R2R-RL (`32024L1799`) | Art. 76 und Art. 79 Abs. 3 ESPR; Art. 5 Abs. 3 RL (EU) 2024/1799 | `L` | `W2` | `B1` | Drittlands-Direktversand ohne in der Union ansässigen Schadensersatzschuldner nach Art. 76 und Kaskadenasymmetrie zur R2R-RL |
-| [EU-BEF-337](#eu-bef-337) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`), Verbandsklagen-RL (`02020L1828-20260802`, `32020L1828`) & CPC-VO (`02017R2394-20260912`) | Art. 77 und Art. 66–70 ESPR; Art. 2 Abs. 1, Art. 24 Abs. 1 UAbs. 2 und Anhang I Nr. 27 RL (EU) 2020/1828; Art. 2 Abs. 1 und Anhang VO (EU) 2017/2394 | `L` | `W2` | `B1` | ESPR seit 18. 7. 2024 vollständig in Anhang I Nr. 27 der Verbandsklagen-RL, aber nicht im CPC-Anhang |
-| [EU-BEF-338](#eu-bef-338) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`, `32024R1781`) | Art. 76 Buchst. c i.V.m. Art. 2 Nr. 44 und ErwG 117 | `K` | `W2` | `B1` | Fulfilment-Haftung nach Art. 76 Buchst. c: disjunktiver Wortlaut gegen subsidiäre Kaskade nach ErwG 117 und Importeurbegriff nach Art. 2 Nr. 44 |
-| [EU-BEF-339](#eu-bef-339) | Barrierefreiheits-RL / EAA (`32019L0882`) | Art. 2 Abs. 2 Buchst. c und Abs. 3, Art. 3 Nr. 34, Art. 4 Abs. 8, Art. 23 Abs. 2, Anhang I Abschnitt IV Buchst. c und Abschnitt V | `S` | `W1` | `B2` | FR-Berichtigung R(04) vom 19. 10. 2026: Seeverkehr („par mer“), Notruf-„réponse“ und „formats accessibles“ fehlten in der französischen Erstfassung |
-| [EU-BEF-340](#eu-bef-340) | Barrierefreiheits-RL / EAA (`32019L0882`) i.V.m. Bahnfahrgastrechte-VO (`32021R0782`) | EAA Art. 3 Nr. 33, Art. 5, Art. 19 Abs. 1 und Art. 20 Abs. 1 UAbs. 4 i.V.m. Art. 2 Abs. 1 und Art. 40 VO (EU) 2021/782 | `V` | `W1` | `B2` | Verweise der EAA auf aufgehobene VO (EG) Nr. 1371/2007, Art. 15–29 VO (EG) Nr. 765/2008 und RL 2008/57/EG — gesetzlich umgeleitet |
-| [EU-BEF-341](#eu-bef-341) | Batterien-VO (`02023R1542-20260813`) | Anhang XI Nr. 1 i.V.m. Art. 59 Abs. 3 und Art. 60 Abs. 3 | `S` | `W1` | `B1` | Deutsche Fassung des Anhangs XI Nr. 1 nennt im Nenner der Sammelquote Gerätebatterien auch für LV-Batterien, durch Nr. 1 letzter Satz aufgefangen |
-| [EU-BEF-342](#eu-bef-342) | Batterien-VO (`02023R1542-20260813`) | Art. 38 Abs. 2 und 4 i.V.m. Anhang VIII Teil A Nr. 4, Teil B und Anhang IX | `V` | `W1` | `B2` | Art. 38 Abs. 4 verweist für die technischen Unterlagen auf Anhang IX statt Anhang VIII, durch die Aufbewahrungspflichten der Module aufgefangen |
-| [EU-BEF-343](#eu-bef-343) | Batterien-VO (`02023R1542-20260813`) | Art. 39 Satz 1 i.V.m. Art. 3 Abs. 1 Nr. 33 und 47 | `S` | `W1` | `B2` | Deutsche Fassung des Art. 39 nennt als Empfänger der Zell- und Modulinformationen einen Hersteller statt des belieferten Erzeugers |
-| [EU-BEF-344](#eu-bef-344) | Batterien-VO (`02023R1542-20260813`) | Art. 53 Abs. 3 i.V.m. Art. 89 Abs. 2, 3 und 6 | `S` | `W1` | `B2` | Deutsche Fassung des Art. 53 Abs. 3 nennt Durchführungsrechtsakte statt delegierter Rechtsakte, durch Art. 89 Abs. 2 aufgefangen |
-| [EU-BEF-345](#eu-bef-345) | Batterien-VO (`02023R1542-20260813`) | Art. 71 Abs. 4 i.V.m. Anhang XII Teile A, B und C | `V` | `W1` | `B2` | Art. 71 Abs. 4 verweist für die Methode der Recycling- und Verwertungsquoten nur auf Anhang XII Teil A, durch DelVO (EU) 2025/606 erledigt |
-| [EU-BEF-346](#eu-bef-346) | Brüssel-Ia-VO (`02012R1215-20150226`) | Art. 7 Nr. 4, Art. 28 Abs. 3–4, Art. 51 Abs. 2 und Art. 63 Abs. 2 | `V` | `W1` | `B2` | Veraltete Verweise auf RL 93/7/EWG, VO (EG) Nr. 1393/2007 sowie Übergangsvorschriften zum Vereinigten Königreich — gesetzlich umgeleitet |
-| [EU-BEF-347](#eu-bef-347) | Brüssel-Ia-VO (`02012R1215-20150226`, `32012R1215`) | Art. 45 Abs. 1 Buchst. b, Art. 58 Abs. 1 UAbs. 2 und Art. 65 Abs. 2 Satz 2 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler („Rechtsbehelfeingelegt“, „auf öffentlichen Urkunden“, „in den allen Mitgliedstaaten“) |
-| [EU-BEF-348](#eu-bef-348) | CBAM-VO (`02023R0956-20251020`, `32023R0956`) | Art. 19 Abs. 4 i. V. m. Art. 19 Abs. 5 und Art. 26 Abs. 4 | `G` | `W1` | `B1` | Ein- vs. Vierjahresfrist für die vorläufige Orientierungsberechnung der Kommission in Art. 19 Abs. 4 |
-| [EU-BEF-349](#eu-bef-349) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 3 Nr. 10 | `V` | `W1` | `B2` | Verwaiste Legaldefinition »Einzelwert« in Art. 3 Nr. 10 nach Streichung der 150-EUR-Bagatellgrenze |
-| [EU-BEF-350](#eu-bef-350) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 21 Abs. 2 i. V. m. Art. 21 Abs. 1a und Abs. 3 | `V` | `W1` | `B2` | Enger Wortlautverweis in Art. 21 Abs. 2 auf Abs. 1 Unterabsatz 2 (ohne Abs. 1a), aufgefangen durch Art. 21 Abs. 3 und DurchfVO (EU) 2025/2548 |
-| [EU-BEF-351](#eu-bef-351) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 22 Abs. 1 i. V. m. Art. 6 Abs. 2 Buchst. b–c und Art. 8 Abs. 1 | `V` | `W1` | `B2` | Nicht nachgeführter Halbsatz »gemäß Artikel 8 geprüften« in Art. 22 Abs. 1 (bei zutreffendem Verweis auf Art. 6 Abs. 2 Buchst. c) |
-| [EU-BEF-352](#eu-bef-352) | CBAM-VO (`02023R0956-20251020`, `32025R2083`) | Art. 5 Abs. 5 Buchst. ga | `S` | `W1` | `B2` | Deutsche Übersetzungsabweichung in Art. 5 Abs. 5 Buchst. ga (»zugelassener CBAM-Anmelder« statt AEO-Status nach Art. 38 UZK) |
-| [EU-BEF-353](#eu-bef-353) | CBPR2 (`02021R1230-20240408`, `02020L1828-20260802`) | Art. 15 UAbs. 2 und Anhang II i.V.m. Art. 2 Abs. 1, Art. 22 und Anhang I Nr. 30 RL (EU) 2020/1828 | `V` | `W1` | `B1` | Gesetzlich umgeleiteter Verweis auf VO (EG) Nr. 924/2009 im Verbandsklagen-Anhang |
-| [EU-BEF-354](#eu-bef-354) | CER-RL (`32022L2557`) | Art. 21 Abs. 5 Satz 2 i. V. m. ErwG 40 | `S` | `W1` | `B2` | Deutscher Fehlverweis »in den Anwendungsbereich dieser Richtlinie« statt »that Directive« / »ladite directive« (NIS-2-RL) in Art. 21 Abs. 5 Satz 2 |
-| [EU-BEF-355](#eu-bef-355) | CER-RL (`32022L2557`) & DelVO (`32023R2450`) | Art. 2 Nr. 5 Ziff. v, Nr. 9 und Nr. 10 DelVO (EU) 2023/2450 i. V. m. Art. 5 Abs. 1 CER-RL | `S` | `W1` | `B2` | Deutsche Übersetzungs- und Redaktionsfehler in DelVO (EU) 2023/2450 Art. 2 Nr. 5 Ziff. v und Nr. 10 (»Einrichtung« statt Dienst) sowie Nr. 9 |
-| [EU-BEF-356](#eu-bef-356) | CPC-VO (`02017R2394-20260912`) | Art. 9 Abs. 3 Buchst. a, Art. 27 Abs. 1 Satz 2 und Anhang Nr. 29 | `S` | `W1` | `B2` | Redaktionelle Fehler der deutschen Fassung (Kasus, Numerus, Reihenfolge der Organe) |
-| [EU-BEF-357](#eu-bef-357) | CPC-VO (`02017R2394-20260912`), Data Act (`32023R2854`) & Recht auf Reparatur (`32024L1799`) | Anhang Nr. 29 und 30 i.V.m. Data Act Art. 47 und RL (EU) 2024/1799 Art. 18 | `K` | `W1` | `B2` | Doppelte Anfügung einer Nr. 29 im CPC-Anhang (Data Act und Recht auf Reparatur) — durch Berichtigung ABl. L 90848/2026 zu Nr. 30 bereinigt |
-| [EU-BEF-358](#eu-bef-358) | CPC-VO (`02017R2394-20260912`), Verbandsklagen-RL (`02020L1828-20260802`), Bahnfahrgastrechte-VO (`32021R0782`) & Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 5 und Anhang Nr. 7, 13 und 14 i.V.m. RL (EU) 2020/1828 Art. 21, VO (EU) 2021/782 Art. 40 und RL (EU) 2023/2225 Art. 47 | `V` | `W1` | `B2` | Statische Altverweise der CPC-VO auf aufgehobene Rechtsakte (RL 2009/22/EG; Anhang Nr. 7, 13 und 14) — gesetzlich umgeleitet |
-| [EU-BEF-359](#eu-bef-359) | CRA (`02024R2847-20241120`) | Art. 16 Abs. 2 UAbs. 2–3 i.V.m. Art. 14 Abs. 2 Buchst. a–b | `V` | `W1` | `B1` | Redaktionsfehlverweis in Art. 16 Abs. 2 UAbs. 2 („Artikel 14 Absatz 2 Buchstabe a“ statt „Buchstabe b“) — durch UAbs. 3 und Auslegungszusammenhang aufgefangen |
-| [EU-BEF-360](#eu-bef-360) | CRA (`02024R2847-20241120`, `32024R2847`) | Art. 64 Abs. 10 | `S` | `W1` | `B2` | Berichtigungsgeschichte zu Art. 64 Abs. 10 („Absätzen 3 bis 9“ → „Absätzen 2 bis 9“) samt Satzfehler „nicht für.“ |
-| [EU-BEF-361](#eu-bef-361) | CRMA-VO (`02024R1252-20240503`) | Art. 25 Abs. 1–4 | `S` | `W1` | `B2` | Deutsche Übersetzungsabweichung in Art. 25 Abs. 3 (»System« statt Marktauswirkungsbewertung) und dreisprachiger Binnenverweis in Abs. 4 |
-| [EU-BEF-362](#eu-bef-362) | CRMA-VO (`02024R1252-20240503`) | Art. 38 Abs. 2, 3 und 6 i. V. m. Art. 34 | `V` | `W1` | `B2` | Verweis in Art. 38 Abs. 2, 3 und 6 auf einen nicht nummerierten »Art. 34 Abs. 1« statt auf den ersten Unterabsatz des Art. 34 |
-| [EU-BEF-363](#eu-bef-363) | CRMA-VO (`02024R1252-20240503`) & ESPR (`02024R1781-20240628`) | Art. 33 Abs. 2 CRMA; Art. 79 Abs. 1, 3 und Anhang VIII ESPR | `V` | `W1` | `B2` | Aufgehobener Ökodesign-Verweis in Art. 33 Abs. 2 CRMA: Umleitung auf Anhang IV ESPR nach Art. 79 Abs. 3 i. V. m. Anhang VIII und Übergang nach Abs. 1 |
-| [EU-BEF-364](#eu-bef-364) | CRMA-VO (`02024R1252-20240503`, `32024R1252`) | Art. 27 Abs. 6 und Abs. 7 Buchst. a, Art. 28 Abs. 2, Art. 31 Abs. 2, Art. 44 Abs. 1, Art. 47, Art. 48 Abs. 1 und Art. 49 Abs. 2 | `S` | `W1` | `B1` | Durch Berichtigung R(01) behobener historischer Chronologiebruch (sechs November- und zwei Mai-Stichtage in `32024R1252`) |
-| [EU-BEF-365](#eu-bef-365) | CRMA-VO (`02024R1252-20240503`, `32024R1252`) | Art. 30 Abs. 4 und Art. 43 Nr. 1 | `S` | `W1` | `B2` | Berichtigung R(02): Systembezug in Art. 30 Abs. 4 und Wiedereinfügung der Batterien-VO (EU) 2023/1542 in Art. 43 Nr. 1 |
-| [EU-BEF-366](#eu-bef-366) | DGA (`02022R0868-20220603`) | Art. 4 Abs. 6 | `G` | `W1` | `B1` | Ausgelaufene 15-Monats-Übergangsgrenze (24. 12. 2024) und Lücke vor Geltungsbeginn in Art. 4 Abs. 6 |
-| [EU-BEF-367](#eu-bef-367) | Digitale-Inhalte-RL (`02019L0770-20190522`) | Art. 24 Abs. 2 i.V.m. Art. 24 Abs. 1 UAbs. 2 | `S` | `W1` | `B2` | Ausgelassene Jahreszahl „2022“ in Art. 24 Abs. 2 der deutschen Fassung — durch Art. 24 Abs. 1 UAbs. 2 aufgefangen |
-| [EU-BEF-368](#eu-bef-368) | Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 3 Abs. 5 Buchst. e und Buchst. h | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 2002/65/EG und RL 2003/98/EG in Art. 3 Abs. 5 DIRL — gesetzlich umgeleitet |
-| [EU-BEF-369](#eu-bef-369) | DORA (`02022R2554-20221227`) | Art. 26 Abs. 11 Buchst. a i.V.m. Art. 26 Abs. 8 | `V` | `W1` | `B2` | Redaktionsfehlverweis in Art. 26 Abs. 11 Buchst. a (DE/EN: „Absatz 8 Unterabsatz 2“ statt „Unterabsatz 3“) — durch Del. VO 2025/1190 aufgelöst |
-| [EU-BEF-370](#eu-bef-370) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 3 Nr. 53 i.V.m. Art. 16 Abs. 1 und ErwG 42 | `K` | `W1` | `B1` | Grenzabweichung bei kleiner EbAV: Art. 3 Nr. 53 (< 100 in DE/EN/FR) vs. ErwG 42 („nicht mehr als 100“) |
-| [EU-BEF-371](#eu-bef-371) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 6 Abs. 8 Buchst. h, Art. 16 Abs. 3 Buchst. a, Art. 28 Abs. 2 und Art. 28 Abs. 9 UAbs. 1 Satz 2 | `S` | `W1` | `B2` | Nur-deutsche Übersetzungsfehler (Art. 16 Abs. 3, Art. 28 Abs. 2 und Abs. 9) sowie Berichtigung zu Art. 6 Abs. 8 Buchst. h (ABl. L 90822/2024) |
-| [EU-BEF-372](#eu-bef-372) | DSA (`32022R2065`) | Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1 | `K` | `W1` | `B1` | Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen |
-| [EU-BEF-373](#eu-bef-373) | DSGVO (`02016R0679-20160504`) | Art. 2 Abs. 3 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen |
-| [EU-BEF-374](#eu-bef-374) | DSGVO (`02016R0679-20160504`, `32016R0679`) | Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1 | `S` | `W1` | `B2` | Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert |
-| [EU-BEF-375](#eu-bef-375) | DSM-Urheberrechts-RL (`02019L0790-20190517`) i.V.m. DSA (`32022R2065`) | Art. 17 Abs. 3 UAbs. 1–2 i.V.m. Art. 2 Abs. 4 Buchst. b und Art. 89 Abs. 1–2 DSA | `V` | `W1` | `B1` | Art. 17 Abs. 3 verweist auf gestrichenen Art. 14 Abs. 1 RL 2000/31/EG — aufgefangen durch Art. 89 Abs. 2 DSA |
-| [EU-BEF-376](#eu-bef-376) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 1 Abs. 2 vs. Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65 | `K` | `W1` | `B1` | Unberührtheitsklausel des Art. 1 Abs. 2 nennt nur Art. 24, obwohl Art. 17 Abs. 3 das Hosting-Privileg verdrängt |
-| [EU-BEF-377](#eu-bef-377) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65 | `S` | `W1` | `B2` | Art. 17 Abs. 3 UAbs. 1 „in diesem Artikel“ (DE, DA, FI) vs. „dieser Richtlinie“ (21 Fassungen und DE-ErwG 65) |
-| [EU-BEF-378](#eu-bef-378) | E-Commerce-RL (`02000L0031-20240217`) i.V.m. DSA (`32022R2065`) | Art. 16 Abs. 1 Buchst. a und Art. 21 Abs. 2 i.V.m. Art. 89 Abs. 2 DSA | `V` | `W1` | `B1` | Altverweise auf gestrichene Art. 12–15 in Art. 16 Abs. 1a und Art. 21 Abs. 2 — aufgefangen durch Art. 89 Abs. 2 DSA |
-| [EU-BEF-379](#eu-bef-379) | E-Commerce-RL (`02000L0031-20240217`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 Abs. 5 Buchst. b, Art. 2 Buchst. a und g, Art. 5 Abs. 1 Buchst. g, Art. 7 Abs. 2, Art. 18 Abs. 2, Anhang | `V` | `W1` | `B2` | Altverweise in der konsolidierten Fassung auf aufgehobene Richtlinien (95/46/EG, 97/66/EG, 97/7/EG, 98/34/EG, 89/48/EWG, 98/27/EG u. a.) — gesetzlich aufgefangen |
-| [EU-BEF-380](#eu-bef-380) | E-Commerce-RL (`02000L0031-20240217`, `32000L0031`) | Anhang, 6. Gedankenstrich | `S` | `W1` | `B2` | Englischer Druckfehler im Anhang („consumer contacts“ statt „consumer contracts“) — einheitlich aufgefangen |
-| [EU-BEF-381](#eu-bef-381) | eIDAS-VO / NIS-2-RL (`02014R0910-20241018`, `32022L2555`) | eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42 | `V` | `W1` | `B2` | Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm |
-| [EU-BEF-382](#eu-bef-382) | Entgelttransparenz-RL (`32023L0970`) | Art. 10 Abs. 4 i.V.m. Art. 9 Abs. 10 und ErwG 43 | `S` | `W1` | `B1` | Deutsche Fassung des Art. 10 Abs. 4 ohne angemessene Frist für die Abhilfe, durch Art. 9 Abs. 10 Satz 3 aufgefangen |
-| [EU-BEF-383](#eu-bef-383) | Entgelttransparenz-RL (`32023L0970`) | Art. 20 Abs. 3 i.V.m. Art. 18 Abs. 3 und Art. 27 Abs. 1 | `S` | `W1` | `B1` | Deutsche Fassung verengt klägergünstigere Regeln in Art. 20 Abs. 3 auf eine Beweislastregelung, durch Art. 27 Abs. 1 aufgefangen |
-| EU-BEF-384 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R1093`) | Art. 29 Abs. 2 EUDR; Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093 | `S` | `W1` | `B2` | Eigenständiger deutscher Listeneintrag Arabische Republik ohne staatlichen Bezug |
-| EU-BEF-385 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`, `32024L1203`) | Art. 25 Abs. 1 EUDR i. d. F. von Art. 1 Nr. 16 Buchst. a VO (EU) 2025/2650; Art. 26 und Art. 28 Abs. 1 RL (EU) 2024/1203 | `V` | `W1` | `B2` | Art. 25 Abs. 1 EUDR verweist weiter auf RL 2008/99/EG mit gesetzlicher Umleitung |
-| [EU-BEF-386](#eu-bef-386) | ePrivacy-RL (`02002L0058-20091219`) | Art. 15 Abs. 1a | `V` | `W1` | `B2` | Gegenstandsloser Art. 15 Abs. 1a nach Ungültigerklärung der Vorratsdatenspeicherungs-RL 2006/24/EG (Digital Rights Ireland) |
-| [EU-BEF-387](#eu-bef-387) | ePrivacy-RL (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 2, Art. 2 Einl. und Buchst. f, Art. 4 Abs. 1a, Art. 5 Abs. 3, Art. 13 Abs. 2, Art. 15 Abs. 1–3 i.V.m. DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B1` | Veraltete Verweise auf aufgehobene Datenschutz-RL 95/46/EG und die Art.-29-Datenschutzgruppe — durch Art. 94 Abs. 2 DSGVO aufgefangen |
-| [EU-BEF-388](#eu-bef-388) | ePrivacy-RL (`02002L0058-20091219`) & VO (EU) Nr. 611/2013 (`32013R0611`) | Art. 4 Abs. 3 UAbs. 3 Satz 2 i.V.m. VO 611/2013 Art. 4 Abs. 1–2 | `S` | `W1` | `B1` | Deutsche Fassung „verschlüsseln“ in Art. 4 Abs. 3 UAbs. 3 vs. EN/FR/IT/ES „unverständlich“ — durch Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 aufgefangen |
-| [EU-BEF-389](#eu-bef-389) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 34 Abs. 5 UAbs. 1 und Abs. 4 gegenüber Art. 4 | `V` | `W1` | `B2` | Art. 34 Abs. 5 verweist in DE auf Glücksspielausnahmen, in EN und FR auf die verstärkte Sorgfalt im selben Artikel |
-| [EU-BEF-390](#eu-bef-390) | Fluggastrechte-VO / Bus / Schiff / Rom I (`32004R0261`, `32010R1177`, `32011R0181`, `32015L2302`, `02008R0593-20080724`) | VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL 2015/2302 Art. 29 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen |
-| [EU-BEF-391](#eu-bef-391) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 4 Abs. 5, Art. 7 Abs. 5, Art. 14 Abs. 7, Art. 16 Abs. 4, Art. 24, Art. 29, Art. 30 und Art. 38 (Bezugnahmen auf RL (EU) 2015/849) | `V` | `W1` | `B1` | Verweise auf RL (EU) 2015/849 ab 10. 7. 2027 über Art. 77 AMLD6 und Art. 89 AMLR umgeleitet – ohne Tabellenzeilen für Art. 18 Abs. 5–6, 19a und 19b AMLD4 |
-| [EU-BEF-392](#eu-bef-392) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 i.V.m. Art. 38 Nr. 4 | `V` | `W1` | `B2` | Unbeschadet-Klausel in Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 verweist auf Art. 19b (Korrespondenzbeziehungen) statt Art. 19a (selbst gehostete Adressen) RL (EU) 2015/849 |
-| [EU-BEF-393](#eu-bef-393) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 15 und Art. 17 Abs. 1 UAbs. 2 | `V` | `W1` | `B2` | Art. 21 Abs. 1 UAbs. 2 verweist auf „Artikel 15 Absatz 1“, obwohl Art. 15 keine Absätze hat (DE, EN, FR) |
-| [EU-BEF-394](#eu-bef-394) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 26 Abs. 3 Satz 1–2 i.V.m. Art. 40 UAbs. 2 | `K` | `W1` | `B2` | Aus VO (EU) 2015/847 übernommene Altverfahrens-Aufbewahrung ab 25. 6. 2015 (Art. 26 Abs. 3): Höchstfrist endete am 25. 6. 2025, sechs Monate nach Geltungsbeginn |
-| [EU-BEF-395](#eu-bef-395) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) & MiCA (`02023R1114-20240109`) | Art. 3 Nr. 15, Art. 38 Nr. 1 und Art. 40 TFR II i.V.m. Art. 3 Abs. 1 Nr. 15, Art. 143 Abs. 3 und Art. 149 Abs. 2 MiCA | `U` | `W1` | `B1` | Adressatenstellung von Alt-CASP im MiCA-Übergang (Art. 143 Abs. 3) unter Art. 3 Nr. 15 TFR II („gemäß Artikel 59“) offen – erledigt seit 1. 7. 2026 |
-| [EU-BEF-396](#eu-bef-396) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 5 Abs. 1, Art. 6 Abs. 2 UAbs. 2 Buchst. b, Art. 18, Art. 21 Abs. 1 UAbs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 Buchst. c und ErwG 55 | `S` | `W1` | `B2` | Deutsche Redaktionsversehen in Art. 5 Abs. 1, Art. 6 Abs. 2, Art. 18, Art. 21 Abs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 und ErwG 55 (ohne Rechtsfolge) |
-| [EU-BEF-397](#eu-bef-397) | Geoblocking-VO (`32018R0302`) | Art. 1 Abs. 6, Art. 2 Nr. 7 und 16, Art. 10 Abs. 1–2 | `S` | `W1` | `B2` | Redaktionelle Fehler in der deutschen Fassung („Zahlungsdienstleiter“, „Verordnung Nr. (EU)“, „Online-Schnittstelle“) |
-| [EU-BEF-398](#eu-bef-398) | Geoblocking-VO (`32018R0302`) | Art. 10 Abs. 1 und 3 | `V` | `W1` | `B2` | Erledigte Änderungsnormen in Art. 10 Abs. 1 und 3 auf aufgehobene Durchsetzungsakte (VO 2006/2004, RL 2009/22/EG) |
-| [EU-BEF-399](#eu-bef-399) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 16 UAbs. 2 i.V.m. UAbs. 1, Art. 9 Abs. 1 und Art. 4 Abs. 3 Buchst. b–c | `K` | `W1` | `B1` | Zwangsgeldpflicht nur für Maßnahmen nach Art. 10 und 12, nicht nach Art. 9 — über Art. 4 Abs. 3 Buchst. b–c und Art. 10/12 aufgefangen |
-| [EU-BEF-400](#eu-bef-400) | Geschäftsgeheimnis-RL (`32016L0943`) & DSGVO (`02016R0679-20160504`) | Art. 9 Abs. 4 und ErwG 35 i.V.m. DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf die aufgehobene Datenschutz-RL 95/46/EG in Art. 9 Abs. 4 — durch Art. 94 Abs. 2 DSGVO aufgefangen |
-| [EU-BEF-401](#eu-bef-401) | Hinweisgeber-RL (`02019L1937-20241230`) | Art. 26 Abs. 2 i.V.m. Art. 8 Abs. 3 und 6 | `S` | `W1` | `B1` | Übergangsfrist Art. 26 Abs. 2: Sprachfassungsanomalien in DE, IT und NL durch Fristablauf erledigt |
-| [EU-BEF-402](#eu-bef-402) | Hinweisgeber-RL (`02019L1937-20241230`) & DMA (`32022R1925`) | Anhang Teil I.E.2 Ziff. vii und Teil I.J Ziff. iv i.V.m. Art. 51 DMA | `V` | `W1` | `B2` | Falsche Datumsangaben in den Anhangseinträgen zum DMA (Amtsblattdatum) und zur CSDDD (Erlassdatum) |
-| [EU-BEF-403](#eu-bef-403) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 20 Abs. 1 Buchst. c samt Fußnote i.V.m. ErwG 99 | `V` | `W1` | `B2` | Prozesskostenhilfe in grenzüberschreitenden Zivilverfahren mit Verweis auf die Mediations-RL 2008/52/EG statt auf die PKH-RL 2003/8/EG |
-| [EU-BEF-404](#eu-bef-404) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) & GPSR (`02023R0988-20260529`), NIS-2-RL (`02022L2555-20221227`), Warenkauf-RL (`02019L0771-20260731`), Verbraucherkredit-RL (`02023L2225-20231030`) | Anhang Teil I.C.1 Ziff. i, Teil I.I Ziff. iv und vii, Teil I.J Ziff. iii i.V.m. ErwG 19; Art. 50 GPSR, Art. 44 NIS-2-RL, Art. 23 WKRL, Art. 47 CCD2 | `V` | `W1` | `B2` | Anhang nennt aufgehobene Rechtsakte (RL 2001/95/EG, 1999/44/EG, 2008/48/EG, (EU) 2016/1148), aufgefangen durch Umleitungsnormen der Nachfolgeakte |
-| [EU-BEF-405](#eu-bef-405) | Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`) | Art. 2 Nr. 24 und Art. 11 Abs. 3 IFReg; Art. 114 UAbs. 1 und 2 sowie Anhang II PSD2 | `V` | `W1` | `B2` | PSD1-Altverweise in der IFReg werden seit 13. Januar 2018 gesetzlich auf die PSD2 umgeleitet |
-| [EU-BEF-406](#eu-bef-406) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32016R0679`, `32024L1760`) | Art. 27 Abs. 5 Satz 2 i. V. m. Art. 4 Nr. 1 DSGVO und ErwG 76 der Erstfassung | `V` | `W1` | `B2` | Der deutsche DSGVO-Verweis in Art. 27 Abs. 5 nennt Absatz 1 statt Nummer 1 |
-| [EU-BEF-407](#eu-bef-407) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`) | Art. 2 Abs. 5 Satz 1 i. V. m. Satz 2 und Art. 2 Abs. 1–2 | `S` | `W1` | `B2` | Art. 2 Abs. 5 verbindet die alternativen Richtlinientatbestände im deutschen Satz 1 mit und |
-| [EU-BEF-408](#eu-bef-408) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`) | Art. 27 Abs. 5 Satz 1 und ErwG 76 Satz 7 der Erstfassung | `K` | `W1` | `B1` | Art. 27 verlangt fünf Jahre Veröffentlichung von Sanktionsbeschlüssen, ErwG 76 nennt drei Jahre |
-| [EU-BEF-409](#eu-bef-409) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 8 Abs. 2 Buchst. a i. V. m. Art. 4 Nr. 6 Buchst. a und ErwG 39 RL (EU) 2026/470 | `S` | `W1` | `B2` | Im deutschen Art. 8 Abs. 2 Buchst. a fehlt das Bezugswort Informationen |
-| [EU-BEF-410](#eu-bef-410) | Maschinen-VO (`02023R1230-20260727`) | Art. 46 Abs. 2 Buchst. c und d i.V.m. Art. 11 Abs. 5–6 und Art. 16 Abs. 2 Buchst. c | `V` | `W1` | `B2` | Art. 46 Abs. 2 Buchst. c verweist auf Identifikations- statt Kontaktangaben (Art. 11 Abs. 5 statt 6) — durch Auffangtatbestand Buchst. d aufgefangen |
-| [EU-BEF-411](#eu-bef-411) | MiCA (`02023R1114-20240109`) | Art. 43 Abs. 4, Art. 49 Abs. 5, Art. 59 Abs. 1 Buchst. b, Art. 61 Abs. 1 UAbs. 1, Art. 70 Abs. 2, Art. 111 Abs. 5 Buchst. h | `S` | `W1` | `B2` | Nur-deutsche Verweis- und Übersetzungsfehler (u. a. „Absatz 22“, „Marktteilnehmer“), von Berichtigung R(04) nicht erfasst |
-| [EU-BEF-412](#eu-bef-412) | MiCA (`02023R1114-20240109`) | Art. 143 Abs. 2 Buchst. a i.V.m. Art. 149 Abs. 2 | `G` | `W1` | `B1` | Eintägige Stichtagslücke am 30. 12. 2024 für Marketingmitteilungen zu Alt-Token (DE/EN/FR „nach dem“/„after“/„après“) |
-| [EU-BEF-413](#eu-bef-413) | MiCA (`02023R1114-20240109`) & DORA (`02022R2554-20221227`) | Art. 34 Abs. 10–11, Art. 68 Abs. 7 und Art. 149 Abs. 2–3 MiCA vs. Art. 2 Abs. 1 Buchst. f und Art. 64 DORA | `K` | `W1` | `B1` | Erledigter Verweisungsvorlauf auf DORA vor dem 17. 1. 2025 (ART-Emittenten ab 30. 6. 2024, CASP ab 30. 12. 2024) |
-| [EU-BEF-414](#eu-bef-414) | NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | Art. 10 Abs. 9 und Art. 27 Abs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler in Art. 27 Abs. 1 („Artikel 4“) und Art. 10 Abs. 9 („Absatz 12 Absatz 1“) |
-| [EU-BEF-415](#eu-bef-415) | NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | Art. 33 Abs. 4 Einleitungssatz | `S` | `W1` | `B2` | Berichtigung R(04) zu Art. 33 Abs. 4 („wesentliche“ → „wichtige Einrichtungen“) |
-| [EU-BEF-416](#eu-bef-416) | NZIA (`02024R1735-20250817`) | Art. 3 Nr. 11 | `S` | `W1` | `B2` | Deutscher Übersetzungsfehler in Art. 3 Nr. 11 (»Richtlinie (EU) 2024/1252« statt Verordnung/Regulation/règlement) |
-| [EU-BEF-417](#eu-bef-417) | NZIA (`02024R1735-20250817`) | Art. 14 Abs. 3 | `S` | `W1` | `B2` | Deutscher Verweisfehler in Art. 14 Abs. 3 (»in den Absätzen 38 und 39« statt Artikel 38 und 39 nach EN/FR) |
-| [EU-BEF-418](#eu-bef-418) | NZIA (`02024R1735-20250817`) | Art. 46 Abs. 7 | `S` | `W1` | `B2` | Deutsche Phantomklausel »zur Änderung des Anhangs X« in Art. 46 Abs. 7 ohne Gegenstück in EN/FR und ohne nummerierten Anhang |
-| [EU-BEF-419](#eu-bef-419) | NZIA (`02024R1735-20250817`) & DelVO (`32025R1477`) | Art. 9 Abs. 9 und Art. 23 Abs. 1 NZIA; Art. 1 Nr. 2–3 DelVO (EU) 2025/1477 | `S` | `W1` | `B2` | Mehrfache deutsche Bezeichnung der NZIA als »Richtlinie« statt Verordnung in Art. 9 Abs. 9, Art. 23 Abs. 1 und DelVO (EU) 2025/1477 Art. 1 Nr. 2–3 |
-| [EU-BEF-420](#eu-bef-420) | NZIA (`02024R1735-20250817`) & DVO (`32026R0718`) | Art. 25 Abs. 1, 5 und Art. 49 Abs. 3 NZIA; Art. 2–3 und ErwG 16 DVO (EU) 2026/718 | `K` | `W1` | `B1` | Abgelaufenes zweijähriges Vergabe-Übergangsfenster (Art. 49 Abs. 3) zum Geltungsbeginn der DVO (EU) 2026/718 am 30. Juni 2026 |
-| [EU-BEF-421](#eu-bef-421) | NZIA (`02024R1735-20250817`, `32024R1735`) | Art. 14 Abs. 4, 5 und 6 | `S` | `W1` | `B2` | Französischer Verweisfehler in Art. 14 Abs. 6 (»paragraphe 4« statt Absatz 5 / paragraph 5 in DE und EN) |
-| [EU-BEF-422](#eu-bef-422) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 2 Einl., Art. 3 Abs. 4 und Art. 4 Abs. 3 | `V` | `W1` | `B2` | Gesetzlich umgeleitete Richtlinienverweise zu Begriffsbestimmungen und Datenschutz |
-| [EU-BEF-423](#eu-bef-423) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 4 UAbs. 1 und Art. 5 Abs. 1 UAbs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler bei Rechtsbehelfen und Netzneutralitätsaufsicht |
-| [EU-BEF-424](#eu-bef-424) | Offenes Internet / TSM (`02015R2120-20240515`, `32015R2120`) | Art. 3 Abs. 3 UAbs. 3 Buchst. c i.V.m. ErwG 15 | `S` | `W1` | `B2` | Unterschiedliche Konjunktionen beim Verkehrsmanagement gegen Überlastung |
-| [EU-BEF-425](#eu-bef-425) | Open-Data-RL (`32019L1024`) | Art. 1 Abs. 2 Buchst. e i. V. m. Buchst. d Ziff. i und Buchst. f | `V` | `W1` | `B2` | Altverweis auf die Vertraulichkeitsdefinition der aufgehobenen Richtlinie 2008/114/EG |
-| [EU-BEF-426](#eu-bef-426) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 6 Satz 2 DVO | `K` | `W1` | `B2` | Deutsche Redaktionsklammer beim Geltungsbeginn der HVD-DVO |
-| [EU-BEF-427](#eu-bef-427) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 1 Buchst. c | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet |
-| [EU-BEF-428](#eu-bef-428) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 21 UAbs. 2 i.V.m. Anhang | `V` | `W1` | `B2` | Verweis auf nicht existierenden „Artikel 2 Absatz 5“ in der Anhangs-Entsprechungstabelle |
-| [EU-BEF-429](#eu-bef-429) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Produkthaftungs-RL (`02024L2853-20241118`) | Art. 43 Abs. 2 GPSR i.V.m. Art. 21 RL (EU) 2024/2853 | `V` | `W1` | `B1` | Veralteter Verweis auf RL 85/374/EWG in Art. 43 Abs. 2 GPSR — ab 9. 12. 2026 durch Art. 21 RL (EU) 2024/2853 umgeleitet |
-| [EU-BEF-430](#eu-bef-430) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) | Art. 9 Abs. 6, 11; Art. 11 Abs. 3; Art. 16 Abs. 3; Art. 19 Buchst. a–b; Art. 22 Abs. 9 | `S` | `W1` | `B2` | Verbindliche Amtsblatt-Berichtigung L 2023/90192 ersetzt „E-Mail-Adresse“ zehnmal durch „elekronische Adresse“ |
-| [EU-BEF-431](#eu-bef-431) | PSD2 (`02015L2366-20250117`) | Art. 4 Nr. 41–42; Art. 18 Abs. 6; Art. 38 Abs. 3; Art. 61 Abs. 4; Art. 65 Abs. 3; Art. 94 Abs. 1 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 95/46/EG, VO 45/2001, RL 2008/48/EG (inkl. Art. 18 Abs. 6) und RL 2002/21/EG — gesetzlich umgeleitet |
-| [EU-BEF-432](#eu-bef-432) | PSD2 (`02015L2366-20250117`) | Art. 62 Abs. 4; Art. 65 Abs. 6; Art. 67 Abs. 3 Buchst. a; Art. 89 Abs. 2; Art. 103 Abs. 1; Art. 108 Buchst. d; Art. 112 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in Art. 67 Abs. 3, Art. 89 Abs. 2, Art. 108 Buchst. d sowie vier Tippfehler (ABl. L 337, unverändert konsolidiert) |
-| [EU-BEF-433](#eu-bef-433) | PSD2 (`02015L2366-20250117`) | Art. 107 Abs. 1 i.V.m. Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 | `K` | `W1` | `B1` | Redaktionelle Auslassung von Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 in der Vorbehaltsliste des Art. 107 Abs. 1 — durch Richtlinientext selbst aufgefangen |
-| [EU-BEF-434](#eu-bef-434) | R2R-RL (`32024L1799`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 21 und Art. 22 Abs. 1 UAbs. 3 vs. ErwG 44 RL (EU) 2024/1799 | `K` | `W1` | `B1` | Eintägige Stichtagskollision am 31. Juli 2026 zwischen Art. 21/Art. 22 („ab dem 31. Juli 2026“) und ErwG 44 („nach dem 31. Juli 2026“) |
-| [EU-BEF-435](#eu-bef-435) | Roaming-VO (`32022R0612`) | Art. 8 Abs. 1 UAbs. 1 Buchst. a i.V.m. Art. 9 Abs. 1–2 | `V` | `W1` | `B1` | Aufschlagsdeckel für abgehende Anrufe verweist auf Art. 9 Abs. 2 (Berechnungszeitraum) statt auf Art. 9 Abs. 1 (Obergrenze) |
-| [EU-BEF-436](#eu-bef-436) | Rom-I-VO (`02008R0593-20080724`) | Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet |
-| [EU-BEF-437](#eu-bef-437) | Rom-I-VO (`02008R0593-20080724`, `32008R0593`) | Art. 28 i.V.m. Art. 29 UAbs. 2 | `S` | `W1` | `B1` | Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben |
-| [EU-BEF-438](#eu-bef-438) | SEPA-VO (`02012R0260-20240408`) & PSD2 (`02015L2366-20250117`) | Art. 5c Abs. 8 UAbs. 1–2 und Abs. 9 SEPA-VO vs. Art. 88 Abs. 1, 2 und 5 PSD2 | `K` | `W1` | `B1` | VoP-Erstattungspflicht nach Art. 5c Abs. 8 SEPA-VO verdrängt die Haftungsfreistellung nach Art. 88 Abs. 2 und 5 PSD2 für Euro-Überweisungen ab 9. 10. 2025 |
-| [EU-BEF-439](#eu-bef-439) | SEPA-VO (`02012R0260-20240408`) i.V.m. PSD2 (`02015L2366-20250117`) und DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 2 Buchst. e, Art. 2 Nr. 8, Art. 5 Abs. 2–3 und Art. 10 Abs. 4 SEPA-VO i.V.m. Art. 114 PSD2 und Art. 94 Abs. 2 DSGVO | `V` | `W1` | `B2` | Veraltete Verweise der SEPA-VO auf RL 2007/64/EG, RL 2006/48/EG und RL 95/46/EG — gesetzlich umgeleitet |
-| [EU-BEF-440](#eu-bef-440) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 2 Nr. 7, Art. 5a Abs. 1 UAbs. 2 und Abs. 3 UAbs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler in Art. 2 Nr. 7 und Art. 5a Abs. 1, 3 („Zahlungvorgängen“, „erreichbar sind,“, „dem welchem Kalendertag“) — von der Berichtigung R(03) nicht erfasst |
-| [EU-BEF-441](#eu-bef-441) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 5d Abs. 2 UAbs. 1 und Abs. 3 i.V.m. ErwG 25 VO (EU) 2024/886 | `S` | `W1` | `B1` | Berichtigung R(03) zu Art. 5d Abs. 2 UAbs. 1: DE-Erstfassung „müssen … nicht … überprüfen“ (Pflichtbefreiung) vs. berichtigtes Verbot transaktionsbasierter Sanktionsprüfung |
-| [EU-BEF-442](#eu-bef-442) | UGP-RL (`02005L0029-20260927`), Verbraucherrechte-RL (`02011L0083-20260927`), Warenkauf-RL (`02019L0771-20260731`), Pauschalreise-RL (`32015L2302`) & DSGVO (`02016R0679-20160504`) | UGP Art. 3 Abs. 9, Art. 6 Abs. 1 Buchst. g, Anhang I Nr. 26, 29, Anhang II; VRRL Art. 31; WKRL Art. 23; PRRL Art. 29; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise der UGP-RL (2002/65, 1999/44, 97/7, 90/314, 95/46) — gesetzlich umgeleitet |
-| [EU-BEF-443](#eu-bef-443) | Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`) | RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen |
-| [EU-BEF-444](#eu-bef-444) | Verbandsklagen-RL (`02020L1828-20260802`) | Anhang I Nr. (1), (5), (11), (18), (19), (42), (44) | `V` | `W1` | `B2` | Statische Altverweise in Anhang I auf aufgehobene Rechtsakte (Nr. 1, 5, 11, 18, 19, 42, 44 u. a.) — umgeleitet bzw. erledigt |
-| [EU-BEF-445](#eu-bef-445) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 2 Abs. 2 | `S` | `W1` | `B2` | Deutscher Verweisungs- und Textfehler in Art. 2 Abs. 2 („gemäß Artikel 1“ statt „Absatz 1“ / „in Anhang I in Bezug genommenen“) |
-| [EU-BEF-446](#eu-bef-446) | Verbandsklagen-RL (`02020L1828-20260802`) i.V.m. DSA (`32022R2065`), Data Act (`02023R2854-20231222`), AI Act (`02024R1689-20260727`), Recht auf Reparatur (`32024L1799`) & CRA (`02024R2847-20241120`) | Anhang I Nr. (67)–(72); DSA Art. 90; Data Act Art. 48; AI Act Art. 110; RL (EU) 2024/1799 Art. 17; CRA Art. 67 | `K` | `W1` | `B2` | Dreifache Änderungsbefehls-Kollision („Nummer (68)“ in DSA, Data Act, AI Act & „(69)“ in R2R/CRA) in Anhang I |
-| [EU-BEF-447](#eu-bef-447) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Pauschalreise-RL (`32015L2302`), ODR-Aufhebungs-VO (`32024R3228`), ADR-Modernisierungs-RL (`32025L2647`) | Art. 5 Abs. 2 Buchst. e RL 2013/11/EU a. F.; Art. 7 Abs. 2 Buchst. g RL (EU) 2015/2302; Art. 1–2 VO (EU) 2024/3228; Art. 1 Nr. 4 Buchst. b, Art. 2 und Art. 5 Abs. 1 RL (EU) 2025/2647 | `V` | `W1` | `B2` | Gegenstandslose ODR-Verweise in ADR- und Pauschalreise-Richtlinie bis 19. 9. 2028 |
-| [EU-BEF-448](#eu-bef-448) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), DSGVO (`02016R0679-20160504`) | Art. 5 Abs. 2 Buchst. f und Art. 17 Abs. 3 RL 2013/11/EU a. F. i.V.m. Art. 94 Abs. 1–2 DSGVO | `V` | `W1` | `B2` | Zwei umgeleitete Altverweise auf die Datenschutzrichtlinie 95/46/EG |
-| [EU-BEF-449](#eu-bef-449) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 10 Abs. 5 Buchst. d i.V.m. Anhang I | `V` | `W1` | `B2` | Unberichtigt gebliebener „Buchstabe b“-Verweis in Anhang I trotz Berichtigung ABl. L 90798/2026 in Art. 10 Abs. 5 Buchst. d |
-| [EU-BEF-450](#eu-bef-450) | Verbraucherkredit-RL (`02023L2225-20231030`) & Verbraucherrechte-RL (`02011L0083-20260927`) | CCD2 Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 i.V.m. VRRL Art. 16b Abs. 6 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 2002/65/EG in Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 — gesetzlich umgeleitet |
-| [EU-BEF-451](#eu-bef-451) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a, Abs. 3 und Art. 16b Abs. 7 Buchst. b | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“) |
-| [EU-BEF-452](#eu-bef-452) | Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`) | VRRL Art. 15 Abs. 1 i.V.m. CCD2 Art. 47 UAbs. 2, 4 und Anhang IV | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet |
-| [EU-BEF-453](#eu-bef-453) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `02011L0083-20260927`) | Anhang II Teil B Abschnitt 14 Nr. 2 | `V` | `W1` | `B1` | ESIS-Sprachangabe — falsch bezifferter Verweis auf die Fernabsatzrichtlinie |
-| [EU-BEF-454](#eu-bef-454) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `02011L0083-20260927`, `32016R0679`, `32023L2225`) | Art. 3 Abs. 3 Buchst. a, Art. 14 Abs. 7 und Art. 18 Abs. 5 Buchst. b | `V` | `W1` | `B1` | Gesetzlich umgeleitete MCD-Verweise auf Kreditinformation, Fernabsatz und Datenschutz |
-| [EU-BEF-455](#eu-bef-455) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 9, Art. 28 Abs. 1 UAbs. 2 Buchst. a und ErwG 17 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in ErwG 17, Art. 9 und Art. 28 Abs. 1 UAbs. 2 Buchst. a (unberichtigt; R(01)–R(03) ohne DEU) |
-| [EU-BEF-456](#eu-bef-456) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 16 Abs. 2 UAbs. 2 i.V.m. ErwG 37 | `S` | `W1` | `B2` | Echtes-Interesse-Vorbehalt: DE Grundrechte vs. EN/FR/IT/NL/ES Grundfreiheiten der Verträge als Schranke |
-| [EU-BEF-457](#eu-bef-457) | Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`) | Art. 19 Abs. 1 vs. Abs. 3–4; Art. 55 Abs. 3 PSD2 | `K` | `W1` | `B2` | PSD-Unterstellung der Basiskonto-Rahmenverträge nennt Abs. 3 (nationale Missbrauchskündigung) nicht als Ausnahme, obwohl Abs. 4 ihn einbezieht |
-| [EU-BEF-458](#eu-bef-458) | Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. PSD2 (`02015L2366-20250117`), Verbraucherkredit-RL (`02023L2225-20231030`) & DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 7; Art. 2 Nr. 4, 6, 7, 9; Art. 4 Abs. 1; Art. 5 Abs. 1; Art. 10 Abs. 4 Buchst. e und Abs. 6; Art. 11 Abs. 2; Art. 12 Abs. 3; Art. 16 Abs. 4, 7, 8; Art. 17 Abs. 8; Art. 19 Abs. 1; ErwG 52 | `V` | `W1` | `B1` | Veraltete Verweise auf RL 2007/64/EG (11 Stellen), RL 2005/60/EG, RL 2008/48/EG und RL 95/46/EG — gesetzlich umgeleitet |
-| EU-BEF-459 | Zwangsarbeits-VO (`32024R3015`) | Art. 14 Abs. 2 Buchst. b | `S` | `W1` | `B1` | Sprachfassungsabweichung bei der Priorisierung: deutsche Beschränkung auf Menge statt Menge oder Volumen |
-| EU-BEF-460 | Zwangsarbeits-VO (`32024R3015`) | Art. 27 Abs. 3 | `S` | `W1` | `B2` | Sprachfassungsabweichung in der Binnenverweisung des Art. 27 Abs. 3: Absatz 1 statt Absatz 2 |
-| EU-BEF-461 | Zwangsarbeits-VO (`32024R3015`) | Art. 37 Abs. 4 | `S` | `W1` | `B2` | Deutscher Redaktionsverweis auf Artikel 11 Ziffer i statt Buchstabe i in Art. 37 Abs. 4 |
-| [EU-BEF-462](#eu-bef-462) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) | Art. 69 Abs. 5 Satz 1 | `S` | `W1` | `B2` | Konsolidierte deutsche Fassung übernimmt die Berichtigung R(03) in Art. 69 Abs. 5 fehlerhaft (der Risikos statt des Risikos) |
-| [EU-BEF-463](#eu-bef-463) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Anhang III Buchst. g und k, Art. 27 Abs. 6–7, Art. 31 Abs. 3 Buchst. a–b und Art. 32 Abs. 1 ESPR; Art. 15–16 GPSR | `V` | `W1` | `B2` | Fehlverweise in Anhang III Buchst. g und k sowie Art. 31 Abs. 3, durch Auffangnormen neutralisiert |
-| [EU-BEF-464](#eu-bef-464) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 77 ESPR; Anhang I Nr. 27 RL (EU) 2020/1828 | `S` | `W1` | `B2` | Deutsche ELI-Angabe eli/agree statt eli/reg für die VO (EU) 2024/1781 in Art. 77 ESPR und Anhang I Nr. 27 der Verbandsklagen-RL |
+| [EU-BEF-067](#eu-bef-067) | CSRD (`02013L0034-20260318`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 19a, 29a und 40a RL 2013/34/EU; Art. 2 Abs. 1–2, Art. 4 Abs. 1–4, Art. 6 Abs. 1, Art. 8 Abs. 3–4 und Anhang Teil I.B (Ziff. vii und xii) & Teil II.A.1 (Ziff. iii) RL (EU) 2019/1937 | `L` | `W2` | `B1` | Bilanzrichtlinie fehlt im Anhang der Hinweisgeber-RL: sachliche Schutzlücke für reine Bilanz-RL-Verstöße gegenüber erfassten Emittenten- und Prüfungsverstößen |
+| [EU-BEF-068](#eu-bef-068) | CSRD (`02013L0034-20260318`), CRMA (`02024R1252-20240503`), Batterien-VO (`02023R1542-20260813`) & EUDR (`02023R1115-20260918`) | Art. 19a Abs. 1 und Abs. 3 UAbs. 5 Buchst. a RL 2013/34/EU; Art. 24 CRMA; Art. 48 Batterien-VO; Art. 3 EUDR | `K` | `W2` | `B1` | Sektorale Lieferkettenpflichten (CRMA, Batterien-VO, EUDR) bestehen nach Omnibus-I-CSRD-Entlastung ohne Wertschöpfungsketten-Schutzschirm fort |
+| [EU-BEF-069](#eu-bef-069) | CSRD (`02013L0034-20260318`, `02022L2464-20260318`, `32026L0470`) | Art. 1 Abs. 3, Art. 19 Abs. 1 UAbs. 4 und Art. 19a Abs. 1 RL 2013/34/EU; Art. 5 Abs. 2 UAbs. 1 Buchst. b Ziff. i und Art. 6 Abs. 1 Buchst. c RL (EU) 2022/2464 | `S` | `W2` | `B1` | Deutsche Sprachfassung nennt in fünf Omnibus-I-Stellen »während des vorangegangenen Geschäftsjahres« statt des laufenden Geschäftsjahres (EN/FR) |
+| [EU-BEF-070](#eu-bef-070) | CSRD (`02013L0034-20260318`, `32026L0470`) | Art. 29b Abs. 4 i. V. m. Art. 19a Abs. 3, Art. 29a Abs. 3, Art. 29ca Abs. 1 und Art. 34 Abs. 2a RL 2013/34/EU | `K` | `W2` | `B2` | Interne Bezugsjahr-Asymmetrie der Wertschöpfungsketten-Schutzgrenze (1 000 Beschäftigte): laufendes Jahr in Art. 29b Abs. 4 gegenüber Vorjahr in Art. 19a/29a/29ca/34 |
+| [EU-BEF-071](#eu-bef-071) | CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`) | Art. 3 Abs. 10 und 13, Art. 19a Abs. 1, Art. 29a Abs. 1 und Art. 40a Abs. 1 UAbs. 5 RL 2013/34/EU; Art. 2 Abs. 5 CSDDD | `K` | `W2` | `B1` | Wegfall der Zwei-Jahres-Kontinuitätsregel (Art. 3 Abs. 10) für EU-Unternehmen nach Omnibus I gegenüber fortbestehendem Puffer in Art. 40a und CSDDD |
+| [EU-BEF-072](#eu-bef-072) | CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`) | Art. 19a Abs. 2 Buchst. a Ziff. iii und Art. 29a Abs. 7a RL 2013/34/EU; Art. 2 Abs. 3 und Streichung des Art. 22 CSDDD | `K` | `W2` | `B1` | Omnibus-I-Asymmetrien zwischen CSRD und CSDDD bei doppelt erfassten Großunternehmen und Holdings (Klimaplan-Offenlegung und Holding-Haftung) |
+| [EU-BEF-073](#eu-bef-073) | CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`) | Art. 29a Abs. 7a RL 2013/34/EU; Art. 16 Abs. 1–2 und Art. 37 Abs. 1 CSDDD | `L` | `W2` | `B1` | Schnittstellenlücke zwischen Art. 16 Abs. 2 CSDDD und dem neuen CSRD-Holding-Wahlrecht (Art. 29a Abs. 7a) |
+| [EU-BEF-074](#eu-bef-074) | Data Act (`02023R2854-20231222`) | Art. 7 Abs. 1 UAbs. 2 i.V.m. UAbs. 1 | `U` | `W2` | `B1` | Mehrdeutiges „Das Gleiche gilt“ für mittlere Unternehmen (Verbund-/Unterauftrags-Rückausnahmen und Dienste-Ausschluss) |
+| [EU-BEF-075](#eu-bef-075) | Data Act (`02023R2854-20231222`) | Art. 29 Abs. 2 i.V.m. Art. 50 UAbs. 2 | `K` | `W2` | `B1` | 20-monatiger Normkonflikt beim Start der Cloud-Wechselentgelt-Deckelung (11. 1. 2024 vs. 12. 9. 2025) |
+| [EU-BEF-076](#eu-bef-076) | Data Act (`02023R2854-20231222`) | Art. 50 UAbs. 4–6 i.V.m. Art. 8 Abs. 1 | `G` | `W2` | `B1` | Gespaltener Geltungsbeginn für Kapitel III (Art. 5 vs. sonstiges Recht) und Altvertrags-Klippen in Kapitel IV |
+| [EU-BEF-077](#eu-bef-077) | Data Act (`02023R2854-20231222`, `32023R2854`) | Art. 13 Abs. 5 i.V.m. ErwG 62 | `S` | `W2` | `B1` | Amtssprachen-Divergenz bei der grauen Klauselliste DE („gilt als missbräuchlich“) vs. EN (`presumed to be unfair`) |
+| [EU-BEF-078](#eu-bef-078) | Data Act (`02023R2854-20231222`, `32023R2854`) & Geschäftsgeheimnis-RL (`32016L0943`) | Art. 4 Abs. 8 und Art. 5 Abs. 11 vs. Art. 4 Abs. 6 Satz 2 und Art. 5 Abs. 9 Satz 2 i.V.m. ErwG 31; RL (EU) 2016/943 Art. 2 Nr. 2 | `U` | `W2` | `B1` | Data-Act-Notbremse bei schwerem wirtschaftlichem Schaden nur für den Dateninhaber, der selbst Geschäftsgeheimnisinhaber ist |
+| [EU-BEF-079](#eu-bef-079) | DGA (`02022R0868-20220603`) | Art. 2 Nr. 11 Buchst. a i.V.m. Art. 15 | `U` | `W2` | `B1` | Unbestimmte Mehrwertschwelle („erheblich zu steigern“) und Geschäftsbeziehungs-Kriterium in Art. 2 Nr. 11 Buchst. a |
+| [EU-BEF-080](#eu-bef-080) | DGA (`02022R0868-20220603`) | Art. 4 Abs. 4 und 6 | `K` | `W2` | `B1` | Altverträge nach Art. 4 Abs. 2–3 über 12 Monate Laufzeit fallen aus Übergangsregelung Art. 4 Abs. 6 heraus |
+| [EU-BEF-081](#eu-bef-081) | DGA (`02022R0868-20220603`) | Art. 11 Abs. 4, 8 und 9 i.V.m. Art. 28 Abs. 1 | `L` | `W2` | `B1` | Keine Behördenfrist für das EU-Gütesiegel (Art. 11 Abs. 9 vs. Abs. 8) und enger Katalog des Art. 28 Abs. 1 |
+| [EU-BEF-082](#eu-bef-082) | DGA (`02022R0868-20220603`) | Art. 12 Buchst. a | `U` | `W2` | `B1` | Norm-Erwägungsgrund-Widerspruch zur Zweckbindung von Datenvermittlungsdiensten (Art. 12 Buchst. a vs. ErwG 33) |
+| [EU-BEF-083](#eu-bef-083) | DGA (`02022R0868-20220603`) | Art. 31 Abs. 4 | `S` | `W2` | `B1` | Sinnverkehrte deutsche Negation in Art. 31 Abs. 4 („nicht erfüllt“) vs. EN/FR („are met“ / „sont réunies“) |
+| [EU-BEF-084](#eu-bef-084) | DGA (`02022R0868-20220603`) | Art. 34 Abs. 1 i.V.m. Art. 4, 5, 6, 9 und 31 | `L` | `W2` | `B1` | Sanktionskatalog des Art. 34 Abs. 1 erfasst Kapitel-II-Pflichten öffentlicher Stellen (Art. 4–6, 9) nicht |
+| [EU-BEF-085](#eu-bef-085) | DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`) | DGA Art. 31 Abs. 3 und 5; Data Act Art. 32 Abs. 3 UAbs. 2–3, Abs. 5 | `K` | `W2` | `B1` | Asymmetrie bei Drittlandszugriffen zwischen DGA Art. 31 und Data Act Art. 32 (Konsultation, 1-Monats-Frist, Unterrichtung) |
+| [EU-BEF-086](#eu-bef-086) | DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`) | DGA Art. 31 Abs. 3; Data Act Art. 32 Abs. 3 | `S` | `W2` | `B2` | Sprachfassungsabweichung bei Drittlandszugriffen: DE verlangt sichere Kollision, EN/FR bereits ein Kollisionsrisiko |
+| [EU-BEF-087](#eu-bef-087) | Digitale-Inhalte-RL (`02019L0770-20190522`) | Art. 19 Abs. 2 i.V.m. Art. 14 Abs. 6 Satz 2 | `U` | `W2` | `B1` | Fehlende ausdrückliche Beweislastregelung für die „nur geringfügige“ Beeinträchtigung bei einseitigen Vertragsänderungen (Art. 19 Abs. 2) |
+| [EU-BEF-088](#eu-bef-088) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) | Art. 3 Abs. 1 UAbs. 2 vs. Art. 3 Abs. 5 Buchst. f i.V.m. ErwG 32 | `U` | `W2` | `B1` | Gespaltene „ausschließlich“-Ausnahme für personenbezogene Daten zwischen allgemeiner Dienstleistung (Art. 3 Abs. 1 UAbs. 2) und FOSS (Art. 3 Abs. 5 Buchst. f) |
+| [EU-BEF-089](#eu-bef-089) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) | Art. 14 Abs. 4–6 i.V.m. ErwG 67 | `G` | `W2` | `B1` | 1-Cent-Schwellenklippe zwischen reiner Datenhingabe (Beendigung auch bei geringfügiger Vertragswidrigkeit) und Hybridverträgen |
+| [EU-BEF-090](#eu-bef-090) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Verbraucherrechte-RL (`32011L0083`) | Art. 2 Nr. 6 i.V.m. ErwG 17 (DIRL) vs. Art. 2 Nr. 1 i.V.m. ErwG 17 (VRRL) | `U` | `W2` | `B1` | Dual-Use-Verbraucheröffnung in DIRL ErwG 17 („freistehen“) vs. VRRL ErwG 17 („sollte … betrachtet werden“) |
+| [EU-BEF-091](#eu-bef-091) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 8 Abs. 2, 5 i.V.m. Art. 22 Abs. 1 (DIRL); Art. 7 Abs. 3, 5 i.V.m. Art. 21 Abs. 1 (WKRL) | `L` | `W2` | `B1` | Merkmalsbezogenes Opt-out von objektiven Sicherheits- und Funktionsaktualisierungen in DIRL (Art. 8 Abs. 5) und WKRL (Art. 7 Abs. 5) |
+| [EU-BEF-092](#eu-bef-092) | Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 12 Abs. 2 i.V.m. Art. 11 Abs. 2, Art. 8 Abs. 2 Buchst. b und ErwG 59 (DIRL); Art. 10 Abs. 1, Art. 11 Abs. 1–2 (WKRL) | `U` | `W2` | `B1` | Offene Beweislastverteilung bei unterlassener Aktualisierung nach einmaliger Bereitstellung (DIRL Art. 12 Abs. 2 vs. Art. 11 Abs. 2; parallel WKRL Art. 11) |
+| [EU-BEF-093](#eu-bef-093) | DMA (`32022R1925`) | Art. 2 Nr. 2 Buchst. j i.V.m. Art. 3 Abs. 1–2, 8 und Art. 19 | `L` | `W2` | `B1` | Reine AdTech-/Online-Werbedienste sind mangels Kopplungsdienst nicht als Torwächter benennbar |
+| [EU-BEF-094](#eu-bef-094) | DMA (`32022R1925`) | Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 17 | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit bei der 3-Mitgliedstaaten-Schwelle in Art. 3 Abs. 2 Buchst. a |
+| [EU-BEF-095](#eu-bef-095) | DMA (`32022R1925`) | Art. 7 Abs. 2 Buchst. a i.V.m. Art. 3 Abs. 10 und Art. 7 Abs. 4 | `U` | `W2` | `B1` | Unklarer Fälligkeitsbeginn der Messenger-Interoperabilität (sofort vs. nach 6-Monats-Frist) |
+| [EU-BEF-096](#eu-bef-096) | DMA (`32022R1925`) | Art. 18 Abs. 3 i.V.m. ErwG 75 | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit bei Zählung von 3 Nichteinhaltungsbeschlüssen über Dienste hinweg |
+| [EU-BEF-097](#eu-bef-097) | DORA (`02022R2554-20221227`) | Art. 50 Abs. 3–4 i.V.m. Art. 52 Abs. 1 und Art. 35 Abs. 8 | `U` | `W2` | `B2` | Kein harmonisierter EU-Bußgelddeckel für Finanzunternehmen in Art. 50 Abs. 3–4 (im Gegensatz zu Art. 35 Abs. 8) |
+| [EU-BEF-098](#eu-bef-098) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 2 Abs. 3 Buchst. c i.V.m. ErwG 39 | `S` | `W2` | `B1` | Sprachfassungsdivergenz bei kleiner EbAV-Ausnahme (DE „weniger als 15“ vs. EN/FR/ErwG 39 „nicht mehr als 15“) |
+| [EU-BEF-099](#eu-bef-099) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 35 Abs. 6–8 i.V.m. Art. 35 Abs. 1 Buchst. d und Art. 42 Abs. 2, 6 | `L` | `W2` | `B1` | CTPP-Zwangsgelder deckeln rechnerisch bei ≤ 0,504 % Jahresumsatz und erfassen keine inhaltlichen Empfehlungen (Buchst. d) |
+| [EU-BEF-100](#eu-bef-100) | DSA (`32022R2065`) | Art. 15 Abs. 2, Art. 19 Abs. 1 UAbs. 2, Art. 24 Abs. 2 und Art. 29 Abs. 1 UAbs. 2 | `K` | `W2` | `B1` | KMU-Asymmetrien bei fehlender 12-Monats-Frist (Art. 15 Abs. 2) und kleinen Suchmaschinen (Art. 24 Abs. 2) |
+| [EU-BEF-101](#eu-bef-101) | DSA (`32022R2065`) | Art. 33 Abs. 1, 4, 5 und 6 UAbs. 2 | `G` | `W2` | `B1` | Konstitutive VLOP-/VLOSE-Benennung mit 4-Monats-Verzug und Textspannung bei Schwellenabfall |
+| [EU-BEF-102](#eu-bef-102) | DSA (`32022R2065`) | Art. 76 Abs. 1 im Vergleich zu Art. 52 Abs. 4 | `U` | `W2` | `B1` | Doppeldeutige Zwangsgeld-Obergrenze in Art. 76 Abs. 1 (Tages- vs. Jahresumsatz pro Tag) |
+| [EU-BEF-103](#eu-bef-103) | DSGVO (`02016R0679-20160504`) | Art. 83 Abs. 3 i.V.m. Abs. 4–6 | `U` | `W2` | `B1` | Mehrdeutiges Konkurrenz-Deckelungsprinzip (Gesamtrahmen vs. konkrete Einzelbuße) in Art. 83 Abs. 3 |
+| [EU-BEF-104](#eu-bef-104) | DSM-Urheberrechts-RL (`02019L0790-20190517`) | Art. 3 Abs. 1 vs. Art. 4 Abs. 1, 3 und 4 i.V.m. Art. 6 und Art. 7 Abs. 1 | `K` | `W2` | `B1` | Computerprogramme fehlen im opt-out-festen Forschungs-TDM (Art. 3 Abs. 1), nicht aber im allgemeinen TDM (Art. 4 Abs. 1) |
+| [EU-BEF-105](#eu-bef-105) | DSM-Urheberrechts-RL (`02019L0790-20190517`) | Art. 23 Abs. 2 i.V.m. Art. 18–22 | `L` | `W2` | `B1` | Vollausschluss der Urheber von Computerprogrammen von den unionsrechtlichen Mindestrechten der Art. 18–22 |
+| [EU-BEF-106](#eu-bef-106) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 4 Abs. 3 i.V.m. ErwG 18 | `S` | `W2` | `B1` | ErwG 18 ohne „nur“ in DE und LT: Online-TDM-Vorbehalt in 22 von 24 Fassungen nur maschinenlesbar angemessen |
+| [EU-BEF-107](#eu-bef-107) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 17 Abs. 6 UAbs. 1 und Art. 30 Abs. 1 UAbs. 2 i.V.m. ErwG 66 | `S` | `W2` | `B1` | 10-Mio.-EUR-Schwelle für neue OCSSP: DE/PL „nicht übersteigt“ (≤) vs. 21 Fassungen und DE-ErwG 66 strikt (<) |
+| [EU-BEF-108](#eu-bef-108) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) & Rom-I-VO (`02008R0593-20080724`) | Art. 23 Abs. 1 i.V.m. Art. 18, Art. 22 Abs. 5 und ErwG 81; Art. 3 Abs. 4 Rom-I-VO | `K` | `W2` | `B1` | Unabdingbarkeit nur für Art. 19–21: Art. 22 ohne nationale Option abdingbar, Art. 18 gegenüber Drittstaatsrechtswahl offen |
+| [EU-BEF-109](#eu-bef-109) | E-Commerce-RL (`02000L0031-20240217`) | Art. 3 Abs. 4 Buchst. a Ziff. ii | `U` | `W2` | `B1` | Transparenzrisiko zwischen Normtext und EuGH-Sperre gegen generell-abstrakte Plattformgesetze (C-376/22 u. a.) |
+| [EU-BEF-110](#eu-bef-110) | E-Commerce-RL (`02000L0031-20240217`) | Art. 5 Abs. 1 Buchst. c | `U` | `W2` | `B1` | Unbestimmte Mehrzahl „Angaben“ und fehlende Telefonpflicht vs. EuGH C-298/07 (zweiter schneller Weg + analoger Rückfallweg) |
+| [EU-BEF-111](#eu-bef-111) | E-Commerce-RL (`02000L0031-20240217`, `32000L0031`) | Art. 10 Abs. 1–4 i.V.m. Art. 11 Abs. 1–3 und ErwG 39 | `L` | `W2` | `B1` | Reine E-Mail-Ausnahme entzieht auch Verbrauchern vorvertragliche Pflichten, Eingangsbestätigung und Korrekturmittel |
+| [EU-BEF-112](#eu-bef-112) | E-Commerce-RL (`32000L0031`) i.V.m. DSA (`32022R2065`) | Art. 14 (gestrichen) i.V.m. Art. 6 Abs. 3, Art. 89 Abs. 1–2 und Art. 93 Abs. 2 DSA | `K` | `W2` | `B1` | Stichtags-Haftungsumschlag vom 16./17. 2. 2024 zwischen Art. 14 alt und Anscheinshaftung nach Art. 6 Abs. 3 DSA |
+| [EU-BEF-113](#eu-bef-113) | eIDAS-VO (`02014R0910-20241018`) & NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | eIDAS Art. 24 Abs. 2 Buchst. fb vs. Art. 19a Abs. 1 Buchst. b; NIS-2 Art. 23 Abs. 4 UAbs. 2, Art. 42 | `K` | `W2` | `B1` | Gespaltene 24h-Meldeuhr (Vorfall vs. Kenntnis) zwischen QTSP, nichtqualifizierten Anbietern und NIS-2 |
+| [EU-BEF-114](#eu-bef-114) | Entgelttransparenz-RL (`32023L0970`) | Art. 2 Abs. 3 i.V.m. Art. 5, Art. 14, Art. 16 Abs. 1, Art. 18 Abs. 1–2, Art. 23 und ErwG 19 | `U` | `W2` | `B1` | Stellenbewerber: Art. 2 Abs. 3 erstreckt die Richtlinie für Art. 5, der Rechtsschutz nach Kapitel III nennt aber nur Arbeitnehmer |
+| [EU-BEF-115](#eu-bef-115) | Entgelttransparenz-RL (`32023L0970`) | Art. 5 Abs. 2 i.V.m. Art. 6 und ErwG 33, 35 | `S` | `W2` | `B1` | Frageverbot nach Art. 5 Abs. 2: deutsches Entgeltentwicklung statt pay history / historique de rémunération erfasst das aktuelle Gehalt nicht eindeutig |
+| [EU-BEF-116](#eu-bef-116) | Entgelttransparenz-RL (`32023L0970`) | Art. 10 Abs. 1 Buchst. a–c und Art. 24 Abs. 2 i.V.m. Art. 3 Abs. 1 Buchst. c und Art. 35 Abs. 2 | `K` | `W2` | `B1` | 5-%-Kante: gemeinsame Entgeltbewertung ab genau 5 % (Art. 10 Abs. 1), Vergabeausschluss erst über 5 % (Art. 24 Abs. 2) |
+| [EU-BEF-117](#eu-bef-117) | Entgelttransparenz-RL (`32023L0970`) | Art. 21 Abs. 1–3 i.V.m. ErwG 53 | `L` | `W2` | `B1` | Mindestverjährung von drei Jahren gilt nicht für Vorschriften über das Erlöschen von Entgeltgleichheitsansprüchen (Art. 21 Abs. 3) |
+| [EU-BEF-118](#eu-bef-118) | Entgelttransparenz-RL (`32023L0970`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 18 Abs. 1 und 3, Art. 24 Abs. 1 und Art. 25 RL (EU) 2023/970; Art. 2 Abs. 1 Buchst. a Ziff. i und Abs. 2, Art. 21 Abs. 5 und Anhang Teil I.A RL (EU) 2019/1937 | `K` | `W2` | `B1` | Repressalienschutz bei Entgeltgleichheitsbeschwerden ohne Kausalitätsvermutung (Art. 25) gegenüber der Vermutung des Art. 21 Abs. 5 Hinweisgeber-RL |
+| EU-BEF-119 | Entwaldungs-VO / EUDR (`02023R1115-20260918`) | Art. 2 Nr. 24 und 37, Art. 4 Abs. 5 S. 2, Art. 5 Abs. 5 S. 2 und Abs. 6 S. 1 sowie Art. 14 Abs. 1 | `K` | `W2` | `B1` | Nachträgliche Ausfuhrmeldung für Drittlandsware ohne Behördenadressaten im EUDR-Wortlaut |
+| EU-BEF-120 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `02019L1937-20241230`, `32019L1937`, `32024L1203`) | Art. 31 Abs. 4, Art. 37 Abs. 1 EUDR; Art. 2–6, Anhang Teil I.E.1 und I.E.6 Ziff. vi, ErwG 19 und 32 RL (EU) 2019/1937; Art. 3 Abs. 2 Buchst. p, Art. 4 Abs. 1–2 und Art. 26 RL (EU) 2024/1203 | `K` | `W2` | `B1` | EUTR-Nachfolge im Hinweisgeber-Anhang ohne Umleitungsnorm mit eigenständigem Umweltstraftaten-Weg |
+| EU-BEF-121 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32023R1115`, `32024R3234`, `32025R2650`) | Art. 1 Abs. 2, Art. 3 und Art. 37 Abs. 2–3 | `G` | `W2` | `B1` | Altholz am 31. Dezember 2029 zwischen inklusivem Wortlaut und exklusiver Kommissionstabelle |
+| EU-BEF-122 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R1093`) | Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093; Art. 13, Art. 16 Abs. 8 und 10, Art. 29 EUDR | `S` | `W2` | `B1` | Zentralafrikanische Republik fehlt im französischen Anhang der Länder-Benchmarking-DVO |
+| EU-BEF-123 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`) | Art. 2 Nr. 15b i. V. m. Art. 4–5 | `S` | `W2` | `B1` | Deutsche Fassung lässt Vollabdeckung der Vorprodukte beim nachgelagerten Marktteilnehmer nur implizit erkennen |
+| EU-BEF-124 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`) | Art. 38 Abs. 2–3 i. V. m. Art. 2 Nr. 15, 15b und 17, Art. 5 Abs. 2–3 | `K` | `W2` | `B1` | Späterer Geltungsbeginn für kleine Marktteilnehmer erzeugt Abgrenzungsbedarf für nachgelagerte Übergangsware |
+| [EU-BEF-125](#eu-bef-125) | ePrivacy-RL (`02002L0058-20091219`) | Art. 1 Abs. 3 vs. Art. 15 Abs. 1 | `U` | `W2` | `B1` | Kategorischer Staatssicherheits-Ausschluss in Art. 1 Abs. 3 vs. EuGH-Einbeziehung anbieterbezogener Pflichten (Privacy International) |
+| [EU-BEF-126](#eu-bef-126) | ePrivacy-RL (`02002L0058-20091219`) | Art. 2 Einl. und Art. 3 | `G` | `W2` | `B1` | Stichtagsgebundene Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste über die EECC-Verweisumleitung zum 21. 12. 2020 ohne Textänderung |
+| [EU-BEF-127](#eu-bef-127) | ePrivacy-RL (`02002L0058-20091219`) | Art. 13 Abs. 3 und 5 i.V.m. Abs. 1 | `U` | `W2` | `B1` | Kein unionsweites Opt-in für juristische Personen (Art. 13 Abs. 5) und Opt-in/Opt-out-Spaltung bei sonstiger Direktwerbung (Art. 13 Abs. 3) |
+| [EU-BEF-128](#eu-bef-128) | ePrivacy-RL (`02002L0058-20091219`) | Art. 15 Abs. 1 Satz 1–2 | `U` | `W2` | `B1` | Weite Aufbewahrungsbefugnis in Art. 15 Abs. 1 Satz 2 vs. EuGH-Verbot allgemeiner Vorratsdatenspeicherung (Tele2, La Quadrature du Net) |
+| [EU-BEF-129](#eu-bef-129) | ePrivacy-RL (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`) | Art. 5 Abs. 3 vs. Art. 1 Abs. 1 und Art. 3; DSGVO Art. 2 Abs. 1 | `U` | `W2` | `B1` | Endgeräteschutz des Art. 5 Abs. 3 reicht über Art. 3 und den Personenbezug hinaus (Planet49) |
+| [EU-BEF-130](#eu-bef-130) | ePrivacy-RL (`02002L0058-20091219`) & VO (EU) Nr. 611/2013 (`32013R0611`) & DSGVO (`02016R0679-20160504`) | Art. 4 Abs. 3 UAbs. 1–3 i.V.m. VO 611/2013 Art. 2 Abs. 1–3, Art. 3 Abs. 1, 5 und 7, Art. 4 Abs. 1–2 vs. DSGVO Art. 33 Abs. 1, Art. 34 Abs. 1 und 3, Art. 95 | `K` | `W2` | `B1` | Strengeres Datenpannen-Sonderregime für Kommunikationsdienste (keine Risikoschwelle, 24 h, behördliche Zufriedenheit) gegenüber Art. 33–34 DSGVO |
+| [EU-BEF-131](#eu-bef-131) | ePrivacy-RL (`02002L0058-20091219`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | RL (EU) 2020/1828 Anhang I Nr. (10) i.V.m. Art. 2 Abs. 1; RL 2002/58/EG Art. 9 bis 12 und Art. 15 Abs. 2 | `L` | `W2` | `B1` | Verbandsklagen-RL Anhang I Nr. (10) erfasst nur Art. 4–8 und 13 — Standortdaten (Art. 9), Anrufweiterschaltung (Art. 11) und Teilnehmerverzeichnisse (Art. 12) ausgeklammert |
+| [EU-BEF-132](#eu-bef-132) | ePrivacy-RL (`02002L0058-20091219`, `32002L0058`) | Art. 13 Abs. 4 i.V.m. Art. 2 Buchst. d und h, ErwG 40 und 43 | `S` | `W2` | `B1` | Sprachfassungsdivergenz in Art. 13 Abs. 4: DE/FR/ES „elektronische Nachrichten“ vs. EN/IT/NL/PL „electronic mail“ bei Live- und Automatenanrufen mit verschleierter Anrufernummer |
+| [EU-BEF-133](#eu-bef-133) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 19 Abs. 9, Art. 20 Abs. 3, Art. 69 Abs. 3, Art. 80 Abs. 3 Satz 2 und Art. 90 UAbs. 1–2 | `K` | `W2` | `B1` | Art. 80 Abs. 3 und AMLA-Mandate setzen Fristen vor dem allgemeinen Geltungsbeginn |
+| [EU-BEF-134](#eu-bef-134) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 21 Abs. 3 UAbs. 2 i. V. m. Abs. 1 UAbs. 1 und 4, Abs. 3 UAbs. 1 sowie ErwG 75 | `S` | `W2` | `B1` | Art. 21 Abs. 3 erfasst im EN-Wortlaut Beendigung und Alternativmaßnahmen, im DE- und FR-Wortlaut unterschiedlich |
+| [EU-BEF-135](#eu-bef-135) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 51, Art. 52 Abs. 1, Art. 53 Abs. 2 Buchst. c und Art. 54 Buchst. b | `G` | `W2` | `B1` | Art. 54 kann bei einer kleineren durchgerechneten Beteiligung wirtschaftliches Eigentum vermitteln |
+| [EU-BEF-136](#eu-bef-136) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 63 Abs. 1–4 und 6 | `V` | `W2` | `B1` | Art. 63 Abs. 6 nennt nach Auflösung nur Auffangangaben, das Zentralregister bewahrt reguläre Angaben weiter auf |
+| [EU-BEF-137](#eu-bef-137) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 74 Abs. 1 Buchst. a–c i. V. m. Art. 2 Abs. 1 Nr. 54, Art. 3 Nr. 3 Buchst. f und Anhang IV | `G` | `W2` | `B1` | Art. 74 Abs. 1 erreicht die Meldeschwelle am Betrag, den Anhang IV noch ausschließt |
+| [EU-BEF-138](#eu-bef-138) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 74 Abs. 2 i. V. m. Abs. 1 | `S` | `W2` | `B2` | Art. 74 Abs. 2 knüpft Bankmeldungen im DE-Text an den Verkauf, in EN und FR an den Kauf |
+| [EU-BEF-139](#eu-bef-139) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02015L2366-20250117`) | Art. 2 Abs. 1 Nr. 6 Buchst. a, Art. 3 Nr. 2 und Art. 19 Abs. 6 Buchst. d AMLR i. V. m. Art. 33 und Anhang I Nr. 7–8 PSD2 | `G` | `W2` | `B1` | PSD2 erfasst reine Kontoinformationsdienste, die AMLR nimmt sie aus der Finanzinstitutsdefinition aus |
+| [EU-BEF-140](#eu-bef-140) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02016R0679-20160504`) | Art. 77 Abs. 3 und 4 AMLR i. V. m. Art. 17 Abs. 1 Buchst. a und e sowie Abs. 3 Buchst. b und e DSGVO | `G` | `W2` | `B1` | Die Altverfahrenserlaubnis nach Art. 77 Abs. 4 und der DSGVO-Zweckwegfall folgen getrennten Voraussetzungen |
+| [EU-BEF-141](#eu-bef-141) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02019L1937-20241230`) | Art. 14 Abs. 1–3 und Art. 90 UAbs. 2 AMLR i. V. m. Art. 3 Abs. 1, Art. 8 Abs. 3–4 und Anhang Teil II Hinweisgeber-RL | `K` | `W2` | `B1` | AMLR-Ein-Personen-Ausnahme und externer Aufsichtskanal setzen sektorspezifisch ein |
+| [EU-BEF-142](#eu-bef-142) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1113-20230609`) | Art. 19 Abs. 3 Buchst. a und Art. 40 AMLR i. V. m. Art. 14 Abs. 5 und Art. 16 Abs. 2 TFR II | `G` | `W2` | `B1` | Bei genau 1.000 EUR greift die volle AMLR-Sorgfalt vor der TFR-II-Eigentumsprüfung |
+| [EU-BEF-143](#eu-bef-143) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`) | Art. 2 Abs. 1 Nr. 6 Buchst. i und Nr. 8–9, Art. 3 Nr. 2 AMLR i. V. m. Art. 3 Abs. 1 Nr. 15–16, Art. 59 und 67 sowie Anhang IV MiCA | `G` | `W2` | `B1` | Ausschließliche Kryptowerteberatung genügt für MiCA-Aufsicht, fällt aber aus der AMLR-CASP-Kategorie |
+| [EU-BEF-144](#eu-bef-144) | EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`) | Art. 79 Abs. 1 UAbs. 1, ErwG 160 und Art. 2 Abs. 1 Nr. 25 AMLR i. V. m. Art. 76 Abs. 3 MiCA | `S` | `W2` | `B1` | Art. 79 Abs. 1 setzt die Schwelle für Transaktionsverschleierung in DE sprachlich höher an |
+| [EU-BEF-145](#eu-bef-145) | Fluggastrechte-VO (`32004R0261`) | Art. 5 Abs. 1 Buchst. c Ziff. ii und iii | `S` | `W2` | `B1` | Amtssprachen-Divergenz DE (`≤ 240`/`120` Min.) vs. EN/FR (`< 240`/`120` Min.) an der Grenzminute |
+| [EU-BEF-146](#eu-bef-146) | Fluggastrechte-VO (`32004R0261`) | Art. 6 Abs. 1 i.V.m. Art. 7 | `U` | `W2` | `B1` | Transparenzbruch zwischen Verordnungswortlaut (kein Art. 7 bei Verspätung) und EuGH-*Sturgeon* |
+| [EU-BEF-147](#eu-bef-147) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 4 Abs. 2 Buchst. c i.V.m. Art. 4 Abs. 1 Buchst. d | `S` | `W2` | `B1` | Art. 4 Abs. 2 Buchst. c DE verlangt unter den Empfängerangaben die LEI des Zahlers statt des Zahlungsempfängers (EN »payee«, FR »bénéficiaire de fonds«) |
+| [EU-BEF-148](#eu-bef-148) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 7 Abs. 2 Buchst. b–c, Art. 8 Abs. 1 UAbs. 2, Art. 11 Abs. 2 Buchst. b–c und Art. 12 Abs. 1 UAbs. 2 i.V.m. Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c | `K` | `W2` | `B1` | Erkennungs- und Reaktionspflichten von Empfänger- und zwischengeschalteten ZDL (Art. 7, 8, 11, 12) erfassen die LEI nach Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c nicht |
+| [EU-BEF-149](#eu-bef-149) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 20 und Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 14 Abs. 1 Buchst. d–e und Abs. 2 Buchst. d | `K` | `W2` | `B1` | Zwischengeschaltete CASP prüfen nach Art. 20 und Art. 21 Abs. 1 UAbs. 2 nur Art. 14 Abs. 1 Buchst. a–c: Anschrift, Ausweis- oder Geburtsdaten (Buchst. d) und LEI fallen heraus |
+| [EU-BEF-150](#eu-bef-150) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 29 Buchst. c und d i.V.m. Art. 12, Art. 17 und Art. 21 | `K` | `W2` | `B1` | Art. 29 Buchst. c knüpft Mindestsanktionen an fehlende risikobasierte Verfahren zwischengeschalteter ZDL (Art. 12), nicht zwischengeschalteter CASP (Art. 21) |
+| [EU-BEF-151](#eu-bef-151) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 vs. Art. 5 Abs. 2, Art. 6 Abs. 2 und Art. 7 Abs. 3–4 i.V.m. ErwG 30 und 39 | `G` | `W2` | `B1` | Eigentums- und Kontrollprüfung selbst gehosteter Adressen erst bei Einzeltransfer > 1 000 EUR, ohne Zusammenrechnung verbundener Transfers (anders als Art. 5–7) |
+| [EU-BEF-152](#eu-bef-152) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 16 Abs. 4 i.V.m. Abs. 2 UAbs. 2 und Abs. 3 vs. Art. 14 Abs. 5 UAbs. 2, Abs. 6 und 7 und ErwG 39 | `K` | `W2` | `B1` | Art. 16 Abs. 4 erstreckt die AMLD4-Überprüfungsfiktion wörtlich auf die Eigentumsprüfung selbst gehosteter Adressen (Abs. 2), Art. 14 Abs. 7 nur auf Abs. 6 |
+| [EU-BEF-153](#eu-bef-153) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 20 i.V.m. Art. 14 Abs. 4, Art. 16 Abs. 1, Art. 19 und ErwG 41 | `S` | `W2` | `B1` | Zwei DE-Abweichungen in Art. 20: nachträgliche Übermittlung („im Anschluss daran“) und „wohin“ statt »including where … to or from« bei selbst gehosteten Adressen |
+| [EU-BEF-154](#eu-bef-154) | Geoblocking-VO (`32018R0302`) | Art. 2 Nr. 13 i.V.m. Art. 2 Nr. 12 und ErwG 16 | `U` | `W2` | `B1` | Divergenz bei B2B-Dual-Purpose-Erwerben zwischen Art. 2 Nr. 13 („ausschließlich“) und ErwG 16 (Eigenbedarf) |
+| [EU-BEF-155](#eu-bef-155) | Geoblocking-VO (`32018R0302`) | Art. 3 Abs. 1 und 2 vs. Art. 4 Abs. 1 Buchst. b, Art. 5 Abs. 1, Art. 1 Abs. 7, Art. 9 Abs. 2 | `K` | `W2` | `B1` | Spaltung bei elektronischen Urheberrechtsdiensten (Art. 3 und 5 voll anwendbar vs. Art. 4 Abs. 1 Buchst. b ausgenommen) |
+| [EU-BEF-156](#eu-bef-156) | Geoblocking-VO (`32018R0302`) | Art. 6 Abs. 1 und 2, Art. 11 Abs. 2 | `V` | `W2` | `B1` | Statischer Verweis in Art. 6 auf aufgehobene Vertikal-GVO 330/2010 ohne Überleitungsklausel in VO 2022/720 |
+| [EU-BEF-157](#eu-bef-157) | Geoblocking-VO (`32018R0302`) & CPC-VO (`02017R2394-20260912`) | Art. 7, Art. 8, Art. 10 Abs. 1–3 i.V.m. ErwG 38; CPC-VO Anhang Nr. 27 | `L` | `W2` | `B1` | Durchsetzungsasymmetrie zwischen B2C und geschützten B2B-Endnutzern (CPC-VO, Verbandsklage und Art. 8 nur B2C) |
+| [EU-BEF-158](#eu-bef-158) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 1 Abs. 1 UAbs. 2 i.V.m. Art. 7 Abs. 2 und Art. 9 Abs. 2 UAbs. 3 | `K` | `W2` | `B1` | Obergrenzenkatalog ohne Art. 7 Abs. 2 und Art. 9 Abs. 2 — Mindestbesetzung des Vertraulichkeitskreises nicht ausdrücklich gegen weitergehenden nationalen Schutz gesichert |
+| [EU-BEF-159](#eu-bef-159) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 3 Abs. 1 Buchst. b i.V.m. ErwG 16 | `U` | `W2` | `B1` | Vertragliches Reverse-Engineering-Verbot bei öffentlich verfügbar gemachten Produkten — Satzbau (nur Besitzalternative) vs. ErwG 16 |
+| [EU-BEF-160](#eu-bef-160) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 5 Buchst. b und Art. 3 Abs. 2 i.V.m. ErwG 20 | `K` | `W2` | `B1` | Subjektive Gemeinwohlabsicht beim Whistleblowing — nur im Anwendungsbereich der Hinweisgeber-RL (EU) 2019/1937 über Art. 3 Abs. 2 aufgefangen |
+| [EU-BEF-161](#eu-bef-161) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 13 Abs. 3 Buchst. a i.V.m. Art. 4 Abs. 4, Art. 12 Abs. 1 und ErwG 6, 29 | `U` | `W2` | `B1` | Bezugszeitpunkt der Gutgläubigkeit bei der Abfindung — Wortlaut „zum Zeitpunkt der Nutzung“ schließt den ErwG-29-Fall nach Mitteilung des Inhabers aus |
+| [EU-BEF-162](#eu-bef-162) | Hinweisgeber-RL (`02019L1937-20241230`) & KI-Verordnung / AI Act (`02024R1689-20260727`), DMA (`32022R1925`) | Art. 87 KI-VO vs. Art. 2 Abs. 1 Buchst. a i.V.m. Anhang Teil I RL (EU) 2019/1937; Art. 43, Art. 51 und ErwG 103 DMA | `K` | `W2` | `B2` | KI-VO erstreckt die Hinweisgeber-RL ohne Anhangsänderung (anders als DMA, CSDDD und Zwangsarbeits-VO) |
+| [EU-BEF-163](#eu-bef-163) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 8 Abs. 3–4 i.V.m. Anhang Teil I.B Ziff. xi–xiii und Teil II, ErwG 50 | `U` | `W2` | `B1` | Null-Schwelle des Art. 8 Abs. 4 knüpft an jede Erfassung durch Anhang-I.B/II-Rechtsakte an, ErwG 50 nur an eigene Kanalpflichten |
+| [EU-BEF-164](#eu-bef-164) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 11 Abs. 2 Buchst. b und d i.V.m. Art. 9 Abs. 1 Buchst. f, Art. 15 Abs. 1 Buchst. a und ErwG 67 | `U` | `W2` | `B2` | Ungeregelter Fristbeginn der externen Rückmeldefrist als Auslöser des Offenlegungsschutzes nach Art. 15 Abs. 1 Buchst. a |
+| [EU-BEF-165](#eu-bef-165) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 21 Abs. 5 i.V.m. ErwG 93 | `S` | `W2` | `B1` | Beweislastumkehr: deutsches „geltend macht … infolge“ statt Nachweis von Meldung und Benachteiligung (EN/FR/IT/NL/ES) |
+| [EU-BEF-166](#eu-bef-166) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 22 | `S` | `W2` | `B1` | Niedrigere Debitkartenquote ohne Festbetragsdeckel: EN/FR ausdrücklich optional, DE kumulativ lesbar |
+| [EU-BEF-167](#eu-bef-167) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 4 und 5 i.V.m. Art. 2 Nr. 10–12 | `U` | `W2` | `B1` | Co-Branding-Nettovergütung auch ohne Emittenteneigenschaft, mit getrennten Abzugsregeln nach C-549/23 |
+| [EU-BEF-168](#eu-bef-168) | Interbankenentgelte-VO / IFReg (`32015R0751`) | Art. 8 Abs. 6 UAbs. 1 und 2 | `S` | `W2` | `B1` | Co-Badging am Terminal: DE lässt kumulative Lesart zu, EN/FR erfassen schon die Einschränkung einer Seite |
+| [EU-BEF-169](#eu-bef-169) | Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`) | Art. 1 Abs. 5 und Art. 2 Nr. 18 IFReg; Art. 35 Abs. 2 und Art. 62 Abs. 4 PSD2 | `K` | `W2` | `B1` | Co-Branding kann IFReg-Obergrenzen auslösen und die PSD2-Gruppenausnahme unberührt lassen |
+| [EU-BEF-170](#eu-bef-170) | Interbankenentgelte-VO / IFReg (`32015R0751`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 8 Abs. 2 und 6, Art. 10 Abs. 4 und Art. 15 Abs. 1 IFReg; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | IFReg fehlt in Anhang I der Verbandsklagen-RL: unmittelbarer Anknüpfungspunkt für kollektive Durchsetzung fehlt |
+| [EU-BEF-171](#eu-bef-171) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 2 Abs. 12 vs. Art. 53 Abs. 2 und Art. 54 Abs. 6 | `K` | `W2` | `B1` | Asymmetrische Open-Source-Spaltung zwischen KI-Systemen und GPAI-Modellen |
+| [EU-BEF-172](#eu-bef-172) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 5 Abs. 2 UAbs. 2, Abs. 3 UAbs. 1 Satz 2 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. a, c | `K` | `W2` | `B1` | Zeitlicher Verweisbruch bei Echtzeit-Biometrie (Art. 5 ab 2025 vs. Art. 49/27 erst 2026/2027) |
+| [EU-BEF-173](#eu-bef-173) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 6 Abs. 3 UAbs. 1–3 und Abs. 4 i.V.m. Anhang III | `U` | `W2` | `B1` | Auslegungsdivergenz bei der Hochrisiko-Selbsteinstufungsausnahme nach Art. 6 Abs. 3 |
+| [EU-BEF-174](#eu-bef-174) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 88–94, Art. 101 Abs. 1, Art. 111 Abs. 3 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. b | `K` | `W2` | `B1` | Einjährige Bußgeld- und Vollzugslücke bei GPAI-Pflichten (2025/2026) |
+| [EU-BEF-175](#eu-bef-175) | KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 99 Abs. 6 und Abs. 6a i.V.m. Art. 99 Abs. 3–5 | `U` | `W2` | `B1` | Ungeklärter Null-Umsatz-Grenzfall bei KMU- und Midcap-Bußgelddeckeln (`min(Festbetrag, p % × 0)`) |
+| [EU-BEF-176](#eu-bef-176) | Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`) | RL 93/13 Art. 8b Abs. 2 i.V.m. Abs. 4; RL 2005/29 Art. 13 Abs. 3 Satz 2 Buchst. a–b (Kontrast RL 2011/83 Art. 24) | `K` | `W2` | `B1` | Gegenläufige Vorbehalte nationaler Bußgeldbeschränkungen in den Omnibus-Richtlinien (Klausel-RL vs. UGP-RL vs. VRRL) |
+| [EU-BEF-177](#eu-bef-177) | Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`) | RL 93/13 Art. 8b Abs. 4–5; RL 2005/29 Art. 13 Abs. 3 Satz 1 und Abs. 4; RL 2011/83 Art. 24 Abs. 3–4 (Kontrast Abs. 6) | `L` | `W2` | `B1` | Omnibus-Bußgeldrahmen abhängig von Umsatzinformation ohne Höher-von-beiden-Regel (4 % vs. 2 Mio. EUR) |
+| [EU-BEF-178](#eu-bef-178) | Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`) | Art. 6 Abs. 1 i.V.m. Art. 7 Abs. 1 | `U` | `W2` | `B1` | Richterrechtliche Überformung der Rechtsfolgen missbräuchlicher Klauseln in Art. 6 Abs. 1 und Art. 7 Abs. 1 |
+| [EU-BEF-179](#eu-bef-179) | Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`, `31993L0013`) | Art. 1 Abs. 2 i.V.m. ErwG 13 | `U` | `W2` | `B1` | Bereichsausnahme für dispositives nationales Recht ergibt sich erst aus ErwG 13 (nicht aus Art. 1 Abs. 2) |
+| [EU-BEF-180](#eu-bef-180) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02012R1215-20150226`) | Art. 23 Abs. 1 und 3 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1, Art. 8 Nr. 1 und Art. 63 Abs. 1 Brüssel Ia | `L` | `W2` | `B1` | Der CSDDD-Bevollmächtigte eines Drittlandsunternehmens begründet für sich keinen EU-Wohnsitz nach Brüssel Ia |
+| [EU-BEF-181](#eu-bef-181) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02019L1937-20241230`) | Art. 14 Abs. 1–5 und 7 und Art. 30, 32 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1 und Art. 19–21 RL (EU) 2019/1937 | `K` | `W2` | `B2` | CSDDD-Beschwerde schützt betroffene Anwohner auch ohne beruflichen Kontext, der Hinweisgeberschutz greift enger |
+| [EU-BEF-182](#eu-bef-182) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`) | Art. 27 Abs. 1, Abs. 2, Abs. 3 Buchst. a und Abs. 4 sowie ErwG 76–77 der Erstfassung | `S` | `W2` | `B2` | Deutsche Zwangsgeldterminologie lässt den repressiven Sanktionszweck von Art. 27 weniger deutlich erkennen |
+| [EU-BEF-183](#eu-bef-183) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `02020L1828-20260802`) | Art. 29 Abs. 3 Buchst. d a. F. und Art. 4 Nr. 20 Buchst. c RL (EU) 2026/470 i. V. m. Art. 2 Abs. 1, Art. 3 Nr. 1 und Anhang I RL (EU) 2020/1828 | `K` | `W2` | `B1` | Omnibus I streicht die CSDDD-Prozessstandschaft ohne eigene Auffangregel in der Verbandsklagen-RL |
+| [EU-BEF-184](#eu-bef-184) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `32007R0864`) | Art. 29 Abs. 7 a. F. und Art. 4 Nr. 20 Buchst. f RL (EU) 2026/470 i. V. m. Art. 4, 7 und 16 Rom II | `K` | `W2` | `B1` | Nach Wegfall des CSDDD-Vorrangs kann bei Drittstaatenschäden das Umweltstatut anders als das Menschenrechtsstatut zum Recht des EU-Handlungsorts führen |
+| [EU-BEF-185](#eu-bef-185) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 1 Abs. 2 Satz 2, Abs. 3 und Art. 4 Abs. 1–2 | `U` | `W2` | `B2` | Angleichungsöffnung ermöglicht die Rücknahme weiter reichender nationaler Lieferkettenpflichten |
+| [EU-BEF-186](#eu-bef-186) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 2 Abs. 1 Buchst. a, Abs. 4–5 und Art. 8 Abs. 2a Buchst. a | `G` | `W2` | `B1` | Bei genau 5 000 Beschäftigten greift weder der eigene Grundtatbestand noch der zusätzliche Informationsschutz für Geschäftspartner |
+| [EU-BEF-187](#eu-bef-187) | Maschinen-VO (`02023R1230-20260727`) | Anhang I Teil B Nr. 9 und 14 i.V.m. Art. 25 Abs. 3–4 | `G` | `W2` | `B1` | Schwellenklippen in Anhang I Teil B: kumulative Doppelschwelle bei Metallpressen (Hub > 6 mm und > 30 mm/s) und 3-m-Absturzgrenze bei Personenhebegeräten |
+| [EU-BEF-188](#eu-bef-188) | Maschinen-VO (`02023R1230-20260727`) | Art. 8 Abs. 4 Satz 2 i.V.m. Art. 47 Abs. 2 Satz 2 | `S` | `W2` | `B1` | Geltung delegierter KI-Rechtsakte: DE/PL „ab dem 2. August 2028“ vs. EN/FR/IT/ES/NL Höchstfrist („by“, „au plus tard“) |
+| [EU-BEF-189](#eu-bef-189) | Maschinen-VO (`02023R1230-20260727`) | Art. 17 vs. Art. 18 Abs. 1 i.V.m. Art. 3 Nr. 16 | `K` | `W2` | `B1` | Herstellerfiktion bei jeder konformitätsrelevanten Veränderung für Einführer/Händler (Art. 17), für sonstige Personen nur bei wesentlicher Veränderung (Art. 18) |
+| [EU-BEF-190](#eu-bef-190) | Maschinen-VO (`02023R1230-20260727`) | Art. 47 Abs. 6 i.d.F. VO (EU) 2026/1744 | `S` | `W2` | `B2` | FR-Einwandsfrist gegen delegierte Rechtsakte drei statt zwei Monate (Verlängerung drei statt zwei Monate) |
+| [EU-BEF-191](#eu-bef-191) | Maschinen-VO (`02023R1230-20260727`) | Art. 54 Abs. 3 Buchst. b und d i.V.m. Art. 6 Abs. 9, Abs. 10 UAbs. 4 und Art. 50 Abs. 2 | `K` | `W2` | `B1` | Fristnormen vor dem allgemeinen Geltungsbeginn ohne vorgezogene Anwendbarkeit in Art. 54 Abs. 3 (Art. 6 Abs. 9–10, Art. 50 Abs. 2) |
+| [EU-BEF-192](#eu-bef-192) | Maschinen-VO (`02023R1230-20260727`) & KI-Verordnung / AI Act (`02024R1689-20260727`) | Art. 8 Abs. 3–4, Art. 54 Abs. 2 MVO i.V.m. Art. 2 Abs. 2, Art. 6 Abs. 1, Art. 113 und Anhang I Abschnitt B Nr. 21 AI Act | `K` | `W2` | `B1` | 18-monatiges Fenster 20. 1. 2027–1. 8. 2028: ML-Sicherheitsbauteile mit Drittprüfung nach Maschinen-VO, aber ohne AI-Act-Hochrisikoeinstufung und nach DE-Wortlaut ohne KI-spezifische Anforderungen |
+| [EU-BEF-193](#eu-bef-193) | Maschinen-VO (`02023R1230-20260727`) & Produkthaftungs-RL (`02024L2853-20241118`), CRA (`02024R2847-20241120`) & GPSR (`02023R0988-20260529`) | Art. 18 Abs. 1 MVO; Art. 8 Abs. 2 ProdHaftRL; Art. 22 Abs. 1 CRA; Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR | `K` | `W2` | `B1` | Wesentliche Veränderung für den gewerblichen Eigengebrauch: Herstellerfiktion nach Maschinen-VO und ProdHaftRL, nicht nach CRA |
+| [EU-BEF-194](#eu-bef-194) | Maschinen-VO (`02023R1230-20260727`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 und Art. 2 Abs. 1 MVO i.V.m. Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | Maschinen-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über flankierende Anhang-I-Rechtsakte |
+| [EU-BEF-195](#eu-bef-195) | Maschinen-VO (`02023R1230-20260727`, `32023R1230`) | Art. 45 Abs. 4 UAbs. 4 i.V.m. Art. 48 Abs. 4–5, Art. 25c Abs. 3 und ErwG 77 | `S` | `W2` | `B1` | DE-Fehlverweis auf Art. 48 Abs. 5 statt Abs. 4 (EN/FR) beim Dringlichkeitsverfahren für konforme Risikoprodukte |
+| [EU-BEF-196](#eu-bef-196) | MiCA (`02023R1114-20240109`) | Art. 23 Abs. 1 und 5 i.V.m. Art. 58 Abs. 3 | `G` | `W2` | `B1` | Kumulative Stopp- und Wiederaufnahmeschwellen (Art. 23 Abs. 1 und 5): Hysterese-Band bei nur einer überschrittenen Schwelle und FR-Abweichung in Abs. 1 Buchst. b |
+| [EU-BEF-197](#eu-bef-197) | MiCA (`02023R1114-20240109`) | Art. 60 Abs. 3 i.V.m. Art. 3 Abs. 1 Nr. 16 Buchst. j und Art. 60 Abs. 1, 4 | `K` | `W2` | `B1` | Kein Notifizierungsweg für Transferdienstleistungen bei Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h), anders als bei Kredit- und E-Geld-Instituten |
+| [EU-BEF-198](#eu-bef-198) | MiCA (`02023R1114-20240109`) | Art. 67 Abs. 2 | `S` | `W2` | `B1` | Sinnverkehrtes Neugründungsprivileg für CASP in DE/FR („ein Jahr lang nicht tätig“) gegenüber dem ersten Tätigkeitsjahr in EN/ES/NL |
+| [EU-BEF-199](#eu-bef-199) | MiCA (`02023R1114-20240109`) | Art. 143 Abs. 4–5 i.V.m. Art. 48 Abs. 1 und Art. 149 Abs. 3 | `G` | `W2` | `B1` | Bestandsschutz nur für ART-Emittenten, nicht für vor dem 30. 6. 2024 tätige EMT-Emittenten ohne Zulassung als Kredit- oder E-Geld-Institut |
+| [EU-BEF-200](#eu-bef-200) | MiCA (`02023R1114-20240109`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 i.V.m. Art. 13 MiCA | `L` | `W2` | `B2` | MiCA fehlt in Anhang I der Verbandsklagen-RL (anders als MiFID II, PSD2 und Prospekt-VO) |
+| [EU-BEF-201](#eu-bef-201) | MiCA (`02023R1114-20240109`, `32023R1114`) | Art. 2 Abs. 1 i.V.m. Art. 5 Abs. 2, Art. 143 Abs. 2 Buchst. b und ErwG 22 | `U` | `W2` | `B1` | Ausschluss emittentenloser Kryptowerte aus Titel II–IV nur in ErwG 22; Art. 5 Abs. 2 läuft nach ESMA-Q&A 2552 leer |
+| [EU-BEF-202](#eu-bef-202) | MiCA (`02023R1114-20240109`, `32023R1114`) | Art. 86 Abs. 1–3 i.V.m. ErwG 95 | `L` | `W2` | `B1` | Marktmissbrauchsregime nur für zum Handel zugelassene oder beantragte Kryptowerte (Primärangebot ohne Zulassungsantrag ungeschützt) |
+| [EU-BEF-203](#eu-bef-203) | MiCA (`02023R1114-20240109`, `32023R1114`) & PSD2 (`02015L2366-20250117`) | Art. 48 Abs. 2, Art. 60 Abs. 4, Art. 70 Abs. 4 und ErwG 93 MiCA i.V.m. Art. 4 Nr. 25 PSD2 | `U` | `W2` | `B2` | Doppelzulassung MiCA/PSD2 für EMT-Transfers nur über ErwG 93 und EBA-No-Action-Letter (Übergang bis 2. 3. 2026) |
+| [EU-BEF-204](#eu-bef-204) | MiCA (`02023R1114-20240109`, `32023R1114`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 13 Abs. 1, 3 und ErwG 37 MiCA vs. Art. 16b Abs. 1 UAbs. 3 und Abs. 6 VRRL | `K` | `W2` | `B1` | Belehrungsmangel ohne Fristfolge: MiCA (14 Tage) verdrängt das unbefristete Widerrufsrecht des Art. 16b VRRL |
+| [EU-BEF-205](#eu-bef-205) | NIS-2-RL (`02022L2555-20221227`) | Art. 2 Abs. 4 i.V.m. Art. 3 Abs. 1–3, Art. 21 Abs. 1, Art. 23 Abs. 1 und Anhang I Nr. 8 | `L` | `W2` | `B1` | Eigenständige Drittkategorie der Domänennamen-Registrierungsdienste ohne Kapitel-IV-Pflichten |
+| [EU-BEF-206](#eu-bef-206) | NIS-2-RL (`02022L2555-20221227`) | Art. 20 Abs. 1 UAbs. 1 | `S` | `W2` | `B1` | Mehrdeutiger deutscher Verweis in Art. 20 Abs. 1 („für Verstöße gegen diesen Artikel“ statt auf Art. 21) |
+| [EU-BEF-207](#eu-bef-207) | NIS-2-RL (`02022L2555-20221227`) i.V.m. DORA (`02022R2554-20221227`) | Art. 2 Abs. 10 NIS-2 i.V.m. Art. 2 Abs. 4 DORA | `L` | `W2` | `B1` | Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 bei nationaler DORA-Ausnahme nach Art. 2 Abs. 4 DORA |
+| [EU-BEF-208](#eu-bef-208) | NIS-2-RL (`02022L2555-20221227`) i.V.m. DSGVO (`02016R0679-20160504`) | Art. 35 Abs. 1–2 NIS-2 i.V.m. Art. 58 Abs. 2 Buchst. i und Art. 83 DSGVO | `K` | `W2` | `B1` | Einseitige Ne-bis-in-idem-Sperre in Art. 35 Abs. 2 NIS-2 gegenüber Art. 83 DSGVO |
+| [EU-BEF-209](#eu-bef-209) | NZIA (`02024R1735-20250817`) | Art. 2 Abs. 1, Art. 3 Nr. 13 und Art. 33 Abs. 2–5 | `K` | `W2` | `B1` | Reallabor-Antragsrechts-Asymmetrie zwischen Art. 2 Abs. 1 und Art. 33 Abs. 2 Satz 2 (»andere innovative Technologien« fehlen im Einrichtungssatz) |
+| [EU-BEF-210](#eu-bef-210) | NZIA (`02024R1735-20250817`) | Art. 4 Abs. 1 Buchst. a–l, Art. 25 Abs. 1 und Art. 26 Abs. 1 | `K` | `W2` | `B1` | Ausschluss der Wasserkraft (Buchst. k) aus dem EE-Auktionsregime nach Art. 26 Abs. 1 gegenüber Vergabe nach Art. 25 Abs. 1 |
+| [EU-BEF-211](#eu-bef-211) | NZIA (`02024R1735-20250817`) | Art. 9 Abs. 4, 5 und 9 i. V. m. Art. 16 Abs. 1–3 | `K` | `W2` | `B1` | Fehlender Verweis auf Art. 16 in den UVP-Fristhemmungsregeln des Art. 9 Abs. 5 und 9 für strategische Vorhaben |
+| [EU-BEF-212](#eu-bef-212) | NZIA (`02024R1735-20250817`) | Art. 23 Abs. 1, 3, 4, 6 und 13 | `V` | `W2` | `B1` | Sanktionsverweis in Art. 23 Abs. 13 nennt nur den Festlegungsabsatz 3 statt Abs. 1, 4 und 6 |
+| [EU-BEF-213](#eu-bef-213) | NZIA (`02024R1735-20250817`) | Art. 25 Abs. 7, 9, 10 und 11 i. V. m. Art. 26 Abs. 5 | `K` | `W2` | `B1` | Vergabe-Kostenausnahme (> 20 %) erlaubt Abwahl von Art. 25 Abs. 1–4 per Beschluss, lässt Resilienzpflicht (Abs. 7) jedoch fortbestehen |
+| [EU-BEF-214](#eu-bef-214) | NZIA (`02024R1735-20250817`) | Art. 28 Abs. 2 und 4 | `U` | `W2` | `B1` | Asymmetrie der Ausgleichs-Obergrenze in Art. 28 Abs. 2: Buchstabe a (ökologische Nachhaltigkeit) bei Pflichtresilienz (Abs. 4) ungenannt |
+| [EU-BEF-215](#eu-bef-215) | NZIA (`02024R1735-20250817`) & DVO (`32025R1176`) | Art. 26 Abs. 2–3 und Art. 29 Abs. 2 NZIA; Art. 7 Abs. 1–3 DVO (EU) 2025/1176 | `K` | `W2` | `B1` | Ausweitung der Resilienz-Tatbestände in DVO (EU) 2025/1176 Art. 7 (40 % + 10 Pp., > 85 % Bauteile, ≥ 75 % China-Regel) über > 50 % in Art. 26 Abs. 2 hinaus |
+| [EU-BEF-216](#eu-bef-216) | NZIA (`02024R1735-20250817`) & Hinweisgeber-RL (`02019L1937-20241230`) | Art. 3 Nr. 27, Art. 13–14, Art. 23, Art. 25, Art. 26 und Art. 33 NZIA; Art. 2 Abs. 1–2, Art. 4 Abs. 1–4, Art. 6 Abs. 1 und Anhang Teil I.A & I.E RL (EU) 2019/1937 | `L` | `W2` | `B1` | Anhang-I-Lücke der Hinweisgeber-RL für NZIA und CCS-RL 2009/31/EG bei Auktionsausklammerung nach Art. 3 Nr. 27 |
+| [EU-BEF-217](#eu-bef-217) | NZIA (`02024R1735-20250817`), DVO (`32025R1176`) & CSDDD (`02024L1760-20260318`) | Art. 26 Abs. 7 NZIA; Art. 4 Abs. 1–4 DVO (EU) 2025/1176; Art. 2 Abs. 1 und Art. 5 CSDDD | `K` | `W2` | `B1` | Sorgfaltspflicht-Kernelemente als EE-Auktions-Vorqualifikation (DVO 2025/1176 Art. 4) kraft dynamischer CSRD-Verweisung trotz CSDDD-Omnibus-I-Freistellung |
+| [EU-BEF-218](#eu-bef-218) | ODR-Aufhebungs-VO (`32024R3228`) | Art. 1 und Art. 2 Abs. 1–4 VO (EU) 2024/3228 i.V.m. ErwG 6–7 | `K` | `W2` | `B1` | ODR-Linkpflicht während des Beschwerdestopps vom 20. 3. bis 19. 7. 2025 |
+| [EU-BEF-219](#eu-bef-219) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 1 Buchst. d und e sowie Abs. 3 und 4 | `K` | `W2` | `B1` | Geschwindigkeitsangaben und Voraussetzungen der Verbraucherschutzfiktion |
+| [EU-BEF-220](#eu-bef-220) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 4 UAbs. 2 i.V.m. Art. 10 Abs. 1 und 2 | `S` | `W2` | `B1` | Unterschiedlicher Vertragsstichtag bei der Fiktion nicht vertragskonformer Leistung |
+| [EU-BEF-221](#eu-bef-221) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 9, betreffend Art. 3–6 | `S` | `W2` | `B1` | Vierjahreszyklus der Kommissionsüberprüfung fehlt im deutschen Art. 9 |
+| [EU-BEF-222](#eu-bef-222) | Offenes Internet / TSM (`02015R2120-20240515`, `32022R0612`) | Art. 1 Abs. 3, Art. 2 Nr. 3 und Art. 5a Abs. 1 VO (EU) 2015/2120 i.V.m. Art. 2 Abs. 2 Buchst. d–g und Art. 4 Abs. 1 VO (EU) 2022/612 | `K` | `W2` | `B1` | Preis- und Adressatenunterschied zwischen Intra-EU-Anrufen und Roaming |
+| [EU-BEF-223](#eu-bef-223) | Offenes Internet / TSM (`02015R2120-20240515`, `32024R1309`) | Art. 2 Nr. 3, 6 und 7 sowie Art. 5a Abs. 1, 7 und 10 Buchst. c VO (EU) 2015/2120 | `K` | `W2` | `B2` | Nutzungsabhängiger Preisdeckel und breiterer Anwendungsbereich der Gleichpreisregel |
+| [EU-BEF-224](#eu-bef-224) | Offenes Internet / TSM (`02015R2120-20240515`, `32025R2592`) | Art. 5a Abs. 1 und 8 VO (EU) 2015/2120 i.V.m. Art. 1 Abs. 1–6, Art. 3 und Art. 5 DVO (EU) 2025/2592 | `K` | `W2` | `B2` | Fair-Use-Aufschläge ohne bezifferte Obergrenze in der Durchführungsverordnung |
+| [EU-BEF-225](#eu-bef-225) | Offenes Internet / TSM (`02015R2120-20240515`, `32025R2592`, `32024R1309`) | Art. 5a Abs. 8 VO (EU) 2015/2120, Art. 17 Nr. 2 VO (EU) 2024/1309, Art. 5 DVO (EU) 2025/2592 | `K` | `W2` | `B2` | Verspäteter Fair-Use-Durchführungsakt für die freiwillige Gleichpreisoption 2025 |
+| [EU-BEF-226](#eu-bef-226) | Open-Data-RL (`32019L1024`) | Art. 2 Nr. 16 i. V. m. Art. 6 Abs. 4 UAbs. 2 und Abs. 5 UAbs. 1 | `S` | `W2` | `B1` | Gewinnspanne auf Gesamtkosten in DE, auf Gesamtentgelt in EN und FR |
+| [EU-BEF-227](#eu-bef-227) | Open-Data-RL (`32019L1024`) | Art. 12 Abs. 5 UAbs. 2 | `S` | `W2` | `B1` | Französischer Wortlaut nennt beim Altvertragsstichtag 2019 öffentliche Stellen |
+| [EU-BEF-228](#eu-bef-228) | Open-Data-RL (`32019L1024`) | Art. 12 Abs. 5 UAbs. 2 i. V. m. Art. 12 Abs. 1–3, Art. 17 Abs. 1 und Art. 20 | `G` | `W2` | `B1` | Neuabschlüsse ab Inkrafttreten fallen aus dem Bestandsschutz für öffentliche Unternehmen |
+| [EU-BEF-229](#eu-bef-229) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 14 Abs. 1 und 3 RL i. V. m. Art. 1 Abs. 1 und ErwG 7 DVO | `K` | `W2` | `B1` | Die HVD-Liste erfasst nur Datensätze im Besitz öffentlicher Stellen |
+| [EU-BEF-230](#eu-bef-230) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 14 Abs. 5 RL i. V. m. Art. 4 Abs. 1, Art. 6 und ErwG 6 DVO | `G` | `W2` | `B1` | Von der zweijährigen HVD-Entgeltbefreiung bleiben ab Geltungsbeginn höchstens acht Monate |
+| [EU-BEF-231](#eu-bef-231) | P2B-VO (`32019R1150`) | Art. 3 Abs. 2 UAbs. 1–3 | `K` | `W2` | `B1` | Kündigungswirkung „innerhalb von 15 Tagen nach Eingang der Mitteilung“ bei längeren Änderungsfristen (> 15 Tage) |
+| [EU-BEF-232](#eu-bef-232) | P2B-VO (`32019R1150`) | Art. 3 Abs. 2 UAbs. 5 | `K` | `W2` | `B1` | Art. 3 Abs. 2 UAbs. 5 begrenzt Verzichtsschutz auf „technische Anpassungen“, ErwG 19 nennt „technische oder geschäftliche“ |
+| [EU-BEF-233](#eu-bef-233) | P2B-VO (`32019R1150`) | Art. 3 Abs. 3 i.V.m. Art. 5–10 | `L` | `W2` | `B1` | Nichtigkeitsfolge des Art. 3 Abs. 3 greift nur bei Art. 3 Abs. 1–2, nicht bei Verstößen gegen Art. 5–10 |
+| [EU-BEF-234](#eu-bef-234) | P2B-VO (`32019R1150`) | Art. 4 Abs. 1–2 i.V.m. Art. 3 Abs. 1 Buchst. c | `U` | `W2` | `B1` | Vorübergehende vollständige Kontoaussetzung in Art. 4 Abs. 1 („einzelne Waren“) vs. Abs. 2 („vollständig zu beenden“) ungeregelt |
+| [EU-BEF-235](#eu-bef-235) | P2B-VO (`32019R1150`) | Art. 4 Abs. 3 i.V.m. Art. 11 Abs. 5 | `K` | `W2` | `B1` | Rückverweisung in Art. 4 Abs. 3 („gemäß Artikel 11“) läuft bei kleinen Unternehmen (Art. 11 Abs. 5) ins Leere |
+| [EU-BEF-236](#eu-bef-236) | P2B-VO (`32019R1150`) | Art. 12 Abs. 7 i.V.m. Abs. 1 und 3 | `K` | `W2` | `B1` | KMU-Ausnahme in Art. 12 Abs. 7 erfasst dem Wortlaut nach nur Abs. 1 („Die in Absatz 1 genannte Verpflichtung“), anders als Art. 11 Abs. 5 |
+| [EU-BEF-237](#eu-bef-237) | P2B-VO (`32019R1150`) & DSA (`32022R2065`) | P2B Art. 4 Abs. 4 Buchst. c, Abs. 5 UAbs. 2; DSA Art. 17 Abs. 1–2, Art. 2 Abs. 4 Buchst. e | `K` | `W2` | `B1` | Wiederholter AGB-Verstoß nach Art. 4 Abs. 4 Buchst. c P2B (keine Begründung, zirkulär) vs. Art. 17 DSA |
+| [EU-BEF-238](#eu-bef-238) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 2 UAbs. 2 Buchst. a und Art. 3 Nr. 5 UAbs. 2 i.V.m. ErwG 18 | `U` | `W2` | `B1` | 25-%-Erheblichkeitsschwelle für andere touristische Leistungen steht nur im Erwägungsgrund |
+| [EU-BEF-239](#eu-bef-239) | Pauschalreiserichtlinie (`32015L2302`) | Art. 12 Abs. 5 i.V.m. Art. 4 | `U` | `W2` | `B1` | Mitgliedstaatliche Widerrufs-Öffnungsklausel bei Außergeschäftsraumverträgen trotz Vollharmonisierung |
+| [EU-BEF-240](#eu-bef-240) | Plattformarbeit-RL (`32024L2831`) | Art. 4 Abs. 1, Art. 5 Abs. 1–3 i.V.m. ErwG 28, 32 RL (EU) 2024/2831 | `U` | `W2` | `B1` | Nationale Erstreckungsoption für die Beschäftigungsvermutung in drei Verfahrensarten |
+| [EU-BEF-241](#eu-bef-241) | Plattformarbeit-RL (`32024L2831`) | Art. 4 Abs. 1–2, Art. 5 Abs. 1–2 und 6 i.V.m. ErwG 28, 33 RL (EU) 2024/2831 | `G` | `W2` | `B1` | Beschäftigungsvermutung für laufende Altverträge ab 2. Dezember 2026 |
+| [EU-BEF-242](#eu-bef-242) | Plattformarbeit-RL (`32024L2831`) | Art. 5 Abs. 3 UAbs. 1 und Art. 24 Abs. 5–6 i.V.m. ErwG 36 RL (EU) 2024/2831 | `S` | `W2` | `B1` | Sprachfassungsabhängige Reichweite der Sanktion bei Statusentscheidungen |
+| [EU-BEF-243](#eu-bef-243) | Plattformarbeit-RL (`32024L2831`) | Art. 10 Abs. 2 Satz 3 i.V.m. ErwG 47 RL (EU) 2024/2831 | `S` | `W2` | `B1` | Schutz der Aufsichtspersonen mit schwächerem deutschem Wortlaut |
+| [EU-BEF-244](#eu-bef-244) | Plattformarbeit-RL (`32024L2831`) | Art. 11 Abs. 1, Abs. 2 Satz 2 und Abs. 3 Sätze 1–3 i.V.m. ErwG 49 RL (EU) 2024/2831 | `K` | `W2` | `B1` | Berichtigungsfrist kann vor der fristgerechten Überprüfungsantwort ablaufen |
+| [EU-BEF-245](#eu-bef-245) | Plattformarbeit-RL (`32024L2831`), DSGVO (`02016R0679-20160504`) | Art. 8 und Art. 24 Abs. 1 UAbs. 1–2 i.V.m. ErwG 64–65 RL (EU) 2024/2831, Art. 35 sowie Art. 83 Abs. 1–5 DSGVO | `K` | `W2` | `B1` | Unterschiedliche Bußgeldobergrenzen bei der Datenschutz-Folgenabschätzung |
+| [EU-BEF-246](#eu-bef-246) | Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`) | Art. 7 Abs. 1 Buchst. a, Abs. 2–3 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 2 Abs. 7 und 11, Art. 3 Nr. 39, Art. 5 Abs. 1 Buchst. f und ErwG 18 VO (EU) 2024/1689 | `K` | `W2` | `B1` | Biometrische Emotionsinferenz zu Sicherheitszwecken unter dem Plattformverbot |
+| [EU-BEF-247](#eu-bef-247) | Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`) | Art. 7–11 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 6 Abs. 2 und 3, Art. 111 Abs. 2, Art. 113 UAbs. 3 Buchst. a und c Ziff. i sowie Anhang III Nr. 4 Buchst. b KI-VO | `K` | `W2` | `B1` | Ein Jahr zwischen Plattformregeln und Anhang-III-Hochrisikoanforderungen im Neufall |
+| [EU-BEF-248](#eu-bef-248) | Plattformarbeit-RL (`32024L2831`), P2B-VO (`32019R1150`), DSGVO (`02016R0679-20160504`) | Art. 10 Abs. 5, Art. 11 Abs. 5, Art. 18–19 und ErwG 49, 54 RL (EU) 2024/2831, Art. 2 Nr. 1, Art. 4, Art. 11 Abs. 1 und 5 und Art. 12 Abs. 7 VO (EU) 2019/1150 sowie Art. 22 DSGVO | `K` | `W2` | `B1` | Zwei Ausnahmen von internen Überprüfungsverfahren bei kleinen Plattformen |
+| [EU-BEF-249](#eu-bef-249) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 6 Abs. 1 Buchst. b vs. Buchst. c | `K` | `W2` | `B1` | Asymmetrie bei gemischter Nutzung: reine Berufsnutzung schließt Sachen (Buchst. b) vs. jegliche Berufsnutzung Daten (Buchst. c) aus |
+| [EU-BEF-250](#eu-bef-250) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 11 Abs. 1 Buchst. e und Abs. 2 i.V.m. Art. 18 | `U` | `W2` | `B1` | Entwicklungsrisiko-Einwand und mitgliedstaatliche Abweichungsmöglichkeit nach Art. 18 erzeugen Rechtsfragmentierung |
+| [EU-BEF-251](#eu-bef-251) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 17 Abs. 2 | `U` | `W2` | `B1` | Latenz-Ausschlussfrist (10 vs. 25 Jahre): Wortlautlesart vs. teleologische ErwG-57-Lesart bei späten Symptomen |
+| [EU-BEF-252](#eu-bef-252) | Produkthaftungs-RL (`02024L2853-20241118`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Art. 8 Abs. 1–4 ProdHaftRL i.V.m. Art. 16 Abs. 1 GPSR | `L` | `W2` | `B1` | Drittlands-Direktversand lässt Geschädigte ohne in der Union ansässigen Haftungsschuldner |
+| [EU-BEF-253](#eu-bef-253) | Produkthaftungs-RL (`02024L2853-20241118`, `31985L0374`, `32024L2853`) | Art. 2 Abs. 1 und Art. 21 i.V.m. RL 85/374/EWG Art. 11 | `G` | `W2` | `B1` | Stichtagsklippe für Altprodukte vor dem 9. 12. 2026: nicht-wesentliche Updates lassen Altregime (inkl. 500-ECU-Selbstbehalt) bis Ende 2036 fortgelten |
+| [EU-BEF-254](#eu-bef-254) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Art. 2 Abs. 1 UAbs. 3 Buchst. b i.V.m. Art. 19–22, 35–39, 43–52 | `K` | `W2` | `B1` | Auslassung von Kapitel XI (Sanktionen Art. 44) in Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR |
+| [EU-BEF-255](#eu-bef-255) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Cyber Resilience Act (`02024R2847-20241120`) | Art. 11 CRA i.V.m. Art. 2 Abs. 1 UAbs. 3 Buchst. b und Art. 8a–8c GPSR | `K` | `W2` | `B1` | Art. 11 CRA reaktiviert GPSR-Kapitel für CRA-Produkte, übersieht aber Kapitel IIa (Notfallverfahren Art. 8a–8c) |
+| [EU-BEF-256](#eu-bef-256) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & DSA (`32022R2065`) | Art. 22 Abs. 7, 9, 10 Buchst. b, 11 GPSR i.V.m. Art. 19, 23, 29–31 DSA | `U` | `W2` | `B1` | Keine KMU-Ausnahme in Art. 22 GPSR trotz Anknüpfung an DSA Art. 23, 30 und 31 |
+| [EU-BEF-257](#eu-bef-257) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) | Art. 13 Abs. 2–3, ErwG 35 | `S` | `W2` | `B2` | Syntaktische Verschiebung in Art. 13 Abs. 2 DE („Auswirkung auf die Sicherheit“) zwischen Teil- und Gesamtprodukthaftung |
+| [EU-BEF-258](#eu-bef-258) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 37 Abs. 1–2, ErwG 88, 90 GPSR i.V.m. Art. 10, 13 RL (EU) 2019/771 | `U` | `W2` | `B1` | Sofortige Rückruferstattung ohne Gewährleistungshierarchie (Art. 37 GPSR vs. RL 2019/771) und ErwG-90-Doppelabhilfesperre |
+| [EU-BEF-259](#eu-bef-259) | PSD2 (`02015L2366-20250117`) | Art. 2 Abs. 4 i.V.m. Art. 76–77 und Art. 89 | `L` | `W2` | `B1` | One-Leg-Ausnahmen in Art. 2 Abs. 4 kappen Erstattungsrecht (Art. 76–77) und Ausführungshaftung (Art. 89) für den Unionsbestandteil |
+| [EU-BEF-260](#eu-bef-260) | PSD2 (`02015L2366-20250117`) | Art. 73 Abs. 1 i.V.m. Art. 74 Abs. 1–2 | `K` | `W2` | `B1` | Vollständige Zahler-Haftungsfreiheit bei fehlender SCA trotz Vorsatz/grober Fahrlässigkeit (Art. 74 Abs. 2) & strikte Soforterstattung (Art. 73 Abs. 1) |
+| [EU-BEF-261](#eu-bef-261) | PSD2 (`02015L2366-20250117`) & DORA (`02022R2554-20221227`) | Art. 96 Abs. 1 UAbs. 2 und Abs. 7 PSD2 i.V.m. Art. 19 Abs. 3 UAbs. 1 DORA | `K` | `W2` | `B1` | Post-DORA-Kundenbenachrichtigungsasymmetrie ab 17. 1. 2025 (potenzielle Auswirkung in PSD2 vs. tatsächliche Auswirkung in DORA Art. 19 Abs. 3) |
+| [EU-BEF-262](#eu-bef-262) | PSD2 (`02015L2366-20250117`) & DSGVO (`02016R0679-20160504`) | Art. 94 Abs. 1–2 PSD2 i.V.m. Art. 6 Abs. 1 Buchst. a–b und Art. 7 DSGVO | `U` | `W2` | `B1` | Auslegungskonflikt zwischen „ausdrücklicher Zustimmung“ nach Art. 94 Abs. 2 PSD2 und DSGVO-Vertrags-/Einwilligungsbegriff (EDSA-Leitlinien 06/2020) |
+| [EU-BEF-263](#eu-bef-263) | PSD2 (`02015L2366-20250117`, `32015L2366`) | Art. 3 Buchst. b i.V.m. ErwG 11 | `U` | `W2` | `B1` | Handelsagentenausnahme in Art. 3 Buchst. b („nur im Namen“ einer Seite) vs. ErwG 11 Satz 6 (zweiseitige Plattform ohne Geldverfügung) |
+| [EU-BEF-264](#eu-bef-264) | Recht auf Reparatur (`32024L1799`) | Art. 1 Abs. 3 i.V.m. Art. 3, Art. 5 Abs. 1, 9, Art. 6 und Anhang II | `L` | `W2` | `B1` | Ökodesign-gebundener 10-Kategorien-Katalog in Anhang II klammert übrige Alltagswaren aus |
+| [EU-BEF-265](#eu-bef-265) | Recht auf Reparatur (`32024L1799`) | Art. 4 Abs. 1, 2, 3 und 5 | `L` | `W2` | `B1` | Opt-in-Ausgestaltung des Europäischen Reparaturformulars macht Kostenfreiheit und 30-Tage-Bindung freiwillig |
+| [EU-BEF-266](#eu-bef-266) | Roaming-VO (`32022R0612`) | Art. 2 Abs. 2 Buchst. d i.V.m. Art. 13 Abs. 1 UAbs. 3, 4 und 7 sowie Art. 14 Abs. 8 UAbs. 1 | `L` | `W2` | `B1` | Nicht-terrestrische Netze und Drittstaaten: kein RLAH, keine Mehrwertdienste-Warnung und keine Info-Nummer — nur Basis-Preisinformation und Kostenairbag |
+| [EU-BEF-267](#eu-bef-267) | Roaming-VO (`32022R0612`) | Art. 8 Abs. 1 UAbs. 4 Satz 4–5 i.V.m. Art. 2 Abs. 2 Buchst. j und ErwG 32 | `V` | `W2` | `B1` | MMS-Einheitsdeckel verweist auf ein Endkunden-Roaminghöchstentgelt, das die Neufassung gestrichen hat |
+| [EU-BEF-268](#eu-bef-268) | Roaming-VO (`32022R0612`) | Art. 10 Abs. 3 i.V.m. Abs. 1 und 4 | `S` | `W2` | `B1` | SMS-Vorleistungsdurchschnitt: DE rechnet unentgeltliche ankommende SMS in den Nenner ein, EN/FR/ES nur abgehende und übermittelte SMS |
+| [EU-BEF-269](#eu-bef-269) | Roaming-VO (`32022R0612`) | Art. 11 Abs. 1 und 3 | `U` | `W2` | `B1` | Daten-Vorleistungsdeckel pro Gigabyte, Durchschnitt pro Megabyte und offenes Dezimal- vs. Binärverständnis des Gigabyte (Spreizung ≈ 7,37 %) |
+| [EU-BEF-270](#eu-bef-270) | Roaming-VO (`32022R0612`) | Art. 14 Abs. 4 UAbs. 7 Satz 2 i.V.m. UAbs. 4–5 | `L` | `W2` | `B1` | Zusätzliche 100-EUR-Meldung und erneute Abschaltung nur bei Standardobergrenze — nicht bei selbst gewählter höherer oder niedrigerer Obergrenze |
+| [EU-BEF-271](#eu-bef-271) | Roaming-VO (`32022R0612`) | Art. 14 Abs. 4 UAbs. 7 Satz 3–4 i.V.m. ErwG 50 | `S` | `W2` | `B1` | Fortsetzungs- und Kostenhinweis: DE »In dieser Meldung« (nur 100-EUR-Meldung) vs. EN/FR Plural (Obergrenzen- und 100-EUR-Meldung) |
+| [EU-BEF-272](#eu-bef-272) | Rom-I-VO (`02008R0593-20080724`) | Art. 3 Abs. 3–4 | `U` | `W2` | `B1` | Unbestimmtes Drittstaatselement schaltet Binnenfall- und Unionsrechts-Schranken ab (samt Dänemark-Gegensatz zu Rom II) |
+| [EU-BEF-273](#eu-bef-273) | Rom-I-VO (`02008R0593-20080724`) | Art. 5 Abs. 2 UAbs. 2 i.V.m. Art. 6 Abs. 4 Buchst. b | `L` | `W2` | `B1` | Schutzgefälle zwischen Einzelbeförderung (kein Günstigkeitsvergleich, Befördererrecht wählbar) und Pauschalreise |
+| [EU-BEF-274](#eu-bef-274) | Rom-I-VO (`02008R0593-20080724`) | Art. 7 Abs. 1 i.V.m. ErwG 32 | `K` | `W2` | `B1` | Spannung zwischen Drittstaats-Massenrisiko-Ausschluss in Art. 7 Abs. 1 und ErwG 32 (Rückfall auf Art. 6) |
+| [EU-BEF-275](#eu-bef-275) | Rom-I-VO (`02008R0593-20080724`), Brüssel-Ia-VO (`02012R1215-20150226`) & Geoblocking-VO (`32018R0302`) | Rom I Art. 6 Abs. 4 Buchst. a; Brüssel Ia Art. 17 Abs. 1 Buchst. c, Art. 18 Abs. 1; Geoblocking-VO Art. 1 Abs. 6 | `K` | `W2` | `B1` | Kohärenzbruch bei reinen Auslandsdienstleistungen zwischen Art. 6 Abs. 4 Buchst. a und Brüssel Ia Art. 17–18 |
+| [EU-BEF-276](#eu-bef-276) | Rom-I-VO / Rom-II-VO (`02008R0593-20080724`, `32007R0864`) | Rom I Art. 9 Abs. 3 vs. Rom II Art. 16 | `K` | `W2` | `B1` | Asymmetrie bei drittstaatlichen Eingriffsnormen zwischen Vertragsrecht (Art. 9 Abs. 3 Rom I) und Deliktsrecht (Art. 16 Rom II) |
+| [EU-BEF-277](#eu-bef-277) | Rom-II-VO (`32007R0864`) | Art. 5 Abs. 1 | `U` | `W2` | `B1` | Dreifach negative Produkthaftungskaskade lässt Auffangstatut im Wortlaut offen |
+| [EU-BEF-278](#eu-bef-278) | Rom-II-VO (`32007R0864`) | Art. 6 Abs. 4 i.V.m. Art. 6 Abs. 2 | `U` | `W2` | `B1` | Pauschale Rechtswahlsperre des Art. 6 Abs. 4 kollidiert bei bilateralem unlauterem Wettbewerb mit Art. 6 Abs. 2 |
+| [EU-BEF-279](#eu-bef-279) | Rom-II-VO (`32007R0864`) | Art. 14 Abs. 3 i.V.m. Art. 1 Abs. 4 | `K` | `W2` | `B1` | Dänemark-Spaltung in der Unionsrechts-Schranke des Art. 14 Abs. 3 mangels Sonderklausel in Art. 1 Abs. 4 |
+| [EU-BEF-280](#eu-bef-280) | Rom-II-VO (`32007R0864`) | Art. 31 i.V.m. Art. 32 | `K` | `W2` | `B1` | Wortlautkonflikt zwischen Inkrafttreten (Art. 31) und Geltungsbeginn (Art. 32) erst durch EuGH-Homawoo aufgelöst |
+| [EU-BEF-281](#eu-bef-281) | Rom-II-VO (`32007R0864`) & Brüssel-Ia-VO (`02012R1215-20150226`) | Rom II Art. 1 Abs. 2 Buchst. g, Art. 30 Abs. 2; Brüssel Ia Art. 7 Nr. 2 | `L` | `W2` | `B1` | Persönlichkeitsrechte und Verleumdung bleiben seit 2007 trotz Prüfauftrag vollständig vom Kollisionsrecht ausgeschlossen |
+| [EU-BEF-282](#eu-bef-282) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 2 Abs. 2 Buchst. c i.V.m. Art. 3 Buchst. f und t | `U` | `W2` | `B1` | Offene Einordnung von Freizeitfahrten mit 1–2 Übernachtungen an Bord |
+| [EU-BEF-283](#eu-bef-283) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 2 Abs. 2 Buchst. d | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit der 36-Fahrgast-Grenze bei Schiffen ohne Maschinenantrieb |
+| [EU-BEF-284](#eu-bef-284) | Schiffs-Fahrgastrechte-VO (`32010R1177`) | Art. 17 Abs. 1–2 und Art. 19 Abs. 2 | `L` | `W2` | `B1` | Hafen-ohne-Terminal-Ausschluss bei Hilfeleistung und fehlender EU-Mindestsatz für Zeitfahrkarten |
+| [EU-BEF-285](#eu-bef-285) | SEPA-VO (`02012R0260-20240408`) | Art. 9 Abs. 2 | `U` | `W2` | `B1` | Art. 9 Abs. 2 erfasst nach dem Wortlaut nur die ausdrückliche Vorgabe des Kontomitgliedstaats, nach EuGH C-28/18 (VKI / Deutsche Bahn) auch das mittelbare Wohnsitzerfordernis |
+| [EU-BEF-286](#eu-bef-286) | SEPA-VO (`02012R0260-20240408`) | Art. 9 Abs. 2 i.V.m. Art. 3 Abs. 2–3 | `U` | `W2` | `B1` | Art. 9 Abs. 2 bei reinen B2B-Lastschriften: „gemäß Artikel 3 erreichbar“ als Pflicht- oder Tatsachenmerkmal (Art. 3 Abs. 3) |
+| [EU-BEF-287](#eu-bef-287) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 5a Abs. 4 Buchst. c i.V.m. Abs. 3 UAbs. 1, Abs. 4 Buchst. e und Abs. 5 | `S` | `W2` | `B1` | Divergenz beim Fristbeginn der 10-Sekunden-Gutschriftspflicht des Empfänger-ZDL (DE „von dem“ vs. EN/FR „by/par“ dem Zahler-ZDL) |
+| [EU-BEF-288](#eu-bef-288) | UGP-RL (`02005L0029-20260927`) | Anhang I Nr. 2a | `U` | `W2` | `B1` | Syntaktische Mehrdeutigkeit („nicht … oder nicht …“) bei Nachhaltigkeitssiegeln in Anhang I Nr. 2a |
+| [EU-BEF-289](#eu-bef-289) | UGP-RL (`02005L0029-20260927`) | Anhang I Nr. 4c i.V.m. Nr. 4a, 4b und Art. 2 Buchst. c, o | `L` | `W2` | `B1` | Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen in Anhang I Nr. 4c erfasst nur „ein Produkt“ |
+| [EU-BEF-290](#eu-bef-290) | Umweltinformations-RL (`32003L0004`) | Art. 4 Abs. 2 UAbs. 2 Satz 3 i.V.m. Art. 4 Abs. 1 und Abs. 2 Buchst. b, c, e | `L` | `W2` | `B1` | Emissionsklausel sperrt geistiges Eigentum, Rechtspflege und Abs.-1-Gründe nicht automatisch |
+| [EU-BEF-291](#eu-bef-291) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 9 Abs. 1 | `U` | `W2` | `B1` | Ausschluss von Strafschadenersatz steht nur in ErwG 10/42, nicht im verfügenden Text des Art. 9 Abs. 1 |
+| [EU-BEF-292](#eu-bef-292) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 10 Abs. 1–4 | `L` | `W2` | `B1` | Keine unionsrechtliche Drittfinanzierungskontrolle nach Art. 10 bei innerstaatlichen Unterlassungsklagen |
+| [EU-BEF-293](#eu-bef-293) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 11 Abs. 2 und 4 i.V.m. Art. 9 Abs. 2 | `U` | `W2` | `B1` | Bindung schweigender Verbraucher im Opt-out-System an einen unfairen Vergleich bei bloß fakultativen Schutzoptionen |
+| [EU-BEF-294](#eu-bef-294) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 22 Abs. 1 und 3 i.V.m. Art. 16 | `G` | `W2` | `B1` | Zeitliche Übergangsspaltung am 25. 6. 2023 zwischen Klageerhebung (Art. 22 Abs. 1) und Verstoßdatum (Art. 22 Abs. 3) |
+| [EU-BEF-295](#eu-bef-295) | Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), ODR-Aufhebungs-VO (`32024R3228`) | Art. 14 Abs. 2, Art. 20 Abs. 8 UAbs. 1 und Art. 24 Abs. 4 RL 2013/11/EU n. F.; Art. 5 Abs. 1 und ErwG 40 RL (EU) 2025/2647 | `K` | `W2` | `B1` | Kommissionsportal vor Ablauf der Frist für AS-Kontaktstellenmeldungen |
+| [EU-BEF-296](#eu-bef-296) | Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), Verbandsklagen-RL (`02020L1828-20260802`), CPC-VO (`02017R2394-20260912`) | Art. 5 Abs. 9 und Art. 21; Art. 4 RL (EU) 2025/2647; Anhang I Nr. (43) RL (EU) 2020/1828; Anhang Nr. 21 VO (EU) 2017/2394 | `L` | `W2` | `B1` | Antwortpflicht außerhalb der ADR-Anhangseinträge für Verbandsklagen und CPC |
+| [EU-BEF-297](#eu-bef-297) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`) | Art. 8 Buchst. e und Art. 1 Satz 2 RL 2013/11/EU | `G` | `W2` | `B1` | 90-Tage-Regelfrist mit konkret zu gewährender Verlängerung ohne bezifferte EU-Obergrenze |
+| [EU-BEF-298](#eu-bef-298) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`) | Art. 12 Abs. 1–2, Art. 9 Abs. 3, Art. 10 Abs. 2 und ErwG 45 RL 2013/11/EU | `U` | `W2` | `B1` | Verjährungsschutz aus Art. 12 ist an ein nicht bindendes AS-Ergebnis geknüpft |
+| [EU-BEF-299](#eu-bef-299) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Rom-I-VO (`02008R0593-20080724`) | Art. 11 Abs. 1 Buchst. b RL 2013/11/EU i.V.m. Art. 6 Abs. 1–2 und Abs. 4 Buchst. a–b VO (EG) Nr. 593/2008 | `K` | `W2` | `B1` | Schutz aus Art. 11 Abs. 1 Buchst. b hängt am Anwendungsbereich von Art. 6 Rom I |
+| [EU-BEF-300](#eu-bef-300) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`) | Art. 13 Abs. 3; Art. 1 Nr. 7 Buchst. b und ErwG 29–30 RL (EU) 2025/2647 | `K` | `W2` | `B2` | Datenträgerpflicht nach erfolgloser Verbraucherbeschwerde entfällt ab 20. 9. 2028 |
+| [EU-BEF-301](#eu-bef-301) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), Zahlungskonten-RL (`32014L0092`) | Art. 2 Abs. 1 UAbs. 1 und Abs. 3 RL 2013/11/EU; ErwG 5–6 RL (EU) 2025/2647; Art. 24 i.V.m. ErwG 52 RL 2014/92/EU | `K` | `W2` | `B1` | Sektoraler AS-Zugang bei Basiskontoablehnung ohne Vertragsschluss |
+| [EU-BEF-302](#eu-bef-302) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 2 vs. Art. 48 Abs. 1 UAbs. 2 | `K` | `W2` | `B1` | Eintägige Stichtags-Überschneidung am 20. November 2026 („bestehen am“ vs. „ab dem“) |
+| [EU-BEF-303](#eu-bef-303) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 3 i.V.m. Art. 24 Abs. 3–4 vs. Art. 25 Abs. 4–5 | `K` | `W2` | `B1` | Asymmetrische Teilgeltung für unbefristete Altverträge (Art. 24 Abs. 3–4 vs. fehlender Verweis auf Art. 25 Abs. 4–5) |
+| [EU-BEF-304](#eu-bef-304) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) | Art. 2 Abs. 2 Buchst. h UAbs. 1 vs. UAbs. 2 i.V.m. Art. 43 Abs. 2 | `L` | `W2` | `B1` | BNPL- und Forderungskauf-Asymmetrie zwischen 50-Tage- (UAbs. 1) und 14-Tage-Ausnahme (UAbs. 2) |
+| [EU-BEF-305](#eu-bef-305) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) | Art. 14 Abs. 4 i.V.m. Art. 18 Abs. 3 Satz 3, Art. 19 Abs. 5 und ErwG 48 | `L` | `W2` | `B1` | „Recht auf Vergessenwerden“ in Art. 14 Abs. 4 auf onkologische Erkrankungen beschränkt mit 0–15-Jahres-Umsetzungsspanne (ohne horizontale Direktwirkung) |
+| [EU-BEF-306](#eu-bef-306) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) & Verbraucherrechte-RL (`02011L0083-20260927`) | CCD2 Art. 44 Abs. 2 vs. VRRL Art. 24 Abs. 3–4 | `U` | `W2` | `B2` | Fehlende 4-%-/2-Mio.-EUR-Mindesthöchstgrenze für CPC-Geldbußen in Art. 44 Abs. 2 CCD2 gegenüber der Omnibus-Regel (VRRL Art. 24 Abs. 3–4) |
+| [EU-BEF-307](#eu-bef-307) | Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`), DSGVO (`02016R0679-20160504`) & AI Act (`02024R1689-20260727`) | CCD2 Art. 18 Abs. 8 vs. DSGVO Art. 22 Abs. 1 und AI Act Art. 86 Abs. 3, Art. 113 Buchst. c Ziff. i, Anhang III Nr. 5 Buchst. b | `K` | `W2` | `B1` | Abgesenkte Automatisierungsschwelle in Art. 18 Abs. 8 CCD2 gegenüber Art. 22 DSGVO (schützendere Sonderregel) & Stichtagsvorrang vor AI Act |
+| [EU-BEF-308](#eu-bef-308) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 3 Abs. 1b i.V.m. Art. 8 Abs. 2 | `K` | `W2` | `B1` | Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2 |
+| [EU-BEF-309](#eu-bef-309) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 11a i.V.m. Art. 6 Abs. 1 Buchst. h, Art. 10, Art. 16a Abs. 1 Buchst. s und Art. 16b Abs. 1 | `U` | `W2` | `B1` | Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen |
+| [EU-BEF-310](#eu-bef-310) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a und m i.V.m. Art. 3 Abs. 1a | `K` | `W2` | `B1` | Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung |
+| [EU-BEF-311](#eu-bef-311) | Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 16b Abs. 1 UAbs. 1 und UAbs. 3 i.V.m. Art. 10 Abs. 1; CCD2 Art. 26 Abs. 2 | `K` | `W2` | `B1` | Ewiges Widerrufsrecht ohne Belehrung (VRRL Art. 16b Abs. 1; CCD2 Art. 26 Abs. 2) sowie 12-Monate-plus-14-Tage-Kappung und fehlende Erfüllungsschranke in CCD2 |
+| [EU-BEF-312](#eu-bef-312) | Verbraucherrechte-RL (`02011L0083-20260927`, `32011L0083`) & Brüssel-Ia-VO (`02012R1215-20150226`) & Klauselrichtlinie (`01993L0013-20220528`) | VRRL Art. 2 Nr. 1 i.V.m. ErwG 17; Brüssel Ia Art. 17 Abs. 1; RL 93/13 Art. 2 Buchst. b | `U` | `W2` | `B1` | Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend) |
+| [EU-BEF-313](#eu-bef-313) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5 | `G` | `W2` | `B1` | Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit |
+| [EU-BEF-314](#eu-bef-314) | Verpackungsverordnung / PPWR (`32025R0040`) | Art. 50 Abs. 5 und Abs. 7 | `G` | `W2` | `B1` | Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote |
+| [EU-BEF-315](#eu-bef-315) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 2a RL (EU) 2019/771 vs. ErwG 40 RL (EU) 2024/1799 | `K` | `W2` | `B1` | Auslöse-Divergenz für die +12-Monats-Haftungsverlängerung: tatsächliche Nachbesserung (Art. 10 Abs. 2a) vs. Verbraucherwahl (ErwG 40 R2R) |
+| [EU-BEF-316](#eu-bef-316) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 i.V.m. Art. 10 Abs. 2a und Abs. 3 | `K` | `W2` | `B1` | Unterbliebene Folgeanpassung von Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 an die +12-Monats-R2R-Verlängerung (Art. 10 Abs. 2a) |
+| [EU-BEF-317](#eu-bef-317) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 10 Abs. 5a i.V.m. Art. 10 Abs. 2a, 3 und 5 | `U` | `W2` | `B1` | Umsetzungsgefälle durch Art. 10 Abs. 5a: 48 Monate bei fester 3-Jahres-Haftung (Abs. 3) vs. 36-Monats-Untergrenze bei reiner Verjährungsfrist (Abs. 5) |
+| [EU-BEF-318](#eu-bef-318) | Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`) | Art. 13 Abs. 2a i.V.m. Art. 13 Abs. 4 RL (EU) 2019/771 und Art. 15 RL (EU) 2024/1799 | `U` | `W2` | `B1` | Offene individuelle Zivilrechtsfolge bei unterlassener Vorabinformation über Abhilfewahl und +12-Monats-Verlängerung (Art. 13 Abs. 2a) |
+| [EU-BEF-319](#eu-bef-319) | Warenkauf-RL (`02019L0771-20260731`), Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 3 Buchst. b UAbs. 2 (WKRL) vs. Art. 18 Abs. 1 (DIRL) und Art. 13 Abs. 1 (VRRL) | `K` | `W2` | `B1` | Fehlende EU-weite 14-Tage-Rückerstattungsfrist bei Vertragsbeendigung in der Warenkauf-RL (Art. 16 Abs. 3 UAbs. 2) vs. DIRL (Art. 18 Abs. 1) und VRRL (Art. 13 Abs. 1) |
+| [EU-BEF-320](#eu-bef-320) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 3 Abs. 2 Buchst. a Ziff. i–ii | `S` | `W2` | `B2` | »Kredittilgung« kehrt beim Immobilienverzehrkredit die Zahlungsrichtung um |
+| [EU-BEF-321](#eu-bef-321) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 12 Abs. 1 und Abs. 2 Buchst. a | `S` | `W2` | `B1` | Kontokopplung bei Wohnimmobilienkrediten — Eröffnung und laufende Kontoführung |
+| [EU-BEF-322](#eu-bef-322) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 23 Abs. 4 Satz 1 und Abs. 6 Satz 2 | `G` | `W2` | `B1` | Unterschiedliche 20-Prozent-Schwellen für Fremdwährungswarnung und ESIS-Beispiel |
+| [EU-BEF-323](#eu-bef-323) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`) | Art. 43 Abs. 1 UAbs. 1 i.V.m. Art. 42 Abs. 2 | `S` | `W2` | `B1` | Am 21. März 2016 geschlossene Verträge — französischer und deutscher Stichtagswortlaut |
+| [EU-BEF-324](#eu-bef-324) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `32023L2225`) | MCD Art. 3 Abs. 1 i.V.m. CCD2 Art. 2 Abs. 2 Buchst. a–c und Abs. 3 | `G` | `W2` | `B1` | Obergrenze von 100.000 EUR bei unbesicherten Verbraucherkrediten und Renovierungsausnahme |
+| [EU-BEF-325](#eu-bef-325) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `32023L2225`) | MCD Art. 25 Abs. 1 i.V.m. Art. 2 Abs. 1, CCD2 Art. 29 Abs. 1 | `K` | `W2` | `B1` | Vorzeitige Rückzahlung — unterschiedliche Ermäßigung laufzeitunabhängiger Kreditgeberkosten |
+| [EU-BEF-326](#eu-bef-326) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 1 Abs. 6 UAbs. 1 i.V.m. Art. 2 Nr. 3 vs. ErwG 12 | `U` | `W2` | `B1` | Funktionaler Zahlungskontobegriff (Art. 1 Abs. 6) vs. zusätzliches Kriterium täglicher Nutzung für Spar-, Kreditkarten- und E-Geld-Konten (ErwG 12) |
+| [EU-BEF-327](#eu-bef-327) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 2 Nr. 2, Art. 15 Satz 1, Art. 16 Abs. 2 UAbs. 1 und Art. 19 Abs. 2 Buchst. d | `K` | `W2` | `B1` | Geduldete ohne Aufenthaltstitel: Basiskontoanspruch nach Art. 16 Abs. 2 außerhalb der Legaldefinition des Art. 2 Nr. 2 — Kündigung nach Art. 19 Abs. 2 Buchst. d beim Wechsel von Asyl zu Duldung |
+| [EU-BEF-328](#eu-bef-328) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 8 vs. Art. 4 Abs. 3 und Art. 16 Abs. 9 | `L` | `W2` | `B1` | Paketkonten: Kostenaufschlüsselung der übrigen Paketbestandteile nur bei separat erwerbbarem Zahlungskonto — kein Entbündelungsgebot außerhalb des Basiskontos |
+| [EU-BEF-329](#eu-bef-329) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 11 Abs. 2 Satz 1 vs. Satz 2 und Art. 10 Abs. 4 Buchst. e | `U` | `W2` | `B1` | Grenzüberschreitende Kontoeröffnung: Vorbehalt ausstehender Verpflichtungen sperrt dem Wortlaut nach auch das unentgeltliche 13-Monats-Verzeichnis und die Saldoübertragung |
+| [EU-BEF-330](#eu-bef-330) | Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`) | Art. 12 Abs. 3–4 und Art. 13 Abs. 1 i.V.m. Art. 2 Nr. 15; Art. 55 Abs. 2 PSD2 | `L` | `W2` | `B2` | Kontobindung über Kreditvorteile: Verlust eines individuellen Vorteils bei Auflösung des Zahlungskontos ist kein Entgelt i. S. d. Art. 12 Abs. 3 (EuGH C-778/18) |
+| [EU-BEF-331](#eu-bef-331) | Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. Geoblocking-VO (`32018R0302`) | Art. 1 Abs. 4 und Art. 15 Satz 1 PAD i.V.m. Art. 1 Abs. 3 Geoblocking-VO | `L` | `W2` | `B1` | Wohnsitzdiskriminierung bei der Kontoeröffnung durch E-Geld- und Zahlungsinstitute weder von Art. 15 PAD (nur Kreditinstitute) noch von der Geoblocking-VO (Finanzdienstleistungsausnahme) erfasst |
+| EU-BEF-332 | Zwangsarbeits-VO (`32024R3015`) | Art. 3, Art. 20, Art. 22 Abs. 1 Buchst. b, Art. 23 und Art. 37 Abs. 1 | `L` | `W2` | `B1` | Zweistufiges Sanktionsmodell ohne Direktsanktion für das Zwangsarbeitsverbot und ohne EU-Mindestbußgeldrahmen |
+| EU-BEF-333 | Zwangsarbeits-VO (`32024R3015`) | Art. 5 Abs. 1 und 3, Art. 8, Art. 9 Abs. 1–4, Art. 27, Art. 33 Abs. 2, Art. 36 und Art. 39 Abs. 3 | `K` | `W2` | `B1` | Zeitliche Vorab-Geltungsasymmetrie zwischen dem 13. Dezember 2024 und dem 14. Dezember 2027 |
+| EU-BEF-334 | Zwangsarbeits-VO (`32024R3015`) | Art. 15 | `U` | `W2` | `B1` | Parallele Zuständigkeit ohne gesetzlichen Vorrangmechanismus bei Mehrstaaten- und Mischlieferketten |
+| EU-BEF-335 | Zwangsarbeits-VO (`32024R3015`) | Art. 25 i. V. m. ErwG 48, 53, 54 und 58 | `U` | `W2` | `B1` | Unstimmigkeit zwischen Art. 25 und den Erwägungsgründen 48, 53, 54 und 58 bei Spende, Vernichtung und lebenden Tieren |
+| EU-BEF-336 | Zwangsarbeits-VO (`32024R3015`) | Art. 25, Art. 30 Abs. 3–4 | `K` | `W2` | `B1` | Fehlende ausdrückliche Art.-25-Bindung der Zollentsorgung im Grundfall des Art. 30 Abs. 3 gegenüber Art. 30 Abs. 4 |
+| EU-BEF-337 | Zwangsarbeits-VO (`32024R3015`) | Art. 26, Art. 28 und Art. 29 Abs. 1–2 | `L` | `W2` | `B1` | Zollkontrollen erst nach Art.-20-Entscheidung und Überlassungspflicht nach vier oder zwei Arbeitstagen ohne Konformitätsvermutung |
+| EU-BEF-338 | Zwangsarbeits-VO (`32024R3015`) & Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 9 Abs. 2, Art. 32 Abs. 2 und Art. 36 VO (EU) 2024/3015; Art. 4, Art. 6 und Anhang Teil I.C.1 RL (EU) 2019/1937 | `L` | `W2` | `B1` | Persönliche Hinweisgeberschutz-Lücke für nicht im beruflichen Kontext handelnde Portal-Übermittler |
+| EU-BEF-339 | Zwangsarbeits-VO (`32024R3015`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 Abs. 2 VO (EU) 2024/3015; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 | `L` | `W2` | `B2` | Zwangsarbeits-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über UGP-RL und DSA |
+| [EU-BEF-340](#eu-bef-340) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) | Art. 24 Abs. 1 UAbs. 1 Buchst. d | `S` | `W2` | `B1` | Deutsche Fassung verlangt nur geplante, nicht auch ergriffene Maßnahmen gegen die Vernichtung unverkaufter Verbraucherprodukte |
+| [EU-BEF-341](#eu-bef-341) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DelVO (EU) 2026/296 (`32026R0296`) | Art. 2 Nr. 34, Art. 23, Art. 24 Abs. 1, Art. 25 Abs. 1, 2 und 5 und Anhang VII ESPR; Art. 2 und Art. 6 DelVO (EU) 2026/296 | `G` | `W2` | `B1` | Stichtags- und Größen-Cliffs beim Vernichtungsverbot (19. 7. 2026 / 19. 7. 2030), Recycling zählt als Vernichtung |
+| [EU-BEF-342](#eu-bef-342) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DSA (`32022R2065`) | Art. 35 Abs. 1 UAbs. 1 ESPR i.V.m. Art. 29–30 DSA | `U` | `W2` | `B1` | Pauschaler Verweis des Art. 35 Abs. 1 auf Art. 30 DSA ohne die KMU-Ausnahme des Art. 29 DSA |
+| [EU-BEF-343](#eu-bef-343) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & R2R-RL (`32024L1799`) | Art. 76 und Art. 79 Abs. 3 ESPR; Art. 5 Abs. 3 RL (EU) 2024/1799 | `L` | `W2` | `B1` | Drittlands-Direktversand ohne in der Union ansässigen Schadensersatzschuldner nach Art. 76 und Kaskadenasymmetrie zur R2R-RL |
+| [EU-BEF-344](#eu-bef-344) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`), Verbandsklagen-RL (`02020L1828-20260802`, `32020L1828`) & CPC-VO (`02017R2394-20260912`) | Art. 77 und Art. 66–70 ESPR; Art. 2 Abs. 1, Art. 24 Abs. 1 UAbs. 2 und Anhang I Nr. 27 RL (EU) 2020/1828; Art. 2 Abs. 1 und Anhang VO (EU) 2017/2394 | `L` | `W2` | `B1` | ESPR seit 18. 7. 2024 vollständig in Anhang I Nr. 27 der Verbandsklagen-RL, aber nicht im CPC-Anhang |
+| [EU-BEF-345](#eu-bef-345) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`, `32024R1781`) | Art. 76 Buchst. c i.V.m. Art. 2 Nr. 44 und ErwG 117 | `K` | `W2` | `B1` | Fulfilment-Haftung nach Art. 76 Buchst. c: disjunktiver Wortlaut gegen subsidiäre Kaskade nach ErwG 117 und Importeurbegriff nach Art. 2 Nr. 44 |
+| [EU-BEF-346](#eu-bef-346) | Barrierefreiheits-RL / EAA (`32019L0882`) | Art. 2 Abs. 2 Buchst. c und Abs. 3, Art. 3 Nr. 34, Art. 4 Abs. 8, Art. 23 Abs. 2, Anhang I Abschnitt IV Buchst. c und Abschnitt V | `S` | `W1` | `B2` | FR-Berichtigung R(04) vom 19. 10. 2026: Seeverkehr („par mer“), Notruf-„réponse“ und „formats accessibles“ fehlten in der französischen Erstfassung |
+| [EU-BEF-347](#eu-bef-347) | Barrierefreiheits-RL / EAA (`32019L0882`) i.V.m. Bahnfahrgastrechte-VO (`32021R0782`) | EAA Art. 3 Nr. 33, Art. 5, Art. 19 Abs. 1 und Art. 20 Abs. 1 UAbs. 4 i.V.m. Art. 2 Abs. 1 und Art. 40 VO (EU) 2021/782 | `V` | `W1` | `B2` | Verweise der EAA auf aufgehobene VO (EG) Nr. 1371/2007, Art. 15–29 VO (EG) Nr. 765/2008 und RL 2008/57/EG — gesetzlich umgeleitet |
+| [EU-BEF-348](#eu-bef-348) | Batterien-VO (`02023R1542-20260813`) | Anhang XI Nr. 1 i.V.m. Art. 59 Abs. 3 und Art. 60 Abs. 3 | `S` | `W1` | `B1` | Deutsche Fassung des Anhangs XI Nr. 1 nennt im Nenner der Sammelquote Gerätebatterien auch für LV-Batterien, durch Nr. 1 letzter Satz aufgefangen |
+| [EU-BEF-349](#eu-bef-349) | Batterien-VO (`02023R1542-20260813`) | Art. 38 Abs. 2 und 4 i.V.m. Anhang VIII Teil A Nr. 4, Teil B und Anhang IX | `V` | `W1` | `B2` | Art. 38 Abs. 4 verweist für die technischen Unterlagen auf Anhang IX statt Anhang VIII, durch die Aufbewahrungspflichten der Module aufgefangen |
+| [EU-BEF-350](#eu-bef-350) | Batterien-VO (`02023R1542-20260813`) | Art. 39 Satz 1 i.V.m. Art. 3 Abs. 1 Nr. 33 und 47 | `S` | `W1` | `B2` | Deutsche Fassung des Art. 39 nennt als Empfänger der Zell- und Modulinformationen einen Hersteller statt des belieferten Erzeugers |
+| [EU-BEF-351](#eu-bef-351) | Batterien-VO (`02023R1542-20260813`) | Art. 53 Abs. 3 i.V.m. Art. 89 Abs. 2, 3 und 6 | `S` | `W1` | `B2` | Deutsche Fassung des Art. 53 Abs. 3 nennt Durchführungsrechtsakte statt delegierter Rechtsakte, durch Art. 89 Abs. 2 aufgefangen |
+| [EU-BEF-352](#eu-bef-352) | Batterien-VO (`02023R1542-20260813`) | Art. 71 Abs. 4 i.V.m. Anhang XII Teile A, B und C | `V` | `W1` | `B2` | Art. 71 Abs. 4 verweist für die Methode der Recycling- und Verwertungsquoten nur auf Anhang XII Teil A, durch DelVO (EU) 2025/606 erledigt |
+| [EU-BEF-353](#eu-bef-353) | Brüssel-Ia-VO (`02012R1215-20150226`) | Art. 7 Nr. 4, Art. 28 Abs. 3–4, Art. 51 Abs. 2 und Art. 63 Abs. 2 | `V` | `W1` | `B2` | Veraltete Verweise auf RL 93/7/EWG, VO (EG) Nr. 1393/2007 sowie Übergangsvorschriften zum Vereinigten Königreich — gesetzlich umgeleitet |
+| [EU-BEF-354](#eu-bef-354) | Brüssel-Ia-VO (`02012R1215-20150226`, `32012R1215`) | Art. 45 Abs. 1 Buchst. b, Art. 58 Abs. 1 UAbs. 2 und Art. 65 Abs. 2 Satz 2 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler („Rechtsbehelfeingelegt“, „auf öffentlichen Urkunden“, „in den allen Mitgliedstaaten“) |
+| [EU-BEF-355](#eu-bef-355) | CBAM-VO (`02023R0956-20251020`, `32023R0956`) | Art. 19 Abs. 4 i. V. m. Art. 19 Abs. 5 und Art. 26 Abs. 4 | `G` | `W1` | `B1` | Ein- vs. Vierjahresfrist für die vorläufige Orientierungsberechnung der Kommission in Art. 19 Abs. 4 |
+| [EU-BEF-356](#eu-bef-356) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 3 Nr. 10 | `V` | `W1` | `B2` | Verwaiste Legaldefinition »Einzelwert« in Art. 3 Nr. 10 nach Streichung der 150-EUR-Bagatellgrenze |
+| [EU-BEF-357](#eu-bef-357) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 21 Abs. 2 i. V. m. Art. 21 Abs. 1a und Abs. 3 | `V` | `W1` | `B2` | Enger Wortlautverweis in Art. 21 Abs. 2 auf Abs. 1 Unterabsatz 2 (ohne Abs. 1a), aufgefangen durch Art. 21 Abs. 3 und DurchfVO (EU) 2025/2548 |
+| [EU-BEF-358](#eu-bef-358) | CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`) | Art. 22 Abs. 1 i. V. m. Art. 6 Abs. 2 Buchst. b–c und Art. 8 Abs. 1 | `V` | `W1` | `B2` | Nicht nachgeführter Halbsatz »gemäß Artikel 8 geprüften« in Art. 22 Abs. 1 (bei zutreffendem Verweis auf Art. 6 Abs. 2 Buchst. c) |
+| [EU-BEF-359](#eu-bef-359) | CBAM-VO (`02023R0956-20251020`, `32025R2083`) | Art. 5 Abs. 5 Buchst. ga | `S` | `W1` | `B2` | Deutsche Übersetzungsabweichung in Art. 5 Abs. 5 Buchst. ga (»zugelassener CBAM-Anmelder« statt AEO-Status nach Art. 38 UZK) |
+| [EU-BEF-360](#eu-bef-360) | CBPR2 (`02021R1230-20240408`, `02020L1828-20260802`) | Art. 15 UAbs. 2 und Anhang II i.V.m. Art. 2 Abs. 1, Art. 22 und Anhang I Nr. 30 RL (EU) 2020/1828 | `V` | `W1` | `B1` | Gesetzlich umgeleiteter Verweis auf VO (EG) Nr. 924/2009 im Verbandsklagen-Anhang |
+| [EU-BEF-361](#eu-bef-361) | CER-RL (`32022L2557`) | Art. 21 Abs. 5 Satz 2 i. V. m. ErwG 40 | `S` | `W1` | `B2` | Deutscher Fehlverweis »in den Anwendungsbereich dieser Richtlinie« statt »that Directive« / »ladite directive« (NIS-2-RL) in Art. 21 Abs. 5 Satz 2 |
+| [EU-BEF-362](#eu-bef-362) | CER-RL (`32022L2557`) & DelVO (`32023R2450`) | Art. 2 Nr. 5 Ziff. v, Nr. 9 und Nr. 10 DelVO (EU) 2023/2450 i. V. m. Art. 5 Abs. 1 CER-RL | `S` | `W1` | `B2` | Deutsche Übersetzungs- und Redaktionsfehler in DelVO (EU) 2023/2450 Art. 2 Nr. 5 Ziff. v und Nr. 10 (»Einrichtung« statt Dienst) sowie Nr. 9 |
+| [EU-BEF-363](#eu-bef-363) | CPC-VO (`02017R2394-20260912`) | Art. 9 Abs. 3 Buchst. a, Art. 27 Abs. 1 Satz 2 und Anhang Nr. 29 | `S` | `W1` | `B2` | Redaktionelle Fehler der deutschen Fassung (Kasus, Numerus, Reihenfolge der Organe) |
+| [EU-BEF-364](#eu-bef-364) | CPC-VO (`02017R2394-20260912`), Data Act (`32023R2854`) & Recht auf Reparatur (`32024L1799`) | Anhang Nr. 29 und 30 i.V.m. Data Act Art. 47 und RL (EU) 2024/1799 Art. 18 | `K` | `W1` | `B2` | Doppelte Anfügung einer Nr. 29 im CPC-Anhang (Data Act und Recht auf Reparatur) — durch Berichtigung ABl. L 90848/2026 zu Nr. 30 bereinigt |
+| [EU-BEF-365](#eu-bef-365) | CPC-VO (`02017R2394-20260912`), Verbandsklagen-RL (`02020L1828-20260802`), Bahnfahrgastrechte-VO (`32021R0782`) & Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 2 Abs. 5 und Anhang Nr. 7, 13 und 14 i.V.m. RL (EU) 2020/1828 Art. 21, VO (EU) 2021/782 Art. 40 und RL (EU) 2023/2225 Art. 47 | `V` | `W1` | `B2` | Statische Altverweise der CPC-VO auf aufgehobene Rechtsakte (RL 2009/22/EG; Anhang Nr. 7, 13 und 14) — gesetzlich umgeleitet |
+| [EU-BEF-366](#eu-bef-366) | CRA (`02024R2847-20241120`) | Art. 16 Abs. 2 UAbs. 2–3 i.V.m. Art. 14 Abs. 2 Buchst. a–b | `V` | `W1` | `B1` | Redaktionsfehlverweis in Art. 16 Abs. 2 UAbs. 2 („Artikel 14 Absatz 2 Buchstabe a“ statt „Buchstabe b“) — durch UAbs. 3 und Auslegungszusammenhang aufgefangen |
+| [EU-BEF-367](#eu-bef-367) | CRA (`02024R2847-20241120`, `32024R2847`) | Art. 64 Abs. 10 | `S` | `W1` | `B2` | Berichtigungsgeschichte zu Art. 64 Abs. 10 („Absätzen 3 bis 9“ → „Absätzen 2 bis 9“) samt Satzfehler „nicht für.“ |
+| [EU-BEF-368](#eu-bef-368) | CRMA-VO (`02024R1252-20240503`) | Art. 25 Abs. 1–4 | `S` | `W1` | `B2` | Deutsche Übersetzungsabweichung in Art. 25 Abs. 3 (»System« statt Marktauswirkungsbewertung) und dreisprachiger Binnenverweis in Abs. 4 |
+| [EU-BEF-369](#eu-bef-369) | CRMA-VO (`02024R1252-20240503`) | Art. 38 Abs. 2, 3 und 6 i. V. m. Art. 34 | `V` | `W1` | `B2` | Verweis in Art. 38 Abs. 2, 3 und 6 auf einen nicht nummerierten »Art. 34 Abs. 1« statt auf den ersten Unterabsatz des Art. 34 |
+| [EU-BEF-370](#eu-bef-370) | CRMA-VO (`02024R1252-20240503`) & ESPR (`02024R1781-20240628`) | Art. 33 Abs. 2 CRMA; Art. 79 Abs. 1, 3 und Anhang VIII ESPR | `V` | `W1` | `B2` | Aufgehobener Ökodesign-Verweis in Art. 33 Abs. 2 CRMA: Umleitung auf Anhang IV ESPR nach Art. 79 Abs. 3 i. V. m. Anhang VIII und Übergang nach Abs. 1 |
+| [EU-BEF-371](#eu-bef-371) | CRMA-VO (`02024R1252-20240503`, `32024R1252`) | Art. 27 Abs. 6 und Abs. 7 Buchst. a, Art. 28 Abs. 2, Art. 31 Abs. 2, Art. 44 Abs. 1, Art. 47, Art. 48 Abs. 1 und Art. 49 Abs. 2 | `S` | `W1` | `B1` | Durch Berichtigung R(01) behobener historischer Chronologiebruch (sechs November- und zwei Mai-Stichtage in `32024R1252`) |
+| [EU-BEF-372](#eu-bef-372) | CRMA-VO (`02024R1252-20240503`, `32024R1252`) | Art. 30 Abs. 4 und Art. 43 Nr. 1 | `S` | `W1` | `B2` | Berichtigung R(02): Systembezug in Art. 30 Abs. 4 und Wiedereinfügung der Batterien-VO (EU) 2023/1542 in Art. 43 Nr. 1 |
+| [EU-BEF-373](#eu-bef-373) | CSRD (`02013L0034-20260318`, `02022L2464-20260318`, `32026L0470`) | Art. 6 Abs. 1 Buchst. c RL (EU) 2022/2464 i. V. m. Art. 19a Abs. 1 RL 2013/34/EU | `K` | `W1` | `B1` | De-Morgan-Verengung in der Überprüfungsklausel Art. 6 Abs. 1 Buchst. c CSRD (»weder … noch«), durch »insbesondere« aufgefangen |
+| [EU-BEF-374](#eu-bef-374) | CSRD (`02013L0034-20260318`, `32026L0470`) | Art. 19a Abs. 8 RL 2013/34/EU i. V. m. Art. 2 Nr. 4 Buchst. c RL (EU) 2026/470 | `V` | `W1` | `B2` | Veralteter Verweis in Art. 19a Abs. 8 RL 2013/34/EU auf den durch Omnibus I gestrichenen Absatz 6 |
+| [EU-BEF-375](#eu-bef-375) | DGA (`02022R0868-20220603`) | Art. 4 Abs. 6 | `G` | `W1` | `B1` | Ausgelaufene 15-Monats-Übergangsgrenze (24. 12. 2024) und Lücke vor Geltungsbeginn in Art. 4 Abs. 6 |
+| [EU-BEF-376](#eu-bef-376) | Digitale-Inhalte-RL (`02019L0770-20190522`) | Art. 24 Abs. 2 i.V.m. Art. 24 Abs. 1 UAbs. 2 | `S` | `W1` | `B2` | Ausgelassene Jahreszahl „2022“ in Art. 24 Abs. 2 der deutschen Fassung — durch Art. 24 Abs. 1 UAbs. 2 aufgefangen |
+| [EU-BEF-377](#eu-bef-377) | Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 3 Abs. 5 Buchst. e und Buchst. h | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 2002/65/EG und RL 2003/98/EG in Art. 3 Abs. 5 DIRL — gesetzlich umgeleitet |
+| [EU-BEF-378](#eu-bef-378) | DORA (`02022R2554-20221227`) | Art. 26 Abs. 11 Buchst. a i.V.m. Art. 26 Abs. 8 | `V` | `W1` | `B2` | Redaktionsfehlverweis in Art. 26 Abs. 11 Buchst. a (DE/EN: „Absatz 8 Unterabsatz 2“ statt „Unterabsatz 3“) — durch Del. VO 2025/1190 aufgelöst |
+| [EU-BEF-379](#eu-bef-379) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 3 Nr. 53 i.V.m. Art. 16 Abs. 1 und ErwG 42 | `K` | `W1` | `B1` | Grenzabweichung bei kleiner EbAV: Art. 3 Nr. 53 (< 100 in DE/EN/FR) vs. ErwG 42 („nicht mehr als 100“) |
+| [EU-BEF-380](#eu-bef-380) | DORA (`02022R2554-20221227`, `32022R2554`) | Art. 6 Abs. 8 Buchst. h, Art. 16 Abs. 3 Buchst. a, Art. 28 Abs. 2 und Art. 28 Abs. 9 UAbs. 1 Satz 2 | `S` | `W1` | `B2` | Nur-deutsche Übersetzungsfehler (Art. 16 Abs. 3, Art. 28 Abs. 2 und Abs. 9) sowie Berichtigung zu Art. 6 Abs. 8 Buchst. h (ABl. L 90822/2024) |
+| [EU-BEF-381](#eu-bef-381) | DSA (`32022R2065`) | Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1 | `K` | `W1` | `B1` | Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen |
+| [EU-BEF-382](#eu-bef-382) | DSGVO (`02016R0679-20160504`) | Art. 2 Abs. 3 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen |
+| [EU-BEF-383](#eu-bef-383) | DSGVO (`02016R0679-20160504`, `32016R0679`) | Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1 | `S` | `W1` | `B2` | Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert |
+| [EU-BEF-384](#eu-bef-384) | DSM-Urheberrechts-RL (`02019L0790-20190517`) i.V.m. DSA (`32022R2065`) | Art. 17 Abs. 3 UAbs. 1–2 i.V.m. Art. 2 Abs. 4 Buchst. b und Art. 89 Abs. 1–2 DSA | `V` | `W1` | `B1` | Art. 17 Abs. 3 verweist auf gestrichenen Art. 14 Abs. 1 RL 2000/31/EG — aufgefangen durch Art. 89 Abs. 2 DSA |
+| [EU-BEF-385](#eu-bef-385) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 1 Abs. 2 vs. Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65 | `K` | `W1` | `B1` | Unberührtheitsklausel des Art. 1 Abs. 2 nennt nur Art. 24, obwohl Art. 17 Abs. 3 das Hosting-Privileg verdrängt |
+| [EU-BEF-386](#eu-bef-386) | DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) | Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65 | `S` | `W1` | `B2` | Art. 17 Abs. 3 UAbs. 1 „in diesem Artikel“ (DE, DA, FI) vs. „dieser Richtlinie“ (21 Fassungen und DE-ErwG 65) |
+| [EU-BEF-387](#eu-bef-387) | E-Commerce-RL (`02000L0031-20240217`) i.V.m. DSA (`32022R2065`) | Art. 16 Abs. 1 Buchst. a und Art. 21 Abs. 2 i.V.m. Art. 89 Abs. 2 DSA | `V` | `W1` | `B1` | Altverweise auf gestrichene Art. 12–15 in Art. 16 Abs. 1a und Art. 21 Abs. 2 — aufgefangen durch Art. 89 Abs. 2 DSA |
+| [EU-BEF-388](#eu-bef-388) | E-Commerce-RL (`02000L0031-20240217`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`) | Art. 1 Abs. 5 Buchst. b, Art. 2 Buchst. a und g, Art. 5 Abs. 1 Buchst. g, Art. 7 Abs. 2, Art. 18 Abs. 2, Anhang | `V` | `W1` | `B2` | Altverweise in der konsolidierten Fassung auf aufgehobene Richtlinien (95/46/EG, 97/66/EG, 97/7/EG, 98/34/EG, 89/48/EWG, 98/27/EG u. a.) — gesetzlich aufgefangen |
+| [EU-BEF-389](#eu-bef-389) | E-Commerce-RL (`02000L0031-20240217`, `32000L0031`) | Anhang, 6. Gedankenstrich | `S` | `W1` | `B2` | Englischer Druckfehler im Anhang („consumer contacts“ statt „consumer contracts“) — einheitlich aufgefangen |
+| [EU-BEF-390](#eu-bef-390) | eIDAS-VO / NIS-2-RL (`02014R0910-20241018`, `32022L2555`) | eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42 | `V` | `W1` | `B2` | Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm |
+| [EU-BEF-391](#eu-bef-391) | Entgelttransparenz-RL (`32023L0970`) | Art. 10 Abs. 4 i.V.m. Art. 9 Abs. 10 und ErwG 43 | `S` | `W1` | `B1` | Deutsche Fassung des Art. 10 Abs. 4 ohne angemessene Frist für die Abhilfe, durch Art. 9 Abs. 10 Satz 3 aufgefangen |
+| [EU-BEF-392](#eu-bef-392) | Entgelttransparenz-RL (`32023L0970`) | Art. 20 Abs. 3 i.V.m. Art. 18 Abs. 3 und Art. 27 Abs. 1 | `S` | `W1` | `B1` | Deutsche Fassung verengt klägergünstigere Regeln in Art. 20 Abs. 3 auf eine Beweislastregelung, durch Art. 27 Abs. 1 aufgefangen |
+| EU-BEF-393 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R1093`) | Art. 29 Abs. 2 EUDR; Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093 | `S` | `W1` | `B2` | Eigenständiger deutscher Listeneintrag Arabische Republik ohne staatlichen Bezug |
+| EU-BEF-394 | Entwaldungs-VO / EUDR (`02023R1115-20260918`, `32025R2650`, `32024L1203`) | Art. 25 Abs. 1 EUDR i. d. F. von Art. 1 Nr. 16 Buchst. a VO (EU) 2025/2650; Art. 26 und Art. 28 Abs. 1 RL (EU) 2024/1203 | `V` | `W1` | `B2` | Art. 25 Abs. 1 EUDR verweist weiter auf RL 2008/99/EG mit gesetzlicher Umleitung |
+| [EU-BEF-395](#eu-bef-395) | ePrivacy-RL (`02002L0058-20091219`) | Art. 15 Abs. 1a | `V` | `W1` | `B2` | Gegenstandsloser Art. 15 Abs. 1a nach Ungültigerklärung der Vorratsdatenspeicherungs-RL 2006/24/EG (Digital Rights Ireland) |
+| [EU-BEF-396](#eu-bef-396) | ePrivacy-RL (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 2, Art. 2 Einl. und Buchst. f, Art. 4 Abs. 1a, Art. 5 Abs. 3, Art. 13 Abs. 2, Art. 15 Abs. 1–3 i.V.m. DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B1` | Veraltete Verweise auf aufgehobene Datenschutz-RL 95/46/EG und die Art.-29-Datenschutzgruppe — durch Art. 94 Abs. 2 DSGVO aufgefangen |
+| [EU-BEF-397](#eu-bef-397) | ePrivacy-RL (`02002L0058-20091219`) & VO (EU) Nr. 611/2013 (`32013R0611`) | Art. 4 Abs. 3 UAbs. 3 Satz 2 i.V.m. VO 611/2013 Art. 4 Abs. 1–2 | `S` | `W1` | `B1` | Deutsche Fassung „verschlüsseln“ in Art. 4 Abs. 3 UAbs. 3 vs. EN/FR/IT/ES „unverständlich“ — durch Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 aufgefangen |
+| [EU-BEF-398](#eu-bef-398) | EU-Geldwäscheverordnung / AMLR (`32024R1624`) | Art. 34 Abs. 5 UAbs. 1 und Abs. 4 gegenüber Art. 4 | `V` | `W1` | `B2` | Art. 34 Abs. 5 verweist in DE auf Glücksspielausnahmen, in EN und FR auf die verstärkte Sorgfalt im selben Artikel |
+| [EU-BEF-399](#eu-bef-399) | Fluggastrechte-VO / Bus / Schiff / Rom I (`32004R0261`, `32010R1177`, `32011R0181`, `32015L2302`, `02008R0593-20080724`) | VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL 2015/2302 Art. 29 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen |
+| [EU-BEF-400](#eu-bef-400) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 4 Abs. 5, Art. 7 Abs. 5, Art. 14 Abs. 7, Art. 16 Abs. 4, Art. 24, Art. 29, Art. 30 und Art. 38 (Bezugnahmen auf RL (EU) 2015/849) | `V` | `W1` | `B1` | Verweise auf RL (EU) 2015/849 ab 10. 7. 2027 über Art. 77 AMLD6 und Art. 89 AMLR umgeleitet – ohne Tabellenzeilen für Art. 18 Abs. 5–6, 19a und 19b AMLD4 |
+| [EU-BEF-401](#eu-bef-401) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 i.V.m. Art. 38 Nr. 4 | `V` | `W1` | `B2` | Unbeschadet-Klausel in Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 verweist auf Art. 19b (Korrespondenzbeziehungen) statt Art. 19a (selbst gehostete Adressen) RL (EU) 2015/849 |
+| [EU-BEF-402](#eu-bef-402) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 15 und Art. 17 Abs. 1 UAbs. 2 | `V` | `W1` | `B2` | Art. 21 Abs. 1 UAbs. 2 verweist auf „Artikel 15 Absatz 1“, obwohl Art. 15 keine Absätze hat (DE, EN, FR) |
+| [EU-BEF-403](#eu-bef-403) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) | Art. 26 Abs. 3 Satz 1–2 i.V.m. Art. 40 UAbs. 2 | `K` | `W1` | `B2` | Aus VO (EU) 2015/847 übernommene Altverfahrens-Aufbewahrung ab 25. 6. 2015 (Art. 26 Abs. 3): Höchstfrist endete am 25. 6. 2025, sechs Monate nach Geltungsbeginn |
+| [EU-BEF-404](#eu-bef-404) | Geldtransfer-VO / TFR II (`02023R1113-20230609`) & MiCA (`02023R1114-20240109`) | Art. 3 Nr. 15, Art. 38 Nr. 1 und Art. 40 TFR II i.V.m. Art. 3 Abs. 1 Nr. 15, Art. 143 Abs. 3 und Art. 149 Abs. 2 MiCA | `U` | `W1` | `B1` | Adressatenstellung von Alt-CASP im MiCA-Übergang (Art. 143 Abs. 3) unter Art. 3 Nr. 15 TFR II („gemäß Artikel 59“) offen – erledigt seit 1. 7. 2026 |
+| [EU-BEF-405](#eu-bef-405) | Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`) | Art. 5 Abs. 1, Art. 6 Abs. 2 UAbs. 2 Buchst. b, Art. 18, Art. 21 Abs. 1 UAbs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 Buchst. c und ErwG 55 | `S` | `W1` | `B2` | Deutsche Redaktionsversehen in Art. 5 Abs. 1, Art. 6 Abs. 2, Art. 18, Art. 21 Abs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 und ErwG 55 (ohne Rechtsfolge) |
+| [EU-BEF-406](#eu-bef-406) | Geoblocking-VO (`32018R0302`) | Art. 1 Abs. 6, Art. 2 Nr. 7 und 16, Art. 10 Abs. 1–2 | `S` | `W1` | `B2` | Redaktionelle Fehler in der deutschen Fassung („Zahlungsdienstleiter“, „Verordnung Nr. (EU)“, „Online-Schnittstelle“) |
+| [EU-BEF-407](#eu-bef-407) | Geoblocking-VO (`32018R0302`) | Art. 10 Abs. 1 und 3 | `V` | `W1` | `B2` | Erledigte Änderungsnormen in Art. 10 Abs. 1 und 3 auf aufgehobene Durchsetzungsakte (VO 2006/2004, RL 2009/22/EG) |
+| [EU-BEF-408](#eu-bef-408) | Geschäftsgeheimnis-RL (`32016L0943`) | Art. 16 UAbs. 2 i.V.m. UAbs. 1, Art. 9 Abs. 1 und Art. 4 Abs. 3 Buchst. b–c | `K` | `W1` | `B1` | Zwangsgeldpflicht nur für Maßnahmen nach Art. 10 und 12, nicht nach Art. 9 — über Art. 4 Abs. 3 Buchst. b–c und Art. 10/12 aufgefangen |
+| [EU-BEF-409](#eu-bef-409) | Geschäftsgeheimnis-RL (`32016L0943`) & DSGVO (`02016R0679-20160504`) | Art. 9 Abs. 4 und ErwG 35 i.V.m. DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf die aufgehobene Datenschutz-RL 95/46/EG in Art. 9 Abs. 4 — durch Art. 94 Abs. 2 DSGVO aufgefangen |
+| [EU-BEF-410](#eu-bef-410) | Hinweisgeber-RL (`02019L1937-20241230`) | Art. 26 Abs. 2 i.V.m. Art. 8 Abs. 3 und 6 | `S` | `W1` | `B1` | Übergangsfrist Art. 26 Abs. 2: Sprachfassungsanomalien in DE, IT und NL durch Fristablauf erledigt |
+| [EU-BEF-411](#eu-bef-411) | Hinweisgeber-RL (`02019L1937-20241230`) & DMA (`32022R1925`) | Anhang Teil I.E.2 Ziff. vii und Teil I.J Ziff. iv i.V.m. Art. 51 DMA | `V` | `W1` | `B2` | Falsche Datumsangaben in den Anhangseinträgen zum DMA (Amtsblattdatum) und zur CSDDD (Erlassdatum) |
+| [EU-BEF-412](#eu-bef-412) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) | Art. 20 Abs. 1 Buchst. c samt Fußnote i.V.m. ErwG 99 | `V` | `W1` | `B2` | Prozesskostenhilfe in grenzüberschreitenden Zivilverfahren mit Verweis auf die Mediations-RL 2008/52/EG statt auf die PKH-RL 2003/8/EG |
+| [EU-BEF-413](#eu-bef-413) | Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) & GPSR (`02023R0988-20260529`), NIS-2-RL (`02022L2555-20221227`), Warenkauf-RL (`02019L0771-20260731`), Verbraucherkredit-RL (`02023L2225-20231030`) | Anhang Teil I.C.1 Ziff. i, Teil I.I Ziff. iv und vii, Teil I.J Ziff. iii i.V.m. ErwG 19; Art. 50 GPSR, Art. 44 NIS-2-RL, Art. 23 WKRL, Art. 47 CCD2 | `V` | `W1` | `B2` | Anhang nennt aufgehobene Rechtsakte (RL 2001/95/EG, 1999/44/EG, 2008/48/EG, (EU) 2016/1148), aufgefangen durch Umleitungsnormen der Nachfolgeakte |
+| [EU-BEF-414](#eu-bef-414) | Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`) | Art. 2 Nr. 24 und Art. 11 Abs. 3 IFReg; Art. 114 UAbs. 1 und 2 sowie Anhang II PSD2 | `V` | `W1` | `B2` | PSD1-Altverweise in der IFReg werden seit 13. Januar 2018 gesetzlich auf die PSD2 umgeleitet |
+| [EU-BEF-415](#eu-bef-415) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32016R0679`, `32024L1760`) | Art. 27 Abs. 5 Satz 2 i. V. m. Art. 4 Nr. 1 DSGVO und ErwG 76 der Erstfassung | `V` | `W1` | `B2` | Der deutsche DSGVO-Verweis in Art. 27 Abs. 5 nennt Absatz 1 statt Nummer 1 |
+| [EU-BEF-416](#eu-bef-416) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`) | Art. 2 Abs. 5 Satz 1 i. V. m. Satz 2 und Art. 2 Abs. 1–2 | `S` | `W1` | `B2` | Art. 2 Abs. 5 verbindet die alternativen Richtlinientatbestände im deutschen Satz 1 mit und |
+| [EU-BEF-417](#eu-bef-417) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`) | Art. 27 Abs. 5 Satz 1 und ErwG 76 Satz 7 der Erstfassung | `K` | `W1` | `B1` | Art. 27 verlangt fünf Jahre Veröffentlichung von Sanktionsbeschlüssen, ErwG 76 nennt drei Jahre |
+| [EU-BEF-418](#eu-bef-418) | Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`) | Art. 8 Abs. 2 Buchst. a i. V. m. Art. 4 Nr. 6 Buchst. a und ErwG 39 RL (EU) 2026/470 | `S` | `W1` | `B2` | Im deutschen Art. 8 Abs. 2 Buchst. a fehlt das Bezugswort Informationen |
+| [EU-BEF-419](#eu-bef-419) | Maschinen-VO (`02023R1230-20260727`) | Art. 46 Abs. 2 Buchst. c und d i.V.m. Art. 11 Abs. 5–6 und Art. 16 Abs. 2 Buchst. c | `V` | `W1` | `B2` | Art. 46 Abs. 2 Buchst. c verweist auf Identifikations- statt Kontaktangaben (Art. 11 Abs. 5 statt 6) — durch Auffangtatbestand Buchst. d aufgefangen |
+| [EU-BEF-420](#eu-bef-420) | MiCA (`02023R1114-20240109`) | Art. 43 Abs. 4, Art. 49 Abs. 5, Art. 59 Abs. 1 Buchst. b, Art. 61 Abs. 1 UAbs. 1, Art. 70 Abs. 2, Art. 111 Abs. 5 Buchst. h | `S` | `W1` | `B2` | Nur-deutsche Verweis- und Übersetzungsfehler (u. a. „Absatz 22“, „Marktteilnehmer“), von Berichtigung R(04) nicht erfasst |
+| [EU-BEF-421](#eu-bef-421) | MiCA (`02023R1114-20240109`) | Art. 143 Abs. 2 Buchst. a i.V.m. Art. 149 Abs. 2 | `G` | `W1` | `B1` | Eintägige Stichtagslücke am 30. 12. 2024 für Marketingmitteilungen zu Alt-Token (DE/EN/FR „nach dem“/„after“/„après“) |
+| [EU-BEF-422](#eu-bef-422) | MiCA (`02023R1114-20240109`) & DORA (`02022R2554-20221227`) | Art. 34 Abs. 10–11, Art. 68 Abs. 7 und Art. 149 Abs. 2–3 MiCA vs. Art. 2 Abs. 1 Buchst. f und Art. 64 DORA | `K` | `W1` | `B1` | Erledigter Verweisungsvorlauf auf DORA vor dem 17. 1. 2025 (ART-Emittenten ab 30. 6. 2024, CASP ab 30. 12. 2024) |
+| [EU-BEF-423](#eu-bef-423) | NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | Art. 10 Abs. 9 und Art. 27 Abs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler in Art. 27 Abs. 1 („Artikel 4“) und Art. 10 Abs. 9 („Absatz 12 Absatz 1“) |
+| [EU-BEF-424](#eu-bef-424) | NIS-2-RL (`02022L2555-20221227`, `32022L2555`) | Art. 33 Abs. 4 Einleitungssatz | `S` | `W1` | `B2` | Berichtigung R(04) zu Art. 33 Abs. 4 („wesentliche“ → „wichtige Einrichtungen“) |
+| [EU-BEF-425](#eu-bef-425) | NZIA (`02024R1735-20250817`) | Art. 3 Nr. 11 | `S` | `W1` | `B2` | Deutscher Übersetzungsfehler in Art. 3 Nr. 11 (»Richtlinie (EU) 2024/1252« statt Verordnung/Regulation/règlement) |
+| [EU-BEF-426](#eu-bef-426) | NZIA (`02024R1735-20250817`) | Art. 14 Abs. 3 | `S` | `W1` | `B2` | Deutscher Verweisfehler in Art. 14 Abs. 3 (»in den Absätzen 38 und 39« statt Artikel 38 und 39 nach EN/FR) |
+| [EU-BEF-427](#eu-bef-427) | NZIA (`02024R1735-20250817`) | Art. 46 Abs. 7 | `S` | `W1` | `B2` | Deutsche Phantomklausel »zur Änderung des Anhangs X« in Art. 46 Abs. 7 ohne Gegenstück in EN/FR und ohne nummerierten Anhang |
+| [EU-BEF-428](#eu-bef-428) | NZIA (`02024R1735-20250817`) & DelVO (`32025R1477`) | Art. 9 Abs. 9 und Art. 23 Abs. 1 NZIA; Art. 1 Nr. 2–3 DelVO (EU) 2025/1477 | `S` | `W1` | `B2` | Mehrfache deutsche Bezeichnung der NZIA als »Richtlinie« statt Verordnung in Art. 9 Abs. 9, Art. 23 Abs. 1 und DelVO (EU) 2025/1477 Art. 1 Nr. 2–3 |
+| [EU-BEF-429](#eu-bef-429) | NZIA (`02024R1735-20250817`) & DVO (`32026R0718`) | Art. 25 Abs. 1, 5 und Art. 49 Abs. 3 NZIA; Art. 2–3 und ErwG 16 DVO (EU) 2026/718 | `K` | `W1` | `B1` | Abgelaufenes zweijähriges Vergabe-Übergangsfenster (Art. 49 Abs. 3) zum Geltungsbeginn der DVO (EU) 2026/718 am 30. Juni 2026 |
+| [EU-BEF-430](#eu-bef-430) | NZIA (`02024R1735-20250817`, `32024R1735`) | Art. 14 Abs. 4, 5 und 6 | `S` | `W1` | `B2` | Französischer Verweisfehler in Art. 14 Abs. 6 (»paragraphe 4« statt Absatz 5 / paragraph 5 in DE und EN) |
+| [EU-BEF-431](#eu-bef-431) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 2 Einl., Art. 3 Abs. 4 und Art. 4 Abs. 3 | `V` | `W1` | `B2` | Gesetzlich umgeleitete Richtlinienverweise zu Begriffsbestimmungen und Datenschutz |
+| [EU-BEF-432](#eu-bef-432) | Offenes Internet / TSM (`02015R2120-20240515`) | Art. 4 Abs. 4 UAbs. 1 und Art. 5 Abs. 1 UAbs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler bei Rechtsbehelfen und Netzneutralitätsaufsicht |
+| [EU-BEF-433](#eu-bef-433) | Offenes Internet / TSM (`02015R2120-20240515`, `32015R2120`) | Art. 3 Abs. 3 UAbs. 3 Buchst. c i.V.m. ErwG 15 | `S` | `W1` | `B2` | Unterschiedliche Konjunktionen beim Verkehrsmanagement gegen Überlastung |
+| [EU-BEF-434](#eu-bef-434) | Open-Data-RL (`32019L1024`) | Art. 1 Abs. 2 Buchst. e i. V. m. Buchst. d Ziff. i und Buchst. f | `V` | `W1` | `B2` | Altverweis auf die Vertraulichkeitsdefinition der aufgehobenen Richtlinie 2008/114/EG |
+| [EU-BEF-435](#eu-bef-435) | Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`) | Art. 6 Satz 2 DVO | `K` | `W1` | `B2` | Deutsche Redaktionsklammer beim Geltungsbeginn der HVD-DVO |
+| [EU-BEF-436](#eu-bef-436) | Pauschalreiserichtlinie (`32015L2302`) | Art. 3 Nr. 1 Buchst. c | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet |
+| [EU-BEF-437](#eu-bef-437) | Produkthaftungs-RL (`02024L2853-20241118`) | Art. 21 UAbs. 2 i.V.m. Anhang | `V` | `W1` | `B2` | Verweis auf nicht existierenden „Artikel 2 Absatz 5“ in der Anhangs-Entsprechungstabelle |
+| [EU-BEF-438](#eu-bef-438) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Produkthaftungs-RL (`02024L2853-20241118`) | Art. 43 Abs. 2 GPSR i.V.m. Art. 21 RL (EU) 2024/2853 | `V` | `W1` | `B1` | Veralteter Verweis auf RL 85/374/EWG in Art. 43 Abs. 2 GPSR — ab 9. 12. 2026 durch Art. 21 RL (EU) 2024/2853 umgeleitet |
+| [EU-BEF-439](#eu-bef-439) | Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) | Art. 9 Abs. 6, 11; Art. 11 Abs. 3; Art. 16 Abs. 3; Art. 19 Buchst. a–b; Art. 22 Abs. 9 | `S` | `W1` | `B2` | Verbindliche Amtsblatt-Berichtigung L 2023/90192 ersetzt „E-Mail-Adresse“ zehnmal durch „elekronische Adresse“ |
+| [EU-BEF-440](#eu-bef-440) | PSD2 (`02015L2366-20250117`) | Art. 4 Nr. 41–42; Art. 18 Abs. 6; Art. 38 Abs. 3; Art. 61 Abs. 4; Art. 65 Abs. 3; Art. 94 Abs. 1 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 95/46/EG, VO 45/2001, RL 2008/48/EG (inkl. Art. 18 Abs. 6) und RL 2002/21/EG — gesetzlich umgeleitet |
+| [EU-BEF-441](#eu-bef-441) | PSD2 (`02015L2366-20250117`) | Art. 62 Abs. 4; Art. 65 Abs. 6; Art. 67 Abs. 3 Buchst. a; Art. 89 Abs. 2; Art. 103 Abs. 1; Art. 108 Buchst. d; Art. 112 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in Art. 67 Abs. 3, Art. 89 Abs. 2, Art. 108 Buchst. d sowie vier Tippfehler (ABl. L 337, unverändert konsolidiert) |
+| [EU-BEF-442](#eu-bef-442) | PSD2 (`02015L2366-20250117`) | Art. 107 Abs. 1 i.V.m. Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 | `K` | `W1` | `B1` | Redaktionelle Auslassung von Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 in der Vorbehaltsliste des Art. 107 Abs. 1 — durch Richtlinientext selbst aufgefangen |
+| [EU-BEF-443](#eu-bef-443) | R2R-RL (`32024L1799`) & Warenkauf-RL (`02019L0771-20260731`) | Art. 21 und Art. 22 Abs. 1 UAbs. 3 vs. ErwG 44 RL (EU) 2024/1799 | `K` | `W1` | `B1` | Eintägige Stichtagskollision am 31. Juli 2026 zwischen Art. 21/Art. 22 („ab dem 31. Juli 2026“) und ErwG 44 („nach dem 31. Juli 2026“) |
+| [EU-BEF-444](#eu-bef-444) | Roaming-VO (`32022R0612`) | Art. 8 Abs. 1 UAbs. 1 Buchst. a i.V.m. Art. 9 Abs. 1–2 | `V` | `W1` | `B1` | Aufschlagsdeckel für abgehende Anrufe verweist auf Art. 9 Abs. 2 (Berechnungszeitraum) statt auf Art. 9 Abs. 1 (Obergrenze) |
+| [EU-BEF-445](#eu-bef-445) | Rom-I-VO (`02008R0593-20080724`) | Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet |
+| [EU-BEF-446](#eu-bef-446) | Rom-I-VO (`02008R0593-20080724`, `32008R0593`) | Art. 28 i.V.m. Art. 29 UAbs. 2 | `S` | `W1` | `B1` | Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben |
+| [EU-BEF-447](#eu-bef-447) | SEPA-VO (`02012R0260-20240408`) & PSD2 (`02015L2366-20250117`) | Art. 5c Abs. 8 UAbs. 1–2 und Abs. 9 SEPA-VO vs. Art. 88 Abs. 1, 2 und 5 PSD2 | `K` | `W1` | `B1` | VoP-Erstattungspflicht nach Art. 5c Abs. 8 SEPA-VO verdrängt die Haftungsfreistellung nach Art. 88 Abs. 2 und 5 PSD2 für Euro-Überweisungen ab 9. 10. 2025 |
+| [EU-BEF-448](#eu-bef-448) | SEPA-VO (`02012R0260-20240408`) i.V.m. PSD2 (`02015L2366-20250117`) und DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 2 Buchst. e, Art. 2 Nr. 8, Art. 5 Abs. 2–3 und Art. 10 Abs. 4 SEPA-VO i.V.m. Art. 114 PSD2 und Art. 94 Abs. 2 DSGVO | `V` | `W1` | `B2` | Veraltete Verweise der SEPA-VO auf RL 2007/64/EG, RL 2006/48/EG und RL 95/46/EG — gesetzlich umgeleitet |
+| [EU-BEF-449](#eu-bef-449) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 2 Nr. 7, Art. 5a Abs. 1 UAbs. 2 und Abs. 3 UAbs. 1 | `S` | `W1` | `B2` | Deutsche Redaktionsfehler in Art. 2 Nr. 7 und Art. 5a Abs. 1, 3 („Zahlungvorgängen“, „erreichbar sind,“, „dem welchem Kalendertag“) — von der Berichtigung R(03) nicht erfasst |
+| [EU-BEF-450](#eu-bef-450) | SEPA-VO (`02012R0260-20240408`, `32024R0886`) | Art. 5d Abs. 2 UAbs. 1 und Abs. 3 i.V.m. ErwG 25 VO (EU) 2024/886 | `S` | `W1` | `B1` | Berichtigung R(03) zu Art. 5d Abs. 2 UAbs. 1: DE-Erstfassung „müssen … nicht … überprüfen“ (Pflichtbefreiung) vs. berichtigtes Verbot transaktionsbasierter Sanktionsprüfung |
+| [EU-BEF-451](#eu-bef-451) | UGP-RL (`02005L0029-20260927`), Verbraucherrechte-RL (`02011L0083-20260927`), Warenkauf-RL (`02019L0771-20260731`), Pauschalreise-RL (`32015L2302`) & DSGVO (`02016R0679-20160504`) | UGP Art. 3 Abs. 9, Art. 6 Abs. 1 Buchst. g, Anhang I Nr. 26, 29, Anhang II; VRRL Art. 31; WKRL Art. 23; PRRL Art. 29; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veraltete Richtlinienverweise der UGP-RL (2002/65, 1999/44, 97/7, 90/314, 95/46) — gesetzlich umgeleitet |
+| [EU-BEF-452](#eu-bef-452) | Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`) | RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2 | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen |
+| [EU-BEF-453](#eu-bef-453) | Verbandsklagen-RL (`02020L1828-20260802`) | Anhang I Nr. (1), (5), (11), (18), (19), (42), (44) | `V` | `W1` | `B2` | Statische Altverweise in Anhang I auf aufgehobene Rechtsakte (Nr. 1, 5, 11, 18, 19, 42, 44 u. a.) — umgeleitet bzw. erledigt |
+| [EU-BEF-454](#eu-bef-454) | Verbandsklagen-RL (`02020L1828-20260802`) | Art. 2 Abs. 2 | `S` | `W1` | `B2` | Deutscher Verweisungs- und Textfehler in Art. 2 Abs. 2 („gemäß Artikel 1“ statt „Absatz 1“ / „in Anhang I in Bezug genommenen“) |
+| [EU-BEF-455](#eu-bef-455) | Verbandsklagen-RL (`02020L1828-20260802`) i.V.m. DSA (`32022R2065`), Data Act (`02023R2854-20231222`), AI Act (`02024R1689-20260727`), Recht auf Reparatur (`32024L1799`) & CRA (`02024R2847-20241120`) | Anhang I Nr. (67)–(72); DSA Art. 90; Data Act Art. 48; AI Act Art. 110; RL (EU) 2024/1799 Art. 17; CRA Art. 67 | `K` | `W1` | `B2` | Dreifache Änderungsbefehls-Kollision („Nummer (68)“ in DSA, Data Act, AI Act & „(69)“ in R2R/CRA) in Anhang I |
+| [EU-BEF-456](#eu-bef-456) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Pauschalreise-RL (`32015L2302`), ODR-Aufhebungs-VO (`32024R3228`), ADR-Modernisierungs-RL (`32025L2647`) | Art. 5 Abs. 2 Buchst. e RL 2013/11/EU a. F.; Art. 7 Abs. 2 Buchst. g RL (EU) 2015/2302; Art. 1–2 VO (EU) 2024/3228; Art. 1 Nr. 4 Buchst. b, Art. 2 und Art. 5 Abs. 1 RL (EU) 2025/2647 | `V` | `W1` | `B2` | Gegenstandslose ODR-Verweise in ADR- und Pauschalreise-Richtlinie bis 19. 9. 2028 |
+| [EU-BEF-457](#eu-bef-457) | Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), DSGVO (`02016R0679-20160504`) | Art. 5 Abs. 2 Buchst. f und Art. 17 Abs. 3 RL 2013/11/EU a. F. i.V.m. Art. 94 Abs. 1–2 DSGVO | `V` | `W1` | `B2` | Zwei umgeleitete Altverweise auf die Datenschutzrichtlinie 95/46/EG |
+| [EU-BEF-458](#eu-bef-458) | Verbraucherkredit-RL (`02023L2225-20231030`) | Art. 10 Abs. 5 Buchst. d i.V.m. Anhang I | `V` | `W1` | `B2` | Unberichtigt gebliebener „Buchstabe b“-Verweis in Anhang I trotz Berichtigung ABl. L 90798/2026 in Art. 10 Abs. 5 Buchst. d |
+| [EU-BEF-459](#eu-bef-459) | Verbraucherkredit-RL (`02023L2225-20231030`) & Verbraucherrechte-RL (`02011L0083-20260927`) | CCD2 Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 i.V.m. VRRL Art. 16b Abs. 6 | `V` | `W1` | `B2` | Veraltete Verweise auf aufgehobene RL 2002/65/EG in Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 — gesetzlich umgeleitet |
+| [EU-BEF-460](#eu-bef-460) | Verbraucherrechte-RL (`02011L0083-20260927`) | Art. 16 Abs. 1 Buchst. a, Abs. 3 und Art. 16b Abs. 7 Buchst. b | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“) |
+| [EU-BEF-461](#eu-bef-461) | Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`) | VRRL Art. 15 Abs. 1 i.V.m. CCD2 Art. 47 UAbs. 2, 4 und Anhang IV | `V` | `W1` | `B2` | Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet |
+| [EU-BEF-462](#eu-bef-462) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `02011L0083-20260927`) | Anhang II Teil B Abschnitt 14 Nr. 2 | `V` | `W1` | `B1` | ESIS-Sprachangabe — falsch bezifferter Verweis auf die Fernabsatzrichtlinie |
+| [EU-BEF-463](#eu-bef-463) | Wohnimmobilienkredit-RL / MCD (`02014L0017-20231230`, `02011L0083-20260927`, `32016R0679`, `32023L2225`) | Art. 3 Abs. 3 Buchst. a, Art. 14 Abs. 7 und Art. 18 Abs. 5 Buchst. b | `V` | `W1` | `B1` | Gesetzlich umgeleitete MCD-Verweise auf Kreditinformation, Fernabsatz und Datenschutz |
+| [EU-BEF-464](#eu-bef-464) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 9, Art. 28 Abs. 1 UAbs. 2 Buchst. a und ErwG 17 | `S` | `W1` | `B2` | Deutsche Amtsblatt-Redaktionsfehler in ErwG 17, Art. 9 und Art. 28 Abs. 1 UAbs. 2 Buchst. a (unberichtigt; R(01)–R(03) ohne DEU) |
+| [EU-BEF-465](#eu-bef-465) | Zahlungskonten-RL / PAD (`32014L0092`) | Art. 16 Abs. 2 UAbs. 2 i.V.m. ErwG 37 | `S` | `W1` | `B2` | Echtes-Interesse-Vorbehalt: DE Grundrechte vs. EN/FR/IT/NL/ES Grundfreiheiten der Verträge als Schranke |
+| [EU-BEF-466](#eu-bef-466) | Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`) | Art. 19 Abs. 1 vs. Abs. 3–4; Art. 55 Abs. 3 PSD2 | `K` | `W1` | `B2` | PSD-Unterstellung der Basiskonto-Rahmenverträge nennt Abs. 3 (nationale Missbrauchskündigung) nicht als Ausnahme, obwohl Abs. 4 ihn einbezieht |
+| [EU-BEF-467](#eu-bef-467) | Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. PSD2 (`02015L2366-20250117`), Verbraucherkredit-RL (`02023L2225-20231030`) & DSGVO (`02016R0679-20160504`) | Art. 1 Abs. 7; Art. 2 Nr. 4, 6, 7, 9; Art. 4 Abs. 1; Art. 5 Abs. 1; Art. 10 Abs. 4 Buchst. e und Abs. 6; Art. 11 Abs. 2; Art. 12 Abs. 3; Art. 16 Abs. 4, 7, 8; Art. 17 Abs. 8; Art. 19 Abs. 1; ErwG 52 | `V` | `W1` | `B1` | Veraltete Verweise auf RL 2007/64/EG (11 Stellen), RL 2005/60/EG, RL 2008/48/EG und RL 95/46/EG — gesetzlich umgeleitet |
+| EU-BEF-468 | Zwangsarbeits-VO (`32024R3015`) | Art. 14 Abs. 2 Buchst. b | `S` | `W1` | `B1` | Sprachfassungsabweichung bei der Priorisierung: deutsche Beschränkung auf Menge statt Menge oder Volumen |
+| EU-BEF-469 | Zwangsarbeits-VO (`32024R3015`) | Art. 27 Abs. 3 | `S` | `W1` | `B2` | Sprachfassungsabweichung in der Binnenverweisung des Art. 27 Abs. 3: Absatz 1 statt Absatz 2 |
+| EU-BEF-470 | Zwangsarbeits-VO (`32024R3015`) | Art. 37 Abs. 4 | `S` | `W1` | `B2` | Deutscher Redaktionsverweis auf Artikel 11 Ziffer i statt Buchstabe i in Art. 37 Abs. 4 |
+| [EU-BEF-471](#eu-bef-471) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) | Art. 69 Abs. 5 Satz 1 | `S` | `W1` | `B2` | Konsolidierte deutsche Fassung übernimmt die Berichtigung R(03) in Art. 69 Abs. 5 fehlerhaft (der Risikos statt des Risikos) |
+| [EU-BEF-472](#eu-bef-472) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`) | Anhang III Buchst. g und k, Art. 27 Abs. 6–7, Art. 31 Abs. 3 Buchst. a–b und Art. 32 Abs. 1 ESPR; Art. 15–16 GPSR | `V` | `W1` | `B2` | Fehlverweise in Anhang III Buchst. g und k sowie Art. 31 Abs. 3, durch Auffangnormen neutralisiert |
+| [EU-BEF-473](#eu-bef-473) | Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Verbandsklagen-RL (`02020L1828-20260802`) | Art. 77 ESPR; Anhang I Nr. 27 RL (EU) 2020/1828 | `S` | `W1` | `B2` | Deutsche ELI-Angabe eli/agree statt eli/reg für die VO (EU) 2024/1781 in Art. 77 ESPR und Anhang I Nr. 27 der Verbandsklagen-RL |
 ---
 
 ## Befundkarten
@@ -526,7 +535,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/MiCA/GeltungUndTokenKategorien.lean` (`theorem art13_widerrufsrecht_grenzen`)
 - **Sachverhalt & Auslösefall (AK-3):** Kleinanleger, die andere Kryptowerte direkt vom Anbieter oder über einen platzierenden CASP erwerben, haben nach Art. 13 Abs. 1 ein Widerrufsrecht: „Kleinanleger haben eine Frist von 14 Kalendertagen“. Zwei Umstände, die der Anbieter selbst steuert, beseitigen es. (1) Setzt der Anbieter nach Art. 10 Abs. 1 eine Zeichnungsfrist, „so kann das Widerrufsrecht nach Ablauf der Zeichnungsfrist nicht mehr ausgeübt werden“ (Art. 13 Abs. 5). Eine Mindestdauer der Zeichnungsfrist sieht Art. 10 Abs. 1 nicht vor; er regelt für Anbieter, „die für ihr öffentliches Angebot dieser Kryptowerte eine Frist setzen“, nur die Veröffentlichung des Ergebnisses. Kauft ein Kleinanleger am letzten Zeichnungstag, kann er nur noch am Kauftag widerrufen (Lean: verbleibende Zeichnungsfrist `0`, Tag `0` → `.ja`, Tag `1` → `.nein`; bei `3` verbleibenden Tagen ist Tag `4` ausgeschlossen). (2) Das Widerrufsrecht „gilt nicht, wenn die Kryptowerte bereits vor ihrem Kauf durch den Kleinanleger zum Handel zugelassen waren“ (Art. 13 Abs. 4). Führt der Anbieter die Handelszulassung vor Verkaufsbeginn herbei, entfällt das Widerrufsrecht für alle Käufer (Lean: `.nein`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Schutzlücke (`L`): Bestand und Dauer des Widerrufsrechts hängen an Umständen, die der verpflichtete Anbieter gestaltet. Die Kappung ist nach ErwG 37 gewollt. Der Befund erreicht dennoch `W3`, weil Anbieter die 14-tägige Schutzwirkung durch eine kurze Zeichnungsfrist auf den Kauftag verkürzen oder durch eine vorgezogene Handelszulassung vollständig ausschalten können (gezielte Ausschaltung durch Adressatengestaltung, vgl. EU-BEF-001 und EU-BEF-004).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 37 belegt die bewusste Entscheidung: Um zeitlich begrenzte Angebote abzuschließen, „sollte das Widerrufsrecht vom Kleinanleger nach Ablauf der Zeichnungsfrist nicht mehr ausgeübt werden“; der Ausschluss bei Handelszulassung wird damit begründet, „da der Preis der betreffenden Kryptowerte in diesem Falle von den Schwankungen der Märkte für Kryptowerte abhängig wäre“. Eine Mindestzeichnungsfrist, eine Fristhemmung bei fehlender Belehrung (Art. 13 Abs. 3 verlangt nur die Information im Whitepaper) oder ein Umgehungsverbot enthält die Verordnung nicht. Das Widerrufsrecht für Fernabsatz-Finanzdienstleistungen ist nach ErwG 37 verdrängt (EU-BEF-197). Die Wohlverhaltenspflichten des Art. 14 erlauben allenfalls ein aufsichtsrechtliches Vorgehen gegen missbräuchliche Gestaltungen, begründen aber kein Widerrufsrecht. EuGH-Rechtsprechung zu Art. 13 fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 37 belegt die bewusste Entscheidung: Um zeitlich begrenzte Angebote abzuschließen, „sollte das Widerrufsrecht vom Kleinanleger nach Ablauf der Zeichnungsfrist nicht mehr ausgeübt werden“; der Ausschluss bei Handelszulassung wird damit begründet, „da der Preis der betreffenden Kryptowerte in diesem Falle von den Schwankungen der Märkte für Kryptowerte abhängig wäre“. Eine Mindestzeichnungsfrist, eine Fristhemmung bei fehlender Belehrung (Art. 13 Abs. 3 verlangt nur die Information im Whitepaper) oder ein Umgehungsverbot enthält die Verordnung nicht. Das Widerrufsrecht für Fernabsatz-Finanzdienstleistungen ist nach ErwG 37 verdrängt (EU-BEF-204). Die Wohlverhaltenspflichten des Art. 14 erlauben allenfalls ein aufsichtsrechtliches Vorgehen gegen missbräuchliche Gestaltungen, begründen aber kein Widerrufsrecht. EuGH-Rechtsprechung zu Art. 13 fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Kappung nach Abs. 5, der Ausschluss nach Abs. 4 und die fehlende Mindestzeichnungsfrist stehen im Verordnungstext. Das Modell zählt die verbleibende Zeichnungsfrist in ganzen Kalendertagen ab dem Kauftag und übergibt die Kleinanlegereigenschaft als Parameter; eine aufsichtsrechtliche Beanstandung extrem kurzer Zeichnungsfristen nach Art. 14 ist nicht modelliert.
 
 ---
@@ -588,7 +597,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** Vorgängerverordnung (EG) Nr. 1371/2007 Art. 3 Nr. 12, Art. 16 und Art. 18 Abs. 2 (ELI `http://data.europa.eu/eli/reg/2007/1371/oj`); Auslegungsleitlinien der Kommission 2015 zu VO (EG) Nr. 1371/2007 (`52015XC0704(01)`, ABl. C 220 vom 4. 7. 2015, Ziff. 4.3 und 4.4.1); englische und französische Fassungen von Art. 3 Nr. 17 (`actual or expected arrival`, `arrivée réelle ou prévue`) und Art. 20 Abs. 2 (`Where the delay referred to in paragraph 1 amounts to 60 minutes or more`, `Lorsque le retard visé au paragraphe 1 est de 60 minutes ou plus`) aus CELLAR `32021R0782`; EuGH, Urteil vom 26. 9. 2013, *ÖBB-Personenverkehr*, Rs. C-509/11, ECLI:EU:C:2013:613 (betrifft Fahrpreisentschädigung).
 - **Sachverhalt & Auslösefall (AK-3):** Steht bereits vor planmäßiger Abfahrt (`t = 0`) oder auf der Strecke bei zunächst noch `< 60` tatsächlich aufgelaufenen Verspätungsminuten (`t = 0…59`) objektiv fest, dass ein Zug eine 180-minütige Verspätung erreichen wird, löst Art. 18 Abs. 1 das Weiterreise-/Erstattungswahlrecht „unverzüglich“ aus („Muss entweder bei der Abfahrt oder im Falle eines verpassten Anschlusses oder eines Zugausfalls vernünftigerweise davon ausgegangen werden, dass bei Ankunft am Zielort gemäß Beförderungsvertrag die Verspätung 60 Minuten oder mehr betragen wird“). Demgegenüber formuliert Art. 20 Abs. 2 Einleitung ohne ausdrückliche Prognoseformel: „Beläuft sich die Verspätung nach Absatz 1 auf 60 Minuten oder mehr oder im Falle eines Zugausfalls bietet das Eisenbahnunternehmen, das den verspäteten oder ausgefallenen Dienst durchführt, den Fahrgästen Folgendes kostenlos an:“. Unter einer reinen Ist-Lesart bleibt Art. 20 Abs. 2 in `t = 0…59` auf `.nein` — einschließlich beim auf der Strecke blockierten Zug nach Buchst. c (`art20_2_unterwegs_blockierter_zug_und_unterbringung`), während bei Zugausfall sofort `.ja` greift (`art20_2_prognose_180min_zeitverlauf_und_lesarten_divergenz`). Unter der an der Legaldefinition des Art. 3 Nr. 17 („die Zeitdifferenz zwischen der planmäßigen Ankunftszeit des Fahrgasts gemäß dem veröffentlichten Fahrplan und dem Zeitpunkt seiner tatsächlichen oder erwarteten Ankunft am Zielbahnhof“) ansetzenden Prognose-Lesart greift Art. 20 Abs. 2 bereits bei `t = 0` (`art20_2_vs_art18_1_prognose_asymmetrie`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine auslegungsbedürftige Spannung zwischen Wortlaut des Art. 20 Abs. 1–2 und Legaldefinition (`U`, ohne Normkollision zu Art. 18 Abs. 1). Die Wirkung ist `W2`: Eine planwidrige Lücke ist nicht belegt, da einerseits der Verzicht auf die Prognoseformel in Art. 20 Abs. 2 schon aus Art. 18 Abs. 2 VO (EG) Nr. 1371/2007 übernommen wurde (und Art. 20 Abs. 1 neben der Ankunft auch die Abfahrtsverspätung nennt), andererseits Art. 3 Nr. 17 die „erwartete“ Ankunft einbezieht; Eisenbahnunternehmen können die Pflicht nicht durch einseitige Gestaltung ausschalten, das Ergebnis im Zeitfenster `t = 0…59` hängt aber von der Auslegung ab.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Umfassende Gegenregeln und Auslegungsfaktoren: (1) Art. 3 Nr. 17 schließt „erwartete“ Ankunftsverspätungen ausdrücklich ein (ebenso EN/FR); (2) Art. 20 Abs. 1 nennt „die geschätzte Abfahrts- und Ankunftszeit des Verkehrsdienstes oder Ersatzverkehrsdienstes zu unterrichten, sobald diese Informationen zur Verfügung stehen“; (3) die Wendung „in angemessenem Verhältnis zur Wartezeit“ betrifft nur den Leistungsumfang, nicht den Auslösezeitpunkt; (4) der Lieferbarkeitsvorbehalt in Art. 20 Abs. 2 Buchst. a („der Entfernung vom Lieferanten, der erforderlichen Lieferzeit und der Kosten vernünftigerweise lieferbar“) begünstigt praktisch frühe Bereitstellungsvorbereitung; (5) Buchst. b („notwendig wird“) ist vorausschauend gefasst, Buchst. c betrifft blockierte Züge unterwegs; (6) der schwellenlose Sofortanspruch bei Zugausfall stützt teleologisch auch frühe Betreuung bei großer Verspätung; (7) nach Art. 2 Abs. 4 können Mitgliedstaaten Inlandsdienste bis zu fünf Jahre von Buchst. a und b ausnehmen; (8) Entstehungsgeschichte seit VO (EG) Nr. 1371/2007 (Schwelle von „mehr als 60“ auf „60 Minuten oder mehr“ verschärft und Zugausfall ergänzt, ohne Prognoseformel einzufügen); (9) Kommissionsleitlinien 2015 (unverbindlich, Ziff. 4.3/4.4.1: vorausschauende Bemessung beim Zugausfall); (10) Verkehrsträger-Querschnitt: Luftverkehr („Ist für ein ausführendes Luftfahrtunternehmen nach vernünftigem Ermessen absehbar, dass sich der Abflug“, Art. 6 Abs. 1 VO 261/2004, zu *Sturgeon* vgl. [EU-BEF-139](#eu-bef-139)) und See-/Binnenschifffahrt („Muss ein Beförderer vernünftigerweise davon ausgehen“, Art. 17 Abs. 1 VO 1177/2010, vgl. [EU-BEF-277](#eu-bef-277)) ordnen die Prognose im Betreuungstatbestand selbst an, während die Bus-VO (Art. 3 Buchst. q VO 181/2011) den Begriff „Verspätung“ umgekehrt streng auf die „tatsächlichen Abfahrt“ verengt und in Art. 19 Abs. 1 von Art. 21 abhebt (vgl. [EU-BEF-027](#eu-bef-027), [EU-BEF-029](#eu-bef-029)); (11) eine unmittelbar zu Art. 20 Abs. 2 VO (EU) 2021/782 bzw. Art. 18 Abs. 2 VO (EG) Nr. 1371/2007 ergangene EuGH-Entscheidung zum Auslösezeitpunkt wurde nicht ermittelt (C-509/11 betrifft Art. 17/19-Entschädigung). Ergänzend zum Selbsthilferecht vgl. [EU-BEF-006](#eu-bef-006).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Umfassende Gegenregeln und Auslegungsfaktoren: (1) Art. 3 Nr. 17 schließt „erwartete“ Ankunftsverspätungen ausdrücklich ein (ebenso EN/FR); (2) Art. 20 Abs. 1 nennt „die geschätzte Abfahrts- und Ankunftszeit des Verkehrsdienstes oder Ersatzverkehrsdienstes zu unterrichten, sobald diese Informationen zur Verfügung stehen“; (3) die Wendung „in angemessenem Verhältnis zur Wartezeit“ betrifft nur den Leistungsumfang, nicht den Auslösezeitpunkt; (4) der Lieferbarkeitsvorbehalt in Art. 20 Abs. 2 Buchst. a („der Entfernung vom Lieferanten, der erforderlichen Lieferzeit und der Kosten vernünftigerweise lieferbar“) begünstigt praktisch frühe Bereitstellungsvorbereitung; (5) Buchst. b („notwendig wird“) ist vorausschauend gefasst, Buchst. c betrifft blockierte Züge unterwegs; (6) der schwellenlose Sofortanspruch bei Zugausfall stützt teleologisch auch frühe Betreuung bei großer Verspätung; (7) nach Art. 2 Abs. 4 können Mitgliedstaaten Inlandsdienste bis zu fünf Jahre von Buchst. a und b ausnehmen; (8) Entstehungsgeschichte seit VO (EG) Nr. 1371/2007 (Schwelle von „mehr als 60“ auf „60 Minuten oder mehr“ verschärft und Zugausfall ergänzt, ohne Prognoseformel einzufügen); (9) Kommissionsleitlinien 2015 (unverbindlich, Ziff. 4.3/4.4.1: vorausschauende Bemessung beim Zugausfall); (10) Verkehrsträger-Querschnitt: Luftverkehr („Ist für ein ausführendes Luftfahrtunternehmen nach vernünftigem Ermessen absehbar, dass sich der Abflug“, Art. 6 Abs. 1 VO 261/2004, zu *Sturgeon* vgl. [EU-BEF-146](#eu-bef-146)) und See-/Binnenschifffahrt („Muss ein Beförderer vernünftigerweise davon ausgehen“, Art. 17 Abs. 1 VO 1177/2010, vgl. [EU-BEF-284](#eu-bef-284)) ordnen die Prognose im Betreuungstatbestand selbst an, während die Bus-VO (Art. 3 Buchst. q VO 181/2011) den Begriff „Verspätung“ umgekehrt streng auf die „tatsächlichen Abfahrt“ verengt und in Art. 19 Abs. 1 von Art. 21 abhebt (vgl. [EU-BEF-027](#eu-bef-027), [EU-BEF-029](#eu-bef-029)); (11) eine unmittelbar zu Art. 20 Abs. 2 VO (EU) 2021/782 bzw. Art. 18 Abs. 2 VO (EG) Nr. 1371/2007 ergangene EuGH-Entscheidung zum Auslösezeitpunkt wurde nicht ermittelt (C-509/11 betrifft Art. 17/19-Entschädigung). Ergänzend zum Selbsthilferecht vgl. [EU-BEF-006](#eu-bef-006).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Reine Modellkonstrukte (keine Unionsrechtslücke) sind die Minuten-Diskretisierung, die vermittelnde Eintrittsschwelle `tats ≥ 1` in `.abEintrittBeiPrognose60Min`, die Übergabe der objektiv erwarteten Verspätung als fester Sachverhaltsparameter sowie die Momentaufnahme ohne zustandsbehaftete Fortschreibung bei späterer Prognosekorrektur nach unten (`HilfeleistungsZeitpunktFall`). Dem Unionsrecht zuzurechnen ist allein die begründete Divergenz zwischen Ist-Lesart und Art.-3-Nr.-17-Prognoselesart im Fenster `t = 0…59` (`art20_2_prognose_180min_zeitverlauf_und_lesarten_divergenz`, `art20_2_vs_art18_1_prognose_asymmetrie`).
 
 ---
@@ -603,7 +612,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/EAA/GeltungUndAusnahmen.lean` (`theorem stichtag20250628_grenzen_und_divergenz`)
 - **Externe Belege:** EN (`32019L0882`) „placed on the market after 28 June 2025“ / „from 28 June 2025“; FR (konsolidiert `02019L0882-20190607`, Rev. 000.003) „après le 28 juin 2025“ / „à partir du 28 juin 2025“.
 - **Sachverhalt & Auslösefall (AK-3):** „Diese Richtlinie gilt für folgende Produkte, die nach dem 28. Juni 2025 in Verkehr gebracht werden“, während die Mitgliedstaaten nach Art. 31 Abs. 2 „ab dem 28. Juni 2025“ anwenden und Art. 32 Abs. 1 UAbs. 2 nur „Vor dem 28. Juni 2025 vereinbarte Dienstleistungsverträge“ schützt. Auslösefall: Ein Geldautomat wird am 28. 6. 2025 in Verkehr gebracht.
-- **Wirkung & Begründung (AK-2):** Redaktioneller Systembruch (`K`) in DE, EN und FR; Produkte, die genau am 28. 6. 2025 in Verkehr gebracht wurden, bleiben nach dem Wortlaut dauerhaft außerhalb des Art. 2 Abs. 1 (`W2`, marginale Fallgruppe; anders als EU-BEF-434 keine bloße Erwägungsgrund-Abweichung).
+- **Wirkung & Begründung (AK-2):** Redaktioneller Systembruch (`K`) in DE, EN und FR; Produkte, die genau am 28. 6. 2025 in Verkehr gebracht wurden, bleiben nach dem Wortlaut dauerhaft außerhalb des Art. 2 Abs. 1 (`W2`, marginale Fallgruppe; anders als EU-BEF-443 keine bloße Erwägungsgrund-Abweichung).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Keine Auffangnorm; Art. 31 Abs. 2 regelt die Anwendung der Umsetzungsmaßnahmen, nicht den Anwendungsbereich. Teleologisch spricht ErwG 101 für einen lückenlosen Übergang.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** `LesartStichtag20250628` bildet beide Lesarten ab; der Befund betrifft den Normtext.
 
@@ -760,7 +769,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** CELLAR `32023R1542` ErwG 104 DE: *„In der vorliegenden Verordnung sollte festgelegt werden, wie die Rückverfolgbarkeit der Pflichten für Unternehmer gemäß der Verordnung (EU) 2022/2065 des Europäischen Parlaments und des Rates“*; CELLAR `02023R1542-20260813` EN Art. 62(6): *„providers of online platforms, falling within the scope of Section 4 of Chapter III of that Regulation, that allow consumers to conclude distance contracts with producers“*; FR: *„les fournisseurs de plateformes en ligne relevant du champ d’application du chapitre III, section 4, dudit règlement“*; Kommissionsvorschlag COM(2025) 982 final vom 10. 12. 2025 (`52025PC0982`).
 - **Sachverhalt & Auslösefall (AK-3):** Ein Online-Marktplatz mit 30 Beschäftigten und 8 Mio. EUR Jahresumsatz vermittelt Verbrauchern Fernabsatzverträge über E-Bike-Akkus eines Herstellers aus einem Drittland. Nach Art. 62 Abs. 6 („Zur Einhaltung von Artikel 30 Absatz 1 Buchstaben d und e der Verordnung (EU) 2022/2065“) müssen nur die Anbieter Registrierungsnummer und EPR-Selbstzertifizierung einholen, die unter den Abschnitt 4 fallen: Es „holen unter Kapitel III Abschnitt 4 der genannten Verordnung (fallende Anbieter von Online-Plattformen“ die Angaben ein (deutscher Text mit Klammerfehler). Art. 29 Abs. 1 DSA bestimmt: „Der vorliegende Abschnitt gilt nicht für Anbieter von Online-Plattformen, die Verbrauchern den Abschluss von Fernabsatzverträgen mit Unternehmern ermöglichen, bei denen es sich um Kleinst- oder Kleinunternehmen gemäß der Empfehlung 2003/361/EG handelt.“ Der Marktplatz muss daher nichts prüfen (`false`), ebenso in den ersten zwölf Monaten nach Verlust des KMU-Status (`verloren 11` → `false`). Eine als sehr große Online-Plattform benannte Plattform ist auch als KMU verpflichtet (`true`), ebenso ein Marktplatz ohne KMU-Status (`true`). Bewiesen ab 18. 8. 2025 in `bruecke1_dsa_kmu_marktplatz_befreit_von_art62_abs6`.
 - **Wirkung & Begründung (AK-2):** Lücke in der Durchsetzung über Plattformen (`L`): Art. 62 Abs. 6 knüpft die Prüfpflicht an den Anwendungsbereich von Kapitel III Abschnitt 4 DSA und übernimmt damit die KMU-Ausnahme des Art. 29 DSA. `W2`: bewusste Anknüpfung, denn ErwG 104 versteht die Regelung als Anwendung der Rückverfolgbarkeitspflichten nach der VO (EU) 2022/2065 auf die Herstellerregister. `W3` scheidet aus: Den KMU-Status bestimmt die Empfehlung 2003/361/EG einschließlich Partner- und verbundener Unternehmen, und die Pflichten der Hersteller bleiben unberührt.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** (a) Andere Produktrechtsakte lösen dieselbe Frage anders: Art. 22 GPSR knüpft ohne KMU-Ausnahme an den DSA an ([EU-BEF-249](#eu-bef-249)), Art. 35 Abs. 1 ESPR verweist auf Art. 30 DSA, ohne die Ausnahme zu nennen ([EU-BEF-335](#eu-bef-335)). Die Batterien-VO übernimmt die Ausnahme ausdrücklich. (b) Flankierend bleibt jeder Hersteller zur Registrierung in jedem Mitgliedstaat der ersten Bereitstellung verpflichtet (Art. 55 Abs. 2). Fernabsatzhersteller nach Art. 3 Abs. 1 Nr. 47 Buchst. d „benennen in jedem Mitgliedstaat, in dem sie Batterien verkaufen, einen Bevollmächtigten für die erweiterte Herstellerverantwortung“ (Art. 56 Abs. 3). Diese Pflicht würde COM(2025) 982 aussetzen. Rechtsprechung fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** (a) Andere Produktrechtsakte lösen dieselbe Frage anders: Art. 22 GPSR knüpft ohne KMU-Ausnahme an den DSA an ([EU-BEF-256](#eu-bef-256)), Art. 35 Abs. 1 ESPR verweist auf Art. 30 DSA, ohne die Ausnahme zu nennen ([EU-BEF-342](#eu-bef-342)). Die Batterien-VO übernimmt die Ausnahme ausdrücklich. (b) Flankierend bleibt jeder Hersteller zur Registrierung in jedem Mitgliedstaat der ersten Bereitstellung verpflichtet (Art. 55 Abs. 2). Fernabsatzhersteller nach Art. 3 Abs. 1 Nr. 47 Buchst. d „benennen in jedem Mitgliedstaat, in dem sie Batterien verkaufen, einen Bevollmächtigten für die erweiterte Herstellerverantwortung“ (Art. 56 Abs. 3). Diese Pflicht würde COM(2025) 982 aussetzen. Rechtsprechung fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Ausnahme folgt aus dem Normtext beider Verordnungen; das Modell ruft `DSA.abschnitt4Ausgenommen` unmittelbar auf. Ob ein Marktplatz Kleinst- oder Kleinunternehmen ist, bleibt Sachverhalt und wird als Parameter übergeben. Wie groß der Anteil solcher Marktplätze am Fernabsatz von Batterien ist, behauptet die Karte nicht.
 
 ---
@@ -791,7 +800,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/02020L1828-20260802.txt` (Art. 2 Abs. 1, Anhang I Nr. 27), `sources/extracts/02023R1542-20260813.txt` (Art. 11 Abs. 1, Art. 91, Art. 93)
 - **Externe Belege:** CELLAR `02020L1828-20260802` EN Annex I: Regulation (EU) 2023/1542 erscheint auch in der englischen Fassung nur im Titel der Verordnung (EU) 2024/1781 (*„amending Directive (EU) 2020/1828 and Regulation (EU) 2023/1542“*).
 - **Sachverhalt & Auslösefall (AK-3):** Ein Hersteller bringt ab dem 18. 2. 2027 Bluetooth-Lautsprecher mit fest verklebtem Akku in Verkehr, obwohl Art. 11 Abs. 1 die Entfernbarkeit durch den Endnutzer verlangt. Ein Verbraucherverband kann nach Art. 2 Abs. 1 RL (EU) 2020/1828 nur gegen Verstöße gegen die in Anhang I genannten Vorschriften vorgehen. Anhang I nennt die VO (EU) 2023/1542 nicht; sie erscheint nur im Titel der ESPR unter Nr. 27 („zur Änderung der Richtlinie (EU) 2020/1828 und der Verordnung (EU) 2023/1542“). Lautsprecher fallen auch nicht unter Anhang II der R2R-RL. Allein auf die Batterien-VO gestützt steht die Verbandsklage daher nicht offen.
-- **Wirkung & Begründung (AK-2):** Lücke im kollektiven Rechtsschutz (`L`). `W2`: Anhang I ist eine bewusste Listenentscheidung, wie bei der EAA ([EU-BEF-014](#eu-bef-014)) und der Maschinen-VO ([EU-BEF-187](#eu-bef-187)). Die Durchsetzung obliegt den Behörden: Art. 91 nimmt die Batterien-VO in Anhang I Nr. 21 der VO (EU) 2019/1020 auf, und nach Art. 93 erlassen die Mitgliedstaaten „Vorschriften über Sanktionen, die bei Verstößen gegen diese Verordnung zu verhängen sind“.
+- **Wirkung & Begründung (AK-2):** Lücke im kollektiven Rechtsschutz (`L`). `W2`: Anhang I ist eine bewusste Listenentscheidung, wie bei der EAA ([EU-BEF-014](#eu-bef-014)) und der Maschinen-VO ([EU-BEF-194](#eu-bef-194)). Die Durchsetzung obliegt den Behörden: Art. 91 nimmt die Batterien-VO in Anhang I Nr. 21 der VO (EU) 2019/1020 auf, und nach Art. 93 erlassen die Mitgliedstaaten „Vorschriften über Sanktionen, die bei Verstößen gegen diese Verordnung zu verhängen sind“.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 18 RL (EU) 2020/1828 erlaubt den Mitgliedstaaten, Verbandsklagen auf weitere Rechtsakte zu erstrecken. Kollektiver Rechtsschutz bleibt über parallel verletzte Anhang-I-Rechtsakte möglich: GPSR (Nr. 8) bei Sicherheitsrisiken, DSA (Nr. 68) bei Pflichten von Online-Plattformen, R2R-RL (Nr. 70) für LV-Batterie-Waren und Smartphones nach Anhang II R2R-RL, CRA (Nr. 72) ab 11. 12. 2027 für vernetzte Batteriemanagementsysteme. Rechtsprechung fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Fehlen in Anhang I ist durch den Extrakt belegt, nicht durch das Lean-Modell; `bruecke5_verbandsklagen_nachbarakte_stichtag_20270218` beweist nur die Listung der Nachbarakte, daher `B2`. Die Umsetzung von ErwG 18 in den Mitgliedstaaten ist nicht modelliert.
 
@@ -837,10 +846,10 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** Konsolidierte Fassung vom 26. 2. 2015 (`02012R1215-20150226`), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/BruesselIa/GeltungUndGerichtsstaende.lean` (`theorem art7_2_delikt_lesarten_bier_edate_bolagsupplysningen`, `theorem art7_2_shevill_pinckney_mosaik_kein_gesamtschaden_am_erfolgsort`, `theorem art7_2_bolagsupplysningen_keine_loeschung_am_blossen_abrufort`)
-- **Externe Belege:** EuGH, Urteil vom 7. 3. 1995, *Shevill*, Rs. C-68/93, ECLI:EU:C:1995:61 (Print-Ehrverletzung: Mosaikprinzip am Erfolgsort); EuGH, Urteil vom 25. 10. 2011, *eDate Advertising*, verb. Rs. C-509/09 und C-161/10, ECLI:EU:C:2011:685 (Interessenschwerpunkt bei Online-Persönlichkeitsverletzungen); EuGH, Urteil vom 3. 10. 2013, *Pinckney*, Rs. C-170/12, ECLI:EU:C:2013:635 (IP-Mosaik); EuGH, Urteil vom 17. 10. 2017, *Bolagsupplysningen*, Rs. C-194/16, ECLI:EU:C:2017:766 (Unteilbarkeit von Berichtigung/Löschung); EuGH, Urteil vom 17. 6. 2021, *Mittelbayerischer Verlag*, Rs. C-800/19, ECLI:EU:C:2021:489; EuGH, Urteil vom 21. 12. 2021, *Gtflix Tv*, Rs. C-251/20, ECLI:EU:C:2021:1036; kollisionsrechtliche Parallelkarte: [EU-BEF-274](#eu-bef-274).
+- **Externe Belege:** EuGH, Urteil vom 7. 3. 1995, *Shevill*, Rs. C-68/93, ECLI:EU:C:1995:61 (Print-Ehrverletzung: Mosaikprinzip am Erfolgsort); EuGH, Urteil vom 25. 10. 2011, *eDate Advertising*, verb. Rs. C-509/09 und C-161/10, ECLI:EU:C:2011:685 (Interessenschwerpunkt bei Online-Persönlichkeitsverletzungen); EuGH, Urteil vom 3. 10. 2013, *Pinckney*, Rs. C-170/12, ECLI:EU:C:2013:635 (IP-Mosaik); EuGH, Urteil vom 17. 10. 2017, *Bolagsupplysningen*, Rs. C-194/16, ECLI:EU:C:2017:766 (Unteilbarkeit von Berichtigung/Löschung); EuGH, Urteil vom 17. 6. 2021, *Mittelbayerischer Verlag*, Rs. C-800/19, ECLI:EU:C:2021:489; EuGH, Urteil vom 21. 12. 2021, *Gtflix Tv*, Rs. C-251/20, ECLI:EU:C:2021:1036; kollisionsrechtliche Parallelkarte: [EU-BEF-281](#eu-bef-281).
 - **Sachverhalt & Auslösefall (AK-3):** Der Verordnungstext nennt für unerlaubte Handlungen in Art. 7 Nr. 2 lediglich das Gericht des Ortes, „an dem das schädigende Ereignis eingetreten ist oder einzutreten droht;“ Während für Print-Ehrverletzungen (*Shevill*) und Immaterialgüterrechtsverletzungen (*Pinckney*) am bloßen Erfolgsort lediglich der örtliche Teilschaden verfolgbar ist (Mosaikprinzip, `art7_2_shevill_pinckney_mosaik_kein_gesamtschaden_am_erfolgsort`), eröffnet die Rechtsprechung zu Online-Persönlichkeitsrechtsverletzungen seit *eDate Advertising* und *Bolagsupplysningen* am Mittelpunkt der Interessen des Verletzten die Gesamtschadenszuständigkeit — und beschränkt umgekehrt das unteilbare Begehren auf Richtigstellung und Löschung ausschließlich auf den Handlungsort oder den Interessenschwerpunkt, während am bloßen Abrufort selbst kein Mosaikanspruch auf Löschung besteht (`art7_2_bolagsupplysningen_keine_loeschung_am_blossen_abrufort`, `art7_2_delikt_lesarten_bier_edate_bolagsupplysningen`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine hochgradig ausdifferenzierte richterrechtliche Fallgruppenbildung unter einer knappen Generalklausel (`U`). Die Wirkung ist `W2`: Weder die Mosaikgrenze bei Print-/IP-Streudelikten noch die Abgrenzung von Interessenschwerpunkt (*Mittelbayerischer Verlag*: auch bei nicht namentlich genannten mittelbar identifizierbaren Personen) gegenüber teilbarem Schadensersatz (*Gtflix Tv*: Schadensersatz am Erfolgsort bleibt neben unteilbarer Löschungskonzentration möglich) lässt sich aus dem bloßen Normwortlaut des Art. 7 Nr. 2 ablesen.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Konsolidierte EuGH-Rechtsprechung seit *Bier* (`30. 11. 1976, Rs. 21/76` — Ubiquitätsprinzip innerhalb des Wortlauts), *Shevill*, *eDate*, *Pinckney*, *Bolagsupplysningen*, *Mittelbayerischer Verlag* und *Gtflix Tv*. Während das Zuständigkeitsrecht hier den Kläger am Interessenschwerpunkt bündelt, fehlt kollisionsrechtlich nach Art. 1 Abs. 2 Buchst. g Rom II weiterhin ein harmonisiertes Statut (siehe [EU-BEF-274](#eu-bef-274)).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Konsolidierte EuGH-Rechtsprechung seit *Bier* (`30. 11. 1976, Rs. 21/76` — Ubiquitätsprinzip innerhalb des Wortlauts), *Shevill*, *eDate*, *Pinckney*, *Bolagsupplysningen*, *Mittelbayerischer Verlag* und *Gtflix Tv*. Während das Zuständigkeitsrecht hier den Kläger am Interessenschwerpunkt bündelt, fehlt kollisionsrechtlich nach Art. 1 Abs. 2 Buchst. g Rom II weiterhin ein harmonisiertes Statut (siehe [EU-BEF-281](#eu-bef-281)).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell trennt klassische Distanzdelikte, Print-/IP-Streudelikte (`Mosaikprinzip` zwingend am bloßen Erfolgsort unter allen Rechtsprechungslesarten) und Online-Persönlichkeitsrechte (`eDate` / `Bolagsupplysningen`) sowie reinen Wortlaut ohne richterrechtliche Differenzierung.
 
 ---
@@ -980,7 +989,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/CBAM/CrossActBrueckenUndStichtage.lean` (`theorem bruecke5_cbam_hinweisgeber_live`).
 - **Externe Belege:** [VO (EU) 2023/956 konsolidiert](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02023R0956-20251020), [RL (EU) 2019/1937 konsolidiert](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02019L1937-20241230).
 - **Sachverhalt & Auslösefall (AK-3):** Eine im beruflichen Kontext tätige Person meldet extern oder legt gemäß Art. 15 offen, dass ein Einführer vorsätzlich unrichtige Emissionsdaten in einer CBAM-Erklärung oder künstlich aufgeteilte Einfuhren zur Unterschreitung der `50-t`-Schwelle einreicht, ohne dass zugleich ein Zoll-/Eigenmittelbetrug oder Gebührendelikt nach Art. 20 Abs. 5a vorliegt und ohne nationale Ausdehnung gemäß Art. 2 Abs. 2 RL (EU) 2019/1937. Anhang Teil I.E der Hinweisgeber-RL führt zwar die EU-EHS-Richtlinie `RL 2003/87/EG`, nicht jedoch die CBAM-VO (`VO (EU) 2023/956`) oder die Änderungs-VO (`VO (EU) 2025/2083`) auf.
-- **Wirkung & Begründung (AK-2):** Echte sachliche Regelungslücke (`L`) im Anhang der Hinweisgeber-RL für die Kernpflichten der CBAM-VO (`W2`): Ohne mitgliedstaatliche Ausdehnung oder konkreten unionsrechtlichen Begleittatbestand fällt ein isolierter CBAM-Verstoß objektiv nicht in Art. 2 Abs. 1 Buchst. a RL (EU) 2019/1937 (`objektivInAnwendungsbereichArt2 = .nein`). Eine pauschale Erfassung über Art. 2 Abs. 1 Buchst. b RL (EU) 2019/1937 (finanzielle Interessen der Union nach Art. 325 AEUV) besteht für CBAM-Zertifikatserlöse nicht: Im CELLAR-Bestand (Stand `11. 12. 2026`) ist für 2025/2026 kein Ratsbeschluss zur Änderung des Eigenmittelbeschlusses `(EU, Euratom) 2020/2053` erlassen, und Art. 20 Abs. 5a CBAM-VO weist dem Unionshaushalt ausdrücklich nur Plattformgebühren als interne zweckgebundene Einnahmen zu. Abzugrenzen ist dies von dynamisch aufgefangenen Altverweisen im Anhang ([EU-BEF-404](#eu-bef-404)).
+- **Wirkung & Begründung (AK-2):** Echte sachliche Regelungslücke (`L`) im Anhang der Hinweisgeber-RL für die Kernpflichten der CBAM-VO (`W2`): Ohne mitgliedstaatliche Ausdehnung oder konkreten unionsrechtlichen Begleittatbestand fällt ein isolierter CBAM-Verstoß objektiv nicht in Art. 2 Abs. 1 Buchst. a RL (EU) 2019/1937 (`objektivInAnwendungsbereichArt2 = .nein`). Eine pauschale Erfassung über Art. 2 Abs. 1 Buchst. b RL (EU) 2019/1937 (finanzielle Interessen der Union nach Art. 325 AEUV) besteht für CBAM-Zertifikatserlöse nicht: Im CELLAR-Bestand (Stand `11. 12. 2026`) ist für 2025/2026 kein Ratsbeschluss zur Änderung des Eigenmittelbeschlusses `(EU, Euratom) 2020/2053` erlassen, und Art. 20 Abs. 5a CBAM-VO weist dem Unionshaushalt ausdrücklich nur Plattformgebühren als interne zweckgebundene Einnahmen zu. Abzugrenzen ist dies von dynamisch aufgefangenen Altverweisen im Anhang ([EU-BEF-413](#eu-bef-413)).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Erstens greift der objektive Anwendungsbereich über Art. 2 Abs. 1 Buchst. b RL (EU) 2019/1937 ein, sobald tatsächlich finanzielle Interessen der Union betroffen sind (etwa Plattformgebühren nach Art. 20 Abs. 5a oder begleitender Zoll- bzw. Eigenmittelbetrug), sowie über Art. 2 Abs. 1 Buchst. c (Wettbewerb/Beihilfen) oder eine nationale Ausdehnung nach Art. 2 Abs. 2; zweitens schützt Art. 6 Abs. 1 Buchst. a–b i. V. m. ErwG 32 einen gutgläubigen primären Hinweisgeber auch dann, wenn er sich ex ante mit hinreichendem Grund über die Einbeziehung der CBAM-VO irrt (`.ja`). Nach Art. 4 Abs. 4 RL (EU) 2019/1937 erhalten Mittler und verbundene Dritte keinen eigenen Primärschutz nach Art. 6 Abs. 1, sondern lediglich den abgeleiteten Schutz des Kapitels VI. Eine EuGH-Entscheidung zu CBAM × Hinweisgeber-RL existiert nicht.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell trennt den fehlenden Anhangseintrag (`objektivInAnwendungsbereichArt2 = .nein`), den konkreten Haushaltsbezug (`finanzielleInteressenUnionArt325`), den ex-ante-Schutz (`exAntePrimaerSchutzArt6Abs1 = .ja`) und die Art.-4-Abs.-4-Abgrenzung in `bruecke5_cbam_hinweisgeber_live`; da das Nichtbestehen eines Eigenmitteländerungsakts auf dem externen Registerabgleich beruht, wird der Nachweis als quellentextbelegt (`B2`) geführt.
 
@@ -1161,7 +1170,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/CER/CrossActBrueckenUndStichtage.lean` (`theorem bruecke5b_cer_hinweisgeber_objektiv_vs_ex_ante_und_art4_abs4`).
 - **Externe Belege:** [RL (EU) 2022/2557](https://eur-lex.europa.eu/eli/dir/2022/2557/oj/deu), [RL (EU) 2019/1937 Art. 2 und Anhang](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A02019L1937-20241230).
 - **Sachverhalt & Auslösefall (AK-3):** Eine bei einer kritischen Einrichtung (z. B. Trinkwasserversorger) im beruflichen Kontext beschäftigte natürliche Person meldet einen ausschließlich physischen Verstoß gegen die Resilienzpflichten nach Kapitel III CER-RL (etwa fehlende Zutrittssicherung nach Art. 13 CER-RL), ohne dass zugleich ein Verstoß gegen NIS-2 (Cybersicherheit), DSGVO, Umwelt-/Strafrecht, sektorspezifische Anhang-I-Akte oder Art. 2 Abs. 1 Buchst. b–c RL (EU) 2019/1937 vorliegt und ohne nationale Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937. Anders als spätere Rechtsakte enthält die CER-RL keine Änderung des Anhangs der Hinweisgeber-RL.
-- **Wirkung & Begründung (AK-2):** Regelungslücke (`L`) im sachlichen Anwendungsbereich der Hinweisgeber-RL: Objektiv unterfällt ein rein physischer CER-Verstoß mangels Nennung im Anhang nicht Art. 2 Abs. 1 Buchst. a RL (EU) 2019/1937 (`W2`). Dies unterscheidet sich von veralteten Verweisen wie der über Art. 44 NIS-2-RL dynamisch umgeleiteten NIS-1-Nennung ([EU-BEF-404](#eu-bef-404)).
+- **Wirkung & Begründung (AK-2):** Regelungslücke (`L`) im sachlichen Anwendungsbereich der Hinweisgeber-RL: Objektiv unterfällt ein rein physischer CER-Verstoß mangels Nennung im Anhang nicht Art. 2 Abs. 1 Buchst. a RL (EU) 2019/1937 (`W2`). Dies unterscheidet sich von veralteten Verweisen wie der über Art. 44 NIS-2-RL dynamisch umgeleiteten NIS-1-Nennung ([EU-BEF-413](#eu-bef-413)).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Unmittelbar abgegrenzt durch zwei Schutzmechanismen: Erstens greift der Schutz weiterhin, wenn zugleich ein Sektorakt aus Anhang Teil I (z. B. NIS-2 für Cybervorfälle, Energie-, Verkehrs- oder Umweltakte) oder finanzielle Interessen / Binnenmarkt nach Art. 2 Abs. 1 Buchst. b–c berührt sind oder der Mitgliedstaat nach Art. 2 Abs. 2 ausgedehnt hat; zweitens bleibt nach Art. 6 Abs. 1 Buchst. a und b i. V. m. ErwG 32 RL (EU) 2019/1937 ein primärer Hinweisgeber geschützt, der zum Meldezeitpunkt anhand der verfügbaren Informationen hinreichenden Grund zu der Annahme hatte, sowohl dass die gemeldeten Informationen der Wahrheit entsprachen als auch dass sie in den sachlichen Anwendungsbereich fallen, und der über einen zulässigen internen oder externen Meldeweg (oder eine zulässige Offenlegung nach Art. 15) gemeldet hat. Nach Art. 4 Abs. 4 RL (EU) 2019/1937 gilt der abgeleitete Schutz für verbundene juristische Personen zudem nicht als eigener Primärschutz nach Art. 5 Nr. 7.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell trennt die fehlende objektive Anhangserfassung (`.nein`) sauber vom ex-ante-Gutglaubensschutz nach Art. 6 Abs. 1 Buchst. a–b sowie vom Art.-4-Abs.-4-Personenkreis (`bruecke5b_cer_hinweisgeber_objektiv_vs_ex_ante_und_art4_abs4`). Da die Frage auf der Normauslegung zum Anhang der Hinweisgeber-RL beruht, wird der Befund als quellentextbelegt (`B2`) geführt.
 
@@ -1192,7 +1201,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CER/CrossActBrueckenUndStichtage.lean` (`theorem bruecke2_cer_dora_drei_finanzregimes_und_dreifachfreistellung`, `theorem pruefeCerDoraVerhaeltnis_konsistent`, `theorem bruecke1_und_2_bestaetigte_art6_einstufung_ohne_stoerungsbewertung`).
 - **Externe Belege:** [RL (EU) 2022/2557 Art. 8](https://eur-lex.europa.eu/eli/dir/2022/2557/oj/deu), [VO (EU) 2022/2554 Art. 2 Abs. 3–4](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/deu), [RL (EU) 2022/2555 Art. 2 Abs. 10](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/deu).
-- **Sachverhalt & Auslösefall (AK-3):** Eine im Sektor Nr. 3 (Banken) nach Art. 6 CER-RL tatsächlich als kritische Einrichtung ermittelte CRD-Einrichtung nach Art. 2 Abs. 5 Nr. 4–23 der Richtlinie 2013/36/EU unterfällt in ihrem Mitgliedstaat einem wirksam mitgeteilten nationalen Opt-out gemäß Art. 2 Abs. 4 DORA. Durch Art. 2 Abs. 10 NIS-2-RL entfällt zugleich die NIS-2-Geltung, und gemäß Art. 8 CER-RL gelten Artikel 11 sowie Kapitel III, IV und VI CER-RL nicht. Ergänzt [EU-BEF-200](#eu-bef-200) um die dritte Ausnahmesäule in Art. 8 CER-RL.
+- **Sachverhalt & Auslösefall (AK-3):** Eine im Sektor Nr. 3 (Banken) nach Art. 6 CER-RL tatsächlich als kritische Einrichtung ermittelte CRD-Einrichtung nach Art. 2 Abs. 5 Nr. 4–23 der Richtlinie 2013/36/EU unterfällt in ihrem Mitgliedstaat einem wirksam mitgeteilten nationalen Opt-out gemäß Art. 2 Abs. 4 DORA. Durch Art. 2 Abs. 10 NIS-2-RL entfällt zugleich die NIS-2-Geltung, und gemäß Art. 8 CER-RL gelten Artikel 11 sowie Kapitel III, IV und VI CER-RL nicht. Ergänzt [EU-BEF-207](#eu-bef-207) um die dritte Ausnahmesäule in Art. 8 CER-RL.
 - **Wirkung & Begründung (AK-2):** Systemische Normkollision (`K`) zwischen den sektoralen Ausklammerungsnormen dreier Rechtsakte, die materiell keine Regelungsüberlappung, sondern eine dreifache Nichtanwendung der zentralen Resilienz-, Vorfallmelde- und Aufsichtspflichten nach DORA, NIS-2 und CER Kap. III/IV/VI erzeugt (`W2`). Selbst bei noch ungeklärter zugrundeliegender Störungsbewertung (`erheblicheStoerungArt6Abs2c = none`) trägt die bestätigte Art.-6-Einstufung im Zusammenspiel mit dem wirksamen Opt-out dieses dreifache Ausnahmeregime (`bruecke1_und_2_bestaetigte_art6_einstufung_ohne_stoerungsbewertung`).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Ohne nationales DORA-Opt-out greift bei regulären Banken DORA neben der Art.-8-CER-Befreiung (`.doraGiltUndCerArt8Greift`); beim Postgiroamt gemäß Art. 2 Abs. 3 Buchst. f DORA bleibt NIS-2 anwendbar (`.doraAusnahmeArt2Abs3UndCerArt8NurNis2GiltWeiter`). Auch bei Dreifach-Freistellung bleiben CER Kapitel I und Kapitel II (Art. 4–10, einschließlich Ermittlung und Überprüfung) sowie eventuelle nationale Vorschriften nach Art. 8 Satz 2 CER-RL (»sofern diese Vorschriften mit dem geltenden Unionsrecht vereinbar sind«) erhalten; Art. 4 Abs. 1 Satz 2 NIS-2-RL greift demgegenüber nur für Einrichtungen, die weiterhin in den Anwendungsbereich der NIS-2-RL fallen (und somit nicht beim Dreifach-Opt-out nach Art. 2 Abs. 10 NIS-2-RL). Eine EuGH-Entscheidung wurde nicht ermittelt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Zusammentreffen hängt im Konkreten von der mitgliedstaatlichen Ausübung des Opt-outs nach Art. 2 Abs. 4 DORA sowie davon ab, ob nationale Resilienzvorschriften gemäß Art. 8 Satz 2 CER-RL erlassen wurden; die Profilkonsistenz zwischen `doraNis2Verhaeltnis` und `finanzRegime` ist in `pruefeCerDoraVerhaeltnis_konsistent` formal bewiesen (`B1`).
@@ -1226,7 +1235,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** EDSA, Stellungnahme 5/2019 zum Zusammenspiel zwischen der ePrivacy-Richtlinie und der DSGVO vom 12. 3. 2019 (kein One-Stop-Shop nach Art. 56 und 60 DSGVO für Verarbeitungen, die unter die ePrivacy-RL fallen); EuGH, Urteil vom 1. 10. 2019, Rs. C-673/17 (*Planet49*), ECLI:EU:C:2019:801.
 - **Sachverhalt & Auslösefall (AK-3):** Der CPC-Anhang führt die ePrivacy-RL nur mit „(Datenschutzrichtlinie für elektronische Kommunikation) (ABl. L 201 vom 31.7.2002, S. 37): Artikel 13.“, Anhang I Nr. (10) der Verbandsklagen-RL dagegen mit „(Datenschutzrichtlinie für elektronische Kommunikation) (ABl. L 201 vom 31.7.2002, S. 37): Artikel 4 bis 8 und Artikel 13.“ Art. 5 Abs. 3 ePrivacy-RL verlangt, dass „die Speicherung von Informationen oder der Zugriff auf Informationen, die bereits im Endgerät eines Teilnehmers oder Nutzers gespeichert sind, nur gestattet ist, wenn“ der Nutzer eingewilligt hat. Auslösefall: Ein Online-Händler setzt in allen 27 Mitgliedstaaten ohne Einwilligung Tracking-Cookies. Eine CPC-Amtshilfe oder koordinierte Aktion ist für Art. 5 Abs. 3 nicht eröffnet (`ePrivacyVonCpcAnhangNr6Erfasst .art5VertraulichkeitUndCookies = false`), eine Verbandsklage nach Anhang I Nr. (10) dagegen schon (`true`). Ein grenzüberschreitender Direktwerbungsverstoß desselben Händlers nach Art. 13 fällt unter beide Instrumente.
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Durchsetzungslücke durch artikelgenaue Anhangsaufnahme (`L`): Für den praktisch wichtigsten grenzüberschreitenden ePrivacy-Tatbestand fehlen Amtshilfe und Koordinierung nach der CPC-VO. Die Wirkung ist `W2`, weil die Auswahl auf einer bewussten Entscheidung des Gesetzgebers beruht und nationale Aufsichtsbehörden sowie Verbandsklagen den Verstoß weiterhin erfassen.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 15a Abs. 4 ePrivacy-RL eröffnet nur fakultative Koordinierung: „Zur Gewährleistung einer wirksamen grenzübergreifenden Koordinierung der Durchsetzung der gemäß dieser Richtlinie erlassenen innerstaatlichen Rechtsvorschriften“ … „können die zuständigen nationalen Regulierungsbehörden Maßnahmen erlassen“. Der One-Stop-Shop der DSGVO greift nach Auffassung des EDSA für ePrivacy-Verarbeitungen nicht. Irreführend gestaltete Einwilligungsabfragen kann die CPC-VO teilweise über die UGP-RL (Anhang Nr. 9) erfassen; die Einwilligungsanforderung selbst (*Planet49*) bleibt außerhalb der CPC-Kooperation. Die Verbandsklageseite der ePrivacy-RL ist in [EU-BEF-124](#eu-bef-124) erfasst.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 15a Abs. 4 ePrivacy-RL eröffnet nur fakultative Koordinierung: „Zur Gewährleistung einer wirksamen grenzübergreifenden Koordinierung der Durchsetzung der gemäß dieser Richtlinie erlassenen innerstaatlichen Rechtsvorschriften“ … „können die zuständigen nationalen Regulierungsbehörden Maßnahmen erlassen“. Der One-Stop-Shop der DSGVO greift nach Auffassung des EDSA für ePrivacy-Verarbeitungen nicht. Irreführend gestaltete Einwilligungsabfragen kann die CPC-VO teilweise über die UGP-RL (Anhang Nr. 9) erfassen; die Einwilligungsanforderung selbst (*Planet49*) bleibt außerhalb der CPC-Kooperation. Die Verbandsklageseite der ePrivacy-RL ist in [EU-BEF-131](#eu-bef-131) erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Teilabdeckung ist im Wortlaut beider Anhänge angelegt. Das Modell definiert `ePrivacyVonCpcAnhangNr6Erfasst` unmittelbar über die artikelgenaue Aufzählung `EPrivacyArtikelFuerRAD` des ePrivacy-Pakets und prüft sie gegen `inVerbandsklagenAnhangINr10`; Art. 15a Abs. 4, Art. 56 und 60 DSGVO sowie nationale Durchsetzungsbefugnisse sind nicht modelliert.
 
 ---
@@ -1255,7 +1264,7 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** CPC-VO konsolidiert 12. 9. 2026 (`02017R2394-20260912`), Erstfassung ABl. L 345 vom 27. 12. 2017 (`32017R2394`, Anhang Nr. 22) und VO (EU) 2024/3228, ABl. L, 2024/3228 vom 30. 12. 2024 (`32024R3228`), Stand 11. 12. 2026
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CPC/AnhangUndDurchsetzungsbruecken.lean` (`theorem bruecke_odr_zeitbruch_cpc_vs_verbandsklagen`)
-- **Externe Belege:** Verbandsklagen-RL (EU) 2020/1828, Anhang I Nr. (44): ODR-VO bis 19. 9. 2028 gelistet, Streichung durch Art. 4 RL (EU) 2025/2647 (siehe [EU-BEF-444](#eu-bef-444)).
+- **Externe Belege:** Verbandsklagen-RL (EU) 2020/1828, Anhang I Nr. (44): ODR-VO bis 19. 9. 2028 gelistet, Streichung durch Art. 4 RL (EU) 2025/2647 (siehe [EU-BEF-453](#eu-bef-453)).
 - **Sachverhalt & Auslösefall (AK-3):** Die Erstfassung erfasste die ODR-VO nur mit „(Verordnung über Online-Streitbeilegung in Verbraucherangelegenheiten) (ABl. L 165 vom 18.6.2013, S. 1): Artikel 14.“, also die Informationspflichten der Online-Unternehmer („Gemäß der Verordnung (EU) Nr. 524/2013 müssen Online-Unternehmer und Online-Marktplätze auf ihrer Website einen leicht zugänglichen Link zur OS-Plattform bereitstellen.“, ErwG 3 VO (EU) 2024/3228). Art. 3 VO (EU) 2024/3228 ordnet an: „Im Anhang der Verordnung (EU) 2017/2394 wird Nummer 22 gestrichen.“ Die Streichung wirkt ab Inkrafttreten nach Art. 5 („Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.“), bei Veröffentlichung am 30. 12. 2024 also ab dem 19. 1. 2025. Die ODR-VO selbst galt fort: „Die Verordnung (EU) Nr. 524/2013 wird mit Wirkung vom 20. Juli 2025 aufgehoben.“ (Art. 1). Auslösefall: Ein Online-Händler verletzt zwischen dem 19. 1. und dem 19. 7. 2025 in mehreren Mitgliedstaaten die noch geltende Linkpflicht des Art. 14 ODR-VO. CPC-Amtshilfe und koordinierte Aktion sind nicht mehr eröffnet (`vonCpcAnhangErfasst 20250119 .odrVO_524_2013 = false`), obwohl die Pflicht materiell besteht und Verbandsklagen nach Anhang I Nr. (44) der Verbandsklagen-RL weiter möglich sind.
 - **Wirkung & Begründung (AK-2):** Ursache ist ein zeitlicher Bruch zwischen Anhangstreichung und materieller Aufhebung (`K`). Die Wirkung ist `W2`: Sechs Monate lang bestand eine Unionspflicht ohne CPC-Behördenkooperation, und mangels Übergangsregel ist offen, ob laufende CPC-Verfahren wegen früherer Verstöße gegen Art. 14 nach dem 19. 1. 2025 fortgeführt werden können. Nationale Durchsetzung und Verbandsklage blieben möglich.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Eine Übergangszeit hat der Gesetzgeber nur für die Plattform vorgesehen: „Dabei sollte ein ausreichender Zeitraum für die angemessene Beendigung laufender Fälle vorgesehen werden.“ (ErwG 6) und „Die Einreichung von Beschwerden auf der OS-Plattform wird am 20. März 2025 eingestellt.“ (Art. 2 Abs. 2). Für den CPC-Anhang fehlt eine entsprechende Staffelung; die Anpassung der Verbandsklagen-RL hat der Gesetzgeber bewusst einem eigenen Rechtsakt überlassen („Es ist beabsichtigt, dass die genannten Richtlinien durch einen getrennten Rechtsakt geändert werden“, ErwG 8). Ob die vorzeitige Streichung planwidrig ist, lässt sich den Erwägungsgründen nicht entnehmen; der Befund bleibt daher bei `W2`. Rechtsprechung des EuGH ist nicht ersichtlich. Für Verstöße nach dem 20. 7. 2025 ist die Lücke gegenstandslos.
@@ -1271,9 +1280,9 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** CPC-VO konsolidiert 12. 9. 2026 (`02017R2394-20260912`, ErwG 16 aus `32017R2394`), DIRL konsolidiert 22. 5. 2019 (`02019L0770-20190522`) & WKRL konsolidiert ab 31. 7. 2026 (`02019L0771-20260731`), Stand 11. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CPC/AnhangUndDurchsetzungsbruecken.lean` (`theorem bruecke_sanktionsbefugnis_dirl_wkrl`), `EuLawLean/CPC/GeltungUndBefugnisse.lean` (`theorem art9_abs5_sanktionsbindung_an_anhang`)
-- **Sachverhalt & Auslösefall (AK-3):** Art. 9 Abs. 5 beschränkt die unionsrechtliche Sanktionsbefugnis auf Anhang-Akte, „sofern in dem einschlägigen im Anhang genannten Unionsrechtsakt Sanktionen vorgesehen sind“. DIRL und WKRL stehen vollständig im Anhang (Nr. 28 und Nr. 3), enthalten aber nur die allgemeine Durchsetzungsklausel „Die Mitgliedstaaten sorgen dafür, dass angemessene und wirksame Mittel vorhanden sind, mit denen die Einhaltung dieser Richtlinie sichergestellt wird.“ (Art. 21 Abs. 1 DIRL, Art. 19 Abs. 1 WKRL). Auslösefall: Ein Verkäufer unterlässt in fünf Mitgliedstaaten die Vorabinformation nach Art. 13 Abs. 2a WKRL (vgl. [EU-BEF-311](#eu-bef-311)). Eine Einstellungsanordnung nach Art. 9 Abs. 4 Buchst. e ist unionsrechtlich gesichert, eine Geldbuße nach Art. 9 Abs. 4 Buchst. h nicht (`.nein`). Sie hängt nach Art. 9 Abs. 5 Satz 2 („Dies berührt nicht die Befugnis der nationalen Behörden, nach nationalem Recht Sanktionen“) allein vom nationalen Recht ab (`.ja`, `.nein` oder `.offen`), während derselbe Prüfrahmen bei UGP-RL und VRRL eine unionsrechtliche Sanktionsbefugnis ergibt (`.ja`).
+- **Sachverhalt & Auslösefall (AK-3):** Art. 9 Abs. 5 beschränkt die unionsrechtliche Sanktionsbefugnis auf Anhang-Akte, „sofern in dem einschlägigen im Anhang genannten Unionsrechtsakt Sanktionen vorgesehen sind“. DIRL und WKRL stehen vollständig im Anhang (Nr. 28 und Nr. 3), enthalten aber nur die allgemeine Durchsetzungsklausel „Die Mitgliedstaaten sorgen dafür, dass angemessene und wirksame Mittel vorhanden sind, mit denen die Einhaltung dieser Richtlinie sichergestellt wird.“ (Art. 21 Abs. 1 DIRL, Art. 19 Abs. 1 WKRL). Auslösefall: Ein Verkäufer unterlässt in fünf Mitgliedstaaten die Vorabinformation nach Art. 13 Abs. 2a WKRL (vgl. [EU-BEF-318](#eu-bef-318)). Eine Einstellungsanordnung nach Art. 9 Abs. 4 Buchst. e ist unionsrechtlich gesichert, eine Geldbuße nach Art. 9 Abs. 4 Buchst. h nicht (`.nein`). Sie hängt nach Art. 9 Abs. 5 Satz 2 („Dies berührt nicht die Befugnis der nationalen Behörden, nach nationalem Recht Sanktionen“) allein vom nationalen Recht ab (`.ja`, `.nein` oder `.offen`), während derselbe Prüfrahmen bei UGP-RL und VRRL eine unionsrechtliche Sanktionsbefugnis ergibt (`.ja`).
 - **Wirkung & Begründung (AK-2):** Ursache ist ein Umsetzungsgefälle (`U`): Ob Verstöße gegen DIRL und WKRL in einer koordinierten Aktion mit Geldbußen geahndet werden können, entscheidet das nationale Recht jedes betroffenen Mitgliedstaats. Die Wirkung ist `W2`, weil der Gesetzgeber kein neues Sanktionssystem verlangen wollte und die übrigen Mindestbefugnisse des Art. 9 Abs. 4 unberührt bleiben.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Entscheidung nach ErwG 16: „Die Mitgliedstaaten sollten nicht verpflichtet sein, ein neues Sanktionssystem für Verstöße nach dieser Verordnung vorzusehen.“ Die Omnibus-RL (EU) 2019/2161 hat Sanktionsnormen nur in Klausel-RL, Preisangaben-RL, UGP-RL und VRRL eingefügt (vgl. [EU-BEF-170](#eu-bef-170)), nicht in DIRL und WKRL; Art. 15 RL (EU) 2024/1799 erfasst nur deren Art. 4 bis 6. Gegenregel: Unterlassene oder falsche Angaben über Gewährleistungsrechte können zugleich unlautere Geschäftspraktiken sein (CPC-Anhang Nr. 9, etwa Art. 7 UGP-RL) und fallen dann unter deren Sanktionsrahmen. Rechtsprechung des EuGH zu Art. 9 Abs. 5 ist nicht ersichtlich.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Entscheidung nach ErwG 16: „Die Mitgliedstaaten sollten nicht verpflichtet sein, ein neues Sanktionssystem für Verstöße nach dieser Verordnung vorzusehen.“ Die Omnibus-RL (EU) 2019/2161 hat Sanktionsnormen nur in Klausel-RL, Preisangaben-RL, UGP-RL und VRRL eingefügt (vgl. [EU-BEF-177](#eu-bef-177)), nicht in DIRL und WKRL; Art. 15 RL (EU) 2024/1799 erfasst nur deren Art. 4 bis 6. Gegenregel: Unterlassene oder falsche Angaben über Gewährleistungsrechte können zugleich unlautere Geschäftspraktiken sein (CPC-Anhang Nr. 9, etwa Art. 7 UGP-RL) und fallen dann unter deren Sanktionsrahmen. Rechtsprechung des EuGH zu Art. 9 Abs. 5 ist nicht ersichtlich.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Im Unionsrecht angelegt ist die Bindung an Sanktionsnormen des Anhang-Akts (Art. 9 Abs. 5 Satz 1). Die Einordnung von DIRL und WKRL als `.keineUnionsSanktionImAnhangAkt` ist eine Tabelle des Modells; sie ist gegen die Extrakte `02019L0770-20190522` und `02019L0771-20260731` belegt, die keine Sanktionsvorschrift und kein Vorkommen des Wortes Sanktion enthalten. Der Lean-Satz koppelt diese Einordnung mit dem Anhangstatus und Art. 9 Abs. 5 Satz 1 und zeigt den Kontrast zu UGP-RL und VRRL; nationale Sanktionsregime sind Parameter (`Option Bool`).
 
 ---
@@ -1302,10 +1311,10 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** Konsolidierte Fassung vom 20. 11. 2024 (`02024R2847-20241120`), Stand 10. 12. 2026
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CRA/GeltungUndFOSS.lean` (`theorem art32_5_foss_privileg_nur_anhangIII_nicht_anhangIV`, `theorem art32_5_foss_privileg_und_art12_3_hochrisikoKI`)
-- **Externe Belege:** KI-Verordnung / AI Act (`02024R1689-20260727`) Art. 43 (Konformitätsbewertung für Hochrisiko-KI-Systeme) und Art. 2 Abs. 12 (zur Open-Source-Spaltung im AI Act vgl. [EU-BEF-164](#eu-bef-164)).
+- **Externe Belege:** KI-Verordnung / AI Act (`02024R1689-20260727`) Art. 43 (Konformitätsbewertung für Hochrisiko-KI-Systeme) und Art. 2 Abs. 12 (zur Open-Source-Spaltung im AI Act vgl. [EU-BEF-171](#eu-bef-171)).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 32 Abs. 5 gestattet Herstellern von Produkten mit digitalen Elementen, die „als freie und quelloffene Software gelten und in die in Anhang III aufgeführten Kategorien fallen“, bei öffentlicher technischer Dokumentation nach Art. 31 die interne Konformitätsbewertung nach Art. 32 Abs. 1 (einschließlich Modul A) — und zwar ausdrücklich sowohl für Klasse I als auch für **Klasse II** des Anhangs III, während kritische Produkte des **Anhangs IV** mangels Verweis auf Anhang III ausgeschlossen bleiben (`art32_5_foss_privileg_nur_anhangIII_nicht_anhangIV`). Diese Weichenstellung strahlt unmittelbar auf die Schnittstelle zur KI-Verordnung in Art. 12 Abs. 3 CRA aus: Fällt ein Hochrisiko-KI-Produkt in Anhang III Klasse II und erfüllt als FOSS die Bedingungen des Art. 32 Abs. 5, findet nicht Art. 32 Abs. 3 Anwendung, sodass es bei dem KI-VO-Verfahren nach Art. 43 bleibt, während Anhang-IV-Produkte auch als FOSS stets unter Art. 12 Abs. 3 CRA fallen (`art32_5_foss_privileg_und_art12_3_hochrisikoKI`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine bewusste, aber schwer überschaubare Verweisungsstaffelung zwischen Art. 32 Abs. 3, Abs. 4, Abs. 5 und Art. 12 Abs. 3 CRA (`K`). Die Wirkung ist `W2`: Das Zusammenspiel erzeugt ein spürbares Prüf- und Klassifizierungsgefälle zwischen Klasse-II-FOSS (Selbstbewertung + Verbleib bei Art. 43 KI-VO) und kritischen Anhang-IV-Produkten.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Erleichterung für öffentliche Open-Source-Entwicklung in Art. 32 Abs. 5 mit Transparenzbedingung (öffentliche Dokumentation ab Inverkehrbringen) und strikter Schutzgrenze bei Anhang-IV-Produkten bzw. vorrangigem Sektorrecht. Gegenstück zur AI-Act-Open-Source-Spaltung in [EU-BEF-164](#eu-bef-164).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Erleichterung für öffentliche Open-Source-Entwicklung in Art. 32 Abs. 5 mit Transparenzbedingung (öffentliche Dokumentation ab Inverkehrbringen) und strikter Schutzgrenze bei Anhang-IV-Produkten bzw. vorrangigem Sektorrecht. Gegenstück zur AI-Act-Open-Source-Spaltung in [EU-BEF-171](#eu-bef-171).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell beweist sowohl die scharfe Grenze zwischen Anhang III (Klassen I/II) und Anhang IV in Art. 32 Abs. 5 als auch deren exakte Auswirkung auf `konformitaetsRegimeFuerHochrisikoKI` in Art. 12 Abs. 3.
 
 ---
@@ -1333,9 +1342,9 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** Konsolidierte Fassung vom 20. 11. 2024 (`02024R2847-20241120`), Stand 10. 12. 2026
 - **Klassifizierung:** `G` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CRA/MarktueberwachungUndSanktionen.lean` (`theorem art64_10_a_kleinunternehmen_cliff`, `theorem art64_10_a_kleinst_klein_24h_immer_bussgeldfrei`), `EuLawLean/CRA/GeltungUndFOSS.lean` (`theorem art4_2_empfehlung_einmalige_ueberschreitung_kein_statusverlust`, `theorem art4_2_empfehlung_zwei_aufeinanderfolgende_jahre_statuswechsel`)
-- **Externe Belege:** Empfehlung 2003/361/EG Anhang Art. 2 Abs. 2 (Schwellenwert für Kleinunternehmen: `< 50` Beschäftigte und Jahresumsatz/Bilanzsumme `≤ 10 Mio. EUR`), Art. 4 Abs. 2 (Zweijahres-Stabilitätsregel beim Statuswechsel) und Art. 5 (Berechnung in Jahresarbeitseinheiten — JAE); Berichtigungsgeschichte in Art. 64 Abs. 10 CRA (Erstfassung `32024R2847` verwies fehlerhaft auf „Absätzen 3 bis 9“, konsolidiert `02024R2847-20241120` auf „Absätzen 2 bis 9“ berichtigt, sodass Buchst. a nun Art. 64 Abs. 2 wirksam ausnimmt); Kontrast zur KMU-Deckelung „des jeweils niedrigeren Betrags“ in Art. 99 Abs. 6 AI Act ([EU-BEF-168](#eu-bef-168)).
+- **Externe Belege:** Empfehlung 2003/361/EG Anhang Art. 2 Abs. 2 (Schwellenwert für Kleinunternehmen: `< 50` Beschäftigte und Jahresumsatz/Bilanzsumme `≤ 10 Mio. EUR`), Art. 4 Abs. 2 (Zweijahres-Stabilitätsregel beim Statuswechsel) und Art. 5 (Berechnung in Jahresarbeitseinheiten — JAE); Berichtigungsgeschichte in Art. 64 Abs. 10 CRA (Erstfassung `32024R2847` verwies fehlerhaft auf „Absätzen 3 bis 9“, konsolidiert `02024R2847-20241120` auf „Absätzen 2 bis 9“ berichtigt, sodass Buchst. a nun Art. 64 Abs. 2 wirksam ausnimmt); Kontrast zur KMU-Deckelung „des jeweils niedrigeren Betrags“ in Art. 99 Abs. 6 AI Act ([EU-BEF-175](#eu-bef-175)).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 64 Abs. 10 Buchst. a nimmt „Hersteller, die als Kleinst- oder Kleinunternehmen gelten, und zwar in Bezug auf die Nichteinhaltung der in Artikel 14 Absatz 2 Buchstabe a oder Artikel 14 Absatz 4 Buchstabe a genannten Frist“ vollständig von allen Geldbußen nach den Absätzen 2 bis 9 aus. Überschreitet ein Unternehmen nach der Zweijahresregel des Art. 4 Abs. 2 Anhang Empfehlung 2003/361/EG die Kleinunternehmensschwelle (`≥ 50` JAE in zwei aufeinanderfolgenden Geschäftsjahren oder Umsatz und Bilanzsumme über 10 Mio. EUR), entfällt die Bußgeldimmunität abrupt zugunsten des vollen Stufe-1-Rahmens nach Art. 64 Abs. 2 (bis 15 Mio. EUR / 2,5 % Jahresumsatz) ohne Zwischenstufe für mittlere Unternehmen (`art64_10_a_kleinunternehmen_cliff`, `art4_2_empfehlung_zwei_aufeinanderfolgende_jahre_statuswechsel`).
-- **Wirkung & Begründung (AK-2):** Ursache ist ein binärer Schwellensprung ohne Übergangs- oder KMU-Deckelung (`G`), anders als etwa Art. 99 Abs. 6 KI-Verordnung ([EU-BEF-168](#eu-bef-168): geringerer Betrag für KMU). Die Wirkung ist `W2`, weil der Gesetzgeber Kleinst- und Kleinunternehmen gezielt bei der 24h-Frist entlasten wollte und Gegenregeln den Sprung abmildern.
+- **Wirkung & Begründung (AK-2):** Ursache ist ein binärer Schwellensprung ohne Übergangs- oder KMU-Deckelung (`G`), anders als etwa Art. 99 Abs. 6 KI-Verordnung ([EU-BEF-175](#eu-bef-175): geringerer Betrag für KMU). Die Wirkung ist `W2`, weil der Gesetzgeber Kleinst- und Kleinunternehmen gezielt bei der 24h-Frist entlasten wollte und Gegenregeln den Sprung abmildern.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Wichtige Gegenregeln: (1) Gezählt wird nach Jahresarbeitseinheiten (JAE, Art. 5 Anhang Empf. 2003/361/EG), und ein einmaliges Überschreiten in nur einem Jahr löst dank der Zweijahresregel (Art. 4 Abs. 2 Anhang) noch keinen Statusverlust aus (`art4_2_empfehlung_einmalige_ueberschreitung_kein_statusverlust`); (2) bei der Bußgeldbemessung jenseits der Schwelle ist die „Größe, insbesondere im Hinblick auf Kleinstunternehmen sowie kleine und mittlere Unternehmen, einschließlich Start-up-Unternehmen“ gemäß Art. 64 Abs. 5 Buchst. c zwingend mildernd zu berücksichtigen; (3) zudem blieben die 72h- und Abschlussberichts-Fristen (Art. 14 Abs. 2 Buchst. b/c, Abs. 4 Buchst. b/c) auch für Kleinunternehmen bußgeldbewehrt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell bildet JAE-Berechnung und Zweijahresregel nach Art. 4 Abs. 2 Anhang explizit nach (`kmuStatusNachZweijahresregel`) und dokumentiert den Bereinigungsstand von „Absätzen 3 bis 9“ zu „Absätzen 2 bis 9“ in `02024R2847-20241120`.
 
@@ -1349,10 +1358,10 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Fassung / Stand:** Konsolidierte Fassung vom 20. 11. 2024 (`02024R2847-20241120`), Stand 10. 12. 2026; Geltung bis: 10. 12. 2027
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/CRA/MarktueberwachungUndSanktionen.lean` (`theorem art71_2_fuenfzehn_monats_plattform_und_sanktionsluecke`), `EuLawLean/CRA/GeltungUndFOSS.lean` (`theorem fuenfzehnMonatsFenster_plattform_und_sanktionsluecke`, `theorem fuenfzehnMonatsFenster_art14_ohne_art13`)
-- **Externe Belege:** Art. 49 Abs. 1 GRC (Grundsatz *nulla poena sine lege*: kein Vorziehen unionsrechtlicher Bußgeldobergrenzen nach Art. 64 vor dem 11. 12. 2027); Art. 4 Abs. 3 EUV i.V.m. EuGH, Urteil vom 21. 9. 1989, *Kommission/Griechenland*, Rs. 68/88 (loyale Durchsetzung über allgemeines nationales Sanktions-/Verwaltungsrecht soweit mitgliedstaatlich angeordnet); Parallelstruktur im AI Act: [EU-BEF-167](#eu-bef-167).
+- **Externe Belege:** Art. 49 Abs. 1 GRC (Grundsatz *nulla poena sine lege*: kein Vorziehen unionsrechtlicher Bußgeldobergrenzen nach Art. 64 vor dem 11. 12. 2027); Art. 4 Abs. 3 EUV i.V.m. EuGH, Urteil vom 21. 9. 1989, *Kommission/Griechenland*, Rs. 68/88 (loyale Durchsetzung über allgemeines nationales Sanktions-/Verwaltungsrecht soweit mitgliedstaatlich angeordnet); Parallelstruktur im AI Act: [EU-BEF-174](#eu-bef-174).
 - **Sachverhalt & Auslösefall (AK-3):** Nach Art. 71 Abs. 2 gilt der CRA grundsätzlich „ab dem 11. Dezember 2027. Artikel 14 gilt jedoch ab dem 11. September 2026, und Kapitel IV (Artikel 35 bis 51) gilt ab dem 11. Juni 2026.“ Damit besteht im 15-Monats-Fenster vom **11. 9. 2026 bis 10. 12. 2027** bereits für alle auf dem Markt befindlichen Produkte eine voll verbindliche Meldepflicht nach Art. 14 Abs. 1 und 3 — die dort zwingend vorgeschriebene „gemäß Artikel 16 eingerichtete einheitliche Meldeplattform“ (Kapitel III) sowie die Marktüberwachung (Art. 52, Kapitel V) und die CRA-Geldbußen (Art. 64, Kapitel VII) werden jedoch erst am 11. 12. 2027 anwendbar (`art71_2_fuenfzehn_monats_plattform_und_sanktionsluecke`, `fuenfzehnMonatsFenster_plattform_und_sanktionsluecke`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine gestaffelte Inkraftsetzungs- und Verweisungskollision (`K`): Art. 71 Abs. 2 S. 2 zieht Art. 14 auf den 11. 9. 2026 vor, ohne den referenzierten Meldekanal (Art. 16) und das zugehörige Durchsetzungs-/Bußgeldregime (Art. 52, 64) einzubeziehen. Die Wirkung ist `W2`: Wegen Art. 49 Abs. 1 GRC scheidet ein teleologisches Vorziehen der CRA-Geldbußen nach Art. 64 aus (anders als eine ggf. akzessorische Bereitstellung der Plattform nach Art. 16 bzw. nationales Vollzugsrecht gemäß Art. 4 Abs. 3 EUV); die Lücke endet automatisch am 10. 12. 2027.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste stufenweise Anlaufregelung des Verordnungsgebers (keine Altproduktlücke in der Sache: im Fenster greift Art. 14 mangels Anwendbarkeit des Art. 69 Abs. 2 für bereits in Verkehr gebrachte Produkte uneingeschränkt). Für die Plattform nach Art. 16 ist eine teleologische Bereitstellungsakzessorietät ab 11. 9. 2026 diskutabel, während Geldbußen strikt an Art. 49 Abs. 1 GRC scheitern und allenfalls über allgemeines nationales Recht (Art. 4 Abs. 3 EUV / EuGH Rs. 68/88) verfolgbar sind. Parallelbefund zur einjährigen GPAI-Vollzugslücke: [EU-BEF-167](#eu-bef-167).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste stufenweise Anlaufregelung des Verordnungsgebers (keine Altproduktlücke in der Sache: im Fenster greift Art. 14 mangels Anwendbarkeit des Art. 69 Abs. 2 für bereits in Verkehr gebrachte Produkte uneingeschränkt). Für die Plattform nach Art. 16 ist eine teleologische Bereitstellungsakzessorietät ab 11. 9. 2026 diskutabel, während Geldbußen strikt an Art. 49 Abs. 1 GRC scheitern und allenfalls über allgemeines nationales Recht (Art. 4 Abs. 3 EUV / EuGH Rs. 68/88) verfolgbar sind. Parallelbefund zur einjährigen GPAI-Vollzugslücke: [EU-BEF-174](#eu-bef-174).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell trennt sauber zwischen `strengerWortlautArt71` und `teleologischPlattformArt16` (beide ohne Geldbußen vor dem 11. 12. 2027) sowie zwischen vorverlegter Meldepflicht für bereits in Verkehr gebrachte Produkte und zukünftigen Inverkehrbringungsdaten (`noch_nicht_inverkehrgebracht_keine_meldepflicht`).
 
 ---
@@ -1540,7 +1549,119 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 ---
 
 <a id="eu-bef-067"></a>
-### EU-BEF-067 — Mehrdeutiges „Das Gleiche gilt“ für mittlere Unternehmen (Verbund-/Unterauftrags-Rückausnahmen und Dienste-Ausschluss)
+### EU-BEF-067 — Bilanzrichtlinie fehlt im Anhang der Hinweisgeber-RL: sachliche Schutzlücke für reine Bilanz-RL-Verstöße gegenüber erfassten Emittenten- und Prüfungsverstößen
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`) & Hinweisgeber-RL (`02019L1937-20241230`).
+- **Normstelle:** Art. 19a, 29a und 40a RL 2013/34/EU; Art. 2 Abs. 1–2, Art. 4 Abs. 1–4, Art. 6 Abs. 1, Art. 8 Abs. 3–4 und Anhang Teil I.B (Ziff. vii und xii) & Teil II.A.1 (Ziff. iii) RL (EU) 2019/1937.
+- **Fassung / Stand:** Bilanzrichtlinie konsolidiert 18. 3. 2026 (`02013L0034-20260318`); Hinweisgeber-RL konsolidiert 30. 12. 2024 (`02019L1937-20241230`), Stand 11. 12. 2026.
+- **Klassifizierung:** `L` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/CrossActBrueckenUndStichtage.lean` (`theorem bruecke3_hinweisgeber_pie_vs_nicht_pie_und_rollen`).
+- **Externe Belege:** [DE Hinweisgeber-RL Anhang Teil I–II](https://eur-lex.europa.eu/eli/dir/2019/1937/2024-12-30/deu), [EN Hinweisgeber-RL](https://eur-lex.europa.eu/eli/dir/2019/1937/2024-12-30/eng), [Transparenz-RL 2004/109/EG Art. 4](https://eur-lex.europa.eu/eli/dir/2004/109/2024-01-09/eng), [DE Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu).
+- **Sachverhalt & Auslösefall (AK-3):** Weder die Bilanzrichtlinie `2013/34/EU` noch die CSRD `(EU) 2022/2464` sind in Teil I oder Teil II des Anhangs der Hinweisgeber-RL `(EU) 2019/1937` aufgeführt. Meldet ein Arbeitnehmer einen isolierten Verstoß gegen die Nachhaltigkeitsberichtspflichten eines nicht unter Anhang Teil I.B oder Teil II fallenden Großunternehmens (`reinerBilanzRL2013_34Verstoss`, ohne nationale Ausdehnung nach `Art. 2 Abs. 2`), greift der sachliche Unionsanwendungsbereich (`Art. 2 Abs. 1 Buchst. a`) objektiv nicht (`.nein`). Unabhängig vom gemeldeten Verstoß richtet sich die interne Kanalpflicht im privaten Sektor nach `Art. 8 Abs. 3–4` nach der Erfassung des jeweiligen Rechtsträgers: Unterliegt ein privater Rechtsträger dem Anhang Teil I.B oder Teil II (wie im Prüfungsbeispiel mit `20` Beschäftigten für einen privaten Emittenten- oder Prüfer-Rechtsträger), greift unter der Wortlautlesart des `Art. 8 Abs. 4` die Null-Schwelle (`.ja`; unter der engeren Lesart nach ErwG 50 entfällt die Kanalpflicht ohne eigene sektorale Kanalpflicht nur dann, wenn zudem keine mitgliedstaatliche Risikopflicht nach `Art. 8 Abs. 7` besteht, `.nein`, während eine bestehende Risikopflicht `.ja` und eine ungeklärte Risikopflicht `.offen` ergibt), während ein außerhalb von Teil I.B/II stehender privater Rechtsträger mit `20` Beschäftigten und ohne mitgliedstaatliche Risikopflicht nach `Art. 8 Abs. 7` keinen internen Kanal einrichten muss (`.nein`; für juristische Personen des öffentlichen Sektors bleibt hingegen grundsätzlich `Art. 8 Abs. 9` maßgeblich, wonach ohne nationale Ausnahme auch bei `20` Beschäftigten eine Kanalpflicht besteht). Betrifft der gemeldete Sachverhalt konkret einen Emittentenverstoß nach `Art. 4 Abs. 5 Transparenz-RL (2004/109/EG)` (`Anhang Teil I.B Ziff. xii`) oder einen Verstoß im Bereich der Abschluss-/Bestätigungsprüfung (`VO (EU) Nr. 537/2014` über `Anhang Teil I.B Ziff. vii` bzw. `RL 2006/43/EG` über `Anhang Teil II.A.1 Ziff. iii`), ist auch der sachliche Anwendungsbereich des `Art. 2 Abs. 1` objektiv erfüllt (`.ja`).
+- **Wirkung & Begründung (AK-2):** Asymmetrische Durchsetzung der CSRD über Hinweisgeber (`L`/`W2`): Identische Fehler oder Greenwashing-Manipulationen im Nachhaltigkeitsbericht begründen bei kapitalmarktorientierten Emittenten und bei Prüfungsstellenverstößen den objektiven Anwendungsbereich der Hinweisgeber-RL, während reine Bilanz-RL-Verstöße nicht börsennotierter Unternehmen mangels Anhangaufnahme außerhalb von Art. 2 Abs. 1 bleiben (sofern kein Mitgliedstaat nach Art. 2 Abs. 2 erweitert).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Maßgeblich eingeschränkt durch den eigenständigen **Ex-ante-Schutz nach Art. 6 Abs. 1 RL (EU) 2019/1937**: Hat der Meldende im Zeitpunkt der Meldung hinreichenden Grund zu der Annahme, dass sowohl die gemeldeten Informationen über Verstöße **der Wahrheit entsprachen** als auch der Verstoß in den **Anwendungsbereich der Richtlinie** fiel (`Art. 6 Abs. 1 Buchst. a`), und hat er intern (`Art. 7`), extern (`Art. 10`) oder unter den Voraussetzungen des `Art. 15` durch Offenlegung den **vorgeschriebenen Meldeweg** eingehalten (`Art. 6 Abs. 1 Buchst. b`), bleibt sein voller Repressalienschutz (`.ja`) auch beim reinen Bilanz-RL-Verstoß und ausgeschlossener nationaler Erweiterung erhalten; zudem erfasst Anhang Teil I Umwelt-, Finanzmarkt- oder sonstige Rechtsakte je nach konkretem Verstoßinhalt. Mittler fallen nach Art. 4 Abs. 4 in den mittelbaren Schutz. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Theorem `bruecke3_hinweisgeber_pie_vs_nicht_pie_und_rollen` trennt die drei Ebenen (objektiver Verstoß nach Art. 2, rechtsträgerbezogene interne Kanalpflicht nach Art. 8 Abs. 4 und ex-ante-Schutz nach Art. 4/6) sowie die Rollentrennung zwischen Arbeitnehmer und Mittler (`B1`).
+
+---
+
+<a id="eu-bef-068"></a>
+### EU-BEF-068 — Sektorale Lieferkettenpflichten (CRMA, Batterien-VO, EUDR) bestehen nach Omnibus-I-CSRD-Entlastung ohne Wertschöpfungsketten-Schutzschirm fort
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`), CRMA (`02024R1252-20240503`), Batterien-VO (`02023R1542-20260813`) & EUDR (`02023R1115-20260918`).
+- **Normstelle:** Art. 19a Abs. 1 und Abs. 3 UAbs. 5 Buchst. a RL 2013/34/EU; Art. 24 CRMA; Art. 48 Batterien-VO; Art. 3 EUDR.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I (`02013L0034-20260318`) sowie aktuelle Fassungen von CRMA (`02024R1252-20240503`), Batterien-VO (`02023R1542-20260813`) und EUDR (`02023R1115-20260918`), Stand 11. 12. 2026.
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/CrossActBrueckenUndStichtage.lean` (`theorem bruecke2_entlastet_von_csrd_aber_sektorpflichtig`).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18 Art. 19a Abs. 3](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [CRMA Art. 24](https://eur-lex.europa.eu/eli/reg/2024/1252/oj/deu), [Batterien-VO Art. 47–48](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02023R1542-20260813), [EUDR Art. 3](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02023R1115-20260918).
+- **Sachverhalt & Auslösefall (AK-3):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR` Nettoumsatzerlösen unterschreitet die durch Omnibus I angehobenen CSRD-Schwellen (`1 000` / `450 Mio. EUR`) und wird unabhängig von der Bezugsjahr-Lesart aus `Art. 19a` entlastet (`.nein`). Sofern einschlägige sektorale Tätigkeits-, Produkt- und Stichtagsvoraussetzungen erfüllt sind (am Stichtag `1. September 2027` etwa strategische Rohstoffe in der Art.-24-Liste und mitgliedstaatliche Ermittlung, Inverkehrbringen von Batterien bei `≥ 40 Mio. EUR` Umsatz oder Inverkehrbringen von Kautschuk durch einen EUDR-Marktteilnehmer, für den mangels Voraussetzungen einer etwaigen vereinfachten Erklärung eine Sorgfaltserklärung erforderlich ist und nicht vorliegt), greifen dennoch parallel die Lieferkettenrisikovorsorge nach `Art. 24 CRMA` (`.ja`), die Batterien-Sorgfaltspflichten nach `Art. 48 Batterien-VO` (`.ja`) sowie die mangelnde **Zulässigkeit des Inverkehrbringens** nach `Art. 3 EUDR` (`eudrArt3Zulaessig = .nein`). Zugleich schützt das CSRD-Wertschöpfungsketten-Verweigerungsrecht als Zulieferer (`≤ 1 000` Beschäftigte) ausdrücklich nicht gegen »Ersuchen zur Einhaltung der Unionsvorschriften für Unternehmen zur Durchführung eines Verfahrens zur Erfüllung der Sorgfaltspflichten« (**Art. 19a Abs. 3 UAbs. 5 Buchst. a**, `.nein`).
+- **Wirkung & Begründung (AK-2):** Fragmentierte Entlastung im Schnittfeld von Berichts- und Sektorrecht (`K`/`W2`): Die Omnibus-I-Anhebung der CSRD-Schwelle auf `1 000` Beschäftigte / `450 Mio. EUR` (ebenso wie die CSDDD-Anhebung auf `5 000` / `1,5 Mrd. EUR`) lässt wesentlich niedrigere sektorale Lieferkettenschwellen (`500` / `150 Mio. EUR` in CRMA; `40 Mio. EUR` in Batterien-VO; Mengenschwellenunabhängigkeit in EUDR) und die entsprechenden Datenerhebungsersuchen entlang der Lieferkette unberührt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Unmittelbar im Wortlaut von `Art. 19a Abs. 3 UAbs. 5 Buchst. a`, `Art. 29a Abs. 3 UAbs. 5 Buchst. a` und `Art. 29b Abs. 4 UAbs. 2` RL 2013/34/EU (»gilt unbeschadet der Anforderungen der Union an Unternehmen, einen Due-Diligence-Prozess durchzuführen«) bestätigt; die konkreten Sektorpflichten setzen zudem Tätigkeit, betroffene Erzeugnisse und anwendbare Sektorstichtage voraus (bei der EUDR etwa auch etwaige Erleichterungen für Kleinst-/Kleinbetriebe bzw. nachgelagerte Akteure außerhalb der Marktteilnehmer-Erklärungspflicht). Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Theorem `bruecke2_entlastet_von_csrd_aber_sektorpflichtig` beweist am `600`/`200 Mio. EUR`-Fall das Zusammenspiel mit CRMA, Batterien-VO, EUDR (`eudrArt3Zulaessig = .nein`) und der Art.-19a-Abs.-3-Schranke sowie am `950 → 1 100`-Fall die Abhängigkeit von der gewählten `LesartBezugsjahrOmnibusI` (`B1`).
+
+---
+
+<a id="eu-bef-069"></a>
+### EU-BEF-069 — Deutsche Sprachfassung nennt in fünf Omnibus-I-Stellen »während des vorangegangenen Geschäftsjahres« statt des laufenden Geschäftsjahres (EN/FR)
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `02022L2464-20260318`, `32026L0470`).
+- **Normstelle:** Art. 1 Abs. 3, Art. 19 Abs. 1 UAbs. 4 und Art. 19a Abs. 1 RL 2013/34/EU; Art. 5 Abs. 2 UAbs. 1 Buchst. b Ziff. i und Art. 6 Abs. 1 Buchst. c RL (EU) 2022/2464.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE vs. EN und FR), Stand 11. 12. 2026.
+- **Klassifizierung:** `S` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/GeltungSchwellenUndOmnibusStaffelung.lean` (`theorem de_en_fr_bezugsjahr_divergenz_art19a`).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [EN Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/eng), [DE Omnibus I](https://eur-lex.europa.eu/eli/dir/2026/470/oj/deu), [EN Omnibus I](https://eur-lex.europa.eu/eli/dir/2026/470/oj/eng), [FR Omnibus I](https://eur-lex.europa.eu/eli/dir/2026/470/oj/fra), [EuGH C-561/19 Rn. 42–46](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62019CJ0561), [Kommission C(2026) 5011 DE](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=PI_COM%3AC%282026%295011).
+- **Sachverhalt & Auslösefall (AK-3):** In fünf durch Omnibus I (`RL (EU) 2026/470`, Art. 2 Nr. 1 Buchst. a, Nr. 3, Nr. 4 Buchst. a sowie Art. 3 Nr. 1 Buchst. a Ziff. ii Unterziff. 1 und Nr. 2 Buchst. a) geänderten Schwellenbestimmungen (`Art. 1 Abs. 3`, `Art. 19 Abs. 1 UAbs. 4` und `Art. 19a Abs. 1` RL 2013/34/EU; `Art. 5 Abs. 2 UAbs. 1 Buchst. b Ziff. i` und `Art. 6 Abs. 1 Buchst. c` RL (EU) 2022/2464) stellt die deutsche Sprachfassung für die Beschäftigtenschwelle (`> 1 000`) auf das Vorjahr ab (»durchschnittlich 1 000 Beschäftigten **während des vorangegangenen Geschäftsjahres**«), während EN (»**during the financial year**«) und FR (»**au cours de l’exercice**«) einheitlich das laufende Geschäftsjahr nennen. Bei einem Anhang-I/II-Unternehmen mit konstant `500 Mio. EUR` Nettoumsatzerlösen und einem Personalwechsel zwischen `950` (`t-1`) und `1 100` (`t`) Beschäftigten ergibt `Art. 19a Abs. 1` bei Wachstum nach EN/FR `.ja` und nach DE `.nein`, bei Schrumpfung von `1 100` auf `950` umgekehrt nach EN/FR `.nein` und nach DE `.ja`.
+- **Wirkung & Begründung (AK-2):** Eindeutige Sprachfassungsdivergenz innerhalb der neuen Schwellenarchitektur (`S`/`W2`): Selbst im deutschen Text stellen die parallele Konzernvorschrift des **Art. 29a Abs. 1** (»während Geschäftsjahres«), die Emittentenstaffel (`Art. 5 Abs. 2 UAbs. 3 Buchst. b Ziff. i`) und das Welle-1-Opt-out (`Art. 5 Abs. 2 UAbs. 5`) auf das laufende Geschäftsjahr ab, ebenso wie die deutsche Begründung der Kommission (`C(2026) 5011`). Mangels nachgewiesener Divergenz im bereits angewandten nationalen Recht ist `W2` anzusetzen (kein `W3`).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Nach ständiger Rechtsprechung des EuGH (u. a. `C-561/19` *Consorzio Italian Management*, Rn. 42–46) müssen alle verbindlichen Sprachfassungen einheitlich anhand von Zusammenhang und Zweck der Regelung ausgelegt werden. Im Unterschied hierzu bleibt der Vorjahresbezug in `Art. 19a Abs. 3`, `Art. 29a Abs. 3`, `Art. 29ca Abs. 1`, `Art. 34 Abs. 2a` und `Art. 40a Abs. 1 UAbs. 2/4` in DE, EN und FR übereinstimmend.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell beweist in `de_en_fr_bezugsjahr_divergenz_art19a` die exakte Gegenläufigkeit beider Lesarten am Wachstums- und Schrumpfungsfall (`950 ↔ 1 100`) und trennt den Art.-1-Abs.-3-Finanzunternehmenszugang in `art29aBerichtspflichtigDemGrundeNach` (`B1`).
+
+---
+
+<a id="eu-bef-070"></a>
+### EU-BEF-070 — Interne Bezugsjahr-Asymmetrie der Wertschöpfungsketten-Schutzgrenze (1 000 Beschäftigte): laufendes Jahr in Art. 29b Abs. 4 gegenüber Vorjahr in Art. 19a/29a/29ca/34
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `32026L0470`).
+- **Normstelle:** Art. 29b Abs. 4 i. V. m. Art. 19a Abs. 3, Art. 29a Abs. 3, Art. 29ca Abs. 1 und Art. 34 Abs. 2a RL 2013/34/EU.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `K` | `W2` | `B2`
+- **Quellenbeleg:** `sources/extracts/02013L0034-20260318.txt` (Art. 19a Abs. 3, Art. 29a Abs. 3, Art. 29b Abs. 4, Art. 29ca Abs. 1, Art. 34 Abs. 2a).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18 Art. 19a, 29a, 29b, 29ca, 34](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [EN Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/eng), [FR Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/fra).
+- **Sachverhalt & Auslösefall (AK-3):** Einheitlich in allen drei Sprachfassungen zieht **Art. 29b Abs. 4 Satz 3** die Obergrenze für verpflichtende ESRS-Wertschöpfungskettenangaben anhand des laufenden Geschäftsjahres (»bei denen am Bilanzstichtag die Grenze von durchschnittlich 1 000 Beschäftigten **während des Geschäftsjahres** nicht überschritten wird«; EN: »during the financial year«; FR: »au cours de l’exercice«). Demgegenüber knüpfen die Legaldefinition des Begriffs »geschütztes Unternehmen« für das Auskunftsverweigerungsrecht in **Art. 19a Abs. 3** und **Art. 29a Abs. 3**, die delegierte Ermächtigung für freiwillige Standards in **Art. 29ca Abs. 1** sowie das Prüfergebot in **Art. 34 Abs. 2a** übereinstimmend an das Vorjahr an (»während des **vorangegangenen** Geschäftsjahres«). Wechselt ein Zulieferer über die `1 000`-Beschäftigten-Grenze (z. B. `950 → 1 100` oder `1 100 → 950`), fallen ESRS-Delegationsgrenze und gesetzliches Verweigerungsrecht um ein Geschäftsjahr auseinander.
+- **Wirkung & Begründung (AK-2):** Norminterne Bezugsjahrkollision im Value-Chain-Cap (`K`/`W2`): Bei wachsenden Zulieferern (`950 → 1 100`) dürfen die ESRS Informationspflichten an das berichtspflichtige Unternehmen vorsehen, obwohl das Zulieferunternehmen im selben Jahr über den Vorjahresbezug noch gesetzlich verweigern darf; umgekehrt bei Schrumpfung (`1 100 → 950`) sperrt Art. 29b Abs. 4 bereits die ESRS-Anforderung, während der Zulieferer erst im Folgejahr geschützt ist.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Unmittelbar flankiert durch `Art. 19a Abs. 3 UAbs. 4 Buchst. d` und `Art. 29a Abs. 3 UAbs. 4 Buchst. d`, wonach die Pflicht zur Berichterstattung über die Wertschöpfungskette als erfüllt gilt, wenn berichtspflichtige Unternehmen die erforderlichen Angaben zur Wertschöpfungskette machen, ohne dass darin über die freiwilligen Standards hinausgehende Angaben geschützter Unternehmen eingehen — dies greift auch ohne ausdrückliche Verweigerung des geschützten Unternehmens. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`) aus dem dreisprachigen Textabgleich von `02013L0034-20260318`; im Lean-Modell ist die Vorjahresseite (`Art. 19a/29a Abs. 3`, `Art. 34 Abs. 2a`) modelliert, nicht aber eine dynamische Gegenprobe zu `Art. 29b Abs. 4`.
+
+---
+
+<a id="eu-bef-071"></a>
+### EU-BEF-071 — Wegfall der Zwei-Jahres-Kontinuitätsregel (Art. 3 Abs. 10) für EU-Unternehmen nach Omnibus I gegenüber fortbestehendem Puffer in Art. 40a und CSDDD
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`).
+- **Normstelle:** Art. 3 Abs. 10 und 13, Art. 19a Abs. 1, Art. 29a Abs. 1 und Art. 40a Abs. 1 UAbs. 5 RL 2013/34/EU; Art. 2 Abs. 5 CSDDD.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/GeltungSchwellenUndOmnibusStaffelung.lean` (`theorem omnibusI_verlust_zwei_jahres_puffer_vs_art40a`).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18 Art. 3, 19a, 40a](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [EN Bilanz-RL 2026-03-18](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/eng), [DE CSDDD 2026-03-18 Art. 2 Abs. 5](https://eur-lex.europa.eu/eli/dir/2024/1760/2026-03-18/deu).
+- **Sachverhalt & Auslösefall (AK-3):** Durch Omnibus I werden die Nachhaltigkeitsschwellen (`> 450 000 000 EUR` Nettoumsatzerlöse und `> 1 000` Beschäftigte) von der Systematik der Größenklassen in Art. 3 abgekoppelt und unmittelbar in `Art. 19a Abs. 1` und `Art. 29a Abs. 1` verankert. **Art. 3 Abs. 10 RL 2013/34/EU** knüpft den zweijährigen Übergangspuffer in DE, EN und FR ausdrücklich nur an die »Grenzen von zwei der drei **in den Absätzen 1 bis 7 genannten** Größenmerkmale«, während `Art. 3 Abs. 13` für Inflationsanpassungen die neuen Omnibus-I-Schwellen eigens in Buchst. b–c aufnimmt. Überschreitet ein bisher nicht berichtspflichtiges EU-Einzelunternehmen in einem einzigen Jahr `450 000 001 EUR` Umsatz und `1 001` Beschäftigte (`Vorjahr: 40 Mio. EUR / 200`), greift `Art. 19a` (in der EN/FR-Lesart des laufenden Geschäftsjahres) bereits nach einem Jahr (`.ja`), während ein Drittlandsunternehmen bei einmaligem Überschreiten der `450 000 000 EUR` EU-Umsatzschwelle unter **Art. 40a Abs. 1 UAbs. 5** (»in den beiden letzten aufeinanderfolgenden Geschäftsjahren«) geschützt bleibt (`.nein`).
+- **Wirkung & Begründung (AK-2):** Strukturelle System- und Schutzlücke beim Schwellenwechsel (`K`/`W2`): Einmalige Spitzenjahre (etwa durch Sondereffekte oder Konjunkturschwankungen) lösen bei EU-Unternehmen und -Konzernen den unmittelbaren Ein- und Austritt in die CSRD-Berichtspflicht ohne Kontinuitätsbremse aus, während `Art. 40a Abs. 1 UAbs. 5` für Drittlandskonzerne und `Art. 2 Abs. 5 CSDDD` weiterhin an zwei aufeinanderfolgende Geschäftsjahre anknüpfen.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Vor Omnibus I schützte `Art. 3 Abs. 10` nicht börsennotierte große Unternehmen vor sofortiger Erfassung nach `Art. 19a a. F.` (bei fehlender Zweijahreskontinuität `.nein`). Die abweichende deutsche Vorjahreslesart zu `Art. 19a Abs. 1` (`EU-BEF-069`) verschiebt die Beschäftigtenschwelle um ein Jahr, begründet aber ebenfalls keine Zwei-Jahres-Kontinuitätsregel. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Theorem `omnibusI_verlust_zwei_jahres_puffer_vs_art40a` beweist den Unterschied zwischen historischem `Art. 3 Abs. 10`-Schutz (`.nein`), sofortigem Eingreifen von `Art. 19a` nach Omnibus I in der Lesart des laufenden Geschäftsjahres (`.ja`) und fortdauerndem `Art. 40a`-Zweijahrespuffer (`.nein`, `B1`).
+
+---
+
+<a id="eu-bef-072"></a>
+### EU-BEF-072 — Omnibus-I-Asymmetrien zwischen CSRD und CSDDD bei doppelt erfassten Großunternehmen und Holdings (Klimaplan-Offenlegung und Holding-Haftung)
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`).
+- **Normstelle:** Art. 19a Abs. 2 Buchst. a Ziff. iii und Art. 29a Abs. 7a RL 2013/34/EU; Art. 2 Abs. 3 und Streichung des Art. 22 CSDDD.
+- **Fassung / Stand:** Konsolidierte Fassungen 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `K` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/CrossActBrueckenUndStichtage.lean` (`theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien`).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18 Art. 19a, 29a Abs. 7a](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [DE CSDDD 2026-03-18 Art. 2 Abs. 3](https://eur-lex.europa.eu/eli/dir/2024/1760/2026-03-18/deu), [EN CSDDD 2026-03-18](https://eur-lex.europa.eu/eli/dir/2024/1760/2026-03-18/eng).
+- **Sachverhalt & Auslösefall (AK-3):** Bei doppelt erfassten Großkonzernen und Holdings laufen CSRD und CSDDD nach Omnibus I (`RL (EU) 2026/470`) in zwei Kernpunkten auseinander: (1) Für ein doppelt erfasstes Großunternehmen (`6 000` Beschäftigte, `2 Mrd. EUR` Umsatz) streicht Art. 4 Omnibus I den Art. 22 CSDDD (Pflicht zur Annahme und Umsetzung eines Klimaschutz-Übergangsplans: `.nein`), während **Art. 19a Abs. 2 Buchst. a Ziff. iii** (und `Art. 29a Abs. 2 Buchst. a Ziff. iii`) weiterhin die Offenlegung zur Vereinbarkeit von Geschäftsmodell und Strategie mit dem `1,5-°C`-Ziel und zu Durchführungsmaßnahmen und Finanz-/Investitionsplänen verlangt (`.ja`). (2) Für eine doppelt erfasste oberste Finanzholding (`6 000` Konzernbeschäftigte, `2 Mrd. EUR` Konzernumsatz, `20` Einzelbeschäftigte, `5 Mio. EUR` Einzelumsatz) erlaubt **Art. 29a Abs. 7a** ein einseitiges Abwahlrecht ohne Ersatzpflichtigen und ohne Gesamtschuldnerschaft (`.nein`), während die Holdingbefreiung nach **Art. 2 Abs. 3 CSDDD** eine behördliche Einzelentscheidung samt Benennung einer EU-Tochter voraussetzt und die **gemeinsame Haftung** von Holding und Tochter fortbestehen lässt (`.ja`).
+- **Wirkung & Begründung (AK-2):** Normative Inkongruenz zweier paralleler Säulen desselben Omnibus-I-Pakets (`K`/`W2`): Die materielle Umsetzungspflicht für Klimaschutz-Übergangspläne wird in der CSDDD abgeschafft, während die korrespondierende Berichtspflicht über bestehende und künftige Übergangspläne in der CSRD fortbesteht; zugleich unterscheiden sich die Holdingbefreiungen strukturell in Genehmigungszwang und Haftungsfolge.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Im belegten Zwischenkorridor-Grundfall unterhalb der allgemeinen CSDDD-Schwellen (`2 500` Beschäftigte / `900 Mio. EUR`, ohne erfüllte Franchise-Bedingungen und ohne bisherige Altgeltung) greifen weder CSDDD noch Art.-2-Abs.-3-Haftung (`csdddGeltung = .nein`); unterhalb der allgemeinen CSDDD-Schwellen (`5 000` / `1,5 Mrd. EUR`) können jedoch der **Franchise-/Lizenzpfad** (`Art. 2 Abs. 1 Buchst. c` bzw. `Abs. 2 Buchst. c`) sowie die **Zweijahres-Fortgeltung** (`Art. 2 Abs. 5 CSDDD`) weiterhin eine CSDDD-Erfassung auslösen. Zudem verpflichtet `Art. 19a Abs. 2 Buchst. a Ziff. iii` nur zur Darstellung bestehender bzw. geplanter Übergangspläne, nicht zwingend zu deren vorherigem Erlass. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Theorem `bruecke1_csrd_vs_csddd_omnibusI_asymmetrien` beweist anhand zweier widerspruchsfrei doppelt erfasster Unternehmens-/Holdingsachverhalte sowie des belegten Zwischenkorridorfalls die Divergenz beider Richtlinien (`B1`).
+
+---
+
+<a id="eu-bef-073"></a>
+### EU-BEF-073 — Schnittstellenlücke zwischen Art. 16 Abs. 2 CSDDD und dem neuen CSRD-Holding-Wahlrecht (Art. 29a Abs. 7a)
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `32026L0470`) & CSDDD (`02024L1760-20260318`).
+- **Normstelle:** Art. 29a Abs. 7a RL 2013/34/EU; Art. 16 Abs. 1–2 und Art. 37 Abs. 1 CSDDD.
+- **Fassung / Stand:** Konsolidierte Fassungen 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `L` | `W2` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/CrossActBrueckenUndStichtage.lean` (`theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien`).
+- **Externe Belege:** [DE CSDDD 2026-03-18 Art. 16 Abs. 2 & Art. 37 Abs. 1](https://eur-lex.europa.eu/eli/dir/2024/1760/2026-03-18/deu), [DE Bilanz-RL 2026-03-18 Art. 29a Abs. 7a](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu).
+- **Sachverhalt & Auslösefall (AK-3):** Nach **Art. 16 Abs. 2 CSDDD** entfällt ab dem Anwendungsbeginn der CSDDD für Geschäftsjahre, die am oder nach dem **`1. Januar 2030`** beginnen (`Art. 37 Abs. 1 UAbs. 2 CSDDD`), die Pflicht zur Veröffentlichung einer jährlichen CSDDD-Erklärung (`Art. 16 Abs. 1`) für Unternehmen, die der CSRD-Nachhaltigkeitsberichterstattung nach `Art. 19a`, `29a` oder `40a` unterliegen, »**einschließlich Unternehmen, die gemäß Artikel 19a Absatz 9 oder Artikel 29a Absatz 8 der genannten Richtlinie ausgenommen sind**«. Bei Einfügung des neuen Konzern-Wahlrechts für reine Beteiligungsgesellschaften (**Art. 29a Abs. 7a RL 2013/34/EU**) durch Omnibus I wurde `Art. 16 Abs. 2 CSDDD` nicht angepasst und nennt `Art. 29a Abs. 7a` nicht. Übt eine in den CSDDD-Anwendungsbereich fallende oberste Finanzholding (`6 000` Konzernbeschäftigte, `2 Mrd. EUR` Konzernumsatz, `20` Einzelbeschäftigte) ohne eine behördliche CSDDD-Art.-2-Abs.-3-Befreiung das Wahlrecht nach `Art. 29a Abs. 7a` aus (`csrdKonzernPflicht = .nein`, `csrdEinzelPflicht = .nein`, `csrdDrittlandPflichtArt40a = .nein`), greift unter der **engen Wortlautlesart** die Ausnahme des `Art. 16 Abs. 2 CSDDD` nicht (`.nein`).
+- **Wirkung & Begründung (AK-2):** Planwidrig erscheinende Auslassung bei der Omnibus-I-Koordination (`L`/`W2`): Macht eine CSDDD-pflichtige Beteiligungsgesellschaft von der Befreiung nach `Art. 29a Abs. 7a` Gebrauch (etwa weil das Aufsichtsverfahren nach `Art. 2 Abs. 3 CSDDD` scheitert oder noch nicht erteilt wurde), ist nach dem engen Wortlaut mangels CSDDD-Befreiung (`Art. 2 Abs. 3`) und mangels bestehender Berichtspflicht nach `Art. 19a`, `29a` oder `40a` eine eigenständige jährliche CSDDD-Erklärung nach `Art. 16 Abs. 1` ab den vom `1. Januar 2030` an beginnenden Geschäftsjahren (`Art. 37 Abs. 1`) zu veröffentlichen — obwohl `Art. 16 Abs. 2` andere CSRD-Befreiungen ausdrücklich gleichstellt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Der Zusatz »einschließlich Unternehmen, die gemäß Artikel 19a Absatz 9 oder Artikel 29a Absatz 8 … ausgenommen sind« lässt die Auslegungsfrage offen, ob der Erstbefreiungstatbestand (»die den Anforderungen … gemäß den Artikeln 19a, 29a oder 40a … unterliegen«) das neue Holding-Wahlrecht nach `Art. 29a Abs. 7a` bereits systematisch einschließt (oder als Ausnahme von Absatz 1 gerade nicht erfasst); zudem entfällt die eigene CSDDD-Erklärungspflicht der Holding bei wirksamer Befreiung nach `Art. 2 Abs. 3 CSDDD`, und für Drittlandsunternehmen gilt `Art. 40a` (sofern erfüllt) als eigener Erstbefreiungstatbestand. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Abschnitte 3 und 4 von `bruecke1_csrd_vs_csddd_omnibusI_asymmetrien` beweisen in Abschnitt 3b für die EU-Holding bei feststehenden negativen Voraussetzungen (`csdddGeltung = .ja`, `csdddHoldingBefreiungArt2Abs3 = .nein`, `csrdEinzelPflicht = .nein`, `csrdKonzernPflicht = .nein`, `csrdDrittlandPflichtArt40a = .nein`, `csrdHoldingBefreiungArt29aAbs7a = .ja`) das Ergebnis der engen Wortlautlesart (`csdddArt16Abs2AusnahmeWortlautGedeckt = .nein`) sowie in Abschnitt 4 umgekehrt `.ja` bei qualifizierter Art.-40a-Drittlandspflicht bzw. `.offen` ohne Art.-40a-Daten (`B1`).
+
+---
+
+<a id="eu-bef-074"></a>
+### EU-BEF-074 — Mehrdeutiges „Das Gleiche gilt“ für mittlere Unternehmen (Verbund-/Unterauftrags-Rückausnahmen und Dienste-Ausschluss)
 
 - **Rechtsakt / CELEX:** Data Act (`02023R2854-20231222`)
 - **Normstelle:** Art. 7 Abs. 1 UAbs. 2 i.V.m. UAbs. 1
@@ -1554,8 +1675,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-068"></a>
-### EU-BEF-068 — 20-monatiger Normkonflikt beim Start der Cloud-Wechselentgelt-Deckelung (11. 1. 2024 vs. 12. 9. 2025)
+<a id="eu-bef-075"></a>
+### EU-BEF-075 — 20-monatiger Normkonflikt beim Start der Cloud-Wechselentgelt-Deckelung (11. 1. 2024 vs. 12. 9. 2025)
 
 - **Rechtsakt / CELEX:** Data Act (`02023R2854-20231222`)
 - **Normstelle:** Art. 29 Abs. 2 i.V.m. Art. 50 UAbs. 2
@@ -1569,8 +1690,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-069"></a>
-### EU-BEF-069 — Gespaltener Geltungsbeginn für Kapitel III (Art. 5 vs. sonstiges Recht) und Altvertrags-Klippen in Kapitel IV
+<a id="eu-bef-076"></a>
+### EU-BEF-076 — Gespaltener Geltungsbeginn für Kapitel III (Art. 5 vs. sonstiges Recht) und Altvertrags-Klippen in Kapitel IV
 
 - **Rechtsakt / CELEX:** Data Act (`02023R2854-20231222`)
 - **Normstelle:** Art. 50 UAbs. 4–6 i.V.m. Art. 8 Abs. 1
@@ -1584,8 +1705,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-070"></a>
-### EU-BEF-070 — Amtssprachen-Divergenz bei der grauen Klauselliste DE („gilt als missbräuchlich“) vs. EN (`presumed to be unfair`)
+<a id="eu-bef-077"></a>
+### EU-BEF-077 — Amtssprachen-Divergenz bei der grauen Klauselliste DE („gilt als missbräuchlich“) vs. EN (`presumed to be unfair`)
 
 - **Rechtsakt / CELEX:** Data Act (`02023R2854-20231222`, `32023R2854`)
 - **Normstelle:** Art. 13 Abs. 5 i.V.m. ErwG 62
@@ -1600,8 +1721,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-071"></a>
-### EU-BEF-071 — Data-Act-Notbremse bei schwerem wirtschaftlichem Schaden nur für den Dateninhaber, der selbst Geschäftsgeheimnisinhaber ist
+<a id="eu-bef-078"></a>
+### EU-BEF-078 — Data-Act-Notbremse bei schwerem wirtschaftlichem Schaden nur für den Dateninhaber, der selbst Geschäftsgeheimnisinhaber ist
 
 - **Rechtsakt / CELEX:** Data Act (`02023R2854-20231222`, `32023R2854`) & Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 4 Abs. 8 und Art. 5 Abs. 11 vs. Art. 4 Abs. 6 Satz 2 und Art. 5 Abs. 9 Satz 2 i.V.m. ErwG 31; RL (EU) 2016/943 Art. 2 Nr. 2
@@ -1616,8 +1737,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-072"></a>
-### EU-BEF-072 — Unbestimmte Mehrwertschwelle („erheblich zu steigern“) und Geschäftsbeziehungs-Kriterium in Art. 2 Nr. 11 Buchst. a
+<a id="eu-bef-079"></a>
+### EU-BEF-079 — Unbestimmte Mehrwertschwelle („erheblich zu steigern“) und Geschäftsbeziehungs-Kriterium in Art. 2 Nr. 11 Buchst. a
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 2 Nr. 11 Buchst. a i.V.m. Art. 15
@@ -1632,24 +1753,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-073"></a>
-### EU-BEF-073 — Altverträge nach Art. 4 Abs. 2–3 über 12 Monate Laufzeit fallen aus Übergangsregelung Art. 4 Abs. 6 heraus
+<a id="eu-bef-080"></a>
+### EU-BEF-080 — Altverträge nach Art. 4 Abs. 2–3 über 12 Monate Laufzeit fallen aus Übergangsregelung Art. 4 Abs. 6 heraus
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 4 Abs. 4 und 6
 - **Fassung / Stand:** Konsolidierte Fassung vom 3. 6. 2022 (`02022R0868-20220603`), Stand 10. 12. 2026
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/DGA/OeffentlicheDaten.lean` (`theorem art4_6_altvertrag_abs2_3_ueber_12_monate_divergenz`)
-- **Externe Belege:** DGA ErwG 14 (`32022R0868`: unbefristete oder langfristige Vereinbarungen sollten innerhalb von 30 Monaten nach Inkrafttreten beendet werden); vgl. zu der ausgelaufenen Frist für rechtswidrige Altverträge [EU-BEF-366](#eu-bef-366).
+- **Externe Belege:** DGA ErwG 14 (`32022R0868`: unbefristete oder langfristige Vereinbarungen sollten innerhalb von 30 Monaten nach Inkrafttreten beendet werden); vgl. zu der ausgelaufenen Frist für rechtswidrige Altverträge [EU-BEF-375](#eu-bef-375).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 4 Abs. 4 begrenzt berechtigte Ausschließlichkeitsrechte streng: „Die Dauer des ausschließlichen Rechts auf Weiterverwendung von Daten darf 12 Monate nicht überschreiten.“ Demgegenüber erfasst die Übergangsvorschrift des Art. 4 Abs. 6 ausdrücklich nur: „Vereinbarungen oder andere Praktiken, die unter das in Absatz 1 genannte Verbot fallen und die in den Absätzen 2 und 3 festgelegten Bedingungen nicht erfüllen, die aber vor dem 23. Juni 2022 bereits bestanden haben, werden zum Ende des anwendbaren Vertrags, auf jeden Fall aber zum 24. Dezember 2024 beendet.“ Erfüllt ein Altvertrag (Abschluss vor 23. 6. 2022, z. B. 36 Monate Laufzeit bis 2026+) zwar die materiellen Ausnahmebedingungen der Absätze 2 und 3 (allgemeines Interesse, Transparenz/Gleichbehandlung), verstößt aber gegen die neue 12-Monats-Grenze des Absatzes 4, greift Art. 4 Abs. 6 tatbestandlich **nicht** — und nach dessen Ablauf (ab 25. 12. 2024) bleibt offen, ob Art. 4 Abs. 4 diesen Altvertrag kappt oder im Umkehrschluss zu Abs. 6 Bestandsschutz gilt (`art4_6_altvertrag_abs2_3_ueber_12_monate_divergenz`).
-- **Wirkung & Begründung (AK-2):** Ursache ist eine planwidrige Regelungs- und Übergangslücke zwischen dem strengen 12-Monats-Deckel des Abs. 4 und der auf Verstöße gegen Abs. 2–3 verengten Übergangsbestimmung des Abs. 6 (`K`). Anders als die zum 24. 12. 2024 ausgelaufene Beendigungspflicht in [EU-BEF-366](#eu-bef-366) bleibt diese Frage für langfristige Altverträge weiterhin rechtserheblich (`W2`).
+- **Wirkung & Begründung (AK-2):** Ursache ist eine planwidrige Regelungs- und Übergangslücke zwischen dem strengen 12-Monats-Deckel des Abs. 4 und der auf Verstöße gegen Abs. 2–3 verengten Übergangsbestimmung des Abs. 6 (`K`). Anders als die zum 24. 12. 2024 ausgelaufene Beendigungspflicht in [EU-BEF-375](#eu-bef-375) bleibt diese Frage für langfristige Altverträge weiterhin rechtserheblich (`W2`).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Ungeregelter Grenzfall im Übergangsrecht; ErwG 14 spricht generell davon, unbefristete oder langfristige Vereinbarungen innerhalb von 30 Monaten nach Inkrafttreten zu beenden, erfasst dem Text nach aber primär verbotene Verträge. Für Neuverträge (ab 24. 9. 2023) gilt demgegenüber ausnahmslos die 12-Monats-Grenze (`art4_4_zwoelf_monate_grenze`), und betroffene Wettbewerber können nach Art. 9 Abs. 2 Rechtsbehelf einlegen.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `art4_6_altvertrag_abs2_3_ueber_12_monate_divergenz` modelliert explizit `LesartAltvertragArt4Abs2Bis3` (`.abs4KappungAbGeltungsbeginn` vs. `.abs6UmkehrschlussBestandsschutz`) und beweist sowohl das Auseinanderfallen bei einem 36-monatigen Altvertrag (Abschluss 22. 6. 2022, Abs. 2–3 erfüllt) als auch die fehlende Anwendbarkeit von Art. 4 Abs. 6.
 
 ---
 
-<a id="eu-bef-074"></a>
-### EU-BEF-074 — Keine Behördenfrist für das EU-Gütesiegel (Art. 11 Abs. 9 vs. Abs. 8) und enger Katalog des Art. 28 Abs. 1
+<a id="eu-bef-081"></a>
+### EU-BEF-081 — Keine Behördenfrist für das EU-Gütesiegel (Art. 11 Abs. 9 vs. Abs. 8) und enger Katalog des Art. 28 Abs. 1
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 11 Abs. 4, 8 und 9 i.V.m. Art. 28 Abs. 1
@@ -1664,8 +1785,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-075"></a>
-### EU-BEF-075 — Norm-Erwägungsgrund-Widerspruch zur Zweckbindung von Datenvermittlungsdiensten (Art. 12 Buchst. a vs. ErwG 33)
+<a id="eu-bef-082"></a>
+### EU-BEF-082 — Norm-Erwägungsgrund-Widerspruch zur Zweckbindung von Datenvermittlungsdiensten (Art. 12 Buchst. a vs. ErwG 33)
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 12 Buchst. a
@@ -1680,8 +1801,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-076"></a>
-### EU-BEF-076 — Sinnverkehrte deutsche Negation in Art. 31 Abs. 4 („nicht erfüllt“) vs. EN/FR („are met“ / „sont réunies“)
+<a id="eu-bef-083"></a>
+### EU-BEF-083 — Sinnverkehrte deutsche Negation in Art. 31 Abs. 4 („nicht erfüllt“) vs. EN/FR („are met“ / „sont réunies“)
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 31 Abs. 4
@@ -1696,8 +1817,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-077"></a>
-### EU-BEF-077 — Sanktionskatalog des Art. 34 Abs. 1 erfasst Kapitel-II-Pflichten öffentlicher Stellen (Art. 4–6, 9) nicht
+<a id="eu-bef-084"></a>
+### EU-BEF-084 — Sanktionskatalog des Art. 34 Abs. 1 erfasst Kapitel-II-Pflichten öffentlicher Stellen (Art. 4–6, 9) nicht
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 34 Abs. 1 i.V.m. Art. 4, 5, 6, 9 und 31
@@ -1712,15 +1833,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-078"></a>
-### EU-BEF-078 — Asymmetrie bei Drittlandszugriffen zwischen DGA Art. 31 und Data Act Art. 32 (Konsultation, 1-Monats-Frist, Unterrichtung)
+<a id="eu-bef-085"></a>
+### EU-BEF-085 — Asymmetrie bei Drittlandszugriffen zwischen DGA Art. 31 und Data Act Art. 32 (Konsultation, 1-Monats-Frist, Unterrichtung)
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`)
 - **Normstelle:** DGA Art. 31 Abs. 3 und 5; Data Act Art. 32 Abs. 3 UAbs. 2–3, Abs. 5
 - **Fassung / Stand:** DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`), Stand 10. 12. 2026
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/DGA/DatenaltruismusUndDrittlaender.lean` (`theorem art31_5_asymmetrie_verwaltungsbehoerde_vs_gericht`, `theorem bruecke_art31_dga_vs_art32_data_act_konsultation_und_1_monat`, `theorem data_act_art32_ablehnungsrecht_erfordert_kollisionsrisiko`)
-- **Externe Belege:** VO (EU) 2023/2854 (Data Act) Art. 32 Abs. 3 UAbs. 2–3 (fakultative Konsultation nationaler Stellen mit Ablehnungsrecht bei ausbleibender Stellungnahme innerhalb eines Monats; Leitlinien des Europäischen Dateninnovationsrats) sowie Abs. 5 (Unterrichtungspflicht auch bei Gerichtsentscheidungen); ergänzend [EU-BEF-079](#eu-bef-079).
+- **Externe Belege:** VO (EU) 2023/2854 (Data Act) Art. 32 Abs. 3 UAbs. 2–3 (fakultative Konsultation nationaler Stellen mit Ablehnungsrecht bei ausbleibender Stellungnahme innerhalb eines Monats; Leitlinien des Europäischen Dateninnovationsrats) sowie Abs. 5 (Unterrichtungspflicht auch bei Gerichtsentscheidungen); ergänzend [EU-BEF-086](#eu-bef-086).
 - **Sachverhalt & Auslösefall (AK-3):** Gegenüber dem jüngeren Parallelregime des Art. 32 Data Act weist Art. 31 DGA zwei materielle und verfahrensrechtliche Brüche auf: (1) Bei Drittlandsersuchen ohne völkerrechtliches Abkommen kennt **Art. 32 Abs. 3 UAbs. 2 Data Act** ausdrücklich eine fakultative Konsultation der zuständigen nationalen Behörde samt eigenem Ablehnungsrecht des Anbieters nach ergebnislosem Ablauf von **1 Monat**, während **Art. 31 Abs. 3 DGA** weder Behördenkonsultation noch Monatsfrist vorsieht (`bruecke_art31_dga_vs_art32_data_act_konsultation_und_1_monat`); (2) **Art. 31 Abs. 5 DGA** verpflichtet zur Vorab-Unterrichtung des Dateninhabers ausschließlich bei Ersuchen einer *Verwaltungsbehörde eines Drittlands*, klammert Drittlands*gerichte* nach Abs. 2–3 also aus, während **Art. 32 Abs. 5 Data Act** generell Anfragen von „einer Behörde eines Drittlands“ gegenüber dem *Kunden* erfasst (`art31_5_asymmetrie_verwaltungsbehoerde_vs_gericht`).
 - **Wirkung & Begründung (AK-2):** Ursache ist die inkohärente Fortentwicklung zwischen DGA (2022) und Data Act (2023) im Bereich internationaler Datenherausgabe (`K`). Die Wirkung ist `W2`, da die Schutzmechanismen der Art. 31 Abs. 2–3 DGA gleichwohl greifen und bei kumulativer Eröffnung beider Verordnungen die strengeren bzw. weitergehenden Data-Act-Instrumente hinzutreten.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste sektoral-zeitliche Weiterentwicklung im Data Act. Ist ein DGA-Adressat (etwa ein Datenvermittlungsdienst oder eine weiterverwendende Stelle) zugleich Anbieter von Datenverarbeitungsdiensten im Sinne des Data Act, gilt **Art. 32 Data Act kumulativ** (die strengeren Anforderungen gehen faktisch vor). Zudem erfordert das Ablehnungsrecht nach Art. 32 Abs. 3 UAbs. 2 Data Act selbst ein vorliegendes Kollisionsrisiko (`data_act_art32_ablehnungsrecht_erfordert_kollisionsrisiko`).
@@ -1728,15 +1849,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-079"></a>
-### EU-BEF-079 — Sprachfassungsabweichung bei Drittlandszugriffen: DE verlangt sichere Kollision, EN/FR bereits ein Kollisionsrisiko
+<a id="eu-bef-086"></a>
+### EU-BEF-086 — Sprachfassungsabweichung bei Drittlandszugriffen: DE verlangt sichere Kollision, EN/FR bereits ein Kollisionsrisiko
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`)
 - **Normstelle:** DGA Art. 31 Abs. 3; Data Act Art. 32 Abs. 3
 - **Fassung / Stand:** DGA (`02022R0868-20220603`) & Data Act (`02023R2854-20231222`), Stand 10. 12. 2026
 - **Klassifizierung:** `S` | `W2` | `B2`
 - **Quellenbeleg:** `sources/extracts/02022R0868-20220603.txt` (Art. 31 Abs. 3), `sources/extracts/02023R2854-20231222.txt` (Art. 32 Abs. 3)
-- **Externe Belege:** Englische und französische Fassung der VO (EU) 2022/868 (`32022R0868` EN Art. 31 Abs. 3: *„would risk putting the addressee in conflict“*, FR: *„risque de mettre le destinataire en conflit“*; sowie Art. 31 Abs. 1 FR *„risque d'être en conflit“*) sowie englische Fassung des Data Act VO (EU) 2023/2854 (`32023R2854` EN Art. 32 Abs. 3: *„would risk putting the addressee in conflict“*); zur weiteren Asymmetrie vgl. [EU-BEF-078](#eu-bef-078).
+- **Externe Belege:** Englische und französische Fassung der VO (EU) 2022/868 (`32022R0868` EN Art. 31 Abs. 3: *„would risk putting the addressee in conflict“*, FR: *„risque de mettre le destinataire en conflit“*; sowie Art. 31 Abs. 1 FR *„risque d'être en conflit“*) sowie englische Fassung des Data Act VO (EU) 2023/2854 (`32023R2854` EN Art. 32 Abs. 3: *„would risk putting the addressee in conflict“*); zur weiteren Asymmetrie vgl. [EU-BEF-085](#eu-bef-085).
 - **Sachverhalt & Auslösefall (AK-3):** Sowohl **DGA Art. 31 Abs. 3** („und die Befolgung einer solchen Entscheidung den Adressaten in Widerspruch zum Unionsrecht oder zum nationalen Recht des betreffenden Mitgliedstaats bringen würde,“) als auch **Data Act Art. 32 Abs. 3** („und der Adressat eines solchen Urteils oder einer solchen Entscheidung im Falle der Folgeleistung gegen das Unionsrecht oder das nationale Recht des betreffenden Mitgliedstaats verstoßen würde,“) lösen die dreistufige gerichtliche Drittlands-Schutzprüfung (`Buchst. a–c`) in der deutschen Fassung erst bei einem sicher feststehenden Rechtsverstoß bzw. Widerspruch (*„bringen würde“* / *„verstoßen würde“*) aus. Demgegenüber lassen die englischen und französischen Fassungen in beiden Verordnungen bereits das **Risiko** eines solchen Konflikts (*„would risk putting“* / *„risque de mettre“*) genügen. Bei typischen unklaren extraterritorialen Herausgabeverlangen (etwa US-CLOUD-Act-Fällen mit bloßem Kollisionsrisiko) greift der Schutz nach dem engen deutschen Textwortlaut nicht, nach EN/FR hingegen voll.
 - **Wirkung & Begründung (AK-2):** Ursache ist eine gleichgerichtete mehrsprachige Übersetzungsabweichung in beiden europäischen Datenrechtsakten (`S`). Die Wirkung ist `W2`, da bei unionsrechtlich gebotener einheitlicher Auslegung aller Amtssprachen das Risiko-Kriterium nach EN/FR maßgeblich bleibt, der bloße deutsche Normtext aber eine gefährliche Textfalle für Adressaten ohne Sprachvergleich bildet.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Unbeabsichtigte deutsche Verengung; nach ständiger EuGH-Rechtsprechung zur einheitlichen Auslegung (z. B. *Rockfon*, Rs. C-449/93, Rn. 28) sprechen Systematik, Schutzzweck (Effektivität des Drittlandsschutzschirms gegen Umgehungen) sowie EN/FR eindeutig für das Eingreifen von Art. 31 Abs. 3 DGA und Art. 32 Abs. 3 Data Act bereits bei einem Kollisionsrisiko (vgl. zudem Abs. 2 beider Vorschriften, der fehlende völkerrechtliche Abkommen grundsätzlich sperrt).
@@ -1744,8 +1865,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-080"></a>
-### EU-BEF-080 — Fehlende ausdrückliche Beweislastregelung für die „nur geringfügige“ Beeinträchtigung bei einseitigen Vertragsänderungen (Art. 19 Abs. 2)
+<a id="eu-bef-087"></a>
+### EU-BEF-087 — Fehlende ausdrückliche Beweislastregelung für die „nur geringfügige“ Beeinträchtigung bei einseitigen Vertragsänderungen (Art. 19 Abs. 2)
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`)
 - **Normstelle:** Art. 19 Abs. 2 i.V.m. Art. 14 Abs. 6 Satz 2
@@ -1760,8 +1881,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-081"></a>
-### EU-BEF-081 — Gespaltene „ausschließlich“-Ausnahme für personenbezogene Daten zwischen allgemeiner Dienstleistung (Art. 3 Abs. 1 UAbs. 2) und FOSS (Art. 3 Abs. 5 Buchst. f)
+<a id="eu-bef-088"></a>
+### EU-BEF-088 — Gespaltene „ausschließlich“-Ausnahme für personenbezogene Daten zwischen allgemeiner Dienstleistung (Art. 3 Abs. 1 UAbs. 2) und FOSS (Art. 3 Abs. 5 Buchst. f)
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`)
 - **Normstelle:** Art. 3 Abs. 1 UAbs. 2 vs. Art. 3 Abs. 5 Buchst. f i.V.m. ErwG 32
@@ -1775,8 +1896,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-082"></a>
-### EU-BEF-082 — 1-Cent-Schwellenklippe zwischen reiner Datenhingabe (Beendigung auch bei geringfügiger Vertragswidrigkeit) und Hybridverträgen
+<a id="eu-bef-089"></a>
+### EU-BEF-089 — 1-Cent-Schwellenklippe zwischen reiner Datenhingabe (Beendigung auch bei geringfügiger Vertragswidrigkeit) und Hybridverträgen
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`)
 - **Normstelle:** Art. 14 Abs. 4–6 i.V.m. ErwG 67
@@ -1790,24 +1911,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-083"></a>
-### EU-BEF-083 — Dual-Use-Verbraucheröffnung in DIRL ErwG 17 („freistehen“) vs. VRRL ErwG 17 („sollte … betrachtet werden“)
+<a id="eu-bef-090"></a>
+### EU-BEF-090 — Dual-Use-Verbraucheröffnung in DIRL ErwG 17 („freistehen“) vs. VRRL ErwG 17 („sollte … betrachtet werden“)
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Verbraucherrechte-RL (`32011L0083`)
 - **Normstelle:** Art. 2 Nr. 6 i.V.m. ErwG 17 (DIRL) vs. Art. 2 Nr. 1 i.V.m. ErwG 17 (VRRL)
 - **Fassung / Stand:** DIRL konsolidiert 22. 5. 2019 (`02019L0770-20190522`, `32019L0770` ErwG 17) & VRRL (`32011L0083` ErwG 17), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/DigitaleInhalte/GeltungUndBereitstellung.lean` (`theorem art2_verbraucher_dual_use_und_unternehmer`), `EuLawLean/Verbraucherrechte/GeltungUndInformation.lean` (`theorem art2_verbraucher_und_dual_use_lesarten`)
-- **Externe Belege:** Warenkauf-RL (EU) 2019/771 ErwG 22 (`32019L0771`, ABl. L 136/28 — wortgleiche mitgliedstaatliche Öffnungsformel wie DIRL ErwG 17); EuGH, Urteil vom 8. 6. 2023, *YYY.*, Rs. C-570/21, ECLI:EU:C:2023:456; Abgrenzung zur Zuständigkeitslinie (*Gruber*): [EU-BEF-305](#eu-bef-305).
-- **Sachverhalt & Auslösefall (AK-3):** Bei Verträgen mit doppeltem Zweck („Dual Use“), bei denen der gewerbliche Zweck nicht überwiegt, eröffnet ErwG 17 der Digitale-Inhalte-RL den Mitgliedstaaten ausdrücklich ein Regelungsermessen: „Jedoch sollte es den Mitgliedstaaten in dem Fall, dass der Vertrag teilweise für gewerbliche und teilweise für nichtgewerbliche Zwecke geschlossen wird (Verträge mit doppeltem Zweck) und der gewerbliche Zweck im Gesamtzusammenhang des Vertrags nicht überwiegend ist, nach wie vor freistehen, festzulegen, ob und unter welchen Bedingungen diese Person auch als Verbraucher betrachtet werden sollte.“ Dagegen formuliert ErwG 17 der Verbraucherrechte-RL eine unmittelbare Anwendungsleitlinie („so sollte diese Person auch als Verbraucher betrachtet werden“; vgl. [EU-BEF-305](#eu-bef-305)). Für einen identischen Vertrag mit nicht-überwiegendem beruflichem Nebenzweck hängt der DIRL-Schutz daher vom nationalen Umsetzungsrecht ab (`art2_verbraucher_dual_use_und_unternehmer`, `art2_verbraucher_und_dual_use_lesarten`).
+- **Externe Belege:** Warenkauf-RL (EU) 2019/771 ErwG 22 (`32019L0771`, ABl. L 136/28 — wortgleiche mitgliedstaatliche Öffnungsformel wie DIRL ErwG 17); EuGH, Urteil vom 8. 6. 2023, *YYY.*, Rs. C-570/21, ECLI:EU:C:2023:456; Abgrenzung zur Zuständigkeitslinie (*Gruber*): [EU-BEF-312](#eu-bef-312).
+- **Sachverhalt & Auslösefall (AK-3):** Bei Verträgen mit doppeltem Zweck („Dual Use“), bei denen der gewerbliche Zweck nicht überwiegt, eröffnet ErwG 17 der Digitale-Inhalte-RL den Mitgliedstaaten ausdrücklich ein Regelungsermessen: „Jedoch sollte es den Mitgliedstaaten in dem Fall, dass der Vertrag teilweise für gewerbliche und teilweise für nichtgewerbliche Zwecke geschlossen wird (Verträge mit doppeltem Zweck) und der gewerbliche Zweck im Gesamtzusammenhang des Vertrags nicht überwiegend ist, nach wie vor freistehen, festzulegen, ob und unter welchen Bedingungen diese Person auch als Verbraucher betrachtet werden sollte.“ Dagegen formuliert ErwG 17 der Verbraucherrechte-RL eine unmittelbare Anwendungsleitlinie („so sollte diese Person auch als Verbraucher betrachtet werden“; vgl. [EU-BEF-312](#eu-bef-312)). Für einen identischen Vertrag mit nicht-überwiegendem beruflichem Nebenzweck hängt der DIRL-Schutz daher vom nationalen Umsetzungsrecht ab (`art2_verbraucher_dual_use_und_unternehmer`, `art2_verbraucher_und_dual_use_lesarten`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine bewusste Umsetzungsöffnung trotz allgemeiner Vollharmonisierung in Art. 4 DIRL (`U`), die innerhalb des Unionsverbraucherrechts zu einem gespaltenen Schutzniveau zwischen VRRL (ErwG 17 / *YYY*) und DIRL/WKRL (ErwG 17 DIRL bzw. ErwG 22 WKRL) führt. Die Wirkung ist `W2`, weil diese Regelungsspanne mitgliedstaatlicher Ausgestaltung bewusst überlassen wurde.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Erwägungsgrund-Differenzierung zwischen VRRL-Regelmaßstab (ErwG 17 VRRL) und fakultativer Erstreckung auf Verträge mit doppeltem Zweck in DIRL (ErwG 17) und WKRL (ErwG 22). Die prozessuale Parallelspannung zwischen *Gruber* (Brüssel Ia) und *YYY* (VRRL) dokumentiert gesondert [EU-BEF-305](#eu-bef-305).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Erwägungsgrund-Differenzierung zwischen VRRL-Regelmaßstab (ErwG 17 VRRL) und fakultativer Erstreckung auf Verträge mit doppeltem Zweck in DIRL (ErwG 17) und WKRL (ErwG 22). Die prozessuale Parallelspannung zwischen *Gruber* (Brüssel Ia) und *YYY* (VRRL) dokumentiert gesondert [EU-BEF-312](#eu-bef-312).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das DIRL-Modell trennt rein private, rein gewerbliche und nicht überwiegend gewerbliche Verträge anhand mitgliedstaatlicher Erstreckung (`DualUseRegime`), ohne das ErwG-17-Ermessen stillschweigend in eine unionsweite Pflicht umzudeuten (`art2_verbraucher_dual_use_und_unternehmer`).
 
 ---
 
-<a id="eu-bef-084"></a>
-### EU-BEF-084 — Merkmalsbezogenes Opt-out von objektiven Sicherheits- und Funktionsaktualisierungen in DIRL (Art. 8 Abs. 5) und WKRL (Art. 7 Abs. 5)
+<a id="eu-bef-091"></a>
+### EU-BEF-091 — Merkmalsbezogenes Opt-out von objektiven Sicherheits- und Funktionsaktualisierungen in DIRL (Art. 8 Abs. 5) und WKRL (Art. 7 Abs. 5)
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`)
 - **Normstelle:** Art. 8 Abs. 2, 5 i.V.m. Art. 22 Abs. 1 (DIRL); Art. 7 Abs. 3, 5 i.V.m. Art. 21 Abs. 1 (WKRL)
@@ -1822,8 +1943,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-085"></a>
-### EU-BEF-085 — Offene Beweislastverteilung bei unterlassener Aktualisierung nach einmaliger Bereitstellung (DIRL Art. 12 Abs. 2 vs. Art. 11 Abs. 2; parallel WKRL Art. 11)
+<a id="eu-bef-092"></a>
+### EU-BEF-092 — Offene Beweislastverteilung bei unterlassener Aktualisierung nach einmaliger Bereitstellung (DIRL Art. 12 Abs. 2 vs. Art. 11 Abs. 2; parallel WKRL Art. 11)
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`, `32019L0770`) & Warenkauf-RL (`02019L0771-20260731`)
 - **Normstelle:** Art. 12 Abs. 2 i.V.m. Art. 11 Abs. 2, Art. 8 Abs. 2 Buchst. b und ErwG 59 (DIRL); Art. 10 Abs. 1, Art. 11 Abs. 1–2 (WKRL)
@@ -1837,8 +1958,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-086"></a>
-### EU-BEF-086 — Reine AdTech-/Online-Werbedienste sind mangels Kopplungsdienst nicht als Torwächter benennbar
+<a id="eu-bef-093"></a>
+### EU-BEF-093 — Reine AdTech-/Online-Werbedienste sind mangels Kopplungsdienst nicht als Torwächter benennbar
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Märkte / DMA (EU) 2022/1925 (`32022R1925`)
 - **Normstelle:** Art. 2 Nr. 2 Buchst. j i.V.m. Art. 3 Abs. 1, 2, 8 und Art. 19
@@ -1852,8 +1973,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-087"></a>
-### EU-BEF-087 — Syntaktische Mehrdeutigkeit bei der 3-Mitgliedstaaten-Schwelle in Art. 3 Abs. 2 Buchst. a
+<a id="eu-bef-094"></a>
+### EU-BEF-094 — Syntaktische Mehrdeutigkeit bei der 3-Mitgliedstaaten-Schwelle in Art. 3 Abs. 2 Buchst. a
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Märkte / DMA (EU) 2022/1925 (`32022R1925`)
 - **Normstelle:** Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 17
@@ -1868,8 +1989,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-088"></a>
-### EU-BEF-088 — Unklarer Fälligkeitsbeginn der Messenger-Interoperabilität (sofort vs. nach 6-Monats-Frist)
+<a id="eu-bef-095"></a>
+### EU-BEF-095 — Unklarer Fälligkeitsbeginn der Messenger-Interoperabilität (sofort vs. nach 6-Monats-Frist)
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Märkte / DMA (EU) 2022/1925 (`32022R1925`)
 - **Normstelle:** Art. 7 Abs. 2 Buchst. a i.V.m. Art. 3 Abs. 10 und Art. 7 Abs. 4
@@ -1883,8 +2004,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-089"></a>
-### EU-BEF-089 — Syntaktische Mehrdeutigkeit bei Zählung von 3 Nichteinhaltungsbeschlüssen über Dienste hinweg
+<a id="eu-bef-096"></a>
+### EU-BEF-096 — Syntaktische Mehrdeutigkeit bei Zählung von 3 Nichteinhaltungsbeschlüssen über Dienste hinweg
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Märkte / DMA (EU) 2022/1925 (`32022R1925`)
 - **Normstelle:** Art. 18 Abs. 3 i.V.m. ErwG 75
@@ -1899,8 +2020,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-090"></a>
-### EU-BEF-090 — Kein harmonisierter EU-Bußgelddeckel für Finanzunternehmen in Art. 50 Abs. 3–4 (im Gegensatz zu Art. 35 Abs. 8)
+<a id="eu-bef-097"></a>
+### EU-BEF-097 — Kein harmonisierter EU-Bußgelddeckel für Finanzunternehmen in Art. 50 Abs. 3–4 (im Gegensatz zu Art. 35 Abs. 8)
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`)
 - **Normstelle:** Art. 50 Abs. 3–4 i.V.m. Art. 52 Abs. 1 und Art. 35 Abs. 8
@@ -1915,8 +2036,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-091"></a>
-### EU-BEF-091 — Sprachfassungsdivergenz bei kleiner EbAV-Ausnahme (DE „weniger als 15“ vs. EN/FR/ErwG 39 „nicht mehr als 15“)
+<a id="eu-bef-098"></a>
+### EU-BEF-098 — Sprachfassungsdivergenz bei kleiner EbAV-Ausnahme (DE „weniger als 15“ vs. EN/FR/ErwG 39 „nicht mehr als 15“)
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`, `32022R2554`)
 - **Normstelle:** Art. 2 Abs. 3 Buchst. c i.V.m. ErwG 39
@@ -1931,8 +2052,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-092"></a>
-### EU-BEF-092 — CTPP-Zwangsgelder deckeln rechnerisch bei ≤ 0,504 % Jahresumsatz und erfassen keine inhaltlichen Empfehlungen (Buchst. d)
+<a id="eu-bef-099"></a>
+### EU-BEF-099 — CTPP-Zwangsgelder deckeln rechnerisch bei ≤ 0,504 % Jahresumsatz und erfassen keine inhaltlichen Empfehlungen (Buchst. d)
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`, `32022R2554`)
 - **Normstelle:** Art. 35 Abs. 6–8 i.V.m. Art. 35 Abs. 1 Buchst. d und Art. 42 Abs. 2, 6
@@ -1946,8 +2067,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-093"></a>
-### EU-BEF-093 — KMU-Asymmetrien bei fehlender 12-Monats-Frist (Art. 15 Abs. 2) und kleinen Suchmaschinen (Art. 24 Abs. 2)
+<a id="eu-bef-100"></a>
+### EU-BEF-100 — KMU-Asymmetrien bei fehlender 12-Monats-Frist (Art. 15 Abs. 2) und kleinen Suchmaschinen (Art. 24 Abs. 2)
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Dienste / DSA (EU) 2022/2065 (`32022R2065`)
 - **Normstelle:** Art. 15 Abs. 2, Art. 19 Abs. 1 UAbs. 2, Art. 24 Abs. 2 und Art. 29 Abs. 1 UAbs. 2
@@ -1955,14 +2076,14 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/DSA/Kleinunternehmen.lean` (`theorem art15_ohne_uebergang`, `theorem suchmaschine_nicht_nach_art19`), `EuLawLean/DSA/Pflichten.lean` (`theorem kleine_suche_veroeffentlicht`)
 - **Sachverhalt & Auslösefall (AK-3):** Zwei KMU-Asymmetrien treten im DSA unmittelbar auf: (1) Verliert ein Unternehmen seinen Status als Kleinst- oder Kleinunternehmen, gewähren **Art. 19 Abs. 1 UAbs. 2** (Abschnitt 3) und **Art. 29 Abs. 1 UAbs. 2** (Abschnitt 4) eine 12-monatige Übergangsfrist; in Art. 15 Abs. 2 (Transparenzberichte) fehlt eine solche Übergangsfrist vollständig (`art15_ohne_uebergang`). (2) Eine kleine Online-Suchmaschine (< 45 Mio. Nutzer, Kleinst- oder Kleinunternehmen) wird von Art. 19 Abs. 1 nicht erfasst, weil Art. 19 nur „Anbieter von Online-Plattformen“ nennt, während Art. 24 Abs. 2 im selben Abschnitt 3 Plattformen *und* Online-Suchmaschinen zur halbjährlichen Veröffentlichung ihrer Nutzerzahlen verpflichtet (`suchmaschine_nicht_nach_art19`, `kleine_suche_veroeffentlicht`).
-- **Wirkung & Begründung (AK-2):** Ursache sind redaktionelle Systembrüche im KMU-Regime (`K`). Die Wirkung ist `W2`, weil sie kleine Suchmaschinen (im Gegensatz zu gleich großen Plattformen) mit Veröffentlichungspflichten nach Art. 24 Abs. 2 belastet und bei Verlust des KMU-Status in Art. 15 Abs. 2 ohne Übergangsfrist wirkt. (Die gesonderte Auslassung von VLOSE in Art. 15 Abs. 2 wird dagegen durch Art. 42 Abs. 1 aufgefangen und ist separat in [`EU-BEF-270`](#eu-bef-270) als `W1` erfasst.)
+- **Wirkung & Begründung (AK-2):** Ursache sind redaktionelle Systembrüche im KMU-Regime (`K`). Die Wirkung ist `W2`, weil sie kleine Suchmaschinen (im Gegensatz zu gleich großen Plattformen) mit Veröffentlichungspflichten nach Art. 24 Abs. 2 belastet und bei Verlust des KMU-Status in Art. 15 Abs. 2 ohne Übergangsfrist wirkt. (Die gesonderte Auslassung von VLOSE in Art. 15 Abs. 2 wird dagegen durch Art. 42 Abs. 1 aufgefangen und ist separat in [`EU-BEF-277`](#eu-bef-277) als `W1` erfasst.)
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Teilweise redaktionelle Asymmetrie (insbesondere die Stellung von Art. 24 Abs. 2 für Suchmaschinen innerhalb des auf Online-Plattformen begrenzten Abschnitts 3 ohne Einbeziehung in Art. 19 Abs. 1). Im DSA-Wortlaut findet sich weder für kleine Suchmaschinen unter Art. 24 Abs. 2 noch für die fehlende 12-Monats-Übergangsfrist in Art. 15 Abs. 2 eine Gegenausnahme.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell übernimmt den genauen Adressatenkreis der Art. 15, 19, 24 und 29 wortgetreu; die Bestimmung des KMU-Status selbst nach Empfehlung 2003/361/EG wird als Eingabe übergeben.
 
 ---
 
-<a id="eu-bef-094"></a>
-### EU-BEF-094 — Konstitutive VLOP-/VLOSE-Benennung mit 4-Monats-Verzug und Textspannung bei Schwellenabfall
+<a id="eu-bef-101"></a>
+### EU-BEF-101 — Konstitutive VLOP-/VLOSE-Benennung mit 4-Monats-Verzug und Textspannung bei Schwellenabfall
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Dienste / DSA (EU) 2022/2065 (`32022R2065`)
 - **Normstelle:** Art. 33 Abs. 1, 4, 5 und 6 UAbs. 2
@@ -1976,8 +2097,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-095"></a>
-### EU-BEF-095 — Doppeldeutige Zwangsgeld-Obergrenze in Art. 76 Abs. 1 (Tages- vs. Jahresumsatz pro Tag)
+<a id="eu-bef-102"></a>
+### EU-BEF-102 — Doppeldeutige Zwangsgeld-Obergrenze in Art. 76 Abs. 1 (Tages- vs. Jahresumsatz pro Tag)
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Dienste / DSA (EU) 2022/2065 (`32022R2065`)
 - **Normstelle:** Art. 76 Abs. 1 im Vergleich zu Art. 52 Abs. 4
@@ -1992,8 +2113,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-096"></a>
-### EU-BEF-096 — Mehrdeutiges Konkurrenz-Deckelungsprinzip (Gesamtrahmen vs. konkrete Einzelbuße) in Art. 83 Abs. 3
+<a id="eu-bef-103"></a>
+### EU-BEF-103 — Mehrdeutiges Konkurrenz-Deckelungsprinzip (Gesamtrahmen vs. konkrete Einzelbuße) in Art. 83 Abs. 3
 
 - **Rechtsakt / CELEX:** DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 83 Abs. 3 i.V.m. Abs. 4–6
@@ -2008,8 +2129,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-097"></a>
-### EU-BEF-097 — Computerprogramme fehlen im opt-out-festen Forschungs-TDM (Art. 3 Abs. 1), nicht aber im allgemeinen TDM (Art. 4 Abs. 1)
+<a id="eu-bef-104"></a>
+### EU-BEF-104 — Computerprogramme fehlen im opt-out-festen Forschungs-TDM (Art. 3 Abs. 1), nicht aber im allgemeinen TDM (Art. 4 Abs. 1)
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`)
 - **Normstelle:** Art. 3 Abs. 1 vs. Art. 4 Abs. 1, 3 und 4 i.V.m. Art. 6 und Art. 7 Abs. 1
@@ -2023,8 +2144,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-098"></a>
-### EU-BEF-098 — Vollausschluss der Urheber von Computerprogrammen von den unionsrechtlichen Mindestrechten der Art. 18–22
+<a id="eu-bef-105"></a>
+### EU-BEF-105 — Vollausschluss der Urheber von Computerprogrammen von den unionsrechtlichen Mindestrechten der Art. 18–22
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`)
 - **Normstelle:** Art. 23 Abs. 2 i.V.m. Art. 18–22
@@ -2038,8 +2159,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-099"></a>
-### EU-BEF-099 — ErwG 18 ohne „nur“ in DE und LT: Online-TDM-Vorbehalt in 22 von 24 Fassungen nur maschinenlesbar angemessen
+<a id="eu-bef-106"></a>
+### EU-BEF-106 — ErwG 18 ohne „nur“ in DE und LT: Online-TDM-Vorbehalt in 22 von 24 Fassungen nur maschinenlesbar angemessen
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`)
 - **Normstelle:** Art. 4 Abs. 3 i.V.m. ErwG 18
@@ -2054,8 +2175,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-100"></a>
-### EU-BEF-100 — 10-Mio.-EUR-Schwelle für neue OCSSP: DE/PL „nicht übersteigt“ (≤) vs. 21 Fassungen und DE-ErwG 66 strikt (<)
+<a id="eu-bef-107"></a>
+### EU-BEF-107 — 10-Mio.-EUR-Schwelle für neue OCSSP: DE/PL „nicht übersteigt“ (≤) vs. 21 Fassungen und DE-ErwG 66 strikt (<)
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`)
 - **Normstelle:** Art. 17 Abs. 6 UAbs. 1 und Art. 30 Abs. 1 UAbs. 2 i.V.m. ErwG 66
@@ -2065,13 +2186,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** Art. 17 Abs. 6 UAbs. 1, Art. 30 Abs. 1 UAbs. 2 und ErwG 66 RL (EU) 2019/790 in allen 24 Amtssprachen aus CELLAR `32019L0790` (ELI `http://data.europa.eu/eli/dir/2019/790/oj`): strikt in BG, CS, DA, EL, EN (*„below EUR 10 million“* / *„less than EUR 10 million“*), ES, ET, FI, FR (*„inférieur à 10 millions d'euros“*), GA, HR, HU, IT, LT, LV, MT, NL, PT, RO, SL, SV; inklusiv in PL (*„nie przekracza“* / *„nie przekraczają“*, auch ErwG 66); SK strikt in Art. 17 Abs. 6 und ErwG 66 (*„nižší ako“*), inklusiv in Art. 30 Abs. 1 UAbs. 2 (*„nepresahuje“*). Empfehlung 2003/361/EG, Anhang Art. 2 Abs. 2 (ELI `http://data.europa.eu/eli/reco/2003/361/oj`): EN *„does not exceed EUR 10 million“*, DE *„10 Mio. EUR nicht übersteigt“*.
 - **Sachverhalt & Auslösefall (AK-3):** Die deutsche Fassung beschränkt die Verantwortung neuer Diensteanbieter, deren Jahresumsatz „10 Mio. EUR nicht übersteigt, darauf beschränkt ist, Absatz 4 Buchstabe a einzuhalten“, und Art. 30 Abs. 1 UAbs. 2 nennt Anbieter, „deren Jahresumsatz 10 Mio. EUR nicht übersteigt und deren Dienste der Öffentlichkeit in der Union seit weniger als drei Jahren zur Verfügung stehen“. Der deutsche ErwG 66 spricht dagegen von Diensteanbietern „mit einem Jahresumsatz von weniger als 10 Mio. EUR“. Ein OCSSP mit exakt `10_000_000` EUR Jahresumsatz, 24 Monaten Präsenz und 2 Mio. monatlichen Besuchern, der Buchst. a und das Notice-and-Takedown erfüllt, aber weder vorab filtert noch Staydown betreibt, ist nach DE/PL haftungsfrei (`.ja`) und nach den 21 strikten Fassungen voll nach Art. 17 Abs. 4 verantwortlich (`.nein`); die Nachbarkanten `9_999_999` EUR (strikt: `.ja`) und `10_000_001` EUR (inklusiv: `.nein`) sind mitbewiesen (`art17_6_sprachabweichung_10_mio_eur_und_beidseitige_grenzen`, `art17_6_sprachabweichung_existenzzeuge`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Sprachfassungsabweichung im verbindlichen Artikeltext (`S`), die an der Grenzzahl einen Haftungssprung auslöst. Die Wirkung ist `W2`, weil nur der punktuelle Grenzfall betroffen ist und die einheitliche Auslegung alle Fassungen heranzieht; DE widerspricht zudem dem eigenen ErwG 66.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Für die strikte Lesart sprechen 21 von 24 Fassungen und alle ErwG-66-Fassungen außer PL; für die inklusive Lesart spricht die in Art. 17 Abs. 6 in Bezug genommene Empfehlung 2003/361/EG, die das kleine Unternehmen selbst inklusiv definiert (Anhang Art. 2 Abs. 2). Nach ständiger Rechtsprechung sind Sprachfassungen einheitlich nach Systematik und Zweck auszulegen (EuGH, Rs. 283/81, *CILFIT*); eine Entscheidung zur 10-Mio.-EUR-Grenze fehlt. Vergleichbare Grenzzahl-Divergenzen: [EU-BEF-091](#eu-bef-091) und [EU-BEF-138](#eu-bef-138).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Für die strikte Lesart sprechen 21 von 24 Fassungen und alle ErwG-66-Fassungen außer PL; für die inklusive Lesart spricht die in Art. 17 Abs. 6 in Bezug genommene Empfehlung 2003/361/EG, die das kleine Unternehmen selbst inklusiv definiert (Anhang Art. 2 Abs. 2). Nach ständiger Rechtsprechung sind Sprachfassungen einheitlich nach Systematik und Zweck auszulegen (EuGH, Rs. 283/81, *CILFIT*); eine Entscheidung zur 10-Mio.-EUR-Grenze fehlt. Vergleichbare Grenzzahl-Divergenzen: [EU-BEF-098](#eu-bef-098) und [EU-BEF-145](#eu-bef-145).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Abweichung liegt im Unionsrecht selbst. Das Modell trennt die Lesarten über `LesartUmsatzschwelleArt17Abs6` (`.deWortlautNichtUebersteigt` vs. `.enFrUnter10Mio`) ohne Voreinstellung; die Umsatzberechnung nach der Empfehlung 2003/361/EG sowie die Wertungen „alle Anstrengungen“ und „unverzüglich“ gehen als Parameter ein.
 
 ---
 
-<a id="eu-bef-101"></a>
-### EU-BEF-101 — Unabdingbarkeit nur für Art. 19–21: Art. 22 ohne nationale Option abdingbar, Art. 18 gegenüber Drittstaatsrechtswahl offen
+<a id="eu-bef-108"></a>
+### EU-BEF-108 — Unabdingbarkeit nur für Art. 19–21: Art. 22 ohne nationale Option abdingbar, Art. 18 gegenüber Drittstaatsrechtswahl offen
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`) & Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 23 Abs. 1 i.V.m. Art. 18, Art. 22 Abs. 5 und ErwG 81; Art. 3 Abs. 4 Rom-I-VO
@@ -2085,8 +2206,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-102"></a>
-### EU-BEF-102 — Transparenzrisiko zwischen Normtext und EuGH-Sperre gegen generell-abstrakte Plattformgesetze (C-376/22 u. a.)
+<a id="eu-bef-109"></a>
+### EU-BEF-109 — Transparenzrisiko zwischen Normtext und EuGH-Sperre gegen generell-abstrakte Plattformgesetze (C-376/22 u. a.)
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`)
 - **Normstelle:** Art. 3 Abs. 4 Buchst. a Ziff. ii
@@ -2101,8 +2222,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-103"></a>
-### EU-BEF-103 — Unbestimmte Mehrzahl „Angaben“ und fehlende Telefonpflicht vs. EuGH C-298/07 (zweiter schneller Weg + analoger Rückfallweg)
+<a id="eu-bef-110"></a>
+### EU-BEF-110 — Unbestimmte Mehrzahl „Angaben“ und fehlende Telefonpflicht vs. EuGH C-298/07 (zweiter schneller Weg + analoger Rückfallweg)
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`)
 - **Normstelle:** Art. 5 Abs. 1 Buchst. c
@@ -2117,8 +2238,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-104"></a>
-### EU-BEF-104 — Reine E-Mail-Ausnahme entzieht auch Verbrauchern vorvertragliche Pflichten, Eingangsbestätigung und Korrekturmittel
+<a id="eu-bef-111"></a>
+### EU-BEF-111 — Reine E-Mail-Ausnahme entzieht auch Verbrauchern vorvertragliche Pflichten, Eingangsbestätigung und Korrekturmittel
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`, `32000L0031`)
 - **Normstelle:** Art. 10 Abs. 1–4 i.V.m. Art. 11 Abs. 1–3 und ErwG 39
@@ -2133,8 +2254,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-105"></a>
-### EU-BEF-105 — Stichtags-Haftungsumschlag vom 16./17. 2. 2024 zwischen Art. 14 alt und Anscheinshaftung nach Art. 6 Abs. 3 DSA
+<a id="eu-bef-112"></a>
+### EU-BEF-112 — Stichtags-Haftungsumschlag vom 16./17. 2. 2024 zwischen Art. 14 alt und Anscheinshaftung nach Art. 6 Abs. 3 DSA
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`32000L0031`) i.V.m. DSA (`32022R2065`)
 - **Normstelle:** Art. 14 (gestrichen) i.V.m. Art. 6 Abs. 3, Art. 89 Abs. 1–2 und Art. 93 Abs. 2 DSA
@@ -2149,8 +2270,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-106"></a>
-### EU-BEF-106 — Gespaltene 24h-Meldeuhr (Vorfall vs. Kenntnis) zwischen QTSP, nichtqualifizierten Anbietern und NIS-2
+<a id="eu-bef-113"></a>
+### EU-BEF-113 — Gespaltene 24h-Meldeuhr (Vorfall vs. Kenntnis) zwischen QTSP, nichtqualifizierten Anbietern und NIS-2
 
 - **Rechtsakt / CELEX:** eIDAS-VO (EU) Nr. 910/2014 konsolidiert (`02014R0910-20241018`) & NIS-2-RL (EU) 2022/2555 (`02022L2555-20221227`, `32022L2555`)
 - **Normstelle:** eIDAS Art. 24 Abs. 2 Buchst. fb vs. eIDAS Art. 19a Abs. 1 Buchst. b sowie NIS-2 Art. 23 Abs. 4 UAbs. 2 und Art. 42
@@ -2165,8 +2286,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-107"></a>
-### EU-BEF-107 — Stellenbewerber: Art. 2 Abs. 3 erstreckt die Richtlinie für Art. 5, der Rechtsschutz nach Kapitel III nennt aber nur Arbeitnehmer
+<a id="eu-bef-114"></a>
+### EU-BEF-114 — Stellenbewerber: Art. 2 Abs. 3 erstreckt die Richtlinie für Art. 5, der Rechtsschutz nach Kapitel III nennt aber nur Arbeitnehmer
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 2 Abs. 3 i.V.m. Art. 5, Art. 14, Art. 16 Abs. 1, Art. 18 Abs. 1–2, Art. 23 und ErwG 19
@@ -2181,8 +2302,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-108"></a>
-### EU-BEF-108 — Frageverbot nach Art. 5 Abs. 2: deutsches Entgeltentwicklung statt pay history / historique de rémunération erfasst das aktuelle Gehalt nicht eindeutig
+<a id="eu-bef-115"></a>
+### EU-BEF-115 — Frageverbot nach Art. 5 Abs. 2: deutsches Entgeltentwicklung statt pay history / historique de rémunération erfasst das aktuelle Gehalt nicht eindeutig
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 5 Abs. 2 i.V.m. Art. 6 und ErwG 33, 35
@@ -2197,8 +2318,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-109"></a>
-### EU-BEF-109 — 5-%-Kante: gemeinsame Entgeltbewertung ab genau 5 % (Art. 10 Abs. 1), Vergabeausschluss erst über 5 % (Art. 24 Abs. 2)
+<a id="eu-bef-116"></a>
+### EU-BEF-116 — 5-%-Kante: gemeinsame Entgeltbewertung ab genau 5 % (Art. 10 Abs. 1), Vergabeausschluss erst über 5 % (Art. 24 Abs. 2)
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 10 Abs. 1 Buchst. a–c und Art. 24 Abs. 2 i.V.m. Art. 3 Abs. 1 Buchst. c und Art. 35 Abs. 2
@@ -2213,8 +2334,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-110"></a>
-### EU-BEF-110 — Mindestverjährung von drei Jahren gilt nicht für Vorschriften über das Erlöschen von Entgeltgleichheitsansprüchen (Art. 21 Abs. 3)
+<a id="eu-bef-117"></a>
+### EU-BEF-117 — Mindestverjährung von drei Jahren gilt nicht für Vorschriften über das Erlöschen von Entgeltgleichheitsansprüchen (Art. 21 Abs. 3)
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 21 Abs. 1–3 i.V.m. ErwG 53
@@ -2229,8 +2350,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-111"></a>
-### EU-BEF-111 — Repressalienschutz bei Entgeltgleichheitsbeschwerden ohne Kausalitätsvermutung (Art. 25) gegenüber der Vermutung des Art. 21 Abs. 5 Hinweisgeber-RL
+<a id="eu-bef-118"></a>
+### EU-BEF-118 — Repressalienschutz bei Entgeltgleichheitsbeschwerden ohne Kausalitätsvermutung (Art. 25) gegenüber der Vermutung des Art. 21 Abs. 5 Hinweisgeber-RL
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`) & Hinweisgeber-RL (`02019L1937-20241230`)
 - **Normstelle:** Art. 18 Abs. 1 und 3, Art. 24 Abs. 1 und Art. 25 RL (EU) 2023/970; Art. 2 Abs. 1 Buchst. a Ziff. i und Abs. 2, Art. 21 Abs. 5 und Anhang Teil I.A RL (EU) 2019/1937
@@ -2240,13 +2361,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** CELLAR `32019L1937` EN Art. 21(5): *„subject to that person establishing that he or she reported or made a public disclosure and suffered a detriment, it shall be presumed that the detriment was made in retaliation for the report or the public disclosure“*; CELLAR `32023L0970` EN Art. 18(3): *„evidential rules which are more favourable to a worker who institutes an administrative procedure or court proceedings“*; RL 2006/54/EG Art. 19 Abs. 1 (Beweislast nur bei Tatsachen, die eine Diskriminierung vermuten lassen) und Art. 24 (Viktimisierung ohne Beweisregel), ELI: http://data.europa.eu/eli/dir/2006/54/oj; Art. 18 Abs. 2 RL 2014/24/EU, ELI: http://data.europa.eu/eli/dir/2014/24/oj; EuGH, Urteil vom 20. 6. 2019, *Hakelbracht u. a.*, C-404/18.
 - **Sachverhalt & Auslösefall (AK-3):** Eine Arbeitnehmerin beschwert sich intern über Entgeltdiskriminierung und wird kurz darauf versetzt. Ob die Versetzung eine Reaktion auf die Beschwerde war, bleibt unaufgeklärt. Nach Art. 25 RL (EU) 2023/970 bleibt das Maßregelungsverbot offen (`.offen`); die Kausalität muss nach nationalem Beweisrecht nachgewiesen werden. Fällt derselbe Vorgang in den Anwendungsbereich der Hinweisgeber-RL, greift die Vermutung des Art. 21 Abs. 5: Es „wird vermutet, dass die Benachteiligung eine Repressalie für die Meldung oder Offenlegung war“, und der Arbeitgeber muss hinreichend gerechtfertigte Gründe beweisen (`.ja`). Das gilt nach weiter Lesart bei Entgeltverstößen in der Ausführung öffentlicher Aufträge (Art. 24 Abs. 1 RL (EU) 2023/970 i.V.m. Art. 18 Abs. 2 RL 2014/24/EU) oder bei nationaler Ausdehnung nach Art. 2 Abs. 2 RL (EU) 2019/1937. Bei reiner Entgeltdiskriminierung ohne Ausdehnung bleibt die Hinweisgeber-RL offen (`.offen`) oder unanwendbar (`.nein`); nach enger Lesart gilt das auch im Vergabefall, weil Anhang Teil I.A „Verfahrensregeln für die Vergabe von öffentlichen Aufträgen“ erfasst. Widerlegte Kausalität oder ein gelungener Gegenbeweis ergibt `.nein`. Bewiesen in `bruecke_hinweisgeber_art25_vs_art24_vergabe`.
 - **Wirkung & Begründung (AK-2):** Systembruch zwischen zwei Unionsrechtsakten (`K`): Wer Entgeltdiskriminierung rügt, erhält nach Art. 25 RL (EU) 2023/970 Benachteiligungsschutz ohne Kausalitätsvermutung; Hinweisgeber im Anwendungsbereich der RL (EU) 2019/1937 erhalten die Vermutung des Art. 21 Abs. 5. `W2`: Die Begrenzung des Art. 2 Abs. 1 RL (EU) 2019/1937 auf die Anhangsbereiche ist bewusst und für nationale Ausdehnung geöffnet (Art. 2 Abs. 2); Art. 18 Abs. 3 RL (EU) 2023/970 erlaubt günstigere Beweisregeln. Die Schutzwirkung hängt damit von nationaler Umsetzung und von der Auslegung des Anhangs Teil I.A ab.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** (a) Art. 18 Abs. 1 RL (EU) 2023/970 verlagert die Beweislast nur, wenn Tatsachen glaubhaft gemacht werden, „die das Vorliegen einer unmittelbaren oder mittelbaren Diskriminierung vermuten lassen“; die beklagte Partei muss dann beweisen, dass keine Entgeltdiskriminierung vorliegt. Eine Benachteiligung wegen einer Beschwerde ist keine Diskriminierung im Sinne von Art. 3 Abs. 1 Buchst. i–j und Abs. 2. Art. 18 Abs. 2 knüpft an Transparenzverstöße an und betrifft ebenfalls nur die Entgeltdiskriminierung. Art. 25 enthält keine Beweisregel. (b) RL 2006/54/EG verhält sich gleich: Art. 19 Abs. 1 setzt Tatsachen voraus, die eine Diskriminierung vermuten lassen; Art. 24 (Viktimisierung) enthält keine Beweisregel. Art. 26 RL (EU) 2023/970 erstreckt Kapitel III auf Art. 4 RL 2006/54/EG, ohne eine Kausalitätsvermutung hinzuzufügen. *Hakelbracht* erweitert den persönlichen Schutzbereich des Viktimisierungsschutzes, nicht die Beweislast. Für die Diskriminierung selbst gibt es damit eine Beweislastumkehr, für die Vergeltung in keiner der beiden Richtlinien eine harmonisierte Kausalitätsvermutung. (c) Art. 18 Abs. 3 RL (EU) 2023/970 („günstigere Beweislastregelung für einen Arbeitnehmer“) und Art. 27 Abs. 1 erlauben den Mitgliedstaaten eine Vermutung, verlangen sie aber nicht. (d) Ob Entgeltverstöße bei der Auftragsausführung unter Anhang Teil I.A fallen, ist offen; Rechtsprechung fehlt. Zur deutschen Fassung des Art. 21 Abs. 5 siehe [EU-BEF-158](#eu-bef-158); die Brücke verwendet die EN/FR-Lesart.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** (a) Art. 18 Abs. 1 RL (EU) 2023/970 verlagert die Beweislast nur, wenn Tatsachen glaubhaft gemacht werden, „die das Vorliegen einer unmittelbaren oder mittelbaren Diskriminierung vermuten lassen“; die beklagte Partei muss dann beweisen, dass keine Entgeltdiskriminierung vorliegt. Eine Benachteiligung wegen einer Beschwerde ist keine Diskriminierung im Sinne von Art. 3 Abs. 1 Buchst. i–j und Abs. 2. Art. 18 Abs. 2 knüpft an Transparenzverstöße an und betrifft ebenfalls nur die Entgeltdiskriminierung. Art. 25 enthält keine Beweisregel. (b) RL 2006/54/EG verhält sich gleich: Art. 19 Abs. 1 setzt Tatsachen voraus, die eine Diskriminierung vermuten lassen; Art. 24 (Viktimisierung) enthält keine Beweisregel. Art. 26 RL (EU) 2023/970 erstreckt Kapitel III auf Art. 4 RL 2006/54/EG, ohne eine Kausalitätsvermutung hinzuzufügen. *Hakelbracht* erweitert den persönlichen Schutzbereich des Viktimisierungsschutzes, nicht die Beweislast. Für die Diskriminierung selbst gibt es damit eine Beweislastumkehr, für die Vergeltung in keiner der beiden Richtlinien eine harmonisierte Kausalitätsvermutung. (c) Art. 18 Abs. 3 RL (EU) 2023/970 („günstigere Beweislastregelung für einen Arbeitnehmer“) und Art. 27 Abs. 1 erlauben den Mitgliedstaaten eine Vermutung, verlangen sie aber nicht. (d) Ob Entgeltverstöße bei der Auftragsausführung unter Anhang Teil I.A fallen, ist offen; Rechtsprechung fehlt. Zur deutschen Fassung des Art. 21 Abs. 5 siehe [EU-BEF-165](#eu-bef-165); die Brücke verwendet die EN/FR-Lesart.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Brücke ruft `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.repressalieNachBeweislastArt21Abs5` aus dem Bestandsmodul auf. Die Zuordnung des Vergabefalls zu Anhang Teil I.A ist als Lesart modelliert (`LesartHinweisgeberVergabeArt24`), nicht als geltendes Recht. Dass offene Kausalität unter der Hinweisgeber-RL `.ja` ergibt, bildet die gesetzliche Vermutung ab; das nationale Beweisrecht zu Art. 25 ist nicht modelliert.
 
 ---
 
-<a id="eu-bef-112"></a>
-### EU-BEF-112 — Nachträgliche Ausfuhrmeldung für Drittlandsware ohne Behördenadressaten im EUDR-Wortlaut
+<a id="eu-bef-119"></a>
+### EU-BEF-119 — Nachträgliche Ausfuhrmeldung für Drittlandsware ohne Behördenadressaten im EUDR-Wortlaut
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`).
 - **Normstelle:** Art. 2 Nr. 24 und 37, Art. 4 Abs. 5 S. 2, Art. 5 Abs. 5 S. 2 und Abs. 6 S. 1 sowie Art. 14 Abs. 1.
@@ -2261,8 +2382,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-113"></a>
-### EU-BEF-113 — EUTR-Nachfolge im Hinweisgeber-Anhang ohne Umleitungsnorm mit eigenständigem Umweltstraftaten-Weg
+<a id="eu-bef-120"></a>
+### EU-BEF-120 — EUTR-Nachfolge im Hinweisgeber-Anhang ohne Umleitungsnorm mit eigenständigem Umweltstraftaten-Weg
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), Richtlinie (EU) 2019/1937 (`02019L1937-20241230`, `32019L1937`), Richtlinie (EU) 2024/1203 (`32024L1203`).
 - **Normstelle:** Art. 31 Abs. 4, Art. 37 Abs. 1 EUDR; Art. 2–6, Anhang Teil I.E.1 und I.E.6 Ziff. vi, ErwG 19 und 32 RL (EU) 2019/1937; Art. 3 Abs. 2 Buchst. p, Art. 4 Abs. 1–2 und Art. 26 RL (EU) 2024/1203.
@@ -2271,13 +2392,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/EUDR/CrossActBrueckenUndStichtage.lean` (`theorem bruecke1_hinweisgeber_lesarten_meldeweg_und_ngo_kontrast`, `theorem bruecke1_hinweisgeber_umweltstraftat_rl2024_1203`, `theorem bruecke1_hinweisgeber_art4_abs4_keine_primaere_eigenmeldung`).
 - **Sachverhalt & Auslösefall (AK-3):** Eine Arbeitnehmerin meldet extern einen Kaffeefall. Zur EUTR-Nachfolge sind eine dynamische Ersetzung für alle Rohstoffe, eine Beschränkung auf den Holzsektor und die strenge Wortlautlesart möglich. Ohne nationale Ausdehnung und ohne vollendete Tat ergibt sich objektiv in dieser Reihenfolge `[.ja, .nein, .nein]`, wenn auch kein strafbarer Versuch und keine strafbare Teilnahme vorliegen. Bei strafbarem Versuch, Anstiftung oder Beihilfe gilt `[.ja, .ja, .ja]`. Bei ungeklärtem Versuch oder ungeklärter Teilnahme und verneinter Vollendung gilt `[.ja, .offen, .offen]`. Bestand im Meldezeitpunkt hinreichender Grund für Wahrheit und sachliche Erfassung und sind die übrigen Voraussetzungen erfüllt, ergibt der erste Fall ex ante vollen Schutz in allen drei Lesarten.
 - **Wirkung & Begründung (AK-2):** `K` ergibt sich aus der Aufhebung der in Teil I.E.6 Ziff. vi gelisteten VO (EU) Nr. 995/2010 ohne ausdrückliche Umleitung in Art. 37 oder direkte Listung der EUDR. `W2` erfasst die ungeklärte sachliche Reichweite, besonders für die sechs zusätzlichen Rohstoffe. Art. 31 Abs. 4 EUDR verpflichtet die Mitgliedstaaten zum Identitätsschutz für natürliche und juristische Personen, die begründete Bedenken vorlegen oder Untersuchungen durchführen, und wahrt bestehende Verpflichtungen aus der Hinweisgeber-RL.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 19 stützt dynamische Ersetzung. Der eigenständige Zugang über Anhang Teil I.E.1 besteht für gebundene Mitgliedstaaten durch Art. 26 RL (EU) 2024/1203. Er erfasst rechtswidrige, national strafbare EUDR-Handlungen bei nicht unerheblicher Menge nach Art. 3 Abs. 2 Buchst. p i. V. m. Abs. 1, 3, 4 und 8 sowie einschlägigen strafbaren Versuch und Teilnahme nach Art. 4 Abs. 1–2. Mitgliedstaatliche Ausdehnung nach Art. 2 Abs. 2 bleibt möglich. Eine EuGH-Entscheidung zur EUTR-Nachfolge ist im geprüften Stand nicht ersichtlich. Zum Vergleich [EU-BEF-404](#eu-bef-404) und [EU-BEF-155](#eu-bef-155).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 19 stützt dynamische Ersetzung. Der eigenständige Zugang über Anhang Teil I.E.1 besteht für gebundene Mitgliedstaaten durch Art. 26 RL (EU) 2024/1203. Er erfasst rechtswidrige, national strafbare EUDR-Handlungen bei nicht unerheblicher Menge nach Art. 3 Abs. 2 Buchst. p i. V. m. Abs. 1, 3, 4 und 8 sowie einschlägigen strafbaren Versuch und Teilnahme nach Art. 4 Abs. 1–2. Mitgliedstaatliche Ausdehnung nach Art. 2 Abs. 2 bleibt möglich. Eine EuGH-Entscheidung zur EUTR-Nachfolge ist im geprüften Stand nicht ersichtlich. Zum Vergleich [EU-BEF-413](#eu-bef-413) und [EU-BEF-162](#eu-bef-162).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Strafbarkeit und rein nationale Ausdehnungen, auch für zusätzliche Umweltstraftaten nach Art. 3 Abs. 5 RL (EU) 2024/1203, sind Eingaben. Art. 6 Abs. 1 Buchst. a und ErwG 32 schützen den hinreichend begründeten Irrtum im Meldezeitpunkt. Für die eigene qualifizierte Meldung setzt der primäre Schutz eine natürliche Person nach Art. 5 Nr. 7 in einer Rolle nach Art. 4 Abs. 1–3 und die übrigen Schutzvoraussetzungen voraus. Art. 4 Abs. 4 erstreckt den Kap.-VI-Schutz, soweit einschlägig, auf Mittler, verbundene Dritte und verbundene juristische Personen wegen einer anderen geschützten Meldung. Die Rolle im Modell gilt für die jeweils geprüfte Meldung. Dieselbe Arbeitnehmerin erhält als Mittlerin für den primären Schutz zur fremden Meldung `.nein`, für ihre eigene qualifizierte Meldung als Arbeitnehmerin `.ja`. Der abgeleitete Kap.-VI-Schutz bleibt eine gesonderte Rechtsfolge.
 
 ---
 
-<a id="eu-bef-114"></a>
-### EU-BEF-114 — Altholz am 31. Dezember 2029 zwischen inklusivem Wortlaut und exklusiver Kommissionstabelle
+<a id="eu-bef-121"></a>
+### EU-BEF-121 — Altholz am 31. Dezember 2029 zwischen inklusivem Wortlaut und exklusiver Kommissionstabelle
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`, `32023R1115`), Änderungs-VO (EU) 2024/3234 und (EU) 2025/2650 (`32024R3234`, `32025R2650`).
 - **Normstelle:** Art. 1 Abs. 2, Art. 3 und Art. 37 Abs. 2–3.
@@ -2292,8 +2413,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-115"></a>
-### EU-BEF-115 — Zentralafrikanische Republik fehlt im französischen Anhang der Länder-Benchmarking-DVO
+<a id="eu-bef-122"></a>
+### EU-BEF-122 — Zentralafrikanische Republik fehlt im französischen Anhang der Länder-Benchmarking-DVO
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), DVO (EU) 2025/1093 (`32025R1093`).
 - **Normstelle:** Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093; Art. 13, Art. 16 Abs. 8 und 10, Art. 29 EUDR.
@@ -2303,13 +2424,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** [DE-Anhang](https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj/deu), [EN-Anhang](https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj/eng), [FR-Anhang](https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj/fra), [Länderliste der Kommission](https://green-forum.ec.europa.eu/countries-and-partnerships/country-classification-list_en), [EuGH, C‑561/19, Rn. 42–46](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A62019CJ0561).
 - **Sachverhalt & Auslösefall (AK-3):** Ein Holzimport betrifft Rohstoffe aus der Zentralafrikanischen Republik. DE und EN führen das Land als geringes Risiko. In FR fehlt der Eintrag. Der isolierte FR-Wortlaut führt über Art. 1 Abs. 2 der DVO zu normalem Risiko. Hierdurch ändern sich die Akteurs-Mindestquote nach Art. 16 von 1 % auf 3 % und die Möglichkeit, bei erfüllten übrigen Voraussetzungen Art. 13 anzuwenden.
 - **Wirkung & Begründung (AK-2):** `S` erfasst einen fehlenden Eintrag mit abweichenden Wortlautfolgen. `W2` erfasst das Befolgungsrisiko. Die isolierte FR-Lesart erschwert die Planung vereinfachter Sorgfalt und von Behördenkontrollen.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Die amtlichen DE-/EN-Fassungen und die Kommissionsliste stützen die Einordnung als geringes Risiko. Die Auffangnorm für ungelistete Länder erklärt das abweichende isolierte FR-Ergebnis. Maßgeblich ist die mehrsprachige Auslegung. Eine Berichtigung oder EuGH-Entscheidung, die diesen Befund erledigt, ist im geprüften Stand nicht ersichtlich. Siehe zur Methode [EU-BEF-070](#eu-bef-070).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Die amtlichen DE-/EN-Fassungen und die Kommissionsliste stützen die Einordnung als geringes Risiko. Die Auffangnorm für ungelistete Länder erklärt das abweichende isolierte FR-Ergebnis. Maßgeblich ist die mehrsprachige Auslegung. Eine Berichtigung oder EuGH-Entscheidung, die diesen Befund erledigt, ist im geprüften Stand nicht ersichtlich. Siehe zur Methode [EU-BEF-077](#eu-bef-077).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die FR-Probe zeigt die Folgen eines isolierten Textvergleichs. Sie weist keine eigenständige französische Risikoklasse im Unionsrecht aus.
 
 ---
 
-<a id="eu-bef-116"></a>
-### EU-BEF-116 — Deutsche Fassung lässt Vollabdeckung der Vorprodukte beim nachgelagerten Marktteilnehmer nur implizit erkennen
+<a id="eu-bef-123"></a>
+### EU-BEF-123 — Deutsche Fassung lässt Vollabdeckung der Vorprodukte beim nachgelagerten Marktteilnehmer nur implizit erkennen
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), Änderungs-VO (EU) 2025/2650 (`32025R2650`).
 - **Normstelle:** Art. 2 Nr. 15b i. V. m. Art. 4–5.
@@ -2324,8 +2445,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-117"></a>
-### EU-BEF-117 — Späterer Geltungsbeginn für kleine Marktteilnehmer erzeugt Abgrenzungsbedarf für nachgelagerte Übergangsware
+<a id="eu-bef-124"></a>
+### EU-BEF-124 — Späterer Geltungsbeginn für kleine Marktteilnehmer erzeugt Abgrenzungsbedarf für nachgelagerte Übergangsware
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), Änderungs-VO (EU) 2025/2650 (`32025R2650`).
 - **Normstelle:** Art. 38 Abs. 2–3 i. V. m. Art. 2 Nr. 15, 15b und 17, Art. 5 Abs. 2–3.
@@ -2340,8 +2461,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-118"></a>
-### EU-BEF-118 — Kategorischer Staatssicherheits-Ausschluss in Art. 1 Abs. 3 vs. EuGH-Einbeziehung anbieterbezogener Pflichten (Privacy International)
+<a id="eu-bef-125"></a>
+### EU-BEF-125 — Kategorischer Staatssicherheits-Ausschluss in Art. 1 Abs. 3 vs. EuGH-Einbeziehung anbieterbezogener Pflichten (Privacy International)
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`)
 - **Normstelle:** Art. 1 Abs. 3 vs. Art. 15 Abs. 1
@@ -2356,8 +2477,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-119"></a>
-### EU-BEF-119 — Stichtagsgebundene Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste über die EECC-Verweisumleitung zum 21. 12. 2020 ohne Textänderung
+<a id="eu-bef-126"></a>
+### EU-BEF-126 — Stichtagsgebundene Einbeziehung nummernunabhängiger interpersoneller Kommunikationsdienste über die EECC-Verweisumleitung zum 21. 12. 2020 ohne Textänderung
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`)
 - **Normstelle:** Art. 2 Einl. und Art. 3
@@ -2372,8 +2493,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-120"></a>
-### EU-BEF-120 — Kein unionsweites Opt-in für juristische Personen (Art. 13 Abs. 5) und Opt-in/Opt-out-Spaltung bei sonstiger Direktwerbung (Art. 13 Abs. 3)
+<a id="eu-bef-127"></a>
+### EU-BEF-127 — Kein unionsweites Opt-in für juristische Personen (Art. 13 Abs. 5) und Opt-in/Opt-out-Spaltung bei sonstiger Direktwerbung (Art. 13 Abs. 3)
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`)
 - **Normstelle:** Art. 13 Abs. 3 und 5 i.V.m. Abs. 1
@@ -2387,8 +2508,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-121"></a>
-### EU-BEF-121 — Weite Aufbewahrungsbefugnis in Art. 15 Abs. 1 Satz 2 vs. EuGH-Verbot allgemeiner Vorratsdatenspeicherung (Tele2, La Quadrature du Net)
+<a id="eu-bef-128"></a>
+### EU-BEF-128 — Weite Aufbewahrungsbefugnis in Art. 15 Abs. 1 Satz 2 vs. EuGH-Verbot allgemeiner Vorratsdatenspeicherung (Tele2, La Quadrature du Net)
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`)
 - **Normstelle:** Art. 15 Abs. 1 Satz 1–2
@@ -2403,8 +2524,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-122"></a>
-### EU-BEF-122 — Endgeräteschutz des Art. 5 Abs. 3 reicht über Art. 3 und den Personenbezug hinaus (Planet49)
+<a id="eu-bef-129"></a>
+### EU-BEF-129 — Endgeräteschutz des Art. 5 Abs. 3 reicht über Art. 3 und den Personenbezug hinaus (Planet49)
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 5 Abs. 3 vs. Art. 1 Abs. 1 und Art. 3; DSGVO Art. 2 Abs. 1
@@ -2419,8 +2540,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-123"></a>
-### EU-BEF-123 — Strengeres Datenpannen-Sonderregime für Kommunikationsdienste (keine Risikoschwelle, 24 h, behördliche Zufriedenheit) gegenüber Art. 33–34 DSGVO
+<a id="eu-bef-130"></a>
+### EU-BEF-130 — Strengeres Datenpannen-Sonderregime für Kommunikationsdienste (keine Risikoschwelle, 24 h, behördliche Zufriedenheit) gegenüber Art. 33–34 DSGVO
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG (`02002L0058-20091219`) & Durchführungsverordnung (EU) Nr. 611/2013 (`32013R0611`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 4 Abs. 3 UAbs. 1–3 i.V.m. VO 611/2013 Art. 2 Abs. 1–3, Art. 3 Abs. 1, 5 und 7, Art. 4 Abs. 1–2 vs. DSGVO Art. 33 Abs. 1, Art. 34 Abs. 1 und 3, Art. 95
@@ -2428,14 +2549,14 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/ePrivacy/DatenUndSicherheit.lean` (`theorem art4_3_strenger_als_dsgvo_art33_ohne_risikoschwelle`, `theorem art4_3_vo611_schutzmassnahmen_und_dsgvo_art34_vergleich`, `theorem meldefrist_grenzen_24h_vs_72h`)
 - **Sachverhalt & Auslösefall (AK-3):** Nach Art. 2 Abs. 1 VO (EU) Nr. 611/2013 gilt: „Der Betreiber benachrichtigt die zuständige nationale Behörde von allen Verletzungen des Schutzes personenbezogener Daten.“ Die Frist beträgt „binnen 24 Stunden nach Feststellung der Verletzung, soweit dies möglich ist“. Art. 33 Abs. 1 DSGVO befreit dagegen, wenn „die Verletzung des Schutzes personenbezogener Daten voraussichtlich nicht zu einem Risiko für die Rechte und Freiheiten natürlicher Personen führt“, und verlangt die Meldung möglichst binnen 72 Stunden. Auslösefall: (1) Eine Panne ohne Risiko ist für den Kommunikationsdienst meldepflichtig (`.ja`), nach DSGVO nicht (`.nein`); (2) eine mögliche, aber erst nach 25 Stunden erstattete Meldung ist nach VO 611/2013 verspätet (`.nein`), nach DSGVO noch innerhalb der Regelfrist; (3) eine Panne mit wahrscheinlicher Beeinträchtigung, aber ohne hohes Risiko löst die Teilnehmerbenachrichtigung aus (`.ja`), nach Art. 34 Abs. 1 DSGVO nicht (`.nein`).
-- **Wirkung & Begründung (AK-2):** Ursache ist ein Systembruch zwischen zwei parallelen Datenpannenregimen desselben Unionsrechts (`K`). Die Asymmetrie ist eine bewusste Sonderregel, deren Anwendungsbereich Art. 95 DSGVO bestimmt (`W2`); ein und derselbe Anbieter unterliegt je nach Verarbeitungsvorgang (Kommunikationsdienst oder sonstige Verarbeitung) unterschiedlichen Schwellen und Fristen, seit dem 21. 12. 2020 auch nummernunabhängige interpersonelle Kommunikationsdienste (vgl. [EU-BEF-119](#eu-bef-119)).
+- **Wirkung & Begründung (AK-2):** Ursache ist ein Systembruch zwischen zwei parallelen Datenpannenregimen desselben Unionsrechts (`K`). Die Asymmetrie ist eine bewusste Sonderregel, deren Anwendungsbereich Art. 95 DSGVO bestimmt (`W2`); ein und derselbe Anbieter unterliegt je nach Verarbeitungsvorgang (Kommunikationsdienst oder sonstige Verarbeitung) unterschiedlichen Schwellen und Fristen, seit dem 21. 12. 2020 auch nummernunabhängige interpersonelle Kommunikationsdienste (vgl. [EU-BEF-126](#eu-bef-126)).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 95 DSGVO erlegt keine zusätzlichen Pflichten auf, „soweit sie besonderen in der Richtlinie 2002/58/EG festgelegten Pflichten unterliegen, die dasselbe Ziel verfolgen“. Die Befreiung von der Teilnehmerbenachrichtigung setzt voraus, dass der Betreiber „zur Zufriedenheit der zuständigen nationalen Behörde nachgewiesen hat“, dass die Daten unverständlich gemacht wurden (Art. 4 Abs. 1–2 VO 611/2013); eine Entsprechung zu Art. 34 Abs. 3 Buchst. b DSGVO fehlt. Art. 3 Abs. 7 VO 611/2013 erlaubt nur übergangsweise „Bekanntmachungen in großen nationalen oder regionalen Medien“ bei nicht ermittelbaren Betroffenen und lässt die Pflicht zur Einzelbenachrichtigung bestehen; Art. 3 Abs. 5 erlaubt den Aufschub mit Zustimmung der Behörde. EuGH-Rechtsprechung zum Verhältnis liegt nicht vor.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Inhalte der Anhänge I und II VO 611/2013 sowie Art. 3 Abs. 5 und 7 sind nicht modelliert. Die Fristprüfung über 24 Stunden hinaus bei Unmöglichkeit ist im Modell keine Grundlage dieses Befunds.
 
 ---
 
-<a id="eu-bef-124"></a>
-### EU-BEF-124 — Verbandsklagen-RL Anhang I Nr. (10) erfasst nur Art. 4–8 und 13 — Standortdaten (Art. 9), Anrufweiterschaltung (Art. 11) und Teilnehmerverzeichnisse (Art. 12) ausgeklammert
+<a id="eu-bef-131"></a>
+### EU-BEF-131 — Verbandsklagen-RL Anhang I Nr. (10) erfasst nur Art. 4–8 und 13 — Standortdaten (Art. 9), Anrufweiterschaltung (Art. 11) und Teilnehmerverzeichnisse (Art. 12) ausgeklammert
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG (`02002L0058-20091219`) i.V.m. Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`)
 - **Normstelle:** RL (EU) 2020/1828 Anhang I Nr. (10) i.V.m. Art. 2 Abs. 1; RL 2002/58/EG Art. 9 bis 12 und Art. 15 Abs. 2
@@ -2450,8 +2571,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-125"></a>
-### EU-BEF-125 — Sprachfassungsdivergenz in Art. 13 Abs. 4: DE/FR/ES „elektronische Nachrichten“ vs. EN/IT/NL/PL „electronic mail“ bei Live- und Automatenanrufen mit verschleierter Anrufernummer
+<a id="eu-bef-132"></a>
+### EU-BEF-132 — Sprachfassungsdivergenz in Art. 13 Abs. 4: DE/FR/ES „elektronische Nachrichten“ vs. EN/IT/NL/PL „electronic mail“ bei Live- und Automatenanrufen mit verschleierter Anrufernummer
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`) und Erstfassung (`32002L0058`)
 - **Normstelle:** Art. 13 Abs. 4 i.V.m. Art. 2 Buchst. d und h, ErwG 40 und 43
@@ -2466,8 +2587,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-126"></a>
-### EU-BEF-126 — Art. 80 Abs. 3 und AMLA-Mandate setzen Fristen vor dem allgemeinen Geltungsbeginn
+<a id="eu-bef-133"></a>
+### EU-BEF-133 — Art. 80 Abs. 3 und AMLA-Mandate setzen Fristen vor dem allgemeinen Geltungsbeginn
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 19 Abs. 9, Art. 20 Abs. 3, Art. 69 Abs. 3, Art. 80 Abs. 3 Satz 2 und Art. 90 UAbs. 1–2
@@ -2482,8 +2603,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-127"></a>
-### EU-BEF-127 — Art. 21 Abs. 3 erfasst im EN-Wortlaut Beendigung und Alternativmaßnahmen, im DE- und FR-Wortlaut unterschiedlich
+<a id="eu-bef-134"></a>
+### EU-BEF-134 — Art. 21 Abs. 3 erfasst im EN-Wortlaut Beendigung und Alternativmaßnahmen, im DE- und FR-Wortlaut unterschiedlich
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 21 Abs. 3 UAbs. 2 i. V. m. Abs. 1 UAbs. 1 und 4, Abs. 3 UAbs. 1 sowie ErwG 75
@@ -2498,8 +2619,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-128"></a>
-### EU-BEF-128 — Art. 54 kann bei einer kleineren durchgerechneten Beteiligung wirtschaftliches Eigentum vermitteln
+<a id="eu-bef-135"></a>
+### EU-BEF-135 — Art. 54 kann bei einer kleineren durchgerechneten Beteiligung wirtschaftliches Eigentum vermitteln
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 51, Art. 52 Abs. 1, Art. 53 Abs. 2 Buchst. c und Art. 54 Buchst. b
@@ -2513,8 +2634,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-129"></a>
-### EU-BEF-129 — Art. 63 Abs. 6 nennt nach Auflösung nur Auffangangaben, das Zentralregister bewahrt reguläre Angaben weiter auf
+<a id="eu-bef-136"></a>
+### EU-BEF-136 — Art. 63 Abs. 6 nennt nach Auflösung nur Auffangangaben, das Zentralregister bewahrt reguläre Angaben weiter auf
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 63 Abs. 1–4 und 6
@@ -2529,8 +2650,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-130"></a>
-### EU-BEF-130 — Art. 74 Abs. 1 erreicht die Meldeschwelle am Betrag, den Anhang IV noch ausschließt
+<a id="eu-bef-137"></a>
+### EU-BEF-137 — Art. 74 Abs. 1 erreicht die Meldeschwelle am Betrag, den Anhang IV noch ausschließt
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 74 Abs. 1 Buchst. a–c i. V. m. Art. 2 Abs. 1 Nr. 54, Art. 3 Nr. 3 Buchst. f und Anhang IV
@@ -2544,8 +2665,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-131"></a>
-### EU-BEF-131 — Art. 74 Abs. 2 knüpft Bankmeldungen im DE-Text an den Verkauf, in EN und FR an den Kauf
+<a id="eu-bef-138"></a>
+### EU-BEF-138 — Art. 74 Abs. 2 knüpft Bankmeldungen im DE-Text an den Verkauf, in EN und FR an den Kauf
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 74 Abs. 2 i. V. m. Abs. 1
@@ -2560,8 +2681,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-132"></a>
-### EU-BEF-132 — PSD2 erfasst reine Kontoinformationsdienste, die AMLR nimmt sie aus der Finanzinstitutsdefinition aus
+<a id="eu-bef-139"></a>
+### EU-BEF-139 — PSD2 erfasst reine Kontoinformationsdienste, die AMLR nimmt sie aus der Finanzinstitutsdefinition aus
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02015L2366-20250117`)
 - **Normstelle:** Art. 2 Abs. 1 Nr. 6 Buchst. a, Art. 3 Nr. 2 und Art. 19 Abs. 6 Buchst. d AMLR i. V. m. Art. 33 und Anhang I Nr. 7–8 PSD2
@@ -2576,8 +2697,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-133"></a>
-### EU-BEF-133 — Die Altverfahrenserlaubnis nach Art. 77 Abs. 4 und der DSGVO-Zweckwegfall folgen getrennten Voraussetzungen
+<a id="eu-bef-140"></a>
+### EU-BEF-140 — Die Altverfahrenserlaubnis nach Art. 77 Abs. 4 und der DSGVO-Zweckwegfall folgen getrennten Voraussetzungen
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02016R0679-20160504`)
 - **Normstelle:** Art. 77 Abs. 3 und 4 AMLR i. V. m. Art. 17 Abs. 1 Buchst. a und e sowie Abs. 3 Buchst. b und e DSGVO
@@ -2591,8 +2712,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-134"></a>
-### EU-BEF-134 — AMLR-Ein-Personen-Ausnahme und externer Aufsichtskanal setzen sektorspezifisch ein
+<a id="eu-bef-141"></a>
+### EU-BEF-141 — AMLR-Ein-Personen-Ausnahme und externer Aufsichtskanal setzen sektorspezifisch ein
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02019L1937-20241230`)
 - **Normstelle:** Art. 14 Abs. 1–3 und Art. 90 UAbs. 2 AMLR i. V. m. Art. 3 Abs. 1, Art. 8 Abs. 3–4 und Anhang Teil II Hinweisgeber-RL
@@ -2602,13 +2723,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** [AMLD6](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32024L1640), Art. 60 Abs. 1–2, Art. 75 (Anhang Teil II Abschnitt A Nr. 2 Ziff. iii), Art. 78 Abs. 1 und Art. 79. Art. 60 erfasst außerdem Meldungen zu TFR II und zur AMLD6 selbst.
 - **Sachverhalt & Auslösefall (AK-3):** Bei einer verpflichteten Ein-Personen-GmbH ohne Beschäftigte entfällt ab dem AMLR-Geltungsbeginn der interne AMLR-Kanal nach Art. 14 Abs. 3. Isoliert gelesen setzt Art. 8 Abs. 4 Hinweisgeber-RL für erfasste juristische Personen keine Mindestzahl voraus. Art. 60 Abs. 2 AMLD6 weist den externen Kanal der sektoralen Aufsicht zu. Für AMLR-Pflichten im Profifußball verschiebt Art. 90 UAbs. 2 den Geltungsbeginn auf 10. 7. 2029.
 - **Wirkung & Begründung (AK-2):** Der Normkontrast der beiden internen Vorschriften ist sektoral über Art. 3 Abs. 1 aufgelöst. Das verbleibende Übergangsrisiko (`K` / `W2`) betrifft die unterschiedliche zeitliche Reichweite der AMLR-Pflichten und der allgemeinen Umsetzungsfrist des externen AMLD6-Kanals am 10. 7. 2027. Die allgemeine Schwelle von 50 Beschäftigten nach Art. 8 Abs. 3 kann vorher selbständig greifen.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 3 Abs. 1 Hinweisgeber-RL räumt den besonderen Teil-II-Regeln Vorrang für die dort zwingend geregelte Frage ein. Der externe Meldeweg nach Art. 10 und Art. 60 AMLD6 bleibt im jeweiligen Anwendungsbereich verfügbar. Vorzeitige nationale Umsetzung und andere bereits geltende Meldewege sind separat zu prüfen. Zum allgemeinen Wortlautproblem mit ErwG 50 siehe [EU-BEF-156](#eu-bef-156). Eine Entscheidung zum AMLR-Ein-Personen-Fall wurde nicht ermittelt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 3 Abs. 1 Hinweisgeber-RL räumt den besonderen Teil-II-Regeln Vorrang für die dort zwingend geregelte Frage ein. Der externe Meldeweg nach Art. 10 und Art. 60 AMLD6 bleibt im jeweiligen Anwendungsbereich verfügbar. Vorzeitige nationale Umsetzung und andere bereits geltende Meldewege sind separat zu prüfen. Zum allgemeinen Wortlautproblem mit ErwG 50 siehe [EU-BEF-163](#eu-bef-163). Eine Entscheidung zum AMLR-Ein-Personen-Fall wurde nicht ermittelt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Der Lean-Satz prüft die AMLR-spezifische Kanalpflicht, beide Lesarten des Art. 8, die sektorale Aufsichtszuständigkeit für AMLR-Anforderungen und die Kanalverfügbarkeit bei Umsetzung getrennt. Ob ein Mitgliedstaat schon einen Kanal eingerichtet hat, bleibt Sachverhaltseingabe.
 
 ---
 
-<a id="eu-bef-135"></a>
-### EU-BEF-135 — Bei genau 1.000 EUR greift die volle AMLR-Sorgfalt vor der TFR-II-Eigentumsprüfung
+<a id="eu-bef-142"></a>
+### EU-BEF-142 — Bei genau 1.000 EUR greift die volle AMLR-Sorgfalt vor der TFR-II-Eigentumsprüfung
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1113-20230609`)
 - **Normstelle:** Art. 19 Abs. 3 Buchst. a und Art. 40 AMLR i. V. m. Art. 14 Abs. 5 und Art. 16 Abs. 2 TFR II
@@ -2617,13 +2738,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/AMLR/AufsichtUndFinanzrechtBruecken.lean` (`theorem tfrII_self_hosted_cent_kante_exakt`, `theorem amlr_vs_tfrII_1000_euro_krypto_schwellenbruch`)
 - **Sachverhalt & Auslösefall (AK-3):** Ab 10. 7. 2027 führt ein EU-CASP einen einzelnen gelegentlichen Kryptowertetransfer zu einer selbst gehosteten Adresse aus. Bei 999,99 EUR gilt die AMLR-Mindestidentifizierung. Bei 1.000 EUR greift bereits volle AMLR-Sorgfalt. Die besondere TFR-II-Prüfung von Eigentum oder Kontrolle kommt bei 1.000,01 EUR hinzu.
 - **Wirkung & Begründung (AK-2):** Volle Kundensorgfalt und die besondere Adressprüfung haben benachbarte, unterschiedlich inklusive Schwellen (`G`). Der Unterschied kann die Pflichten am exakten Grenzbetrag verändern (`W2`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** TFR-II-Angabepflichten nach Art. 14 Abs. 5 bzw. Art. 16 Abs. 2 UAbs. 1 und die risikobezogenen Maßnahmen nach Art. 40 AMLR sind unabhängig von der besonderen Eigentumsprüfung zu beachten. Zur Einzeltransferfrage siehe [EU-BEF-144](#eu-bef-144). Zur sachlichen Ablösung der AMLD4-Verweise siehe [EU-BEF-391](#eu-bef-391). Eine Entscheidung zur gemeinsamen Kante wurde nicht ermittelt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** TFR-II-Angabepflichten nach Art. 14 Abs. 5 bzw. Art. 16 Abs. 2 UAbs. 1 und die risikobezogenen Maßnahmen nach Art. 40 AMLR sind unabhängig von der besonderen Eigentumsprüfung zu beachten. Zur Einzeltransferfrage siehe [EU-BEF-151](#eu-bef-151). Zur sachlichen Ablösung der AMLD4-Verweise siehe [EU-BEF-400](#eu-bef-400). Eine Entscheidung zur gemeinsamen Kante wurde nicht ermittelt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Lean-Probe isoliert den Einzeltransfer und weist die strikte Schwelle in Cent nach. Die kumulativen Pflichten und die Prüfung verbundener Transaktionen richten sich nach den jeweiligen Vorschriften.
 
 ---
 
-<a id="eu-bef-136"></a>
-### EU-BEF-136 — Ausschließliche Kryptowerteberatung genügt für MiCA-Aufsicht, fällt aber aus der AMLR-CASP-Kategorie
+<a id="eu-bef-143"></a>
+### EU-BEF-143 — Ausschließliche Kryptowerteberatung genügt für MiCA-Aufsicht, fällt aber aus der AMLR-CASP-Kategorie
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`)
 - **Normstelle:** Art. 2 Abs. 1 Nr. 6 Buchst. i und Nr. 8–9, Art. 3 Nr. 2 AMLR i. V. m. Art. 3 Abs. 1 Nr. 15–16, Art. 59 und 67 sowie Anhang IV MiCA
@@ -2638,8 +2759,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-137"></a>
-### EU-BEF-137 — Art. 79 Abs. 1 setzt die Schwelle für Transaktionsverschleierung in DE sprachlich höher an
+<a id="eu-bef-144"></a>
+### EU-BEF-144 — Art. 79 Abs. 1 setzt die Schwelle für Transaktionsverschleierung in DE sprachlich höher an
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`, `02023R1114-20240109`)
 - **Normstelle:** Art. 79 Abs. 1 UAbs. 1, ErwG 160 und Art. 2 Abs. 1 Nr. 25 AMLR i. V. m. Art. 76 Abs. 3 MiCA
@@ -2654,8 +2775,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-138"></a>
-### EU-BEF-138 — Amtssprachen-Divergenz DE (`≤ 240`/`120` Min.) vs. EN/FR (`< 240`/`120` Min.) an der Grenzminute
+<a id="eu-bef-145"></a>
+### EU-BEF-145 — Amtssprachen-Divergenz DE (`≤ 240`/`120` Min.) vs. EN/FR (`< 240`/`120` Min.) an der Grenzminute
 
 - **Rechtsakt / CELEX:** Fluggastrechte-VO (EG) Nr. 261/2004 (`32004R0261`)
 - **Normstelle:** Art. 5 Abs. 1 Buchst. c Ziff. ii und iii
@@ -2670,8 +2791,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-139"></a>
-### EU-BEF-139 — Transparenzbruch zwischen Verordnungswortlaut (kein Art. 7 bei Verspätung) und EuGH-*Sturgeon*
+<a id="eu-bef-146"></a>
+### EU-BEF-146 — Transparenzbruch zwischen Verordnungswortlaut (kein Art. 7 bei Verspätung) und EuGH-*Sturgeon*
 
 - **Rechtsakt / CELEX:** Fluggastrechte-VO (EG) Nr. 261/2004 (`32004R0261`)
 - **Normstelle:** Art. 6 Abs. 1 i.V.m. Art. 7
@@ -2685,8 +2806,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-140"></a>
-### EU-BEF-140 — Art. 4 Abs. 2 Buchst. c DE verlangt unter den Empfängerangaben die LEI des Zahlers statt des Zahlungsempfängers (EN »payee«, FR »bénéficiaire de fonds«)
+<a id="eu-bef-147"></a>
+### EU-BEF-147 — Art. 4 Abs. 2 Buchst. c DE verlangt unter den Empfängerangaben die LEI des Zahlers statt des Zahlungsempfängers (EN »payee«, FR »bénéficiaire de fonds«)
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 4 Abs. 2 Buchst. c i.V.m. Art. 4 Abs. 1 Buchst. d
@@ -2695,14 +2816,14 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/Geldtransfer/GeldtransfersUndSchwellen.lean` (`theorem art4_abs2c_de_vs_enFr_lei_divergenz`)
 - **Externe Belege:** EN- und FR-Fassung der VO (EU) 2023/1113 (ELI http://data.europa.eu/eli/reg/2023/1113/oj), Art. 4 Abs. 2 Buchst. c: »the current LEI of the payee or, in its absence, any available equivalent official identifier« bzw. »l’IEJ actuel du bénéficiaire de fonds ou, en son absence, tout identifiant officiel équivalent disponible«; Art. 4 Abs. 1 Buchst. d: »the current LEI of the payer« bzw. »l’IEJ actuel du donneur d’ordre«. Berichtigung 32023R1113R(01) (nur DEU) korrigiert allein den Titel („Richtlinie“ → „Verordnung“), R(02) nur SPA.
 - **Sachverhalt & Auslösefall (AK-3):** Art. 4 Abs. 2 regelt, welche Angaben „zum Zahlungsempfänger“ zu übermitteln sind. Die deutsche Fassung verlangt unter Buchst. c jedoch „die aktuelle LEI des Zahlers oder, in Ermangelung dessen, eine verfügbare gleichwertige amtliche Kennung“ und wiederholt damit Art. 4 Abs. 1 Buchst. d, während EN und FR die LEI des Zahlungsempfängers verlangen. Auslösefall: Das Nachrichtenformat hat das Feld, der Zahler stellt seinem ZDL die LEI des empfangenden Unternehmens bereit, übermittelt wird nur die Zahler-LEI. Nach dem deutschen Wortlaut ist Abs. 2 erfüllt (`true`), nach EN/FR nicht (`false`). Umgekehrt verfehlt ein Datensatz ohne die bereitgestellte Zahler-LEI nach dem deutschen Wortlaut auch Abs. 2 (`false`), nach EN/FR nur Abs. 1 Buchst. d (`true`); beide Richtungen beweist `art4_abs2c_de_vs_enFr_lei_divergenz`.
-- **Wirkung & Begründung (AK-2):** Ursache ist ein Übersetzungsfehler der deutschen Fassung (`S`). Eine Umleitungs- oder Auffangnorm besteht nicht; die einzige deutsche Berichtigung betrifft nur den Titel. Die Wirkung ist `W2`: Das Ergebnis hängt an der einheitlichen Auslegung der Sprachfassungen. Überschrift von Abs. 2, die Doppelung mit Abs. 1 Buchst. d und EN/FR führen klar zur Empfänger-LEI, bis zu einer Berichtigung bleibt aber ein Transparenzrisiko für Verpflichtete, die nur die deutsche Fassung anwenden (vergleichbar EU-BEF-076).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Gleichrangigkeit der Sprachfassungen und einheitliche Auslegung nach Systematik und Zweck (EuGH C-283/81 *CILFIT*, Rn. 18; C-30/77 *Bouchereau*, Rn. 13–14). Die Zahler-LEI ist nach Art. 4 Abs. 1 Buchst. d ohnehin geschuldet; die Empfänger-LEI steht unter zwei Bedingungen (Feld im Nachrichtenformat vorhanden, vom Zahler bereitgestellt). Der Empfänger- und der zwischengeschaltete ZDL prüfen LEIs ohnehin nicht (EU-BEF-141), sodass der Fehler nachgelagert nicht auffällt; sanktionsrechtlich bleibt Art. 29 Buchst. a (wiederholte oder systematische Nichtübermittlung nach Art. 4). EuGH-Rechtsprechung zu dieser Stelle fehlt.
+- **Wirkung & Begründung (AK-2):** Ursache ist ein Übersetzungsfehler der deutschen Fassung (`S`). Eine Umleitungs- oder Auffangnorm besteht nicht; die einzige deutsche Berichtigung betrifft nur den Titel. Die Wirkung ist `W2`: Das Ergebnis hängt an der einheitlichen Auslegung der Sprachfassungen. Überschrift von Abs. 2, die Doppelung mit Abs. 1 Buchst. d und EN/FR führen klar zur Empfänger-LEI, bis zu einer Berichtigung bleibt aber ein Transparenzrisiko für Verpflichtete, die nur die deutsche Fassung anwenden (vergleichbar EU-BEF-083).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Gleichrangigkeit der Sprachfassungen und einheitliche Auslegung nach Systematik und Zweck (EuGH C-283/81 *CILFIT*, Rn. 18; C-30/77 *Bouchereau*, Rn. 13–14). Die Zahler-LEI ist nach Art. 4 Abs. 1 Buchst. d ohnehin geschuldet; die Empfänger-LEI steht unter zwei Bedingungen (Feld im Nachrichtenformat vorhanden, vom Zahler bereitgestellt). Der Empfänger- und der zwischengeschaltete ZDL prüfen LEIs ohnehin nicht (EU-BEF-148), sodass der Fehler nachgelagert nicht auffällt; sanktionsrechtlich bleibt Art. 29 Buchst. a (wiederholte oder systematische Nichtübermittlung nach Art. 4). EuGH-Rechtsprechung zu dieser Stelle fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Beide Lesarten sind in `LesartArt4Abs2BuchstC` abgebildet; das Modell entscheidet nicht zwischen ihnen. Feldexistenz und Bereitstellung durch den Zahler sind `Bool`-Parameter. Der Fehler steht im Amtsblatttext, nicht im Modell.
 
 ---
 
-<a id="eu-bef-141"></a>
-### EU-BEF-141 — Erkennungs- und Reaktionspflichten von Empfänger- und zwischengeschalteten ZDL (Art. 7, 8, 11, 12) erfassen die LEI nach Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c nicht
+<a id="eu-bef-148"></a>
+### EU-BEF-148 — Erkennungs- und Reaktionspflichten von Empfänger- und zwischengeschalteten ZDL (Art. 7, 8, 11, 12) erfassen die LEI nach Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c nicht
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 7 Abs. 2 Buchst. b–c, Art. 8 Abs. 1 UAbs. 2, Art. 11 Abs. 2 Buchst. b–c und Art. 12 Abs. 1 UAbs. 2 i.V.m. Art. 4 Abs. 1 Buchst. d und Abs. 2 Buchst. c
@@ -2717,8 +2838,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-142"></a>
-### EU-BEF-142 — Zwischengeschaltete CASP prüfen nach Art. 20 und Art. 21 Abs. 1 UAbs. 2 nur Art. 14 Abs. 1 Buchst. a–c: Anschrift, Ausweis- oder Geburtsdaten (Buchst. d) und LEI fallen heraus
+<a id="eu-bef-149"></a>
+### EU-BEF-149 — Zwischengeschaltete CASP prüfen nach Art. 20 und Art. 21 Abs. 1 UAbs. 2 nur Art. 14 Abs. 1 Buchst. a–c: Anschrift, Ausweis- oder Geburtsdaten (Buchst. d) und LEI fallen heraus
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 20 und Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 14 Abs. 1 Buchst. d–e und Abs. 2 Buchst. d
@@ -2733,8 +2854,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-143"></a>
-### EU-BEF-143 — Art. 29 Buchst. c knüpft Mindestsanktionen an fehlende risikobasierte Verfahren zwischengeschalteter ZDL (Art. 12), nicht zwischengeschalteter CASP (Art. 21)
+<a id="eu-bef-150"></a>
+### EU-BEF-150 — Art. 29 Buchst. c knüpft Mindestsanktionen an fehlende risikobasierte Verfahren zwischengeschalteter ZDL (Art. 12), nicht zwischengeschalteter CASP (Art. 21)
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 29 Buchst. c und d i.V.m. Art. 12, Art. 17 und Art. 21
@@ -2749,8 +2870,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-144"></a>
-### EU-BEF-144 — Eigentums- und Kontrollprüfung selbst gehosteter Adressen erst bei Einzeltransfer > 1 000 EUR, ohne Zusammenrechnung verbundener Transfers (anders als Art. 5–7)
+<a id="eu-bef-151"></a>
+### EU-BEF-151 — Eigentums- und Kontrollprüfung selbst gehosteter Adressen erst bei Einzeltransfer > 1 000 EUR, ohne Zusammenrechnung verbundener Transfers (anders als Art. 5–7)
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`)
 - **Normstelle:** Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 vs. Art. 5 Abs. 2, Art. 6 Abs. 2 und Art. 7 Abs. 3–4 i.V.m. ErwG 30 und 39
@@ -2765,8 +2886,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-145"></a>
-### EU-BEF-145 — Art. 16 Abs. 4 erstreckt die AMLD4-Überprüfungsfiktion wörtlich auf die Eigentumsprüfung selbst gehosteter Adressen (Abs. 2), Art. 14 Abs. 7 nur auf Abs. 6
+<a id="eu-bef-152"></a>
+### EU-BEF-152 — Art. 16 Abs. 4 erstreckt die AMLD4-Überprüfungsfiktion wörtlich auf die Eigentumsprüfung selbst gehosteter Adressen (Abs. 2), Art. 14 Abs. 7 nur auf Abs. 6
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`)
 - **Normstelle:** Art. 16 Abs. 4 i.V.m. Abs. 2 UAbs. 2 und Abs. 3 vs. Art. 14 Abs. 5 UAbs. 2, Abs. 6 und 7 und ErwG 39
@@ -2781,8 +2902,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-146"></a>
-### EU-BEF-146 — Zwei DE-Abweichungen in Art. 20: nachträgliche Übermittlung („im Anschluss daran“) und „wohin“ statt »including where … to or from« bei selbst gehosteten Adressen
+<a id="eu-bef-153"></a>
+### EU-BEF-153 — Zwei DE-Abweichungen in Art. 20: nachträgliche Übermittlung („im Anschluss daran“) und „wohin“ statt »including where … to or from« bei selbst gehosteten Adressen
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`)
 - **Normstelle:** Art. 20 i.V.m. Art. 14 Abs. 4, Art. 16 Abs. 1, Art. 19 und ErwG 41
@@ -2797,24 +2918,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-147"></a>
-### EU-BEF-147 — Divergenz bei B2B-Dual-Purpose-Erwerben zwischen Art. 2 Nr. 13 („ausschließlich“) und ErwG 16 (Eigenbedarf)
+<a id="eu-bef-154"></a>
+### EU-BEF-154 — Divergenz bei B2B-Dual-Purpose-Erwerben zwischen Art. 2 Nr. 13 („ausschließlich“) und ErwG 16 (Eigenbedarf)
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 2 Nr. 13 i.V.m. Art. 2 Nr. 12 und ErwG 16
 - **Fassung / Stand:** ABl. L 60 I vom 2. 3. 2018 (`32018R0302`), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/Geoblocking/GeltungUndZugang.lean` (`theorem divergenz_b2b_dual_purpose`, `theorem verbraucher_dual_purpose_unabhaengig_von_erwg16_b2b_lesart`)
-- **Externe Belege:** EuGH, Urteil vom 20. 1. 2005, *Gruber*, Rs. C-464/01, ECLI:EU:C:2005:32; EuGH, Urteil vom 8. 6. 2023, *YYY.*, Rs. C-570/21, ECLI:EU:C:2023:456; VRRL 2011/83/EU ErwG 17; zur verbraucherrechtlichen Dual-Use-Divergenz vgl. [EU-BEF-305](#eu-bef-305).
+- **Externe Belege:** EuGH, Urteil vom 20. 1. 2005, *Gruber*, Rs. C-464/01, ECLI:EU:C:2005:32; EuGH, Urteil vom 8. 6. 2023, *YYY.*, Rs. C-570/21, ECLI:EU:C:2023:456; VRRL 2011/83/EU ErwG 17; zur verbraucherrechtlichen Dual-Use-Divergenz vgl. [EU-BEF-312](#eu-bef-312).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 2 Nr. 13 verlangt für den Kundenbegriff neben einem Verbraucher (Art. 2 Nr. 12) oder einem in der Union niedergelassenen Unternehmen, dass dieses „innerhalb der Union und ausschließlich zur Endnutzung Dienstleistungen in Anspruch nimmt oder Waren erwirbt oder dies anstrebt“. ErwG 16 stellt dem jedoch nur die Weiterveräußerung, Umwandlung, Verarbeitung, Vermietung oder Subunternehmer-Weitergabe gegenüber („Dieser Schutz sollte jedoch nicht für Kunden gelten, die Waren oder Dienstleistungen erwerben, um sie anschließend weiterzuverkaufen, umzuwandeln, zu verarbeiten, zu vermieten oder an Subunternehmer weiterzugeben“) und schützt zugleich Praktiken gegen Aufkäufe oberhalb des unternehmensgrößenabhängigen Eigenbedarfs („um feststellen zu können, ob der Kauf nur für die Endnutzung bestimmt ist.“). Bei einem Unternehmen, das Güter oder Dienste gemischt (überwiegend zum Eigenbedarf, mit gewissem Weiterverkaufs- oder Verarbeitungsanteil) erwirbt, führt der strenge Wortlaut („ausschließlich“) zur Ablehnung (`.nein`), während die Eigenbedarfsprüfung des ErwG 16 tatbestandsoffen bleibt (`.offen`, `divergenz_b2b_dual_purpose`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Auslegungsunschärfe zwischen strengem Ausschließlichkeitswortlaut im verfügenden Text und funktioneller Eigenbedarfsabgrenzung im Erwägungsgrund (`U`). Die Wirkung bleibt `W2`, weil es sich um ein klassisches Abgrenzungsproblem bei gemischten B2B-Beschaffungen handelt, nicht um einen einseitig manipulierbaren Gestaltungshebel.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Für **Unternehmen** fehlt bislang ausdrückliche EuGH-Rechtsprechung zur Schärfe des Worts *ausschließlich* in Art. 2 Nr. 13 im Verhältnis zu ErwG 16. Für **natürliche Personen als Verbraucher** (Art. 2 Nr. 12) gilt diese B2B-Eigenbedarfsprüfung demgegenüber nicht: Selbst nach der strengen *Gruber*-Linie schadet ein völlig untergeordneter beruflicher Nebenzweck nicht, während spürbare gemischte Nutzung zwischen *Gruber* (geringfügig) und *YYY.* / ErwG 17 VRRL (nicht überwiegend) unabhängig von `LesartB2BDualPurpose` offenbleibt (`verbraucher_dual_purpose_unabhaengig_von_erwg16_b2b_lesart`, vgl. [EU-BEF-305](#eu-bef-305)).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Für **Unternehmen** fehlt bislang ausdrückliche EuGH-Rechtsprechung zur Schärfe des Worts *ausschließlich* in Art. 2 Nr. 13 im Verhältnis zu ErwG 16. Für **natürliche Personen als Verbraucher** (Art. 2 Nr. 12) gilt diese B2B-Eigenbedarfsprüfung demgegenüber nicht: Selbst nach der strengen *Gruber*-Linie schadet ein völlig untergeordneter beruflicher Nebenzweck nicht, während spürbare gemischte Nutzung zwischen *Gruber* (geringfügig) und *YYY.* / ErwG 17 VRRL (nicht überwiegend) unabhängig von `LesartB2BDualPurpose` offenbleibt (`verbraucher_dual_purpose_unabhaengig_von_erwg16_b2b_lesart`, vgl. [EU-BEF-312](#eu-bef-312)).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell trennt sauber zwischen `LesartB2BDualPurpose` (`.wortlautAusschliesslich` vs. `.erwg16EigenbedarfPruefung`, nur für B2B-Kunden nach Art. 2 Nr. 13 wirksam) und dem verbraucherbezogenen Dual-Use-Maßstab nach Art. 2 Nr. 12 (`divergenz_b2b_dual_purpose`, `verbraucher_dual_purpose_unabhaengig_von_erwg16_b2b_lesart`).
 
 ---
 
-<a id="eu-bef-148"></a>
-### EU-BEF-148 — Spaltung bei elektronischen Urheberrechtsdiensten (Art. 3 und 5 voll anwendbar vs. Art. 4 Abs. 1 Buchst. b ausgenommen)
+<a id="eu-bef-155"></a>
+### EU-BEF-155 — Spaltung bei elektronischen Urheberrechtsdiensten (Art. 3 und 5 voll anwendbar vs. Art. 4 Abs. 1 Buchst. b ausgenommen)
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 3 Abs. 1 und 2 vs. Art. 4 Abs. 1 Buchst. b, Art. 5 Abs. 1, Art. 1 Abs. 7, Art. 9 Abs. 2
@@ -2829,8 +2950,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-149"></a>
-### EU-BEF-149 — Statischer Verweis in Art. 6 auf aufgehobene Vertikal-GVO 330/2010 ohne Überleitungsklausel in VO 2022/720
+<a id="eu-bef-156"></a>
+### EU-BEF-156 — Statischer Verweis in Art. 6 auf aufgehobene Vertikal-GVO 330/2010 ohne Überleitungsklausel in VO 2022/720
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 6 Abs. 1 und 2, Art. 11 Abs. 2
@@ -2845,8 +2966,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-150"></a>
-### EU-BEF-150 — Durchsetzungsasymmetrie zwischen B2C und geschützten B2B-Endnutzern (CPC-VO, Verbandsklage und Art. 8 nur B2C)
+<a id="eu-bef-157"></a>
+### EU-BEF-157 — Durchsetzungsasymmetrie zwischen B2C und geschützten B2B-Endnutzern (CPC-VO, Verbandsklage und Art. 8 nur B2C)
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`) & CPC-VO (`02017R2394-20260912`)
 - **Normstelle:** Art. 7, Art. 8, Art. 10 Abs. 1–3 i.V.m. ErwG 38; CPC-VO Anhang Nr. 27
@@ -2861,8 +2982,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-151"></a>
-### EU-BEF-151 — Obergrenzenkatalog ohne Art. 7 Abs. 2 und Art. 9 Abs. 2 — Mindestbesetzung des Vertraulichkeitskreises nicht ausdrücklich gegen weitergehenden nationalen Schutz gesichert
+<a id="eu-bef-158"></a>
+### EU-BEF-158 — Obergrenzenkatalog ohne Art. 7 Abs. 2 und Art. 9 Abs. 2 — Mindestbesetzung des Vertraulichkeitskreises nicht ausdrücklich gegen weitergehenden nationalen Schutz gesichert
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 1 Abs. 1 UAbs. 2 i.V.m. Art. 7 Abs. 2 und Art. 9 Abs. 2 UAbs. 3
@@ -2877,8 +2998,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-152"></a>
-### EU-BEF-152 — Vertragliches Reverse-Engineering-Verbot bei öffentlich verfügbar gemachten Produkten — Satzbau (nur Besitzalternative) vs. ErwG 16
+<a id="eu-bef-159"></a>
+### EU-BEF-159 — Vertragliches Reverse-Engineering-Verbot bei öffentlich verfügbar gemachten Produkten — Satzbau (nur Besitzalternative) vs. ErwG 16
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 3 Abs. 1 Buchst. b i.V.m. ErwG 16
@@ -2893,8 +3014,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-153"></a>
-### EU-BEF-153 — Subjektive Gemeinwohlabsicht beim Whistleblowing — nur im Anwendungsbereich der Hinweisgeber-RL (EU) 2019/1937 über Art. 3 Abs. 2 aufgefangen
+<a id="eu-bef-160"></a>
+### EU-BEF-160 — Subjektive Gemeinwohlabsicht beim Whistleblowing — nur im Anwendungsbereich der Hinweisgeber-RL (EU) 2019/1937 über Art. 3 Abs. 2 aufgefangen
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 5 Buchst. b und Art. 3 Abs. 2 i.V.m. ErwG 20
@@ -2909,8 +3030,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-154"></a>
-### EU-BEF-154 — Bezugszeitpunkt der Gutgläubigkeit bei der Abfindung — Wortlaut „zum Zeitpunkt der Nutzung“ schließt den ErwG-29-Fall nach Mitteilung des Inhabers aus
+<a id="eu-bef-161"></a>
+### EU-BEF-161 — Bezugszeitpunkt der Gutgläubigkeit bei der Abfindung — Wortlaut „zum Zeitpunkt der Nutzung“ schließt den ErwG-29-Fall nach Mitteilung des Inhabers aus
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 13 Abs. 3 Buchst. a i.V.m. Art. 4 Abs. 4, Art. 12 Abs. 1 und ErwG 6, 29
@@ -2925,8 +3046,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-155"></a>
-### EU-BEF-155 — KI-VO erstreckt die Hinweisgeber-RL ohne Anhangsänderung (anders als DMA, CSDDD und Zwangsarbeits-VO)
+<a id="eu-bef-162"></a>
+### EU-BEF-162 — KI-VO erstreckt die Hinweisgeber-RL ohne Anhangsänderung (anders als DMA, CSDDD und Zwangsarbeits-VO)
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`) & KI-Verordnung / AI Act (`02024R1689-20260727`), DMA (`32022R1925`)
 - **Normstelle:** Art. 87 KI-VO vs. Art. 2 Abs. 1 Buchst. a i.V.m. Anhang Teil I RL (EU) 2019/1937; Art. 43, Art. 51 und ErwG 103 DMA
@@ -2941,8 +3062,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-156"></a>
-### EU-BEF-156 — Null-Schwelle des Art. 8 Abs. 4 knüpft an jede Erfassung durch Anhang-I.B/II-Rechtsakte an, ErwG 50 nur an eigene Kanalpflichten
+<a id="eu-bef-163"></a>
+### EU-BEF-163 — Null-Schwelle des Art. 8 Abs. 4 knüpft an jede Erfassung durch Anhang-I.B/II-Rechtsakte an, ErwG 50 nur an eigene Kanalpflichten
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`)
 - **Normstelle:** Art. 8 Abs. 3–4 i.V.m. Anhang Teil I.B Ziff. xi–xiii und Teil II, ErwG 50
@@ -2957,8 +3078,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-157"></a>
-### EU-BEF-157 — Ungeregelter Fristbeginn der externen Rückmeldefrist als Auslöser des Offenlegungsschutzes nach Art. 15 Abs. 1 Buchst. a
+<a id="eu-bef-164"></a>
+### EU-BEF-164 — Ungeregelter Fristbeginn der externen Rückmeldefrist als Auslöser des Offenlegungsschutzes nach Art. 15 Abs. 1 Buchst. a
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`)
 - **Normstelle:** Art. 11 Abs. 2 Buchst. b und d i.V.m. Art. 9 Abs. 1 Buchst. f, Art. 15 Abs. 1 Buchst. a und ErwG 67
@@ -2973,8 +3094,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-158"></a>
-### EU-BEF-158 — Beweislastumkehr: deutsches „geltend macht … infolge“ statt Nachweis von Meldung und Benachteiligung (EN/FR/IT/NL/ES)
+<a id="eu-bef-165"></a>
+### EU-BEF-165 — Beweislastumkehr: deutsches „geltend macht … infolge“ statt Nachweis von Meldung und Benachteiligung (EN/FR/IT/NL/ES)
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`)
 - **Normstelle:** Art. 21 Abs. 5 i.V.m. ErwG 93
@@ -2989,8 +3110,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-159"></a>
-### EU-BEF-159 — Niedrigere Debitkartenquote ohne Festbetragsdeckel: EN/FR ausdrücklich optional, DE kumulativ lesbar
+<a id="eu-bef-166"></a>
+### EU-BEF-166 — Niedrigere Debitkartenquote ohne Festbetragsdeckel: EN/FR ausdrücklich optional, DE kumulativ lesbar
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`)
 - **Normstelle:** Art. 3 Abs. 2 Buchst. a i.V.m. ErwG 22
@@ -3005,8 +3126,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-160"></a>
-### EU-BEF-160 — Co-Branding-Nettovergütung auch ohne Emittenteneigenschaft, mit getrennten Abzugsregeln nach C-549/23
+<a id="eu-bef-167"></a>
+### EU-BEF-167 — Co-Branding-Nettovergütung auch ohne Emittenteneigenschaft, mit getrennten Abzugsregeln nach C-549/23
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`)
 - **Normstelle:** Art. 4 und 5 i.V.m. Art. 2 Nr. 10–12
@@ -3021,8 +3142,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-161"></a>
-### EU-BEF-161 — Co-Badging am Terminal: DE lässt kumulative Lesart zu, EN/FR erfassen schon die Einschränkung einer Seite
+<a id="eu-bef-168"></a>
+### EU-BEF-168 — Co-Badging am Terminal: DE lässt kumulative Lesart zu, EN/FR erfassen schon die Einschränkung einer Seite
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`)
 - **Normstelle:** Art. 8 Abs. 6 UAbs. 1 und 2
@@ -3037,8 +3158,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-162"></a>
-### EU-BEF-162 — Co-Branding kann IFReg-Obergrenzen auslösen und die PSD2-Gruppenausnahme unberührt lassen
+<a id="eu-bef-169"></a>
+### EU-BEF-169 — Co-Branding kann IFReg-Obergrenzen auslösen und die PSD2-Gruppenausnahme unberührt lassen
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 1 Abs. 5 und Art. 2 Nr. 18 IFReg; Art. 35 Abs. 2 und Art. 62 Abs. 4 PSD2
@@ -3053,8 +3174,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-163"></a>
-### EU-BEF-163 — IFReg fehlt in Anhang I der Verbandsklagen-RL: unmittelbarer Anknüpfungspunkt für kollektive Durchsetzung fehlt
+<a id="eu-bef-170"></a>
+### EU-BEF-170 — IFReg fehlt in Anhang I der Verbandsklagen-RL: unmittelbarer Anknüpfungspunkt für kollektive Durchsetzung fehlt
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`) & Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 8 Abs. 2 und 6, Art. 10 Abs. 4 und Art. 15 Abs. 1 IFReg; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828
@@ -3069,8 +3190,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-164"></a>
-### EU-BEF-164 — Asymmetrische Open-Source-Spaltung zwischen KI-Systemen und GPAI-Modellen
+<a id="eu-bef-171"></a>
+### EU-BEF-171 — Asymmetrische Open-Source-Spaltung zwischen KI-Systemen und GPAI-Modellen
 
 - **Rechtsakt / CELEX:** KI-Verordnung / AI Act (EU) 2024/1689, konsolidiert 27. 7. 2026 (`02024R1689-20260727`)
 - **Normstelle:** Art. 2 Abs. 12 vs. Art. 53 Abs. 2 und Art. 54 Abs. 6
@@ -3084,8 +3205,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-165"></a>
-### EU-BEF-165 — Zeitlicher Verweisbruch bei Echtzeit-Biometrie (Art. 5 ab 2025 vs. Art. 49/27 erst 2026/2027)
+<a id="eu-bef-172"></a>
+### EU-BEF-172 — Zeitlicher Verweisbruch bei Echtzeit-Biometrie (Art. 5 ab 2025 vs. Art. 49/27 erst 2026/2027)
 
 - **Rechtsakt / CELEX:** KI-Verordnung / AI Act (EU) 2024/1689, konsolidiert 27. 7. 2026 (`02024R1689-20260727`)
 - **Normstelle:** Art. 5 Abs. 2 UAbs. 2, Abs. 3 UAbs. 1 Satz 2 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. a, c
@@ -3099,8 +3220,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-166"></a>
-### EU-BEF-166 — Auslegungsdivergenz bei der Hochrisiko-Selbsteinstufungsausnahme nach Art. 6 Abs. 3
+<a id="eu-bef-173"></a>
+### EU-BEF-173 — Auslegungsdivergenz bei der Hochrisiko-Selbsteinstufungsausnahme nach Art. 6 Abs. 3
 
 - **Rechtsakt / CELEX:** KI-Verordnung / AI Act (EU) 2024/1689, konsolidiert 27. 7. 2026 (`02024R1689-20260727`)
 - **Normstelle:** Art. 6 Abs. 3 UAbs. 1–3 und Abs. 4 i.V.m. Anhang III
@@ -3114,8 +3235,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-167"></a>
-### EU-BEF-167 — Einjährige Bußgeld- und Vollzugslücke bei GPAI-Pflichten (2025/2026)
+<a id="eu-bef-174"></a>
+### EU-BEF-174 — Einjährige Bußgeld- und Vollzugslücke bei GPAI-Pflichten (2025/2026)
 
 - **Rechtsakt / CELEX:** KI-Verordnung / AI Act (EU) 2024/1689, konsolidiert 27. 7. 2026 (`02024R1689-20260727`)
 - **Normstelle:** Art. 88–94, Art. 101 Abs. 1, Art. 111 Abs. 3 i.V.m. Art. 113 Abs. 2 und Abs. 3 Buchst. b
@@ -3129,8 +3250,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-168"></a>
-### EU-BEF-168 — Ungeklärter Null-Umsatz-Grenzfall bei KMU- und Midcap-Bußgelddeckeln (`min(Festbetrag, p % × 0)`)
+<a id="eu-bef-175"></a>
+### EU-BEF-175 — Ungeklärter Null-Umsatz-Grenzfall bei KMU- und Midcap-Bußgelddeckeln (`min(Festbetrag, p % × 0)`)
 
 - **Rechtsakt / CELEX:** KI-Verordnung / AI Act (EU) 2024/1689, konsolidiert 27. 7. 2026 (`02024R1689-20260727`)
 - **Normstelle:** Art. 99 Abs. 6 und Abs. 6a i.V.m. Art. 99 Abs. 3–5
@@ -3144,8 +3265,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-169"></a>
-### EU-BEF-169 — Gegenläufige Vorbehalte nationaler Bußgeldbeschränkungen in den Omnibus-Richtlinien (Klausel-RL vs. UGP-RL vs. VRRL)
+<a id="eu-bef-176"></a>
+### EU-BEF-176 — Gegenläufige Vorbehalte nationaler Bußgeldbeschränkungen in den Omnibus-Richtlinien (Klausel-RL vs. UGP-RL vs. VRRL)
 
 - **Rechtsakt / CELEX:** Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** RL 93/13 Art. 8b Abs. 2 i.V.m. Abs. 4; RL 2005/29 Art. 13 Abs. 3 Satz 2 Buchst. a–b (Kontrast RL 2011/83 Art. 24)
@@ -3160,31 +3281,31 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-170"></a>
-### EU-BEF-170 — Omnibus-Bußgeldrahmen abhängig von Umsatzinformation ohne Höher-von-beiden-Regel (4 % vs. 2 Mio. EUR)
+<a id="eu-bef-177"></a>
+### EU-BEF-177 — Omnibus-Bußgeldrahmen abhängig von Umsatzinformation ohne Höher-von-beiden-Regel (4 % vs. 2 Mio. EUR)
 
 - **Rechtsakt / CELEX:** Klauselrichtlinie (`01993L0013-20220528`), UGP-RL (`02005L0029-20260927`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** RL 93/13 Art. 8b Abs. 4–5; RL 2005/29 Art. 13 Abs. 3 Satz 1 und Abs. 4; RL 2011/83 Art. 24 Abs. 3–4 (Kontrast Abs. 6)
 - **Fassung / Stand:** RL 93/13 (`01993L0013-20220528`), RL 2005/29 (`02005L0029-20260927`), RL 2011/83 (`02011L0083-20260927`), Stand 10. 12. 2026
 - **Klassifizierung:** `L` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/KlauselRL/UnverbindlichkeitUndSanktionen.lean` (`theorem art8b_4_und_5_grenzwerte_50mio_beidseitig`, `theorem art8b_4_und_5_umsatz_informations_asymmetrie_universal`, `theorem art8b_null_umsatz_grenzfall`), `EuLawLean/UGP/RechtsbehelfeUndSanktionen.lean` (`theorem art13_3_und_4_grenzwerte_50mio_beidseitig`, `theorem art13_3_und_4_umsatz_informations_asymmetrie_universal`, `theorem art13_null_umsatz_grenzfall`)
-- **Externe Belege:** Omnibus-Richtlinie (EU) 2019/2161 vom 27. 11. 2019, ABl. L 328/7, ErwG 13; VO (EU) 2017/2394 (CPC-VO) Art. 9 Abs. 3 und Art. 21; vergleichend DSGVO Art. 83 Abs. 4–6 („je nachdem, welcher Betrag der höhere ist“) sowie [EU-BEF-168](#eu-bef-168).
+- **Externe Belege:** Omnibus-Richtlinie (EU) 2019/2161 vom 27. 11. 2019, ABl. L 328/7, ErwG 13; VO (EU) 2017/2394 (CPC-VO) Art. 9 Abs. 3 und Art. 21; vergleichend DSGVO Art. 83 Abs. 4–6 („je nachdem, welcher Betrag der höhere ist“) sowie [EU-BEF-175](#eu-bef-175).
 - **Sachverhalt & Auslösefall (AK-3):** Alle drei durch die Omnibus-Richtlinie (EU) 2019/2161 harmonisierten CPC-Sanktionsvorschriften (RL 93/13 Art. 8b Abs. 4–5, UGP-RL Art. 13 Abs. 3 Satz 1 & Abs. 4, VRRL Art. 24 Abs. 3–4) knüpfen den unionsrechtlichen Mindest-Höchstbetrag von 2 Mio. EUR ausdrücklich als bloßen Auffangtatbestand daran, dass „keine Informationen über den Jahresumsatz“ des Unternehmers verfügbar sind. Sind Informationen über den Jahresumsatz im betreffenden Mitgliedstaat verfügbar, verlangt das Unionsrecht lediglich „mindestens 4 % des Jahresumsatzes“ ohne Höher-von-beiden-Regel (`art8b_4_und_5_umsatz_informations_asymmetrie_universal`, `art13_3_und_4_umsatz_informations_asymmetrie_universal`). Bei einem bekannt gewordenen Jahresumsatz unter 50 Mio. EUR (etwa 49 999 975 EUR in ganzen Euro) genügt unionsrechtlich bereits ein Höchstbetrag unter 2 Mio. EUR (1 999 999 EUR), bei bekanntem Nullumsatz (`0 EUR`) sogar `0 EUR` (`art8b_4_und_5_grenzwerte_50mio_beidseitig`, `art8b_null_umsatz_grenzfall`, `art13_3_und_4_grenzwerte_50mio_beidseitig`, `art13_null_umsatz_grenzfall`), während fehlende Informationen zu einem Großunternehmen (1 Mrd. EUR) mit mindestens 2 Mio. EUR statt 40 Mio. EUR deckeln. Demgegenüber enthält Art. 24 Abs. 6 VRRL für Finanzdienstleistungs-Fernabsatzverträge überhaupt keinen 4-%-/2-Mio.-EUR-Mindestrahmen.
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Systemlücke durch den Verzicht auf eine *Max*-Kombination zugunsten eines reinen Informationsschalters (`L` statt `G`, da bei 50 Mio. EUR kein Sprung durch Umsatzänderung, sondern durch Verfügbarkeit von Umsatzdaten eintritt). Die Wirkung ist `W2`, weil es sich um harmonisierte **Mindest**vorgaben handelt („mindestens“), die Mitgliedstaaten nach oben verschärfen können.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Gestaltung in ErwG 13 RL (EU) 2019/2161: „mindestens“ erlaubt strengere nationale Bußgelddeckel bis hin zum weltweiten Umsatz oder eine nationale Höher-von-beiden-Regel wie in DSGVO Art. 83 (vgl. [EU-BEF-096](#eu-bef-096)). Gegenregeln gegen Informationsverweigerung sind die Ermittlungs- und Auskunftsbefugnisse nach Art. 9 Abs. 3 VO (EU) 2017/2394 sowie die Zumessung nach dem erlangten finanziellen Vorteil (Art. 8b Abs. 3 Buchst. d RL 93/13, Art. 13 Abs. 2 Buchst. d UGP-RL, Art. 24 Abs. 2 Buchst. d VRRL).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Gestaltung in ErwG 13 RL (EU) 2019/2161: „mindestens“ erlaubt strengere nationale Bußgelddeckel bis hin zum weltweiten Umsatz oder eine nationale Höher-von-beiden-Regel wie in DSGVO Art. 83 (vgl. [EU-BEF-103](#eu-bef-103)). Gegenregeln gegen Informationsverweigerung sind die Ermittlungs- und Auskunftsbefugnisse nach Art. 9 Abs. 3 VO (EU) 2017/2394 sowie die Zumessung nach dem erlangten finanziellen Vorteil (Art. 8b Abs. 3 Buchst. d RL 93/13, Art. 13 Abs. 2 Buchst. d UGP-RL, Art. 24 Abs. 2 Buchst. d VRRL).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Beide Lean-Module beweisen symmetrisch sowohl die exakten zweiseitigen Grenzen rund um 50 Mio. EUR (in ganzen Euro `49_999_975` vs. `50_000_000`) als auch den universellen Satz über die Informationsasymmetrie und den Nullumsatz-Grenzfall (`some 0` vs. `none`).
 
 ---
 
-<a id="eu-bef-171"></a>
-### EU-BEF-171 — Richterrechtliche Überformung der Rechtsfolgen missbräuchlicher Klauseln in Art. 6 Abs. 1 und Art. 7 Abs. 1
+<a id="eu-bef-178"></a>
+### EU-BEF-178 — Richterrechtliche Überformung der Rechtsfolgen missbräuchlicher Klauseln in Art. 6 Abs. 1 und Art. 7 Abs. 1
 
 - **Rechtsakt / CELEX:** Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`)
 - **Normstelle:** Art. 6 Abs. 1 i.V.m. Art. 7 Abs. 1
 - **Fassung / Stand:** Konsolidierte Fassung vom 28. 5. 2022 (`01993L0013-20220528`), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/KlauselRL/UnverbindlichkeitUndSanktionen.lean` (`theorem art6_1_wortlaut_vs_eugh_rechtsfolge`, `theorem art6_1_eugh_nie_geltungserhaltende_reduktion`, `theorem art6_1_kasler_grenzen_und_verbraucherwiderspruch`, `theorem art6_1_bankM_asymmetrie_bank_vs_verbraucher`, `theorem art7_amtspruefung_lesarten`)
-- **Externe Belege:** EuGH, Urteil vom 14. 6. 2012, *Banco Español de Crédito*, Rs. C-618/10, ECLI:EU:C:2012:349; Urteil vom 30. 4. 2014, *Kásler und Káslerné Rábai*, Rs. C-26/13, ECLI:EU:C:2014:282; Urteil vom 21. 12. 2016, *Gutiérrez Naranjo u. a.*, verb. Rs. C-154/15, C-307/15 und C-308/15, ECLI:EU:C:2016:980; Urteil vom 15. 6. 2023, *Bank M.*, Rs. C-520/21, ECLI:EU:C:2023:478; Urteil vom 4. 6. 2009, *Pannon GSM*, Rs. C-243/08, ECLI:EU:C:2009:350; vgl. strukturell ähnlich zu *Sturgeon* [EU-BEF-139](#eu-bef-139).
+- **Externe Belege:** EuGH, Urteil vom 14. 6. 2012, *Banco Español de Crédito*, Rs. C-618/10, ECLI:EU:C:2012:349; Urteil vom 30. 4. 2014, *Kásler und Káslerné Rábai*, Rs. C-26/13, ECLI:EU:C:2014:282; Urteil vom 21. 12. 2016, *Gutiérrez Naranjo u. a.*, verb. Rs. C-154/15, C-307/15 und C-308/15, ECLI:EU:C:2016:980; Urteil vom 15. 6. 2023, *Bank M.*, Rs. C-520/21, ECLI:EU:C:2023:478; Urteil vom 4. 6. 2009, *Pannon GSM*, Rs. C-243/08, ECLI:EU:C:2009:350; vgl. strukturell ähnlich zu *Sturgeon* [EU-BEF-146](#eu-bef-146).
 - **Sachverhalt & Auslösefall (AK-3):** Dem Wortlaut nach verpflichtet Art. 6 Abs. 1 die Mitgliedstaaten lediglich vorzusehen, „daß mißbräuchliche Klauseln in Verträgen, die ein Gewerbetreibender mit einem Verbraucher geschlossen hat, für den Verbraucher unverbindlich sind, und legen die Bedingungen hierfür in ihren innerstaatlichen Rechtsvorschriften fest“, sowie dass der Vertrag im Übrigen bindend bleibt, „wenn er ohne die mißbräuchlichen Klauseln bestehen kann“. Ob und wie Gerichte eine Klausel geltungserhaltend umgestalten dürfen, welche Rückabwicklungsansprüche bei Gesamtnichtigkeit bestehen und ob Gerichte von Amts wegen prüfen müssen, lässt der Text von Art. 6 Abs. 1 und Art. 7 Abs. 1 offen (`art6_1_wortlaut_vs_eugh_rechtsfolge`, `art7_amtspruefung_lesarten`).
 - **Wirkung & Begründung (AK-2):** Ursache ist richterrechtliche Ausfüllung weit gefasster Richtlinienvorgaben (`U`). Die Wirkung ist `W2`, weil keine planwidrige Schutzlücke zulasten der Verbraucher vorliegt, sondern der EuGH im Gegenteil eine gefestigte abschreckende Rechtsfolgen-Dogmatik entwickelt hat; für die Normadressaten ist die konkrete Rechtsfolge gleichwohl erst aus der Rechtsprechung und nicht allein aus dem Richtlinientext ablesbar.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Der EuGH schließt eine richterliche geltungserhaltende Reduktion ausnahmslos aus (*Banco Español*; `art6_1_eugh_nie_geltungserhaltende_reduktion`), lässt eine Ersetzung durch dispositives Recht nur ausnahmsweise bei sonst drohender besonders nachteiliger Gesamtnichtigkeit und fehlendem Widerspruch des Verbrauchers zu (*Kásler*; `art6_1_kasler_grenzen_und_verbraucherwiderspruch`), versagt der Bank bei Gesamtnichtigkeit jede über die Kapitalrückgewähr hinausgehende Nutzungsentschädigung (*Bank M.*, Tenor, im Gegensatz zu weitergehenden Verbraucheransprüchen; `art6_1_bankM_asymmetrie_bank_vs_verbraucher`) und verpflichtet nationale Gerichte ab Vorliegen der rechtlichen und tatsächlichen Grundlagen zur Amtsprüfung (*Pannon GSM*; `art7_amtspruefung_lesarten`).
@@ -3192,8 +3313,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-172"></a>
-### EU-BEF-172 — Bereichsausnahme für dispositives nationales Recht ergibt sich erst aus ErwG 13 (nicht aus Art. 1 Abs. 2)
+<a id="eu-bef-179"></a>
+### EU-BEF-179 — Bereichsausnahme für dispositives nationales Recht ergibt sich erst aus ErwG 13 (nicht aus Art. 1 Abs. 2)
 
 - **Rechtsakt / CELEX:** Klauselrichtlinie 93/13/EWG (`01993L0013-20220528`, `31993L0013`)
 - **Normstelle:** Art. 1 Abs. 2 i.V.m. ErwG 13
@@ -3208,8 +3329,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-173"></a>
-### EU-BEF-173 — Der CSDDD-Bevollmächtigte eines Drittlandsunternehmens begründet für sich keinen EU-Wohnsitz nach Brüssel Ia
+<a id="eu-bef-180"></a>
+### EU-BEF-180 — Der CSDDD-Bevollmächtigte eines Drittlandsunternehmens begründet für sich keinen EU-Wohnsitz nach Brüssel Ia
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02012R1215-20150226`)
 - **Normstelle:** Art. 23 Abs. 1 und 3 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1, Art. 8 Nr. 1 und Art. 63 Abs. 1 Brüssel Ia
@@ -3224,8 +3345,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-174"></a>
-### EU-BEF-174 — CSDDD-Beschwerde schützt betroffene Anwohner auch ohne beruflichen Kontext, der Hinweisgeberschutz greift enger
+<a id="eu-bef-181"></a>
+### EU-BEF-181 — CSDDD-Beschwerde schützt betroffene Anwohner auch ohne beruflichen Kontext, der Hinweisgeberschutz greift enger
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `02019L1937-20241230`)
 - **Normstelle:** Art. 14 Abs. 1–5 und 7 und Art. 30, 32 CSDDD i. V. m. Art. 4 Abs. 1, Art. 6 Abs. 1 und Art. 19–21 RL (EU) 2019/1937
@@ -3234,13 +3355,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/02024L1760-20260318.txt` (Art. 14, 30 und 32), `sources/extracts/02019L1937-20241230.txt` (Art. 4, 6 und 19–21 sowie Anhang Teil I.E.2 Ziff. vii)
 - **Sachverhalt & Auslösefall (AK-3):** Ein betroffener Anwohner erfährt außerhalb jedes beruflichen Kontexts von möglichen Umweltschäden durch einen Betrieb in der Aktivitätskette. Bei berechtigten Bedenken kann er nach Art. 14 Abs. 1 und 2 Buchst. a Beschwerde beim erfassten Unternehmen erheben. Erlangt eine beschäftigte Person Informationen über einen Verstoß gegen nationale CSDDD-Umsetzungsvorschriften im beruflichen Kontext, kann sie bei Erfüllung von Art. 6 Abs. 1 den Schutz der Hinweisgeber-RL beanspruchen.
 - **Wirkung & Begründung (AK-2):** `K` wegen unterschiedlicher persönlicher und sachlicher Voraussetzungen der verzahnten Verfahren. `W2`, weil Art. 14 CSDDD zwar eigene Schutzmaßnahmen vorsieht, das weiter gehende Repressalienverbot und die Rechtsbehelfe der Hinweisgeber-RL außerhalb ihres persönlichen Anwendungsbereichs aber nicht einheitlich gesichert sind.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 14 Abs. 3 und 5 CSDDD sehen Vertraulichkeit und Maßnahmen zur Verhinderung von Repressalien vor. Art. 14 Abs. 7 wahrt den Zugang zu anderen Mechanismen. Art. 30 und 32 beziehen CSDDD-Verstöße in den sachlichen Anwendungsbereich der Hinweisgeber-RL ein. Die Voraussetzungen ihrer Art. 4 und 6 gelten dabei fort. Weiter gehender Schutz aus nationalem Recht ist gesondert zu prüfen. Zur Anhangsangabe siehe [EU-BEF-402](#eu-bef-402).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 14 Abs. 3 und 5 CSDDD sehen Vertraulichkeit und Maßnahmen zur Verhinderung von Repressalien vor. Art. 14 Abs. 7 wahrt den Zugang zu anderen Mechanismen. Art. 30 und 32 beziehen CSDDD-Verstöße in den sachlichen Anwendungsbereich der Hinweisgeber-RL ein. Die Voraussetzungen ihrer Art. 4 und 6 gelten dabei fort. Weiter gehender Schutz aus nationalem Recht ist gesondert zu prüfen. Zur Anhangsangabe siehe [EU-BEF-411](#eu-bef-411).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Karte beruht auf dem Verhältnis der beiden Richtlinien. Nationale Schutzerweiterungen und die tatsächliche Informationsquelle sind gesondert zu prüfen.
 
 ---
 
-<a id="eu-bef-175"></a>
-### EU-BEF-175 — Deutsche Zwangsgeldterminologie lässt den repressiven Sanktionszweck von Art. 27 weniger deutlich erkennen
+<a id="eu-bef-182"></a>
+### EU-BEF-182 — Deutsche Zwangsgeldterminologie lässt den repressiven Sanktionszweck von Art. 27 weniger deutlich erkennen
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`)
 - **Normstelle:** Art. 27 Abs. 1, Abs. 2, Abs. 3 Buchst. a und Abs. 4 sowie ErwG 76–77 der Erstfassung
@@ -3255,8 +3376,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-176"></a>
-### EU-BEF-176 — Omnibus I streicht die CSDDD-Prozessstandschaft ohne eigene Auffangregel in der Verbandsklagen-RL
+<a id="eu-bef-183"></a>
+### EU-BEF-183 — Omnibus I streicht die CSDDD-Prozessstandschaft ohne eigene Auffangregel in der Verbandsklagen-RL
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `02020L1828-20260802`)
 - **Normstelle:** Art. 29 Abs. 3 Buchst. d a. F. und Art. 4 Nr. 20 Buchst. c RL (EU) 2026/470 i. V. m. Art. 2 Abs. 1, Art. 3 Nr. 1 und Anhang I RL (EU) 2020/1828
@@ -3270,8 +3391,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-177"></a>
-### EU-BEF-177 — Nach Wegfall des CSDDD-Vorrangs kann bei Drittstaatenschäden das Umweltstatut anders als das Menschenrechtsstatut zum Recht des EU-Handlungsorts führen
+<a id="eu-bef-184"></a>
+### EU-BEF-184 — Nach Wegfall des CSDDD-Vorrangs kann bei Drittstaatenschäden das Umweltstatut anders als das Menschenrechtsstatut zum Recht des EU-Handlungsorts führen
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`, `32026L0470`, `32007R0864`)
 - **Normstelle:** Art. 29 Abs. 7 a. F. und Art. 4 Nr. 20 Buchst. f RL (EU) 2026/470 i. V. m. Art. 4, 7 und 16 Rom II
@@ -3286,8 +3407,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-178"></a>
-### EU-BEF-178 — Angleichungsöffnung ermöglicht die Rücknahme weiter reichender nationaler Lieferkettenpflichten
+<a id="eu-bef-185"></a>
+### EU-BEF-185 — Angleichungsöffnung ermöglicht die Rücknahme weiter reichender nationaler Lieferkettenpflichten
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`)
 - **Normstelle:** Art. 1 Abs. 2 Satz 2, Abs. 3 und Art. 4 Abs. 1–2
@@ -3301,8 +3422,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-179"></a>
-### EU-BEF-179 — Bei genau 5 000 Beschäftigten greift weder der eigene Grundtatbestand noch der zusätzliche Informationsschutz für Geschäftspartner
+<a id="eu-bef-186"></a>
+### EU-BEF-186 — Bei genau 5 000 Beschäftigten greift weder der eigene Grundtatbestand noch der zusätzliche Informationsschutz für Geschäftspartner
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`)
 - **Normstelle:** Art. 2 Abs. 1 Buchst. a, Abs. 4–5 und Art. 8 Abs. 2a Buchst. a
@@ -3317,8 +3438,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-180"></a>
-### EU-BEF-180 — Schwellenklippen in Anhang I Teil B: kumulative Doppelschwelle bei Metallpressen (Hub > 6 mm und > 30 mm/s) und 3-m-Absturzgrenze bei Personenhebegeräten
+<a id="eu-bef-187"></a>
+### EU-BEF-187 — Schwellenklippen in Anhang I Teil B: kumulative Doppelschwelle bei Metallpressen (Hub > 6 mm und > 30 mm/s) und 3-m-Absturzgrenze bei Personenhebegeräten
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Anhang I Teil B Nr. 9 und 14 i.V.m. Art. 25 Abs. 3–4
@@ -3332,8 +3453,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-181"></a>
-### EU-BEF-181 — Geltung delegierter KI-Rechtsakte: DE/PL „ab dem 2. August 2028“ vs. EN/FR/IT/ES/NL Höchstfrist („by“, „au plus tard“)
+<a id="eu-bef-188"></a>
+### EU-BEF-188 — Geltung delegierter KI-Rechtsakte: DE/PL „ab dem 2. August 2028“ vs. EN/FR/IT/ES/NL Höchstfrist („by“, „au plus tard“)
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Art. 8 Abs. 4 Satz 2 i.V.m. Art. 47 Abs. 2 Satz 2
@@ -3348,8 +3469,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-182"></a>
-### EU-BEF-182 — Herstellerfiktion bei jeder konformitätsrelevanten Veränderung für Einführer/Händler (Art. 17), für sonstige Personen nur bei wesentlicher Veränderung (Art. 18)
+<a id="eu-bef-189"></a>
+### EU-BEF-189 — Herstellerfiktion bei jeder konformitätsrelevanten Veränderung für Einführer/Händler (Art. 17), für sonstige Personen nur bei wesentlicher Veränderung (Art. 18)
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Art. 17 vs. Art. 18 Abs. 1 i.V.m. Art. 3 Nr. 16
@@ -3364,8 +3485,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-183"></a>
-### EU-BEF-183 — FR-Einwandsfrist gegen delegierte Rechtsakte drei statt zwei Monate (Verlängerung drei statt zwei Monate)
+<a id="eu-bef-190"></a>
+### EU-BEF-190 — FR-Einwandsfrist gegen delegierte Rechtsakte drei statt zwei Monate (Verlängerung drei statt zwei Monate)
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Art. 47 Abs. 6 i.d.F. VO (EU) 2026/1744
@@ -3380,8 +3501,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-184"></a>
-### EU-BEF-184 — Fristnormen vor dem allgemeinen Geltungsbeginn ohne vorgezogene Anwendbarkeit in Art. 54 Abs. 3 (Art. 6 Abs. 9–10, Art. 50 Abs. 2)
+<a id="eu-bef-191"></a>
+### EU-BEF-191 — Fristnormen vor dem allgemeinen Geltungsbeginn ohne vorgezogene Anwendbarkeit in Art. 54 Abs. 3 (Art. 6 Abs. 9–10, Art. 50 Abs. 2)
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Art. 54 Abs. 3 Buchst. b und d i.V.m. Art. 6 Abs. 9, Abs. 10 UAbs. 4 und Art. 50 Abs. 2
@@ -3390,28 +3511,28 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/Maschinen/GeltungUndHochrisiko.lean` (`theorem art54_auslassungen_divergenz_an_fristtagen`), `EuLawLean/Maschinen/MarktueberwachungUndSanktionen.lean` (`theorem grenze_art50_sanktionen`)
 - **Sachverhalt & Auslösefall (AK-3):** Nach Art. 54 Abs. 2 gilt die Verordnung „ab dem 20. Januar 2027“; Abs. 3 zieht einzelne Normen vor, nach Buchst. d etwa „Artikel 6 Absätze 2 bis 6, 8 und 11 sowie Artikel 47 und Artikel 53 Absatz 3 ab dem 20. Juli 2024“, nach Buchst. b nur Art. 50 Abs. 1. Nicht vorgezogen sind drei Normen mit früheren eigenen Fristen: Art. 6 Abs. 9 („20. Juli 2025 und danach alle fünf Jahre legen die Mitgliedstaaten die in Absatz 5 genannten Daten und Informationen vor“), Art. 6 Abs. 10 UAbs. 4 („Der erste entsprechende Durchführungsrechtsakt wird spätestens am“ 20. Juli 2024 erlassen) und Art. 50 Abs. 2 („Die Mitgliedstaaten teilen der Kommission diese Vorschriften und Maßnahmen bis zum“ 20. Oktober 2026 mit). Auslösefall: Ein Mitgliedstaat teilt seine Sanktionsvorschriften am 21. 10. 2026 mit. Am selben Tag ist Art. 50 Abs. 2 nach dem strengen Wortlaut noch nicht anwendbar, nach der systematischen Lesart ist die Frist versäumt; unter dem strengen Wortlaut kippt das Ergebnis erst am 20. 1. 2027. Das materielle Sanktionsregime nach Art. 50 Abs. 1 bleibt in beiden Lesarten unberührt (`art54_auslassungen_divergenz_an_fristtagen`, `grenze_art50_sanktionen`).
 - **Wirkung & Begründung (AK-2):** Zeitlicher Systembruch (`K`): Die Fristen laufen ab, bevor die fristsetzenden Normen nach Art. 54 Abs. 2 gelten. Die englische Fassung ist gleich aufgebaut; die Berichtigung R(01) korrigierte nur Daten, R(03) ergänzte in der DE-Fassung von Buchst. d nur die Zahl 8. Ob die Fristen wortgetreu erst ab 20. 1. 2027 oder systematisch vorgezogen gelten, ist eine Auslegungsfrage (`W2`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 54 Abs. 3 zählt abschließend auf; eine Auffangnorm fehlt. Für die Vorziehung spricht der *effet utile* der gesetzlichen Fristen; EuGH-Rechtsprechung zu dieser Stelle liegt nicht vor. Dasselbe Muster zeigt Art. 8 Abs. 3, den die VO (EU) 2026/1744 nicht in Art. 54 Abs. 3 aufgenommen hat (vgl. EU-BEF-181). Mit der Vollanwendung am 20. 1. 2027 entfällt die Divergenz für die Zukunft; offen bleibt die rückblickende Bewertung verspäteter Datenvorlagen und Mitteilungen.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 54 Abs. 3 zählt abschließend auf; eine Auffangnorm fehlt. Für die Vorziehung spricht der *effet utile* der gesetzlichen Fristen; EuGH-Rechtsprechung zu dieser Stelle liegt nicht vor. Dasselbe Muster zeigt Art. 8 Abs. 3, den die VO (EU) 2026/1744 nicht in Art. 54 Abs. 3 aufgenommen hat (vgl. EU-BEF-188). Mit der Vollanwendung am 20. 1. 2027 entfällt die Divergenz für die Zukunft; offen bleibt die rückblickende Bewertung verspäteter Datenvorlagen und Mitteilungen.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Auslassung ist im Unionsrecht angelegt. Das Modell bildet beide Lesarten ab (`LesartArt54Auslassungen`) und trennt bei Art. 50 die materielle Konformität (Abs. 1) von der Mitteilungspflicht (Abs. 2).
 
 ---
 
-<a id="eu-bef-185"></a>
-### EU-BEF-185 — 18-monatiges Fenster 20. 1. 2027–1. 8. 2028: ML-Sicherheitsbauteile mit Drittprüfung nach Maschinen-VO, aber ohne AI-Act-Hochrisikoeinstufung und nach DE-Wortlaut ohne KI-spezifische Anforderungen
+<a id="eu-bef-192"></a>
+### EU-BEF-192 — 18-monatiges Fenster 20. 1. 2027–1. 8. 2028: ML-Sicherheitsbauteile mit Drittprüfung nach Maschinen-VO, aber ohne AI-Act-Hochrisikoeinstufung und nach DE-Wortlaut ohne KI-spezifische Anforderungen
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`) & KI-Verordnung / AI Act (`02024R1689-20260727`)
 - **Normstelle:** Art. 8 Abs. 3–4, Art. 54 Abs. 2 MVO i.V.m. Art. 2 Abs. 2, Art. 6 Abs. 1, Art. 113 und Anhang I Abschnitt B Nr. 21 AI Act
 - **Fassung / Stand:** Maschinen-VO konsolidiert 27. 7. 2026 (`02023R1230-20260727`) inkl. VO (EU) 2024/2748, VO (EU) 2026/1744 und Berichtigungen ABl. L 169/35 (2023) und ABl. L, 2025/90297; AI Act konsolidiert 27. 7. 2026 (`02024R1689-20260727`) inkl. VO (EU) 2026/1744; Stand 11. 12. 2026; Geltung bis: 1. 8. 2028
 - **Klassifizierung:** `K` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/Maschinen/AkteureUndKonformitaet.lean` (`theorem cross_act_maschinen_aiAct_omnibus_grenze`), `EuLawLean/Maschinen/GeltungUndHochrisiko.lean` (`theorem grenze_vollanwendung_ab`, `theorem grenze_art8_abs4_vollanwendung_20270119_vs_20270120`)
-- **Sachverhalt & Auslösefall (AK-3):** Seit der VO (EU) 2026/1744 steht die Maschinen-VO in Anhang I Abschnitt B Nr. 21 AI Act. Für solche Produkte „gelten nur Artikel 6 Absatz 1, Artikel 60a und Artikel 102 bis 112“ des AI Act (Art. 2 Abs. 2), und die Hochrisikoeinstufung gilt erst ab dem „2. August 2028 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 1 und Anhang I als hochriskant eingestuft sind“ (Art. 113). Die Maschinen-VO gilt dagegen ab dem 20. 1. 2027 („Sie gilt ab dem 20. Januar 2027“). Auslösefall: Ein ML-Sicherheitsbauteil nach Anhang I Teil A Nr. 5 wird am 1. 3. 2027 in Verkehr gebracht. Es unterliegt der Drittprüfung nach Art. 25 Abs. 2 MVO, ist aber bis 1. 8. 2028 kein Hochrisiko-KI-System (`cross_act_maschinen_aiAct_omnibus_grenze`). KI-spezifische Anforderungen nach Art. 8 Abs. 3 gelten nach dem DE-Wortlaut erst ab 2. 8. 2028, nach EN/FR frühestens ab 20. 1. 2027 und nur, wenn ein delegierter Rechtsakt erlassen ist (`grenze_vollanwendung_ab`, `grenze_art8_abs4_vollanwendung_20270119_vs_20270120`; vgl. EU-BEF-181).
+- **Sachverhalt & Auslösefall (AK-3):** Seit der VO (EU) 2026/1744 steht die Maschinen-VO in Anhang I Abschnitt B Nr. 21 AI Act. Für solche Produkte „gelten nur Artikel 6 Absatz 1, Artikel 60a und Artikel 102 bis 112“ des AI Act (Art. 2 Abs. 2), und die Hochrisikoeinstufung gilt erst ab dem „2. August 2028 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 1 und Anhang I als hochriskant eingestuft sind“ (Art. 113). Die Maschinen-VO gilt dagegen ab dem 20. 1. 2027 („Sie gilt ab dem 20. Januar 2027“). Auslösefall: Ein ML-Sicherheitsbauteil nach Anhang I Teil A Nr. 5 wird am 1. 3. 2027 in Verkehr gebracht. Es unterliegt der Drittprüfung nach Art. 25 Abs. 2 MVO, ist aber bis 1. 8. 2028 kein Hochrisiko-KI-System (`cross_act_maschinen_aiAct_omnibus_grenze`). KI-spezifische Anforderungen nach Art. 8 Abs. 3 gelten nach dem DE-Wortlaut erst ab 2. 8. 2028, nach EN/FR frühestens ab 20. 1. 2027 und nur, wenn ein delegierter Rechtsakt erlassen ist (`grenze_vollanwendung_ab`, `grenze_art8_abs4_vollanwendung_20270119_vs_20270120`; vgl. EU-BEF-188).
 - **Wirkung & Begründung (AK-2):** Zeitliche Asymmetrie zwischen zwei Rechtsakten (`K`). Der Omnibus-Gesetzgeber hat den Übergang bewusst so gestaffelt, daher `W2`.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Teilaspekte decken Anhang III Abschnitte 1.1.9 und 1.2.1 (Schutz gegen Korrumpierung, Sicherheit und Zuverlässigkeit der Steuerung) und die Drittprüfung nach Anhang I Teil A Nr. 5–6 schon ab 20. 1. 2027 ab. Nach der EN/FR-Höchstfrist-Lesart kann die Kommission das Fenster durch früher geltende delegierte Rechtsakte schließen. EuGH-Rechtsprechung liegt nicht vor.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Fenster folgt aus den Stichtagen beider Rechtsakte. Das Modell parametrisiert die Merkmale des Art. 6 Abs. 1, 1a, 1b und 1c AI Act; fest gesetzt sind nur die Einordnung in Anhang I Abschnitt B Nr. 21 und die Drittprüfungspflicht aus Art. 25 MVO. Den Erlass delegierter Rechtsakte übergibt es als Parameter.
 
 ---
 
-<a id="eu-bef-186"></a>
-### EU-BEF-186 — Wesentliche Veränderung für den gewerblichen Eigengebrauch: Herstellerfiktion nach Maschinen-VO und ProdHaftRL, nicht nach CRA
+<a id="eu-bef-193"></a>
+### EU-BEF-193 — Wesentliche Veränderung für den gewerblichen Eigengebrauch: Herstellerfiktion nach Maschinen-VO und ProdHaftRL, nicht nach CRA
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`) & Produkthaftungs-RL (`02024L2853-20241118`), CRA (`02024R2847-20241120`) & GPSR (`02023R0988-20260529`)
 - **Normstelle:** Art. 18 Abs. 1 MVO; Art. 8 Abs. 2 ProdHaftRL; Art. 22 Abs. 1 CRA; Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR
@@ -3425,8 +3546,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-187"></a>
-### EU-BEF-187 — Maschinen-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über flankierende Anhang-I-Rechtsakte
+<a id="eu-bef-194"></a>
+### EU-BEF-194 — Maschinen-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über flankierende Anhang-I-Rechtsakte
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`) & Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 1 und Art. 2 Abs. 1 MVO i.V.m. Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828
@@ -3440,8 +3561,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-188"></a>
-### EU-BEF-188 — DE-Fehlverweis auf Art. 48 Abs. 5 statt Abs. 4 (EN/FR) beim Dringlichkeitsverfahren für konforme Risikoprodukte
+<a id="eu-bef-195"></a>
+### EU-BEF-195 — DE-Fehlverweis auf Art. 48 Abs. 5 statt Abs. 4 (EN/FR) beim Dringlichkeitsverfahren für konforme Risikoprodukte
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`, `32023R1230`)
 - **Normstelle:** Art. 45 Abs. 4 UAbs. 4 i.V.m. Art. 48 Abs. 4–5, Art. 25c Abs. 3 und ErwG 77
@@ -3456,8 +3577,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-189"></a>
-### EU-BEF-189 — Kumulative Stopp- und Wiederaufnahmeschwellen (Art. 23 Abs. 1 und 5): Hysterese-Band bei nur einer überschrittenen Schwelle und FR-Abweichung in Abs. 1 Buchst. b
+<a id="eu-bef-196"></a>
+### EU-BEF-196 — Kumulative Stopp- und Wiederaufnahmeschwellen (Art. 23 Abs. 1 und 5): Hysterese-Band bei nur einer überschrittenen Schwelle und FR-Abweichung in Abs. 1 Buchst. b
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 23 Abs. 1 und 5 i.V.m. Art. 58 Abs. 3
@@ -3472,8 +3593,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-190"></a>
-### EU-BEF-190 — Kein Notifizierungsweg für Transferdienstleistungen bei Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h), anders als bei Kredit- und E-Geld-Instituten
+<a id="eu-bef-197"></a>
+### EU-BEF-197 — Kein Notifizierungsweg für Transferdienstleistungen bei Wertpapierfirmen (Art. 60 Abs. 3 Buchst. a–h), anders als bei Kredit- und E-Geld-Instituten
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 60 Abs. 3 i.V.m. Art. 3 Abs. 1 Nr. 16 Buchst. j und Art. 60 Abs. 1, 4
@@ -3488,8 +3609,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-191"></a>
-### EU-BEF-191 — Sinnverkehrtes Neugründungsprivileg für CASP in DE/FR („ein Jahr lang nicht tätig“) gegenüber dem ersten Tätigkeitsjahr in EN/ES/NL
+<a id="eu-bef-198"></a>
+### EU-BEF-198 — Sinnverkehrtes Neugründungsprivileg für CASP in DE/FR („ein Jahr lang nicht tätig“) gegenüber dem ersten Tätigkeitsjahr in EN/ES/NL
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 67 Abs. 2
@@ -3498,14 +3619,14 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/MiCA/CaspMarktmissbrauchUndDora.lean` (`theorem art67_abs2_sprachdivergenz_neugruendung`)
 - **Externe Belege:** Sprachfassungen der VO (EU) 2023/1114, ELI `http://data.europa.eu/eli/reg/2023/1114/oj`: FR `sont restés sans activité pendant un an`; ES `durante un período inferior a un año`; NL `nog geen jaar actief`; EN `have not been in business for one year`; EuGH, Urteil vom 6. 10. 1982, *CILFIT*, C-283/81, ECLI:EU:C:1982:335, Rn. 18; Urteil vom 17. 7. 1997, *Ferriere Nord / Kommission*, C-219/95 P, ECLI:EU:C:1997:375, Rn. 15.
 - **Sachverhalt & Auslösefall (AK-3):** Nach Art. 67 Abs. 1 Buchst. b muss ein CASP Sicherheitsvorkehrungen von mindestens „einem Viertel der jährlich neu berechneten fixen Gemeinkosten des Vorjahres“ halten. Abs. 2 soll Neugründern ohne Vorjahr die Prognose aus dem Zulassungsantrag erlauben („die projizierten fixen Gemeinkosten aus ihren Prognosen für die ersten zwölf Monate“). Die deutsche Fassung beschränkt das auf Anbieter, die „ein Jahr lang nicht tätig gewesen sind“, die französische ebenso. Ein CASP, der seit sechs Monaten aktiv Dienste erbringt, kann sich nach der systematischen Lesart (ES/NL eindeutig, EN sinngemäß) auf die Prognose stützen, nach dem DE/FR-Wortlaut nicht (Lean: `(6, 0)` → `true` bzw. `false`).
-- **Wirkung & Begründung (AK-2):** Ursache ist eine Sprachfassungsabweichung (`S`). Eine Umleitungs- oder Auffangnorm fehlt; der Wortlaut von DE/FR verkehrt die Regel und ergibt für einen tätigen Neugründer keinen Bezugswert. Die Wirkung ist `W2`, weil das Ergebnis von der einheitlichen Auslegung abhängt (vgl. EU-BEF-024 und EU-BEF-076).
+- **Wirkung & Begründung (AK-2):** Ursache ist eine Sprachfassungsabweichung (`S`). Eine Umleitungs- oder Auffangnorm fehlt; der Wortlaut von DE/FR verkehrt die Regel und ergibt für einen tätigen Neugründer keinen Bezugswert. Die Wirkung ist `W2`, weil das Ergebnis von der einheitlichen Auslegung abhängt (vgl. EU-BEF-024 und EU-BEF-083).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Keine Sprachfassung ist für sich maßgeblich; bei Divergenzen ist nach Systematik und Zweck auszulegen (EuGH *CILFIT*, Rn. 18; *Ferriere Nord*, Rn. 15). Systematisch spricht der Bezug auf Vorjahreskosten in Abs. 1 Buchst. b und auf die ersten zwölf Monate laut Zulassungsantrag für die Neugründer-Lesart. Weder R(03) noch R(04) berichtigen Art. 67. EuGH-Rechtsprechung zu Art. 67 fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Divergenz liegt in den amtlichen Sprachfassungen. Das Modell bildet beide Lesarten über Monatszähler ab (`LesartArt67Abs2`) und entscheidet nicht zwischen ihnen.
 
 ---
 
-<a id="eu-bef-192"></a>
-### EU-BEF-192 — Bestandsschutz nur für ART-Emittenten, nicht für vor dem 30. 6. 2024 tätige EMT-Emittenten ohne Zulassung als Kredit- oder E-Geld-Institut
+<a id="eu-bef-199"></a>
+### EU-BEF-199 — Bestandsschutz nur für ART-Emittenten, nicht für vor dem 30. 6. 2024 tätige EMT-Emittenten ohne Zulassung als Kredit- oder E-Geld-Institut
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 143 Abs. 4–5 i.V.m. Art. 48 Abs. 1 und Art. 149 Abs. 3
@@ -3519,8 +3640,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-193"></a>
-### EU-BEF-193 — MiCA fehlt in Anhang I der Verbandsklagen-RL (anders als MiFID II, PSD2 und Prospekt-VO)
+<a id="eu-bef-200"></a>
+### EU-BEF-200 — MiCA fehlt in Anhang I der Verbandsklagen-RL (anders als MiFID II, PSD2 und Prospekt-VO)
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`) i.V.m. Verbandsklagen-RL (EU) 2020/1828 (`02020L1828-20260802`)
 - **Normstelle:** Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828 i.V.m. Art. 13 MiCA
@@ -3534,8 +3655,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-194"></a>
-### EU-BEF-194 — Ausschluss emittentenloser Kryptowerte aus Titel II–IV nur in ErwG 22; Art. 5 Abs. 2 läuft nach ESMA-Q&A 2552 leer
+<a id="eu-bef-201"></a>
+### EU-BEF-201 — Ausschluss emittentenloser Kryptowerte aus Titel II–IV nur in ErwG 22; Art. 5 Abs. 2 läuft nach ESMA-Q&A 2552 leer
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`, `32023R1114`)
 - **Normstelle:** Art. 2 Abs. 1 i.V.m. Art. 5 Abs. 2, Art. 143 Abs. 2 Buchst. b und ErwG 22
@@ -3550,8 +3671,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-195"></a>
-### EU-BEF-195 — Marktmissbrauchsregime nur für zum Handel zugelassene oder beantragte Kryptowerte (Primärangebot ohne Zulassungsantrag ungeschützt)
+<a id="eu-bef-202"></a>
+### EU-BEF-202 — Marktmissbrauchsregime nur für zum Handel zugelassene oder beantragte Kryptowerte (Primärangebot ohne Zulassungsantrag ungeschützt)
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`, `32023R1114`)
 - **Normstelle:** Art. 86 Abs. 1–3 i.V.m. ErwG 95
@@ -3566,8 +3687,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-196"></a>
-### EU-BEF-196 — Doppelzulassung MiCA/PSD2 für EMT-Transfers nur über ErwG 93 und EBA-No-Action-Letter (Übergang bis 2. 3. 2026)
+<a id="eu-bef-203"></a>
+### EU-BEF-203 — Doppelzulassung MiCA/PSD2 für EMT-Transfers nur über ErwG 93 und EBA-No-Action-Letter (Übergang bis 2. 3. 2026)
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`, `32023R1114`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 48 Abs. 2, Art. 60 Abs. 4, Art. 70 Abs. 4 und ErwG 93 MiCA i.V.m. Art. 4 Nr. 25 PSD2
@@ -3582,8 +3703,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-197"></a>
-### EU-BEF-197 — Belehrungsmangel ohne Fristfolge: MiCA (14 Tage) verdrängt das unbefristete Widerrufsrecht des Art. 16b VRRL
+<a id="eu-bef-204"></a>
+### EU-BEF-204 — Belehrungsmangel ohne Fristfolge: MiCA (14 Tage) verdrängt das unbefristete Widerrufsrecht des Art. 16b VRRL
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`, `32023R1114`) & Verbraucherrechte-RL 2011/83/EU (`02011L0083-20260927`)
 - **Normstelle:** Art. 13 Abs. 1, 3 und ErwG 37 MiCA vs. Art. 16b Abs. 1 UAbs. 3 und Abs. 6 VRRL
@@ -3593,13 +3714,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** RL (EU) 2023/2673, Art. 3 (Aufhebung der RL 2002/65/EG mit Wirkung vom 19. 6. 2026; Verweise gelten als Verweise auf die RL 2011/83/EU), ELI `http://data.europa.eu/eli/dir/2023/2673/oj`.
 - **Sachverhalt & Auslösefall (AK-3):** Ein Kleinanleger erwirbt im Fernabsatz Kryptowerte aus einem öffentlichen Angebot, die noch nicht zum Handel zugelassen sind. Der Anbieter informiert entgegen Art. 13 Abs. 3 („Die Anbieter von Kryptowerten informieren in ihrem Kryptowerte-Whitepaper über das in Absatz 1 genannte Widerrufsrecht“) nicht. Nach MiCA erlischt das Recht trotzdem nach 14 Kalendertagen (Lean: `effektiveWiderrufsfristMicaTage none = 14`). Nach Art. 16b Abs. 1 UAbs. 3 VRRL wäre es unbefristet: „Dies gilt nicht, wenn der Verbraucher nicht über sein Widerrufsrecht gemäß Artikel 16a Absatz 1 Buchstabe p belehrt wurde“ (Lean: nach `400` Tagen noch `.ja`). Der Sektorvorrang nach Art. 16b Abs. 6 („Enthält ein anderer Unionsrechtsakt, der spezifische Finanzdienstleistungen regelt, Vorschriften über das Widerrufsrecht“) verdrängt Art. 16b (Lean: `.offen`).
 - **Wirkung & Begründung (AK-2):** Ursache ist ein Wertungswiderspruch zwischen zwei Widerrufsregimen (`K`): Die VRRL sanktioniert den Belehrungsmangel mit einem unbefristeten Widerrufsrecht, die MiCA nicht. Die Wirkung ist `W2`, weil ErwG 37 die Verdrängung anordnet: „Hat der Kleinanleger ein Widerrufsrecht gemäß dieser Verordnung“, soll das Widerrufsrecht der RL 2002/65/EG nicht gelten.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Der Verweis auf die RL 2002/65/EG führt über Art. 3 RL (EU) 2023/2673 zu Art. 16a–16e VRRL (siehe `Externe Belege`). Art. 16b Abs. 2 Buchst. a VRRL schließt das Widerrufsrecht bei Finanzdienstleistungen mit Marktpreisschwankungen aus; der Vergleich betrifft daher nur Primärangebote noch nicht gehandelter Kryptowerte (vgl. Art. 13 Abs. 4 MiCA). Ob der Erwerb von Kryptowerten eine Finanzdienstleistung im Sinne der VRRL ist, ist ungeklärt. Der Belehrungsmangel bleibt nach Art. 111 Abs. 1 Buchst. a MiCA aufsichtsrechtlich sanktionierbar. Verwandt: EU-BEF-304 (unbefristetes Widerrufsrecht ohne Belehrung in VRRL und CCD2). EuGH-Rechtsprechung zu Art. 13 MiCA fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Der Verweis auf die RL 2002/65/EG führt über Art. 3 RL (EU) 2023/2673 zu Art. 16a–16e VRRL (siehe `Externe Belege`). Art. 16b Abs. 2 Buchst. a VRRL schließt das Widerrufsrecht bei Finanzdienstleistungen mit Marktpreisschwankungen aus; der Vergleich betrifft daher nur Primärangebote noch nicht gehandelter Kryptowerte (vgl. Art. 13 Abs. 4 MiCA). Ob der Erwerb von Kryptowerten eine Finanzdienstleistung im Sinne der VRRL ist, ist ungeklärt. Der Belehrungsmangel bleibt nach Art. 111 Abs. 1 Buchst. a MiCA aufsichtsrechtlich sanktionierbar. Verwandt: EU-BEF-311 (unbefristetes Widerrufsrecht ohne Belehrung in VRRL und CCD2). EuGH-Rechtsprechung zu Art. 13 MiCA fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Der Lean-Satz vergleicht die modellierten Fristfunktionen beider Rechtsakte. Fernabsatz, Finanzdienstleistungseigenschaft und die Ausnahmen des Art. 16b Abs. 2 VRRL sind Eingaben oder nicht modelliert.
 
 ---
 
-<a id="eu-bef-198"></a>
-### EU-BEF-198 — Eigenständige Drittkategorie der Domänennamen-Registrierungsdienste ohne Kapitel-IV-Pflichten
+<a id="eu-bef-205"></a>
+### EU-BEF-205 — Eigenständige Drittkategorie der Domänennamen-Registrierungsdienste ohne Kapitel-IV-Pflichten
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`)
 - **Normstelle:** Art. 2 Abs. 4 i.V.m. Art. 3 Abs. 1–3, Art. 21 Abs. 1, Art. 23 Abs. 1 und Anhang I Nr. 8
@@ -3614,8 +3735,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-199"></a>
-### EU-BEF-199 — Mehrdeutiger deutscher Verweis in Art. 20 Abs. 1 („für Verstöße gegen diesen Artikel“ statt auf Art. 21)
+<a id="eu-bef-206"></a>
+### EU-BEF-206 — Mehrdeutiger deutscher Verweis in Art. 20 Abs. 1 („für Verstöße gegen diesen Artikel“ statt auf Art. 21)
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`)
 - **Normstelle:** Art. 20 Abs. 1 UAbs. 1
@@ -3630,8 +3751,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-200"></a>
-### EU-BEF-200 — Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 bei nationaler DORA-Ausnahme nach Art. 2 Abs. 4 DORA
+<a id="eu-bef-207"></a>
+### EU-BEF-207 — Doppelbefreiung nach Art. 2 Abs. 10 NIS-2 bei nationaler DORA-Ausnahme nach Art. 2 Abs. 4 DORA
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`) i.V.m. DORA (`02022R2554-20221227`)
 - **Normstelle:** Art. 2 Abs. 10 NIS-2 i.V.m. Art. 2 Abs. 4 DORA
@@ -3646,8 +3767,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-201"></a>
-### EU-BEF-201 — Einseitige Ne-bis-in-idem-Sperre in Art. 35 Abs. 2 NIS-2 gegenüber Art. 83 DSGVO
+<a id="eu-bef-208"></a>
+### EU-BEF-208 — Einseitige Ne-bis-in-idem-Sperre in Art. 35 Abs. 2 NIS-2 gegenüber Art. 83 DSGVO
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`) i.V.m. DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 35 Abs. 1–2 NIS-2 i.V.m. Art. 58 Abs. 2 Buchst. i und Art. 83 DSGVO
@@ -3662,8 +3783,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-202"></a>
-### EU-BEF-202 — Reallabor-Antragsrechts-Asymmetrie zwischen Art. 2 Abs. 1 und Art. 33 Abs. 2 Satz 2 (»andere innovative Technologien« fehlen im Einrichtungssatz)
+<a id="eu-bef-209"></a>
+### EU-BEF-209 — Reallabor-Antragsrechts-Asymmetrie zwischen Art. 2 Abs. 1 und Art. 33 Abs. 2 Satz 2 (»andere innovative Technologien« fehlen im Einrichtungssatz)
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 2 Abs. 1, Art. 3 Nr. 13 und Art. 33 Abs. 2–5.
@@ -3678,8 +3799,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-203"></a>
-### EU-BEF-203 — Ausschluss der Wasserkraft (Buchst. k) aus dem EE-Auktionsregime nach Art. 26 Abs. 1 gegenüber Vergabe nach Art. 25 Abs. 1
+<a id="eu-bef-210"></a>
+### EU-BEF-210 — Ausschluss der Wasserkraft (Buchst. k) aus dem EE-Auktionsregime nach Art. 26 Abs. 1 gegenüber Vergabe nach Art. 25 Abs. 1
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 4 Abs. 1 Buchst. a–l, Art. 25 Abs. 1 und Art. 26 Abs. 1.
@@ -3694,8 +3815,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-204"></a>
-### EU-BEF-204 — Fehlender Verweis auf Art. 16 in den UVP-Fristhemmungsregeln des Art. 9 Abs. 5 und 9 für strategische Vorhaben
+<a id="eu-bef-211"></a>
+### EU-BEF-211 — Fehlender Verweis auf Art. 16 in den UVP-Fristhemmungsregeln des Art. 9 Abs. 5 und 9 für strategische Vorhaben
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 9 Abs. 4, 5 und 9 i. V. m. Art. 16 Abs. 1–3.
@@ -3710,8 +3831,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-205"></a>
-### EU-BEF-205 — Sanktionsverweis in Art. 23 Abs. 13 nennt nur den Festlegungsabsatz 3 statt Abs. 1, 4 und 6
+<a id="eu-bef-212"></a>
+### EU-BEF-212 — Sanktionsverweis in Art. 23 Abs. 13 nennt nur den Festlegungsabsatz 3 statt Abs. 1, 4 und 6
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 23 Abs. 1, 3, 4, 6 und 13.
@@ -3726,8 +3847,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-206"></a>
-### EU-BEF-206 — Vergabe-Kostenausnahme (> 20 %) erlaubt Abwahl von Art. 25 Abs. 1–4 per Beschluss, lässt Resilienzpflicht (Abs. 7) jedoch fortbestehen
+<a id="eu-bef-213"></a>
+### EU-BEF-213 — Vergabe-Kostenausnahme (> 20 %) erlaubt Abwahl von Art. 25 Abs. 1–4 per Beschluss, lässt Resilienzpflicht (Abs. 7) jedoch fortbestehen
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 25 Abs. 7, 9, 10 und 11 i. V. m. Art. 26 Abs. 5.
@@ -3742,8 +3863,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-207"></a>
-### EU-BEF-207 — Asymmetrie der Ausgleichs-Obergrenze in Art. 28 Abs. 2: Buchstabe a (ökologische Nachhaltigkeit) bei Pflichtresilienz (Abs. 4) ungenannt
+<a id="eu-bef-214"></a>
+### EU-BEF-214 — Asymmetrie der Ausgleichs-Obergrenze in Art. 28 Abs. 2: Buchstabe a (ökologische Nachhaltigkeit) bei Pflichtresilienz (Abs. 4) ungenannt
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 28 Abs. 2 und 4.
@@ -3758,8 +3879,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-208"></a>
-### EU-BEF-208 — Ausweitung der Resilienz-Tatbestände in DVO (EU) 2025/1176 Art. 7 (40 % + 10 Pp., > 85 % Bauteile, ≥ 75 % China-Regel) über > 50 % in Art. 26 Abs. 2 hinaus
+<a id="eu-bef-215"></a>
+### EU-BEF-215 — Ausweitung der Resilienz-Tatbestände in DVO (EU) 2025/1176 Art. 7 (40 % + 10 Pp., > 85 % Bauteile, ≥ 75 % China-Regel) über > 50 % in Art. 26 Abs. 2 hinaus
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`) & DVO (`32025R1176`).
 - **Normstelle:** Art. 26 Abs. 2–3 und Art. 29 Abs. 2 NZIA; Art. 7 Abs. 1–3 DVO (EU) 2025/1176.
@@ -3774,8 +3895,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-209"></a>
-### EU-BEF-209 — Anhang-I-Lücke der Hinweisgeber-RL für NZIA und CCS-RL 2009/31/EG bei Auktionsausklammerung nach Art. 3 Nr. 27
+<a id="eu-bef-216"></a>
+### EU-BEF-216 — Anhang-I-Lücke der Hinweisgeber-RL für NZIA und CCS-RL 2009/31/EG bei Auktionsausklammerung nach Art. 3 Nr. 27
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`) & Hinweisgeber-RL (`02019L1937-20241230`).
 - **Normstelle:** Art. 3 Nr. 27, Art. 13–14, Art. 23, Art. 25, Art. 26 und Art. 33 NZIA; Art. 2 Abs. 1–2, Art. 4 Abs. 1–4, Art. 6 Abs. 1 und Anhang Teil I.A & I.E RL (EU) 2019/1937.
@@ -3790,8 +3911,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-210"></a>
-### EU-BEF-210 — Sorgfaltspflicht-Kernelemente als EE-Auktions-Vorqualifikation (DVO 2025/1176 Art. 4) kraft dynamischer CSRD-Verweisung trotz CSDDD-Omnibus-I-Freistellung
+<a id="eu-bef-217"></a>
+### EU-BEF-217 — Sorgfaltspflicht-Kernelemente als EE-Auktions-Vorqualifikation (DVO 2025/1176 Art. 4) kraft dynamischer CSRD-Verweisung trotz CSDDD-Omnibus-I-Freistellung
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`), DVO (`32025R1176`) & CSDDD (`02024L1760-20260318`).
 - **Normstelle:** Art. 26 Abs. 7 NZIA; Art. 4 Abs. 1–4 DVO (EU) 2025/1176; Art. 2 Abs. 1 und Art. 5 CSDDD.
@@ -3806,8 +3927,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-211"></a>
-### EU-BEF-211 — ODR-Linkpflicht während des Beschwerdestopps vom 20. 3. bis 19. 7. 2025
+<a id="eu-bef-218"></a>
+### EU-BEF-218 — ODR-Linkpflicht während des Beschwerdestopps vom 20. 3. bis 19. 7. 2025
 
 - **Rechtsakt / CELEX:** ODR-Aufhebungs-VO (`32024R3228`)
 - **Normstelle:** Art. 1 und Art. 2 Abs. 1–4 VO (EU) 2024/3228 i.V.m. ErwG 6–7
@@ -3822,8 +3943,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-212"></a>
-### EU-BEF-212 — Geschwindigkeitsangaben und Voraussetzungen der Verbraucherschutzfiktion
+<a id="eu-bef-219"></a>
+### EU-BEF-219 — Geschwindigkeitsangaben und Voraussetzungen der Verbraucherschutzfiktion
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`)
 - **Normstelle:** Art. 4 Abs. 1 Buchst. d und e sowie Abs. 3 und 4
@@ -3838,8 +3959,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-213"></a>
-### EU-BEF-213 — Unterschiedlicher Vertragsstichtag bei der Fiktion nicht vertragskonformer Leistung
+<a id="eu-bef-220"></a>
+### EU-BEF-220 — Unterschiedlicher Vertragsstichtag bei der Fiktion nicht vertragskonformer Leistung
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`)
 - **Normstelle:** Art. 4 Abs. 4 UAbs. 2 i.V.m. Art. 10 Abs. 1 und 2
@@ -3854,8 +3975,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-214"></a>
-### EU-BEF-214 — Vierjahreszyklus der Kommissionsüberprüfung fehlt im deutschen Art. 9
+<a id="eu-bef-221"></a>
+### EU-BEF-221 — Vierjahreszyklus der Kommissionsüberprüfung fehlt im deutschen Art. 9
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`)
 - **Normstelle:** Art. 9, betreffend Art. 3–6
@@ -3870,8 +3991,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-215"></a>
-### EU-BEF-215 — Preis- und Adressatenunterschied zwischen Intra-EU-Anrufen und Roaming
+<a id="eu-bef-222"></a>
+### EU-BEF-222 — Preis- und Adressatenunterschied zwischen Intra-EU-Anrufen und Roaming
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`) und VO (EU) 2022/612 (`32022R0612`)
 - **Normstelle:** Art. 1 Abs. 3, Art. 2 Nr. 3 und Art. 5a Abs. 1 VO (EU) 2015/2120 i.V.m. Art. 2 Abs. 2 Buchst. d–g und Art. 4 Abs. 1 VO (EU) 2022/612
@@ -3886,8 +4007,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-216"></a>
-### EU-BEF-216 — Nutzungsabhängiger Preisdeckel und breiterer Anwendungsbereich der Gleichpreisregel
+<a id="eu-bef-223"></a>
+### EU-BEF-223 — Nutzungsabhängiger Preisdeckel und breiterer Anwendungsbereich der Gleichpreisregel
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`) und VO (EU) 2024/1309 (`32024R1309`)
 - **Normstelle:** Art. 2 Nr. 3, 6 und 7 sowie Art. 5a Abs. 1, 7 und 10 Buchst. c VO (EU) 2015/2120
@@ -3901,8 +4022,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-217"></a>
-### EU-BEF-217 — Fair-Use-Aufschläge ohne bezifferte Obergrenze in der Durchführungsverordnung
+<a id="eu-bef-224"></a>
+### EU-BEF-224 — Fair-Use-Aufschläge ohne bezifferte Obergrenze in der Durchführungsverordnung
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`) und DVO (EU) 2025/2592 (`32025R2592`)
 - **Normstelle:** Art. 5a Abs. 1 und 8 VO (EU) 2015/2120 i.V.m. Art. 1 Abs. 1–6, Art. 3 und Art. 5 DVO (EU) 2025/2592
@@ -3917,8 +4038,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-218"></a>
-### EU-BEF-218 — Verspäteter Fair-Use-Durchführungsakt für die freiwillige Gleichpreisoption 2025
+<a id="eu-bef-225"></a>
+### EU-BEF-225 — Verspäteter Fair-Use-Durchführungsakt für die freiwillige Gleichpreisoption 2025
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`), DVO (EU) 2025/2592 (`32025R2592`) und VO (EU) 2024/1309 (`32024R1309`)
 - **Normstelle:** Art. 5a Abs. 8 VO (EU) 2015/2120, Art. 17 Nr. 2 VO (EU) 2024/1309, Art. 5 DVO (EU) 2025/2592
@@ -3933,8 +4054,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-219"></a>
-### EU-BEF-219 — Gewinnspanne auf Gesamtkosten in DE, auf Gesamtentgelt in EN und FR
+<a id="eu-bef-226"></a>
+### EU-BEF-226 — Gewinnspanne auf Gesamtkosten in DE, auf Gesamtentgelt in EN und FR
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`)
 - **Normstelle:** Art. 2 Nr. 16 i. V. m. Art. 6 Abs. 4 UAbs. 2 und Abs. 5 UAbs. 1
@@ -3949,8 +4070,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-220"></a>
-### EU-BEF-220 — Französischer Wortlaut nennt beim Altvertragsstichtag 2019 öffentliche Stellen
+<a id="eu-bef-227"></a>
+### EU-BEF-227 — Französischer Wortlaut nennt beim Altvertragsstichtag 2019 öffentliche Stellen
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`)
 - **Normstelle:** Art. 12 Abs. 5 UAbs. 2
@@ -3965,8 +4086,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-221"></a>
-### EU-BEF-221 — Neuabschlüsse ab Inkrafttreten fallen aus dem Bestandsschutz für öffentliche Unternehmen
+<a id="eu-bef-228"></a>
+### EU-BEF-228 — Neuabschlüsse ab Inkrafttreten fallen aus dem Bestandsschutz für öffentliche Unternehmen
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`)
 - **Normstelle:** Art. 12 Abs. 5 UAbs. 2 i. V. m. Art. 12 Abs. 1–3, Art. 17 Abs. 1 und Art. 20
@@ -3980,8 +4101,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-222"></a>
-### EU-BEF-222 — Die HVD-Liste erfasst nur Datensätze im Besitz öffentlicher Stellen
+<a id="eu-bef-229"></a>
+### EU-BEF-229 — Die HVD-Liste erfasst nur Datensätze im Besitz öffentlicher Stellen
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`)
 - **Normstelle:** Art. 14 Abs. 1 und 3 RL i. V. m. Art. 1 Abs. 1 und ErwG 7 DVO
@@ -3996,8 +4117,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-223"></a>
-### EU-BEF-223 — Von der zweijährigen HVD-Entgeltbefreiung bleiben ab Geltungsbeginn höchstens acht Monate
+<a id="eu-bef-230"></a>
+### EU-BEF-230 — Von der zweijährigen HVD-Entgeltbefreiung bleiben ab Geltungsbeginn höchstens acht Monate
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`)
 - **Normstelle:** Art. 14 Abs. 5 RL i. V. m. Art. 4 Abs. 1, Art. 6 und ErwG 6 DVO
@@ -4011,8 +4132,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-224"></a>
-### EU-BEF-224 — Kündigungswirkung „innerhalb von 15 Tagen nach Eingang der Mitteilung“ bei längeren Änderungsfristen (> 15 Tage)
+<a id="eu-bef-231"></a>
+### EU-BEF-231 — Kündigungswirkung „innerhalb von 15 Tagen nach Eingang der Mitteilung“ bei längeren Änderungsfristen (> 15 Tage)
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 3 Abs. 2 UAbs. 1–3
@@ -4027,8 +4148,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-225"></a>
-### EU-BEF-225 — Art. 3 Abs. 2 UAbs. 5 begrenzt Verzichtsschutz auf „technische Anpassungen“, ErwG 19 nennt „technische oder geschäftliche“
+<a id="eu-bef-232"></a>
+### EU-BEF-232 — Art. 3 Abs. 2 UAbs. 5 begrenzt Verzichtsschutz auf „technische Anpassungen“, ErwG 19 nennt „technische oder geschäftliche“
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 3 Abs. 2 UAbs. 5
@@ -4043,8 +4164,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-226"></a>
-### EU-BEF-226 — Nichtigkeitsfolge des Art. 3 Abs. 3 greift nur bei Art. 3 Abs. 1–2, nicht bei Verstößen gegen Art. 5–10
+<a id="eu-bef-233"></a>
+### EU-BEF-233 — Nichtigkeitsfolge des Art. 3 Abs. 3 greift nur bei Art. 3 Abs. 1–2, nicht bei Verstößen gegen Art. 5–10
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 3 Abs. 3 i.V.m. Art. 5–10
@@ -4059,8 +4180,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-227"></a>
-### EU-BEF-227 — Vorübergehende vollständige Kontoaussetzung in Art. 4 Abs. 1 („einzelne Waren“) vs. Abs. 2 („vollständig zu beenden“) ungeregelt
+<a id="eu-bef-234"></a>
+### EU-BEF-234 — Vorübergehende vollständige Kontoaussetzung in Art. 4 Abs. 1 („einzelne Waren“) vs. Abs. 2 („vollständig zu beenden“) ungeregelt
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 4 Abs. 1–2 i.V.m. Art. 3 Abs. 1 Buchst. c
@@ -4075,8 +4196,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-228"></a>
-### EU-BEF-228 — Rückverweisung in Art. 4 Abs. 3 („gemäß Artikel 11“) läuft bei kleinen Unternehmen (Art. 11 Abs. 5) ins Leere
+<a id="eu-bef-235"></a>
+### EU-BEF-235 — Rückverweisung in Art. 4 Abs. 3 („gemäß Artikel 11“) läuft bei kleinen Unternehmen (Art. 11 Abs. 5) ins Leere
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 4 Abs. 3 i.V.m. Art. 11 Abs. 5
@@ -4091,8 +4212,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-229"></a>
-### EU-BEF-229 — KMU-Ausnahme in Art. 12 Abs. 7 erfasst dem Wortlaut nach nur Abs. 1 („Die in Absatz 1 genannte Verpflichtung“), anders als Art. 11 Abs. 5
+<a id="eu-bef-236"></a>
+### EU-BEF-236 — KMU-Ausnahme in Art. 12 Abs. 7 erfasst dem Wortlaut nach nur Abs. 1 („Die in Absatz 1 genannte Verpflichtung“), anders als Art. 11 Abs. 5
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`)
 - **Normstelle:** Art. 12 Abs. 7 i.V.m. Abs. 1 und 3
@@ -4107,8 +4228,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-230"></a>
-### EU-BEF-230 — Wiederholter AGB-Verstoß nach Art. 4 Abs. 4 Buchst. c P2B (keine Begründung, zirkulär) vs. Art. 17 DSA
+<a id="eu-bef-237"></a>
+### EU-BEF-237 — Wiederholter AGB-Verstoß nach Art. 4 Abs. 4 Buchst. c P2B (keine Begründung, zirkulär) vs. Art. 17 DSA
 
 - **Rechtsakt / CELEX:** P2B-VO (`32019R1150`) & DSA (`32022R2065`)
 - **Normstelle:** P2B Art. 4 Abs. 4 Buchst. c, Abs. 5 UAbs. 2; DSA Art. 17 Abs. 1–2, Art. 2 Abs. 4 Buchst. e
@@ -4123,8 +4244,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-231"></a>
-### EU-BEF-231 — 25-%-Erheblichkeitsschwelle für andere touristische Leistungen steht nur im Erwägungsgrund
+<a id="eu-bef-238"></a>
+### EU-BEF-238 — 25-%-Erheblichkeitsschwelle für andere touristische Leistungen steht nur im Erwägungsgrund
 
 - **Rechtsakt / CELEX:** Pauschalreiserichtlinie (EU) 2015/2302 (`32015L2302`)
 - **Normstelle:** Art. 3 Nr. 2 UAbs. 2 Buchst. a und Art. 3 Nr. 5 UAbs. 2 i.V.m. ErwG 18
@@ -4139,8 +4260,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-232"></a>
-### EU-BEF-232 — Mitgliedstaatliche Widerrufs-Öffnungsklausel bei Außergeschäftsraumverträgen trotz Vollharmonisierung
+<a id="eu-bef-239"></a>
+### EU-BEF-239 — Mitgliedstaatliche Widerrufs-Öffnungsklausel bei Außergeschäftsraumverträgen trotz Vollharmonisierung
 
 - **Rechtsakt / CELEX:** Pauschalreiserichtlinie (EU) 2015/2302 (`32015L2302`)
 - **Normstelle:** Art. 12 Abs. 5 i.V.m. Art. 4
@@ -4154,8 +4275,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-233"></a>
-### EU-BEF-233 — Nationale Erstreckungsoption für die Beschäftigungsvermutung in drei Verfahrensarten
+<a id="eu-bef-240"></a>
+### EU-BEF-240 — Nationale Erstreckungsoption für die Beschäftigungsvermutung in drei Verfahrensarten
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`)
 - **Normstelle:** Art. 4 Abs. 1, Art. 5 Abs. 1–3 i.V.m. ErwG 28, 32 RL (EU) 2024/2831
@@ -4170,8 +4291,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-234"></a>
-### EU-BEF-234 — Beschäftigungsvermutung für laufende Altverträge ab 2. Dezember 2026
+<a id="eu-bef-241"></a>
+### EU-BEF-241 — Beschäftigungsvermutung für laufende Altverträge ab 2. Dezember 2026
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`)
 - **Normstelle:** Art. 4 Abs. 1–2, Art. 5 Abs. 1–2 und 6 i.V.m. ErwG 28, 33 RL (EU) 2024/2831
@@ -4186,8 +4307,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-235"></a>
-### EU-BEF-235 — Sprachfassungsabhängige Reichweite der Sanktion bei Statusentscheidungen
+<a id="eu-bef-242"></a>
+### EU-BEF-242 — Sprachfassungsabhängige Reichweite der Sanktion bei Statusentscheidungen
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`)
 - **Normstelle:** Art. 5 Abs. 3 UAbs. 1 und Art. 24 Abs. 5–6 i.V.m. ErwG 36 RL (EU) 2024/2831
@@ -4202,8 +4323,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-236"></a>
-### EU-BEF-236 — Schutz der Aufsichtspersonen mit schwächerem deutschem Wortlaut
+<a id="eu-bef-243"></a>
+### EU-BEF-243 — Schutz der Aufsichtspersonen mit schwächerem deutschem Wortlaut
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`)
 - **Normstelle:** Art. 10 Abs. 2 Satz 3 i.V.m. ErwG 47 RL (EU) 2024/2831
@@ -4218,8 +4339,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-237"></a>
-### EU-BEF-237 — Berichtigungsfrist kann vor der fristgerechten Überprüfungsantwort ablaufen
+<a id="eu-bef-244"></a>
+### EU-BEF-244 — Berichtigungsfrist kann vor der fristgerechten Überprüfungsantwort ablaufen
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`)
 - **Normstelle:** Art. 11 Abs. 1, Abs. 2 Satz 2 und Abs. 3 Sätze 1–3 i.V.m. ErwG 49 RL (EU) 2024/2831
@@ -4234,8 +4355,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-238"></a>
-### EU-BEF-238 — Unterschiedliche Bußgeldobergrenzen bei der Datenschutz-Folgenabschätzung
+<a id="eu-bef-245"></a>
+### EU-BEF-245 — Unterschiedliche Bußgeldobergrenzen bei der Datenschutz-Folgenabschätzung
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`), DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 8 und Art. 24 Abs. 1 UAbs. 1–2 i.V.m. ErwG 64–65 RL (EU) 2024/2831, Art. 35 sowie Art. 83 Abs. 1–5 DSGVO
@@ -4250,8 +4371,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-239"></a>
-### EU-BEF-239 — Biometrische Emotionsinferenz zu Sicherheitszwecken unter dem Plattformverbot
+<a id="eu-bef-246"></a>
+### EU-BEF-246 — Biometrische Emotionsinferenz zu Sicherheitszwecken unter dem Plattformverbot
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`)
 - **Normstelle:** Art. 7 Abs. 1 Buchst. a, Abs. 2–3 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 2 Abs. 7 und 11, Art. 3 Nr. 39, Art. 5 Abs. 1 Buchst. f und ErwG 18 VO (EU) 2024/1689
@@ -4266,8 +4387,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-240"></a>
-### EU-BEF-240 — Ein Jahr zwischen Plattformregeln und Anhang-III-Hochrisikoanforderungen im Neufall
+<a id="eu-bef-247"></a>
+### EU-BEF-247 — Ein Jahr zwischen Plattformregeln und Anhang-III-Hochrisikoanforderungen im Neufall
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`), KI-VO (`02024R1689-20260727`)
 - **Normstelle:** Art. 7–11 und Art. 29 Abs. 1 RL (EU) 2024/2831, Art. 6 Abs. 2 und 3, Art. 111 Abs. 2, Art. 113 UAbs. 3 Buchst. a und c Ziff. i sowie Anhang III Nr. 4 Buchst. b KI-VO
@@ -4282,8 +4403,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-241"></a>
-### EU-BEF-241 — Zwei Ausnahmen von internen Überprüfungsverfahren bei kleinen Plattformen
+<a id="eu-bef-248"></a>
+### EU-BEF-248 — Zwei Ausnahmen von internen Überprüfungsverfahren bei kleinen Plattformen
 
 - **Rechtsakt / CELEX:** Plattformarbeit-RL (`32024L2831`), P2B-VO (`32019R1150`), DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 10 Abs. 5, Art. 11 Abs. 5, Art. 18–19 und ErwG 49, 54 RL (EU) 2024/2831, Art. 2 Nr. 1, Art. 4, Art. 11 Abs. 1 und 5 und Art. 12 Abs. 7 VO (EU) 2019/1150 sowie Art. 22 DSGVO
@@ -4298,8 +4419,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-242"></a>
-### EU-BEF-242 — Asymmetrie bei gemischter Nutzung: reine Berufsnutzung schließt Sachen (Buchst. b) vs. jegliche Berufsnutzung Daten (Buchst. c) aus
+<a id="eu-bef-249"></a>
+### EU-BEF-249 — Asymmetrie bei gemischter Nutzung: reine Berufsnutzung schließt Sachen (Buchst. b) vs. jegliche Berufsnutzung Daten (Buchst. c) aus
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`)
 - **Normstelle:** Art. 6 Abs. 1 Buchst. b vs. Buchst. c
@@ -4314,8 +4435,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-243"></a>
-### EU-BEF-243 — Entwicklungsrisiko-Einwand und mitgliedstaatliche Abweichungsmöglichkeit nach Art. 18 erzeugen Rechtsfragmentierung
+<a id="eu-bef-250"></a>
+### EU-BEF-250 — Entwicklungsrisiko-Einwand und mitgliedstaatliche Abweichungsmöglichkeit nach Art. 18 erzeugen Rechtsfragmentierung
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`)
 - **Normstelle:** Art. 11 Abs. 1 Buchst. e und Abs. 2 i.V.m. Art. 18
@@ -4330,8 +4451,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-244"></a>
-### EU-BEF-244 — Latenz-Ausschlussfrist (10 vs. 25 Jahre): Wortlautlesart vs. teleologische ErwG-57-Lesart bei späten Symptomen
+<a id="eu-bef-251"></a>
+### EU-BEF-251 — Latenz-Ausschlussfrist (10 vs. 25 Jahre): Wortlautlesart vs. teleologische ErwG-57-Lesart bei späten Symptomen
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`)
 - **Normstelle:** Art. 17 Abs. 2
@@ -4346,8 +4467,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-245"></a>
-### EU-BEF-245 — Drittlands-Direktversand lässt Geschädigte ohne in der Union ansässigen Haftungsschuldner
+<a id="eu-bef-252"></a>
+### EU-BEF-252 — Drittlands-Direktversand lässt Geschädigte ohne in der Union ansässigen Haftungsschuldner
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`)
 - **Normstelle:** Art. 8 Abs. 1–4 ProdHaftRL i.V.m. Art. 16 Abs. 1 GPSR
@@ -4362,8 +4483,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-246"></a>
-### EU-BEF-246 — Stichtagsklippe für Altprodukte vor dem 9. 12. 2026: nicht-wesentliche Updates lassen Altregime (inkl. 500-ECU-Selbstbehalt) bis Ende 2036 fortgelten
+<a id="eu-bef-253"></a>
+### EU-BEF-253 — Stichtagsklippe für Altprodukte vor dem 9. 12. 2026: nicht-wesentliche Updates lassen Altregime (inkl. 500-ECU-Selbstbehalt) bis Ende 2036 fortgelten
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`, `32024L2853`) & RL 85/374/EWG (`31985L0374`)
 - **Normstelle:** RL 2024/2853 Art. 2 Abs. 1 und Art. 21; RL 85/374/EWG Art. 11
@@ -4377,8 +4498,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-247"></a>
-### EU-BEF-247 — Auslassung von Kapitel XI (Sanktionen Art. 44) in Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR
+<a id="eu-bef-254"></a>
+### EU-BEF-254 — Auslassung von Kapitel XI (Sanktionen Art. 44) in Art. 2 Abs. 1 UAbs. 3 Buchst. b GPSR
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`)
 - **Normstelle:** Art. 2 Abs. 1 UAbs. 3 Buchst. b i.V.m. Art. 19–22, 35–39, 43–52
@@ -4393,8 +4514,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-248"></a>
-### EU-BEF-248 — Art. 11 CRA reaktiviert GPSR-Kapitel für CRA-Produkte, übersieht aber Kapitel IIa (Notfallverfahren Art. 8a–8c)
+<a id="eu-bef-255"></a>
+### EU-BEF-255 — Art. 11 CRA reaktiviert GPSR-Kapitel für CRA-Produkte, übersieht aber Kapitel IIa (Notfallverfahren Art. 8a–8c)
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Cyber Resilience Act (`02024R2847-20241120`)
 - **Normstelle:** Art. 11 CRA i.V.m. Art. 2 Abs. 1 UAbs. 3 Buchst. b und Art. 8a–8c GPSR
@@ -4409,8 +4530,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-249"></a>
-### EU-BEF-249 — Keine KMU-Ausnahme in Art. 22 GPSR trotz Anknüpfung an DSA Art. 23, 30 und 31
+<a id="eu-bef-256"></a>
+### EU-BEF-256 — Keine KMU-Ausnahme in Art. 22 GPSR trotz Anknüpfung an DSA Art. 23, 30 und 31
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & DSA (`32022R2065`)
 - **Normstelle:** Art. 22 Abs. 7, 9, 10 Buchst. b, 11 GPSR i.V.m. Art. 19, 23, 29–31 DSA
@@ -4425,8 +4546,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-250"></a>
-### EU-BEF-250 — Syntaktische Verschiebung in Art. 13 Abs. 2 DE („Auswirkung auf die Sicherheit“) zwischen Teil- und Gesamtprodukthaftung
+<a id="eu-bef-257"></a>
+### EU-BEF-257 — Syntaktische Verschiebung in Art. 13 Abs. 2 DE („Auswirkung auf die Sicherheit“) zwischen Teil- und Gesamtprodukthaftung
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`)
 - **Normstelle:** Art. 13 Abs. 2–3, ErwG 35
@@ -4441,8 +4562,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-251"></a>
-### EU-BEF-251 — Sofortige Rückruferstattung ohne Gewährleistungshierarchie (Art. 37 GPSR vs. RL 2019/771) und ErwG-90-Doppelabhilfesperre
+<a id="eu-bef-258"></a>
+### EU-BEF-258 — Sofortige Rückruferstattung ohne Gewährleistungshierarchie (Art. 37 GPSR vs. RL 2019/771) und ErwG-90-Doppelabhilfesperre
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`) & Warenkauf-RL (`02019L0771-20260731`)
 - **Normstelle:** Art. 37 Abs. 1–2, ErwG 88, 90 GPSR i.V.m. Art. 10, 13 RL (EU) 2019/771
@@ -4457,8 +4578,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-252"></a>
-### EU-BEF-252 — One-Leg-Ausnahmen in Art. 2 Abs. 4 kappen Erstattungsrecht (Art. 76–77) und Ausführungshaftung (Art. 89) für den Unionsbestandteil
+<a id="eu-bef-259"></a>
+### EU-BEF-259 — One-Leg-Ausnahmen in Art. 2 Abs. 4 kappen Erstattungsrecht (Art. 76–77) und Ausführungshaftung (Art. 89) für den Unionsbestandteil
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 2 Abs. 4 i.V.m. Art. 76–77 und Art. 89
@@ -4473,8 +4594,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-253"></a>
-### EU-BEF-253 — Vollständige Zahler-Haftungsfreiheit bei fehlender SCA trotz Vorsatz/grober Fahrlässigkeit (Art. 74 Abs. 2) & strikte Soforterstattung (Art. 73 Abs. 1)
+<a id="eu-bef-260"></a>
+### EU-BEF-260 — Vollständige Zahler-Haftungsfreiheit bei fehlender SCA trotz Vorsatz/grober Fahrlässigkeit (Art. 74 Abs. 2) & strikte Soforterstattung (Art. 73 Abs. 1)
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 73 Abs. 1 i.V.m. Art. 74 Abs. 1–2
@@ -4489,8 +4610,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-254"></a>
-### EU-BEF-254 — Post-DORA-Kundenbenachrichtigungsasymmetrie ab 17. 1. 2025 (potenzielle Auswirkung in PSD2 vs. tatsächliche Auswirkung in DORA Art. 19 Abs. 3)
+<a id="eu-bef-261"></a>
+### EU-BEF-261 — Post-DORA-Kundenbenachrichtigungsasymmetrie ab 17. 1. 2025 (potenzielle Auswirkung in PSD2 vs. tatsächliche Auswirkung in DORA Art. 19 Abs. 3)
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`) & DORA (`02022R2554-20221227`)
 - **Normstelle:** Art. 96 Abs. 1 UAbs. 2 und Abs. 7 PSD2 i.V.m. Art. 19 Abs. 3 UAbs. 1 DORA
@@ -4505,8 +4626,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-255"></a>
-### EU-BEF-255 — Auslegungskonflikt zwischen „ausdrücklicher Zustimmung“ nach Art. 94 Abs. 2 PSD2 und DSGVO-Vertrags-/Einwilligungsbegriff (EDSA-Leitlinien 06/2020)
+<a id="eu-bef-262"></a>
+### EU-BEF-262 — Auslegungskonflikt zwischen „ausdrücklicher Zustimmung“ nach Art. 94 Abs. 2 PSD2 und DSGVO-Vertrags-/Einwilligungsbegriff (EDSA-Leitlinien 06/2020)
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 94 Abs. 1–2 PSD2 i.V.m. Art. 6 Abs. 1 Buchst. a–b und Art. 7 DSGVO
@@ -4521,8 +4642,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-256"></a>
-### EU-BEF-256 — Handelsagentenausnahme in Art. 3 Buchst. b („nur im Namen“ einer Seite) vs. ErwG 11 Satz 6 (zweiseitige Plattform ohne Geldverfügung)
+<a id="eu-bef-263"></a>
+### EU-BEF-263 — Handelsagentenausnahme in Art. 3 Buchst. b („nur im Namen“ einer Seite) vs. ErwG 11 Satz 6 (zweiseitige Plattform ohne Geldverfügung)
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`, `32015L2366`)
 - **Normstelle:** Art. 3 Buchst. b i.V.m. ErwG 11
@@ -4537,8 +4658,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-257"></a>
-### EU-BEF-257 — Ökodesign-gebundener 10-Kategorien-Katalog in Anhang II klammert übrige Alltagswaren aus
+<a id="eu-bef-264"></a>
+### EU-BEF-264 — Ökodesign-gebundener 10-Kategorien-Katalog in Anhang II klammert übrige Alltagswaren aus
 
 - **Rechtsakt / CELEX:** Richtlinie zur Förderung der Reparatur von Waren (EU) 2024/1799 (`32024L1799`)
 - **Normstelle:** Art. 1 Abs. 3 i.V.m. Art. 3, Art. 5 Abs. 1, 9, Art. 6 und Anhang II
@@ -4552,8 +4673,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-258"></a>
-### EU-BEF-258 — Opt-in-Ausgestaltung des Europäischen Reparaturformulars macht Kostenfreiheit und 30-Tage-Bindung freiwillig
+<a id="eu-bef-265"></a>
+### EU-BEF-265 — Opt-in-Ausgestaltung des Europäischen Reparaturformulars macht Kostenfreiheit und 30-Tage-Bindung freiwillig
 
 - **Rechtsakt / CELEX:** Richtlinie zur Förderung der Reparatur von Waren (EU) 2024/1799 (`32024L1799`)
 - **Normstelle:** Art. 4 Abs. 1, 2, 3 und 5
@@ -4567,8 +4688,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-259"></a>
-### EU-BEF-259 — Nicht-terrestrische Netze und Drittstaaten: kein RLAH, keine Mehrwertdienste-Warnung und keine Info-Nummer — nur Basis-Preisinformation und Kostenairbag
+<a id="eu-bef-266"></a>
+### EU-BEF-266 — Nicht-terrestrische Netze und Drittstaaten: kein RLAH, keine Mehrwertdienste-Warnung und keine Info-Nummer — nur Basis-Preisinformation und Kostenairbag
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. d i.V.m. Art. 13 Abs. 1 UAbs. 3, 4 und 7 sowie Art. 14 Abs. 8 UAbs. 1
@@ -4582,8 +4703,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-260"></a>
-### EU-BEF-260 — MMS-Einheitsdeckel verweist auf ein Endkunden-Roaminghöchstentgelt, das die Neufassung gestrichen hat
+<a id="eu-bef-267"></a>
+### EU-BEF-267 — MMS-Einheitsdeckel verweist auf ein Endkunden-Roaminghöchstentgelt, das die Neufassung gestrichen hat
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 8 Abs. 1 UAbs. 4 Satz 4–5 i.V.m. Art. 2 Abs. 2 Buchst. j und ErwG 32
@@ -4598,8 +4719,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-261"></a>
-### EU-BEF-261 — SMS-Vorleistungsdurchschnitt: DE rechnet unentgeltliche ankommende SMS in den Nenner ein, EN/FR/ES nur abgehende und übermittelte SMS
+<a id="eu-bef-268"></a>
+### EU-BEF-268 — SMS-Vorleistungsdurchschnitt: DE rechnet unentgeltliche ankommende SMS in den Nenner ein, EN/FR/ES nur abgehende und übermittelte SMS
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 10 Abs. 3 i.V.m. Abs. 1 und 4
@@ -4614,8 +4735,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-262"></a>
-### EU-BEF-262 — Daten-Vorleistungsdeckel pro Gigabyte, Durchschnitt pro Megabyte und offenes Dezimal- vs. Binärverständnis des Gigabyte (Spreizung ≈ 7,37 %)
+<a id="eu-bef-269"></a>
+### EU-BEF-269 — Daten-Vorleistungsdeckel pro Gigabyte, Durchschnitt pro Megabyte und offenes Dezimal- vs. Binärverständnis des Gigabyte (Spreizung ≈ 7,37 %)
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 11 Abs. 1 und 3
@@ -4630,8 +4751,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-263"></a>
-### EU-BEF-263 — Zusätzliche 100-EUR-Meldung und erneute Abschaltung nur bei Standardobergrenze — nicht bei selbst gewählter höherer oder niedrigerer Obergrenze
+<a id="eu-bef-270"></a>
+### EU-BEF-270 — Zusätzliche 100-EUR-Meldung und erneute Abschaltung nur bei Standardobergrenze — nicht bei selbst gewählter höherer oder niedrigerer Obergrenze
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 14 Abs. 4 UAbs. 7 Satz 2 i.V.m. UAbs. 4–5
@@ -4646,8 +4767,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-264"></a>
-### EU-BEF-264 — Fortsetzungs- und Kostenhinweis: DE »In dieser Meldung« (nur 100-EUR-Meldung) vs. EN/FR Plural (Obergrenzen- und 100-EUR-Meldung)
+<a id="eu-bef-271"></a>
+### EU-BEF-271 — Fortsetzungs- und Kostenhinweis: DE »In dieser Meldung« (nur 100-EUR-Meldung) vs. EN/FR Plural (Obergrenzen- und 100-EUR-Meldung)
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 14 Abs. 4 UAbs. 7 Satz 3–4 i.V.m. ErwG 50
@@ -4662,24 +4783,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-265"></a>
-### EU-BEF-265 — Unbestimmtes Drittstaatselement schaltet Binnenfall- und Unionsrechts-Schranken ab (samt Dänemark-Gegensatz zu Rom II)
+<a id="eu-bef-272"></a>
+### EU-BEF-272 — Unbestimmtes Drittstaatselement schaltet Binnenfall- und Unionsrechts-Schranken ab (samt Dänemark-Gegensatz zu Rom II)
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 3 Abs. 3–4
 - **Fassung / Stand:** Konsolidierte Fassung vom 24. 7. 2008 inkl. Berichtigung ABl. L 309/87 (`02008R0593-20080724`), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/RomI/GeltungUndRechtswahl.lean` (`theorem art3_3_4_schranken_und_drittstaatselement`, `theorem art3_3_4_kein_schutz_bei_drittstaatselement`, `theorem art3_4_daenemark_unionsfall_schweizer_recht`)
-- **Externe Belege:** EuGH, Urteil vom 9. 11. 2000, *Ingmar GB Ltd*, Rs. C-381/98, ECLI:EU:C:2000:605, und Urteil vom 17. 10. 2013, *Unamar*, Rs. C-184/12, ECLI:EU:C:2013:663 (Durchsetzung zwingenden Unionsrechts und mitgliedstaatlicher Eingriffsnormen trotz Drittstaatsrechtswahl); vgl. zum Dänemark-Gegensatz unter Art. 14 Abs. 3 Rom-II-VO auch [`EU-BEF-272`](#eu-bef-272).
-- **Sachverhalt & Auslösefall (AK-3):** Sowohl die nationale Binnenfall-Schranke des Art. 3 Abs. 3 („Sind alle anderen Elemente des Sachverhalts zum Zeitpunkt der Rechtswahl in einem anderen als demjenigen Staat belegen“) als auch die Unionsrechts-Schranke des Art. 3 Abs. 4 („in einem oder mehreren Mitgliedstaaten“) greifen nicht mehr, sobald auch nur ein einziges wesentliches oder unwesentliches Sachverhaltselement in einem weiteren bzw. in einem Drittstaat belegen ist (`art3_3_4_kein_schutz_bei_drittstaatselement`). Der Verordnungstext enthält keinen gesetzlichen Maßstab dafür, ab welcher wirtschaftlichen oder tatsächlichen Erheblichkeit ein Drittstaatselement beachtlich wird. Zugleich tritt im Unionsrechtsfall (Art. 3 Abs. 4) die Systemabweichung zur Rom-II-VO hervor: Nach Art. 1 Abs. 4 Satz 2 Rom-I-VO gilt: „In Artikel 3 Absatz 4 und Artikel 7 bezeichnet der Begriff jedoch alle Mitgliedstaaten.“ Damit löst ein rein deutsch-dänischer Vertrag mit Wahl Schweizer Rechts Art. 3 Abs. 4 Rom I aus (`art3_4_daenemark_unionsfall_schweizer_recht`), während derselbe Sachverhalt im Deliktsrecht unter Art. 14 Abs. 3 Rom II mangels Parallelklausel wörtlich unberührt bleibt ([`EU-BEF-272`](#eu-bef-272)).
+- **Externe Belege:** EuGH, Urteil vom 9. 11. 2000, *Ingmar GB Ltd*, Rs. C-381/98, ECLI:EU:C:2000:605, und Urteil vom 17. 10. 2013, *Unamar*, Rs. C-184/12, ECLI:EU:C:2013:663 (Durchsetzung zwingenden Unionsrechts und mitgliedstaatlicher Eingriffsnormen trotz Drittstaatsrechtswahl); vgl. zum Dänemark-Gegensatz unter Art. 14 Abs. 3 Rom-II-VO auch [`EU-BEF-279`](#eu-bef-279).
+- **Sachverhalt & Auslösefall (AK-3):** Sowohl die nationale Binnenfall-Schranke des Art. 3 Abs. 3 („Sind alle anderen Elemente des Sachverhalts zum Zeitpunkt der Rechtswahl in einem anderen als demjenigen Staat belegen“) als auch die Unionsrechts-Schranke des Art. 3 Abs. 4 („in einem oder mehreren Mitgliedstaaten“) greifen nicht mehr, sobald auch nur ein einziges wesentliches oder unwesentliches Sachverhaltselement in einem weiteren bzw. in einem Drittstaat belegen ist (`art3_3_4_kein_schutz_bei_drittstaatselement`). Der Verordnungstext enthält keinen gesetzlichen Maßstab dafür, ab welcher wirtschaftlichen oder tatsächlichen Erheblichkeit ein Drittstaatselement beachtlich wird. Zugleich tritt im Unionsrechtsfall (Art. 3 Abs. 4) die Systemabweichung zur Rom-II-VO hervor: Nach Art. 1 Abs. 4 Satz 2 Rom-I-VO gilt: „In Artikel 3 Absatz 4 und Artikel 7 bezeichnet der Begriff jedoch alle Mitgliedstaaten.“ Damit löst ein rein deutsch-dänischer Vertrag mit Wahl Schweizer Rechts Art. 3 Abs. 4 Rom I aus (`art3_4_daenemark_unionsfall_schweizer_recht`), während derselbe Sachverhalt im Deliktsrecht unter Art. 14 Abs. 3 Rom II mangels Parallelklausel wörtlich unberührt bleibt ([`EU-BEF-279`](#eu-bef-279)).
 - **Wirkung & Begründung (AK-2):** Ursache ist ein unbestimmter Tatbestandsbegriff („alle anderen Elemente“) im Zusammenspiel mit der besonderen Dänemark-Systematik (`U`). Die Wirkung ist `W2`, weil der Gesetzgeber bewusst eine einheitliche Schwelle gewählt hat (ErwG 15) und Schutzlücken durch Sonderanknüpfungen, Eingriffsnormen und EuGH-Rechtsprechung begrenzt werden.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Gestaltung zur Abgrenzung von Inlands-/Unionsfällen zu echten Drittstaatsfällen, flankiert durch vier wesentliche Gegenregeln: (1) Nach ErwG 15 reicht die bloße Wahl eines fremden Gerichtsstands allein ausdrücklich **nicht**, um die übrigen Elemente des Sachverhalts als auslandsbezogen erscheinen zu lassen; (2) die Schutzvorschriften für Verbraucherverträge (Art. 6) und Individualarbeitsverträge (Art. 8) sichern unabhängig von der Alle-Elemente-Voraussetzung den Günstigkeitsvergleich; (3) über Art. 9 Abs. 2 bleiben Eingriffsnormen des Forums (einschließlich zwingender Unionsnormen im Sinne von EuGH *Ingmar* und *Unamar*) durchsetzbar; (4) die ausdrückliche Einschließung Dänemarks in Art. 1 Abs. 4 Satz 2 schließt im Vertragsrecht das Rom-II-Dänemark-Gefälle gezielt aus.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Im Lean-Modell wird das Kriterium über `binnenfallSchrankeArt3Abs3` und `unionsfallSchrankeArt3Abs4` direkt an `sachverhaltsStaaten` mit `istMitgliedstaatAlle` abgebildet; die Frage, wann ein bloß vorgeschobenes Drittstaatselement rechtsmissbräuchlich bleibt, liegt in der Einzelfallwürdigung außerhalb des statischen Modells.
 
 ---
 
-<a id="eu-bef-266"></a>
-### EU-BEF-266 — Schutzgefälle zwischen Einzelbeförderung (kein Günstigkeitsvergleich, Befördererrecht wählbar) und Pauschalreise
+<a id="eu-bef-273"></a>
+### EU-BEF-273 — Schutzgefälle zwischen Einzelbeförderung (kein Günstigkeitsvergleich, Befördererrecht wählbar) und Pauschalreise
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 5 Abs. 2 UAbs. 2 i.V.m. Art. 6 Abs. 4 Buchst. b
@@ -4687,15 +4808,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `L` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/RomI/SchutzvertraegeUndEingriff.lean` (`theorem art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`), `EuLawLean/RomI/ObjektiveAnknuepfung.lean` (`theorem art5_2_befoerdererrecht_stets_waehlbar`, `theorem art5_2_personenbefoerderung_beispiele`)
 - **Externe Belege:** Übereinkommen von Montreal vom 28. 5. 1999 zur Vereinheitlichung bestimmter Vorschriften über die Beförderung im internationalen Luftverkehr, Art. 25; EU-Fahrgastrechte-Verordnungen VO (EG) Nr. 261/2004, VO (EU) Nr. 1177/2010, VO (EU) Nr. 181/2011 und VO (EU) 2021/782.
-- **Sachverhalt & Auslösefall (AK-3):** Bucht ein Verbraucher eine Pauschalreise (RL 90/314/EWG bzw. RL (EU) 2015/2302, vgl. [`EU-BEF-390`](#eu-bef-390)), genießt er bei ausgerichteter Tätigkeit vollen kollisionsrechtlichen Verbraucherschutz nach Art. 6 Abs. 1–2 einschließlich Günstigkeitsvergleich zugunsten des zwingenden Rechts seines Wohnsitzstaats. Bucht er hingegen eine einzelne grenzüberschreitende Personenbeförderung (z. B. Flug oder Bahn-Einzelfahrkarte), schließt Art. 6 Abs. 4 Buchst. b Art. 6 Abs. 1–2 vollständig aus; nach Art. 5 Abs. 2 UAbs. 2 Buchst. b darf der Beförderer stets die Rechtswahl seines eigenen gewöhnlichen Aufenthaltsstaats vereinbaren, ohne dass zugunsten des Fahrgasts ein Günstigkeitsvergleich nach Art. 6 Abs. 2 stattfindet (`art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`, `art5_2_befoerdererrecht_stets_waehlbar`).
+- **Sachverhalt & Auslösefall (AK-3):** Bucht ein Verbraucher eine Pauschalreise (RL 90/314/EWG bzw. RL (EU) 2015/2302, vgl. [`EU-BEF-399`](#eu-bef-399)), genießt er bei ausgerichteter Tätigkeit vollen kollisionsrechtlichen Verbraucherschutz nach Art. 6 Abs. 1–2 einschließlich Günstigkeitsvergleich zugunsten des zwingenden Rechts seines Wohnsitzstaats. Bucht er hingegen eine einzelne grenzüberschreitende Personenbeförderung (z. B. Flug oder Bahn-Einzelfahrkarte), schließt Art. 6 Abs. 4 Buchst. b Art. 6 Abs. 1–2 vollständig aus; nach Art. 5 Abs. 2 UAbs. 2 Buchst. b darf der Beförderer stets die Rechtswahl seines eigenen gewöhnlichen Aufenthaltsstaats vereinbaren, ohne dass zugunsten des Fahrgasts ein Günstigkeitsvergleich nach Art. 6 Abs. 2 stattfindet (`art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle`, `art5_2_befoerdererrecht_stets_waehlbar`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine gezielte Ausklammerung aus dem Verbraucherstatut (`L`). Die Wirkung ist `W2`, weil der Gesetzgeber Beförderungsverträge ausweislich ErwG 32 bewusst dem abgeschlossenen Katalog des Art. 5 Abs. 2 unterstellt hat und sektorspezifisches EU- und Konventionsrecht einen materiellen Basisschutz sichert.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Differenzierung des Verordnungsgebers (ErwG 32). Wichtige Gegenregeln: (1) Der Katalog wählbarer Rechtsordnungen in Art. 5 Abs. 2 UAbs. 2 Buchst. a–e ist abschließend, sodass die Wahl eines völlig unbeteiligten Drittstaatsrechts unwirksam ist; (2) die EU-Fahrgastrechte-Verordnungen (Flug, Bahn, Bus, Schiff) sowie zwingende internationale Haftungsübereinkommen (etwa Montrealer Übereinkommen für den Luftverkehr) beanspruchen als unmittelbar geltendes Unionsrecht bzw. völkerrechtlicher Vorrang (Art. 25 Rom I) Geltung unabhängig vom Vertragsstatut; (3) im Übrigen greifen Art. 3 Abs. 3–4 (z. B. zwingendes AGB-Recht bei reinem Binnen- oder Unionsbezug) sowie Art. 9.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Theorem `art5_2_vs_art6_4_b_pauschalreise_schutzgefaelle` beweist am identischen Verbraucher-Sachverhalt exakt die Aufspaltung zwischen `.einzelbefoerderung` (Verweis auf Art. 5) und `.pauschalreise` (Schutz über Art. 6 Abs. 1–2).
 
 ---
 
-<a id="eu-bef-267"></a>
-### EU-BEF-267 — Spannung zwischen Drittstaats-Massenrisiko-Ausschluss in Art. 7 Abs. 1 und ErwG 32 (Rückfall auf Art. 6)
+<a id="eu-bef-274"></a>
+### EU-BEF-274 — Spannung zwischen Drittstaats-Massenrisiko-Ausschluss in Art. 7 Abs. 1 und ErwG 32 (Rückfall auf Art. 6)
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 7 Abs. 1 i.V.m. ErwG 32
@@ -4710,8 +4831,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-268"></a>
-### EU-BEF-268 — Kohärenzbruch bei reinen Auslandsdienstleistungen zwischen Art. 6 Abs. 4 Buchst. a und Brüssel Ia Art. 17–18
+<a id="eu-bef-275"></a>
+### EU-BEF-275 — Kohärenzbruch bei reinen Auslandsdienstleistungen zwischen Art. 6 Abs. 4 Buchst. a und Brüssel Ia Art. 17–18
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`), Brüssel-Ia-VO (`02012R1215-20150226`) & Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Rom I Art. 6 Abs. 4 Buchst. a; Brüssel Ia Art. 17 Abs. 1 Buchst. c, Art. 18 Abs. 1; Geoblocking-VO Art. 1 Abs. 6
@@ -4726,8 +4847,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-269"></a>
-### EU-BEF-269 — Asymmetrie bei drittstaatlichen Eingriffsnormen zwischen Vertragsrecht (Art. 9 Abs. 3 Rom I) und Deliktsrecht (Art. 16 Rom II)
+<a id="eu-bef-276"></a>
+### EU-BEF-276 — Asymmetrie bei drittstaatlichen Eingriffsnormen zwischen Vertragsrecht (Art. 9 Abs. 3 Rom I) und Deliktsrecht (Art. 16 Rom II)
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`) & Rom-II-VO (`32007R0864`)
 - **Normstelle:** Rom I Art. 9 Abs. 3 vs. Rom II Art. 16
@@ -4742,8 +4863,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-270"></a>
-### EU-BEF-270 — Dreifach negative Produkthaftungskaskade lässt Auffangstatut im Wortlaut offen
+<a id="eu-bef-277"></a>
+### EU-BEF-277 — Dreifach negative Produkthaftungskaskade lässt Auffangstatut im Wortlaut offen
 
 - **Rechtsakt / CELEX:** Rom-II-VO (`32007R0864`)
 - **Normstelle:** Art. 5 Abs. 1
@@ -4758,8 +4879,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-271"></a>
-### EU-BEF-271 — Pauschale Rechtswahlsperre des Art. 6 Abs. 4 kollidiert bei bilateralem unlauterem Wettbewerb mit Art. 6 Abs. 2
+<a id="eu-bef-278"></a>
+### EU-BEF-278 — Pauschale Rechtswahlsperre des Art. 6 Abs. 4 kollidiert bei bilateralem unlauterem Wettbewerb mit Art. 6 Abs. 2
 
 - **Rechtsakt / CELEX:** Rom-II-VO (`32007R0864`)
 - **Normstelle:** Art. 6 Abs. 4 i.V.m. Art. 6 Abs. 2
@@ -4773,8 +4894,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-272"></a>
-### EU-BEF-272 — Dänemark-Spaltung in der Unionsrechts-Schranke des Art. 14 Abs. 3 mangels Sonderklausel in Art. 1 Abs. 4
+<a id="eu-bef-279"></a>
+### EU-BEF-279 — Dänemark-Spaltung in der Unionsrechts-Schranke des Art. 14 Abs. 3 mangels Sonderklausel in Art. 1 Abs. 4
 
 - **Rechtsakt / CELEX:** Rom-II-VO (`32007R0864`)
 - **Normstelle:** Art. 14 Abs. 3 i.V.m. Art. 1 Abs. 4
@@ -4788,8 +4909,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-273"></a>
-### EU-BEF-273 — Wortlautkonflikt zwischen Inkrafttreten (Art. 31) und Geltungsbeginn (Art. 32) erst durch EuGH-Homawoo aufgelöst
+<a id="eu-bef-280"></a>
+### EU-BEF-280 — Wortlautkonflikt zwischen Inkrafttreten (Art. 31) und Geltungsbeginn (Art. 32) erst durch EuGH-Homawoo aufgelöst
 
 - **Rechtsakt / CELEX:** Rom-II-VO (`32007R0864`)
 - **Normstelle:** Art. 31 i.V.m. Art. 32
@@ -4804,8 +4925,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-274"></a>
-### EU-BEF-274 — Persönlichkeitsrechte und Verleumdung bleiben seit 2007 trotz Prüfauftrag vollständig vom Kollisionsrecht ausgeschlossen
+<a id="eu-bef-281"></a>
+### EU-BEF-281 — Persönlichkeitsrechte und Verleumdung bleiben seit 2007 trotz Prüfauftrag vollständig vom Kollisionsrecht ausgeschlossen
 
 - **Rechtsakt / CELEX:** Rom-II-VO (`32007R0864`) & Brüssel-Ia-VO (`02012R1215-20150226`)
 - **Normstelle:** Rom II Art. 1 Abs. 2 Buchst. g, Art. 30 Abs. 2; Brüssel Ia Art. 7 Nr. 2
@@ -4820,8 +4941,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-275"></a>
-### EU-BEF-275 — Offene Einordnung von Freizeitfahrten mit 1–2 Übernachtungen an Bord
+<a id="eu-bef-282"></a>
+### EU-BEF-282 — Offene Einordnung von Freizeitfahrten mit 1–2 Übernachtungen an Bord
 
 - **Rechtsakt / CELEX:** See- und Binnenschiffs-Fahrgastrechte-VO (EU) Nr. 1177/2010 (`32010R1177`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. c i.V.m. Art. 3 Buchst. f und t
@@ -4835,8 +4956,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-276"></a>
-### EU-BEF-276 — Syntaktische Mehrdeutigkeit der 36-Fahrgast-Grenze bei Schiffen ohne Maschinenantrieb
+<a id="eu-bef-283"></a>
+### EU-BEF-283 — Syntaktische Mehrdeutigkeit der 36-Fahrgast-Grenze bei Schiffen ohne Maschinenantrieb
 
 - **Rechtsakt / CELEX:** See- und Binnenschiffs-Fahrgastrechte-VO (EU) Nr. 1177/2010 (`32010R1177`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. d
@@ -4850,8 +4971,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-277"></a>
-### EU-BEF-277 — Hafen-ohne-Terminal-Ausschluss bei Hilfeleistung und fehlender EU-Mindestsatz für Zeitfahrkarten
+<a id="eu-bef-284"></a>
+### EU-BEF-284 — Hafen-ohne-Terminal-Ausschluss bei Hilfeleistung und fehlender EU-Mindestsatz für Zeitfahrkarten
 
 - **Rechtsakt / CELEX:** See- und Binnenschiffs-Fahrgastrechte-VO (EU) Nr. 1177/2010 (`32010R1177`)
 - **Normstelle:** Art. 17 Abs. 1–2 und Art. 19 Abs. 2
@@ -4865,8 +4986,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-278"></a>
-### EU-BEF-278 — Art. 9 Abs. 2 erfasst nach dem Wortlaut nur die ausdrückliche Vorgabe des Kontomitgliedstaats, nach EuGH C-28/18 (VKI / Deutsche Bahn) auch das mittelbare Wohnsitzerfordernis
+<a id="eu-bef-285"></a>
+### EU-BEF-285 — Art. 9 Abs. 2 erfasst nach dem Wortlaut nur die ausdrückliche Vorgabe des Kontomitgliedstaats, nach EuGH C-28/18 (VKI / Deutsche Bahn) auch das mittelbare Wohnsitzerfordernis
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`)
 - **Normstelle:** Art. 9 Abs. 2
@@ -4881,8 +5002,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-279"></a>
-### EU-BEF-279 — Art. 9 Abs. 2 bei reinen B2B-Lastschriften: „gemäß Artikel 3 erreichbar“ als Pflicht- oder Tatsachenmerkmal (Art. 3 Abs. 3)
+<a id="eu-bef-286"></a>
+### EU-BEF-286 — Art. 9 Abs. 2 bei reinen B2B-Lastschriften: „gemäß Artikel 3 erreichbar“ als Pflicht- oder Tatsachenmerkmal (Art. 3 Abs. 3)
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`)
 - **Normstelle:** Art. 9 Abs. 2 i.V.m. Art. 3 Abs. 2–3
@@ -4896,8 +5017,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-280"></a>
-### EU-BEF-280 — Divergenz beim Fristbeginn der 10-Sekunden-Gutschriftspflicht des Empfänger-ZDL (DE „von dem“ vs. EN/FR „by/par“ dem Zahler-ZDL)
+<a id="eu-bef-287"></a>
+### EU-BEF-287 — Divergenz beim Fristbeginn der 10-Sekunden-Gutschriftspflicht des Empfänger-ZDL (DE „von dem“ vs. EN/FR „by/par“ dem Zahler-ZDL)
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`, `32024R0886`)
 - **Normstelle:** Art. 5a Abs. 4 Buchst. c i.V.m. Abs. 3 UAbs. 1, Abs. 4 Buchst. e und Abs. 5
@@ -4912,8 +5033,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-281"></a>
-### EU-BEF-281 — Syntaktische Mehrdeutigkeit („nicht … oder nicht …“) bei Nachhaltigkeitssiegeln in Anhang I Nr. 2a
+<a id="eu-bef-288"></a>
+### EU-BEF-288 — Syntaktische Mehrdeutigkeit („nicht … oder nicht …“) bei Nachhaltigkeitssiegeln in Anhang I Nr. 2a
 
 - **Rechtsakt / CELEX:** UGP-RL (`02005L0029-20260927`)
 - **Normstelle:** Anhang I Nr. 2a
@@ -4928,8 +5049,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-282"></a>
-### EU-BEF-282 — Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen in Anhang I Nr. 4c erfasst nur „ein Produkt“
+<a id="eu-bef-289"></a>
+### EU-BEF-289 — Per-se-Verbot kompensationsbasierter Klimaneutralitätsaussagen in Anhang I Nr. 4c erfasst nur „ein Produkt“
 
 - **Rechtsakt / CELEX:** UGP-RL (`02005L0029-20260927`)
 - **Normstelle:** Anhang I Nr. 4c i.V.m. Nr. 4a, 4b und Art. 2 Buchst. c, o
@@ -4944,8 +5065,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-283"></a>
-### EU-BEF-283 — Emissionsklausel sperrt geistiges Eigentum, Rechtspflege und Abs.-1-Gründe nicht automatisch
+<a id="eu-bef-290"></a>
+### EU-BEF-290 — Emissionsklausel sperrt geistiges Eigentum, Rechtspflege und Abs.-1-Gründe nicht automatisch
 
 - **Rechtsakt / CELEX:** Umweltinformations-RL 2003/4/EG (`32003L0004`)
 - **Normstelle:** Art. 4 Abs. 2 UAbs. 2 Satz 3 i.V.m. Art. 4 Abs. 1 und Abs. 2 Buchst. b, c und e
@@ -4959,8 +5080,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-284"></a>
-### EU-BEF-284 — Ausschluss von Strafschadenersatz steht nur in ErwG 10/42, nicht im verfügenden Text des Art. 9 Abs. 1
+<a id="eu-bef-291"></a>
+### EU-BEF-291 — Ausschluss von Strafschadenersatz steht nur in ErwG 10/42, nicht im verfügenden Text des Art. 9 Abs. 1
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 9 Abs. 1
@@ -4975,8 +5096,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-285"></a>
-### EU-BEF-285 — Keine unionsrechtliche Drittfinanzierungskontrolle nach Art. 10 bei innerstaatlichen Unterlassungsklagen
+<a id="eu-bef-292"></a>
+### EU-BEF-292 — Keine unionsrechtliche Drittfinanzierungskontrolle nach Art. 10 bei innerstaatlichen Unterlassungsklagen
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 10 Abs. 1–4
@@ -4991,8 +5112,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-286"></a>
-### EU-BEF-286 — Bindung schweigender Verbraucher im Opt-out-System an einen unfairen Vergleich bei bloß fakultativen Schutzoptionen
+<a id="eu-bef-293"></a>
+### EU-BEF-293 — Bindung schweigender Verbraucher im Opt-out-System an einen unfairen Vergleich bei bloß fakultativen Schutzoptionen
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 11 Abs. 2 und 4 i.V.m. Art. 9 Abs. 2
@@ -5007,8 +5128,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-287"></a>
-### EU-BEF-287 — Zeitliche Übergangsspaltung am 25. 6. 2023 zwischen Klageerhebung (Art. 22 Abs. 1) und Verstoßdatum (Art. 22 Abs. 3)
+<a id="eu-bef-294"></a>
+### EU-BEF-294 — Zeitliche Übergangsspaltung am 25. 6. 2023 zwischen Klageerhebung (Art. 22 Abs. 1) und Verstoßdatum (Art. 22 Abs. 3)
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 22 Abs. 1 und 3 i.V.m. Art. 16
@@ -5023,8 +5144,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-288"></a>
-### EU-BEF-288 — Kommissionsportal vor Ablauf der Frist für AS-Kontaktstellenmeldungen
+<a id="eu-bef-295"></a>
+### EU-BEF-295 — Kommissionsportal vor Ablauf der Frist für AS-Kontaktstellenmeldungen
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), ODR-Aufhebungs-VO (`32024R3228`)
 - **Normstelle:** Art. 14 Abs. 2, Art. 20 Abs. 8 UAbs. 1 und Art. 24 Abs. 4 RL 2013/11/EU n. F.; Art. 5 Abs. 1 und ErwG 40 RL (EU) 2025/2647
@@ -5039,8 +5160,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-289"></a>
-### EU-BEF-289 — Antwortpflicht außerhalb der ADR-Anhangseinträge für Verbandsklagen und CPC
+<a id="eu-bef-296"></a>
+### EU-BEF-296 — Antwortpflicht außerhalb der ADR-Anhangseinträge für Verbandsklagen und CPC
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`02013L0011-20280920`, `32025L2647`), Verbandsklagen-RL (`02020L1828-20260802`), CPC-VO (`02017R2394-20260912`)
 - **Normstelle:** Art. 5 Abs. 9 und Art. 21; Art. 4 RL (EU) 2025/2647; Anhang I Nr. (43) RL (EU) 2020/1828; Anhang Nr. 21 VO (EU) 2017/2394
@@ -5054,8 +5175,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-290"></a>
-### EU-BEF-290 — 90-Tage-Regelfrist mit konkret zu gewährender Verlängerung ohne bezifferte EU-Obergrenze
+<a id="eu-bef-297"></a>
+### EU-BEF-297 — 90-Tage-Regelfrist mit konkret zu gewährender Verlängerung ohne bezifferte EU-Obergrenze
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`)
 - **Normstelle:** Art. 8 Buchst. e und Art. 1 Satz 2 RL 2013/11/EU
@@ -5070,8 +5191,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-291"></a>
-### EU-BEF-291 — Verjährungsschutz aus Art. 12 ist an ein nicht bindendes AS-Ergebnis geknüpft
+<a id="eu-bef-298"></a>
+### EU-BEF-298 — Verjährungsschutz aus Art. 12 ist an ein nicht bindendes AS-Ergebnis geknüpft
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`)
 - **Normstelle:** Art. 12 Abs. 1–2, Art. 9 Abs. 3, Art. 10 Abs. 2 und ErwG 45 RL 2013/11/EU
@@ -5086,8 +5207,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-292"></a>
-### EU-BEF-292 — Schutz aus Art. 11 Abs. 1 Buchst. b hängt am Anwendungsbereich von Art. 6 Rom I
+<a id="eu-bef-299"></a>
+### EU-BEF-299 — Schutz aus Art. 11 Abs. 1 Buchst. b hängt am Anwendungsbereich von Art. 6 Rom I
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 11 Abs. 1 Buchst. b RL 2013/11/EU i.V.m. Art. 6 Abs. 1–2 und Abs. 4 Buchst. a–b VO (EG) Nr. 593/2008
@@ -5101,8 +5222,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-293"></a>
-### EU-BEF-293 — Datenträgerpflicht nach erfolgloser Verbraucherbeschwerde entfällt ab 20. 9. 2028
+<a id="eu-bef-300"></a>
+### EU-BEF-300 — Datenträgerpflicht nach erfolgloser Verbraucherbeschwerde entfällt ab 20. 9. 2028
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`)
 - **Normstelle:** Art. 13 Abs. 3; Art. 1 Nr. 7 Buchst. b und ErwG 29–30 RL (EU) 2025/2647
@@ -5117,8 +5238,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-294"></a>
-### EU-BEF-294 — Sektoraler AS-Zugang bei Basiskontoablehnung ohne Vertragsschluss
+<a id="eu-bef-301"></a>
+### EU-BEF-301 — Sektoraler AS-Zugang bei Basiskontoablehnung ohne Vertragsschluss
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), Zahlungskonten-RL (`32014L0092`)
 - **Normstelle:** Art. 2 Abs. 1 UAbs. 1 und Abs. 3 RL 2013/11/EU; ErwG 5–6 RL (EU) 2025/2647; Art. 24 i.V.m. ErwG 52 RL 2014/92/EU
@@ -5133,8 +5254,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-295"></a>
-### EU-BEF-295 — Eintägige Stichtags-Überschneidung am 20. November 2026 („bestehen am“ vs. „ab dem“)
+<a id="eu-bef-302"></a>
+### EU-BEF-302 — Eintägige Stichtags-Überschneidung am 20. November 2026 („bestehen am“ vs. „ab dem“)
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (EU) 2023/2225 (`02023L2225-20231030`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 2 vs. Art. 48 Abs. 1 UAbs. 2
@@ -5149,8 +5270,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-296"></a>
-### EU-BEF-296 — Asymmetrische Teilgeltung für unbefristete Altverträge (Art. 24 Abs. 3–4 vs. fehlender Verweis auf Art. 25 Abs. 4–5)
+<a id="eu-bef-303"></a>
+### EU-BEF-303 — Asymmetrische Teilgeltung für unbefristete Altverträge (Art. 24 Abs. 3–4 vs. fehlender Verweis auf Art. 25 Abs. 4–5)
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (EU) 2023/2225 (`02023L2225-20231030`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. l und Art. 47 UAbs. 3 i.V.m. Art. 24 Abs. 3–4 vs. Art. 25 Abs. 4–5
@@ -5164,8 +5285,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-297"></a>
-### EU-BEF-297 — BNPL- und Forderungskauf-Asymmetrie zwischen 50-Tage- (UAbs. 1) und 14-Tage-Ausnahme (UAbs. 2)
+<a id="eu-bef-304"></a>
+### EU-BEF-304 — BNPL- und Forderungskauf-Asymmetrie zwischen 50-Tage- (UAbs. 1) und 14-Tage-Ausnahme (UAbs. 2)
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (EU) 2023/2225 (`02023L2225-20231030`, `32023L2225`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. h UAbs. 1 vs. UAbs. 2 i.V.m. Art. 43 Abs. 2
@@ -5179,8 +5300,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-298"></a>
-### EU-BEF-298 — „Recht auf Vergessenwerden“ in Art. 14 Abs. 4 auf onkologische Erkrankungen beschränkt mit 0–15-Jahres-Umsetzungsspanne (ohne horizontale Direktwirkung)
+<a id="eu-bef-305"></a>
+### EU-BEF-305 — „Recht auf Vergessenwerden“ in Art. 14 Abs. 4 auf onkologische Erkrankungen beschränkt mit 0–15-Jahres-Umsetzungsspanne (ohne horizontale Direktwirkung)
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (EU) 2023/2225 (`02023L2225-20231030`, `32023L2225`)
 - **Normstelle:** Art. 14 Abs. 4 i.V.m. Art. 18 Abs. 3 Satz 3, Art. 19 Abs. 5 und ErwG 48
@@ -5195,8 +5316,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-299"></a>
-### EU-BEF-299 — Fehlende 4-%-/2-Mio.-EUR-Mindesthöchstgrenze für CPC-Geldbußen in Art. 44 Abs. 2 CCD2 gegenüber der Omnibus-Regel (VRRL Art. 24 Abs. 3–4)
+<a id="eu-bef-306"></a>
+### EU-BEF-306 — Fehlende 4-%-/2-Mio.-EUR-Mindesthöchstgrenze für CPC-Geldbußen in Art. 44 Abs. 2 CCD2 gegenüber der Omnibus-Regel (VRRL Art. 24 Abs. 3–4)
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** CCD2 Art. 44 Abs. 2 vs. VRRL Art. 24 Abs. 3–4
@@ -5211,8 +5332,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-300"></a>
-### EU-BEF-300 — Abgesenkte Automatisierungsschwelle in Art. 18 Abs. 8 CCD2 gegenüber Art. 22 DSGVO (schützendere Sonderregel) & Stichtagsvorrang vor AI Act
+<a id="eu-bef-307"></a>
+### EU-BEF-307 — Abgesenkte Automatisierungsschwelle in Art. 18 Abs. 8 CCD2 gegenüber Art. 22 DSGVO (schützendere Sonderregel) & Stichtagsvorrang vor AI Act
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (`02023L2225-20231030`, `32023L2225`), DSGVO (`02016R0679-20160504`) & AI Act (`02024R1689-20260727`)
 - **Normstelle:** CCD2 Art. 18 Abs. 8 vs. DSGVO Art. 22 Abs. 1 und AI Act Art. 86 Abs. 3, Art. 113 Buchst. c Ziff. i, Anhang III Nr. 5 Buchst. b
@@ -5227,8 +5348,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-301"></a>
-### EU-BEF-301 — Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2
+<a id="eu-bef-308"></a>
+### EU-BEF-308 — Fernabsatz-Finanzdienstleistungen unterliegen ab 19. 6. 2026 nicht der Button-Lösung des Art. 8 Abs. 2
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 3 Abs. 1b i.V.m. Art. 8 Abs. 2
@@ -5243,8 +5364,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-302"></a>
-### EU-BEF-302 — Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen
+<a id="eu-bef-309"></a>
+### EU-BEF-309 — Fehlende Widerrufsfunktion (Art. 11a) ohne zivilrechtliche Fristhemmung im allgemeinen Regime vs. Art. 16a/16b bei Finanzdienstleistungen
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 11a i.V.m. Art. 6 Abs. 1 Buchst. h, Art. 10, Art. 16a Abs. 1 Buchst. s und Art. 16b Abs. 1
@@ -5259,8 +5380,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-303"></a>
-### EU-BEF-303 — Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung
+<a id="eu-bef-310"></a>
+### EU-BEF-310 — Datenbezahlte digitale Inhalte und Dienste erlöschen beim Widerrufsrecht ohne Verbrauchereinwilligung und Bestätigung
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 16 Abs. 1 Buchst. a und m i.V.m. Art. 3 Abs. 1a
@@ -5275,8 +5396,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-304"></a>
-### EU-BEF-304 — Ewiges Widerrufsrecht ohne Belehrung (VRRL Art. 16b Abs. 1; CCD2 Art. 26 Abs. 2) sowie 12-Monate-plus-14-Tage-Kappung und fehlende Erfüllungsschranke in CCD2
+<a id="eu-bef-311"></a>
+### EU-BEF-311 — Ewiges Widerrufsrecht ohne Belehrung (VRRL Art. 16b Abs. 1; CCD2 Art. 26 Abs. 2) sowie 12-Monate-plus-14-Tage-Kappung und fehlende Erfüllungsschranke in CCD2
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`)
 - **Normstelle:** Art. 16b Abs. 1 UAbs. 1 und UAbs. 3 i.V.m. Art. 10 Abs. 1; CCD2 Art. 26 Abs. 2
@@ -5291,8 +5412,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-305"></a>
-### EU-BEF-305 — Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend)
+<a id="eu-bef-312"></a>
+### EU-BEF-312 — Divergenz der Dual-Use-Verbraucherdefinition zwischen EuGH-Gruber (geringfügig) und ErwG 17 / YYY (nicht überwiegend)
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`, `32011L0083`) & Brüssel-Ia-VO (`02012R1215-20150226`) & Klauselrichtlinie (`01993L0013-20220528`)
 - **Normstelle:** VRRL Art. 2 Nr. 1 i.V.m. ErwG 17; Brüssel Ia Art. 17 Abs. 1; RL 93/13 Art. 2 Buchst. b
@@ -5307,8 +5428,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-306"></a>
-### EU-BEF-306 — Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit
+<a id="eu-bef-313"></a>
+### EU-BEF-313 — Gleitende Stichtage über Sekundärrechtsakte und E-Commerce-Ausnahme vom 50-%-Leerraumlimit
 
 - **Rechtsakt / CELEX:** Verpackungsverordnung / PPWR (EU) 2025/40 (`32025R0040`)
 - **Normstelle:** Art. 6 Abs. 2–3, Art. 7 Abs. 1 und Art. 24 Abs. 1, 5
@@ -5322,8 +5443,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-307"></a>
-### EU-BEF-307 — Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote
+<a id="eu-bef-314"></a>
+### EU-BEF-314 — Mehrjähriger Pfandausnahme-Puffer bei Unterschreiten der 90-%-Sammelquote
 
 - **Rechtsakt / CELEX:** Verpackungsverordnung / PPWR (EU) 2025/40 (`32025R0040`)
 - **Normstelle:** Art. 50 Abs. 5 und Abs. 7
@@ -5337,8 +5458,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-308"></a>
-### EU-BEF-308 — Auslöse-Divergenz für die +12-Monats-Haftungsverlängerung: tatsächliche Nachbesserung (Art. 10 Abs. 2a) vs. Verbraucherwahl (ErwG 40 R2R)
+<a id="eu-bef-315"></a>
+### EU-BEF-315 — Auslöse-Divergenz für die +12-Monats-Haftungsverlängerung: tatsächliche Nachbesserung (Art. 10 Abs. 2a) vs. Verbraucherwahl (ErwG 40 R2R)
 
 - **Rechtsakt / CELEX:** Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`)
 - **Normstelle:** Art. 10 Abs. 2a RL (EU) 2019/771 vs. ErwG 40 RL (EU) 2024/1799
@@ -5352,8 +5473,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-309"></a>
-### EU-BEF-309 — Unterbliebene Folgeanpassung von Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 an die +12-Monats-R2R-Verlängerung (Art. 10 Abs. 2a)
+<a id="eu-bef-316"></a>
+### EU-BEF-316 — Unterbliebene Folgeanpassung von Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 an die +12-Monats-R2R-Verlängerung (Art. 10 Abs. 2a)
 
 - **Rechtsakt / CELEX:** Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`)
 - **Normstelle:** Art. 10 Abs. 4, Abs. 5 Satz 2 und Art. 11 Abs. 3 i.V.m. Art. 10 Abs. 2a und Abs. 3
@@ -5368,8 +5489,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-310"></a>
-### EU-BEF-310 — Umsetzungsgefälle durch Art. 10 Abs. 5a: 48 Monate bei fester 3-Jahres-Haftung (Abs. 3) vs. 36-Monats-Untergrenze bei reiner Verjährungsfrist (Abs. 5)
+<a id="eu-bef-317"></a>
+### EU-BEF-317 — Umsetzungsgefälle durch Art. 10 Abs. 5a: 48 Monate bei fester 3-Jahres-Haftung (Abs. 3) vs. 36-Monats-Untergrenze bei reiner Verjährungsfrist (Abs. 5)
 
 - **Rechtsakt / CELEX:** Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`)
 - **Normstelle:** Art. 10 Abs. 5a i.V.m. Art. 10 Abs. 2a, 3 und 5
@@ -5383,24 +5504,24 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-311"></a>
-### EU-BEF-311 — Offene individuelle Zivilrechtsfolge bei unterlassener Vorabinformation über Abhilfewahl und +12-Monats-Verlängerung (Art. 13 Abs. 2a)
+<a id="eu-bef-318"></a>
+### EU-BEF-318 — Offene individuelle Zivilrechtsfolge bei unterlassener Vorabinformation über Abhilfewahl und +12-Monats-Verlängerung (Art. 13 Abs. 2a)
 
 - **Rechtsakt / CELEX:** Warenkauf-RL (`02019L0771-20260731`) & R2R-RL (`32024L1799`)
 - **Normstelle:** Art. 13 Abs. 2a i.V.m. Art. 13 Abs. 4 RL (EU) 2019/771 und Art. 15 RL (EU) 2024/1799
 - **Fassung / Stand:** Konsolidierte Fassung ab 31. 7. 2026 (`02019L0771-20260731`) und ABl. L 2024/1799 (`32024L1799`), Stand 10. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/Warenkauf/AbhilfenUndGarantien.lean` (`theorem art13_abhilfen_und_beweislast_grenzen`)
-- **Externe Belege:** Verbandsklagen-RL (EU) 2020/1828 Anhang I Nr. 65 (ABl. L 409 vom 4. 12. 2020) und CPC-VO (EU) 2017/2394 Anhang Nr. 28 (ABl. L 345 vom 27. 12. 2017 — kollektive und behördliche Rechtsdurchsetzung der Warenkauf-RL); Parallelbefund zur unbezifferten Rechtsfolge in der VRRL: [EU-BEF-302](#eu-bef-302).
+- **Externe Belege:** Verbandsklagen-RL (EU) 2020/1828 Anhang I Nr. 65 (ABl. L 409 vom 4. 12. 2020) und CPC-VO (EU) 2017/2394 Anhang Nr. 28 (ABl. L 345 vom 27. 12. 2017 — kollektive und behördliche Rechtsdurchsetzung der Warenkauf-RL); Parallelbefund zur unbezifferten Rechtsfolge in der VRRL: [EU-BEF-309](#eu-bef-309).
 - **Sachverhalt & Auslösefall (AK-3):** Seit dem 31. 7. 2026 verpflichtet der neue Art. 13 Abs. 2a den Verkäufer ausdrücklich: „Bevor der Verkäufer die Abhilfe erbringt, um den vertragsgemäßen Zustand der Ware herzustellen, informiert er den Verbraucher über das Recht des Verbrauchers, zwischen Nachbesserung und Ersatzlieferung zu wählen, sowie über die mögliche Verlängerung des Haftungszeitraums nach Artikel 10 Absatz 2a.“ Der abschließende Katalog des Art. 13 Abs. 4 nennt einen Verstoß gegen diese Vorabinformationspflicht jedoch nicht als eigenständigen Übergangstatbestand zu Preisminderung oder Vertragsbeendigung, und auch die Sanktionsvorschrift des Art. 15 R2R-RL („Die Mitgliedstaaten erlassen Vorschriften über Sanktionen, die bei Verstößen gegen die gemäß Artikel 4, 5 und 6 erlassenen nationalen Vorschriften zu verhängen sind“) klammert Art. 16 R2R-RL (Änderungen der Warenkauf-RL) aus (`art13_abhilfen_und_beweislast_grenzen`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine offene Regelung der individuellen Vertragsrechtsfolge im Verhältnis zu mitgliedstaatlicher Durchsetzung und allgemeinem Rechtsbehelfsrecht (`U`). Die Wirkung ist `W2`: Anders als eine völlig „sanktionslose“ Norm bleibt der Verstoß über Art. 19 WKRL sowie Verbands- und Behördendurchsetzung (RL (EU) 2020/1828, VO (EU) 2017/2394) angreifbar; offen bleibt allein, ob nationales Zivilrecht dem nicht belehrten Verbraucher ein Umwahl- oder Sekundärrecht eröffnet.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Belassung der Rechtsfolgendurchsetzung bei den Mitgliedstaaten (Art. 19 WKRL verpflichtet die Mitgliedstaaten zur Gewährleistung angemessener und wirksamer Mittel zur Einhaltung dieser Richtlinie, flankiert durch Anhang I RL (EU) 2020/1828 und den Anhang der VO (EU) 2017/2394). Parallel zu [EU-BEF-302](#eu-bef-302) (Art. 11a VRRL) kennt das Primär-Abhilferecht (Art. 13 Abs. 4) keinen automatischen zivilrechtlichen Tatbestandssprung bei Informationsverstoß.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Belassung der Rechtsfolgendurchsetzung bei den Mitgliedstaaten (Art. 19 WKRL verpflichtet die Mitgliedstaaten zur Gewährleistung angemessener und wirksamer Mittel zur Einhaltung dieser Richtlinie, flankiert durch Anhang I RL (EU) 2020/1828 und den Anhang der VO (EU) 2017/2394). Parallel zu [EU-BEF-309](#eu-bef-309) (Art. 11a VRRL) kennt das Primär-Abhilferecht (Art. 13 Abs. 4) keinen automatischen zivilrechtlichen Tatbestandssprung bei Informationsverstoß.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell beweist in `art13_abhilfen_und_beweislast_grenzen` konkret den Unterschied zwischen Art.-13-Abs.-4-Tatbeständen (Übergang zu Minderung/Beendigung) und isoliert unterlassener Art.-13-Abs.-2a-Information (kein unmittelbarer Unions-Übergang; offene individuelle Zivilrechtsfolge bei fortbestehendem Primärwahlrecht).
 
 ---
 
-<a id="eu-bef-312"></a>
-### EU-BEF-312 — Fehlende EU-weite 14-Tage-Rückerstattungsfrist bei Vertragsbeendigung in der Warenkauf-RL (Art. 16 Abs. 3 UAbs. 2) vs. DIRL (Art. 18 Abs. 1) und VRRL (Art. 13 Abs. 1)
+<a id="eu-bef-319"></a>
+### EU-BEF-319 — Fehlende EU-weite 14-Tage-Rückerstattungsfrist bei Vertragsbeendigung in der Warenkauf-RL (Art. 16 Abs. 3 UAbs. 2) vs. DIRL (Art. 18 Abs. 1) und VRRL (Art. 13 Abs. 1)
 
 - **Rechtsakt / CELEX:** Warenkauf-RL (`02019L0771-20260731`), Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 16 Abs. 3 Buchst. b UAbs. 2 (WKRL) vs. Art. 18 Abs. 1 (DIRL) und Art. 13 Abs. 1 (VRRL)
@@ -5414,8 +5535,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-313"></a>
-### EU-BEF-313 — »Kredittilgung« kehrt beim Immobilienverzehrkredit die Zahlungsrichtung um
+<a id="eu-bef-320"></a>
+### EU-BEF-320 — »Kredittilgung« kehrt beim Immobilienverzehrkredit die Zahlungsrichtung um
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`).
 - **Normstelle:** Art. 3 Abs. 2 Buchst. a Ziff. i–ii.
@@ -5430,8 +5551,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-314"></a>
-### EU-BEF-314 — Kontokopplung bei Wohnimmobilienkrediten — Eröffnung und laufende Kontoführung
+<a id="eu-bef-321"></a>
+### EU-BEF-321 — Kontokopplung bei Wohnimmobilienkrediten — Eröffnung und laufende Kontoführung
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`).
 - **Normstelle:** Art. 12 Abs. 1 und Abs. 2 Buchst. a.
@@ -5446,8 +5567,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-315"></a>
-### EU-BEF-315 — Unterschiedliche 20-Prozent-Schwellen für Fremdwährungswarnung und ESIS-Beispiel
+<a id="eu-bef-322"></a>
+### EU-BEF-322 — Unterschiedliche 20-Prozent-Schwellen für Fremdwährungswarnung und ESIS-Beispiel
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`).
 - **Normstelle:** Art. 23 Abs. 4 Satz 1 und Abs. 6 Satz 2.
@@ -5461,8 +5582,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-316"></a>
-### EU-BEF-316 — Am 21. März 2016 geschlossene Verträge — französischer und deutscher Stichtagswortlaut
+<a id="eu-bef-323"></a>
+### EU-BEF-323 — Am 21. März 2016 geschlossene Verträge — französischer und deutscher Stichtagswortlaut
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`).
 - **Normstelle:** Art. 43 Abs. 1 UAbs. 1 i.V.m. Art. 42 Abs. 2.
@@ -5477,8 +5598,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-317"></a>
-### EU-BEF-317 — Obergrenze von 100.000 EUR bei unbesicherten Verbraucherkrediten und Renovierungsausnahme
+<a id="eu-bef-324"></a>
+### EU-BEF-324 — Obergrenze von 100.000 EUR bei unbesicherten Verbraucherkrediten und Renovierungsausnahme
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`) und Verbraucherkredit-Richtlinie (EU) 2023/2225 (`32023L2225`).
 - **Normstelle:** MCD Art. 3 Abs. 1 i.V.m. CCD2 Art. 2 Abs. 2 Buchst. a–c und Abs. 3.
@@ -5493,8 +5614,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-318"></a>
-### EU-BEF-318 — Vorzeitige Rückzahlung — unterschiedliche Ermäßigung laufzeitunabhängiger Kreditgeberkosten
+<a id="eu-bef-325"></a>
+### EU-BEF-325 — Vorzeitige Rückzahlung — unterschiedliche Ermäßigung laufzeitunabhängiger Kreditgeberkosten
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`) und Verbraucherkredit-Richtlinie (EU) 2023/2225 (`32023L2225`).
 - **Normstelle:** MCD Art. 25 Abs. 1 i.V.m. Art. 2 Abs. 1, CCD2 Art. 29 Abs. 1.
@@ -5509,8 +5630,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-319"></a>
-### EU-BEF-319 — Funktionaler Zahlungskontobegriff (Art. 1 Abs. 6) vs. zusätzliches Kriterium täglicher Nutzung für Spar-, Kreditkarten- und E-Geld-Konten (ErwG 12)
+<a id="eu-bef-326"></a>
+### EU-BEF-326 — Funktionaler Zahlungskontobegriff (Art. 1 Abs. 6) vs. zusätzliches Kriterium täglicher Nutzung für Spar-, Kreditkarten- und E-Geld-Konten (ErwG 12)
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 1 Abs. 6 UAbs. 1 i.V.m. Art. 2 Nr. 3 vs. ErwG 12
@@ -5525,8 +5646,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-320"></a>
-### EU-BEF-320 — Geduldete ohne Aufenthaltstitel: Basiskontoanspruch nach Art. 16 Abs. 2 außerhalb der Legaldefinition des Art. 2 Nr. 2 — Kündigung nach Art. 19 Abs. 2 Buchst. d beim Wechsel von Asyl zu Duldung
+<a id="eu-bef-327"></a>
+### EU-BEF-327 — Geduldete ohne Aufenthaltstitel: Basiskontoanspruch nach Art. 16 Abs. 2 außerhalb der Legaldefinition des Art. 2 Nr. 2 — Kündigung nach Art. 19 Abs. 2 Buchst. d beim Wechsel von Asyl zu Duldung
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 2 Nr. 2, Art. 15 Satz 1, Art. 16 Abs. 2 UAbs. 1 und Art. 19 Abs. 2 Buchst. d
@@ -5541,8 +5662,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-321"></a>
-### EU-BEF-321 — Paketkonten: Kostenaufschlüsselung der übrigen Paketbestandteile nur bei separat erwerbbarem Zahlungskonto — kein Entbündelungsgebot außerhalb des Basiskontos
+<a id="eu-bef-328"></a>
+### EU-BEF-328 — Paketkonten: Kostenaufschlüsselung der übrigen Paketbestandteile nur bei separat erwerbbarem Zahlungskonto — kein Entbündelungsgebot außerhalb des Basiskontos
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 8 vs. Art. 4 Abs. 3 und Art. 16 Abs. 9
@@ -5557,8 +5678,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-322"></a>
-### EU-BEF-322 — Grenzüberschreitende Kontoeröffnung: Vorbehalt ausstehender Verpflichtungen sperrt dem Wortlaut nach auch das unentgeltliche 13-Monats-Verzeichnis und die Saldoübertragung
+<a id="eu-bef-329"></a>
+### EU-BEF-329 — Grenzüberschreitende Kontoeröffnung: Vorbehalt ausstehender Verpflichtungen sperrt dem Wortlaut nach auch das unentgeltliche 13-Monats-Verzeichnis und die Saldoübertragung
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 11 Abs. 2 Satz 1 vs. Satz 2 und Art. 10 Abs. 4 Buchst. e
@@ -5573,8 +5694,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-323"></a>
-### EU-BEF-323 — Kontobindung über Kreditvorteile: Verlust eines individuellen Vorteils bei Auflösung des Zahlungskontos ist kein Entgelt i. S. d. Art. 12 Abs. 3 (EuGH C-778/18)
+<a id="eu-bef-330"></a>
+### EU-BEF-330 — Kontobindung über Kreditvorteile: Verlust eines individuellen Vorteils bei Auflösung des Zahlungskontos ist kein Entgelt i. S. d. Art. 12 Abs. 3 (EuGH C-778/18)
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 12 Abs. 3–4 und Art. 13 Abs. 1 i.V.m. Art. 2 Nr. 15; Art. 55 Abs. 2 PSD2
@@ -5589,8 +5710,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-324"></a>
-### EU-BEF-324 — Wohnsitzdiskriminierung bei der Kontoeröffnung durch E-Geld- und Zahlungsinstitute weder von Art. 15 PAD (nur Kreditinstitute) noch von der Geoblocking-VO (Finanzdienstleistungsausnahme) erfasst
+<a id="eu-bef-331"></a>
+### EU-BEF-331 — Wohnsitzdiskriminierung bei der Kontoeröffnung durch E-Geld- und Zahlungsinstitute weder von Art. 15 PAD (nur Kreditinstitute) noch von der Geoblocking-VO (Finanzdienstleistungsausnahme) erfasst
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 1 Abs. 4 und Art. 15 Satz 1 PAD i.V.m. Art. 1 Abs. 3 Geoblocking-VO
@@ -5605,8 +5726,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-325"></a>
-### EU-BEF-325 — Zweistufiges Sanktionsmodell ohne Direktsanktion für das Zwangsarbeitsverbot und ohne EU-Mindestbußgeldrahmen
+<a id="eu-bef-332"></a>
+### EU-BEF-332 — Zweistufiges Sanktionsmodell ohne Direktsanktion für das Zwangsarbeitsverbot und ohne EU-Mindestbußgeldrahmen
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 3, Art. 20, Art. 22 Abs. 1 Buchst. b, Art. 23 und Art. 37 Abs. 1.
@@ -5621,8 +5742,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-326"></a>
-### EU-BEF-326 — Zeitliche Vorab-Geltungsasymmetrie zwischen dem 13. Dezember 2024 und dem 14. Dezember 2027
+<a id="eu-bef-333"></a>
+### EU-BEF-333 — Zeitliche Vorab-Geltungsasymmetrie zwischen dem 13. Dezember 2024 und dem 14. Dezember 2027
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 5 Abs. 1 und 3, Art. 8, Art. 9 Abs. 1–4, Art. 27, Art. 33 Abs. 2, Art. 36 und Art. 39 Abs. 3.
@@ -5637,8 +5758,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-327"></a>
-### EU-BEF-327 — Parallele Zuständigkeit ohne gesetzlichen Vorrangmechanismus bei Mehrstaaten- und Mischlieferketten
+<a id="eu-bef-334"></a>
+### EU-BEF-334 — Parallele Zuständigkeit ohne gesetzlichen Vorrangmechanismus bei Mehrstaaten- und Mischlieferketten
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 15.
@@ -5653,8 +5774,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-328"></a>
-### EU-BEF-328 — Unstimmigkeit zwischen Art. 25 und den Erwägungsgründen 48, 53, 54 und 58 bei Spende, Vernichtung und lebenden Tieren
+<a id="eu-bef-335"></a>
+### EU-BEF-335 — Unstimmigkeit zwischen Art. 25 und den Erwägungsgründen 48, 53, 54 und 58 bei Spende, Vernichtung und lebenden Tieren
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 25 i. V. m. ErwG 48, 53, 54 und 58.
@@ -5669,8 +5790,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-329"></a>
-### EU-BEF-329 — Fehlende ausdrückliche Art.-25-Bindung der Zollentsorgung im Grundfall des Art. 30 Abs. 3 gegenüber Art. 30 Abs. 4
+<a id="eu-bef-336"></a>
+### EU-BEF-336 — Fehlende ausdrückliche Art.-25-Bindung der Zollentsorgung im Grundfall des Art. 30 Abs. 3 gegenüber Art. 30 Abs. 4
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 25, Art. 30 Abs. 3–4.
@@ -5685,8 +5806,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-330"></a>
-### EU-BEF-330 — Zollkontrollen erst nach Art.-20-Entscheidung und Überlassungspflicht nach vier oder zwei Arbeitstagen ohne Konformitätsvermutung
+<a id="eu-bef-337"></a>
+### EU-BEF-337 — Zollkontrollen erst nach Art.-20-Entscheidung und Überlassungspflicht nach vier oder zwei Arbeitstagen ohne Konformitätsvermutung
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 26, Art. 28 und Art. 29 Abs. 1–2.
@@ -5701,8 +5822,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-331"></a>
-### EU-BEF-331 — Persönliche Hinweisgeberschutz-Lücke für nicht im beruflichen Kontext handelnde Portal-Übermittler
+<a id="eu-bef-338"></a>
+### EU-BEF-338 — Persönliche Hinweisgeberschutz-Lücke für nicht im beruflichen Kontext handelnde Portal-Übermittler
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`), Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`).
 - **Normstelle:** Art. 9 Abs. 2, Art. 32 Abs. 2 und Art. 36 VO (EU) 2024/3015; Art. 4, Art. 6 und Anhang Teil I.C.1 RL (EU) 2019/1937.
@@ -5712,13 +5833,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** [VO (EU) 2024/3015 Art. 9, 32, 36, ErwG 39–40](https://eur-lex.europa.eu/eli/reg/2024/3015/oj/deu), [RL (EU) 2019/1937 Art. 4, 6 und Anhang Teil I.C.1](https://eur-lex.europa.eu/eli/dir/2019/1937/2024-12-30/deu).
 - **Sachverhalt & Auslösefall (AK-3):** Über die zentrale Anlaufstelle des Art. 9 Abs. 2 kann eine Übermittlung »durch natürliche oder juristische Person oder Vereinigungen ohne Rechtspersönlichkeit« erfolgen, bereits seit `13. 12. 2024`. Art. 36 fügt die `VO (EU) 2024/3015` jedoch erst mit Wirkung ab dem `14. 12. 2027` in Anhang Teil I.C.1 RL (EU) 2019/1937 ein — und auch ab diesem Zeitpunkt erfasst der Schutz der Hinweisgeberrichtlinie gemäß Art. 4 RL (EU) 2019/1937 i. V. m. Art. 5 Nr. 7 grundsätzlich nur natürliche Personen, die Informationen in einem beruflichen Kontext erlangt haben (bei Erfüllung von Art. 6). Nicht im beruflichen Kontext handelnde Dritte (z. B. Verbraucher, Zivilgesellschaftsverbände oder NGO-Vereinigungen) bleiben trotz Portalzugangs außerhalb des persönlichen Anwendungsbereichs der Hinweisgeberrichtlinie.
 - **Wirkung & Begründung (AK-2):** `L` bezeichnet die zeitliche (2024–2027) wie persönliche Lücke zwischen der jedermann offenen Informationsübermittlung nach Art. 9 und dem berufsbezogenen Schutzbereich des Art. 4 RL (EU) 2019/1937. `W2` folgt aus dem Risiko, dass zivilgesellschaftliche Hinweisgeber oder frühzeitig meldende Arbeitnehmer fälschlich vollen Repressalienschutz nach RL (EU) 2019/1937 voraussetzen.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 39 VO (EU) 2024/3015 erkennt diese Begrenzung ausdrücklich an (Schutz nur »sofern diese in den persönlichen Geltungsbereich der genannten Richtlinie fallen«). Flankierend schützt Art. 32 Abs. 2 VO (EU) 2024/3015 die Vertraulichkeit der Identität von Informationsbereitstellern (ab `14. 12. 2027`); bei Vorliegen hinreichender tatsächlicher Gründe im Meldezeitpunkt (Art. 6 Abs. 1 Buchst. a) bleibt der ex-ante-Schutz primärer Hinweisgeber nach Art. 4 Abs. 1–3 unabhängig von einer späteren Widerlegung der materiellen Vorwürfe erhalten (soweit der sachliche Anhangseintrag bzw. nationales Recht greift). Vergleichend siehe [EU-BEF-155](#eu-bef-155). Eine EuGH-Entscheidung zu dieser Schnittstelle liegt nicht vor.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** ErwG 39 VO (EU) 2024/3015 erkennt diese Begrenzung ausdrücklich an (Schutz nur »sofern diese in den persönlichen Geltungsbereich der genannten Richtlinie fallen«). Flankierend schützt Art. 32 Abs. 2 VO (EU) 2024/3015 die Vertraulichkeit der Identität von Informationsbereitstellern (ab `14. 12. 2027`); bei Vorliegen hinreichender tatsächlicher Gründe im Meldezeitpunkt (Art. 6 Abs. 1 Buchst. a) bleibt der ex-ante-Schutz primärer Hinweisgeber nach Art. 4 Abs. 1–3 unabhängig von einer späteren Widerlegung der materiellen Vorwürfe erhalten (soweit der sachliche Anhangseintrag bzw. nationales Recht greift). Vergleichend siehe [EU-BEF-162](#eu-bef-162). Eine EuGH-Entscheidung zu dieser Schnittstelle liegt nicht vor.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Lean ruft die Hinweisgeber-Funktionen (`anwendbarNachArt3`, `istPrimaererHinweisgeberArt4`, `persoenlichErfasstArt4`, `schutzAnspruchArt6Abs1`) live auf und beweist sowohl die Synchronisation am `14. 12. 2027` als auch das Auseinanderfallen zwischen Portalzulässigkeit und fehlendem RL-2019/1937-Schutz vor dem Stichtag bzw. bei nichtberuflichen Dritten.
 
 ---
 
-<a id="eu-bef-332"></a>
-### EU-BEF-332 — Zwangsarbeits-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über UGP-RL und DSA
+<a id="eu-bef-339"></a>
+### EU-BEF-339 — Zwangsarbeits-VO fehlt in Anhang I der Verbandsklagen-RL: kollektive Durchsetzung nur über UGP-RL und DSA
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`), Verbandsklagen-RL (`02020L1828-20260802`).
 - **Normstelle:** Art. 1 Abs. 2 VO (EU) 2024/3015; Art. 2 Abs. 1 und Anhang I RL (EU) 2020/1828.
@@ -5734,8 +5855,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-333"></a>
-### EU-BEF-333 — Deutsche Fassung verlangt nur geplante, nicht auch ergriffene Maßnahmen gegen die Vernichtung unverkaufter Verbraucherprodukte
+<a id="eu-bef-340"></a>
+### EU-BEF-340 — Deutsche Fassung verlangt nur geplante, nicht auch ergriffene Maßnahmen gegen die Vernichtung unverkaufter Verbraucherprodukte
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`)
 - **Normstelle:** Art. 24 Abs. 1 UAbs. 1 Buchst. d
@@ -5750,8 +5871,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-334"></a>
-### EU-BEF-334 — Stichtags- und Größen-Cliffs beim Vernichtungsverbot (19. 7. 2026 / 19. 7. 2030), Recycling zählt als Vernichtung
+<a id="eu-bef-341"></a>
+### EU-BEF-341 — Stichtags- und Größen-Cliffs beim Vernichtungsverbot (19. 7. 2026 / 19. 7. 2030), Recycling zählt als Vernichtung
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DelVO (EU) 2026/296 (`32026R0296`)
 - **Normstelle:** Art. 2 Nr. 34, Art. 23, Art. 24 Abs. 1, Art. 25 Abs. 1, 2 und 5 und Anhang VII ESPR; Art. 2 und Art. 6 DelVO (EU) 2026/296
@@ -5765,47 +5886,47 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-335"></a>
-### EU-BEF-335 — Pauschaler Verweis des Art. 35 Abs. 1 auf Art. 30 DSA ohne die KMU-Ausnahme des Art. 29 DSA
+<a id="eu-bef-342"></a>
+### EU-BEF-342 — Pauschaler Verweis des Art. 35 Abs. 1 auf Art. 30 DSA ohne die KMU-Ausnahme des Art. 29 DSA
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & DSA (`32022R2065`)
 - **Normstelle:** Art. 35 Abs. 1 UAbs. 1 ESPR i.V.m. Art. 29–30 DSA
 - **Fassung / Stand:** ESPR konsolidiert 28. 6. 2024 inkl. Berichtigungen R(01)–R(03) (`02024R1781-20240628`) & DSA, ABl. L 277 vom 27. 10. 2022 (`32022R2065`), Stand 11. 12. 2026
 - **Klassifizierung:** `U` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/ESPR/MarktueberwachungUndCrossActBruecken.lean` (`theorem bruecke3_espr_dsa_gpsr_dreifachkontrast`)
-- **Externe Belege:** Empfehlung 2003/361/EG (KMU-Begriff, über Art. 29 Abs. 1 DSA); Art. 2 Abs. 4 DSA (andere Unionsrechtsakte bleiben unberührt); vergleichbare Konstellationen [EU-BEF-249](#eu-bef-249) und [EU-BEF-093](#eu-bef-093).
+- **Externe Belege:** Empfehlung 2003/361/EG (KMU-Begriff, über Art. 29 Abs. 1 DSA); Art. 2 Abs. 4 DSA (andere Unionsrechtsakte bleiben unberührt); vergleichbare Konstellationen [EU-BEF-256](#eu-bef-256) und [EU-BEF-100](#eu-bef-100).
 - **Sachverhalt & Auslösefall (AK-3):** Ein kleiner B2C-Online-Marktplatz (Klein- oder Kleinstunternehmen, keine sehr große Online-Plattform) ist nach Art. 29 DSA von Art. 30 DSA befreit (`DSA.erfasst .wortlaut kleinerOnlineMarktplatz .nachverfolgbarkeit = false`). Art. 35 Abs. 1 UAbs. 1 ESPR erklärt für die Zwecke der ESPR „die allgemeinen Verpflichtungen gemäß den Artikeln 11 und 30 der Verordnung (EU) 2022/2065“ ohne KMU-Vorbehalt für anwendbar. Je nach Lesart gilt Art. 30 DSA für diesen Marktplatz (`true`, eigenständige ESPR-Pflicht) oder nicht (`false`, akzessorisch zu Art. 29 DSA), bewiesen in `bruecke3_espr_dsa_gpsr_dreifachkontrast`.
-- **Wirkung & Begründung (AK-2):** Unbestimmte Reichweite eines Verweises (`U`), wie bei [EU-BEF-249](#eu-bef-249). `W2`, weil das Ergebnis von der Auslegung abhängt. Eine Schutzlücke entsteht nicht, weil die eigenständigen Marktplatzpflichten des Art. 35 Abs. 1 UAbs. 2, Abs. 2 und Abs. 3 ESPR (Kooperation, Anordnungen nach Art. 9 DSA, zentrale Kontaktstelle) alle Online-Marktplätze binden.
+- **Wirkung & Begründung (AK-2):** Unbestimmte Reichweite eines Verweises (`U`), wie bei [EU-BEF-256](#eu-bef-256). `W2`, weil das Ergebnis von der Auslegung abhängt. Eine Schutzlücke entsteht nicht, weil die eigenständigen Marktplatzpflichten des Art. 35 Abs. 1 UAbs. 2, Abs. 2 und Abs. 3 ESPR (Kooperation, Anordnungen nach Art. 9 DSA, zentrale Kontaktstelle) alle Online-Marktplätze binden.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Weder der Verfügungsteil noch die Erwägungsgründe der ESPR klären, ob Art. 35 Abs. 1 die Befreiung nach Art. 29 DSA verdrängt. Art. 2 Abs. 4 DSA lässt sektorale Unionsrechtsakte unberührt, regelt aber nicht den Verweis aus einem solchen Rechtsakt auf den DSA. Rechtsprechung fehlt. Kein Teil des Befunds: Die Überschrift von Art. 35 nennt Online-Suchmaschinen, die über Art. 11 DSA nach Abs. 1 UAbs. 1 erfasst sind; eine Überschrift begründet keine eigene Rechtsfolge. Der Fristenkontrast zu Art. 22 Abs. 4 GPSR ist kein Befund.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Bewiesen gegen das bestehende DSA-Modul (`DSA.erfasst`) und `esprArt35KybcGilt`; beide Lesarten stehen ohne Festlegung nebeneinander.
 
 ---
 
-<a id="eu-bef-336"></a>
-### EU-BEF-336 — Drittlands-Direktversand ohne in der Union ansässigen Schadensersatzschuldner nach Art. 76 und Kaskadenasymmetrie zur R2R-RL
+<a id="eu-bef-343"></a>
+### EU-BEF-343 — Drittlands-Direktversand ohne in der Union ansässigen Schadensersatzschuldner nach Art. 76 und Kaskadenasymmetrie zur R2R-RL
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & R2R-RL (`32024L1799`)
 - **Normstelle:** Art. 76 und Art. 79 Abs. 3 ESPR; Art. 5 Abs. 3 RL (EU) 2024/1799
 - **Fassung / Stand:** ESPR konsolidiert 28. 6. 2024 inkl. Berichtigungen R(01)–R(03) (`02024R1781-20240628`) & R2R-RL, ABl. L, 2024/1799 vom 10. 7. 2024 (`32024L1799`), Stand 11. 12. 2026
 - **Klassifizierung:** `L` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/ESPR/MarktueberwachungUndCrossActBruecken.lean` (`theorem art76_direktversand_und_nicht_art4_luecke`, `theorem bruecke2_espr_r2r_luecke_und_kaskadenasymmetrie`)
-- **Externe Belege:** Art. 4 Abs. 1 und 5 VO (EU) 2019/1020 (Produktliste mit RL 2009/125/EG; nach Art. 79 Abs. 3 ESPR als Bezugnahme auf die ESPR zu lesen); Art. 16 Abs. 1 GPSR (`02023R0988-20260529`); Abgrenzung zu [EU-BEF-245](#eu-bef-245).
+- **Externe Belege:** Art. 4 Abs. 1 und 5 VO (EU) 2019/1020 (Produktliste mit RL 2009/125/EG; nach Art. 79 Abs. 3 ESPR als Bezugnahme auf die ESPR zu lesen); Art. 16 Abs. 1 GPSR (`02023R0988-20260529`); Abgrenzung zu [EU-BEF-252](#eu-bef-252).
 - **Sachverhalt & Auslösefall (AK-3):** Ein Produkt, das einen Art.-4-delegierten Rechtsakt verletzt, gelangt im Direktversand eines Drittlandsherstellers ohne Importeur, Bevollmächtigten und Fulfilment-Dienstleister in der Union an einen Verbraucher. Art. 76 benennt keinen in der Union niedergelassenen Haftungsschuldner (`.nein`), während Art. 5 Abs. 3 R2R-RL für die Reparaturpflicht subsidiär auf den Vertreiber zugreift (`.vertreiber`). Verstöße gegen fortgeltende Durchführungsmaßnahmen nach RL 2009/125/EG erfasst Art. 76 nicht, weil er an Art.-4-delegierte Rechtsakte anknüpft (`.nein`). Bewiesen in `art76_direktversand_und_nicht_art4_luecke` und `bruecke2_espr_r2r_luecke_und_kaskadenasymmetrie`.
 - **Wirkung & Begründung (AK-2):** Durchsetzungslücke (`L`): Der Drittlandshersteller haftet nach Art. 76 Buchst. a weiter, ist in der Union aber nicht greifbar. `W2`, weil das Inverkehrbringen ohne verantwortlichen Wirtschaftsakteur in der Union öffentlich-rechtlich untersagt ist und die Lücke deshalb nur rechtswidrigen Direktversand betrifft.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** (i) Die Herstellerhaftung nach Art. 76 Buchst. a bleibt bestehen; es fehlt nur ein Schuldner in der Union. (ii) Art. 4 Abs. 1 und 5 VO (EU) 2019/1020 i.V.m. Art. 79 Abs. 3 ESPR sowie Art. 16 Abs. 1 GPSR verbieten das Inverkehrbringen ohne in der Union niedergelassenen verantwortlichen Wirtschaftsakteur. (iii) Abgrenzung zu [EU-BEF-245](#eu-bef-245): Die Produkthaftungs-RL kennt in Art. 8 Abs. 3–4 Auffangtatbestände für Vertreiber und Online-Plattformen. Art. 76 ESPR bezieht weder Vertreiber noch Online-Marktplätze ein, während die am selben Tag erlassene R2R-RL den Vertreiber verpflichtet. (iv) Nach Art. 76 UAbs. 2 bleiben sonstige Rechtsbehelfe, insbesondere die Gewährleistung nach RL (EU) 2019/771, unberührt. Rechtsprechung zu Art. 76 fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** (i) Die Herstellerhaftung nach Art. 76 Buchst. a bleibt bestehen; es fehlt nur ein Schuldner in der Union. (ii) Art. 4 Abs. 1 und 5 VO (EU) 2019/1020 i.V.m. Art. 79 Abs. 3 ESPR sowie Art. 16 Abs. 1 GPSR verbieten das Inverkehrbringen ohne in der Union niedergelassenen verantwortlichen Wirtschaftsakteur. (iii) Abgrenzung zu [EU-BEF-252](#eu-bef-252): Die Produkthaftungs-RL kennt in Art. 8 Abs. 3–4 Auffangtatbestände für Vertreiber und Online-Plattformen. Art. 76 ESPR bezieht weder Vertreiber noch Online-Marktplätze ein, während die am selben Tag erlassene R2R-RL den Vertreiber verpflichtet. (iv) Nach Art. 76 UAbs. 2 bleiben sonstige Rechtsbehelfe, insbesondere die Gewährleistung nach RL (EU) 2019/771, unberührt. Rechtsprechung zu Art. 76 fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Im Wortlaut von Art. 76 ESPR und Art. 5 Abs. 3 R2R-RL angelegt. Brücke 2 legt die R2R-Sachverhaltsparameter offen (Verbrauchereigenschaft, Lage außerhalb der Verkäuferhaftung, Anhang-II-Umfang, Reparaturmöglichkeit); sie sind Annahmen zum Fall, keine Rechtsfolgen.
 
 ---
 
-<a id="eu-bef-337"></a>
-### EU-BEF-337 — ESPR seit 18. 7. 2024 vollständig in Anhang I Nr. 27 der Verbandsklagen-RL, aber nicht im CPC-Anhang
+<a id="eu-bef-344"></a>
+### EU-BEF-344 — ESPR seit 18. 7. 2024 vollständig in Anhang I Nr. 27 der Verbandsklagen-RL, aber nicht im CPC-Anhang
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`), Verbandsklagen-RL (`02020L1828-20260802`, `32020L1828`) & CPC-VO (`02017R2394-20260912`)
 - **Normstelle:** Art. 77 und Art. 66–70 ESPR; Art. 2 Abs. 1, Art. 24 Abs. 1 UAbs. 2 und Anhang I Nr. 27 RL (EU) 2020/1828; Art. 2 Abs. 1 und Anhang VO (EU) 2017/2394
 - **Fassung / Stand:** ESPR konsolidiert 28. 6. 2024 inkl. Berichtigungen R(01)–R(03) (`02024R1781-20240628`), Verbandsklagen-RL konsolidiert 2. 8. 2026 (`02020L1828-20260802`) und Erstfassung (`32020L1828`), CPC-VO konsolidiert 12. 9. 2026 (`02017R2394-20260912`), Stand 11. 12. 2026
 - **Klassifizierung:** `L` | `W2` | `B1`
 - **Lean-Beweise:** `EuLawLean/ESPR/MarktueberwachungUndCrossActBruecken.lean` (`theorem bruecke5_espr_verbandsklagen_vs_cpc_asymmetrie`)
-- **Externe Belege:** VO (EU) 2019/1020 Kapitel VI (Art. 22–24, Amtshilfe und Informationsaustausch der Marktüberwachungsbehörden); vergleichbare Durchsetzungsasymmetrien [EU-BEF-047](#eu-bef-047) und [EU-BEF-150](#eu-bef-150).
+- **Externe Belege:** VO (EU) 2019/1020 Kapitel VI (Art. 22–24, Amtshilfe und Informationsaustausch der Marktüberwachungsbehörden); vergleichbare Durchsetzungsasymmetrien [EU-BEF-047](#eu-bef-047) und [EU-BEF-157](#eu-bef-157).
 - **Sachverhalt & Auslösefall (AK-3):** Ein grenzüberschreitender Verstoß gegen verbraucherbezogene ESPR-Pflichten (etwa Informationsanforderungen nach Art. 7 in einem delegierten Rechtsakt oder die digitale Gebrauchsanleitung nach Art. 27 Abs. 7), der Kollektivinteressen der Verbraucher in drei Mitgliedstaaten beeinträchtigt, ist seit dem 18. 7. 2024 über Anhang I Nr. 27 RL (EU) 2020/1828 verbandsklagefähig (`.ja`). Vor dem 25. 6. 2023 war die Verbandsklagen-RL nicht anwendbar (`.nein`); vom 25. 6. 2023 bis zum 17. 7. 2024 erfasste Nr. 27 nur Art. 14 und Anhang I RL 2009/125/EG (`.ja` nur für diese Verstöße, sonst `.nein`). Bei rein umweltbezogenen Pflichten wie dem Vernichtungsverbot (Art. 25) ist offen, ob Kollektivinteressen der Verbraucher nach Art. 2 Abs. 1 beeinträchtigt sind (`.offen`). Unter die CPC-VO fällt derselbe Verstoß nicht, weil weder die VO (EU) 2024/1781 noch die RL 2009/125/EG im CPC-Anhang stehen (`.nein`); die R2R-RL ist dort seit dem 31. 7. 2026 erfasst. Bewiesen in `bruecke5_espr_verbandsklagen_vs_cpc_asymmetrie`.
 - **Wirkung & Begründung (AK-2):** Lücke in der behördlichen grenzüberschreitenden Verbraucherrechtsdurchsetzung (`L`), wie bei [EU-BEF-047](#eu-bef-047). `W2`, weil die behördliche Durchsetzung bewusst der Marktüberwachung zugewiesen ist und der kollektive Rechtsschutz über die Verbandsklage bestehen bleibt.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Funktionale Äquivalente: grenzüberschreitende Marktüberwachung und Amtshilfe nach VO (EU) 2019/1020, Koordinierung und Unterstützung der Marktüberwachung nach Art. 68 ESPR, Schutzklauselverfahren nach Art. 69–70 ESPR sowie Zollkontrollen nach Art. 15 ESPR, sobald die Verknüpfung mit EU CSW-CERTEX einsatzbereit ist. Art. 77 ESPR ändert nur Anhang I RL (EU) 2020/1828, nicht den CPC-Anhang. Rechtsprechung fehlt.
@@ -5813,8 +5934,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-338"></a>
-### EU-BEF-338 — Fulfilment-Haftung nach Art. 76 Buchst. c: disjunktiver Wortlaut gegen subsidiäre Kaskade nach ErwG 117 und Importeurbegriff nach Art. 2 Nr. 44
+<a id="eu-bef-345"></a>
+### EU-BEF-345 — Fulfilment-Haftung nach Art. 76 Buchst. c: disjunktiver Wortlaut gegen subsidiäre Kaskade nach ErwG 117 und Importeurbegriff nach Art. 2 Nr. 44
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`, `32024R1781`)
 - **Normstelle:** Art. 76 Buchst. c i.V.m. Art. 2 Nr. 44 und ErwG 117
@@ -5829,8 +5950,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-339"></a>
-### EU-BEF-339 — FR-Berichtigung R(04) vom 19. 10. 2026: Seeverkehr („par mer“), Notruf-„réponse“ und „formats accessibles“ fehlten in der französischen Erstfassung
+<a id="eu-bef-346"></a>
+### EU-BEF-346 — FR-Berichtigung R(04) vom 19. 10. 2026: Seeverkehr („par mer“), Notruf-„réponse“ und „formats accessibles“ fehlten in der französischen Erstfassung
 
 - **Rechtsakt / CELEX:** Barrierefreiheits-RL / EAA (`32019L0882`)
 - **Normstelle:** Art. 2 Abs. 2 Buchst. c und Abs. 3, Art. 3 Nr. 34, Art. 4 Abs. 8, Art. 23 Abs. 2, Anhang I Abschnitt IV Buchst. c und Abschnitt V
@@ -5845,8 +5966,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-340"></a>
-### EU-BEF-340 — Verweise der EAA auf aufgehobene VO (EG) Nr. 1371/2007, Art. 15–29 VO (EG) Nr. 765/2008 und RL 2008/57/EG — gesetzlich umgeleitet
+<a id="eu-bef-347"></a>
+### EU-BEF-347 — Verweise der EAA auf aufgehobene VO (EG) Nr. 1371/2007, Art. 15–29 VO (EG) Nr. 765/2008 und RL 2008/57/EG — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Barrierefreiheits-RL / EAA (`32019L0882`) i.V.m. Bahnfahrgastrechte-VO (`32021R0782`)
 - **Normstelle:** EAA Art. 3 Nr. 33, Art. 5, Art. 19 Abs. 1 und Art. 20 Abs. 1 UAbs. 4 i.V.m. Art. 2 Abs. 1 und Art. 40 VO (EU) 2021/782
@@ -5861,8 +5982,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-341"></a>
-### EU-BEF-341 — Deutsche Fassung des Anhangs XI Nr. 1 nennt im Nenner der Sammelquote Gerätebatterien auch für LV-Batterien, durch Nr. 1 letzter Satz aufgefangen
+<a id="eu-bef-348"></a>
+### EU-BEF-348 — Deutsche Fassung des Anhangs XI Nr. 1 nennt im Nenner der Sammelquote Gerätebatterien auch für LV-Batterien, durch Nr. 1 letzter Satz aufgefangen
 
 - **Rechtsakt / CELEX:** Batterien-VO (`02023R1542-20260813`)
 - **Normstelle:** Anhang XI Nr. 1 i.V.m. Art. 59 Abs. 3 und Art. 60 Abs. 3
@@ -5877,8 +5998,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-342"></a>
-### EU-BEF-342 — Art. 38 Abs. 4 verweist für die technischen Unterlagen auf Anhang IX statt Anhang VIII, durch die Aufbewahrungspflichten der Module aufgefangen
+<a id="eu-bef-349"></a>
+### EU-BEF-349 — Art. 38 Abs. 4 verweist für die technischen Unterlagen auf Anhang IX statt Anhang VIII, durch die Aufbewahrungspflichten der Module aufgefangen
 
 - **Rechtsakt / CELEX:** Batterien-VO (`02023R1542-20260813`)
 - **Normstelle:** Art. 38 Abs. 2 und 4 i.V.m. Anhang VIII Teil A Nr. 4, Teil B und Anhang IX
@@ -5893,8 +6014,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-343"></a>
-### EU-BEF-343 — Deutsche Fassung des Art. 39 nennt als Empfänger der Zell- und Modulinformationen einen Hersteller statt des belieferten Erzeugers
+<a id="eu-bef-350"></a>
+### EU-BEF-350 — Deutsche Fassung des Art. 39 nennt als Empfänger der Zell- und Modulinformationen einen Hersteller statt des belieferten Erzeugers
 
 - **Rechtsakt / CELEX:** Batterien-VO (`02023R1542-20260813`)
 - **Normstelle:** Art. 39 Satz 1 i.V.m. Art. 3 Abs. 1 Nr. 33 und 47
@@ -5909,8 +6030,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-344"></a>
-### EU-BEF-344 — Deutsche Fassung des Art. 53 Abs. 3 nennt Durchführungsrechtsakte statt delegierter Rechtsakte, durch Art. 89 Abs. 2 aufgefangen
+<a id="eu-bef-351"></a>
+### EU-BEF-351 — Deutsche Fassung des Art. 53 Abs. 3 nennt Durchführungsrechtsakte statt delegierter Rechtsakte, durch Art. 89 Abs. 2 aufgefangen
 
 - **Rechtsakt / CELEX:** Batterien-VO (`02023R1542-20260813`)
 - **Normstelle:** Art. 53 Abs. 3 i.V.m. Art. 89 Abs. 2, 3 und 6
@@ -5925,8 +6046,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-345"></a>
-### EU-BEF-345 — Art. 71 Abs. 4 verweist für die Methode der Recycling- und Verwertungsquoten nur auf Anhang XII Teil A, durch DelVO (EU) 2025/606 erledigt
+<a id="eu-bef-352"></a>
+### EU-BEF-352 — Art. 71 Abs. 4 verweist für die Methode der Recycling- und Verwertungsquoten nur auf Anhang XII Teil A, durch DelVO (EU) 2025/606 erledigt
 
 - **Rechtsakt / CELEX:** Batterien-VO (`02023R1542-20260813`)
 - **Normstelle:** Art. 71 Abs. 4 i.V.m. Anhang XII Teile A, B und C
@@ -5941,8 +6062,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-346"></a>
-### EU-BEF-346 — Veraltete Verweise auf RL 93/7/EWG, VO (EG) Nr. 1393/2007 sowie Übergangsvorschriften zum Vereinigten Königreich — gesetzlich umgeleitet
+<a id="eu-bef-353"></a>
+### EU-BEF-353 — Veraltete Verweise auf RL 93/7/EWG, VO (EG) Nr. 1393/2007 sowie Übergangsvorschriften zum Vereinigten Königreich — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Brüssel-Ia-VO (`02012R1215-20150226`)
 - **Normstelle:** Art. 7 Nr. 4, Art. 28 Abs. 3–4, Art. 51 Abs. 2 und Art. 63 Abs. 2
@@ -5957,8 +6078,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-347"></a>
-### EU-BEF-347 — Deutsche Amtsblatt-Redaktionsfehler („Rechtsbehelfeingelegt“, „auf öffentlichen Urkunden“, „in den allen Mitgliedstaaten“)
+<a id="eu-bef-354"></a>
+### EU-BEF-354 — Deutsche Amtsblatt-Redaktionsfehler („Rechtsbehelfeingelegt“, „auf öffentlichen Urkunden“, „in den allen Mitgliedstaaten“)
 
 - **Rechtsakt / CELEX:** Brüssel-Ia-VO (`02012R1215-20150226`, `32012R1215`)
 - **Normstelle:** Art. 45 Abs. 1 Buchst. b, Art. 58 Abs. 1 UAbs. 2 und Art. 65 Abs. 2 Satz 2
@@ -5972,8 +6093,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-348"></a>
-### EU-BEF-348 — Ein- vs. Vierjahresfrist für die vorläufige Orientierungsberechnung der Kommission in Art. 19 Abs. 4
+<a id="eu-bef-355"></a>
+### EU-BEF-355 — Ein- vs. Vierjahresfrist für die vorläufige Orientierungsberechnung der Kommission in Art. 19 Abs. 4
 
 - **Rechtsakt / CELEX:** CBAM-VO (`02023R0956-20251020`, `32023R0956`).
 - **Normstelle:** Art. 19 Abs. 4 i. V. m. Art. 19 Abs. 5 und Art. 26 Abs. 4.
@@ -5988,8 +6109,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-349"></a>
-### EU-BEF-349 — Verwaiste Legaldefinition »Einzelwert« in Art. 3 Nr. 10 nach Streichung der 150-EUR-Bagatellgrenze
+<a id="eu-bef-356"></a>
+### EU-BEF-356 — Verwaiste Legaldefinition »Einzelwert« in Art. 3 Nr. 10 nach Streichung der 150-EUR-Bagatellgrenze
 
 - **Rechtsakt / CELEX:** CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`).
 - **Normstelle:** Art. 3 Nr. 10.
@@ -6005,8 +6126,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-350"></a>
-### EU-BEF-350 — Enger Wortlautverweis in Art. 21 Abs. 2 auf Abs. 1 Unterabsatz 2 (ohne Abs. 1a), aufgefangen durch Art. 21 Abs. 3 und DurchfVO (EU) 2025/2548
+<a id="eu-bef-357"></a>
+### EU-BEF-357 — Enger Wortlautverweis in Art. 21 Abs. 2 auf Abs. 1 Unterabsatz 2 (ohne Abs. 1a), aufgefangen durch Art. 21 Abs. 3 und DurchfVO (EU) 2025/2548
 
 - **Rechtsakt / CELEX:** CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`).
 - **Normstelle:** Art. 21 Abs. 2 i. V. m. Art. 21 Abs. 1a und Abs. 3.
@@ -6022,8 +6143,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-351"></a>
-### EU-BEF-351 — Nicht nachgeführter Halbsatz »gemäß Artikel 8 geprüften« in Art. 22 Abs. 1 (bei zutreffendem Verweis auf Art. 6 Abs. 2 Buchst. c)
+<a id="eu-bef-358"></a>
+### EU-BEF-358 — Nicht nachgeführter Halbsatz »gemäß Artikel 8 geprüften« in Art. 22 Abs. 1 (bei zutreffendem Verweis auf Art. 6 Abs. 2 Buchst. c)
 
 - **Rechtsakt / CELEX:** CBAM-VO (`02023R0956-20251020`, `32023R0956`, `32025R2083`).
 - **Normstelle:** Art. 22 Abs. 1 i. V. m. Art. 6 Abs. 2 Buchst. b–c und Art. 8 Abs. 1.
@@ -6039,8 +6160,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-352"></a>
-### EU-BEF-352 — Deutsche Übersetzungsabweichung in Art. 5 Abs. 5 Buchst. ga (»zugelassener CBAM-Anmelder« statt AEO-Status nach Art. 38 UZK)
+<a id="eu-bef-359"></a>
+### EU-BEF-359 — Deutsche Übersetzungsabweichung in Art. 5 Abs. 5 Buchst. ga (»zugelassener CBAM-Anmelder« statt AEO-Status nach Art. 38 UZK)
 
 - **Rechtsakt / CELEX:** CBAM-VO (`02023R0956-20251020`, `32025R2083`).
 - **Normstelle:** Art. 5 Abs. 5 Buchst. ga.
@@ -6056,8 +6177,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-353"></a>
-### EU-BEF-353 — Gesetzlich umgeleiteter Verweis auf VO (EG) Nr. 924/2009 im Verbandsklagen-Anhang
+<a id="eu-bef-360"></a>
+### EU-BEF-360 — Gesetzlich umgeleiteter Verweis auf VO (EG) Nr. 924/2009 im Verbandsklagen-Anhang
 
 - **Rechtsakt / CELEX:** VO (EU) 2021/1230 (`02021R1230-20240408`) und RL (EU) 2020/1828 (`02020L1828-20260802`)
 - **Normstelle:** Art. 15 UAbs. 2 und Anhang II CBPR2 i.V.m. Art. 2 Abs. 1, Art. 22 und Anhang I Nr. 30 RL (EU) 2020/1828
@@ -6072,8 +6193,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-354"></a>
-### EU-BEF-354 — Deutscher Fehlverweis »in den Anwendungsbereich dieser Richtlinie« statt »that Directive« / »ladite directive« (NIS-2-RL) in Art. 21 Abs. 5 Satz 2
+<a id="eu-bef-361"></a>
+### EU-BEF-361 — Deutscher Fehlverweis »in den Anwendungsbereich dieser Richtlinie« statt »that Directive« / »ladite directive« (NIS-2-RL) in Art. 21 Abs. 5 Satz 2
 
 - **Rechtsakt / CELEX:** RL (EU) 2022/2557 (`32022L2557`).
 - **Normstelle:** Art. 21 Abs. 5 Satz 2 i. V. m. ErwG 40.
@@ -6089,8 +6210,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-355"></a>
-### EU-BEF-355 — Deutsche Übersetzungs- und Redaktionsfehler in DelVO (EU) 2023/2450 Art. 2 Nr. 5 Ziff. v und Nr. 10 (»Einrichtung« statt Dienst) sowie Nr. 9
+<a id="eu-bef-362"></a>
+### EU-BEF-362 — Deutsche Übersetzungs- und Redaktionsfehler in DelVO (EU) 2023/2450 Art. 2 Nr. 5 Ziff. v und Nr. 10 (»Einrichtung« statt Dienst) sowie Nr. 9
 
 - **Rechtsakt / CELEX:** RL (EU) 2022/2557 (`32022L2557`) und DelVO (EU) 2023/2450 (`32023R2450`).
 - **Normstelle:** Art. 2 Nr. 5 Ziff. v, Nr. 9 und Nr. 10 DelVO (EU) 2023/2450 i. V. m. Art. 5 Abs. 1 CER-RL.
@@ -6106,8 +6227,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-356"></a>
-### EU-BEF-356 — Redaktionelle Fehler der deutschen Fassung (Kasus, Numerus, Reihenfolge der Organe)
+<a id="eu-bef-363"></a>
+### EU-BEF-363 — Redaktionelle Fehler der deutschen Fassung (Kasus, Numerus, Reihenfolge der Organe)
 
 - **Rechtsakt / CELEX:** CPC-VO (`02017R2394-20260912`)
 - **Normstelle:** Art. 9 Abs. 3 Buchst. a, Art. 27 Abs. 1 Satz 2 und Anhang Nr. 29
@@ -6117,13 +6238,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** Englische konsolidierte Fassung der VO (EU) 2017/2394 (Stand 12. 9. 2026): Art. 9 Abs. 3 Buchst. a *related to an infringement covered by this Regulation*, Art. 27 Abs. 1 Satz 2 *Each Member State shall without delay notify the Commission of the list of those entities*, Anhang Nr. 29 *Regulation (EU) 2023/2854 of the European Parliament and of the Council*.
 - **Sachverhalt & Auslösefall (AK-3):** Die deutsche Fassung enthält drei redaktionelle Fehler: (1) Art. 9 Abs. 3 Buchst. a gewährt Zugang zu Unterlagen „in Bezug auf einem Verstoß nach dieser Verordnung“ (Dativ statt Akkusativ); (2) Art. 27 Abs. 1 Satz 2 lautet „Jeder Mitgliedstaat übermitteln der Kommission unverzüglich die Liste dieser Einrichtungen“ (Plural statt Singular); (3) Anhang Nr. 29 nennt die „Verordnung (EU) 2023/2854 des Rates und des Europäischen Parlaments vom 13. Dezember 2023“ in vertauschter Organreihenfolge. Der dritte Fehler stammt bereits aus dem Änderungsbefehl in Art. 47 Data Act.
 - **Wirkung & Begründung (AK-2):** Rein sprachlich-redaktionelle Mängel (`S`) ohne Abweichung in Tatbestand oder Rechtsfolge (`W1`, kein materielles Loophole).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bedeutung und Verweisungsziel sind in allen drei Fällen eindeutig, wie der Vergleich mit der englischen Fassung bestätigt; die Verordnung (EU) 2023/2854 ist über Nummer, Datum und Titel zweifelsfrei bestimmt. Den Zitierfehler „Verordnung Nr. (EU)“ in Anhang Nr. 27 erfasst bereits [EU-BEF-397](#eu-bef-397) über Art. 10 Abs. 2 Geoblocking-VO.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bedeutung und Verweisungsziel sind in allen drei Fällen eindeutig, wie der Vergleich mit der englischen Fassung bestätigt; die Verordnung (EU) 2023/2854 ist über Nummer, Datum und Titel zweifelsfrei bestimmt. Den Zitierfehler „Verordnung Nr. (EU)“ in Anhang Nr. 27 erfasst bereits [EU-BEF-406](#eu-bef-406) über Art. 10 Abs. 2 Geoblocking-VO.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Sammelbefund (`B2`); die Lean-Zitate geben den amtlichen Wortlaut unverändert wieder, das Modell verwendet die Normen in ihrer eindeutigen Bedeutung.
 
 ---
 
-<a id="eu-bef-357"></a>
-### EU-BEF-357 — Doppelte Anfügung einer Nr. 29 im CPC-Anhang (Data Act und Recht auf Reparatur) — durch Berichtigung ABl. L 90848/2026 zu Nr. 30 bereinigt
+<a id="eu-bef-364"></a>
+### EU-BEF-364 — Doppelte Anfügung einer Nr. 29 im CPC-Anhang (Data Act und Recht auf Reparatur) — durch Berichtigung ABl. L 90848/2026 zu Nr. 30 bereinigt
 
 - **Rechtsakt / CELEX:** CPC-VO (`02017R2394-20260912`), Data Act (`32023R2854`) & Recht auf Reparatur (`32024L1799`)
 - **Normstelle:** Anhang Nr. 29 und 30 i.V.m. Data Act Art. 47 und RL (EU) 2024/1799 Art. 18
@@ -6132,13 +6253,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/02017R2394-20260912.txt` (Anhang Nr. 29 und 30, Berichtigungsvermerk), `sources/extracts/32023R2854.txt` (Art. 47), `sources/extracts/32024L1799.txt` (Art. 18)
 - **Sachverhalt & Auslösefall (AK-3):** Art. 47 Data Act und Art. 18 RL (EU) 2024/1799 ordnen jeweils an: „Im Anhang der Verordnung (EU) 2017/2394 wird folgende Nummer angefügt:“, und beide vergeben die Nummer 29. Die konsolidierte Fassung führt die Reparatur-RL nach der „Berichtigung, ABl. L 90848 vom 7.10.2026, S. 1 (2024/1799)“ als „30. Richtlinie (EU) 2024/1799 des Europäischen Parlaments und des Rates vom 13. Juni 2024“. Auslösefall: Zwischen der Anwendung des R2R-Eintrags am 31. 7. 2026 und der Berichtigung vom 7. 10. 2026 bezeichnete Anhang Nr. 29 zwei verschiedene Rechtsakte.
 - **Wirkung & Begründung (AK-2):** Ursache ist eine Nummernkollision paralleler Änderungsbefehle (`K`). Die Wirkung ist `W1`, weil beide Rechtsakte über ihre Bezeichnung eindeutig erfasst sind und die Berichtigung die Nummerierung bereinigt hat (kein materielles Loophole).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Die Berichtigung ABl. L 90848 vom 7. 10. 2026 beseitigt die Kollision; der Schutzumfang des Anhangs war zu keinem Zeitpunkt berührt. Dieselbe Kollisionslage besteht in Anhang I der Verbandsklagen-RL (vgl. [EU-BEF-446](#eu-bef-446)).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Die Berichtigung ABl. L 90848 vom 7. 10. 2026 beseitigt die Kollision; der Schutzumfang des Anhangs war zu keinem Zeitpunkt berührt. Dieselbe Kollisionslage besteht in Anhang I der Verbandsklagen-RL (vgl. [EU-BEF-455](#eu-bef-455)).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`). `cpc_nr29_kollision_und_berichtigung_c1` in `AnhangUndDurchsetzungsbruecken.lean` dokumentiert die Erstfassungsnummern und die bereinigte Zuordnung als Tabellensatz und ist deshalb kein eigener `B1`-Nachweis.
 
 ---
 
-<a id="eu-bef-358"></a>
-### EU-BEF-358 — Statische Altverweise der CPC-VO auf aufgehobene Rechtsakte (RL 2009/22/EG; Anhang Nr. 7, 13 und 14) — gesetzlich umgeleitet
+<a id="eu-bef-365"></a>
+### EU-BEF-365 — Statische Altverweise der CPC-VO auf aufgehobene Rechtsakte (RL 2009/22/EG; Anhang Nr. 7, 13 und 14) — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** CPC-VO (`02017R2394-20260912`), Verbandsklagen-RL (`02020L1828-20260802`), Bahnfahrgastrechte-VO (`32021R0782`) & Verbraucherkredit-RL (`02023L2225-20231030`)
 - **Normstelle:** Art. 2 Abs. 5 und Anhang Nr. 7, 13 und 14 i.V.m. RL (EU) 2020/1828 Art. 21, VO (EU) 2021/782 Art. 40 und RL (EU) 2023/2225 Art. 47
@@ -6148,13 +6269,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** RL (EU) 2023/2673 vom 22. 11. 2023, ABl. L, 2023/2673, Art. 3 (Aufhebung der RL 2002/65/EG mit Wirkung vom 19. 6. 2026; Bezugnahmen gelten als Bezugnahmen auf die RL 2011/83/EU).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 2 Abs. 5 lautet weiterhin: „Diese Verordnung berührt nicht die Richtlinie 2009/22/EG des Europäischen Parlaments und des Rates“. Der Anhang führt unverändert die „Richtlinie 2002/65/EG des Europäischen Parlaments und des Rates vom 23. September 2002 über den Fernabsatz von Finanzdienstleistungen an Verbraucher“ (Nr. 7), die VO (EG) Nr. 1371/2007 (Nr. 13) und die RL 2008/48/EG (Nr. 14). Diese Akte sind aufgehoben: „Die Richtlinie 2009/22/EG wird mit Wirkung vom 25. Juni 2023 unbeschadet des Artikels 22 Absatz 2 der vorliegenden Richtlinie aufgehoben.“ (Art. 21 RL (EU) 2020/1828), „Die Verordnung (EG) Nr. 1371/2007 wird mit Wirkung vom 7. Juni 2023 aufgehoben.“ (Art. 40 VO (EU) 2021/782) und „Die Richtlinie 2008/48/EG wird mit Wirkung vom 20. November 2026 aufgehoben.“ (Art. 47 RL (EU) 2023/2225); die RL 2002/65/EG ist seit dem 19. 6. 2026 aufgehoben. Auslösefall: Eine koordinierte Aktion wegen Verstößen gegen die VO (EU) 2021/782 stützt sich auf Anhang Nr. 13, der nur die Vorgängerverordnung nennt.
 - **Wirkung & Begründung (AK-2):** Ursache sind statische Verweise auf aufgehobene Rechtsakte (`V`). Die Wirkung ist `W1` (kein materielles Loophole), weil alle vier Nachfolgeakte ausdrückliche Umleitungsnormen enthalten.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 21 RL (EU) 2020/1828 und Art. 47 RL (EU) 2023/2225 bestimmen: „Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende Richtlinie“; Art. 40 VO (EU) 2021/782: „Bezugnahmen auf die aufgehobene Verordnung gelten als Bezugnahmen auf die vorliegende Verordnung“; für Nr. 7 leitet Art. 3 RL (EU) 2023/2673 auf die VRRL um. Für Kreditverträge, die am 20. 11. 2026 bestehen, bleibt Nr. 14 unmittelbar maßgeblich: „Ungeachtet des Unterabsatzes 1 gilt für Kreditverträge, die am 20. November 2026 bestehen, bis zu deren Beendigung weiter die Richtlinie 2008/48/EG.“ Gleichlaufende Altverweise in Anhang I der Verbandsklagen-RL erfasst [EU-BEF-444](#eu-bef-444), den Parallelfall in der VRRL [EU-BEF-452](#eu-bef-452).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 21 RL (EU) 2020/1828 und Art. 47 RL (EU) 2023/2225 bestimmen: „Bezugnahmen auf die aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende Richtlinie“; Art. 40 VO (EU) 2021/782: „Bezugnahmen auf die aufgehobene Verordnung gelten als Bezugnahmen auf die vorliegende Verordnung“; für Nr. 7 leitet Art. 3 RL (EU) 2023/2673 auf die VRRL um. Für Kreditverträge, die am 20. 11. 2026 bestehen, bleibt Nr. 14 unmittelbar maßgeblich: „Ungeachtet des Unterabsatzes 1 gilt für Kreditverträge, die am 20. November 2026 bestehen, bis zu deren Beendigung weiter die Richtlinie 2008/48/EG.“ Gleichlaufende Altverweise in Anhang I der Verbandsklagen-RL erfasst [EU-BEF-453](#eu-bef-453), den Parallelfall in der VRRL [EU-BEF-461](#eu-bef-461).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`). `cpcAnhangStatus` bildet die Umleitungsstichtage (`20230607`, `20260619`, `20261120`) als `.ueberUmleitungsnormInAnhang` ab und prüft sie in `cpc_anhang_zweiseitige_stichtagskanten`; die Fortgeltung für Altkreditverträge ist nicht gesondert modelliert.
 
 ---
 
-<a id="eu-bef-359"></a>
-### EU-BEF-359 — Redaktionsfehlverweis in Art. 16 Abs. 2 UAbs. 2 („Artikel 14 Absatz 2 Buchstabe a“ statt „Buchstabe b“) — durch UAbs. 3 und Auslegungszusammenhang aufgefangen
+<a id="eu-bef-366"></a>
+### EU-BEF-366 — Redaktionsfehlverweis in Art. 16 Abs. 2 UAbs. 2 („Artikel 14 Absatz 2 Buchstabe a“ statt „Buchstabe b“) — durch UAbs. 3 und Auslegungszusammenhang aufgefangen
 
 - **Rechtsakt / CELEX:** CRA (`02024R2847-20241120`)
 - **Normstelle:** Art. 16 Abs. 2 UAbs. 2–3 i.V.m. Art. 14 Abs. 2 Buchst. a–b
@@ -6169,8 +6290,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-360"></a>
-### EU-BEF-360 — Berichtigungsgeschichte zu Art. 64 Abs. 10 („Absätzen 3 bis 9“ → „Absätzen 2 bis 9“) samt Satzfehler „nicht für.“
+<a id="eu-bef-367"></a>
+### EU-BEF-367 — Berichtigungsgeschichte zu Art. 64 Abs. 10 („Absätzen 3 bis 9“ → „Absätzen 2 bis 9“) samt Satzfehler „nicht für.“
 
 - **Rechtsakt / CELEX:** CRA (`02024R2847-20241120`, `32024R2847`)
 - **Normstelle:** Art. 64 Abs. 10
@@ -6184,8 +6305,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-361"></a>
-### EU-BEF-361 — Deutsche Übersetzungsabweichung in Art. 25 Abs. 3 (»System« statt Marktauswirkungsbewertung) und dreisprachiger Binnenverweis in Abs. 4
+<a id="eu-bef-368"></a>
+### EU-BEF-368 — Deutsche Übersetzungsabweichung in Art. 25 Abs. 3 (»System« statt Marktauswirkungsbewertung) und dreisprachiger Binnenverweis in Abs. 4
 
 - **Rechtsakt / CELEX:** CRMA-VO (`02024R1252-20240503`).
 - **Normstelle:** Art. 25 Abs. 1–4.
@@ -6200,8 +6321,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-362"></a>
-### EU-BEF-362 — Verweis in Art. 38 Abs. 2, 3 und 6 auf einen nicht nummerierten »Art. 34 Abs. 1« statt auf den ersten Unterabsatz des Art. 34
+<a id="eu-bef-369"></a>
+### EU-BEF-369 — Verweis in Art. 38 Abs. 2, 3 und 6 auf einen nicht nummerierten »Art. 34 Abs. 1« statt auf den ersten Unterabsatz des Art. 34
 
 - **Rechtsakt / CELEX:** CRMA-VO (`02024R1252-20240503`).
 - **Normstelle:** Art. 38 Abs. 2, 3 und 6 i. V. m. Art. 34.
@@ -6216,8 +6337,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-363"></a>
-### EU-BEF-363 — Aufgehobener Ökodesign-Verweis in Art. 33 Abs. 2 CRMA: Umleitung auf Anhang IV ESPR nach Art. 79 Abs. 3 i. V. m. Anhang VIII und Übergang nach Abs. 1
+<a id="eu-bef-370"></a>
+### EU-BEF-370 — Aufgehobener Ökodesign-Verweis in Art. 33 Abs. 2 CRMA: Umleitung auf Anhang IV ESPR nach Art. 79 Abs. 3 i. V. m. Anhang VIII und Übergang nach Abs. 1
 
 - **Rechtsakt / CELEX:** CRMA-VO (`02024R1252-20240503`) & ESPR (`02024R1781-20240628`).
 - **Normstelle:** Art. 33 Abs. 2 CRMA; Art. 79 Abs. 1, 3 und Anhang VIII ESPR.
@@ -6233,8 +6354,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-364"></a>
-### EU-BEF-364 — Durch Berichtigung R(01) behobener historischer Chronologiebruch (sechs November- und zwei Mai-Stichtage in `32024R1252`)
+<a id="eu-bef-371"></a>
+### EU-BEF-371 — Durch Berichtigung R(01) behobener historischer Chronologiebruch (sechs November- und zwei Mai-Stichtage in `32024R1252`)
 
 - **Rechtsakt / CELEX:** CRMA-VO (`02024R1252-20240503`, `32024R1252`).
 - **Normstelle:** Art. 27 Abs. 6 und Abs. 7 Buchst. a, Art. 28 Abs. 2, Art. 31 Abs. 2, Art. 44 Abs. 1, Art. 47, Art. 48 Abs. 1 und Art. 49 Abs. 2.
@@ -6249,8 +6370,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-365"></a>
-### EU-BEF-365 — Berichtigung R(02): Systembezug in Art. 30 Abs. 4 und Wiedereinfügung der Batterien-VO (EU) 2023/1542 in Art. 43 Nr. 1
+<a id="eu-bef-372"></a>
+### EU-BEF-372 — Berichtigung R(02): Systembezug in Art. 30 Abs. 4 und Wiedereinfügung der Batterien-VO (EU) 2023/1542 in Art. 43 Nr. 1
 
 - **Rechtsakt / CELEX:** CRMA-VO (`02024R1252-20240503`, `32024R1252`).
 - **Normstelle:** Art. 30 Abs. 4 und Art. 43 Nr. 1.
@@ -6266,24 +6387,56 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-366"></a>
-### EU-BEF-366 — Ausgelaufene 15-Monats-Übergangsgrenze (24. 12. 2024) und Lücke vor Geltungsbeginn in Art. 4 Abs. 6
+<a id="eu-bef-373"></a>
+### EU-BEF-373 — De-Morgan-Verengung in der Überprüfungsklausel Art. 6 Abs. 1 Buchst. c CSRD (»weder … noch«), durch »insbesondere« aufgefangen
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `02022L2464-20260318`, `32026L0470`).
+- **Normstelle:** Art. 6 Abs. 1 Buchst. c RL (EU) 2022/2464 i. V. m. Art. 19a Abs. 1 RL 2013/34/EU.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `K` | `W1` | `B1`
+- **Lean-Beweise:** `EuLawLean/CSRD/GeltungSchwellenUndOmnibusStaffelung.lean` (`theorem art6_abs1_c_demorgan_luecke`).
+- **Externe Belege:** [DE CSRD 2026-03-18 Art. 6 Abs. 1](https://eur-lex.europa.eu/eli/dir/2022/2464/2026-03-18/deu), [EN CSRD 2026-03-18](https://eur-lex.europa.eu/eli/dir/2022/2464/2026-03-18/eng), [FR CSRD 2026-03-18](https://eur-lex.europa.eu/eli/dir/2022/2464/2026-03-18/fra).
+- **Sachverhalt & Auslösefall (AK-3):** Die materielle Berichtspflicht nach `Art. 19a Abs. 1` greift erst beim kumulativen Überschreiten beider Schwellen (`U > 450 Mio. EUR ∧ B > 1 000`). Das De-Morgan-Komplement der nicht erfassten großen Unternehmen lautet daher `U ≤ 450 Mio. EUR ∨ B ≤ 1 000`. Demgegenüber beschreibt die Überprüfungsklausel des **Art. 6 Abs. 1 Buchst. c RL (EU) 2022/2464** große Unternehmen mit »bei denen am Bilanzstichtag die Grenze **weder** von 450 000 000 EUR Nettoumsatzerlösen **noch** von durchschnittlich 1 000 Beschäftigten während des vorangegangenen Geschäftsjahres überschritten wird« (EN verknüpft beide verneinten Überschreitungen mit »and«, FR mit »et« — die Schnittmenge `U ≤ 450 Mio. EUR ∧ B ≤ 1 000`). Gemischte Großunternehmen wie `600 Mio. EUR / 800` oder `400 Mio. EUR / 1 200` liegen sowohl außerhalb der Omnibus-I-Pflicht als auch außerhalb der ausdrücklich genannten Teilgruppe.
+- **Wirkung & Begründung (AK-2):** Logische Fassungsunschärfe ohne bindende Rechtsfolgenbeschränkung (`K`/`W1`): Da `Art. 6 Abs. 1 Buchst. c` den Prüfauftrag der Kommission (Bericht bis `30. April 2031`) ausdrücklich mit »**insbesondere** in Bezug auf« einleitet (`in particular` / `en particulier`), werden die gemischten Quadranten durch die benannte Teilgruppe nicht vom Prüfauftrag ausgeschlossen.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Unmittelbar durch das nicht abschließende Wort »insbesondere« in Art. 6 Abs. 1 Buchst. c aufgefangen; zudem betrifft die Klausel lediglich den Evaluationsauftrag der Kommission (`Art. 6`), keine Unternehmenspflicht. Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Theorem `art6_abs1_c_demorgan_luecke` konstruiert den Zeugen `u = 600 000 000`, `b = 800` als großes Unternehmen außerhalb von `Art. 19a Abs. 1` und außerhalb der wörtlichen `weder-noch`-Schnittmenge (`B1`; Bezugsjahrunterschied DE vs. EN/FR gesondert in `EU-BEF-069`).
+
+---
+
+<a id="eu-bef-374"></a>
+### EU-BEF-374 — Veralteter Verweis in Art. 19a Abs. 8 RL 2013/34/EU auf den durch Omnibus I gestrichenen Absatz 6
+
+- **Rechtsakt / CELEX:** CSRD (`02013L0034-20260318`, `32026L0470`).
+- **Normstelle:** Art. 19a Abs. 8 RL 2013/34/EU i. V. m. Art. 2 Nr. 4 Buchst. c RL (EU) 2026/470.
+- **Fassung / Stand:** Konsolidierte Fassung 18. 3. 2026 nach Omnibus I `RL (EU) 2026/470` (DE, EN und FR übereinstimmend), Stand 11. 12. 2026.
+- **Klassifizierung:** `V` | `W1` | `B2`
+- **Quellenbeleg:** `sources/extracts/02013L0034-20260318.txt` (Art. 19a Abs. 8) und `sources/extracts/32026L0470.txt` (Art. 2 Nr. 4 Buchst. c).
+- **Externe Belege:** [DE Bilanz-RL 2026-03-18 Art. 19a Abs. 8](https://eur-lex.europa.eu/eli/dir/2013/34/2026-03-18/deu), [DE Omnibus I Art. 2 Nr. 4 Buchst. c](https://eur-lex.europa.eu/eli/dir/2026/470/oj/deu).
+- **Sachverhalt & Auslösefall (AK-3):** Art. 2 Nr. 4 Buchst. c Omnibus I (`RL (EU) 2026/470`) ordnet ausdrücklich an: »Die Absätze 6 und 7 werden gestrichen.« Der gestrichene Absatz 6 a. F. erlaubte bestimmten KMU sowie kleinen und nicht komplexen Instituten und firmeneigenen (Rück-)Versicherungsunternehmen eine **vereinfachte Berichterstattung** (während das befristete KMU-Wahlrecht zur Nichtaufnahme in Absatz 7 a. F. stand). Unmittelbar danach verweist **Art. 19a Abs. 8** in DE, EN und FR weiterhin auf das gestrichene Regime: »Bei Unternehmen, die die Anforderungen der Absätze 1 bis 4 des vorliegenden Artikels erfüllen, **und Unternehmen, die von der Ausnahmeregelung nach Absatz 6 des vorliegenden Artikels Gebrauch machen**, wird davon ausgegangen, dass sie die Anforderung von Artikel 19 Absatz 1 Unterabsatz 3 erfüllen.«
+- **Wirkung & Begründung (AK-2):** Redaktionell stehengebliebener Binnenverweis ohne materiellen Schaden (`V`/`W1`): Durch Streichung des Abs. 6 (und Wegfall kapitalmarktorientierter KMU aus `Art. 19a Abs. 1`) läuft die zweite Alternative der Erfüllungsfiktion ins Leere, während der tragende erste Zweig für Unternehmen, die Abs. 1 bis 4 erfüllen, uneingeschränkt wirksam bleibt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Unmittelbar abgegrenzt durch die Streichungsanordnung in `Art. 2 Nr. 4 Buchst. c RL (EU) 2026/470` sowie die erste Alternative des `Art. 19a Abs. 8` (Erfüllung von Abs. 1–4). Keine EuGH-Entscheidung.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`) zwischen `02013L0034-20260318` (`Art. 19a Abs. 8`) und `32026L0470` (`Art. 2 Nr. 4 Buchst. c`).
+
+---
+
+<a id="eu-bef-375"></a>
+### EU-BEF-375 — Ausgelaufene 15-Monats-Übergangsgrenze (24. 12. 2024) und Lücke vor Geltungsbeginn in Art. 4 Abs. 6
 
 - **Rechtsakt / CELEX:** DGA (`02022R0868-20220603`)
 - **Normstelle:** Art. 4 Abs. 6
 - **Fassung / Stand:** Konsolidierte Fassung vom 3. 6. 2022 (`02022R0868-20220603`), Stand 10. 12. 2026; Geltung bis: 24. 12. 2024
 - **Klassifizierung:** `G` | `W1` | `B1`
 - **Lean-Beweise:** `EuLawLean/DGA/OeffentlicheDaten.lean` (`theorem art4_6_uebergangsfrist_grenzen`, `theorem art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn`)
-- **Externe Belege:** DGA ErwG 14 (`32022R0868`: Beendigung langfristiger Vereinbarungen innerhalb von 30 Monaten nach Inkrafttreten); vgl. zu den Altverträgen unter Erfüllung von Abs. 2–3 [EU-BEF-073](#eu-bef-073).
+- **Externe Belege:** DGA ErwG 14 (`32022R0868`: Beendigung langfristiger Vereinbarungen innerhalb von 30 Monaten nach Inkrafttreten); vgl. zu den Altverträgen unter Erfüllung von Abs. 2–3 [EU-BEF-080](#eu-bef-080).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 4 Abs. 6 ordnet für vor dem 23. Juni 2022 geschlossene, die Absätze 2 und 3 nicht erfüllende Ausschließlichkeitsvereinbarungen die Beendigung „zum Ende des anwendbaren Vertrags, auf jeden Fall aber zum 24. Dezember 2024“ an — das sind rechnerisch 30 Monate ab Inkrafttreten (23. 6. 2022), aber nur 15 Monate ab Geltungsbeginn am 24. September 2023 nach Art. 38 (`art4_6_uebergangsfrist_grenzen`), sodass zwischen Inkrafttreten und Geltungsbeginn keine DGA-Durchsetzung griff (`art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn`). Am Stichtag 24. Dezember 2024 tritt der harte Ablauf-Cliff ein (`20241224` noch erfasst, `20241225` beendet).
 - **Wirkung & Begründung (AK-2):** Zeitlicher Schwellensprung (`G`), der allerdings zum aktuellen Stand (10. 12. 2026) mit Ablauf des **24. 12. 2024** ohne verbleibende zukünftige Rechtsfolge ausgelaufen ist (`W1`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Stichtagsregelung in Art. 4 Abs. 6 i.V.m. ErwG 14 (30 Monate Übergangszeit ab Inkrafttreten am 23. 6. 2022), die bestehende Altverträge benachteiligt bzw. beendet und keine Schutzlücke für Neuverträge eröffnet. Für Altverträge, die Abs. 2–3 *erfüllen* aber länger als 12 Monate laufen, besteht allerdings das gesonderte Übergangsproblem nach [EU-BEF-073](#eu-bef-073) fort.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Bewusste Stichtagsregelung in Art. 4 Abs. 6 i.V.m. ErwG 14 (30 Monate Übergangszeit ab Inkrafttreten am 23. 6. 2022), die bestehende Altverträge benachteiligt bzw. beendet und keine Schutzlücke für Neuverträge eröffnet. Für Altverträge, die Abs. 2–3 *erfüllen* aber länger als 12 Monate laufen, besteht allerdings das gesonderte Übergangsproblem nach [EU-BEF-080](#eu-bef-080) fort.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell beweist beidseitig die Stichtagsgrenzen rund um den 24. 12. 2024 (`20241224` vs. `20241225`, `art4_6_uebergangsfrist_grenzen`) sowie die zeitliche Lücke vor dem 24. 9. 2023 (`art4_6_luecke_zwischen_inkrafttreten_und_geltungsbeginn`).
 
 ---
 
-<a id="eu-bef-367"></a>
-### EU-BEF-367 — Ausgelassene Jahreszahl „2022“ in Art. 24 Abs. 2 der deutschen Fassung — durch Art. 24 Abs. 1 UAbs. 2 aufgefangen
+<a id="eu-bef-376"></a>
+### EU-BEF-376 — Ausgelassene Jahreszahl „2022“ in Art. 24 Abs. 2 der deutschen Fassung — durch Art. 24 Abs. 1 UAbs. 2 aufgefangen
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`)
 - **Normstelle:** Art. 24 Abs. 2 i.V.m. Art. 24 Abs. 1 UAbs. 2
@@ -6298,8 +6451,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-368"></a>
-### EU-BEF-368 — Veraltete Verweise auf aufgehobene RL 2002/65/EG und RL 2003/98/EG in Art. 3 Abs. 5 DIRL — gesetzlich umgeleitet
+<a id="eu-bef-377"></a>
+### EU-BEF-377 — Veraltete Verweise auf aufgehobene RL 2002/65/EG und RL 2003/98/EG in Art. 3 Abs. 5 DIRL — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Digitale-Inhalte-RL (`02019L0770-20190522`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 3 Abs. 5 Buchst. e und Buchst. h
@@ -6314,15 +6467,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-369"></a>
-### EU-BEF-369 — Redaktionsfehlverweis in Art. 26 Abs. 11 Buchst. a (DE/EN: „Absatz 8 Unterabsatz 2“ statt „Unterabsatz 3“) — durch Del. VO 2025/1190 aufgelöst
+<a id="eu-bef-378"></a>
+### EU-BEF-378 — Redaktionsfehlverweis in Art. 26 Abs. 11 Buchst. a (DE/EN: „Absatz 8 Unterabsatz 2“ statt „Unterabsatz 3“) — durch Del. VO 2025/1190 aufgelöst
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`)
 - **Normstelle:** Art. 26 Abs. 11 Buchst. a i.V.m. Art. 26 Abs. 8
 - **Fassung / Stand:** Konsolidierte Fassung vom 27. 12. 2022 (`02022R2554-20221227`), Stand 10. 12. 2026
 - **Klassifizierung:** `V` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02022R2554-20221227.txt` (Art. 26 Abs. 1, Abs. 8 UAbs. 2–3 und Abs. 11 Buchst. a)
-- **Externe Belege:** Delegierte Verordnung (EU) 2025/1190 (TLPT-RTS), ELI `https://eur-lex.europa.eu/eli/reg_del/2025/1190/oj`; englische Fassung von Art. 26 Abs. 11 Buchst. a aus CELLAR `32022R2554` (*„paragraph 8, second subparagraph“*); vgl. strukturell ähnlich zum CRA [EU-BEF-359](#eu-bef-359).
+- **Externe Belege:** Delegierte Verordnung (EU) 2025/1190 (TLPT-RTS), ELI `https://eur-lex.europa.eu/eli/reg_del/2025/1190/oj`; englische Fassung von Art. 26 Abs. 11 Buchst. a aus CELLAR `32022R2554` (*„paragraph 8, second subparagraph“*); vgl. strukturell ähnlich zum CRA [EU-BEF-366](#eu-bef-366).
 - **Sachverhalt & Auslösefall (AK-3):** Für den Erlass technischer Regulierungsstandards zur Ermittlung der TLPT-pflichtigen Finanzunternehmen verweist Art. 26 Abs. 11 Buchst. a sowohl in der deutschen Fassung („die für die Zwecke der Anwendung von Absatz 8 Unterabsatz 2 herangezogenen Kriterien;“) als auch in der englischen Fassung auf Absatz 8 **Unterabsatz 2**. Absatz 8 Unterabsatz 2 regelt jedoch ausschließlich den Einsatz interner bzw. externer Prüfer, während die Kriterien zur Ermittlung der TLPT-pflichtigen Finanzunternehmen — auf die Art. 26 Abs. 1 Satz 1 zutreffend mit „Gemäß Absatz 8 Unterabsatz 3 des vorliegenden Artikels ermittelte Finanzunternehmen“ abstellt — in **Unterabsatz 3** stehen.
 - **Wirkung & Begründung (AK-2):** Ursache ist ein offensichtlicher interner Binnenverweisfehler (`V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil Systematik, Normzweck (Art. 26 Abs. 1 Satz 1 und Abs. 8 UAbs. 3) sowie die inzwischen erlassene Delegierte Verordnung (EU) 2025/1190 den Auftrag eindeutig auf Unterabsatz 3 beziehen und rechtlich auflösen.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Systematische Auslegung über Art. 26 Abs. 1 Satz 1 i.V.m. Abs. 8 UAbs. 3 sowie faktische Erledigung der RTS-Ermächtigungsgrundlage durch Erlass des TLPT-RTS (Delegierte VO (EU) 2025/1190).
@@ -6330,8 +6483,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-370"></a>
-### EU-BEF-370 — Grenzabweichung bei kleiner EbAV: Art. 3 Nr. 53 (< 100 in DE/EN/FR) vs. ErwG 42 („nicht mehr als 100“)
+<a id="eu-bef-379"></a>
+### EU-BEF-379 — Grenzabweichung bei kleiner EbAV: Art. 3 Nr. 53 (< 100 in DE/EN/FR) vs. ErwG 42 („nicht mehr als 100“)
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`, `32022R2554`)
 - **Normstelle:** Art. 3 Nr. 53 i.V.m. Art. 16 Abs. 1 und ErwG 42
@@ -6346,15 +6499,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-371"></a>
-### EU-BEF-371 — Nur-deutsche Übersetzungsfehler (Art. 16 Abs. 3, Art. 28 Abs. 2 und Abs. 9) sowie Berichtigung zu Art. 6 Abs. 8 Buchst. h (ABl. L 90822/2024)
+<a id="eu-bef-380"></a>
+### EU-BEF-380 — Nur-deutsche Übersetzungsfehler (Art. 16 Abs. 3, Art. 28 Abs. 2 und Abs. 9) sowie Berichtigung zu Art. 6 Abs. 8 Buchst. h (ABl. L 90822/2024)
 
 - **Rechtsakt / CELEX:** DORA (`02022R2554-20221227`, `32022R2554`)
 - **Normstelle:** Art. 6 Abs. 8 Buchst. h, Art. 16 Abs. 3 Buchst. a, Art. 28 Abs. 2 und Art. 28 Abs. 9 UAbs. 1 Satz 2
 - **Fassung / Stand:** Konsolidierte Fassung inkl. Berichtigung ABl. L 90822 vom 19. 12. 2024 (`02022R2554-20221227`) & Erstfassung (`32022R2554`), Stand 10. 12. 2026
 - **Klassifizierung:** `S` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02022R2554-20221227.txt` (Art. 6 Abs. 8 Buchst. h, Art. 16 Abs. 3 Buchst. a, Art. 28 Abs. 2 Satz 1, Art. 28 Abs. 9 UAbs. 1), `sources/extracts/32022R2554.txt` (Erstfassung Art. 6 Abs. 8 Buchst. h)
-- **Externe Belege:** Berichtigung ABl. L 90822 vom 19. 12. 2024; englische Sprachfassung aus CELLAR `32022R2554` (*„paragraph 1, second subparagraph, point (a)“* in Art. 16 Abs. 3 Buchst. a; *„Financial entities“* in Art. 28 Abs. 2; *„draft implementing technical standards“* in Art. 28 Abs. 9); Delegierte VO (EU) 2024/1774 (zu Art. 16 Abs. 3); Durchführungsverordnung (EU) 2024/2956 (zu Art. 28 Abs. 9); vgl. ähnlich zu Redaktionsfehlern [EU-BEF-347](#eu-bef-347).
+- **Externe Belege:** Berichtigung ABl. L 90822 vom 19. 12. 2024; englische Sprachfassung aus CELLAR `32022R2554` (*„paragraph 1, second subparagraph, point (a)“* in Art. 16 Abs. 3 Buchst. a; *„Financial entities“* in Art. 28 Abs. 2; *„draft implementing technical standards“* in Art. 28 Abs. 9); Delegierte VO (EU) 2024/1774 (zu Art. 16 Abs. 3); Durchführungsverordnung (EU) 2024/2956 (zu Art. 28 Abs. 9); vgl. ähnlich zu Redaktionsfehlern [EU-BEF-354](#eu-bef-354).
 - **Sachverhalt & Auslösefall (AK-3):** Die deutsche Sprachfassung der DORA weist vier punktuelle Übersetzungs- und Redaktionsfehler auf: (1) In Art. 16 Abs. 3 Buchst. a verweist nur der deutsche Text auf „in Absatz 1 Unterabsatz 1 Buchstabe a“ (Unterabsatz 1 besitzt keine Buchstaben; englisch korrekt *„second subparagraph“*). (2) Art. 28 Abs. 2 Satz 1 beginnt deutsch mit „Finanzinstitute, bei denen es sich weder um die in Artikel 16 Absatz 1 Unterabsatz 1 genannten Unternehmen noch um Kleinstunternehmen handelt“, obwohl der definierte Oberbegriff nach Art. 2 Abs. 2 „Finanzunternehmen“ lautet (englisch *„Financial entities“*). (3) Art. 28 Abs. 9 UAbs. 1 verlangt in Satz 1 „Entwürfe technischer Durchführungsstandards“, in Satz 2 jedoch versehentlich „diese Entwürfe technischer Regulierungsstandards“ (englisch einheitlich ITS). (4) In der Erstfassung (`32022R2554`) bezog Art. 6 Abs. 8 Buchst. h („für IKT-bezogene Vorfälle eine Kommunikationsstrategie dargelegt wird, die gemäß Artikel 14 offengelegt werden muss“) die Offenlegungspflicht sprachlich schief auf die Strategie statt auf die Vorfälle (durch Berichtigung ABl. L 90822/2024 behoben: „für den Fall von IKT-bezogenen Vorfällen, die gemäß Artikel 14 offengelegt werden müssen, eine Kommunikationsstrategie dargelegt wird“).
 - **Wirkung & Begründung (AK-2):** Ursache sind isolierte Übersetzungsfehler bzw. bereits berichtigte Redaktionsversehen (`S`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), da eindeutige Kontextverweise, übereinstimmende sonstige Sprachfassungen und bereits erlassene Ausführungsrechtsakte (Del. VO (EU) 2024/1774 bzw. DVO (EU) 2024/2956) bzw. die Berichtigung ABl. L 90822/2024 jede Fehlsteuerung ausschließen.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 6 Abs. 8 Buchst. h wurde förmlich berichtigt; Art. 16 Abs. 3 und Art. 28 Abs. 9 sind durch die erlassenen delegierten/Durchführungsrechtsakte konkretisiert; Art. 28 Abs. 2 folgt aus der Legaldefinition des Art. 2 Abs. 2 i.V.m. dem Verweis auf Art. 16 Abs. 1 und Kleinstunternehmen (Art. 3 Nr. 60).
@@ -6362,8 +6515,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-372"></a>
-### EU-BEF-372 — Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen
+<a id="eu-bef-381"></a>
+### EU-BEF-381 — Auslassung von VLOSE in Art. 15 Abs. 2 — durch Art. 42 Abs. 1 rechtlich aufgefangen
 
 - **Rechtsakt / CELEX:** Gesetz über digitale Dienste / DSA (EU) 2022/2065 (`32022R2065`)
 - **Normstelle:** Art. 15 Abs. 2 i.V.m. Art. 42 Abs. 1
@@ -6372,13 +6525,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/DSA/Kleinunternehmen.lean` (`theorem art15_suchmaschine_wortlaut`, `theorem art15_suchmaschine_systematisch`), `EuLawLean/DSA/Pflichten.lean` (`theorem kleine_sehr_grosse_suche_art15`)
 - **Sachverhalt & Auslösefall (AK-3):** Art. 15 Abs. 2 nimmt Kleinst- und Kleinunternehmen von der jährlichen Transparenzberichtspflicht nach Art. 15 Abs. 1 aus, soweit sie „nicht als sehr große Online-Plattform im Sinne von Artikel 33 dieser Verordnung gelten“ — sehr große Online-Suchmaschinen (VLOSE) sind in diesem Wortlaut nicht erwähnt. Für eine benannte VLOSE im KMU-Status weichen isolierte Wortlautlesart (`art15_suchmaschine_wortlaut`) und systematische Lesart (`art15_suchmaschine_systematisch`) daher voneinander ab.
 - **Wirkung & Begründung (AK-2):** Ursache ist eine redaktionelle Auslassung im Normtext (`K`). Die Wirkung ist klar `W1` (**ausdrücklich kein materielles Loophole**), weil Art. 42 Abs. 1 eine ausdrückliche gesetzliche Auffang- und Spezialnorm enthält: „Anbieter sehr großer Online-Plattformen oder sehr großer Online-Suchmaschinen veröffentlichen spätestens zwei Monate nach dem in Artikel 33 Absatz 6 Unterabsatz 2 genannten Anwendungsbeginn und danach mindestens alle sechs Monate die in Artikel 15 genannten Berichte.“ Eine VLOSE im KMU-Status bleibt über Art. 42 Abs. 1 stets zur Veröffentlichung der Art.-15-Berichte verpflichtet (`kleine_sehr_grosse_suche_art15`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktionelles Versehen in Art. 15 Abs. 2, das durch Art. 42 Abs. 1 (lex specialis für Abschnitt 5) vollständig aufgefangen wird. Die übrigen, nicht aufgefangenen KMU-Asymmetrien des DSA sind separat in [`EU-BEF-093`](#eu-bef-093) erfasst.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktionelles Versehen in Art. 15 Abs. 2, das durch Art. 42 Abs. 1 (lex specialis für Abschnitt 5) vollständig aufgefangen wird. Die übrigen, nicht aufgefangenen KMU-Asymmetrien des DSA sind separat in [`EU-BEF-100`](#eu-bef-100) erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Lean-Modell dokumentiert sowohl die Textauslassung in Art. 15 Abs. 2 als auch das zwingende Eingreifen von Art. 42 Abs. 1 (`kleine_sehr_grosse_suche_art15`) direkt aus dem Verordnungswortlaut.
 
 ---
 
-<a id="eu-bef-373"></a>
-### EU-BEF-373 — Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen
+<a id="eu-bef-382"></a>
+### EU-BEF-382 — Veralteter Verweis auf aufgehobene VO (EG) Nr. 45/2001 — durch Art. 99 VO (EU) 2018/1725 aufgefangen
 
 - **Rechtsakt / CELEX:** DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 2 Abs. 3
@@ -6393,8 +6546,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-374"></a>
-### EU-BEF-374 — Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert
+<a id="eu-bef-383"></a>
+### EU-BEF-383 — Verweis- und Redaktionsfehler der Erstfassung ABl. L 119/1 durch Berichtigung ABl. L 127/2 (C2) korrigiert
 
 - **Rechtsakt / CELEX:** DSGVO (`02016R0679-20160504`, `32016R0679`)
 - **Normstelle:** Art. 15 Abs. 4, Art. 20 Abs. 4 und Art. 83 Abs. 1
@@ -6409,8 +6562,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-375"></a>
-### EU-BEF-375 — Art. 17 Abs. 3 verweist auf gestrichenen Art. 14 Abs. 1 RL 2000/31/EG — aufgefangen durch Art. 89 Abs. 2 DSA
+<a id="eu-bef-384"></a>
+### EU-BEF-384 — Art. 17 Abs. 3 verweist auf gestrichenen Art. 14 Abs. 1 RL 2000/31/EG — aufgefangen durch Art. 89 Abs. 2 DSA
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`) i.V.m. DSA (`32022R2065`)
 - **Normstelle:** Art. 17 Abs. 3 UAbs. 1–2 i.V.m. Art. 2 Abs. 4 Buchst. b und Art. 89 Abs. 1–2 DSA
@@ -6421,13 +6574,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** RL (EU) 2019/790 (ELI `http://data.europa.eu/eli/dir/2019/790/oj`) und VO (EU) 2022/2065 (ELI `http://data.europa.eu/eli/reg/2022/2065/oj`).
 - **Sachverhalt & Auslösefall (AK-3):** Nach Art. 17 Abs. 3 UAbs. 1 „so findet die Beschränkung der Verantwortlichkeit nach Artikel 14 Absatz 1 der Richtlinie 2000/31/EG auf die in diesem Artikel beschriebenen Situationen keine Anwendung“. Seit dem 17. 2. 2024 gilt jedoch: „Die Artikel 12 bis 15 der Richtlinie 2000/31/EG werden gestrichen“ (Art. 89 Abs. 1 DSA). Ein ahnungsloser Hosting-Anbieter, der als OCSSP öffentlich wiedergibt, verliert das Haftungsprivileg im Anwendungsbereich des Art. 17 vor und ab dem Stichtag (`.nein`) und behält es für Zwecke außerhalb der DSM-RL (`.ja`), ab dem 17. 2. 2024 deckungsgleich mit Art. 6 DSA (`cross_act_art17_3_ausschluss_vs_dsa_art6`, Allgemeinsatz `art17_3_uabs2_ab_20240217_identisch_mit_dsa_art6`).
 - **Wirkung & Begründung (AK-2):** Ursache ist ein stehengebliebener Verweis auf eine gestrichene Norm (`V`). Die Wirkung ist `W1`, weil Art. 89 Abs. 2 DSA anordnet: „Bezugnahmen auf die Artikel 12 bis 15 der Richtlinie 2000/31/EG gelten jeweils als Bezugnahmen auf die Artikel 4, 5, 6 und 8 dieser Verordnung“; der Ausschluss richtet sich seither gegen Art. 6 Abs. 1 DSA (kein materielles Loophole).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Zusätzlich lässt der DSA nach Art. 2 Abs. 4 Buchst. b „die Unionsvorschriften auf dem Gebiet des Urheberrechts und der verwandten Schutzrechte“ unberührt (ebenso ErwG 11 DSA mit ausdrücklicher Nennung der RL (EU) 2019/790). Art. 17 Abs. 3 UAbs. 2 erhält das Privileg für Zwecke außerhalb der Richtlinie. Gleichartige, durch Art. 89 Abs. 2 DSA aufgefangene Altverweise in der E-Commerce-RL: [EU-BEF-378](#eu-bef-378).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Zusätzlich lässt der DSA nach Art. 2 Abs. 4 Buchst. b „die Unionsvorschriften auf dem Gebiet des Urheberrechts und der verwandten Schutzrechte“ unberührt (ebenso ErwG 11 DSA mit ausdrücklicher Nennung der RL (EU) 2019/790). Art. 17 Abs. 3 UAbs. 2 erhält das Privileg für Zwecke außerhalb der Richtlinie. Gleichartige, durch Art. 89 Abs. 2 DSA aufgefangene Altverweise in der E-Commerce-RL: [EU-BEF-387](#eu-bef-387).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** `hostingPrivilegFuerOcsspArt17Abs3` delegiert außerhalb des Art. 17 unmittelbar an `ECommerce.hostingHaftungsausschlussNachDatum` und damit ab dem 17. 2. 2024 an `DSA.haftungsausschlussArt6`; die Abgrenzung des Anwendungsbereichs des Art. 17 im Einzelfall geht als Parameter ein.
 
 ---
 
-<a id="eu-bef-376"></a>
-### EU-BEF-376 — Unberührtheitsklausel des Art. 1 Abs. 2 nennt nur Art. 24, obwohl Art. 17 Abs. 3 das Hosting-Privileg verdrängt
+<a id="eu-bef-385"></a>
+### EU-BEF-385 — Unberührtheitsklausel des Art. 1 Abs. 2 nennt nur Art. 24, obwohl Art. 17 Abs. 3 das Hosting-Privileg verdrängt
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`)
 - **Normstelle:** Art. 1 Abs. 2 vs. Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65
@@ -6441,8 +6594,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-377"></a>
-### EU-BEF-377 — Art. 17 Abs. 3 UAbs. 1 „in diesem Artikel“ (DE, DA, FI) vs. „dieser Richtlinie“ (21 Fassungen und DE-ErwG 65)
+<a id="eu-bef-386"></a>
+### EU-BEF-386 — Art. 17 Abs. 3 UAbs. 1 „in diesem Artikel“ (DE, DA, FI) vs. „dieser Richtlinie“ (21 Fassungen und DE-ErwG 65)
 
 - **Rechtsakt / CELEX:** DSM-Urheberrechts-RL (`02019L0790-20190517`, `32019L0790`)
 - **Normstelle:** Art. 17 Abs. 3 UAbs. 1 i.V.m. ErwG 65
@@ -6457,8 +6610,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-378"></a>
-### EU-BEF-378 — Altverweise auf gestrichene Art. 12–15 in Art. 16 Abs. 1a und Art. 21 Abs. 2 — aufgefangen durch Art. 89 Abs. 2 DSA
+<a id="eu-bef-387"></a>
+### EU-BEF-387 — Altverweise auf gestrichene Art. 12–15 in Art. 16 Abs. 1a und Art. 21 Abs. 2 — aufgefangen durch Art. 89 Abs. 2 DSA
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`) i.V.m. DSA (`32022R2065`)
 - **Normstelle:** Art. 16 Abs. 1 Buchst. a und Art. 21 Abs. 2 i.V.m. Art. 89 Abs. 2 DSA
@@ -6474,8 +6627,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-379"></a>
-### EU-BEF-379 — Altverweise in der konsolidierten Fassung auf aufgehobene Richtlinien (95/46/EG, 97/66/EG, 97/7/EG, 98/34/EG, 89/48/EWG, 98/27/EG u. a.) — gesetzlich aufgefangen
+<a id="eu-bef-388"></a>
+### EU-BEF-388 — Altverweise in der konsolidierten Fassung auf aufgehobene Richtlinien (95/46/EG, 97/66/EG, 97/7/EG, 98/34/EG, 89/48/EWG, 98/27/EG u. a.) — gesetzlich aufgefangen
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`) i.V.m. Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 1 Abs. 5 Buchst. b, Art. 2 Buchst. a und g, Art. 5 Abs. 1 Buchst. g, Art. 7 Abs. 2, Art. 18 Abs. 2, Anhang
@@ -6490,8 +6643,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-380"></a>
-### EU-BEF-380 — Englischer Druckfehler im Anhang („consumer contacts“ statt „consumer contracts“) — einheitlich aufgefangen
+<a id="eu-bef-389"></a>
+### EU-BEF-389 — Englischer Druckfehler im Anhang („consumer contacts“ statt „consumer contracts“) — einheitlich aufgefangen
 
 - **Rechtsakt / CELEX:** E-Commerce-RL (`02000L0031-20240217`, `32000L0031`)
 - **Normstelle:** Anhang, 6. Gedankenstrich
@@ -6506,8 +6659,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-381"></a>
-### EU-BEF-381 — Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm
+<a id="eu-bef-390"></a>
+### EU-BEF-390 — Restverweis auf gestrichenen Art. 19 Abs. 4 eIDAS in historischer Inkrafttretensnorm
 
 - **Rechtsakt / CELEX:** eIDAS-VO (EU) Nr. 910/2014 konsolidiert (`02014R0910-20241018`) & NIS-2-RL (EU) 2022/2555 (`32022L2555`)
 - **Normstelle:** eIDAS Art. 52 Abs. 2 Buchst. a i.V.m. NIS-2 Art. 42
@@ -6516,13 +6669,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/02014R0910-20241018.txt` (Art. 52 Abs. 2 Buchst. a), `sources/extracts/32022L2555.txt` (Art. 42)
 - **Sachverhalt & Auslösefall (AK-3):** Art. 42 der NIS-2-Richtlinie hat Art. 19 eIDAS mit Wirkung zum 18. 10. 2024 vollständig gestrichen. In der historischen Inkrafttretensvorschrift des Art. 52 Abs. 2 Buchst. a eIDAS blieb jedoch der Verweis auf Artikel 19 Absatz 4 unverändert stehen.
 - **Wirkung & Begründung (AK-2):** Ursache ist ein ins Leere laufender Normverweis (`V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil Art. 52 Abs. 2 Buchst. a ausschließlich den historischen Geltungsbeginn (17. 9. 2014) regelte und nach Streichung von Art. 19 als gegenstandslose Norm keinerlei verbleibende Rechtsfolge entfaltet.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktioneller Restverweis ohne materielle Bedeutung. Die materiellen Meldefrist-Friktionen nach Streichung von Art. 19 betreffen nicht Art. 52, sondern Art. 19a / Art. 24 Abs. 2 Buchst. fb / NIS-2 Art. 23 und sind separat in [`EU-BEF-106`](#eu-bef-106) erfasst.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Redaktioneller Restverweis ohne materielle Bedeutung. Die materiellen Meldefrist-Friktionen nach Streichung von Art. 19 betreffen nicht Art. 52, sondern Art. 19a / Art. 24 Abs. 2 Buchst. fb / NIS-2 Art. 23 und sind separat in [`EU-BEF-113`](#eu-bef-113) erfasst.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein redaktioneller Befund im konsolidierten Primärtext (`B2`); Art. 52 ist im Lean-Modell bewusst nicht als aktive Pflichtnorm formalisiert.
 
 ---
 
-<a id="eu-bef-382"></a>
-### EU-BEF-382 — Deutsche Fassung des Art. 10 Abs. 4 ohne angemessene Frist für die Abhilfe, durch Art. 9 Abs. 10 Satz 3 aufgefangen
+<a id="eu-bef-391"></a>
+### EU-BEF-391 — Deutsche Fassung des Art. 10 Abs. 4 ohne angemessene Frist für die Abhilfe, durch Art. 9 Abs. 10 Satz 3 aufgefangen
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 10 Abs. 4 i.V.m. Art. 9 Abs. 10 und ErwG 43
@@ -6537,8 +6690,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-383"></a>
-### EU-BEF-383 — Deutsche Fassung verengt klägergünstigere Regeln in Art. 20 Abs. 3 auf eine Beweislastregelung, durch Art. 27 Abs. 1 aufgefangen
+<a id="eu-bef-392"></a>
+### EU-BEF-392 — Deutsche Fassung verengt klägergünstigere Regeln in Art. 20 Abs. 3 auf eine Beweislastregelung, durch Art. 27 Abs. 1 aufgefangen
 
 - **Rechtsakt / CELEX:** Entgelttransparenz-RL (`32023L0970`)
 - **Normstelle:** Art. 20 Abs. 3 i.V.m. Art. 18 Abs. 3 und Art. 27 Abs. 1
@@ -6553,8 +6706,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-384"></a>
-### EU-BEF-384 — Eigenständiger deutscher Listeneintrag Arabische Republik ohne staatlichen Bezug
+<a id="eu-bef-393"></a>
+### EU-BEF-393 — Eigenständiger deutscher Listeneintrag Arabische Republik ohne staatlichen Bezug
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), DVO (EU) 2025/1093 (`32025R1093`).
 - **Normstelle:** Art. 29 Abs. 2 EUDR; Art. 1 Abs. 1–2 und Anhang DVO (EU) 2025/1093.
@@ -6569,8 +6722,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-385"></a>
-### EU-BEF-385 — Art. 25 Abs. 1 EUDR verweist weiter auf RL 2008/99/EG mit gesetzlicher Umleitung
+<a id="eu-bef-394"></a>
+### EU-BEF-394 — Art. 25 Abs. 1 EUDR verweist weiter auf RL 2008/99/EG mit gesetzlicher Umleitung
 
 - **Rechtsakt / CELEX:** VO (EU) 2023/1115 (`02023R1115-20260918`), Änderungs-VO (EU) 2025/2650 (`32025R2650`), Umweltstrafrechts-RL (EU) 2024/1203 (`32024L1203`).
 - **Normstelle:** Art. 25 Abs. 1 EUDR i. d. F. von Art. 1 Nr. 16 Buchst. a VO (EU) 2025/2650; Art. 26 und Art. 28 Abs. 1 RL (EU) 2024/1203.
@@ -6579,13 +6732,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/02023R1115-20260918.txt` (Art. 25 Abs. 1), `sources/extracts/32025R2650.txt` (Art. 1 Nr. 16 Buchst. a), `sources/extracts/32024L1203.txt` (Art. 26, Art. 28 Abs. 1 und ErwG 69–70).
 - **Sachverhalt & Auslösefall (AK-3):** Bei der Sanktionsprüfung für einen EUDR-Verstoß in einem gebundenen Mitgliedstaat steht im konsolidierten Art. 25 Abs. 1 weiterhin die RL 2008/99/EG. Die Bezugnahme gilt dort kraft Art. 26 als Bezugnahme auf RL (EU) 2024/1203. In Dänemark und Irland greift weiterhin die RL 2008/99/EG.
 - **Wirkung & Begründung (AK-2):** `V` beschreibt den fortgeschriebenen Altverweis. `W1` folgt aus der ausdrücklichen Umleitung für gebundene und der Fortgeltung für nicht gebundene Mitgliedstaaten.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 26 ordnet sowohl Ersetzung und Umleitung als auch Fortgeltung an. Art. 28 Abs. 1 bestimmt die nationale Umsetzungsfrist. Die Normtexte lösen die Zuordnung unmittelbar. Zum vergleichbaren Fall [EU-BEF-358](#eu-bef-358).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 26 ordnet sowohl Ersetzung und Umleitung als auch Fortgeltung an. Art. 28 Abs. 1 bestimmt die nationale Umsetzungsfrist. Die Normtexte lösen die Zuordnung unmittelbar. Zum vergleichbaren Fall [EU-BEF-365](#eu-bef-365).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die gesetzliche Umleitung ist textgeprüft. Die nationale Strafbarkeit im konkreten EUDR-Fall hat eigene Voraussetzungen, insbesondere nach Art. 3 Abs. 2 Buchst. p und Art. 4 Abs. 1–2 der Nachfolgerichtlinie.
 
 ---
 
-<a id="eu-bef-386"></a>
-### EU-BEF-386 — Gegenstandsloser Art. 15 Abs. 1a nach Ungültigerklärung der Vorratsdatenspeicherungs-RL 2006/24/EG (Digital Rights Ireland)
+<a id="eu-bef-395"></a>
+### EU-BEF-395 — Gegenstandsloser Art. 15 Abs. 1a nach Ungültigerklärung der Vorratsdatenspeicherungs-RL 2006/24/EG (Digital Rights Ireland)
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`)
 - **Normstelle:** Art. 15 Abs. 1a
@@ -6600,8 +6753,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-387"></a>
-### EU-BEF-387 — Veraltete Verweise auf aufgehobene Datenschutz-RL 95/46/EG und die Art.-29-Datenschutzgruppe — durch Art. 94 Abs. 2 DSGVO aufgefangen
+<a id="eu-bef-396"></a>
+### EU-BEF-396 — Veraltete Verweise auf aufgehobene Datenschutz-RL 95/46/EG und die Art.-29-Datenschutzgruppe — durch Art. 94 Abs. 2 DSGVO aufgefangen
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG, konsolidierte Fassung (`02002L0058-20091219`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 1 Abs. 2, Art. 2 Einl. und Buchst. f, Art. 4 Abs. 1a, Art. 5 Abs. 3, Art. 13 Abs. 2, Art. 15 Abs. 1–3 i.V.m. DSGVO Art. 94 Abs. 2
@@ -6610,13 +6763,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/ePrivacy/GeltungUndVertraulichkeit.lean` (`theorem einwilligung_umleitung_deckt_dsgvo_geltungsbeginn`, `theorem stichtagsgrenzen_beidseitig`)
 - **Sachverhalt & Auslösefall (AK-3):** Art. 2 Buchst. f definiert die Einwilligung als „die Einwilligung der betroffenen Person im Sinne von Richtlinie 95/46/EG“; Art. 15 Abs. 3 verweist auf die „gemäß Artikel 29 der Richtlinie 95/46/EG eingesetzte Datenschutzgruppe“. Auslösefall: Eine Cookie-Einwilligung am 24. 5. 2018 richtet sich nach RL 95/46/EG, dieselbe Einwilligung am 25. 5. 2018 nach Art. 4 Nr. 11 und Art. 7 DSGVO (bewiesen in `einwilligung_umleitung_deckt_dsgvo_geltungsbeginn` und `stichtagsgrenzen_beidseitig`).
 - **Wirkung & Begründung (AK-2):** Ursache sind statische Verweise auf einen aufgehobenen Rechtsakt (`V`). Art. 94 Abs. 2 DSGVO leitet sie verbindlich um: „Verweise auf die aufgehobene Richtlinie gelten als Verweise auf die vorliegende Verordnung.“ Verweise auf die Art.-29-Gruppe gelten als Verweise auf den Europäischen Datenschutzausschuss (`W1`, kein materielles Loophole).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Der EuGH wendet den Einwilligungsbegriff der DSGVO über diese Umleitung auf Art. 5 Abs. 3 an (*Planet49*, C-673/17). Für Art. 15 Abs. 2 (Kapitel III RL 95/46/EG) ist die Zuordnung zu Kapitel VIII DSGVO im Einzelnen Auslegungsfrage (vgl. [EU-BEF-124](#eu-bef-124)); parallel zu anderen Rechtsakten vgl. [EU-BEF-443](#eu-bef-443).
-- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell leitet den Einwilligungsmaßstab über `EuLawLean.DSGVO.zeitlichAnwendbar` ab; die übrigen Verweisumleitungen sind dokumentiert, aber nicht einzeln formalisiert. Die Umleitung des Verweises auf RL 2002/21/EG behandelt [EU-BEF-119](#eu-bef-119).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Der EuGH wendet den Einwilligungsbegriff der DSGVO über diese Umleitung auf Art. 5 Abs. 3 an (*Planet49*, C-673/17). Für Art. 15 Abs. 2 (Kapitel III RL 95/46/EG) ist die Zuordnung zu Kapitel VIII DSGVO im Einzelnen Auslegungsfrage (vgl. [EU-BEF-131](#eu-bef-131)); parallel zu anderen Rechtsakten vgl. [EU-BEF-452](#eu-bef-452).
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell leitet den Einwilligungsmaßstab über `EuLawLean.DSGVO.zeitlichAnwendbar` ab; die übrigen Verweisumleitungen sind dokumentiert, aber nicht einzeln formalisiert. Die Umleitung des Verweises auf RL 2002/21/EG behandelt [EU-BEF-126](#eu-bef-126).
 
 ---
 
-<a id="eu-bef-388"></a>
-### EU-BEF-388 — Deutsche Fassung „verschlüsseln“ in Art. 4 Abs. 3 UAbs. 3 vs. EN/FR/IT/ES „unverständlich“ — durch Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 aufgefangen
+<a id="eu-bef-397"></a>
+### EU-BEF-397 — Deutsche Fassung „verschlüsseln“ in Art. 4 Abs. 3 UAbs. 3 vs. EN/FR/IT/ES „unverständlich“ — durch Art. 4 Abs. 1–2 VO (EU) Nr. 611/2013 aufgefangen
 
 - **Rechtsakt / CELEX:** ePrivacy-RL 2002/58/EG (`02002L0058-20091219`) & Durchführungsverordnung (EU) Nr. 611/2013 (`32013R0611`)
 - **Normstelle:** Art. 4 Abs. 3 UAbs. 3 Satz 2 i.V.m. VO 611/2013 Art. 4 Abs. 1–2
@@ -6631,8 +6784,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-389"></a>
-### EU-BEF-389 — Art. 34 Abs. 5 verweist in DE auf Glücksspielausnahmen, in EN und FR auf die verstärkte Sorgfalt im selben Artikel
+<a id="eu-bef-398"></a>
+### EU-BEF-398 — Art. 34 Abs. 5 verweist in DE auf Glücksspielausnahmen, in EN und FR auf die verstärkte Sorgfalt im selben Artikel
 
 - **Rechtsakt / CELEX:** EU-Geldwäscheverordnung / AMLR (`32024R1624`)
 - **Normstelle:** Art. 34 Abs. 5 UAbs. 1 und Abs. 4 gegenüber Art. 4
@@ -6647,8 +6800,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-390"></a>
-### EU-BEF-390 — Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen
+<a id="eu-bef-399"></a>
+### EU-BEF-399 — Veraltete Verweise auf aufgehobene RL 90/314/EWG — durch Art. 29 RL (EU) 2015/2302 aufgefangen
 
 - **Rechtsakt / CELEX:** Fluggastrechte-VO (`32004R0261`), Schiffs-Fahrgastrechte-VO (`32010R1177`), Bus-Fahrgastrechte-VO (`32011R0181`), Pauschalreiserichtlinie (`32015L2302`) & Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** VO 261 Art. 2 Buchst. d–e, Art. 3 Abs. 6, Art. 8 Abs. 2; VO 181 Art. 2 Abs. 8, Art. 3 Buchst. i; VO 1177 Art. 3 Buchst. q, Art. 21; Rom I Art. 6 Abs. 4 Buchst. b i.V.m. RL (EU) 2015/2302 Art. 29
@@ -6663,8 +6816,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-391"></a>
-### EU-BEF-391 — Verweise auf RL (EU) 2015/849 ab 10. 7. 2027 über Art. 77 AMLD6 und Art. 89 AMLR umgeleitet – ohne Tabellenzeilen für Art. 18 Abs. 5–6, 19a und 19b AMLD4
+<a id="eu-bef-400"></a>
+### EU-BEF-400 — Verweise auf RL (EU) 2015/849 ab 10. 7. 2027 über Art. 77 AMLD6 und Art. 89 AMLR umgeleitet – ohne Tabellenzeilen für Art. 18 Abs. 5–6, 19a und 19b AMLD4
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 4 Abs. 5, Art. 7 Abs. 5, Art. 14 Abs. 7, Art. 16 Abs. 4, Art. 24, Art. 29, Art. 30 und Art. 38 (Bezugnahmen auf RL (EU) 2015/849)
@@ -6673,14 +6826,14 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Lean-Beweise:** `EuLawLean/Geldtransfer/DatenschutzSanktionenUndBruecken.lean` (`theorem amld4_verweis_umleitung_20270710_kante`)
 - **Externe Belege:** RL (EU) 2024/1640 (AMLD6), ELI http://data.europa.eu/eli/dir/2024/1640/oj, Art. 77 UAbs. 1 »Directive (EU) 2015/849 is repealed with effect from 10 July 2027.«, UAbs. 2 »References to the repealed Directive shall be construed as references to this Directive and to Regulation (EU) 2024/1624 and shall be read in accordance with the correlation table in the Annex to this Directive.«; VO (EU) 2024/1624 (AMLR), ELI http://data.europa.eu/eli/reg/2024/1624/oj, Art. 89 »References to Directive (EU) 2015/849 shall be construed as references to this Regulation and to Directive (EU) 2024/1640 and read in accordance with the correlation table set out in Annex VI to this Regulation.«, Art. 90 UAbs. 2 (Geltung ab 10. 7. 2027); Entsprechungstabellen Anhang VI AMLR und Anhang AMLD6: Zeilen zu Art. 18 Abs. 1–4, Art. 18a Abs. 1–5, »Article 19 – Article 36«, dann Art. 20 – keine Zeilen zu Art. 18 Abs. 5–6, 19a und 19b (CELLAR-Abruf vom 11. 12. 2026); inhaltlicher Nachfolger von Art. 19a ist Art. 40 AMLR (»Measures to mitigate risks in relation to transactions with a self-hosted address«).
 - **Sachverhalt & Auslösefall (AK-3):** Die TFR II verweist vielfach auf die RL (EU) 2015/849: Überprüfungsfiktionen (Art. 4 Abs. 5, Art. 7 Abs. 5, Art. 14 Abs. 7, Art. 16 Abs. 4 auf Art. 13, 14 Abs. 5 und 40), zentrale Kontaktstelle (Art. 24 auf Art. 45 Abs. 9), Mindestsanktionen (Art. 29 auf Art. 59) und Bekanntmachung (Art. 30 auf Art. 60); Art. 38 fügt Art. 18 Abs. 5–6, 19a und 19b in die Richtlinie ein. Die Richtlinie gilt bis 9. 7. 2027 (`20270709` → noch in Kraft). Ab `20270710` wird ein Verweis auf Art. 13 über die Entsprechungstabellen umgeleitet, ein Verweis auf Art. 19a oder 19b findet keine Tabellenzeile (Lean: `.umgeleitetUeberEntsprechungstabelle` gegenüber `.umleitungOhneTabellenzeileLuecke`).
-- **Wirkung & Begründung (AK-2):** Ursache sind Verweise auf eine ab 10. 7. 2027 aufgehobene Richtlinie (`V`). Die Wirkung ist `W1`: Art. 77 UAbs. 2 AMLD6 und Art. 89 AMLR leiten alle Bezugnahmen um. Für die durch Art. 38 eingefügten Artikel fehlen zwar Tabellenzeilen, die TFR II nennt sie aber nur in den Unbeschadet-Klauseln der Art. 14 Abs. 5 und Art. 16 Abs. 2 (EU-BEF-392) und in der Änderungsvorschrift selbst; die allgemeine Umleitungsregel greift auch ohne Tabellenzeile, und Art. 40 AMLR gilt unmittelbar. Eine materielle Rechtsfolge verbleibt nicht (gleich gelagert EU-BEF-390).
+- **Wirkung & Begründung (AK-2):** Ursache sind Verweise auf eine ab 10. 7. 2027 aufgehobene Richtlinie (`V`). Die Wirkung ist `W1`: Art. 77 UAbs. 2 AMLD6 und Art. 89 AMLR leiten alle Bezugnahmen um. Für die durch Art. 38 eingefügten Artikel fehlen zwar Tabellenzeilen, die TFR II nennt sie aber nur in den Unbeschadet-Klauseln der Art. 14 Abs. 5 und Art. 16 Abs. 2 (EU-BEF-401) und in der Änderungsvorschrift selbst; die allgemeine Umleitungsregel greift auch ohne Tabellenzeile, und Art. 40 AMLR gilt unmittelbar. Eine materielle Rechtsfolge verbleibt nicht (gleich gelagert EU-BEF-399).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 37 Abs. 1 TFR II verpflichtet die Kommission, die Verordnung binnen 12 Monaten nach Inkrafttreten der AMLR (9. 7. 2024) zu überprüfen und gegebenenfalls Änderungen vorzuschlagen; eine Änderung der TFR II ist bis 11. 12. 2026 nicht erlassen (einzige Konsolidierung `02023R1113-20230609`). EuGH-Rechtsprechung fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** `Amld4NormKategorie` und `bestimmeAmld4VerweisStatus` unterscheiden Normen mit und ohne Tabellenzeile; die Tabellen selbst sind nicht zeilenweise formalisiert.
 
 ---
 
-<a id="eu-bef-392"></a>
-### EU-BEF-392 — Unbeschadet-Klausel in Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 verweist auf Art. 19b (Korrespondenzbeziehungen) statt Art. 19a (selbst gehostete Adressen) RL (EU) 2015/849
+<a id="eu-bef-401"></a>
+### EU-BEF-401 — Unbeschadet-Klausel in Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 verweist auf Art. 19b (Korrespondenzbeziehungen) statt Art. 19a (selbst gehostete Adressen) RL (EU) 2015/849
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 i.V.m. Art. 38 Nr. 4
@@ -6690,13 +6843,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** EN Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 »in accordance with Article 19b of Directive (EU) 2015/849«, FR »conformément à l’article 19 ter de la directive (UE) 2015/849« (ELI http://data.europa.eu/eli/reg/2023/1113/oj); EBA/GL/2024/11 Rn. 88 knüpft die Risikominderung bei selbst gehosteten Adressen an »Article 19a(1)«.
 - **Sachverhalt & Auslösefall (AK-3):** Beide Klauseln lauten „Unbeschadet der speziellen gemäß Artikel 19b der Richtlinie (EU) 2015/849 getroffenen risikomindernden Maßnahmen“ (Art. 16 Abs. 2 mit Komma). Art. 38 Nr. 4 fügt aber zwei Artikel ein: Art. 19a verpflichtet, das Risiko zu bewerten, „das mit an eine selbst gehostete Adresse gerichteten oder von dort stammenden Kryptowertetransfers verbunden ist“; Art. 19b betrifft „grenzüberschreitenden Korrespondenzbankbeziehungen“ mit Respondenzeinrichtungen außerhalb der Union. Auslösefall: Ein CASP sucht für einen Transfer an eine selbst gehostete Adresse die in Bezug genommenen risikomindernden Maßnahmen in Art. 19b und findet nur Korrespondenzpflichten.
 - **Wirkung & Begründung (AK-2):** Ursache ist ein fehlerhafter Binnenverweis in allen drei geprüften Sprachen (`V`). Die Wirkung ist `W1`: Die Unbeschadet-Klausel hat keinen eigenen Regelungsgehalt; Art. 19a gilt über die nationale Umsetzung eigenständig (bis 9. 7. 2027), danach Art. 40 VO (EU) 2024/1624. Die Eigentumsprüfung nach Art. 14 Abs. 5 UAbs. 2 und Art. 16 Abs. 2 UAbs. 2 ist vom Fehlverweis nicht berührt.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Keine Berichtigung (R(01) nur Titel, R(02) nur SPA). Die Entsprechungstabellen von AMLR und AMLD6 enthalten für Art. 19a und 19b keine Zeilen (EU-BEF-391). EuGH-Rechtsprechung fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Keine Berichtigung (R(01) nur Titel, R(02) nur SPA). Die Entsprechungstabellen von AMLR und AMLD6 enthalten für Art. 19a und 19b keine Zeilen (EU-BEF-400). EuGH-Rechtsprechung fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell zitiert „Artikel 19b“ wörtlich und prüft die Risikominderung nach Art. 19a getrennt von der Ausführungssperre des Art. 14 Abs. 8 (`selfHostedRisikominderungAmlErfuellt`); der Fehler steht im Normtext.
 
 ---
 
-<a id="eu-bef-393"></a>
-### EU-BEF-393 — Art. 21 Abs. 1 UAbs. 2 verweist auf „Artikel 15 Absatz 1“, obwohl Art. 15 keine Absätze hat (DE, EN, FR)
+<a id="eu-bef-402"></a>
+### EU-BEF-402 — Art. 21 Abs. 1 UAbs. 2 verweist auf „Artikel 15 Absatz 1“, obwohl Art. 15 keine Absätze hat (DE, EN, FR)
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 21 Abs. 1 UAbs. 2 i.V.m. Art. 15 und Art. 17 Abs. 1 UAbs. 2
@@ -6711,8 +6864,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-394"></a>
-### EU-BEF-394 — Aus VO (EU) 2015/847 übernommene Altverfahrens-Aufbewahrung ab 25. 6. 2015 (Art. 26 Abs. 3): Höchstfrist endete am 25. 6. 2025, sechs Monate nach Geltungsbeginn
+<a id="eu-bef-403"></a>
+### EU-BEF-403 — Aus VO (EU) 2015/847 übernommene Altverfahrens-Aufbewahrung ab 25. 6. 2015 (Art. 26 Abs. 3): Höchstfrist endete am 25. 6. 2025, sechs Monate nach Geltungsbeginn
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`)
 - **Normstelle:** Art. 26 Abs. 3 Satz 1–2 i.V.m. Art. 40 UAbs. 2
@@ -6727,8 +6880,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-395"></a>
-### EU-BEF-395 — Adressatenstellung von Alt-CASP im MiCA-Übergang (Art. 143 Abs. 3) unter Art. 3 Nr. 15 TFR II („gemäß Artikel 59“) offen – erledigt seit 1. 7. 2026
+<a id="eu-bef-404"></a>
+### EU-BEF-404 — Adressatenstellung von Alt-CASP im MiCA-Übergang (Art. 143 Abs. 3) unter Art. 3 Nr. 15 TFR II („gemäß Artikel 59“) offen – erledigt seit 1. 7. 2026
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`) & MiCA (`02023R1114-20240109`)
 - **Normstelle:** Art. 3 Nr. 15, Art. 38 Nr. 1 und Art. 40 TFR II i.V.m. Art. 3 Abs. 1 Nr. 15, Art. 143 Abs. 3 und Art. 149 Abs. 2 MiCA
@@ -6743,8 +6896,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-396"></a>
-### EU-BEF-396 — Deutsche Redaktionsversehen in Art. 5 Abs. 1, Art. 6 Abs. 2, Art. 18, Art. 21 Abs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 und ErwG 55 (ohne Rechtsfolge)
+<a id="eu-bef-405"></a>
+### EU-BEF-405 — Deutsche Redaktionsversehen in Art. 5 Abs. 1, Art. 6 Abs. 2, Art. 18, Art. 21 Abs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 und ErwG 55 (ohne Rechtsfolge)
 
 - **Rechtsakt / CELEX:** Geldtransfer-VO / TFR II (`02023R1113-20230609`, `32023R1113`)
 - **Normstelle:** Art. 5 Abs. 1, Art. 6 Abs. 2 UAbs. 2 Buchst. b, Art. 18, Art. 21 Abs. 1 UAbs. 1, Art. 22, Art. 28 Abs. 3, Art. 38 Nr. 2 Buchst. c und ErwG 55
@@ -6759,8 +6912,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-397"></a>
-### EU-BEF-397 — Redaktionelle Fehler in der deutschen Fassung („Zahlungsdienstleiter“, „Verordnung Nr. (EU)“, „Online-Schnittstelle“)
+<a id="eu-bef-406"></a>
+### EU-BEF-406 — Redaktionelle Fehler in der deutschen Fassung („Zahlungsdienstleiter“, „Verordnung Nr. (EU)“, „Online-Schnittstelle“)
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 1 Abs. 6, Art. 2 Nr. 7 und 16, Art. 10 Abs. 1–2
@@ -6775,8 +6928,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-398"></a>
-### EU-BEF-398 — Erledigte Änderungsnormen in Art. 10 Abs. 1 und 3 auf aufgehobene Durchsetzungsakte (VO 2006/2004, RL 2009/22/EG)
+<a id="eu-bef-407"></a>
+### EU-BEF-407 — Erledigte Änderungsnormen in Art. 10 Abs. 1 und 3 auf aufgehobene Durchsetzungsakte (VO 2006/2004, RL 2009/22/EG)
 
 - **Rechtsakt / CELEX:** Geoblocking-VO (`32018R0302`)
 - **Normstelle:** Art. 10 Abs. 1 und 3
@@ -6791,8 +6944,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-399"></a>
-### EU-BEF-399 — Zwangsgeldpflicht nur für Maßnahmen nach Art. 10 und 12, nicht nach Art. 9 — über Art. 4 Abs. 3 Buchst. b–c und Art. 10/12 aufgefangen
+<a id="eu-bef-408"></a>
+### EU-BEF-408 — Zwangsgeldpflicht nur für Maßnahmen nach Art. 10 und 12, nicht nach Art. 9 — über Art. 4 Abs. 3 Buchst. b–c und Art. 10/12 aufgefangen
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`)
 - **Normstelle:** Art. 16 UAbs. 2 i.V.m. UAbs. 1, Art. 9 Abs. 1 und Art. 4 Abs. 3 Buchst. b–c
@@ -6807,8 +6960,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-400"></a>
-### EU-BEF-400 — Veralteter Verweis auf die aufgehobene Datenschutz-RL 95/46/EG in Art. 9 Abs. 4 — durch Art. 94 Abs. 2 DSGVO aufgefangen
+<a id="eu-bef-409"></a>
+### EU-BEF-409 — Veralteter Verweis auf die aufgehobene Datenschutz-RL 95/46/EG in Art. 9 Abs. 4 — durch Art. 94 Abs. 2 DSGVO aufgefangen
 
 - **Rechtsakt / CELEX:** Geschäftsgeheimnis-RL (`32016L0943`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 9 Abs. 4 und ErwG 35 i.V.m. DSGVO Art. 94 Abs. 2
@@ -6818,13 +6971,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** EN Art. 9 Abs. 4: *„shall be carried out in accordance with Directive 95/46/EC“*; FR: *„est effectué conformément à la directive 95/46/CE“*; COM(2026) 1186 final (CELEX `52026PC1186`).
 - **Sachverhalt & Auslösefall (AK-3):** Art. 9 Abs. 4 bestimmt: „Jede Verarbeitung personenbezogener Daten gemäß den Absätzen 1, 2 oder 3 erfolgt gemäß der Richtlinie 95/46/EG.“ ErwG 35 verweist zusätzlich auf Art. 8 Abs. 5 der RL 95/46/EG. Auslösefall: Ein Gericht schwärzt in der nicht vertraulichen Fassung einer Entscheidung (Art. 9 Abs. 2 UAbs. 2 Buchst. c) Zeugendaten; die RL 95/46/EG ist aufgehoben („Die Richtlinie 95/46/EG wird mit Wirkung vom 25. Mai 2018 aufgehoben.“).
 - **Wirkung & Begründung (AK-2):** Ursache ist ein statischer Verweis auf einen aufgehobenen Rechtsakt (`V`). Art. 94 Abs. 2 DSGVO leitet ihn verbindlich um: „Verweise auf die aufgehobene Richtlinie gelten als Verweise auf die vorliegende Verordnung.“ Der Verweis in ErwG 35 auf Art. 8 Abs. 5 RL 95/46/EG entspricht heute Art. 10 DSGVO. Wirkung `W1`, kein materielles Loophole.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 94 Abs. 2 DSGVO ist eine ausdrückliche Umleitungsnorm; Art. 9 Abs. 4 ist zudem Katalognorm des Art. 1 Abs. 1 UAbs. 2 und bindet damit auch weitergehenden nationalen Schutz an die DSGVO. EN und FR verweisen ebenso auf RL 95/46/EG (Externe Belege). Parallele Umleitungen nach Art. 94 Abs. 2 DSGVO: [EU-BEF-387](#eu-bef-387) und [EU-BEF-443](#eu-bef-443); entsprechend für RL 90/314/EWG: [EU-BEF-390](#eu-bef-390).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 94 Abs. 2 DSGVO ist eine ausdrückliche Umleitungsnorm; Art. 9 Abs. 4 ist zudem Katalognorm des Art. 1 Abs. 1 UAbs. 2 und bindet damit auch weitergehenden nationalen Schutz an die DSGVO. EN und FR verweisen ebenso auf RL 95/46/EG (Externe Belege). Parallele Umleitungen nach Art. 94 Abs. 2 DSGVO: [EU-BEF-396](#eu-bef-396) und [EU-BEF-452](#eu-bef-452); entsprechend für RL 90/314/EWG: [EU-BEF-399](#eu-bef-399).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Das Modell zitiert Art. 9 Abs. 4 (`art9_4`) und führt ihn im Obergrenzenkatalog (`art9_4_datenschutz`), formalisiert die Umleitung aber nicht; deshalb `B2`.
 
 ---
 
-<a id="eu-bef-401"></a>
-### EU-BEF-401 — Übergangsfrist Art. 26 Abs. 2: Sprachfassungsanomalien in DE, IT und NL durch Fristablauf erledigt
+<a id="eu-bef-410"></a>
+### EU-BEF-410 — Übergangsfrist Art. 26 Abs. 2: Sprachfassungsanomalien in DE, IT und NL durch Fristablauf erledigt
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`)
 - **Normstelle:** Art. 26 Abs. 2 i.V.m. Art. 8 Abs. 3 und 6
@@ -6839,8 +6992,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-402"></a>
-### EU-BEF-402 — Falsche Datumsangaben in den Anhangseinträgen zum DMA (Amtsblattdatum) und zur CSDDD (Erlassdatum)
+<a id="eu-bef-411"></a>
+### EU-BEF-411 — Falsche Datumsangaben in den Anhangseinträgen zum DMA (Amtsblattdatum) und zur CSDDD (Erlassdatum)
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`) & DMA (`32022R1925`)
 - **Normstelle:** Anhang Teil I.E.2 Ziff. vii und Teil I.J Ziff. iv i.V.m. Art. 51 DMA
@@ -6855,8 +7008,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-403"></a>
-### EU-BEF-403 — Prozesskostenhilfe in grenzüberschreitenden Zivilverfahren mit Verweis auf die Mediations-RL 2008/52/EG statt auf die PKH-RL 2003/8/EG
+<a id="eu-bef-412"></a>
+### EU-BEF-412 — Prozesskostenhilfe in grenzüberschreitenden Zivilverfahren mit Verweis auf die Mediations-RL 2008/52/EG statt auf die PKH-RL 2003/8/EG
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`)
 - **Normstelle:** Art. 20 Abs. 1 Buchst. c samt Fußnote i.V.m. ErwG 99
@@ -6871,8 +7024,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-404"></a>
-### EU-BEF-404 — Anhang nennt aufgehobene Rechtsakte (RL 2001/95/EG, 1999/44/EG, 2008/48/EG, (EU) 2016/1148), aufgefangen durch Umleitungsnormen der Nachfolgeakte
+<a id="eu-bef-413"></a>
+### EU-BEF-413 — Anhang nennt aufgehobene Rechtsakte (RL 2001/95/EG, 1999/44/EG, 2008/48/EG, (EU) 2016/1148), aufgefangen durch Umleitungsnormen der Nachfolgeakte
 
 - **Rechtsakt / CELEX:** Hinweisgeber-RL (`02019L1937-20241230`, `32019L1937`) & GPSR (`02023R0988-20260529`), NIS-2-RL (`02022L2555-20221227`), Warenkauf-RL (`02019L0771-20260731`), Verbraucherkredit-RL (`02023L2225-20231030`)
 - **Normstelle:** Anhang Teil I.C.1 Ziff. i, Teil I.I Ziff. iv und vii, Teil I.J Ziff. iii i.V.m. ErwG 19; Art. 50 GPSR, Art. 44 NIS-2-RL, Art. 23 WKRL, Art. 47 CCD2
@@ -6887,8 +7040,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-405"></a>
-### EU-BEF-405 — PSD1-Altverweise in der IFReg werden seit 13. Januar 2018 gesetzlich auf die PSD2 umgeleitet
+<a id="eu-bef-414"></a>
+### EU-BEF-414 — PSD1-Altverweise in der IFReg werden seit 13. Januar 2018 gesetzlich auf die PSD2 umgeleitet
 
 - **Rechtsakt / CELEX:** Interbankenentgelte-VO / IFReg (`32015R0751`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 2 Nr. 24 und Art. 11 Abs. 3 IFReg; Art. 114 UAbs. 1 und 2 sowie Anhang II PSD2
@@ -6897,13 +7050,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Quellenbeleg:** `sources/extracts/32015R0751.txt` (Art. 2 Nr. 24, Art. 11 Abs. 3), `sources/extracts/02015L2366-20250117.txt` (Art. 62 Abs. 3–5, Art. 114 und Anhang II).
 - **Sachverhalt & Auslösefall (AK-3):** Ein Händler prüft 2018 nach dem 13. Januar, ob er auf eine unter Kapitel II IFReg fallende Verbraucherkarte einen Aufschlag erheben darf. Art. 11 Abs. 3 IFReg nennt noch die PSD1. Über Art. 114 UAbs. 2 und die Entsprechungstabelle ist der Verweis anhand der PSD2 zu lesen. Für die gedeckelte Karte gilt Art. 62 Abs. 4 PSD2. Die entsprechende Umleitung gilt auch für den PSD1-Anhang, auf den Art. 2 Nr. 24 IFReg bei der ZDL-Definition verweist.
 - **Wirkung & Begründung (AK-2):** `V`, weil die IFReg weiterhin die aufgehobene Richtlinie 2007/64/EG nennt. `W1`, weil Art. 114 UAbs. 2 PSD2 den Altverweis gesetzlich auffängt.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Die Aufhebung nach Art. 114 UAbs. 1 und die Umleitung nach UAbs. 2 greifen seit dem 13. Januar 2018. Die Entsprechungstabelle führt Art. 52 Abs. 3 PSD1 auf Art. 62 Abs. 3–5 PSD2 und den Zahlungsdienstekatalog vom PSD1-Anhang zu Anhang I PSD2. Art. 11 Abs. 3 IFReg verweist ebenfalls auf die Verbraucherrechte-RL, deren Art. 19 die Zahlungsentgelte in ihrem Anwendungsbereich begrenzt. Die Umleitung folgt unmittelbar aus der Vorschrift. Eine entsprechende gesetzliche Überleitung für andere Altverweise dokumentiert [EU-BEF-390](#eu-bef-390).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Die Aufhebung nach Art. 114 UAbs. 1 und die Umleitung nach UAbs. 2 greifen seit dem 13. Januar 2018. Die Entsprechungstabelle führt Art. 52 Abs. 3 PSD1 auf Art. 62 Abs. 3–5 PSD2 und den Zahlungsdienstekatalog vom PSD1-Anhang zu Anhang I PSD2. Art. 11 Abs. 3 IFReg verweist ebenfalls auf die Verbraucherrechte-RL, deren Art. 19 die Zahlungsentgelte in ihrem Anwendungsbereich begrenzt. Die Umleitung folgt unmittelbar aus der Vorschrift. Eine entsprechende gesetzliche Überleitung für andere Altverweise dokumentiert [EU-BEF-399](#eu-bef-399).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Der Befund beruht auf dem gesetzlichen Verweisweg. Die PSD2-Brücke in Lean veranschaulicht einen Teil der Rechtsfolgen nach dem Anwendungsstichtag. Sie entscheidet nicht über Aufschläge nach dem früheren PSD1-Regime.
 
 ---
 
-<a id="eu-bef-406"></a>
-### EU-BEF-406 — Der deutsche DSGVO-Verweis in Art. 27 Abs. 5 nennt Absatz 1 statt Nummer 1
+<a id="eu-bef-415"></a>
+### EU-BEF-415 — Der deutsche DSGVO-Verweis in Art. 27 Abs. 5 nennt Absatz 1 statt Nummer 1
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32016R0679`, `32024L1760`)
 - **Normstelle:** Art. 27 Abs. 5 Satz 2 i. V. m. Art. 4 Nr. 1 DSGVO und ErwG 76 der Erstfassung
@@ -6918,8 +7071,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-407"></a>
-### EU-BEF-407 — Art. 2 Abs. 5 verbindet die alternativen Richtlinientatbestände im deutschen Satz 1 mit und
+<a id="eu-bef-416"></a>
+### EU-BEF-416 — Art. 2 Abs. 5 verbindet die alternativen Richtlinientatbestände im deutschen Satz 1 mit und
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`)
 - **Normstelle:** Art. 2 Abs. 5 Satz 1 i. V. m. Satz 2 und Art. 2 Abs. 1–2
@@ -6934,8 +7087,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-408"></a>
-### EU-BEF-408 — Art. 27 verlangt fünf Jahre Veröffentlichung von Sanktionsbeschlüssen, ErwG 76 nennt drei Jahre
+<a id="eu-bef-417"></a>
+### EU-BEF-417 — Art. 27 verlangt fünf Jahre Veröffentlichung von Sanktionsbeschlüssen, ErwG 76 nennt drei Jahre
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32024L1760`)
 - **Normstelle:** Art. 27 Abs. 5 Satz 1 und ErwG 76 Satz 7 der Erstfassung
@@ -6950,8 +7103,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-409"></a>
-### EU-BEF-409 — Im deutschen Art. 8 Abs. 2 Buchst. a fehlt das Bezugswort Informationen
+<a id="eu-bef-418"></a>
+### EU-BEF-418 — Im deutschen Art. 8 Abs. 2 Buchst. a fehlt das Bezugswort Informationen
 
 - **Rechtsakt / CELEX:** Lieferketten-RL / CSDDD (`02024L1760-20260318`, `32026L0470`)
 - **Normstelle:** Art. 8 Abs. 2 Buchst. a i. V. m. Art. 4 Nr. 6 Buchst. a und ErwG 39 RL (EU) 2026/470
@@ -6966,8 +7119,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-410"></a>
-### EU-BEF-410 — Art. 46 Abs. 2 Buchst. c verweist auf Identifikations- statt Kontaktangaben (Art. 11 Abs. 5 statt 6) — durch Auffangtatbestand Buchst. d aufgefangen
+<a id="eu-bef-419"></a>
+### EU-BEF-419 — Art. 46 Abs. 2 Buchst. c verweist auf Identifikations- statt Kontaktangaben (Art. 11 Abs. 5 statt 6) — durch Auffangtatbestand Buchst. d aufgefangen
 
 - **Rechtsakt / CELEX:** Maschinen-VO (`02023R1230-20260727`)
 - **Normstelle:** Art. 46 Abs. 2 Buchst. c und d i.V.m. Art. 11 Abs. 5–6 und Art. 16 Abs. 2 Buchst. c
@@ -6982,8 +7135,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-411"></a>
-### EU-BEF-411 — Nur-deutsche Verweis- und Übersetzungsfehler (u. a. „Absatz 22“, „Marktteilnehmer“), von Berichtigung R(04) nicht erfasst
+<a id="eu-bef-420"></a>
+### EU-BEF-420 — Nur-deutsche Verweis- und Übersetzungsfehler (u. a. „Absatz 22“, „Marktteilnehmer“), von Berichtigung R(04) nicht erfasst
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 43 Abs. 4, Art. 49 Abs. 5, Art. 59 Abs. 1 Buchst. b, Art. 61 Abs. 1 UAbs. 1, Art. 70 Abs. 2, Art. 111 Abs. 5 Buchst. h
@@ -6993,13 +7146,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** EN- und FR-Fassung der VO (EU) 2023/1114, ELI `http://data.europa.eu/eli/reg/2023/1114/oj` (Art. 43 Abs. 4 `Article 22`; Art. 59 Abs. 1 Buchst. b `market operator` / `opérateur de marché`; Art. 61 Abs. 1: der Kunde veranlasst die Erbringung durch das Drittlandsunternehmen); Berichtigung `32023R1114R(04)`, ABl. L 2024/90658 vom 30. 10. 2024 (DE: nur Art. 20 Abs. 3 und der Begriff Krypto-Dienstleistung).
 - **Sachverhalt & Auslösefall (AK-3):** (1) Art. 43 Abs. 4 spricht von den „gemäß Absatz 22 eingegangenen Informationen“, obwohl Art. 43 nur elf Absätze hat; Art. 56 Abs. 3 nennt richtig „gegebenenfalls einschließlich der gemäß Artikel 22 eingegangenen Informationen“. (2) Art. 49 Abs. 5 nennt das „in Artikel 51 Unterabsatz 1 Absatz 1 Buchstabe d genannten Kryptowerte-Whitepaper“ statt Art. 51 Abs. 1 UAbs. 1 Buchst. d. (3) Art. 59 Abs. 1 Buchst. b zählt „eine Wertpapierfirma, ein Marktteilnehmer, ein E-Geld-Institut“ auf statt des Marktbetreibers; Art. 60 Abs. 6 spricht richtig von „Ein gemäß der Richtlinie 2014/65/EU zugelassener Marktbetreiber“. (4) Nach Art. 61 Abs. 1 UAbs. 1 beginnt der Kunde grammatisch selbst „auf ausschließlich eigenes Betreiben durch ein Unternehmen aus einem Drittland damit, eine Kryptowerte-Dienstleistung zu erbringen“. (5) Art. 70 Abs. 2: „die Eigentumsechte der Kunden zu schützen“. (6) Art. 111 Abs. 5 Buchst. h: „auch wenn sie — ja nach Fall — über die unter Buchstabe i oder j“.
 - **Wirkung & Begründung (AK-2):** Ursache sind Übersetzungs- und Redaktionsfehler der deutschen Fassung (`S`). Die Wirkung ist `W1`, kein materielles Loophole: (1), (2), (5) und (6) sind offenkundig und ohne Auslegungsspielraum; (3) fängt Art. 59 Abs. 1 Buchst. b selbst auf, weil er nur Unternehmen erfasst, „dem bzw. der es gemäß Artikel 60 gestattet ist“, und Art. 60 Abs. 6 den Marktbetreiber nennt; (4) löst die einheitliche Auslegung mit den übrigen Sprachfassungen und ErwG 75.
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Alle Sprachfassungen sind gleichrangig (EuGH C-283/81 *CILFIT*, Rn. 18). Die deutsche Berichtigung R(04) hat diese Stellen nicht erfasst. Gleich gelagert: EU-BEF-371 (DORA) und EU-BEF-432 (PSD2).
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Alle Sprachfassungen sind gleichrangig (EuGH C-283/81 *CILFIT*, Rn. 18). Die deutsche Berichtigung R(04) hat diese Stellen nicht erfasst. Gleich gelagert: EU-BEF-380 (DORA) und EU-BEF-441 (PSD2).
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Reiner Textbefund ohne eigenen Lean-Satz. Die Lean-Module verwenden die richtige Bedeutung (z. B. Konstruktor `marktbetreiber` und Eigeninitiative des Kunden in `reverseSolicitationZulaessigArt61`).
 
 ---
 
-<a id="eu-bef-412"></a>
-### EU-BEF-412 — Eintägige Stichtagslücke am 30. 12. 2024 für Marketingmitteilungen zu Alt-Token (DE/EN/FR „nach dem“/„after“/„après“)
+<a id="eu-bef-421"></a>
+### EU-BEF-421 — Eintägige Stichtagslücke am 30. 12. 2024 für Marketingmitteilungen zu Alt-Token (DE/EN/FR „nach dem“/„after“/„après“)
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`)
 - **Normstelle:** Art. 143 Abs. 2 Buchst. a i.V.m. Art. 149 Abs. 2
@@ -7009,13 +7162,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** EN- und FR-Fassung der VO (EU) 2023/1114, ELI `http://data.europa.eu/eli/reg/2023/1114/oj`: Art. 143 Abs. 2 Buchst. a `after 30 December 2024` / `après le 30 décembre 2024`.
 - **Sachverhalt & Auslösefall (AK-3):** Die Verordnung gilt nach Art. 149 Abs. 2 ab dem 30. 12. 2024 („Diese Verordnung gilt ab 30. Dezember 2024“). Für vor diesem Tag zum Handel zugelassene Kryptowerte gelten nach Art. 143 Abs. 2 aber „nur die folgenden Anforderungen“, darunter: „Die Artikel 7 und 9 gelten für Marketingmitteilungen, die nach dem 30. Dezember 2024 veröffentlicht werden“. Eine am 30. 12. 2024 veröffentlichte Marketingmitteilung zu einem Alt-Token war daher von Art. 7 und 9 nicht erfasst (Lean: `20241230` → `false`, `20241231` → `true`).
 - **Wirkung & Begründung (AK-2):** Ursache ist eine eintägige Stichtagskante (`G`), keine Sprachabweichung, weil DE, EN und FR übereinstimmen. Die Wirkung ist `W1`: Die Lücke betraf einen einzigen, abgelaufenen Tag und hat keine verbleibende Rechtsfolge (erledigte Norm).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Eine Auffangregel in der MiCA fehlt; für den 30. 12. 2024 galt das allgemeine Lauterkeitsrecht (UGP-RL) weiter. Gleich gelagerte erledigte Stichtagskanten: EU-BEF-434 und EU-BEF-437. EuGH-Rechtsprechung fehlt.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Eine Auffangregel in der MiCA fehlt; für den 30. 12. 2024 galt das allgemeine Lauterkeitsrecht (UGP-RL) weiter. Gleich gelagerte erledigte Stichtagskanten: EU-BEF-443 und EU-BEF-446. EuGH-Rechtsprechung fehlt.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Die Kante folgt aus dem Wortlaut „nach dem“ gegenüber „ab“. Das Modell rechnet mit Datumszahlen `JJJJMMTT`.
 
 ---
 
-<a id="eu-bef-413"></a>
-### EU-BEF-413 — Erledigter Verweisungsvorlauf auf DORA vor dem 17. 1. 2025 (ART-Emittenten ab 30. 6. 2024, CASP ab 30. 12. 2024)
+<a id="eu-bef-422"></a>
+### EU-BEF-422 — Erledigter Verweisungsvorlauf auf DORA vor dem 17. 1. 2025 (ART-Emittenten ab 30. 6. 2024, CASP ab 30. 12. 2024)
 
 - **Rechtsakt / CELEX:** Verordnung (EU) 2023/1114 (MiCA) (`02023R1114-20240109`) & DORA, VO (EU) 2022/2554 (`02022R2554-20221227`)
 - **Normstelle:** Art. 34 Abs. 10–11, Art. 68 Abs. 7 und Art. 149 Abs. 2–3 MiCA vs. Art. 2 Abs. 1 Buchst. f und Art. 64 DORA
@@ -7029,8 +7182,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-414"></a>
-### EU-BEF-414 — Deutsche Redaktionsfehler in Art. 27 Abs. 1 („Artikel 4“) und Art. 10 Abs. 9 („Absatz 12 Absatz 1“)
+<a id="eu-bef-423"></a>
+### EU-BEF-423 — Deutsche Redaktionsfehler in Art. 27 Abs. 1 („Artikel 4“) und Art. 10 Abs. 9 („Absatz 12 Absatz 1“)
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`, `32022L2555`)
 - **Normstelle:** Art. 10 Abs. 9 und Art. 27 Abs. 1
@@ -7041,12 +7194,12 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Sachverhalt & Auslösefall (AK-3):** Beide Fassungen (`32022L2555` und `02022L2555-20221227`) enthalten im Deutschen zwei offenkundige interne Verweis-Schreibfehler: Art. 27 Abs. 1 verweist für ENISA-Registermeldungen der zentralen Anlaufstellen auf „im Einklang mit Artikel 4“ (lex specialis!) statt auf **Absatz 4** (EN *»paragraph 4«* / FR *»paragraphe 4«*), und Art. 10 Abs. 9 benennt den gemäß „Absatz 12 Absatz 1“ benannten Koordinator statt **Artikel 12 Absatz 1** (EN *»Article 12(1)«* / FR *»l'article 12, paragraphe 1«*).
 - **Wirkung & Begründung (AK-2):** Eindeutig erkennbare Redaktions-/Übersetzungsversehen ohne materielle Auswirkung (`S` | `W1`).
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 27 Abs. 4 betrifft exakt die Weiterleitung durch zentrale Anlaufstellen (Art. 4 regelt Sektorakte), und Art. 10 kennt keinen Absatz 12 (die Koordinator-Benennung steht in Art. 12 Abs. 1); durch Systematik sowie die englische und französische Fassung eindeutig geheilt.
-- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`) unmittelbar aus dem lokalen Extrakt (vgl. Parallelfall `[`EU-BEF-428`](#eu-bef-428)`); ergänzend ist die Nachschlagezuordnung für Art. 27 Abs. 1 in `GeltungUndEinrichtungen.lean` (`art27_abs1_redaktionsfehler_de_vs_en_fr`) dokumentiert.
+- **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`) unmittelbar aus dem lokalen Extrakt (vgl. Parallelfall `[`EU-BEF-437`](#eu-bef-437)`); ergänzend ist die Nachschlagezuordnung für Art. 27 Abs. 1 in `GeltungUndEinrichtungen.lean` (`art27_abs1_redaktionsfehler_de_vs_en_fr`) dokumentiert.
 
 ---
 
-<a id="eu-bef-415"></a>
-### EU-BEF-415 — Berichtigung R(04) zu Art. 33 Abs. 4 („wesentliche“ → „wichtige Einrichtungen“)
+<a id="eu-bef-424"></a>
+### EU-BEF-424 — Berichtigung R(04) zu Art. 33 Abs. 4 („wesentliche“ → „wichtige Einrichtungen“)
 
 - **Rechtsakt / CELEX:** NIS-2-RL (`02022L2555-20221227`, `32022L2555`)
 - **Normstelle:** Art. 33 Abs. 4 Einleitungssatz
@@ -7061,8 +7214,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-416"></a>
-### EU-BEF-416 — Deutscher Übersetzungsfehler in Art. 3 Nr. 11 (»Richtlinie (EU) 2024/1252« statt Verordnung/Regulation/règlement)
+<a id="eu-bef-425"></a>
+### EU-BEF-425 — Deutscher Übersetzungsfehler in Art. 3 Nr. 11 (»Richtlinie (EU) 2024/1252« statt Verordnung/Regulation/règlement)
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 3 Nr. 11.
@@ -7077,8 +7230,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-417"></a>
-### EU-BEF-417 — Deutscher Verweisfehler in Art. 14 Abs. 3 (»in den Absätzen 38 und 39« statt Artikel 38 und 39 nach EN/FR)
+<a id="eu-bef-426"></a>
+### EU-BEF-426 — Deutscher Verweisfehler in Art. 14 Abs. 3 (»in den Absätzen 38 und 39« statt Artikel 38 und 39 nach EN/FR)
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 14 Abs. 3.
@@ -7093,8 +7246,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-418"></a>
-### EU-BEF-418 — Deutsche Phantomklausel »zur Änderung des Anhangs X« in Art. 46 Abs. 7 ohne Gegenstück in EN/FR und ohne nummerierten Anhang
+<a id="eu-bef-427"></a>
+### EU-BEF-427 — Deutsche Phantomklausel »zur Änderung des Anhangs X« in Art. 46 Abs. 7 ohne Gegenstück in EN/FR und ohne nummerierten Anhang
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`).
 - **Normstelle:** Art. 46 Abs. 7.
@@ -7109,8 +7262,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-419"></a>
-### EU-BEF-419 — Mehrfache deutsche Bezeichnung der NZIA als »Richtlinie« statt Verordnung in Art. 9 Abs. 9, Art. 23 Abs. 1 und DelVO (EU) 2025/1477 Art. 1 Nr. 2–3
+<a id="eu-bef-428"></a>
+### EU-BEF-428 — Mehrfache deutsche Bezeichnung der NZIA als »Richtlinie« statt Verordnung in Art. 9 Abs. 9, Art. 23 Abs. 1 und DelVO (EU) 2025/1477 Art. 1 Nr. 2–3
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`) & DelVO (`32025R1477`).
 - **Normstelle:** Art. 9 Abs. 9 und Art. 23 Abs. 1 NZIA; Art. 1 Nr. 2–3 DelVO (EU) 2025/1477.
@@ -7125,8 +7278,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-420"></a>
-### EU-BEF-420 — Abgelaufenes zweijähriges Vergabe-Übergangsfenster (Art. 49 Abs. 3) zum Geltungsbeginn der DVO (EU) 2026/718 am 30. Juni 2026
+<a id="eu-bef-429"></a>
+### EU-BEF-429 — Abgelaufenes zweijähriges Vergabe-Übergangsfenster (Art. 49 Abs. 3) zum Geltungsbeginn der DVO (EU) 2026/718 am 30. Juni 2026
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`) & DVO (`32026R0718`).
 - **Normstelle:** Art. 25 Abs. 1, 5 und Art. 49 Abs. 3 NZIA; Art. 2–3 und ErwG 16 DVO (EU) 2026/718.
@@ -7141,8 +7294,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-421"></a>
-### EU-BEF-421 — Französischer Verweisfehler in Art. 14 Abs. 6 (»paragraphe 4« statt Absatz 5 / paragraph 5 in DE und EN)
+<a id="eu-bef-430"></a>
+### EU-BEF-430 — Französischer Verweisfehler in Art. 14 Abs. 6 (»paragraphe 4« statt Absatz 5 / paragraph 5 in DE und EN)
 
 - **Rechtsakt / CELEX:** NZIA (`02024R1735-20250817`, `32024R1735`).
 - **Normstelle:** Art. 14 Abs. 4, 5 und 6.
@@ -7157,8 +7310,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-422"></a>
-### EU-BEF-422 — Gesetzlich umgeleitete Richtlinienverweise zu Begriffsbestimmungen und Datenschutz
+<a id="eu-bef-431"></a>
+### EU-BEF-431 — Gesetzlich umgeleitete Richtlinienverweise zu Begriffsbestimmungen und Datenschutz
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`)
 - **Normstelle:** Art. 2 Einl., Art. 3 Abs. 4 und Art. 4 Abs. 3
@@ -7173,8 +7326,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-423"></a>
-### EU-BEF-423 — Deutsche Redaktionsfehler bei Rechtsbehelfen und Netzneutralitätsaufsicht
+<a id="eu-bef-432"></a>
+### EU-BEF-432 — Deutsche Redaktionsfehler bei Rechtsbehelfen und Netzneutralitätsaufsicht
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`)
 - **Normstelle:** Art. 4 Abs. 4 UAbs. 1 und Art. 5 Abs. 1 UAbs. 1
@@ -7189,8 +7342,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-424"></a>
-### EU-BEF-424 — Unterschiedliche Konjunktionen beim Verkehrsmanagement gegen Überlastung
+<a id="eu-bef-433"></a>
+### EU-BEF-433 — Unterschiedliche Konjunktionen beim Verkehrsmanagement gegen Überlastung
 
 - **Rechtsakt / CELEX:** VO (EU) 2015/2120 (`02015R2120-20240515`) und Stammfassung (`32015R2120`)
 - **Normstelle:** Art. 3 Abs. 3 UAbs. 3 Buchst. c i.V.m. ErwG 15
@@ -7205,8 +7358,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-425"></a>
-### EU-BEF-425 — Altverweis auf die Vertraulichkeitsdefinition der aufgehobenen Richtlinie 2008/114/EG
+<a id="eu-bef-434"></a>
+### EU-BEF-434 — Altverweis auf die Vertraulichkeitsdefinition der aufgehobenen Richtlinie 2008/114/EG
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`)
 - **Normstelle:** Art. 1 Abs. 2 Buchst. e i. V. m. Buchst. d Ziff. i und Buchst. f
@@ -7221,8 +7374,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-426"></a>
-### EU-BEF-426 — Deutsche Redaktionsklammer beim Geltungsbeginn der HVD-DVO
+<a id="eu-bef-435"></a>
+### EU-BEF-435 — Deutsche Redaktionsklammer beim Geltungsbeginn der HVD-DVO
 
 - **Rechtsakt / CELEX:** Open-Data-RL (`32019L1024`) und HVD-DVO (`32023R0138`)
 - **Normstelle:** Art. 6 Satz 2 DVO
@@ -7237,8 +7390,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-427"></a>
-### EU-BEF-427 — Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet
+<a id="eu-bef-436"></a>
+### EU-BEF-436 — Veralteter Verweis auf aufgehobene Kfz-Rahmenrichtlinie 2007/46/EG — rechtlich umgeleitet
 
 - **Rechtsakt / CELEX:** Pauschalreiserichtlinie (EU) 2015/2302 (`32015L2302`)
 - **Normstelle:** Art. 3 Nr. 1 Buchst. c
@@ -7253,8 +7406,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-428"></a>
-### EU-BEF-428 — Verweis auf nicht existierenden „Artikel 2 Absatz 5“ in der Anhangs-Entsprechungstabelle
+<a id="eu-bef-437"></a>
+### EU-BEF-437 — Verweis auf nicht existierenden „Artikel 2 Absatz 5“ in der Anhangs-Entsprechungstabelle
 
 - **Rechtsakt / CELEX:** Produkthaftungs-RL (`02024L2853-20241118`)
 - **Normstelle:** Art. 21 UAbs. 2 i.V.m. Anhang
@@ -7268,8 +7421,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-429"></a>
-### EU-BEF-429 — Veralteter Verweis auf RL 85/374/EWG in Art. 43 Abs. 2 GPSR — ab 9. 12. 2026 durch Art. 21 RL (EU) 2024/2853 umgeleitet
+<a id="eu-bef-438"></a>
+### EU-BEF-438 — Veralteter Verweis auf RL 85/374/EWG in Art. 43 Abs. 2 GPSR — ab 9. 12. 2026 durch Art. 21 RL (EU) 2024/2853 umgeleitet
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`) & Produkthaftungs-RL (`02024L2853-20241118`)
 - **Normstelle:** Art. 43 Abs. 2 GPSR i.V.m. Art. 21 RL (EU) 2024/2853
@@ -7284,8 +7437,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-430"></a>
-### EU-BEF-430 — Verbindliche Amtsblatt-Berichtigung L 2023/90192 ersetzt „E-Mail-Adresse“ zehnmal durch „elekronische Adresse“
+<a id="eu-bef-439"></a>
+### EU-BEF-439 — Verbindliche Amtsblatt-Berichtigung L 2023/90192 ersetzt „E-Mail-Adresse“ zehnmal durch „elekronische Adresse“
 
 - **Rechtsakt / CELEX:** Produktsicherheits-VO / GPSR (`02023R0988-20260529`, `32023R0988`)
 - **Normstelle:** Art. 9 Abs. 6, 11; Art. 11 Abs. 3; Art. 16 Abs. 3; Art. 19 Buchst. a–b; Art. 22 Abs. 9
@@ -7300,8 +7453,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-431"></a>
-### EU-BEF-431 — Veraltete Verweise auf aufgehobene RL 95/46/EG, VO 45/2001, RL 2008/48/EG (inkl. Art. 18 Abs. 6) und RL 2002/21/EG — gesetzlich umgeleitet
+<a id="eu-bef-440"></a>
+### EU-BEF-440 — Veraltete Verweise auf aufgehobene RL 95/46/EG, VO 45/2001, RL 2008/48/EG (inkl. Art. 18 Abs. 6) und RL 2002/21/EG — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 4 Nr. 41–42; Art. 18 Abs. 6; Art. 38 Abs. 3; Art. 61 Abs. 4; Art. 65 Abs. 3; Art. 94 Abs. 1
@@ -7311,13 +7464,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** Art. 94 Abs. 2 DSGVO (`02016R0679-20160504` — Umleitung von RL 95/46/EG); Art. 99 VO (EU) 2018/1725 (Umleitung von VO (EG) Nr. 45/2001); Art. 47 UAbs. 4 RL (EU) 2023/2225 (`02023L2225-20231030` — Umleitung von RL 2008/48/EG ab 20. 11. 2026); Art. 125 RL (EU) 2018/1972 (EECC — Umleitung von RL 2002/21/EG); Prüftermin: Veröffentlichung von PSD3 und PSR im ABl.
 - **Sachverhalt & Auslösefall (AK-3):** Die konsolidierte PSD2 (`02015L2366-20250117`) verweist unverändert auf zwischenzeitlich aufgehobene Basisrechtsakte: Art. 65 Abs. 3 und Art. 94 Abs. 1 Satz 2 („Die Unterrichtung natürlicher Personen über die Verarbeitung personenbezogener Daten sowie die Verarbeitung solcher personenbezogener Daten und jede andere Verarbeitung personenbezogener Daten für die Zwecke dieser Richtlinie erfolgt gemäß der Richtlinie 95/46/EG“) nennen noch die RL 95/46/EG und Art. 94 Abs. 1 zusätzlich die VO (EG) Nr. 45/2001; Art. 18 Abs. 6, Art. 38 Abs. 3 und Art. 61 Abs. 4 verweisen auf die Verbraucherkreditrichtlinie 2008/48/EG (aufgehoben mit Wirkung ab 20. 11. 2026 durch RL (EU) 2023/2225); Art. 4 Nr. 41–42 knüpfen an die Rahmenrichtlinie 2002/21/EG an.
 - **Wirkung & Begründung (AK-2):** Statische Altverweise (`V`), die rechtlich ohne jede Schutzlücke vollständig auf die jeweils gültigen Nachfolgerechtsakte umgeleitet werden (`W1`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Jeder der vier Nachfolgeakte enthält eine ausdrückliche gesetzliche Gleichstellungs- bzw. Verweisumleitungsnorm: Art. 94 Abs. 2 DSGVO für RL 95/46/EG, Art. 99 VO (EU) 2018/1725 für VO (EG) Nr. 45/2001, Art. 47 UAbs. 4 RL (EU) 2023/2225 für RL 2008/48/EG (vgl. parallel `[`EU-BEF-443`](#eu-bef-443)`) und Art. 125 RL (EU) 2018/1972 für RL 2002/21/EG.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Jeder der vier Nachfolgeakte enthält eine ausdrückliche gesetzliche Gleichstellungs- bzw. Verweisumleitungsnorm: Art. 94 Abs. 2 DSGVO für RL 95/46/EG, Art. 99 VO (EU) 2018/1725 für VO (EG) Nr. 45/2001, Art. 47 UAbs. 4 RL (EU) 2023/2225 für RL 2008/48/EG (vgl. parallel `[`EU-BEF-452`](#eu-bef-452)`) und Art. 125 RL (EU) 2018/1972 für RL 2002/21/EG.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Quellentextbelegter Befund (`B2`) aus dem konsolidierten PSD2-Extrakt; alle Verweise sind in den Header-Übersichten zu `GeltungUndZugang.lean` und `SicherheitUndDurchsetzung.lean` dokumentiert.
 
 ---
 
-<a id="eu-bef-432"></a>
-### EU-BEF-432 — Deutsche Amtsblatt-Redaktionsfehler in Art. 67 Abs. 3, Art. 89 Abs. 2, Art. 108 Buchst. d sowie vier Tippfehler (ABl. L 337, unverändert konsolidiert)
+<a id="eu-bef-441"></a>
+### EU-BEF-441 — Deutsche Amtsblatt-Redaktionsfehler in Art. 67 Abs. 3, Art. 89 Abs. 2, Art. 108 Buchst. d sowie vier Tippfehler (ABl. L 337, unverändert konsolidiert)
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 62 Abs. 4; Art. 65 Abs. 6; Art. 67 Abs. 3 Buchst. a; Art. 89 Abs. 2; Art. 103 Abs. 1; Art. 108 Buchst. d; Art. 112
@@ -7332,8 +7485,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-433"></a>
-### EU-BEF-433 — Redaktionelle Auslassung von Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 in der Vorbehaltsliste des Art. 107 Abs. 1 — durch Richtlinientext selbst aufgefangen
+<a id="eu-bef-442"></a>
+### EU-BEF-442 — Redaktionelle Auslassung von Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2 in der Vorbehaltsliste des Art. 107 Abs. 1 — durch Richtlinientext selbst aufgefangen
 
 - **Rechtsakt / CELEX:** PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 107 Abs. 1 i.V.m. Art. 76 Abs. 4 und Art. 101 Abs. 2 UAbs. 2
@@ -7348,8 +7501,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-434"></a>
-### EU-BEF-434 — Eintägige Stichtagskollision am 31. Juli 2026 zwischen Art. 21/Art. 22 („ab dem 31. Juli 2026“) und ErwG 44 („nach dem 31. Juli 2026“)
+<a id="eu-bef-443"></a>
+### EU-BEF-443 — Eintägige Stichtagskollision am 31. Juli 2026 zwischen Art. 21/Art. 22 („ab dem 31. Juli 2026“) und ErwG 44 („nach dem 31. Juli 2026“)
 
 - **Rechtsakt / CELEX:** R2R-RL (`32024L1799`) & Warenkauf-RL (`02019L0771-20260731`)
 - **Normstelle:** Art. 21 und Art. 22 Abs. 1 UAbs. 3 vs. ErwG 44 RL (EU) 2024/1799
@@ -7364,8 +7517,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-435"></a>
-### EU-BEF-435 — Aufschlagsdeckel für abgehende Anrufe verweist auf Art. 9 Abs. 2 (Berechnungszeitraum) statt auf Art. 9 Abs. 1 (Obergrenze)
+<a id="eu-bef-444"></a>
+### EU-BEF-444 — Aufschlagsdeckel für abgehende Anrufe verweist auf Art. 9 Abs. 2 (Berechnungszeitraum) statt auf Art. 9 Abs. 1 (Obergrenze)
 
 - **Rechtsakt / CELEX:** Roaming-VO (`32022R0612`)
 - **Normstelle:** Art. 8 Abs. 1 UAbs. 1 Buchst. a i.V.m. Art. 9 Abs. 1–2
@@ -7380,8 +7533,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-436"></a>
-### EU-BEF-436 — Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet
+<a id="eu-bef-445"></a>
+### EU-BEF-445 — Veraltete Richtlinienverweise (Solvency I, MiFID I, RL 94/47/EG) — durch Nachfolgerechtsakte gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`)
 - **Normstelle:** Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c und Art. 7 Abs. 2, 6
@@ -7389,15 +7542,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Klassifizierung:** `V` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02008R0593-20080724.txt` (Art. 1 Abs. 2 Buchst. j, Art. 4 Abs. 1 Buchst. h, Art. 6 Abs. 4 Buchst. c, Art. 7 Abs. 2 und Abs. 6)
 - **Externe Belege:** Art. 310 UAbs. 2 RL 2009/138/EG (Solvency II), ABl. L 335 vom 17. 12. 2009, S. 1, ELI `http://data.europa.eu/eli/dir/2009/138/oj` (Umleitung von Verweisungen auf RL 73/239/EWG, RL 88/357/EWG und RL 2002/83/EG); Art. 94 UAbs. 2 RL 2014/65/EU (MiFID II), ABl. L 173 vom 12. 6. 2014, S. 349, ELI `http://data.europa.eu/eli/dir/2014/65/oj` (Umleitung von RL 2004/39/EG); Art. 18 Abs. 2 RL 2008/122/EG (Timesharing), ABl. L 33 vom 3. 2. 2009, S. 10, ELI `http://data.europa.eu/eli/dir/2008/122/oj` (Umleitung von RL 94/47/EG); Art. 80 VO (EU) Nr. 1215/2012 (Brüssel Ia), ABl. L 351 vom 20. 12. 2012, S. 1 (Umleitung der Erwägungsgründe auf VO (EG) Nr. 44/2001).
-- **Sachverhalt & Auslösefall (AK-3):** Die seit 2008 nicht neu konsolidierte Rom-I-VO verweist im geltenden Text auf zahlreiche inzwischen aufgehobene Unionsrechtsakte: (1) im Versicherungsrecht auf die Lebens- und Schadensversicherungsrichtlinien `2002/83/EG` (Art. 1 Abs. 2 Buchst. j, Art. 7 Abs. 6), `73/239/EWG` (Art. 7 Abs. 2) und `88/357/EWG` (Art. 7 Abs. 6); (2) bei multilateralen Finanzsystemen auf `2004/39/EG` (MiFID I, Art. 4 Abs. 1 Buchst. h); (3) bei Teilzeitnutzungsrechten auf `94/47/EG` (Art. 6 Abs. 4 Buchst. c); zudem verweisen die Erwägungsgründe 7, 17, 24 und 39 auf VO (EG) Nr. 44/2001 (Brüssel I). Der Verweis auf RL 90/314/EWG in Art. 6 Abs. 4 Buchst. b ist zusätzlich in der Sammel-Befundkarte [`EU-BEF-390`](#eu-bef-390) erfasst.
+- **Sachverhalt & Auslösefall (AK-3):** Die seit 2008 nicht neu konsolidierte Rom-I-VO verweist im geltenden Text auf zahlreiche inzwischen aufgehobene Unionsrechtsakte: (1) im Versicherungsrecht auf die Lebens- und Schadensversicherungsrichtlinien `2002/83/EG` (Art. 1 Abs. 2 Buchst. j, Art. 7 Abs. 6), `73/239/EWG` (Art. 7 Abs. 2) und `88/357/EWG` (Art. 7 Abs. 6); (2) bei multilateralen Finanzsystemen auf `2004/39/EG` (MiFID I, Art. 4 Abs. 1 Buchst. h); (3) bei Teilzeitnutzungsrechten auf `94/47/EG` (Art. 6 Abs. 4 Buchst. c); zudem verweisen die Erwägungsgründe 7, 17, 24 und 39 auf VO (EG) Nr. 44/2001 (Brüssel I). Der Verweis auf RL 90/314/EWG in Art. 6 Abs. 4 Buchst. b ist zusätzlich in der Sammel-Befundkarte [`EU-BEF-399`](#eu-bef-399) erfasst.
 - **Wirkung & Begründung (AK-2):** Ursache sind überholte Fremdverweise (`V`). Die Wirkung ist eindeutig `W1` (**ausdrücklich kein materielles Loophole**), weil sämtliche genannten Aufhebungsakte ausdrückliche gesetzliche Entsprechungs- und Umleitungsnormen enthalten.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Durch Solvency II (Art. 310 UAbs. 2), MiFID II (Art. 94 UAbs. 2), Timesharing-RL 2008/122/EG (Art. 18 Abs. 2) und Brüssel Ia (Art. 80) gelten alle Bezugnahmen kraft Unionsrechts als Bezugnahmen auf das geltende Nachfolgerecht; eine Schutz- oder Definitionslücke besteht nicht.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Rein textlicher Verweisbefund im Primärtext (`B2`); im Lean-Modell sind die Begriffe („Großrisiken“, „multilateralen Systemen“, „Teilzeitnutzungsrechte“) über abstrakte Tatbestandsmerkmale abgebildet, sodass Nachfolgedefinitionen nahtlos anschließen.
 
 ---
 
-<a id="eu-bef-437"></a>
-### EU-BEF-437 — Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben
+<a id="eu-bef-446"></a>
+### EU-BEF-446 — Eintages-Divergenz der Erstfassung („nach dem“ vs. „ab dem 17. Dezember 2009“) durch Berichtigung ABl. L 309/87 behoben
 
 - **Rechtsakt / CELEX:** Rom-I-VO (`02008R0593-20080724`, `32008R0593`)
 - **Normstelle:** Art. 28 i.V.m. Art. 29 UAbs. 2
@@ -7412,8 +7565,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-438"></a>
-### EU-BEF-438 — VoP-Erstattungspflicht nach Art. 5c Abs. 8 SEPA-VO verdrängt die Haftungsfreistellung nach Art. 88 Abs. 2 und 5 PSD2 für Euro-Überweisungen ab 9. 10. 2025
+<a id="eu-bef-447"></a>
+### EU-BEF-447 — VoP-Erstattungspflicht nach Art. 5c Abs. 8 SEPA-VO verdrängt die Haftungsfreistellung nach Art. 88 Abs. 2 und 5 PSD2 für Euro-Überweisungen ab 9. 10. 2025
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 5c Abs. 8 UAbs. 1–2 und Abs. 9 SEPA-VO vs. Art. 88 Abs. 1, 2 und 5 PSD2
@@ -7427,8 +7580,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-439"></a>
-### EU-BEF-439 — Veraltete Verweise der SEPA-VO auf RL 2007/64/EG, RL 2006/48/EG und RL 95/46/EG — gesetzlich umgeleitet
+<a id="eu-bef-448"></a>
+### EU-BEF-448 — Veraltete Verweise der SEPA-VO auf RL 2007/64/EG, RL 2006/48/EG und RL 95/46/EG — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`) i.V.m. PSD2 (`02015L2366-20250117`) und DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 1 Abs. 2 Buchst. e, Art. 2 Nr. 8, Art. 5 Abs. 2–3 und Art. 10 Abs. 4 SEPA-VO i.V.m. Art. 114 PSD2 und Art. 94 Abs. 2 DSGVO
@@ -7443,8 +7596,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-440"></a>
-### EU-BEF-440 — Deutsche Redaktionsfehler in Art. 2 Nr. 7 und Art. 5a Abs. 1, 3 („Zahlungvorgängen“, „erreichbar sind,“, „dem welchem Kalendertag“) — von der Berichtigung R(03) nicht erfasst
+<a id="eu-bef-449"></a>
+### EU-BEF-449 — Deutsche Redaktionsfehler in Art. 2 Nr. 7 und Art. 5a Abs. 1, 3 („Zahlungvorgängen“, „erreichbar sind,“, „dem welchem Kalendertag“) — von der Berichtigung R(03) nicht erfasst
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`, `32024R0886`)
 - **Normstelle:** Art. 2 Nr. 7, Art. 5a Abs. 1 UAbs. 2 und Abs. 3 UAbs. 1
@@ -7459,8 +7612,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-441"></a>
-### EU-BEF-441 — Berichtigung R(03) zu Art. 5d Abs. 2 UAbs. 1: DE-Erstfassung „müssen … nicht … überprüfen“ (Pflichtbefreiung) vs. berichtigtes Verbot transaktionsbasierter Sanktionsprüfung
+<a id="eu-bef-450"></a>
+### EU-BEF-450 — Berichtigung R(03) zu Art. 5d Abs. 2 UAbs. 1: DE-Erstfassung „müssen … nicht … überprüfen“ (Pflichtbefreiung) vs. berichtigtes Verbot transaktionsbasierter Sanktionsprüfung
 
 - **Rechtsakt / CELEX:** SEPA-VO (`02012R0260-20240408`, `32024R0886`)
 - **Normstelle:** Art. 5d Abs. 2 UAbs. 1 und Abs. 3 i.V.m. ErwG 25 VO (EU) 2024/886
@@ -7475,15 +7628,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-442"></a>
-### EU-BEF-442 — Veraltete Richtlinienverweise der UGP-RL (2002/65, 1999/44, 97/7, 90/314, 95/46) — gesetzlich umgeleitet
+<a id="eu-bef-451"></a>
+### EU-BEF-451 — Veraltete Richtlinienverweise der UGP-RL (2002/65, 1999/44, 97/7, 90/314, 95/46) — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** UGP-RL (`02005L0029-20260927`), Verbraucherrechte-RL (`02011L0083-20260927`), Warenkauf-RL (`02019L0771-20260731`), Pauschalreise-RL (`32015L2302`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** UGP Art. 3 Abs. 9, Art. 6 Abs. 1 Buchst. g, Anhang I Nr. 26, 29, Anhang II; VRRL Art. 31; WKRL Art. 23; PRRL Art. 29; DSGVO Art. 94 Abs. 2
 - **Fassung / Stand:** UGP (`02005L0029-20260927`), VRRL (`02011L0083-20260927`), WKRL (`02019L0771-20260731`), PRRL (`32015L2302`) & DSGVO (`02016R0679-20160504`), Stand 10. 12. 2026
 - **Klassifizierung:** `V` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02005L0029-20260927.txt` (UGP Art. 3 Abs. 9, Art. 6 Abs. 1 Buchst. g, Anhang I Nr. 26 und 29, Anhang II), `sources/extracts/02011L0083-20260927.txt` (Art. 31 VRRL), `sources/extracts/02019L0771-20260731.txt` (Art. 23 WKRL), `sources/extracts/32015L2302.txt` (Art. 29 PRRL), `sources/extracts/02016R0679-20160504.txt` (Art. 94 Abs. 2 DSGVO)
-- **Externe Belege:** Art. 3 RL (EU) 2023/2673 vom 22. 11. 2023, ELI `http://data.europa.eu/eli/dir/2023/2673/oj` (Überleitung von RL 2002/65/EG auf RL 2011/83/EU); vgl. zu denselben Überleitungsketten auch [EU-BEF-368](#eu-bef-368), [EU-BEF-390](#eu-bef-390) und [EU-BEF-443](#eu-bef-443).
+- **Externe Belege:** Art. 3 RL (EU) 2023/2673 vom 22. 11. 2023, ELI `http://data.europa.eu/eli/dir/2023/2673/oj` (Überleitung von RL 2002/65/EG auf RL 2011/83/EU); vgl. zu denselben Überleitungsketten auch [EU-BEF-377](#eu-bef-377), [EU-BEF-399](#eu-bef-399) und [EU-BEF-452](#eu-bef-452).
 - **Sachverhalt & Auslösefall (AK-3):** Die konsolidierte UGP-Richtlinie (`02005L0029-20260927`) enthält fünf geprüfte Verweise auf inzwischen aufgehobene Unionsrichtlinien: (1) **Art. 3 Abs. 9** (und Anhang II) verweist auf „„Finanzdienstleistungen“ im Sinne der Richtlinie 2002/65/EG“; (2) **Art. 6 Abs. 1 Buchst. g** verweist auf „Rechte des Verbrauchers einschließlich des Rechts auf Ersatzlieferung oder Erstattung gemäß der Richtlinie 1999/44/EG“; (3) **Anhang I Nr. 26 Satz 2, Nr. 29** (und Anhang II) verweisen auf Art. 10 bzw. „Artikel 7 Absatz 3 der Richtlinie 97/7/EG“; (4) **Anhang II** verweist auf „Artikel 3 der Richtlinie 90/314/EWG“; (5) **Anhang I Nr. 26** verweist auf „der Richtlinien 95/46/EG ( 12 ) und 2002/58/EG“.
 - **Wirkung & Begründung (AK-2):** Ursache sind statische Altverweise nach sektoraler Rechtsbereinigung (`V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil sämtliche fünf Nachfolgerechtsakte ausdrückliche gesetzliche Umleitungsnormen enthalten.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Alle fünf Verweise werden lückenlos umgeleitet durch: (1) Art. 3 RL (EU) 2023/2673 (RL 2002/65/EG → RL 2011/83/EU), (2) **Art. 23 RL (EU) 2019/771** (RL 1999/44/EG → WKRL ab 1. 1. 2022), (3) **Art. 31 RL 2011/83/EU** (RL 97/7/EG → VRRL ab 13. 6. 2014), (4) **Art. 29 RL (EU) 2015/2302** (RL 90/314/EWG → PRRL), und (5) **Art. 94 Abs. 2 DSGVO** (RL 95/46/EG → DSGVO ab 25. 5. 2018).
@@ -7491,8 +7644,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-443"></a>
-### EU-BEF-443 — Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen
+<a id="eu-bef-452"></a>
+### EU-BEF-452 — Veralteter Verweis auf aufgehobene Datenschutz-RL 95/46/EG — durch Art. 94 Abs. 2 DSGVO aufgefangen
 
 - **Rechtsakt / CELEX:** Umweltinformations-RL / Rom-II-VO / DSGVO (`32003L0004`, `32007R0864`, `02016R0679-20160504`)
 - **Normstelle:** RL 2003/4 Art. 4 Abs. 2 UAbs. 3 i.V.m. Buchst. f; Rom II Art. 30 Abs. 2; DSGVO Art. 94 Abs. 2
@@ -7506,8 +7659,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-444"></a>
-### EU-BEF-444 — Statische Altverweise in Anhang I auf aufgehobene Rechtsakte (Nr. 1, 5, 11, 18, 19, 42, 44 u. a.) — umgeleitet bzw. erledigt
+<a id="eu-bef-453"></a>
+### EU-BEF-453 — Statische Altverweise in Anhang I auf aufgehobene Rechtsakte (Nr. 1, 5, 11, 18, 19, 42, 44 u. a.) — umgeleitet bzw. erledigt
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Anhang I Nr. (1), (5), (11), (18), (19), (42), (44)
@@ -7522,8 +7675,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-445"></a>
-### EU-BEF-445 — Deutscher Verweisungs- und Textfehler in Art. 2 Abs. 2 („gemäß Artikel 1“ statt „Absatz 1“ / „in Anhang I in Bezug genommenen“)
+<a id="eu-bef-454"></a>
+### EU-BEF-454 — Deutscher Verweisungs- und Textfehler in Art. 2 Abs. 2 („gemäß Artikel 1“ statt „Absatz 1“ / „in Anhang I in Bezug genommenen“)
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 2 Abs. 2
@@ -7538,8 +7691,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-446"></a>
-### EU-BEF-446 — Dreifache Änderungsbefehls-Kollision („Nummer (68)“ in DSA, Data Act, AI Act & „(69)“ in R2R/CRA) in Anhang I
+<a id="eu-bef-455"></a>
+### EU-BEF-455 — Dreifache Änderungsbefehls-Kollision („Nummer (68)“ in DSA, Data Act, AI Act & „(69)“ in R2R/CRA) in Anhang I
 
 - **Rechtsakt / CELEX:** Verbandsklagen-RL (`02020L1828-20260802`) i.V.m. DSA (`32022R2065`), Data Act (`02023R2854-20231222`), AI Act (`02024R1689-20260727`), Recht auf Reparatur (`32024L1799`) & CRA (`02024R2847-20241120`)
 - **Normstelle:** Anhang I Nr. (67)–(72); DSA Art. 90; Data Act Art. 48; AI Act Art. 110; RL (EU) 2024/1799 Art. 17; CRA Art. 67
@@ -7554,8 +7707,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-447"></a>
-### EU-BEF-447 — Gegenstandslose ODR-Verweise in ADR- und Pauschalreise-Richtlinie bis 19. 9. 2028
+<a id="eu-bef-456"></a>
+### EU-BEF-456 — Gegenstandslose ODR-Verweise in ADR- und Pauschalreise-Richtlinie bis 19. 9. 2028
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`), Pauschalreise-RL (`32015L2302`), ODR-Aufhebungs-VO (`32024R3228`), ADR-Modernisierungs-RL (`32025L2647`)
 - **Normstelle:** Art. 5 Abs. 2 Buchst. e RL 2013/11/EU a. F.; Art. 7 Abs. 2 Buchst. g RL (EU) 2015/2302; Art. 1–2 VO (EU) 2024/3228; Art. 1 Nr. 4 Buchst. b, Art. 2 und Art. 5 Abs. 1 RL (EU) 2025/2647
@@ -7565,13 +7718,13 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 - **Externe Belege:** [EUR-Lex, Anwendung der Änderungen zur Pauschalreise-RL ab 20. 9. 2028 bzw. 29. 3. 2029](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=LEGISSUM%3A090405_1).
 - **Sachverhalt & Auslösefall (AK-3):** Am 21. 7. 2025 stößt eine Reisende in einer Information nach Art. 7 Abs. 2 Buchst. g RL (EU) 2015/2302 noch auf einen Verweis auf die OS-Plattform. Die Plattform wurde eingestellt. Das ADR-Regelwerk nennt in der alten Fassung weiterhin Streitigkeiten im Anwendungsbereich der aufgehobenen ODR-VO. Ab 20. 9. 2028 entfallen beide Textverweise.
 - **Wirkung & Begründung (AK-2):** Die Verweise führen auf aufgehobenes Recht (`V`). Die Plattform ist eingestellt und die Verweise können keinen Plattformzugang eröffnen (`W1`).
-- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 1 und 2 VO (EU) 2024/3228 heben den Bezugsakt auf und stellen die Plattform ein. ErwG 8 kündigt die gesonderte Änderung der betroffenen Richtlinien an. Der Zugang zu AS-Stellen und Angaben dazu gelten eigenständig fort. EU-BEF-049 und EU-BEF-444 erfassen die beiden Anhangsverweise.
+- **Gegenregel- & EuGH-Prüfung (AK-4):** Art. 1 und 2 VO (EU) 2024/3228 heben den Bezugsakt auf und stellen die Plattform ein. ErwG 8 kündigt die gesonderte Änderung der betroffenen Richtlinien an. Der Zugang zu AS-Stellen und Angaben dazu gelten eigenständig fort. EU-BEF-049 und EU-BEF-453 erfassen die beiden Anhangsverweise.
 - **Abgrenzung Modell vs. Unionsrecht (AK-5):** Der Befund ergibt sich aus den datierten Textfassungen. Die nationale Gestaltung von Vertragsinformationen und deren Berichtigung im Einzelfall sind hier nicht beurteilt.
 
 ---
 
-<a id="eu-bef-448"></a>
-### EU-BEF-448 — Zwei umgeleitete Altverweise auf die Datenschutzrichtlinie 95/46/EG
+<a id="eu-bef-457"></a>
+### EU-BEF-457 — Zwei umgeleitete Altverweise auf die Datenschutzrichtlinie 95/46/EG
 
 - **Rechtsakt / CELEX:** Verbraucher-ADR-RL (`32013L0011`, `02013L0011-20280920`, `32025L2647`), DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 5 Abs. 2 Buchst. f und Art. 17 Abs. 3 RL 2013/11/EU a. F. i.V.m. Art. 94 Abs. 1–2 DSGVO
@@ -7585,8 +7738,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-449"></a>
-### EU-BEF-449 — Unberichtigt gebliebener „Buchstabe b“-Verweis in Anhang I trotz Berichtigung ABl. L 90798/2026 in Art. 10 Abs. 5 Buchst. d
+<a id="eu-bef-458"></a>
+### EU-BEF-458 — Unberichtigt gebliebener „Buchstabe b“-Verweis in Anhang I trotz Berichtigung ABl. L 90798/2026 in Art. 10 Abs. 5 Buchst. d
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (EU) 2023/2225 (`02023L2225-20231030`)
 - **Normstelle:** Art. 10 Abs. 5 Buchst. d i.V.m. Anhang I
@@ -7601,15 +7754,15 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-450"></a>
-### EU-BEF-450 — Veraltete Verweise auf aufgehobene RL 2002/65/EG in Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 — gesetzlich umgeleitet
+<a id="eu-bef-459"></a>
+### EU-BEF-459 — Veraltete Verweise auf aufgehobene RL 2002/65/EG in Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Verbraucherkredit-RL (`02023L2225-20231030`) & Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** CCD2 Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 i.V.m. VRRL Art. 16b Abs. 6
 - **Fassung / Stand:** CCD2 konsolidiert 30. 10. 2023 (`02023L2225-20231030`) & VRRL konsolidiert 27. 9. 2026 (`02011L0083-20260927`), Stand 10. 12. 2026
 - **Klassifizierung:** `V` | `W1` | `B2`
 - **Quellenbeleg:** `sources/extracts/02023L2225-20231030.txt` (Art. 10 Abs. 7, Art. 11 Abs. 6 und Art. 26 Abs. 7 CCD2), `sources/extracts/02011L0083-20260927.txt` (Art. 16b Abs. 6 VRRL)
-- **Externe Belege:** Art. 3 RL (EU) 2023/2673 vom 22. 11. 2023, ABl. L 2023/2673 vom 28. 11. 2023, ELI `http://data.europa.eu/eli/dir/2023/2673/oj` (Aufhebung der RL 2002/65/EG mit Wirkung ab 19. 6. 2026 und Überleitung von Verweisen auf RL 2011/83/EU); vgl. entsprechend [EU-BEF-368](#eu-bef-368).
+- **Externe Belege:** Art. 3 RL (EU) 2023/2673 vom 22. 11. 2023, ABl. L 2023/2673 vom 28. 11. 2023, ELI `http://data.europa.eu/eli/dir/2023/2673/oj` (Aufhebung der RL 2002/65/EG mit Wirkung ab 19. 6. 2026 und Überleitung von Verweisen auf RL 2011/83/EU); vgl. entsprechend [EU-BEF-377](#eu-bef-377).
 - **Sachverhalt & Auslösefall (AK-3):** Die CCD2 verweist in mindestens drei Vorschriften weiter ausdrücklich auf die zum 19. 6. 2026 aufgehobene Finanzdienstleistungs-Fernabsatzrichtlinie 2002/65/EG: bei fernmündlicher Kommunikation auf deren Art. 3 Abs. 3 (Art. 10 Abs. 7 und Art. 11 Abs. 6 CCD2) sowie beim Widerrufsrecht in Art. 26 Abs. 7 („Verfügt der Verbraucher über ein Widerrufsrecht nach den Absätzen 1, 5 und 6 des vorliegenden Artikels, so finden die Artikel 6 und 7 der Richtlinie 2002/65/EG keine Anwendung.“; daneben Art. 10 Abs. 1–2 zur RL 2002/65/EG).
 - **Wirkung & Begründung (AK-2):** Ursache ist die zeitliche Überschneidung zwischen der Verabschiedung der CCD2 (18. 10. 2023) und der kurz darauf folgenden Aufhebung der RL 2002/65/EG durch RL (EU) 2023/2673 (22. 11. 2023, `V`). Die Wirkung ist `W1` (**ausdrücklich kein materielles Loophole**), weil zwei gesetzliche Auffang- und Vorrangregeln den Übergang lückenlos schließen.
 - **Gegenregel- & EuGH-Prüfung (AK-4):** Erstens ordnet **Art. 3 RL (EU) 2023/2673** an, dass Verweisungen auf die aufgehobene RL 2002/65/EG als Verweisungen auf die RL 2011/83/EU (VRRL) gelten; zweitens bestimmt **Art. 16b Abs. 6 VRRL** den sektoralen Vorrang speziellerer Widerrufsregeln („Enthält ein anderer Unionsrechtsakt, der spezifische Finanzdienstleistungen regelt, Vorschriften über das Widerrufsrecht, so gelten für diese spezifischen Finanzdienstleistungen nur die Vorschriften über das Widerrufsrecht in dem genannten Unionsrechtsakt, sofern in dem anderen Unionsrechtsakt nichts anderes bestimmt ist.“).
@@ -7617,8 +7770,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-451"></a>
-### EU-BEF-451 — Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“)
+<a id="eu-bef-460"></a>
+### EU-BEF-460 — Deutsche Amtsblatt-Redaktionsfehler in RL (EU) 2019/2161 („ist ab, sofern“ / „vorstehen“) und RL (EU) 2023/2673 (Fußnote „Wohnimmobilienkreditverträge“)
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`)
 - **Normstelle:** Art. 16 Abs. 1 Buchst. a, Abs. 3 und Art. 16b Abs. 7 Buchst. b
@@ -7633,8 +7786,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-452"></a>
-### EU-BEF-452 — Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet
+<a id="eu-bef-461"></a>
+### EU-BEF-461 — Veralteter Verweis auf aufgehobene Verbraucherkredit-RL 2008/48/EG — durch Art. 47 RL (EU) 2023/2225 umgeleitet
 
 - **Rechtsakt / CELEX:** Verbraucherrechte-RL (`02011L0083-20260927`) & Verbraucherkredit-RL (`02023L2225-20231030`)
 - **Normstelle:** VRRL Art. 15 Abs. 1 i.V.m. CCD2 Art. 47 UAbs. 2, 4 und Anhang IV
@@ -7649,8 +7802,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-453"></a>
-### EU-BEF-453 — ESIS-Sprachangabe — falsch bezifferter Verweis auf die Fernabsatzrichtlinie
+<a id="eu-bef-462"></a>
+### EU-BEF-462 — ESIS-Sprachangabe — falsch bezifferter Verweis auf die Fernabsatzrichtlinie
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`) und Verbraucherrechte-Richtlinie 2011/83/EU (`02011L0083-20260927`).
 - **Normstelle:** Anhang II Teil B Abschnitt 14 Nr. 2 MCD.
@@ -7665,8 +7818,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-454"></a>
-### EU-BEF-454 — Gesetzlich umgeleitete MCD-Verweise auf Kreditinformation, Fernabsatz und Datenschutz
+<a id="eu-bef-463"></a>
+### EU-BEF-463 — Gesetzlich umgeleitete MCD-Verweise auf Kreditinformation, Fernabsatz und Datenschutz
 
 - **Rechtsakt / CELEX:** Wohnimmobilienkredit-Richtlinie 2014/17/EU (`02014L0017-20231230`), Verbraucherrechte-Richtlinie 2011/83/EU (`02011L0083-20260927`), DSGVO (`32016R0679`) und Verbraucherkredit-Richtlinie (EU) 2023/2225 (`32023L2225`).
 - **Normstelle:** Art. 3 Abs. 3 Buchst. a, Art. 14 Abs. 7 und Art. 18 Abs. 5 Buchst. b MCD.
@@ -7681,8 +7834,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-455"></a>
-### EU-BEF-455 — Deutsche Amtsblatt-Redaktionsfehler in ErwG 17, Art. 9 und Art. 28 Abs. 1 UAbs. 2 Buchst. a (unberichtigt; R(01)–R(03) ohne DEU)
+<a id="eu-bef-464"></a>
+### EU-BEF-464 — Deutsche Amtsblatt-Redaktionsfehler in ErwG 17, Art. 9 und Art. 28 Abs. 1 UAbs. 2 Buchst. a (unberichtigt; R(01)–R(03) ohne DEU)
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 9, Art. 28 Abs. 1 UAbs. 2 Buchst. a und ErwG 17
@@ -7697,8 +7850,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-456"></a>
-### EU-BEF-456 — Echtes-Interesse-Vorbehalt: DE Grundrechte vs. EN/FR/IT/NL/ES Grundfreiheiten der Verträge als Schranke
+<a id="eu-bef-465"></a>
+### EU-BEF-465 — Echtes-Interesse-Vorbehalt: DE Grundrechte vs. EN/FR/IT/NL/ES Grundfreiheiten der Verträge als Schranke
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`)
 - **Normstelle:** Art. 16 Abs. 2 UAbs. 2 i.V.m. ErwG 37
@@ -7713,8 +7866,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-457"></a>
-### EU-BEF-457 — PSD-Unterstellung der Basiskonto-Rahmenverträge nennt Abs. 3 (nationale Missbrauchskündigung) nicht als Ausnahme, obwohl Abs. 4 ihn einbezieht
+<a id="eu-bef-466"></a>
+### EU-BEF-466 — PSD-Unterstellung der Basiskonto-Rahmenverträge nennt Abs. 3 (nationale Missbrauchskündigung) nicht als Ausnahme, obwohl Abs. 4 ihn einbezieht
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`) & PSD2 (`02015L2366-20250117`)
 - **Normstelle:** Art. 19 Abs. 1 vs. Abs. 3–4; Art. 55 Abs. 3 PSD2
@@ -7729,8 +7882,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-458"></a>
-### EU-BEF-458 — Veraltete Verweise auf RL 2007/64/EG (11 Stellen), RL 2005/60/EG, RL 2008/48/EG und RL 95/46/EG — gesetzlich umgeleitet
+<a id="eu-bef-467"></a>
+### EU-BEF-467 — Veraltete Verweise auf RL 2007/64/EG (11 Stellen), RL 2005/60/EG, RL 2008/48/EG und RL 95/46/EG — gesetzlich umgeleitet
 
 - **Rechtsakt / CELEX:** Zahlungskonten-RL / PAD (`32014L0092`) i.V.m. PSD2 (`02015L2366-20250117`), Verbraucherkredit-RL (`02023L2225-20231030`) & DSGVO (`02016R0679-20160504`)
 - **Normstelle:** Art. 1 Abs. 7; Art. 2 Nr. 4, 6, 7, 9; Art. 4 Abs. 1; Art. 5 Abs. 1; Art. 10 Abs. 4 Buchst. e und Abs. 6; Art. 11 Abs. 2; Art. 12 Abs. 3; Art. 16 Abs. 4, 7, 8; Art. 17 Abs. 8; Art. 19 Abs. 1; ErwG 52
@@ -7745,8 +7898,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-459"></a>
-### EU-BEF-459 — Sprachfassungsabweichung bei der Priorisierung: deutsche Beschränkung auf Menge statt Menge oder Volumen
+<a id="eu-bef-468"></a>
+### EU-BEF-468 — Sprachfassungsabweichung bei der Priorisierung: deutsche Beschränkung auf Menge statt Menge oder Volumen
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 14 Abs. 2 Buchst. b.
@@ -7761,8 +7914,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-460"></a>
-### EU-BEF-460 — Sprachfassungsabweichung in der Binnenverweisung des Art. 27 Abs. 3: Absatz 1 statt Absatz 2
+<a id="eu-bef-469"></a>
+### EU-BEF-469 — Sprachfassungsabweichung in der Binnenverweisung des Art. 27 Abs. 3: Absatz 1 statt Absatz 2
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 27 Abs. 3.
@@ -7778,8 +7931,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-461"></a>
-### EU-BEF-461 — Deutscher Redaktionsverweis auf Artikel 11 Ziffer i statt Buchstabe i in Art. 37 Abs. 4
+<a id="eu-bef-470"></a>
+### EU-BEF-470 — Deutscher Redaktionsverweis auf Artikel 11 Ziffer i statt Buchstabe i in Art. 37 Abs. 4
 
 - **Rechtsakt / CELEX:** VO (EU) 2024/3015 (`32024R3015`).
 - **Normstelle:** Art. 37 Abs. 4.
@@ -7794,8 +7947,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-462"></a>
-### EU-BEF-462 — Konsolidierte deutsche Fassung übernimmt die Berichtigung R(03) in Art. 69 Abs. 5 fehlerhaft (der Risikos statt des Risikos)
+<a id="eu-bef-471"></a>
+### EU-BEF-471 — Konsolidierte deutsche Fassung übernimmt die Berichtigung R(03) in Art. 69 Abs. 5 fehlerhaft (der Risikos statt des Risikos)
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`)
 - **Normstelle:** Art. 69 Abs. 5 Satz 1
@@ -7810,8 +7963,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-463"></a>
-### EU-BEF-463 — Fehlverweise in Anhang III Buchst. g und k sowie Art. 31 Abs. 3, durch Auffangnormen neutralisiert
+<a id="eu-bef-472"></a>
+### EU-BEF-472 — Fehlverweise in Anhang III Buchst. g und k sowie Art. 31 Abs. 3, durch Auffangnormen neutralisiert
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Produktsicherheits-VO / GPSR (`02023R0988-20260529`)
 - **Normstelle:** Anhang III Buchst. g und k, Art. 27 Abs. 6–7, Art. 31 Abs. 3 Buchst. a–b und Art. 32 Abs. 1 ESPR; Art. 15–16 GPSR
@@ -7826,8 +7979,8 @@ Grundlage sind das 3-Achsen-Klassifizierungssystem und die sechs verbindlichen A
 
 ---
 
-<a id="eu-bef-464"></a>
-### EU-BEF-464 — Deutsche ELI-Angabe eli/agree statt eli/reg für die VO (EU) 2024/1781 in Art. 77 ESPR und Anhang I Nr. 27 der Verbandsklagen-RL
+<a id="eu-bef-473"></a>
+### EU-BEF-473 — Deutsche ELI-Angabe eli/agree statt eli/reg für die VO (EU) 2024/1781 in Art. 77 ESPR und Anhang I Nr. 27 der Verbandsklagen-RL
 
 - **Rechtsakt / CELEX:** Ökodesign-Verordnung / ESPR (`02024R1781-20240628`) & Verbandsklagen-RL (`02020L1828-20260802`)
 - **Normstelle:** Art. 77 ESPR; Anhang I Nr. 27 RL (EU) 2020/1828
