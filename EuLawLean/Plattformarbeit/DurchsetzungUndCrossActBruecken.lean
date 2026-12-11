@@ -63,8 +63,11 @@ Modelliert:
      - Zeitstaffelung mit **Anhang III Nr. 4 KI-VO** (Beschäftigung/Personalmanagement):
        Plattformarbeit-RL ab `2. 12. 2026` vs. Anhang-III-Hochrisiko-KI nach Art. 113 Abs. 3
        Buchst. c Ziff. i KI-VO (i. d. F. VO (EU) 2026/1744) erst ab `2. 12. 2027` (exakt 1 Jahr
-       Vorlauf; für bereits vor dem Stichtag in Verkehr gebrachte/in Betrieb genommene Bestands-
-       systeme begrenzt der Bestandsschutz des Art. 111 Abs. 2 KI-VO die Anwendbarkeit).
+       Vorlauf; für bereits vor Beginn der Anwendung von Kapitel III in Verkehr gebrachte/in
+       Betrieb genommene Bestandssysteme begrenzt Art. 111 Abs. 2 KI-VO die Anwendbarkeit auf
+       erhebliche Konzeptionsänderungen — unbeschadet des Art. 5 KI-VO und vorbehaltlich der
+       eigenen Übergangsfrist bis zum `2. August 2030` für Hochrisiko-KI-Systeme zur
+       bestimmungsgemäßen Verwendung durch Behörden).
   2. **Plattformarbeit-RL × DSGVO (`EuLawLean.DSGVO.*`):**
      - **Bußgeld-Eskalation bei der DSFA:** Art. 35 DSGVO unterliegt nach Art. 83 Abs. 4 Buchst. a
        DSGVO nur Stufe 1 (`10 Mio. EUR` / `2 %`), während Art. 24 Abs. 1 UAbs. 2 Plattformarbeit-RL
@@ -83,7 +86,8 @@ Modelliert:
        schließt den gesamten Art. 11 für P2B-gewerbliche Nutzer aus, während Art. 11 Abs. 5 P2B-VO
        kleine Online-Vermittlungsdienste anbieterbezogen vom internen P2B-Beschwerdemanagement-
        system befreit — dagegen bleiben Art. 10 Abs. 5 Plattformarbeit-RL (Mensch-Vorbehalt) und
-       bei P2B-Anwendbarkeit Art. 4 P2B-VO (parametrisierte Beendigungsprüfung) anwendbar; entfällt
+       bei P2B-Anwendbarkeit Art. 4 Abs. 1, 2, 4 und 5 P2B-VO (parametrisiert über
+       `P2B.LesartArt4Vollaussetzung` und `P2B.MassnahmeFallArt4`) anwendbar; entfällt
        nach rechtlicher Neueinstufung die P2B-Gewerblichkeit in derselben Vertragsbeziehung, greift
        Art. 11 Plattformarbeit-RL voll ein.
   4. **Plattformarbeit-RL × Verbandsklagen-RL (`EuLawLean.Verbandsklagen.*`):**
@@ -387,21 +391,24 @@ deriving DecidableEq, Repr
 
 /-- Art. 21 Abs. 1–2 (i. V. m. ErwG 63): Besteht unter der gewählten
     `LesartArt21BehoerdeVertraulich` eine unionsrechtlich vorgeschriebene Offenlegungsbefugnis
-    gegenüber der digitalen Arbeitsplattform? -/
+    gegenüber der digitalen Arbeitsplattform?
+    * Für vertrauliche Beweismittel trägt `wirksameSchutzmassnahmenVerfuegbar` den offenen Default
+      `none` (`Option Bool`), sodass eine weggelassene oder ungeklärte Angabe zu wirksamen
+      Schutzmaßnahmen ehrlich `.offen` liefert (statt stillschweigend `true` vorauszusetzen). -/
 def offenlegungsBefugnisArt21
     (lesart : LesartArt21BehoerdeVertraulich)
     (stelle : AnordnungsStelleArt21)
     (relevantUndInVerfuegungsgewalt : Bool)
     (enthaeltVertraulicheInformationen : Bool)
-    (wirksameSchutzmassnahmenVerfuegbar : Bool := true) : Ergebnis :=
+    (wirksameSchutzmassnahmenVerfuegbar : Option Bool := none) : Ergebnis :=
   if !relevantUndInVerfuegungsgewalt then .nein
   else if !enthaeltVertraulicheInformationen then .ja
   else
     match stelle with
-    | .nationalesGericht => vonBool wirksameSchutzmassnahmenVerfuegbar
+    | .nationalesGericht => vonOption wirksameSchutzmassnahmenVerfuegbar
     | .zustaendigeBehoerde =>
       match lesart with
-      | .weiteLesartAbs1UndErwG63 => vonBool wirksameSchutzmassnahmenVerfuegbar
+      | .weiteLesartAbs1UndErwG63 => vonOption wirksameSchutzmassnahmenVerfuegbar
       | .engeWortlautLesartAbs2 => .offen
 
 /-- Verfahrensart für die Beweislastumkehr beim Kündigungsschutz nach **Art. 23 Abs. 3–5**. -/
@@ -617,10 +624,14 @@ def brueckeEmotionserkennungKIVOVsPlattformRL
     * Hochrisiko-KI nach **Art. 6 Abs. 2 i. V. m. Anhang III Nr. 4 KI-VO** gilt gemäß
       Art. 113 Abs. 3 Buchst. c Ziff. i KI-VO (i. d. F. VO (EU) 2026/1744) erst ab dem
       **`2. Dezember 2027`** (`20271202`) — exakt ein Jahr später!
-    * **Modellgrenze (Bestandsschutz Art. 111 Abs. 2 KI-VO):** Für Hochrisiko-KI-Systeme, die
-      bereits vor dem jeweiligen Geltungsbeginn in Verkehr gebracht oder in Betrieb genommen wurden,
-      begrenzt Art. 111 Abs. 2 KI-VO die Anwendbarkeit (erst bei erheblichen Designänderungen
-      greifen die neuen Pflichten). -/
+    * **Modellgrenze (Bestandsschutz Art. 111 Abs. 2 KI-VO):** Für Hochrisiko-KI-Systeme (außer
+      IT-Großsystemen nach Abs. 1), die bereits vor dem Beginn der Anwendung des Kapitels III gemäß
+      Art. 113 KI-VO in Verkehr gebracht oder in Betrieb genommen wurden, gilt die KI-VO gemäß
+      Art. 111 Abs. 2 Satz 1 nur dann, wenn diese Systeme danach **in ihrer Konzeption erheblich
+      verändert** wurden — **Art. 111 Abs. 2 lässt dabei die Anwendung des Art. 5 KI-VO (gemäß
+      Art. 113 Abs. 3 Buchst. a) ausdrücklich unberührt** und sieht in Art. 111 Abs. 2 Satz 2 für
+      Hochrisiko-KI-Systeme zur bestimmungsgemäßen Verwendung durch Behörden eine **eigene
+      Übergangsfrist bis zum `2. August 2030`** vor. -/
 def brueckeHochrisikoAnhangIIINr4VsPlattformRL (datum : DatumZahl) : Bool × Ergebnis :=
   let plattformRLAktiv := umsetzungsfristErreichtAmDatum datum
   let kiVOHochrisiko :=
@@ -719,20 +730,26 @@ structure BrueckeP2BErgebnis where
   /-- **Personenbezogen (Art. 10 Abs. 5 Plattformarbeit-RL):** Zulässigkeit einer
       vollautomatisierten Kontobeendigung (stets `.nein` — auch für gewerbliche P2B-Nutzer!). -/
   vollautomatischeKontobeendigungZulaessigArt10Abs5 : Ergebnis
-  /-- **Vertragsbezogen (Art. 4 P2B-VO, parametrisiert über `p2bMassnahmeArt4`):** Konformität der
-      übergebenen P2B-Beendigungsmaßnahme (`some (...)` nur sofern `istGewerblicherNutzerP2B = true`,
-      da die P2B-VO für Nicht-P2B-Nutzer in dieser Vertragsbeziehung nicht gilt → `none`). -/
-  p2bArt4BeendigungKonform : Option Ergebnis
+  /-- **Vertragsbezogen (Art. 4 Abs. 1, 2, 4 und 5 P2B-VO, parametrisiert über
+      `lesartP2BArt4` und `p2bMassnahmeArt4`):** Konformität der übergebenen Maßnahme nach
+      Art. 4 Abs. 1, 2, 4 und 5 P2B-VO (Einschränkung, Aussetzung — einschließlich vorübergehender
+      Vollaussetzung unter der gewählten `P2B.LesartArt4Vollaussetzung` — oder vollständige
+      Beendigung); `some (...)` nur sofern `istGewerblicherNutzerP2B = true`, da die P2B-VO für
+      Nicht-P2B-Nutzer in dieser Vertragsbeziehung nicht gilt (`none`). -/
+  p2bArt4MassnahmeKonform : Option Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 3 (Doppel-Ausschluss für gewerbliche Nutzer auf kleinen digitalen
     Arbeitsplattformen: Art. 11 Abs. 5 Plattformarbeit-RL × Art. 11 Abs. 5 P2B-VO):**
-    Vermeidet fest eingebaute 30-Tage-Standardannahmen durch explizite Übergabe von
-    `p2bMassnahmeArt4 : P2B.MassnahmeFallArt4` und trennt klar zwischen personenbezogenen Rechten
-    und der anbieterbezogenen Pflicht aus Art. 11 P2B-VO. -/
+    Vermeidet fest eingebaute 30-Tage-Standardannahmen und verdeckte Lesartenfestlegungen durch
+    explizite Übergabe von `lesartP2BArt4 : P2B.LesartArt4Vollaussetzung` und
+    `p2bMassnahmeArt4 : P2B.MassnahmeFallArt4` für Maßnahmen nach Art. 4 Abs. 1, 2, 4 und 5 P2B-VO
+    und trennt klar zwischen personenbezogenen Rechten und der anbieterbezogenen Pflicht aus
+    Art. 11 P2B-VO. -/
 def brueckeP2BVsPlattformRL
     (istGewerblicherNutzerP2B : Bool)
     (kmu : P2B.KmuKennzahlen)
+    (lesartP2BArt4 : P2B.LesartArt4Vollaussetzung)
     (p2bMassnahmeArt4 : P2B.MassnahmeFallArt4) : BrueckeP2BErgebnis where
   plattformArt11AnwendbarFuerPerson := art11Anwendbar istGewerblicherNutzerP2B
   anbieterPflichtP2BBeschwerdesystemArt11 :=
@@ -740,9 +757,9 @@ def brueckeP2BVsPlattformRL
   vollautomatischeKontobeendigungZulaessigArt10Abs5 :=
     entscheidungZulaessigArt10Abs5 .beendigungVertragOderKonto false
       .selbststaendigerOhneArbeitsverhaeltnis istGewerblicherNutzerP2B
-  p2bArt4BeendigungKonform :=
+  p2bArt4MassnahmeKonform :=
     if istGewerblicherNutzerP2B then
-      some (P2B.massnahmeKonformArt4 .analogAbs1 p2bMassnahmeArt4)
+      some (P2B.massnahmeKonformArt4 lesartP2BArt4 p2bMassnahmeArt4)
     else
       none
 
@@ -847,15 +864,19 @@ theorem art20_dsgvo_default_offen :
 
 /-- Art. 21 Abs. 1–2 i. V. m. ErwG 63: Beweismitteloffenlegung für nationale Gerichte und
     zuständige Behörden unter beiden benannten Lesarten (`weiteLesartAbs1UndErwG63` vs.
-    `engeWortlautLesartAbs2`). -/
+    `engeWortlautLesartAbs2`) einschließlich des offenen Defaults `none` für
+    `wirksameSchutzmassnahmenVerfuegbar` (→ `.offen` bei weggelassener Schutzangabe). -/
 theorem art21_offenlegung_gericht_vs_behoerde :
-    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true false true = .ja ∧
-    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true false true = .ja ∧
-    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true true = .ja ∧
-    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true false = .nein ∧
-    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true true = .ja ∧
-    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true false = .nein ∧
-    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true true true = .offen := by
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true false = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true false = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true = .offen ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true (some true) = .ja ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .nationalesGericht true true (some false) = .nein ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true = .offen ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true (some true) = .ja ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde true true (some false) = .nein ∧
+    offenlegungsBefugnisArt21 .engeWortlautLesartAbs2 .zustaendigeBehoerde true true (some true) = .offen ∧
+    offenlegungsBefugnisArt21 .weiteLesartAbs1UndErwG63 .zustaendigeBehoerde false true (some true) = .nein := by
   decide
 
 /-- Art. 23 Abs. 3–5: Beweislastumkehr beim Kündigungsschutz greift im regulären Verfahren, nicht
@@ -940,7 +961,9 @@ theorem bruecke_kiVO_art5_1f_vs_plattformRL_art7_1a_emotionserkennung_kollision 
     Plattformarbeit-RL (`true`), während die Hochrisiko-KI-Pflichten nach Art. 6 Abs. 2 i. V. m.
     Anhang III Nr. 4 KI-VO erst exakt ein Jahr später am `2. Dezember 2027` (`20271202`) wirksam
     werden (`.nein` am `20261202` und `20271201`, `.ja` ab `20271202`; Bestandsschutz nach Art. 111
-    Abs. 2 KI-VO bleibt als Grenze für Altsysteme vorbehalten). -/
+    Abs. 2 KI-VO für Altsysteme — unbeschadet des Art. 5 KI-VO und der Übergangsfrist bis zum
+    `2. August 2030` für behördlich zu verwendende Hochrisiko-KI-Systeme — bleibt als Grenze
+    vorbehalten). -/
 theorem bruecke_kiVO_anhangIII_nr4_zeitstaffelung_vs_plattformRL :
     brueckeHochrisikoAnhangIIINr4VsPlattformRL 20261202 = (true, .nein) ∧
     brueckeHochrisikoAnhangIIINr4VsPlattformRL 20271201 = (true, .nein) ∧
@@ -987,9 +1010,12 @@ theorem bruecke_dsgvo_art20_und_art22_vs_plattformRL :
        Abs. 5 P2B-VO). Gleichwohl bleibt eine vollautomatisierte Kontobeendigung nach **Art. 10
        Abs. 5 Plattformarbeit-RL** verboten (`.nein`), und die parametrisierte P2B-Art.-4-Prüfung
        weist `29` Tage als unkonform (`some .nein`) und `30` Tage als konform (`some .ja`) aus.
-    2. Auf einer **mittleren/großen Plattform** (`60` Beschäftigte `≥ 50`) trifft den **Anbieter**
+    2. Für eine **vorübergehende Vollaussetzung** mit `0` Tagen Vorlauf und vollständiger
+       Begründung spiegelt die Brücke unter den drei P2B-Lesarten (`wortlautLuecke`, `analogAbs1`,
+       `analogAbs2`) exakt die drei P2B-Ergebnisse `[some .offen, some .ja, some .nein]` wider.
+    3. Auf einer **mittleren/großen Plattform** (`60` Beschäftigte `≥ 50`) trifft den **Anbieter**
        die Pflicht zum P2B-Beschwerdesystem nach Art. 11 P2B-VO (`.ja`).
-    3. **Statuswechsel unter der Voraussetzung, dass rechtliche Neueinstufung (etwa über Art. 5)
+    4. **Statuswechsel unter der Voraussetzung, dass rechtliche Neueinstufung (etwa über Art. 5)
        und Wegfall der P2B-Rolle (`istGewerblicherNutzerP2B = false`) in derselben
        Vertragsbeziehung eintreten:** Art. 11 Plattformarbeit-RL greift dann voll ein (`.ja`),
        während Art. 4 P2B-VO für diese Vertragsbeziehung nicht mehr einschlägig ist (`none`); die
@@ -1010,21 +1036,37 @@ theorem bruecke_p2b_doppelausschluss_kleine_plattform_und_statuswechsel :
         verbundKonsolidiert := true
         schwellenStatusStabil := some true
         vorjahresStatus := some false }
+    let vollaussetzungOhneVorlauf : P2B.MassnahmeFallArt4 :=
+      { massnahme := .vollstaendigeAussetzung
+        dauerhafterDatentraeger := true
+        begruendungInhaltVollstaendig := true
+        vorOderBeiWirksamwerden := true
+        vorlaufTage := 0
+        unverzueglichBereitgestellt := true
+        ausnahmeAbs4 := .keine
+        gesetzlichesOffenlegungsverbot := false }
     -- Doppel-Ausschluss: weder Art. 11 Plattformarbeit-RL noch anbieterbezogene P2B-Art.-11-Pflicht;
     -- parametrisierte Art.-4-P2B-Beendigung: 29 Tage → some .nein, 30 Tage → some .ja
-    brueckeP2BVsPlattformRL true kleinePlattform (P2B.standardBeendigung 29) =
+    brueckeP2BVsPlattformRL true kleinePlattform .wortlautLuecke (P2B.standardBeendigung 29) =
       ⟨.nein, .nein, .nein, some .nein⟩ ∧
-    brueckeP2BVsPlattformRL true kleinePlattform (P2B.standardBeendigung 30) =
+    brueckeP2BVsPlattformRL true kleinePlattform .wortlautLuecke (P2B.standardBeendigung 30) =
       ⟨.nein, .nein, .nein, some .ja⟩ ∧
+    -- Vorübergehende Vollaussetzung: alle drei P2B-Lesarten durchgereicht → [some .offen, some .ja, some .nein]
+    (brueckeP2BVsPlattformRL true kleinePlattform .wortlautLuecke vollaussetzungOhneVorlauf).p2bArt4MassnahmeKonform =
+      some .offen ∧
+    (brueckeP2BVsPlattformRL true kleinePlattform .analogAbs1 vollaussetzungOhneVorlauf).p2bArt4MassnahmeKonform =
+      some .ja ∧
+    (brueckeP2BVsPlattformRL true kleinePlattform .analogAbs2 vollaussetzungOhneVorlauf).p2bArt4MassnahmeKonform =
+      some .nein ∧
     -- Große Plattform: Anbieter trifft P2B-Art.-11-Beschwerdesystempflicht
-    brueckeP2BVsPlattformRL true grossePlattform (P2B.standardBeendigung 30) =
+    brueckeP2BVsPlattformRL true grossePlattform .wortlautLuecke (P2B.standardBeendigung 30) =
       ⟨.nein, .ja, .nein, some .ja⟩ ∧
     -- Vorausgesetzter Wegfall der P2B-Rolle in derselben Vertragsbeziehung (nach Neueinstufung):
     -- Art. 11 Plattformarbeit-RL greift (.ja), P2B Art. 4 nicht einschlägig (none),
     -- anbieterbezogene P2B-Art.-11-Pflicht bleibt größenabhängig (.nein klein / .ja groß)
-    brueckeP2BVsPlattformRL false kleinePlattform (P2B.standardBeendigung 30) =
+    brueckeP2BVsPlattformRL false kleinePlattform .wortlautLuecke (P2B.standardBeendigung 30) =
       ⟨.ja, .nein, .nein, none⟩ ∧
-    brueckeP2BVsPlattformRL false grossePlattform (P2B.standardBeendigung 30) =
+    brueckeP2BVsPlattformRL false grossePlattform .wortlautLuecke (P2B.standardBeendigung 30) =
       ⟨.ja, .ja, .nein, none⟩ := by
   decide
 

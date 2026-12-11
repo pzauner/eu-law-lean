@@ -63,10 +63,13 @@ Modelliert:
   - Äußerste Fristprüfungen (`antwortFristEingehaltenArt11Abs2`,
     `berichtigungsAeussersteFristArt11Abs3`) strikt getrennt von der materiellen Gesamtprüfung
     (`ueberpruefungKonformArt11`), die zusätzlich unverzügliche verständliche Erklärung und
-    qualifizierte Kontaktperson (Abs. 1), schriftliche Begründung (Abs. 1 UAbs. 2), hinreichend
-    begründete schriftliche/elektronische Antwort bei gestelltem Ersuchen (Abs. 2) sowie
-    rechtswidrige Ausgangsentscheidung, Berichtigung/Entschädigung und Vermeidungsmaßnahmen
-    (Abs. 3) prüft;
+    qualifizierte Kontaktperson (Abs. 1), unverzügliche schriftliche Begründung (Abs. 1 UAbs. 2),
+    unverzügliche hinreichend begründete schriftliche/elektronische Antwort bei gestelltem Ersuchen
+    (Abs. 2) sowie rechtswidrige Ausgangsentscheidung, unverzügliche Berichtigung (bzw. angemessene
+    Entschädigung bei Unmöglichkeit) und Vermeidungsmaßnahmen (Abs. 3) prüft;
+  - Bewertungsstichtag (`pruefTag`) für noch ausstehende Antworten und Berichtigungen (liefert
+    `.nein` bei überschrittener äußerer Frist oder bereits verletzter Unverzüglichkeit, sonst
+    ehrlich `.offen`);
   - Zeitachse relativ zur Ausgangsentscheidung (bildet auch Fälle ohne Überprüfungsersuchen oder
     mit Berichtigung vor Antwort korrekt ab);
   - Explizite **Auslegungslesart `LesartArt11Abs3Fristbeginn`** zum Fristbeginn („nach Annahme der
@@ -648,11 +651,13 @@ inductive LesartArt11Abs3Fristbeginn where
 deriving DecidableEq, Repr
 
 /-- Sachverhalt einer menschlichen Überprüfung nach **Art. 11 Abs. 1–5**.
-    Alle Tagesangaben für Ersuchen, Feststellung und Berichtigung beziehen sich einheitlich auf den
-    Tag der Annahme der Ausgangsentscheidung (Tag `0`). Dadurch lassen sich sowohl Fälle ohne
-    Überprüfungsersuchen als auch Berichtigungen vor Erteilung einer Antwort nach Abs. 2 exakt
-    abbilden, ohne Dauern blind aufzuaddieren. Sämtliche materiellen und Wertungsvoraussetzungen
-    tragen den ehrlichen Default `none` (→ `.offen`). -/
+    Alle Tagesangaben für Ersuchen, Feststellung, Berichtigung und Bewertungsstichtag (`pruefTag`)
+    beziehen sich einheitlich auf den Tag der Annahme der Ausgangsentscheidung (Tag `0`). Dadurch
+    lassen sich sowohl Fälle ohne Überprüfungsersuchen als auch Berichtigungen vor Erteilung einer
+    Antwort nach Abs. 2 sowie noch laufende, noch nicht abgeschlossene Verfahren exakt abbilden,
+    ohne Dauern blind aufzuaddieren. Sämtliche materiellen und Wertungsvoraussetzungen —
+    einschließlich der **Unverzüglichkeit** nach Abs. 1 UAbs. 2, Abs. 2 und Abs. 3 — tragen den
+    ehrlichen Default `none` (→ `.offen`). -/
 structure UeberpruefungsLageArt11 where
   /-- Art. 11 Abs. 5: Ist die Plattformarbeit leistende Person zugleich „gewerblicher Nutzer“
       i. S. d. Art. 2 Nr. 1 der P2B-VO (EU) 2019/1150? (Falls `true`, gilt der gesamte Art. 11
@@ -673,15 +678,22 @@ structure UeberpruefungsLageArt11 where
   begruendungVerzugTage : Nat := 0
   /-- Art. 11 Abs. 1 UAbs. 2: Wurde tatsächlich eine schriftliche Begründung übermittelt? -/
   schriftlicheBegruendungErteilt : Option Bool := none
+  /-- Art. 11 Abs. 1 UAbs. 2: Wurde die schriftliche Begründung **unverzüglich** übermittelt
+      (eigenständige Pflicht neben der äußersten Grenze „spätestens am Tag des Wirksamwerdens“)? -/
+  schriftlicheBegruendungUnverzueglich : Option Bool := none
   /-- Art. 11 Abs. 2: Tag nach Annahme der Ausgangsentscheidung, an dem ein Überprüfungsersuchen
       eingegangen ist (`none` = es wurde kein Überprüfungsersuchen gestellt). -/
   ersuchenEingangTag : Option Nat := none
   /-- Art. 11 Abs. 2: Kalendertage vom Eingang des Ersuchens bis zur Antwort (`none` = noch keine
       Antwort übermittelt; äußerste Frist höchstens `14` Tage). -/
   antwortTageNachErsuchen : Option Nat := none
-  /-- Art. 11 Abs. 2 Satz 2: Handelt es sich um eine unverzügliche, hinreichend genaue und
-      angemessen begründete Antwort in einem schriftlichen/elektronischen Dokument? -/
+  /-- Art. 11 Abs. 2 Satz 2: Handelt es sich um eine hinreichend genaue und angemessen begründete
+      Antwort in einem schriftlichen/elektronischen Dokument? -/
   antwortHinreichendBegruendetSchriftlich : Option Bool := none
+  /-- Art. 11 Abs. 2 Satz 2: Wurde die Antwort **unverzüglich** übermittelt bzw. wahrt der
+      bisherige Zeitablauf bei noch ausstehender Antwort die Unverzüglichkeit (eigenständige
+      Pflicht neben der 14-Tage-Höchstfrist)? -/
+  antwortUnverzueglich : Option Bool := none
   /-- Art. 11 Abs. 3 Satz 1: Verstößt die in Absatz 1 genannte Ausgangsentscheidung gegen die
       Rechte der Plattformarbeit leistenden Person? -/
   ausgangsentscheidungVerstoesstGegenRechte : Option Bool := none
@@ -693,14 +705,25 @@ structure UeberpruefungsLageArt11 where
   /-- Art. 11 Abs. 3 Satz 2: Ist eine Berichtigung der rechtswidrigen Ausgangsentscheidung möglich? -/
   berichtigungMoeglich : Option Bool := none
   /-- Art. 11 Abs. 3 Satz 1: Tatsächlicher Tag nach Annahme der Ausgangsentscheidung, an dem die
-      Berichtigung vorgenommen wurde (`none` = keine Berichtigung erfolgt). -/
+      Berichtigung vorgenommen wurde (`none` = noch keine Berichtigung erfolgt). -/
   berichtigungAmTagNachAusgangsentscheidung : Option Nat := none
+  /-- Art. 11 Abs. 3 Satz 1: Erfolgte die Berichtigung **unverzüglich** bzw. wahrt der bisherige
+      Zeitablauf bei noch ausstehender Berichtigung die Unverzüglichkeit (eigenständige Pflicht
+      neben der 14-Tage-Höchstfrist; z. B. grundloses Warten bis Tag `13` bei möglicher sofortiger
+      Berichtigung → `some false` → `.nein` unter beiden Lesarten)? -/
+  berichtigungUnverzueglich : Option Bool := none
   /-- Art. 11 Abs. 3 Satz 2: Wurde bei Unmöglichkeit der Berichtigung angemessene Entschädigung
       für den entstandenen Schaden angeboten? -/
   angemesseneEntschaedigungAngeboten : Option Bool := none
   /-- Art. 11 Abs. 3 Satz 3: Wurden die erforderlichen Schritte zur künftigen Vermeidung
       (gegebenenfalls Systemänderung oder -einstellung) eingeleitet? -/
   vermeidungsmassnahmenEingeleitet : Option Bool := none
+  /-- Optionaler Bewertungsstichtag (Kalendertage nach Annahme der Ausgangsentscheidung = Tag `0`)
+      für die Beurteilung noch ausstehender Antworten (`antwortTageNachErsuchen = none`) oder
+      Berichtigungen (`berichtigungAmTagNachAusgangsentscheidung = none`). Ohne `pruefTag` führt
+      eine noch ausstehende Handlung nicht blind zu `.nein`, sondern zu `.offen`, solange keine
+      Verletzung der Unverzüglichkeit (`some false`) feststeht. -/
+  pruefTag : Option Nat := none
 deriving DecidableEq, Repr
 
 /-- Gilt Art. 11 überhaupt für die betroffene Person (Ausschluss nach **Art. 11 Abs. 5** für
@@ -737,14 +760,29 @@ def feststellungsTagArt11 (u : UeberpruefungsLageArt11) : Option Nat :=
     * Unter `.abUeberpruefungsOderFeststellungsentscheidung` gilt `tB ≤ tRef + 14` relativ zum
       Referenztag `feststellungsTagArt11 u` (ist kein Referenztag bekannt, genügt `tB ≤ 14` für
       `.ja`, da `tB ≤ 14 ≤ tRef + 14` für jedes `tRef`, ansonsten `.offen`).
-    * Erfolgte keine Berichtigung (`none`), liefert die Fristprüfung `.nein`.
+    * Steht eine Berichtigung noch aus (`berichtigungAmTagNachAusgangsentscheidung = none`),
+      liefert die äußerste Fristprüfung nur dann `.nein`, wenn der Bewertungsstichtag `pruefTag`
+      die 14-Tage-Höchstfrist unter der gewählten Lesart bereits überschritten hat (`tP > 14` bzw.
+      `tP > tRef + 14`); ohne `pruefTag`, vor Ablauf der Höchstfrist oder bei unbekanntem
+      Referenztag unter der teleologischen Lesart liefert sie ehrlich `.offen`.
     Prüft **nur** die äußerste 14-Tage-Grenze (nicht Rechtswidrigkeit, Unverzüglichkeit oder
     Vermeidungsmaßnahmen; dafür siehe `ueberpruefungKonformArt11`). -/
 def berichtigungsAeussersteFristArt11Abs3
     (l : LesartArt11Abs3Fristbeginn)
     (u : UeberpruefungsLageArt11) : Ergebnis :=
   match u.berichtigungAmTagNachAusgangsentscheidung with
-  | none => .nein
+  | none =>
+    match u.pruefTag with
+    | none => .offen
+    | some tP =>
+      match l with
+      | .abAusgangsentscheidungAbs1 =>
+        if berichtigungsFristTageArt11Abs3 < tP then .nein else .offen
+      | .abUeberpruefungsOderFeststellungsentscheidung =>
+        match feststellungsTagArt11 u with
+        | some tRef =>
+          if tRef + berichtigungsFristTageArt11Abs3 < tP then .nein else .offen
+        | none => .offen
   | some tB =>
     match l with
     | .abAusgangsentscheidungAbs1 =>
@@ -755,21 +793,29 @@ def berichtigungsAeussersteFristArt11Abs3
       | none => if tB ≤ berichtigungsFristTageArt11Abs3 then .ja else .offen
 
 /-- **Materielle Gesamtprüfung der Einhaltung von Art. 11 Abs. 1–3 und 5:**
-    Getrennt von den reinen äußersten Fristprüfungen prüft diese Funktion kumulativ:
+    Getrennt von den reinen äußersten Fristprüfungen prüft diese Funktion kumulativ (unbeschadet
+    nationaler Disziplinar- und Kündigungsverfahren nach Art. 11 Abs. 4):
     1. **Abs. 5:** Anwendbarkeit (bei `istGewerblicherNutzerP2B = true` ist Art. 11 unanwendbar →
        `.nein`).
-    2. **Abs. 1:** Unverzügliche verständliche Erklärung, Zugang zu einer **qualifizierten
-       Kontaktperson** (Kompetenz, Schulung, Befugnis) sowie bei schwerwiegenden Entscheidungen
-       fristgerechte (`begruendungVerzugTage == 0`) schriftliche Begründung.
-    3. **Abs. 2 (nur sofern ein Überprüfungsersuchen eingegangen ist):** Einhaltung der äußersten
-       14-Tage-Antwortfrist **und** hinreichend genaue, angemessen begründete schriftliche bzw.
-       elektronische Antwort. Liegt kein Ersuchen vor (`ersuchenEingangTag = none`), löst Abs. 2
-       keine Antwortpflicht aus.
+    2. **Abs. 1:** Unverzügliche verständliche Erklärung (Sätze 1–2), Zugang zu einer
+       **qualifizierten Kontaktperson** (Kompetenz, Schulung, Befugnis; Sätze 3–4) sowie bei
+       schwerwiegenden Entscheidungen (UAbs. 2) fristgerechte (`begruendungVerzugTage == 0`),
+       tatsächlich erteilte **und unverzügliche** schriftliche Begründung.
+    3. **Abs. 2 (nur sofern ein Überprüfungsersuchen eingegangen ist):** Bei erteilter Antwort
+       Einhaltung der äußersten 14-Tage-Antwortfrist, hinreichend genaue und angemessen begründete
+       schriftliche/elektronische Antwort **und** Unverzüglichkeit (`antwortUnverzueglich`). Bei
+       noch ausstehender Antwort (`antwortTageNachErsuchen = none`) `.nein`, sofern am `pruefTag`
+       die 14-Tage-Frist überschritten ist (`tE + 14 < tP`) oder die Unverzüglichkeit bereits
+       verletzt ist (`antwortUnverzueglich = some false`), andernfalls `.offen`. Liegt kein
+       Ersuchen vor (`ersuchenEingangTag = none`), löst Abs. 2 keine Antwortpflicht aus.
     4. **Abs. 3 (geknüpft an die Rechtswidrigkeit der Ausgangsentscheidung):** Verstößt die
-       Ausgangsentscheidung gegen Rechte (`some true`), sind die äußerste Berichtigungsfrist nach
-       gewählter Lesart (oder bei Unmöglichkeit angemessene Entschädigung) **und**
-       Vermeidungsmaßnahmen (Abs. 3 Satz 3) erforderlich; bei `some false` greift Abs. 3 nicht;
-       bei `none` bleibt die Gesamtprüfung `.offen`. -/
+       Ausgangsentscheidung gegen Rechte (`some true`), sind bei möglicher Berichtigung die
+       äußerste Berichtigungsfrist nach gewählter Lesart **und** die **Unverzüglichkeit**
+       (`berichtigungUnverzueglich`) — bzw. bei noch ausstehender Berichtigung `.nein` bei
+       überschrittener Frist am `pruefTag` oder bereits verletzter Unverzüglichkeit, sonst `.offen`
+       — oder bei Unmöglichkeit eine angemessene Entschädigung (Satz 2) **sowie** stets
+       Vermeidungsmaßnahmen (Satz 3) erforderlich; bei `some false` greift Abs. 3 nicht; bei `none`
+       bleibt die Gesamtprüfung `.offen`. -/
 def ueberpruefungKonformArt11
     (l : LesartArt11Abs3Fristbeginn)
     (u : UeberpruefungsLageArt11) : Ergebnis :=
@@ -778,19 +824,29 @@ def ueberpruefungKonformArt11
     let begruendungOk : Ergebnis :=
       if !u.schwerwiegendeEntscheidungAbs1UAbs2 then .ja
       else if u.begruendungVerzugTage > 0 then .nein
-      else vonOption u.schriftlicheBegruendungErteilt
+      else
+        ergebnisUnd (vonOption u.schriftlicheBegruendungErteilt)
+          (vonOption u.schriftlicheBegruendungUnverzueglich)
     let abs1Ok : Ergebnis :=
       ergebnisUnd (vonOption u.erklaerungUnverzueglichVerstaendlich)
         (ergebnisUnd (vonOption u.qualifizierteKontaktpersonZugaenglich) begruendungOk)
     let abs2Ok : Ergebnis :=
       match u.ersuchenEingangTag with
       | none => .ja
-      | some _ =>
+      | some tE =>
         match u.antwortTageNachErsuchen with
-        | none => .nein
         | some dA =>
           if !antwortFristEingehaltenArt11Abs2 dA then .nein
-          else vonOption u.antwortHinreichendBegruendetSchriftlich
+          else
+            ergebnisUnd (vonOption u.antwortHinreichendBegruendetSchriftlich)
+              (vonOption u.antwortUnverzueglich)
+        | none =>
+          let fristUeberschritten : Bool :=
+            match u.pruefTag with
+            | some tP => decide (tE + ueberpruefungsFristTageArt11Abs2 < tP)
+            | none => false
+          if fristUeberschritten || u.antwortUnverzueglich == some false then .nein
+          else .offen
     let abs3Ok : Ergebnis :=
       match u.ausgangsentscheidungVerstoesstGegenRechte with
       | some false => .ja
@@ -799,7 +855,9 @@ def ueberpruefungKonformArt11
         let vermOk := vonOption u.vermeidungsmassnahmenEingeleitet
         let abhilfeOk : Ergebnis :=
           match u.berichtigungMoeglich with
-          | some true => berichtigungsAeussersteFristArt11Abs3 l u
+          | some true =>
+            ergebnisUnd (berichtigungsAeussersteFristArt11Abs3 l u)
+              (vonOption u.berichtigungUnverzueglich)
           | some false => vonOption u.angemesseneEntschaedigungAngeboten
           | none => .offen
         ergebnisUnd vermOk abhilfeOk
@@ -1040,12 +1098,15 @@ theorem art11_abs3_fristparadoxon_beide_lesarten :
         schwerwiegendeEntscheidungAbs1UAbs2 := true
         begruendungVerzugTage := 0
         schriftlicheBegruendungErteilt := some true
+        schriftlicheBegruendungUnverzueglich := some true
         ersuchenEingangTag := some 10
         antwortTageNachErsuchen := some 10
         antwortHinreichendBegruendetSchriftlich := some true
+        antwortUnverzueglich := some true
         ausgangsentscheidungVerstoesstGegenRechte := some true
         berichtigungMoeglich := some true
         berichtigungAmTagNachAusgangsentscheidung := some 20
+        berichtigungUnverzueglich := some true
         vermeidungsmassnahmenEingeleitet := some true }
     antwortFristEingehaltenArt11Abs2 10 = true ∧
     berichtigungsAeussersteFristArt11Abs3 .abAusgangsentscheidungAbs1 fall = .nein ∧
@@ -1054,14 +1115,24 @@ theorem art11_abs3_fristparadoxon_beide_lesarten :
     ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung fall = .ja := by
   decide
 
-/-- Art. 11 Abs. 1–3 — **Trennung von äußerster Frist und materieller Gesamtprüfung sowie
-    Sonderfälle (ohne Ersuchen / Berichtigung vor Antwort):**
-    1. Bloße Fristwerte ohne geklärte Kontaktperson/Begründung liefern ehrlich `.offen` (nicht `.ja`).
-    2. Fehlende qualifizierte Kontaktperson (Abs. 1) oder fristgerechte, aber unbegründete Antwort
-       (Abs. 2) führen jeweils zu `.nein`.
-    3. Eine Berichtigung **ohne Überprüfungsersuchen** am Tag `10` sowie eine Berichtigung **vor der
-       Antwort** (Ersuchen Tag `2`, Antwort nach `10` Tagen = Tag `12`, Berichtigung bereits am
-       Tag `5`) sind unter beiden Lesarten fristwahrend und konform (`.ja`). -/
+/-- Art. 11 Abs. 1–3 — **Trennung von äußerster Frist und materieller Gesamtprüfung,
+    Unverzüglichkeitspflichten, ausstehende Handlungen und Sonderfälle:**
+    1. Bloße Fristwerte ohne geklärte Kontaktperson/Begründung/Unverzüglichkeit liefern ehrlich
+       `.offen` (nicht `.ja`).
+    2. Fehlende qualifizierte Kontaktperson (Abs. 1), unbegründete Antwort (Abs. 2) sowie
+       **vermeidbar verspätete (nicht unverzügliche)** schriftliche Begründung (Abs. 1 UAbs. 2),
+       Antwort (Abs. 2) oder Berichtigung (Abs. 3 — z. B. feststehender Verstoß an Tag `0` mit
+       möglicher sofortiger Berichtigung und grundlosem Warten bis Tag `13`) führen unter **beiden
+       Lesarten** zu `.nein` (bei ungeklärter Unverzüglichkeit `none` zu `.offen`).
+    3. **Ausstehende Handlungen** (`antwortTageNachErsuchen = none` bzw.
+       `berichtigungAmTagNachAusgangsentscheidung = none`) ergeben ohne `pruefTag` (oder vor
+       Ablauf der 14-Tage-Höchstfrist am `pruefTag`) ehrlich `.offen` und erst bei Überschreitung
+       der äußeren Frist am `pruefTag` oder bereits feststehender Verletzung der Unverzüglichkeit
+       (`some false`) `.nein`.
+    4. Eine unverzügliche Berichtigung **ohne Überprüfungsersuchen** am Tag `10` sowie eine
+       unverzügliche Berichtigung **vor der Antwort** (Ersuchen Tag `2`, Antwort nach `10` Tagen =
+       Tag `12`, Berichtigung bereits am Tag `5`) sind unter beiden Lesarten fristwahrend und
+       konform (`.ja`). -/
 theorem art11_materielle_gesamtpruefung_und_sonderfaelle :
     let nurFristwerte : UeberpruefungsLageArt11 :=
       { begruendungVerzugTage := 0
@@ -1074,22 +1145,62 @@ theorem art11_materielle_gesamtpruefung_und_sonderfaelle :
         schwerwiegendeEntscheidungAbs1UAbs2 := true
         begruendungVerzugTage := 0
         schriftlicheBegruendungErteilt := some true
+        schriftlicheBegruendungUnverzueglich := some true
         ersuchenEingangTag := some 0
         antwortTageNachErsuchen := some 14
         antwortHinreichendBegruendetSchriftlich := some true
+        antwortUnverzueglich := some true
         ausgangsentscheidungVerstoesstGegenRechte := some false }
     let ohneKontaktperson : UeberpruefungsLageArt11 :=
       { basisKonform with qualifizierteKontaktpersonZugaenglich := some false }
     let unbegruendeteAntwort : UeberpruefungsLageArt11 :=
       { basisKonform with antwortHinreichendBegruendetSchriftlich := some false }
+    let begruendungNichtUnverzueglich : UeberpruefungsLageArt11 :=
+      { basisKonform with schriftlicheBegruendungUnverzueglich := some false }
+    let begruendungUnverzueglichOffen : UeberpruefungsLageArt11 :=
+      { basisKonform with schriftlicheBegruendungUnverzueglich := none }
+    let antwortNichtUnverzueglich : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        antwortTageNachErsuchen := some 13
+        antwortUnverzueglich := some false }
+    let antwortUnverzueglichOffen : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        antwortTageNachErsuchen := some 13
+        antwortUnverzueglich := none }
+    let berichtigungGrundlosTag13 : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        ersuchenEingangTag := none
+        antwortTageNachErsuchen := none
+        antwortHinreichendBegruendetSchriftlich := none
+        antwortUnverzueglich := none
+        ausgangsentscheidungVerstoesstGegenRechte := some true
+        feststellungAmTagNachAusgangsentscheidung := some 0
+        berichtigungMoeglich := some true
+        berichtigungAmTagNachAusgangsentscheidung := some 13
+        berichtigungUnverzueglich := some false
+        vermeidungsmassnahmenEingeleitet := some true }
+    let berichtigungUnverzueglichOffen : UeberpruefungsLageArt11 :=
+      { berichtigungGrundlosTag13 with berichtigungUnverzueglich := none }
+    let ausstehendeAntwort : UeberpruefungsLageArt11 :=
+      { basisKonform with
+        ersuchenEingangTag := some 0
+        antwortTageNachErsuchen := none
+        antwortHinreichendBegruendetSchriftlich := none
+        antwortUnverzueglich := none }
+    let ausstehendeBerichtigung : UeberpruefungsLageArt11 :=
+      { berichtigungGrundlosTag13 with
+        berichtigungAmTagNachAusgangsentscheidung := none
+        berichtigungUnverzueglich := none }
     let berichtigungOhneErsuchen : UeberpruefungsLageArt11 :=
       { basisKonform with
         ersuchenEingangTag := none
         antwortTageNachErsuchen := none
         antwortHinreichendBegruendetSchriftlich := none
+        antwortUnverzueglich := none
         ausgangsentscheidungVerstoesstGegenRechte := some true
         berichtigungMoeglich := some true
         berichtigungAmTagNachAusgangsentscheidung := some 10
+        berichtigungUnverzueglich := some true
         vermeidungsmassnahmenEingeleitet := some true }
     let berichtigungVorAntwort : UeberpruefungsLageArt11 :=
       { basisKonform with
@@ -1098,10 +1209,34 @@ theorem art11_materielle_gesamtpruefung_und_sonderfaelle :
         ausgangsentscheidungVerstoesstGegenRechte := some true
         berichtigungMoeglich := some true
         berichtigungAmTagNachAusgangsentscheidung := some 5
+        berichtigungUnverzueglich := some true
         vermeidungsmassnahmenEingeleitet := some true }
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 nurFristwerte = .offen ∧
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 ohneKontaktperson = .nein ∧
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 unbegruendeteAntwort = .nein ∧
+    -- Unverzüglichkeit Abs. 1 UAbs. 2, Abs. 2 und Abs. 3 (insbes. grundloses Warten bis Tag 13)
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 begruendungNichtUnverzueglich = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 begruendungUnverzueglichOffen = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 antwortNichtUnverzueglich = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 antwortUnverzueglichOffen = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungGrundlosTag13 = .nein ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung berichtigungGrundlosTag13 = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungUnverzueglichOffen = .offen ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung berichtigungUnverzueglichOffen = .offen ∧
+    -- Ausstehende Antwort mit/ohne pruefTag und bei verletzter Unverzüglichkeit
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 ausstehendeAntwort = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeAntwort with pruefTag := some 14 } = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeAntwort with pruefTag := some 15 } = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeAntwort with antwortUnverzueglich := some false } = .nein ∧
+    -- Ausstehende Berichtigung mit/ohne pruefTag und bei verletzter Unverzüglichkeit
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 ausstehendeBerichtigung = .offen ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung ausstehendeBerichtigung = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeBerichtigung with pruefTag := some 14 } = .offen ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeBerichtigung with pruefTag := some 15 } = .nein ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung { ausstehendeBerichtigung with pruefTag := some 15 } = .nein ∧
+    ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 { ausstehendeBerichtigung with berichtigungUnverzueglich := some false } = .nein ∧
+    ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung { ausstehendeBerichtigung with berichtigungUnverzueglich := some false } = .nein ∧
+    -- Positive Sonderfälle: unverzügliche Berichtigung ohne Ersuchen / vor Antwort
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungOhneErsuchen = .ja ∧
     ueberpruefungKonformArt11 .abUeberpruefungsOderFeststellungsentscheidung berichtigungOhneErsuchen = .ja ∧
     ueberpruefungKonformArt11 .abAusgangsentscheidungAbs1 berichtigungVorAntwort = .ja ∧
