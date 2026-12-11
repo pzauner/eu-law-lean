@@ -1046,11 +1046,12 @@ theorem aufsichtsmassnahmeZulaessigArt21_monoton
     cases a₂.befugnis <;> cases lesartAbs2 <;>
       first | exact ergebnisInfoLe_refl _ | exact optionBoolZuErgebnis_monoton h2
 
-/-- Prüft die tatbestandliche Zulässigkeit eines Amtshilfeersuchens an die NIS-2-Behörde nach
-    **Art. 21 Abs. 5 Satz 2** unter beiden Sprachfassungslesarten (`enFrUndErwg40Nis2Einrichtung`
-    vs. `wortlautDeTautologischCer`). Beachte den mitgliedstaatlichen Kompetenzvorbehalt: Ein
-    Ersuchen verschafft der NIS-2-Behörde keine Befugnisse außerhalb des NIS-2-Anwendungsbereichs. -/
-def amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
+/-- Isolierte Normverweis-Teilprüfung zu **Art. 21 Abs. 5 Satz 2** unter beiden Sprachfassungslesarten
+    (`enFrUndErwg40Nis2Einrichtung` vs. `wortlautDeTautologischCer`), ohne vorgelagerte Prüfung der
+    Anwendbarkeit von Kapitel VI. Für die rechtliche Zulässigkeit eines Amtshilfeersuchens ist
+    stets `amtshilfeErsuchenAnNis2ZulaessigArt21Abs5` (mit Art.-8- sowie Kapitel-VI-Prüfung)
+    maßgeblich! -/
+def amtshilfeNormverweisErfuelltArt21Abs5
     (lesart : LesartArt21Abs5Sprachfassung)
     (alsKritischeEinrichtungEingestuft : Option Bool)
     (faelltUnterNis2 : Option Bool) : Ergebnis :=
@@ -1061,17 +1062,69 @@ def amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
   | .wortlautDeTautologischCer =>
     optionBoolZuErgebnis alsKritischeEinrichtungEingestuft
 
-theorem amtshilfeErsuchenAnNis2ZulaessigArt21Abs5_monoton
+theorem amtshilfeNormverweisErfuelltArt21Abs5_monoton
     (lesart : LesartArt21Abs5Sprachfassung)
     {k₁ k₂ n₁ n₂ : Option Bool}
     (hk : optionBoolInfoLe k₁ k₂) (hn : optionBoolInfoLe n₁ n₂) :
-    ergebnisInfoLe (amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart k₁ n₁)
-      (amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart k₂ n₂) := by
+    ergebnisInfoLe (amtshilfeNormverweisErfuelltArt21Abs5 lesart k₁ n₁)
+      (amtshilfeNormverweisErfuelltArt21Abs5 lesart k₂ n₂) := by
   cases lesart with
   | enFrUndErwg40Nis2Einrichtung =>
     exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hk) (optionBoolZuErgebnis_monoton hn)
   | wortlautDeTautologischCer =>
     exact optionBoolZuErgebnis_monoton hk
+
+/-- Prüft die Zulässigkeit eines Amtshilfeersuchens an die NIS-2-Behörde nach **Art. 21 Abs. 5
+    Satz 2** einschließlich der vorgelagerten Anwendbarkeit von **Kapitel VI** (**Art. 8** für
+    Banken, FMI und digitale Infrastruktur sowie das Kapitel-VI-Ergebnis nach **Art. 1 Abs. 3**
+    und **Art. 1 Abs. 7**, z. B. aus `(kapitelGeltungsProfilCER s).kapitelVIKraftUnionsrechts`):
+    * Für die drei Art.-8-Sektoren sperrt Art. 8 Kapitel VI insgesamt — beide Lesarten liefern
+      zwingend `.nein`.
+    * Ist Kapitel VI auch außerhalb von Art. 8 nicht anwendbar (`.nein`, etwa durch eine
+      Art.-1-Abs.-7-Ausnahme für Kapitel VI), liefern ebenfalls beide Lesarten `.nein`.
+    * Bei aktivem Kapitel VI (`.ja`) gilt die sprachfassungsabhängige Normverweis-Prüfung
+      (`amtshilfeNormverweisErfuelltArt21Abs5`). Beachte den Kompetenzvorbehalt: Ein Ersuchen
+      verschafft der NIS-2-Behörde keine Befugnisse außerhalb des NIS-2-Anwendungsbereichs. -/
+def amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
+    (lesart : LesartArt21Abs5Sprachfassung)
+    (sektor : SektorCER)
+    (kapitelVIKraftUnionsrechts : Ergebnis)
+    (alsKritischeEinrichtungEingestuft : Option Bool)
+    (faelltUnterNis2 : Option Bool) : Ergebnis :=
+  if istArt8Sektor sektor then
+    .nein
+  else
+    ergebnisUnd kapitelVIKraftUnionsrechts
+      (amtshilfeNormverweisErfuelltArt21Abs5 lesart alsKritischeEinrichtungEingestuft faelltUnterNis2)
+
+theorem amtshilfeErsuchenAnNis2ZulaessigArt21Abs5_art8_sperrt
+    (lesart : LesartArt21Abs5Sprachfassung)
+    (sektor : SektorCER) (hArt8 : istArt8Sektor sektor = true)
+    (kapVI : Ergebnis) (k n : Option Bool) :
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart sektor kapVI k n = .nein := by
+  simp [amtshilfeErsuchenAnNis2ZulaessigArt21Abs5, hArt8]
+
+theorem amtshilfeErsuchenAnNis2ZulaessigArt21Abs5_kapitelVI_nein_sperrt
+    (lesart : LesartArt21Abs5Sprachfassung)
+    (sektor : SektorCER) (k n : Option Bool) :
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart sektor .nein k n = .nein := by
+  unfold amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
+  split
+  · rfl
+  · rfl
+
+theorem amtshilfeErsuchenAnNis2ZulaessigArt21Abs5_monoton
+    (lesart : LesartArt21Abs5Sprachfassung)
+    (sektor : SektorCER)
+    {v₁ v₂ : Ergebnis} (hv : ergebnisInfoLe v₁ v₂)
+    {k₁ k₂ n₁ n₂ : Option Bool}
+    (hk : optionBoolInfoLe k₁ k₂) (hn : optionBoolInfoLe n₁ n₂) :
+    ergebnisInfoLe (amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart sektor v₁ k₁ n₁)
+      (amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 lesart sektor v₂ k₂ n₂) := by
+  unfold amtshilfeErsuchenAnNis2ZulaessigArt21Abs5
+  split
+  · exact ergebnisInfoLe_refl _
+  · exact ergebnisUnd_monoton hv (amtshilfeNormverweisErfuelltArt21Abs5_monoton lesart hk hn)
 
 /-- Prüft die unionsrechtlichen Mindestanforderungen an mitgliedstaatliche Sanktionsvorschriften
     nach **Art. 22** (wirksam, verhältnismäßig, abschreckend sowie fristgerechte Mitteilung bis
@@ -1259,13 +1312,54 @@ theorem art21_abs2_lesarten_konditional :
     aufsichtsmassnahmeZulaessigArt21 .teleologischAlleKritischenEinrichtungen a = .ja := by
   decide
 
-/-- **Art. 21 Abs. 5 Satz 2 (DE-vs.-EN/FR-Sprachdivergenz bei Amtshilfeersuchen)**:
-    Bei unterstelltem Nicht-NIS-2-Status (`some false`) divergiert die EN/FR- und ErwG-40-Lesart
-    (`.nein`) von der isolierten DE-Wortlautlesart („dieser Richtlinie“ → `.ja`), ohne dass daraus
-    eine Aufsichtsbefugnis der NIS-2-Behörde gegenüber einem NIS-2-fremden Adressaten folgt. -/
+/-- **Art. 21 Abs. 5 Satz 2 (DE-vs.-EN/FR-Sprachdivergenz & Art.-8- sowie Kapitel-VI-Sperre)**:
+    1. Bei **aktivem Kapitel VI** (z. B. Trinkwasserversorger außerhalb von Art. 8) und unterstelltem
+       Nicht-NIS-2-Status (`some false`) divergiert die EN/FR- und ErwG-40-Lesart (`.nein`) von der
+       isolierten DE-Wortlautlesart („dieser Richtlinie“ → `.ja`), ohne dass daraus eine
+       Aufsichtsbefugnis der NIS-2-Behörde gegenüber einem NIS-2-fremden Adressaten folgt.
+    2. Für eine nach Art. 6 ermittelte Einrichtung im Sektor **Digitale Infrastruktur** (Art. 8)
+       sperrt Art. 8 Kapitel VI (`kapitelVIKraftUnionsrechts = .nein`), sodass **beide** Lesarten
+       für das Amtshilfeersuchen `.nein` liefern — selbst bei bestätigtem NIS-2-Status!
+    3. Gleiches gilt bei einer **Art.-1-Abs.-7-Befreiung von Kapitel VI** (`.nein` in beiden
+       Lesarten). -/
 theorem art21_abs5_satz2_sprachdivergenz_de_vs_en_fr :
-    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .enFrUndErwg40Nis2Einrichtung (some true) (some false) = .nein ∧
-    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .wortlautDeTautologischCer (some true) (some false) = .ja := by
+    let basisDig : EinstufungsSachverhaltArt6 :=
+      { stichtag := datumErmittlungKritischeEinrichtungenFrist
+        umgesetzt := some true
+        sektor := .digitaleInfrastruktur
+        erbringtWesentlichenDienstArt6Abs2a := some true
+        imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
+        erheblicheStoerungArt6Abs2c := some true
+        ausschlussLage := keineAusschluesseArt1 }
+    let pDig := kapitelGeltungsProfilCER basisDig
+    let pWasser := kapitelGeltungsProfilCER { basisDig with sektor := .trinkwasser }
+    let pArt1Abs7KapVI := kapitelGeltungsProfilCER
+      { basisDig with
+        sektor := .trinkwasser
+        ausschlussLage := { keineAusschluesseArt1 with
+          taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some true
+          teilAusnahmeUmfangArt1Abs7 :=
+            { TeilAusnahmeArt1Abs7Umfang.keine with kapitelVIAusgenommen := some true } } }
+    -- 1. Isolierte Sprachdivergenz und aktives Kapitel VI:
+    amtshilfeNormverweisErfuelltArt21Abs5 .enFrUndErwg40Nis2Einrichtung (some true) (some false) = .nein ∧
+    amtshilfeNormverweisErfuelltArt21Abs5 .wortlautDeTautologischCer (some true) (some false) = .ja ∧
+    pWasser.kapitelVIKraftUnionsrechts = .ja ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .enFrUndErwg40Nis2Einrichtung .trinkwasser
+      pWasser.kapitelVIKraftUnionsrechts (some true) (some false) = .nein ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .wortlautDeTautologischCer .trinkwasser
+      pWasser.kapitelVIKraftUnionsrechts (some true) (some false) = .ja ∧
+    -- 2. Art.-8-Sperre (Digitale Infrastruktur unter NIS-2): Kapitel VI = .nein -> beide Lesarten .nein!
+    pDig.kapitelVIKraftUnionsrechts = .nein ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .enFrUndErwg40Nis2Einrichtung .digitaleInfrastruktur
+      pDig.kapitelVIKraftUnionsrechts (some true) (some true) = .nein ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .wortlautDeTautologischCer .digitaleInfrastruktur
+      pDig.kapitelVIKraftUnionsrechts (some true) (some true) = .nein ∧
+    -- 3. Art.-1-Abs.-7-Ausnahme für Kapitel VI -> beide Lesarten .nein!
+    pArt1Abs7KapVI.kapitelVIKraftUnionsrechts = .nein ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .enFrUndErwg40Nis2Einrichtung .trinkwasser
+      pArt1Abs7KapVI.kapitelVIKraftUnionsrechts (some true) (some true) = .nein ∧
+    amtshilfeErsuchenAnNis2ZulaessigArt21Abs5 .wortlautDeTautologischCer .trinkwasser
+      pArt1Abs7KapVI.kapitelVIKraftUnionsrechts (some true) (some true) = .nein := by
   decide
 
 end EuLawLean.CER

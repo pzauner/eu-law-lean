@@ -1022,9 +1022,10 @@ structure AusschlussUndVorrangLageArt1 where
       Aufsicht/Durchsetzung nach Kapitel VI — niemals pauschal Art. 11 oder Kapitel IV! -/
   sektoraleGleichwertigkeitAnerkanntArt1Abs3 : Option Bool
   /-- **Art. 1 Abs. 3 & ErwG 10 (Reichweite)**: Erfasst die anerkannte sektorale Gleichwertigkeit
-      das *gesamte* Kapitel III (einschl. der zugehörigen Kap.-VI-Aufsicht) oder nur einzelne
-      entsprechende Verpflichtungen (`some false` = nur Einzelpflichten, übrige Kap.-III- und
-      Kap.-VI-Pflichten bleiben anwendbar)? -/
+      das *gesamte* Kapitel III (einschl. der zugehörigen Kap.-VI-Aufsicht *über Kapitel III*,
+      jedoch unbeschadet von Kapitel VI für fortgeltende Pflichten insb. aus Kapitel IV) oder nur
+      einzelne entsprechende Verpflichtungen (`some false` = nur Einzelpflichten, übrige
+      Kap.-III- und Kap.-VI-Pflichten bleiben anwendbar)? -/
   gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 : Option Bool
   /-- **Art. 2 Nr. 10** (nur für Sektor `oeffentlicheVerwaltung`): Gehört die Stelle zu Justiz,
       Parlamenten oder Zentralbanken (gesetzlich aus dem Begriff „Einrichtung der öffentlichen
@@ -1157,9 +1158,10 @@ theorem istBlockBefreitNachArt1Abs7_monoton (block : CerRegelungsBlock)
       (teilAusnahmeArt1Abs7InfoLe_fuerBlock ha.2.2.2.2.2.2.2.2.1 block))
 
 /-- Prüft, ob die anerkannte sektorale Gleichwertigkeit nach **Art. 1 Abs. 3** das *gesamte*
-    Kapitel III (samt zugehöriger Kap.-VI-Aufsicht) ersetzt — im Unterschied zur bloßen
-    Gleichwertigkeit einer einzelnen Verpflichtung, die nur diese entsprechende Einzelpflicht
-    und ihre Aufsicht verdrängt. -/
+    Kapitel III (samt der zugehörigen Kap.-VI-Aufsicht *über Kapitel III*) ersetzt — im Unterschied
+    zur bloßen Gleichwertigkeit einer einzelnen Verpflichtung, die nur diese entsprechende
+    Einzelpflicht und ihre Aufsicht verdrängt. Kapitel IV (insb. Art. 17 Abs. 2) sowie Kapitel VI
+    (einschl. Art. 22) für fortgeltende Pflichten bleiben unberührt. -/
 def ganzesKapitelIIIDurchArt1Abs3Ersetzt (a : AusschlussUndVorrangLageArt1) : Ergebnis :=
   ergebnisUnd (optionBoolZuErgebnis a.sektoraleGleichwertigkeitAnerkanntArt1Abs3)
     (optionBoolZuErgebnis a.gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3)
@@ -1289,11 +1291,18 @@ structure KapitelGeltungsProfilCER where
   /-- **Kapitel IV** (besondere Bedeutung für Europa) kraft Unionsrechts: gesperrt durch Art. 8
       oder eine Art.-1-Abs.-7-Ausnahme für Kap. IV; unberührt von Art. 1 Abs. 2 und Art. 1 Abs. 3! -/
   kapitelIVKraftUnionsrechts : Ergebnis
-  /-- **Kapitel VI** (Aufsicht/Durchsetzung allgemein) kraft Unionsrechts: gesperrt durch Art. 8,
-      eine Art.-1-Abs.-7-Ausnahme für Kap. VI oder eine das gesamte Kapitel III erfassende
-      Art.-1-Abs.-3-Gleichwertigkeit (bei bloßer Einzelpflicht-Gleichwertigkeit entfällt nur die
-      Aufsicht über diese *entsprechende* Einzelpflicht). -/
+  /-- **Kapitel VI** (Aufsicht/Durchsetzung & Art.-22-Sanktionen) kraft Unionsrechts für
+      fortgeltende Verpflichtungen außerhalb ersetzter Einzel- oder Kapitel-III-Pflichten
+      (insb. Kapitel IV / Art. 17 Abs. 2 sowie nicht ersetzte Kapitel-III-Pflichten): gesperrt
+      nur durch Art. 8, eine Art.-1-Abs.-7-Ausnahme für Kap. VI oder wenn weder Kapitel III noch
+      Kapitel IV fortgelten; eine Gleichwertigkeit nach Art. 1 Abs. 3 für Kapitel III schaltet
+      Kapitel VI für fortgeltendes Kapitel IV ausdrücklich **nicht** ab! -/
   kapitelVIKraftUnionsrechts : Ergebnis
+  /-- **Kapitel VI bezogen auf Kapitel III** (Aufsicht/Durchsetzung über Kapitel-III-Pflichten):
+      entfällt nach Art. 1 Abs. 3 Satz 1 (`.nein`), wenn das gesamte Kapitel III durch anerkannte
+      sektorale Gleichwertigkeit ersetzt ist, während `kapitelVIKraftUnionsrechts` für
+      fortgeltendes Kapitel IV aktiv (`.ja`) bleibt. -/
+  kapitelVIFuerKapitelIIIKraftUnionsrechts : Ergebnis
   /-- **Art. 1 Abs. 2**: Ist die konkret geprüfte *Angelegenheit* nicht bereits durch NIS-2
       verdrängt (`.ja` = CER-Angelegenheit, `.nein` = NIS-2-Angelegenheit, `.offen` = offen)? -/
   konkreteAngelegenheitUnterCerArt1Abs2 : Ergebnis
@@ -1316,8 +1325,9 @@ deriving DecidableEq, Repr
     * **Art. 1 Abs. 7** erlaubt ausdrücklich **Teilbefreiungen** je Block (z. B. nur Art. 11
       ausgenommen, während Kap. III, IV und VI fortgelten), unter Beachtung der ErwG-11-Schranken.
     * **Art. 1 Abs. 3** ersetzt ausschließlich die *entsprechenden* Resilienzbestimmungen samt
-      zugehöriger Kap.-VI-Aufsicht — niemals pauschal Art. 11, Kapitel IV oder nicht erfasste
-      Pflichten in Kapitel III / VI.
+      zugehöriger Kap.-VI-Aufsicht (`kapitelVIFuerKapitelIIIKraftUnionsrechts`) — niemals pauschal
+      Art. 11, Kapitel IV oder Kapitel VI (einschl. Art. 22) für fortgeltende Pflichten (etwa
+      Art. 17 Abs. 2).
     * **Art. 1 Abs. 2** schließt allein die konkret unter NIS-2 fallende *Angelegenheit* aus, nicht
       die physische Resilienz der Einrichtung unter Art. 11 und Kap. III, IV, VI insgesamt. -/
 def kapitelGeltungsProfilCER (s : EinstufungsSachverhaltArt6) : KapitelGeltungsProfilCER :=
@@ -1338,8 +1348,10 @@ def kapitelGeltungsProfilCER (s : EinstufungsSachverhaltArt6) : KapitelGeltungsP
       (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelIVEuropaeischeBedeutung s.ausschlussLage))
   let kapVI :=
     ergebnisUnd basisOhneArt8
-      (ergebnisUnd keinGanzesKapIIIErsetzt
-        (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelVIAufsichtUndDurchsetzung s.ausschlussLage)))
+      (ergebnisUnd
+        (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelVIAufsichtUndDurchsetzung s.ausschlussLage))
+        (ergebnisOder kapIII kapIV))
+  let kapVIFuerKapIII := ergebnisUnd kapVI kapIII
   let angelegenheitCer :=
     ergebnisUnd kapII (optionBoolNichtZuErgebnis s.ausschlussLage.angelegenheitUnterNis2Art1Abs2)
   let einzelPflichtErsetzt :=
@@ -1355,6 +1367,7 @@ def kapitelGeltungsProfilCER (s : EinstufungsSachverhaltArt6) : KapitelGeltungsP
     kapitelIIIKraftUnionsrechts := kapIII
     kapitelIVKraftUnionsrechts := kapIV
     kapitelVIKraftUnionsrechts := kapVI
+    kapitelVIFuerKapitelIIIKraftUnionsrechts := kapVIFuerKapIII
     konkreteAngelegenheitUnterCerArt1Abs2 := angelegenheitCer
     entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt := einzelPflichtErsetzt
     nationaleVerschaerfungArt8Satz2 := natArt8
@@ -1372,6 +1385,8 @@ theorem kapitelGeltungsProfilCER_monoton
       (kapitelGeltungsProfilCER s₂).kapitelIVKraftUnionsrechts ∧
     ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelVIKraftUnionsrechts
       (kapitelGeltungsProfilCER s₂).kapitelVIKraftUnionsrechts ∧
+    ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelVIFuerKapitelIIIKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelVIFuerKapitelIIIKraftUnionsrechts ∧
     ergebnisInfoLe (kapitelGeltungsProfilCER s₁).konkreteAngelegenheitUnterCerArt1Abs2
       (kapitelGeltungsProfilCER s₂).konkreteAngelegenheitUnterCerArt1Abs2 ∧
     ergebnisInfoLe (kapitelGeltungsProfilCER s₁).entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt
@@ -1388,17 +1403,24 @@ theorem kapitelGeltungsProfilCER_monoton
     rw [hs]
     exact ergebnisUnd_monoton hKapII (ergebnisInfoLe_refl _)
   have hKeinGanz := ergebnisNicht_monoton (ganzesKapitelIIIDurchArt1Abs3Ersetzt_monoton hl)
-  refine ⟨hKapII, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact ergebnisUnd_monoton hBasis
-      (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .artikel11Konsultationen hl))
-  · exact ergebnisUnd_monoton hBasis
+  have hKapIII : ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelIIIKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelIIIKraftUnionsrechts :=
+    ergebnisUnd_monoton hBasis
       (ergebnisUnd_monoton hKeinGanz
         (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIIIResilienzpflichten hl)))
-  · exact ergebnisUnd_monoton hBasis
+  have hKapIV : ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelIVKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelIVKraftUnionsrechts :=
+    ergebnisUnd_monoton hBasis
       (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIVEuropaeischeBedeutung hl))
+  have hKapVI : ergebnisInfoLe (kapitelGeltungsProfilCER s₁).kapitelVIKraftUnionsrechts
+      (kapitelGeltungsProfilCER s₂).kapitelVIKraftUnionsrechts :=
+    ergebnisUnd_monoton hBasis
+      (ergebnisUnd_monoton
+        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelVIAufsichtUndDurchsetzung hl))
+        (ergebnisOder_monoton hKapIII hKapIV))
+  refine ⟨hKapII, ?_, hKapIII, hKapIV, hKapVI, ergebnisUnd_monoton hKapVI hKapIII, ?_, ?_, ?_⟩
   · exact ergebnisUnd_monoton hBasis
-      (ergebnisUnd_monoton hKeinGanz
-        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelVIAufsichtUndDurchsetzung hl)))
+      (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .artikel11Konsultationen hl))
   · exact ergebnisUnd_monoton hKapII (optionBoolNichtZuErgebnis_monoton hl.1)
   · exact ergebnisUnd_monoton hKapII (optionBoolZuErgebnis_monoton hl.2.1)
   · unfold kapitelGeltungsProfilCER
@@ -1496,8 +1518,10 @@ theorem art8_sektoren_kapitelII_ja_aber_art11_und_kapitelIII_IV_VI_nein :
     3. **Art. 1 Abs. 3 (Einzelmaßnahmen- vs. Voll-Gleichwertigkeit)**: Die Anerkennung einer
        gleichwertigen Einzelmaßnahme ersetzt ausschließlich die *entsprechende* Einzelpflicht
        (und ihre Aufsicht), schaltet aber **weder** Art. 11 noch Kapitel IV noch die übrigen
-       Kapitel-III- und Kapitel-VI-Pflichten ab; selbst eine das gesamte Kapitel III erfassende Gleichwertigkeit
-       belässt Art. 11 und Kapitel IV aktiv!
+       Kapitel-III- und Kapitel-VI-Pflichten ab; selbst eine das gesamte Kapitel III erfassende
+       Gleichwertigkeit schaltet nur Kapitel III samt der zugehörigen Kapitel-VI-Aufsicht ab
+       (`kapitelVIFuerKapitelIIIKraftUnionsrechts = .nein`), belässt aber Art. 11, Kapitel IV und
+       Kapitel VI (einschl. Art. 22) für fortgeltende Pflichten aktiv (`.ja`)!
     4. **Art. 1 Abs. 2 (NIS-2-Angelegenheit)**: Betrifft nur die konkrete NIS-2-Angelegenheit
        (`.nein`), schaltet aber die physischen Resilienzpflichten nach Art. 11 und Kap. III, IV, VI
        nicht pauschal ab (`.ja`). -/
@@ -1555,22 +1579,87 @@ theorem art1_granulare_ausnahmen_und_erwg11_schranken :
     (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).kapitelIIUndErmittlungAnwendbar = .ja ∧
     (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).art11KraftUnionsrechts = .nein ∧
     (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).kapitelIIIKraftUnionsrechts = .nein ∧
+    (kapitelGeltungsProfilCER vollBefreiungArt1Abs7).kapitelVIKraftUnionsrechts = .nein ∧
     -- 3. Art. 1 Abs. 3 Einzelmaßnahme vs. Gesamt-Kap.-III:
     (kapitelGeltungsProfilCER einzelGleichwertigkeit).entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt = .ja ∧
     (kapitelGeltungsProfilCER einzelGleichwertigkeit).art11KraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelIIIKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelIVKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelVIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER einzelGleichwertigkeit).kapitelVIFuerKapitelIIIKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).art11KraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelIVKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelIIIKraftUnionsrechts = .nein ∧
-    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelVIKraftUnionsrechts = .nein ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelVIKraftUnionsrechts = .ja ∧
+    (kapitelGeltungsProfilCER vollKapIIIGleichwertigkeit).kapitelVIFuerKapitelIIIKraftUnionsrechts = .nein ∧
     -- 4. Art. 1 Abs. 2 NIS-2-Angelegenheit:
     (kapitelGeltungsProfilCER nis2Angelegenheit).konkreteAngelegenheitUnterCerArt1Abs2 = .nein ∧
     (kapitelGeltungsProfilCER nis2Angelegenheit).art11KraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelIIIKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelIVKraftUnionsrechts = .ja ∧
     (kapitelGeltungsProfilCER nis2Angelegenheit).kapitelVIKraftUnionsrechts = .ja := by
+  decide
+
+/-- **Regression zu Art. 1 Abs. 3 i. V. m. Kap. IV (Art. 17 Abs. 2) & Kap. VI (Art. 21–22)**:
+    * Ersetzt eine anerkannte sektorale Gleichwertigkeit nach Art. 1 Abs. 3 das gesamte Kapitel III,
+      entfällt allein Kapitel III samt der zugehörigen Kapitel-VI-Aufsicht über Kapitel III
+      (`kapitelIIIKraftUnionsrechts = .nein`, `kapitelVIFuerKapitelIIIKraftUnionsrechts = .nein`).
+    * Kapitel IV (einschl. der Mitteilungspflicht nach Art. 17 Abs. 2 bei Diensten in `≥ 6`
+      Mitgliedstaaten), Art. 11 und der allgemeine Kapitel-VI-Rahmen (einschl. Art. 22) für
+      fortgeltende Pflichten bleiben aktiv (`.ja`)!
+    * Erst wenn zusätzlich auch Kapitel IV (etwa über Art. 1 Abs. 7) oder Kapitel VI selbst
+      befreit wird, entfällt `kapitelVIKraftUnionsrechts` (`.nein`); bleibt die Voll-Reichweite
+      der Art.-1-Abs.-3-Gleichwertigkeit offen (`none`), bleibt `kapitelVIKraftUnionsrechts` wegen
+      fortgeltendem Kapitel IV dennoch `.ja` und nur `kapitelVIFuerKapitelIIIKraftUnionsrechts`
+      `.offen`. -/
+theorem sektorale_gleichwertigkeit_kapitel_iii_laesst_kapitel_iv_und_vi_aktiv :
+    let basisEnergie : EinstufungsSachverhaltArt6 :=
+      { stichtag := datumErmittlungKritischeEinrichtungenFrist
+        umgesetzt := some true
+        sektor := .energie
+        erbringtWesentlichenDienstArt6Abs2a := some true
+        imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
+        erheblicheStoerungArt6Abs2c := some true
+        ausschlussLage := keineAusschluesseArt1 }
+    let vollKapIII :=
+      { basisEnergie with ausschlussLage := { keineAusschluesseArt1 with
+          sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some true
+          gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 := some true } }
+    let vollKapIIIOhneKapIV :=
+      { vollKapIII with ausschlussLage := { vollKapIII.ausschlussLage with
+          taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some true
+          teilAusnahmeUmfangArt1Abs7 :=
+            { TeilAusnahmeArt1Abs7Umfang.keine with kapitelIVAusgenommen := some true } } }
+    let vollKapIIIOhneKapVI :=
+      { vollKapIII with ausschlussLage := { vollKapIII.ausschlussLage with
+          taetigkeitOderAusschliesslicherDienstFuerArt1Abs6 := some true
+          teilAusnahmeUmfangArt1Abs7 :=
+            { TeilAusnahmeArt1Abs7Umfang.keine with kapitelVIAusgenommen := some true } } }
+    let reichweiteOffen :=
+      { basisEnergie with ausschlussLage := { keineAusschluesseArt1 with
+          sektoraleGleichwertigkeitAnerkanntArt1Abs3 := some true
+          gleichwertigkeitErfasstGesamtesKapitelIIIArt1Abs3 := none } }
+    let pVoll := kapitelGeltungsProfilCER vollKapIII
+    let pOhneKapIV := kapitelGeltungsProfilCER vollKapIIIOhneKapIV
+    let pOhneKapVI := kapitelGeltungsProfilCER vollKapIIIOhneKapVI
+    let pOffen := kapitelGeltungsProfilCER reichweiteOffen
+    pVoll.kapitelIIUndErmittlungAnwendbar = .ja ∧
+    pVoll.art11KraftUnionsrechts = .ja ∧
+    pVoll.kapitelIIIKraftUnionsrechts = .nein ∧
+    pVoll.kapitelIVKraftUnionsrechts = .ja ∧
+    pVoll.kapitelVIKraftUnionsrechts = .ja ∧
+    pVoll.kapitelVIFuerKapitelIIIKraftUnionsrechts = .nein ∧
+    pVoll.entsprechendeEinzelpflichtUndAufsichtDurchArt1Abs3Ersetzt = .ja ∧
+    pOhneKapIV.kapitelIIIKraftUnionsrechts = .nein ∧
+    pOhneKapIV.kapitelIVKraftUnionsrechts = .nein ∧
+    pOhneKapIV.kapitelVIKraftUnionsrechts = .nein ∧
+    pOhneKapIV.kapitelVIFuerKapitelIIIKraftUnionsrechts = .nein ∧
+    pOhneKapVI.kapitelIVKraftUnionsrechts = .ja ∧
+    pOhneKapVI.kapitelVIKraftUnionsrechts = .nein ∧
+    pOffen.kapitelIIIKraftUnionsrechts = .offen ∧
+    pOffen.kapitelIVKraftUnionsrechts = .ja ∧
+    pOffen.kapitelVIKraftUnionsrechts = .ja ∧
+    pOffen.kapitelVIFuerKapitelIIIKraftUnionsrechts = .offen := by
   decide
 
 end EuLawLean.CER

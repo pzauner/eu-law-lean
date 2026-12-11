@@ -83,8 +83,9 @@ und strenger Kleene-Informationsmonotonie `ergebnisInfoLe` ohne pauschale Hülle
 4. **Brücke 4 — CER × AI Act (`EuLawLean.AIAct.GeltungUndVerbote`,
    `EuLawLean.AIAct.HochrisikoUndGPAI`):**
    * **Art. 3 Nr. 62 KI-VO** übernimmt die Begriffsbestimmung „kritische Infrastrukturen“ aus
-     **Art. 2 Nr. 4 CER**. Die 6 von 19 CER-Sektorpositionen bilden lediglich sektorale
-     **Berührungspunkte** mit **Anhang III Nr. 2 KI-VO** — keine exakte sektorale Zuordnung!
+     **Art. 2 Nr. 4 CER**. 7 von 19 CER-Sektorpositionen (6 direkte Sektorberührungspunkte sowie
+     der straßengebundene Teil des öffentlichen Verkehrs) bilden sektorale **Berührungspunkte**
+     mit **Anhang III Nr. 2 KI-VO** — keine pauschale sektorale Subsumtion!
    * Konkrete Tatbestandsmodellierung nach Anhang III Nr. 2 KI-VO (`KiVoAnhangIIINr2Gegenstand` +
      bestimmungsgemäßer Einsatz als Sicherheitsbauteil bei Verwaltung und Betrieb): reine Fernkälte
      ist keine Wärmeversorgung (`.nein`), straßengebundener öffentlicher Personenverkehr kann
@@ -156,9 +157,10 @@ structure CerNis2StatusProfil where
   /-- CER Kapitel II: materielle **Ermittelbarkeit** nach Art. 6 Abs. 1–2 (begründet für sich
       allein noch keinen NIS-2-Status!). -/
   cerKapitelIIErmittelbar : Ergebnis
-  /-- **Tatsächliche Ermittlung** als kritische Einrichtung nach Art. 6 CER (kumulativ:
-      Ermittelbarkeit und mitgliedstaatliche Einstufungsentscheidung). Allein dieses Ergebnis
-      speist `istKritischeEinrichtungCER` in NIS-2 Art. 2 Abs. 3 & Art. 3 Abs. 1 Buchst. f! -/
+  /-- **Tatsächliche Ermittlung** als kritische Einrichtung nach Art. 6 CER (Art. 2 Nr. 1 CER:
+      verbindlicher mitgliedstaatlicher Einstufungsakt). Allein dieser Status speist unmittelbar
+      `istKritischeEinrichtungCER` in NIS-2 Art. 2 Abs. 3 & Art. 3 Abs. 1 Buchst. f — ohne erneute
+      Sachprüfung der zugrunde liegenden Behördenbewertung (z. B. `erheblicheStoerungArt6Abs2c`)! -/
   cerTatsaechlichErmitteltArt6 : Ergebnis
   /-- CER Kapitel III kraft Unionsrechts (für Sektor 8 digitale Infrastruktur kraft **Art. 8**
       dauerhaft `.nein`!). -/
@@ -183,8 +185,12 @@ deriving DecidableEq, Repr
 
 /-- Live-Brücke 1a: Kombiniert `kapitelGeltungsProfilCER` unmittelbar mit
     `EuLawLean.NIS2.klassifiziereEinrichtung`:
-    * `nis2Sachv.istKritischeEinrichtungCER` wird ausschließlich aus der **tatsächlichen Ermittlung**
-      (`cerTatsaechlichErmitteltArt6`), **niemals** aus bloßer Ermittelbarkeit gespeist!
+    * `nis2Sachv.istKritischeEinrichtungCER` wird ausschließlich aus der verbindlichen
+      **tatsächlichen Ermittlung** (`alsKritischeEinrichtungErmitteltArt6`, Art. 2 Nr. 1 CER)
+      gespeist — **niemals** aus bloßer Ermittelbarkeit, aber auch **ohne** eine bestätigte
+      Einstufung durch erneute Prüfung unbekannter behördlicher Vorfragen
+      (`erheblicheStoerungArt6Abs2c = none`) zu relativieren!
+    * `cerKapitelIIErmittelbar` prüft unabhängig die gesetzlichen Art.-6-Abs.-2-Kriterien.
     * Dauerhafte **Art.-8-Ausschlüsse** (z. B. digitale Infrastruktur) werden sauber von einer
       echten zeitlichen Nachlauf-Schere getrennt (`zeitlicheSchereNis2OhneCerKapitelIII = .nein`
       bei `dauerhafterArt8AusschlussVonCerKapitelIII = true`). -/
@@ -196,8 +202,17 @@ def pruefeCerNis2StatusUndGeltung
     (nis2Sachv : EuLawLean.NIS2.GeltungsSachverhalt) : CerNis2StatusProfil :=
   let cerProfil := kapitelGeltungsProfilCER cerSachv
   let cerErmittelbar := cerProfil.kapitelIIUndErmittlungAnwendbar
-  let cerTatsaechlich :=
-    ergebnisUnd cerErmittelbar (optionBoolZuErgebnis alsKritischeEinrichtungErmitteltArt6)
+  let cerTatsaechlich := optionBoolZuErgebnis alsKritischeEinrichtungErmitteltArt6
+  let rahmenUndNichtVollAusgeschlossen :=
+    ergebnisUnd (richtlinienRahmenAnwendbarCER cerSachv.stichtag cerSachv.umgesetzt)
+      (ergebnisNicht (istVollAusgeschlossenCER cerSachv.sektor cerSachv.ausschlussLage))
+  let kapIIIMateriell :=
+    ergebnisUnd
+      (ergebnisUnd rahmenUndNichtVollAusgeschlossen
+        (ergebnisOder cerErmittelbar cerTatsaechlich))
+      (ergebnisUnd (boolZuErgebnis (!istArt8Sektor cerSachv.sektor))
+        (ergebnisUnd (ergebnisNicht (ganzesKapitelIIIDurchArt1Abs3Ersetzt cerSachv.ausschlussLage))
+          (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelIIIResilienzpflichten cerSachv.ausschlussLage))))
   let nis2Sync : EuLawLean.NIS2.GeltungsSachverhalt :=
     { nis2Sachv with
       datum := cerSachv.stichtag
@@ -205,7 +220,7 @@ def pruefeCerNis2StatusUndGeltung
   let nis2Art := EuLawLean.NIS2.klassifiziereEinrichtung nis2Sync
   let kapIIIAktiv :=
     ergebnisUnd cerTatsaechlich
-      (ergebnisUnd cerProfil.kapitelIIIKraftUnionsrechts
+      (ergebnisUnd kapIIIMateriell
         (ergebnisUnd (optionBoolZuErgebnis einstufungMitgeteiltArt6Abs3)
           (boolZuErgebnis (kapitelIIIZeitlichAnwendbarNachMitteilung dauerSeitCerMitteilung))))
   let nis2Erfasst : Ergebnis :=
@@ -217,14 +232,19 @@ def pruefeCerNis2StatusUndGeltung
   -- aber zeitlich noch nicht aktiv ist:
   let schere :=
     ergebnisUnd nis2Erfasst
-      (ergebnisUnd cerProfil.kapitelIIIKraftUnionsrechts (ergebnisNicht kapIIIAktiv))
+      (ergebnisUnd kapIIIMateriell (ergebnisNicht kapIIIAktiv))
   { cerKapitelIIErmittelbar := cerErmittelbar
     cerTatsaechlichErmitteltArt6 := cerTatsaechlich
-    cerKapitelIIIKraftUnionsrechts := cerProfil.kapitelIIIKraftUnionsrechts
+    cerKapitelIIIKraftUnionsrechts := kapIIIMateriell
     dauerhafterArt8AusschlussVonCerKapitelIII := istArt8Sektor cerSachv.sektor
     cerKapitelIIIZeitlichAktiv := kapIIIAktiv
     nis2EinrichtungsArt := nis2Art
     zeitlicheSchereNis2OhneCerKapitelIII := schere }
+
+/-- Informationsordnung auf `EuLawLean.NIS2.EinrichtungsArt`: `.offen` ist informationsärmer als
+    alle definitiven NIS-2-Einstufungen. -/
+def nis2EinrichtungsArtInfoLe (a b : EuLawLean.NIS2.EinrichtungsArt) : Prop :=
+  a = .offen ∨ a = b
 
 theorem pruefeCerNis2StatusUndGeltung_cerMonoton
     {s₁ s₂ : EinstufungsSachverhaltArt6} (h : einstufungInfoLe s₁ s₂)
@@ -238,18 +258,89 @@ theorem pruefeCerNis2StatusUndGeltung_cerMonoton
     ergebnisInfoLe (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).cerKapitelIIIKraftUnionsrechts
       (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).cerKapitelIIIKraftUnionsrechts ∧
     ergebnisInfoLe (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).cerKapitelIIIZeitlichAktiv
-      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).cerKapitelIIIZeitlichAktiv := by
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).cerKapitelIIIZeitlichAktiv ∧
+    nis2EinrichtungsArtInfoLe (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).nis2EinrichtungsArt
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).nis2EinrichtungsArt ∧
+    ergebnisInfoLe (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).zeitlicheSchereNis2OhneCerKapitelIII
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).zeitlicheSchereNis2OhneCerKapitelIII := by
   have hProf := kapitelGeltungsProfilCER_monoton h
-  have hTat : ergebnisInfoLe
-      (ergebnisUnd (kapitelGeltungsProfilCER s₁).kapitelIIUndErmittlungAnwendbar (optionBoolZuErgebnis e₁))
-      (ergebnisUnd (kapitelGeltungsProfilCER s₂).kapitelIIUndErmittlungAnwendbar (optionBoolZuErgebnis e₂)) :=
-    ergebnisUnd_monoton hProf.1 (optionBoolZuErgebnis_monoton he)
-  refine ⟨hProf.1, hTat, hProf.2.2.1, ?_⟩
-  unfold pruefeCerNis2StatusUndGeltung
-  dsimp only
-  apply ergebnisUnd_monoton hTat
-  apply ergebnisUnd_monoton hProf.2.2.1
-  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hm) (ergebnisInfoLe_refl _)
+  rcases h with ⟨hd, hs, hu, ha, hb, hc, hl⟩
+  have hTat : ergebnisInfoLe (optionBoolZuErgebnis e₁) (optionBoolZuErgebnis e₂) :=
+    optionBoolZuErgebnis_monoton he
+  have hRahmen : ergebnisInfoLe
+      (ergebnisUnd (richtlinienRahmenAnwendbarCER s₁.stichtag s₁.umgesetzt)
+        (ergebnisNicht (istVollAusgeschlossenCER s₁.sektor s₁.ausschlussLage)))
+      (ergebnisUnd (richtlinienRahmenAnwendbarCER s₂.stichtag s₂.umgesetzt)
+        (ergebnisNicht (istVollAusgeschlossenCER s₂.sektor s₂.ausschlussLage))) := by
+    rw [hd, hs]
+    exact ergebnisUnd_monoton (richtlinienRahmenAnwendbarCER_monoton s₂.stichtag hu)
+      (ergebnisNicht_monoton (istVollAusgeschlossenCER_monoton s₂.sektor hl))
+  have hKapIII : ergebnisInfoLe
+      (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).cerKapitelIIIKraftUnionsrechts
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).cerKapitelIIIKraftUnionsrechts := by
+    unfold pruefeCerNis2StatusUndGeltung
+    dsimp only
+    apply ergebnisUnd_monoton (ergebnisUnd_monoton hRahmen (ergebnisOder_monoton hProf.1 hTat))
+    rw [hs]
+    exact ergebnisUnd_monoton (ergebnisInfoLe_refl _)
+      (ergebnisUnd_monoton (ergebnisNicht_monoton (ganzesKapitelIIIDurchArt1Abs3Ersetzt_monoton hl))
+        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIIIResilienzpflichten hl)))
+  have hAktiv : ergebnisInfoLe
+      (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).cerKapitelIIIZeitlichAktiv
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).cerKapitelIIIZeitlichAktiv := by
+    unfold pruefeCerNis2StatusUndGeltung
+    dsimp only
+    exact ergebnisUnd_monoton hTat
+      (ergebnisUnd_monoton hKapIII
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hm) (ergebnisInfoLe_refl _)))
+  have hNis2 : nis2EinrichtungsArtInfoLe
+      (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).nis2EinrichtungsArt
+      (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).nis2EinrichtungsArt := by
+    unfold pruefeCerNis2StatusUndGeltung
+    dsimp only
+    rcases he with rfl | rfl
+    · unfold EuLawLean.NIS2.klassifiziereEinrichtung
+      dsimp only
+      rw [hd]
+      split
+      · exact Or.inr rfl
+      · cases hEu : nis2Sachv.erbringtDiensteOderTaetigkeitInUnion with
+        | none => exact Or.inl rfl
+        | some b =>
+          cases b
+          · exact Or.inr rfl
+          · simp only [optionBoolZuErgebnis, ergebnisZuOptionBool]
+            change nis2EinrichtungsArtInfoLe
+              (match EuLawLean.NIS2.istAusgeschlossenArt2 nis2Sachv with
+                | .ja => .nichtErfasst
+                | .offen => .offen
+                | .nein => .offen)
+              (match EuLawLean.NIS2.istAusgeschlossenArt2 nis2Sachv with
+                | .ja => .nichtErfasst
+                | .offen => .offen
+                | .nein => _)
+            cases EuLawLean.NIS2.istAusgeschlossenArt2 nis2Sachv with
+            | ja => exact Or.inr rfl
+            | offen => exact Or.inl rfl
+            | nein => exact Or.inl rfl
+    · rw [hd]
+      exact Or.inr rfl
+  have hNis2Erf : ergebnisInfoLe
+      (match (pruefeCerNis2StatusUndGeltung s₁ e₁ m₁ dauer nis2Sachv).nis2EinrichtungsArt with
+        | .wesentlich | .wichtig => .ja
+        | .nichtErfasst | .domaenennamenRegistrierungsdienstSonderregime => .nein
+        | .offen => .offen)
+      (match (pruefeCerNis2StatusUndGeltung s₂ e₂ m₂ dauer nis2Sachv).nis2EinrichtungsArt with
+        | .wesentlich | .wichtig => .ja
+        | .nichtErfasst | .domaenennamenRegistrierungsdienstSonderregime => .nein
+        | .offen => .offen) := by
+    rcases hNis2 with hOff | hEq
+    · rw [hOff]
+      exact ergebnisInfoLe_offen _
+    · rw [hEq]
+      exact ergebnisInfoLe_refl _
+  refine ⟨hProf.1, hTat, hKapIII, hAktiv, hNis2, ?_⟩
+  exact ergebnisUnd_monoton hNis2Erf (ergebnisUnd_monoton hKapIII (ergebnisNicht_monoton hAktiv))
 
 /-- Ergebnisprofil des Live-Vergleichs zwischen **CER Art. 15** (`24 h` + operative Unmöglichkeit,
     Erheblichkeits- und Erforderlichkeitsprüfung, keine 72h-Stufe, `1 Monat` ausführlicher Bericht)
@@ -415,7 +506,11 @@ deriving DecidableEq, Repr
 /-- Live-Brücke 2: Ruft unmittelbar `EuLawLean.DORA.doraAnwendbar`, `EuLawLean.DORA.ausnahmeArt2Abs3`,
     `EuLawLean.DORA.ausnahmeArt2Abs4`, `EuLawLean.DORA.verhaeltnisZuNis2` und
     `EuLawLean.DORA.meldeFristEingehaltenArt19Abs4` neben `kapitelGeltungsProfilCER` auf und
-    gewährleistet strenge Konsistenz zwischen `doraNis2Verhaeltnis` und `finanzRegime`. -/
+    gewährleistet strenge Konsistenz zwischen `doraNis2Verhaeltnis` und `finanzRegime`:
+    * `cerTatsaechlichErmitteltArt6` knüpft unmittelbar an die verbindliche mitgliedstaatliche
+      Einstufung (`alsKritischeEinrichtungErmitteltArt6`, Art. 2 Nr. 1 CER) an — ohne eine
+      bestätigte Einstufung durch fehlende Kenntnis der behördlichen Störungsbewertung
+      (`erheblicheStoerungArt6Abs2c = none`) zu relativieren! -/
 def pruefeCerDoraVerhaeltnis
     (lesart15 : EuLawLean.DORA.LesartEbavSchwelle15)
     (cerSachv : EinstufungsSachverhaltArt6)
@@ -426,9 +521,17 @@ def pruefeCerDoraVerhaeltnis
     (doraMeldeStufe : EuLawLean.DORA.MeldeStufenSachverhalt) :
     CerDoraVerhaeltnisProfil :=
   let cerProfil := kapitelGeltungsProfilCER cerSachv
-  let cerTatsaechlich :=
-    ergebnisUnd cerProfil.kapitelIIUndErmittlungAnwendbar
-      (optionBoolZuErgebnis alsKritischeEinrichtungErmitteltArt6)
+  let cerTatsaechlich := optionBoolZuErgebnis alsKritischeEinrichtungErmitteltArt6
+  let rahmenUndNichtVollAusgeschlossen :=
+    ergebnisUnd (richtlinienRahmenAnwendbarCER cerSachv.stichtag cerSachv.umgesetzt)
+      (ergebnisNicht (istVollAusgeschlossenCER cerSachv.sektor cerSachv.ausschlussLage))
+  let kapIIIMateriell :=
+    ergebnisUnd
+      (ergebnisUnd rahmenUndNichtVollAusgeschlossen
+        (ergebnisOder cerProfil.kapitelIIUndErmittlungAnwendbar cerTatsaechlich))
+      (ergebnisUnd (boolZuErgebnis (!istArt8Sektor cerSachv.sektor))
+        (ergebnisUnd (ergebnisNicht (ganzesKapitelIIIDurchArt1Abs3Ersetzt cerSachv.ausschlussLage))
+          (ergebnisNicht (istBlockBefreitNachArt1Abs7 .kapitelIIIResilienzpflichten cerSachv.ausschlussLage))))
   let doraSync : EuLawLean.DORA.GeltungsSachverhalt := { doraSachv with datum := cerSachv.stichtag }
   let doraGilt := EuLawLean.DORA.doraAnwendbar lesart15 doraSync
   let aus3 : Ergebnis :=
@@ -476,13 +579,18 @@ def pruefeCerDoraVerhaeltnis
             | .offen => .offen
   { cerKapitelIIErmittelbar := cerProfil.kapitelIIUndErmittlungAnwendbar
     cerTatsaechlichErmitteltArt6 := cerTatsaechlich
-    cerKapitelIII_IV_VI := cerProfil.kapitelIIIKraftUnionsrechts
+    cerKapitelIII_IV_VI := kapIIIMateriell
     doraAnwendbar := doraGilt
     doraAusnahmeArt2Abs3 := aus3
     doraAusnahmeArt2Abs4 := aus4
     doraNis2Verhaeltnis := doraNis2
     doraMeldefristLevel1 := doraFrist
     finanzRegime := regime }
+
+/-- Informationsordnung auf `CerDoraNis2FinanzRegime`: `.offen` ist informationsärmer als alle
+    definitiven Regimezuordnungen. -/
+def finanzRegimeInfoLe (a b : CerDoraNis2FinanzRegime) : Prop :=
+  a = .offen ∨ a = b
 
 /-- **Konsistenzsatz der DORA-Brücke**: `finanzRegime` steht für alle Eingaben in strengem Einklang
     mit `doraNis2Verhaeltnis` (kein Widerspruch bei Art. 2 Abs. 3 DORA / Postgiroamt oder bei
@@ -511,8 +619,7 @@ theorem pruefeCerDoraVerhaeltnis_konsistent
       cases hK : EuLawLean.DORA.istFinanzunternehmen doraSachv.kategorie
       · simp [hK] at hNot
       · rfl
-    cases hTat : ergebnisUnd (kapitelGeltungsProfilCER cerSachv).kapitelIIUndErmittlungAnwendbar
-        (optionBoolZuErgebnis ermittelt) <;>
+    cases hTat : optionBoolZuErgebnis ermittelt <;>
     cases hDora : EuLawLean.DORA.doraAnwendbar lesart15 { doraSachv with datum := cerSachv.stichtag } <;>
     cases hAus4 : EuLawLean.DORA.ausnahmeArt2Abs4 { doraSachv with datum := cerSachv.stichtag } <;>
     cases hAus3 : (match doraSachv.kategorie with
@@ -534,9 +641,37 @@ theorem pruefeCerDoraVerhaeltnis_cerMonoton
     ergebnisInfoLe (pruefeCerDoraVerhaeltnis lesart15 s₁ e₁ doraSachv ctpp nis2 m).cerTatsaechlichErmitteltArt6
       (pruefeCerDoraVerhaeltnis lesart15 s₂ e₂ doraSachv ctpp nis2 m).cerTatsaechlichErmitteltArt6 ∧
     ergebnisInfoLe (pruefeCerDoraVerhaeltnis lesart15 s₁ e₁ doraSachv ctpp nis2 m).cerKapitelIII_IV_VI
-      (pruefeCerDoraVerhaeltnis lesart15 s₂ e₂ doraSachv ctpp nis2 m).cerKapitelIII_IV_VI := by
+      (pruefeCerDoraVerhaeltnis lesart15 s₂ e₂ doraSachv ctpp nis2 m).cerKapitelIII_IV_VI ∧
+    finanzRegimeInfoLe (pruefeCerDoraVerhaeltnis lesart15 s₁ e₁ doraSachv ctpp nis2 m).finanzRegime
+      (pruefeCerDoraVerhaeltnis lesart15 s₂ e₂ doraSachv ctpp nis2 m).finanzRegime := by
   have hm := kapitelGeltungsProfilCER_monoton h
-  exact ⟨hm.1, ergebnisUnd_monoton hm.1 (optionBoolZuErgebnis_monoton he), hm.2.2.1⟩
+  rcases h with ⟨hd, hs, hu, ha, hb, hc, hl⟩
+  have hTat : ergebnisInfoLe (optionBoolZuErgebnis e₁) (optionBoolZuErgebnis e₂) :=
+    optionBoolZuErgebnis_monoton he
+  have hRahmen : ergebnisInfoLe
+      (ergebnisUnd (richtlinienRahmenAnwendbarCER s₁.stichtag s₁.umgesetzt)
+        (ergebnisNicht (istVollAusgeschlossenCER s₁.sektor s₁.ausschlussLage)))
+      (ergebnisUnd (richtlinienRahmenAnwendbarCER s₂.stichtag s₂.umgesetzt)
+        (ergebnisNicht (istVollAusgeschlossenCER s₂.sektor s₂.ausschlussLage))) := by
+    rw [hd, hs]
+    exact ergebnisUnd_monoton (richtlinienRahmenAnwendbarCER_monoton s₂.stichtag hu)
+      (ergebnisNicht_monoton (istVollAusgeschlossenCER_monoton s₂.sektor hl))
+  refine ⟨hm.1, hTat, ?_, ?_⟩
+  · unfold pruefeCerDoraVerhaeltnis
+    dsimp only
+    apply ergebnisUnd_monoton (ergebnisUnd_monoton hRahmen (ergebnisOder_monoton hm.1 hTat))
+    rw [hs]
+    exact ergebnisUnd_monoton (ergebnisInfoLe_refl _)
+      (ergebnisUnd_monoton (ergebnisNicht_monoton (ganzesKapitelIIIDurchArt1Abs3Ersetzt_monoton hl))
+        (ergebnisNicht_monoton (istBlockBefreitNachArt1Abs7_monoton .kapitelIIIResilienzpflichten hl)))
+  · unfold pruefeCerDoraVerhaeltnis
+    dsimp only
+    rw [hd, hs]
+    rcases he with rfl | rfl
+    · split
+      · exact Or.inr rfl
+      · exact Or.inl rfl
+    · exact Or.inr rfl
 
 /-! ## Brücke 3: CER Art. 27 × Open-Data-RL Art. 1 Abs. 2 Buchst. e (`EuLawLean.OpenData.*`) -/
 
@@ -718,28 +853,53 @@ theorem pruefeCerOpenDataVertraulichkeit_monoton
 
 /-! ## Brücke 4: CER × AI Act / KI-VO (`EuLawLean.AIAct.*`) — Anhang III Nr. 2 & Art. 113 -/
 
+/-- Differenzierte Art des sektoralen Berührungspunkts einer CER-Position mit **Anhang III Nr. 2
+    KI-VO (VO (EU) 2024/1689)** („kritische digitale Infrastruktur, des Straßenverkehrs oder der
+    Wasser-, Gas-, Wärme- oder Stromversorgung“):
+    * `.direkterSektorBeruehrungspunkt` (6 Positionen): Strom, Fernwärme/-kälte (soweit
+      Wärmeversorgung, nicht reine Fernkälte), Erdgas, Straßenverkehr, Trinkwasser sowie Digitale
+      Infrastruktur (soweit **kritisch**).
+    * `.teilweiseStrassengebundenerOepnv` (1 Position): Öffentlicher Personenverkehr
+      (`.verkehr .oeffentlicherVerkehr`), *soweit straßengebunden* (z. B. Bus- oder
+      Straßenbahnbetrieb im Straßenverkehr — nicht dagegen reiner Schienen-/U-Bahn-Verkehr!).
+    * `.keinBeruehrungspunkt` (12 Positionen): übrige CER-Sektoren und -Teilsektoren. -/
+inductive KiVoAnhangIIINr2BeruehrungsArt where
+  | direkterSektorBeruehrungspunkt
+  | teilweiseStrassengebundenerOepnv
+  | keinBeruehrungspunkt
+deriving DecidableEq, Repr
+
+/-- Ordnet jeder der 19 CER-Sektor- und Teilsektor-Positionen ihre Berührungspunkt-Kategorie zu
+    **Anhang III Nr. 2 KI-VO** zu (6 direkte Sektorberührungspunkte + 1 straßengebundener ÖPNV
+    = 7 von 19 Positionen). -/
+def kiVoAnhangIIINr2BeruehrungsArt : SektorUndTeilsektorCER → KiVoAnhangIIINr2BeruehrungsArt
+  | .energie .strom
+  | .energie .fernwaermeUndKaelte
+  | .energie .erdgas
+  | .verkehr .strassenverkehr
+  | .trinkwasser
+  | .digitaleInfrastruktur => .direkterSektorBeruehrungspunkt
+  | .verkehr .oeffentlicherVerkehr => .teilweiseStrassengebundenerOepnv
+  | _ => .keinBeruehrungspunkt
+
 /-- Übersicht über **sektorale Berührungspunkte** der 19 CER-Sektor- und Teilsektor-Positionen mit
-    **Anhang III Nr. 2 KI-VO (VO (EU) 2024/1689)** („kritische digitale Infrastruktur, des
-    Straßenverkehrs oder der Wasser-, Gas-, Wärme- oder Stromversorgung“ — 6 von 19 Positionen).
-    Wichtige Abgrenzung: Dies ist eine Übersicht über **Berührungspunkte**, **keine** exakte
+    **Anhang III Nr. 2 KI-VO (VO (EU) 2024/1689)** (7 von 19 Positionen: 6 direkte
+    Sektorberührungspunkte plus `.verkehr .oeffentlicherVerkehr` für den straßengebundenen Teil
+    des ÖPNV).
+    Wichtige Abgrenzung: Dies ist eine Übersicht über **Berührungspunkte**, **keine** pauschale
     Subsumtion unter Anhang III Nr. 2! Insbesondere:
     * `.energie .fernwaermeUndKaelte`: Anhang III Nr. 2 erfasst *Wärmeversorgung*, nicht reine
       Fernkälte allein.
-    * `.verkehr .oeffentlicherVerkehr`: Straßengebundener öffentlicher Personenverkehr (z. B. Bus)
-      kann *Straßenverkehr* im Sinne von Anhang III Nr. 2 sein!
+    * `.verkehr .oeffentlicherVerkehr`: Erfasst ist allein der *straßengebundene* Teil (z. B. Bus
+      im Straßenverkehr), nicht reiner Schienen- oder U-Bahn-Verkehr!
     * `.digitaleInfrastruktur`: Anhang III Nr. 2 verlangt ausdrücklich **kritische** digitale
       Infrastruktur.
-    Die konkrete Hochrisiko-Prüfung in `pruefeCerKiVoAnhangIIINr2` wertet daher ausdrücklich den
-    konkreten Infrastrukturgegenstand (`KiVoAnhangIIINr2Gegenstand`) und die Bestimmung als
-    Sicherheitsbauteil bei Verwaltung und Betrieb aus! -/
-def sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 : SektorUndTeilsektorCER → Bool
-  | .energie .strom => true
-  | .energie .fernwaermeUndKaelte => true
-  | .energie .erdgas => true
-  | .verkehr .strassenverkehr => true
-  | .trinkwasser => true
-  | .digitaleInfrastruktur => true
-  | _ => false
+    Die konkrete Hochrisiko-Prüfung in `pruefeCerKiVoAnhangIIINr2` wertet daher sowohl den
+    sektoralen Berührungspunkt als auch den konkreten Infrastrukturgegenstand
+    (`KiVoAnhangIIINr2Gegenstand`) und die Bestimmung als Sicherheitsbauteil bei Verwaltung und
+    Betrieb konsistent aus! -/
+def sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 (p : SektorUndTeilsektorCER) : Bool :=
+  kiVoAnhangIIINr2BeruehrungsArt p != .keinBeruehrungspunkt
 
 /-- Konkreter Infrastruktur- bzw. Versorgungsgegenstand im Sinne von **Anhang III Nr. 2 KI-VO**
     („kritische digitale Infrastruktur, Straßenverkehr oder Wasser-, Gas-, Wärme- oder
@@ -830,8 +990,9 @@ def pruefeCerKiVoAnhangIIINr2
   let beruehrung := sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 cerPosition
   let gegenstandOk := kiVoAnhangIIINr2GegenstandErfuellt gegenstand
   let anwendungsfallOk :=
-    ergebnisUnd gegenstandOk
-      (optionBoolZuErgebnis alsSicherheitsbauteilInVerwaltungUndBetriebBestimmt)
+    ergebnisUnd (boolZuErgebnis beruehrung)
+      (ergebnisUnd gegenstandOk
+        (optionBoolZuErgebnis alsSicherheitsbauteilInVerwaltungUndBetriebBestimmt))
   let zeitAnhangIII := EuLawLean.AIAct.bereichAnwendbar stichtag .hochrisikoAnhangIII
   let zeitAnhangI := EuLawLean.AIAct.bereichAnwendbar stichtag .hochrisikoAnhangI
   let macheFall (anw : Bool) : EuLawLean.AIAct.AnhangIIIHochrisikoFall :=
@@ -872,6 +1033,30 @@ def pruefeCerKiVoAnhangIIINr2
     hochrisikoNachAnhangIIINr2 := hochrisiko
     dokumentationsPflichtArt6Abs4 := dokuPflicht }
 
+/-- **Konsistenzinvariante der KI-VO-Brücke**: Über alle 19 CER-Sektor- und Teilsektor-Positionen
+    hinweg impliziert ein positives Hochrisiko-Ergebnis nach Anhang III Nr. 2 zwingend einen
+    sektoralen Berührungspunkt (`sektorHatBeruehrungspunktAnhangIIINr2 = true`). -/
+theorem hochrisiko_impliziert_sektor_beruehrungspunkt
+    (lesart : EuLawLean.AIAct.LesartArt6Abs3)
+    (stichtag : DatumZahl)
+    (pos : SektorUndTeilsektorCER)
+    (g : Option KiVoAnhangIIINr2Gegenstand)
+    (sb : Option Bool) (prof : Bool)
+    (ausn : EuLawLean.AIAct.Art6Abs3Bedingung)
+    (r : Option Bool) (haelt : Bool) :
+    (pruefeCerKiVoAnhangIIINr2 lesart stichtag pos g sb prof ausn r haelt).hochrisikoNachAnhangIIINr2 = .ja →
+    (pruefeCerKiVoAnhangIIINr2 lesart stichtag pos g sb prof ausn r haelt).sektorHatBeruehrungspunktAnhangIIINr2 = true := by
+  unfold pruefeCerKiVoAnhangIIINr2
+  dsimp only
+  intro hJa
+  cases hB : sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 pos with
+  | true => rfl
+  | false =>
+    simp only [hB, boolZuErgebnis, Bool.false_eq_true, ↓reduceIte, ergebnisUnd] at hJa
+    by_cases hT : (!EuLawLean.AIAct.bereichAnwendbar stichtag .hochrisikoAnhangIII) = true
+    · simp [hT] at hJa
+    · simp [hT, EuLawLean.AIAct.hochrisikoAnhangIIISchiene] at hJa
+
 theorem pruefeCerKiVoAnhangIIINr2_monoton
     (lesart : EuLawLean.AIAct.LesartArt6Abs3)
     (stichtag : DatumZahl)
@@ -891,7 +1076,8 @@ theorem pruefeCerKiVoAnhangIIINr2_monoton
       (pruefeCerKiVoAnhangIIINr2 lesart stichtag pos g₁ sb₁ prof ausn r₁ haelt).dokumentationsPflichtArt6Abs4
       (pruefeCerKiVoAnhangIIINr2 lesart stichtag pos g₂ sb₂ prof ausn r₂ haelt).dokumentationsPflichtArt6Abs4 := by
   have hGeg := kiVoAnhangIIINr2GegenstandErfuellt_monoton hg
-  have hAnw := ergebnisUnd_monoton hGeg (optionBoolZuErgebnis_monoton hsb)
+  have hAnw := ergebnisUnd_monoton (ergebnisInfoLe_refl (boolZuErgebnis (sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 pos)))
+    (ergebnisUnd_monoton hGeg (optionBoolZuErgebnis_monoton hsb))
   have hRiskMono : ∀ a : Bool,
       ergebnisInfoLe
         (EuLawLean.AIAct.hochrisikoAnhangIIISchiene lesart stichtag
@@ -942,7 +1128,8 @@ theorem pruefeCerKiVoAnhangIIINr2_monoton
     · simp only [hT]
       rcases hAnw with hOff | hEq
       · rw [hOff]
-        cases hA2 : ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂) with
+        cases hA2 : ergebnisUnd (boolZuErgebnis (sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 pos))
+            (ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂)) with
         | offen => exact hIfNeinMono (hRiskMono true)
         | nein =>
           rw [hFalseNein]
@@ -954,7 +1141,8 @@ theorem pruefeCerKiVoAnhangIIINr2_monoton
           · simp [hE, ergebnisInfoLe]
         | ja => exact hIfNeinLe (hRiskMono true)
       · rw [hEq]
-        cases ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂) with
+        cases ergebnisUnd (boolZuErgebnis (sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 pos))
+            (ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂)) with
         | ja => exact hRiskMono true
         | nein => exact hRiskMono false
         | offen => exact hIfNeinMono (hRiskMono true)
@@ -966,7 +1154,8 @@ theorem pruefeCerKiVoAnhangIIINr2_monoton
       · rw [hOff]
         exact ergebnisInfoLe_offen _
       · rw [hEq]
-        cases ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂) <;>
+        cases ergebnisUnd (boolZuErgebnis (sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 pos))
+            (ergebnisUnd (kiVoAnhangIIINr2GegenstandErfuellt g₂) (optionBoolZuErgebnis sb₂)) <;>
           exact ergebnisInfoLe_refl _
 
 /-! ## Brücke 5: CER × DSGVO (Art. 14 × Art. 6, 10, 17) & Hinweisgeber-RL (`EuLawLean.DSGVO.*`, `EuLawLean.Hinweisgeber.*`) -/
@@ -1607,6 +1796,101 @@ theorem bruecke2_cer_dora_drei_finanzregimes_und_dreifachfreistellung :
     pOptOutNone.finanzRegime = .dreifachFreistellungWederDoraNochNis2NochCerKapIII := by
   decide
 
+/-- **Regression zu Brücke 1 & 2 (Verbindliche Art.-6-Einstufung ohne zweite Sachprüfung)**:
+    1. Trinkwasserversorger mit 11 Beschäftigten, bestätigter Einstufung
+       (`alsKritischeEinrichtungErmitteltArt6 = some true`) und Mitteilung nach 5 Monaten, jedoch
+       unbekannter behördlicher Störungsbewertung (`erheblicheStoerungArt6Abs2c = none`):
+       `cerKapitelIIErmittelbar` bleibt ehrlich `.offen`, aber `cerTatsaechlichErmitteltArt6 = .ja`,
+       `nis2EinrichtungsArt = .wesentlich`, `cerKapitelIIIKraftUnionsrechts = .ja`,
+       `cerKapitelIIIZeitlichAktiv = .nein` und `zeitlicheSchereNis2OhneCerKapitelIII = .ja`
+       (sowie bei `[some false, none, some true]` exakt `[.nichtErfasst, .offen, .wesentlich]`).
+    2. Entsprechend eingestuftes Kreditinstitut (`erheblicheStoerungArt6Abs2c = none`,
+       `alsKritischeEinrichtungErmitteltArt6 = some true`): `cerKapitelIIErmittelbar = .offen`,
+       `cerTatsaechlichErmitteltArt6 = .ja`, bei wirksamem DORA-Art.-2-Abs.-4-Opt-out
+       `.dreifachFreistellungWederDoraNochNis2NochCerKapIII`, bei Art.-2-Abs.-3-Postgiroamt mit
+       NIS-2 `.doraAusnahmeArt2Abs3UndCerArt8NurNis2GiltWeiter` und im Regelfall
+       `.doraGiltUndCerArt8Greift`. -/
+theorem bruecke1_und_2_bestaetigte_art6_einstufung_ohne_stoerungsbewertung :
+    let kleinDaten : EuLawLean.NIS2.UnternehmensDaten :=
+      { beschaeftigte := 11
+        jahresumsatzEuro := 2_000_000
+        jahresbilanzsummeEuro := 1_500_000
+        oeffentlicheBeteiligungMind25Prozent := false
+        aggregierteKlasseMitPartnern := some none
+        mitgliedstaatWendetUnabhaengigkeitErwG16An := some false }
+    let cerWasserOhneStoerung : EinstufungsSachverhaltArt6 :=
+      { stichtag := datumErmittlungKritischeEinrichtungenFrist
+        umgesetzt := some true
+        sektor := .trinkwasser
+        erbringtWesentlichenDienstArt6Abs2a := some true
+        imHoheitsgebietTaetigUndInfrastrukturDortArt6Abs2b := some true
+        erheblicheStoerungArt6Abs2c := none
+        ausschlussLage := keineAusschluesseArt1 }
+    let cerBankOhneStoerung : EinstufungsSachverhaltArt6 :=
+      { cerWasserOhneStoerung with sektor := .bankwesen }
+    let nis2KleinWasser : EuLawLean.NIS2.GeltungsSachverhalt :=
+      { datum := datumErmittlungKritischeEinrichtungenFrist
+        rolle := .sonstigeAnhangI .trinkwasser
+        groessenDaten := some kleinDaten
+        erbringtDiensteOderTaetigkeitInUnion := some true
+        istJustizParlamentOderZentralbank := some false
+        oeffentlicheVerwaltungSicherheitVerteidigungStrafverfolgung := some false
+        nationaleAusnahmeSicherheitArt2Abs8 := some .keine
+        doraArt2Abs4NationalAusgenommen := some false
+        istKritischeEinrichtungCER := some false
+        einstufungArt2Abs2BbisE := some .nichtEingestuft
+        altBetreiberWesentlicherDiensteArt3Abs1g := some false
+        mitgliedstaatNutztOptInArt2Abs5 := some false }
+    let doraBasis : EuLawLean.DORA.GeltungsSachverhalt :=
+      { datum := datumErmittlungKritischeEinrichtungenFrist
+        kategorie := .finanzunternehmen .kreditinstitut
+        groesse := some ⟨500, 100_000_000, 500_000_000⟩
+        kleinerAifVerwalterArt3Abs2Aifmd := some false
+        kleinesVersicherungsunternehmenArt4SolvII := some false
+        ebavVersorgungsanwaerter := none
+        mifidAusnahmeArt2Oder3 := some false
+        postgiroamtArt2Abs5Nr3Crd := some false
+        crdArt2Abs5Nr4Bis23Stelle := some false
+        mitgliedstaatNutztArt2Abs4Ausnahme := some false
+        betrifftGrundlegendeStaatsfunktionArt1Abs3 := some false }
+    let doraOptOut : EuLawLean.DORA.GeltungsSachverhalt :=
+      { doraBasis with
+        crdArt2Abs5Nr4Bis23Stelle := some true
+        mitgliedstaatNutztArt2Abs4Ausnahme := some true }
+    let doraPostgiro : EuLawLean.DORA.GeltungsSachverhalt :=
+      { doraBasis with postgiroamtArt2Abs5Nr3Crd := some true }
+    let mLevel1 : EuLawLean.DORA.MeldeStufenSachverhalt :=
+      { stufe := .erstmeldung
+        rtsFristStunden := none
+        verstricheneStunden := 12
+        statusOderHandhabungErheblichGeaendert := none
+        behordenAntragZwischenmeldung := none
+        ursachenanalyseAbgeschlossen := none
+        tatsaechlicheAuswirkungenBezifferbar := none
+        minderungsmassnahmenGetroffen := false }
+    let pWasserJa := pruefeCerNis2StatusUndGeltung cerWasserOhneStoerung (some true) (some true) ⟨5, 0⟩ nis2KleinWasser
+    let pWasserOffen := pruefeCerNis2StatusUndGeltung cerWasserOhneStoerung none (some true) ⟨5, 0⟩ nis2KleinWasser
+    let pWasserNein := pruefeCerNis2StatusUndGeltung cerWasserOhneStoerung (some false) (some false) ⟨5, 0⟩ nis2KleinWasser
+    let pBankOptOut := pruefeCerDoraVerhaeltnis .wortlautDeWenigerAls15 cerBankOhneStoerung (some true) doraOptOut (some false) (some true) mLevel1
+    let pBankPostgiro := pruefeCerDoraVerhaeltnis .wortlautDeWenigerAls15 cerBankOhneStoerung (some true) doraPostgiro (some false) (some true) mLevel1
+    let pBankReg := pruefeCerDoraVerhaeltnis .wortlautDeWenigerAls15 cerBankOhneStoerung (some true) doraBasis (some false) (some true) mLevel1
+    pWasserJa.cerKapitelIIErmittelbar = .offen ∧
+    pWasserJa.cerTatsaechlichErmitteltArt6 = .ja ∧
+    pWasserJa.nis2EinrichtungsArt = .wesentlich ∧
+    pWasserJa.cerKapitelIIIKraftUnionsrechts = .ja ∧
+    pWasserJa.cerKapitelIIIZeitlichAktiv = .nein ∧
+    pWasserJa.zeitlicheSchereNis2OhneCerKapitelIII = .ja ∧
+    pWasserOffen.nis2EinrichtungsArt = .offen ∧
+    pWasserNein.nis2EinrichtungsArt = .nichtErfasst ∧
+    pBankOptOut.cerKapitelIIErmittelbar = .offen ∧
+    pBankOptOut.cerTatsaechlichErmitteltArt6 = .ja ∧
+    pBankOptOut.finanzRegime = .dreifachFreistellungWederDoraNochNis2NochCerKapIII ∧
+    pBankPostgiro.cerKapitelIIErmittelbar = .offen ∧
+    pBankPostgiro.cerTatsaechlichErmitteltArt6 = .ja ∧
+    pBankPostgiro.finanzRegime = .doraAusnahmeArt2Abs3UndCerArt8NurNis2GiltWeiter ∧
+    pBankReg.finanzRegime = .doraGiltUndCerArt8Greift := by
+  decide
+
 /-- **Brücke 3 (CER Art. 27 × Open-Data-RL Art. 1 Abs. 2 Buchst. e — Tatbestandstreue)**:
     1. Ohne Zugangsbeschränkung (`zugangAusgeschlossenOderEingeschraenkt = some false`) greift
        Art. 1 Abs. 2 Buchst. e in **keiner** Lesart (`art1Abs2eAusnahmeErfuellt = .nein`,
@@ -1674,20 +1958,25 @@ theorem bruecke3_cer_art27_open_data_umleitung_und_auffang :
   decide
 
 /-- **Brücke 4 (CER × KI-VO Anhang III Nr. 2 & Art. 113 — Berührungspunkte & konkrete Kriterien)**:
-    1. Sektorale Berührungspunkte: 6 von 19 CER-Positionen berühren Anhang III Nr. 2 KI-VO.
+    1. Sektorale Berührungspunkte: **7 von 19** CER-Positionen berühren Anhang III Nr. 2 KI-VO
+       (6 direkte Sektorberührungspunkte plus 1 straßengebundener Teil des ÖPNV; 12 Positionen
+       ohne Berührungspunkt).
     2. Konkrete Tatbestandsprüfung nach Anhang III Nr. 2 KI-VO:
        - Reine Fernkälte (`.energie .fernwaermeUndKaelte`, Gegenstand `.sonstigerNichtInAnhangIIINr2`)
          ist **keine** Wärmeversorgung → `.nein`.
        - Straßengebundener öffentlicher Personenverkehr (`.verkehr .oeffentlicherVerkehr`,
-         Gegenstand `.strassenverkehr` als Sicherheitsbauteil) → ab `2. 12. 2027` `.ja`!
+         Gegenstand `.strassenverkehr` als Sicherheitsbauteil) → `sektorHatBeruehrungspunktAnhangIIINr2 = true`
+         und ab `2. 12. 2027` `.ja`; rein schienengebundener ÖPNV (`.sonstigerNichtInAnhangIIINr2`) → `.nein`!
        - Digitale Infrastruktur (nach Art. 8 CER von **Art. 11 sowie Kapiteln III, IV und VI**
          freigestellt, bei Fortgeltung von Kapitel II und V): nur bei **Kritikalität** (`some true`)
          ab `2. 12. 2027` `.ja` (am `1. 12. 2027` `.nein`), ohne Kritikalität (`some false`) `.nein`,
          bei unbekannter Kritikalität (`none`) ehrlich `.offen`!
        - Wasserstoff (`.energie .wasserstoff`) außerhalb Anhang III Nr. 2 → `.nein`. -/
 theorem bruecke4_cer_kivo_beruehrungspunkte_und_tatbestandsmerkmale :
-    (SektorUndTeilsektorCER.alle.filter sektorHatBeruehrungspunktMitKiVoAnhangIIINr2).length = 6 ∧
-    (SektorUndTeilsektorCER.alle.filter (fun p => !sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 p)).length = 13 ∧
+    (SektorUndTeilsektorCER.alle.filter (fun p => kiVoAnhangIIINr2BeruehrungsArt p == .direkterSektorBeruehrungspunkt)).length = 6 ∧
+    (SektorUndTeilsektorCER.alle.filter (fun p => kiVoAnhangIIINr2BeruehrungsArt p == .teilweiseStrassengebundenerOepnv)).length = 1 ∧
+    (SektorUndTeilsektorCER.alle.filter sektorHatBeruehrungspunktMitKiVoAnhangIIINr2).length = 7 ∧
+    (SektorUndTeilsektorCER.alle.filter (fun p => !sektorHatBeruehrungspunktMitKiVoAnhangIIINr2 p)).length = 12 ∧
     let pVor := pruefeCerKiVoAnhangIIINr2 .kumulativ 20271201 .digitaleInfrastruktur
       (some (.digitaleInfrastruktur (some true))) (some true) false .keine none false
     let pAbKrit := pruefeCerKiVoAnhangIIINr2 .kumulativ 20271202 .digitaleInfrastruktur
@@ -1700,6 +1989,8 @@ theorem bruecke4_cer_kivo_beruehrungspunkte_und_tatbestandsmerkmale :
       (some .sonstigerNichtInAnhangIIINr2) (some true) false .keine none false
     let pOepnvStrasse := pruefeCerKiVoAnhangIIINr2 .kumulativ 20280802 (.verkehr .oeffentlicherVerkehr)
       (some .strassenverkehr) (some true) false .keine none false
+    let pOepnvSchiene := pruefeCerKiVoAnhangIIINr2 .kumulativ 20280802 (.verkehr .oeffentlicherVerkehr)
+      (some .sonstigerNichtInAnhangIIINr2) (some true) false .keine none false
     let pWasserstoff := pruefeCerKiVoAnhangIIINr2 .kumulativ 20271202 (.energie .wasserstoff)
       (some .sonstigerNichtInAnhangIIINr2) (some true) false .keine none false
     pVor.kiVoAnhangIIIZeitlichAnwendbar = false ∧
@@ -1712,8 +2003,11 @@ theorem bruecke4_cer_kivo_beruehrungspunkte_und_tatbestandsmerkmale :
     pAbKritOffen.hochrisikoNachAnhangIIINr2 = .offen ∧
     pReineFernkaelte.sektorHatBeruehrungspunktAnhangIIINr2 = true ∧
     pReineFernkaelte.hochrisikoNachAnhangIIINr2 = .nein ∧
-    pOepnvStrasse.sektorHatBeruehrungspunktAnhangIIINr2 = false ∧
+    pOepnvStrasse.sektorHatBeruehrungspunktAnhangIIINr2 = true ∧
     pOepnvStrasse.hochrisikoNachAnhangIIINr2 = .ja ∧
+    pOepnvSchiene.sektorHatBeruehrungspunktAnhangIIINr2 = true ∧
+    pOepnvSchiene.hochrisikoNachAnhangIIINr2 = .nein ∧
+    pWasserstoff.sektorHatBeruehrungspunktAnhangIIINr2 = false ∧
     pWasserstoff.hochrisikoNachAnhangIIINr2 = .nein := by
   decide
 
