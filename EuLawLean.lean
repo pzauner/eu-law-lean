@@ -136,3 +136,6 @@ import EuLawLean.CPC.AnhangUndDurchsetzungsbruecken
 import EuLawLean.Hinweisgeber.GeltungUndAnwendungsbereich
 import EuLawLean.Hinweisgeber.MeldekanaeleUndFristen
 import EuLawLean.Hinweisgeber.SchutzUndCrossActBruecken
+import EuLawLean.Zahlungskonten.GeltungUndEntgelttransparenz
+import EuLawLean.Zahlungskonten.KontowechselUndBasiskonto
+import EuLawLean.Zahlungskonten.DurchsetzungUndZahlungsverkehrBruecken
