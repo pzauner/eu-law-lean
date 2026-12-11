@@ -632,8 +632,10 @@ def fiuVerdachtsmeldePflichtArt69_70 (verdachtOderKenntnisOderBerechtigterGrund 
       (dann unmittelbare Nachmeldung nach Abs. 2!).
     * Nach Meldung: nicht bei gegenteiliger FIU-Anweisung und nicht solange eine bindende
       besondere Anweisung einer nach geltendem Recht anderen zuständigen Behörde entgegensteht
-      (Art. 71 Abs. 1 Satz 1!); ansonsten nach Ablauf von `3` Arbeitstagen (und durchgeführter
-      Risikobewertung) oder bei ausdrücklicher FIU-Freigabe. -/
+      (Art. 71 Abs. 1 Satz 1!); zudem verlangt **Art. 71 Abs. 1 Satz 2** stets die eigene Bewertung
+      der mit der Durchführung verbundenen Risiken durch den Verpflichteten (`risikoBewertet = true`),
+      auch wenn die FIU ihre Sperre ausdrücklich vor Ablauf der `3` Arbeitstage aufhebt
+      (Art. 24 Abs. 1 RL (EU) 2024/1640 ersetzt diese eigene Risikobewertung nicht!). -/
 def durchfuehrungVerdaechtigerTransaktionZulaessigArt71
     (absehenUnmoeglichOderVereiteltVerfolgung : Bool)
     (meldungUebermittelt : Bool)
@@ -644,9 +646,9 @@ def durchfuehrungVerdaechtigerTransaktionZulaessigArt71
     (risikoBewertet : Bool) : Bool :=
   if absehenUnmoeglichOderVereiteltVerfolgung then true
   else if !meldungUebermittelt || gegenteiligeFiuAnweisung ||
-      bindendeAnweisungAndererZustaendigerBehoerdeEntgegenstehend then false
+      bindendeAnweisungAndererZustaendigerBehoerdeEntgegenstehend || !risikoBewertet then false
   else ausdruecklicheFiuFreigabe ||
-    (arbeitstageSeitMeldung ≥ stillhalteFristArbeitstageArt71 && risikoBewertet)
+    arbeitstageSeitMeldung ≥ stillhalteFristArbeitstageArt71
 
 /-- Sektorale Berufsgruppen-Einordnung für die eng begrenzten Tipping-off-Ausnahmen in
     **Art. 73 Abs. 4–6** (insb. Ausschluss von Glücksspielanbietern, Luxusgüterhändlern usw.). -/
@@ -1034,7 +1036,9 @@ theorem art74_vs_anhangIV_schwellenasymmetrie_und_sprachdivergenz :
       Auflösung nicht erfasst, wohl aber Auffangangaben zu Führungskräften (Abs. 4).
     * Art. 63 Abs. 2: `28` vs. `29` Kalendertage.
     * Art. 71 Abs. 1: `2` vs. `3` Arbeitstage; eine entgegenstehende bindende Anweisung einer
-      anderen zuständigen Behörde sperrt die Durchführung auch nach 3 Arbeitstagen (`false`).
+      anderen zuständigen Behörde sperrt die Durchführung auch bei FIU-Freigabe (`false`), und
+      auch bei ausdrücklicher FIU-Freigabe am Meldetag (Tag `0`) bleibt die eigene Risikobewertung
+      des Verpflichteten zwingend (`risikoBewertet = false` → `false`, `true` → `true`).
     * Art. 73 Abs. 5: zulässig zwischen zwei Banken in der Union (`true`), verboten für zwei
       Glücksspielanbieter (`false`) oder nicht gleichwertige Drittlandsstellen (`false`).
     * Art. 77 Abs. 3 (`5 + 5 = 10` Jahre Deckel) vs. Art. 77 Abs. 4 (am `10. 7. 2027` anhängige
@@ -1047,6 +1051,10 @@ theorem art63_71_73_77_kanten_und_aufloesungsluecke :
     boAenderungFristgerechtArt63Abs2 29 = false ∧
     durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false false 2 true = false ∧
     durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false false 3 true = true ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false false 3 false = false ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false true 0 false = false ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false false true 0 true = true ∧
+    durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false true true 0 true = false ∧
     durchfuehrungVerdaechtigerTransaktionZulaessigArt71 false true false true false 3 true = false ∧
     informationsweitergabeZulaessigArt73 .kundeOderUnbeteiligterDritter = false ∧
     informationsweitergabeZulaessigArt73 .behoerdeOderStrafverfolgungAbs2 = true ∧

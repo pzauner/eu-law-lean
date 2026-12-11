@@ -68,23 +68,28 @@ Zentrale Übergangs- und Cross-Act-Befunde in diesem Modul:
   lässt. Gegenüber PSD2 schließt Art. 2 Abs. 1 Nr. 6 Buchst. a AMLR reine AISP (Anhang I Nr. 8
   PSD2) aus dem Finanzinstitutsbegriff aus, während PISP (Anhang I Nr. 7 PSD2) erfasst sind und
   nach Art. 19 Abs. 6 Buchst. d AMLR den **Händler** als Kunden behandeln.
-* **Brücke 5 — AMLR × DSGVO (Art. 77 Abs. 3 `5 + 5` Jahre, Art. 77 Abs. 4 Altverfahren & Art. 17 Abs. 3 Buchst. b):**
+* **Brücke 5 — AMLR × DSGVO (Art. 77 Abs. 3 `5 + 5` Jahre, Art. 77 Abs. 4 Altverfahren & Art. 17 Abs. 3 Buchst. b & e):**
   Anders als Art. 26 Abs. 2 TFR II (generelle mitgliedstaatliche Verlängerung) erlaubt Art. 77
   Abs. 3 UAbs. 2 AMLR eine Verlängerung über `5` Jahre hinaus (bis max. `10` Jahre nach Abs. 3;
   daneben gewährt **Art. 77 Abs. 4** eine gesonderte `5 + 5`-Frist ab dem `10. 7. 2027` für an
   diesem Stichtag anhängige Gerichtsverfahren!) nur **von Fall zu Fall** auf Verlangen zuständiger
-  Behörden. Eine anderweitige DSGVO-Rechtsgrundlage sperrt Art. 17 Abs. 3 Buchst. b DSGVO nur bei
-  tatsächlicher Rechtspflicht/öffentlicher Aufgabe UND Erforderlichkeit der Verarbeitung (nicht bei
-  bloßer Einwilligung oder berechtigtem Interesse). Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4
-  AMLR) verletzt Art. 5/6 DSGVO und eröffnet Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO.
+  Behörden. Die Brücke integriert unmittelbar sowohl Art. 77 Abs. 4 AMLR als auch **Art. 17 Abs. 3
+  Buchst. b und e DSGVO** (Erforderlichkeit für Rechtsansprüche; bei ungeklärter Rechtsanspruchslage
+  ehrlich `.offen`, bei `some true` oder aktivem Art. 77 Abs. 4 zwingend `.nein`). Eine anderweitige
+  DSGVO-Rechtsgrundlage sperrt Art. 17 Abs. 3 Buchst. b DSGVO nur bei tatsächlicher Rechtspflicht/
+  öffentlicher Aufgabe UND Erforderlichkeit der Verarbeitung (nicht bei bloßer Einwilligung oder
+  berechtigtem Interesse). Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4 AMLR) verletzt Art. 5/6
+  DSGVO und eröffnet Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO.
 * **Brücke 6 — AMLR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber`) & Art. 60 AMLD6:**
   Die AMLR steht in Anhang **Teil II** der RL (EU) 2019/1937 (`anhangStellung .amlr_2024_1624 = .teilII`).
   Nach dem bloßen Wortlaut des Art. 8 Abs. 4 RL (EU) 2019/1937 würde bereits bei `0` Arbeitnehmern
   eine interne Kanalpflicht greifen (`.ja`), doch **Art. 14 Abs. 3 AMLR** nimmt natürliche und
   juristische Personen, deren Tätigkeiten nur von einer natürlichen Person ausgeführt werden,
   ausdrücklich von der internen Kanalpflicht des Art. 14 Abs. 2 AMLR aus — was über Art. 3 Abs. 1
-  RL (EU) 2019/1937 (Teil-II-Sektorvorrang) und die ErwG-50-Lesart wirksam wird. Ergänzend
-  sichert **Art. 60 AMLD6** (i. V. m. Art. 10 RL (EU) 2019/1937) den externen Aufsichtskanal.
+  RL (EU) 2019/1937 (Teil-II-Sektorvorrang) und die ErwG-50-Lesart wirksam wird. Ergänzend weist
+  **Art. 60 Abs. 2 AMLD6** (RL (EU) 2024/1640, Inkrafttreten `9. 7. 2024` nach Art. 79,
+  Umsetzungsfrist `10. 7. 2027` nach Art. 78 Abs. 1) den Aufsichtsbehörden ab dem `10. 7. 2027`
+  die Zuständigkeit für den externen Meldekanal zu (vor dem Stichtag keine Unionspflicht).
 
 Nicht modelliert:
 * Institutionelle Aufsichtszuständigkeiten der AMLA nach VO (EU) 2024/1620 und nationale
@@ -518,115 +523,211 @@ theorem amlr_vs_psd2_aisp_ausschluss_und_pisp_haendler :
 
 /-! ## 6. Live-Brücke 5: AMLR × DSGVO (`EuLawLean.DSGVO.*`) -/
 
-/-- Weitergehende Rechtsgrundlage nach Ablauf der AMLR-Aufbewahrungsfrist des **Art. 77 Abs. 3**
-    zur präzisen Trennung zwischen Art. 77 Abs. 3 UAbs. 1 Satz 2 AMLR und **Art. 17 Abs. 3
-    Buchst. b DSGVO**: Eine beliebige sonstige DSGVO-Rechtsgrundlage (z. B. Einwilligung oder
-    berechtigtes Interesse) begründet **keine** Ausnahme nach Art. 17 Abs. 3 Buchst. b DSGVO —
-    diese verlangt eine rechtliche Verpflichtung oder Aufgabe im öffentlichen Interesse **und**
-    die Erforderlichkeit der Verarbeitung! -/
+/-- Weitergehende Aufbewahrungs- und Ausnahmelage zur präzisen Verknüpfung von **Art. 77 Abs. 3 & 4
+    AMLR** mit **Art. 17 Abs. 3 Buchst. b und e DSGVO**:
+    * Eine beliebige sonstige DSGVO-Rechtsgrundlage (z. B. Einwilligung oder berechtigtes Interesse)
+      begründet **keine** Ausnahme nach Art. 17 Abs. 3 Buchst. b DSGVO — diese verlangt eine
+      rechtliche Verpflichtung oder Aufgabe im öffentlichen Interesse **und** die Erforderlichkeit
+      der Verarbeitung!
+    * Ein am `10. Juli 2027` anhängiges Gerichtsverfahren nach **Art. 77 Abs. 4 AMLR** trägt die
+      Aufbewahrung eigenständig (bis zu `5` Jahre ab `10. 7. 2027`, optional weitere `5` Jahre durch
+      Mitgliedstaat) und schließt die Löschung nach Art. 77 Abs. 3 sowie Art. 17 DSGVO aus.
+    * **Art. 17 Abs. 3 Buchst. e DSGVO** (Erforderlichkeit zur Geltendmachung, Ausübung oder
+      Verteidigung von Rechtsansprüchen) sperrt beide Löschungsansprüche (`some true` → `.nein`;
+      ungeklärtes `none` → `.offen`, sobald Art. 77 AMLR und Art. 17 Abs. 3 Buchst. b nicht mehr
+      sperren). -/
 structure WeitergehendeAufbewahrungsLageDsgvo where
   /-- Art. 77 Abs. 3 UAbs. 1 Satz 2 AMLR: Besteht eine Aufbewahrungsfrist für Daten, die für die
       Zwecke anderer Rechtsakte der Union oder nationaler Rechtsvorschriften im Einklang mit der
       DSGVO erhoben werden? -/
   andereUnionsOderNationaleAufbewahrungsfrist : Option Bool
   /-- Art. 17 Abs. 3 Buchst. b DSGVO: Besteht eine rechtliche Verpflichtung oder Wahrnehmung einer
-      Aufgabe im öffentlichen Interesse außerhalb von Art. 77 Abs. 3 AMLR? -/
+      Aufgabe im öffentlichen Interesse außerhalb von Art. 77 AMLR? -/
   rechtspflichtOderOeffentlicheAufgabeArt17Abs3b : Option Bool
   /-- Art. 17 Abs. 3 Buchst. b DSGVO: Ist die weitere Verarbeitung für diese Rechtspflicht oder
       öffentliche Aufgabe tatsächlich **erforderlich**? -/
   verarbeitungFuerArt17Abs3bErforderlich : Option Bool
+  /-- **Art. 77 Abs. 4 AMLR:** Sachverhalt zu einem am `10. Juli 2027` anhängigen Gerichtsverfahren
+      (`none` = kein anhängiges Altverfahren nach Art. 77 Abs. 4; `some v` = Prüfung nach
+      `aufbewahrungAufAmlrGestuetztArt77Abs4 v`). -/
+  anhaengigesVerfahrenArt77Abs4 : Option AnhaengigesVerfahrenFallArt77Abs4 := none
+  /-- **Art. 17 Abs. 3 Buchst. e DSGVO:** Ist die weitere Verarbeitung zur Geltendmachung, Ausübung
+      oder Verteidigung von Rechtsansprüchen erforderlich (`none` → `.offen`; `some true` → sperrt
+      Löschung als `.nein`; `some false` → keine Sperre nach Buchst. e)? -/
+  erforderlichFuerRechtsanspruecheArt17Abs3e : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Vergleichendes Ergebnis der Live-Brücke zwischen Art. 76–77 AMLR (`5 + 5` Jahre Deckel nach
-    **Art. 77 Abs. 3**; für am `10. 7. 2027` anhängige Gerichtsverfahren vgl. **Art. 77 Abs. 4**!)
-    und `EuLawLean.DSGVO` (Art. 17 Abs. 1 & Abs. 3 Buchst. b sowie Art. 83 Bußgeldstufe). -/
+    **Art. 77 Abs. 3** sowie Übergangsregelung für am `10. 7. 2027` anhängige Gerichtsverfahren nach
+    **Art. 77 Abs. 4**) und `EuLawLean.DSGVO` (Art. 17 Abs. 1 & Abs. 3 Buchst. b und e —
+    vorbehaltlich sonstiger Ausnahmen nach Art. 17 Abs. 3 Buchst. a, c, d sowie Art. 23 DSGVO —
+    sowie Art. 83 Bußgeldstufe). -/
 structure VergleichAmlrVsDsgvo where
   amlrAufbewahrungGestuetztArt77Abs3 : Ergebnis
+  amlrAufbewahrungGestuetztArt77Abs4 : Ergebnis
+  amlrAufbewahrungGestuetztArt77Gesamt : Ergebnis
+  /-- Löschungspflicht nach Art. 77 Abs. 3 UAbs. 1 Satz 2 unter Berücksichtigung einer vorrangigen
+      Übergangsaufbewahrung nach Art. 77 Abs. 4 (`.nein`, solange Abs. 3 oder Abs. 4 trägt). -/
   amlrLoeschungspflichtArt77Abs3 : Ergebnis
   dsgvoArt17Abs3bAusnahmeErfuellt : Ergebnis
+  dsgvoArt17Abs3eAusnahmeErfuellt : Ergebnis
   dsgvoArt17Loeschungsanspruch : Ergebnis
   dsgvoArt17LoeschungsanspruchBeiZweckwegfall : Ergebnis
   amlrKommerzielleNutzungZulaessig : Ergebnis
   dsgvoBussgeldStufeBeiKommerzverstoss : EuLawLean.DSGVO.BussgeldStufe
 deriving DecidableEq, Repr
 
-/-- Wertet Art. 77 Abs. 3 AMLR, Art. 17 Abs. 1 & Abs. 3 Buchst. b DSGVO sowie Art. 76 Abs. 4 AMLR
-    vs. Art. 83 Abs. 5 Buchst. a DSGVO live parallel aus. -/
+/-- Wertet Art. 77 Abs. 3 & 4 AMLR, Art. 17 Abs. 1 & Abs. 3 Buchst. b und e DSGVO sowie Art. 76
+    Abs. 4 AMLR vs. Art. 83 Abs. 5 Buchst. a DSGVO live parallel aus. -/
 def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
     (lage : WeitergehendeAufbewahrungsLageDsgvo) : VergleichAmlrVsDsgvo :=
-  let amlrTragt := aufbewahrungAufAmlrGestuetztArt77Abs3 f
-  let amlrLoesch := loeschungspflichtArt77Abs3 f lage.andereUnionsOderNationaleAufbewahrungsfrist
+  let amlrTragtAbs3 := aufbewahrungAufAmlrGestuetztArt77Abs3 f
+  let amlrTragtAbs4 : Ergebnis :=
+    match lage.anhaengigesVerfahrenArt77Abs4 with
+    | none => .nein
+    | some v => aufbewahrungAufAmlrGestuetztArt77Abs4 v
+  let amlrTragtGesamt : Ergebnis := ergebnisOder amlrTragtAbs3 amlrTragtAbs4
+  let amlrLoesch : Ergebnis :=
+    match amlrTragtGesamt with
+    | .ja => .nein
+    | .nein =>
+        match lage.andereUnionsOderNationaleAufbewahrungsfrist with
+        | some false => .ja
+        | some true => .nein
+        | none => .offen
+    | .offen =>
+        match lage.andereUnionsOderNationaleAufbewahrungsfrist with
+        | some true => .nein
+        | _ => .offen
   let andereArt17Abs3bPflicht : Ergebnis :=
     ergebnisUnd
       (vonOption lage.rechtspflichtOderOeffentlicheAufgabeArt17Abs3b)
       (vonOption lage.verarbeitungFuerArt17Abs3bErforderlich)
   let art17Abs3bAusnahme : Ergebnis :=
-    ergebnisOder amlrTragt andereArt17Abs3bPflicht
-  let dsgvoFallAmlrLoesch : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+    ergebnisOder amlrTragtGesamt andereArt17Abs3bPflicht
+  let art17Abs3eAusnahme : Ergebnis :=
+    vonOption lage.erforderlichFuerRechtsanspruecheArt17Abs3e
+  let dsgvoFallAmlrLoesch3b : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .rechtlicheVerpflichtungZurLoeschung
     , grundErfuellt := amlrLoesch
     , ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
     , ausnahmeErforderlich := art17Abs3bAusnahme }
-  let dsgvoFallZweckwegfall : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+  let dsgvoFallAmlrLoesch3e : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+    { grund := some .rechtlicheVerpflichtungZurLoeschung
+    , grundErfuellt := amlrLoesch
+    , ausnahme := some .rechtsansprueche
+    , ausnahmeErforderlich := art17Abs3eAusnahme }
+  let dsgvoFallZweckwegfall3b : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .nichtMehrNotwendig
-    , grundErfuellt := ergebnisNicht amlrTragt
+    , grundErfuellt := ergebnisNicht amlrTragtGesamt
     , ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
     , ausnahmeErforderlich := art17Abs3bAusnahme }
-  { amlrAufbewahrungGestuetztArt77Abs3 := amlrTragt
+  let dsgvoFallZweckwegfall3e : EuLawLean.DSGVO.LoeschungsfallArt17 :=
+    { grund := some .nichtMehrNotwendig
+    , grundErfuellt := ergebnisNicht amlrTragtGesamt
+    , ausnahme := some .rechtsansprueche
+    , ausnahmeErforderlich := art17Abs3eAusnahme }
+  { amlrAufbewahrungGestuetztArt77Abs3 := amlrTragtAbs3
+  , amlrAufbewahrungGestuetztArt77Abs4 := amlrTragtAbs4
+  , amlrAufbewahrungGestuetztArt77Gesamt := amlrTragtGesamt
   , amlrLoeschungspflichtArt77Abs3 := amlrLoesch
   , dsgvoArt17Abs3bAusnahmeErfuellt := art17Abs3bAusnahme
-  , dsgvoArt17Loeschungsanspruch := EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallAmlrLoesch
+  , dsgvoArt17Abs3eAusnahmeErfuellt := art17Abs3eAusnahme
+  , dsgvoArt17Loeschungsanspruch :=
+      ergebnisUnd
+        (EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallAmlrLoesch3b)
+        (EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallAmlrLoesch3e)
   , dsgvoArt17LoeschungsanspruchBeiZweckwegfall :=
-      EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallZweckwegfall
+      ergebnisUnd
+        (EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallZweckwegfall3b)
+        (EuLawLean.DSGVO.art17LoeschungAnspruch dsgvoFallZweckwegfall3e)
   , amlrKommerzielleNutzungZulaessig := verarbeitungZulaessigArt76Abs4 .kommerziellerZweck
   , dsgvoBussgeldStufeBeiKommerzverstoss :=
       EuLawLean.DSGVO.VerstossKategorieArt83.grundsaetzeUndEinwilligung.stufe }
 
 /-- **Live-Cross-Act-Theorem 5 (AMLR Art. 77 Abs. 3 `5 + 5`-Deckel, Art. 77 Abs. 4 Altverfahren &
-    Art. 17 Abs. 3 Buchst. b / Art. 83 DSGVO):**
-    1. Jahre `0..4` (z. B. `4`): Art. 77 Abs. 3 AMLR sperrt Art. 17 DSGVO über Art. 17 Abs. 3 Buchst. b.
-    2. Jahr `5` ohne Verlängerung und ohne sonstige Aufbewahrungspflicht: Löschungspflicht und
-       Art.-17-Anspruch greifen gleichlaufend (`.ja`).
+    Art. 17 Abs. 3 Buchst. b & e / Art. 83 DSGVO):**
+    1. Jahre `0..4` (z. B. `4`): Art. 77 Abs. 3 AMLR sperrt Art. 17 DSGVO über Art. 17 Abs. 3 Buchst. b
+       (selbst bei ungeklärtem Art. 17 Abs. 3 Buchst. e → `.nein`).
+    2. Jahr `5` ohne Verlängerung, ohne sonstige Aufbewahrungspflicht und ohne Rechtsansprüche
+       (`some false`): Löschungspflicht und Art.-17-Anspruch greifen gleichlaufend (`.ja`).
     3. Jahr `9` mit behördlicher Einzelfall-Verlängerung (`5` Jahre, erforderlich `some true`):
        Art. 17 Abs. 3 Buchst. b sperrt die Löschung weiter (`.nein`).
     4. Jahr `10` (Deckel ausdrücklich für **Art. 77 Abs. 3**!):
-       - Ohne sonstige Rechtspflicht (z. B. nur Einwilligung / berechtigtes Interesse): Art. 17
-         Abs. 3 Buchst. b greift **nicht** (`.nein`), Löschungsanspruch `.ja`!
+       - Ohne sonstige Rechtspflicht und ohne Rechtsansprüche (`some false`): Art. 17 Abs. 3
+         Buchst. b & e greifen **nicht** (`.nein`), Löschungsanspruch `.ja`.
+       - Bei ungeklärter Rechtsanspruchslage (`erforderlichFuerRechtsanspruecheArt17Abs3e = none`):
+         beide DSGVO-Löschungsansprüche bleiben ehrlich `.offen`!
+       - Bei für Rechtsansprüche erforderlicher Verarbeitung (`some true`, Art. 17 Abs. 3 Buchst. e):
+         beide DSGVO-Löschungsansprüche sind `.nein`!
        - Selbst bei bestehender sonstiger Aufbewahrungsfrist ohne Erforderlichkeit nach Art. 17
-         Abs. 3 Buchst. b bleibt `dsgvoArt17Abs3bAusnahmeErfuellt = .nein` und
-         `dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja`!
+         Abs. 3 Buchst. b (und ohne Rechtsansprüche) bleibt `dsgvoArt17Abs3bAusnahmeErfuellt = .nein`
+         und `dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja`.
        - Nur bei echter anderweitiger Rechtspflicht UND Erforderlichkeit greift Art. 17 Abs. 3
          Buchst. b (`.ja`) und sperrt die Löschung (`.nein`).
-    5. **Art. 77 Abs. 4:** Für am `10. 7. 2027` anhängige Gerichtsverfahren gilt eine eigene Frist
-       von `5` Jahren (+ bis zu `5` Jahre durch MS) ab dem `10. 7. 2027`, auch für Unterlagen,
-       deren reguläre 10-Jahres-Frist nach Art. 77 Abs. 3 bereits abgelaufen wäre.
+    5. **Art. 77 Abs. 4 live in der DSGVO-Brücke:** Für am `10. 7. 2027` anhängige Gerichtsverfahren
+       (z. B. im 4. Jahr ab dem Stichtag, `vollendeteJahreAb20270710 = 3` oder `4`) trägt Art. 77
+       Abs. 4 die Aufbewahrung (`.ja`), auch wenn Abs. 3 (`vollendeteJahre = 10`) abgelaufen ist,
+       und sperrt sowohl `amlrLoeschungspflichtArt77Abs3` als auch beide DSGVO-Löschungsansprüche
+       (`.nein`)!
     6. Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4 AMLR) ist verboten (`.nein`) und eröffnet
        Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO (`20 Mio. EUR` / `4 %`). -/
 theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
-    let keineAnderePflicht : WeitergehendeAufbewahrungsLageDsgvo :=
+    let keineAnderePflichtKeineAnsprueche : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some false
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
-      , verarbeitungFuerArt17Abs3bErforderlich := some false }
+      , verarbeitungFuerArt17Abs3bErforderlich := some false
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
+    let rechtsanspruecheUngeklaert : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some false
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
+      , verarbeitungFuerArt17Abs3bErforderlich := some false
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := none }
+    let rechtsanspruecheErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some false
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
+      , verarbeitungFuerArt17Abs3bErforderlich := some false
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some true }
+    let altverfahrenJahr4 : WeitergehendeAufbewahrungsLageDsgvo :=
+      { andereUnionsOderNationaleAufbewahrungsfrist := some false
+      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
+      , verarbeitungFuerArt17Abs3bErforderlich := some false
+      , anhaengigesVerfahrenArt77Abs4 := some
+          { gerichtsverfahrenAm20270710Anhaengig := true
+          , unterlagenMitVerfahrenZusammenhaengend := true
+          , vollendeteJahreAb20270710 := 3 }
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
     let nichtErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some true
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
-      , verarbeitungFuerArt17Abs3bErforderlich := some false }
+      , verarbeitungFuerArt17Abs3bErforderlich := some false
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
     let echteRechtspflichtErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some true
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
-      , verarbeitungFuerArt17Abs3bErforderlich := some true }
+      , verarbeitungFuerArt17Abs3bErforderlich := some true
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
     let j4 := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 4, behoerdlicheEinzelfallVerlaengerungJahre := 0,
-        verlaengerungErforderlich := some false } keineAnderePflicht
+        verlaengerungErforderlich := some false } rechtsanspruecheUngeklaert
     let j5Ohne := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 5, behoerdlicheEinzelfallVerlaengerungJahre := 0,
-        verlaengerungErforderlich := some true } keineAnderePflicht
+        verlaengerungErforderlich := some true } keineAnderePflichtKeineAnsprueche
     let j9Mit := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 9, behoerdlicheEinzelfallVerlaengerungJahre := 5,
-        verlaengerungErforderlich := some true } keineAnderePflicht
+        verlaengerungErforderlich := some true } keineAnderePflichtKeineAnsprueche
     let j10Cap := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 8,
-        verlaengerungErforderlich := some true } keineAnderePflicht
+        verlaengerungErforderlich := some true } keineAnderePflichtKeineAnsprueche
+    let j10Ungeklaert := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } rechtsanspruecheUngeklaert
+    let j10Rechtsansprueche := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } rechtsanspruecheErforderlich
+    let j10Altverfahren := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } altverfahrenJahr4
     let j10NichtErf := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } nichtErforderlich
@@ -643,22 +744,69 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
     j10Cap.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
     j10Cap.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
     j10Cap.dsgvoArt17Loeschungsanspruch = .ja ∧
+    j10Ungeklaert.dsgvoArt17Loeschungsanspruch = .offen ∧
+    j10Ungeklaert.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .offen ∧
+    j10Rechtsansprueche.dsgvoArt17Abs3eAusnahmeErfuellt = .ja ∧
+    j10Rechtsansprueche.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10Rechtsansprueche.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
+    j10Altverfahren.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
+    j10Altverfahren.amlrAufbewahrungGestuetztArt77Abs4 = .ja ∧
+    j10Altverfahren.amlrAufbewahrungGestuetztArt77Gesamt = .ja ∧
+    j10Altverfahren.amlrLoeschungspflichtArt77Abs3 = .nein ∧
+    j10Altverfahren.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10Altverfahren.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
     j10NichtErf.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
     j10NichtErf.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja ∧
     j10Pflicht.dsgvoArt17Abs3bAusnahmeErfuellt = .ja ∧
     j10Pflicht.dsgvoArt17Loeschungsanspruch = .nein ∧
     j10Pflicht.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
-    aufbewahrungAufAmlrGestuetztArt77Abs4
-      { gerichtsverfahrenAm20270710Anhaengig := true
-      , unterlagenMitVerfahrenZusammenhaengend := true
-      , vollendeteJahreAb20270710 := 3 } = .ja ∧
     j10Cap.amlrKommerzielleNutzungZulaessig = .nein ∧
     j10Cap.dsgvoBussgeldStufeBeiKommerzverstoss = .stufe2 ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 20_000_000 100_000_000 = true ∧
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 20_000_001 100_000_000 = false := by
   decide
 
+/-- **Universalsatz (Art. 77 Abs. 4 AMLR & Art. 17 Abs. 3 Buchst. e DSGVO sperren Löschung stets):**
+    Unabhängig vom Ablauf der Frist des Art. 77 Abs. 3 AMLR liefert die DSGVO-Brücke **niemals**
+    `.ja` (sondern stets `.nein`) für beide Löschungsansprüche, sobald entweder ein anhängiges
+    Altverfahren nach Art. 77 Abs. 4 die Aufbewahrung trägt oder die Verarbeitung nach Art. 17
+    Abs. 3 Buchst. e DSGVO für Rechtsansprüche erforderlich ist. -/
+theorem amlr_vs_dsgvo_art77_abs4_und_art17_abs3e_sperren_loeschung
+    (f : AufbewahrungsFallArt77) (lage : WeitergehendeAufbewahrungsLageDsgvo) :
+    (∀ v, lage.anhaengigesVerfahrenArt77Abs4 = some v →
+      aufbewahrungAufAmlrGestuetztArt77Abs4 v = .ja →
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein ∧
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein) ∧
+    (lage.erforderlichFuerRechtsanspruecheArt17Abs3e = some true →
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein ∧
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein) := by
+  have h_und_nein : ∀ x : Ergebnis, ergebnisUnd x .nein = .nein := by
+    intro x; cases x <;> rfl
+  have h_dsgvo_und_nein : ∀ x : Ergebnis, EuLawLean.DSGVO.undErgebnis x .nein = .nein := by
+    intro x; cases x <;> rfl
+  constructor
+  · intro v hv hja
+    have hges : ergebnisOder (aufbewahrungAufAmlrGestuetztArt77Abs3 f) .ja = .ja := by
+      cases aufbewahrungAufAmlrGestuetztArt77Abs3 f <;> rfl
+    simp [pruefeAmlrUndDsgvoAufbewahrung, hv, hja, hges,
+          EuLawLean.DSGVO.art17LoeschungAnspruch,
+          EuLawLean.DSGVO.undErgebnis, EuLawLean.DSGVO.nichtErgebnis,
+          ergebnisNicht, ergebnisUnd]
+  · intro he
+    simp [pruefeAmlrUndDsgvoAufbewahrung, he, vonOption,
+          EuLawLean.DSGVO.art17LoeschungAnspruch,
+          EuLawLean.DSGVO.nichtErgebnis, h_dsgvo_und_nein, h_und_nein]
+
 /-! ## 7. Live-Brücke 6: AMLR × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) & Art. 60 AMLD6 -/
+
+/-- Inkrafttreten der RL (EU) 2024/1640 (AMLD6, Art. 79): 20. Tag nach Veröffentlichung im
+    Amtsblatt am `19. 6. 2024` = **`9. Juli 2024`**. -/
+def inkrafttretenAmld6Datum : DatumZahl := 20240709
+
+/-- Allgemeine Umsetzungsfrist der RL (EU) 2024/1640 (AMLD6, Art. 78 Abs. 1) einschließlich
+    der Zuständigkeit der Aufsichtsbehörden für den externen Meldekanal nach Art. 60 Abs. 2:
+    **`10. Juli 2027`**. -/
+def umsetzungsfristArt60Amld6Datum : DatumZahl := 20270710
 
 /-- **Art. 14 Abs. 2–3 AMLR:** Ist der Verpflichtete zur Einrichtung eines internen
     Meldekanals verpflichtet? Ausgenommen sind nach Art. 14 Abs. 3 natürliche und juristische
@@ -669,7 +817,8 @@ def internerMeldekanalPflichtArt14Amlr (istVerpflichteter : Bool)
 
 /-- Vergleichendes Ergebnis der Live-Brücke zwischen **Art. 14 Abs. 1–3 AMLR**, **RL (EU) 2019/1937**
     (`EuLawLean.Hinweisgeber`: Anhang Teil II, Art. 3 Abs. 1 Sektorvorrang, Art. 8 Abs. 4 Nullschwelle
-    nach Wortlaut vs. ErwG 50) und **Art. 60 RL (EU) 2024/1640 (AMLD6)** (externer Aufsichtskanal). -/
+    nach Wortlaut vs. ErwG 50) und **Art. 60 Abs. 2 i. V. m. Art. 78 Abs. 1 & Art. 79 RL (EU)
+    2024/1640 (AMLD6)** (externer Aufsichtskanal). -/
 structure VergleichAmlrVsHinweisgeber where
   amlrAktiv : Bool
   hinweisgeberAnhangStellungAmlr : EuLawLean.Hinweisgeber.AnhangStellung
@@ -687,16 +836,27 @@ structure VergleichAmlrVsHinweisgeber where
       RL (EU) 2019/1937 (`.nein`, sobald die AMLR als Teil-II-Sektorakt ab Geltungsbeginn für
       einen Verpflichteten abschließend in Art. 14 Abs. 2–3 regelt). -/
   hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang : Ergebnis
-  /-- Steht der externe Meldekanal an die Aufsichtsbehörde nach **Art. 60 AMLD6** (ergänzend zu
-      Art. 10 RL (EU) 2019/1937) auch bei Befreiung vom internen Kanal nach Art. 14 Abs. 3 AMLR
-      offen? -/
-  externerAufsichtskanalArt60Amld6Verfuegbar : Bool
+  /-- Greift am Stichtag `datum` die unionsrechtliche Zuständigkeit und Einrichtungspflicht der
+      Aufsichtsbehörden für den externen Meldekanal nach **Art. 60 Abs. 2 i. V. m. Art. 78 Abs. 1
+      AMLD6** (`false` vor dem `10. Juli 2027` sowie vor AMLR-Geltungsbeginn für den jeweiligen
+      Verpflichteten)? -/
+  aufsichtsZustaendigkeitArt60Amld6 : Bool
+  /-- Verfügbarkeit des externen Aufsichtskanals nach **Art. 60 Abs. 2 AMLD6** (ergänzend zu
+      Art. 10 RL (EU) 2019/1937): `.nein` für Nicht-Verpflichtete sowie vor Inkrafttreten der
+      AMLD6 (`9. 7. 2024`, Art. 79) und ohne ausdrückliche vorzeitige nationale Umsetzung vor
+      Ablauf der Umsetzungsfrist (`10. 7. 2027`, Art. 78 Abs. 1); ab dem `10. 7. 2027` (und
+      AMLR-Geltung) bei normgemäßer Umsetzung `.ja`, über `nationalerArt60KanalVerfuegbar` an die
+      tatsächliche nationale Verfügbarkeit (`some true` / `some false`) anpassbar. -/
+  externerAufsichtskanalArt60Amld6Verfuegbar : Ergebnis
 deriving DecidableEq, Repr
 
 /-- Wertet Art. 14 Abs. 1–3 AMLR, `EuLawLean.Hinweisgeber` (Art. 3 Abs. 1, Art. 8 Abs. 4, Anhang
-    Teil II) und den externen Aufsichtskanal des Art. 60 AMLD6 live parallel aus. -/
+    Teil II) und den externen Aufsichtskanal des Art. 60 Abs. 2 AMLD6 (zeitlich gebunden an
+    Inkrafttreten `9. 7. 2024` nach Art. 79 und Umsetzungsfrist `10. 7. 2027` nach Art. 78 Abs. 1
+    AMLD6) live parallel aus. -/
 def pruefeAmlrUndHinweisgeberKanal (datum : DatumZahl) (akteur : AkteurKategorieArt3)
-    (arbeitnehmer : Nat) (taetigkeitenNurVonEinerNatuerlichenPerson : Bool) :
+    (arbeitnehmer : Nat) (taetigkeitenNurVonEinerNatuerlichenPerson : Bool)
+    (nationalerArt60KanalVerfuegbar : Option Bool := none) :
     VergleichAmlrVsHinweisgeber :=
   let amlrAkt := amlrZeitlichAnwendbarFuerAkteur akteur datum
   let verpfl := istVerpflichteterArt3 akteur
@@ -712,6 +872,18 @@ def pruefeAmlrUndHinweisgeberKanal (datum : DatumZahl) (akteur : AkteurKategorie
     { EuLawLean.Hinweisgeber.keineAusschluesseArt3 with
       sektoraktTeilII := (stellung == .teilII)
     , frageDurchSektoraktVerbindlichGeregelt := some (amlrAkt && verpfl) }
+  let art60Zustaendig : Bool :=
+    verpfl && amlrAkt && datum ≥ umsetzungsfristArt60Amld6Datum
+  let art60KanalVerfuegbar : Ergebnis :=
+    if !verpfl || datum < inkrafttretenAmld6Datum then .nein
+    else if art60Zustaendig then
+      match nationalerArt60KanalVerfuegbar with
+      | some b => vonBool b
+      | none => .ja
+    else
+      match nationalerArt60KanalVerfuegbar with
+      | some b => vonBool b
+      | none => .nein
   { amlrAktiv := amlrAkt
   , hinweisgeberAnhangStellungAmlr := stellung
   , hinweisgeberNullSchwelleArt8Abs4 := nullSchwelle
@@ -724,10 +896,11 @@ def pruefeAmlrUndHinweisgeberKanal (datum : DatumZahl) (akteur : AkteurKategorie
         .teleologischNachErwG50NurBeiSektorKanalpflicht lageArt8 amlrPflicht
   , hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang :=
       EuLawLean.Hinweisgeber.anwendbarNachArt3 vorrangLage
-  , externerAufsichtskanalArt60Amld6Verfuegbar := verpfl }
+  , aufsichtsZustaendigkeitArt60Amld6 := art60Zustaendig
+  , externerAufsichtskanalArt60Amld6Verfuegbar := art60KanalVerfuegbar }
 
 /-- **Live-Cross-Act-Theorem 6 (AMLR Art. 14 Abs. 3 × Hinweisgeber-RL Teil II / Art. 8 Abs. 4
-    & Art. 60 AMLD6):**
+    & Art. 60 Abs. 2 / Art. 78–79 AMLD6):**
     1. Die AMLR ist im Hinweisgeber-Modell als Anhang **Teil II** (`unterliegtNullSchwelleArt8Abs4 = true`)
        eingestuft.
     2. **Ein-Personen-Verpflichteter** (z. B. Ein-Personen-GmbH als Steuerberater/CASP mit `0`
@@ -738,36 +911,85 @@ def pruefeAmlrUndHinweisgeberKanal (datum : DatumZahl) (akteur : AkteurKategorie
          (Kontrast!),
        - die ErwG-50-Lesart (`.nein`) und der Teil-II-Sektorvorrang nach **Art. 3 Abs. 1** (`.nein`)
          lösen den Widerspruch zugunsten von Art. 14 Abs. 3 AMLR auf,
-       - der externe Aufsichtskanal nach **Art. 60 AMLD6** bleibt uneingeschränkt offen (`true`).
+       - Zuständigkeit und externer Aufsichtskanal nach **Art. 60 Abs. 2 AMLD6** greifen ab
+         `10. 7. 2027` (`true` / `.ja`).
     3. **Kleiner Verpflichteter mit `5` Arbeitnehmern** (`< 50`, mehr als eine natürliche Person):
        Art. 14 Abs. 2 AMLR (`some true`) und Art. 8 Abs. 4 Hinweisgeber-RL (beide Lesarten `.ja`)
-       greifen gleichlaufend.
+       greifen gleichlaufend; bei säumiger nationaler Umsetzung (`some false`) bleibt die
+       Zuständigkeit `true`, die tatsächliche Kanalverfügbarkeit aber `.nein`.
     4. **Reiner Krypto-Berater (`.caspNurBeratungArt2Nr8`, `5` Arbeitnehmer):** kein AMLR-Verpflichteter
-       → weder Art. 14 AMLR (`some false`) noch Nullschwelle über AMLR (`.nein`).
-    5. **Vor Stichtag `10. 7. 2027` (`20270709`):** `amlrAktiv = false`, `amlrInternerKanalPflichtArt14 = none`. -/
+       → weder Art. 14 AMLR (`some false`) noch Nullschwelle über AMLR (`.nein`) noch Art. 60 AMLD6
+       (`false` / `.nein`).
+    5. **Vor Inkrafttreten (`8. 7. 2024`, Art. 79 AMLD6) und vor Umsetzungsfrist (`9. 7. 2027`,
+       Art. 78 Abs. 1 AMLD6):** `amlrAktiv = false`, `amlrInternerKanalPflichtArt14 = none`,
+       `aufsichtsZustaendigkeitArt60Amld6 = false` und `externerAufsichtskanalArt60Amld6Verfuegbar = .nein`! -/
 theorem amlr_vs_hinweisgeber_art14_abs3_und_art8_abs4 :
     let einPersonenGmbH :=
       pruefeAmlrUndHinweisgeberKanal 20270710 (.rechtsSteuerOderTcspBeruf true) 0 true
     let kleinesHaus5Ma :=
       pruefeAmlrUndHinweisgeberKanal 20270710 .caspMitAmlrDienst 5 false
+    let kleinesHausSaeumig :=
+      pruefeAmlrUndHinweisgeberKanal 20270710 .caspMitAmlrDienst 5 false (some false)
     let nurBeratung5Ma :=
       pruefeAmlrUndHinweisgeberKanal 20270710 .caspNurBeratungArt2Nr8 5 false
-    let vorStichtag :=
+    let vorUmsetzungsfrist :=
       pruefeAmlrUndHinweisgeberKanal 20270709 .caspMitAmlrDienst 5 false
+    let vorUmsetzungsfristVorzeitig :=
+      pruefeAmlrUndHinweisgeberKanal 20270709 .caspMitAmlrDienst 5 false (some true)
+    let vorInkrafttretenAmld6 :=
+      pruefeAmlrUndHinweisgeberKanal 20240708 .caspMitAmlrDienst 5 false
     einPersonenGmbH.hinweisgeberAnhangStellungAmlr = .teilII ∧
     einPersonenGmbH.hinweisgeberNullSchwelleArt8Abs4 = true ∧
     einPersonenGmbH.amlrInternerKanalPflichtArt14 = some false ∧
     einPersonenGmbH.hinweisgeberWortlautArt8Abs4 = .ja ∧
     einPersonenGmbH.hinweisgeberTeleologischErwg50 = .nein ∧
     einPersonenGmbH.hinweisgeberAllgemeineRegelNachArt3Abs1Vorrang = .nein ∧
-    einPersonenGmbH.externerAufsichtskanalArt60Amld6Verfuegbar = true ∧
+    einPersonenGmbH.aufsichtsZustaendigkeitArt60Amld6 = true ∧
+    einPersonenGmbH.externerAufsichtskanalArt60Amld6Verfuegbar = .ja ∧
     kleinesHaus5Ma.amlrInternerKanalPflichtArt14 = some true ∧
     kleinesHaus5Ma.hinweisgeberWortlautArt8Abs4 = .ja ∧
     kleinesHaus5Ma.hinweisgeberTeleologischErwg50 = .ja ∧
+    kleinesHaus5Ma.aufsichtsZustaendigkeitArt60Amld6 = true ∧
+    kleinesHaus5Ma.externerAufsichtskanalArt60Amld6Verfuegbar = .ja ∧
+    kleinesHausSaeumig.aufsichtsZustaendigkeitArt60Amld6 = true ∧
+    kleinesHausSaeumig.externerAufsichtskanalArt60Amld6Verfuegbar = .nein ∧
     nurBeratung5Ma.amlrInternerKanalPflichtArt14 = some false ∧
     nurBeratung5Ma.hinweisgeberWortlautArt8Abs4 = .nein ∧
-    vorStichtag.amlrAktiv = false ∧
-    vorStichtag.amlrInternerKanalPflichtArt14 = none := by
+    nurBeratung5Ma.aufsichtsZustaendigkeitArt60Amld6 = false ∧
+    nurBeratung5Ma.externerAufsichtskanalArt60Amld6Verfuegbar = .nein ∧
+    vorUmsetzungsfrist.amlrAktiv = false ∧
+    vorUmsetzungsfrist.amlrInternerKanalPflichtArt14 = none ∧
+    vorUmsetzungsfrist.aufsichtsZustaendigkeitArt60Amld6 = false ∧
+    vorUmsetzungsfrist.externerAufsichtskanalArt60Amld6Verfuegbar = .nein ∧
+    vorUmsetzungsfristVorzeitig.aufsichtsZustaendigkeitArt60Amld6 = false ∧
+    vorUmsetzungsfristVorzeitig.externerAufsichtskanalArt60Amld6Verfuegbar = .ja ∧
+    vorInkrafttretenAmld6.amlrAktiv = false ∧
+    vorInkrafttretenAmld6.aufsichtsZustaendigkeitArt60Amld6 = false ∧
+    vorInkrafttretenAmld6.externerAufsichtskanalArt60Amld6Verfuegbar = .nein := by
   decide
+
+/-- **Universalsatz (Art. 60 Abs. 2 i. V. m. Art. 78–79 AMLD6 zeitlich gegatet):**
+    1. Vor Inkrafttreten der AMLD6 (`d < 20240709`) besteht für keinen Akteur eine
+       Art.-60-Aufsichtszuständigkeit oder -Kanalverfügbarkeit (selbst bei gesetztem
+       `nationalerArt60KanalVerfuegbar`).
+    2. Vor Ablauf der Umsetzungsfrist (`d < 20270710`) besteht ohne ausdrückliche nationale
+       Vorabverfügbarkeit (`none`) weder Art.-60-Zuständigkeit (`false`) noch -Verfügbarkeit
+       (`.nein`). -/
+theorem amld6_art60_vor_inkrafttreten_und_umsetzungsfrist (d : DatumZahl)
+    (akteur : AkteurKategorieArt3) (ma : Nat) (einePerson : Bool) :
+    (d < inkrafttretenAmld6Datum → ∀ nat : Option Bool,
+      (pruefeAmlrUndHinweisgeberKanal d akteur ma einePerson nat).aufsichtsZustaendigkeitArt60Amld6 = false ∧
+      (pruefeAmlrUndHinweisgeberKanal d akteur ma einePerson nat).externerAufsichtskanalArt60Amld6Verfuegbar = .nein) ∧
+    (d < umsetzungsfristArt60Amld6Datum →
+      (pruefeAmlrUndHinweisgeberKanal d akteur ma einePerson none).aufsichtsZustaendigkeitArt60Amld6 = false ∧
+      (pruefeAmlrUndHinweisgeberKanal d akteur ma einePerson none).externerAufsichtskanalArt60Amld6Verfuegbar = .nein) := by
+  constructor
+  · intro hlt nat
+    have hnotge : ¬ (umsetzungsfristArt60Amld6Datum ≤ d) :=
+      Nat.not_le.mpr (Nat.lt_trans hlt (by decide))
+    simp [pruefeAmlrUndHinweisgeberKanal, hlt, hnotge]
+  · intro hlt
+    have hnotge : ¬ (umsetzungsfristArt60Amld6Datum ≤ d) := Nat.not_le.mpr hlt
+    simp [pruefeAmlrUndHinweisgeberKanal, hnotge]
 
 end EuLawLean.AMLR
