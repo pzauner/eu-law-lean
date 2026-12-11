@@ -6,6 +6,7 @@ import EuLawLean.CRMA.RisikoUeberwachungKreislaufUndMagnete
 import EuLawLean.Batterien.SorgfaltspflichtenUndAltbatterien
 import EuLawLean.EUDR.GeltungVerbotUndSorgfaltspflicht
 import EuLawLean.Hinweisgeber.GeltungUndAnwendungsbereich
+import EuLawLean.Hinweisgeber.MeldekanaeleUndFristen
 import EuLawLean.Hinweisgeber.SchutzUndCrossActBruecken
 import EuLawLean.DSGVO.Betroffenenrechte
 import EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken
@@ -34,18 +35,21 @@ Rechtsakte und Fassungen:
      die CSRD-Wertschöpfungsketten-Obergrenze (`≤ 1 000` Beschäftigte) gemäß Art. 19a Abs. 3
      UAbs. 5 Buchst. a ausdrücklich **nicht** gegen unionsrechtliche Sorgfaltspflichten-Ersuchen!
   3. **CSRD × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`, `02019L1937-20241230`):**
-     Live-Prüfung der strukturellen Schutzasymmetrie zwischen **kapitalmarktorientierten PIEs /
-     Abschlussprüfern** (Transparenz-RL `2004/109/EG` in Anhang Teil I.B Ziff. xii, Abschlussprüfer-VO
-     `537/2014` in Teil I.B Ziff. vii, Abschlussprüfer-RL `2006/43/EG` in Teil II.A.1 Ziff. iii →
-     unmittelbare unionsrechtliche Erfassung samt 0-Beschäftigten-Schwelle nach Art. 8 Abs. 4) und
-     **nicht-kapitalmarktorientierten großen CSRD-Unternehmen** (RL 2013/34/EU fehlt im Anhang der
-     RL (EU) 2019/1937 → ohne nationale Ausdehnung nach Art. 2 Abs. 2 kein direkter Schutz über
-     RL 2013/34/EU allein), unter strenger Wahrung des Ex-ante-Primärschutzes (Art. 6 Abs. 1
-     Buchst. a + ErwG 32) und der Rollentrennung (Art. 4 Abs. 1–3 vs. Art. 4 Abs. 4).
+     Live-Prüfung mit strikter Dreiteilung (`SR-4`):
+     (a) objektive sachliche Erfassung des **konkret gemeldeten Verstoßes** nach Art. 2 Abs. 1–2
+         (z. B. Emittentenverstoß gegen Art. 4 Abs. 5 Transparenz-RL 2004/109/EG in Anhang Teil I.B
+         Ziff. xii oder Abschlussprüfungsverstoß nach RL 2006/43/EG / VO 537/2014 vs. reiner
+         Bilanz-RL-2013/34/EU-Verstoß — ohne pauschale Gleichsetzung mit bloßem PIE-Status!),
+     (b) Pflicht des Rechtsträgers zur Einrichtung interner Meldekanäle nach Art. 8 Abs. 3–4
+         (einschließlich 0-Arbeitnehmer-Schwelle für Anhang-Teil-I.B/II-Rechtsträger), und
+     (c) eigenständiger **Ex-ante-Hinweisgeberschutz** nach Art. 4 i. V. m. Art. 6 Abs. 1 Buchst. a
+         und ErwG 32 (begründeter Irrtum über den Anwendungsbereich bleibt geschützt — niemals mit
+         der objektiven Ex-post-Verstoßerfassung über `∧` verknüpft!).
   4. **CSRD × DSGVO (`EuLawLean.DSGVO.*`, `02016R0679-20160504`):**
-     Live-Aufruf von `DSGVO.art17LoeschungAnspruch` im Spannungsfeld zwischen gesetzlicher
-     CSRD-Offenlegungs- und Aufbewahrungspflicht (Art. 6 Abs. 1 Buchst. c, Art. 17 Abs. 3 Buchst. b)
-     und dem **eigenständigen** Zweckwegfall-Tatbestand nach Art. 17 Abs. 1 Buchst. a
+     Live-Aufruf von `DSGVO.art17LoeschungAnspruch` für die **CSRD-spezifische Ausnahme des
+     Art. 17 Abs. 3 Buchst. b DSGVO** (gesetzliche CSRD-Offenlegungs- und Aufbewahrungspflicht
+     nach Art. 6 Abs. 1 Buchst. c, Art. 17 Abs. 3 Buchst. b) im Zusammenspiel mit dem
+     **eigenständigen** Zweckwegfall-Tatbestand nach Art. 17 Abs. 1 Buchst. a
      (`datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a : Option Bool := none`, niemals als
      Negation der CSRD-Pflicht abgeleitet!).
   5. **CSRD × Geschäftsgeheimnis-RL (`EuLawLean.Geschaeftsgeheimnisse.*`, `32016L0943`):**
@@ -95,6 +99,13 @@ def zitat_omnibusI_erwg47_csddd_art22 : Zitat :=
   müssen aufgehoben werden, um die Verpflichtungen zu straffen und eine gezieltere und effizientere \
   Umsetzung der genannten Richtlinie zu unterstützen."
 
+def zitat_csddd_art16_2_erklaerungsausnahme : Zitat :=
+  zitat "02024L1760-20260318" "CSDDD Art. 16 Abs. 2"
+  "Absatz 1 des vorliegenden Artikels gilt nicht für Unternehmen, die den Anforderungen an die \
+  Nachhaltigkeitsberichterstattung gemäß den Artikeln 19a, 29a oder 40a der Richtlinie 2013/34/EU \
+  unterliegen, einschließlich Unternehmen, die gemäß Artikel 19a Absatz 9 oder Artikel 29a Absatz 8 \
+  der genannten Richtlinie ausgenommen sind."
+
 def zitat_rl2016_943_art1_2_b : Zitat :=
   zitat "32016L0943" "Art. 1 Abs. 2 Buchst. b"
   "die Anwendung von Vorschriften der Union oder der Mitgliedstaaten, nach denen die Inhaber von \
@@ -125,7 +136,7 @@ structure CsrdCsdddFall where
   csdddHoldingFall : CSDDD.HoldingBefreiungFallArt2Abs3
 deriving DecidableEq, Repr
 
-/-- Ergebnis des Live-Abgleichs zwischen CSRD und CSDDD (Schwellen, Klimaplan, Holding). -/
+/-- Ergebnis des Live-Abgleichs zwischen CSRD und CSDDD (Schwellen, Klimaplan, Holding & Art. 16 Abs. 2). -/
 structure CsrdCsdddAbgleich where
   csrdEinzelPflicht : Ergebnis
   csrdKonzernPflicht : Ergebnis
@@ -139,32 +150,62 @@ structure CsrdCsdddAbgleich where
   /-- Befreiung einer Beteiligungsgesellschaft nach Art. 29a Abs. 7a CSRD (ohne EU-Tochterbenennung,
       ohne Behördengenehmigung und ohne gemeinsame Konzernhaftung!). -/
   csrdHoldingBefreiungArt29aAbs7a : Ergebnis
-  /-- Holding-Befreiung nach Art. 2 Abs. 3 CSDDD (live aus `CSDDD`: erfordert EU-Tochterbenennung +
-      Behördengenehmigung!). -/
+  /-- Holding-Befreiung nach Art. 2 Abs. 3 CSDDD (live aus `CSDDD`: setzt über `SR-8` zwingend
+      eine oberste Muttergesellschaft **im CSDDD-Anwendungsbereich** sowie EU-Tochterbenennung +
+      Behördengenehmigung voraus!). -/
   csdddHoldingBefreiungArt2Abs3 : Ergebnis
-  /-- Zwingend fortbestehende gemeinsame Haftung der befreiten Holding nach Art. 2 Abs. 3 UAbs. 3 CSDDD. -/
+  /-- Zwingend fortbestehende gemeinsame Haftung der befreiten Holding nach Art. 2 Abs. 3 UAbs. 3 CSDDD
+      (bei fehlender CSDDD-Geltung stets `.nein`!). -/
   csdddHoldingGemeinsameHaftung : Ergebnis
+  /-- Schnittstelle **Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD**: Greift im Wortlaut des
+      Art. 16 Abs. 2 CSDDD die Ausnahme von der eigenen jährlichen CSDDD-Erklärung (Art. 16 Abs. 1)?
+      Art. 16 Abs. 2 CSDDD nennt ausdrücklich nur Unternehmen, die Art. 19a, 29a oder 40a
+      unterliegen oder nach Art. 19a Abs. 9 / Art. 29a Abs. 8 (Tochterbefreiung) ausgenommen sind —
+      das neue Holding-Wahlrecht des **Art. 29a Abs. 7a** bleibt unerwähnt! -/
+  csdddArt16Abs2AusnahmeWortlautGedeckt : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Brücke 1 (Live-Aufruf `EuLawLean.CSDDD.*`):**
-    Vergleicht Geltungsbereich, Übergangsplan-Regime und Holding-Befreiung zwischen CSRD und CSDDD
-    unter realen Funktionsaufrufen beider Pakete. -/
-def brueckeCsrdCsddd (fall : CsrdCsdddFall) : CsrdCsdddAbgleich :=
+/-- **Schnittstelle Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD:** Prüft den Wortlaut der
+    Befreiung von der jährlichen CSDDD-Erklärung (Art. 16 Abs. 1 CSDDD). Erfasst im Wortlaut
+    Unternehmen, die Art. 19a, 29a oder 40a RL 2013/34/EU unterliegen oder nach Art. 19a Abs. 9
+    bzw. Art. 29a Abs. 8 befreit sind — erwähnt aber das Holding-Wahlrecht des Art. 29a Abs. 7a nicht! -/
+def csdddArt16Abs2WortlautAusnahme (unterliegtArt19aOder29aOder40a : Ergebnis)
+    (befreitNachArt19aAbs9Oder29aAbs8 : Option Bool := some false) : Ergebnis :=
+  ergebnisOder unterliegtArt19aOder29aOder40a
+    (optionBoolZuErgebnis befreitNachArt19aAbs9Oder29aAbs8)
+
+/-- **Brücke 1 (Live-Aufruf `EuLawLean.CSDDD.*`, `SR-8`):**
+    Vergleicht Geltungsbereich, Übergangsplan-Regime, Holding-Befreiung und die
+    Art.-16-Abs.-2-CSDDD-Schnittstelle zwischen CSRD und CSDDD unter realen Funktionsaufrufen
+    beider Pakete. Propagiert die berechnete CSDDD-Geltung (`csdddGelt`) sowie den
+    Oberste-Mutter-Status zwingend in `CSDDD.holdingBefreiungWirksamArt2Abs3` und
+    `CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3` (bei `csdddGelt = .nein` stets `.nein`!). -/
+def brueckeCsrdCsddd (fall : CsrdCsdddFall)
+    (befreitNachArt19aAbs9Oder29aAbs8 : Option Bool := some false) : CsrdCsdddAbgleich :=
   let csrdEinzel := art19aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdLesartBezugsjahr fall.csrdEinzelFall
-  let csrdKonzern := art29aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdKonzernFall
+  let csrdKonzern := art29aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdKonzernFall fall.csrdLesartBezugsjahr
   let csdddGelt := CSDDD.faelltInGeltungsbereichArt2 fall.csdddFassung fall.csdddGeltungFall
   let csdddKlima := CSDDD.klimaplanPflichtArt22 fall.csdddFassung csdddGelt
   let csrdHold := holdingBefreiungGreiftArt29aAbs7a fall.csrdFassung fall.csrdKonzernFall
-  let csdddHold := CSDDD.holdingBefreiungWirksamArt2Abs3 fall.csdddHoldingFall
-  let csdddHaft := CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3 fall.csdddHoldingFall
+  let istObersteMutterImCsdddBereich :=
+    ergebnisUnd csdddGelt
+      (ergebnisUnd (vonBool fall.csdddGeltungFall.vorJahr.istObersteMuttergesellschaft)
+        fall.csdddHoldingFall.istObersteMutterImAnwendungsbereich)
+  let effektiverCsdddHoldingFall : CSDDD.HoldingBefreiungFallArt2Abs3 :=
+    { fall.csdddHoldingFall with istObersteMutterImAnwendungsbereich := istObersteMutterImCsdddBereich }
+  let csdddHold := CSDDD.holdingBefreiungWirksamArt2Abs3 effektiverCsdddHoldingFall
+  let csdddHaft := CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3 effektiverCsdddHoldingFall
+  let csrdPflichtAktiv := ergebnisOder csrdEinzel csrdKonzern
+  let art16Ausnahme := csdddArt16Abs2WortlautAusnahme csrdPflichtAktiv befreitNachArt19aAbs9Oder29aAbs8
   { csrdEinzelPflicht := csrdEinzel
     csrdKonzernPflicht := csrdKonzern
     csdddGeltung := csdddGelt
-    csrdUebergangsplanOffenlegungArt19a := ergebnisOder csrdEinzel csrdKonzern
+    csrdUebergangsplanOffenlegungArt19a := csrdPflichtAktiv
     csdddKlimaplanUmsetzungArt22 := csdddKlima
     csrdHoldingBefreiungArt29aAbs7a := csrdHold
     csdddHoldingBefreiungArt2Abs3 := csdddHold
-    csdddHoldingGemeinsameHaftung := csdddHaft }
+    csdddHoldingGemeinsameHaftung := csdddHaft
+    csdddArt16Abs2AusnahmeWortlautGedeckt := art16Ausnahme }
 
 /-! ## Brücke 2: CSRD × Sektorale Sorgfaltspflichten-Akte (`CRMA` × `Batterien` × `EUDR`) -/
 
@@ -179,8 +220,9 @@ structure SektorSorgfaltCsrdFall where
   wertschoepfungsketteAlsZulieferer : WertschoepfungskettenFall
 deriving DecidableEq, Repr
 
-/-- Ergebnis des sektoralen Cross-Act-Abgleichs. -/
+/-- Ergebnis des sektoralen Cross-Act-Abgleichs (`SR-12`: weist die verwendete Bezugsjahr-Lesart aus). -/
 structure SektorSorgfaltCsrdAbgleich where
+  verwendeteBezugsjahrLesart : LesartBezugsjahrOmnibusI
   csrdOmnibusIPflicht : Ergebnis
   crmaArt24Pflicht : Ergebnis
   batterienArt48Pflicht : Ergebnis
@@ -192,13 +234,15 @@ structure SektorSorgfaltCsrdAbgleich where
   schutzGegenSorgfaltspflichtErsuchen : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Brücke 2 (Live-Aufrufe `EuLawLean.CRMA.*`, `EuLawLean.Batterien.*`, `EuLawLean.EUDR.*`):**
+/-- **Brücke 2 (Live-Aufrufe `EuLawLean.CRMA.*`, `EuLawLean.Batterien.*`, `EuLawLean.EUDR.*`, `SR-12`):**
     Zeigt im Kernel, dass Omnibus-I-Entlastungen in der CSRD sektorale Lieferkettenpflichten
-    (CRMA `> 500` / `> 150 Mio.`, Batterien `≥ 40 Mio.`, EUDR `0 t`) unberührt lassen und dass die
-    CSRD-Wertschöpfungsketten-Obergrenze gemäß Art. 19a Abs. 3 UAbs. 5 Buchst. a nicht gegen
-    unionsrechtliche Sorgfaltspflichten-Ersuchen sperrt. -/
-def brueckeSektorSorgfaltCsrd (fall : SektorSorgfaltCsrdFall) : SektorSorgfaltCsrdAbgleich :=
-  let csrd := art19aBerichtspflichtigDemGrundeNach .omnibusI2026 .laufendesGeschaeftsjahrEnFr fall.csrdEinzelFall
+    (CRMA `> 500` / `> 150 Mio.`, Batterien `≥ 40 Mio.`, EUDR `0 t` — vorbehaltlich Tätigkeit,
+    Produkt und Zeitpunkt) unberührt lassen und dass die CSRD-Wertschöpfungsketten-Obergrenze gemäß
+    Art. 19a Abs. 3 UAbs. 5 Buchst. a nicht gegen unionsrechtliche Sorgfaltspflichten-Ersuchen sperrt.
+    **`lesart` ist expliziter Parameter** (keine fest verdrahtete EN/FR-Vorgabe!). -/
+def brueckeSektorSorgfaltCsrd (lesart : LesartBezugsjahrOmnibusI)
+    (fall : SektorSorgfaltCsrdFall) : SektorSorgfaltCsrdAbgleich :=
+  let csrd := art19aBerichtspflichtigDemGrundeNach .omnibusI2026 lesart fall.csrdEinzelFall
   let crma := CRMA.risikobewertungPflichtigArt24 fall.crmaFall
   let batt := Batterien.sorgfaltspflichtAktivArt48 fall.batterienFall
   let eudr := EUDR.inverkehrbringenZulaessigArt3 fall.eudrFall
@@ -208,7 +252,8 @@ def brueckeSektorSorgfaltCsrd (fall : SektorSorgfaltCsrdFall) : SektorSorgfaltCs
   let schutzSorgfalt :=
     verweigerungsrechtWertschoepfungsketteArt19aAbs3 .omnibusI2026
       { fall.wertschoepfungsketteAlsZulieferer with zweck := .unionsrechtlicheSorgfaltspflicht }
-  { csrdOmnibusIPflicht := csrd
+  { verwendeteBezugsjahrLesart := lesart
+    csrdOmnibusIPflicht := csrd
     crmaArt24Pflicht := crma
     batterienArt48Pflicht := batt
     eudrArt3Zulaessig := eudr
@@ -217,28 +262,41 @@ def brueckeSektorSorgfaltCsrd (fall : SektorSorgfaltCsrdFall) : SektorSorgfaltCs
 
 /-! ## Brücke 3: CSRD × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) -/
 
-/-- Sachliche Anknüpfung eines gemeldeten CSRD-Nachhaltigkeitsberichtsverstoßes im Rahmen der
-    Hinweisgeber-RL (EU) 2019/1937 (Art. 2 Abs. 1–2 i. V. m. Anhang Teil I.B und Teil II.A.1). -/
-inductive CsrdHinweisgeberAnknuepfung where
-  /-- Kapitalmarktorientiertes PIE (Transparenz-RL 2004/109/EG in Anhang Teil I.B Ziff. xii;
-      Abschlussprüfer-VO 537/2014 in Teil I.B Ziff. vii) oder Abschlussprüfer-RL 2006/43/EG
-      (Anhang Teil II.A.1 Ziff. iii) → unmittelbar unionsrechtlich erfasst + 0-Schwelle (Art. 8 Abs. 4). -/
-  | pieKapitalmarktOderAbschlusspruefungAnhangIBOderII
-  /-- Nicht-PIE-CSRD-Unternehmen (rein unter RL 2013/34/EU Art. 19a/29a ohne gleichzeitigen
-      Verstoß gegen einen sonstigen Anhang-I-Rechtsakt, z. B. Umweltrecht): RL 2013/34/EU steht
-      **nicht** im Anhang der RL (EU) 2019/1937 → hängt von nationaler Ausdehnung nach Art. 2 Abs. 2 ab! -/
-  | nichtPieReinBilanzRL2013_34
-  /-- Zugleich Verstoß gegen einen materiellen Umweltrechtsakt in Anhang Teil I.E RL (EU) 2019/1937. -/
+/-- Konkreter Gegenstand des gemeldeten Verstoßes im CSRD-Kontext zur objektiven Prüfung des
+    sachlichen Anwendungsbereichs nach Art. 2 Abs. 1–2 i. V. m. Anhang RL (EU) 2019/1937 (`SR-4`).
+    **Wichtig:** Ein bloßer PIE-Status des Unternehmens begründet keine pauschale sachliche
+    Erfassung; erforderlich ist ein konkreter Verstoß gegen einen im Anhang gelisteten Rechtsakt
+    (z. B. Art. 4 Abs. 5 Transparenz-RL 2004/109/EG oder Abschlussprüfer-RL/VO). -/
+inductive GemeldeterVerstossCSRD where
+  /-- Konkreter Verstoß gegen Emittenten-Pflichten nach Art. 4 Abs. 5 Transparenz-RL 2004/109/EG
+      (Anhang Teil I.B Ziff. xii RL (EU) 2019/1937). -/
+  | emittentenVerstossTransparenzRLArt4Abs5
+  /-- Konkreter Verstoß gegen Bestätigungs- oder Prüfungspflichten nach Abschlussprüfer-RL 2006/43/EG
+      (Anhang Teil II.A.1 Ziff. iii) oder Abschlussprüfer-VO (EU) Nr. 537/2014 (Anhang Teil I.B Ziff. vii). -/
+  | abschlusspruefungVerstossRL2006_43OderVO537_2014
+  /-- Reiner Verstoß gegen Art. 19a / 29a RL 2013/34/EU (Bilanzrichtlinie) ohne gleichzeitigen
+      Verstoß gegen einen Anhang-Rechtsakt: RL 2013/34/EU steht **nicht** im Anhang der
+      RL (EU) 2019/1937 → objektiv nur bei nationaler Ausdehnung nach Art. 2 Abs. 2 erfasst! -/
+  | reinerBilanzRL2013_34Verstoss
+  /-- Zugleich konkreter Verstoß gegen einen materiellen Umweltrechtsakt in Anhang Teil I.E
+      RL (EU) 2019/1937. -/
   | begleitenderUmweltrechtsVerstossAnhangIE
 deriving DecidableEq, Repr
 
-/-- Sachverhalt für die Live-Brücke CSRD × Hinweisgeber-RL (EU) 2019/1937. -/
+/-- Sachverhalt für die Live-Brücke CSRD × Hinweisgeber-RL (EU) 2019/1937 (`SR-4`) mit strikter
+    Trennung von (a) konkretem gemeldetem Verstoß, (b) Kanalpflicht des Rechtsträgers nach Art. 8
+    und (c) Ex-ante-Schutzlage des Hinweisgebers nach Art. 4 & Art. 6 Abs. 1. -/
 structure HinweisgeberCsrdFall where
-  anknuepfung : CsrdHinweisgeberAnknuepfung
+  /-- (a) Konkreter gemeldeter Verstoß (objektive Prüfung Art. 2 Abs. 1–2). -/
+  gemeldeterVerstoss : GemeldeterVerstossCSRD
   /-- Hat der Mitgliedstaat die Hinweisgeber-RL nach Art. 2 Abs. 2 auf Verstöße gegen nationale
       Umsetzungsvorschriften zur RL 2013/34/EU ausgedehnt (`none` → ehrlich `.offen`)? -/
   nationaleAusdehnungArt2Abs2AufBilanzRL : Option Bool := none
-  /-- Personenkategorie nach Art. 4 Abs. 1–4 (strikte Rollentrennung zwischen Primär-Hinweisgeber
+  /-- (b) Eigenständige Sachverhaltslage des verpflichteten Rechtsträgers für die Pflicht zur
+      Einrichtung interner Meldekanäle nach Art. 8 Abs. 3–4 RL (EU) 2019/1937 (einschließlich
+      0-Arbeitnehmer-Schwelle für Anhang-Teil-I.B/II-Rechtsträger). -/
+  kanalLageArt8 : Hinweisgeber.InternerKanalLageArt8
+  /-- (c) Personenkategorie nach Art. 4 Abs. 1–4 (strikte Rollentrennung zwischen Primär-Hinweisgeber
       Art. 4 Abs. 1–3 und mittelbar geschütztem Mittler / Gewerkschaftsvertreter / verbundener
       juristischer Person nach Art. 4 Abs. 4!). -/
   personKat : Hinweisgeber.PersonenKategorieArt4
@@ -251,56 +309,81 @@ structure HinweisgeberCsrdFall where
   nationaleAnonymePflicht : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Ergebnis der Live-Brücke CSRD × Hinweisgeber-RL. -/
+/-- Ergebnis der Live-Brücke CSRD × Hinweisgeber-RL (`SR-4`) mit drei getrennten Prüfungssäulen:
+    1. `objektiverVerstossErfasstArt2`: objektiver sachlicher Anwendungsbereich des konkreten Verstoßes.
+    2. `nullSchwelleArt8Abs4FuerRechtstraeger` & `pflichtInternerKanalRechtstraegerArt8`:
+       Einrichtungspflicht des Rechtsträgers nach Art. 8 Abs. 3–4.
+    3. `persoenlichErfasstArt4`, `exAnteSchutzArt6Abs1` & `hinweisgeberSchutzExAnteArt4UndArt6`:
+       individueller Schutzanspruch nach Art. 4 i. V. m. Art. 6 Abs. 1 Buchst. a (ErwG 32) —
+       **nicht** durch Ex-post-Verknüpfung mit `objektiverVerstossErfasstArt2` ausgehebelt! -/
 structure HinweisgeberCsrdAbgleich where
-  sachlichErfasstUnionsrechtlichOderNational : Ergebnis
-  nullSchwelleArt8Abs4 : Bool
+  /-- (a) Objektive Erfassung des konkret gemeldeten Verstoßes nach Art. 2 Abs. 1–2. -/
+  objektiverVerstossErfasstArt2 : Ergebnis
+  /-- (b) Unterliegt der Rechtsträger der 0-Arbeitnehmer-Schwelle des Art. 8 Abs. 4 (Anhang I.B / II)? -/
+  nullSchwelleArt8Abs4FuerRechtstraeger : Bool
+  /-- (b) Pflicht des Rechtsträgers zur Einrichtung eines internen Meldekanals nach Art. 8 (live!). -/
+  pflichtInternerKanalRechtstraegerArt8 : Ergebnis
+  /-- (c) Rollentrennung Art. 4 Abs. 1–3 vs. Art. 4 Abs. 4. -/
   istPrimaererHinweisgeberArt4Abs1Bis3 : Bool
   istMittelbarGeschuetztArt4Abs4 : Bool
   persoenlichErfasstArt4 : Ergebnis
+  /-- (c) Ex-ante-Schutzvoraussetzungen nach Art. 6 Abs. 1 (live aus `Hinweisgeber`!). -/
   exAnteSchutzArt6Abs1 : Ergebnis
-  gesamtschutzHinweisgeber : Ergebnis
+  /-- (c) Individueller Hinweisgeberschutz (persönlicher Bereich Art. 4 ∧ Ex-ante-Schutz Art. 6 Abs. 1):
+      bleibt auch bei begründetem Irrtum über die objektive Erfassung eines reinen Bilanz-RL-Verstoßes
+      gewahrt (Art. 6 Abs. 1 Buchst. a + ErwG 32)! -/
+  hinweisgeberSchutzExAnteArt4UndArt6 : Ergebnis
   anonymeMeldungPflichtArt6Abs2 : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Brücke 3 (Live-Aufrufe `EuLawLean.Hinweisgeber.*`):**
-    Trennt exakt zwischen kapitalmarktorientierten PIEs/Abschlussprüfern (Anhang Teil I.B / II) und
-    reinen Nicht-PIE-CSRD-Unternehmen (Art. 2 Abs. 2), bewahrt den Ex-ante-Primärschutz nach
-    Art. 6 Abs. 1 Buchst. a + ErwG 32 und trennt primäre Hinweisgeber (Art. 4 Abs. 1–3) von
-    mittelbar geschützten Personen (Art. 4 Abs. 4). -/
+/-- **Brücke 3 (Live-Aufrufe `EuLawLean.Hinweisgeber.*`, `SR-4`):**
+    Führt (a) die objektive sachliche Erfassung des konkreten gemeldeten Verstoßes (`Art. 2`),
+    (b) die interne Kanalpflicht des Rechtsträgers (`Art. 8`) und (c) den persönlichen
+    Ex-ante-Schutz des Hinweisgebers (`Art. 4` & `Art. 6 Abs. 1 Buchst. a` + ErwG 32) als
+    **drei eigenständige Prüfungen**. -/
 def brueckeHinweisgeberCsrd (fall : HinweisgeberCsrdFall) : HinweisgeberCsrdAbgleich :=
-  let (sachBereich, nullSchwelle) :=
-    match fall.anknuepfung with
-    | .pieKapitalmarktOderAbschlusspruefungAnhangIBOderII =>
-      (Hinweisgeber.SachbereichArt2.anhangRechtsakt .finanzdienstleistungenUndGeldwaesche, true)
+  let sachBereich :=
+    match fall.gemeldeterVerstoss with
+    | .emittentenVerstossTransparenzRLArt4Abs5 =>
+      Hinweisgeber.SachbereichArt2.anhangRechtsakt .finanzdienstleistungenUndGeldwaesche
+    | .abschlusspruefungVerstossRL2006_43OderVO537_2014 =>
+      Hinweisgeber.SachbereichArt2.anhangRechtsakt .finanzdienstleistungenUndGeldwaesche
     | .begleitenderUmweltrechtsVerstossAnhangIE =>
-      (Hinweisgeber.SachbereichArt2.anhangRechtsakt .umweltschutz, false)
-    | .nichtPieReinBilanzRL2013_34 =>
-      (Hinweisgeber.SachbereichArt2.nichtInArt2Abs1, false)
-  let sachlich :=
+      Hinweisgeber.SachbereichArt2.anhangRechtsakt .umweltschutz
+    | .reinerBilanzRL2013_34Verstoss =>
+      Hinweisgeber.SachbereichArt2.nichtInArt2Abs1
+  let objektivSachlich :=
     Hinweisgeber.sachlichErfasstArt2 sachBereich fall.nationaleAusdehnungArt2Abs2AufBilanzRL
+  let nullSchwelle := fall.kanalLageArt8.faelltUnterAnhangTeilIBOderTeilII
+  let kanalPflicht := Hinweisgeber.pflichtInternerKanalArt8 fall.kanalLageArt8
   let primaer := Hinweisgeber.istPrimaererHinweisgeberArt4 fall.personKat
   let mittelbar := Hinweisgeber.istMittelbarGeschuetztArt4Abs4 fall.personKat
   let pers := Hinweisgeber.persoenlichErfasstArt4 fall.personKat fall.imBeruflichenKontext
   let schutz6 := Hinweisgeber.schutzAnspruchArt6Abs1 fall.schutzLageArt6
-  let gesamt := ergebnisUnd sachlich (ergebnisUnd pers schutz6)
+  let schutzExAnte := ergebnisUnd pers schutz6
   let anonym := Hinweisgeber.pflichtAnonymeMeldungBearbeitenArt6Abs2 false fall.nationaleAnonymePflicht
-  { sachlichErfasstUnionsrechtlichOderNational := sachlich
-    nullSchwelleArt8Abs4 := nullSchwelle
+  { objektiverVerstossErfasstArt2 := objektivSachlich
+    nullSchwelleArt8Abs4FuerRechtstraeger := nullSchwelle
+    pflichtInternerKanalRechtstraegerArt8 := kanalPflicht
     istPrimaererHinweisgeberArt4Abs1Bis3 := primaer
     istMittelbarGeschuetztArt4Abs4 := mittelbar
     persoenlichErfasstArt4 := pers
     exAnteSchutzArt6Abs1 := schutz6
-    gesamtschutzHinweisgeber := gesamt
+    hinweisgeberSchutzExAnteArt4UndArt6 := schutzExAnte
     anonymeMeldungPflichtArt6Abs2 := anonym }
 
 /-! ## Brücke 4: CSRD × DSGVO (`EuLawLean.DSGVO.*`) -/
 
-/-- Sachverhalt für die Live-Brücke CSRD × DSGVO (Art. 6 Abs. 1 Buchst. c, Art. 17 Abs. 1 Buchst. a
-    und Art. 17 Abs. 3 Buchst. b DSGVO).
-    **Wichtig:** `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a` ist ein eigenständiger
-    tatsächlicher Eingabeparameter (`Option Bool := none`) und wird niemals stillschweigend als
-    Negation der CSRD-Pflicht abgeleitet! -/
+/-- Sachverhalt für die Live-Brücke CSRD × DSGVO (**CSRD-spezifische Ausnahme nach
+    Art. 17 Abs. 3 Buchst. b DSGVO** i. V. m. Art. 6 Abs. 1 Buchst. c und Art. 17 Abs. 1 Buchst. a
+    DSGVO, `SR-12`).
+    * **Reichweite:** Modelliert wird ausschließlich die auf eine aktive CSRD-Pflicht gestützte
+      Löschungsausnahme des Art. 17 Abs. 3 Buchst. b DSGVO (nicht weitere Ausnahmen des Art. 17
+      Abs. 3 wie Rechtsansprüche nach Buchst. e oder allgemeine handels- oder steuerrechtliche
+      Aufbewahrungspflichten außerhalb der CSRD).
+    * **Eigenständigkeit:** `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a` ist ein
+      eigenständiger tatsächlicher Eingabeparameter (`Option Bool := none`) und wird niemals
+      stillschweigend als Negation der CSRD-Pflicht abgeleitet! -/
 structure DsgvoCsrdFall where
   /-- Besteht eine aktive CSRD-Offenlegungs-, Prüfungs- oder Aufbewahrungspflicht (Art. 19a, 29a,
       30, 33a, 34 RL 2013/34/EU)? -/
@@ -317,20 +400,24 @@ structure DsgvoCsrdFall where
   privatsphaereAuslassungArt19aAbs3dAktiv : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Ergebnis der Live-Brücke CSRD × DSGVO. -/
+/-- Ergebnis der Live-Brücke CSRD × DSGVO (für die CSRD-spezifische Art.-17-Abs.-3-Buchst.-b-Ausnahme). -/
 structure DsgvoCsrdAbgleich where
   /-- Rechtsgrundlage Art. 6 Abs. 1 Buchst. c DSGVO durch CSRD-Pflicht gedeckt? -/
   rechtsgrundlageArt6Abs1cGedeckt : Ergebnis
-  /-- Sperrt Art. 17 Abs. 3 Buchst. b DSGVO den Löschungsanspruch (soweit CSRD-Pflicht Verarbeitung
-      erfordert und keine Privatsphäre-Auslassung nach Art. 19a Abs. 3 Buchst. d greift)? -/
+  /-- Sperrt die **CSRD-spezifische** Ausnahme des Art. 17 Abs. 3 Buchst. b DSGVO den
+      Löschungsanspruch (soweit CSRD-Pflicht Verarbeitung erfordert und keine Privatsphäre-
+      Auslassung nach Art. 19a Abs. 3 Buchst. d greift)? -/
   loeschungsAusnahmeArt17Abs3bErforderlich : Ergebnis
-  /-- Live-Ergebnis von `DSGVO.art17LoeschungAnspruch` für Art. 17 Abs. 1 Buchst. a i. V. m. Abs. 3 Buchst. b. -/
+  /-- Live-Ergebnis von `DSGVO.art17LoeschungAnspruch` für Art. 17 Abs. 1 Buchst. a i. V. m. der
+      CSRD-spezifischen Ausnahme des Art. 17 Abs. 3 Buchst. b (vorbehaltlich sonstiger
+      Ausnahmetatbestände außerhalb der CSRD). -/
   loeschungsAnspruchArt17DSGVO : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Brücke 4 (Live-Aufruf `EuLawLean.DSGVO.art17LoeschungAnspruch`):**
-    Koppelt die CSRD-Offenlegungspflicht über Art. 6 Abs. 1 Buchst. c und Art. 17 Abs. 3 Buchst. b
-    mit der eigenständigen Art.-17-Abs.-1-Buchst.-a-Prüfung. -/
+/-- **Brücke 4 (Live-Aufruf `EuLawLean.DSGVO.art17LoeschungAnspruch`, `SR-12`):**
+    Koppelt die CSRD-Offenlegungspflicht über Art. 6 Abs. 1 Buchst. c und die **CSRD-spezifische
+    Ausnahme des Art. 17 Abs. 3 Buchst. b DSGVO** mit der eigenständigen Art.-17-Abs.-1-Buchst.-a-
+    Prüfung (andere Ausnahmetatbestände des Art. 17 Abs. 3 bleiben unberührt). -/
 def brueckeDsgvoCsrd (fall : DsgvoCsrdFall) : DsgvoCsrdAbgleich :=
   let pflichtErf :=
     ergebnisUnd fall.csrdRechtlichePflichtAktiv
@@ -422,26 +509,29 @@ def stichtagArt6Abs1AbdeBericht : DatumZahl := 20290430
 def stichtagArt6Abs1CBericht : DatumZahl := 20310430
 
 /-- Vollständige chronologische Stichtagssynopse der CSRD (von der Erstveröffentlichung `2022` über
-    Stop-the-Clock `2025` und Omnibus I `2026` bis zur Überprüfungsklausel `2031`). -/
+    historische Erstfassungs-Termine, Stop-the-Clock `2025` und Omnibus I `2026` bis zur
+    Überprüfungsklausel `2031`, `SR-11`). -/
 def stichtagSynopseCSRD : List (DatumZahl × String) :=
   [ (stichtagCsrdVeroeffentlichung, "Veröffentlichung CSRD RL (EU) 2022/2464 im ABl. L 322")
   , (stichtagCsrdInkrafttreten, "Inkrafttreten CSRD (Art. 7: 20. Tag nach Veröffentlichung)")
   , (stichtagEsrsErstpaket, "Frist ESRS-Erstpaket (Art. 29b Abs. 1 UAbs. 2 RL 2013/34/EU)")
   , (stichtagWelle1Beginn, "Welle 1: Geschäftsjahre ab 1. 1. 2024 (große PIE > 500, Art. 5 Abs. 2 Buchst. a)")
+  , (stichtagDrittlandEsrsAlt, "Ursprüngliche Frist Drittlands-ESRS (Art. 40b a. F. RL (EU) 2022/2464; durch RL (EU) 2024/1306 auf 30. 6. 2026 verschoben)")
   , (stichtagCsrdUmsetzung, "Umsetzungsfrist CSRD (Art. 5 Abs. 1)")
-  , (stichtagWelle1OptOutBeginn, "Beginn Welle-1-Opt-out-Zeitraum 2025–2026 (Art. 5 Abs. 2 UAbs. 4) & Drittlandsprüfer-Übergang (Art. 45 Abs. 5b)")
+  , (stichtagWelle2Alt, "Ursprünglicher Beginn Welle 2 (Art. 5 Abs. 2 Buchst. b a. F.) sowie Beginn Welle-1-Opt-out 2025–2026 (Art. 5 Abs. 2 UAbs. 4) & Drittlandsprüfer-Übergang (Art. 45 Abs. 5b)")
   , (stichtagStopTheClockInkrafttreten, "Inkrafttreten Stop-the-Clock-RL (EU) 2025/794 (Art. 4)")
   , (stichtagStopTheClockUmsetzung, "Umsetzungsfrist Stop-the-Clock-RL (Art. 3 Abs. 1)")
+  , (stichtagWelle3Alt, "Ursprünglicher Beginn Welle 3: börsennotierte KMU / SNCI / firmeneigene Versicherer (Art. 5 Abs. 2 Buchst. c a. F.; Stop-the-Clock → 2028, Omnibus I gestrichen)")
   , (stichtagOmnibusIInkrafttreten, "Inkrafttreten Omnibus-I-RL (EU) 2026/470 (Art. 6) & unbefristete Befugnis Art. 49 Abs. 2a")
-  , (stichtagDrittlandEsrs, "Frist Drittlands-ESRS (Art. 40b RL 2013/34/EU)")
+  , (stichtagDrittlandEsrs, "Verschobene Frist Drittlands-ESRS (Art. 40b RL 2013/34/EU i. d. F. RL (EU) 2024/1306)")
   , (stichtagFreiwilligeStandardsArt29ca, "Frist freiwillige VSME-Standards (Art. 29ca Abs. 1)")
   , (stichtagEsrsUeberarbeitungOmnibusErwG18, "6-Monats-Ziel ESRS-Vereinfachung (ErwG 18 Omnibus I)")
   , (stichtagWelle1EndeOmnibusI, "Ende Begrenzungs- und Opt-out-Zeitraum Welle 1 (Art. 5 Abs. 2 UAbs. 1 Buchst. a & UAbs. 4)")
-  , (stichtagWelle2Neu, "Welle 2 Omnibus I: Geschäftsjahre ab 1. 1. 2027 (> 450 Mio. EUR & > 1 000, Art. 5 Abs. 2 Buchst. b)")
+  , (stichtagWelle2Neu, "Welle 2 Omnibus I (und Stop-the-Clock): Geschäftsjahre ab 1. 1. 2027 (> 450 Mio. EUR & > 1 000, Art. 5 Abs. 2 Buchst. b)")
   , (stichtagIaspGrenzueberschreitend, "Grenzüberschreitender IASP-Dienstleistungspass (Art. 34 Abs. 5)")
   , (stichtagOmnibusICsrdUmsetzung, "Umsetzungsfrist Omnibus I Art. 1–3 (Art. 5 Abs. 1 UAbs. 1 RL (EU) 2026/470)")
   , (stichtagPruefungsstandardsOmnibusIBegrenzt, "Frist EU-Standards für begrenzte Prüfungssicherheit (Art. 26a Abs. 3 RL 2006/43/EG n. F.)")
-  , (stichtagWelle4Drittland, "Welle 4: Drittlandsunternehmen ab 1. 1. 2028 (Art. 40a, Art. 5 Abs. 2 UAbs. 2)")
+  , (stichtagWelle4Drittland, "Welle 4: Drittlandsunternehmen ab 1. 1. 2028 (Art. 40a, Art. 5 Abs. 2 UAbs. 2; historisch auch Stop-the-Clock Welle 3 & Ablauf Art. 19a Abs. 7 a. F.)")
   , (stichtagEsapSammelstelleRL2013_34, "Benennung ESAP-Sammelstelle (Art. 33a Abs. 4)")
   , (stichtagEsapUebermittlungRL2013_34, "Beginn ESAP-Übermittlungspflicht (Art. 33a Abs. 1)")
   , (stichtagArt29fTechBericht, "Kommissionsbericht technologische Lösungen (Art. 29f)")
@@ -459,7 +549,7 @@ def istStrengMonoton : List (DatumZahl × String) → Bool
   | (d₁, _) :: (d₂, s₂) :: rest => (d₁ < d₂) && istStrengMonoton ((d₂, s₂) :: rest)
 
 theorem stichtagSynopseCSRD_streng_monoton :
-    istStrengMonoton stichtagSynopseCSRD = true ∧ stichtagSynopseCSRD.length = 26 := by
+    istStrengMonoton stichtagSynopseCSRD = true ∧ stichtagSynopseCSRD.length = 28 := by
   decide
 
 /-! ## Monotoniebeweise und Live-Cross-Act-Theoreme -/
@@ -501,11 +591,12 @@ theorem brueckeDsgvoCsrd_monoton {a b : DsgvoCsrdFall} (h : dsgvoCsrdFallVerfein
   cases g1 <;> cases g2 <;> cases p1 <;> cases p2 <;>
     simp_all [verfeinert, DSGVO.undErgebnis, DSGVO.nichtErgebnis]
 
-/-- Informationsordnung auf `HinweisgeberCsrdFall` (bei gleicher Anknüpfung, Personenkategorie und
-    gleichem Meldeweg). -/
+/-- Informationsordnung auf `HinweisgeberCsrdFall` (bei gleichem gemeldetem Verstoß, gleicher
+    Kanal-Grundlage, gleicher Personenkategorie und gleichem Meldeweg). -/
 def hinweisgeberCsrdFallVerfeinert (a b : HinweisgeberCsrdFall) : Prop :=
-  a.anknuepfung = b.anknuepfung ∧
+  a.gemeldeterVerstoss = b.gemeldeterVerstoss ∧
   optionVerfeinert a.nationaleAusdehnungArt2Abs2AufBilanzRL b.nationaleAusdehnungArt2Abs2AufBilanzRL ∧
+  a.kanalLageArt8 = b.kanalLageArt8 ∧
   a.personKat = b.personKat ∧
   optionVerfeinert a.imBeruflichenKontext b.imBeruflichenKontext ∧
   optionVerfeinert a.schutzLageArt6.hinreichenderGrundWahrheit b.schutzLageArt6.hinreichenderGrundWahrheit ∧
@@ -527,14 +618,17 @@ private theorem hinweisgeberVonOption_monoton {a b : Option Bool} (h : optionVer
 
 theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
     (h : hinweisgeberCsrdFallVerfeinert a b) :
-    verfeinert (brueckeHinweisgeberCsrd a).gesamtschutzHinweisgeber
-      (brueckeHinweisgeberCsrd b).gesamtschutzHinweisgeber := by
-  rcases h with ⟨hank, hnat, hkat, hkont, hwahr, hanw, hweg, hwegok⟩
+    verfeinert (brueckeHinweisgeberCsrd a).objektiverVerstossErfasstArt2
+      (brueckeHinweisgeberCsrd b).objektiverVerstossErfasstArt2 ∧
+    verfeinert (brueckeHinweisgeberCsrd a).hinweisgeberSchutzExAnteArt4UndArt6
+      (brueckeHinweisgeberCsrd b).hinweisgeberSchutzExAnteArt4UndArt6 := by
+  rcases h with ⟨hver, hnat, _, hkat, hkont, hwahr, hanw, hweg, hwegok⟩
   unfold brueckeHinweisgeberCsrd
   dsimp only
-  apply ergebnisUnd_monoton
-  · rw [hank]
-    cases b.anknuepfung <;> dsimp only [Hinweisgeber.sachlichErfasstArt2]
+  constructor
+  · rw [hver]
+    cases b.gemeldeterVerstoss <;> dsimp only [Hinweisgeber.sachlichErfasstArt2]
+    · exact verfeinert_refl .ja
     · exact verfeinert_refl .ja
     · exact hinweisgeberVonOption_monoton hnat
     · exact verfeinert_refl .ja
@@ -558,66 +652,165 @@ theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
         · exact hwegok
         · exact verfeinert_refl .nein
 
-/-- **Brücke 1 (Beweis):** Ein EU-Unternehmen mit `2 500` Beschäftigten und `900 Mio. EUR` Umsatz
-    liegt im Omnibus-I-Zwischenkorridor (CSRD `.ja`, CSDDD `.nein`), sodass die CSRD-Übergangsplan-
-    Offenlegung (`Art. 19a Abs. 2 Buchst. a Ziff. iii`) fortbesteht, während Art. 22 CSDDD gestrichen
-    ist — und eine Beteiligungsgesellschaft mit unabhängigen Töchtern wird in der CSRD haftungsfrei
-    befreit, während Art. 2 Abs. 3 CSDDD zwingend gemeinsame Haftung anordnet! -/
+/-- **Brücke 1 (Beweis, `SR-8` + `Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD`):**
+    Drei vollständig widerspruchsfreie Zeugenfälle unter Omnibus I:
+    1. **Zwischenkorridor (`2 500` Besch. / `900 Mio. EUR`):** CSRD `.ja`, CSDDD `.nein` — und wegen
+       Geltungspropagation bleiben sowohl `csdddHoldingBefreiungArt2Abs3` als auch
+       `csdddHoldingGemeinsameHaftung` zwingend `.nein`!
+    2. **Klimaschutz-Übergangsplan-Asymmetrie bei einem in BEIDEN Omnibus-I-Richtlinien erfassten
+       Großunternehmen (`6 000` Besch. / `2 Mrd. EUR`):** CSRD `.ja` **und** CSDDD `.ja`, zugleich
+       CSRD-Übergangsplan-Offenlegung `.ja` vs. CSDDD-Art.-22-Umsetzungspflicht `.nein`!
+    3. **Beteiligungsgesellschafts-Asymmetrie & Art.-16-Abs.-2-Schnittstelle bei einer in BEIDEN
+       Richtlinien erfassten obersten Finanzholding (`6 000` Konzern-Besch. / `2 Mrd. EUR` Konzern-Umsatz):**
+       (a) Bei erteilter CSDDD-Befreiung greifen beide Holdingbefreiungen, jedoch nur in der CSDDD
+           mit zwingender gemeinsamer Haftung (`.ja`);
+       (b) Übt dieselbe CSDDD-pflichtige Holding ohne CSDDD-Art.-2-Abs.-3-Befreiung das
+           CSRD-Holdingwahlrecht nach Art. 29a Abs. 7a aus (`csrdKonzernPflicht = .nein`,
+           `csrdEinzelPflicht = .nein`), greift die Wortlaut-Ausnahme des **Art. 16 Abs. 2 CSDDD**
+           nicht (`.nein`), da Art. 16 Abs. 2 nur Art. 19a Abs. 9 und Art. 29a Abs. 8 nennt! -/
 theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
-    let zwischenKorridor : CsrdCsdddFall :=
-      { csrdEinzelFall :=
-          { rechtsform := some .anhangIOderII,
-            jahrVorher := ⟨some 500_000_000, some 900_000_000, some 2_500⟩,
-            jahrAktuell := ⟨some 500_000_000, some 900_000_000, some 2_500⟩ },
-        csrdKonzernFall :=
-          { rechtsformMutter := some .anhangIOderII,
-            istMutterunternehmen := some true,
-            gruppeAktuell := ⟨some 500_000_000, some 900_000_000, some 2_500⟩,
-            istBeteiligungsgesellschaftArt2Nr15 := some true,
-            tochterGeschaeftsmodelleUnabhaengig := some true,
-            waehltHoldingBefreiungArt29aAbs7a := some true },
-        csdddGeltungFall :=
-          { rechtsform := some .euAnhangIoderII,
-            gruendungsOrt := .mitgliedstaat .DE,
-            warBereitsErfasst := false,
-            vorvorJahr :=
-              { einzelBeschaeftigte := some 2_500,
-                einzelNettoumsatzEur := some 900_000_000,
-                istObersteMuttergesellschaft := false,
-                franchiseBedingungenErfuellt := some false },
-            vorJahr :=
-              { einzelBeschaeftigte := some 2_500,
-                einzelNettoumsatzEur := some 900_000_000,
-                istObersteMuttergesellschaft := false,
-                franchiseBedingungenErfuellt := some false } },
-        csdddHoldingFall :=
-          { istObersteMutterImAnwendungsbereich := .ja,
-            haupttaetigkeitAnteileHalten := some true,
-            keineOperativeOderFinanzielleBeteiligung := some true,
-            euTochterBenannt := some true,
-            mittelUndBefugnisseErteilt := some true,
-            aufsichtsbehoerdeHatBefreit := some true } }
-    let res := brueckeCsrdCsddd zwischenKorridor
-    res.csrdEinzelPflicht = .ja ∧
-    res.csrdKonzernPflicht = .nein ∧
-    res.csdddGeltung = .nein ∧
-    res.csrdUebergangsplanOffenlegungArt19a = .ja ∧
-    res.csdddKlimaplanUmsetzungArt22 = .nein ∧
-    res.csrdHoldingBefreiungArt29aAbs7a = .ja ∧
-    res.csdddHoldingBefreiungArt2Abs3 = .ja ∧
-    res.csdddHoldingGemeinsameHaftung = .ja := by
+    -- Fall 1: Zwischenkorridor (CSRD ja, CSDDD nein → Holdingbefreiung & gemeinsame Haftung zwingend nein!)
+    (let zwischenKorridor : CsrdCsdddFall :=
+       { csrdEinzelFall :=
+           { rechtsform := some .anhangIOderII,
+             jahrVorher := ⟨some 500_000_000, some 900_000_000, some 2_500⟩,
+             jahrAktuell := ⟨some 500_000_000, some 900_000_000, some 2_500⟩ },
+         csrdKonzernFall :=
+           { rechtsformMutter := some .anhangIOderII,
+             istMutterunternehmen := some false },
+         csdddGeltungFall :=
+           { rechtsform := some .euAnhangIoderII,
+             gruendungsOrt := .mitgliedstaat .DE,
+             warBereitsErfasst := false,
+             vorvorJahr :=
+               { einzelBeschaeftigte := some 2_500,
+                 einzelNettoumsatzEur := some 900_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false },
+             vorJahr :=
+               { einzelBeschaeftigte := some 2_500,
+                 einzelNettoumsatzEur := some 900_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false } },
+         csdddHoldingFall :=
+           { istObersteMutterImAnwendungsbereich := .ja,
+             haupttaetigkeitAnteileHalten := some true,
+             keineOperativeOderFinanzielleBeteiligung := some true,
+             euTochterBenannt := some true,
+             mittelUndBefugnisseErteilt := some true,
+             aufsichtsbehoerdeHatBefreit := some true } }
+     let r1 := brueckeCsrdCsddd zwischenKorridor
+     r1.csrdEinzelPflicht = .ja ∧
+     r1.csdddGeltung = .nein ∧
+     r1.csdddHoldingBefreiungArt2Abs3 = .nein ∧
+     r1.csdddHoldingGemeinsameHaftung = .nein) ∧
+    -- Fall 2: Doppelt erfasstes Großunternehmen (6 000 Besch. / 2 Mrd. EUR) — Klimaplan-Asymmetrie
+    (let doppeltErfasst : CsrdCsdddFall :=
+       { csrdEinzelFall :=
+           { rechtsform := some .anhangIOderII,
+             jahrVorher := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
+             jahrAktuell := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩ },
+         csrdKonzernFall :=
+           { rechtsformMutter := some .anhangIOderII,
+             istMutterunternehmen := some false },
+         csdddGeltungFall :=
+           { rechtsform := some .euAnhangIoderII,
+             gruendungsOrt := .mitgliedstaat .DE,
+             warBereitsErfasst := false,
+             vorvorJahr :=
+               { einzelBeschaeftigte := some 6_000,
+                 einzelNettoumsatzEur := some 2_000_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false },
+             vorJahr :=
+               { einzelBeschaeftigte := some 6_000,
+                 einzelNettoumsatzEur := some 2_000_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false } },
+         csdddHoldingFall :=
+           { istObersteMutterImAnwendungsbereich := .nein,
+             haupttaetigkeitAnteileHalten := some false,
+             keineOperativeOderFinanzielleBeteiligung := some false,
+             euTochterBenannt := some false,
+             mittelUndBefugnisseErteilt := some false,
+             aufsichtsbehoerdeHatBefreit := some false } }
+     let r2 := brueckeCsrdCsddd doppeltErfasst
+     r2.csrdEinzelPflicht = .ja ∧
+     r2.csdddGeltung = .ja ∧
+     r2.csrdUebergangsplanOffenlegungArt19a = .ja ∧
+     r2.csdddKlimaplanUmsetzungArt22 = .nein) ∧
+    -- Fall 3: Doppelt erfasste oberste Finanzholding (6 000 Konzern-Besch. / 2 Mrd. EUR Konzern-Umsatz,
+    -- eigene Holding-Einzelkennzahlen 20 Besch. / 5 Mio. EUR) — Holding-Asymmetrie & Art. 16 Abs. 2 CSDDD
+    (let obersteHolding : CsrdCsdddFall :=
+       { csrdEinzelFall :=
+           { rechtsform := some .anhangIOderII,
+             jahrVorher := ⟨some 500_000_000, some 5_000_000, some 20⟩,
+             jahrAktuell := ⟨some 500_000_000, some 5_000_000, some 20⟩ },
+         csrdKonzernFall :=
+           { rechtsformMutter := some .anhangIOderII,
+             istMutterunternehmen := some true,
+             gruppeVorher := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
+             gruppeAktuell := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
+             istBeteiligungsgesellschaftArt2Nr15 := some true,
+             tochterGeschaeftsmodelleUnabhaengig := some true,
+             waehltHoldingBefreiungArt29aAbs7a := some true },
+         csdddGeltungFall :=
+           { rechtsform := some .euAnhangIoderII,
+             gruendungsOrt := .mitgliedstaat .DE,
+             warBereitsErfasst := false,
+             vorvorJahr :=
+               { einzelBeschaeftigte := some 20,
+                 einzelNettoumsatzEur := some 5_000_000,
+                 istObersteMuttergesellschaft := true,
+                 gruppeBeschaeftigte := some 6_000,
+                 gruppeNettoumsatzEur := some 2_000_000_000,
+                 franchiseBedingungenErfuellt := some false },
+             vorJahr :=
+               { einzelBeschaeftigte := some 20,
+                 einzelNettoumsatzEur := some 5_000_000,
+                 istObersteMuttergesellschaft := true,
+                 gruppeBeschaeftigte := some 6_000,
+                 gruppeNettoumsatzEur := some 2_000_000_000,
+                 franchiseBedingungenErfuellt := some false } },
+         csdddHoldingFall :=
+           { istObersteMutterImAnwendungsbereich := .ja,
+             haupttaetigkeitAnteileHalten := some true,
+             keineOperativeOderFinanzielleBeteiligung := some true,
+             euTochterBenannt := some true,
+             mittelUndBefugnisseErteilt := some true,
+             aufsichtsbehoerdeHatBefreit := some true } }
+     let r3MitCsdddBefreiung := brueckeCsrdCsddd obersteHolding
+     let r3OhneCsdddBefreiung :=
+       brueckeCsrdCsddd
+         { obersteHolding with
+           csdddHoldingFall :=
+             { obersteHolding.csdddHoldingFall with aufsichtsbehoerdeHatBefreit := some false } }
+     -- (a) Gemeinsamer Holdingvergleich im CSDDD-Anwendungsbereich
+     r3MitCsdddBefreiung.csrdEinzelPflicht = .nein ∧
+     r3MitCsdddBefreiung.csrdKonzernPflicht = .nein ∧
+     r3MitCsdddBefreiung.csdddGeltung = .ja ∧
+     r3MitCsdddBefreiung.csrdHoldingBefreiungArt29aAbs7a = .ja ∧
+     r3MitCsdddBefreiung.csdddHoldingBefreiungArt2Abs3 = .ja ∧
+     r3MitCsdddBefreiung.csdddHoldingGemeinsameHaftung = .ja ∧
+     -- (b) Schnittstelle Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD: ohne CSDDD-Art.-2-Abs.-3-Befreiung
+     -- greift die Wortlaut-Ausnahme des Art. 16 Abs. 2 CSDDD bei Art.-29a-Abs.-7a-Opt-out nicht!
+     r3OhneCsdddBefreiung.csdddGeltung = .ja ∧
+     r3OhneCsdddBefreiung.csdddHoldingBefreiungArt2Abs3 = .nein ∧
+     r3OhneCsdddBefreiung.csrdHoldingBefreiungArt29aAbs7a = .ja ∧
+     r3OhneCsdddBefreiung.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein) := by
   decide
 
-/-- **Brücke 2 (Beweis):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR` Nettoumsatz
-    ist durch Omnibus I aus der CSRD entlastet (`.nein`), bleibt aber gleichzeitig der
+/-- **Brücke 2 (Beweis, `SR-12`):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR`
+    Nettoumsatz ist durch Omnibus I aus der CSRD entlastet (`.nein` in beiden Bezugsjahr-Lesarten),
+    bleibt aber — bei vorliegender sektoraler Tätigkeit/Produkt/Zeitpunkt — der
     CRMA-Risikobewertung (`Art. 24`, `.ja`), den Batterie-Sorgfaltspflichten (`Art. 48`, `.ja`)
-    und dem EUDR-Marktverbot (`Art. 3`, ohne Erklärung `.nein`) unterworfen — und sein
-    CSRD-Wertschöpfungsketten-Schutz (`≤ 1 000`) greift gegen CSRD-only-Abfragen (`.ja`),
-    sperrt aber **nicht** gegen unionsrechtliche Sorgfaltspflichten-Ersuchen (`.nein`)! -/
+    und dem EUDR-Marktverbot (`Art. 3`, ohne Erklärung `.nein`) unterworfen; zudem zeigt der
+    streitige `950 → 1 100`-Fall die offengelegte Abhängigkeit von `LesartBezugsjahrOmnibusI`. -/
 theorem bruecke2_entlastet_von_csrd_aber_sektorpflichtig :
     let fall : SektorSorgfaltCsrdFall :=
       { csrdEinzelFall :=
           { rechtsform := some .anhangIOderII,
+            jahrVorher := ⟨some 120_000_000, some 200_000_000, some 600⟩,
             jahrAktuell := ⟨some 120_000_000, some 200_000_000, some 600⟩ },
         crmaFall :=
           { datum := 20270901,
@@ -644,57 +837,102 @@ theorem bruecke2_entlastet_von_csrd_aber_sektorpflichtig :
           { inWertschoepfungskette := some true,
             beschaeftigteVorjahr := some 600,
             ueberFreiwilligeStandardsArt29caHinaus := some true } }
-    let res := brueckeSektorSorgfaltCsrd fall
-    res.csrdOmnibusIPflicht = .nein ∧
-    res.crmaArt24Pflicht = .ja ∧
-    res.batterienArt48Pflicht = .ja ∧
-    res.eudrArt3Zulaessig = .nein ∧
-    res.csrdWertschoepfungskettenSchutz = .ja ∧
-    res.schutzGegenSorgfaltspflichtErsuchen = .nein := by
+    let resEnFr := brueckeSektorSorgfaltCsrd .laufendesGeschaeftsjahrEnFr fall
+    let resDe := brueckeSektorSorgfaltCsrd .vorangegangenesGeschaeftsjahrDe fall
+    let grenzfallWachstum : SektorSorgfaltCsrdFall :=
+      { fall with
+        csrdEinzelFall :=
+          { rechtsform := some .anhangIOderII,
+            jahrVorher := ⟨some 300_000_000, some 500_000_000, some 950⟩,
+            jahrAktuell := ⟨some 300_000_000, some 500_000_000, some 1_100⟩ } }
+    resEnFr.csrdOmnibusIPflicht = .nein ∧
+    resDe.csrdOmnibusIPflicht = .nein ∧
+    resEnFr.crmaArt24Pflicht = .ja ∧
+    resEnFr.batterienArt48Pflicht = .ja ∧
+    resEnFr.eudrArt3Zulaessig = .nein ∧
+    resEnFr.csrdWertschoepfungskettenSchutz = .ja ∧
+    resEnFr.schutzGegenSorgfaltspflichtErsuchen = .nein ∧
+    -- SR-12: Streitiger Art.-19a-Fall `950 → 1 100` hängt explizit von der gewählten Lesart ab!
+    (brueckeSektorSorgfaltCsrd .laufendesGeschaeftsjahrEnFr grenzfallWachstum).csrdOmnibusIPflicht = .ja ∧
+    (brueckeSektorSorgfaltCsrd .vorangegangenesGeschaeftsjahrDe grenzfallWachstum).csrdOmnibusIPflicht = .nein := by
   decide
 
-/-- **Brücke 3 (Beweis):** Kapitalmarktorientierte PIEs genießen unmittelbaren Hinweisgeberschutz
-    mit 0-Beschäftigten-Schwelle (Anhang Teil I.B / II), während reine Nicht-PIE-CSRD-Unternehmen
-    ohne nationale Ausdehnung nach Art. 2 Abs. 2 `.offen` bzw. `.nein` bleiben; zugleich bleibt die
-    Rollentrennung zwischen Arbeitnehmer (Art. 4 Abs. 1–3) und Mittler (Art. 4 Abs. 4) gewahrt. -/
+/-- **Brücke 3 (Beweis, `SR-4`):** Stellt einen konkreten Emittenten- bzw. Prüfungsverstoß
+    (Transparenz-RL Art. 4 Abs. 5 / Abschlussprüfer-RL 2006/43/EG) einem reinen Bilanz-RL-Verstoß
+    gegenüber, trennt die interne Kanalpflicht des Rechtsträgers (Art. 8 Abs. 4: 0-Schwelle) vom
+    konkreten Verstoß und wahrt den **Ex-ante-Schutz nach Art. 6 Abs. 1 Buchst. a** selbst bei
+    ausgeschlossener nationaler Ausdehnung und begründetem Irrtum! -/
 theorem bruecke3_hinweisgeber_pie_vs_nicht_pie_und_rollen :
     let schutzGutglaeubig : Hinweisgeber.SchutzLageArt6 :=
       { hinreichenderGrundWahrheit := some true,
         hinreichenderGrundAnwendungsbereich := some true,
         meldeweg := .internArt7,
         wegVoraussetzungenErfuellt := .ja }
-    let pieArbeitnehmer := brueckeHinweisgeberCsrd
-      { anknuepfung := .pieKapitalmarktOderAbschlusspruefungAnhangIBOderII,
+    let kanalAnhangIBKlein : Hinweisgeber.InternerKanalLageArt8 :=
+      { traeger := .privaterSektor,
+        arbeitnehmer := 20,
+        faelltUnterAnhangTeilIBOderTeilII := true,
+        msRisikopflichtArt8Abs7 := some false }
+    let kanalNichtAnhangKlein : Hinweisgeber.InternerKanalLageArt8 :=
+      { traeger := .privaterSektor,
+        arbeitnehmer := 20,
+        faelltUnterAnhangTeilIBOderTeilII := false,
+        msRisikopflichtArt8Abs7 := some false }
+    let emittentenVerstoss := brueckeHinweisgeberCsrd
+      { gemeldeterVerstoss := .emittentenVerstossTransparenzRLArt4Abs5,
+        kanalLageArt8 := kanalAnhangIBKlein,
         personKat := .arbeitnehmerArt45AEUV,
         imBeruflichenKontext := some true,
         schutzLageArt6 := schutzGutglaeubig }
-    let nichtPieOhneAusdehnung := brueckeHinweisgeberCsrd
-      { anknuepfung := .nichtPieReinBilanzRL2013_34,
+    let reinerBilanzRLVerstossIrrtum := brueckeHinweisgeberCsrd
+      { gemeldeterVerstoss := .reinerBilanzRL2013_34Verstoss,
+        nationaleAusdehnungArt2Abs2AufBilanzRL := some false,
+        kanalLageArt8 := kanalNichtAnhangKlein,
+        personKat := .arbeitnehmerArt45AEUV,
+        imBeruflichenKontext := some true,
+        schutzLageArt6 := schutzGutglaeubig }
+    let reinerBilanzRLOffen := brueckeHinweisgeberCsrd
+      { gemeldeterVerstoss := .reinerBilanzRL2013_34Verstoss,
         nationaleAusdehnungArt2Abs2AufBilanzRL := none,
+        kanalLageArt8 := kanalNichtAnhangKlein,
         personKat := .arbeitnehmerArt45AEUV,
         imBeruflichenKontext := some true,
         schutzLageArt6 := schutzGutglaeubig }
-    let pieMittler := brueckeHinweisgeberCsrd
-      { anknuepfung := .pieKapitalmarktOderAbschlusspruefungAnhangIBOderII,
+    let prueferVerstossMittler := brueckeHinweisgeberCsrd
+      { gemeldeterVerstoss := .abschlusspruefungVerstossRL2006_43OderVO537_2014,
+        kanalLageArt8 := kanalAnhangIBKlein,
         personKat := .mittler,
         imBeruflichenKontext := some true,
         schutzLageArt6 := schutzGutglaeubig }
-    pieArbeitnehmer.gesamtschutzHinweisgeber = .ja ∧
-    pieArbeitnehmer.nullSchwelleArt8Abs4 = true ∧
-    pieArbeitnehmer.istPrimaererHinweisgeberArt4Abs1Bis3 = true ∧
-    pieArbeitnehmer.istMittelbarGeschuetztArt4Abs4 = false ∧
-    nichtPieOhneAusdehnung.gesamtschutzHinweisgeber = .offen ∧
-    nichtPieOhneAusdehnung.nullSchwelleArt8Abs4 = false ∧
-    pieMittler.gesamtschutzHinweisgeber = .ja ∧
-    pieMittler.istPrimaererHinweisgeberArt4Abs1Bis3 = false ∧
-    pieMittler.istMittelbarGeschuetztArt4Abs4 = true := by
+    -- (a) Konkreter Emittentenverstoß nach Art. 4 Abs. 5 Transparenz-RL: objektiv `.ja`, Kanalpflicht `.ja` (0-Schwelle), Ex-ante-Schutz `.ja`
+    emittentenVerstoss.objektiverVerstossErfasstArt2 = .ja ∧
+    emittentenVerstoss.nullSchwelleArt8Abs4FuerRechtstraeger = true ∧
+    emittentenVerstoss.pflichtInternerKanalRechtstraegerArt8 = .ja ∧
+    emittentenVerstoss.hinweisgeberSchutzExAnteArt4UndArt6 = .ja ∧
+    emittentenVerstoss.istPrimaererHinweisgeberArt4Abs1Bis3 = true ∧
+    emittentenVerstoss.istMittelbarGeschuetztArt4Abs4 = false ∧
+    -- (b) Reiner Bilanz-RL-Verstoß ohne nationale Ausdehnung: objektiv `.nein`, Kanalpflicht (20 AN) `.nein`,
+    -- ABER begründeter Ex-ante-Irrtum nach Art. 6 Abs. 1 Buchst. a bleibt geschützt (`.ja`)!
+    reinerBilanzRLVerstossIrrtum.objektiverVerstossErfasstArt2 = .nein ∧
+    reinerBilanzRLVerstossIrrtum.nullSchwelleArt8Abs4FuerRechtstraeger = false ∧
+    reinerBilanzRLVerstossIrrtum.pflichtInternerKanalRechtstraegerArt8 = .nein ∧
+    reinerBilanzRLVerstossIrrtum.exAnteSchutzArt6Abs1 = .ja ∧
+    reinerBilanzRLVerstossIrrtum.hinweisgeberSchutzExAnteArt4UndArt6 = .ja ∧
+    -- (c) Reiner Bilanz-RL-Verstoß bei unbekannter nationaler Ausdehnung: objektiv `.offen`
+    reinerBilanzRLOffen.objektiverVerstossErfasstArt2 = .offen ∧
+    -- (d) Abschlussprüfungsverstoß + Rollentrennung Mittler (Art. 4 Abs. 4)
+    prueferVerstossMittler.objektiverVerstossErfasstArt2 = .ja ∧
+    prueferVerstossMittler.hinweisgeberSchutzExAnteArt4UndArt6 = .ja ∧
+    prueferVerstossMittler.istPrimaererHinweisgeberArt4Abs1Bis3 = false ∧
+    prueferVerstossMittler.istMittelbarGeschuetztArt4Abs4 = true := by
   decide
 
-/-- **Brücke 4 (Beweis):** Solange die CSRD-Offenlegungspflicht die Datenverarbeitung erfordert,
-    sperrt Art. 17 Abs. 3 Buchst. b den Löschungsanspruch (`.nein`); greift die CSRD-Pflicht
-    hingegen nicht (z. B. Privatsphäre-Auslassung Art. 19a Abs. 3 Buchst. d), entsteht **kein**
-    automatischer Löschungsanspruch, solange der eigenständige Zweckwegfall (`Art. 17 Abs. 1a`)
-    offen (`none` → `.offen`) oder verneint (`some false` → `.nein`) ist! -/
+/-- **Brücke 4 (Beweis, `SR-12`):** Für die modellierte **CSRD-spezifische Ausnahme nach
+    Art. 17 Abs. 3 Buchst. b DSGVO** gilt: Solange die CSRD-Offenlegungspflicht die
+    Datenverarbeitung erfordert, sperrt Art. 17 Abs. 3 Buchst. b den Löschungsanspruch (`.nein`);
+    greift die CSRD-Pflicht hingegen nicht (z. B. Privatsphäre-Auslassung Art. 19a Abs. 3 Buchst. d),
+    entsteht **kein** automatischer Löschungsanspruch, solange der eigenständige Zweckwegfall
+    (`Art. 17 Abs. 1a`) offen (`none` → `.offen`) oder verneint (`some false` → `.nein`) ist! -/
 theorem bruecke4_dsgvo_art17_eigenstaendigkeit :
     (brueckeDsgvoCsrd
       { csrdRechtlichePflichtAktiv := .ja,
@@ -718,36 +956,53 @@ theorem bruecke4_dsgvo_art17_eigenstaendigkeit :
         privatsphaereAuslassungArt19aAbs3dAktiv := some true }).loeschungsAnspruchArt17DSGVO = .ja := by
   decide
 
-/-- **Brücke 5 (Beweis):** Bei einem echten Geschäftsgeheimnis (Art. 2 Nr. 1 RL (EU) 2016/943)
-    eröffnet Omnibus I das CSRD-Auslassungsrecht (Art. 19a Abs. 3 Buchst. b → `.ja`), während
-    gesetzlich zwingende CSRD-Offenlegungen von RL (EU) 2016/943 unberührt bleiben (`Art. 1 Abs. 2
-    Buchst. b` = `false`, `Art. 3 Abs. 2` = `.ja`) und Art. 5 Buchst. d legitime Unionsinteressen
-    schützt. -/
+/-- **Brücke 5 (Beweis, `SR-12`):** Zwei sauber getrennte Varianten bei einem echten
+    Geschäftsgeheimnis (Art. 2 Nr. 1 RL (EU) 2016/943):
+    * **Variante A (Omnibus I, Auslassungsrecht genutzt):** Das Unternehmen darf das Geheimnis nach
+      Art. 19a Abs. 3 Buchst. b auslassen (`.ja`) und nutzt diese Befugnis (keine zwingende
+      Offenlegung: `zwingendeCsrdOffenlegungPflichtig = some false`).
+    * **Variante B (Zwingende CSRD-Offenlegung — etwa unter Erstfassung 2022 ohne Buchst.-b-Recht
+      oder bei Nichtinanspruchnahme der Auslassung):** Gesetzlich zwingende CSRD-Offenlegungen
+      bleiben von RL (EU) 2016/943 unberührt (`Art. 1 Abs. 2 Buchst. b` = `false`, `Art. 3 Abs. 2` = `.ja`)
+      und Art. 5 Buchst. d schützt unionsrechtlich anerkannte legitime Interessen (`.ja`). -/
 theorem bruecke5_geschaeftsgeheimnis_csrd_auslassung_und_vorrang :
-    let fall : GeschaeftsgeheimnisCsrdFall :=
+    let geheimnisKriterien : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien :=
+      { geheim := some true,
+        kommerziellerWertWeilGeheim := some true,
+        angemesseneGeheimhaltungsmassnahmen := some true,
+        rechtmaessigeKontrolle := some true,
+        nurBelanglosOderNormaleBerufserfahrung := some false }
+    let art5LegitimesInteresse : Geschaeftsgeheimnisse.AusnahmePruefungArt5 :=
+      { meinungsUndMedienfreiheit := some false,
+        whistleblowingFehlverhaltenOderIllegal := some false,
+        whistleblowingAbsichtOeffentlichesInteresse := some false,
+        arbeitnehmerAnVertreterRechtmaessig := some false,
+        arbeitnehmerOffenlegungErforderlich := some false,
+        anerkanntesLegitimesInteresse := some true }
+    -- Variante A: Omnibus I, Auslassungsrecht zulässig und in Anspruch genommen (keine zwingende Offenlegung)
+    let resAuslassungGewaehlt := brueckeGeschaeftsgeheimnisCsrd
       { csrdFassung := .omnibusI2026,
-        kriterienArt2Nr1 :=
-          { geheim := some true,
-            kommerziellerWertWeilGeheim := some true,
-            angemesseneGeheimhaltungsmassnahmen := some true,
-            rechtmaessigeKontrolle := some true,
-            nurBelanglosOderNormaleBerufserfahrung := some false },
+        kriterienArt2Nr1 := geheimnisKriterien,
         gebrauchOffengelegt := some true,
         erneuteUeberpruefungJederStichtag := some true,
+        zwingendeCsrdOffenlegungPflichtig := some false,
+        ausnahmeArt5 := art5LegitimesInteresse }
+    -- Variante B: Zwingende gesetzliche CSRD-Offenlegung (z. B. Erstfassung 2022 ohne Buchst.-b-Auslassung)
+    let resZwingendeOffenlegung := brueckeGeschaeftsgeheimnisCsrd
+      { csrdFassung := .erstfassung2022,
+        kriterienArt2Nr1 := geheimnisKriterien,
+        gebrauchOffengelegt := some false,
+        erneuteUeberpruefungJederStichtag := some false,
         zwingendeCsrdOffenlegungPflichtig := some true,
-        ausnahmeArt5 :=
-          { meinungsUndMedienfreiheit := some false,
-            whistleblowingFehlverhaltenOderIllegal := some false,
-            whistleblowingAbsichtOeffentlichesInteresse := some false,
-            arbeitnehmerAnVertreterRechtmaessig := some false,
-            arbeitnehmerOffenlegungErforderlich := some false,
-            anerkanntesLegitimesInteresse := some true } }
-    let res := brueckeGeschaeftsgeheimnisCsrd fall
-    res.istGeschaeftsgeheimnisArt2Nr1 = .ja ∧
-    res.csrdAuslassungZulaessigArt19aAbs3b = .ja ∧
-    res.rl2016_943BeruehrtGesetzlicheOffenlegung = false ∧
-    res.offenlegungRechtmaessigArt3Abs2 = .ja ∧
-    res.antragAbzulehnenArt5 = .ja := by
+        ausnahmeArt5 := art5LegitimesInteresse }
+    resAuslassungGewaehlt.istGeschaeftsgeheimnisArt2Nr1 = .ja ∧
+    resAuslassungGewaehlt.csrdAuslassungZulaessigArt19aAbs3b = .ja ∧
+    resAuslassungGewaehlt.offenlegungRechtmaessigArt3Abs2 = .nein ∧
+    resZwingendeOffenlegung.istGeschaeftsgeheimnisArt2Nr1 = .ja ∧
+    resZwingendeOffenlegung.csrdAuslassungZulaessigArt19aAbs3b = .nein ∧
+    resZwingendeOffenlegung.rl2016_943BeruehrtGesetzlicheOffenlegung = false ∧
+    resZwingendeOffenlegung.offenlegungRechtmaessigArt3Abs2 = .ja ∧
+    resZwingendeOffenlegung.antragAbzulehnenArt5 = .ja := by
   decide
 
 end EuLawLean.CSRD

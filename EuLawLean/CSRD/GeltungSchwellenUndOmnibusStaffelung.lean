@@ -53,18 +53,26 @@ Modelliert:
   Zwei-Geschäftsjahres-Kontinuitätsregel (Art. 3 Abs. 10) und mitgliedstaatlicher Anhebungsoption
   für kleine Unternehmen (Art. 3 Abs. 2 UAbs. 2).
 * Drei Rechtsfassungen (`FassungCSRD`: `.erstfassung2022`, `.stopTheClock2025`, `.omnibusI2026`).
-* Einzel- und Konzern-Nachhaltigkeitsberichtspflicht (Art. 19a Abs. 1, Art. 29a Abs. 1) inkl.
-  Rechtsform- und Sektorbereich (Art. 1 Abs. 1, 3, 4: EFSF, OGAW/AIF-Finanzprodukte, CRR/Solvency-II)
+* Einzel- und Konzern-Nachhaltigkeitsberichtspflicht (Art. 19a Abs. 1, Art. 29a Abs. 1) mit
+  getrennter Prüfung von Anhang-I/II-Zugang (Art. 1 Abs. 1) und Finanzunternehmens-Sonderzugang
+  (Art. 1 Abs. 3 einschl. eigener Einzel-Doppelschwelle unter Omnibus I und nationaler Ausnahme nach
+  Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD)), Bereichsausnahmen (Art. 1 Abs. 4: EFSF, OGAW/AIF)
   sowie Beteiligungsgesellschafts-Wahlrecht nach Art. 29a Abs. 7a.
-* Zeitliche Staffelung nach Art. 5 Abs. 2 CSRD (Wellen 1–4) einschließlich Stop-the-Clock-Aufschub,
-  Omnibus-I-Streichung der Welle 3, Begrenzung der Welle 1 auf 2024–2026 und mitgliedstaatlichem
-  Welle-1-Opt-out für 2025–2026 (Art. 5 Abs. 2 UAbs. 4).
+* Zeitliche Staffelung nach Art. 5 Abs. 2 CSRD (reine Kalender-Zeitfenster der Wellen 1–4,
+  Stop-the-Clock-Aufschub, Omnibus-I-Streichung der Welle 3, Begrenzung der Welle 1 auf 2024–2026,
+  mitgliedstaatliches Welle-1-Opt-out für 2025–2026 ausschließlich auf Basis der **laufenden**
+  Jahreskennzahlen gemäß Art. 5 Abs. 2 UAbs. 4) sowie einheitliche zeitlich-materielle
+  Geschäftsjahresprüfung (`berichtspflichtImGeschaeftsjahrArt5`) getrennt nach Einzel-, Konzern-
+  und Emittentenpfad einschl. historischem KMU-Opt-out vor dem 1. 1. 2028 (Art. 19a Abs. 7 a. F.).
 * Drittlandsberichterstattung nach Art. 40a Abs. 1 (Erstfassung vs. Omnibus I: `> 150 Mio.` /
   `> 40 Mio.` vs. `> 450 Mio.` in 2 aufeinanderfolgenden Geschäftsjahren / `> 200 Mio.` Tochter oder
-  Zweigniederlassung + Drittlands-Beteiligungsgesellschafts-Opt-out).
-* Wertschöpfungsketten-Obergrenze und geschützte Unternehmen (`≤ 1 000` Beschäftigte) nach
-  Art. 19a Abs. 3 / Art. 29a Abs. 3 (Selbsterklärung, Bösgläubigkeitsschranke, Verweigerungsrecht,
-  Vertragsnichtigkeit, Hinweispflicht, Erfüllungsfiktion, Vorbehalt für Sorgfaltspflichten).
+  Zweigniederlassung einschl. Konzernvoraussetzung des UAbs. 3, direkter Kleene-Oder-Aggregation
+  für das Ob der Pflicht, Tochter-vor-Zweigniederlassung-Vorrang für die Bestimmung des primär
+  Verpflichteten sowie Drittlands-Beteiligungsgesellschafts-Opt-out).
+* Wertschöpfungsketten-Obergrenze und geschützte Unternehmen (`≤ 1 000` Beschäftigte im Vorjahr)
+  nach Art. 19a Abs. 3 / Art. 29a Abs. 3: modelliert sind die Eigenschaft als geschütztes
+  Unternehmen, das Vertrauen auf die Größen-Selbsterklärung (Bösgläubigkeitsschranke), das
+  gesetzliche Verweigerungsrecht und der Sorgfaltspflichten-Vorbehalt (UAbs. 5 Buchst. a).
 
 Nicht modelliert:
 * Einzelne nationale Rechtsformlisten der Anhänge I und II RL 2013/34/EU sowie nationale
@@ -72,6 +80,14 @@ Nicht modelliert:
 * Konzernrechnungslegungs-Konsolidierungskreis nach Art. 22–24 RL 2013/34/EU (einschl. +20-%-
   Brutto-Wahlrecht Art. 3 Abs. 8) und arbeitsrechtliche Detailberechnung der durchschnittlichen
   Beschäftigtenzahl: die berechneten Kennzahlen werden als `Option Nat` übergeben.
+* Sonderstaffelung für kleine und nicht komplexe Institute (SNCI) sowie firmeneigene
+  (Rück-)Versicherungsunternehmen nach Art. 5 Abs. 2 UAbs. 1 Buchst. c Ziff. ii–iii a. F.
+  (historisch vor Omnibus I).
+* Vertragsrechtliche Folgeregeln des Art. 19a Abs. 3 UAbs. 4 Buchst. a–d RL 2013/34/EU
+  (vertragliches Anforderungsverbot, Teilnichtigkeit widersprechender Vertragsklauseln,
+  Hinweispflicht auf das Verweigerungsrecht und Erfüllungsfiktion): diese sind textlich belegt
+  (u. a. `zitat_art19a_3_vertragsnichtigkeit`), jedoch nicht als eigene Vertragsklausel-Prädikate
+  ausmodelliert.
 * Offene Tatsachen, nationale Wahlrechte und unbestimmte Wertungen werden ehrlich als
   `Option Bool` / `Option Nat` übergeben und liefern bei `none` stets `Ergebnis.offen`.
 -/
@@ -258,6 +274,11 @@ def zitat_art1_3_kons : Zitat := zitat "02013L0034-20260318" "Art. 1 Abs. 3"
   Nettoumsatzerlösen als auch von durchschnittlich 1 000 Beschäftigten während des vorangegangenen \
   Geschäftsjahres überschritten wird:"
 
+def zitat_art1_3_uabs2_crd : Zitat := zitat "02013L0034-20260318" "Art. 1 Abs. 3 UAbs. 2"
+  "Die Mitgliedstaaten können beschließen, die in Unterabsatz 1 genannten Koordinierungsmaßnahmen \
+  nicht auf die in Artikel 2 Absatz 5 Nummern 2 bis 23 der Richtlinie 2013/36/EU des Europäischen \
+  Parlaments und des Rates"
+
 def zitat_art1_4_kons : Zitat := zitat "02013L0034-20260318" "Art. 1 Abs. 4"
   "Die in den Artikeln 19a, 29a und 29d vorgeschriebenen Koordinierungsmaßnahmen gelten weder für \
   die durch den EFSF-Rahmenvertrag eingerichtete Europäische Finanzstabilisierungsfazilität (EFSF) \
@@ -271,7 +292,7 @@ def zitat_art2_15_beteiligungsgesellschaft : Zitat := zitat "02013L0034-20260318
   eingreifen, unbeschadet der Rechte, die ihnen in ihrer Eigenschaft als Aktionäre oder \
   Gesellschafter zustehen."
 
-def zitat_art3_1_bis_4_kons : Zitat := zitat "02013L0034-20260318" "Art. 3 Abs. 1–4"
+def zitat_art3_4_kons : Zitat := zitat "02013L0034-20260318" "Art. 3 Abs. 4"
   "Große Unternehmen sind Unternehmen, die am Bilanzstichtag mindestens zwei der drei folgenden \
   Größenmerkmale überschreiten: a) Bilanzsumme: 25 000 000 EUR; b) Nettoumsatzerlöse: \
   50 000 000 EUR; c) durchschnittliche Zahl der während des Geschäftsjahres Beschäftigten: 250."
@@ -297,6 +318,12 @@ def zitat_art19a_1_erstfassung : Zitat := zitat "32022L2464" "Art. 1 Nr. 4"
   Auswirkungen der Tätigkeiten des Unternehmens auf Nachhaltigkeitsaspekte sowie das Verständnis \
   der Auswirkungen von Nachhaltigkeitsaspekten auf Geschäftsverlauf, Geschäftsergebnis und Lage \
   des Unternehmens erforderlich sind."
+
+def zitat_art19a_7_erstfassung : Zitat := zitat "32022L2464" "Art. 1 Nr. 4 (Art. 19a Abs. 7 a. F.)"
+  "Für Geschäftsjahre, die vor dem 1. Januar 2028 beginnen, können kleine und mittlere Unternehmen, \
+  bei denen es sich um Unternehmen von öffentlichem Interesse im Sinne von Artikel 2 Nummer 1 \
+  Buchstabe a handelt, abweichend von Absatz 1 des vorliegenden Artikels beschließen, die in \
+  Absatz 1 genannten Informationen nicht in ihren Lagebericht aufzunehmen."
 
 def zitat_art19a_1_omnibusI : Zitat := zitat "02013L0034-20260318" "RL 2013/34/EU Art. 19a Abs. 1"
   "Unternehmen, bei denen am Bilanzstichtag die Grenze sowohl von 450 000 000 EUR \
@@ -497,6 +524,26 @@ def istGrossImEinzeljahr (k : JahresKennzahlen) : Ergebnis :=
     (optionGroesserAls k.nettoumsatzEur schwelleGrossUmsatzEur)
     (optionGroesserAls k.beschaeftigteDurchschnitt schwelleGrossBeschaeftigte)
 
+/-- Art. 3 Abs. 10: **Zwei-Geschäftsjahres-Kontinuitätsregel** für die Kleinstunternehmens-Kategorie
+    (Art. 3 Abs. 1; vgl. Kommissionsmitteilung `C/2024/6792`, FAQ 1–2). Ein Eintritt in den oder
+    Austritt aus dem Kleinststatus wirkt sich auf die Ausnahmen dieser Richtlinie (einschließlich
+    der historischen KMU-Berichtspflicht nach Art. 19a Abs. 1 a. F.) erst aus, wenn die
+    Unterschreitung bzw. Überschreitung während **zwei aufeinanderfolgenden Geschäftsjahren**
+    fortbestand.
+    * `warBisherKleinst`: Status am Ende des vorletzten Bezugszeitraums (`Option Bool`; `none` →
+      ehrlich `.offen`, sofern Vorjahr und Berichtsjahr divergieren). -/
+def istKleinstNachArt3Abs10 (warBisherKleinst : Option Bool)
+    (jahrVorher jahrAktuell : JahresKennzahlen) : Ergebnis :=
+  let k1 := istKleinstImEinzeljahr jahrVorher
+  let k2 := istKleinstImEinzeljahr jahrAktuell
+  let bisher := optionBoolZuErgebnis warBisherKleinst
+  -- Eintritt in Kleinststatus: in beiden Jahren Kleinst → `.ja`;
+  -- Austritt aus Kleinststatus: in beiden Jahren nicht Kleinst → `.nein`;
+  -- ansonsten verbleibt es beim bisherigen Status (Art. 3 Abs. 10).
+  ergebnisOder
+    (ergebnisUnd k1 k2)
+    (ergebnisUnd bisher (ergebnisOder k1 k2))
+
 /-- Art. 3 Abs. 10: **Zwei-Geschäftsjahres-Kontinuitätsregel** für die Größenkategorien der
     Absätze 1 bis 7. Ein Wechsel in oder aus dem Status „groß“ (bzw. einer Ausnahme) tritt erst ein,
     wenn die Über- oder Unterschreitung in **zwei aufeinanderfolgenden Geschäftsjahren** fortbestand.
@@ -520,6 +567,18 @@ theorem istKleinstImEinzeljahr_monoton {a b : JahresKennzahlen} (h : jahresKennz
     (optionKleinerGleich_monoton h.2.1 _)
     (optionKleinerGleich_monoton h.2.2 _)
 
+theorem istKleinstNachArt3Abs10_monoton {b₁ b₂ : Option Bool}
+    {v₁ v₂ a₁ a₂ : JahresKennzahlen}
+    (hb : optionVerfeinert b₁ b₂)
+    (hv : jahresKennzahlenVerfeinert v₁ v₂)
+    (ha : jahresKennzahlenVerfeinert a₁ a₂) :
+    verfeinert (istKleinstNachArt3Abs10 b₁ v₁ a₁) (istKleinstNachArt3Abs10 b₂ v₂ a₂) := by
+  have hk1 := istKleinstImEinzeljahr_monoton hv
+  have hk2 := istKleinstImEinzeljahr_monoton ha
+  exact ergebnisOder_monoton
+    (ergebnisUnd_monoton hk1 hk2)
+    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hb) (ergebnisOder_monoton hk1 hk2))
+
 theorem istGrossImEinzeljahr_monoton {a b : JahresKennzahlen} (h : jahresKennzahlenVerfeinert a b) :
     verfeinert (istGrossImEinzeljahr a) (istGrossImEinzeljahr b) :=
   mindestensZweiVonDrei_monoton
@@ -539,11 +598,28 @@ theorem istGrossNachArt3Abs10_monoton {b₁ b₂ : Option Bool}
     (ergebnisUnd_monoton hg1 hg2)
     (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hb) (ergebnisOder_monoton hg1 hg2))
 
-/-- Beidseitige Grenzbeweise für die Größenmerkmale des Art. 3 Abs. 1, 2 und 4 RL 2013/34/EU. -/
+/-- Beidseitige Grenzbeweise für die Größenmerkmale des Art. 3 Abs. 1, 2, 4 und 10 RL 2013/34/EU
+    (einschließlich Eintritt, Austritt und unbekanntem Vorstatus bei der Kleinstgrenze). -/
 theorem art3_groessen_grenzen :
     -- Kleinstunternehmen: exakt an der Grenze (≤) → `.ja`; bei 2 Merkmalen +1 → `.nein`
     istKleinstImEinzeljahr ⟨some 450_000, some 900_000, some 11⟩ = .ja ∧
     istKleinstImEinzeljahr ⟨some 450_001, some 900_001, some 10⟩ = .nein ∧
+    -- Zwei-Jahres-Kontinuität Art. 3 Abs. 10 für Kleinstunternehmen (Eintritt, Austritt, unbekannter Vorstatus)
+    istKleinstNachArt3Abs10 (some false)
+      ⟨some 450_001, some 900_001, some 11⟩
+      ⟨some 450_000, some 900_000, some 10⟩ = .nein ∧
+    istKleinstNachArt3Abs10 (some false)
+      ⟨some 450_000, some 900_000, some 10⟩
+      ⟨some 450_000, some 900_000, some 10⟩ = .ja ∧
+    istKleinstNachArt3Abs10 (some true)
+      ⟨some 450_000, some 900_000, some 10⟩
+      ⟨some 450_001, some 900_001, some 11⟩ = .ja ∧
+    istKleinstNachArt3Abs10 (some true)
+      ⟨some 450_001, some 900_001, some 11⟩
+      ⟨some 450_001, some 900_001, some 11⟩ = .nein ∧
+    istKleinstNachArt3Abs10 none
+      ⟨some 450_001, some 900_001, some 11⟩
+      ⟨some 450_000, some 900_000, some 10⟩ = .offen ∧
     -- Kleine Unternehmen (Standard): exakt an der Grenze → `.ja`; bei 2 Merkmalen +1 → `.nein`
     istKleinOderKleinerImEinzeljahr ⟨some 5_000_000, some 10_000_000, some 51⟩ = .ja ∧
     istKleinOderKleinerImEinzeljahr ⟨some 5_000_001, some 10_000_001, some 50⟩ = .nein ∧
@@ -551,7 +627,7 @@ theorem art3_groessen_grenzen :
     istGrossImEinzeljahr ⟨some 25_000_000, some 50_000_000, some 251⟩ = .nein ∧
     istGrossImEinzeljahr ⟨some 25_000_001, some 50_000_001, some 250⟩ = .ja ∧
     istGrossImEinzeljahr ⟨some 25_000_000, some 50_000_001, some 251⟩ = .ja ∧
-    -- Zwei-Jahres-Kontinuität Art. 3 Abs. 10: einmaliges Überschreiten reicht nicht für Eintritt,
+    -- Zwei-Jahres-Kontinuität Art. 3 Abs. 10 für große Unternehmen: einmaliges Überschreiten reicht nicht für Eintritt,
     -- einmaliges Unterschreiten reicht nicht für Austritt
     istGrossNachArt3Abs10 (some false)
       ⟨some 25_000_000, some 50_000_000, some 250⟩
@@ -569,13 +645,22 @@ theorem art3_groessen_grenzen :
 
 /-! ## Rechtsformen, Bereichsausnahmen und Omnibus-I-Schwellen (Art. 1, 19a, 29a) -/
 
-/-- Rechtsform- und Sektorkategorie nach Art. 1 Abs. 1, 3 und 4 RL 2013/34/EU. -/
+/-- Rechtsform- und Sektorkategorie nach Art. 1 Abs. 1, 3 und 4 RL 2013/34/EU.
+    **Trennungsregel (SR-2):**
+    * `anhangIOderII` steht für den unmittelbaren Rechtsformzugang nach **Art. 1 Abs. 1** (Anhang I
+      oder II — einschließlich Banken/Versicherer, die bereits als Anhang-I/II-Gesellschaft
+      organisiert sind).
+    * `versicherungsunternehmenArt1Abs3a` und `kreditinstitutArt1Abs3b` stehen für
+      Finanzunternehmen **außerhalb** von Anhang I/II, die allein über den rechtsformunabhängigen
+      Sonderzugang des **Art. 1 Abs. 3** erfasst werden (unter Omnibus I mit eigener
+      Einzel-Doppelschwelle `> 450 Mio. EUR` und `> 1 000` Beschäftigte!). -/
 inductive RechtsformCSRD where
   /-- Kapitalgesellschaft nach Anhang I oder haftungsbeschränkte Personenhandelsgesellschaft nach Anhang II (Art. 1 Abs. 1). -/
   | anhangIOderII
-  /-- Versicherungsunternehmen i. S. d. Art. 2 Abs. 1 RL 91/674/EWG unabhängig von der Rechtsform (Art. 1 Abs. 3 Buchst. a). -/
+  /-- Versicherungsunternehmen i. S. d. Art. 2 Abs. 1 RL 91/674/EWG außerhalb Anhang I/II (Sonderzugang Art. 1 Abs. 3 Buchst. a). -/
   | versicherungsunternehmenArt1Abs3a
-  /-- Kreditinstitut i. S. d. Art. 4 Abs. 1 Nr. 1 CRR unabhängig von der Rechtsform (Art. 1 Abs. 3 Buchst. b). -/
+  /-- Kreditinstitut i. S. d. Art. 4 Abs. 1 Nr. 1 VO (EU) Nr. 575/2013 (CRR) außerhalb Anhang I/II
+      (Sonderzugang Art. 1 Abs. 3 Buchst. b; nationale Ausnahme nach Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD)). -/
   | kreditinstitutArt1Abs3b
   /-- Europäische Finanzstabilisierungsfazilität (EFSF) — ab Omnibus I ausdrücklich ausgenommen (Art. 1 Abs. 4). -/
   | efsf
@@ -584,23 +669,6 @@ inductive RechtsformCSRD where
   /-- Sonstige Rechtsform außerhalb von Art. 1 Abs. 1 und Abs. 3. -/
   | sonstigeNichtErfasst
 deriving DecidableEq, Repr
-
-/-- Ist die Rechtsform grundsätzlich vom Anwendungsbereich der Art. 19a / 29a erfasst
-    (einschließlich der EFSF-Ausnahme erst ab Omnibus I und der mitgliedstaatlichen Ausnahmebefugnis
-    für CRR-Art.-2-Abs.-5-Institute nach Art. 1 Abs. 3 UAbs. 2)? -/
-def rechtsformErfasstArt1 (f : FassungCSRD) (rf : Option RechtsformCSRD)
-    (crrArt2Abs5NationalBefreit : Option Bool := none) : Ergebnis :=
-  match rf with
-  | none => .offen
-  | some .anhangIOderII => .ja
-  | some .versicherungsunternehmenArt1Abs3a => .ja
-  | some .kreditinstitutArt1Abs3b => optionBoolNichtZuErgebnis crrArt2Abs5NationalBefreit
-  | some .finanzproduktArt1Abs4OgawAif => .nein
-  | some .efsf =>
-    match f with
-    | .omnibusI2026 => .nein
-    | .erstfassung2022 | .stopTheClock2025 => .ja
-  | some .sonstigeNichtErfasst => .nein
 
 /-- Prüfung der Omnibus-I-Doppelschwelle (`> 450 000 000 EUR` Nettoumsatz **und** `> 1 000`
     durchschnittliche Beschäftigte) unter expliziter Unterscheidung der DE- vs. EN/FR-Bezugsjahr-Lesart. -/
@@ -613,14 +681,77 @@ def erfuelltOmnibusISchwelle (lesart : LesartBezugsjahrOmnibusI)
     | .vorangegangenesGeschaeftsjahrDe => jahrVorher.beschaeftigteDurchschnitt
   ergebnisUnd umsatzOk (optionGroesserAls beschaeftigte schwelleOmnibusBeschaeftigte)
 
+/-- **Art. 1 Abs. 1 & Abs. 4 RL 2013/34/EU:** Unmittelbarer Zugang über Anhang I / II (einschließlich
+    EFSF-Bereichsausnahme ab Omnibus I und stets geltender OGAW/AIF-Ausnahme). -/
+def zugangUeberAnhangIOderII (f : FassungCSRD) (rf : Option RechtsformCSRD) : Ergebnis :=
+  match rf with
+  | none => .offen
+  | some .anhangIOderII => .ja
+  | some .efsf =>
+    match f with
+    | .omnibusI2026 => .nein
+    | .erstfassung2022 | .stopTheClock2025 => .ja
+  | some .versicherungsunternehmenArt1Abs3a
+  | some .kreditinstitutArt1Abs3b
+  | some .finanzproduktArt1Abs4OgawAif
+  | some .sonstigeNichtErfasst => .nein
+
+/-- **Art. 1 Abs. 3 RL 2013/34/EU:** Gesonderter rechtsformunabhängiger Zugang für
+    Versicherungsunternehmen (Buchst. a, RL 91/674/EWG) und Kreditinstitute (Buchst. b, Definition
+    nach Art. 4 Abs. 1 Nr. 1 VO (EU) Nr. 575/2013 (CRR); nationale Ausnahmebefugnis nach
+    **Art. 1 Abs. 3 UAbs. 2 i. V. m. Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD)**).
+    * Vor Omnibus I (`erstfassung2022` / `stopTheClock2025`): keine gesonderte Einzel-Doppelschwelle
+      in Art. 1 Abs. 3.
+    * Nach Omnibus I (`omnibusI2026`): Art. 1 Abs. 3 n. F. verlangt eine **eigene Doppelschwelle
+      auf Ebene des einzelnen Unternehmens** (`> 450 Mio. EUR` und `> 1 000` Beschäftigte; in DE
+      „während des vorangegangenen Geschäftsjahres“, in EN/FR laufendes Geschäftsjahr). Fehlen
+      Einzelkennzahlen (`{}`), liefert der Sonderzugang ehrlich `.offen` — niemals `.ja` allein
+      aufgrund von Konzernkennzahlen! -/
+def sonderzugangFinanzunternehmenArt1Abs3 (f : FassungCSRD)
+    (lesartArt1Abs3 : LesartBezugsjahrOmnibusI) (rf : Option RechtsformCSRD)
+    (crdArt2Abs5NationalBefreit : Option Bool := none)
+    (einzelAktuell einzelVorher : JahresKennzahlen := {}) : Ergebnis :=
+  match rf with
+  | none => .offen
+  | some .versicherungsunternehmenArt1Abs3a =>
+    match f with
+    | .erstfassung2022 | .stopTheClock2025 => .ja
+    | .omnibusI2026 => erfuelltOmnibusISchwelle lesartArt1Abs3 einzelAktuell einzelVorher
+  | some .kreditinstitutArt1Abs3b =>
+    let nichtBefreit := optionBoolNichtZuErgebnis crdArt2Abs5NationalBefreit
+    match f with
+    | .erstfassung2022 | .stopTheClock2025 => nichtBefreit
+    | .omnibusI2026 =>
+      ergebnisUnd nichtBefreit (erfuelltOmnibusISchwelle lesartArt1Abs3 einzelAktuell einzelVorher)
+  | some .anhangIOderII
+  | some .efsf
+  | some .finanzproduktArt1Abs4OgawAif
+  | some .sonstigeNichtErfasst => .nein
+
+/-- Kombinierte Rechtsform- und Sektorzugangsprüfung nach Art. 1 Abs. 1, 3 und 4 RL 2013/34/EU:
+    entweder unmittelbarer Anhang-I/II-Zugang oder Sonderzugang nach Art. 1 Abs. 3 (mit eigener
+    Einzel-Doppelschwelle unter Omnibus I und CRD-Art.-2-Abs.-5-Nrn.-2–23-Ausnahmeprüfung). -/
+def rechtsformErfasstArt1 (f : FassungCSRD) (lesartArt1Abs3 : LesartBezugsjahrOmnibusI)
+    (rf : Option RechtsformCSRD)
+    (crdArt2Abs5NationalBefreit : Option Bool := none)
+    (einzelAktuell einzelVorher : JahresKennzahlen := {}) : Ergebnis :=
+  ergebnisOder
+    (zugangUeberAnhangIOderII f rf)
+    (sonderzugangFinanzunternehmenArt1Abs3 f lesartArt1Abs3 rf crdArt2Abs5NationalBefreit
+      einzelAktuell einzelVorher)
+
 /-- Sachverhalt zur Prüfung der Einzel-Nachhaltigkeitsberichtspflicht dem Grunde nach (Art. 19a Abs. 1). -/
 structure EinzelBerichtFallArt19a where
   rechtsform : Option RechtsformCSRD := none
-  crrArt2Abs5NationalBefreit : Option Bool := none
+  /-- Mitgliedstaatliche Befreiung nach Art. 1 Abs. 3 UAbs. 2 i. V. m.
+      **Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD)** (Kreditinstitutsbegriff nach Art. 4 Abs. 1 Nr. 1 CRR). -/
+  crdArt2Abs5NationalBefreit : Option Bool := none
   /-- Unternehmen von öffentlichem Interesse nach Art. 2 Nr. 1 Buchst. a (geregelter Markt in der EU). -/
   istBoersennotiertesPieArt2Nr1a : Option Bool := none
   /-- Bisheriger Art.-3-Abs.-4-Großstatus (nur für die Vor-Omnibus-Fassungen mit Art. 3 Abs. 10 relevant). -/
   warBisherGrossArt3 : Option Bool := none
+  /-- Bisheriger Art.-3-Abs.-1-Kleinststatus (für die historische KMU-Ausnahme mit Art. 3 Abs. 10 relevant!). -/
+  warBisherKleinstArt3 : Option Bool := none
   jahrVorher : JahresKennzahlen := {}
   jahrAktuell : JahresKennzahlen := {}
 deriving DecidableEq, Repr
@@ -628,29 +759,36 @@ deriving DecidableEq, Repr
 /-- Informationsordnung auf `EinzelBerichtFallArt19a`. -/
 def einzelBerichtFallVerfeinert (a b : EinzelBerichtFallArt19a) : Prop :=
   optionVerfeinert a.rechtsform b.rechtsform ∧
-  optionVerfeinert a.crrArt2Abs5NationalBefreit b.crrArt2Abs5NationalBefreit ∧
+  optionVerfeinert a.crdArt2Abs5NationalBefreit b.crdArt2Abs5NationalBefreit ∧
   optionVerfeinert a.istBoersennotiertesPieArt2Nr1a b.istBoersennotiertesPieArt2Nr1a ∧
   optionVerfeinert a.warBisherGrossArt3 b.warBisherGrossArt3 ∧
+  optionVerfeinert a.warBisherKleinstArt3 b.warBisherKleinstArt3 ∧
   jahresKennzahlenVerfeinert a.jahrVorher b.jahrVorher ∧
   jahresKennzahlenVerfeinert a.jahrAktuell b.jahrAktuell
 
-/-- Art. 19a Abs. 1 RL 2013/34/EU: Einzel-Nachhaltigkeitsberichtspflicht dem Grunde nach
-    (ohne Befreiungen nach Abs. 9–10 und ohne zeitliche Staffelung nach Art. 5 CSRD).
+/-- Art. 19a Abs. 1 RL 2013/34/EU: Einzel-Nachhaltigkeitsberichtspflicht **dem Grunde nach**
+    (materieller Dauertatbestand ohne zeitliche Staffelung nach Art. 5 CSRD, ohne befristetes
+    KMU-Opt-out nach Art. 19a Abs. 7 a. F. und ohne Konzernbefreiungen nach Abs. 9–10; für die
+    vollständige geschäftsjahresbezogene Prüfung einschließlich Übergangsjahren `2024–2026` vgl.
+    `berichtspflichtImGeschaeftsjahrArt5`).
     * Vor Omnibus I (`erstfassung2022` / `stopTheClock2025`): großes Unternehmen (Art. 3 Abs. 4
       i. V. m. Zwei-Jahres-Regel Art. 3 Abs. 10) **oder** kapitalmarktorientiertes KMU ohne
-      Kleinstunternehmen (Art. 2 Nr. 1 Buchst. a).
+      Kleinstunternehmen (Art. 2 Nr. 1 Buchst. a i. V. m. Art. 3 Abs. 1 und **Art. 3 Abs. 10**!).
     * Nach Omnibus I (`omnibusI2026`): ausschließlich `> 450 000 000 EUR` Nettoumsatzerlöse **und**
       `> 1 000` Beschäftigte (mit expliziter Bezugsjahr-Lesart und **ohne** Art.-3-Abs.-10-Puffer!). -/
 def art19aBerichtspflichtigDemGrundeNach (f : FassungCSRD)
     (lesart : LesartBezugsjahrOmnibusI) (fall : EinzelBerichtFallArt19a) : Ergebnis :=
-  let rfOk := rechtsformErfasstArt1 f fall.rechtsform fall.crrArt2Abs5NationalBefreit
+  let rfOk :=
+    rechtsformErfasstArt1 f lesart fall.rechtsform fall.crdArt2Abs5NationalBefreit
+      fall.jahrAktuell fall.jahrVorher
   let schwellenOk :=
     match f with
     | .erstfassung2022 | .stopTheClock2025 =>
       let gross := istGrossNachArt3Abs10 fall.warBisherGrossArt3 fall.jahrVorher fall.jahrAktuell
+      let kleinst := istKleinstNachArt3Abs10 fall.warBisherKleinstArt3 fall.jahrVorher fall.jahrAktuell
       let boersenKmu :=
         ergebnisUnd (optionBoolZuErgebnis fall.istBoersennotiertesPieArt2Nr1a)
-          (ergebnisNicht (istKleinstImEinzeljahr fall.jahrAktuell))
+          (ergebnisNicht kleinst)
       ergebnisOder gross boersenKmu
     | .omnibusI2026 =>
       erfuelltOmnibusISchwelle lesart fall.jahrAktuell fall.jahrVorher
@@ -660,12 +798,20 @@ def art19aBerichtspflichtigDemGrundeNach (f : FassungCSRD)
     (Art. 29a Abs. 1 und Abs. 7a). -/
 structure KonzernBerichtFallArt29a where
   rechtsformMutter : Option RechtsformCSRD := none
-  crrArt2Abs5NationalBefreit : Option Bool := none
+  /-- Mitgliedstaatliche Befreiung nach Art. 1 Abs. 3 UAbs. 2 i. V. m.
+      **Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD)**. -/
+  crdArt2Abs5NationalBefreit : Option Bool := none
   istMutterunternehmen : Option Bool := none
   /-- Bisheriger Art.-3-Abs.-7-Großgruppenstatus (nur Vor-Omnibus mit Art. 3 Abs. 10). -/
   warBisherGrosseGruppeArt3 : Option Bool := none
+  /-- Konsolidierte Kennzahlen der Gruppe (Art. 29a Abs. 1). -/
   gruppeVorher : JahresKennzahlen := {}
   gruppeAktuell : JahresKennzahlen := {}
+  /-- **Einzelkennzahlen** des Mutterunternehmens (maßgeblich für den Sonderzugang nach
+      Art. 1 Abs. 3 n. F., wenn das Mutterunternehmen außerhalb von Anhang I/II steht; bei
+      Auslassung `{}` bleibt der Sonderzugang ehrlich `.offen`!). -/
+  mutterEinzelVorher : JahresKennzahlen := {}
+  mutterEinzelAktuell : JahresKennzahlen := {}
   /-- Art. 29a Abs. 7a (Omnibus I): Ist das Mutterunternehmen eine Beteiligungsgesellschaft
       (Art. 2 Nr. 15)? -/
   istBeteiligungsgesellschaftArt2Nr15 : Option Bool := none
@@ -680,11 +826,13 @@ deriving DecidableEq, Repr
 /-- Informationsordnung auf `KonzernBerichtFallArt29a`. -/
 def konzernBerichtFallVerfeinert (a b : KonzernBerichtFallArt29a) : Prop :=
   optionVerfeinert a.rechtsformMutter b.rechtsformMutter ∧
-  optionVerfeinert a.crrArt2Abs5NationalBefreit b.crrArt2Abs5NationalBefreit ∧
+  optionVerfeinert a.crdArt2Abs5NationalBefreit b.crdArt2Abs5NationalBefreit ∧
   optionVerfeinert a.istMutterunternehmen b.istMutterunternehmen ∧
   optionVerfeinert a.warBisherGrosseGruppeArt3 b.warBisherGrosseGruppeArt3 ∧
   jahresKennzahlenVerfeinert a.gruppeVorher b.gruppeVorher ∧
   jahresKennzahlenVerfeinert a.gruppeAktuell b.gruppeAktuell ∧
+  jahresKennzahlenVerfeinert a.mutterEinzelVorher b.mutterEinzelVorher ∧
+  jahresKennzahlenVerfeinert a.mutterEinzelAktuell b.mutterEinzelAktuell ∧
   optionVerfeinert a.istBeteiligungsgesellschaftArt2Nr15 b.istBeteiligungsgesellschaftArt2Nr15 ∧
   optionVerfeinert a.tochterGeschaeftsmodelleUnabhaengig b.tochterGeschaeftsmodelleUnabhaengig ∧
   optionVerfeinert a.waehltHoldingBefreiungArt29aAbs7a b.waehltHoldingBefreiungArt29aAbs7a
@@ -699,9 +847,19 @@ def holdingBefreiungGreiftArt29aAbs7a (f : FassungCSRD) (fall : KonzernBerichtFa
         (optionBoolZuErgebnis fall.waehltHoldingBefreiungArt29aAbs7a))
 
 /-- Art. 29a Abs. 1 und Abs. 7a RL 2013/34/EU: Konsolidierte Nachhaltigkeitsberichtspflicht
-    dem Grunde nach (ohne Befreiung für Zwischenmutterunternehmen nach Abs. 8–9). -/
-def art29aBerichtspflichtigDemGrundeNach (f : FassungCSRD) (fall : KonzernBerichtFallArt29a) : Ergebnis :=
-  let rfOk := rechtsformErfasstArt1 f fall.rechtsformMutter fall.crrArt2Abs5NationalBefreit
+    dem Grunde nach (ohne Befreiung für Zwischenmutterunternehmen nach Abs. 8–9).
+    * **Getrennter Finanzunternehmens-Sonderzugang (`SR-2`):** Für Versicherungen und
+      Kreditinstitute außerhalb von Anhang I/II prüft `rechtsformErfasstArt1` unter Omnibus I
+      die **eigene Einzel-Doppelschwelle des Art. 1 Abs. 3 n. F.** anhand von `mutterEinzelAktuell`
+      / `mutterEinzelVorher` und `lesartArt1Abs3` (in DE „während des vorangegangenen
+      Geschäftsjahres“ — abweichend von Art. 29a Abs. 1, der in DE/EN/FR auf das laufende
+      Geschäftsjahr abstellt!). Fehlen Einzeldaten des Mutterunternehmens, bleibt das Ergebnis
+      ehrlich `.offen`. -/
+def art29aBerichtspflichtigDemGrundeNach (f : FassungCSRD) (fall : KonzernBerichtFallArt29a)
+    (lesartArt1Abs3 : LesartBezugsjahrOmnibusI := .laufendesGeschaeftsjahrEnFr) : Ergebnis :=
+  let rfOk :=
+    rechtsformErfasstArt1 f lesartArt1Abs3 fall.rechtsformMutter fall.crdArt2Abs5NationalBefreit
+      fall.mutterEinzelAktuell fall.mutterEinzelVorher
   let mutterOk := optionBoolZuErgebnis fall.istMutterunternehmen
   let schwellenOk :=
     match f with
@@ -713,23 +871,6 @@ def art29aBerichtspflichtigDemGrundeNach (f : FassungCSRD) (fall : KonzernBerich
   let nichtHoldingBefreit := ergebnisNicht (holdingBefreiungGreiftArt29aAbs7a f fall)
   ergebnisUnd rfOk (ergebnisUnd mutterOk (ergebnisUnd schwellenOk nichtHoldingBefreit))
 
-theorem rechtsformErfasstArt1_monoton (f : FassungCSRD)
-    {r₁ r₂ : Option RechtsformCSRD} {c₁ c₂ : Option Bool}
-    (hr : optionVerfeinert r₁ r₂) (hc : optionVerfeinert c₁ c₂) :
-    verfeinert (rechtsformErfasstArt1 f r₁ c₁) (rechtsformErfasstArt1 f r₂ c₂) := by
-  rcases hr with rfl | rfl
-  · exact Or.inl rfl
-  · cases r₁ with
-    | none => exact Or.inl rfl
-    | some rf =>
-      cases rf <;> simp only [rechtsformErfasstArt1]
-      · exact verfeinert_refl _
-      · exact verfeinert_refl _
-      · exact optionBoolNichtZuErgebnis_monoton hc
-      · exact verfeinert_refl _
-      · exact verfeinert_refl _
-      · exact verfeinert_refl _
-
 theorem erfuelltOmnibusISchwelle_monoton (l : LesartBezugsjahrOmnibusI)
     {a₁ a₂ v₁ v₂ : JahresKennzahlen}
     (ha : jahresKennzahlenVerfeinert a₁ a₂) (hv : jahresKennzahlenVerfeinert v₁ v₂) :
@@ -738,35 +879,81 @@ theorem erfuelltOmnibusISchwelle_monoton (l : LesartBezugsjahrOmnibusI)
   · exact ergebnisUnd_monoton (optionGroesserAls_monoton ha.2.1 _) (optionGroesserAls_monoton ha.2.2 _)
   · exact ergebnisUnd_monoton (optionGroesserAls_monoton ha.2.1 _) (optionGroesserAls_monoton hv.2.2 _)
 
+theorem zugangUeberAnhangIOderII_monoton (f : FassungCSRD)
+    {r₁ r₂ : Option RechtsformCSRD} (hr : optionVerfeinert r₁ r₂) :
+    verfeinert (zugangUeberAnhangIOderII f r₁) (zugangUeberAnhangIOderII f r₂) := by
+  rcases hr with rfl | rfl
+  · exact Or.inl rfl
+  · exact verfeinert_refl _
+
+theorem sonderzugangFinanzunternehmenArt1Abs3_monoton (f : FassungCSRD)
+    (l : LesartBezugsjahrOmnibusI)
+    {r₁ r₂ : Option RechtsformCSRD} {c₁ c₂ : Option Bool}
+    {a₁ a₂ v₁ v₂ : JahresKennzahlen}
+    (hr : optionVerfeinert r₁ r₂) (hc : optionVerfeinert c₁ c₂)
+    (ha : jahresKennzahlenVerfeinert a₁ a₂) (hv : jahresKennzahlenVerfeinert v₁ v₂) :
+    verfeinert (sonderzugangFinanzunternehmenArt1Abs3 f l r₁ c₁ a₁ v₁)
+      (sonderzugangFinanzunternehmenArt1Abs3 f l r₂ c₂ a₂ v₂) := by
+  rcases hr with rfl | rfl
+  · exact Or.inl rfl
+  · cases r₁ with
+    | none => exact Or.inl rfl
+    | some rf =>
+      cases rf <;> simp only [sonderzugangFinanzunternehmenArt1Abs3]
+      · exact verfeinert_refl _
+      · cases f
+        · exact verfeinert_refl _
+        · exact verfeinert_refl _
+        · exact erfuelltOmnibusISchwelle_monoton l ha hv
+      · cases f
+        · exact optionBoolNichtZuErgebnis_monoton hc
+        · exact optionBoolNichtZuErgebnis_monoton hc
+        · exact ergebnisUnd_monoton (optionBoolNichtZuErgebnis_monoton hc)
+            (erfuelltOmnibusISchwelle_monoton l ha hv)
+      · exact verfeinert_refl _
+      · exact verfeinert_refl _
+      · exact verfeinert_refl _
+
+theorem rechtsformErfasstArt1_monoton (f : FassungCSRD) (l : LesartBezugsjahrOmnibusI)
+    {r₁ r₂ : Option RechtsformCSRD} {c₁ c₂ : Option Bool}
+    {a₁ a₂ v₁ v₂ : JahresKennzahlen}
+    (hr : optionVerfeinert r₁ r₂) (hc : optionVerfeinert c₁ c₂)
+    (ha : jahresKennzahlenVerfeinert a₁ a₂) (hv : jahresKennzahlenVerfeinert v₁ v₂) :
+    verfeinert (rechtsformErfasstArt1 f l r₁ c₁ a₁ v₁)
+      (rechtsformErfasstArt1 f l r₂ c₂ a₂ v₂) :=
+  ergebnisOder_monoton
+    (zugangUeberAnhangIOderII_monoton f hr)
+    (sonderzugangFinanzunternehmenArt1Abs3_monoton f l hr hc ha hv)
+
 theorem art19aBerichtspflichtig_monoton (f : FassungCSRD) (l : LesartBezugsjahrOmnibusI)
     {a b : EinzelBerichtFallArt19a} (h : einzelBerichtFallVerfeinert a b) :
     verfeinert (art19aBerichtspflichtigDemGrundeNach f l a)
       (art19aBerichtspflichtigDemGrundeNach f l b) := by
-  rcases h with ⟨hrf, hcrr, hpie, hwar, hv, ha⟩
+  rcases h with ⟨hrf, hcrd, hpie, hwar, hwkl, hv, ha⟩
   unfold art19aBerichtspflichtigDemGrundeNach
-  apply ergebnisUnd_monoton (rechtsformErfasstArt1_monoton f hrf hcrr)
+  apply ergebnisUnd_monoton (rechtsformErfasstArt1_monoton f l hrf hcrd ha hv)
   cases f
   · exact ergebnisOder_monoton (istGrossNachArt3Abs10_monoton hwar hv ha)
       (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hpie)
-        (ergebnisNicht_monoton (istKleinstImEinzeljahr_monoton ha)))
+        (ergebnisNicht_monoton (istKleinstNachArt3Abs10_monoton hwkl hv ha)))
   · exact ergebnisOder_monoton (istGrossNachArt3Abs10_monoton hwar hv ha)
       (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hpie)
-        (ergebnisNicht_monoton (istKleinstImEinzeljahr_monoton ha)))
+        (ergebnisNicht_monoton (istKleinstNachArt3Abs10_monoton hwkl hv ha)))
   · exact erfuelltOmnibusISchwelle_monoton l ha hv
 
-theorem art29aBerichtspflichtig_monoton (f : FassungCSRD)
+theorem art29aBerichtspflichtig_monoton (f : FassungCSRD) (l : LesartBezugsjahrOmnibusI)
     {a b : KonzernBerichtFallArt29a} (h : konzernBerichtFallVerfeinert a b) :
-    verfeinert (art29aBerichtspflichtigDemGrundeNach f a)
-      (art29aBerichtspflichtigDemGrundeNach f b) := by
-  rcases h with ⟨hrf, hcrr, hmut, hwar, hv, ha, hbet, hunab, hwaehl⟩
+    verfeinert (art29aBerichtspflichtigDemGrundeNach f a l)
+      (art29aBerichtspflichtigDemGrundeNach f b l) := by
+  rcases h with ⟨hrf, hcrd, hmut, hwar, hgv, hga, hmv, hma, hbet, hunab, hwaehl⟩
   unfold art29aBerichtspflichtigDemGrundeNach
-  apply ergebnisUnd_monoton (rechtsformErfasstArt1_monoton f hrf hcrr)
+  apply ergebnisUnd_monoton (rechtsformErfasstArt1_monoton f l hrf hcrd hma hmv)
   apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
   apply ergebnisUnd_monoton
   · cases f
-    · exact istGrossNachArt3Abs10_monoton hwar hv ha
-    · exact istGrossNachArt3Abs10_monoton hwar hv ha
-    · exact erfuelltOmnibusISchwelle_monoton .laufendesGeschaeftsjahrEnFr ha hv
+    · exact istGrossNachArt3Abs10_monoton hwar hgv hga
+    · exact istGrossNachArt3Abs10_monoton hwar hgv hga
+    · exact erfuelltOmnibusISchwelle_monoton .laufendesGeschaeftsjahrEnFr hga hgv
   · apply ergebnisNicht_monoton
     cases f
     · exact verfeinert_refl .nein
@@ -775,9 +962,9 @@ theorem art29aBerichtspflichtig_monoton (f : FassungCSRD)
         (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hunab)
           (optionBoolZuErgebnis_monoton hwaehl))
 
-/-! ## Zeitliche Staffelung nach Art. 5 Abs. 2 CSRD (Wellen 1–4, Stop-the-Clock & Welle-1-Opt-out) -/
+/-! ## Zeitliche Staffelung nach Art. 5 Abs. 2 CSRD (Wellen 1–4, Stop-the-Clock, Welle-1-Opt-out & einheitliche Geschäftsjahresprüfung) -/
 
-/-- Stichtage des Art. 5 Abs. 2 CSRD über alle drei Fassungen. -/
+/-- Stichtage des Art. 5 Abs. 2 CSRD und des Art. 19a Abs. 7 a. F. über alle drei Fassungen. -/
 def stichtagWelle1Beginn : DatumZahl := 20240101
 def stichtagWelle2Alt : DatumZahl := 20250101
 def stichtagWelle1OptOutBeginn : DatumZahl := 20250101
@@ -786,6 +973,8 @@ def stichtagWelle1EndeOmnibusI : DatumZahl := 20261231
 def stichtagWelle2Neu : DatumZahl := 20270101
 def stichtagWelle3StopTheClock : DatumZahl := 20280101
 def stichtagWelle4Drittland : DatumZahl := 20280101
+/-- Art. 19a Abs. 7 a. F. (`32022L2464`): KMU-Opt-out gilt nur für Geschäftsjahre vor dem `1. 1. 2028`. -/
+def stichtagKmuOptOutEndeAlt : DatumZahl := 20280101
 
 /-- Die vier Anwendungswellen des Art. 5 Abs. 2 CSRD. -/
 inductive WelleCSRD where
@@ -812,76 +1001,545 @@ def anwendungsbeginnWelleArt5 (f : FassungCSRD) (w : WelleCSRD) : Option DatumZa
   | .omnibusI2026, .welle3BoersenKmuUndSnci => none
   | _, .welle4DrittlandArt40a => some stichtagWelle4Drittland
 
-/-- Prüft die zeitliche Anwendbarkeit nach Art. 5 Abs. 2 CSRD für ein Geschäftsjahr, das am
-    `geschaeftsjahrBeginn` beginnt — einschließlich der **Omnibus-I-Begrenzung der Welle 1**
-    auf Geschäftsjahre `20240101 .. 20261231` und des **mitgliedstaatlichen Welle-1-Opt-outs**
-    (Art. 5 Abs. 2 UAbs. 4) für `20250101 .. 20261231`, sofern das Unternehmen die neuen
-    Omnibus-I-Schwellen (`> 450 Mio. EUR` & `> 1 000`) nicht überschreitet!
-    * `erfuelltNeueOmnibusSchwelle`: Ergebnis von `erfuelltOmnibusISchwelle` (für Welle 1 unter Omnibus I).
-    * `msNutztWelle1OptOut2025_2026`: Macht der Mitgliedstaat vom Wahlrecht des Art. 5 Abs. 2 UAbs. 4
-      Gebrauch (`none` → ehrlich `.offen` für Welle-1-Entlastungskandidaten in 2025–2026)? -/
-def zeitlichAnwendbarArt5 (f : FassungCSRD) (w : WelleCSRD) (geschaeftsjahrBeginn : DatumZahl)
-    (erfuelltNeueOmnibusSchwelle : Ergebnis := .offen)
-    (msNutztWelle1OptOut2025_2026 : Option Bool := none) : Ergebnis :=
+/-- **Reines Kalender-Zeitfenster** einer Anwendungswelle nach Art. 5 Abs. 2 CSRD (ohne materielle
+    Schwellen- oder Opt-out-Prüfung!).
+    * Unter Omnibus I gilt Welle 1 ausschließlich für Geschäftsjahre `20240101 .. 20261231`; ab
+      `20270101` liefert `.welle1PieUeber500` zwingend `false` (ab 2027 greift allein Buchst. b!).
+    * Welle 3 liefert unter Omnibus I stets `false` (gestrichen). -/
+def zeitfensterWelleArt5 (f : FassungCSRD) (w : WelleCSRD) (geschaeftsjahrBeginn : DatumZahl) : Bool :=
   match f, w with
   | .omnibusI2026, .welle1PieUeber500 =>
-    if geschaeftsjahrBeginn < stichtagWelle1Beginn then .nein
-    else if geschaeftsjahrBeginn < stichtagWelle1OptOutBeginn then .ja
-    else if geschaeftsjahrBeginn ≤ stichtagWelle1EndeOmnibusI then
-      -- 2025–2026: Unternehmen oberhalb der neuen Omnibus-Schwelle bleiben zwingend pflichtig (`.ja`);
-      -- Unternehmen unterhalb der neuen Schwelle können vom MS befreit werden (`.nein` bei Opt-out, `.ja` ohne Opt-out, `.offen` bei `none`).
-      ergebnisOder erfuelltNeueOmnibusSchwelle
-        (optionBoolNichtZuErgebnis msNutztWelle1OptOut2025_2026)
-    else
-      -- Ab 1. 1. 2027 greift ausschließlich Buchst. b (neue Omnibus-I-Schwelle)!
-      erfuelltNeueOmnibusSchwelle
+    stichtagWelle1Beginn ≤ geschaeftsjahrBeginn && geschaeftsjahrBeginn ≤ stichtagWelle1EndeOmnibusI
   | _, _ =>
     match anwendungsbeginnWelleArt5 f w with
-    | none => .nein
-    | some start => vonBool (geschaeftsjahrBeginn ≥ start)
+    | none => false
+    | some start => geschaeftsjahrBeginn ≥ start
 
-theorem zeitlichAnwendbarArt5_monoton (f : FassungCSRD) (w : WelleCSRD) (d : DatumZahl)
-    {s₁ s₂ : Ergebnis} {o₁ o₂ : Option Bool}
-    (hs : verfeinert s₁ s₂) (ho : optionVerfeinert o₁ o₂) :
-    verfeinert (zeitlichAnwendbarArt5 f w d s₁ o₁) (zeitlichAnwendbarArt5 f w d s₂ o₂) := by
-  cases f <;> cases w <;> simp only [zeitlichAnwendbarArt5]
-  all_goals try exact verfeinert_refl _
-  split
+/-- **Art. 5 Abs. 2 UAbs. 4 CSRD (Omnibus I):** Mitgliedstaatliches Welle-1-Opt-out für
+    Geschäftsjahre, die zwischen dem `1. 1. 2025` und dem `31. 12. 2026` beginnen.
+    **Bezugsjahr (DE / EN / FR einheitlich):** In allen drei Sprachfassungen stellt Unterabs. 4
+    ausschließlich auf die Kennzahlen des **laufenden Geschäftsjahres** ab („während des
+    Geschäftsjahres“ / „during the financial year“ / „au cours de l'exercice“). Daher nimmt diese
+    Funktion bewusst **keinen** Vorjahres- oder Lesart-Parameter entgegen!
+    * Überschreitet das Unternehmen (bzw. die Gruppe) im laufenden Geschäftsjahr beide Omnibus-I-
+      Schwellen (`> 450 Mio. EUR` und `> 1 000`), kann es nicht befreit werden (`.nein`).
+    * Bleibt mindestens eine Schwelle im laufenden Geschäftsjahr unüberschritten, greift das
+      Opt-out genau bei Ausübung durch den Mitgliedstaat (`some true` → `.ja`, `some false` → `.nein`,
+      `none` → `.offen`). -/
+def welle1OptOutGreiftArt5Abs2Uabs4 (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
+    (kennzahlenLaufendesJahr : JahresKennzahlen)
+    (msNutztWelle1OptOut2025_2026 : Option Bool := none) : Ergebnis :=
+  match f with
+  | .erstfassung2022 | .stopTheClock2025 => .nein
+  | .omnibusI2026 =>
+    if geschaeftsjahrBeginn < stichtagWelle1OptOutBeginn ||
+       geschaeftsjahrBeginn > stichtagWelle1EndeOmnibusI then .nein
+    else
+      let unterOmnibusSchwelleLaufend :=
+        ergebnisNicht (erfuelltOmnibusISchwelle .laufendesGeschaeftsjahrEnFr kennzahlenLaufendesJahr {})
+      ergebnisUnd unterOmnibusSchwelleLaufend
+        (optionBoolZuErgebnis msNutztWelle1OptOut2025_2026)
+
+theorem welle1OptOutGreiftArt5Abs2Uabs4_monoton (f : FassungCSRD) (d : DatumZahl)
+    {k₁ k₂ : JahresKennzahlen} {o₁ o₂ : Option Bool}
+    (hk : jahresKennzahlenVerfeinert k₁ k₂) (ho : optionVerfeinert o₁ o₂) :
+    verfeinert (welle1OptOutGreiftArt5Abs2Uabs4 f d k₁ o₁)
+      (welle1OptOutGreiftArt5Abs2Uabs4 f d k₂ o₂) := by
+  cases f <;> simp only [welle1OptOutGreiftArt5Abs2Uabs4]
+  · exact verfeinert_refl .nein
   · exact verfeinert_refl .nein
   · split
-    · exact verfeinert_refl .ja
-    · split
-      · exact ergebnisOder_monoton hs (optionBoolNichtZuErgebnis_monoton ho)
-      · exact hs
+    · exact verfeinert_refl .nein
+    · exact ergebnisUnd_monoton
+        (ergebnisNicht_monoton (erfuelltOmnibusISchwelle_monoton .laufendesGeschaeftsjahrEnFr hk
+          ⟨optionVerfeinert_refl _, optionVerfeinert_refl _, optionVerfeinert_refl _⟩))
+        (optionBoolZuErgebnis_monoton ho)
 
-/-- Beidseitige Stichtags-Grenzbeweise für Art. 5 Abs. 2 CSRD über alle drei Fassungen und Wellen. -/
+/-- Regelungspfad im gestaffelten Anwendungsbereich des Art. 5 Abs. 2 CSRD:
+    * `einzelUnternehmenArt19a`: Art. 5 Abs. 2 UAbs. 1 Buchst. a/b Ziff. i (Art. 19a RL 2013/34/EU;
+      DE-Bezugsjahr-Divergenz in Buchst. b Ziff. i ab 2027).
+    * `konzernMutterArt29a`: Art. 5 Abs. 2 UAbs. 1 Buchst. a/b Ziff. ii (Art. 29a RL 2013/34/EU;
+      Konzern-Bezugsjahr in DE/EN/FR einheitlich laufendes Jahr; Art. 1 Abs. 3 ggf. gesondert).
+    * `emittentEinzelTransparenzRL`: Art. 5 Abs. 2 UAbs. 3 Buchst. a/b Ziff. i (Art. 2 CSRD /
+      RL 2004/109/EG; DE/EN/FR einheitlich laufendes Jahr).
+    * `emittentKonzernTransparenzRL`: Art. 5 Abs. 2 UAbs. 3 Buchst. a/b Ziff. ii (Art. 2 CSRD /
+      RL 2004/109/EG; DE/EN/FR einheitlich laufendes Jahr). -/
+inductive BerichtspfadArt5 where
+  | einzelUnternehmenArt19a
+  | konzernMutterArt29a
+  | emittentEinzelTransparenzRL
+  | emittentKonzernTransparenzRL
+deriving DecidableEq, Repr
+
+/-- Ausführbare Zuordnung zum **Welle-1-Tatbestand** nach Art. 5 Abs. 2 UAbs. 1 Buchst. a Ziff. i–ii
+    bzw. UAbs. 3 Buchst. a Ziff. i–ii CSRD: großes Unternehmen / große Gruppe nach Art. 3 Abs. 4/7
+    i. V. m. Art. 3 Abs. 10 **und** PIE nach Art. 2 Nr. 1 (bzw. Emittent nach RL 2004/109/EG) **und**
+    `> 500` durchschnittlich während des Geschäftsjahres Beschäftigte (`schwelleWelle1Beschaeftigte`). -/
+def erfuelltWelle1TatbestandArt5Abs2a (istPieOderEmittent : Option Bool)
+    (warBisherGrossArt3 : Option Bool) (vorjahrKennzahlen aktuellKennzahlen : JahresKennzahlen) : Ergebnis :=
+  let gross := istGrossNachArt3Abs10 warBisherGrossArt3 vorjahrKennzahlen aktuellKennzahlen
+  let ueber500 := optionGroesserAls aktuellKennzahlen.beschaeftigteDurchschnitt schwelleWelle1Beschaeftigte
+  ergebnisUnd (optionBoolZuErgebnis istPieOderEmittent) (ergebnisUnd gross ueber500)
+
+theorem erfuelltWelle1TatbestandArt5Abs2a_monoton
+    {p₁ p₂ g₁ g₂ : Option Bool} {v₁ v₂ a₁ a₂ : JahresKennzahlen}
+    (hp : optionVerfeinert p₁ p₂) (hg : optionVerfeinert g₁ g₂)
+    (hv : jahresKennzahlenVerfeinert v₁ v₂) (ha : jahresKennzahlenVerfeinert a₁ a₂) :
+    verfeinert (erfuelltWelle1TatbestandArt5Abs2a p₁ g₁ v₁ a₁)
+      (erfuelltWelle1TatbestandArt5Abs2a p₂ g₂ v₂ a₂) :=
+  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hp)
+    (ergebnisUnd_monoton (istGrossNachArt3Abs10_monoton hg hv ha)
+      (optionGroesserAls_monoton ha.2.2 _))
+
+/-- Einheitlicher Sachverhalt zur konsistenten zeitlich-materiellen Prüfung der
+    Nachhaltigkeitsberichtspflicht in einem konkreten Geschäftsjahr nach Art. 5 Abs. 2 CSRD
+    i. V. m. Art. 19a / Art. 29a RL 2013/34/EU bzw. Art. 2 CSRD (Transparenz-RL 2004/109/EG).
+    Trennt sauber zwischen Übergangszeitraum `2024–2026` (ursprünglicher Welle-1-Tatbestand `> 500`
+    + laufendes Welle-1-Opt-out `2025–2026`) und Dauerregime `2027+` (getrennt nach Einzel-,
+    Konzern- und Emittentenpfad) sowie dem historischen KMU-Opt-out nach Art. 19a Abs. 7 a. F.
+    vor dem `1. 1. 2028`. -/
+structure GeschaeftsjahrBerichtFall where
+  pfad : BerichtspfadArt5
+  geschaeftsjahrBeginn : DatumZahl
+  rechtsform : Option RechtsformCSRD := none
+  /-- Nationale Befreiung nach Art. 1 Abs. 3 UAbs. 2 i. V. m. Art. 2 Abs. 5 Nrn. 2–23 RL 2013/36/EU (CRD). -/
+  crdArt2Abs5NationalBefreit : Option Bool := none
+  /-- Unternehmen von öffentlichem Interesse nach Art. 2 Nr. 1 RL 2013/34/EU (alle Buchst. a–d; für Welle 1). -/
+  istPieArt2Nr1 : Option Bool := none
+  /-- Kapitalmarktorientiertes PIE nach Art. 2 Nr. 1 Buchst. a (für historische KMU-Pflicht & Art. 19a Abs. 7 a. F.). -/
+  istBoersennotiertesPieArt2Nr1a : Option Bool := none
+  /-- Emittent i. S. d. Art. 2 Abs. 1 Buchst. d RL 2004/109/EG (für Art. 5 Abs. 2 UAbs. 3). -/
+  istEmittentTransparenzRL : Option Bool := none
+  /-- Ist Mutterunternehmen einer Gruppe (für Konzernpfade). -/
+  istMutterunternehmen : Option Bool := none
+  /-- Bisheriger Großstatus (Art. 3 Abs. 4 bzw. Abs. 7 i. V. m. Art. 3 Abs. 10). -/
+  warBisherGrossArt3 : Option Bool := none
+  /-- Bisheriger Kleinststatus (Art. 3 Abs. 1 i. V. m. Art. 3 Abs. 10). -/
+  warBisherKleinstArt3 : Option Bool := none
+  /-- Kennzahlen des Unternehmens (Einzelpfade) bzw. der Gruppe (Konzernpfade). -/
+  vorjahrKennzahlen : JahresKennzahlen := {}
+  aktuellKennzahlen : JahresKennzahlen := {}
+  /-- Bei Konzernpfaden ab 2027 unter Omnibus I: Einzelkennzahlen des Mutterunternehmens für
+      den Finanzunternehmens-Sonderzugang nach Art. 1 Abs. 3 n. F. -/
+  mutterEinzelVorjahr : JahresKennzahlen := {}
+  mutterEinzelAktuell : JahresKennzahlen := {}
+  /-- Art. 29a Abs. 7a (Omnibus I): Beteiligungsgesellschafts-Opt-out im Konzernpfad. -/
+  istBeteiligungsgesellschaftArt2Nr15 : Option Bool := none
+  tochterGeschaeftsmodelleUnabhaengig : Option Bool := none
+  waehltHoldingBefreiungArt29aAbs7a : Option Bool := none
+  /-- Art. 5 Abs. 2 UAbs. 4 (Omnibus I): Mitgliedstaatliches Welle-1-Opt-out für `2025–2026`. -/
+  msNutztWelle1OptOut2025_2026 : Option Bool := none
+  /-- Art. 19a Abs. 7 a. F. (`32022L2464`): KMU-Wahlrecht zur Nichtaufnahme für Geschäftsjahre
+      vor dem `1. 1. 2028`. -/
+  waehltKmuOptOutArt19aAbs7Alt : Option Bool := none
+deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `GeschaeftsjahrBerichtFall` (bei gleichem Pfad und Geschäftsjahresbeginn). -/
+def geschaeftsjahrBerichtFallVerfeinert (a b : GeschaeftsjahrBerichtFall) : Prop :=
+  a.pfad = b.pfad ∧
+  a.geschaeftsjahrBeginn = b.geschaeftsjahrBeginn ∧
+  optionVerfeinert a.rechtsform b.rechtsform ∧
+  optionVerfeinert a.crdArt2Abs5NationalBefreit b.crdArt2Abs5NationalBefreit ∧
+  optionVerfeinert a.istPieArt2Nr1 b.istPieArt2Nr1 ∧
+  optionVerfeinert a.istBoersennotiertesPieArt2Nr1a b.istBoersennotiertesPieArt2Nr1a ∧
+  optionVerfeinert a.istEmittentTransparenzRL b.istEmittentTransparenzRL ∧
+  optionVerfeinert a.istMutterunternehmen b.istMutterunternehmen ∧
+  optionVerfeinert a.warBisherGrossArt3 b.warBisherGrossArt3 ∧
+  optionVerfeinert a.warBisherKleinstArt3 b.warBisherKleinstArt3 ∧
+  jahresKennzahlenVerfeinert a.vorjahrKennzahlen b.vorjahrKennzahlen ∧
+  jahresKennzahlenVerfeinert a.aktuellKennzahlen b.aktuellKennzahlen ∧
+  jahresKennzahlenVerfeinert a.mutterEinzelVorjahr b.mutterEinzelVorjahr ∧
+  jahresKennzahlenVerfeinert a.mutterEinzelAktuell b.mutterEinzelAktuell ∧
+  optionVerfeinert a.istBeteiligungsgesellschaftArt2Nr15 b.istBeteiligungsgesellschaftArt2Nr15 ∧
+  optionVerfeinert a.tochterGeschaeftsmodelleUnabhaengig b.tochterGeschaeftsmodelleUnabhaengig ∧
+  optionVerfeinert a.waehltHoldingBefreiungArt29aAbs7a b.waehltHoldingBefreiungArt29aAbs7a ∧
+  optionVerfeinert a.msNutztWelle1OptOut2025_2026 b.msNutztWelle1OptOut2025_2026 ∧
+  optionVerfeinert a.waehltKmuOptOutArt19aAbs7Alt b.waehltKmuOptOutArt19aAbs7Alt
+
+/-- **Einheitliche zeitlich-materielle Berichtspflichtprüfung nach Art. 5 Abs. 2 CSRD (`SR-1`):**
+    Führt Zeitfenster und materielle Pflicht widerspruchsfrei zusammen (ohne Konzernbefreiungen
+    nach Art. 19a Abs. 9–10 / Art. 29a Abs. 8–9):
+    * **Omnibus I (`2024–2026`):** Wendet den ursprünglichen **Welle-1-Tatbestand (`> 500`, großes
+      PIE / großer Emittent)** an; für `2025–2026` prüft `welle1OptOutGreiftArt5Abs2Uabs4` das
+      mitgliedstaatliche Entlastungswahlrecht strikt anhand der **laufenden** Jahreskennzahlen.
+      Bei Bilanz-RL-Pfaden in `2024–2026` gilt noch der vor-2027er Rechtsformzugang für Art. 1 Abs. 3
+      (bei geltender EFSF-, OGAW- und AIF-Bereichsausnahme des Art. 1 Abs. 4).
+    * **Omnibus I (`2027+`):** Trennt exakt zwischen
+      - Einzelunternehmen (`Art. 19a` / `Art. 5 Abs. 2 UAbs. 1 Buchst. b Ziff. i`, mit `lesart`),
+      - Konzernmutter (`Art. 29a` / `Art. 5 Abs. 2 UAbs. 1 Buchst. b Ziff. ii`, Konzern laufendes
+        Jahr, Art. 1 Abs. 3 mit `mutterEinzel*` & `lesart`, plus Holding-Opt-out Art. 29a Abs. 7a),
+      - Einzel-Emittent (`Art. 5 Abs. 2 UAbs. 3 Buchst. b Ziff. i`, DE/EN/FR laufendes Jahr),
+      - Konzern-Emittent (`Art. 5 Abs. 2 UAbs. 3 Buchst. b Ziff. ii`, DE/EN/FR laufendes Jahr, plus
+        Holding-Opt-out Art. 29a Abs. 7a).
+    * **Erstfassung 2022 & Stop-the-Clock 2025:** Prüft Welle 1 (`2024+`), Welle 2 (`2025+` bzw.
+      `2027+`) und Welle 3 (`2026+` bzw. `2028+`) einschließlich des befristeten KMU-Opt-outs nach
+      **Art. 19a Abs. 7 a. F.** vor dem `1. 1. 2028`. -/
+def berichtspflichtImGeschaeftsjahrArt5 (f : FassungCSRD)
+    (lesart : LesartBezugsjahrOmnibusI) (fall : GeschaeftsjahrBerichtFall) : Ergebnis :=
+  let d := fall.geschaeftsjahrBeginn
+  if d < stichtagWelle1Beginn then .nein
+  else
+    let rfHistorischOderUebergang :=
+      match fall.rechtsform with
+      | none => .offen
+      | some .anhangIOderII => .ja
+      | some .versicherungsunternehmenArt1Abs3a => .ja
+      | some .kreditinstitutArt1Abs3b => optionBoolNichtZuErgebnis fall.crdArt2Abs5NationalBefreit
+      | some .finanzproduktArt1Abs4OgawAif => .nein
+      | some .efsf =>
+        match f with
+        | .omnibusI2026 => .nein
+        | .erstfassung2022 | .stopTheClock2025 => .ja
+      | some .sonstigeNichtErfasst => .nein
+    let holdingOptOut :=
+      match f with
+      | .erstfassung2022 | .stopTheClock2025 => .nein
+      | .omnibusI2026 =>
+        ergebnisUnd (optionBoolZuErgebnis fall.istBeteiligungsgesellschaftArt2Nr15)
+          (ergebnisUnd (optionBoolZuErgebnis fall.tochterGeschaeftsmodelleUnabhaengig)
+            (optionBoolZuErgebnis fall.waehltHoldingBefreiungArt29aAbs7a))
+    match f with
+    | .omnibusI2026 =>
+      if d ≤ stichtagWelle1EndeOmnibusI then
+        -- 2024–2026: Ursprünglicher Welle-1-Tatbestand (> 500) + laufendes Opt-out 2025–2026 (UAbs. 4)
+        let optOut :=
+          welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 d fall.aktuellKennzahlen
+            fall.msNutztWelle1OptOut2025_2026
+        let welle1Basis :=
+          match fall.pfad with
+          | .einzelUnternehmenArt19a =>
+            ergebnisUnd rfHistorischOderUebergang
+              (erfuelltWelle1TatbestandArt5Abs2a fall.istPieArt2Nr1 fall.warBisherGrossArt3
+                fall.vorjahrKennzahlen fall.aktuellKennzahlen)
+          | .konzernMutterArt29a =>
+            ergebnisUnd rfHistorischOderUebergang
+              (ergebnisUnd (optionBoolZuErgebnis fall.istMutterunternehmen)
+                (erfuelltWelle1TatbestandArt5Abs2a fall.istPieArt2Nr1 fall.warBisherGrossArt3
+                  fall.vorjahrKennzahlen fall.aktuellKennzahlen))
+          | .emittentEinzelTransparenzRL =>
+            erfuelltWelle1TatbestandArt5Abs2a fall.istEmittentTransparenzRL fall.warBisherGrossArt3
+              fall.vorjahrKennzahlen fall.aktuellKennzahlen
+          | .emittentKonzernTransparenzRL =>
+            ergebnisUnd (optionBoolZuErgebnis fall.istMutterunternehmen)
+              (erfuelltWelle1TatbestandArt5Abs2a fall.istEmittentTransparenzRL fall.warBisherGrossArt3
+                fall.vorjahrKennzahlen fall.aktuellKennzahlen)
+        ergebnisUnd welle1Basis (ergebnisNicht optOut)
+      else
+        -- Ab 1. 1. 2027: Omnibus-I-Dauerregime getrennt nach Einzel-, Konzern- und Emittentenpfad
+        match fall.pfad with
+        | .einzelUnternehmenArt19a =>
+          art19aBerichtspflichtigDemGrundeNach .omnibusI2026 lesart
+            { rechtsform := fall.rechtsform
+              crdArt2Abs5NationalBefreit := fall.crdArt2Abs5NationalBefreit
+              jahrVorher := fall.vorjahrKennzahlen
+              jahrAktuell := fall.aktuellKennzahlen }
+        | .konzernMutterArt29a =>
+          art29aBerichtspflichtigDemGrundeNach .omnibusI2026
+            { rechtsformMutter := fall.rechtsform
+              crdArt2Abs5NationalBefreit := fall.crdArt2Abs5NationalBefreit
+              istMutterunternehmen := fall.istMutterunternehmen
+              gruppeVorher := fall.vorjahrKennzahlen
+              gruppeAktuell := fall.aktuellKennzahlen
+              mutterEinzelVorher := fall.mutterEinzelVorjahr
+              mutterEinzelAktuell := fall.mutterEinzelAktuell
+              istBeteiligungsgesellschaftArt2Nr15 := fall.istBeteiligungsgesellschaftArt2Nr15
+              tochterGeschaeftsmodelleUnabhaengig := fall.tochterGeschaeftsmodelleUnabhaengig
+              waehltHoldingBefreiungArt29aAbs7a := fall.waehltHoldingBefreiungArt29aAbs7a }
+            lesart
+        | .emittentEinzelTransparenzRL =>
+          -- Art. 5 Abs. 2 UAbs. 3 Buchst. b Ziff. i: DE, EN und FR einheitlich laufendes Geschäftsjahr!
+          ergebnisUnd (optionBoolZuErgebnis fall.istEmittentTransparenzRL)
+            (erfuelltOmnibusISchwelle .laufendesGeschaeftsjahrEnFr fall.aktuellKennzahlen fall.vorjahrKennzahlen)
+        | .emittentKonzernTransparenzRL =>
+          -- Art. 5 Abs. 2 UAbs. 3 Buchst. b Ziff. ii: DE, EN und FR einheitlich laufendes Geschäftsjahr!
+          ergebnisUnd (optionBoolZuErgebnis fall.istEmittentTransparenzRL)
+            (ergebnisUnd (optionBoolZuErgebnis fall.istMutterunternehmen)
+              (ergebnisUnd
+                (erfuelltOmnibusISchwelle .laufendesGeschaeftsjahrEnFr fall.aktuellKennzahlen fall.vorjahrKennzahlen)
+                (ergebnisNicht holdingOptOut)))
+    | .erstfassung2022 | .stopTheClock2025 =>
+      let w2Aktiv := zeitfensterWelleArt5 f .welle2GrosseBzwOmnibus d
+      let w3Aktiv := zeitfensterWelleArt5 f .welle3BoersenKmuUndSnci d
+      let gross := istGrossNachArt3Abs10 fall.warBisherGrossArt3 fall.vorjahrKennzahlen fall.aktuellKennzahlen
+      let kleinst := istKleinstNachArt3Abs10 fall.warBisherKleinstArt3 fall.vorjahrKennzahlen fall.aktuellKennzahlen
+      let kmuOptOut :=
+        if d < stichtagKmuOptOutEndeAlt then optionBoolZuErgebnis fall.waehltKmuOptOutArt19aAbs7Alt
+        else .nein
+      match fall.pfad with
+      | .einzelUnternehmenArt19a =>
+        let w1 := erfuelltWelle1TatbestandArt5Abs2a fall.istPieArt2Nr1 fall.warBisherGrossArt3
+          fall.vorjahrKennzahlen fall.aktuellKennzahlen
+        let w2 := if w2Aktiv then gross else .nein
+        let w3 :=
+          if w3Aktiv then
+            ergebnisUnd (optionBoolZuErgebnis fall.istBoersennotiertesPieArt2Nr1a)
+              (ergebnisUnd (ergebnisNicht kleinst) (ergebnisNicht kmuOptOut))
+          else .nein
+        ergebnisUnd rfHistorischOderUebergang (ergebnisOder w1 (ergebnisOder w2 w3))
+      | .konzernMutterArt29a =>
+        let w1 := erfuelltWelle1TatbestandArt5Abs2a fall.istPieArt2Nr1 fall.warBisherGrossArt3
+          fall.vorjahrKennzahlen fall.aktuellKennzahlen
+        let w2 := if w2Aktiv then gross else .nein
+        ergebnisUnd rfHistorischOderUebergang
+          (ergebnisUnd (optionBoolZuErgebnis fall.istMutterunternehmen) (ergebnisOder w1 w2))
+      | .emittentEinzelTransparenzRL =>
+        let emOk := optionBoolZuErgebnis fall.istEmittentTransparenzRL
+        let w1 := erfuelltWelle1TatbestandArt5Abs2a fall.istEmittentTransparenzRL fall.warBisherGrossArt3
+          fall.vorjahrKennzahlen fall.aktuellKennzahlen
+        let w2 := if w2Aktiv then ergebnisUnd emOk gross else .nein
+        let w3 :=
+          if w3Aktiv then
+            ergebnisUnd emOk (ergebnisUnd (ergebnisNicht kleinst) (ergebnisNicht kmuOptOut))
+          else .nein
+        ergebnisOder w1 (ergebnisOder w2 w3)
+      | .emittentKonzernTransparenzRL =>
+        let emOk := optionBoolZuErgebnis fall.istEmittentTransparenzRL
+        let w1 := erfuelltWelle1TatbestandArt5Abs2a fall.istEmittentTransparenzRL fall.warBisherGrossArt3
+          fall.vorjahrKennzahlen fall.aktuellKennzahlen
+        let w2 := if w2Aktiv then ergebnisUnd emOk gross else .nein
+        ergebnisUnd (optionBoolZuErgebnis fall.istMutterunternehmen) (ergebnisOder w1 w2)
+
+theorem berichtspflichtImGeschaeftsjahrArt5_monoton (f : FassungCSRD)
+    (l : LesartBezugsjahrOmnibusI) {a b : GeschaeftsjahrBerichtFall}
+    (h : geschaeftsjahrBerichtFallVerfeinert a b) :
+    verfeinert (berichtspflichtImGeschaeftsjahrArt5 f l a)
+      (berichtspflichtImGeschaeftsjahrArt5 f l b) := by
+  rcases h with ⟨hpf, hd, hrf, hcrd, hpie, hpie1a, hem, hmut, hwg, hwk, hv, ha, hmv, hma, hbet, hunab, hwaehl, hopt, hkmu⟩
+  unfold berichtspflichtImGeschaeftsjahrArt5
+  dsimp only
+  rw [hd]
+  split
+  · exact verfeinert_refl .nein
+  · have hrfHist :
+        verfeinert
+          (match a.rechtsform with
+           | none => .offen
+           | some .anhangIOderII => .ja
+           | some .versicherungsunternehmenArt1Abs3a => .ja
+           | some .kreditinstitutArt1Abs3b => optionBoolNichtZuErgebnis a.crdArt2Abs5NationalBefreit
+           | some .finanzproduktArt1Abs4OgawAif => .nein
+           | some .efsf =>
+             match f with
+             | .omnibusI2026 => .nein
+             | .erstfassung2022 | .stopTheClock2025 => .ja
+           | some .sonstigeNichtErfasst => .nein)
+          (match b.rechtsform with
+           | none => .offen
+           | some .anhangIOderII => .ja
+           | some .versicherungsunternehmenArt1Abs3a => .ja
+           | some .kreditinstitutArt1Abs3b => optionBoolNichtZuErgebnis b.crdArt2Abs5NationalBefreit
+           | some .finanzproduktArt1Abs4OgawAif => .nein
+           | some .efsf =>
+             match f with
+             | .omnibusI2026 => .nein
+             | .erstfassung2022 | .stopTheClock2025 => .ja
+           | some .sonstigeNichtErfasst => .nein) := by
+      rcases hrf with hnone | heq
+      · rw [hnone]; exact Or.inl rfl
+      · rw [heq]
+        cases b.rechtsform with
+        | none => exact Or.inl rfl
+        | some rf =>
+          cases rf
+          · exact verfeinert_refl _
+          · exact verfeinert_refl _
+          · exact optionBoolNichtZuErgebnis_monoton hcrd
+          · exact verfeinert_refl _
+          · exact verfeinert_refl _
+          · exact verfeinert_refl _
+    have hHold :
+        verfeinert
+          (match f with
+           | .erstfassung2022 | .stopTheClock2025 => .nein
+           | .omnibusI2026 =>
+             ergebnisUnd (optionBoolZuErgebnis a.istBeteiligungsgesellschaftArt2Nr15)
+               (ergebnisUnd (optionBoolZuErgebnis a.tochterGeschaeftsmodelleUnabhaengig)
+                 (optionBoolZuErgebnis a.waehltHoldingBefreiungArt29aAbs7a)))
+          (match f with
+           | .erstfassung2022 | .stopTheClock2025 => .nein
+           | .omnibusI2026 =>
+             ergebnisUnd (optionBoolZuErgebnis b.istBeteiligungsgesellschaftArt2Nr15)
+               (ergebnisUnd (optionBoolZuErgebnis b.tochterGeschaeftsmodelleUnabhaengig)
+                 (optionBoolZuErgebnis b.waehltHoldingBefreiungArt29aAbs7a))) := by
+      cases f
+      · exact verfeinert_refl .nein
+      · exact verfeinert_refl .nein
+      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hbet)
+          (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hunab)
+            (optionBoolZuErgebnis_monoton hwaehl))
+    have hGross := istGrossNachArt3Abs10_monoton hwg hv ha
+    have hKleinst := istKleinstNachArt3Abs10_monoton hwk hv ha
+    have hW1Pie := erfuelltWelle1TatbestandArt5Abs2a_monoton hpie hwg hv ha
+    have hW1Em := erfuelltWelle1TatbestandArt5Abs2a_monoton hem hwg hv ha
+    cases f
+    · rw [hpf]
+      cases b.pfad <;> dsimp only
+      · apply ergebnisUnd_monoton hrfHist
+        apply ergebnisOder_monoton hW1Pie
+        apply ergebnisOder_monoton
+        · split
+          · exact hGross
+          · exact verfeinert_refl .nein
+        · split
+          · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hpie1a)
+            apply ergebnisUnd_monoton (ergebnisNicht_monoton hKleinst)
+            apply ergebnisNicht_monoton
+            split
+            · exact optionBoolZuErgebnis_monoton hkmu
+            · exact verfeinert_refl .nein
+          · exact verfeinert_refl .nein
+      · apply ergebnisUnd_monoton hrfHist
+        apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
+        apply ergebnisOder_monoton hW1Pie
+        split
+        · exact hGross
+        · exact verfeinert_refl .nein
+      · apply ergebnisOder_monoton hW1Em
+        apply ergebnisOder_monoton
+        · split
+          · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem) hGross
+          · exact verfeinert_refl .nein
+        · split
+          · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem)
+            apply ergebnisUnd_monoton (ergebnisNicht_monoton hKleinst)
+            apply ergebnisNicht_monoton
+            split
+            · exact optionBoolZuErgebnis_monoton hkmu
+            · exact verfeinert_refl .nein
+          · exact verfeinert_refl .nein
+      · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
+        apply ergebnisOder_monoton hW1Em
+        split
+        · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem) hGross
+        · exact verfeinert_refl .nein
+    · rw [hpf]
+      cases b.pfad <;> dsimp only
+      · apply ergebnisUnd_monoton hrfHist
+        apply ergebnisOder_monoton hW1Pie
+        apply ergebnisOder_monoton
+        · split
+          · exact hGross
+          · exact verfeinert_refl .nein
+        · split
+          · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hpie1a)
+            apply ergebnisUnd_monoton (ergebnisNicht_monoton hKleinst)
+            apply ergebnisNicht_monoton
+            split
+            · exact optionBoolZuErgebnis_monoton hkmu
+            · exact verfeinert_refl .nein
+          · exact verfeinert_refl .nein
+      · apply ergebnisUnd_monoton hrfHist
+        apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
+        apply ergebnisOder_monoton hW1Pie
+        split
+        · exact hGross
+        · exact verfeinert_refl .nein
+      · apply ergebnisOder_monoton hW1Em
+        apply ergebnisOder_monoton
+        · split
+          · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem) hGross
+          · exact verfeinert_refl .nein
+        · split
+          · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem)
+            apply ergebnisUnd_monoton (ergebnisNicht_monoton hKleinst)
+            apply ergebnisNicht_monoton
+            split
+            · exact optionBoolZuErgebnis_monoton hkmu
+            · exact verfeinert_refl .nein
+          · exact verfeinert_refl .nein
+      · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
+        apply ergebnisOder_monoton hW1Em
+        split
+        · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem) hGross
+        · exact verfeinert_refl .nein
+    · dsimp only
+      split
+      · apply ergebnisUnd_monoton
+        · rw [hpf]
+          cases b.pfad <;> dsimp only
+          · exact ergebnisUnd_monoton hrfHist hW1Pie
+          · exact ergebnisUnd_monoton hrfHist (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut) hW1Pie)
+          · exact hW1Em
+          · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut) hW1Em
+        · exact ergebnisNicht_monoton (welle1OptOutGreiftArt5Abs2Uabs4_monoton .omnibusI2026 _ ha hopt)
+      · rw [hpf]
+        cases b.pfad <;> dsimp only
+        · exact art19aBerichtspflichtig_monoton .omnibusI2026 l
+            ⟨hrf, hcrd, optionVerfeinert_refl _, optionVerfeinert_refl _, optionVerfeinert_refl _, hv, ha⟩
+        · exact art29aBerichtspflichtig_monoton .omnibusI2026 l
+            ⟨hrf, hcrd, hmut, optionVerfeinert_refl _, hv, ha, hmv, hma, hbet, hunab, hwaehl⟩
+        · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem)
+            (erfuelltOmnibusISchwelle_monoton .laufendesGeschaeftsjahrEnFr ha hv)
+        · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hem)
+            (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hmut)
+              (ergebnisUnd_monoton
+                (erfuelltOmnibusISchwelle_monoton .laufendesGeschaeftsjahrEnFr ha hv)
+                (ergebnisNicht_monoton hHold)))
+
+/-- Beidseitige Stichtags-Grenzbeweise für Art. 5 Abs. 2 CSRD (`zeitfensterWelleArt5`,
+    `welle1OptOutGreiftArt5Abs2Uabs4` und einheitliche Geschäftsjahresprüfung
+    `berichtspflichtImGeschaeftsjahrArt5` über `2024–2026`, `2027+` sowie Art. 19a Abs. 7 a. F.). -/
 theorem art5_staffelung_grenzen :
-    -- Erstfassung 2022: Welle 1 ab 2024, Welle 2 ab 2025, Welle 3 ab 2026, Welle 4 ab 2028
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle1PieUeber500 20231231 = .nein ∧
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle1PieUeber500 20240101 = .ja ∧
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle2GrosseBzwOmnibus 20241231 = .nein ∧
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle2GrosseBzwOmnibus 20250101 = .ja ∧
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle3BoersenKmuUndSnci 20251231 = .nein ∧
-    zeitlichAnwendbarArt5 .erstfassung2022 .welle3BoersenKmuUndSnci 20260101 = .ja ∧
-    -- Stop-the-Clock 2025: Welle 2 → 2027, Welle 3 → 2028
-    zeitlichAnwendbarArt5 .stopTheClock2025 .welle2GrosseBzwOmnibus 20261231 = .nein ∧
-    zeitlichAnwendbarArt5 .stopTheClock2025 .welle2GrosseBzwOmnibus 20270101 = .ja ∧
-    zeitlichAnwendbarArt5 .stopTheClock2025 .welle3BoersenKmuUndSnci 20271231 = .nein ∧
-    zeitlichAnwendbarArt5 .stopTheClock2025 .welle3BoersenKmuUndSnci 20280101 = .ja ∧
-    -- Omnibus I 2026: Welle 3 gestrichen; Welle 1 (unter neuer Schwelle) 2024 pflichtig,
-    -- 2025–2026 vom MS-Opt-out abhängig, ab 2027 herausgefallen
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle3BoersenKmuUndSnci 20280101 = .nein ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20240101 .nein (some true) = .ja ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20250101 .nein (some true) = .nein ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20250101 .nein (some false) = .ja ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20250101 .nein none = .offen ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20250101 .ja (some true) = .ja ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20261231 .nein (some false) = .ja ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20270101 .nein (some false) = .nein ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle1PieUeber500 20270101 .ja (some true) = .ja ∧
-    -- Welle 4 (Drittland Art. 40a): stets ab 1. 1. 2028
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle4DrittlandArt40a 20271231 = .nein ∧
-    zeitlichAnwendbarArt5 .omnibusI2026 .welle4DrittlandArt40a 20280101 = .ja := by
+    -- Reine Kalender-Zeitfenster über alle drei Fassungen und Wellen
+    zeitfensterWelleArt5 .erstfassung2022 .welle1PieUeber500 20231231 = false ∧
+    zeitfensterWelleArt5 .erstfassung2022 .welle1PieUeber500 20240101 = true ∧
+    zeitfensterWelleArt5 .erstfassung2022 .welle2GrosseBzwOmnibus 20241231 = false ∧
+    zeitfensterWelleArt5 .erstfassung2022 .welle2GrosseBzwOmnibus 20250101 = true ∧
+    zeitfensterWelleArt5 .erstfassung2022 .welle3BoersenKmuUndSnci 20251231 = false ∧
+    zeitfensterWelleArt5 .erstfassung2022 .welle3BoersenKmuUndSnci 20260101 = true ∧
+    zeitfensterWelleArt5 .stopTheClock2025 .welle2GrosseBzwOmnibus 20261231 = false ∧
+    zeitfensterWelleArt5 .stopTheClock2025 .welle2GrosseBzwOmnibus 20270101 = true ∧
+    zeitfensterWelleArt5 .stopTheClock2025 .welle3BoersenKmuUndSnci 20271231 = false ∧
+    zeitfensterWelleArt5 .stopTheClock2025 .welle3BoersenKmuUndSnci 20280101 = true ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle3BoersenKmuUndSnci 20280101 = false ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle1PieUeber500 20261231 = true ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle1PieUeber500 20270101 = false ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle2GrosseBzwOmnibus 20261231 = false ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle2GrosseBzwOmnibus 20270101 = true ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle4DrittlandArt40a 20271231 = false ∧
+    zeitfensterWelleArt5 .omnibusI2026 .welle4DrittlandArt40a 20280101 = true ∧
+    -- Welle-1-Opt-out Art. 5 Abs. 2 UAbs. 4 (ausschließlich laufendes Geschäftsjahr)
+    welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 20240101 ⟨none, some 200_000_000, some 600⟩ (some true) = .nein ∧
+    welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 20250101 ⟨none, some 200_000_000, some 600⟩ (some true) = .ja ∧
+    welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 20250101 ⟨none, some 200_000_000, some 600⟩ (some false) = .nein ∧
+    welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 20250101 ⟨none, some 200_000_000, some 600⟩ none = .offen ∧
+    welle1OptOutGreiftArt5Abs2Uabs4 .omnibusI2026 20250101 ⟨none, some 500_000_000, some 1_100⟩ (some true) = .nein ∧
+    -- Einheitliche Geschäftsjahresprüfung (SR-1): Welle-1-PIE (600 Besch., 200 Mio. EUR)
+    -- 2024 pflichtig, 2025 ohne Opt-out pflichtig, 2025 mit Opt-out befreit, ab 2027 entfallen!
+    (let welle1Fall : GeschaeftsjahrBerichtFall :=
+       { pfad := .einzelUnternehmenArt19a,
+         geschaeftsjahrBeginn := 20250101,
+         rechtsform := some .anhangIOderII,
+         istPieArt2Nr1 := some true,
+         warBisherGrossArt3 := some true,
+         vorjahrKennzahlen := ⟨some 100_000_000, some 200_000_000, some 600⟩,
+         aktuellKennzahlen := ⟨some 100_000_000, some 200_000_000, some 600⟩,
+         msNutztWelle1OptOut2025_2026 := some false }
+     berichtspflichtImGeschaeftsjahrArt5 .omnibusI2026 .laufendesGeschaeftsjahrEnFr
+       { welle1Fall with geschaeftsjahrBeginn := 20240101, msNutztWelle1OptOut2025_2026 := some true } = .ja ∧
+     berichtspflichtImGeschaeftsjahrArt5 .omnibusI2026 .laufendesGeschaeftsjahrEnFr
+       welle1Fall = .ja ∧
+     berichtspflichtImGeschaeftsjahrArt5 .omnibusI2026 .laufendesGeschaeftsjahrEnFr
+       { welle1Fall with msNutztWelle1OptOut2025_2026 := some true } = .nein ∧
+     berichtspflichtImGeschaeftsjahrArt5 .omnibusI2026 .laufendesGeschaeftsjahrEnFr
+       { welle1Fall with geschaeftsjahrBeginn := 20270101 } = .nein) ∧
+    -- Erstfassung 2022: Börsennotiertes KMU-Opt-out nach Art. 19a Abs. 7 a. F. vor 1. 1. 2028
+    (let kmuFall : GeschaeftsjahrBerichtFall :=
+       { pfad := .einzelUnternehmenArt19a,
+         geschaeftsjahrBeginn := 20260101,
+         rechtsform := some .anhangIOderII,
+         istPieArt2Nr1 := some true,
+         istBoersennotiertesPieArt2Nr1a := some true,
+         warBisherGrossArt3 := some false,
+         warBisherKleinstArt3 := some false,
+         vorjahrKennzahlen := ⟨some 10_000_000, some 20_000_000, some 100⟩,
+         aktuellKennzahlen := ⟨some 10_000_000, some 20_000_000, some 100⟩,
+         waehltKmuOptOutArt19aAbs7Alt := some true }
+     berichtspflichtImGeschaeftsjahrArt5 .erstfassung2022 .laufendesGeschaeftsjahrEnFr kmuFall = .nein ∧
+     berichtspflichtImGeschaeftsjahrArt5 .erstfassung2022 .laufendesGeschaeftsjahrEnFr
+       { kmuFall with waehltKmuOptOutArt19aAbs7Alt := some false } = .ja ∧
+     berichtspflichtImGeschaeftsjahrArt5 .erstfassung2022 .laufendesGeschaeftsjahrEnFr
+       { kmuFall with geschaeftsjahrBeginn := 20280101 } = .ja) := by
   decide
 
 /-! ## Drittlandsberichterstattung nach Art. 40a RL 2013/34/EU (Erstfassung vs. Omnibus I) -/
@@ -902,6 +1560,10 @@ structure DrittlandFallArt40a where
   tochterGrossOderBoersenKmuAlt : Option Bool := none
   /-- Besteht eine EU-Zweigniederlassung (subsidiär nach UAbs. 3–4, wenn kein erfasstes Tochterunternehmen)? -/
   hatEuZweigstelle : Option Bool := none
+  /-- **Konzernvoraussetzung des Art. 40a Abs. 1 UAbs. 3** für die Zweigniederlassung: Ist das
+      Drittlandsunternehmen entweder nicht Teil einer Gruppe oder auf oberster Ebene von einem
+      nach dem Recht eines Drittlands geschaffenen Unternehmen gehalten (`none` → ehrlich `.offen`)? -/
+  zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt : Option Bool := none
   /-- Nettoumsatz der EU-Zweigniederlassung im vorangegangenen Geschäftsjahr (`> 40 Mio.` alt vs. `> 200 Mio.` neu). -/
   zweigstelleNettoumsatzVorjahrEur : Option Nat := none
   /-- Art. 40a Abs. 1 UAbs. 7 (Omnibus I): Drittlands-Beteiligungsgesellschaft mit unabhängigen Töchtern? -/
@@ -919,14 +1581,52 @@ def drittlandFallVerfeinert (a b : DrittlandFallArt40a) : Prop :=
   optionVerfeinert a.tochterNettoumsatzVorjahrEur b.tochterNettoumsatzVorjahrEur ∧
   optionVerfeinert a.tochterGrossOderBoersenKmuAlt b.tochterGrossOderBoersenKmuAlt ∧
   optionVerfeinert a.hatEuZweigstelle b.hatEuZweigstelle ∧
+  optionVerfeinert a.zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt
+    b.zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt ∧
   optionVerfeinert a.zweigstelleNettoumsatzVorjahrEur b.zweigstelleNettoumsatzVorjahrEur ∧
   optionVerfeinert a.istDrittlandBeteiligungsgesellschaft b.istDrittlandBeteiligungsgesellschaft ∧
   optionVerfeinert a.tochterGeschaeftsmodelleUnabhaengig b.tochterGeschaeftsmodelleUnabhaengig ∧
   optionVerfeinert a.waehltHoldingBefreiungArt40a b.waehltHoldingBefreiungArt40a
 
-/-- Art. 40a Abs. 1 RL 2013/34/EU: Besteht eine Drittlands-Nachhaltigkeitsberichtspflicht
-    über ein EU-Tochterunternehmen oder subsidiär über eine EU-Zweigniederlassung (ab 1. 1. 2028)? -/
-def art40aBerichtspflichtig (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
+/-- Hilfsprädikat: Erfüllt das EU-Tochterunternehmen den Auslösetatbestand des Art. 40a Abs. 1 UAbs. 1–2? -/
+def art40aTochterQualifiziert (f : FassungCSRD) (fall : DrittlandFallArt40a) : Ergebnis :=
+  match f with
+  | .erstfassung2022 | .stopTheClock2025 =>
+    ergebnisUnd (optionBoolZuErgebnis fall.hatEuTochter)
+      (optionBoolZuErgebnis fall.tochterGrossOderBoersenKmuAlt)
+  | .omnibusI2026 =>
+    ergebnisUnd (optionBoolZuErgebnis fall.hatEuTochter)
+      (optionGroesserAls fall.tochterNettoumsatzVorjahrEur schwelleArt40aTochterOderZweigstelleNeuEur)
+
+/-- Hilfsprädikat: Erfüllt die EU-Zweigniederlassung den eigenständigen Tatbestand des Art. 40a Abs. 1
+    UAbs. 3–4 (einschließlich der Konzernvoraussetzung aus UAbs. 3, aber **ohne** Subsidiaritäts-
+    Negation der Tochter)? -/
+def art40aZweigstelleQualifiziert (f : FassungCSRD) (fall : DrittlandFallArt40a) : Ergebnis :=
+  let zweigSchwelle :=
+    match f with
+    | .erstfassung2022 | .stopTheClock2025 => schwelleArt40aZweigstelleAltEur
+    | .omnibusI2026 => schwelleArt40aTochterOderZweigstelleNeuEur
+  ergebnisUnd (optionBoolZuErgebnis fall.hatEuZweigstelle)
+    (ergebnisUnd (optionBoolZuErgebnis fall.zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt)
+      (optionGroesserAls fall.zweigstelleNettoumsatzVorjahrEur zweigSchwelle))
+
+/-- Ergebnis zur Bestimmung des primär Verpflichteten nach Art. 40a Abs. 1 UAbs. 1–4
+    (Tochterunternehmen hat Vorrang vor Zweigniederlassung; bei unbekanntem Tochterstatus und
+    qualifizierter Zweigniederlassung steht das Ob der Pflicht fest, während der Verpflichtete
+    `.offen` bleibt!). -/
+structure Art40aVerpflichtetenErgebnis where
+  /-- Aggregierte Berichtspflicht dem Grunde nach (direktes Kleene-Oder `tochter ∨ zweigstelle`). -/
+  berichtspflichtGesamt : Ergebnis
+  /-- Ist konkret das EU-Tochterunternehmen primär verpflichtet (UAbs. 1–2)? -/
+  tochterVerpflichtet : Ergebnis
+  /-- Ist konkret die EU-Zweigniederlassung subsidiär verpflichtet (UAbs. 3–4, nur wenn keine
+      qualifizierte EU-Tochter besteht)? -/
+  zweigstelleVerpflichtet : Ergebnis
+deriving DecidableEq, Repr
+
+/-- Gemeinsame Basisvoraussetzungen des Art. 40a Abs. 1 (Zeitfenster ab `1. 1. 2028`,
+    Rechtsform Art. 1 Abs. 5, Zwei-Jahres-EU-Umsatz UAbs. 5, keine Holdingbefreiung UAbs. 7). -/
+private def art40aBasisVoraussetzungen (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
     (fall : DrittlandFallArt40a) : Ergebnis :=
   if geschaeftsjahrBeginn < stichtagWelle4Drittland then .nein
   else
@@ -940,22 +1640,6 @@ def art40aBerichtspflichtig (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
       ergebnisUnd
         (optionGroesserAls fall.euNettoumsatzVorvorjahrEur euSchwelle)
         (optionGroesserAls fall.euNettoumsatzVorjahrEur euSchwelle)
-    let tochterTrigger :=
-      match f with
-      | .erstfassung2022 | .stopTheClock2025 =>
-        ergebnisUnd (optionBoolZuErgebnis fall.hatEuTochter)
-          (optionBoolZuErgebnis fall.tochterGrossOderBoersenKmuAlt)
-      | .omnibusI2026 =>
-        ergebnisUnd (optionBoolZuErgebnis fall.hatEuTochter)
-          (optionGroesserAls fall.tochterNettoumsatzVorjahrEur schwelleArt40aTochterOderZweigstelleNeuEur)
-    let zweigSchwelle :=
-      match f with
-      | .erstfassung2022 | .stopTheClock2025 => schwelleArt40aZweigstelleAltEur
-      | .omnibusI2026 => schwelleArt40aTochterOderZweigstelleNeuEur
-    let zweigTrigger :=
-      ergebnisUnd (ergebnisNicht tochterTrigger)
-        (ergebnisUnd (optionBoolZuErgebnis fall.hatEuZweigstelle)
-          (optionGroesserAls fall.zweigstelleNettoumsatzVorjahrEur zweigSchwelle))
     let holdingBefreit :=
       match f with
       | .erstfassung2022 | .stopTheClock2025 => .nein
@@ -963,48 +1647,85 @@ def art40aBerichtspflichtig (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
         ergebnisUnd (optionBoolZuErgebnis fall.istDrittlandBeteiligungsgesellschaft)
           (ergebnisUnd (optionBoolZuErgebnis fall.tochterGeschaeftsmodelleUnabhaengig)
             (optionBoolZuErgebnis fall.waehltHoldingBefreiungArt40a))
-    ergebnisUnd rfOk
-      (ergebnisUnd euUmsatzZweiJahreOk
-        (ergebnisUnd (ergebnisOder tochterTrigger zweigTrigger)
-          (ergebnisNicht holdingBefreit)))
+    ergebnisUnd rfOk (ergebnisUnd euUmsatzZweiJahreOk (ergebnisNicht holdingBefreit))
 
-theorem art40aBerichtspflichtig_monoton (f : FassungCSRD) (d : DatumZahl)
+/-- Art. 40a Abs. 1 RL 2013/34/EU (`SR-9`): Besteht eine Drittlands-Nachhaltigkeitsberichtspflicht
+    dem Grunde nach (ab `1. 1. 2028`)?
+    Verknüpft Tochter- und Zweigniederlassungsalternative über direktes **Kleene-Oder**
+    (`art40aTochterQualifiziert ∨ art40aZweigstelleQualifiziert`), sodass eine sicher qualifizierte
+    Zweigniederlassung selbst bei unbekanntem Tochterumsatz bestimmt `.ja` liefert; die
+    Subsidiarität der Zweigniederlassung wird gesondert in `art40aVerpflichteter` bei der
+    Bestimmung des konkreten Verpflichteten abgebildet. -/
+def art40aBerichtspflichtig (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
+    (fall : DrittlandFallArt40a) : Ergebnis :=
+  let basis := art40aBasisVoraussetzungen f geschaeftsjahrBeginn fall
+  ergebnisUnd basis
+    (ergebnisOder (art40aTochterQualifiziert f fall) (art40aZweigstelleQualifiziert f fall))
+
+/-- Art. 40a Abs. 1 UAbs. 1–4 (`SR-9`): Trennt das aggregierte Ob der Berichtspflicht von der
+    Vorrangregel (Tochter vor Zweigniederlassung) zur Bestimmung des konkreten Verpflichteten. -/
+def art40aVerpflichteter (f : FassungCSRD) (geschaeftsjahrBeginn : DatumZahl)
+    (fall : DrittlandFallArt40a) : Art40aVerpflichtetenErgebnis :=
+  let basis := art40aBasisVoraussetzungen f geschaeftsjahrBeginn fall
+  let tochter := art40aTochterQualifiziert f fall
+  let zweig := art40aZweigstelleQualifiziert f fall
+  { berichtspflichtGesamt := ergebnisUnd basis (ergebnisOder tochter zweig)
+    tochterVerpflichtet := ergebnisUnd basis tochter
+    zweigstelleVerpflichtet := ergebnisUnd basis (ergebnisUnd (ergebnisNicht tochter) zweig) }
+
+private theorem art40aTochterQualifiziert_monoton (f : FassungCSRD)
     {a b : DrittlandFallArt40a} (h : drittlandFallVerfeinert a b) :
-    verfeinert (art40aBerichtspflichtig f d a) (art40aBerichtspflichtig f d b) := by
-  rcases h with ⟨hrf, hu1, hu2, hht, htu, htalt, hhz, hzu, hbet, hunab, hwaehl⟩
-  unfold art40aBerichtspflichtig
+    verfeinert (art40aTochterQualifiziert f a) (art40aTochterQualifiziert f b) := by
+  rcases h with ⟨_, _, _, hht, htu, htalt, _, _, _, _, _, _⟩
+  cases f <;> simp only [art40aTochterQualifiziert]
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionBoolZuErgebnis_monoton htalt)
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionBoolZuErgebnis_monoton htalt)
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionGroesserAls_monoton htu _)
+
+private theorem art40aZweigstelleQualifiziert_monoton (f : FassungCSRD)
+    {a b : DrittlandFallArt40a} (h : drittlandFallVerfeinert a b) :
+    verfeinert (art40aZweigstelleQualifiziert f a) (art40aZweigstelleQualifiziert f b) := by
+  rcases h with ⟨_, _, _, _, _, _, hhz, hkz, hzu, _, _, _⟩
+  unfold art40aZweigstelleQualifiziert
+  exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hhz)
+    (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hkz) (optionGroesserAls_monoton hzu _))
+
+private theorem art40aBasisVoraussetzungen_monoton (f : FassungCSRD) (d : DatumZahl)
+    {a b : DrittlandFallArt40a} (h : drittlandFallVerfeinert a b) :
+    verfeinert (art40aBasisVoraussetzungen f d a) (art40aBasisVoraussetzungen f d b) := by
+  rcases h with ⟨hrf, hu1, hu2, _, _, _, _, _, _, hbet, hunab, hwaehl⟩
+  unfold art40aBasisVoraussetzungen
   split
   · exact verfeinert_refl .nein
   · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hrf)
     apply ergebnisUnd_monoton
       (ergebnisUnd_monoton (optionGroesserAls_monoton hu1 _) (optionGroesserAls_monoton hu2 _))
-    have hTochter :
-        verfeinert
-          (match f with
-           | .erstfassung2022 | .stopTheClock2025 =>
-             ergebnisUnd (optionBoolZuErgebnis a.hatEuTochter) (optionBoolZuErgebnis a.tochterGrossOderBoersenKmuAlt)
-           | .omnibusI2026 =>
-             ergebnisUnd (optionBoolZuErgebnis a.hatEuTochter) (optionGroesserAls a.tochterNettoumsatzVorjahrEur schwelleArt40aTochterOderZweigstelleNeuEur))
-          (match f with
-           | .erstfassung2022 | .stopTheClock2025 =>
-             ergebnisUnd (optionBoolZuErgebnis b.hatEuTochter) (optionBoolZuErgebnis b.tochterGrossOderBoersenKmuAlt)
-           | .omnibusI2026 =>
-             ergebnisUnd (optionBoolZuErgebnis b.hatEuTochter) (optionGroesserAls b.tochterNettoumsatzVorjahrEur schwelleArt40aTochterOderZweigstelleNeuEur)) := by
-      cases f
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionBoolZuErgebnis_monoton htalt)
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionBoolZuErgebnis_monoton htalt)
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hht) (optionGroesserAls_monoton htu _)
-    apply ergebnisUnd_monoton
-    · exact ergebnisOder_monoton hTochter
-        (ergebnisUnd_monoton (ergebnisNicht_monoton hTochter)
-          (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hhz) (optionGroesserAls_monoton hzu _)))
-    · apply ergebnisNicht_monoton
-      cases f
-      · exact verfeinert_refl .nein
-      · exact verfeinert_refl .nein
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hbet)
-          (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hunab)
-            (optionBoolZuErgebnis_monoton hwaehl))
+    apply ergebnisNicht_monoton
+    cases f
+    · exact verfeinert_refl .nein
+    · exact verfeinert_refl .nein
+    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hbet)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hunab)
+          (optionBoolZuErgebnis_monoton hwaehl))
+
+theorem art40aBerichtspflichtig_monoton (f : FassungCSRD) (d : DatumZahl)
+    {a b : DrittlandFallArt40a} (h : drittlandFallVerfeinert a b) :
+    verfeinert (art40aBerichtspflichtig f d a) (art40aBerichtspflichtig f d b) :=
+  ergebnisUnd_monoton (art40aBasisVoraussetzungen_monoton f d h)
+    (ergebnisOder_monoton (art40aTochterQualifiziert_monoton f h)
+      (art40aZweigstelleQualifiziert_monoton f h))
+
+theorem art40aVerpflichteter_monoton (f : FassungCSRD) (d : DatumZahl)
+    {a b : DrittlandFallArt40a} (h : drittlandFallVerfeinert a b) :
+    verfeinert (art40aVerpflichteter f d a).tochterVerpflichtet
+      (art40aVerpflichteter f d b).tochterVerpflichtet ∧
+    verfeinert (art40aVerpflichteter f d a).zweigstelleVerpflichtet
+      (art40aVerpflichteter f d b).zweigstelleVerpflichtet := by
+  have hb := art40aBasisVoraussetzungen_monoton f d h
+  have ht := art40aTochterQualifiziert_monoton f h
+  have hz := art40aZweigstelleQualifiziert_monoton f h
+  exact ⟨ergebnisUnd_monoton hb ht,
+    ergebnisUnd_monoton hb (ergebnisUnd_monoton (ergebnisNicht_monoton ht) hz)⟩
 
 /-! ## Wertschöpfungsketten-Obergrenze und geschützte Unternehmen (Art. 19a Abs. 3 / Art. 29a Abs. 3) -/
 
@@ -1061,12 +1782,16 @@ def darfAufSelbsterklaerungVertrauenArt19aAbs3 (w : WertschoepfungskettenFall) :
   ergebnisUnd (optionBoolZuErgebnis w.selbsterklaerungGeschuetzt)
     (optionBoolNichtZuErgebnis w.unrichtigkeitBekanntOderKennenMuessen)
 
-/-- Art. 19a Abs. 3 UAbs. 4–5: Greift das gesetzliche **Verweigerungsrecht** des geschützten
-    Unternehmens (sowie das vertragliche Anforderungsverbot / die Vertragsnichtigkeit nach Buchst. a–b
-    und die Hinweispflicht nach Buchst. c)?
-    * Greift nur unter Omnibus I, nur für geschützte Unternehmen (`≤ 1 000`), nur bei Angaben über
-      Art. 29ca hinaus und **ausschließlich** für Zwecke der CSRD-Nachhaltigkeitsberichterstattung
-      (nicht für unionsrechtliche Sorgfaltspflichten nach UAbs. 5 Buchst. a!). -/
+/-- Art. 19a Abs. 3 UAbs. 2, 4 und 5 (`SR-10`): Greift das gesetzliche **Verweigerungsrecht** des
+    geschützten Unternehmens gegenüber einem Informationsersuchen?
+    * Greift nur unter Omnibus I, nur für geschützte Unternehmen (`≤ 1 000` Beschäftigte im
+      Vorjahr), nur bei Angaben über Art. 29ca hinaus und **ausschließlich** für Zwecke der
+      CSRD-Nachhaltigkeitsberichterstattung (nicht für unionsrechtliche Sorgfaltspflichten nach
+      UAbs. 5 Buchst. a!).
+    * **Abgrenzung:** Die flankierenden Regeln in UAbs. 4 Buchst. a–d (vertragliches
+      Anforderungsverbot, Teilnichtigkeit entgegenstehender Vertragsklauseln, Hinweispflicht auf
+      das Verweigerungsrecht und Erfüllungsfiktion) sind im Dateikopf und über
+      `zitat_art19a_3_vertragsnichtigkeit` textlich belegt, aber nicht Gegenstand dieses Prädikats. -/
 def verweigerungsrechtWertschoepfungsketteArt19aAbs3 (f : FassungCSRD)
     (w : WertschoepfungskettenFall) : Ergebnis :=
   match w.zweck with
@@ -1138,7 +1863,36 @@ theorem omnibusI_schwellen_und_art40a_grenzen :
         euNettoumsatzVorjahrEur := some 450_000_001,
         hatEuTochter := some true,
         tochterNettoumsatzVorjahrEur := some 200_000_001,
-        istDrittlandBeteiligungsgesellschaft := some false } = .ja := by
+        istDrittlandBeteiligungsgesellschaft := some false } = .ja ∧
+    -- Art. 40a Omnibus I (SR-9): Bei qualifizierter Zweigniederlassung und unbekanntem Tochterumsatz
+    -- ist das aggregierte Ob `.ja`, während die Bestimmung des Verpflichteten ehrlich `.offen` bleibt!
+    (let branchBekanntTochterOffen : DrittlandFallArt40a :=
+       { rechtsformVergleichbarAnhangI := some true,
+         euNettoumsatzVorvorjahrEur := some 450_000_001,
+         euNettoumsatzVorjahrEur := some 450_000_001,
+         hatEuTochter := some true,
+         tochterNettoumsatzVorjahrEur := none,
+         hatEuZweigstelle := some true,
+         zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt := some true,
+         zweigstelleNettoumsatzVorjahrEur := some 200_000_001,
+         istDrittlandBeteiligungsgesellschaft := some false }
+     art40aBerichtspflichtig .omnibusI2026 20280101 branchBekanntTochterOffen = .ja ∧
+     (art40aVerpflichteter .omnibusI2026 20280101 branchBekanntTochterOffen).tochterVerpflichtet = .offen ∧
+     (art40aVerpflichteter .omnibusI2026 20280101 branchBekanntTochterOffen).zweigstelleVerpflichtet = .offen) ∧
+    -- Art. 1 Abs. 3 n. F. Finanzunternehmens-Sonderzugang (SR-2): Versicherung außerhalb Anhang I/II
+    -- mit fehlenden Einzeldaten bleibt im Konzernbericht `.offen` (niemals `.ja` allein aus Konzerndaten!)
+    (let versicherungsKonzernOhneEinzel : KonzernBerichtFallArt29a :=
+       { rechtsformMutter := some .versicherungsunternehmenArt1Abs3a,
+         istMutterunternehmen := some true,
+         gruppeAktuell := ⟨none, some 500_000_000, some 1_100⟩,
+         istBeteiligungsgesellschaftArt2Nr15 := some false }
+     art29aBerichtspflichtigDemGrundeNach .omnibusI2026 versicherungsKonzernOhneEinzel = .offen ∧
+     art29aBerichtspflichtigDemGrundeNach .omnibusI2026
+       { versicherungsKonzernOhneEinzel with
+         mutterEinzelAktuell := ⟨none, some 100_000_000, some 200⟩ } = .nein ∧
+     art29aBerichtspflichtigDemGrundeNach .omnibusI2026
+       { versicherungsKonzernOhneEinzel with
+         mutterEinzelAktuell := ⟨none, some 500_000_000, some 1_100⟩ } = .ja) := by
   decide
 
 /-- **Verifizierter Sprachfassungsbefund (DE vs. EN/FR in Art. 19a Abs. 1 RL 2013/34/EU n. F.):**
@@ -1162,12 +1916,17 @@ theorem de_en_fr_bezugsjahr_divergenz_art19a :
     art19aBerichtspflichtigDemGrundeNach .omnibusI2026 .vorangegangenesGeschaeftsjahrDe schrumpfung = .ja := by
   decide
 
-/-- **Verifizierter Systembefund (Wegfall der Zwei-Jahres-Kontinuitätsregel Art. 3 Abs. 10 für EU-Unternehmen vs. Fortgeltung in Art. 40a Abs. 1 UAbs. 5):**
-    Ein EU-Unternehmen, das erst in einem einzigen Geschäftsjahr `450 000 001 EUR` Umsatz und `1 001`
-    Beschäftigte überschreitet (Vorjahr darunter), wird nach Omnibus I sofort nach Art. 19a
-    berichtspflichtig (`.ja`), während ein Drittlandsunternehmen mit einmaligem Überschreiten der
-    `450 000 000 EUR` EU-Umsatzschwelle wegen Art. 40a Abs. 1 UAbs. 5 („in den beiden letzten
-    aufeinanderfolgenden Geschäftsjahren“) geschützt bleibt (`.nein`)! -/
+/-- **Verifizierter Systembefund (Wegfall der Zwei-Jahres-Kontinuitätsregel Art. 3 Abs. 10 für
+    EU-Unternehmen unter Art. 19a in der Lesart des laufenden Jahres vs. Fortgeltung in Art. 40a Abs. 1 UAbs. 5):**
+    Geprüft wird Art. 19a Abs. 1 n. F. in der **EN/FR-Lesart des laufenden Geschäftsjahres**
+    (`.laufendesGeschaeftsjahrEnFr`) im Vergleich zu Art. 40a Abs. 1 UAbs. 5: Ein EU-Unternehmen, das
+    erst in einem einzigen Geschäftsjahr `450 000 001 EUR` Umsatz und `1 001` Beschäftigte
+    überschreitet (Vorjahr darunter), wird nach Omnibus I sofort nach Art. 19a berichtspflichtig
+    (`.ja`), während ein Drittlandsunternehmen mit einmaligem Überschreiten der `450 000 000 EUR`
+    EU-Umsatzschwelle wegen Art. 40a Abs. 1 UAbs. 5 („in den beiden letzten aufeinanderfolgenden
+    Geschäftsjahren“) geschützt bleibt (`.nein`). (In der abweichenden deutschen Vorjahreslesart
+    verschiebt sich die Beschäftigtenschwelle um ein Jahr, ohne eine Zwei-Jahres-Kontinuitätsregel
+    wie Art. 3 Abs. 10 oder Art. 40a Abs. 1 UAbs. 5 zu begründen.) -/
 theorem omnibusI_verlust_zwei_jahres_puffer_vs_art40a :
     let euEinmaligUeber : EinzelBerichtFallArt19a :=
       { rechtsform := some .anhangIOderII,

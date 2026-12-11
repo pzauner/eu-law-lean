@@ -131,6 +131,14 @@ def zitat_art29d_1_aussetzung_tagging : Zitat :=
   erlassen wurden, sind Unternehmen nicht verpflichtet, ihre Nachhaltigkeitsberichterstattung \
   auszuzeichnen."
 
+def zitat_art30_1_zwoelfmonatsfrist : Zitat :=
+  zitat "02013L0034-20260318" "RL 2013/34/EU Art. 30 Abs. 1 UAbs. 1"
+  "Die Mitgliedstaaten sorgen dafür, dass Unternehmen innerhalb einer angemessenen Frist, die zwölf \
+  Monate nach dem Bilanzstichtag nicht überschreiten darf, den ordnungsgemäß gebilligten \
+  Jahresabschluss und den Lagebericht gegebenenfalls in dem in Artikel 29d dieser Richtlinie \
+  genannten elektronischen Berichtsformat zusammen mit den Urteilen und der Erklärung des \
+  Abschlussprüfers oder der Prüfungsgesellschaft gemäß Artikel 34 dieser Richtlinie"
+
 def zitat_art30_1_offenlegung : Zitat :=
   zitat "02013L0034-20260318" "RL 2013/34/EU Art. 30 Abs. 1"
   "Die Befreiung nach Unterabsatz 4 findet keine Anwendung auf Unternehmen, die den Anforderungen an \
@@ -179,6 +187,36 @@ def zitat_art26a_3_alt_hinreichend : Zitat :=
   Richtlinie so zu ändern, dass sie Standards für die Erlangung hinreichender Prüfungssicherheit \
   enthält."
 
+def zitat_art40b_erstfassung : Zitat :=
+  zitat "32022L2464" "Art. 40b a. F. (eingefügt durch Art. 1 Nr. 14)"
+  "Die Kommission erlässt bis spätestens 30. Juni 2024 einen delegierten Rechtsakt gemäß Artikel 49 \
+  zur Ergänzung dieser Richtlinie, um Standards für die Nachhaltigkeitsberichterstattung für \
+  Drittlandsunternehmen festzulegen, durch die präzisiert wird, welche Angaben die in Artikel 40a \
+  genannten Nachhaltigkeitsberichte enthalten müssen."
+
+def zitat_art48i_1_uebergang : Zitat :=
+  zitat "02013L0034-20260318" "RL 2013/34/EU Art. 48i Abs. 1"
+  "Bis zum 6. Januar 2030 gestatten die Mitgliedstaaten es einem Unions-Tochterunternehmen, das \
+  Artikel 19a oder 29a unterliegt und dessen Mutterunternehmen nicht den Rechtsvorschriften eines \
+  Mitgliedstaats unterliegt, eine konsolidierte Nachhaltigkeitsberichterstattung gemäß den \
+  Anforderungen des Artikels 29a zu erstellen, der alle Unions-Tochterunternehmen dieses \
+  Mutterunternehmens einschließt, die Artikel 19a oder 29a unterliegen."
+
+def zitat_art48i_2_umsatzrang : Zitat :=
+  zitat "02013L0034-20260318" "RL 2013/34/EU Art. 48i Abs. 2"
+  "Bei dem in Absatz 1 genannten Unions-Tochterunternehmen muss es sich um eines der \
+  Unions-Tochterunternehmen der Gruppe handeln, die – gegebenenfalls auf konsolidierter Basis – \
+  in mindestens einem der fünf vorangegangenen Geschäftsjahre in der Union die größten \
+  Umsatzerlöse erzielt hat."
+
+def zitat_art45_5b_drittlandpruefer : Zitat :=
+  zitat "32026L0470" "Art. 1 Nr. 4 (Art. 45 Abs. 5b RL 2006/43/EG)"
+  "Die Mitgliedstaaten wenden die Absätze 1 bis 5a nicht auf Prüfungsvermerke zur jährlichen oder \
+  konsolidierten Nachhaltigkeitsberichterstattung an, die für Geschäftsjahre ausgestellt werden, die \
+  zwischen dem 1. Januar 2025 und dem 31. Dezember 2030 beginnen, wenn der betreffende Prüfer oder \
+  das betreffende Prüfungsunternehmen aus einem Drittland den zuständigen Behörden des Mitgliedstaats \
+  Folgendes vorlegt:"
+
 def zitat_art51_sanktionen : Zitat :=
   zitat "02013L0034-20260318" "RL 2013/34/EU Art. 51"
   "Die Mitgliedstaaten legen Sanktionen für Verstöße gegen die aufgrund dieser Richtlinie erlassenen \
@@ -221,18 +259,40 @@ theorem istDoppeltWesentlich_monoton {a b : DoppelteWesentlichkeit}
     verfeinert (istDoppeltWesentlich a) (istDoppeltWesentlich b) :=
   ergebnisOder_monoton (optionBoolZuErgebnis_monoton h.1) (optionBoolZuErgebnis_monoton h.2)
 
-/-- Art. 19a Abs. 3 UAbs. 6 / Art. 29a Abs. 3 UAbs. 6: Dreijährige Übergangsregelung für
-    unvollständige Wertschöpfungskettendaten (Anwendungsjahr `1`, `2`, `3` ab individuellem
-    Pflichtbeginn: Erläuterungs- und Planungsregime; ab Anwendungsjahr `≥ 4`: direkte
-    Wertschöpfungskettendaten oder Schätzungen). -/
+/-- Art. 19a Abs. 3 UAbs. 6 / Art. 29a Abs. 3 UAbs. 6 (`SR-10`): Dreijährige Übergangsregelung für
+    unvollständige Wertschöpfungskettendaten:
+    * `anwendungsjahr = 0`: noch kein Anwendungsjahr (`.vorPflichtbeginn`).
+    * `anwendungsjahr ∈ {1, 2, 3}`: dreijährige Übergangsphase (`.uebergangsphaseErlaeuterungUndPlan`).
+    * `anwendungsjahr ≥ 4`: Regelphase mit Direktdaten oder Schätzungen (`.regelphaseDirektdatenOderSchaetzungen`). -/
 inductive WertschoepfungskettenRegime where
+  | vorPflichtbeginn
   | uebergangsphaseErlaeuterungUndPlan
   | regelphaseDirektdatenOderSchaetzungen
 deriving DecidableEq, Repr
 
 def wertschoepfungskettenRegimeNachAnwendungsjahr (anwendungsjahr : Nat) : WertschoepfungskettenRegime :=
-  if anwendungsjahr ≤ 3 then .uebergangsphaseErlaeuterungUndPlan
+  if anwendungsjahr == 0 then .vorPflichtbeginn
+  else if anwendungsjahr ≤ 3 then .uebergangsphaseErlaeuterungUndPlan
   else .regelphaseDirektdatenOderSchaetzungen
+
+/-- Art. 19a Abs. 3 UAbs. 6 / Art. 29a Abs. 3 UAbs. 6 (`SR-10`): Besteht die dreijährige
+    Erläuterungs- und Planungspflicht?
+    Sie greift ausschließlich in den **Anwendungsjahren `1` bis `3`** **und** nur dann, wenn
+    **nicht alle erforderlichen Informationen** über die Wertschöpfungskette verfügbar sind
+    (`alleInfosVerfuegbar = some false`; bei `some true` → `.nein`, bei `none` → `.offen`). -/
+def erlaeuterungspflichtUebergangArt19aAbs3Uabs6 (anwendungsjahr : Nat)
+    (alleInfosVerfuegbar : Option Bool := none) : Ergebnis :=
+  if anwendungsjahr == 0 || anwendungsjahr > 3 then .nein
+  else optionBoolNichtZuErgebnis alleInfosVerfuegbar
+
+theorem erlaeuterungspflichtUebergangArt19aAbs3Uabs6_monoton (anwendungsjahr : Nat)
+    {a b : Option Bool} (h : optionVerfeinert a b) :
+    verfeinert (erlaeuterungspflichtUebergangArt19aAbs3Uabs6 anwendungsjahr a)
+      (erlaeuterungspflichtUebergangArt19aAbs3Uabs6 anwendungsjahr b) := by
+  unfold erlaeuterungspflichtUebergangArt19aAbs3Uabs6
+  split
+  · exact verfeinert_refl .nein
+  · exact optionBoolNichtZuErgebnis_monoton h
 
 /-- Art. 29a Abs. 4a (Omnibus I): M&A- und Entkonsolidierungs-Wahlrecht im Konzernlagebericht.
     * `erworbenOderVerschmolzenImJahr`: Darf für dieses Geschäftsjahr weggelassen werden,
@@ -293,8 +353,11 @@ def esrsUeberpruefungsZyklusJahre : EsrsStandardKategorie → Option Nat
     ESRS-delegierten Rechtsakts (`Art. 29b Abs. 1`: frühestens 4 Monate). -/
 def esrsMindestVorlaufMonate : Nat := 4
 
-/-- Stichtage der Standardsetzung (`Art. 29b`, `Art. 29ca`, `Art. 40b`). -/
+/-- Stichtage der Standardsetzung (`Art. 29b`, `Art. 29ca`, `Art. 40b`).
+    Hinweis zu Art. 40b: Die CSRD-Erstfassung (`32022L2464`) nannte den `30. 6. 2024`; die
+    Richtlinie (EU) 2024/1306 verschob diese Frist um zwei Jahre auf den `30. 6. 2026`. -/
 def stichtagEsrsErstpaket : DatumZahl := 20230630
+def stichtagDrittlandEsrsAlt : DatumZahl := 20240630
 def stichtagDrittlandEsrs : DatumZahl := 20260630
 def stichtagFreiwilligeStandardsArt29ca : DatumZahl := 20260719
 def stichtagEsrsUeberarbeitungOmnibusErwG18 : DatumZahl := 20260918
@@ -306,42 +369,109 @@ def stichtagEsrsUeberarbeitungOmnibusErwG18 : DatumZahl := 20260918
 def stichtagEsapSammelstelleRL2013_34 : DatumZahl := 20280109
 def stichtagEsapUebermittlungRL2013_34 : DatumZahl := 20280110
 
-/-- Sachverhalt zur Prüfung der ESEF-Format- und Auszeichnungspflicht nach Art. 29d RL 2013/34/EU. -/
+/-- Auslegungslesart zur **XHTML-Pflicht aus Art. 29d RL 2013/34/EU** vor Erlass der digitalen
+    Auszeichnungsvorschriften in DelVO (EU) 2019/815 (`SR-5`):
+    * `kommissionsMitteilung2024Faq36Bis38`: Historischer Auslegungsstand der Kommissionsmitteilung
+      `C/2024/6792` (FAQ 36–38) — bis zum Erlass der digitalen Taxonomie in DelVO (EU) 2019/815
+      sind **aus Art. 29d** weder das Tagging noch das XHTML-Format geschuldet.
+    * `wortlautOmnibusISatz2NurTaggingAusgesetzt`: Wortlaut des durch Omnibus I angefügten Satzes 2
+      in Art. 29d Abs. 1–2 („nicht verpflichtet, ihre Nachhaltigkeitsberichterstattung
+      **auszuzeichnen**“) — setzt ausdrücklich nur das Tagging aus, während der XHTML-Satz 1
+      unverändert steht.
+    (Unabhängig von beiden Lesarten bleibt eine eigenständige ESEF-Pflicht für Emittenten aus
+    Art. 4 Abs. 7 Transparenz-RL 2004/109/EG gesondert zu prüfen!) -/
+inductive LesartXhtmlArt29d where
+  | kommissionsMitteilung2024Faq36Bis38
+  | wortlautOmnibusISatz2NurTaggingAusgesetzt
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung der ESEF-Format- und Auszeichnungspflicht nach Art. 29d RL 2013/34/EU,
+    der eigenständigen Emittentenpflicht nach Art. 4 Abs. 7 Transparenz-RL 2004/109/EG sowie der
+    Organverantwortung nach Art. 33 Abs. 1 UAbs. 2 RL 2013/34/EU. -/
 structure EsefFormatFallArt29d where
   /-- Unterliegt das Unternehmen einer aktiven Berichtspflicht nach Art. 19a oder Art. 29a? -/
   berichtspflichtAktiv : Ergebnis := .offen
-  /-- Wurden Vorschriften über die Auszeichnung der Nachhaltigkeitsberichterstattung in
-      DelVO (EU) 2019/815 bereits erlassen (relevant für die Omnibus-I-Aussetzung in Art. 29d Satz 2)? -/
+  /-- Wurden Vorschriften über die Auszeichnung (digitale Taxonomie) der
+      Nachhaltigkeitsberichterstattung in DelVO (EU) 2019/815 bereits erlassen
+      (relevant in **allen** Fassungen: faktische/FAQ-36–38-Voraussetzung in `erstfassung2022` /
+      `stopTheClock2025` sowie ausdrückliche gesetzliche Aussetzung in Omnibus I Art. 29d Satz 2)? -/
   auszeichnungsVorschriftenInVO2019_815Erlassen : Option Bool := none
+  /-- Eigenständige Emittenten-ESEF-Pflicht nach Art. 4 Abs. 7 Transparenz-RL 2004/109/EG
+      i. V. m. Art. 3 DelVO (EU) 2019/815 (besteht für Emittenten am geregelten Markt
+      unabhängig von Art. 29d RL 2013/34/EU!). -/
+  istEmittentMitTransparenzRlArt4Abs7Pflicht : Option Bool := none
   /-- Nutzt der Mitgliedstaat das neue Opt-out nach Art. 33 Abs. 1 UAbs. 2 (Ausschluss der
       gemeinsamen Organverantwortung für Art. 29d)? -/
   msNutztOrganhaftungOptOutArt33Abs1Uabs2 : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Art. 29d Abs. 1–2: Besteht die Pflicht zur Erstellung des Lageberichts im XHTML-Format
-    nach Art. 3 DelVO (EU) 2019/815? -/
-def xhtmlFormatPflichtArt29d (fall : EsefFormatFallArt29d) : Ergebnis :=
-  fall.berichtspflichtAktiv
+/-- Informationsordnung auf `EsefFormatFallArt29d`. -/
+def esefFormatFallVerfeinert (a b : EsefFormatFallArt29d) : Prop :=
+  verfeinert a.berichtspflichtAktiv b.berichtspflichtAktiv ∧
+  optionVerfeinert a.auszeichnungsVorschriftenInVO2019_815Erlassen
+    b.auszeichnungsVorschriftenInVO2019_815Erlassen ∧
+  optionVerfeinert a.istEmittentMitTransparenzRlArt4Abs7Pflicht
+    b.istEmittentMitTransparenzRlArt4Abs7Pflicht ∧
+  optionVerfeinert a.msNutztOrganhaftungOptOutArt33Abs1Uabs2
+    b.msNutztOrganhaftungOptOutArt33Abs1Uabs2
 
-/-- Art. 29d Abs. 1–2 Satz 2 (Omnibus I): Besteht die Pflicht zur **Auszeichnung (Tagging)** der
-    Nachhaltigkeitsberichterstattung (einschl. Art. 8 Taxonomie-VO)?
-    Unter Omnibus I ausdrücklich ausgesetzt, solange die Auszeichnungsvorschriften in DelVO (EU)
-    2019/815 noch nicht erlassen wurden! -/
-def auszeichnungsPflichtArt29d (f : FassungCSRD) (fall : EsefFormatFallArt29d) : Ergebnis :=
-  match f with
-  | .erstfassung2022 | .stopTheClock2025 => fall.berichtspflichtAktiv
-  | .omnibusI2026 =>
+/-- Art. 29d Abs. 1–2 (`SR-5`): Besteht die Pflicht zur Erstellung des Lageberichts im XHTML-Format
+    **aus Art. 29d RL 2013/34/EU** unter expliziter Unterscheidung zwischen dem historischen
+    Auslegungsstand (`C/2024/6792` FAQ 36–38: ohne Auszeichnungsvorschriften auch kein XHTML aus
+    Art. 29d) und dem engen Omnibus-I-Wortlaut (Satz 2 setzt nur Tagging aus)? -/
+def xhtmlFormatPflichtArt29d (lesart : LesartXhtmlArt29d) (fall : EsefFormatFallArt29d) : Ergebnis :=
+  match lesart with
+  | .kommissionsMitteilung2024Faq36Bis38 =>
     ergebnisUnd fall.berichtspflichtAktiv
       (optionBoolZuErgebnis fall.auszeichnungsVorschriftenInVO2019_815Erlassen)
+  | .wortlautOmnibusISatz2NurTaggingAusgesetzt =>
+    fall.berichtspflichtAktiv
 
-/-- Art. 33 Abs. 1 UAbs. 1–2: Tragen die Verwaltungs-, Leitungs- und Aufsichtsorgane die
-    **gemeinsame Verantwortung** für die Einhaltung von Art. 29d? -/
+/-- **Eigenständige Emittenten-ESEF-Pflicht (`SR-5`):** Pflicht zur Erstellung des
+    Jahresfinanzberichts im XHTML-Format aus **Art. 4 Abs. 7 Transparenz-RL 2004/109/EG**
+    (unabhängig davon, ob Art. 29d RL 2013/34/EU mangels digitaler Nachhaltigkeitstaxonomie greift). -/
+def xhtmlFormatPflichtTransparenzRLArt4Abs7 (fall : EsefFormatFallArt29d) : Ergebnis :=
+  optionBoolZuErgebnis fall.istEmittentMitTransparenzRlArt4Abs7Pflicht
+
+/-- Art. 29d Abs. 1–2 (`SR-5`): Besteht die Pflicht zur **Auszeichnung (Tagging)** der
+    Nachhaltigkeitsberichterstattung (einschl. Art. 8 Taxonomie-VO)?
+    In **allen** Rechtsfassungen setzt die Auszeichnungspflicht den Erlass der einschlägigen
+    digitalen Auszeichnungsvorschriften in DelVO (EU) 2019/815 voraus (in `erstfassung2022` /
+    `stopTheClock2025` gemäß Kommissionsmitteilung `C/2024/6792` FAQ 36–38; in `omnibusI2026`
+    ausdrücklich in Art. 29d Abs. 1–2 Satz 2 kodifiziert). -/
+def auszeichnungsPflichtArt29d (_f : FassungCSRD) (fall : EsefFormatFallArt29d) : Ergebnis :=
+  ergebnisUnd fall.berichtspflichtAktiv
+    (optionBoolZuErgebnis fall.auszeichnungsVorschriftenInVO2019_815Erlassen)
+
+/-- Art. 33 Abs. 1 UAbs. 1–2 (`SR-5`): Eigenständige Prüfung der **gemeinsamen Organverantwortung**
+    für die Einhaltung von Art. 29d (mit nationalem Opt-out nach Art. 33 Abs. 1 UAbs. 2 ab Omnibus I). -/
 def gemeinsameOrganVerantwortungFuerArt29d (f : FassungCSRD) (fall : EsefFormatFallArt29d) : Ergebnis :=
   match f with
   | .erstfassung2022 | .stopTheClock2025 => fall.berichtspflichtAktiv
   | .omnibusI2026 =>
     ergebnisUnd fall.berichtspflichtAktiv
       (optionBoolNichtZuErgebnis fall.msNutztOrganhaftungOptOutArt33Abs1Uabs2)
+
+theorem xhtmlFormatPflichtArt29d_monoton (lesart : LesartXhtmlArt29d)
+    {a b : EsefFormatFallArt29d} (h : esefFormatFallVerfeinert a b) :
+    verfeinert (xhtmlFormatPflichtArt29d lesart a) (xhtmlFormatPflichtArt29d lesart b) := by
+  cases lesart
+  · exact ergebnisUnd_monoton h.1 (optionBoolZuErgebnis_monoton h.2.1)
+  · exact h.1
+
+theorem auszeichnungsPflichtArt29d_monoton (f : FassungCSRD)
+    {a b : EsefFormatFallArt29d} (h : esefFormatFallVerfeinert a b) :
+    verfeinert (auszeichnungsPflichtArt29d f a) (auszeichnungsPflichtArt29d f b) :=
+  ergebnisUnd_monoton h.1 (optionBoolZuErgebnis_monoton h.2.1)
+
+theorem gemeinsameOrganVerantwortungFuerArt29d_monoton (f : FassungCSRD)
+    {a b : EsefFormatFallArt29d} (h : esefFormatFallVerfeinert a b) :
+    verfeinert (gemeinsameOrganVerantwortungFuerArt29d f a)
+      (gemeinsameOrganVerantwortungFuerArt29d f b) := by
+  cases f
+  · exact h.1
+  · exact h.1
+  · exact ergebnisUnd_monoton h.1 (optionBoolNichtZuErgebnis_monoton h.2.2.2)
 
 /-! ## Tochter- und Teilkonzernbefreiung (`Art. 19a Abs. 9–10`, `Art. 29a Abs. 8–9`, `Art. 48i`) -/
 
@@ -434,14 +564,61 @@ theorem tochterBefreiungWirksam_monoton (f : FassungCSRD)
           · exact optionBoolZuErgebnis_monoton hdl
     · exact optionBoolZuErgebnis_monoton hspr
 
-/-- Art. 48i RL 2013/34/EU: Übergangsweise konsolidierte EU-Berichterstattung durch das
+/-- Art. 48i RL 2013/34/EU (`SR-7`): Übergangsweise konsolidierte EU-Berichterstattung durch das
     umsatzstärkste EU-Tochterunternehmen einer Drittlandsgruppe (befristet bis `6. 1. 2030`). -/
 def stichtagArt48iUebergangEnde : DatumZahl := 20300106
 
-def art48iUebergangsKonsolidierungZulaessig (datum : DatumZahl)
-    (einesDerGroesstenEuToechterIn5Jahren : Option Bool) : Ergebnis :=
-  if datum > stichtagArt48iUebergangEnde then .nein
-  else optionBoolZuErgebnis einesDerGroesstenEuToechterIn5Jahren
+/-- Sachverhalt zur Prüfung der übergangsweisen EU-Konsolidierung nach Art. 48i Abs. 1–2 RL 2013/34/EU.
+    Alle materiellen Tatbestandsmerkmale des Abs. 1 und Abs. 2 sind explizite `Option Bool := none`-
+    Eingaben, sodass fehlende Voraussetzungen ehrlich `.offen` liefern. -/
+structure UebergangsKonsolidierungFallArt48i where
+  datum : DatumZahl
+  /-- Unterliegt das berichtende Unions-Tochterunternehmen Art. 19a oder Art. 29a (Art. 48i Abs. 1)? -/
+  tochterUnterliegtArt19aOder29a : Option Bool := none
+  /-- Unterliegt das Mutterunternehmen nicht dem Recht eines Mitgliedstaats (Drittland, Art. 48i Abs. 1)? -/
+  mutterInDrittland : Option Bool := none
+  /-- Schließt der konsolidierte Bericht alle Unions-Tochterunternehmen dieses Mutterunternehmens
+      ein, die Art. 19a oder Art. 29a unterliegen (Art. 48i Abs. 1)? -/
+  berichtUmfasstAlleErfasstenEuToechter : Option Bool := none
+  /-- Gehört das Unions-Tochterunternehmen zu den EU-Töchtern der Gruppe, die in mindestens einem
+      der fünf vorangegangenen Geschäftsjahre in der Union die größten Umsatzerlöse erzielt haben
+      (Art. 48i Abs. 2)? -/
+  einesDerGroesstenEuToechterIn5Jahren : Option Bool := none
+deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `UebergangsKonsolidierungFallArt48i`. -/
+def uebergangsKonsolidierungFallArt48iVerfeinert (a b : UebergangsKonsolidierungFallArt48i) : Prop :=
+  a.datum = b.datum ∧
+  optionVerfeinert a.tochterUnterliegtArt19aOder29a b.tochterUnterliegtArt19aOder29a ∧
+  optionVerfeinert a.mutterInDrittland b.mutterInDrittland ∧
+  optionVerfeinert a.berichtUmfasstAlleErfasstenEuToechter b.berichtUmfasstAlleErfasstenEuToechter ∧
+  optionVerfeinert a.einesDerGroesstenEuToechterIn5Jahren b.einesDerGroesstenEuToechterIn5Jahren
+
+/-- Art. 48i Abs. 1–2 RL 2013/34/EU (`SR-7`): Prüft Stichtag (`≤ 6. 1. 2030`), alle Voraussetzungen
+    des Abs. 1 (erfasste EU-Tochter, Drittlandsmutter, Einbeziehung aller erfassten EU-Töchter)
+    sowie den Fünf-Jahres-Umsatzrang des Abs. 2 streng dreiwertig monoton. -/
+def art48iUebergangsKonsolidierungZulaessig (fall : UebergangsKonsolidierungFallArt48i) : Ergebnis :=
+  if fall.datum > stichtagArt48iUebergangEnde then .nein
+  else
+    ergebnisUnd (optionBoolZuErgebnis fall.tochterUnterliegtArt19aOder29a)
+      (ergebnisUnd (optionBoolZuErgebnis fall.mutterInDrittland)
+        (ergebnisUnd (optionBoolZuErgebnis fall.berichtUmfasstAlleErfasstenEuToechter)
+          (optionBoolZuErgebnis fall.einesDerGroesstenEuToechterIn5Jahren)))
+
+theorem art48iUebergangsKonsolidierungZulaessig_monoton
+    {a b : UebergangsKonsolidierungFallArt48i}
+    (h : uebergangsKonsolidierungFallArt48iVerfeinert a b) :
+    verfeinert (art48iUebergangsKonsolidierungZulaessig a)
+      (art48iUebergangsKonsolidierungZulaessig b) := by
+  rcases h with ⟨hd, ht, hm, ha, hr⟩
+  unfold art48iUebergangsKonsolidierungZulaessig
+  rw [hd]
+  split
+  · exact verfeinert_refl .nein
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ht)
+      (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hm)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha)
+          (optionBoolZuErgebnis_monoton hr)))
 
 /-! ## Auslassungsrechte bei Geschäftslagenachteil, Geschäftsgeheimnissen, Verschlusssachen & Sicherheit (Art. 19a Abs. 3 / Art. 29a Abs. 3) -/
 
@@ -610,28 +787,52 @@ structure PrueferZulaessigkeitFallArt34 where
   achtetWertschoepfungskettenSchutzArt34Abs2a : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Art. 34 Abs. 1, 3, 4, 5 RL 2013/34/EU: Ist der gewählte Prüfertyp im betreffenden
-    Mitgliedstaat am `datum` zur Abgabe des Bestätigungsurteils befugt? -/
-def prueferBefugtArt34 (f : FassungCSRD) (p : PrueferZulaessigkeitFallArt34) : Ergebnis :=
-  let zulassung :=
-    match p.prueferTyp with
-    | .abschlussprueferDesJahresabschlusses => .ja
-    | .andererAbschlussprueferArt34Abs3 =>
-      -- Kopplungsregel Art. 34 Abs. 4 UAbs. 6: IASP-Zulassung impliziert zwingend Abs.-3-Zulassung!
-      ergebnisOder
-        (optionBoolZuErgebnis p.msGestattetAnderenPrueferArt34Abs3)
-        (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
-    | .inlaendischerIaspArt34Abs4 =>
-      ergebnisUnd (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
-        (optionBoolZuErgebnis p.iaspGleichwertigeAnforderungenErfuellt)
-    | .grenzueberschreitenderEuIaspArt34Abs5 =>
-      if p.datum < stichtagIaspGrenzueberschreitend then .nein
-      else ergebnisUnd (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
-             (optionBoolZuErgebnis p.iaspGleichwertigeAnforderungenErfuellt)
+/-- Ergebnis der getrennten Prüfung nach Art. 34 Abs. 1, 2a, 3, 4 und 5 RL 2013/34/EU (`SR-6`):
+    * `prueferBefugtArt34Abs1Bis5`: formelle Befugnis / Zulassung des Prüfers bzw. IASP
+      (einschl. `6. 1. 2027`-Stichtag und MS-Kopplung nach Abs. 4 UAbs. 6).
+    * `urteilKonformMitWertschoepfungskettenSchutzArt34Abs2a`: materielle Rechtmäßigkeit der
+      Urteilserstellung im Hinblick auf den Wertschöpfungskettenschutz nach Art. 34 Abs. 2a
+      (unabhängig von der formellen Prüferbefugnis!). -/
+structure PruefungsErgebnisArt34 where
+  prueferBefugtArt34Abs1Bis5 : Ergebnis
+  urteilKonformMitWertschoepfungskettenSchutzArt34Abs2a : Ergebnis
+deriving DecidableEq, Repr
+
+/-- Art. 34 Abs. 1, 3, 4, 5 RL 2013/34/EU (`SR-6`): Prüft ausschließlich die **Befugnis /
+    Zulassung** des gewählten Prüfertyps im betreffenden Mitgliedstaat am `datum` (unter
+    Beibehaltung des `6. 1. 2027`-IASP-Stichtags und der MS-Kopplung nach Abs. 4 UAbs. 6).
+    Die Beachtung von Art. 34 Abs. 2a ist keine Zulassungsvoraussetzung des Prüfers und wird
+    gesondert in `urteilKonformArt34Abs2a` bzw. `pruefeBestaetigungArt34` geprüft. -/
+def prueferBefugtArt34 (p : PrueferZulaessigkeitFallArt34) : Ergebnis :=
+  match p.prueferTyp with
+  | .abschlussprueferDesJahresabschlusses => .ja
+  | .andererAbschlussprueferArt34Abs3 =>
+    -- Kopplungsregel Art. 34 Abs. 4 UAbs. 6: IASP-Zulassung impliziert zwingend Abs.-3-Zulassung!
+    ergebnisOder
+      (optionBoolZuErgebnis p.msGestattetAnderenPrueferArt34Abs3)
+      (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
+  | .inlaendischerIaspArt34Abs4 =>
+    ergebnisUnd (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
+      (optionBoolZuErgebnis p.iaspGleichwertigeAnforderungenErfuellt)
+  | .grenzueberschreitenderEuIaspArt34Abs5 =>
+    if p.datum < stichtagIaspGrenzueberschreitend then .nein
+    else ergebnisUnd (optionBoolZuErgebnis p.msGestattetIaspArt34Abs4)
+           (optionBoolZuErgebnis p.iaspGleichwertigeAnforderungenErfuellt)
+
+/-- Art. 34 Abs. 2a RL 2013/34/EU (`SR-6`): Prüft gesondert die **materielle Rechtmäßigkeit des
+    Bestätigungsurteils** im Hinblick auf das Wertschöpfungsketten-Verweigerungsrecht (ab Omnibus I;
+    vor Omnibus I bestand Art. 34 Abs. 2a noch nicht). -/
+def urteilKonformArt34Abs2a (f : FassungCSRD) (p : PrueferZulaessigkeitFallArt34) : Ergebnis :=
   match f with
-  | .erstfassung2022 | .stopTheClock2025 => zulassung
-  | .omnibusI2026 =>
-    ergebnisUnd zulassung (optionBoolZuErgebnis p.achtetWertschoepfungskettenSchutzArt34Abs2a)
+  | .erstfassung2022 | .stopTheClock2025 => .ja
+  | .omnibusI2026 => optionBoolZuErgebnis p.achtetWertschoepfungskettenSchutzArt34Abs2a
+
+/-- Kombinierte Prüfung nach Art. 34 Abs. 1, 2a und 3–5 RL 2013/34/EU (`SR-6`) mit getrennter
+    Ausgabe von Prüferbefugnis und Urteilskonformität. -/
+def pruefeBestaetigungArt34 (f : FassungCSRD) (p : PrueferZulaessigkeitFallArt34) :
+    PruefungsErgebnisArt34 :=
+  { prueferBefugtArt34Abs1Bis5 := prueferBefugtArt34 p
+    urteilKonformMitWertschoepfungskettenSchutzArt34Abs2a := urteilKonformArt34Abs2a f p }
 
 /-- Art. 45 Abs. 5b RL 2006/43/EG (Omnibus I): Vereinfachte Übergangsregistrierung für
     Drittlandsprüfer für Geschäftsjahre `20250101 .. 20301231`. -/
@@ -644,12 +845,22 @@ def drittlandPrueferVereinfachteRegistrierungArt45Abs5b (f : FassungCSRD)
        geschaeftsjahrBeginn > stichtagDrittlandPrueferUebergangEnde then .nein
     else optionBoolZuErgebnis alleSechsAngabenVollstaendig
 
-/-- Offenlegungsfrist nach Art. 30 Abs. 1 und Art. 40d Abs. 1 RL 2013/34/EU:
-    höchstens **12 Monate** nach dem Bilanzstichtag. -/
-def offenlegungsfristMonateMax : Nat := 12
+/-- Unionsrechtliche **Höchstfrist** für die Offenlegung nach Art. 30 Abs. 1 UAbs. 1 und
+    Art. 40d Abs. 1 RL 2013/34/EU: höchstens **12 Monate** nach dem Bilanzstichtag (`SR-11`).
+    **Hinweis:** Nationale Vorschriften oder Spezialgesetze können kürzere Fristen vorsehen —
+    insbesondere gilt für Emittenten am geregelten Markt die **4-Monats-Frist** für den
+    Jahresfinanzbericht nach Art. 4 Abs. 1 Transparenz-RL 2004/109/EG
+    (`offenlegungsfristEmittentenTransparenzRLMonate`). -/
+def offenlegungsfristEuHoechstgrenzeMonateArt30 : Nat := 12
 
-def offenlegungFristgerechtArt30 (monateNachBilanzstichtag : Nat) : Bool :=
-  monateNachBilanzstichtag ≤ offenlegungsfristMonateMax
+/-- Emittenten-Offenlegungsfrist für den Jahresfinanzbericht nach Art. 4 Abs. 1 Transparenz-RL 2004/109/EG (`4` Monate). -/
+def offenlegungsfristEmittentenTransparenzRLMonate : Nat := 4
+
+/-- Prüft ausschließlich die Einhaltung der **unionsrechtlichen 12-Monats-Höchstgrenze** des
+    Art. 30 Abs. 1 UAbs. 1 / Art. 40d Abs. 1 RL 2013/34/EU (vorbehaltlich kürzerer nationaler
+    Fristen und der 4-Monats-Frist für Emittenten nach Art. 4 Abs. 1 RL 2004/109/EG). -/
+def offenlegungInnerhalbEuHoechstfristArt30 (monateNachBilanzstichtag : Nat) : Bool :=
+  monateNachBilanzstichtag ≤ offenlegungsfristEuHoechstgrenzeMonateArt30
 
 /-- Art. 51 RL 2013/34/EU: Unionsrechtlicher Sanktionsrahmen (wirksam, verhältnismäßig,
     abschreckend). Die konkrete Sanktionshöhe richtet sich nach nationalem Recht (`none` → `.offen`). -/
@@ -667,49 +878,28 @@ def prueferFallVerfeinert (a b : PrueferZulaessigkeitFallArt34) : Prop :=
   optionVerfeinert a.iaspGleichwertigeAnforderungenErfuellt b.iaspGleichwertigeAnforderungenErfuellt ∧
   optionVerfeinert a.achtetWertschoepfungskettenSchutzArt34Abs2a b.achtetWertschoepfungskettenSchutzArt34Abs2a
 
-theorem prueferBefugtArt34_monoton (f : FassungCSRD)
+theorem prueferBefugtArt34_monoton
     {a b : PrueferZulaessigkeitFallArt34} (h : prueferFallVerfeinert a b) :
-    verfeinert (prueferBefugtArt34 f a) (prueferBefugtArt34 f b) := by
-  rcases h with ⟨hd, ht, hand, hiasp, hgl, hws⟩
+    verfeinert (prueferBefugtArt34 a) (prueferBefugtArt34 b) := by
+  rcases h with ⟨hd, ht, hand, hiasp, hgl, _⟩
   unfold prueferBefugtArt34
-  have hzul :
-      verfeinert
-        (match a.prueferTyp with
-         | .abschlussprueferDesJahresabschlusses => .ja
-         | .andererAbschlussprueferArt34Abs3 =>
-           ergebnisOder (optionBoolZuErgebnis a.msGestattetAnderenPrueferArt34Abs3)
-             (optionBoolZuErgebnis a.msGestattetIaspArt34Abs4)
-         | .inlaendischerIaspArt34Abs4 =>
-           ergebnisUnd (optionBoolZuErgebnis a.msGestattetIaspArt34Abs4)
-             (optionBoolZuErgebnis a.iaspGleichwertigeAnforderungenErfuellt)
-         | .grenzueberschreitenderEuIaspArt34Abs5 =>
-           if a.datum < stichtagIaspGrenzueberschreitend then .nein
-           else ergebnisUnd (optionBoolZuErgebnis a.msGestattetIaspArt34Abs4)
-                  (optionBoolZuErgebnis a.iaspGleichwertigeAnforderungenErfuellt))
-        (match b.prueferTyp with
-         | .abschlussprueferDesJahresabschlusses => .ja
-         | .andererAbschlussprueferArt34Abs3 =>
-           ergebnisOder (optionBoolZuErgebnis b.msGestattetAnderenPrueferArt34Abs3)
-             (optionBoolZuErgebnis b.msGestattetIaspArt34Abs4)
-         | .inlaendischerIaspArt34Abs4 =>
-           ergebnisUnd (optionBoolZuErgebnis b.msGestattetIaspArt34Abs4)
-             (optionBoolZuErgebnis b.iaspGleichwertigeAnforderungenErfuellt)
-         | .grenzueberschreitenderEuIaspArt34Abs5 =>
-           if b.datum < stichtagIaspGrenzueberschreitend then .nein
-           else ergebnisUnd (optionBoolZuErgebnis b.msGestattetIaspArt34Abs4)
-                  (optionBoolZuErgebnis b.iaspGleichwertigeAnforderungenErfuellt)) := by
-    rw [ht, hd]
-    cases b.prueferTyp <;> dsimp only
-    · exact verfeinert_refl .ja
-    · exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton hand) (optionBoolZuErgebnis_monoton hiasp)
+  rw [ht, hd]
+  cases b.prueferTyp <;> dsimp only
+  · exact verfeinert_refl .ja
+  · exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton hand) (optionBoolZuErgebnis_monoton hiasp)
+  · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hiasp) (optionBoolZuErgebnis_monoton hgl)
+  · split
+    · exact verfeinert_refl .nein
     · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hiasp) (optionBoolZuErgebnis_monoton hgl)
-    · split
-      · exact verfeinert_refl .nein
-      · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hiasp) (optionBoolZuErgebnis_monoton hgl)
+
+theorem urteilKonformArt34Abs2a_monoton (f : FassungCSRD)
+    {a b : PrueferZulaessigkeitFallArt34} (h : prueferFallVerfeinert a b) :
+    verfeinert (urteilKonformArt34Abs2a f a) (urteilKonformArt34Abs2a f b) := by
+  rcases h with ⟨_, _, _, _, _, hws⟩
   cases f
-  · exact hzul
-  · exact hzul
-  · exact ergebnisUnd_monoton hzul (optionBoolZuErgebnis_monoton hws)
+  · exact verfeinert_refl .ja
+  · exact verfeinert_refl .ja
+  · exact optionBoolZuErgebnis_monoton hws
 
 theorem sanktionArt51Unionsrechtskonform_monoton
     {w₁ w₂ v₁ v₂ a₁ a₂ : Option Bool}
@@ -721,29 +911,63 @@ theorem sanktionArt51Unionsrechtskonform_monoton
 
 /-! ## Sätze, Grenzbeweise und Rechtsvergleich Vor- vs. Nach-Omnibus I -/
 
-/-- Beidseitige Grenzbeweise für Wertschöpfungsketten-Übergang (3 Jahre), Art. 48i (`6. 1. 2030`),
-    IASP-Passport (`6. 1. 2027`), Drittlandsprüfer-Übergang (`2025–2030`) und Art.-30-Frist (`12` Monate). -/
+/-- Beidseitige Grenzbeweise für Wertschöpfungsketten-Übergang (Index `0` & Jahre `1–3` + fehlende
+    Daten), Art. 48i (`6. 1. 2030` + Abs.-1-Voraussetzungen), IASP-Passport (`6. 1. 2027` + Trennung
+    von Art. 34 Abs. 2a), Drittlandsprüfer-Übergang (`2025–2030`) und Art.-30-Höchstgrenze (`12` Monate). -/
 theorem pruefung_und_fristen_grenzen :
+    wertschoepfungskettenRegimeNachAnwendungsjahr 0 = .vorPflichtbeginn ∧
+    wertschoepfungskettenRegimeNachAnwendungsjahr 1 = .uebergangsphaseErlaeuterungUndPlan ∧
     wertschoepfungskettenRegimeNachAnwendungsjahr 3 = .uebergangsphaseErlaeuterungUndPlan ∧
     wertschoepfungskettenRegimeNachAnwendungsjahr 4 = .regelphaseDirektdatenOderSchaetzungen ∧
-    art48iUebergangsKonsolidierungZulaessig 20300106 (some true) = .ja ∧
-    art48iUebergangsKonsolidierungZulaessig 20300107 (some true) = .nein ∧
-    prueferBefugtArt34 .omnibusI2026
+    erlaeuterungspflichtUebergangArt19aAbs3Uabs6 0 (some false) = .nein ∧
+    erlaeuterungspflichtUebergangArt19aAbs3Uabs6 1 (some false) = .ja ∧
+    erlaeuterungspflichtUebergangArt19aAbs3Uabs6 1 (some true) = .nein ∧
+    erlaeuterungspflichtUebergangArt19aAbs3Uabs6 1 none = .offen ∧
+    erlaeuterungspflichtUebergangArt19aAbs3Uabs6 4 (some false) = .nein ∧
+    -- Art. 48i (SR-7): Alle Abs.-1/2-Voraussetzungen erforderlich; fehlende → `.offen`
+    art48iUebergangsKonsolidierungZulaessig
+      { datum := 20300106, einesDerGroesstenEuToechterIn5Jahren := some true } = .offen ∧
+    art48iUebergangsKonsolidierungZulaessig
+      { datum := 20300106,
+        tochterUnterliegtArt19aOder29a := some true,
+        mutterInDrittland := some false,
+        berichtUmfasstAlleErfasstenEuToechter := some true,
+        einesDerGroesstenEuToechterIn5Jahren := some true } = .nein ∧
+    art48iUebergangsKonsolidierungZulaessig
+      { datum := 20300106,
+        tochterUnterliegtArt19aOder29a := some true,
+        mutterInDrittland := some true,
+        berichtUmfasstAlleErfasstenEuToechter := some true,
+        einesDerGroesstenEuToechterIn5Jahren := some true } = .ja ∧
+    art48iUebergangsKonsolidierungZulaessig
+      { datum := 20300107,
+        tochterUnterliegtArt19aOder29a := some true,
+        mutterInDrittland := some true,
+        berichtUmfasstAlleErfasstenEuToechter := some true,
+        einesDerGroesstenEuToechterIn5Jahren := some true } = .nein ∧
+    -- Art. 34 (SR-6): Befugnis (Abs. 1, 3–5) und Urteilskonformität (Abs. 2a) strikt getrennt!
+    prueferBefugtArt34
       { datum := 20270105, prueferTyp := .grenzueberschreitenderEuIaspArt34Abs5,
         msGestattetIaspArt34Abs4 := some true,
-        iaspGleichwertigeAnforderungenErfuellt := some true,
-        achtetWertschoepfungskettenSchutzArt34Abs2a := some true } = .nein ∧
-    prueferBefugtArt34 .omnibusI2026
-      { datum := 20270106, prueferTyp := .grenzueberschreitenderEuIaspArt34Abs5,
-        msGestattetIaspArt34Abs4 := some true,
-        iaspGleichwertigeAnforderungenErfuellt := some true,
-        achtetWertschoepfungskettenSchutzArt34Abs2a := some true } = .ja ∧
+        iaspGleichwertigeAnforderungenErfuellt := some true } = .nein ∧
+    (let iaspAb2027Offen2a := pruefeBestaetigungArt34 .omnibusI2026
+       { datum := 20270106, prueferTyp := .grenzueberschreitenderEuIaspArt34Abs5,
+         msGestattetIaspArt34Abs4 := some true,
+         iaspGleichwertigeAnforderungenErfuellt := some true,
+         achtetWertschoepfungskettenSchutzArt34Abs2a := none }
+     iaspAb2027Offen2a.prueferBefugtArt34Abs1Bis5 = .ja ∧
+     iaspAb2027Offen2a.urteilKonformMitWertschoepfungskettenSchutzArt34Abs2a = .offen) ∧
+    (let apVerstoss2a := pruefeBestaetigungArt34 .omnibusI2026
+       { datum := 20270701, prueferTyp := .abschlussprueferDesJahresabschlusses,
+         achtetWertschoepfungskettenSchutzArt34Abs2a := some false }
+     apVerstoss2a.prueferBefugtArt34Abs1Bis5 = .ja ∧
+     apVerstoss2a.urteilKonformMitWertschoepfungskettenSchutzArt34Abs2a = .nein) ∧
     drittlandPrueferVereinfachteRegistrierungArt45Abs5b .omnibusI2026 20241231 (some true) = .nein ∧
     drittlandPrueferVereinfachteRegistrierungArt45Abs5b .omnibusI2026 20250101 (some true) = .ja ∧
     drittlandPrueferVereinfachteRegistrierungArt45Abs5b .omnibusI2026 20301231 (some true) = .ja ∧
     drittlandPrueferVereinfachteRegistrierungArt45Abs5b .omnibusI2026 20310101 (some true) = .nein ∧
-    offenlegungFristgerechtArt30 12 = true ∧
-    offenlegungFristgerechtArt30 13 = false := by
+    offenlegungInnerhalbEuHoechstfristArt30 12 = true ∧
+    offenlegungInnerhalbEuHoechstfristArt30 13 = false := by
   decide
 
 /-- **Kehrtwende bei der PIE-Tochterbefreiung (`Art. 19a Abs. 10` / `Art. 29a Abs. 9`):**
@@ -780,20 +1004,31 @@ theorem auslassung_geschaeftsgeheimnis_vor_vs_nach_omnibusI :
     auslassungZulaessigArt19aAbs3 .omnibusI2026 geheimnisFall = .ja := by
   decide
 
-/-- **ESRS-Umbau, ESEF-Auszeichnungsaussetzung und Wegfall der hinreichenden Prüfungssicherheit:** -/
+/-- **ESRS-Umbau, ESEF-Auszeichnungsaussetzung (in allen Fassungen, `SR-5`), XHTML-Lesarten,
+    eigenständige Emittenten-ESEF-Pflicht und Wegfall der hinreichenden Prüfungssicherheit:** -/
 theorem omnibusI_esrs_esef_und_pruefung_umbau :
+    let esefOhneTaxonomie : EsefFormatFallArt29d :=
+      { berichtspflichtAktiv := .ja,
+        auszeichnungsVorschriftenInVO2019_815Erlassen := some false,
+        istEmittentMitTransparenzRlArt4Abs7Pflicht := some true,
+        msNutztOrganhaftungOptOutArt33Abs1Uabs2 := some true }
     esrsErmaechtigungBesteht .erstfassung2022 .sektorspezifischeEsrsArt29bAlt = true ∧
     esrsErmaechtigungBesteht .omnibusI2026 .sektorspezifischeEsrsArt29bAlt = false ∧
     esrsErmaechtigungBesteht .erstfassung2022 .boersenKmuStandardsArt29cAlt = true ∧
     esrsErmaechtigungBesteht .omnibusI2026 .boersenKmuStandardsArt29cAlt = false ∧
     esrsErmaechtigungBesteht .erstfassung2022 .freiwilligeStandardsArt29ca = false ∧
     esrsErmaechtigungBesteht .omnibusI2026 .freiwilligeStandardsArt29ca = true ∧
+    -- SR-5: Ohne erlassene Tagging-Vorschriften in VO 2019/815 keine Auszeichnungspflicht — auch historisch!
+    auszeichnungsPflichtArt29d .erstfassung2022 esefOhneTaxonomie = .nein ∧
+    auszeichnungsPflichtArt29d .stopTheClock2025 esefOhneTaxonomie = .nein ∧
+    auszeichnungsPflichtArt29d .omnibusI2026 esefOhneTaxonomie = .nein ∧
     auszeichnungsPflichtArt29d .omnibusI2026
-      { berichtspflichtAktiv := .ja,
-        auszeichnungsVorschriftenInVO2019_815Erlassen := some false } = .nein ∧
-    auszeichnungsPflichtArt29d .omnibusI2026
-      { berichtspflichtAktiv := .ja,
-        auszeichnungsVorschriftenInVO2019_815Erlassen := some true } = .ja ∧
+      { esefOhneTaxonomie with auszeichnungsVorschriftenInVO2019_815Erlassen := some true } = .ja ∧
+    -- SR-5: XHTML getrennt nach FAQ 36–38, Omnibus-Wortlaut, Transparenz-RL Art. 4 Abs. 7 und Art. 33 Opt-out
+    xhtmlFormatPflichtArt29d .kommissionsMitteilung2024Faq36Bis38 esefOhneTaxonomie = .nein ∧
+    xhtmlFormatPflichtArt29d .wortlautOmnibusISatz2NurTaggingAusgesetzt esefOhneTaxonomie = .ja ∧
+    xhtmlFormatPflichtTransparenzRLArt4Abs7 esefOhneTaxonomie = .ja ∧
+    gemeinsameOrganVerantwortungFuerArt29d .omnibusI2026 esefOhneTaxonomie = .nein ∧
     fristStandardsBegrenztePruefung .erstfassung2022 = 20261001 ∧
     fristStandardsBegrenztePruefung .omnibusI2026 = 20270701 ∧
     uebergangHinreichendePruefungVorgesehen .erstfassung2022 = some 20281001 ∧
@@ -802,14 +1037,13 @@ theorem omnibusI_esrs_esef_und_pruefung_umbau :
 
 /-- **Kopplungsregel Art. 34 Abs. 4 UAbs. 6:** Gestattet ein Mitgliedstaat IASP nach Abs. 4,
     ist zwingend auch ein anderer Abschlussprüfer nach Abs. 3 zulässig, selbst wenn Abs. 3 nicht
-    gesondert bejaht wurde. -/
+    gesondert bejaht wurde (unabhängig von Art. 34 Abs. 2a). -/
 theorem art34_iasp_koppelt_anderen_pruefer :
-    prueferBefugtArt34 .omnibusI2026
+    prueferBefugtArt34
       { datum := 20270701,
         prueferTyp := .andererAbschlussprueferArt34Abs3,
         msGestattetAnderenPrueferArt34Abs3 := some false,
-        msGestattetIaspArt34Abs4 := some true,
-        achtetWertschoepfungskettenSchutzArt34Abs2a := some true } = .ja := by
+        msGestattetIaspArt34Abs4 := some true } = .ja := by
   decide
 
 end EuLawLean.CSRD
