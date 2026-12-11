@@ -524,20 +524,27 @@ theorem amlr_vs_psd2_aisp_ausschluss_und_pisp_haendler :
 /-! ## 6. Live-Brücke 5: AMLR × DSGVO (`EuLawLean.DSGVO.*`) -/
 
 /-- Weitergehende Aufbewahrungs- und Ausnahmelage zur präzisen Verknüpfung von **Art. 77 Abs. 3 & 4
-    AMLR** mit **Art. 17 Abs. 3 Buchst. b und e DSGVO**:
+    AMLR** mit **Art. 17 Abs. 1 Buchst. a & e sowie Abs. 3 Buchst. b und e DSGVO**:
     * Eine beliebige sonstige DSGVO-Rechtsgrundlage (z. B. Einwilligung oder berechtigtes Interesse)
       begründet **keine** Ausnahme nach Art. 17 Abs. 3 Buchst. b DSGVO — diese verlangt eine
       rechtliche Verpflichtung oder Aufgabe im öffentlichen Interesse **und** die Erforderlichkeit
       der Verarbeitung!
     * Ein am `10. Juli 2027` anhängiges Gerichtsverfahren nach **Art. 77 Abs. 4 AMLR** trägt die
-      Aufbewahrung eigenständig als Aufbewahrungs**erlaubnis** („darf ... aufbewahren“, bis zu
+      Aufbewahrung eigenständig als Aufbewahrungs**erlaubnis** („darf … aufbewahren“, bis zu
       `5` Jahre ab `10. 7. 2027`, optional weitere `5` Jahre durch Mitgliedstaat) und schließt die
-      Löschung nach Art. 77 Abs. 3 sowie Art. 17 Abs. 1 Buchst. a & e DSGVO aus, begründet aber
+      Löschungspflicht nach Art. 77 Abs. 3 AMLR — und damit den daran anknüpfenden Anspruch aus
+      **Art. 17 Abs. 1 Buchst. e DSGVO** (`dsgvoArt17Loeschungsanspruch`) — aus, begründet aber
       für sich genommen **keine** Rechtspflicht nach Art. 17 Abs. 3 Buchst. b DSGVO.
+    * Der Löschungsanspruch wegen **Zweckwegfalls nach Art. 17 Abs. 1 Buchst. a DSGVO**
+      (`dsgvoArt17LoeschungsanspruchBeiZweckwegfall`) hängt daher **nicht** von
+      `ergebnisNicht amlrTragtGesamt`, sondern von der eigenständigen Sachverhaltsangabe
+      `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a` ab — vorbehaltlich der Ausnahmen
+      nach **Art. 17 Abs. 3 Buchst. b** (einschließlich der gesetzlichen Pflichtfrist des Art. 77
+      Abs. 3 AMLR) und **Art. 17 Abs. 3 Buchst. e DSGVO**.
     * **Art. 17 Abs. 3 Buchst. e DSGVO** (Erforderlichkeit zur Geltendmachung, Ausübung oder
       Verteidigung von Rechtsansprüchen) sperrt beide Löschungsansprüche (`some true` → `.nein`;
-      ungeklärtes `none` → `.offen`, sobald Art. 77 AMLR und Art. 17 Abs. 3 Buchst. b nicht mehr
-      sperren). -/
+      ungeklärtes `none` → `.offen`, sobald der jeweilige Löschungsgrund nicht bereits `.nein` ist
+      und Art. 17 Abs. 3 Buchst. b nicht sperrt). -/
 structure WeitergehendeAufbewahrungsLageDsgvo where
   /-- Art. 77 Abs. 3 UAbs. 1 Satz 2 AMLR: Besteht eine Aufbewahrungsfrist für Daten, die für die
       Zwecke anderer Rechtsakte der Union oder nationaler Rechtsvorschriften im Einklang mit der
@@ -557,13 +564,30 @@ structure WeitergehendeAufbewahrungsLageDsgvo where
       oder Verteidigung von Rechtsansprüchen erforderlich (`none` → `.offen`; `some true` → sperrt
       Löschung als `.nein`; `some false` → keine Sperre nach Buchst. e)? -/
   erforderlichFuerRechtsanspruecheArt17Abs3e : Option Bool := none
+  /-- **Art. 17 Abs. 1 Buchst. a DSGVO:** Sind die konkreten personenbezogenen Daten für die
+      Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr
+      notwendig (`some true` → Zweckwegfall gegeben; `some false` → Daten weiter zwecknotwendig;
+      `none` → Zweckwegfall ungeklärt/offen)? Da **Art. 77 Abs. 4 AMLR** nur eine
+      Aufbewahrungs**erlaubnis** („darf … aufbewahren“) und keine Rechtspflicht i. S. d. Art. 17
+      Abs. 3 Buchst. b DSGVO begründet, entscheidet bei laufender Art.-77-Abs.-4-Erlaubnis (und
+      fehlender Art.-77-Abs.-3-Pflicht bzw. Art.-17-Abs.-3-e-Sperre) diese eigenständige
+      Sachverhaltsangabe über den Löschungsanspruch aus Art. 17 Abs. 1 Buchst. a DSGVO. -/
+  datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Vergleichendes Ergebnis der Live-Brücke zwischen Art. 76–77 AMLR (`5 + 5` Jahre Deckel nach
     **Art. 77 Abs. 3** sowie Übergangsregelung für am `10. 7. 2027` anhängige Gerichtsverfahren nach
-    **Art. 77 Abs. 4**) und `EuLawLean.DSGVO` (Art. 17 Abs. 1 & Abs. 3 Buchst. b und e —
-    vorbehaltlich sonstiger Ausnahmen nach Art. 17 Abs. 3 Buchst. a, c, d sowie Art. 23 DSGVO —
-    sowie Art. 83 Bußgeldstufe). -/
+    **Art. 77 Abs. 4**) und `EuLawLean.DSGVO` (Art. 17 Abs. 1 Buchst. a & e sowie Abs. 3 Buchst. b
+    und e — vorbehaltlich sonstiger Ausnahmen nach Art. 17 Abs. 3 Buchst. a, c, d sowie Art. 23
+    DSGVO — sowie Art. 83 Bußgeldstufe):
+    * `dsgvoArt17Loeschungsanspruch` modelliert **Art. 17 Abs. 1 Buchst. e DSGVO**, ausgelöst durch
+      `amlrLoeschungspflichtArt77Abs3` (eine tragende Art.-77-Abs.-4-Erlaubnis schließt die
+      Art.-77-Abs.-3-Löschungspflicht aus → `.nein`).
+    * `dsgvoArt17LoeschungsanspruchBeiZweckwegfall` modelliert **Art. 17 Abs. 1 Buchst. a DSGVO**,
+      unmittelbar gesteuert durch `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a` (nicht
+      an `ergebnisNicht amlrTragtGesamt` gekoppelt!), vorbehaltlich der Ausnahmen nach Art. 17
+      Abs. 3 Buchst. b (einschließlich der gesetzlichen Pflicht aus Art. 77 Abs. 3 AMLR) und Art. 17
+      Abs. 3 Buchst. e DSGVO. -/
 structure VergleichAmlrVsDsgvo where
   amlrAufbewahrungGestuetztArt77Abs3 : Ergebnis
   amlrAufbewahrungGestuetztArt77Abs4 : Ergebnis
@@ -573,14 +597,19 @@ structure VergleichAmlrVsDsgvo where
   amlrLoeschungspflichtArt77Abs3 : Ergebnis
   dsgvoArt17Abs3bAusnahmeErfuellt : Ergebnis
   dsgvoArt17Abs3eAusnahmeErfuellt : Ergebnis
+  /-- **Art. 17 Abs. 1 Buchst. e DSGVO** (ausgelöst durch `amlrLoeschungspflichtArt77Abs3`),
+      vorbehaltlich Art. 17 Abs. 3 Buchst. b und e DSGVO. -/
   dsgvoArt17Loeschungsanspruch : Ergebnis
+  /-- **Art. 17 Abs. 1 Buchst. a DSGVO** (eigenständig gesteuert durch
+      `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a`), vorbehaltlich Art. 17 Abs. 3
+      Buchst. b (einschließlich Art. 77 Abs. 3 AMLR) und Art. 17 Abs. 3 Buchst. e DSGVO. -/
   dsgvoArt17LoeschungsanspruchBeiZweckwegfall : Ergebnis
   amlrKommerzielleNutzungZulaessig : Ergebnis
   dsgvoBussgeldStufeBeiKommerzverstoss : EuLawLean.DSGVO.BussgeldStufe
 deriving DecidableEq, Repr
 
-/-- Wertet Art. 77 Abs. 3 & 4 AMLR, Art. 17 Abs. 1 & Abs. 3 Buchst. b und e DSGVO sowie Art. 76
-    Abs. 4 AMLR vs. Art. 83 Abs. 5 Buchst. a DSGVO live parallel aus. -/
+/-- Wertet Art. 77 Abs. 3 & 4 AMLR, Art. 17 Abs. 1 Buchst. a & e sowie Abs. 3 Buchst. b und e DSGVO
+    und Art. 76 Abs. 4 AMLR vs. Art. 83 Abs. 5 Buchst. a DSGVO live parallel aus. -/
 def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
     (lage : WeitergehendeAufbewahrungsLageDsgvo) : VergleichAmlrVsDsgvo :=
   let amlrTragtAbs3 := aufbewahrungAufAmlrGestuetztArt77Abs3 f
@@ -609,6 +638,8 @@ def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
     ergebnisOder amlrTragtAbs3 andereArt17Abs3bPflicht
   let art17Abs3eAusnahme : Ergebnis :=
     vonOption lage.erforderlichFuerRechtsanspruecheArt17Abs3e
+  let zweckwegfallArt17Abs1a : Ergebnis :=
+    vonOption lage.datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a
   let dsgvoFallAmlrLoesch3b : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .rechtlicheVerpflichtungZurLoeschung
     , grundErfuellt := amlrLoesch
@@ -621,12 +652,12 @@ def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
     , ausnahmeErforderlich := art17Abs3eAusnahme }
   let dsgvoFallZweckwegfall3b : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .nichtMehrNotwendig
-    , grundErfuellt := ergebnisNicht amlrTragtGesamt
+    , grundErfuellt := zweckwegfallArt17Abs1a
     , ausnahme := some .rechtlicheVerpflichtungOderOeffentlicheAufgabe
     , ausnahmeErforderlich := art17Abs3bAusnahme }
   let dsgvoFallZweckwegfall3e : EuLawLean.DSGVO.LoeschungsfallArt17 :=
     { grund := some .nichtMehrNotwendig
-    , grundErfuellt := ergebnisNicht amlrTragtGesamt
+    , grundErfuellt := zweckwegfallArt17Abs1a
     , ausnahme := some .rechtsansprueche
     , ausnahmeErforderlich := art17Abs3eAusnahme }
   { amlrAufbewahrungGestuetztArt77Abs3 := amlrTragtAbs3
@@ -648,34 +679,44 @@ def pruefeAmlrUndDsgvoAufbewahrung (f : AufbewahrungsFallArt77)
       EuLawLean.DSGVO.VerstossKategorieArt83.grundsaetzeUndEinwilligung.stufe }
 
 /-- **Live-Cross-Act-Theorem 5 (AMLR Art. 77 Abs. 3 `5 + 5`-Deckel, Art. 77 Abs. 4 Altverfahren &
-    Art. 17 Abs. 3 Buchst. b & e / Art. 83 DSGVO):**
-    1. Jahre `0..4` (z. B. `4`): Art. 77 Abs. 3 AMLR sperrt Art. 17 DSGVO über Art. 17 Abs. 3 Buchst. b
-       (selbst bei ungeklärtem Art. 17 Abs. 3 Buchst. e → `.nein`).
+    Art. 17 Abs. 1 Buchst. a & e / Abs. 3 Buchst. b & e / Art. 83 DSGVO):**
+    1. Jahre `0..4` (z. B. `4`): Art. 77 Abs. 3 AMLR sperrt beide Art.-17-DSGVO-Ansprüche über
+       Art. 17 Abs. 3 Buchst. b (selbst bei feststehendem Zweckwegfall `some true` und ungeklärtem
+       Art. 17 Abs. 3 Buchst. e → `.nein`).
     2. Jahr `5` ohne Verlängerung, ohne sonstige Aufbewahrungspflicht und ohne Rechtsansprüche
-       (`some false`): Löschungspflicht und Art.-17-Anspruch greifen gleichlaufend (`.ja`).
+       (`some false`): Löschungspflicht und Art.-17-Abs.-1-Buchst.-e-Anspruch greifen gleichlaufend
+       (`.ja`).
     3. Jahr `9` mit behördlicher Einzelfall-Verlängerung (`5` Jahre, erforderlich `some true`):
        Art. 17 Abs. 3 Buchst. b sperrt die Löschung weiter (`.nein`).
     4. Jahr `10` (Deckel ausdrücklich für **Art. 77 Abs. 3**!):
        - Ohne sonstige Rechtspflicht und ohne Rechtsansprüche (`some false`): Art. 17 Abs. 3
-         Buchst. b & e greifen **nicht** (`.nein`), Löschungsanspruch `.ja`.
-       - Bei ungeklärter Rechtsanspruchslage (`erforderlichFuerRechtsanspruecheArt17Abs3e = none`):
-         beide DSGVO-Löschungsansprüche bleiben ehrlich `.offen`!
+         Buchst. b & e greifen **nicht** (`.nein`), Art. 17 Abs. 1 Buchst. e `.ja`; bei
+         Standardwert `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a = none` bleibt
+         `dsgvoArt17LoeschungsanspruchBeiZweckwegfall` ehrlich `.offen` (bei `some true` → `.ja`).
+       - Bei feststehendem Zweckwegfall (`some true`) und ungeklärter Rechtsanspruchslage
+         (`erforderlichFuerRechtsanspruecheArt17Abs3e = none`): beide DSGVO-Löschungsansprüche
+         bleiben ehrlich `.offen`!
        - Bei für Rechtsansprüche erforderlicher Verarbeitung (`some true`, Art. 17 Abs. 3 Buchst. e):
-         beide DSGVO-Löschungsansprüche sind `.nein`!
+         beide DSGVO-Löschungsansprüche sind `.nein` (selbst bei Zweckwegfall `some true`)!
        - Selbst bei bestehender sonstiger Aufbewahrungsfrist ohne Erforderlichkeit nach Art. 17
-         Abs. 3 Buchst. b (und ohne Rechtsansprüche) bleibt `dsgvoArt17Abs3bAusnahmeErfuellt = .nein`
-         und `dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja`.
+         Abs. 3 Buchst. b (ohne Rechtsansprüche, bei Zweckwegfall `some true`) bleibt
+         `dsgvoArt17Abs3bAusnahmeErfuellt = .nein` und
+         `dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja`.
        - Nur bei echter anderweitiger Rechtspflicht UND Erforderlichkeit greift Art. 17 Abs. 3
-         Buchst. b (`.ja`) und sperrt die Löschung (`.nein`).
-    5. **Art. 77 Abs. 4 live in der DSGVO-Brücke (Erlaubnis vs. Art. 17 Abs. 3 Buchst. b):**
+         Buchst. b (`.ja`) und sperrt beide Löschungsansprüche (`.nein`, selbst bei Zweckwegfall
+         `some true`).
+    5. **Art. 77 Abs. 4 live in der DSGVO-Brücke (Erlaubnis vs. Art. 17 Abs. 1 Buchst. a & Abs. 3
+       Buchst. b):**
        Für am `10. 7. 2027` anhängige Gerichtsverfahren (z. B. nach `4` vollendeten Jahren ab dem
        Stichtag, `vollendeteJahreAb20270710 = 4`) trägt Art. 77 Abs. 4 UAbs. 1 die Aufbewahrung
-       (`.ja`), auch wenn Abs. 3 (`vollendeteJahre = 10`) abgelaufen ist, und sperrt mangels
-       Löschungspflicht und mangels Zweckwegfalls sowohl `amlrLoeschungspflichtArt77Abs3` als auch
-       beide DSGVO-Löschungsansprüche (`.nein`) — **ohne** `dsgvoArt17Abs3bAusnahmeErfuellt` auf
-       `.ja` zu setzen (`.nein`, solange keine eigenständige Rechtspflicht/öffentliche Aufgabe
-       besteht!). Nach Ablauf beider AMLR-Fristen entscheidet Art. 17 Abs. 3 Buchst. e DSGVO
-       (`none` → `.offen`, `some true` → `.nein`).
+       (`.ja`), auch wenn Abs. 3 (`vollendeteJahre = 10`) abgelaufen ist, und schließt
+       `amlrLoeschungspflichtArt77Abs3` sowie `dsgvoArt17Loeschungsanspruch` (Art. 17 Abs. 1
+       Buchst. e) aus (`.nein`) — **ohne** `dsgvoArt17Abs3bAusnahmeErfuellt` auf `.ja` zu setzen
+       (`.nein`). Fehlt zudem eine Sperre nach Art. 17 Abs. 3 Buchst. e (`some false`), entscheidet
+       die eigenständige Sachverhaltsangabe `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a`
+       über Art. 17 Abs. 1 Buchst. a: `some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`!
+       Nach Ablauf beider AMLR-Fristen entscheidet Art. 17 Abs. 3 Buchst. e DSGVO (`none` →
+       `.offen`, `some true` → `.nein`).
     6. Kommerzielle Weiterverarbeitung (Art. 76 Abs. 4 AMLR) ist verboten (`.nein`) und eröffnet
        Stufe 2 nach Art. 83 Abs. 5 Buchst. a DSGVO (`20 Mio. EUR` / `4 %`). -/
 theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
@@ -684,16 +725,18 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
       , verarbeitungFuerArt17Abs3bErforderlich := some false
       , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
+    let keineAnderePflichtZweckwegfall : WeitergehendeAufbewahrungsLageDsgvo :=
+      { keineAnderePflichtKeineAnsprueche with
+        datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
     let rechtsanspruecheUngeklaert : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some false
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
       , verarbeitungFuerArt17Abs3bErforderlich := some false
-      , erforderlichFuerRechtsanspruecheArt17Abs3e := none }
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := none
+      , datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
     let rechtsanspruecheErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
-      { andereUnionsOderNationaleAufbewahrungsfrist := some false
-      , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
-      , verarbeitungFuerArt17Abs3bErforderlich := some false
-      , erforderlichFuerRechtsanspruecheArt17Abs3e := some true }
+      { rechtsanspruecheUngeklaert with
+        erforderlichFuerRechtsanspruecheArt17Abs3e := some true }
     let altverfahrenJahr4 : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some false
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
@@ -703,6 +746,12 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
           , unterlagenMitVerfahrenZusammenhaengend := true
           , vollendeteJahreAb20270710 := 4 }
       , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
+    let altverfahrenJahr4Zweckwegfall : WeitergehendeAufbewahrungsLageDsgvo :=
+      { altverfahrenJahr4 with
+        datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
+    let altverfahrenJahr4ZweckWeiter : WeitergehendeAufbewahrungsLageDsgvo :=
+      { altverfahrenJahr4 with
+        datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some false }
     let altverfahrenAbgelaufenUngeklaert : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some false
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some false
@@ -712,7 +761,8 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
           , unterlagenMitVerfahrenZusammenhaengend := true
           , vollendeteJahreAb20270710 := 5
           , msVerlaengerungArt77Abs4GestattetOderVorgeschrieben := some false }
-      , erforderlichFuerRechtsanspruecheArt17Abs3e := none }
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := none
+      , datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
     let altverfahrenAbgelaufenRechtsansprueche : WeitergehendeAufbewahrungsLageDsgvo :=
       { altverfahrenAbgelaufenUngeklaert with
         erforderlichFuerRechtsanspruecheArt17Abs3e := some true }
@@ -720,12 +770,14 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
       { andereUnionsOderNationaleAufbewahrungsfrist := some true
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
       , verarbeitungFuerArt17Abs3bErforderlich := some false
-      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false
+      , datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
     let echteRechtspflichtErforderlich : WeitergehendeAufbewahrungsLageDsgvo :=
       { andereUnionsOderNationaleAufbewahrungsfrist := some true
       , rechtspflichtOderOeffentlicheAufgabeArt17Abs3b := some true
       , verarbeitungFuerArt17Abs3bErforderlich := some true
-      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false }
+      , erforderlichFuerRechtsanspruecheArt17Abs3e := some false
+      , datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a := some true }
     let j4 := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 4, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } rechtsanspruecheUngeklaert
@@ -738,15 +790,24 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
     let j10Cap := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 8,
         verlaengerungErforderlich := some true } keineAnderePflichtKeineAnsprueche
+    let j10CapZweckwegfall := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 8,
+        verlaengerungErforderlich := some true } keineAnderePflichtZweckwegfall
     let j10Ungeklaert := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } rechtsanspruecheUngeklaert
     let j10Rechtsansprueche := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } rechtsanspruecheErforderlich
-    let j10Altverfahren := pruefeAmlrUndDsgvoAufbewahrung
+    let j10AltverfahrenZweckOffen := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } altverfahrenJahr4
+    let j10AltverfahrenZweckwegfall := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } altverfahrenJahr4Zweckwegfall
+    let j10AltverfahrenZweckWeiter := pruefeAmlrUndDsgvoAufbewahrung
+      { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
+        verlaengerungErforderlich := some false } altverfahrenJahr4ZweckWeiter
     let j10AltverfahrenAbgelaufenUngeklaert := pruefeAmlrUndDsgvoAufbewahrung
       { vollendeteJahre := 10, behoerdlicheEinzelfallVerlaengerungJahre := 0,
         verlaengerungErforderlich := some false } altverfahrenAbgelaufenUngeklaert
@@ -762,6 +823,7 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
     j4.amlrAufbewahrungGestuetztArt77Abs3 = .ja ∧
     j4.dsgvoArt17Abs3bAusnahmeErfuellt = .ja ∧
     j4.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j4.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
     j5Ohne.amlrLoeschungspflichtArt77Abs3 = .ja ∧
     j5Ohne.dsgvoArt17Loeschungsanspruch = .ja ∧
     j9Mit.amlrAufbewahrungGestuetztArt77Abs3 = .ja ∧
@@ -769,19 +831,25 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
     j10Cap.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
     j10Cap.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
     j10Cap.dsgvoArt17Loeschungsanspruch = .ja ∧
+    j10Cap.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .offen ∧
+    j10CapZweckwegfall.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja ∧
     j10Ungeklaert.dsgvoArt17Loeschungsanspruch = .offen ∧
     j10Ungeklaert.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .offen ∧
     j10Rechtsansprueche.dsgvoArt17Abs3eAusnahmeErfuellt = .ja ∧
     j10Rechtsansprueche.dsgvoArt17Loeschungsanspruch = .nein ∧
     j10Rechtsansprueche.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
-    j10Altverfahren.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
-    j10Altverfahren.amlrAufbewahrungGestuetztArt77Abs4 = .ja ∧
-    j10Altverfahren.amlrAufbewahrungGestuetztArt77Gesamt = .ja ∧
-    j10Altverfahren.amlrLoeschungspflichtArt77Abs3 = .nein ∧
-    j10Altverfahren.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
-    j10Altverfahren.dsgvoArt17Abs3eAusnahmeErfuellt = .nein ∧
-    j10Altverfahren.dsgvoArt17Loeschungsanspruch = .nein ∧
-    j10Altverfahren.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
+    j10AltverfahrenZweckwegfall.amlrAufbewahrungGestuetztArt77Abs3 = .nein ∧
+    j10AltverfahrenZweckwegfall.amlrAufbewahrungGestuetztArt77Abs4 = .ja ∧
+    j10AltverfahrenZweckwegfall.amlrAufbewahrungGestuetztArt77Gesamt = .ja ∧
+    j10AltverfahrenZweckwegfall.amlrLoeschungspflichtArt77Abs3 = .nein ∧
+    j10AltverfahrenZweckwegfall.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
+    j10AltverfahrenZweckwegfall.dsgvoArt17Abs3eAusnahmeErfuellt = .nein ∧
+    j10AltverfahrenZweckwegfall.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10AltverfahrenZweckwegfall.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja ∧
+    j10AltverfahrenZweckWeiter.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10AltverfahrenZweckWeiter.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein ∧
+    j10AltverfahrenZweckOffen.dsgvoArt17Loeschungsanspruch = .nein ∧
+    j10AltverfahrenZweckOffen.dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .offen ∧
     j10AltverfahrenAbgelaufenUngeklaert.amlrAufbewahrungGestuetztArt77Gesamt = .nein ∧
     j10AltverfahrenAbgelaufenUngeklaert.dsgvoArt17Abs3bAusnahmeErfuellt = .nein ∧
     j10AltverfahrenAbgelaufenUngeklaert.dsgvoArt17Abs3eAusnahmeErfuellt = .offen ∧
@@ -803,14 +871,26 @@ theorem amlr_vs_dsgvo_5_plus_5_aufbewahrung_und_art83_bussgeld :
     EuLawLean.DSGVO.imBussgeldrahmenArt83 .stufe2 true 20_000_001 100_000_000 = false := by
   decide
 
-/-- **Universalsatz (Art. 77 Abs. 4 AMLR & Art. 17 Abs. 3 Buchst. e DSGVO sperren Löschung stets;
-    Art. 77 Abs. 4 begründet allein keine Art.-17-Abs.-3-Buchst.-b-Rechtspflicht):**
-    1. Unabhängig vom Ablauf der Frist des Art. 77 Abs. 3 AMLR liefert die DSGVO-Brücke stets
-       `.nein` für beide Löschungsansprüche, sobald ein anhängiges Altverfahren nach Art. 77 Abs. 4
-       die Aufbewahrung trägt (mangels Löschungspflicht und mangels Zweckwegfalls).
-    2. Ist die Verarbeitung nach Art. 17 Abs. 3 Buchst. e DSGVO für Rechtsansprüche erforderlich,
-       liefern beide Löschungsansprüche stets `.nein`.
-    3. Ist die Pflichtfrist nach Art. 77 Abs. 3 AMLR abgelaufen (`.nein`) und fehlt es an einer
+/-- **Universalsatz (Art. 77 Abs. 3 & 4 AMLR vs. Art. 17 Abs. 1 Buchst. a & e und Abs. 3 Buchst. b
+    & e DSGVO):**
+    1. Trägt ein am `10. 7. 2027` anhängiges Altverfahren nach **Art. 77 Abs. 4 AMLR** die
+       Aufbewahrung (`.ja`), so entfallen unabhängig vom Ablauf des Art. 77 Abs. 3 AMLR stets die
+       AMLR-Löschungspflicht (`amlrLoeschungspflichtArt77Abs3 = .nein`) und der darauf gestützte
+       Anspruch aus **Art. 17 Abs. 1 Buchst. e DSGVO** (`dsgvoArt17Loeschungsanspruch = .nein`).
+    2. Trägt die gesetzliche Pflichtfrist des **Art. 77 Abs. 3 AMLR** die Aufbewahrung (`.ja`), so
+       ist die Ausnahme nach **Art. 17 Abs. 3 Buchst. b DSGVO** stets erfüllt (`.ja`) und sperrt
+       beide DSGVO-Löschungsansprüche (`.nein`) — unabhängig von
+       `datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a`.
+    3. Trägt hingegen allein die Aufbewahrungserlaubnis des **Art. 77 Abs. 4 AMLR** (`.ja`) bei
+       abgelaufener Pflichtfrist nach Art. 77 Abs. 3 (`.nein`), ohne eigenständige
+       Art.-17-Abs.-3-Buchst.-b-Ausnahme (`some false`), ohne Art.-17-Abs.-3-Buchst.-e-Sperre
+       (`some false`) und bei feststehendem Zweckwegfall
+       (`datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a = some true`), so bleibt
+       Art. 17 Abs. 1 Buchst. e `.nein`, während **Art. 17 Abs. 1 Buchst. a DSGVO**
+       (`dsgvoArt17LoeschungsanspruchBeiZweckwegfall`) stets **`.ja`** liefert!
+    4. Ist die Verarbeitung nach **Art. 17 Abs. 3 Buchst. e DSGVO** für Rechtsansprüche erforderlich
+       (`some true`), liefern beide Löschungsansprüche stets `.nein`.
+    5. Ist die Pflichtfrist nach Art. 77 Abs. 3 AMLR abgelaufen (`.nein`) und fehlt es an einer
        eigenständigen Rechtspflicht/öffentlichen Aufgabe oder deren Erforderlichkeit nach Art. 17
        Abs. 3 Buchst. b DSGVO (`some false`), so bleibt `dsgvoArt17Abs3bAusnahmeErfuellt = .nein` —
        auch wenn Art. 77 Abs. 4 UAbs. 1 die Aufbewahrung erlaubt! -/
@@ -818,8 +898,21 @@ theorem amlr_vs_dsgvo_art77_abs4_und_art17_abs3e_sperren_loeschung
     (f : AufbewahrungsFallArt77) (lage : WeitergehendeAufbewahrungsLageDsgvo) :
     (∀ v, lage.anhaengigesVerfahrenArt77Abs4 = some v →
       aufbewahrungAufAmlrGestuetztArt77Abs4 v = .ja →
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).amlrLoeschungspflichtArt77Abs3 = .nein ∧
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein) ∧
+    (aufbewahrungAufAmlrGestuetztArt77Abs3 f = .ja →
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Abs3bAusnahmeErfuellt = .ja ∧
       (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein ∧
       (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein) ∧
+    (∀ v, lage.anhaengigesVerfahrenArt77Abs4 = some v →
+      aufbewahrungAufAmlrGestuetztArt77Abs4 v = .ja →
+      aufbewahrungAufAmlrGestuetztArt77Abs3 f = .nein →
+      (lage.rechtspflichtOderOeffentlicheAufgabeArt17Abs3b = some false ∨
+        lage.verarbeitungFuerArt17Abs3bErforderlich = some false) →
+      lage.erforderlichFuerRechtsanspruecheArt17Abs3e = some false →
+      lage.datenFuerVerarbeitungszweckNichtMehrNotwendigArt17Abs1a = some true →
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein ∧
+      (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .ja) ∧
     (lage.erforderlichFuerRechtsanspruecheArt17Abs3e = some true →
       (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17Loeschungsanspruch = .nein ∧
       (pruefeAmlrUndDsgvoAufbewahrung f lage).dsgvoArt17LoeschungsanspruchBeiZweckwegfall = .nein) ∧
@@ -831,16 +924,33 @@ theorem amlr_vs_dsgvo_art77_abs4_und_art17_abs3e_sperren_loeschung
     intro x; cases x <;> rfl
   have h_nein_und : ∀ x : Ergebnis, ergebnisUnd .nein x = .nein := by
     intro x; cases x <;> rfl
+  have h_ja_oder : ∀ x : Ergebnis, ergebnisOder .ja x = .ja := by
+    intro x; cases x <;> rfl
   have h_dsgvo_und_nein : ∀ x : Ergebnis, EuLawLean.DSGVO.undErgebnis x .nein = .nein := by
     intro x; cases x <;> rfl
-  refine ⟨?_, ?_, ?_⟩
+  have h_dsgvo_nein_und : ∀ x : Ergebnis, EuLawLean.DSGVO.undErgebnis .nein x = .nein := by
+    intro x; cases x <;> rfl
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro v hv hja
     have hges : ergebnisOder (aufbewahrungAufAmlrGestuetztArt77Abs3 f) .ja = .ja := by
       cases aufbewahrungAufAmlrGestuetztArt77Abs3 f <;> rfl
     simp [pruefeAmlrUndDsgvoAufbewahrung, hv, hja, hges,
           EuLawLean.DSGVO.art17LoeschungAnspruch,
-          EuLawLean.DSGVO.undErgebnis, EuLawLean.DSGVO.nichtErgebnis,
-          ergebnisNicht, ergebnisUnd]
+          h_dsgvo_nein_und, h_nein_und]
+  · intro habs3
+    simp [pruefeAmlrUndDsgvoAufbewahrung, habs3, h_ja_oder,
+          EuLawLean.DSGVO.art17LoeschungAnspruch,
+          EuLawLean.DSGVO.nichtErgebnis, h_dsgvo_und_nein, h_nein_und]
+  · intro v hv hja habs3 h3b he hzweck
+    have h3b_nein :
+        ergebnisUnd
+          (vonOption lage.rechtspflichtOderOeffentlicheAufgabeArt17Abs3b)
+          (vonOption lage.verarbeitungFuerArt17Abs3bErforderlich) = .nein := by
+      rcases h3b with hpflicht | herf
+      · simp [hpflicht, vonOption, h_nein_und]
+      · simp [herf, vonOption, h_und_nein]
+    simp only [pruefeAmlrUndDsgvoAufbewahrung, hv, hja, habs3, h3b_nein, he, hzweck]
+    exact ⟨rfl, rfl⟩
   · intro he
     simp [pruefeAmlrUndDsgvoAufbewahrung, he, vonOption,
           EuLawLean.DSGVO.art17LoeschungAnspruch,
