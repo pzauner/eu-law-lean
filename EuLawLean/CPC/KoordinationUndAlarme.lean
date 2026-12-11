@@ -27,10 +27,13 @@ Quellen- und Geltungshinweise (streng anhand `02017R2394-20260912`):
 
 Modelliert:
 * **Kapitel III — Amtshilfe (Art. 11–14 i. V. m. Art. 2 Abs. 10 und Art. 19 Abs. 2):**
-  - Auskunftsersuchen (Art. 11 Abs. 1): **30-Tage-Höchstfrist** bzw. abweichend vereinbarte Frist
-    sowie ausdrückliche Prüfung von „unverzüglich“ (`Option Bool`);
+  - Auskunftsersuchen (Art. 11 Abs. 1): **kalender- und tagesgenaue 30-Tage-Höchstfrist**
+    (`addiereTageDatum`) bzw. abweichend vereinbarte Frist einschließlich Wochenend- und
+    Feiertagsregel nach Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71 (`verschiebeWochenendeAufMontag`,
+    `istFristendeFeiertag`) sowie ausdrücklicher Prüfung von „unverzüglich“ (`Option Bool`);
   - Durchsetzungsersuchen (Art. 12 Abs. 1–2): **kalender- und tagesgenaue 6-Monats-Höchstfrist**
-    (`JJJJMMTT` über `addiereMonateDatum`) sowie „unverzüglich“ (`Option Bool`) vorbehaltlich
+    (`JJJJMMTT` über `addiereMonateDatum`) einschließlich Wochenend- und Feiertagsregel nach Art. 3
+    Abs. 4 VO (EWG, Euratom) Nr. 1182/71 sowie „unverzüglich“ (`Option Bool`) vorbehaltlich
     besonderer Verzögerungsgründe (`.offen` bei unbestimmter Begründung);
   - Ablehnungsgründe (Art. 14 Abs. 1–2): abschließende Kataloge mit sauber getrenntem
     Zusagen-Friststatus (`ZusagenStatusArt14Abs2BuchstE`) und zwei benannten Lesarten zur
@@ -40,13 +43,13 @@ Modelliert:
     **Kommissions-Auffangkoordination** bei fehlender Einigung (Art. 17 Abs. 2 Satz 2) und
     **zwingender Kommissionskoordination** bei Unions-Dimension (Art. 17 Abs. 4) sowie
     **kalender- und tagesgenauer 1-Monats-Ermittlungsfrist** nach Kommissionsunterrichtung
-    (Art. 17 Abs. 3);
+    einschließlich Wochenend- und Feiertagsregel nach Art. 3 Abs. 4 VO 1182/71 (Art. 17 Abs. 3);
   - Ablehnungsgründe gegen die Teilnahme (Art. 18 Abs. 1 Buchst. a–e; Ressourcenmangel genügt
     nach ErwG 26 niemals!), Amtshilfe in koordinierten Aktionen (Art. 19 Abs. 2), Gemeinsamer
     Standpunkt mit Anhörungs- und Sprachenrecht des Unternehmers (Art. 19 Abs. 3–4, Art. 25),
     Zusagenprüfung (Art. 20 Abs. 3), Regelbeispiele für koordinierte Durchsetzungsmaßnahmen
-    (Art. 21 Abs. 1 Buchst. a–e: „insbesondere angezeigt“, daher `.offen` statt `.nein` außerhalb
-    der Regelbeispiele), Abschluss (Art. 22) und EBA-Beobachterrolle (Art. 23 Abs. 3).
+    (Art. 21 Abs. 1 UAbs. 3 Buchst. a–e: „insbesondere angezeigt“, daher `.offen` statt `.nein`
+    außerhalb der Regelbeispiele), Abschluss (Art. 22) und EBA-Beobachterrolle (Art. 23 Abs. 3).
 * **Kapitel V–VI — Warnmeldungen, externe Warnmeldungen und 5-Jahres-Höchstspeicherfrist
   (Art. 26–28, 33, 35 Abs. 1–3):**
   - Behörden- und Kommissionswarnmeldungen (Art. 26), Informationsaustausch über nationale
@@ -59,9 +62,10 @@ Modelliert:
     Ermittlungspflicht aus Art. 17 Abs. 3) sowie **Datenbankzugriff** der Behörden/Kommission vs.
     Ausschluss externer Warnstellen (Art. 35 Abs. 1 vs. Abs. 2 Satz 2);
   - **5-Jahres-Höchstspeicherfrist in der elektronischen Datenbank (Art. 35 Abs. 3 UAbs. 2):**
-    Tagesgenaue harte Obergrenze von 5 Jahren ab dem Auslösedatum (Buchst. a–c), sofortige
-    Löschung bei unbegründeter Warnmeldung (Abs. 3 UAbs. 1) und Erforderlichkeitsvorbehalt
-    innerhalb der 5 Jahre (`.offen`).
+    Tagesgenaue harte Obergrenze von 5 Jahren ab dem Auslösedatum (Buchst. a–c) einschließlich
+    Wochenend- und Feiertagsregel nach Art. 3 Abs. 4 VO 1182/71, sofortige Löschung bei
+    unbegründeter Warnmeldung (Abs. 3 UAbs. 1) und Erforderlichkeitsvorbehalt innerhalb der
+    5 Jahre (`.offen`).
 
 Lesarten:
 * `LesartArt14Abs2UAbs2`: Zur Reichweite der Rückausnahme des Art. 14 Abs. 2 UAbs. 2 bei
@@ -118,6 +122,49 @@ def tageImMonat (jahr monat : Nat) : Nat :=
   | 2 => if istSchaltjahr jahr then 29 else 28
   | _ => 30
 
+/-- Wochentag eines gregorianischen Kalenderdatums (`JJJJMMTT`) nach Sakamoto:
+    `0 = Sonntag`, `1 = Montag`, `2 = Dienstag`, `3 = Mittwoch`,
+    `4 = Donnerstag`, `5 = Freitag`, `6 = Samstag`. -/
+def wochentagDatum (datum : DatumZahl) : Nat :=
+  let jahr := datum / 10000
+  let monat := (datum % 10000) / 100
+  let tag := datum % 100
+  let y := if monat < 3 then jahr - 1 else jahr
+  let t := match monat with
+    | 1 => 0
+    | 2 => 3
+    | 3 => 2
+    | 4 => 5
+    | 5 => 0
+    | 6 => 3
+    | 7 => 5
+    | 8 => 1
+    | 9 => 4
+    | 10 => 6
+    | 11 => 2
+    | 12 => 4
+    | _ => 0
+  (y + y / 4 - y / 100 + y / 400 + t + tag) % 7
+
+/-- Folgetag eines gregorianischen Kalenderdatums (`JJJJMMTT`) über Monats-, Jahres- und
+    Schaltjahresgrenzen hinweg. -/
+def naechsterTagDatum (datum : DatumZahl) : DatumZahl :=
+  let jahr := datum / 10000
+  let monat := (datum % 10000) / 100
+  let tag := datum % 100
+  if tag < tageImMonat jahr monat then
+    jahr * 10000 + monat * 100 + (tag + 1)
+  else if monat < 12 then
+    jahr * 10000 + (monat + 1) * 100 + 1
+  else
+    (jahr + 1) * 10000 + 101
+
+/-- Kalender- und tagesgenaue Addition von `tage` Kalendertagen auf ein Datum im Format
+    `JJJJMMTT` (Art. 3 Abs. 2 Buchst. b VO (EWG, Euratom) Nr. 1182/71). -/
+def addiereTageDatum (startDatum : DatumZahl) : Nat → DatumZahl
+  | 0 => startDatum
+  | n + 1 => addiereTageDatum (naechsterTagDatum startDatum) n
+
 /-- Kalender- und tagesgenaue Addition von `monate` Kalendermonaten auf ein Datum im Format
     `JJJJMMTT` (entsprechend Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71: gleicher
     Kalendertag im Zielmonat; existiert dieser Tag nicht — z. B. 31. Januar + 1 Monat —, gilt der
@@ -132,9 +179,44 @@ def addiereMonateDatum (startDatum : DatumZahl) (monate : Nat) : DatumZahl :=
   let zielTag := min tag (tageImMonat zielJahr zielMonat)
   zielJahr * 10000 + zielMonat * 100 + zielTag
 
+/-- **Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71 (Wochenendregel):**
+    „Fällt der letzte Tag einer anders als nach Stunden bemessenen Frist auf einen Samstag, einen
+    Sonntag oder einen gesetzlichen Feiertag, so endet die Frist mit Ablauf der letzten Stunde des
+    folgenden Arbeitstags.“
+    * Samstag (`6`) → `+2` Tage (Montag);
+    * Sonntag (`0`) → `+1` Tag (Montag);
+    * Montag–Freitag (`1`–`5`) → unverändert.
+    Etwaige gesetzliche Feiertage am (montagsbereinigten) Fristende im nach Art. 2 Abs. 1
+    VO 1182/71 maßgeblichen Mitgliedstaat bzw. bei der Kommission werden gesondert über
+    `istFristendeFeiertag : Option Bool` berücksichtigt. -/
+def verschiebeWochenendeAufMontag (datum : DatumZahl) : DatumZahl :=
+  match wochentagDatum datum with
+  | 6 => naechsterTagDatum (naechsterTagDatum datum)
+  | 0 => naechsterTagDatum datum
+  | _ => datum
+
+/-- **Art. 3 Abs. 4 i. V. m. Art. 2 Abs. 1 VO (EWG, Euratom) Nr. 1182/71:**
+    Prüft, ob ein Stichtag `stichtag` eine nach Tagen, Monaten oder Jahren bemessene Frist mit
+    nominalem Enddatum `nominalesFristende` wahrt:
+    * Liegt `stichtag ≤ verschiebeWochenendeAufMontag nominalesFristende` → `.ja`.
+    * Liegt `stichtag` nach dem montagsbereinigten Fristende:
+      - `istFristendeFeiertag = some false` (kein Feiertagsaufschub) → `.nein`;
+      - `istFristendeFeiertag = none` oder `some true` (gesetzlicher Feiertag im maßgeblichen
+        Mitgliedstaat nach Art. 2 Abs. 1 VO 1182/71 unbekannt oder greift ein und verschiebt das
+        Fristende auf den nächsten Arbeitstag) → `.offen`. -/
+def istFristEingehaltenVO1182
+    (nominalesFristende stichtag : DatumZahl)
+    (istFristendeFeiertag : Option Bool) : Ergebnis :=
+  let bereinigtesFristende := verschiebeWochenendeAufMontag nominalesFristende
+  if stichtag ≤ bereinigtesFristende then .ja
+  else match istFristendeFeiertag with
+    | some false => .nein
+    | some true | none => .offen
+
 /-- Exakte Addition von 5 Kalenderjahren (`60` Monaten) auf eine `JJJJMMTT`-Datumzahl
     (einschließlich korrekter Behandlung des Schalttags 29. Februar → 28. Februar fünf Jahre
-    später). -/
+    später; nominales Fristende vor Anwendung der Wochenend- und Feiertagsregel des Art. 3 Abs. 4
+    VO 1182/71). -/
 def fristendeFuenfJahreDatum (ausloeseDatum : DatumZahl) : DatumZahl :=
   addiereMonateDatum ausloeseDatum (hoechstspeicherfristDatenbankJahre * 12)
 
@@ -227,6 +309,18 @@ def art14_2 : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2"
   "Eine ersuchte Behörde kann ein Durchsetzungsersuchen nach Artikel 12 nach einer Konsultation mit \
   der ersuchenden Behörde ablehnen, wenn eine oder mehrere der folgenden Voraussetzungen erfüllt \
   sind:"
+
+def art14_2_a_d : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2 UAbs. 1 Buchst. a–d"
+  "a) wegen desselben Verstoßes innerhalb der Union und gegen denselben Unternehmer wurden bei den \
+  Justizbehörden in dem Mitgliedstaat der ersuchten Behörde bereits strafrechtliche Ermittlungen \
+  oder ein Gerichtsverfahren eingeleitet oder liegt bereits ein Urteil, ein gerichtlicher Vergleich \
+  oder eine richterliche Anordnung vor; b) wegen desselben Verstoßes innerhalb der Union und gegen \
+  denselben Unternehmer wurde in dem Mitgliedstaat der ersuchten Behörde bereits die Ausübung der \
+  erforderlichen Durchsetzungsbefugnisse eingeleitet oder ist bereits eine Verwaltungsentscheidung \
+  ergangen, um die rasche und wirksame Einstellung oder Untersagung des Verstoßes innerhalb der \
+  Union zu bewirken; c) nach einer sachdienlichen Ermittlung hat ihrer Ansicht nach kein Verstoß \
+  innerhalb der Union stattgefunden; d) die ersuchende Behörde hat nach Ansicht der ersuchten \
+  Behörde nicht die Informationen, die benötigt werden, nach Artikel 13 Absatz 1 vorgelegt,"
 
 def art14_2_e : Zitat := zitat "02017R2394-20260912" "Art. 14 Abs. 2 Buchst. e"
   "die ersuchte Behörde hat Zusagen des Unternehmers akzeptiert, den Verstoß innerhalb der Union \
@@ -336,7 +430,7 @@ def art20_3 : Zitat := zitat "02017R2394-20260912" "Art. 20 Abs. 3"
   zuständigen Behörden die Zusagen und setzen eine Frist, innerhalb derer die Zusagen umgesetzt \
   werden müssen."
 
-def art21_1 : Zitat := zitat "02017R2394-20260912" "Art. 21 Abs. 1"
+def art21_1 : Zitat := zitat "02017R2394-20260912" "Art. 21 Abs. 1 UAbs. 1 und 2"
   "Die von der koordinierten Aktion betroffenen zuständigen Behörden ergreifen im Rahmen ihrer \
   Zuständigkeit alle erforderlichen Durchsetzungsmaßnahmen gegen den für den weitverbreiteten \
   Verstoß oder den weitverbreiteten Verstoß mit Unions-Dimension verantwortlichen Unternehmer, um \
@@ -345,7 +439,7 @@ def art21_1 : Zitat := zitat "02017R2394-20260912" "Art. 21 Abs. 1"
   weitverbreiteten Verstoß oder den weitverbreiteten Verstoß mit Unions-Dimension verantwortlichen \
   Unternehmer."
 
-def art21_1_a_e : Zitat := zitat "02017R2394-20260912" "Art. 21 Abs. 1"
+def art21_1_a_e : Zitat := zitat "02017R2394-20260912" "Art. 21 Abs. 1 UAbs. 3"
   "Durchsetzungsmaßnahmen sind insbesondere angezeigt, wenn a) eine sofortige Durchsetzungsmaßnahme \
   erforderlich ist, um die rasche und wirksame Einstellung oder Untersagung des Verstoßes zu \
   bewirken, b) nicht davon auszugehen ist, dass der Verstoß infolge der Zusagen, die der für den \
@@ -440,7 +534,14 @@ def art35_2 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 2"
   eine externe Warnmeldung abgeben, werden in der elektronischen Datenbank gespeichert und \
   verarbeitet. Diese Einrichtungen haben jedoch keinen Zugriff auf die Datenbank."
 
-def art35_3 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 3"
+def art35_3_uabs1 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 3 UAbs. 1"
+  "Wenn eine zuständige Behörde, benannte Stelle oder andere Einrichtung, die eine Warnmeldung im \
+  Sinne des Artikels 27 Absatz 1 oder 2 abgibt, feststellt, dass sich eine nach Artikel 26 oder \
+  Artikel 27 von ihr abgegebene Warnmeldung über einen Verstoß später als unbegründet erwiesen \
+  hat, zieht sie diese Warnmeldung zurück. Die Kommission löscht die relevanten Informationen \
+  unverzüglich aus der Datenbank und informiert die Beteiligten über die Gründe für diese Maßnahme."
+
+def art35_3 : Zitat := zitat "02017R2394-20260912" "Art. 35 Abs. 3 UAbs. 2"
   "Die Daten über einen Verstoß werden in der elektronischen Datenbank nicht länger gespeichert, \
   als es für die Zwecke, für die sie erhoben und verarbeitet wurden, erforderlich ist, jedoch nicht \
   länger als fünf Jahre ab dem Tag, an dem a) eine ersuchte Behörde der Kommission nach Artikel 12 \
@@ -470,39 +571,54 @@ def amtshilfeInKoordinierterAktionArt19Abs2
     (amtshilfeErforderlich : Option Bool) : Ergebnis :=
   ergebnisUnd (istWeitverbreiteterVerstossArt3Nr3 v) (optionBoolZuErgebnis amtshilfeErforderlich)
 
-/-- Sachverhalt zur Fristprüfung eines Auskunftsersuchens nach Art. 11 Abs. 1. -/
+/-- Sachverhalt zur kalender- und tagesgenauen Fristprüfung eines Auskunftsersuchens nach
+    Art. 11 Abs. 1 i. V. m. Art. 3 Abs. 2 Buchst. b und Abs. 4 VO (EWG, Euratom) Nr. 1182/71. -/
 structure AuskunftsersuchenFristLageArt11 where
   amtshilfeEroeffnet : Ergebnis
   /-- Abweichend zwischen ersuchender und ersuchter Behörde vereinbarte Frist in Tagen
       (`none` = gesetzliche Standardfrist von 30 Tagen). -/
   vereinbarteFristTage : Option Nat
-  /-- Seit Eingang des Auskunftsersuchens vergangene Tage bis zur Auskunftserteilung. -/
-  vergangeneTage : Nat
+  /-- Eingangsdatum des Auskunftsersuchens (`JJJJMMTT`). -/
+  eingangsDatum : DatumZahl
+  /-- Datum der Auskunftserteilung (`JJJJMMTT`). -/
+  auskunftDatum : DatumZahl
+  /-- Liegt am (montagsbereinigten) Fristende ein gesetzlicher Feiertag im Mitgliedstaat der
+      ersuchten Behörde vor (Art. 2 Abs. 1, Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71)? -/
+  istFristendeFeiertag : Option Bool
   /-- Erfolgte die Auskunftserteilung zudem „unverzüglich“ (Art. 11 Abs. 1; unbestimmter
       Rechtsbegriff → `none` führt innerhalb der Höchstfrist ehrlich zu `.offen`)? -/
   unverzueglich : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 11 Abs. 1 (Höchstfrist):** Wurde die 30-Tage- bzw. vereinbarte Höchstfrist für die
-    Beantwortung des Auskunftsersuchens eingehalten (unabhängig vom Gebot „unverzüglich“)? -/
+/-- **Art. 11 Abs. 1 (Kalendergenaue 30-Tage- bzw. vereinbarte Höchstfrist i. V. m. Art. 3 Abs. 4
+    VO 1182/71):** Wurde die 30-Tage- bzw. vereinbarte Höchstfrist ab `eingangsDatum` unter
+    Berücksichtigung der Wochenendverschiebung auf Montag und der Feiertagsregel gewahrt
+    (unabhängig vom Gebot „unverzüglich“)? -/
 def auskunftsersuchenHoechstfristEingehaltenArt11 (l : AuskunftsersuchenFristLageArt11) : Ergebnis :=
   let grenze := l.vereinbarteFristTage.getD fristAuskunftsersuchenStandardTage
-  ergebnisUnd l.amtshilfeEroeffnet (if l.vergangeneTage ≤ grenze then .ja else .nein)
+  let nominalesFristende := addiereTageDatum l.eingangsDatum grenze
+  ergebnisUnd l.amtshilfeEroeffnet
+    (istFristEingehaltenVO1182 nominalesFristende l.auskunftDatum l.istFristendeFeiertag)
 
 /-- **Art. 11 Abs. 1 (Gesamtfristprüfung einschl. „unverzüglich“):** Erfüllt die Auskunftserteilung
-    sowohl die 30-Tage- bzw. vereinbarte Höchstfrist als auch das Gebot „unverzüglich“? -/
+    sowohl die 30-Tage- bzw. vereinbarte Höchstfrist (einschl. Art. 3 Abs. 4 VO 1182/71) als auch
+    das Gebot „unverzüglich“? -/
 def auskunftsersuchenFristgerechtArt11 (l : AuskunftsersuchenFristLageArt11) : Ergebnis :=
   ergebnisUnd
     (auskunftsersuchenHoechstfristEingehaltenArt11 l)
     (optionBoolZuErgebnis l.unverzueglich)
 
-/-- Sachverhalt zur tagesgenauen Fristprüfung eines Durchsetzungsersuchens nach Art. 12 Abs. 1. -/
+/-- Sachverhalt zur tagesgenauen Fristprüfung eines Durchsetzungsersuchens nach Art. 12 Abs. 1
+    i. V. m. Art. 3 Abs. 2 Buchst. c und Abs. 4 VO (EWG, Euratom) Nr. 1182/71. -/
 structure DurchsetzungsersuchenFristLageArt12 where
   amtshilfeEroeffnet : Ergebnis
   /-- Eingangsdatum des Durchsetzungsersuchens (`JJJJMMTT`). -/
   eingangsDatum : DatumZahl
   /-- Datum der Ergreifung der Durchsetzungsmaßnahmen (`JJJJMMTT`). -/
   massnahmeDatum : DatumZahl
+  /-- Liegt am (montagsbereinigten) Fristende ein gesetzlicher Feiertag im Mitgliedstaat der
+      ersuchten Behörde vor (Art. 2 Abs. 1, Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71)? -/
+  istFristendeFeiertag : Option Bool
   /-- Wurden die Maßnahmen zudem „unverzüglich“ ergriffen (Art. 12 Abs. 1; unbestimmter
       Rechtsbegriff → `none` führt innerhalb der 6-Monats-Höchstfrist ehrlich zu `.offen`)? -/
   unverzueglich : Option Bool
@@ -513,36 +629,51 @@ structure DurchsetzungsersuchenFristLageArt12 where
   besondereGruendeFuerVerzoegerung : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 12 Abs. 1 (Tagesgenaue 6-Monats-Höchstfrist):** Wurde die 6-Monats-Höchstfrist ab
-    `eingangsDatum` (`addiereMonateDatum eingangsDatum 6`) eingehalten?
-    * `massnahmeDatum ≤ fristende` → `.ja` (sofern Amtshilfe eröffnet);
-    * `massnahmeDatum > fristende` und `besondereGruendeFuerVerzoegerung = some false` → `.nein`;
-    * `massnahmeDatum > fristende` mit `some true` oder `none` → `.offen`. -/
+/-- **Art. 12 Abs. 1 (Tagesgenaue 6-Monats-Höchstfrist i. V. m. Art. 3 Abs. 4 VO 1182/71):**
+    Wurde die 6-Monats-Höchstfrist ab `eingangsDatum` (`addiereMonateDatum eingangsDatum 6` mit
+    Wochenendverschiebung auf Montag und Feiertagsregel) eingehalten?
+    * `massnahmeDatum ≤ bereinigtesFristende` → `.ja` (sofern Amtshilfe eröffnet);
+    * `massnahmeDatum > bereinigtesFristende` bei `istFristendeFeiertag = none` oder `some true`
+      → `.offen` (möglicher Feiertagsaufschub nach Art. 2 Abs. 1, Art. 3 Abs. 4 VO 1182/71);
+    * `massnahmeDatum > bereinigtesFristende` bei `istFristendeFeiertag = some false` und
+      `besondereGruendeFuerVerzoegerung = some false` → `.nein`, sonst `.offen`. -/
 def durchsetzungsersuchenHoechstfristEingehaltenArt12
     (l : DurchsetzungsersuchenFristLageArt12) : Ergebnis :=
-  let fristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
+  let nominalesFristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
   let fristErgebnis : Ergebnis :=
-    if l.massnahmeDatum ≤ fristende then .ja
-    else match l.besondereGruendeFuerVerzoegerung with
+    match istFristEingehaltenVO1182 nominalesFristende l.massnahmeDatum l.istFristendeFeiertag with
+    | .ja => .ja
+    | .offen => .offen
+    | .nein =>
+      match l.besondereGruendeFuerVerzoegerung with
       | some false => .nein
-      | some true => .offen
-      | none => .offen
+      | some true | none => .offen
   ergebnisUnd l.amtshilfeEroeffnet fristErgebnis
 
-/-- **Art. 12 Abs. 1 (Gesamtfristprüfung einschl. „unverzüglich“):**
-    * Innerhalb der tagesgenauen 6-Monats-Höchstfrist: abhängig von `unverzueglich`
+/-- **Art. 12 Abs. 1 (Gesamtfristprüfung einschl. „unverzüglich“ und Art. 3 Abs. 4 VO 1182/71):**
+    * Innerhalb der (montagsbereinigten) 6-Monats-Höchstfrist: abhängig von `unverzueglich`
       (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`).
-    * Nach Ablauf der 6 Monate: ohne besondere Verzögerungsgründe (`some false`) zwingend `.nein`,
-      sonst `.offen` wegen Bewertung der besonderen Gründe. -/
+    * Nach Ablauf der montagsbereinigten 6 Monate bei unklarem/vorliegendem Feiertag: `.offen`
+      (bzw. `.nein`, wenn weder besondere Verzögerungsgründe vorliegen noch unverzüglich gehandelt
+      wurde).
+    * Nach Ablauf ohne Feiertagsaufschub: ohne besondere Verzögerungsgründe (`some false`) zwingend
+      `.nein`, sonst `.offen` wegen Bewertung der besonderen Gründe. -/
 def durchsetzungsersuchenFristgerechtArt12 (l : DurchsetzungsersuchenFristLageArt12) : Ergebnis :=
-  let fristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
+  let nominalesFristende := addiereMonateDatum l.eingangsDatum fristDurchsetzungsersuchenStandardMonate
   let fristErgebnis : Ergebnis :=
-    if l.massnahmeDatum ≤ fristende then
-      optionBoolZuErgebnis l.unverzueglich
-    else match l.besondereGruendeFuerVerzoegerung with
+    match istFristEingehaltenVO1182 nominalesFristende l.massnahmeDatum l.istFristendeFeiertag with
+    | .ja => optionBoolZuErgebnis l.unverzueglich
+    | .offen =>
+      match l.besondereGruendeFuerVerzoegerung with
+      | some true | none => .offen
+      | some false =>
+        match l.unverzueglich with
+        | some false => .nein
+        | some true | none => .offen
+    | .nein =>
+      match l.besondereGruendeFuerVerzoegerung with
       | some false => .nein
-      | some true => .offen
-      | none => .offen
+      | some true | none => .offen
   ergebnisUnd l.amtshilfeEroeffnet fristErgebnis
 
 /-- Sachverhalt zu den Ablehnungsgründen für ein Auskunftsersuchen (Art. 14 Abs. 1 Buchst. a–c). -/
@@ -675,16 +806,19 @@ def koordinatorBestimmungArt17
     | some ms => .zustaendigeBehoerde ms
     | none => .kommission
 
-/-- **Art. 17 Abs. 3 Satz 4:** Kalender- und tagesgenaue Fristprüfung für die Mitteilung der
-    Ermittlungsergebnisse nach Kommissionsunterrichtung über einen mutmaßlichen weitverbreiteten
-    Verstoß mit Unions-Dimension (innerhalb **1 Kalendermonats** ab `unterrichtungsDatum` über
-    `addiereMonateDatum`). -/
+/-- **Art. 17 Abs. 3 Satz 4 i. V. m. Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71:**
+    Kalender- und tagesgenaue Fristprüfung für die Mitteilung der Ermittlungsergebnisse nach
+    Kommissionsunterrichtung über einen mutmaßlichen weitverbreiteten Verstoß mit Unions-Dimension
+    (innerhalb **1 Kalendermonats** ab `unterrichtungsDatum` über `addiereMonateDatum`,
+    einschließlich Wochenendverschiebung auf Montag und Feiertagsregel über
+    `istFristendeFeiertag`). -/
 def ermittlungsergebnisFristgerechtArt17Abs3
     (verstossUnionsDimension : Ergebnis)
-    (unterrichtungsDatum mitteilungsDatum : DatumZahl) : Ergebnis :=
-  let fristende := addiereMonateDatum unterrichtungsDatum fristErmittlungUnionsDimensionMonate
+    (unterrichtungsDatum mitteilungsDatum : DatumZahl)
+    (istFristendeFeiertag : Option Bool) : Ergebnis :=
+  let nominalesFristende := addiereMonateDatum unterrichtungsDatum fristErmittlungUnionsDimensionMonate
   ergebnisUnd verstossUnionsDimension
-    (if mitteilungsDatum ≤ fristende then .ja else .nein)
+    (istFristEingehaltenVO1182 nominalesFristende mitteilungsDatum istFristendeFeiertag)
 
 /-- Auslegungslesart zur Binnenverweis-Asymmetrie in **Art. 18 Abs. 1 Buchst. b** („vor der Abgabe
     einer Warnmeldung gemäß Artikel 17 Absatz 3“): Art. 17 Abs. 3 betrifft ausschließlich
@@ -769,7 +903,8 @@ def zusagenAnzunehmenArt20Abs3
     (optionBoolZuErgebnis zusagenVerhaeltnismaessig)
     (optionBoolZuErgebnis zusagenAusreichendZurEinstellung)
 
-/-- Sachverhalt zu den Auslösern koordinierter Durchsetzungsmaßnahmen (Art. 21 Abs. 1 Buchst. a–e). -/
+/-- Sachverhalt zu den Auslösern koordinierter Durchsetzungsmaßnahmen
+    (Art. 21 Abs. 1 UAbs. 3 Buchst. a–e). -/
 structure DurchsetzungKoordiniertLageArt21 where
   /-- Buchst. a: Sofortige Durchsetzungsmaßnahme zur raschen und wirksamen Einstellung erforderlich. -/
   sofortigeMassnahmeErforderlich_a : Option Bool
@@ -785,10 +920,10 @@ structure DurchsetzungKoordiniertLageArt21 where
   zusagenNichtFristgerechtUmgesetzt_e : Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 21 Abs. 1 UAbs. 1 und UAbs. 2 Buchst. a–e:** Sind koordinierte Durchsetzungsmaßnahmen
-    (einschl. Sanktionen nach Art. 21 Abs. 1 UAbs. 1 Satz 2) angezeigt?
-    * Greift eines der nicht abschließenden **Regelbeispiele** („insbesondere angezeigt“, Buchst.
-      a–e), sind Durchsetzungsmaßnahmen angezeigt (`.ja`).
+/-- **Art. 21 Abs. 1 UAbs. 1–3 (insb. UAbs. 3 Buchst. a–e):** Sind koordinierte
+    Durchsetzungsmaßnahmen (einschl. Sanktionen nach Art. 21 Abs. 1 UAbs. 2 Satz 1) angezeigt?
+    * Greift eines der nicht abschließenden **Regelbeispiele** („insbesondere angezeigt“,
+      UAbs. 3 Buchst. a–e), sind Durchsetzungsmaßnahmen angezeigt (`.ja`).
     * Greift keines der Regelbeispiele a–e, bleibt das Ergebnis wegen der allgemeinen Pflicht aus
       Art. 21 Abs. 1 UAbs. 1 („ergreifen … alle erforderlichen Durchsetzungsmaßnahmen“) ehrlich
       **`.offen`** (niemals `.nein`). -/
@@ -955,8 +1090,9 @@ def ausloeseDatumArt35Abs3 : SpeicherfristAusloeserArt35Abs3 → DatumZahl
   | .datenbankEingabeSonstige_c d => d
 
 /-- Sachverhalt zur Prüfung der zulässigen Speicherdauer in der elektronischen Datenbank nach
-    Art. 35 Abs. 3 UAbs. 1 und 2. Die 5-Jahres-Grenze wird konsistent allein aus `ausloeser`
-    und `pruefDatum` berechnet (ohne redundantes Jahresfeld). -/
+    Art. 35 Abs. 3 UAbs. 1 und 2 i. V. m. Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71. Die
+    5-Jahres-Grenze wird konsistent allein aus `ausloeser`, `pruefDatum` und `istFristendeFeiertag`
+    berechnet (ohne redundantes Jahresfeld). -/
 structure DatenbankSpeicherungLageArt35Abs3 where
   /-- Auslöseereignis nach Buchst. a, b oder c samt seinem Kalenderdatum (`JJJJMMTT`). -/
   ausloeser : SpeicherfristAusloeserArt35Abs3
@@ -965,68 +1101,141 @@ structure DatenbankSpeicherungLageArt35Abs3 where
   warnmeldungUnbegruendetZurueckgezogen : Bool
   /-- Prüfungsstichtag (`JJJJMMTT`). -/
   pruefDatum : DatumZahl
+  /-- Liegt am (montagsbereinigten) Ende der 5-Jahres-Frist ein maßgeblicher gesetzlicher
+      Feiertag (bei der Kommission als datenbankführender Stelle nach Art. 2 Abs. 1, Art. 3 Abs. 4
+      VO (EWG, Euratom) Nr. 1182/71) vor? -/
+  istFristendeFeiertag : Option Bool
   /-- Ist die weitere Speicherung für die Erhebungs- und Verarbeitungszwecke noch erforderlich
       (Art. 35 Abs. 3 UAbs. 2 Hs. 1)? -/
   weiterhinErforderlich : Option Bool
 deriving DecidableEq, Repr
 
-/-- **Art. 35 Abs. 3 UAbs. 1–2:** Darf ein Verstoßdatensatz weiterhin in der elektronischen
-    Datenbank gespeichert bleiben?
-    * Bei Rücknahme einer unbegründeten Warnmeldung: stets `.nein`.
-    * Bei Überschreitung der harten **5-Jahres-Höchstspeicherfrist**
-      (`pruefDatum > fristendeFuenfJahreDatum (ausloeseDatumArt35Abs3 ausloeser)`): stets `.nein`.
-    * Innerhalb der 5 Jahre: abhängig von der Zweckerforderlichkeit (`weiterhinErforderlich`). -/
+/-- **Art. 35 Abs. 3 UAbs. 1–2 i. V. m. Art. 3 Abs. 4 VO 1182/71:** Darf ein Verstoßdatensatz
+    weiterhin in der elektronischen Datenbank gespeichert bleiben?
+    * Bei Rücknahme einer unbegründeten Warnmeldung (UAbs. 1): stets `.nein` (sofortige Löschung).
+    * Innerhalb der (montagsbereinigten) **5-Jahres-Höchstspeicherfrist**: abhängig von der
+      Zweckerforderlichkeit (`weiterhinErforderlich`).
+    * Nach Ablauf der montagsbereinigten 5-Jahres-Frist:
+      - bei `istFristendeFeiertag = some false` stets `.nein` (zwingende Löschung);
+      - bei `istFristendeFeiertag = none` oder `some true` und fortdauernder/offener
+        Erforderlichkeit ehrlich `.offen` (möglicher Feiertagsaufschub nach Art. 3 Abs. 4
+        VO 1182/71); bei `weiterhinErforderlich = some false` bereits wegen UAbs. 2 Hs. 1 `.nein`. -/
 def datenbankSpeicherungZulaessigArt35Abs3 (l : DatenbankSpeicherungLageArt35Abs3) : Ergebnis :=
   if l.warnmeldungUnbegruendetZurueckgezogen then .nein
-  else if l.pruefDatum > fristendeFuenfJahreDatum (ausloeseDatumArt35Abs3 l.ausloeser) then .nein
-  else optionBoolZuErgebnis l.weiterhinErforderlich
+  else
+    let nominalesFristende := fristendeFuenfJahreDatum (ausloeseDatumArt35Abs3 l.ausloeser)
+    let fristStatus := istFristEingehaltenVO1182 nominalesFristende l.pruefDatum l.istFristendeFeiertag
+    ergebnisUnd fristStatus (optionBoolZuErgebnis l.weiterhinErforderlich)
 
 /-! ## Sätze, tagesgenaue Fristgrenzen, Lesartendivergenzen und Nicht-Leerheit -/
 
-/-- **Art. 11 Abs. 1 (Höchstfrist 30 vs. 31 Tage, vereinbarte Frist und „unverzüglich“):**
-    * Höchstfrist: Tag `30` erfüllt die Standard-Höchstfrist (`.ja`), Tag `31` verletzt sie
-      (`.nein`); bei vereinbarter Frist von `14` Tagen entsprechend `14` → `.ja` und `15` → `.nein`.
+/-- **VO (EWG, Euratom) Nr. 1182/71 (Wochentagsberechnung, Tageswechsel und Wochenendverschiebung):**
+    Verifiziert die reine Kalenderarithmetik über Monats-, Jahres- und Schaltjahresgrenzen hinweg:
+    * `20260215` (Sonntag) → Montag `20260216`;
+    * `20260228` (Samstag) → Montag `20260302`;
+    * `20270228` (Sonntag) → Montag `20270301`;
+    * `20240229` (Donnerstag, Schalttag) bleibt `20240229`, Folgetag `20240301` (Freitag);
+    * `20261231` (Donnerstag) → Folgetag `20270101` (Freitag), `20270102` (Samstag) → Montag
+      `20270104`;
+    * `addiereTageDatum 20260115 30 = 20260214` (Samstag) → Montag `20260216`. -/
+theorem vo1182_wochenendverschiebung_und_tageswechsel :
+    wochentagDatum 20260215 = 0 ∧
+    verschiebeWochenendeAufMontag 20260215 = 20260216 ∧
+    wochentagDatum 20260216 = 1 ∧
+    wochentagDatum 20260228 = 6 ∧
+    verschiebeWochenendeAufMontag 20260228 = 20260302 ∧
+    wochentagDatum 20260302 = 1 ∧
+    wochentagDatum 20270228 = 0 ∧
+    verschiebeWochenendeAufMontag 20270228 = 20270301 ∧
+    wochentagDatum 20270301 = 1 ∧
+    wochentagDatum 20240229 = 4 ∧
+    verschiebeWochenendeAufMontag 20240229 = 20240229 ∧
+    naechsterTagDatum 20240229 = 20240301 ∧
+    wochentagDatum 20240301 = 5 ∧
+    wochentagDatum 20261231 = 4 ∧
+    naechsterTagDatum 20261231 = 20270101 ∧
+    wochentagDatum 20270101 = 5 ∧
+    wochentagDatum 20270102 = 6 ∧
+    verschiebeWochenendeAufMontag 20270102 = 20270104 ∧
+    wochentagDatum 20270104 = 1 ∧
+    addiereTageDatum 20260115 30 = 20260214 ∧
+    verschiebeWochenendeAufMontag (addiereTageDatum 20260115 30) = 20260216 := by
+  decide
+
+/-- **Art. 11 Abs. 1 i. V. m. Art. 3 Abs. 4 VO 1182/71 (Kalendergenaue 30-Tage-Höchstfrist,
+    Wochenend- und Feiertagsregel, vereinbarte Frist und „unverzüglich“):**
+    * Werktags-Fristende (`20260119` + 30 Tage = Mittwoch `20260218`): `20260218` → `.ja`,
+      `20260219` bei `istFristendeFeiertag = some false` → `.nein` und bei `none` → `.offen`.
+    * Wochenend-Fristende (`20260115` + 30 Tage = Samstag `20260214` → Montag `20260216`):
+      `20260216` → `.ja`, `20260217` bei `some false` → `.nein` und bei `none` → `.offen`.
+    * Vereinbarte 14-Tage-Frist (`20260119` + 14 Tage = Montag `20260202`): `20260202` → `.ja`,
+      `20260203` bei `some false` → `.nein`.
     * Gesamtfrist einschl. „unverzüglich“: Am 30. Tag hängt die Fristgerechtheit von
       `unverzueglich` ab (`some true` → `.ja`, `some false` → `.nein`, `none` → `.offen`). -/
 theorem art11_auskunftsfrist_30_vs_31_und_vereinbart :
-    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, none, 30, none⟩ = .ja ∧
-    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, none, 31, some true⟩ = .nein ∧
-    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, some 14, 14, none⟩ = .ja ∧
-    auskunftsersuchenHoechstfristEingehaltenArt11 ⟨.ja, some 14, 15, some true⟩ = .nein ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, some true⟩ = .ja ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, some false⟩ = .nein ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 30, none⟩ = .offen ∧
-    auskunftsersuchenFristgerechtArt11 ⟨.ja, none, 31, some true⟩ = .nein := by
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260119, 20260218, some false, none⟩ = .ja ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260119, 20260219, some false, some true⟩ = .nein ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260119, 20260219, none, some true⟩ = .offen ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260115, 20260216, some false, none⟩ = .ja ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260115, 20260217, some false, some true⟩ = .nein ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, none, 20260115, 20260217, none, some true⟩ = .offen ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, some 14, 20260119, 20260202, some false, none⟩ = .ja ∧
+    auskunftsersuchenHoechstfristEingehaltenArt11
+      ⟨.ja, some 14, 20260119, 20260203, some false, some true⟩ = .nein ∧
+    auskunftsersuchenFristgerechtArt11
+      ⟨.ja, none, 20260119, 20260218, some false, some true⟩ = .ja ∧
+    auskunftsersuchenFristgerechtArt11
+      ⟨.ja, none, 20260119, 20260218, some false, some false⟩ = .nein ∧
+    auskunftsersuchenFristgerechtArt11
+      ⟨.ja, none, 20260119, 20260218, some false, none⟩ = .offen ∧
+    auskunftsersuchenFristgerechtArt11
+      ⟨.ja, none, 20260119, 20260219, some false, some true⟩ = .nein := by
   decide
 
-/-- **Art. 12 Abs. 1 (Tagesgenaue 6-Monats-Höchstfrist, Monatsend-Kappung und „unverzüglich“):**
-    * Bei Eingang am `15. 1. 2026` (`20260115`) endet die 6-Monats-Frist exakt am `15. 7. 2026`
-      (`20260715`): Maßnahme am `20260715` wahrt die Höchstfrist (`.ja`), bereits einen Tag später
-      am `20260716` verletzt sie die Frist ohne besondere Gründe (`.nein`) und bleibt mit
-      vorgebrachten oder ungeklärten besonderen Gründen ehrlich `.offen`.
-    * Monatsend-Kappung (VO (EWG, Euratom) Nr. 1182/71): Eingang `31. 8. 2026` + 6 Monate endet am
-      `28. 2. 2027` (`20270228` → `.ja`, `20270301` → `.nein`).
+/-- **Art. 12 Abs. 1 i. V. m. Art. 3 Abs. 4 VO 1182/71 (Tagesgenaue 6-Monats-Höchstfrist,
+    Monatsend-Kappung, Wochenend- und Feiertagsregel und „unverzüglich“):**
+    * Bei Eingang am `15. 1. 2026` (`20260115`) endet die 6-Monats-Frist am Mittwoch `15. 7. 2026`
+      (`20260715`): Maßnahme am `20260715` wahrt die Höchstfrist (`.ja`); am `20260716` verletzt
+      sie die Frist ohne Feiertagsaufschub (`some false`) und ohne besondere Gründe (`.nein`),
+      bleibt aber bei unbekanntem Feiertag (`none`) oder vorgebrachten/ungeklärten besonderen
+      Gründen ehrlich `.offen`.
+    * Monatsend-Kappung + Wochenendregel (Art. 3 Abs. 2 Buchst. c, Abs. 4 VO 1182/71): Eingang
+      `31. 8. 2026` + 6 Monate ergibt nominal Sonntag `28. 2. 2027` (`20270228`) und verschiebt
+      sich auf Montag `1. 3. 2027` (`20270301` → `.ja`); erst am `20270302` liegt bei
+      `istFristendeFeiertag = some false` eine Überschreitung vor (`.nein`), bei `none` ehrlich
+      `.offen`.
     * Gesamtfrist einschl. „unverzüglich“: Am `20260715` ergibt `unverzueglich = some false` `.nein`
       und `none` ehrlich `.offen`. -/
 theorem art12_durchsetzungsfrist_tagesgenau_sechs_monate :
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260115, 20260715, none, some false⟩ = .ja ∧
+      ⟨.ja, 20260115, 20260715, some false, none, some false⟩ = .ja ∧
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260115, 20260716, some true, some false⟩ = .nein ∧
+      ⟨.ja, 20260115, 20260716, some false, some true, some false⟩ = .nein ∧
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260115, 20260716, some true, some true⟩ = .offen ∧
+      ⟨.ja, 20260115, 20260716, none, some true, some false⟩ = .offen ∧
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260115, 20260716, some true, none⟩ = .offen ∧
+      ⟨.ja, 20260115, 20260716, some false, some true, some true⟩ = .offen ∧
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260831, 20270228, none, some false⟩ = .ja ∧
+      ⟨.ja, 20260115, 20260716, some false, some true, none⟩ = .offen ∧
     durchsetzungsersuchenHoechstfristEingehaltenArt12
-      ⟨.ja, 20260831, 20270301, some true, some false⟩ = .nein ∧
+      ⟨.ja, 20260831, 20270301, some false, none, some false⟩ = .ja ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260831, 20270302, some false, some true, some false⟩ = .nein ∧
+    durchsetzungsersuchenHoechstfristEingehaltenArt12
+      ⟨.ja, 20260831, 20270302, none, some true, some false⟩ = .offen ∧
     durchsetzungsersuchenFristgerechtArt12
-      ⟨.ja, 20260115, 20260715, some true, some false⟩ = .ja ∧
+      ⟨.ja, 20260115, 20260715, some false, some true, some false⟩ = .ja ∧
     durchsetzungsersuchenFristgerechtArt12
-      ⟨.ja, 20260115, 20260715, some false, some false⟩ = .nein ∧
+      ⟨.ja, 20260115, 20260715, some false, some false, some false⟩ = .nein ∧
     durchsetzungsersuchenFristgerechtArt12
-      ⟨.ja, 20260115, 20260715, none, some false⟩ = .offen := by
+      ⟨.ja, 20260115, 20260715, some false, none, some false⟩ = .offen := by
   decide
 
 /-- **Art. 2 Abs. 10 vs. Art. 19 Abs. 2 und Art. 23 Abs. 3 (RL 2014/17/EU und RL 2014/92/EU):**
@@ -1092,27 +1301,33 @@ theorem art14_abs2_zusagen_rueckausnahme_und_konsultation :
       { lLaufend with konsultationErfolgt := false } = .nein := by
   decide
 
-/-- **Art. 17 Abs. 2–4 (Koordinator-Auffangregel, zwingende Kommissionskoordination bei
-    Unions-Dimension und tagesgenaue 1-Monats-Ermittlungsfrist):**
+/-- **Art. 17 Abs. 2–4 i. V. m. Art. 3 Abs. 4 VO 1182/71 (Koordinator-Auffangregel, zwingende
+    Kommissionskoordination bei Unions-Dimension und tagesgenaue 1-Monats-Ermittlungsfrist):**
     * Bei Unions-Dimension koordiniert stets die Kommission (auch wenn Behörden einen MS vorschlagen).
     * Ohne Unions-Dimension fällt die Koordination bei fehlender Einigung an die Kommission.
-    * Tagesgenaue 1-Monats-Frist nach Art. 17 Abs. 3:
-      - Unterrichtung `20260115`: `20260215` → `.ja`, `20260216` → `.nein`;
-      - Monatsende Nicht-Schaltjahr (`20260131`): `20260228` → `.ja`, `20260301` → `.nein`;
-      - Monatsende Schaltjahr (`20240131`): `20240229` → `.ja`, `20240301` → `.nein`. -/
+    * Tagesgenaue 1-Monats-Frist nach Art. 17 Abs. 3 einschl. Wochenend- und Feiertagsregel
+      (Art. 3 Abs. 4 VO 1182/71):
+      - Unterrichtung `20260115` → nominal Sonntag `20260215` → Montag `20260216` → `.ja`,
+        `20260217` bei `some false` → `.nein` und bei `none` → `.offen`;
+      - Monatsende Nicht-Schaltjahr (`20260131`) → nominal Samstag `20260228` → Montag `20260302`
+        → `.ja`, `20260303` bei `some false` → `.nein` und bei `none` → `.offen`;
+      - Monatsende Schaltjahr (`20240131`) → Donnerstag `20240229` → `.ja`, `20240301` bei
+        `some false` → `.nein` und bei `none` → `.offen`. -/
 theorem art17_koordinator_und_ein_monat_grenze (ms : Mitgliedstaat) :
     koordinatorBestimmungArt17 true (some ms) = .kommission ∧
     koordinatorBestimmungArt17 false none = .kommission ∧
     koordinatorBestimmungArt17 false (some ms) = .zustaendigeBehoerde ms ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260215 = .ja ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260216 = .nein ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260228 = .ja ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260301 = .nein ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240229 = .ja ∧
-    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240301 = .nein := by
-  simp [koordinatorBestimmungArt17, ermittlungsergebnisFristgerechtArt17Abs3,
-    addiereMonateDatum, tageImMonat, istSchaltjahr, ergebnisUnd,
-    fristErmittlungUnionsDimensionMonate]
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260216 (some false) = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260217 (some false) = .nein ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260115 20260217 none = .offen ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260302 (some false) = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260303 (some false) = .nein ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20260131 20260303 none = .offen ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240229 (some false) = .ja ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240301 (some false) = .nein ∧
+    ermittlungsergebnisFristgerechtArt17Abs3 .ja 20240131 20240301 none = .offen := by
+  refine ⟨rfl, rfl, rfl, by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide⟩
 
 /-- **Art. 18 Abs. 1 Buchst. b (Lesartendivergenz bei gewöhnlichem weitverbreitetem Verstoß) und
     ErwG 26 (Invarianz gegenüber Ressourcenmangel):**
@@ -1153,7 +1368,7 @@ theorem art18_ressourcenmangel_invarianz
 /-- **Art. 20 Abs. 3 und Art. 21 Abs. 1 (Zusagenprüfung und Regelbeispiele für koordinierte
     Durchsetzungsmaßnahmen):**
     Fristablauf ohne Zusagen (`c`) oder Nichtumsetzung akzeptierter Zusagen (`e`) erfüllt jeweils
-    ein **Regelbeispiel** des Art. 21 Abs. 1 UAbs. 2 („insbesondere angezeigt“) und ergibt `.ja`;
+    ein **Regelbeispiel** des Art. 21 Abs. 1 UAbs. 3 („insbesondere angezeigt“) und ergibt `.ja`;
     greift keines der Regelbeispiele a–e, bleibt die Erforderlichkeit wegen der allgemeinen
     Durchsetzungspflicht aus Art. 21 Abs. 1 UAbs. 1 ehrlich `.offen` (niemals `.nein`). -/
 theorem art20_und_art21_zusagen_und_durchsetzung :
@@ -1168,9 +1383,10 @@ theorem art20_und_art21_zusagen_und_durchsetzung :
       ⟨some false, some false, false, some false, false⟩ = .offen := by
   decide
 
-/-- **Art. 21 Abs. 1 UAbs. 1–2 (Offenheit außerhalb der Regelbeispiele):**
-    Da Buchst. a–e nur Regelbeispiele („insbesondere angezeigt“) neben der allgemeinen Pflicht aus
-    UAbs. 1 darstellen, liefert `durchsetzungKoordiniertAngezeigtArt21` niemals `.nein`. -/
+/-- **Art. 21 Abs. 1 UAbs. 1 und 3 (Offenheit außerhalb der Regelbeispiele):**
+    Da Buchst. a–e in UAbs. 3 nur Regelbeispiele („insbesondere angezeigt“) neben der allgemeinen
+    Pflicht aus UAbs. 1 darstellen, liefert `durchsetzungKoordiniertAngezeigtArt21` niemals
+    `.nein`. -/
 theorem art21_abs1_nie_nein (l : DurchsetzungKoordiniertLageArt21) :
     durchsetzungKoordiniertAngezeigtArt21 l ≠ .nein := by
   unfold durchsetzungKoordiniertAngezeigtArt21
@@ -1210,13 +1426,16 @@ theorem art27_und_art35_externe_warnmeldungen (s : ExterneWarnstelleArt27) :
     datenbankZugriffZulaessigArt35 (.externeWarnstelle s) = .nein := by
   cases s <;> decide
 
-/-- **Art. 35 Abs. 3 UAbs. 1–2 (Tagesgenaue 5-Jahres-Höchstspeicherfrist ohne redundantes
-    Jahresfeld — einschl. Schalttags-Kappung `20240229` → `20290228`):**
-    * Für eine Abschlussmeldung am `12. 9. 2026` (`20260912`) ist die Speicherung bei fortdauernder
-      Erforderlichkeit am `12. 9. 2031` noch zulässig (`.ja`), bereits am `13. 9. 2031` zwingend
-      unzulässig (`.nein`).
+/-- **Art. 35 Abs. 3 UAbs. 1–2 i. V. m. Art. 3 Abs. 4 VO 1182/71 (Tagesgenaue
+    5-Jahres-Höchstspeicherfrist einschl. Schalttags-Kappung und Wochenend- und Feiertagsregel):**
+    * Für eine Abschlussmeldung am `12. 9. 2026` (`20260912`) endet die 5-Jahres-Frist am Freitag
+      `12. 9. 2031` (`20310912` → `.ja`); am `13. 9. 2031` ist die Speicherung ohne Feiertagsaufschub
+      (`some false`) unzulässig (`.nein`) und bei ungeklärtem Feiertag (`none`) ehrlich `.offen`.
     * Für einen Schalttags-Auslöser am `29. 2. 2024` (`20240229`) endet die 5-Jahres-Frist am
-      `28. 2. 2029` (`20290228` → `.ja`, `20290301` → `.nein`).
+      Mittwoch `28. 2. 2029` (`20290228` → `.ja`, `20290301` bei `some false` → `.nein`).
+    * Wochenend-Fristende (`20260913` + 5 Jahre = nominal Samstag `20310913` → Montag `20310915`):
+      am `20310915` noch zulässig (`.ja`), am `20310916` bei `some false` unzulässig (`.nein`) und
+      bei `none` ehrlich `.offen`.
     * Unbegründet zurückgezogene Warnmeldungen sind sofort zu löschen (`.nein`); innerhalb der
       5 Jahre bleibt die Zulässigkeit bei ungeklärter Erforderlichkeit ehrlich `.offen`. -/
 theorem art35_abs3_fuenf_jahre_zweiseitige_grenze :
@@ -1224,16 +1443,30 @@ theorem art35_abs3_fuenf_jahre_zweiseitige_grenze :
       { ausloeser := .abschlussMeldungKoordinatorArt22_b 20260912
         warnmeldungUnbegruendetZurueckgezogen := false
         pruefDatum := 20310912
+        istFristendeFeiertag := some false
         weiterhinErforderlich := some true }
     let schalttag : DatenbankSpeicherungLageArt35Abs3 :=
       { ausloeser := .einstellungMeldungArt12Abs2_a 20240229
         warnmeldungUnbegruendetZurueckgezogen := false
         pruefDatum := 20290228
+        istFristendeFeiertag := some false
+        weiterhinErforderlich := some true }
+    let wochenende : DatenbankSpeicherungLageArt35Abs3 :=
+      { ausloeser := .datenbankEingabeSonstige_c 20260913
+        warnmeldungUnbegruendetZurueckgezogen := false
+        pruefDatum := 20310915
+        istFristendeFeiertag := some false
         weiterhinErforderlich := some true }
     datenbankSpeicherungZulaessigArt35Abs3 basis = .ja ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with pruefDatum := 20310913 } = .nein ∧
+    datenbankSpeicherungZulaessigArt35Abs3
+      { basis with pruefDatum := 20310913, istFristendeFeiertag := none } = .offen ∧
     datenbankSpeicherungZulaessigArt35Abs3 schalttag = .ja ∧
     datenbankSpeicherungZulaessigArt35Abs3 { schalttag with pruefDatum := 20290301 } = .nein ∧
+    datenbankSpeicherungZulaessigArt35Abs3 wochenende = .ja ∧
+    datenbankSpeicherungZulaessigArt35Abs3 { wochenende with pruefDatum := 20310916 } = .nein ∧
+    datenbankSpeicherungZulaessigArt35Abs3
+      { wochenende with pruefDatum := 20310916, istFristendeFeiertag := none } = .offen ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with warnmeldungUnbegruendetZurueckgezogen := true } = .nein ∧
     datenbankSpeicherungZulaessigArt35Abs3 { basis with weiterhinErforderlich := none } = .offen := by
   decide
