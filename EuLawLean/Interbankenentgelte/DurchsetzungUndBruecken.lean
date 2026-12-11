@@ -1,0 +1,552 @@
+import EuLawLean.Interbankenentgelte.GeschaeftsregelnUndTrennung
+import EuLawLean.PSD2.GeltungUndZugang
+import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
+import EuLawLean.SEPA.GeltungUndIbanDiskriminierung
+import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
+
+/-!
+# Interbankenentgelte-Verordnung (IFReg): Behörden, Sanktionen, Streitbeilegung, Überprüfung, Stichtage und Cross-Act-Brücken (Art. 13–15, 17–18 VO (EU) 2015/751)
+
+Rechtsakte:
+* Verordnung (EU) 2015/751 vom 29. April 2015 (`32015R0751`, ABl. L 123 vom 19. 5. 2015, S. 1),
+  Kapitel IV (Art. 13–15, Art. 17–18) sowie ErwG 41–42.
+* Live-Cross-Act-Brücken gegen die im Repository formalisierten Nachbarrechtsakte:
+  - **PSD2** (`EuLawLean.PSD2.GeltungUndZugang`, `02015L2366-20250117`: Art. 62 Abs. 3–5 Surcharging,
+    Art. 35 Abs. 2 Gruppen-Zahlungssysteme i. V. m. EuGH Rs. C-643/16, Art. 114 Abs. 2 Umleitung der
+    PSD1-Verweise),
+  - **Geoblocking-VO** (`EuLawLean.Geoblocking.ZahlungUndPassivverkauf`, `32018R0302`: Art. 5 Abs. 1
+    Zahlungsnichtdiskriminierung und Art. 5 Abs. 3 Surcharging),
+  - **SEPA-VO** (`EuLawLean.SEPA.GeltungUndIbanDiskriminierung`, `02012R0260-20240408`: Art. 1 Abs. 2
+    Buchst. c Karten-Rückausnahme für direkte IBAN- oder BBAN-Zahlungen),
+  - **Verbandsklagen-RL** (`EuLawLean.Verbandsklagen.GeltungUndEinrichtungen`, `02020L1828-20260802`:
+    Fehlen der VO (EU) 2015/751 in Anhang I im Kontrast zu SEPA Nr. `(41)`, PSD2 Nr. `(54)` und
+    Geoblocking Nr. `(63)`).
+
+Systematische Befunde:
+* **Art. 15 Abs. 1 vs. ErwG 41 (ADR-Asymmetrie zulasten von Verbrauchern und Zahlern):** Während
+  ErwG 41 noch allgemein außergerichtliche Beschwerde- und Rechtsbehelfsverfahren für Streitigkeiten
+  zwischen „Zahlungsdienstnutzern und Zahlungsdienstleistern“ ankündigt, beschränkt der operative
+  Art. 15 Abs. 1 die Verpflichtung der Mitgliedstaaten ausdrücklich auf Streitigkeiten zwischen
+  „Zahlungsempfängern und ihren Zahlungsdienstleistern“ (Händler gegen Acquirer). Zahler bzw.
+  Verbraucher haben nach dem Wortlaut des Art. 15 Abs. 1 keinen IFReg-spezifischen ADR-Zugang
+  (z. B. bei Verstößen gegen Art. 8 Abs. 2, Art. 8 Abs. 6 oder Art. 10 Abs. 4; modelliert über
+  `LesartAdrArt15Abs1`).
+* **Fehlen der VO (EU) 2015/751 in Anhang I der Verbandsklagen-RL (`02020L1828-20260802`):** Obwohl
+  die am selben Tag im selben Amtsblatt verkündete ELTIF-VO (EU) 2015/760 (Nr. `(51)`) sowie SEPA-VO
+  (Nr. `(41)`), PSD2 (Nr. `(54)`) und Geoblocking-VO Art. 3–5 (Nr. `(63)`) in Anhang I gelistet sind,
+  fehlt die IFReg vollständig — es besteht keine unionsrechtliche Verbandsklagebefugnis nach
+  RL (EU) 2020/1828 bei Verstößen gegen Art. 8 Abs. 2/6 oder Art. 10 Abs. 4 IFReg.
+* **EuGH *American Express I* (`62016CJ0304`, C-304/16) vs. *American Express II* (`62016CJ0643`,
+  C-643/16) vom 7. 2. 2018:** Ein Drei-Parteien-Kartenzahlverfahren mit nicht-emittierendem
+  Co-Branding-Partner gilt nach Art. 1 Abs. 5 IFReg als Vier-Parteien-System (und unterliegt damit
+  Kapitel II IFReg, Art. 7 IFReg und dem Surcharging-Verbot nach Art. 62 Abs. 4 PSD2), behält aber
+  im Rahmen des Art. 35 Abs. 2 PSD2 die Gruppen-Ausnahme von den Systemzugangspflichten des Art. 35
+  Abs. 1 PSD2, solange der Co-Branding-Partner kein Zahlungsdienstleister ist und keine
+  Zahlungsdienste erbringt!
+* **Gestuftes Inkrafttreten (Art. 18 Abs. 2) & verzögerte Behörden- und Sanktionsmeldung (Art. 13
+  Abs. 4, Art. 14 Abs. 2):** Art. 5 (Umgehungsverbot) und Art. 11 (Lenkungsregeln) galten ab
+  `20150608`, die Entgeltdeckel (Art. 3–4), Art. 6 und Art. 12 ab `20151209`, während die
+  Mitteilungsfristen für zuständige Behörden und Sanktionen erst am `20160609` (zusammen mit
+  Art. 7–10) und für ADR-Stellen am `20170609` abliefen (historisch erledigt).
+
+Lesarten:
+* `LesartAdrArt15Abs1`: Kontrastiert den operativen Wortlaut des Art. 15 Abs. 1
+  (`wortlautArt15NurZahlungsempfaenger`) mit dem weiteren Wortlaut des ErwG 41
+  (`erwg41AlleZahlungsdienstnutzer`).
+
+Modelliert:
+* **Art. 13–15, 17–18:** Gestuftes Inkrafttreten aller Vorschriften und Auslaufen sämtlicher
+  Übergangsfristen (`20150608`, `20151209`, `20160609`, `20161209`, `20170609`, `20181209`,
+  `20190609`, `20201209`), zuständige Behörden und Umgehungsüberwachung (Art. 13), Sanktionspflicht
+  (Art. 14), außergerichtliche Streitbeilegung mit ErwG-41-Kontrast (Art. 15) sowie Überprüfungs-
+  und Berichtstermin der Kommission (Art. 17).
+* **Vier Live-Cross-Act-Brücken** gegen `EuLawLean.PSD2`, `EuLawLean.Geoblocking`, `EuLawLean.SEPA`
+  und `EuLawLean.Verbandsklagen` mit bewiesenen Kohärenz-, Asymmetrie- und Partitionssätzen.
+
+Nicht modelliert:
+* Nationale Bußgeldhöhen und nationale Verwaltungsverfahren nach Art. 13–14 (nationales Recht).
+* Einzelne wirtschaftliche Bewertungskriterien des Kommissionsberichts vom Juni 2020 nach Art. 17
+  Buchst. a–k.
+-/
+
+namespace EuLawLean.Interbankenentgelte
+
+open EuLawLean
+
+/-! ## Gesetzliche Fristen und Stichtage (Art. 13–15, Art. 17–18) -/
+
+/-- Mitteilungsfrist für zuständige Behörden (Art. 13 Abs. 4) und Sanktionsvorschriften
+    (Art. 14 Abs. 2): **bis zum 9. Juni 2016**. -/
+def fristMeldungBehoerdenUndSanktionen : DatumZahl := 20160609
+
+/-- Mitteilungsfrist für außergerichtliche Streitbeilegungsstellen (Art. 15 Abs. 2):
+    **bis zum 9. Juni 2017**. -/
+def fristMeldungAdrStellen : DatumZahl := 20170609
+
+/-- Vorlagefrist für den Überprüfungsbericht der Kommission (Art. 17): **bis zum 9. Juni 2019**. -/
+def fristKommissionsberichtArt17 : DatumZahl := 20190609
+
+/-! ## Wörtliche Zitate (`32015R0751` Art. 13–15, 17–18, ErwG 41 sowie Cross-Act-Referenzen) -/
+
+def erwg41 : Zitat := zitat "32015R0751" "ErwG 41"
+  "Um den Rechtsschutz bei fehlerhafter Anwendung dieser Verordnung oder bei Streitigkeiten \
+  zwischen Zahlungsdienstnutzern und Zahlungsdienstleistern zu gewährleisten, sollten die \
+  Mitgliedstaaten angemessene und wirksame außergerichtliche Beschwerde- und Rechtsbehelfsverfahren \
+  schaffen oder gleichwertige Maßnahmen ergreifen. Die Mitgliedstaaten sollten festlegen, welche \
+  Sanktionen bei einem Verstoß gegen diese Verordnung zu verhängen sind, und sicherstellen, dass \
+  diese Sanktionen wirksam, verhältnismäßig und abschreckend sind und auch tatsächlich verhängt \
+  werden."
+
+def art13_1_6 : Zitat := zitat "32015R0751" "Art. 13 Abs. 1–6"
+  "Die Mitgliedstaaten benennen die zuständigen Behörden, die befugt sind, die Durchsetzung dieser \
+  Verordnung sicherzustellen, und mit den entsprechenden Untersuchungs- und Vollstreckungsbefugnissen \
+  ausgestattet sind."
+
+def art13_4_6 : Zitat := zitat "32015R0751" "Art. 13 Abs. 4–6"
+  "Die Mitgliedstaaten teilen der Kommission bis zum 9. Juni 2016 mit, welche zuständigen Behörden \
+  sie benannt haben. Sie teilen der Kommission umgehend jede nachfolgende, diese Behörden \
+  betreffende Änderung mit. (5) Zur Wahrnehmung ihrer Aufgaben verfügen die nach Absatz 1 benannten \
+  zuständigen Behörden über angemessene Ressourcen. (6) Die Mitgliedstaaten verlangen von den \
+  zuständigen Behörden, dass sie die Einhaltung dieser Verordnung wirksam überwachen — auch um \
+  jegliche Versuche der Zahlungsdienstleister, diese Verordnung zu umgehen, zu verhindern — und \
+  alle notwendigen Maßnahmen treffen, um die Einhaltung sicherzustellen."
+
+def art14_1_2 : Zitat := zitat "32015R0751" "Art. 14 Abs. 1–2"
+  "Die Mitgliedstaaten legen Vorschriften über Sanktionen fest, die bei Verstößen gegen diese \
+  Verordnung zu verhängen sind, und treffen alle erforderlichen Vorkehrungen für ihre Anwendung. \
+  (2) Die Mitgliedstaaten teilen der Kommission diese Vorschriften bis zum 9. Juni 2016 mit und \
+  melden ihr nachfolgende Änderungen unverzüglich."
+
+def art15_1_2 : Zitat := zitat "32015R0751" "Art. 15 Abs. 1–2"
+  "Die Mitgliedstaaten gewährleisten und fördern angemessene und wirksame außergerichtliche \
+  Beschwerde- und Rechtsbehelfsverfahren oder treffen gleichwertige Vorkehrungen für die Beilegung \
+  etwaiger aus dieser Verordnung erwachsender Streitigkeiten zwischen Zahlungsempfängern und ihren \
+  Zahlungsdienstleistern. Für diese Zwecke werden von den Mitgliedstaaten bestehende Einrichtungen \
+  benannt, soweit dies angebracht ist, oder neue Einrichtungen geschaffen. Diese Einrichtungen sind \
+  von den Parteien unabhängig. (2) Die Mitgliedstaaten teilen der Kommission bis zum 9. Juni 2017 \
+  mit, welche Einrichtungen sie benannt haben. Sie teilen der Kommission umgehend jede nachfolgende, \
+  diese Einrichtungen betreffende Änderung mit."
+
+def art17_einleitung : Zitat := zitat "32015R0751" "Art. 17"
+  "Die Kommission legt dem Europäischen Parlament und dem Rat bis 9. Juni 2019 einen Bericht über \
+  die Anwendung dieser Verordnung vor."
+
+def art18_1_2 : Zitat := zitat "32015R0751" "Art. 18 Abs. 1–2"
+  "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
+  Europäischen Union in Kraft. (2) Sie gilt ab dem 8. Juni 2015 mit Ausnahme der Artikel 3, 4, 6 \
+  und 12, die ab dem 9. Dezember 2015 gelten, und der Artikel 7, 8, 9 und 10, die ab dem 9. Juni \
+  2016 gelten."
+
+def psd2_art35_2_zitat : Zitat := zitat "02015L2366-20250117" "Art. 35 Abs. 2"
+  "Absatz 1 gilt nicht für Zahlungssysteme, die ausschließlich aus Zahlungsdienstleistern einer \
+  Gruppe bestehen."
+
+def psd2_art114_umleitung : Zitat := zitat "02015L2366-20250117" "Art. 114"
+  "Die Richtlinie 2007/64/EG wird mit Wirkung vom 13. Januar 2018 aufgehoben. Bezugnahmen auf die \
+  aufgehobene Richtlinie gelten als Bezugnahmen auf die vorliegende Richtlinie und sind nach \
+  Maßgabe der Entsprechungstabelle in Anhang II der vorliegenden Richtlinie zu lesen."
+
+def vkl_anhangI_nr41_sepa : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (41)"
+  "Verordnung (EU) Nr. 260/2012 des Europäischen Parlaments und des Rates vom 14. März 2012 zur \
+  Festlegung der technischen Vorschriften und der Geschäftsanforderungen für Überweisungen und \
+  Lastschriften in Euro und zur Änderung der Verordnung (EG) Nr. 924/2009 (ABl. L 94 vom \
+  30.3.2012, S. 22)."
+
+def vkl_anhangI_nr54_psd2 : Zitat := zitat "02020L1828-20260802" "Anhang I Nr. (54)"
+  "Richtlinie (EU) 2015/2366 des Europäischen Parlaments und des Rates vom 25. November 2015 über \
+  Zahlungsdienste im Binnenmarkt, zur Änderung der Richtlinien 2002/65/EG, 2009/110/EG, \
+  2013/36/EU und der Verordnung (EU) Nr. 1093/2010 sowie zur Aufhebung der Richtlinie 2007/64/EG \
+  (ABl. L 337 vom 23.12.2015, S. 35)."
+
+/-! ## Gestuftes Inkrafttreten und zeitliche Geltung der einzelnen Artikel (Art. 18 Abs. 2) -/
+
+/-- Regelungsgruppen für das gestufte Inkrafttreten nach Art. 18 Abs. 2. -/
+inductive ArtikelGruppeArt18 where
+  /-- Allgemeiner Geltungsbeginn **8. Juni 2015** (`20150608`): Art. 1, 2, 5, 11, 13, 14, 15, 16,
+      17 und 18. -/
+  | allgemeinArt1_2_5_11_13Bis18
+  /-- Geltungsbeginn **9. Dezember 2015** (`20151209`): Art. 3 (Debit-Obergrenze), Art. 4
+      (Kredit-Obergrenze), Art. 6 (Lizenzvergabe) und Art. 12 (Einzeltransaktionsinfo). -/
+  | obergrenzenLizenzInfoArt3_4_6_12
+  /-- Geltungsbeginn **9. Juni 2016** (`20160609`): Art. 7 (Trennung), Art. 8 (Co-Badging),
+      Art. 9 (Unblending) und Art. 10 (HACR). -/
+  | trennungUndMarktregelnArt7Bis10
+deriving DecidableEq, Repr
+
+/-- Geltungsbeginn der jeweiligen Artikelgruppe nach Art. 18 Abs. 2. -/
+def geltungsbeginnArt18 : ArtikelGruppeArt18 → DatumZahl
+  | .allgemeinArt1_2_5_11_13Bis18 => stichtagInkrafttreten
+  | .obergrenzenLizenzInfoArt3_4_6_12 => stichtagKapitelIIUndArt6_12
+  | .trennungUndMarktregelnArt7Bis10 => stichtagArt7Bis10
+
+/-- Prüft nach Art. 18 Abs. 2, ob eine Artikelgruppe am `stichtag` bereits anwendbar ist. -/
+def artikelGruppeGiltAm (g : ArtikelGruppeArt18) (stichtag : DatumZahl) : Bool :=
+  stichtag ≥ geltungsbeginnArt18 g
+
+/-! ## Zuständige Behörden (Art. 13), Sanktionen (Art. 14) und ADR-Asymmetrie (Art. 15 vs. ErwG 41) -/
+
+/-- Konformitätsprüfung der nationalen Durchsetzungsarchitektur nach Art. 13–14 (einschl.
+    ErwG 41: wirksame, verhältnismäßige und abschreckende Sanktionen). -/
+structure NationaleDurchsetzungArt13_14 where
+  /-- Art. 13 Abs. 1, 5, 6: Zuständige Behörde(n) mit Untersuchungs- und Vollstreckungsbefugnissen,
+      angemessenen Ressourcen und wirksamer Umgehungsüberwachung benannt? -/
+  behoerdenMitBefugnissenUndRessourcenBenannt : Option Bool
+  /-- Art. 13 Abs. 4: Mitteilung an die Kommission erfolgt? (Datum `YYYYMMDD`, Frist `20160609`.) -/
+  meldungBehoerdenDatum : Option DatumZahl
+  /-- Art. 14 Abs. 1 & ErwG 41: Wirksame, verhältnismäßige und abschreckende Sanktionen
+      festgelegt und angewendet? -/
+  sanktionenWirksamVerhaeltnismaessigAbschreckend : Option Bool
+  /-- Art. 14 Abs. 2: Mitteilung der Sanktionsvorschriften an die Kommission erfolgt? -/
+  meldungSanktionenDatum : Option DatumZahl
+deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 1–6 und Art. 14 Abs. 1–2: Erfüllt der Mitgliedstaat seine Benennungs-,
+    Sanktions- und fristgerechten Mitteilungspflichten? -/
+def nationaleDurchsetzungKonformArt13_14 (d : NationaleDurchsetzungArt13_14) : Ergebnis :=
+  let meldungOk : Bool :=
+    match d.meldungBehoerdenDatum, d.meldungSanktionenDatum with
+    | some d1, some d2 =>
+      d1 ≤ fristMeldungBehoerdenUndSanktionen && d2 ≤ fristMeldungBehoerdenUndSanktionen
+    | _, _ => false
+  ergebnisUnd (vonBool meldungOk)
+    (ergebnisUnd (vonOption d.behoerdenMitBefugnissenUndRessourcenBenannt)
+      (vonOption d.sanktionenWirksamVerhaeltnismaessigAbschreckend))
+
+/-- Beteiligte Parteien einer Streitigkeit aus der IFReg zur Prüfung des Zugangs zu
+    außergerichtlichen Streitbeilegungsverfahren nach Art. 15 Abs. 1. -/
+inductive StreitparteienArt15 where
+  /-- Zahlungsempfänger (Händler) gegen seinen Zahlungsdienstleister (Acquirer) — ausdrücklich
+      in Art. 15 Abs. 1 erfasst. -/
+  | zahlungsempfaengerGegenZdl
+  /-- Zahler bzw. Verbraucher gegen seinen Zahlungsdienstleister (Emittent, z. B. Verstoß gegen
+      Art. 8 Abs. 2) — in ErwG 41 genannt („Zahlungsdienstnutzer“), im operativen Art. 15 Abs. 1
+      hingegen NICHT genannt! -/
+  | zahlerVerbraucherGegenZdl
+  /-- Zahler bzw. Verbraucher gegen Zahlungsempfänger (Händler, z. B. Verstoß gegen Art. 8 Abs. 6
+      Überschreibungsrecht oder Art. 10 Abs. 4 Hinweispflicht). -/
+  | zahlerVerbraucherGegenZahlungsempfaenger
+deriving DecidableEq, Repr
+
+/-- Explizite Lesarten zum Spannungsverhältnis zwischen dem operativen Wortlaut des **Art. 15
+    Abs. 1** („Streitigkeiten zwischen Zahlungsempfängern und ihren Zahlungsdienstleistern“) und
+    **ErwG 41** („Streitigkeiten zwischen Zahlungsdienstnutzern und Zahlungsdienstleistern“). -/
+inductive LesartAdrArt15Abs1 where
+  /-- Wortlaut des operativen Art. 15 Abs. 1: Nur Streitigkeiten zwischen Zahlungsempfängern und
+      ihren Zahlungsdienstleistern. -/
+  | wortlautArt15NurZahlungsempfaenger
+  /-- Erweiterte Lesart nach ErwG 41: Alle Streitigkeiten zwischen Zahlungsdienstnutzern (also
+      auch Zahlern/Verbrauchern) und ihren Zahlungsdienstleistern. -/
+  | erwg41AlleZahlungsdienstnutzer
+deriving DecidableEq, Repr
+
+/-- Art. 15 Abs. 1: Verpflichtet die IFReg die Mitgliedstaaten zur Bereitstellung eines
+    außergerichtlichen Streitbeilegungsverfahrens (ADR) für diese Parteienkonstellation? -/
+def adrPflichtArt15Abs1 (l : LesartAdrArt15Abs1) : StreitparteienArt15 → Bool
+  | .zahlungsempfaengerGegenZdl => true
+  | .zahlerVerbraucherGegenZdl =>
+    match l with
+    | .wortlautArt15NurZahlungsempfaenger => false
+    | .erwg41AlleZahlungsdienstnutzer => true
+  | .zahlerVerbraucherGegenZahlungsempfaenger => false
+
+/-! ## Live-Cross-Act-Brücke 1: IFReg × PSD2 (`EuLawLean.PSD2`, Art. 62 Abs. 3–5 & Art. 35 Abs. 2) -/
+
+/-- Übersetzt eine IFReg-Geltungsanfrage samt Aufschlag (`entgeltCent`), direkten Händlerkosten
+    (`direkteKostenCent`) und nationaler Option nach Art. 62 Abs. 5 PSD2 live in eine
+    **`EuLawLean.PSD2.SurchargingAnfrageArt62`** zur direkten Prüfung über
+    `EuLawLean.PSD2.surchargingZulaessigArt62`!
+    * **Two-Leg EU + Kapitel II gilt (`.ja`):** → `.karteReguliertIfregKapII` (absolutes
+      unionsweites Surcharging-Verbot nach Art. 62 Abs. 4 PSD2!).
+    * **Two-Leg EU + Kapitel II gilt NICHT (`.nein` — z. B. Firmenkarte oder echtes
+      Drei-Parteien-System):** → `.karteAusserhalbIfregKapII` (Art. 62 Abs. 4 greift nicht;
+      Direktkostendeckel nach Art. 62 Abs. 3 Satz 2 und MS-Option nach Art. 62 Abs. 5 greifen!).
+    * **One-Leg (Drittlands-Emittent oder Drittlands-Acquirer):** → `.nurEinZdlInUnionOneLeg` +
+      `.karteAusserhalbIfregKapII` (deklaratorischer Ausschluss von Art. 62 Abs. 4 nach Art. 2
+      Abs. 4 PSD2; Art. 62 Abs. 3 Satz 2 und Abs. 5 bleiben anwendbar!). -/
+def zuPsd2SurchargingAnfrage (l : LesartDreiParteienGleichstellung)
+    (a : GeltungsAnfrageIFReg) (waehrung : EuLawLean.PSD2.WaehrungsKategorie)
+    (entgeltCent direkteKostenCent : Eurocent)
+    (msVerbotArt62Abs5 : Option Bool) : Option EuLawLean.PSD2.SurchargingAnfrageArt62 :=
+  let standort : EuLawLean.PSD2.ZdlStandortKonstellation :=
+    match a.emittentStaat.istEU, a.acquirerStaat.istEU with
+    | true, true => .beideZdlInUnion
+    | true, false | false, true => .nurEinZdlInUnionOneLeg
+    | false, false => .keinZdlInUnion
+  match kapitelIIAnwendbar l a with
+  | .ja =>
+    some
+      { standort := standort
+        waehrung := waehrung
+        instrument := .karteReguliertIfregKapII
+        entgeltCent := entgeltCent
+        direkteKostenCent := direkteKostenCent
+        msVerbotArt62Abs5 := msVerbotArt62Abs5 }
+  | .nein =>
+    some
+      { standort := standort
+        waehrung := waehrung
+        instrument := .karteAusserhalbIfregKapII
+        entgeltCent := entgeltCent
+        direkteKostenCent := direkteKostenCent
+        msVerbotArt62Abs5 := msVerbotArt62Abs5 }
+  | .offen => none
+
+/-- Bewertet über die Live-Cross-Act-Brücke zu **`EuLawLean.PSD2.surchargingZulaessigArt62`**, ob
+    der Zahlungsempfänger für eine bestimmte IFReg-Kartentransaktion einen Aufschlag (Surcharge)
+    erheben darf. Bleibt die IFReg-Kapitel-II-Einstufung `.offen`, wird ehrlich `.offen` geliefert. -/
+def surchargingNachPsd2FuerIfregKarte (l : LesartDreiParteienGleichstellung)
+    (a : GeltungsAnfrageIFReg) (waehrung : EuLawLean.PSD2.WaehrungsKategorie)
+    (entgeltCent direkteKostenCent : Eurocent)
+    (msVerbotArt62Abs5 : Option Bool) : Ergebnis :=
+  match zuPsd2SurchargingAnfrage l a waehrung entgeltCent direkteKostenCent msVerbotArt62Abs5 with
+  | some q => EuLawLean.PSD2.surchargingZulaessigArt62 q
+  | none => .offen
+
+/-- **EuGH *American Express II* (Rs. C-643/16 vom 7. 2. 2018, `62016CJ0643`, Tenor 1) zu Art. 35
+    Abs. 2 PSD2 (`02015L2366-20250117`):**
+    Behält ein konzerninternes Drei-Parteien-Kartenzahlverfahren die Ausnahme von den
+    Systemzugangspflichten des Art. 35 Abs. 1 PSD2?
+    * Reines Drei-Parteien-System einer Gruppe → `true` (ausgenommen).
+    * Drei-Parteien-System mit **Co-Branding-Partner**, der kein ZDL ist und keine Zahlungsdienste
+      erbringt (`partnerIstEmittent = false`) → **`true`** (behält Ausnahme nach C-643/16 — im
+      direkten Kontrast zu C-304/16 für IFReg Art. 1 Abs. 5!).
+    * Drei-Parteien-System mit **Vertreter/Agent** für Zahlungsdienste oder Lizenznehmer → `false`
+      (verliert Ausnahme nach C-643/16!). -/
+def behaeltPsd2Art35GruppenAusnahmeNachC643_16 : KartenzahlverfahrenTyp → Bool
+  | .vierParteien => false
+  | .dreiParteienRein => true
+  | .dreiParteienMitLizenznehmer => false
+  | .dreiParteienMitCoBrandingPartner partnerIstZdlOderEmittent => !partnerIstZdlOderEmittent
+  | .dreiParteienMitVertreter _ => false
+
+/-! ## Live-Cross-Act-Brücke 2: IFReg × Geoblocking-VO (`EuLawLean.Geoblocking`, Art. 5 Abs. 1 & 3) -/
+
+/-- Übersetzt einen `Interbankenentgelte.Staat` verlustfrei in `EuLawLean.Geoblocking.Staat`. -/
+def Staat.zuGeoblocking : Staat → EuLawLean.Geoblocking.Staat
+  | .mitgliedstaat m => .mitgliedstaat m
+  | .drittstaat c => .drittstaat c
+
+/-- Übersetzt einen `Interbankenentgelte.Staat` verlustfrei in `EuLawLean.SEPA.Staat`. -/
+def Staat.zuSepa : Staat → EuLawLean.SEPA.Staat
+  | .mitgliedstaat m => .mitgliedstaat m
+  | .drittstaat c => .drittstaat c
+
+/-- Prüft im Live-Zusammenspiel von **Art. 10 Abs. 1–3 IFReg** und **Art. 5 Abs. 1 Geoblocking-VO
+    (`EuLawLean.Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1`)**, ob die Ablehnung einer
+    EU-Karte durch einen Händler zulässig ist:
+    * Liefert paarweise `(hacrPflichtIFReg, geoblockingVerbotArt5Abs1)`. -/
+def pruefeKartenAblehnungIfregUndGeoblocking
+    (hacr : HacrRegelAnfrageArt10)
+    (kundenStaat anbieterStaat kartenAusstellungsStaat : Staat)
+    (authentifizierungPsd2Erfuellt : Option Bool)
+    (akzeptierteWaehrung : Bool) : Ergebnis × Ergebnis :=
+  let gleicheMarkeUndKategorie :=
+    hacr.akzeptierteMarke == hacr.weitereKarteMarke &&
+      hacr.akzeptierteKartenArt == hacr.weitereKartenArt
+  let geoGeltung : EuLawLean.Geoblocking.GeltungsAnfrage :=
+    { taetigkeit := .allgemeineWareOderDienstleistung
+      kundenKategorie := .verbraucher kundenStaat.zuGeoblocking kundenStaat.zuGeoblocking
+      erwerbInnerhalbDerUnion := kundenStaat.istEU
+      verwendungszweck := .ausschliesslichEndnutzung
+      anbieterSitz := anbieterStaat.zuGeoblocking
+      reinInlaendischerSachverhalt := false
+      stichtag := hacr.stichtag }
+  let geoAnfrage : EuLawLean.Geoblocking.ZahlungsAnfrageArt5 :=
+    { geltung := geoGeltung
+      zahlungsart := .kartengebunden
+      akzeptierteMethodeMarkeUndKategorie := gleicheMarkeUndKategorie
+      authentifizierungPsd2Erfuellt := authentifizierungPsd2Erfuellt
+      akzeptierteWaehrung := akzeptierteWaehrung
+      unterschiedlicheZahlungsbedingungen := true
+      grund := .ausstellungsortZahlungsinstrument kartenAusstellungsStaat.zuGeoblocking }
+  (hacrVerpflichtungZulaessigArt10 hacr,
+    EuLawLean.Geoblocking.zahlungsdiskriminierungVerbotenArt5Abs1 .wortlautAusschliesslich
+      geoAnfrage)
+
+/-! ## Live-Cross-Act-Brücke 3: IFReg × SEPA-VO (`EuLawLean.SEPA`, Art. 2 Nr. 20 IFReg × Art. 1 Abs. 2 Buchst. c SEPA-VO) -/
+
+/-- Prüft gleichzeitig **Art. 1 Abs. 1 i. V. m. Art. 2 Nr. 20 IFReg** und **Art. 1 Abs. 1–2
+    Buchst. c SEPA-VO (`EuLawLean.SEPA.verordnungAnwendbar`)** für einen auf Euro lautenden
+    Kartenzahlungsvorgang zwischen zwei EU-ZDL:
+    * `nurDirekteBbanIbanLastschrift = false` (Standard-Kartenzahlung über Kartenzahlverfahren):
+      IFReg = `.ja`, SEPA-VO = `.nein`.
+    * `nurDirekteBbanIbanLastschrift = true` (z. B. ELV am POS — Karte erzeugt nur Daten für
+      direkte IBAN- oder BBAN-Lastschrift): IFReg = `.nein`, SEPA-VO = `.ja`! -/
+def abgrenzungIfregVsSepa (emittentStaat acquirerStaat : Staat)
+    (nurDirekteBbanIbanLastschrift : Bool) (stichtag : DatumZahl) : Ergebnis × Ergebnis :=
+  let ifregAnfrage : GeltungsAnfrageIFReg :=
+    { emittentStaat := emittentStaat
+      acquirerStaat := acquirerStaat
+      verkaufsstelleStaat := acquirerStaat
+      istKartengebundenerVorgangKeinSepa := !nurDirekteBbanIbanLastschrift
+      begrenztesInstrument := .keines
+      verfahren := .vierParteien
+      transaktion := .verbraucherDebitkarte
+      stichtag := stichtag }
+  let sepaAnfrage : EuLawLean.SEPA.GeltungsAnfrageSEPA :=
+    { waehrung := .euro
+      zahlungsart := .lastschrift
+      zdlSitz := .zweiZdl emittentStaat.zuSepa acquirerStaat.zuSepa
+      ausnahme := .zahlungskarte (some nurDirekteBbanIbanLastschrift) }
+  (verordnungAllgemeinAnwendbar ifregAnfrage, EuLawLean.SEPA.verordnungAnwendbar sepaAnfrage)
+
+/-! ## Live-Cross-Act-Brücke 4: IFReg × Verbandsklagen-RL (`EuLawLean.Verbandsklagen`, Anhang I `02020L1828-20260802`) -/
+
+/-- Dokumentierter Anhang-I-Status der VO (EU) 2015/751 in der konsolidierten Verbandsklagen-RL
+    (`02020L1828-20260802`, geprüft gegen den Volltext): VO (EU) 2015/751 ist **nicht** in Anhang I
+    gelistet (`.nichtInAnhangI`), anders als SEPA-VO (Anhang I Nr. `(41)`), PSD2 (Anhang I Nr. `(54)`)
+    und Geoblocking-VO Art. 3–5 (Anhang I Nr. `(63)`). -/
+def ifregStatusInVerbandsklagenAnhangI : EuLawLean.Verbandsklagen.AnhangIStatus :=
+  .nichtInAnhangI
+
+/-! ## Beweise: Stichtagsstaffelung, ADR-Divergenz und alle vier Live-Cross-Act-Brücken -/
+
+/-- **Art. 18 Abs. 2 (Vollständige zweiseitige Stichtagskanten aller drei Geltungsstufen):**
+    * Stufe 1 (`20150608`): Art. 1, 2, 5, 11, 13–18 (`20150607` → `false`, `20150608` → `true`).
+    * Stufe 2 (`20151209`): Art. 3, 4, 6, 12 (`20151208` → `false`, `20151209` → `true`).
+    * Stufe 3 (`20160609`): Art. 7, 8, 9, 10 (`20160608` → `false`, `20160609` → `true`). -/
+theorem art18_abs2_gestuftes_inkrafttreten_kanten :
+    artikelGruppeGiltAm .allgemeinArt1_2_5_11_13Bis18 20150607 = false ∧
+    artikelGruppeGiltAm .allgemeinArt1_2_5_11_13Bis18 20150608 = true ∧
+    artikelGruppeGiltAm .obergrenzenLizenzInfoArt3_4_6_12 20151208 = false ∧
+    artikelGruppeGiltAm .obergrenzenLizenzInfoArt3_4_6_12 20151209 = true ∧
+    artikelGruppeGiltAm .trennungUndMarktregelnArt7Bis10 20160608 = false ∧
+    artikelGruppeGiltAm .trennungUndMarktregelnArt7Bis10 20160609 = true := by
+  decide
+
+/-- Art. 13–14: Zweiseitige Mitteilungsfrist-Kante (`20160609` vs. `20160610`) sowie ehrliches
+    `.offen` bei ungeklärter Wirksamkeit nationaler Sanktionen. -/
+theorem art13_14_durchsetzung_und_meldefrist_kante :
+    nationaleDurchsetzungKonformArt13_14 ⟨some true, some 20160609, some true, some 20160609⟩ = .ja ∧
+    nationaleDurchsetzungKonformArt13_14 ⟨some true, some 20160610, some true, some 20160609⟩ = .nein ∧
+    nationaleDurchsetzungKonformArt13_14 ⟨some true, some 20160609, none, some 20160609⟩ = .offen := by
+  decide
+
+/-- **Befundsatz zu Art. 15 Abs. 1 vs. ErwG 41 (ADR-Rechtsschutzlücke zulasten von Verbrauchern):**
+    1. Für Streitigkeiten zwischen Zahlungsempfängern (Händlern) und ihren ZDL (Acquirern) greift
+       Art. 15 Abs. 1 unter beiden Lesarten (`true`).
+    2. Für Streitigkeiten zwischen **Zahlern/Verbrauchern und ihrem ZDL** besteht eine echte
+       Normtext-vs.-Erwägungsgrund-Divergenz: der operative Art. 15 Abs. 1 schließt sie aus
+       (`false`), während ErwG 41 sie einbezieht (`true`).
+    3. Für Streitigkeiten zwischen **Verbrauchern und Händlern** (z. B. POS-Überschreibungsrecht
+       nach Art. 8 Abs. 6 oder fehlender Akzeptanzhinweis nach Art. 10 Abs. 4) greift Art. 15
+       Abs. 1 unter keiner Lesart (`false`)! -/
+theorem art15_abs1_vs_erwg41_adr_asymmetrie :
+    adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlungsempfaengerGegenZdl = true ∧
+    adrPflichtArt15Abs1 .erwg41AlleZahlungsdienstnutzer .zahlungsempfaengerGegenZdl = true ∧
+    adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZdl = false ∧
+    adrPflichtArt15Abs1 .erwg41AlleZahlungsdienstnutzer .zahlerVerbraucherGegenZdl = true ∧
+    adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZahlungsempfaenger = false ∧
+    adrPflichtArt15Abs1 .erwg41AlleZahlungsdienstnutzer .zahlerVerbraucherGegenZahlungsempfaenger = false := by
+  decide
+
+/-- **Live-Cross-Act-Brücke 1 (IFReg Art. 1–4 × PSD2 Art. 62 Abs. 3–5 & Art. 2 Abs. 4):**
+    Beweist direkt gegen `EuLawLean.PSD2.surchargingZulaessigArt62` die gesamte
+    Surcharging-Asymmetrie bei `entgelt = 100 Cent`, `direkteKosten = 100 Cent` (ohne nationales
+    Art.-62(5)-Verbot):
+    1. **EU-Verbraucher-Vierparteienkarte:** Kapitel II gilt → PSD2 Art. 62 Abs. 4 verbietet
+       Surcharging strikt (`.nein`)!
+    2. **EU-Firmenkarte (Art. 2 Nr. 6):** Kapitel II ausgenommen → Surcharging bis direkte Kosten
+       (`100` Cent) zulässig (`.ja`), bereits `101` Cent unzulässig (`.nein`)!
+    3. **Echtes Drei-Parteien-System:** Kapitel II ausgenommen → Surcharging bis `100` Cent
+       zulässig (`.ja`)!
+    4. **Drittlands-One-Leg-Verbraucherkarte:** IFReg unanwendbar (`.nein`) → Surcharging bis
+       `100` Cent nach PSD2 zulässig (`.ja`), `101` Cent nach Art. 62 Abs. 3 Satz 2 verboten
+       (`.nein`)!
+    5. **Erweitertes Drei-Parteien-System mit nicht-emittierendem Co-Branding-Partner (EuGH
+       C-304/16 vs. C-643/16):** Ab `20181210` unterliegt es **Kapitel II IFReg (`.ja`)**,
+       **Art. 7 IFReg (`true`)** UND dem **Surcharging-Verbot des Art. 62 Abs. 4 PSD2 (`.nein`)** —
+       behält aber für den Systemzugang nach **Art. 35 Abs. 2 PSD2** (C-643/16) die
+       Gruppen-Ausnahme (`true`)! -/
+theorem cross_act_ifreg_psd2_surcharging_und_amex_asymmetrie :
+    let basis : Staat → KartenzahlverfahrenTyp → TransaktionsKategorie → GeltungsAnfrageIFReg :=
+      fun emStaat verf tx =>
+      { emittentStaat := emStaat
+        acquirerStaat := .mitgliedstaat .DE
+        verkaufsstelleStaat := .mitgliedstaat .DE
+        istKartengebundenerVorgangKeinSepa := true
+        begrenztesInstrument := .keines
+        verfahren := verf
+        transaktion := tx
+        stichtag := 20260501 }
+    let verbraucher4P := basis (.mitgliedstaat .DE) .vierParteien .verbraucherDebitkarte
+    let firmenkarte := basis (.mitgliedstaat .DE) .vierParteien (.firmenkarteKandidat ⟨true, some true, some true⟩)
+    let echt3P := basis (.mitgliedstaat .DE) .dreiParteienRein .verbraucherKreditkarte
+    let drittland1Leg := basis (.drittstaat "US") .vierParteien .verbraucherKreditkarte
+    let amexCoBrand := basis (.mitgliedstaat .DE) (.dreiParteienMitCoBrandingPartner false) .verbraucherKreditkarte
+    -- 1. Verbraucher-Vierparteienkarte: gedeckelt & Surcharging strikt verboten:
+    kapitelIIAnwendbar .eughC304_16Verbindlich verbraucher4P = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich verbraucher4P .euro 100 100 (some false) = .nein ∧
+    -- 2. Firmenkarte: ungedeckelt & Surcharging-Kante 100 vs. 101 Cent:
+    kapitelIIAnwendbar .eughC304_16Verbindlich firmenkarte = .nein ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich firmenkarte .euro 100 100 (some false) = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich firmenkarte .euro 101 100 (some false) = .nein ∧
+    -- 3. Echtes Drei-Parteien-System: ungedeckelt & Surcharging bis direkte Kosten zulässig:
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich echt3P .euro 100 100 (some false) = .ja ∧
+    -- 4. Drittlands-One-Leg-Karte: außerhalb IFReg, Surcharging-Kante 100 vs. 101 Cent:
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 100 100 (some false) = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 101 100 (some false) = .nein ∧
+    -- 5. AmEx-Asymmetrie (EuGH C-304/16 vs. C-643/16): IFReg Kap. II + Art. 7 + PSD2 Art. 62(4) greifen,
+    --    PSD2 Art. 35(2) Gruppen-Ausnahme bleibt bei nicht-ZDL-Co-Branding-Partner erhalten!
+    kapitelIIAnwendbar .eughC304_16Verbindlich amexCoBrand = .ja ∧
+    art7TrennungAnwendbar .eughC304_16Verbindlich 20260501 (.dreiParteienMitCoBrandingPartner false) = true ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich amexCoBrand .euro 100 100 (some false) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) = true ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitVertreter false) = false := by
+  decide
+
+/-- **Live-Cross-Act-Brücke 2 (IFReg Art. 10 × Geoblocking-VO Art. 5 Abs. 1):**
+    1. **Kategoriewechsel (Debit → Kredit oder Verbraucherkarte → Firmenkarte derselben Marke):**
+       Art. 10 Abs. 1–2 IFReg verbietet die HACR (`.nein`, Händler darf ablehnen) **und** Art. 5
+       Abs. 1 Buchst. a Geoblocking-VO verbietet die Ablehnung ebenfalls **nicht** (`.nein`, da
+       nicht „dieselbe Zahlungskategorie“)!
+    2. **Auslands-Diskriminierung innerhalb derselben akzeptierten Verbraucherkartenart (z. B.
+       deutscher Händler akzeptiert deutsche Visa-Debitkarte, lehnt französische Visa-Debitkarte
+       ab):** Sowohl Art. 10 Abs. 2–3 IFReg (HACR & *Honour All Issuers* = `.ja`) als auch Art. 5
+       Abs. 1 Geoblocking-VO (Zahlungsdiskriminierungsverbot = `.ja`) greifen übereinstimmend! -/
+theorem cross_act_ifreg_art10_geoblocking_art5 :
+    let kreditStattDebit : HacrRegelAnfrageArt10 :=
+      ⟨20260501, "Visa", .verbraucherDebitkarte, "Visa", .verbraucherKreditkarte, some true, false⟩
+    let firmenStattVerbraucher : HacrRegelAnfrageArt10 :=
+      ⟨20260501, "Visa", .verbraucherKreditkarte, "Visa", .firmenkarte, some false, false⟩
+    let frVisaDebitBeiDeHaendler : HacrRegelAnfrageArt10 :=
+      ⟨20260501, "Visa", .verbraucherDebitkarte, "Visa", .verbraucherDebitkarte, some true, false⟩
+    pruefeKartenAblehnungIfregUndGeoblocking kreditStattDebit
+      (.mitgliedstaat .FR) (.mitgliedstaat .DE) (.mitgliedstaat .FR) (some true) true = (.nein, .nein) ∧
+    pruefeKartenAblehnungIfregUndGeoblocking firmenStattVerbraucher
+      (.mitgliedstaat .FR) (.mitgliedstaat .DE) (.mitgliedstaat .FR) (some true) true = (.nein, .nein) ∧
+    pruefeKartenAblehnungIfregUndGeoblocking frVisaDebitBeiDeHaendler
+      (.mitgliedstaat .FR) (.mitgliedstaat .DE) (.mitgliedstaat .FR) (some true) true = (.ja, .ja) := by
+  decide
+
+/-- **Live-Cross-Act-Brücke 3 (Komplementäre Partition IFReg Art. 2 Nr. 20 × SEPA-VO Art. 1 Abs. 2
+    Buchst. c):**
+    Für beliebige EU-Mitgliedstaaten `m1`, `m2` trennen IFReg und SEPA-VO kartengestützte
+    Euro-Zahlungen überschneidungsfrei:
+    * Klassische Kartenzahlung über Kartenzahlverfahren → IFReg `.ja`, SEPA-VO `.nein`.
+    * Karte nur zur Erzeugung einer direkten IBAN- oder BBAN-Lastschrift (ELV) → IFReg `.nein`,
+      SEPA-VO `.ja`! -/
+theorem cross_act_ifreg_sepa_komplementaere_partition (m1 m2 : Mitgliedstaat) :
+    abgrenzungIfregVsSepa (.mitgliedstaat m1) (.mitgliedstaat m2) false 20260501 = (.ja, .nein) ∧
+    abgrenzungIfregVsSepa (.mitgliedstaat m1) (.mitgliedstaat m2) true 20260501 = (.nein, .ja) := by
+  simp [abgrenzungIfregVsSepa, verordnungAllgemeinAnwendbar, Staat.istEU, stichtagInkrafttreten,
+    EuLawLean.SEPA.verordnungAnwendbar, EuLawLean.SEPA.zdlInUnionArt1Abs1,
+    Staat.zuSepa, EuLawLean.SEPA.Staat.istEU, EuLawLean.SEPA.optionBoolZuErgebnis]
+
+/-- **Live-Cross-Act-Brücke 4 (IFReg × Verbandsklagen-RL `02020L1828-20260802`):**
+    Kontrastiert das Fehlen der VO (EU) 2015/751 in Anhang I (`.nichtInAnhangI`) mit der
+    unmittelbaren Erfassung der benachbarten Zahlungsverkehrs- und Geoblocking-Rechtsakte
+    (Geoblocking Art. 3–5: Nr. `(63)`, Verbraucherrechte-RL: Nr. `(37)` — sowie SEPA Nr. `(41)`
+    und PSD2 Nr. `(54)` laut `vkl_anhangI_nr41_sepa` und `vkl_anhangI_nr54_psd2`), verbunden mit
+    der innergesetzlichen ADR-Lücke nach Art. 15 Abs. 1 IFReg für Verbraucher! -/
+theorem cross_act_ifreg_verbandsklagen_doppelte_schutzluecke :
+    ifregStatusInVerbandsklagenAnhangI = .nichtInAnhangI ∧
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .geoblocking_2018_302 =
+      .direktInAnhangI 63 ∧
+    EuLawLean.Verbandsklagen.anhangIStatusFormalisiert 20260802 .verbraucherrechte_2011_83 =
+      .direktInAnhangI 37 ∧
+    adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZdl = false ∧
+    adrPflichtArt15Abs1 .wortlautArt15NurZahlungsempfaenger .zahlerVerbraucherGegenZahlungsempfaenger = false := by
+  decide
+
+end EuLawLean.Interbankenentgelte
