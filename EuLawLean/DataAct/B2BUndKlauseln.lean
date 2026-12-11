@@ -295,14 +295,15 @@ deriving DecidableEq, Repr
 /-- Art. 50 UAbs. 2 und 4 i. V. m. Art. 8 Abs. 1 und Art. 12 Abs. 1: Ist Kapitel III am `stichtag`
     für die gegebene gesetzliche Datenbereitstellungspflicht zeitlich anwendbar?
     Für Pflichten nach Art. 5 Data Act gilt Kapitel III ab dem 12. September 2025; für sonstige
-    gesetzliche Bereitstellungspflichten gilt Art. 50 UAbs. 4 strikt (`inkraft > 20250912`). -/
+    gesetzliche Bereitstellungspflichten gilt Art. 50 UAbs. 4 strikt (`inkraft > 20250912`) und
+    erst ab dem tatsächlichen Inkrafttreten der jeweiligen Rechtsvorschrift (`stichtag ≥ inkraft`). -/
 def kapitelIIIZeitlichAnwendbar (stichtag : DatumZahl)
     (quelle : BereitstellungspflichtQuelle) : Bool :=
   if !dataActAllgemeinGeltend stichtag then false
   else
     match quelle with
     | .art5DataAct => true
-    | .sonstigesRecht inkraft => decide (inkraft > geltungAllgemein)
+    | .sonstigesRecht inkraft => decide (inkraft > geltungAllgemein ∧ stichtag ≥ inkraft)
 
 /-- Laufzeitmerkmal eines Vertrags für Art. 50 UAbs. 6. -/
 inductive Vertragslaufzeit where
@@ -312,14 +313,15 @@ deriving DecidableEq, Repr
 
 /-- Art. 50 UAbs. 5 und 6: Ist Kapitel IV (Art. 13) am `stichtag` auf einen Vertrag mit
     `abschlussDatum` und `laufzeit` zeitlich anwendbar?
-    * Neuverträge nach dem 12. September 2025 (`abschlussDatum > 20250912`): ab allgemeinem
-      Geltungsbeginn (`stichtag ≥ 20250912`).
+    * Vor Vertragsschluss (`stichtag < abschlussDatum`) oder vor dem 12. September 2025: `false`.
+    * Neuverträge nach dem 12. September 2025 (`abschlussDatum > 20250912`): unmittelbar ab
+      Vertragsschluss (`stichtag ≥ abschlussDatum`).
     * Altverträge am oder vor dem 12. September 2025 (`abschlussDatum ≤ 20250912`): erst ab dem
       12. September 2027, und nur wenn sie unbefristet sind (Buchst. a) oder ihre Geltungsdauer
       frühestens am 11. Januar 2034 endet (Buchst. b). -/
 def kapitelIVZeitlichAnwendbar (stichtag : DatumZahl)
     (abschlussDatum : DatumZahl) (laufzeit : Vertragslaufzeit) : Bool :=
-  if !dataActAllgemeinGeltend stichtag then false
+  if !dataActAllgemeinGeltend stichtag || stichtag < abschlussDatum then false
   else if abschlussDatum > geltungAllgemein then true
   else if stichtag < stichtagKapitelIVAltvertraege then false
   else
@@ -591,14 +593,16 @@ def restvertragBindendArt13_7 (abtrennbar : Option Bool) : Ergebnis :=
     * `20270911` / `20270912` (Altverträge ab 12. September 2027)
     * `20340110` / `20340111` (Ablauf frühestens 10 Jahre nach dem 11. Januar 2024) -/
 theorem art50_kapitel3_und_4_grenzen :
-    -- Kapitel III: Art.-5-Pflicht ab 20250912, sonstiges Gesetz strikt nach 20250912
+    -- Kapitel III: Art.-5-Pflicht ab 20250912, sonstiges Gesetz strikt nach 20250912 und erst ab Inkrafttreten
     kapitelIIIZeitlichAnwendbar 20250911 .art5DataAct = false ∧
     kapitelIIIZeitlichAnwendbar 20250912 .art5DataAct = true ∧
     kapitelIIIZeitlichAnwendbar 20250912 (.sonstigesRecht 20250912) = false ∧
-    kapitelIIIZeitlichAnwendbar 20250912 (.sonstigesRecht 20250913) = true ∧
-    -- Kapitel IV: Neuverträge (strikt nach 20250912)
+    kapitelIIIZeitlichAnwendbar 20250912 (.sonstigesRecht 20250913) = false ∧
+    kapitelIIIZeitlichAnwendbar 20250913 (.sonstigesRecht 20250913) = true ∧
+    -- Kapitel IV: Neuverträge (strikt nach 20250912 und erst ab Vertragsschluss)
     kapitelIVZeitlichAnwendbar 20250912 20250912 .unbefristet = false ∧
-    kapitelIVZeitlichAnwendbar 20250912 20250913 .unbefristet = true ∧
+    kapitelIVZeitlichAnwendbar 20250912 20250913 .unbefristet = false ∧
+    kapitelIVZeitlichAnwendbar 20250913 20250913 .unbefristet = true ∧
     -- Kapitel IV: Altverträge ab 12. September 2027 (beidseitig 20270911 / 20270912)
     kapitelIVZeitlichAnwendbar 20270911 20240601 .unbefristet = false ∧
     kapitelIVZeitlichAnwendbar 20270912 20240601 .unbefristet = true ∧

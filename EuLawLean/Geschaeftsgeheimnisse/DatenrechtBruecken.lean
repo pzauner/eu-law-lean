@@ -488,14 +488,19 @@ theorem bruecke3_verbandsklagen_anhangI_asymmetrie (stichtag : Verbandsklagen.Da
     verbandsklageUeberDataActAnhangI stichtag (some true) none .fortdauernd false = .offen := by
   have hDataAct : DataAct.dataActAllgemeinGeltend stichtag = true := by
     simp [DataAct.dataActAllgemeinGeltend, DataAct.geltungAllgemein, hGeltung]
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩
+  have hDataActAnhangI : stichtag ≥ Verbandsklagen.stichtagDataActAnhangI := hGeltung
+  refine ⟨?_, ?_, rfl, rfl, rfl, rfl, ?_, ?_⟩
+  · unfold Verbandsklagen.anhangIStatusFormalisiert
+    simp [hDataActAnhangI]
+  · unfold Verbandsklagen.vonAnhangIErfasst Verbandsklagen.anhangIStatusFormalisiert
+    simp [hDataActAnhangI]
   · simp [verbandsklageUeberDataActAnhangI, hDataAct,
       Verbandsklagen.anwendungsbereichEroeffnetArt2, Verbandsklagen.vonAnhangIErfasst,
-      Verbandsklagen.anhangIStatusFormalisiert]
+      Verbandsklagen.anhangIStatusFormalisiert, hDataActAnhangI]
     rfl
   · simp [verbandsklageUeberDataActAnhangI, hDataAct,
       Verbandsklagen.anwendungsbereichEroeffnetArt2, Verbandsklagen.vonAnhangIErfasst,
-      Verbandsklagen.anhangIStatusFormalisiert]
+      Verbandsklagen.anhangIStatusFormalisiert, hDataActAnhangI]
     rfl
 
 /-- Brücke 3: Modell-Folgerung aus der textgeprüften Konstante

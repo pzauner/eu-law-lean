@@ -809,8 +809,9 @@ theorem art8b_4_und_5_umsatz_informations_asymmetrie_universal :
         verstossSanktionierbarArt8b, vonBool, hge]
     · decide
 
-/-- Art. 8b Abs. 4 vs. Abs. 5 (Nullumsatz-Grenzfall, vgl. analog AI Act Art. 99 Abs. 6/6a /
-    `EU-BEF-046`):
+/-- Art. 8b Abs. 4 vs. Abs. 5 (Nullumsatz-Grenzfall, vgl. analog AI Act Art. 99 Abs. 6/6a in
+    `EuLawLean.AIAct.art99_stufen_und_kmu_midcap_umkehr` sowie UGP-RL Art. 13 Abs. 3–4 in
+    `EuLawLean.UGP.art13_null_umsatz_grenzfall`):
     Ist ein Jahresumsatz von `0 EUR` in dem bzw. den betreffenden Mitgliedstaat(en) bekannt
     (`some 0`, z. B. neu gegründeter Gewerbetreibender ohne Vorjahresumsatz im Zielstaat), greift
     nach dem Wortlaut des Art. 8b Abs. 4 ausschließlich die 4-%-Grenze (`4 % × 0 = 0`) ohne
