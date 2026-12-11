@@ -148,3 +148,6 @@ import EuLawLean.Geldtransfer.DatenschutzSanktionenUndBruecken
 import EuLawLean.Interbankenentgelte.GeltungUndObergrenzen
 import EuLawLean.Interbankenentgelte.GeschaeftsregelnUndTrennung
 import EuLawLean.Interbankenentgelte.DurchsetzungUndBruecken
+import EuLawLean.OpenData.GeltungVerfahrenUndAusnahmen
+import EuLawLean.OpenData.EntgelteDynamischeDatenUndExklusivitaet
+import EuLawLean.OpenData.DatenrechtUndUmweltBruecken
