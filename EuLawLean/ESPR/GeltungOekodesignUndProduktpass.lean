@@ -184,6 +184,11 @@ def art3_1 : Zitat := zitat "02024R1781-20240628" "Art. 3 Abs. 1"
   Produkte geltenden Ökodesign-Anforderungen erfüllen, die in den gemäß Artikel 4 erlassenen \
   delegierten Rechtsakten festgelegt sind."
 
+def art3_3_unbeschadet : Zitat := zitat "02024R1781-20240628" "Art. 3 Abs. 3"
+  "Unbeschadet des Absatzes 2 dieses Artikels werden die Mitgliedstaaten nicht daran gehindert, \
+  Mindestanforderungen an die Gesamtenergieeffizienz gemäß Artikel 5 der Richtlinie (EU) \
+  2024/1275 und Systemanforderungen gemäß Artikel 13 der genannten Richtlinie festzulegen."
+
 def art3_5 : Zitat := zitat "02024R1781-20240628" "Art. 3 Abs. 5"
   "Die Mitgliedstaaten lassen es zu, dass bei Messen, Ausstellungen und ähnlichen Veranstaltungen \
   Produkte ausgestellt werden, die den in gemäß Artikel 4 erlassenen delegierten Rechtsakten \
@@ -277,6 +282,11 @@ def art15_2_und_3 : Zitat := zitat "02024R1781-20240628" "Art. 15 Abs. 2"
   Registrierungskennung und der ihnen mitgeteilte oder ihnen zur Verfügung gestellte Warencode \
   den im Register gespeicherten Daten entsprechen."
 
+def art15_2_uabs2_certex_geltung : Zitat := zitat "02024R1781-20240628" "Art. 15 Abs. 2"
+  "Die in Unterabsatz 1 des vorliegenden Absatzes genannte Überprüfung erfolgt elektronisch und \
+  automatisch über die in Absatz 3 genannte Verknüpfung. Sie gilt ab dem Zeitpunkt, ab dem diese \
+  Verknüpfung einsatzbereit ist."
+
 def art15_2_keinNachweis : Zitat := zitat "02024R1781-20240628" "Art. 15 Abs. 2"
   "Die Überlassung zum zollrechtlich freien Verkehr gilt nicht als Nachweis für die Einhaltung \
   dieser Verordnung oder anderem Unionsrecht."
@@ -311,6 +321,13 @@ def art41_4_umweltzeichen : Zitat := zitat "02024R1781-20240628" "Art. 41 Abs. 4
   ausgegangen, dass sie die Ökodesign-Anforderungen des delegierten Rechtsakts erfüllen, soweit \
   diese Anforderungen von den Kriterien für das EU-Umweltzeichen gemäß Artikel 8 der genannten \
   Verordnung abgedeckt sind."
+
+def art27_6_a_auffang : Zitat := zitat "02024R1781-20240628" "Art. 27 Abs. 6"
+  "Bei Produkten, die unter einen gemäß Artikel 4 erlassenen delegierten Rechtsakt fallen, müssen \
+  die Hersteller ihren Namen, ihren eingetragenen Handelsnamen oder ihre eingetragene \
+  Handelsmarke, ihre Postanschrift und die elektronischen Kommunikationsmittel, über die sie \
+  erreicht werden können, folgendermaßen angeben: a) im etwaigen öffentlichen Teil des digitalen \
+  Produktpasses und"
 
 def anhangIII_g_fehlverweis : Zitat := zitat "02024R1781-20240628" "Anhang III Buchst. g"
   "Informationen über den Hersteller, wie seine eindeutige Kennung des Wirtschaftsteilnehmers und \
@@ -410,8 +427,14 @@ inductive MarktHandlungArt3 where
   | messeOderAusstellung (sichtbaresHinweisSchild : Bool)
 deriving DecidableEq, Repr
 
-/-- Art. 3 Abs. 1 und Abs. 5: Zulässigkeit der Markthandlung im Hinblick auf geltende
-    Ökodesign-Anforderungen und das Nachbildungsverbot des Art. 17. -/
+/-- Art. 3 Abs. 1 und Abs. 5 i. V. m. Art. 17: Zulässigkeit der Markthandlung im Hinblick auf
+    geltende Ökodesign-Anforderungen und das Nachbildungsverbot des Art. 17.
+    * Art. 17 untersagt ausschließlich das **Inverkehrbringen oder die Inbetriebnahme** von
+      Produkten mit irreführenden Etikettennachahmungen, nicht hingegen das Ausstellen auf Messen
+      oder Ausstellungen nach Art. 3 Abs. 5.
+    * Monotonie: Ein konformes Produkt (`some true`) ist bei jeder Markthandlung mindestens so
+      zulässig wie ein nichtkonformes Produkt (`some false`); bei unbekannter Konformität ohne
+      Hinweisschild auf einer Messe gilt ehrlich `.offen`. -/
 def marktHandlungZulaessigArt3 (erfuelltDelegiertenRechtsakt : Option Bool)
     (irrefuehrendeEtikettenNachahmungArt17 : Bool) (handlung : MarktHandlungArt3) : Ergebnis :=
   match handlung with
@@ -420,20 +443,44 @@ def marktHandlungZulaessigArt3 (erfuelltDelegiertenRechtsakt : Option Bool)
     else optionBoolZuErgebnis erfuelltDelegiertenRechtsakt
   | .messeOderAusstellung schild =>
     match erfuelltDelegiertenRechtsakt with
-    | some true => if irrefuehrendeEtikettenNachahmungArt17 then .nein else .ja
-    | some false | none => if schild then .ja else .nein
+    | some true => .ja
+    | some false => if schild then .ja else .nein
+    | none => if schild then .ja else .offen
 
-/-- Art. 3 Abs. 2–4: Darf ein Mitgliedstaat ein ESPR-konformes Produkt wegen nationaler
-    Leistungs- oder Informationsanforderungen zu einem im delegierten Rechtsakt behandelten
-    Anhang-I-Parameter (oder einem nach Art. 4 Abs. 2 ausdrücklich anforderungsfrei gestellten
-    Parameter) untersagen, beschränken oder behindern?
-    Einzige Ausnahme: Gebäudeeffizienz- und Systemanforderungen nach Art. 5 und 13 RL (EU) 2024/1275
-    (Art. 3 Abs. 3). -/
-def nationaleBeschraenkungZulaessigArt3 (parameterVonDelegiertemAktErfasstOderFreigestellt : Bool)
-    (gebaeudeeffizienzRL2024_1275 : Bool) : Ergebnis :=
-  if gebaeudeeffizienzRL2024_1275 then .ja
-  else if parameterVonDelegiertemAktErfasstOderFreigestellt then .nein
-  else .offen
+/-- Art. 3 Abs. 2–4: Art der nationalen Maßnahme eines Mitgliedstaats. -/
+inductive NationaleMassnahmeArt3 where
+  /-- Untersagung, Beschränkung oder Behinderung des Inverkehrbringens oder der Inbetriebnahme
+      eines ESPR-konformen Produkts (Art. 3 Abs. 2 und Abs. 4). -/
+  | beschraenkungInverkehrbringenOderInbetriebnahme
+  /-- Festlegung von Mindestanforderungen an die Gesamtenergieeffizienz (Art. 5 RL (EU) 2024/1275)
+      oder Systemanforderungen (Art. 13 RL (EU) 2024/1275) nach Art. 3 Abs. 3
+      („Unbeschadet des Absatzes 2“). -/
+  | gebaeudeOderSystemanforderungRL2024_1275
+deriving DecidableEq, Repr
+
+/-- Art. 3 Abs. 2–4: Zulässigkeit einer nationalen Maßnahme gegenüber einem ESPR-konformen Produkt.
+    * `beschraenkungInverkehrbringenOderInbetriebnahme`: Bei einem vom delegierten Rechtsakt
+      erfassten oder nach Art. 4 Abs. 2 ausdrücklich anforderungsfrei gestellten Anhang-I-Parameter
+      stets unzulässig (`.nein`); andernfalls `.offen` (allgemeine AEUV-Schranken Art. 34–36).
+    * `gebaeudeOderSystemanforderungRL2024_1275`: Nach Art. 3 Abs. 3 („Unbeschadet des Absatzes 2“)
+      grundsätzlich zulässig (`.ja`), wenn kein durch Abs. 2 gesperrter Produktparameter betroffen
+      ist. Berührt die Gebäude- oder Systemanforderung hingegen einen von Abs. 2 erfassten Parameter,
+      darf sie Abs. 2 nicht unterlaufen: nur bei feststehender Nichtbeeinträchtigung des
+      Inverkehrbringens/der Inbetriebnahme (`some false`) gilt `.ja`, bei Beeinträchtigung
+      (`some true`) `.nein`, sonst ehrlich `.offen`. -/
+def nationaleBeschraenkungZulaessigArt3 (massnahme : NationaleMassnahmeArt3)
+    (parameterVonDelegiertemAktErfasstOderFreigestellt : Bool)
+    (beeintraechtigtInverkehrbringenAbs2 : Option Bool := none) : Ergebnis :=
+  match massnahme with
+  | .beschraenkungInverkehrbringenOderInbetriebnahme =>
+    if parameterVonDelegiertemAktErfasstOderFreigestellt then .nein else .offen
+  | .gebaeudeOderSystemanforderungRL2024_1275 =>
+    if !parameterVonDelegiertemAktErfasstOderFreigestellt then .ja
+    else
+      match beeintraechtigtInverkehrbringenAbs2 with
+      | some true => .nein
+      | some false => .ja
+      | none => .offen
 
 /-! ## 2. Ökodesign-Delegierte Rechtsakte, Produktaspekte, Parameter & Fristkanten (Art. 4–8, Art. 18, Art. 41 Abs. 4) -/
 
@@ -607,17 +654,21 @@ def registerOderZollFreigabeIstKonformitaetsnachweis : Bool := false
 
 /-- Art. 15 Abs. 1–3: Darf die Zollbehörde ein unter einen Art.-4-delegierten Rechtsakt fallendes
     Produkt in den zollrechtlich freien Verkehr überführen?
-    * Vor Einsatzbereitschaft der EU-CSW-CERTEX-Verknüpfung greift die automatisierte
-      Überlassungssperre des Art. 15 Abs. 2 UAbs. 1–2 noch nicht (`.offen` bzgl. allgemeiner
-      Zoll- und Marktüberwachungskontrollen nach VO 952/2013 & VO 2019/1020).
+    * Nach Art. 15 Abs. 2 UAbs. 2 Satz 2 gilt die automatisierte Überlassungssperre des Art. 15
+      Abs. 2 UAbs. 1 erst ab dem Zeitpunkt, ab dem die Verknüpfung des Registers mit
+      **EU CSW-CERTEX** (Abs. 3; Frist 4 Jahre ab Inkrafttreten des DVO nach Art. 13 Abs. 5, also
+      über DVO (EU) 2026/1778 vom 6. 8. 2026 bis spätestens **6. 8. 2030**) einsatzbereit ist.
+    * Solange Register **oder** EU CSW-CERTEX noch nicht einsatzbereit sind, greift die Sperre des
+      Art. 15 Abs. 2 UAbs. 1 noch nicht (`.offen` im Hinblick auf allgemeine Zoll- und
+      Marktüberwachungskontrollen nach VO 952/2013 & VO 2019/1020 gemäß Art. 15 Abs. 5 — niemals
+      `.nein` aus Art. 15 Abs. 2!).
     * Ab Einsatzbereitschaft von Register und EU CSW-CERTEX ist eine Überlassung nur bei
-      Übereinstimmung von eindeutiger Registrierungskennung und Warencode zulässig. -/
+      Übermittlung und Übereinstimmung von eindeutiger Registrierungskennung und Warencode zulässig. -/
 def zollUeberlassungZulaessigArt15 (registerEinsatzbereit : Bool) (cswCertexEinsatzbereit : Bool)
     (registrierungskennungUebermittelt : Bool)
     (kennungUndWarencodeStimmenUeberein : Option Bool) : Ergebnis :=
-  if !registerEinsatzbereit then .offen
+  if !registerEinsatzbereit || !cswCertexEinsatzbereit then .offen
   else if !registrierungskennungUebermittelt then .nein
-  else if !cswCertexEinsatzbereit then .offen
   else optionBoolZuErgebnis kennungUndWarencodeStimmenUeberein
 
 /-- Auslegungslesart zu den beiden redaktionellen Fehlverweisen in **Anhang III ESPR**
@@ -635,6 +686,36 @@ inductive AnhangIIIVerweisLesart where
       (verantwortliche Person in der Union). -/
   | teleologischeKorrektur
 deriving DecidableEq, Repr
+
+/-- Materieller Regelungsgegenstand, der über Anhang III Buchst. g bzw. Buchst. k im Digitalen
+    Produktpass abgebildet werden soll. -/
+inductive AnhangIIIPflichtInhalt where
+  /-- Herstellerkontaktdaten (Name, Handelsmarke, Postanschrift, elektronische Erreichbarkeit:
+      geregelt in Art. 27 Abs. 6 ESPR). -/
+  | herstellerKontaktdatenArt27Abs6
+  /-- Digitale Gebrauchsanleitung (geregelt in Art. 27 Abs. 7 ESPR). -/
+  | digitaleGebrauchsanleitungArt27Abs7
+  /-- In der Union ansässige verantwortliche Person (geregelt in Art. 16 GPSR / Art. 4 VO 2019/1020). -/
+  | verantwortlichePersonInUnionArt16GPSR
+  /-- Zusammenarbeit der Wirtschaftsakteure mit Marktüberwachungsbehörden (geregelt in Art. 15 GPSR). -/
+  | behoerdenkooperationArt15GPSR
+deriving DecidableEq, Repr
+
+/-- Erfasst der konkrete Anhang-III-Verweis (Buchst. g bzw. Buchst. k) den jeweiligen materiellen
+    Inhalt — unter optionaler Berücksichtigung der gesetzlichen Auffangnormen
+    (`Art. 27 Abs. 6 Buchst. a` für Herstellerangaben im öffentlichen DPP-Teil bzw.
+    „oder für ähnliche Aufgaben gemäß anderen für das Produkt geltendem Unionsrecht“ in
+    Anhang III Buchst. k)? -/
+def anhangIIIPflichtErfasst (lesart : AnhangIIIVerweisLesart) (mitAuffangnorm : Bool) :
+    AnhangIIIPflichtInhalt → Bool
+  | .herstellerKontaktdatenArt27Abs6 =>
+    mitAuffangnorm || lesart == .teleologischeKorrektur
+  | .digitaleGebrauchsanleitungArt27Abs7 =>
+    lesart == .strengerWortlaut
+  | .verantwortlichePersonInUnionArt16GPSR =>
+    mitAuffangnorm || lesart == .teleologischeKorrektur
+  | .behoerdenkooperationArt15GPSR =>
+    lesart == .strengerWortlaut
 
 /-- Welchen Artikel der GPSR (VO (EU) 2023/988) referenziert Anhang III Buchst. k ESPR je nach
     Auslegungslesart? -/
@@ -739,11 +820,41 @@ theorem verteidigung_ausgeschlossen (stichtag : DatumZahl) (inVerkehr : Bool) :
   split <;> try rfl
   split <;> rfl
 
-/-- Art. 3 Abs. 5: Auf Messen dürfen nichtkonforme Produkte nur mit sichtbarem Hinweisschild
-    ausgestellt werden. -/
-theorem messe_ausnahme_beidseitig :
+/-- Art. 3 Abs. 5 & Art. 17:
+    1. Auf Messen dürfen nichtkonforme Produkte nur mit sichtbarem Hinweisschild ausgestellt werden.
+    2. Art. 17 sperrt ausschließlich das Inverkehrbringen/die Inbetriebnahme, nicht die
+       Messeausstellung.
+    3. **Monotonie:** Ein konformes Produkt (`some true`) ist für jede Etikettenlage und jede
+       Markthandlung zulässig, sobald das nichtkonforme Produkt (`some false`) zulässig ist. -/
+theorem messe_ausnahme_und_monotonie_art3 :
     marktHandlungZulaessigArt3 (some false) false (.messeOderAusstellung true) = .ja ∧
-    marktHandlungZulaessigArt3 (some false) false (.messeOderAusstellung false) = .nein := by
+    marktHandlungZulaessigArt3 (some false) false (.messeOderAusstellung false) = .nein ∧
+    marktHandlungZulaessigArt3 (some true) true (.messeOderAusstellung true) = .ja ∧
+    marktHandlungZulaessigArt3 (some true) true .inverkehrbringenOderInbetriebnahme = .nein ∧
+    marktHandlungZulaessigArt3 none false (.messeOderAusstellung false) = .offen := by
+  decide
+
+/-- Allgemeine Monotonie des Art. 3 Abs. 1, 5 & Art. 17: Ist eine Markthandlung für ein
+    nichtkonformes Produkt zulässig (`.ja`), so ist sie erst recht für ein konformes Produkt
+    zulässig (`.ja`). -/
+theorem marktHandlung_monoton_art3 (nachahmung : Bool) (h : MarktHandlungArt3) :
+    marktHandlungZulaessigArt3 (some false) nachahmung h = .ja →
+    marktHandlungZulaessigArt3 (some true) nachahmung h = .ja := by
+  cases h with
+  | inverkehrbringenOderInbetriebnahme =>
+    cases nachahmung <;> decide
+  | messeOderAusstellung schild =>
+    cases nachahmung <;> cases schild <;> decide
+
+/-- Art. 3 Abs. 2–4: „Unbeschadet des Absatzes 2“ — Gebäude- und Systemanforderungen nach
+    RL (EU) 2024/1275 überschreiben nicht blind die Sperrwirkung des Art. 3 Abs. 2 für
+    harmonisierte Produktparameter. -/
+theorem art3_3_unbeschadet_abs2 :
+    nationaleBeschraenkungZulaessigArt3 .beschraenkungInverkehrbringenOderInbetriebnahme true = .nein ∧
+    nationaleBeschraenkungZulaessigArt3 .gebaeudeOderSystemanforderungRL2024_1275 false = .ja ∧
+    nationaleBeschraenkungZulaessigArt3 .gebaeudeOderSystemanforderungRL2024_1275 true none = .offen ∧
+    nationaleBeschraenkungZulaessigArt3 .gebaeudeOderSystemanforderungRL2024_1275 true (some true) = .nein ∧
+    nationaleBeschraenkungZulaessigArt3 .gebaeudeOderSystemanforderungRL2024_1275 true (some false) = .ja := by
   decide
 
 /-- Art. 4 Abs. 7: Beidseitiger Stichtags-Cliff für den ersten delegierten Rechtsakt
@@ -804,19 +915,36 @@ theorem dpp_kopie_5_arbeitstage_cliff :
   decide
 
 /-- Art. 15 Abs. 2: Bei einsatzbereitem Register und EU CSW-CERTEX sperrt eine fehlende
-    Übereinstimmung von Registrierungskennung und Warencode die Zollüberlassung. -/
+    Übermittlung oder fehlende Übereinstimmung von Registrierungskennung und Warencode die
+    Zollüberlassung; vor Einsatzbereitschaft von EU CSW-CERTEX (Frist über DVO (EU) 2026/1778 bis
+    max. 6. 8. 2030) greift die Sperre des Art. 15 Abs. 2 UAbs. 1 hingegen noch nicht (`.offen`). -/
 theorem zoll_csw_certex_sperre_beidseitig :
     zollUeberlassungZulaessigArt15 true true true (some true) = .ja ∧
     zollUeberlassungZulaessigArt15 true true true (some false) = .nein ∧
-    zollUeberlassungZulaessigArt15 true true false (some true) = .nein := by
+    zollUeberlassungZulaessigArt15 true true false (some true) = .nein ∧
+    zollUeberlassungZulaessigArt15 true false false none = .offen := by
   decide
 
-/-- Anhang III Buchst. g und k: Die strenge Wortlaut- und die teleologische Korrekturlesart
-    weichen exakt um jeweils einen Artikel bzw. Absatz voneinander ab (Art. 27 Abs. 7 vs. 6 ESPR
-    und Art. 15 vs. 16 GPSR). -/
-theorem anhangIII_fehlverweise_divergenz :
-    anhangIII_g_art27Absatz .strengerWortlaut ≠ anhangIII_g_art27Absatz .teleologischeKorrektur ∧
-    anhangIII_k_gpsrArtikel .strengerWortlaut ≠ anhangIII_k_gpsrArtikel .teleologischeKorrektur := by
+/-- Art. 15 Abs. 2 UAbs. 2 Satz 2: Solange die Verknüpfung mit EU CSW-CERTEX noch nicht
+    einsatzbereit ist, liefert Art. 15 Abs. 2 unabhängig von der Kennungsübermittlung niemals
+    `.nein`, sondern `.offen`. -/
+theorem zoll_csw_certex_erst_ab_einsatzbereitschaft (regBereit regUebermittelt : Bool)
+    (uebereinstimmung : Option Bool) :
+    zollUeberlassungZulaessigArt15 regBereit false regUebermittelt uebereinstimmung = .offen := by
+  cases regBereit <;> rfl
+
+/-- Anhang III Buchst. g und k: Isoliert ohne Auffangnorm weichen wörtliche und teleologische
+    Lesart für Herstellerkontaktdaten (Art. 27 Abs. 6 vs. 7) und EU-verantwortliche Person
+    (Art. 16 vs. 15 GPSR) auseinander; mit den gesetzlichen Auffangnormen (Art. 27 Abs. 6 Buchst. a
+    ESPR bzw. „oder für ähnliche Aufgaben“ in Anhang III Buchst. k) werden beide Inhalte jedoch
+    unabhängig von der Verweislesart erfasst (`W1`). -/
+theorem anhangIII_fehlverweise_und_auffangnormen :
+    anhangIIIPflichtErfasst .strengerWortlaut false .herstellerKontaktdatenArt27Abs6 = false ∧
+    anhangIIIPflichtErfasst .teleologischeKorrektur false .herstellerKontaktdatenArt27Abs6 = true ∧
+    anhangIIIPflichtErfasst .strengerWortlaut true .herstellerKontaktdatenArt27Abs6 = true ∧
+    anhangIIIPflichtErfasst .strengerWortlaut false .verantwortlichePersonInUnionArt16GPSR = false ∧
+    anhangIIIPflichtErfasst .teleologischeKorrektur false .verantwortlichePersonInUnionArt16GPSR = true ∧
+    anhangIIIPflichtErfasst .strengerWortlaut true .verantwortlichePersonInUnionArt16GPSR = true := by
   decide
 
 /-- Art. 21 Abs. 3 Buchst. a–b: Beidseitige Schwellen-Cliffs für Selbstregulierungsmaßnahmen

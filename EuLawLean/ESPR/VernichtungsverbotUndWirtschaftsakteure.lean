@@ -3,21 +3,28 @@ import EuLawLean.ESPR.GeltungOekodesignUndProduktpass
 /-!
 # Ökodesign-Verordnung (ESPR): Vernichtungsverbot unverkaufter Verbraucherprodukte, Wirtschaftsteilnehmer, Online-Marktplätze & Umweltorientierte Vergabe
 
-Rechtsakt und Fassung:
+Rechtsakte und Fassungen:
 * Verordnung (EU) 2024/1781 (ESPR), konsolidierte Fassung vom 28. 6. 2024 einschließlich der
   Berichtigungen C1 (ABl. L 2024/90493), C2 (ABl. L 2025/90356) und C3 (ABl. L 2025/90963)
   (`02024R1781-20240628`).
+* Delegierte Verordnung (EU) 2026/296 der Kommission vom 9. Februar 2026 zur Ergänzung der
+  Verordnung (EU) 2024/1781 durch die Festlegung von Ausnahmen vom Verbot der Vernichtung
+  unverkaufter Verbraucherprodukte (ABl. L, 2026/296, 22. 4. 2026, gilt ab 19. 7. 2026;
+  `32026R0296`).
 
 Modellierte Bestimmungen:
-* **Art. 2 Nr. 34, 36, 37, 46, Art. 23–26, Anhang VII:** Allgemeiner Verhinderungsgrundsatz
-  (Art. 23, ohne KMU-Ausnahme; DE-Abweichung „Wirtschaftsakteure“ vs. „Wirtschaftsteilnehmer“),
-  jährliche Offenlegungspflicht (Art. 24; 30-Tage-Nachweisfrist; DE vs. EN und FR Sprachdivergenz
-  in Art. 24 Abs. 1 Buchst. d „geplant“ vs. „ergriffen und geplant“), Vernichtungsverbot für
-  Anhang-VII-Verbraucherprodukte (Kleidung, Bekleidungszubehör, Schuhe; Art. 25 Abs. 1),
-  beidseitige Stichtags- und Unternehmensgrößen-Cliffs (Großunternehmen ab `19. 7. 2026`, mittlere
-  Unternehmen ab `19. 7. 2030`, Kleinst- und Kleinunternehmen dauerhaft befreit),
-  Umgehungsverbot (Art. 25 Abs. 2) sowie Kommissions-Erstreckungsbefugnis und Ausnahmekatalog
-  (Art. 25 Abs. 5 Buchst. a–g).
+* **Art. 2 Nr. 34, 36, 37, 46, Art. 23–26, Anhang VII ESPR & Art. 1–6 DelVO (EU) 2026/296:**
+  Allgemeiner Verhinderungsgrundsatz (Art. 23, ohne KMU-Ausnahme; DE-Abweichung
+  „Wirtschaftsakteure“ vs. „Wirtschaftsteilnehmer“), jährliche Offenlegungspflicht (Art. 24;
+  30-Tage-Nachweisfrist; DE vs. EN und FR Sprachdivergenz in Art. 24 Abs. 1 Buchst. d „geplant“
+  vs. „ergriffen und geplant“), Vernichtungsverbot für Anhang-VII-Verbraucherprodukte (Kleidung,
+  Bekleidungszubehör, Schuhe; Art. 25 Abs. 1), beidseitige Stichtags- und Unternehmensgrößen-Cliffs
+  (Großunternehmen ab `19. 7. 2026`, mittlere Unternehmen ab `19. 7. 2030`, Kleinst- und
+  Kleinunternehmen dauerhaft befreit), Umgehungsverbot (Art. 25 Abs. 2), Kommissions-Erstreckungsbefugnis
+  sowie vollständiger Ausnahmekatalog **Art. 2 Buchst. a–j DelVO (EU) 2026/296** einschließlich
+  der 8-Wochen-Website-Spendenausnahme (Art. 2 Buchst. h), der 5-Jahres- und 30-Tage-Dokumentationspflicht
+  (Art. 3), der Abfallbehandlungseinrichtungs-Erklärung (Art. 4) und des Abfallhierarchie-Vorrangs
+  für Recycling (ErwG 3).
 * **Art. 27–34, Art. 36, Art. 40, Art. 43–46:** Pflichten von Hersteller (Konformitätsbewertung,
   technische Unterlagen, EU-Konformitätserklärung, CE-Kennzeichnung, 10-Jahres-Aufbewahrung,
   digitale Gebrauchsanleitung ≥ 10 Jahre online sowie Papierkopie binnen 1 Monat auf Verlangen
@@ -29,14 +36,16 @@ Modellierte Bestimmungen:
   Lieferketten-Rückverfolgbarkeit (Art. 36) sowie Umgehungs- und
   Software-Leistungsverschlechterungsverbot (Art. 40).
 * **Art. 35:** Pflichten von Anbietern von Online-Marktplätzen (Art. 11 & 30 DSA, Kooperation,
-  Art. 9 DSA-Entfernungsanordnungen, zentrale Kontaktstelle) sowie formaler Nachweis der
-  Überschrift-Normtext-Asymmetrie bei Online-Suchmaschinen.
+  Art. 9 DSA-Entfernungsanordnungen, zentrale Kontaktstelle) sowie Abgrenzung zu
+  Online-Suchmaschinen (Art. 11 DSA über Abs. 1 UAbs. 1 anwendbar, keine gesonderten
+  ESPR-Marktplatzpflichten in Abs. 1 UAbs. 2 bis Abs. 3).
 * **Art. 65 (i. d. F. C2):** Umweltorientierte Vergabe öffentlicher Aufträge (GPP) mit
-  Zuschlagskriterien-Korridor `15 %–30 %` und Beschaffungs-Zielvorgabe `≥ 50 %`.
+  Mindestgewichtungskorridor `15 %–30 %` für Durchführungsrechtsakte (höhere Gewichtungen durch
+  Vergabestellen zulässig) und Beschaffungs-Zielvorgabe `≥ 50 %`.
 
 Nicht modelliert:
 * Detailformat und Produktkategorien der Durchführungsverordnung (EU) 2026/2 nach Art. 24 Abs. 3
-  sowie Detailausnahmen der Delegierten Verordnung (EU) 2026/296 nach Art. 25 Abs. 5.
+  (in Kraft 2. 3. 2026, gilt ab 2. 3. 2027).
 * Überwachungs- und Berichterstattungspflichten zu Betriebsdaten (Art. 37) und vorgelagerte
   Lieferketten-Auskunftspflichten (Art. 38) sowie Einzelheiten der Konformitätsbewertungsmodule
   B bis H1 nach Anhang II Beschluss Nr. 768/2008/EG.
@@ -46,7 +55,36 @@ namespace EuLawLean.ESPR
 
 open EuLawLean
 
-/-! ## Stichtage und Fristkonstanten (Kapitel VI, VII und X) -/
+/-! ## Rechtsakt DelVO (EU) 2026/296 sowie Stichtage und Fristkonstanten (Kapitel VI, VII und X) -/
+
+/-- Delegierte Verordnung (EU) 2026/296 der Kommission vom 9. Februar 2026 zu den Ausnahmen vom
+    Vernichtungsverbot unverkaufter Verbraucherprodukte (ABl. L, 2026/296, 22. 4. 2026;
+    gilt ab 19. 7. 2026). -/
+def delVO2026_296 : Rechtsakt where
+  celex := "32026R0296"
+  kurz := "DelVO (EU) 2026/296"
+  titel := "Delegierte Verordnung (EU) 2026/296 der Kommission vom 9. Februar 2026 zur Ergänzung \
+    der Verordnung (EU) 2024/1781 durch die Festlegung von Ausnahmen vom Verbot der Vernichtung \
+    unverkaufter Verbraucherprodukte"
+  fassung := "Amtsblatt-Erstfassung ABl. L, 2026/296 vom 22. 4. 2026 (gilt ab 19. 7. 2026)"
+
+/-- Art. 2 Buchst. h DelVO (EU) 2026/296: Mindestdauer des erfolglosen Spendenangebots in Wochen
+    (`8`). -/
+def spendenangebotMindestdauerWochenDelVO2026_296 : Nat := 8
+
+/-- Art. 2 Buchst. h DelVO (EU) 2026/296: Mindestzahl direkt angesprochener geeigneter
+    sozialwirtschaftlicher Einrichtungen in der Union (`3`), sofern nicht der Website-Kanal
+    genutzt wird. -/
+def spendenangebotMindestEinrichtungenDelVO2026_296 : Nat := 3
+
+/-- Art. 3 DelVO (EU) 2026/296: Aufbewahrungsdauer der Ausnahme-Nachweisunterlagen in Jahren (`5`)
+    und Vorlagefrist auf Behördenanfrage in Tagen (`30`). -/
+def delVO2026_296AufbewahrungJahre : Nat := 5
+def delVO2026_296VorlagefristTage : Nat := 30
+
+/-- Art. 5 DelVO (EU) 2026/296: Spätester Termin für die Überprüfung der Ausnahmen durch die
+    Kommission: **12. Mai 2031**. -/
+def stichtagUeberpruefungDelVO2026_296 : DatumZahl := 20310512
 
 /-- Art. 25 Abs. 1 UAbs. 1: Geltungsbeginn des Vernichtungsverbots für Anhang-VII-Produkte
     (Großunternehmen): **19. Juli 2026**. -/
@@ -212,6 +250,35 @@ def art65_3_gpp : Zitat := zitat "02024R1781-20240628" "Art. 65 Abs. 3"
 def anhangVII_liste : Zitat := zitat "02024R1781-20240628" "Anhang VII"
   "Verbraucherprodukte, deren Vernichtung durch Wirtschaftsteilnehmer verboten ist"
 
+def delVO2026_296_art2_einleitung : Zitat := zitat "32026R0296" "Art. 2"
+  "In Anhang VII der Verordnung (EU) 2024/1781 aufgeführte unverkaufte Verbraucherprodukte dürfen, \
+  sofern die in Artikel 3 genannten Unterlagen vorgelegt werden können, unter folgenden Umständen \
+  vernichtet werden:"
+
+def delVO2026_296_art2_h : Zitat := zitat "32026R0296" "Art. 2 Buchst. h"
+  "Nur wenn keiner der unter den Buchstaben a bis g genannten Umstände zutrifft: Das Produkt wurde \
+  entweder mindestens drei geeigneten sozialwirtschaftlichen Einrichtungen mit Sitz in der Union \
+  direkt oder über eine leicht zugängliche Seite auf der Website des Wirtschaftsteilnehmers über \
+  einen Zeitraum von mindestens acht Wochen als Spende angeboten und dieses Angebot wurde nicht \
+  angenommen."
+
+def delVO2026_296_art3_einleitung : Zitat := zitat "32026R0296" "Art. 3"
+  "Die Wirtschaftsteilnehmer heben folgende Unterlagen für einen Zeitraum von fünf Jahren nach der \
+  Vernichtung eines unverkauften Verbraucherprodukts, für das eine Ausnahme gemäß Artikel 2 gilt, \
+  auf und stellen sie den zuständigen Behörden auf Anfrage innerhalb von 30 Tagen nach Eingang der \
+  Aufforderung in elektronischer Form zur Verfügung, es sei denn, die Informationen sind für die \
+  zuständige nationale Behörde aufgrund eines anderen Rechtsakts bereits verfügbar:"
+
+def delVO2026_296_art6_geltung : Zitat := zitat "32026R0296" "Art. 6"
+  "Sie gilt ab dem 19. Juli 2026."
+
+def delVO2026_296_erwg3_abfallhierarchie : Zitat := zitat "32026R0296" "ErwG 3"
+  "Findet eine Ausnahmeregelung Anwendung, so ist die Vernichtung unverkaufter Verbraucherprodukte \
+  im Einklang mit der Rangfolge der Abfallhierarchie gemäß Artikel 4 der Richtlinie 2008/98/EG des \
+  Europäischen Parlaments und des Rates (2) durchzuführen, wobei dem Recycling Vorrang gegenüber \
+  anderen Verwertungs- (einschließlich energetischer Verwertung) und Entsorgungsverfahren \
+  einzuräumen ist."
+
 /-! ## 1. Vernichtungsverbot & Offenlegungspflicht (Art. 23–26, Art. 2 Nr. 34, 36, 37, Anhang VII) -/
 
 /-- Unternehmensgrößenklasse nach Empfehlung 2003/361/EG (verankert über Art. 2 UAbs. 2 ESPR). -/
@@ -365,20 +432,97 @@ def offenlegungspflichtArt24Gilt (stichtag : DatumZahl) (groesse : Unternehmensg
 def nachweisFristKonformArt24Abs2 (tage : Nat) : Bool :=
   tage ≤ fristNachweisEntsorgungTageArt24Abs2
 
-/-- Art. 25 Abs. 5 Buchst. a–g: Gesetzliche Ausnahmefälle, für die die Kommission Ausnahmen vom
-    Vernichtungsverbot per delegiertem Rechtsakt festlegen muss (sofern angemessen). -/
-inductive VernichtungsAusnahmeArt25Abs5 where
-  | keineAusnahme
-  | gesundheitHygieneSicherheit              -- Buchst. a
-  | nichtKosteneffizientReparierbareSchaeden -- Buchst. b
-  | fehlendeEignungFuerZweck                 -- Buchst. c
-  | ablehnungAlsSpende                       -- Buchst. d
-  | fehlendeEignungWiederverwendung          -- Buchst. e
-  | verletzungGeistigenEigentums             -- Buchst. f
-  | geringsteNegativeUmweltauswirkungen      -- Buchst. g
+/-- Art. 2 Buchst. h DelVO (EU) 2026/296: Gewählter Kanal für das achtwöchige Spendenangebot.
+    Der Normtext stellt zwei gleichwertige Alternativen nebeneinander (`entweder ... oder` /
+    `either ... or` / `soit ... soit`): direkte Ansprache von mindestens drei geeigneten
+    sozialwirtschaftlichen Einrichtungen in der Union **oder** Veröffentlichung auf einer leicht
+    zugänglichen Seite der eigenen Website (ohne Pflicht zur direkten Ansprache einer Einrichtung!). -/
+inductive SpendenangebotKanalArt2h where
+  /-- Direktangebot an mindestens `3` geeignete sozialwirtschaftliche Einrichtungen mit Sitz in der
+      Union. -/
+  | direktAnSozialwirtschaft (anzahlGeeigneteEuEinrichtungen : Nat)
+  /-- Angebot über eine leicht zugängliche Seite auf der eigenen Website des Wirtschaftsteilnehmers
+      (keine direkte Ansprache sozialwirtschaftlicher Einrichtungen erforderlich). -/
+  | leichtZugaenglicheWebsiteSeite (leichtZugaenglich : Option Bool)
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung des Vernichtungsverbots nach Art. 25 Abs. 1, 2 und 5 ESPR. -/
+/-- Sachverhalt zur Prüfung der Spendenangebot-Ausnahme nach **Art. 2 Buchst. h i. V. m. Art. 3
+    Buchst. g DelVO (EU) 2026/296**. -/
+structure SpendenangebotArt2hLage where
+  /-- Art. 2 Buchst. h Eingangssatz: Nur anwendbar, wenn keiner der Umstände nach Buchst. a bis g
+      zutrifft (d. h. typischerweise für vollständig mangelfreie, unbeschädigte, verkehrsfähige
+      Anhang-VII-Produkte). -/
+  keinerDerUmstaendeABisG : Bool
+  /-- Gewählter Angebotskanal (Direktangebot an ≥ 3 Einrichtungen ODER eigene Website-Seite). -/
+  kanal : SpendenangebotKanalArt2h
+  /-- Angebotsdauer in vollen Wochen (gesetzliche Mindestdauer: `8` Wochen). -/
+  dauerWochen : Nat
+  /-- Wurde das Spendenangebot innerhalb des Zeitraums angenommen? (`false` = nicht angenommen). -/
+  angebotAngenommen : Bool
+  /-- Art. 2 Einleitung i. V. m. Art. 3 Buchst. g DelVO (EU) 2026/296: Kann der Nachweis für das
+      Spendenangebot (5 Jahre Aufbewahrung, elektronische Übermittlung binnen 30 Tagen) vorgelegt
+      werden? -/
+  nachweisArt3gVorhanden : Option Bool := none
+deriving DecidableEq, Repr
+
+/-- Art. 2 Buchst. h i. V. m. Art. 3 Buchst. g DelVO (EU) 2026/296: Sind sämtliche Voraussetzungen
+    der Spendenangebot-Ausnahme erfüllt? -/
+def spendenAusnahmeArt2hErfuellt (s : SpendenangebotArt2hLage) : Ergebnis :=
+  if !s.keinerDerUmstaendeABisG || s.dauerWochen < spendenangebotMindestdauerWochenDelVO2026_296 ||
+     s.angebotAngenommen then
+    .nein
+  else
+    let kanalOk : Ergebnis :=
+      match s.kanal with
+      | .direktAnSozialwirtschaft n =>
+        boolZuErgebnis (n ≥ spendenangebotMindestEinrichtungenDelVO2026_296)
+      | .leichtZugaenglicheWebsiteSeite zugaenglich =>
+        optionBoolZuErgebnis zugaenglich
+    ergebnisUnd kanalOk (optionBoolZuErgebnis s.nachweisArt3gVorhanden)
+
+/-- Vollständiger Ausnahmekatalog nach **Art. 2 Buchst. a–j DelVO (EU) 2026/296** (erlassen auf
+    Grundlage von Art. 25 Abs. 5 ESPR, anwendbar seit **19. 7. 2026** gemäß Art. 6 DelVO 2026/296).
+    Hinweis zu ErwG 3 DelVO (EU) 2026/296: Auch beim Eingreifen einer Ausnahme ist die Vernichtung
+    nach der Abfallhierarchie des Art. 4 RL 2008/98/EG durchzuführen (Vorrang des Recyclings vor
+    sonstiger Verwertung einschl. energetischer Verwertung und Beseitigung). -/
+inductive VernichtungsAusnahmeDelVO2026_296 where
+  | keineAusnahme
+  /-- Art. 2 Buchst. a: Gefährliches Produkt i. S. d. VO (EU) 2023/988 (GPSR). -/
+  | gefaehrlichesProduktGPSR_a
+  /-- Art. 2 Buchst. b: Nicht zwecktauglich wegen sonstiger Nichtkonformität mit Unions- oder
+      nationalem Recht (z. B. Zwangsarbeit, ErwG 5); Vernichtung gesetzlich vorgeschrieben oder
+      geeignete/verhältnismäßige Korrekturmaßnahme. -/
+  | sonstigeRechtsNichtkonformitaet_b
+  /-- Art. 2 Buchst. c: Festgestellte Verletzung von Rechten des geistigen Eigentums. -/
+  | verletzungGeistigenEigentums_c
+  /-- Art. 2 Buchst. d: Abgelaufene gültige und durchsetzbare IP-Lizenz oder vertragliche
+      Vertriebsbeschränkung (mit Verhältnismäßigkeitsnachweis). -/
+  | abgelaufeneIpLizenz_d
+  /-- Art. 2 Buchst. e: Ungeeignet zur Vorbereitung zur Wiederverwendung/Wiederaufarbeitung, weil
+      Entfernung/dauerhafte Unzugänglichmachung von Etiketten, Logos oder Produktgestaltungsmerkmalen
+      (i) IP-geschützt oder (ii) unangemessen technisch nicht machbar ist. -/
+  | nichtEntfernbareMerkmale_e
+  /-- Art. 2 Buchst. f: Physische Beschädigung, Verschlechterung oder Kontaminierung einschl.
+      Hygienemängel; Reparatur/Aufarbeitung technisch nicht machbar oder nicht kosteneffizient
+      (Art. 1 Nr. 2). -/
+  | beschaedigungOderHygiene_f
+  /-- Art. 2 Buchst. g: Gestaltungs- oder Herstellungsfehler, bei denen Reparatur technisch nicht
+      machbar ist. -/
+  | gestaltungsOderHerstellungsfehler_g
+  /-- Art. 2 Buchst. h: Erfolgloses 8-Wochen-Spendenangebot (direkt an ≥ 3 sozialwirtschaftliche
+      Einrichtungen in der Union ODER über leicht zugängliche Seite der eigenen Website), subsidiär
+      zu Buchst. a–g. -/
+  | spendenangebotGescheitert_h (lage : SpendenangebotArt2hLage)
+  /-- Art. 2 Buchst. i: Spende von einer sozialwirtschaftlichen Einrichtung in der Union angenommen,
+      aber kein Abnehmer gefunden. -/
+  | sozialwirtschaftKeinAbnehmer_i
+  /-- Art. 2 Buchst. j: Produkt nach Vorbereitung zur Wiederverwendung durch Abfallbehandlungseinrichtung
+      auf dem Markt bereitgestellt, aber kein Abnehmer gefunden. -/
+  | wiederverwendungKeinAbnehmer_j
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung des Vernichtungsverbots nach Art. 25 Abs. 1, 2 und 5 ESPR i. V. m.
+    **DelVO (EU) 2026/296** (Art. 2 Buchst. a–j, Art. 3, Art. 6). -/
 structure VernichtungsLageArt25 where
   stichtag : DatumZahl
   groesse : Unternehmensgroesse
@@ -389,16 +533,24 @@ structure VernichtungsLageArt25 where
       Wirtschaftsteilnehmer zum Zwecke der Umgehung des Verbots geliefert? -/
   zumZweckeDerUmgehungGeliefert : Bool := false
   /-- Art. 25 Abs. 5 UAbs. 2: Erstreckt ein delegierter Rechtsakt das Verbot auf Kleinst- und
-      Kleinunternehmen? -/
+      Kleinunternehmen? (Stand 11. 12. 2026: bislang nicht erlassen.) -/
   delegierteKmuErstreckungArt25Abs5 : Bool := false
-  /-- Art. 25 Abs. 5 UAbs. 1: Greift eine konkret erlassene delegierte Ausnahme (Buchst. a–g)? -/
-  ausnahmeGrund : VernichtungsAusnahmeArt25Abs5 := .keineAusnahme
-  ausnahmeVoraussetzungenErfuellt : Option Bool := some false
+  /-- Art. 25 Abs. 5 UAbs. 1 i. V. m. Art. 2 Buchst. a–j DelVO (EU) 2026/296: Einschlägiger
+      Ausnahmetatbestand (anwendbar seit 19. 7. 2026). -/
+  ausnahmeGrund : VernichtungsAusnahmeDelVO2026_296 := .keineAusnahme
+  /-- Für Buchst. a–g, i, j: Sind die materiellen Voraussetzungen des jeweiligen Ausnahmegrundes
+      erfüllt? Bewusst als ehrlicher Default `none` (→ `.offen`), kein harter `some false`-Default!
+      (Bei `.spendenangebotGescheitert_h` erfolgt die detaillierte Prüfung über `spendenAusnahmeArt2hErfuellt`.) -/
+  ausnahmeVoraussetzungenErfuellt : Option Bool := none
+  /-- Art. 2 Einleitung i. V. m. Art. 3 DelVO (EU) 2026/296: Können die erforderlichen Unterlagen
+      (5 Jahre Aufbewahrung, elektronische Vorlage binnen 30 Tagen) vorgelegt werden?
+      (Bei `.spendenangebotGescheitert_h` über `SpendenangebotArt2hLage.nachweisArt3gVorhanden`.) -/
+  art3DokumentationVorlegbar : Option Bool := none
 deriving DecidableEq, Repr
 
-/-- Art. 25 Abs. 1, 2 und 5: Ist die konkrete Behandlung eines Produkts nach Art. 25 ESPR
-    **verboten** (`.ja` = verboten; `.nein` = nicht durch Art. 25 verboten; `.offen` = Ausnahme
-    tatsächlich ungeklärt)? -/
+/-- Art. 25 Abs. 1, 2 und 5 ESPR i. V. m. Art. 2, 3 und 6 DelVO (EU) 2026/296: Ist die konkrete
+    Behandlung eines Produkts nach Art. 25 ESPR **verboten** (`.ja` = verboten; `.nein` = nicht
+    durch Art. 25 verboten; `.offen` = Ausnahme- oder Dokumentationslage ungeklärt)? -/
 def vernichtungVerbotenArt25 (v : VernichtungsLageArt25) : Ergebnis :=
   if !v.istUnverkauftesVerbraucherprodukt || !inAnhangVII v.kategorie ||
      !istVernichtungArt2Nr34 v.behandlungsweg then
@@ -415,11 +567,12 @@ def vernichtungVerbotenArt25 (v : VernichtungsLageArt25) : Ergebnis :=
     else
       match v.ausnahmeGrund with
       | .keineAusnahme => .ja
+      | .spendenangebotGescheitert_h lage =>
+        ergebnisNicht (spendenAusnahmeArt2hErfuellt lage)
       | _ =>
-        match v.ausnahmeVoraussetzungenErfuellt with
-        | some true => .nein
-        | some false => .ja
-        | none => .offen
+        ergebnisNicht
+          (ergebnisUnd (optionBoolZuErgebnis v.ausnahmeVoraussetzungenErfuellt)
+            (optionBoolZuErgebnis v.art3DokumentationVorlegbar))
 
 /-! ## 2. Pflichten der Wirtschaftsteilnehmer (Art. 27–34, Art. 36, Art. 40, Art. 43–46) -/
 
@@ -526,27 +679,54 @@ inductive FristArt10VsArt32Lesart where
   | deWortlautSamstagAlsWerktag
 deriving DecidableEq, Repr
 
-/-- Zählt ein Samstag bei der 5-Tage-Etikettenfrist des Art. 32 Abs. 1 Buchst. b ESPR als Fristtag? -/
-def samstagZaehltInArt32Abs1b : FristArt10VsArt32Lesart → Bool
-  | .unionsrechtlichVO1182_71 => false
-  | .deWortlautSamstagAlsWerktag => true
+/-- Prüft die Einhaltung der 5-Tage-Frist zur Etikettenbereitstellung nach Art. 32 Abs. 1 Buchst. b
+    ESPR unter Berücksichtigung eines in den Zeitraum fallenden Samstags:
+    * Unter `unionsrechtlichVO1182_71` (wie EN `working days`, FR `jours ouvrables` und Art. 10
+      Abs. 3 Buchst. b „Arbeitstage“) zählen Samstage nicht mit (`arbeitstageOhneSamstag ≤ 5`).
+    * Unter isoliertem deutschem Wortlaut „Werktagen“ zählen Samstage mit
+      (`arbeitstageOhneSamstag + enthalteneSamstage ≤ 5`). -/
+def etikettenFristKonformArt32Abs1b (lesart : FristArt10VsArt32Lesart)
+    (arbeitstageOhneSamstag : Nat) (enthalteneSamstage : Nat) : Bool :=
+  match lesart with
+  | .unionsrechtlichVO1182_71 => arbeitstageOhneSamstag ≤ fristEtikettenBereitstellungTageArt32
+  | .deWortlautSamstagAlsWerktag =>
+    arbeitstageOhneSamstag + enthalteneSamstage ≤ fristEtikettenBereitstellungTageArt32
 
 /-- Auslegungslesart zum **Redaktionsfehler in Art. 31 Abs. 3 Buchst. a und b ESPR** (identisch in
     DE, EN und FR): Händler müssen die „Etiketten gemäß Artikel 32 Absatz 1 Buchstabe b oder c“
     darbieten bzw. in Werbung referenzieren; Art. 32 Abs. 1 Buchst. c betrifft jedoch gar keine
     Etikettenbereitstellung, sondern die Richtigkeit und technische Dokumentation — bereitgestellt
     werden Etiketten nach **Buchstabe a** (gedruckt je Einheit) und **Buchstabe b** (auf
-    Händleranforderung binnen 5 Tagen)! -/
+    Händleranforderung binnen 5 Tagen)!
+    Hinweis: Art. 32 Abs. 1 Buchst. b gewährt dem Händler stets einen Anspruch auf Nachlieferung
+    von Etiketten, was die materielle Auswirkung des Fehlverweises abfedert (`W1`). -/
 inductive Art31Abs3VerweisLesart where
   | strengerWortlautBuchstBOderC
   | teleologischBuchstAOderB
 deriving DecidableEq, Repr
 
-/-- Erfasst der Verweis in Art. 31 Abs. 3 Buchst. a–b das jedem Produkt nach Art. 32 Abs. 1
-    Buchst. a beigefügte gedruckte Etikett? -/
-def art31Abs3ErfasstGedrucktesProduktEtikettArt32Abs1a : Art31Abs3VerweisLesart → Bool
-  | .strengerWortlautBuchstBOderC => false
-  | .teleologischBuchstAOderB => true
+/-- Herkunft des Etiketts nach Art. 32 Abs. 1 Buchst. a–c ESPR. -/
+inductive EtikettenHerkunftArt32Abs1 where
+  /-- Buchst. a: Gedrucktes Etikett je Produkteinheit mitgeliefert. -/
+  | mitgeliefertBuchstA
+  /-- Buchst. b: Gedrucktes oder digitales Etikett auf Händleraufforderung binnen 5 Tagen. -/
+  | aufAufforderungBuchstB
+  /-- Buchst. c: Bloße Richtigkeits- und Dokumentationspflicht (kein Etikettenbereitstellungsweg). -/
+  | richtigkeitUndDokuBuchstC
+deriving DecidableEq, Repr
+
+/-- Erfasst die Darbietungspflicht des Händlers nach Art. 31 Abs. 3 Buchst. a–b ein Etikett der
+    jeweiligen Herkunft (mit optionaler Berücksichtigung der Auffangwirkung des Art. 32 Abs. 1
+    Buchst. b)? -/
+def art31Abs3DarbietungPflicht (lesart : Art31Abs3VerweisLesart)
+    (herkunft : EtikettenHerkunftArt32Abs1) : Bool :=
+  match lesart, herkunft with
+  | .strengerWortlautBuchstBOderC, .mitgeliefertBuchstA => false
+  | .strengerWortlautBuchstBOderC, .aufAufforderungBuchstB => true
+  | .strengerWortlautBuchstBOderC, .richtigkeitUndDokuBuchstC => true
+  | .teleologischBuchstAOderB, .mitgeliefertBuchstA => true
+  | .teleologischBuchstAOderB, .aufAufforderungBuchstB => true
+  | .teleologischBuchstAOderB, .richtigkeitUndDokuBuchstC => false
 
 /-- Art. 34: Wann gelten Importeure oder Vertreiber kraft gesetzlicher Fiktion als Hersteller? -/
 def herstellerfiktionArt34 (unterEigenemNamenOderMarkeInVerkehr : Bool)
@@ -568,13 +748,18 @@ def softwareUpdateKonformArt40Abs5 (verschlechtertUeberAkzeptablesMass : Bool)
 
 /-! ## 3. Online-Marktplätze, Online-Suchmaschinen (Art. 35) & Umweltorientierte Vergabe (Art. 65) -/
 
-/-- Art. 35: Bestehen nach dem operativen Normtext des Art. 35 Abs. 1–3 ESPR eigenständige
-    ESPR-Pflichten für Anbieter von **Online-Suchmaschinen**?
-    Trotz der Überschrift „Pflichten von Anbietern von Online-Marktplätzen und
-    Online-Suchmaschinen“ (in DE, EN und FR) statuieren Abs. 1–3 ausschließlich Pflichten für
-    Anbieter von Online-Marktplätzen (sowie den allgemeinen Verweis auf Art. 11 und 30 DSA;
-    Art. 30 DSA gilt seinerseits nur für Online-Marktplätze, nicht für Suchmaschinen). -/
-def onlineSuchmaschinenEigenstaendigePflichtArt35 : Bool := false
+/-- Pflichtentyp im Rahmen des Art. 35 ESPR (Überschrift: „Pflichten von Anbietern von
+    Online-Marktplätzen und Online-Suchmaschinen“).
+    * Abs. 1 UAbs. 1 erklärt Art. 11 DSA (gilt auch für Online-Suchmaschinen!) und Art. 30 DSA
+      (gilt nur für Online-Marktplätze) für Zwecke der ESPR für anwendbar.
+    * Abs. 1 UAbs. 2 (Kooperation), Abs. 2 (Entfernungsanordnungen nach Art. 9 DSA) und Abs. 3
+      (zentrale Kontaktstelle für Marktüberwachungsbehörden) adressieren im operativen Text
+      ausschließlich Anbieter von Online-Marktplätzen. -/
+inductive Art35PflichtTyp where
+  | kontaktstelleArt11DSA
+  | kybcArt30DSA
+  | kooperationUndMarktueberwachungArt35Abs1Bis3
+deriving DecidableEq, Repr
 
 /-- Art. 35 Abs. 1–3: Grundpflichten eines Anbieters eines Online-Marktplatzes im Rahmen der
     ESPR (Art. 11 & 30 DSA, Kooperation auf Behördenaufforderung, Befolgung von
@@ -592,10 +777,20 @@ def onlineMarktplatzKonformArt35 (m : OnlineMarktplatzLageArt35) : Ergebnis :=
   else ergebnisUnd (optionBoolZuErgebnis m.kooperiertAufAufforderungImKonkretenFall)
     (optionBoolZuErgebnis m.befolgtAnordnungNachArt9Dsa)
 
-/-- Art. 65 Abs. 3 UAbs. 4 (GPP): Liegt die Mindestgewichtung der umweltorientierten
-    Zuschlagskriterien im gesetzlichen Korridor von `15 %` bis `30 %`? -/
-def gppZuschlagskriterienGewichtungKonformArt65 (gewichtungProzent : Nat) : Bool :=
-  gewichtungProzent ≥ 15 && gewichtungProzent ≤ 30
+/-- Art. 65 Abs. 3 UAbs. 4 (GPP): Liegt die in einem **Durchführungsrechtsakt der Kommission**
+    festzulegende *Mindestgewichtung* umweltorientierter Zuschlagskriterien im gesetzlichen
+    Korridor von `15 %` bis `30 %`?
+    (Hinweis: Dieser Korridor begrenzt die im Durchführungsrechtsakt vorzuschreibende
+    Mindestgewichtung, nicht die Befugnis einer Vergabestelle, eine höhere Gewichtung — z. B.
+    `40 %` — anzuwenden!) -/
+def gppMindestgewichtungImDurchfuehrungsaktKonformArt65 (mindestGewichtungProzent : Nat) : Bool :=
+  mindestGewichtungProzent ≥ 15 && mindestGewichtungProzent ≤ 30
+
+/-- Art. 65 Abs. 3 UAbs. 4 (GPP): Erfüllt die von einer **Vergabestelle** gewählte konkrete
+    Gewichtung die im Durchführungsrechtsakt festgelegte Mindestgewichtung (z. B. `40 % ≥ 30 %`)? -/
+def gppVergabestelleGewichtungKonformArt65 (festgelegteMindestgewichtungProzent : Nat)
+    (vergabeGewichtungProzent : Nat) : Bool :=
+  vergabeGewichtungProzent ≥ festgelegteMindestgewichtungProzent
 
 /-- Art. 65 Abs. 3 UAbs. 5 (GPP, i. d. F. C2 `32024R1781R(02)`): Erfüllt eine
     Beschaffungs-Zielvorgabe den gesetzlichen Mindestanteil von `50 %`? -/
@@ -690,13 +885,65 @@ theorem hersteller_fristen_cliffs :
     behoerdenVorlageFristKonform 16 = false := by
   decide
 
-/-- Art. 31 Abs. 3 Buchst. a–b & Art. 32 Abs. 1 Buchst. b: Nachweis der Verweisdivergenz
-    (Buchst. b/c vs. a/b) sowie der Werktag- vs. Arbeitstag-Divergenz. -/
+/-- Art. 25 Abs. 5 ESPR i. V. m. Art. 2 Buchst. a–j & Art. 3 DelVO (EU) 2026/296:
+    1. Ohne Angabe der Ausnahmevoraussetzungen bzw. Art.-3-Dokumentation bleibt die Rechtslage
+       ehrlich `.offen` (kein harter Default `some false`).
+    2. **Gegenbeispiel zu Art. 2 Buchst. h DelVO (EU) 2026/296 (8-Wochen-Website-Spendenangebot):**
+       Selbst für vollständig unbeschädigte, mangelfreie Anhang-VII-Bekleidung eines
+       Großunternehmens (`keinerDerUmstaendeABisG = true`) hebt ein achtwöchiges Angebot auf einer
+       leicht zugänglichen Seite der **eigenen Website** — **ohne direkte Ansprache auch nur einer
+       einzigen sozialwirtschaftlichen Einrichtung** — bei Nichtannahme und vorhandenem
+       Art.-3-Buchst.-g-Nachweis das Vernichtungsverbot des Art. 25 Abs. 1 vollständig auf
+       (`.nein`).
+    3. Beidseitige Schwellen-Cliffs: `7` Wochen (verboten `.ja`) vs. `8` Wochen (erlaubt `.nein`);
+       Direktangebot an `2` vs. `3` sozialwirtschaftliche Einrichtungen; Annahme des Angebots
+       sperrt die Vernichtung (`.ja`); fehlender Art.-3-g-Nachweis ergibt `.offen` bzw. `.ja`. -/
+theorem delVO2026_296_art2_h_website_umgehungs_gegenbeispiel :
+    let basis : VernichtungsLageArt25 :=
+      { stichtag := 20260719
+        groesse := .gross
+        kategorie := .kleidungGewirke61
+        behandlungsweg := .beseitigung
+        istUnverkauftesVerbraucherprodukt := true }
+    let website8Wochen : SpendenangebotArt2hLage :=
+      { keinerDerUmstaendeABisG := true
+        kanal := .leichtZugaenglicheWebsiteSeite (some true)
+        dauerWochen := 8
+        angebotAngenommen := false
+        nachweisArt3gVorhanden := some true }
+    let website7Wochen : SpendenangebotArt2hLage :=
+      { website8Wochen with dauerWochen := 7 }
+    let websiteAngenommen : SpendenangebotArt2hLage :=
+      { website8Wochen with angebotAngenommen := true }
+    let direkt2Einrichtungen : SpendenangebotArt2hLage :=
+      { website8Wochen with kanal := .direktAnSozialwirtschaft 2 }
+    let direkt3Einrichtungen : SpendenangebotArt2hLage :=
+      { website8Wochen with kanal := .direktAnSozialwirtschaft 3 }
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .beschaedigungOderHygiene_f } = .offen ∧
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .spendenangebotGescheitert_h website8Wochen } = .nein ∧
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .spendenangebotGescheitert_h website7Wochen } = .ja ∧
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .spendenangebotGescheitert_h websiteAngenommen } = .ja ∧
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .spendenangebotGescheitert_h direkt2Einrichtungen } = .ja ∧
+    vernichtungVerbotenArt25 { basis with ausnahmeGrund := .spendenangebotGescheitert_h direkt3Einrichtungen } = .nein ∧
+    vernichtungVerbotenArt25
+      { basis with ausnahmeGrund := .spendenangebotGescheitert_h { website8Wochen with nachweisArt3gVorhanden := none } } = .offen := by
+  decide
+
+/-- Art. 31 Abs. 3 Buchst. a–b & Art. 32 Abs. 1 Buchst. b:
+    1. Ein nach Art. 32 Abs. 1 Buchst. a mitgeliefertes gedrucktes Produktetikett fällt nach dem
+       strengen Wortlaut von Art. 31 Abs. 3 („Buchstabe b oder c“) heraus (`false`), während
+       die teleologische Lesart es erfasst (`true`) und umgekehrt Buchst. c (technische Doku)
+       ausscheidet.
+    2. Bei `5` Arbeitstagen plus `1` enthaltenem Samstag genügt die Bereitstellung der
+       unionsrechtlichen Frist nach VO 1182/71 (`true`), überschreitet aber den isolierten
+       deutschen Wortlaut „fünf Werktagen“ (`false`). -/
 theorem etiketten_verweis_und_frist_divergenzen :
-    art31Abs3ErfasstGedrucktesProduktEtikettArt32Abs1a .strengerWortlautBuchstBOderC ≠
-      art31Abs3ErfasstGedrucktesProduktEtikettArt32Abs1a .teleologischBuchstAOderB ∧
-    samstagZaehltInArt32Abs1b .unionsrechtlichVO1182_71 ≠
-      samstagZaehltInArt32Abs1b .deWortlautSamstagAlsWerktag := by
+    art31Abs3DarbietungPflicht .strengerWortlautBuchstBOderC .mitgeliefertBuchstA = false ∧
+    art31Abs3DarbietungPflicht .teleologischBuchstAOderB .mitgeliefertBuchstA = true ∧
+    art31Abs3DarbietungPflicht .strengerWortlautBuchstBOderC .richtigkeitUndDokuBuchstC = true ∧
+    art31Abs3DarbietungPflicht .teleologischBuchstAOderB .richtigkeitUndDokuBuchstC = false ∧
+    etikettenFristKonformArt32Abs1b .unionsrechtlichVO1182_71 5 1 = true ∧
+    etikettenFristKonformArt32Abs1b .deWortlautSamstagAlsWerktag 5 1 = false := by
   decide
 
 /-- Art. 40 Abs. 5 UAbs. 2: Auch eine ausdrückliche Kundenzustimmung rechtfertigt niemals ein
@@ -707,13 +954,16 @@ theorem art40_5_kundenzustimmung_heilt_nicht_unterschreitung :
     softwareUpdateKonformArt40Abs5 true false false false = false := by
   decide
 
-/-- Art. 65 Abs. 3 (GPP): Beidseitige Schwellen-Cliffs für den Gewichtungskorridor (`15 %–30 %`)
-    und die Beschaffungs-Zielvorgabe (`≥ 50 %`). -/
+/-- Art. 65 Abs. 3 (GPP): Beidseitige Schwellen-Cliffs für den Mindestgewichtungskorridor im
+    Kommissions-Durchführungsrechtsakt (`15 %–30 %`), zulässige höhere Gewichtung durch die
+    Vergabestelle (`40 % ≥ 30 %`) und die Beschaffungs-Zielvorgabe (`≥ 50 %`). -/
 theorem gpp_schwellen_cliffs :
-    gppZuschlagskriterienGewichtungKonformArt65 14 = false ∧
-    gppZuschlagskriterienGewichtungKonformArt65 15 = true ∧
-    gppZuschlagskriterienGewichtungKonformArt65 30 = true ∧
-    gppZuschlagskriterienGewichtungKonformArt65 31 = false ∧
+    gppMindestgewichtungImDurchfuehrungsaktKonformArt65 14 = false ∧
+    gppMindestgewichtungImDurchfuehrungsaktKonformArt65 15 = true ∧
+    gppMindestgewichtungImDurchfuehrungsaktKonformArt65 30 = true ∧
+    gppMindestgewichtungImDurchfuehrungsaktKonformArt65 31 = false ∧
+    gppVergabestelleGewichtungKonformArt65 30 40 = true ∧
+    gppVergabestelleGewichtungKonformArt65 30 29 = false ∧
     gppZielvorgabeAnteilKonformArt65 49 = false ∧
     gppZielvorgabeAnteilKonformArt65 50 = true := by
   decide

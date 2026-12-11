@@ -10,6 +10,7 @@ import EuLawLean.GPSR.AkteureUndMarktplaetze
 import EuLawLean.Warenkauf.GeltungUndVertragsmaessigkeit
 import EuLawLean.Warenkauf.AbhilfenUndGarantien
 import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
+import EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich
 import EuLawLean.CPC.GeltungUndBefugnisse
 import EuLawLean.CPC.AnhangUndDurchsetzungsbruecken
 
@@ -137,10 +138,20 @@ def art66_3_kosten : Zitat := zitat "02024R1781-20240628" "Art. 66 Abs. 3"
 def art67_3_bericht : Zitat := zitat "02024R1781-20240628" "Art. 67 Abs. 3"
   "Der erste dieser Berichte ist bis zum 19. Juli 2028 zu veröffentlichen."
 
+def art69_5_der_risikos : Zitat := zitat "02024R1781-20240628" "Art. 69 Abs. 5"
+  "insbesondere die zur Identifizierung des nichtkonformen Produkts erforderlichen Daten, die \
+  Herkunft des Produkts, die Art der behaupteten Nichtkonformität und der Risikos, die Art und \
+  Dauer der ergriffenen nationalen Maßnahmen sowie die von dem betreffenden Wirtschaftsteilnehmer \
+  vorgebrachten Argumente."
+
 def art69_7_einwand : Zitat := zitat "02024R1781-20240628" "Art. 69 Abs. 7"
   "Erhebt weder ein Mitgliedstaat noch die Kommission innerhalb von drei Monaten nach Erhalt der \
   in Absatz 4 genannten Informationen Einwand gegen eine vorläufige Maßnahme eines Mitgliedstaats, \
   so gilt diese Maßnahme als gerechtfertigt."
+
+def art69_7_s2_abweichende_frist : Zitat := zitat "02024R1781-20240628" "Art. 69 Abs. 7"
+  "Diese vorläufige Maßnahme kann einen anderen Zeitraum als drei Monate vorsehen, um den \
+  Besonderheiten der betreffenden Produkte oder Anforderungen Rechnung zu tragen."
 
 def art71_1_formal : Zitat := zitat "02024R1781-20240628" "Art. 71 Abs. 1"
   "Ein Mitgliedstaat fordert den betreffenden Wirtschaftsteilnehmer dazu auf, die jeweilige \
@@ -175,6 +186,9 @@ def art77_verbandsklagen_de : Zitat := zitat "02024R1781-20240628" "Art. 77"
 
 def art79_1_aufhebung : Zitat := zitat "02024R1781-20240628" "Art. 79 Abs. 1"
   "Die Richtlinie 2009/125/EG wird mit Wirkung vom 18. Juli 2024 aufgehoben, davon ausgenommen sind"
+
+def art79_1_b_fortgeltung : Zitat := zitat "02024R1781-20240628" "Art. 79 Abs. 1 Buchst. b"
+  "bis diese Maßnahmen aufgehoben oder für überholt erklärt werden."
 
 def art79_2_sofortgeltung : Zitat := zitat "02024R1781-20240628" "Art. 79 Abs. 2"
   "Die Artikel 3 und 40 sowie die Artikel 66 bis 71 der vorliegenden Verordnung gelten für \
@@ -234,18 +248,23 @@ def notifizierteStelleTaetigkeitsbefugtArt56 (mitAkkreditierung : Bool)
   else if mitAkkreditierung then verstricheneTage ≥ notifizierungEinwandMitAkkreditierungTage
   else verstricheneMonate ≥ notifizierungEinwandOhneAkkreditierungMonate
 
-/-- Art. 2 Nr. 57 vs. Art. 71 Abs. 1: Einordnung einer Nichtkonformität als materielles
-    Risiko-Schutzklauselverfahren (Art. 69) oder bloße formale Nichtkonformität (Art. 71).
-    Nach Art. 2 Nr. 57 sind Verstöße gegen Art. 71 Abs. 1 ausdrücklich **kein** „Produkt, mit dem
-    ein Risiko verbunden ist“. -/
+/-- Art. 2 Nr. 57, Art. 3 Abs. 1, Art. 69 und Art. 71 Abs. 1: Einordnung einer Nichtkonformität
+    im Marktüberwachungsregime.
+    * Nach Art. 2 Nr. 57 sind Verstöße gegen Art. 71 Abs. 1 ausdrücklich **kein** „Produkt, mit dem
+      ein Risiko verbunden ist“.
+    * Eine materielle Ökodesign-Nichtkonformität (Verstoß gegen Art. 3 Abs. 1) bleibt auch dann ein
+      Rechtsverstoß, wenn im konkreten Fall kein Risiko i. S. d. Art. 2 Nr. 57 / Art. 69 vorliegt
+      (`.materielleNichtkonformitaetOhneArt69Risiko` — allgemeine Marktüberwachungsbefugnisse nach
+      Art. 16 VO (EU) 2019/1020 und Sanktionen nach Art. 74 ESPR; niemals `.keinVerstoss`!). -/
 inductive NichtkonformitaetsVerfahren where
   | keinVerstoss
   | formaleNichtkonformitaetArt71
+  | materielleNichtkonformitaetOhneArt69Risiko
   | schutzklauselRisikoArt69
   | offen
 deriving DecidableEq, Repr
 
-/-- Art. 2 Nr. 57, Art. 69 Abs. 1, Art. 71 Abs. 1: Bestimmt das einschlägige
+/-- Art. 2 Nr. 57, Art. 3 Abs. 1, Art. 69 Abs. 1 und Art. 71 Abs. 1: Bestimmt das einschlägige
     Marktüberwachungsverfahren. -/
 def bestimmeVerfahrenArt69Vs71 (formalerMangelArt71Abs1 : Bool)
     (materielleOekodesignNichtkonformitaet : Option Bool)
@@ -253,21 +272,28 @@ def bestimmeVerfahrenArt69Vs71 (formalerMangelArt71Abs1 : Bool)
     NichtkonformitaetsVerfahren :=
   match materielleOekodesignNichtkonformitaet, beeintraechtigungUmweltOderOeffentlichesInteresse with
   | some true, some true => .schutzklauselRisikoArt69
+  | some true, some false => .materielleNichtkonformitaetOhneArt69Risiko
   | some true, none => .offen
-  | none, _ => if formalerMangelArt71Abs1 then .formaleNichtkonformitaetArt71 else .offen
-  | _, _ => if formalerMangelArt71Abs1 then .formaleNichtkonformitaetArt71 else .keinVerstoss
+  | some false, _ =>
+    if formalerMangelArt71Abs1 then .formaleNichtkonformitaetArt71 else .keinVerstoss
+  | none, _ =>
+    if formalerMangelArt71Abs1 then .formaleNichtkonformitaetArt71 else .offen
 
-/-- Art. 69 Abs. 7 & Art. 70 Abs. 1: Gilt eine vorläufige nationale Marktüberwachungsmaßnahme
-    als gerechtfertigt?
-    * Kein Einwand innerhalb der 3-Monats-Regelfrist (`verstricheneMonate ≥ 3`, keine abweichende
-      Frist) → `.ja` (Fiktion des Art. 69 Abs. 7).
+/-- Art. 69 Abs. 7 Satz 1–2 & Art. 70 Abs. 1: Gilt eine vorläufige nationale
+    Marktüberwachungsmaßnahme als gerechtfertigt?
+    * Kein Einwand innerhalb der maßgeblichen Einwandsfrist (Regelfrist `3` Monate nach Satz 1,
+      oder `abweichendeFristMonate` sofern die vorläufige Maßnahme nach **Art. 69 Abs. 7 Satz 2**
+      einen anderen Zeitraum vorsieht) → `.ja`.
     * Einwand erhoben → Übergang ins Unions-Schutzklauselverfahren nach Art. 70 (`.offen` bis zum
       Durchführungsrechtsakt der Kommission). -/
 def nationaleMassnahmeGerechtfertigtArt69 (verstricheneMonate : Nat) (einwandErhoben : Bool)
-    (kommissionsBeschlussGerechtfertigt : Option Bool := none) : Ergebnis :=
+    (kommissionsBeschlussGerechtfertigt : Option Bool := none)
+    (abweichendeFristMonate : Option Nat := none) : Ergebnis :=
   if einwandErhoben then optionBoolZuErgebnis kommissionsBeschlussGerechtfertigt
-  else if verstricheneMonate ≥ schutzklauselEinwandsfristMonateArt69 then .ja
-  else .offen
+  else
+    let frist := abweichendeFristMonate.getD schutzklauselEinwandsfristMonateArt69
+    if verstricheneMonate ≥ frist then .ja
+    else .offen
 
 /-! ## 2. Sanktionen (Art. 74), Verbraucherschadensersatz (Art. 76) & Übergangsrecht (Art. 79–80) -/
 
@@ -280,19 +306,27 @@ def sanktionsRegimeKonformArt74 (geldbussenVorgesehen : Bool)
   if !geldbussenVorgesehen || !befristeterVergabeausschlussVorgesehen then .nein
   else optionBoolZuErgebnis wirksamVerhaeltnismaessigAbschreckend
 
-/-- Auslegungslesart zur **Kaskaden-Spannung in Art. 76 Buchst. c ESPR vs. ErwG 117** (identisch
-    in DE, EN und FR):
-    * **Art. 76 Buchst. c Wortlaut:** „sofern der Importeur nicht in der Union niedergelassen ist
-      **oder** der Hersteller keinen Bevollmächtigten hat, der Fulfilment-Dienstleister.“
-      Beachte zudem das definitorische Paradoxon zu Art. 2 Nr. 44 (jeder „Importeur“ ist per
-      Definition in der Union ansässig; gemeint ist das Fehlen eines EU-Importeurs). Bei wörtlichem
-      disjunktivem „oder“ haftet der Fulfilment-Dienstleister schon dann, wenn der Drittlandshersteller
-      zwar einen EU-Importeur, aber keinen Bevollmächtigten hat!
-    * **ErwG 117 (`32024R1781`):** „oder, falls **keiner dieser Wirtschaftsteilnehmer** in der Union
-      niedergelassen ist, vom Fulfilment-Dienstleister“ (streng subsidiäre Auffanghaftung nur wenn
-      weder Hersteller noch Importeur noch Bevollmächtigter in der Union existieren). -/
+/-- Auslegungslesart zur **Kaskaden-Spannung in Art. 76 Buchst. c ESPR vs. ErwG 117 & Art. 2
+    Nr. 44** (identisch in DE, EN und FR):
+    * **Isolierter Wortlaut (`isolierterWortlautDisjunktiv`):** Art. 76 Buchst. c formuliert ohne
+      ausdrückliche Bedingung `!herstellerInUnion`: „sofern der Importeur nicht in der Union
+      niedergelassen ist **oder** der Hersteller keinen Bevollmächtigten hat, der
+      Fulfilment-Dienstleister.“ Bei strikt isolierter Lesart haftet der Fulfilment-Dienstleister
+      sogar bei einem in der Union niedergelassenen Hersteller ohne Bevollmächtigten!
+    * **Gestufte disjunktive Kaskadenlesart (`kaskadeDisjunktivOhneEuHersteller`):** Liest Buchst. c
+      im Stufenanschluss an Buchst. b (Drittlandshersteller `!herstellerInUnion`), behält aber das
+      disjunktive „oder“ bei — sodass der Fulfilment-Dienstleister bereits dann haftet, wenn ein
+      EU-Importeur vorhanden ist, der Drittlandshersteller aber keinen Bevollmächtigten hat.
+    * **Teleologisch-systematische Lesart (`erwg117Subsidiaer`):** Liest Art. 76 Buchst. c im
+      Lichte von ErwG 117 („falls **keiner dieser Wirtschaftsteilnehmer** in der Union
+      niedergelassen ist“) und Art. 2 Nr. 44 (jeder Importeur ist definitionsgemäß in der Union
+      ansässig). Hinweis zur Rechtsprechung: Nach **EuGH Rs. C-162/97 (*Nilsson*), Rn. 54** können
+      Erwägungsgründe allein nicht herangezogen werden, um vom eindeutigen Wortlaut des
+      Verfügungsteils abzuweichen; hier eröffnet jedoch gerade der interne Widerspruch zu Art. 2
+      Nr. 44 (definitorisches Importeur-Paradoxon) die systematisch-teleologische Auslegung. -/
 inductive HaftungsKaskadeArt76Lesart where
-  | wortlautDisjunktiv
+  | isolierterWortlautDisjunktiv
+  | kaskadeDisjunktivOhneEuHersteller
   | erwg117Subsidiaer
 deriving DecidableEq, Repr
 
@@ -310,14 +344,17 @@ structure HaftungsLageArt76 where
 deriving DecidableEq, Repr
 
 /-- Art. 76 Buchst. c: Greift die Schadensersatzhaftung des **Fulfilment-Dienstleisters** je nach
-    Auslegungslesart (`wortlautDisjunktiv` vs. `erwg117Subsidiaer`)? -/
+    Auslegungslesart (`isolierterWortlautDisjunktiv`, `kaskadeDisjunktivOhneEuHersteller` vs.
+    `erwg117Subsidiaer`)? -/
 def fulfilmentHaftetNachArt76 (lesart : HaftungsKaskadeArt76Lesart)
     (h : HaftungsLageArt76) : Ergebnis :=
   if !h.nichtkonformMitArt4DelegiertemAkt || !h.euFulfilmentDienstleisterVorhanden then .nein
   else
     let kaskadeAusgeloest : Bool :=
       match lesart with
-      | .wortlautDisjunktiv =>
+      | .isolierterWortlautDisjunktiv =>
+        !h.euImporteurVorhanden || !h.euBevollmaechtigterVorhanden
+      | .kaskadeDisjunktivOhneEuHersteller =>
         !h.herstellerInUnion && (!h.euImporteurVorhanden || !h.euBevollmaechtigterVorhanden)
       | .erwg117Subsidiaer =>
         !h.herstellerInUnion && !h.euImporteurVorhanden && !h.euBevollmaechtigterVorhanden
@@ -326,10 +363,12 @@ def fulfilmentHaftetNachArt76 (lesart : HaftungsKaskadeArt76Lesart)
 
 /-- Art. 76: Besteht überhaupt mindestens ein **in der Union niedergelassener** Haftungsadressat
     nach Art. 76 ESPR?
-    Beweist die Direktversand-Schutzlücke: Liefert ein Drittlandshersteller direkt (ohne
-    EU-Importeur, ohne Bevollmächtigten und ohne EU-Fulfilment-Dienstleister, z. B. per Direktpost
-    über einen Online-Marktplatz), existiert **kein** in der Union niedergelassener
-    Haftungsschuldner nach Art. 76 (Vertreiber, Händler und Online-Marktplätze fehlen in Art. 76!). -/
+    Hinweis: Nach Art. 76 Buchst. a bleibt der außerhalb der Union ansässige Hersteller materiell
+    weiterhin haftbar (es handelt sich um eine *Durchsetzungslücke* ohne EU-Haftungsschuldner,
+    nicht um einen Haftungsausschluss des Drittlandsherstellers). Öffentlich-rechtlich untersagen
+    Art. 4 Abs. 1 und 5 VO (EU) 2019/1020 (i. V. m. Art. 79 Abs. 3 ESPR) sowie Art. 16 GPSR zudem
+    das Inverkehrbringen ohne in der Union ansässige verantwortliche Person, sodass die
+    Direktversand-Lücke rechtswidrigen Direktversand ohne EU-Anknüpfungspunkt betrifft. -/
 def euHaftungsadressatVorhandenArt76 (h : HaftungsLageArt76) : Ergebnis :=
   if !h.nichtkonformMitArt4DelegiertemAkt then .nein
   else if h.herstellerInUnion || h.euImporteurVorhanden ||
@@ -337,33 +376,45 @@ def euHaftungsadressatVorhandenArt76 (h : HaftungsLageArt76) : Ergebnis :=
     optionBoolZuErgebnis h.verbraucherSchadenEntstanden
   else .nein
 
-/-- Art. 79 Abs. 1–2: Anwendbares Rechtsregime für Produkte, die zuvor unter die aufgehobene
-    Ökodesign-Richtlinie 2009/125/EG fielen. -/
-inductive UebergangsKategorieArt79 where
+/-- Art. 79 Abs. 1 Buchst. a: Befristete Fortgeltung der **Kommissions-Erlassbefugnis** nach den
+    Ermächtigungsnormen der RL 2009/125/EG (Art. 1, 2, 8 Abs. 2, 11, 14, 15, 18, 19, Anhänge I, II,
+    IV, V, VII anstelle von Art. 1, 2, 4–13, 19, 20 ESPR).
+    Strikte Trennung zu Buchst. b: Buchst. a regelt ausschließlich, bis wann die Kommission noch
+    Maßnahmen unter RL 2009/125/EG erlassen oder ändern darf — **nicht** das für ein bereits
+    reguliertes Produkt geltende Produktregime! -/
+inductive AltErlassBefugnisKategorieArt79a where
   /-- Art. 79 Abs. 1 Buchst. a Ziff. i: Eine der 19 namentlich genannten Übergangs-Produktgruppen
-      (z. B. PV-Module, Heizgeräte, Staubsauger, Computer, Server) — Fortgeltung bis `31. 12. 2026`. -/
+      (u. a. PV-Module, Heizgeräte, Staubsauger, Computer, Server) — Erlassbefugnis bis
+      einschließlich **31. Dezember 2026**. -/
   | neunzehnProduktgruppenBis2026
-  /-- Art. 79 Abs. 1 Buchst. a Ziff. ii: Technische Änderung bestehender 2009/125/EG-Maßnahmen —
-      Fortgeltung bis `31. 12. 2030`. -/
+  /-- Art. 79 Abs. 1 Buchst. a Ziff. ii: Technische Änderungen bestehender Durchführungsmaßnahmen
+      nach Art. 15 RL 2009/125/EG — Änderungsbefugnis bis einschließlich **31. Dezember 2030**. -/
   | technischeAenderungAltMassnahmeBis2030
-  /-- Art. 79 Abs. 1 Buchst. b: Bestehende Art.-15-Durchführungsmaßnahme bis zu ihrer Aufhebung
-      oder Überholung. -/
-  | bestehendeDurchfuehrungsmassnahme (aufgehobenOderUeberholt : Bool)
-  /-- Sonstiges Produkt ohne Übergangsprivileg nach Art. 79 Abs. 1. -/
+  /-- Sonstige Produktgruppe ohne Übergangs-Erlassbefugnis nach Art. 79 Abs. 1 Buchst. a. -/
   | sonstigesProdukt
 deriving DecidableEq, Repr
 
-/-- Art. 79 Abs. 1: Gilt für das Produkt zum `stichtag` (noch) das Übergangsregime der
-    RL 2009/125/EG? -/
-def altRegime2009_125GiltNochArt79 (stichtag : DatumZahl)
-    (kat : UebergangsKategorieArt79) : Bool :=
+/-- Art. 79 Abs. 1 Buchst. a: Darf die Kommission zum `stichtag` noch Durchführungsmaßnahmen nach
+    Art. 15 RL 2009/125/EG erlassen (Ziff. i) bzw. technisch ändern (Ziff. ii)? -/
+def kommissionAltErlassBefugnisArt79Abs1a (stichtag : DatumZahl)
+    (kat : AltErlassBefugnisKategorieArt79a) : Bool :=
   if stichtag < stichtagInkrafttreten then true
   else
     match kat with
     | .neunzehnProduktgruppenBis2026 => stichtag ≤ stichtagUebergang2009_125_Produktgruppen
     | .technischeAenderungAltMassnahmeBis2030 => stichtag ≤ stichtagUebergang2009_125_TechAenderungen
-    | .bestehendeDurchfuehrungsmassnahme aufgehoben => !aufgehoben
     | .sonstigesProdukt => false
+
+/-- Art. 79 Abs. 1 Buchst. b & UAbs. 2: Gilt für ein Produkt, das von einer bestehenden (oder
+    nach Buchst. a erlassenen) Durchführungsmaßnahme nach Art. 15 RL 2009/125/EG reguliert wird,
+    das Produktregime der RL 2009/125/EG (Art. 1 Abs. 3, 2, 3 Abs. 1, 4, 5, 8, 9 Abs. 3, 10, 14,
+    20, Anhänge IV–VI) fort?
+    Unabhängig vom Ablauf der Erlassfristen des Buchst. a (`31. 12. 2026` / `31. 12. 2030`) gilt
+    das Produktregime nach Buchst. b fort, **bis die jeweilige Durchführungsmaßnahme aufgehoben
+    oder für überholt erklärt wird**! -/
+def altProduktRegimeGiltArt79Abs1b (durchfuehrungsmassnahmeNachArt15Besteht : Bool)
+    (aufgehobenOderFuerUeberholtErklaert : Bool) : Bool :=
+  durchfuehrungsmassnahmeNachArt15Besteht && !aufgehobenOderFuerUeberholtErklaert
 
 /-- Art. 79 Abs. 2: Gelten Art. 3 (freier Warenverkehr), Art. 40 (Umgehungsverbot) und
     Art. 66–71 (Marktüberwachung und Schutzklausel) der ESPR ab Inkrafttreten sofort auch für
@@ -391,15 +442,24 @@ deriving DecidableEq, Repr
 /-- **Brücke 1 (ESPR × PPWR):** Prüft ein verpacktes Produkt (physische Ware) gleichzeitig unter
     Art. 1 Abs. 2 ESPR (Verpackungen sind *nicht* aus dem ESPR-Anwendungsbereich ausgenommen;
     ErwG 25 ESPR & ErwG 9 PPWR) sowie unter der sektorspezifischen lex specialis PPWR
-    (`PPWR.recyclingfaehigZulaessig` nach Art. 6 PPWR und `PPWR.leerraumZulaessig` nach Art. 24 PPWR). -/
+    (`PPWR.recyclingfaehigZulaessig` nach Art. 6 PPWR und `PPWR.leerraumZulaessig` nach Art. 24 PPWR).
+    * **Wichtig (Art. 6 Abs. 3 & Art. 24 Abs. 1 PPWR):** Die PPWR-Geltungsstichtage hängen vom
+      Inkrafttreten noch nicht erlassener delegierter bzw. Durchführungsrechtsakte ab (späterer
+      Zeitpunkt von `1. 1. 2030` bzw. `1. 1. 2035` oder 24/36 Monate nach Inkrafttreten).
+      Entsprechend werden `beginnStufen`, `beginnRaS` und `beginnArt24Abs1` ausdrücklich als
+      `Option DatumZahl` (Standardwert `none` → `.offen`) übergeben und niemals hart verdrahtet! -/
 def pruefeEsprPpwrBruecke (stichtag : DatumZahl) (dfrProzent : Nat)
-    (packung : PPWR.VersandPackung) (esprKonform : Option Bool) : EsprPpwrErgebnis :=
+    (packung : PPWR.VersandPackung) (esprKonform : Option Bool)
+    (beginnStufen : Option DatumZahl := none)
+    (beginnRaS : Option DatumZahl := none)
+    (beginnArt24Abs1 : Option DatumZahl := none)
+    (rasErfuelltAb2035 : Option Bool := none) : EsprPpwrErgebnis :=
   let esprGilt := esprAnwendbarArt1
     { stichtag := stichtag, kategorie := .physischeWare,
       inVerkehrGebrachtOderInBetriebGenommen := true }
   let recOk := PPWR.recyclingfaehigZulaessig stichtag dfrProzent .keine none
-    (some 20300101) (some 20350101) (some true)
-  let leerOk := PPWR.leerraumZulaessig stichtag (some 20300101) packung
+    beginnStufen beginnRaS rasErfuelltAb2035
+  let leerOk := PPWR.leerraumZulaessig stichtag beginnArt24Abs1 packung
   let gesamt := ergebnisUnd (ergebnisUnd (optionBoolZuErgebnis esprKonform) recOk) leerOk
   { esprAnwendbar := esprGilt
     ppwrRecyclingZulaessig := recOk
@@ -417,7 +477,13 @@ def pruefeEsprPpwrBruecke (stichtag : DatumZahl) (dfrProzent : Nat)
        ESPR-Schadensersatz nach Art. 76.
     2. **Kaskaden-Asymmetrie bei Drittlandsherstellern:** R2R Art. 5 Abs. 3 greift subsidiär auf
        den **Vertreiber** durch (ohne Fulfilment-Dienstleister); ESPR Art. 76 greift subsidiär auf
-       den **Fulfilment-Dienstleister** durch (ohne Vertreiber)! -/
+       den **Fulfilment-Dienstleister** durch (ohne Vertreiber)!
+    * **Offengelegte R2R-Parameter:** Verbrauchereigenschaft (`istVerbraucher`, Standard `true`),
+      Lage außerhalb der Verkäuferhaftung nach Art. 10 RL 2019/771 (`ausserhalbVerkaeuferhaftung`,
+      Standard `some true`), sachlicher Umfang Anhang II (`imUmfangAnhangII`, Standard `true`),
+      Unmöglichkeit (`reparaturUnmoeglich`, Standard `false`) sowie legitime Faktoren für
+      Ersatzteil- oder Reparaturbehinderungen nach Art. 5 Abs. 6 R2R (`ersatzteilLegitimeFaktoren`,
+      Standard `none` → `.offen`) sind sämtlich ausdrücklich parametrisiert. -/
 structure EsprR2RBrueckeErgebnis where
   r2rReparaturAnspruch : Ergebnis
   r2rAkteur : RechtAufReparatur.VerpflichteterAkteur
@@ -428,9 +494,14 @@ deriving DecidableEq, Repr
 def pruefeEsprR2RBruecke (stichtag : DatumZahl) (r2rUmgesetzt : Option Bool)
     (ware : RechtAufReparatur.AnhangIIWare) (herstellerInUnion : Bool)
     (hatBevollmaechtigten : Bool) (hatImporteur : Bool) (hatFulfilment : Bool)
-    (esprArt4Nichtkonform : Bool) (verbraucherSchaden : Option Bool) : EsprR2RBrueckeErgebnis :=
-  let r2rAnspruch := RechtAufReparatur.reparaturAnspruchArt5 stichtag r2rUmgesetzt true
-    (some true) ware true false
+    (esprArt4Nichtkonform : Bool) (verbraucherSchaden : Option Bool)
+    (istVerbraucher : Bool := true)
+    (ausserhalbVerkaeuferhaftung : Option Bool := some true)
+    (imUmfangAnhangII : Bool := true)
+    (reparaturUnmoeglich : Bool := false)
+    (ersatzteilLegitimeFaktoren : Option Bool := none) : EsprR2RBrueckeErgebnis :=
+  let r2rAnspruch := RechtAufReparatur.reparaturAnspruchArt5 stichtag r2rUmgesetzt istVerbraucher
+    ausserhalbVerkaeuferhaftung ware imUmfangAnhangII reparaturUnmoeglich
   let r2rAkt := RechtAufReparatur.verpflichteterAkteur herstellerInUnion hatBevollmaechtigten
     hatImporteur
   let esprHaft := euHaftungsadressatVorhandenArt76
@@ -440,7 +511,7 @@ def pruefeEsprR2RBruecke (stichtag : DatumZahl) (r2rUmgesetzt : Option Bool)
       euImporteurVorhanden := hatImporteur
       euBevollmaechtigterVorhanden := hatBevollmaechtigten
       euFulfilmentDienstleisterVorhanden := hatFulfilment }
-  let ersatzteilOk := RechtAufReparatur.ersatzteilBehinderungZulaessig (some true)
+  let ersatzteilOk := RechtAufReparatur.ersatzteilBehinderungZulaessig ersatzteilLegitimeFaktoren
   { r2rReparaturAnspruch := r2rAnspruch
     r2rAkteur := r2rAkt
     esprArt76EuHaftung := esprHaft
@@ -461,15 +532,30 @@ inductive LesartArt35EsprKMU where
   | akzessorischZurDsaArt29Ausnahme
 deriving DecidableEq, Repr
 
-/-- **Brücke 3 (ESPR × DSA × GPSR):** Vergleicht für einen `DSA.Anbieter` die Geltung von
-    Art. 11 und Art. 30–31 DSA, Art. 35 ESPR sowie Art. 22 GPSR (einschließlich der harten
-    2-Arbeitstage-Anordnungsfrist nach Art. 22 Abs. 4 GPSR). -/
+/-- **Brücke 3 (ESPR × DSA × GPSR):** Prüft für einen `DSA.Anbieter` und eine Pflichtenkategorie
+    des Art. 35 ESPR die operative Geltung:
+    * `.kontaktstelleArt11DSA`: gilt über Art. 35 Abs. 1 UAbs. 1 i. V. m. Art. 11 DSA für alle
+      Vermittlungsdienste einschl. Online-Suchmaschinen (`DSA.erfasst .wortlaut a .kontaktstelleBehoerden`).
+    * `.kybcArt30DSA`: gilt nur für B2C-Online-Marktplätze (`a.stufe.istPlattform && a.fernabsatz`);
+      bei Kleinst- und Kleinunternehmen divergieren die beiden `LesartArt35EsprKMU`-Lesarten.
+    * `.kooperationUndMarktueberwachungArt35Abs1Bis3`: gilt laut Normtext von Art. 35 Abs. 1
+      UAbs. 2, Abs. 2 und Abs. 3 ausschließlich für B2C-Online-Marktplätze (nicht Suchmaschinen). -/
+def esprArt35PflichtGilt (lesart : LesartArt35EsprKMU) (a : DSA.Anbieter) :
+    Art35PflichtTyp → Bool
+  | .kontaktstelleArt11DSA =>
+    DSA.erfasst .wortlaut a .kontaktstelleBehoerden
+  | .kybcArt30DSA =>
+    if !(a.stufe.istPlattform && a.fernabsatz) then false
+    else
+      match lesart with
+      | .eigenstaendigeEsprPflichtAuchFuerKMU => true
+      | .akzessorischZurDsaArt29Ausnahme => DSA.erfasst .wortlaut a .nachverfolgbarkeit
+  | .kooperationUndMarktueberwachungArt35Abs1Bis3 =>
+    a.stufe.istPlattform && a.fernabsatz
+
+/-- **Brücke 3 Kurzform:** Prüft speziell die KYBC-Pflicht (Art. 35 Abs. 1 ESPR × Art. 30 DSA). -/
 def esprArt35KybcGilt (lesart : LesartArt35EsprKMU) (a : DSA.Anbieter) : Bool :=
-  if !(a.stufe.istPlattform && a.fernabsatz) then false
-  else
-    match lesart with
-    | .eigenstaendigeEsprPflichtAuchFuerKMU => true
-    | .akzessorischZurDsaArt29Ausnahme => DSA.erfasst .wortlaut a .nachverfolgbarkeit
+  esprArt35PflichtGilt lesart a .kybcArt30DSA
 
 /-- Kleiner B2C-Online-Marktplatz (Kleinst- oder Kleinunternehmen) als Referenztestfall für den
     Dreifach-Kontrast DSA Art. 29 vs. GPSR Art. 22 vs. ESPR Art. 35. -/
@@ -526,40 +612,51 @@ def esprVerbandsklagenAnhangIStatus (stichtag : DatumZahl) : EsprVerbandsklagenA
   if stichtag < stichtagInkrafttreten then .altNurArt14UndAnhangIRL2009_125
   else .gesamtVO2024_1781_Nr27
 
-/-- Ist ein konkreter Ökodesign-Verstoß (etwa gegen das Vernichtungsverbot Art. 25 oder
-    Schadensersatz Art. 76, also außerhalb von Art. 14 / Anhang I RL 2009/125/EG) zum `stichtag`
-    über Anhang I Nr. 27 RL (EU) 2020/1828 verbandsklagefähig? -/
+/-- Ist ein konkreter Ökodesign-Verstoß (etwa gegen Verbraucherschadensersatz Art. 76 oder
+    Verbraucherinformationspflichten, außerhalb von Art. 14 / Anhang I RL 2009/125/EG) zum
+    `stichtag` über Anhang I Nr. 27 RL (EU) 2020/1828 erfasst?
+    Beachtet den allgemeinen Anwendungsstichtag der Verbandsklagen-RL (**25. Juni 2023**,
+    `Verbandsklagen.stichtagAnwendungArt22Und24 = 20230625`, Art. 24 Abs. 1 UAbs. 2): Vor dem
+    25. 6. 2023 war die Verbandsklagen-RL noch gar nicht anwendbar (`false`). -/
 def esprVerstossInVerbandsklagenAnhangI (stichtag : DatumZahl)
     (nurAltArt14OderAnhangI : Bool) : Bool :=
-  match esprVerbandsklagenAnhangIStatus stichtag with
-  | .altNurArt14UndAnhangIRL2009_125 => nurAltArt14OderAnhangI
-  | .gesamtVO2024_1781_Nr27 => true
-
-/-- Steht die ESPR (VO (EU) 2024/1781) — oder ihre Vorgängerin RL 2009/125/EG — im Anhang der
-    **CPC-VO (EU) 2017/2394** (`02017R2394-20260912`)?
-    **Nein** (`false`): Art. 77 ESPR änderte zwar die Verbandsklagen-RL, nicht aber die CPC-VO!
-    Die grenzüberschreitende behördliche Durchsetzung der ESPR läuft stattdessen über
-    **VO (EU) 2019/1020 + ADCO (Art. 66–70 ESPR) + EU CSW-CERTEX (Art. 15 ESPR)**. -/
-def esprInCpcAnhang : Bool := false
+  if stichtag < Verbandsklagen.stichtagAnwendungArt22Und24 then false
+  else
+    match esprVerbandsklagenAnhangIStatus stichtag with
+    | .altNurArt14UndAnhangIRL2009_125 => nurAltArt14OderAnhangI
+    | .gesamtVO2024_1781_Nr27 => true
 
 /-- **Brücke 5 (ESPR × Verbandsklagen-RL × CPC-VO):** Prüft denselben grenzüberschreitenden
-    ESPR-Verbraucherverstoß parallel unter `Verbandsklagen.anwendungsbereichEroeffnetArt2` und
-    `CPC.cpcAnwendbarArt2` (unter Einsetzung des echten Anhangstatus `esprVerstossInVerbandsklagenAnhangI`
-    bzw. `esprInCpcAnhang`). -/
+    ESPR-Verstoß parallel unter `Verbandsklagen.anwendungsbereichEroeffnetArt2` (unter Beachtung
+    des Stichtags `25. 6. 2023` aus Art. 24 Abs. 1 UAbs. 2 RL (EU) 2020/1828 sowie der
+    Beeinträchtigung von Kollektivinteressen der Verbraucher nach Art. 2 Abs. 1) und
+    `CPC.cpcAnwendbarArt2` (gegenüber `02017R2394-20260912`, wo weder VO (EU) 2024/1781 noch
+    RL 2009/125/EG im Anhang stehen; `esprImCpcAnhang = false`).
+    * Wichtig: `kollektivinteressenVerbraucherBetroffenOderBedroht` ist ausdrücklich als
+      `Option Bool` parametrisiert (bei rein umweltbezogenen Verstößen wie Art. 25 ist eine
+      Beeinträchtigung von Verbraucher-Kollektivinteressen nach Art. 2 Abs. 1 RL (EU) 2020/1828
+      offen bzw. fraglich → `none` liefert ehrlich `.offen`!). -/
 def pruefeEsprDurchsetzungsBruecke (stichtag : DatumZahl)
-    (nurAltArt14Verbraucherinfo : Bool) (andereBetroffeneMS : Nat) :
+    (nurAltArt14Verbraucherinfo : Bool)
+    (kollektivinteressenVerbraucherBetroffenOderBedroht : Option Bool)
+    (andereBetroffeneMS : Nat) :
     Ergebnis × Ergebnis :=
-  let radErgebnis := Verbandsklagen.anwendungsbereichEroeffnetArt2
-    { verstossDurchUnternehmer := some true
-      normInAnhangI := esprVerstossInVerbandsklagenAnhangI stichtag nurAltArt14Verbraucherinfo
-      kollektivinteressenVerbraucherBetroffenOderBedroht := some true
-      zeitstatus := .fortdauernd
-      nationaleAusdehnungErwG18 := false }
+  let radErgebnis :=
+    if stichtag < Verbandsklagen.stichtagAnwendungArt22Und24 then .nein
+    else
+      Verbandsklagen.anwendungsbereichEroeffnetArt2
+        { verstossDurchUnternehmer := some true
+          normInAnhangI := esprVerstossInVerbandsklagenAnhangI stichtag nurAltArt14Verbraucherinfo
+          kollektivinteressenVerbraucherBetroffenOderBedroht :=
+            kollektivinteressenVerbraucherBetroffenOderBedroht
+          zeitstatus := .fortdauernd
+          nationaleAusdehnungErwG18 := false }
   let cpcErgebnis := CPC.cpcAnwendbarArt2
     { stichtag := stichtag
-      normImAnhangErfasst := esprInCpcAnhang
+      normImAnhangErfasst := false
       verbraucherB2C := true
-      kollektivinteressenGeschaedigtOderDrohend := some true
+      kollektivinteressenGeschaedigtOderDrohend :=
+        kollektivinteressenVerbraucherBetroffenOderBedroht
       zeitstatus := .fortdauernd
       andereBetroffeneMSZuAnknuepfung := andereBetroffeneMS
       anknuepfungsMSVerbraucherBetroffen := true
@@ -580,19 +677,36 @@ theorem notifizierung_einwandsfristen_cliffs :
     notifizierteStelleTaetigkeitsbefugtArt56 false 60 2 false true = true := by
   decide
 
-/-- Art. 2 Nr. 57 vs. Art. 71 Abs. 1: Bloße formale Nichtkonformität löst das Verfahren nach
-    Art. 71, nicht aber das Risiko-Schutzklauselverfahren nach Art. 69 aus. -/
+/-- Art. 2 Nr. 57, Art. 3 Abs. 1, Art. 69 und Art. 71 Abs. 1:
+    1. Bloße formale Nichtkonformität löst das Verfahren nach Art. 71 aus.
+    2. Materielle Nichtkonformität mit Risiko löst Art. 69 aus.
+    3. Materielle Nichtkonformität *ohne* festgestelltes Art.-69-Risiko bleibt ein Verstoß
+       (`.materielleNichtkonformitaetOhneArt69Risiko`), niemals `.keinVerstoss`! -/
 theorem formale_nichtkonformitaet_kein_risikoverfahren :
     bestimmeVerfahrenArt69Vs71 true (some false) (some false) = .formaleNichtkonformitaetArt71 ∧
-    bestimmeVerfahrenArt69Vs71 false (some true) (some true) = .schutzklauselRisikoArt69 := by
+    bestimmeVerfahrenArt69Vs71 false (some true) (some true) = .schutzklauselRisikoArt69 ∧
+    bestimmeVerfahrenArt69Vs71 false (some true) (some false) =
+      .materielleNichtkonformitaetOhneArt69Risiko := by
   decide
 
-/-- Art. 69 Abs. 7: Beidseitiger 3-Monats-Cliff für die Rechtfertigungsfiktion nationaler
-    Schutzklauselmaßnahmen ohne Einwand. -/
+/-- Universeller Sicherheitsnachweis zu Art. 3 Abs. 1 vs. Art. 69/71: Besteht eine materielle
+    Ökodesign-Nichtkonformität (`some true`), liefert das Modell niemals `.keinVerstoss`. -/
+theorem materielle_nichtkonformitaet_nie_keinVerstoss (formal : Bool) (risiko : Option Bool) :
+    bestimmeVerfahrenArt69Vs71 formal (some true) risiko ≠ .keinVerstoss := by
+  cases formal <;> cases risiko with
+  | none => decide
+  | some b => cases b <;> decide
+
+/-- Art. 69 Abs. 7 Satz 1–2: Beidseitiger 3-Monats-Cliff bei Regelfrist (`none`) sowie
+    Berücksichtigung abweichender Fristen in der vorläufigen Maßnahme nach Satz 2 (`some 6`,
+    `some 2`). -/
 theorem schutzklausel_3_monate_cliff :
     nationaleMassnahmeGerechtfertigtArt69 2 false = .offen ∧
     nationaleMassnahmeGerechtfertigtArt69 3 false = .ja ∧
-    nationaleMassnahmeGerechtfertigtArt69 3 true none = .offen := by
+    nationaleMassnahmeGerechtfertigtArt69 3 true none = .offen ∧
+    nationaleMassnahmeGerechtfertigtArt69 3 false none (some 6) = .offen ∧
+    nationaleMassnahmeGerechtfertigtArt69 6 false none (some 6) = .ja ∧
+    nationaleMassnahmeGerechtfertigtArt69 2 false none (some 2) = .ja := by
   decide
 
 /-- Art. 74 Abs. 3: Fehlen entweder Geldbußen oder der befristete Ausschluss von der Vergabe
@@ -603,26 +717,41 @@ theorem art74_mindestsanktionen_zwingend :
     sanktionsRegimeKonformArt74 true true (some true) = .ja := by
   decide
 
-/-- **Art. 76 Buchst. c vs. ErwG 117 (bewiesene Kaskaden-Divergenz):**
-    Hat ein Drittlandshersteller einen **EU-Importeur**, aber **keinen Bevollmächtigten**, und
-    wirkt ein EU-Fulfilment-Dienstleister mit, haftet der Fulfilment-Dienstleister nach dem
-    disjunktiven Wortlaut des Art. 76 Buchst. c („oder“) sofort (`.ja`), nach ErwG 117 („falls
-    keiner dieser Wirtschaftsteilnehmer in der Union niedergelassen ist“) dagegen **nicht** (`.nein`)! -/
+/-- **Art. 76 Buchst. c vs. ErwG 117 (bewiesene dreifache Lesartendivergenz):**
+    1. Drittlandshersteller + EU-Importeur + kein Bevollmächtigter + EU-Fulfilment-Dienstleister:
+       Nach beiden disjunktiven Wortlautlesarten haftet der Fulfilment-Dienstleister (`.ja`),
+       nach ErwG 117 dagegen nicht (`.nein`).
+    2. EU-Hersteller ohne Importeur und ohne Bevollmächtigten + EU-Fulfilment-Dienstleister:
+       Nach dem isolierten strengen Wortlaut von Buchst. c (`isolierterWortlautDisjunktiv`, ohne
+       ungeschriebene Vorbedingung `!herstellerInUnion`) haftet der Fulfilment-Dienstleister
+       (`.ja`), nach der gestuften Kaskaden- und ErwG-117-Lesart dagegen nicht (`.nein`). -/
 theorem art76_c_vs_erwg117_kaskadendivergenz :
-    let lage : HaftungsLageArt76 :=
+    let drittlandMitImporteur : HaftungsLageArt76 :=
       { nichtkonformMitArt4DelegiertemAkt := true
         verbraucherSchadenEntstanden := some true
         herstellerInUnion := false
         euImporteurVorhanden := true
         euBevollmaechtigterVorhanden := false
         euFulfilmentDienstleisterVorhanden := true }
-    fulfilmentHaftetNachArt76 .wortlautDisjunktiv lage = .ja ∧
-    fulfilmentHaftetNachArt76 .erwg117Subsidiaer lage = .nein := by
+    let euHerstellerOhneBevollmaechtigten : HaftungsLageArt76 :=
+      { nichtkonformMitArt4DelegiertemAkt := true
+        verbraucherSchadenEntstanden := some true
+        herstellerInUnion := true
+        euImporteurVorhanden := false
+        euBevollmaechtigterVorhanden := false
+        euFulfilmentDienstleisterVorhanden := true }
+    fulfilmentHaftetNachArt76 .isolierterWortlautDisjunktiv drittlandMitImporteur = .ja ∧
+    fulfilmentHaftetNachArt76 .kaskadeDisjunktivOhneEuHersteller drittlandMitImporteur = .ja ∧
+    fulfilmentHaftetNachArt76 .erwg117Subsidiaer drittlandMitImporteur = .nein ∧
+    fulfilmentHaftetNachArt76 .isolierterWortlautDisjunktiv euHerstellerOhneBevollmaechtigten = .ja ∧
+    fulfilmentHaftetNachArt76 .kaskadeDisjunktivOhneEuHersteller euHerstellerOhneBevollmaechtigten = .nein ∧
+    fulfilmentHaftetNachArt76 .erwg117Subsidiaer euHerstellerOhneBevollmaechtigten = .nein := by
   decide
 
 /-- **Art. 76 ESPR (bewiesene Direktversand- und Anwendungsbereichslücke):**
     1. Bei Drittlands-Direktversand ohne EU-Importeur, ohne Bevollmächtigten und ohne
-       EU-Fulfilment-Dienstleister existiert kein EU-Haftungsadressat nach Art. 76 (`.nein`).
+       EU-Fulfilment-Dienstleister existiert kein EU-Haftungsadressat nach Art. 76 (`.nein`,
+       unbeschadet der fortdauernden Haftung des Drittlandsherstellers selbst nach Buchst. a).
     2. Bei Verstößen außerhalb eines Art.-4-delegierten Rechtsakts (z. B. Alt-RL-2009/125-Maßnahme
        oder Art. 25 Vernichtungsverbot) greift Art. 76 ebenfalls nicht (`.nein`). -/
 theorem art76_direktversand_und_nicht_art4_luecke :
@@ -642,35 +771,79 @@ theorem art76_direktversand_und_nicht_art4_luecke :
         euFulfilmentDienstleisterVorhanden := false } = .nein := by
   decide
 
-/-- Art. 79 Abs. 1–2 und Abs. 4: Beidseitige Übergangs-Stichtagscliffs (`31. 12. 2026` vs.
-    `1. 1. 2027`, `31. 12. 2030` vs. `1. 1. 2031`, Sofortgeltung Art. 3/40/66–71 am `18. 7. 2024`,
-    10-Tage-Vorlagefrist). -/
+/-- Art. 79 Abs. 1 Buchst. a vs. Buchst. b, Abs. 2 und Abs. 4:
+    1. **Buchst. a (Kommissions-Erlassbefugnis):** Beidseitige Stichtagscliffs am `31. 12. 2026`
+       vs. `1. 1. 2027` (19 Produktgruppen) und `31. 12. 2030` vs. `1. 1. 2031` (technische
+       Änderungen).
+    2. **Buchst. b (Produktregime):** Bestehende Art.-15-Durchführungsmaßnahmen (z. B. für
+       Staubsauger) gelten unabhängig vom Ablauf des `31. 12. 2026` für Produkte fort (`true`),
+       bis sie aufgehoben oder für überholt erklärt werden (`false`).
+    3. **Abs. 2 & Abs. 4:** Sofortgeltung von Art. 3, 40 und 66–71 ab `18. 7. 2024`; 10-Tage-Frist
+       für Alt-Konformitätsunterlagen. -/
 theorem art79_uebergangs_cliffs :
-    altRegime2009_125GiltNochArt79 20261231 .neunzehnProduktgruppenBis2026 = true ∧
-    altRegime2009_125GiltNochArt79 20270101 .neunzehnProduktgruppenBis2026 = false ∧
-    altRegime2009_125GiltNochArt79 20301231 .technischeAenderungAltMassnahmeBis2030 = true ∧
-    altRegime2009_125GiltNochArt79 20310101 .technischeAenderungAltMassnahmeBis2030 = false ∧
+    kommissionAltErlassBefugnisArt79Abs1a 20261231 .neunzehnProduktgruppenBis2026 = true ∧
+    kommissionAltErlassBefugnisArt79Abs1a 20270101 .neunzehnProduktgruppenBis2026 = false ∧
+    kommissionAltErlassBefugnisArt79Abs1a 20301231 .technischeAenderungAltMassnahmeBis2030 = true ∧
+    kommissionAltErlassBefugnisArt79Abs1a 20310101 .technischeAenderungAltMassnahmeBis2030 = false ∧
+    altProduktRegimeGiltArt79Abs1b true false = true ∧
+    altProduktRegimeGiltArt79Abs1b true true = false ∧
     esprArt3_40_66Bis71GeltenFuerAltMassnahme 20240717 = false ∧
     esprArt3_40_66Bis71GeltenFuerAltMassnahme 20240718 = true ∧
     altUnterlagenVorlageKonformArt79Abs4 10 = true ∧
     altUnterlagenVorlageKonformArt79Abs4 11 = false := by
   decide
 
-/-- **Brücke 1 Theorem (ESPR × PPWR):** Eine Verpackung mit `69 %` DfR (unterhalb PPWR-Stufe C
-    `≥ 70 %`) fällt zwar in den ESPR-Anwendungsbereich (`.ja`), scheitert aber ab dem 1. 1. 2030
-    am sektorspezifischen Recyclingfähigkeitsverbot des Art. 6 PPWR (`.nein`), während `70 %` DfR
-    mit konformem Leerraum (≤ 50 %) beiderseits zulässig ist. -/
-theorem bruecke1_espr_ppwr_lex_specialis_cliff :
+/-- **Brücke 1 Theorem A (ESPR × PPWR — aktuelle Rechtslage ohne delegierten Rechtsakt nach
+    Art. 6 Abs. 4 / Art. 24 Abs. 2 PPWR):** Solange `beginnStufen = none` und
+    `beginnArt24Abs1 = none` sind, liefert die PPWR-Prüfung für `69 %` DfR bzw. `60 %` Leerraum am
+    `1. 1. 2030` ehrlich `.offen` (kein unbewiesenes `.nein`!). -/
+theorem bruecke1_espr_ppwr_offen_ohne_delegierten_akt :
     let packungOk : PPWR.VersandPackung :=
       { art := .ecommerceVerpackung, gesamtVolumen := 100, verkaufsverpackungsVolumen := 60,
         fuellmaterialVolumen := 10, art10Eingehalten := some true }
+    let packungZuVielLeerraum : PPWR.VersandPackung :=
+      { art := .ecommerceVerpackung, gesamtVolumen := 100, verkaufsverpackungsVolumen := 40,
+        fuellmaterialVolumen := 10, art10Eingehalten := some true }
     (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)).esprAnwendbar = .ja ∧
-    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)).ppwrRecyclingZulaessig = .nein ∧
-    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)).gesamtInverkehrbringenZulaessig = .nein ∧
-    (pruefeEsprPpwrBruecke 20300101 70 packungOk (some true)).gesamtInverkehrbringenZulaessig = .ja := by
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)).ppwrRecyclingZulaessig = .offen ∧
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)).gesamtInverkehrbringenZulaessig = .offen ∧
+    (pruefeEsprPpwrBruecke 20300101 70 packungZuVielLeerraum (some true)).ppwrLeerraumZulaessig = .offen := by
+  decide
+
+/-- **Brücke 1 Theorem B (ESPR × PPWR — bedingter lex-specialis-Cliff unter expliziten
+    Stichtagshypothesen):** *Nur unter der ausdrücklichen Bedingung*, dass die delegierten bzw.
+    Durchführungsrechtsakte nach Art. 6 Abs. 4 und Art. 24 Abs. 2 PPWR rechtzeitig in Kraft treten,
+    sodass `beginnStufen = some 20300101` und `beginnArt24Abs1 = some 20300101` gelten, scheitert
+    eine Verpackung mit `69 %` DfR am `1. 1. 2030` an PPWR Art. 6 (`.nein`), während `70 %` DfR
+    mit konformem Leerraum (`≤ 50 %`) zulässig ist (`.ja`). Verzögert sich hingegen der delegierte
+    Rechtsakt (z. B. `beginnStufen = some 20310601`), bleibt `69 %` DfR am `1. 1. 2030` noch
+    zulässig (`.ja`) und scheitert erst ab dem verzögerten Stichtag `20310601` (`.nein`). -/
+theorem bruecke1_espr_ppwr_lex_specialis_cliff
+    (beginnStufen beginnArt24Abs1 : Option DatumZahl)
+    (hBeginnStufen : beginnStufen = some 20300101)
+    (hBeginnArt24 : beginnArt24Abs1 = some 20300101) :
+    let packungOk : PPWR.VersandPackung :=
+      { art := .ecommerceVerpackung, gesamtVolumen := 100, verkaufsverpackungsVolumen := 60,
+        fuellmaterialVolumen := 10, art10Eingehalten := some true }
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)
+      beginnStufen none beginnArt24Abs1 none).esprAnwendbar = .ja ∧
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)
+      beginnStufen none beginnArt24Abs1 none).ppwrRecyclingZulaessig = .nein ∧
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)
+      beginnStufen none beginnArt24Abs1 none).gesamtInverkehrbringenZulaessig = .nein ∧
+    (pruefeEsprPpwrBruecke 20300101 70 packungOk (some true)
+      beginnStufen none beginnArt24Abs1 none).gesamtInverkehrbringenZulaessig = .ja ∧
+    (pruefeEsprPpwrBruecke 20300101 69 packungOk (some true)
+      (some 20310601) none (some 20310601) none).ppwrRecyclingZulaessig = .ja ∧
+    (pruefeEsprPpwrBruecke 20310601 69 packungOk (some true)
+      (some 20310601) none (some 20310601) none).ppwrRecyclingZulaessig = .nein := by
+  subst hBeginnStufen
+  subst hBeginnArt24
   decide
 
 /-- **Brücke 2 Theorem (ESPR × Recht auf Reparatur):**
+    Unter den explizit übergebenen R2R-Rahmenbedingungen (Verbraucher, außerhalb der
+    Verkäuferhaftung nach RL 2019/771, sachlicher Umfang Anhang II, Reparatur möglich):
     1. **Anhang-II-Deckungslücke:** Für ein neues ESPR-Produkt außerhalb des Anhangs II R2R
        besteht kein R2R-Reparaturanspruch (`.nein`), aber bei Art.-4-Nichtkonformität direkter
        ESPR-Schadensersatz (`.ja`).
@@ -686,7 +859,8 @@ theorem bruecke2_espr_r2r_luecke_und_kaskadenasymmetrie :
     r1.esprArt76EuHaftung = .ja ∧
     r2.r2rAkteur = .vertreiber ∧
     r2.r2rReparaturAnspruch = .ja ∧
-    r2.esprArt76EuHaftung = .nein := by
+    r2.esprArt76EuHaftung = .nein ∧
+    r2.r2rErsatzteilBehinderungZulaessig = .offen := by
   decide
 
 /-- **Brücke 3 Theorem (ESPR × DSA × GPSR):**
@@ -695,8 +869,9 @@ theorem bruecke2_espr_r2r_luecke_und_kaskadenasymmetrie :
        parallel zur GPSR-Art.-22-Spannung.
     2. Fristenkontrast: `3` Arbeitstage verletzen die harte 2-Arbeitstage-Frist des Art. 22 Abs. 4
        GPSR (`.nein`), während Art. 35 Abs. 2 ESPR keine starre 2-Tage-Frist kennt.
-    3. Suchmaschinen-Asymmetrie: `DSA.suche` unterliegt Art. 11 DSA (`true`), aber weder Art. 30
-       DSA (`false`) noch eigenständigen ESPR-Pflichten in Art. 35 (`false`). -/
+    3. Suchmaschinen-Abgrenzung (`DSA.suche`): Art. 11 DSA gilt über Art. 35 Abs. 1 UAbs. 1 auch
+       für Suchmaschinen (`true`), nicht hingegen Art. 30 DSA (`false`) oder die marktplatzspezifischen
+       Pflichten in Art. 35 Abs. 1 UAbs. 2 bis Abs. 3 (`false`). -/
 theorem bruecke3_espr_dsa_gpsr_dreifachkontrast :
     DSA.erfasst .wortlaut kleinerOnlineMarktplatz .nachverfolgbarkeit = false ∧
     esprArt35KybcGilt .eigenstaendigeEsprPflichtAuchFuerKMU kleinerOnlineMarktplatz = true ∧
@@ -704,9 +879,10 @@ theorem bruecke3_espr_dsa_gpsr_dreifachkontrast :
     GPSR.marktplatzPflichtArt22Gilt .eigenstaendigeGpsrPflichtAuchFuerKMU kleinerOnlineMarktplatz
       .schnittstelleArt31Abs1_2DSAAbs9 = true ∧
     GPSR.anordnungFristKonformArt22Abs4 3 (some true) = .nein ∧
-    DSA.erfasst .wortlaut DSA.suche .kontaktstelleBehoerden = true ∧
-    DSA.erfasst .wortlaut DSA.suche .nachverfolgbarkeit = false ∧
-    onlineSuchmaschinenEigenstaendigePflichtArt35 = false := by
+    esprArt35PflichtGilt .eigenstaendigeEsprPflichtAuchFuerKMU DSA.suche .kontaktstelleArt11DSA = true ∧
+    esprArt35PflichtGilt .eigenstaendigeEsprPflichtAuchFuerKMU DSA.suche .kybcArt30DSA = false ∧
+    esprArt35PflichtGilt .eigenstaendigeEsprPflichtAuchFuerKMU DSA.suche
+      .kooperationUndMarktueberwachungArt35Abs1Bis3 = false := by
   decide
 
 /-- **Brücke 4 Theorem (ESPR × Warenkauf-RL):** Selbst wenn Verkäufer und Verbraucher eine
@@ -748,16 +924,27 @@ theorem bruecke4_espr_warenkauf_art7_5_unabdingbarkeit :
   decide
 
 /-- **Brücke 5 Theorem (ESPR × Verbandsklagen-RL × CPC-VO):**
-    1. Beidseitiger Stichtags-Cliff an Anhang I Nr. 27 RL (EU) 2020/1828 (`17. 7. 2024` noch nur
-       Art. 14 und Anhang I RL 2009/125/EG → `.nein` für übrige Ökodesign-Verstöße vs. `18. 7. 2024`
-       gesamte ESPR durch Art. 77 ESPR → `.ja`).
-    2. Durchsetzungs-Asymmetrie zur CPC-VO: Derselbe grenzüberschreitende ESPR-Verstoß in 3
-       Mitgliedstaaten ist ab `18. 7. 2024` verbandsklagefähig (`.ja`), aber **nicht** von der
-       CPC-VO erfasst (`.nein`), da ESPR den CPC-Anhang nicht geändert hat! -/
+    1. **Anwendungsstichtag der Verbandsklagen-RL (`25. 6. 2023`, Art. 24 Abs. 1 UAbs. 2):** Vor
+       dem `25. 6. 2023` (`20230101`, `20230624`) ist die Verbandsklagen-RL noch gar nicht
+       anwendbar (`.nein`).
+    2. **Beidseitiger Stichtags-Cliff an Anhang I Nr. 27 RL (EU) 2020/1828:** Vom `25. 6. 2023` bis
+       `17. 7. 2024` waren nur Art. 14 und Anhang I RL 2009/125/EG erfasst (`.ja` vs. `.nein`);
+       ab `18. 7. 2024` (Art. 77 ESPR) ist die gesamte ESPR gelistet.
+    3. **Verbraucher-Kollektivinteressen (Art. 2 Abs. 1 RL (EU) 2020/1828):** Bei einem
+       Verbraucher-Schadensersatz- oder Informationsverstoß (`some true`) greift die Verbandsklage
+       (`.ja`), während die CPC-VO mangels Aufnahme der ESPR in den CPC-Anhang ausfällt (`.nein`,
+       im Gegensatz etwa zur R2R-RL ab `31. 7. 2026`). Bei rein umweltbezogenen Pflichten wie dem
+       Vernichtungsverbot (Art. 25), bei denen eine Beeinträchtigung von Verbraucher-Kollektivinteressen
+       offen ist (`none`), liefert die Verbandsklage ehrlich `.offen`! -/
 theorem bruecke5_espr_verbandsklagen_vs_cpc_asymmetrie :
-    pruefeEsprDurchsetzungsBruecke 20240717 false 3 = (.nein, .nein) ∧
-    pruefeEsprDurchsetzungsBruecke 20240717 true 3 = (.ja, .nein) ∧
-    pruefeEsprDurchsetzungsBruecke 20240718 false 3 = (.ja, .nein) := by
+    pruefeEsprDurchsetzungsBruecke 20230101 true (some true) 3 = (.nein, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20230624 true (some true) 3 = (.nein, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20230625 true (some true) 3 = (.ja, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20240717 false (some true) 3 = (.nein, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20240717 true (some true) 3 = (.ja, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20240718 false (some true) 3 = (.ja, .nein) ∧
+    pruefeEsprDurchsetzungsBruecke 20240718 false none 3 = (.offen, .nein) ∧
+    CPC.vonCpcAnhangErfasst 20260731 .rechtAufReparatur_2024_1799 = true := by
   decide
 
 end EuLawLean.ESPR

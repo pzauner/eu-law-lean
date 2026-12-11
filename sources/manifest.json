@@ -860,6 +860,15 @@
       "rawSha256": "5523f11290694e595c2250ccc80213bc6cb89928f7fe2fdf8e8973f3fd5e2552",
       "resolved": "http://publications.europa.eu/resource/cellar/2178bf2c-dbda-11f0-8da2-01aa75ed71a1.0004.03/DOC_1",
       "source": "https://publications.europa.eu/resource/celex/32025R2592"
+    },
+    "32026R0296": {
+      "extractLines": 127,
+      "extractSha256": "ab1a616511f0cb654ccc0da36c5603346b330100275c640d7f352c3f53b66e5b",
+      "fetched": "2026-12-11T04:04:44Z",
+      "language": "de",
+      "rawSha256": "5821ccc3e84f2060c49e8ee38ac545600262400fcc1bfb5927cbc18784dc2993",
+      "resolved": "http://publications.europa.eu/resource/cellar/b8d50849-3de5-11f1-814f-01aa75ed71a1.0004.03/DOC_1",
+      "source": "https://publications.europa.eu/resource/celex/32026R0296"
     }
   }
 }
