@@ -1303,27 +1303,25 @@ theorem art44_berichtsfrist_stichtag_unterschied :
   ⟨rfl, rfl⟩
 
 /-- Art. 44 Abs. 5: Materieller Auslöser des Korrekturmaßnahmen-Prüfauftrags (getrennt von den
-    bloßen Berichtsfristen nach Abs. 1/2): Gelangt die Kommission auf der Grundlage des vorgelegten
-    Berichts zu dem Schluss, dass die Union die Ziele des Art. 5 voraussichtlich nicht erreichen
-    wird, muss sie bewerten, ob es durchführbar und verhältnismäßig ist, Maßnahmen vorzuschlagen. -/
+    bloßen Berichtsfristen nach Abs. 1/2): Gelangt die Kommission auf der Grundlage des in
+    Absatz 1 genannten Berichts zu dem Schluss, dass die Union die Ziele des Art. 5 voraussichtlich
+    nicht erreichen wird, muss sie bewerten, ob es durchführbar und verhältnismäßig ist, Maßnahmen
+    vorzuschlagen (unabhängig davon, ob die förmliche Übermittlung des fertigen Berichts bereits
+    gesondert festgestellt ist). -/
 def art44Abs5KorrekturPruefauftragAusgeloest
-    (berichtVorgelegt : Option Bool)
-    (zielverfehlungWahrscheinlichAufGrundlageBericht : Option Bool) : Ergebnis :=
-  ergebnisUnd (optionBoolZuErgebnis berichtVorgelegt)
-    (optionBoolZuErgebnis zielverfehlungWahrscheinlichAufGrundlageBericht)
+    (schlussfolgerungZielverfehlungAufGrundlageBericht : Option Bool) : Ergebnis :=
+  optionBoolZuErgebnis schlussfolgerungZielverfehlungAufGrundlageBericht
 
-theorem art44Abs5KorrekturPruefauftragAusgeloest_monoton
-    {b₁ b₂ z₁ z₂ : Option Bool}
-    (hb : optionBoolInfoLe b₁ b₂) (hz : optionBoolInfoLe z₁ z₂) :
-    ergebnisInfoLe (art44Abs5KorrekturPruefauftragAusgeloest b₁ z₁)
-      (art44Abs5KorrekturPruefauftragAusgeloest b₂ z₂) :=
-  ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hb) (optionBoolZuErgebnis_monoton hz)
+theorem art44Abs5KorrekturPruefauftragAusgeloest_monoton {z₁ z₂ : Option Bool}
+    (hz : optionBoolInfoLe z₁ z₂) :
+    ergebnisInfoLe (art44Abs5KorrekturPruefauftragAusgeloest z₁)
+      (art44Abs5KorrekturPruefauftragAusgeloest z₂) :=
+  optionBoolZuErgebnis_monoton hz
 
 theorem art44_abs5_korrekturpruefauftrag_ausloeser :
-    art44Abs5KorrekturPruefauftragAusgeloest (some true) (some true) = .ja ∧
-    art44Abs5KorrekturPruefauftragAusgeloest (some true) (some false) = .nein ∧
-    art44Abs5KorrekturPruefauftragAusgeloest (some true) none = .offen ∧
-    art44Abs5KorrekturPruefauftragAusgeloest (some false) (some true) = .nein :=
-  ⟨rfl, rfl, rfl, rfl⟩
+    art44Abs5KorrekturPruefauftragAusgeloest (some true) = .ja ∧
+    art44Abs5KorrekturPruefauftragAusgeloest (some false) = .nein ∧
+    art44Abs5KorrekturPruefauftragAusgeloest none = .offen :=
+  ⟨rfl, rfl, rfl⟩
 
 end EuLawLean.CRMA
