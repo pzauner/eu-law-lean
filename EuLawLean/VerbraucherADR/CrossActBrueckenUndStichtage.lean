@@ -324,7 +324,8 @@ def pruefePsd2ZuAdrKette
     (adrKalendertage : Nat)
     (adrHochKomplex : Option Bool)
     (adrAsStelleErmessensEntscheidung : Bool)
-    (adrMitteilungVerlaengerungUndDauer : Bool) :
+    (adrMitteilungVerlaengerungUndDauer : Bool)
+    (adrGewaehrteVerlaengerteFristTage : Nat := ergebnisFristKalendertageArt8e) :
     Psd2ZuAdrVerfahrensKette :=
   { psd2VorbeschwerdeFristgerecht := EuLawLean.PSD2.beschwerdeAntwortFristgerechtArt101 psd2Anfrage
   , adrAntwortPflichtArt5Abs9FuerZdl :=
@@ -332,7 +333,8 @@ def pruefePsd2ZuAdrKette
         teilnahmeAusnahmeArt5Abs9
   , adrErgebnisFristgerechtArt8e :=
       ergebnisFristgerechtArt8e adrKalendertage adrHochKomplex
-        adrAsStelleErmessensEntscheidung adrMitteilungVerlaengerungUndDauer }
+        adrAsStelleErmessensEntscheidung adrMitteilungVerlaengerungUndDauer
+        adrGewaehrteVerlaengerteFristTage }
 
 /-! ## Live-Cross-Act-Brücke 5: Rom-I-VO (`EuLawLean.RomI`) × ADR Art. 11 Abs. 1 Buchst. b -/
 

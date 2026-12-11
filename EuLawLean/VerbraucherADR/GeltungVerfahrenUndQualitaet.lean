@@ -107,6 +107,9 @@ Nicht modelliert:
 * Konkrete nationale Schwellenbeträge und deren Einzelfallbewertung einer „erheblichen
   Beeinträchtigung“ (Art. 5 Abs. 5) sowie die konkrete Höhe einer „Schutzgebühr“ (Art. 8 Buchst. c):
   werden ehrlich als `Option Bool` übergeben (`none` → `.offen`).
+* Mitgliedstaatsspezifische gesetzliche **Feiertage** nach Art. 3 Abs. 4 VO (EWG, Euratom)
+  Nr. 1182/71 (liegen außerhalb des einheitlichen EU-Modells; die unionsweit einheitliche
+  Wochenendverschiebung von Samstag/Sonntag auf den folgenden Montag wird modelliert).
 * Unternehmer-Informationspflichten (Art. 13), Einladungs- und 20-Arbeitstage-Antwortpflicht
   (Art. 5 Abs. 8–9), Kontaktstellen, Behördenaufsicht, ODR-Aufhebung (VO (EU) 2024/3228) und
   Cross-Act-Brücken: folgen in `InformationspflichtenUndReform2025.lean` und
@@ -208,8 +211,9 @@ def tageImMonat (jahr monat : Nat) : Nat :=
     `JJJJMMTT` gemäß **Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom) Nr. 1182/71** (gleicher
     Kalendertag im Zielmonat; existiert dieser Tag im Zielmonat nicht — z. B. 31. Januar + 1 Monat
     oder 29. Februar + 12 Monate —, endet die Frist mit Ablauf des letzten Tages des Zielmonats).
-    Etwaige Wochenend- oder Feiertagsverschiebungen nach Art. 3 Abs. 4 VO 1182/71 bleiben
-    gegebenenfalls gesondert vorbehalten. -/
+    Die unionsweit einheitliche Wochenendverschiebung nach **Art. 3 Abs. 4 VO 1182/71** wird über
+    `verschiebeWochenendeAufMontag` angewendet; mitgliedstaatsspezifische gesetzliche **Feiertage**
+    liegen außerhalb des einheitlichen EU-Modells. -/
 def addiereMonateDatum (startDatum : DatumZahl) (monate : Nat) : DatumZahl :=
   let jahr := startDatum / 10000
   let monat := (startDatum % 10000) / 100
@@ -225,6 +229,58 @@ def addiereMonateDatum (startDatum : DatumZahl) (monate : Nat) : DatumZahl :=
     (entspricht `12 * jahre` Kalendermonaten unter exakter Schaltjahresbehandlung). -/
 def addiereJahreDatum (startDatum : DatumZahl) (jahre : Nat) : DatumZahl :=
   addiereMonateDatum startDatum (jahre * 12)
+
+/-- Wochentag eines gregorianischen Kalenderdatums im Format `JJJJMMTT` in reiner
+    Ganzzahlarithmetik (`0 = Montag`, `1 = Dienstag`, …, `4 = Freitag`, `5 = Samstag`,
+    `6 = Sonntag`). -/
+def wochentagDatum (d : DatumZahl) : Nat :=
+  let jahr := d / 10000
+  let monat := (d % 10000) / 100
+  let tag := d % 100
+  let y := if monat < 3 then jahr - 1 else jahr
+  let monatsVersatz : Nat :=
+    match monat with
+    | 1 => 0
+    | 2 => 3
+    | 3 => 2
+    | 4 => 5
+    | 5 => 0
+    | 6 => 3
+    | 7 => 5
+    | 8 => 1
+    | 9 => 4
+    | 10 => 6
+    | 11 => 2
+    | 12 => 4
+    | _ => 0
+  let sonntagNull := (y + y / 4 + y / 400 - y / 100 + monatsVersatz + tag) % 7
+  (sonntagNull + 6) % 7
+
+/-- Folgetag eines gregorianischen Kalenderdatums im Format `JJJJMMTT` (mit exaktem
+    Monats-, Schaltjahres- und Jahresüberlauf). -/
+def naechsterTagDatum (d : DatumZahl) : DatumZahl :=
+  let jahr := d / 10000
+  let monat := (d % 10000) / 100
+  let tag := d % 100
+  if tag < tageImMonat jahr monat then
+    jahr * 10000 + monat * 100 + (tag + 1)
+  else if monat < 12 then
+    jahr * 10000 + (monat + 1) * 100 + 1
+  else
+    (jahr + 1) * 10000 + 101
+
+/-- **Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71 (Wochenendregel):**
+    Fällt der letzte Tag einer nach Monaten oder Jahren bemessenen Frist auf einen Samstag (`5`)
+    oder Sonntag (`6`), so endet die Frist mit Ablauf des folgenden Montags (Samstag → `+2` Tage,
+    Sonntag → `+1` Tag, inkl. Monats- und Jahresüberlauf).
+    *Modellgrenze:* Gesetzliche **Feiertage** nach Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71
+    sind mitgliedstaatsspezifisch und liegen daher außerhalb des einheitlichen EU-Modells, während
+    die Wochenendverschiebung (Samstag/Sonntag → Montag) unionsweit einheitlich gilt. -/
+def verschiebeWochenendeAufMontag (d : DatumZahl) : DatumZahl :=
+  match wochentagDatum d with
+  | 5 => naechsterTagDatum (naechsterTagDatum d)
+  | 6 => naechsterTagDatum d
+  | _ => d
 
 /-! ## Wörtliche Zitate (`32013L0011`, `02013L0011-20280920`, `32025L2647`) -/
 
@@ -728,11 +784,17 @@ def ablehnungsBegruendungFristTageArt5Abs4 : Nat := 21
 def mindestEinreichungsfristJahreArt5Abs4e : Nat := 1
 
 /-- Berechnet das exakte Mindest-Fristende nach Art. 5 Abs. 4 Buchst. e i. V. m. Art. 3 Abs. 2
-    Buchst. c VO (EWG, Euratom) Nr. 1182/71 (1 Kalenderjahr ab `beschwerdeBeimUnternehmerDatum`
-    unter exakter Schaltjahresbehandlung: z. B. Beschwerde am `1. 3. 2023` → Fristende mit Ablauf
-    des `1. 3. 2024`, Ablehnung frühestens ab `2. 3. 2024`). -/
+    Buchst. c und **Art. 3 Abs. 4 VO (EWG, Euratom) Nr. 1182/71** (1 Kalenderjahr ab
+    `beschwerdeBeimUnternehmerDatum` unter exakter Schaltjahresbehandlung sowie unionsweit
+    einheitlicher Wochenendverschiebung von Samstag/Sonntag auf den folgenden Montag: z. B.
+    Beschwerde am `1. 3. 2023` → Fristende Freitag, `1. 3. 2024`; Beschwerde am `1. 3. 2024` →
+    Samstag `1. 3. 2025` verschoben auf Montag, `3. 3. 2025`, Ablehnung frühestens ab `4. 3. 2025`).
+    *Modellgrenze:* Gesetzliche **Feiertage** nach Art. 3 Abs. 4 VO 1182/71 sind
+    mitgliedstaatsspezifisch und liegen außerhalb des einheitlichen EU-Modells, während das
+    Wochenendende (Samstag/Sonntag → Montag) unionsweit einheitlich geregelt ist. -/
 def mindestFristEndeArt5Abs4e (beschwerdeBeimUnternehmerDatum : DatumZahl) : DatumZahl :=
-  addiereJahreDatum beschwerdeBeimUnternehmerDatum mindestEinreichungsfristJahreArt5Abs4e
+  verschiebeWochenendeAufMontag
+    (addiereJahreDatum beschwerdeBeimUnternehmerDatum mindestEinreichungsfristJahreArt5Abs4e)
 
 /-- Die sechs abschließenden fakultativen Ablehnungsgründe nach Art. 5 Abs. 4 Buchst. a–f. -/
 inductive AblehnungsGrundArt5Abs4 where
@@ -897,28 +959,39 @@ structure EffektivitaetsAnfrageArt8 where
   /-- Art. 8 Buchst. e Satz 3: Wurden die Parteien von **jeder** Verlängerung dieser Frist UND
       von der zu erwartenden Zeitspanne bis zur Beilegung der Streitigkeit unterrichtet? -/
   parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet : Bool
+  /-- Art. 8 Buchst. e Satz 2–3: Konkret von der AS-Stelle im Einzelfall festgelegtes und den
+      Parteien mitgeteiltes verlängertes Fristziel in Kalendertagen ab Eingang der vollständigen
+      Beschwerdeakte (bei fehlender Verlängerung regulär `90` Tage). -/
+  gewaehrteVerlaengerteFristTage : Nat := ergebnisFristKalendertageArt8e
 deriving DecidableEq, Repr
 
 /-- **Art. 8 Buchst. e:** Prüft die Voraussetzungen der 90-Kalendertage-Frist ab Eingang der
     vollständigen Beschwerdeakte:
     * `≤ 90` Kalendertage: `.ja`.
-    * `> 90` Kalendertage: nur `.ja`, wenn kumulativ
+    * `> 90` Kalendertage: nur zulässig, wenn kumulativ
       (1) eine Ermessensentscheidung der AS-Stelle vorliegt,
       (2) die Parteien von **jeder** Verlängerung und der zu erwartenden Zeitspanne bis zur
-          Beilegung unterrichtet wurden, UND
-      (3) eine hoch komplexe Streitigkeit vorliegt (`some true`; bei `none` → `.offen`, bei
-          `some false` → `.nein`).
-    * **Eingrenzung:** Art. 8 Buchst. e enthält keine gesetzlich bezifferte Höchstdauer für die
-      Verlängerung; bei nationaler Pflichtmediation bleibt jedoch die eigenständige Grenze aus
-      EuGH *Menini* (C-75/16: keine erhebliche Verzögerung nach Art. 47 GRCh) maßgeblich. -/
+          Beilegung unterrichtet wurden,
+      (3) das konkret gewährte und mitgeteilte Verlängerungsziel `gewaehrteVerlaengerteFristTage ≥ 90`
+          beträgt UND `kalendertageAbVollstaendigerAkte ≤ gewaehrteVerlaengerteFristTage` gilt
+          (bei Überschreitung des konkret gewährten Fristziels zwingend `.nein`!), UND
+      (4) eine hoch komplexe Streitigkeit vorliegt (`some true` → `.ja`, `some false` → `.nein`,
+          `none` → `.offen`).
+    * **Eingrenzung:** Art. 8 Buchst. e enthält keine gesetzlich bezifferte Höchstdauer *für das
+      im Einzelfall gewährte Fristziel*; die Überschreitung des konkret gesetzten Ziels ist jedoch
+      stets verspätet (`.nein`), und bei nationaler Pflichtmediation greift zudem die eigenständige
+      Grenze aus EuGH *Menini* (C-75/16: keine erhebliche Verzögerung nach Art. 47 GRCh). -/
 def ergebnisFristgerechtArt8e (kalendertageAbVollstaendigerAkte : Nat)
     (hochKomplexeStreitigkeit : Option Bool)
     (ermessensEntscheidungAsStelle : Bool)
-    (parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet : Bool) : Ergebnis :=
+    (parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet : Bool)
+    (gewaehrteVerlaengerteFristTage : Nat) : Ergebnis :=
   if kalendertageAbVollstaendigerAkte ≤ ergebnisFristKalendertageArt8e then
     .ja
   else if !ermessensEntscheidungAsStelle ||
-          !parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet then
+          !parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet ||
+          gewaehrteVerlaengerteFristTage < ergebnisFristKalendertageArt8e ||
+          kalendertageAbVollstaendigerAkte > gewaehrteVerlaengerteFristTage then
     .nein
   else
     vonOption hochKomplexeStreitigkeit
@@ -933,7 +1006,8 @@ def effektivitaetKonformArt8 (a : EffektivitaetsAnfrageArt8) : Ergebnis :=
     ergebnisUnd (vonOption a.kostenlosOderSchutzgebuehr)
       (ergebnisFristgerechtArt8e a.kalendertageAbVollstaendigerAkte
         a.hochKomplexeStreitigkeit a.ermessensEntscheidungAsStelle
-        a.parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet)
+        a.parteienUeberJedeVerlaengerungUndErwarteteDauerUnterrichtet
+        a.gewaehrteVerlaengerteFristTage)
 
 /-- Verfahrensziel eines AS-Verfahrens (Art. 2 Abs. 1, Art. 9–11). -/
 inductive VerfahrensZielAdr where
@@ -1041,20 +1115,36 @@ def istErgebnisVerbindlichFuerPartei (bindung : ErgebnisBindungAdr) (istVerbrauc
   | .nurFuerUnternehmerVerbindlichArt9Abs3 => !istVerbraucher
   | .fuerBeideParteienVerbindlich => true
 
+/-- Verhältnis von Verjährungsbestimmungen internationaler Übereinkommen der Mitgliedstaaten zum
+    Verjährungsschutz nach Art. 12 Abs. 1 (**Art. 12 Abs. 2 RL 2013/11/EU**).
+    Art. 12 Abs. 2 lässt Verjährungsbestimmungen internationaler Übereinkommen unberührt; er
+    schließt Art. 12 Abs. 1 daher nur aus, wenn das Übereinkommen selbst eine Hemmung oder
+    Unterbrechung ausschließt (z. B. Art. 35 Montrealer Übereinkommen), nicht hingegen, wenn das
+    Übereinkommen für die Hemmung auf das nationale Recht des angerufenen Gerichts verweist
+    (z. B. Art. 32 Abs. 3 CMR, *lex fori*). -/
+inductive UebereinkommenVerjaehrungArt12Abs2 where
+  | keinEinschlaegigesUebereinkommen
+  | uebereinkommenSchliesstHemmungAus -- z. B. Art. 35 Montrealer Übereinkommen
+  | uebereinkommenVerweistAufNationalesRecht -- z. B. Art. 32 Abs. 3 CMR (lex fori)
+deriving DecidableEq, Repr
+
 /-- **Art. 12 Abs. 1–2 (Auswirkung von AS-Verfahren auf Verjährungsfristen):**
     Schützt Art. 12 Abs. 1 die betreffende Partei vor dem Ablauf von Verjährungsfristen während des
     AS-Verfahrens?
     * Maßgeblich ist die **Bindungswirkung des konkreten Verfahrensergebnisses** für die jeweilige
       Partei (nicht pauschal das allgemeine Verfahrensziel, da nach Art. 9 Abs. 3 selbst bei einer
       vorgeschlagenen Lösung Bindungswirkung für den Unternehmer gelten kann!).
-    * Bleibt nach Art. 12 Abs. 2 ausdrücklich **unbeschadet** einschlägiger
-      **Verjährungsbestimmungen** in internationalen Übereinkommen der Mitgliedstaaten (z. B. Art. 35
-      Montrealer Übereinkommen); sonstige Bestimmungen internationaler Übereinkommen ohne
-      Verjährungsbezug berühren Art. 12 Abs. 1 nicht. -/
+    * Nach Art. 12 Abs. 2 schaltet nur `.uebereinkommenSchliesstHemmungAus` (z. B. Art. 35
+      Montrealer Übereinkommen) den Schutz nach Abs. 1 aus (`false`); sowohl
+      `.keinEinschlaegigesUebereinkommen` als auch `.uebereinkommenVerweistAufNationalesRecht`
+      (z. B. Art. 32 Abs. 3 CMR, *lex fori*) erhalten den Schutz nach Art. 12 Abs. 1. -/
 def verjaehrungsschutzArt12 (bindung : ErgebnisBindungAdr) (istVerbraucher : Bool)
-    (verjaehrungsBestimmungInternationalesUebereinkommenGreift : Bool) : Bool :=
-  !verjaehrungsBestimmungInternationalesUebereinkommenGreift &&
-    !istErgebnisVerbindlichFuerPartei bindung istVerbraucher
+    (uebereinkommen : UebereinkommenVerjaehrungArt12Abs2) : Bool :=
+  match uebereinkommen with
+  | .uebereinkommenSchliesstHemmungAus => false
+  | .keinEinschlaegigesUebereinkommen
+  | .uebereinkommenVerweistAufNationalesRecht =>
+      !istErgebnisVerbindlichFuerPartei bindung istVerbraucher
 
 /-! ## EuGH *Menini und Rampanelli* (Rs. C-75/16, 14. 6. 2017, ECLI:EU:C:2017:457) -/
 
@@ -1197,13 +1287,17 @@ theorem art2_abs2_ausschluesse_und_art3_dsa_lesarten :
     kollisionsVorrangDsaArt21 .erwg11DsaArt21VorrangLexSpecialis false = .verbraucherAdrRL2013_11 := by
   decide
 
-/-- **Art. 5 Abs. 4–6 (Ablehnungsgründe, exakte Kalenderfrist VO 1182/71, Reform 2025 & keine Auffangpflicht):**
-    * **Kalendergenaue 1-Jahres-Mindestfrist (Buchst. e i. V. m. Art. 3 VO 1182/71):** Bei einer
-      Beschwerde am `1. 3. 2023` (`20230301`) endet die Einjahresfrist im Schaltjahr 2024 erst mit
-      Ablauf des `1. 3. 2024` (`20240301`)! Eine starre 365-Tage-Frist (Ende `29. 2. 2024`)
-      unterschreitet das Mindestjahr und ist unzulässig (`.nein`); bei zulässiger 1-Jahres-Frist
-      ist eine Ablehnung am `1. 3. 2024` noch unzulässig (`.nein`), erst ab `2. 3. 2024` (`.ja`).
-      Ebenso endet die Frist für `29. 2. 2024` nach Art. 3 Abs. 2 Buchst. c VO 1182/71 am `28. 2. 2025`.
+/-- **Art. 5 Abs. 4–6 (Ablehnungsgründe, exakte Kalenderfrist VO 1182/71 inkl. Wochenendregel, Reform 2025 & keine Auffangpflicht):**
+    * **Kalendergenaue 1-Jahres-Mindestfrist (Buchst. e i. V. m. Art. 3 Abs. 2 Buchst. c und Abs. 4
+      VO 1182/71):**
+      - Beschwerde am `1. 3. 2023` (`20230301`) → Fristende im Schaltjahr Freitag, `1. 3. 2024`
+        (`20240301`); eine starre 365-Tage-Frist (Ende `29. 2. 2024`) unterschreitet das Mindestjahr
+        (`.nein`); Ablehnung am `1. 3. 2024` noch `.nein`, erst ab `2. 3. 2024` `.ja`.
+      - Beschwerde am `29. 2. 2024` (`20240229`) → Fristende Freitag, `28. 2. 2025` (`20250228`).
+      - **Wochenendverschiebung (Art. 3 Abs. 4 VO 1182/71):** Beschwerde am `1. 3. 2024` (`20240301`)
+        → Samstag `1. 3. 2025` verschiebt sich auf Montag, `3. 3. 2025` (`20250303`): Einreichung am
+        `3. 3. 2025` noch nicht ablehnbar (`.nein`), erst ab `4. 3. 2025` (`.ja`). Zudem Monats-
+        und Jahreswechselproben (`20250531` Sa → `20250602` Mo; `20231231` So → `20240101` Mo).
     * **3-Wochen-Begründungsfrist (Abs. 4 UAbs. 2):** `21` Tage fristgerecht (`true`), `22` Tage
       verspätet (`false`).
     * **Reform 2025 Buchst. a:** Unverhältnismäßige Kontaktvorschriften des Unternehmers sperren die
@@ -1212,17 +1306,28 @@ theorem art2_abs2_ausschluesse_und_art3_dsa_lesarten :
     * **Art. 5 Abs. 6:** Nach zulässiger Ablehnung besteht keine Pflicht zur Bereitstellung einer
       weiteren AS-Stelle (`false`). -/
 theorem art5_ablehnungsgruende_und_beidseitige_kanten :
-    -- Buchst. e i. V. m. Art. 3 VO 1182/71 (Schaltjahr 2024!):
+    -- Buchst. e i. V. m. Art. 3 Abs. 2 Buchst. c und Abs. 4 VO 1182/71 (Schaltjahr & Wochenende):
     mindestFristEndeArt5Abs4e 20230301 = 20240301 ∧
     mindestFristEndeArt5Abs4e 20240229 = 20250228 ∧
+    mindestFristEndeArt5Abs4e 20240301 = 20250303 ∧
+    -- Monats- und Jahreswechsel bei der Wochenendverschiebung (Sa/So → Mo):
+    verschiebeWochenendeAufMontag 20250531 = 20250602 ∧
+    verschiebeWochenendeAufMontag 20231231 = 20240101 ∧
     -- Unzulässige 365-Tage-Frist im Schaltjahr (Ende 29. 2. 2024 < 1. 3. 2024):
     ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
       (.fristAbgelaufen 20230301 20240229 20240301) = .nein ∧
-    -- Zulässige 1-Jahres-Frist (Ende 1. 3. 2024): am 1. 3. 2024 noch `.nein`, erst am 2. 3. 2024 `.ja`!
+    -- Zulässige 1-Jahres-Frist (Ende Fr 1. 3. 2024): am 1. 3. 2024 noch `.nein`, erst am 2. 3. 2024 `.ja`!
     ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
       (.fristAbgelaufen 20230301 20240301 20240301) = .nein ∧
     ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
       (.fristAbgelaufen 20230301 20240301 20240302) = .ja ∧
+    -- Wochenendverschiebung (Sa 1. 3. 2025 → Mo 3. 3. 2025): Einreichung am 3. 3. `.nein`, am 4. 3. `.ja`:
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20240301 20250301 20250303) = .nein ∧
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20240301 20250303 20250303) = .nein ∧
+    ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
+      (.fristAbgelaufen 20240301 20250303 20250304) = .ja ∧
     -- Buchst. a: Schranke gegen unverhältnismäßige Kontaktvorschriften ab 2025-Reform:
     ablehnungZulaessigArt5Abs4 .erstfassung2013 true (some false)
       (.keinVorherigerKontaktversuch (some true)) = .ja ∧
@@ -1260,29 +1365,54 @@ theorem art5_automatisierung_buendelung_und_art6_qualitaet :
     fachwissenUndSchulungKonformArt6 .modernisiert2025Ab20280920 true true true true = true := by
   decide
 
-/-- **Art. 8 Buchst. e (90-Kalendertage-Kante, Verlängerungsvoraussetzungen & Fehlen einer bezifferten Höchstdauer):**
+/-- **Art. 8 Buchst. e (90-Kalendertage-Kante, konkretes Verlängerungsziel & Fehlen einer gesetzlich bezifferten Obergrenze):**
     * `90` Tage stets `.ja`; `91` Tage ohne hohe Komplexität, ohne Ermessensentscheidung der
-      AS-Stelle oder ohne Unterrichtung über jede Verlängerung und erwartete Dauer `.nein`; bei
-      ungeklärter hoher Komplexität `.offen`.
-    * Sind alle drei normativen Verlängerungsvoraussetzungen erfüllt (`some true`,
-      Ermessensentscheidung `true`, Unterrichtung über jede Verlängerung + erwartete Dauer `true`),
-      sieht der Wortlaut des Art. 8 Buchst. e **keine gesetzlich bezifferte Höchstdauer** vor.
+      AS-Stelle, ohne Unterrichtung über jede Verlängerung und erwartete Dauer oder bei einem
+      Verlängerungsziel `< 90` Tage `.nein`; bei ungeklärter hoher Komplexität innerhalb des
+      gewährten Ziels `.offen`.
+    * **Konkret gewährtes Verlängerungsziel:** Wird die Frist im Einzelfall auf `100` Tage
+      verlängert, ist Tag `100` fristgerecht (`.ja`), Tag `101` hingegen strikt verspätet (`.nein`).
+    * **Keine gesetzlich bezifferte Obergrenze für das gewährte Fristziel:** Für jedes im Einzelfall
+      gewährte und mitgeteilte Fristziel `limit ≥ 90` ist Tag `limit` bei erfüllten Voraussetzungen
+      `.ja`, während Tag `limit + 1` strikt `.nein` liefert.
     * **Eigenständige Grenze bei Pflichtmediation (*Menini*, C-75/16):** Führt eine überlange
       Verfahrensdauer bei national vorgeschriebener Pflichtmediation zu einer erheblichen
       Verzögerung des Gerichtszugangs, verstößt das Pflichtverfahren gleichwohl gegen Unionsrecht
       (vgl. `eugh_menini_rampanelli_c75_16`). -/
 theorem art8_90_tage_kante_und_fehlende_bezifferte_obergrenze :
-    ergebnisFristgerechtArt8e 90 (some false) false false = .ja ∧
-    ergebnisFristgerechtArt8e 91 (some false) true true = .nein ∧
-    ergebnisFristgerechtArt8e 91 (some true) false true = .nein ∧
-    ergebnisFristgerechtArt8e 91 (some true) true false = .nein ∧
-    ergebnisFristgerechtArt8e 91 none true true = .offen ∧
-    ergebnisFristgerechtArt8e 91 (some true) true true = .ja ∧
-    (∀ d : Nat, ergebnisFristgerechtArt8e d (some true) true true = .ja) := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, ?_⟩
-  intro d
-  unfold ergebnisFristgerechtArt8e
-  split <;> rfl
+    ergebnisFristgerechtArt8e 90 (some false) false false 90 = .ja ∧
+    ergebnisFristgerechtArt8e 91 (some false) true true 100 = .nein ∧
+    ergebnisFristgerechtArt8e 91 (some true) false true 100 = .nein ∧
+    ergebnisFristgerechtArt8e 91 (some true) true false 100 = .nein ∧
+    ergebnisFristgerechtArt8e 91 (some true) true true 89 = .nein ∧
+    ergebnisFristgerechtArt8e 91 none true true 100 = .offen ∧
+    ergebnisFristgerechtArt8e 100 (some true) true true 100 = .ja ∧
+    ergebnisFristgerechtArt8e 101 (some true) true true 100 = .nein ∧
+    (∀ limit : Nat, 90 ≤ limit →
+      ergebnisFristgerechtArt8e limit (some true) true true limit = .ja) ∧
+    (∀ limit : Nat, 90 ≤ limit →
+      ergebnisFristgerechtArt8e (limit + 1) (some true) true true limit = .nein) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
+  · intro limit hlimit
+    unfold ergebnisFristgerechtArt8e ergebnisFristKalendertageArt8e
+    split
+    · rfl
+    · split
+      · rename_i h
+        simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, decide_eq_true_eq] at h
+        omega
+      · rfl
+  · intro limit hlimit
+    unfold ergebnisFristgerechtArt8e ergebnisFristKalendertageArt8e
+    split
+    · omega
+    · split
+      · rfl
+      · rename_i h
+        exfalso
+        apply h
+        simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, decide_eq_true_eq]
+        omega
 
 /-- **Art. 9 Abs. 3, Art. 10 (Handlungsfreiheit), Art. 11 (Rechtmäßigkeit) & Art. 12 (Verjährung):**
     1. Art. 10 Abs. 1 ordnet zwingende Unverbindlichkeit für den Verbraucher bei vorgängigen,
@@ -1295,11 +1425,12 @@ theorem art8_90_tage_kante_und_fehlende_bezifferte_obergrenze :
        (`false true false true = true`).
     3. Art. 11 Abs. 1 schützt zwingendes Verbraucherrecht **nur** bei auferlegten Lösungen (nicht
        bei vorgeschlagenen Lösungen und nicht bei Kollisionsfällen außerhalb von Art. 6 Rom I).
-    4. Art. 12 Abs. 1 knüpft an die **Bindungswirkung des konkreten Verfahrensergebnisses** an:
-       Bei einseitiger Bindung für den Unternehmer nach Art. 9 Abs. 3 bleibt das Ergebnis für den
-       Verbraucher unverbindlich (`true`), für den Unternehmer hingegen verbindlich (`false`); der
-       Vorbehalt des Abs. 2 betrifft einschlägige **Verjährungsbestimmungen** internationaler
-       Übereinkommen. -/
+    4. Art. 12 Abs. 1–2 knüpft an die **Bindungswirkung des konkreten Verfahrensergebnisses** an
+       und differenziert bei internationalen Übereinkommen präzise:
+       - Art. 35 Montrealer Übereinkommen (`.uebereinkommenSchliesstHemmungAus`) schaltet Art. 12
+         Abs. 1 aus (`false`).
+       - Art. 32 Abs. 3 CMR (`.uebereinkommenVerweistAufNationalesRecht`, *lex fori*) erhält den
+         Verjährungsschutz nach Art. 12 Abs. 1 bei unverbindlichen Verfahren (`true`). -/
 theorem art10_11_12_freiheit_rechtmaessigkeit_verjaehrung :
     pruefeVereinbarungArt10Abs1 true true = .fuerVerbraucherUnverbindlich ∧
     pruefeVereinbarungArt10Abs1 false true = .art10Abs1SperreGreiftNicht ∧
@@ -1312,11 +1443,14 @@ theorem art10_11_12_freiheit_rechtmaessigkeit_verjaehrung :
     zwingenderVerbraucherschutzGrenzeArt11 .auferlegteLoesung .romIArt6Abs1Und2 = true ∧
     zwingenderVerbraucherschutzGrenzeArt11 .vorgeschlageneLoesung .romIArt6Abs1Und2 = false ∧
     zwingenderVerbraucherschutzGrenzeArt11 .auferlegteLoesung .kollisionAusserhalbArt6RomI = false ∧
-    verjaehrungsschutzArt12 .nichtVerbindlich true false = true ∧
-    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 true false = true ∧
-    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 false false = false ∧
-    verjaehrungsschutzArt12 .fuerBeideParteienVerbindlich true false = false ∧
-    verjaehrungsschutzArt12 .nichtVerbindlich true true = false := by
+    verjaehrungsschutzArt12 .nichtVerbindlich true .keinEinschlaegigesUebereinkommen = true ∧
+    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 true .keinEinschlaegigesUebereinkommen = true ∧
+    verjaehrungsschutzArt12 .nurFuerUnternehmerVerbindlichArt9Abs3 false .keinEinschlaegigesUebereinkommen = false ∧
+    verjaehrungsschutzArt12 .fuerBeideParteienVerbindlich true .keinEinschlaegigesUebereinkommen = false ∧
+    -- Art. 12 Abs. 2: Montrealer Übereinkommen (Art. 35) vs. CMR (Art. 32 Abs. 3, lex fori):
+    verjaehrungsschutzArt12 .nichtVerbindlich true .uebereinkommenSchliesstHemmungAus = false ∧
+    verjaehrungsschutzArt12 .nichtVerbindlich true .uebereinkommenVerweistAufNationalesRecht = true ∧
+    verjaehrungsschutzArt12 .fuerBeideParteienVerbindlich true .uebereinkommenVerweistAufNationalesRecht = false := by
   decide
 
 /-- **EuGH *Menini und Rampanelli* (Rs. C-75/16, `ECLI:EU:C:2017:457`):**
