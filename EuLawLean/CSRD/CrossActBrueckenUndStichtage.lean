@@ -125,13 +125,26 @@ def zitat_dsgvo_art17_3_b : Zitat :=
 /-! ## Brücke 1: CSRD × CSDDD Omnibus I (`EuLawLean.CSDDD.*`) -/
 
 /-- Sachverhalt für den Live-Abgleich zwischen CSRD (`02013L0034-20260318`) und CSDDD
-    (`02024L1760-20260318`) nach Omnibus I (`32026L0470`). -/
+    (`02024L1760-20260318`) nach Omnibus I (`32026L0470`).
+    * **Zuordnung des Drittlands-Sachverhalts (`csrdDrittlandArt40aFall`):** Bezieht sich eindeutig
+      auf **dasselbe nach Art. 16 CSDDD geprüfte Drittlandsunternehmen** (bzw. dessen gemäß
+      Art. 40a RL 2013/34/EU berichtspflichtige EU-Tochterunternehmen oder EU-Zweigniederlassungen
+      i. S. d. Art. 16 Abs. 2 CSDDD). Bei EU-Unternehmen (`csdddGeltungFall.gruendungsOrt =
+      .mitgliedstaat _`) findet Art. 40a keine Anwendung (`.nein`). -/
 structure CsrdCsdddFall where
   csrdFassung : FassungCSRD := .omnibusI2026
   csdddFassung : CSDDD.CsdddFassung := .omnibusI2026
   csrdLesartBezugsjahr : LesartBezugsjahrOmnibusI := .laufendesGeschaeftsjahrEnFr
   csrdEinzelFall : EinzelBerichtFallArt19a
   csrdKonzernFall : KonzernBerichtFallArt29a
+  /-- Optionaler Art.-40a-Drittlands-Sachverhalt **desselben nach Art. 16 CSDDD geprüften
+      Drittlandsunternehmens** (einschließlich seiner erfassten EU-Töchter/Zweigniederlassungen
+      nach Art. 40a RL 2013/34/EU / Art. 16 Abs. 2 CSDDD; `none` liefert für `.drittland _`
+      ehrlich `.offen`). -/
+  csrdDrittlandArt40aFall : Option DrittlandFallArt40a := none
+  /-- Maßgeblicher Geschäftsjahresbeginn für die Art.-40a-Prüfung (Standard: `20300101`,
+      nach Anwendungsbeginn Welle 4 ab `20280101` und im Geltungszeitraum der CSDDD Omnibus I). -/
+  csrdArt40aStichtag : DatumZahl := 20300101
   csdddGeltungFall : CSDDD.GeltungsFallArt2
   csdddHoldingFall : CSDDD.HoldingBefreiungFallArt2Abs3
 deriving DecidableEq, Repr
@@ -140,6 +153,10 @@ deriving DecidableEq, Repr
 structure CsrdCsdddAbgleich where
   csrdEinzelPflicht : Ergebnis
   csrdKonzernPflicht : Ergebnis
+  /-- Drittlands-Nachhaltigkeitsberichtspflicht nach Art. 40a RL 2013/34/EU für dasselbe nach
+      Art. 16 CSDDD geprüfte Unternehmen (bei `.mitgliedstaat _` stets `.nein`; bei `.drittland _`
+      über `art40aBerichtspflichtig`, bei fehlendem `csrdDrittlandArt40aFall` ehrlich `.offen`). -/
+  csrdDrittlandPflichtArt40a : Ergebnis
   csdddGeltung : Ergebnis
   /-- Offenlegungspflicht über den Klimaschutz- und 1,5-°C-Übergangsplan in Art. 19a Abs. 2 Buchst. a
       Ziff. iii CSRD (besteht für berichtspflichtige Unternehmen auch nach Omnibus I fort!). -/
@@ -157,18 +174,19 @@ structure CsrdCsdddAbgleich where
   /-- Zwingend fortbestehende gemeinsame Haftung der befreiten Holding nach Art. 2 Abs. 3 UAbs. 3 CSDDD
       (bei fehlender CSDDD-Geltung stets `.nein`!). -/
   csdddHoldingGemeinsameHaftung : Ergebnis
-  /-- Schnittstelle **Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD**: Greift im Wortlaut des
-      Art. 16 Abs. 2 CSDDD die Ausnahme von der eigenen jährlichen CSDDD-Erklärung (Art. 16 Abs. 1)?
-      Art. 16 Abs. 2 CSDDD nennt ausdrücklich nur Unternehmen, die Art. 19a, 29a oder 40a
-      unterliegen oder nach Art. 19a Abs. 9 / Art. 29a Abs. 8 (Tochterbefreiung) ausgenommen sind —
-      das neue Holding-Wahlrecht des **Art. 29a Abs. 7a** bleibt unerwähnt! -/
+  /-- Schnittstelle **Art. 16 Abs. 2 CSDDD × Art. 19a / 29a / 40a / 29a Abs. 7a CSRD**: Greift im
+      Wortlaut des Art. 16 Abs. 2 CSDDD die Ausnahme von der eigenen jährlichen CSDDD-Erklärung
+      (Art. 16 Abs. 1)? Art. 16 Abs. 2 CSDDD nennt ausdrücklich Unternehmen, die Art. 19a, 29a
+      **oder 40a** unterliegen oder nach Art. 19a Abs. 9 / Art. 29a Abs. 8 (Tochterbefreiung)
+      ausgenommen sind — das neue Holding-Wahlrecht des **Art. 29a Abs. 7a** bleibt unerwähnt! -/
   csdddArt16Abs2AusnahmeWortlautGedeckt : Ergebnis
 deriving DecidableEq, Repr
 
-/-- **Schnittstelle Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD:** Prüft den Wortlaut der
-    Befreiung von der jährlichen CSDDD-Erklärung (Art. 16 Abs. 1 CSDDD). Erfasst im Wortlaut
-    Unternehmen, die Art. 19a, 29a oder 40a RL 2013/34/EU unterliegen oder nach Art. 19a Abs. 9
-    bzw. Art. 29a Abs. 8 befreit sind — erwähnt aber das Holding-Wahlrecht des Art. 29a Abs. 7a nicht! -/
+/-- **Schnittstelle Art. 16 Abs. 2 CSDDD × Art. 19a / 29a / 40a / 29a Abs. 7a CSRD:** Prüft den
+    Wortlaut der Befreiung von der jährlichen CSDDD-Erklärung (Art. 16 Abs. 1 CSDDD). Erfasst im
+    Wortlaut Unternehmen, die Art. 19a, 29a oder 40a RL 2013/34/EU unterliegen oder nach
+    Art. 19a Abs. 9 bzw. Art. 29a Abs. 8 befreit sind — erwähnt aber das Holding-Wahlrecht des
+    Art. 29a Abs. 7a nicht! -/
 def csdddArt16Abs2WortlautAusnahme (unterliegtArt19aOder29aOder40a : Ergebnis)
     (befreitNachArt19aAbs9Oder29aAbs8 : Option Bool := some false) : Ergebnis :=
   ergebnisOder unterliegtArt19aOder29aOder40a
@@ -176,14 +194,28 @@ def csdddArt16Abs2WortlautAusnahme (unterliegtArt19aOder29aOder40a : Ergebnis)
 
 /-- **Brücke 1 (Live-Aufruf `EuLawLean.CSDDD.*`, `SR-8`):**
     Vergleicht Geltungsbereich, Übergangsplan-Regime, Holding-Befreiung und die
-    Art.-16-Abs.-2-CSDDD-Schnittstelle zwischen CSRD und CSDDD unter realen Funktionsaufrufen
-    beider Pakete. Propagiert die berechnete CSDDD-Geltung (`csdddGelt`) sowie den
-    Oberste-Mutter-Status zwingend in `CSDDD.holdingBefreiungWirksamArt2Abs3` und
-    `CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3` (bei `csdddGelt = .nein` stets `.nein`!). -/
+    Art.-16-Abs.-2-CSDDD-Schnittstelle zwischen CSRD (Art. 19a, Art. 29a **und Art. 40a**) und
+    CSDDD unter realen Funktionsaufrufen beider Pakete.
+    * Propagiert die berechnete CSDDD-Geltung (`csdddGelt`) sowie den Oberste-Mutter-Status
+      zwingend in `CSDDD.holdingBefreiungWirksamArt2Abs3` und
+      `CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3` (bei `csdddGelt = .nein` stets `.nein`!).
+    * Ordnet die Art.-40a-Pflicht eindeutig über `fall.csdddGeltungFall.gruendungsOrt` demselben
+      nach Art. 16 CSDDD geprüften Drittlandsunternehmen (bzw. seinen erfassten EU-Töchtern /
+      EU-Zweigniederlassungen nach Art. 40a / Art. 16 Abs. 2 CSDDD) zu: bei `.mitgliedstaat _`
+      stets `.nein`; bei `.drittland _` live über `art40aBerichtspflichtig` (bei `none` ehrlich
+      `.offen`) und speist `csrdEinzel ∨ csrdKonzern ∨ csrdArt40a` in
+      `csdddArt16Abs2WortlautAusnahme` ein. -/
 def brueckeCsrdCsddd (fall : CsrdCsdddFall)
     (befreitNachArt19aAbs9Oder29aAbs8 : Option Bool := some false) : CsrdCsdddAbgleich :=
   let csrdEinzel := art19aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdLesartBezugsjahr fall.csrdEinzelFall
   let csrdKonzern := art29aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdKonzernFall fall.csrdLesartBezugsjahr
+  let csrdArt40a :=
+    match fall.csdddGeltungFall.gruendungsOrt with
+    | .mitgliedstaat _ => .nein
+    | .drittland _ =>
+      match fall.csrdDrittlandArt40aFall with
+      | some df => art40aBerichtspflichtig fall.csrdFassung fall.csrdArt40aStichtag df
+      | none => .offen
   let csdddGelt := CSDDD.faelltInGeltungsbereichArt2 fall.csdddFassung fall.csdddGeltungFall
   let csdddKlima := CSDDD.klimaplanPflichtArt22 fall.csdddFassung csdddGelt
   let csrdHold := holdingBefreiungGreiftArt29aAbs7a fall.csrdFassung fall.csrdKonzernFall
@@ -196,9 +228,11 @@ def brueckeCsrdCsddd (fall : CsrdCsdddFall)
   let csdddHold := CSDDD.holdingBefreiungWirksamArt2Abs3 effektiverCsdddHoldingFall
   let csdddHaft := CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3 effektiverCsdddHoldingFall
   let csrdPflichtAktiv := ergebnisOder csrdEinzel csrdKonzern
-  let art16Ausnahme := csdddArt16Abs2WortlautAusnahme csrdPflichtAktiv befreitNachArt19aAbs9Oder29aAbs8
+  let csrdArt19aOder29aOder40a := ergebnisOder csrdEinzel (ergebnisOder csrdKonzern csrdArt40a)
+  let art16Ausnahme := csdddArt16Abs2WortlautAusnahme csrdArt19aOder29aOder40a befreitNachArt19aAbs9Oder29aAbs8
   { csrdEinzelPflicht := csrdEinzel
     csrdKonzernPflicht := csrdKonzern
+    csrdDrittlandPflichtArt40a := csrdArt40a
     csdddGeltung := csdddGelt
     csrdUebergangsplanOffenlegungArt19a := csrdPflichtAktiv
     csdddKlimaplanUmsetzungArt22 := csdddKlima
@@ -518,7 +552,7 @@ def stichtagSynopseCSRD : List (DatumZahl × String) :=
   , (stichtagWelle1Beginn, "Welle 1: Geschäftsjahre ab 1. 1. 2024 (große PIE > 500, Art. 5 Abs. 2 Buchst. a)")
   , (stichtagDrittlandEsrsAlt, "Ursprüngliche Frist Drittlands-ESRS (Art. 40b a. F. RL (EU) 2022/2464; durch RL (EU) 2024/1306 auf 30. 6. 2026 verschoben)")
   , (stichtagCsrdUmsetzung, "Umsetzungsfrist CSRD (Art. 5 Abs. 1)")
-  , (stichtagWelle2Alt, "Ursprünglicher Beginn Welle 2 (Art. 5 Abs. 2 Buchst. b a. F.) sowie Beginn Welle-1-Opt-out 2025–2026 (Art. 5 Abs. 2 UAbs. 4) & Drittlandsprüfer-Übergang (Art. 45 Abs. 5b)")
+  , (stichtagWelle2Alt, "Ursprünglicher Beginn Welle 2 (Art. 5 Abs. 2 Buchst. b a. F.) sowie Beginn Welle-1-Opt-out 2025–2026 (Art. 5 Abs. 2 UAbs. 5) & Drittlandsprüfer-Übergang (Art. 45 Abs. 5b)")
   , (stichtagStopTheClockInkrafttreten, "Inkrafttreten Stop-the-Clock-RL (EU) 2025/794 (Art. 4)")
   , (stichtagStopTheClockUmsetzung, "Umsetzungsfrist Stop-the-Clock-RL (Art. 3 Abs. 1)")
   , (stichtagWelle3Alt, "Ursprünglicher Beginn Welle 3: börsennotierte KMU / SNCI / firmeneigene Versicherer (Art. 5 Abs. 2 Buchst. c a. F.; Stop-the-Clock → 2028, Omnibus I gestrichen)")
@@ -526,7 +560,7 @@ def stichtagSynopseCSRD : List (DatumZahl × String) :=
   , (stichtagDrittlandEsrs, "Verschobene Frist Drittlands-ESRS (Art. 40b RL 2013/34/EU i. d. F. RL (EU) 2024/1306)")
   , (stichtagFreiwilligeStandardsArt29ca, "Frist freiwillige VSME-Standards (Art. 29ca Abs. 1)")
   , (stichtagEsrsUeberarbeitungOmnibusErwG18, "6-Monats-Ziel ESRS-Vereinfachung (ErwG 18 Omnibus I)")
-  , (stichtagWelle1EndeOmnibusI, "Ende Begrenzungs- und Opt-out-Zeitraum Welle 1 (Art. 5 Abs. 2 UAbs. 1 Buchst. a & UAbs. 4)")
+  , (stichtagWelle1EndeOmnibusI, "Ende Begrenzungs- und Opt-out-Zeitraum Welle 1 (Art. 5 Abs. 2 UAbs. 1 Buchst. a & UAbs. 5)")
   , (stichtagWelle2Neu, "Welle 2 Omnibus I (und Stop-the-Clock): Geschäftsjahre ab 1. 1. 2027 (> 450 Mio. EUR & > 1 000, Art. 5 Abs. 2 Buchst. b)")
   , (stichtagIaspGrenzueberschreitend, "Grenzüberschreitender IASP-Dienstleistungspass (Art. 34 Abs. 5)")
   , (stichtagOmnibusICsrdUmsetzung, "Umsetzungsfrist Omnibus I Art. 1–3 (Art. 5 Abs. 1 UAbs. 1 RL (EU) 2026/470)")
@@ -652,8 +686,8 @@ theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
         · exact hwegok
         · exact verfeinert_refl .nein
 
-/-- **Brücke 1 (Beweis, `SR-8` + `Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a CSRD`):**
-    Drei vollständig widerspruchsfreie Zeugenfälle unter Omnibus I:
+/-- **Brücke 1 (Beweis, `SR-8` + `Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a / Art. 40a CSRD`):**
+    Vier vollständig widerspruchsfreie Zeugenfälle unter Omnibus I:
     1. **Zwischenkorridor (`2 500` Besch. / `900 Mio. EUR`):** CSRD `.ja`, CSDDD `.nein` — und wegen
        Geltungspropagation bleiben sowohl `csdddHoldingBefreiungArt2Abs3` als auch
        `csdddHoldingGemeinsameHaftung` zwingend `.nein`!
@@ -661,22 +695,31 @@ theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
        Großunternehmen (`6 000` Besch. / `2 Mrd. EUR`):** CSRD `.ja` **und** CSDDD `.ja`, zugleich
        CSRD-Übergangsplan-Offenlegung `.ja` vs. CSDDD-Art.-22-Umsetzungspflicht `.nein`!
     3. **Beteiligungsgesellschafts-Asymmetrie & Art.-16-Abs.-2-Schnittstelle bei einer in BEIDEN
-       Richtlinien erfassten obersten Finanzholding (`6 000` Konzern-Besch. / `2 Mrd. EUR` Konzern-Umsatz):**
+       Richtlinien erfassten obersten EU-Finanzholding (`6 000` Konzern-Besch. / `2 Mrd. EUR` Konzern-Umsatz):**
        (a) Bei erteilter CSDDD-Befreiung greifen beide Holdingbefreiungen, jedoch nur in der CSDDD
            mit zwingender gemeinsamer Haftung (`.ja`);
-       (b) Übt dieselbe CSDDD-pflichtige Holding ohne CSDDD-Art.-2-Abs.-3-Befreiung das
+       (b) Übt dieselbe CSDDD-pflichtige EU-Holding ohne CSDDD-Art.-2-Abs.-3-Befreiung das
            CSRD-Holdingwahlrecht nach Art. 29a Abs. 7a aus (`csrdKonzernPflicht = .nein`,
-           `csrdEinzelPflicht = .nein`), greift die Wortlaut-Ausnahme des **Art. 16 Abs. 2 CSDDD**
-           nicht (`.nein`), da Art. 16 Abs. 2 nur Art. 19a Abs. 9 und Art. 29a Abs. 8 nennt! -/
+           `csrdEinzelPflicht = .nein`, `csrdDrittlandPflichtArt40a = .nein`), greift die
+           Wortlaut-Ausnahme des **Art. 16 Abs. 2 CSDDD** nicht (`.nein`), da Art. 16 Abs. 2 nur
+           Art. 19a, 29a, 40a sowie Art. 19a Abs. 9 und Art. 29a Abs. 8 nennt!
+    4. **CSDDD-pflichtiges Drittlandsunternehmen × Art. 40a CSRD (`gruendungsOrt = .drittland _`):**
+       (a) Mit qualifizierter EU-Zweigniederlassung (`> 450 Mio. EUR` EU-Umsatz über 2 Jahre,
+           Zweigniederlassung `> 200 Mio. EUR`, ohne Art.-40a-Holdingbefreiung) greift sowohl
+           `csrdDrittlandPflichtArt40a = .ja` als auch `csdddArt16Abs2AusnahmeWortlautGedeckt = .ja`;
+       (b) Fehlen die Art.-40a-Angaben (`csrdDrittlandArt40aFall := none`) ohne Einzel- oder
+           Konzernpflicht und ohne Abs.-9/Abs.-8-Befreiung, bleiben beide ehrlich `.offen`! -/
 theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
     -- Fall 1: Zwischenkorridor (CSRD ja, CSDDD nein → Holdingbefreiung & gemeinsame Haftung zwingend nein!)
     (let zwischenKorridor : CsrdCsdddFall :=
        { csrdEinzelFall :=
            { rechtsform := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              jahrVorher := ⟨some 500_000_000, some 900_000_000, some 2_500⟩,
              jahrAktuell := ⟨some 500_000_000, some 900_000_000, some 2_500⟩ },
          csrdKonzernFall :=
            { rechtsformMutter := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              istMutterunternehmen := some false },
          csdddGeltungFall :=
            { rechtsform := some .euAnhangIoderII,
@@ -708,10 +751,12 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
     (let doppeltErfasst : CsrdCsdddFall :=
        { csrdEinzelFall :=
            { rechtsform := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              jahrVorher := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
              jahrAktuell := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩ },
          csrdKonzernFall :=
            { rechtsformMutter := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              istMutterunternehmen := some false },
          csdddGeltungFall :=
            { rechtsform := some .euAnhangIoderII,
@@ -744,10 +789,12 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
     (let obersteHolding : CsrdCsdddFall :=
        { csrdEinzelFall :=
            { rechtsform := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              jahrVorher := ⟨some 500_000_000, some 5_000_000, some 20⟩,
              jahrAktuell := ⟨some 500_000_000, some 5_000_000, some 20⟩ },
          csrdKonzernFall :=
            { rechtsformMutter := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
              istMutterunternehmen := some true,
              gruppeVorher := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
              gruppeAktuell := ⟨some 1_000_000_000, some 2_000_000_000, some 6_000⟩,
@@ -788,6 +835,7 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
      -- (a) Gemeinsamer Holdingvergleich im CSDDD-Anwendungsbereich
      r3MitCsdddBefreiung.csrdEinzelPflicht = .nein ∧
      r3MitCsdddBefreiung.csrdKonzernPflicht = .nein ∧
+     r3MitCsdddBefreiung.csrdDrittlandPflichtArt40a = .nein ∧
      r3MitCsdddBefreiung.csdddGeltung = .ja ∧
      r3MitCsdddBefreiung.csrdHoldingBefreiungArt29aAbs7a = .ja ∧
      r3MitCsdddBefreiung.csdddHoldingBefreiungArt2Abs3 = .ja ∧
@@ -797,7 +845,62 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
      r3OhneCsdddBefreiung.csdddGeltung = .ja ∧
      r3OhneCsdddBefreiung.csdddHoldingBefreiungArt2Abs3 = .nein ∧
      r3OhneCsdddBefreiung.csrdHoldingBefreiungArt29aAbs7a = .ja ∧
-     r3OhneCsdddBefreiung.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein) := by
+     r3OhneCsdddBefreiung.csrdDrittlandPflichtArt40a = .nein ∧
+     r3OhneCsdddBefreiung.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein) ∧
+    -- Fall 4: CSDDD-pflichtiges Drittlandsunternehmen × Art. 40a CSRD (EU-Zweigniederlassung > 200 Mio. EUR)
+    (let drittlandBasis : CsrdCsdddFall :=
+       { csrdEinzelFall :=
+           { rechtsform := some .sonstigeNichtErfasst,
+             crdArt2Abs5NationalBefreit := some false },
+         csrdKonzernFall :=
+           { rechtsformMutter := some .sonstigeNichtErfasst,
+             crdArt2Abs5NationalBefreit := some false,
+             istMutterunternehmen := some false },
+         csrdDrittlandArt40aFall :=
+           some
+             { rechtsformVergleichbarAnhangI := some true,
+               euNettoumsatzVorvorjahrEur := some 2_000_000_000,
+               euNettoumsatzVorjahrEur := some 2_000_000_000,
+               hatEuTochter := some false,
+               hatEuZweigstelle := some true,
+               zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt := some true,
+               zweigstelleNettoumsatzVorjahrEur := some 250_000_000,
+               istDrittlandBeteiligungsgesellschaft := some false },
+         csrdArt40aStichtag := 20300101,
+         csdddGeltungFall :=
+           { rechtsform := some .drittlandVergleichbar,
+             gruendungsOrt := .drittland "US",
+             warBereitsErfasst := false,
+             vorvorJahr :=
+               { einzelNettoumsatzEur := some 2_000_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false },
+             vorJahr :=
+               { einzelNettoumsatzEur := some 2_000_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some false } },
+         csdddHoldingFall :=
+           { istObersteMutterImAnwendungsbereich := .nein,
+             haupttaetigkeitAnteileHalten := some false,
+             keineOperativeOderFinanzielleBeteiligung := some false,
+             euTochterBenannt := some false,
+             mittelUndBefugnisseErteilt := some false,
+             aufsichtsbehoerdeHatBefreit := some false } }
+     let r4MitArt40a := brueckeCsrdCsddd drittlandBasis
+     let r4OhneArt40aDaten :=
+       brueckeCsrdCsddd { drittlandBasis with csrdDrittlandArt40aFall := none }
+     -- (a) Qualifizierte EU-Zweigniederlassung nach Art. 40a deckt Art. 16 Abs. 2 CSDDD ab
+     r4MitArt40a.csdddGeltung = .ja ∧
+     r4MitArt40a.csrdEinzelPflicht = .nein ∧
+     r4MitArt40a.csrdKonzernPflicht = .nein ∧
+     r4MitArt40a.csrdDrittlandPflichtArt40a = .ja ∧
+     r4MitArt40a.csdddArt16Abs2AusnahmeWortlautGedeckt = .ja ∧
+     -- (b) Ohne Art.-40a-Sachverhaltsdaten bleibt Art. 16 Abs. 2 CSDDD für Drittland ehrlich `.offen`
+     r4OhneArt40aDaten.csdddGeltung = .ja ∧
+     r4OhneArt40aDaten.csrdEinzelPflicht = .nein ∧
+     r4OhneArt40aDaten.csrdKonzernPflicht = .nein ∧
+     r4OhneArt40aDaten.csrdDrittlandPflichtArt40a = .offen ∧
+     r4OhneArt40aDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) := by
   decide
 
 /-- **Brücke 2 (Beweis, `SR-12`):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR`
@@ -810,6 +913,7 @@ theorem bruecke2_entlastet_von_csrd_aber_sektorpflichtig :
     let fall : SektorSorgfaltCsrdFall :=
       { csrdEinzelFall :=
           { rechtsform := some .anhangIOderII,
+            crdArt2Abs5NationalBefreit := some false,
             jahrVorher := ⟨some 120_000_000, some 200_000_000, some 600⟩,
             jahrAktuell := ⟨some 120_000_000, some 200_000_000, some 600⟩ },
         crmaFall :=
@@ -843,6 +947,7 @@ theorem bruecke2_entlastet_von_csrd_aber_sektorpflichtig :
       { fall with
         csrdEinzelFall :=
           { rechtsform := some .anhangIOderII,
+            crdArt2Abs5NationalBefreit := some false,
             jahrVorher := ⟨some 300_000_000, some 500_000_000, some 950⟩,
             jahrAktuell := ⟨some 300_000_000, some 500_000_000, some 1_100⟩ } }
     resEnFr.csrdOmnibusIPflicht = .nein ∧
