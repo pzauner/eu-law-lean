@@ -294,43 +294,56 @@ inductive CsdddSchadensArtRomII where
 deriving DecidableEq, Repr
 
 /-- Prüft anhand des nach Rom II ermittelten Deliktsstatuts, ob das anwendbare Recht **nicht**
-    das nationale Recht eines EU-Mitgliedstaats ist (Tatbestandsvoraussetzung des Art. 29 Abs. 7 a. F.). -/
+    das nationale Recht eines EU-Mitgliedstaats ist (Tatbestandsvoraussetzung des Art. 29 Abs. 7 a. F.).
+    Ist Rom II nicht anwendbar (`.nichtAnwendbar`, z. B. vor dänischen Gerichten nach Art. 1 Abs. 4
+    Rom II), lässt sich allein aus der Unanwendbarkeit der Rom-II-VO nicht schließen, ob das
+    nationale Kollisionsrecht Dänemarks ein Drittstaatsstatut beruft → ehrlich `.offen`! -/
 def statutIstKeinMitgliedstaatsrecht : RomII.Rechtsbestimmung → Ergebnis
   | .recht (.drittstaat _) => .ja
   | .recht (.mitgliedstaat _) => .nein
   | .unionsrechtsaktUnmittelbar => .nein
-  | .nichtAnwendbar => .nein
+  | .nichtAnwendbar => .offen
   | .offen => .offen
 
 /-- Ergebnis der kollisionsrechtlichen Prüfung nach Rom II × CSDDD Art. 29 Abs. 7 (a. F. vs. n. F.). -/
 structure RomIICsdddAbgleich where
-  /-- Nach Rom II (Art. 4 bzw. Art. 7) grundsätzlich berufenes Deliktsstatut (live aus `RomII`). -/
+  /-- Nach Rom II (Art. 4 bzw. Art. 7) grundsätzlich berufenes Deliktsstatut (live aus `RomII`).
+      Vor dänischen Gerichten (`.DK`) wegen Art. 1 Abs. 4 Rom II stets `.nichtAnwendbar`. -/
   deliktsstatutRomII : RomII.Rechtsbestimmung
   /-- Ordnet **Art. 29 Abs. 7 a. F.** selbst den zwingenden Vorrang des Umsetzungsrechts an?
-      * Nur unter `erstfassung2024` / `stopTheClock2025`, nur vor Rom-II-Mitgliedstaaten (nicht `.DK`)
-        und **ausschließlich dann, wenn das nach Rom II anwendbare Recht kein Mitgliedstaatsrecht
-        ist** (bei z. B. französischem Deliktsstatut vor deutschem Forum → `.nein`!).
+      * Nur unter `erstfassung2024` / `stopTheClock2025` und **ausschließlich dann, wenn das nach
+        dem einschlägigen Kollisionsrecht berufene Statut kein Mitgliedstaatsrecht ist** (bei z. B.
+        französischem Deliktsstatut vor deutschem Forum → `.nein`!).
+      * Nach Art. 29 Abs. 7 i. V. m. Art. 39 `RL (EU) 2024/1760` a. F. waren auch **dänische
+        Gerichte** (`.DK`) vom eigenständigen Richtlinienvorrang erfasst, sofern das nach dänischem
+        nationalem IPR berufene Statut Drittstaatsrecht war (`drittstaatsstatutNachNationalemIpr`:
+        `none` → `.offen`, `some true` → `.ja`, `some false` → `.nein`).
       * Unter `omnibusI2026` stets `.nein` (Art. 29 Abs. 7 wurde gestrichen). -/
   richtlinienVorrangArt29Abs7 : Ergebnis
   /-- Greift unabhängig von Art. 29 Abs. 7 a. F. eine **eigenständige Eingriffsnorm des Forums**
-      nach Art. 16 Rom II ein (`nationalesForumOrdnetEingriffsnormAn`, vor `.DK` stets `.nein`)? -/
+      nach Art. 16 Rom II ein (`nationalesForumOrdnetEingriffsnormAn`; vor `.DK` wegen Art. 1 Abs. 4
+      Rom II stets `.nein`)? -/
   eigenstaendigeForumEingriffsnormArt16RomII : Ergebnis
   /-- Gesamtergebnis für den Eingriffsnorm-Durchgriff nach **Art. 16 Rom II**
       (Disjunktion aus Richtlinienvorrang nach Art. 29 Abs. 7 a. F. und eigenständiger
-      Forum-Eingriffsnorm). -/
+      Forum-Eingriffsnorm; vor `.DK` wegen Art. 1 Abs. 4 Rom II stets `.nein`, weil Art. 16 Rom II
+      in Dänemark nicht gilt!). -/
   forumEingriffsnormArt16RomII : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Brücke 2 (Live-Aufruf `EuLawLean.RomII.*`):**
     Bestimmt zuerst das Deliktsstatut (`art4DeliktRecht` / `art7UmweltRecht`), prüft anschließend
     den historischen Richtlinienvorrang des **Art. 29 Abs. 7 a. F.** streng gegen den
-    Drittstaatsstatut-Status des ermittelten Statuts und beurteilt eine eigenständige
-    Eingriffsnorm des Forums (`art16EingriffsnormAnwendbar`) gesondert. -/
+    Drittstaatsstatut-Status des ermittelten Statuts (vor dänischen Gerichten mangels Rom-II-Geltung
+    über `drittstaatsstatutNachNationalemIpr`, Art. 29 Abs. 7 i. V. m. Art. 39 a. F.) und beurteilt
+    den Eingriffsnorm-Durchgriff nach **Art. 16 Rom II** (`art16EingriffsnormAnwendbar`, vor `.DK`
+    nach Art. 1 Abs. 4 Rom II stets `.nein`) gesondert. -/
 def brueckeRomIICsddd
     (fassung : CsdddFassung)
     (forum : Mitgliedstaat)
     (schaden : CsdddSchadensArtRomII)
-    (nationalesForumOrdnetEingriffsnormAn : Option Bool := none) : RomIICsdddAbgleich :=
+    (nationalesForumOrdnetEingriffsnormAn : Option Bool := none)
+    (drittstaatsstatutNachNationalemIpr : Option Bool := none) : RomIICsdddAbgleich :=
   let statut :=
     if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then .nichtAnwendbar
     else
@@ -338,18 +351,21 @@ def brueckeRomIICsddd
       | .menschenrechteArt4 d => RomII.art4DeliktRecht d
       | .umweltschaedigungArt7 u => RomII.art7UmweltRecht u
   let rlVorrang : Ergebnis :=
-    if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then .nein
-    else
-      match fassung with
-      | .omnibusI2026 => .nein
-      | .erstfassung2024 | .stopTheClock2025 =>
+    match fassung with
+    | .omnibusI2026 => .nein
+    | .erstfassung2024 | .stopTheClock2025 =>
+      if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then
+        optionBoolZuErgebnis drittstaatsstatutNachNationalemIpr
+      else
         match statutIstKeinMitgliedstaatsrecht statut with
         | .ja => RomII.art16EingriffsnormAnwendbar forum (.mitgliedstaat forum) (some true)
         | .nein => .nein
         | .offen => .offen
   let eigenstaendig :=
     RomII.art16EingriffsnormAnwendbar forum (.mitgliedstaat forum) nationalesForumOrdnetEingriffsnormAn
-  let gesamt := ergebnisOder rlVorrang eigenstaendig
+  let gesamt : Ergebnis :=
+    if !RomII.istRomIIMitgliedstaat (.mitgliedstaat forum) then .nein
+    else ergebnisOder rlVorrang eigenstaendig
   { deliktsstatutRomII := statut
     richtlinienVorrangArt29Abs7 := rlVorrang
     eigenstaendigeForumEingriffsnormArt16RomII := eigenstaendig
@@ -699,8 +715,13 @@ theorem bruecke1_hinweisgeber_zweispurigkeit_und_stichtag :
     * **Umweltschaden in Drittstaat (`"BD"`), Handlungsort/Zentrale in `DE`:**
       Über das Wahlrecht des **Art. 7 Rom II** kann der Geschädigte auch *nach* Omnibus I
       weiterhin deutsches Recht (`.recht (.mitgliedstaat .DE)`) wählen — selbst ohne Art. 29 Abs. 7!
-    * **Dänemark-Ausschluss (`Art. 1 Abs. 4 Rom II`):** Vor einem dänischen Gericht (`.DK`) greift
-      Art. 16 Rom II selbst unter altem Art. 29 Abs. 7 niemals (`.nein`). -/
+    * **Dänemark-Sonderlage (`Art. 1 Abs. 4 Rom II` vs. `Art. 29 Abs. 7 & Art. 39 CSDDD` a. F.):**
+      Vor einem dänischen Gericht (`.DK`) bleibt `deliktsstatutRomII = .nichtAnwendbar` und
+      `forumEingriffsnormArt16RomII = .nein` (Art. 16 Rom II gilt nicht in Dänemark). Der
+      eigenständige Richtlinienvorrang nach Art. 29 Abs. 7 a. F. (`richtlinienVorrangArt29Abs7`)
+      erfasste jedoch auch Dänemark und richtet sich nach dem durch dänisches nationales IPR
+      berufenen Statut (`none` → `.offen`, `some true` → `.ja`, `some false` → `.nein`; unter
+      `omnibusI2026` auch bei `some true` stets `.nein`). -/
 theorem bruecke2_romII_omnibusI_eingriffsnorm_und_umweltasymmetrie :
     let menschenrechtsFallDrittstaat : RomII.DeliktFall := {
       handlungsort := .mitgliedstaat .DE
@@ -741,6 +762,15 @@ theorem bruecke2_romII_omnibusI_eingriffsnorm_und_umweltasymmetrie :
       brueckeRomIICsddd .omnibusI2026 .DE (.umweltschaedigungArt7 umweltFallMitWahl) (some false)
     let mrDaenemark :=
       brueckeRomIICsddd .erstfassung2024 .DK (.menschenrechteArt4 menschenrechtsFallDrittstaat) (some true)
+    let mrDaenemarkDrittstaat :=
+      brueckeRomIICsddd .erstfassung2024 .DK (.menschenrechteArt4 menschenrechtsFallDrittstaat)
+        (some true) (some true)
+    let mrDaenemarkMitgliedstaat :=
+      brueckeRomIICsddd .erstfassung2024 .DK (.menschenrechteArt4 menschenrechtsFallDrittstaat)
+        (some true) (some false)
+    let mrDaenemarkOmnibus :=
+      brueckeRomIICsddd .omnibusI2026 .DK (.menschenrechteArt4 menschenrechtsFallDrittstaat)
+        (some true) (some true)
     mrAltDrittstaat.deliktsstatutRomII = .recht (.drittstaat "BD") ∧
     mrAltDrittstaat.richtlinienVorrangArt29Abs7 = .ja ∧
     mrAltDrittstaat.forumEingriffsnormArt16RomII = .ja ∧
@@ -754,9 +784,18 @@ theorem bruecke2_romII_omnibusI_eingriffsnorm_und_umweltasymmetrie :
     mrNeuNein.forumEingriffsnormArt16RomII = .nein ∧
     umweltNeu.deliktsstatutRomII = .recht (.mitgliedstaat .DE) ∧
     umweltNeu.forumEingriffsnormArt16RomII = .nein ∧
+    statutIstKeinMitgliedstaatsrecht .nichtAnwendbar = .offen ∧
     mrDaenemark.deliktsstatutRomII = .nichtAnwendbar ∧
-    mrDaenemark.richtlinienVorrangArt29Abs7 = .nein ∧
-    mrDaenemark.forumEingriffsnormArt16RomII = .nein := by
+    mrDaenemark.richtlinienVorrangArt29Abs7 = .offen ∧
+    mrDaenemark.eigenstaendigeForumEingriffsnormArt16RomII = .nein ∧
+    mrDaenemark.forumEingriffsnormArt16RomII = .nein ∧
+    mrDaenemarkDrittstaat.deliktsstatutRomII = .nichtAnwendbar ∧
+    mrDaenemarkDrittstaat.richtlinienVorrangArt29Abs7 = .ja ∧
+    mrDaenemarkDrittstaat.forumEingriffsnormArt16RomII = .nein ∧
+    mrDaenemarkMitgliedstaat.richtlinienVorrangArt29Abs7 = .nein ∧
+    mrDaenemarkMitgliedstaat.forumEingriffsnormArt16RomII = .nein ∧
+    mrDaenemarkOmnibus.richtlinienVorrangArt29Abs7 = .nein ∧
+    mrDaenemarkOmnibus.forumEingriffsnormArt16RomII = .nein := by
   decide
 
 /-- **Brücke 3 (Beweis — Brüssel Ia × EU-Unternehmen vs. Drittlandsunternehmen, Art.-6-Vorbehalte & Drittstaatentochter):**
