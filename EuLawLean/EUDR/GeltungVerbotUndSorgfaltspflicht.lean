@@ -1057,6 +1057,11 @@ inductive RisikoKategorieLand where
   | hoch
 deriving DecidableEq, Repr
 
+/-- Alle drei Länder-Risikostufen nach Art. 29 Abs. 1–2 (für Vollständigkeitsprüfungen nach
+    Art. 16 Abs. 8–11). -/
+def RisikoKategorieLand.alle : List RisikoKategorieLand :=
+  [.gering, .normal, .hoch]
+
 /-- Sachverhalt zur Prüfung der vereinfachten Sorgfaltspflicht nach Art. 13 Abs. 1–2. -/
 structure VereinfachteSorgfaltLageArt13 where
   /-- Wurden *alle* relevanten Rohstoffe und Erzeugnisse in Ländern oder Landesteilen mit
@@ -1183,10 +1188,13 @@ deriving DecidableEq, Repr
       Spartennachweis nach Art. 2 Nr. 15a): Art. 4a befreit nicht von Art. 11 Abs. 2 und
       Art. 12 Abs. 3; Art. 13 befreit von **Art. 10 und Art. 11** (einschl. Art. 11 Abs. 2),
       lässt aber **Art. 12 Abs. 3** für Nicht-KMU unberührt!
-    * Für `.nachgelagerterMarktteilnehmer` und `.haendler`: prüft Lieferkettendaten (Art. 5 Abs. 3),
-      Referenznummern oder überprüfbare reine Übergangsware (nicht Mischchargen!) sowie für
-      Nicht-KMU Registrierung (Abs. 2), Vorab-Behördenunterrichtung (Abs. 6 Satz 1) und
-      Bedenken-Überprüfung (Abs. 6 Satz 2–3). -/
+    * Für `.nachgelagerterMarktteilnehmer` und `.haendler`: prüft regulär Lieferkettendaten
+      (Art. 5 Abs. 3), Referenznummern sowie für Nicht-KMU Registrierung (Abs. 2),
+      Vorab-Behördenunterrichtung (Abs. 6 Satz 1) und Bedenken-Überprüfung (Abs. 6 Satz 2–3).
+      Nach Abschnitt 3 der Kommissionsleitlinie (`52026XC03896`) ist nachgewiesene **reine
+      Übergangsware** (`erstDatum < vorgelagerterBeginn`, keine Mischcharge) auf Akteursebene
+      vollständig von diesen Art.-5-Pflichten (einschl. Nicht-KMU-Registrierung) ausgenommen;
+      bei offenem Nachweis (`none`) ergibt sich `.offen` (Kleene-monoton). -/
 def akteursPflichtenErfuellt (a : AkteursPflichtenLage) : Ergebnis :=
   match a.rolle with
   | .marktteilnehmer | .kleinstOderKleinPrimaererzeuger =>
@@ -1225,7 +1233,13 @@ def akteursPflichtenErfuellt (a : AkteursPflichtenLage) : Ergebnis :=
             (optionBoolNichtZuErgebnis a.begruendeteBedenkenVorHandel)
             (optionBoolZuErgebnis a.ueberpruefungNachArt5Abs6Positiv)
         ergebnisUnd regOk (ergebnisUnd art5Abs6Satz1Ok art5Abs6Satz2_3Ok)
-    ergebnisUnd datenOk (ergebnisUnd refOk nichtKmuArt5Ok)
+    let regulaerOk := ergebnisUnd datenOk (ergebnisUnd refOk nichtKmuArt5Ok)
+    let uebergangBefreit : Ergebnis :=
+      match a.uebergangsware with
+      | .reineUebergangsware erstDatum vorgelagerterBeginn nachweis =>
+        if erstDatum < vorgelagerterBeginn then optionBoolZuErgebnis nachweis else .nein
+      | _ => .nein
+    ergebnisOder uebergangBefreit regulaerOk
 
 /-- Sachverhalt zur Bevollmächtigung nach Art. 6 Abs. 1–3. -/
 structure BevollmaechtigungLageArt6 where
@@ -1245,11 +1259,13 @@ structure BevollmaechtigungLageArt6 where
       Art. 6 Abs. 3? -/
   beauftragungNaechsterNachgelagerterArt6Abs3 : Bool
   /-- Unternehmensgröße des nach Art. 6 Abs. 3 beauftragten nächsten nachgelagerten Marktteilnehmers
-      oder Händlers (darf ausdrücklich *keine* natürliche Person und *kein* Kleinstunternehmen sein!). -/
-  naechsterNachgelagerterGroesse : Unternehmensgroesse := .kleinesUnternehmen
+      oder Händlers (darf ausdrücklich *keine* natürliche Person und *kein* Kleinstunternehmen sein;
+      `none` → ehrlich `.offen` unter Art. 6 Abs. 3). -/
+  naechsterNachgelagerterGroesse : Option Unternehmensgroesse := none
   /-- Hat der nach Art. 6 Abs. 3 beauftragte nächste nachgelagerte Akteur die Erklärung vor seinem
-      Handel im Namen des Marktteilnehmers übermittelt (Art. 6 Abs. 3 Satz 2)? -/
-  erklaerungDurchNaechstenNachgelagertenUebermittelt : Option Bool := some true
+      Handel im Namen des Marktteilnehmers übermittelt (Art. 6 Abs. 3 Satz 2;
+      `none` → ehrlich `.offen` unter Art. 6 Abs. 3)? -/
+  erklaerungDurchNaechstenNachgelagertenUebermittelt : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Ergebnis der Bevollmächtigungsprüfung nach Art. 6 Abs. 1–3.
@@ -1283,8 +1299,14 @@ def pruefeBevollmaechtigungArt6 (b : BevollmaechtigungLageArt6) : Bevollmaechtig
       let abs3Ok : Ergebnis :=
         if !b.beauftragungNaechsterNachgelagerterArt6Abs3 then .ja
         else if !istNatuerlichOderKleinst b.auftraggeberGroesse then .nein
-        else if istNatuerlichOderKleinst b.naechsterNachgelagerterGroesse then .nein
-        else optionBoolZuErgebnis b.erklaerungDurchNaechstenNachgelagertenUebermittelt
+        else
+          let groesseOk : Ergebnis :=
+            match b.naechsterNachgelagerterGroesse with
+            | none => .offen
+            | some g => if istNatuerlichOderKleinst g then .nein else .ja
+          let uebermitteltOk :=
+            optionBoolZuErgebnis b.erklaerungDurchNaechstenNachgelagertenUebermittelt
+          ergebnisUnd groesseOk uebermitteltOk
       ergebnisUnd vollmachtOk (ergebnisUnd kopieOk abs3Ok)
   { bevollmaechtigungKonform := konform, verantwortungArt3BleibtBeiMarktteilnehmer := true }
 
@@ -1525,6 +1547,38 @@ theorem art5_referenznummern_und_uebergangsware_vs_mischcharge :
     akteursPflichtenErfuellt (basis true .mischChargeMitRegulaererWare) = .nein :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+/-- **Kommissionsleitlinie (`52026XC03896`) Abschnitt 3 — Vollständige Ausnahme für reine
+    Übergangsware auf Akteursebene:** Ein nachgelagerter Nicht-KMU-Händler, der ausschließlich
+    nachweislich vor dem Geltungsbeginn des Kleinbetriebs in Verkehr gebrachten Kakao
+    (`20270615 < 20270630`) weiterverkauft, erfüllt `akteursPflichtenErfuellt` (`.ja`), selbst
+    ohne Registrierung im Informationssystem (`some false` oder `none`) und ohne erfasste
+    Referenznummern (`some false`). Bei ungeklärtem Nachweis (`none`) ergibt sich `.offen`
+    (bzw. `.ja`, wenn reguläre Pflichten erfüllt sind), bei fehlendem Nachweis (`some false`),
+    Mischcharge oder Stichtag-Gleichheit (`20270630 ≥ 20270630`) dagegen `.nein`. -/
+theorem art5_reine_uebergangsware_befreit_nichtkmu_haendler :
+    let fall (reg : Option Bool) (ref : Option Bool) (ueb : UebergangswareStatus) :
+        AkteursPflichtenLage :=
+      { rolle := .haendler, groesse := .nichtKMU,
+        erklaerungOderIdZugewiesen := none, art9InformationenErfuellt := .offen,
+        art13Befreiung := .offen, risikoVernachlaessigbarNachArt10_11 := none,
+        art11Abs2NichtKmuKontrollenUndPruefstelle := none,
+        art12Abs3NichtKmuOeffentlicherBericht := none,
+        imInformationssystemRegistriert := reg,
+        art5LieferkettenDatenGesammelt := some true, lieferantIstMarktteilnehmer := true,
+        referenznummernErfasst := ref, uebergangsware := ueb,
+        einschlaegigeInfoUeberNichtkonformitaetVorHandel := some false,
+        behoerdenUnterrichtungNachArt5Abs6Erfolgt := none,
+        begruendeteBedenkenVorHandel := some false,
+        ueberpruefungNachArt5Abs6Positiv := none }
+    akteursPflichtenErfuellt (fall (some false) (some false) (.reineUebergangsware 20270615 20270630 (some true))) = .ja ∧
+    akteursPflichtenErfuellt (fall none (some false) (.reineUebergangsware 20270615 20270630 (some true))) = .ja ∧
+    akteursPflichtenErfuellt (fall (some false) (some false) (.reineUebergangsware 20270615 20270630 none)) = .offen ∧
+    akteursPflichtenErfuellt (fall (some true) (some true) (.reineUebergangsware 20270615 20270630 none)) = .ja ∧
+    akteursPflichtenErfuellt (fall (some false) (some false) (.reineUebergangsware 20270615 20270630 (some false))) = .nein ∧
+    akteursPflichtenErfuellt (fall (some false) (some false) .mischChargeMitRegulaererWare) = .nein ∧
+    akteursPflichtenErfuellt (fall (some false) (some false) (.reineUebergangsware 20270630 20270630 (some true))) = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 /-- **Art. 4a & Art. 13 Trennung von Art. 10/11 und Art. 12 Abs. 3:**
     1. Ein Nicht-KMU mit Spartennachweis (`.kleinstOderKleinPrimaererzeuger`, `groesse := .nichtKMU`)
        bleibt ohne Art.-13-Befreiung an Art. 11 Abs. 2 (`.nein` bei fehlenden Kontrollen) und stets
@@ -1574,32 +1628,52 @@ theorem art5_abs6_vorab_behoerdenunterrichtung_unabhaengig_von_bedenken :
     akteursPflichtenErfuellt (fall (some true)) = .ja := ⟨rfl, rfl, rfl⟩
 
 /-- **Art. 6 Abs. 1–3 Bevollmächtigung:** Ein Kleinstunternehmen kann ein kleines (nicht-Kleinst-)
-    nachgelagertes Unternehmen beauftragen (`.ja`), nicht aber ein weiteres Kleinstunternehmen
-    (`.nein`); ein Nicht-KMU kann Art. 6 Abs. 3 nicht nutzen (`.nein`); die Art.-3-Verantwortung
-    bleibt stets beim Marktteilnehmer (`true`). -/
+    nachgelagertes Unternehmen bei nachgewiesener Vorab-Übermittlung beauftragen (`.ja`), nicht
+    aber ein weiteres Kleinstunternehmen (`.nein`); ein Nicht-KMU kann Art. 6 Abs. 3 nicht nutzen
+    (`.nein`); fehlen Größe und Übermittlungsnachweis (Defaults `none`), bleibt die Prüfung ehrlich
+    `.offen`, während jede widerlegte Teilvoraussetzung auch bei offenem Partnerfeld `.nein` liefert. -/
 theorem art6_bevollmaechtigung_voraussetzungen :
     (pruefeBevollmaechtigungArt6
       { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
         vollmachtErteilt := some true, vollmachtKopieAngefordert := true,
         vollmachtKopieSprachkonformVorgelegt := some true,
         beauftragungNaechsterNachgelagerterArt6Abs3 := true,
-        naechsterNachgelagerterGroesse := .kleinesUnternehmen,
+        naechsterNachgelagerterGroesse := some .kleinesUnternehmen,
         erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .ja ∧
     (pruefeBevollmaechtigungArt6
       { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
         vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
         vollmachtKopieSprachkonformVorgelegt := none,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true }).bevollmaechtigungKonform = .offen ∧
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
+        vollmachtKopieSprachkonformVorgelegt := none,
         beauftragungNaechsterNachgelagerterArt6Abs3 := true,
-        naechsterNachgelagerterGroesse := .kleinstunternehmen,
+        naechsterNachgelagerterGroesse := none,
+        erklaerungDurchNaechstenNachgelagertenUebermittelt := some false }).bevollmaechtigungKonform = .nein ∧
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
+        vollmachtKopieSprachkonformVorgelegt := none,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true,
+        naechsterNachgelagerterGroesse := some .kleinstunternehmen,
+        erklaerungDurchNaechstenNachgelagertenUebermittelt := none }).bevollmaechtigungKonform = .nein ∧
+    (pruefeBevollmaechtigungArt6
+      { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .kleinstunternehmen,
+        vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
+        vollmachtKopieSprachkonformVorgelegt := none,
+        beauftragungNaechsterNachgelagerterArt6Abs3 := true,
+        naechsterNachgelagerterGroesse := some .kleinstunternehmen,
         erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .nein ∧
     (pruefeBevollmaechtigungArt6
       { auftraggeberRolle := .marktteilnehmer, auftraggeberGroesse := .nichtKMU,
         vollmachtErteilt := some true, vollmachtKopieAngefordert := false,
         vollmachtKopieSprachkonformVorgelegt := none,
         beauftragungNaechsterNachgelagerterArt6Abs3 := true,
-        naechsterNachgelagerterGroesse := .nichtKMU,
+        naechsterNachgelagerterGroesse := some .nichtKMU,
         erklaerungDurchNaechstenNachgelagertenUebermittelt := some true }).bevollmaechtigungKonform = .nein :=
-  ⟨rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Adressatenlücke bei Wiederausfuhr von Drittlandsrohstoffen (Art. 4 Abs. 5 S. 2 & Art. 5 Abs. 5 S. 2
     vs. Art. 5 Abs. 6 S. 1):** Bei aus Deutschland (`.DE`) wiederausgeführtem brasilianischem Kaffee
@@ -1658,5 +1732,45 @@ theorem vereinfachteSorgfaltArt13_monoton
   · simp [h, ergebnisInfoLe]
   · simp only [h, Bool.false_eq_true, ↓reduceIte]
     exact ergebnisUnd_monoton hg hr
+
+/-- **Kleene-Monotonie von `pruefeBevollmaechtigungArt6` (Art. 6 Abs. 3):**
+    Wird die unbekannte Größe des nächsten nachgelagerten Akteurs (`none → some g`) oder der
+    offene Übermittlungsstatus (`none → some u`) präzisiert, bleibt das Ergebnis stets
+    informationsmonoton (`ergebnisInfoLe`). -/
+theorem pruefeBevollmaechtigungArt6_monoton_abs3
+    (rolle : AkteursRolle) (agGroesse : Unternehmensgroesse)
+    (vollmacht : Option Bool) (kopieAnf : Bool) (kopieVorl : Option Bool) (nutztAbs3 : Bool)
+    (g1 g2 : Option Unternehmensgroesse) (u1 u2 : Option Bool)
+    (hg : g1 = none ∨ g1 = g2) (hu : u1 = none ∨ u1 = u2) :
+    ergebnisInfoLe
+      (pruefeBevollmaechtigungArt6
+        { auftraggeberRolle := rolle, auftraggeberGroesse := agGroesse,
+          vollmachtErteilt := vollmacht, vollmachtKopieAngefordert := kopieAnf,
+          vollmachtKopieSprachkonformVorgelegt := kopieVorl,
+          beauftragungNaechsterNachgelagerterArt6Abs3 := nutztAbs3,
+          naechsterNachgelagerterGroesse := g1,
+          erklaerungDurchNaechstenNachgelagertenUebermittelt := u1 }).bevollmaechtigungKonform
+      (pruefeBevollmaechtigungArt6
+        { auftraggeberRolle := rolle, auftraggeberGroesse := agGroesse,
+          vollmachtErteilt := vollmacht, vollmachtKopieAngefordert := kopieAnf,
+          vollmachtKopieSprachkonformVorgelegt := kopieVorl,
+          beauftragungNaechsterNachgelagerterArt6Abs3 := nutztAbs3,
+          naechsterNachgelagerterGroesse := g2,
+          erklaerungDurchNaechstenNachgelagertenUebermittelt := u2 }).bevollmaechtigungKonform := by
+  unfold pruefeBevollmaechtigungArt6
+  dsimp only
+  cases rolle <;> cases nutztAbs3 <;> cases agGroesse <;>
+    simp only [Bool.not_true, Bool.not_false, Bool.false_eq_true, ↓reduceIte] <;>
+    first
+    | exact Or.inr rfl
+    | (apply ergebnisUnd_monoton (Or.inr rfl)
+       apply ergebnisUnd_monoton (Or.inr rfl)
+       apply ergebnisUnd_monoton
+       · cases hg with
+         | inl h => subst h; exact Or.inl rfl
+         | inr h => subst h; exact Or.inr rfl
+       · cases hu with
+         | inl h => subst h; exact Or.inl rfl
+         | inr h => subst h; exact Or.inr rfl)
 
 end EuLawLean.EUDR

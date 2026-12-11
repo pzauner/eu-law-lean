@@ -376,8 +376,9 @@ structure KontrollQuotenPruefung where
   erzeugnisMengen : List ErzeugnisMengenPruefungArt16
   /-- Expliziter Vollständigkeitsvertrag für Art. 16 Abs. 9: Deckt `erzeugnisMengen` sämtliche
       relevanten Erzeugnisse dieses Rohstoffs aus Hochrisikoländern einzeln ab?
-      (`none` → ehrlich `.offen`; `some false` → `.nein`). -/
-  alleRelevantenErzeugnisseAbgedeckt : Option Bool := some true
+      Standardmäßig `none` (→ ehrlich `.offen` auf Hochrisiko-Zeilen), sodass `.ja` eine
+      ausdrückliche Bestätigung `some true` verlangt (`some false` → `.nein`). -/
+  alleRelevantenErzeugnisseAbgedeckt : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Art. 16 Abs. 8–11: Erfüllt der Mitgliedstaat die jährliche Kontrollquote für diesen Rohstoff
@@ -386,8 +387,8 @@ deriving DecidableEq, Repr
     * `.normal`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 3`
     * `.hoch`: `kontrollierteAkteure * 100 ≥ gesamtAkteureVorjahr * 9` **UND** für **jedes**
       einzelne relevante Erzeugnis `kontrollierteMenge * 100 ≥ gesamtMengeVorjahr * 9` samt
-      nicht-leerer Einzelabdeckung bei `gesamtAkteureVorjahr > 0` und Vollständigkeitsvertrag
-      (`alleRelevantenErzeugnisseAbgedeckt`). -/
+      nicht-leerer Einzelabdeckung bei `gesamtAkteureVorjahr > 0` und ausdrücklicher Bestätigung
+      der Erzeugnisvollständigkeit (`alleRelevantenErzeugnisseAbgedeckt = some true`). -/
 def kontrollQuoteErfuelltArt16 (p : KontrollQuotenPruefung) : Ergebnis :=
   let akteureOk :=
     quoteErfuelltExakt p.kontrollierteAkteure p.gesamtAkteureVorjahr
@@ -407,14 +408,18 @@ def kontrollQuoteErfuelltArt16 (p : KontrollQuotenPruefung) : Ergebnis :=
       else
         optionBoolZuErgebnis p.alleRelevantenErzeugnisseAbgedeckt
 
-/-- Art. 16 Abs. 11 Satz 1: Die quantifizierten Kontrollziele müssen für **jeden** der sieben
-    relevanten Rohstoffe einzeln erfüllt werden (keine Verrechnung zwischen Rohstoffen, und eine
-    leere oder unvollständige Liste `[]` liefert ehrlich `.offen` statt still `.ja`!). -/
+/-- Art. 16 Abs. 8–11: Die quantifizierten Kontrollziele müssen für **jeden** der sieben
+    relevanten Rohstoffe und **alle drei** Länder-Risikostufen (`[.gering, .normal, .hoch]`)
+    einzeln erfüllt werden (keine Verrechnung zwischen Rohstoffen oder Risikostufen).
+    `.ja` erfordert die vollständige Abdeckung aller 7 × 3 = 21 Kombinationen ohne `.nein`/`.offen`;
+    eine leere Liste oder bloße Niedrigrisiko-Zeilen liefern ehrlich `.offen`! -/
 def alleRohstoffQuotenErfuelltArt16 (pruefungen : List KontrollQuotenPruefung) : Ergebnis :=
   if pruefungen.isEmpty then .offen
   else if pruefungen.any (fun p => kontrollQuoteErfuelltArt16 p == .nein) then .nein
   else if pruefungen.any (fun p => kontrollQuoteErfuelltArt16 p == .offen) then .offen
-  else if RelevanterRohstoff.alle.all (fun r => pruefungen.any (fun p => p.rohstoff == r)) then .ja
+  else if RelevanterRohstoff.alle.all (fun r =>
+    RisikoKategorieLand.alle.all (fun k =>
+      pruefungen.any (fun p => p.rohstoff == r && p.risikoStufe == k))) then .ja
   else .offen
 
 /-- Art. 16 Abs. 14: Ist die 10-Jahres-Aufbewahrungsfrist für Kontrollaufzeichnungen erfüllt? -/
@@ -656,7 +661,8 @@ theorem kontrollquote_9prozent_doppelt_erzeugnis_einzeln :
       { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 100,
         kontrollierteAkteure := 10,
         erzeugnisMengen := [{ erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000,
-                              kontrollierteMenge := 90 }] } = .ja ∧
+                              kontrollierteMenge := 90 }],
+        alleRelevantenErzeugnisseAbgedeckt := some true } = .ja ∧
     erzeugnisMengenQuotenEinzelnArt16Abs9
       [ { erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000, kontrollierteMenge := 180 },
         { erzeugnisKennung := "4412", gesamtMengeVorjahr := 1000, kontrollierteMenge := 0 } ] =
@@ -686,6 +692,55 @@ theorem kontrollquote_keine_quersubventionierung_zwischen_rohstoffen :
       [ { rohstoff := .kaffee, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
           kontrollierteAkteure := 20, erzeugnisMengen := [] } ] = .offen :=
   ⟨rfl, rfl⟩
+
+/-- **Art. 16 Abs. 8–11 Vollständigkeit bei Hochrisiko-Erzeugnissen & allen 3 Risikostufen:**
+    1. Hochrisiko-Holz mit erfüllter Einzelzeile `4407` (`180/1000`), aber weggelassenem
+       Vollständigkeitsnachweis (Default `alleRelevantenErzeugnisseAbgedeckt := none`, z. B.
+       wenn `4412` fehlt) liefert ehrlich `.offen` (nicht `.ja`); erst `some true` ergibt `.ja`.
+    2. Sieben bestandene Niedrigrisiko-Zeilen (alle 7 Rohstoffe, aber ohne `.normal`/`.hoch`)
+       liefern in `alleRohstoffQuotenErfuelltArt16` ehrlich `.offen` (nicht `.ja`).
+    3. Erst alle 21 bestandenen `(Rohstoff, Risikostufe)`-Zeilen (mit bestätigter
+       Erzeugnisvollständigkeit auf `.hoch`) ergeben `.ja`; scheitert auch nur ein einzelnes
+       Erzeugnis (`4412` mit `0/1000`), kippt die Gesamtprüfung sofort auf `.nein`. -/
+theorem kontrollquote_vollstaendigkeit_erzeugnis_und_alle_risikostufen :
+    let holzNur4407Default : KontrollQuotenPruefung :=
+      { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 101,
+        kontrollierteAkteure := 10,
+        erzeugnisMengen := [{ erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000,
+                              kontrollierteMenge := 180 }] }
+    let nurGering : List KontrollQuotenPruefung :=
+      RelevanterRohstoff.alle.map (fun r =>
+        { rohstoff := r, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
+          kontrollierteAkteure := 1, erzeugnisMengen := [] })
+    let alle21Bestanden : List KontrollQuotenPruefung :=
+      RelevanterRohstoff.alle.flatMap (fun r =>
+        RisikoKategorieLand.alle.map (fun k =>
+          match k with
+          | .gering =>
+            { rohstoff := r, risikoStufe := .gering, gesamtAkteureVorjahr := 100,
+              kontrollierteAkteure := 1, erzeugnisMengen := [] }
+          | .normal =>
+            { rohstoff := r, risikoStufe := .normal, gesamtAkteureVorjahr := 100,
+              kontrollierteAkteure := 3, erzeugnisMengen := [] }
+          | .hoch =>
+            { rohstoff := r, risikoStufe := .hoch, gesamtAkteureVorjahr := 100,
+              kontrollierteAkteure := 9,
+              erzeugnisMengen := [{ erzeugnisKennung := "vollstaendig",
+                                    gesamtMengeVorjahr := 1000, kontrollierteMenge := 90 }],
+              alleRelevantenErzeugnisseAbgedeckt := some true }))
+    let mit4412Fehlschlag : List KontrollQuotenPruefung :=
+      { rohstoff := .holz, risikoStufe := .hoch, gesamtAkteureVorjahr := 101,
+        kontrollierteAkteure := 10,
+        erzeugnisMengen :=
+          [ { erzeugnisKennung := "4407", gesamtMengeVorjahr := 1000, kontrollierteMenge := 180 },
+            { erzeugnisKennung := "4412", gesamtMengeVorjahr := 1000, kontrollierteMenge := 0 } ],
+        alleRelevantenErzeugnisseAbgedeckt := some true } :: alle21Bestanden
+    kontrollQuoteErfuelltArt16 holzNur4407Default = .offen ∧
+    kontrollQuoteErfuelltArt16 { holzNur4407Default with alleRelevantenErzeugnisseAbgedeckt := some true } = .ja ∧
+    alleRohstoffQuotenErfuelltArt16 nurGering = .offen ∧
+    alleRohstoffQuotenErfuelltArt16 alle21Bestanden = .ja ∧
+    alleRohstoffQuotenErfuelltArt16 mit4412Fehlschlag = .nein := by
+  decide
 
 /-- **Exakte Geldbußen-Obergrenze Art. 25 Abs. 2 Buchst. a (`≥ 4 %` Umsatz UND `> Gewinn` bei
     juristischen Personen vs. `.offen` bei natürlichen Personen):**
