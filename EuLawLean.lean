@@ -196,3 +196,6 @@ import EuLawLean.CBAM.CrossActBrueckenUndStichtage
 import EuLawLean.CRMA.GeltungBenchmarksUndStrategischeProjekte
 import EuLawLean.CRMA.RisikoUeberwachungKreislaufUndMagnete
 import EuLawLean.CRMA.CrossActBrueckenUndStichtage
+import EuLawLean.NZIA.GeltungBenchmarksUndStrategischeProjekte
+import EuLawLean.NZIA.Co2SpeicherungVergabeAuktionenUndReallabore
+import EuLawLean.NZIA.CrossActBrueckenUndStichtage
