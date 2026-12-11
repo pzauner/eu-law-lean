@@ -21,7 +21,8 @@ Modelliert:
 * **Art. 14–15 (Rechtsschutz & Klagebefugnis von Verbänden und Gleichbehandlungsstellen):**
   Gerichtlicher Rechtsschutz auch nach Beendigung des Beschäftigungsverhältnisses (`Art. 14`);
   Beteiligung und Handeln im Namen oder zur Unterstützung von Arbeitnehmern mit deren Zustimmung
-  (`Art. 15`) samt Sprachfassungs-Lesart (`DE` „beteiligen“ vs. `FR` „engager“ und `EN` „engage in“).
+  (`Art. 15`) samt Sprachfassungs-Lesart (`DE` „beteiligen“ / `EN` „engage in“ vs. `FR` „engager
+  toute procédure“).
 * **Art. 16 (Vollständiger Schadensersatz ohne vorab festgelegte Obergrenze):**
   Vollständige Nachzahlung entgangener Entgelte, Boni und Sachleistungen, entgangener Chancen,
   immaterieller Schäden, intersektioneller Schäden sowie Verzugszinsen (`Abs. 3`); zwingendes
@@ -31,17 +32,16 @@ Modelliert:
 * **Art. 18 (Verlagerung der Beweislast):**
   - `Abs. 1`: Prima-facie-Beweislastumkehr bei Glaubhaftmachung von Diskriminierungstatsachen;
   - `Abs. 2`: Automatische Beweislastumkehr bei Nichterfüllung von Transparenzpflichten nach
-    `Art. 5, 6, 7, 9, 10` (ohne `Art. 4` und `Art. 8`!) samt Gegenausnahme „offensichtlich
-    unbeabsichtigt und geringfügig“ (`UAbs. 2`) und Konjunktions-Lesart (`und` vs. `oder` nach
-    ErwG 52);
+    `Art. 5, 6, 7, 9, 10` (keine automatische Auslösung bei rechtmäßiger Kleingruppen-Umlenkung
+    nach `Art. 12 Abs. 3`!) samt Gegenausnahme „offensichtlich unbeabsichtigt und geringfügig“
+    (`UAbs. 2`) und Gegenprobe zur Konjunktion (`und` / `and` / `et` vs. ErwG 52);
   - `Abs. 4`: Ausnahme für Amtsermittlungsverfahren erfasst ausdrücklich nur **`Abs. 1`**, nicht
     aber die automatische Beweislastumkehr nach **`Abs. 2`**!
   - `Abs. 5`: Ausschluss für Strafverfahren vorbehaltlich nationalen Rechts.
 * **Art. 19 (Nachweis gleicher oder gleichwertiger Arbeit):** Einheitliche Quelle (`Abs. 1`,
-  *Lawrence* C-320/00) samt DE vs. EN/FR Sprachdivergenz („**alle** relevanten Elemente“ in DE vs.
-  „**the** elements of pay relevant“ in EN und „les éléments de rémunération pertinents“ in FR!),
-  nicht gleichzeitige Beschäftigung (`Abs. 2`, *Macarthys* C-129/79) sowie hypothetische
-  Vergleichsperson und Statistiken (`Abs. 3`).
+  *Lawrence* C-320/00, *Allonby* C-256/01 — sprachlich übereinstimmend in DE/EN/FR als
+  einheitliche unionsrechtliche Zurechnungsfrage modelliert), nicht gleichzeitige Beschäftigung
+  (`Abs. 2`, *Macarthys* C-129/79) sowie hypothetische Vergleichsperson und Statistiken (`Abs. 3`).
 * **Art. 20 (Zugang zu Beweismitteln & Vertraulichkeitsschutz):** Offenlegungsanordnung (`Abs. 1`),
   vertrauliche Informationen mit wirksamen gerichtlichen Schutzmaßnahmen (`Abs. 2`) sowie **DE vs.
   EN/FR Sprachdivergenz in `Art. 20 Abs. 3`** (DE verengt „rules which are more favourable to
@@ -54,13 +54,14 @@ Modelliert:
   expiry of claims“, FR „délais de forclusion“).
 * **Art. 22–26:** Verfahrenskostenbefreiung bei berechtigten Klagegründen (`Art. 22`), wirksame
   Sanktionen inkl. Geldbußen, intersektioneller Erschwerung und Wiederholungsverstößen (`Art. 23`),
-  öffentliches Auftragswesen (`Art. 24 Abs. 2` mit strengem **`> 5 %`** bzw. `≥ 501 bp` im
-  Gegensatz zu `≥ 5 %` bzw. `500 bp` in `Art. 10 Abs. 1 Buchst. a`!), Maßregelungsverbot
-  (`Art. 25`, *Hakelbracht* C-404/18) sowie Erstreckung des Kapitels III auf `Art. 4 RL 2006/54/EG`
-  (`Art. 26`).
+  öffentliches Auftragswesen (`Art. 24 Abs. 2` als **Options- und Ermessensausschlussgrund** i. V. m.
+  `Art. 57 Abs. 4 Buchst. a RL 2014/24/EU` mit exakter Cent-Prüfung **`> 5 %`** im Gegensatz zu
+  **`≥ 5 %`** in `Art. 10 Abs. 1 Buchst. a`!), Maßregelungsverbot (`Art. 25`, *Hakelbracht*
+  C-404/18) sowie Erstreckung des Kapitels III auf `Art. 4 RL 2006/54/EG` (`Art. 26`).
 * **Fünf Live-Cross-Act-Brücken** (echte Aufrufe bestehender Module auf `main`):
   1. **`EuLawLean.DSGVO`:** `Art. 12` (Re-Identifizierungsschutz & indirekte Offenlegung) gekoppelt
-     mit `DSGVO.dsgvoAnwendbar`, `DSGVO.Rechtsgrundlage.rechtlicheVerpflichtungArt6Abs1c`,
+     mit `DSGVO.dsgvoAnwendbar`, `DSGVO.Rechtsgrundlage.rechtlicheVerpflichtungArt6Abs1c` (unter
+     Berücksichtigung von Art. 6 Abs. 3 DSGVO — nationales Umsetzungsrecht!),
      `DSGVO.art15Auskunftsumfang` und `DSGVO.art15KopieUngeschwaerztAnspruch`.
   2. **`EuLawLean.Geschaeftsgeheimnisse`:** `Art. 7 Abs. 5` (Verbot von
      Gehaltsverschwiegenheitsklauseln) und `Art. 20 Abs. 2` (Vertraulichkeitsschutz bei
@@ -69,13 +70,13 @@ Modelliert:
      `Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach` und
      `Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9`.
   3. **`EuLawLean.Hinweisgeber`:** `Art. 25` (Maßregelungsverbot) und `Art. 24` (öffentliches
-     Auftragswesen) gekoppelt mit `Hinweisgeber.sachlichErfasstArt2` und
-     `Hinweisgeber.repressalieNachBeweislastArt21Abs5` (Nachweis der Schutzlücke außerhalb des
-     öffentlichen Auftragswesens ohne nationale Erweiterung).
+     Auftragswesen, mit expliziter Lesart zu Art. 18 Abs. 2 RL 2014/24 / Anhang Teil I.A) gekoppelt
+     mit `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.repressalieNachBeweislastArt21Abs5`.
   4. **`EuLawLean.AIAct`:** `Art. 4 Abs. 4` (geschlechtsneutrale Arbeitsbewertung und Einstufung)
      gekoppelt mit `AIAct.bereichAnwendbar` und `AIAct.hochrisikoAnhangIIISchiene` für
-     `AnhangIIIBereich.beschaeftigungUndPersonal` (exakte **543-Tage-Übergangslücke** zwischen
-     `7. 6. 2026` nach `Art. 34 RL 2023/970` und `2. 12. 2027` nach `VO (EU) 2026/1744`!).
+     `AnhangIIIBereich.beschaeftigungUndPersonal` (Stichtagsvergleich `7. 6. 2026` Umsetzungsfrist
+     vs. `2. 12. 2027` Hochrisiko-Anwendung nach `VO (EU) 2026/1744`, samt Profiling-Effekt nach
+     Art. 6 Abs. 3 UAbs. 3 AI Act).
   5. **`EuLawLean.Verbandsklagen`:** `Art. 15` (Verbands- und Gleichbehandlungsstellen-Beteiligung)
      gekoppelt mit `Verbandsklagen.bestimmeRegimeArt22` und
      `Verbandsklagen.anwendungsbereichEroeffnetArt2` (Arbeitsrecht außerhalb von Anhang I der
@@ -161,7 +162,7 @@ def art21_3 : Zitat := zitat "32023L0970" "Art. 21 Abs. 3"
 def art22_kosten : Zitat := zitat "32023L0970" "Art. 22"
   "Die Mitgliedstaaten stellen sicher, dass in Fällen, in denen die beklagte Partei in einem Verfahren aufgrund eines Anspruchs wegen Entgeltdiskriminierung die obsiegende Partei ist, die nationalen Gerichte im Einklang mit dem nationalen Recht bewerten können, ob die unterlegene klagende Partei berechtigte Gründe hatte, den Anspruch geltend zu machen, und, wenn dies der Fall ist, zu beurteilen, ob es angemessen wäre, dass die unterlegene klagende Partei die Verfahrenskosten nicht tragen muss."
 
-def art23_2_und_4 : Zitat := zitat "32023L0970" "Art. 23 Abs. 2"
+def art23_2 : Zitat := zitat "32023L0970" "Art. 23 Abs. 2"
   "Zu diesen Sanktionen gehören auch Geldbußen, die gemäß dem nationalen Recht festgesetzt werden."
 
 def art23_4 : Zitat := zitat "32023L0970" "Art. 23 Abs. 4"
@@ -182,14 +183,15 @@ def art26_rl2006_54 : Zitat := zitat "32023L0970" "Art. 26"
 /-! ## 1. Rechtsschutz und Verbandsbeteiligung (Art. 14–15) -/
 
 /-- Sprachfassungs-Lesart zu `Art. 15 Satz 1`:
-    * **DE:** „sich an Verwaltungs- oder Gerichtsverfahren … **beteiligen** können“ (klingt nach
-      bloßer Beteiligung an einem laufenden Verfahren).
-    * **FR:** „puissent **engager** toute procédure administrative ou judiciaire“ (eigenständige
-      Einleitung eines Verfahrens).
-    * **EN:** „may **engage in** any administrative procedure or court proceedings“. -/
+    * **DE:** „sich an Verwaltungs- oder Gerichtsverfahren … **beteiligen** können“.
+    * **EN:** „may **engage in** any administrative procedure or court proceedings“ (liegt nahe am
+      deutschen „beteiligen“ und belegt für sich noch kein zwingendes eigenständiges
+      Initiativrecht).
+    * **FR:** „puissent **engager** toute procédure administrative ou judiciaire“ (deutet auf ein
+      eigenständiges Recht zur Verfahrenseinleitung hin). -/
 inductive LesartArt15Satz1Beteiligung where
-  | deNurBeteiligungOhneEigenesInitiativrecht
-  | frEnEigenstaendigesEinleitungsrecht
+  | deEnBeteiligungOhneZwingendesInitiativrecht
+  | frEigenstaendigesEinleitungsrecht
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung der Befugnis von Verbänden, Organisationen, Gleichbehandlungsstellen
@@ -216,8 +218,8 @@ def verbandsHandelnZulaessigArt15 (l : LesartArt15Satz1Beteiligung)
     else basis
   else if v.eigenstaendigeVerfahrenseinleitung then
     match l with
-    | .deNurBeteiligungOhneEigenesInitiativrecht => .offen
-    | .frEnEigenstaendigesEinleitungsrecht => basis
+    | .deEnBeteiligungOhneZwingendesInitiativrecht => .offen
+    | .frEigenstaendigesEinleitungsrecht => basis
   else
     basis
 
@@ -271,14 +273,18 @@ inductive VerfahrensartArt18 where
   | strafverfahrenArt18Abs5
 deriving DecidableEq, Repr
 
-/-- Sprachfassungs- und Auslegungslesart zur Aufzählung „nach den Artikeln 5, 6, 7, 9 **und** 10“
-    in `Art. 18 Abs. 2 UAbs. 1` (DE „und“, EN „and“, FR „et“ vs. ErwG 52 „beispielsweise … **oder**“). -/
+/-- Auslegungs- und Gegenproben-Option zur Aufzählung „nach den Artikeln 5, 6, 7, 9 **und** 10“
+    in `Art. 18 Abs. 2 UAbs. 1`.
+    Hinweis: DE („und“), EN („and“) und FR („et“) stimmen im Normtext überein — es besteht **keine**
+    Sprachfassungs-Divergenz! Die Variante `.woertlichKumulativAlleFuenf` dient ausschließlich als
+    wörtliche **Gegenprobe**, um formal zu zeigen, warum nur die teleologische Lesart nach ErwG 52
+    („beispielsweise … oder“) sachgerecht ist. -/
 inductive LesartArt18Abs2Konjunktion where
   /-- Teleologische und systematische Lesart (ErwG 52): Bereits der Verstoß gegen **eine einzelne**
       der Pflichten aus Art. 5, 6, 7, 9 oder 10 löst die automatische Beweislastumkehr aus. -/
   | teleologischEinzelverstossErwG52
-  /-- Überspitzte wörtliche Lesart des „und“: Alle fünf Pflichten müssten kumulativ verletzt sein
-      (wäre für Arbeitgeber mit `< 100` AN rechtlich unerfüllbar). -/
+  /-- Bloße wörtliche Gegenprobe (keine Sprachfassungs-Lesart!): Alle fünf Pflichten müssten
+      kumulativ verletzt sein (wäre für Arbeitgeber mit `< 100` AN rechtlich unerfüllbar). -/
   | woertlichKumulativAlleFuenf
 deriving DecidableEq, Repr
 
@@ -352,29 +358,24 @@ def beweislastVerlagertArt18 (l : LesartArt18Abs2Konjunktion) (b : BeweislastLag
 
 /-! ## 4. Nachweis gleichwertiger Arbeit, Beweismittelzugang & Verjährung (Art. 19–21) -/
 
-/-- Sprachfassungs-Lesart zu `Art. 19 Abs. 1 Satz 2` (Begriff der „einheitlichen Quelle“):
-    * **DE:** „wenn diese **alle** für den Vergleich zwischen Arbeitnehmern relevanten Elemente des
-      Entgelts festlegt“ (Allquantor „alle“).
-    * **EN:** „where it stipulates **the elements of pay relevant** for the comparison of workers“.
-    * **FR:** „lorsque celle-ci précise **les éléments de rémunération pertinents** pour la
-      comparaison des travailleurs“. -/
-inductive LesartArt19Abs1EinheitlicheQuelle where
-  /-- Wörtliche deutsche Fassung: erfordert, dass die einheitliche Quelle **alle** relevanten
-      Entgeltbestandteile festlegt (z. B. auch dezentrale Tochtergesellschafts-Boni). -/
-  | deAlleRelevantenElemente
-  /-- Verbindliche EN/FR-Fassung: genügt, dass die Quelle die für den konkreten Streitvergleich
-      maßgeblichen Entgeltbestandteile festlegt (z. B. das streitige Tarif-Grundgehalt). -/
-  | enFrStreitgegenstaendlicheElemente
-deriving DecidableEq, Repr
-
-/-- Sachverhalt zur Prüfung einer zulässigen Vergleichsgrundlage nach Art. 19 Abs. 1–3. -/
+/-- Sachverhalt zur Prüfung einer zulässigen Vergleichsgrundlage nach Art. 19 Abs. 1–3.
+    **Sprachfassungs-Prüfung (DE/EN/FR einheitlich):** DE („alle für den Vergleich zwischen
+    Arbeitnehmern relevanten Elemente des Entgelts“), EN („the elements of pay relevant for the
+    comparison of workers“) und FR („les éléments de rémunération pertinents pour la comparaison
+    des travailleurs“) sind bestimmte Plurale und bedeuten dasselbe — es besteht **keine**
+    Sprachdivergenz! Die Abgrenzung der „einheitlichen Quelle“ bei Konzern- oder
+    Auslagerungskonstellationen (*Lawrence* C-320/00, *Allonby* C-256/01) ist eine einheitliche
+    inhaltliche Zurechnungsfrage, die über `quelleLegtAlleVergleichsrelevantenElementeFest`
+    dreiwertig (`Option Bool`) abgebildet wird. -/
 structure VergleichsLageArt19 where
   derselbeArbeitgeber : Bool
-  /-- Falls unterschiedliche Arbeitgeber: Legt eine einheitliche Quelle die für den konkreten
-      Vergleich streitgegenständlichen Entgeltelemente fest? -/
-  einheitlicheQuelleStreitElemente : Bool
-  /-- Legt diese einheitliche Quelle sogar **alle** Entgeltelemente (inkl. lokaler Boni) fest? -/
-  einheitlicheQuelleAlleElemente : Bool
+  /-- Art. 19 Abs. 1 Satz 2: Legt eine einheitliche Quelle alle für den konkreten Vergleich
+      zwischen Arbeitnehmern relevanten Elemente des Entgelts fest (*Lawrence* C-320/00,
+      *Allonby* C-256/01)?
+      * `some true`: z. B. Streit nur um das einheitlich festgelegte Grundgehalt;
+      * `some false`: keine einheitliche Quelle für die vergleichsrelevanten Elemente;
+      * `none`: wertungsbedürftige Konzern- oder Auslagerungszurechnung (`.offen`). -/
+  quelleLegtAlleVergleichsrelevantenElementeFest : Option Bool
   /-- Ist eine echte Vergleichsperson (gleichzeitig oder zeitlich versetzt, Abs. 2) ermittelbar? -/
   echteVergleichspersonErmittelbar : Bool
   /-- Falls keine echte Vergleichsperson ermittelbar (Abs. 3): Liegen andere Beweismittel
@@ -385,17 +386,14 @@ deriving DecidableEq, Repr
 /-- Art. 19 Abs. 1–3: Steht dem Arbeitnehmer eine zulässige Vergleichsgrundlage (einschließlich
     zeitversetzter Vergleichsperson nach Abs. 2 und hypothetischer Vergleichsperson nach Abs. 3)
     zur Verfügung? -/
-def vergleichsgrundlageZulaessigArt19 (l : LesartArt19Abs1EinheitlicheQuelle)
-    (v : VergleichsLageArt19) : Bool :=
-  let quellenBasis : Bool :=
-    v.derselbeArbeitgeber ||
-    match l with
-    | .deAlleRelevantenElemente => v.einheitlicheQuelleAlleElemente
-    | .enFrStreitgegenstaendlicheElemente => v.einheitlicheQuelleStreitElemente
+def vergleichsgrundlageZulaessigArt19 (v : VergleichsLageArt19) : Ergebnis :=
   if v.echteVergleichspersonErmittelbar then
-    quellenBasis
+    if v.derselbeArbeitgeber then
+      .ja
+    else
+      vonOption v.quelleLegtAlleVergleichsrelevantenElementeFest
   else
-    v.hypothetischeVergleichspersonOderStatistik
+    vonBool v.hypothetischeVergleichspersonOderStatistik
 
 /-- Sprachfassungs-Lesart zu `Art. 20 Abs. 3`:
     * **DE:** „eine für die klagende Partei günstigere **Beweislastregelung**“ (verengt den Schutz
@@ -488,23 +486,29 @@ def sanktionsRegimeKonformArt23 (s : SanktionsRegimeArt23) : Ergebnis :=
     undErgebnis (vonOption s.wirksamVerhaeltnismaessigAbschreckend)
       (vonOption s.inPraxisWirksamAngewendetAbs5)
 
-/-- Schwelle für den fakultativen oder verpflichtenden Vergabeausschluss nach Art. 24 Abs. 2:
-    **mehr als 5 %** (`> 500 bp`, also erst ab `501 bp`!) — im direkten Gegensatz zu
-    **mindestens 5 %** (`≥ 500 bp`) in `Art. 10 Abs. 1 Buchst. a`! -/
-def schwelleVergabeAusschlussBpArt24Abs2 : Nat := 500
-
-/-- Art. 24 Abs. 2: Liegt ein Vergabeausschlussgrund wegen Entgeltgefälles (`> 5 %`) oder wegen
-    Nichteinhaltung von Entgelttransparenzpflichten vor? -/
-def vergabeAusschlussGrundArt24Abs2
+/-- Art. 24 Abs. 2 i. V. m. Art. 57 Abs. 4 Buchst. a RL 2014/24/EU (**Options- und
+    Ermessensausschlussgrund**, kein zwingender Automatismus!):
+    Prüft, ob die tatbestandlichen Voraussetzungen vorliegen, unter denen öffentliche Auftraggeber
+    einen Wirtschaftsteilnehmer von einem Vergabeverfahren ausschließen **können** (oder von den
+    Mitgliedstaaten dazu angewiesen werden können, vgl. auch Art. 38 Abs. 7 Buchst. a RL 2014/23/EU
+    und Art. 80 Abs. 1 RL 2014/25/EU).
+    * **Exakte Cent-Schwelle (`> 5 %`):** Verwendet `gefaelleMehrAlsFuenfProzentExakt`
+      (`|m - w| * 100 > 5 * m`), sodass bereits `5,005 %` (`4.749.750 / 5.000.000` Cent) `.ja`
+      auslöst, exakte `5,000 %` (`4.750.000 / 5.000.000` Cent) hingegen `.nein` — im direkten
+      Gegensatz zu `≥ 5 %` in `Art. 10 Abs. 1 Buchst. a`!
+    * Ist eines der Geschlechter nicht vertreten (`none`) oder `m = 0`, ist kein Gefälle `> 5 %`
+      nachweisbar (`.offen`). -/
+def fakultativerVergabeausschlussZulaessigArt24Abs2
     (transparenzPflichtVerletzt : Bool)
-    (kategorieGefaelleAbsBp : Nat)
+    (weiblichDurchschnittCent maennlichDurchschnittCent : Option Nat)
     (durchObjektiveKriterienBegruendet : Option Bool) : Ergebnis :=
   if transparenzPflichtVerletzt then
     .ja
-  else if kategorieGefaelleAbsBp > schwelleVergabeAusschlussBpArt24Abs2 then
-    vonOptionNicht durchObjektiveKriterienBegruendet
   else
-    .nein
+    match gefaelleMehrAlsFuenfProzentExakt weiblichDurchschnittCent maennlichDurchschnittCent with
+    | some true => vonOptionNicht durchObjektiveKriterienBegruendet
+    | some false => .nein
+    | none => .offen
 
 /-- Art. 25 Abs. 1–2: Ist eine Maßnahme des Arbeitgebers als unzulässige Viktimisierung
     (Maßregelung) verboten? -/
@@ -525,23 +529,33 @@ def viktimisierungVerbotenArt25
     und der DSGVO (`VO (EU) 2016/679`). -/
 structure DsgvoArt12BrueckenErgebnis where
   dsgvoAnwendbar : Ergebnis
-  rechtsgrundlage : DSGVO.Rechtsgrundlage
+  /-- `some .rechtlicheVerpflichtungArt6Abs1c` genau dann, wenn das nach `Art. 6 Abs. 3 DSGVO`
+      erforderliche nationale Umsetzungsrecht (bzw. eine unionsrechtliche Grundlage) vorliegt;
+      andernfalls `none` (nicht tautologisch fest verdrahtet!). -/
+  rechtsgrundlageArt6Abs1cUnd3 : Option DSGVO.Rechtsgrundlage
   eigenDatenArt15Umfang : DSGVO.Auskunftsumfang
   drittDatenUngeschwaerztArt15Abs4 : Ergebnis
   art12OffenlegungAnEmpfaenger : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 1 (`EuLawLean.DSGVO`):** Koppelt `Art. 12 RL (EU) 2023/970` mit
-    `DSGVO.dsgvoAnwendbar`, `DSGVO.Rechtsgrundlage.rechtlicheVerpflichtungArt6Abs1c`,
+    `DSGVO.dsgvoAnwendbar`, `DSGVO.Rechtsgrundlage.rechtlicheVerpflichtungArt6Abs1c` (i. V. m.
+    `Art. 6 Abs. 3 DSGVO` — Erfordernis nationalen Umsetzungsrechts!),
     `DSGVO.art15Auskunftsumfang` und `DSGVO.art15KopieUngeschwaerztAnspruch`.
-    * Bei Kleingruppen (`reIdentifizierungKollege = .ja`) versagen sowohl die ungeschwärzte
+    * Trennt sauber zwischen **Anwendbarkeit** der DSGVO (`dsgvoGilt`) und **Konformität** mit der
+      DSGVO: Ist die DSGVO zeitlich/sachlich nicht anwendbar (`dsgvoGilt == .nein`, z. B. vor dem
+      25. 5. 2018), scheitert Art. 12 nicht an der DSGVO (`dsgvoKonform := .ja`); gilt die DSGVO,
+      hängt die Konformität von `nationalesUmsetzungsrechtArt6Abs3` **und**
+      `sonstigeDsgvoAnforderungenErfuellt` ab!
+    * Bei Kleingruppen (`reIdentifizierungKollege = some true`) versagen sowohl die ungeschwärzte
       DSGVO-Kopie von Drittdaten (`Art. 15 Abs. 4 DSGVO` → `.nein`) als auch die direkte
       Offenlegung nach `Art. 12 Abs. 3` (`empfaenger = .arbeitnehmerDirekt` → `.nein`), während
-      die Auskunft über das eigene Entgelt (`Art. 15 Abs. 1 DSGVO`), die indirekte Beratung über
-      Vertreter oder Gleichbehandlungsstelle (`Art. 12 Abs. 3 Satz 2`) und der uneingeschränkte
-      Zugang der Überwachungsstelle (`Art. 12 Abs. 3 Satz 3`) unberührt bleiben! -/
+      die indirekte Beratung über Vertreter oder Gleichbehandlungsstelle und der uneingeschränkte
+      Zugang der Überwachungsstelle (`Art. 12 Abs. 3 Satz 3`) unberührt bleiben. -/
 def dsgvoArt12Bruecke
     (datum : DatumZahl)
+    (nationalesUmsetzungsrechtArt6Abs3 : Option Bool)
+    (sonstigeDsgvoAnforderungenErfuellt : Option Bool)
     (reIdentifizierungKollege : Option Bool)
     (mitgliedstaatNutztSchrankeArt12Abs3 : Bool)
     (empfaenger : EmpfaengerArt12) : DsgvoArt12BrueckenErgebnis :=
@@ -553,18 +567,29 @@ def dsgvoArt12Bruecke
   let raeumlich : DSGVO.RaeumlicherBereich :=
     { niederlassungInUnion := .ja }
   let dsgvoGilt := DSGVO.dsgvoAnwendbar datum sachlich raeumlich
+  let rechtsgrundlageOpt : Option DSGVO.Rechtsgrundlage :=
+    match nationalesUmsetzungsrechtArt6Abs3 with
+    | some true => some .rechtlicheVerpflichtungArt6Abs1c
+    | _ => none
+  let dsgvoKonformitaet : Ergebnis :=
+    if dsgvoGilt == .nein then
+      .ja
+    else
+      undErgebnis dsgvoGilt
+        (undErgebnis (vonOption nationalesUmsetzungsrechtArt6Abs3)
+          (vonOption sonstigeDsgvoAnforderungenErfuellt))
   let drittKopie :=
     DSGVO.art15KopieUngeschwaerztAnspruch true (vonOption reIdentifizierungKollege)
   let art12Ergebnis :=
     offenlegungZulaessigArt12
       { personenbezogeneDatenBetroffen := true
-        dsgvoKonform := dsgvoGilt
+        dsgvoKonform := dsgvoKonformitaet
         nurFuerGrundsatzGleichenEntgeltsArt12Abs2 := true
         fuehrtZuIdentifizierbarkeitArt12Abs3 := reIdentifizierungKollege
         mitgliedstaatNutztSchrankeArt12Abs3 := mitgliedstaatNutztSchrankeArt12Abs3
         empfaenger := empfaenger }
   { dsgvoAnwendbar := dsgvoGilt
-    rechtsgrundlage := .rechtlicheVerpflichtungArt6Abs1c
+    rechtsgrundlageArt6Abs1cUnd3 := rechtsgrundlageOpt
     eigenDatenArt15Umfang := DSGVO.art15Auskunftsumfang true
     drittDatenUngeschwaerztArt15Abs4 := drittKopie
     art12OffenlegungAnEmpfaenger := art12Ergebnis }
@@ -572,11 +597,12 @@ def dsgvoArt12Bruecke
 /-! ### Live-Brücke 2: Geschäftsgeheimnis-RL (`EuLawLean.Geschaeftsgeheimnisse`) × Art. 7 Abs. 5 & Art. 20 Abs. 2 -/
 
 /-- Ergebnis der Live-Brücke zur Geschäftsgeheimnis-RL (`RL (EU) 2016/943`):
-    (1) Gehaltsverschwiegenheitsklauseln sind nach Art. 7 Abs. 5 verboten und können nicht über
-    Geschäftsgeheimnisansprüche durchgesetzt werden (`Art. 3 Abs. 2` und `Art. 5 Buchst. c–d` RL
-    2016/943); (2) bei gerichtlicher Offenlegung vertraulicher Arbeitgeber-Entgeltdaten nach
-    `Art. 20 Abs. 2` gelten die Mindestgarantien des gerichtlichen Vertraulichkeitsclubs (`Art. 9`
-    RL 2016/943). -/
+    (1) Gehaltsverschwiegenheitsklauseln über das eigene Entgelt sind nach Art. 7 Abs. 5 verboten;
+    die Rechtmäßigkeit nach `Art. 3 Abs. 2 RL 2016/943` und die zwingenden Ausnahmen nach `Art. 5
+    Buchst. c–d RL 2016/943` fließen nicht-tautologisch in `schutzanspruchDemGrundeNach` ein
+    (`verhaltenRechtswidrig := nichtErgebnis rechtmaessigArt3Abs2`);
+    (2) bei gerichtlicher Offenlegung vertraulicher Arbeitgeber-Entgeltdaten nach `Art. 20 Abs. 2`
+    gelten die Mindestgarantien des gerichtlichen Vertraulichkeitsclubs (`Art. 9 RL 2016/943`). -/
 structure GeschaeftsgeheimnisBrueckenErgebnis where
   verschwiegenheitsklauselZulaessigArt7Abs5 : Bool
   offenlegungRechtmaessigRL2016_943Art3Abs2 : Ergebnis
@@ -589,20 +615,29 @@ deriving DecidableEq, Repr
     `Art. 20 Abs. 2 RL (EU) 2023/970` live mit `Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2`,
     `Geschaeftsgeheimnisse.antragMussAbgelehntWerdenArt5`,
     `Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach` und
-    `Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9`. -/
+    `Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9`.
+    * `verhaltenRechtswidrig` wird unmittelbar als `nichtErgebnis rechtmaessigArt3Abs2` berechnet
+      (keine fest verdrahtete `.nein`-Annahme).
+    * `offenlegungAnArbeitnehmervertreter` und `anerkanntesLegitimesInteresseArt5d` sind
+      vollständig parametrisiert, sodass die Vertreter-Ausnahme des `Art. 5 Buchst. c RL 2016/943`
+      reale Entscheidungsrelevanz entfaltet. -/
 def geschaeftsgeheimnisseBruecke
+    (offenlegungDurchUnionsrechtErlaubtArt3Abs2 : Option Bool)
     (offenlegungAnArbeitnehmervertreter : Bool)
+    (anerkanntesLegitimesInteresseArt5d : Option Bool)
     (natuerlichePersonenKlaeger natuerlichePersonenBeklagter : Nat) :
     GeschaeftsgeheimnisBrueckenErgebnis :=
   let klauselZulaessig := verwendungsbeschraenkungZulaessigArt7Abs5Und6 .eigenesEntgelt true
-  let rechtmaessigArt3Abs2 := Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2 (some true)
+  let rechtmaessigArt3Abs2 :=
+    Geschaeftsgeheimnisse.handlungRechtmaessigArt3Abs2 offenlegungDurchUnionsrechtErlaubtArt3Abs2
+  let verhaltenRechtswidrig := nichtErgebnis rechtmaessigArt3Abs2
   let ausnahmeArt5 : Geschaeftsgeheimnisse.AusnahmePruefungArt5 :=
     { meinungsUndMedienfreiheit := some false
       whistleblowingFehlverhaltenOderIllegal := some false
       whistleblowingAbsichtOeffentlichesInteresse := some false
       arbeitnehmerAnVertreterRechtmaessig := some offenlegungAnArbeitnehmervertreter
       arbeitnehmerOffenlegungErforderlich := some offenlegungAnArbeitnehmervertreter
-      anerkanntesLegitimesInteresse := some true }
+      anerkanntesLegitimesInteresse := anerkanntesLegitimesInteresseArt5d }
   let ablehnungArt5 := Geschaeftsgeheimnisse.antragMussAbgelehntWerdenArt5 ausnahmeArt5
   let geheimnisLage : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien :=
     { geheim := some true
@@ -611,7 +646,7 @@ def geschaeftsgeheimnisseBruecke
       rechtmaessigeKontrolle := some true
       nurBelanglosOderNormaleBerufserfahrung := some false }
   let anspruch :=
-    Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach geheimnisLage .nein ausnahmeArt5
+    Geschaeftsgeheimnisse.schutzanspruchDemGrundeNach geheimnisLage verhaltenRechtswidrig ausnahmeArt5
   let club :=
     Geschaeftsgeheimnisse.vertraulichkeitsClubKonformArt9
       { begruendeterAntragOderAmtswegen := true
@@ -628,6 +663,21 @@ def geschaeftsgeheimnisseBruecke
 
 /-! ### Live-Brücke 3: Hinweisgeber-RL (`EuLawLean.Hinweisgeber`) × Art. 24 & Art. 25 -/
 
+/-- Auslegungslesart zur Frage, ob ein Entgeltgleichheitsverstoß bei der Ausführung eines
+    öffentlichen Auftrags (`Art. 24 RL (EU) 2023/970` i. V. m. `Art. 18 Abs. 2 RL 2014/24/EU`)
+    in den unionsrechtlichen Kernkatalog „öffentliches Auftragswesen“ (`Anhang Teil I.A` der
+    Hinweisgeber-RL (EU) 2019/1937) fällt. -/
+inductive LesartHinweisgeberVergabeArt24 where
+  /-- Enge Lesart: `Anhang Teil I.A` erfasst Verstöße gegen die Vergabeverfahrens-Richtlinien;
+      ein Entgeltverstoß bei der Auftragsausführung fällt nicht ohne Weiteres unmittelbar unter
+      Anhang Teil I.A, sondern hängt von nationaler Ausdehnung nach `Art. 2 Abs. 2` ab. -/
+  | engNurVergabeverfahrensrecht
+  /-- Weite Lesart über `Art. 18 Abs. 2 RL 2014/24/EU` i. V. m. `Art. 24 RL (EU) 2023/970`:
+      Die Wahrung sozial- und arbeitsrechtlicher Pflichten bei der Auftragsausführung wird dem
+      Anwendungsbereich der Vergabe-Richtlinien (`Anhang Teil I.A`) zugeordnet. -/
+  | weitUeberArt18Abs2RL2014_24
+deriving DecidableEq, Repr
+
 /-- Vergleich des Repressalienschutzes zwischen `Art. 25 RL (EU) 2023/970` und der
     Hinweisgeber-RL (`RL (EU) 2019/1937`) bei reiner Entgeltdiskriminierung vs. Verstoß im
     öffentlichen Auftragswesen (`Art. 24`). -/
@@ -639,33 +689,47 @@ deriving DecidableEq, Repr
 
 /-- **Live-Brücke 3 (`EuLawLean.Hinweisgeber`):** Koppelt `Art. 25` und `Art. 24 RL (EU) 2023/970`
     live mit `Hinweisgeber.sachlichErfasstArt2` und `Hinweisgeber.repressalieNachBeweislastArt21Abs5`.
-    * **Reine Entgeltdiskriminierung (`imOeffentlichenAuftragswesen = false`):** Fällt **nicht** in
-      den unionsrechtlichen Kernkatalog des `Art. 2 Abs. 1 RL (EU) 2019/1937` (ohne nationale
-      Ausdehnung nach `Art. 2 Abs. 2` → `.offen` bzw. `.nein`). Damit greifen weder die
-      Meldekanalpflicht noch die gesetzliche Repressalienvermutung des `Art. 21 Abs. 5`!
-    * **Verstoß im öffentlichen Auftragswesen (`imOeffentlichenAuftragswesen = true`, Art. 24):**
-      Fällt über `SachbereichAnhangTeilI.oeffentlichesAuftragswesen` (Art. 2 Abs. 1 Buchst. a
-      Ziff. i RL 2019/1937) unmittelbar in den Unionskernkatalog (`.ja`) und eröffnet die
-      Beweislastumkehr nach `Art. 21 Abs. 5 RL (EU) 2019/1937`! -/
+    * **Dreiwertige Durchreichung:** Ist `wbSachlich = .offen` (z. B. `nationaleAusdehnungHinweisgeber = none`),
+      bleibt auch `hinweisgeberBeweislastArt21Abs5 = .offen` (kein fehlerhafter Absturz auf `.nein`).
+    * **Voll parametrisierte Beweislast:** `meldungUndBenachteiligungNachgewiesen`,
+      `gegenbeweisGerechtfertigteGruende` und `reaktionAufBeschwerdeBelegt` werden ohne fest
+      verdrahtete Annahmen verarbeitet; ist positiv widerlegt, dass die Maßnahme eine Reaktion auf
+      die Beschwerde war (`reaktionAufBeschwerdeBelegt = some false`), greift auf beiden Seiten
+      keine Repressalie (`.nein`).
+    * **Vergabezweig als Lesart:** Ob ein Entgeltverstoß bei öffentlicher Auftragsausführung über
+      `Art. 18 Abs. 2 RL 2014/24/EU` unter `Anhang Teil I.A` fällt, ist auslegungsbedürftig und
+      wird über `LesartHinweisgeberVergabeArt24` explizit modelliert. -/
 def hinweisgeberBruecke
+    (vergabeLesart : LesartHinweisgeberVergabeArt24)
     (imOeffentlichenAuftragswesen : Bool)
     (nationaleAusdehnungHinweisgeber : Option Bool)
-    (reaktionAufBeschwerdeBelegt : Option Bool) : HinweisgeberBrueckenErgebnis :=
+    (reaktionAufBeschwerdeBelegt : Option Bool)
+    (meldungUndBenachteiligungNachgewiesen : Option Bool)
+    (gegenbeweisGerechtfertigteGruende : Option Bool) : HinweisgeberBrueckenErgebnis :=
   let art25 := viktimisierungVerbotenArt25 true true reaktionAufBeschwerdeBelegt
   let sachbereich : Hinweisgeber.SachbereichArt2 :=
     if imOeffentlichenAuftragswesen then
-      .anhangRechtsakt .oeffentlichesAuftragswesen
+      match vergabeLesart with
+      | .weitUeberArt18Abs2RL2014_24 => .anhangRechtsakt .oeffentlichesAuftragswesen
+      | .engNurVergabeverfahrensrecht => .nichtInArt2Abs1
     else
       .nichtInArt2Abs1
   let wbSachlich := Hinweisgeber.sachlichErfasstArt2 sachbereich nationaleAusdehnungHinweisgeber
-  let wbBeweislast :=
-    if wbSachlich == .ja then
-      Hinweisgeber.repressalieNachBeweislastArt21Abs5 .enFrWortlautDarlegenNachweisen
-        { meldungUndBenachteiligungNachgewiesen := true
-          kausalitaetGeltendGemacht := true
-          gegenbeweisGerechtfertigteGruende := some false }
-    else
-      .nein
+  let wbBeweislast : Ergebnis :=
+    match wbSachlich with
+    | .nein => .nein
+    | .offen => .offen
+    | .ja =>
+      match reaktionAufBeschwerdeBelegt with
+      | some false => .nein
+      | _ =>
+        match meldungUndBenachteiligungNachgewiesen with
+        | none => .offen
+        | some nachgewiesen =>
+          Hinweisgeber.repressalieNachBeweislastArt21Abs5 .enFrWortlautDarlegenNachweisen
+            { meldungUndBenachteiligungNachgewiesen := nachgewiesen
+              kausalitaetGeltendGemacht := true
+              gegenbeweisGerechtfertigteGruende := gegenbeweisGerechtfertigteGruende }
   { art25ViktimisierungVerboten := art25
     hinweisgeberSachlichErfasstArt2 := wbSachlich
     hinweisgeberBeweislastArt21Abs5 := wbBeweislast }
@@ -686,19 +750,28 @@ deriving DecidableEq, Repr
     live mit `AIAct.bereichAnwendbar` und `AIAct.hochrisikoAnhangIIISchiene` für
     `AIAct.AnhangIIIBereich.beschaeftigungUndPersonal` (Anhang III Nr. 4, Stichtag `2. 12. 2027`
     nach `VO (EU) 2026/1744`).
-    * **543-Tage-Übergangslücke (`20260607` bis `20271201`):** Ab dem `7. Juni 2026` müssen
-      Arbeitgeber bereits geschlechtsneutrale, diskriminierungsfreie Arbeitsbewertungs- und
-      Einstufungssysteme nach `Art. 4 Abs. 4` betreiben, während die Hochrisiko-KI-Pflichten des
-      AI Act für Beschäftigungs-KI (`Anhang III Nr. 4`) erst ab dem **`2. Dezember 2027`** greifen! -/
+    * **Rechtliche Einordnung der Stichtage (keine Normkollision):** Der `7. Juni 2026` (`Art. 34
+      Abs. 1`) ist das Ende der **Umsetzungsfrist für die Mitgliedstaaten** — Richtlinien entfalten
+      keine horizontale Direktwirkung zwischen Privaten (*Faccini Dori* C-91/92, *Dominguez*
+      C-282/10). Materiell-rechtlich gelten geschlechtsneutrale Einstufungssysteme ohnehin bereits
+      nach `Art. 157 AEUV` (*Defrenne II* C-43/75) und `Art. 4 UAbs. 2 RL 2006/54/EG`. Der
+      `2. Dezember 2027` ist der gesonderte Geltungsbeginn der KI-Verordnung für Hochrisiko-KI nach
+      Anhang III Nr. 4 (Anbieter- und Betreiberpflichten; Prüftermin statt Normkollision).
+    * **Parametrisierte Art.-6-Abs.-3-Ausnahme:** `ausnahmeBedingung` und `keinErheblichesRisiko`
+      sind explizit parametrisiert, sodass der Profiling-Vorrang nach `Art. 6 Abs. 3 UAbs. 3 AI Act`
+      (`kiSystemNutztProfiling = true` hebt jede Ausnahme auf!) wirksam geprüft wird. -/
 def aiActBeschaeftigungsKiBruecke
     (datum : DatumZahl)
     (strukturLage : EntgeltstrukturLageArt4Abs4)
-    (kiSystemNutztProfiling : Bool) : AiActBeschaeftigungsKiErgebnis :=
+    (kiSystemNutztProfiling : Bool)
+    (ausnahmeBedingung : AIAct.Art6Abs3Bedingung := .keine)
+    (keinErheblichesRisiko : Ergebnis := .offen) : AiActBeschaeftigungsKiErgebnis :=
   let kiFall : AIAct.AnhangIIIHochrisikoFall :=
     { bereich := .beschaeftigungUndPersonal
       anwendungsfallErfuellt := true
       profilingNatuerlicherPersonen := kiSystemNutztProfiling
-      ausnahmeBedingung := .keine }
+      ausnahmeBedingung := ausnahmeBedingung
+      keinErheblichesRisiko := keinErheblichesRisiko }
   { entgelttransparenzUmsetzungAktiv := umsetzungspflichtAktivArt34 datum
     entgeltstrukturKonformArt4Abs4 :=
       entgeltstrukturKonformArt4Abs4 .enFrAlleNichtTechnischenSoftSkills strukturLage
@@ -713,35 +786,40 @@ structure VerbandsklagenBrueckenErgebnis where
   art15VerbandsBeteiligung : Ergebnis
   verbandsklagenRegimeArt22 : Verbandsklagen.AnwendbaresVerbandsklagenRegime
   verbandsklagenAnwendungsbereichArt2 : Ergebnis
+  nationaleAusdehnungErwG18Genutzt : Bool
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 5 (`EuLawLean.Verbandsklagen`):** Koppelt `Art. 15 RL (EU) 2023/970` live mit
     `Verbandsklagen.bestimmeRegimeArt22` und `Verbandsklagen.anwendungsbereichEroeffnetArt2`.
-    * Die Entgelttransparenz-RL (EU) 2023/970 betrifft Arbeits- und Beschäftigungsrecht (Art. 157
-      AEUV) und ist **nicht** im Verbraucher-Anhang I der Verbandsklagen-RL (EU) 2020/1828
-      gelistet (`normInAnhangI = false` → `anwendungsbereichEroeffnetArt2 = .nein`).
-    * Kollektive Entgeltgleichheitsklagen richten sich unionsrechtlich daher ausschließlich nach
-      `Art. 15 RL (EU) 2023/970` (einschließlich des Zustimmungserfordernisses für Handeln im Namen
-      eines Arbeitnehmers nach `Art. 15 Satz 2`). -/
+    * Sowohl die Art.-15-Lesart (`lesartArt15`) als auch `kollektivinteressenVerbraucherBetroffen`
+      und `normInAnhangI` (Standard `false`, da RL (EU) 2023/970 als arbeitsrechtliche Richtlinie
+      nach Art. 157 AEUV nicht im Verbraucher-Anhang I der RL (EU) 2020/1828 gelistet ist) sind
+      vollständig parametrisiert.
+    * Eine nationale Ausdehnung nach ErwG 18 RL (EU) 2020/1828 begründet keinen unionsrechtlichen
+      Pflicht-Anwendungsbereich nach Art. 2 Abs. 1, wird aber im Ergebnis transparent ausgewiesen. -/
 def verbandsklagenBruecke
+    (lesartArt15 : LesartArt15Satz1Beteiligung)
     (klageDatum : DatumZahl)
     (verbandsLage : VerbandsBeteiligungLageArt15)
-    (nationaleAusdehnungErwG18 : Bool) : VerbandsklagenBrueckenErgebnis :=
+    (kollektivinteressenVerbraucherBetroffen : Option Bool)
+    (nationaleAusdehnungErwG18 : Bool)
+    (normInAnhangI : Bool := false) : VerbandsklagenBrueckenErgebnis :=
   let vklLage : Verbandsklagen.AnwendungsbereichLageArt2 :=
     { verstossDurchUnternehmer := some true
-      normInAnhangI := false
-      kollektivinteressenVerbraucherBetroffenOderBedroht := some false
+      normInAnhangI := normInAnhangI
+      kollektivinteressenVerbraucherBetroffenOderBedroht := kollektivinteressenVerbraucherBetroffen
       zeitstatus := .fortdauernd
       nationaleAusdehnungErwG18 := nationaleAusdehnungErwG18 }
-  { art15VerbandsBeteiligung :=
-      verbandsHandelnZulaessigArt15 .frEnEigenstaendigesEinleitungsrecht verbandsLage
+  { art15VerbandsBeteiligung := verbandsHandelnZulaessigArt15 lesartArt15 verbandsLage
     verbandsklagenRegimeArt22 := Verbandsklagen.bestimmeRegimeArt22 klageDatum
-    verbandsklagenAnwendungsbereichArt2 := Verbandsklagen.anwendungsbereichEroeffnetArt2 vklLage }
+    verbandsklagenAnwendungsbereichArt2 := Verbandsklagen.anwendungsbereichEroeffnetArt2 vklLage
+    nationaleAusdehnungErwG18Genutzt := nationaleAusdehnungErwG18 }
 
 /-! ## Beweise, beidseitige Grenzsätze, Sprachdivergenzen und Live-Brücken-Theoreme -/
 
 /-- Art. 15: Ohne Zustimmung des Arbeitnehmers ist das Handeln im Namen unzulässig (`.nein`);
-    bei eigenständiger Verfahrenseinleitung ohne konkretes Mandat divergieren DE- und FR/EN-Lesart. -/
+    bei eigenständiger Verfahrenseinleitung ohne konkretes Mandat weichen DE/EN („beteiligen“ /
+    „engage in“ → `.offen`) und FR („engager toute procédure“ → `.ja`) voneinander ab. -/
 theorem art15_zustimmung_und_sprachdivergenz :
     let mitZustimmung : VerbandsBeteiligungLageArt15 :=
       { berechtigtesInteresseNachNationalemRecht := some true
@@ -755,10 +833,10 @@ theorem art15_zustimmung_und_sprachdivergenz :
         handelnImNamenOderZurUnterstuetzung := false
         zustimmungDesArbeitnehmersVorhanden := false
         eigenstaendigeVerfahrenseinleitung := true }
-    verbandsHandelnZulaessigArt15 .deNurBeteiligungOhneEigenesInitiativrecht mitZustimmung = .ja ∧
-    verbandsHandelnZulaessigArt15 .frEnEigenstaendigesEinleitungsrecht ohneZustimmung = .nein ∧
-    verbandsHandelnZulaessigArt15 .deNurBeteiligungOhneEigenesInitiativrecht eigenstaendig = .offen ∧
-    verbandsHandelnZulaessigArt15 .frEnEigenstaendigesEinleitungsrecht eigenstaendig = .ja := by
+    verbandsHandelnZulaessigArt15 .deEnBeteiligungOhneZwingendesInitiativrecht mitZustimmung = .ja ∧
+    verbandsHandelnZulaessigArt15 .frEigenstaendigesEinleitungsrecht ohneZustimmung = .nein ∧
+    verbandsHandelnZulaessigArt15 .deEnBeteiligungOhneZwingendesInitiativrecht eigenstaendig = .offen ∧
+    verbandsHandelnZulaessigArt15 .frEigenstaendigesEinleitungsrecht eigenstaendig = .ja := by
   decide
 
 /-- Art. 16 Abs. 3–4: Eine vorab festgelegte Obergrenze macht die Schadensersatzregelung stets
@@ -782,10 +860,10 @@ theorem art16_4_obergrenzenverbot :
     * Automatische Beweislastumkehr nach `Abs. 2` bei Art.-7-Verstoß (`.ja`), gesperrt nur bei
       Arbeitgebernachweis „offensichtlich unbeabsichtigt und geringfügig“ (`.nein`) bzw. `.offen`;
     * Asymmetrie `Art. 18 Abs. 4`: Im Amtsermittlungsverfahren entfällt nur `Abs. 1`, NICHT `Abs. 2`;
-    * Kataloglücke: Verstöße allein gegen `Art. 4` oder `Art. 8` lösen `Abs. 2` nicht aus;
-    * Konjunktions-Lesart (`und` vs. `oder`): Bei isoliertem Art.-7-Verstoß divergieren beide Lesarten;
+    * Wörtliche Gegenprobe (`woertlichKumulativAlleFuenf`, kein Sprachkonflikt): zeigt, dass ein
+      isoliertes Art.-7-Versäumnis unter rein kumulativer Lesart scheitern würde (`.nein`);
     * Strafverfahren (`Abs. 5`): ohne nationale Erweiterung stets `.nein`. -/
-theorem art18_beweislast_automatik_amtsermittlung_und_katalogluecke :
+theorem art18_beweislast_automatik_amtsermittlung_und_gegenprobe :
     let art7Verstoss : TransparenzVerstoesseArt18Abs2 := { verstossArt7 := true }
     let nurArt8Verstoss : TransparenzVerstoesseArt18Abs2 := { verstossArt8OhneArt5Bis10 := true }
     let basisAbs2 : BeweislastLageArt18 :=
@@ -822,25 +900,60 @@ theorem art18_beweislast_automatik_amtsermittlung_und_katalogluecke :
     beweislastVerlagertArt18 .teleologischEinzelverstossErwG52 strafFall = .nein := by
   decide
 
-/-- Art. 19 Abs. 1–3: DE-Sprachdivergenz bei der einheitlichen Quelle („alle relevanten Elemente“
-    vs. EN/FR „the elements of pay relevant“) sowie Zulässigkeit der hypothetischen Vergleichsperson
-    nach Abs. 3 bei fehlender realer Vergleichsperson. -/
-theorem art19_einheitliche_quelle_sprachdivergenz_und_hypothetische_vergleichsperson :
-    let konzernTarifOhneLokalbonus : VergleichsLageArt19 :=
+/-- Art. 12 Abs. 3 vs. Art. 7 und Art. 18 Abs. 2: Werden geschlechtsspezifische Gruppendurchschnitte
+    bei einer Kleingruppe rechtmäßig nach `Art. 12 Abs. 3` über Arbeitnehmervertreter,
+    Arbeitsaufsichtsbehörde oder Gleichbehandlungsstelle umgelenkt, liegt **kein** Verstoß gegen
+    `Art. 7` vor (`auskunftKonformArt7Abs1Bis4 = .ja`) und es tritt **keine** automatische
+    Beweislastverlagerung nach `Art. 18 Abs. 2` ein (`.nein`). -/
+theorem art12_3_umleitung_kein_art7_verstoss_und_keine_art18_2_beweislastumkehr :
+    let auskunftUmgelenkt : AuskunftsErteilungLageArt7 :=
+      { weg := .ueberArbeitnehmervertreter
+        schriftlicheForm := true
+        individuelleEntgelthoeheEnthalten := true
+        durchschnittNachGeschlechtEnthalten := false
+        durchschnittNachArt12Abs3RechtmaessigUmgelenkt := true
+        antwortImMonat := 1
+        innerhalbZweiMonateAuchAngemessen := some true }
+    let auskunftVerweigert : AuskunftsErteilungLageArt7 :=
+      { auskunftUmgelenkt with durchschnittNachArt12Abs3RechtmaessigUmgelenkt := false }
+    let lageUmgelenkt : BeweislastLageArt18 :=
+      { verfahrensart := .zivilOderArbeitsgericht
+        mitgliedstaatSchliesstAbs1BeiAmtsermittlungAus := false
+        nationalesRechtErstrecktAufStrafverfahren := false
+        tatsachenFuerVermutungGlaubhaftGemachtArt18Abs1 := some false
+        transparenzVerstoesse := { verstossArt7 := auskunftKonformArt7Abs1Bis4 auskunftUmgelenkt == .nein }
+        arbeitgeberWeistUnbeabsichtigtUndGeringfuegigNach := some false }
+    let lageVerweigert : BeweislastLageArt18 :=
+      { lageUmgelenkt with
+        transparenzVerstoesse := { verstossArt7 := auskunftKonformArt7Abs1Bis4 auskunftVerweigert == .nein } }
+    auskunftKonformArt7Abs1Bis4 auskunftUmgelenkt = .ja ∧
+    beweislastVerlagertArt18 .teleologischEinzelverstossErwG52 lageUmgelenkt = .nein ∧
+    auskunftKonformArt7Abs1Bis4 auskunftVerweigert = .nein ∧
+    beweislastVerlagertArt18 .teleologischEinzelverstossErwG52 lageVerweigert = .ja := by
+  decide
+
+/-- Art. 19 Abs. 1–3: Sprachlich einheitliche Prüfung der „einheitlichen Quelle“ (*Lawrence*
+    C-320/00, *Allonby* C-256/01 — keine DE/EN/FR-Divergenz!) sowie Zulässigkeit der hypothetischen
+    Vergleichsperson nach Abs. 3 bei fehlender realer Vergleichsperson. -/
+theorem art19_einheitliche_quelle_und_hypothetische_vergleichsperson :
+    let grundgehaltEinheitlich : VergleichsLageArt19 :=
       { derselbeArbeitgeber := false
-        einheitlicheQuelleStreitElemente := true
-        einheitlicheQuelleAlleElemente := false
+        quelleLegtAlleVergleichsrelevantenElementeFest := some true
         echteVergleichspersonErmittelbar := true
         hypothetischeVergleichspersonOderStatistik := false }
+    let zurechnungOffen : VergleichsLageArt19 :=
+      { grundgehaltEinheitlich with quelleLegtAlleVergleichsrelevantenElementeFest := none }
+    let keineEinheitlicheQuelle : VergleichsLageArt19 :=
+      { grundgehaltEinheitlich with quelleLegtAlleVergleichsrelevantenElementeFest := some false }
     let hypothetisch : VergleichsLageArt19 :=
       { derselbeArbeitgeber := true
-        einheitlicheQuelleStreitElemente := false
-        einheitlicheQuelleAlleElemente := false
+        quelleLegtAlleVergleichsrelevantenElementeFest := some false
         echteVergleichspersonErmittelbar := false
         hypothetischeVergleichspersonOderStatistik := true }
-    vergleichsgrundlageZulaessigArt19 .deAlleRelevantenElemente konzernTarifOhneLokalbonus = false ∧
-    vergleichsgrundlageZulaessigArt19 .enFrStreitgegenstaendlicheElemente konzernTarifOhneLokalbonus = true ∧
-    vergleichsgrundlageZulaessigArt19 .deAlleRelevantenElemente hypothetisch = true := by
+    vergleichsgrundlageZulaessigArt19 grundgehaltEinheitlich = .ja ∧
+    vergleichsgrundlageZulaessigArt19 zurechnungOffen = .offen ∧
+    vergleichsgrundlageZulaessigArt19 keineEinheitlicheQuelle = .nein ∧
+    vergleichsgrundlageZulaessigArt19 hypothetisch = .ja := by
   decide
 
 /-- Art. 20 Abs. 3 (DE vs. EN/FR Sprachdivergenz): Eine klägergünstigere nationale Offenlegungsregel
@@ -872,87 +985,143 @@ theorem art21_verjaehrung_2_vs_3_jahre_und_abs3_ausschlussfristen_luecke :
     verjaehrungsRegelungKonformArt21 ausschlussfrist3Monate = .offen := by
   decide
 
-/-- Exakte 5,00-%-Kanten-Asymmetrie zwischen `Art. 10 Abs. 1 Buchst. a` (`≥ 500 bp`) und
-    `Art. 24 Abs. 2` (`> 500 bp`, also erst ab `501 bp`): Bei exakt `500 bp` (`5,00 %`)
-    ungerechtfertigtem Entgeltgefälle wird die gemeinsame Entgeltbewertung nach Art. 10 ausgelöst
-    (`.ja`), der entgeltgefällebezogene Vergabeausschluss nach Art. 24 Abs. 2 hingegen noch **nicht**
-    (`.nein`) — erst ab `501 bp` (`5,01 %`) greifen beide (`.ja`). -/
+/-- Exakte `5,000-%`-Kanten-Asymmetrie auf Centbasis zwischen `Art. 10 Abs. 1 Buchst. a` (`≥ 5 %`
+    nach Ablauf der 6-Monats-Korrekturfrist, Monat `7`) und `Art. 24 Abs. 2` (`> 5 %`, Options- und
+    Ermessensausschlussgrund i. V. m. `Art. 57 Abs. 4 Buchst. a RL 2014/24/EU`):
+    * Bei `4.750.000 / 5.000.000` Cent (exakt **`5,000 %`**) löst `Art. 10` nach Ablauf von 6
+      Monaten (`monatSeitBericht = 7`) aus (`.ja`), während in Monat `6` die Frist noch läuft
+      (`.nein`); `Art. 24 Abs. 2` greift bei exakt `5,000 %` noch **nicht** (`.nein`).
+    * Bei `4.749.750 / 5.000.000` Cent (**`5,005 %`** — abgerundet noch `500 bp`!) greifen dank
+      exakter ganzzahliger Cent-Arithmetik (`250.250 * 100 > 5 * 5.000.000`) **beide** (`.ja`)!
+    * Bei `4.750.001 / 5.000.000` Cent (`4,99998 %`) greift keine der beiden Schwellen (`.nein`). -/
 theorem art10_vs_art24_fuenf_prozent_kanten_asymmetrie :
-    let lage500 : GemeinsameBewertungLageArt10Abs1 :=
+    let lageExakt5Monat6 : GemeinsameBewertungLageArt10Abs1 :=
       { arbeitnehmerzahl := 250
-        datum := 20270607
-        nationaleBerichtspflichtUnter100 := false
-        freiwilligerBerichtUnter100 := false
-        maxKategorieGefaelleAbsBp := 500
+        datum := 20271207
+        berichtsgrundlageUnter100 := .keinBericht
+        weiblichDurchschnittCent := some 4750000
+        maennlichDurchschnittCent := some 5000000
         durchObjektiveKriterienGerechtfertigt := some false
-        unterschiedKorrigiert := false
-        korrekturMonateSeitBericht := 0 }
-    let lage501 : GemeinsameBewertungLageArt10Abs1 :=
-      { lage500 with maxKategorieGefaelleAbsBp := 501 }
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lage500 = .ja ∧
-    vergabeAusschlussGrundArt24Abs2 false 500 (some false) = .nein ∧
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lage501 = .ja ∧
-    vergabeAusschlussGrundArt24Abs2 false 501 (some false) = .ja := by
+        monatSeitBericht := 6
+        korrigiertImMonat := none }
+    let lageExakt5Monat7 : GemeinsameBewertungLageArt10Abs1 :=
+      { lageExakt5Monat6 with datum := 20271208, monatSeitBericht := 7 }
+    let lage5005Monat7 : GemeinsameBewertungLageArt10Abs1 :=
+      { lageExakt5Monat7 with weiblichDurchschnittCent := some 4749750 }
+    let lageUnter5Monat7 : GemeinsameBewertungLageArt10Abs1 :=
+      { lageExakt5Monat7 with weiblichDurchschnittCent := some 4750001 }
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lageExakt5Monat6 = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lageUnter5Monat7 = .nein ∧
+    fakultativerVergabeausschlussZulaessigArt24Abs2 false (some 4750001) (some 5000000) (some false) = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lageExakt5Monat7 = .ja ∧
+    fakultativerVergabeausschlussZulaessigArt24Abs2 false (some 4750000) (some 5000000) (some false) = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen lage5005Monat7 = .ja ∧
+    fakultativerVergabeausschlussZulaessigArt24Abs2 false (some 4749750) (some 5000000) (some false) = .ja ∧
+    entgeltgefaelleBetragBpArt3Abs1c (some 4749750) (some 5000000) = some 500 := by
   decide
 
-/-- **Live-Brücken-Theorem 1 (`EuLawLean.DSGVO`):** Bei drohender Re-Identifizierung in einer
-    Kleingruppe sperren sowohl `DSGVO Art. 15 Abs. 4` (Drittdaten) als auch `Art. 12 Abs. 3`
-    (direkte Offenlegung an den Arbeitnehmer) die Herausgabe (`.nein`), während die eigene
-    DSGVO-Auskunft (`.datenUndInformationen`), die indirekte Beratung durch Arbeitnehmervertreter
-    und der uneingeschränkte Zugang der Überwachungsstelle (`Art. 29`) wirksam bleiben (`.ja`). -/
+/-- **Live-Brücken-Theorem 1 (`EuLawLean.DSGVO`):**
+    * Bei gültigem nationalen Umsetzungsrecht (`Art. 6 Abs. 3 DSGVO`) und erfüllten sonstigen
+      DSGVO-Anforderungen sperren bei Kleingruppen sowohl `DSGVO Art. 15 Abs. 4` als auch
+      `Art. 12 Abs. 3` die direkte Herausgabe (`.nein`), während Arbeitnehmervertreter und die
+      Überwachungsstelle (`Art. 29`) Zugang erhalten (`.ja`).
+    * Fehlt das nationale Umsetzungsrecht (`Art. 6 Abs. 3`) oder werden DSGVO-Anforderungen
+      verletzt, entfällt `rechtsgrundlageArt6Abs1cUnd3` (`none`) bzw. scheitert die Offenlegung
+      (`.nein`).
+    * Vor dem DSGVO-Anwendungsbeginn (`20180101`: `dsgvoAnwendbar = .nein`) scheitert Art. 12
+      nicht fälschlich an der DSGVO (`.ja` für Arbeitnehmervertreter). -/
 theorem bruecke_dsgvo_art12_kleingruppe_und_art29 :
-    let direkt := dsgvoArt12Bruecke 20260607 (some true) true .arbeitnehmerDirekt
-    let vertreter := dsgvoArt12Bruecke 20260607 (some true) true .arbeitnehmervertreter
-    let ueberwachung := dsgvoArt12Bruecke 20260607 (some true) true .ueberwachungsstelleArt29
+    let direkt := dsgvoArt12Bruecke 20260607 (some true) (some true) (some true) true .arbeitnehmerDirekt
+    let vertreter := dsgvoArt12Bruecke 20260607 (some true) (some true) (some true) true .arbeitnehmervertreter
+    let ueberwachung := dsgvoArt12Bruecke 20260607 (some true) (some true) (some true) true .ueberwachungsstelleArt29
+    let ohneUmsetzungsrecht := dsgvoArt12Bruecke 20260607 (some false) (some true) (some true) true .arbeitnehmervertreter
+    let dsgvoVerstoss := dsgvoArt12Bruecke 20260607 (some true) (some false) (some true) true .arbeitnehmervertreter
+    let vorDsgvo := dsgvoArt12Bruecke 20180101 (some false) (some false) (some true) true .arbeitnehmervertreter
     direkt.dsgvoAnwendbar = .ja ∧
-    direkt.rechtsgrundlage = .rechtlicheVerpflichtungArt6Abs1c ∧
+    direkt.rechtsgrundlageArt6Abs1cUnd3 = some .rechtlicheVerpflichtungArt6Abs1c ∧
     direkt.eigenDatenArt15Umfang = .datenUndInformationen ∧
     direkt.drittDatenUngeschwaerztArt15Abs4 = .nein ∧
     direkt.art12OffenlegungAnEmpfaenger = .nein ∧
     vertreter.art12OffenlegungAnEmpfaenger = .ja ∧
-    ueberwachung.art12OffenlegungAnEmpfaenger = .ja := by
+    ueberwachung.art12OffenlegungAnEmpfaenger = .ja ∧
+    ohneUmsetzungsrecht.rechtsgrundlageArt6Abs1cUnd3 = none ∧
+    ohneUmsetzungsrecht.art12OffenlegungAnEmpfaenger = .nein ∧
+    dsgvoVerstoss.art12OffenlegungAnEmpfaenger = .nein ∧
+    vorDsgvo.dsgvoAnwendbar = .nein ∧
+    vorDsgvo.art12OffenlegungAnEmpfaenger = .ja := by
   decide
 
-/-- **Live-Brücken-Theorem 2 (`EuLawLean.Geschaeftsgeheimnisse`):** Gehaltsverschwiegenheitsklauseln
-    sind nach `Art. 7 Abs. 5` verboten (`false`) und über `RL (EU) 2016/943 Art. 3 Abs. 2` und
-    `Art. 5` nicht durchsetzbar (`geheimnisSchutzanspruchArbeitgeber = .nein`); der gerichtliche
-    Vertraulichkeitsclub (`Art. 20 Abs. 2` × `RL 2016/943 Art. 9`) verlangt mindestens eine
-    natürliche Person je Partei (`0` → `.nein`, `1` → `.ja`). -/
+/-- **Live-Brücken-Theorem 2 (`EuLawLean.Geschaeftsgeheimnisse`):**
+    * Ist die Offenlegung nach `Art. 3 Abs. 2 RL 2016/943` unionsrechtlich erlaubt (z. B.
+      Art. 7 Abs. 5 eigenes Entgelt), ist `verhaltenRechtswidrig = .nein` → kein Schutzanspruch
+      (`.nein`).
+    * Bei nicht über Art. 3 Abs. 2 gedeckter Offenlegung (`some false`) und fehlendem sonstigen
+      legitimen Interesse (`some false`) entscheidet `offenlegungAnArbeitnehmervertreter` real:
+      an Arbeitnehmervertreter (`true` → `Art. 5 Buchst. c` greift, Anspruch `.nein`) vs. an
+      unbefugte Dritte (`false` → Anspruch `.ja`)!
+    * Der gerichtliche Vertraulichkeitsclub (`Art. 20 Abs. 2` × `RL 2016/943 Art. 9`) verlangt
+      mindestens eine natürliche Person je Partei (`0` → `.nein`, `1` → `.ja`). -/
 theorem bruecke_geschaeftsgeheimnisse_art7_und_art20 :
-    let clubKonform := geschaeftsgeheimnisseBruecke true 1 1
-    let clubOhneKlaeger := geschaeftsgeheimnisseBruecke true 0 1
-    clubKonform.verschwiegenheitsklauselZulaessigArt7Abs5 = false ∧
-    clubKonform.offenlegungRechtmaessigRL2016_943Art3Abs2 = .ja ∧
-    clubKonform.antragAbzulehnenRL2016_943Art5 = .ja ∧
-    clubKonform.geheimnisSchutzanspruchArbeitgeber = .nein ∧
-    clubKonform.vertraulichkeitsClubKonformArt9 = .ja ∧
+    let erlaubtArt7Abs5 := geschaeftsgeheimnisseBruecke (some true) false (some false) 1 1
+    let drittdatenAnVertreter := geschaeftsgeheimnisseBruecke (some false) true (some false) 1 1
+    let drittdatenAnUnbefugte := geschaeftsgeheimnisseBruecke (some false) false (some false) 1 1
+    let clubOhneKlaeger := geschaeftsgeheimnisseBruecke (some true) true (some true) 0 1
+    erlaubtArt7Abs5.verschwiegenheitsklauselZulaessigArt7Abs5 = false ∧
+    erlaubtArt7Abs5.offenlegungRechtmaessigRL2016_943Art3Abs2 = .ja ∧
+    erlaubtArt7Abs5.geheimnisSchutzanspruchArbeitgeber = .nein ∧
+    drittdatenAnVertreter.antragAbzulehnenRL2016_943Art5 = .ja ∧
+    drittdatenAnVertreter.geheimnisSchutzanspruchArbeitgeber = .nein ∧
+    drittdatenAnUnbefugte.antragAbzulehnenRL2016_943Art5 = .nein ∧
+    drittdatenAnUnbefugte.geheimnisSchutzanspruchArbeitgeber = .ja ∧
+    erlaubtArt7Abs5.vertraulichkeitsClubKonformArt9 = .ja ∧
     clubOhneKlaeger.vertraulichkeitsClubKonformArt9 = .nein := by
   decide
 
-/-- **Live-Brücken-Theorem 3 (`EuLawLean.Hinweisgeber`):** Reine Entgeltdiskriminierung fällt ohne
-    nationale Ausdehnung **nicht** in den Kernkatalog der Hinweisgeber-RL (`Art. 2 Abs. 1`,
-    `.offen` / keine `Art. 21 Abs. 5`-Vermutung), während ein Verstoß im öffentlichen
-    Auftragswesen (`Art. 24 RL 2023/970`) über Anhang Teil I.A unmittelbar erfasst ist (`.ja`)
-    und die Repressalienvermutung des `Art. 21 Abs. 5 RL (EU) 2019/1937` auslöst (`.ja`). -/
+/-- **Live-Brücken-Theorem 3 (`EuLawLean.Hinweisgeber`):**
+    * Reine Entgeltdiskriminierung fällt ohne nationale Ausdehnung nicht in `Art. 2 Abs. 1` der
+      Hinweisgeber-RL (`nationaleAusdehnung = none` → beide Hinweisgeber-Felder `.offen`;
+      `some false` → beide `.nein`).
+    * Bei Entgeltverstößen im öffentlichen Auftragswesen (`Art. 24`) spalten sich enge Lesart
+      (`.offen` ohne nationale Ausdehnung) und weite Lesart über `Art. 18 Abs. 2 RL 2014/24/EU`
+      (`.ja`); bei offener Kausalität (`reaktionAufBeschwerdeBelegt = none`) greift dann die
+      Vermutung des `Art. 21 Abs. 5` (`.ja` gegenüber `.offen` unter Art. 25), während ein
+      erfolgreicher Arbeitgeber-Gegenbeweis (`some true`) oder widerlegte Kausalität (`some false`)
+      die Repressalienannahme auf `.nein` setzt! -/
 theorem bruecke_hinweisgeber_art25_vs_art24_vergabe :
-    let privatOhneErweiterung := hinweisgeberBruecke false none (some true)
-    let privatAusdruecklichNichtErweitert := hinweisgeberBruecke false (some false) (some true)
-    let oeffentlicheVergabe := hinweisgeberBruecke true none (some true)
-    privatOhneErweiterung.art25ViktimisierungVerboten = .ja ∧
-    privatOhneErweiterung.hinweisgeberSachlichErfasstArt2 = .offen ∧
-    privatOhneErweiterung.hinweisgeberBeweislastArt21Abs5 = .nein ∧
-    privatAusdruecklichNichtErweitert.hinweisgeberSachlichErfasstArt2 = .nein ∧
-    oeffentlicheVergabe.hinweisgeberSachlichErfasstArt2 = .ja ∧
-    oeffentlicheVergabe.hinweisgeberBeweislastArt21Abs5 = .ja := by
+    let privatOffen :=
+      hinweisgeberBruecke .weitUeberArt18Abs2RL2014_24 false none (some true) (some true) (some false)
+    let privatNichtErweitert :=
+      hinweisgeberBruecke .weitUeberArt18Abs2RL2014_24 false (some false) (some true) (some true) (some false)
+    let vergabeEngOffen :=
+      hinweisgeberBruecke .engNurVergabeverfahrensrecht true none none (some true) (some false)
+    let vergabeWeitKausalOffen :=
+      hinweisgeberBruecke .weitUeberArt18Abs2RL2014_24 true none none (some true) (some false)
+    let vergabeWeitKausalWiderlegt :=
+      hinweisgeberBruecke .weitUeberArt18Abs2RL2014_24 true none (some false) (some true) (some false)
+    let vergabeWeitGegenbeweisErbracht :=
+      hinweisgeberBruecke .weitUeberArt18Abs2RL2014_24 true none none (some true) (some true)
+    privatOffen.art25ViktimisierungVerboten = .ja ∧
+    privatOffen.hinweisgeberSachlichErfasstArt2 = .offen ∧
+    privatOffen.hinweisgeberBeweislastArt21Abs5 = .offen ∧
+    privatNichtErweitert.hinweisgeberSachlichErfasstArt2 = .nein ∧
+    privatNichtErweitert.hinweisgeberBeweislastArt21Abs5 = .nein ∧
+    vergabeEngOffen.hinweisgeberSachlichErfasstArt2 = .offen ∧
+    vergabeEngOffen.hinweisgeberBeweislastArt21Abs5 = .offen ∧
+    vergabeWeitKausalOffen.art25ViktimisierungVerboten = .offen ∧
+    vergabeWeitKausalOffen.hinweisgeberSachlichErfasstArt2 = .ja ∧
+    vergabeWeitKausalOffen.hinweisgeberBeweislastArt21Abs5 = .ja ∧
+    vergabeWeitKausalWiderlegt.art25ViktimisierungVerboten = .nein ∧
+    vergabeWeitKausalWiderlegt.hinweisgeberBeweislastArt21Abs5 = .nein ∧
+    vergabeWeitGegenbeweisErbracht.hinweisgeberBeweislastArt21Abs5 = .nein := by
   decide
 
-/-- **Live-Brücken-Theorem 4 (`EuLawLean.AIAct`):** Beweist die exakte **543-Tage-Übergangslücke**
-    zwischen dem Umsetzungsstichtag der Entgelttransparenz-RL (`7. 6. 2026`, `20260607`) und dem
-    durch `VO (EU) 2026/1744` verschobenen Hochrisiko-Stichtag für Beschäftigungs-KI nach AI Act
-    Anhang III Nr. 4 (`2. 12. 2027`, `20271202`): Vom `7. 6. 2026` bis einschließlich `1. 12. 2027`
-    gilt Art. 4 Abs. 4 bereits, während `AIAct.hochrisikoAnhangIIISchiene` noch `.nein` liefert —
-    erst am `2. 12. 2027` schaltet die Hochrisiko-Pflicht auf `.ja` um! -/
-theorem bruecke_ai_act_anhangIII_nr4_zeitluecke_2026_2027 :
+/-- **Live-Brücken-Theorem 4 (`EuLawLean.AIAct`):** Vergleicht die gestaffelten Stichtage —
+    Umsetzungsfrist für die Mitgliedstaaten nach `Art. 34 RL (EU) 2023/970` (`7. 6. 2026`, ohne
+    horizontale Direktwirkung zwischen Privaten) vs. Anwendungsbeginn des AI Act für
+    Beschäftigungs-KI nach Anhang III Nr. 4 i. d. F. `VO (EU) 2026/1744` (`2. 12. 2027`) — und
+    beweist den echten Profiling-Vorrang nach `Art. 6 Abs. 3 UAbs. 3 AI Act` (trotz Ausnahmegrund
+    `.engGefassteVerfahrensaufgabe` und `keinErheblichesRisiko = .ja` erzwingt Profiling `.ja`!). -/
+theorem bruecke_ai_act_anhangIII_nr4_stichtage_und_profiling :
     let musterStruktur : EntgeltstrukturLageArt4Abs4 :=
       { arbeitnehmervertreterVorhanden := true
         mitArbeitnehmervertreternVereinbart := some true
@@ -966,37 +1135,53 @@ theorem bruecke_ai_act_anhangIII_nr4_zeitluecke_2026_2027 :
         sonstigeSoftSkillsNichtUnterbewertet := some true }
     let vorUmsetzung := aiActBeschaeftigungsKiBruecke 20260606 musterStruktur true
     let abUmsetzung := aiActBeschaeftigungsKiBruecke 20260607 musterStruktur true
-    let letzterLueckenTag := aiActBeschaeftigungsKiBruecke 20271201 musterStruktur true
-    let abAiActHochrisiko := aiActBeschaeftigungsKiBruecke 20271202 musterStruktur true
+    let letzterTagVorAiAct := aiActBeschaeftigungsKiBruecke 20271201 musterStruktur true
+    let abAiActAusnahmeOhneProfiling :=
+      aiActBeschaeftigungsKiBruecke 20271202 musterStruktur false .engGefassteVerfahrensaufgabe .ja
+    let abAiActAusnahmeMitProfiling :=
+      aiActBeschaeftigungsKiBruecke 20271202 musterStruktur true .engGefassteVerfahrensaufgabe .ja
     vorUmsetzung.entgelttransparenzUmsetzungAktiv = false ∧
     abUmsetzung.entgelttransparenzUmsetzungAktiv = true ∧
     abUmsetzung.aiActAnhangIIIAnwendbar = false ∧
     abUmsetzung.aiActHochrisikoPflichtig = .nein ∧
-    letzterLueckenTag.entgelttransparenzUmsetzungAktiv = true ∧
-    letzterLueckenTag.aiActAnhangIIIAnwendbar = false ∧
-    letzterLueckenTag.aiActHochrisikoPflichtig = .nein ∧
-    abAiActHochrisiko.entgelttransparenzUmsetzungAktiv = true ∧
-    abAiActHochrisiko.aiActAnhangIIIAnwendbar = true ∧
-    abAiActHochrisiko.aiActHochrisikoPflichtig = .ja := by
+    letzterTagVorAiAct.aiActAnhangIIIAnwendbar = false ∧
+    abAiActAusnahmeOhneProfiling.aiActAnhangIIIAnwendbar = true ∧
+    abAiActAusnahmeOhneProfiling.aiActHochrisikoPflichtig = .nein ∧
+    abAiActAusnahmeMitProfiling.aiActHochrisikoPflichtig = .ja := by
   decide
 
 /-- **Live-Brücken-Theorem 5 (`EuLawLean.Verbandsklagen`):** Selbst nach dem Anwendungsstichtag
-    der Verbandsklagen-RL (`25. 6. 2023`, `.neuesRegimeRL2020_1828`) liegt die
-    Entgelttransparenz-RL außerhalb von Anhang I der RL (EU) 2020/1828
-    (`verbandsklagenAnwendungsbereichArt2 = .nein`), während `Art. 15 RL (EU) 2023/970` bei
-    berechtigtem Interesse und Arbeitnehmerzustimmung greift (`.ja`). -/
+    der Verbandsklagen-RL (`25. 6. 2023`, `.neuesRegimeRL2020_1828`) und selbst bei bejahten
+    Verbraucher-Kollektivinteressen liegt die Entgelttransparenz-RL außerhalb von Anhang I der
+    RL (EU) 2020/1828 (`verbandsklagenAnwendungsbereichArt2 = .nein`), während `Art. 15` über
+    `lesartArt15` eigenständig geprüft wird (und im Vergleichsfall `normInAnhangI = true` die
+    parametrisierten `kollektivinteressenVerbraucherBetroffen` wirksam werden). -/
 theorem bruecke_verbandsklagen_arbeitsrecht_ausserhalb_anhangI :
-    let mitZustimmung : VerbandsBeteiligungLageArt15 :=
+    let eigenstaendig : VerbandsBeteiligungLageArt15 :=
       { berechtigtesInteresseNachNationalemRecht := some true
-        handelnImNamenOderZurUnterstuetzung := true
-        zustimmungDesArbeitnehmersVorhanden := true
+        handelnImNamenOderZurUnterstuetzung := false
+        zustimmungDesArbeitnehmersVorhanden := false
         eigenstaendigeVerfahrenseinleitung := true }
-    let ergebnis := verbandsklagenBruecke 20260607 mitZustimmung false
-    let mitNatAusdehnung := verbandsklagenBruecke 20260607 mitZustimmung true
-    ergebnis.art15VerbandsBeteiligung = .ja ∧
-    ergebnis.verbandsklagenRegimeArt22 = .neuesRegimeRL2020_1828 ∧
-    ergebnis.verbandsklagenAnwendungsbereichArt2 = .nein ∧
-    mitNatAusdehnung.verbandsklagenAnwendungsbereichArt2 = .nein := by
+    let etDeEn :=
+      verbandsklagenBruecke .deEnBeteiligungOhneZwingendesInitiativrecht 20260607
+        eigenstaendig (some true) false
+    let etFrMitNatAusdehnung :=
+      verbandsklagenBruecke .frEigenstaendigesEinleitungsrecht 20260607
+        eigenstaendig (some true) true
+    let vergleichAnhangI :=
+      verbandsklagenBruecke .frEigenstaendigesEinleitungsrecht 20260607
+        eigenstaendig (some true) false true
+    let vergleichAnhangIOhneVerbraucher :=
+      verbandsklagenBruecke .frEigenstaendigesEinleitungsrecht 20260607
+        eigenstaendig (some false) false true
+    etDeEn.art15VerbandsBeteiligung = .offen ∧
+    etFrMitNatAusdehnung.art15VerbandsBeteiligung = .ja ∧
+    etDeEn.verbandsklagenRegimeArt22 = .neuesRegimeRL2020_1828 ∧
+    etDeEn.verbandsklagenAnwendungsbereichArt2 = .nein ∧
+    etFrMitNatAusdehnung.verbandsklagenAnwendungsbereichArt2 = .nein ∧
+    etFrMitNatAusdehnung.nationaleAusdehnungErwG18Genutzt = true ∧
+    vergleichAnhangI.verbandsklagenAnwendungsbereichArt2 = .ja ∧
+    vergleichAnhangIOhneVerbraucher.verbandsklagenAnwendungsbereichArt2 = .nein := by
   decide
 
 /-- Universelle Struktursätze und Nicht-Leerheits-Zeugen zu Art. 14, 16 Abs. 4, 17, 20 Abs. 2,

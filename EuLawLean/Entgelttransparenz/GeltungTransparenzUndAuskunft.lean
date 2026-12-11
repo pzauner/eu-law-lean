@@ -18,19 +18,20 @@ Modelliert:
 * **Art. 1–2 (Gegenstand und Geltungsbereich):** Mindestanforderungen für öffentliche und private
   Arbeitgeber (`Art. 2 Abs. 1`), Arbeitnehmer nach nationalem Recht/Tarifvertrag/Gepflogenheiten
   unter Berücksichtigung der EuGH-Rechtsprechung (`Art. 2 Abs. 2`, ErwG 18: *Lawrie-Blum* 66/85,
-  *Ruhrlandklinik* C-216/15 u. a.) sowie Stellenbewerber für `Art. 5` (`Art. 2 Abs. 3`) mit
-  expliziten Lesarten zum Spannungsverhältnis zwischen `Art. 2 Abs. 3`, `Art. 8` (Barrierefreiheit
-  ausdrücklich auch für Stellenbewerber) und `Kapitel III` (Wortlaut „Arbeitnehmer“ trotz
-  `Art. 18 Abs. 2`-Verweis auf `Art. 5`).
+  *Ruhrlandklinik* C-216/15 u. a.), interne Bewerber mit Doppelstatus (Arbeitnehmer und
+  Stellenbewerber) sowie externe Stellenbewerber für `Art. 5` (`Art. 2 Abs. 3`) und `Art. 8`
+  (ausdrückliche Nennung von Stellenbewerbern) mit expliziten Lesarten zum Spannungsverhältnis
+  zu `Kapitel III` (Wortlaut „Arbeitnehmer“ trotz `Art. 18 Abs. 2`-Verweis auf `Art. 5`).
 * **Art. 3 (Begriffsbestimmungen & Entgeltgefälle-Arithmetik):** Entgelt inkl. ergänzender/variabler
   Geld- und Sachleistungen (`Abs. 1 Buchst. a`, ErwG 21), Entgelthöhe (`Buchst. b`),
   geschlechtsspezifisches Entgeltgefälle mit männlichem Durchschnittsentgelt als Nenner (`Buchst. c`,
-  exakte Basispunkt-Berechnung mit Nenner-Null-Randfall), Median-Entgelthöhe & mittleres Gefälle
-  (`Buchst. d–e`), Entgeltquartil (`Buchst. f`), gleichwertige Arbeit & Gruppe von Arbeitnehmern
-  (`Buchst. g–h`), unmittelbare/mittelbare Diskriminierung (`Buchst. i–j`), erweiterter
-  Diskriminierungsbegriff inkl. intersektioneller Diskriminierung (`Abs. 2 Buchst. a–e`) sowie
-  ausdrücklicher Ausschluss zusätzlicher Datenerhebungspflichten zu anderen Schutzgründen als dem
-  Geschlecht (`Abs. 3`).
+  symmetrisch zur Null hin gerundete Basispunkte mit `Option`-Durchschnitten für eingeschlechtliche
+  Gruppen sowie exakte ganzzahlige Cent-Schwellenprüfungen `≥ 5 %` und `> 5 %`), Median-Entgelthöhe
+  & mittleres Gefälle (`Buchst. d–e`), Entgeltquartil (`Buchst. f`), gleichwertige Arbeit & Gruppe
+  von Arbeitnehmern (`Buchst. g–h`), unmittelbare/mittelbare Diskriminierung (`Buchst. i–j`),
+  erweiterter Diskriminierungsbegriff inkl. intersektioneller Diskriminierung (`Abs. 2 Buchst. a–e`)
+  sowie ausdrücklicher Ausschluss zusätzlicher Datenerhebungspflichten zu anderen Schutzgründen als
+  dem Geschlecht (`Abs. 3`).
 * **Art. 4 (Gleiche und gleichwertige Arbeit, geschlechtsneutrale Entgeltstrukturen):**
   Dreiwertige Prüfung der vier Pflichtfaktoren (Kompetenzen, Belastungen, Verantwortung,
   Arbeitsbedingungen), Einbindung der Arbeitnehmervertreter, geschlechtsneutrale Anwendung sowie
@@ -228,9 +229,14 @@ deriving DecidableEq, Repr
 /-- Stellung der betroffenen natürlichen Person nach Art. 2 Abs. 2–3. -/
 inductive PersonenStatusArt2 where
   /-- Arbeitnehmer mit Arbeitsvertrag oder Beschäftigungsverhältnis nach nationalem Recht,
-      Tarifvertrag, Gepflogenheiten oder EuGH-Arbeitnehmerbegriff (*Lawrie-Blum* 66/85, ErwG 18). -/
+      Tarifvertrag, Gepflogenheiten oder EuGH-Arbeitnehmerbegriff (*Lawrie-Blum* 66/85, ErwG 18),
+      der sich nicht zugleich auf eine Stelle bewirbt. -/
   | arbeitnehmer
-  /-- Stellenbewerber (Art. 2 Abs. 3: ausdrücklich für Art. 5; vgl. aber Art. 8 und Art. 18 Abs. 2). -/
+  /-- Interner Stellenbewerber mit Doppelstatus: bereits Arbeitnehmer nach Art. 2 Abs. 2 **und**
+      zugleich Stellenbewerber nach Art. 2 Abs. 3 (z. B. interne Stellenausschreibung). -/
+  | internerBewerber
+  /-- Externer Stellenbewerber (Art. 2 Abs. 3: ausdrücklich für Art. 5; Art. 8 nennt
+      Stellenbewerber ebenfalls ausdrücklich; Spannungsverhältnis zu Kapitel III). -/
   | stellenbewerber
   /-- Echter Selbstständiger ohne Arbeitsvertrag/Beschäftigungsverhältnis i. S. d. Art. 2 Abs. 2. -/
   | echterSelbststaendiger
@@ -250,15 +256,17 @@ inductive RichtlinienBereichArt2 where
 deriving DecidableEq, Repr
 
 /-- Auslegungslesarten zum Spannungsverhältnis zwischen `Art. 2 Abs. 3` („Für die Zwecke von
-    Artikel 5 gilt diese Richtlinie für Stellenbewerber“), `Art. 8` (nennt Stellenbewerber explizit)
-    und `Kapitel III` (Art. 14, 16, 25 nennen „Arbeitnehmer“, Art. 18 Abs. 2 nennt jedoch Art. 5). -/
+    Artikel 5 gilt diese Richtlinie für Stellenbewerber“) und `Kapitel III` (Art. 14, 16, 18 Abs. 1,
+    25 nennen „Arbeitnehmer“, Art. 18 Abs. 2 nennt jedoch ausdrücklich Art. 5).
+    Hinweis: `Art. 8` nennt Stellenbewerber ausdrücklich im Wortlaut und gilt daher unter beiden
+    Lesarten für Stellenbewerber (`.ja`). -/
 inductive LesartArt2Abs3Stellenbewerber where
-  /-- Strenger Wortlaut des Art. 2 Abs. 3: Stellenbewerber nur in Art. 5 erfasst; bei Art. 8
-      (widersprüchlicher Wortlaut) und Kapitel III (nur „Arbeitnehmer“) verbleibt ein Normbruch
-      bzw. eine teleologisch offene Rechtsschutzlücke. -/
+  /-- Strenger Wortlaut des Art. 2 Abs. 3 i. V. m. Kapitel III (Art. 14, 16, 18 Abs. 1):
+      Externe Stellenbewerber sind im Wortlaut des Kapitels III nicht als Rechtsschutzträger
+      genannt (`.nein`), während Art. 5 und Art. 8 (ausdrückliche Nennung) greifen (`.ja`). -/
   | strengerWortlautArt2Abs3
-  /-- Systematisch-teleologische Lesart (*effet utile* i. V. m. Art. 8 und Art. 18 Abs. 2):
-      Stellenbewerber werden zusätzlich von Art. 8 sowie den Art.-5-bezogenen Durchsetzungsnormen
+  /-- Systematisch-teleologische Lesart (*effet utile* i. V. m. Art. 18 Abs. 2):
+      Stellenbewerber werden zusätzlich von den Art.-5-bezogenen Durchsetzungsnormen
       des Kapitels III erfasst, nicht jedoch von den laufenden Beschäftigtenrechten (Art. 6–7, 9–10). -/
   | systematischEffetUtile
 deriving DecidableEq, Repr
@@ -267,9 +275,10 @@ deriving DecidableEq, Repr
 structure GeltungsbereichLageArt2 where
   sektor : ArbeitgeberSektor
   personenStatus : PersonenStatusArt2
-  /-- Bei Status `.arbeitnehmer`: Liegt nach nationalem Recht/Tarifvertrag/Gepflogenheiten oder
-      den EuGH-Kriterien (*Lawrie-Blum* 66/85, ErwG 18) tatsächlich ein Beschäftigungsverhältnis
-      vor? Bei Grenzfällen (z. B. Plattform- oder Abrufarbeit, Scheinselbstständigkeit) → `none`. -/
+  /-- Bei Status `.arbeitnehmer` oder `.internerBewerber`: Liegt nach nationalem Recht,
+      Tarifvertrag, Gepflogenheiten oder den EuGH-Kriterien (*Lawrie-Blum* 66/85, ErwG 18)
+      tatsächlich ein Beschäftigungsverhältnis vor? Bei Grenzfällen (z. B. Plattform- oder
+      Abrufarbeit, Scheinselbstständigkeit) → `none`. -/
   beschaeftigungsverhaeltnisNachRechtOderEuGH : Option Bool
   normbereich : RichtlinienBereichArt2
 deriving DecidableEq, Repr
@@ -277,10 +286,14 @@ deriving DecidableEq, Repr
 /-- Art. 2 Abs. 1–3: Fällt die Konstellation in den Geltungsbereich der Richtlinie?
     * Beide Arbeitgebersektoren (`.oeffentlich` und `.privat`) sind uneingeschränkt erfasst.
     * Echte Selbstständige fallen heraus (`.nein`).
-    * Bei Arbeitnehmern richtet sich die Einordnung nach `beschaeftigungsverhaeltnisNachRechtOderEuGH`
-      (dreiwertig, um EuGH-Grenzfälle nach ErwG 18 ehrlich als `.offen` zu behandeln).
-    * Bei Stellenbewerbern ist `Art. 5` stets `.ja`, `Art. 6–10` stets `.nein`, während `Art. 8`
-      und `Kapitel III` zwischen strenger Wortlautlesart und systematischer Lesart divergieren. -/
+    * Bei reinen Arbeitnehmern ohne Bewerbung richtet sich die Einordnung (außer Art. 5) nach
+      `beschaeftigungsverhaeltnisNachRechtOderEuGH` (dreiwertig, ErwG 18).
+    * Bei **internen Bewerbern** (`.internerBewerber`, Doppelstatus Arbeitnehmer + Bewerber)
+      greifen sowohl `Art. 5` und `Art. 8` (`.ja`) als auch die laufenden Beschäftigten- und
+      Durchsetzungsrechte nach Maßgabe des Beschäftigungsverhältnisses.
+    * Bei externen Stellenbewerbern sind `Art. 5` und `Art. 8` (ausdrückliche Nennung im Normtext!)
+      stets `.ja`, `Art. 6–10` stets `.nein`, während `Kapitel III` zwischen strenger
+      Wortlautlesart (`.nein`) und systematischer *Effet-utile*-Lesart (`.ja`) divergiert. -/
 def imGeltungsbereichArt2 (l : LesartArt2Abs3Stellenbewerber)
     (g : GeltungsbereichLageArt2) : Ergebnis :=
   match g.personenStatus with
@@ -289,14 +302,22 @@ def imGeltungsbereichArt2 (l : LesartArt2Abs3Stellenbewerber)
     match g.normbereich with
     | .vorBeschaeftigungArt5 => .nein
     | _ => vonOption g.beschaeftigungsverhaeltnisNachRechtOderEuGH
+  | .internerBewerber =>
+    match g.normbereich with
+    | .vorBeschaeftigungArt5 => .ja
+    | .barrierefreiheitArt8 => .ja
+    | .laufendeTransparenzArt6Bis10 => vonOption g.beschaeftigungsverhaeltnisNachRechtOderEuGH
+    | .rechtsdurchsetzungKapitelIII =>
+      let bewerberZweig : Ergebnis :=
+        match l with
+        | .strengerWortlautArt2Abs3 => .nein
+        | .systematischEffetUtile => .ja
+      oderErgebnis (vonOption g.beschaeftigungsverhaeltnisNachRechtOderEuGH) bewerberZweig
   | .stellenbewerber =>
     match g.normbereich with
     | .vorBeschaeftigungArt5 => .ja
+    | .barrierefreiheitArt8 => .ja
     | .laufendeTransparenzArt6Bis10 => .nein
-    | .barrierefreiheitArt8 =>
-      match l with
-      | .strengerWortlautArt2Abs3 => .offen
-      | .systematischEffetUtile => .ja
     | .rechtsdurchsetzungKapitelIII =>
       match l with
       | .strengerWortlautArt2Abs3 => .nein
@@ -351,33 +372,75 @@ def datenerhebungspflichtAndereSchutzgruendeArt3Abs3 : Bool := false
 /-- Art. 3 Abs. 1 Buchst. c und e: Vorzeichenbehaftetes geschlechtsspezifisches Entgeltgefälle in
     Basispunkten (`1 % = 100 bp`, `5 % = 500 bp`), ausgedrückt als Prozentsatz der durchschnittlichen
     (bzw. Median-) Entgelthöhe **männlicher Arbeitnehmer**:
-    `((maennlich - weiblich) * 10000) / maennlich`.
-    * Ist `maennlichEntgeltCent = 0` (z. B. rein weibliche Gruppe ohne männliche Arbeitnehmer),
-      ist der Quotient nicht definiert (`none`)!
-    * Positiver Wert: Männer verdienen mehr als Frauen; negativer Wert: Frauen verdienen mehr als Männer. -/
+    `Vorzeichen(m - w) * (|m - w| * 10000 / m)` (symmetrische Rundung zur Null hin!).
+    * Fehlt in der Gruppe eines der Geschlechter (`weiblichDurchschnittCent = none` bei rein
+      männlicher Gruppe oder `maennlichDurchschnittCent = none` bei rein weiblicher Gruppe) oder
+      ist `maennlichDurchschnittCent = some 0`, ist kein geschlechtsspezifisches Gefälle
+      definiert (`none`) — eine rein männliche Gruppe ergibt daher niemals fälschlich `100 %`!
+    * Positiver Wert: Männer verdienen mehr als Frauen; negativer Wert: Frauen verdienen mehr als
+      Männer; Rundung des Betrags symmetrisch zur Null hin (`5.000.001` vs. `4.999.999` bei
+      `m = 5.000.000` liefern beide `some 0`). -/
 def entgeltgefaelleVorzeichenBpArt3Abs1c
-    (weiblichEntgeltCent maennlichEntgeltCent : Nat) : Option Int :=
-  if maennlichEntgeltCent == 0 then
-    none
-  else
-    let diff : Int := (maennlichEntgeltCent : Int) - (weiblichEntgeltCent : Int)
-    some ((diff * 10000) / (maennlichEntgeltCent : Int))
+    (weiblichDurchschnittCent maennlichDurchschnittCent : Option Nat) : Option Int :=
+  match weiblichDurchschnittCent, maennlichDurchschnittCent with
+  | some w, some m =>
+    if m == 0 then
+      none
+    else if m ≥ w then
+      let absBp : Nat := ((m - w) * 10000) / m
+      some (absBp : Int)
+    else
+      let absBp : Nat := ((w - m) * 10000) / m
+      some (-((absBp : Int)))
+  | _, _ => none
 
-/-- Absoluter (betragsmäßiger) Unterschied in Basispunkten für die Prüfung geschlechtsspezifischer
-    Entgeltunterschiede in beiden Richtungen (Art. 3 Abs. 1 Buchst. c i. V. m. Art. 10 Abs. 1
-    Buchst. a): `(|maennlich - weiblich| * 10000) / maennlich` (abgerundet auf ganze Basispunkte).
-    Bei `maennlichEntgeltCent = 0` nicht definiert (`none`). -/
+/-- Absoluter (betragsmäßiger) Unterschied in Basispunkten für Darstellungs- und
+    Vergleichszwecke (Art. 3 Abs. 1 Buchst. c): `(|m - w| * 10000) / m` (abgerundet zur Null hin).
+    Fehlt eines der Geschlechter (`none`) oder ist `m = 0`, nicht definiert (`none`).
+    Hinweis: Für die exakten unionsrechtlichen `5-%`-Schwellen (`Art. 10 Abs. 1 Buchst. a`
+    `≥ 5 %` und `Art. 24 Abs. 2` `> 5 %`) sind zwingend die rundungsfreien Cent-Funktionen
+    `gefaelleMindestensFuenfProzentExakt` bzw. `gefaelleMehrAlsFuenfProzentExakt` zu verwenden! -/
 def entgeltgefaelleBetragBpArt3Abs1c
-    (weiblichEntgeltCent maennlichEntgeltCent : Nat) : Option Nat :=
-  if maennlichEntgeltCent == 0 then
-    none
-  else
-    let absDiff : Nat :=
-      if maennlichEntgeltCent ≥ weiblichEntgeltCent then
-        maennlichEntgeltCent - weiblichEntgeltCent
-      else
-        weiblichEntgeltCent - maennlichEntgeltCent
-    some ((absDiff * 10000) / maennlichEntgeltCent)
+    (weiblichDurchschnittCent maennlichDurchschnittCent : Option Nat) : Option Nat :=
+  match weiblichDurchschnittCent, maennlichDurchschnittCent with
+  | some w, some m =>
+    if m == 0 then
+      none
+    else
+      let absDiff : Nat := if m ≥ w then m - w else w - m
+      some ((absDiff * 10000) / m)
+  | _, _ => none
+
+/-- Exakte ganzzahlige Cent-Prüfung auf ein geschlechtsspezifisches Entgeltgefälle von
+    **mindestens 5 %** (`|m - w| * 100 ≥ 5 * m`, Art. 10 Abs. 1 Buchst. a).
+    Fehlt eines der Geschlechter (`none`) oder ist `m = 0`, ist der Quotient nicht definiert (`none`). -/
+def gefaelleMindestensFuenfProzentExakt
+    (weiblichDurchschnittCent maennlichDurchschnittCent : Option Nat) : Option Bool :=
+  match weiblichDurchschnittCent, maennlichDurchschnittCent with
+  | some w, some m =>
+    if m == 0 then
+      none
+    else
+      let absDiff : Nat := if m ≥ w then m - w else w - m
+      some (absDiff * 100 ≥ 5 * m)
+  | _, _ => none
+
+/-- Exakte ganzzahlige Cent-Prüfung auf ein geschlechtsspezifisches Entgeltgefälle von
+    **mehr als 5 %** (`|m - w| * 100 > 5 * m`, Art. 24 Abs. 2).
+    Vermeidet Rundungsfehler abgerundeter Basispunkte (z. B. `5,005 %` bei `4.749.750 / 5.000.000`
+    Cent: `250.250 * 100 = 25.025.000 > 25.000.000 = 5 * 5.000.000` → `some true`, während
+    abgerundete Basispunkte noch `500 bp` anzeigen).
+    Fehlt eines der Geschlechter (`none`) oder ist `m = 0`, ist der Quotient nicht definiert (`none`). -/
+def gefaelleMehrAlsFuenfProzentExakt
+    (weiblichDurchschnittCent maennlichDurchschnittCent : Option Nat) : Option Bool :=
+  match weiblichDurchschnittCent, maennlichDurchschnittCent with
+  | some w, some m =>
+    if m == 0 then
+      none
+    else
+      let absDiff : Nat := if m ≥ w then m - w else w - m
+      some (absDiff * 100 > 5 * m)
+  | _, _ => none
 
 /-! ## 3. Geschlechtsneutrale Entgeltstrukturen (Art. 4) -/
 
@@ -566,7 +629,13 @@ inductive AuskunftsWegArt7 where
   | ueberGleichbehandlungsstelle
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung einer Entgeltauskunft nach Art. 7 Abs. 1, 2 und 4. -/
+/-- Sachverhalt zur Prüfung einer Entgeltauskunft nach Art. 7 Abs. 1, 2 und 4 (einschließlich
+    des Vorbehalts einer rechtmäßigen Kleingruppen-Umlenkung nach Art. 12 Abs. 3).
+    Die Monatsangabe (`antwortImMonat`) folgt der Repo-Konvention aus `DSGVO.FristfallArt12`
+    (Ordnungszahl des Kalendermonats nach Antragseingang bis zum Fristende nach Art. 3 Abs. 2
+    Buchst. c VO (EWG, Euratom) Nr. 1182/71: `1` = innerhalb des ersten Monats, `0` wird ebenfalls
+    als innerhalb des ersten Monats gewertet, `2` = innerhalb des zweiten Monats, `≥ 3` = nach
+    Ablauf der 2-Monats-Höchstfrist). -/
 structure AuskunftsErteilungLageArt7 where
   weg : AuskunftsWegArt7
   /-- Schriftliche Form gewahrt (Art. 7 Abs. 1)? -/
@@ -574,28 +643,42 @@ structure AuskunftsErteilungLageArt7 where
   /-- Individuelle Entgelthöhe des Arbeitnehmers enthalten? -/
   individuelleEntgelthoeheEnthalten : Bool
   /-- Durchschnittliche Entgelthöhen nach Geschlecht für die Gruppe gleicher/gleichwertiger Arbeit
-      enthalten (vorbehaltlich einer zulässigen Art.-12-Abs.-3-Umlenkung)? -/
+      unmittelbar in der Auskunft an den Arbeitnehmer enthalten? -/
   durchschnittNachGeschlechtEnthalten : Bool
-  /-- Verstrichene volle Kalendermonate bis zur Erteilung (abgerundet bzw. Ordnungszahl: `≤ 2`
-      bedeutet innerhalb der 2-Monats-Höchstfrist; `≥ 3` überschreitet die Höchstfrist zwingend). -/
-  antwortMonateSeitAntrag : Nat
+  /-- Art. 12 Abs. 3: Falls der Mitgliedstaat die Re-Identifizierungsschranke für Kleingruppen
+      nutzt und die Gruppendurchschnitte rechtmäßig an Arbeitnehmervertreter, Arbeitsaufsichtsbehörde
+      oder Gleichbehandlungsstelle umgelenkt wurden (mit Beratung des Arbeitnehmers ohne Offenlegung
+      von Einzelentgelten), liegt kein Verstoß gegen Art. 7 vor! -/
+  durchschnittNachArt12Abs3RechtmaessigUmgelenkt : Bool := false
+  /-- Ordnungszahl des Kalendermonats nach Antragseingang, in dem die Auskunft erteilt wird
+      (`≤ 2` = innerhalb der 2-Monats-Höchstfrist bis zum Fristende nach Art. 3 Abs. 2 Buchst. c
+      VO (EWG, Euratom) Nr. 1182/71; `≥ 3` = nach Ablauf von zwei Monaten). -/
+  antwortImMonat : Nat
   /-- Wurde die Auskunft innerhalb der 2-Monats-Grenze zugleich „innerhalb einer angemessenen
       Frist“ erteilt (unbestimmter Rechtsbegriff in Art. 7 Abs. 4)? -/
   innerhalbZweiMonateAuchAngemessen : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 7 Abs. 4: Ist die absolute 2-Monats-Höchstfrist gewahrt? Exakte Kante `2` vs. `3`. -/
-def auskunftsHoechstfristEingehaltenArt7Abs4 (antwortMonateSeitAntrag : Nat) : Bool :=
-  antwortMonateSeitAntrag ≤ auskunftsfristMaxMonateArt7Abs4
+/-- Art. 7 Abs. 4: Ist die absolute 2-Monats-Höchstfrist gewahrt? Exakte Kante `2` (innerhalb des
+    2. Monats bis zum Fristende nach Art. 3 Abs. 2 Buchst. c VO 1182/71) vs. `3` (nach Ablauf). -/
+def auskunftsHoechstfristEingehaltenArt7Abs4 (antwortImMonat : Nat) : Bool :=
+  antwortImMonat ≤ auskunftsfristMaxMonateArt7Abs4
 
-/-- Art. 7 Abs. 1, 2 und 4: Entspricht die erteilte Auskunft den unionsrechtlichen Anforderungen?
-    * Überschreitung der 2-Monats-Höchstfrist (`antwortMonateSeitAntrag > 2`) führt zwingend zu `.nein`.
+/-- Art. 7 Abs. 1, 2 und 4 (i. V. m. Art. 12 Abs. 3): Entspricht die erteilte Auskunft den
+    unionsrechtlichen Anforderungen?
+    * Die Pflicht zur Mitteilung der geschlechtsspezifischen Gruppendurchschnitte ist entweder
+      durch direkte Angabe (`durchschnittNachGeschlechtEnthalten = true`) **oder** durch
+      rechtmäßige Umlenkung bei Kleingruppen nach `Art. 12 Abs. 3`
+      (`durchschnittNachArt12Abs3RechtmaessigUmgelenkt = true`) gewahrt.
+    * Überschreitung der 2-Monats-Höchstfrist (`antwortImMonat > 2`) führt zwingend zu `.nein`.
     * Innerhalb der 2 Monate bleibt die Angemessenheit (Art. 7 Abs. 4: „innerhalb einer
       angemessenen Frist“) dreiwertig prüfbar (`.offen`, falls nicht bewertet). -/
 def auskunftKonformArt7Abs1Bis4 (a : AuskunftsErteilungLageArt7) : Ergebnis :=
+  let durchschnittErfuellt : Bool :=
+    a.durchschnittNachGeschlechtEnthalten || a.durchschnittNachArt12Abs3RechtmaessigUmgelenkt
   if !a.schriftlicheForm || !a.individuelleEntgelthoeheEnthalten ||
-     !a.durchschnittNachGeschlechtEnthalten ||
-     !auskunftsHoechstfristEingehaltenArt7Abs4 a.antwortMonateSeitAntrag then
+     !durchschnittErfuellt ||
+     !auskunftsHoechstfristEingehaltenArt7Abs4 a.antwortImMonat then
     .nein
   else
     vonOption a.innerhalbZweiMonateAuchAngemessen
@@ -643,7 +726,10 @@ structure BarrierefreiheitLageArt8 where
 deriving DecidableEq, Repr
 
 /-- Art. 8: Genügt die Informationsbereitstellung (an Arbeitnehmer oder Stellenbewerber) der
-    Barrierefreiheitspflicht? -/
+    Barrierefreiheitspflicht?
+    * Ist `ausArt5Bis7 = false`, ist Art. 8 **nicht einschlägig** (betrifft keine Information nach
+      Art. 5, 6 oder 7); das Ergebnis `.offen` bringt zum Ausdruck, dass Art. 8 keinen Maßstab
+      trifft (unbeschadet sonstiger Barrierefreiheitspflichten nach Unions- oder nationalem Recht). -/
 def barrierefreiheitKonformArt8 (b : BarrierefreiheitLageArt8) : Ergebnis :=
   if !b.ausArt5Bis7 then .offen
   else vonOption b.formatZugaenglichUndBeduerfnisgerecht
@@ -668,9 +754,13 @@ theorem art2_geltungsbereich_sektoren_und_status :
     imGeltungsbereichArt2 .systematischEffetUtile selbststaendig = .nein := by
   decide
 
-/-- Art. 2 Abs. 3 vs. Art. 8 & Kapitel III: Stellenbewerber sind bei Art. 5 stets erfasst, bei
-    laufenden Beschäftigtenrechten (Art. 6–10) nie; bei Art. 8 und Kapitel III spalten sich
-    strenger Art.-2-Abs.-3-Wortlaut und systematische *Effet-utile*-Lesart. -/
+/-- Art. 2 Abs. 3 vs. Art. 8 & Kapitel III (sowie Doppelstatus interner Bewerber):
+    * Externe Stellenbewerber sind bei `Art. 5` und `Art. 8` (ausdrückliche Nennung im Normtext!)
+      unter beiden Lesarten erfasst (`.ja`), bei laufenden Beschäftigtenrechten (`Art. 6–10`) nie
+      (`.nein`), während `Kapitel III` zwischen strenger Wortlautlesart (`.nein`) und systematischer
+      *Effet-utile*-Lesart (`.ja`) divergiert.
+    * Interne Bewerber (`.internerBewerber`) genießen dank Doppelstatus zugleich `Art. 5` (`.ja`),
+      `Art. 8` (`.ja`) und die laufenden Arbeitnehmerrechte (`Art. 6–10` → `.ja`). -/
 theorem art2_3_stellenbewerber_lesarten_divergenz :
     let bewArt5 : GeltungsbereichLageArt2 :=
       { sektor := .privat, personenStatus := .stellenbewerber
@@ -681,24 +771,40 @@ theorem art2_3_stellenbewerber_lesarten_divergenz :
       { bewArt5 with normbereich := .rechtsdurchsetzungKapitelIII }
     let bewLaufend : GeltungsbereichLageArt2 :=
       { bewArt5 with normbereich := .laufendeTransparenzArt6Bis10 }
+    let internArt5 : GeltungsbereichLageArt2 :=
+      { sektor := .privat, personenStatus := .internerBewerber
+        beschaeftigungsverhaeltnisNachRechtOderEuGH := some true
+        normbereich := .vorBeschaeftigungArt5 }
+    let internLaufend : GeltungsbereichLageArt2 :=
+      { internArt5 with normbereich := .laufendeTransparenzArt6Bis10 }
     imGeltungsbereichArt2 .strengerWortlautArt2Abs3 bewArt5 = .ja ∧
     imGeltungsbereichArt2 .systematischEffetUtile bewArt5 = .ja ∧
-    imGeltungsbereichArt2 .strengerWortlautArt2Abs3 bewArt8 = .offen ∧
+    imGeltungsbereichArt2 .strengerWortlautArt2Abs3 bewArt8 = .ja ∧
     imGeltungsbereichArt2 .systematischEffetUtile bewArt8 = .ja ∧
     imGeltungsbereichArt2 .strengerWortlautArt2Abs3 bewKapIII = .nein ∧
     imGeltungsbereichArt2 .systematischEffetUtile bewKapIII = .ja ∧
-    imGeltungsbereichArt2 .systematischEffetUtile bewLaufend = .nein := by
+    imGeltungsbereichArt2 .systematischEffetUtile bewLaufend = .nein ∧
+    imGeltungsbereichArt2 .strengerWortlautArt2Abs3 internArt5 = .ja ∧
+    imGeltungsbereichArt2 .strengerWortlautArt2Abs3 internLaufend = .ja := by
   decide
 
-/-- Art. 3 Abs. 1 Buchst. c: Exakte Basispunkt-Berechnung inkl. Nenner-Null-Randfall
-    (rein weibliche Gruppe ohne männliche Arbeitnehmer) und Vorzeichenumkehr. -/
+/-- Art. 3 Abs. 1 Buchst. c: Symmetrische Basispunkt-Rundung zur Null hin, Behandlung
+    eingeschlechtlicher Gruppen (`none` statt `100 %` bei fehlenden Frauen oder Männern) sowie
+    exakte ganzzahlige Cent-Schwellen (`5,000 %` vs. `5,005 %`). -/
 theorem art3_1_c_entgeltgefaelle_berechnung_und_nenner_null :
-    entgeltgefaelleVorzeichenBpArt3Abs1c 4750000 5000000 = some 500 ∧
-    entgeltgefaelleBetragBpArt3Abs1c 4750000 5000000 = some 500 ∧
-    entgeltgefaelleVorzeichenBpArt3Abs1c 5250000 5000000 = some (-500) ∧
-    entgeltgefaelleBetragBpArt3Abs1c 5250000 5000000 = some 500 ∧
-    entgeltgefaelleVorzeichenBpArt3Abs1c 4000000 0 = none ∧
-    entgeltgefaelleBetragBpArt3Abs1c 4000000 0 = none := by
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 4750000) (some 5000000) = some 500 ∧
+    entgeltgefaelleBetragBpArt3Abs1c (some 4750000) (some 5000000) = some 500 ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 5250000) (some 5000000) = some (-500) ∧
+    entgeltgefaelleBetragBpArt3Abs1c (some 5250000) (some 5000000) = some 500 ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 5000001) (some 5000000) = some 0 ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 4999999) (some 5000000) = some 0 ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c none (some 5000000) = none ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 4000000) none = none ∧
+    entgeltgefaelleVorzeichenBpArt3Abs1c (some 4000000) (some 0) = none ∧
+    entgeltgefaelleBetragBpArt3Abs1c (some 4749750) (some 5000000) = some 500 ∧
+    gefaelleMindestensFuenfProzentExakt (some 4750000) (some 5000000) = some true ∧
+    gefaelleMehrAlsFuenfProzentExakt (some 4750000) (some 5000000) = some false ∧
+    gefaelleMehrAlsFuenfProzentExakt (some 4749750) (some 5000000) = some true := by
   decide
 
 /-- Art. 3 Abs. 1 Buchst. a & Abs. 3: Variable Geld- und Sachleistungen zählen zum Entgelt;
@@ -797,26 +903,38 @@ theorem art6_teilbefreiung_kante_49_vs_50_und_festlegungspflicht :
     entgeltkriterienKonformArt6 betrieb49OhneFestlegung = .nein := by
   decide
 
-/-- Beidseitige Fristgrenze nach Art. 7 Abs. 4: `2` Monate (Höchstfrist eingehalten) vs. `3` Monate
-    (Höchstfrist zwingend überschritten), einschließlich Prüfung der Angemessenheits-Wertung
-    innerhalb der 2 Monate. -/
+/-- Beidseitige Fristgrenze nach Art. 7 Abs. 4 (`2` vs. `3` als Ordnungszahl des Kalendermonats
+    nach Art. 3 Abs. 2 Buchst. c VO 1182/71) sowie Vorbehalt der rechtmäßigen Kleingruppen-Umlenkung
+    nach Art. 12 Abs. 3 (kein Art.-7-Verstoß bei zulässiger indirekter Auskunft). -/
 theorem art7_4_zwei_monats_frist_grenze :
     let frist2Konform : AuskunftsErteilungLageArt7 :=
       { weg := .direktDurchArbeitnehmer
         schriftlicheForm := true
         individuelleEntgelthoeheEnthalten := true
         durchschnittNachGeschlechtEnthalten := true
-        antwortMonateSeitAntrag := 2
+        durchschnittNachArt12Abs3RechtmaessigUmgelenkt := false
+        antwortImMonat := 2
         innerhalbZweiMonateAuchAngemessen := some true }
     let frist2Offen : AuskunftsErteilungLageArt7 :=
       { frist2Konform with innerhalbZweiMonateAuchAngemessen := none }
     let frist3ZuSpaet : AuskunftsErteilungLageArt7 :=
-      { frist2Konform with antwortMonateSeitAntrag := 3 }
+      { frist2Konform with antwortImMonat := 3 }
+    let kleingruppeOhneUmleitung : AuskunftsErteilungLageArt7 :=
+      { frist2Konform with
+        durchschnittNachGeschlechtEnthalten := false
+        durchschnittNachArt12Abs3RechtmaessigUmgelenkt := false }
+    let kleingruppeMitArt12Abs3Umleitung : AuskunftsErteilungLageArt7 :=
+      { frist2Konform with
+        weg := .ueberArbeitnehmervertreter
+        durchschnittNachGeschlechtEnthalten := false
+        durchschnittNachArt12Abs3RechtmaessigUmgelenkt := true }
     auskunftsHoechstfristEingehaltenArt7Abs4 2 = true ∧
     auskunftsHoechstfristEingehaltenArt7Abs4 3 = false ∧
     auskunftKonformArt7Abs1Bis4 frist2Konform = .ja ∧
     auskunftKonformArt7Abs1Bis4 frist2Offen = .offen ∧
-    auskunftKonformArt7Abs1Bis4 frist3ZuSpaet = .nein := by
+    auskunftKonformArt7Abs1Bis4 frist3ZuSpaet = .nein ∧
+    auskunftKonformArt7Abs1Bis4 kleingruppeOhneUmleitung = .nein ∧
+    auskunftKonformArt7Abs1Bis4 kleingruppeMitArt12Abs3Umleitung = .ja := by
   decide
 
 /-- Art. 7 Abs. 5 vs. Abs. 6: Gehaltsverschwiegenheitsklauseln über das eigene Entgelt sind stets
@@ -829,7 +947,9 @@ theorem art7_5_und_6_verschwiegenheitsverbot_asymmetrie :
     verwendungsbeschraenkungZulaessigArt7Abs5Und6 .drittUndGruppendatenArt7 false = true := by
   decide
 
-/-- Art. 8: Nicht-Leerheits-Zeugen für barrierefreie vs. unzugängliche Informationsbereitstellung. -/
+/-- Art. 8: Nicht-Leerheits-Zeugen für barrierefreie vs. unzugängliche Informationsbereitstellung
+    sowie den nicht einschlägigen Fall (`ausArt5Bis7 = false` → `.offen` i. S. v. Art. 8 nicht
+    einschlägig). -/
 theorem art8_barrierefreiheit_beispiele :
     barrierefreiheitKonformArt8 ⟨true, some true⟩ = .ja ∧
     barrierefreiheitKonformArt8 ⟨true, some false⟩ = .nein ∧
@@ -838,10 +958,12 @@ theorem art8_barrierefreiheit_beispiele :
   decide
 
 /-- Universelle Struktursätze zu Art. 3 Abs. 1 Buchst. c, Art. 5 Abs. 3, Art. 6 Abs. 2, Art. 7 Abs. 3
-    und Art. 7 Abs. 5: Nenner-Null bleibt stets undefiniert; die `< 50`-Kante trennt exakt;
-    Gehaltsverschwiegenheitsklauseln über das eigene Entgelt sind universell unzulässig. -/
+    und Art. 7 Abs. 5: Eingeschlechtliche Gruppen und Nenner-Null bleiben stets undefiniert; die
+    `< 50`-Kante trennt exakt; Gehaltsverschwiegenheitsklauseln über das eigene Entgelt sind
+    universell unzulässig. -/
 theorem art3_5_6_7_universelle_struktursaetze :
-    (∀ w : Nat, entgeltgefaelleVorzeichenBpArt3Abs1c w 0 = none) ∧
+    (∀ w : Option Nat, entgeltgefaelleVorzeichenBpArt3Abs1c w (some 0) = none) ∧
+    (∀ m : Option Nat, entgeltgefaelleVorzeichenBpArt3Abs1c none m = none) ∧
     (∀ n : Nat, kannVonEntgeltentwicklungAusgenommenWerdenArt6Abs2 n = true ↔ n < 50) ∧
     (∀ b : Bool, verwendungsbeschraenkungZulaessigArt7Abs5Und6 .eigenesEntgelt b = false) ∧
     stellenausschreibungKonformArt5Abs3 (some true) (some true) = .ja ∧
@@ -849,8 +971,9 @@ theorem art3_5_6_7_universelle_struktursaetze :
     stellenausschreibungKonformArt5Abs3 (some true) none = .offen ∧
     jahresHinweisKonformArt7Abs3 true true = true ∧
     jahresHinweisKonformArt7Abs3 true false = false := by
-  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide⟩
-  · intro w; rfl
+  refine ⟨?_, ?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide⟩
+  · intro w; cases w <;> rfl
+  · intro m; rfl
   · intro n
     unfold kannVonEntgeltentwicklungAusgenommenWerdenArt6Abs2 schwelleEntgeltentwicklungArt6Abs2
     exact decide_eq_true_iff

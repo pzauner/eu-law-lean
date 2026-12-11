@@ -31,13 +31,17 @@ Modelliert:
   `Art. 7 Abs. 4` (Art. 9 Abs. 10 normiert **keine** starre 2-Monats-Frist, sondern in DE/EN/FR
   lediglich „innerhalb einer angemessenen Frist“).
 * **Art. 10 (Gemeinsame Entgeltbewertung):** Kumulative Auslösung (`Abs. 1 Buchst. a ∧ b ∧ c`) bei
-  `≥ 5 %` (`500 bp`, exakte Kante `499` vs. `500 bp`) in einer beliebigen Arbeitnehmergruppe,
-  fehlender Rechtfertigung durch objektive geschlechtsneutrale Kriterien (`Option Bool` / `.offen`)
-  und unterbliebener Korrektur binnen **6 Monaten** (`6` vs. `7` Monate), inkl. Lesarten für
-  freiwillige vs. national verpflichtende Berichterstattung unter `100` Arbeitnehmern; sieben
-  Pflichtinhalte (`Abs. 2 Buchst. a–g`); sowie **DE vs. EN/FR Sprachdivergenz** in `Art. 10 Abs. 4`
-  (EN „within a reasonable period of time“ / FR „dans un délai raisonnable“ fehlt im deutschen
-  Normtext des Art. 10 Abs. 4 vollständig!).
+  exakter ganzzahliger Cent-Schwelle `≥ 5 %` (`|m - w| * 100 ≥ 5 * m`) in einer beliebigen
+  Arbeitnehmergruppe, fehlender Rechtfertigung durch objektive geschlechtsneutrale Kriterien
+  (`Option Bool` / `.offen`) und **Fristablauf nach 6 Monaten** (`monatSeitBericht > 6` ohne
+  rechtzeitige Korrektur `korrigiertImMonat ≤ 6` nach der Ordnungszahl-Konvention des Art. 3 Abs. 2
+  Buchst. c VO 1182/71), inkl. Lesarten für freiwillige vs. national verpflichtende Berichterstattung
+  unter `100` Arbeitnehmern; sieben Pflichtinhalte (`Abs. 2 Buchst. a–g`); sowie **DE vs. EN/FR
+  Sprachdivergenz** in `Art. 10 Abs. 4` (EN „within a reasonable period of time“ / FR „dans un délai
+  raisonnable“ fehlt im deutschen Normtext des Art. 10 Abs. 4 vollständig, wird jedoch für die
+  Beseitigung der Entgeltunterschiede selbst bereits durch `Art. 9 Abs. 10 Satz 3` DE aufgefangen,
+  sodass nur der verbleibende Restfall der Systemanalyse/Einrichtung nach `Art. 10 Abs. 4 Satz 3`
+  abweicht).
 * **Art. 11 (Unterstützung für Arbeitgeber `< 250` Arbeitnehmer):** Technische Hilfe und Schulungen
   an der Kante `249` vs. `250`.
 * **Art. 12 (Datenschutz):** DSGVO-Bindung (`Abs. 1`), strikte Zweckbindung (`Abs. 2`),
@@ -126,7 +130,7 @@ def art12_3 : Zitat := zitat "32023L0970" "Art. 12 Abs. 3"
 def art13_sozialerDialog : Zitat := zitat "32023L0970" "Art. 13"
   "Die Mitgliedstaaten ergreifen unbeschadet der Autonomie der Sozialpartner und im Einklang mit den nationalen Rechtsvorschriften und Gepflogenheiten geeignete Maßnahmen, um sicherzustellen, dass die Sozialpartner wirksam einbezogen werden, indem die in dieser Richtlinie festgelegten Rechte und Pflichten erörtert werden, gegebenenfalls auf ihr Ersuchen."
 
-def art27_schutzniveau : Zitat := zitat "32023L0970" "Art. 27 Abs. 1–2"
+def art27_1 : Zitat := zitat "32023L0970" "Art. 27 Abs. 1"
   "Die Mitgliedstaaten können Vorschriften beibehalten oder einführen, die für die Arbeitnehmer günstiger sind als die Bestimmungen dieser Richtlinie."
 
 def art27_2 : Zitat := zitat "32023L0970" "Art. 27 Abs. 2"
@@ -252,10 +256,12 @@ def berichtsZyklusJahreArt9 : BerichterstattungsRegimeArt9 → Option Nat
   | .alleDreiJahreAb2031 => some 3
   | .freiwilligOderNational => none
 
-/-- Art. 9 Abs. 2–5: Gilt für einen Arbeitgeber mit `arbeitnehmerzahl` Beschäftigten am Stichtag
-    `datum` bereits eine **unionsrechtliche** Entgeltberichtspflicht (unabhängig von etwaigen
-    strengeren nationalen Pflichten nach Art. 9 Abs. 5 Satz 2)? -/
-def euBerichtspflichtAktivAmDatumArt9 (arbeitnehmerzahl : Nat) (datum : DatumZahl) : Bool :=
+/-- Art. 9 Abs. 2–5: Ist der **erste unionsrechtliche Berichtsstichtag** („bis zum 7. Juni 2027“
+    bzw. „bis zum 7. Juni 2031“) für einen Arbeitgeber mit `arbeitnehmerzahl` Beschäftigten am
+    `datum` bereits erreicht bzw. fällig (unabhängig von der vorgelagerten Pflicht zur Erhebung
+    der Daten des Bezugsjahres und unabhängig von strengeren nationalen Pflichten nach Art. 9
+    Abs. 5 Satz 2)? -/
+def euBerichtErstmalsFaelligAmDatumArt9 (arbeitnehmerzahl : Nat) (datum : DatumZahl) : Bool :=
   match ersterEuBerichtsstichtagArt9 (bestimmeBerichtsregimeArt9 arbeitnehmerzahl) with
   | some stichtag => datum ≥ stichtag
   | none => false
@@ -349,13 +355,22 @@ def erlaeuterungUndAbhilfeKonformArt9Abs10 (e : ErlaeuterungLageArt9Abs10) : Erg
 
 /-! ## 3. Gemeinsame Entgeltbewertung (Art. 10) -/
 
-/-- Auslöseschwelle für die gemeinsame Entgeltbewertung nach Art. 10 Abs. 1 Buchst. a:
-    **mindestens 5 Prozent** (`500` Basispunkte; exakte Kante `499 bp` vs. `500 bp`). -/
-def schwelleGemeinsameBewertungBpArt10 : Nat := 500
-
 /-- Heilungs- bzw. Korrekturfrist nach Art. 10 Abs. 1 Buchst. c: **6 Monate** ab dem Tag der
-    Berichterstattung über das Entgelt (exakte Kante `6` vs. `7` Monate). -/
+    Berichterstattung über das Entgelt (Ordnungszahl-Konvention nach Art. 3 Abs. 2 Buchst. c
+    VO (EWG, Euratom) Nr. 1182/71: `1..6` = innerhalb der 6-Monats-Frist; `≥ 7` = nach Ablauf). -/
 def korrekturfristMonateArt10Abs1c : Nat := 6
+
+/-- Grundlage einer etwaigen Berichterstattung bei Arbeitgebern mit `< 100` Arbeitnehmern
+    nach Art. 9 Abs. 5 Satz 1–2. -/
+inductive BerichtsgrundlageUnter100Art9Abs5 where
+  /-- Kein Bericht und keine nationale Berichtspflicht. -/
+  | keinBericht
+  /-- Freiwillige Berichterstattung nach Art. 9 Abs. 5 Satz 1 (begründet keine
+      Berichterstattungspflicht i. S. d. Art. 10 Abs. 1). -/
+  | freiwilligArt9Abs5Satz1
+  /-- Nationale Berichtspflicht nach Art. 9 Abs. 5 Satz 2. -/
+  | nationalePflichtArt9Abs5Satz2
+deriving DecidableEq, Repr
 
 /-- Auslegungslesart zum Kreis der „Arbeitgeber, die Berichterstattungspflichten nach Artikel 9
     unterliegen“ (Art. 10 Abs. 1) bei Arbeitgebern mit `< 100` Arbeitnehmern. -/
@@ -371,33 +386,55 @@ inductive LesartArt10Abs1Subjektkreis where
 deriving DecidableEq, Repr
 
 /-- Sachverhalt zur Prüfung der kumulativen Auslösung einer gemeinsamen Entgeltbewertung nach
-    Art. 10 Abs. 1 Buchst. a–c. -/
+    Art. 10 Abs. 1 Buchst. a–c.
+    * **Exakte Cent-Schwelle (Buchst. a):** Die `5-%`-Schwelle wird über `weiblichDurchschnittCent`
+      und `maennlichDurchschnittCent` exakt ganzzahlig (`|m - w| * 100 ≥ 5 * m`) geprüft.
+    * **Monatszählung (Buchst. c):** `monatSeitBericht` und `korrigiertImMonat` folgen der
+      Ordnungszahl-Konvention aus `DSGVO.FristfallArt12` (Art. 3 Abs. 2 Buchst. c VO (EWG, Euratom)
+      Nr. 1182/71): `0` = Berichtstag / innerhalb des 1. Monats, `1..6` = innerhalb der
+      6-Monats-Frist, `≥ 7` = nach Ablauf der 6 Monate. Bedingung c ist erst erfüllt, wenn
+      `monatSeitBericht > 6` gilt **und** keine rechtzeitige Korrektur innerhalb der 6 Monate
+      (`korrigiertImMonat = some m` mit `m ≤ 6`) erfolgte! -/
 structure GemeinsameBewertungLageArt10Abs1 where
   arbeitnehmerzahl : Nat
+  /-- Prüfungsstichtag (`YYYYMMDD`; bei `100–149` AN ist der erste Bericht bis `7. 6. 2031` fällig,
+      sodass die 6-Monats-Frist des Buchst. c frühestens im Dezember 2031 abläuft). -/
   datum : DatumZahl
-  /-- Besteht nach nationalem Recht eine Berichtspflicht für `< 100` AN (Art. 9 Abs. 5 Satz 2)? -/
-  nationaleBerichtspflichtUnter100 : Bool
-  /-- Hat ein Arbeitgeber mit `< 100` AN freiwillig berichtet (Art. 9 Abs. 5 Satz 1)? -/
-  freiwilligerBerichtUnter100 : Bool
-  /-- Maximaler absoluter Unterschied der durchschnittlichen Entgelthöhe zwischen Frauen und
-      Männern in einer beliebigen Arbeitnehmergruppe in Basispunkten (`500 bp = 5,00 %`). -/
-  maxKategorieGefaelleAbsBp : Nat
+  /-- Grundlage einer etwaigen Berichterstattung bei `< 100` AN nach Art. 9 Abs. 5 Satz 1–2. -/
+  berichtsgrundlageUnter100 : BerichtsgrundlageUnter100Art9Abs5 := .keinBericht
+  /-- Durchschnittliche Entgelthöhe der Arbeitnehmerinnen in der betrachteten Gruppe in Cent
+      (`none`, wenn keine Arbeitnehmerinnen in der Gruppe vorhanden sind). -/
+  weiblichDurchschnittCent : Option Nat
+  /-- Durchschnittliche Entgelthöhe der männlichen Arbeitnehmer in der betrachteten Gruppe in Cent
+      (`none`, wenn keine männlichen Arbeitnehmer in der Gruppe vorhanden sind). -/
+  maennlichDurchschnittCent : Option Nat
   /-- Art. 10 Abs. 1 Buchst. b: Hat der Arbeitgeber den Unterschied auf der Grundlage objektiver,
       geschlechtsneutraler Kriterien gerechtfertigt (dreiwertig `Option Bool`)? -/
   durchObjektiveKriterienGerechtfertigt : Option Bool
-  /-- Art. 10 Abs. 1 Buchst. c: Wurde der ungerechtfertigte Unterschied tatsächlich korrigiert? -/
-  unterschiedKorrigiert : Bool
-  /-- Dauer bis zur Korrektur in vollen Monaten ab dem Tag der Berichterstattung (`≤ 6` = fristgerecht). -/
-  korrekturMonateSeitBericht : Nat
+  /-- Ordnungszahl des Kalendermonats nach dem Tag der Berichterstattung am Prüfungszeitpunkt
+      (`0..6` = 6-Monats-Frist läuft noch; `≥ 7` = 6-Monats-Frist abgelaufen). -/
+  monatSeitBericht : Nat
+  /-- Ordnungszahl des Kalendermonats nach dem Tag der Berichterstattung, in dem der
+      ungerechtfertigte Unterschied korrigiert wurde (`none` = nicht korrigiert; `some m` mit
+      `m ≤ 6` = rechtzeitige Heilung innerhalb der 6-Monats-Frist; `some m` mit `m > 6` = verspätet). -/
+  korrigiertImMonat : Option Nat
 deriving DecidableEq, Repr
 
-/-- Art. 10 Abs. 1 Buchst. a: Ist die `5-%`-Schwelle (`≥ 500 bp`) erreicht? -/
-def fuenfProzentSchwelleErreichtArt10Abs1a (gefaelleAbsBp : Nat) : Bool :=
-  gefaelleAbsBp ≥ schwelleGemeinsameBewertungBpArt10
-
-/-- Art. 10 Abs. 1 Buchst. c: Wurde innerhalb der 6-Monats-Frist korrigiert? Exakte Kante `6` vs. `7`. -/
-def fristgerechtKorrigiertArt10Abs1c (korrigiert : Bool) (monateSeitBericht : Nat) : Bool :=
-  korrigiert && monateSeitBericht ≤ korrekturfristMonateArt10Abs1c
+/-- Art. 10 Abs. 1 Buchst. c: Ist die 6-Monats-Korrekturfrist bereits abgelaufen
+    (`monatSeitBericht > 6`) **und** erfolgte innerhalb von sechs Monaten keine rechtzeitige
+    Korrektur (`korrigiertImMonat = none` oder `some k` mit `k > 6`)?
+    * Solange `monatSeitBericht ≤ 6` gilt (z. B. am Berichtstag `0`, in Monat `3` oder in Monat
+      `6`), läuft die Heilungsfrist noch → stets `false`!
+    * Ab `monatSeitBericht ≥ 7` ist Bedingung c genau dann `true`, wenn der Unterschied nicht bis
+      spätestens Monat `6` korrigiert wurde. -/
+def bedingungCNichtFristgerechtKorrigiertArt10Abs1c
+    (monatSeitBericht : Nat) (korrigiertImMonat : Option Nat) : Bool :=
+  if monatSeitBericht ≤ korrekturfristMonateArt10Abs1c then
+    false
+  else
+    match korrigiertImMonat with
+    | none => true
+    | some k => k > korrekturfristMonateArt10Abs1c
 
 /-- Art. 10 Abs. 1: Ist die Pflicht zur Durchführung einer gemeinsamen Entgeltbewertung ausgelöst?
     Alle drei Voraussetzungen (`Buchst. a`, `b` und `c`) sowie die Berichtspflicht nach Art. 9
@@ -405,18 +442,23 @@ def fristgerechtKorrigiertArt10Abs1c (korrigiert : Bool) (monateSeitBericht : Na
 def gemeinsameBewertungAusgeloestArt10Abs1 (l : LesartArt10Abs1Subjektkreis)
     (g : GemeinsameBewertungLageArt10Abs1) : Ergebnis :=
   let subjektpflicht : Ergebnis :=
-    if euBerichtspflichtAktivAmDatumArt9 g.arbeitnehmerzahl g.datum then
+    if euBerichtErstmalsFaelligAmDatumArt9 g.arbeitnehmerzahl g.datum then
       .ja
-    else if g.arbeitnehmerzahl < schwelleBericht100Art9 && g.nationaleBerichtspflichtUnter100 then
-      match l with
-      | .freiwilligNiePflichtNationalOffen => .offen
-      | .nationalePflichtLoesstArt10Aus => .ja
+    else if g.arbeitnehmerzahl < schwelleBericht100Art9 then
+      match g.berichtsgrundlageUnter100 with
+      | .keinBericht => .nein
+      | .freiwilligArt9Abs5Satz1 => .nein
+      | .nationalePflichtArt9Abs5Satz2 =>
+        match l with
+        | .freiwilligNiePflichtNationalOffen => .offen
+        | .nationalePflichtLoesstArt10Aus => .ja
     else
       .nein
-  let bedingungA : Ergebnis := vonBool (fuenfProzentSchwelleErreichtArt10Abs1a g.maxKategorieGefaelleAbsBp)
+  let bedingungA : Ergebnis :=
+    vonOption (gefaelleMindestensFuenfProzentExakt g.weiblichDurchschnittCent g.maennlichDurchschnittCent)
   let bedingungB : Ergebnis := vonOptionNicht g.durchObjektiveKriterienGerechtfertigt
   let bedingungC : Ergebnis :=
-    vonBool (!fristgerechtKorrigiertArt10Abs1c g.unterschiedKorrigiert g.korrekturMonateSeitBericht)
+    vonBool (bedingungCNichtFristgerechtKorrigiertArt10Abs1c g.monatSeitBericht g.korrigiertImMonat)
   undErgebnis subjektpflicht (undErgebnis bedingungA (undErgebnis bedingungB bedingungC))
 
 /-- Pflichtinhalte einer gemeinsamen Entgeltbewertung nach Art. 10 Abs. 2 Buchst. a–g. -/
@@ -443,36 +485,55 @@ def gemeinsameBewertungVollstaendigArt10Abs2Und3 (i : GemeinsameBewertungInhaltA
   i.bewertungWirksamkeitFruehererMassnahmenG &&
   i.anArbeitnehmerVertreterUndUeberwachungsstelleAbs3
 
-/-- Sprachfassungs-Lesart zu `Art. 10 Abs. 4 Satz 1`:
-    * **DE:** „Bei der Umsetzung der Maßnahmen aus der gemeinsamen Entgeltbewertung hat der
-      Arbeitgeber in enger Zusammenarbeit mit den Arbeitnehmervertretern … für die
-      ungerechtfertigten Entgeltunterschiede Abhilfe zu schaffen.“ (**Ohne** jede Zeitfrist!)
-    * **EN:** „… the employer shall remedy the unjustified differences in pay **within a reasonable
-      period of time**, in close cooperation …“
-    * **FR:** „… l’employeur remédie **dans un délai raisonnable** aux différences de rémunération
-      injustifiées, en étroite coopération …“ (wie auch DE ErwG 43!). -/
+/-- Sprachfassungs-Lesart zu `Art. 10 Abs. 4` (unter Berücksichtigung von `Art. 9 Abs. 10 Satz 3` DE):
+    * **DE Art. 10 Abs. 4:** „Bei der Umsetzung der Maßnahmen aus der gemeinsamen Entgeltbewertung
+      hat der Arbeitgeber in enger Zusammenarbeit mit den Arbeitnehmervertretern … für die
+      ungerechtfertigten Entgeltunterschiede Abhilfe zu schaffen.“ (**Ohne** Zeitfrist in Art. 10
+      Abs. 4 — für die Beseitigung der Entgeltunterschiede selbst greift jedoch bereits die
+      deutsche Auffangnorm `Art. 9 Abs. 10 Satz 3` „innerhalb einer angemessenen Frist“, sodass
+      allenfalls die darüber hinausgehende strukturelle Systemanalyse/Neueinrichtung nach `Art. 10
+      Abs. 4 Satz 3` ohne ausdrückliche Zeitfrist bleibt!)
+    * **EN Art. 10 Abs. 4:** „… the employer shall remedy the unjustified differences in pay
+      **within a reasonable period of time**, in close cooperation …“
+    * **FR Art. 10 Abs. 4:** „… l’employeur remédie **dans un délai raisonnable** aux différences de
+      rémunération injustifiées, en étroite coopération …“ (wie auch DE ErwG 43). -/
 inductive LesartArt10Abs4Abhilfefrist where
-  /-- Wörtliche deutsche Fassung: normiert keine zeitliche Frist für die Umsetzung der Abhilfe. -/
-  | deWortlautOhneZeitfrist
-  /-- Verbindliche EN/FR-Fassung (und DE ErwG 43): verlangt Abhilfe „innerhalb einer angemessenen
-      Frist“ (*within a reasonable period of time* / *dans un délai raisonnable*). -/
+  /-- Deutsche Fassung unter Berücksichtigung von Art. 9 Abs. 10 Satz 3 DE: Für die Beseitigung
+      ungerechtfertigter Entgeltunterschiede gilt bereits nach Art. 9 Abs. 10 Satz 3 die Pflicht zur
+      Abhilfe „innerhalb einer angemessenen Frist“; lediglich für den verbleibenden Restfall der
+      strukturellen Systemanalyse/Neueinrichtung (`Art. 10 Abs. 4 Satz 3`) fehlt im deutschen
+      Wortlaut des Art. 10 Abs. 4 eine ausdrückliche Zeitfrist. -/
+  | deWortlautMitArt9Abs10Auffangnorm
+  /-- Verbindliche EN/FR-Fassung (und DE ErwG 43): verlangt die gesamte Umsetzung aus Art. 10
+      Abs. 4 (einschließlich struktureller Systemanalyse/Neueinrichtung nach Satz 3) „innerhalb
+      einer angemessenen Frist“. -/
   | enFrMitAngemessenerFrist
 deriving DecidableEq, Repr
 
-/-- Art. 10 Abs. 4: Entspricht die Umsetzung der Maßnahmen aus der gemeinsamen Entgeltbewertung
-    den unionsrechtlichen Vorgaben? -/
+/-- Art. 10 Abs. 4 i. V. m. Art. 9 Abs. 10 Satz 3: Entspricht die Umsetzung der Maßnahmen aus der
+    gemeinsamen Entgeltbewertung den unionsrechtlichen Vorgaben?
+    * Unangemessen verzögerte Abhilfe bei den ungerechtfertigten Entgeltunterschieden selbst
+      (`abhilfeUnterschiedeInAngemessenerFrist = some false`) führt wegen `Art. 9 Abs. 10 Satz 3`
+      unter **beiden** Lesarten zu `.nein`.
+    * Nur beim verbleibenden Restfall — rechtzeitige Beseitigung der Entgeltunterschiede, aber
+      unangemessene Verzögerung der strukturellen Systemanalyse/Neueinrichtung (`Art. 10 Abs. 4
+      Satz 3`) — divergieren DE-Wortlaut (`.ja`) und EN/FR-Fassung (`.nein`). -/
 def umsetzungGemeinsameBewertungKonformArt10Abs4 (l : LesartArt10Abs4Abhilfefrist)
     (engeZusammenarbeitMitVertretern : Bool)
     (systemAnalyseOderEinrichtungDurchgefuehrt : Bool)
     (abhilfeGeschaffen : Bool)
-    (umsetzungInAngemessenerFrist : Option Bool) : Ergebnis :=
+    (abhilfeUnterschiedeInAngemessenerFrist : Option Bool)
+    (systemAnalyseInAngemessenerFrist : Option Bool) : Ergebnis :=
   if !engeZusammenarbeitMitVertretern || !systemAnalyseOderEinrichtungDurchgefuehrt ||
      !abhilfeGeschaffen then
     .nein
   else
-    match l with
-    | .deWortlautOhneZeitfrist => .ja
-    | .enFrMitAngemessenerFrist => vonOption umsetzungInAngemessenerFrist
+    let abhilfeFristOk : Ergebnis := vonOption abhilfeUnterschiedeInAngemessenerFrist
+    let systemFristOk : Ergebnis :=
+      match l with
+      | .deWortlautMitArt9Abs10Auffangnorm => .ja
+      | .enFrMitAngemessenerFrist => vonOption systemAnalyseInAngemessenerFrist
+    undErgebnis abhilfeFristOk systemFristOk
 
 /-! ## 4. Unterstützung für KMU (`< 250` AN) und Folgenabschätzung (Art. 11, Art. 34 Abs. 1 UAbs. 2) -/
 
@@ -573,19 +634,19 @@ theorem art9_und_11_groessenschwellen_grenzen :
     unterstuetzungsberechtigtArt11 250 = false := by
   decide
 
-/-- Beidseitige Kalenderstichtage für Umsetzung (`Art. 34`), gestaffelte Berichtspflicht (`Art. 9`),
+/-- Beidseitige Kalenderstichtage für Umsetzung (`Art. 34`), erstmalige Berichtsfälligkeit (`Art. 9`),
     Statistik (`Art. 31`), Überwachungsdaten (`Art. 29 Abs. 4`) und Überprüfung (`Art. 35`). -/
 theorem stichtage_2026_2027_2028_2031_2033_grenzen :
     umsetzungspflichtAktivArt34 20260606 = false ∧
     umsetzungspflichtAktivArt34 20260607 = true ∧
-    euBerichtspflichtAktivAmDatumArt9 250 20270606 = false ∧
-    euBerichtspflichtAktivAmDatumArt9 250 20270607 = true ∧
-    euBerichtspflichtAktivAmDatumArt9 150 20270606 = false ∧
-    euBerichtspflichtAktivAmDatumArt9 150 20270607 = true ∧
-    euBerichtspflichtAktivAmDatumArt9 149 20270607 = false ∧
-    euBerichtspflichtAktivAmDatumArt9 100 20310606 = false ∧
-    euBerichtspflichtAktivAmDatumArt9 100 20310607 = true ∧
-    euBerichtspflichtAktivAmDatumArt9 99 20310607 = false ∧
+    euBerichtErstmalsFaelligAmDatumArt9 250 20270606 = false ∧
+    euBerichtErstmalsFaelligAmDatumArt9 250 20270607 = true ∧
+    euBerichtErstmalsFaelligAmDatumArt9 150 20270606 = false ∧
+    euBerichtErstmalsFaelligAmDatumArt9 150 20270607 = true ∧
+    euBerichtErstmalsFaelligAmDatumArt9 149 20270607 = false ∧
+    euBerichtErstmalsFaelligAmDatumArt9 100 20310606 = false ∧
+    euBerichtErstmalsFaelligAmDatumArt9 100 20310607 = true ∧
+    euBerichtErstmalsFaelligAmDatumArt9 99 20310607 = false ∧
     statistikPflichtAktivArt31 20280130 = false ∧
     statistikPflichtAktivArt31 20280131 = true ∧
     kommissionDatenpflichtAktivArt29Abs4 20280606 = false ∧
@@ -621,7 +682,8 @@ theorem art9_10_vs_art7_4_fristasymmetrie :
         schriftlicheForm := true
         individuelleEntgelthoeheEnthalten := true
         durchschnittNachGeschlechtEnthalten := true
-        antwortMonateSeitAntrag := 3
+        durchschnittNachArt12Abs3RechtmaessigUmgelenkt := false
+        antwortImMonat := 3
         innerhalbZweiMonateAuchAngemessen := some true }
     let erlaeuterungOffen : ErlaeuterungLageArt9Abs10 :=
       { fragesteller := .arbeitnehmervertreter
@@ -637,74 +699,104 @@ theorem art9_10_vs_art7_4_fristasymmetrie :
   decide
 
 /-- Beidseitige Schwellen- und Fristgrenzen für die gemeinsame Entgeltbewertung nach Art. 10 Abs. 1:
-    * Exakte Basispunkt-Kante `499 bp` (`4,99 %` → `.nein`) vs. `500 bp` (`5,00 %` → `.ja`);
-    * Exakte Korrekturfrist-Kante `6 Monate` (rechtzeitig geheilt → `.nein`) vs. `7 Monate` (zu spät → `.ja`);
-    * Dreiwertige Rechtfertigung (`none` → `.offen`, `some true` → `.nein`, `some false` → `.ja`);
-    * Übergangslücke `100–149` AN am `7. 6. 2027` (`.nein`) vs. `7. 6. 2031` (`.ja`). -/
+    * **6-Monats-Frist (Buchst. c):** Unkorrigiert in Monat `0`, `3` und `6` → `.nein` (Frist läuft
+      noch!); erst ab Monat `7` unkorrigiert → `.ja`; Heilung in Monat `6` → `.nein`, verspätete
+      Korrektur in Monat `7` → `.ja`;
+    * **Exakte Cent-Schwelle (Buchst. a):** `4.750.001 / 5.000.000` Cent (`4,99998 %` → `.nein`) vs.
+      `4.750.000 / 5.000.000` Cent (exakt `5,000 %` → `.ja`);
+    * **Dreiwertige Rechtfertigung (Buchst. b):** `none` → `.offen`, `some true` → `.nein`,
+      `some false` → `.ja`;
+    * **Übergangszeitraum `100–149` AN:** 2027 → `.nein`; am Berichtstag `7. 6. 2031` (Monat `0`)
+      und in Monat `6` → `.nein`; frühestens ab **Dezember 2031** (Monat `7` nach Bericht vom
+      `7. 6. 2031`, z. B. `20311208`) → `.ja`. -/
 theorem art10_1_kumulative_ausloesung_grenzen :
-    let basis500 : GemeinsameBewertungLageArt10Abs1 :=
+    let basisMonat7 : GemeinsameBewertungLageArt10Abs1 :=
       { arbeitnehmerzahl := 200
-        datum := 20270607
-        nationaleBerichtspflichtUnter100 := false
-        freiwilligerBerichtUnter100 := false
-        maxKategorieGefaelleAbsBp := 500
+        datum := 20271208
+        berichtsgrundlageUnter100 := .keinBericht
+        weiblichDurchschnittCent := some 4750000
+        maennlichDurchschnittCent := some 5000000
         durchObjektiveKriterienGerechtfertigt := some false
-        unterschiedKorrigiert := false
-        korrekturMonateSeitBericht := 0 }
-    let unterSchwelle499 : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with maxKategorieGefaelleAbsBp := 499 }
-    let geheiltIn6Monaten : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with unterschiedKorrigiert := true, korrekturMonateSeitBericht := 6 }
-    let zuSpaetIn7Monaten : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with unterschiedKorrigiert := true, korrekturMonateSeitBericht := 7 }
+        monatSeitBericht := 7
+        korrigiertImMonat := none }
+    let amBerichtstagMonat0 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with datum := 20270607, monatSeitBericht := 0 }
+    let laufendMonat6Unkorrigiert : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with datum := 20271207, monatSeitBericht := 6 }
+    let unterSchwelleExakt : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with weiblichDurchschnittCent := some 4750001 }
+    let geheiltInMonat6 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with korrigiertImMonat := some 6 }
+    let zuSpaetInMonat7 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with korrigiertImMonat := some 7 }
     let rechtfertigungOffen : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with durchObjektiveKriterienGerechtfertigt := none }
+      { basisMonat7 with durchObjektiveKriterienGerechtfertigt := none }
     let gerechtfertigt : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with durchObjektiveKriterienGerechtfertigt := some true }
+      { basisMonat7 with durchObjektiveKriterienGerechtfertigt := some true }
     let mittelstand149In2027 : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with arbeitnehmerzahl := 149, datum := 20270607 }
-    let mittelstand149In2031 : GemeinsameBewertungLageArt10Abs1 :=
-      { basis500 with arbeitnehmerzahl := 149, datum := 20310607 }
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen unterSchwelle499 = .nein ∧
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen basis500 = .ja ∧
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen geheiltIn6Monaten = .nein ∧
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen zuSpaetIn7Monaten = .ja ∧
+      { basisMonat7 with arbeitnehmerzahl := 149, datum := 20271208 }
+    let mittelstand149Juni2031 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with arbeitnehmerzahl := 149, datum := 20310607, monatSeitBericht := 0 }
+    let mittelstand149Monat6 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with arbeitnehmerzahl := 149, datum := 20311207, monatSeitBericht := 6 }
+    let mittelstand149Dezember2031 : GemeinsameBewertungLageArt10Abs1 :=
+      { basisMonat7 with arbeitnehmerzahl := 149, datum := 20311208, monatSeitBericht := 7 }
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen amBerichtstagMonat0 = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen laufendMonat6Unkorrigiert = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen unterSchwelleExakt = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen basisMonat7 = .ja ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen geheiltInMonat6 = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen zuSpaetInMonat7 = .ja ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen rechtfertigungOffen = .offen ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen gerechtfertigt = .nein ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen mittelstand149In2027 = .nein ∧
-    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen mittelstand149In2031 = .ja := by
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen mittelstand149Juni2031 = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen mittelstand149Monat6 = .nein ∧
+    gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen mittelstand149Dezember2031 = .ja := by
   decide
 
-/-- Art. 10 Abs. 1 i. V. m. Art. 9 Abs. 5: Freiwillige Berichterstattung unter `100` AN löst unter
-    keiner Lesart Art. 10 aus (`.nein`), während nationale Berichtspflichten unter `100` AN zwischen
-    beiden Lesarten divergieren (`.offen` vs. `.ja`). -/
+/-- Art. 10 Abs. 1 i. V. m. Art. 9 Abs. 5: Freiwillige Berichterstattung unter `100` AN
+    (`.freiwilligArt9Abs5Satz1`) löst unter keiner Lesart Art. 10 aus (`.nein`), während nationale
+    Berichtspflichten unter `100` AN (`.nationalePflichtArt9Abs5Satz2`) nach Ablauf der
+    6-Monats-Frist zwischen beiden Lesarten divergieren (`.offen` vs. `.ja`). -/
 theorem art10_1_freiwillig_vs_national_unter_100 :
     let freiwillig99 : GemeinsameBewertungLageArt10Abs1 :=
       { arbeitnehmerzahl := 99
-        datum := 20310607
-        nationaleBerichtspflichtUnter100 := false
-        freiwilligerBerichtUnter100 := true
-        maxKategorieGefaelleAbsBp := 800
+        datum := 20311208
+        berichtsgrundlageUnter100 := .freiwilligArt9Abs5Satz1
+        weiblichDurchschnittCent := some 4600000
+        maennlichDurchschnittCent := some 5000000
         durchObjektiveKriterienGerechtfertigt := some false
-        unterschiedKorrigiert := false
-        korrekturMonateSeitBericht := 0 }
+        monatSeitBericht := 7
+        korrigiertImMonat := none }
     let nationalPflicht99 : GemeinsameBewertungLageArt10Abs1 :=
-      { freiwillig99 with nationaleBerichtspflichtUnter100 := true }
+      { freiwillig99 with berichtsgrundlageUnter100 := .nationalePflichtArt9Abs5Satz2 }
     gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen freiwillig99 = .nein ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .nationalePflichtLoesstArt10Aus freiwillig99 = .nein ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .freiwilligNiePflichtNationalOffen nationalPflicht99 = .offen ∧
     gemeinsameBewertungAusgeloestArt10Abs1 .nationalePflichtLoesstArt10Aus nationalPflicht99 = .ja := by
   decide
 
-/-- Art. 10 Abs. 4 Satz 1 (DE vs. EN/FR Sprachdivergenz): Schafft der Arbeitgeber zwar Abhilfe,
-    jedoch erst nach unzumutbarer Verzögerung (`umsetzungInAngemessenerFrist = some false`), ist
-    dies nach isoliertem deutschen Wortlaut zulässig (`.ja`), nach verbindlicher EN/FR-Fassung
-    hingegen unzulässig (`.nein`). -/
+/-- Art. 10 Abs. 4 i. V. m. Art. 9 Abs. 10 Satz 3 (DE vs. EN/FR):
+    * Verzögert der Arbeitgeber die Beseitigung der ungerechtfertigten Entgeltunterschiede selbst
+      unangemessen (`some false`), scheitert dies wegen `Art. 9 Abs. 10 Satz 3` DE unter **beiden**
+      Lesarten (`.nein`).
+    * Lediglich beim verbleibenden Restfall — rechtzeitige Entgeltkorrektur (`some true`), aber
+      unangemessene Verzögerung der strukturellen Systemanalyse/Neueinrichtung (`Art. 10 Abs. 4
+      Satz 3`, `some false`) — weicht der isolierte DE-Wortlaut (`.ja`) von EN/FR (`.nein`) ab. -/
 theorem art10_4_abhilfefrist_de_vs_en_fr_divergenz :
-    umsetzungGemeinsameBewertungKonformArt10Abs4 .deWortlautOhneZeitfrist true true true (some false) = .ja ∧
-    umsetzungGemeinsameBewertungKonformArt10Abs4 .enFrMitAngemessenerFrist true true true (some false) = .nein ∧
-    umsetzungGemeinsameBewertungKonformArt10Abs4 .enFrMitAngemessenerFrist true true true none = .offen ∧
-    umsetzungGemeinsameBewertungKonformArt10Abs4 .enFrMitAngemessenerFrist true true true (some true) = .ja := by
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .deWortlautMitArt9Abs10Auffangnorm true true true (some false) (some true) = .nein ∧
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .enFrMitAngemessenerFrist true true true (some false) (some true) = .nein ∧
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .deWortlautMitArt9Abs10Auffangnorm true true true (some true) (some false) = .ja ∧
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .enFrMitAngemessenerFrist true true true (some true) (some false) = .nein ∧
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .enFrMitAngemessenerFrist true true true (some true) none = .offen ∧
+    umsetzungGemeinsameBewertungKonformArt10Abs4
+      .enFrMitAngemessenerFrist true true true (some true) (some true) = .ja := by
   decide
 
 /-- Art. 12 Abs. 2–3: Bei drohender Re-Identifizierung in einer Kleingruppe und aktiver
@@ -730,31 +822,45 @@ theorem art12_kleingruppen_schranke_und_art29_vorrang :
   decide
 
 /-- Universelle Struktursätze zu Art. 9, Art. 10, Art. 13 und Art. 27:
-    * Unter `100` Arbeitnehmern entsteht zu keinem Stichtag eine unionsrechtliche Berichtspflicht;
-    * Ein Entgeltgefälle unter `500 bp` (`< 5 %`) löst unter keiner Lesart Art. 10 Abs. 1 aus;
-    * Nicht-Leerheits-Zeugen für Art. 10 Abs. 2–3, Art. 13 und Art. 27. -/
+    * Unter `100` Arbeitnehmern wird zu keinem Stichtag eine unionsrechtliche Berichtspflicht fällig;
+    * Solange die 6-Monats-Frist läuft (`monatSeitBericht ≤ 6`), wird Art. 10 Abs. 1 unter keiner
+      Lesart ausgelöst;
+    * Ein exaktes Entgeltgefälle unter `5 %` (`|m - w| * 100 < 5 * m`) löst unter keiner Lesart
+      Art. 10 Abs. 1 aus;
+    * Nicht-Leerheits-Zeugen für Art. 13 und Art. 27. -/
 theorem art9_10_13_27_universelle_struktursaetze :
-    (∀ n d : Nat, n < 100 → euBerichtspflichtAktivAmDatumArt9 n d = false) ∧
-    (∀ l g, g.maxKategorieGefaelleAbsBp < 500 →
+    (∀ n d : Nat, n < 100 → euBerichtErstmalsFaelligAmDatumArt9 n d = false) ∧
+    (∀ l g, g.monatSeitBericht ≤ 6 → gemeinsameBewertungAusgeloestArt10Abs1 l g = .nein) ∧
+    (∀ l g w m, g.weiblichDurchschnittCent = some w → g.maennlichDurchschnittCent = some m →
+      m > 0 → (if m ≥ w then m - w else w - m) * 100 < 5 * m →
       gemeinsameBewertungAusgeloestArt10Abs1 l g = .nein) ∧
     sozialerDialogKonformArt13 true (some true) (some true) = .ja ∧
     sozialerDialogKonformArt13 false (some true) (some true) = .nein ∧
     sozialerDialogKonformArt13 true none (some true) = .offen ∧
     nationalesSchutzniveauZulaessigArt27 true false = true ∧
     nationalesSchutzniveauZulaessigArt27 true true = false := by
-  refine ⟨?_, ?_, by decide, by decide, by decide, by decide, by decide⟩
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide⟩
   · intro n d h
     have h1 : ¬ (n ≥ 250) := by omega
     have h2 : ¬ (n ≥ 150) := by omega
     have h3 : ¬ (n ≥ 100) := by omega
-    simp [euBerichtspflichtAktivAmDatumArt9, bestimmeBerichtsregimeArt9,
+    simp [euBerichtErstmalsFaelligAmDatumArt9, bestimmeBerichtsregimeArt9,
       schwelleBericht250Art9, schwelleBericht150Art9, schwelleBericht100Art9,
       ersterEuBerichtsstichtagArt9, h1, h2, h3]
   · intro l g h
-    have hnot : ¬ (g.maxKategorieGefaelleAbsBp ≥ 500) := by omega
+    have hneinR : ∀ x : Ergebnis, undErgebnis x .nein = .nein := by intro x; cases x <;> rfl
+    simp [gemeinsameBewertungAusgeloestArt10Abs1,
+      bedingungCNichtFristgerechtKorrigiertArt10Abs1c,
+      korrekturfristMonateArt10Abs1c, h, vonBool, hneinR]
+  · intro l g w m hw hm hmpos hlt
+    have hm0 : (m == 0) = false := by
+      cases m with
+      | zero => omega
+      | succ k => rfl
+    have hnot : ¬ ((if m ≥ w then m - w else w - m) * 100 ≥ 5 * m) := by omega
     have hneinL : ∀ x : Ergebnis, undErgebnis .nein x = .nein := by intro x; rfl
     have hneinR : ∀ x : Ergebnis, undErgebnis x .nein = .nein := by intro x; cases x <;> rfl
-    simp [gemeinsameBewertungAusgeloestArt10Abs1, fuenfProzentSchwelleErreichtArt10Abs1a,
-      schwelleGemeinsameBewertungBpArt10, hnot, vonBool, hneinL, hneinR]
+    simp [gemeinsameBewertungAusgeloestArt10Abs1, gefaelleMindestensFuenfProzentExakt,
+      hw, hm, hm0, hnot, vonOption, hneinL, hneinR]
 
 end EuLawLean.Entgelttransparenz
