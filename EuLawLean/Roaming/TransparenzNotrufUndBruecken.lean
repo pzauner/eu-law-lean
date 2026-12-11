@@ -4,6 +4,7 @@ import EuLawLean.Roaming.RlahUndDienstqualitaet
 import EuLawLean.Roaming.VorleistungsobergrenzenUndSchwellen
 import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
 import EuLawLean.Verbandsklagen.UnterlassungUndAbhilfe
+import EuLawLean.Verbandsklagen.FinanzierungVerjaehrungVergleich
 import EuLawLean.EAA.GeltungUndAusnahmen
 import EuLawLean.ePrivacy.DatenUndSicherheit
 import EuLawLean.Verbraucherrechte.GeltungUndInformation
@@ -64,14 +65,21 @@ Modelliert:
 * **Vier Live-Cross-Act-Brücken** (echte Funktionsaufrufe gegen auf `main` vorhandene Module):
   1. **`EuLawLean.Verbandsklagen`**: Anhang I Nr. `(42)` RL (EU) 2020/1828 (`02020L1828-20260802`)
      nennt im Wortlaut weiterhin die aufgehobene VO (EU) Nr. 531/2012 — über die gesetzliche
-     Umleitungsnorm des **Art. 23 UAbs. 2 VO (EU) 2022/612** gilt Nr. `(42)` vom `1. 7. 2022` bis
-     zum `30. 6. 2032` als Bezugnahme auf VO (EU) 2022/612 (live gekoppelt mit
-     `Verbandsklagen.massnahmeZulaessigArt7`, `Verbandsklagen.verfahrensmittelWahlZulaessigArt1Abs3`
-     und `Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`).
+     Umleitungsnorm des **Art. 23 UAbs. 2 VO (EU) 2022/612** gilt Nr. `(42)` nahtlos ab dem
+     `1. 7. 2022` (bis `30. 6. 2022` stand VO 531/2012 selbst unmittelbar in Nr. (42)) bis zum
+     `30. 6. 2032` als Bezugnahme auf VO (EU) 2022/612; vorgeschaltet wird der Anwendungsbeginn
+     der RL (EU) 2020/1828 ab dem `25. 6. 2023` (`Verbandsklagen.bestimmeRegimeArt22`) geprüft
+     (live gekoppelt mit `Verbandsklagen.massnahmeZulaessigArt7`,
+     `Verbandsklagen.verfahrensmittelWahlZulaessigArt1Abs3` und
+     `Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`).
   2. **`EuLawLean.EAA`**: Barrierefreiheit von Notrufen `112` (Art. 12, Art. 15, ErwG 19 & 57
      Roaming-VO) vs. `EAA.notrufe112PflichtAktivArt31Abs3`, `EAA.dienstleistungSachlichErfasstArt2Abs2`
-     und `EAA.produktSachlichErfasstArt2Abs1` — beweist die gestaffelte zeitliche Lücke
-     (`20220701` / `20230601` vs. `20250628` vs. `20270628`) sowie die parallele M2M-Ausgrenzung.
+     und `EAA.produktSachlichErfasstArt2Abs1` — zeigt die bewusste zeitliche Staffelung zwischen
+     Informationspflicht über bereits im besuchten Staat vorgeschriebene Notrufzugangsarten
+     (flankiert von Art. 109 Abs. 5 EECC, vgl. ErwG 19, und Delegierter VO (EU) 2023/444) und der
+     EAA-Beantwortungspflicht (`28. 6. 2025` / `28. 6. 2027`) sowie den Unterschied in der
+     M2M-Abgrenzung (EAA klammert reine M2M-Übertragung aus; Roaming-VO nimmt M2M nur in
+     Art. 14 Abs. 5 aus, nicht aber bei Art. 15).
   3. **`EuLawLean.ePrivacy`**: Kostenlose Übermittlung des Anruferstandorts bei Notrufen (Art. 12,
      Art. 3 Abs. 6 Roaming-VO) live gekoppelt mit `ePrivacy.standortdatenVerarbeitungZulaessigArt9`
      und `ePrivacy.standortdatenSperreAufhebbarArt10` (Art. 10 Buchst. b ePrivacy durchbricht
@@ -119,7 +127,7 @@ def art13_1_uabs6_7 : Zitat := zitat "32022R0612" "Art. 13 Abs. 1 UAbs. 6–7"
 def art13_2_sms : Zitat := zitat "32022R0612" "Art. 13 Abs. 2"
   "Die in Absatz 1 festgelegten Verpflichtungen gelten nicht für Geräte, die keine SMS-Funktion bieten."
 
-def art13_5_6 : Zitat := zitat "32022R0612" "Art. 13 Abs. 5–6"
+def art13_6 : Zitat := zitat "32022R0612" "Art. 13 Abs. 6"
   "Die Roaminganbieter unternehmen alle angemessenen Schritte, um ihre Kunden davor zu bewahren, zusätzliche Entgelte für Sprachanrufe und SMS-Nachrichten bei unbeabsichtigtem Herstellen einer Verbindung zu nicht-terrestrischen öffentlichen Mobilfunknetzen zu bezahlen, etwa indem sie es den Roamingkunden ermöglichen, das Herstellen von Verbindungen zu nicht-terrestrischen Netzen deaktivieren zu lassen."
 
 def art14_4_50eur : Zitat := zitat "32022R0612" "Art. 14 Abs. 4"
@@ -149,7 +157,7 @@ def art16_datenbanken : Zitat := zitat "32022R0612" "Art. 16"
 def art17_7_abstellung : Zitat := zitat "32022R0612" "Art. 17 Abs. 7"
   "Stellt eine nationale Regulierungsbehörde oder stellen etwaige andere zuständige Behörden bei der Ausübung der ihnen durch nationale Rechtsvorschriften über die Umsetzung der Richtlinie (EU) 2018/1972 übertragenen Befugnisse einen Verstoß gegen Verpflichtungen aus dieser Verordnung fest, so kann bzw. können sie die sofortige Abstellung des Verstoßes anordnen."
 
-def art18_streitbeilegung : Zitat := zitat "32022R0612" "Art. 18 Abs. 1–2"
+def art18_streitbeilegung : Zitat := zitat "32022R0612" "Art. 18 Abs. 2"
   "Die Mitgliedstaaten gewährleisten, dass bei ungelösten Streitfällen, an denen Kunden oder Endnutzer beteiligt sind und die einen unter diese Verordnung fallenden Gegenstand betreffen, die in Artikel 25 der Richtlinie (EU) 2018/1972 vorgesehenen Verfahren der außergerichtlichen Streitbeilegung zur Verfügung stehen."
 
 def art19_sanktionen : Zitat := zitat "32022R0612" "Art. 19"
@@ -285,9 +293,11 @@ deriving DecidableEq, Repr
 
 /-- Art der für den Kunden geltenden Datenroaming-Obergrenze nach Art. 14 Abs. 4. -/
 inductive KostenairbagTypArt14 where
-  /-- Standardhöchstbetrag nach UAbs. 2, 3, 5 (muss `≤ 5000` Cent ohne MwSt. betragen). -/
-  | standardObergrenze (betragCent : Nat)
-  /-- Vom Kunden aktiv gewählte abweichende Obergrenze nach UAbs. 4 (höher oder niedriger). -/
+  /-- Standardhöchstbetrag nach UAbs. 2, 3, 5 („nahe bei 50 EUR ohne MwSt. ..., jedoch nicht
+      darüber“; für `0 < betragCent < 5000` wird das unbestimmte Merkmal „nahe bei 50 EUR“
+      ehrlich über `naheBei50Eur : Option Bool` bewertet). -/
+  | standardObergrenze (betragCent : Nat) (naheBei50Eur : Option Bool)
+  /-- Vom Kunden aktiv gewählte abweichende Obergrenze nach UAbs. 4 (höher oder niedriger, `> 0`). -/
   | individuellGewaehlteObergrenze (betragCent : Nat)
   /-- Kunde hat mitgeteilt, dass er den Zugang zur Funktion nicht benötigt (Opt-out, UAbs. 1). -/
   | kundeHatDeaktiviert
@@ -303,13 +313,28 @@ structure KostenairbagLageArt14 where
   airbagTyp : KostenairbagTypArt14
   warnung80ProzentAbgelehnt : Bool
   monatsVerbrauchOhneMwstCent : Nat
-  kundeVerlangtFortsetzungNachMeldung : Bool
+  /-- Kunde hat nach Erreichen der Obergrenze (z. B. 50 EUR oder individuell gewählte Grenze)
+      ausdrücklich die weitere Erbringung verlangt (Art. 14 Abs. 4 UAbs. 7 Satz 4). -/
+  kundeVerlangtFortsetzungNachObergrenze : Bool
+  /-- Kunde hat nach der zusätzlichen 100-EUR-Meldung (Art. 14 Abs. 4 UAbs. 7 Satz 2–4; EN
+      „Those notifications“ / FR „Ces notifications“) erneut ausdrücklich die weitere Erbringung
+      verlangt. Fehlt diese Reaktion bei Verbrauch `> 100 EUR`, tritt erneut die Abschaltpflicht ein. -/
+  kundeVerlangtFortsetzungNach100EurMeldung : Bool
 deriving DecidableEq, Repr
 
-/-- Art. 14 Abs. 4 UAbs. 2–3: Ist ein angebotener pauschaler Standardhöchstbetrag rechtmäßig
-    (`≤ 5000` Cent ohne MwSt. und `> 0`)? -/
-def standardObergrenzeZulaessigArt14 (betragCent : Nat) : Bool :=
-  0 < betragCent && betragCent ≤ standardHoechstbetragCentArt14
+/-- Art. 14 Abs. 4 UAbs. 2 Satz 2: Ist ein angebotener pauschaler Standardhöchstbetrag rechtmäßig
+    („nahe bei 50 EUR ohne Mehrwertsteuer ..., jedoch nicht darüber“)?
+    * `betragCent = 5000`: exakt 50 EUR → `.ja`.
+    * `betragCent = 0` oder `betragCent > 5000`: unzulässig → `.nein`.
+    * `0 < betragCent < 5000`: „nahe bei 50 EUR“ ist ein unbestimmter Rechtsbegriff und wird
+      ehrlich über `naheBei50Eur : Option Bool` bewertet (`none` → `.offen`). -/
+def standardObergrenzeZulaessigArt14 (betragCent : Nat) (naheBei50Eur : Option Bool) : Ergebnis :=
+  if betragCent == 0 || betragCent > standardHoechstbetragCentArt14 then
+    .nein
+  else if betragCent == standardHoechstbetragCentArt14 then
+    .ja
+  else
+    vonOption naheBei50Eur
 
 /-- Art. 14 Abs. 4, 5, 8: Findet die Kostenairbag-Funktion (Abs. 4) auf diese Verbindung Anwendung? -/
 def kostenairbagAnwendbarArt14
@@ -334,44 +359,79 @@ def drittlandFehlendeEchtzeitSmsPflichtArt14Abs8 (l : KostenairbagLageArt14) : B
   !l.echtzeitUeberwachungZugelassen
 
 /-- Art. 14 Abs. 4 UAbs. 6: Ist die **80-%-Vorabmeldung** fällig?
-    Exakte Ganzzahlprüfung ohne Rundungsverlust: `verbrauchCent * 100 ≥ 80 * obergrenzeCent`. -/
+    Exakte Ganzzahlprüfung ohne Rundungsverlust: `verbrauchCent * 100 ≥ 80 * obergrenzeCent`.
+    Bei unzulässiger oder ungeklärter Standardobergrenze (z. B. `9000` Cent `> 5000` Cent oder
+    `1` Cent mit `naheBei50Eur = none`) wird die Berechnung nicht stillschweigend auf den
+    rechtswidrigen Betrag gestützt, sondern ehrlich `.offen` geliefert. -/
 def warnung80ProzentFaelligArt14
-    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Bool :=
+    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Ergebnis :=
   if !kostenairbagAnwendbarArt14 lesart l || l.warnung80ProzentAbgelehnt then
-    false
+    .nein
   else
     match l.airbagTyp with
-    | .kundeHatDeaktiviert => false
-    | .standardObergrenze grenze | .individuellGewaehlteObergrenze grenze =>
-      l.monatsVerbrauchOhneMwstCent * 100 ≥ vorabwarnSchwelleProzentArt14 * grenze
+    | .kundeHatDeaktiviert => .nein
+    | .standardObergrenze grenze naheBei50Eur =>
+      if standardObergrenzeZulaessigArt14 grenze naheBei50Eur != .ja then
+        .offen
+      else
+        vonBool (l.monatsVerbrauchOhneMwstCent * 100 ≥ vorabwarnSchwelleProzentArt14 * grenze)
+    | .individuellGewaehlteObergrenze grenze =>
+      if grenze == 0 then
+        .offen
+      else
+        vonBool (l.monatsVerbrauchOhneMwstCent * 100 ≥ vorabwarnSchwelleProzentArt14 * grenze)
 
-/-- Art. 14 Abs. 4 UAbs. 7 Satz 1 & 4: Besteht eine Pflicht zur **sofortigen Einstellung** der
-    Erbringung und Inrechnungstellung von Datenroamingdiensten, weil die Obergrenze erreicht bzw.
-    überschritten würde und der Kunde nicht ausdrücklich die Fortsetzung verlangt hat? -/
+/-- Art. 14 Abs. 4 UAbs. 7 Satz 1–4: Besteht eine Pflicht zur **sofortigen Einstellung** der
+    Erbringung und Inrechnungstellung von Datenroamingdiensten?
+    * Bei Erreichen der Obergrenze (`monatsVerbrauchOhneMwstCent ≥ grenze`) ohne ausdrückliche
+      Fortsetzung nach der Obergrenzen-Meldung (`!kundeVerlangtFortsetzungNachObergrenze`);
+    * sowie bei Standardobergrenze **erneut** bei Überschreiten von `100 EUR` (`> 10000` Cent) ohne
+      ausdrückliche Fortsetzung auf die zusätzliche 100-EUR-Meldung
+      (`!kundeVerlangtFortsetzungNach100EurMeldung`) — gestützt auf EN („Those notifications …
+      in the notification received … cease“), FR („Ces notifications“) und erst recht DE
+      („In dieser Meldung … auf die eingegangene Meldung“).
+    * Bei unzulässiger/ungeklärter Standardobergrenze ehrlich `.offen`. -/
 def diensteEinstellungPflichtArt14Abs4
-    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Bool :=
-  if !kostenairbagAnwendbarArt14 lesart l || l.kundeVerlangtFortsetzungNachMeldung then
-    false
+    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Ergebnis :=
+  if !kostenairbagAnwendbarArt14 lesart l then
+    .nein
   else
     match l.airbagTyp with
-    | .kundeHatDeaktiviert => false
-    | .standardObergrenze grenze | .individuellGewaehlteObergrenze grenze =>
-      l.monatsVerbrauchOhneMwstCent ≥ grenze
+    | .kundeHatDeaktiviert => .nein
+    | .standardObergrenze grenze naheBei50Eur =>
+      if standardObergrenzeZulaessigArt14 grenze naheBei50Eur != .ja then
+        .offen
+      else
+        let abschaltungPrimaer :=
+          l.monatsVerbrauchOhneMwstCent ≥ grenze && !l.kundeVerlangtFortsetzungNachObergrenze
+        let abschaltung100Eur :=
+          l.monatsVerbrauchOhneMwstCent > zusatzmeldungSchwelleCentArt14 &&
+          !l.kundeVerlangtFortsetzungNach100EurMeldung
+        vonBool (abschaltungPrimaer || abschaltung100Eur)
+    | .individuellGewaehlteObergrenze grenze =>
+      if grenze == 0 then
+        .offen
+      else
+        vonBool (l.monatsVerbrauchOhneMwstCent ≥ grenze && !l.kundeVerlangtFortsetzungNachObergrenze)
 
 /-- Art. 14 Abs. 4 UAbs. 7 Satz 2: Ist die **zusätzliche 100-EUR-Meldung** fällig?
     Nach dem einheitlichen Wortlaut in DE, EN und FR greift diese Pflicht **nur**, wenn
-    1. der Kunde der **Standardobergrenze nach Unterabsatz 5** unterliegt (nicht bei individuell
-       gewählter höherer Obergrenze nach UAbs. 4!), und
+    1. der Kunde einer rechtmäßigen **Standardobergrenze nach Unterabsatz 5** unterliegt (nicht
+       bei individuell gewählter höherer Obergrenze nach UAbs. 4!), und
     2. der monatliche Verbrauch **mehr als `100 EUR` ohne MwSt.** (`> 10000` Cent) beträgt! -/
 def zusatzmeldung100EurFaelligArt14Abs4
-    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Bool :=
+    (lesart : LesartArt14Abs8NichtTerrestrischEchtzeit) (l : KostenairbagLageArt14) : Ergebnis :=
   if !kostenairbagAnwendbarArt14 lesart l then
-    false
+    .nein
   else
     match l.airbagTyp with
-    | .standardObergrenze _ => l.monatsVerbrauchOhneMwstCent > zusatzmeldungSchwelleCentArt14
-    | .individuellGewaehlteObergrenze _ => false
-    | .kundeHatDeaktiviert => false
+    | .standardObergrenze grenze naheBei50Eur =>
+      if standardObergrenzeZulaessigArt14 grenze naheBei50Eur != .ja then
+        .offen
+      else
+        vonBool (l.monatsVerbrauchOhneMwstCent > zusatzmeldungSchwelleCentArt14)
+    | .individuellGewaehlteObergrenze _ => .nein
+    | .kundeHatDeaktiviert => .nein
 
 /-- Art. 14 Abs. 4 UAbs. 7 Satz 3: Müssen Verfahren zur Fortsetzung und Stückkosten bereits in
     der **50-EUR-Obergrenzen-Meldung** (vor Erreichen von 100 EUR) angegeben werden? -/
@@ -397,8 +457,12 @@ deriving DecidableEq, Repr
 
 /-- Art. 15 i. V. m. Art. 24 UAbs. 2: Erfüllt der Roaminganbieter bei Einreise in einen anderen
     Mitgliedstaat die Notruf-112-Transparenzpflicht?
-    * Vor dem `1. Juni 2023` gilt die Grundpflicht (kostenlose 112-SMS + barrierefreie Webseite),
-      ab dem `1. Juni 2023` zusätzlich die Verknüpfung mit der GEREK-Datenbank nach Art. 16.
+    * Vor dem `1. Juni 2023` gilt die Grundpflicht (kostenlose 112-SMS + barrierefreie Webseite);
+      Art. 24 UAbs. 2 schiebt nur die datenbankgestützte Information über alternative
+      Notrufzugangsarten nach **Art. 15 Abs. 2** bis zum `1. Juni 2023` auf.
+    * Die Warn-App-Pflicht nach **Art. 15 UAbs. 3** wird von Art. 24 UAbs. 2 **nicht** erfasst
+      und greift daher bereits vor dem `1. Juni 2023`, sobald der besuchte Mitgliedstaat einen
+      Warn-App-Link in der GEREK-Datenbank (Art. 16 Abs. 1 Buchst. b) gemeldet hat!
     * Die materielle Barrierefreiheit der Webseite (`Option Bool`) liefert bei `none` `.offen`. -/
 def notrufTransparenzKonformArt15 (n : NotrufTransparenzLageArt15) : Ergebnis :=
   if !verordnungInKraft n.datum || !istBesuchtesNetzArt2Abs2d n.heimatMitgliedstaat n.genutztesNetz then
@@ -407,7 +471,7 @@ def notrufTransparenzKonformArt15 (n : NotrufTransparenzLageArt15) : Ergebnis :=
     .nein
   else if datenbankInfoPflichtAktivArt24 n.datum && !n.datenbankAlternativeZugangsartenAktuell then
     .nein
-  else if datenbankInfoPflichtAktivArt24 n.datum && n.besuchterMsHatWarnAppInDatenbankGemeldet &&
+  else if n.besuchterMsHatWarnAppInDatenbankGemeldet &&
           !n.warnAppHinweisUndLinkBereitgestellt then
     .nein
   else
@@ -443,53 +507,75 @@ def sanktionsregimeKonformArt19
 /-! ### Brücke 1: Verbandsklagen-RL (RL (EU) 2020/1828 — `EuLawLean.Verbandsklagen`)
 
 Anhang I Nr. `(42)` der Verbandsklagen-RL (`02020L1828-20260802`) nennt im Normtext weiterhin die
-aufgehobene **Verordnung (EU) Nr. 531/2012**. Über die gesetzliche Umleitungsnorm des **Art. 23
-UAbs. 2 VO (EU) 2022/612** gelten Bezugnahmen auf VO (EU) Nr. 531/2012 ab dem `1. Juli 2022` als
-Bezugnahmen auf VO (EU) 2022/612 — zeitlich begrenzt bis zu deren Auslaufen am `30. Juni 2032`
-(Art. 24 UAbs. 3)! -/
+aufgehobene **Verordnung (EU) Nr. 531/2012**. Bis zum `30. Juni 2022` stand die VO (EU) Nr.
+531/2012 selbst unmittelbar in Anhang I Nr. `(42)`; ab dem `1. Juli 2022` setzt die gesetzliche
+Umleitungsnorm des **Art. 23 UAbs. 2 VO (EU) 2022/612** Nr. `(42)` **nahtlos** für die
+VO (EU) 2022/612 fort — zeitlich begrenzt bis zu deren Auslaufen am `30. Juni 2032`
+(Art. 24 UAbs. 3). Vorgeschaltet ist der allgemeine Geltungsbeginn der Verbandsklagen-RL am
+`25. Juni 2023` (Art. 22, 24 RL (EU) 2020/1828, `Verbandsklagen.bestimmeRegimeArt22`)! -/
 
-/-- Live-Brücke zu `Verbandsklagen.AnhangIStatus`: Zeitlich exakter Anhang-I-Status der
-    VO (EU) 2022/612 über die gesetzliche Umleitungsnorm des Art. 23 UAbs. 2 auf Anhang I Nr. `(42)`
-    RL (EU) 2020/1828. -/
+/-- Live-Brücke zu `Verbandsklagen.AnhangIStatus`: Zeitlich exakter Anhang-I-Status spezifisch der
+    **VO (EU) 2022/612** über die gesetzliche Umleitungsnorm des Art. 23 UAbs. 2 auf Anhang I
+    Nr. `(42)` RL (EU) 2020/1828.
+    Hinweis zu `20220630 = .nichtInAnhangI`: An diesem Tag war die VO (EU) 2022/612 noch nicht in
+    Kraft; die Vorgängerverordnung VO (EU) Nr. 531/2012 stand aber unmittelbar in Nr. `(42)`
+    (nahtlose Fortsetzung, keine Lücke). -/
 def roamingAnhangIStatusVerbandsklagen (datum : DatumZahl) : Verbandsklagen.AnhangIStatus :=
   if verordnungInKraft datum then
     .ueberUmleitungsnormInAnhangI 42
   else
     .nichtInAnhangI
 
-/-- Live-Brücke zu `Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`: Ist eine
-    Verbandsklage-Unterlassungsentscheidung wegen eines Verstoßes gegen die Roaming-VO (z. B.
-    unzulässiger RLAH-Aufschlag nach Art. 4 Abs. 1) zum `datum` statthaft? -/
+/-- Live-Brücke zu `Verbandsklagen.bestimmeRegimeArt22` und
+    `Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`: Ist eine
+    Verbandsklage-Unterlassungsentscheidung nach RL (EU) 2020/1828 wegen eines Verstoßes gegen die
+    Roaming-VO (einschließlich Überschreitung der Art.-8-Aufschlagsdeckel!) zum `datum` statthaft?
+    * Vor dem `25. Juni 2023` gilt noch das Altregime der RL 2009/22/EG
+      (`Verbandsklagen.bestimmeRegimeArt22 datum = .altesRegimeRL2009_22`) → `.nein`.
+    * Nach Auslaufen der VO (EU) 2022/612 (`> 20320630`) entfällt Anhang I Nr. `(42)` → `.nein`. -/
 def roamingVerbandsklageUnterlassungStatthaft
+    (lesartArt9 : LesartArt8VerweisArt9)
+    (lesartMms : LesartArt8MmsEinheitsdeckel)
     (datum : DatumZahl)
     (rlahVerstoss : RlahEntgeltLageArt4Abs1)
     (unterlassungsArt : Verbandsklagen.UnterlassungsArtArt8)
     (nationaleKonsultationspflicht : Bool)
     (tageSeitKonsultation : Nat) : Ergebnis :=
-  match roamingAnhangIStatusVerbandsklagen datum with
-  | .nichtInAnhangI => .nein
-  | _ =>
-    let verstossErgebnis := ergebnisNicht (rlahEntgeltZulaessigArt4Abs1 rlahVerstoss)
-    Verbandsklagen.unterlassungsEntscheidungZulaessigArt8
-      { unterlassungsArt := unterlassungsArt
-        verstossArt2Abs1 := verstossErgebnis
-        einzelneVerbraucherWillensaeusserung := false
-        tatsaechlicherVerlustOderSchadenNachgewiesen := false
-        vorsatzOderFahrlaessigkeitNachgewiesen := false
-        nationaleKonsultationspflichtArt8Abs4 := nationaleKonsultationspflicht
-        konsultationsersuchenZugegangen := nationaleKonsultationspflicht
-        verstossDurchUnternehmerBeendet := false
-        tageSeitZugangKonsultationsersuchen := tageSeitKonsultation }
+  match Verbandsklagen.bestimmeRegimeArt22 datum with
+  | .altesRegimeRL2009_22 => .nein
+  | .neuesRegimeRL2020_1828 =>
+    match roamingAnhangIStatusVerbandsklagen datum with
+    | .nichtInAnhangI => .nein
+    | _ =>
+      let verstossErgebnis :=
+        ergebnisNicht (rlahEntgeltZulaessigArt4Abs1 lesartArt9 lesartMms datum rlahVerstoss)
+      Verbandsklagen.unterlassungsEntscheidungZulaessigArt8
+        { unterlassungsArt := unterlassungsArt
+          verstossArt2Abs1 := verstossErgebnis
+          einzelneVerbraucherWillensaeusserung := false
+          tatsaechlicherVerlustOderSchadenNachgewiesen := false
+          vorsatzOderFahrlaessigkeitNachgewiesen := false
+          nationaleKonsultationspflichtArt8Abs4 := nationaleKonsultationspflicht
+          konsultationsersuchenZugegangen := nationaleKonsultationspflicht
+          verstossDurchUnternehmerBeendet := false
+          tageSeitZugangKonsultationsersuchen := tageSeitKonsultation }
 
 /-! ### Brücke 2: Barrierefreiheitsrichtlinie / EAA (RL (EU) 2019/882 — `EuLawLean.EAA`)
 
 ErwG 19 und ErwG 57 der Roaming-VO verweisen ausdrücklich auf Echtzeittext und
 Gesamtgesprächsdienste nach der Barrierefreiheitsrichtlinie (RL (EU) 2019/882 — EAA). Der
 Live-Vergleich mit `EAA.notrufe112PflichtAktivArt31Abs3`, `EAA.dienstleistungSachlichErfasstArt2Abs2`
-und `EAA.produktSachlichErfasstArt2Abs1` zeigt die mehrstufige zeitliche Lücke zwischen der
-Roaming-VO-Notruf-Informationspflicht (`1. 7. 2022` / Datenbankpflicht `1. 6. 2023`) und der
-EAA-Beantwortungspflicht der Notrufabfragestellen (`28. 6. 2025` bzw. mit mitgliedstaatlichem
-Aufschub erst `28. 6. 2027`) sowie die parallele M2M-Ausklammerung. -/
+und `EAA.produktSachlichErfasstArt2Abs1` zeigt die **bewusste zeitliche Staffelung** zwischen
+* der Roaming-VO-Informationspflicht über bereits im besuchten Staat *vorgeschriebene*
+  Notrufzugangsarten (`1. 7. 2022` / Datenbankpflicht `1. 6. 2023`, flankiert durch die schon
+  geltende Gleichwertigkeitspflicht aus **Art. 109 Abs. 5 EECC** — vgl. ErwG 19 — sowie die
+  **Delegierte VO (EU) 2023/444**), und
+* der EAA-Beantwortungspflicht der Notrufabfragestellen (`28. 6. 2025` bzw. mit mitgliedstaatlichem
+  Aufschub `28. 6. 2027`).
+Zugleich zeigt der Vergleich die **unterschiedliche M2M-Abgrenzung**: Der EAA klammert reine
+M2M-Übertragungsdienste sachlich aus, während die Roaming-VO M2M grundsätzlich erfasst (ErwG 21)
+und nur in **Art. 14 Abs. 5** (Datenroaming-Transparenz/Kostenairbag) ausnimmt — nicht jedoch
+bei Art. 15. -/
 
 /-- Kombinierter Barrierefreiheitsstatus für Notrufe `112` im Roaming (Roaming-VO × EAA). -/
 structure Notruf112EaaBrueckenStatus where
@@ -560,7 +646,7 @@ deriving DecidableEq, Repr
 
 /-- Live-Brücke zu `EuLawLean.Verbraucherrechte`: Vergleicht den Schutz nach Roaming-VO mit der
     Anwendbarkeit der Verbraucherrechte-RL (Verbraucher vs. Geschäftskunde, Mobilfunkvertrag vs.
-    Telekom-Einzelverbindung nach Art. 3 Abs. 3 Buchst. n CRD, voreingestellter Zusatz-Roamingtarif
+    Telekom-Einzelverbindung nach Art. 3 Abs. 3 Buchst. m CRD, voreingestellter Zusatz-Roamingtarif
     nach Art. 22 CRD). -/
 def roamingVerbraucherrechteBruecke
     (roamingFall : EndkundenRoamingFall)
@@ -616,39 +702,68 @@ theorem art13_transparenz_und_nicht_terrestrische_abgrenzung :
       { euEinreise with geraetHatSmsFunktion := false } = false := by
   decide
 
-/-- Art. 14 Abs. 4, 5, 8: Beidseitige Grenzfälle für den **50-EUR-Standardhöchstbetrag**, die
-    **80-%-Warnung (`3999` vs. `4000` Cent)**, die **100-EUR-Zusatzmeldung (`10000` vs. `10001`
-    Cent — nur bei Standardhöchstbetrag, nicht bei gewählter 150-EUR-Grenze!)**, M2M-Ausnahme,
-    nicht-terrestrische Netze und Drittland-Echtzeitausnahme sowie DE-vs.-EN/FR-Satz-3-Lesart. -/
+/-- Art. 14 Abs. 4, 5, 8: Beidseitige Grenzfälle für den **50-EUR-Standardhöchstbetrag**
+    (einschließlich unbestimmtem Merkmal „nahe bei 50 EUR“ und Zurückweisung unzulässiger
+    Standardgrenzen wie `9 000` Cent), die **80-%-Warnung (`3999` vs. `4000` Cent)**, die
+    **100-EUR-Zusatzmeldung und erneute Abschaltpflicht (`10000` vs. `10001` Cent — nur bei
+    Standardhöchstbetrag, nicht bei gewählter 150-EUR-Grenze!)**, M2M-Ausnahme, nicht-terrestrische
+    Netze und Drittland-Echtzeitausnahme sowie DE-vs.-EN/FR-Satz-3-Lesart. -/
 theorem art14_kostenairbag_grenzfaelle_und_lesarten :
-    -- 50-EUR-Standardhöchstbetrag beidseitig: 5000 Cent zulässig, 5001 Cent unzulässig
-    standardObergrenzeZulaessigArt14 5000 = true ∧
-    standardObergrenzeZulaessigArt14 5001 = false ∧
+    -- 50-EUR-Standardhöchstbetrag beidseitig & „nahe bei 50 EUR“ ehrlich dreiwertig:
+    standardObergrenzeZulaessigArt14 5000 none = .ja ∧
+    standardObergrenzeZulaessigArt14 5001 (some true) = .nein ∧
+    standardObergrenzeZulaessigArt14 0 (some true) = .nein ∧
+    standardObergrenzeZulaessigArt14 1 none = .offen ∧
+    standardObergrenzeZulaessigArt14 1 (some false) = .nein ∧
+    standardObergrenzeZulaessigArt14 4950 (some true) = .ja ∧
     let basis : KostenairbagLageArt14 :=
       { datum := 20250701, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .AT
         istM2mGeraet := false, echtzeitUeberwachungZugelassen := true
-        airbagTyp := .standardObergrenze 5000, warnung80ProzentAbgelehnt := false
-        monatsVerbrauchOhneMwstCent := 3999, kundeVerlangtFortsetzungNachMeldung := false }
-    -- 80-%-Vorabwarnung beidseitig bei 5000 Cent Grenze: 3999 Cent = false, 4000 Cent = true!
-    warnung80ProzentFaelligArt14 .strengerWortlautNurDrittstaaten basis = false ∧
+        airbagTyp := .standardObergrenze 5000 (some true), warnung80ProzentAbgelehnt := false
+        monatsVerbrauchOhneMwstCent := 3999
+        kundeVerlangtFortsetzungNachObergrenze := false
+        kundeVerlangtFortsetzungNach100EurMeldung := false }
+    -- Unzulässige Standardobergrenze (9000 Cent > 50 EUR) wird NICHT ungeprüft für 80-%-Warnung verarbeitet!
     warnung80ProzentFaelligArt14 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 4000 } = true ∧
-    -- Dienste-Einstellung bei Erreichen von 5000 Cent (4999 = false, 5000 = true, mit Fortsetzungswunsch = false)
+      { basis with airbagTyp := .standardObergrenze 9000 none, monatsVerbrauchOhneMwstCent := 7200 } = .offen ∧
     diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 4999 } = false ∧
+      { basis with airbagTyp := .standardObergrenze 9000 none, monatsVerbrauchOhneMwstCent := 9000 } = .offen ∧
+    -- 80-%-Vorabwarnung beidseitig bei 5000 Cent Grenze: 3999 Cent = .nein, 4000 Cent = .ja!
+    warnung80ProzentFaelligArt14 .strengerWortlautNurDrittstaaten basis = .nein ∧
+    warnung80ProzentFaelligArt14 .strengerWortlautNurDrittstaaten
+      { basis with monatsVerbrauchOhneMwstCent := 4000 } = .ja ∧
+    -- Dienste-Einstellung bei Erreichen von 5000 Cent (4999 = .nein, 5000 = .ja, nach Fortsetzung = .nein)
     diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 5000 } = true ∧
+      { basis with monatsVerbrauchOhneMwstCent := 4999 } = .nein ∧
     diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 5000, kundeVerlangtFortsetzungNachMeldung := true } = false ∧
-    -- 100-EUR-Zusatzmeldung beidseitig (> 10000 Cent): 10000 = false, 10001 = true!
+      { basis with monatsVerbrauchOhneMwstCent := 5000 } = .ja ∧
+    diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
+      { basis with monatsVerbrauchOhneMwstCent := 5000
+                   kundeVerlangtFortsetzungNachObergrenze := true } = .nein ∧
+    -- 100-EUR-Zusatzmeldung & ERNEUTE Abschaltpflicht beidseitig (> 10000 Cent):
+    -- Bei 10000 Cent nach 50-EUR-Fortsetzung: noch keine Zusatzmeldung (.nein) und keine Abschaltung (.nein).
     zusatzmeldung100EurFaelligArt14Abs4 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 10000, kundeVerlangtFortsetzungNachMeldung := true } = false ∧
+      { basis with monatsVerbrauchOhneMwstCent := 10000
+                   kundeVerlangtFortsetzungNachObergrenze := true } = .nein ∧
+    diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
+      { basis with monatsVerbrauchOhneMwstCent := 10000
+                   kundeVerlangtFortsetzungNachObergrenze := true } = .nein ∧
+    -- Bei 10001 Cent nach 50-EUR-Fortsetzung OHNE Reaktion auf 100-EUR-Meldung:
+    -- Zusatzmeldung (.ja) UND erneute Abschaltpflicht (.ja)! Erst erneute Fortsetzung hebt sie auf (.nein).
     zusatzmeldung100EurFaelligArt14Abs4 .strengerWortlautNurDrittstaaten
-      { basis with monatsVerbrauchOhneMwstCent := 10001, kundeVerlangtFortsetzungNachMeldung := true } = true ∧
-    -- Gewählte höhere Obergrenze (150 EUR): 100-EUR-Zusatzmeldung greift nach Wortlaut NICHT!
+      { basis with monatsVerbrauchOhneMwstCent := 10001
+                   kundeVerlangtFortsetzungNachObergrenze := true } = .ja ∧
+    diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
+      { basis with monatsVerbrauchOhneMwstCent := 10001
+                   kundeVerlangtFortsetzungNachObergrenze := true } = .ja ∧
+    diensteEinstellungPflichtArt14Abs4 .strengerWortlautNurDrittstaaten
+      { basis with monatsVerbrauchOhneMwstCent := 10001
+                   kundeVerlangtFortsetzungNachObergrenze := true
+                   kundeVerlangtFortsetzungNach100EurMeldung := true } = .nein ∧
+    -- Gewählte höhere Obergrenze (150 EUR): 100-EUR-Zusatzmeldung greift nach Wortlaut NICHT (.nein)!
     zusatzmeldung100EurFaelligArt14Abs4 .strengerWortlautNurDrittstaaten
       { basis with airbagTyp := .individuellGewaehlteObergrenze 15000
-                   monatsVerbrauchOhneMwstCent := 10500 } = false ∧
+                   monatsVerbrauchOhneMwstCent := 10500 } = .nein ∧
     -- M2M-Gerät: vollständig von Art. 14 Abs. 4 ausgenommen (Art. 14 Abs. 5)
     kostenairbagAnwendbarArt14 .strengerWortlautNurDrittstaaten { basis with istM2mGeraet := true } = false ∧
     -- Nicht-terrestrisches Netz (Schiff/Flugzeug) ohne Echtzeit-Überwachung: Lesartentrennung!
@@ -670,9 +785,10 @@ theorem art14_kostenairbag_grenzfaelle_und_lesarten :
     fortsetzungsHinweisIn50EurMeldungPflicht .deSingularNur100EurMeldung = false := by
   decide
 
-/-- Art. 15, 18, 19, 24: Beidseitige Stichtagsgrenzen für die Datenbank-Informationspflicht
-    (`20230531` vs. `20230601`) und das Außerkrafttreten (`20320630` vs. `20320701`),
-    Notruf-Transparenz und ehrliches `.offen` bei nationalen Sanktionen nach Art. 19. -/
+/-- Art. 15, 18, 19, 24: Beidseitige Stichtagsgrenzen für die Datenbank-Informationspflicht nach
+    Art. 24 UAbs. 2 (`20230531` vs. `20230601` für Art. 15 Abs. 2) und das Außerkrafttreten
+    (`20320630` vs. `20320701`), sofortige Geltung der Warn-App-Pflicht nach Art. 15 UAbs. 3 auch
+    vor dem 1. Juni 2023 (z. B. `20230301`) sowie ehrliches `.offen` bei nationalen Sanktionen. -/
 theorem art15_art19_art24_stichtage_und_aufsicht :
     -- Beidseitige Stichtagsgrenze 1. Juni 2023 (Art. 24 UAbs. 2)
     datenbankInfoPflichtAktivArt24 20230531 = false ∧
@@ -680,21 +796,38 @@ theorem art15_art19_art24_stichtage_und_aufsicht :
     -- Beidseitige Stichtagsgrenze 30. Juni 2032 (Art. 24 UAbs. 3)
     datenbankInfoPflichtAktivArt24 20320630 = true ∧
     datenbankInfoPflichtAktivArt24 20320701 = false ∧
-    -- Notruf-112-Transparenz: am 31. 5. 2023 ohne Datenbank noch .ja, ab 1. 6. 2023 .nein!
+    -- Notruf-112-Transparenz (Art. 15 Abs. 2 — alternative Zugangsarten):
+    -- am 31. 5. 2023 ohne Datenbank noch .ja, ab 1. 6. 2023 .nein!
     notrufTransparenzKonformArt15
       { datum := 20230531, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .NL
         smsUeber112UndBarrierefreieWebseiteGesendet := true
         webseiteBarrierefreiFuerMenschenMitBehinderungen := some true
-        besuchterMsHatWarnAppInDatenbankGemeldet := true
+        besuchterMsHatWarnAppInDatenbankGemeldet := false
         warnAppHinweisUndLinkBereitgestellt := false
         datenbankAlternativeZugangsartenAktuell := false } = .ja ∧
     notrufTransparenzKonformArt15
       { datum := 20230601, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .NL
         smsUeber112UndBarrierefreieWebseiteGesendet := true
         webseiteBarrierefreiFuerMenschenMitBehinderungen := some true
+        besuchterMsHatWarnAppInDatenbankGemeldet := false
+        warnAppHinweisUndLinkBereitgestellt := false
+        datenbankAlternativeZugangsartenAktuell := false } = .nein ∧
+    -- Art. 15 UAbs. 3 (Warn-App) wird von Art. 24 UAbs. 2 NICHT aufgeschoben:
+    -- bereits am 1. 3. 2023 führt ein fehlender Warn-App-Hinweis trotz gemeldeter App zu .nein!
+    notrufTransparenzKonformArt15
+      { datum := 20230301, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .NL
+        smsUeber112UndBarrierefreieWebseiteGesendet := true
+        webseiteBarrierefreiFuerMenschenMitBehinderungen := some true
         besuchterMsHatWarnAppInDatenbankGemeldet := true
         warnAppHinweisUndLinkBereitgestellt := false
         datenbankAlternativeZugangsartenAktuell := false } = .nein ∧
+    notrufTransparenzKonformArt15
+      { datum := 20230301, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .NL
+        smsUeber112UndBarrierefreieWebseiteGesendet := true
+        webseiteBarrierefreiFuerMenschenMitBehinderungen := some true
+        besuchterMsHatWarnAppInDatenbankGemeldet := true
+        warnAppHinweisUndLinkBereitgestellt := true
+        datenbankAlternativeZugangsartenAktuell := false } = .ja ∧
     -- Ungeklärte Barrierefreiheit der Webseite → ehrlich .offen
     notrufTransparenzKonformArt15
       { datum := 20250601, heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .NL
@@ -713,35 +846,65 @@ theorem art15_art19_art24_stichtage_und_aufsicht :
   decide
 
 /-- **Live-Cross-Act-Brücke 1 (Verbandsklagen-RL × Roaming-VO):**
-    Beweist die zeitlich exakte Umleitung von Anhang I Nr. `(42)` RL (EU) 2020/1828
-    (VO (EU) Nr. 531/2012) auf VO (EU) 2022/612 über Art. 23 UAbs. 2 an beiden Zeitgrenzen
-    (`20220630/20220701` und `20320630/20320701`) sowie live die Statthaftigkeit einer
-    Verbandsklage-Unterlassungsentscheidung (`Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`)
-    und Maßnahmenwahl (`Verbandsklagen.massnahmeZulaessigArt7`) bei einem RLAH-Verstoß! -/
+    Beweist:
+    1. Den zeitlich exakten Anhang-I-Status der **VO (EU) 2022/612** über Art. 23 UAbs. 2 auf
+       Anhang I Nr. `(42)` RL (EU) 2020/1828 (am `20220630` war VO 2022/612 noch nicht in Kraft,
+       während VO (EU) Nr. 531/2012 unmittelbar in Nr. (42) stand — nahtlose Fortsetzung ab
+       `20220701` bis `20320630`, Auslaufen ab `20320701`).
+    2. Den vorgeschalteten Anwendungsbeginn der Verbandsklagen-RL am **25. Juni 2023** über
+       `Verbandsklagen.bestimmeRegimeArt22` (`20220801` und `20230624` → `.nein`, `20230625` → `.ja`).
+    3. Live die Statthaftigkeit einer Unterlassungsentscheidung (`Verbandsklagen.unterlassungsEntscheidungZulaessigArt8`)
+       sowohl bei grundlosem RLAH-Aufschlag als auch bei **überhöhtem Fair-Use-Aufschlag über dem
+       Art.-8-Deckel** (`1 000 EUR/GB` bzw. `111` Cent/GB vs. zulässiger `110` Cent/GB in 2026)! -/
 theorem bruecke_verbandsklagen_anhangI_nr42_umleitung :
+    let fallDaten : EndkundenRoamingFall :=
+      { heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .FR
+        vertragErmoeglichtUnionsweitesRoaming := true, dienst := .daten
+        gegenstelleInDerUnion := true, kunde := .verbraucher
+        kontext := .voruebergehendeReise }
     let rlahVerstoss : RlahEntgeltLageArt4Abs1 :=
-      { roamingFall :=
-          { heimatMitgliedstaat := .DE, genutztesNetz := .terrestrischEU .FR
-            vertragErmoeglichtUnionsweitesRoaming := true, dienst := .daten
-            gegenstelleInDerUnion := true, kunde := .verbraucher
-            kontext := .voruebergehendeReise }
-        aufgeschlagenesEntgeltProEinheitMilliEur := 50
+      { roamingFall := fallDaten
+        aufgeschlagenesEntgeltJeEinheit := 50
         allgemeinesAuslandsEntgeltMilliEur := 0
         fairUseGrenzeUeberschritten := some false
         tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
         bewusstAlternativTarifGewaehltArt8Abs2 := false }
-    -- Beidseitige Grenzen der Art.-23-Umleitung auf Anhang I Nr. (42)
+    let fupUeberhoehterAufschlag : RlahEntgeltLageArt4Abs1 :=
+      { roamingFall := fallDaten
+        aufgeschlagenesEntgeltJeEinheit := 100000 -- 1 000 EUR/GB nach Fair-Use-Überschreitung!
+        allgemeinesAuslandsEntgeltMilliEur := 0
+        fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false }
+    let klage :=
+      roamingVerbandsklageUnterlassungStatthaft
+        .teleologischUeberRueckverweisArt9Abs1 .wortlautLueckeNachStreichung
+    -- Zeitliche Grenzen der Art.-23-Umleitung für VO (EU) 2022/612 (nahtlose Fortsetzung nach VO 531/2012)
     roamingAnhangIStatusVerbandsklagen 20220630 = .nichtInAnhangI ∧
     roamingAnhangIStatusVerbandsklagen 20220701 = .ueberUmleitungsnormInAnhangI 42 ∧
     roamingAnhangIStatusVerbandsklagen 20320630 = .ueberUmleitungsnormInAnhangI 42 ∧
     roamingAnhangIStatusVerbandsklagen 20320701 = .nichtInAnhangI ∧
+    -- Geltungsbeginn der Verbandsklagen-RL (Art. 22, 24 RL (EU) 2020/1828): vor 25. 6. 2023 noch .nein!
+    klage 20220801 rlahVerstoss .einstweiligeVerfuegung false 0 = .nein ∧
+    klage 20230624 rlahVerstoss .einstweiligeVerfuegung false 0 = .nein ∧
+    klage 20230625 rlahVerstoss .einstweiligeVerfuegung false 0 = .ja ∧
     -- Live-Aufruf gegen Verbandsklagen: einstweilige Verfügung sofort zulässig (ohne Konsultation),
     -- endgültige Unterlassung bei nationaler Konsultationspflicht am Tag 13 noch .nein, am Tag 14 .ja!
-    roamingVerbandsklageUnterlassungStatthaft 20260601 rlahVerstoss .einstweiligeVerfuegung true 0 = .ja ∧
-    roamingVerbandsklageUnterlassungStatthaft 20260601 rlahVerstoss .endgueltigeEntscheidung true 13 = .nein ∧
-    roamingVerbandsklageUnterlassungStatthaft 20260601 rlahVerstoss .endgueltigeEntscheidung true 14 = .ja ∧
+    klage 20260601 rlahVerstoss .einstweiligeVerfuegung true 0 = .ja ∧
+    klage 20260601 rlahVerstoss .endgueltigeEntscheidung true 13 = .nein ∧
+    klage 20260601 rlahVerstoss .endgueltigeEntscheidung true 14 = .ja ∧
+    -- Durchschlag des Art.-8-Deckels in die Verbandsklagen-Brücke (2026: Deckel 110 Cent/GB):
+    -- 1 000 EUR/GB nach FUP-Überschreitung → Verstoß → Unterlassung statthaft (.ja)!
+    -- 110 Cent/GB (am Deckel) → kein Verstoß (.nein); 111 Cent/GB → Verstoß (.ja)!
+    klage 20260601 fupUeberhoehterAufschlag .einstweiligeVerfuegung false 0 = .ja ∧
+    klage 20260601 { fupUeberhoehterAufschlag with aufgeschlagenesEntgeltJeEinheit := 110 }
+      .einstweiligeVerfuegung false 0 = .nein ∧
+    klage 20260601 { fupUeberhoehterAufschlag with aufgeschlagenesEntgeltJeEinheit := 111 }
+      .einstweiligeVerfuegung false 0 = .ja ∧
     -- Nach Auslaufen der Roaming-VO am 1. 7. 2032 nicht mehr über Anhang I Nr. (42) statthaft
-    roamingVerbandsklageUnterlassungStatthaft 20320701 rlahVerstoss .einstweiligeVerfuegung false 0 = .nein ∧
+    klage 20320701 rlahVerstoss .einstweiligeVerfuegung false 0 = .nein ∧
     -- Live-Aufruf Verfahrensmittelwahl (Art. 1 Abs. 3) & Maßnahmen (Art. 7 Abs. 4)
     Verbandsklagen.verfahrensmittelWahlZulaessigArt1Abs3 .richtlinienVerbandsklage false = .ja ∧
     Verbandsklagen.massnahmeZulaessigArt7 .unterlassung false = .ja ∧
@@ -749,13 +912,16 @@ theorem bruecke_verbandsklagen_anhangI_nr42_umleitung :
   decide
 
 /-- **Live-Cross-Act-Brücke 2 (EAA × Roaming-VO — Notruf `112` und Barrierefreiheit):**
-    Beweist die mehrstufige zeitliche Asynchronität zwischen der Roaming-VO-Notruf-Informationspflicht
-    (`1. 6. 2023`, Art. 15 & Art. 24 UAbs. 2) und der EAA-Notruf-112-Beantwortungspflicht
-    (`EAA.notrufe112PflichtAktivArt31Abs3`: erst `28. 6. 2025` bzw. bei Aufschub `28. 6. 2027`)
-    sowie die parallele M2M-Ausgrenzung in `EAA.dienstleistungSachlichErfasstArt2Abs2`. -/
-theorem bruecke_eaa_notruf112_zeitliche_luecke_und_m2m :
-    -- 1. Juni 2023: Roaming-VO-Datenbankpflicht für barrierefreie 112-Alternativen ist AKTIV,
-    -- aber EAA-112-Beantwortungspflicht ist noch NICHT aktiv (.nein)!
+    Beweist die bewusste zeitliche Staffelung zwischen der Roaming-VO-Notruf-Informationspflicht
+    über bereits im besuchten Staat *vorgeschriebene* Zugangsarten (`1. 6. 2023`, Art. 15 & Art. 24
+    UAbs. 2, flankiert von Art. 109 Abs. 5 EECC — vgl. ErwG 19 — und Delegierter VO (EU) 2023/444)
+    und der EAA-Notruf-112-Beantwortungspflicht (`EAA.notrufe112PflichtAktivArt31Abs3`: ab
+    `28. 6. 2025` bzw. bei Aufschub `28. 6. 2027`) sowie den M2M-Unterschied (EAA klammert reine
+    M2M-Übertragung aus; die Roaming-VO nimmt M2M nur in Art. 14 Abs. 5 aus, nicht bei Art. 15). -/
+theorem bruecke_eaa_notruf112_staffelung_und_m2m :
+    -- 1. Juni 2023: Roaming-VO-Datenbankpflicht für im besuchten Staat vorgeschriebene 112-Alternativen
+    -- ist AKTIV (flankiert durch Art. 109 Abs. 5 EECC), während die EAA-Beantwortungspflicht erst
+    -- gestaffelt später greift (.nein)!
     (notruf112EaaBruecke 20230601 none false).roamingDatenbankInfoPflichtArt24 = true ∧
     (notruf112EaaBruecke 20230601 none false).eaaNotruf112BeantwortungAktiv = .nein ∧
     (notruf112EaaBruecke 20230601 none false).eaaKommunikationsdienstErfasst = true ∧
@@ -766,7 +932,8 @@ theorem bruecke_eaa_notruf112_zeitliche_luecke_und_m2m :
     -- 28. Juni 2027: EAA-112-Pflicht unionsweit zwingend (.ja) auch bei maximalem Aufschub!
     (notruf112EaaBruecke 20270627 (some 20270628) false).eaaNotruf112BeantwortungAktiv = .nein ∧
     (notruf112EaaBruecke 20270628 (some 20270628) false).eaaNotruf112BeantwortungAktiv = .ja ∧
-    -- M2M-Symmetrie: reine M2M-Übertragung ist im EAA ausgenommen (false), reguläre Kommunikation erfasst (true)
+    -- M2M-Kontrast: reine M2M-Übertragung ist im EAA ausgenommen (false), während die Roaming-VO
+    -- M2M nur in Art. 14 Abs. 5 (nicht aber in Art. 15) ausklammert!
     (notruf112EaaBruecke 20270628 none true).eaaKommunikationsdienstErfasst = false := by
   decide
 
@@ -791,7 +958,7 @@ theorem bruecke_eprivacy_notruf_standortdaten :
     `zusatzentgeltErstattungsanspruch`:
     1. Beim Online-Mobilfunkvertrag mit einem Verbraucher gelten CRD (`.voll`, Button-Lösung,
        Art.-22-Erstattungsanspruch bei voreingestellter Zusatz-Roamingoption) und Roaming-VO kumulativ.
-    2. Bei einer Telekom-Einzelverbindung (Art. 3 Abs. 3 Buchst. n CRD) scheidet die CRD aus
+    2. Bei einer Telekom-Einzelverbindung (Art. 3 Abs. 3 Buchst. m CRD) scheidet die CRD aus
        (`.ausgeschlossen`), während reguliertes EU-Roaming weiterhin der Roaming-VO unterliegt.
     3. Bei einem Geschäftskunden (`juristischePersonPrivat`) scheidet die CRD aus
        (`crdVerbraucherStatus = .nein`), während die Roaming-VO vollen RLAH-Schutz gewährt! -/

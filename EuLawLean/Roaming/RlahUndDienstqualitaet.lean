@@ -35,16 +35,18 @@ Modelliert:
     `3`-Monats-Entscheidungsfrist, `1`-Monats-Frist für GEREK-Stellungnahme).
 * **Art. 4 (Roam-Like-at-Home — RLAH — und Verbot künstlicher Herabstufung der Dienstequalität):**
   - Entgeltgleichheitsgebot (Art. 4 Abs. 1: weder Aufschläge noch allgemeine Auslandsnutzungsentgelte,
-    vorbehaltlich Art. 5 und 6 sowie alternativer Tarifwahl nach Art. 8 Abs. 2);
+    vorbehaltlich Art. 5 i. V. m. den Aufschlagsdeckeln des Art. 8 Abs. 1, Art. 6 Abs. 1 Satz 2
+    sowie bewusster alternativer Tarifwahl nach Art. 8 Abs. 2);
   - Verbot weniger vorteilhafter Bedingungen bzw. künstlicher Herabstufung der Dienstequalität
     (z. B. 4G/5G-Generation und Datengeschwindigkeit), sofern im besuchten Netz Netze und
     Technologien derselben Generation verfügbar sind (Art. 4 Abs. 2 UAbs. 1, ErwG 27), einschließlich
     Verbot kommerzieller Bandbreitendrosselung;
   - Vermeidung unangemessener Verzögerungen beim Netzwechsel an Binnengrenzen (Art. 4 Abs. 2 UAbs. 2).
 * **Art. 5–7 (Regelung der angemessenen Nutzung / Fair Use Policy und Tragfähigkeitsmechanismus):**
-  - Voraussetzungen einer Fair-Use-Politik zur Unterbindung zweckwidriger oder missbräuchlicher
-    Nutzung außerhalb vorübergehender Reisen (Art. 5 Abs. 1) einschließlich Verlängerung bei
-    höherer Gewalt auf begründeten Antrag (ErwG 28);
+  - Voraussetzungen einer Fair-Use-Politik zur Vermeidung zweckwidriger oder missbräuchlicher
+    Nutzung (Art. 5 Abs. 1 als Zweck- und Wirksamkeitsvoraussetzung der FUP; Aufschlagsauslöser
+    nach Art. 5 Abs. 2 ist die Überschreitung der FUP-Grenzen, auch ohne individuellen Missbrauch)
+    einschließlich Verlängerung bei höherer Gewalt auf begründeten Antrag (ErwG 28);
   - Ausnahmegenehmigung zur Sicherung der Tragfähigkeit des inländischen Entgeltmodells (Art. 6):
     Kostendeckungsdefizit, Deckelung auf das zur Kostendeckung Erforderliche, `1`-Monats-Frist der
     Regulierungsbehörde (Genehmigung, sofern nicht offensichtlich unbegründet oder ungenügende
@@ -102,6 +104,17 @@ open EuLawLean
 
 /-- Kalenderdatum als Ganzzahl im Format `YYYYMMDD` (z. B. `20220701` für den 1. Juli 2022). -/
 abbrev DatumZahl := Nat
+
+/-- Inkrafttreten der VO (EU) 2022/612: `1. Juli 2022` (Art. 24 UAbs. 1). -/
+def stichtagInkrafttreten : DatumZahl := 20220701
+
+/-- Letzter Geltungstag der VO (EU) 2022/612: `30. Juni 2032` (Art. 24 UAbs. 3). -/
+def stichtagAuslaufen : DatumZahl := 20320630
+
+/-- Prüft, ob ein Kalenderdatum (`YYYYMMDD`) innerhalb der zehnjährigen Geltungsdauer der
+    VO (EU) 2022/612 liegt (`20220701 ≤ datum ≤ 20320630`). -/
+def verordnungInKraft (datum : DatumZahl) : Bool :=
+  stichtagInkrafttreten ≤ datum && datum ≤ stichtagAuslaufen
 
 /-- Verordnung (EU) 2022/612 über das Roaming in öffentlichen Mobilfunknetzen in der Union. -/
 def roamingVO : Rechtsakt where
@@ -161,7 +174,7 @@ def art2_2_g : Zitat := zitat "32022R0612" "Art. 2 Abs. 2 Buchst. g"
 def art2_2_j : Zitat := zitat "32022R0612" "Art. 2 Abs. 2 Buchst. j"
   "„regulierter Datenroamingdienst“ ist ein Roamingdienst, der einem Roamingkunden mit seinem mobilen Gerät die Nutzung paketvermittelter Datenkommunikation ermöglicht, während er mit einem besuchten Netz verbunden ist, wobei abgehende oder ankommende regulierte Roaminganrufe oder SMS-Nachrichten ausgenommen sind, jedoch nicht das Senden und Empfangen von MMS-Nachrichten;"
 
-def art3_1_3 : Zitat := zitat "32022R0612" "Art. 3 Abs. 1–3"
+def art3_2 : Zitat := zitat "32022R0612" "Art. 3 Abs. 2"
   "Mobilfunknetzbetreiber dürfen Anträge auf Roamingvorleistungszugang nur auf der Grundlage objektiver Kriterien wie der technischen Machbarkeit und der Netzintegrität ablehnen. Anträge auf Roamingvorleistungszugang dürfen nicht aufgrund kommerzieller Erwägungen abgelehnt werden, um die Bereitstellung konkurrierender Roamingdienste einzuschränken."
 
 def art3_3 : Zitat := zitat "32022R0612" "Art. 3 Abs. 3"
@@ -188,7 +201,10 @@ def art4_2_uabs2 : Zitat := zitat "32022R0612" "Art. 4 Abs. 2 UAbs. 2"
 def art5_1 : Zitat := zitat "32022R0612" "Art. 5 Abs. 1"
   "Roaminganbieter können gemäß diesem Artikel und den gemäß Artikel 7 angenommenen Durchführungsrechtsakten eine Regelung der angemessenen Nutzung („Fair Use Policy“) für die Inanspruchnahme regulierter Endkunden-Roamingdienste, die zu dem geltenden inländischen Endkundenpreis bereitgestellt werden, anwenden, um eine zweckwidrige oder missbräuchliche Nutzung regulierter Endkunden-Roamingdienste durch Roamingkunden zu vermeiden, wie etwa die Nutzung solcher Dienste durch Roamingkunden in einem Mitgliedstaat, der nicht der ihres inländischen Anbieters ist, für andere Zwecke als vorübergehende Reisen."
 
-def art6_1_2 : Zitat := zitat "32022R0612" "Art. 6 Abs. 1–2"
+def art5_2 : Zitat := zitat "32022R0612" "Art. 5 Abs. 2"
+  "Artikel 8 gilt für regulierte Endkunden-Roamingdienste, die über die Beschränkungen im Rahmen einer Regelung der angemessenen Nutzung hinausgehen."
+
+def art6_1 : Zitat := zitat "32022R0612" "Art. 6 Abs. 1"
   "Dieser Aufschlag darf nur in dem Umfang angewandt werden, der erforderlich ist, um die Kosten der Erbringung regulierter Endkunden-Roamingdienste unter Beachtung der für Vorleistungsentgelte zulässigen Höchstbeträge zu decken."
 
 def art6_2_zwolf : Zitat := zitat "32022R0612" "Art. 6 Abs. 2"
@@ -356,12 +372,9 @@ deriving DecidableEq, Repr
 def vorleistungszugangPflichtArt3 (a : VorleistungsZugangsAntragArt3) : Ergebnis :=
   if a.dauerhaftesM2mRoamingOhneVereinbarung then
     .nein
-  else if a.ablehnungAusKommerziellenGruenden then
-    -- Kommerzielle Erwägungen dürfen den Antrag nicht ablehnen; maßgeblich bleiben die objektiven Kriterien.
-    ergebnisUnd (vonOption a.angemessenerAntrag)
-      (ergebnisUnd (vonOption a.technischMachbarImBesuchtenNetz)
-                   (vonOption a.netzintegritaetGewaehrleistet))
   else
+    -- Kommerzielle Erwägungen schließen die Zugangspflicht nicht aus (Art. 3 Abs. 2 Satz 2);
+    -- maßgeblich bleiben allein die objektiven Kriterien (Art. 3 Abs. 1–2 Satz 1).
     ergebnisUnd (vonOption a.angemessenerAntrag)
       (ergebnisUnd (vonOption a.technischMachbarImBesuchtenNetz)
                    (vonOption a.netzintegritaetGewaehrleistet))
@@ -414,43 +427,25 @@ def NetzGeneration.rang : NetzGeneration → Nat
   | .g4 => 4
   | .g5 => 5
 
-/-- Sachverhalt zur Prüfung des RLAH-Aufschlagsverbots (Art. 4 Abs. 1 i. V. m. Art. 5, 6, 8). -/
+/-- Sachverhalt zur Prüfung des RLAH-Aufschlagsverbots (Art. 4 Abs. 1 i. V. m. Art. 5, 6 und 8). -/
 structure RlahEntgeltLageArt4Abs1 where
   roamingFall : EndkundenRoamingFall
-  aufgeschlagenesEntgeltProEinheitMilliEur : Nat
+  /-- Erhobener Endkundenaufschlag (ohne MwSt.) je gesetzlicher Bezugseinheit:
+      * `sprachAnrufAbgehend`: Milli-EUR (`0,001 EUR`) pro Minute (Art. 8 Abs. 1 Buchst. a i. V. m. Art. 9 Abs. 1)
+      * `sprachAnrufAnkommend`: Hundertstel-Cent (`0,0001 EUR`) pro Minute (Art. 8 Abs. 1 Buchst. b)
+      * `smsAbgehend`: Milli-EUR (`0,001 EUR`) pro SMS (Art. 8 Abs. 1 Buchst. a i. V. m. Art. 10 Abs. 1)
+      * `daten`: Cent (`0,01 EUR`) pro Gigabyte (Art. 8 Abs. 1 Buchst. a i. V. m. Art. 11 Abs. 1)
+      * `mms`: Cent (`0,01 EUR`) pro MMS-Einheit (Art. 8 Abs. 1 UAbs. 4 Satz 5)
+      * `smsAnkommend` / `voicemailEingehend`: jeder Aufschlag `> 0` ist verboten (Art. 8 Abs. 1 UAbs. 3). -/
+  aufgeschlagenesEntgeltJeEinheit : Nat
   allgemeinesAuslandsEntgeltMilliEur : Nat
   fairUseGrenzeUeberschritten : Option Bool
   tragfaehigkeitsGenehmigungAktiv : Bool
+  /-- Art. 6 Abs. 1 Satz 2: Bleibt der Tragfähigkeitsaufschlag im zur Kostendeckung erforderlichen
+      Umfang unter Beachtung der Vorleistungsobergrenzen? Bei `none` ehrlich `.offen`. -/
+  tragfaehigkeitsAufschlagErforderlichArt6Abs1 : Option Bool
   bewusstAlternativTarifGewaehltArt8Abs2 : Bool
 deriving DecidableEq, Repr
-
-/-- Art. 4 Abs. 1 i. V. m. Art. 5, 6 und Art. 8 Abs. 1 UAbs. 3, Abs. 2: Ist das erhobene
-    Endkunden-Zusatzentgelt bzw. allgemeine Auslandsnutzungsentgelt nach RLAH zulässig?
-    * Außerhalb regulierter Endkunden-Roamingdienste (z. B. Schiff/Flugzeug oder Drittstaat) greift
-      Art. 4 Abs. 1 nicht — die Entgeltzulässigkeit ist nach Art. 4 Abs. 1 daher nicht gesperrt
-      (`.offen`, da nicht über RLAH reguliert).
-    * Eingehende regulierte SMS- und Voice-Mail-Nachrichten dürfen nach Art. 8 Abs. 1 UAbs. 3
-      **niemals** mit einem Aufschlag belegt werden (außerhalb eines bewusst gewählten
-      Alternativtarifs nach Art. 8 Abs. 2).
-    * Ein allgemeines Entgelt für die Nutzung von Endgeräten oder Diensten im Ausland ist ohne
-      bewusste Alternativtarifwahl stets unzulässig (Art. 4 Abs. 1). -/
-def rlahEntgeltZulaessigArt4Abs1 (l : RlahEntgeltLageArt4Abs1) : Ergebnis :=
-  if !istRegulierterEndkundenRoamingdienst l.roamingFall then
-    .offen
-  else if l.bewusstAlternativTarifGewaehltArt8Abs2 then
-    .ja
-  else if l.allgemeinesAuslandsEntgeltMilliEur > 0 then
-    .nein
-  else if l.aufgeschlagenesEntgeltProEinheitMilliEur == 0 then
-    .ja
-  else
-    match l.roamingFall.dienst with
-    | .smsAnkommend | .voicemailEingehend => .nein
-    | _ =>
-      if l.tragfaehigkeitsGenehmigungAktiv then
-        .ja
-      else
-        vonOption l.fairUseGrenzeUeberschritten
 
 /-- Sachverhalt zur Prüfung der Dienstequalität beim Roaming (Art. 4 Abs. 2, ErwG 27, 35). -/
 structure DienstqualitaetLageArt4Abs2 where
@@ -502,14 +497,18 @@ def grenzuebergangNetzwechselKonformArt4Abs2 (unangemesseneVerzoegerung : Option
 
 /-! ## 4. Fair-Use-Politik (Art. 5) und Tragfähigkeitsmechanismus (Art. 6–7) -/
 
-/-- Sachverhalt zur Prüfung der Zulässigkeit einer Fair-Use-Beschränkung (Art. 5, ErwG 28). -/
+/-- Sachverhalt zur Prüfung der Zulässigkeit eines Fair-Use-Aufschlags (Art. 5, ErwG 28). -/
 structure FairUseLageArt5 where
   fupImVertragVereinbart : Bool
+  /-- Dient die Fair-Use-Regelung dem gesetzlichen Zweck der Vermeidung zweckwidriger oder
+      missbräuchlicher Nutzung (Art. 5 Abs. 1 UAbs. 1, ErwG 28 — Wirksamkeitsvoraussetzung der
+      FUP, nicht individueller Missbrauchsnachweis im Einzelfall)? -/
+  fupDientMissbrauchsvermeidung : Option Bool
   /-- Entspricht das zugestandene Nutzungsvolumen den Inlandstarifen des Kunden (Art. 5 Abs. 1 UAbs. 2)? -/
   umfangEntsprichtInlandstarif : Option Bool
-  /-- Liegt nach objektiven Kriterien eine zweckwidrige oder missbräuchliche Nutzung außerhalb
-      vorübergehender Reisen vor (Art. 5 Abs. 1 UAbs. 1)? -/
-  zweckwidrigOderMissbraeuchlich : Option Bool
+  /-- Hat der Roamingkunde die Grenzen einer wirksamen Fair-Use-Regelung überschritten
+      (Art. 5 Abs. 2 — z. B. Volumengrenze bei offenen Datenpaketen, auch ohne individuellen Missbrauch)? -/
+  fupGrenzeUeberschritten : Option Bool
   /-- ErwG 28: Hat der Kunde wegen höherer Gewalt (z. B. Pandemie, Grenzschließung,
       Naturkatastrophe) eine angemessene Verlängerung beantragt? -/
   antragVerlaengerungHoehereGewalt : Bool
@@ -517,14 +516,18 @@ structure FairUseLageArt5 where
 deriving DecidableEq, Repr
 
 /-- Art. 5 Abs. 1–2 i. V. m. ErwG 28: Darf der Roaminganbieter wegen Überschreitung einer
-    Fair-Use-Politik einen Aufschlag nach Art. 8 erheben? -/
+    wirksamen Fair-Use-Politik einen Aufschlag nach Art. 8 erheben?
+    * Die Vermeidung zweckwidriger oder missbräuchlicher Nutzung (Art. 5 Abs. 1 UAbs. 1) ist
+      Zweck- und Wirksamkeitsvoraussetzung der FUP selbst; den Aufschlag nach Art. 5 Abs. 2
+      löst bereits die Überschreitung der Fair-Use-Grenze (`fupGrenzeUeberschritten`) aus. -/
 def fairUseAufschlagZulaessigArt5 (f : FairUseLageArt5) : Ergebnis :=
   if !f.fupImVertragVereinbart then
     .nein
   else
-    let basis :=
-      ergebnisUnd (vonOption f.umfangEntsprichtInlandstarif)
-                  (vonOption f.zweckwidrigOderMissbraeuchlich)
+    let fupWirksam :=
+      ergebnisUnd (vonOption f.fupDientMissbrauchsvermeidung)
+                  (vonOption f.umfangEntsprichtInlandstarif)
+    let basis := ergebnisUnd fupWirksam (vonOption f.fupGrenzeUeberschritten)
     if !f.antragVerlaengerungHoehereGewalt then
       basis
     else
@@ -629,7 +632,7 @@ deriving DecidableEq, Repr
     * 2023 (`20230101`–`20231231`): `0,40 Cent` = `40` Hundertstel-Cent (`0,0040 EUR/Min`)
     * ab 2024 (`20240101`–`20320630`): `0,20 Cent` = `20` Hundertstel-Cent (`0,0020 EUR/Min`) -/
 def maxAufschlagEingehenderAnrufHundertstelCentArt8Abs1b (datum : DatumZahl) : Option Nat :=
-  if datum < 20220701 || datum > 20320630 then
+  if !verordnungInKraft datum then
     none
   else if datum ≤ 20221231 then
     some 55
@@ -643,7 +646,7 @@ def maxAufschlagEingehenderAnrufHundertstelCentArt8Abs1b (datum : DatumZahl) : O
     Ende 2024, `19` ab 1. 1. 2025). -/
 def sprachAufschlagZulaessigArt8Abs1a
     (lesart : LesartArt8VerweisArt9) (datum : DatumZahl) (aufschlagMilliEurProMin : Nat) : Ergebnis :=
-  if datum < 20220701 || datum > 20320630 then
+  if !verordnungInKraft datum then
     .offen
   else
     match lesart with
@@ -651,6 +654,34 @@ def sprachAufschlagZulaessigArt8Abs1a
     | .teleologischUeberRueckverweisArt9Abs1 =>
       let obergrenze := if datum ≤ 20241231 then 22 else 19
       vonBool (aufschlagMilliEurProMin ≤ obergrenze)
+
+/-- Art. 8 Abs. 1 UAbs. 1 Buchst. a i. V. m. Art. 10 Abs. 1: Prüfung eines Endkundenaufschlags
+    (ohne MwSt.) für abgehende regulierte SMS-Roamingnachrichten (in Milli-EUR/SMS = `0,001 EUR`):
+    `4` bis Ende 2024, `3` ab 1. 1. 2025. -/
+def smsAufschlagZulaessigArt8Abs1a
+    (datum : DatumZahl) (aufschlagMilliEurProSms : Nat) : Ergebnis :=
+  if !verordnungInKraft datum then
+    .offen
+  else
+    let obergrenze := if datum ≤ 20241231 then 4 else 3
+    vonBool (aufschlagMilliEurProSms ≤ obergrenze)
+
+/-- Art. 8 Abs. 1 UAbs. 1 Buchst. a i. V. m. Art. 11 Abs. 1: Prüfung eines Endkundenaufschlags
+    (ohne MwSt.) für regulierte Datenroamingdienste (in Cent/GB = `0,01 EUR/GB`):
+    `200` (2022), `180` (2023), `155` (2024), `130` (2025), `110` (2026), `100` (ab 2027). -/
+def datenAufschlagZulaessigArt8Abs1a
+    (datum : DatumZahl) (aufschlagCentProGb : Nat) : Ergebnis :=
+  if !verordnungInKraft datum then
+    .offen
+  else
+    let obergrenze :=
+      if datum ≤ 20221231 then 200
+      else if datum ≤ 20231231 then 180
+      else if datum ≤ 20241231 then 155
+      else if datum ≤ 20251231 then 130
+      else if datum ≤ 20261231 then 110
+      else 100
+    vonBool (aufschlagCentProGb ≤ obergrenze)
 
 /-- Art. 8 Abs. 1 UAbs. 1 Buchst. b: Prüfung eines Endkundenaufschlags (ohne MwSt.) für eingehende
     regulierte Roaminganrufe (in Hundertstel-Cent/Min = `0,0001 EUR/Min`). -/
@@ -664,20 +695,73 @@ def eingehenderAnrufAufschlagZulaessigArt8Abs1b
     den beiden Lesarten der Verweisungslücke. -/
 def mmsEinheitsentgeltZulaessigArt8Abs1Uabs4
     (lesart : LesartArt8MmsEinheitsdeckel) (datum : DatumZahl) (entgeltCentProMms : Nat) : Ergebnis :=
-  if datum < 20220701 || datum > 20320630 then
+  if !verordnungInKraft datum then
     .offen
   else
     match lesart with
     | .wortlautLueckeNachStreichung => .offen
     | .analogVorleistungsDeckelProGb =>
-      let datenDeckelCent :=
-        if datum ≤ 20221231 then 200
-        else if datum ≤ 20231231 then 180
-        else if datum ≤ 20241231 then 155
-        else if datum ≤ 20251231 then 130
-        else if datum ≤ 20261231 then 110
-        else 100
-      vonBool (entgeltCentProMms ≤ datenDeckelCent)
+      datenAufschlagZulaessigArt8Abs1a datum entgeltCentProMms
+
+/-- Art. 8 Abs. 1 UAbs. 1 Buchst. a–b, UAbs. 3–4: Dienstspezifische Deckelprüfung eines
+    Endkundenaufschlags (ohne MwSt.) in der jeweiligen gesetzlichen Bezugseinheit. -/
+def aufschlagDeckelKonformArt8
+    (lesartArt9 : LesartArt8VerweisArt9)
+    (lesartMms : LesartArt8MmsEinheitsdeckel)
+    (datum : DatumZahl)
+    (dienst : RoamingDienstArt)
+    (aufschlagJeEinheit : Nat) : Ergebnis :=
+  match dienst with
+  | .sprachAnrufAbgehend => sprachAufschlagZulaessigArt8Abs1a lesartArt9 datum aufschlagJeEinheit
+  | .sprachAnrufAnkommend => eingehenderAnrufAufschlagZulaessigArt8Abs1b datum aufschlagJeEinheit
+  | .smsAbgehend => smsAufschlagZulaessigArt8Abs1a datum aufschlagJeEinheit
+  | .daten => datenAufschlagZulaessigArt8Abs1a datum aufschlagJeEinheit
+  | .mms => mmsEinheitsentgeltZulaessigArt8Abs1Uabs4 lesartMms datum aufschlagJeEinheit
+  | .smsAnkommend | .voicemailEingehend => vonBool (aufschlagJeEinheit == 0)
+
+/-- Art. 4 Abs. 1 i. V. m. Art. 5 Abs. 2, Art. 6 Abs. 1 Satz 2 und Art. 8 Abs. 1–2:
+    Gesamtprüfung, ob das erhobene Endkunden-Zusatzentgelt bzw. allgemeine Auslandsnutzungsentgelt
+    nach RLAH zulässig ist.
+    * Außerhalb der Geltungsdauer (`20220701`–`20320630`) oder außerhalb regulierter
+      Endkunden-Roamingdienste (z. B. Schiff/Flugzeug oder Drittstaat) greift Art. 4 Abs. 1 nicht
+      (`.offen`).
+    * Eingehende regulierte SMS- und Voice-Mail-Nachrichten dürfen nach Art. 8 Abs. 1 UAbs. 3
+      **niemals** mit einem Aufschlag belegt werden (außerhalb bewusster Alternativtarifwahl).
+    * Ein allgemeines Entgelt für die Nutzung von Endgeräten oder Diensten im Ausland ist ohne
+      bewusste Alternativtarifwahl stets unzulässig (Art. 4 Abs. 1).
+    * Bei Überschreitung der Fair-Use-Grenze (Art. 5 Abs. 2) ist ein Aufschlag nur zulässig, wenn
+      er zugleich den dienstspezifischen Höchstbetrag des Art. 8 Abs. 1 (`aufschlagDeckelKonformArt8`)
+      einhält!
+    * Bei aktiver Tragfähigkeitsgenehmigung (Art. 6 Abs. 1 Satz 2) ist ein Aufschlag nur in dem
+      zur Kostendeckung erforderlichen Umfang zulässig (`tragfaehigkeitsAufschlagErforderlichArt6Abs1`,
+      als `Option Bool` ehrlich `.offen` bei `none`). -/
+def rlahEntgeltZulaessigArt4Abs1
+    (lesartArt9 : LesartArt8VerweisArt9)
+    (lesartMms : LesartArt8MmsEinheitsdeckel)
+    (datum : DatumZahl)
+    (l : RlahEntgeltLageArt4Abs1) : Ergebnis :=
+  if !verordnungInKraft datum || !istRegulierterEndkundenRoamingdienst l.roamingFall then
+    .offen
+  else if l.bewusstAlternativTarifGewaehltArt8Abs2 then
+    .ja
+  else if l.allgemeinesAuslandsEntgeltMilliEur > 0 then
+    .nein
+  else if l.aufgeschlagenesEntgeltJeEinheit == 0 then
+    .ja
+  else
+    match l.roamingFall.dienst with
+    | .smsAnkommend | .voicemailEingehend => .nein
+    | dienst =>
+      let fairUseZulaessig :=
+        ergebnisUnd (vonOption l.fairUseGrenzeUeberschritten)
+          (aufschlagDeckelKonformArt8 lesartArt9 lesartMms datum dienst
+            l.aufgeschlagenesEntgeltJeEinheit)
+      let tragfaehigkeitZulaessig :=
+        if l.tragfaehigkeitsGenehmigungAktiv then
+          vonOption l.tragfaehigkeitsAufschlagErforderlichArt6Abs1
+        else
+          .nein
+      ergebnisOder fairUseZulaessig tragfaehigkeitZulaessig
 
 /-- Art. 8 Abs. 1 UAbs. 4 Satz 2: Höchstzulässige anfängliche Mindestabrechnungsdauer auf der
     Endkundenebene für **abgehende** Roaminganrufe (`30` Sekunden). -/
@@ -809,8 +893,10 @@ theorem art3_vorleistungszugang_und_kuendigung :
         gerekStellungnahmeAbgewartet := false } = .nein := by
   decide
 
-/-- Art. 4 Abs. 1–2: RLAH-Entgeltgleichheit, absolutes Verbot von Aufschlägen auf eingehende SMS
-    und Voicemail sowie Verbot künstlicher Herabstufung von 5G auf 4G und Bandbreitendrosselung. -/
+/-- Art. 4 Abs. 1–2 i. V. m. Art. 5, 6 und 8: RLAH-Entgeltgleichheit, Deckelung zulässiger
+    Fair-Use-Aufschläge gegen die Art.-8-Höchstbeträge (alle Dienste beidseitig, einschl.
+    1 000 EUR Überhöhung), Art.-6-Kostendeckungsgrenze (`Option Bool`), absolutes Aufschlagsverbot
+    für eingehende SMS/Voicemail sowie Verbot künstlicher Herabstufung von 5G auf 4G. -/
 theorem art4_rlah_und_dienstqualitaet_4g_5g :
     let fall : EndkundenRoamingFall :=
       { heimatMitgliedstaat := .DE
@@ -820,21 +906,112 @@ theorem art4_rlah_und_dienstqualitaet_4g_5g :
         gegenstelleInDerUnion := true
         kunde := .verbraucher
         kontext := .voruebergehendeReise }
-    -- RLAH: ohne Aufschlag zulässig, mit Aufschlag ohne FUP/Art. 6 unzulässig, Auslandsgebühr verboten
-    rlahEntgeltZulaessigArt4Abs1
-      { roamingFall := fall, aufgeschlagenesEntgeltProEinheitMilliEur := 0
+    let rlahPruefe :=
+      rlahEntgeltZulaessigArt4Abs1
+        .teleologischUeberRueckverweisArt9Abs1 .wortlautLueckeNachStreichung 20260601
+    -- RLAH: ohne Aufschlag zulässig, mit Aufschlag ohne FUP/Art. 6 unzulässig
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 0
         allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some false
-        tragfaehigkeitsGenehmigungAktiv := false, bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
-    rlahEntgeltZulaessigArt4Abs1
-      { roamingFall := fall, aufgeschlagenesEntgeltProEinheitMilliEur := 10
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 10
         allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some false
-        tragfaehigkeitsGenehmigungAktiv := false, bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
-    -- Eingehende SMS: Aufschlag auch bei Tragfähigkeitsgenehmigung verboten (Art. 8 Abs. 1 UAbs. 3)
-    rlahEntgeltZulaessigArt4Abs1
-      { roamingFall := { fall with dienst := .smsAnkommend }
-        aufgeschlagenesEntgeltProEinheitMilliEur := 1
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    -- Fair Use überschritten, aber Aufschlag über Art.-8-Deckel (z. B. 1 000 EUR/GB = 100 000 Cent/GB) → .nein!
+    -- Beidseitiger Datendeckel 2026 (110 vs. 111 Cent/GB)
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 100000
         allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
-        tragfaehigkeitsGenehmigungAktiv := true, bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 110
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 111
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    -- Beidseitiger Sprach-, Eingehend- und SMS-Deckel 2026 in rlahEntgeltZulaessigArt4Abs1:
+    rlahPruefe
+      { roamingFall := { fall with dienst := .sprachAnrufAbgehend }
+        aufgeschlagenesEntgeltJeEinheit := 19
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := { fall with dienst := .sprachAnrufAbgehend }
+        aufgeschlagenesEntgeltJeEinheit := 20
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    rlahPruefe
+      { roamingFall := { fall with dienst := .sprachAnrufAnkommend }
+        aufgeschlagenesEntgeltJeEinheit := 20
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := { fall with dienst := .sprachAnrufAnkommend }
+        aufgeschlagenesEntgeltJeEinheit := 21
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    rlahPruefe
+      { roamingFall := { fall with dienst := .smsAbgehend }
+        aufgeschlagenesEntgeltJeEinheit := 3
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := { fall with dienst := .smsAbgehend }
+        aufgeschlagenesEntgeltJeEinheit := 4
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := false
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    -- Art. 6 Abs. 1 Satz 2: Tragfähigkeitsaufschlag ehrlich dreiwertig (some true / some false / none)
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 50
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some false
+        tragfaehigkeitsGenehmigungAktiv := true
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := some true
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .ja ∧
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 100000
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some false
+        tragfaehigkeitsGenehmigungAktiv := true
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := some false
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
+    rlahPruefe
+      { roamingFall := fall, aufgeschlagenesEntgeltJeEinheit := 50
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some false
+        tragfaehigkeitsGenehmigungAktiv := true
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := none
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .offen ∧
+    -- Eingehende SMS: Aufschlag auch bei Tragfähigkeitsgenehmigung verboten (Art. 8 Abs. 1 UAbs. 3)
+    rlahPruefe
+      { roamingFall := { fall with dienst := .smsAnkommend }
+        aufgeschlagenesEntgeltJeEinheit := 1
+        allgemeinesAuslandsEntgeltMilliEur := 0, fairUseGrenzeUeberschritten := some true
+        tragfaehigkeitsGenehmigungAktiv := true
+        tragfaehigkeitsAufschlagErforderlichArt6Abs1 := some true
+        bewusstAlternativTarifGewaehltArt8Abs2 := false } = .nein ∧
     -- 5G-Heimat + 5G-Besuchsnetz + 5G bereitgestellt (300 Mbps) → konform (.ja)
     dienstqualitaetKonformArt4Abs2
       { roamingFall := fall, heimatGeneration := .g5, besuchtesNetzVerfuegbareGeneration := .g5
@@ -872,26 +1049,41 @@ theorem art4_rlah_und_dienstqualitaet_4g_5g :
         externeTechnischeFaktoren := none } = .offen := by
   decide
 
-/-- Art. 5–6: Fair-Use-Politik (einschließlich höherer Gewalt nach ErwG 28) und
-    Tragfähigkeitsmechanismus (1-Monat-Regelfrist vs. 3-Monate-Verlängerung, 12-Monats-Grenze). -/
+/-- Art. 5–6: Fair-Use-Politik (Aufschlagsauslöser ist FUP-Grenzüberschreitung nach Art. 5 Abs. 2
+    bei zweckkonformer FUP, ohne individuellen Missbrauchsnachweis; Sperre bei höherer Gewalt nach
+    ErwG 28) und Tragfähigkeitsmechanismus (1-Monat-Regelfrist vs. 3-Monate-Verlängerung,
+    12-Monats-Grenze). -/
 theorem art5_art6_fair_use_und_tragfaehigkeit :
-    -- Fair Use: ohne vertragliche FUP unzulässig; mit FUP & Missbrauch zulässig; bei höherer Gewalt gesperrt
+    -- Fair Use: ohne vertragliche FUP unzulässig
     fairUseAufschlagZulaessigArt5
-      { fupImVertragVereinbart := false, umfangEntsprichtInlandstarif := some true
-        zweckwidrigOderMissbraeuchlich := some true, antragVerlaengerungHoehereGewalt := false
-        hoehereGewaltBegruendet := none } = .nein ∧
+      { fupImVertragVereinbart := false, fupDientMissbrauchsvermeidung := some true
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := some true
+        antragVerlaengerungHoehereGewalt := false, hoehereGewaltBegruendet := none } = .nein ∧
+    -- Wirksame FUP + Volumengrenze überschritten (auch ohne individuellen Missbrauch!) → .ja
     fairUseAufschlagZulaessigArt5
-      { fupImVertragVereinbart := true, umfangEntsprichtInlandstarif := some true
-        zweckwidrigOderMissbraeuchlich := some true, antragVerlaengerungHoehereGewalt := false
-        hoehereGewaltBegruendet := none } = .ja ∧
+      { fupImVertragVereinbart := true, fupDientMissbrauchsvermeidung := some true
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := some true
+        antragVerlaengerungHoehereGewalt := false, hoehereGewaltBegruendet := none } = .ja ∧
+    -- FUP-Grenze nicht überschritten → .nein
     fairUseAufschlagZulaessigArt5
-      { fupImVertragVereinbart := true, umfangEntsprichtInlandstarif := some true
-        zweckwidrigOderMissbraeuchlich := some true, antragVerlaengerungHoehereGewalt := true
-        hoehereGewaltBegruendet := some true } = .nein ∧
+      { fupImVertragVereinbart := true, fupDientMissbrauchsvermeidung := some true
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := some false
+        antragVerlaengerungHoehereGewalt := false, hoehereGewaltBegruendet := none } = .nein ∧
+    -- Zweckwidrige FUP (dient nicht der Missbrauchsvermeidung, Art. 5 Abs. 1 / ErwG 28) → .nein
     fairUseAufschlagZulaessigArt5
-      { fupImVertragVereinbart := true, umfangEntsprichtInlandstarif := some true
-        zweckwidrigOderMissbraeuchlich := none, antragVerlaengerungHoehereGewalt := false
-        hoehereGewaltBegruendet := none } = .offen ∧
+      { fupImVertragVereinbart := true, fupDientMissbrauchsvermeidung := some false
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := some true
+        antragVerlaengerungHoehereGewalt := false, hoehereGewaltBegruendet := none } = .nein ∧
+    -- Begründeter Antrag wegen höherer Gewalt (ErwG 28) sperrt Aufschlag → .nein
+    fairUseAufschlagZulaessigArt5
+      { fupImVertragVereinbart := true, fupDientMissbrauchsvermeidung := some true
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := some true
+        antragVerlaengerungHoehereGewalt := true, hoehereGewaltBegruendet := some true } = .nein ∧
+    -- Ungeklärte FUP-Grenzüberschreitung → ehrlich .offen
+    fairUseAufschlagZulaessigArt5
+      { fupImVertragVereinbart := true, fupDientMissbrauchsvermeidung := some true
+        umfangEntsprichtInlandstarif := some true, fupGrenzeUeberschritten := none
+        antragVerlaengerungHoehereGewalt := false, hoehereGewaltBegruendet := none } = .offen ∧
     -- Tragfähigkeits-Fristen (Art. 6 Abs. 4: 1 Monat vs. 3 Monate; Art. 6 Abs. 2: beidseitig 12 vs. 13 Monate)
     let antragBasis : TragfaehigkeitsAntragArt6 :=
       { gesamtkostenEuro := 1500000, gesamteinnahmenEuro := 1000000

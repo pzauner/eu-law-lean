@@ -40,23 +40,39 @@ Modelliert (vollständig in exakter Ganzzahl-Arithmetik ohne Fließkommazahlen):
     jährliche Überprüfung ab `2023`, Geltung jeweils ab dem `15. Mai`.
 
 Lesarten:
+* `LesartArt9Abs3Taktung`: **Rechtsnatur der 30-Sekunden-Regel in Art. 9 Abs. 3 i. V. m. ErwG 43.**
+  Der Wortlaut des Art. 9 Abs. 3 regelt nur, wie das durchschnittliche Vorleistungsentgelt
+  „ermittelt“ wird (Nenneranpassung auf höchstens `30` Sekunden); eine eigenständige Pflicht zur
+  sekundengenauen Abrechnung nennt nur ErwG 43.
+  - `.reineBerechnungsregel`: Eine Mindestabrechnungsdauer `> 30` s begründet kein eigenständiges
+    Verbot, solange das Durchschnittsentgelt (bei auf höchstens `30` s begrenzter Nenneranpassung)
+    unter der Obergrenze liegt.
+  - `.eigenstaendigesVerbotNachErwG43`: Eine Mindestabrechnungsdauer `> 30` s verstößt bereits für
+    sich gegen die Taktungsvorgabe nach ErwG 43 i. V. m. Art. 9 Abs. 3.
 * `LesartArt10SmsNenner`: **Verbindliche Sprachfassungsabweichung (DE vs. EN/FR) in Art. 10 Abs. 3!**
   Die **deutsche** Fassung ermittelt das durchschnittliche SMS-Vorleistungsentgelt durch Teilung der
   Einnahmen für „abgehende und ankommende“ SMS durch die Gesamtzahl der „abgehenden und ankommenden“
   SMS, obwohl nach Art. 10 Abs. 1 und Abs. 4 nur *abgehende* SMS bepreist werden dürfen. Die
   **englische** (`origination and transmission` / `originated and transmitted`) und **französische**
   Fassung (`départ et transmission` / `émis et transmis`) erfassen im Nenner dagegen ausschließlich
-  abgehende (übermittelte) SMS. Unter der wörtlichen deutschen Lesart ließe sich das
-  durchschnittliche Entgelt durch Hinzurechnung unentgeltlicher eingehender SMS im Nenner künstlich
-  halbieren (bewiesen in `art10_sprachfassungsabweichung_sms_nenner`).
-* `LesartArt11DatenEinheit`: **Einheitenbruch zwischen Art. 11 Abs. 1 (`Gigabyte`) und Art. 11
-  Abs. 3 (`Megabyte`, einheitlich in DE, EN und FR!)** sowie fehlende gesetzliche Festlegung auf
-  dezimal (`1 GB = 1 000 000 KB`) vs. binär (`1 GiB = 1 048 576 KB`):
-  - `.dezimalGigabyte`: teleologische Umrechnung mit `1 GB = 1 000 000 KB`;
-  - `.binaerGibibyte`: teleologische Umrechnung mit `1 GiB = 1 048 576 KB`;
-  - `.wortlautMegabyteDivisor`: wörtliche Anwendung des Art. 11 Abs. 3 (Teilung durch die
-    Gesamtzahl der *Megabyte* gegen die Schutzobergrenze pro *Gigabyte* — ein historisches Relikt
-    aus Art. 12 Abs. 3 VO (EU) Nr. 531/2012 vor der Umstellung auf Gigabyte durch VO (EU) 2017/920).
+  abgehende (übermittelte) SMS. Unter der wörtlichen deutschen Lesart verwässert die Hinzurechnung
+  unentgeltlicher ankommender SMS das berechnete Durchschnittsentgelt um den Faktor
+  `(abgehend + ankommend) / abgehend` (z. B. Faktor `2` bei `1:1`, Faktor `10` bei `1 000`
+  abgehenden und `9 000` ankommenden SMS; bewiesen in `art10_sprachfassungsabweichung_sms_nenner`).
+* `LesartArt11DatenEinheit`: **Dezimal- vs. Binärverständnis von `1 Gigabyte` in Art. 11 Abs. 1
+  (`10⁹` vs. `2³⁰` Bytes, Spreizung `≈ 7,37 %`)**:
+  Die Angabe „Megabyte“ in Art. 11 Abs. 3 ist ein historisches Redaktionsrelikt aus Art. 12 Abs. 3
+  VO (EU) Nr. 531/2012 nach der Umstellung des Art. 11 Abs. 1 auf Gigabyte durch VO (EU) 2017/920
+  und lässt sich durch Umrechnung auflösen; unionsrechtlich offen bleibt jedoch, ob `1 Gigabyte`
+  dezimal oder binär zu verstehen ist (Byte-genaue Rechnung ohne Annahme zur KB-Konvention):
+  - `.dezimalGigabyte`: `1 GB = 10⁹ Bytes = 1 000 000 000 Bytes` (SI-Präfix-Konvention);
+  - `.binaerGibibyte`: `1 GiB = 2³⁰ Bytes = 1 073 741 824 Bytes`.
+* `LesartArt11Abs3Aggregation`: **Rechtsnatur der kilobytegenauen Aggregation in Art. 11 Abs. 3:**
+  - `.reineBerechnungsregel`: Art. 11 Abs. 3 regelt nur die Ermittlung des Durchschnitts anhand der
+    tatsächlich übertragenen Datenmenge; ein sehr niedriges Entgelt (z. B. `1 Cent` für `1 GB`)
+    bleibt auch ohne kilobytegenaue Abrechnung zulässig.
+  - `.eigenstaendigesVerbot`: Fehlende kilobytegenaue Abrechnung/Aggregation verstößt bereits für
+    sich gegen Art. 11 Abs. 3 (`.nein`).
 
 Nicht modelliert:
 * Tatsächliche EZB-Wechselkursreihen nach Art. 1 Abs. 4 für Nicht-Euro-Währungen (nur die
@@ -75,7 +91,7 @@ open EuLawLean
 
 /-! ## Wörtliche Zitate (Art. 1 Abs. 3–4, Art. 3 Abs. 4, Art. 9–12) -/
 
-def art1_3_4 : Zitat := zitat "32022R0612" "Art. 1 Abs. 3–4"
+def art1_4 : Zitat := zitat "32022R0612" "Art. 1 Abs. 4"
   "Soweit Höchstentgelte nach den Artikeln 8 bis 11 in anderen Währungen als dem Euro angegeben werden, sind die Beträge in diesen Währungen anhand der durchschnittlichen, am 15. Januar, 15. Februar und 15. März des betreffenden Kalenderjahres von der Europäischen Zentralbank im Amtsblatt der Europäischen Union veröffentlichten Referenzwechselkurse festzulegen. Für die Höchstentgelte werden die Obergrenzen, die nicht in Euro, sondern in einer anderen Währung angegeben werden, ab 2023 jährlich überprüft. Die jährlich überprüften Obergrenzen in diesen Währungen gelten ab dem 15. Mai."
 
 def art3_4_optout : Zitat := zitat "32022R0612" "Art. 3 Abs. 4"
@@ -114,10 +130,7 @@ def erwg43_taktung : Zitat := zitat "32022R0612" "ErwG 43"
 def erwg44_notruf : Zitat := zitat "32022R0612" "ErwG 44"
   "Damit Roamingkunden ununterbrochen und effektiv kostenlosen Zugang zu Notdiensten haben, sollten besuchte Netze den Roaminganbietern für keinerlei Notrufe Vorleistungsentgelte in Rechnung stellen."
 
-/-! ## 1. Stichtage der Geltungsdauer und Vorleistungsstaffeln (Art. 9–11, Art. 24) -/
-
-/-- Inkrafttreten der VO (EU) 2022/612: `1. Juli 2022` (Art. 24 UAbs. 1). -/
-def stichtagInkrafttreten : DatumZahl := 20220701
+/-! ## 1. Stichtage der Vorleistungsstaffeln (Art. 9–11, Art. 24; Grundstichtage aus `RlahUndDienstqualitaet`) -/
 
 /-- Erste Daten-Staffelsenkung (`2,00` → `1,80 EUR/GB`): `1. Januar 2023` (Art. 11 Abs. 1). -/
 def stichtagDatenStaffel2023 : DatumZahl := 20230101
@@ -136,14 +149,6 @@ def stichtagDatenStaffel2026 : DatumZahl := 20260101
     (Art. 11 Abs. 1; vgl. DE „am 1. Januar 2027“ vs. EN „by 1 January 2027“ / FR „au plus tard le
     1er janvier 2027“). -/
 def stichtagDatenStaffel2027 : DatumZahl := 20270101
-
-/-- Letzter Geltungstag der VO (EU) 2022/612: `30. Juni 2032` (Art. 24 UAbs. 3). -/
-def stichtagAuslaufen : DatumZahl := 20320630
-
-/-- Prüft, ob ein Kalenderdatum (`YYYYMMDD`) innerhalb der zehnjährigen Geltungsdauer der
-    VO (EU) 2022/612 liegt (`20220701 ≤ datum ≤ 20320630`). -/
-def verordnungInKraft (datum : DatumZahl) : Bool :=
-  stichtagInkrafttreten ≤ datum && datum ≤ stichtagAuslaufen
 
 /-! ## 2. Sprach-Vorleistungsobergrenzen und 30-Sekunden-Taktung (Art. 9) -/
 
@@ -169,38 +174,59 @@ def maxMindestabrechnungVorleistungSekundenArt9 : Nat := 30
 def sprachVorleistungsMindestdauerZulaessigArt9Abs3 (mindestdauerSekunden : Nat) : Bool :=
   mindestdauerSekunden ≤ maxMindestabrechnungVorleistungSekundenArt9
 
-/-- Art. 9 Abs. 3: Berechnet die für einen einzelnen Sprachanruf nach Art. 9 Abs. 3 anrechenbaren
-    Sekunden (bei `0` Sekunden keine Berechnung; bei `> 0` Sekunden gilt `max tatsaechlicheSekunden
-    mindestdauerSekunden`, sofern `mindestdauerSekunden ≤ 30`). -/
+/-- Art. 9 Abs. 3: Lesart zur Rechtsnatur der 30-Sekunden-Regel (reine Berechnungsregel im
+    Normtext des Art. 9 Abs. 3 vs. eigenständiges Taktungsverbot nach ErwG 43). -/
+inductive LesartArt9Abs3Taktung where
+  /-- Reine Berechnungsregel (Wortlaut Art. 9 Abs. 3): Maßgeblich ist allein, ob das Entgelt bei
+      einer auf höchstens `30` s begrenzten Nenneranpassung die Obergrenze des Art. 9 Abs. 1
+      einhält; eine höhere Mindestabrechnungsdauer bildet kein eigenständiges Verbot. -/
+  | reineBerechnungsregel
+  /-- Eigenständiges Verbot nach ErwG 43: Eine anfängliche Mindestabrechnungsdauer `> 30` s
+      verstößt bereits für sich gegen die Pflicht zur sekundengenauen Abrechnung. -/
+  | eigenstaendigesVerbotNachErwG43
+deriving DecidableEq, Repr
+
+/-- Art. 9 Abs. 3: Berechnet die für einen einzelnen Sprachanruf nach Art. 9 Abs. 3 im Nenner
+    anrechenbaren Sekunden mit einer auf **höchstens `30` Sekunden** begrenzten
+    Mindestabrechnungs-Anpassung (`min angewandteMindestdauerSekunden 30`).
+    * Bei `0` tatsächlichen Sekunden keine Anrechnung (`0`).
+    * Bei einem `60`-Sekunden-Anruf spielt eine `31`-Sekunden-Mindestdauer keine Rolle (`60`). -/
 def abgerechneteSekundenEinzelanrufArt9
-    (tatsaechlicheSekunden mindestdauerSekunden : Nat) : Nat :=
+    (tatsaechlicheSekunden angewandteMindestdauerSekunden : Nat) : Nat :=
   if tatsaechlicheSekunden == 0 then
     0
   else
-    max tatsaechlicheSekunden mindestdauerSekunden
+    let zulaessigeAnpassung := min angewandteMindestdauerSekunden maxMindestabrechnungVorleistungSekundenArt9
+    max tatsaechlicheSekunden zulaessigeAnpassung
 
-/-- Art. 9 Abs. 1–3 i. V. m. Art. 3 Abs. 4: Prüft ohne Rundungsfehler (Kreuzmultiplikation
-    `entgeltGesamtMilliEur * 60 ≤ obergrenzeMilliEurProMin * abgerechneteSekundenGesamt`), ob ein
+/-- Art. 9 Abs. 1–3 i. V. m. Art. 3 Abs. 4 und ErwG 43: Prüft ohne Rundungsfehler
+    (`entgeltGesamtMilliEur * 60 ≤ obergrenze * sekundenMitMax30sAnpassungGesamt`), ob ein
     Vorleistungsentgelt für Sprachanrufe die Schutzobergrenze einhält.
-    * Bei ausdrücklicher beidseitiger Abbedingung nach Art. 3 Abs. 4 greift die Obergrenze nicht (`.ja`).
-    * Bei unzulässiger Mindestabrechnungsdauer (`> 30` Sekunden) liegt ein Verstoß gegen Art. 9 Abs. 3
-      vor (`.nein`).
-    * Bei `abgerechneteSekundenGesamt = 0` ist nur ein Entgelt von `0` zulässig. -/
+    * `sekundenMitMax30sAnpassungGesamt` sind die sekundengenau aggregierten Sekunden unter
+      Berücksichtigung einer Anpassung von **höchstens `30` Sekunden** pro Anruf (Art. 9 Abs. 3).
+    * Bei `angewandteMindestdauerSekunden > 30` hängt das Ergebnis von `lesart` ab:
+      - `.reineBerechnungsregel`: zulässig, sofern das Durchschnittsentgelt (bei max. 30 s
+        Anpassung) die Schutzobergrenze einhält;
+      - `.eigenstaendigesVerbotNachErwG43`: Verstoß (`.nein`). -/
 def sprachVorleistungsentgeltKonformArt9
+    (lesart : LesartArt9Abs3Taktung)
     (datum : DatumZahl)
     (entgeltGesamtMilliEur : Nat)
-    (abgerechneteSekundenGesamt : Nat)
-    (mindestdauerSekunden : Nat)
+    (sekundenMitMax30sAnpassungGesamt : Nat)
+    (angewandteMindestdauerSekunden : Nat)
     (beideParteienAbgewichenArt3Abs4 : Bool) : Ergebnis :=
   match sprachVorleistungsobergrenzeMilliEurArt9 datum with
   | none => .offen
   | some obergrenze =>
     if beideParteienAbgewichenArt3Abs4 then
       .ja
-    else if !sprachVorleistungsMindestdauerZulaessigArt9Abs3 mindestdauerSekunden then
-      .nein
     else
-      vonBool (entgeltGesamtMilliEur * 60 ≤ obergrenze * abgerechneteSekundenGesamt)
+      let capKonform := entgeltGesamtMilliEur * 60 ≤ obergrenze * sekundenMitMax30sAnpassungGesamt
+      match lesart with
+      | .reineBerechnungsregel => vonBool capKonform
+      | .eigenstaendigesVerbotNachErwG43 =>
+        vonBool (sprachVorleistungsMindestdauerZulaessigArt9Abs3 angewandteMindestdauerSekunden &&
+                 capKonform)
 
 /-! ## 3. SMS-Vorleistungsobergrenzen und DE/EN/FR-Nenner-Lesart (Art. 10) -/
 
@@ -280,45 +306,57 @@ def datenVorleistungsobergrenzeCentProGbArt11 (datum : DatumZahl) : Option Nat :
   else
     some 100
 
-/-- Lesart zum Einheitenbruch in Art. 11 Abs. 1 (`Gigabyte`) vs. Art. 11 Abs. 3 (`Megabyte`,
-    kilobytegenau aggregiert) sowie zur fehlenden gesetzlichen Definition von `1 GB` (`1000²` vs.
-    `1024²` Kilobyte). -/
+/-- Lesart zum fehlenden gesetzlichen Präfixverständnis für `1 Gigabyte` in Art. 11 Abs. 1
+    (`10⁹` Bytes dezimal vs. `2³⁰` Bytes binär, Spreizung `≈ 7,37 %`).
+    Hinweis: Die Angabe „Megabyte“ in Art. 11 Abs. 3 ist ein historisches Redaktionsrelikt aus
+    Art. 12 Abs. 3 VO (EU) Nr. 531/2012 nach der Umstellung des Art. 11 Abs. 1 auf Gigabyte durch
+    VO (EU) 2017/920 und lässt sich durch Einheitenumrechnung auflösen. -/
 inductive LesartArt11DatenEinheit where
-  /-- Teleologische Auslegung mit dezimalem Gigabyte (`1 GB = 1 000 000 KB`). -/
+  /-- Dezimales Gigabyte (SI-Präfix): `1 GB = 10⁹ Bytes = 1 000 000 000 Bytes`. -/
   | dezimalGigabyte
-  /-- Teleologische Auslegung mit binärem Gibibyte (`1 GiB = 1 048 576 KB`). -/
+  /-- Binäres Gibibyte: `1 GiB = 2³⁰ Bytes = 1 073 741 824 Bytes`. -/
   | binaerGibibyte
-  /-- Wörtlicher Divisor des Art. 11 Abs. 3 („Gesamtzahl der Megabyte“, `1 MB = 1 000 KB`),
-      unmittelbar verglichen mit dem numerischen Betrag pro Gigabyte aus Art. 11 Abs. 1 (zeigt die
-      Faktor-1000-Verzerrung des unveränderten Art. 11 Abs. 3-Wortlauts). -/
-  | wortlautMegabyteDivisor
 deriving DecidableEq, Repr
 
-/-- Kilobyte pro Bezugseinheit je nach `LesartArt11DatenEinheit`. -/
-def kilobyteProBezugseinheit : LesartArt11DatenEinheit → Nat
-  | .dezimalGigabyte => 1000000
-  | .binaerGibibyte => 1048576
-  | .wortlautMegabyteDivisor => 1000
+/-- Bytes pro Bezugseinheit (`1 GB` dezimal vs. `1 GiB` binär) für eine konventionsunabhängige
+    Byte-genaue Prüfung (Spreizung `1 073 741 824 / 1 000 000 000 ≈ 7,37 %`). -/
+def bytesProGigabyte : LesartArt11DatenEinheit → Nat
+  | .dezimalGigabyte => 1000000000
+  | .binaerGibibyte => 1073741824
 
-/-- Art. 11 Abs. 1–3 i. V. m. Art. 3 Abs. 4: Prüft ohne Rundungsverlust auf kilobytegenau
-    aggregierter Grundlage (`entgeltGesamtCent * kbProEinheit ≤ obergrenzeCent * datenKilobyte`),
+/-- Lesart zur Rechtsnatur der kilobytegenauen Aggregation in Art. 11 Abs. 3. -/
+inductive LesartArt11Abs3Aggregation where
+  /-- Reine Berechnungsregel (Wortlaut Art. 11 Abs. 3): Maßgeblich ist allein, ob das
+      Gesamtentgelt bezogen auf die tatsächlich übertragene Datenmenge die Obergrenze des
+      Art. 11 Abs. 1 einhält. -/
+  | reineBerechnungsregel
+  /-- Eigenständige Abrechnungspflicht: Fehlende kilobytegenaue Abrechnung/Aggregation verstößt
+      bereits für sich gegen Art. 11 Abs. 3 (`.nein`). -/
+  | eigenstaendigesVerbot
+deriving DecidableEq, Repr
+
+/-- Art. 11 Abs. 1–3 i. V. m. Art. 3 Abs. 4: Prüft ohne Rundungsverlust auf Byte-genauer Grundlage
+    (`entgeltGesamtCent * bytesProGigabyte lesartEinheit ≤ obergrenze * datenBytesTatsaechlich`),
     ob ein Daten-Vorleistungsentgelt die Schutzobergrenze einhält. -/
 def datenVorleistungsentgeltKonformArt11
-    (lesart : LesartArt11DatenEinheit)
+    (lesartEinheit : LesartArt11DatenEinheit)
+    (lesartAggregation : LesartArt11Abs3Aggregation)
     (datum : DatumZahl)
     (entgeltGesamtCent : Nat)
-    (datenKilobyte : Nat)
-    (kilobytegenauAggregiert : Bool)
+    (datenBytesTatsaechlich : Nat)
+    (kilobytegenauAbgerechnet : Bool)
     (beideParteienAbgewichenArt3Abs4 : Bool) : Ergebnis :=
   match datenVorleistungsobergrenzeCentProGbArt11 datum with
   | none => .offen
   | some obergrenze =>
     if beideParteienAbgewichenArt3Abs4 then
       .ja
-    else if !kilobytegenauAggregiert then
-      .nein
     else
-      vonBool (entgeltGesamtCent * kilobyteProBezugseinheit lesart ≤ obergrenze * datenKilobyte)
+      let capKonform :=
+        entgeltGesamtCent * bytesProGigabyte lesartEinheit ≤ obergrenze * datenBytesTatsaechlich
+      match lesartAggregation with
+      | .reineBerechnungsregel => vonBool capKonform
+      | .eigenstaendigesVerbot => vonBool (kilobytegenauAbgerechnet && capKonform)
 
 /-! ## 5. Notruf-Vorleistungsentgeltfreiheit (Art. 12) und Währungsumrechnung (Art. 1 Abs. 4) -/
 
@@ -440,10 +478,10 @@ theorem grenze_20320630_20320701 :
     und 11 (exakt auf der Grenze `.ja`, 1 Einheit darüber `.nein`). -/
 theorem vorleistungsbetraege_beidseitige_grenzsaetze :
     -- Art. 9 Sprache: 22/23 (2022–2024) und 19/20 (2025–2032) für je 60 Sekunden (1 Minute)
-    sprachVorleistungsentgeltKonformArt9 20241231 22 60 30 false = .ja ∧
-    sprachVorleistungsentgeltKonformArt9 20241231 23 60 30 false = .nein ∧
-    sprachVorleistungsentgeltKonformArt9 20250101 19 60 30 false = .ja ∧
-    sprachVorleistungsentgeltKonformArt9 20250101 20 60 30 false = .nein ∧
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20241231 22 60 30 false = .ja ∧
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20241231 23 60 30 false = .nein ∧
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 19 60 30 false = .ja ∧
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 20 60 30 false = .nein ∧
     -- Art. 10 SMS (EN/FR-Lesart): 4/5 (2022–2024) und 3/4 (2025–2032) für 1 abgehende SMS
     smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20241231 4 1 0 0 false = .ja ∧
     smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20241231 5 1 0 0 false = .nein ∧
@@ -451,67 +489,84 @@ theorem vorleistungsbetraege_beidseitige_grenzsaetze :
     smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20250101 4 1 0 0 false = .nein ∧
     -- Art. 10 Abs. 4: gesondertes Zustellungsentgelt für ankommende SMS (1 Milli-EUR) stets verboten
     smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20250101 0 1 1 1 false = .nein ∧
-    -- Art. 11 Daten (dezimal 1 GB = 1 000 000 KB): alle 6 Staffeln beidseitig!
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20220701 200 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20220701 201 1000000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20230101 180 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20230101 181 1000000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20240101 155 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20240101 156 1000000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20250101 130 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20250101 131 1000000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20260101 110 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20260101 111 1000000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 100 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 101 1000000 true false = .nein ∧
+    -- Art. 11 Daten (dezimal 1 GB = 10⁹ Bytes): alle 6 Staffeln beidseitig!
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20220701 200 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20220701 201 1000000000 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20230101 180 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20230101 181 1000000000 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20240101 155 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20240101 156 1000000000 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20250101 130 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20250101 131 1000000000 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20260101 110 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20260101 111 1000000000 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20270101 100 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20270101 101 1000000000 true false = .nein ∧
     -- Art. 3 Abs. 4: einvernehmliche Abbedingung lässt abweichendes Entgelt zu
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 250 1000000 true true = .ja := by
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20270101 250 1000000000 true true = .ja := by
   decide
 
-/-- Beidseitiger Grenzsatz für die **30-Sekunden-Taktung** nach Art. 9 Abs. 3:
-    `30` Sekunden Mindestabrechnung zulässig, `31` Sekunden unzulässig; Einzelanruf-Anrechnung bei
-    `0`, `1`, `29`, `30` und `31` Sekunden sowie Ablehnung eines 31-Sekunden-Takts trotz niedrigem
-    Minutenpreis. -/
+/-- Beidseitiger Grenzsatz und Lesartentrennung für die **30-Sekunden-Regel** nach Art. 9 Abs. 3
+    i. V. m. ErwG 43:
+    * Die Nenneranpassung ist auf höchstens `30` s begrenzt (`abgerechneteSekundenEinzelanrufArt9 10 31 = 30`,
+      während ein `60`-s-Anruf stets `60` s zählt).
+    * Bei `31` s Mindestdauer und einem `60`-s-Anruf exakt am Deckel (`19` Milli-EUR) oder bei
+      `1` Milli-EUR für `100` Minuten (`6 000` s): unter `.reineBerechnungsregel` konform (`.ja`),
+      unter `.eigenstaendigesVerbotNachErwG43` Verstoß (`.nein`).
+    * Bei `60` Kurzanrufen à `10` s (`60 × 30 = 1 800` s nach max. 30-s-Anpassung → Deckel `570`
+      Milli-EUR) verstößt ein Entgelt von `580` Milli-EUR (das nur bei 31-s-Anrechnung `≤ 589`
+      wäre) auch unter `.reineBerechnungsregel` gegen Art. 9 Abs. 1 & 3 (`.nein`). -/
 theorem art9_taktung_30_sekunden_grenzfall :
     sprachVorleistungsMindestdauerZulaessigArt9Abs3 30 = true ∧
     sprachVorleistungsMindestdauerZulaessigArt9Abs3 31 = false ∧
     abgerechneteSekundenEinzelanrufArt9 0 30 = 0 ∧
     abgerechneteSekundenEinzelanrufArt9 1 30 = 30 ∧
+    abgerechneteSekundenEinzelanrufArt9 10 31 = 30 ∧
     abgerechneteSekundenEinzelanrufArt9 29 30 = 30 ∧
     abgerechneteSekundenEinzelanrufArt9 30 30 = 30 ∧
     abgerechneteSekundenEinzelanrufArt9 31 30 = 31 ∧
-    sprachVorleistungsentgeltKonformArt9 20250101 19 60 30 false = .ja ∧
-    sprachVorleistungsentgeltKonformArt9 20250101 19 60 31 false = .nein := by
+    abgerechneteSekundenEinzelanrufArt9 60 31 = 60 ∧
+    -- 60-s-Anruf am Deckel (19 Milli-EUR) mit 31-s-Mindestdauer: Lesartentrennung!
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 19 60 31 false = .ja ∧
+    sprachVorleistungsentgeltKonformArt9 .eigenstaendigesVerbotNachErwG43 20250101 19 60 31 false = .nein ∧
+    -- 1 Milli-EUR für 100 Minuten (6000 s) mit 31-s-Mindestdauer: Lesartentrennung!
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 1 6000 31 false = .ja ∧
+    sprachVorleistungsentgeltKonformArt9 .eigenstaendigesVerbotNachErwG43 20250101 1 6000 31 false = .nein ∧
+    -- 60 Kurzanrufe à 10 s → max. 30-s-Anpassung = 1800 s (Deckel 570 Milli-EUR): 570 = .ja, 580 = .nein!
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 570 (60 * abgerechneteSekundenEinzelanrufArt9 10 31) 31 false = .ja ∧
+    sprachVorleistungsentgeltKonformArt9 .reineBerechnungsregel 20250101 580 (60 * abgerechneteSekundenEinzelanrufArt9 10 31) 31 false = .nein := by
   decide
 
 /-- **Sprachfassungsabweichung Art. 10 Abs. 3 (DE vs. EN/FR):**
-    Bei `1000` abgehenden und `1000` ankommenden SMS und `6,00 EUR` (`6000` Milli-EUR)
-    Gesamteinnahmen im Jahr 2025 (Obergrenze `0,003 EUR/SMS`):
-    * Unter **EN/FR** (`origination and transmission` / `départ et transmission`):
-      `6000 / 1000 = 6 > 3` → **Verstoß (`.nein`)**;
-    * Unter dem **deutschen Wortlaut** („abgehenden und ankommenden“):
-      `6000 / 2000 = 3 ≤ 3` → scheinbar **konform (`.ja`)**, Verdoppelung des effektiven Preises
-      pro abgehender SMS! -/
+    Unter dem deutschen Wortlaut („abgehenden und ankommenden“) verwässern unentgeltliche
+    ankommende SMS den Nenner um den Faktor `(abgehend + ankommend) / abgehend`:
+    * Bei `1 000` abgehenden und `1 000` ankommenden SMS (Faktor `2`) und `6 000` Milli-EUR im Jahr
+      2025 (Deckel `3` Milli-EUR/SMS): **EN/FR** → `.nein`, **DE** → `.ja`;
+    * Bei `1 000` abgehenden und `9 000` ankommenden SMS (Faktor `10`) und `30 000` Milli-EUR
+      (= das Zehnfache des Deckels je abgehender SMS!): **EN/FR** → `.nein`, **DE** → `.ja`! -/
 theorem art10_sprachfassungsabweichung_sms_nenner :
     smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20250101 6000 1000 1000 0 false = .nein ∧
-    smsVorleistungsentgeltKonformArt10 .deAbgehendUndAnkommend 20250101 6000 1000 1000 0 false = .ja := by
+    smsVorleistungsentgeltKonformArt10 .deAbgehendUndAnkommend 20250101 6000 1000 1000 0 false = .ja ∧
+    smsVorleistungsentgeltKonformArt10 .enFrAbgehendUndUebermittelt 20250101 30000 1000 9000 0 false = .nein ∧
+    smsVorleistungsentgeltKonformArt10 .deAbgehendUndAnkommend 20250101 30000 1000 9000 0 false = .ja := by
   decide
 
-/-- **Einheitenbruch Art. 11 Abs. 1 (`Gigabyte`) vs. Art. 11 Abs. 3 (`Megabyte`) sowie Dezimal-
-    vs. Binär-Grenze:**
-    * Bei `1 024 000 KB` und `102 Cent` (`1,02 EUR`) im Jahr 2027 (Obergrenze `1,00 EUR/GB`):
-      unter `.dezimalGigabyte` (`1,024 GB`) konform (`.ja`), unter `.binaerGibibyte`
-      (`1 024 000 / 1 048 576 < 1 GiB`) bereits über der Obergrenze (`.nein`)!
-    * Unter dem unveränderten Wortlaut des Art. 11 Abs. 3 (`.wortlautMegabyteDivisor`, Teilung
-      durch Megabyte gegen den GB-Deckel) wäre selbst `100 000 Cent` (= `1 000 EUR` für `1 GB`!)
-      rechnerisch zulässig (`.ja`), während `.dezimalGigabyte` es klar verwirft (`.nein`). -/
+/-- **Art. 11 Abs. 1 & 3: Byte-genaue Dezimal- vs. Binär-Spreizung (`10⁹` vs. `2³⁰` Bytes, `≈ 7,37 %`)
+    sowie Lesartentrennung zur kilobytegenauen Aggregation:**
+    * Bei `1 GiB = 1 073 741 824` Bytes und `107 Cent` (`1,07 EUR`) im Jahr 2027 (Deckel `100` Cent/GB):
+      unter `.dezimalGigabyte` (`1,0737 GB`) konform (`.ja`), unter `.binaerGibibyte` (`1,0000 GiB`)
+      Verstoß (`.nein`)!
+    * Bei `1 GB = 1 000 000 000` Bytes unter `.binaerGibibyte`: `93` Cent noch `.ja`, `94` Cent `.nein`.
+    * Bei `1 Cent` für `1 GB` ohne kilobytegenaue Abrechnung (`kilobytegenauAbgerechnet = false`):
+      unter `.reineBerechnungsregel` konform (`.ja`), unter `.eigenstaendigesVerbot` Verstoß (`.nein`). -/
 theorem art11_einheitenbruch_gb_mb_und_dezimal_binaer :
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 102 1024000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .binaerGibibyte 20270101 102 1024000 true false = .nein ∧
-    datenVorleistungsentgeltKonformArt11 .wortlautMegabyteDivisor 20270101 100000 1000000 true false = .ja ∧
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 100000 1000000 true false = .nein ∧
-    -- Nicht-kilobytegenaue Aggregation (z. B. Megabyte-Taktung) verstößt gegen Art. 11 Abs. 3
-    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte 20270101 100 1000000 false false = .nein := by
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20270101 107 1073741824 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .binaerGibibyte .reineBerechnungsregel 20270101 107 1073741824 true false = .nein ∧
+    datenVorleistungsentgeltKonformArt11 .binaerGibibyte .reineBerechnungsregel 20270101 93 1000000000 true false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .binaerGibibyte .reineBerechnungsregel 20270101 94 1000000000 true false = .nein ∧
+    -- 1 Cent für 1 GB ohne kilobytegenaue Abrechnung: Lesartentrennung!
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .reineBerechnungsregel 20270101 1 1000000000 false false = .ja ∧
+    datenVorleistungsentgeltKonformArt11 .dezimalGigabyte .eigenstaendigesVerbot 20270101 1 1000000000 false false = .nein := by
   decide
 
 /-- Art. 12 und Art. 1 Abs. 4: Absolutes Entgeltverbot für Notrufe und Anruferstandort auf der
