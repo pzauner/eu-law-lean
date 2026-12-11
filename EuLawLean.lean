@@ -127,3 +127,6 @@ import EuLawLean.MiCA.CaspMarktmissbrauchUndDora
 import EuLawLean.Maschinen.GeltungUndHochrisiko
 import EuLawLean.Maschinen.AkteureUndKonformitaet
 import EuLawLean.Maschinen.MarktueberwachungUndSanktionen
+import EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken
+import EuLawLean.Geschaeftsgeheimnisse.VerfahrenUndAbhilfen
+import EuLawLean.Geschaeftsgeheimnisse.DatenrechtBruecken
