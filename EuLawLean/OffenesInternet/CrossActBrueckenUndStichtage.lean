@@ -138,19 +138,31 @@ def stichtagNationaleAltregelnEnde : DatumZahl := 20161231
 def netzneutralitaetInKraftArt10Abs2 (datum : DatumZahl) : Bool :=
   datum ≥ stichtagAllgemeineGeltung
 
-/-- Art. 10 Abs. 3: Ist eine vor dem `29. 11. 2015` geltende nationale Maßnahme oder
-    Selbstregulierung, die Art. 3 Abs. 2–3 nicht entspricht, am `datum` innerhalb der Geltungsdauer
-    der Übergangsvorschrift (`20151129 ≤ datum ≤ 20161231`, bei fristgerechter Mitteilung bis
-    `30. 4. 2016`) noch übergangsweise aufrechterhaltbar?
-    Vor dem Inkrafttreten der Verordnung (`datum < 20151129`, z. B. `28. 11. 2015`) greift Art. 10
-    Abs. 3 noch nicht (`false`). -/
+/-- Art. 10 Abs. 3 Satz 1 (Stichtag der Altmaßnahme vs. Inkrafttreten nach Art. 10 Abs. 1):
+    Galt eine nationale Maßnahme bzw. ein Selbstregulierungssystem bereits **vor dem 29. November 2015**
+    (dem Tag des Inkrafttretens der Verordnung)? -/
+def istNationaleAltmassnahmeVorInkrafttretenArt10Abs3
+    (geltungsbeginnMassnahmeDatum : DatumZahl) : Bool :=
+  geltungsbeginnMassnahmeDatum < stichtagInkrafttreten
+
+/-- Art. 10 Abs. 3 i. V. m. Art. 10 Abs. 2: Greift die Bestandsschutz-Ausnahme **von Art. 3 Abs. 2–3**
+    am Kalenderdatum `datum` für eine vor dem `29. 11. 2015` geltende und bis `30. 4. 2016`
+    mitgeteilte nationale Maßnahme?
+    * Inkrafttreten und Altmaßnahmen-Stichtag (`29. 11. 2015` = `stichtagInkrafttreten`) sind streng
+      vom **Anwendungsbeginn des Art. 3** (`30. 4. 2016` = `stichtagAllgemeineGeltung`, Art. 10 Abs. 2)
+      zu trennen!
+    * Vor dem `30. 4. 2016` (auch am `29. 11. 2015` und `29. 4. 2016`) ist Art. 3 noch gar nicht
+      anwendbar (`netzneutralitaetInKraftArt10Abs2 datum = false`), sodass die Übergangsausnahme
+      von Art. 3 noch nicht greift (`false`).
+    * Die Bestandsschutz-Ausnahme von Art. 3 greift exakt im Zeitraum
+      `20160430 ≤ datum ≤ 20161231` (`30. April 2016` bis `31. Dezember 2016`). -/
 def nationaleUebergangsmassnahmeZulaessigArt10Abs3
     (datum : DatumZahl)
     (vor29Nov2015Geltend : Bool)
     (bis30April2016Mitgeteilt : Bool) : Bool :=
   vor29Nov2015Geltend &&
   bis30April2016Mitgeteilt &&
-  stichtagInkrafttreten ≤ datum &&
+  netzneutralitaetInKraftArt10Abs2 datum &&
   datum ≤ stichtagNationaleAltregelnEnde
 
 /-- Art. 5a Abs. 1 i. V. m. Art. 10 Abs. 5 (i. d. F. GIA Art. 17): Gilt Art. 5a am `datum`?
@@ -343,7 +355,13 @@ deriving DecidableEq, Repr
       im Zeitpunkt des Verstoßes (z. B. ein Art.-5a-Verstoß vom `30. 6. 2032` bleibt bei Klageerhebung
       am `1. 7. 2032` nach Art. 2 Abs. 1 Satz 3 als beendeter Verstoß erfasst!).
     * **`kollektivinteressenVerbraucherBetroffenOderBedroht`** prüft die Voraussetzung des Art. 2
-      Abs. 1 RL (EU) 2020/1828 (Beeinträchtigung oder Gefährdung kollektiver Verbraucherinteressen). -/
+      Abs. 1 RL (EU) 2020/1828 (Beeinträchtigung oder Gefährdung kollektiver Verbraucherinteressen).
+    * **`lesartVakuum`** (`Option LesartArt5aAbs8Vakuum2025 := none`): Für den Auslegungsstreit
+      im 2025er Vakuum ohne DVO (Art. 5a Abs. 8, `1. 1. 2025`–`18. 12. 2025`) wird bei `none`
+      (Standard) keine Lesart stillschweigend erzwungen — fallen beide Lesarten auseinander (z. B.
+      `25/25` Cent am `1. 8. 2025`), bleibt der materielle Verstoß und damit bei betroffenem
+      Kollektivinteresse auch die Statthaftigkeit ehrlich `.offen`; bei expliziter Wahl
+      (`some lesart`) wird die gewählte Lesart zugrunde gelegt! -/
 def offenesInternetVerbandsklageUnterlassungStatthaft
     (klageDatum : DatumZahl)
     (verstossDatum : DatumZahl)
@@ -352,7 +370,8 @@ def offenesInternetVerbandsklageUnterlassungStatthaft
     (zeitstatus : Verbandsklagen.VerstossZeitstatus)
     (unterlassungsArt : Verbandsklagen.UnterlassungsArtArt8)
     (nationaleKonsultationspflicht : Bool)
-    (tageSeitKonsultation : Nat) : Ergebnis :=
+    (tageSeitKonsultation : Nat)
+    (lesartVakuum : Option LesartArt5aAbs8Vakuum2025 := none) : Ergebnis :=
   match Verbandsklagen.bestimmeRegimeArt22 klageDatum with
   | .altesRegimeRL2009_22 => .nein
   | .neuesRegimeRL2020_1828 =>
@@ -363,7 +382,18 @@ def offenesInternetVerbandsklageUnterlassungStatthaft
         else ergebnisNicht (zeroRatingZulaessig .eugh2021StrengesPerSeVerbotArt3Abs3 z)
       | .intraEuPreisVerstossArt5a l =>
         if !art5aInKraft verstossDatum then .nein
-        else ergebnisNicht (intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo { l with datum := verstossDatum })
+        else
+          let lageAmVerstossDatum := { l with datum := verstossDatum }
+          let preisZulaessig : Ergebnis :=
+            match lesartVakuum with
+            | some lesart => intraEuPreisZulaessigArt5a lesart lageAmVerstossDatum
+            | none =>
+              let rGesperrt :=
+                intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo lageAmVerstossDatum
+              let rFreiwillig :=
+                intraEuPreisZulaessigArt5a .freiwilligeGleichpreisOptionTrotzFehlenderDvo lageAmVerstossDatum
+              if rGesperrt == rFreiwillig then rGesperrt else .offen
+          ergebnisNicht preisZulaessig
     let verstossOpt : Option Bool :=
       match materiellerVerstoss with
       | .ja => some true
@@ -583,6 +613,13 @@ structure EaaInternetzugangBrueckenStatus where
   offenesInternetTransparenzKonformArt4Abs1 : Ergebnis
 deriving DecidableEq, Repr
 
+/-- Leitet den für Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120 maßgeblichen Netztyp unmittelbar aus
+    den Dienstmerkmalen (`dienstMerkmale.netztechnologieFestnetz`) ab, damit ein abweichendes
+    Netztyp-Feld im Transparenzdatensatz unvollständige Festnetz-Geschwindigkeitsangaben nicht
+    umgehen kann. -/
+def netzTypAusDienstMerkmalen (m : InternetzugangsdienstMerkmale) : NetzTypArt4 :=
+  if m.netztechnologieFestnetz then .festnetz else .mobilfunknetz
+
 def eaaInternetzugangBruecke (f : EaaInternetzugangFall) : EaaInternetzugangBrueckenStatus :=
   let istIas := istInternetzugangsdienstArt2Nr2 f.dienstMerkmale
   let eaaDienst :=
@@ -595,9 +632,12 @@ def eaaInternetzugangBruecke (f : EaaInternetzugangFall) : EaaInternetzugangBrue
   let kleinstBefreit :=
     EAA.befreitAlsKleinstunternehmenArt4Abs5
       .wortlautArt3Nr23EigeneKennzahlen .dienstleistung f.unternehmensKennzahlen
+  -- Maßgeblich für Art. 4 Abs. 1 Buchst. d ist stets der Netztyp des Dienstes!
+  let transparenzMitDienstNetztyp : VertragsTransparenzArt4Abs1 :=
+    { f.transparenzAngabenArt4Abs1 with netztyp := netzTypAusDienstMerkmalen f.dienstMerkmale }
   let art4Konform :=
     if !istIas then .offen
-    else transparenzPflichtErfuelltArt4Abs1 f.transparenzAngabenArt4Abs1
+    else transparenzPflichtErfuelltArt4Abs1 transparenzMitDienstNetztyp
   { istInternetzugangsdienstArt2Nr2 := istIas
     eaaInternetzugangDienstErfasst := eaaDienst
     eaaEndgeraetErfasst := eaaEndgeraet
@@ -631,14 +671,21 @@ theorem art5a_verlaengerung_2024_nahtlos :
     art5aInKraft 20240515 = true :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Art. 10 Abs. 3: Nationale Übergangsregeln greifen erst ab Inkrafttreten (`29. 11. 2015`, am
-    `28. 11. 2015` noch `false`) und enden exakt mit Ablauf des `31. 12. 2016`. -/
-theorem art10_3_uebergangsgrenze_20151129_bis_20161231 :
+/-- Art. 10 Abs. 3 i. V. m. Art. 10 Abs. 1–2: Trennung zwischen Inkrafttreten / Altmaßnahmen-Stichtag
+    (`29. 11. 2015`) und Anwendungsbeginn des Art. 3 (`30. 4. 2016`).
+    * Altmaßnahmen-Eigenschaft: `< 20151129` (`28. 11. 2015` → `true`, `29. 11. 2015` → `false`).
+    * Bestandsschutz-Ausnahme **von Art. 3**: vor dem `30. 4. 2016` (`28. 11. 2015`, `29. 11. 2015`,
+      `29. 4. 2016`) noch `false`, ab `30. 4. 2016` bis `31. 12. 2016` `true`, ab `1. 1. 2017` `false`. -/
+theorem art10_3_uebergangsgrenze_20160430_bis_20161231 :
+    istNationaleAltmassnahmeVorInkrafttretenArt10Abs3 20151128 = true ∧
+    istNationaleAltmassnahmeVorInkrafttretenArt10Abs3 20151129 = false ∧
     nationaleUebergangsmassnahmeZulaessigArt10Abs3 20151128 true true = false ∧
-    nationaleUebergangsmassnahmeZulaessigArt10Abs3 20151129 true true = true ∧
+    nationaleUebergangsmassnahmeZulaessigArt10Abs3 20151129 true true = false ∧
+    nationaleUebergangsmassnahmeZulaessigArt10Abs3 20160429 true true = false ∧
+    nationaleUebergangsmassnahmeZulaessigArt10Abs3 20160430 true true = true ∧
     nationaleUebergangsmassnahmeZulaessigArt10Abs3 20161231 true true = true ∧
     nationaleUebergangsmassnahmeZulaessigArt10Abs3 20170101 true true = false :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Live-Brücke 1a (Geschäftskunden-Paradoxon Intra-EU vs. Roaming & zeitliches Auslaufen):**
     Ruft ein deutscher Geschäftskunde von zu Hause (`DE → FR`) für `50 Cent/Min` an (Inland `0 Cent`),
@@ -749,6 +796,35 @@ theorem bruecke_verbandsklagen_stichtage_und_fortbestand :
       (.zeroRatingVerstossArt3 musterReinesZeroRatingKleinerAnbieter) (some false) .fortdauernd
       .endgueltigeEntscheidung false 0 = .nein :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Live-Brücke 2b (Verbandsklagen-RL × Auslegungsstreit 2025 nach Art. 5a Abs. 8):**
+    Bei `25/25` Cent am `1. August 2025` (freiwillige Gleichpreis-Option während des 2025er
+    DVO-Vakuums) fallen die beiden Preislesarten auseinander (`.nein` vs. `.ja`).
+    * Im Standard-Aufruf ohne feste Lesartwahl (`lesartVakuum := none`) entscheidet die Brücke den
+      Auslegungsstreit **nicht** stillschweigend, sondern liefert bei betroffenem Kollektivinteresse
+      ehrlich `.offen` (und bei fehlendem Kollektivinteresse `.nein`).
+    * Bei expliziter Wahl der Lesart liefert `.befreiungGesperrtOhneDvo` → `.ja` und
+      `.freiwilligeGleichpreisOptionTrotzFehlenderDvo` → `.nein`. -/
+theorem bruecke_verbandsklagen_vakuum_2025_auslegungsstreit :
+    let fall2025 : IntraEuPreisLageArt5a :=
+      { musterIntraEuPreisBasis with
+        datum := 20250801
+        berechneterPreisCentOhneMwst := 25
+        inlaendischerPreisCentOhneMwst := 25
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true }
+    offenesInternetVerbandsklageUnterlassungStatthaft 20250801 20250801
+      (.intraEuPreisVerstossArt5a fall2025) (some true) .fortdauernd
+      .endgueltigeEntscheidung false 0 = .offen ∧
+    offenesInternetVerbandsklageUnterlassungStatthaft 20250801 20250801
+      (.intraEuPreisVerstossArt5a fall2025) (some false) .fortdauernd
+      .endgueltigeEntscheidung false 0 = .nein ∧
+    offenesInternetVerbandsklageUnterlassungStatthaft 20250801 20250801
+      (.intraEuPreisVerstossArt5a fall2025) (some true) .fortdauernd
+      .endgueltigeEntscheidung false 0 (some .befreiungGesperrtOhneDvo) = .ja ∧
+    offenesInternetVerbandsklageUnterlassungStatthaft 20250801 20250801
+      (.intraEuPreisVerstossArt5a fall2025) (some true) .fortdauernd
+      .endgueltigeEntscheidung false 0 (some .freiwilligeGleichpreisOptionTrotzFehlenderDvo) = .nein :=
+  ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Muster-Verarbeitungsvorgang für Art. 3 Abs. 4 (rein technische Übertragungsspeicherung mit
     geklärter datenschutzrechtlicher Rechtsgrundlage). -/
@@ -907,5 +983,39 @@ theorem bruecke_eaa_kleinst_isp_und_m2m_parametrisiert :
     m2m.eaaEndgeraetErfasst = false ∧
     m2m.offenesInternetTransparenzKonformArt4Abs1 = .offen :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Konsistenter Netztyp in Live-Brücke 5 (Art. 4 Abs. 1 Buchst. d VO (EU) 2015/2120):**
+    Bei einem Festnetz-Internetzugangsdienst (`netztechnologieFestnetz = true`) mit fehlender
+    Mindest-, normalerweise verfügbarer und Höchstgeschwindigkeit führt ein bloßer Wechsel des
+    Netztyp-Felds im Transparenzdatensatz auf `.mobilfunknetz` **niemals** zu `.ja`, sondern
+    bleibt für jeden `NetzTypArt4` im Transparenzdatensatz strikt `.nein`! Umgekehrt genügen für
+    einen echten Mobilfunkdienst (`netztechnologieFestnetz = false`) geschätzte Maximal- und
+    beworbene Geschwindigkeit (`.ja`). -/
+theorem bruecke_eaa_festnetz_widerspruechlicher_netztyp_immer_nein (tNetztyp : NetzTypArt4) :
+    (eaaInternetzugangBruecke
+      { musterEaaKleinstIspOhneVeroeffentlichung with
+        dienstMerkmale := { musterInternetzugang with netztechnologieFestnetz := true }
+        transparenzAngabenArt4Abs1 :=
+          { musterFestnetzTransparenz with
+            netztyp := tNetztyp
+            angabeMinimalGeschwindigkeit := false
+            angabeNormalerweiseVerfuegbarGeschwindigkeit := false
+            angabeMaximalGeschwindigkeit := false
+            angabeGeschaetztMaximalGeschwindigkeit := true } }).offenesInternetTransparenzKonformArt4Abs1 =
+      .nein := by
+  cases tNetztyp <;> rfl
+
+theorem bruecke_eaa_mobilfunkdienst_ohne_festnetzwerte_zulaessig :
+    (eaaInternetzugangBruecke
+      { musterEaaKleinstIspOhneVeroeffentlichung with
+        dienstMerkmale := { musterInternetzugang with netztechnologieFestnetz := false }
+        transparenzAngabenArt4Abs1 :=
+          { musterFestnetzTransparenz with
+            netztyp := .mobilfunknetz
+            angabeMinimalGeschwindigkeit := false
+            angabeNormalerweiseVerfuegbarGeschwindigkeit := false
+            angabeMaximalGeschwindigkeit := false
+            angabeGeschaetztMaximalGeschwindigkeit := true } }).offenesInternetTransparenzKonformArt4Abs1 =
+      .ja := rfl
 
 end EuLawLean.OffenesInternet

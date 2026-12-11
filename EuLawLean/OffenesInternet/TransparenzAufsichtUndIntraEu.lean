@@ -369,11 +369,20 @@ inductive AusschussStellungnahmeArt5Vo182 where
 deriving DecidableEq, Repr
 
 /-- Art. 5b Abs. 1–2 i. V. m. Art. 5 VO (EU) Nr. 182/2011: Darf die Kommission einen
-    Durchführungsrechtsakt nach Art. 5a Abs. 7 oder Abs. 8 im Prüfverfahren erlassen? -/
+    Durchführungsrechtsakt nach Art. 5a Abs. 7 oder Abs. 8 im Prüfverfahren erlassen?
+    * Bei `keineStellungnahmeInnerhalbFrist` greift ausdrücklich die Sperrklausel des
+      **Art. 5 Abs. 4 UAbs. 2 Buchst. c VO (EU) Nr. 182/2011**: Lehnt eine **einfache Mehrheit**
+      der Ausschussmitglieder den Entwurf ab (`einfacheMehrheitLehntAb = some true`), darf die
+      Kommission den Durchführungsrechtsakt **nicht** erlassen (`.nein`), obwohl die für eine
+      ablehnende Stellungnahme nötige qualifizierte Mehrheit fehlt!
+    * Nur wenn keine ablehnende einfache Mehrheit vorliegt (`some false`, wie im Fall der
+      DVO (EU) 2025/2592, ErwG 13), ist der Erlass zulässig (`.ja`); bei ungeklärter einfacher
+      Mehrheit (`none`) bleibt das Ergebnis ehrlich `.offen`. -/
 def durchfuehrungsrechtsaktVerfahrenKonformArt5b
     (gerekAngehoert : Bool)
     (verfahren : AusschussVerfahrenArt5b)
-    (stellungnahme : AusschussStellungnahmeArt5Vo182) : Ergebnis :=
+    (stellungnahme : AusschussStellungnahmeArt5Vo182)
+    (einfacheMehrheitLehntAb : Option Bool := none) : Ergebnis :=
   if !gerekAngehoert then .nein
   else
     match verfahren with
@@ -382,9 +391,11 @@ def durchfuehrungsrechtsaktVerfahrenKonformArt5b
       match stellungnahme with
       | .befuerwortend => .ja
       | .keineStellungnahmeInnerhalbFrist =>
-        -- Art. 5 Abs. 4 UAbs. 1 VO (EU) Nr. 182/2011 (so bei DVO (EU) 2025/2592 ErwG 13):
-        -- ohne Sperrklausel darf die Kommission den Entwurf erlassen.
-        .ja
+        -- Art. 5 Abs. 4 UAbs. 1 & UAbs. 2 Buchst. c VO (EU) Nr. 182/2011:
+        match einfacheMehrheitLehntAb with
+        | some true => .nein
+        | some false => .ja
+        | none => .offen
       | .ablehnend => .nein
 
 /-! ## 3. Regulierte Intra-EU-Kommunikation (Art. 5a, Art. 5b, Art. 10 Abs. 5 & DVO (EU) 2025/2592) -/
@@ -517,6 +528,15 @@ structure FairUseLageDvo2025_2592 where
   /-- Art. 1 Abs. 3 & Art. 4 DVO: Typische Nutzungsvolumina deutlich über dem GEREK-Benchmark
       (bzw. EU-Durchschnitt) regelkonform festgelegt (`some false` → `.nein`, `none` → `.offen`). -/
   volumenUeberGerekBenchmarkKonformArt1Abs3 : Option Bool
+  /-- Art. 3 Abs. 1 Satz 2 i. V. m. Art. 1 Abs. 5 DVO: Hat der Verbraucher mindestens `80 %` des
+      typischen Nutzungsvolumens für **Anrufe** erreicht (berechenbar über
+      `fupWarnung80ProzentFaelligDvo2025_2592`)? Bei `volumenUeberschrittenAnrufe = true` gilt
+      die 80-%-Schwelle erst recht als erreicht. -/
+  schwelle80ProzentErreichtAnrufe : Bool := false
+  /-- Art. 3 Abs. 1 Satz 2 i. V. m. Art. 1 Abs. 5 DVO: Hat der Verbraucher mindestens `80 %` des
+      typischen Nutzungsvolumens für **SMS** erreicht? Bei `volumenUeberschrittenSms = true` gilt
+      die 80-%-Schwelle erst recht als erreicht. -/
+  schwelle80ProzentErreichtSms : Bool := false
   /-- Art. 1 Abs. 5 DVO: FUP gilt **getrennt** für Intra-EU-Anrufe (Festnetz + Mobilfunk) und
       Intra-EU-SMS. Wurde das typische Nutzungsvolumen für **Anrufe** überschritten? -/
   volumenUeberschrittenAnrufe : Bool
@@ -529,8 +549,9 @@ structure FairUseLageDvo2025_2592 where
       Art. 102 RL (EU) 2018/1972 im Verbrauchervertrag aufgenommen. -/
   vertraglicheAngabeInklAufschlaegeArt3Abs1 : Bool
   /-- Art. 3 Abs. 1 Satz 2 DVO: Unverzügliche Warnung bei Erreichen von `80 %` des Volumens einer
-      typischen Nutzung einschließlich Höhe der möglichen Aufschläge erfolgt. -/
-  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 : Bool
+      typischen Nutzung einschließlich Hinweis auf mögliche Aufschläge und deren Höhe erfolgt
+      (`some true` = erfolgt, `some false` = unterblieben → `.nein`, `none` = ungeklärt → `.offen`). -/
+  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 : Option Bool
   /-- Vertraglich vereinbarter und in der 80-%-Warnung mitgeteilter maximaler Aufschlag (in Cent
       ohne MwSt.) über den Inlandspreis hinaus. -/
   vertraglichVereinbarterAufschlagCent : Nat
@@ -540,6 +561,27 @@ deriving DecidableEq, Repr
 def fupUeberschrittenFuerDienstArt (f : FairUseLageDvo2025_2592) : IntraEuDienstArt → Bool
   | .anrufProMinute => f.volumenUeberschrittenAnrufe
   | .smsNachricht => f.volumenUeberschrittenSms
+
+/-- Art. 3 Abs. 1 Satz 2 i. V. m. Art. 1 Abs. 5 DVO (EU) 2025/2592: Ist die **80-%-Warnschwelle**
+    für die jeweilige Dienstart erreicht? Eine Überschreitung des typischen Nutzungsvolumens
+    (`volumenUeberschritten* = true`) schließt das Erreichen von 80 % stets ein. -/
+def fup80ProzentErreichtFuerDienstArt (f : FairUseLageDvo2025_2592) : IntraEuDienstArt → Bool
+  | .anrufProMinute => f.schwelle80ProzentErreichtAnrufe || f.volumenUeberschrittenAnrufe
+  | .smsNachricht => f.schwelle80ProzentErreichtSms || f.volumenUeberschrittenSms
+
+/-- Art. 3 Abs. 1 Satz 2 DVO (EU) 2025/2592: **Eigenständige Prüfung der 80-%-Warnpflicht**,
+    unabhängig davon, ob tatsächlich ein Aufschlag erhoben oder weiterhin nur der Inlandspreis
+    berechnet wird:
+    * Unterhalb von `80 %` (und ohne Volumenüberschreitung): Warnpflicht noch nicht ausgelöst (`.ja`).
+    * Ab Erreichen von `80 %` oder nach Überschreitung des typischen Volumens: unverzügliche
+      Warnung samt Höhe möglicher Aufschläge zwingend (`some true → .ja`, `some false → .nein`,
+      `none → .offen`). -/
+def fupWarnpflichtErfuelltArt3Abs1Satz2
+    (f : FairUseLageDvo2025_2592) (dienstArt : IntraEuDienstArt) : Ergebnis :=
+  if !fup80ProzentErreichtFuerDienstArt f dienstArt then
+    .ja
+  else
+    vonOption f.warnungBei80ProzentMitAufschlagshoeheArt3Abs1
 
 /-- Art. 1 Abs. 2–3 und Art. 3 Abs. 1 Satz 1 DVO (EU) 2025/2592: Sind die Grundvoraussetzungen
     einer wirksamen Fair-Use-Regelung erfüllt? -/
@@ -695,10 +737,15 @@ def intraEuPreisZulaessigArt5a
         pruefeAbs1Deckel
       else
         let f := l.fupLageDvo2025_2592
-        let fupKonform := fupGrundKonformDvo2025_2592 f
+        -- Eigenständige Prüfung der FUP-Grundbedingungen (Art. 1 Abs. 2–3, Art. 3 Abs. 1 Satz 1)
+        -- UND der 80-%-Warnpflicht (Art. 3 Abs. 1 Satz 2 DVO), unabhängig davon, ob tatsächlich
+        -- ein Aufschlag erhoben oder weiterhin nur der Inlandspreis berechnet wird!
+        let fupKonform :=
+          ergebnisUnd (fupGrundKonformDvo2025_2592 f)
+            (fupWarnpflichtErfuelltArt3Abs1Satz2 f l.dienstArt)
         if !fupUeberschrittenFuerDienstArt f l.dienstArt then
-          -- Innerhalb des dienstspezifischen FUP-Volumens: erfordert regelkonforme FUP und
-          -- strikte Gleichpreisanwendung (`==`)!
+          -- Innerhalb des dienstspezifischen FUP-Volumens: erfordert regelkonforme FUP (einschl.
+          -- unverzüglicher 80-%-Warnung ab Erreichen von 80 %) und strikte Gleichpreisanwendung (`==`)!
           ergebnisUnd fupKonform
             (vonBool (gleichpreisErfuelltArt5a l.berechneterPreisCentOhneMwst l.inlaendischerPreisCentOhneMwst))
         else if l.berechneterPreisCentOhneMwst < l.inlaendischerPreisCentOhneMwst then
@@ -706,12 +753,12 @@ def intraEuPreisZulaessigArt5a
           -- nach Art. 1 Abs. 4 DVO, verstößt gegen die Gleichpreisregel.
           .nein
         else if l.berechneterPreisCentOhneMwst == l.inlaendischerPreisCentOhneMwst then
-          -- Kein Aufschlag trotz FUP-Überschreitung: zulässig sofern FUP-Grundbedingungen erfüllt.
+          -- Kein Aufschlag trotz FUP-Überschreitung: erfordert dennoch Einhaltung der
+          -- FUP-Grundbedingungen und der eigenständigen 80-%-Warnpflicht (Art. 3 Abs. 1 Satz 2 DVO).
           fupKonform
         else
           -- Zusätzliches Entgelt nach FUP-Überschreitung (Art. 1 Abs. 4–5, Art. 3 Abs. 1 DVO):
           if !f.nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 ||
-             !f.warnungBei80ProzentMitAufschlagshoeheArt3Abs1 ||
              l.berechneterPreisCentOhneMwst >
                l.inlaendischerPreisCentOhneMwst + f.vertraglichVereinbarterAufschlagCent then
             .nein
@@ -719,6 +766,8 @@ def intraEuPreisZulaessigArt5a
             -- DVO (EU) 2025/2592 enthält keine bezifferte Euro-Obergrenze für zusätzliche Entgelte;
             -- das Fehlen einer bezifferten Obergrenze trägt jedoch für sich kein positives
             -- Gesamturteil `.ja` über die Preishöhe (ErwG 9 / Art. 1 Abs. 6 DVO bleiben `.offen`).
+            -- Eine verletzte FUP-Grundbedingung oder unterbliebene 80-%-Warnung (`.nein`) schlägt
+            -- über `ergebnisUnd` streng durch!
             ergebnisUnd fupKonform .offen
     | .gleichpreisPhaseAb2029 =>
       (pruefeArt5aAbs7Ab2029 l).gesamtergebnis
@@ -740,6 +789,17 @@ def fupWarnung80ProzentFaelligDvo2025_2592
     (verbrauchEinheiten typischesVolumenEinheiten : Nat) : Bool :=
   typischesVolumenEinheiten > 0 &&
   verbrauchEinheiten * 100 ≥ fupWarnSchwelleProzentDvo2025_2592 * typischesVolumenEinheiten
+
+/-- Art. 3 Abs. 1 Satz 2 DVO (EU) 2025/2592: Eigenständige Prüfung der 80-%-Warnpflicht unmittelbar
+    anhand von verbrauchten Einheiten, typischem Nutzungsvolumen und Warnstatus — unabhängig davon,
+    ob der Anbieter anschließend einen Aufschlag erhebt oder weiterhin den Inlandspreis berechnet. -/
+def fupWarnpflichtNachVerbrauchArt3Abs1Satz2
+    (verbrauchEinheiten typischesVolumenEinheiten : Nat)
+    (warnungErfolgt : Option Bool) : Ergebnis :=
+  if !fupWarnung80ProzentFaelligDvo2025_2592 verbrauchEinheiten typischesVolumenEinheiten then
+    .ja
+  else
+    vonOption warnungErfolgt
 
 /-- Art. 2 Satz 2 DVO (EU) 2025/2592: Erfolgt die Unterrichtung der NRB über rasche
     Betrugsbekämpfungsmaßnahmen innerhalb der Höchstfrist von `5` Arbeitstagen? -/
@@ -857,11 +917,13 @@ def musterIntraEuAnrufDeNachFr : KommunikationsVerbindungArt2 where
 def musterFairUseKonformDvo2025_2592 : FairUseLageDvo2025_2592 where
   einheitlichFuerAlleTarifeUndMindestlaufzeitArt1Abs2 := true
   volumenUeberGerekBenchmarkKonformArt1Abs3 := some true
+  schwelle80ProzentErreichtAnrufe := false
+  schwelle80ProzentErreichtSms := false
   volumenUeberschrittenAnrufe := false
   volumenUeberschrittenSms := false
   nurBetroffeneEinheitenBisPeriodenendeArt1Abs4 := true
   vertraglicheAngabeInklAufschlaegeArt3Abs1 := true
-  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := true
+  warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some true
   vertraglichVereinbarterAufschlagCent := 91
 
 def musterIntraEuPreisBasis : IntraEuPreisLageArt5a where
@@ -1113,15 +1175,114 @@ theorem art5a_3_automatischer_tarifwechsel_nach_15_juli_2019 :
         bestaetigungBis15Juli2019ErfolgtArt5aAbs3 := true } = .ja :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Art. 5b Abs. 1–2 i. V. m. Art. 5 VO (EU) Nr. 182/2011:** Durchführungsrechtsakte nach Art. 5a
-    erfordern GEREK-Anhörung und das Prüfverfahren nach Art. 5 VO (EU) Nr. 182/2011 (Beratungsverfahren
-    genügt nicht; fehlende Stellungnahme erlaubt Erlass wie in ErwG 13 DVO (EU) 2025/2592). -/
+/-- **Art. 5b Abs. 1–2 i. V. m. Art. 5 Abs. 4 UAbs. 2 Buchst. c VO (EU) Nr. 182/2011:**
+    Durchführungsrechtsakte nach Art. 5a erfordern GEREK-Anhörung und das Prüfverfahren nach
+    Art. 5 VO (EU) Nr. 182/2011 (Beratungsverfahren genügt nicht). Bei fehlender Stellungnahme
+    innerhalb der Frist sperrt eine ablehnende **einfache Mehrheit** der Ausschussmitglieder den
+    Erlass (`.nein`, Art. 5 Abs. 4 UAbs. 2 Buchst. c VO 182/2011); ohne ablehnende einfache Mehrheit
+    ist der Erlass zulässig (`.ja`, wie bei DVO (EU) 2025/2592 ErwG 13); bei ungeklärter Mehrheit
+    (`none`, Standard) bleibt das Ergebnis ehrlich `.offen`! -/
 theorem art5b_2_pruefverfahren_vo182_2011 :
     durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .befuerwortend = .ja ∧
-    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .keineStellungnahmeInnerhalbFrist = .ja ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011
+      .keineStellungnahmeInnerhalbFrist (some true) = .nein ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011
+      .keineStellungnahmeInnerhalbFrist (some false) = .ja ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011
+      .keineStellungnahmeInnerhalbFrist none = .offen ∧
+    durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011
+      .keineStellungnahmeInnerhalbFrist = .offen ∧
     durchfuehrungsrechtsaktVerfahrenKonformArt5b true .pruefverfahrenArt5Vo182_2011 .ablehnend = .nein ∧
     durchfuehrungsrechtsaktVerfahrenKonformArt5b true .beratungsverfahrenArt4Vo182_2011 .befuerwortend = .nein :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Eigenständige 80-%-Warnpflicht nach Art. 3 Abs. 1 Satz 2 DVO (EU) 2025/2592:**
+    Die Warnpflicht greift unabhängig davon, ob ein Aufschlag erhoben wird oder weiterhin nur der
+    Inlandspreis (`29/29` Cent) berechnet wird!
+    * Unterhalb von `80 %` (`79/100`): Warnung noch nicht fällig (`.ja`).
+    * Ab Erreichen von `80 %` (`80/100`, noch innerhalb des Volumens) oder nach Überschreitung
+      ohne Aufschlag (`29/29` Cent): fehlende Warnung (`some false`) → `.nein`, ungeklärte Warnung
+      (`none`) → `.offen`, erfolgte Warnung (`some true`) → `.ja`.
+    * Auch im Aufschlagszweig (`100/9` Cent) erzwingt fehlende Warnung (`some false`) `.nein`. -/
+theorem dvo2025_2592_warnpflicht_eigenstaendig_ohne_aufschlag :
+    fupWarnpflichtNachVerbrauchArt3Abs1Satz2 79 100 (some false) = .ja ∧
+    fupWarnpflichtNachVerbrauchArt3Abs1Satz2 80 100 (some false) = .nein ∧
+    fupWarnpflichtNachVerbrauchArt3Abs1Satz2 80 100 none = .offen ∧
+    fupWarnpflichtNachVerbrauchArt3Abs1Satz2 100 100 (some false) = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            schwelle80ProzentErreichtAnrufe := false
+            volumenUeberschrittenAnrufe := false
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some false } } = .ja ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            schwelle80ProzentErreichtAnrufe := true
+            volumenUeberschrittenAnrufe := false
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some false } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            schwelle80ProzentErreichtAnrufe := true
+            volumenUeberschrittenAnrufe := false
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := none } } = .offen ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some false } } = .nein ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := none } } = .offen ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 29
+        inlaendischerPreisCentOhneMwst := 29
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some true } } = .ja ∧
+    intraEuPreisZulaessigArt5a .befreiungGesperrtOhneDvo
+      { musterIntraEuPreisBasis with
+        datum := 20260601
+        berechneterPreisCentOhneMwst := 100
+        inlaendischerPreisCentOhneMwst := 9
+        anbieterWaehltFreiwilligeGleichpreisOptionArt5aAbs8 := true
+        fupLageDvo2025_2592 :=
+          { musterFairUseKonformDvo2025_2592 with
+            volumenUeberschrittenAnrufe := true
+            warnungBei80ProzentMitAufschlagshoeheArt3Abs1 := some false } } = .nein :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Grenzfälle zu Art. 5a Abs. 4 (1-Arbeitstag-Wechsel), Art. 3 Abs. 1 DVO (EU) 2025/2592 (80 %)
     und Art. 2 DVO (EU) 2025/2592 (5 Arbeitstage):** -/
