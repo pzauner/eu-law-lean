@@ -1,0 +1,582 @@
+02013L0011 — DE — 20.09.2028 — 800.002
+Dieser Text dient lediglich zu Informationszwecken und hat keine Rechtswirkung. Die EU-Organe übernehmen keine Haftung für seinen Inhalt. Verbindliche Fassungen der betreffenden Rechtsakte einschließlich ihrer Präambeln sind nur die im Amtsblatt der Europäischen Union veröffentlichten und auf EUR-Lex verfügbaren Texte. Diese amtlichen Texte sind über die Links in diesem Dokument unmittelbar zugänglich
+RICHTLINIE 2013/11/EU DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 21. Mai 2013
+über die alternative Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung (EG) Nr. 2006/2004 und der Richtlinie 2009/22/EG
+(Richtlinie über alternative Streitbeilegung in Verbraucherangelegenheiten)
+(ABl. L 165 vom 18.6.2013, S. 63)
+Geändert durch:
+Amtsblatt
+Nr.
+Seite
+Datum
+RICHTLINIE (EU) 2025/2647 DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 16. Dezember 2025
+L 2647
+1
+30.12.2025
+RICHTLINIE 2013/11/EU DES EUROPÄISCHEN PARLAMENTS UND DES RATES
+vom 21. Mai 2013
+über die alternative Beilegung verbraucherrechtlicher Streitigkeiten und zur Änderung der Verordnung (EG) Nr. 2006/2004 und der Richtlinie 2009/22/EG
+(Richtlinie über alternative Streitbeilegung in Verbraucherangelegenheiten)
+KAPITEL I
+ALLGEMEINE BESTIMMUNGEN
+Artikel 1
+Gegenstand
+Der Zweck dieser Richtlinie ist es, durch das Erreichen eines hohen Verbraucherschutzniveaus zum reibungslosen Funktionieren des Binnenmarkts beizutragen, indem dafür gesorgt wird, dass Verbraucher auf freiwilliger Basis Beschwerden gegen Unternehmer bei Stellen einreichen können, die unabhängige, unparteiische, transparente, effektive, schnelle und faire AS-Verfahren anbieten. Diese Richtlinie berührt nicht die nationalen Rechtsvorschriften, die die Teilnahme an solchen Verfahren verbindlich vorschreiben, sofern diese Rechtsvorschriften die Parteien nicht an der Ausübung ihres Rechts auf Zugang zum Gerichtssystem hindern.
+Artikel 2
+Geltungsbereich
+(1)
+Diese Richtlinie gilt für Verfahren zur außergerichtlichen Beilegung von inländischen Streitigkeiten, grenzübergreifenden Streitigkeiten und Drittlandunternehmer-Streitigkeiten zwischen einem in der Union wohnhaften Verbraucher und einem Unternehmer durch Einschalten einer AS-Stelle, die eine Lösung vorschlägt oder auferlegt oder die Parteien mit dem Ziel zusammenbringt, sie zu einer gütlichen Lösung zu veranlassen, wenn ein Kaufvertrag oder Dienstleistungsvertrag, einschließlich eines Vertrags über die Bereitstellung digitaler Inhalte oder digitaler Dienstleistungen, zwischen einem Verbraucher und einem Unternehmer geschlossen wurde, bei dem der Verbraucher den Preis zahlt oder dessen Zahlung zusagt, und eine Streitigkeit im Zusammenhang mit vertraglichen Verpflichtungen, einschließlich Verpflichtungen aus der vorvertraglichen Phase, entstanden ist.
+Diese Richtlinie gilt auch, wenn der Unternehmer dem Verbraucher digitale Inhalte, die nicht auf einem körperlichen Datenträger geliefert werden, bereitstellt oder deren Bereitstellung zusagt oder für den Verbraucher digitale Dienstleistungen bereitstellt oder deren Bereitstellung zusagt und der Verbraucher dem Unternehmer personenbezogene Daten bereitstellt oder deren Bereitstellung zusagt.
+Diese Richtlinie gilt nicht für Fälle, die unter die Ausnahmen gemäß Artikel 3 Absatz 1a der Richtlinie 2011/83/EU des Europäischen Parlaments und des Rates (
+1
+) fallen.
+(2)
+Diese Richtlinie gilt nicht für
+a)
+Verfahren vor Streitbeilegungsstellen, bei denen die mit der Streitbeilegung betrauten natürlichen Personen ausschließlich von einem einzelnen Unternehmer beschäftigt oder bezahlt werden, es sei denn, dass die Mitgliedstaaten beschließen, solche Verfahren als AS-Verfahren gemäß dieser Richtlinie zu gestatten, und dass die in Kapitel II vorgesehenen Anforderungen, einschließlich der spezifischen Anforderungen an die Unabhängigkeit und Transparenz gemäß Artikel 6 Absatz 3, erfüllt sind;
+b)
+Verfahren vor Verbraucherbeschwerdestellen, die vom Unternehmer betrieben werden;
+c)
+nichtwirtschaftliche Dienstleistungen von allgemeinem Interesse;
+d)
+Streitigkeiten zwischen Unternehmern;
+e)
+direkte Verhandlungen zwischen dem Verbraucher und dem Unternehmer;
+f)
+Bemühungen von Richtern um die gütliche Beilegung eines Rechtsstreits im Rahmen eines Gerichtsverfahrens, das diesen Rechtsstreit betrifft;
+g)
+von Unternehmern gegen Verbraucher eingeleitete Verfahren;
+h)
+Gesundheitsdienstleistungen, die von Angehörigen der Gesundheitsberufe gegenüber Patienten erbracht werden, um deren Gesundheitszustand zu beurteilen, zu erhalten oder wiederherzustellen, einschließlich der Verschreibung, Abgabe und Bereitstellung von Arzneimitteln und Medizinprodukten;
+i)
+öffentliche Anbieter von Weiter- oder Hochschulbildung.
+(3)
+Mit dieser Richtlinie werden harmonisierte Qualitätsanforderungen für AS-Stellen und AS-Verfahren festgelegt, um dafür Sorge zu tragen, dass nach ihrer Umsetzung Verbraucher unabhängig davon, wo sie sich in der Union aufhalten, Zugang zu hochwertigen, transparenten, effektiven und fairen außergerichtlichen Rechtsbehelfsverfahren haben. Die Mitgliedstaaten können über die Vorschriften dieser Richtlinie hinausgehende Regelungen beibehalten oder einführen, um ein höheres Maß an Verbraucherschutz zu gewährleisten.
+(4)
+Mit dieser Richtlinie wird anerkannt, dass es in der Zuständigkeit der Mitgliedstaaten liegt, festzulegen, ob AS-Stellen in ihrem Hoheitsgebiet Lösungen auferlegen dürfen.
+Artikel 3
+Verhältnis zu anderen Unionsrechtsakten
+(1)
+Sofern in dieser Richtlinie nichts anderes vorgesehen ist, hat in dem Fall, dass eine Bestimmung dieser Richtlinie mit einer Bestimmung eines anderen Unionsrechtsakts über von einem Verbraucher gegen einen Unternehmer eingeleitete außergerichtliche Rechtsbehelfsverfahren kollidiert, die Bestimmung dieser Richtlinie Vorrang.
+(2)
+Die Richtlinie 2008/52/EG wird durch die vorliegende Richtlinie nicht berührt.
+(3)
+Artikel 13 der vorliegenden Richtlinie berührt nicht die Bestimmungen über Information der Verbraucher über außergerichtliche Rechtsbehelfsverfahren in anderen Unionsrechtsakten, die zusätzlich zu jenem Artikel gelten.
+Artikel 4
+Begriffsbestimmungen
+(1)
+Im Sinne dieser Richtlinie bezeichnet der Ausdruck
+a)
+„Verbraucher“ jede natürliche Person, die zu Zwecken handelt, die nicht ihrer gewerblichen, geschäftlichen, handwerklichen oder beruflichen Tätigkeit zugerechnet werden können;
+b)
+„Unternehmer“ jede natürliche oder juristische Person — unabhängig davon, ob sie in privatem oder öffentlichem Eigentum steht —, die zu Zwecken handelt, die ihrer gewerblichen, geschäftlichen, handwerklichen oder beruflichen Tätigkeit zugerechnet werden können, wobei sie dies auch durch eine in ihrem Namen oder Auftrag handelnde Person tun kann;
+c)
+„Kaufvertrag“ jeden Vertrag, durch den der Unternehmer das Eigentum an Waren an den Verbraucher überträgt oder die Übertragung des Eigentums an dieser Ware zusagt, einschließlich von Verträgen, die sowohl Waren als auch Dienstleistungen zum Gegenstand haben;
+ca)
+„Waren“ Waren im Sinne von Artikel 2 Nummer 5 der Richtlinie (EU) 2019/771 des Europäischen Parlaments und des Rates (
+2
+);
+cb)
+„digitale Inhalte“ digitale Inhalte im Sinne von Artikel 2 Nummer 1 der Richtlinie (EU) 2019/770 des Europäischen Parlaments und des Rates (
+3
+);
+d)
+„Dienstleistungsvertrag“ jeden Vertrag, der kein Kaufvertrag ist und nach dem der Unternehmer eine Dienstleistung, einschließlich einer digitalen Dienstleistung, für den Verbraucher erbringt oder deren Erbringung zusagt;
+da)
+„digitale Dienstleistungen“ digitale Dienstleistungen im Sinne von Artikel 2 Nummer 2 der Richtlinie (EU) 2019/770;
+e)
+„inländische Streitigkeit“ eine Streitigkeit zwischen einem Verbraucher und einem Unternehmer gemäß Artikel 2 Absatz 1 in Bezug auf vertragliche Verpflichtungen, sofern dieser Verbraucher zum Zeitpunkt der Bestellung der Waren oder Dienstleistungen in demselben Mitgliedstaat wohnt, in dem der Unternehmer niedergelassen ist;
+f)
+„grenzübergreifende Streitigkeit“ eine Streitigkeit zwischen einem Verbraucher und einem Unternehmer gemäß Artikel 2 Absatz 1 in Bezug auf vertragliche Verpflichtungen, sofern dieser Verbraucher zum Zeitpunkt der Bestellung der Waren oder Dienstleistungen in einem anderen als dem Mitgliedstaat wohnt, in dem der Unternehmer niedergelassen ist;
+fa)
+„Drittlandunternehmer-Streitigkeit“ eine Streitigkeit zwischen einem Verbraucher und einem Unternehmer gemäß Artikel 2 Absatz 1 in Bezug auf vertragliche Verpflichtungen, sofern dieser Verbraucher zum Zeitpunkt der Bestellung der Waren oder Dienstleistungen in einem Mitgliedstaat wohnt und der Unternehmer außerhalb der Union niedergelassen ist und im Sinne von Artikel 6 Absatz 1 Buchstabe b der Verordnung (EG) Nr. 593/2008 oder Artikel 17 Absatz 1 Buchstabe c der Verordnung (EU) Nr. 1215/2012 des Europäischen Parlaments und des Rates (
+4
+) seine Tätigkeit auf diesen Mitgliedstaat ausrichtet;
+g)
+„AS-Verfahren“ ein Verfahren im Sinne des Artikels 2, das den Anforderungen dieser Richtlinie genügt und von einer AS-Stelle durchgeführt wird;
+h)
+„AS-Stelle“ jede Stelle, die unabhängig von ihrer Bezeichnung auf Dauer eingerichtet ist und die Beilegung einer Streitigkeit in einem AS-Verfahren anbietet und in einer Liste gemäß Artikel 20 Absatz 2 geführt wird;
+i)
+„zuständige Behörde“ jede von einem Mitgliedstaat für die Zwecke dieser Richtlinie benannte öffentliche Stelle auf nationaler, regionaler oder lokaler Ebene.
+(2)
+Ein Unternehmer ist dort niedergelassen, wo
+—
+er seinen Geschäftssitz hat, falls der Unternehmer eine natürliche Person ist;
+—
+sich sein satzungsmäßiger Sitz, seine Hauptverwaltung oder sein Geschäftssitz einschließlich einer Zweigniederlassung, Agentur oder sonstigen Niederlassung befindet, falls der Unternehmer eine Gesellschaft oder sonstige juristische Person oder eine aus natürlichen oder juristischen Personen bestehende Vereinigung ist.
+(3)
+Eine AS-Stelle ist eingerichtet:
+—
+wenn die Stelle von einer natürlichen Person betrieben wird, dort, wo die Stelle ihre AS-Tätigkeit ausübt;
+—
+wenn die Stelle von einer juristischen Person oder einer aus natürlichen oder juristischen Personen bestehenden Vereinigung betrieben wird, dort, wo diese juristische Person oder die aus natürlichen oder juristischen Personen bestehende Vereinigung ihre AS-Tätigkeit ausübt;
+—
+wenn die Stelle von einer Behörde oder sonstigen öffentlichen Einrichtung betrieben wird, dort, wo die Behörde oder sonstige öffentliche Einrichtung ihren Sitz hat;
+Artikel 4a
+Die Mitgliedstaaten verfügen über Maßnahmen, mit denen die Beteiligung von Unternehmern und Verbrauchern an AS-Verfahren gefördert wird.
+KAPITEL II
+ZUGANG ZU UND ANFORDERUNGEN AN AS-STELLEN UND AS-VERFAHREN
+Artikel 5
+Zugang zur AS-Stellen und AS-Verfahren
+(1)
+Die Mitgliedstaaten erleichtern den Zugang der Verbraucher zu AS-Verfahren und sorgen dafür, dass unter diese Richtlinie fallende Streitigkeiten, an denen ein in ihrem jeweiligen Hoheitsgebiet niedergelassener Unternehmer beteiligt ist, einer AS-Stelle vorgelegt werden können, die den Anforderungen dieser Richtlinie genügt.
+(1a)
+Die Mitgliedstaaten erleichtern zudem den Zugang der in ihrem jeweiligen Hoheitsgebiet wohnhaften Verbrauchern zu AS-Verfahren zur Beilegung von unter diese Richtlinie fallenden Drittlandunternehmer-Streitigkeiten und sorgen dafür, dass diese Streitigkeiten auf gemeinsames Ersuchen des Verbrauchers und des Drittlandunternehmers einer AS-Stelle vorgelegt werden können, die den Anforderungen dieser Richtlinie genügt.
+Die Mitgliedstaaten können den Zugang zu AS-Verfahren zur Beilegung einer Drittlandunternehmer-Streitigkeit davon abhängig machen, dass die Parteien eine Vereinbarung über die Beilegung dieser Streitigkeit auf der Grundlage des in dem Mitgliedstaat, in dem die AS-Stelle eingerichtet ist und in dem der betreffende Verbraucher wohnhaft ist, anwendbaren Rechts treffen und der Unternehmer sich verpflichtet, sich an die AS-Verfahrensregeln zu halten, die gegebenenfalls regelmäßig anfallende Gebühren einschließen. Die Mitgliedstaaten können zusätzliche Bedingungen festlegen, um sicherzustellen, dass die Befassung mit solchen Streitigkeiten den effektiven Betrieb der AS-Stellen nicht ernsthaft beeinträchtigt.
+Die Vereinbarung zwischen dem Unternehmer und dem Verbraucher über das anzuwendende Recht gemäß Unterabsatz 2 darf nicht dazu führen, dass der Verbraucher den Schutz verliert, der ihm durch die Bestimmungen gewährt wird, von denen gemäß dem Recht des Mitgliedstaats, in dem er seinen gewöhnlichen Aufenthalt hat, nicht durch eine Vereinbarung abgewichen werden darf.
+(2)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen
+a)
+eine laufend aktualisierte Website unterhalten, die den Parteien einen einfachen Zugang zu den Informationen über das AS-Verfahren bietet und es Verbrauchern ermöglicht, Beschwerden und die erforderlichen einschlägigen Dokumente online auf rückverfolgbare Weise einzureichen;
+b)
+Verbrauchern ermöglichen zu entscheiden, auf digitale oder nicht digitale Weise Beschwerden und andere einschlägige Dokumente einzureichen und AS zu nutzen;
+c)
+wenn sie digitale AS-Verfahren anbieten, diese über leicht zugängliche und inklusive Instrumente bereitstellen;
+d)
+wenn automatisierte Mittel beim AS-Entscheidungsprozess eingesetzt werden:
+i)
+die Parteien im Voraus in klarer, verständlicher und leicht zugänglicher Weise über deren Einsatz informieren und
+ii)
+sicherstellen, dass die Parteien das Recht haben, zu verlangen, dass das Ergebnis des AS-Verfahrens von einer natürlichen Person der AS-Stelle, die die Anforderungen des Artikels 6 Absatz 1 erfüllt, überprüft wird;
+e)
+die Parteien über ihr Recht informieren, zu verlangen, dass das Ergebnis des AS-Verfahrens von einer natürlichen Person gemäß Buchstabe d Ziffer ii überprüft wird;
+f)
+Fälle bündeln können, sofern
+i)
+der Verbraucher über die Bündelung informiert wird und
+ii)
+die für die gebündelten Fälle zuständigen natürlichen Personen über ein ausreichendes Wissen gemäß Artikel 6 Absatz 1 Buchstabe a verfügen, um den Fall bearbeiten zu können;
+g)
+inländische und grenzübergreifende Streitigkeiten und gegebenenfalls Drittlandunternehmer-Streitigkeiten akzeptieren;
+h)
+die notwendigen Maßnahmen treffen, um dafür zu sorgen, dass die Verarbeitung personenbezogener Daten gemäß den in der Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates (
+5
+) festgelegten Vorschriften zum Schutz personenbezogener Daten erfolgt.
+Die Mitgliedstaaten können zusätzliche Bedingungen für die in Unterabsatz 1 Buchstabe f genannte Bündelung von Fällen festlegen.
+(3)
+Die Mitgliedstaaten können ihrer Verpflichtung nach Absatz 1 dadurch nachkommen, dass sie für die Einrichtung einer ergänzenden AS-Stelle sorgen, die für diejenigen in jenem Absatz genannten Streitigkeiten zuständig ist, für deren Beilegung keine bereits existierende AS-Stelle zuständig ist. Die Mitgliedstaaten können dieser Verpflichtung auch nachkommen, indem sie sich auf AS-Stellen mit Sitz in einem anderen Mitgliedstaat oder regionale, länderübergreifende oder europaweite AS-Stellen stützen, wenn Unternehmer aus unterschiedlichen Mitgliedstaaten in den Zuständigkeitsbereich derselben AS-Stelle fallen, unbeschadet ihrer Verantwortung zur Gewährleistung der vollständigen Abdeckung und des Zugangs zu AS-Stellen.
+(4)
+Die Mitgliedstaaten können nach ihrem Ermessen den AS-Stellen gestatten, Verfahrensregeln beizubehalten und einzuführen, die es ihnen erlauben, die Bearbeitung einer Beschwerde abzulehnen, wenn
+a)
+der Verbraucher nicht zuerst versucht hat, Kontakt mit dem betreffenden Unternehmer aufzunehmen, um die Beschwerde zu erörtern, die Angelegenheit unmittelbar mit diesem Unternehmer zu lösen, sofern keine unverhältnismäßigen Vorschriften über die Form und den Inhalt einer solchen Kontaktaufnahme eingeführt wurden;
+b)
+die Streitigkeit mutwillig oder schikanös ist;
+c)
+die Streitigkeit von einer anderen AS-Stelle oder einem Gericht behandelt wird oder bereits behandelt worden ist;
+d)
+der Streitwert unter oder über einem im Voraus festgelegten Schwellenbetrag liegt;
+e)
+der Verbraucher die Beschwerde nicht innerhalb einer im Voraus festgelegten Frist, die mindestens ein Jahr nach dem Zeitpunkt, zu dem der Verbraucher die Beschwerde beim Unternehmer eingereicht hat, beträgt, bei der AS-Stelle eingereicht hat;
+f)
+die Behandlung dieser Art von Streitigkeit den effektiven Betrieb der AS-Stelle ansonsten ernsthaft beeinträchtigen würde.
+Ist eine AS-Stelle gemäß den Verfahrensregeln nicht in der Lage, eine bei ihr eingereichte Beschwerde zu behandeln, so übermittelt die betreffende AS-Stelle beiden Parteien innerhalb von drei Wochen nach Eingang der Beschwerdeakte eine Erklärung, in der die Gründe angegeben sind, aus denen sie die Streitigkeit nicht behandeln kann.
+Solche Verfahrensregeln dürfen den Zugang der Verbraucher zu AS-Verfahren, einschließlich im Fall von grenzübergreifenden Streitigkeiten, nicht erheblich beeinträchtigen.
+(5)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen — wenn es ihnen gestattet ist, im Voraus festgelegte Schwellenbeträge zu verwenden, um den Zugang zu AS-Verfahren zu beschränken — die Schwellenbeträge nicht in einer Höhe festsetzen, in der sie den Zugang der Verbraucher zur Bearbeitung von Beschwerden durch AS-Stellen erheblich beeinträchtigen.
+(6)
+Ist eine AS-Stelle nach den Verfahrensregeln gemäß Absatz 4 nicht in der Lage, eine ihr vorgelegte Beschwerde zu behandeln, so ist ein Mitgliedstaat nicht verpflichtet, dafür zu sorgen, dass der Verbraucher seine Beschwerde bei einer anderen AS-Stelle einreichen kann.
+(7)
+Ist eine AS-Stelle, die Streitigkeiten in einem speziellen Wirtschaftssektor bearbeitet, die zuständige Stelle für die Behandlung von Streitigkeiten, die einen Unternehmer betreffen, der in diesem Sektor tätig, aber nicht Mitglied der Organisation oder des Verbands ist, die/der die AS-Stelle eingerichtet hat oder Finanzmittel für sie bereitstellt, so gilt, dass der Mitgliedstaat seine Pflicht nach Absatz 1 — auch in Bezug auf Streitigkeiten, die diesen Unternehmer betreffen — erfüllt hat.
+(8)
+Die Mitgliedstaaten sorgen dafür, dass eine zuständige AS-Stelle, sofern sie beschließt, eine Verbraucherbeschwerde gemäß ihren Verfahrensregeln zu prüfen, Kontakt zu dem betreffenden Unternehmer aufnimmt und ihn zur Teilnahme am AS-Verfahren einlädt, unabhängig davon, ob die Teilnahme dieses Unternehmers verpflichtend ist oder nicht.
+(9)
+Die Mitgliedstaaten sorgen dafür, dass in ihrem Hoheitsgebiet niedergelassene Unternehmer, die von einer zuständigen AS-Stelle kontaktiert werden, diese AS-Stelle darüber informieren, ob sie mit der Teilnahme an dem vorgeschlagenen AS-Verfahren einverstanden sind. Der Unternehmer antwortet der AS-Stelle innerhalb einer angemessenen Frist, die 20 Arbeitstage nicht überschreiten darf. Bei komplexen Streitigkeiten oder unter außergewöhnlichen Umständen kann die betreffende AS-Stelle diese Frist verlängern, die in keinem Fall 30 Arbeitstage überschreiten darf. Die AS-Stelle unterrichtet den Verbraucher über die Verlängerung der Frist, sofern anwendbar.
+Antwortet der Unternehmer nicht innerhalb der in Unterabsatz 1 festgelegten Frist, kann die AS-Stelle davon ausgehen, dass der Unternehmer die Teilnahme am AS-Verfahren abgelehnt hat und den Fall schließen. Die AS-Stelle informiert den Verbraucher entsprechend. Die Folgen der Nichtbeantwortung werden in nationalen Rechtsvorschriften festgelegt.
+Die Antwortpflicht gemäß Unterabsatz 1 gilt nicht in folgenden Fällen:
+a)
+der Unternehmer ist zur Teilnahme am AS-Verfahren verpflichtet;
+b)
+bei der AS können Ergebnissen erzielt werden, ohne dass der Unternehmer der Teilnahme am AS-Verfahren zustimmt; oder
+c)
+der Unternehmer hat sich bereits vertraglich verpflichtet, AS-Stellen zur Beilegung von Streitigkeiten mit Verbrauchern einzuschalten.
+Artikel 6
+Fachwissen, Unabhängigkeit und Unparteilichkeit
+(1)
+Die Mitgliedstaaten sorgen dafür, dass die mit AS betrauten natürlichen Personen über das erforderliche Fachwissen verfügen und unabhängig und unparteiisch sind. Dies ist dadurch zu gewährleisten, dass sichergestellt wird, dass diese Personen
+a)
+über das Wissen und die Fähigkeiten verfügen, die im Bereich der alternativen oder der gerichtlichen Beilegung verbraucherrechtlicher Streitigkeiten erforderlich sind, sowie ein allgemeines Rechtsverständnis und, wenn sie grenzübergreifende Streitigkeiten bearbeiten, ein allgemeines Verständnis des internationalen Privatrechts besitzen;
+b)
+für einen Zeitraum berufen werden, der ausreichend lang ist, um die Unabhängigkeit ihres Handelns zu gewährleisten, und nicht ohne triftigen Grund ihres Amtes enthoben werden können;
+c)
+an keine Weisungen einer Partei oder ihrer Vertreter gebunden sind;
+d)
+in einer Weise vergütet werden, die nicht mit dem Ergebnis des Verfahrens im Zusammenhang steht;
+e)
+der AS-Stelle unverzüglich alle Umstände offenlegen, die ihre Unabhängigkeit und Unparteilichkeit beeinträchtigen oder Interessenkonflikte mit einer der Parteien der Streitigkeit, die sie beilegen sollen, entstehen lassen könnten oder diesen Eindruck erwecken könnten. Die Verpflichtung zur Offenlegung solcher Umstände gilt ununterbrochen während des gesamten AS-Verfahrens. Sie gilt nicht, wenn die AS-Stelle nur aus einer natürlichen Person besteht.
+(2)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen über Verfahren verfügen, mit denen sichergestellt wird, dass — falls Umstände nach Absatz 1 Buchstabe e vorliegen —
+a)
+die betreffende natürliche Person durch eine andere natürliche Person ersetzt wird, die mit der Durchführung des AS-Verfahrens betraut wird, oder anderenfalls
+b)
+die betreffende natürliche Person auf die Durchführung des AS-Verfahrens verzichtet und, soweit möglich, die AS-Stelle den Parteien vorschlägt, eine andere entsprechend befugte AS-Stelle mit der Streitigkeit zu befassen; oder anderenfalls
+c)
+die Umstände den Parteien offengelegt werden und die betreffende natürliche Person nur dann ermächtigt wird, das AS-Verfahren fortzusetzen, wenn die Parteien keine Einwände erhoben haben, nachdem sie über die Umstände und über ihr Recht, Einwände zu erheben, unterrichtet wurden.
+Dieser Absatz lässt Artikel 9 Absatz 2 Buchstabe a unberührt.
+Besteht die AS-Stelle nur aus einer natürlichen Person, gilt allein Unterabsatz 1 Buchstaben b und c dieses Absatzes.
+(3)
+Wenn Mitgliedstaaten beschließen, Verfahren gemäß Artikel 2 Absatz 2 Buchstabe a als AS-Verfahren gemäß dieser Richtlinie zu gestatten, so sorgen sie dafür, dass diese Verfahren zusätzlich zu den allgemeinen Anforderungen gemäß den Absätzen 1 und 5 den folgenden spezifischen Anforderungen genügen:
+a)
+Die mit der Streitbeilegung betrauten natürlichen Personen werden von einem kollegialen Gremium ernannt oder gehören einem solchen an, das sich aus jeweils der gleichen Anzahl von Vertretern von Verbraucherverbänden und von Vertretern des Unternehmers zusammensetzt, und werden nach einem transparenten Verfahren ernannt;
+aa)
+wird eine Streitigkeit von einer AS-Stelle bearbeitet und werden die mit der Streitbeilegung betrauten natürlichen Personen ausschließlich von einem einzelnen Unternehmer beschäftigt oder vergütet, so hat die AS-Stelle nur Zugang zu den Daten, die sich unmittelbar auf den Fall beziehen und von dem Unternehmer oder dem Verbraucher eigens zur Verfügung gestellt werden;
+b)
+die Amtszeit der mit der Streitbeilegung betrauten natürlichen Personen beträgt mindestens drei Jahre, damit die Unabhängigkeit ihres Handelns gewährleistet ist;
+c)
+die mit der Streitbeilegung betrauten natürlichen Personen verpflichten sich, für einen Zeitraum von drei Jahren nach Ablauf ihrer in der Streitbeilegungsstelle zurückgelegten Amtszeit weder für den Unternehmer noch für einen Berufs- oder Wirtschaftsverband, dessen Mitglied der Unternehmer ist, tätig zu sein;
+d)
+die Streitbeilegungsstelle hat keine hierarchische oder funktionale Beziehung zu dem Unternehmer und ist von den betrieblichen Einheiten des Unternehmers eindeutig getrennt und ihr steht für die Wahrnehmung ihrer Aufgaben ein ausreichender Haushalt, der vom allgemeinen Haushalt des Unternehmers getrennt ist, zur Verfügung.
+(4)
+Wenn die mit der AS betrauten natürlichen Personen ausschließlich von einem Berufs- oder Wirtschaftsverband, dessen Mitglied der Unternehmer ist, beschäftigt oder vergütet werden, sorgen die Mitgliedstaaten dafür, dass ihnen zusätzlich zu den allgemeinen Anforderungen gemäß den Absätzen 1 und 5 ein getrennter zweckgebundener Haushalt in ausreichender Höhe für die Erfüllung ihrer Aufgaben zur Verfügung steht.
+Dieser Absatz gilt nicht, wenn die betreffenden natürlichen Personen einem kollegialen Gremium angehören, das mit einer jeweils gleichen Anzahl von Vertretern des Berufs- oder Wirtschaftsverbands, von dem sie beschäftigt oder vergütet werden, und von Verbraucherverbänden besetzt ist.
+(5)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen, bei denen die mit der Streitbeilegung betrauten natürlichen Personen einem kollegialen Gremium angehören, mit einer jeweils gleichen Anzahl von Vertretern der Verbraucherinteressen und von Vertretern der Unternehmerinteressen besetzt sind.
+(6)
+Für die Zwecke von Absatz 1 Buchstabe a des vorliegenden Artikels sorgen die Mitgliedstaaten dafür, dass die AS-Stellen die erforderlichen Schulungen für die mit der AS betrauten natürlichen Personen zur Verfügung stellen. Die zuständigen Behörden überwachen die von den AS-Stellen erstellten Schulungsprogramme auf der Grundlage der Informationen, die ihnen gemäß Artikel 19 Absatz 3 Buchstabe g übermittelt werden.
+Artikel 7
+Transparenz
+(1)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen auf ihren Websites, auf Anfrage auf einem dauerhaften Datenträger sowie auf jede andere Weise, die sie für geeignet halten, in eindeutiger und leicht verständlicher Weise folgende Informationen öffentlich zugänglich machen:
+a)
+ihre Kontaktangaben, einschließlich Postanschrift und E-Mail-Adresse;
+b)
+die Tatsache, dass die AS-Stellen in einer Liste gemäß Artikel 20 Absatz 2 geführt sind;
+c)
+welche natürlichen Personen mit der AS betraut sind, wie sie ernannt werden und wie lange ihre Amtszeit dauert;
+d)
+das Fachwissen, die Unparteilichkeit und die Unabhängigkeit der mit der AS betrauten Personen, wenn sie ausschließlich von dem Unternehmer beschäftigt oder vergütet werden;
+e)
+gegebenenfalls ob sie Netzwerken von AS-Stellen zur Erleichterung grenzübergreifender Streitbeilegung angehören;
+f)
+für welche Arten von Streitigkeiten sie zuständig sind, einschließlich etwaiger Schwellenwerte;
+g)
+welche Verfahrensregeln für die Beilegung einer Streitigkeit gelten sowie die Gründe, aus denen eine AS-Stelle im Einklang mit Artikel 5 Absatz 4 es ablehnen kann, eine bestimmte Streitigkeit zu bearbeiten;
+h)
+in welchen Sprachen Beschwerden bei der AS-Stelle eingereicht werden können und in welchen Sprachen das AS-Verfahren geführt wird;
+i)
+auf welche Regelungen sich die AS-Stelle bei der Streitbeilegung stützen kann (zum Beispiel Rechtsvorschriften, Billigkeitserwägungen, Verhaltenskodizes);
+j)
+welche Vorbedingungen die Parteien gegebenenfalls erfüllen müssen, damit ein AS-Verfahren eingeleitet werden kann, einschließlich der Bedingung, dass der Verbraucher versucht haben muss, die Angelegenheit unmittelbar mit dem Unternehmer zu lösen;
+k)
+ob die Parteien das Verfahren abbrechen können;
+l)
+die Kosten, die gegebenenfalls von den Parteien zu tragen sind, einschließlich der Regelungen zur Kostentragung am Ende des Verfahrens;
+m)
+die durchschnittliche Dauer des AS-Verfahrens;
+n)
+die Rechtswirkung des Ergebnisses des AS-Verfahrens, einschließlich gegebenenfalls der Sanktionen bei Nichtbefolgung im Fall einer die Parteien bindenden Entscheidung;
+o)
+gegebenenfalls die Vollstreckbarkeit der AS-Entscheidung;
+p)
+gegebenenfalls Kontaktangaben der nationalen Behörden, die für die Durchsetzung von Rechtsakten der Union und der Mitgliedstaaten über unlautere Geschäftspraktiken und missbräuchliche Klauseln zuständig sind.
+(2)
+Die Mitgliedstaaten sorgen dafür, dass die AS-Stellen mindestens alle zwei Jahre Tätigkeitsberichte auf ihren Websites öffentlich zugänglich machen. Darüber hinaus schreiben die Mitgliedstaaten vor, dass die AS-Stellen diese Tätigkeitsberichte auf Anfrage auf einem dauerhaften Datenträger sowie auf jede andere Weise, die die AS-Stellen für geeignet halten, zur Verfügung stellen. Diese Berichte enthalten folgende Informationen sowohl zu inländischen als auch zu grenzübergreifenden Streitigkeiten:
+a)
+Anzahl der eingegangenen Streitigkeiten und Art der Beschwerden, auf die sie sich beziehen;
+b)
+systematische oder signifikante Problemstellungen, die häufig auftreten und zu Streitigkeiten zwischen Verbrauchern und Unternehmern führen; diese Informationen können von Empfehlungen begleitet sein, wie derartige Probleme in Zukunft vermieden oder gelöst werden können, um die Standards der Unternehmer zu erhöhen und den Austausch von Informationen und bewährten Praktiken zu fördern;
+c)
+Prozentsatz der Streitigkeiten, deren Bearbeitung eine AS-Stelle abgelehnt hat und prozentualer Anteil der verschiedenen Gründe für eine solche Ablehnung gemäß Artikel 5 Absatz 4;
+d)
+bei den in Artikel 2 Absatz 2 Buchstabe a genannten Verfahren den jeweiligen Prozentsatz der zugunsten des Verbrauchers und zugunsten des Unternehmers vorgeschlagenen oder auferlegten Lösungen und der durch gütliche Einigung gelösten Streitigkeiten;
+e)
+Prozentsatz der AS-Verfahren, die ergebnislos abgebrochen wurden und, sofern bekannt, die Gründe für den Abbruch;
+f)
+durchschnittlicher Zeitaufwand für die Lösung von Streitigkeiten;
+g)
+sofern bekannt, Prozentsatz der Fälle, in denen sich die Parteien an die Ergebnisse der AS-Verfahren gehalten haben.
+—————
+Artikel 8
+Effektivität
+Die Mitgliedstaaten sorgen dafür, dass AS-Verfahren effektiv sind und die folgenden Anforderungen erfüllen:
+a)
+Das AS-Verfahren ist für beide Parteien online und offline verfügbar und leicht zugänglich, und zwar unabhängig davon, wo sie sind;
+b)
+die Parteien haben Zugang zu dem Verfahren, ohne einen Rechtsanwalt oder einen Rechtsberater beauftragen zu müssen, aber das Verfahren nimmt den Parteien nicht das Recht auf unabhängige Beratung oder darauf, sich in jedem Verfahrensstadium von einem Dritten vertreten oder unterstützen zu lassen;
+c)
+das AS-Verfahren ist für Verbraucher entweder kostenlos oder gegen eine Schutzgebühr zugänglich;
+d)
+die AS-Stelle, bei der eine Beschwerde eingereicht wurde, benachrichtigt die Parteien der Streitigkeit, sobald sie alle Unterlagen mit den erforderlichen Informationen zur Beschwerde erhalten hat;
+e)
+das Ergebnis des AS-Verfahrens ist binnen 90 Kalendertagen nach Eingang der vollständigen Beschwerdeakte bei der AS-Stelle verfügbar. Bei hoch komplexen Streitigkeiten kann die mit der Beilegung betraute AS-Stelle die Frist von 90 Kalendertagen nach eigenem Ermessen verlängern. Die Parteien sind von jeder Verlängerung dieser Frist und von der zu erwartenden Zeitspanne bis zur Beilegung der Streitigkeit zu unterrichten.
+Artikel 9
+Fairness
+(1)
+Die Mitgliedstaaten sorgen dafür, dass in AS-Verfahren
+a)
+die Parteien die Möglichkeit haben, innerhalb einer angemessenen Frist ihre Meinung zu äußern, von der AS-Stelle die von der Gegenpartei vorgebrachten Argumente, Beweise, Unterlagen und Fakten sowie etwaige Feststellungen und Gutachten von Experten zu erhalten und hierzu Stellung nehmen zu können;
+b)
+die Parteien darüber unterrichtet werden, dass sie keinen Rechtsanwalt oder Rechtsberater beauftragen müssen, sich jedoch in jedem Verfahrensstadium von unabhängiger Seite beraten oder von einer dritten Partei vertreten oder unterstützen lassen können;
+c)
+den Parteien das Ergebnis des AS-Verfahrens schriftlich oder auf einem dauerhaften Datenträger mitgeteilt wird und sie eine Darlegung der Gründe, auf denen es basiert, erhalten.
+(2)
+Die Mitgliedstaaten sorgen dafür, dass in AS-Verfahren, die auf eine Beilegung der Streitigkeit durch Vorschlag einer Lösung abzielen,
+a)
+die Parteien in jedem Stadium die Möglichkeit haben, das Verfahren abzubrechen, wenn sie die Durchführung oder den Ablauf des Verfahrens für unbefriedigend erachten. Sie müssen vor Einleitung des Verfahrens von diesem Recht unterrichtet werden. Wenn nationale Rechtsvorschriften eine verpflichtende Teilnahme des Unternehmers an AS-Verfahren vorsehen, gilt dieser Buchstabe ausschließlich für den Verbraucher;
+b)
+die Parteien über Folgendes informiert werden, bevor sie einer vorgeschlagenen Lösung zustimmen oder diese befolgen:
+i)
+dass sie die Wahl haben, der vorgeschlagenen Lösung zuzustimmen oder diese zu befolgen oder nicht;
+ii)
+dass die Beteiligung an dem Verfahren die Möglichkeit nicht ausschließt, die Durchsetzung ihrer Rechte vor Gericht zu suchen;
+iii)
+dass die vorgeschlagene Lösung anders sein kann als das Ergebnis eines Gerichtsverfahrens, in dem Rechtsvorschriften angewandt werden;
+c)
+die Parteien über die Rechtswirkungen informiert werden, die die Zustimmung zu einer vorgeschlagenen Lösung oder die Befolgung einer vorgeschlagenen Lösung hat, bevor sie einer vorgeschlagenen Lösung zustimmen oder diese befolgen;
+d)
+den Parteien eine angemessene Überlegungsfrist eingeräumt wird, bevor sie einer vorgeschlagenen Lösung oder einer gütlichen Einigung zustimmen.
+(3)
+Sehen AS-Verfahren im Einklang mit nationalem Recht vor, dass ihre Ergebnisse für den Unternehmer verbindlich werden, sobald der Verbraucher die vorgeschlagene Lösung akzeptiert hat, so gilt Artikel 9 Absatz 2 nur für den Verbraucher.
+Artikel 10
+Handlungsfreiheit
+(1)
+Die Mitgliedstaaten stellen sicher, dass eine Vereinbarung zwischen einem Verbraucher und einem Unternehmer darüber, Beschwerden bei einer AS-Stelle einzureichen, für den Verbraucher nicht verbindlich ist, wenn sie vor dem Entstehen der Streitigkeit getroffen wurde und wenn sie dazu führt, dass dem Verbraucher das Recht entzogen wird, die Gerichte zur Beilegung des Streitfalls anzurufen.
+(2)
+Die Mitgliedstaaten stellen sicher, dass bei AS-Verfahren, bei denen die Streitigkeit durch das Auferlegen einer verbindlichen Lösung beigelegt werden soll, die auferlegte Lösung nur dann verbindlich für die Parteien sein kann, wenn die Parteien vorher über den verbindlichen Charakter der Lösung informiert wurden und sie dies ausdrücklich akzeptiert haben. Die ausdrückliche Zustimmung des Unternehmers ist nicht erforderlich, wenn in den nationalen Rechtsvorschriften bestimmt ist, dass die Lösungen für die Unternehmer verbindlich sind.
+Artikel 11
+Rechtmäßigkeit
+(1)
+Die Mitgliedstaaten sorgen dafür, dass in AS-Verfahren, bei denen die Streitigkeit mittels einer dem Verbraucher auferlegten Lösung beigelegt werden soll,
+a)
+die auferlegte Lösung — sofern keine Rechtskollision vorliegt — nicht dazu führen darf, dass der Verbraucher den Schutz verliert, der ihm durch die Bestimmungen gewährt wird, von denen nicht durch Vereinbarung gemäß dem Recht des Mitgliedstaats, in dem der Verbraucher und der Unternehmer ihren gewöhnlichen Aufenthalt haben, abgewichen werden darf;
+b)
+die von der AS-Stelle auferlegte Lösung — sofern eine Rechtskollision vorliegt, bei der das für den Kauf- oder Dienstleistungsvertrag geltende Recht gemäß Artikel 6 Absätze 1 und 2 der Verordnung (EG) Nr. 593/2008 bestimmt wird — nicht dazu führen darf, dass der Verbraucher den Schutz verliert, der ihm durch die Bestimmungen gewährt wird, von denen nicht durch Vereinbarung gemäß dem Recht des Mitgliedstaats, in dem er seinen gewöhnlichen Aufenthalt hat, abgewichen werden darf;
+c)
+die von der AS-Stelle auferlegte Lösung — sofern eine Rechtskollision vorliegt, bei der das für den Kauf- oder Dienstleistungsvertrag geltende Recht gemäß Artikel 5 Absätze 1 bis 3 des Übereinkommens von Rom vom 19. Juni 1980 über das auf vertragliche Schuldverhältnisse anzuwendende Recht bestimmt wird — nicht dazu führen darf, dass der Verbraucher den Schutz verliert, der ihm durch die zwingenden Vorschriften des Rechts des Mitgliedstaats, in dem er seinen gewöhnlichen Aufenthalt hat, gewährt wird.
+(2)
+Für die Zwecke dieses Artikels wird der „gewöhnliche Aufenthalt“ nach Maßgabe der Verordnung (EG) Nr. 593/2008 bestimmt.
+Artikel 12
+Auswirkung von AS-Verfahren auf Verjährungsfristen
+(1)
+Die Mitgliedstaaten stellen sicher, dass die Parteien, die zur Beilegung einer Streitigkeit AS-Verfahren in Anspruch nehmen, deren Ergebnis nicht verbindlich ist, im Anschluss daran nicht durch den Ablauf der Verjährungsfristen während des AS-Verfahrens daran gehindert werden, in Bezug auf dieselbe Streitigkeit ein Gerichtsverfahren einzuleiten.
+(2)
+Absatz 1 gilt unbeschadet der Bestimmungen über die Verjährung in internationalen Übereinkommen, denen die Mitgliedstaaten angehören.
+KAPITEL III
+INFORMATION UND KOOPERATION
+Artikel 13
+Information der Verbraucher durch Unternehmer
+(1)
+Die Mitgliedstaaten sorgen dafür, dass in ihrem Hoheitsgebiet niedergelassene Unternehmer die Verbraucher über die AS-Stelle oder AS-Stellen in Kenntnis setzen, von der/denen diese Unternehmer erfasst werden, sofern diese Unternehmer sich verpflichten oder verpflichtet sind, diese Stellen zur Beilegung von Streitigkeiten mit Verbrauchern einzuschalten. Zu dieser Information gehört die Website-Adresse der betreffenden AS-Stelle oder AS-Stellen.
+(2)
+Die in Absatz 1 genannten Informationen werden an folgenden Stellen aufgeführt:
+a)
+auf der Website des Unternehmers — soweit vorhanden — in klarer, hervorgehobener, verständlicher und leicht zugänglicher Weise,
+b)
+in den allgemeinen Geschäftsbedingungen für Kauf- oder Dienstleistungsverträge zwischen dem Unternehmer und einem Verbraucher.
+(3)
+Die Mitgliedstaaten sorgen dafür, dass in den Fällen, in denen eine Streitigkeit zwischen einem Verbraucher und einem in ihren Hoheitsgebieten niedergelassenen Unternehmer im Anschluss an das direkte Einreichen einer Beschwerde durch den Verbraucher beim Unternehmer nicht beigelegt werden konnte, der Unternehmer verpflichtet ist, dem Verbraucher die Informationen gemäß Absatz 1 bereitzustellen.
+Artikel 14
+Unterstützung bei grenzübergreifenden Streitigkeiten
+(1)
+Die Mitgliedstaaten sorgen dafür, dass Verbraucher und Unternehmer bei grenzübergreifenden Streitigkeiten Unterstützung erhalten können, um ihren Zugang zu der bzw. den für ihre grenzübergreifende Streitigkeit zuständigen AS-Stelle(n) zu erleichtern.
+(2)
+Jeder Mitgliedstaat benennt eine AS-Kontaktstelle, die für die in Absatz 1 genannte Aufgabe zuständig ist. Die Mitgliedstaaten übertragen die Zuständigkeit für den Betrieb der AS-Kontaktstellen ihrem dem Netzwerk der Europäischen Verbraucherzentren angeschlossenen Zentrum oder, falls dies nicht möglich ist, Verbraucherverbänden oder einer anderen Einrichtung, die im Bereich des Verbraucherschutzes tätig ist.
+(3)
+Wenn Verbraucher bei grenzübergreifenden Streitigkeiten um Unterstützung ersuchen, nutzen sie die AS-Kontaktstelle am Ort ihres Wohnsitzes und Unternehmer die AS-Kontaktstelle am Ort ihrer Niederlassung.
+(4)
+Die Mitgliedstaaten sorgen dafür, dass die AS-Kontaktstellen auf Anfrage die Kommunikation zwischen den Parteien und der zuständigen AS-Stelle erleichtern. Diese Erleichterung erfolgt durch mindestens folgende Aufgaben:
+a)
+Hilfe bei der Einreichung der Beschwerde und, soweit angemessen, der einschlägigen Unterlagen;
+b)
+sofern erforderlich, Unterstützung der Parteien durch Bereitstellung der Ergebnisse der maschinellen Übersetzung von Informationen, Unterlagen oder Verfahrensregeln;
+c)
+Bereitstellung allgemeiner Informationen über die Verbraucherrechte auf Unionsebene und auf nationaler Ebene für die Parteien;
+d)
+Erläuterungen für die Parteien zu den von den betreffenden AS-Stellen angewandten Verfahrensregeln;
+e)
+Information des Verbrauchers über andere Möglichkeiten des Rechtschutzes, wenn eine Streitbeilegung im Wege eines AS-Verfahrens nicht möglich ist.
+(5)
+Die Mitgliedstaaten können den AS-Kontaktstellen das Recht einräumen, Verbrauchern und Unternehmern Unterstützung nach diesem Artikel zu leisten, wenn diese sich in Bezug auf inländische Streitigkeiten an AS-Stellen wenden.
+(6)
+Die Mitgliedstaaten schreiben vor, dass alle Akteure, die Verbraucher bei grenzübergreifenden oder inländischen Streitigkeiten unterstützen, bei der Durchführung ihrer Tätigkeiten den Verbrauchern in vollständiger Transparenz einschlägige Informationen zur Verfügung stellen, einschließlich Informationen über Verfahrensregeln und etwaige zu entrichtende Gebühren, und dabei nach Treu und Glauben handeln.
+Artikel 15
+Allgemeine Informationen
+(1)
+Die Mitgliedstaaten sorgen dafür, dass die AS-Stellen, die Zentren des Europäischen Netzes der Verbraucherzentren und gegebenenfalls die gemäß Artikel 14 Absatz 2 benannten Einrichtungen auf ihren Websites durch einen Link zur Website der Kommission und, wann immer möglich, auf einem dauerhaften Datenträger in ihren Räumlichkeiten die in Artikel 20 Absatz 4 genannte Liste der AS-Stellen öffentlich zugänglich machen.
+(2)
+Die Mitgliedstaaten regen an, dass einschlägige Verbraucher- und Wirtschaftsverbände auf ihren Websites und in jeder anderen Weise, die sie für geeignet halten, die in Artikel 20 Absatz 4 genannte Liste der AS-Stellen öffentlich zugänglich machen.
+(3)
+Die Kommission und die Mitgliedstaaten sorgen für eine angemessene Verbreitung der Informationen darüber, wie die Verbraucher Zugang zu AS-Verfahren zur Beilegung von Streitigkeiten im Rahmen dieser Richtlinie erhalten können.
+(4)
+Die Kommission und die Mitgliedstaaten ergreifen flankierende Maßnahmen, um die Verbraucher- und Berufsverbände zu ermutigen, auf Unions- und auf nationaler Ebene die Kenntnis von AS-Stellen und ihren Verfahren zu verbessern und die Inanspruchnahme von AS durch Unternehmer und Verbraucher zu fördern. Diese Vereinigungen werden ferner ermutigt, den Verbrauchern Informationen über die zuständigen AS-Stellen bereitzustellen, wenn Verbraucher sich mit Beschwerden an sie wenden.
+Artikel 16
+Kooperation und Erfahrungsaustausch zwischen AS-Stellen
+(1)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen bei der Beilegung grenzübergreifender Streitigkeiten kooperieren und sich regelmäßig über bewährte Verfahren zur Beilegung von grenzübergreifenden und inländischen Streitigkeiten austauschen.
+(2)
+Die Kommission unterstützt und erleichtert die Vernetzung nationaler AS-Stellen sowie den Austausch und die Verbreitung ihrer bewährten Verfahren und Erfahrungen.
+(3)
+Gibt es für einen bestimmten Sektor auf Ebene der Union ein Netzwerk von AS-Stellen zur Erleichterung der Beilegung grenzübergreifender Streitigkeiten, so fördern die Mitgliedstaaten den Beitritt von AS-Stellen, die sich mit Streitigkeiten aus diesem Sektor befassen, zu diesem Netzwerk.
+(4)
+Die Kommission veröffentlicht eine Liste mit den Namen und Kontaktangaben der in Absatz 3 genannten Netzwerke. Die Kommission aktualisiert diese Liste, sobald dies erforderlich ist.
+Artikel 17
+Kooperation zwischen AS-Stellen und den für die Durchsetzung der Unionsrechtsakte über Verbraucherschutz zuständigen nationalen Behörden
+(1)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen und nationale Behörden, die für die Durchsetzung der Unionsrechtsakte über Verbraucherschutz der Union zuständig sind, miteinander kooperieren.
+(2)
+Die Kooperation gemäß Absatz 1 umfasst insbesondere den Austausch von Informationen über Praktiken in spezifischen Wirtschaftssektoren, über die wiederholt Beschwerden von Verbrauchern eingegangen sind, auch zu unlauteren Geschäftspraktiken oder missbräuchlichen Klauseln. Dazu gehört auch, dass die nationalen Behörden AS-Stellen technische Bewertungen und Informationen zur Verfügung stellen, wenn diese für die Bearbeitung individueller Streitigkeiten erforderlich und bereits verfügbar sind.
+(3)
+Die Mitgliedstaaten sorgen dafür, dass die Kooperation und der Informationsaustausch gemäß den Absätzen 1 und 2 dieses Artikels den Bestimmungen der Verordnung (EU) 2016/679 über den Schutz personenbezogener Daten entsprechen.
+(4)
+Dieser Artikel gilt unbeschadet der Bestimmungen über das Berufs- und Geschäftsgeheimnis, die für nationale Behörden gelten, die Unionsrechtsakte über Verbraucherschutz durchsetzen. Die AS-Stellen unterliegen der beruflichen Geheimhaltungspflicht oder gleichwertigen Verpflichtungen zur Vertraulichkeit gemäß den Rechtsvorschriften der Mitgliedstaaten, in denen sie eingerichtet sind.
+KAPITEL IV
+ROLLE DER ZUSTÄNDIGEN BEHÖRDEN UND DER KOMMISSION
+Artikel 18
+Benennung der zuständigen Behörden
+(1)
+Jeder Mitgliedstaat benennt eine zuständige Behörde, die die in den Artikeln 19 und 20 genannten Aufgaben ausübt. Jeder Mitgliedstaat kann mehr als eine zuständige Behörde benennen. In diesem Fall legt er fest, welche der zuständigen Behörden die zentrale Anlaufstelle für die Kommission ist. Jeder Mitgliedstaat teilt der Kommission die zuständige Behörde oder gegebenenfalls die zuständigen Behörden mit, einschließlich der zentralen Anlaufstelle, die er benannt hat.
+(2)
+Die Kommission erstellt eine Liste der ihr gemäß Absatz 1 gemeldeten zuständigen Behörden, in der gegebenenfalls auch die zentralen Anlaufstellen aufgeführt sind, und veröffentlicht diese Liste im Amtsblatt der Europäischen Union.
+Artikel 19
+Informationen, die den zuständigen Behörden von den Streitbeilegungsstellen mitzuteilen sind
+(1)
+Die Mitgliedstaaten sorgen dafür, dass in ihrem Hoheitsgebiet eingerichtete Streitbeilegungsstellen, die als AS-Stellen gemäß dieser Richtlinie angesehen und in eine Liste gemäß Artikel 20 Absatz 2 aufgenommen werden möchten, der zuständigen Behörde Folgendes mitteilen:
+a)
+ihren Namen, Kontaktangaben und Website-Adresse;
+b)
+Informationen zu ihrer Struktur und Finanzierung, darunter Informationen zu den mit Streitbeilegung betrauten natürlichen Personen sowie dazu, wie sie vergütet werden, wie lange ihre Amtszeit ist und von wem sie beschäftigt werden;
+c)
+ihre Verfahrensregeln;
+d)
+gegebenenfalls ihre Gebühren;
+e)
+die durchschnittliche Dauer des Streitbeilegungsverfahrens;
+f)
+in welchen Sprachen Beschwerden eingereicht werden können und in welchen Sprachen das Streitbeilegungsverfahren geführt werden kann;
+g)
+eine Erklärung zu den Arten von Streitigkeiten, die unter das Streitbeilegungsverfahren fallen;
+h)
+die Gründe, aus denen die Streitbeilegungsstelle die Bearbeitung einer bestimmten Streitigkeit gemäß Artikel 5 Absatz 4 ablehnen kann;
+i)
+eine mit Gründen versehene Erklärung dazu, ob die Stelle als in den Geltungsbereich dieser Richtlinie fallende AS-Stelle zu qualifizieren ist und ob sie die Qualitätsanforderungen nach Kapitel II erfüllt.
+Ergeben sich Änderungen hinsichtlich der in den Buchstaben a bis h genannten Informationen, so teilen die AS-Stellen der zuständigen Behörde diese Änderungen ohne unnötige Verzögerung mit.
+(2)
+Wenn die Mitgliedstaaten beschließen, Verfahren gemäß Artikel 2 Absatz 2 Buchstabe a zuzulassen, sorgen sie dafür, dass AS-Stellen, die solche Verfahren durchführen, der zuständigen Behörde neben den Angaben und Erklärungen gemäß Absatz 1 auch die Informationen übermitteln, die erforderlich sind, um die Einhaltung der besonderen zusätzlichen Anforderungen an die Unabhängigkeit und Transparenz nach Artikel 6 Absatz 3 zu beurteilen.
+(3)
+Die Mitgliedstaaten sorgen dafür, dass AS-Stellen den zuständigen Behörden alle zwei Jahre Informationen über Folgendes mitteilen:
+a)
+Anzahl der eingegangenen Streitigkeiten und Art der Beschwerden, auf die sie sich beziehen;
+b)
+Prozentsatz der AS-Verfahren, die ergebnislos abgebrochen wurden;
+c)
+durchschnittlicher Zeitaufwand bei der Lösung der eingegangenen Streitfälle;
+d)
+sofern bekannt, Prozentsatz der Fälle, in denen sich die Parteien an die Ergebnisse der AS-Verfahren gehalten haben;
+e)
+systematische oder signifikante Problemstellungen, die häufig auftreten und zu Streitigkeiten zwischen Verbrauchern und Unternehmern führen. Die diesbezüglichen Informationen können von Empfehlungen begleitet sein, wie derartige Probleme in Zukunft vermieden oder gelöst werden können;
+f)
+gegebenenfalls eine Einschätzung der Effektivität ihrer Kooperation mit Netzwerken von AS-Stellen zur Erleichterung grenzübergreifender Streitbeilegung;
+g)
+gegebenenfalls Schulungen für die natürlichen Personen, die mit AS betraut sind, gemäß Artikel 6 Absatz 6;
+h)
+eine Einschätzung der Effektivität des von der betreffenden Stelle angebotenen AS-Verfahrens und der Möglichkeiten zur Verbesserung ihrer Leistungsfähigkeit.
+Artikel 20
+Rolle der zuständigen Behörden und der Kommission
+(1)
+Jede zuständige Behörde beurteilt insbesondere aufgrund der Informationen, die sie gemäß Artikel 19 Absatz 1 erhalten hat, ob die ihr gemeldeten Streitbeilegungsstellen als AS-Stellen im Sinne dieser Richtlinie anzusehen sind und die Qualitätsanforderungen von Kapitel II und von nationalen Durchführungsbestimmungen, einschließlich nationaler Bestimmungen, die — im Einklang mit dem Unionsrecht — über die Anforderungen dieser Richtlinie hinausgehen, erfüllen.
+Zudem führen die zuständigen Behörden die erforderlichen Überprüfungen der Arbeitsweise und der Tätigkeiten der AS-Stellen durch, um die Erfüllung der Anforderungen dieser Richtlinie zu überwachen.
+(2)
+Jede zuständige Behörde erstellt auf der Grundlage der Beurteilung gemäß Absatz 1 eine Liste sämtlicher AS-Stellen, die ihr gemeldet wurden und bei denen die in Absatz 1 genannten Bedingungen erfüllt sind.
+Die Liste enthält folgende Angaben:
+a)
+Name, Kontaktangaben und Website-Adressen der im ersten Unterabsatz genannten AS-Stellen;
+b)
+gegebenenfalls ihre Gebühren;
+c)
+in welchen Sprachen Beschwerden bei der AS-Stelle eingereicht werden können und in welchen Sprachen das AS-Verfahren geführt werden kann;
+d)
+die Arten von Streitigkeiten, die unter das AS-Verfahren fallen;
+e)
+die Sektoren und Kategorien der Streitigkeiten, die von jeder AS-Stelle abgedeckt werden;
+f)
+gegebenenfalls Notwendigkeit der Anwesenheit der Parteien oder ihrer Vertreter, einschließlich der Erklärung der AS-Stelle, ob das AS-Verfahren als mündliches oder schriftliches Verfahren durchgeführt wird oder durchgeführt werden kann;
+g)
+Verbindlichkeit oder Unverbindlichkeit des Verfahrensergebnisses und
+h)
+die Gründe, aus denen die AS-Stelle die Bearbeitung einer bestimmten Streitigkeit gemäß Artikel 5 Absatz 4 ablehnen kann.
+Jede zuständige Behörde übermittelt der Kommission die im ersten Unterabsatz dieses Absatzes genannte Liste. Werden der zuständigen Behörde Änderungen gemäß Artikel 19 Absatz 1 Unterabsatz 2 mitgeteilt, so wird diese Liste ohne unnötige Verzögerung aktualisiert und die Kommission entsprechend informiert.
+Erfüllt eine gemäß dieser Richtlinie als AS-Stelle in einer Liste geführte Streitbeilegungsstelle die Anforderungen gemäß Absatz 1 nicht mehr, so nimmt die zuständige Behörde Kontakt mit dieser Streitbeilegungsstelle auf, teilt ihr mit, welche Anforderungen sie nicht erfüllt, und fordert sie auf, für deren unverzügliche Erfüllung zu sorgen. Erfüllt die Streitbeilegungsstelle nach Ablauf einer Frist von drei Monaten immer noch nicht die Anforderungen gemäß Absatz 1 dieses Artikels, so streicht die zuständige Behörde die Streitbeilegungsstelle von der in Unterabsatz 1 dieses Absatzes genannten Liste. Diese Liste wird ohne unnötige Verzögerung aktualisiert und die Kommission wird entsprechend informiert.
+(3)
+Hat ein Mitgliedstaat mehr als eine zuständige Behörde benannt, so werden die Liste und ihre Aktualisierungen gemäß Absatz 2 der Kommission über die in Artikel 18 Absatz 1 genannte zentrale Anlaufstelle übermittelt. Diese Liste und diese Aktualisierungen beziehen sich auf alle AS-Stellen, die in dem betreffenden Mitgliedstaat eingerichtet sind.
+(4)
+Die Kommission erstellt eine Liste der ihr gemäß Absatz 2 gemeldeten AS-Stellen und aktualisiert diese Liste bei jeder Mitteilung von Änderungen. Die Kommission macht diese Liste und ihre Aktualisierungen auf ihrer Website und auf einem dauerhaften Datenträger öffentlich zugänglich. Die Kommission übermittelt diese Liste und ihre Aktualisierungen den zuständigen Behörden. Hat ein Mitgliedstaat eine einzige Anlaufstelle gemäß Artikel 18 Absatz 1 benannt, übermittelt die Kommission die Liste und ihre Aktualisierungen der einzigen Anlaufstelle.
+(5)
+Jede zuständige Behörde macht die konsolidierte Liste der in Absatz 4 genannten AS-Stellen auf ihrer Website öffentlich zugänglich, indem sie einen Link zu der entsprechenden Website der Kommission einstellt. Zusätzlich macht jede zuständige Behörde diese konsolidierte Liste auf einem dauerhaften Datenträger öffentlich zugänglich.
+(6)
+Bis zum 9. Juli 2018 und danach alle vier Jahre bis zum 1. November veröffentlicht jede zuständige Behörde einen Bericht über die Entwicklung und die Arbeitsweise von AS-Stellen und übermittelt ihn der Kommission. Dieser Bericht umfasst insbesondere
+a)
+eine Beschreibung der bewährten Verfahren von AS-Stellen;
+b)
+gegebenenfalls eine statistisch belegte Darlegung der Unzulänglichkeiten, die das Funktionieren von AS-Stellen zur Beilegung sowohl inländischer als auch grenzübergreifender Streitigkeiten behindern;
+c)
+gegebenenfalls Empfehlungen dazu, wie das effektive und effiziente Funktionieren von AS-Stellen verbessert werden könnte.
+(7)
+Hat ein Mitgliedstaat gemäß Artikel 18 Absatz 1 mehr als eine zuständige Behörde benannt, so wird der Bericht gemäß Absatz 6 dieses Artikels von der zentralen Anlaufstelle gemäß Artikel 18 Absatz 1 veröffentlicht. Dieser Bericht bezieht sich auf alle AS-Stellen, die in dem betreffenden Mitgliedstaat eingerichtet sind.
+(8)
+Bis zum 20. April 2026 entwickelt die Kommission ein benutzerfreundliches digitales interaktives Instrument, das Informationen über den Rechtsschutz für Verbraucher, einschließlich Informationen über die Nutzung der AS im grenzübergreifenden Kontext, sowie Links zu Informationen über Verbraucherrechte bietet. Dieses Instrument enthält auch die in Absatz 4 des vorliegenden Artikels genannte Liste der AS-Stellen und die Liste der gemäß Artikel 24 Absatz 4 gemeldeten AS-Kontaktstellen und enthält Links zu ihren Websites. Das Instrument umfasst auch eine Funktion der maschinellen Übersetzung, die den AS-Stellen und den AS-Kontaktstellen kostenlos zur Verfügung steht. Die Kommission macht das Instrument bekannt und sorgt für seine technische Pflege.
+Den Mitgliedstaaten wird nahegelegt, auf allen nationalen Websites, die einem ähnlichen Zweck dienen, einen deutlich sichtbaren Link zu dem in Unterabsatz 1 genannten Instrument bereitzustellen.
+Die zuständigen Behörden unterrichten die AS-Kontaktstellen und AS-Stellen über die in Unterabsatz 1 genannte Funktion der maschinellen Übersetzung.
+(9)
+Die Kommission richtet ein Netz der AS-Kontaktstellen ein.
+KAPITEL V
+SCHLUSSBESTIMMUNGEN
+Artikel 21
+Sanktionen
+Die Mitgliedstaaten legen fest, welche Sanktionen bei einem Verstoß gegen die insbesondere gemäß Artikel 13 erlassenen nationalen Vorschriften zu verhängen sind, und treffen die zu deren Durchsetzung erforderlichen Maßnahmen. Die vorgesehenen Sanktionen müssen wirksam, verhältnismäßig und abschreckend sein.
+Artikel 22
+Änderung der Verordnung (EG) Nr. 2006/2004
+Im Anhang der Verordnung (EG) Nr. 2006/2004 wird folgende Nummer angefügt:
+„20.
+Richtlinie 2013/11/EU des Europäischen Parlaments und des Rates vom 21. Mai 2013 über die alternative Beilegung verbraucherrechtlicher Streitigkeiten (ABl. L 165 vom 18.6.2013, S. 63): Artikel 13.“
+Artikel 23
+Änderung der Richtlinie 2009/22/EG
+In Anhang I der Richtlinie 2009/22/EG wird folgende Nummer angefügt:
+„14.
+Richtlinie 2013/11/EU des Europäischen Parlaments und des Rates vom 21. Mai 2013 über die alternative Beilegung verbraucherrechtlicher Streitigkeiten (ABl. L 165 vom 18.6.2013, S. 63): Artikel 13.“
+Artikel 24
+Mitteilungen
+(1)
+Bis zum 9. Juli 2015 teilen die Mitgliedstaaten der Kommission Folgendes mit:
+a)
+gegebenenfalls Namen und Kontaktangaben der gemäß Artikel 14 Absatz 2 benannten Einrichtungen und
+b)
+die gemäß Artikel 18 Absatz 1 benannten zuständigen Behörden, einschließlich gegebenenfalls der zentralen Anlaufstelle.
+Die Mitgliedstaaten teilen der Kommission etwaige spätere Änderungen dieser Angaben mit.
+(2)
+Bis zum 9. Januar 2016 übermitteln die Mitgliedstaaten der Kommission die erste Liste gemäß Artikel 20 Absatz 2.
+(3)
+Die Kommission übermittelt den Mitgliedstaaten die in Absatz 1 Buchstabe a genannten Informationen.
+(4)
+Die Mitgliedstaaten teilen der Kommission bis zum 20. März 2028 die Namen und Kontaktdaten der gemäß Artikel 14 Absatz 2 benannten AS-Kontaktstellen mit.
+Artikel 25
+Umsetzung
+(1)
+Die Mitgliedstaaten setzen die erforderlichen Rechts- oder Verwaltungsvorschriften in Kraft, um dieser Richtlinie spätestens am 9. Juli 2015 nachzukommen. Sie teilen der Kommission unverzüglich den Wortlaut dieser Rechtsvorschriften mit.
+Bei Erlass dieser Vorschriften nehmen die Mitgliedstaaten in den Vorschriften selbst oder durch einen Hinweis bei der amtlichen Veröffentlichung auf diese Richtlinie Bezug. Die Mitgliedstaaten regeln die Einzelheiten dieser Bezugnahme.
+(2)
+Die Mitgliedstaaten teilen der Kommission den Wortlaut der wichtigsten nationalen Rechtsvorschriften mit, die sie auf dem unter diese Richtlinie fallenden Gebiet erlassen.
+Artikel 26
+Bericht
+Bis zum 9. Juli 2019 und danach alle vier Jahre übermittelt die Kommission dem Europäischen Parlament, dem Rat und dem Europäischen Wirtschafts- und Sozialausschuss einen Bericht über die Anwendung dieser Richtlinie. In diesem Bericht wird auf die Entwicklung und Nutzung von AS-Stellen sowie auf die Auswirkungen dieser Richtlinie auf Verbraucher und Unternehmer, insbesondere auf die Kenntnis der Verbraucher und die Akzeptanz durch die Unternehmer, eingegangen. Diesem Bericht sind gegebenenfalls Vorschläge zur Änderung dieser Richtlinie beizufügen.
+Artikel 27
+Inkrafttreten
+Diese Richtlinie tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.
+Artikel 28
+Adressaten
+Diese Richtlinie ist an die Mitgliedstaaten gerichtet.
+(
+1
+) Richtlinie 2011/83/EU des Europäischen Parlaments und des Rates vom 25. Oktober 2011 über die Rechte der Verbraucher, zur Abänderung der Richtlinie 93/13/EWG des Rates und der Richtlinie 1999/44/EG des Europäischen Parlaments und des Rates sowie zur Aufhebung der Richtlinie 85/577/EWG des Rates und der Richtlinie 97/7/EG des Europäischen Parlaments und des Rates (ABl. L 304 vom 22.11.2011, S. 64, ELI: http://data.europa.eu/eli/dir/2011/83/oj).
+(
+2
+) Richtlinie (EU) 2019/771 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über bestimmte vertragsrechtliche Aspekte des Warenkaufs, zur Änderung der Verordnung (EU) 2017/2394 und der Richtlinie 2009/22/EG sowie zur Aufhebung der Richtlinie 1999/44/EG (ABl. L 136 vom 22.5.2019, S. 28, ELI: http://data.europa.eu/eli/dir/2019/771/oj).
+(
+3
+) Richtlinie (EU) 2019/770 des Europäischen Parlaments und des Rates vom 20. Mai 2019 über bestimmte vertragsrechtliche Aspekte der Bereitstellung digitaler Inhalte und digitaler Dienstleistungen (ABl. L 136 vom 22.5.2019, S. 1, ELI: http://data.europa.eu/eli/dir/2019/770/oj).
+(
+4
+) Verordnung (EU) Nr. 1215/2012 des Europäischen Parlaments und des Rates vom 12. Dezember 2012 über die gerichtliche Zuständigkeit und die Anerkennung und Vollstreckung von Entscheidungen in Zivil- und Handelssachen (ABl. L 351 vom 20.12.2012, S. 1, ELI: http://data.europa.eu/eli/reg/2012/1215/oj).
+(
+5
+) Verordnung (EU) 2016/679 des Europäischen Parlaments und des Rates vom 27. April 2016 zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten, zum freien Datenverkehr und zur Aufhebung der Richtlinie 95/46/EG (Datenschutz-Grundverordnung) (ABl. L 119 vom 4.5.2016, S. 1, ELI: http://data.europa.eu/eli/reg/2016/679/oj).
