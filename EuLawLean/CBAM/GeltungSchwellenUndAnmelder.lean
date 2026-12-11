@@ -79,7 +79,7 @@ Modelliert:
   über `LesartZollsperreBefreiterDrittlaender`, Strom-Fiktion nach Art. 5 Abs. 4, 4 Zulassungs-
   kriterien nach Art. 17 Abs. 2, Sicherheitsleistung bei < 2 Geschäftsjahren nach Art. 17 Abs. 5,
   beide Sprachlesarten zu Art. 5 Abs. 5 Buchst. ga), vorläufige Einfuhrfortsetzung nach **Art. 17
-  Abs. 7a** bei Antragstellung bis **31. März 2026** (bewusste Übergangsregelung ErwG 27,
+  Abs. 7a** bei Antragstellung bis **31. März 2026** (bewusste Übergangsregelung ErwG 11,
   `G`/`W2`, ab Ende 2026 nur noch für Altanträge relevant) sowie die zollbehördliche Einfuhrsperre
   nach **Art. 25 Abs. 1** mit aus `grund.eingefuehrteWare` und `grund.verfahren` abgeleiteter
   Warenkategorie.
@@ -373,7 +373,7 @@ def zitat_anhang_iii_1 : Zitat := zitat "02023R0956-20251020" "Anhang III Nr. 1"
   — Liechtenstein — Norwegen — Schweiz Die vorliegende Verordnung gilt nicht für Waren mit Ursprung \
   in den folgenden Gebieten: — Büsingen — Helgoland — Livigno — Ceuta — Melilla"
 
-def zitat_erwg27_omnibusI : Zitat := zitat "32025R2083" "ErwG 27"
+def zitat_erwg11_omnibusI : Zitat := zitat "32025R2083" "ErwG 11"
   "es Einführern und indirekten Zollvertretern, die bis zum 31. März 2026 einen Antrag auf \
   Zulassung gestellt haben, zu gestatten, die Waren im Jahr 2026 bis zur Entscheidung über die \
   Erteilung der Zulassung auch nach Überschreitung des massenbasierten Schwellenwerts weiterhin \
@@ -1545,7 +1545,7 @@ theorem indirekter_zollvertreter_asymmetrie_und_art5_5_ga_divergenz :
     Ein bis zum `31. März 2026` (`20260331`) gestellter anhängiger Zulassungsantrag gestattet
     die vorläufige Einfuhr auch oberhalb von `50 t` (`.ja`), während ein bereits einen Tag später
     am `1. April 2026` (`20260401`) gestellter Antrag **keine** vorläufige Einfuhr erlaubt (`.nein`);
-    bewusste Übergangsregelung laut ErwG 27 VO (EU) 2025/2083 (ab Ende 2026 nur für Altanträge). -/
+    bewusste Übergangsregelung laut ErwG 11 VO (EU) 2025/2083 (ab Ende 2026 nur für Altanträge). -/
 theorem art17_abs7a_vorlaeufige_einfuhr_stichtag_20260331 :
     let grossMenge : DeMinimisMengenLage := { kumulierteJahresEigenmasseKg := 80_000 }
     let grundStahl : GrundGeltungsLageArt2 :=
