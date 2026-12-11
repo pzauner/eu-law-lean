@@ -556,7 +556,7 @@ deriving DecidableEq, Repr
 /-- Prüft die gebiets- und offshorebezogene Befreiung nach Art. 2 Abs. 1, 3a, 4 und 7 i. V. m.
     Anhang III.
     * **Festlandsockel / AWZ eines Mitgliedstaats oder eines Anhang-III-Nr.-1-Landes:** Nach Art. 2
-      Abs. 1 und 4 CBAM-VO i. V. m. dem nichtpräferenziellen Ursprungsrecht (Art. 60 UZK; vgl.
+      Abs. 1, 4 und 5 CBAM-VO i. V. m. dem nichtpräferenziellen Ursprungsrecht (Art. 59 f. UZK; vgl.
       für Strom und Wasserstoff ausdrücklich Art. 2 Abs. 3a und ErwG 17 VO (EU) 2025/2083)
       sind **alle** Anhang-I-Waren mit Ursprung auf dem Festlandsockel oder in der AWZ eines
       Mitgliedstaats oder eines in Anhang III Nr. 1 gelisteten Landes/Gebiets vom Anwendungsbereich
@@ -1150,14 +1150,13 @@ def fristEmissionsFestsetzungNachAblehnungMonate : Nat := 1
 /-- Auslegungslesarten zum Verhältnis von **Art. 25 Abs. 1** (*„Unbeschadet des Artikels 2a“*)
     zu **Art. 5 Abs. 1a Satz 2 & Abs. 2** (Zulassungspflicht des indirekten Zollvertreters
     *„unabhängig davon, ob der Einführer nach Artikel 2a ... befreit ist“*):
-    * `.sperreNachArt5Abs2Und1a` (Strenge Lesart): Art. 5 Abs. 1a/2 ist lex specialis für den
-      indirekten Zollvertreter; ohne zugelassenen CBAM-Anmelder sperrt Art. 25 Abs. 1 die Einfuhr
-      auch dann, wenn der Einführer materiell nach Art. 2a befreit ist.
-    * `.sperreNachArt5Abs2Und1a` (Voreinstellung, strenge Wortlautlesart): Erteilt der Anmelder nicht
-      rechtzeitig eine Zulassung bzw. greift Art. 17 Abs. 7a nicht, greift im Anwendungsbereich von
-      Art. 5 Abs. 2 / Abs. 1a Satz 2 die Sperre (`.nein`). Note: Systematisch spricht ErwG 9 Satz 5
-      VO (EU) 2025/2083 für `.vorbehaltArt2aBefreitEinfuhr`, weil die Zollbehörden erst bei Kenntnis
-      von einer Schwellenüberschreitung keine weiteren Einfuhren mehr zulassen sollen.
+    * `.sperreNachArt5Abs2Und1a` (strenge Wortlautlesart, Voreinstellung): Art. 5 Abs. 1a/2 ist
+      lex specialis für den indirekten Zollvertreter; ohne zugelassenen CBAM-Anmelder und ohne
+      vorläufige Einfuhrerlaubnis nach Art. 17 Abs. 7a sperrt Art. 25 Abs. 1 die Einfuhr auch dann,
+      wenn der Einführer materiell nach Art. 2a befreit ist (`.nein`). Dafür spricht ErwG 7 Satz 3
+      VO (EU) 2025/2083 (»stets verpflichtet«); systematisch spricht ErwG 9 Satz 5 für
+      `.vorbehaltArt2aBefreitEinfuhr`, weil die Zollbehörden erst bei Kenntnis einer
+      Schwellenüberschreitung keine weiteren Einfuhren zulassen sollen.
     * `.vorbehaltArt2aBefreitEinfuhr` (Gegenlesart): Der ausdrückliche Vorbehalt *„Unbeschadet des
       Artikels 2a“* am Beginn des Art. 25 Abs. 1 (sowie ErwG 9 Satz 5 VO (EU) 2025/2083) schließt
       die zollbehördliche Einfuhrsperre bei materieller Art.-2a-Befreiung aus (unbeschadet der
