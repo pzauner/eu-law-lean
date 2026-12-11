@@ -12,11 +12,14 @@ Sprach-, System- und Rechtsprechungsbefunde in Kapitel 6–10 (`02014L0017-20231
 gegen EN und FR):
 * **Verbot der Kündigung oder Vertragsänderung zum Nachteil des Verbrauchers (Art. 18 Abs. 4 &
   Art. 20 Abs. 3 UAbs. 2–3):** Einmal geschlossen, darf der Kreditgeber den Kreditvertrag weder
-  wegen unrichtiger Kreditwürdigkeitsprüfung (Art. 18 Abs. 4 Satz 1: DE „widerrufen“, EN „cancel“,
-  FR „annule“) noch wegen bloß unvollständiger Verbraucherangaben (Art. 20 Abs. 3 UAbs. 2: DE
-  „beenden“) nachträglich lösen oder zum Nachteil des Verbrauchers ändern. Einzige Ausnahme ist der
-  Nachweis, dass der Verbraucher Informationen nach Art. 20 **wissentlich vorenthalten oder
-  gefälscht** hat (bloße Fahrlässigkeit oder fehlender Nachweis genügen nicht!).
+  wegen unrichtiger Kreditwürdigkeitsprüfung widerrufen oder zum Nachteil des Verbrauchers ändern
+  (Art. 18 Abs. 4 Satz 1: DE „widerrufen“, EN „cancel“, FR „annule“) noch wegen bloß
+  unvollständiger Verbraucherangaben beenden (Art. 20 Abs. 3 UAbs. 2: DE „beenden“). Ist
+  **nachgewiesen**, dass der Verbraucher Informationen nach Art. 20 **wissentlich vorenthalten oder
+  gefälscht** hat, greift die unionsrechtliche Sperre zwar nicht (Art. 18 Abs. 4 Satz 2 bzw. Art. 20
+  Abs. 3 UAbs. 3); ein tatsächliches Kündigungs- oder Änderungsrecht entsteht daraus aber erst,
+  wenn das **nationale Recht** für den konkreten Grund und die jeweilige Rechtsfolge eine solche
+  Möglichkeit vorsieht.
 * **20-Prozent-Schwelle bei Fremdwährungskrediten (Art. 23 Abs. 4 vs. Abs. 6):**
   - Nach **Art. 23 Abs. 4** greift die regelmäßige Warnpflicht erst bei einer Abweichung um **mehr
     als 20 %** (DE „um mehr als 20 %“, EN „by more than 20 %“, FR „de plus de 20 %“ — streng `> 20 %`
@@ -27,17 +30,20 @@ gegen EN und FR):
     (Abs. 6), während die laufende Warnpflicht (Abs. 4) bei exakt `20,00 %` noch nicht ausgelöst
     wird!
 * **EuGH-Rechtsprechung zu Art. 25 (vorzeitige Rückzahlung):**
-  - **EuGH, Urt. v. 9. 2. 2023, C-555/21, *UniCredit Bank Austria*, ECLI:EU:C:2023:78:** Anders als
-    unter Art. 16 Abs. 1 RL 2008/48/EG (*Lexitor* C-383/18) und Art. 29 Abs. 1 RL (EU) 2023/2225
-    (CCD2) steht Art. 25 Abs. 1 MCD einer nationalen Regelung nicht entgegen, die das Recht auf
-    Kostenermäßigung auf **Zinsen und laufzeitabhängige Kosten** beschränkt und laufzeitunabhängige
-    Kosten (für bei Auszahlung vollständig erbrachte Leistungen) ausnimmt. Strengeres nationales
-    Recht zugunsten des Verbrauchers bleibt nach Art. 2 Abs. 1 MCD zulässig.
+  - **EuGH, Urt. v. 9. 2. 2023, C-555/21, *UniCredit Bank Austria*, ECLI:EU:C:2023:78, Rn. 30, 34–35:**
+    Anders als unter Art. 16 Abs. 1 RL 2008/48/EG (*Lexitor* C-383/18) und Art. 29 Abs. 1
+    RL (EU) 2023/2225 (CCD2) steht Art. 25 Abs. 1 MCD einer nationalen Regelung nicht entgegen, die
+    das Recht auf Kostenermäßigung auf **Zinsen und laufzeitabhängige Kosten** beschränkt und
+    nachweislich laufzeitunabhängige Kosten nur insoweit ausnimmt, als die damit vergütete Leistung
+    zum Zeitpunkt der vorzeitigen Rückzahlung **bereits vollständig erbracht** war. Einmalig
+    erhobene Gebühren für noch ausstehende Leistungen fallen daher weiterhin unter Art. 25 Abs. 1.
+    Strengeres nationales Recht zugunsten des Verbrauchers bleibt nach Art. 2 Abs. 1 MCD zulässig.
   - **EuGH, Urt. v. 17. 10. 2024, C-76/22, *QI / Santander Bank Polska*, ECLI:EU:C:2024:890,
-    Tenor Nr. 1–2:** Legt der Kreditgeber **keine Informationen** vor, anhand deren das nationale
-    Gericht prüfen kann, ob eine beim Vertragsschluss erhobene Provision laufzeitunabhängig ist,
-    **muss** das Gericht davon ausgehen, dass sie unter das Ermäßigungsrecht des Art. 25 Abs. 1
-    fällt; eine spezifische Berechnungsmethode schreibt Art. 25 Abs. 1 nicht vor.
+    Tenor Nr. 1–2 & Rn. 37–40:** Legt der Kreditgeber **keine Informationen** vor, anhand deren das
+    nationale Gericht prüfen kann, ob eine beim Vertragsschluss erhobene Provision
+    laufzeitunabhängig ist und eine bereits vollständig erbrachte Leistung vergütet, **muss** das
+    Gericht davon ausgehen, dass sie unter das Ermäßigungsrecht des Art. 25 Abs. 1 fällt; eine
+    spezifische Berechnungsmethode schreibt Art. 25 Abs. 1 nicht vor.
   - **EuGH, Urt. v. 14. 3. 2024, C-536/22, *MW und CY / VR Bank Ravensburg-Weingarten*,
     ECLI:EU:C:2024:234, Tenor Nr. 1–3:** Art. 25 gilt auch bei vorzeitiger Erfüllung **nach
     Kündigung** durch den Verbraucher; Art. 25 Abs. 3 erlaubt bei der Entschädigung die
@@ -204,7 +210,7 @@ def art24_variabel : Zitat := zitat "02014L0017-20231230" "Art. 24"
   der Indizes zur Berechnung des Sollzinssatzes entweder von den Stellen, die diese Indizes zur \
   Verfügung stellen, oder von den Kreditgebern aufbewahrt werden."
 
-def art25_1_5 : Zitat := zitat "02014L0017-20231230" "Art. 25 Abs. 1–5"
+def art25_1_2 : Zitat := zitat "02014L0017-20231230" "Art. 25 Abs. 1–2"
   "(1) Die Mitgliedstaaten stellen sicher, dass die Verbraucher das Recht haben, ihre \
   Verbindlichkeiten aus einem Kreditvertrag vollständig oder teilweise vor Ablauf des Vertrags zu \
   erfüllen. In solchen Fällen hat der Verbraucher das Recht auf Ermäßigung der Gesamtkosten des \
@@ -214,8 +220,7 @@ def art25_1_5 : Zitat := zitat "02014L0017-20231230" "Art. 25 Abs. 1–5"
   Begrenzung der Ausübung dieses Rechts, eine je nach Art des Sollzinssatzes oder je nach \
   Zeitpunkt, zu dem der Verbraucher das Recht ausübt, unterschiedliche Behandlung oder \
   Beschränkungen hinsichtlich der Umstände, unter denen dieses Recht ausgeübt werden kann, \
-  beinhalten. (3) Die Mitgliedstaaten können vorsehen, dass der Kreditgeber, sofern gerechtfertigt, \
-  eine angemessene und objektiv"
+  beinhalten."
 
 def art25_3_5 : Zitat := zitat "02014L0017-20231230" "Art. 25 Abs. 3–5"
   "(3) Die Mitgliedstaaten können vorsehen, dass der Kreditgeber, sofern gerechtfertigt, eine \
@@ -328,18 +333,61 @@ inductive NachtraeglicheKwpBegruendung where
   | verbraucherAngabenUnvollstaendig
 deriving DecidableEq, Repr
 
-/-- Art. 18 Abs. 4 & Art. 20 Abs. 3 UAbs. 2–3: Darf der Kreditgeber einen abgeschlossenen
-    Kreditvertrag wegen unrichtiger KWP oder unvollständiger Verbraucherangaben nachträglich
-    kündigen/widerrufen oder zum Nachteil des Verbrauchers ändern?
-    * Grundsatz: **strikt verboten** (`.nein`).
-    * Einzige Ausnahme (Art. 18 Abs. 4 Satz 2 & Art. 20 Abs. 3 UAbs. 3): Es ist **nachgewiesen**,
-      dass der Verbraucher Informationen nach Art. 20 **wissentlich vorenthalten oder gefälscht**
-      hat (`nachweisWissentlichVorenthaltenOderGefaelscht = some true`). Bei bloßer Fahrlässigkeit
-      oder unbewiesenem Verdacht bleibt die Kündigung bzw. nachteilige Änderung verboten! -/
-def nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
-    (_grund : NachtraeglicheKwpBegruendung)
+/-- Art der vom Kreditgeber beabsichtigten nachträglichen Maßnahme nach Vertragsschluss
+    (trennt die unterschiedlichen Rechtsfolgen von Art. 18 Abs. 4 und Art. 20 Abs. 3 UAbs. 2–3). -/
+inductive NachtraeglicheMassnahmeArt18Art20 where
+  /-- Widerruf bzw. Kündigung / Beendigung des abgeschlossenen Kreditvertrags
+      (sowohl von Art. 18 Abs. 4 als auch von Art. 20 Abs. 3 UAbs. 2–3 erfasst). -/
+  | kuendigungOderWiderruf
+  /-- Einseitige Änderung des Kreditvertrags zum Nachteil des Verbrauchers
+      (ausdrücklich von Art. 18 Abs. 4 Satz 1 erfasst, nicht Gegenstand des reinen
+      Beendigungs- und Kündigungstatbestands in Art. 20 Abs. 3 UAbs. 2–3). -/
+  | nachteiligeVertragsaenderung
+deriving DecidableEq, Repr
+
+/-- Art. 18 Abs. 4 & Art. 20 Abs. 3 UAbs. 2–3 (Ebene 1 — unionsrechtliche Sperre):
+    Greift das **unionsrechtliche Verbot** des Art. 18 Abs. 4 Satz 1 bzw. des Art. 20 Abs. 3
+    UAbs. 2 für die konkret angegebene Begründung und Maßnahme?
+    * Bei unrichtiger KWP (Art. 18 Abs. 4): Verbot umfasst sowohl Widerruf/Kündigung als auch
+      nachteilige Vertragsänderung; nur bei nachgewiesenem wissentlichem Vorenthalten oder
+      Fälschen (`some true`) findet Art. 18 Abs. 4 keine Anwendung (`.nein`).
+    * Bei unvollständigen Verbraucherangaben (Art. 20 Abs. 3 UAbs. 2–3): Verbot erfasst die
+      Beendigung/Kündigung (`.kuendigungOderWiderruf`) und entfällt nur bei Nachweis wissentlichen
+      Vorenthaltens/Fälschens (`some true` → `.nein`); für eine bloße Vertragsänderung enthält
+      Art. 20 Abs. 3 UAbs. 2 kein eigenes Kündigungsverbot (`.nein`; maßgeblich sind dann Art. 18
+      Abs. 4, Art. 41 Buchst. b und nationales Recht). -/
+def unionsrechtlichesVerbotArt18Abs4Art20Abs3
+    (grund : NachtraeglicheKwpBegruendung)
+    (massnahme : NachtraeglicheMassnahmeArt18Art20)
     (nachweisWissentlichVorenthaltenOderGefaelscht : Option Bool) : Ergebnis :=
-  vonOption nachweisWissentlichVorenthaltenOderGefaelscht
+  match grund, massnahme with
+  | .kwpNichtOrdnungsgemaessDurchgefuehrt, _ =>
+    ergebnisNicht (vonOption nachweisWissentlichVorenthaltenOderGefaelscht)
+  | .verbraucherAngabenUnvollstaendig, .kuendigungOderWiderruf =>
+    ergebnisNicht (vonOption nachweisWissentlichVorenthaltenOderGefaelscht)
+  | .verbraucherAngabenUnvollstaendig, .nachteiligeVertragsaenderung =>
+    .nein
+
+/-- Art. 18 Abs. 4 & Art. 20 Abs. 3 UAbs. 2–3 (Ebene 2 — Gesamtprüfung mit nationaler Ermächtigung):
+    Darf der Kreditgeber die konkret gewählte Maßnahme (`massnahme`) auf den angegebenen Grund
+    (`grund`) stützen?
+    * Greift die unionsrechtliche Sperre (`.ja`, insbesondere mangels Nachweises wissentlichen
+      Vorenthaltens oder Fälschens): **strikt verboten** (`.nein`), selbst wenn nationales Recht
+      sie vorsehen wollte.
+    * Entfällt die unionsrechtliche Sperre (Art. 18 Abs. 4 Satz 2 bzw. Art. 20 Abs. 3 UAbs. 3),
+      begründet der Täuschungsnachweis allein noch **kein** Kündigungs- oder Änderungsrecht:
+      erforderlich ist zusätzlich, dass das **nationale Recht** für diese Maßnahme tatsächlich eine
+      Ermächtigung vorsieht (`nationaleErmaechtigungFuerMassnahme = some true` → `.ja`,
+      `some false` → `.nein`, `none` → `.offen`). -/
+def nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+    (grund : NachtraeglicheKwpBegruendung)
+    (massnahme : NachtraeglicheMassnahmeArt18Art20)
+    (nachweisWissentlichVorenthaltenOderGefaelscht : Option Bool)
+    (nationaleErmaechtigungFuerMassnahme : Option Bool) : Ergebnis :=
+  let verbot :=
+    unionsrechtlichesVerbotArt18Abs4Art20Abs3 grund massnahme
+      nachweisWissentlichVorenthaltenOderGefaelscht
+  ergebnisUnd (ergebnisNicht verbot) (vonOption nationaleErmaechtigungFuerMassnahme)
 
 /-- Art. 18 Abs. 6: Ist vor einer Krediterhöhung nach Vertragsschluss eine erneute KWP auf Basis
     aktualisierter Angaben zwingend erforderlich? -/
@@ -452,20 +500,26 @@ def variablerZinssatzKonformArt24 (indexKlarVerfuegbarObjektivUeberpruefbar : Op
 /-! ## 3. Vorzeitige Rückzahlung und Entschädigung (Art. 25 & EuGH C-555/21, C-76/22, C-536/22) -/
 
 /-- Art der Kostenposition bei vorzeitiger Rückzahlung nach Art. 25 Abs. 1 MCD im Lichte von
-    **EuGH C-555/21 (*UniCredit Bank Austria*)** und **EuGH C-76/22 (*Santander Bank Polska*)**. -/
+    **EuGH C-555/21 (*UniCredit Bank Austria*, Rn. 30, 34–35)** und **EuGH C-76/22 (*Santander
+    Bank Polska*, Rn. 37–40)**. -/
 inductive KostenartArt25 where
   /-- Zinsen und sonstige von der Restlaufzeit abhängige Kosten → unionsrechtlich zwingend
       ermäßigungspflichtig (`.ja`). -/
   | zinsenUndLaufzeitabhaengig
-  /-- Nachweislich laufzeitunabhängige Kosten (z. B. vertraglich begründete Abschluss- oder
-      Bearbeitungsgebühr für bei Auszahlung vollständig erbrachte Leistungen): nach **EuGH
-      C-555/21 (*UniCredit Bank Austria*)** unionsrechtlich **nicht** von Art. 25 Abs. 1 umfasst
-      (strengeres nationales Recht nach Art. 2 Abs. 1 bleibt zulässig!). -/
-  | laufzeitunabhaengigNachgewiesen
+  /-- Nachweislich laufzeitunabhängige Kosten (z. B. einmalig erhobene Abschluss- oder
+      Bearbeitungsgebühr): nach **EuGH C-555/21 (*UniCredit Bank Austria*, Rn. 30, 34–35)** und
+      **EuGH C-76/22 (*Santander Bank Polska*, Rn. 37–40)** im MCD-Mindeststandard nur dann von
+      der Ermäßigung ausgenommen (`.nein`), wenn die vergütete Leistung zum Zeitpunkt der
+      vorzeitigen Rückzahlung **bereits vollständig erbracht** war (`some true`). Steht die
+      vergütete Leistung ganz oder teilweise noch aus (`some false`), ist auch eine einmalig
+      erhobene Gebühr in die Ermäßigung einzubeziehen (`.ja`); bei ungeklärtem Leistungsstand
+      (`none`) ehrlich `.offen`. Strengeres nationales Recht (Art. 2 Abs. 1) bezieht alle Kosten
+      ein (`.ja`). -/
+  | laufzeitunabhaengigNachgewiesen (leistungBeiRueckzahlungVollstaendigErbracht : Option Bool)
   /-- Kostenposition, bei der der Kreditgeber **keine Informationen** vorgelegt hat, anhand deren
-      das nationale Gericht die Laufzeitunabhängigkeit prüfen kann: nach **EuGH C-76/22
-      (*Santander Bank Polska*, 17. 10. 2024, Tenor Nr. 1)** zwingend zugunsten des Verbrauchers
-      in die Ermäßigung einzubeziehen (`.ja`)! -/
+      das nationale Gericht Laufzeitunabhängigkeit und Leistungsstand prüfen kann: nach **EuGH
+      C-76/22 (*Santander Bank Polska*, 17. 10. 2024, Tenor Nr. 1)** zwingend zugunsten des
+      Verbrauchers in die Ermäßigung einzubeziehen (`.ja`)! -/
   | unklarOhneAufschluesselungDurchKreditgeber
 deriving DecidableEq, Repr
 
@@ -473,11 +527,18 @@ deriving DecidableEq, Repr
     Polska*) und Art. 2 Abs. 1 (Mindestharmonisierung): Ist die Kostenposition bei vorzeitiger
     Rückzahlung anteilig zu ermäßigen? -/
 def kostenInErmaessigungArt25Abs1 (art : KostenartArt25)
-    (strengeresNationalesRechtAlleKosten : Bool := false) : Bool :=
+    (strengeresNationalesRechtAlleKosten : Bool := false) : Ergebnis :=
   match art with
-  | .zinsenUndLaufzeitabhaengig => true
-  | .unklarOhneAufschluesselungDurchKreditgeber => true
-  | .laufzeitunabhaengigNachgewiesen => strengeresNationalesRechtAlleKosten
+  | .zinsenUndLaufzeitabhaengig => .ja
+  | .unklarOhneAufschluesselungDurchKreditgeber => .ja
+  | .laufzeitunabhaengigNachgewiesen leistungVollstaendigErbracht =>
+    if strengeresNationalesRechtAlleKosten then
+      .ja
+    else
+      match leistungVollstaendigErbracht with
+      | some true => .nein
+      | some false => .ja
+      | none => .offen
 
 /-- Art. 25 Abs. 1, Abs. 2 und Abs. 5 i. V. m. **EuGH C-536/22 (*VR Bank Ravensburg-Weingarten*,
     14. 3. 2024, Tenor Nr. 1)**: Besteht ein Recht des Verbrauchers auf vollständige oder teilweise
@@ -571,35 +632,65 @@ def nachsichtVorZwangsvollstreckungKonformArt28Abs1
     (ergebnisUnd (vonOption bemuehenUmNachsichtVorVollstreckung)
       (vonOption umstaendeDesVerbrauchersBeruecksichtigt))
 
-/-- Art. 28 Abs. 2–3: Prüfung der Zulässigkeit von Gebühren bei Zahlungsausfall.
-    * Nach Abs. 2 können Mitgliedstaaten Ausfallgebühren auf die tatsächlich entstandenen
-      Ausfallkosten (`entstandeneAusfallkostenCent`) begrenzen.
-    * Nach Abs. 3 können Mitgliedstaaten zusätzliche Ausfallgebühren gestatten, **müssen** in
-      diesem Fall aber eine gesetzliche Deckelung (`nationaleDeckelungZusatzCent`) vorsehen! -/
+/-- Art. 28 Abs. 2–3: Sachverhalt zur getrennten Prüfung von Grund- und Zusatzgebühren bei
+    Zahlungsausfall.
+    * **Art. 28 Abs. 2 (fakultative Option):** Mitgliedstaaten *können* festlegen, dass
+      Grundgebühren im Zusammenhang mit dem Zahlungsausfall (`grundgebuehrCent`) die tatsächlich
+      entstandenen Ausfallkosten (`entstandeneAusfallkostenCent`) nicht überschreiten dürfen.
+      Bei inaktiver Option erzwingt das Unionsrecht diese Kostenobergrenze nicht!
+    * **Art. 28 Abs. 3 (getrennte Option mit zwingender Deckelung):** Mitgliedstaaten *können*
+      zusätzliche Gebühren bei Zahlungsausfall (`zusatzgebuehrCent`) gestatten, **müssen** dann
+      aber eine gesetzliche Deckelung (`nationaleDeckelungZusatzCent`) vorsehen. -/
 structure AusfallgebuehrenAnfrageArt28 where
-  geforderteAusfallgebuehrCent : Cent
+  /-- Geforderte Grundgebühr im Zusammenhang mit dem Zahlungsausfall (Art. 28 Abs. 2) in Cent. -/
+  grundgebuehrCent : Cent
+  /-- Geforderte zusätzliche Gebühr bei Zahlungsausfall (Art. 28 Abs. 3) in Cent. -/
+  zusatzgebuehrCent : Cent
+  /-- Tatsächlich aufgrund des Zahlungsausfalls entstandene Kosten des Kreditgebers in Cent. -/
   entstandeneAusfallkostenCent : Cent
-  msBegrenztAufAusfallkostenAbs2 : Bool
+  /-- Hat der Mitgliedstaat von der Option des Art. 28 Abs. 2 Gebrauch gemacht (Begrenzung der
+      Grundgebühren auf die tatsächlichen Ausfallkosten)? -/
+  msBegrenztGrundgebuehrAufAusfallkostenAbs2 : Bool
+  /-- Gestattet der Mitgliedstaat zusätzliche Ausfallgebühren nach Art. 28 Abs. 3? -/
   msGestattetZusatzgebuehrenAbs3 : Bool
+  /-- Gesetzliche Deckelung der zusätzlichen Gebühren nach Art. 28 Abs. 3 Satz 2 in Cent
+      (`none` bedeutet fehlende gesetzliche Deckelung trotz Gestattung!). -/
   nationaleDeckelungZusatzCent : Option Cent
 deriving DecidableEq, Repr
 
-/-- Art. 28 Abs. 2–3: Ist die geforderte Ausfallgebühr zulässig? -/
-def ausfallgebuehrZulaessigArt28Abs2_3 (a : AusfallgebuehrenAnfrageArt28) : Ergebnis :=
-  if a.geforderteAusfallgebuehrCent == 0 then
+/-- Art. 28 Abs. 2 (Grundgebühr isoliert): Prüft ausschließlich die optionale Begrenzung der
+    Grundgebühr auf die tatsächlich entstandenen Ausfallkosten. Bei inaktiver Option nach Abs. 2
+    wird keine Obergrenze auf die tatsächlichen Kosten erzwungen (`.offen` nach nationalem Recht,
+    niemals `.nein`!). -/
+def ausfallGrundgebuehrZulaessigArt28Abs2 (a : AusfallgebuehrenAnfrageArt28) : Ergebnis :=
+  if a.grundgebuehrCent == 0 then
     .ja
-  else if a.msBegrenztAufAusfallkostenAbs2 && !a.msGestattetZusatzgebuehrenAbs3 then
-    vonBool (a.geforderteAusfallgebuehrCent ≤ a.entstandeneAusfallkostenCent)
-  else if a.msGestattetZusatzgebuehrenAbs3 then
+  else if a.msBegrenztGrundgebuehrAufAusfallkostenAbs2 then
+    vonBool (a.grundgebuehrCent ≤ a.entstandeneAusfallkostenCent)
+  else
+    -- Option nach Art. 28 Abs. 2 nicht ausgeübt → keine unionsrechtliche Kostendeckelung nach Abs. 2
+    .offen
+
+/-- Art. 28 Abs. 3 (Zusatzgebühr isoliert): Prüft ausschließlich die Gestattung und zwingende
+    Deckelung zusätzlicher Ausfallgebühren, unabhängig von der Option nach Abs. 2. -/
+def ausfallZusatzgebuehrZulaessigArt28Abs3 (a : AusfallgebuehrenAnfrageArt28) : Ergebnis :=
+  if a.zusatzgebuehrCent == 0 then
+    .ja
+  else if !a.msGestattetZusatzgebuehrenAbs3 then
+    .nein
+  else
     match a.nationaleDeckelungZusatzCent with
     | none =>
       -- Verstoß gegen Art. 28 Abs. 3 Satz 2 (zwingende Deckelung bei Gestattung von Zusatzgebühren)
       .nein
     | some cap =>
-      vonBool (a.geforderteAusfallgebuehrCent ≤ a.entstandeneAusfallkostenCent + cap)
-  else
-    -- Weder Abs. 2 noch Abs. 3 national genutzt → hängt an nationalem Recht
-    .offen
+      vonBool (a.zusatzgebuehrCent ≤ cap)
+
+/-- Art. 28 Abs. 2–3 (Gesamtprüfung): Entkoppelt die Grundgebührenprüfung (Abs. 2) sauber von
+    der Zusatzgebührenprüfung (Abs. 3) über dreiwertige Konjunktion (`ergebnisUnd`). -/
+def ausfallgebuehrZulaessigArt28Abs2_3 (a : AusfallgebuehrenAnfrageArt28) : Ergebnis :=
+  ergebnisUnd (ausfallGrundgebuehrZulaessigArt28Abs2 a)
+    (ausfallZusatzgebuehrZulaessigArt28Abs3 a)
 
 /-- Art. 28 Abs. 5: Pflichten im Zwangsvollstreckungsverfahren zur Vermeidung unverhältnismäßiger
     Restschulden (Bestpreisgebot bei Preisabhängigkeit + Erleichterung der Restschuldrückzahlung). -/
@@ -632,10 +723,15 @@ def abtretungUnterrichtungPflichtArt28aAbs2
 /-- Art. 18 & Art. 20:
     * Negatives KWP-Ergebnis begründet striktes Gewährungsverbot (`.nein`); primäre Abstützung
       auf Immobilienwert ist unzulässig außer bei Bau/Renovierung (Art. 18 Abs. 3).
-    * Nachträgliche Kündigung oder nachteilige Vertragsänderung wegen unrichtiger KWP (Art. 18
-      Abs. 4) oder unvollständiger Verbraucherangaben (Art. 20 Abs. 3 UAbs. 2) ist bei fehlendem
-      Vorsatz- oder Fälschungsnachweis strikt verboten (`.nein`) und nur bei nachgewiesener
-      wissentlicher Vorenthaltung oder Fälschung zulässig (`.ja`). -/
+    * Trennung von unionsrechtlicher Sperre und nationaler Ermächtigung (Art. 18 Abs. 4 vs.
+      Art. 20 Abs. 3 UAbs. 2–3):
+      - Ohne Nachweis wissentlicher Vorenthaltung/Fälschung greift das unionsrechtliche Verbot
+        selbst bei nationaler Ermächtigung (`.nein`).
+      - Bei nachgewiesener wissentlicher Vorenthaltung/Fälschung entfällt zwar die unionsrechtliche
+        Sperre, doch ohne nationale Ermächtigung (`some false` → `.nein`, `none` → `.offen`)
+        entsteht kein automatisches Kündigungsrecht; erst bei `some true` ergibt sich `.ja`.
+      - Unterschiedliche Rechtsfolgen: Art. 18 Abs. 4 verbietet auch nachteilige Vertragsänderungen,
+        während Art. 20 Abs. 3 UAbs. 2 gezielt die Beendigung/Kündigung erfasst. -/
 theorem art18_und_art20_kwp_und_kuendigungsverbot (grund : NachtraeglicheKwpBegruendung) :
     -- Gewährungsverbot bei negativem KWP-Ergebnis:
     kreditGewaehrungZulaessigArt18 ⟨true, false, false, some false⟩ = .nein ∧
@@ -644,10 +740,24 @@ theorem art18_und_art20_kwp_und_kuendigungsverbot (grund : NachtraeglicheKwpBegr
     -- Art. 18 Abs. 3: Immobilienwert-Abstützung verboten außer Bau/Renovierung:
     kreditGewaehrungZulaessigArt18 ⟨true, true, false, some true⟩ = .nein ∧
     kreditGewaehrungZulaessigArt18 ⟨true, true, true, some true⟩ = .ja ∧
-    -- Art. 18 Abs. 4 & Art. 20 Abs. 3: Kündigungs- und Änderungsverbot ohne Fälschungsnachweis:
-    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4 grund (some false) = .nein ∧
-    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4 grund (some true) = .ja ∧
-    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4 grund none = .offen ∧
+    -- Art. 18 Abs. 4 & Art. 20 Abs. 3: Kündigung ohne Fälschungsnachweis selbst bei MS-Regel verboten:
+    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+      grund .kuendigungOderWiderruf (some false) (some true) = .nein ∧
+    -- Täuschungsnachweis allein begründet OHNE mitgliedstaatliche Ermächtigung kein Kündigungsrecht!
+    unionsrechtlichesVerbotArt18Abs4Art20Abs3 grund .kuendigungOderWiderruf (some true) = .nein ∧
+    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+      grund .kuendigungOderWiderruf (some true) (some false) = .nein ∧
+    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+      grund .kuendigungOderWiderruf (some true) none = .offen ∧
+    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+      grund .kuendigungOderWiderruf (some true) (some true) = .ja ∧
+    nachtraeglicheKuendigungOderNachteiligeAenderungZulaessigArt18Abs4
+      grund .kuendigungOderWiderruf none (some true) = .offen ∧
+    -- Unterschiedliche Rechtsfolgen Art. 18 Abs. 4 vs. Art. 20 Abs. 3 bei nachteiliger Änderung:
+    unionsrechtlichesVerbotArt18Abs4Art20Abs3
+      .kwpNichtOrdnungsgemaessDurchgefuehrt .nachteiligeVertragsaenderung (some false) = .ja ∧
+    unionsrechtlichesVerbotArt18Abs4Art20Abs3
+      .verbraucherAngabenUnvollstaendig .nachteiligeVertragsaenderung (some false) = .nein ∧
     -- Art. 18 Abs. 6: Erneute KWP nur wenn nicht bereits ursprünglich enthalten:
     erneuteKwpErforderlichArt18Abs6 (some true) false = .ja ∧
     erneuteKwpErforderlichArt18Abs6 (some true) true = .nein := by
@@ -680,22 +790,27 @@ theorem art23_fremdwaehrung_20_prozent_beidseitige_kanten :
     fremdwaehrungWarnpflichtBpArt23Abs4 false 5000 = false := by
   decide
 
-/-- Art. 25 Abs. 1–5 i. V. m. EuGH C-555/21 (*UniCredit Bank Austria*), C-76/22 (*Santander Bank
-    Polska*) und C-536/22 (*VR Bank Ravensburg-Weingarten*):
+/-- Art. 25 Abs. 1–5 i. V. m. EuGH C-555/21 (*UniCredit Bank Austria*, Rn. 30, 34–35), C-76/22
+    (*Santander Bank Polska*, Rn. 37–40) und C-536/22 (*VR Bank Ravensburg-Weingarten*):
     * Laufzeitabhängige Kosten und nicht aufgeschlüsselte Provisionen (*Santander* C-76/22) sind
-      stets zu ermäßigen (`true`).
+      stets zu ermäßigen (`.ja`).
     * Nachweislich laufzeitunabhängige Kosten sind unter dem MCD-Mindeststandard (*UniCredit Bank
-      Austria* C-555/21) ausgenommen (`false`), bei strengerem nationalem Recht (Art. 2 Abs. 1)
-      jedoch einbezogen (`true`).
+      Austria* C-555/21) nur dann ausgenommen (`.nein`), wenn die vergütete Leistung bei
+      vorzeitiger Rückzahlung bereits vollständig erbracht war (`some true`); für eine noch
+      ausstehende Leistung (`some false`) sind sie einzubeziehen (`.ja`), bei unklarem
+      Leistungsstand (`none`) ehrlich `.offen`; bei strengerem nationalem Recht (Art. 2 Abs. 1)
+      stets `.ja`.
     * Entschädigung (Art. 25 Abs. 3): beidseitige Cent-Kante am tatsächlichen finanziellen Verlust
       (`500 000` Cent = `5 000,00 EUR` zulässig vs. `500 001` Cent unzulässig!), Vertragsstrafe
       stets unzulässig. -/
 theorem art25_vorzeitige_rueckzahlung_eugh_und_verlustkante :
     -- Kostenermäßigung (C-555/21 UniCredit Bank Austria & C-76/22 Santander Bank Polska):
-    kostenInErmaessigungArt25Abs1 .zinsenUndLaufzeitabhaengig false = true ∧
-    kostenInErmaessigungArt25Abs1 .laufzeitunabhaengigNachgewiesen false = false ∧
-    kostenInErmaessigungArt25Abs1 .laufzeitunabhaengigNachgewiesen true = true ∧
-    kostenInErmaessigungArt25Abs1 .unklarOhneAufschluesselungDurchKreditgeber false = true ∧
+    kostenInErmaessigungArt25Abs1 .zinsenUndLaufzeitabhaengig false = .ja ∧
+    kostenInErmaessigungArt25Abs1 (.laufzeitunabhaengigNachgewiesen (some true)) false = .nein ∧
+    kostenInErmaessigungArt25Abs1 (.laufzeitunabhaengigNachgewiesen (some false)) false = .ja ∧
+    kostenInErmaessigungArt25Abs1 (.laufzeitunabhaengigNachgewiesen none) false = .offen ∧
+    kostenInErmaessigungArt25Abs1 (.laufzeitunabhaengigNachgewiesen (some true)) true = .ja ∧
+    kostenInErmaessigungArt25Abs1 .unklarOhneAufschluesselungDurchKreditgeber false = .ja ∧
     -- Entschädigung Art. 25 Abs. 3 (C-536/22 VR Bank Ravensburg-Weingarten):
     -- Beidseitige Verlustkante `500000` vs. `500001` Cent:
     entschaedigungZulaessigArt25Abs3 ⟨true, false, 500000, 500000, none, true, some true⟩ = .ja ∧
@@ -722,9 +837,12 @@ theorem art25Abs3_vertragsstrafe_stets_verboten (e : VorfaelligkeitsEntschaedigu
   simp [hZero, hStrafe]
 
 /-- Art. 27a, Art. 28 & Art. 28a (RL (EU) 2021/2167):
-    * Ausfallgebühren-Kante nach Art. 28 Abs. 2 (`5 000` vs. `5 001` Cent) sowie zwingende
-      Deckelung bei Zusatzgebühren nach Art. 28 Abs. 3 Satz 2 (`none` → `.nein`, `cap = 2 000` →
-      `7 000` zulässig vs. `7 001` unzulässig).
+    * Getrennte Prüfung von Grundgebühr (Art. 28 Abs. 2: Kante `5 000` vs. `5 001` Cent bei
+      aktiver Option) und Zusatzgebühr (Art. 28 Abs. 3: fehlende Deckelung `none` → `.nein`;
+      Deckelung `2 000` Cent: Kante `2 000` vs. `2 001` Cent).
+    * Bei **inaktiver** Option nach Art. 28 Abs. 2 erzwingt eine `80 EUR`-Grundgebühr bei
+      `50 EUR` tatsächlichen Kosten und `20 EUR`-Zusatzgebühren-Deckelung **kein** `.nein`,
+      sondern bleibt für die Grundgebühr `.offen` und für eine Zusatzgebühr `≤ 20 EUR` `.ja`!
     * Einwendungserhalt und Abtretungsmitteilung nach Art. 28a. -/
 theorem art27a_art28_art28a_stundung_ausfallkosten_und_zession :
     -- Art. 27a: Nur vollständige 5-Punkte-Vorabinformation konform:
@@ -734,13 +852,20 @@ theorem art27a_art28_art28a_stundung_ausfallkosten_und_zession :
     nachsichtVorZwangsvollstreckungKonformArt28Abs1 (some true) (some true) (some true) = .ja ∧
     nachsichtVorZwangsvollstreckungKonformArt28Abs1 (some true) (some false) (some true) = .nein ∧
     nachsichtVorZwangsvollstreckungKonformArt28Abs1 (some true) none (some true) = .offen ∧
-    -- Art. 28 Abs. 2: Kostenersatz-Kante `5000` vs. `5001` Cent:
-    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5000, 5000, true, false, none⟩ = .ja ∧
-    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5001, 5000, true, false, none⟩ = .nein ∧
-    -- Art. 28 Abs. 3: Zusatzgebühren ohne gesetzliche Deckelung unzulässig, mit Deckelung `2000` Kante `7000` vs. `7001`:
-    ausfallgebuehrZulaessigArt28Abs2_3 ⟨6000, 5000, true, true, none⟩ = .nein ∧
-    ausfallgebuehrZulaessigArt28Abs2_3 ⟨7000, 5000, true, true, some 2000⟩ = .ja ∧
-    ausfallgebuehrZulaessigArt28Abs2_3 ⟨7001, 5000, true, true, some 2000⟩ = .nein ∧
+    -- Art. 28 Abs. 2 (aktive Option): Grundgebühr-Kante `5000` vs. `5001` Cent:
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5000, 0, 5000, true, false, none⟩ = .ja ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5001, 0, 5000, true, false, none⟩ = .nein ∧
+    -- Art. 28 Abs. 2 + Abs. 3 (beide aktiv): Deckelung `2000` Cent → Zusatzgebühr `2000` vs. `2001`:
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5000, 1000, 5000, true, true, none⟩ = .nein ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5000, 2000, 5000, true, true, some 2000⟩ = .ja ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨5000, 2001, 5000, true, true, some 2000⟩ = .nein ∧
+    -- Art. 28 Abs. 2 INAKTIV + Abs. 3 aktiv (`80 EUR` Grundgebühr, `50 EUR` Kosten, `20 EUR` Cap):
+    -- Abs. 2 erzwingt keine Kostenobergrenze (`.offen` statt `.nein`!), Abs. 3 prüft nur Zusatzgebühr!
+    ausfallGrundgebuehrZulaessigArt28Abs2 ⟨8000, 0, 5000, false, true, some 2000⟩ = .offen ∧
+    ausfallZusatzgebuehrZulaessigArt28Abs3 ⟨8000, 2000, 5000, false, true, some 2000⟩ = .ja ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨8000, 0, 5000, false, true, some 2000⟩ = .offen ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨8000, 2000, 5000, false, true, some 2000⟩ = .offen ∧
+    ausfallgebuehrZulaessigArt28Abs2_3 ⟨8000, 2001, 5000, false, true, some 2000⟩ = .nein ∧
     -- Art. 28 Abs. 5: Bestpreis- und Restschulderleichterung:
     zwangsvollstreckungSchutzKonformArt28Abs5 true true true true = true ∧
     zwangsvollstreckungSchutzKonformArt28Abs5 true false true true = false ∧

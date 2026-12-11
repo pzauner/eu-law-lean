@@ -18,8 +18,8 @@ abgeglichen gegen EN und FR):
 * **Übersetzungsfehler in Art. 3 Abs. 2 Buchst. a Ziff. i DE (Immobilienverzehrkreditverträge):**
   Die deutsche Fassung beschreibt die Leistung des Kreditgebers als „pauschale oder regelmäßige
   Zahlungen leistet oder andere Formen der **Kredittilgung** vornimmt“, während EN („other forms of
-  **credit disbursement**“) und FR („d’autres formes de **versement de crédit**“) zutreffend die
-  **Kreditauszahlung** durch den Kreditgeber meinen.
+  **credit disbursement**“) und FR („d’autres formes de **versements de crédit**“, Plural)
+  zutreffend die **Kreditauszahlung** durch den Kreditgeber meinen.
 * **Auslassung in Art. 12 Abs. 2 Buchst. a DE („eröffnen“ vs. „open or maintain“ / „d’ouvrir ou de
   tenir“):** Während EN („open or maintain a payment or a savings account“) und FR („d’ouvrir ou de
   tenir un compte de paiement ou d’épargne“) neben der Kontoeröffnung ausdrücklich auch die laufende
@@ -28,25 +28,32 @@ abgeglichen gegen EN und FR):
   Dies wird explizit über `LesartArt12Abs2aKontofuehrung` modelliert. Zudem enthält Art. 12 Abs. 2
   DE das Grammatikversehen „dass Kreditgeber … verlangen kann“.
 * **EuGH, Urt. v. 15. 10. 2020, C-778/18, *AFUB* (Association française des usagers de banques),
-  ECLI:EU:C:2020:831, Tenor Nr. 1:** Art. 12 Abs. 2 Buchst. a steht einer nationalen Regelung
-  entgegen, die es erlaubt, den Verbraucher im Gegenzug für einen individuellen Vorteil zu
+  ECLI:EU:C:2020:831, Tenor Nr. 1 & Rn. 60–62:** Art. 12 Abs. 2 Buchst. a steht einer nationalen
+  Regelung entgegen, die es erlaubt, den Verbraucher im Gegenzug für einen individuellen Vorteil zu
   verpflichten, **sämtliche** Arbeitseinkünfte unabhängig von Höhe, Fälligkeiten und Laufzeit des
-  Kredits auf ein Konto beim Kreditgeber fließen zu lassen; zulässig ist dagegen eine sachlich
-  begrenzte Pflicht (nicht gesamte Einkünfte) für höchstens `10` Jahre oder die kürzere
-  Kreditlaufzeit.
+  Kredits auf ein Konto beim Kreditgeber fließen zu lassen. Unionsrechtlich setzt *AFUB* jedoch
+  **keine** pauschale 10-Jahres-Höchstgrenze (die 10 Jahre stammten aus dem französischen Dekret);
+  entscheidend ist die **Erforderlichkeit** für den Sicherungs- bzw. Rückzahlungszweck (Rn. 60–62),
+  unter deren Voraussetzung eine Bindung bis zur Kreditlaufzeit (vorbehaltlich einer engeren
+  nationalen Höchstdauer) zulässig ist. Umgekehrt genügt die bloße Beschränkung auf einen Teil des
+  Einkommens ohne Erforderlichkeit noch nicht für die Zulässigkeit.
 * **EuGH, Urt. v. 27. 2. 2025, C-85/24, *VKI / BAWAG*, ECLI:EU:C:2025:112:** Nach Art. 13 Abs. 1
   Buchst. g genügt in den allgemeinen Informationen ein einziges repräsentatives Beispiel auch dann,
   wenn der Kreditgeber mehrere Produktvarianten (besichert/unbesichert, fest/variabel/gemischt)
   anbietet.
-* **Berichtigung Anhang I Abschnitt I Anmerkung d (`R(01)` / `R(03)`):** Die deutsche Erstfassung
-  verlangte „auf eine Dezimalstelle genau“; berichtigt auf „auf **mindestens** eine Dezimalstelle
-  genau“.
-* **Veraltete Rechtsaktsverweise in Art. 3, 4 und 14:** Art. 3 Abs. 3 Buchst. a & e sowie Art. 4
-  Nr. 1, 12, 13, 14, 16 und 18 verweisen auf die zum 20. 11. 2026 aufgehobene RL 2008/48/EG
-  (gesetzlich umgeleitet über Art. 47 UAbs. 4 RL (EU) 2023/2225); Art. 14 Abs. 6 UAbs. 6, Abs. 7
-  und Abs. 10 sowie Anhang II Teil B verweisen auf die zum 19. 6. 2026 aufgehobene RL 2002/65/EG
-  (gesetzlich umgeleitet auf Kapitel IIIa VRRL RL 2011/83/EU über Art. 3 RL (EU) 2023/2673; vgl.
-  Live-Brücken in `DurchsetzungUndVerbraucherkreditBruecken`).
+* **Berichtigungen `R(01)` und `R(03)`:** Die Dezimalstellenregel in Anhang I Abschnitt I Anmerkung d
+  („auf eine Dezimalstelle genau“ → berichtigt auf „auf **mindestens** eine Dezimalstelle genau“)
+  stammt aus **`32014L0017R(01)`** (ABl. L 47 vom 20. 2. 2015, S. 34). **`32014L0017R(03)`**
+  (ABl. L 246 vom 23. 9. 2015, S. 11) berichtigt demgegenüber **Erwägungsgrund 26** sowie den
+  ESIS-Verweis in Anhang II Teil B von **Art. 17 Abs. 4 auf Art. 17 Abs. 5**.
+* **Veraltete Rechtsaktsverweise in Art. 3, 4 und 14 sowie Fehlverweis in Anhang II Teil B:**
+  Art. 3 Abs. 3 Buchst. a & e sowie Art. 4 Nr. 1, 12, 13, 14, 16 und 18 verweisen auf die zum
+  20. 11. 2026 aufgehobene RL 2008/48/EG (gesetzlich umgeleitet über Art. 47 UAbs. 4 & Anhang IV
+  RL (EU) 2023/2225, für Art. 3 Abs. 3 Buchst. a insb. auf Art. 8, einschlägige Teile der Art. 10–12
+  und Anhänge I–II CCD2); Art. 14 Abs. 6 UAbs. 6, Abs. 7 und Abs. 10 sowie Anhang II Teil B verweisen
+  auf die zum 19. 6. 2026 aufgehobene RL 2002/65/EG (umgeleitet auf Kap. IIIa VRRL RL 2011/83/EU über
+  Art. 3 RL (EU) 2023/2673; zu dem redaktionellen Fehlverweis auf „Art. 3 Abs. 3 Buchst. g“
+  RL 2002/65/EG in Anhang II Teil B Abschnitt 14 Nr. 2 vgl. `DurchsetzungUndVerbraucherkreditBruecken`).
 
 Modelliert:
 * **Art. 2 Abs. 1–2:** Mindestharmonisierung als Grundsatz bei strikter Vollharmonisierung für das
@@ -163,10 +170,6 @@ def maxUeberbrueckungMonateArt4Nr23 : Nat := 12
     werden). -/
 def stichtagKopplungNutzenAusnahmeArt12Abs3 : DatumZahl := 20140320
 
-/-- EuGH *AFUB* (C-778/18, Tenor 1): Höchstdauer einer zulässigen (nicht sämtliche Einkünfte
-    erfassenden) Kontobindung nach nationalem Recht — **10 Jahre** (oder kürzere Kreditlaufzeit). -/
-def maxAfubKontobindungJahre : Nat := 10
-
 /-- Art. 14 Abs. 5: Stichtag für bereits eingeführte vergleichbare nationale Informationsblätter
     (vor dem **20. März 2014**) und deren Übergangsenddatum (**21. März 2019**). -/
 def stichtagAltMerkblattEinfuehrungArt14Abs5 : DatumZahl := 20140320
@@ -223,7 +226,7 @@ def erwg25_kopplung : Zitat := zitat "32014L0017" "ErwG 25"
   angebotene Finanzprodukt könnte nicht einzeln angeboten werden, da sie bzw. es fester Bestandteil \
   des Kredits ist, z. B. im Fall eines besicherten Überziehungskredits."
 
-def art1 : Zitat := zitat "02014L0017-20231230" "Art. 1"
+def art1 : Zitat := zitat "02014L0017-20231230" "Art. 1 (Hs. 1)"
   "Mit dieser Richtlinie wird ein gemeinsamer Rahmen zur Regelung bestimmter Aspekte der Rechts- \
   und Verwaltungsvorschriften der Mitgliedstaaten für mit Verbrauchern geschlossene \
   grundpfandrechtlich besicherte Kreditverträge oder andere Wohnimmobilienkreditverträge \
@@ -296,7 +299,7 @@ def art4_1_3 : Zitat := zitat "02014L0017-20231230" "Art. 4 Nr. 1–3"
   Form eines Zahlungsaufschubs, eines Darlehens oder einer sonstigen ähnlichen Finanzierungshilfe \
   gewährt oder zu gewähren verspricht;"
 
-def art4_23_26_27 : Zitat := zitat "02014L0017-20231230" "Art. 4 Nr. 23, 26–27"
+def art4_23_26_27 : Zitat := zitat "02014L0017-20231230" "Art. 4 Nr. 23–27"
   "23. „Überbrückungsdarlehen“ einen Kreditvertrag, der entweder keine feste Laufzeit hat oder \
   innerhalb von zwölf Monaten zurückzuzahlen ist und der vom Verbraucher zur Überbrückung des \
   Zeitraums während des Übergangs zu einer anderen finanziellen Vereinbarung für die Immobilie \
@@ -351,7 +354,7 @@ def art12_1_4 : Zitat := zitat "02014L0017-20231230" "Art. 12 Abs. 1–4"
   wenn diese eine gleichwertige Garantieleistung wie die vom Kreditgeber angebotene \
   Versicherungspolice bietet."
 
-def art13_1_ea_g : Zitat := zitat "02014L0017-20231230" "Art. 13 Abs. 1 Buchst. ea, g"
+def art13_1_ea_g : Zitat := zitat "02014L0017-20231230" "Art. 13 Abs. 1 Buchst. ea–g"
   "ea) falls Verträge verfügbar sind, in denen auf einen Referenzwert im Sinne des Artikels 3 \
   Absatz 1 Nummer 3 der Verordnung (EU) 2016/1011 des Europäischen Parlaments und des Rates ( 2 ) \
   Bezug genommen wird, die Namen der Referenzwerte und ihrer Administratoren sowie die möglichen \
@@ -361,7 +364,7 @@ def art13_1_ea_g : Zitat := zitat "02014L0017-20231230" "Art. 13 Abs. 1 Buchst. 
   Beispiel des Gesamtkreditbetrags, der Gesamtkosten des Kredits für den Verbraucher, des vom \
   Verbraucher zu zahlenden Gesamtbetrags und des effektiven Jahreszinses;"
 
-def art14_2_6 : Zitat := zitat "02014L0017-20231230" "Art. 14 Abs. 2–6"
+def art14_2_6 : Zitat := zitat "02014L0017-20231230" "Art. 14 Abs. 2–6 UAbs. 4"
   "(2) Die auf die Person zugeschnittenen Informationen gemäß Absatz 1 werden auf Papier oder einem \
   anderen dauerhaften Datenträger mittels des ESIS-Merkblatts in Anhang II erteilt. (3) Die \
   Mitgliedstaaten sorgen dafür, dass verbindliche Angebote, die der Kreditgeber dem Verbraucher \
@@ -386,7 +389,7 @@ def art14_2_6 : Zitat := zitat "02014L0017-20231230" "Art. 14 Abs. 2–6"
   vorsehen, dass Verbraucher das Angebot während eines Zeitraums nicht annehmen können, der die \
   ersten zehn Tage der Bedenkzeit nicht überschreiten darf."
 
-def art14_6_uabs6_11 : Zitat := zitat "02014L0017-20231230" "Art. 14 Abs. 6 UAbs. 6 & Abs. 11"
+def art14_6_uabs6_11 : Zitat := zitat "02014L0017-20231230" "Art. 14 Abs. 6 UAbs. 6"
   "Hat der Verbraucher ein Recht auf Widerruf gemäß Unterabsatz 2 des vorliegenden Absatzes, so \
   kommt Artikel 6 der Richtlinie 2002/65/EG nicht zur Anwendung."
 
@@ -544,21 +547,54 @@ inductive SonderKategorieArt3 where
   | mitgliederOrganisation (msAusnahmeAbs3eAktiv : Bool)
 deriving DecidableEq, Repr
 
+/-- Art einer grundpfandrechtlichen oder sonstigen Immobilienbesicherung zur präzisen Abgrenzung
+    zwischen **MCD Art. 3 Abs. 1 Buchst. a** (nur Wohnimmobilien) und **CCD2 Art. 2 Abs. 2
+    Buchst. a** (jegliches unbewegliches Vermögen einschließlich Nichtwohnimmobilien). -/
+inductive ImmobilienBesicherungArt where
+  /-- Nicht durch unbewegliches Vermögen besichert. -/
+  | unbesichert
+  /-- Durch Hypothek, vergleichbare Sicherheit oder Recht an einer **Wohnimmobilie** besichert
+      (löst sowohl MCD Art. 3 Abs. 1 Buchst. a als auch CCD2 Art. 2 Abs. 2 Buchst. a aus). -/
+  | besichertDurchWohnimmobilie
+  /-- Durch Hypothek, vergleichbare Sicherheit oder Recht an einer **sonstigen (Nichtwohn-)Immobilie**
+      besichert (löst **nicht** MCD Art. 3 Abs. 1 Buchst. a aus, wohl aber den Sicherheitsausschluss
+      des **CCD2 Art. 2 Abs. 2 Buchst. a**). -/
+  | besichertDurchSonstigeImmobilie
+deriving DecidableEq, Repr
+
+/-- Zweck eines Kreditvertrags im Hinblick auf Erwerb oder Erhaltung von Eigentumsrechten an
+    Immobilien (trennt **Art. 3 Abs. 1 Buchst. b** — Grundstücke und alle Gebäude — sauber von
+    **Art. 3 Abs. 3 Buchst. a MCD** — nur Rechte an *Wohnimmobilien*). -/
+inductive ImmobilienErwerbsZweckArt3 where
+  /-- Kein Zweck zum Erwerb oder zur Erhaltung von Eigentumsrechten an Grundstücken oder Gebäuden. -/
+  | keinImmobilienerwerbOderErhalt
+  /-- Erwerb oder Erhaltung von Eigentumsrechten an einer **Wohnimmobilie** (fällt unter Art. 3
+      Abs. 1 Buchst. b **und** sperrt die Teilausnahme nach Art. 3 Abs. 3 Buchst. a). -/
+  | wohnimmobilieFuerErwerbOderErhalt
+  /-- Erwerb oder Erhaltung von Eigentumsrechten an einem **sonstigen Gebäude oder Grundstück**
+      (z. B. privat genutzte Lagerhalle oder unbebautes Nichtwohngrundstück): fällt unter Art. 3
+      Abs. 1 Buchst. b, sperrt bei Wohnimmobilienbesicherung aber **nicht** die Teilausnahme nach
+      Art. 3 Abs. 3 Buchst. a (da diese allein auf Rechte an *Wohnimmobilien* abstellt). -/
+  | sonstigesGebaeudeOderGrundstueck
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur vollständigen Anwendungsbereichsprüfung nach Art. 3 und Art. 4 Nr. 1–3. -/
 structure GeltungsAnfrageArt3 where
   rechtsformKunde : Rechtsform
   zweckKunde : Handlungszweck
   /-- Handelt der Kreditgeber im Rahmen seiner gewerblichen oder beruflichen Tätigkeit (Art. 4 Nr. 2)? -/
   kreditgeberGewerblich : Bool
-  /-- Art. 3 Abs. 1 Buchst. a: Durch Hypothek, vergleichbare Sicherheit oder Recht an Wohnimmobilien
-      besichert? (Gilt ungeachtet des Verwendungszwecks, ErwG 15.) -/
-  besichertDurchWohnimmobilieAbs1a : Bool
-  /-- Art. 3 Abs. 1 Buchst. b: Bestimmt für Erwerb oder Erhaltung von Eigentumsrechten an einem
-      Grundstück oder einem bestehenden oder geplanten Gebäude? -/
-  fuerEigentumserwerbOderErhaltAbs1b : Bool
-  /-- Fakultative Teilausnahme Art. 3 Abs. 3 Buchst. a (nur bei `besichertDurchWohnimmobilieAbs1a`
-      OHNE Immobilienerwerbs- oder Erhaltszweck, sofern der MS Art. 4–5 & Anhänge II–III RL 2008/48/EG
-      bzw. nach Umleitung CCD2 anwendet). -/
+  /-- Art der Immobilienbesicherung (Art. 3 Abs. 1 Buchst. a MCD greift nur bei
+      `.besichertDurchWohnimmobilie`, nicht bei bloßer Nichtwohnimmobilienbesicherung). -/
+  besicherung : ImmobilienBesicherungArt
+  /-- Zweck des Erwerbs oder der Erhaltung von Eigentumsrechten an Grundstücken oder Gebäuden
+      (trennt Wohnimmobilien von sonstigen Gebäuden/Grundstücken für Art. 3 Abs. 1 Buchst. b vs.
+      Art. 3 Abs. 3 Buchst. a). -/
+  erwerbsZweck : ImmobilienErwerbsZweckArt3
+  /-- Fakultative Teilausnahme Art. 3 Abs. 3 Buchst. a (nur bei `.besichertDurchWohnimmobilie`
+      OHNE Zweck zum Erwerb oder zur Erhaltung von Rechten an *Wohnimmobilien*, sofern der MS
+      Art. 4–5 & Anhänge II–III RL 2008/48/EG bzw. ab 20. 11. 2026 die entsprechenden Normen der
+      CCD2 — Art. 8, einschlägige Teile Art. 10–12, Anhänge I–II — anwendet). -/
   msTeilAusnahmeAbs3aMitCcdInfoAktiv : Bool
   sonderKategorie : SonderKategorieArt3
 deriving DecidableEq, Repr
@@ -591,9 +627,15 @@ def istUeberbrueckungsdarlehenArt4Nr23 (keineFesteLaufzeit : Bool) (laufzeitMona
     und Art. 4 Nr. 1–3 (zeitliche Altvertragsgrenze `21. 3. 2016` siehe Art. 43 in
     `DurchsetzungUndVerbraucherkreditBruecken`). -/
 def anwendungsbereichArt3 (a : GeltungsAnfrageArt3) : AnwendungsbereichErgebnisArt3 :=
+  let besichertDurchWohnimmobilieAbs1a : Bool :=
+    a.besicherung == .besichertDurchWohnimmobilie
+  let fuerEigentumserwerbOderErhaltAbs1b : Bool :=
+    a.erwerbsZweck != .keinImmobilienerwerbOderErhalt
+  let fuerWohnimmobilienErwerbOderErhalt : Bool :=
+    a.erwerbsZweck == .wohnimmobilieFuerErwerbOderErhalt
   if !a.kreditgeberGewerblich then
     .ausgenommenPersoenlichOderSachlich
-  else if !a.besichertDurchWohnimmobilieAbs1a && !a.fuerEigentumserwerbOderErhaltAbs1b then
+  else if !besichertDurchWohnimmobilieAbs1a && !fuerEigentumserwerbOderErhaltAbs1b then
     .ausgenommenPersoenlichOderSachlich
   else
     match istVerbraucherArt4Nr1 a.rechtsformKunde a.zweckKunde with
@@ -608,7 +650,7 @@ def anwendungsbereichArt3 (a : GeltungsAnfrageArt3) : AnwendungsbereichErgebnisA
         | .ueberziehungsmoeglichkeit monate => monate ≤ maxUeberziehungMonateArt3Abs2d
         | .vergleichVorRichterOderBefugterStelle => true
         -- Rückausnahme Art. 3 Abs. 2 Buchst. f: nur wenn NICHT unter Abs. 1 Buchst. a!
-        | .unentgeltlicheStundungBestandsforderung => !a.besichertDurchWohnimmobilieAbs1a
+        | .unentgeltlicheStundungBestandsforderung => !besichertDurchWohnimmobilieAbs1a
         | _ => false
       if zwingendAusgenommen then
         .ausgenommenZwingendAbs2
@@ -623,8 +665,8 @@ def anwendungsbereichArt3 (a : GeltungsAnfrageArt3) : AnwendungsbereichErgebnisA
           | _ => false
         if fakultativTotalAusgenommen then
           .ausgenommenFakultativAbs3
-        else if a.besichertDurchWohnimmobilieAbs1a &&
-                !a.fuerEigentumserwerbOderErhaltAbs1b &&
+        else if besichertDurchWohnimmobilieAbs1a &&
+                !fuerWohnimmobilienErwerbOderErhalt &&
                 a.msTeilAusnahmeAbs3aMitCcdInfoAktiv then
           .teilAnwendbarOhneArt11Und14
         else
@@ -664,19 +706,27 @@ deriving DecidableEq, Repr
 inductive KopplungsAusnahmeArt12 where
   /-- Keine gesetzliche Ausnahme geltend gemacht. -/
   | keineAusnahme
-  /-- Art. 12 Abs. 2 Buchst. a i. V. m. **EuGH *AFUB* (C-778/18, 15. 10. 2020, Tenor 1)**:
+  /-- Art. 12 Abs. 2 Buchst. a i. V. m. **EuGH *AFUB* (C-778/18, 15. 10. 2020, Tenor 1 & Rn. 60–62)**:
       Zahlungs- oder Sparkonto mit einzigem Zweck Kapitalansammlung/Kreditrückzahlung/Bedienung/
-      Mittelzusammenlegung/Zusatzsicherheit. `gesamteEinkuenfteUnabhaengigVonKredit` bildet eine
-      Verpflichtung zum Eingang sämtlicher Arbeitseinkünfte unabhängig von Höhe, Fälligkeiten und
-      Laufzeit ab (nach *AFUB* Tenor 1 unzulässig); `bindungsdauerJahre` ist nach *AFUB* Tenor 1
-      auf höchstens `min 10 kreditlaufzeitJahre` begrenzt. -/
+      Mittelzusammenlegung/Zusatzsicherheit.
+      * `gesamteEinkuenfteUnabhaengigVonKredit`: Verpflichtung zum Eingang sämtlicher Arbeitseinkünfte
+        unabhängig von Höhe, Fälligkeiten und Laufzeit (nach *AFUB* Tenor 1 stets unzulässig).
+      * `erforderlichFuerSicherungszweck`: eigenständige Prüfung, ob Umfang und Dauer der
+        Kontobindung für den Sicherungs- bzw. Rückzahlungszweck erforderlich sind (*AFUB* Rn. 60–62;
+        die bloße Beschränkung auf einen Einkommensteil genügt allein nicht für `.ja`!).
+      * `bindungsdauerJahre` / `kreditlaufzeitJahre` / `nationaleHoechstdauerJahre`: Unionsrechtlich
+        gilt **keine** pauschale 10-Jahres-Grenze; bei gegebener Erforderlichkeit ist eine Bindung
+        bis zur `kreditlaufzeitJahre` zulässig, sofern das nationale Recht keine engere Höchstdauer
+        (wie z. B. das französische Dekret `some 10`) festlegt. -/
   | zahlungsOderSparkontoAbs2a
       (msErlaubnisAktiv : Bool)
       (einzigerZweckTilgungSicherheitOderMittel : Bool)
       (umfasstLaufendeKontofuehrung : Bool)
       (gesamteEinkuenfteUnabhaengigVonKredit : Bool)
+      (erforderlichFuerSicherungszweck : Option Bool)
       (bindungsdauerJahre : Nat)
       (kreditlaufzeitJahre : Nat)
+      (nationaleHoechstdauerJahre : Option Nat)
   /-- Art. 12 Abs. 2 Buchst. b: Anlage- oder privates Rentenprodukt (primär Ruhestandseinkommen
       + Zusatzsicherheit/Tilgung/Mittelzusammenlegung). -/
   | anlageOderRentenproduktAbs2b
@@ -704,17 +754,22 @@ def paketGeschaeftZulaessigArt12 (lesart2a : LesartArt12Abs2aKontofuehrung)
   else
     match ausnahme with
     | .keineAusnahme => .nein
-    | .zahlungsOderSparkontoAbs2a msAktiv einzigerZweck laufend gesamteEink bindung laufzeit =>
+    | .zahlungsOderSparkontoAbs2a msAktiv einzigerZweck laufend gesamteEink
+        erforderlich bindung laufzeit natHoechstdauer =>
+      let maxDauer : Nat :=
+        match natHoechstdauer with
+        | none => laufzeit
+        | some cap => min cap laufzeit
       if !msAktiv || !einzigerZweck || gesamteEink then
         .nein
-      else if bindung > min maxAfubKontobindungJahre laufzeit then
+      else if bindung > maxDauer then
         .nein
       else if laufend then
         match lesart2a with
-        | .euEinheitlichEnFrInklFuehrung => .ja
+        | .euEinheitlichEnFrInklFuehrung => vonOption erforderlich
         | .deWortlautNurEroeffnung => .nein
       else
-        .ja
+        vonOption erforderlich
     | .anlageOderRentenproduktAbs2b msAktiv ok =>
       vonBool (msAktiv && ok)
     | .wertbeteiligungskreditAbs2c msAktiv =>
@@ -779,32 +834,48 @@ inductive FristModellArt14Abs6 where
   | kombinationBeides
 deriving DecidableEq, Repr
 
-/-- Sachverhalt zur Prüfung der nationalen Ausgestaltung der Prüfungsfrist (Art. 14 Abs. 6). -/
+/-- Sachverhalt zur Prüfung der nationalen Ausgestaltung der Prüfungsfrist (Art. 14 Abs. 6).
+    Trennt bei kombinierten Modellen `bedenkzeitTage` und `widerrufsfristTage` sauber, sodass
+    eine nationale Annahmesperre (UAbs. 4) ausschließlich gegen `bedenkzeitTage` geprüft wird. -/
 structure PruefungsFristModellArt14Abs6 where
   modell : FristModellArt14Abs6
-  /-- Gesamtfrist in Tagen (muss `≥ 7` Tage betragen, Art. 14 Abs. 6 UAbs. 1). -/
-  dauerTage : Nat
-  /-- Bei Bedenkzeit: bleibt das Angebot während der Bedenkzeit für den Kreditgeber verbindlich
-      (Art. 14 Abs. 6 UAbs. 3 Buchst. a)? -/
+  /-- Dauer der Bedenkzeit vor Vertragsschluss in Tagen (`0` bei reinem Widerrufsrecht;
+      bei `.kombinationBeides` zwingend `> 0`). -/
+  bedenkzeitTage : Nat
+  /-- Dauer der Widerrufsfrist nach Vertragsschluss in Tagen (`0` bei reiner Bedenkzeit;
+      bei `.kombinationBeides` zwingend `> 0`). -/
+  widerrufsfristTage : Nat
+  /-- Bei Bedenkzeit oder Kombination: bleibt das Angebot während der Bedenkzeit für den
+      Kreditgeber verbindlich (Art. 14 Abs. 6 UAbs. 3 Buchst. a)? -/
   angebotVerbindlichWaehrendBedenkzeit : Bool
-  /-- Bei Bedenkzeit: Dauer einer etwaigen nationalen Annahmesperre zu Beginn der Bedenkzeit in
-      Tagen (`0` = jederzeitige Annahme nach UAbs. 3 Buchst. b; zulässig höchstens `≤ 10` Tage
-      und nicht länger als die Bedenkzeit selbst, UAbs. 4). -/
+  /-- Bei Bedenkzeit oder Kombination: Dauer einer etwaigen nationalen Annahmesperre zu Beginn
+      der Bedenkzeit in Tagen (`0` = jederzeitige Annahme nach UAbs. 3 Buchst. b; zulässig
+      höchstens `≤ 10` Tage und **ausschließlich** `≤ bedenkzeitTage`, niemals gegen die
+      Gesamtfrist aus Bedenkzeit + Widerrufsfrist, UAbs. 4). -/
   annahmesperreTage : Nat
 deriving DecidableEq, Repr
 
 /-- Art. 14 Abs. 6 UAbs. 1–4: Entspricht die mitgliedstaatliche Ausgestaltung von Bedenkzeit
     und/oder Widerrufsrecht den unionsrechtlichen Vorgaben? -/
 def fristRegelungKonformArt14Abs6 (p : PruefungsFristModellArt14Abs6) : Bool :=
-  if p.dauerTage < mindestBedenkOderWiderrufsTageArt14Abs6 then
+  let gesamtTage := p.bedenkzeitTage + p.widerrufsfristTage
+  if gesamtTage < mindestBedenkOderWiderrufsTageArt14Abs6 then
     false
   else
     match p.modell with
-    | .widerrufsrechtNachVertragsschluss => p.annahmesperreTage == 0
-    | .bedenkzeitVorVertragsschluss | .kombinationBeides =>
+    | .widerrufsrechtNachVertragsschluss =>
+      p.bedenkzeitTage == 0 && p.annahmesperreTage == 0
+    | .bedenkzeitVorVertragsschluss =>
+      p.widerrufsfristTage == 0 &&
       p.angebotVerbindlichWaehrendBedenkzeit &&
       p.annahmesperreTage ≤ maxAnnahmesperreTageArt14Abs6 &&
-      p.annahmesperreTage ≤ p.dauerTage
+      p.annahmesperreTage ≤ p.bedenkzeitTage
+    | .kombinationBeides =>
+      p.bedenkzeitTage > 0 &&
+      p.widerrufsfristTage > 0 &&
+      p.angebotVerbindlichWaehrendBedenkzeit &&
+      p.annahmesperreTage ≤ maxAnnahmesperreTageArt14Abs6 &&
+      p.annahmesperreTage ≤ p.bedenkzeitTage
 
 /-- Art. 14 Abs. 6 UAbs. 3–4: Darf der Verbraucher ein verbindliches Angebot am Tag `tagDerBedenkzeit`
     (1-basiert, d. h. Tag `1` = erster Tag) während einer Bedenkzeit bereits annehmen? -/
@@ -869,7 +940,7 @@ def bestimmeZusatzEffektivzinsPflichtArt17
   else
     .risikoBeispielMitUngedeckeltWarnungAbs6
 
-/-- Anhang I Abschnitt I Anmerkung d (i. d. F. der Berichtigungen `R(01)` / `R(03)`):
+/-- Anhang I Abschnitt I Anmerkung d (i. d. F. der Berichtigung `R(01)`, `32014L0017R(01)`):
     Kaufmännische Rundung eines in Hundertstelprozentpunkten (`Basispunkte`, d. h. zwei
     Dezimalstellen, z. B. `345` = `3,45 %`) gegebenen Effektivzinses auf eine Dezimalstelle
     (Zehntelprozentpunkte, z. B. `35` = `3,5 %`). Ziffer `≥ 5` rundet auf, `< 5` ab. -/
@@ -901,14 +972,16 @@ theorem art2_vollharmonisierung_gegen_strengeres_recht (vereinbar : Option Bool)
 /-- Art. 3 Abs. 1–3: Beidseitige Fristgrenzen bei Überziehungsmöglichkeiten (`1` vs. `2` Monate)
     und Überbrückungsdarlehen (`12` vs. `13` Monate), Rückausnahme für grundpfandrechtlich
     besicherte unentgeltliche Stundungen (Abs. 2 Buchst. f), Dual-Use-Verbraucherbegriff (ErwG 12)
-    sowie Teilausnahme nach Art. 3 Abs. 3 Buchst. a. -/
+    sowie präzise Trennung der Immobilienmerkmale in Art. 3 Abs. 1 Buchst. a/b und Abs. 3 Buchst. a
+    (inkl. durch Eigenheim besicherter Verbraucherkredit zum Erwerb einer privat genutzten
+    Lagerhalle vs. Wohnimmobilienkauf sowie Nichtwohnimmobilienbesicherung). -/
 theorem art3_geltungsbereich_und_grenzfaelle :
     let basis : GeltungsAnfrageArt3 :=
       { rechtsformKunde := .natuerlichePerson
       , zweckKunde := .reinPrivat
       , kreditgeberGewerblich := true
-      , besichertDurchWohnimmobilieAbs1a := true
-      , fuerEigentumserwerbOderErhaltAbs1b := true
+      , besicherung := .besichertDurchWohnimmobilie
+      , erwerbsZweck := .wohnimmobilieFuerErwerbOderErhalt
       , msTeilAusnahmeAbs3aMitCcdInfoAktiv := false
       , sonderKategorie := .regulaer }
     -- Regulärer Immobilienkredit voll erfasst; juristische Person ausgenommen; unklarer Dual-Use offen:
@@ -927,7 +1000,7 @@ theorem art3_geltungsbereich_und_grenzfaelle :
     anwendungsbereichArt3
       { basis with sonderKategorie := .unentgeltlicheStundungBestandsforderung } = .vollAnwendbar ∧
     anwendungsbereichArt3
-      { basis with besichertDurchWohnimmobilieAbs1a := false
+      { basis with besicherung := .unbesichert
                  , sonderKategorie := .unentgeltlicheStundungBestandsforderung } =
       .ausgenommenZwingendAbs2 ∧
     -- Art. 3 Abs. 3 Buchst. d i. V. m. Art. 4 Nr. 23: Überbrückung 12 vs. 13 Monate:
@@ -937,19 +1010,39 @@ theorem art3_geltungsbereich_und_grenzfaelle :
     anwendungsbereichArt3
       { basis with sonderKategorie := .ueberbrueckungsdarlehen false 13 true true } =
       .vollAnwendbar ∧
-    -- Art. 3 Abs. 3 Buchst. a: Grundpfandkredit ohne Erwerbszweck bei MS-Option → Teilausnahme:
+    -- Art. 3 Abs. 3 Buchst. a: Grundpfandkredit ohne Immobilienerwerb bei MS-Option → Teilausnahme:
     anwendungsbereichArt3
-      { basis with fuerEigentumserwerbOderErhaltAbs1b := false
+      { basis with erwerbsZweck := .keinImmobilienerwerbOderErhalt
                  , msTeilAusnahmeAbs3aMitCcdInfoAktiv := true } =
-      .teilAnwendbarOhneArt11Und14 := by
+      .teilAnwendbarOhneArt11Und14 ∧
+    -- Durch Eigenheim besicherter Verbraucherkredit zum Erwerb einer privat genutzten Lagerhalle
+    -- (sonstiges Gebäude, keine Wohnimmobilie) bei aktivierter Art.-3-Abs.-3a-Option → Teilausnahme!
+    anwendungsbereichArt3
+      { basis with erwerbsZweck := .sonstigesGebaeudeOderGrundstueck
+                 , msTeilAusnahmeAbs3aMitCcdInfoAktiv := true } =
+      .teilAnwendbarOhneArt11Und14 ∧
+    -- Dagegen bei Erwerb einer Wohnimmobilie greift die Teilausnahme Art. 3 Abs. 3 Buchst. a nicht:
+    anwendungsbereichArt3
+      { basis with erwerbsZweck := .wohnimmobilieFuerErwerbOderErhalt
+                 , msTeilAusnahmeAbs3aMitCcdInfoAktiv := true } =
+      .vollAnwendbar ∧
+    -- Durch Nichtwohnimmobilie besicherter Konsumkredit (ohne Erwerbszweck): nicht in MCD Art. 3 Abs. 1!
+    anwendungsbereichArt3
+      { basis with besicherung := .besichertDurchSonstigeImmobilie
+                 , erwerbsZweck := .keinImmobilienerwerbOderErhalt } =
+      .ausgenommenPersoenlichOderSachlich := by
   decide
 
 /-- Art. 12 Abs. 1–4:
     * Bündelungsgeschäfte sind stets zulässig (unabhängig von `lesart2a` und `ausnahme`).
     * Kopplungsgeschäfte sind ohne Ausnahme unzulässig; die Nutzen-Ausnahme (Abs. 3) zeigt die
       beidseitige Stichtagskante am **20. März 2014** (`20140320` vs. `20140321`).
-    * **EuGH *AFUB* (C-778/18, Tenor 1):** Verpflichtung zum Eingang *sämtlicher* Einkünfte ist
-      unzulässig, begrenzte Bindung bis `10` Jahre zulässig, `11` Jahre unzulässig.
+    * **EuGH *AFUB* (C-778/18, Tenor 1 & Rn. 60–62):** Verpflichtung zum Eingang *sämtlicher*
+      Einkünfte ist unzulässig; unionsrechtlich besteht **keine** pauschale 10-Jahres-Grenze (11
+      Jahre bei 20 Jahren Laufzeit ohne engere nationale Grenze und bei gegebener Erforderlichkeit
+      → `.ja`; 21 Jahre bei 20 Jahren Laufzeit → `.nein`; engere nationale 10-Jahres-Grenze greift
+      nur bei `some 10`); die Beschränkung auf einen Teil des Einkommens allein genügt ohne
+      Erforderlichkeit (`some false` → `.nein`, `none` → `.offen`) nicht.
     * **Sprachabweichung DE vs. EN/FR in Art. 12 Abs. 2 Buchst. a:** Laufende Kontoführungspflicht
       spaltet `.euEinheitlichEnFrInklFuehrung` (`.ja`) von `.deWortlautNurEroeffnung` (`.nein`).
     * **Art. 12 Abs. 4:** Ablehnung einer gleichwertigen Fremdversicherung ist unzulässig (`.nein`),
@@ -958,18 +1051,32 @@ theorem art12_kopplung_buendelung_afub_und_versicherung :
     -- Bündelungsgeschäft stets zulässig, reines Kopplungsgeschäft verboten:
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung true .keineAusnahme = .ja ∧
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false .keineAusnahme = .nein ∧
-    -- EuGH AFUB C-778/18: gesamte Einkünfte unzulässig; begrenzt 10 vs. 11 Jahre:
+    -- EuGH AFUB C-778/18: gesamte Einkünfte stets unzulässig:
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
-      (.zahlungsOderSparkontoAbs2a true true true true 10 20) = .nein ∧
+      (.zahlungsOderSparkontoAbs2a true true true true (some true) 10 20 none) = .nein ∧
+    -- Keine unionsweite 10-Jahres-Grenze: 11 Jahre bei 20 Jahren Laufzeit mit Erforderlichkeit → `.ja`!
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
-      (.zahlungsOderSparkontoAbs2a true true true false 10 20) = .ja ∧
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 11 20 none) = .ja ∧
+    -- Kreditlaufzeit bleibt Obergrenze (`20` vs. `21` Jahre ohne engere nationale Grenze):
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
-      (.zahlungsOderSparkontoAbs2a true true true false 11 20) = .nein ∧
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 20 20 none) = .ja ∧
+    paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 21 20 none) = .nein ∧
+    -- Nationale Höchstdauer (z. B. französisches Dekret `some 10`) wirkt getrennt (`10` vs. `11`):
+    paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 10 20 (some 10)) = .ja ∧
+    paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 11 20 (some 10)) = .nein ∧
+    -- Teil-Einkommen allein genügt ohne Erforderlichkeit (Rn. 60–62) nicht (`.nein` bzw. `.offen`):
+    paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
+      (.zahlungsOderSparkontoAbs2a true true true false (some false) 10 20 none) = .nein ∧
+    paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
+      (.zahlungsOderSparkontoAbs2a true true true false none 10 20 none) = .offen ∧
     -- Sprachabweichung Art. 12 Abs. 2 Buchst. a DE („eröffnen“) vs. EN/FR („open or maintain“):
     paketGeschaeftZulaessigArt12 .deWortlautNurEroeffnung false
-      (.zahlungsOderSparkontoAbs2a true true true false 10 20) = .nein ∧
+      (.zahlungsOderSparkontoAbs2a true true true false (some true) 10 20 none) = .nein ∧
     paketGeschaeftZulaessigArt12 .deWortlautNurEroeffnung false
-      (.zahlungsOderSparkontoAbs2a true true false false 10 20) = .ja ∧
+      (.zahlungsOderSparkontoAbs2a true true false false (some true) 10 20 none) = .ja ∧
     -- Art. 12 Abs. 3 Stichtag 20. 3. 2014 (beidseitige Kante `20140320` vs. `20140321`):
     paketGeschaeftZulaessigArt12 .euEinheitlichEnFrInklFuehrung false
       (.nutzenNachweisBehoerdeAbs3 true 20140320 (some true)) = .nein ∧
@@ -990,7 +1097,9 @@ theorem art12_buendelung_stets_erlaubt (l : LesartArt12Abs2aKontofuehrung)
     paketGeschaeftZulaessigArt12 l true a = .ja := rfl
 
 /-- Art. 14 & Art. 17: Beidseitige Frist-, Stichtags-, Schwellen- und Rundungsgrenzen:
-    * Art. 14 Abs. 6: Mindestfrist `6` vs. `7` Tage; Annahmesperre `10` vs. `11` Tage; Annahme
+    * Art. 14 Abs. 6: Mindestfrist `6` vs. `7` Tage; Annahmesperre `10` vs. `11` Tage; bei
+      kombinierten Fristen (`2` Tage Bedenkzeit + `10` Tage Widerrufsfrist = `12` Tage gesamt)
+      ist eine Annahmesperre nur bis `2` Tage zulässig (`3` oder `10` Tage → `false`!); Annahme
       am Tag `10` vs. Tag `11`; Alt-Merkblatt-Übergang `20190321` vs. `20190322`.
     * Art. 17 Abs. 5–6: Festzins-Anfangsperiode `4` vs. `5` Jahre; Warnhinweis bei ungedeckeltem
       Zins.
@@ -998,13 +1107,21 @@ theorem art12_buendelung_stets_erlaubt (l : LesartArt12Abs2aKontofuehrung)
       (`3,45 %` → `3,5 %`). -/
 theorem art14_und_art17_fristen_schwellen_und_rundung :
     -- Art. 14 Abs. 6: 6 vs. 7 Tage Mindestfrist
-    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 6, true, 0⟩ = false ∧
-    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 7, true, 0⟩ = true ∧
+    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 6, 0, true, 0⟩ = false ∧
+    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 7, 0, true, 0⟩ = true ∧
     -- Unverbindliches Angebot in der Bedenkzeit verstößt gegen Art. 14 Abs. 6 UAbs. 3 Buchst. a:
-    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 7, false, 0⟩ = false ∧
+    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 7, 0, false, 0⟩ = false ∧
     -- Art. 14 Abs. 6 UAbs. 4: Annahmesperre 10 vs. 11 Tage (bei 14-tägiger Bedenkzeit)
-    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 14, true, 10⟩ = true ∧
-    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 14, true, 11⟩ = false ∧
+    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 14, 0, true, 10⟩ = true ∧
+    fristRegelungKonformArt14Abs6 ⟨.bedenkzeitVorVertragsschluss, 14, 0, true, 11⟩ = false ∧
+    -- Kombination (2 Tage Bedenkzeit + 10 Tage Widerrufsfrist = 12 Tage gesamt):
+    -- Annahmesperre darf NUR ≤ bedenkzeitTage (2) sein, niemals 10 Tage!
+    fristRegelungKonformArt14Abs6 ⟨.kombinationBeides, 2, 10, true, 2⟩ = true ∧
+    fristRegelungKonformArt14Abs6 ⟨.kombinationBeides, 2, 10, true, 3⟩ = false ∧
+    fristRegelungKonformArt14Abs6 ⟨.kombinationBeides, 2, 10, true, 10⟩ = false ∧
+    -- Reines Widerrufsrecht: 7 Tage zulässig, jede Annahmesperre unzulässig:
+    fristRegelungKonformArt14Abs6 ⟨.widerrufsrechtNachVertragsschluss, 0, 7, false, 0⟩ = true ∧
+    fristRegelungKonformArt14Abs6 ⟨.widerrufsrechtNachVertragsschluss, 0, 7, false, 1⟩ = false ∧
     verbraucherDarfAngebotAnnehmenArt14Abs6 10 10 = false ∧
     verbraucherDarfAngebotAnnehmenArt14Abs6 10 11 = true ∧
     -- Art. 14 Abs. 11: Zwingende Aushändigung nur bei reiner Bedenkzeit ohne Widerrufsrecht
