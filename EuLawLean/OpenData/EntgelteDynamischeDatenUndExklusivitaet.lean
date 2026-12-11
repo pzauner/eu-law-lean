@@ -46,33 +46,52 @@ CELLAR- und Sprachfassungsprüfung (Stand Dezember 2026):
   Art. 14 Abs. 1 und 3 RL (EU) 2019/1024 HVD im Besitz öffentlicher Unternehmen ausdrücklich
   vorsehen, beschränkt DVO (EU) 2023/138 ihren Anwendungsbereich vollständig auf öffentliche Stellen.
 
-Modelliert:
-* **Art. 5 Abs. 1–8 RL (EU) 2019/1024:** Offene, maschinenlesbare Formate, Metadaten, förmliche
-  offene Standards, Unverhältnismäßigkeitsgrenze (Abs. 3–4), dynamische Daten über APIs und ggf.
-  Massen-Download unmittelbar nach Erfassung nebst Verhältnismäßigkeitsausnahme (Abs. 5–6),
-  Erstreckung auf öffentliche Unternehmen (Abs. 7) und HVD-API-Pflicht (Abs. 8).
-* **Art. 6 Abs. 1–6 & Art. 2 Nr. 16 RL (EU) 2019/1024:** Grundsatz der Kostenfreiheit mit
-  Grenzkosten-Option (Abs. 1), die drei Ausnahmen (Abs. 2 Buchst. a–c), Online-Liste (Abs. 3),
-  Kostenobergrenzen mit exakter ganzzahliger Cent- und Basispunkt-Arithmetik für Abs. 4 und Abs. 5
-  (inkl. `LesartGewinnspanneBasisArt2Nr16`) sowie zwingende Kostenfreiheit für HVD und
-  Forschungsdaten (Abs. 6).
-* **Art. 7–11 RL (EU) 2019/1024:** Entgelttransparenz (Art. 7), Bedingungsfreiheit und
-  Standardlizenzen (Art. 8), praktische Vorkehrungen (Art. 9), Forschungsdaten nach dem Grundsatz
-  „so offen wie möglich, so geschlossen wie nötig“ und FAIR (Art. 10), Nichtdiskriminierung und
-  Quersubventionierungsverbot (Art. 11).
+Formalisiert:
+* **Art. 5 Abs. 5–6, 8 RL (EU) 2019/1024:** Dynamische Daten über APIs und ggf. Massen-Download
+  unmittelbar nach Erfassung nebst Verhältnismäßigkeitsausnahme und schonender Ersatzbereitstellung
+  (Abs. 5–6; Erstreckung auf öffentliche Unternehmen nach Abs. 7) sowie HVD-API- und
+  Massen-Download-Pflicht (Abs. 8 i. V. m. DVO (EU) 2023/138).
+* **Art. 6 Abs. 1–6 & Art. 2 Nr. 16 RL (EU) 2019/1024:** Grundsatz der Kostenfreiheit (`0` Cent in
+  allen Regimen zulässig) mit Grenzkosten-Option (Abs. 1), die drei Ausnahmen (Abs. 2 Buchst. a–c),
+  eigenständige Mitgliedstaatspflicht zur Online-Liste (Abs. 3), Kostenobergrenzen mit exakter
+  ganzzahliger Cent- und Basispunkt-Arithmetik für Abs. 4 und Abs. 5 (inkl.
+  `LesartGewinnspanneBasisArt2Nr16`) sowie zwingende Kostenfreiheit für HVD und Forschungsdaten
+  (Abs. 6).
+* **Art. 7 Abs. 1–2 (als Transparenzmerkmal), Art. 8 Abs. 1, Art. 10 Abs. 2, Art. 11 Abs. 1–2:**
+  Vorab-Entgelttransparenz in der Entgeltprüfung (Art. 7), Bedingungsfreiheit und
+  Bedingungsschranken (Art. 8 Abs. 1), Weiterverwendbarkeit öffentlich finanzierter und bereits
+  archivveröffentlichter Forschungsdaten (Art. 10 Abs. 2), Nichtdiskriminierung und
+  Quersubventionierungsverbot (Art. 11 Abs. 1–2).
 * **Art. 12 Abs. 1–5 RL (EU) 2019/1024:** Verbot von Ausschließlichkeitsvereinbarungen (Abs. 1),
   Ausnahme öffentliches Interesse mit 3-Jahres-Überprüfung und 2-Monats-Vorabveröffentlichung
   (Abs. 2), Digitalisierung von Kulturbeständen (im Allgemeinen ≤ 10 Jahre, Überprüfung im 11. Jahr
-  und alle 7 Jahre, kostenfreie Kopie nach Ablauf — Abs. 3), faktische Beschränkungen (Abs. 4)
-  sowie Altverträge (`20130717` → `20430718` bzw. `20190716` → `20490717` — Abs. 5, inkl.
-  2-Jahres-Übergangslücke für öffentliche Unternehmen und `LesartAltvertragArt12Abs5Sprache`).
-* **Art. 13–14 & Anhang I RL (EU) 2019/1024 sowie Art. 1–6 & Anhang DVO (EU) 2023/138:** Alle sechs
-  thematischen HVD-Kategorien, Stichtage (`20230209`, `20240609`, `20250209`), Veröffentlichungs-
-  und Lizenzmodalitäten (CC0 / CC BY 4.0 / gleichwertig, API-Dokumentation, Dienstqualität,
-  Kontaktstelle, Metadatenkennzeichnung, Massen-Download inkl. Sonderregel für NWP-Modelldaten),
-  Ausnahmen nach Art. 14 Abs. 3–5 und Ausschluss öffentlicher Unternehmen in DVO (EU) 2023/138.
+  und alle 7 Jahre, getrennte Pflichten zur gebührenfreien Kopieüberlassung im Rahmen der
+  Vereinbarung und zur Bereitstellung dieser Kopie zur Weiterverwendung nach Ablauf — Abs. 3),
+  faktische Beschränkungen (Abs. 4) sowie Altverträge (`20130717` → `20430718` bzw. `20190716` →
+  `20490717` innerhalb des tatsächlichen Vertragsbestands — Abs. 5, inkl. 2-Jahres-Übergangslücke
+  für öffentliche Unternehmen und `LesartAltvertragArt12Abs5Sprache`).
+* **Art. 13–14 & Anhang I RL (EU) 2019/1024 sowie Art. 1, 3, 4, 6 & Anhang-Kategorien
+  DVO (EU) 2023/138:** Alle sechs thematischen HVD-Kategorien, Bindung an den Anwendungsbereich der
+  RL (EU) 2019/1024 (Art. 1 Abs. 1 DVO), Stichtage (`20230209`, `20240609`, `20250209`),
+  Veröffentlichungs- und Lizenzmodalitäten (CC0 / CC BY 4.0 / gleichwertig, API-Dokumentation,
+  Dienstqualität, Kontaktstelle, Metadatenkennzeichnung, Massen-Download inkl. Sonderregel für
+  NWP-Modelldaten), Durchleitung der Kostengrenzen nach Art. 6 Abs. 4/5 bei Ausnahmen nach
+  Art. 14 Abs. 4–5 (einschl. konkreter nationaler Befreiungsfrist) und Ausschluss öffentlicher
+  Unternehmen in DVO (EU) 2023/138.
+
+Wörtlich zitiert (ohne eigenständige Formalisierung):
+* **Art. 5 Abs. 1–4 RL (EU) 2019/1024:** Allgemeine Format-, Sprach-, Metadaten- und
+  Open-by-Design-Grundsätze sowie Unverhältnismäßigkeitsgrenze für Neuerstellung/Anpassung/Auszüge
+  (Abs. 3) und fehlende Fortsetzungspflicht (Abs. 4).
+* **Art. 7 Abs. 3 RL (EU) 2019/1024:** Rechtsbehelfshinweis bei Entgeltentscheidungen (materiell
+  mit Art. 4 Abs. 4 in `GeltungVerfahrenUndAusnahmen.lean` verwandt).
+* **Art. 10 Abs. 1 RL (EU) 2019/1024:** Mitgliedstaatliche Politik des offenen Zugangs für
+  Forschungsdaten und FAIR-Grundsätze (programmatische Umsetzungspflicht der Mitgliedstaaten).
 
 Nicht modelliert:
+* Einzelheiten der allgemeinen Format- und Metadatenpflichten (Art. 5 Abs. 1–4) sowie die
+  praktischen Vorkehrungen, Bestandslisten und Suchportale nach **Art. 9 RL (EU) 2019/1024**.
+* Nationale Open-Access-Strategien nach Art. 10 Abs. 1 RL (EU) 2019/1024.
 * Detailtabellen einzelner statistischer Variablen und Schlüsselattribute im Anhang der DVO (EU)
   2023/138 (Tabellen 1–18 in Kategorie 4, Einzelattribute in Kategorien 1–3, 5–6).
 * Delegierte Rechtsakte nach Art. 13 Abs. 2 i. V. m. Art. 15 sowie das Ausschussverfahren nach
@@ -433,47 +452,60 @@ def innerhalbKostenMitGewinnspanneArt2Nr16 (lesart : LesartGewinnspanneBasisArt2
     | .bezugGesamtentgelt =>
       decide (ueberschuss * 10000 ≤ maxRenditeBp * gesamteinnahmenCent)
 
-/-- Art. 6 Abs. 1–6 i. V. m. Art. 2 Nr. 16 und Art. 7: Ist das erhobene Entgelt zulässig? -/
+/-- Art. 6 Abs. 3: Erfüllt der **Mitgliedstaat** seine eigenständige Veröffentlichungspflicht,
+    eine Online-Liste der einnahmenabhängigen öffentlichen Stellen nach Art. 6 Abs. 2 Buchst. a zu
+    führen? (Für andere Regime besteht keine Listenpflicht nach Abs. 3 → `.ja`.) -/
+def mitgliedstaatOnlineListeArt6Abs3Erfuellt (f : EntgeltFallArt6) : Ergebnis :=
+  match f.regime with
+  | .einnahmenabhaengigeStelleArt6Abs2a => optionZuErgebnis f.aufOnlineListeArt6Abs3
+  | _ => .ja
+
+/-- Art. 6 Abs. 1–2, 4–6 i. V. m. Art. 2 Nr. 16 und Art. 7: Ist das von der Stelle erhobene Entgelt
+    zulässig?
+    * Ein Nullentgelt (`gesamteinnahmenCent = 0`) entspricht in **allen** Regimen dem Grundsatz
+      der Kostenfreiheit aus Art. 6 Abs. 1 Satz 1 und ist stets zulässig (`.ja`).
+    * Die Online-Listenpflicht des Art. 6 Abs. 3 trifft den **Mitgliedstaat** (separat geprüft in
+      `mitgliedstaatOnlineListeArt6Abs3Erfuellt`); ihr Fehlen macht weder ein Nullentgelt noch ein
+      materiell innerhalb von Art. 6 Abs. 4 liegendes Entgelt der Stelle isoliert unzulässig. -/
 def entgeltZulaessigArt6 (lesart : LesartGewinnspanneBasisArt2Nr16) (f : EntgeltFallArt6) :
     Ergebnis :=
-  match f.regime with
-  | .zwingendKostenfreiArt6Abs6 =>
-    if f.gesamteinnahmenCent == 0 then .ja else .nein
-  | .grundsatzOderGrenzkostenArt6Abs1 =>
-    if f.gesamteinnahmenCent == 0 then
-      .ja
-    else if f.gesamteinnahmenCent ≤ f.kosten.grenzkostenCent then
-      optionZuErgebnis f.transparenzArt7Erfuellt
-    else
-      .nein
-  | .einnahmenabhaengigeStelleArt6Abs2a =>
-    let betragOk : Bool :=
-      innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
-        f.kosten.vollkostenAbs4Cent f.ezbZinssatzBasispunkte
-    if !betragOk then
-      .nein
-    else
-      undErgebnis (optionZuErgebnis f.aufOnlineListeArt6Abs3)
-        (undErgebnis (optionZuErgebnis f.kriterienObjektivTransparentArt6Abs4)
-          (optionZuErgebnis f.transparenzArt7Erfuellt))
-  | .oeffentlichesUnternehmenArt6Abs2c =>
-    let betragOk : Bool :=
-      innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
-        f.kosten.vollkostenAbs4Cent f.ezbZinssatzBasispunkte
-    if !betragOk then
-      .nein
-    else
-      undErgebnis (optionZuErgebnis f.kriterienObjektivTransparentArt6Abs4)
-        (optionZuErgebnis f.transparenzArt7Erfuellt)
-  | .bibliothekMuseumArchivArt6Abs2b =>
-    let gesamtKostenAbs5 := f.kosten.vollkostenAbs4Cent + f.kosten.bewahrungUndRechteklaerungCent
-    let betragOk : Bool :=
-      innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
-        gesamtKostenAbs5 f.ezbZinssatzBasispunkte
-    if !betragOk then
-      .nein
-    else
-      optionZuErgebnis f.transparenzArt7Erfuellt
+  if f.gesamteinnahmenCent == 0 then
+    .ja
+  else
+    match f.regime with
+    | .zwingendKostenfreiArt6Abs6 => .nein
+    | .grundsatzOderGrenzkostenArt6Abs1 =>
+      if f.gesamteinnahmenCent ≤ f.kosten.grenzkostenCent then
+        optionZuErgebnis f.transparenzArt7Erfuellt
+      else
+        .nein
+    | .einnahmenabhaengigeStelleArt6Abs2a =>
+      let betragOk : Bool :=
+        innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
+          f.kosten.vollkostenAbs4Cent f.ezbZinssatzBasispunkte
+      if !betragOk then
+        .nein
+      else
+        undErgebnis (optionZuErgebnis f.kriterienObjektivTransparentArt6Abs4)
+          (optionZuErgebnis f.transparenzArt7Erfuellt)
+    | .oeffentlichesUnternehmenArt6Abs2c =>
+      let betragOk : Bool :=
+        innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
+          f.kosten.vollkostenAbs4Cent f.ezbZinssatzBasispunkte
+      if !betragOk then
+        .nein
+      else
+        undErgebnis (optionZuErgebnis f.kriterienObjektivTransparentArt6Abs4)
+          (optionZuErgebnis f.transparenzArt7Erfuellt)
+    | .bibliothekMuseumArchivArt6Abs2b =>
+      let gesamtKostenAbs5 := f.kosten.vollkostenAbs4Cent + f.kosten.bewahrungUndRechteklaerungCent
+      let betragOk : Bool :=
+        innerhalbKostenMitGewinnspanneArt2Nr16 lesart f.gesamteinnahmenCent
+          gesamtKostenAbs5 f.ezbZinssatzBasispunkte
+      if !betragOk then
+        .nein
+      else
+        optionZuErgebnis f.transparenzArt7Erfuellt
 
 /-! ## Lizenzen, Forschungsdaten, Nichtdiskriminierung & Quersubventionierungsverbot (Art. 8–11) -/
 
@@ -497,7 +529,15 @@ def lizenzBedingungenKonformArt8 (l : LizenzBedingungenArt8) : Ergebnis :=
       (optionNichtZuErgebnis l.schraenktUnnoetigEinOderBehindertWettbewerb)
 
 /-- Art. 10 Abs. 2 i. V. m. Art. 6 Abs. 6 Buchst. b: Weiterverwendbarkeit von Forschungsdaten nach
-    Kapitel III und IV („so offen wie möglich, so geschlossen wie nötig“). -/
+    Kapitel III und IV.
+    * Abgrenzung zu Art. 10 Abs. 1: Absatz 1 richtet sich an die Mitgliedstaaten (nationale
+      Politik des offenen Zugangs nach den FAIR-Grundsätzen und „so offen wie möglich, so
+      geschlossen wie nötig“); die unmittelbar operative Weiterverwendungsregel für konkrete
+      Datensätze folgt aus **Art. 10 Abs. 2**.
+    * Einordnung hybrider Einrichtungen (z. B. Hochschulen mit Forschungs- und Verwaltungsaufgaben
+      oder Hochschulbibliotheken, ErwG 28, Art. 1 Abs. 2 Buchst. k–l): Maßgeblich ist die
+      funktionale Zuordnung des konkreten Datenbestands zur Forschungsfunktion (Art. 1 Abs. 1
+      Buchst. c i. V. m. Art. 10 Abs. 2), nicht allein die institutionelle Rechtsform. -/
 structure ForschungsdatenFallArt10 where
   /-- Öffentlich finanziert (ganz oder durch öffentliche und private Einrichtungen kofinanziert,
       ErwG 28)? -/
@@ -508,13 +548,19 @@ structure ForschungsdatenFallArt10 where
   /-- Art. 1 Abs. 2 Buchst. c & Art. 10 Abs. 2 Satz 1: Bestehende Rechte Dritter am geistigen
       Eigentum stehen entgegen? (`some true` = ausgeschlossen). -/
   drittIpRechteStehenEntgegen : Option Bool
-  /-- Art. 10 Abs. 2 Satz 2 & Abs. 1 („so offen wie möglich, so geschlossen wie nötig“): Stehen
-      berechtigte Geschäftsinteressen, Wissenstransfer, Datenschutz oder Sicherheit entgegen? -/
+  /-- Art. 10 Abs. 2 Satz 2 (i. V. m. ErwG 28): **Ergebnis der bereits vorgenommenen rechtlichen
+      Abwägung**, ob berechtigte Geschäftsinteressen, Wissenstransfertätigkeiten, Datenschutz,
+      Vertraulichkeit oder Sicherheit der Weiterverwendung entgegenstehen (`some true` =
+      Schutzinteressen überwiegen; `some false` = abgewogen zulässig; `none` = Abwägung offen). -/
   schutzinteressenStehenEntgegen : Option Bool
 deriving DecidableEq, Repr
 
 /-- Art. 10 Abs. 2: Sind die Forschungsdaten gemäß Kapitel III und IV (und damit nach Art. 6 Abs. 6
-    Buchst. b zwingend kostenfrei) für kommerzielle und nichtkommerzielle Zwecke weiterverwendbar? -/
+    Buchst. b zwingend kostenfrei) für kommerzielle und nichtkommerzielle Zwecke weiterverwendbar?
+    Voraussetzung sind kumulativ öffentliche Finanzierung und bereits erfolgte öffentliche
+    Zugänglichmachung über ein institutionelles oder thematisches Archiv sowie das Fehlen
+    entgegenstehender Dritt-IP-Rechte und überwiegender Schutzinteressen nach der vorangegangenen
+    rechtlichen Abwägung (`schutzinteressenStehenEntgegen`). -/
 def forschungsdatenWeiterverwendbarArt10 (f : ForschungsdatenFallArt10) : Ergebnis :=
   if !f.oeffentlichFinanziert || !f.ueberArchivOeffentlichZugaenglich then
     .nein
@@ -633,20 +679,30 @@ structure AusschliesslichkeitsFallArt12 where
   dauerKulturJahre : Nat
   /-- Bei `digitalisierungKulturAbs3` mit `> 10` Jahren: Überprüfung im 11. Jahr vorgesehen? -/
   ueberpruefungIm11JahrVorgesehen : Bool
-  /-- Art. 12 Abs. 3 UAbs. 3: Wird der öffentlichen Stelle eine gebührenfreie Kopie der
-      digitalisierten Kulturbestände zur Weiterverwendung nach Ablauf bereitgestellt? -/
-  kostenfreieKopieNachAblauf : Bool
+  /-- Art. 12 Abs. 3 UAbs. 3 Satz 1: Wird der betreffenden öffentlichen Stelle im Rahmen der
+      Vereinbarung eine Kopie der digitalisierten Kulturbestände gebührenfrei zur Verfügung
+      gestellt? -/
+  gebuehrenfreieKopieImRahmenDerVereinbarung : Bool
+  /-- Art. 12 Abs. 3 UAbs. 3 Satz 2: Wird diese Kopie am Ende des Ausschließlichkeitszeitraums
+      zur Weiterverwendung zur Verfügung gestellt? -/
+  kopieNachEndeZurWeiterverwendungBereitgestellt : Bool
 deriving DecidableEq, Repr
 
 /-- Art. 12 Abs. 5: Genießt eine nicht unter Abs. 2 oder Abs. 3 fallende Altvereinbarung am
     `stichtag` Bestandsschutz bis zum früheren Zeitpunkt aus Vertragsablauf und gesetzlichem
-    Enddatum (`20430718` für öffentliche Stellen, `20490717` für öffentliche Unternehmen)? -/
+    Enddatum (`20430718` für öffentliche Stellen, `20490717` für öffentliche Unternehmen)?
+    Vorausgesetzt ist jeweils, dass der Vertrag am maßgeblichen Altvertragsstichtag tatsächlich
+    bestand (`abschlussdatum ≤ stichtagAltvertrag ≤ vertragsende`) **und** der Prüftag `stichtag`
+    innerhalb des tatsächlichen Vertragsbestands liegt (`abschlussdatum ≤ stichtag ≤ vertragsende`)
+    sowie das gesetzliche Enddatum nicht überschreitet. -/
 def altvertragBestandsschutzArt12Abs5 (lesart : LesartAltvertragArt12Abs5Sprache)
     (stichtag abschlussdatum vertragsende : DatumZahl)
     (istOeffentlichesUnternehmen : Bool) : Bool :=
   if !istOeffentlichesUnternehmen then
     let uabs1 :=
       decide (abschlussdatum ≤ stichtagAltvertragOeffStelleArt12Abs5 ∧
+              stichtagAltvertragOeffStelleArt12Abs5 ≤ vertragsende ∧
+              abschlussdatum ≤ stichtag ∧
               stichtag ≤ vertragsende ∧
               stichtag ≤ endeAltvertragOeffStelleArt12Abs5)
     match lesart with
@@ -654,12 +710,16 @@ def altvertragBestandsschutzArt12Abs5 (lesart : LesartAltvertragArt12Abs5Sprache
     | .frWortlautOeffentlicheStellen =>
       uabs1 ||
       decide (abschlussdatum ≤ stichtagAltvertragOeffUnternehmenArt12Abs5 ∧
+              stichtagAltvertragOeffUnternehmenArt12Abs5 ≤ vertragsende ∧
+              abschlussdatum ≤ stichtag ∧
               stichtag ≤ vertragsende ∧
               stichtag ≤ endeAltvertragOeffUnternehmenArt12Abs5)
   else
     match lesart with
     | .deEnOeffentlicheUnternehmen =>
       decide (abschlussdatum ≤ stichtagAltvertragOeffUnternehmenArt12Abs5 ∧
+              stichtagAltvertragOeffUnternehmenArt12Abs5 ≤ vertragsende ∧
+              abschlussdatum ≤ stichtag ∧
               stichtag ≤ vertragsende ∧
               stichtag ≤ endeAltvertragOeffUnternehmenArt12Abs5)
     | .frWortlautOeffentlicheStellen => false
@@ -693,7 +753,8 @@ def ausschliesslichkeitZulaessigArt12 (lesart : LesartAltvertragArt12Abs5Sprache
           f.ueberpruefungsIntervallJahre ≤ folgeUeberpruefungKulturJahreArt12Abs3
     if dauerUndPruefungOk &&
        f.endgueltigeBedingungenTransparentOeffentlich &&
-       f.kostenfreieKopieNachAblauf then
+       f.gebuehrenfreieKopieImRahmenDerVereinbarung &&
+       f.kopieNachEndeZurWeiterverwendungBereitgestellt then
       .ja
     else
       .nein
@@ -777,21 +838,64 @@ def hvdLizenzZulaessig : HvdLizenzTyp → Bool
   | .cc0 | .ccBy4_0 | .gleichwertigeOderWenigerEinschraenkendeOffeneLizenz => true
   | .restriktivereLizenz => false
 
+/-- Konkrete mitgliedstaatliche Befreiung nach Art. 14 Abs. 5 RL (EU) 2019/1024 i. V. m.
+    Art. 4 Abs. 1 DVO (EU) 2023/138 für einnahmenabhängige öffentliche Stellen. -/
+structure AusnahmeArt14Abs5 where
+  /-- Befreiung vom Mitgliedstaat gewährt und gemäß Art. 4 Abs. 1 DVO (EU) 2023/138 im Internet
+      veröffentlicht? -/
+  gewaehrtUndVeroeffentlicht : Bool
+  /-- Beginn der konkreten nationalen Befreiung (Stichtag `YYYYMMDD`). -/
+  gueltigAb : DatumZahl
+  /-- Konkretes nationales Enddatum der Befreiung (Stichtag `YYYYMMDD`; die unionsrechtliche
+      Zweijahres-Höchstgrenze ab Inkrafttreten bleibt stets `endeAusnahmeArt14Abs5HvdDVO = 20250209`). -/
+  gueltigBis : DatumZahl
+deriving DecidableEq, Repr
+
+/-- Art. 14 Abs. 5 RL (EU) 2019/1024 i. V. m. Art. 4 Abs. 1 DVO (EU) 2023/138:
+    Ist eine konkrete mitgliedstaatliche Befreiung am `stichtag` wirksam in Kraft?
+    Sie muss gewährt und online veröffentlicht sein, am `stichtag` innerhalb des konkreten
+    nationalen Geltungszeitraums (`gueltigAb ≤ stichtag ≤ gueltigBis`) liegen UND darf die
+    unionsrechtliche Zweijahres-Höchstgrenze (`stichtag ≤ 20250209`) nicht überschreiten. -/
+def ausnahmeArt14Abs5AmStichtagWirksam (stichtag : DatumZahl)
+    (ausnahme : Option AusnahmeArt14Abs5) : Bool :=
+  match ausnahme with
+  | none => false
+  | some a =>
+    a.gewaehrtUndVeroeffentlicht &&
+      decide (a.gueltigAb ≤ stichtag ∧
+              stichtag ≤ a.gueltigBis ∧
+              stichtag ≤ endeAusnahmeArt14Abs5HvdDVO)
+
 /-- Sachverhalt zur Konformität der Bereitstellung eines hochwertigen Datensatzes nach
-    Art. 14 RL (EU) 2019/1024 und Art. 1, 3, 4, 6 DVO (EU) 2023/138. -/
+    Art. 14 RL (EU) 2019/1024 und Art. 1, 3, 4, 6 DVO (EU) 2023/138.
+    Bettet `anwendungsbereich : AnwendungsbereichFall` direkt ein, damit Stichtag, Inhaberstatus
+    und sämtliche Bereichsausnahmen der RL (EU) 2019/1024 (Art. 1 Abs. 1 DVO (EU) 2023/138)
+    konsistent übernommen werden. -/
 structure HvdBereitstellungsFall where
-  stichtag : DatumZahl
-  inhaber : DokumentenInhaberTyp
+  /-- Zugrundeliegender Sachverhalt für die Anwendungsbereichsprüfung der RL (EU) 2019/1024
+      (liefert u. a. `stichtag`, `inhaber` und sämtliche Zugangs- und Bereichsausnahmen nach Art. 1). -/
+  anwendungsbereich : AnwendungsbereichFall
   kategorie : HvdKategorie
   /-- Handelt es sich um einen im Anhang der DVO (EU) 2023/138 aufgeführten Datensatz (einschl.
       bereits vor dem `9. 6. 2024` erstellter maschinenlesbarer Bestandsdaten nach Art. 4 Abs. 2)? -/
   imAnhangHvdDvoAufgefuehrt : Bool
-  /-- Verlangtes Entgelt in Cent (`0` = kostenlos). -/
+  /-- Verlangtes Entgelt bzw. Gesamteinnahmen im Abrechnungszeitraum in Cent (`0` = kostenlos). -/
   entgeltCent : Nat
-  /-- Art. 14 Abs. 5 RL 2019/1024 & Art. 4 Abs. 1 DVO 2023/138: Hat der Mitgliedstaat für eine
-      einnahmenabhängige öffentliche Stelle wegen wesentlicher Haushaltsauswirkungen eine
-      befristete Ausnahme gewährt und online veröffentlicht? -/
-  ausnahmeArt14Abs5GewaehrtUndVeroeffentlicht : Bool
+  /-- Kostenaufschlüsselung für Entgeltgrenzen nach Art. 6 Abs. 4 (bei Art.-14-Abs.-5-Ausnahme)
+      bzw. Art. 6 Abs. 5 (bei Bibliotheken, Museen, Archiven nach Art. 14 Abs. 4). -/
+  kosten : KostenAufschluesselungArt6
+  /-- Festzinssatz der EZB in Basispunkten (relevant für die Kostengrenze nach Art. 6 Abs. 4/5
+      i. V. m. Art. 2 Nr. 16 bei zulässiger Abweichung von der Kostenlosigkeit). -/
+  ezbZinssatzBasispunkte : Basispunkte
+  /-- Art. 6 Abs. 4 UAbs. 1: Objektive, transparente, nachprüfbare Kriterien (für einnahmenabhängige
+      öffentliche Stellen unter Art.-14-Abs.-5-Ausnahme). -/
+  kriterienObjektivTransparentArt6Abs4 : Option Bool
+  /-- Art. 7 Abs. 1–2: Gebührentransparenz erfüllt (bei entgeltlicher Bereitstellung unter
+      Art. 14 Abs. 4 oder Abs. 5). -/
+  transparenzArt7Erfuellt : Option Bool
+  /-- Art. 14 Abs. 5 RL 2019/1024 & Art. 4 Abs. 1 DVO 2023/138: Konkrete befristete und online
+      veröffentlichte Ausnahme des Mitgliedstaats für eine einnahmenabhängige öffentliche Stelle. -/
+  ausnahmeArt14Abs5 : Option AusnahmeArt14Abs5
   /-- Art. 14 Abs. 3 RL 2019/1024 (für hypothetische künftige DVO mit öffentlichen Unternehmen):
       Würde Kostenlosigkeit zu einer Wettbewerbsverzerrung auf den betreffenden Märkten führen? -/
   wettbewerbsverzerrungOeffUnternehmen : Option Bool
@@ -811,45 +915,84 @@ deriving DecidableEq, Repr
 
 /-- Art. 1 Abs. 1 & ErwG 7 DVO (EU) 2023/138 i. V. m. Art. 6 Satz 2: Unterliegt der Sachverhalt
     unmittelbar der DVO (EU) 2023/138?
-    Öffentliche Unternehmen fallen ausdrücklich **nicht** in den Anwendungsbereich der
-    DVO (EU) 2023/138 (Art. 1 Abs. 1, ErwG 7)! -/
-def vonHvdDvoErfasst (f : HvdBereitstellungsFall) : Bool :=
-  hvdDvoZeitlichAnwendbar f.stichtag &&
-  f.imAnhangHvdDvoAufgefuehrt &&
-    match f.inhaber with
-    | .oeffentlicheStelle | .bibliothekMuseumArchiv => true
-    | _ => false
-
-/-- Art. 14 Abs. 1, 4 und 5 RL (EU) 2019/1024 i. V. m. Art. 4 Abs. 1 DVO (EU) 2023/138:
-    Ist die Entgeltregelung für einen von der DVO (EU) 2023/138 erfassten Datensatz zulässig?
-    * Bibliotheken, Museen und Archive sind nach Art. 14 Abs. 4 dauerhaft von der
-      Kostenlosigkeitspflicht ausgenommen (bleiben an Art. 6 Abs. 5 gebunden).
-    * Reguläre öffentliche Stellen müssen ab `20240609` kostenlos (`entgeltCent = 0`) bereitstellen,
-      es sei denn, bis spätestens `20250209` greift eine veröffentlichte Ausnahme nach Art. 14 Abs. 5. -/
-def hvdKostenlosigkeitKonform (f : HvdBereitstellungsFall) : Bool :=
-  if f.entgeltCent == 0 then
-    true
+    * Voraussetzung sind kumulativ der zeitliche Geltungsbeginn (`stichtag ≥ 20240609`), die
+      Aufnahme im Anhang der DVO (EU) 2023/138, die Eigenschaft als öffentliche Stelle (öffentliche
+      Unternehmen fallen ausdrücklich **nicht** in den Anwendungsbereich der DVO, ErwG 7!) **und**
+      die Anwendbarkeit der RL (EU) 2019/1024 nach `imAnwendungsbereichArt1` (z. B. kein
+      gesetzlicher Zugangsausschluss nach Art. 1 Abs. 2 Buchst. d/f/h). -/
+def vonHvdDvoErfasst (lesartRundfunk : LesartRundfunkSendeauftrag)
+    (f : HvdBereitstellungsFall) : Ergebnis :=
+  if !hvdDvoZeitlichAnwendbar f.anwendungsbereich.stichtag || !f.imAnhangHvdDvoAufgefuehrt then
+    .nein
   else
-    match f.inhaber with
-    | .bibliothekMuseumArchiv => true
-    | .oeffentlicheStelle =>
-      f.ausnahmeArt14Abs5GewaehrtUndVeroeffentlicht &&
-        decide (f.stichtag ≤ endeAusnahmeArt14Abs5HvdDVO)
-    | _ => true
+    match f.anwendungsbereich.inhaber with
+    | .oeffentlicheStelle | .bibliothekMuseumArchiv =>
+      imAnwendungsbereichArt1 lesartRundfunk f.anwendungsbereich
+    | _ => .nein
 
-/-- Gesamtprüfung der Bereitstellung eines hochwertigen Datensatzes nach Art. 14 RL (EU) 2019/1024
-    und Art. 1, 3, 4, 6 DVO (EU) 2023/138. -/
-def hvdBereitstellungKonform (f : HvdBereitstellungsFall) : Ergebnis :=
-  if !vonHvdDvoErfasst f then
-    .offen
-  else if hvdKostenlosigkeitKonform f &&
-          f.maschinenlesbarUndUeberApi &&
-          (!f.massenDownloadImAnhangVorgesehen || f.massenDownloadBereitgestellt) &&
-          f.apiModalitaetenUndMetadatenVollstaendig &&
-          hvdLizenzZulaessig f.lizenz then
+/-- Art. 14 Abs. 1, 4 und 5 i. V. m. Art. 6 Abs. 4–6 RL (EU) 2019/1024 und Art. 4 Abs. 1
+    DVO (EU) 2023/138: Ist die Entgeltregelung für einen von der DVO (EU) 2023/138 erfassten
+    Datensatz zulässig?
+    * Kostenlose Bereitstellung (`entgeltCent = 0`) ist stets zulässig (`.ja`).
+    * Bibliotheken, Museen und Archive sind nach Art. 14 Abs. 4 von der **Kostenlosigkeitspflicht**
+      ausgenommen, bleiben jedoch zwingend an die **Kostenobergrenze des Art. 6 Abs. 5** (anrechenbare
+      Kosten einschl. Bewahrung/Rechteklärung + höchstens EZB-Zins + 5 Prozentpunkte sowie Art. 7)
+      gebunden!
+    * Reguläre öffentliche Stellen dürfen ein Entgelt `> 0` nur erheben, solange am `stichtag` eine
+      konkrete nationale Ausnahme nach Art. 14 Abs. 5 wirksam in Kraft ist (und höchstens bis
+      `20250209`), UND bleiben dabei an die **Kostenobergrenze des Art. 6 Abs. 4** gebunden. -/
+def hvdEntgeltKonform (lesartGewinnspanne : LesartGewinnspanneBasisArt2Nr16)
+    (f : HvdBereitstellungsFall) : Ergebnis :=
+  if f.entgeltCent == 0 then
     .ja
   else
-    .nein
+    match f.anwendungsbereich.inhaber with
+    | .bibliothekMuseumArchiv =>
+      entgeltZulaessigArt6 lesartGewinnspanne
+        { regime := .bibliothekMuseumArchivArt6Abs2b
+          gesamteinnahmenCent := f.entgeltCent
+          kosten := f.kosten
+          ezbZinssatzBasispunkte := f.ezbZinssatzBasispunkte
+          aufOnlineListeArt6Abs3 := none
+          kriterienObjektivTransparentArt6Abs4 := none
+          transparenzArt7Erfuellt := f.transparenzArt7Erfuellt }
+    | .oeffentlicheStelle =>
+      if ausnahmeArt14Abs5AmStichtagWirksam f.anwendungsbereich.stichtag f.ausnahmeArt14Abs5 then
+        entgeltZulaessigArt6 lesartGewinnspanne
+          { regime := .einnahmenabhaengigeStelleArt6Abs2a
+            gesamteinnahmenCent := f.entgeltCent
+            kosten := f.kosten
+            ezbZinssatzBasispunkte := f.ezbZinssatzBasispunkte
+            aufOnlineListeArt6Abs3 := none
+            kriterienObjektivTransparentArt6Abs4 := f.kriterienObjektivTransparentArt6Abs4
+            transparenzArt7Erfuellt := f.transparenzArt7Erfuellt }
+      else
+        .nein
+    | _ => .nein
+
+/-- Gesamtprüfung der Bereitstellung eines hochwertigen Datensatzes nach Art. 14 RL (EU) 2019/1024
+    und Art. 1, 3, 4, 6 DVO (EU) 2023/138:
+    * Liefert `.ja`, wenn der Datensatz in den Anwendungsbereich der DVO (EU) 2023/138 fällt
+      (einschließlich der Anwendbarkeit der RL (EU) 2019/1024 nach Art. 1 Abs. 1 DVO) **und**
+      sämtliche Bereitstellungs-, Lizenz- und Entgeltanforderungen erfüllt.
+    * Liefert `.nein`, wenn die DVO nicht anwendbar ist (z. B. gesetzlicher Zugangsausschluss,
+      öffentliches Unternehmen oder Datum vor `20240609`) oder eine Anforderung verletzt wird.
+    * Liefert `.offen`, wenn die Anwendbarkeit oder eine Entgelt- oder Transparenzvoraussetzung offen
+      ist. -/
+def hvdBereitstellungKonform (lesartRundfunk : LesartRundfunkSendeauftrag)
+    (lesartGewinnspanne : LesartGewinnspanneBasisArt2Nr16)
+    (f : HvdBereitstellungsFall) : Ergebnis :=
+  match vonHvdDvoErfasst lesartRundfunk f with
+  | .nein => .nein
+  | .offen => .offen
+  | .ja =>
+    if f.maschinenlesbarUndUeberApi &&
+       (!f.massenDownloadImAnhangVorgesehen || f.massenDownloadBereitgestellt) &&
+       f.apiModalitaetenUndMetadatenVollstaendig &&
+       hvdLizenzZulaessig f.lizenz then
+      hvdEntgeltKonform lesartGewinnspanne f
+    else
+      .nein
 
 /-! ## Beweise, Grenzsätze und Sprachdivergenz-Theoreme -/
 
@@ -873,21 +1016,30 @@ theorem art5_dynamische_daten_api_und_ausnahme :
 
 /-- Sprachdivergenz Art. 2 Nr. 16 RL (EU) 2019/1024 (DE „Prozentsatz der Gesamtkosten“ vs.
     EN „percentage of the overall charge“ / FR „pourcentage de la redevance globale“) sowie
-    beidseitige Kostenobergrenzen nach Art. 6 Abs. 1, 4, 5 und 6:
+    beidseitige Kostenobergrenzen nach Art. 6 Abs. 1, 3, 4, 5 und 6:
     * Bei Vollkosten `C = 100.000 Cent` (1.000 EUR) und EZB-Zinssatz `4,00 %` (`400 bp` → Höchstspanne
       `900 bp = 9 %`) liegt ein Entgelt von `109.000 Cent` exakt auf der DE-Obergrenze (beide `.ja`),
       `109.500 Cent` überschreitet die DE-Obergrenze (`.nein`), liegt aber noch innerhalb der EN/FR-
       Obergrenze (`(109500 - 100000) · 10000 = 95.000.000 ≤ 900 · 109.500 = 98.550.000` → `.ja`),
       und `109.891 Cent` überschreitet beide Obergrenzen (`.nein`).
+    * Ein Nullentgelt (`0 Cent`) einer einnahmenabhängigen Stelle ohne Online-Listeneintrag ist
+      stets zulässig (`.ja`); die fehlende Online-Liste begründet allein einen Verstoß des
+      Mitgliedstaats gegen Art. 6 Abs. 3 (`mitgliedstaatOnlineListeArt6Abs3Erfuellt = .nein`).
     * Bibliotheken/Museen/Archive dürfen zusätzlich Bewahrungs- und Rechteklärungskosten nach
       Art. 6 Abs. 5 ansetzen; Forschungsdaten/HVD nach Art. 6 Abs. 6 müssen strikt `0 Cent` kosten. -/
 theorem art6_und_art2Nr16_entgelt_grenzen_und_sprachdivergenz :
     let kosten : KostenAufschluesselungArt6 := ⟨500, 100000, 20000⟩
     let fall (r : EntgeltRegimeArt6) (cent : Nat) : EntgeltFallArt6 :=
       ⟨r, cent, kosten, 400, some true, some true, some true⟩
+    let einnahmenOhneListeNull : EntgeltFallArt6 :=
+      ⟨.einnahmenabhaengigeStelleArt6Abs2a, 0, kosten, 400, some false, some false, some false⟩
     -- Art. 6 Abs. 6: strikt kostenfrei (`0` vs. `1` Cent)
     entgeltZulaessigArt6 .bezugGesamtkosten (fall .zwingendKostenfreiArt6Abs6 0) = .ja ∧
     entgeltZulaessigArt6 .bezugGesamtkosten (fall .zwingendKostenfreiArt6Abs6 1) = .nein ∧
+    -- Art. 6 Abs. 1 & Abs. 3: Nullentgelt einer einnahmenabhängigen Stelle ohne MS-Online-Liste ist `.ja`,
+    -- während die separate Mitgliedstaatspflicht aus Art. 6 Abs. 3 `.nein` meldet
+    entgeltZulaessigArt6 .bezugGesamtkosten einnahmenOhneListeNull = .ja ∧
+    mitgliedstaatOnlineListeArt6Abs3Erfuellt einnahmenOhneListeNull = .nein ∧
     -- Art. 6 Abs. 1: Grenzkosten-Grenze `500` vs. `501` Cent
     entgeltZulaessigArt6 .bezugGesamtkosten (fall .grundsatzOderGrenzkostenArt6Abs1 500) = .ja ∧
     entgeltZulaessigArt6 .bezugGesamtkosten (fall .grundsatzOderGrenzkostenArt6Abs1 501) = .nein ∧
@@ -942,28 +1094,31 @@ theorem art8_art10_art11_lizenzen_forschung_und_quersubventionierung :
   decide
 
 /-- Art. 12 Abs. 1–5: Beidseitige Grenzsätze für Ausschließlichkeitsvereinbarungen,
-    Kulturdigitalisierung, 2-Jahres-Übergangslücke öffentlicher Unternehmen und
-    FR-Sprachdivergenz in Art. 12 Abs. 5 UAbs. 2:
+    Kulturdigitalisierung (beide Kopiepflichten getrennt!), Vertragsbestand vor Prüftag,
+    2-Jahres-Übergangslücke öffentlicher Unternehmen und FR-Sprachdivergenz in Art. 12 Abs. 5 UAbs. 2:
     * Abs. 2 (öffentliches Interesse): Überprüfung `3` vs. `4` Jahre; Vorabveröffentlichung `2` vs. `1` Monat.
     * Abs. 3 (Kulturdigitalisierung): `10` Jahre ohne 11.-Jahr-Prüfung zulässig; `11` Jahre nur mit
-      Prüfung im 11. Jahr, Folgeintervall `≤ 7` Jahre (`7` vs. `8`) und kostenfreier Kopie nach Ablauf.
-    * Abs. 5 (Altverträge): Öffentliche Stelle `20130717` bis `20430718` ok, `20430719` beendet;
-      öffentliches Unternehmen `20190716` bis `20490717` ok (DE/EN), `20490718` beendet — aber ein
-      Vertrag vom `20190717` (in der 2-jährigen Umsetzungsfrist!) genießt KEINEN Bestandsschutz!
+      Prüfung im 11. Jahr, Folgeintervall `≤ 7` Jahre (`7` vs. `8`), gebührenfreier Kopieüberlassung
+      im Rahmen der Vereinbarung **und** Bereitstellung dieser Kopie zur Weiterverwendung nach Ablauf.
+    * Abs. 5 (Altverträge): Der Prüftag muss innerhalb des tatsächlichen Vertragsbestands liegen
+      (ein am `16. 7. 2019` geschlossener Vertrag genießt am `1. 7. 2018` KEINEN Bestandsschutz!).
+      Öffentliche Stelle `20130717` bis `20430718` ok, `20430719` beendet; öffentliches Unternehmen
+      `20190716` bis `20490717` ok (DE/EN), `20490718` beendet — aber ein Vertrag vom `20190717`
+      (in der 2-jährigen Umsetzungsfrist!) genießt KEINEN Bestandsschutz!
     * Sprachdivergenz FR Art. 12 Abs. 5 UAbs. 2: Für ein öffentliches Unternehmen mit Altvertrag
       vom `20190716` liefert `.deEnOeffentlicheUnternehmen` `.ja`, `.frWortlautOeffentlicheStellen` `.nein`! -/
 theorem art12_ausschliesslichkeit_grenzen_luecke_und_fr_divergenz :
     let oeffInt : AusschliesslichkeitsFallArt12 :=
-      ⟨20250101, 20240101, 20270101, false, .oeffentlichesInteresseAbs2, some true, 3, 2, true, 0, false, false⟩
+      ⟨20250101, 20240101, 20270101, false, .oeffentlichesInteresseAbs2, some true, 3, 2, true, 0, false, false, false⟩
     let kultur10 : AusschliesslichkeitsFallArt12 :=
-      ⟨20250101, 20240101, 20340101, false, .digitalisierungKulturAbs3, none, 0, 0, true, 10, false, true⟩
+      ⟨20250101, 20240101, 20340101, false, .digitalisierungKulturAbs3, none, 0, 0, true, 10, false, true, true⟩
     let kultur15 : AusschliesslichkeitsFallArt12 :=
       { kultur10 with dauerKulturJahre := 15, ueberpruefungIm11JahrVorgesehen := true,
                       ueberpruefungsIntervallJahre := 7 }
     let altOeffStelle : AusschliesslichkeitsFallArt12 :=
-      ⟨20430718, 20130717, 20500101, false, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false⟩
+      ⟨20430718, 20130717, 20500101, false, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false, false⟩
     let altOeffUnt : AusschliesslichkeitsFallArt12 :=
-      ⟨20490717, 20190716, 20600101, true, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false⟩
+      ⟨20490717, 20190716, 20600101, true, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false, false⟩
     let lueckeOeffUnt : AusschliesslichkeitsFallArt12 :=
       { altOeffUnt with stichtag := 20240101, abschlussdatum := 20190717 }
     -- Abs. 2: 3 vs. 4 Jahre und 2 vs. 1 Monat Vorabveröffentlichung
@@ -972,13 +1127,19 @@ theorem art12_ausschliesslichkeit_grenzen_luecke_und_fr_divergenz :
       { oeffInt with ueberpruefungsIntervallJahre := 4 } = .nein ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
       { oeffInt with vorabVeroeffentlichtMonate := 1 } = .nein ∧
-    -- Abs. 3: Kulturdigitalisierung 10 Jahre vs. 15 Jahre (7 vs. 8 Jahre Folgeintervall, kostenfreie Kopie)
+    -- Abs. 3: Kulturdigitalisierung 10 Jahre vs. 15 Jahre sowie beide Kopiepflichten getrennt
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kultur10 = .ja ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
-      { kultur10 with kostenfreieKopieNachAblauf := false } = .nein ∧
+      { kultur10 with gebuehrenfreieKopieImRahmenDerVereinbarung := false } = .nein ∧
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
+      { kultur10 with kopieNachEndeZurWeiterverwendungBereitgestellt := false } = .nein ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kultur15 = .ja ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
       { kultur15 with ueberpruefungsIntervallJahre := 8 } = .nein ∧
+    -- Abs. 5: Kein Bestandsschutz vor Vertragsschluss (`16. 7. 2019` geprüft am `1. 7. 2018`!)
+    altvertragBestandsschutzArt12Abs5 .deEnOeffentlicheUnternehmen 20180701 20190716 20600101 true = false ∧
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
+      { altOeffUnt with stichtag := 20180701 } = .nein ∧
     -- Abs. 5: Beidseitige Endstichtage `20430718`/`20430719` und `20490717`/`20490718`
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen altOeffStelle = .ja ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
@@ -992,41 +1153,113 @@ theorem art12_ausschliesslichkeit_grenzen_luecke_und_fr_divergenz :
     ausschliesslichkeitZulaessigArt12 .frWortlautOeffentlicheStellen altOeffUnt = .nein := by
   decide
 
-/-- HVD-DVO (EU) 2023/138 & Art. 14 RL (EU) 2019/1024: Beidseitige Stichtagsgrenzen (`20240608`/
-    `20240609`, `20250209`/`20250210`), 8-Monats-Kompression des Art. 14 Abs. 5, Ausschluss
-    öffentlicher Unternehmen, Bibliotheksausnahme (Art. 14 Abs. 4), NWP-Massen-Download-Ausnahme
-    und Lizenzanforderung (CC BY 4.0 / CC0 vs. restriktive Lizenz). -/
+/-- Standard-Anwendungsbereichsfall für HVD-Beweise ab dem `9. 6. 2024`. -/
+private def hvdBasisAnwendungsbereich : AnwendungsbereichFall where
+  stichtag := 20240609
+  umgesetzt := some true
+  inhaber := .oeffentlicheStelle
+  vorhandenesDokument := true
+  istWeiterverwendungNichtBlossZugang := true
+  behoerdenAustauschImAuftrag := false
+  forschungsdatenNachArt10Abs2 := none
+  imOeffentlichenAuftrag := some true
+  imRahmenDienstleistungAllgemeinesInteresse := none
+  unmittelbarWettbewerbArt34 := none
+  geistigesEigentumDritter := some false
+  zugangAusgeschlossenOderEingeschraenkt := some false
+  kritischeInfrastrukturVertraulich := some false
+  istLogoWappenInsignie := false
+  datenschutzSperreArt1Abs2h := some false
+  dientOeffentlichemSendeauftrag := some false
+
+/-- HVD-DVO (EU) 2023/138 & Art. 14 RL (EU) 2019/1024:
+    * Bindung an den Anwendungsbereich der RL (EU) 2019/1024 (Art. 1 Abs. 1 DVO): Ein im Anhang
+      Nr. 2.1 gelisteter Datensatz mit gesetzlichem Zugangsausschluss liefert sowohl bei
+      `imAnwendungsbereichArt1` als auch bei `vonHvdDvoErfasst` und `hvdBereitstellungKonform` `.nein`!
+    * Bibliotheksausnahme (Art. 14 Abs. 4) wahrt die Kostengrenze des Art. 6 Abs. 5: bei `1.000 EUR`
+      (`100.000 Cent`) anrechenbaren Kosten und `10 Mio. EUR` (`1.000.000.000 Cent`) Entgelt liefern
+      sowohl `entgeltZulaessigArt6` als auch `hvdBereitstellungKonform` konsistent `.nein`!
+    * Art. 14 Abs. 5 nationale Übergangsfrist vs. EU-Zweijahres-Höchstgrenze (`20250209`) und
+      8-Monats-Kompression für eine tatsächlich bis zur Höchstgrenze (`20250209`) gewährte Ausnahme:
+      eine kürzere nationale Befreiung bis `20241231` greift am `20250115` nicht mehr (`.nein`).
+    * Beidseitige Stichtagsgrenzen (`20240608`/`20240609`, `20250209`/`20250210`), Ausschluss
+      öffentlicher Unternehmen, NWP-Massen-Download-Ausnahme und Lizenzanforderung (CC BY 4.0 vs.
+      restriktive Lizenz). -/
 theorem hvd_dvo_stichtage_ausnahmen_und_kompression :
+    let kosten1000Eur : KostenAufschluesselungArt6 := ⟨500, 80000, 20000⟩
     let basis : HvdBereitstellungsFall :=
-      ⟨20240609, .oeffentlicheStelle, .georaum, true, 0, false, none, true, true, true, true, .ccBy4_0⟩
-    let mitAusnahme : HvdBereitstellungsFall :=
-      { basis with entgeltCent := 500, ausnahmeArt14Abs5GewaehrtUndVeroeffentlicht := true,
-                   stichtag := 20250209 }
-    let bibKostenpflichtig : HvdBereitstellungsFall :=
-      { basis with inhaber := .bibliothekMuseumArchiv, entgeltCent := 500 }
+      ⟨hvdBasisAnwendungsbereich, .georaum, true, 0, kosten1000Eur, 400, some true, some true,
+       none, none, true, true, true, true, .ccBy4_0⟩
+    let anhang2Zugangsgesperrt : HvdBereitstellungsFall :=
+      { basis with
+        kategorie := .erdbeobachtungUndUmwelt
+        anwendungsbereich :=
+          { hvdBasisAnwendungsbereich with zugangAusgeschlossenOderEingeschraenkt := some true } }
+    let mitAusnahmeBisHoechstgrenze : HvdBereitstellungsFall :=
+      { basis with
+        anwendungsbereich := { hvdBasisAnwendungsbereich with stichtag := 20250209 }
+        entgeltCent := 500
+        ausnahmeArt14Abs5 := some ⟨true, 20240609, 20250209⟩ }
+    let mitKuerzererNationalerAusnahme : HvdBereitstellungsFall :=
+      { basis with
+        anwendungsbereich := { hvdBasisAnwendungsbereich with stichtag := 20250115 }
+        entgeltCent := 500
+        ausnahmeArt14Abs5 := some ⟨true, 20240609, 20241231⟩ }
+    let bibZulaessig : HvdBereitstellungsFall :=
+      { basis with
+        anwendungsbereich :=
+          { hvdBasisAnwendungsbereich with
+            stichtag := 20260101
+            inhaber := .bibliothekMuseumArchiv }
+        entgeltCent := 109000 }
+    let bib10MioUeberhoeht : HvdBereitstellungsFall :=
+      { bibZulaessig with entgeltCent := 1000000000 }
+    let bib10MioArt6Fall : EntgeltFallArt6 :=
+      ⟨.bibliothekMuseumArchivArt6Abs2b, 1000000000, kosten1000Eur, 400, none, none, some true⟩
     let nwpNurApi : HvdBereitstellungsFall :=
       { basis with kategorie := .meteorologie, massenDownloadImAnhangVorgesehen := false,
                    massenDownloadBereitgestellt := false }
     let oeffUnt : HvdBereitstellungsFall :=
-      { basis with inhaber := .oeffentlichesUnternehmen (some .sektorenRL2014_25) }
+      { basis with
+        anwendungsbereich :=
+          { hvdBasisAnwendungsbereich with
+            inhaber := .oeffentlichesUnternehmen (some .sektorenRL2014_25)
+            imRahmenDienstleistungAllgemeinesInteresse := some true
+            unmittelbarWettbewerbArt34 := some false } }
     -- 8-Monats-Kompression (24 Monate ab Inkrafttreten minus 16 Monate Vorlauf)
     art14Abs5EffektiveMonateAbGeltung = 8 ∧
     -- Beidseitiger Geltungsbeginn `20240608` / `20240609`
     hvdDvoZeitlichAnwendbar 20240608 = false ∧
     hvdDvoZeitlichAnwendbar 20240609 = true ∧
-    vonHvdDvoErfasst { basis with stichtag := 20240608 } = false ∧
-    hvdBereitstellungKonform basis = .ja ∧
-    -- Beidseitiges Ende der Art.-14-Abs.-5-Ausnahme `20250209` / `20250210`
-    hvdBereitstellungKonform mitAusnahme = .ja ∧
-    hvdBereitstellungKonform { mitAusnahme with stichtag := 20250210 } = .nein ∧
-    -- Art. 14 Abs. 4: Bibliothek darf dauerhaft Entgelt erheben (auch nach 20250209)
-    hvdBereitstellungKonform { bibKostenpflichtig with stichtag := 20260101 } = .ja ∧
+    vonHvdDvoErfasst .funktionsgebundenFuerAlle
+      { basis with anwendungsbereich := { hvdBasisAnwendungsbereich with stichtag := 20240608 } } = .nein ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten basis = .ja ∧
+    -- Gegenbeispiel: Gelisteter Anhang-Nr.-2.1-Datensatz mit gesetzlichem Zugangsausschluss → RL = .nein & HVD = .nein
+    imAnwendungsbereichArt1 .funktionsgebundenFuerAlle anhang2Zugangsgesperrt.anwendungsbereich = .nein ∧
+    vonHvdDvoErfasst .funktionsgebundenFuerAlle anhang2Zugangsgesperrt = .nein ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten anhang2Zugangsgesperrt = .nein ∧
+    -- Beidseitiges Ende einer konkret bis zur EU-Höchstgrenze (`20250209`) gewährten Ausnahme nach Art. 14 Abs. 5
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten mitAusnahmeBisHoechstgrenze = .ja ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten
+      { mitAusnahmeBisHoechstgrenze with
+        anwendungsbereich := { hvdBasisAnwendungsbereich with stichtag := 20250210 } } = .nein ∧
+    -- Konkrete kürzere nationale Befreiung bis `20241231`: am `20250115` bereits abgelaufen (`.nein`),
+    -- obwohl die unionsrechtliche Höchstgrenze (`20250209`) noch nicht erreicht wäre!
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten mitKuerzererNationalerAusnahme = .nein ∧
+    -- Art. 14 Abs. 4 + Art. 6 Abs. 5: Bibliothek innerhalb der Kostengrenze (109.000 Cent bei 100.000 Cent Kosten) = .ja,
+    -- aber bei 10 Mio. EUR Entgelt (1.000.000.000 Cent) liefern Art. 6 Abs. 5 UND HVD-Gesamtprüfung konsistent .nein!
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten bibZulaessig = .ja ∧
+    entgeltZulaessigArt6 .bezugGesamtkosten bib10MioArt6Fall = .nein ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten bib10MioUeberhoeht = .nein ∧
     -- NWP-Modelldaten (Anhang Nr. 3.2 a): nur API erforderlich, kein Massen-Download nötig
-    hvdBereitstellungKonform nwpNurApi = .ja ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten nwpNurApi = .ja ∧
     -- Restriktive Lizenz unzulässig (Art. 4 Abs. 3 DVO 2023/138)
-    hvdBereitstellungKonform { basis with lizenz := .restriktivereLizenz } = .nein ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten
+      { basis with lizenz := .restriktivereLizenz } = .nein ∧
     -- Art. 1 Abs. 1 & ErwG 7 DVO 2023/138: Öffentliche Unternehmen nicht von der DVO erfasst
-    vonHvdDvoErfasst oeffUnt = false := by
+    imAnwendungsbereichArt1 .funktionsgebundenFuerAlle oeffUnt.anwendungsbereich = .ja ∧
+    vonHvdDvoErfasst .funktionsgebundenFuerAlle oeffUnt = .nein ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten oeffUnt = .nein := by
   decide
 
 end EuLawLean.OpenData

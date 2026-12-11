@@ -74,11 +74,12 @@ Modelliert:
 * **Art. 4 Abs. 1–6:** Bearbeitungsfristen (Vorrang nationaler/sektoraler Zugangsfristen nach
   Abs. 1; subsidiäre Auffangfrist von **20 Arbeitstagen**, Verlängerung um **weitere 20
   Arbeitstage** bei umfangreichen *oder* komplexen Anträgen sowie Benachrichtigung mit Gründen
-  binnen **3 Wochen** nach Abs. 2), Ablehnungsbegründung und Rechteinhaber- oder Lizenzgeberverweis bei
-  Art. 1 Abs. 2 Buchst. c nebst Ausnahme für Bibliotheken/Museen/Archive (Abs. 3 Satz 3),
-  Rechtsbehelfshinweis und bindende unabhängige Überprüfungsinstanz (Abs. 4) sowie vollständige
-  Bereichsausnahme des Art. 4 für öffentliche Unternehmen, Bildungs-, Forschungs- und
-  Forschungsförderungseinrichtungen (Abs. 6 Buchst. a–b).
+  **so bald wie möglich** *und* binnen der Höchstfrist von **3 Wochen** nach Abs. 2),
+  Ablehnungsbegründung und Rechteinhaber- oder Lizenzgeberverweis bei Art. 1 Abs. 2 Buchst. c
+  nebst Ausnahme für Bibliotheken/Museen/Archive (Abs. 3 Satz 3), Rechtsbehelfshinweis und bindende
+  unabhängige Überprüfungsinstanz (Abs. 4) sowie vollständige Bereichsausnahme des Art. 4 für
+  öffentliche Unternehmen, Bildungs-, Forschungs- und Forschungsförderungseinrichtungen
+  (Abs. 6 Buchst. a–b).
 
 Lesarten:
 * `LesartRundfunkSendeauftrag` zu Art. 1 Abs. 2 Buchst. i (DE vs. EN/FR):
@@ -88,16 +89,18 @@ Lesarten:
     ihrer Zweigstellen sind pauschal ausgenommen; die Funktionsbindung gilt nur für „andere Stellen“
     (mögliche EN- oder FR-Lesart).
 * `LesartFristverlaengerungMitteilung` zu Art. 4 Abs. 2 Satz 2–3:
-  - `.strengeFristbindung`: Ohne rechtzeitige begründete Mitteilung binnen 3 Wochen (21 Kalendertage)
-    greift die Verlängerung auf 40 Arbeitstage nicht; maßgeblich bleibt die 20-Arbeitstage-Frist.
+  - `.strengeFristbindung`: Ohne rechtzeitige begründete Mitteilung (so bald wie möglich und binnen
+    der Höchstfrist von 3 Wochen = 21 Kalendertage) greift die Verlängerung auf 40 Arbeitstage
+    nicht; maßgeblich bleibt die 20-Arbeitstage-Frist.
   - `.blosserVerfahrensfehler`: Bei materiell umfangreichem oder komplexem Antrag bleibt die
-    40-Arbeitstage-Frist eröffnet; die verspätete/fehlende 3-Wochen-Mitteilung begründet lediglich
-    einen eigenständigen Verfahrensfehler.
+    40-Arbeitstage-Frist eröffnet; die verspätete/fehlende Mitteilung nach Satz 3 begründet
+    lediglich einen eigenständigen Verfahrensfehler.
 
 Nicht modelliert:
 * Tagesgenaue Kalender- und Feiertagsberechnung nach VO (EWG, Euratom) Nr. 1182/71 (Fristen werden
   exakt in ganzen Arbeitstagen bzw. Kalendertagen ab Antragseingang modelliert; „so bald wie
-  möglich“ wird als expliziter `Option Bool`-Parameter geführt).
+  möglich“ wird sowohl für die Bearbeitung nach Art. 4 Abs. 2 Satz 1 als auch für die
+  Verlängerungsmitteilung nach Art. 4 Abs. 2 Satz 3 als expliziter `Option Bool`-Parameter geführt).
 * Über die Mindestanforderungen hinausgehendes nationales Recht (ErwG 18–20, z. B. Einbeziehung
   von Computerprogrammen nach ErwG 30 oder wettbewerbsausgesetzten öffentlichen Unternehmen nach
   ErwG 19) sowie die Vorgängerrichtlinie 2003/98/EG vor dem 17. 7. 2021.
@@ -410,7 +413,13 @@ def istOeffentlichesUnternehmenArt2Nr3 (p : EinflussProfilArt2Nr3) : Ergebnis :=
       optionZuErgebnis p.sonstigerBeherrschenderEinfluss
 
 /-- Einordnung des Dokumenteninhabers für Anwendungsbereich (Art. 1), Grundsatz (Art. 3) und
-    Verfahren (Art. 4). -/
+    Verfahren (Art. 4).
+    Hinweis zu hybriden Einrichtungen (z. B. Hochschulen mit Hochschulbibliothek oder
+    Forschungseinrichtungen mit gesonderten Verwaltungsaufgaben, ErwG 28, Art. 1 Abs. 2 Buchst. j–l):
+    Die Einordnung erfolgt funktional nach der jeweiligen Einrichtungseinheit bzw. Aufgabe, in der
+    die konkreten Dokumente gehalten werden (z. B. Hochschulbibliotheksbestände als
+    `bibliothekMuseumArchiv`, Forschungsdaten einer Hochschule oder Forschungseinheit als
+    `sonstigeBildungseinrichtung` bzw. `forschungseinrichtungOderFoerderer`). -/
 inductive DokumentenInhaberTyp where
   /-- Reguläre öffentliche Stelle (Art. 2 Nr. 1–2), die keiner Sonderkategorie unterfällt. -/
   | oeffentlicheStelle
@@ -681,8 +690,11 @@ structure BearbeitungsFristFallArt4 where
   /-- Art. 4 Abs. 2 Satz 2 (disjunktiv „umfangreich **oder** komplex“): Komplexer Antrag? -/
   komplex : Option Bool
   /-- Zeitpunkt der Verlängerungsmitteilung in Kalendertagen ab dem ursprünglichen Antrag
-      (`none`, wenn keine Mitteilung erfolgte). Grenze nach Art. 4 Abs. 2 Satz 3: `≤ 21` Tage. -/
+      (`none`, wenn keine Mitteilung erfolgte). Höchstfrist nach Art. 4 Abs. 2 Satz 3: `≤ 21` Tage. -/
   mitteilungNachKalendertagen : Option Nat
+  /-- Art. 4 Abs. 2 Satz 3 („so bald wie möglich, in jedem Fall jedoch innerhalb von drei Wochen“):
+      Erfolgte die Verlängerungsmitteilung so bald wie möglich (kumulativ zur 3-Wochen-Höchstfrist)? -/
+  mitteilungSoBaldWieMoeglich : Option Bool
   /-- Enthielt die Verlängerungsmitteilung die Angabe der Gründe (Art. 4 Abs. 2 Satz 3)? -/
   mitteilungMitGruenden : Bool
 deriving DecidableEq, Repr
@@ -692,13 +704,24 @@ deriving DecidableEq, Repr
 def verlaengerungsGrundArt4Abs2 (f : BearbeitungsFristFallArt4) : Ergebnis :=
   oderErgebnis (optionZuErgebnis f.umfangreich) (optionZuErgebnis f.komplex)
 
-/-- Art. 4 Abs. 2 Satz 3: Wurde der Antragsteller innerhalb von 3 Wochen (`≤ 21` Kalendertage)
-    unter Angabe der Gründe über die Verlängerung unterrichtet? -/
-def verlaengerungsMitteilungFristgerechtArt4 (f : BearbeitungsFristFallArt4) : Bool :=
-  f.mitteilungMitGruenden &&
+/-- Art. 4 Abs. 2 Satz 3: Wurde der Antragsteller **so bald wie möglich** UND innerhalb der
+    Höchstfrist von 3 Wochen (`≤ 21` Kalendertage) unter Angabe der Gründe über die Verlängerung
+    unterrichtet?
+    * Fehlt die Mitteilung, fehlen die Gründe oder wird Tag `21` überschritten → `.nein`.
+    * Wurde trotz möglicher früherer Unterrichtung erst verzögert mitgeteilt
+      (`mitteilungSoBaldWieMoeglich = some false`) → `.nein` (auch an Tag `≤ 21`!).
+    * Bleibt „so bald wie möglich“ ungeklärt (`none`) bei sonst gewahrter 3-Wochen-Frist → `.offen`. -/
+def verlaengerungsMitteilungFristgerechtArt4 (f : BearbeitungsFristFallArt4) : Ergebnis :=
+  if !f.mitteilungMitGruenden then
+    .nein
+  else
     match f.mitteilungNachKalendertagen with
-    | some tage => decide (tage ≤ mitteilungsFristKalendertageArt4)
-    | none => false
+    | none => .nein
+    | some tage =>
+      if tage ≤ mitteilungsFristKalendertageArt4 then
+        optionZuErgebnis f.mitteilungSoBaldWieMoeglich
+      else
+        .nein
 
 /-- Art. 4 Abs. 1, 2 und 6: Wurde die Bearbeitungsfrist für einen Antrag auf Weiterverwendung
     eingehalten?
@@ -708,8 +731,9 @@ def verlaengerungsMitteilungFristgerechtArt4 (f : BearbeitungsFristFallArt4) : B
       deren Einhaltung (`bearbeitungsdauerArbeitstage ≤ n`).
     * Andernfalls greift die subsidiäre Frist des Art. 4 Abs. 2: `≤ 20` Arbeitstage (vorbehaltlich
       „so bald wie möglich“); bei `21..40` Arbeitstagen erforderlich: Verlängerungsgrund (umfangreich
-      oder komplex) sowie — unter `.strengeFristbindung` — rechtzeitige begründete Mitteilung binnen
-      3 Wochen (`≤ 21` Kalendertage); über `40` Arbeitstage stets `.nein`. -/
+      oder komplex) sowie — unter `.strengeFristbindung` — rechtzeitige begründete Mitteilung
+      (so bald wie möglich UND binnen 3 Wochen = `≤ 21` Kalendertage); über `40` Arbeitstage stets
+      `.nein`. -/
 def bearbeitungsfristEingehaltenArt4 (lesart : LesartFristverlaengerungMitteilung)
     (f : BearbeitungsFristFallArt4) : Ergebnis :=
   if vonArt4Ausgenommen f.inhaber then
@@ -728,7 +752,7 @@ def bearbeitungsfristEingehaltenArt4 (lesart : LesartFristverlaengerungMitteilun
         let fristOk : Ergebnis :=
           match lesart with
           | .strengeFristbindung =>
-            if verlaengerungsMitteilungFristgerechtArt4 f then grund else .nein
+            undErgebnis (verlaengerungsMitteilungFristgerechtArt4 f) grund
           | .blosserVerfahrensfehler => grund
         undErgebnis fristOk (optionZuErgebnis f.soBaldWieMoeglich)
 
@@ -941,11 +965,14 @@ theorem art1Abs6_datenbankherstellerrecht_gesperrt :
   decide
 
 /-- Beidseitige Grenzsätze für Art. 4 Abs. 1, 2 und 6 (20 Arbeitstage / 40 Arbeitstage /
-    3 Wochen = 21 Kalendertage / disjunktives „umfangreich oder komplex“ / Lesartendivergenz /
-    Bereichsausnahme Art. 4 Abs. 6):
+    3 Wochen = 21 Kalendertage kumulativ mit „so bald wie möglich“ / disjunktives „umfangreich oder
+    komplex“ / Lesartendivergenz / Bereichsausnahme Art. 4 Abs. 6):
     * Exakte Grenze `20` vs. `21` Arbeitstage ohne Verlängerungsgrund.
     * Disjunktive Verlängerung: `umfangreich = some true, komplex = some false` genügt!
     * Exakte Grenze `40` vs. `41` Arbeitstage bei ordnungsgemäßer Verlängerung.
+    * Kumulative Mitteilungspflicht nach Art. 4 Abs. 2 Satz 3: Eine verzögerte begründete Mitteilung
+      erst an Tag `21`, obwohl frühere Unterrichtung ohne Weiteres möglich war
+      (`mitteilungSoBaldWieMoeglich = some false`), ist NICHT ordnungsgemäß (`.nein`)!
     * Exakte 3-Wochen-Mitteilungsgrenze `21` vs. `22` Kalendertage: an Tag `22` divergieren
       `.strengeFristbindung` (`.nein`) und `.blosserVerfahrensfehler` (`.ja`).
     * Vorrang nationaler Zugangsfristen (Art. 4 Abs. 1, z. B. `15` Arbeitstage).
@@ -953,9 +980,11 @@ theorem art1Abs6_datenbankherstellerrecht_gesperrt :
       Bibliotheken/Museen/Archive hingegen nicht! -/
 theorem art4_fristen_grenzen_und_lesarten :
     let basis : BearbeitungsFristFallArt4 :=
-      ⟨.oeffentlicheStelle, none, 20, some true, some false, some false, none, false⟩
+      ⟨.oeffentlicheStelle, none, 20, some true, some false, some false, none, none, false⟩
     let komplexTag40MitMitteilung21 : BearbeitungsFristFallArt4 :=
-      ⟨.oeffentlicheStelle, none, 40, some true, some true, some false, some 21, true⟩
+      ⟨.oeffentlicheStelle, none, 40, some true, some true, some false, some 21, some true, true⟩
+    let komplexTag40VerzoegerteMitteilung21 : BearbeitungsFristFallArt4 :=
+      { komplexTag40MitMitteilung21 with mitteilungSoBaldWieMoeglich := some false }
     let komplexTag40MitMitteilung22 : BearbeitungsFristFallArt4 :=
       { komplexTag40MitMitteilung21 with mitteilungNachKalendertagen := some 22 }
     -- 20 vs. 21 Arbeitstage ohne Verlängerungsgrund
@@ -965,11 +994,19 @@ theorem art4_fristen_grenzen_und_lesarten :
     -- Ungeklärtes „so bald wie möglich“ führt ehrlich zu `.offen`
     bearbeitungsfristEingehaltenArt4 .strengeFristbindung
       { basis with soBaldWieMoeglich := none } = .offen ∧
-    -- 40 vs. 41 Arbeitstage mit disjunktivem Grund (nur umfangreich!) und Mitteilung am Tag 21
+    -- 40 vs. 41 Arbeitstage mit disjunktivem Grund (nur umfangreich!) und rechtzeitiger Mitteilung am Tag 21
+    verlaengerungsMitteilungFristgerechtArt4 komplexTag40MitMitteilung21 = .ja ∧
     bearbeitungsfristEingehaltenArt4 .strengeFristbindung komplexTag40MitMitteilung21 = .ja ∧
     bearbeitungsfristEingehaltenArt4 .strengeFristbindung
       { komplexTag40MitMitteilung21 with bearbeitungsdauerArbeitstage := 41 } = .nein ∧
+    -- Kumulative Pflicht „so bald wie möglich“: verzögerte Mitteilung an Tag 21 ist NICHT ordnungsgemäß!
+    verlaengerungsMitteilungFristgerechtArt4 komplexTag40VerzoegerteMitteilung21 = .nein ∧
+    bearbeitungsfristEingehaltenArt4 .strengeFristbindung komplexTag40VerzoegerteMitteilung21 = .nein ∧
+    bearbeitungsfristEingehaltenArt4 .blosserVerfahrensfehler komplexTag40VerzoegerteMitteilung21 = .ja ∧
+    verlaengerungsMitteilungFristgerechtArt4
+      { komplexTag40MitMitteilung21 with mitteilungSoBaldWieMoeglich := none } = .offen ∧
     -- 3-Wochen-Mitteilungsgrenze (21 vs. 22 Kalendertage): Lesartendivergenz!
+    verlaengerungsMitteilungFristgerechtArt4 komplexTag40MitMitteilung22 = .nein ∧
     bearbeitungsfristEingehaltenArt4 .strengeFristbindung komplexTag40MitMitteilung22 = .nein ∧
     bearbeitungsfristEingehaltenArt4 .blosserVerfahrensfehler komplexTag40MitMitteilung22 = .ja ∧
     -- Vorrang nationaler Zugangsfrist (Art. 4 Abs. 1): 15 ok, 16 verfristet

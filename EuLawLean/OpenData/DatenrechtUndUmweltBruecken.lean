@@ -33,7 +33,9 @@ Modellierte Cross-Act-Brücken:
     personenbezogene Daten) werden durch Art. 1 Abs. 2 Buchst. c, d, h Open-Data-RL ausgeschlossen,
     eröffnen aber spiegelbildlich Kapitel II DGA (Art. 3 Abs. 1 Buchst. a–d DGA) — allerdings ohne
     Weiterverwendungspflicht (`DGA.dgaBegruendetWeiterverwendungspflicht = false` vs. Art. 3 Abs. 1
-    Open-Data-RL). Umgekehrt unterliegen öffentliche Unternehmen sowie Bibliotheken/Museen/Archive
+    Open-Data-RL). Dabei übergibt die Brücke den frisch berechneten Open-Data-Anwendungsstatus
+    unmittelbar an die DGA-Prüfung (Art. 3 Abs. 1 Buchst. d DGA), statt ein separates Boolean-Feld
+    blind zu übernehmen. Umgekehrt unterliegen öffentliche Unternehmen sowie Bibliotheken/Museen/Archive
     der Open-Data-RL, sind aber nach Art. 3 Abs. 2 Buchst. a, c DGA aus Kapitel II DGA ausgeschlossen.
   - Scharfer Fristen- und Deckelkontrast bei ausschließlichen Vereinbarungen: Art. 12 Open-Data-RL
     (Überprüfung alle 3 Jahre ohne absolute Höchstdauer; Kulturdigitalisierung im Allgemeinen ≤ 10
@@ -41,30 +43,40 @@ Modellierte Cross-Act-Brücken:
     höchstens **12 Monaten** nach Abs. 4; Altverträge vor dem `23. 6. 2022` nach Abs. 6 spätestens
     am **`24. 12. 2024`** beendet!).
 * **Brücke 2 — Data Act Kapitel V B2G (`EuLawLean.DataAct.DatenzugangUndKMU`):**
+  - Kernvoraussetzungen des B2G-Datenverlangens nach Art. 15 Abs. 1–2 i. V. m. Art. 17 Abs. 2
+    Buchst. e Data Act: Bei öffentlichen Notständen (Abs. 1 Buchst. a) unter Einbeziehung
+    personenbezogener Daten greift zwingend die Subsidiaritäts-, Pseudonymisierungs- und TOM-Schranke
+    des Art. 17 Abs. 2 Buchst. e; bei sonstigen Aufgaben (Abs. 1 Buchst. b) sind personenbezogene
+    Daten sowie Kleinst- und Kleinunternehmen (Art. 15 Abs. 2) ausgenommen.
   - Art. 17 Abs. 3 Data Act statuiert eine strikte **Weiterverwendungssperre**: Daten, die eine
     öffentliche Stelle wegen außergewöhnlicher Notwendigkeit nach Kapitel V Data Act (Art. 14–15)
     von privaten Unternehmen erlangt hat, dürfen **nicht** nach RL (EU) 2019/1024 (oder DGA) zur
     Weiterverwendung bereitgestellt werden; beide Rechtsakte finden ausdrücklich keine Anwendung.
   - Abgrenzung zu den engen gesetzlichen Ausnahmen in Art. 17 Abs. 4 (Behördenaustausch / delegierte
-    technische Inspektion) und Art. 21 Abs. 1–4 Data Act (gemeinnützige Forschung ohne erheblichen
-    gewerblichen Einfluss sowie amtliche Statistik mit 6-Monats-Aufbewahrungsgrenze nach Löschung)
-    sowie zur KMU-Befreiung für Kleinst- und Kleinunternehmen nach Art. 15 Abs. 2 Data Act.
+    technische Inspektion) und Art. 21 Abs. 1, 2 und 4 Data Act (gemeinnützige Tätigkeit oder
+    gesetzlich anerkannte Aufgabe im öffentlichen Interesse; Ausschluss bei erheblichem gewerblichem
+    Einfluss nur dann, wenn dadurch ein bevorzugter Zugang zu den Forschungsergebnissen möglich wird;
+    6-Monats-Aufbewahrungsgrenze nach Behördenlöschung).
 * **Brücke 3 — Umweltinformations-RL (`EuLawLean.Umweltinfo.*`):**
   - Fristen- und Verlängerungskontrast: Umweltinfo-RL Art. 3 Abs. 2 Buchst. a–b (1 Monat,
     Verlängerung auf 2 Monate nur bei **kumulativ** umfangreich **und** komplex) vs. Open-Data-RL
     Art. 4 Abs. 1–2 (vorrangige Zugangsfrist, subsidiär 20 Arbeitstage + 20 Arbeitstage bei
-    **disjunktiv** umfangreich **oder** komplex mit 3-Wochen-Mitteilungsfrist).
-  - HVD-Umweltbrücke (Anhang Nr. 2.1 UAbs. 2 DVO (EU) 2023/138 ↔ Art. 2 Nr. 1 RL 2003/4/EG): Alle
-    „Umweltinformationen“ im Sinne des Art. 2 RL 2003/4/EG gehören — unbeschadet der Zugangsregelungen
-    der RL 2003/4/EG (einschließlich der Emissionsklausel des Art. 4 Abs. 2 UAbs. 2 Satz 3) — zur
-    HVD-Kategorie „Erdbeobachtung und Umwelt“ und sind ab `9. 6. 2024` kostenlos über APIs
-    bereitzustellen.
+    **disjunktiv** umfangreich **oder** komplex mit Mitteilung so bald wie möglich und binnen
+    3 Wochen).
+  - HVD-Umweltbrücke (Anhang Nr. 2.1 UAbs. 2 & Art. 1 Abs. 1 DVO (EU) 2023/138 ↔ Art. 2 Nr. 1
+    RL 2003/4/EG): Alle „Umweltinformationen“ im Sinne des Art. 2 RL 2003/4/EG gehören — nur soweit
+    eine öffentliche Stelle im Anwendungsbereich der RL (EU) 2019/1024 (`imAnwendungsbereichArt1`)
+    handelt und unbeschadet der Zugangsregelungen der RL 2003/4/EG (einschließlich der
+    Emissionsklausel des Art. 4 Abs. 2 UAbs. 2 Satz 3) — zur HVD-Kategorie „Erdbeobachtung und
+    Umwelt“ und sind ab `9. 6. 2024` kostenlos über APIs bereitzustellen.
 * **Brücke 4 — DSGVO (`EuLawLean.DSGVO.FristenUndAuskunft`) & Geschäftsgeheimnis-RL
   (`EuLawLean.Geschaeftsgeheimnisse.BegriffUndSchranken`):**
   - Direkte Verknüpfung mit `DSGVO.dsgvoAnwendbar` (Art. 1 Abs. 2 Buchst. h, Abs. 4 Open-Data-RL;
-    ErwG 52; EuGH Große Kammer Rs. C-439/19 *Latvijas Republikas Saeima*, ECLI:EU:C:2021:504): Bei
-    anwendbarer DSGVO erfordert die Weiterverwendung eine eigenständige DSGVO-Rechtsgrundlage;
-    wirksam anonymisierte Daten (Art. 2 Nr. 7) fallen nicht unter die DSGVO.
+    ErwG 52; EuGH Große Kammer Rs. C-439/19 *Latvijas Republikas Saeima*, ECLI:EU:C:2021:504):
+    Nationale/sektorale datenschutzrechtliche Zugangssperren greifen unabhängig von der
+    DSGVO-Anwendbarkeit (`zugangDatenschutzrechtlichFrei = some false` → `.nein`); bei zusätzlich
+    anwendbarer DSGVO erfordert die Weiterverwendung außerdem eine eigenständige
+    DSGVO-Rechtsgrundlage.
   - Direkte Verknüpfung mit `Geschaeftsgeheimnisse.istGeschaeftsgeheimnis` (Art. 1 Abs. 2 Buchst. d
     Ziff. iii Open-Data-RL ↔ Art. 2 Nr. 1 RL (EU) 2016/943): Geschützte Geschäftsgeheimnisse, deren
     Zugang national ausgeschlossen ist, sperren die Open-Data-RL und verweisen — bei einer regulären
@@ -73,8 +85,10 @@ Modellierte Cross-Act-Brücken:
 Nicht modelliert:
 * Sektorale Schnittstellen zur INSPIRE-RL 2007/2/EG, zur IVS-RL 2010/40/EU und zur RIS-RL
   2005/44/EG (noch nicht eigenständig im Repository formalisiert).
-* Behördliche Streitbeilegung nach Art. 18 Abs. 5, Art. 20 Abs. 5 und Art. 22 Data Act sowie
-  Detailprüfung der DSGVO-Rechtsgrundlagen (Art. 6, 9, 10 DSGVO).
+* Übrige formelle Anforderungen an B2G-Datenverlangen nach Art. 17 Abs. 1–2 Data Act außerhalb von
+  Art. 17 Abs. 2 Buchst. e (z. B. Schriftform, Datenkoordinator-Veröffentlichung, Aufsichtsbehörden-
+  Meldung nach Buchst. i), behördliche Streitbeilegung nach Art. 18 Abs. 5, Art. 20 Abs. 5 und
+  Art. 22 Data Act sowie Detailprüfung der DSGVO-Rechtsgrundlagen (Art. 6, 9, 10 DSGVO).
 -/
 
 namespace EuLawLean.OpenData
@@ -95,6 +109,13 @@ def dataAct_art14 : Zitat := zitat "02023R2854-20231222" "Art. 14"
 def dataAct_art15_2 : Zitat := zitat "02023R2854-20231222" "Art. 15 Abs. 2"
   "Absatz 1 Buchstabe b dieses Artikels gilt nicht für Kleinstunternehmen und Kleinunternehmen."
 
+def dataAct_art17_2_e : Zitat := zitat "02023R2854-20231222" "Art. 17 Abs. 2 Buchst. e"
+  "nicht-personenbezogene Daten betreffen, und nur dann, wenn sich erweist, dass dies nicht \
+  ausreicht, um auf die außergewöhnliche Notwendigkeit der Nutzung von Daten gemäß Artikel 15 \
+  Absatz 1 Buchstabe a zu reagieren, personenbezogene Daten in pseudonymisierter Form verlangen und \
+  die technischen und organisatorischen Maßnahmen festlegen, die zum Schutz der Daten ergriffen \
+  werden;"
+
 def dataAct_art17_3 : Zitat := zitat "02023R2854-20231222" "Art. 17 Abs. 3"
   "Eine öffentliche Stelle, die Kommission, die Europäische Zentralbank oder eine Einrichtung der \
   Union dürfen nach diesem Kapitel erlangte Daten nicht zur Weiterverwendung im Sinne des Artikels \
@@ -102,12 +123,19 @@ def dataAct_art17_3 : Zitat := zitat "02023R2854-20231222" "Art. 17 Abs. 3"
   bereitstellen. Die Verordnung (EU) 2022/868 und die Richtlinie (EU) 2019/1024 finden keine \
   Anwendung auf nach diesem Kapitel erlangte von öffentlichen Stellen gehaltene Daten."
 
-def dataAct_art21_1_2 : Zitat := zitat "02023R2854-20231222" "Art. 21 Abs. 1–2"
+def dataAct_art21_1 : Zitat := zitat "02023R2854-20231222" "Art. 21 Abs. 1"
   "Eine öffentliche Stelle, die Kommission, die Europäische Zentralbank oder eine Einrichtung der \
   Union ist berechtigt, die nach diesem Kapitel erhaltenen Daten weiterzugeben a) an Einzelpersonen \
   oder Organisationen im Hinblick auf die Durchführung wissenschaftlicher Forschungstätigkeiten oder \
   Analysen, die mit dem Zweck des Datenverlangens vereinbar sind, oder b) an nationale statistische \
   Ämter oder an Eurostat zur Erstellung amtlicher Statistiken."
+
+def dataAct_art21_2 : Zitat := zitat "02023R2854-20231222" "Art. 21 Abs. 2"
+  "Personen oder Organisationen, die Daten nach Absatz 1 erhalten, müssen gemeinnützig oder im \
+  Rahmen einer nach Unionsrecht oder nach nationalem Recht anerkannten Aufgabe von öffentlichem \
+  Interesse handeln. Dies umfasst keine Organisationen, die in erheblichem Maße dem Einfluss \
+  gewerblicher Unternehmen unterliegen, wodurch diese einen bevorzugten Zugang zu den \
+  Forschungsergebnissen erhalten könnten."
 
 def hvd_anhang2_umweltinfo : Zitat := zitat "32023R0138" "Anhang"
   "Darüber hinaus umfasst die thematische Kategorie Erdbeobachtung und Umwelt im Einklang mit den \
@@ -140,12 +168,24 @@ inductive RegimeZuordnungOpenDataVsDGA where
   | offen
 deriving DecidableEq, Repr
 
+/-- Konvertiert ein berechnetes `Ergebnis` für Cross-Act-Schnittstellenfelder in `Option Bool`. -/
+def ergebnisZuOption : Ergebnis → Option Bool
+  | .ja => some true
+  | .nein => some false
+  | .offen => none
+
 /-- Bestimmt anhand beider Live-Modelle (`imAnwendungsbereichArt1` und `DGA.kapitelIIAnwendbar`),
-    welches Weiterverwendungsregime eingreift. -/
+    welches Weiterverwendungsregime eingreift.
+    Der frisch berechnete Open-Data-Status (`imAnwendungsbereichArt1`) wird dabei unmittelbar in
+    `dgaFall.inAnwendungsbereichOpenDataRL` eingespeist, sodass Art. 3 Abs. 1 Buchst. d DGA stets
+    konsistent auf dem aktuellen Richtlinienstatus (und nicht auf einem veralteten Boolean) prüft. -/
 def regimeZuordnungOpenDataVsDga (lesartRundfunk : LesartRundfunkSendeauftrag)
     (odFall : AnwendungsbereichFall) (dgaFall : DGA.KapitelIIAnwendungsfall) :
     RegimeZuordnungOpenDataVsDGA :=
-  match imAnwendungsbereichArt1 lesartRundfunk odFall, DGA.kapitelIIAnwendbar dgaFall with
+  let odStatus := imAnwendungsbereichArt1 lesartRundfunk odFall
+  let dgaFallSynchronisiert : DGA.KapitelIIAnwendungsfall :=
+    { dgaFall with inAnwendungsbereichOpenDataRL := ergebnisZuOption odStatus }
+  match odStatus, DGA.kapitelIIAnwendbar dgaFallSynchronisiert with
   | .ja, .nein => .nurOpenDataRL
   | .nein, .ja => .nurDgaKapitelII
   | .nein, .nein => .keinesBeiderRegime
@@ -180,6 +220,38 @@ inductive B2GAussergewoehnlicheNotwendigkeitArt15 where
   | sonstigeOeffentlicheAufgabeAbs1b
 deriving DecidableEq, Repr
 
+/-- Kumulative Voraussetzungen nach Art. 17 Abs. 2 Buchst. e Data Act, wenn ein
+    Notstandsverlangen nach Art. 15 Abs. 1 Buchst. a ausnahmsweise personenbezogene Daten
+    betrifft. -/
+structure NotstandPersonenbezugArt17Abs2e where
+  /-- Erweist sich, dass nicht-personenbezogene Daten nicht ausreichen, um auf den öffentlichen
+      Notstand nach Art. 15 Abs. 1 Buchst. a zu reagieren? -/
+  nichtPersonenbezogeneDatenUnzureichend : Option Bool
+  /-- Werden die personenbezogenen Daten in pseudonymisierter Form verlangt und die technischen
+      und organisatorischen Maßnahmen zu ihrem Schutz festgelegt? -/
+  pseudonymisiertUndSchutzmassnahmenFestgelegt : Option Bool
+deriving DecidableEq, Repr
+
+/-- Voraussetzungen für Forschungs- oder Statistikempfänger nach Art. 21 Abs. 1, 2 und 4 Data Act. -/
+structure EmpfaengerProfilArt21 where
+  /-- Art. 21 Abs. 2 Satz 1 Alt. 1: Handelt der Empfänger gemeinnützig? -/
+  handeltGemeinnuetzig : Option Bool
+  /-- Art. 21 Abs. 2 Satz 1 Alt. 2: Handelt der Empfänger im Rahmen einer nach Unionsrecht oder
+      nach nationalem Recht anerkannten Aufgabe von öffentlichem Interesse (einschl. amtlicher
+      Statistik nach Abs. 1 Buchst. b)? -/
+  anerkannteAufgabeOeffentlichesInteresse : Option Bool
+  /-- Art. 21 Abs. 2 Satz 2 Halbs. 1: Unterliegt die Organisation in erheblichem Maße dem Einfluss
+      gewerblicher Unternehmen? -/
+  erheblicherEinflussGewerblicherUnternehmen : Option Bool
+  /-- Art. 21 Abs. 2 Satz 2 Halbs. 2: Könnten diese gewerblichen Unternehmen dadurch einen
+      bevorzugten Zugang zu den Forschungsergebnissen erhalten? (Sperrt nur kumulativ mit
+      `erheblicherEinflussGewerblicherUnternehmen = some true`!) -/
+  bevorzugterZugangZuForschungsergebnissenMoeglich : Option Bool
+  /-- Art. 21 Abs. 4: Aufbewahrungsdauer in Monaten nach Löschung durch die öffentliche Stelle
+      (Höchstgrenze: `6` Monate). -/
+  monateNachBehoerdenLoeschung : Nat
+deriving DecidableEq, Repr
+
 /-- Beabsichtigte Weiterverwendung oder Weitergabe von über Kapitel V Data Act erlangten Daten
     (Art. 17 Abs. 3–4, Art. 21 Data Act). -/
 inductive B2GDatenNutzungNachErlangung where
@@ -189,28 +261,46 @@ inductive B2GDatenNutzungNachErlangung where
   /-- Austausch mit anderer öffentlicher Stelle / Unionsstelle für Aufgaben nach Art. 15 oder
       delegierte technische Inspektion (Art. 17 Abs. 4 Data Act). -/
   | behoerdenAustauschOderInspektionArt17Abs4
-  /-- Weitergabe an gemeinnützige/im öffentlichen Interesse handelnde Forschungseinrichtung
-      (ohne erheblichen Einfluss gewerblicher Unternehmen) oder nationales statistisches Amt /
-      Eurostat nach Art. 21 Abs. 1–2 Data Act. -/
-  | forschungOderStatistikArt21 (unterEinflussGewerblicherUnternehmen : Bool)
-      (monateNachBehoerdenLoeschung : Nat)
+  /-- Weitergabe an Forschungs- oder Statistikempfänger gemäß Art. 21 Abs. 1, 2 und 4 Data Act. -/
+  | forschungOderStatistikArt21 (empfaenger : EmpfaengerProfilArt21)
 deriving DecidableEq, Repr
 
-/-- Art. 15 Abs. 1–2 i. V. m. Art. 50 UAbs. 2 Data Act: Besteht dem Grunde nach ein B2G-Anspruch
-    auf Bereitstellung privater Daten wegen außergewöhnlicher Notwendigkeit?
+/-- Art. 15 Abs. 1–2 i. V. m. Art. 17 Abs. 2 Buchst. e und Art. 50 UAbs. 2 Data Act:
+    Prüft die materiellen Kernvoraussetzungen eines B2G-Datenverlangens (zeitliche Geltung,
+    außergewöhnliche Notwendigkeit, KMU-Befreiung nach Art. 15 Abs. 2 sowie Personenbezugsschranke
+    nach Art. 15 Abs. 1 Buchst. b bzw. Art. 17 Abs. 2 Buchst. e; sonstige formelle Merkmale des
+    Art. 17 Abs. 1–2 wie Schriftform oder Aufsichtsmeldung nach Buchst. i werden nicht gesondert
+    entschieden):
     * Vor dem `12. 9. 2025` (`DataAct.geltungAllgemein`) gilt der Data Act nicht (`.nein`).
+    * Bei `oeffentlicherNotstandAbs1a` und `betrifftPersonenbezogeneDaten = true` erfordert `.ja`
+      zwingend die kumulativen Voraussetzungen des Art. 17 Abs. 2 Buchst. e (nicht-personenbezogene
+      Daten unzureichend + Pseudonymisierung/TOMs); fehlen Angaben dazu (`none`), liefert die
+      Prüfung ehrlich `.offen`.
     * Bei `sonstigeOeffentlicheAufgabeAbs1b` sind Kleinst- und Kleinunternehmen nach Art. 15 Abs. 2
       befreit (`.nein`), ebenso personenbezogene Daten (Art. 15 Abs. 1 Buchst. b). -/
 def b2gDatenverlangenZulaessigArt15 (stichtag : DataAct.DatumZahl)
     (grund : B2GAussergewoehnlicheNotwendigkeitArt15)
     (groesseDateninhaber : DataAct.Unternehmensgroesse)
     (betrifftPersonenbezogeneDaten : Bool)
-    (notwendigkeitNachgewiesen : Option Bool) : Ergebnis :=
+    (notwendigkeitNachgewiesen : Option Bool)
+    (personenbezugArt17Abs2e : Option NotstandPersonenbezugArt17Abs2e) : Ergebnis :=
   if !DataAct.dataActAllgemeinGeltend stichtag then
     .nein
   else
     match grund with
-    | .oeffentlicherNotstandAbs1a => optionZuErgebnis notwendigkeitNachgewiesen
+    | .oeffentlicherNotstandAbs1a =>
+      if !betrifftPersonenbezogeneDaten then
+        optionZuErgebnis notwendigkeitNachgewiesen
+      else
+        match personenbezugArt17Abs2e with
+        | none =>
+          match notwendigkeitNachgewiesen with
+          | some false => .nein
+          | _ => .offen
+        | some p =>
+          undErgebnis (optionZuErgebnis notwendigkeitNachgewiesen)
+            (undErgebnis (optionZuErgebnis p.nichtPersonenbezogeneDatenUnzureichend)
+              (optionZuErgebnis p.pseudonymisiertUndSchutzmassnahmenFestgelegt))
     | .sonstigeOeffentlicheAufgabeAbs1b =>
       if betrifftPersonenbezogeneDaten then
         .nein
@@ -223,12 +313,15 @@ def b2gDatenverlangenZulaessigArt15 (stichtag : DataAct.DatumZahl)
     bei der öffentlichen Stelle gemäß Art. 21 Abs. 4 Data Act: 6 Monate. -/
 def maxAufbewahrungForschungNachLoeschungMonate : Nat := 6
 
-/-- Art. 17 Abs. 3–4 und Art. 21 Abs. 1–4 Data Act ↔ RL (EU) 2019/1024:
+/-- Art. 17 Abs. 3–4 und Art. 21 Abs. 1, 2 und 4 Data Act ↔ RL (EU) 2019/1024:
     Dürfen Daten, die eine öffentliche Stelle nach Kapitel V Data Act erlangt hat, für den
     angegebenen Zweck weitergegeben oder nach Open-Data-RL / DGA weiterverwendet werden?
     * `weiterverwendungOpenDataOderDga` ist nach Art. 17 Abs. 3 Data Act ausnahmslos verboten (`.nein`).
-    * Bei `forschungOderStatistikArt21` sperrt erheblicher gewerblicher Einfluss (Art. 21 Abs. 2
-      Satz 2) oder Überschreitung der 6-Monats-Frist nach Behördenlöschung (Art. 21 Abs. 4). -/
+    * Bei `forschungOderStatistikArt21` verlangt Art. 21 Abs. 2 Satz 1 gemeinnütziges Handeln ODER
+      eine nach Unions- oder nationalem Recht anerkannte Aufgabe von öffentlichem Interesse; ein
+      erheblicher gewerblicher Einfluss sperrt nach Art. 21 Abs. 2 Satz 2 nur dann, wenn er
+      voraussichtlich zu bevorzugtem Zugang zu Forschungsergebnissen führen könnte; nach Art. 21
+      Abs. 4 gilt zudem die 6-Monats-Höchstgrenze nach Behördenlöschung. -/
 def b2gDatenWeiterverwendungZulaessigArt17Abs3 (stichtag : DataAct.DatumZahl)
     (nutzung : B2GDatenNutzungNachErlangung)
     (zweckVereinbarUndMitteilungErfolgt : Option Bool) : Ergebnis :=
@@ -239,11 +332,20 @@ def b2gDatenWeiterverwendungZulaessigArt17Abs3 (stichtag : DataAct.DatumZahl)
     | .weiterverwendungOpenDataOderDga => .nein
     | .behoerdenAustauschOderInspektionArt17Abs4 =>
       optionZuErgebnis zweckVereinbarUndMitteilungErfolgt
-    | .forschungOderStatistikArt21 gewerblicherEinfluss monateNachLoeschung =>
-      if gewerblicherEinfluss || monateNachLoeschung > maxAufbewahrungForschungNachLoeschungMonate then
+    | .forschungOderStatistikArt21 p =>
+      if p.monateNachBehoerdenLoeschung > maxAufbewahrungForschungNachLoeschungMonate then
         .nein
       else
-        optionZuErgebnis zweckVereinbarUndMitteilungErfolgt
+        let statusOk :=
+          oderErgebnis (optionZuErgebnis p.handeltGemeinnuetzig)
+            (optionZuErgebnis p.anerkannteAufgabeOeffentlichesInteresse)
+        let keinGewerblicherAusschluss :=
+          nichtErgebnis
+            (undErgebnis (optionZuErgebnis p.erheblicherEinflussGewerblicherUnternehmen)
+              (optionZuErgebnis p.bevorzugterZugangZuForschungsergebnissenMoeglich))
+        undErgebnis statusOk
+          (undErgebnis keinGewerblicherAusschluss
+            (optionZuErgebnis zweckVereinbarUndMitteilungErfolgt))
 
 /-! ## Brücke 3: Umweltinformations-RL (`EuLawLean.Umweltinfo.*`) vs. Open-Data-RL & HVD-DVO -/
 
@@ -262,49 +364,67 @@ def vergleicheFristverlaengerungUmweltVsOpenData (umfangreich komplex : Bool) :
     Umweltinfo.verlaengerungMateriellZulaessig ⟨umfangreich, komplex, true, true, some ⟨1, 0⟩⟩
   openDataVerlaengerungsgrund :=
     verlaengerungsGrundArt4Abs2
-      ⟨.oeffentlicheStelle, none, 30, some true, some umfangreich, some komplex, some 14, true⟩
+      ⟨.oeffentlicheStelle, none, 30, some true, some umfangreich, some komplex,
+       some 14, some true, true⟩
 
-/-- Brücke Anhang Nr. 2.1 UAbs. 2 DVO (EU) 2023/138 ↔ Art. 2 Nr. 1 & Art. 4 RL 2003/4/EG:
-    Fällt eine bei einer öffentlichen Stelle maschinenlesbar vorhandene Information über
-    Umweltbestandteile oder Emissionen ab dem `9. 6. 2024` in die HVD-Kategorie „Erdbeobachtung
-    und Umwelt“ (und damit unter kostenlose API-Bereitstellung)?
-    * Voraussetzung ist die Umweltinformations-Qualität nach `Umweltinfo.istUmweltinformation`
-      sowie das Fehlen einer wirksamen Zugangsausnahme nach Art. 4 RL 2003/4/EG (wobei die
-      **Emissionsklausel** des Art. 4 Abs. 2 UAbs. 2 Satz 3 RL 2003/4/EG Geschäftsgeheimnisse
-      nach Buchst. d bei Informationen über Emissionen in die Umwelt sperrt!). -/
-def umweltinfoAlsHvdBereitzustellen (stichtag : DatumZahl)
+/-- Brücke Anhang Nr. 2.1 UAbs. 2 & Art. 1 Abs. 1 DVO (EU) 2023/138 ↔ Art. 2 Nr. 1 & Art. 4
+    RL 2003/4/EG:
+    Fällt eine maschinenlesbar vorhandene Information über Umweltbestandteile oder Emissionen ab
+    dem `9. 6. 2024` in die HVD-Kategorie „Erdbeobachtung und Umwelt“ (und damit unter kostenlose
+    API-Bereitstellung)?
+    * Voraussetzung sind kumulativ der HVD-Geltungsbeginn (`stichtag ≥ 20240609`), die
+      Maschinenlesbarkeit (Art. 4 Abs. 2 DVO), die Eigenschaft als von der DVO erfasste
+      **öffentliche Stelle** (Art. 1 Abs. 1, ErwG 7 DVO — keine öffentlichen Unternehmen oder
+      Private!), die tatsächliche Anwendbarkeit der Open-Data-RL (`imAnwendungsbereichArt1`), die
+      Umweltinformations-Qualität nach `Umweltinfo.istUmweltinformation` sowie das Fehlen einer
+      wirksamen Zugangsausnahme nach Art. 4 RL 2003/4/EG (wobei die **Emissionsklausel** des Art. 4
+      Abs. 2 UAbs. 2 Satz 3 RL 2003/4/EG Geschäftsgeheimnisse nach Buchst. d bei Informationen über
+      Emissionen in die Umwelt sperrt!). -/
+def umweltinfoAlsHvdBereitzustellen (lesartRundfunk : LesartRundfunkSendeauftrag)
+    (odFall : AnwendungsbereichFall)
     (kategorie : Umweltinfo.UmweltinfoKategorie) (form : Umweltinfo.Informationsform)
     (umweltbezugBuchstF : Option Bool) (maschinenlesbarVorhanden : Bool)
     (zugangNachUmweltinfoArt4Frei : Option Bool) : Ergebnis :=
-  if !hvdDvoZeitlichAnwendbar stichtag || !maschinenlesbarVorhanden then
+  if !hvdDvoZeitlichAnwendbar odFall.stichtag || !maschinenlesbarVorhanden then
     .nein
   else
-    undErgebnis (Umweltinfo.istUmweltinformation kategorie form umweltbezugBuchstF)
-      (optionZuErgebnis zugangNachUmweltinfoArt4Frei)
+    let inhaberHvdOk : Bool :=
+      match odFall.inhaber with
+      | .oeffentlicheStelle | .bibliothekMuseumArchiv => true
+      | _ => false
+    if !inhaberHvdOk then
+      .nein
+    else
+      undErgebnis (imAnwendungsbereichArt1 lesartRundfunk odFall)
+        (undErgebnis (Umweltinfo.istUmweltinformation kategorie form umweltbezugBuchstF)
+          (optionZuErgebnis zugangNachUmweltinfoArt4Frei))
 
 /-! ## Brücke 4: DSGVO-Vorrang (`EuLawLean.DSGVO`) & Geschäftsgeheimnisse (`EuLawLean.Geschaeftsgeheimnisse`) -/
 
 /-- Brücke Art. 1 Abs. 2 Buchst. h & Abs. 4 RL (EU) 2019/1024 (i. V. m. ErwG 52 & EuGH Große Kammer
     Rs. C-439/19 *Latvijas Republikas Saeima*) ↔ `DSGVO.dsgvoAnwendbar`:
+    * `zugangDatenschutzrechtlichFrei` (nationale und sektorale Zugangs- und Datenschutzsperren nach
+      Art. 1 Abs. 2 Buchst. h und Abs. 4) wirkt **unabhängig** davon, ob die DSGVO selbst anwendbar
+      ist: bei `some false` liefert die Brücke stets `.nein`, bei `none` höchstens `.offen`.
     * Ist die DSGVO unanwendbar (`.nein`, z. B. bei wirksam anonymisierten Daten nach Art. 2 Nr. 7),
-      steht das Datenschutzrecht der Open-Data-Weiterverwendung nicht entgegen (`.ja`).
-    * Ist die DSGVO anwendbar (`.ja`), ist die Weiterverwendung nach Open-Data-RL nur zulässig,
-      wenn der Zugang nicht datenschutzrechtlich ausgeschlossen/eingeschränkt ist UND eine
-      eigenständige DSGVO-Rechtsgrundlage (Art. 5 Abs. 1 Buchst. b, Art. 6/9/10 DSGVO) vorliegt. -/
+      bedarf es keiner zusätzlichen DSGVO-Rechtsgrundlage — maßgeblich bleibt allein der freie
+      datenschutzrechtliche Zugang (`zugangDatenschutzrechtlichFrei`).
+    * Ist die DSGVO anwendbar (`.ja`), erfordert die Weiterverwendung kumulativ sowohl den freien
+      datenschutzrechtlichen Zugang als auch eine eigenständige DSGVO-Rechtsgrundlage
+      (Art. 5 Abs. 1 Buchst. b, Art. 6/9/10 DSGVO). -/
 def openDataDatenschutzrechtlichZulaessig (stichtag : DSGVO.DatumZahl)
     (dsgvoSachlich : DSGVO.SachlicherBereich) (dsgvoRaeumlich : DSGVO.RaeumlicherBereich)
     (zugangDatenschutzrechtlichFrei : Option Bool)
     (eigenstaendigeDsgvoRechtsgrundlage : Option Bool) : Ergebnis :=
-  match DSGVO.dsgvoAnwendbar stichtag dsgvoSachlich dsgvoRaeumlich with
-  | .nein => .ja
-  | .ja =>
-    undErgebnis (optionZuErgebnis zugangDatenschutzrechtlichFrei)
-      (optionZuErgebnis eigenstaendigeDsgvoRechtsgrundlage)
-  | .offen =>
-    match zugangDatenschutzrechtlichFrei, eigenstaendigeDsgvoRechtsgrundlage with
-    | some false, _ => .nein
-    | _, some false => .nein
-    | _, _ => .offen
+  let dsgvoKonform : Ergebnis :=
+    match DSGVO.dsgvoAnwendbar stichtag dsgvoSachlich dsgvoRaeumlich with
+    | .nein => .ja
+    | .ja => optionZuErgebnis eigenstaendigeDsgvoRechtsgrundlage
+    | .offen =>
+      match eigenstaendigeDsgvoRechtsgrundlage with
+      | some true => .ja
+      | _ => .offen
+  undErgebnis (optionZuErgebnis zugangDatenschutzrechtlichFrei) dsgvoKonform
 
 /-- Brücke Art. 1 Abs. 2 Buchst. d Ziff. iii RL (EU) 2019/1024 ↔ Art. 2 Nr. 1 RL (EU) 2016/943
     (`Geschaeftsgeheimnisse.istGeschaeftsgeheimnis`) ↔ Art. 3 Abs. 1 Buchst. a DGA:
@@ -348,16 +468,24 @@ private def brueckenBasisOpenData : AnwendungsbereichFall where
   datenschutzSperreArt1Abs2h := some false
   dientOeffentlichemSendeauftrag := some false
 
-/-- Brücke 1 (Komplementarität Open-Data-RL ↔ DGA Kapitel II):
+/-- Brücke 1 (Komplementarität Open-Data-RL ↔ DGA Kapitel II, einschl. Synchronisation Art. 3
+    Abs. 1 Buchst. d DGA):
     * Ungeschützte offene Daten öffentlicher Stellen: `.nurOpenDataRL` (Pflicht aus Art. 3 Abs. 1).
     * Durch Dritt-IP oder Geschäftsgeheimnis geschützte Daten öffentlicher Stellen: `.nurDgaKapitelII`
       (Art. 1 Abs. 2 Buchst. c/d sperrt Open-Data-RL, Art. 3 Abs. 1 DGA öffnet Kapitel II — aber
       ohne Weiterverwendungspflicht: `DGA.dgaBegruendetWeiterverwendungspflicht = false`).
+    * Personenbezogene Daten einer öffentlichen Stelle mit Datenschutzsperre nach Art. 1 Abs. 2
+      Buchst. h Open-Data-RL: selbst wenn im DGA-Eingabedatensatz ein veraltetes
+      `inAnwendungsbereichOpenDataRL := some true` steht, überschreibt die Brücke dieses Feld mit
+      dem frisch berechneten Open-Data-Status (`.nein` → `some false`) und liefert konsistent
+      `.nurDgaKapitelII`!
     * Öffentliche Unternehmen (ohne Wettbewerbsausnahme): `.nurOpenDataRL` (Art. 3 Abs. 2 Buchst. a
       DGA schließt öffentliche Unternehmen aus dem DGA aus). -/
 theorem bruecke1_dga_komplementaritaet :
     let odDrittIp : AnwendungsbereichFall :=
       { brueckenBasisOpenData with geistigesEigentumDritter := some true }
+    let odDatenschutzSperre : AnwendungsbereichFall :=
+      { brueckenBasisOpenData with datenschutzSperreArt1Abs2h := some true }
     let odOeffUnt : AnwendungsbereichFall :=
       { brueckenBasisOpenData with
         inhaber := .oeffentlichesUnternehmen (some .sektorenRL2014_25)
@@ -367,16 +495,36 @@ theorem bruecke1_dga_komplementaritaet :
       ⟨20250115, .oeffentlicheStelle, false, .keinSchutzgrundArt3Abs1, none, false, some true, false⟩
     let dgaDrittIp : DGA.KapitelIIAnwendungsfall :=
       ⟨20250115, .oeffentlicheStelle, false, .geistigesEigentumDritter, none, false, some true, false⟩
+    let dgaPersonenVeraltetTrue : DGA.KapitelIIAnwendungsfall :=
+      ⟨20250115, .oeffentlicheStelle, false, .personenbezogeneDaten, some true, false, some true, false⟩
+    let dgaPersonenFalse : DGA.KapitelIIAnwendungsfall :=
+      { dgaPersonenVeraltetTrue with inAnwendungsbereichOpenDataRL := some false }
     let dgaOeffUnt : DGA.KapitelIIAnwendungsfall :=
       ⟨20250115, .oeffentlichesUnternehmen, false, .geistigesEigentumDritter, none, false, some true, false⟩
     regimeZuordnungOpenDataVsDga .funktionsgebundenFuerAlle brueckenBasisOpenData dgaOffen =
       .nurOpenDataRL ∧
     regimeZuordnungOpenDataVsDga .funktionsgebundenFuerAlle odDrittIp dgaDrittIp =
       .nurDgaKapitelII ∧
+    -- Art. 3 Abs. 1 Buchst. d DGA: trotz veraltetem `some true` konsistent `.nurDgaKapitelII`!
+    regimeZuordnungOpenDataVsDga .funktionsgebundenFuerAlle odDatenschutzSperre dgaPersonenVeraltetTrue =
+      .nurDgaKapitelII ∧
+    regimeZuordnungOpenDataVsDga .funktionsgebundenFuerAlle odDatenschutzSperre dgaPersonenFalse =
+      .nurDgaKapitelII ∧
     regimeZuordnungOpenDataVsDga .funktionsgebundenFuerAlle odOeffUnt dgaOeffUnt =
       .nurOpenDataRL ∧
     DGA.dgaBegruendetWeiterverwendungspflicht = false := by
   decide
+
+/-- Struktursatz zur DGA-Synchronisation (Art. 3 Abs. 1 Buchst. d DGA): Das Ergebnis von
+    `regimeZuordnungOpenDataVsDga` ist vollständig invariant gegenüber einem etwaig veralteten
+    Eingabewert in `dgaFall.inAnwendungsbereichOpenDataRL`, weil stets der frisch berechnete
+    Status aus `imAnwendungsbereichArt1` übergeben wird. -/
+theorem bruecke1_dga_status_invarianz (lesart : LesartRundfunkSendeauftrag)
+    (odFall : AnwendungsbereichFall) (dgaFall : DGA.KapitelIIAnwendungsfall)
+    (v1 v2 : Option Bool) :
+    regimeZuordnungOpenDataVsDga lesart odFall { dgaFall with inAnwendungsbereichOpenDataRL := v1 } =
+    regimeZuordnungOpenDataVsDga lesart odFall { dgaFall with inAnwendungsbereichOpenDataRL := v2 } := by
+  rfl
 
 /-- Brücke 1 (Exklusivitätskontrast Art. 12 Open-Data-RL ↔ Art. 4 DGA):
     * 24-monatiges ausschließliches Recht im öffentlichen Interesse (mit 3-Jahres-Überprüfung und
@@ -388,11 +536,11 @@ theorem bruecke1_dga_komplementaritaet :
       (`.nein`)! -/
 theorem bruecke1_dga_exklusivitaet_kontrast :
     let od24Monate : AusschliesslichkeitsFallArt12 :=
-      ⟨20250115, 20240601, 20260601, false, .oeffentlichesInteresseAbs2, some true, 3, 2, true, 0, false, false⟩
+      ⟨20250115, 20240601, 20260601, false, .oeffentlichesInteresseAbs2, some true, 3, 2, true, 0, false, false, false⟩
     let dga24Monate : DGA.AusschliesslichkeitsFall :=
       ⟨20250115, 20240601, 20260601, true, some true, some true, 24, true, some true⟩
     let odAlt2012 : AusschliesslichkeitsFallArt12 :=
-      ⟨20250101, 20120101, 20350101, false, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false⟩
+      ⟨20250101, 20120101, 20350101, false, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false, false⟩
     let dgaAlt2012 : DGA.AusschliesslichkeitsFall :=
       ⟨20250101, 20120101, 20350101, true, some false, some false, 240, true, some false⟩
     -- 24-Monats-Vereinbarung im öffentlichen Interesse: Open Data ja, DGA nein!
@@ -410,58 +558,104 @@ theorem bruecke1_dga_exklusivitaet_kontrast :
 
 /-- Brücke 2 (Data Act Kapitel V B2G ↔ Open-Data-Weiterverwendung):
     * Beidseitiger Geltungsbeginn `20250911` / `20250912` (`DataAct.geltungAllgemein`).
+    * Art. 15 Abs. 1 Buchst. a & Art. 17 Abs. 2 Buchst. e Data Act: Bei einem öffentlichen Notstand
+      sind nicht-personenbezogene Daten auch von Kleinunternehmen zugänglich (`.ja`); personenbezogene
+      Daten im Notstand erfordern zwingend die kumulativen Garantien des Art. 17 Abs. 2 Buchst. e
+      (ohne Angaben `.offen`, bei ausreichenden nicht-personenbezogenen Daten oder fehlender
+      Pseudonymisierung/TOMs `.nein`, nur bei vollständiger Erfüllung `.ja`).
     * Art. 15 Abs. 2 Data Act: Kleinst- und Kleinunternehmen sind bei sonstigen öffentlichen
-      Aufgaben (Abs. 1 Buchst. b) befreit (`.nein`), nicht aber bei einem öffentlichen Notstand
-      (Abs. 1 Buchst. a → `.ja`).
+      Aufgaben (Abs. 1 Buchst. b) befreit (`.nein`).
     * Art. 17 Abs. 3 Data Act: Erlangte B2G-Daten dürfen ab Geltungsbeginn ausnahmslos **nicht**
-      zur Open-Data- oder DGA-Weiterverwendung bereitgestellt werden (`.nein`), wohl aber an
-      gemeinnützige Forschungseinrichtungen ohne erheblichen gewerblichen Einfluss bis höchstens
-      `6` Monate nach Behördenlöschung (`6` ok, `7` unzulässig — Art. 21 Abs. 2, 4 Data Act). -/
+      zur Open-Data- oder DGA-Weiterverwendung bereitgestellt werden (`.nein`).
+    * Art. 21 Abs. 1, 2 und 4 Data Act: Erfordert gemeinnütziges Handeln ODER anerkannte Aufgabe
+      im öffentlichen Interesse (`some false` / `some false` → `.nein`); erheblicher gewerblicher
+      Einfluss sperrt NUR bei möglicher Bevorzugung beim Zugang zu Forschungsergebnissen (`some true`
+      + `some false` → `.ja`, `some true` + `some true` → `.nein`); Aufbewahrungsgrenze `6` vs. `7`
+      Monate nach Behördenlöschung. -/
 theorem bruecke2_dataAct_b2g_weiterverwendungssperre :
+    let pbArt17Ok : NotstandPersonenbezugArt17Abs2e := ⟨some true, some true⟩
+    let pbArt17NichtAusreichendFalsch : NotstandPersonenbezugArt17Abs2e := ⟨some false, some true⟩
+    let pbArt17KeineToms : NotstandPersonenbezugArt17Abs2e := ⟨some true, some false⟩
+    let forschungGemeinnuetzigOhneEinfluss : EmpfaengerProfilArt21 :=
+      ⟨some true, some false, some false, some false, 6⟩
+    let forschungOeffInteresseEinflussOhneBevorzugung : EmpfaengerProfilArt21 :=
+      ⟨some false, some true, some true, some false, 6⟩
+    let forschungEinflussMitBevorzugung : EmpfaengerProfilArt21 :=
+      ⟨some true, some false, some true, some true, 1⟩
+    let forschungWederGemeinnuetzigNochOeffInteresse : EmpfaengerProfilArt21 :=
+      ⟨some false, some false, some false, some false, 1⟩
     -- Stichtagsgrenze 20250911 / 20250912
-    b2gDatenverlangenZulaessigArt15 20250911 .oeffentlicherNotstandAbs1a .gross false (some true) = .nein ∧
-    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .klein false (some true) = .ja ∧
-    -- Art. 15 Abs. 2 KMU-Schutz bei Buchst. b (klein nein, mittel ja)
-    b2gDatenverlangenZulaessigArt15 20250912 .sonstigeOeffentlicheAufgabeAbs1b .klein false (some true) = .nein ∧
-    b2gDatenverlangenZulaessigArt15 20250912 .sonstigeOeffentlicheAufgabeAbs1b .mittel false (some true) = .ja ∧
+    b2gDatenverlangenZulaessigArt15 20250911 .oeffentlicherNotstandAbs1a .gross false (some true) none = .nein ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .klein false (some true) none = .ja ∧
+    -- Notstand mit personenbezogenen Daten: zwingende Prüfung nach Art. 17 Abs. 2 Buchst. e!
+    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .gross true (some true) none = .offen ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .gross true (some true) (some pbArt17NichtAusreichendFalsch) = .nein ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .gross true (some true) (some pbArt17KeineToms) = .nein ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .oeffentlicherNotstandAbs1a .gross true (some true) (some pbArt17Ok) = .ja ∧
+    -- Art. 15 Abs. 2 KMU-Schutz bei Buchst. b (klein nein, mittel ja, personenbezogen nein)
+    b2gDatenverlangenZulaessigArt15 20250912 .sonstigeOeffentlicheAufgabeAbs1b .klein false (some true) none = .nein ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .sonstigeOeffentlicheAufgabeAbs1b .mittel false (some true) none = .ja ∧
+    b2gDatenverlangenZulaessigArt15 20250912 .sonstigeOeffentlicheAufgabeAbs1b .gross true (some true) (some pbArt17Ok) = .nein ∧
     -- Art. 17 Abs. 3 strikte Sperre für Open Data & DGA
     b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 .weiterverwendungOpenDataOderDga (some true) = .nein ∧
     -- Art. 17 Abs. 4 Behördenaustausch zulässig
     b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 .behoerdenAustauschOderInspektionArt17Abs4 (some true) = .ja ∧
-    -- Art. 21 Abs. 2 & 4 Forschung: ohne gewerbl. Einfluss 6 Monate ok, 7 Monate oder gewerbl. Einfluss nein
-    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 false 6) (some true) = .ja ∧
-    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 false 7) (some true) = .nein ∧
-    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 true 1) (some true) = .nein := by
+    -- Art. 21 Abs. 2 & 4 Forschung/Statistik: gemeinnützig/öff. Interesse, qualifizierter gewerbl. Einfluss, 6 vs. 7 Monate
+    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 forschungGemeinnuetzigOhneEinfluss) (some true) = .ja ∧
+    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 { forschungGemeinnuetzigOhneEinfluss with monateNachBehoerdenLoeschung := 7 }) (some true) = .nein ∧
+    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 forschungWederGemeinnuetzigNochOeffInteresse) (some true) = .nein ∧
+    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 forschungOeffInteresseEinflussOhneBevorzugung) (some true) = .ja ∧
+    b2gDatenWeiterverwendungZulaessigArt17Abs3 20250912 (.forschungOderStatistikArt21 forschungEinflussMitBevorzugung) (some true) = .nein := by
   decide
 
-/-- Brücke 3 (Umweltinformations-RL 2003/4/EG ↔ Open-Data-RL Art. 4 & HVD-DVO Anhang Nr. 2.1):
+/-- Brücke 3 (Umweltinformations-RL 2003/4/EG ↔ Open-Data-RL Art. 4 & HVD-DVO Art. 1 Abs. 1,
+    Anhang Nr. 2.1):
     * Fristverlängerungs-Divergenz: Ein umfangreicher, aber nicht komplexer Antrag erlaubt unter
       Umweltinfo-RL Art. 3 Abs. 2 Buchst. b KEINE Verlängerung (`false`), unter Open-Data-RL
       Art. 4 Abs. 2 Satz 2 jedoch schon (`.ja`)!
-    * HVD-Umweltbrücke: Eine maschinenlesbare Umweltinformation (z. B. Luft- oder Emissionsdaten nach
-      Art. 2 Nr. 1 Buchst. a/b RL 2003/4/EG) ist ab dem `9. 6. 2024` (`20240609`, nicht am
-      `20240608`) als HVD der Kategorie „Erdbeobachtung und Umwelt“ bereitzustellen; bei
-      ungeklärtem Art.-4-Zugangsstatus bleibt die Pflicht ehrlich `.offen`. -/
+    * HVD-Umweltbrücke (gebunden an `imAnwendungsbereichArt1` & öffentliche Stelle nach Art. 1 Abs. 1
+      DVO 2023/138): Eine maschinenlesbare Umweltinformation einer öffentlichen Stelle im
+      Anwendungsbereich der RL (EU) 2019/1024 ist ab `20240609` (nicht `20240608`) als HVD
+      bereitzustellen; bei gesetzlichem Zugangsausschluss oder bei einem öffentlichen Unternehmen
+      (außerhalb der DVO!) liefert die Brücke zwingend `.nein`, bei offenem Open-Data- oder
+      Art.-4-Status ehrlich `.offen`. -/
 theorem bruecke3_umweltinfo_fristen_und_hvd :
+    let odHvdGueltig : AnwendungsbereichFall :=
+      { brueckenBasisOpenData with stichtag := 20240609 }
+    let odHvdVorGeltung : AnwendungsbereichFall :=
+      { brueckenBasisOpenData with stichtag := 20240608 }
+    let odHvdZugangsgesperrt : AnwendungsbereichFall :=
+      { odHvdGueltig with zugangAusgeschlossenOderEingeschraenkt := some true }
+    let odHvdOeffUnt : AnwendungsbereichFall :=
+      { odHvdGueltig with
+        inhaber := .oeffentlichesUnternehmen (some .sektorenRL2014_25)
+        imRahmenDienstleistungAllgemeinesInteresse := some true
+        unmittelbarWettbewerbArt34 := some false }
     -- Konjunktion (Umweltinfo) vs. Disjunktion (Open Data)
     vergleicheFristverlaengerungUmweltVsOpenData true false = ⟨false, .ja⟩ ∧
     vergleicheFristverlaengerungUmweltVsOpenData false true = ⟨false, .ja⟩ ∧
     vergleicheFristverlaengerungUmweltVsOpenData true true = ⟨true, .ja⟩ ∧
     vergleicheFristverlaengerungUmweltVsOpenData false false = ⟨false, .nein⟩ ∧
-    -- HVD-Umweltbrücke an der Geltungsgrenze `20240608` / `20240609`
-    umweltinfoAlsHvdBereitzustellen 20240608 .faktoren .elektronisch none true (some true) = .nein ∧
-    umweltinfoAlsHvdBereitzustellen 20240609 .faktoren .elektronisch none true (some true) = .ja ∧
-    umweltinfoAlsHvdBereitzustellen 20240609 .faktoren .elektronisch none false (some true) = .nein ∧
-    umweltinfoAlsHvdBereitzustellen 20240609 .faktoren .elektronisch none true (some false) = .nein ∧
-    umweltinfoAlsHvdBereitzustellen 20240609 .faktoren .elektronisch none true none = .offen := by
+    -- HVD-Umweltbrücke an der Geltungsgrenze `20240608` / `20240609` und bei Open-Data-Ausschlüssen
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdVorGeltung .faktoren .elektronisch none true (some true) = .nein ∧
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdGueltig .faktoren .elektronisch none true (some true) = .ja ∧
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdGueltig .faktoren .elektronisch none false (some true) = .nein ∧
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdGueltig .faktoren .elektronisch none true (some false) = .nein ∧
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdGueltig .faktoren .elektronisch none true none = .offen ∧
+    -- Gegenbeispiele (Art. 1 Abs. 1 DVO): gesetzlicher Zugangsausschluss oder öffentliches Unternehmen → .nein!
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdZugangsgesperrt .faktoren .elektronisch none true (some true) = .nein ∧
+    umweltinfoAlsHvdBereitzustellen .funktionsgebundenFuerAlle odHvdOeffUnt .faktoren .elektronisch none true (some true) = .nein := by
   decide
 
 /-- Brücke 4 (DSGVO-Vorrang nach Art. 1 Abs. 2 Buchst. h & Abs. 4 sowie Geschäftsgeheimnisschutz
     nach Art. 1 Abs. 2 Buchst. d Ziff. iii ↔ RL (EU) 2016/943):
     * Personenbezogene Daten unter anwendbarer DSGVO ohne eigenständige DSGVO-Rechtsgrundlage
       (vgl. EuGH Große Kammer Rs. C-439/19 *Latvijas Republikas Saeima*) sind von der
-      Open-Data-Weiterverwendung gesperrt (`.nein`); wirksam anonymisierte Daten (DSGVO nicht
-      anwendbar) sind frei (`.ja`).
+      Open-Data-Weiterverwendung gesperrt (`.nein`).
+    * Nationale/sektorale datenschutzrechtliche Zugangssperren (`zugangDatenschutzrechtlichFrei =
+      some false`) sperren die Weiterverwendung auch dann (`.nein`), wenn die DSGVO selbst nicht
+      anwendbar ist (Art. 1 Abs. 2 Buchst. h & Abs. 4); erst bei freiem Zugang (`some true`) und
+      unanwendbarer DSGVO (z. B. wirksam anonymisierte Daten) ergibt sich `.ja`.
     * Ein voll erfülltes Geschäftsgeheimnis nach Art. 2 Nr. 1 RL (EU) 2016/943 mit nationalem
       Zugangsausschluss sperrt die Open-Data-RL (`.nein`); fehlt bereits eines der drei
       Geschäftsgeheimnis-Merkmale (z. B. fehlende Geheimhaltungsmaßnahmen), greift die Sperre nicht
@@ -477,15 +671,20 @@ theorem bruecke4_dsgvo_und_geschaeftsgeheimnisse :
       ⟨some true, some true, some true, some true, some false⟩
     let keinGeheimnis : Geschaeftsgeheimnisse.GeschaeftsgeheimnisKriterien :=
       ⟨some true, some true, some false, some true, some false⟩
-    -- DSGVO-Vorrang (EuGH C-439/19): ohne DSGVO-Rechtsgrundlage nein, anonymisiert ja, offen bei none
+    -- DSGVO-Vorrang (EuGH C-439/19): ohne DSGVO-Rechtsgrundlage nein, offen bei none
     openDataDatenschutzrechtlichZulaessig 20250115 dsgvoPersonenbezogen euNiederlassung
       (some true) (some false) = .nein ∧
     openDataDatenschutzrechtlichZulaessig 20250115 dsgvoPersonenbezogen euNiederlassung
       (some true) (some true) = .ja ∧
     openDataDatenschutzrechtlichZulaessig 20250115 dsgvoPersonenbezogen euNiederlassung
       (some true) none = .offen ∧
+    -- Unanwendbare DSGVO: eigenständige nationale Zugangssperre liefert dennoch `.nein`, freier Zugang `.ja`, ungeklärt `.offen`!
     openDataDatenschutzrechtlichZulaessig 20250115 dsgvoAnonymisiert euNiederlassung
-      (some false) (some false) = .ja ∧
+      (some false) (some false) = .nein ∧
+    openDataDatenschutzrechtlichZulaessig 20250115 dsgvoAnonymisiert euNiederlassung
+      (some true) (some false) = .ja ∧
+    openDataDatenschutzrechtlichZulaessig 20250115 dsgvoAnonymisiert euNiederlassung
+      none (some false) = .offen ∧
     -- Geschäftsgeheimnisschutz (Art. 1 Abs. 2 Buchst. d Ziff. iii ↔ Art. 2 Nr. 1 RL 2016/943)
     openDataFreiVonGeschaeftsgeheimnisSperre echtesGeheimnis (some true) = .nein ∧
     openDataFreiVonGeschaeftsgeheimnisSperre echtesGeheimnis (some false) = .ja ∧
