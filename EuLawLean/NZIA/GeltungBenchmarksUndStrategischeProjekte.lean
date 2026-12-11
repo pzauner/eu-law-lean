@@ -38,10 +38,13 @@ Modellierte Kernbestimmungen (Art. 1–18, 46, 49):
      auf bereits gerügte Lücken), Zeitplan binnen `2 Monaten` (`Art. 9 Abs. 11`), UVP-Stellungnahme
      `45 Tage` (`Art. 10 Abs. 1`), Öffentlichkeitsbeteiligung `30–85 Tage` (Ausnahme `≤ 90 Tage`,
      `Art. 10 Abs. 5`), begründete UVP-Schlussfolgerung `90 Tage` + max. `20 Tage` (`Art. 10 Abs. 3–4`).
-   * **Kumulierbare Fristverlängerungen (`Art. 9 Abs. 6 & 7`)**: `Art. 9 Abs. 6` (`+3 Monate` in
-     Ausnahmefällen) verweist ausdrücklich auch auf `Absatz 7` (`+6 Monate` bei außergewöhnlichen
-     Gesundheits- und Sicherheitsrisiken) sowie auf `Art. 16 Abs. 1–2` → kumulativ bis zu `+9 Monate`
-     (`21/27` Monate regulär, `18/21/27` Monate strategisch)!
+   * **Fristverlängerungen (`Art. 9 Abs. 6 & 7`) und Begründungspflicht (`Art. 9 Abs. 8`)**:
+     `Art. 9 Abs. 6` (`+3 Monate` in Ausnahmefällen) verweist ausdrücklich auch auf `Absatz 7`
+     (`+6 Monate` bei außergewöhnlichen Gesundheits- und Sicherheitsrisiken) sowie auf `Art. 16
+     Abs. 1–2` (Höchstgrenzen `21/27` Monate regulär, `18/21/27` Monate strategisch). Für die
+     schriftliche Unterrichtung nach `Art. 9 Abs. 8` werden beide Auslegungslesarten explizit
+     nebeneinander modelliert (`LesartArt9Abs8Begruendung`: Ordnungsvorschrift vs.
+     Wirksamkeitsvoraussetzung, ohne stillen optimistischen Default).
    * **Asymmetrie der UVP-Fristhemmungen (`Art. 9 Abs. 4, 5, 9` vs. `Art. 16 Abs. 3`)**: Zwei
      Lesarten explizit nebeneinander modelliert (`LesartUvpStillstandStrategisch`).
    * **Keine Genehmigungsfiktion**: Die verabschiedete NZIA enthält weder in `Art. 9`, `Art. 10`
@@ -51,13 +54,16 @@ Modellierte Kernbestimmungen (Art. 1–18, 46, 49):
 4. **Strategische Projekte für Netto-Null-Technologien und Beschleunigungstäler (Art. 13–15, 17–18):**
    * Auswahlkriterien (`Art. 13 Abs. 1 Buchst. a–c`, einschließlich `> 50 %`-Drittlandsabhängigkeit
      in Buchst. a Ziff. i), CO2-Speicher-, Abscheidungs- und Transportprojekte (`Art. 13 Abs. 3`),
-     vereinfachte Anerkennung ohne förmlichen Art.-14-Abs.-2-Antrag (`Art. 13 Abs. 4–5`),
-     mitgliedstaatliches Energiemix-Veto (`Art. 13 Abs. 6` i. V. m. `Art. 4 Abs. 2`),
-     Anerkennungsverfahren (`Art. 14 Abs. 3–6`: `1 Monat`, Nachfrist max. `30 Tage`,
-     Kommissionsprüfung binnen `20 Arbeitstagen` unbeschadet der MS-Entscheidung).
-   * Vorrangiger Status und bedingtes übergeordnetes öffentliches Interesse (`Art. 15 Abs. 2–4`,
-     `Art. 18 Abs. 4` für Täler) unter dem strengen Vorbehalt der Erfüllung aller Bedingungen der
-     Wasserrahmen-, Vogelschutz-, FFH- und Naturwiederherstellungs-Rechtsakte.
+     vereinfachte Anerkennung ohne förmlichen Art.-14-Abs.-2-Antrag getrennt nach `Art. 13 Abs. 4`
+     (Kohäsionspolitik/JTF ohne gesondertes Art.-1-Erfordernis) und `Art. 13 Abs. 5` (Unionsfonds
+     unter dem Erfordernis eines Beitrags zu den Zielen des Art. 1 Abs. 1), mitgliedstaatliches
+     Energiemix-Veto (`Art. 13 Abs. 6` i. V. m. `Art. 4 Abs. 2`), Anerkennungsverfahren (`Art. 14
+     Abs. 3–6`: `1 Monat`, Nachfrist max. `30 Tage`, Kommissionsprüfung binnen `20 Arbeitstagen`
+     unbeschadet der MS-Entscheidung).
+   * Vorrangiger Status und **zulässige Einstufung** als Vorhaben von übergeordnetem öffentlichem
+     Interesse (`Art. 15 Abs. 3`, `Art. 18 Abs. 4`: „**können** … angesehen werden“) unter dem
+     strengen Vorbehalt der Erfüllung aller Bedingungen der Wasserrahmen-, Vogelschutz-, FFH- und
+     Naturwiederherstellungs-Rechtsakte.
 
 Nicht modelliert:
 * Nationales Bau-, Immissionsschutz-, Berg- und Raumordnungsrecht sowie mitgliedstaatliche kürzere
@@ -66,6 +72,8 @@ Nicht modelliert:
 * Die fachliche Detailbewertung „erheblicher“ Kapazitäten und „neuartiger“ Anlagen nach dem
   Durchführungsbeschluss (EU) 2025/1100 (`Art. 13 Abs. 2`), die im Modell über explizite
   `Option Bool`-Eingaben offengehalten wird.
+* Die zeitlichen Ausübungsvoraussetzungen der Fristverlängerungen nach `Art. 9 Abs. 7` („innerhalb
+  von sechs Monaten nach Beginn des Genehmigungsverfahrens“) und `Art. 9 Abs. 6` („vor ihrem Ablauf“).
 -/
 
 namespace EuLawLean.NZIA
@@ -129,6 +137,12 @@ def ergebnisInfoLe : Ergebnis → Ergebnis → Prop
   | .nein, .nein => True
   | _, _ => False
 
+/-- Informationsordnung auf `Option α`: `none` enthält weniger Information als `some x`. -/
+def optionInfoLe {α : Type} : Option α → Option α → Prop
+  | none, _ => True
+  | some x, some y => x = y
+  | some _, none => False
+
 /-- Informationsordnung auf `Option Bool`: `none` enthält weniger Information als `some b`. -/
 def optionBoolInfoLe : Option Bool → Option Bool → Prop
   | none, _ => True
@@ -140,6 +154,9 @@ theorem ergebnisInfoLe_refl (e : Ergebnis) : ergebnisInfoLe e e := by
 
 theorem ergebnisInfoLe_offen (e : Ergebnis) : ergebnisInfoLe .offen e := by
   trivial
+
+theorem optionInfoLe_refl {α : Type} (o : Option α) : optionInfoLe o o := by
+  cases o <;> simp [optionInfoLe]
 
 theorem optionBoolInfoLe_refl (o : Option Bool) : optionBoolInfoLe o o := by
   cases o <;> simp [optionBoolInfoLe]
@@ -207,7 +224,7 @@ def zitat_art1_1 : Zitat := zitat "02024R1735-20250817" "Art. 1 Abs. 1"
   verbessern, indem ein Rahmen geschaffen wird mit dem Ziel, den Zugang der Union zu einer \
   sicheren und nachhaltigen Versorgung mit Netto-Null-Technologien sicherzustellen"
 
-def zitat_art2_1_3 : Zitat := zitat "02024R1735-20250817" "Art. 2 Abs. 1–3"
+def zitat_art2_1 : Zitat := zitat "02024R1735-20250817" "Art. 2 Abs. 1"
   "Diese Verordnung gilt für Netto-Null-Technologien, mit Ausnahme der Artikel 33 und 34 dieser \
   Verordnung, die für innovative Netto-Null-Technologien und andere innovative Technologien \
   gelten. Kritische Rohstoffe, die in den Anwendungsbereich der Verordnung (EU) 2024/1252 fallen, \
@@ -250,7 +267,7 @@ def zitat_art6_1 : Zitat := zitat "02024R1735-20250817" "Art. 6 Abs. 1"
   "Die Mitgliedstaaten nehmen bis zum 30. Dezember 2024 die Einrichtung oder Benennung einer oder \
   mehrerer Behörden als zentrale Kontaktstellen auf der einschlägigen Verwaltungsebene vor."
 
-def zitat_art9_1_2 : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 1–2"
+def zitat_art9_1_a : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 1 Buchst. a"
   "zwölf Monate für den Bau oder die Ausweitung von Projekten zur Fertigung von \
   Netto-Null-Technologien mit einer jährlichen Fertigungskapazität von weniger als 1 GW;"
 
@@ -278,6 +295,11 @@ def zitat_art9_7 : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 7"
   2 genannten Fristen innerhalb von sechs Monaten nach Beginn des Genehmigungsverfahrens um sechs \
   Monate verlängern."
 
+def zitat_art9_8 : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 8"
+  "Bei Anwendung der Absätze 6 und 7 unterrichtet die zentrale Kontaktstelle den Projektträger \
+  schriftlich über die Gründe für die Verlängerung und das Datum, an dem die umfassende \
+  Entscheidung zu erwarten ist."
+
 def zitat_art9_9_de_richtlinie : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 9"
   "Die in Artikel 6 Absatz 1 dieser Richtlinie genannte zentrale Kontaktstelle teilt dem \
   Projektträger das Datum mit, zu dem der Bericht über die Umweltverträglichkeitsprüfung gemäß \
@@ -293,7 +315,7 @@ def zitat_art9_12 : Zitat := zitat "02024R1735-20250817" "Art. 9 Abs. 12"
   Rechtsbehelfsverfahren vor Verwaltungsbehörden und die für ein Verfahren vor einem Gericht \
   vorgesehenen Rechtsbehelfe."
 
-def zitat_art10_3_4 : Zitat := zitat "02024R1735-20250817" "Art. 10 Abs. 3"
+def zitat_art10_3 : Zitat := zitat "02024R1735-20250817" "Art. 10 Abs. 3"
   "Die Mitgliedstaaten stellen sicher, dass die zuständigen Behörden innerhalb von 90 Tagen nach \
   Eingang aller gemäß den Artikeln 5, 6 und 7 der Richtlinie 2011/92/EU über die \
   Umweltverträglichkeitsprüfung erforderlichen Informationen"
@@ -329,7 +351,7 @@ def zitat_art14_3_de_absaetze : Zitat := zitat "02024R1735-20250817" "Art. 14 Ab
   "Die sich aus diesem Verfahren ergebende Entscheidung ist zu begründen und dem Projektträger und \
   der in den Absätzen 38 und 39 genannten Plattform mitzuteilen."
 
-def zitat_art14_4_5 : Zitat := zitat "02024R1735-20250817" "Art. 14 Abs. 4–5"
+def zitat_art14_4 : Zitat := zitat "02024R1735-20250817" "Art. 14 Abs. 4"
   "Ergeht innerhalb des in Absatz 3 genannten Zeitrahmens keine Entscheidung, kann der \
   Projektträger den Mitgliedstaat benachrichtigen und ihn unverzüglich auffordern, dem \
   Projektträger eine aktualisierte Frist von höchstens 30 Tagen nach Ablauf der ursprünglichen \
@@ -346,7 +368,7 @@ def zitat_art15_3 : Zitat := zitat "02024R1735-20250817" "Art. 15 Abs. 3"
   Interesse und als der öffentlichen Gesundheit und Sicherheit dienend angesehen werden, sofern \
   alle in diesen Rechtsakten festgelegten Bedingungen erfüllt sind."
 
-def zitat_art16_1 : Zitat := zitat "02024R1735-20250817" "Art. 16 Abs. 1"
+def zitat_art16_1_a : Zitat := zitat "02024R1735-20250817" "Art. 16 Abs. 1 Buchst. a"
   "neun Monate für den Bau oder die Ausweitung von strategischen Projekten für \
   Netto-Null-Technologien mit einer jährlichen Fertigungskapazität von weniger als 1 GW;"
 
@@ -369,7 +391,7 @@ def zitat_art46_7_de_anhang_x : Zitat := zitat "02024R1735-20250817" "Art. 46 Ab
   "Dieser delegierte Rechtsakt — sowie jeder künftige delegierte Rechtsakt zur Änderung des \
   Anhangs X — stützt sich auf eine umfassende Bewertung"
 
-def zitat_art49_1_2 : Zitat := zitat "02024R1735-20250817" "Art. 49 Abs. 1–2"
+def zitat_art49_2 : Zitat := zitat "02024R1735-20250817" "Art. 49 Abs. 2"
   "Sie gilt ab dem 29. Juni 2024."
 
 /-! ## Art. 4: Katalog der 19 Netto-Null-Technologien -/
@@ -725,6 +747,21 @@ inductive LesartUvpStillstandStrategisch where
   | systematischAuchArt9Abs5Und9
 deriving DecidableEq, Repr
 
+/-- **Auslegungslesart zur schriftlichen Unterrichtungspflicht nach `Art. 9 Abs. 8`:**
+    Nach `Art. 9 Abs. 8` unterrichtet die zentrale Kontaktstelle den Projektträger bei Anwendung
+    der Absätze 6 und 7 schriftlich über die Gründe für die Verlängerung und das erwartete Datum.
+    Ob diese Unterrichtung bloße Ordnungsvorschrift oder Wirksamkeitsvoraussetzung der
+    Fristverlängerung ist, steht nicht ausdrücklich im Wortlaut. -/
+inductive LesartArt9Abs8Begruendung where
+  /-- Ordnungsvorschrift / reine Unterrichtungspflicht: Eine fehlende oder offene schriftliche
+      Unterrichtung lässt die Wirksamkeit einer nach Abs. 6 oder Abs. 7 erteilten Verlängerung
+      unberührt. -/
+  | ordnungsvorschrift
+  /-- Wirksamkeitsvoraussetzung: Eine Verlängerung nach Abs. 6 oder Abs. 7 wirkt nur bei
+      schriftlicher Unterrichtung des Projektträgers nach Art. 9 Abs. 8 (bei `none` → `.offen`). -/
+  | wirksamkeitsvoraussetzung
+deriving DecidableEq, Repr
+
 /-- Sachverhalt zur Fristberechnung im Genehmigungsverfahren (**Art. 9**, **Art. 10**, **Art. 16**). -/
 structure GenehmigungsFristLage where
   projektArt : GenehmigungsProjektArt
@@ -735,24 +772,31 @@ structure GenehmigungsFristLage where
   uvpSchrittIMonate : Nat := 0
   /-- Nicht anrechenbare Monate wegen Nachlieferung/Verspätung nach `Art. 9 Abs. 5 & 9`. -/
   uvpNachlieferungArt9Abs5Und9Monate : Nat := 0
-  /-- Art. 9 Abs. 7: Hat der Mitgliedstaat binnen 6 Monaten ab Verfahrensbeginn wegen
-      außergewöhnlicher Gesundheits- und Sicherheitsrisiken um 6 Monate verlängert? -/
+  /-- Art. 9 Abs. 7: Hat der Mitgliedstaat wegen außergewöhnlicher Gesundheits- und
+      Sicherheitsrisiken um 6 Monate verlängert? (Zeitliche Ausübungsfrist „innerhalb von sechs
+      Monaten nach Beginn“ unter „Nicht modelliert“.) -/
   verlaengerungArt9Abs7Erteilt : Bool := false
-  /-- Art. 9 Abs. 6: Verlängerung im Ausnahmefall vor Fristablauf in Monaten (zulässig: `0..3`).
-      Beachte: `Art. 9 Abs. 6` nennt ausdrücklich `Absätze 1, 2 und 7` sowie `Art. 16 Abs. 1–2`
-      und erlaubt damit die Kumulation von `+6` und `+3` = `+9` Monaten! -/
+  /-- Art. 9 Abs. 6: Verlängerung im Ausnahmefall in Monaten (zulässig: `0..3`; „vor ihrem Ablauf“
+      unter „Nicht modelliert“). Eine das gesetzliche Maximum (`3 Monate`) überschreitende
+      Abs.-6-Verlängerung entfaltet keine Rechtswirkung (`0`), berührt aber eine eigenständig
+      tragende Abs.-7-Verlängerung nicht. -/
   verlaengerungArt9Abs6Monate : Nat := 0
-  /-- Liegt eine wirksame schriftliche Begründung nach `Art. 9 Abs. 8` vor (nur relevant bei
-      Verlängerung)? -/
-  schriftlicheBegruendungArt9Abs8 : Option Bool := some true
+  /-- Art. 9 Abs. 8: Liegt die schriftliche Unterrichtung über Gründe und erwartetes
+      Entscheidungsdatum vor? Bewusst **kein** optimistischer Default (`:= none`). -/
+  schriftlicheBegruendungArt9Abs8 : Option Bool := none
 deriving DecidableEq, Repr
 
+/-- Wirksamer Zusatz nach **Art. 9 Abs. 6**: zulässig nur bis höchstens `3 Monate` (`> 3` → `0`,
+    ohne eine daneben erteilte Abs.-7-Verlängerung zu entwerten). -/
+def zulaessigeVerlaengerungArt9Abs6Monate (monate : Nat) : Nat :=
+  if monate ≤ maxVerlaengerungAusnahmeArt9Abs6Monate then monate else 0
+
 /-- Höchstzulässige Netto-Verfahrensdauer in Monaten nach **Art. 9 Abs. 1–2, 6–7** und
-    **Art. 16 Abs. 1–2** (unter Begrenzung von Art. 9 Abs. 6 auf höchstens 3 Monate). -/
+    **Art. 16 Abs. 1–2**, jeweils auf Grundlage der wirksamen Verlängerungstatbestände. -/
 def hoechstDauerMitVerlaengerungMonate (l : GenehmigungsFristLage) : Nat :=
   let basis := grundGenehmigungsfristMonate l.projektArt
   let zusatzRisiko := if l.verlaengerungArt9Abs7Erteilt then verlaengerungRisikoArt9Abs7Monate else 0
-  let zusatzAusnahme := min l.verlaengerungArt9Abs6Monate maxVerlaengerungAusnahmeArt9Abs6Monate
+  let zusatzAusnahme := zulaessigeVerlaengerungArt9Abs6Monate l.verlaengerungArt9Abs6Monate
   basis + zusatzRisiko + zusatzAusnahme
 
 /-- Anrechenbare Verfahrensdauer in Monaten nach Abzug der einschlägigen UVP-Fristhemmungen. -/
@@ -765,24 +809,28 @@ def anrechenbareVerfahrensDauerMonate
       0
   l.verstricheneMonateGesamt - l.uvpSchrittIMonate - abzugAbs5Und9
 
-/-- Prüft, ob die gesetzliche Genehmigungsfrist nach **Art. 9 / Art. 16** eingehalten ist. -/
+/-- Prüft, ob die gesetzliche Genehmigungsfrist nach **Art. 9 / Art. 16** eingehalten ist, unter
+    expliziter Wahl beider Auslegungslesarten (`LesartUvpStillstandStrategisch` und
+    `LesartArt9Abs8Begruendung`). -/
 def genehmigungsfristEingehalten
-    (lesart : LesartUvpStillstandStrategisch) (l : GenehmigungsFristLage) : Ergebnis :=
-  let anrechenbar := anrechenbareVerfahrensDauerMonate lesart l
+    (lesartUvp : LesartUvpStillstandStrategisch)
+    (lesartBegruendung : LesartArt9Abs8Begruendung)
+    (l : GenehmigungsFristLage) : Ergebnis :=
+  let anrechenbar := anrechenbareVerfahrensDauerMonate lesartUvp l
   let basis := grundGenehmigungsfristMonate l.projektArt
   if anrechenbar ≤ basis then
     .ja
-  else if !l.verlaengerungArt9Abs7Erteilt && l.verlaengerungArt9Abs6Monate = 0 then
-    .nein
-  else if l.verlaengerungArt9Abs6Monate > maxVerlaengerungAusnahmeArt9Abs6Monate then
-    .nein
   else if anrechenbar ≤ hoechstDauerMitVerlaengerungMonate l then
-    optionBoolZuErgebnis l.schriftlicheBegruendungArt9Abs8
+    match lesartBegruendung with
+    | .ordnungsvorschrift => .ja
+    | .wirksamkeitsvoraussetzung => optionBoolZuErgebnis l.schriftlicheBegruendungArt9Abs8
   else
     .nein
 
 theorem genehmigungsfristEingehalten_monoton
-    (lesart : LesartUvpStillstandStrategisch) (l₁ l₂ : GenehmigungsFristLage)
+    (lesartUvp : LesartUvpStillstandStrategisch)
+    (lesartBegruendung : LesartArt9Abs8Begruendung)
+    (l₁ l₂ : GenehmigungsFristLage)
     (heq :
       l₁.projektArt = l₂.projektArt ∧
       l₁.verstricheneMonateGesamt = l₂.verstricheneMonateGesamt ∧
@@ -791,25 +839,23 @@ theorem genehmigungsfristEingehalten_monoton
       l₁.verlaengerungArt9Abs7Erteilt = l₂.verlaengerungArt9Abs7Erteilt ∧
       l₁.verlaengerungArt9Abs6Monate = l₂.verlaengerungArt9Abs6Monate)
     (hb : optionBoolInfoLe l₁.schriftlicheBegruendungArt9Abs8 l₂.schriftlicheBegruendungArt9Abs8) :
-    ergebnisInfoLe (genehmigungsfristEingehalten lesart l₁)
-      (genehmigungsfristEingehalten lesart l₂) := by
+    ergebnisInfoLe (genehmigungsfristEingehalten lesartUvp lesartBegruendung l₁)
+      (genehmigungsfristEingehalten lesartUvp lesartBegruendung l₂) := by
   rcases heq with ⟨hp, hv, hu1, hu2, h7, h6⟩
-  have ha : anrechenbareVerfahrensDauerMonate lesart l₁ = anrechenbareVerfahrensDauerMonate lesart l₂ := by
+  have ha : anrechenbareVerfahrensDauerMonate lesartUvp l₁ = anrechenbareVerfahrensDauerMonate lesartUvp l₂ := by
     unfold anrechenbareVerfahrensDauerMonate; rw [hp, hv, hu1, hu2]
   have hm : hoechstDauerMitVerlaengerungMonate l₁ = hoechstDauerMitVerlaengerungMonate l₂ := by
     unfold hoechstDauerMitVerlaengerungMonate; rw [hp, h7, h6]
   unfold genehmigungsfristEingehalten
-  rw [ha, hm, hp, h7, h6]
+  rw [ha, hm, hp]
   dsimp only
   split
   · exact ergebnisInfoLe_refl _
   · split
-    · exact ergebnisInfoLe_refl _
-    · split
+    · cases lesartBegruendung
       · exact ergebnisInfoLe_refl _
-      · split
-        · exact optionBoolZuErgebnis_monoton hb
-        · exact ergebnisInfoLe_refl _
+      · exact optionBoolZuErgebnis_monoton hb
+    · exact ergebnisInfoLe_refl _
 
 /-- **Art. 9 Abs. 12 & Art. 10 Abs. 3:** Die verabschiedete NZIA enthält **keine** stillschweigende
     Genehmigungsfiktion bei Fristüberschreitung — die materiellen Umwelt- und Unionspflichten
@@ -844,39 +890,65 @@ theorem genehmigungsfristen_beidseitige_grenzen :
     nziaHatGenehmigungsfiktionBeiFristablauf = false := by
   decide
 
-/-- **Beweis der Fristverlängerungs-Kumulation (`Art. 9 Abs. 6 & 7`) und der UVP-Stillstands-Asymmetrie
+/-- **Beweis der Fristverlängerungsgrenzen (`Art. 9 Abs. 6–8`), der Unabhängigkeit von Abs. 7
+    gegenüber einer unzulässigen Abs.-6-Verlängerung und der UVP-Stillstands-Asymmetrie
     (`Art. 9 Abs. 5 & 9` vs. `Art. 16 Abs. 3`):**
-    * Ein strategisches Projekt `< 1 GW` (Grundfrist `9 Monate`) kann durch Kumulation von
-      `Art. 9 Abs. 7` (`+6`) und `Art. 9 Abs. 6` (`+3`) rechtmäßig auf **`18 Monate`** verdoppelt
-      werden (`18 → .ja`, `19 → .nein`); ein Großprojekt `≥ 1 GW` bzw. CO2-Speicherprojekt
-      (`18 Monate`) steigt auf **`27 Monate`** (`27 → .ja`, `28 → .nein`).
-    * Bei einem strategischen Projekt (`< 1 GW`, `11 Monate` gesamt, davon `2 Monate` Nachlieferung
-      nach `Art. 9 Abs. 5/9`) trennen sich die beiden Lesarten: wörtlich `.nein`, systematisch `.ja`! -/
+    * Ein strategisches Projekt `< 1 GW` (Grundfrist `9 Monate`) erreicht mit `Art. 9 Abs. 7` (`+6`)
+      und `Art. 9 Abs. 6` (`+3`) höchstens `18 Monate` (`18 → .ja`, `19 → .nein`); ein Großprojekt
+      `≥ 1 GW` bzw. CO2-Speicherprojekt (`18 Monate`) höchstens `27 Monate` (`27 → .ja`, `28 → .nein`).
+    * **Beide Lesarten zu Art. 9 Abs. 8 (ohne stillen Default):** Ohne Angabe zur schriftlichen
+      Unterrichtung (`none`) ergibt sich unter `.ordnungsvorschrift` `.ja`, unter
+      `.wirksamkeitsvoraussetzung` ehrlich `.offen` (und erst mit `some true` `.ja`, mit `some false` `.nein`).
+    * **Unabhängigkeit von Abs. 7 (`NZ-5`):** Eine überhöhte Abs.-6-Verlängerung (`4 > 3 Monate`)
+      entwertet eine eigenständig tragende Abs.-7-Verlängerung (`9 + 6 = 15 Monate`) nicht:
+      bei `14 Monaten` bleibt die Frist gewahrt (`.ja`), bei `16 Monaten` ist sie überschritten (`.nein`).
+    * **UVP-Stillstand:** Bei einem strategischen Projekt (`< 1 GW`, `11 Monate` gesamt, davon
+      `2 Monate` Nachlieferung nach `Art. 9 Abs. 5/9`) trennen sich die beiden Lesarten:
+      wörtlich `.nein`, systematisch `.ja`! -/
 theorem verlaengerung_kumulation_und_uvp_asymmetrie :
-    let stratKleinMax : GenehmigungsFristLage :=
+    let stratKleinOffen : GenehmigungsFristLage :=
       { projektArt := .strategischFertigungMW 500
         verstricheneMonateGesamt := 18
         verlaengerungArt9Abs7Erteilt := true
         verlaengerungArt9Abs6Monate := 3 }
+    let stratKleinMax : GenehmigungsFristLage :=
+      { stratKleinOffen with schriftlicheBegruendungArt9Abs8 := some true }
+    let stratKleinOhneBegruendung : GenehmigungsFristLage :=
+      { stratKleinOffen with schriftlicheBegruendungArt9Abs8 := some false }
     let stratKleinUeber : GenehmigungsFristLage :=
       { stratKleinMax with verstricheneMonateGesamt := 19 }
+    let stratAbs7TragendMitUnzulaessigemAbs6 : GenehmigungsFristLage :=
+      { projektArt := .strategischFertigungMW 500
+        verstricheneMonateGesamt := 14
+        verlaengerungArt9Abs7Erteilt := true
+        verlaengerungArt9Abs6Monate := 4
+        schriftlicheBegruendungArt9Abs8 := some true }
+    let stratAbs7UeberMitUnzulaessigemAbs6 : GenehmigungsFristLage :=
+      { stratAbs7TragendMitUnzulaessigemAbs6 with verstricheneMonateGesamt := 16 }
     let speicherMax : GenehmigungsFristLage :=
       { projektArt := .strategischCo2Speicherstaette
         verstricheneMonateGesamt := 27
         verlaengerungArt9Abs7Erteilt := true
-        verlaengerungArt9Abs6Monate := 3 }
+        verlaengerungArt9Abs6Monate := 3
+        schriftlicheBegruendungArt9Abs8 := some true }
     let speicherUeber : GenehmigungsFristLage :=
       { speicherMax with verstricheneMonateGesamt := 28 }
     let stratUvpNachlieferung : GenehmigungsFristLage :=
       { projektArt := .strategischFertigungMW 500
         verstricheneMonateGesamt := 11
         uvpNachlieferungArt9Abs5Und9Monate := 2 }
-    genehmigungsfristEingehalten .woertlichNurArt16Abs3 stratKleinMax = .ja ∧
-    genehmigungsfristEingehalten .woertlichNurArt16Abs3 stratKleinUeber = .nein ∧
-    genehmigungsfristEingehalten .woertlichNurArt16Abs3 speicherMax = .ja ∧
-    genehmigungsfristEingehalten .woertlichNurArt16Abs3 speicherUeber = .nein ∧
-    genehmigungsfristEingehalten .woertlichNurArt16Abs3 stratUvpNachlieferung = .nein ∧
-    genehmigungsfristEingehalten .systematischAuchArt9Abs5Und9 stratUvpNachlieferung = .ja := by
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .ordnungsvorschrift stratKleinOffen = .ja ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung stratKleinOffen = .offen ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung stratKleinMax = .ja ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung stratKleinOhneBegruendung = .nein ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung stratKleinUeber = .nein ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung stratAbs7TragendMitUnzulaessigemAbs6 = .ja ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .ordnungsvorschrift stratAbs7TragendMitUnzulaessigemAbs6 = .ja ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .ordnungsvorschrift stratAbs7UeberMitUnzulaessigemAbs6 = .nein ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung speicherMax = .ja ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .wirksamkeitsvoraussetzung speicherUeber = .nein ∧
+    genehmigungsfristEingehalten .woertlichNurArt16Abs3 .ordnungsvorschrift stratUvpNachlieferung = .nein ∧
+    genehmigungsfristEingehalten .systematischAuchArt9Abs5Und9 .ordnungsvorschrift stratUvpNachlieferung = .ja := by
   decide
 
 theorem art10_uvp_fristen_grenzen :
@@ -919,9 +991,15 @@ structure StrategischesProjektFertigungLage where
   erfuelltArt13Abs1b : Option Bool := none
   /-- Art. 13 Abs. 1 Buchst. c (verbesserte ökologische Nachhaltigkeit / Kreislauffähigkeit) erfüllt? -/
   erfuelltArt13Abs1c : Option Bool := none
-  /-- Art. 13 Abs. 4–5: Privilegiertes Projekt (Kohäsion/JTF, EHS-Innovationsfonds, IPCEI,
-      Wasserstofftäler oder Wasserstoffbank mit Investitionsförderung in Fertigungskapazitäten)? -/
-  privilegiertNachArt13Abs4Oder5 : Bool := false
+  /-- Art. 13 Abs. 4: Privilegiertes Projekt in „weniger entwickelten Regionen und
+      Übergangsregionen“ oder JTF-Gebieten mit Förderfähigkeit nach Kohäsionspolitik nach
+      Abschluss des Auswahlverfahrens (verlangt nach dem Wortlaut des Abs. 4 *keinen* gesonderten
+      Nachweis eines Art.-1-Beitrags!). -/
+  privilegiertKohaesionJtfArt13Abs4 : Bool := false
+  /-- Art. 13 Abs. 5: Privilegiertes Projekt über EHS-Innovationsfonds, IPCEI, europäische
+      Wasserstofftäler oder Wasserstoffbank mit Investitionsförderung in Fertigungskapazitäten
+      (verlangt nach dem Wortlaut des Abs. 5 einen Beitrag zu den Zielen des Art. 1 Abs. 1!). -/
+  privilegiertUnionsfondsArt13Abs5 : Bool := false
   /-- Art. 13 Abs. 6: Verweigert der Mitgliedstaat die Anerkennung, weil die Technologie nicht
       Teil der allgemeinen Struktur seiner Energieversorgung ist (Energiemix-Veto)? -/
   mitgliedstaatEnergiemixVetoArt13Abs6 : Bool := false
@@ -937,11 +1015,15 @@ def art13Abs1a_i_erfuellt (l : StrategischesProjektFertigungLage) : Ergebnis :=
       .nein
 
 /-- Prüft die materielle Anerkennungsfähigkeit eines Fertigungsprojekts als strategisches Projekt
-    nach **Art. 13 Abs. 1, 4–6**. -/
+    nach **Art. 13 Abs. 1, 4–6**.
+    Beachte die textliche Trennung zwischen `Art. 13 Abs. 4` (Kohäsion/JTF ohne gesondertes
+    Art.-1-Erfordernis) und `Art. 13 Abs. 5` (Unionsfonds mit Art.-1-Abs.-1-Beitrag). -/
 def anerkennungsfaehigStrategischesProjektArt13 (l : StrategischesProjektFertigungLage) : Ergebnis :=
   if !l.inUnionAngesiedelt || l.mitgliedstaatEnergiemixVetoArt13Abs6 then
     .nein
-  else if l.privilegiertNachArt13Abs4Oder5 then
+  else if l.privilegiertKohaesionJtfArt13Abs4 then
+    .ja
+  else if l.privilegiertUnionsfondsArt13Abs5 then
     optionBoolZuErgebnis l.traegtZuArt1ZielenBei
   else
     let kritA := ergebnisOder (art13Abs1a_i_erfuellt l) (optionBoolZuErgebnis l.erfuelltArt13Abs1a_ii_oder_iii)
@@ -954,9 +1036,10 @@ theorem anerkennungsfaehigStrategischesProjektArt13_monoton
     (l₁ l₂ : StrategischesProjektFertigungLage)
     (heq :
       l₁.inUnionAngesiedelt = l₂.inUnionAngesiedelt ∧
-      l₁.euEinfuhrAbhaengigkeitProzent = l₂.euEinfuhrAbhaengigkeitProzent ∧
-      l₁.privilegiertNachArt13Abs4Oder5 = l₂.privilegiertNachArt13Abs4Oder5 ∧
+      l₁.privilegiertKohaesionJtfArt13Abs4 = l₂.privilegiertKohaesionJtfArt13Abs4 ∧
+      l₁.privilegiertUnionsfondsArt13Abs5 = l₂.privilegiertUnionsfondsArt13Abs5 ∧
       l₁.mitgliedstaatEnergiemixVetoArt13Abs6 = l₂.mitgliedstaatEnergiemixVetoArt13Abs6)
+    (hp : optionInfoLe l₁.euEinfuhrAbhaengigkeitProzent l₂.euEinfuhrAbhaengigkeitProzent)
     (h1 : optionBoolInfoLe l₁.traegtZuArt1ZielenBei l₂.traegtZuArt1ZielenBei)
     (h2 : optionBoolInfoLe l₁.schafftZusaetzlicheKapazitaet l₂.schafftZusaetzlicheKapazitaet)
     (h3 : optionBoolInfoLe l₁.erfuelltArt13Abs1a_ii_oder_iii l₂.erfuelltArt13Abs1a_ii_oder_iii)
@@ -964,31 +1047,40 @@ theorem anerkennungsfaehigStrategischesProjektArt13_monoton
     (h5 : optionBoolInfoLe l₁.erfuelltArt13Abs1c l₂.erfuelltArt13Abs1c) :
     ergebnisInfoLe (anerkennungsfaehigStrategischesProjektArt13 l₁)
       (anerkennungsfaehigStrategischesProjektArt13 l₂) := by
-  rcases heq with ⟨hu, hp, hpriv, hveto⟩
+  rcases heq with ⟨hu, hpriv4, hpriv5, hveto⟩
   unfold anerkennungsfaehigStrategischesProjektArt13 art13Abs1a_i_erfuellt
-  rw [hu, hp, hpriv, hveto]
+  rw [hu, hpriv4, hpriv5, hveto]
   split
   · exact ergebnisInfoLe_refl _
   · split
-    · exact optionBoolZuErgebnis_monoton h1
-    · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1)
-      apply ergebnisOder_monoton
-      · apply ergebnisOder_monoton _ (optionBoolZuErgebnis_monoton h3)
-        cases hopt : l₂.euEinfuhrAbhaengigkeitProzent with
-        | none => exact ergebnisInfoLe_refl _
-        | some p =>
-          dsimp
-          split
-          · exact optionBoolZuErgebnis_monoton h2
-          · exact ergebnisInfoLe_refl _
-      · exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton h4) (optionBoolZuErgebnis_monoton h5)
+    · exact ergebnisInfoLe_refl _
+    · split
+      · exact optionBoolZuErgebnis_monoton h1
+      · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton h1)
+        apply ergebnisOder_monoton
+        · apply ergebnisOder_monoton _ (optionBoolZuErgebnis_monoton h3)
+          cases hopt1 : l₁.euEinfuhrAbhaengigkeitProzent with
+          | none => exact ergebnisInfoLe_offen _
+          | some p₁ =>
+            cases hopt2 : l₂.euEinfuhrAbhaengigkeitProzent with
+            | none => rw [hopt1, hopt2] at hp; exact False.elim hp
+            | some p₂ =>
+              rw [hopt1, hopt2] at hp
+              subst hp
+              dsimp
+              split
+              · exact optionBoolZuErgebnis_monoton h2
+              · exact ergebnisInfoLe_refl _
+        · exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton h4) (optionBoolZuErgebnis_monoton h5)
 
-/-- **Art. 15 Abs. 3 & Art. 18 Abs. 4:** Bedingte Einstufung als Vorhaben mit **übergeordnetem
-    öffentlichem Interesse** für Zwecke von `RL 2000/60/EG` Art. 4 Abs. 7, `RL 2009/147/EG` Art. 9
-    Abs. 1 Buchst. a, `RL 92/43/EWG` Art. 6 Abs. 4 & Art. 16 Abs. 1 sowie der EU-Verordnung über
-    die Wiederherstellung der Natur.
-    Gilt **nur**, sofern *alle* in diesen Umweltrechtsakten festgelegten Bedingungen erfüllt sind! -/
-def uebergeordnetesOeffentlichesInteresseArt15Und18
+/-- **Art. 15 Abs. 3 & Art. 18 Abs. 4:** Zulässigkeit einer Einstufung als Vorhaben mit
+    **übergeordnetem öffentlichem Interesse** für Zwecke von `RL 2000/60/EG` Art. 4 Abs. 7,
+    `RL 2009/147/EG` Art. 9 Abs. 1 Buchst. a, `RL 92/43/EWG` Art. 6 Abs. 4 & Art. 16 Abs. 1 sowie
+    der EU-Verordnung über die Wiederherstellung der Natur.
+    Beachte den Befugnischarakter im Wortlaut („**können** … angesehen werden“): Die Norm
+    ermöglicht die Einstufung (keine automatische Fiktion) und greift **nur**, sofern *alle* in
+    diesen Umweltrechtsakten festgelegten Bedingungen erfüllt sind! -/
+def einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18
     (istStrategischesProjektOderImTal : Bool)
     (alleUmweltrechtsaktBedingungenErfuellt : Option Bool := none) : Ergebnis :=
   if !istStrategischesProjektOderImTal then
@@ -996,11 +1088,11 @@ def uebergeordnetesOeffentlichesInteresseArt15Und18
   else
     optionBoolZuErgebnis alleUmweltrechtsaktBedingungenErfuellt
 
-theorem uebergeordnetesOeffentlichesInteresse_monoton
+theorem einstufungUebergeordnetesOeffentlichesInteresseZulaessig_monoton
     (st : Bool) {a b : Option Bool} (h : optionBoolInfoLe a b) :
-    ergebnisInfoLe (uebergeordnetesOeffentlichesInteresseArt15Und18 st a)
-      (uebergeordnetesOeffentlichesInteresseArt15Und18 st b) := by
-  unfold uebergeordnetesOeffentlichesInteresseArt15Und18
+    ergebnisInfoLe (einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 st a)
+      (einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 st b) := by
+  unfold einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18
   split
   · exact ergebnisInfoLe_refl _
   · exact optionBoolZuErgebnis_monoton h
@@ -1018,13 +1110,23 @@ theorem art13_und_art15_grenzfaelle :
       { basis50 with euEinfuhrAbhaengigkeitProzent := some 51 }
     let basisVeto : StrategischesProjektFertigungLage :=
       { basis51 with mitgliedstaatEnergiemixVetoArt13Abs6 := true }
+    let kohaesionAbs4 : StrategischesProjektFertigungLage :=
+      { inUnionAngesiedelt := true
+        traegtZuArt1ZielenBei := none
+        privilegiertKohaesionJtfArt13Abs4 := true }
+    let unionsfondsAbs5Offen : StrategischesProjektFertigungLage :=
+      { inUnionAngesiedelt := true
+        traegtZuArt1ZielenBei := none
+        privilegiertUnionsfondsArt13Abs5 := true }
     anerkennungsfaehigStrategischesProjektArt13 basis50 = .nein ∧
     anerkennungsfaehigStrategischesProjektArt13 basis51 = .ja ∧
     anerkennungsfaehigStrategischesProjektArt13 basisVeto = .nein ∧
-    uebergeordnetesOeffentlichesInteresseArt15Und18 true none = .offen ∧
-    uebergeordnetesOeffentlichesInteresseArt15Und18 true (some true) = .ja ∧
-    uebergeordnetesOeffentlichesInteresseArt15Und18 true (some false) = .nein ∧
-    uebergeordnetesOeffentlichesInteresseArt15Und18 false (some true) = .nein := by
+    anerkennungsfaehigStrategischesProjektArt13 kohaesionAbs4 = .ja ∧
+    anerkennungsfaehigStrategischesProjektArt13 unionsfondsAbs5Offen = .offen ∧
+    einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 true none = .offen ∧
+    einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 true (some true) = .ja ∧
+    einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 true (some false) = .nein ∧
+    einstufungUebergeordnetesOeffentlichesInteresseZulaessigArt15Und18 false (some true) = .nein := by
   decide
 
 end EuLawLean.NZIA

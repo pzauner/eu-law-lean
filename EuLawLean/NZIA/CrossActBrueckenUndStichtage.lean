@@ -37,8 +37,9 @@ und strenger Kleene-Informationsmonotonie):
      (Industriebatterien, Elektrofahrzeugbatterien, stationäre Batterie-Energiespeichersysteme) —
      **nicht** jedoch **LV-Batterien (`Art. 3 Nr. 11`)**, obwohl LV-Batterien unter der
      Batterien-VO ebenfalls CO2-Fußabdruckerklärung (`Art. 7`) und Batteriepass (`Art. 77`)
-     auslösen! Zugleich nimmt `DVO (EU) 2026/718` ErwG 7 Batterien zugunsten von `Art. 85 Abs. 3`
-     Batterien-VO aus den NZIA-Vergabe-Mindestanforderungen aus.
+     auslösen. Zugleich schließt `DVO (EU) 2026/718` ErwG 7 Batterien im Hinblick auf
+     `Art. 85 Abs. 3` Batterien-VO ausdrücklich vom Anwendungsbereich der `DVO (EU) 2026/718` aus
+     (Ausschluss, kein allgemeiner Normvorrang).
 2. **Brücke 2 — NZIA × CBAM-VO (`EuLawLean.CBAM.*`):**
    * Live-Aufruf von `CBAM.imGrundAnwendungsbereichArt2`, `CBAM.faelltUnterMassenSchwelleArt2a`
      und `CBAM.istDeMinimisBefreit`.
@@ -58,15 +59,19 @@ und strenger Kleene-Informationsmonotonie):
      und die beiden höchsten Leistungsklassen nach Art. 4 ESPR vorsieht (auf die `DVO (EU) 2025/1176`
      Art. 3 Buchst. g & Art. 9 bei NZIA-Auktionen ausdrücklich verweisen!).
 4. **Brücke 4 — NZIA × CSDDD (`EuLawLean.CSDDD.*`) & CER/NIS-2 (`EuLawLean.CER.*`, `EuLawLean.NIS2.*`):**
-   * Live-Aufruf von `CSDDD.faelltInGeltungsbereichArt2`, `CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6`
-     und `NIS2.klassifiziereEinrichtung`.
-   * **Sorgfaltspflichten-Vorziehung (`DVO (EU) 2025/1176` Art. 4 Abs. 1 × CSDDD Omnibus-I):**
-     Ein mittelständischer Windpark- oder Solar-Bieter (`2 000` Beschäftigte, `600 Mio. EUR` Umsatz)
-     wird durch CSDDD Omnibus-I (`RL (EU) 2026/470`) von der CSDDD freigestellt (`.nein`), muss
-     aber bei NZIA-Auktionen bereits ab **`30. 12. 2025`** (3,5 Jahre vor CSDDD-Welle 1 am
-     `26. 7. 2029`!) die Kernelemente der Sorgfaltspflicht nach `Art. 5 Abs. 1 Buchst. a–g CSDDD`
-     erfüllen, weil `DVO (EU) 2025/1176` Art. 4 Abs. 1 an die CSRD (`RL 2013/34/EU` Art. 19a/29a)
-     anknüpft!
+   * Live-Aufruf von `art26KriterienVerbindlich`, `CSDDD.faelltInGeltungsbereichArt2`,
+     `CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6` und `NIS2.klassifiziereEinrichtung`.
+   * **Kernelemente der Sorgfaltspflicht als Vorqualifikationskriterium (`DVO (EU) 2025/1176`
+     Art. 4 Abs. 1, 3–4 × CSDDD Omnibus-I):** Ein mittelständischer Windpark- oder Solar-Bieter
+     (`2 000` Beschäftigte, `600 Mio. EUR` Umsatz) wird durch CSDDD Omnibus-I (`RL (EU) 2026/470`)
+     von der CSDDD freigestellt (`.nein`), muss aber bei einer in das mitgliedstaatliche
+     Pflichtvolumen (`Art. 26 Abs. 7`) einbezogenen NZIA-Auktion ab **`30. 12. 2025`** die
+     Kernelemente der Sorgfaltspflicht nach `Art. 5 Abs. 1 Buchst. a–g CSDDD` als
+     Vorqualifikationskriterium erfüllen — kraft dynamischer CSRD-Verweisung in `DVO (EU) 2025/1176`
+     Art. 4 Abs. 1 auf `RL 2013/34/EU` Art. 19a/29a (*„und deren späteren Änderungen“*). Für
+     Nicht-CSRD-Bieter, natürliche Personen und EE-Gemeinschaften greift bei Projekten `> 10 MW`
+     die Berichtspflicht nach `Art. 4 Abs. 3` oder (bei Ausübung der behördlichen Befugnis nach
+     `Art. 4 Abs. 4`: *„können die Absätze 1 und 2 … anwenden“*) die volle Pflicht nach Abs. 1–2!
    * **Kritische Energie-, Wasserstoff- und Netz-Infrastrukturen (`CER` & `NIS-2`):** Live-Verknüpfung
      strategischer NZIA-Energie- und Wasserstoffinfrastrukturprojekte mit CER Art. 6 und NIS-2 Art. 3
      (CER-kritische Einrichtung → zwingend `.wesentlich` unter NIS-2; zudem bindet `DVO (EU) 2025/1176`
@@ -75,17 +80,21 @@ und strenger Kleene-Informationsmonotonie):
    * Textgeprüfte **Anhang-I-Lücke (`02019L1937-20241230`)**: Weder die **NZIA (`VO (EU) 2024/1735`)**
      noch die **CCS-Richtlinie (`RL 2009/31/EG`)** stehen im Anhang der Hinweisgeber-RL!
    * Differenzierte objektive `Art. 2 Abs. 1`-Prüfung:
-     - **Erfasst über Anhang Teil I.A**: Vergabeverstöße im Rahmen von `Art. 25 NZIA` (soweit
-       `RL 2014/23/EU`, `2014/24/EU` oder `2014/25/EU` anwendbar).
-     - **Erfasst über Anhang Teil I.E / I.F / I.J**: Begleitende Verstöße gegen UVP (`RL 2011/92/EU`),
-       EU-EHS (`RL 2003/87/EG`), Umweltstrafrecht (`RL 2008/99/EG`), kerntechnische Sicherheit
-       (`RL 2009/71/Euratom`) oder DSGVO/NIS-2.
-     - **Erfasst über Art. 2 Abs. 1 Buchst. b / c**: Betrug zulasten von EU-Mitteln (Innovationsfonds,
+     - **Anhang Teil I.A (`LesartHinweisgeberNziaArt25`):** Ob materielle Vergabeanforderungen nach
+       `Art. 25 NZIA` über die in Anhang Teil I.A genannten Verfahrensregeln der `RL 2014/23–25/EU`
+       miterfasst werden, ist Auslegungsfrage und wird über beide Lesarten (`weiteLesartInklNziaArt25`
+       vs. `strengeLesartNurVerfahrensregelnRL2014`) modelliert.
+     - **Anhang Teil I.E / I.F / I.J:** Begleitende Verstöße gegen UVP (`RL 2011/92/EU`, einschl.
+       Anhang I Nr. 23–24 für CO2-Pipelines und -Speicherstätten), EU-EHS (`RL 2003/87/EG` Anhang I,
+       mit Teilabdeckung von CCS-Tätigkeiten), Umweltstrafrecht (`RL 2008/99/EG`), kerntechnische
+       Sicherheit (`RL 2009/71/Euratom`) oder DSGVO/NIS-2.
+     - **Art. 2 Abs. 1 Buchst. b / c:** Betrug zulasten von EU-Mitteln (Innovationsfonds,
        Kohäsion, ARF) oder Beihilfenrechtsverstöße (`Art. 107–108 AEUV` bei Auktionen/Förderprogrammen).
-     - **Nicht erfasst nach Art. 2 Abs. 1 (ohne nationale Ausdehnung nach Art. 2 Abs. 2)**: Isolierte
-       Verstöße gegen `Art. 23 NZIA` (CO2-Injektionspflichten/Fortschrittsberichte), `Art. 26 NZIA`
-       (EE-Auktionen sind per `Art. 3 Nr. 27 NZIA` ausdrücklich von `RL 2014/23–25/EU` ausgenommen!),
-       `Art. 13–14` (unrichtige Angaben im Anerkennungsantrag) oder `Art. 33` (Reallabore)!
+     - **Nicht erfasst nach Art. 2 Abs. 1 (ohne nationale Ausdehnung nach Art. 2 Abs. 2):** Isolierte
+       Verstöße gegen `Art. 23 NZIA` (CO2-Injektionspflichten/Fortschrittsberichte außerhalb von
+       EHS/UVP), `Art. 26 NZIA` (EE-Auktionen sind per `Art. 3 Nr. 27 NZIA` ausdrücklich von
+       `RL 2014/23–25/EU` ausgenommen!), `Art. 13–14` (unrichtige Angaben im Anerkennungsantrag)
+       oder `Art. 33` (Reallabore)!
    * Strikte Trennung von objektivem Anwendungsbereich (`Art. 2`), vollem ex-ante-Primärschutz
      (`Art. 6 Abs. 1 Buchst. a` auf Wahrheit **und** Anwendungsbereich, auch bei späterem
      Herausfallen aus Art. 2!), Rollentrennung (`Art. 4 Abs. 1–3` vs. abgeleiteter Kapitel-VI-Schutz
@@ -137,6 +146,20 @@ def zitat_dvo1176_art4_1_csddd : Zitat := zitat "32025R1176" "Art. 4 Abs. 1"
   (EU) 2024/1760 über die Sorgfaltspflichten von Unternehmen im Hinblick auf Nachhaltigkeit zu \
   erfüllen."
 
+def zitat_dvo1176_art4_3_bericht : Zitat := zitat "32025R1176" "Art. 4 Abs. 3"
+  "die ein Angebot für Projekte mit einer Kapazität von mehr als 10 MW einreichen, vor, dass sie \
+  im Rahmen ihrer Geschäftstätigkeiten im Zusammenhang mit der Auktion über die Kernelemente der \
+  Sorgfaltspflicht gemäß Anhang I Nummer 61 Buchstaben c und d der Delegierten Verordnung (EU) \
+  2023/2772 oder gegebenenfalls unter Verwendung von freiwillig anwendbaren Standards für die \
+  Nachhaltigkeitsberichterstattung, die auf Unionsebene empfohlen werden, Bericht erstatten."
+
+def zitat_dvo1176_art4_4_option : Zitat := zitat "32025R1176" "Art. 4 Abs. 4"
+  "Die zuständigen Behörden können die Absätze 1 und 2 auf natürliche Personen, Unternehmen, die \
+  nicht in den Anwendungsbereich der Richtlinie 2013/34/EU im Sinne ihrer Artikel 19a und 29a und \
+  deren späteren Änderungen fallen, und Erneuerbare-Energie-Gemeinschaften, die ein Gebot für \
+  Projekte mit einer Kapazität von mehr als 10 MW abgeben, anwenden. Wenden sie diese Absätze auf \
+  diese Bieter an, so findet Absatz 3 keine Anwendung."
+
 def zitat_dvo1176_art5_a_nis2 : Zitat := zitat "32025R1176" "Art. 5 Buchst. a"
   "gegebenenfalls einschließlich der in Artikel 21 Absatz 2 der Richtlinie (EU) 2022/2555 \
   aufgeführten Maßnahmen;"
@@ -183,13 +206,15 @@ structure NziaBatterienProfil where
   inNziaAnhangEndproduktBatterie : Bool
   batterienCo2ErklaerungArt7 : Ergebnis
   batterienPassArt77 : Bool
-  /-- `DVO (EU) 2026/718` ErwG 7: Für öffentliche Beschaffung von Batterien gelten die
-      Zuschlagskriterien nach Art. 85 Abs. 3 Batterien-VO, nicht DVO (EU) 2026/718. -/
-  vergabeVorrangBatterienVOArt85Abs3 : Bool
+  /-- `DVO (EU) 2026/718` ErwG 7 (live über `art25UmweltMindestanforderungVerbindlich` berechnet):
+      Batterien sind mit Blick auf `Art. 85 Abs. 3` Batterien-VO vom Anwendungsbereich der
+      `DVO (EU) 2026/718` **ausgeschlossen** (`.nein`; kein allgemeiner Normvorrang). -/
+  dvo718NachhaltigkeitsAnforderungFuerBatterien : Ergebnis
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 1 (NZIA × Batterien-VO):** Ruft live `nziaAnwendbarArt2`,
-    `Batterien.co2ErklaerungPflichtArt7Abs1` und `Batterien.batteriepassPflichtArt77Abs1` auf. -/
+    `art25UmweltMindestanforderungVerbindlich`, `Batterien.co2ErklaerungPflichtArt7Abs1` und
+    `Batterien.batteriepassPflichtArt77Abs1` auf. -/
 def pruefeNziaBatterienBruecke
     (battLage : EuLawLean.Batterien.Co2SachverhaltArt7)
     (speziellFuerKerntechnischeSicherheit : Bool := false) : NziaBatterienProfil :=
@@ -203,11 +228,19 @@ def pruefeNziaBatterienBruecke
   let pass :=
     EuLawLean.Batterien.batteriepassPflichtArt77Abs1
       battLage.datum battLage.kategorie battLage.kapazitaetWh speziellFuerKerntechnischeSicherheit
+  let dvo718Batt :=
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio
+      { datum := battLage.datum
+        richtlinie := .klassisch2014_24
+        technologie := .batterienUndEnergiespeicher
+        istZentraleBeschaffungsstelle := true
+        auftragswertEur := 30_000_000
+        ausnahmeBeschlossenArt25Abs9 := some false }
   { nziaAnwendbar := nzia
     inNziaAnhangEndproduktBatterie := inFn2
     batterienCo2ErklaerungArt7 := co2
     batterienPassArt77 := pass
-    vergabeVorrangBatterienVOArt85Abs3 := true }
+    dvo718NachhaltigkeitsAnforderungFuerBatterien := dvo718Batt }
 
 /-! ## Brücke 2 — NZIA × CBAM-VO (`EuLawLean.CBAM.*`) -/
 
@@ -290,48 +323,131 @@ def pruefeNziaEsprBruecke
 structure NziaCsdddCerNis2Profil where
   /-- Gilt die CSDDD i. d. F. Omnibus-I `RL (EU) 2026/470` (`> 5 000` Besch., `> 1,5 Mrd. EUR`)? -/
   csdddOmnibusIErfasst : Ergebnis
-  /-- `DVO (EU) 2025/1176` Art. 4 Abs. 1: Muss der Bieter bei einer NZIA-Auktion ab `30. 12. 2025`
-      trotzdem die Kernelemente der Sorgfaltspflicht nach `Art. 5 Abs. 1 Buchst. a–g CSDDD`
-      erfüllen (Anknüpfung an CSRD `RL 2013/34/EU` Art. 19a/29a statt CSDDD-Schwellen)? -/
+  /-- `DVO (EU) 2025/1176` Art. 4 Abs. 1 & Abs. 4 (i. V. m. `art26KriterienVerbindlich` /
+      `Art. 26 Abs. 7` Pflichtvolumen): Muss der Bieter bei der NZIA-Auktion ab `30. 12. 2025` die
+      Kernelemente der Sorgfaltspflicht nach `Art. 5 Abs. 1 Buchst. a–g CSDDD` als
+      Vorqualifikationskriterium erfüllen (kraft dynamischer CSRD-Verweisung `und deren späteren
+      Änderungen` oder kraft mitgliedstaatlicher Ausübung der `> 10 MW`-Option nach Art. 4 Abs. 4)? -/
   nziaAuktionSorgfaltspflichtDvo1176 : Ergebnis
+  /-- `DVO (EU) 2025/1176` Art. 4 Abs. 3 & Abs. 4 Satz 2: Greift für Nicht-CSRD-Bieter, natürliche
+      Personen oder EE-Gemeinschaften bei Projekten `> 10 MW` die vereinfachte Berichtspflicht über
+      die Sorgfaltspflicht-Kernelemente (ESRS 2 / freiwillige EU-Standards), sofern die Behörde
+      nicht Abs. 1–2 nach Art. 4 Abs. 4 anwendet? -/
+  nziaAuktionBerichtspflichtDvo1176Art4Abs3 : Ergebnis
   /-- Kann der Betreiber nach `CER-RL Art. 6` als kritische Einrichtung ermittelt werden? -/
   cerErmittelbarArt6 : Ergebnis
   /-- Einstufung des Betreibers unter `NIS-2-RL Art. 2–3` (`klassifiziereEinrichtung`). -/
   nis2EinrichtungsArt : EuLawLean.NIS2.EinrichtungsArt
 deriving DecidableEq, Repr
 
-/-- **Live-Brücke 4 (NZIA × CSDDD & CER/NIS-2):** Ruft live `CSDDD.faelltInGeltungsbereichArt2`,
-    `CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6` und `NIS2.klassifiziereEinrichtung` auf. -/
+/-- **Live-Brücke 4 (NZIA × CSDDD & CER/NIS-2):** Ruft live `art26KriterienVerbindlich`,
+    `CSDDD.faelltInGeltungsbereichArt2`, `CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6` und
+    `NIS2.klassifiziereEinrichtung` auf. Propagiert `Art. 26 Abs. 7` (`auktionImPflichtvolumenArt26Abs7`)
+    sowie `DVO (EU) 2025/1176` Art. 4 Abs. 3 (`> 10 MW` Berichtspflicht) und Art. 4 Abs. 4
+    (fakultative Anwendung von Abs. 1–2 durch die Behörde; ohne Angabe ehrlich `.offen`!). -/
 def pruefeNziaCsdddCerNis2Bruecke
-    (auktionDatum : DatumZahl)
+    (auktionsLage : AuktionsLageArt26)
     (bieterInCsrdArt19aOder29a : Option Bool)
     (istNatuerlichePersonOderEeGemeinschaft : Bool)
+    (behoerdeWendetAbs1Und2NachArt4Abs4An : Option Bool := none)
     (csdddFall : EuLawLean.CSDDD.GeltungsFallArt2)
     (cerFall : EuLawLean.CER.EinstufungsSachverhaltArt6)
     (nis2Fall : EuLawLean.NIS2.GeltungsSachverhalt) : NziaCsdddCerNis2Profil :=
   let csddd := EuLawLean.CSDDD.faelltInGeltungsbereichArt2 .omnibusI2026 csdddFall
+  let auktionPflicht := art26KriterienVerbindlich auktionsLage
+  let istCsrdUnternehmen : Ergebnis :=
+    if istNatuerlichePersonOderEeGemeinschaft then .nein
+    else optionBoolZuErgebnis bieterInCsrdArt19aOder29a
+  let ueber10Mw : Bool := auktionsLage.maxProjektgroesseMW > schwelleKleinprojektAuktionMW
+  let nichtCsrdUeber10MwOption : Ergebnis :=
+    if ueber10Mw then optionBoolZuErgebnis behoerdeWendetAbs1Und2NachArt4Abs4An else .nein
   let auktionSorgfalt : Ergebnis :=
-    if auktionDatum < stichtagAuktionenUndInterventionen || istNatuerlichePersonOderEeGemeinschaft then
-      .nein
+    ergebnisUnd auktionPflicht (ergebnisOder istCsrdUnternehmen nichtCsrdUeber10MwOption)
+  let auktionBerichtAbs3 : Ergebnis :=
+    if !ueber10Mw then .nein
     else
-      optionBoolZuErgebnis bieterInCsrdArt19aOder29a
+      ergebnisUnd auktionPflicht
+        (ergebnisUnd (ergebnisNicht istCsrdUnternehmen)
+          (optionBoolNichtZuErgebnis behoerdeWendetAbs1Und2NachArt4Abs4An))
   let cer := EuLawLean.CER.kannAlsKritischeEinrichtungErmitteltWerdenArt6 cerFall
   let nis2 := EuLawLean.NIS2.klassifiziereEinrichtung nis2Fall
   { csdddOmnibusIErfasst := csddd
     nziaAuktionSorgfaltspflichtDvo1176 := auktionSorgfalt
+    nziaAuktionBerichtspflichtDvo1176Art4Abs3 := auktionBerichtAbs3
     cerErmittelbarArt6 := cer
     nis2EinrichtungsArt := nis2 }
 
+theorem pruefeNziaCsdddCerNis2Bruecke_monoton
+    (a₁ a₂ : AuktionsLageArt26)
+    (heqA :
+      a₁.datum = a₂.datum ∧
+      a₁.technologie = a₂.technologie ∧
+      a₁.maxProjektgroesseMW = a₂.maxProjektgroesseMW)
+    (hee : optionBoolInfoLe a₁.istErneuerbareEnergie a₂.istErneuerbareEnergie)
+    (hvol : optionBoolInfoLe a₁.auktionImPflichtvolumenArt26Abs7 a₂.auktionImPflichtvolumenArt26Abs7)
+    (hber : optionBoolInfoLe a₁.msBeruftSichAufUnverhaeltnismaessigkeit a₂.msBeruftSichAufUnverhaeltnismaessigkeit)
+    (hk : optionInfoLe a₁.geschaetzterKostenunterschiedProzent a₂.geschaetzterKostenunterschiedProzent)
+    {c₁ c₂ o₁ o₂ : Option Bool}
+    (hc : optionBoolInfoLe c₁ c₂)
+    (ho : optionBoolInfoLe o₁ o₂)
+    (nat : Bool)
+    (csdddFall : EuLawLean.CSDDD.GeltungsFallArt2)
+    (cerFall : EuLawLean.CER.EinstufungsSachverhaltArt6)
+    (nis2Fall : EuLawLean.NIS2.GeltungsSachverhalt) :
+    ergebnisInfoLe
+      (pruefeNziaCsdddCerNis2Bruecke a₁ c₁ nat o₁ csdddFall cerFall nis2Fall).nziaAuktionSorgfaltspflichtDvo1176
+      (pruefeNziaCsdddCerNis2Bruecke a₂ c₂ nat o₂ csdddFall cerFall nis2Fall).nziaAuktionSorgfaltspflichtDvo1176 ∧
+    ergebnisInfoLe
+      (pruefeNziaCsdddCerNis2Bruecke a₁ c₁ nat o₁ csdddFall cerFall nis2Fall).nziaAuktionBerichtspflichtDvo1176Art4Abs3
+      (pruefeNziaCsdddCerNis2Bruecke a₂ c₂ nat o₂ csdddFall cerFall nis2Fall).nziaAuktionBerichtspflichtDvo1176Art4Abs3 := by
+  have hauk := art26KriterienVerbindlich_monoton a₁ a₂ heqA hee hvol hber hk
+  have hcsrd : ergebnisInfoLe
+      (if nat then .nein else optionBoolZuErgebnis c₁)
+      (if nat then .nein else optionBoolZuErgebnis c₂) := by
+    cases nat
+    · exact optionBoolZuErgebnis_monoton hc
+    · exact ergebnisInfoLe_refl _
+  rcases heqA with ⟨_, _, hm⟩
+  unfold pruefeNziaCsdddCerNis2Bruecke
+  dsimp only
+  rw [hm]
+  constructor
+  · apply ergebnisUnd_monoton hauk
+    apply ergebnisOder_monoton hcsrd
+    split
+    · exact optionBoolZuErgebnis_monoton ho
+    · exact ergebnisInfoLe_refl _
+  · split
+    · exact ergebnisInfoLe_refl _
+    · exact ergebnisUnd_monoton hauk
+        (ergebnisUnd_monoton (ergebnisNicht_monoton hcsrd) (optionBoolNichtZuErgebnis_monoton ho))
+
 /-! ## Brücke 5 — NZIA × Hinweisgeber-RL (`EuLawLean.Hinweisgeber.*`) & DSGVO/EUDPR (`EuLawLean.DSGVO.*`) -/
+
+/-- **Auslegungslesart zur Reichweite von Anhang Teil I.A RL (EU) 2019/1937 für `Art. 25 NZIA` (`NZ-12`):**
+    Anhang Teil I.A erfasst *„Verfahrensregeln für die Vergabe öffentlicher Aufträge … gemäß“*
+    `RL 2014/23/EU`, `2014/24/EU`, `2014/25/EU` und `2009/81/EG`. Da `VO (EU) 2024/1735` selbst
+    nicht im Anhang steht, ist es eine Auslegungsfrage, ob eigenständige `Art.-25-NZIA`-Anforderungen
+    über Teil I.A erfasst sind. -/
+inductive LesartHinweisgeberNziaArt25 where
+  /-- Weite Lesart: Art.-25-NZIA-Pflichten innerhalb eines Vergabeverfahrens nach RL 2014/23–25/EU
+      werden über Anhang Teil I.A miterfasst. -/
+  | weiteLesartInklNziaArt25
+  /-- Strenge Lesart: Anhang Teil I.A erfasst nur die Verfahrensregeln der dort genannten
+      Vergaberichtlinien; mangels Listung der VO (EU) 2024/1735 fallen eigenständige Art.-25-Pflichten
+      ohne nationale Ausdehnung nach Art. 2 Abs. 2 aus Art. 2 Abs. 1 heraus. -/
+  | strengeLesartNurVerfahrensregelnRL2014
+deriving DecidableEq, Repr
 
 /-- Konkrete NZIA-bezogene Verstoßkategorie zur exakten Zuordnung in `Art. 2 Abs. 1 RL (EU) 2019/1937`
     (gegen `02019L1937-20241230` geprüft: weder `VO (EU) 2024/1735` noch `RL 2009/31/EG` stehen im Anhang!). -/
 inductive NziaVerstossArtHinweisgeber where
   /-- Art. 25 NZIA innerhalb eines Vergabeverfahrens nach RL 2014/23/EU, 2014/24/EU oder 2014/25/EU
-      → Anhang Teil I.A (öffentliches Auftragswesen). -/
+      (Anhang Teil I.A je nach `LesartHinweisgeberNziaArt25`!). -/
   | vergabeverfahrenArt25UnterRl2014_23_25
-  /-- Begleitender Verstoß gegen eine in Anhang Teil I.E gelistete Umweltrichtlinie (z. B. UVP-RL
-      2011/92/EU, EU-EHS RL 2003/87/EG, Umweltstrafrecht RL 2008/99/EG). -/
+  /-- Begleitender Verstoß gegen eine in Anhang Teil I.E gelistete Umweltrichtlinie (insb. UVP-RL
+      2011/92/EU einschl. Anhang I Nr. 23–24 für CO2-Pipelines und -Speicherstätten, EU-EHS RL 2003/87/EG
+      Anhang I mit Teilabdeckung von CCS-Tätigkeiten, Umweltstrafrecht RL 2008/99/EG). -/
   | begleitenderUmweltrechtsVerstossAnhangIE
   /-- Begleitender Verstoß gegen kerntechnische Sicherheit / Strahlenschutz (Anhang Teil I.F,
       z. B. RL 2009/71/Euratom bei Kernspaltungsprojekten nach Art. 4 Abs. 1 Buchst. i). -/
@@ -346,14 +462,19 @@ inductive NziaVerstossArtHinweisgeber where
   | begleitenderDatenschutzOderNis2AnhangIJ
   /-- **Anhang-I-Lücke:** Isolierter Verstoß gegen NZIA-Kernpflichten ohne gleichzeitigen Verstoß
       gegen einen Anhang-I-Akt oder Art. 325/107–108 AEUV — insb. Art. 23 CO2-Injektionspflichten
-      und Fortschrittsberichte (auch RL 2009/31/EG fehlt im Anhang!), Art. 26 EE-Auktionen (per
-      Art. 3 Nr. 27 NZIA aus RL 2014/23–25/EU ausgeschlossen!), Art. 13–14 falsche Angaben im
-      Anerkennungsantrag oder Art. 33 Reallabore! -/
+      und Fortschrittsberichte außerhalb von EHS/UVP (auch RL 2009/31/EG fehlt im Anhang!),
+      Art. 26 EE-Auktionen (per Art. 3 Nr. 27 NZIA aus RL 2014/23–25/EU ausgeschlossen!),
+      Art. 13–14 falsche Angaben im Anerkennungsantrag oder Art. 33 Reallabore! -/
   | isolierterNziaVerstossOhneArt2Abs1Anknuepfung
 deriving DecidableEq, Repr
 
-def nziaVerstossZuHinweisgeberBereich : NziaVerstossArtHinweisgeber → EuLawLean.Hinweisgeber.SachbereichArt2
-  | .vergabeverfahrenArt25UnterRl2014_23_25 => .anhangRechtsakt .oeffentlichesAuftragswesen
+def nziaVerstossZuHinweisgeberBereich
+    (lesartArt25 : LesartHinweisgeberNziaArt25) :
+    NziaVerstossArtHinweisgeber → EuLawLean.Hinweisgeber.SachbereichArt2
+  | .vergabeverfahrenArt25UnterRl2014_23_25 =>
+    match lesartArt25 with
+    | .weiteLesartInklNziaArt25 => .anhangRechtsakt .oeffentlichesAuftragswesen
+    | .strengeLesartNurVerfahrensregelnRL2014 => .nichtInArt2Abs1
   | .begleitenderUmweltrechtsVerstossAnhangIE => .anhangRechtsakt .umweltschutz
   | .begleitenderKerntechnikVerstossAnhangIF => .anhangRechtsakt .strahlenschutzUndKerntechnik
   | .finanzielleInteressenUnionArt325 => .finanzielleInteressenArt325
@@ -387,14 +508,16 @@ structure MeldeSchutzProfilNzia where
 deriving DecidableEq, Repr
 
 /-- **Live-Brücke 5A (NZIA × Hinweisgeber-RL):** Strikte Trennung von objektivem Anwendungsbereich
-    (`Art. 2`), ex-ante primärem Hinweisgeberschutz (`Art. 6 Abs. 1 Buchst. a` auf Wahrheit UND
-    Anwendungsbereich, unabhängig vom ex-post-Ergebnis zu Art. 2!), Rollentrennung (`Art. 4 Abs. 1–3`
-    vs. `Art. 4 Abs. 4` abgeleiteter Kapitel-VI-Schutz für Mittler und verbundene juristische
-    Personen) sowie Haftungsausschlüssen (`Art. 21 Abs. 2 & 7` vs. `Abs. 3`). -/
-def pruefeMeldeSchutzNzia (m : MeldeSchutzLageNzia) : MeldeSchutzProfilNzia :=
+    (`Art. 2`, einschl. expliziter `LesartHinweisgeberNziaArt25` für Art. 25), ex-ante primärem
+    Hinweisgeberschutz (`Art. 6 Abs. 1 Buchst. a` auf Wahrheit UND Anwendungsbereich, unabhängig
+    vom ex-post-Ergebnis zu Art. 2!), Rollentrennung (`Art. 4 Abs. 1–3` vs. `Art. 4 Abs. 4`
+    abgeleiteter Kapitel-VI-Schutz für Mittler und verbundene juristische Personen) sowie
+    Haftungsausschlüssen (`Art. 21 Abs. 2 & 7` vs. `Abs. 3`). -/
+def pruefeMeldeSchutzNzia
+    (lesartArt25 : LesartHinweisgeberNziaArt25) (m : MeldeSchutzLageNzia) : MeldeSchutzProfilNzia :=
   let objektiv :=
     EuLawLean.Hinweisgeber.sachlichErfasstArt2
-      (nziaVerstossZuHinweisgeberBereich m.verstossArt) m.nationaleAusdehnungArt2Abs2
+      (nziaVerstossZuHinweisgeberBereich lesartArt25 m.verstossArt) m.nationaleAusdehnungArt2Abs2
   let istPrimaer := EuLawLean.Hinweisgeber.istPrimaererHinweisgeberArt4 m.rolleMeldendePerson
   let istMittelbar := EuLawLean.Hinweisgeber.istMittelbarGeschuetztArt4Abs4 m.rolleMeldendePerson
   let persoenlich :=
@@ -422,33 +545,122 @@ def pruefeMeldeSchutzNzia (m : MeldeSchutzLageNzia) : MeldeSchutzProfilNzia :=
     haftungsausschlussBeschaffungArt21Abs3 :=
       EuLawLean.Hinweisgeber.haftungsausschlussBeschaffungArt21Abs3 haftungLage }
 
-theorem pruefeMeldeSchutzNzia_monoton_objektiv
-    (m₁ m₂ : MeldeSchutzLageNzia)
-    (hv : m₁.verstossArt = m₂.verstossArt)
-    (hn : optionBoolInfoLe m₁.nationaleAusdehnungArt2Abs2 m₂.nationaleAusdehnungArt2Abs2) :
+theorem pruefeMeldeSchutzNzia_monoton
+    (lesartArt25 : LesartHinweisgeberNziaArt25) (m₁ m₂ : MeldeSchutzLageNzia)
+    (heq :
+      m₁.verstossArt = m₂.verstossArt ∧
+      m₁.rolleMeldendePerson = m₂.rolleMeldendePerson ∧
+      m₁.meldeweg = m₂.meldeweg)
+    (hn : optionBoolInfoLe m₁.nationaleAusdehnungArt2Abs2 m₂.nationaleAusdehnungArt2Abs2)
+    (hk : optionBoolInfoLe m₁.informationenImBeruflichenKontext m₂.informationenImBeruflichenKontext)
+    (hw : optionBoolInfoLe m₁.exAnteHinreichenderGrundWahrheit m₂.exAnteHinreichenderGrundWahrheit)
+    (ha : optionBoolInfoLe m₁.exAnteHinreichenderGrundAnwendungsbereich m₂.exAnteHinreichenderGrundAnwendungsbereich)
+    (hweg : ergebnisInfoLe m₁.wegVoraussetzungenErfuellt m₂.wegVoraussetzungenErfuellt)
+    (hsperre : ergebnisInfoLe m₁.keineArt3Abs2Abs3Sperre m₂.keineArt3Abs2Abs3Sperre)
+    (hnotw : optionBoolInfoLe m₁.hinreichenderGrundNotwendigkeitArt21 m₂.hinreichenderGrundNotwendigkeitArt21)
+    (hstraf : optionBoolInfoLe m₁.beschaffungEigenstaendigeStraftatArt21Abs3 m₂.beschaffungEigenstaendigeStraftatArt21Abs3) :
     ergebnisInfoLe
-      (pruefeMeldeSchutzNzia m₁).objektivInAnwendungsbereichArt2
-      (pruefeMeldeSchutzNzia m₂).objektivInAnwendungsbereichArt2 := by
+      (pruefeMeldeSchutzNzia lesartArt25 m₁).objektivInAnwendungsbereichArt2
+      (pruefeMeldeSchutzNzia lesartArt25 m₂).objektivInAnwendungsbereichArt2 ∧
+    ergebnisInfoLe
+      (pruefeMeldeSchutzNzia lesartArt25 m₁).exAntePrimaerSchutzArt6Abs1
+      (pruefeMeldeSchutzNzia lesartArt25 m₂).exAntePrimaerSchutzArt6Abs1 ∧
+    ergebnisInfoLe
+      (pruefeMeldeSchutzNzia lesartArt25 m₁).haftungsausschlussMeldungArt21Abs2Und7
+      (pruefeMeldeSchutzNzia lesartArt25 m₂).haftungsausschlussMeldungArt21Abs2Und7 ∧
+    ergebnisInfoLe
+      (pruefeMeldeSchutzNzia lesartArt25 m₁).haftungsausschlussBeschaffungArt21Abs3
+      (pruefeMeldeSchutzNzia lesartArt25 m₂).haftungsausschlussBeschaffungArt21Abs3 := by
+  rcases heq with ⟨hv, hrolle, hmelde⟩
+  have hUnd : ∀ {a₁ a₂ b₁ b₂ : Ergebnis}, ergebnisInfoLe a₁ a₂ → ergebnisInfoLe b₁ b₂ →
+      ergebnisInfoLe (EuLawLean.Hinweisgeber.ergebnisUnd a₁ b₁) (EuLawLean.Hinweisgeber.ergebnisUnd a₂ b₂) := by
+    intro a₁ a₂ b₁ b₂ ha' hb'
+    cases a₁ <;> cases a₂ <;> cases b₁ <;> cases b₂ <;>
+      simp_all [ergebnisInfoLe, EuLawLean.Hinweisgeber.ergebnisUnd]
+  have hNicht : ∀ {a₁ a₂ : Ergebnis}, ergebnisInfoLe a₁ a₂ →
+      ergebnisInfoLe (EuLawLean.Hinweisgeber.ergebnisNicht a₁) (EuLawLean.Hinweisgeber.ergebnisNicht a₂) := by
+    intro a₁ a₂ ha'
+    cases a₁ <;> cases a₂ <;> simp_all [ergebnisInfoLe, EuLawLean.Hinweisgeber.ergebnisNicht]
+  have hVonOpt : ∀ {o₁ o₂ : Option Bool}, optionBoolInfoLe o₁ o₂ →
+      ergebnisInfoLe (EuLawLean.Hinweisgeber.vonOption o₁) (EuLawLean.Hinweisgeber.vonOption o₂) := by
+    intro o₁ o₂ ho'
+    cases o₁ with
+    | none => trivial
+    | some x =>
+      cases o₂ with
+      | none => exact False.elim ho'
+      | some y => cases ho'; cases x <;> trivial
+  have hobj : ergebnisInfoLe
+      (EuLawLean.Hinweisgeber.sachlichErfasstArt2
+        (nziaVerstossZuHinweisgeberBereich lesartArt25 m₁.verstossArt) m₁.nationaleAusdehnungArt2Abs2)
+      (EuLawLean.Hinweisgeber.sachlichErfasstArt2
+        (nziaVerstossZuHinweisgeberBereich lesartArt25 m₂.verstossArt) m₂.nationaleAusdehnungArt2Abs2) := by
+    rw [hv]
+    cases nziaVerstossZuHinweisgeberBereich lesartArt25 m₂.verstossArt <;>
+      simp only [EuLawLean.Hinweisgeber.sachlichErfasstArt2]
+    · exact ergebnisInfoLe_refl _
+    · exact ergebnisInfoLe_refl _
+    · exact ergebnisInfoLe_refl _
+    · exact ergebnisInfoLe_refl _
+    · exact hVonOpt hn
+  have hpers : ergebnisInfoLe
+      (EuLawLean.Hinweisgeber.persoenlichErfasstArt4 m₁.rolleMeldendePerson m₁.informationenImBeruflichenKontext)
+      (EuLawLean.Hinweisgeber.persoenlichErfasstArt4 m₂.rolleMeldendePerson m₂.informationenImBeruflichenKontext) := by
+    rw [hrolle]
+    unfold EuLawLean.Hinweisgeber.persoenlichErfasstArt4
+    split
+    · exact ergebnisInfoLe_refl _
+    · split
+      · exact hVonOpt hk
+      · exact ergebnisInfoLe_refl _
+  have hart6 : ergebnisInfoLe
+      (EuLawLean.Hinweisgeber.schutzAnspruchArt6Abs1
+        { hinreichenderGrundWahrheit := m₁.exAnteHinreichenderGrundWahrheit
+          hinreichenderGrundAnwendungsbereich := m₁.exAnteHinreichenderGrundAnwendungsbereich
+          meldeweg := m₁.meldeweg
+          wegVoraussetzungenErfuellt := m₁.wegVoraussetzungenErfuellt })
+      (EuLawLean.Hinweisgeber.schutzAnspruchArt6Abs1
+        { hinreichenderGrundWahrheit := m₂.exAnteHinreichenderGrundWahrheit
+          hinreichenderGrundAnwendungsbereich := m₂.exAnteHinreichenderGrundAnwendungsbereich
+          meldeweg := m₂.meldeweg
+          wegVoraussetzungenErfuellt := m₂.wegVoraussetzungenErfuellt }) := by
+    rw [hmelde]
+    unfold EuLawLean.Hinweisgeber.schutzAnspruchArt6Abs1
+    apply hUnd (hUnd (hVonOpt hw) (hVonOpt ha))
+    cases m₂.meldeweg <;> dsimp only
+    · exact hweg
+    · exact hweg
+    · exact hweg
+    · exact hweg
+    · exact ergebnisInfoLe_refl _
+  have hprim : ergebnisInfoLe
+      (if !EuLawLean.Hinweisgeber.istPrimaererHinweisgeberArt4 m₁.rolleMeldendePerson then .nein
+       else ergebnisUnd
+         (EuLawLean.Hinweisgeber.persoenlichErfasstArt4 m₁.rolleMeldendePerson m₁.informationenImBeruflichenKontext)
+         (EuLawLean.Hinweisgeber.schutzAnspruchArt6Abs1
+           { hinreichenderGrundWahrheit := m₁.exAnteHinreichenderGrundWahrheit
+             hinreichenderGrundAnwendungsbereich := m₁.exAnteHinreichenderGrundAnwendungsbereich
+             meldeweg := m₁.meldeweg
+             wegVoraussetzungenErfuellt := m₁.wegVoraussetzungenErfuellt }))
+      (if !EuLawLean.Hinweisgeber.istPrimaererHinweisgeberArt4 m₂.rolleMeldendePerson then .nein
+       else ergebnisUnd
+         (EuLawLean.Hinweisgeber.persoenlichErfasstArt4 m₂.rolleMeldendePerson m₂.informationenImBeruflichenKontext)
+         (EuLawLean.Hinweisgeber.schutzAnspruchArt6Abs1
+           { hinreichenderGrundWahrheit := m₂.exAnteHinreichenderGrundWahrheit
+             hinreichenderGrundAnwendungsbereich := m₂.exAnteHinreichenderGrundAnwendungsbereich
+             meldeweg := m₂.meldeweg
+             wegVoraussetzungenErfuellt := m₂.wegVoraussetzungenErfuellt })) := by
+    rw [hrolle] at hpers ⊢
+    split
+    · exact ergebnisInfoLe_refl _
+    · exact ergebnisUnd_monoton hpers hart6
   unfold pruefeMeldeSchutzNzia
-  rw [← hv]
-  cases m₁.verstossArt with
-  | vergabeverfahrenArt25UnterRl2014_23_25
-  | begleitenderUmweltrechtsVerstossAnhangIE
-  | begleitenderKerntechnikVerstossAnhangIF
-  | finanzielleInteressenUnionArt325
-  | beihilfenrechtsVerstossArt107_108Aeuv
-  | begleitenderDatenschutzOderNis2AnhangIJ => exact ergebnisInfoLe_refl _
-  | isolierterNziaVerstossOhneArt2Abs1Anknuepfung =>
-    simp only [nziaVerstossZuHinweisgeberBereich, EuLawLean.Hinweisgeber.sachlichErfasstArt2]
-    cases h1 : m₁.nationaleAusdehnungArt2Abs2 with
-    | none => exact ergebnisInfoLe_offen _
-    | some b₁ =>
-      cases h2 : m₂.nationaleAusdehnungArt2Abs2 with
-      | none => rw [h1, h2] at hn; exact False.elim hn
-      | some b₂ =>
-        rw [h1, h2] at hn
-        subst hn
-        exact ergebnisInfoLe_refl _
+  dsimp only
+  refine ⟨hobj, hprim, ?_, ?_⟩
+  · unfold EuLawLean.Hinweisgeber.haftungsausschlussMeldungArt21Abs2Und7
+    exact hUnd (hUnd hprim hsperre) (hVonOpt hnotw)
+  · unfold EuLawLean.Hinweisgeber.haftungsausschlussBeschaffungArt21Abs3
+    exact hUnd hprim (hNicht (hVonOpt hstraf))
 
 /-- Datenschutz-Regimezuordnung nach Verantwortlichem (nationale Behörde vs. EU-Kommission). -/
 inductive NziaDatenschutzRegime where
@@ -616,7 +828,7 @@ theorem bruecke1_nzia_batterien_live :
     pEv.inNziaAnhangEndproduktBatterie = true ∧
     pEv.batterienCo2ErklaerungArt7 = .ja ∧
     pEv.batterienPassArt77 = true ∧
-    pEv.vergabeVorrangBatterienVOArt85Abs3 = true ∧
+    pEv.dvo718NachhaltigkeitsAnforderungFuerBatterien = .nein ∧
     pLv.inNziaAnhangEndproduktBatterie = false ∧
     pLv.batterienPassArt77 = true := by
   decide
@@ -665,6 +877,7 @@ theorem bruecke3_nzia_espr_live :
         technologie := .windUndOffshoreEE
         istZentraleBeschaffungsstelle := false
         auftragswertEur := 10_000_000
+        ausnahmeBeschlossenArt25Abs9 := some false
         geschaetzterKostenunterschiedProzent := some 10
         kommissionDrittlandAnteilProzent := some 60 }
     let esprG : EuLawLean.ESPR.GeltungsLageArt1 :=
@@ -749,15 +962,37 @@ theorem bruecke4_nzia_csddd_cer_nis2_live :
         einstufungArt2Abs2BbisE := none
         altBetreiberWesentlicherDiensteArt3Abs1g := some false
         mitgliedstaatNutztOptInArt2Abs5 := some false }
-    let p := pruefeNziaCsdddCerNis2Bruecke 20251230 (some true) false csdddFall cerFall nis2Fall
+    let auktionPflicht : AuktionsLageArt26 :=
+      { datum := 20251230
+        technologie := .windUndOffshoreEE
+        maxProjektgroesseMW := 50
+        auktionImPflichtvolumenArt26Abs7 := some true
+        geschaetzterKostenunterschiedProzent := some 10 }
+    let auktionVolumenOffen : AuktionsLageArt26 :=
+      { auktionPflicht with auktionImPflichtvolumenArt26Abs7 := none }
+    let p := pruefeNziaCsdddCerNis2Bruecke auktionPflicht (some true) false none csdddFall cerFall nis2Fall
+    let pOffenVol := pruefeNziaCsdddCerNis2Bruecke auktionVolumenOffen (some true) false none csdddFall cerFall nis2Fall
+    let pNichtCsrdOffen := pruefeNziaCsdddCerNis2Bruecke auktionPflicht (some false) false none csdddFall cerFall nis2Fall
+    let pNichtCsrdBericht := pruefeNziaCsdddCerNis2Bruecke auktionPflicht (some false) false (some false) csdddFall cerFall nis2Fall
+    let pNichtCsrdOptionJa := pruefeNziaCsdddCerNis2Bruecke auktionPflicht (some false) false (some true) csdddFall cerFall nis2Fall
     p.csdddOmnibusIErfasst = .nein ∧
     p.nziaAuktionSorgfaltspflichtDvo1176 = .ja ∧
+    p.nziaAuktionBerichtspflichtDvo1176Art4Abs3 = .nein ∧
+    pOffenVol.nziaAuktionSorgfaltspflichtDvo1176 = .offen ∧
+    pNichtCsrdOffen.nziaAuktionSorgfaltspflichtDvo1176 = .offen ∧
+    pNichtCsrdOffen.nziaAuktionBerichtspflichtDvo1176Art4Abs3 = .offen ∧
+    pNichtCsrdBericht.nziaAuktionSorgfaltspflichtDvo1176 = .nein ∧
+    pNichtCsrdBericht.nziaAuktionBerichtspflichtDvo1176Art4Abs3 = .ja ∧
+    pNichtCsrdOptionJa.nziaAuktionSorgfaltspflichtDvo1176 = .ja ∧
+    pNichtCsrdOptionJa.nziaAuktionBerichtspflichtDvo1176Art4Abs3 = .nein ∧
     p.cerErmittelbarArt6 = .ja ∧
     p.nis2EinrichtungsArt = .wesentlich := by
   decide
 
-/-- **Live-Beweis Brücke 5A (NZIA × Hinweisgeber-RL — Anhang-I-Lücke, Ex-ante-Schutz & Rollentrennung):**
-    * **Art.-25-Vergabeverstoß (`RL 2014/24/EU`)**: Objektiv erfasst über Anhang Teil I.A (`.ja`).
+/-- **Live-Beweis Brücke 5A (NZIA × Hinweisgeber-RL — Anhang-I-Lücke, Art.-25-Lesarten, Ex-ante-Schutz & Rollentrennung):**
+    * **Art.-25-Vergabeverstoß (`RL 2014/24/EU`)**: Unter `weiteLesartInklNziaArt25` objektiv erfasst
+      über Anhang Teil I.A (`.ja`); unter `strengeLesartNurVerfahrensregelnRL2014` ohne nationale
+      Ausdehnung `.nein` (bei `none` ehrlich `.offen`)!
     * **Isolierter Art.-23-CO2-, Art.-26-Auktions- oder Art.-33-Reallabor-Verstoß**: Ohne nationale
       Ausdehnung (`some false`) objektiv **außerhalb** Art. 2 Abs. 1 (`.nein`), bei ungeklärter
       nationaler Ausdehnung (`none`) ehrlich `.offen` — **ABER** bei gutgläubigem ex-ante-Glauben
@@ -780,6 +1015,8 @@ theorem bruecke5a_nzia_hinweisgeber_live :
         keineArt3Abs2Abs3Sperre := .ja
         hinreichenderGrundNotwendigkeitArt21 := some true
         beschaffungEigenstaendigeStraftatArt21Abs3 := some false }
+    let vergabeAusdehnungOffen : MeldeSchutzLageNzia :=
+      { basisVergabe with nationaleAusdehnungArt2Abs2 := none }
     let isoliertCo2OhneAusdehnung : MeldeSchutzLageNzia :=
       { basisVergabe with verstossArt := .isolierterNziaVerstossOhneArt2Abs1Anknuepfung }
     let isoliertCo2Offen : MeldeSchutzLageNzia :=
@@ -788,15 +1025,19 @@ theorem bruecke5a_nzia_hinweisgeber_live :
       { basisVergabe with rolleMeldendePerson := .mittler }
     let jurPersonFall : MeldeSchutzLageNzia :=
       { basisVergabe with rolleMeldendePerson := .verbundeneJuristischePerson }
-    let pVerg := pruefeMeldeSchutzNzia basisVergabe
-    let pIso := pruefeMeldeSchutzNzia isoliertCo2OhneAusdehnung
-    let pOffen := pruefeMeldeSchutzNzia isoliertCo2Offen
-    let pMit := pruefeMeldeSchutzNzia mittlerFall
-    let pJur := pruefeMeldeSchutzNzia jurPersonFall
-    pVerg.objektivInAnwendungsbereichArt2 = .ja ∧
-    pVerg.exAntePrimaerSchutzArt6Abs1 = .ja ∧
-    pVerg.haftungsausschlussMeldungArt21Abs2Und7 = .ja ∧
-    pVerg.haftungsausschlussBeschaffungArt21Abs3 = .ja ∧
+    let pVergWeit := pruefeMeldeSchutzNzia .weiteLesartInklNziaArt25 basisVergabe
+    let pVergStreng := pruefeMeldeSchutzNzia .strengeLesartNurVerfahrensregelnRL2014 basisVergabe
+    let pVergStrengOffen := pruefeMeldeSchutzNzia .strengeLesartNurVerfahrensregelnRL2014 vergabeAusdehnungOffen
+    let pIso := pruefeMeldeSchutzNzia .weiteLesartInklNziaArt25 isoliertCo2OhneAusdehnung
+    let pOffen := pruefeMeldeSchutzNzia .weiteLesartInklNziaArt25 isoliertCo2Offen
+    let pMit := pruefeMeldeSchutzNzia .weiteLesartInklNziaArt25 mittlerFall
+    let pJur := pruefeMeldeSchutzNzia .weiteLesartInklNziaArt25 jurPersonFall
+    pVergWeit.objektivInAnwendungsbereichArt2 = .ja ∧
+    pVergWeit.exAntePrimaerSchutzArt6Abs1 = .ja ∧
+    pVergWeit.haftungsausschlussMeldungArt21Abs2Und7 = .ja ∧
+    pVergWeit.haftungsausschlussBeschaffungArt21Abs3 = .ja ∧
+    pVergStreng.objektivInAnwendungsbereichArt2 = .nein ∧
+    pVergStrengOffen.objektivInAnwendungsbereichArt2 = .offen ∧
     pIso.objektivInAnwendungsbereichArt2 = .nein ∧
     pIso.exAntePrimaerSchutzArt6Abs1 = .ja ∧
     pOffen.objektivInAnwendungsbereichArt2 = .offen ∧
@@ -841,8 +1082,9 @@ theorem bruecke5b_nzia_dsgvo_eudpr_live :
 
 /-! ## Gesamt-Stichtagssynopse der NZIA (2024–2030) -/
 
-/-- Streng monotone Chronologie aller gesetzlichen NZIA-Schlüsselstichtage (`29. 6. 2024` bis
-    `31. 12. 2030`). -/
+/-- Schwach monotone Chronologie aller gesetzlichen NZIA-Schlüsselstichtage (`29. 6. 2024` bis
+    `31. 12. 2030`): streng ansteigend zwischen den 13 distinkten Terminen; zwei gesetzliche
+    Stichtagspaare fallen auf denselben Kalendertag (`30. 12. 2024` und `30. 3. 2025`). -/
 theorem stichtagSynopseNZIA :
     stichtagInkrafttretenUndGeltung < stichtagMeldungOelGasProduzenten ∧
     stichtagMeldungOelGasProduzenten < stichtagZentraleKontaktstellen ∧

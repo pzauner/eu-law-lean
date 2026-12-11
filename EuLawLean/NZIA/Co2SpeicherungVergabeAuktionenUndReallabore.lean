@@ -23,15 +23,17 @@ Modellierte Kernbestimmungen (Art. 20–34, 49):
      Speicherstätten ohne tertiäre Kohlenwasserstoffförderung (`Art. 20 Abs. 1`) mit mindestens
      `5 Jahren` Betriebsauslegung (`Art. 20 Abs. 2`).
    * **Befreiungsschwelle (`DelVO (EU) 2025/1477` Art. 3 Abs. 1):** Ausgenommen sind Inhaber einer
-     `RL 94/22/EG`-Genehmigung, die vom `1. 1. 2020` bis `31. 12. 2023` **kumulativ** weniger als
-     `610 kt` Rohöläquivalent gefördert haben **und** weniger als `5 %` der gesamten EU-Förderung
-     ausmachen. Exakte ganzzahlige pro-rata-Formel (`DelVO (EU) 2025/1477` Art. 4 Abs. 2).
+     `RL 94/22/EG`-Genehmigung, die vom `1. 1. 2020` bis `31. 12. 2023` weniger als `610 kt`
+     Rohöläquivalent gefördert haben und unter die `5 %`-Bedingung fallen — mit beiden
+     Auslegungslesarten (`LesartDelVo1477Art3FuenfProzent`: Einzelschwelle vs. Gesamtschwelle aller
+     Ausgenommenen nach ErwG 5). Exakte ganzzahlige pro-rata-Formel (`DelVO (EU) 2025/1477` Art. 4 Abs. 2).
    * Mitgliedstaatliche Befreiung (`Art. 23 Abs. 7–9`: Antrag vor Ende 2027, lokale FID-gesicherte
      Injektionskapazität übersteigt die Summe der individuellen Beiträge; Doppelzählungssperre in
-     `Art. 23 Abs. 9`) sowie **Sanktions-Verweislücke in `Art. 23 Abs. 13`** (verpflichtet
-     Mitgliedstaaten bis `30. 6. 2026` zu Sanktionen nur für „Verstöße … gegen ihre Verpflichtungen
-     nach Absatz 3“, ohne die Planvorlagepflicht nach Abs. 4 und Jahresberichtspflicht nach Abs. 6
-     zu nennen — zwei Auslegungslesarten explizit modelliert!).
+     `Art. 23 Abs. 9` mit beiden Lesarten `bereitsInSummeEnthalten` vs. `additiv`) sowie
+     **Sanktions-Verweislücke in `Art. 23 Abs. 13`** (verpflichtet Mitgliedstaaten bis `30. 6. 2026`
+     zu Sanktionen nur für „Verstöße … gegen ihre Verpflichtungen nach Absatz 3“, obwohl Abs. 3
+     nur eine Angabe der Kommission regelt und Abs. 4/Abs. 6 ungenannt bleiben — drei
+     Auslegungslesarten explizit modelliert!).
 2. **Öffentliche Auftragsvergabe (Art. 25, Art. 49 Abs. 3, DVO (EU) 2025/1178 & DVO (EU) 2026/718):**
    * Anwendungsbereich (`Art. 25 Abs. 1 & 7`): Vergaben nach `RL 2014/23/EU`, `2014/24/EU`,
      `2014/25/EU` für Technologien nach `Art. 4 Abs. 1 Buchst. a–k`.
@@ -39,36 +41,46 @@ Modellierte Kernbestimmungen (Art. 20–34, 49):
      (`kumulativ` vs. `alternativ` für zentrale Beschaffungsstellen und `≥ 25 Mio. EUR`) sowie
      Befund zum **leergelaufenen Übergangsfenster**: `DVO (EU) 2026/718` (erlassen `20. 3. 2026`,
      fast ein Jahr nach dem gesetzlichen Stichtag `30. 3. 2025`) gilt erst ab `30. 6. 2026` und
-     regelt ausschließlich Windkraft-Rotorblätter (`≥ 70 %` Recyclingquote)!
+     regelt ausschließlich Windkraft-Rotorblätter (`≥ 70 %` Recyclingquote, eingebunden in
+     `angebotErfuelltDvo718WindAnforderung`).
    * **Resilienz-Auslöser (`Art. 25 Abs. 7 UAbs. 2`)**: `> 50 %` Lieferanteil eines einzelnen
      Drittlands **oder** `≥ 40 %` bei durchschnittlich `≥ 10 Prozentpunkten` Anstieg in zwei
      aufeinanderfolgenden Jahren → `≤ 50 %`-Wertdeckel (Endprodukt und wichtigste Bauteile) sowie
      anteilige Vertragsstrafe von mindestens `10 %` (`Art. 25 Abs. 7 Buchst. d`), vorbehaltlich des
-     GPA- und Handelsabkommen-Vorbehalts (`Art. 25 Abs. 8`).
-   * **Ausnahme-Asymmetrie (`Art. 25 Abs. 9–10` vs. `Art. 25 Abs. 11`)**: Die `> 20 %`-Kostenausnahme
-     (`Art. 25 Abs. 9 Buchst. c` i. V. m. `Abs. 10`) gilt ausdrücklich nur für `Absätze 1 bis 4`,
-     **nicht** für den Resilienzbeitrag nach `Absatz 7` (dort greift erst `Absatz 11` nach
+     GPA- und Handelsabkommen-Vorbehalts (`Art. 25 Abs. 8`). `Art. 49 Abs. 4` gilt **nicht** für
+     `Art. 25 Abs. 7` (maßgeblich ist die ausdrückliche Kommissionsfeststellung nach `Art. 29 Abs. 2`,
+     die sich praktisch auf die ab `30. 12. 2025` geltende `DVO (EU) 2025/1178` Art. 2 stützt).
+   * **Ausnahme-Asymmetrie (`Art. 25 Abs. 9–10` vs. `Art. 25 Abs. 11`)**: `Art. 25 Abs. 9` erlaubt
+     die **Abwahl per Beschluss** (`ausnahmeBeschlossenArt25Abs9 : Option Bool := none`) bei
+     Vorliegen eines Grundes nach Buchst. a–c (einschließlich technischer Inkompatibilität und der
+     `> 20 %`-Kostenvermutung nach Abs. 10) ausdrücklich nur für `Absätze 1 bis 4`, **nicht** für
+     den Resilienzbeitrag nach `Absatz 7` (dort greift erst ein Beschluss nach `Absatz 11` nach
      erfolgloser Erstausschreibung ohne geeignete Angebote!).
 3. **Auktionen für erneuerbare Energien (Art. 26 & DVO (EU) 2025/1176):**
    * Geltung ab `30. 12. 2025` (`Art. 49 Abs. 4`); obligatorische Vorqualifikation (`Art. 26 Abs. 1
      Buchst. a`), Nachhaltigkeit und Resilienz (`Art. 26 Abs. 1 Buchst. b & Abs. 2`), Gewichtung
      als Zuschlagskriterium (`≥ 5 %` je Kriterium, `15 %–30 %` kombiniert, `Art. 26 Abs. 4`),
-     Volumenquote (`≥ 30 %` des jährlichen Auktionsvolumens **oder** `≥ 6 GW` pro MS und Jahr,
-     `Art. 26 Abs. 7`, mit `≤ 10 MW`-Ausnahme nach `Abs. 10`) sowie die **`> 15 %`-Kostenausnahme**
-     (`Art. 26 Abs. 5`), die im Gegensatz zu `Art. 25 Abs. 9–10` den gesamten `Absatz 1`
-     einschließlich Resilienz erfasst!
-   * **Sekundärrechts-Ausweitung (`DVO (EU) 2025/1176` Art. 7 vs. `Art. 26 Abs. 2`)**: Während
-     `Art. 26 Abs. 2` nur den `> 50 %`-Auslöser nennt, führt `DVO (EU) 2025/1176` Art. 7 zusätzlich
-     die `≥ 40 % + 10 Pp.`-Regel, eine `> 85 %`-Bauteile-Flexibilisierung sowie in Art. 7 Abs. 3
-     eine `≥ 75 %`-Diversifizierungspflicht für Windkraft und Elektrolyseure gegenüber der VR China
-     selbst ohne Kommissionsfeststellung nach Art. 29 Abs. 2 ein.
+     mitgliedstaatliche Jahres-Volumenquote (`≥ 30 %` des bereinigten jährlichen Auktionsvolumens
+     **oder** `≥ 6 GW` pro MS und Jahr, `Art. 26 Abs. 7`, mit `≤ 10 MW`-Berechnungsausnahme nach
+     `Art. 26 Abs. 10 Satz 1` im Nenner; Einzelauktion daher über `auktionImPflichtvolumenArt26Abs7 :
+     Option Bool := none` gesteuert) sowie die **fakultative `> 15 %`-Kostenausnahme**
+     (`Art. 26 Abs. 5`, `msBeruftSichAufUnverhaeltnismaessigkeit : Option Bool := none`), die im
+     Gegensatz zu `Art. 25 Abs. 9–10` die Abwahl des gesamten `Absatz 1` einschließlich Resilienz
+     erlaubt!
+   * **Sekundärrechts-Ausweitung (`DVO (EU) 2025/1176` Art. 7 vs. `Art. 26 Abs. 2`)**: Formales
+     Vergleichstheorem zwischen Basisakt (`Art. 26 Abs. 2` kennt nur `> 50 %`) und `DVO (EU)
+     2025/1176` Art. 7 Abs. 1–3 (`≥ 40 % + 10 Pp.`, `> 85 %`-Bauteile-Regel, `≥ 75 %`-China-Regel
+     spezifisch für Onshore-Wind, Offshore-Wind und Elektrolyseure — ohne sonstige Offshore-EE und
+     ohne Brennstoffzellen!).
 4. **Andere Formen der öffentlichen Intervention (Art. 28):**
-   * Geltung ab `30. 12. 2025` (`Art. 49 Abs. 4`); Ausgleichs-Obergrenze von `5 %` bzw. `15 %` bei
+   * Geltung ab `30. 12. 2025` (`Art. 49 Abs. 4`; davor explizit `.nichtAnwendbarVorStichtag`),
+     Pflichtstruktur nach `Art. 28 Abs. 4 UAbs. 1` (Resilienz als Pflichtbestandteil + mindestens
+     eines der Kriterien a, b oder c) und Ausgleichs-Obergrenze von `5 %` bzw. `15 %` bei
      Energiearmut (`VO (EU) 2023/955`, `Art. 28 Abs. 2`).
-   * **Textliche Deckel-Asymmetrie (`Art. 28 Abs. 2`):** Begrenzt den finanziellen Zusatzausgleich
-     nach seinem Wortlaut in DE, EN und FR nur für den einleitenden Teil (Resilienz) sowie
-     `Buchstaben b und c` (Innovation und Energiesystemintegration) und lässt `Buchstabe a`
-     (ökologische Nachhaltigkeit) ungedeckelt!
+   * **Zwei Lesarten zur Deckel-Reichweite (`Art. 28 Abs. 2`, `LesartArt28Abs2`):** `gesamtDeckel`
+     (jedes Programm beruht auf dem einleitenden Teil → Gesamtdeckel) vs. `zuordnungsLesartBuchstA`
+     (nur der auf einleitenden Teil und Buchst. b/c entfallende Anteil ist gedeckelt, Buchst. a
+     bleibt ungedeckelt).
 5. **Akademien (Art. 30–31) und Reallabore für Netto-Null-Technologien (Art. 33–34):**
    * `9-Monats`-Gleichwertigkeitsprüfung der Mitgliedstaaten (`Art. 31 Abs. 1`), Kontaktstellen für
      Reallabore bis `30. 3. 2025` (`Art. 33 Abs. 1`), zwingende sofortige Aussetzung bei
@@ -76,13 +88,17 @@ Modellierte Kernbestimmungen (Art. 20–34, 49):
      Drittschadenshaftung für materielle Schäden (`Art. 33 Abs. 6`), vorrangiger KMU- und
      Start-up-Zugang (`Art. 34 Abs. 1 Buchst. a`) sowie die **Antragsrechts-Asymmetrie** zwischen
      `Art. 2 Abs. 1` (erfasst „andere innovative Technologien“) und `Art. 33 Abs. 2 Satz 2` (nennt
-     beim verpflichtenden Antragsverfahren nur „innovative Netto-Null-Technologien“).
+     beim verpflichtenden Antragsverfahren nur „innovative Netto-Null-Technologien“, gebunden an
+     das Inkrafttreten der Durchführungsrechtsakte nach `Art. 33 Abs. 3`).
 
 Nicht modelliert:
 * Individuelle Unternehmensquoten im Kommissionsbeschluss `(EU) 2025/1479` (konkrete Mengenanteile
   der 44 betroffenen Öl- und Gasproduzenten werden als Parameter übergeben).
 * Beihilferechtliche Einzelfallprüfung nach `Art. 107–108 AEUV` und WTO-Subventionsprüfung, auf die
   `Art. 25 Abs. 12`, `Art. 26 Abs. 1`, `Art. 28 Abs. 1` und `Art. 34 Abs. 2` unbeschadet verweisen.
+* `Art. 26 Abs. 10 Satz 2` (fakultative Ausnahme unterzeichneter Auktionsvolumina von Abs. 1–5)
+  und `Art. 26 Abs. 11` (Zweijahres-Quotenbestimmung für Mitgliedstaaten mit höchstens zwei
+  Auktionen pro Jahr in den vorangegangenen zwei Jahren).
 -/
 
 namespace EuLawLean.NZIA
@@ -128,8 +144,9 @@ def stichtagReallaboreUndDurchfuehrungsakte : DatumZahl := 20250330
 /-- Art. 23 Abs. 4: Vorlage der individuellen CO2-Beitragspläne (`30. Juni 2025`). -/
 def stichtagCo2Beitragsplaene : DatumZahl := 20250630
 
-/-- Art. 49 Abs. 4 & `DVO (EU) 2025/1178` Art. 2: Geltungsbeginn der Art. 26 und 28 sowie der
-    Resilienz-Bauteileliste (`30. Dezember 2025`). -/
+/-- Art. 49 Abs. 4: Geltungsbeginn ausschließlich für **Art. 26 und Art. 28** (`30. Dezember 2025`).
+    Gesondert gilt `DVO (EU) 2025/1178` Art. 2 (Liste der Endprodukte und wichtigsten spezifischen
+    Bauteile für Art. 29 Abs. 2) ebenfalls ab dem `30. Dezember 2025`. -/
 def stichtagAuktionenUndInterventionen : DatumZahl := 20251230
 
 /-- Art. 49 Abs. 3, Art. 23 Abs. 6 & 13, `DVO (EU) 2026/718` Art. 3: Ende der Übergangsbeschränkung
@@ -152,7 +169,7 @@ def stichtagZielhorizont2030 : DatumZahl := 20301231
 
 /-! ## Wörtliche Primärtext-Zitate (`02024R1735-20250817`, `32024R1735`, `32025R1477`, `32025R1176`, `32025R1178`, `32026R0718`) -/
 
-def zitat_art20_1_2 : Zitat := zitat "02024R1735-20250817" "Art. 20 Abs. 1–2"
+def zitat_art20_1 : Zitat := zitat "02024R1735-20250817" "Art. 20 Abs. 1"
   "die nicht mit einer tertiären Kohlenwasserstoffförderung kombiniert werden, eine jährliche \
   Injektionskapazität von mindestens 50 Millionen Tonnen CO2 erreicht werden."
 
@@ -183,6 +200,11 @@ def zitat_delvo1477_art1_richtlinie : Zitat := zitat "32025R1477" "Art. 1 Nr. 2"
   "den Inhaber einer Genehmigung, der einem individuellen Beitrag zu dem in Artikel 20 Absatz 1 \
   der Richtlinie (EU) 2024/1735 festgelegten unionsweiten Ziel für verfügbare \
   CO2-Injektionskapazitäten unterliegt;"
+
+def zitat_delvo1477_erwg5 : Zitat := zitat "32025R1477" "ErwG 5"
+  "Bei der Festlegung des Grenzwerts für die Förderungsmengen muss zudem den KMU besondere \
+  Aufmerksamkeit gelten und für eine gerechte Verteilung der ausgenommenen Injektionskapazität \
+  unter den Einrichtungen gesorgt werden, die einem Beitrag unterliegen."
 
 def zitat_delvo1477_art3_1 : Zitat := zitat "32025R1477" "Art. 3 Abs. 1"
   "Inhaber einer Genehmigung, die vom 1. Januar 2020 bis zum 31. Dezember 2023 weniger als 610 \
@@ -220,9 +242,14 @@ def zitat_art25_8_gpa : Zitat := zitat "02024R1735-20250817" "Art. 25 Abs. 8"
   wichtigsten spezifischen Bauteile aus Bezugsquellen stammen, die Unterzeichner dieser \
   Übereinkünfte sind."
 
-def zitat_art25_9_10 : Zitat := zitat "02024R1735-20250817" "Art. 25 Abs. 9–10"
+def zitat_art25_9 : Zitat := zitat "02024R1735-20250817" "Art. 25 Abs. 9"
   "Öffentliche Auftraggeber und Auftraggeber können ausnahmsweise beschließen, die Absätze 1 bis 4 \
   nicht anzuwenden, wenn"
+
+def zitat_art25_9_c : Zitat := zitat "02024R1735-20250817" "Art. 25 Abs. 9 Buchst. c"
+  "deren Anwendung den öffentlichen Auftraggeber oder den Auftraggeber dazu zwingen würde, \
+  Ausrüstungen anzuschaffen, die unverhältnismäßig hohe Kosten verursachen würden, oder zu \
+  technischer Inkompatibilität bei Betrieb und Wartung führen würde."
 
 def zitat_art25_10_kosten : Zitat := zitat "02024R1735-20250817" "Art. 25 Abs. 10"
   "Kostenunterschiede, die auf der Grundlage von objektiven und transparenten Daten auf über 20 % \
@@ -239,7 +266,13 @@ def zitat_art26_1 : Zitat := zitat "02024R1735-20250817" "Art. 26 Abs. 1"
   um Technologien für erneuerbare Energien handelt, nehmen die Mitgliedstaaten bei der Gestaltung \
   von Auktionen für die Nutzung von Energie aus erneuerbaren Quellen Folgendes auf:"
 
-def zitat_art26_4_5 : Zitat := zitat "02024R1735-20250817" "Art. 26 Abs. 4"
+def zitat_art26_2_uabs2 : Zitat := zitat "02024R1735-20250817" "Art. 26 Abs. 2"
+  "Auktionen tragen zur Resilienz unter Berücksichtigung des Anteils der Netto-Null-Technologie \
+  oder ihrer wichtigsten spezifischen Bauteile bei, die aus einem Drittland stammen, auf den mehr \
+  als 50 % der Lieferungen dieser spezifischen Netto-Null-Technologie oder ihrer wichtigsten \
+  spezifischen Bauteile innerhalb der Union entfallen."
+
+def zitat_art26_4 : Zitat := zitat "02024R1735-20250817" "Art. 26 Abs. 4"
   "eine Mindestgewichtung in Höhe von 5 % und eine kombinierte Gewichtung zwischen 15 % und 30 % \
   der Zuschlagskriterien zu."
 
@@ -262,11 +295,22 @@ def zitat_art28_2 : Zitat := zitat "02024R1735-20250817" "Art. 28 Abs. 2"
   Netto-Null-Technologie-Endprodukts für den Verbraucher nicht übersteigen, mit Ausnahme von \
   Programmen für Bürgerinnen und Bürger, die in Energiearmut"
 
+def zitat_art28_4 : Zitat := zitat "02024R1735-20250817" "Art. 28 Abs. 4"
+  "Grundlage für den Beitrag anderer Formen der öffentlichen Intervention zu Nachhaltigkeit und \
+  Resilienz ist ihr Beitrag zur Resilienz unter Berücksichtigung des Anteils der \
+  Netto-Null-Technologie oder ihrer wichtigsten spezifischen Bauteile, die aus einem Drittland \
+  stammen, auf den mehr als 50 % der Lieferungen dieser spezifischen Netto-Null-Technologie \
+  innerhalb der Union entfallen; und mindestens eines der folgenden Kriterien:"
+
 def zitat_art33_2 : Zitat := zitat "02024R1735-20250817" "Art. 33 Abs. 2"
   "auf Antrag eines Unternehmens, einer Organisation oder eines Konsortiums ein, das/die \
   innovative Netto-Null-Technologien entwickelt"
 
-def zitat_art33_5_6 : Zitat := zitat "02024R1735-20250817" "Art. 33 Abs. 5"
+def zitat_art33_3 : Zitat := zitat "02024R1735-20250817" "Art. 33 Abs. 3"
+  "Die Regelungen und Bedingungen für die Einrichtung und den Betrieb der Reallabore für \
+  Netto-Null-Technologien gemäß Absatz 2 werden im Wege von Durchführungsrechtsakten erlassen."
+
+def zitat_art33_5 : Zitat := zitat "02024R1735-20250817" "Art. 33 Abs. 5"
   "zu einer sofortigen Aussetzung des Entwicklungs- und Testverfahrens führen, bis dieses Risiko \
   minimiert worden ist."
 
@@ -275,11 +319,14 @@ def zitat_art33_6_haftung : Zitat := zitat "02024R1735-20250817" "Art. 33 Abs. 6
   Haftungsvorschriften der Union und der Mitgliedstaaten für materielle Schäden haftbar, die \
   Dritten aus der Testung im Reallabor für Netto-Null-Technologien entstehen."
 
-def zitat_art49_3_4 : Zitat := zitat "02024R1735-20250817" "Art. 49 Abs. 3–4"
+def zitat_art49_3 : Zitat := zitat "02024R1735-20250817" "Art. 49 Abs. 3"
   "Bis zum 30. Juni 2026 gilt Artikel 25 Absatz 1 nur für Aufträge, die von zentralen \
   Beschaffungsstellen im Sinne des Artikels 2 Absatz 1 Nummer 16 der Richtlinie 2014/24/EU und \
   Artikel 2 Absatz 1 Nummer 12 der Richtlinie 2014/25/EU geschlossen werden, und für Aufträge, \
   deren Wert 25 Mio. EUR oder mehr beträgt."
+
+def zitat_art49_4 : Zitat := zitat "02024R1735-20250817" "Art. 49 Abs. 4"
+  "Die Artikel 26 und 28 gelten ab dem 30. Dezember 2025."
 
 def zitat_oj_erwg77_uebergang : Zitat := zitat "32024R1735" "ErwG 77"
   "sollte die Anwendung der einschlägigen Bestimmungen dieser Verordnung für öffentliche Käufer, \
@@ -293,6 +340,10 @@ def zitat_oj_art23_11_vor_berichtigung : Zitat := zitat "32024R1735" "Art. 23 Ab
 def zitat_cons_art23_11_nach_berichtigung : Zitat := zitat "02024R1735-20250817" "Art. 23 Abs. 11"
   "auf der Grundlage der in Artikel 42 Absatz 1 Buchstabe d und Artikel 42 Absatz 7 genannten \
   Berichte"
+
+def zitat_dvo1176_art7_1 : Zitat := zitat "32025R1176" "Art. 7 Abs. 1"
+  "in zwei aufeinanderfolgenden Jahren um durchschnittlich mindestens 10 Prozentpunkte gestiegen \
+  sind und mindestens 40 % der Lieferungen innerhalb der Union erreichen"
 
 def zitat_dvo1176_art7_3 : Zitat := zitat "32025R1176" "Art. 7 Abs. 3"
   "mindestens 75 % der Endprodukte, die Teil des Gebots sind, die in Absatz 1 festgelegten \
@@ -361,14 +412,37 @@ theorem zaehltFuerCo2UnionszielArt20_monoton (s₁ s₂ : Co2SpeicherstaetteLage
   · exact ergebnisInfoLe_refl _
   · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hg) (optionBoolZuErgebnis_monoton hz)
 
+/-- **Auslegungslesart zur `5 %`-Bedingung in `DelVO (EU) 2025/1477` Art. 3 Abs. 1:**
+    Nach `Art. 3 Abs. 1` sind Inhaber einer `RL 94/22/EG`-Genehmigung ausgenommen, die 2020–2023
+    weniger als `610 kt` Rohöläquivalent gefördert haben *„und auf die im betreffenden Zeitraum
+    weniger als 5 % der gesamten Erdgas- und Rohölförderung in der Union entfallen“* (EN *„which
+    represent a total production … accounting for less than 5 %“*, FR *„dont la production totale …
+    représente moins de 5 %“*).
+    Als Einzelschwelle pro Einrichtung wäre die `5 %`-Bedingung neben `610 kt` praktisch redundant;
+    `ErwG 5` (*„gerechte Verteilung der ausgenommenen Injektionskapazität“*) spricht für eine
+    Gesamtschwelle über alle ausgenommenen Einrichtungen. -/
+inductive LesartDelVo1477Art3FuenfProzent where
+  /-- Einzelschwellen-Lesart: Jede einzelne Einrichtung muss sowohl `< 610 kt` als auch `< 5 %`
+      (`< 500 bp`) der gesamten EU-Förderung aufweisen. -/
+  | einzelSchwelleProEinrichtung
+  /-- Gesamtschwellen-Lesart (ErwG 5): Die Gesamtheit aller nach `< 610 kt` ausgenommenen
+      Einrichtungen darf zusammen weniger als `5 %` (`< 500 bp`) der gesamten EU-Förderung ausmachen. -/
+  | gesamtSchwelleAllerAusgenommenenErwg5
+deriving DecidableEq, Repr
+
 /-- **DelVO (EU) 2025/1477 Art. 3 Abs. 1:** Ist ein Inhaber einer Genehmigung nach `RL 94/22/EG`
-    als **ausgenommene Einrichtung** von der CO2-Beitragspflicht befreit?
-    Befreiung greift **kumulativ** nur, wenn die EU-Förderung 2020–2023 **unter 610 kt** Rohöläquivalent
-    liegt **UND** weniger als **5 %** (`< 500` Basispunkte) der gesamten EU-Förderung ausmacht! -/
+    als **ausgenommene Einrichtung** von der CO2-Beitragspflicht befreit? -/
 def istAusgenommeneEinrichtungArt23
-    (foerderung2020_2023Kt : Nat) (anteilAnEuGesamtfoerderungBp : Nat) : Bool :=
-  foerderung2020_2023Kt < schwelleOelGasBefreiungKt &&
-  anteilAnEuGesamtfoerderungBp < schwelleOelGasBefreiungAnteilBp
+    (lesart : LesartDelVo1477Art3FuenfProzent)
+    (foerderungEinrichtungKt : Nat)
+    (einzelAnteilEuGesamtBp : Nat)
+    (summeAusgenommenerAnteilEuGesamtBp : Nat) : Bool :=
+  foerderungEinrichtungKt < schwelleOelGasBefreiungKt &&
+  match lesart with
+  | .einzelSchwelleProEinrichtung =>
+    einzelAnteilEuGesamtBp < schwelleOelGasBefreiungAnteilBp
+  | .gesamtSchwelleAllerAusgenommenenErwg5 =>
+    summeAusgenommenerAnteilEuGesamtBp < schwelleOelGasBefreiungAnteilBp
 
 /-- Exakte ganzzahlige pro-rata-Berechnung des individuellen Jahresbeitrags in **Kilotonnen CO2/Jahr**
     (`50 000 kt = 50 Mio. t`) gemäß **`DelVO (EU) 2025/1477` Art. 4 Abs. 2** (Abrundung auf ganze kt;
@@ -390,18 +464,42 @@ def msBefreiungZulaessigArt23Abs7
   antragsDatum ≤ stichtagCo2BefreiungUndAuktionsBewertung &&
   lokaleGenehmigteFidKapazitaetKt > summeIndividuellerBeitraegeKt
 
-/-- **Art. 23 Abs. 9 (Doppelzählungs-Sperre):** Eine nach Abs. 8 befreite Einrichtung darf
-    Drittvereinbarungen nach Abs. 5 Buchst. b–c nur für Kapazitäten schließen, die die Summe aus
-    ihrem befreiten Eigenbeitrag und den ausgenommenen Beiträgen strikt übersteigen. -/
+/-- **Auslegungslesart zur Doppelzählungs-Sperre in `Art. 23 Abs. 9`:**
+    Nach `Art. 23 Abs. 9` dürfen gemäß Abs. 8 befreite Einrichtungen Vereinbarungen nach Abs. 5
+    Buchst. b–c nur für Kapazitäten schließen, *„die den individuellen Beitrag, von dem sie befreit
+    sind, und die Summe der einzelnen Beiträge, die ausgenommen wurden, übersteigen“*.
+    Je nachdem, ob der eigene befreite Beitrag bereits in der Summe der ausgenommenen Beiträge
+    enthalten ist oder gesondert addiert wird, ergeben sich unterschiedliche Schwellenwerte. -/
+inductive LesartArt23Abs9BefreiteSumme where
+  /-- Der eigene befreite Beitrag ist bereits Teil der Gesamtsumme aller ausgenommenen Beiträge
+      (Vermeidung einer Doppelzählung des eigenen Anteils; maßgeblich ist `max eigener summe`). -/
+  | bereitsInSummeEnthalten
+  /-- Additiv-wörtliche Lesart: Eigener befreiter Beitrag zuzüglich einer gesonderten Summe
+      weiterer ausgenommener Beiträge (`eigener + summe`). -/
+  | additiv
+deriving DecidableEq, Repr
+
+/-- **Art. 23 Abs. 9 (Doppelzählungs-Sperre):** Prüft unter beiden Auslegungslesarten, ob eine
+    nach Abs. 8 befreite Einrichtung eine Drittvereinbarung nach Abs. 5 Buchst. b–c schließen darf. -/
 def drittvereinbarungZulaessigArt23Abs9
-    (kapazitaetKt : Nat) (eigenerBefreiterBeitragKt : Nat) (summeAusgenommenerBeitraegeKt : Nat) : Bool :=
-  kapazitaetKt > eigenerBefreiterBeitragKt + summeAusgenommenerBeitraegeKt
+    (lesart : LesartArt23Abs9BefreiteSumme)
+    (kapazitaetKt : Nat)
+    (eigenerBefreiterBeitragKt : Nat)
+    (summeAusgenommenerBeitraegeKt : Nat) : Bool :=
+  match lesart with
+  | .bereitsInSummeEnthalten =>
+    kapazitaetKt > max eigenerBefreiterBeitragKt summeAusgenommenerBeitraegeKt
+  | .additiv =>
+    kapazitaetKt > eigenerBefreiterBeitragKt + summeAusgenommenerBeitraegeKt
 
 /-- **Auslegungslesart zur Sanktions-Verweislücke in `Art. 23 Abs. 13`:**
     `Art. 23 Abs. 13` verpflichtet die Mitgliedstaaten bis `30. 6. 2026` zu Sanktionen bei
     *„Verstößen der in Artikel 23 Absatz 1 genannten Einrichtungen gegen ihre Verpflichtungen nach
-    Absatz 3“* (DE/EN/FR wortgleich!). `Absatz 3` regelt aber allein die Festlegung durch die
-    Kommission, während Planvorlage (`Abs. 4`) und Jahresberichte (`Abs. 6`) eigene Pflichten sind. -/
+    Absatz 3“* (DE/EN/FR wortgleich!).
+    `Absatz 3` normiert jedoch überhaupt **keine** Pflicht der Einrichtungen (*„Die Kommission gibt
+    … die Beiträge … an“*); selbst die Kernpflicht zur Bereitstellung der Injektionskapazität ergibt
+    sich erst über eine teleologische Brücke zu `Absatz 1`, während Planvorlage (`Abs. 4`) und
+    Jahresberichte (`Abs. 6`) ganz ungenannt bleiben. -/
 inductive Art23VerstossTyp where
   /-- Nichterfüllung des nach Art. 23 Abs. 1 & 3 festgelegten individuellen Injektionsbeitrags. -/
   | nichterfuellungBeitragAbs1Und3
@@ -412,11 +510,16 @@ inductive Art23VerstossTyp where
 deriving DecidableEq, Repr
 
 inductive LesartArt23Abs13Sanktionen where
-  /-- Enge Wortlautlesart (nulla poena / Bestimmtheitsgrundsatz): Art. 23 Abs. 13 erfasst nur
-      Verstöße gegen die nach Abs. 3 festgelegte Beitragspflicht selbst, nicht Abs. 4 oder Abs. 6. -/
-  | engNachWortlautNurAbs3
-  /-- Weite Effet-utile-Lesart: Auch begleitende Plan- und Berichtspflichten (Abs. 4, 6) gelten
-      als sanktionsbewehrte Annex-Pflichten zu Abs. 3. -/
+  /-- Strenge Wortlautlesart (nulla poena / Bestimmtheitsgrundsatz): Art. 23 Abs. 3 enthält nur
+      eine Angabepflicht der Kommission, keine Verpflichtung der Einrichtungen → ohne teleologische
+      Brücke zu Abs. 1 greift Art. 23 Abs. 13 für keinen Verstoßtyp. -/
+  | strengWoertlichAbs3OhneEinrichtungspflicht
+  /-- Teleologische Kernpflicht-Lesart: Abs. 3 wird über Abs. 1 als Verweis auf die individuelle
+      Injektionsbeitragspflicht gelesen; Abs. 4 (Plan) und Abs. 6 (Bericht) bleiben jedoch mangels
+      Nennung sanktionsfrei. -/
+  | teleologischKernpflichtAbs1UeberAbs3
+  /-- Weite Effet-utile-Lesart: Neben der Kernpflicht (Abs. 1/3) gelten auch begleitende Plan-
+      und Berichtspflichten (Abs. 4, Abs. 6) als sanktionsbewehrte Annex-Pflichten. -/
   | weitEffetUtileInklAbs4Und6
 deriving DecidableEq, Repr
 
@@ -425,21 +528,32 @@ def sanktionspflichtigArt23Abs13
   if datum < stichtagVergabeVollgeltungUndCo2Sanktionen then
     false
   else
-    match verstoss with
-    | .nichterfuellungBeitragAbs1Und3 => true
-    | .verstossPlanvorlageAbs4 | .verstossFortschrittsberichtAbs6 =>
-      lesart == .weitEffetUtileInklAbs4Und6
+    match lesart, verstoss with
+    | .strengWoertlichAbs3OhneEinrichtungspflicht, _ => false
+    | .teleologischKernpflichtAbs1UeberAbs3, .nichterfuellungBeitragAbs1Und3 => true
+    | .teleologischKernpflichtAbs1UeberAbs3, _ => false
+    | .weitEffetUtileInklAbs4Und6, _ => true
 
 theorem co2_speicherung_beidseitige_grenzen :
-    istAusgenommeneEinrichtungArt23 609 499 = true ∧
-    istAusgenommeneEinrichtungArt23 610 499 = false ∧
-    istAusgenommeneEinrichtungArt23 609 500 = false ∧
+    -- DelVO 2025/1477 Art. 3 Abs. 1: realistischer Einzelanteil 30 bp (0,30 %) bei 609 kt vs. 610 kt;
+    -- Lesarten-Divergenz bei 500 bp (5,00 %) Gesamtsumme aller Ausgenommenen (ErwG 5):
+    istAusgenommeneEinrichtungArt23 .einzelSchwelleProEinrichtung 609 30 499 = true ∧
+    istAusgenommeneEinrichtungArt23 .gesamtSchwelleAllerAusgenommenenErwg5 609 30 499 = true ∧
+    istAusgenommeneEinrichtungArt23 .einzelSchwelleProEinrichtung 609 30 500 = true ∧
+    istAusgenommeneEinrichtungArt23 .gesamtSchwelleAllerAusgenommenenErwg5 609 30 500 = false ∧
+    istAusgenommeneEinrichtungArt23 .einzelSchwelleProEinrichtung 610 30 499 = false ∧
+    istAusgenommeneEinrichtungArt23 .gesamtSchwelleAllerAusgenommenenErwg5 610 30 499 = false ∧
     individuellerCo2BeitragKtProJahr 1000 5000 = 10_000 ∧
     msBefreiungZulaessigArt23Abs7 20271231 5001 5000 = true ∧
     msBefreiungZulaessigArt23Abs7 20271231 5000 5000 = false ∧
     msBefreiungZulaessigArt23Abs7 20280101 5001 5000 = false ∧
-    drittvereinbarungZulaessigArt23Abs9 300 100 200 = false ∧
-    drittvereinbarungZulaessigArt23Abs9 301 100 200 = true ∧
+    -- Art. 23 Abs. 9: P7 (250 / 100 / 200) unter beiden Lesarten + Grenzen:
+    drittvereinbarungZulaessigArt23Abs9 .bereitsInSummeEnthalten 200 100 200 = false ∧
+    drittvereinbarungZulaessigArt23Abs9 .bereitsInSummeEnthalten 201 100 200 = true ∧
+    drittvereinbarungZulaessigArt23Abs9 .bereitsInSummeEnthalten 250 100 200 = true ∧
+    drittvereinbarungZulaessigArt23Abs9 .additiv 250 100 200 = false ∧
+    drittvereinbarungZulaessigArt23Abs9 .additiv 300 100 200 = false ∧
+    drittvereinbarungZulaessigArt23Abs9 .additiv 301 100 200 = true ∧
     zaehltFuerCo2UnionszielArt20
       { inUnionOderAwzOderFestlandsockel := true
         genehmigtNachRl2009_31 := some true
@@ -452,9 +566,12 @@ theorem co2_speicherung_beidseitige_grenzen :
         kombiniertMitTertiaererFoerderungEor := false
         ausgelegtFuerBetriebJahre := 5
         fairerOffenerZugangGesichert := some true } = .ja ∧
-    sanktionspflichtigArt23Abs13 20260629 .engNachWortlautNurAbs3 .nichterfuellungBeitragAbs1Und3 = false ∧
-    sanktionspflichtigArt23Abs13 20260630 .engNachWortlautNurAbs3 .nichterfuellungBeitragAbs1Und3 = true ∧
-    sanktionspflichtigArt23Abs13 20260630 .engNachWortlautNurAbs3 .verstossFortschrittsberichtAbs6 = false ∧
+    -- Art. 23 Abs. 13: alle drei Lesarten (streng wörtlich vs. teleologisch Abs. 1 vs. weit Abs. 4/6):
+    sanktionspflichtigArt23Abs13 20260629 .teleologischKernpflichtAbs1UeberAbs3 .nichterfuellungBeitragAbs1Und3 = false ∧
+    sanktionspflichtigArt23Abs13 20260630 .strengWoertlichAbs3OhneEinrichtungspflicht .nichterfuellungBeitragAbs1Und3 = false ∧
+    sanktionspflichtigArt23Abs13 20260630 .teleologischKernpflichtAbs1UeberAbs3 .nichterfuellungBeitragAbs1Und3 = true ∧
+    sanktionspflichtigArt23Abs13 20260630 .teleologischKernpflichtAbs1UeberAbs3 .verstossPlanvorlageAbs4 = false ∧
+    sanktionspflichtigArt23Abs13 20260630 .teleologischKernpflichtAbs1UeberAbs3 .verstossFortschrittsberichtAbs6 = false ∧
     sanktionspflichtigArt23Abs13 20260630 .weitEffetUtileInklAbs4Und6 .verstossFortschrittsberichtAbs6 = true := by
   decide
 
@@ -511,9 +628,22 @@ structure VergabeLageArt25 where
   dientArt26Auktionsprojekt : Bool := false
   /-- `DVO (EU) 2026/718` Art. 2 Abs. 1: Recyclingquote der Windkraft-Rotorblätter in % (falls relevant). -/
   rotorblattRecyclingQuoteProzent : Option Nat := none
-  /-- Art. 25 Abs. 9 Buchst. a–b: Monopol ohne Alternative oder erfolglose Vor-Ausschreibung binnen 2 Jahren? -/
-  ausnahmeMonopolOderVorverfahrenArt25Abs9ab : Bool := false
-  /-- Art. 25 Abs. 9 Buchst. c & Abs. 10: Geschätzter Kostenunterschied in % (`> 20 %` unverhältnismäßig). -/
+  /-- Art. 25 Abs. 9: Hat der öffentliche Auftraggeber / Auftraggeber ausnahmsweise **beschlossen**,
+      die Absätze 1 bis 4 nicht anzuwenden? („können ausnahmsweise beschließen“ — Ermessensentscheidung,
+      ohne `some true`/`some false` bleibt das Ergebnis bei möglichem Grund `.offen`!) -/
+  ausnahmeBeschlossenArt25Abs9 : Option Bool := none
+  /-- Art. 25 Abs. 9 Buchst. a: Monopol eines einzigen Wirtschaftsteilnehmers ohne vernünftige
+      Alternative oder Ersatzlösung (keine künstliche Wettbewerbseinschränkung)? -/
+  monopolOhneAlternativeArt25Abs9a : Option Bool := none
+  /-- Art. 25 Abs. 9 Buchst. b: Erfolglose ähnliche Vorausschreibung desselben Auftraggebers
+      binnen 2 Jahren ohne geeignete Angebote/Teilnahmeanträge? -/
+  erfolgloseVorausschreibungArt25Abs9b : Option Bool := none
+  /-- Art. 25 Abs. 9 Buchst. c Var. 2: Würde die Anwendung zu technischer Inkompatibilität bei
+      Betrieb und Wartung führen? -/
+  technischeInkompatibilitaetArt25Abs9c : Option Bool := none
+  /-- Art. 25 Abs. 9 Buchst. c Var. 1 & Abs. 10: Geschätzter Kostenunterschied in % (`> 20 %`
+      dient als Vermutungsgrundlage für unverhältnismäßig hohe Kosten, bewirkt aber erst bei
+      Abwahlbeschluss nach Abs. 9 die Nichtanwendung von Abs. 1–4!). -/
   geschaetzterKostenunterschiedProzent : Option Nat := none
   /-- Art. 25 Abs. 7 UAbs. 2: Kommissionsfeststellung nach Art. 29 Abs. 2 über Drittlandsanteil (`%`)
       und durchschnittlichen 2-Jahres-Anstieg (`Pp.`). -/
@@ -523,8 +653,11 @@ structure VergabeLageArt25 where
       stammen die Produkte aus einem Unterzeichnerstaat? -/
   gpaOderHandelsabkommenBefreitArt25Abs8 : Bool := false
   /-- Art. 25 Abs. 11: Blieb eine frühere Ausschreibung *wegen* Anwendung des Abs. 7 ohne
-      geeignete Angebote (Ausnahme-Freigabe für Folgevergabe)? -/
+      geeignete Angebote (Voraussetzung einer ausnahmsweisen Abwahl für die Folgevergabe)? -/
   vorangehendeAusschreibungOhneAngeboteArt25Abs11 : Bool := false
+  /-- Art. 25 Abs. 11 Buchst. b: Hat der Auftraggeber daraufhin ausnahmsweise **beschlossen**,
+      Absatz 7 in der Folgevergabe nicht anzuwenden? -/
+  ausnahmeBeschlossenArt25Abs11 : Option Bool := none
 deriving DecidableEq, Repr
 
 /-- Prüft, ob **Art. 25 Abs. 1** am Stichtag zeitlich und persönlich nach **Art. 49 Abs. 3**
@@ -546,10 +679,26 @@ def art25Abs1AktivNachArt49Abs3 (lesart : LesartArt49Abs3Und) (v : VergabeLageAr
     | .alternativZbsOder25Mio =>
       v.istZentraleBeschaffungsstelle || v.auftragswertEur ≥ schwelleVergabeUebergangEur
 
+/-- Prüft, ob mindestens ein gesetzlicher Ausnahmegrund nach **Art. 25 Abs. 9 Buchst. a–c**
+    (einschließlich technischer Inkompatibilität und der `> 20 %`-Kostenvermutung nach Abs. 10)
+    vorliegt. -/
+def ausnahmeGrundArt25Abs9Vorliegend (v : VergabeLageArt25) : Ergebnis :=
+  let grundA := optionBoolZuErgebnis v.monopolOhneAlternativeArt25Abs9a
+  let grundB := optionBoolZuErgebnis v.erfolgloseVorausschreibungArt25Abs9b
+  let grundCInkomp := optionBoolZuErgebnis v.technischeInkompatibilitaetArt25Abs9c
+  let grundCKosten : Ergebnis :=
+    match v.geschaetzterKostenunterschiedProzent with
+    | none => .offen
+    | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenVergabeProzent)
+  ergebnisOder (ergebnisOder grundA grundB) (ergebnisOder grundCKosten grundCInkomp)
+
 /-- Prüft, ob eine **verbindliche Mindestanforderung an die ökologische Nachhaltigkeit** nach
     **Art. 25 Abs. 1 i. V. m. DVO (EU) 2026/718** (Stand März 2026: ausschließlich Onshore- und
-    Offshore-Windkraft-Rotorblätter `≥ 70 %`, gültig erst ab `30. 6. 2026`) tatsächlich greift und nicht durch
-    **Art. 25 Abs. 9–10** (`> 20 %` Kostenunterschied) ausgeschlossen wird. -/
+    Offshore-Windkraft-Rotorblätter `≥ 70 %`, gültig erst ab `30. 6. 2026`) greift und nicht durch
+    einen **Abwahlbeschluss nach Art. 25 Abs. 9–10** (`ausnahmeBeschlossenArt25Abs9 = some true`
+    bei vorliegendem Grund nach Buchst. a–c) abbedungen wird.
+    Der `> 20 %`-Kostenunterschied dient gemäß `Art. 25 Abs. 10` nur als Vermutungsbasis: ohne
+    Abwahlbeschluss (`none`) ergibt sich bei vorliegendem oder offenem Grund ehrlich `.offen`. -/
 def art25UmweltMindestanforderungVerbindlich
     (lesart : LesartArt49Abs3Und) (v : VergabeLageArt25) : Ergebnis :=
   if !art25Abs1AktivNachArt49Abs3 lesart v then
@@ -560,12 +709,11 @@ def art25UmweltMindestanforderungVerbindlich
   else if v.technologie != .windUndOffshoreEE then
     -- Stand DVO (EU) 2026/718 nur Windkraft geregelt (Batterien/Wärmepumpen/PV ausgenommen bzw. offen)
     .nein
-  else if v.ausnahmeMonopolOderVorverfahrenArt25Abs9ab then
-    .nein
   else
-    match v.geschaetzterKostenunterschiedProzent with
-    | none => .offen
-    | some k => boolZuErgebnis (k ≤ schwelleUnverhaeltnismaessigeKostenVergabeProzent)
+    let ausnahmeWirksam :=
+      ergebnisUnd (optionBoolZuErgebnis v.ausnahmeBeschlossenArt25Abs9)
+                  (ausnahmeGrundArt25Abs9Vorliegend v)
+    ergebnisNicht ausnahmeWirksam
 
 /-- Prüft den **Resilienz-Auslöser nach Art. 25 Abs. 7 UAbs. 2**:
     `> 50 %` Lieferanteil aus einem einzelnen Drittland **ODER** (`≥ 40 %` **UND** durchschnittlicher
@@ -577,21 +725,32 @@ def resilienzAusloeserArt25Abs7Erfuellt (anteilProzent : Nat) (zweiJahresAnstieg
 
 /-- Prüft, ob die **verbindlichen Resilienzklauseln nach Art. 25 Abs. 7 UAbs. 2 Buchst. a–d**
     aufzunehmen sind.
-    **Zentraler Normbefund:** Die `> 20 %`-Kostenausnahme aus `Art. 25 Abs. 9 Buchst. c` & `Abs. 10`
-    gilt ausdrücklich nur für `Absätze 1 bis 4`, **nicht** für `Absatz 7`! Eine Befreiung von
-    `Absatz 7` besteht nur bei GPA-Bezug (`Abs. 8`) oder nach erfolgloser Vorausschreibung (`Abs. 11`). -/
+    * **Zeitliche Geltung (`NZ-6`):** `Art. 49 Abs. 4` gilt nur für `Art. 26 und 28`, nicht für
+      `Art. 25 Abs. 7`! Maßgeblich ist die allgemeine Geltung ab `29. 6. 2024` (`Art. 49 Abs. 2`)
+      sowie das Vorliegen einer Kommissionsfeststellung nach `Art. 29 Abs. 2` (die sich praktisch
+      auf die ab `30. 12. 2025` geltende Liste der `DVO (EU) 2025/1178` Art. 2 stützt, hier aber
+      über das explizite Eingabefeld `kommissionDrittlandAnteilProzent` abgebildet wird).
+    * **Ausnahme-Asymmetrie (`Art. 25 Abs. 9–10` vs. `Abs. 7 & 11`):** Die fakultative
+      Abwahlmöglichkeit per Beschluss nach `Art. 25 Abs. 9–10` (u. a. bei `> 20 %`
+      Kostenunterschied) gilt ausdrücklich nur für `Absätze 1 bis 4`, **nicht** für `Absatz 7`!
+      Eine Befreiung von `Absatz 7` besteht nur bei GPA- oder Handelsabkommen-Bezug (`Abs. 8`) oder
+      durch ausnahmsweisen Beschluss nach erfolgloser Vorausschreibung (`Abs. 11 Buchst. b`). -/
 def art25ResilienzPflichtAbs7 (v : VergabeLageArt25) : Ergebnis :=
-  if v.datum < stichtagAuktionenUndInterventionen ||
+  if v.datum < stichtagInkrafttretenUndGeltung ||
      v.richtlinie == .ausserhalbVergabeRichtlinien ||
      !v.technologie.inArt25VergabeKatalog ||
      v.dientArt26Auktionsprojekt ||
-     v.gpaOderHandelsabkommenBefreitArt25Abs8 ||
-     v.vorangehendeAusschreibungOhneAngeboteArt25Abs11 then
+     v.gpaOderHandelsabkommenBefreitArt25Abs8 then
     .nein
   else
-    match v.kommissionDrittlandAnteilProzent with
-    | none => .offen
-    | some p => boolZuErgebnis (resilienzAusloeserArt25Abs7Erfuellt p v.kommissionZweiJahresAnstiegPp)
+    let abs11Abwahl :=
+      ergebnisUnd (boolZuErgebnis v.vorangehendeAusschreibungOhneAngeboteArt25Abs11)
+                  (optionBoolZuErgebnis v.ausnahmeBeschlossenArt25Abs11)
+    let ausloeser : Ergebnis :=
+      match v.kommissionDrittlandAnteilProzent with
+      | none => .offen
+      | some p => boolZuErgebnis (resilienzAusloeserArt25Abs7Erfuellt p v.kommissionZweiJahresAnstiegPp)
+    ergebnisUnd (ergebnisNicht abs11Abwahl) ausloeser
 
 /-- Prüft die Mindesthöhe der anteiligen Vertragsstrafe nach **Art. 25 Abs. 7 Buchst. d** (`≥ 10 %`). -/
 def strafgebuehrArt25Abs7dAusreichend (strafgebuehrProzent : Nat) : Bool :=
@@ -601,51 +760,140 @@ def strafgebuehrArt25Abs7dAusreichend (strafgebuehrProzent : Nat) : Bool :=
 def rotorblattRecyclingKonformDvo718 (quoteProzent : Nat) : Bool :=
   quoteProzent ≥ mindestRecyclingQuoteWindRotorblaetterProzent
 
+/-- Prüft, ob das Angebot die verbindliche Windkraft-Mindestanforderung (`≥ 70 %` Recyclingquote
+    nach **`DVO (EU) 2026/718` Art. 2 Abs. 1**) einhält, indem `v.rotorblattRecyclingQuoteProzent`
+    unmittelbar mit `art25UmweltMindestanforderungVerbindlich` verknüpft wird (Kleene-Implikation:
+    greift keine Pflicht → `.ja`; greift die Pflicht → Prüfung von `≥ 70 %`; bei `none` → `.offen`). -/
+def angebotErfuelltDvo718WindAnforderung
+    (lesart : LesartArt49Abs3Und) (v : VergabeLageArt25) : Ergebnis :=
+  let verbindlich := art25UmweltMindestanforderungVerbindlich lesart v
+  let quoteOk : Ergebnis :=
+    match v.rotorblattRecyclingQuoteProzent with
+    | none => .offen
+    | some q => boolZuErgebnis (rotorblattRecyclingKonformDvo718 q)
+  ergebnisOder (ergebnisNicht verbindlich) quoteOk
+
 theorem art25UmweltMindestanforderungVerbindlich_monoton
-    (lesart : LesartArt49Abs3Und) (v : VergabeLageArt25) (k : Nat)
-    (hnone : v.geschaetzterKostenunterschiedProzent = none) :
+    (lesart : LesartArt49Abs3Und) (v₁ v₂ : VergabeLageArt25)
+    (heq :
+      v₁.datum = v₂.datum ∧
+      v₁.richtlinie = v₂.richtlinie ∧
+      v₁.technologie = v₂.technologie ∧
+      v₁.istZentraleBeschaffungsstelle = v₂.istZentraleBeschaffungsstelle ∧
+      v₁.auftragswertEur = v₂.auftragswertEur ∧
+      v₁.dientArt26Auktionsprojekt = v₂.dientArt26Auktionsprojekt)
+    (hbesch : optionBoolInfoLe v₁.ausnahmeBeschlossenArt25Abs9 v₂.ausnahmeBeschlossenArt25Abs9)
+    (ha : optionBoolInfoLe v₁.monopolOhneAlternativeArt25Abs9a v₂.monopolOhneAlternativeArt25Abs9a)
+    (hb : optionBoolInfoLe v₁.erfolgloseVorausschreibungArt25Abs9b v₂.erfolgloseVorausschreibungArt25Abs9b)
+    (hc : optionBoolInfoLe v₁.technischeInkompatibilitaetArt25Abs9c v₂.technischeInkompatibilitaetArt25Abs9c)
+    (hk : optionInfoLe v₁.geschaetzterKostenunterschiedProzent v₂.geschaetzterKostenunterschiedProzent) :
     ergebnisInfoLe
-      (art25UmweltMindestanforderungVerbindlich lesart v)
-      (art25UmweltMindestanforderungVerbindlich lesart { v with geschaetzterKostenunterschiedProzent := some k }) := by
-  have hact : art25Abs1AktivNachArt49Abs3 lesart { v with geschaetzterKostenunterschiedProzent := some k } =
-      art25Abs1AktivNachArt49Abs3 lesart v := by
-    unfold art25Abs1AktivNachArt49Abs3; rfl
+      (art25UmweltMindestanforderungVerbindlich lesart v₁)
+      (art25UmweltMindestanforderungVerbindlich lesart v₂) := by
+  rcases heq with ⟨hd, hr, ht, hz, haw, hauk⟩
+  have hact : art25Abs1AktivNachArt49Abs3 lesart v₁ = art25Abs1AktivNachArt49Abs3 lesart v₂ := by
+    unfold art25Abs1AktivNachArt49Abs3
+    rw [hd, hr, ht, hz, haw, hauk]
+  have hkosten : ergebnisInfoLe
+      (match v₁.geschaetzterKostenunterschiedProzent with
+       | none => .offen
+       | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenVergabeProzent))
+      (match v₂.geschaetzterKostenunterschiedProzent with
+       | none => .offen
+       | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenVergabeProzent)) := by
+    cases h1 : v₁.geschaetzterKostenunterschiedProzent with
+    | none => exact ergebnisInfoLe_offen _
+    | some k₁ =>
+      cases h2 : v₂.geschaetzterKostenunterschiedProzent with
+      | none => rw [h1, h2] at hk; exact False.elim hk
+      | some k₂ => rw [h1, h2] at hk; subst hk; exact ergebnisInfoLe_refl _
+  have hgrund : ergebnisInfoLe (ausnahmeGrundArt25Abs9Vorliegend v₁) (ausnahmeGrundArt25Abs9Vorliegend v₂) := by
+    unfold ausnahmeGrundArt25Abs9Vorliegend
+    apply ergebnisOder_monoton
+    · exact ergebnisOder_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolZuErgebnis_monoton hb)
+    · exact ergebnisOder_monoton hkosten (optionBoolZuErgebnis_monoton hc)
   unfold art25UmweltMindestanforderungVerbindlich
-  rw [hact, hnone]
-  dsimp only
+  rw [hact, hd, ht]
   split
   · exact ergebnisInfoLe_refl _
   · split
     · exact ergebnisInfoLe_refl _
     · split
       · exact ergebnisInfoLe_refl _
-      · split
-        · exact ergebnisInfoLe_refl _
-        · exact ergebnisInfoLe_offen _
+      · exact ergebnisNicht_monoton (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hbesch) hgrund)
 
 theorem art25ResilienzPflichtAbs7_monoton
-    (v : VergabeLageArt25) (p : Nat)
-    (hnone : v.kommissionDrittlandAnteilProzent = none) :
-    ergebnisInfoLe
-      (art25ResilienzPflichtAbs7 v)
-      (art25ResilienzPflichtAbs7 { v with kommissionDrittlandAnteilProzent := some p }) := by
+    (v₁ v₂ : VergabeLageArt25)
+    (heq :
+      v₁.datum = v₂.datum ∧
+      v₁.richtlinie = v₂.richtlinie ∧
+      v₁.technologie = v₂.technologie ∧
+      v₁.dientArt26Auktionsprojekt = v₂.dientArt26Auktionsprojekt ∧
+      v₁.kommissionZweiJahresAnstiegPp = v₂.kommissionZweiJahresAnstiegPp ∧
+      v₁.gpaOderHandelsabkommenBefreitArt25Abs8 = v₂.gpaOderHandelsabkommenBefreitArt25Abs8 ∧
+      v₁.vorangehendeAusschreibungOhneAngeboteArt25Abs11 = v₂.vorangehendeAusschreibungOhneAngeboteArt25Abs11)
+    (hp : optionInfoLe v₁.kommissionDrittlandAnteilProzent v₂.kommissionDrittlandAnteilProzent)
+    (h11 : optionBoolInfoLe v₁.ausnahmeBeschlossenArt25Abs11 v₂.ausnahmeBeschlossenArt25Abs11) :
+    ergebnisInfoLe (art25ResilienzPflichtAbs7 v₁) (art25ResilienzPflichtAbs7 v₂) := by
+  rcases heq with ⟨hd, hr, ht, hauk, hanst, hgpa, h11v⟩
   unfold art25ResilienzPflichtAbs7
-  rw [hnone]
-  dsimp only
+  rw [hd, hr, ht, hauk, hanst, hgpa, h11v]
   split
   · exact ergebnisInfoLe_refl _
-  · exact ergebnisInfoLe_offen _
+  · apply ergebnisUnd_monoton
+    · exact ergebnisNicht_monoton (ergebnisUnd_monoton (ergebnisInfoLe_refl _) (optionBoolZuErgebnis_monoton h11))
+    · cases h1 : v₁.kommissionDrittlandAnteilProzent with
+      | none => exact ergebnisInfoLe_offen _
+      | some p₁ =>
+        cases h2 : v₂.kommissionDrittlandAnteilProzent with
+        | none => rw [h1, h2] at hp; exact False.elim hp
+        | some p₂ => rw [h1, h2] at hp; subst hp; exact ergebnisInfoLe_refl _
 
-/-- **Formaler Beweis der drei zentralen Art.-25-Befunde und aller Schwellenwerte:**
+theorem angebotErfuelltDvo718WindAnforderung_monoton
+    (lesart : LesartArt49Abs3Und) (v₁ v₂ : VergabeLageArt25)
+    (heq :
+      v₁.datum = v₂.datum ∧
+      v₁.richtlinie = v₂.richtlinie ∧
+      v₁.technologie = v₂.technologie ∧
+      v₁.istZentraleBeschaffungsstelle = v₂.istZentraleBeschaffungsstelle ∧
+      v₁.auftragswertEur = v₂.auftragswertEur ∧
+      v₁.dientArt26Auktionsprojekt = v₂.dientArt26Auktionsprojekt)
+    (hbesch : optionBoolInfoLe v₁.ausnahmeBeschlossenArt25Abs9 v₂.ausnahmeBeschlossenArt25Abs9)
+    (ha : optionBoolInfoLe v₁.monopolOhneAlternativeArt25Abs9a v₂.monopolOhneAlternativeArt25Abs9a)
+    (hb : optionBoolInfoLe v₁.erfolgloseVorausschreibungArt25Abs9b v₂.erfolgloseVorausschreibungArt25Abs9b)
+    (hc : optionBoolInfoLe v₁.technischeInkompatibilitaetArt25Abs9c v₂.technischeInkompatibilitaetArt25Abs9c)
+    (hk : optionInfoLe v₁.geschaetzterKostenunterschiedProzent v₂.geschaetzterKostenunterschiedProzent)
+    (hq : optionInfoLe v₁.rotorblattRecyclingQuoteProzent v₂.rotorblattRecyclingQuoteProzent) :
+    ergebnisInfoLe
+      (angebotErfuelltDvo718WindAnforderung lesart v₁)
+      (angebotErfuelltDvo718WindAnforderung lesart v₂) := by
+  unfold angebotErfuelltDvo718WindAnforderung
+  apply ergebnisOder_monoton
+  · exact ergebnisNicht_monoton
+      (art25UmweltMindestanforderungVerbindlich_monoton lesart v₁ v₂ heq hbesch ha hb hc hk)
+  · cases h1 : v₁.rotorblattRecyclingQuoteProzent with
+    | none => exact ergebnisInfoLe_offen _
+    | some q₁ =>
+      cases h2 : v₂.rotorblattRecyclingQuoteProzent with
+      | none => rw [h1, h2] at hq; exact False.elim hq
+      | some q₂ => rw [h1, h2] at hq; subst hq; exact ergebnisInfoLe_refl _
+
+/-- **Formaler Beweis der zentralen Art.-25-Befunde und aller Schwellenwerte:**
     1. **Leergelaufenes Übergangsfenster (`Art. 49 Abs. 3` × `DVO (EU) 2026/718`):** Selbst für
        einen 30-Mio.-EUR-Windkraftauftrag einer zentralen Beschaffungsstelle am `29. 6. 2026` ist
        `art25Abs1AktivNachArt49Abs3 = true`, aber `art25UmweltMindestanforderungVerbindlich = .nein`,
        weil `DVO (EU) 2026/718` erst am `30. 6. 2026` gilt!
     2. **Kostenausnahme-Asymmetrie (`Art. 25 Abs. 9–10` vs. `Abs. 7 & 11`):** Ein geschätzter
-       Kostenunterschied von `21 %` (`> 20 %`) schaltet die Umwelt-Mindestanforderung ab (`.nein`),
-       lässt aber die **Resilienzpflicht nach Art. 25 Abs. 7 unberührt (`.ja`)**!
-    3. Beidseitige Schwellengrenzen bei `20 %`/`21 %`, `50 %`/`51 %`, `39 %`/`40 %` + `9`/`10 Pp.`,
-       `9 %`/`10 %` Vertragsstrafe, `69 %`/`70 %` Recyclingquote, `24 999 999`/`25 000 000` EUR. -/
+       Kostenunterschied von `21 %` (`> 20 %`) erlaubt die **Abwahl per Beschluss**
+       (`ausnahmeBeschlossenArt25Abs9 := some true` → Abs. 1–4 `.nein`; ohne Beschluss `none` →
+       ehrlich `.offen`!), lässt aber die **Resilienzpflicht nach Art. 25 Abs. 7 unberührt (`.ja`)**!
+       Ebenso erlaubt technische Inkompatibilität (`Buchst. c Var. 2`) eine Abwahl per Beschluss
+       auch bei `≤ 20 %` Kostenunterschied (und ohne deren Ausschluss bleibt `20 %` `.offen`).
+    3. **Keine Art.-49-Abs.-4-Datumssperre für `Art. 25 Abs. 7` (`NZ-6`):** Bei vorliegender
+       Kommissionsfeststellung (`60 %`) greift `art25ResilienzPflichtAbs7` auch am `29. 12. 2025` (`.ja`).
+    4. **Beidseitige Schwellengrenzen** bei `20 %`/`21 %`, `50 %`/`51 %`, `39 %`/`40 %` + `9`/`10 Pp.`,
+       `9 %`/`10 %` Vertragsstrafe, `69 %`/`70 %` Recyclingquote (live verdrahtet in
+       `angebotErfuelltDvo718WindAnforderung`), `24 999 999`/`25 000 000` EUR. -/
 theorem art25_vergabe_befunde_und_grenzen :
     let windZbs29Juni : VergabeLageArt25 :=
       { datum := 20260629
@@ -653,14 +901,29 @@ theorem art25_vergabe_befunde_und_grenzen :
         technologie := .windUndOffshoreEE
         istZentraleBeschaffungsstelle := true
         auftragswertEur := 30_000_000
+        monopolOhneAlternativeArt25Abs9a := some false
+        erfolgloseVorausschreibungArt25Abs9b := some false
+        technischeInkompatibilitaetArt25Abs9c := some false
         geschaetzterKostenunterschiedProzent := some 10
         kommissionDrittlandAnteilProzent := some 55 }
-    let wind21ProzentTeurer : VergabeLageArt25 :=
+    let wind21OhneBeschluss : VergabeLageArt25 :=
       { windZbs29Juni with
         datum := 20260701
+        ausnahmeBeschlossenArt25Abs9 := none
         geschaetzterKostenunterschiedProzent := some 21 }
-    let wind20ProzentTeurer : VergabeLageArt25 :=
-      { wind21ProzentTeurer with geschaetzterKostenunterschiedProzent := some 20 }
+    let wind21MitBeschluss : VergabeLageArt25 :=
+      { wind21OhneBeschluss with ausnahmeBeschlossenArt25Abs9 := some true }
+    let wind20AlleGruendeAusgeschlossen : VergabeLageArt25 :=
+      { wind21OhneBeschluss with geschaetzterKostenunterschiedProzent := some 20 }
+    let wind20InkompOffen : VergabeLageArt25 :=
+      { wind20AlleGruendeAusgeschlossen with technischeInkompatibilitaetArt25Abs9c := none }
+    let windInkompMitBeschluss : VergabeLageArt25 :=
+      { wind20AlleGruendeAusgeschlossen with
+        geschaetzterKostenunterschiedProzent := some 0
+        technischeInkompatibilitaetArt25Abs9c := some true
+        ausnahmeBeschlossenArt25Abs9 := some true }
+    let wind29Dez2025 : VergabeLageArt25 :=
+      { windZbs29Juni with datum := 20251229, kommissionDrittlandAnteilProzent := some 60 }
     let windNichtZbs25Mio : VergabeLageArt25 :=
       { windZbs29Juni with istZentraleBeschaffungsstelle := false, auftragswertEur := 25_000_000 }
     let windZbsUnter25Mio : VergabeLageArt25 :=
@@ -670,9 +933,19 @@ theorem art25_vergabe_befunde_und_grenzen :
     art25Abs1AktivNachArt49Abs3 .kumulativZbsUnd25Mio windNichtZbs25Mio = false ∧
     art25Abs1AktivNachArt49Abs3 .alternativZbsOder25Mio windNichtZbs25Mio = true ∧
     art25Abs1AktivNachArt49Abs3 .kumulativZbsUnd25Mio windZbsUnter25Mio = false ∧
-    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind20ProzentTeurer = .ja ∧
-    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind21ProzentTeurer = .nein ∧
-    art25ResilienzPflichtAbs7 wind21ProzentTeurer = .ja ∧
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind20AlleGruendeAusgeschlossen = .ja ∧
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind20InkompOffen = .offen ∧
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind21OhneBeschluss = .offen ∧
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio wind21MitBeschluss = .nein ∧
+    art25UmweltMindestanforderungVerbindlich .kumulativZbsUnd25Mio windInkompMitBeschluss = .nein ∧
+    art25ResilienzPflichtAbs7 wind21MitBeschluss = .ja ∧
+    art25ResilienzPflichtAbs7 wind29Dez2025 = .ja ∧
+    angebotErfuelltDvo718WindAnforderung .kumulativZbsUnd25Mio
+      { wind20AlleGruendeAusgeschlossen with rotorblattRecyclingQuoteProzent := none } = .offen ∧
+    angebotErfuelltDvo718WindAnforderung .kumulativZbsUnd25Mio
+      { wind20AlleGruendeAusgeschlossen with rotorblattRecyclingQuoteProzent := some 69 } = .nein ∧
+    angebotErfuelltDvo718WindAnforderung .kumulativZbsUnd25Mio
+      { wind20AlleGruendeAusgeschlossen with rotorblattRecyclingQuoteProzent := some 70 } = .ja ∧
     resilienzAusloeserArt25Abs7Erfuellt 50 0 = false ∧
     resilienzAusloeserArt25Abs7Erfuellt 51 0 = true ∧
     resilienzAusloeserArt25Abs7Erfuellt 39 10 = false ∧
@@ -702,14 +975,35 @@ def minAuktionsVolumenAbsolutMW : Nat := 6000
 /-- Art. 26 Abs. 10: Maximale Anlagengröße für die fakultative Kleinstprojekt-Ausnahme (`≤ 10 MW`). -/
 def schwelleKleinprojektAuktionMW : Nat := 10
 
-/-- `DVO (EU) 2025/1176` Art. 7 Abs. 3: Sonderquote (`≥ 75 %`) für Windkraft und Elektrolyseure
-    gegenüber der VR China ohne vorherige `> 50 %`-Feststellung der Kommission. -/
+/-- `DVO (EU) 2025/1176` Art. 7 Abs. 1 UAbs. 2 & Abs. 2 UAbs. 2: Bauteile-Sonderschwelle (`> 85 %`). -/
+def schwelleBauteileDvo1176Prozent : Nat := 85
+
+/-- `DVO (EU) 2025/1176` Art. 7 Abs. 3: Sonderquote (`≥ 75 %`) für Onshore-Windkraft,
+    Offshore-Windkraft und Elektrolyseure gegenüber der VR China ohne vorherige Feststellung
+    der Kommission nach Art. 29 Abs. 2. -/
 def chinaDiversifizierungsQuoteDvo1176Prozent : Nat := 75
 
-/-- Prüft die Jahres-Volumenquote eines Mitgliedstaats nach **Art. 26 Abs. 7** (`≥ 30 %` **ODER**
-    `≥ 6 000 MW = 6 GW`). -/
-def auktionsVolumenQuoteArt26Abs7Erfuellt (anteilProzent : Nat) (volumenMW : Nat) : Bool :=
-  anteilProzent ≥ minAuktionsVolumenAnteilProzent || volumenMW ≥ minAuktionsVolumenAbsolutMW
+/-- Prüft die Jahres-Volumenquote eines Mitgliedstaats nach **Art. 26 Abs. 7** (`≥ 30 %` des
+    bereinigten jährlichen Auktionsvolumens **ODER** `≥ 6 000 MW = 6 GW`).
+    **Art. 26 Abs. 10 Satz 1 (`≤ 10 MW`)** greift ausschließlich im **Nenner** der Berechnung des
+    jährlichen Auktionsvolumens, nicht als pauschale Einzelauktions-Ausnahme! -/
+def auktionsVolumenQuoteArt26Abs7Erfuellt
+    (volumenMitArt26KriterienMW : Nat)
+    (gesamtAuktionsVolumenMW : Nat)
+    (msNimmtKleinprojekteAusArt26Abs10 : Bool := false)
+    (kleinprojekteBis10MwVolumenMW : Nat := 0) : Bool :=
+  if volumenMitArt26KriterienMW ≥ minAuktionsVolumenAbsolutMW then
+    true
+  else
+    let nennerMW :=
+      if msNimmtKleinprojekteAusArt26Abs10 then
+        gesamtAuktionsVolumenMW - kleinprojekteBis10MwVolumenMW
+      else
+        gesamtAuktionsVolumenMW
+    if nennerMW = 0 then
+      false
+    else
+      volumenMitArt26KriterienMW * 100 ≥ minAuktionsVolumenAnteilProzent * nennerMW
 
 /-- Prüft die Gewichtungsregeln für Zuschlagskriterien nach **Art. 26 Abs. 4**
     (jedes Kriterium `≥ 5 %`, kombiniert `15 % ≤ w ≤ 30 %`; unbeschadet höherer Gewichtung der
@@ -722,97 +1016,259 @@ def zuschlagGewichtungArt26Abs4Konform
   kombinierteGewichtungProzent ≥ minGewichtungKombiniertArt26Prozent &&
   (hoehereGewichtungNachAbs2UAbs4 || kombinierteGewichtungProzent ≤ maxGewichtungKombiniertArt26Prozent)
 
-/-- Prüft, ob die **Art.-26-Abs.-1-Kriterien** (einschließlich Resilienz!) bei einer Auktion
-    anzuwenden sind.
-    Beachte den scharfen Kontrast zu `Art. 25 Abs. 9–10`: Nach **Art. 26 Abs. 5** befreit ein
-    geschätzter Kostenunterschied `> 15 %` von den gesamten Kriterien des `Absatz 1` — also
-    **einschließlich Resilienz**! -/
+/-- Sachverhalt zur Prüfung einer Einzelauktion nach **Art. 26 Abs. 1, 5, 7**.
+    * **Pflichtvolumen (`Art. 26 Abs. 7`, `NZ-2`):** Abs. 1–5 gelten nicht pauschal für jede
+      Einzelauktion, sondern für das mitgliedstaatliche Pflichtvolumen (`≥ 30 %` oder `≥ 6 GW`).
+      Ohne Angabe zu `auktionImPflichtvolumenArt26Abs7` ergibt sich ehrlich `.offen`!
+    * **Ermessensausnahme (`Art. 26 Abs. 5`, `NZ-1`):** Kostenunterschiede `> 15 %` dienen nur als
+      Vermutungsgrundlage (*„können … als unverhältnismäßig angesehen werden“*); erst bei
+      Inanspruchnahme durch den Mitgliedstaat (`msBeruftSichAufUnverhaeltnismaessigkeit := some true`)
+      entfallen die gesamten Kriterien des `Absatz 1` einschließlich Resilienz! -/
 structure AuktionsLageArt26 where
   datum : DatumZahl
   technologie : NettoNullTechnologieArt4
   istErneuerbareEnergie : Option Bool := none
   maxProjektgroesseMW : Nat
-  msNimmtKleinprojekteAusArt26Abs10 : Bool := false
+  /-- Hat der Mitgliedstaat diese Auktion in das Pflichtvolumen nach Art. 26 Abs. 7 (`≥ 30 %`
+      oder `≥ 6 GW`) einbezogen? Ohne Angabe → `.offen`. -/
+  auktionImPflichtvolumenArt26Abs7 : Option Bool := none
+  /-- Art. 26 Abs. 5: Beruft sich der Mitgliedstaat auf unverhältnismäßig hohe Kosten?
+      (`> 15 %` dient als Vermutungsbasis; ohne `some true` ergibt sich bei `> 15 %` `.offen`!) -/
+  msBeruftSichAufUnverhaeltnismaessigkeit : Option Bool := none
   geschaetzterKostenunterschiedProzent : Option Nat := none
 deriving DecidableEq, Repr
 
 def art26KriterienVerbindlich (a : AuktionsLageArt26) : Ergebnis :=
   if a.datum < stichtagAuktionenUndInterventionen ||
-     !a.technologie.inArt26AuktionsBereichBuchstABisJ ||
-     (a.msNimmtKleinprojekteAusArt26Abs10 && a.maxProjektgroesseMW ≤ schwelleKleinprojektAuktionMW) then
+     !a.technologie.inArt26AuktionsBereichBuchstABisJ then
     .nein
   else
     let eeStatus : Ergebnis :=
       match a.technologie.istErneuerbareEnergieTechnologieArt26 with
       | some b => boolZuErgebnis b
       | none => optionBoolZuErgebnis a.istErneuerbareEnergie
-    let kostenOk : Ergebnis :=
+    let pflichtVolumen : Ergebnis := optionBoolZuErgebnis a.auktionImPflichtvolumenArt26Abs7
+    let kostenVermutung : Ergebnis :=
       match a.geschaetzterKostenunterschiedProzent with
       | none => .offen
-      | some k => boolZuErgebnis (k ≤ schwelleUnverhaeltnismaessigeKostenAuktionProzent)
-    ergebnisUnd eeStatus kostenOk
+      | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenAuktionProzent)
+    let kostenPflichtBesteht : Ergebnis :=
+      ergebnisNicht (ergebnisUnd (optionBoolZuErgebnis a.msBeruftSichAufUnverhaeltnismaessigkeit)
+                                 kostenVermutung)
+    ergebnisUnd eeStatus (ergebnisUnd pflichtVolumen kostenPflichtBesteht)
 
 theorem art26KriterienVerbindlich_monoton (a₁ a₂ : AuktionsLageArt26)
     (heq :
       a₁.datum = a₂.datum ∧
       a₁.technologie = a₂.technologie ∧
-      a₁.maxProjektgroesseMW = a₂.maxProjektgroesseMW ∧
-      a₁.msNimmtKleinprojekteAusArt26Abs10 = a₂.msNimmtKleinprojekteAusArt26Abs10)
+      a₁.maxProjektgroesseMW = a₂.maxProjektgroesseMW)
     (hee : optionBoolInfoLe a₁.istErneuerbareEnergie a₂.istErneuerbareEnergie)
-    (hk : a₁.geschaetzterKostenunterschiedProzent = a₂.geschaetzterKostenunterschiedProzent) :
+    (hvol : optionBoolInfoLe a₁.auktionImPflichtvolumenArt26Abs7 a₂.auktionImPflichtvolumenArt26Abs7)
+    (hber : optionBoolInfoLe a₁.msBeruftSichAufUnverhaeltnismaessigkeit a₂.msBeruftSichAufUnverhaeltnismaessigkeit)
+    (hk : optionInfoLe a₁.geschaetzterKostenunterschiedProzent a₂.geschaetzterKostenunterschiedProzent) :
     ergebnisInfoLe (art26KriterienVerbindlich a₁) (art26KriterienVerbindlich a₂) := by
-  rcases heq with ⟨hd, ht, hm, hkl⟩
+  rcases heq with ⟨hd, ht, _⟩
+  have hkv : ergebnisInfoLe
+      (match a₁.geschaetzterKostenunterschiedProzent with
+       | none => .offen
+       | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenAuktionProzent))
+      (match a₂.geschaetzterKostenunterschiedProzent with
+       | none => .offen
+       | some k => boolZuErgebnis (k > schwelleUnverhaeltnismaessigeKostenAuktionProzent)) := by
+    cases h1 : a₁.geschaetzterKostenunterschiedProzent with
+    | none => exact ergebnisInfoLe_offen _
+    | some k₁ =>
+      cases h2 : a₂.geschaetzterKostenunterschiedProzent with
+      | none => rw [h1, h2] at hk; exact False.elim hk
+      | some k₂ => rw [h1, h2] at hk; subst hk; exact ergebnisInfoLe_refl _
   unfold art26KriterienVerbindlich
-  rw [hd, ht, hm, hkl, hk]
+  rw [hd, ht]
   split
   · exact ergebnisInfoLe_refl _
-  · apply ergebnisUnd_monoton _ (ergebnisInfoLe_refl _)
-    cases a₂.technologie.istErneuerbareEnergieTechnologieArt26 with
-    | some _ => exact ergebnisInfoLe_refl _
-    | none => exact optionBoolZuErgebnis_monoton hee
+  · apply ergebnisUnd_monoton
+    · cases a₂.technologie.istErneuerbareEnergieTechnologieArt26 with
+      | some _ => exact ergebnisInfoLe_refl _
+      | none => exact optionBoolZuErgebnis_monoton hee
+    · apply ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hvol)
+      exact ergebnisNicht_monoton (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hber) hkv)
 
-/-- **DVO (EU) 2025/1176 Art. 7 Abs. 3 vs. Art. 26 Abs. 2:** Zeigt die gezielte Ausweitung des
-    Resilienzkriteriums im Durchführungsrecht auf Onshore-Wind, Offshore-Wind und Elektrolyseure
-    (Mindestanteil `75 %` diversifiziert gegenüber der VR China, selbst wenn die Kommission keine
-    `> 50 %`-Feststellung nach Art. 29 Abs. 2 getroffen hat!). -/
+/-- Spezifische Auktions-Untertechnologien nach **`DVO (EU) 2025/1176` Art. 7 Abs. 1 & 3**:
+    trennt ausdrücklich Onshore- und Offshore-Windkraft von sonstiger Offshore-EE (Gezeiten- und Wellenenergie)
+    sowie Elektrolyseure von Brennstoffzellen und sonstiger Wasserstofftechnik (`NZ-13`). -/
+inductive AuktionsUntertechnologieDvo1176 where
+  | photovoltaikSolar
+  | onshoreWindkraft
+  | offshoreWindkraft
+  | sonstigeOffshoreEeOhneWind
+  | elektrolyseur
+  | brennstoffzelleOderSonstWasserstoff
+  | waermepumpe
+  | sonstigeArt26EeTechnologie
+deriving DecidableEq, Repr
+
+/-- **`DVO (EU) 2025/1176` Art. 7 Abs. 3:** Eng auf Onshore-Windkraft, Offshore-Windkraft und
+    Elektrolyseure beschränkte China-Sonderregel (`≥ 75 %` Diversifizierung, wenn die Kommission
+    keine `> 50 %`- oder `≥ 40 % + 10 Pp.`-Feststellung nach Art. 29 Abs. 2 getroffen hat).
+    Sonstige Offshore-EE (Gezeiten/Wellen) und Brennstoffzellen fallen **nicht** darunter! -/
 def dvo1176SonderResilienzChinaGreift
-    (tech : NettoNullTechnologieArt4)
+    (unterTech : AuktionsUntertechnologieDvo1176)
     (kommissionHatUeber50Oder40Festgestellt : Bool) : Bool :=
   !kommissionHatUeber50Oder40Festgestellt &&
-  (tech == .windUndOffshoreEE || tech == .wasserstoff)
+  match unterTech with
+  | .onshoreWindkraft | .offshoreWindkraft | .elektrolyseur => true
+  | _ => false
+
+/-- Sachverhalt zum formalen Vergleich der Resilienzauslöser zwischen Basisrechtsakt
+    (**Art. 26 Abs. 2 UAbs. 2 NZIA**) und Durchführungsrechtsakt (**DVO (EU) 2025/1176 Art. 7 Abs. 1–3**). -/
+structure ResilienzTriggerLageArt26 where
+  unterTech : AuktionsUntertechnologieDvo1176
+  endproduktDrittlandAnteilProzent : Nat
+  endproduktZweiJahresAnstiegPp : Nat := 0
+  bauteilDrittlandAnteilProzent : Nat := 0
+  bauteilZweiJahresAnstiegPp : Nat := 0
+deriving DecidableEq, Repr
+
+/-- Basisrechtsakt **Art. 26 Abs. 2 UAbs. 2 NZIA**: nennt ausschließlich den `> 50 %`-Auslöser
+    (weder `≥ 40 % + 10 Pp.`, noch `> 85 %`-Bauteileschwelle, noch `≥ 75 %`-China-Sonderregel!). -/
+def resilienzAusloeserBasisaktArt26Abs2 (l : ResilienzTriggerLageArt26) : Bool :=
+  l.endproduktDrittlandAnteilProzent > schwelleResilienzAnteilProzent ||
+  l.bauteilDrittlandAnteilProzent > schwelleResilienzAnteilProzent
+
+/-- **`DVO (EU) 2025/1176` Art. 7 Abs. 1 UAbs. 1:** Endprodukt-Auslöser (`> 50 %` ODER
+    `≥ 40 %` + durchschnittlicher 2-Jahres-Anstieg `≥ 10 Pp.`). -/
+def dvo1176Art7Abs1EndproduktAusloeser (l : ResilienzTriggerLageArt26) : Bool :=
+  resilienzAusloeserArt25Abs7Erfuellt l.endproduktDrittlandAnteilProzent l.endproduktZweiJahresAnstiegPp
+
+/-- **`DVO (EU) 2025/1176` Art. 7 Abs. 1 UAbs. 2:** Zusätzliche `> 85 %`-Bauteileschwelle. -/
+def dvo1176Art7Abs1UAbs2Bauteil85 (l : ResilienzTriggerLageArt26) : Bool :=
+  dvo1176Art7Abs1EndproduktAusloeser l &&
+  l.bauteilDrittlandAnteilProzent > schwelleBauteileDvo1176Prozent
+
+/-- **`DVO (EU) 2025/1176` Art. 7 Abs. 2:** Isolierter Bauteil-Auslöser (`> 50 %` ODER
+    `≥ 40 % + 10 Pp.`), wenn Abs. 1 nicht greift. -/
+def dvo1176Art7Abs2BauteilAusloeser (l : ResilienzTriggerLageArt26) : Bool :=
+  !dvo1176Art7Abs1EndproduktAusloeser l &&
+  resilienzAusloeserArt25Abs7Erfuellt l.bauteilDrittlandAnteilProzent l.bauteilZweiJahresAnstiegPp
+
+/-- **`DVO (EU) 2025/1176` Art. 7 Abs. 3:** China-Sonderregel (`≥ 75 %`) für Onshore-Wind,
+    Offshore-Wind und Elektrolyseure bei fehlender Kommissionsfeststellung nach Abs. 1. -/
+def dvo1176Art7Abs3ChinaSonderregel (l : ResilienzTriggerLageArt26) : Bool :=
+  dvo1176SonderResilienzChinaGreift l.unterTech (dvo1176Art7Abs1EndproduktAusloeser l)
+
+/-- Greift mindestens einer der in **`DVO (EU) 2025/1176` Art. 7 Abs. 1–3** normierten
+    Resilienzauslöser? -/
+def resilienzAusloeserDvo1176Art7Aktiv (l : ResilienzTriggerLageArt26) : Bool :=
+  dvo1176Art7Abs1EndproduktAusloeser l ||
+  dvo1176Art7Abs2BauteilAusloeser l ||
+  dvo1176Art7Abs3ChinaSonderregel l
+
+/-- **Formales Vergleichstheorem (`Art. 26 Abs. 2` vs. `DVO (EU) 2025/1176 Art. 7 Abs. 1–3` —
+    B1-Nachweis für Sekundärrechts-Ausweitung):**
+    Zeigt drei scharfe Erweiterungstatbestände, in denen der Basisrechtsakt (`> 50 %`) nicht greift
+    (bzw. keine Sonderregel kennt), `DVO (EU) 2025/1176 Art. 7` aber neue Pflichten auslöst:
+    1. Dynamische `≥ 40 % + 10 Pp.`-Schwelle (Art. 7 Abs. 1 & Abs. 2) bei `40 %` / `+10 Pp.`;
+    2. Zusätzliche `> 85 %`-Bauteileschwelle (Art. 7 Abs. 1 UAbs. 2: `85 %` → `false`, `86 %` → `true`);
+    3. `≥ 75 %`-China-Regel (Art. 7 Abs. 3) ohne Kommissionsfeststellung bei `30 %` Anteil — eng
+       begrenzt auf Onshore-Wind, Offshore-Wind und Elektrolyseure (nicht für Gezeiten- oder Wellenenergie
+       und nicht für Brennstoffzellen!). -/
+theorem vergleich_art26_abs2_vs_dvo1176_art7_ausweitung :
+    let pvDynamisch40 : ResilienzTriggerLageArt26 :=
+      { unterTech := .photovoltaikSolar
+        endproduktDrittlandAnteilProzent := 40
+        endproduktZweiJahresAnstiegPp := 10 }
+    let bauteilDynamisch40 : ResilienzTriggerLageArt26 :=
+      { unterTech := .waermepumpe
+        endproduktDrittlandAnteilProzent := 20
+        bauteilDrittlandAnteilProzent := 40
+        bauteilZweiJahresAnstiegPp := 10 }
+    let pvBauteil85 : ResilienzTriggerLageArt26 :=
+      { unterTech := .photovoltaikSolar
+        endproduktDrittlandAnteilProzent := 60
+        bauteilDrittlandAnteilProzent := 85 }
+    let pvBauteil86 : ResilienzTriggerLageArt26 :=
+      { pvBauteil85 with bauteilDrittlandAnteilProzent := 86 }
+    let windOnshore30 : ResilienzTriggerLageArt26 :=
+      { unterTech := .onshoreWindkraft, endproduktDrittlandAnteilProzent := 30 }
+    let windOffshore30 : ResilienzTriggerLageArt26 :=
+      { unterTech := .offshoreWindkraft, endproduktDrittlandAnteilProzent := 30 }
+    let elektrolyseur30 : ResilienzTriggerLageArt26 :=
+      { unterTech := .elektrolyseur, endproduktDrittlandAnteilProzent := 30 }
+    let gezeitenOffshore30 : ResilienzTriggerLageArt26 :=
+      { unterTech := .sonstigeOffshoreEeOhneWind, endproduktDrittlandAnteilProzent := 30 }
+    let brennstoffzelle30 : ResilienzTriggerLageArt26 :=
+      { unterTech := .brennstoffzelleOderSonstWasserstoff, endproduktDrittlandAnteilProzent := 30 }
+    resilienzAusloeserBasisaktArt26Abs2 pvDynamisch40 = false ∧
+    dvo1176Art7Abs1EndproduktAusloeser pvDynamisch40 = true ∧
+    resilienzAusloeserDvo1176Art7Aktiv pvDynamisch40 = true ∧
+    resilienzAusloeserBasisaktArt26Abs2 bauteilDynamisch40 = false ∧
+    dvo1176Art7Abs2BauteilAusloeser bauteilDynamisch40 = true ∧
+    dvo1176Art7Abs1UAbs2Bauteil85 pvBauteil85 = false ∧
+    dvo1176Art7Abs1UAbs2Bauteil85 pvBauteil86 = true ∧
+    resilienzAusloeserBasisaktArt26Abs2 windOnshore30 = false ∧
+    dvo1176Art7Abs3ChinaSonderregel windOnshore30 = true ∧
+    resilienzAusloeserBasisaktArt26Abs2 windOffshore30 = false ∧
+    dvo1176Art7Abs3ChinaSonderregel windOffshore30 = true ∧
+    resilienzAusloeserBasisaktArt26Abs2 elektrolyseur30 = false ∧
+    dvo1176Art7Abs3ChinaSonderregel elektrolyseur30 = true ∧
+    dvo1176Art7Abs3ChinaSonderregel gezeitenOffshore30 = false ∧
+    dvo1176Art7Abs3ChinaSonderregel brennstoffzelle30 = false := by
+  decide
 
 theorem art26_auktionen_beidseitige_grenzen :
-    auktionsVolumenQuoteArt26Abs7Erfuellt 29 5999 = false ∧
-    auktionsVolumenQuoteArt26Abs7Erfuellt 30 0 = true ∧
-    auktionsVolumenQuoteArt26Abs7Erfuellt 0 6000 = true ∧
+    -- Art. 26 Abs. 7 & Abs. 10 S. 1 (≤ 10 MW nur im Nenner!):
+    auktionsVolumenQuoteArt26Abs7Erfuellt 290 1000 false 100 = false ∧
+    auktionsVolumenQuoteArt26Abs7Erfuellt 290 1000 true 100 = true ∧
+    auktionsVolumenQuoteArt26Abs7Erfuellt 300 1000 false 0 = true ∧
+    auktionsVolumenQuoteArt26Abs7Erfuellt 5999 50000 false 0 = false ∧
+    auktionsVolumenQuoteArt26Abs7Erfuellt 6000 50000 false 0 = true ∧
     zuschlagGewichtungArt26Abs4Konform 4 20 = false ∧
     zuschlagGewichtungArt26Abs4Konform 5 14 = false ∧
     zuschlagGewichtungArt26Abs4Konform 5 15 = true ∧
     zuschlagGewichtungArt26Abs4Konform 5 30 = true ∧
     zuschlagGewichtungArt26Abs4Konform 5 31 false = false ∧
     zuschlagGewichtungArt26Abs4Konform 5 31 true = true ∧
+    -- Art. 26 Abs. 1, 5, 7 (P2 & P2b):
     art26KriterienVerbindlich
       { datum := 20251229, technologie := .solar, maxProjektgroesseMW := 50,
-        geschaetzterKostenunterschiedProzent := some 10 } = .nein ∧
-    art26KriterienVerbindlich
-      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 50,
-        geschaetzterKostenunterschiedProzent := some 15 } = .ja ∧
-    art26KriterienVerbindlich
-      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 50,
-        geschaetzterKostenunterschiedProzent := some 16 } = .nein ∧
-    art26KriterienVerbindlich
-      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 10,
-        msNimmtKleinprojekteAusArt26Abs10 := true,
+        auktionImPflichtvolumenArt26Abs7 := some true,
         geschaetzterKostenunterschiedProzent := some 10 } = .nein ∧
     art26KriterienVerbindlich
       { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 11,
-        msNimmtKleinprojekteAusArt26Abs10 := true,
+        auktionImPflichtvolumenArt26Abs7 := none,
+        geschaetzterKostenunterschiedProzent := some 0 } = .offen ∧
+    art26KriterienVerbindlich
+      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 50,
+        auktionImPflichtvolumenArt26Abs7 := some true,
+        geschaetzterKostenunterschiedProzent := some 15 } = .ja ∧
+    art26KriterienVerbindlich
+      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 500,
+        auktionImPflichtvolumenArt26Abs7 := some true,
+        msBeruftSichAufUnverhaeltnismaessigkeit := none,
+        geschaetzterKostenunterschiedProzent := some 16 } = .offen ∧
+    art26KriterienVerbindlich
+      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 500,
+        auktionImPflichtvolumenArt26Abs7 := some true,
+        msBeruftSichAufUnverhaeltnismaessigkeit := some true,
+        geschaetzterKostenunterschiedProzent := some 16 } = .nein ∧
+    art26KriterienVerbindlich
+      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 500,
+        auktionImPflichtvolumenArt26Abs7 := some true,
+        msBeruftSichAufUnverhaeltnismaessigkeit := some false,
+        geschaetzterKostenunterschiedProzent := some 16 } = .ja ∧
+    art26KriterienVerbindlich
+      { datum := 20251230, technologie := .solar, maxProjektgroesseMW := 10,
+        auktionImPflichtvolumenArt26Abs7 := some true,
         geschaetzterKostenunterschiedProzent := some 10 } = .ja ∧
     art26KriterienVerbindlich
       { datum := 20251230, technologie := .wasserkraft, maxProjektgroesseMW := 50,
+        auktionImPflichtvolumenArt26Abs7 := some true,
         geschaetzterKostenunterschiedProzent := some 10 } = .nein ∧
-    dvo1176SonderResilienzChinaGreift .windUndOffshoreEE false = true ∧
-    dvo1176SonderResilienzChinaGreift .solar false = false := by
+    dvo1176SonderResilienzChinaGreift .onshoreWindkraft false = true ∧
+    dvo1176SonderResilienzChinaGreift .offshoreWindkraft false = true ∧
+    dvo1176SonderResilienzChinaGreift .elektrolyseur false = true ∧
+    dvo1176SonderResilienzChinaGreift .sonstigeOffshoreEeOhneWind false = false ∧
+    dvo1176SonderResilienzChinaGreift .brennstoffzelleOderSonstWasserstoff false = false ∧
+    dvo1176SonderResilienzChinaGreift .photovoltaikSolar false = false := by
   decide
 
 /-! ## Art. 28: Andere Formen der öffentlichen Intervention (Kaufanreize für Haushalte/Verbraucher) -/
@@ -822,38 +1278,109 @@ theorem art26_auktionen_beidseitige_grenzen :
 def maxAusgleichArt28RegulaerProzent : Nat := 5
 def maxAusgleichArt28EnergiearmutProzent : Nat := 15
 
-/-- Welches Kriterium des **Art. 28 Abs. 4 UAbs. 1** löst den zusätzlichen finanziellen Ausgleich aus?
-    **Textbefund (DE/EN/FR identisch):** `Art. 28 Abs. 2` deckelt den Ausgleich ausdrücklich nur für
-    den *einleitenden Teil* (Resilienz) sowie *Buchstaben b und c* (Innovation, Integration des
-    Energiesystems) — **Buchstabe a (ökologische Nachhaltigkeit)** ist vom `5 %`/`15 %`-Deckel
-    **nicht erfasst**! -/
-inductive KriteriumArt28Abs4 where
-  | resilienzEinleitenderTeil
-  | oekologischeNachhaltigkeitBuchstA
-  | innovationBuchstB
-  | energiesystemIntegrationBuchstC
+/-- **Auslegungslesart zur Obergrenze des zusätzlichen finanziellen Ausgleichs (`Art. 28 Abs. 2`
+    i. V. m. `Art. 28 Abs. 4 UAbs. 1`, `NZ-4`):**
+    Nach `Art. 28 Abs. 4 UAbs. 1` ist der Beitrag zur Resilienz (*einleitender Teil*) **zwingender
+    Pflichtbestandteil** jedes Förderprogramms, kombiniert mit mindestens einem der Kriterien `a`,
+    `b` oder `c` (eine Förderung allein über Buchst. a ohne Resilienz lässt das Gesetz nicht zu!).
+    `Art. 28 Abs. 2` nennt als Deckel-Bezugspunkt jedoch wortgleich in DE, EN und FR nur
+    *„einleitender Teil und Buchstaben b, und c“* — nicht Buchst. a! -/
+inductive LesartArt28Abs2 where
+  /-- Gesamt-Lesart: Weil jedes zulässige Förderprogramm nach Art. 28 Abs. 4 UAbs. 1 zwingend auf
+      dem einleitenden Teil (Resilienz) mitberuht, gilt der `5 %`/`15 %`-Deckel für den gesamten
+      zusätzlichen finanziellen Ausgleich (`ausgleichResilienzUndBCProzent + ausgleichBuchstAProzent`). -/
+  | gesamtDeckel
+  /-- Zuordnungs-Lesart: Nur der auf den einleitenden Teil (Resilienz) sowie Buchst. b und c
+      entfallende Ausgleichsanteil unterliegt der `5 %`/`15 %`-Obergrenze; ein getrennt ausgewiesener
+      Ausgleichsanteil für Buchst. a (ökologische Nachhaltigkeit) bleibt ungedeckelt. -/
+  | zuordnungsLesartBuchstA
 deriving DecidableEq, Repr
 
-def ausgleichObergrenzeArt28Abs2Eingehalten
-    (datum : DatumZahl)
-    (kriterium : KriteriumArt28Abs4)
-    (fuerEnergiearmut : Bool)
-    (zusatzAusgleichProzent : Nat) : Bool :=
-  if datum < stichtagAuktionenUndInterventionen then
-    true
-  else
-    match kriterium with
-    | .oekologischeNachhaltigkeitBuchstA => true
-    | .resilienzEinleitenderTeil | .innovationBuchstB | .energiesystemIntegrationBuchstC =>
-      zusatzAusgleichProzent ≤ (if fuerEnergiearmut then maxAusgleichArt28EnergiearmutProzent
-                                else maxAusgleichArt28RegulaerProzent)
+/-- Sachverhalt eines Förderprogramms nach **Art. 28 Abs. 1, 2 & 4**. -/
+structure FoerderprogrammArt28Lage where
+  datum : DatumZahl
+  fuerEnergiearmut : Bool := false
+  /-- Pflichtbestandteil nach Art. 28 Abs. 4 UAbs. 1 (einleitender Teil): Resilienzkriterium. -/
+  enthaeltResilienzEinleitenderTeil : Bool := true
+  /-- Art. 28 Abs. 4 UAbs. 1 Buchst. a: ökologische Nachhaltigkeit über Mindestanforderungen hinaus. -/
+  enthaeltBuchstAOekologischeNachhaltigkeit : Bool := false
+  /-- Art. 28 Abs. 4 UAbs. 1 Buchst. b: Beitrag zur Innovation. -/
+  enthaeltBuchstBInnovation : Bool := false
+  /-- Art. 28 Abs. 4 UAbs. 1 Buchst. c: Beitrag zur Integration des Energiesystems. -/
+  enthaeltBuchstCEnergiesystemIntegration : Bool := false
+  /-- Auf den einleitenden Teil (Resilienz) sowie Buchst. b und c entfallender Anteil des
+      zusätzlichen finanziellen Ausgleichs (in % der Verbraucher-Endproduktkosten). -/
+  ausgleichResilienzUndBCProzent : Nat := 0
+  /-- Auf Buchst. a (ökologische Nachhaltigkeit) entfallender Anteil des zusätzlichen finanziellen
+      Ausgleichs (in % der Verbraucher-Endproduktkosten). -/
+  ausgleichBuchstAProzent : Nat := 0
+deriving DecidableEq, Repr
 
-theorem art28_ausgleich_grenzen_und_buchst_a_asymmetrie :
-    ausgleichObergrenzeArt28Abs2Eingehalten 20251230 .resilienzEinleitenderTeil false 5 = true ∧
-    ausgleichObergrenzeArt28Abs2Eingehalten 20251230 .resilienzEinleitenderTeil false 6 = false ∧
-    ausgleichObergrenzeArt28Abs2Eingehalten 20251230 .resilienzEinleitenderTeil true 15 = true ∧
-    ausgleichObergrenzeArt28Abs2Eingehalten 20251230 .resilienzEinleitenderTeil true 16 = false ∧
-    ausgleichObergrenzeArt28Abs2Eingehalten 20251230 .oekologischeNachhaltigkeitBuchstA false 20 = true := by
+/-- Expliziter Prüfstatus für **Art. 28 Abs. 2 & 4** (trennt zeitliche Nichtanwendbarkeit vor dem
+    `30. 12. 2025` und strukturelle Unzulässigkeit ohne Resilienz sauber von „eingehalten“). -/
+inductive Art28DeckelStatus where
+  | nichtAnwendbarVorStichtag
+  | strukturArt28Abs4Unzulaessig
+  | eingehalten
+  | ueberschritten
+deriving DecidableEq, Repr
+
+def pruefeAusgleichObergrenzeArt28Abs2
+    (lesart : LesartArt28Abs2) (p : FoerderprogrammArt28Lage) : Art28DeckelStatus :=
+  if p.datum < stichtagAuktionenUndInterventionen then
+    .nichtAnwendbarVorStichtag
+  else if !p.enthaeltResilienzEinleitenderTeil ||
+          !(p.enthaeltBuchstAOekologischeNachhaltigkeit ||
+            p.enthaeltBuchstBInnovation ||
+            p.enthaeltBuchstCEnergiesystemIntegration) then
+    .strukturArt28Abs4Unzulaessig
+  else
+    let grenze :=
+      if p.fuerEnergiearmut then maxAusgleichArt28EnergiearmutProzent
+      else maxAusgleichArt28RegulaerProzent
+    let gedeckelterBetrag :=
+      match lesart with
+      | .gesamtDeckel => p.ausgleichResilienzUndBCProzent + p.ausgleichBuchstAProzent
+      | .zuordnungsLesartBuchstA => p.ausgleichResilienzUndBCProzent
+    if gedeckelterBetrag ≤ grenze then .eingehalten else .ueberschritten
+
+theorem art28_ausgleich_grenzen_und_beide_lesarten :
+    let vorStichtag : FoerderprogrammArt28Lage :=
+      { datum := 20251229
+        enthaeltResilienzEinleitenderTeil := true
+        enthaeltBuchstBInnovation := true
+        ausgleichResilienzUndBCProzent := 20 }
+    let nurBuchstAOhneResilienz : FoerderprogrammArt28Lage :=
+      { datum := 20251230
+        enthaeltResilienzEinleitenderTeil := false
+        enthaeltBuchstAOekologischeNachhaltigkeit := true
+        ausgleichBuchstAProzent := 100 }
+    let resilienzUndB5 : FoerderprogrammArt28Lage :=
+      { datum := 20251230
+        enthaeltResilienzEinleitenderTeil := true
+        enthaeltBuchstBInnovation := true
+        ausgleichResilienzUndBCProzent := 5 }
+    let resilienzUndB6 : FoerderprogrammArt28Lage :=
+      { resilienzUndB5 with ausgleichResilienzUndBCProzent := 6 }
+    let energiearmut15 : FoerderprogrammArt28Lage :=
+      { resilienzUndB5 with fuerEnergiearmut := true, ausgleichResilienzUndBCProzent := 15 }
+    let energiearmut16 : FoerderprogrammArt28Lage :=
+      { energiearmut15 with ausgleichResilienzUndBCProzent := 16 }
+    let resilienzPlusBuchstA : FoerderprogrammArt28Lage :=
+      { datum := 20251230
+        enthaeltResilienzEinleitenderTeil := true
+        enthaeltBuchstAOekologischeNachhaltigkeit := true
+        ausgleichResilienzUndBCProzent := 5
+        ausgleichBuchstAProzent := 15 }
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel vorStichtag = .nichtAnwendbarVorStichtag ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .zuordnungsLesartBuchstA vorStichtag = .nichtAnwendbarVorStichtag ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .zuordnungsLesartBuchstA nurBuchstAOhneResilienz = .strukturArt28Abs4Unzulaessig ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel resilienzUndB5 = .eingehalten ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel resilienzUndB6 = .ueberschritten ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel energiearmut15 = .eingehalten ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel energiearmut16 = .ueberschritten ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .gesamtDeckel resilienzPlusBuchstA = .ueberschritten ∧
+    pruefeAusgleichObergrenzeArt28Abs2 .zuordnungsLesartBuchstA resilienzPlusBuchstA = .eingehalten := by
   decide
 
 /-! ## Art. 30–34: Akademien und Reallabore für Netto-Null-Technologien -/
@@ -886,6 +1413,11 @@ deriving DecidableEq, Repr
 structure ReallaborLageArt33 where
   datum : DatumZahl
   technologieArt : ReallaborTechnologieArt
+  /-- Art. 33 Abs. 2 S. 2 i. V. m. Abs. 3: Sind die Durchführungsrechtsakte mit den
+      Förderfähigkeits- und Auswahlkriterien sowie dem Auswahlverfahren in Kraft?
+      (Die Frist `30. 3. 2025` in Art. 33 Abs. 1 betrifft allein die Kontaktstellen, nicht
+      die materiellen Antragsvoraussetzungen des Abs. 2 S. 2!) -/
+  durchfuehrungsakteArt33Abs3InKraft : Option Bool := none
   erfuelltAuswahlkriterienUndAusgewaehlt : Option Bool := none
   istKmuOderStartUp : Bool := false
   erheblichesRisikoFestgestelltArt33Abs5 : Option Bool := none
@@ -893,10 +1425,12 @@ structure ReallaborLageArt33 where
 deriving DecidableEq, Repr
 
 /-- Prüft, ob die Mitgliedstaaten nach **Art. 33 Abs. 2 Satz 2** auf Antrag zur Einrichtung eines
-    Reallabors verpflichtet sind. -/
+    Reallabors verpflichtet sind (gebunden an die allgemeine Geltung ab `29. 6. 2024` und das
+    Inkrafttreten der Durchführungsrechtsakte nach `Art. 33 Abs. 3`, nicht an die Kontaktstellenfrist
+    des `Art. 33 Abs. 1`). -/
 def reallaborEinrichtungAufAntragPflichtArt33
     (lesart : LesartArt33Abs2Antragsrecht) (r : ReallaborLageArt33) : Ergebnis :=
-  if r.datum < stichtagReallaboreUndDurchfuehrungsakte then
+  if r.datum < stichtagInkrafttretenUndGeltung then
     .nein
   else
     let techOk : Bool :=
@@ -907,13 +1441,21 @@ def reallaborEinrichtungAufAntragPflichtArt33
     if !techOk then
       .nein
     else
-      ergebnisUnd (optionBoolZuErgebnis r.erfuelltAuswahlkriterienUndAusgewaehlt)
-        (optionBoolNichtZuErgebnis r.aussergewoehnlichesRisikoOhneSchutzmassnahmen)
+      ergebnisUnd (optionBoolZuErgebnis r.durchfuehrungsakteArt33Abs3InKraft)
+        (ergebnisUnd (optionBoolZuErgebnis r.erfuelltAuswahlkriterienUndAusgewaehlt)
+          (optionBoolNichtZuErgebnis r.aussergewoehnlichesRisikoOhneSchutzmassnahmen))
 
 /-- Prüft, ob eine **sofortige Aussetzung** des Entwicklungs- und Testverfahrens nach
     **Art. 33 Abs. 5 Satz 3** zwingend geboten ist. -/
 def reallaborSofortigeAussetzungGebotenArt33Abs5 (r : ReallaborLageArt33) : Ergebnis :=
   optionBoolZuErgebnis r.erheblichesRisikoFestgestelltArt33Abs5
+
+theorem reallaborSofortigeAussetzungGebotenArt33Abs5_monoton
+    (r₁ r₂ : ReallaborLageArt33)
+    (h : optionBoolInfoLe r₁.erheblichesRisikoFestgestelltArt33Abs5 r₂.erheblichesRisikoFestgestelltArt33Abs5) :
+    ergebnisInfoLe (reallaborSofortigeAussetzungGebotenArt33Abs5 r₁)
+      (reallaborSofortigeAussetzungGebotenArt33Abs5 r₂) :=
+  optionBoolZuErgebnis_monoton h
 
 /-- Prüft den **vorrangigen Zugang für KMU und Start-up-Unternehmen** nach **Art. 34 Abs. 1 Buchst. a**. -/
 def reallaborVorrangKmuArt34 (lesart : LesartArt33Abs2Antragsrecht) (r : ReallaborLageArt33) : Ergebnis :=
@@ -925,36 +1467,47 @@ def reallaborVorrangKmuArt34 (lesart : LesartArt33Abs2Antragsrecht) (r : Reallab
 theorem reallaborEinrichtungAufAntragPflichtArt33_monoton
     (lesart : LesartArt33Abs2Antragsrecht) (r₁ r₂ : ReallaborLageArt33)
     (heq : r₁.datum = r₂.datum ∧ r₁.technologieArt = r₂.technologieArt)
+    (hd : optionBoolInfoLe r₁.durchfuehrungsakteArt33Abs3InKraft r₂.durchfuehrungsakteArt33Abs3InKraft)
     (ha : optionBoolInfoLe r₁.erfuelltAuswahlkriterienUndAusgewaehlt r₂.erfuelltAuswahlkriterienUndAusgewaehlt)
     (hr : optionBoolInfoLe r₁.aussergewoehnlichesRisikoOhneSchutzmassnahmen
                            r₂.aussergewoehnlichesRisikoOhneSchutzmassnahmen) :
     ergebnisInfoLe (reallaborEinrichtungAufAntragPflichtArt33 lesart r₁)
       (reallaborEinrichtungAufAntragPflichtArt33 lesart r₂) := by
-  rcases heq with ⟨hd, ht⟩
+  rcases heq with ⟨hdat, ht⟩
   unfold reallaborEinrichtungAufAntragPflichtArt33
-  rw [hd, ht]
+  rw [hdat, ht]
   split
   · exact ergebnisInfoLe_refl _
   · dsimp only
     cases r₂.technologieArt <;> dsimp only <;> split
     · exact ergebnisInfoLe_refl _
-    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr)
+    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hd)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr))
     · exact ergebnisInfoLe_refl _
-    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr)
+    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hd)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr))
     · exact ergebnisInfoLe_refl _
-    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr)
+    · exact ergebnisUnd_monoton (optionBoolZuErgebnis_monoton hd)
+        (ergebnisUnd_monoton (optionBoolZuErgebnis_monoton ha) (optionBoolNichtZuErgebnis_monoton hr))
 
 theorem reallabore_art33_34_grenzen_und_asymmetrie :
     let lageAndere : ReallaborLageArt33 :=
       { datum := 20250330
         technologieArt := .andereInnovativeArt3Nr13
+        durchfuehrungsakteArt33Abs3InKraft := some true
         erfuelltAuswahlkriterienUndAusgewaehlt := some true
         istKmuOderStartUp := true
         erheblichesRisikoFestgestelltArt33Abs5 := some true
         aussergewoehnlichesRisikoOhneSchutzmassnahmen := some false }
-    let lageVorStichtag : ReallaborLageArt33 :=
+    let lage29MaerzMitDvo : ReallaborLageArt33 :=
       { lageAndere with datum := 20250329, technologieArt := .innovativeNettoNullArt3Nr12 }
-    reallaborEinrichtungAufAntragPflichtArt33 .woertlichNurInnovativeNettoNull lageVorStichtag = .nein ∧
+    let lageOhneDvoAbs3 : ReallaborLageArt33 :=
+      { lage29MaerzMitDvo with durchfuehrungsakteArt33Abs3InKraft := none }
+    let lageDvoAbs3NochNichtInKraft : ReallaborLageArt33 :=
+      { lage29MaerzMitDvo with durchfuehrungsakteArt33Abs3InKraft := some false }
+    reallaborEinrichtungAufAntragPflichtArt33 .woertlichNurInnovativeNettoNull lage29MaerzMitDvo = .ja ∧
+    reallaborEinrichtungAufAntragPflichtArt33 .woertlichNurInnovativeNettoNull lageOhneDvoAbs3 = .offen ∧
+    reallaborEinrichtungAufAntragPflichtArt33 .woertlichNurInnovativeNettoNull lageDvoAbs3NochNichtInKraft = .nein ∧
     reallaborEinrichtungAufAntragPflichtArt33 .woertlichNurInnovativeNettoNull lageAndere = .nein ∧
     reallaborEinrichtungAufAntragPflichtArt33 .systematischAuchAndereInnovative lageAndere = .ja ∧
     reallaborVorrangKmuArt34 .systematischAuchAndereInnovative lageAndere = .ja ∧
