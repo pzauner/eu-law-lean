@@ -187,3 +187,6 @@ import EuLawLean.EUDR.CrossActBrueckenUndStichtage
 import EuLawLean.Zwangsarbeit.GeltungVerbotUndRisikodatenbank
 import EuLawLean.Zwangsarbeit.UntersuchungEntscheidungUndZoll
 import EuLawLean.Zwangsarbeit.CrossActBrueckenUndStichtage
+import EuLawLean.CER.GeltungSektorenUndEinstufung
+import EuLawLean.CER.ResilienzpflichtenVorfallUndAufsicht
+import EuLawLean.CER.CrossActBrueckenUndStichtage
