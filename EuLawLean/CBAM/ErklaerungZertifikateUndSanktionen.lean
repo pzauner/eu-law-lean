@@ -21,7 +21,8 @@ CELLAR- und Mehrsprachenprüfung (DE/EN/FR, Stand Dezember 2026):
   *„visé au paragraphe 1, deuxième alinéa“*). Absatz 1 Unterabsatz 2 regelt im Wortlaut die
   Ersatzberechnung für auktionsfreie Wochen; die Veröffentlichung der 2026-Quartalsdurchschnitte
   nach Absatz 1a ist indes über **Art. 21 Abs. 3** und **Durchführungsverordnung (EU) 2025/2548**
-  (Art. 1–2, Veröffentlichung der Quartalspreise für 2026) rechtsverbindlich abgedeckt.
+  (Art. 1 und 4 für die Quartalspreise 2026 bzw. Art. 5 und 8 für die Wochenpreise ab 2027)
+  rechtsverbindlich abgedeckt.
 * **`02023R0956-20251020` Art. 22 Abs. 1 (redaktioneller Rechtsgrundverweis auf Art. 8 nach
   Omnibus-I, `V`/`W1`):** Der Verweis in Art. 22 Abs. 1 auf **Art. 6 Abs. 2 Buchst. c** ist
   sachlich zutreffend und beabsichtigt (identisch schon in `32023R0956`), da Art. 6 Abs. 2
@@ -538,7 +539,8 @@ def preisBasisArt21 (einfuhrJahr : Nat) (auktionInKalenderwocheAngesetzt : Bool)
 /-- Dokumentiert den redaktionellen Verweis in **Art. 21 Abs. 2** (DE/EN/FR, bereits seit
     `32023R0956`, `V`/`W1`): Wörtlich nennt Abs. 2 nur `Absatz 1 Unterabsatz 2` (die auktionsfreie
     Ersatzwoche); die Veröffentlichung der 2026-Quartalspreise nach Abs. 1a ist über **Art. 21
-    Abs. 3** und **DurchfVO (EU) 2025/2548** (Art. 1–2) geregelt. -/
+    Abs. 3** und **DurchfVO (EU) 2025/2548** (Art. 1 und 4 für 2026 bzw. Art. 5 und 8 ab 2027)
+    geregelt. -/
 def art21Abs2WortlautErfasstBasis : ZertifikatsPreisBasisArt21 → Bool
   | .letzteAuktionswocheFallbackArt21Abs1UAbs2 => true
   | .wochenDurchschnittArt21Abs1 => false
@@ -826,7 +828,8 @@ theorem grenzwert_quartalsquote_50_vs_80_und_q_plus_1 :
 /-- **Redaktionsverweis in Art. 21 Abs. 2 (`V`/`W1`), Prüfpflicht nur bei tatsächlichen Emissionen
     (Art. 6 Abs. 2 Buchst. b, Art. 8 Abs. 1) sowie CO2-Preisabzug bei Standardwerten (Art. 9):**
     * Art. 21 Abs. 2 nennt im Wortlaut nur `Absatz 1 Unterabsatz 2` (Veröffentlichung der
-      2026-Quartalspreise über Art. 21 Abs. 3 & DurchfVO (EU) 2025/2548 Art. 1–2 abgedeckt).
+      2026-Quartalspreise über Art. 21 Abs. 3 & DurchfVO (EU) 2025/2548 Art. 1 und 4 (2026) bzw.
+      Art. 5 und 8 (ab 2027) abgedeckt).
     * Nach Art. 6 Abs. 2 Buchst. b & Art. 8 Abs. 1 sind ausschließlich tatsächliche Emissionen
       prüfpflichtig (`true`), Standardwerte nicht (`false`); Art. 22 Abs. 1 verweist zutreffend
       auf Art. 6 Abs. 2 Buchst. c (Netto-Zertifikate).
