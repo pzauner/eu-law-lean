@@ -1,0 +1,1164 @@
+import EuLawLean.Grundlagen.Quelle
+import EuLawLean.Grundlagen.Ergebnis
+
+/-!
+# EUDR / Entwaldungsverordnung: Geltung, Verbot, Akteure, Sorgfaltspflicht und Geltungsaufschübe (Art. 1–13, 37–38 & Anhänge I–III VO (EU) 2023/1115)
+
+Rechtsakt und Fassungen:
+* **Verordnung (EU) 2023/1115** des Europäischen Parlaments und des Rates vom 31. Mai 2023 über die
+  Bereitstellung bestimmter Rohstoffe und Erzeugnisse, die mit Entwaldung und Waldschädigung in
+  Verbindung stehen, auf dem Unionsmarkt und ihre Ausfuhr aus der Union sowie zur Aufhebung der
+  Verordnung (EU) Nr. 995/2010 (EUDR / Entwaldungsverordnung).
+* **Konsolidierte Fassung vom 18. 9. 2026 (`02023R1115-20260918`)** — per Live-CELLAR-SPARQL als
+  aktuellste Konsolidierung verifiziert — nach drei Änderungsrechtsakten und zwei deutschen
+  Berichtigungen:
+  1. `VO (EU) 2024/3234` vom 19. 12. 2024 (ABl. L, 2024/3234, 23. 12. 2024; `32024R3234`): erster
+     12-Monats-Aufschub des Geltungsbeginns (`30. 12. 2025` / `30. 6. 2026`) und 6-Monats-Aufschub
+     der Benchmarking-Liste (`30. 6. 2025`);
+  2. `VO (EU) 2025/2650` vom 19. 12. 2025 (ABl. L, 2025/2650, 23. 12. 2025; `32025R2650`): zweiter
+     12-Monats-Aufschub (`30. 12. 2026` / `30. 6. 2027` mit neuem Niederlassungsstichtag
+     `31. 12. 2024`), Einführung der Kategorien „Kleinst- oder Kleinprimärerzeuger“ (Art. 2 Nr. 15a,
+     Art. 4a, Anhang III) und „nachgelagerter Marktteilnehmer“ (Art. 2 Nr. 15b, Art. 5), Streichung
+     von `ex 49` (Bücher/Druckerzeugnisse) in Anhang I sowie Verschiebung von EU CSW-CERTEX auf den
+     `1. 12. 2029`;
+  3. `DelVO (EU) 2026/2102` der Kommission vom 13. 7. 2026 (ABl. L, 2026/2102, 17. 9. 2026, in Kraft
+     seit `18. 9. 2026`; `32026R2102`): umfassende Anpassung von Anhang I (Anmerkungen 1–5 zu
+     Artenabgrenzung und Muster- bzw. Prüfausnahmen, Streichung von Rinderhäuten und -leder `ex 4101/4104/4107`,
+     Kautschuk-Förderbändern `ex 4010`/`ex 4016`, Saat-Soja `1201 10` und Kfz- bzw. Flugzeugsitzen
+     `9401 10/20`, Präzisierung der Einweg- und Mehrweg-Verpackungsausnahmen in `ex 4401`, `ex 4405`,
+     `ex 4415`, `ex 4416` und `ex 48`, sowie Aufnahme neuer Positionen wie gefrorene Rinderzungen
+     `ex 0206 21 00`, löslicher Kaffee `2101 11 00` und 16 Ölpalme-Oleochemikalien mit gesondertem
+     Geltungsbeginn ab **`30. Dezember 2027`**).
+  4. Deutsche Berichtigungen `32023R1115R(02)` (ABl. L, 2025/90188, 28. 2. 2025: „Richtlinie
+     2013/34/EU“ statt „Verordnung 2013/34/EU“ in Art. 38 Abs. 3) und `32025R2650R(01)` (ABl. L,
+     2026/90111, 12. 2. 2026: Relativsatz in Art. 2 Nr. 15b). Die weiteren Berichtigungen
+     `32023R1115R(01)` (PL/SV), `R(03)` (LT), `R(04)` (ES), `R(05)` (CS), `32025R2650R(02)` (CS)
+     und `32026R2102R(01)` (CS) betreffen nicht die deutsche Fassung.
+* **Amtsblatt-Erstfassung vom 9. 6. 2023 (`32023R1115`)** für Ursprungsstichtage und
+  Erwägungsgründe.
+
+Modelliert:
+* **Art. 1, Art. 2 Nr. 1–2 & Anhang I (i. d. F. `DelVO (EU) 2026/2102`):** Alle sieben relevanten
+  Rohstoffe (`Rinder`, `Kakao`, `Kaffee`, `Ölpalme`, `Kautschuk`, `Soja`, `Holz`), allgemeine
+  Lebenszyklus-Abfallausnahme mit Gegenausnahme für Nicht-Abfall-Nebenprodukte, Arten- und
+  Materialgrenzen (Anmerkungen 1–4: Gattung `Bos`, `Elaeis spp.`, `Hevea brasiliensis`, Ausschluss
+  von Bambus/Rattan), Muster- bzw. Prüfausnahme (Anmerkung 5), Arzneimittel-Ausnahme bei Ölpalme-Derivaten,
+  Altpapier- bzw. Wiedergewinnungs- und Second-hand-Ausnahmen, differenzierte Verpackungsausnahmen
+  (eigenständige Ware vs. Einwegverpackung vs. wiederverwendbare Verpackung vor/ab Erstverwendung),
+  gestrichene Positionen (`ex 49`, Leder `ex 4101–4107`) sowie neue Positionen mit Stichtag
+  `30. 12. 2027`.
+* **Art. 2 Nr. 13 & Art. 3:** Stichtag `31. Dezember 2020` (`20201231`) für Entwaldungsfreiheit
+  (sowie Waldschädigungsfreiheit speziell für Holz), Inverkehrbringens-, Bereitstellungs- und
+  Ausfuhrverbot (entwaldungsfrei ∧ rechtskonform im Erzeugerland ∧ Sorgfaltserklärung bzw.
+  vereinfachte Erklärung) samt FLEGT-Legalitätsfiktion nach Art. 10 Abs. 3.
+* **Art. 2 Nr. 15, 15a, 15b, 17, 30 & Art. 4–7 (nach Reform `VO (EU) 2025/2650`):**
+  Marktteilnehmer, Kleinst- oder Kleinprimärerzeuger (inkl. Sparten-Nachweisausnahme nach
+  RL 2013/34/EU, einmalige vereinfachte Erklärung, Datenbank-Befreiung nach Art. 4a Abs. 4 und
+  Postanschrift-Alternative nach Art. 4a Abs. 5), nachgelagerte Marktteilnehmer (mit expliziter
+  **DE vs. EN/FR-Sprachlesart** zu „all of which“ / „faisant tous l’objet“ in Art. 2 Nr. 15b!) und
+  Händler (Differenzierung KMU vs. Nicht-KMU in Art. 5 Abs. 2 und Abs. 6 sowie Begrenzung der
+  Referenznummern-Erfassung auf direkte Marktteilnehmer-Lieferanten nach Art. 5 Abs. 3 Buchst. a),
+  Bevollmächtigte (Art. 6) und Drittlands-Zurechnung (Art. 7).
+* **Art. 8–13:** Dreistufige Sorgfaltspflicht (Informationen nach Art. 9 inkl. exakter
+  ganzzahliger **4-ha-Polygonschwelle** `> 40 000 m²` mit 6 Dezimalstellen und Rinder-Ausnahme nach
+  Art. 2 Nr. 28; Risikobewertung Art. 10; Risikominderung Art. 11 inkl. Nicht-KMU-Compliance-
+  Beauftragtem und unabhängiger Prüfstelle; Sorgfaltspflichtregelung und jährliche öffentliche
+  Berichterstattung Art. 12; 5-Jahres-Aufbewahrungspflicht) sowie vereinfachte Sorgfaltspflicht nach
+  Art. 13 samt zwingender Rückfallklausel (Abs. 2).
+* **Art. 37–38:** Vollständige Chronologie aller vier Gesetzesfassungen (`32023R1115` →
+  `32024R3234` → `32025R2650` → `32026R2102`), einschließlich des bewiesenen
+  **Stichtags-Überlappungsfalls am `31. Dezember 2029`** zwischen Art. 37 Abs. 2 („bis zum“) und
+  Art. 37 Abs. 3 („ab dem“) sowie des Ausschlusses nachgelagerter KMU-Marktteilnehmer und
+  KMU-Händler vom Aufschub bis `30. Juni 2027` in Art. 38 Abs. 3.
+
+Nicht modelliert:
+* Einzelne forstökologische Begriffsmerkmale wie die Baumhöhen- bzw. Überschirmungsmessung (Art. 2 Nr. 4
+  und Nr. 12: > 0,5 ha, > 5 m, > 10 % Überschirmung) und konkrete nationale Rechtsvorschriften des
+  Erzeugerlandes nach Art. 2 Nr. 40 Buchst. a–h (werden ehrlich als `Option Bool` übergeben).
+* Technische Datenformate und Notfallregelungen des Informationssystems nach DVO (EU) 2024/3084
+  i. d. F. DVO (EU) 2026/1565.
+* Alle Einzel-KN-Codes in Anhang I jenseits der systematisch relevanten Kategorien und
+  Ausnahmetatbestände.
+-/
+
+namespace EuLawLean.EUDR
+
+open EuLawLean
+
+/-! ## Rechtsakt-Definitionen und zentrale Stichtage -/
+
+/-- Verordnung (EU) 2023/1115 (EUDR), konsolidierte Fassung vom 18. 9. 2026. -/
+def eudrVO : Rechtsakt where
+  celex := "02023R1115-20260918"
+  kurz := "EUDR"
+  titel := "Verordnung (EU) 2023/1115 über die Bereitstellung bestimmter Rohstoffe und Erzeugnisse, \
+    die mit Entwaldung und Waldschädigung in Verbindung stehen, auf dem Unionsmarkt und ihre \
+    Ausfuhr aus der Union sowie zur Aufhebung der Verordnung (EU) Nr. 995/2010"
+  fassung := "Konsolidierte Fassung vom 18. 9. 2026 (nach VO (EU) 2024/3234, VO (EU) 2025/2650, \
+    DelVO (EU) 2026/2102 sowie Berichtigungen ABl. L 90188/2025 und L 90111/2026)"
+
+/-- Verordnung (EU) 2023/1115 (EUDR), Amtsblatt-Erstfassung vom 9. 6. 2023. -/
+def eudrVO_erstfassung : Rechtsakt where
+  celex := "32023R1115"
+  kurz := "EUDR (Erstfassung)"
+  titel := "Verordnung (EU) 2023/1115 (ABl. L 150 vom 9. 6. 2023, S. 206)"
+  fassung := "Amtsblatt-Erstfassung vom 9. 6. 2023"
+
+/-- Kalenderdatum im kompakten ISO-Format `YYYYMMDD` (z. B. `20201231` = 31. Dezember 2020),
+    entsprechend der Repository-Konvention aus `EuLawLean.DSGVO.FristenUndAuskunft`. -/
+abbrev DatumZahl := Nat
+
+/-- Art. 2 Nr. 13: Entwaldungs- und Waldschädigungsstichtag: **31. Dezember 2020**. -/
+def stichtagEntwaldung : DatumZahl := 20201231
+
+/-- Art. 38 Abs. 1: Inkrafttreten am 20. Tag nach Veröffentlichung am 9. Juni 2023:
+    **29. Juni 2023**. -/
+def stichtagInkrafttreten : DatumZahl := 20230629
+
+/-- Art. 38 Abs. 2 (Erstfassung `32023R1115`): ursprünglicher allgemeiner Geltungsbeginn
+    **30. Dezember 2024**. -/
+def stichtagGeltungAllgemein2023 : DatumZahl := 20241230
+
+/-- Art. 38 Abs. 3 (Erstfassung `32023R1115`): ursprünglicher KMU-Geltungsbeginn
+    **30. Juni 2025**. -/
+def stichtagGeltungKlein2023 : DatumZahl := 20250630
+
+/-- Art. 38 Abs. 2 (i. d. F. `VO (EU) 2024/3234`): erster aufgeschobener Geltungsbeginn
+    **30. Dezember 2025**. -/
+def stichtagGeltungAllgemein2024 : DatumZahl := 20251230
+
+/-- Art. 38 Abs. 3 (i. d. F. `VO (EU) 2024/3234`): erster aufgeschobener KMU-Geltungsbeginn
+    **30. Juni 2026**. -/
+def stichtagGeltungKlein2024 : DatumZahl := 20260630
+
+/-- Art. 38 Abs. 2 (i. d. F. `VO (EU) 2025/2650` / `02023R1115-20260918`): geltender allgemeiner
+    Geltungsbeginn **30. Dezember 2026**. -/
+def stichtagGeltungAllgemein : DatumZahl := 20261230
+
+/-- Art. 38 Abs. 3 (i. d. F. `VO (EU) 2025/2650` / `02023R1115-20260918`): geltender
+    Geltungsbeginn für Kleinst- und Kleinunternehmen (außer Anhang VO 995/2010):
+    **30. Juni 2027**. -/
+def stichtagGeltungKlein : DatumZahl := 20270630
+
+/-- Art. 38 Abs. 3 (i. d. F. `VO (EU) 2025/2650`): Stichtag der Niederlassung als Kleinst- oder
+    Kleinunternehmen: **31. Dezember 2024** (zuvor `31. Dezember 2020`). -/
+def stichtagNiederlassungKleinAktuell : DatumZahl := 20241231
+
+/-- Anhang I i. d. F. `DelVO (EU) 2026/2102` (in Kraft seit **18. September 2026**): gesonderter
+    Geltungsbeginn für neu aufgenommene Erzeugniskategorien (u. a. gefrorene Rinderzungen
+    `ex 0206 21 00`, löslicher Kaffee `2101 11 00` und 16 Ölpalme-Oleochemikalien):
+    **30. Dezember 2027**. -/
+def stichtagAnhangINeu2026 : DatumZahl := 20271230
+
+/-- `DelVO (EU) 2026/2102` Art. 2: Inkrafttreten am Tag nach Veröffentlichung am 17. September 2026:
+    **18. September 2026**. -/
+def stichtagInkrafttreten2026_2102 : DatumZahl := 20260918
+
+/-- Art. 37 Abs. 2–3 (i. d. F. `VO (EU) 2025/2650`): Übergangsstichtag für vor dem 29. Juni 2023
+    erzeugtes Holz (VO (EU) Nr. 995/2010 vs. Art. 3 EUDR): **31. Dezember 2029**. -/
+def stichtagUebergangAltholz : DatumZahl := 20291231
+
+/-- Art. 2 Nr. 28: Polygonschwelle für Grundstücksflächen in Quadratmetern (`4 ha = 40 000 m²`).
+    Strenge Überschreitung (`> 40 000 m²`) löst die Polygonpflicht aus. -/
+def polygonSchwelleQm : Nat := 40000
+
+/-- Art. 2 Nr. 28: Mindestanzahl an Dezimalstellen für Breiten- und Längengradkoordinaten (`6`). -/
+def mindestDezimalstellenKoordinaten : Nat := 6
+
+/-- Art. 4 Abs. 3, Art. 5 Abs. 4, Art. 9 Abs. 1, Art. 12 Abs. 2 und Abs. 5:
+    Aufbewahrungsfrist für Sorgfaltserklärungen und Unterlagen in Jahren (`5`). -/
+def aufbewahrungsfristJahre : Nat := 5
+
+/-! ## Dreiwertige Kleene-Hilfsfunktionen für `Ergebnis` -/
+
+/-- Dreiwertige Konjunktion: `.nein` dominiert, `.ja` nur wenn beide `.ja`, sonst `.offen`. -/
+def ergebnisUnd : Ergebnis → Ergebnis → Ergebnis
+  | .nein, _ => .nein
+  | _, .nein => .nein
+  | .ja, .ja => .ja
+  | _, _ => .offen
+
+/-- Dreiwertige Disjunktion: `.ja` dominiert, `.nein` nur wenn beide `.nein`, sonst `.offen`. -/
+def ergebnisOder : Ergebnis → Ergebnis → Ergebnis
+  | .ja, _ => .ja
+  | _, .ja => .ja
+  | .nein, .nein => .nein
+  | _, _ => .offen
+
+/-- Dreiwertige Negation: vertauscht `.ja` und `.nein`, bewahrt `.offen`. -/
+def ergebnisNicht : Ergebnis → Ergebnis
+  | .ja => .nein
+  | .nein => .ja
+  | .offen => .offen
+
+/-- Konvertiert `Bool` in ein bestimmtes `Ergebnis`. -/
+def boolZuErgebnis (b : Bool) : Ergebnis :=
+  if b then .ja else .nein
+
+/-- Ehrliche Konvertierung `Option Bool → Ergebnis` (`none` → `.offen`). -/
+def optionBoolZuErgebnis : Option Bool → Ergebnis
+  | some true => .ja
+  | some false => .nein
+  | none => .offen
+
+/-- Negierte ehrliche Konvertierung `Option Bool → Ergebnis` (`none` → `.offen`). -/
+def optionBoolNichtZuErgebnis : Option Bool → Ergebnis
+  | some true => .nein
+  | some false => .ja
+  | none => .offen
+
+/-- Informationsordnung auf `Ergebnis`: `.offen` ist informationsärmer als `.ja` und `.nein`. -/
+def ergebnisInfoLe (a b : Ergebnis) : Prop :=
+  a = .offen ∨ a = b
+
+theorem ergebnisUnd_eq_ja (a b : Ergebnis) :
+    ergebnisUnd a b = .ja ↔ a = .ja ∧ b = .ja := by
+  cases a <;> cases b <;> simp [ergebnisUnd]
+
+theorem ergebnisOder_eq_ja (a b : Ergebnis) :
+    ergebnisOder a b = .ja ↔ a = .ja ∨ b = .ja := by
+  cases a <;> cases b <;> simp [ergebnisOder]
+
+theorem ergebnisUnd_monoton {a₁ a₂ b₁ b₂ : Ergebnis}
+    (ha : ergebnisInfoLe a₁ a₂) (hb : ergebnisInfoLe b₁ b₂) :
+    ergebnisInfoLe (ergebnisUnd a₁ b₁) (ergebnisUnd a₂ b₂) := by
+  cases a₁ <;> cases a₂ <;> cases b₁ <;> cases b₂ <;> simp_all [ergebnisInfoLe, ergebnisUnd]
+
+theorem ergebnisOder_monoton {a₁ a₂ b₁ b₂ : Ergebnis}
+    (ha : ergebnisInfoLe a₁ a₂) (hb : ergebnisInfoLe b₁ b₂) :
+    ergebnisInfoLe (ergebnisOder a₁ b₁) (ergebnisOder a₂ b₂) := by
+  cases a₁ <;> cases a₂ <;> cases b₁ <;> cases b₂ <;> simp_all [ergebnisInfoLe, ergebnisOder]
+
+/-! ## Wörtliche Zitate (`02023R1115-20260918`, `32023R1115`, `32024R3234`, `32025R2650`, `32026R2102`) -/
+
+def art1_1 : Zitat := zitat "02023R1115-20260918" "Art. 1 Abs. 1"
+  "Diese Verordnung enthält Vorschriften für das Inverkehrbringen und die Bereitstellung auf dem \
+  Unionsmarkt sowie für die Ausfuhr aus der Union von relevanten Erzeugnissen gemäß Anhang I, die \
+  relevante Rohstoffe, nämlich Rinder, Kakao, Kaffee, Ölpalme, Kautschuk, Soja und Holz enthalten, \
+  mit diesen gefüttert wurden oder unter deren Verwendung hergestellt wurden,"
+
+def art1_2 : Zitat := zitat "02023R1115-20260918" "Art. 1 Abs. 2"
+  "Abgesehen von der Regelung des Artikels 37 Absatz 3 gilt diese Verordnung nicht für die in \
+  Anhang I aufgeführten relevanten Erzeugnisse, die vor dem in Artikel 38 Absatz 1 genannten Datum \
+  erzeugt wurden."
+
+def art2_13 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 13"
+  "„entwaldungsfrei“ die Tatsache, a) dass die relevanten Erzeugnisse relevante Rohstoffe \
+  enthalten, mit diesen gefüttert wurden oder unter deren Verwendung hergestellt wurden, die auf \
+  Flächen erzeugt wurden, die nach dem 31. Dezember 2020 nicht entwaldet wurden, und b) im Fall \
+  relevanter Erzeugnisse, die Holz enthalten oder unter Verwendung von Holz hergestellt wurden — \
+  dass das Holz aus dem Wald geschlagen wurde, ohne dass es dort nach dem 31. Dezember 2020 zu \
+  Waldschädigung gekommen ist;"
+
+def art2_15 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 15"
+  "„Marktteilnehmer“ jede natürliche oder juristische Person, die im Rahmen einer gewerblichen \
+  Tätigkeit relevante Erzeugnisse in Verkehr bringt oder ausführt, ausgenommen nachgelagerte \
+  Marktteilnehmer;"
+
+def art2_15a : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 15a"
+  "„Kleinst- oder Kleinprimärerzeuger“ Marktteilnehmer jeglicher Rechtsform, bei denen es sich um \
+  natürliche Personen oder Kleinstunternehmen oder kleine Unternehmen im Sinne von Artikel 3 \
+  Absatz 1 bzw. Artikel 3 Absatz 2 Unterabsatz 1 der Richtlinie 2013/34/EU des Europäischen \
+  Parlaments und des Rates"
+
+def art2_15b : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 15b"
+  "„nachgelagerter Marktteilnehmer“ jede natürliche oder juristische Person, die im Rahmen einer \
+  gewerblichen Tätigkeit relevante Erzeugnisse in Verkehr bringt oder ausführt, die unter \
+  Verwendung relevanter Erzeugnisse hergestellt wurden, die Gegenstand einer Sorgfaltserklärung \
+  oder einer vereinfachten Erklärung sind;"
+
+def art2_17 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 17"
+  "„Händler“ jede Person in der Lieferkette mit Ausnahme des Marktteilnehmers oder nachgelagerten \
+  Marktteilnehmers, die im Rahmen einer gewerblichen Tätigkeit relevante Erzeugnisse auf dem Markt \
+  bereitstellt;"
+
+def art2_28 : Zitat := zitat "02023R1115-20260918" "Art. 2 Nr. 28"
+  "„Geolokalisierung“ die geografische Lage eines Grundstücks, angegeben durch Breiten- und \
+  Längenkoordinaten in Form von mindestens einem Breitengrad- und einem Längengradwert und unter \
+  Verwendung von mindestens sechs Dezimalstellen; bei Grundstücken mit einer Fläche von mehr als \
+  vier Hektar, die für die Erzeugung der anderen relevanten Rohstoffen als Rinder genutzt werden, \
+  wird dies in Gestalt von Polygonen, unter Verwendung von genügend Breitengrad- und \
+  Längengradwerten angegeben, um den Umriss jedes Grundstücks zu beschreiben;"
+
+def art3 : Zitat := zitat "02023R1115-20260918" "Art. 3"
+  "Relevante Rohstoffe und relevante Erzeugnisse dürfen nur dann in Verkehr gebracht oder auf dem \
+  Markt bereitgestellt oder ausgeführt werden, wenn alle folgenden Voraussetzungen erfüllt sind: \
+  a) sie sind entwaldungsfrei, b) sie wurden gemäß den einschlägigen Rechtsvorschriften des \
+  Erzeugerlandes erzeugt und c) für sie liegt eine Sorgfaltserklärung oder eine vereinfachte \
+  Erklärung gemäß den einschlägigen Bestimmungen dieser Verordnung vor."
+
+def art4_2 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 2"
+  "Ohne vorherige Vorlage einer Sorgfaltserklärung dürfen Marktteilnehmer keine relevanten \
+  Erzeugnisse in Verkehr bringen oder ausführen."
+
+def art4_3 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 3"
+  "Die Marktteilnehmer bewahren die Sorgfaltserklärungen für einen Zeitraum von fünf Jahren ab \
+  dem Zeitpunkt der Übermittlung der Erklärung über das Informationssystem gemäß Artikel 33 auf."
+
+def art4_7 : Zitat := zitat "02023R1115-20260918" "Art. 4 Abs. 7"
+  "Die Marktteilnehmer teilen den nachgelagerten Marktteilnehmern und Händlern der nachgelagerten \
+  Lieferkette für die in Verkehr gebrachten oder ausgeführten relevanten Erzeugnisse die \
+  Referenznummern der Sorgfaltserklärungen oder gegebenenfalls die diesen Erzeugnissen \
+  zugewiesenen Identifikationsnummern mit."
+
+def art4a_1_2 : Zitat := zitat "02023R1115-20260918" "Art. 4a Abs. 1–2"
+  "(1) Die Verpflichtungen gemäß Artikel 4 Absatz 2, Artikel 4 Absatz 3 Satz 2 und Artikel 4 \
+  Absatz 4 Buchstabe c gelten nicht für Kleinst- oder Kleinprimärerzeuger. (2) Kleinst- oder \
+  Kleinprimärerzeuger übermitteln eine einmalige vereinfachte Erklärung über das in Artikel 33 \
+  genannte Informationssystem, bevor sie relevante Erzeugnisse in Verkehr bringen oder ausführen."
+
+def art4a_4_5 : Zitat := zitat "02023R1115-20260918" "Art. 4a Abs. 4–5"
+  "Der Kleinst- oder Kleinprimärerzeuger darf die relevanten Erzeugnisse erst auf dem Unionsmarkt \
+  in Verkehr bringen oder aus diesem ausführen, nachdem ihm eine Identifikationsnummer zugewiesen \
+  wurde. (5) Bei Kleinst- oder Kleinprimärerzeugern kann die Geolokalisierung gemäß Artikel 9 \
+  Absatz 1 Buchstabe d durch die Postanschrift aller Grundstücke oder die Postanschrift des \
+  Betriebs ersetzt werden,"
+
+def art5_1_2 : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 1–2"
+  "(1) Nachgelagerte Marktteilnehmer und Händler dürfen relevante Erzeugnisse nur dann in Verkehr \
+  bringen, auf dem Markt bereitstellen oder ausführen, wenn sie im Besitz der nach Absatz 3 \
+  erforderlichen Informationen sind. (2) Nachgelagerte Marktteilnehmer, die keine KMU sind (im \
+  Folgenden „nachgelagerte nicht-KMU-Marktteilnehmer“) und Händler, die keine KMU sind (im \
+  Folgenden „nicht-KMU-Händler“), müssen sich in dem in Artikel 33 genannten Informationssystem \
+  registrieren, bevor sie relevante Erzeugnisse in Verkehr bringen, auf dem Markt bereitstellen \
+  oder ausführen."
+
+def art5_3_a : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 3 Buchst. a"
+  "sowie die Referenznummern der Sorgfaltserklärungen oder die Identifikationsnummern, die diesen \
+  Erzeugnissen zugewiesen wurden, und zwar nur, sofern ihr Lieferant ein Marktteilnehmer ist;"
+
+def art5_6 : Zitat := zitat "02023R1115-20260918" "Art. 5 Abs. 6"
+  "Im Falle begründeter Bedenken überprüfen sie, ob die Sorgfaltspflicht erfüllt wurde und kein \
+  oder nur ein vernachlässigbares Risiko festgestellt wurde. Sie dürfen keine relevanten \
+  Erzeugnisse in Verkehr bringen, bereitstellen oder ausführen, es sei denn, die Überprüfung \
+  ergibt, dass kein oder nur ein vernachlässigbares Risiko der Nichtkonformität besteht."
+
+def art6_1 : Zitat := zitat "02023R1115-20260918" "Art. 6 Abs. 1"
+  "Marktteilnehmer können einen Bevollmächtigten beauftragen, die Sorgfaltserklärung gemäß \
+  Artikel 4 Absatz 2 oder eine vereinfachte Erklärung gemäß Artikel 4a Absatz 2 in ihrem Namen zu \
+  übermitteln. In diesem Fall behält der Marktteilnehmer die Verantwortung dafür, dass die \
+  relevanten Erzeugnisse Artikel 3 entsprechen."
+
+def art7 : Zitat := zitat "02023R1115-20260918" "Art. 7"
+  "Wenn eine außerhalb der Union niedergelassene natürliche oder juristische Person relevante \
+  Erzeugnisse in Verkehr bringt, gilt die erste in der Union niedergelassene natürliche oder \
+  juristische Person, die diese relevanten Erzeugnisse auf dem Markt bereitstellt, als \
+  Marktteilnehmer im Sinne dieser Verordnung."
+
+def art8_2 : Zitat := zitat "02023R1115-20260918" "Art. 8 Abs. 2"
+  "Die Sorgfaltspflicht umfasst Folgendes: a) die Sammlung von Informationen, Daten und \
+  Unterlagen, die erforderlich sind, um die Anforderungen gemäß Artikel 9 zu erfüllen; b) \
+  Maßnahmen zur Risikobewertung gemäß Artikel 10; c) Maßnahmen zur Risikominderung gemäß \
+  Artikel 11."
+
+def art10_1_3 : Zitat := zitat "02023R1115-20260918" "Art. 10 Abs. 1"
+  "Marktteilnehmer dürfen die relevanten Erzeugnisse weder in Verkehr bringen noch ausführen, es \
+  sei denn, die Risikobewertung ergibt, dass kein oder nur ein vernachlässigbares Risiko dahin \
+  gehend besteht, dass die relevanten Erzeugnisse nichtkonform sind."
+
+def art10_3_flegt : Zitat := zitat "02023R1115-20260918" "Art. 10 Abs. 3"
+  "Holzerzeugnisse, die in den Anwendungsbereich der Verordnung (EG) Nr. 2173/2005 fallen und \
+  über eine gültige FLEGT-Genehmigung im Rahmen eines bestehenden Genehmigungssystems verfügen, \
+  gelten als Artikel 3 Buchstabe b der vorliegenden Verordnung entsprechend."
+
+def art11_2 : Zitat := zitat "02023R1115-20260918" "Art. 11 Abs. 2"
+  "für nicht-KMU-Marktteilnehmer einschließlich der Benennung eines Compliance-Beauftragten auf \
+  der Führungsebene; b) eine unabhängige Prüfstelle zur Überprüfung der unter Buchstabe a \
+  genannten internen Strategien, Kontrollen und Verfahren für alle nicht-KMU-Marktteilnehmer."
+
+def art12_3 : Zitat := zitat "02023R1115-20260918" "Art. 12 Abs. 3"
+  "Marktteilnehmer, die nicht in die Kategorien KMU, einschließlich Kleinstunternehmen oder \
+  natürliche Person fallen, berichten jährlich öffentlich (auch im Internet) zugänglich und \
+  möglichst umfassend über ihre Sorgfaltspflichtregelung,"
+
+def art13_1 : Zitat := zitat "02023R1115-20260918" "Art. 13 Abs. 1"
+  "Wenn Marktteilnehmer relevante Erzeugnisse in Verkehr bringen oder ausführen, müssen sie die \
+  Verpflichtungen nach den Artikeln 10 und 11 nicht erfüllen, wenn sie sich nach Bewertung der \
+  Komplexität der betreffenden Lieferkette und des Risikos einer Umgehung dieser Verordnung bzw. \
+  des Risiko einer Vermischung mit Erzeugnissen unbekannten Ursprungs oder mit Ursprung in \
+  Ländern oder Landesteilen mit einem hohen oder normalen Risiko vergewissert haben, dass alle \
+  relevanten Rohstoffe und relevanten Erzeugnisse in Ländern oder Landesteilen erzeugt wurden, \
+  für die gemäß Artikel 29 ein geringes Risiko festgestellt wurde."
+
+def art13_2 : Zitat := zitat "02023R1115-20260918" "Art. 13 Abs. 2"
+  "so muss der Marktteilnehmer ungeachtet des Absatzes 1 alle Verpflichtungen gemäß den Artikeln \
+  10 und 11 erfüllen und die einschlägigen Informationen unverzüglich der zuständigen Behörde \
+  übermitteln."
+
+def art37_aktuell : Zitat := zitat "02023R1115-20260918" "Art. 37 Abs. 1–3"
+  "(1) Die Verordnung (EU) Nr. 995/2010 wird mit Wirkung vom 30. Dezember 2026 aufgehoben. (2) Die \
+  Verordnung (EU) Nr. 995/2010 gilt jedoch bis zum 31. Dezember 2029 weiterhin für Holz und \
+  Holzerzeugnisse im Sinne von Artikel 2 Buchstabe a der Verordnung (EU) Nr. 995/2010, die vor \
+  dem 29. Juni 2023 erzeugt und ab dem 30. Dezember 2026 in Verkehr gebracht wurden. (3) \
+  Abweichend von Artikel 1 Absatz 2 der vorliegenden Verordnung müssen Holz und Holzerzeugnisse \
+  im Sinne von Artikel 2 Buchstabe a der Verordnung (EU) Nr. 995/2010, die vor dem 29. Juni 2023 \
+  erzeugt und ab dem 31. Dezember 2029 in Verkehr gebracht wurden, Artikel 3 der vorliegenden \
+  Verordnung entsprechen."
+
+def art38_aktuell : Zitat := zitat "02023R1115-20260918" "Art. 38 Abs. 1–3"
+  "(1) Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der \
+  Europäischen Union in Kraft. (2) Vorbehaltlich Absatz 3 des vorliegenden Artikels finden jedoch \
+  die Artikel 3 bis 13, 16 bis 24, 26, 31 und 32 ab dem 30. Dezember 2026 Anwendung. (3) Für \
+  Marktteilnehmer, unabhängig davon, ob es sich bei ihnen um natürliche Personen oder \
+  Kleinstunternehmen oder kleine Unternehmen im Sinne von Artikel 3 Absatz 1 bzw. 2 Unterabsatz 1 \
+  der Richtlinie 2013/34/EU handelt, unabhängig von ihrer Rechtsform, die am 31. Dezember 2024 \
+  als solche niedergelassen waren, gelten die in Absatz 2 des vorliegenden Artikels genannten \
+  Artikel ab dem 30. Juni 2027, jedoch nicht bezüglich Erzeugnissen, die unter den Anhang der \
+  Verordnung (EU) Nr. 995/2010 fallen."
+
+def art38_erstfassung : Zitat := zitat "32023R1115" "Art. 38 Abs. 2"
+  "Vorbehaltlich Absatz 3 des vorliegenden Artikels, beginnt die die Geltung der Artikel 3 bis 13, \
+  der Artikel16 bis 24 und der Artikel 26, 31 und 32 ab dem 30. Dezember 2024."
+
+def art38_nach_2024_3234 : Zitat := zitat "32024R3234" "Art. 1 Nr. 3"
+  "Vorbehaltlich Absatz 3 des vorliegenden Artikels beginnt die Geltung der Artikel 3 bis 13, der \
+  Artikel 16 bis 24 und der Artikel 26, 31 und 32 ab dem 30. Dezember 2025."
+
+def vo2025_2650_ex49 : Zitat := zitat "32025R2650" "VO (EU) 2025/2650 Art. 1 Nr. 26"
+  "In Anhang I wird in der Tabelle die Zeile „ex 49 Bücher, Zeitungen, Bilddrucke und andere \
+  Erzeugnisse des grafischen Gewerbes, hand- oder maschinengeschriebene Schriftstücke und Pläne“ \
+  gestrichen."
+
+def anhangI_abfall : Zitat := zitat "02023R1115-20260918" "Anhang I"
+  "Die vorliegende Verordnung gilt nicht für Waren, die ausschließlich aus Material erzeugt sind, \
+  dessen Lebenszyklus abgeschlossen ist, und das anderenfalls als Abfall im Sinne des Artikels 3 \
+  Nummer 1 der Richtlinie 2008/98/EG entsorgt worden wäre; diese Ausnahmeregelung gilt nicht für \
+  Nebenprodukte eines Verarbeitungsprozesses, bei dem Material verwendet wird, bei dem es sich \
+  nicht um Abfall im Sinne des Artikels 3 Nummer 1 der genannten Richtlinie handelt."
+
+def anhangI_verpackung_4415 : Zitat := zitat "02023R1115-20260918" "Anhang I"
+  "(ausgenommen Einwegverpackungsmaterialien und -behältnisse, die ausschließlich zum Stützen, \
+  zum Schutz oder zum Tragen eines anderen auf dem Markt bereitgestellten oder ausgeführten \
+  Erzeugnisses verwendet und mit diesem Erzeugnis angeboten werden) (ausgenommen eindeutig für \
+  eine wiederholte Verwendung geeignete Verpackungsmaterialien und -behältnisse, die \
+  ausschließlich zum Stützen, zum Schutz oder zum Tragen eines anderen auf dem Markt \
+  bereitgestellten oder ausgeführten Erzeugnisses verwendet und mit diesem Erzeugnis angeboten \
+  werden, ab dem Zeitpunkt der Verwendung für diesen Zweck und danach)"
+
+def anhangI_2026_2102_kaffee : Zitat := zitat "02023R1115-20260918" "Anhang I"
+  "2101 11 00 Auszüge, Essenzen und Konzentrate aus Kaffee (Diese Bestimmung gilt ab dem \
+  30. Dezember 2027.)"
+
+def delvo2026_2102_erwg16 : Zitat := zitat "32026R2102" "ErwG 16"
+  "Verpackungsmaterialien und -behältnisse, die als eigenständige Erzeugnisse auf dem \
+  Unionsmarkt in Verkehr gebracht oder aus diesem ausgeführt werden, fallen in den \
+  Anwendungsbereich der Verordnung (EU) 2023/1115."
+
+/-! ## 1. Relevante Rohstoffe & Anhang-I-Anwendungsbereich (Art. 1, Art. 2 Nr. 1–2, Anhang I) -/
+
+/-- Die sieben relevanten Rohstoffe nach Art. 1 Abs. 1 und Art. 2 Nr. 1 EUDR. -/
+inductive RelevanterRohstoff where
+  | rinder
+  | kakao
+  | kaffee
+  | oelpalme
+  | kautschuk
+  | soja
+  | holz
+deriving DecidableEq, Repr
+
+namespace RelevanterRohstoff
+
+/-- Vollständige Liste der sieben relevanten Rohstoffe. -/
+def alle : List RelevanterRohstoff :=
+  [.rinder, .kakao, .kaffee, .oelpalme, .kautschuk, .soja, .holz]
+
+theorem alle_laenge : alle.length = 7 := rfl
+
+theorem alle_nodup : alle.Nodup := by decide
+
+theorem mem_alle (r : RelevanterRohstoff) : r ∈ alle := by
+  cases r <;> decide
+
+end RelevanterRohstoff
+
+/-- Systematische Einordnung eines Erzeugnisses gegenüber Anhang I i. d. F. `DelVO (EU) 2026/2102`. -/
+inductive AnhangIStatus where
+  /-- Reguläre Anhang-I-Position mit allgemeinem Geltungsbeginn (Art. 38 Abs. 2 bzw. Abs. 3). -/
+  | regulaerImAnhangI
+  /-- Durch `DelVO (EU) 2026/2102` neu in Anhang I aufgenommene Position mit gesondertem
+      Geltungsbeginn ab **30. Dezember 2027** (z. B. `ex 0206 21 00` gefrorene Rinderzungen,
+      `2101 11 00` löslicher Kaffee, 16 Ölpalme-Oleochemikalien). -/
+  | neu2026_2102AbEnde2027
+  /-- Durch `VO (EU) 2025/2650` gestrichenes Druckerzeugnis (`ex 49`) oder durch
+      `DelVO (EU) 2026/2102` gestrichene Position (Rinderleder `ex 4101/4104/4107`,
+      Kautschuk-Förderbänder `ex 4010`/`ex 4016`, Saat-Soja `1201 10`, Kfz- bzw. Flugzeugsitze). -/
+  | ausAnhangIGestrichen
+  /-- Nicht in Anhang I aufgeführt (z. B. Mais, Biokraftstoffe HS `382600`). -/
+  | nichtInAnhangI
+deriving DecidableEq, Repr
+
+/-- Verpackungs-Verwendungsmodus für Holz- und Papierverpackungen (`ex 4401`, `ex 4405`,
+    `ex 4415`, `ex 4416`, `ex 48`) nach Anhang I i. d. F. `DelVO (EU) 2026/2102`. -/
+inductive VerpackungsVerwendung where
+  /-- Keine Verpackung (sonstiges Erzeugnis). -/
+  | keineVerpackung
+  /-- Verpackungsmaterial oder -behältnis als eigenständiges Erzeugnis in Verkehr gebracht oder
+      ausgeführt (auch leere Mehrwegverpackung *vor* erstmaliger Verwendung mit einem anderen
+      Erzeugnis). -/
+  | eigenstaendigesErzeugnis
+  /-- Einwegverpackung, ausschließlich zum Stützen, zum Schutz oder zum Tragen eines anderen
+      angebotenen/ausgeführten Erzeugnisses verwendet und mit diesem angeboten. -/
+  | einwegMitAnderemErzeugnis
+  /-- Eindeutig für wiederholte Verwendung geeignete Verpackung (`ex 4415`, `ex 4416`, `ex 48`),
+      ab dem Zeitpunkt ihrer Verwendung zum Stützen/Schutz/Tragen eines anderen Erzeugnisses und
+      danach (einschl. späterer Rückführung/Wiederausfuhr). -/
+  | mehrwegAbErstverwendungMitProdukt
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung, ob ein konkretes Erzeugnis dem sachlichen und zeitlichen
+    Anwendungsbereich der EUDR (Art. 1, Anhang I, Art. 37 Abs. 3) unterfällt. -/
+structure ErzeugnisAnwendungsLage where
+  rohstoff : RelevanterRohstoff
+  anhangI : AnhangIStatus
+  /-- Enthält das Erzeugnis den relevanten Rohstoff, wurde damit gefüttert oder unter dessen
+      Verwendung hergestellt (Art. 1 Abs. 1, Art. 2 Nr. 2)? -/
+  enthaeltOderVerwendetRohstoff : Bool
+  /-- Fällt das Erzeugnis unter eine Arten- bzw. Materialausnahme der Anmerkungen 1–4
+      (Büffel/Bison, Babassuöl, synthetischer Kautschuk, Bambus/Rattan)? -/
+  artOderMaterialAusgenommenAnm1Bis4 : Bool
+  /-- Fällt das Erzeugnis unter die Muster- bzw. Proben- oder Prüf- bzw. Analyse-Ausnahme (Anmerkung 5)? -/
+  musterOderPruefungAnm5 : Bool
+  /-- Ist die Ware ausschließlich aus Lebenszyklus-Abfall (Art. 3 Nr. 1 RL 2008/98/EG) bzw.
+      Wiedergewinnungsprodukten (`ex 47`/`ex 48`) erzeugt (Anhang I Abs. 2)? -/
+  ausschliesslichLebenszyklusAbfall : Bool
+  /-- Handelt es sich um ein Nebenprodukt eines Verarbeitungsprozesses mit Nicht-Abfall-Material
+      (Gegenausnahme in Anhang I Abs. 2 Satz 1 Halbsatz 2!)? -/
+  nebenproduktAusNichtAbfall : Bool
+  /-- Greift eine positionsspezifische Ausnahme (Human- bzw. Tierarzneimittel bei Ölpalme-Derivaten,
+      gebrauchtes/Second-hand-Erzeugnis bei entsprechend markierten KN-Codes, Briefsendung oder
+      beigefügtes/unentgeltliches Werbe- bzw. Informationsmaterial bei `ex 48`)? -/
+  sonstigePositionsAusnahme : Bool
+  /-- Verpackungs-Verwendungsmodus (für Holz- bzw. Papierverpackungen nach Anhang I). -/
+  verpackung : VerpackungsVerwendung
+  /-- Erzeugungsdatum des relevanten Erzeugnisses (für Art. 1 Abs. 2 & Art. 37 Abs. 3). -/
+  erzeugungsDatum : DatumZahl
+  /-- Datum des Inverkehrbringens, der Bereitstellung oder der Ausfuhr. -/
+  handelsDatum : DatumZahl
+  /-- Fällt das Holzerzeugnis unter Art. 2 Buchst. a VO (EU) Nr. 995/2010 (relevant für die
+      Rückausnahme des Art. 37 Abs. 3 ab `31. Dezember 2029`)? -/
+  altHolzNachVO995_2010 : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 1 Abs. 1–2, Anhang I (i. d. F. `DelVO (EU) 2026/2102`) & Art. 37 Abs. 3:
+    Fällt das Erzeugnis sachlich und erzeugungszeitlich in den Anwendungsbereich der EUDR? -/
+def erzeugnisImAnwendungsbereich (e : ErzeugnisAnwendungsLage) : Ergebnis :=
+  if !e.enthaeltOderVerwendetRohstoff then .nein
+  else if e.artOderMaterialAusgenommenAnm1Bis4 || e.musterOderPruefungAnm5 ||
+          e.sonstigePositionsAusnahme then .nein
+  else if e.ausschliesslichLebenszyklusAbfall && !e.nebenproduktAusNichtAbfall then .nein
+  else
+    let verpackungAusgenommen : Bool :=
+      match e.verpackung with
+      | .einwegMitAnderemErzeugnis | .mehrwegAbErstverwendungMitProdukt => true
+      | .keineVerpackung | .eigenstaendigesErzeugnis => false
+    if verpackungAusgenommen then .nein
+    else
+      match e.anhangI with
+      | .ausAnhangIGestrichen | .nichtInAnhangI => .nein
+      | .neu2026_2102AbEnde2027 =>
+        if e.handelsDatum < stichtagAnhangINeu2026 then .nein
+        else if e.erzeugungsDatum < stichtagInkrafttreten then
+          -- Art. 1 Abs. 2: vor 29. 6. 2023 erzeugt, es sei denn Art. 37 Abs. 3 (Altholz ab 31. 12. 2029)
+          if e.rohstoff == .holz && e.altHolzNachVO995_2010 &&
+             e.handelsDatum ≥ stichtagUebergangAltholz then .ja
+          else .nein
+        else .ja
+      | .regulaerImAnhangI =>
+        if e.erzeugungsDatum < stichtagInkrafttreten then
+          if e.rohstoff == .holz && e.altHolzNachVO995_2010 &&
+             e.handelsDatum ≥ stichtagUebergangAltholz then .ja
+          else .nein
+        else .ja
+
+/-! ## 2. Gestaffelte Geltungsaufschübe & Altholz-Übergangsrecht (Art. 37–38) -/
+
+/-- Historische und aktuelle Gesetzesfassungen der EUDR für den Aufschubvergleich. -/
+inductive EudrFassung where
+  /-- Amtsblatt-Erstfassung `VO (EU) 2023/1115` (9. 6. 2023). -/
+  | erstfassung2023
+  /-- Nach 1. Aufschub durch `VO (EU) 2024/3234` (19. 12. 2024). -/
+  | nach2024_3234
+  /-- Nach 2. Aufschub & Reform durch `VO (EU) 2025/2650` (19. 12. 2025). -/
+  | nach2025_2650
+  /-- Aktuelle Konsolidierung nach `DelVO (EU) 2026/2102` (`02023R1115-20260918`). -/
+  | nach2026_2102
+deriving DecidableEq, Repr
+
+/-- Allgemeiner Geltungsbeginn der Art. 3–13, 16–24, 26, 31 und 32 nach Art. 38 Abs. 2
+    in der jeweiligen Gesetzesfassung. -/
+def geltungsbeginnAllgemein : EudrFassung → DatumZahl
+  | .erstfassung2023 => stichtagGeltungAllgemein2023
+  | .nach2024_3234 => stichtagGeltungAllgemein2024
+  | .nach2025_2650 => stichtagGeltungAllgemein
+  | .nach2026_2102 => stichtagGeltungAllgemein
+
+/-- Aufgeschobener Geltungsbeginn für Kleinst- und Kleinunternehmen (außer Anhang VO 995/2010)
+    nach Art. 38 Abs. 3 in der jeweiligen Gesetzesfassung. -/
+def geltungsbeginnKlein : EudrFassung → DatumZahl
+  | .erstfassung2023 => stichtagGeltungKlein2023
+  | .nach2024_3234 => stichtagGeltungKlein2024
+  | .nach2025_2650 => stichtagGeltungKlein
+  | .nach2026_2102 => stichtagGeltungKlein
+
+/-- Maßgeblicher Niederlassungsstichtag für die Kleinst- bzw. Kleinunternehmens-Eigenschaft nach
+    Art. 38 Abs. 3 (`31. 12. 2020` in Erstfassung und `2024/3234`, neu `31. 12. 2024` ab
+    `2025/2650`). -/
+def niederlassungsStichtagArt38Abs3 : EudrFassung → DatumZahl
+  | .erstfassung2023 | .nach2024_3234 => 20201231
+  | .nach2025_2650 | .nach2026_2102 => stichtagNiederlassungKleinAktuell
+
+/-- Art. 37 Abs. 1: Aufhebungsstichtag der Holz-VO (EU) Nr. 995/2010. -/
+def aufhebungHolzVOStichtag : EudrFassung → DatumZahl
+  | .erstfassung2023 => 20241230
+  | .nach2024_3234 => 20251230
+  | .nach2025_2650 | .nach2026_2102 => 20261230
+
+/-- Art. 37 Abs. 2–3: Übergangsstichtag für vor dem 29. 6. 2023 erzeugtes Holz. -/
+def altholzUebergangsStichtag : EudrFassung → DatumZahl
+  | .erstfassung2023 => 20271231
+  | .nach2024_3234 => 20281231
+  | .nach2025_2650 | .nach2026_2102 => 20291231
+
+/-- Art. 37 Abs. 2 (Wortlaut in DE „bis zum 31. Dezember 2029“, EN „until 31 December 2029“,
+    FR „jusqu’au 31 décembre 2029“): Gilt die VO (EU) Nr. 995/2010 für vor dem 29. 6. 2023
+    erzeugtes Holz am Inverkehrbringensdatum `datum` noch fort? -/
+def vo995_2010GiltFortArt37Abs2 (f : EudrFassung) (erzeugungsDatum datum : DatumZahl)
+    (altHolzVO995 : Bool) : Bool :=
+  altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
+  datum ≥ aufhebungHolzVOStichtag f && datum ≤ altholzUebergangsStichtag f
+
+/-- Art. 37 Abs. 3 (Wortlaut in DE „ab dem 31. Dezember 2029“, EN „from 31 December 2029“,
+    FR „à compter du 31 décembre 2029“): Muss vor dem 29. 6. 2023 erzeugtes Holz am
+    Inverkehrbringensdatum `datum` bereits Art. 3 EUDR entsprechen? -/
+def eudrArt3GiltFuerAltholzArt37Abs3 (f : EudrFassung) (erzeugungsDatum datum : DatumZahl)
+    (altHolzVO995 : Bool) : Bool :=
+  altHolzVO995 && erzeugungsDatum < stichtagInkrafttreten &&
+  datum ≥ altholzUebergangsStichtag f
+
+/-! ## 3. Akteurskategorien, Sprachlesart Art. 2 Nr. 15b und Art. 3–7 -/
+
+/-- Auslegungslesart zur **verifizierten DE vs. EN/FR-Sprachdivergenz in Art. 2 Nr. 15b**
+    (`02023R1115-20260918` selbst nach deutscher Berichtigung `32025R2650R(01)` vom 12. 2. 2026):
+    * **EN:** „made using relevant products, **all of which** are covered by a due diligence
+      statement or by a simplified declaration“
+    * **FR:** „fabriqués à partir de produits en cause faisant **tous** l’objet d’une déclaration
+      de diligence raisonnée ou d’une déclaration simplifiée“
+    * **DE:** „die unter Verwendung relevanter Erzeugnisse hergestellt wurden, die Gegenstand einer
+      Sorgfaltserklärung oder einer vereinfachten Erklärung sind“ (das Quantifikationswort
+      „allesamt“ / „sämtlich“ fehlt in DE auch nach `32025R2650R(01)`). -/
+inductive LesartArt2Nr15bNachgelagert where
+  /-- EN/FR-Fassung („all of which“ / „faisant tous l’objet“): Sämtliche verwendeten relevanten
+      Vorprodukte müssen bereits durch eine Sorgfaltserklärung oder vereinfachte Erklärung abgedeckt
+      sein; bei Mischherstellung mit auch nur einem nicht abgedeckten Vorprodukt bleibt der
+      Hersteller vollpflichtiger „Marktteilnehmer“ nach Art. 2 Nr. 15. -/
+  | enFrAlleVorprodukteAbgedeckt
+  /-- Isolierter deutscher Wortlaut nach `32025R2650R(01)`: Bei teilweiser Abdeckung (einzelne
+      relevante Vorprodukte mit Erklärung, andere ohne) bleibt die Einordnung aus dem deutschen
+      Satzbau heraus unklar (`.offen`). -/
+  | deWortlautUnklarBeiMischung
+deriving DecidableEq, Repr
+
+/-- Abdeckungsstatus der bei der Herstellung verwendeten relevanten Vorprodukte für Art. 2 Nr. 15b. -/
+inductive VorproduktAbdeckung where
+  /-- Alle verwendeten relevanten Vorprodukte sind bereits Gegenstand einer Sorgfaltserklärung
+      oder vereinfachten Erklärung. -/
+  | alleAbgedeckt
+  /-- Mindestens ein relevantes Vorprodukt ist abgedeckt, aber mindestens ein weiteres relevantes
+      Vorprodukt ist *nicht* abgedeckt (Mischkonstellation). -/
+  | teilweiseAbgedeckt
+  /-- Kein verwendetes relevantes Vorprodukt ist durch eine Erklärung abgedeckt (Primärverarbeitung
+      oder Direkteinfuhr eigener Rohstoffe). -/
+  | keinesAbgedeckt
+deriving DecidableEq, Repr
+
+/-- Prüft nach Art. 2 Nr. 15b, ob ein im Rahmen einer gewerblichen Tätigkeit relevante Erzeugnisse
+    in Verkehr bringender oder ausführender Hersteller als „nachgelagerter Marktteilnehmer“ gilt. -/
+def istNachgelagerterMarktteilnehmerArt2Nr15b (lesart : LesartArt2Nr15bNachgelagert)
+    (imRahmenGewerblicherTaetigkeit : Bool) (abdeckung : VorproduktAbdeckung) : Ergebnis :=
+  if !imRahmenGewerblicherTaetigkeit then .nein
+  else
+    match abdeckung with
+    | .alleAbgedeckt => .ja
+    | .keinesAbgedeckt => .nein
+    | .teilweiseAbgedeckt =>
+      match lesart with
+      | .enFrAlleVorprodukteAbgedeckt => .nein
+      | .deWortlautUnklarBeiMischung => .offen
+
+/-- Akteursrollen nach Kapitel 2 i. d. F. `VO (EU) 2025/2650` (`02023R1115-20260918`). -/
+inductive AkteursRolle where
+  /-- Regulärer Marktteilnehmer nach Art. 2 Nr. 15 (kein Kleinst- bzw. Kleinprimärerzeuger). -/
+  | marktteilnehmer
+  /-- Kleinst- oder Kleinprimärerzeuger nach Art. 2 Nr. 15a (Unterkategorie von Marktteilnehmer). -/
+  | kleinstOderKleinPrimaererzeuger
+  /-- Nachgelagerter Marktteilnehmer nach Art. 2 Nr. 15b (ausdrücklich kein Marktteilnehmer i. S. d.
+      Art. 2 Nr. 15!). -/
+  | nachgelagerterMarktteilnehmer
+  /-- Händler nach Art. 2 Nr. 17 (weder Marktteilnehmer noch nachgelagerter Marktteilnehmer). -/
+  | haendler
+deriving DecidableEq, Repr
+
+/-- Unternehmensgrößenklasse nach Art. 2 Nr. 30 und Art. 3 RL 2013/34/EU (unabhängig von der
+    Rechtsform seit `VO (EU) 2025/2650`). -/
+inductive Unternehmensgroesse where
+  | natuerlichePerson
+  | kleinstunternehmen
+  | kleinesUnternehmen
+  | mittleresUnternehmen
+  | nichtKMU
+deriving DecidableEq, Repr
+
+/-- Ist das Unternehmen ein KMU (einschließlich natürlicher Personen, Kleinst-, kleiner und
+    mittlerer Unternehmen) im Sinne von Art. 2 Nr. 30 / Art. 5 Abs. 2 / Art. 12 Abs. 3? -/
+def istKMUOderNatuerlichePerson : Unternehmensgroesse → Bool
+  | .nichtKMU => false
+  | _ => true
+
+/-- Ist das Unternehmen eine natürliche Person, ein Kleinstunternehmen oder ein kleines
+    Unternehmen (Maßstab für Art. 2 Nr. 15a und Art. 38 Abs. 3)? -/
+def istKleinstOderKleinOderNatuerlich : Unternehmensgroesse → Bool
+  | .natuerlichePerson | .kleinstunternehmen | .kleinesUnternehmen => true
+  | .mittleresUnternehmen | .nichtKMU => false
+
+/-- Sachverhalt zur Einordnung als „Kleinst- oder Kleinprimärerzeuger“ nach Art. 2 Nr. 15a
+    (einschließlich der Sparten-Nachweisausnahme für größere Gesamtunternehmen). -/
+structure PrimaererzeugerLageArt2Nr15a where
+  groesseGesamtunternehmen : Unternehmensgroesse
+  /-- Art. 2 Nr. 15a Halbsatz 2: Kann ein Unternehmen, das insgesamt die Kriterien überschreitet,
+      nachweisen, dass die EUDR-bezogenen Teile (Bilanzsumme, Nettoumsatzerlöse, Beschäftigte)
+      höchstens 1 von 3 Grenzen überschreiten (d. h. mindestens 2 von 3 Grenzen nicht überschreiten)? -/
+  spartenNachweisKleinstOderKlein : Option Bool
+  /-- Ist der Marktteilnehmer in einem nach Art. 29 als Land mit geringem Risiko eingestuften Land
+      niedergelassen? -/
+  niedergelassenInGeringRisikoLand : Bool
+  /-- Hat der Marktteilnehmer die relevanten Rohstoffe/Erzeugnisse auf Grundstücken bzw. in
+      Betrieben *in diesem Land* selbst angebaut, geerntet, gewonnen oder aufgezogen? -/
+  selbstErzeugtInDiesemLand : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 2 Nr. 15a: Erfüllt ein Marktteilnehmer die Voraussetzungen eines Kleinst- oder
+    Kleinprimärerzeugers? -/
+def istKleinstOderKleinPrimaererzeuger (p : PrimaererzeugerLageArt2Nr15a) : Ergebnis :=
+  if !p.niedergelassenInGeringRisikoLand || !p.selbstErzeugtInDiesemLand then .nein
+  else if istKleinstOderKleinOderNatuerlich p.groesseGesamtunternehmen then .ja
+  else optionBoolZuErgebnis p.spartenNachweisKleinstOderKlein
+
+/-- Art. 7: Zurechnung bei Inverkehrbringen durch außerhalb der Union niedergelassene Personen.
+    Der erste in der Union niedergelassene Bereitsteller gilt kraft Gesetzes als Marktteilnehmer. -/
+def effektiveRolleMitArt7 (urspruenglicheRolle : AkteursRolle)
+    (vorlieferantAusserhalbUnionBrachteInVerkehr : Bool)
+    (ersterBereitstellerInUnion : Bool) : AkteursRolle :=
+  if vorlieferantAusserhalbUnionBrachteInVerkehr && ersterBereitstellerInUnion then
+    .marktteilnehmer
+  else
+    urspruenglicheRolle
+
+/-- Art. 38 Abs. 2–3 (i. d. F. `VO (EU) 2025/2650`): Ab welchem Datum finden Art. 3–13, 16–24, 26,
+    31 und 32 auf diesen Akteur und dieses Erzeugnis Anwendung?
+    **Wesentliche Rechtsfolge des Wortlauts:** Art. 38 Abs. 3 gilt ausdrücklich nur für
+    *Marktteilnehmer* (einschl. Kleinst- bzw. Kleinprimärerzeuger als Unterkategorie nach Art. 2 Nr. 15a),
+    die am `31. Dezember 2024` als natürliche Person, Kleinst- oder Kleinunternehmen niedergelassen
+    waren, und *nicht* für Erzeugnisse im Anhang der VO (EU) Nr. 995/2010. Nachgelagerte
+    KMU-Marktteilnehmer (aus Art. 2 Nr. 15 ausgenommen!) und KMU-Händler erhalten den Aufschub bis
+    `30. Juni 2027` nicht, sondern unterliegen Art. 5 bereits ab `30. Dezember 2026`. -/
+def massgeblicherGeltungsbeginnArt38 (f : EudrFassung) (rolle : AkteursRolle)
+    (groesseAmStichtag : Unternehmensgroesse) (niedergelassenAmStichtag : Bool)
+    (imAnhangVO995_2010 : Bool) (anhangI : AnhangIStatus) : DatumZahl :=
+  match anhangI with
+  | .neu2026_2102AbEnde2027 => stichtagAnhangINeu2026
+  | _ =>
+    let istMarktteilnehmerImSinneArt38Abs3 : Bool :=
+      match rolle with
+      | .marktteilnehmer | .kleinstOderKleinPrimaererzeuger => true
+      | .nachgelagerterMarktteilnehmer | .haendler => false
+    if istMarktteilnehmerImSinneArt38Abs3 &&
+       istKleinstOderKleinOderNatuerlich groesseAmStichtag &&
+       niedergelassenAmStichtag &&
+       !imAnhangVO995_2010 then
+      geltungsbeginnKlein f
+    else
+      geltungsbeginnAllgemein f
+
+/-! ## 4. Entwaldungsfreiheit (Art. 2 Nr. 13) und Inverkehrbringensverbot (Art. 3) -/
+
+/-- Sachverhalt zur Prüfung der Entwaldungsfreiheit nach Art. 2 Nr. 13 Buchst. a–b. -/
+structure EntwaldungsfreiheitLage where
+  rohstoff : RelevanterRohstoff
+  /-- Wurde die Erzeugungsfläche nach dem `31. Dezember 2020` (`> 20201231`) entwaldet? -/
+  flaecheEntwaldetNachStichtag : Option Bool
+  /-- Kam es bei Holzerzeugnissen nach dem `31. Dezember 2020` zu Waldschädigung im Einschlags-
+      wald (Art. 2 Nr. 13 Buchst. b; nur für `.holz` relevant)? -/
+  waldschaedigungNachStichtag : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 2 Nr. 13: Ist das relevante Erzeugnis „entwaldungsfrei“?
+    Für Nicht-Holz-Rohstoffe gilt ausschließlich Buchst. a (keine Entwaldung nach 31. 12. 2020);
+    für Holz gilt kumulativ Buchst. b (keine Waldschädigung nach 31. 12. 2020). -/
+def istEntwaldungsfreiArt2Nr13 (e : EntwaldungsfreiheitLage) : Ergebnis :=
+  let keineEntwaldung := optionBoolNichtZuErgebnis e.flaecheEntwaldetNachStichtag
+  match e.rohstoff with
+  | .holz => ergebnisUnd keineEntwaldung (optionBoolNichtZuErgebnis e.waldschaedigungNachStichtag)
+  | _ => keineEntwaldung
+
+/-- Sachverhalt zur Prüfung des Verbots nach Art. 3 Buchst. a–c (i. V. m. Art. 10 Abs. 3 FLEGT). -/
+structure VerbotArt3Lage where
+  entwaldungsfreiheit : EntwaldungsfreiheitLage
+  /-- Erzeugung gemäß den einschlägigen Rechtsvorschriften des Erzeugerlandes (Art. 2 Nr. 40,
+      Art. 3 Buchst. b). -/
+  rechtskonformErzeugerland : Option Bool
+  /-- Art. 10 Abs. 3: Liegt für ein von VO (EG) Nr. 2173/2005 erfasstes Holzerzeugnis eine
+      gültige FLEGT-Genehmigung vor? Begründet gesetzliche Konformitätsfiktion für Art. 3 Buchst. b! -/
+  gueltigeFlegtGenehmigung : Bool
+  /-- Art. 3 Buchst. c: Liegt eine Sorgfaltserklärung (Art. 4 Abs. 2) oder eine vereinfachte
+      Erklärung / zugewiesene Identifikationsnummer (Art. 4a) vor? -/
+  erklaerungVorhanden : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 3 Buchst. a–c i. V. m. Art. 10 Abs. 3: Darf das relevante Erzeugnis in Verkehr gebracht,
+    auf dem Markt bereitgestellt oder ausgeführt werden? -/
+def inverkehrbringenZulaessigArt3 (v : VerbotArt3Lage) : Ergebnis :=
+  let a := istEntwaldungsfreiArt2Nr13 v.entwaldungsfreiheit
+  let b :=
+    if v.entwaldungsfreiheit.rohstoff == .holz && v.gueltigeFlegtGenehmigung then .ja
+    else optionBoolZuErgebnis v.rechtskonformErzeugerland
+  let c := boolZuErgebnis v.erklaerungVorhanden
+  ergebnisUnd a (ergebnisUnd b c)
+
+/-! ## 5. Sorgfaltspflicht, 4-ha-Polygonschwelle und vereinfachte Sorgfaltspflicht (Art. 4a–13) -/
+
+/-- Sachverhalt zur Geolokalisierungs-Prüfung nach Art. 2 Nr. 28, Art. 4a Abs. 5 und Art. 9 Abs. 1
+    Buchst. d. -/
+structure GeolokalisierungLage where
+  rohstoff : RelevanterRohstoff
+  rolle : AkteursRolle
+  /-- Fläche des betreffenden Grundstücks in Quadratmetern (`4 ha = 40 000 m²`). -/
+  grundstueckFlaecheQm : Nat
+  /-- Anzahl der übermittelten Dezimalstellen der Breiten- und Längenkoordinaten (mind. `6`). -/
+  dezimalstellen : Nat
+  /-- Mindestens ein Breiten- und ein Längengradwert angegeben? -/
+  punktKoordinateAngegeben : Bool
+  /-- Vollständiger Grundstücksumriss als Polygon angegeben? -/
+  polygonAngegeben : Bool
+  /-- Postanschrift aller Grundstücke bzw. des Betriebs angegeben (Alternative nach Art. 4a Abs. 5
+      für Kleinst- oder Kleinprimärerzeuger)? -/
+  postanschriftAngegeben : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 2 Nr. 28: Ist für dieses Grundstück zwingend ein Polygon (statt bloßer Punktkoordinate)
+    erforderlich? Nur bei `grundstueckFlaecheQm > 40 000` (streng über 4 ha) UND Nicht-Rinder-
+    Rohstoffen — und vorbehaltlich der Postanschrift-Ersetzung bei Kleinst- bzw. Kleinprimärerzeugern. -/
+def polygonErforderlichArt2Nr28 (rohstoff : RelevanterRohstoff) (grundstueckFlaecheQm : Nat) :
+    Bool :=
+  rohstoff != .rinder && grundstueckFlaecheQm > polygonSchwelleQm
+
+/-- Art. 2 Nr. 28, Art. 4a Abs. 5 & Art. 9 Abs. 1 Buchst. d: Genügt die Standortangabe den
+    gesetzlichen Anforderungen? -/
+def geolokalisierungKonform (g : GeolokalisierungLage) : Ergebnis :=
+  if g.rolle == .kleinstOderKleinPrimaererzeuger && g.postanschriftAngegeben then .ja
+  else if !g.punktKoordinateAngegeben || g.dezimalstellen < mindestDezimalstellenKoordinaten then
+    .nein
+  else if polygonErforderlichArt2Nr28 g.rohstoff g.grundstueckFlaecheQm && !g.polygonAngegeben then
+    .nein
+  else .ja
+
+/-- Länder-Risikoeinstufung nach Art. 29 (hier bereits für Art. 13 & Art. 2 Nr. 15a definiert). -/
+inductive RisikoKategorieLand where
+  | gering
+  | normal
+  | hoch
+deriving DecidableEq, Repr
+
+/-- Sachverhalt zur Prüfung der vereinfachten Sorgfaltspflicht nach Art. 13 Abs. 1–2. -/
+structure VereinfachteSorgfaltLageArt13 where
+  /-- Wurden *alle* relevanten Rohstoffe und Erzeugnisse in Ländern oder Landesteilen mit
+      geringem Risiko (Art. 29) erzeugt? -/
+  alleRohstoffeAusGeringRisikoLand : Bool
+  /-- Hat der Marktteilnehmer Lieferkettenkomplexität sowie Umgehungs- und Vermischungsrisiko
+      bewertet und ein lediglich vernachlässigbares Risiko festgestellt? -/
+  umgehungsUndVermischungsrisikoVernachlaessigbar : Option Bool
+  /-- Art. 13 Abs. 2: Liegen einschlägige Informationen oder begründete Bedenken (Art. 31) über
+      einen möglichen Verstoß oder eine Umgehung vor? (`some true` sperrt Art. 13 sofort!). -/
+  gegeninformationenOderBedenkenArt31 : Option Bool
+  /-- Art. 25 Abs. 2 Buchst. f: Wurde dem Marktteilnehmer die Anwendung des Art. 13 als Sanktion
+      untersagt? -/
+  anwendungArt13Untersagt : Bool
+deriving DecidableEq, Repr
+
+/-- Art. 13 Abs. 1–2 i. V. m. Art. 25 Abs. 2 Buchst. f: Darf der Marktteilnehmer von den Pflichten
+    der Art. 10 und 11 (Risikobewertung und -minderung) absehen?
+    Hinweis: Art. 9 (Informationssammlung einschl. Geolokalisierung) bleibt auch bei Art. 13
+    vollständig anwendbar! -/
+def vereinfachteSorgfaltZulaessigArt13 (v : VereinfachteSorgfaltLageArt13) : Ergebnis :=
+  if v.anwendungArt13Untersagt || !v.alleRohstoffeAusGeringRisikoLand then .nein
+  else
+    ergebnisUnd
+      (optionBoolNichtZuErgebnis v.gegeninformationenOderBedenkenArt31)
+      (optionBoolZuErgebnis v.umgehungsUndVermischungsrisikoVernachlaessigbar)
+
+/-- Sachverhalt zur Erfüllung der akteursspezifischen Pflichten nach Art. 4, 4a, 5, 6, 8–13. -/
+structure AkteursPflichtenLage where
+  rolle : AkteursRolle
+  groesse : Unternehmensgroesse
+  /-- Art. 4 Abs. 2 / Art. 4a Abs. 2 & 4: Sorgfaltserklärung übermittelt (Marktteilnehmer) bzw.
+      Identifikationsnummer nach vereinfachter Erklärung oder Datenbank-Übernahme zugewiesen
+      (Kleinst- bzw. Kleinprimärerzeuger). -/
+  erklaerungOderIdZugewiesen : Bool
+  /-- Art. 9: Vollständige Informationssammlung (inkl. Geolokalisierung / Postanschrift) erfüllt. -/
+  art9InformationenErfuellt : Ergebnis
+  /-- Art. 13: Ergebnis der Prüfung vereinfachter Sorgfaltspflicht. -/
+  art13Befreiung : Ergebnis
+  /-- Art. 10–11: Risikobewertung (und ggf. Risikominderung) ergibt kein oder nur vernachlässigbares
+      Risiko. -/
+  risikoVernachlaessigbarNachArt10_11 : Option Bool
+  /-- Art. 11 Abs. 2 & Art. 12 Abs. 3 (nur Nicht-KMU-Marktteilnehmer): Compliance-Beauftragter,
+      unabhängige Prüfstelle und jährlicher öffentlicher Bericht vorhanden. -/
+  nichtKmuComplianceUndBericht : Option Bool
+  /-- Art. 5 Abs. 2 (nur nachgelagerte Nicht-KMU-Marktteilnehmer und Nicht-KMU-Händler):
+      Registrierung im Informationssystem nach Art. 33 erfolgt. -/
+  imInformationssystemRegistriert : Bool
+  /-- Art. 5 Abs. 3 (nachgelagerte Marktteilnehmer & Händler): Lieferanten- bzw. Abnehmerdaten
+      gesammelt (Referenznummern/IDs nur bei direktem Marktteilnehmer-Lieferanten!). -/
+  art5LieferkettenDatenGesammelt : Bool
+  /-- Art. 5 Abs. 3 Buchst. a: Ist der direkte Lieferant ein Marktteilnehmer (Art. 2 Nr. 15)? -/
+  lieferantIstMarktteilnehmer : Bool
+  /-- Art. 5 Abs. 3 Buchst. a: Wurden die Referenznummern/IDs vom direkten Marktteilnehmer-
+      Lieferanten erfasst? -/
+  referenznummernErfasst : Bool
+  /-- Art. 5 Abs. 6 (nur Nicht-KMU nachgelagerte Marktteilnehmer/Händler): Liegen vor
+      Inverkehrbringen begründete Bedenken vor? -/
+  begruendeteBedenkenVorHandel : Bool
+  /-- Art. 5 Abs. 6 Satz 2–3: Ergibt die daraufhin durchgeführte Überprüfung kein/vernachlässigbares
+      Risiko? -/
+  ueberpruefungNachArt5Abs6Positiv : Option Bool
+deriving DecidableEq, Repr
+
+/-- Art. 4, 4a, 5, 8–13: Erfüllt der Akteur seine spezifischen Vorab-Pflichten vor dem
+    Inverkehrbringen, der Bereitstellung auf dem Markt oder der Ausfuhr? -/
+def akteursPflichtenErfuellt (a : AkteursPflichtenLage) : Ergebnis :=
+  match a.rolle with
+  | .marktteilnehmer =>
+    if !a.erklaerungOderIdZugewiesen then .nein
+    else
+      let art10_11Ok : Ergebnis :=
+        match a.art13Befreiung with
+        | .ja => .ja
+        | .nein => optionBoolZuErgebnis a.risikoVernachlaessigbarNachArt10_11
+        | .offen =>
+          match a.risikoVernachlaessigbarNachArt10_11 with
+          | some true => .ja
+          | _ => .offen
+      let nichtKmuOk : Ergebnis :=
+        if istKMUOderNatuerlichePerson a.groesse then .ja
+        else optionBoolZuErgebnis a.nichtKmuComplianceUndBericht
+      ergebnisUnd a.art9InformationenErfuellt (ergebnisUnd art10_11Ok nichtKmuOk)
+  | .kleinstOderKleinPrimaererzeuger =>
+    -- Art. 4a Abs. 1, 2, 4: Keine Einzelerklärung nach Art. 4 Abs. 2, aber zugewiesene ID zwingend;
+    -- Art. 9 (mit Postanschrift-Option) und materielles Risiko nach Anhang III Nr. 4 bleiben maßgeblich.
+    if !a.erklaerungOderIdZugewiesen then .nein
+    else
+      let art10_11Ok : Ergebnis :=
+        match a.art13Befreiung with
+        | .ja => .ja
+        | .nein => optionBoolZuErgebnis a.risikoVernachlaessigbarNachArt10_11
+        | .offen =>
+          match a.risikoVernachlaessigbarNachArt10_11 with
+          | some true => .ja
+          | _ => .offen
+      ergebnisUnd a.art9InformationenErfuellt art10_11Ok
+  | .nachgelagerterMarktteilnehmer | .haendler =>
+    if !a.art5LieferkettenDatenGesammelt then .nein
+    else if a.lieferantIstMarktteilnehmer && !a.referenznummernErfasst then .nein
+    else if !istKMUOderNatuerlichePerson a.groesse then
+      if !a.imInformationssystemRegistriert then .nein
+      else if a.begruendeteBedenkenVorHandel then
+        optionBoolZuErgebnis a.ueberpruefungNachArt5Abs6Positiv
+      else .ja
+    else .ja
+
+/-- Art. 6 Abs. 1 & Abs. 3: Auch bei Beauftragung eines Bevollmächtigten (einschließlich des
+    nächsten nachgelagerten Akteurs durch Kleinstunternehmen/natürliche Personen) bleibt die
+    rechtliche Verantwortung für die Art.-3-Konformität stets beim Marktteilnehmer. -/
+def verantwortungBleibtBeiMarktteilnehmerArt6 (_bevollmaechtigterBeauftragt : Bool) : Bool :=
+  true
+
+/-- Art. 4 Abs. 3, Art. 5 Abs. 4, Art. 9 Abs. 1, Art. 12 Abs. 5: Ist die 5-Jahres-
+    Aufbewahrungspflicht eingehalten? -/
+def aufbewahrungFuenfJahreKonform (aufbewahrungsJahre : Nat) : Bool :=
+  aufbewahrungsJahre ≥ aufbewahrungsfristJahre
+
+/-! ## Beidseitige Grenzwert-, Stichtags-, Sprach- und Monotonietheoreme -/
+
+/-- Art. 2 Nr. 28 Polygonschwelle: Genau `4 ha` (`40 000 m²`) erfordert *noch kein* Polygon. -/
+theorem polygon_grenze_exakt_4ha :
+    polygonErforderlichArt2Nr28 .kaffee 40000 = false := rfl
+
+/-- Art. 2 Nr. 28 Polygonschwelle: `40 001 m²` (> 4 ha) erfordert bei Nicht-Rindern ein Polygon. -/
+theorem polygon_grenze_ueber_4ha :
+    polygonErforderlichArt2Nr28 .kaffee 40001 = true := rfl
+
+/-- Art. 2 Nr. 28 Rinderausnahme: Auch weit über `4 ha` (`500 000 m²`) erfordert Rinderhaltung
+    kein Polygon, sondern nur Betriebskoordinaten. -/
+theorem polygon_rinder_ausnahme :
+    polygonErforderlichArt2Nr28 .rinder 500000 = false := rfl
+
+/-- Art. 2 Nr. 28 Dezimalstellen-Cliff: `5` Dezimalstellen genügen nicht (`.nein`),
+    `6` Dezimalstellen genügen (`.ja`). -/
+theorem geolokalisierung_dezimalstellen_cliff :
+    geolokalisierungKonform
+      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := 40000,
+        dezimalstellen := 5, punktKoordinateAngegeben := true, polygonAngegeben := false,
+        postanschriftAngegeben := false } = .nein ∧
+    geolokalisierungKonform
+      { rohstoff := .soja, rolle := .marktteilnehmer, grundstueckFlaecheQm := 40000,
+        dezimalstellen := 6, punktKoordinateAngegeben := true, polygonAngegeben := false,
+        postanschriftAngegeben := false } = .ja := ⟨rfl, rfl⟩
+
+/-- Art. 4a Abs. 5: Kleinst- oder Kleinprimärerzeuger dürfen selbst bei > 4 ha die Geolokalisierung
+    durch die Postanschrift ersetzen. -/
+theorem primaererzeuger_postanschrift_ersetzt_polygon :
+    geolokalisierungKonform
+      { rohstoff := .holz, rolle := .kleinstOderKleinPrimaererzeuger,
+        grundstueckFlaecheQm := 80000, dezimalstellen := 0, punktKoordinateAngegeben := false,
+        polygonAngegeben := false, postanschriftAngegeben := true } = .ja := rfl
+
+/-- Art. 2 Nr. 13 Holz-Asymmetrie: Waldschädigung ohne Entwaldung sperrt Holz (`.nein`),
+    aber nicht Kaffee (`.ja`). -/
+theorem entwaldungsfrei_waldschaedigung_nur_holz :
+    istEntwaldungsfreiArt2Nr13
+      { rohstoff := .holz, flaecheEntwaldetNachStichtag := some false,
+        waldschaedigungNachStichtag := some true } = .nein ∧
+    istEntwaldungsfreiArt2Nr13
+      { rohstoff := .kaffee, flaecheEntwaldetNachStichtag := some false,
+        waldschaedigungNachStichtag := some true } = .ja := ⟨rfl, rfl⟩
+
+/-- Art. 10 Abs. 3: Eine gültige FLEGT-Genehmigung heilt eine offene Legalitätsprüfung nach
+    Art. 3 Buchst. b bei Holzerzeugnissen (`.ja`), aber nicht bei Rindern (`.offen`). -/
+theorem flegt_fiktion_nur_holz :
+    inverkehrbringenZulaessigArt3
+      { entwaldungsfreiheit :=
+          { rohstoff := .holz, flaecheEntwaldetNachStichtag := some false,
+            waldschaedigungNachStichtag := some false },
+        rechtskonformErzeugerland := none, gueltigeFlegtGenehmigung := true,
+        erklaerungVorhanden := true } = .ja ∧
+    inverkehrbringenZulaessigArt3
+      { entwaldungsfreiheit :=
+          { rohstoff := .rinder, flaecheEntwaldetNachStichtag := some false,
+            waldschaedigungNachStichtag := none },
+        rechtskonformErzeugerland := none, gueltigeFlegtGenehmigung := true,
+        erklaerungVorhanden := true } = .offen := ⟨rfl, rfl⟩
+
+/-- **Stichtags-Doppelgeltung in Art. 37 Abs. 2 & Abs. 3 (DE/EN/FR identisch):**
+    Am exakt einen Tag `31. Dezember 2029` (`20291231`) ordnet Art. 37 Abs. 2 für vor dem
+    `29. Juni 2023` erzeugtes Holz die Fortgeltung der `VO (EU) Nr. 995/2010` („bis zum 31. Dezember
+    2029“) an, während Art. 37 Abs. 3 für dasselbe Holz bereits die Einhaltung von `Art. 3 EUDR`
+    („ab dem 31. Dezember 2029“) vorschreibt. Dasselbe Muster bestand in `32023R1115` am
+    `31. 12. 2027` und in `32024R3234` am `31. 12. 2028`. -/
+theorem art37_doppelgeltung_stichtag_20291231 (f : EudrFassung) :
+    vo995_2010GiltFortArt37Abs2 f 20230628 (altholzUebergangsStichtag f) true = true ∧
+    eudrArt3GiltFuerAltholzArt37Abs3 f 20230628 (altholzUebergangsStichtag f) true = true := by
+  cases f <;> decide
+
+/-- **DE vs. EN/FR-Sprachdivergenz in Art. 2 Nr. 15b (auch nach Berichtigung `32025R2650R(01)`):**
+    Bei teilweiser Abdeckung der relevanten Vorprodukte verneinen EN/FR („all of which“ / „faisant
+    tous l’objet“) den Status als nachgelagerter Marktteilnehmer eindeutig (`.nein`), während der
+    deutsche Wortlaut ohne „allesamt“ unklar bleibt (`.offen`). -/
+theorem art2_15b_sprachdivergenz_mischung :
+    istNachgelagerterMarktteilnehmerArt2Nr15b .enFrAlleVorprodukteAbgedeckt true
+      .teilweiseAbgedeckt = .nein ∧
+    istNachgelagerterMarktteilnehmerArt2Nr15b .deWortlautUnklarBeiMischung true
+      .teilweiseAbgedeckt = .offen := ⟨rfl, rfl⟩
+
+/-- **Aufschub-Asymmetrie in Art. 38 Abs. 3 (i. d. F. `VO (EU) 2025/2650`):**
+    Ein kleines Unternehmen (am `31. 12. 2024` niedergelassen, Nicht-EUTR-Erzeugnis) erhält als
+    *Marktteilnehmer* den Aufschub bis `30. Juni 2027` (`20270630`), als *nachgelagerter
+    Marktteilnehmer* oder *Händler* hingegen nicht (`30. Dezember 2026`, `20261230`). -/
+theorem art38_abs3_aufschub_asymmetrie_klein :
+    massgeblicherGeltungsbeginnArt38 .nach2026_2102 .marktteilnehmer .kleinesUnternehmen true
+      false .regulaerImAnhangI = 20270630 ∧
+    massgeblicherGeltungsbeginnArt38 .nach2026_2102 .nachgelagerterMarktteilnehmer
+      .kleinesUnternehmen true false .regulaerImAnhangI = 20261230 ∧
+    massgeblicherGeltungsbeginnArt38 .nach2026_2102 .haendler .kleinesUnternehmen true
+      false .regulaerImAnhangI = 20261230 := ⟨rfl, rfl, rfl⟩
+
+/-- Gestaffelte Geltungsaufschübe über alle vier Gesetzesfassungen (`2024` → `2025` → `2026` sowie
+    `DelVO (EU) 2026/2102`-Neuzugänge `2027`). -/
+theorem aufschub_chronologie_streng_steigend :
+    geltungsbeginnAllgemein .erstfassung2023 < geltungsbeginnAllgemein .nach2024_3234 ∧
+    geltungsbeginnAllgemein .nach2024_3234 < geltungsbeginnAllgemein .nach2025_2650 ∧
+    geltungsbeginnAllgemein .nach2026_2102 < stichtagAnhangINeu2026 := by
+  decide
+
+/-- Anhang I `DelVO (EU) 2026/2102`: Neue Position (z. B. löslicher Kaffee `2101 11 00`) gilt am
+    `29. 12. 2027` noch nicht (`.nein`), aber ab dem `30. 12. 2027` (`.ja`). -/
+theorem anhangI_2026_2102_stichtag_cliff :
+    erzeugnisImAnwendungsbereich
+      { rohstoff := .kaffee, anhangI := .neu2026_2102AbEnde2027,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
+        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, erzeugungsDatum := 20270101,
+        handelsDatum := 20271229, altHolzNachVO995_2010 := false } = .nein ∧
+    erzeugnisImAnwendungsbereich
+      { rohstoff := .kaffee, anhangI := .neu2026_2102AbEnde2027,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := false,
+        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, erzeugungsDatum := 20270101,
+        handelsDatum := 20271230, altHolzNachVO995_2010 := false } = .ja := ⟨rfl, rfl⟩
+
+/-- Anhang I Abs. 2 Abfall-Gegenausnahme: Reines Altpapier (Lebenszyklus-Abfall) ist ausgenommen
+    (`.nein`), Sägespäne als Nebenprodukt aus Frischholz (Nicht-Abfall-Prozess) hingegen erfasst
+    (`.ja`). -/
+theorem anhangI_abfall_vs_nebenprodukt :
+    erzeugnisImAnwendungsbereich
+      { rohstoff := .holz, anhangI := .regulaerImAnhangI,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
+        nebenproduktAusNichtAbfall := false, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, erzeugungsDatum := 20260101,
+        handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .nein ∧
+    erzeugnisImAnwendungsbereich
+      { rohstoff := .holz, anhangI := .regulaerImAnhangI,
+        enthaeltOderVerwendetRohstoff := true, artOderMaterialAusgenommenAnm1Bis4 := false,
+        musterOderPruefungAnm5 := false, ausschliesslichLebenszyklusAbfall := true,
+        nebenproduktAusNichtAbfall := true, sonstigePositionsAusnahme := false,
+        verpackung := .keineVerpackung, erzeugungsDatum := 20260101,
+        handelsDatum := 20270101, altHolzNachVO995_2010 := false } = .ja := ⟨rfl, rfl⟩
+
+/-- Art. 13 Abs. 2 Rückfallklausel: Begründete Bedenken nach Art. 31 sperren die vereinfachte
+    Sorgfaltspflicht sofort (`.nein`), selbst bei Erzeugung in einem Land mit geringem Risiko. -/
+theorem art13_rueckfall_bei_bedenken :
+    vereinfachteSorgfaltZulaessigArt13
+      { alleRohstoffeAusGeringRisikoLand := true,
+        umgehungsUndVermischungsrisikoVernachlaessigbar := some true,
+        gegeninformationenOderBedenkenArt31 := some true,
+        anwendungArt13Untersagt := false } = .nein ∧
+    vereinfachteSorgfaltZulaessigArt13
+      { alleRohstoffeAusGeringRisikoLand := true,
+        umgehungsUndVermischungsrisikoVernachlaessigbar := some true,
+        gegeninformationenOderBedenkenArt31 := some false,
+        anwendungArt13Untersagt := false } = .ja := ⟨rfl, rfl⟩
+
+/-- Art. 5 Abs. 3 Buchst. a (nach `VO (EU) 2025/2650`): Nur der *erste* nachgelagerte Akteur
+    (dessen Lieferant ein Marktteilnehmer ist) muss Referenznummern erfassen; der zweite
+    nachgelagerte Akteur (Lieferant ist nachgelagerter Marktteilnehmer) nicht. -/
+theorem art5_referenznummern_nur_erste_nachgelagerte_stufe :
+    akteursPflichtenErfuellt
+      { rolle := .nachgelagerterMarktteilnehmer, groesse := .kleinesUnternehmen,
+        erklaerungOderIdZugewiesen := false, art9InformationenErfuellt := .offen,
+        art13Befreiung := .offen, risikoVernachlaessigbarNachArt10_11 := none,
+        nichtKmuComplianceUndBericht := none, imInformationssystemRegistriert := false,
+        art5LieferkettenDatenGesammelt := true, lieferantIstMarktteilnehmer := true,
+        referenznummernErfasst := false, begruendeteBedenkenVorHandel := false,
+        ueberpruefungNachArt5Abs6Positiv := none } = .nein ∧
+    akteursPflichtenErfuellt
+      { rolle := .nachgelagerterMarktteilnehmer, groesse := .kleinesUnternehmen,
+        erklaerungOderIdZugewiesen := false, art9InformationenErfuellt := .offen,
+        art13Befreiung := .offen, risikoVernachlaessigbarNachArt10_11 := none,
+        nichtKmuComplianceUndBericht := none, imInformationssystemRegistriert := false,
+        art5LieferkettenDatenGesammelt := true, lieferantIstMarktteilnehmer := false,
+        referenznummernErfasst := false, begruendeteBedenkenVorHandel := false,
+        ueberpruefungNachArt5Abs6Positiv := none } = .ja := ⟨rfl, rfl⟩
+
+end EuLawLean.EUDR
