@@ -126,21 +126,33 @@ def zitat_dsgvo_art17_3_b : Zitat :=
 
 /-- Sachverhalt für den Live-Abgleich zwischen CSRD (`02013L0034-20260318`) und CSDDD
     (`02024L1760-20260318`) nach Omnibus I (`32026L0470`).
-    * **Zuordnung des Drittlands-Sachverhalts (`csrdDrittlandArt40aFall`):** Bezieht sich eindeutig
-      auf **dasselbe nach Art. 16 CSDDD geprüfte Drittlandsunternehmen** (bzw. dessen gemäß
-      Art. 40a RL 2013/34/EU berichtspflichtige EU-Tochterunternehmen oder EU-Zweigniederlassungen
-      i. S. d. Art. 16 Abs. 2 CSDDD). Bei EU-Unternehmen (`csdddGeltungFall.gruendungsOrt =
-      .mitgliedstaat _`) findet Art. 40a keine Anwendung (`.nein`). -/
+    * **Akteursbezogene Rechtsträgerzuordnung (`csrdDrittlandArt40aFall` &
+      `istEuTochterEinesDrittlandsunternehmens`):**
+      `csrdDrittlandArt40aFall` betrifft eindeutig **dasselbe nach Art. 16 CSDDD geprüfte
+      Drittlandsunternehmen** (bei `gruendungsOrt = .drittland _`, geprüft über
+      `(art40aVerpflichteter ...).berichtspflichtGesamt`) **bzw. das Drittlandsmutterunternehmen
+      der nach Art. 16 CSDDD geprüften EU-Tochter** (bei `gruendungsOrt = .mitgliedstaat _`,
+      geprüft ausschließlich über `(art40aVerpflichteter ...).tochterVerpflichtet` in Kleene-
+      Konjunktion mit `istEuTochterEinesDrittlandsunternehmens`). Eine nicht qualifizierte
+      EU-Tochter wird dadurch nicht wegen einer bloß daneben bestehenden qualifizierten
+      EU-Zweigniederlassung desselben Drittlandsunternehmens nach Art. 40a befreit. -/
 structure CsrdCsdddFall where
   csrdFassung : FassungCSRD := .omnibusI2026
   csdddFassung : CSDDD.CsdddFassung := .omnibusI2026
   csrdLesartBezugsjahr : LesartBezugsjahrOmnibusI := .laufendesGeschaeftsjahrEnFr
   csrdEinzelFall : EinzelBerichtFallArt19a
   csrdKonzernFall : KonzernBerichtFallArt29a
+  /-- Ist das nach Art. 16 CSDDD geprüfte EU-Unternehmen (`gruendungsOrt = .mitgliedstaat _`)
+      ein EU-Tochterunternehmen eines Drittlandsunternehmens i. S. d. Art. 40a Abs. 1 UAbs. 1
+      RL 2013/34/EU (`some false` → eigene Art.-40a-Pflicht stets `.nein`; `some true` → Prüfung
+      von `(art40aVerpflichteter ...).tochterVerpflichtet` anhand von `csrdDrittlandArt40aFall`;
+      `none` → ehrlich `.offen`, bzw. `.nein`, falls `tochterVerpflichtet = .nein`)? -/
+  istEuTochterEinesDrittlandsunternehmens : Option Bool := none
   /-- Optionaler Art.-40a-Drittlands-Sachverhalt **desselben nach Art. 16 CSDDD geprüften
-      Drittlandsunternehmens** (einschließlich seiner erfassten EU-Töchter/Zweigniederlassungen
-      nach Art. 40a RL 2013/34/EU / Art. 16 Abs. 2 CSDDD; `none` liefert für `.drittland _`
-      ehrlich `.offen`). -/
+      Drittlandsunternehmens** (bei `.drittland _`) **bzw. des Drittlandsmutterunternehmens der
+      nach Art. 16 CSDDD geprüften EU-Tochter** (bei `.mitgliedstaat _`, bezogen auf deren eigene
+      Pflicht nach Art. 40a Abs. 1 UAbs. 1; `none` liefert bei `.drittland _` bzw. bei
+      `istEuTochterEinesDrittlandsunternehmens ≠ some false` ehrlich `.offen`). -/
   csrdDrittlandArt40aFall : Option DrittlandFallArt40a := none
   /-- Maßgeblicher Geschäftsjahresbeginn für die Art.-40a-Prüfung (Standard: `20300101`,
       nach Anwendungsbeginn Welle 4 ab `20280101` und im Geltungszeitraum der CSDDD Omnibus I). -/
@@ -153,9 +165,13 @@ deriving DecidableEq, Repr
 structure CsrdCsdddAbgleich where
   csrdEinzelPflicht : Ergebnis
   csrdKonzernPflicht : Ergebnis
-  /-- Drittlands-Nachhaltigkeitsberichtspflicht nach Art. 40a RL 2013/34/EU für dasselbe nach
-      Art. 16 CSDDD geprüfte Unternehmen (bei `.mitgliedstaat _` stets `.nein`; bei `.drittland _`
-      über `art40aBerichtspflichtig`, bei fehlendem `csrdDrittlandArt40aFall` ehrlich `.offen`). -/
+  /-- Akteursbezogene Drittlands-Nachhaltigkeitsberichtspflicht nach Art. 40a RL 2013/34/EU für
+      dasselbe nach Art. 16 CSDDD geprüfte Unternehmen: bei `.drittland _` über
+      `(art40aVerpflichteter ...).berichtspflichtGesamt` (bei `none` ehrlich `.offen`); bei
+      `.mitgliedstaat _` über `istEuTochterEinesDrittlandsunternehmens ∧ tochterVerpflichtet`
+      (bei `some false` stets `.nein`, bei qualifizierter EU-Tochter `.ja`, bei nicht
+      qualifizierter EU-Tochter auch neben qualifizierter EU-Zweigniederlassung `.nein`, bei
+      offenem Status `.offen`). -/
   csrdDrittlandPflichtArt40a : Ergebnis
   csdddGeltung : Ergebnis
   /-- Offenlegungspflicht über den Klimaschutz- und 1,5-°C-Übergangsplan in Art. 19a Abs. 2 Buchst. a
@@ -199,22 +215,28 @@ def csdddArt16Abs2WortlautAusnahme (unterliegtArt19aOder29aOder40a : Ergebnis)
     * Propagiert die berechnete CSDDD-Geltung (`csdddGelt`) sowie den Oberste-Mutter-Status
       zwingend in `CSDDD.holdingBefreiungWirksamArt2Abs3` und
       `CSDDD.holdingGemeinsameHaftungBestehtFortArt2Abs3` (bei `csdddGelt = .nein` stets `.nein`!).
-    * Ordnet die Art.-40a-Pflicht eindeutig über `fall.csdddGeltungFall.gruendungsOrt` demselben
-      nach Art. 16 CSDDD geprüften Drittlandsunternehmen (bzw. seinen erfassten EU-Töchtern /
-      EU-Zweigniederlassungen nach Art. 40a / Art. 16 Abs. 2 CSDDD) zu: bei `.mitgliedstaat _`
-      stets `.nein`; bei `.drittland _` live über `art40aBerichtspflichtig` (bei `none` ehrlich
-      `.offen`) und speist `csrdEinzel ∨ csrdKonzern ∨ csrdArt40a` in
-      `csdddArt16Abs2WortlautAusnahme` ein. -/
+    * Ordnet die Art.-40a-Pflicht akteursbezogen über `fall.csdddGeltungFall.gruendungsOrt` zu:
+      - bei `.drittland _` live über `(art40aVerpflichteter ...).berichtspflichtGesamt` (bei
+        `none` ehrlich `.offen`),
+      - bei `.mitgliedstaat _` über die Kleene-Konjunktion von
+        `istEuTochterEinesDrittlandsunternehmens` mit der eigenen Tochterpflicht
+        `(art40aVerpflichteter ...).tochterVerpflichtet` (bei `none` ehrlich `.offen`),
+      und speist `csrdEinzel ∨ csrdKonzern ∨ csrdArt40a` in `csdddArt16Abs2WortlautAusnahme` ein. -/
 def brueckeCsrdCsddd (fall : CsrdCsdddFall)
     (befreitNachArt19aAbs9Oder29aAbs8 : Option Bool := some false) : CsrdCsdddAbgleich :=
   let csrdEinzel := art19aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdLesartBezugsjahr fall.csrdEinzelFall
   let csrdKonzern := art29aBerichtspflichtigDemGrundeNach fall.csrdFassung fall.csrdKonzernFall fall.csrdLesartBezugsjahr
   let csrdArt40a :=
     match fall.csdddGeltungFall.gruendungsOrt with
-    | .mitgliedstaat _ => .nein
+    | .mitgliedstaat _ =>
+      let tochterPflicht :=
+        match fall.csrdDrittlandArt40aFall with
+        | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).tochterVerpflichtet
+        | none => .offen
+      ergebnisUnd (optionBoolZuErgebnis fall.istEuTochterEinesDrittlandsunternehmens) tochterPflicht
     | .drittland _ =>
       match fall.csrdDrittlandArt40aFall with
-      | some df => art40aBerichtspflichtig fall.csrdFassung fall.csrdArt40aStichtag df
+      | some df => (art40aVerpflichteter fall.csrdFassung fall.csrdArt40aStichtag df).berichtspflichtGesamt
       | none => .offen
   let csdddGelt := CSDDD.faelltInGeltungsbereichArt2 fall.csdddFassung fall.csdddGeltungFall
   let csdddKlima := CSDDD.klimaplanPflichtArt22 fall.csdddFassung csdddGelt
@@ -687,7 +709,7 @@ theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
         · exact verfeinert_refl .nein
 
 /-- **Brücke 1 (Beweis, `SR-8` + `Art. 16 Abs. 2 CSDDD × Art. 29a Abs. 7a / Art. 40a CSRD`):**
-    Vier vollständig widerspruchsfreie Zeugenfälle unter Omnibus I:
+    Fünf vollständig widerspruchsfreie Zeugenfälle unter Omnibus I:
     1. **Zwischenkorridor (`2 500` Besch. / `900 Mio. EUR`):** CSRD `.ja`, CSDDD `.nein` — und wegen
        Geltungspropagation bleiben sowohl `csdddHoldingBefreiungArt2Abs3` als auch
        `csdddHoldingGemeinsameHaftung` zwingend `.nein`!
@@ -708,7 +730,17 @@ theorem brueckeHinweisgeberCsrd_monoton {a b : HinweisgeberCsrdFall}
            Zweigniederlassung `> 200 Mio. EUR`, ohne Art.-40a-Holdingbefreiung) greift sowohl
            `csrdDrittlandPflichtArt40a = .ja` als auch `csdddArt16Abs2AusnahmeWortlautGedeckt = .ja`;
        (b) Fehlen die Art.-40a-Angaben (`csrdDrittlandArt40aFall := none`) ohne Einzel- oder
-           Konzernpflicht und ohne Abs.-9/Abs.-8-Befreiung, bleiben beide ehrlich `.offen`! -/
+           Konzernpflicht und ohne Abs.-9/Abs.-8-Befreiung, bleiben beide ehrlich `.offen`!
+    5. **Nach Art. 2 Abs. 1 Buchst. c CSDDD erfasste EU-Tochter eines Drittlandsunternehmens
+       (`300 Mio. EUR` Umsatz, `80 Mio. EUR` Franchisegebühren, `gruendungsOrt = .mitgliedstaat .DE`):**
+       (a) Qualifizierte EU-Tochter (`tochterNettoumsatzVorjahrEur = 300 Mio. EUR`, Drittlandsmutter
+           `500 Mio. EUR` EU-Umsatz in zwei Jahren): eigene Art.-40a-Pflicht `.ja` und
+           `csdddArt16Abs2AusnahmeWortlautGedeckt = .ja`;
+       (b) Nicht qualifizierte EU-Tochter (`100 Mio. EUR`), selbst neben qualifizierter
+           EU-Zweigniederlassung (`250 Mio. EUR`): eigene Art.-40a-Pflicht `.nein` und
+           `csdddArt16Abs2AusnahmeWortlautGedeckt = .nein`;
+       (c) Offener Drittlandstochter-Status (`none`, `csrdDrittlandArt40aFall = none`): beide
+           ehrlich `.offen`. -/
 theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
     -- Fall 1: Zwischenkorridor (CSRD ja, CSDDD nein → Holdingbefreiung & gemeinsame Haftung zwingend nein!)
     (let zwischenKorridor : CsrdCsdddFall :=
@@ -721,6 +753,7 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
            { rechtsformMutter := some .anhangIOderII,
              crdArt2Abs5NationalBefreit := some false,
              istMutterunternehmen := some false },
+         istEuTochterEinesDrittlandsunternehmens := some false,
          csdddGeltungFall :=
            { rechtsform := some .euAnhangIoderII,
              gruendungsOrt := .mitgliedstaat .DE,
@@ -758,6 +791,7 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
            { rechtsformMutter := some .anhangIOderII,
              crdArt2Abs5NationalBefreit := some false,
              istMutterunternehmen := some false },
+         istEuTochterEinesDrittlandsunternehmens := some false,
          csdddGeltungFall :=
            { rechtsform := some .euAnhangIoderII,
              gruendungsOrt := .mitgliedstaat .DE,
@@ -801,6 +835,7 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
              istBeteiligungsgesellschaftArt2Nr15 := some true,
              tochterGeschaeftsmodelleUnabhaengig := some true,
              waehltHoldingBefreiungArt29aAbs7a := some true },
+         istEuTochterEinesDrittlandsunternehmens := some false,
          csdddGeltungFall :=
            { rechtsform := some .euAnhangIoderII,
              gruendungsOrt := .mitgliedstaat .DE,
@@ -900,7 +935,87 @@ theorem bruecke1_csrd_vs_csddd_omnibusI_asymmetrien :
      r4OhneArt40aDaten.csrdEinzelPflicht = .nein ∧
      r4OhneArt40aDaten.csrdKonzernPflicht = .nein ∧
      r4OhneArt40aDaten.csrdDrittlandPflichtArt40a = .offen ∧
-     r4OhneArt40aDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) := by
+     r4OhneArt40aDaten.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) ∧
+    -- Fall 5: Nach Art. 2 Abs. 1 Buchst. c CSDDD erfasste EU-Tochter (300 Mio. EUR Umsatz, 80 Mio. EUR
+    -- Franchisegebühren) eines Drittlandsunternehmens (> 450 Mio. EUR EU-Umsatz in zwei Jahren)
+    (let euTochterBasis : CsrdCsdddFall :=
+       { csrdEinzelFall :=
+           { rechtsform := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
+             jahrVorher := ⟨some 200_000_000, some 300_000_000, some 500⟩,
+             jahrAktuell := ⟨some 200_000_000, some 300_000_000, some 500⟩ },
+         csrdKonzernFall :=
+           { rechtsformMutter := some .anhangIOderII,
+             crdArt2Abs5NationalBefreit := some false,
+             istMutterunternehmen := some false },
+         istEuTochterEinesDrittlandsunternehmens := some true,
+         csrdDrittlandArt40aFall :=
+           some
+             { rechtsformVergleichbarAnhangI := some true,
+               euNettoumsatzVorvorjahrEur := some 500_000_000,
+               euNettoumsatzVorjahrEur := some 500_000_000,
+               hatEuTochter := some true,
+               tochterNettoumsatzVorjahrEur := some 300_000_000,
+               hatEuZweigstelle := some false,
+               istDrittlandBeteiligungsgesellschaft := some false },
+         csrdArt40aStichtag := 20300101,
+         csdddGeltungFall :=
+           { rechtsform := some .euAnhangIoderII,
+             gruendungsOrt := .mitgliedstaat .DE,
+             warBereitsErfasst := false,
+             vorvorJahr :=
+               { einzelBeschaeftigte := some 500,
+                 einzelNettoumsatzEur := some 300_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some true,
+                 lizenzgebuehrenEuEur := some 80_000_000 },
+             vorJahr :=
+               { einzelBeschaeftigte := some 500,
+                 einzelNettoumsatzEur := some 300_000_000,
+                 istObersteMuttergesellschaft := false,
+                 franchiseBedingungenErfuellt := some true,
+                 lizenzgebuehrenEuEur := some 80_000_000 } },
+         csdddHoldingFall :=
+           { istObersteMutterImAnwendungsbereich := .nein,
+             haupttaetigkeitAnteileHalten := some false,
+             keineOperativeOderFinanzielleBeteiligung := some false,
+             euTochterBenannt := some false,
+             mittelUndBefugnisseErteilt := some false,
+             aufsichtsbehoerdeHatBefreit := some false } }
+     let r5Qualifiziert := brueckeCsrdCsddd euTochterBasis
+     let r5NichtQualifiziertMitZweigstelle :=
+       brueckeCsrdCsddd
+         { euTochterBasis with
+           csrdDrittlandArt40aFall :=
+             some
+               { rechtsformVergleichbarAnhangI := some true,
+                 euNettoumsatzVorvorjahrEur := some 500_000_000,
+                 euNettoumsatzVorjahrEur := some 500_000_000,
+                 hatEuTochter := some true,
+                 tochterNettoumsatzVorjahrEur := some 100_000_000,
+                 hatEuZweigstelle := some true,
+                 zweigstelleKonzernVoraussetzungArt40aUabs3Erfuellt := some true,
+                 zweigstelleNettoumsatzVorjahrEur := some 250_000_000,
+                 istDrittlandBeteiligungsgesellschaft := some false } }
+     let r5OffenerStatus :=
+       brueckeCsrdCsddd
+         { euTochterBasis with
+           istEuTochterEinesDrittlandsunternehmens := none,
+           csrdDrittlandArt40aFall := none }
+     -- (a) Qualifizierte EU-Tochter (300 Mio. EUR > 200 Mio. EUR): Art. 40a & Art. 16 Abs. 2 `.ja`
+     r5Qualifiziert.csdddGeltung = .ja ∧
+     r5Qualifiziert.csrdEinzelPflicht = .nein ∧
+     r5Qualifiziert.csrdKonzernPflicht = .nein ∧
+     r5Qualifiziert.csrdDrittlandPflichtArt40a = .ja ∧
+     r5Qualifiziert.csdddArt16Abs2AusnahmeWortlautGedeckt = .ja ∧
+     -- (b) Nicht qualifizierte EU-Tochter (100 Mio. EUR), auch bei qualifizierter EU-Zweigniederlassung (250 Mio. EUR)
+     r5NichtQualifiziertMitZweigstelle.csdddGeltung = .ja ∧
+     r5NichtQualifiziertMitZweigstelle.csrdDrittlandPflichtArt40a = .nein ∧
+     r5NichtQualifiziertMitZweigstelle.csdddArt16Abs2AusnahmeWortlautGedeckt = .nein ∧
+     -- (c) Offener Drittlandstochter-Status bleibt ehrlich `.offen`
+     r5OffenerStatus.csdddGeltung = .ja ∧
+     r5OffenerStatus.csrdDrittlandPflichtArt40a = .offen ∧
+     r5OffenerStatus.csdddArt16Abs2AusnahmeWortlautGedeckt = .offen) := by
   decide
 
 /-- **Brücke 2 (Beweis, `SR-12`):** Ein Unternehmen mit `600` Beschäftigten und `200 Mio. EUR`
