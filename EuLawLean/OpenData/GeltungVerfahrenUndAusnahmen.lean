@@ -528,20 +528,19 @@ def keineSachlicheAusnahmeArt1Abs2cBisH (f : AnwendungsbereichFall) : Ergebnis :
         (undErgebnis (optionNichtZuErgebnis f.kritischeInfrastrukturVertraulich)
           (optionNichtZuErgebnis f.datenschutzSperreArt1Abs2h)))
 
-/-- Art. 1 Abs. 1–4 i. V. m. Art. 2 Nr. 11 und Art. 17/20: Fällt der Sachverhalt in den
-    Anwendungsbereich der RL (EU) 2019/1024?
-    * Bloße Zugangsanträge (EuGH Rs. C-336/23, *HP – Hrvatska pošta*) und der reine
-      Behördenaustausch im öffentlichen Auftrag liefern `.nein`.
-    * Sonstige Bildungseinrichtungen (Buchst. k Halbs. 2) und Forschungseinrichtungen/Förderer
-      (Buchst. l) fallen ausschließlich für Forschungsdaten nach Art. 1 Abs. 1 Buchst. c i. V. m.
-      Art. 10 Abs. 2 in den Anwendungsbereich (vorbehaltlich Buchst. c–h).
-    * Für öffentlich-rechtliche Rundfunkanstalten entscheidet `lesartRundfunk` über die Reichweite
-      von Buchst. i. -/
-def imAnwendungsbereichArt1 (lesartRundfunk : LesartRundfunkSendeauftrag)
+/-- Objektiver Dokumenten- und Datensatz-Anwendungsbereich nach Art. 1 Abs. 1–2 RL (EU) 2019/1024:
+    Prüft allein anhand von Dokumenteneigenschaft (`vorhandenesDokument`), Akteur/Auftrag
+    (Art. 1 Abs. 1, Abs. 2 Buchst. a–b, i–l) und sachlichen Bereichsausnahmen (Art. 1 Abs. 2
+    Buchst. c–h), ob ein vorhandenes Dokument bzw. ein Datensatz objektiv in den Anwendungsbereich
+    der RL (EU) 2019/1024 fällt — **unabhängig** von der konkreten Antragsart (bloßer Zugang vs.
+    Weiterverwendung nach Art. 1 Abs. 3, Art. 2 Nr. 11), vom reinen Behördenaustausch und vom
+    nationalen Umsetzungsstatus der Richtlinie (`umgesetzt`).
+    Maßgeblich für unmittelbar geltende EU-Verordnungen, die an die objektive Erfassung der
+    **Dokumente bzw. Daten** durch die RL (EU) 2019/1024 anknüpfen (Art. 1 Abs. 1, Art. 3 Abs. 1
+    DVO (EU) 2023/138; Art. 3 Abs. 1 Buchst. d DGA). -/
+def dokumentImAnwendungsbereichArt1 (lesartRundfunk : LesartRundfunkSendeauftrag)
     (f : AnwendungsbereichFall) : Ergebnis :=
-  let rahmen := richtlinienRahmenAnwendbar f.stichtag f.umgesetzt
-  if !f.vorhandenesDokument || !f.istWeiterverwendungNichtBlossZugang ||
-     f.behoerdenAustauschImAuftrag then
+  if !f.vorhandenesDokument then
     .nein
   else
     let sachlich := keineSachlicheAusnahmeArt1Abs2cBisH f
@@ -567,7 +566,26 @@ def imAnwendungsbereichArt1 (lesartRundfunk : LesartRundfunkSendeauftrag)
       | .oeffentlichesUnternehmen (some _) =>
         undErgebnis (optionZuErgebnis f.imRahmenDienstleistungAllgemeinesInteresse)
           (optionNichtZuErgebnis f.unmittelbarWettbewerbArt34)
-    undErgebnis rahmen (undErgebnis akteurUndAuftrag sachlich)
+    undErgebnis akteurUndAuftrag sachlich
+
+/-- Art. 1 Abs. 1–4 i. V. m. Art. 2 Nr. 11 und Art. 17/20: Fällt der konkrete Sachverhalt
+    (einschließlich Antragsart und zeitlichem Richtlinien- und Umsetzungsrahmen) in den
+    Anwendungsbereich der RL (EU) 2019/1024?
+    * Bloße Zugangsanträge (EuGH Rs. C-336/23, *HP – Hrvatska pošta*) und der reine
+      Behördenaustausch im öffentlichen Auftrag liefern `.nein` (während der objektive
+      Dokumentenstatus nach `dokumentImAnwendungsbereichArt1` unberührt bleibt).
+    * Sonstige Bildungseinrichtungen (Buchst. k Halbs. 2) und Forschungseinrichtungen/Förderer
+      (Buchst. l) fallen ausschließlich für Forschungsdaten nach Art. 1 Abs. 1 Buchst. c i. V. m.
+      Art. 10 Abs. 2 in den Anwendungsbereich (vorbehaltlich Buchst. c–h).
+    * Für öffentlich-rechtliche Rundfunkanstalten entscheidet `lesartRundfunk` über die Reichweite
+      von Buchst. i. -/
+def imAnwendungsbereichArt1 (lesartRundfunk : LesartRundfunkSendeauftrag)
+    (f : AnwendungsbereichFall) : Ergebnis :=
+  let rahmen := richtlinienRahmenAnwendbar f.stichtag f.umgesetzt
+  if !f.istWeiterverwendungNichtBlossZugang || f.behoerdenAustauschImAuftrag then
+    .nein
+  else
+    undErgebnis rahmen (dokumentImAnwendungsbereichArt1 lesartRundfunk f)
 
 /-- Art. 1 Abs. 6: Dürfen öffentliche Stellen das Schutzrecht sui generis der Hersteller von
     Datenbanken nach Art. 7 Abs. 1 RL 96/9/EG in Anspruch nehmen, um die Weiterverwendung zu
@@ -886,6 +904,50 @@ theorem art1_anwendungsbereich_und_ausnahmen :
       { beispielOeffStelle with datenschutzSperreArt1Abs2h := some true } = .nein ∧
     imAnwendungsbereichArt1 .funktionsgebundenFuerAlle
       { beispielOeffStelle with datenschutzSperreArt1Abs2h := none } = .offen := by
+  decide
+
+/-- Trennung von objektivem Dokumenten- und Datensatzstatus (`dokumentImAnwendungsbereichArt1`) einerseits
+    und konkreter Antragsart bzw. Richtlinienumsetzung andererseits (OD-1 / OD-5):
+    * `dokumentImAnwendungsbereichArt1` bleibt vollständig invariant gegenüber einem bloßen
+      Zugangsantrag (`istWeiterverwendungNichtBlossZugang := false`), einem Behördenaustausch und
+      einem unbekannten nationalen Umsetzungsstatus (`umgesetzt := none`).
+    * Gesetzliche Zugangsausschlüsse (Art. 1 Abs. 2 Buchst. d) sowie öffentliche Unternehmen in
+      unmittelbar dem Wettbewerb ausgesetzten Tätigkeiten (Art. 1 Abs. 2 Buchst. b Ziff. ii)
+      führen hingegen auch objektiv zu `.nein`. -/
+theorem art1_dokument_status_unabhaengig_von_antragsart_und_umsetzung
+    (lesart : LesartRundfunkSendeauftrag) (f : AnwendungsbereichFall)
+    (weiterv1 weiterv2 austausch1 austausch2 : Bool) (umg1 umg2 : Option Bool) :
+    dokumentImAnwendungsbereichArt1 lesart
+      { f with istWeiterverwendungNichtBlossZugang := weiterv1,
+               behoerdenAustauschImAuftrag := austausch1,
+               umgesetzt := umg1 } =
+    dokumentImAnwendungsbereichArt1 lesart
+      { f with istWeiterverwendungNichtBlossZugang := weiterv2,
+               behoerdenAustauschImAuftrag := austausch2,
+               umgesetzt := umg2 } := by
+  rfl
+
+/-- Konkrete Gegenproben zum objektiven Dokumentenstatus (`dokumentImAnwendungsbereichArt1`):
+    * Bei bloßem Zugangsantrag oder `umgesetzt := none` bleibt der Datensatz objektiv erfasst (`.ja`),
+      obwohl `imAnwendungsbereichArt1` für den bloßen Zugangsantrag `.nein` bzw. bei `umgesetzt := none`
+      `.offen` liefert.
+    * Gesetzliche Zugangssperren (Art. 1 Abs. 2 Buchst. d) und öffentliche Unternehmen im
+      Wettbewerbssektor (Art. 1 Abs. 2 Buchst. b Ziff. ii) ergeben objektiv `.nein`. -/
+theorem art1_dokument_status_gegenproben :
+    let oeffUntWettbewerb : AnwendungsbereichFall :=
+      { beispielOeffStelle with
+        inhaber := .oeffentlichesUnternehmen (some .sektorenRL2014_25)
+        imRahmenDienstleistungAllgemeinesInteresse := some true
+        unmittelbarWettbewerbArt34 := some true }
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle
+      { beispielOeffStelle with istWeiterverwendungNichtBlossZugang := false } = .ja ∧
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle
+      { beispielOeffStelle with umgesetzt := none } = .ja ∧
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle
+      { beispielOeffStelle with istWeiterverwendungNichtBlossZugang := false, umgesetzt := none } = .ja ∧
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle
+      { beispielOeffStelle with zugangAusgeschlossenOderEingeschraenkt := some true } = .nein ∧
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle oeffUntWettbewerb = .nein := by
   decide
 
 /-- Sprachdivergenz Art. 1 Abs. 2 Buchst. i (DE vs. EN/FR) bei einer öffentlich-rechtlichen

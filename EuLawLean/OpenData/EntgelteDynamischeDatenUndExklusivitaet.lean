@@ -679,12 +679,17 @@ structure AusschliesslichkeitsFallArt12 where
   dauerKulturJahre : Nat
   /-- Bei `digitalisierungKulturAbs3` mit `> 10` Jahren: Überprüfung im 11. Jahr vorgesehen? -/
   ueberpruefungIm11JahrVorgesehen : Bool
-  /-- Art. 12 Abs. 3 UAbs. 3 Satz 1: Wird der betreffenden öffentlichen Stelle im Rahmen der
-      Vereinbarung eine Kopie der digitalisierten Kulturbestände gebührenfrei zur Verfügung
-      gestellt? -/
+  /-- Art. 12 Abs. 3 UAbs. 3 Satz 1: Wird der betreffenden öffentlichen Stelle **im Rahmen der
+      Vereinbarung** eine Kopie der digitalisierten Kulturbestände gebührenfrei zur Verfügung
+      gestellt? Diese Vertragspflicht gilt bereits für laufende wie für beendete Vereinbarungen
+      (`false` → stets `.nein`). -/
   gebuehrenfreieKopieImRahmenDerVereinbarung : Bool
-  /-- Art. 12 Abs. 3 UAbs. 3 Satz 2: Wird diese Kopie am Ende des Ausschließlichkeitszeitraums
-      zur Weiterverwendung zur Verfügung gestellt? -/
+  /-- Art. 12 Abs. 3 UAbs. 3 Satz 2: Wurde diese Kopie **am Ende** des Ausschließlichkeitszeitraums
+      zur Weiterverwendung zur Verfügung gestellt?
+      * Während eines laufenden Vertrags (`stichtag < vertragsende`) ist diese Pflicht noch nicht
+        fällig (`false` löst vor `vertragsende` noch kein `.nein` aus).
+      * Am oder nach Ablauf des Ausschließlichkeitszeitraums (`stichtag ≥ vertragsende`) wird die
+        Bereitstellung zur Weiterverwendung zwingend fällig (`false` → `.nein`). -/
   kopieNachEndeZurWeiterverwendungBereitgestellt : Bool
 deriving DecidableEq, Repr
 
@@ -725,7 +730,12 @@ def altvertragBestandsschutzArt12Abs5 (lesart : LesartAltvertragArt12Abs5Sprache
     | .frWortlautOeffentlicheStellen => false
 
 /-- Art. 12 Abs. 1–5: Ist die Ausschließlichkeitsvereinbarung oder faktische Beschränkung am
-    `stichtag` nach Art. 12 zulässig? -/
+    `stichtag` nach Art. 12 zulässig?
+    * Zu `digitalisierungKulturAbs3` (Art. 12 Abs. 3 UAbs. 3): Die Pflicht zur gebührenfreien
+      Überlassung einer Kopie im Rahmen der Vereinbarung (`gebuehrenfreieKopieImRahmenDerVereinbarung`)
+      gilt bereits im laufenden Vertrag; die Pflicht zur Bereitstellung dieser Kopie zur
+      Weiterverwendung (`kopieNachEndeZurWeiterverwendungBereitgestellt`) wird erst am Ende des
+      Ausschließlichkeitszeitraums (`stichtag ≥ vertragsende`) fällig. -/
 def ausschliesslichkeitZulaessigArt12 (lesart : LesartAltvertragArt12Abs5Sprache)
     (f : AusschliesslichkeitsFallArt12) : Ergebnis :=
   match f.typ with
@@ -751,10 +761,15 @@ def ausschliesslichkeitZulaessigArt12 (lesart : LesartAltvertragArt12Abs5Sprache
         f.ueberpruefungIm11JahrVorgesehen &&
           f.ueberpruefungsIntervallJahre > 0 &&
           f.ueberpruefungsIntervallJahre ≤ folgeUeberpruefungKulturJahreArt12Abs3
+    let kopieNachEndeOk : Bool :=
+      if f.stichtag ≥ f.vertragsende then
+        f.kopieNachEndeZurWeiterverwendungBereitgestellt
+      else
+        true
     if dauerUndPruefungOk &&
        f.endgueltigeBedingungenTransparentOeffentlich &&
        f.gebuehrenfreieKopieImRahmenDerVereinbarung &&
-       f.kopieNachEndeZurWeiterverwendungBereitgestellt then
+       kopieNachEndeOk then
       .ja
     else
       .nein
@@ -913,13 +928,18 @@ structure HvdBereitstellungsFall where
   lizenz : HvdLizenzTyp
 deriving DecidableEq, Repr
 
-/-- Art. 1 Abs. 1 & ErwG 7 DVO (EU) 2023/138 i. V. m. Art. 6 Satz 2: Unterliegt der Sachverhalt
-    unmittelbar der DVO (EU) 2023/138?
+/-- Art. 1 Abs. 1, Art. 3 Abs. 1 & ErwG 7 DVO (EU) 2023/138 i. V. m. Art. 6 Satz 2: Unterliegt der
+    vorhandene Datensatz unmittelbar der DVO (EU) 2023/138?
     * Voraussetzung sind kumulativ der zeitliche Geltungsbeginn (`stichtag ≥ 20240609`), die
       Aufnahme im Anhang der DVO (EU) 2023/138, die Eigenschaft als öffentliche Stelle (öffentliche
       Unternehmen fallen ausdrücklich **nicht** in den Anwendungsbereich der DVO, ErwG 7!) **und**
-      die Anwendbarkeit der RL (EU) 2019/1024 nach `imAnwendungsbereichArt1` (z. B. kein
-      gesetzlicher Zugangsausschluss nach Art. 1 Abs. 2 Buchst. d/f/h). -/
+      die objektive Dokumenten- und Datensatz-Anwendbarkeit der RL (EU) 2019/1024 nach
+      `dokumentImAnwendungsbereichArt1` (z. B. kein gesetzlicher Zugangsausschluss nach Art. 1 Abs. 2
+      Buchst. d/f/h).
+    * Da die DVO (EU) 2023/138 als Durchführungsverordnung unmittelbar gilt und an den vorhandenen
+      Datensatz anknüpft, besteht die Publikationspflicht unabhängig von der konkreten Antragsart
+      (bloßer Zugangsantrag vs. Weiterverwendungsantrag) und unabhängig vom erfassten nationalen
+      Umsetzungsstatus der Richtlinie (`umgesetzt := none`). -/
 def vonHvdDvoErfasst (lesartRundfunk : LesartRundfunkSendeauftrag)
     (f : HvdBereitstellungsFall) : Ergebnis :=
   if !hvdDvoZeitlichAnwendbar f.anwendungsbereich.stichtag || !f.imAnhangHvdDvoAufgefuehrt then
@@ -927,7 +947,7 @@ def vonHvdDvoErfasst (lesartRundfunk : LesartRundfunkSendeauftrag)
   else
     match f.anwendungsbereich.inhaber with
     | .oeffentlicheStelle | .bibliothekMuseumArchiv =>
-      imAnwendungsbereichArt1 lesartRundfunk f.anwendungsbereich
+      dokumentImAnwendungsbereichArt1 lesartRundfunk f.anwendungsbereich
     | _ => .nein
 
 /-- Art. 14 Abs. 1, 4 und 5 i. V. m. Art. 6 Abs. 4–6 RL (EU) 2019/1024 und Art. 4 Abs. 1
@@ -972,13 +992,14 @@ def hvdEntgeltKonform (lesartGewinnspanne : LesartGewinnspanneBasisArt2Nr16)
 
 /-- Gesamtprüfung der Bereitstellung eines hochwertigen Datensatzes nach Art. 14 RL (EU) 2019/1024
     und Art. 1, 3, 4, 6 DVO (EU) 2023/138:
-    * Liefert `.ja`, wenn der Datensatz in den Anwendungsbereich der DVO (EU) 2023/138 fällt
-      (einschließlich der Anwendbarkeit der RL (EU) 2019/1024 nach Art. 1 Abs. 1 DVO) **und**
-      sämtliche Bereitstellungs-, Lizenz- und Entgeltanforderungen erfüllt.
+    * Liefert `.ja`, wenn der Datensatz in den objektiven Anwendungsbereich der DVO (EU) 2023/138
+      fällt (einschließlich `dokumentImAnwendungsbereichArt1` nach Art. 1 Abs. 1 DVO, unabhängig von
+      konkreter Antragsart und Richtlinienumsetzung) **und** sämtliche Bereitstellungs-, Lizenz- und
+      Entgeltanforderungen erfüllt.
     * Liefert `.nein`, wenn die DVO nicht anwendbar ist (z. B. gesetzlicher Zugangsausschluss,
       öffentliches Unternehmen oder Datum vor `20240609`) oder eine Anforderung verletzt wird.
-    * Liefert `.offen`, wenn die Anwendbarkeit oder eine Entgelt- oder Transparenzvoraussetzung offen
-      ist. -/
+    * Liefert `.offen`, wenn die objektive Datensatz-Anwendbarkeit oder eine Entgelt- oder
+      Transparenzvoraussetzung offen ist. -/
 def hvdBereitstellungKonform (lesartRundfunk : LesartRundfunkSendeauftrag)
     (lesartGewinnspanne : LesartGewinnspanneBasisArt2Nr16)
     (f : HvdBereitstellungsFall) : Ergebnis :=
@@ -1094,12 +1115,16 @@ theorem art8_art10_art11_lizenzen_forschung_und_quersubventionierung :
   decide
 
 /-- Art. 12 Abs. 1–5: Beidseitige Grenzsätze für Ausschließlichkeitsvereinbarungen,
-    Kulturdigitalisierung (beide Kopiepflichten getrennt!), Vertragsbestand vor Prüftag,
-    2-Jahres-Übergangslücke öffentlicher Unternehmen und FR-Sprachdivergenz in Art. 12 Abs. 5 UAbs. 2:
+    Kulturdigitalisierung (Fälligkeit der Nach-Ende-Kopie erst ab `stichtag ≥ vertragsende`!),
+    Vertragsbestand vor Prüftag, 2-Jahres-Übergangslücke öffentlicher Unternehmen und
+    FR-Sprachdivergenz in Art. 12 Abs. 5 UAbs. 2:
     * Abs. 2 (öffentliches Interesse): Überprüfung `3` vs. `4` Jahre; Vorabveröffentlichung `2` vs. `1` Monat.
     * Abs. 3 (Kulturdigitalisierung): `10` Jahre ohne 11.-Jahr-Prüfung zulässig; `11` Jahre nur mit
-      Prüfung im 11. Jahr, Folgeintervall `≤ 7` Jahre (`7` vs. `8`), gebührenfreier Kopieüberlassung
-      im Rahmen der Vereinbarung **und** Bereitstellung dieser Kopie zur Weiterverwendung nach Ablauf.
+      Prüfung im 11. Jahr, Folgeintervall `≤ 7` Jahre (`7` vs. `8`); im **laufenden** Vertrag
+      (`stichtag = 20250120 < vertragsende = 20300101`) löst `kopieNachEndeZurWeiterverwendungBereitgestellt = false`
+      noch KEIN `.nein` aus (Pflicht noch nicht fällig!), während
+      `gebuehrenfreieKopieImRahmenDerVereinbarung = false` sofort `.nein` auslöst; ab
+      `stichtag ≥ vertragsende` (`20300101`) lösen beide fehlenden Kopienpflichten jeweils `.nein` aus.
     * Abs. 5 (Altverträge): Der Prüftag muss innerhalb des tatsächlichen Vertragsbestands liegen
       (ein am `16. 7. 2019` geschlossener Vertrag genießt am `1. 7. 2018` KEINEN Bestandsschutz!).
       Öffentliche Stelle `20130717` bis `20430718` ok, `20430719` beendet; öffentliches Unternehmen
@@ -1110,11 +1135,13 @@ theorem art8_art10_art11_lizenzen_forschung_und_quersubventionierung :
 theorem art12_ausschliesslichkeit_grenzen_luecke_und_fr_divergenz :
     let oeffInt : AusschliesslichkeitsFallArt12 :=
       ⟨20250101, 20240101, 20270101, false, .oeffentlichesInteresseAbs2, some true, 3, 2, true, 0, false, false, false⟩
-    let kultur10 : AusschliesslichkeitsFallArt12 :=
-      ⟨20250101, 20240101, 20340101, false, .digitalisierungKulturAbs3, none, 0, 0, true, 10, false, true, true⟩
+    let kulturLaufend : AusschliesslichkeitsFallArt12 :=
+      ⟨20250120, 20200101, 20300101, false, .digitalisierungKulturAbs3, none, 0, 0, true, 10, false, true, false⟩
+    let kulturBeendet : AusschliesslichkeitsFallArt12 :=
+      { kulturLaufend with stichtag := 20300101, kopieNachEndeZurWeiterverwendungBereitgestellt := true }
     let kultur15 : AusschliesslichkeitsFallArt12 :=
-      { kultur10 with dauerKulturJahre := 15, ueberpruefungIm11JahrVorgesehen := true,
-                      ueberpruefungsIntervallJahre := 7 }
+      { kulturLaufend with dauerKulturJahre := 15, ueberpruefungIm11JahrVorgesehen := true,
+                           ueberpruefungsIntervallJahre := 7 }
     let altOeffStelle : AusschliesslichkeitsFallArt12 :=
       ⟨20430718, 20130717, 20500101, false, .sonstigesAusschliesslichesRecht, none, 0, 0, false, 0, false, false, false⟩
     let altOeffUnt : AusschliesslichkeitsFallArt12 :=
@@ -1127,12 +1154,22 @@ theorem art12_ausschliesslichkeit_grenzen_luecke_und_fr_divergenz :
       { oeffInt with ueberpruefungsIntervallJahre := 4 } = .nein ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
       { oeffInt with vorabVeroeffentlichtMonate := 1 } = .nein ∧
-    -- Abs. 3: Kulturdigitalisierung 10 Jahre vs. 15 Jahre sowie beide Kopiepflichten getrennt
-    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kultur10 = .ja ∧
+    -- Abs. 3 laufender Vertrag (`20250120 < 20300101`): Nach-Ende-Kopie noch nicht fällig (`.ja`),
+    -- gebührenfreie Kopie im Rahmen der Vereinbarung aber bereits zwingend (`.nein` bei `false`)!
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kulturLaufend = .ja ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
-      { kultur10 with gebuehrenfreieKopieImRahmenDerVereinbarung := false } = .nein ∧
+      { kulturLaufend with gebuehrenfreieKopieImRahmenDerVereinbarung := false } = .nein ∧
+    -- Exakte Fälligkeitsgrenze: 1 Tag vor Ablauf (`20300100`) noch `.ja`, am Vertragsende (`20300101`) `.nein`!
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
-      { kultur10 with kopieNachEndeZurWeiterverwendungBereitgestellt := false } = .nein ∧
+      { kulturLaufend with stichtag := 20300100 } = .ja ∧
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
+      { kulturLaufend with stichtag := 20300101 } = .nein ∧
+    -- Abs. 3 beendeter Vertrag (`stichtag = 20300101`): beide Kopiepflichten getrennt zwingend!
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kulturBeendet = .ja ∧
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
+      { kulturBeendet with gebuehrenfreieKopieImRahmenDerVereinbarung := false } = .nein ∧
+    ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
+      { kulturBeendet with kopieNachEndeZurWeiterverwendungBereitgestellt := false } = .nein ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen kultur15 = .ja ∧
     ausschliesslichkeitZulaessigArt12 .deEnOeffentlicheUnternehmen
       { kultur15 with ueberpruefungsIntervallJahre := 8 } = .nein ∧
@@ -1173,9 +1210,15 @@ private def hvdBasisAnwendungsbereich : AnwendungsbereichFall where
   dientOeffentlichemSendeauftrag := some false
 
 /-- HVD-DVO (EU) 2023/138 & Art. 14 RL (EU) 2019/1024:
-    * Bindung an den Anwendungsbereich der RL (EU) 2019/1024 (Art. 1 Abs. 1 DVO): Ein im Anhang
-      Nr. 2.1 gelisteter Datensatz mit gesetzlichem Zugangsausschluss liefert sowohl bei
-      `imAnwendungsbereichArt1` als auch bei `vonHvdDvoErfasst` und `hvdBereitstellungKonform` `.nein`!
+    * Bindung an den objektiven Dokumenten- und Datensatz-Anwendungsbereich der RL (EU) 2019/1024
+      (`dokumentImAnwendungsbereichArt1`, Art. 1 Abs. 1, Art. 3 Abs. 1 DVO):
+      - Ein erfasster Umwelt-HVD einer öffentlichen Stelle bleibt in `vonHvdDvoErfasst` und
+        `hvdBereitstellungKonform` `.ja`, selbst wenn der konkrete Einzelantrag nur auf Zugang
+        gerichtet ist (`istWeiterverwendungNichtBlossZugang := false`) oder `umgesetzt := none`
+        gesetzt ist (unmittelbare Geltung der DVO!).
+      - Ein im Anhang Nr. 2.1 gelisteter Datensatz mit gesetzlichem Zugangsausschluss liefert
+        sowohl bei `dokumentImAnwendungsbereichArt1` / `imAnwendungsbereichArt1` als auch bei
+        `vonHvdDvoErfasst` und `hvdBereitstellungKonform` `.nein`!
     * Bibliotheksausnahme (Art. 14 Abs. 4) wahrt die Kostengrenze des Art. 6 Abs. 5: bei `1.000 EUR`
       (`100.000 Cent`) anrechenbaren Kosten und `10 Mio. EUR` (`1.000.000.000 Cent`) Entgelt liefern
       sowohl `entgeltZulaessigArt6` als auch `hvdBereitstellungKonform` konsistent `.nein`!
@@ -1190,6 +1233,16 @@ theorem hvd_dvo_stichtage_ausnahmen_und_kompression :
     let basis : HvdBereitstellungsFall :=
       ⟨hvdBasisAnwendungsbereich, .georaum, true, 0, kosten1000Eur, 400, some true, some true,
        none, none, true, true, true, true, .ccBy4_0⟩
+    let umweltHvdBlossZugang : HvdBereitstellungsFall :=
+      { basis with
+        kategorie := .erdbeobachtungUndUmwelt
+        anwendungsbereich :=
+          { hvdBasisAnwendungsbereich with istWeiterverwendungNichtBlossZugang := false } }
+    let umweltHvdUmgesetztNone : HvdBereitstellungsFall :=
+      { basis with
+        kategorie := .erdbeobachtungUndUmwelt
+        anwendungsbereich :=
+          { hvdBasisAnwendungsbereich with umgesetzt := none } }
     let anhang2Zugangsgesperrt : HvdBereitstellungsFall :=
       { basis with
         kategorie := .erdbeobachtungUndUmwelt
@@ -1234,7 +1287,13 @@ theorem hvd_dvo_stichtage_ausnahmen_und_kompression :
     vonHvdDvoErfasst .funktionsgebundenFuerAlle
       { basis with anwendungsbereich := { hvdBasisAnwendungsbereich with stichtag := 20240608 } } = .nein ∧
     hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten basis = .ja ∧
+    -- Unmittelbare HVD-Publikationspflicht (OD-1): unabhängig von bloßem Zugangsantrag und `umgesetzt := none`!
+    vonHvdDvoErfasst .funktionsgebundenFuerAlle umweltHvdBlossZugang = .ja ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten umweltHvdBlossZugang = .ja ∧
+    vonHvdDvoErfasst .funktionsgebundenFuerAlle umweltHvdUmgesetztNone = .ja ∧
+    hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten umweltHvdUmgesetztNone = .ja ∧
     -- Gegenbeispiel: Gelisteter Anhang-Nr.-2.1-Datensatz mit gesetzlichem Zugangsausschluss → RL = .nein & HVD = .nein
+    dokumentImAnwendungsbereichArt1 .funktionsgebundenFuerAlle anhang2Zugangsgesperrt.anwendungsbereich = .nein ∧
     imAnwendungsbereichArt1 .funktionsgebundenFuerAlle anhang2Zugangsgesperrt.anwendungsbereich = .nein ∧
     vonHvdDvoErfasst .funktionsgebundenFuerAlle anhang2Zugangsgesperrt = .nein ∧
     hvdBereitstellungKonform .funktionsgebundenFuerAlle .bezugGesamtkosten anhang2Zugangsgesperrt = .nein ∧
