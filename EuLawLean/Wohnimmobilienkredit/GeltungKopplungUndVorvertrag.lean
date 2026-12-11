@@ -49,8 +49,9 @@ abgeglichen gegen EN und FR):
 * **Veraltete Rechtsaktsverweise in Art. 3, 4 und 14 sowie Fehlverweis in Anhang II Teil B:**
   Art. 3 Abs. 3 Buchst. a & e sowie Art. 4 Nr. 1, 12, 13, 14, 16 und 18 verweisen auf die zum
   20. 11. 2026 aufgehobene RL 2008/48/EG (gesetzlich umgeleitet über Art. 47 UAbs. 4 & Anhang IV
-  RL (EU) 2023/2225, für Art. 3 Abs. 3 Buchst. a insb. auf Art. 8, einschlägige Teile der Art. 10–12
-  und Anhänge I–II CCD2); Art. 14 Abs. 6 UAbs. 6, Abs. 7 und Abs. 10 sowie Anhang II Teil B verweisen
+  RL (EU) 2023/2225, für Art. 3 Abs. 3 Buchst. a auf Art. 8, Art. 10 Abs. 1, 3 und 5–9, Art. 12
+  Abs. 1 Buchst. a–c und Abs. 2 sowie Anhänge I–II CCD2 — ohne Art. 11); Art. 14 Abs. 6 UAbs. 6,
+  Abs. 7 und Abs. 10 sowie Anhang II Teil B verweisen
   auf die zum 19. 6. 2026 aufgehobene RL 2002/65/EG (umgeleitet auf Kap. IIIa VRRL RL 2011/83/EU über
   Art. 3 RL (EU) 2023/2673; zu dem redaktionellen Fehlverweis auf „Art. 3 Abs. 3 Buchst. g“
   RL 2002/65/EG in Anhang II Teil B Abschnitt 14 Nr. 2 vgl. `DurchsetzungUndVerbraucherkreditBruecken`).
@@ -594,7 +595,8 @@ structure GeltungsAnfrageArt3 where
   /-- Fakultative Teilausnahme Art. 3 Abs. 3 Buchst. a (nur bei `.besichertDurchWohnimmobilie`
       OHNE Zweck zum Erwerb oder zur Erhaltung von Rechten an *Wohnimmobilien*, sofern der MS
       Art. 4–5 & Anhänge II–III RL 2008/48/EG bzw. ab 20. 11. 2026 die entsprechenden Normen der
-      CCD2 — Art. 8, einschlägige Teile Art. 10–12, Anhänge I–II — anwendet). -/
+      CCD2 — Art. 8, Art. 10 Abs. 1, 3 und 5–9, Art. 12 Abs. 1 Buchst. a–c und Abs. 2 sowie
+      Anhänge I–II — anwendet). -/
   msTeilAusnahmeAbs3aMitCcdInfoAktiv : Bool
   sonderKategorie : SonderKategorieArt3
 deriving DecidableEq, Repr

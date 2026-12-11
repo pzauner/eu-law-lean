@@ -32,23 +32,25 @@ Live-Cross-Act-Referenzen und -Importe:
   strikten Kopplungsverbot beim Basiskonto (Art. 16 Abs. 9 PAD).
 * **Verbraucherrechte-RL / VRRL (`02011L0083-20260927`):**
   `EuLawLean.Verbraucherrechte.GeltungUndInformation` — Bereichsausnahme Art. 3 Abs. 3 Buchst. d
-  (Finanzdienstleistungen außerhalb des Fernabsatz-Sonderregimes Art. 3 Abs. 1b) und Buchst. e
+  (Finanzdienstleistungen außerhalb des Fernabsatz-Sonderregimes Art. 3 Abs. 1b, das unabhängig von
+  Art. 3 Abs. 1 auch zins- und gebührenfreie Finanzfernabsatzverträge erfasst) und Buchst. e
   (Immobilieneigentum) sowie ausdrücklicher **Sektorvorrang** des **Art. 16b Abs. 6 Satz 1–2
-  VRRL** (seit 19. 6. 2026 nach Aufhebung der RL 2002/65/EG durch RL (EU) 2023/2673) sowohl
-  zugunsten von **Art. 14 Abs. 6 MCD** (auch bei reiner Bedenkzeit) als auch zugunsten von
-  **Art. 26 CCD2** (für von der CCD2 erfasste Online-Verbraucherkredite), nebst nationalem
-  Wahlrecht des Art. 16b Abs. 7 Buchst. a VRRL **ausschließlich** für nach Art. 3 Abs. 2 MCD
-  ausgenommene Fernabsatz-Kredite.
+  VRRL** (seit 19. 6. 2026 nach Aufhebung der RL 2002/65/EG durch RL (EU) 2023/2673) zugunsten von
+  **Art. 14 Abs. 6 MCD** (auch bei reiner Bedenkzeit), **Art. 14 CCD1** (RL 2008/48/EG vor dem
+  20. 11. 2026) und **Art. 26 CCD2** (ab dem 20. 11. 2026), nebst beiden eigenständigen nationalen
+  Wahlrechten des **Art. 16b Abs. 7 VRRL**: Buchst. a für nach Art. 3 Abs. 2 MCD ausgenommene
+  Kredite (→ Art. 14 Abs. 6 MCD) und Buchst. b für nach Art. 2 Abs. 2 CCD2 ausgenommene Kredite
+  (→ Art. 26 und 27 CCD2).
 * **Klausel-RL (`01993L0013-20220528`):** `EuLawLean.KlauselRL.GeltungUndKontrolle` —
   Zusammenspiel der Missbräuchlichkeitskontrolle nach Art. 1 Abs. 2 und Art. 4 Abs. 2 RL 93/13/EWG
   mit den Transparenzpflichten der MCD bei Fremdwährungs- und variablen Zinsklauseln (**EuGH
   C-26/13 *Kásler*** und **EuGH, Urt. v. 12. 2. 2026, C-471/24, *J. J. / PKO BP*,
-  ECLI:EU:C:2026:85, Tenor Nr. 1–2**: Wahlmöglichkeit bei Referenzwert oder Marge schließt Art. 1
-  Abs. 2 RL 93/13/EWG aus, während fehlende Wahlfreiheit allein nur bei tatsächlicher Wiedergabe
-  einer zwingenden Rechtsvorschrift zur Ausnahme führt; vollständige und unverzerrte Erfüllung der
-  MCD-Informationspflichten inkl. Art. 13 Abs. 1 Buchst. ea bildet ein geeignetes **Indiz** für
-  die Transparenz der konkreten Referenzwertklausel, ersetzt aber nicht die eigenständige
-  Feststellung materieller Transparenz nach Art. 4 Abs. 2 RL 93/13/EWG).
+  ECLI:EU:C:2026:85, Rn. 87–89 & Tenor Nr. 1–2**: Wahlmöglichkeit bei Referenzwert oder Marge
+  schließt Art. 1 Abs. 2 RL 93/13/EWG aus, während fehlende Wahlfreiheit allein nur bei
+  tatsächlicher Wiedergabe einer zwingenden Rechtsvorschrift zur Ausnahme führt; die Erfüllung oder
+  Nichterfüllung der MCD-Informationspflichten inkl. Art. 13 Abs. 1 Buchst. ea fließt in beiden
+  Richtungen lediglich als **Indiz** in die Gesamtwürdigung ein und ersetzt niemals die
+  eigenständige Feststellung materieller Transparenz nach Art. 4 Abs. 2 RL 93/13/EWG).
 * **Verbandsklagen-RL (`02020L1828-20260802`):**
   `EuLawLean.Verbandsklagen.GeltungUndEinrichtungen` & `FinanzierungVerjaehrungVergleich` —
   **Anhang I Nr. `(45)`** (vollständige Erfassung der gesamten RL 2014/17/EU ohne
@@ -67,12 +69,15 @@ Sprach- und Quellenbefunde in Kapitel 11–14 (`02014L0017-20231230`, abgegliche
   1. **RL 2008/48/EG** (Art. 3 Abs. 3 Buchst. a & e; Art. 4 Nr. 1, 12, 13, 14, 16, 18) → umgeleitet
      auf RL (EU) 2023/2225 (CCD2) ab `20. 11. 2026` über Art. 47 UAbs. 4 i. V. m. Anhang IV CCD2
      (insb. für Art. 3 Abs. 3 Buchst. a MCD: Art. 4, 5 & Anhänge II–III RL 2008/48/EG → **Art. 8**,
-     einschlägige Teile der **Art. 10–12** und **Anhänge I–II CCD2**; für Art. 3 Abs. 3 Buchst. e:
+     **Art. 10 Abs. 1, 3 und 5–9**, **Art. 12 Abs. 1 Buchst. a–c und Abs. 2** sowie **Anhänge I–II
+     CCD2** — ausdrücklich ohne Art. 11, der Art. 6 CCD1 entspricht; für Art. 3 Abs. 3 Buchst. e:
      Art. 2 Abs. 5 → **Art. 2 Abs. 6 CCD2**; für Art. 4 Nr. 1: Art. 3 Buchst. a → **Art. 3 Nr. 1
      CCD2**).
   2. **RL 2002/65/EG** (Art. 14 Abs. 6 UAbs. 6, Abs. 7, Abs. 10; Anhang II Teil B Abschnitte 1(3),
      11(3), 14(2)) → umgeleitet auf RL 2011/83/EU (VRRL Kap. IIIa Art. 16a–16e) ab `19. 6. 2026`
-     über Art. 3 & Anhang RL (EU) 2023/2673. **Redaktioneller Fehlverweis in Anhang II Teil B
+     über Art. 3 & Anhang RL (EU) 2023/2673 (insb. für Art. 14 Abs. 7 MCD: Art. 3 Abs. 1 →
+     **Art. 16a Abs. 1 VRRL** und Art. 5 Abs. 1 → **Art. 16a Abs. 1 UAbs. 1, Abs. 5 und Abs. 6
+     UAbs. 1 VRRL**). **Redaktioneller Fehlverweis in Anhang II Teil B
      Abschnitt 14 Nr. 2 MCD:** Der Text verweist auf „Art. 3 Abs. 3 Buchst. g RL 2002/65/EG“,
      der nicht existiert; die Sprachinformation stand in **Art. 3 Abs. 1 Nr. 3 Buchst. g
      RL 2002/65/EG** und entspricht **Art. 16a Abs. 1 Buchst. u VRRL**.
@@ -298,11 +303,12 @@ def anhangII_B_14_2_fehlverweis : Zitat := zitat "02014L0017-20231230" "Anhang I
   die Sprache angegeben, in der kommuniziert werden soll. Die Bestimmungen des Artikels 3 Absatz \
   1 sowie des Artikels 3 Absatz 3 Buchstabe g der Richtlinie 2002/65/EG bleiben hiervon unberührt."
 
-/-- Cross-Act-Zitat VRRL (`02011L0083-20260927`) Art. 16b Abs. 6–7 Buchst. a: Ausdrücklicher
+/-- Cross-Act-Zitat VRRL (`02011L0083-20260927`) Art. 16b Abs. 6–7 Buchst. a–b: Ausdrücklicher
     Sektorvorrang zugunsten von Art. 14 Abs. 6 MCD (auch bei reiner Bedenkzeit!) und anderer
-    Sektorrechtsakte (wie Art. 26 CCD2) sowie mitgliedstaatliches Wahlrecht ausschließlich für nach
-    Art. 3 Abs. 2 MCD ausgenommene Fernabsatz-Kreditverträge. -/
-def vrrl_art16b_6_7_sektorvorrang : Zitat := zitat "02011L0083-20260927" "Art. 16b Abs. 6–7 Buchst. a"
+    Sektorrechtsakte (wie Art. 14 CCD1 / Art. 26 CCD2) sowie eigenständige mitgliedstaatliche
+    Wahlrechte für nach Art. 3 Abs. 2 MCD (Buchst. a) bzw. nach Art. 2 Abs. 2 CCD2 (Buchst. b)
+    ausgenommene Fernabsatz-Kreditverträge. -/
+def vrrl_art16b_6_7_sektorvorrang : Zitat := zitat "02011L0083-20260927" "Art. 16b Abs. 6–7"
   "(6) Enthält ein anderer Unionsrechtsakt, der spezifische Finanzdienstleistungen regelt, \
   Vorschriften über das Widerrufsrecht, so gelten für diese spezifischen Finanzdienstleistungen \
   nur die Vorschriften über das Widerrufsrecht in dem genannten Unionsrechtsakt, sofern in dem \
@@ -315,7 +321,9 @@ def vrrl_art16b_6_7_sektorvorrang : Zitat := zitat "02011L0083-20260927" "Art. 1
   Bestimmungen auf die nachstehend genannten Finanzdienstleistungen anzuwenden: a) Artikel 14 \
   Absatz 6 der Richtlinie 2014/17/EU des Europäischen Parlaments und des Rates ( 9 ) auf \
   Kreditverträge, die nach Artikel 3 Absatz 2 der genannten Richtlinie von deren Anwendungsbereich \
-  ausgenommen sind,"
+  ausgenommen sind, und b) die Artikel 26 und 27 der Richtlinie (EU) 2023/2225 des Europäischen \
+  Parlaments und des Rates ( 10 ) auf Kreditverträge, die nach Artikel 2 Absatz 2 der genannten \
+  Richtlinie von deren Anwendungsbereich ausgenommen sind."
 
 /-- Cross-Act-Zitat Verbandsklagen-RL (`02020L1828-20260802`) **Anhang I Nr. `(45)`**:
     Vollständige Erfassung der gesamten RL 2014/17/EU (Nr. `(48)` ist dagegen MiFID II
@@ -499,8 +507,9 @@ def zielnormVerweisInMcd (v : McdVeralteterVerweis) (datum : DatumZahl) : String
     Fehlverweises in Anhang II Teil B Abschnitt 14 Nr. 2 MCD). -/
 inductive McdVerweisStelle where
   /-- Art. 3 Abs. 3 Buchst. a MCD: Art. 4 & 5 sowie Anhänge II & III RL 2008/48/EG
-      → ab `20261120` über Art. 47 UAbs. 4 & Anhang IV CCD2 insb. **Art. 8**, einschlägige Teile
-      der **Art. 10–12** sowie **Anhänge I–II RL (EU) 2023/2225**. -/
+      → ab `20261120` über Art. 47 UAbs. 4 & Anhang IV CCD2 präzise **Art. 8**, **Art. 10 Abs. 1,
+      3 und 5–9**, **Art. 12 Abs. 1 Buchst. a–c und Abs. 2** sowie **Anhänge I–II RL (EU) 2023/2225**
+      (ohne Art. 11, der Art. 6 CCD1 entspricht). -/
   | art3Abs3aCcdInfoUndAnhaenge
   /-- Art. 3 Abs. 3 Buchst. e MCD: Art. 2 Abs. 5 RL 2008/48/EG → ab `20261120` **Art. 2 Abs. 6 CCD2**. -/
   | art3Abs3eMitgliederOrganisation
@@ -509,7 +518,8 @@ inductive McdVerweisStelle where
   /-- Art. 14 Abs. 6 UAbs. 6 MCD: Art. 6 RL 2002/65/EG → ab `20260619` **Art. 16b VRRL**. -/
   | art14Abs6Uabs6FernabsatzWiderruf
   /-- Art. 14 Abs. 7 MCD: Art. 3 Abs. 1 & Art. 5 Abs. 1 RL 2002/65/EG
-      → ab `20260619` **Art. 16a Abs. 1 & 4 VRRL**. -/
+      → ab `20260619` nach Anhang RL (EU) 2023/2673 **Art. 16a Abs. 1** (für Art. 3 Abs. 1) sowie
+      **Art. 16a Abs. 1 UAbs. 1, Abs. 5 und Abs. 6 UAbs. 1 VRRL** (für Art. 5 Abs. 1). -/
   | art14Abs7FernabsatzVorvertrag
   /-- **Redaktioneller Fehlverweis in Anhang II Teil B Abschnitt 14 Nr. 2 MCD:**
       Zitiert den nicht existenten „Art. 3 Abs. 3 Buchst. g RL 2002/65/EG“; die Sprachinformation
@@ -542,7 +552,7 @@ def loeseNormVerweisInMcd (s : McdVerweisStelle) (datum : DatumZahl) : NormVerwe
     { zitierteAltnorm := "Art. 4 und 5 sowie Anhänge II und III RL 2008/48/EG"
     , zielnorm :=
         if datum ≥ stichtagCcd2Umleitung then
-          "Art. 8, einschlägige Teile Art. 10–12 und Anhänge I–II RL (EU) 2023/2225 (CCD2, Art. 47 UAbs. 4 & Anhang IV)"
+          "Art. 8, Art. 10 Abs. 1, 3 und 5–9, Art. 12 Abs. 1 Buchst. a–c und Abs. 2 sowie Anhänge I–II RL (EU) 2023/2225 (CCD2, Art. 47 UAbs. 4 & Anhang IV)"
         else
           "Art. 4 und 5 sowie Anhänge II und III RL 2008/48/EG (CCD1)"
     , redaktionellerFehlverweis := false
@@ -578,7 +588,7 @@ def loeseNormVerweisInMcd (s : McdVerweisStelle) (datum : DatumZahl) : NormVerwe
     { zitierteAltnorm := "Art. 3 Abs. 1 und Art. 5 Abs. 1 RL 2002/65/EG"
     , zielnorm :=
         if datum ≥ stichtagVrrlFinanzFernabsatzUmleitung then
-          "Art. 16a Abs. 1 und 4 RL 2011/83/EU (VRRL, Art. 3 & Anhang RL (EU) 2023/2673)"
+          "Art. 16a Abs. 1 (für Art. 3 Abs. 1) sowie Art. 16a Abs. 1 UAbs. 1, Abs. 5 und Abs. 6 UAbs. 1 (für Art. 5 Abs. 1) RL 2011/83/EU (VRRL, Art. 3 & Anhang RL (EU) 2023/2673)"
         else
           "Art. 3 Abs. 1 und Art. 5 Abs. 1 RL 2002/65/EG"
     , redaktionellerFehlverweis := false
@@ -611,11 +621,12 @@ structure AbgrenzungMcdVsCcd2 where
   ccd2Ergebnis : EuLawLean.Verbraucherkredit.AnwendungsbereichErgebnis
 deriving DecidableEq, Repr
 
-/-- Live-Projektion eines regulären Neu-Verbraucherkredits (`abschlussDatum ≥ 20261120`) in beide
-    Richtlinien (MCD Art. 3 Abs. 1 & Abs. 3 Buchst. a vs. CCD2 Art. 2 Abs. 2 Buchst. a–c & Abs. 3).
+/-- Live-Projektion eines regulären Verbraucherkredits in beide Richtlinien (MCD Art. 3 Abs. 1 &
+    Abs. 3 Buchst. a vs. CCD2 Art. 2 Abs. 2 Buchst. a–c & Abs. 3 bzw. für Abschlüsse vor dem
+    `20. 11. 2026` Übergangsfortgeltung von **CCD1 RL 2008/48/EG** nach Art. 47 UAbs. 2 CCD2).
     Trennt die Besicherungsart (`ImmobilienBesicherungArt`: Wohnimmobilie vs. Nichtwohnimmobilie vs.
     unbesichert) und den Immobilienerwerbszweck (`ImmobilienErwerbsZweckArt3`: Wohnimmobilie vs.
-    sonstiges Gebäude/Grundstück vs. kein Immobilienerwerb) sauber zwischen MCD und CCD2. -/
+    sonstiges Gebäude/Grundstück vs. kein Immobilienerwerb) sauber zwischen MCD und CCD1/CCD2. -/
 def vergleicheGeltungMcdVsCcd2 (betragEur : Nat) (besicherung : ImmobilienBesicherungArt)
     (erwerbsZweck : ImmobilienErwerbsZweckArt3) (msTeilAusnahmeAbs3aAktiv : Bool)
     (zweckRenovierungWohnimmobilie : Bool) (abschlussDatum : DatumZahl) : AbgrenzungMcdVsCcd2 :=
@@ -641,7 +652,9 @@ def vergleicheGeltungMcdVsCcd2 (betragEur : Nat) (besicherung : ImmobilienBesich
     , zinsUndGebuehrenfrei := false
     , binnenDreiMonatenGeringeKosten := some false
     , msErleichterungArt2Abs8Aktiv := false
-    , vorherVonRL2008_48Erfasst := some false
+    -- Regulärer entgeltlicher Verbraucherkredit unterlag vor dem 20. 11. 2026 innerhalb der
+    -- Schwellen (200–75 000 EUR bzw. Renovierung nach Art. 2 Abs. 2a) der RL 2008/48/EG (CCD1):
+    , vorherVonRL2008_48Erfasst := some true
     , vertragsArt := .regelKredit }
   { mcdErgebnis := anwendungsbereichArt3 mcdFall
   , ccd2Ergebnis :=
@@ -692,62 +705,93 @@ def pruefeMcdPadKontokopplung (gesamteEinkuenfte : Bool)
 /-! ## Live-Cross-Act-Brücke 3: MCD × `EuLawLean.Verbraucherrechte` (VRRL Art. 3 Abs. 1b, Abs. 3 d–e, Art. 16b Abs. 6–7) -/
 
 /-- Konkrete sektorale Einordnung eines Kreditvertrags für die Abgrenzung von
-    VRRL Art. 16b Abs. 6–7, MCD Art. 14 Abs. 6 und CCD2 Art. 26 (ab 19. 6. 2026 / 20. 11. 2026). -/
+    VRRL Art. 16b Abs. 6–7, MCD Art. 14 Abs. 6, CCD1 Art. 14 und CCD2 Art. 26–27
+    (ab 19. 6. 2026 bzw. ab 20. 11. 2026). -/
 inductive KreditSektorLageVrrl where
   /-- Von Art. 3 MCD erfasster Wohnimmobilienkredit (Art. 14 Abs. 6 MCD gilt: Bedenkzeit,
       Widerrufsrecht oder Kombination). -/
   | mcdArt14Abs6Erfasst
   /-- Ausdrücklich nach **Art. 3 Abs. 2 MCD** ausgenommener Kredit (z. B. Immobilienverzehrkredit,
-      Arbeitgeberkredit, zinsfreier Kredit): **ausschließlich** hierfür eröffnet Art. 16b Abs. 7
-      Buchst. a VRRL das nationale Wahlrecht zugunsten von Art. 14 Abs. 6 MCD. -/
+      Arbeitgeberkredit, zinsfreier Kredit): eröffnet das nationale Wahlrecht nach **Art. 16b
+      Abs. 7 Buchst. a VRRL** zugunsten von Art. 14 Abs. 6 MCD. -/
   | mcdAusnahmeArt3Abs2 (msOptionArt16bAbs7aAktiv : Bool)
-  /-- Von der **CCD2 (RL (EU) 2023/2225)** erfasster Verbraucherkredit (z. B. regulärer
-      unbesicherter Onlinekredit über `50 000 EUR`): Sektorvorrang des Art. 16b Abs. 6 Satz 1
-      VRRL zugunsten von **Art. 26 CCD2** (`14` Kalendertage). -/
+  /-- Vor dem `20. 11. 2026` von **CCD1 (RL 2008/48/EG)** erfasster Verbraucherkredit (z. B.
+      regulärer unbesicherter Onlinekredit über `50 000 EUR` am `1. 10. 2026`): Sektorvorrang des
+      Art. 16b Abs. 6 Satz 1 VRRL zugunsten von **Art. 14 CCD1** (`14` Kalendertage). -/
+  | ccd1Art14Erfasst
+  /-- Ab dem `20. 11. 2026` von der **CCD2 (RL (EU) 2023/2225)** erfasster Verbraucherkredit (z. B.
+      regulärer unbesicherter Onlinekredit über `50 000 EUR` am `1. 12. 2026`): Sektorvorrang des
+      Art. 16b Abs. 6 Satz 1 VRRL zugunsten von **Art. 26 CCD2** (`14` Kalendertage). -/
   | ccd2Art26Erfasst
+  /-- Nach **Art. 2 Abs. 2 CCD2** vom Anwendungsbereich der CCD2 ausgenommener Kredit (insb.
+      Buchst. c über `100 000 EUR` ohne Renovierungszweck — z. B. unbesicherter Onlinekredit über
+      `120 000 EUR` ohne Renovierungszweck — oder Buchst. a/b Nichtwohnimmobilie): eröffnet das
+      eigenständige mitgliedstaatliche Wahlrecht nach **Art. 16b Abs. 7 Buchst. b VRRL**
+      (`msOptionArt16bAbs7bCcd2Ausnahme`, getrennt von Buchst. a!) zugunsten von **Art. 26 und 27
+      CCD2**. -/
+  | ccd2AusnahmeArt2Abs2 (msOptionArt16bAbs7bCcd2Ausnahme : Bool)
   /-- Sonstiger spezifischer Unionsrechtsakt mit eigenem Widerrufs- oder Bedenkzeitrecht
       (Art. 16b Abs. 6 VRRL). -/
   | sonstigerSektorrechtsaktMitWiderrufOderBedenkzeit
-  /-- Weder von MCD Art. 14 Abs. 6 noch von CCD2 Art. 26 noch von einem sonstigen
-      Sektorrechtsakt erfasst (z. B. unbesicherter Verbraucherkredit `> 100 000 EUR` außerhalb
-      Renovierung oder fakultative MCD-Ausnahme Art. 3 Abs. 3 Buchst. b–e ohne CCD2-Geltung). -/
+  /-- Weder von MCD Art. 14 Abs. 6 noch von CCD1/CCD2 noch von einem sonstigen Sektorrechtsakt
+      oder einer Art.-16b-Abs.-7-Ausnahme erfasst (z. B. am `1. 10. 2026` ein unbesicherter
+      `85 000 EUR`-Kredit oberhalb der CCD1-Grenze von `75 000 EUR` ohne Renovierung oder
+      fakultative MCD-Ausnahme ohne CCD2-Bezug). -/
   | keinSektoralesWiderrufsrecht
 deriving DecidableEq, Repr
 
-/-- Leitet die konkrete `KreditSektorLageVrrl` aus einer Live-Abgrenzung `AbgrenzungMcdVsCcd2`
-    ab (mit optionaler MS-Option nach Art. 16b Abs. 7 Buchst. a VRRL nur bei Art. 3 Abs. 2 MCD). -/
+/-- Leitet die konkrete `KreditSektorLageVrrl` aus einer Live-Abgrenzung `AbgrenzungMcdVsCcd2` ab,
+    getrennt nach beiden mitgliedstaatlichen Optionen des Art. 16b Abs. 7 VRRL:
+    * `msOptionArt16bAbs7aAktiv` (Buchst. a): nur für nach Art. 3 Abs. 2 MCD ausgenommene Verträge,
+    * `msOptionArt16bAbs7bCcd2Ausnahme` (Buchst. b): eigenständig für nach Art. 2 Abs. 2 CCD2
+      ausgenommene Verträge (insb. `> 100 000 EUR` ohne Renovierungszweck). -/
 def sektorLageAusAbgrenzung (abg : AbgrenzungMcdVsCcd2)
-    (msOptionArt16bAbs7aAktiv : Bool := false) : KreditSektorLageVrrl :=
+    (msOptionArt16bAbs7aAktiv : Bool := false)
+    (msOptionArt16bAbs7bCcd2Ausnahme : Bool := false) : KreditSektorLageVrrl :=
   match abg.mcdErgebnis with
   | .vollAnwendbar => .mcdArt14Abs6Erfasst
   | .ausgenommenZwingendAbs2 =>
     match abg.ccd2Ergebnis with
     | .vollAnwendbar | .anwendbarMitErleichterungArt2Abs8 => .ccd2Art26Erfasst
+    | .altvertragFortgeltung2008 | .altvertragUnbefristetTeilGeltungCCD2 => .ccd1Art14Erfasst
+    | .ausgenommen =>
+      if msOptionArt16bAbs7aAktiv then .mcdAusnahmeArt3Abs2 true
+      else if msOptionArt16bAbs7bCcd2Ausnahme then .ccd2AusnahmeArt2Abs2 true
+      else .mcdAusnahmeArt3Abs2 false
     | _ => .mcdAusnahmeArt3Abs2 msOptionArt16bAbs7aAktiv
   | _ =>
     match abg.ccd2Ergebnis with
     | .vollAnwendbar | .anwendbarMitErleichterungArt2Abs8 => .ccd2Art26Erfasst
+    | .altvertragFortgeltung2008 | .altvertragUnbefristetTeilGeltungCCD2 => .ccd1Art14Erfasst
+    | .ausgenommen => .ccd2AusnahmeArt2Abs2 msOptionArt16bAbs7bCcd2Ausnahme
     | _ => .keinSektoralesWiderrufsrecht
 
-/-- Ergebnis des Zusammenspiels von MCD Art. 14 Abs. 6, CCD2 Art. 26 und VRRL Art. 3 Abs. 1b,
-    Art. 3 Abs. 3 Buchst. d–e sowie Art. 16b Abs. 6–7 (ab 19. 6. 2026). -/
+/-- Ergebnis des Zusammenspiels von MCD Art. 14 Abs. 6, CCD1 Art. 14, CCD2 Art. 26–27 und VRRL
+    Art. 3 Abs. 1b, Art. 3 Abs. 3 Buchst. d–e sowie Art. 16b Abs. 6–7 (ab 19. 6. 2026). -/
 inductive WiderrufsRegimeMcdVsVrrl where
   /-- Stationär oder AGV bei von der MCD erfasstem Kredit: VRRL nach Art. 3 Abs. 3 Buchst. d
       ausgeschlossen; allein Art. 14 Abs. 6 MCD gilt. -/
   | stationaerAlleinMcdArt14Abs6
+  /-- Stationär oder AGV bei vor dem `20. 11. 2026` von der CCD1 erfasstem Kredit: VRRL
+      ausgeschlossen; allein Art. 14 CCD1 (RL 2008/48/EG) gilt. -/
+  | stationaerAlleinCcd1Art14
   /-- Stationär oder AGV bei von der CCD2 erfasstem Kredit: VRRL ausgeschlossen; allein
       Art. 26 CCD2 gilt. -/
   | stationaerAlleinCcd2Art26
   /-- Stationär oder AGV bei sonstigem spezifischem Sektorrechtsakt: VRRL ausgeschlossen. -/
   | stationaerSonstigerSektorrechtsaktVrrlAusgeschlossen
-  /-- Stationär oder AGV ohne MCD/CCD2 (z. B. nach Art. 3 Abs. 2 MCD ausgenommener oder
-      sonstiger Nicht-MCD- oder Nicht-CCD2-Kredit): VRRL nach Art. 3 Abs. 3 Buchst. d ausgeschlossen
-      und kein MCD-Widerrufsrecht nach Art. 14 Abs. 6. -/
+  /-- Stationär oder AGV ohne MCD/CCD1/CCD2 (z. B. nach Art. 3 Abs. 2 MCD oder Art. 2 Abs. 2
+      CCD2 ausgenommener Kredit): VRRL nach Art. 3 Abs. 3 Buchst. d ausgeschlossen und kein
+      sektorales Widerrufsrecht. -/
   | stationaerKeinMcdUndVrrlAusgeschlossen
   /-- Fernabsatz eines von Art. 14 Abs. 6 MCD erfassten Kredits: VRRL-Sonderregime Art. 3 Abs. 1b
       gilt im Übrigen, aber für Widerruf/Bedenkzeit greift der ausdrückliche Sektorvorrang des
       Art. 16b Abs. 6 Satz 1–2 VRRL zugunsten von Art. 14 Abs. 6 MCD (auch bei reiner Bedenkzeit!). -/
   | fernabsatzSektorvorrangArt14Abs6Mcd
+  /-- Fernabsatz eines vor dem `20. 11. 2026` von der CCD1 erfassten Verbraucherkredits:
+      Sektorvorrang des Art. 16b Abs. 6 Satz 1 VRRL zugunsten von **Art. 14 CCD1** (RL 2008/48/EG,
+      `14` Kalendertage). -/
+  | fernabsatzSektorvorrangArt14Ccd1
   /-- Fernabsatz eines von der CCD2 erfassten Verbraucherkredits: Sektorvorrang des Art. 16b
       Abs. 6 Satz 1 VRRL zugunsten von Art. 26 CCD2 (`14` Kalendertage). -/
   | fernabsatzSektorvorrangArt26Ccd2
@@ -757,38 +801,57 @@ inductive WiderrufsRegimeMcdVsVrrl where
   /-- Fernabsatz eines nach Art. 3 Abs. 2 MCD ausgenommenen Kredits bei ausgeübtem nationalem
       Wahlrecht nach Art. 16b Abs. 7 Buchst. a VRRL → Art. 14 Abs. 6 MCD. -/
   | fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6
-  /-- Fernabsatz ohne Sektorvorrang und ohne ausgeübte Art.-16b-Abs.-7a-Option: allgemeines
+  /-- Fernabsatz eines nach Art. 2 Abs. 2 CCD2 ausgenommenen Kredits (z. B. `> 100 000 EUR` ohne
+      Renovierungszweck nach Buchst. c) bei ausgeübtem nationalem Wahlrecht nach **Art. 16b Abs. 7
+      Buchst. b VRRL** → **Art. 26 und 27 CCD2**. -/
+  | fernabsatzMsOptionArt16bAbs7bAufCcd2Art26Und27
+  /-- Fernabsatz ohne Sektorvorrang und ohne ausgeübte Art.-16b-Abs.-7a/7b-Option: allgemeines
       14-tägiges Fernabsatz-Widerrufsrecht nach Art. 16b Abs. 1 VRRL. -/
   | fernabsatzVrrlArt16bAbs1
 deriving DecidableEq, Repr
 
 /-- Live-Prüfung der VRRL-Abgrenzung über direkten Aufruf von `EuLawLean.Verbraucherrechte.geltungsModus`
-    unter Berücksichtigung der konkreten Sektorregel und des Ausnahmegrundes (`KreditSektorLageVrrl`). -/
+    und `EuLawLean.Verbraucherrechte.istFernabsatz` unter Berücksichtigung der konkreten Sektorregel
+    und der beiden eigenständigen Ausnahmetatbestände des Art. 16b Abs. 7 Buchst. a und b VRRL.
+    **Null-Entgelt-Fernabsatz (`entgeltCent = 0`):** Art. 3 Abs. 1b VRRL erfasst
+    Finanzfernabsatzverträge zwischen Unternehmer und Verbraucher unabhängig von Art. 3 Abs. 1
+    (also auch bei zins- und gebührenfreiem Kredit mit `entgeltCent = 0`), sodass der
+    Fernabsatzzweig niemals auf das stationäre Ausschlussregime zurückfällt. -/
 def bestimmeWiderrufsRegimeMcdVsVrrl (weg : EuLawLean.Verbraucherrechte.Vertriebsweg)
     (sektorLage : KreditSektorLageVrrl) (entgeltCent : Cent) :
     EuLawLean.Verbraucherrechte.GeltungsModus × WiderrufsRegimeMcdVsVrrl :=
-  let vrrlModus :=
-    EuLawLean.Verbraucherrechte.geltungsModus
-      .finanzdienstleistung .dienstleistungsvertrag weg (.geldpreis entgeltCent)
+  let istFern : Bool := EuLawLean.Verbraucherrechte.istFernabsatz weg
+  let vrrlModus : EuLawLean.Verbraucherrechte.GeltungsModus :=
+    if istFern then
+      -- Art. 3 Abs. 1b VRRL gilt im Finanzfernabsatz unabhängig von der Preis-Schwelle des Art. 3 Abs. 1:
+      EuLawLean.Verbraucherrechte.geltungsModus
+        .finanzdienstleistung .dienstleistungsvertrag weg (.geldpreis (max entgeltCent 1))
+    else
+      EuLawLean.Verbraucherrechte.geltungsModus
+        .finanzdienstleistung .dienstleistungsvertrag weg (.geldpreis entgeltCent)
   let regime :=
-    match vrrlModus with
-    | .sonderregimeFinanzFernabsatz =>
+    if istFern then
       match sektorLage with
       | .mcdArt14Abs6Erfasst => .fernabsatzSektorvorrangArt14Abs6Mcd
+      | .ccd1Art14Erfasst => .fernabsatzSektorvorrangArt14Ccd1
       | .ccd2Art26Erfasst => .fernabsatzSektorvorrangArt26Ccd2
       | .sonstigerSektorrechtsaktMitWiderrufOderBedenkzeit =>
         .fernabsatzSektorvorrangSonstigerRechtsakt
       | .mcdAusnahmeArt3Abs2 msOptionAktiv =>
         if msOptionAktiv then .fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6
         else .fernabsatzVrrlArt16bAbs1
+      | .ccd2AusnahmeArt2Abs2 msOptionArt16bAbs7bCcd2Ausnahme =>
+        if msOptionArt16bAbs7bCcd2Ausnahme then .fernabsatzMsOptionArt16bAbs7bAufCcd2Art26Und27
+        else .fernabsatzVrrlArt16bAbs1
       | .keinSektoralesWiderrufsrecht => .fernabsatzVrrlArt16bAbs1
-    | _ =>
+    else
       match sektorLage with
       | .mcdArt14Abs6Erfasst => .stationaerAlleinMcdArt14Abs6
+      | .ccd1Art14Erfasst => .stationaerAlleinCcd1Art14
       | .ccd2Art26Erfasst => .stationaerAlleinCcd2Art26
       | .sonstigerSektorrechtsaktMitWiderrufOderBedenkzeit =>
         .stationaerSonstigerSektorrechtsaktVrrlAusgeschlossen
-      | .mcdAusnahmeArt3Abs2 _ | .keinSektoralesWiderrufsrecht =>
+      | .mcdAusnahmeArt3Abs2 _ | .ccd2AusnahmeArt2Abs2 _ | .keinSektoralesWiderrufsrecht =>
         .stationaerKeinMcdUndVrrlAusgeschlossen
   (vrrlModus, regime)
 
@@ -813,21 +876,24 @@ deriving DecidableEq, Repr
 /-- Live-Prüfung einer Fremdwährungs- oder variablen Zinsklausel in einem Wohnimmobilienkredit
     über direkte Aufrufe von `KlauselRL.klauselAusgenommenArt1Abs2` und
     `KlauselRL.kontrollfaehigNachArt4Abs2` im Lichte von **EuGH C-26/13 (*Kásler*)** und
-    **EuGH, Urt. v. 12. 2. 2026, C-471/24 (*J. J. / PKO BP*, ECLI:EU:C:2026:85, Tenor Nr. 1–2)**:
+    **EuGH, Urt. v. 12. 2. 2026, C-471/24 (*J. J. / PKO BP*, ECLI:EU:C:2026:85, Rn. 87–89 &
+    Tenor Nr. 1–2)**:
     * **Art. 1 Abs. 2 RL 93/13/EWG (*PKO BP* Tenor Nr. 1):** Konnte der Kreditgeber Referenzwert
       oder Marge frei wählen (`kreditgeberWaehlteReferenzwertOderMarge = true`), greift Art. 1 Abs. 2
       nicht (`.nein`). Umgekehrt folgt aus fehlender Wahlfreiheit (`false`) allein **noch nicht**
       Art. 1 Abs. 2 — zusätzlich muss eigens festgestellt sein, dass die Klausel tatsächlich eine
       zwingende Rechtsvorschrift wiedergibt (`klauselGibtZwingendeRechtsvorschriftWieder`).
-    * **Art. 4 Abs. 2 RL 93/13/EWG (*PKO BP* Tenor Nr. 2):** Vollständige und unverzerrte
-      MCD-Informationen (`mcdInfoVollstaendigUndUnverzerrt = some true`) sind ein geeignetes
-      **Indiz**, begründen aber für sich allein noch keinen automatischen Kontrollausschluss
-      (bei `materielleTransparenzKonkreterKlausel = none` bleibt `kontrollfaehigArt4Abs2` ehrlich
-      `.offen`!). Erst bei eigenständig festgestellter materieller Transparenz der konkreten
-      Klausel (`some true`, ohne verzerrte MCD-Informationen) sperrt Art. 4 Abs. 2 die Kontrolle
-      (`.nein`, vorbehaltlich nationaler Art.-8-Erweiterung). Verletzte MCD-Informationen
-      (`some false`) oder verneinte materielle Transparenz (`some false`) eröffnen die volle
-      Missbräuchlichkeitskontrolle (`.ja`). -/
+    * **Art. 4 Abs. 2 RL 93/13/EWG (*PKO BP* Rn. 87–89 & Tenor Nr. 2):** Sowohl die vollständige
+      und unverzerrte Erfüllung (`some true`) als auch die Nichterfüllung (`some false`) der
+      MCD-Informationspflichten fließen ausschließlich als **Indiz** (`mcdTransparenzIndiz`) in die
+      Gesamtwürdigung ein und ersetzen **in keiner Richtung** die eigenständige Feststellung zur
+      materiellen Transparenz der konkreten Klausel (`materielleTransparenzKonkreterKlausel`):
+      - `materielleTransparenzKonkreterKlausel = none` → `kontrollfaehigArt4Abs2 = .offen` (auch
+        bei negativem MCD-Indiz `some false`!),
+      - `materielleTransparenzKonkreterKlausel = some true` → `kontrollfaehigArt4Abs2 = .nein`
+        (vorbehaltlich nationaler Art.-8-Erweiterung, auch wenn `mcdInfoVollstaendigUndUnverzerrt
+        = some false`!),
+      - `materielleTransparenzKonkreterKlausel = some false` → `kontrollfaehigArt4Abs2 = .ja`. -/
 def klauselKontrolleMcdHauptgegenstand
     (kreditgeberWaehlteReferenzwertOderMarge : Bool)
     (klauselGibtZwingendeRechtsvorschriftWieder : Option Bool)
@@ -844,15 +910,9 @@ def klauselKontrolleMcdHauptgegenstand
       | none => .unklar
   let ausgenommenArt1Abs2 :=
     EuLawLean.KlauselRL.klauselAusgenommenArt1Abs2 .inklDispositivErwG13EuGH rechtsgrundlage
-  let effektiveTransparenz : Option Bool :=
-    match mcdInfoVollstaendigUndUnverzerrt, materielleTransparenzKonkreterKlausel with
-    | some false, _ | _, some false => some false
-    | some true, some true => some true
-    | none, some true => some true
-    | _, none => none
   let kontrollfaehigArt4Abs2 :=
     EuLawLean.KlauselRL.kontrollfaehigNachArt4Abs2 .hauptgegenstand
-      effektiveTransparenz nat
+      materielleTransparenzKonkreterKlausel nat
   { ausgenommenArt1Abs2 := ausgenommenArt1Abs2
   , mcdTransparenzIndiz := vonOption mcdInfoVollstaendigUndUnverzerrt
   , kontrollfaehigArt4Abs2 := kontrollfaehigArt4Abs2 }
@@ -953,16 +1013,24 @@ theorem art42_art43_stichtage_sprachdivergenz_und_umleitungen :
     zielnormVerweisInMcd .rl2008_48_ccd1 20261119 = "RL 2008/48/EG (CCD1)" ∧
     zielnormVerweisInMcd .rl2008_48_ccd1 20261120 =
       "RL (EU) 2023/2225 (CCD2, Art. 47 UAbs. 4 & Anhang IV Umleitung)" ∧
-    -- Normgenaue Verweisauflösung (Art. 3 Abs. 3 Buchst. a → Anhang IV CCD2 & Anhang-II-Fehlverweis):
+    -- Normgenaue Verweisauflösung (Art. 3 Abs. 3 Buchst. a → Anhang IV CCD2, Art. 14 Abs. 7 →
+    -- Anhang RL (EU) 2023/2673 & Anhang-II-Fehlverweis):
+    (loeseNormVerweisInMcd .art3Abs3aCcdInfoUndAnhaenge 20261119).zielnorm =
+      "Art. 4 und 5 sowie Anhänge II und III RL 2008/48/EG (CCD1)" ∧
     (loeseNormVerweisInMcd .art3Abs3aCcdInfoUndAnhaenge 20261120).zielnorm =
-      "Art. 8, einschlägige Teile Art. 10–12 und Anhänge I–II RL (EU) 2023/2225 (CCD2, Art. 47 UAbs. 4 & Anhang IV)" ∧
+      "Art. 8, Art. 10 Abs. 1, 3 und 5–9, Art. 12 Abs. 1 Buchst. a–c und Abs. 2 sowie Anhänge I–II RL (EU) 2023/2225 (CCD2, Art. 47 UAbs. 4 & Anhang IV)" ∧
     (loeseNormVerweisInMcd .art3Abs3aCcdInfoUndAnhaenge 20261120).redaktionellerFehlverweis = false ∧
+    (loeseNormVerweisInMcd .art14Abs7FernabsatzVorvertrag 20260618).zielnorm =
+      "Art. 3 Abs. 1 und Art. 5 Abs. 1 RL 2002/65/EG" ∧
+    (loeseNormVerweisInMcd .art14Abs7FernabsatzVorvertrag 20260619).zielnorm =
+      "Art. 16a Abs. 1 (für Art. 3 Abs. 1) sowie Art. 16a Abs. 1 UAbs. 1, Abs. 5 und Abs. 6 UAbs. 1 (für Art. 5 Abs. 1) RL 2011/83/EU (VRRL, Art. 3 & Anhang RL (EU) 2023/2673)" ∧
+    (loeseNormVerweisInMcd .art14Abs7FernabsatzVorvertrag 20260619).redaktionellerFehlverweis = false ∧
     (loeseNormVerweisInMcd .anhangIITeilBAbschnitt14Nr2SpracheFehlverweis 20260619).redaktionellerFehlverweis = true ∧
     (loeseNormVerweisInMcd .anhangIITeilBAbschnitt14Nr2SpracheFehlverweis 20260619).inhaltlicheAltnormBeiFehlverweis =
       some "Art. 3 Abs. 1 Nr. 3 Buchst. g RL 2002/65/EG" ∧
     (loeseNormVerweisInMcd .anhangIITeilBAbschnitt14Nr2SpracheFehlverweis 20260619).zielnorm =
       "Art. 16a Abs. 1 Buchst. u RL 2011/83/EU (VRRL, Entsprechung zu Art. 3 Abs. 1 Nr. 3 Buchst. g RL 2002/65/EG)" := by
-  decide
+  repeat first | constructor | rfl
 
 /-- Universeller Sprachdivergenz-Satz (Art. 43 Abs. 1 UAbs. 1 DE/EN vs. FR):
     Die deutsche/englische Fassung („vor dem 21. März 2016“ / „before 21 March 2016“) und die
@@ -1074,7 +1142,7 @@ theorem cross_act_mcd_vs_pad_afub :
     fall11JahreErforderlich.padBasiskontoKopplungAnKreditZulaessig = false := by
   decide
 
-/-- **Live-Cross-Act-Satz 3 (MCD × CCD2 × `EuLawLean.Verbraucherrechte` / VRRL):**
+/-- **Live-Cross-Act-Satz 3 (MCD × CCD1/CCD2 × `EuLawLean.Verbraucherrechte` / VRRL):**
     1. Stationärer Wohnimmobilienkredit: VRRL Art. 3 Abs. 3 Buchst. d schließt die VRRL aus
        (`.ausgeschlossen`), allein Art. 14 Abs. 6 MCD gilt; ein stationärer Nicht-MCD-Kredit
        liefert sauber `.stationaerKeinMcdUndVrrlAusgeschlossen`.
@@ -1083,22 +1151,81 @@ theorem cross_act_mcd_vs_pad_afub :
     3. Fernabsatz-Wohnimmobilienkredit (MCD erfasst): VRRL liefert `.sonderregimeFinanzFernabsatz`
        (Art. 3 Abs. 1b), aber beim Widerruf bzw. der Bedenkzeit verdrängt Art. 14 Abs. 6 MCD kraft
        **Art. 16b Abs. 6 Satz 1–2 VRRL** das VRRL-Widerrufsrecht (auch bei reiner Bedenkzeit!).
-    4. Regulärer unbesicherter Onlinekredit über `50 000 EUR` vom `1. 12. 2026`: fällt voll unter
-       die CCD2, weshalb der **Sektorvorrang des Art. 16b Abs. 6 Satz 1 VRRL** zugunsten von
-       **Art. 26 CCD2** greift (`.fernabsatzSektorvorrangArt26Ccd2`, nicht das MCD-Wahlrecht!).
-    5. Das nationale Wahlrecht des **Art. 16b Abs. 7 Buchst. a VRRL** zugunsten von Art. 14 Abs. 6
-       MCD gilt ausschließlich für nach **Art. 3 Abs. 2 MCD** ausgenommene Fernabsatz-Kredite
-       (mit MS-Option → `.fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6`; ohne MS-Option bzw. bei
-       allgemeinem Nicht-MCD- oder Nicht-CCD2-Onlinekredit → `.fernabsatzVrrlArt16bAbs1`). -/
+    4. Regulärer unbesicherter Onlinekredit über `50 000 EUR`:
+       - Am `1. 12. 2026` (ab CCD2-Geltung): Sektorvorrang zugunsten von **Art. 26 CCD2**
+         (`.fernabsatzSektorvorrangArt26Ccd2`).
+       - Am `1. 10. 2026` (vor CCD2-Geltung `20. 11. 2026`, aber nach VRRL-Start `19. 6. 2026`):
+         Sektorvorrang zugunsten von **Art. 14 CCD1** (RL 2008/48/EG,
+         `.fernabsatzSektorvorrangArt14Ccd1`), nicht bloß der VRRL-Auffangzweig!
+    5. **Null-Entgelt-Fernabsatz (`entgeltCent = 0`):** Nach Art. 3 Abs. 1b VRRL bleibt auch ein
+       zins- und gebührenfreier Onlinekredit im Sonderregime `.sonderregimeFinanzFernabsatz`
+       (z. B. mit Option Art. 16b Abs. 7 Buchst. a → `.fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6`).
+    6. **Getrennte Wahlrechte in Art. 16b Abs. 7 Buchst. a vs. Buchst. b VRRL:**
+       - Buchst. a gilt für nach **Art. 3 Abs. 2 MCD** ausgenommene Fernabsatz-Kredite
+         (→ `.fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6`).
+       - Buchst. b (`msOptionArt16bAbs7bCcd2Ausnahme`) gilt eigenständig für nach **Art. 2 Abs. 2
+         CCD2** ausgenommene Kredite (z. B. unbesicherter Onlinekredit über `120 000 EUR` ohne
+         Renovierungszweck nach Art. 2 Abs. 2 Buchst. c CCD2: mit Option Buchst. b →
+         `.fernabsatzMsOptionArt16bAbs7bAufCcd2Art26Und27`, ohne Option Buchst. b →
+         `.fernabsatzVrrlArt16bAbs1`, auch wenn Option Buchst. a aktiv ist!). -/
 theorem cross_act_mcd_vs_vrrl :
     let online50k :=
       vergleicheGeltungMcdVsCcd2 50000 .unbesichert
         .keinImmobilienerwerbOderErhalt false false 20261201
+    let online50kVorCcd2 :=
+      vergleicheGeltungMcdVsCcd2 50000 .unbesichert
+        .keinImmobilienerwerbOderErhalt false false 20261001
+    let online85kVorCcd2 :=
+      vergleicheGeltungMcdVsCcd2 85000 .unbesichert
+        .keinImmobilienerwerbOderErhalt false false 20261001
+    let online120k :=
+      vergleicheGeltungMcdVsCcd2 120000 .unbesichert
+        .keinImmobilienerwerbOderErhalt false false 20261201
+    -- 1. Regulärer Onlinekredit 50 000 EUR ab 20. 11. 2026 → Art. 26 CCD2:
     online50k.ccd2Ergebnis = .vollAnwendbar ∧
-    sektorLageAusAbgrenzung online50k true = .ccd2Art26Erfasst ∧
+    sektorLageAusAbgrenzung online50k true false = .ccd2Art26Erfasst ∧
     bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
-        (sektorLageAusAbgrenzung online50k true) 100000 =
+        (sektorLageAusAbgrenzung online50k true false) 100000 =
       (.sonderregimeFinanzFernabsatz, .fernabsatzSektorvorrangArt26Ccd2) ∧
+    -- 2. Regulärer Onlinekredit 50 000 EUR am 1. 10. 2026 (vor CCD2) → Art. 14 CCD1:
+    online50kVorCcd2.ccd2Ergebnis = .altvertragFortgeltung2008 ∧
+    sektorLageAusAbgrenzung online50kVorCcd2 false false = .ccd1Art14Erfasst ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (sektorLageAusAbgrenzung online50kVorCcd2 false false) 100000 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzSektorvorrangArt14Ccd1) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl .geschaeftsraum
+        (sektorLageAusAbgrenzung online50kVorCcd2 false false) 100000 =
+      (.ausgeschlossen, .stationaerAlleinCcd1Art14) ∧
+    -- 85 000 EUR am 1. 10. 2026 (über 75 000 EUR CCD1-Grenze, vor CCD2) → Art. 16b Abs. 1 VRRL:
+    online85kVorCcd2.ccd2Ergebnis = .altvertragNationalOhneRL2008_48 ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (sektorLageAusAbgrenzung online85kVorCcd2 false false) 100000 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzVrrlArt16bAbs1) ∧
+    -- 3. Unbesicherter Onlinekredit 120 000 EUR ohne Renovierung (Art. 2 Abs. 2c CCD2) → Option 16b Abs. 7b:
+    online120k.ccd2Ergebnis = .ausgenommen ∧
+    sektorLageAusAbgrenzung online120k false true = .ccd2AusnahmeArt2Abs2 true ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (sektorLageAusAbgrenzung online120k false true) 100000 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzMsOptionArt16bAbs7bAufCcd2Art26Und27) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (sektorLageAusAbgrenzung online120k true false) 100000 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzVrrlArt16bAbs1) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl .geschaeftsraum
+        (sektorLageAusAbgrenzung online120k false true) 100000 =
+      (.ausgeschlossen, .stationaerKeinMcdUndVrrlAusgeschlossen) ∧
+    -- 4. Null-Entgelt-Fernabsatz (`entgeltCent = 0`) behält Art.-3-Abs.-1b-Fernabsatzzweig:
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (.mcdAusnahmeArt3Abs2 true) 0 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzMsOptionArt16bAbs7aAufMcdArt14Abs6) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        (.ccd2AusnahmeArt2Abs2 true) 0 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzMsOptionArt16bAbs7bAufCcd2Art26Und27) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz .onlineBenutzeroberflaeche)
+        .keinSektoralesWiderrufsrecht 0 =
+      (.sonderregimeFinanzFernabsatz, .fernabsatzVrrlArt16bAbs1) ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl .geschaeftsraum (.mcdAusnahmeArt3Abs2 true) 0 =
+      (.ausgeschlossen, .stationaerKeinMcdUndVrrlAusgeschlossen) ∧
+    -- 5. Stationäre & sonstige MCD/VRRL-Konstellationen:
     bestimmeWiderrufsRegimeMcdVsVrrl .geschaeftsraum .mcdArt14Abs6Erfasst 100000 =
       (.ausgeschlossen, .stationaerAlleinMcdArt14Abs6) ∧
     bestimmeWiderrufsRegimeMcdVsVrrl .geschaeftsraum .keinSektoralesWiderrufsrecht 100000 =
@@ -1119,6 +1246,23 @@ theorem cross_act_mcd_vs_vrrl :
       .immobilienrechte .kaufvertrag .geschaeftsraum (.geldpreis 30000000) = .ausgeschlossen := by
   decide
 
+/-- Universeller Null-Entgelt-Fernabsatz-Satz (Art. 3 Abs. 1b VRRL):
+    Für jeden Fernabsatz-Vertriebsweg, jede sektorale Lage und jedes Entgelt (einschließlich
+    `entgeltCent = 0`) liefert die Widerrufsbrücke stets das Finanzfernabsatz-Sonderregime
+    `.sonderregimeFinanzFernabsatz`, und Null-Entgelt fällt niemals auf das stationäre Regime
+    zurück. -/
+theorem vrrl_fernabsatz_null_entgelt_bleibt_sonderregime
+    (kanal : EuLawLean.Verbraucherrechte.FernabsatzKanal)
+    (sektorLage : KreditSektorLageVrrl) (entgeltCent : Cent) :
+    (bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz kanal) sektorLage entgeltCent).1 =
+      .sonderregimeFinanzFernabsatz ∧
+    bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz kanal) sektorLage 0 =
+      bestimmeWiderrufsRegimeMcdVsVrrl (.fernabsatz kanal) sektorLage entgeltCent := by
+  have hmax : max entgeltCent 1 > 0 := Nat.lt_of_lt_of_le (Nat.zero_lt_one) (Nat.le_max_right _ _)
+  unfold bestimmeWiderrufsRegimeMcdVsVrrl
+  simp [EuLawLean.Verbraucherrechte.istFernabsatz, EuLawLean.Verbraucherrechte.geltungsModus,
+    EuLawLean.Verbraucherrechte.gegenleistungErfasst, hmax]
+
 /-- **Live-Cross-Act-Satz 4 (MCD × `EuLawLean.KlauselRL` / RL 93/13/EWG & EuGH C-471/24 *PKO BP*):**
     Beweist das Zusammenspiel zwischen MCD-Informationspflichten (Art. 13 Abs. 1 Buchst. ea,
     Art. 23 Abs. 6) und Klauselkontrolle (Art. 1 Abs. 2 & Art. 4 Abs. 2 RL 93/13/EWG):
@@ -1126,15 +1270,14 @@ theorem cross_act_mcd_vs_vrrl :
       wählen, greift Art. 1 Abs. 2 nicht (`.nein`); umgekehrt führt fehlende Wahlfreiheit allein
       ohne Wiedergabe einer zwingenden Rechtsvorschrift (`some false` → `.nein`, `none` → `.offen`)
       ebenfalls nicht automatisch zu `.ja`, sondern erst bei `some true`.
-    * **Art. 4 Abs. 2 (*PKO BP* Tenor Nr. 2):** Vollständige und unverzerrte MCD-Informationen
-      (`some true`) liefern ein positives Indiz (`mcdTransparenzIndiz = .ja`), führen aber ohne
-      eigenständige Feststellung materieller Transparenz (`none`) **nicht** automatisch zum
-      Kontrollausschluss (`kontrollfaehigArt4Abs2 = .offen`), und bei verneinter materieller
-      Transparenz (`some false`) bleibt die Klausel voll kontrollfähig (`.ja`)!
-    * Erst bei sowohl unverzerrter MCD-Information als auch festgestellter materieller Transparenz
-      (`some true`, `some true`) sperrt Art. 4 Abs. 2 die Hauptgegenstandskontrolle (`.nein`),
-      solange kein nationales Recht nach Art. 8 / Art. 8a die Kontrolle ausdehnt (`⟨true, false⟩`
-      → `.ja`). -/
+    * **Art. 4 Abs. 2 (*PKO BP* Rn. 87–89 & Tenor Nr. 2 — beide Richtungen):**
+      - Positives MCD-Indiz (`some true`): `mcdTransparenzIndiz = .ja`, aber ohne konkrete
+        Transparenzfeststellung (`none`) bleibt `kontrollfaehigArt4Abs2 = .offen`, bei
+        `some false` → `.ja`, erst bei `some true` → `.nein` (vorbehaltlich Art.-8-Erweiterung).
+      - Negatives MCD-Indiz (`some false`): `mcdTransparenzIndiz = .nein`, ersetzt aber ebenfalls
+        **nicht** die konkrete Transparenzprüfung — bei `none` bleibt `kontrollfaehigArt4Abs2 =
+        .offen`, bei unabhängig festgestellter materieller Transparenz (`some true`) → `.nein`,
+        und nur bei `some false` → `.ja`! -/
 theorem cross_act_mcd_vs_klauselrl :
     -- Art. 1 Abs. 2: Wahlfreiheit schließt Ausnahme aus; fehlende Wahlfreiheit braucht zwingende Norm!
     (klauselKontrolleMcdHauptgegenstand true (some true) (some true) (some true)
@@ -1145,18 +1288,39 @@ theorem cross_act_mcd_vs_klauselrl :
         EuLawLean.KlauselRL.ohneNationaleErweiterungArt4).ausgenommenArt1Abs2 = .offen ∧
     (klauselKontrolleMcdHauptgegenstand false (some true) (some true) (some true)
         EuLawLean.KlauselRL.ohneNationaleErweiterungArt4).ausgenommenArt1Abs2 = .ja ∧
-    -- Art. 4 Abs. 2 (*PKO BP* Tenor Nr. 2): MCD-Info allein ist Indiz, kein automatischer Ausschluss!
+    -- Art. 4 Abs. 2 (*PKO BP* Rn. 87–89 & Tenor Nr. 2): Positives Indiz ersetzt konkrete Prüfung nicht:
     klauselKontrolleMcdHauptgegenstand true (some false) (some true) none
         EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .ja, .offen⟩ ∧
     klauselKontrolleMcdHauptgegenstand true (some false) (some true) (some false)
         EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .ja, .ja⟩ ∧
-    klauselKontrolleMcdHauptgegenstand true (some false) (some false) (some true)
-        EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .nein, .ja⟩ ∧
     klauselKontrolleMcdHauptgegenstand true (some false) (some true) (some true)
         EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .ja, .nein⟩ ∧
+    -- Art. 4 Abs. 2 (*PKO BP* Rn. 87–89 & Tenor Nr. 2): Negatives Indiz ersetzt konkrete Prüfung nicht:
+    klauselKontrolleMcdHauptgegenstand true (some false) (some false) none
+        EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .nein, .offen⟩ ∧
+    klauselKontrolleMcdHauptgegenstand true (some false) (some false) (some true)
+        EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .nein, .nein⟩ ∧
+    klauselKontrolleMcdHauptgegenstand true (some false) (some false) (some false)
+        EuLawLean.KlauselRL.ohneNationaleErweiterungArt4 = ⟨.nein, .nein, .ja⟩ ∧
+    -- Nationale Kontrollerweiterung nach Art. 8 / Art. 8a RL 93/13/EWG:
     klauselKontrolleMcdHauptgegenstand true (some false) (some true) (some true) ⟨true, false⟩ =
       ⟨.nein, .ja, .ja⟩ := by
   decide
+
+/-- Universeller *PKO-BP*-Trennungssatz (EuGH C-471/24 Rn. 87–89 & Tenor Nr. 2):
+    In **beiden** Richtungen (`mcd = some true`, `some false` oder `none`) wird das MCD-Indiz
+    eigenständig ausgewiesen (`mcdTransparenzIndiz = vonOption mcd`), während
+    `kontrollfaehigArt4Abs2` ausschließlich aus der konkreten Transparenzfeststellung
+    `materielleTransparenzKonkreterKlausel` und der nationalen Kontrollerweiterung folgt. -/
+theorem pko_bp_mcd_indiz_ersetzt_nicht_konkrete_transparenz
+    (wahlfreiheit : Bool) (zwingendeNorm : Option Bool)
+    (mcdInfo : Option Bool) (matTransparenz : Option Bool)
+    (nat : EuLawLean.KlauselRL.NationaleKontrollerweiterungArt4Abs2) :
+    (klauselKontrolleMcdHauptgegenstand wahlfreiheit zwingendeNorm mcdInfo matTransparenz nat).mcdTransparenzIndiz =
+      vonOption mcdInfo ∧
+    (klauselKontrolleMcdHauptgegenstand wahlfreiheit zwingendeNorm mcdInfo matTransparenz nat).kontrollfaehigArt4Abs2 =
+      EuLawLean.KlauselRL.kontrollfaehigNachArt4Abs2 .hauptgegenstand matTransparenz nat := by
+  simp [klauselKontrolleMcdHauptgegenstand]
 
 /-- **Live-Cross-Act-Satz 5 (MCD × `EuLawLean.Verbandsklagen` — Anhang I Nr. (45) & Art. 22):**
     Beweist für Verstöße gegen die MCD (Anhang I Nr. `(45)` RL (EU) 2020/1828):
