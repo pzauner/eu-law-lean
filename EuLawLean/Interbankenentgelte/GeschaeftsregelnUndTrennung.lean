@@ -663,6 +663,48 @@ deriving DecidableEq, Repr
 def antiSteeringKlauselVerbotenArt11 (stichtag : DatumZahl) (k : SteeringKlauselArt11) : Bool :=
   stichtag ≥ stichtagInkrafttreten && k != .keineBeschraenkung
 
+/-- Gregorianische Schaltjahrregel zur Kalenderdatum-Validierung für periodische
+    Bereitstellungsdaten nach Art. 12 Abs. 2. -/
+def istSchaltjahr (jahr : Nat) : Bool :=
+  (jahr % 4 == 0 && jahr % 100 != 0) || jahr % 400 == 0
+
+/-- Anzahl der Kalendertage eines Monats (`1..12`) im gegebenen Jahr. -/
+def tageImKalendermonat (jahr monat : Nat) : Nat :=
+  match monat with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if istSchaltjahr jahr then 29 else 28
+  | _ => 0
+
+/-- Prüft, ob eine `DatumZahl` (`YYYYMMDD`) ein gültiges gregorianisches Kalenderdatum ist. -/
+def istGueltigesKalenderdatum (d : DatumZahl) : Bool :=
+  let jahr := d / 10000
+  let monat := (d / 100) % 100
+  let tag := d % 100
+  1 ≤ monat && monat ≤ 12 && 1 ≤ tag && tag ≤ tageImKalendermonat jahr monat
+
+/-- Fortlaufender Kalendermonatsindex (`jahr * 12 + monat`), um Monats- und Jahreswechsel exakt
+    zu berechnen. -/
+def kalendermonatIndex (d : DatumZahl) : Nat :=
+  (d / 10000) * 12 + ((d / 100) % 100)
+
+/-- **Art. 12 Abs. 2 („regelmäßig, mindestens aber einmal im Monat“):**
+    Prüft kalendermonatlich anhand zweier aufeinanderfolgender Bereitstellungsdaten
+    (`vorherigeBereitstellungDatum` → `aktuelleBereitstellungDatum`), dass beide Daten gültige
+    Kalenderdaten sind, zeitlich fortschreiten (`vorherige < aktuelle`) und kein voller
+    Kalendermonat übersprungen wird (`kalendermonatIndex aktuelle - kalendermonatIndex vorherige ≤ 1`).
+    Dadurch werden tägliche, wöchentliche und monatliche Zyklen (z. B. `20250131 → 20250228`,
+    `20250101 → 20250228`, `20250115 → 20250215`, `20251231 → 20260131`) anerkannt, während das
+    Überspringen eines ganzen Monats trotz `≤ 31` Tagen Abstand (z. B. `20250131 → 20250303`,
+    Februar komplett ausgelassen) zuverlässig als unzulässig (`false`) erkannt wird. -/
+def mindestensEinmalImMonatKalendarisch
+    (vorherigeBereitstellungDatum aktuelleBereitstellungDatum : DatumZahl) : Bool :=
+  istGueltigesKalenderdatum vorherigeBereitstellungDatum &&
+    istGueltigesKalenderdatum aktuelleBereitstellungDatum &&
+    vorherigeBereitstellungDatum < aktuelleBereitstellungDatum &&
+    kalendermonatIndex aktuelleBereitstellungDatum -
+      kalendermonatIndex vorherigeBereitstellungDatum ≤ 1
+
 /-- Sachverhalt zur Einzeltransaktions-Informationspflicht des Acquirers gegenüber dem
     Zahlungsempfänger nach Art. 12 Abs. 1–2 (gilt ab `20151209`). -/
 structure AcquirerInfoAnfrageArt12 where
@@ -681,12 +723,12 @@ structure AcquirerInfoAnfrageArt12 where
   vorherigeAusdruecklicheZustimmungZusammenfassung : Bool
   /-- Abs. 2: Erfolgt die Übermittlung periodisch statt nach jeder Einzeltransaktion? -/
   periodischeBereitstellung : Bool
-  /-- Abs. 2: Vertraglich vereinbart, regelmäßig und **mindestens einmal im Monat**
-      (`0 < periodeTage ∧ periodeTage ≤ 31`, sodass tägliche, wöchentliche und monatliche
-      Bereitstellung zulässig sind, langsamere Intervalle wie `32` oder `60` Tage hingegen
-      unzulässig) sowie unverändert speicher- und reproduzierbar? -/
+  /-- Abs. 2: Vertraglich vereinbart, regelmäßig und **mindestens aber einmal im Monat**
+      (geprüft über `vorherigeBereitstellungDatum` → `aktuelleBereitstellungDatum` mittels
+      `mindestensEinmalImMonatKalendarisch`) sowie unverändert speicher- und reproduzierbar? -/
   periodischVertraglichVereinbart : Bool
-  periodeTage : Nat
+  vorherigeBereitstellungDatum : DatumZahl
+  aktuelleBereitstellungDatum : DatumZahl
   unveraendertSpeicherUndReproduzierbar : Bool
 deriving DecidableEq, Repr
 
@@ -703,7 +745,9 @@ def acquirerInfoKonformArt12 (a : AcquirerInfoAnfrageArt12) : Bool :=
       !a.angabenZusammengefasst || a.vorherigeAusdruecklicheZustimmungZusammenfassung
     let periodikOk :=
       !a.periodischeBereitstellung ||
-        (a.periodischVertraglichVereinbart && 0 < a.periodeTage && a.periodeTage ≤ 31 &&
+        (a.periodischVertraglichVereinbart &&
+          mindestensEinmalImMonatKalendarisch a.vorherigeBereitstellungDatum
+            a.aktuelleBereitstellungDatum &&
           a.unveraendertSpeicherUndReproduzierbar)
     pflichtangabenOk && zusammenfassungOk && periodikOk
 
@@ -793,26 +837,40 @@ theorem art8_cobadging_divergenzen_und_pos_ueberschreibung :
       Händlerentgelten bei unterschiedlichen Interbankenentgelten unzulässig (`false`); mit
       schriftlicher Bitte zulässig (`true`).
     * Nach Art. 12 Abs. 1–2 erfordert eine Zusammenfassung vorherige ausdrückliche Zustimmung, und
-      eine periodische Bereitstellung („mindestens aber einmal im Monat“) ist für tägliche (`1`),
-      wöchentliche (`7`) und monatliche (`31` Tage) Intervalle zulässig (`true`), für `0` oder
-      `32` Tage (langsamer als monatlich) hingegen unzulässig (`false`)! -/
+      eine periodische Bereitstellung („mindestens aber einmal im Monat“) muss kalendermonatlich
+      erfolgen: tägliche (`20250101 → 20250102`), wöchentliche (`20250101 → 20250108`) und
+      monatliche (`20250131 → 20250228`, `20250101 → 20250228`, `20250115 → 20250215`) Zyklen sind
+      zulässig (`true`); nicht fortschreitende Daten (`20250131 → 20250131`) sowie das Überspringen
+      eines vollen Kalendermonats (selbst bei `31` Tagen Abstand wie `20250131 → 20250303` ohne
+      Februar!) sind unzulässig (`false`). -/
 theorem art9_unblending_und_art12_transaktionsinfo :
     let blendingOhneAntrag : UnblendingAnfrageArt9 :=
       ⟨20260501, true, false, false, false, false⟩
     let blendingMitSchriftlichemAntrag : UnblendingAnfrageArt9 :=
       ⟨20260501, true, false, true, false, true⟩
     let infoMonatlichOk : AcquirerInfoAnfrageArt12 :=
-      ⟨20260501, true, true, true, true, true, true, true, 31, true⟩
+      ⟨20250228, true, true, true, true, true, true, true, 20250131, 20250228, true⟩
     let infoTaeglichOk : AcquirerInfoAnfrageArt12 :=
-      { infoMonatlichOk with periodeTage := 1 }
+      { infoMonatlichOk with
+        stichtag := 20250102
+        vorherigeBereitstellungDatum := 20250101
+        aktuelleBereitstellungDatum := 20250102 }
     let infoWoechentlichOk : AcquirerInfoAnfrageArt12 :=
-      { infoMonatlichOk with periodeTage := 7 }
+      { infoMonatlichOk with
+        stichtag := 20250108
+        vorherigeBereitstellungDatum := 20250101
+        aktuelleBereitstellungDatum := 20250108 }
     let infoOhneZustimmung : AcquirerInfoAnfrageArt12 :=
       { infoMonatlichOk with vorherigeAusdruecklicheZustimmungZusammenfassung := false }
-    let infoNullTage : AcquirerInfoAnfrageArt12 :=
-      { infoMonatlichOk with periodeTage := 0 }
-    let infoUeberMonat : AcquirerInfoAnfrageArt12 :=
-      { infoMonatlichOk with periodeTage := 32 }
+    let infoIdentischerTag : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with
+        vorherigeBereitstellungDatum := 20250131
+        aktuelleBereitstellungDatum := 20250131 }
+    let infoFebruarAusgelassen : AcquirerInfoAnfrageArt12 :=
+      { infoMonatlichOk with
+        stichtag := 20250303
+        vorherigeBereitstellungDatum := 20250131
+        aktuelleBereitstellungDatum := 20250303 }
     fakturierungKonformArt9Abs1 blendingOhneAntrag = false ∧
     vertragsangabenKonformArt9Abs2 blendingOhneAntrag = false ∧
     fakturierungKonformArt9Abs1 blendingMitSchriftlichemAntrag = true ∧
@@ -821,8 +879,28 @@ theorem art9_unblending_und_art12_transaktionsinfo :
     acquirerInfoKonformArt12 infoWoechentlichOk = true ∧
     acquirerInfoKonformArt12 infoMonatlichOk = true ∧
     acquirerInfoKonformArt12 infoOhneZustimmung = false ∧
-    acquirerInfoKonformArt12 infoNullTage = false ∧
-    acquirerInfoKonformArt12 infoUeberMonat = false := by
+    acquirerInfoKonformArt12 infoIdentischerTag = false ∧
+    acquirerInfoKonformArt12 infoFebruarAusgelassen = false := by
+  decide
+
+/-- **Kalendermonatliche Gegenprobe zu Art. 12 Abs. 2 („mindestens aber einmal im Monat“):**
+    * `20250131 → 20250303` (31 Tage Abstand, aber Februar komplett ausgelassen) → `false`!
+    * `20250131 → 20250228`, `20250101 → 20250228`, `20250115 → 20250215`, Jahreswechsel
+      `20251231 → 20260131`, Schaltjahr `20240131 → 20240229`, wöchentlich und täglich → `true`!
+    * Jahreswechsel mit ausgelassenem Januar (`20251231 → 20260201`), ungültiges Nicht-Schaltjahr-
+      Datum (`20250229`) und rückläufige Daten (`20250228 → 20250131`) → `false`! -/
+theorem art12_abs2_kalendermonat_kante_februar_gegenprobe :
+    let fall : DatumZahl → DatumZahl → AcquirerInfoAnfrageArt12 := fun vor akt =>
+      ⟨akt, true, true, true, true, true, true, true, vor, akt, true⟩
+    acquirerInfoKonformArt12 (fall 20250131 20250303) = false ∧
+    acquirerInfoKonformArt12 (fall 20250131 20250228) = true ∧
+    acquirerInfoKonformArt12 (fall 20250101 20250228) = true ∧
+    acquirerInfoKonformArt12 (fall 20250115 20250215) = true ∧
+    acquirerInfoKonformArt12 (fall 20251231 20260131) = true ∧
+    acquirerInfoKonformArt12 (fall 20251231 20260201) = false ∧
+    acquirerInfoKonformArt12 (fall 20240131 20240229) = true ∧
+    acquirerInfoKonformArt12 (fall 20250131 20250229) = false ∧
+    acquirerInfoKonformArt12 (fall 20250228 20250131) = false := by
   decide
 
 /-- **Art. 10 (Begrenzung der Honour-All-Cards-Rule & Transparenzpflicht):**

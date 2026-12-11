@@ -1,5 +1,6 @@
 import EuLawLean.Interbankenentgelte.GeschaeftsregelnUndTrennung
 import EuLawLean.PSD2.GeltungUndZugang
+import EuLawLean.PSD2.SicherheitUndDurchsetzung
 import EuLawLean.Geoblocking.ZahlungUndPassivverkauf
 import EuLawLean.SEPA.GeltungUndIbanDiskriminierung
 import EuLawLean.Verbandsklagen.GeltungUndEinrichtungen
@@ -11,9 +12,10 @@ Rechtsakte:
 * Verordnung (EU) 2015/751 vom 29. April 2015 (`32015R0751`, ABl. L 123 vom 19. 5. 2015, S. 1),
   Kapitel IV (Art. 13–15, Art. 17–18) sowie ErwG 41–42.
 * Cross-Act-Brücken gegen die im Repository formalisierten Nachbarrechtsakte:
-  - **PSD2** (`EuLawLean.PSD2.GeltungUndZugang`, `02015L2366-20250117`: Art. 62 Abs. 3–5 Surcharging,
-    Art. 35 Abs. 2 Gruppen-Zahlungssysteme i. V. m. EuGH Rs. C-643/16 Rn. 64–68, Art. 114 UAbs. 2
-    Umleitung der PSD1-Verweise — Live-Brücke),
+  - **PSD2** (`EuLawLean.PSD2.GeltungUndZugang`, `EuLawLean.PSD2.SicherheitUndDurchsetzung`,
+    `02015L2366-20250117`: Art. 62 Abs. 3–5 Surcharging i. V. m. Art. 115 Abs. 2 Anwendungsbeginn
+    `20180113`, Art. 35 Abs. 2 Gruppen-Zahlungssysteme i. V. m. EuGH Rs. C-643/16 Tenor Nr. 1–2 und
+    Rn. 64–69, Art. 114 UAbs. 2 Umleitung der PSD1-Verweise — Live-Brücke),
   - **Geoblocking-VO** (`EuLawLean.Geoblocking.ZahlungUndPassivverkauf`, `32018R0302`: Art. 5 Abs. 1
     Zahlungsnichtdiskriminierung und Art. 5 Abs. 3 Surcharging — Live-Brücke),
   - **SEPA-VO** (`EuLawLean.SEPA.GeltungUndIbanDiskriminierung`, `02012R0260-20240408`: Art. 1 Abs. 2
@@ -42,15 +44,16 @@ Systematische Befunde:
   von Akzeptanzhinweisen (Art. 10 Abs. 4 IFReg), **ADR-RL 2013/11/EU** (Anhang I Nr. `(43)`), die
   nationale Ausdehnungsbefugnis nach ErwG 18 VKL sowie die Aufsicht nach Art. 13 IFReg.
 * **EuGH *American Express I* (`62016CJ0304`, C-304/16) vs. *American Express II* (`62016CJ0643`,
-  C-643/16, Rn. 64–68) vom 7. 2. 2018:** Ein Drei-Parteien-Kartenzahlverfahren mit nicht-emittierendem
-  Co-Branding-Partner gilt nach Art. 1 Abs. 5 IFReg als Vier-Parteien-System (und unterliegt damit
-  Kapitel II IFReg, Art. 7 IFReg und dem Surcharging-Verbot nach Art. 62 Abs. 4 PSD2). Im Rahmen
-  des Art. 35 Abs. 2 PSD2 entscheidet hingegen nicht der Emittentenstatus nach Art. 2 Nr. 2 IFReg,
-  sondern der **ZDL-Status nach Art. 4 Nr. 11 PSD2** (C-643/16 Rn. 64): Ist der Co-Branding-Partner
-  ein ZDL (z. B. eine nicht-emittierende Bank), entfällt die Gruppen-Ausnahme des Art. 35 Abs. 2
-  PSD2, auch wenn er keine Zahlungsdienste für das System erbringt; ist er kein ZDL (z. B. eine
-  Fluggesellschaft), bleibt die Ausnahme erhalten (ausdrückliche Verwerfung der Gleichlauf-These in
-  Rn. 66–68)!
+  C-643/16, Tenor Nr. 1–2 und Rn. 64–69) vom 7. 2. 2018:** Ein Drei-Parteien-Kartenzahlverfahren mit
+  nicht-emittierendem Co-Branding-Partner gilt nach Art. 1 Abs. 5 IFReg als Vier-Parteien-System
+  (und unterliegt damit Kapitel II IFReg, Art. 7 IFReg und ab `20180113` dem Surcharging-Verbot nach
+  Art. 62 Abs. 4 PSD2). Im Rahmen des **Art. 35 Abs. 2 PSD2** entscheidet hingegen eigenständig, ob
+  alle beteiligten Zahlungsdienstleister des Systems (einschließlich eines etwaigen konzerninternen
+  Lizenznehmers) **ausschließlich derselben Gruppe** angehören **und** ein gruppenfremder
+  Co-Branding-Partner oder Vertreter weder selbst **Zahlungsdienstleister nach Art. 4 Nr. 11 PSD2**
+  ist (C-643/16 Rn. 64) noch **Zahlungsdienste im System erbringt** (C-643/16 Tenor Nr. 1 und
+  Rn. 64–69; ausdrückliche Verwerfung der Gleichlauf-These zwischen Art. 1 Abs. 5 IFReg und Art. 35
+  Abs. 2 PSD2 in Rn. 66–68)!
 * **Gestuftes Inkrafttreten (Art. 18 Abs. 2) & verzögerte Behörden- und Sanktionsmeldung (Art. 13
   Abs. 4, Art. 14 Abs. 2):** Art. 5 (Umgehungsverbot) und Art. 11 (Lenkungsregeln) galten ab
   `20150608`, die Entgeltdeckel (Art. 3–4), Art. 6 und Art. 12 ab `20151209`, während die
@@ -278,85 +281,109 @@ def adrPflichtArt15Abs1 (l : LesartAdrArt15Abs1) : StreitparteienArt15 → Bool
     (`direkteKostenCent`) und nationaler Option nach Art. 62 Abs. 5 PSD2 live in eine
     **`EuLawLean.PSD2.SurchargingAnfrageArt62`** zur direkten Prüfung über
     `EuLawLean.PSD2.surchargingZulaessigArt62`!
-    * **Two-Leg EU + Kapitel II gilt (`.ja`):** → `.karteReguliertIfregKapII` (absolutes
-      unionsweites Surcharging-Verbot nach Art. 62 Abs. 4 PSD2!).
+    * **Zeitliche Grenze nach Art. 115 Abs. 2 PSD2 (`EuLawLean.PSD2.stichtagAnwendungPsd2Art115`,
+      `20180113`):** Vor dem `13. Januar 2018` war Art. 62 Abs. 3–5 PSD2 noch nicht anwendbar
+      (maßgeblich war Art. 52 Abs. 3 PSD1 mit abweichendem Mitgliedstaaten-Wahlrecht) → `none`.
+    * **Two-Leg EU + Kapitel II gilt (`.ja`, ab `20180113`):** → `.karteReguliertIfregKapII`
+      (absolutes unionsweites Surcharging-Verbot nach Art. 62 Abs. 4 PSD2!).
     * **Two-Leg EU + Kapitel II gilt NICHT (`.nein` — z. B. Firmenkarte oder echtes
-      Drei-Parteien-System):** → `.karteAusserhalbIfregKapII` (Art. 62 Abs. 4 greift nicht;
-      Direktkostendeckel nach Art. 62 Abs. 3 Satz 2 und MS-Option nach Art. 62 Abs. 5 greifen!).
-    * **One-Leg (Drittlands-Emittent oder Drittlands-Acquirer):** → `.nurEinZdlInUnionOneLeg` +
-      `.karteAusserhalbIfregKapII` (deklaratorischer Ausschluss von Art. 62 Abs. 4 nach Art. 2
-      Abs. 4 PSD2; Art. 62 Abs. 3 Satz 2 und Abs. 5 bleiben anwendbar!). -/
+      Drei-Parteien-System, ab `20180113`):** → `.karteAusserhalbIfregKapII` (Art. 62 Abs. 4 greift
+      nicht; Direktkostendeckel nach Art. 62 Abs. 3 Satz 2 und MS-Option nach Art. 62 Abs. 5
+      greifen!).
+    * **One-Leg (Drittlands-Emittent oder Drittlands-Acquirer, ab `20180113`):** →
+      `.nurEinZdlInUnionOneLeg` + `.karteAusserhalbIfregKapII` (deklaratorischer Ausschluss von
+      Art. 62 Abs. 4 nach Art. 2 Abs. 4 PSD2; Art. 62 Abs. 3 Satz 2 und Abs. 5 bleiben anwendbar!). -/
 def zuPsd2SurchargingAnfrage (l : LesartDreiParteienGleichstellung)
     (a : GeltungsAnfrageIFReg) (waehrung : EuLawLean.PSD2.WaehrungsKategorie)
     (entgeltCent direkteKostenCent : Eurocent)
     (msVerbotArt62Abs5 : Option Bool) : Option EuLawLean.PSD2.SurchargingAnfrageArt62 :=
-  let standort : EuLawLean.PSD2.ZdlStandortKonstellation :=
-    match a.emittentStaat.istEU, a.acquirerStaat.istEU with
-    | true, true => .beideZdlInUnion
-    | true, false | false, true => .nurEinZdlInUnionOneLeg
-    | false, false => .keinZdlInUnion
-  match kapitelIIAnwendbar l a with
-  | .ja =>
-    some
-      { standort := standort
-        waehrung := waehrung
-        instrument := .karteReguliertIfregKapII
-        entgeltCent := entgeltCent
-        direkteKostenCent := direkteKostenCent
-        msVerbotArt62Abs5 := msVerbotArt62Abs5 }
-  | .nein =>
-    some
-      { standort := standort
-        waehrung := waehrung
-        instrument := .karteAusserhalbIfregKapII
-        entgeltCent := entgeltCent
-        direkteKostenCent := direkteKostenCent
-        msVerbotArt62Abs5 := msVerbotArt62Abs5 }
-  | .offen => none
+  if a.stichtag < EuLawLean.PSD2.stichtagAnwendungPsd2Art115 then
+    none
+  else
+    let standort : EuLawLean.PSD2.ZdlStandortKonstellation :=
+      match a.emittentStaat.istEU, a.acquirerStaat.istEU with
+      | true, true => .beideZdlInUnion
+      | true, false | false, true => .nurEinZdlInUnionOneLeg
+      | false, false => .keinZdlInUnion
+    match kapitelIIAnwendbar l a with
+    | .ja =>
+      some
+        { standort := standort
+          waehrung := waehrung
+          instrument := .karteReguliertIfregKapII
+          entgeltCent := entgeltCent
+          direkteKostenCent := direkteKostenCent
+          msVerbotArt62Abs5 := msVerbotArt62Abs5 }
+    | .nein =>
+      some
+        { standort := standort
+          waehrung := waehrung
+          instrument := .karteAusserhalbIfregKapII
+          entgeltCent := entgeltCent
+          direkteKostenCent := direkteKostenCent
+          msVerbotArt62Abs5 := msVerbotArt62Abs5 }
+    | .offen => none
 
 /-- Bewertet über die Live-Cross-Act-Brücke zu **`EuLawLean.PSD2.surchargingZulaessigArt62`**, ob
     der Zahlungsempfänger für eine bestimmte IFReg-Kartentransaktion einen Aufschlag (Surcharge)
-    erheben darf. Bleibt die IFReg-Kapitel-II-Einstufung `.offen`, wird ehrlich `.offen` geliefert. -/
+    erheben darf.
+    * Vor dem Anwendungsbeginn der PSD2 am **13. Januar 2018** (`Art. 115 Abs. 2 PSD2`,
+      `EuLawLean.PSD2.stichtagAnwendungPsd2Art115`) leitet diese PSD2-Brücke aus Art. 62 Abs. 4 PSD2
+      kein Surcharging-Verbot ab, sondern liefert ehrlich `.offen` (vor `20180113` galt Art. 52
+      Abs. 3 PSD1).
+    * Bleibt die IFReg-Kapitel-II-Einstufung `.offen`, wird ebenfalls ehrlich `.offen` geliefert. -/
 def surchargingNachPsd2FuerIfregKarte (l : LesartDreiParteienGleichstellung)
     (a : GeltungsAnfrageIFReg) (waehrung : EuLawLean.PSD2.WaehrungsKategorie)
     (entgeltCent direkteKostenCent : Eurocent)
     (msVerbotArt62Abs5 : Option Bool) : Ergebnis :=
-  match zuPsd2SurchargingAnfrage l a waehrung entgeltCent direkteKostenCent msVerbotArt62Abs5 with
-  | some q => EuLawLean.PSD2.surchargingZulaessigArt62 q
-  | none => .offen
+  if a.stichtag < EuLawLean.PSD2.stichtagAnwendungPsd2Art115 then
+    .offen
+  else
+    match zuPsd2SurchargingAnfrage l a waehrung entgeltCent direkteKostenCent msVerbotArt62Abs5 with
+    | some q => EuLawLean.PSD2.surchargingZulaessigArt62 q
+    | none => .offen
 
 /-- **Art. 35 Abs. 2 PSD2 (`02015L2366-20250117`) i. V. m. EuGH *American Express II*
-    (Rs. C-643/16 vom 7. 2. 2018, `62016CJ0643`, Tenor 1–2, Rn. 64–68):**
-    Behält ein konzerninternes Drei-Parteien-Kartenzahlverfahren die Ausnahme von den
+    (Rs. C-643/16 vom 7. 2. 2018, `62016CJ0643`, Tenor Nr. 1–2 und Rn. 64–69):**
+    Behält ein Kartenzahlverfahren die Gruppen-Ausnahme des Art. 35 Abs. 2 PSD2 von den
     Systemzugangspflichten des Art. 35 Abs. 1 PSD2?
-    * **Reines Drei-Parteien-System einer Gruppe** → `.ja` (unmittelbar aus dem Wortlaut des
-      Art. 35 Abs. 2 PSD2: „ausschließlich aus Zahlungsdienstleistern einer Gruppe“).
-    * **Drei-Parteien-System mit Lizenznehmer** → `.nein` (folgt bereits unmittelbar aus dem
-      Wortlaut des Art. 35 Abs. 2 PSD2 „ausschließlich … einer Gruppe“, da der Lizenznehmer ein
-      gruppenzugehörigkeitsfremder Zahlungsdienstleister ist — nicht erst aus C-643/16).
-    * **Drei-Parteien-System mit Co-Branding-Partner:** Maßgeblich ist **nicht** der
-      Emittentenstatus nach Art. 2 Nr. 2 IFReg, sondern der eigenständige **ZDL-Status nach
-      Art. 4 Nr. 11 PSD2** (`partnerIstZdlNachPsd2 : Option Bool`):
-      - Ist der Co-Branding-Partner ein ZDL nach Art. 4 Nr. 11 PSD2 (z. B. eine nicht-emittierende
-        Bank, `some true`), entfällt die Ausnahme nach **C-643/16 Rn. 64** („auch dann, wenn dieser
-        Partner … nicht selbst Zahlungsdienste … erbringt“) → `.nein`!
-      - Ist der Co-Branding-Partner **kein** ZDL (z. B. eine Fluggesellschaft, `some false`),
-        behält das System die Gruppen-Ausnahme des Art. 35 Abs. 2 PSD2 → `.ja` (bewusster
-        Kontrast zu C-304/16 für Art. 1 Abs. 5 IFReg; der EuGH hat in **C-643/16 Rn. 66–68** die
-        These eines zwingenden Gleichlaufs zwischen Art. 1 Abs. 5 IFReg und Art. 35 Abs. 2 PSD2
-        ausdrücklich verworfen!).
-      - Bei ungeklärtem ZDL-Status (`none`) liefert das Modell ehrlich `.offen`.
-    * **Drei-Parteien-System mit Vertreter/Agent** für Zahlungsdienste → `.nein` (verliert die
-      Ausnahme nach C-643/16 Tenor 2). -/
+    * **Tatsachenparameter:**
+      1. `alleBeteiligtenZdlInSelberGruppe : Option Bool` — Gehören sämtliche im Verfahren
+         beteiligten Zahlungsdienstleister (einschließlich einer etwaigen lizenzierten Emissions-
+         oder Acquiring-Bank!) ausschließlich derselben Gruppe an (Art. 35 Abs. 2 PSD2)?
+      2. `partnerIstZdlNachPsd2 : Option Bool` — Ist der gruppenfremde Co-Branding-Partner oder
+         Vertreter/Agent selbst ein Zahlungsdienstleister i. S. d. Art. 4 Nr. 11 PSD2?
+      3. `partnerErbringtZahlungsdiensteImSystem : Option Bool` — Erbringt der Co-Branding-Partner
+         oder Vertreter/Agent im Rahmen des Verfahrens Zahlungsdienste (C-643/16 Tenor Nr. 1)?
+    * **Vier-Parteien-System:** `.nein` (offenes Mehr-Banken-System außerhalb der Gruppenausnahme).
+    * **Reines Drei-Parteien-System** und **Drei-Parteien-System mit Lizenznehmer:** Maßgeblich ist
+      unmittelbar Art. 35 Abs. 2 PSD2 (`alleBeteiligtenZdlInSelberGruppe`). Auch ein lizenziertes
+      Drei-Parteien-System behält die Ausnahme (`.ja`), wenn der Lizenznehmer eine rechtlich
+      eigenständige Bank **derselben Gruppe** ist und alle beteiligten ZDL dieser Gruppe angehören;
+      bei einem gruppenfremden Lizenznehmer (`some false`) entfällt sie (`.nein`), bei ungeklärter
+      Gruppenzugehörigkeit (`none`) liefert das Modell ehrlich `.offen`.
+    * **Drei-Parteien-System mit Co-Branding-Partner oder Vertreter/Agent** (C-643/16 Tenor Nr. 1
+      und Rn. 64–69): Die Ausnahme bleibt **nur** erhalten (`.ja`), wenn (i) alle beteiligten ZDL
+      des Systems derselben Gruppe angehören (`some true`), (ii) der gruppenfremde Partner oder
+      Vertreter **kein** ZDL nach Art. 4 Nr. 11 PSD2 ist (`some false`; andernfalls `.nein` nach
+      Rn. 64, selbst ohne eigene Zahlungsdiensteerbringung im System) **und** (iii) er im System
+      **keine Zahlungsdienste erbringt** (`some false`; andernfalls `.nein` nach Tenor Nr. 1). Ist
+      ein Ausschlussgrund erfüllt, dominiert `.nein`; fehlt bei offenem Ausschluss eine der
+      entscheidenden Tatsachen (`none`), ergibt die dreiwertige Verknüpfung ehrlich `.offen`. -/
 def behaeltPsd2Art35GruppenAusnahmeNachC643_16
     (verfahren : KartenzahlverfahrenTyp)
-    (partnerIstZdlNachPsd2 : Option Bool) : Ergebnis :=
+    (alleBeteiligtenZdlInSelberGruppe : Option Bool)
+    (partnerIstZdlNachPsd2 : Option Bool)
+    (partnerErbringtZahlungsdiensteImSystem : Option Bool) : Ergebnis :=
+  let gruppeOk := vonOption alleBeteiligtenZdlInSelberGruppe
   match verfahren with
   | .vierParteien => .nein
-  | .dreiParteienRein => .ja
-  | .dreiParteienMitLizenznehmer => .nein
-  | .dreiParteienMitCoBrandingPartner _ => ergebnisNicht (vonOption partnerIstZdlNachPsd2)
-  | .dreiParteienMitVertreter _ => .nein
+  | .dreiParteienRein => gruppeOk
+  | .dreiParteienMitLizenznehmer => gruppeOk
+  | .dreiParteienMitCoBrandingPartner _ | .dreiParteienMitVertreter _ =>
+    let partnerKeinZdl := ergebnisNicht (vonOption partnerIstZdlNachPsd2)
+    let partnerKeineZdImSystem := ergebnisNicht (vonOption partnerErbringtZahlungsdiensteImSystem)
+    ergebnisUnd gruppeOk (ergebnisUnd partnerKeinZdl partnerKeineZdImSystem)
 
 /-! ## Live-Cross-Act-Brücke 2: IFReg × Geoblocking-VO (`EuLawLean.Geoblocking`, Art. 5 Abs. 1 & 3) -/
 
@@ -482,10 +509,11 @@ theorem art15_abs1_vs_erwg41_adr_asymmetrie :
     adrPflichtArt15Abs1 .erwg41AlleZahlungsdienstnutzer .zahlerVerbraucherGegenZahlungsempfaenger = false := by
   decide
 
-/-- **Live-Cross-Act-Brücke 1 (IFReg Art. 1–4 × PSD2 Art. 62 Abs. 3–5 & Art. 2 Abs. 4):**
+/-- **Live-Cross-Act-Brücke 1 (IFReg Art. 1–4 × PSD2 Art. 62 Abs. 3–5, Art. 2 Abs. 4 & Art. 115
+    Abs. 2):**
     Beweist direkt gegen `EuLawLean.PSD2.surchargingZulaessigArt62` die gesamte
     Surcharging-Asymmetrie bei `entgelt = 100 Cent`, `direkteKosten = 100 Cent` (ohne nationales
-    Art.-62(5)-Verbot):
+    Art.-62(5)-Verbot, Stichtag `20260501 ≥ 20180113`):
     1. **EU-Verbraucher-Vierparteienkarte:** Kapitel II gilt → PSD2 Art. 62 Abs. 4 verbietet
        Surcharging strikt (`.nein`)!
     2. **EU-Firmenkarte (Art. 2 Nr. 6):** Kapitel II ausgenommen → Surcharging bis direkte Kosten
@@ -496,17 +524,12 @@ theorem art15_abs1_vs_erwg41_adr_asymmetrie :
        `100` Cent nach PSD2 zulässig (`.ja`), `101` Cent nach Art. 62 Abs. 3 Satz 2 verboten
        (`.nein`)!
     5. **Erweitertes Drei-Parteien-System mit nicht-emittierendem Co-Branding-Partner (EuGH
-       C-304/16 vs. C-643/16 Rn. 64–68):** Ab `20181210` unterliegt es unabhängig vom ZDL-Status
-       des Partners **Kapitel II IFReg (`.ja`)**, **Art. 7 IFReg (`true`)** und dem
+       C-304/16 vs. C-643/16 Tenor Nr. 1–2 und Rn. 64–69):** Ab `20181210` unterliegt es unabhängig
+       vom ZDL-Status des Partners **Kapitel II IFReg (`.ja`)**, **Art. 7 IFReg (`true`)** und dem
        **Surcharging-Verbot des Art. 62 Abs. 4 PSD2 (`.nein`)**. Für die Gruppen-Ausnahme des
-       **Art. 35 Abs. 2 PSD2** kommt es nach C-643/16 Rn. 64–68 (Verwerfung der Gleichlauf-These)
-       dagegen eigenständig auf den ZDL-Status nach Art. 4 Nr. 11 PSD2 an:
-       - Nicht-ZDL-Co-Branding-Partner (z. B. Fluggesellschaft, `some false`) → behält Ausnahme
-         (`.ja`)!
-       - Nicht-emittierende Bank als ZDL-Co-Branding-Partner (`some true`) → **verliert** Ausnahme
-         (`.nein`), auch wenn sie kein Emittent nach Art. 2 Nr. 2 IFReg ist!
-       - Ungeklärter ZDL-Status (`none`) → ehrlich `.offen`.
-       - Lizenznehmer (Wortlaut Art. 35 Abs. 2 PSD2) und Vertreter (C-643/16 Tenor 2) → `.nein`. -/
+       **Art. 35 Abs. 2 PSD2** kommt es nach C-643/16 Tenor Nr. 1 und Rn. 64–69 (Verwerfung der
+       Gleichlauf-These) dagegen eigenständig auf die Gruppenzugehörigkeit aller beteiligten ZDL,
+       den ZDL-Status nach Art. 4 Nr. 11 PSD2 **und** die Zahlungsdiensteerbringung im System an! -/
 theorem cross_act_ifreg_psd2_surcharging_und_amex_asymmetrie :
     let basis : Staat → KartenzahlverfahrenTyp → TransaktionsKategorie → GeltungsAnfrageIFReg :=
       fun emStaat verf tx =>
@@ -535,20 +558,104 @@ theorem cross_act_ifreg_psd2_surcharging_und_amex_asymmetrie :
     -- 4. Drittlands-One-Leg-Karte: außerhalb IFReg, Surcharging-Kante 100 vs. 101 Cent:
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 100 100 (some false) = .ja ∧
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich drittland1Leg .euro 101 100 (some false) = .nein ∧
-    -- 5. AmEx-Asymmetrie (EuGH C-304/16 vs. C-643/16 Rn. 64–68): IFReg Kap. II + Art. 7 + PSD2
-    --    Art. 62(4) greifen; PSD2 Art. 35(2) hängt eigenständig vom ZDL-Status nach Art. 4 Nr. 11 PSD2 ab!
+    -- 5. AmEx-Asymmetrie (EuGH C-304/16 vs. C-643/16 Tenor Nr. 1 & Rn. 64–69):
     kapitelIIAnwendbar .eughC304_16Verbindlich amexCoBrand = .ja ∧
     art7TrennungAnwendbar .eughC304_16Verbindlich 20260501 (.dreiParteienMitCoBrandingPartner false) = true ∧
     surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich amexCoBrand .euro 100 100 (some false) = .nein ∧
-    -- Nicht-ZDL-Co-Branding-Partner (z. B. Fluggesellschaft) behält Art.-35(2)-Ausnahme:
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) (some false) = .ja ∧
-    -- Nicht-emittierende Bank (ZDL nach Art. 4 Nr. 11 PSD2!) verliert Art.-35(2)-Ausnahme (Rn. 64):
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) (some true) = .nein ∧
-    -- Ungeklärter ZDL-Status → ehrlich .offen:
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitCoBrandingPartner false) none = .offen ∧
-    -- Lizenznehmer (Wortlaut Art. 35 Abs. 2) und Vertreter (C-643/16 Tenor 2) verlieren Ausnahme:
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienMitLizenznehmer (some false) = .nein ∧
-    behaeltPsd2Art35GruppenAusnahmeNachC643_16 (.dreiParteienMitVertreter false) (some false) = .nein := by
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some false) (some false) = .ja ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some true) (some false) = .nein := by
+  decide
+
+/-- **Zeitliche Stichtagskante nach Art. 115 Abs. 2 PSD2 (`20180113`) für die Surcharging-Brücke:**
+    Für eine unter Kapitel II IFReg fallende Verbraucher-Debitkarte (gedeckelt bereits seit
+    `20151209`) liefert `surchargingNachPsd2FuerIfregKarte` vor dem PSD2-Anwendungsbeginn
+    (`20160609` und `20180112`) ehrlich `.offen` (vor `20180113` galt Art. 52 Abs. 3 PSD1, nicht
+    Art. 62 Abs. 4 PSD2!), und erst ab dem `13. Januar 2018` (`20180113`) das unionsweite
+    Surcharging-Verbot (`.nein`). -/
+theorem cross_act_psd2_art115_stichtagskante_surcharging :
+    let karteAm : DatumZahl → TransaktionsKategorie → GeltungsAnfrageIFReg := fun d tx =>
+      { emittentStaat := .mitgliedstaat .DE
+        acquirerStaat := .mitgliedstaat .DE
+        verkaufsstelleStaat := .mitgliedstaat .DE
+        istKartengebundenerVorgangKeinSepa := true
+        begrenztesInstrument := .keines
+        verfahren := .vierParteien
+        transaktion := tx
+        stichtag := d }
+    let debit20160609 := karteAm 20160609 .verbraucherDebitkarte
+    let debit20180112 := karteAm 20180112 .verbraucherDebitkarte
+    let debit20180113 := karteAm 20180113 .verbraucherDebitkarte
+    let firmen20180112 := karteAm 20180112 (.firmenkarteKandidat ⟨true, some true, some true⟩)
+    let firmen20180113 := karteAm 20180113 (.firmenkarteKandidat ⟨true, some true, some true⟩)
+    -- Kapitel II IFReg gilt bereits seit 20151209, aber PSD2 Art. 62 Abs. 4 erst ab 20180113:
+    kapitelIIAnwendbar .eughC304_16Verbindlich debit20160609 = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich debit20160609 .euro 100 100 (some false) = .offen ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich debit20180112 = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich debit20180112 .euro 100 100 (some false) = .offen ∧
+    kapitelIIAnwendbar .eughC304_16Verbindlich debit20180113 = .ja ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich debit20180113 .euro 100 100 (some false) = .nein ∧
+    -- Auch bei ungedeckelter Firmenkarte greift PSD2 Art. 62 erst ab 20180113:
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich firmen20180112 .euro 100 100 (some false) = .offen ∧
+    surchargingNachPsd2FuerIfregKarte .eughC304_16Verbindlich firmen20180113 .euro 100 100 (some false) = .ja := by
+  decide
+
+/-- **Vollständige Fallgruppen der PSD2-Gruppenausnahme (Art. 35 Abs. 2 PSD2 i. V. m. EuGH
+    *American Express II*, Rs. C-643/16 Tenor Nr. 1–2 und Rn. 64–69):**
+    1. **Vier-Parteien-System:** stets `.nein`.
+    2. **Reines Drei-Parteien-System & Drei-Parteien-System mit Lizenznehmer:**
+       - konzerninterner Lizenznehmer (`alleBeteiligtenZdlInSelberGruppe = some true`) → `.ja`!
+       - gruppenfremder Lizenznehmer (`some false`) → `.nein`!
+       - ungeklärte Gruppenzugehörigkeit (`none`) → `.offen`!
+    3. **Co-Branding-Partner (C-643/16 Tenor Nr. 1 & Rn. 64–69):**
+       - konzerninternes System + Nicht-ZDL + keine Zahlungsdienste im System → `.ja`!
+       - Nicht-ZDL, erbringt aber Zahlungsdienste im System → `.nein` (Tenor Nr. 1)!
+       - ZDL nach Art. 4 Nr. 11 PSD2, auch ohne Zahlungsdienste im System → `.nein` (Rn. 64)!
+       - gruppenfremde ZDL im System → `.nein`!
+       - fehlende Tatsache ohne Ausschlussgrund → `.offen`; Ausschlussgrund dominiert `none` → `.nein`!
+    4. **Vertreter/Agent (C-643/16 Tenor Nr. 1):**
+       - Vertreter erbringt Zahlungsdienste im System oder ist selbst ZDL → `.nein`!
+       - Nicht-ZDL-Vertreter ohne Zahlungsdiensteerbringung im konzerninternen System → `.ja`!
+       - ungeklärte Zahlungsdiensteerbringung des Vertreters → `.offen`! -/
+theorem cross_act_psd2_art35_c643_16_vollstaendige_fallgruppen :
+    -- 1. Vier-Parteien-System:
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .vierParteien (some true) (some false) (some false) = .nein ∧
+    -- 2. Reines Drei-Parteien-System & Lizenznehmer (konzernintern vs. extern vs. offen):
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienRein (some true) none none = .ja ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienRein (some false) none none = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienRein none none none = .offen ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienMitLizenznehmer (some true) none none = .ja ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienMitLizenznehmer (some false) none none = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16 .dreiParteienMitLizenznehmer none none none = .offen ∧
+    -- 3. Co-Branding-Partner (alle drei Fakten nach Art. 35(2) PSD2 & C-643/16 Tenor Nr. 1, Rn. 64):
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some false) (some false) = .ja ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some false) (some true) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some true) (some false) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some false) (some false) (some false) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) (some false) none = .offen ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) (some true) none (some false) = .offen ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) none (some false) (some false) = .offen ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) none (some true) none = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitCoBrandingPartner false) none none (some true) = .nein ∧
+    -- 4. Vertreter/Agent (C-643/16 Tenor Nr. 1):
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitVertreter false) (some true) (some false) (some true) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitVertreter false) (some true) (some true) (some false) = .nein ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitVertreter false) (some true) (some false) (some false) = .ja ∧
+    behaeltPsd2Art35GruppenAusnahmeNachC643_16
+      (.dreiParteienMitVertreter false) (some true) (some false) none = .offen := by
   decide
 
 /-- **Live-Cross-Act-Brücke 2 (IFReg Art. 10 × Geoblocking-VO Art. 5 Abs. 1):**
