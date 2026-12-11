@@ -11,6 +11,10 @@ Rechtsakt: Richtlinie (EU) 2016/943 des Europäischen Parlaments und des Rates v
 CELLAR- und Fassungsprüfung:
 * Einzige deutsche Fassung ist die Amtsblatt-Erstfassung `32016L0943`; `02016L0943-20160615` und
   die Berichtigung `32016L0943R(01)` betreffen ausschließlich Slowakisch (`['SLK']`).
+* **Prüftermin:** Kommissionsvorschlag COM(2026) 1186 vom 9. 12. 2026 (CELEX `52026PC1186`,
+  Verfahren `2026/0388(COD)`): ergänzt Art. 2 um Nr. 5–7, benennt Kapitel IV um und fügt ein
+  neues Kapitel V (Art. 16a–16f) für behördliche Verfahren bei Auslandsinvestitionen (mit eigenem
+  Zwangsgeld in Art. 16e) ein; Art. 1, 3–5, 9 und 13–16 bleiben unberührt.
 
 Sprach- und Systematikprüfung (DE vs. EN/FR auf CELLAR):
 * **Art. 8 Abs. 2 (Verjährungshöchstfrist):** Einheitlich in DE („höchstens sechs Jahre“), EN
@@ -37,10 +41,12 @@ Sprach- und Systematikprüfung (DE vs. EN/FR auf CELLAR):
   nicht rechtswidrig (sodass Art. 12 nicht eingreift); wer dagegen erst später (z. B. durch
   Mitteilung des Inhabers nach ErwG 29) Kenntnis erlangt, weiß bei *künftiger* Weiternutzung
   positiv Bescheid. Dieses Spannungsverhältnis wird als genuine `LesartArt13Abs3aZeitpunkt`
-  modelliert.
-* **Art. 16 Satz 2 (Zwangsgelder):** Wiederholt zu zahlende Zwangsgelder sind zwingend für die
+  modelliert. (Sprachfassungsbefund zu ErwG 6: Die Formulierung „bei der erstmaligen Nutzung“
+  steht nur in der deutschen Fassung; EN sagt „at the time of use“ und FR „lors de son
+  utilisation“, weshalb die teleologische Lesart primär auf ErwG 29 gestützt wird.)
+* **Art. 16 UAbs. 2 (Zwangsgelder):** Wiederholt zu zahlende Zwangsgelder sind zwingend für die
   Nichtbefolgung von Maßnahmen nach Art. 10 und Art. 12 vorzusehen, nicht dagegen ausdrücklich
-  für Art. 9 (der nur in Satz 1 für allgemeine Sanktionen genannt ist).
+  für Art. 9 (der nur in UAbs. 1 für allgemeine Sanktionen genannt ist).
 
 Modelliert:
 * **Art. 6–7:** Allgemeine Verfahrensanforderungen (fair, gerecht, nicht unnötig kompliziert oder
@@ -68,9 +74,11 @@ Lesarten:
 * `LesartArt13Abs3aZeitpunkt` zu Art. 13 Abs. 3 Buchst. a i. V. m. Art. 4 Abs. 4 und ErwG 29:
   - `.wortlautNutzungOderOffenlegung`: Strenger Wortlaut (Gutgläubigkeit gerade im Zeitpunkt der
     zu untersagenden Nutzung oder Offenlegung).
-  - `.teleologischErwG29UrspruenglicherErwerb`: Teleologische Lesart im Licht von ErwG 6 und
-    ErwG 29 (Gutgläubigkeit beim ursprünglichen Erwerb bzw. bei erstmaliger Nutzung vor späterer
-    Kenntniserlangung, sodass die Abfindung für die künftige Weiternutzung eröffnet bleibt).
+  - `.teleologischErwG29UrspruenglicherErwerb`: Teleologische Lesart primär im Licht von ErwG 29
+    (Gutgläubigkeit beim ursprünglichen Erwerb vor späterer Kenntniserlangung, sodass die Abfindung
+    für die künftige Weiternutzung eröffnet bleibt; der in ErwG 6 enthaltene Zusatz „bei der
+    erstmaligen Nutzung“ findet sich nur im Deutschen, während EN „at the time of use“ und FR
+    „lors de son utilisation“ lauten).
 
 Nicht modelliert:
 * Nationales Zivilprozessrecht, konkrete Beweislastverteilung im Detail, Ausgestaltung getrennter
@@ -79,6 +87,14 @@ Nicht modelliert:
 * Konkrete Berechnung des tatsächlichen Schadens oder immateriellen Schadens sowie richterliche
   Abwägungsentscheidungen nach Art. 11 Abs. 2, Art. 13 Abs. 1 und Art. 15 Abs. 3: diese werden
   als `Option Bool` übergeben und liefern bei `none` ehrlich `Ergebnis.offen`.
+* **ErwG 29 Satz 4:** Ausschluss der Gestattung einer rechtswidrigen Weiternutzung gegen
+  Abfindung, wenn diese einen Verstoß gegen andere Rechtsvorschriften darstellt oder zu einer
+  Gefahr für die Verbraucher wird.
+* **Reichweite der Lizenzgebühren-Obergrenze in Art. 13 Abs. 3 UAbs. 2:** Nach dem Normtext gilt
+  die Obergrenze ausdrücklich nur, wenn die Abfindung anstelle von Maßnahmen nach Art. 12 Abs. 1
+  Buchst. a und b angeordnet wird (nicht bei Ersetzung von Abhilfemaßnahmen nach Art. 12 Abs. 1
+  Buchst. c und d; das Modell bildet dies über `ersetztMassnahmeArt12Abs1ab` normtextgetreu ab,
+  während das Verhältnis zum allgemeineren Wortlaut von ErwG 29 Satz 3 außerhalb des Modells bleibt).
 -/
 
 namespace EuLawLean.Geschaeftsgeheimnisse
@@ -387,13 +403,17 @@ deriving DecidableEq, Repr
       `.offen` (Richtlinienverstoß des Mitgliedstaats; richtlinienkonforme Auslegung oder
       Staatshaftung liegen außerhalb des Modells).
     * Bei `nationaleFristJahre ≤ 6` und geklärtem Fristbeginn ohne Unterbrechung/Aussetzung ist
-      der Anspruch verjährt (`.ja`), sobald `verstricheneJahre ≥ nationaleFristJahre`. -/
+      der Anspruch verjährt (`.ja`), sobald `verstricheneJahre ≥ nationaleFristJahre`.
+    * Wurde die Frist nach nationalem Recht unterbrochen oder ausgesetzt (`some true`), liefert das
+      Modell ehrlich `.offen`, weil Ausgestaltung, Dauer und Neubeginn nach Art. 8 Abs. 1 UAbs. 2
+      dem nationalen Recht unterliegen und Hemmung/Unterbrechung keine Unverjährbarkeit nach Ablauf
+      der Nettofrist garantiert. -/
 def anspruchVerjaehrtArt8 (f : VerjaehrungsFallArt8) : Ergebnis :=
   if !nationaleVerjaehrungsfristZulaessigArt8Abs2 f.nationaleFristJahre then .offen
   else
     match f.fristbeginnNachNationalemRechtEingetreten, f.unterbrochenOderAusgesetzt with
     | some false, _ => .nein
-    | _, some true => .nein
+    | _, some true => .offen
     | some true, some false =>
       if f.verstricheneJahre ≥ f.nationaleFristJahre then .ja else .nein
     | _, _ => .offen
@@ -413,6 +433,22 @@ def vertraulichkeitBestehtFortArt9Abs1 (rechtskraeftigKeinGeheimnis : Bool)
   if rechtskraeftigKeinGeheimnis then .nein
   else optionNichtZuErgebnis allgemeinBekanntOderLeichtZugaenglichGeworden
 
+/-- Zugang der Rechtsanwälte oder sonstigen Vertreter im Vertraulichkeitsclub nach Art. 9 Abs. 2
+    UAbs. 3 i. V. m. ErwG 25 (keine Pflicht zur anwaltlichen Vertretung, wenn nach nationalem
+    Recht nicht erforderlich). -/
+inductive VertreterZugangArt9 where
+  /-- Soweit Parteien durch Rechtsanwälte oder sonstige Vertreter vertreten sind, haben diese
+      Zugang zum Vertraulichkeitsclub. -/
+  | vertreterBestelltMitZugang
+  /-- Mindestens eine Partei hat einen Rechtsanwalt oder sonstigen Vertreter bestellt, der vom
+      Zugang ausgeschlossen wird (verstößt gegen Art. 9 Abs. 2 UAbs. 3 → `.nein`). -/
+  | vertreterBestelltAberAusgeschlossen
+  /-- Mindestens eine Partei tritt ohne Rechtsanwalt oder sonstigen Vertreter auf und alle etwa
+      bestellten Vertreter haben Zugang (nach ErwG 25 Satz 5 zulässig, sofern das nationale Recht
+      keinen Anwaltszwang vorsieht → zulässig). -/
+  | keinVertreterBestellt
+deriving DecidableEq, Repr
+
 /-- Ausgestaltung eines gerichtlichen Vertraulichkeitsclubs nach Art. 9 Abs. 2 und Abs. 3. -/
 structure VertraulichkeitsClubLageArt9 where
   /-- Ordnungsgemäß begründeter Antrag einer Partei oder zulässiges Handeln von Amts wegen. -/
@@ -421,8 +457,9 @@ structure VertraulichkeitsClubLageArt9 where
   natuerlichePersonenKlaeger : Nat
   /-- Anzahl natürlicher Personen auf Beklagtenseite mit Zugang (muss `≥ 1` sein). -/
   natuerlichePersonenBeklagter : Nat
-  /-- Haben die jeweiligen Rechtsanwälte oder sonstigen Vertreter beider Parteien Zugang? -/
-  rechtsanwaelteOderVertreterZugang : Bool
+  /-- Zugangsstatus bestellter Rechtsanwälte/Vertreter vs. unvertretener Partei (Art. 9 Abs. 2
+      UAbs. 3 i. V. m. ErwG 25). -/
+  vertreterZugang : VertreterZugangArt9
   /-- Art. 9 Abs. 2 UAbs. 3 Halbs. 1: Ist der Personenkreis nicht größer als zur Wahrung des
       Rechts auf wirksamen Rechtsbehelf und faires Verfahren erforderlich? -/
   nichtGroesserAlsErforderlich : Option Bool
@@ -431,14 +468,15 @@ structure VertraulichkeitsClubLageArt9 where
   verhaeltnismaessigArt9Abs3 : Option Bool
 deriving DecidableEq, Repr
 
-/-- Art. 9 Abs. 2 UAbs. 3 und Abs. 3: Genügt der eingerichtete Vertraulichkeitsclub den
-    unionsrechtlichen Mindestanforderungen (insbesondere mindestens eine natürliche Person jeder
-    Partei plus jeweilige Rechtsanwälte/Vertreter)? -/
+/-- Art. 9 Abs. 2 UAbs. 3 und Abs. 3 i. V. m. ErwG 25: Genügt der eingerichtete
+    Vertraulichkeitsclub den unionsrechtlichen Mindestanforderungen (mindestens eine natürliche
+    Person jeder Partei sowie Zugang bestellter Rechtsanwälte/Vertreter; eine unvertretene Partei
+    ohne Vertreter bleibt nach ErwG 25 zulässig)? -/
 def vertraulichkeitsClubKonformArt9 (v : VertraulichkeitsClubLageArt9) : Ergebnis :=
   if !v.begruendeterAntragOderAmtswegen ||
      v.natuerlichePersonenKlaeger < minNatuerlichePersonenJeParteiArt9 ||
      v.natuerlichePersonenBeklagter < minNatuerlichePersonenJeParteiArt9 ||
-     !v.rechtsanwaelteOderVertreterZugang then
+     v.vertreterZugang == .vertreterBestelltAberAusgeschlossen then
     .nein
   else
     undErgebnis (optionZuErgebnis v.nichtGroesserAlsErforderlich)
@@ -521,12 +559,13 @@ structure AufhebungVorlaeufigArt11Abs3Lage where
 deriving DecidableEq, Repr
 
 /-- Art. 11 Abs. 3 Buchst. a: Wurde die Hauptsachefrist versäumt?
-    Versäumt, wenn die verstrichenen Kalendertage die effektive Frist überschreiten
-    (`verstricheneKalendertage > effektiveHauptsacheFristKalendertage frist`) und keine
-    rechtzeitige Einleitung erfolgte. -/
+    Art. 11 Abs. 3 Buchst. a verlangt eine Einleitung *innerhalb* der maßgeblichen Frist.
+    Überschreiten die bis zur Einleitung (bzw. bis zur Prüfung ohne Einleitung) verstrichenen
+    Kalendertage die effektive Frist
+    (`verstricheneKalendertage > effektiveHauptsacheFristKalendertage frist`), ist die Frist
+    unabhängig von einer etwaigen verspäteten Einleitung (`hauptsacheEingeleitet`) versäumt. -/
 def hauptsacheFristVersaeumtArt11Abs3a (l : AufhebungVorlaeufigArt11Abs3Lage) : Bool :=
-  !l.hauptsacheEingeleitet &&
-    decide (l.verstricheneKalendertage > effektiveHauptsacheFristKalendertage l.frist)
+  decide (l.verstricheneKalendertage > effektiveHauptsacheFristKalendertage l.frist)
 
 /-- Art. 11 Abs. 3: Müssen die vorläufigen Maßnahmen nach Art. 10 auf Antrag des Antragsgegners
     aufgehoben oder außer Kraft gesetzt werden? -/
@@ -573,9 +612,12 @@ inductive LesartArt13Abs3aZeitpunkt where
       künftige Nutzungen aber bösgläubig — sodass Buchst. a bei strenger Wortlautlesart für den
       Regelfall des ErwG 29 leerläuft. -/
   | wortlautNutzungOderOffenlegung
-  /-- Teleologische Lesart nach ErwG 6 und ErwG 29: Maßgeblich ist die Gutgläubigkeit beim
-      *ursprünglichen Erwerb* (bzw. bei der erstmaligen Nutzung vor späterer Kenntniserlangung),
-      sodass die Abfindungsalternative bei drohender unverhältnismäßiger Härte anwendbar bleibt. -/
+  /-- Teleologische Lesart primär nach ErwG 29: Maßgeblich ist die Gutgläubigkeit beim
+      *ursprünglichen Erwerb* vor späterer Kenntniserlangung, sodass die Abfindungsalternative bei
+      drohender unverhältnismäßiger Härte anwendbar bleibt. (Hinweis zur Sprachfassung von ErwG 6:
+      Nur die deutsche Fassung spricht dort von „bei der erstmaligen Nutzung“, während EN „at the
+      time of use“ und FR „lors de son utilisation“ lauten; tragende Stütze der teleologischen
+      Lesart ist daher primär ErwG 29.) -/
   | teleologischErwG29UrspruenglicherErwerb
 deriving DecidableEq, Repr
 
@@ -664,18 +706,32 @@ def arbeitnehmerHaftungsbegrenzungZulaessigArt14 (istArbeitnehmer : Bool)
   else optionNichtZuErgebnis vorsaetzlich
 
 /-- Art. 14 Abs. 1 und 2: Ist der Schadensersatzanspruch dem Grunde und der Bemessungsgrenze nach
-    zulässig? Bei Pauschalbetrag nach Abs. 2 UAbs. 2 ist `pauschalbetrag ≥ hypothetischeLizenzgebuehr`
-    Mindestuntergrenze (darunter `.nein`). -/
+    zulässig?
+    * Bei Pauschalbetrag nach Abs. 2 UAbs. 2 ist `pauschalbetrag ≥ hypothetischeLizenzgebuehr`
+      Mindestuntergrenze (darunter `.nein`).
+    * Besteht eine nationale Arbeitnehmer-Haftungsbegrenzung (`nationaleArbeitnehmerHaftungsbegrenzung`)
+      und greift diese nach Art. 14 Abs. 1 UAbs. 2 (`arbeitnehmerHaftungsbegrenzungZulaessigArt14`
+      ergibt `.ja` bei nicht vorsätzlichem Handeln oder `.offen` bei ungeklärtem Vorsatz), wird die
+      Bemessung ehrlich `.offen` (da die konkrete Haftungshöchstgrenze dem nationalen Recht
+      überlassen ist). -/
 def schadensersatzZulaessigArt14 (s : SchadensersatzLageArt14) : Ergebnis :=
   if !s.antragGeschaedigter then .nein
   else
     let verschulden : Ergebnis :=
       if s.wusste then .ja else optionZuErgebnis s.haetteWissenMuessen
     let bemessung : Ergebnis :=
-      match s.methode with
-      | .tatsaechlicherSchaden ok => optionZuErgebnis ok
-      | .pauschalbetragLizenzanalogie geeignet betrag lizenz =>
-        if betrag < lizenz then .nein else optionZuErgebnis geeignet
+      let arbeitnehmerBegrenzungGreift : Ergebnis :=
+        if s.nationaleArbeitnehmerHaftungsbegrenzung then
+          arbeitnehmerHaftungsbegrenzungZulaessigArt14
+            s.istArbeitnehmerGegenueberArbeitgeber s.handelteVorsaetzlich
+        else .nein
+      match arbeitnehmerBegrenzungGreift with
+      | .ja | .offen => .offen
+      | .nein =>
+        match s.methode with
+        | .tatsaechlicherSchaden ok => optionZuErgebnis ok
+        | .pauschalbetragLizenzanalogie geeignet betrag lizenz =>
+          if betrag < lizenz then .nein else optionZuErgebnis geeignet
     undErgebnis s.rechtswidrigeHandlungFestgestellt (undErgebnis verschulden bemessung)
 
 /-- Art. 15 Abs. 1–3: Darf das Gericht die Veröffentlichung der Entscheidung anordnen?
@@ -701,9 +757,9 @@ inductive AnordnungFuerSanktionArt16 where
   | endgueltigeMassnahmeArt12
 deriving DecidableEq, Repr
 
-/-- Art. 16 Satz 1 und Satz 2: Sind allgemeine Sanktionen (Satz 1) bzw. verpflichtend vorzusehende
-    wiederholt zu zahlende Zwangsgelder (Satz 2) unionsrechtlich vorgeschrieben?
-    Auffällig: Satz 2 nennt für zwingend vorzusehende wiederholte Zwangsgelder nur Art. 10 und
+/-- Art. 16 UAbs. 1 und UAbs. 2: Sind allgemeine Sanktionen (UAbs. 1) bzw. verpflichtend
+    vorzusehende wiederholt zu zahlende Zwangsgelder (UAbs. 2) unionsrechtlich vorgeschrieben?
+    Auffällig: UAbs. 2 nennt für zwingend vorzusehende wiederholte Zwangsgelder nur Art. 10 und
     Art. 12, nicht jedoch Art. 9! -/
 def sanktionAllgemeinVorgeschriebenArt16 (_ : AnordnungFuerSanktionArt16) : Bool := true
 
@@ -733,8 +789,10 @@ theorem art8_verjaehrung_beidseitige_grenze :
     -- Nationale 6-Jahres-Frist: exakt bei 5 vs. 6 Jahren
     anspruchVerjaehrtArt8 ⟨6, 5, some true, some false⟩ = .nein ∧
     anspruchVerjaehrtArt8 ⟨6, 6, some true, some false⟩ = .ja ∧
-    -- Aussetzung/Unterbrechung nach nationalem Recht hemmt Verjährung bzw. bleibt offen
-    anspruchVerjaehrtArt8 ⟨6, 6, some true, some true⟩ = .nein ∧
+    -- Aussetzung/Unterbrechung nach nationalem Recht (Art. 8 Abs. 1 UAbs. 2): garantiert keine
+    -- Unverjährbarkeit nach Ablauf der Nettofrist → ehrlich `.offen`
+    anspruchVerjaehrtArt8 ⟨6, 6, some true, some true⟩ = .offen ∧
+    anspruchVerjaehrtArt8 ⟨3, 10, some true, some true⟩ = .offen ∧
     anspruchVerjaehrtArt8 ⟨6, 6, some true, none⟩ = .offen ∧
     -- Unionsrechtswidrige 7-Jahres-Frist → ehrlich `.offen`
     anspruchVerjaehrtArt8 ⟨7, 7, some true, some false⟩ = .offen := by
@@ -748,19 +806,29 @@ theorem art8_2_obergrenze_allgemein (j : Nat) (h : j > 6) :
   simp
   omega
 
-/-- Art. 9 Abs. 2 UAbs. 3: Beidseitige Mindestpersonengrenze (`0` vs. `1` natürliche Person je
-    Partei) — ein reines „Attorneys-Eyes-Only“-Regime (0 natürliche Personen) ist unzulässig. -/
+/-- Art. 9 Abs. 2 UAbs. 3 i. V. m. ErwG 25: Beidseitige Mindestpersonengrenze (`0` vs. `1`
+    natürliche Person je Partei) — ein reines „Attorneys-Eyes-Only“-Regime (0 natürliche Personen)
+    und der Ausschluss bestellter Vertreter sind unzulässig (`.nein`), während eine unvertretene
+    Partei ohne Vertreter nach ErwG 25 zulässig bleibt (`.ja`). -/
 theorem art9_vertraulichkeitsclub_grenze :
     -- 0 natürliche Personen auf Beklagtenseite → unzulässig (`.nein`)
-    vertraulichkeitsClubKonformArt9 ⟨true, 1, 0, true, some true, some true⟩ = .nein ∧
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 1, 0, .vertreterBestelltMitZugang, some true, some true⟩ = .nein ∧
     -- 0 natürliche Personen auf Klägerseite → unzulässig (`.nein`)
-    vertraulichkeitsClubKonformArt9 ⟨true, 0, 1, true, some true, some true⟩ = .nein ∧
-    -- Rechtsanwälte ausgeschlossen → unzulässig (`.nein`)
-    vertraulichkeitsClubKonformArt9 ⟨true, 1, 1, false, some true, some true⟩ = .nein ∧
-    -- Genau 1 natürliche Person je Partei + Rechtsanwälte → zulässig (`.ja`)
-    vertraulichkeitsClubKonformArt9 ⟨true, 1, 1, true, some true, some true⟩ = .ja ∧
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 0, 1, .vertreterBestelltMitZugang, some true, some true⟩ = .nein ∧
+    -- Bestellte Rechtsanwälte/Vertreter ausgeschlossen → unzulässig (`.nein`)
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 1, 1, .vertreterBestelltAberAusgeschlossen, some true, some true⟩ = .nein ∧
+    -- Partei ohne bestellten Vertreter (ErwG 25 Satz 5) + 1 natürliche Person je Partei → zulässig (`.ja`)
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 1, 1, .keinVertreterBestellt, some true, some true⟩ = .ja ∧
+    -- Genau 1 natürliche Person je Partei + Zugang bestellter Rechtsanwälte → zulässig (`.ja`)
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 1, 1, .vertreterBestelltMitZugang, some true, some true⟩ = .ja ∧
     -- Verhältnismäßigkeit nach Art. 9 Abs. 3 ungeklärt → ehrlich `.offen`
-    vertraulichkeitsClubKonformArt9 ⟨true, 1, 1, true, some true, none⟩ = .offen ∧
+    vertraulichkeitsClubKonformArt9
+      ⟨true, 1, 1, .vertreterBestelltMitZugang, some true, none⟩ = .offen ∧
     -- Art. 9 Abs. 1 UAbs. 2: Nachwirkung endet bei rechtskräftiger Aberkennung oder Bekanntwerden
     vertraulichkeitBestehtFortArt9Abs1 false (some false) = .ja ∧
     vertraulichkeitBestehtFortArt9Abs1 true (some false) = .nein ∧
@@ -799,6 +867,12 @@ theorem art11_3_a_beidseitige_fristgrenzen :
       ⟨true, .gerichtlichFestgelegt 14, false, 14, some false⟩ = .nein ∧
     vorlaeufigeMassnahmeAufzuhebenArt11Abs3
       ⟨true, .gerichtlichFestgelegt 14, false, 15, some false⟩ = .ja ∧
+    -- Verspätete Klageerhebung (Tag 40 > Tag 31 trotz `hauptsacheEingeleitet = true`) → versäumt (`.ja`),
+    -- fristgerechte Einleitung am Tag 31 → nicht versäumt (`.nein`)
+    vorlaeufigeMassnahmeAufzuhebenArt11Abs3
+      ⟨true, .gesetzlicheAuffangfrist 28, true, 40, some false⟩ = .ja ∧
+    vorlaeufigeMassnahmeAufzuhebenArt11Abs3
+      ⟨true, .gesetzlicheAuffangfrist 28, true, 31, some false⟩ = .nein ∧
     -- Ohne Antrag des Antragsgegners keine Aufhebung nach Art. 11 Abs. 3
     vorlaeufigeMassnahmeAufzuhebenArt11Abs3
       ⟨false, .gesetzlicheAuffangfrist 28, false, 40, some true⟩ = .nein := by
@@ -830,8 +904,9 @@ theorem art13_3_abfindung_lesarten_und_lizenzgrenze :
   decide
 
 /-- Art. 14 Abs. 1–2: Verschuldensschwelle (`.offen` bei ungeklärtem Kennenmüssen), beidseitige
-    Mindestgrenze der Lizenzanalogie (`999` vs. `1000`) sowie Arbeitnehmer-Haftungsprivileg nur bei
-    fehlendem Vorsatz. -/
+    Mindestgrenze der Lizenzanalogie (`999` vs. `1000`) sowie wirksame Einbindung des
+    Arbeitnehmer-Haftungsprivilegs nach Art. 14 Abs. 1 UAbs. 2 (`.offen`, sobald eine nationale
+    Haftungsbegrenzung bei nicht vorsätzlichem Handeln greift). -/
 theorem art14_schadensersatz_und_arbeitnehmerprivileg :
     -- Pauschalbetrag Lizenzanalogie: exakt 1000 zulässig, 999 unterschreitet Mindestbetrag
     schadensersatzZulaessigArt14
@@ -844,11 +919,21 @@ theorem art14_schadensersatz_und_arbeitnehmerprivileg :
     -- Arbeitnehmer-Haftungsbegrenzung (Art. 14 Abs. 1 UAbs. 2): nur ohne Vorsatz zulässig
     arbeitnehmerHaftungsbegrenzungZulaessigArt14 true (some false) = .ja ∧
     arbeitnehmerHaftungsbegrenzungZulaessigArt14 true (some true) = .nein ∧
-    arbeitnehmerHaftungsbegrenzungZulaessigArt14 true none = .offen := by
+    arbeitnehmerHaftungsbegrenzungZulaessigArt14 true none = .offen ∧
+    -- Einbindung in `schadensersatzZulaessigArt14`: nicht vorsätzlicher Arbeitnehmer mit nationaler
+    -- Begrenzung → `.offen`; bei Vorsatz oder ohne nationale Begrenzung → `.ja`
+    schadensersatzZulaessigArt14
+      ⟨true, .ja, false, some true, true, some false, true, .tatsaechlicherSchaden (some true)⟩ = .offen ∧
+    schadensersatzZulaessigArt14
+      ⟨true, .ja, false, some true, true, none, true, .tatsaechlicherSchaden (some true)⟩ = .offen ∧
+    schadensersatzZulaessigArt14
+      ⟨true, .ja, true, some true, true, some true, true, .tatsaechlicherSchaden (some true)⟩ = .ja ∧
+    schadensersatzZulaessigArt14
+      ⟨true, .ja, false, some true, true, some false, false, .tatsaechlicherSchaden (some true)⟩ = .ja := by
   decide
 
 /-- Art. 7 Abs. 2, Art. 11 Abs. 5, Art. 15, Art. 16 und Art. 19 Abs. 1: Nicht-Leerheits-Zeugen,
-    Asymmetrie der Zwangsgeldpflicht in Art. 16 Satz 2 sowie exakte beidseitige Umsetzungsgrenze
+    Asymmetrie der Zwangsgeldpflicht in Art. 16 UAbs. 2 sowie exakte beidseitige Umsetzungsgrenze
     `20180608` / `20180609` / `20180610`. -/
 theorem art7_11_15_16_19_beispiele_und_grenzen :
     -- Art. 7 Abs. 2 Missbrauchsklage
@@ -862,7 +947,7 @@ theorem art7_11_15_16_19_beispiele_und_grenzen :
     veroeffentlichungZulaessigArt15 true false (some true) false none = .nein ∧
     veroeffentlichungZulaessigArt15 true true (some true) true none = .offen ∧
     veroeffentlichungZulaessigArt15 true true (some true) true (some true) = .ja ∧
-    -- Art. 16 Satz 2: Zwangsgeldpflicht für Art. 10 und 12, nicht für Art. 9
+    -- Art. 16 UAbs. 2: Zwangsgeldpflicht für Art. 10 und 12, nicht für Art. 9
     wiederholtesZwangsgeldZwingendVorgesehenArt16 .vertraulichkeitArt9 = false ∧
     wiederholtesZwangsgeldZwingendVorgesehenArt16 .vorlaeufigeMassnahmeArt10 = true ∧
     wiederholtesZwangsgeldZwingendVorgesehenArt16 .endgueltigeMassnahmeArt12 = true ∧

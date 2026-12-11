@@ -16,6 +16,11 @@ CELLAR- und Fassungsprüfung:
   Sprachfassung (`['SLK']`) und berührt die deutsche Fassung nicht.
 * Maßgebliche und einzige deutsche Fassung ist daher die Amtsblatt-Erstfassung `32016L0943`
   (23 Amtssprachen einschl. `DEU`, `ENG`, `FRA`).
+* **Prüftermin:** Kommissionsvorschlag COM(2026) 1186 vom 9. 12. 2026 (CELEX `52026PC1186`,
+  Verfahren `2026/0388(COD)`): ergänzt Art. 2 um Nr. 5–7, benennt Kapitel IV um und fügt ein
+  neues Kapitel V (Art. 16a–16f) für behördliche Verfahren bei Geheimnisverletzungen im
+  Zusammenhang mit Auslandsinvestitionen (einschl. eigenem Zwangsgeld in Art. 16e) ein; Art. 1,
+  3–5, 9 und 13–16 bleiben unberührt.
 
 Sprach- und Systematikprüfung (DE vs. EN/FR auf CELLAR):
 * **Art. 1 Abs. 1 UAbs. 2 (gespaltene Harmonisierung / Obergrenzenkatalog):** In DE, EN und FR
@@ -39,9 +44,15 @@ Sprach- und Systematikprüfung (DE vs. EN/FR auf CELLAR):
   Fehlverhaltens oder einer illegalen Tätigkeit, sofern der Antragsgegner in der Absicht gehandelt
   hat, das allgemeine öffentliche Interesse zu schützen“), EN („for revealing misconduct,
   wrongdoing or illegal activity, provided that the respondent acted for the purpose of protecting
-  the general public interest“) und FR deckungsgleich — im systematischen Spannungsverhältnis zur
+  the general public interest“) und FR („à condition que le défendeur ait agi dans le but de
+  protéger l'intérêt public général“) deckungsgleich — im systematischen Spannungsverhältnis zur
   späteren Hinweisgeber-RL (EU) 2019/1937, die Schutz an objektiv hinreichende Gründe knüpft und
-  subjektive Motive nicht verlangt (ErwG 32 RL (EU) 2019/1937).
+  subjektive Motive nicht verlangt (ErwG 32 Satz 5 RL (EU) 2019/1937). Im Anwendungsbereich der
+  RL (EU) 2019/1937 fängt deren Art. 21 Abs. 7 UAbs. 2 dieses Spannungsverhältnis über einen
+  ausdrücklichen Verweis auf Art. 3 Abs. 2 RL (EU) 2016/943 auf (Meldung/Offenlegung gilt
+  motivunabhängig als rechtmäßig); außerhalb des Anwendungsbereichs der RL (EU) 2019/1937 gelten
+  die Rechtsbehelfe und Ausnahmen der RL (EU) 2016/943 nach ErwG 98 Satz 5 RL (EU) 2019/1937
+  jedoch unverändert weiter, sodass dort das subjektive Absichtserfordernis bestehen bleibt.
 
 Modelliert:
 * **Art. 1 Abs. 1–3:** Gespaltene Harmonisierung (Mindestharmonisierung nach UAbs. 1 vs. zwingender
@@ -101,7 +112,9 @@ def geschaeftsgeheimnisRL : Rechtsakt where
     Geschäftsinformationen (Geschäftsgeheimnisse) vor rechtswidrigem Erwerb sowie rechtswidriger \
     Nutzung und Offenlegung"
   fassung := "Amtsblatt-Erstfassung ABl. L 157 vom 15. 6. 2016, S. 1 (einzige deutsche Fassung; \
-    02016L0943-20160615 und Berichtigung 32016L0943R(01) existieren ausschließlich auf Slowakisch)"
+    02016L0943-20160615 und Berichtigung 32016L0943R(01) existieren ausschließlich auf Slowakisch; \
+    Prüftermin: COM(2026) 1186 / 52026PC1186 vom 9. 12. 2026, 2026/0388(COD), Art. 2 Nr. 5–7 und \
+    neues Kapitel V Art. 16a–16f)"
 
 /-- Kalenderstichtag im ISO-Format `YYYYMMDD` (z. B. `20180609` für den 9. Juni 2018). -/
 abbrev DatumZahl := Nat
@@ -443,19 +456,19 @@ structure GeschaeftsgeheimnisKriterien where
       Kontrolle über die Information? -/
   rechtmaessigeKontrolle : Option Bool
   /-- ErwG 14 & Art. 1 Abs. 3 Buchst. b: Handelt es sich lediglich um belanglose Informationen
-      oder im normalen Tätigkeitsverlauf erworbene Erfahrungen/Qualifikationen von Beschäftigten? -/
-  nurBelanglosOderNormaleBerufserfahrung : Bool
+      oder im normalen Tätigkeitsverlauf erworbene Erfahrungen/Qualifikationen von Beschäftigten?
+      (`none` → ehrlich `.offen`, sofern kein sonstiges Kriterium bereits `.nein` ergibt). -/
+  nurBelanglosOderNormaleBerufserfahrung : Option Bool
 deriving DecidableEq, Repr
 
 /-- Art. 2 Nr. 1 i. V. m. ErwG 14: Erfüllen die Informationen sämtliche kumulativen Kriterien
     eines Geschäftsgeheimnisses? -/
 def istGeschaeftsgeheimnis (k : GeschaeftsgeheimnisKriterien) : Ergebnis :=
-  if k.nurBelanglosOderNormaleBerufserfahrung then .nein
-  else
-    undErgebnis (optionZuErgebnis k.geheim)
+  undErgebnis (optionNichtZuErgebnis k.nurBelanglosOderNormaleBerufserfahrung)
+    (undErgebnis (optionZuErgebnis k.geheim)
       (undErgebnis (optionZuErgebnis k.kommerziellerWertWeilGeheim)
         (undErgebnis (optionZuErgebnis k.angemesseneGeheimhaltungsmassnahmen)
-          (optionZuErgebnis k.rechtmaessigeKontrolle)))
+          (optionZuErgebnis k.rechtmaessigeKontrolle))))
 
 /-- Art. 2 Nr. 2: Ist eine Person Inhaber eines Geschäftsgeheimnisses? -/
 def istInhaberGeschaeftsgeheimnis (k : GeschaeftsgeheimnisKriterien)
@@ -504,7 +517,9 @@ structure ReverseEngineeringLage where
 deriving DecidableEq, Repr
 
 /-- Art. 3 Abs. 1 Buchst. b: Ist der Erwerb durch Beobachtung, Untersuchung, Rückbau oder Testen
-    (Reverse Engineering) rechtmäßig? -/
+    (Reverse Engineering) nach Art. 3 Abs. 1 Buchst. b rechtmäßig?
+    Hinweis: `.nein` bedeutet allein, dass die Rechtmäßigkeitsfiktion des Art. 3 Abs. 1 Buchst. b
+    nicht greift; ob der Erwerb rechtswidrig ist, richtet sich ausschließlich nach Art. 4. -/
 def reverseEngineeringRechtmaessig (l : LesartReverseEngineeringVertrag)
     (r : ReverseEngineeringLage) : Ergebnis :=
   if !r.oeffentlichVerfuegbar && !r.rechtmaessigerBesitz then .nein
@@ -530,7 +545,10 @@ inductive ErwerbswegArt3Abs1 where
   | sonstigeSerioeseGeschaeftspraxis (vereinbarMitSerioeserPraxis : Option Bool)
 deriving DecidableEq, Repr
 
-/-- Art. 3 Abs. 1: Gilt der Erwerb über den angegebenen Erwerbsweg als rechtmäßig? -/
+/-- Art. 3 Abs. 1: Gilt der Erwerb über den angegebenen Erwerbsweg nach Art. 3 Abs. 1 als
+    rechtmäßig?
+    Hinweis: `.nein` bedeutet nur, dass dieser Erwerbsweg keine Rechtmäßigkeit nach Art. 3 Abs. 1
+    begründet; Rechtswidrigkeit richtet sich allein nach Art. 4. -/
 def erwerbRechtmaessigArt3Abs1 (l : LesartReverseEngineeringVertrag) :
     ErwerbswegArt3Abs1 → Ergebnis
   | .unabhaengigeEntdeckungOderSchoepfung => .ja
@@ -686,8 +704,11 @@ structure AusnahmePruefungArt5 where
       illegalen Tätigkeit? -/
   whistleblowingFehlverhaltenOderIllegal : Option Bool
   /-- Buchst. b (subjektiv): Hat der Antragsgegner *in der Absicht gehandelt*, das allgemeine
-      öffentliche Interesse zu schützen? (Vgl. Kontrast zur motivunabhängigen Hinweisgeber-RL
-      (EU) 2019/1937.) -/
+      öffentliche Interesse zu schützen? (FR: „à condition que le défendeur ait agi dans le but de
+      protéger l'intérêt public général“; im Anwendungsbereich der Hinweisgeber-RL (EU) 2019/1937
+      greift deren Auffangregel Art. 21 Abs. 7 UAbs. 2 über Art. 3 Abs. 2 RL (EU) 2016/943
+      motivunabhängig, während außerhalb ihres Anwendungsbereichs nach ErwG 98 Satz 5 RL (EU)
+      2019/1937 weiterhin RL (EU) 2016/943 gilt.) -/
   whistleblowingAbsichtOeffentlichesInteresse : Option Bool
   /-- Buchst. c (Rahmen): Offenlegung durch Arbeitnehmer gegenüber ihren Vertretern im Rahmen
       der rechtmäßigen Erfüllung der Aufgaben dieser Vertreter? -/
@@ -733,26 +754,26 @@ def schutzanspruchDemGrundeNach (geheimnis : GeschaeftsgeheimnisKriterien)
 
 /-! ## Beweise, Nicht-Leerheits-Zeugen und Grenzfälle -/
 
-/-- Art. 1 Abs. 1 UAbs. 2: Vollständige Verifikation des zwingenden Obergrenzenkatalogs
-    einschließlich der Auslassung von Art. 7 Abs. 2 und Art. 9 Abs. 2. -/
+/-- Art. 1 Abs. 1 UAbs. 2: Vollständige Verifikation des zwingenden Obergrenzenkatalogs über alle
+    Konstruktoren von `NormInRichtlinie` einschließlich der Auslassung von Art. 7 Abs. 2 und
+    Art. 9 Abs. 2. -/
 theorem art1_1_uabs2_obergrenzen_katalog :
-    istObergrenzeArt1Abs1Uabs2 .art3_rechtmaessigerErwerb = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art5_ausnahmen = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art6_allgemeineVerpflichtung = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art7_1_verhaeltnismaessigkeit = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art8_verjaehrung = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art9_1_uabs2_fortbestandUndEnde = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art9_3_abwaegungVertraulichkeit = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art9_4_datenschutz = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art10_2_sicherheitsleistungAlternative = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art11_vorlaeufigeSchutzmassnahmen = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art13_endgueltigeSchutzmassnahmen = true ∧
-    istObergrenzeArt1Abs1Uabs2 .art15_3_veroeffentlichungAbwaegung = true ∧
-    -- Ausgelassene Schutzvorschriften trotz verbindlicher Ausgestaltung im operativen Text:
-    istObergrenzeArt1Abs1Uabs2 .art7_2_missbrauchKlage = false ∧
-    istObergrenzeArt1Abs1Uabs2 .art9_2_vertraulichkeitsclub = false ∧
-    istObergrenzeArt1Abs1Uabs2 .art14_schadensersatz = false := by
-  decide
+    ∀ n : NormInRichtlinie,
+      istObergrenzeArt1Abs1Uabs2 n = true ↔
+        n ∈ [ NormInRichtlinie.art3_rechtmaessigerErwerb
+            , .art5_ausnahmen
+            , .art6_allgemeineVerpflichtung
+            , .art7_1_verhaeltnismaessigkeit
+            , .art8_verjaehrung
+            , .art9_1_uabs2_fortbestandUndEnde
+            , .art9_3_abwaegungVertraulichkeit
+            , .art9_4_datenschutz
+            , .art10_2_sicherheitsleistungAlternative
+            , .art11_vorlaeufigeSchutzmassnahmen
+            , .art13_endgueltigeSchutzmassnahmen
+            , .art15_3_veroeffentlichungAbwaegung ] := by
+  intro n
+  cases n <;> decide
 
 /-- Art. 1 Abs. 1 UAbs. 2: Jede Abweichung zulasten der Gegenseite von einer Katalogvorschrift
     ist auch bei AEUV-Konformität zwingend unzulässig (`.nein`); bei ausgelassenen Normen wie
@@ -774,32 +795,39 @@ theorem art1_2_und_3_schranken (b : UnberuehrterBereichArt1Abs2)
   cases b <;> cases m <;> decide
 
 /-- Art. 2 Nr. 1: Kumulativität der drei Tatbestandsmerkmale und ehrliches `.offen` bei
-    ungeklärten unbestimmten Rechtsbegriffen (insb. „angemessene Geheimhaltungsmaßnahmen“). -/
+    ungeklärten unbestimmten Rechtsbegriffen (insb. „angemessene Geheimhaltungsmaßnahmen“ sowie
+    Abgrenzung zu belanglosen Informationen / normaler Berufserfahrung nach ErwG 14). -/
 theorem art2_1_kumulativ_und_offen :
     -- Positivzeuge: alle Kriterien erfüllt
-    istGeschaeftsgeheimnis ⟨some true, some true, some true, some true, false⟩ = .ja ∧
+    istGeschaeftsgeheimnis ⟨some true, some true, some true, some true, some false⟩ = .ja ∧
     -- Fehlende angemessene Geheimhaltungsmaßnahmen → kein Geschäftsgeheimnis
-    istGeschaeftsgeheimnis ⟨some true, some true, some false, some true, false⟩ = .nein ∧
+    istGeschaeftsgeheimnis ⟨some true, some true, some false, some true, some false⟩ = .nein ∧
     -- Ungeklärte Angemessenheit der Geheimhaltungsmaßnahmen → ehrlich `.offen`
-    istGeschaeftsgeheimnis ⟨some true, some true, none, some true, false⟩ = .offen ∧
+    istGeschaeftsgeheimnis ⟨some true, some true, none, some true, some false⟩ = .offen ∧
     -- Fehlender kommerzieller Wert → kein Geschäftsgeheimnis
-    istGeschaeftsgeheimnis ⟨some true, some false, some true, some true, false⟩ = .nein ∧
+    istGeschaeftsgeheimnis ⟨some true, some false, some true, some true, some false⟩ = .nein ∧
     -- Normale Berufserfahrung (ErwG 14 / Art. 1 Abs. 3 Buchst. b) → ausgeschlossen
-    istGeschaeftsgeheimnis ⟨some true, some true, some true, some true, true⟩ = .nein := by
+    istGeschaeftsgeheimnis ⟨some true, some true, some true, some true, some true⟩ = .nein ∧
+    -- Abgrenzung zu bloßer Berufserfahrung ungeklärt → ehrlich `.offen`
+    istGeschaeftsgeheimnis ⟨some true, some true, some true, some true, none⟩ = .offen := by
   decide
 
 /-- Art. 2 Nr. 1: Struktursatz — `.ja` erfordert alle vier positiven Merkmale sowie Ausschluss
     bloßer Berufserfahrung/Belanglosigkeit. -/
 theorem art2_1_ja_iff (k : GeschaeftsgeheimnisKriterien) :
     istGeschaeftsgeheimnis k = .ja ↔
-      k.nurBelanglosOderNormaleBerufserfahrung = false ∧
+      k.nurBelanglosOderNormaleBerufserfahrung = some false ∧
       k.geheim = some true ∧
       k.kommerziellerWertWeilGeheim = some true ∧
       k.angemesseneGeheimhaltungsmassnahmen = some true ∧
       k.rechtmaessigeKontrolle = some true := by
   cases k with
   | mk g w m c b =>
-    cases b <;> simp [istGeschaeftsgeheimnis, undErgebnis_eq_ja, optionZuErgebnis_eq_ja]
+    cases b with
+    | none => simp [istGeschaeftsgeheimnis, optionNichtZuErgebnis, undErgebnis_eq_ja]
+    | some v =>
+      cases v <;>
+        simp [istGeschaeftsgeheimnis, optionNichtZuErgebnis, undErgebnis_eq_ja, optionZuErgebnis_eq_ja]
 
 /-- Art. 3 Abs. 1 Buchst. b i. V. m. ErwG 16: Echte Auslegungsdivergenz bei vertraglichem
     Reverse-Engineering-Verbot für ein öffentlich verfügbar gemachtes Produkt; ist das Verbot
@@ -825,7 +853,7 @@ theorem art3_1_b_reverse_engineering_lesarten :
     -- Einigkeit bei nicht öffentlich verfügbarem Gegenstand im rechtmäßigen Besitz + gültigem Verbot:
     reverseEngineeringRechtmaessig .nurBeiNichtOeffentlichemBesitz nichtOeffentlichMitGueltigemVerbot = .nein ∧
     reverseEngineeringRechtmaessig .auchBeiOeffentlichVerfuegbaremProdukt nichtOeffentlichMitGueltigemVerbot = .nein ∧
-    -- Weder öffentlich verfügbar noch rechtmäßiger Besitz → stets unrechtmäßig
+    -- Weder öffentlich verfügbar noch rechtmäßiger Besitz → Art. 3 Abs. 1 Buchst. b greift nicht (Rechtswidrigkeit nur nach Art. 4)
     reverseEngineeringRechtmaessig .nurBeiNichtOeffentlichemBesitz ⟨false, false, false, none⟩ = .nein := by
   decide
 
@@ -853,7 +881,7 @@ theorem art4_rechtswidrigkeit_und_kennenmuessen_offen :
     bei Art. 5 Buchst. b (Whistleblowing) wirkt das subjektive Absichtserfordernis („das allgemeine
     öffentliche Interesse zu schützen“) als eigenständige Hürde neben der objektiven Aufdeckung. -/
 theorem art5_zwingende_ablehnung_und_whistleblowing_absicht :
-    let geheim : GeschaeftsgeheimnisKriterien := ⟨some true, some true, some true, some true, false⟩
+    let geheim : GeschaeftsgeheimnisKriterien := ⟨some true, some true, some true, some true, some false⟩
     let keineAusnahme : AusnahmePruefungArt5 :=
       ⟨some false, some false, some false, some false, some false, some false⟩
     let medienAusnahme : AusnahmePruefungArt5 :=
