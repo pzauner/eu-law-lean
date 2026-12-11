@@ -18,9 +18,10 @@ Aufhebung der Richtlinie 2009/22/EG; ergänzend Erstfassung ABl. L 409 vom 4. 12
 Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
 * **Konsolidierungsstichtag 2. 8. 2026:** Die konsolidierte Fassung `02020L1828-20260802` umfasst
   die 2026 wirksam gewordenen Nachträge zu Anhang I, insbesondere die Aufnahme der
-  Recht-auf-Reparatur-RL (EU) 2024/1799 (Anhang I Nr. (70), anwendbar ab 31. 7. 2026) und der
-  KI-Verordnung / AI Act (EU) 2024/1689 (Anhang I zweite Nr. (68), anwendbar ab 2. 8. 2026 gemäß
-  Art. 110 i. V. m. Art. 113 VO (EU) 2024/1689).
+  KI-Verordnung / AI Act (EU) 2024/1689 (Anhang I zweite Nr. (68), anwendbar ab 27. 7. 2026 gemäß
+  Art. 110 i. V. m. Art. 113 Buchst. d VO (EU) 2024/1689 i. d. F. VO (EU) 2026/1744,
+  `02024R1689-20260727`) und der Recht-auf-Reparatur-RL (EU) 2024/1799 (Anhang I Nr. (70),
+  anwendbar ab 31. 7. 2026).
 * **Doppelnummerierung und Serienkollision ab Nr. `(68)` in Anhang I:** Die Nummernkollision
   geht nicht allein auf Art. 110 VO (EU) 2024/1689 (AI Act) zurück, sondern auf fünf
   aufeinanderfolgende Änderungsrechtsakte, die jeweils am Ende von Anhang I anfügten:
@@ -49,10 +50,12 @@ Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
     nach **Art. 40 UAbs. 2 VO (EU) 2021/782** (Art. 39 betrifft die Berichterstattung);
   - Nr. `(11)` RL 2002/65/EG aufgehoben zum 19. 6. 2026 durch RL (EU) 2023/2673 mit Umleitung auf
     RL 2011/83/EU; Nr. `(5)` RL 1999/44/EG steht neben Nr. `(66)` RL (EU) 2019/771;
-  - AI Act (VO (EU) 2024/1689) steht ab **2. 8. 2026** (`20260802`) in Anhang I (zweite Nr. `(68)`),
-    während die Hochrisiko-Pflichten des Kapitels III Abschnitte 1–3 gemäß Art. 113 Buchst. c
-    (i. d. F. VO (EU) 2026/1744) erst ab **2. 12. 2027** (Anhang III) bzw. **2. 8. 2028**
-    (Art. 6 Abs. 1 / Anhang I) gelten;
+  - AI Act (VO (EU) 2024/1689) steht gemäß Art. 110 i. V. m. Art. 113 Buchst. d (i. d. F. VO (EU)
+    2026/1744, `02024R1689-20260727`) bereits ab **27. 7. 2026** (`20260727`) in Anhang I (zweite
+    Nr. `(68)`; die amtliche Konsolidierung `02020L1828-20260802` trägt das Konsolidierungsdatum
+    `2. 8. 2026`), während die Hochrisiko-Pflichten des Kapitels III Abschnitte 1–3 gemäß Art. 113
+    Buchst. c erst ab **2. 12. 2027** (Anhang III) bzw. **2. 8. 2028** (Art. 6 Abs. 1 / Anhang I)
+    gelten;
   - Nr. `(19)` RL 2008/48/EG aufgehoben zum **20. 11. 2026** (`20261120`) mit Umleitung auf CCD2
     RL (EU) 2023/2225 nach **Art. 47 UAbs. 4 RL (EU) 2023/2225** (Altverträge bleiben gemäß
     Art. 47 UAbs. 2 unter RL 2008/48/EG);
@@ -82,7 +85,7 @@ Quellen- und Geltungshinweise (streng anhand `02020L1828-20260802`):
     Art. 3–5 für Verbraucher, ohne Art. 6 und ohne B2B-Kunden), Digitale Inhalte (`(65)` RL (EU)
     2019/770), Warenkauf (`(66)` RL (EU) 2019/771), DMA (`(67)` VO (EU) 2022/1925 ab `20230502`),
     DSA (`(68)` VO (EU) 2022/2065 ab `20240217`), Data Act (`(69)` VO (EU) 2023/2854 ab `20250912`),
-    AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260802`), Recht auf Reparatur (`(70)` RL
+    AI Act / KI-VO (zweite `(68)` VO (EU) 2024/1689 ab `20260727`), Recht auf Reparatur (`(70)` RL
     (EU) 2024/1799 ab `20260731`) sowie CRA (`(72)` VO (EU) 2024/2847 ab `20271211`).
   - **Über Art. 2 Abs. 3 & ErwG 21 ausdrücklich unberührt (EU-IPR):** Brüssel-Ia-VO (EU) Nr.
     1215/2012 (mit Grenze nach ErwG 22 für Verwaltungsbehörden), Rom-I-VO (EG) Nr. 593/2008,
@@ -526,6 +529,9 @@ def aiAct_art113_hochrisiko_stichtage : Zitat := zitat "02024R1689-20260727" "Ar
   hochriskant eingestuft sind, und ii) 2. August 2028 in Bezug auf KI-Systeme, die gemäß \
   Artikel 6 Absatz 1 und Anhang I als hochriskant eingestuft sind;"
 
+def aiAct_art113_art102bis110_stichtag : Zitat := zitat "02024R1689-20260727" "Art. 113 Buchst. d"
+  "d) Die Artikel 102 bis 110 gelten ab dem 27. Juli 2026."
+
 def r2r_art17_aenderung_anhangI : Zitat := zitat "32024L1799" "Art. 17"
   "In Anhang I der Richtlinie (EU) 2020/1828 wird folgende Nummer angefügt: „69. Richtlinie \
   (EU) 2024/1799 des Europäischen Parlaments und des Rates vom 13. Juni 2024 über gemeinsame \
@@ -698,11 +704,13 @@ def stichtagDataActAnhangI : DatumZahl := 20250912
     31. Juli 2026. -/
 def stichtagR2RAnhangI : DatumZahl := 20260731
 
-/-- Art. 110 & Art. 113 VO (EU) 2024/1689: Konsolidierungsstichtag `02020L1828-20260802` und
-    Eintritt des AI Act in Anhang I (zweite Nr. `(68)`) ab 2. August 2026.
+/-- Art. 110 i. V. m. Art. 113 Buchst. d VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744,
+    `02024R1689-20260727`): Eintritt des AI Act in Anhang I der RL (EU) 2020/1828 (zweite Nr.
+    `(68)`) bereits ab **27. Juli 2026** (`20260727`; die amtliche Konsolidierung
+    `02020L1828-20260802` trägt das Konsolidierungsdatum `2. 8. 2026`).
     Hinweis: Die Hochrisiko-Pflichten (Kapitel III Abschnitte 1–3) gelten gemäß Art. 113 Buchst. c
-    (i. d. F. VO (EU) 2026/1744) erst ab `20271202` (Anhang III) bzw. `20280802` (Anhang I). -/
-def stichtagAIActAnhangI : DatumZahl := 20260802
+    erst ab `20271202` (Anhang III) bzw. `20280802` (Anhang I). -/
+def stichtagAIActAnhangI : DatumZahl := 20260727
 
 /-- Art. 47 UAbs. 1 & 4 RL (EU) 2023/2225 (CCD2): Aufhebung der RL 2008/48/EG und Umleitung der
     Bezugnahme in Anhang I Nr. `(19)` auf CCD2 ab 20. November 2026 (für bestehende Altverträge
@@ -865,10 +873,11 @@ def aenderungsBefehlNummerBerichtigt : FormalisierterRechtsakt → Option Nat
     * **DSA (VO (EU) 2022/2065):** Nr. `(68)` ab `20240217` (Art. 90, Art. 93 Abs. 2 DSA).
     * **GPSR (VO (EU) 2023/988):** Nr. `(8)` ab `20241213` (Art. 49, Art. 52 GPSR; zuvor RL 2001/95/EG).
     * **Data Act (VO (EU) 2023/2854):** Nr. `(69)` (Änderungsbefehl `68.`) ab `20250912` (Art. 48, Art. 50 Data Act).
+    * **AI Act (VO (EU) 2024/1689):** zweite Nr. `(68)` ab `20260727` gemäß Art. 110 i. V. m.
+      Art. 113 Buchst. d VO (EU) 2024/1689 i. d. F. VO (EU) 2026/1744 (unbeschadet des späteren
+      Geltungsbeginns der Hochrisiko-Pflichten nach Art. 113 Buchst. c ab `20271202` / `20280802`).
     * **Recht auf Reparatur (RL (EU) 2024/1799):** Nr. `(70)` (vom Amt für Veröffentlichungen aus
       `69.` hochgezählt) ab `20260731`.
-    * **AI Act (VO (EU) 2024/1689):** zweite Nr. `(68)` ab `20260802` (unbeschadet des späteren
-      Geltungsbeginns der Hochrisiko-Pflichten nach Art. 113 Buchst. c ab `20271202` / `20280802`).
     * **CCD2 (RL (EU) 2023/2225):** Umleitung über Nr. `(19)` nach Art. 47 UAbs. 4 ab `20261120`
       (Altverträge verbleiben gemäß Art. 47 UAbs. 2 unter RL 2008/48/EG).
     * **PLD (RL (EU) 2024/2853):** Umleitung über Nr. `(1)` nach Art. 21 ab `20261209` (vorher in
@@ -1276,10 +1285,11 @@ def gemeinsameGrenzueberschreitendeKlageZulaessigArt6Abs2
        CRA-Berichtigung (`02024R2847-20241120`) verschob den CRA auf `(72)`.
     2. In der Konsolidierung des Amts für Veröffentlichungen (`02020L1828-20260802`) erhielten der
        Data Act Nr. `(69)` und Recht auf Reparatur Nr. `(70)`, doch DSA und AI Act kollidieren
-       für jeden Stichtag ab `20260802` weiterhin auf `.direktInAnhangI 68` — die amtliche
-       Nummerierung ist damit nachweislich nicht injektiv. -/
+       bereits ab `20260727` (und damit für jeden Stichtag ab `20260731` zusammen mit Nr. `(70)`)
+       weiterhin auf `.direktInAnhangI 68` — die amtliche Nummerierung ist damit nachweislich
+       nicht injektiv. -/
 theorem anhangI_doppelnummer68_dsa_und_aiAct (stichtag : DatumZahl)
-    (hAb20260802 : stichtag ≥ stichtagAIActAnhangI) :
+    (hAb20260731 : stichtag ≥ stichtagR2RAnhangI) :
     (aenderungsBefehlNummerErstfassung .dsa_2022_2065 = some 68 ∧
       aenderungsBefehlNummerErstfassung .dataAct_2023_2854 = some 68 ∧
       aenderungsBefehlNummerErstfassung .aiAct_2024_1689 = some 68) ∧
@@ -1291,32 +1301,33 @@ theorem anhangI_doppelnummer68_dsa_und_aiAct (stichtag : DatumZahl)
       anhangIStatusFormalisiert stichtag r2 = .direktInAnhangI 68) ∧
     anhangIStatusFormalisiert stichtag .dataAct_2023_2854 = .direktInAnhangI 69 ∧
     anhangIStatusFormalisiert stichtag .rechtAufReparatur_2024_1799 = .direktInAnhangI 70 := by
-  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260802
-  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260802
-  have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
+  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260731
+  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260731
+  have hAIAct : stichtag ≥ stichtagAIActAnhangI := Nat.le_trans (by decide) hAb20260731
   refine ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩,
     ⟨.dsa_2022_2065, .aiAct_2024_1689, by decide, ?_, ?_⟩, ?_, ?_⟩
   · unfold anhangIStatusFormalisiert; simp [hDSA]
-  · unfold anhangIStatusFormalisiert; simp [hAb20260802]
+  · unfold anhangIStatusFormalisiert; simp [hAIAct]
   · unfold anhangIStatusFormalisiert; simp [hDataAct]
-  · unfold anhangIStatusFormalisiert; simp [hR2R]
+  · unfold anhangIStatusFormalisiert; simp [hAb20260731]
 
-/-- Anhang I (`02020L1828-20260802`): Ab dem Konsolidierungsstichtag `20260802` sind DMA, DSA,
-    Data Act, AI Act (ab 2. 8. 2026) und Recht auf Reparatur (ab 31. 7. 2026) sämtlich vom
+/-- Anhang I (`02020L1828-20260802`): Ab dem `31. 7. 2026` (`20260731`, Geltungsbeginn der
+    Recht-auf-Reparatur-RL) sind DMA, DSA, Data Act, AI Act (bereits ab 27. 7. 2026 gemäß
+    Art. 110 i. V. m. Art. 113 Buchst. d VO (EU) 2024/1689) und Recht auf Reparatur sämtlich vom
     Pflicht-Anwendungsbereich erfasst. -/
 theorem anhangI_digitalUndReparatur2026_erfasst (stichtag : DatumZahl)
-    (hAb20260802 : stichtag ≥ stichtagAIActAnhangI) :
+    (hAb20260731 : stichtag ≥ stichtagR2RAnhangI) :
     vonAnhangIErfasst stichtag .dma_2022_1925 = true ∧
     vonAnhangIErfasst stichtag .dsa_2022_2065 = true ∧
     vonAnhangIErfasst stichtag .dataAct_2023_2854 = true ∧
     vonAnhangIErfasst stichtag .aiAct_2024_1689 = true ∧
     vonAnhangIErfasst stichtag .rechtAufReparatur_2024_1799 = true := by
-  have hDMA : stichtag ≥ stichtagDMAAnhangI := Nat.le_trans (by decide) hAb20260802
-  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260802
-  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260802
-  have hR2R : stichtag ≥ stichtagR2RAnhangI := Nat.le_trans (by decide) hAb20260802
+  have hDMA : stichtag ≥ stichtagDMAAnhangI := Nat.le_trans (by decide) hAb20260731
+  have hDSA : stichtag ≥ stichtagDSAAnhangI := Nat.le_trans (by decide) hAb20260731
+  have hDataAct : stichtag ≥ stichtagDataActAnhangI := Nat.le_trans (by decide) hAb20260731
+  have hAIAct : stichtag ≥ stichtagAIActAnhangI := Nat.le_trans (by decide) hAb20260731
   unfold vonAnhangIErfasst anhangIStatusFormalisiert
-  simp [hDMA, hDSA, hDataAct, hAb20260802, hR2R]
+  simp [hDMA, hDSA, hDataAct, hAIAct, hAb20260731]
 
 /-- Exakte beidseitige Stichtagsübergänge für die zeitlich geschützten Anhang-I-Nachträge DMA
     (Art. 52, 54 UAbs. 2: `20230501` vs. `20230502`), DSA (Art. 90, 93 Abs. 2: `20240216` vs.
@@ -1466,13 +1477,16 @@ theorem anhangI_odr_streichung_grenze_20280920 (stichtag : DatumZahl) :
     unfold anhangIStatusFormalisiert stichtagODRStreichungAnhangI
     simp [Nat.not_lt.mpr hge]
 
-/-- Art. 110 & Art. 113 VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744): Der AI Act tritt bereits
-    ab **2. August 2026** (`20260802`) in Anhang I ein, während seine Hochrisiko-Pflichten nach
-    Art. 113 Buchst. c erst ab `20271202` (Anhang III) bzw. `20280802` (Art. 6 Abs. 1 / Anhang I)
-    gelten. -/
-theorem anhangI_aiAct_grenze_20260802_und_hochrisikoStaffelung :
-    anhangIStatusFormalisiert 20260801 .aiAct_2024_1689 = .nichtInAnhangI ∧
-    anhangIStatusFormalisiert 20260802 .aiAct_2024_1689 = .direktInAnhangI 68 ∧
+/-- Art. 110 & Art. 113 Buchst. d VO (EU) 2024/1689 (i. d. F. VO (EU) 2026/1744): Der AI Act tritt
+    bereits ab **27. Juli 2026** (`20260727`) in Anhang I ein — vier Tage vor der
+    Recht-auf-Reparatur-RL (`20260731`) und sechs Tage vor dem Konsolidierungsstichtag
+    `02020L1828-20260802` —, während seine Hochrisiko-Pflichten nach Art. 113 Buchst. c erst ab
+    `20271202` (Anhang III) bzw. `20280802` (Art. 6 Abs. 1 / Anhang I) gelten. -/
+theorem anhangI_aiAct_grenze_20260727_und_hochrisikoStaffelung :
+    anhangIStatusFormalisiert 20260726 .aiAct_2024_1689 = .nichtInAnhangI ∧
+    anhangIStatusFormalisiert 20260727 .aiAct_2024_1689 = .direktInAnhangI 68 ∧
+    anhangIStatusFormalisiert 20260727 .rechtAufReparatur_2024_1799 = .nichtInAnhangI ∧
+    stichtagAIActAnhangI < stichtagR2RAnhangI ∧
     stichtagAIActAnhangI < stichtagAIActHochrisikoAnhangIII ∧
     stichtagAIActHochrisikoAnhangIII < stichtagAIActHochrisikoAnhangI := by
   decide
